@@ -147,6 +147,9 @@ def _contacts(state, sources):
 # Map's season calendar, Jan–Dec. Relative frequencies supplied for the
 # campaign. The absolute scale and one-turn flood bonus are gameplay choices.
 SEASONS = (15,15,17,17,17,30,30,30,11,11,11,15)
+# Additional basis points in the following ten-day period. Gameplay weights,
+# not measured incidence. Existing preparation and lab multipliers still apply.
+FLOOD_EXPOSURE = (500, 1250, 2400)
 
 
 def background(state):
@@ -157,8 +160,8 @@ def background(state):
     history = state.extension['road_disasters']['regional']['history']
     if len(history) >= 2 and history[-2]['turn'] == state.turn-1:
         for key, hits in history[-2]['hits'].items():
-            if 'flood' in hits and key in state.cities:
-                risks[key] = regular + 200*hits['flood']
+            if 'flood' in hits and key in state.cities and _district(state, key)['population']:
+                risks[key] = regular + FLOOD_EXPOSURE[hits['flood']-1]
     return risks
 
 
@@ -193,7 +196,7 @@ def _seed(game, state, rows):
         if draw < threshold:
             cause, origin = contacts[0] if contacts else ('camp',None)
         elif draw < threshold + risk*frequency*(100-defence//2)//10000:
-            cause, origin = ('flood' if risk >= 200 else 'season'), None
+            cause, origin = ('flood' if risk >= FLOOD_EXPOSURE[0] else 'season'), None
         else:
             continue
         start(state,key,cause,origin=origin,pressure=pressure)

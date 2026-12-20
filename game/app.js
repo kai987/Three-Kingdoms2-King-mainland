@@ -687,6 +687,17 @@ function newCampaignRules(){
  };
 }
 
+function expandedPreview(base,pack){
+ const rows=pack.cities,ids=rows.map(c=>c.id);
+ const add=(field,values)=>[...(base[field]||[]),...values];
+ const extend=(field,value)=>({...base[field],...Object.fromEntries(rows.map(c=>[c.id,value(c)]))});
+ return {...base,full_world:true,cities:base.cities+rows.length,
+  map_cities:add('map_cities',rows),active_cities:add('active_cities',ids),added_city_ids:add('added_city_ids',ids),
+  initial_owners:extend('initial_owners',()=>'neutral'),city_names:extend('city_names',c=>c.name),
+  city_profiles:extend('city_profiles',()=>({tier:'normal'})),
+  regional_roads:add('regional_roads',pack.regional_roads),sea_routes:add('sea_routes',pack.sea_routes)};
+}
+
 function selectFaction(){
  clearDialogueFeedback();
  setObserverPlaying(false);
@@ -695,14 +706,16 @@ function selectFaction(){
  if($('#event-history'))$('#event-history').disabled=true;
  gameAudio.setScene('menu');
  const current=view.catalog.scenario_id;
- const scenarios=view.catalog.scenarios;
+ const scenarios=view.catalog.scenarios,pack=view.catalog.world_pack;
+ let fullWorld=!!view.catalog.full_world;
  const initial=scenarios.find(x=>x.id===current)||scenarios[0];
  $('#main-menu').disabled=true;$('#main-menu').setAttribute('aria-expanded','true');
  if($('#faction-diplomacy'))$('#faction-diplomacy').disabled=true;
  if(dialog.open)dialog.close();
- const draw=(scenario)=>{
-  const option=scenarios.find(x=>x.id===scenario);
-  const preferred=option.factions.some(f=>f.id===view.game?.player)?view.game.player:option.factions.some(f=>f.id==='shu')?'shu':option.factions[0].id;
+ const draw=(scenario,keep=null)=>{
+  const base=scenarios.find(x=>x.id===scenario);
+  const option=fullWorld?expandedPreview(base,pack):base;
+  const preferred=keep?.faction??(option.factions.some(f=>f.id===view.game?.player)?view.game.player:option.factions.some(f=>f.id==='shu')?'shu':option.factions[0].id);
   const focus=option.factions.find(f=>f.id===preferred).city;
   setupPreview={...option,faction:preferred,focus,district:setupPreview?.district?focus:null};
   const groups=[[false,'史实'],[true,'假想']];
@@ -724,6 +737,9 @@ function selectFaction(){
   <label class="field setup-scenario" for="scenario">选择剧本<select id="scenario">${options}</select></label>
   <label class="field" for="difficulty">游戏难度<select id="difficulty">${['easy','normal','hard'].map(id=>`<option value="${id}" ${campaignDifficulty===id?'selected':''}>${difficultyName(id)}</option>`).join('')}</select></label>
   <label class="field" for="lifespan">${battleText('武將壽命','武将の寿命')}<select id="lifespan" aria-describedby="lifespan-help">${lifespanOptions}</select></label></div>
+  ${pack?`<label class="world-option"><input type="checkbox" id="full-world" ${fullWorld?'checked':''}>
+  <span><strong>${battleText('全域戰役','全域戦役')}</strong>
+  <small>${battleText(`西域、倭地與南海 · 新增 ${pack.cities.length} 座可佔領的中立據點，地望採推定。`,`西域・倭・南海に占領可能な中立拠点を ${pack.cities.length} か所追加。位置は推定です。`)}</small></span></label>`:''}
   <p id="lifespan-help" class="small">${battleText('選「無」時，武將不會因年齡自然死亡。','「なし」では、武将は加齢による自然死を迎えません。')}</p>
   ${catalogSummary}${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
   <div class="choice-list">${option.factions.map(f=>`<label class="faction-choice">
@@ -751,6 +767,12 @@ function selectFaction(){
   if($('#cancel-setup'))$('#cancel-setup').onclick=()=>{setupPreview=null;render();$('#main-menu').focus();};
   refreshPreview();
   $('#scenario').onchange=()=>draw($('#scenario').value);
+  if(keep)$('#seed').value=keep.seed;
+  if($('#full-world'))$('#full-world').onchange=e=>{
+   fullWorld=e.target.checked;
+   draw(scenario,{seed:$('#seed').value,faction:setupPreview.faction});
+   $('#full-world').focus();
+  };
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
   bindNumberInput($('#seed'));
@@ -761,7 +783,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules()})){
+       ...newCampaignRules(),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
@@ -1194,6 +1216,20 @@ function bindDistrictPreview(preview,active,world){
 
 function renderMap(){
  const game=view.game,preview=setupPreview,owners=preview?.initial_owners||Object.fromEntries(Object.values(game?.cities||{}).map(c=>[c.id,c.owner]));
+ const campaignWorld=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
+ const fullWorld=!!(preview||view.catalog).full_world;
+ const extent=globalThis.GameMapExtent;
+ if(fullWorld){
+  if(extent&&!extent.active)extent.select(true);
+  globalThis.GameMapRegistration?.registerWorld?.(view.catalog.world_pack);
+ }
+ const world=extent?.world(campaignWorld)??campaignWorld;
+ if(fullWorld)world.maxZoom=24;
+ const locationText=(zh,ja)=>GameI18n.locale==='ja'?ja:zh;
+ const baseBackgroundHref=mapBackgroundHref(world.background);
+ const backgroundHref=extent?.active?extent.asset():globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
+ const cameraKey=[world.x,world.y||0,world.width,world.height,world.background].join(':')+(fullWorld?':full':'');
+ const date={day:1,...(preview||game||view.catalog.scenarios.find(s=>s.id===view.catalog.scenario_id))};
  const board=preview?.map_cities||view.catalog.cities;
  const playable=new Set(preview?.active_cities||view.catalog.active_cities);
  const aliases=(preview||view.catalog).map_names;
@@ -1223,14 +1259,6 @@ function renderMap(){
  const environment=landscape?.project(active,cityPoint,preview?null:view.catalog.weather,reports)||[];
  const cityProfiles=preview?.city_profiles||view.catalog.city_profiles||{};
  const focused=preview?.focus||selectedCity,selected=board.find(c=>c.id===focused),center=selected?cityPoint(selected):[760,440];
- const campaignWorld=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
- const extent=globalThis.GameMapExtent;
- const world=extent?.world(campaignWorld)??campaignWorld;
- const locationText=(zh,ja)=>GameI18n.locale==='ja'?ja:zh;
- const baseBackgroundHref=mapBackgroundHref(world.background);
- const backgroundHref=extent?.active?extent.asset():globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
- const cameraKey=[world.x,world.y||0,world.width,world.height,world.background].join(':');
- const date={day:1,...(preview||game||view.catalog.scenarios.find(s=>s.id===view.catalog.scenario_id))};
  // Only presentation inputs belong in this key. Troops, funds, RNG and command
  // revisions do not change the map, and must not reset its DOM or gestures.
  const mapRenderCache=typeof GameMapRenderCache==='undefined'?null:GameMapRenderCache;
@@ -1497,7 +1525,7 @@ function renderMap(){
    }
   }
   $('#map-zoom').textContent=`${Math.round(zoom*100)}%`;
-  $('#map-zoom-out').disabled=zoom<=1+1e-6;$('#map-zoom-in').disabled=zoom>=4-1e-6;
+  $('#map-zoom-out').disabled=zoom<=1+1e-6;$('#map-zoom-in').disabled=zoom>=(world.maxZoom||4)-1e-6;
   for(const[id,selected]of [['region',mapMode==='region'],['all-map',zoom<=1+1e-6&&!mapCamera.filling],['map-fill',!!mapCamera.filling]]){$('#'+id).classList.toggle('selected',selected);$('#'+id).setAttribute('aria-pressed',String(selected));}
  };
  let topicNames;
@@ -1551,6 +1579,18 @@ function renderMap(){
  $('#all-map').onclick=()=>mapNavigation.reset();
  extent?.bind($('#stage'),locationText,()=>renderMap(),
   (x,y)=>mapNavigation.focus(x,y,3),()=>mapNavigation.reset(),()=>busy||!!mapAction,date);
+ // The regional Lambert crop omits most of the frontier. Keep all seats
+ // reachable on the complete EQC sheet for the life of a full campaign.
+ $('#world-map').toggleAttribute('data-full-world',fullWorld);
+ if(fullWorld){
+  for(const node of document.querySelectorAll('.map-zoom-controls,#map-zoom'))
+   node.setAttribute('aria-label',locationText('地圖縮放比例（1–24 倍）','地図の倍率（1～24倍）'));
+  $('#map-gesture-help').textContent=locationText('拖曳地圖，用滾輪或雙指縮放至 24 倍。','ドラッグで移動、ホイールまたはピンチで最大24倍に拡大。');
+ }
+ if($('#map-projection')){
+  $('#map-projection').hidden=fullWorld;
+  $('#map-projection').disabled=fullWorld;
+ }
  $('#map-fill').onclick=()=>mapCamera.zoom<=1?mapNavigation.fill(...center):mapNavigation.fill();
  $('#map-zoom-out').onclick=()=>mapNavigation.zoomBy(1/1.25);$('#map-zoom-in').onclick=()=>mapNavigation.zoomBy(1.25);
  $('#city-jump').onchange=()=>choose($('#city-jump').value);

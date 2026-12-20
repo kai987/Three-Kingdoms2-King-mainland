@@ -217,6 +217,9 @@ class Catalog:
         self.ids = {row['person_id']: ident for ident, row in self.by_id.items()}
         self.factions = {f['id']: f for f in self.data['factions']}
         officer_relations.validate_catalog(self)
+        self.index_geography()
+
+    def index_geography(self):
         self.map_cities = {c['id']: c for c in self.data['cities']}
         self.links = {frozenset(e) for e in self.data['links']}
         self.granary_neighbors = {}
@@ -1226,7 +1229,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             content = verified_save_content(payload)
             if content['scenario'] != self.catalog.data['id']:
                 raise GameError(INVALID_SAVE_MESSAGE)
-            if content['catalog_sha256'] != self.catalog.sha256 and content['catalog_sha256'] not in self.catalog.previous_catalog_hashes:
+            if content['catalog_sha256'] != self.catalog.sha256 and (self.catalog.data.get('full_world')
+                    or content['catalog_sha256'] not in self.catalog.previous_catalog_hashes):
                 raise GameError('此存档与当前剧本版本不兼容。请使用创建存档时的游戏版本。')
             try:
                 raw = content['state'] if payload['version'] == 3 else deepcopy(content['state'])

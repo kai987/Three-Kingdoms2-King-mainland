@@ -1,0 +1,258 @@
+33 42 37
+      29 build/governance/scenarios.jsonl
+      12 build/governance/observer.txt
+      41 total
+World campaign: 37 coastal reaches, 84 directional routes, 175 districts
+atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 216 sites per theory, all mapped seats inside their polygons
+Map 2.16 4111 sites, 569 routes, 328 sea legs, 193 river legs, 369 bridges
+Faction colors: 2855 pairs including 551 opening borders passed
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4717919
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4717920
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4717920
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4717920
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4717918
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4717920
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4717921
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4717920
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4717920
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4717921
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4717920
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4717920
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4717922
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4717922
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4717922
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4717922
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4717922
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4717922
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4717920
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4717920
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4717921
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4717922
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4717921
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4717921
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4717921
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4717921
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4717921
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4717923
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4717926
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 369
+}
+{
+  "visits": 4111,
+  "land": 3098998,
+  "guided": 2430760,
+  "before": 1794040,
+  "after": 2246287,
+  "changed": 3970
+}
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 569 connected routes, 69 strait passages, registered rivers and matching military curves
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+test_grade_probability_boundaries_and_one_draw (test_remake_world_campaign.FloodSettlement.test_grade_probability_boundaries_and_one_draw) ... ok
+test_weather_grades_compound_and_conservation (test_remake_world_campaign.FloodSettlement.test_weather_grades_compound_and_conservation) ... ok
+test_ai_dispatch_arrival_and_occupation_after_resume (test_remake_world_campaign.WorldCampaign.test_ai_dispatch_arrival_and_occupation_after_resume) ... ok
+test_two_graphs_with_one_scenario_and_cache_isolation (test_remake_world_campaign.WorldCampaign.test_two_graphs_with_one_scenario_and_cache_isolation) ... ok
+test_population_growth_only_with_spare_fields_and_capacity (test_remake_strategy_lab.GovernanceTests.test_population_growth_only_with_spare_fields_and_capacity) ... ok
+test_single_batch_rechecks_books_gold_and_actor_quotes (test_remake_strategy_lab.GovernanceTests.test_single_batch_rechecks_books_gold_and_actor_quotes) ... ok
+test_tax_step_and_wages_before_paid_growth (test_remake_strategy_lab.GovernanceTests.test_tax_step_and_wages_before_paid_growth) ... ok
+test_urgent_order_once_and_new_owner_protected (test_remake_strategy_lab.GovernanceTests.test_urgent_order_once_and_new_owner_protected) ... ok
+test_all_route_types (test_remake_strategy_lab.LabTests.test_all_route_types) ... ok
+test_live_rate_flows_into_next_monthly_credit_once (test_remake_strategy_lab.LabTests.test_live_rate_flows_into_next_monthly_credit_once) ... ok
+test_no_panel_in_production_or_static_release (test_remake_strategy_lab.LabTests.test_no_panel_in_production_or_static_release) ... ok
+test_speed_locked_save_and_real_departure (test_remake_strategy_lab.LabTests.test_speed_locked_save_and_real_departure) ... ok
+test_canal_worker_forecast_cache_and_completion (test_remake_strategy_lab.SeasonalTests.test_canal_worker_forecast_cache_and_completion) ... ok
+test_interventions_reduce_losses_without_delayed_catchup (test_remake_strategy_lab.SeasonalTests.test_interventions_reduce_losses_without_delayed_catchup) ... ok
+test_monthly_seeding_and_lagged_flood_one_check_per_destination (test_remake_strategy_lab.SeasonalTests.test_monthly_seeding_and_lagged_flood_one_check_per_destination) ... ok
+test_proportional_migration_bounded_by_both_towns (test_remake_strategy_lab.SeasonalTests.test_proportional_migration_bounded_by_both_towns) ... ok
+test_three_waves_save_replay_and_totals (test_remake_strategy_lab.SeasonalTests.test_three_waves_save_replay_and_totals) ... ok
+test_gold_and_food_then_purchase (test_remake_strategy_lab.TransportTests.test_gold_and_food_then_purchase) ... ok
+test_gold_only_then_purchase (test_remake_strategy_lab.TransportTests.test_gold_only_then_purchase) ... ok
+test_rear_purchase_and_legacy_policy (test_remake_strategy_lab.TransportTests.test_rear_purchase_and_legacy_policy) ... ok
+test_battle_result_and_duplicate (test_remake_refugees.Refugees.test_battle_result_and_duplicate) ... ok
+test_border_preference_closure_and_shared_capacity (test_remake_refugees.Refugees.test_border_preference_closure_and_shared_capacity) ... ok
+test_both_seats_weather_departure_arrival_once_and_save (test_remake_refugees.Refugees.test_both_seats_weather_departure_arrival_once_and_save) ... ok
+test_chronicle_real_jianan_and_famine (test_remake_refugees.Refugees.test_chronicle_real_jianan_and_famine) ... ok
+test_epidemic_and_displacement_pairs (test_remake_refugees.Refugees.test_epidemic_and_displacement_pairs) ... ok
+test_food_shortage_share_no_extra_charge_and_recovery (test_remake_refugees.Refugees.test_food_shortage_share_no_extra_charge_and_recovery) ... ok
+test_illness_even_at_full_protection_requires_the_camp (test_remake_refugees.Refugees.test_illness_even_at_full_protection_requires_the_camp) ... ok
+test_luoyang_calendar_receipt (test_remake_refugees.Refugees.test_luoyang_calendar_receipt) ... ok
+test_real_quake_ledger_and_replay (test_remake_refugees.Refugees.test_real_quake_ledger_and_replay) ... ok
+test_reject_tampered_transit_and_source_balance (test_remake_refugees.Refugees.test_reject_tampered_transit_and_source_balance) ... ok
+test_turn_commands_and_legacy (test_remake_refugees.Refugees.test_turn_commands_and_legacy) ... ok
+test_all_opening_ruler_portraits_use_dated_person_identity_and_fresh_rows (test_remake_session_cache.SessionPreviewCacheTests.test_all_opening_ruler_portraits_use_dated_person_identity_and_fresh_rows) ... ok
+test_cached_openings_do_not_rescan_other_scenarios (test_remake_session_cache.SessionPreviewCacheTests.test_cached_openings_do_not_rescan_other_scenarios) ... ok
+test_fresh_preview_containers_cannot_corrupt_cached_openings (test_remake_session_cache.SessionPreviewCacheTests.test_fresh_preview_containers_cannot_corrupt_cached_openings) ... ok
+test_preview_city_tiers_use_each_catalog_without_copying_economy_metadata (test_remake_session_cache.SessionPreviewCacheTests.test_preview_city_tiers_use_each_catalog_without_copying_economy_metadata) ... ok
+test_real_succession_renames_live_faction_and_portrait_without_rewriting_preview_or_identity (test_remake_session_cache.SessionPreviewCacheTests.test_real_succession_renames_live_faction_and_portrait_without_rewriting_preview_or_identity) ... ok
+test_repeated_current_views_and_save_roundtrip_keep_exact_state (test_remake_session_cache.SessionPreviewCacheTests.test_repeated_current_views_and_save_roundtrip_keep_exact_state) ... ok
+test_failed_commands_and_loads_keep_state_rng_revision_and_game_identity (test_remake_session_cache.SessionResponseReuseTests.test_failed_commands_and_loads_keep_state_rng_revision_and_game_identity) ... ok
+test_new_regular_load_and_idempotent_ai_generate_one_complete_view (test_remake_session_cache.SessionResponseReuseTests.test_new_regular_load_and_idempotent_ai_generate_one_complete_view) ... ok
+test_real_battle_receipt_survives_reuse_without_replaying_after_settlement_or_load (test_remake_session_cache.SessionResponseReuseTests.test_real_battle_receipt_survives_reuse_without_replaying_after_settlement_or_load) ... ok
+test_cache_never_evicts_active_game_and_is_bounded_at_two (test_remake_browser_runtime.BrowserRuntimeTests.test_cache_never_evicts_active_game_and_is_bounded_at_two) ... ok
+test_compact_previews_preserve_existing_state_view (test_remake_browser_runtime.BrowserRuntimeTests.test_compact_previews_preserve_existing_state_view) ... ok
+test_configuration_does_not_load_unlisted_or_mutate_caller_previews (test_remake_browser_runtime.BrowserRuntimeTests.test_configuration_does_not_load_unlisted_or_mutate_caller_previews) ... ok
+test_cross_scenario_load_retains_catalog_identity_and_rng (test_remake_browser_runtime.BrowserRuntimeTests.test_cross_scenario_load_retains_catalog_identity_and_rng) ... ok
+test_encoded_view_reuses_static_equipment_and_returns_detached_json (test_remake_browser_runtime.BrowserRuntimeTests.test_encoded_view_reuses_static_equipment_and_returns_detached_json) ... ok
+test_failed_commands_and_loads_keep_state_rng_revision_and_game (test_remake_browser_runtime.BrowserRuntimeTests.test_failed_commands_and_loads_keep_state_rng_revision_and_game) ... ok
+test_intact_old_save_and_corrupt_save_have_different_errors (test_remake_browser_runtime.BrowserRuntimeTests.test_intact_old_save_and_corrupt_save_have_different_errors) ... ok
+test_lazy_constructor_and_full_openings_without_catalog_rescan (test_remake_browser_runtime.BrowserRuntimeTests.test_lazy_constructor_and_full_openings_without_catalog_rescan) ... ok
+test_missing_download_and_wrong_catalog_never_replace_current_game (test_remake_browser_runtime.BrowserRuntimeTests.test_missing_download_and_wrong_catalog_never_replace_current_game) ... ok
+test_new_commands_and_save_bytes_match_local_campaign (test_remake_browser_runtime.BrowserRuntimeTests.test_new_commands_and_save_bytes_match_local_campaign) ... ok
+test_optional_campaign_id_round_trips_through_save_and_cached_view (test_remake_browser_runtime.BrowserRuntimeTests.test_optional_campaign_id_round_trips_through_save_and_cached_view) ... ok
+test_paid_city_allocation_and_precise_close_reach_the_real_worker_api (test_remake_browser_runtime.BrowserRuntimeTests.test_paid_city_allocation_and_precise_close_reach_the_real_worker_api) ... ok
+test_preview_and_march_reads_do_not_draw_rng_or_change_current_game (test_remake_browser_runtime.BrowserRuntimeTests.test_preview_and_march_reads_do_not_draw_rng_or_change_current_game) ... ok
+test_python_backend_is_forced_without_changing_host_environment (test_remake_browser_runtime.BrowserRuntimeTests.test_python_backend_is_forced_without_changing_host_environment) ... ok
+test_stale_completed_ai_retry_retains_domain_idempotency (test_remake_browser_runtime.BrowserRuntimeTests.test_stale_completed_ai_retry_retains_domain_idempotency) ... ok
+test_strict_json_shapes_numbers_duplicates_depth_and_size (test_remake_browser_runtime.BrowserRuntimeTests.test_strict_json_shapes_numbers_duplicates_depth_and_size) ... ok
+test_tactical_move_and_side_end_reach_the_domain_through_the_fixed_worker_api (test_remake_browser_runtime.BrowserRuntimeTests.test_tactical_move_and_side_end_reach_the_domain_through_the_fixed_worker_api) ... ok
+test_two_workers_have_independent_games_and_revisions (test_remake_browser_runtime.BrowserRuntimeTests.test_two_workers_have_independent_games_and_revisions) ... ok
+test_unknown_paths_methods_and_query_ambiguity_are_rejected (test_remake_browser_runtime.BrowserRuntimeTests.test_unknown_paths_methods_and_query_ambiguity_are_rejected) ... ok
+test_wire_previews_isolate_nested_routes_and_refresh_stale_tokens (test_remake_browser_runtime.BrowserRuntimeTests.test_wire_previews_isolate_nested_routes_and_refresh_stale_tokens) ... ok
+test_wire_previews_validate_every_reference_before_copying (test_remake_browser_runtime.BrowserRuntimeTests.test_wire_previews_validate_every_reference_before_copying) ... ok
+test_worker_buffer_preserves_exact_json_and_public_save_state (test_remake_browser_runtime.BrowserRuntimeTests.test_worker_buffer_preserves_exact_json_and_public_save_state) ... ok
+test_cached_packet_round_trips_optional_retirement_and_rule_changes (test_remake_view_transport.ViewTransportTests.test_cached_packet_round_trips_optional_retirement_and_rule_changes) ... ok
+test_changed_ice_requotes_effective_routes_even_at_same_saved_tick (test_remake_view_transport.ViewTransportTests.test_changed_ice_requotes_effective_routes_even_at_same_saved_tick) ... ok
+test_every_route_context_change_resends_quotes_and_hydrates_fully (test_remake_view_transport.ViewTransportTests.test_every_route_context_change_resends_quotes_and_hydrates_fully) ... ok
+test_full_and_cached_views_are_identical_after_real_commands (test_remake_view_transport.ViewTransportTests.test_full_and_cached_views_are_identical_after_real_commands) ... ok
+test_newly_founded_factions_are_dynamic_even_with_the_same_catalog_token (test_remake_view_transport.ViewTransportTests.test_newly_founded_factions_are_dynamic_even_with_the_same_catalog_token) ... ok
+test_quote_cache_ignores_only_fields_that_do_not_change_routes (test_remake_view_transport.ViewTransportTests.test_quote_cache_ignores_only_fields_that_do_not_change_routes) ... ok
+test_runtime_legacy_and_compact_paths_preserve_raw_saves_rng_and_errors (test_remake_view_transport.ViewTransportTests.test_runtime_legacy_and_compact_paths_preserve_raw_saves_rng_and_errors) ... ok
+test_runtime_version_change_refreshes_shared_scenarios_and_leaves_saves_intact (test_remake_view_transport.ViewTransportTests.test_runtime_version_change_refreshes_shared_scenarios_and_leaves_saves_intact) ... ok
+test_scenario_switch_and_unknown_cache_resend_static_catalog (test_remake_view_transport.ViewTransportTests.test_scenario_switch_and_unknown_cache_resend_static_catalog) ... ok
+test_shared_bytes_keep_the_complete_legacy_response_available (test_remake_view_transport.ViewTransportTests.test_shared_bytes_keep_the_complete_legacy_response_available) ... ok
+test_shared_scenarios_are_independent_of_scenario_catalogs_and_resend_on_a_stale_token (test_remake_view_transport.ViewTransportTests.test_shared_scenarios_are_independent_of_scenario_catalogs_and_resend_on_a_stale_token) ... ok
+test_unknown_or_evicted_tokens_resend_static_data_without_losing_dynamic_people (test_remake_view_transport.ViewTransportTests.test_unknown_or_evicted_tokens_resend_static_data_without_losing_dynamic_people) ... ok
+test_audit_caps_and_failed_delivery (test_remake_http_server.HTTPBoundaryTests.test_audit_caps_and_failed_delivery) ... ok
+test_body_deadline_releases_idle_and_trickling_clients (test_remake_http_server.HTTPBoundaryTests.test_body_deadline_releases_idle_and_trickling_clients) ... ok
+test_cross_site_links_only_open_the_static_top_level_shell (test_remake_http_server.HTTPBoundaryTests.test_cross_site_links_only_open_the_static_top_level_shell) ... ok
+test_framing_and_ambiguous_json_never_reach_commands (test_remake_http_server.HTTPBoundaryTests.test_framing_and_ambiguous_json_never_reach_commands) ... ok
+test_gzip_negotiation_and_save_bytes (test_remake_http_server.HTTPBoundaryTests.test_gzip_negotiation_and_save_bytes) ... ok
+test_observer_negotiation_preserves_revision_and_legacy_reads (test_remake_http_server.HTTPBoundaryTests.test_observer_negotiation_preserves_revision_and_legacy_reads) ... ok
+test_pkce_entry_does_not_log_auth_codes_or_expose_state (test_remake_http_server.HTTPBoundaryTests.test_pkce_entry_does_not_log_auth_codes_or_expose_state) ... ok
+test_read_only_march_preview_requires_unambiguous_current_query (test_remake_http_server.HTTPBoundaryTests.test_read_only_march_preview_requires_unambiguous_current_query) ... ok
+test_shutdown_waits_for_an_admitted_transaction (test_remake_http_server.HTTPBoundaryTests.test_shutdown_waits_for_an_admitted_transaction) ... ok
+test_static_revalidation_and_symlink_allowlist (test_remake_http_server.HTTPBoundaryTests.test_static_revalidation_and_symlink_allowlist) ... ok
+test_transfer_preview_posts_a_read_only_revision_bound_selection (test_remake_http_server.HTTPBoundaryTests.test_transfer_preview_posts_a_read_only_revision_bound_selection) ... ok
+test_untrusted_requests_are_rejected_before_state_access (test_remake_http_server.HTTPBoundaryTests.test_untrusted_requests_are_rejected_before_state_access) ... ok
+test_valid_slow_body_gets_a_fresh_response_timeout (test_remake_http_server.HTTPBoundaryTests.test_valid_slow_body_gets_a_fresh_response_timeout) ... ok
+test_versioned_assets_keep_the_static_allowlist_and_etag_contract (test_remake_http_server.HTTPBoundaryTests.test_versioned_assets_keep_the_static_allowlist_and_etag_contract) ... ok
+test_worker_admission_and_idle_header_timeout_are_bounded (test_remake_http_server.HTTPBoundaryTests.test_worker_admission_and_idle_header_timeout_are_bounded) ... ok
+test_real_game_save_load_gzip_and_shutdown_audit (test_remake_http_server.HTTPGameIntegrationTests.test_real_game_save_load_gzip_and_shutdown_audit) ... ok
+test_all_runtime_game_errors_have_a_japanese_translation (test_remake_message_locales.MessageLocaleTests.test_all_runtime_game_errors_have_a_japanese_translation) ... ok
+
+----------------------------------------------------------------------
+Ran 91 tests in 109.507s
+
+OK
+routes {'land': 327, 'sea': 71, 'river': 87}
+monthly danyang 4602 9204
+march 100 11
+march 200 6
+march 73 15
+canal danyang 35600 {'gold': 128, 'grain': 6904, 'reserves': 99} {'gold': 128, 'grain': 5480, 'reserves': 99}
+jianan wei 1860809 744324 {'wei': (131000, 91700), 'yingchuan': (137200, 96040), 'henan': (78200, 54740), 'nanyang': (75300, 52710)}
+jianan observer 1860809 744324 {'wei': (131000, 91700), 'yingchuan': (137200, 96040), 'henan': (78200, 54740), 'nanyang': (75300, 52710)}
+shipment mixed poyang {'grain': 2046, 'gold': 85, 'reserves': 0, 'treasure': 0} 4 {'gold': 85, 'grain': 1727, 'reserves': 0, 'treasure': 0}
+local mixed 6343
+shipment gold poyang {'grain': 0, 'gold': 85, 'reserves': 0, 'treasure': 0} 4 {'gold': 85, 'grain': 0, 'reserves': 0, 'treasure': 0}
+local gold 6834
+shipment regional yuzhang {'gold': 0, 'grain': 2231, 'reserves': 0, 'treasure': 0} 5 {'gold': 0, 'grain': 1863, 'reserves': 0, 'treasure': 0}
+HTTP state transport: identity=22307975 bytes, gzip=3658822 bytes

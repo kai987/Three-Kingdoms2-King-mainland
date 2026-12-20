@@ -162,7 +162,8 @@ class BrowserRuntime:
                 return self.session.preview_city(args['scenario'], args['city'])
             if url.path == '/api/march-config':
                 args = self._query(url, ('scenario',))
-                return config_for(self._catalog(args['scenario']).data)
+                self._catalog(args['scenario'])
+                return config_for(self.session.march_catalog(args['scenario']).data)
             if url.path == '/api/map-military':
                 return self.session.military_map(**self._query(url, ('revision',)))
             if url.path == '/api/march-preview':

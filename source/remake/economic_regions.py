@@ -40,4 +40,9 @@ CITY_REGION = {city: group for group, keys in _GROUPS.items() for city in keys.s
 
 
 def region(city_id):
-    return CITY_REGION.get(city_id, 'unassigned')
+    if city_id in CITY_REGION:
+        return CITY_REGION[city_id]
+    from .world_sites import SITES
+    if city_id in SITES:
+        return 'northwest' if SITES[city_id][-1]=='X' else 'overseas'
+    return 'unassigned'

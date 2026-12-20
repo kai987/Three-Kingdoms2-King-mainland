@@ -1,6 +1,8 @@
 """Atomic scenario switching. Failed new/load requests retain the current game."""
+from copy import deepcopy
 from threading import RLock
-from . import city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from .view_transport import encoding
+from . import world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import city_names,map_names,presentation,faction_colors
 from .city_economy import (frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -114,6 +116,22 @@ class CampaignSession:
         # Before a campaign starts, income depends only on the selected
         # catalog and the current default grain rules. Live views use state.
         self._opening_incomes={}
+        data=self.game.catalog.data
+        self._world_pack=(world_campaign.additions(data) if world_campaign.supports(data) else None)
+        self._world_catalog=None
+
+    def world_catalog(self, base):
+        # Opening details, new game and reload share only immutable geography.
+        # A different scenario or a lab speed change invalidates the cache.
+        if self._world_pack is None or not world_campaign.supports(base.data):
+            raise GameError('请选择有效的战役。')
+        if not self._world_catalog or self._world_catalog.sha256 != world_campaign.identity(base.sha256):
+            self._world_catalog=world_campaign.expand(base,self._world_pack)
+        return self._world_catalog
+
+    def march_catalog(self, scenario):
+        current=self.game.catalog
+        return current if scenario==current.data['id'] else self.catalogs.get(scenario)
 
     @property
     def revision(self): return self.game.revision
@@ -248,6 +266,8 @@ class CampaignSession:
         result['catalog']['travel_hazards']=self.game.catalog.data.get('travel_hazards')
         for field in ('added_city_ids','regional_roads','river_routes','city_label_offsets','city_history'):
             result['catalog'][field]=self.game.catalog.data.get(field,[] if field in ('added_city_ids','regional_roads','river_routes') else {})
+        result['catalog']['world_pack']=self._world_pack if encoding() else deepcopy(self._world_pack)
+        result['catalog']['full_world']=bool(self.game.catalog.data.get('full_world'))
         result['catalog']['scenarios']=self._scenario_previews()
         return result
 
@@ -310,7 +330,12 @@ class CampaignSession:
                 scenario=payload.get('scenario',self.game.catalog.data['id'])
                 if not isinstance(scenario,str) or scenario not in self.catalogs:raise GameError('请选择有效的战役。')
                 if type(revision) is not int or revision!=self.revision:raise GameError('进度已更新。',409)
-                candidate=Campaign(self.catalogs[scenario], record_journal=self.record_journal);candidate.revision=self.revision
+                full=payload.get('full_world',False)
+                if type(full) is not bool:
+                    raise GameError('操作参数无效。')
+                base=self.catalogs[scenario]
+                candidate=Campaign(self.world_catalog(base) if full else base, record_journal=self.record_journal)
+                candidate.revision=self.revision
                 result=candidate.command(kind,payload,revision)
                 self.game=candidate
             else:result=self.game.command(kind,payload,revision)
@@ -324,7 +349,10 @@ class CampaignSession:
         with self.lock, grain_units.using():
             if not isinstance(scenario,str) or scenario not in self.catalogs:
                 raise GameError('请选择有效的战役。')
-            c=self.catalogs[scenario];d=c.data
+            c=self.catalogs[scenario]
+            if isinstance(city,str) and city in world_campaign.SITES:
+                c=self.world_catalog(c)
+            d=c.data
             if not isinstance(city,str) or city not in d['active_cities']:
                 raise GameError('请选择本剧本开放的城池。')
             officers=[]
@@ -521,7 +549,10 @@ class CampaignSession:
             if not isinstance(scenario, str) or scenario not in self.catalogs:
                 verified_save_content(save)
                 raise GameError('存档所属战役不可用，进度未改变。')
-            candidate=Campaign(self.catalogs[scenario], record_journal=self.record_journal);candidate.revision=self.revision
+            base=self.catalogs[scenario]
+            full=save.get('catalog_sha256')==world_campaign.identity(base.sha256)
+            candidate=Campaign(self.world_catalog(base) if full else base, record_journal=self.record_journal)
+            candidate.revision=self.revision
             result=candidate.load_save(save,revision)
             self.game=candidate
             return self._decorate_view(result)

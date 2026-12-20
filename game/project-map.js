@@ -11,7 +11,12 @@
   return [projection.origin[0]+k*Math.cos(n)*Math.sin(axis),
           projection.origin[1]-k*(c*Math.sin(n)-s*Math.cos(n)*Math.cos(axis))];
  }
+ const frontier=root.GameWorldChart;
+ for(const [id,ll] of Object.entries(frontier?.sites||{})){
+  cities[id]=project(...ll).map(n=>+n.toFixed(3));
+ }
  function point(pair){
+  if(pair[0]>=2000)return project(72+(pair[0]-2000)/26,50-pair[1]/30).map(n=>+n.toFixed(3));
   const known=anchors[pair.join(' ')];
   if(known)return known;
   const [x,y]=pair;
@@ -76,7 +81,7 @@
  }
  const drawn=new Map();
  const write=pts=>'M'+pts.map(p=>p.join(' ')).join('L');
- for(const [key,pts] of Object.entries(paths)){
+ for(const [key,pts] of Object.entries({...paths,...frontier?.coast})){
   const [a,b]=key.split(':');
   drawn.set(key,write(pts));
   drawn.set(b+':'+a,write(pts.slice().reverse()));
@@ -91,6 +96,22 @@
     drawn.set(u.join(' ')+':'+v.join(' '),write(pts));
    }
   }
+ }
+ // Same static survey for opening, inspection, march preview and reverse travel.
+ let registered=false;
+ function registerWorld(pack){
+  if(registered||!pack)return;
+  for(const row of [...pack.regional_roads,...pack.sea_routes]){
+   for(const [i,{points}] of row.draw.entries()){
+    const line=points.map(point);
+    if(i===0)line[0]=cities[row.from];
+    if(i===row.draw.length-1)line[line.length-1]=cities[row.to];
+    const a=points[0].join(' '),b=points.at(-1).join(' ');
+    drawn.set(a+':'+b,write(line));
+    drawn.set(b+':'+a,write(line.slice().reverse()));
+   }
+  }
+  registered=true;
  }
  function stroke(piece){
   if(!piece)return '';
@@ -132,6 +153,6 @@
  }
  root.GameMapLabelCosts={width:338,height:256,step:4,runs:atlas.labels};
  root.GameMapRelief={width:676,height:512,step:2,runs:atlas.districts};
- root.GameMapRegistration=Object.freeze({position,path,bed,seaPath,applyDivides,labelCost:base.labelCost,
+ root.GameMapRegistration=Object.freeze({registerWorld,position,path,bed,seaPath,applyDivides,labelCost:base.labelCost,
   sourcePosition:base.position,point,wharf,project,layout,...layout(cities),units:projection.units});
 })(globalThis);

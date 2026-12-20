@@ -2,6 +2,13 @@
   "schema": "tk2-browser-cases-v1",
   "cases": [
     {
+      "id": "world-campaign",
+      "title": "World campaign toggles districts, includes foreign routes and restores the expanded save",
+      "groups": ["map", "save", "scenarios"],
+      "scenario_ids": ["mainland190-01", "mainland208-10"],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "transport-coordination",
       "title": "new campaigns select the latest experiments and localize the observer transport ledger",
       "groups": [

@@ -1,0 +1,128 @@
+"""Opt-in world, real strategic routes and seasonal flood settlement."""
+from pathlib import Path
+from unittest import TestCase
+from unittest.mock import patch
+
+from remake import epidemics, grain_units, refugees, road_disasters, world_campaign
+from remake.errors import GameError
+from remake.session import CampaignSession
+from remake.strategic_ai import StrategicAI
+from test_remake_historical_disasters import campaign
+from test_remake_refugees import people
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class WorldCampaign(TestCase):
+    def session(self):
+        return CampaignSession([ROOT/'game/data/campaigns/190-01.json'], record_journal=False)
+
+    def test_two_graphs_with_one_scenario_and_cache_isolation(self):
+        s = self.session()
+        base = s.game.catalog
+        opts = dict(seed=2026, faction='shi_xie', disaster_rules_version=18)
+        preview = s.view()['catalog']
+        preview['world_pack']['cities'][0]['name'] = 'changed'
+        s.command('new', opts, 0)
+        ordinary = s.export_save(compact=True)
+        with patch.object(world_campaign, 'expand', wraps=world_campaign.expand) as expand:
+            s.preview_city(base.data['id'], 'shule')
+            result = s.command('new', dict(opts, full_world=True), s.revision)
+            full = s.game.catalog
+            self.assertIs(s.march_catalog(base.data['id']), full)
+            self.assertNotEqual(full.data['travel_rules']['geometry_sha256'],
+                                base.data['travel_rules']['geometry_sha256'])
+            self.assertEqual(full.map_cities['yueban']['name'], '悅般國')
+            self.assertEqual(set(s.game.state.cities)-set(base.data['active_cities']), set(world_campaign.SITES))
+            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 42)
+            self.assertTrue(result['catalog']['full_world'])
+            with grain_units.using(s.game.state), s.game._strategy_routes():
+                ai = StrategicAI(s.game, s.game.state)
+                for a,b,kind,_ in world_campaign.ROUTES:
+                    for start,end in ((a,b),(b,a)):
+                        city = s.game.state.cities[start]
+                        self.assertIn(end, {c.id for c in ai.neighbors(city)})
+                        # Panpan–Langyaxiu has both a coastal sailing and an inland road.
+                        mode = 'sea' if kind=='sea' else 'land'
+                        quote = s.game._travel_path(s.game.state,start,end,'shi_xie',mode,adjacent=True)
+                        self.assertEqual(quote['path'],[start,end])
+                        self.assertGreater(quote['days'],0)
+                        self.assertEqual(quote['modes'],[mode])
+                        self.assertEqual(quote['routes'][0]['id'],f'{a}:{b}:{mode}')
+            officer = s.game.state.cities['rinan'].roster.officer_ids[0]
+            s.command('depart',dict(source='rinan',target='linyi',officers=[officer]),s.revision)
+            expanded = s.export_save(compact=True)
+            s.load_save(ordinary,s.revision)
+            self.assertIs(s.march_catalog(base.data['id']),base)
+            self.assertNotIn('linyi',s.game.state.cities)
+            with self.assertRaises(GameError):
+                s.command('new',dict(opts,full_world='1'),s.revision)
+            self.assertEqual(s.export_save(compact=True),ordinary)
+            s.load_save(expanded,s.revision)
+            self.assertEqual(s.export_save(compact=True),expanded)
+            self.assertEqual(s.game.state.extension['travel']['marches'][0]['target'],'linyi')
+            self.assertEqual(expand.call_count,1)
+        self.assertNotIn('linyi',base.map_cities)
+        self.assertNotIn('linyi',base.data['city_coordinates'])
+
+    def test_ai_dispatch_arrival_and_occupation_after_resume(self):
+        s = self.session()
+        s.command('new',dict(faction='observer',seed=2026,full_world=True,disaster_rules_version=18),0)
+        self.assertEqual(s.game.state.cities['linyi'].owner,'neutral')
+        for turn in range(2,5):
+            s.command('observe_turn',{},s.revision)
+            t = s.game.state
+            self.assertEqual(t.turn,turn)
+            orders = [m for m in t.extension['travel']['marches'] if m['target']=='linyi']
+            self.assertEqual([m['source'] for m in orders],['rinan'] if turn<4 else [])
+            self.assertEqual(t.cities['linyi'].owner,'neutral' if turn<4 else 'shi_xie')
+            copy = s.export_save(compact=True)
+            s.load_save(copy,s.revision)
+            self.assertEqual(copy,s.export_save(compact=True))
+        self.assertTrue(s.game.state.cities['linyi'].roster.officer_ids)
+
+
+class FloodSettlement(TestCase):
+    def test_grade_probability_boundaries_and_one_draw(self):
+        case = campaign('208-10', version=18)
+        t = case.session.game.state
+        key = 'henan'
+        t.turn, t.day = 2,11
+        t.extension['facilities']['cities'][key]['preparedness'] = 100
+        for grade,risk in enumerate((500,1250,2400),1):
+            t.extension['road_disasters']['regional']['history'] = [
+                dict(turn=1,hits={key:{'flood':grade}}),dict(turn=2,hits={})]
+            self.assertEqual(epidemics.background(t),{key:risk})
+            for draw, expected in [(risk//2,False),(risk//2-1,True)]:
+                with patch.object(epidemics,'_draw',return_value=draw) as rng:
+                    epidemics._seed(case.session.game,t,epidemics.sites(t))
+                self.assertEqual(sum(c.args[1:]==(key,'entry') for c in rng.call_args_list),1)
+                row=epidemics.sites(t).pop(key,None)
+                self.assertEqual(row and row['cause'] or None, 'flood' if expected else None)
+        t.extension['city_development']['cities'][key]['population'] = 0
+        self.assertNotIn(key,epidemics.background(t))
+
+    def test_weather_grades_compound_and_conservation(self):
+        for kind in refugees.SEASONAL_EVACUATION:
+            a,b,c = [refugees.weather_rate({kind:n},True) for n in (1,2,3)]
+            self.assertTrue(0<a<b<c)
+        joint = {'flood':3,'typhoon':3}
+        self.assertEqual(refugees.weather_rate(joint,False),300)
+        self.assertEqual(refugees.weather_rate(joint,True),1352)
+        self.assertEqual(refugees.weather_rate({k:3 for k in refugees.SEASONAL_EVACUATION},True),1500)
+        for seat in ('wei','observer'):
+            case = campaign('208-10',seat,version=18)
+            game = case.session.game
+            t = game.state
+            key = 'henan'
+            town = t.extension['city_development']['cities'][key]
+            town['population'] = 100000
+            t.extension['facilities']['cities'][key]['preparedness'] = 0
+            before = people(t)
+            with patch.object(refugees,'displace',wraps=refugees.displace) as transfer:
+                refugees.advance(game,t,{key:joint})
+                road_disasters.settle(game,t)  # guarded phase already complete
+                transfer.assert_called_once_with(t,key,'weather',13500)
+            self.assertEqual(town['population'],86500)
+            self.assertEqual(people(t),before)
+            self.assertEqual(refugees.share(town['population'],800),6900)

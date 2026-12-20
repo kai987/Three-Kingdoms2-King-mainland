@@ -276,14 +276,19 @@
  }
 
  function geography(relief){
-  let grid,key,result,wide;
+  let grid,key,result,wide,expanded,extraKey;
   return (sites,world)=>{
    const extent=world.projection==='eqc'&&globalThis.GameMapExtent;
    grid??=unpack(relief);
    if(!extent&&(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step))return null;
    // Only changes to the ordered campaign sites invalidate the partition.
    // The view can reshape its outlines but cannot add land to a district.
-   const survey=extent?sites.map(([id])=>[id,...globalThis.GameMapGeography.cities[id]]):sites;
+   // Frontier seats are appended, outside the regional relief raster. They
+   // must never reseed or change the original administrative partition.
+   const districts=extent&&globalThis.GameWorldChart?.districts;
+   const cut=districts?sites.findIndex(([id])=>districts[id]):-1;
+   const core=cut<0?sites:sites.slice(0,cut);
+   const survey=extent?core.map(([id])=>[id,...globalThis.GameMapGeography.cities[id]]):core;
    const signature=JSON.stringify(survey);
    if(signature!==key){
     const zones=partition(grid,survey,surveyHints(grid,survey));
@@ -292,12 +297,20 @@
     result={...mesh,zones,grid,areas:landAreas(grid,zones,survey),provinces,
      provincePath:provinceLines(mesh.edges,provinces)};
     key=signature;
-    wide=null;
+    wide=expanded=null;
    }
    if(!extent)return result;
    wide??={...result,survey,provincePath:extent.convert(result.provincePath),paths:result.paths.map(extent.convert),
     edges:result.edges.map(edge=>({...edge,d:extent.convert(edge.d)}))};
-   return wide;
+   if(cut<0)return wide;
+   const extra=sites.slice(cut).map(([id])=>id),ids=extra.join(':');
+   if(!expanded||ids!==extraKey){
+    const areas=new Map(wide.areas);
+    for(const id of extra)areas.set(id,districts[id][1]);
+    expanded={...wide,areas,paths:wide.paths.concat(extra.map(id=>districts[id][0]))};
+    extraKey=ids;
+   }
+   return expanded;
   };
  }
 

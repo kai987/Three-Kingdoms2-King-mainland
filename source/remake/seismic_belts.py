@@ -342,7 +342,8 @@ def survey(coords, cities, lines, shock):
 @lru_cache(maxsize=1)
 def _anchors(catalog):
     return tuple((x, y, *catalog.map_cities[key]['position'])
-                 for key, (x, y) in catalog.data['city_coordinates'].items())
+                 for key, (x, y) in catalog.data['city_coordinates'].items()
+                 if not catalog.map_cities[key].get('world_site'))
 
 
 @lru_cache(maxsize=32)

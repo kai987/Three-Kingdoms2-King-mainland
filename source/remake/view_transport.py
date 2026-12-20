@@ -12,7 +12,7 @@ VIEW_CACHE_REQUEST = re.compile(
     rf'(?P<legacy>{_VIEW_TOKEN})|scenarios-v1\|(?P<view>{_VIEW_TOKEN})\|(?P<scenarios>(?:[a-f0-9]{{64}})?)')
 
 SCHEMA = 'tk2-view-v1'
-STATIC_FIELDS = frozenset(('title', 'links', 'calendar_rules',
+STATIC_FIELDS = frozenset(('world_pack', 'full_world', 'title', 'links', 'calendar_rules',
     'difficulties', 'notes', 'library_count', 'coverage', 'tactics',
     'map_presentation', 'road_additions', 'world',
     'scenario_id', 'faction_colors', 'sea_routes', 'travel_hazards',

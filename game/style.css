@@ -477,6 +477,10 @@ scrollbar-gutter:stable
 .setup-content>*{flex-shrink:0}
 .setup-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .setup-scenario{grid-column:1/-1}
+.world-option{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid currentColor;cursor:pointer}
+.world-option:has(:checked){background:#ffdc8a;color:#30200e;box-shadow:inset 4px 0 #95551f}
+.world-option input{width:20px;height:20px;flex:none;margin:0;accent-color:#795016}
+.world-option small{display:block;font-size:13px;line-height:1.5;margin-top:3px}
 #inspector.setup-menu>.actions{margin:0;padding-top:12px;border-top:2px solid #000;grid-template-columns:1fr 1fr}
 #inspector.setup-menu>.actions>:only-child{grid-column:1/-1}
 #inspector.setup-menu>.actions:has(#begin-observation)>#cancel-setup{grid-column:1/-1}
@@ -1849,6 +1853,7 @@ body[data-map-screen]:not([data-map-panel=""]) #district-bar{display:none}
  border:0;border-radius:2px;background:transparent;color:#ffdfa2;padding:4px 8px;min-height:32px;
  font:600 15px/1.2 "Songti TC","Hiragino Mincho ProN",serif;letter-spacing:.04em;cursor:pointer
 }
+#world-map[data-full-world] .extent-marks,.projection-tools button[hidden]{display:none}
 .projection-tools button{display:flex;align-items:center;gap:5px}
 .projection-tools select{border-left:1px solid #a28b5a;color:#fff4da;max-width:7.5em}
 .projection-tools option{background:#132824}

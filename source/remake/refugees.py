@@ -17,6 +17,25 @@ EVACUATION = {
 }
 
 
+# Seasonal rules. One household can leave only once even under compound
+# hazards. Rates refer to the population still living in the city this turn.
+SEASONAL_EVACUATION = {
+    'flood': (50, 250, 800), 'typhoon': (40, 180, 600), 'drought': (30, 130, 450),
+    'locust': (25, 100, 350), 'snow': (15, 70, 220), 'cold': (10, 50, 180),
+    'dust': (10, 40, 150), 'hail': (10, 35, 120), 'frost': (10, 35, 120),
+}
+
+
+def weather_rate(kinds, seasonal):
+    if not seasonal:
+        return max((EVACUATION[k][n-1] for k,n in kinds.items() if k in EVACUATION), default=0)
+    remaining = 10000
+    for kind, rates in SEASONAL_EVACUATION.items():
+        if kind in kinds:
+            remaining = remaining * (10000-rates[kinds[kind]-1]) // 10000
+    return min(1500, 10000-remaining)
+
+
 def causes(state):
     from . import epidemics
     return (*CAUSES, 'epidemic') if epidemics.impacts(state) else CAUSES
@@ -48,8 +67,9 @@ def after_battle(state, battle):
 
 
 def _weather(state, hits):
+    seasonal = seismic_belts.seasonal(state)
     for key, kinds in hits.items():
-        rate = max((EVACUATION[k][n-1] for k,n in kinds.items() if k in EVACUATION), default=0)
+        rate = weather_rate(kinds, seasonal)
         if rate:
             protection = state.extension['facilities']['cities'][key]['preparedness']
             rate = rate * (100-protection*2//3) // 100

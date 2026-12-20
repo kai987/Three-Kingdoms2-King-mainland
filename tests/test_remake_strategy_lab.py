@@ -177,7 +177,7 @@ class SeasonalTests(TestCase):
         state.extension['facilities']['cities'][key]['preparedness'] = 100
         state.extension['road_disasters']['regional']['history'] = [
             dict(turn=3,hits={key:{'flood':3}}),dict(turn=4,hits={})]
-        self.assertEqual(epi.background(state)[key],690)
+        self.assertEqual(epi.background(state)[key],2490)
         with patch.object(epi,'_draw',return_value=100) as draw, patch.object(
                 city_economy,'stationed_troops',wraps=city_economy.stationed_troops) as scan:
             epi._seed(game,state,epi.sites(state))

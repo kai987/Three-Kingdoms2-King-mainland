@@ -708,7 +708,7 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE, *
                         raise GameError('行军查询参数无效。')
                     if set(query) != {'scenario'} or len(query['scenario']) != 1:
                         raise GameError('行军查询参数无效。')
-                    catalog = game.catalogs.get(query['scenario'][0])
+                    catalog = game.march_catalog(query['scenario'][0])
                     if catalog is None:
                         raise GameError('未找到这个剧本。')
                     from remake.march_core import config_for
@@ -875,6 +875,7 @@ def main():
               '/map-corridors.js': ('map-corridors.js', 'text/javascript; charset=utf-8'),
               '/map-registration.js': ('map-registration.js', 'text/javascript; charset=utf-8'),
               '/map-geography.js': ('map-geography.js', 'text/javascript; charset=utf-8'),
+              '/world-chart.js': ('world-chart.js', 'text/javascript; charset=utf-8'),
               '/project-map.js': ('project-map.js', 'text/javascript; charset=utf-8'),
               '/map-geo-bridges.js': ('map-geo-bridges.js', 'text/javascript; charset=utf-8'),
               '/assets/map-geographic-preview.webp': ('assets/map-geographic-preview.webp', 'image/webp'),
