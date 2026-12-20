@@ -2009,7 +2009,9 @@ for name,turn in [('194-06',4),('208-10',7),('217-07',13)]:
   await expect(detail).toContainText(['+14','−3 / −3 / −3','人口減少'][i]);
   if(!i)await page.screenshot({path:testInfo.outputPath('famine.png'),scale:'css',animations:'disabled'});
   await modal.locator('[data-locate]').click();
-  await expect(page.locator('[data-disaster-city='+city+']')).toHaveAttribute('data-symbol','chronicle');
+  const located=page.locator('[data-disaster-city='+city+']');
+  await expect(located).toHaveAttribute('data-symbol','chronicle');
+  await expect(located).toBeInViewport();
   expect(await tacticalSave(page)).toEqual(before);
  }
 });

@@ -39,3 +39,10 @@ node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tool
 regression.list 涵蓋 204 項定向測試，全部通過（349.601 秒）。本機瀏覽器分三輪重跑。首輪 18 項中 10 項通過，第二輪重測 8 項並加入絕收復原，9 項中 7 項通過，最後重測襄陽座標和郡名兩項均通過。browser.list 列出 19 個不同場景。校準既有路程、合法通行和疆域名稱時保留到達、退回、資源守恆與城址別名檢查。舊運輸存檔和原索引維持原樣，當前地圖的命令與到達旬另存在 map-224.json。
 
 cleanup.txt 記錄五份本機舊靜態網站產物的工作目錄名、工作樹提交、建置提交、檔案數、位元組及清理前清單摘要。共 25,761 個檔案、3,413,397,363 位元組。僅移除可再建置的產物，保留工作樹、來源、原始素材、存檔與驗收紀錄。
+
+[候選 858751cd 的全量驗證](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/50624273457)在觸控瀏覽器的歷史災情定位失敗。以手機尺寸本機重現後，為選中城市的單一圖標補上斜向空位搜尋，並追加圖標須在可視範圍內的斷言。以同一份網頁建置複查 194、208、217 年的定位及存檔。觸控和桌面 Chromium 都通過。
+
+```sh
+node tests/test_remake_map_disasters.cjs
+node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tools/browser-tests/playwright.config.mjs --workers=1 --grep 'Map 1[.]6 links'
+```

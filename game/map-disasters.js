@@ -520,6 +520,16 @@
       }
      }
      spot=candidates.find(([a,b])=>clear(x*scale+a,y*scale+b,w+1,h+1));
+     // Only the requested city needs the denser search. On a narrow map
+     // the remaining clear space can lie diagonally between the usual lanes.
+     if(!spot&&pass&&id===selected){
+      for(let r=32;r<=144&&!spot;r+=8){
+       for(let i=0;i<32;i++){
+        const angle=i*Math.PI/16,a=Math.round(r*Math.sin(angle)),b=-Math.round(r*Math.cos(angle));
+        if(clear(x*scale+a,y*scale+b,w+1,h+1)){spot=[a,b];break;}
+       }
+      }
+     }
     }
     if(!spot)continue; // The complete list remains accessible at every scale.
     const [a,b]=spot;
