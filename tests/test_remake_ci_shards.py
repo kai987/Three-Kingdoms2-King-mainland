@@ -102,7 +102,10 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertCountEqual(entries, expected)
         self.assertCountEqual(entries[:10], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 6)])
         self.assertCountEqual(entries[:8], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 5)])
-        self.assertIn('      max-parallel: 8\n', rules)
+        replay = workflow.split('  campaign-soak-replay:\n', 1)[1].split('  campaign-soak:\n', 1)[0]
+        self.assertIn('      max-parallel: 7\n', rules)
+        self.assertIn('      max-parallel: 3\n', replay)
+        self.assertEqual(entries[7], ('python', '4'))
         self.assertIn('--workers 2', rules)
         self.assertIn("fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4]' || '[1,2,3]')", workflow)
         self.assertIn('--shards 6', rules)

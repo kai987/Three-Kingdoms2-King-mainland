@@ -212,11 +212,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}
     strategy:
-      # Leave runner capacity for browser shards while the build finishes.
-      max-parallel: 8
+      # Leave room for eight browsers, three replays, source checks and WASM.
+      max-parallel: 7
       fail-fast: false
       matrix:
-        # Start the four long shards per backend before their two smaller jobs.
+        # Queue the four long shards per backend before their two smaller jobs.
         include:
           - {backend: rust, shard: 2}
           - {backend: rust, shard: 4}
@@ -273,8 +273,8 @@ jobs:
     # Keep every turn and seed; budget the complete replay instead of trimming it.
     timeout-minutes: 40
     strategy:
-      # Leave runner capacity for browser shards while the build finishes.
-      max-parallel: 4
+      # Reserve the browser slots even when native rules finish first.
+      max-parallel: 3
       fail-fast: false
       matrix:
         include:
