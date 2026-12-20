@@ -38,9 +38,11 @@ if(fs.existsSync(metadata)){
  assert.equal(crossings['anding:shuofang']?.length,1,'Anding–Shuofang crosses the Yellow River once');
  for(const road of ['shuofang:wuyuan','wuyuan:yunzhong'])
   assert.deepEqual(crossings[road],[],'The northern frontier road stays out of the river');
- const fenCrossings=crossings['yanmen:yunzhong'].map(id=>data.bridges[id].center);
- assert.equal(fenCrossings.length,1,'Yunzhong–Yanmen crosses the Fen River once');
- assert(Math.hypot(fenCrossings[0][0]-706,fenCrossings[0][1]-120)<3,'The bridge is at the upper Fen River');
+ const northern=crossings['yanmen:yunzhong'].map(id=>data.bridges[id].center);
+ assert.equal(northern.length,2,'Yunzhong–Yanmen crosses the Dahei and upper Fen once each');
+ for(const [name,x,y] of [['Dahei',674,73],['Fen',693,111]]){
+  assert.equal(northern.filter(([u,v])=>Math.hypot(u-x,v-y)<3).length,1,name);
+ }
  assert(data.audit.baked_bridges>0);assert(data.audit.dynamic_bridge_paths>0);
 }
 console.log('map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed');

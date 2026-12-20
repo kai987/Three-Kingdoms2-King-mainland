@@ -109,7 +109,11 @@ class RiverRouteTests(unittest.TestCase):
                     owner = 'wei'
                 game.command('new', dict(faction=owner, seed=2026), 0)
                 if chapter == '188-06':
-                    game.state.extension['diplomacy']['treaties']['han_sui|song_jian'] = 10
+                    treaties = game.state.extension['diplomacy']['treaties']
+                    treaties['han_sui|song_jian'] = 10
+                    self.assertIsNone(game._travel_path(game.state, origin, destination, owner,
+                                                        'river', adjacent=True))
+                    treaties['dong_zhuo|han_sui'] = 10
                 args = game.state, origin, destination, owner
                 quote = game._travel_path(*args, 'river', adjacent=True)
                 self.assertIsNotNone(quote)

@@ -3,6 +3,7 @@
 'use strict';
 (function(root){
  const pins={
+  guangling:[[1097,387],[1066,386]],
   hedong:[[657,385],[650,308]],
   henei:[[666,301],[732,306]],
   xiangyang:[[764,403],[707,437]],
@@ -132,7 +133,9 @@
  // Published campaigns retain the canonical port and travel time. Move
  // each visual endpoint on both sides of the sea/land transfer.
  const harbours={'1112 208':'1113 205','1048 233':'1047 229','1283 201':'1283 203','552 868':'567 921','1120 688':'1132 696','1134 925':'1132 923',
-   '796 824':'743 779','716 852':'709 835','532 844':'532 842','452 876':'455 879','763 432':'710 426'};
+   '796 824':'743 779','716 852':'709 835','532 844':'532 842','452 876':'455 879','763 432':'710 426',
+   '1176 428':'1154 431','1177 429':'1154 431',
+   '1093 397':'1064 397','1089 406':'1067 403','1145 427':'1105 409'};
  function project(piece,arriving){
   const pair0=endpoints(piece),rivers=root.GameMapRivers;
   const sea=seaPath(piece);

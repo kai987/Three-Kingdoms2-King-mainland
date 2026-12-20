@@ -65,8 +65,13 @@ class MarchPreviewTests(unittest.TestCase):
         early = opening('188-06', 'han_sui')
         blocked = preview(early, 'jincheng', 'shuofang')
         self.assertEqual(blocked['options'], [])
-        self.assertEqual(blocked['restrictions'][0]['via'], ['longxi'])
-        early.game.state.extension['diplomacy']['treaties']['han_sui|song_jian'] = 10
+        self.assertEqual(blocked['restrictions'][0]['via'], ['longxi','nanan'])
+        treaties = early.game.state.extension['diplomacy']['treaties']
+        treaties['han_sui|song_jian'] = 10
+        partial = preview(early, 'jincheng', 'shuofang')
+        self.assertEqual(partial['options'], [])
+        self.assertEqual(partial['restrictions'][0]['via'], ['nanan'])
+        treaties['dong_zhuo|han_sui'] = 10
         downstream = preview(early, 'jincheng', 'shuofang')
         self.assertEqual(downstream['status'], 'available')
         self.assertEqual([quote_details(row) for row in downstream['options']],
@@ -91,7 +96,7 @@ class MarchPreviewTests(unittest.TestCase):
                          'The blocked route shows its permitted direction, even when inspecting upstream')
         self.assertEqual(upstream['detour']['kind'], 'transfer')
         self.assertEqual(upstream['detour']['path'], ['shuofang', 'anding', 'jincheng'])
-        self.assertEqual(upstream['detour']['days'], 73)
+        self.assertEqual(upstream['detour']['days'], 77)
         self.assertEqual(upstream['detour']['segments'], [
             dict(mode='land', d=GEOMETRY[route_id]['parts'][0]['d'], route_id=route_id,
                  one_way=False, **{'from': source, 'to': target})
@@ -227,10 +232,10 @@ class MarchPreviewTests(unittest.TestCase):
         response = runtime.dispatch_json('/api/transfer-preview', 'POST', json.dumps(request))
         self.assertEqual(response['status'], 200)
         quote = json.loads(response['body'])
-        self.assertEqual((quote['primary']['days'], quote['primary']['path'][1]), (54, 'guanghan'))
+        self.assertEqual((quote['primary']['days'], quote['primary']['path'][1]), (55, 'guanghan'))
         detour = quote['detour']
         self.assertEqual((detour['days'], detour['path']),
-                         (67, ['shujun', 'qianwei', 'jiangyang', 'bajun', 'fuling', 'badong', 'nanjun']))
+                         (69, ['shujun', 'qianwei', 'jiangyang', 'bajun', 'fuling', 'badong', 'nanjun']))
         self.assertEqual(detour['segments'][0]['route_id'], 'shujun:qianwei:river')
         self.assertEqual((session.export_save(), session.journal), (before, journal))
         self.assertEqual(runtime.dispatch_json('/api/transfer-preview', 'POST',
@@ -242,7 +247,7 @@ class MarchPreviewTests(unittest.TestCase):
 
         land = session.preview_transfer(dict(request, route_mode='land'))
         self.assertEqual(land['primary']['modes'], ['land'])
-        self.assertEqual((land['detour']['days'], land['detour']['modes']), (118, ['land']))
+        self.assertEqual((land['detour']['days'], land['detour']['modes']), (120, ['land']))
 
         source_grain = state.cities['shujun'].grain
         session.command('transfer', dict(data, supply_detour=True), session.revision)

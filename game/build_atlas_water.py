@@ -101,6 +101,9 @@ def river_lines():
     changes = json.loads(BENDS.read_bytes())
     network = json.loads(NETWORK.read_bytes())
     reaches = {r['id']:r for r in network['reaches']}
+    if reaches.keys() != changes["reaches"].keys():
+        raise ValueError("Every navigable reach needs a registered river line")
+
     def terminal(node):
         return changes['ports'].get(node,network['nodes'][node]['position'])
 
@@ -113,67 +116,72 @@ def river_lines():
     return lines
 
 
-def redraw(old,sea):
-    # Remove only the named strokes being retraced. Keep lakes and every
-    # tributary at a shared confluence. The source SVG includes a west inset.
+def historic_lakes():
+    """Only the five named lakes survive from the offset legacy bitmap."""
     svg = ElementTree.parse(HISTORIC).getroot()[0]
-    assert svg.get('transform')=='translate(-136 0)'
-    retired,protected = set(),set()
+    assert svg.get('transform') == 'translate(-136 0)'
     for group in svg:
-        name = group.get('data-river')
+        name = group.get('data-lake')
+        if not name:
+            continue
+        cells = set()
         for rect in group:
             if rect.get('x') is None:
                 continue
-            x,y,w,h = (int(rect.get(k)) for k in ('x','y','width','height'))
-            for j in range(y,y+h,2):
-                for i in range(x-136,x+w-136,2):
-                    replace = (name=='yellow' or name=='yangtze' and i>=335
-                               or name in ('han','huai') or name=='pearl' and i>=611)
-                    (retired if replace else protected).add(j//2*W+i//2)
-    water = old - (retired-protected)
+            x, y, w, h = (int(rect.get(k)) for k in ('x', 'y', 'width', 'height'))
+            for j in range(y, y+h, 2):
+                for i in range(x-136, x+w-136, 2):
+                    cells.add(j//2*W+i//2)
+        yield name, cells
+
+
+def waterways(sea):
+    spec = json.loads(SPEC.read_bytes())
+    southern = json.loads((ROOT/'config/southern-29.json').read_bytes())
     changes = json.loads(BENDS.read_bytes())
-    routes = river_lines()
-    for key,pts in list(routes.items())+list(changes['unserved'].items()):
-        # Use the same Catmull-Rom knots for the navigable centre lines.
-        width = 6.0 if 480<=pts[0][1]<740 else 4.8
-        cells = stroke(pts,width)
+    display = changes['display']
+    rivers = {**spec['rivers'], **southern['rivers'], **changes['tributaries']}
+    lakes = {k:lake(pts) for k,(_,pts) in spec['lakes'].items()}
+    lakes.update(historic_lakes())
+    # A navigation terminal can move on the drawing without changing the
+    # canonical route or a paid order. Use the same curves for boats and ink.
+    curves = dict(zip(changes['reaches'], river_lines().values(), strict=True))
+    curves.update(changes['unserved'])
+    named = dict(lakes)
+    for key, line in curves.items():
+        pts = display.get(key, line)
+        width = 6.0 if 480 <= pts[0][1] < 740 else 4.8
+        cells = stroke(pts, width)
         if not connected(cells-sea):
-            raise ValueError('disconnected river '+key)
-        water |= cells-sea
-    # Very short reaches kept at their surveyed piers at Tongguan.
-    water |= stroke([[639,326],[641,326],[657,325]],4.8)
-    return water
+            raise ValueError('disconnected reach '+key)
+        named.setdefault(key.split(':')[0], set()).update(cells)
+    for key, (_, _, width, pts) in rivers.items():
+        if key in named:
+            raise ValueError('duplicate stream '+key)
+        named[key] = stroke(display.get(key, pts), width)
+    for key, cells in named.items():
+        if not connected(cells-sea):
+            raise ValueError('disconnected '+key)
+    for key, (_, outlet, _, pts) in rivers.items():
+        x, y = display.get(key, pts)[-1]
+        if outlet == 'edge' and x == 0 or outlet == 'south_edge' and y == H*2-1:
+            continue
+        target = sea if outlet == 'sea' else named[outlet]
+        if y//2*W+x//2 not in target or not (named[key] & target):
+            raise ValueError(f'bad outlet {key} -> {outlet} at {x},{y}')
+    return named, rivers, lakes
 
 
 def build(sea=None):
-    spec = json.loads(SPEC.read_bytes())
-    southern = json.loads((ROOT/'config/southern-29.json').read_bytes())
-    spec['rivers'].update(southern['rivers'])
-    spec['rivers'].update(json.loads(BENDS.read_bytes())['tributaries'])
-    sea,base = surface(sea)
-    old = redraw(base,sea)
-    drawn = {key:lake(pts) for key,(_,pts) in spec['lakes'].items()}
-    for key,(_,_,width,pts) in spec['rivers'].items():
-        drawn[key] = stroke(pts,width)
-    for key, cells in drawn.items():
-        if not connected(cells-sea):
-            raise ValueError('disconnected '+key)
-    for key,(_,outlet,_,pts) in spec['rivers'].items():
-        x,y = pts[-1]
-        target = sea if outlet=='sea' else drawn.get(outlet,old)
-        if outlet=='edge':
-            assert x==0
-        elif outlet=='south_edge':
-            assert y==H*2-1
-        elif y//2*W+x//2 not in target or not (drawn[key]&target):
-            raise ValueError('bad outlet '+key)
-    extra = set.union(*drawn.values()) - sea - old
-    complete = old | extra
+    sea, base = surface(sea)
+    named, rivers, lakes = waterways(sea)
+    complete = set.union(*named.values()) - sea
+    extra = complete - base
     return dict(sha256=hashlib.sha256(SPEC.read_bytes()).hexdigest(),
                 inputs={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest()
                         for f in (BENDS,NETWORK,HISTORIC,ROOT/'config/southern-29.json')},
                 removed=spans(base-complete), added=spans(complete-base),
-                lakes=len(spec['lakes']),rivers=len(spec['rivers']),additional=len(extra),
+                lakes=len(lakes),rivers=len(rivers),additional=len(extra),
                 spans=spans(complete))
 
 

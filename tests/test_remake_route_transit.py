@@ -95,7 +95,7 @@ class HistoricalTransitTests(unittest.TestCase):
 
     def test_pujin_and_dangyang_connect_across_a_hostile_detour_both_ways(self):
         data = json.loads((ROOT/'game/data/campaigns/211-07-tongguan.json').read_bytes())
-        for a,b,stop,tag,days in [('fengyi','hedong','hongnong','pujin',7),
+        for a,b,stop,tag,days in [('fengyi','hedong','hongnong','pujin',8),
                                   ('nanjun','xiangyang','yiyang','dangyang',8)]:
             state = state_for([c['id'] for c in data['cities']], {stop:'rival'}, 211, 7)
             for start,end in [(a,b),(b,a)]:

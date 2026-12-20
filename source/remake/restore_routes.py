@@ -194,15 +194,44 @@ def before_huai(leg):
     return old
 
 
+def before_coast(leg):
+    """Undo only the bridge counts measured on the new water grid."""
+    from .map_212_legacy import BRIDGES
+    key = leg.get('id')
+    if key in BRIDGES and 'bridge_days' in leg:
+        count = BRIDGES[key]
+        leg = dict(leg, bridge_days=count, days=leg['days']+count-leg['bridge_days'])
+    if 'transit_variants' in leg:
+        leg = dict(leg, transit_variants=[before_coast(v) for v in leg['transit_variants']])
+    return leg
+
+
+def restore_controls(data, prior):
+    controls = [(k, prior.REPLACE.get(k,v)) for k,v in data['transit_control'].items()
+                if k not in prior.REMOVE]
+    for i,k,v in prior.INSERT:
+        controls.insert(i,(k,v))
+    data['transit_control'] = dict(controls)
+
+
+def restore_map_212(data):
+    from . import map_212_legacy as prior
+    # The four additional control records distinguish the two surveys with
+    # identical journey geometry. A 2.12 catalog may itself load older saves.
+    if not all(k in data['transit_control'] for k in prior.REMOVE):
+        return False
+    for field in ('travel_routes','sea_routes','river_routes','exploration_routes'):
+        data[field] = [before_coast(r) for r in data[field]]
+    restore_controls(data, prior)
+    return True
+
+
 def restore_map_211(data):
     """Only used to reproduce exact predecessor hashes for imported saves."""
     from . import map_211_legacy as prior
     for field in ('travel_routes','sea_routes','river_routes'):
         data[field] = [before_huai(r) for r in data[field] if r['id'] not in prior.EXTRA]
-    controls = [(k,prior.REPLACE.get(k,v)) for k,v in data['transit_control'].items() if k not in prior.REMOVE]
-    for i,k,v in prior.INSERT:
-        controls.insert(i,(k,v))
-    data['transit_control'] = dict(controls)
+    restore_controls(data, prior)
     data['travel_rules']['geometry_sha256'] = prior.PREVIOUS
 
 
@@ -212,9 +241,12 @@ def departure_quote(expected, stored):
     if expected == stored:
         return expected
     from .map_211_legacy import EXTRA
+    coast = before_coast(expected)
+    if coast == stored:
+        return stored
     if expected.get('id') in EXTRA:
         return expected
-    previous = before_huai(expected)
+    previous = before_huai(coast)
     if previous == stored:
         return stored
     if 'bridge_days' not in stored and 'transfer_days' not in stored:

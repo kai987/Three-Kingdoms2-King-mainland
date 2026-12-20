@@ -31,6 +31,9 @@ console.log(JSON.stringify({
 # The points constrain the corridor, not an archaeological survey. Keep the
 # two banks, passes, short spurs and existing ferry approaches distinct.
 GUIDES = {
+    '1029 364:1066 386': [[1041,365],[1054,374],[1061,378]],  # 淮泗南下廣陵
+    '1050 427:1066 386': [[1053,416],[1053,405],[1060,392]],
+    '1142 456:1154 431': [[1145,445],[1153,437]],  # 吳郡共用海港
     '656 54:738 101': [[678,76],[690,109],[700,119],[707,119],
                         [713,116],[719,111],[730,106]],  # 汾水上游渡口
     '410 97:569 56': [[428,85],[442,77],[456,68],[469,56],[483,51],[499,51],
@@ -164,15 +167,15 @@ def shared_lanes(voyages):
         (532,844): ([532,842], 'hepu'), (452,876): ([455,879], 'jiaozhi'),
         (1056,140): ([1056,140], 'liaoxi'), (992,184): ([992,184], 'west'),
         (1056,308): ([1056,308], 'shoal'), (1248,156): ([1248,156], 'lelang'),
-        (1176,428): ([1176,428], 'wujun'), (1148,568): ([1148,568], 'wenzhou'),
+        (1176,428): ([1154,431], 'wujun'), (1148,568): ([1148,568], 'wenzhou'),
         (1188,536): ([1188,536], 'kuaiji'), (400,908): ([400,908], 'jiaozhi'),
         (436,996): ([436,996], 'jiaozhi'),
     }
     # Round promontories inshore. Keep strait and open-island crossings.
     guides = {
         ('shandong','islands'): [(1177,254),(1151,264)],
-        ('islands','shoal'): [(1129,282),(1105,302)],
-        ('jiangsu','banks'): [(1137,376)],
+        ('islands','shoal'): [(1129,282),(1091,302)],
+        ('jiangsu','banks'): [(1093,371)],
         ('delta','zhoushan'): [(1191,445)],
         ('zhoushan','zhejiang'): [(1208,500)],
         ('quanzhou','shan'): [(1039,715),(1011,727)],
@@ -206,10 +209,19 @@ def shared_lanes(voyages):
             refs[forward] = [len(paths)]
         return refs[forward]
 
-    for (a,b), via in guides.items():
-        original = graph[a][b]
-        lane = join([original[0], *via, original[-1]])
-        graph[a][b],graph[b][a] = lane,lane[::-1]
+    # Keep the catalog keys as aliases, including at river/sea transfers.
+    chart = json.loads((GAME/'config/river-bends-29.json').read_bytes())['display']
+    shore = {'shoal':[1079,329], 'jiangsu':[1087,355], 'banks':[1103,387],
+             'delta':[1143,405], 'wujun':[1154,431], 'xiapi':chart['huai:old-mouth'][-1],
+             'danyang':chart['estuary'][-1]}
+    for a, row in graph.items():
+        for b, original in row.items():
+            if (b,a) in guides or (a,b) not in guides and (a>b or not {a,b} & shore.keys()):
+                continue
+            lane = join([shore.get(a, original[0]), *guides.get((a,b), ()), shore.get(b, original[-1])])
+            graph[a][b], graph[b][a] = lane, lane[::-1]
+            if original[0] != lane[0] or original[-1] != lane[-1]:
+                refs[key(original[0],original[-1])] = register(lane)
     # The old Nanhai quay joins halfway along the westward trunk.
     # Split that stroke once and cancel retracing across the junction.
     pearl = graph['pearl']['maoming']
@@ -263,12 +275,19 @@ def navigable_streams():
             continue
         if name in spec['unserved']:
             points = spec['unserved'][name]
+            knots = spec['display'].get(name,points)
         else:
             water, a, b = name.split(':')
             i, j = sorted((int(a), int(b)))
-            points = spec['tributaries'][water][3][i:j+1]
-        key = ':'.join(' '.join(map(str, p)) for p in (points[0],points[-1]))
-        lines[key] = points
+            full = spec['tributaries'][water][3]
+            points = full[i:j+1]
+            knots = spec['display'].get(water,full)[i:j+1]
+        end = points[-1]
+        # The sailing survey snaps coastal ports to the middle of a sea cell.
+        if name in ('huai:old-mouth','estuary:0:2'):
+            end = [v//2*2+1 for v in end]
+        key = ':'.join(' '.join(map(str, p)) for p in (points[0],end))
+        lines[key] = knots
     return lines
 
 
@@ -313,21 +332,6 @@ def build():
         first = channel.index(tuple(start))
         last = channel.index(tuple(end)) if end != qian[-1] else len(channel)-1
         rendered[key] = [start, *[[round(x,2), round(y,2)] for x,y in channel[first+2:last-2:3]], end]
-    # Old unsurveyed lanes graze six dry cells at subpixel bends. Keep
-    # original piers and route IDs, correcting only the on-screen knots.
-    banks = {
-        'yellow:hongnong:hedong': {(647,324): [647,324.5], (650,324): [650,324.5]},
-        'jialing:dianjiang:bajun': {(370,539): [370.5,539], (370,542): [370.5,542]},
-        'xiang:xiangdong:hengyang': {(688,631): [688.7,631]},
-        'yuan:wuling:dongting': {(676,562): [676,563], (688,555): [688,555.5], (691,553): [691,553.75]},
-        'gan:luling:middle': {(899,627): [900,627]},
-    }
-    for reach in json.loads((GAME/'config/river-network.json').read_bytes())['reaches']:
-        if reach['id'] in banks:
-            moves = banks[reach['id']]
-            points = [moves.get(tuple(p),p) for p in reach['points']]
-            key = ':'.join(' '.join(map(str, p)) for p in (points[0],points[-1]))
-            rendered[key] = points
     rivers = json.dumps(rendered,separators=(',',':'))
     costs = label_costs(water, (atlas.get(k,pts) for k,pts in strokes.items()))
     return ('// Generated by build_road_atlas.py\n'

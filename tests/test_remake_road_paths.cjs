@@ -144,7 +144,7 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const connections=new Set();
  const first=d=>d.match(/^M([\d.]+ [\d.]+)/)[1],last=d=>d.match(/([\d.]+ [\d.]+)$/)[1];
  const changes=catalog.cities.filter(c=>position(c)!==c.position);
- assert.equal(changes.length,38);
+ assert.equal(changes.length,39);
  assert.deepEqual(position({id:'hedong',position:[11,22]}),[11,22]);
  assert.equal(sites.hedong,'650 308');
  assert.equal(sites.xiangyang,'707 437');
@@ -161,7 +161,9 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
     if(part.mode==='land')connections.add([first(piece),last(piece)].sort().join(':'));
    }
    if(part.mode==='sea'){
-    const ports={'1112 208':'1113 205','1048 233':'1047 229','1283 201':'1283 203','1120 688':'1132 696','1134 925':'1132 923','552 868':'567 921',
+    const ports={'1095 329':'1079 329','1125 355':'1087 355','1161 393':'1103 387','1183 415':'1143 405',
+                 '1176 428':'1154 431','1177 429':'1154 431',
+                 '1101 359':'1069 359','1155 425':'1113 409','1112 208':'1113 205','1048 233':'1047 229','1283 201':'1283 203','1120 688':'1132 696','1134 925':'1132 923','552 868':'567 921',
                  '796 824':'743 779','716 852':'709 835','532 844':'532 842','452 876':'455 879'};
     const links=GameMapSeaLanes.refs[first(part.d)+':'+last(part.d)]||
                 GameMapSeaLanes.refs[last(part.d)+':'+first(part.d)];
@@ -194,5 +196,5 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const trunks=GameMapRegistration.bed(city_road_bed.path).split(/(?=M)/);
  const unmatched=trunks.map(d=>[first(d),last(d)].sort().join(':')).filter(k=>!connections.has(k));
  assert.deepEqual(unmatched,[],'every visible trunk belongs to a usable route');
- console.log('Map 2.12:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, registered rivers and matching military curves');
+ console.log('Map 2.13:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, registered rivers and matching military curves');
 }

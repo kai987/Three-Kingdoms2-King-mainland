@@ -268,9 +268,11 @@ class Catalog:
             remember(dict(rules, **previous))
 
         if any(row.get('maritime') for row in data.get('travel_routes', ())):
-            from .restore_routes import before_qiantang, pre_passage_leg, restore_map_211
+            from .restore_routes import before_qiantang, pre_passage_leg, restore_map_211, restore_map_212
             from .map_211_legacy import EXTRA
             if any(row['id'] in EXTRA for row in data['travel_routes']):
+                if restore_map_212(data):
+                    remember(rules)
                 restore_map_211(data)
                 remember(rules)
             if data.pop('transit_control', None) is not None:

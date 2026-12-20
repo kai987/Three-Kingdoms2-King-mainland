@@ -18,11 +18,11 @@ def fixture():
     state = game.state
     state.cities['guanghan'].grain = 0
     primary = game._travel_path(state, 'shujun', 'nanjun', 'shu', 'fastest')
-    assert primary['days'] == 54 and primary['path'][1] == 'guanghan'
+    assert primary['days'] == 55 and primary['path'][1] == 'guanghan'
     assert state.cities['guanghan'].owner == 'shu'
     assert 370 in state.cities['shujun'].roster.officer_ids
 
-    # The existing road network offers this 67-day route with enough grain
+    # The existing road network offers this 69-day route with enough grain
     # for each leg even when rounded without the previous leg's ration credit.
     detour = ('shujun', 'qianwei', 'jiangyang', 'bajun', 'fuling', 'badong', 'nanjun')
     route_ids = ('shujun:qianwei:river', 'jiangyang:qianwei:land', 'jiangyang:bajun:river',
@@ -36,7 +36,7 @@ def fixture():
         assert state.cities[source].owner == 'shu'
         assert state.cities[source].grain >= cost(state.officers[370].troops, 1, leg['days'])
         days += leg['days']
-    assert days == 67
+    assert days == 69
 
     save = game.export_save()
     restored = Campaign(catalog)

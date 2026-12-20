@@ -1,0 +1,98 @@
+{
+  "lu-pengcheng": {
+    "days": 9,
+    "treaty_needed": false
+  },
+  "pengcheng-lu": {
+    "days": 12,
+    "treaty_needed": false
+  },
+  "pengcheng-xiapi": {
+    "days": 7,
+    "treaty_needed": false
+  },
+  "xiapi-pengcheng": {
+    "days": 8,
+    "treaty_needed": false
+  },
+  "chenliu-pengcheng": {
+    "days": 12,
+    "treaty_needed": false
+  },
+  "pengcheng-chenliu": {
+    "days": 16,
+    "treaty_needed": false
+  },
+  "chenliu-liang": {
+    "days": 7,
+    "treaty_needed": false
+  },
+  "liang-chenliu": {
+    "days": 9,
+    "treaty_needed": false
+  },
+  "liang-xiapi": {
+    "days": 11,
+    "treaty_needed": false
+  },
+  "xiapi-liang": {
+    "days": 14,
+    "treaty_needed": false
+  },
+  "chenliu-qiao": {
+    "days": 9,
+    "treaty_needed": false
+  },
+  "qiao-chenliu": {
+    "days": 11,
+    "treaty_needed": false
+  },
+  "yingchuan-ruyin": {
+    "days": 11,
+    "treaty_needed": false
+  },
+  "ruyin-yingchuan": {
+    "days": 14,
+    "treaty_needed": false
+  },
+  "ruyin-jiujiang": {
+    "days": 7,
+    "treaty_needed": false
+  },
+  "jiujiang-ruyin": {
+    "days": 9,
+    "treaty_needed": false
+  },
+  "runan-ruyin": {
+    "days": 14,
+    "treaty_needed": false
+  },
+  "ruyin-runan": {
+    "days": 18,
+    "treaty_needed": false
+  },
+  "hefei-jiujiang": {
+    "days": 7,
+    "treaty_needed": false
+  },
+  "jiujiang-hefei": {
+    "days": 8,
+    "treaty_needed": false
+  },
+  "xiapi-jiujiang": {
+    "days": 21,
+    "treaty_needed": false
+  },
+  "jiujiang-xiapi": {
+    "days": 15,
+    "treaty_needed": false
+  },
+  "xiapi-guangling": {
+    "days": 14,
+    "treaty_needed": false
+  },
+  "guangling-xiapi": {
+    "days": 13,
+    "treaty_needed": false
+  }
+}

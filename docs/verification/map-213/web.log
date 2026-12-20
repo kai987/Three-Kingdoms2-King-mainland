@@ -1,0 +1,23 @@
++ node tools/browser-tests/node_modules/@playwright/test/cli.js test --workers=1 --reporter=list --project desktop-chromium --config docs/verification/map-213/browser.config.mjs --output build/m213/chart
+
+Running 1 test using 1 worker
+
+  ✓  1 [desktop-chromium] › docs/verification/map-213/chart.spec.mjs:3:1 › 208 historical mouths, landings and navigable waterways (3.9s)
+
+  1 passed (7.9s)
++ python3 -B game/build_web.py
+{"output": "build/web", "files": 5172, "bytes": 703831095, "commit": "1088499ad715d6de39e6020ad443bd4002d2906d", "content_sha256": "c1d262a9b74dd06d32d3239fb34f0d27191b35bafdfc37f60ae10003f1d272d3"}
++ node tools/browser-tests/node_modules/@playwright/test/cli.js test --workers=1 --reporter=list --project desktop-chromium --config docs/verification/map-22/browser.config.mjs --output build/m213/static --grep 'map mouse/touch pan|city road beds survive|Map 2[.]1 realm|Map 2[.]4 track|map march preview shows|march preview discloses'
+
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1212:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (9.7s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1518:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.8s)
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (13.9s)
+  ✓  6 [desktop-chromium] › tests/browser_ui.spec.mjs:5445:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (23.0s)
+
+Running 2 tests using 1 worker
+
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (10.1s)
+
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:4687:1 › march preview discloses a downstream depot shortage before moving officers (9.3s)
+
+  2 passed (20.9s)
