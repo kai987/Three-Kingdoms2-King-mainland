@@ -50,3 +50,16 @@ NODE_PATH="$PWD/tools/browser-tests/node_modules" node docs/verification/relief-
 python3 -B game/build_message_locales.py
 PYTHONPATH=source:tests:tools/economy-balance python3 -B -m unittest test_remake_message_locales test_remake_save_transfer.SaveTransferTests.test_compact_header_round_trip_and_corrupt_body_are_atomic test_remake_army_ration_budget.ArmyRationBudget.test_opt_in_validation_and_old_format test_v3072_attribution.DomesticTransferEvidenceTests.test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry
 ```
+
+### 實際開局對照
+
+第二輪 CI 50687316552 發現日文詞典的 SHA-256 變動，依 `python3 -B tools/scenario-history/ruler_audit.py --write` 重新產生審計，只有該雜湊改變。29 個劇本以 `--check` 複驗通過。兩個舊瀏覽器案例在桌面和觸控仍斷言百人倍數。依原本固定種子 2026、既有災害級別和防災折算獨立復算後，更新兩案例的算式、數值與疫損基數，保留人口守恆與事件次序檢查。
+
+- 225 年七月吳郡二級颱風，92,300 人乘萬分之 133 下取整為 1,227 人，餘 91,073 人進入營疫計算，當旬病故 90 人。
+- 190 年二月京兆一級洪水在遷都人口到達前結算，98,100 人乘萬分之 37 下取整為 362 人。
+
+下列兩項桌面瀏覽器案例在本機串行通過。觸控版本由全量工作流覆蓋。
+
+```sh
+node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tools/browser-tests/playwright.config.mjs --workers=1 --project=desktop-chromium --grep 'first batch of real Worker openings|Dong Zhuo relocation opens'
+```

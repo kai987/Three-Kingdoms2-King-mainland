@@ -5,7 +5,7 @@
   "review_sha256": "fb38ef837fad2783b70ac326f3496bfb45f322b274a8d062c7f5bc0aa65efdba",
   "presentation_sha256": "44f7b1104df8efaebef330de01ef03f42eeef193e43d2b0af0edd91e29d66ebe",
   "locale_sha256": "6501606c59fde4d6dc170736503ec9fe5878d29ba53e49bdf1c2278e6310b641",
-  "japanese_sha256": "a891a35afda8eb04921dbf60ca85fbd56ed50af665cb6de6fc2ea3992d3c0665",
+  "japanese_sha256": "508de4bd02079fdb2bb619ca0d22727f96d0cac67af642a7de47b0eb587d6a70",
   "baseline_serving_non_ruler_reviews": 283,
   "pool": [
     {

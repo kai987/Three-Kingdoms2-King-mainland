@@ -3556,9 +3556,13 @@ async function verifyOpeningBatch(page,testInfo,batchId){
   expect(Object.keys(epidemics)).toEqual(scenario==='mainland225-07'?['wujun']:[]);
   if(scenario==='mainland225-07'){
    expect(regional.history.at(-1).hits.wujun).toEqual({typhoon:2});
-   expect(displaced.wujun).toMatchObject({displaced:1200,waiting:1200,flight:{weather:1200}});
-   expect(epidemics.wujun).toMatchObject({cause:'camp',start:1,basis:91100,level:2,duration:8,
-    rate:320,last:91,lost:91,ticks:[[100,91100,125]]});
+   // Level 2 storm after preparedness, 133 per 10,000. Only residents left in town face camp exposure.
+   const opening=previews.find(city=>city.id==='wujun').city_development.population;
+   const weather=Math.floor(opening*133/10000),basis=opening-weather;
+   expect([opening,weather,basis]).toEqual([92300,1227,91073]);
+   expect(displaced.wujun).toMatchObject({displaced:weather,waiting:weather,flight:{weather}});
+   expect(epidemics.wujun).toMatchObject({cause:'camp',start:1,basis,level:2,duration:8,
+    rate:320,last:90,lost:90,ticks:[[100,basis,125]]});
   }
   let initialSoldiers=0;
   for(const city of previews){
@@ -4970,8 +4974,10 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
  const {regional,recovery,epidemics}=saved.state.extension.road_disasters;
  expect(beforeRelocation.state.extension.road_disasters.recovery.jingzhao).toBeUndefined();
  expect(regional.history.at(-1).hits.jingzhao).toEqual({flood:1});
- expect(recovery.jingzhao).toMatchObject({turn:saved.state.turn,displaced:300,waiting:300,
-  flight:{last:saved.state.turn,weather:300}});
+ const floodEvacuees=Math.floor(beforeDevelopment.jingzhao.population*37/10000);
+ expect(floodEvacuees).toBe(362);
+ expect(recovery.jingzhao).toMatchObject({turn:saved.state.turn,displaced:floodEvacuees,waiting:floodEvacuees,
+  flight:{last:saved.state.turn,weather:floodEvacuees}});
  expect(epidemics.jingzhao).toBeUndefined();
  expect(development.jingzhao.population).toBe(beforeDevelopment.jingzhao.population-recovery.jingzhao.displaced+effects.moved.population);
  expect(saved.state.extension.facilities.cities.henan).toMatchObject({town:effects.town_after,damage:effects.damage_after});
