@@ -69,7 +69,7 @@ def _caster_target_reason(state, battle, actor, target, own, foe):
     return ''
 
 
-def _effect_reason(state, battle, actor, target, own, terrain, tactic, learned_id=None):
+def _effect_reason(state, battle, actor, target, own, terrain, tactic, in_range_id=None):
     _, cost, effect, _ = tactic
     if effect=='surrender':
         from .battle_allegiance import reason
@@ -78,15 +78,17 @@ def _effect_reason(state, battle, actor, target, own, terrain, tactic, learned_i
     if 'tactical' in battle['extended']:
         from . import battle_grid
         from .campaign_expansion import TACTICS
-        tid = learned_id
+        tid = in_range_id
         if tid is None:
             tid = next((index for index, row in enumerate(TACTICS) if row == tactic), None)
             if tid is None:
                 return '計略編號無效。'
             if tid > maximum_tactic(state.officers[actor['id']]):
                 return '此武將尚未習得這項計略。'
-        reason = battle_grid.tactic_range_reason(battle, actor, target, tid)
-        return reason or battle_grid.tactic_terrain_reason(battle, actor, target, tid)
+            reason = battle_grid.tactic_range_reason(battle, actor, target, tid)
+            if reason:
+                return reason
+        return battle_grid.tactic_terrain_reason(battle, actor, target, tid)
     if _support(battle, actor)['energy'] < cost:
         return '计略气力不足。'
     if effect in {'water', 'chain', 'flood'} and terrain != 'water':
@@ -112,9 +114,10 @@ def legal_tactics(state, battle, actor, target, own, foe, terrain, tactics):
     if 'tactical' in battle['extended']:
         from .campaign_expansion import TACTICS
         if tactics is TACTICS:
+            from .battle_grid import tactics_in_range
             learned = maximum_tactic(state.officers[actor['id']]) + 1
-            return [tid for tid, tactic in enumerate(tactics[:learned])
-                    if not _effect_reason(state, battle, actor, target, own, terrain, tactic, tid)]
+            return [tid for tid in tactics_in_range(battle, actor, target, learned)
+                    if not _effect_reason(state, battle, actor, target, own, terrain, tactics[tid], tid)]
     return [index for index, tactic in enumerate(tactics)
             if not _effect_reason(state, battle, actor, target, own, terrain, tactic)]
 
@@ -528,9 +531,16 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
     if rust:
         averages, attacks, moves = _rust_candidates(state, battle, friends, enemies, own, damage_percent, game, allowed_actors)
     else:
-        averages = {(a['id'], t['id']): expected_attack(battle, a, t, damage_percent)
-            for first, second in ((friends, enemies), (enemies, friends)) for a in first for t in second}
-    attack = lambda a, t: averages[(a['id'], t['id'])]
+        averages = {}
+
+    def attack(a, t):
+        # Only movement and some tactics need these estimates. Discard them
+        # before either unit can move, lose troops or gain a guard.
+        pair = a['id'], t['id']
+        if not rust and pair not in averages:
+            averages[pair] = expected_attack(battle, a, t, damage_percent)
+        return averages[pair]
+
     rows = []
     for actor in friends:
         if allowed_actors is not None and actor['id'] not in allowed_actors:

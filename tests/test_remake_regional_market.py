@@ -76,6 +76,23 @@ def item(game):
 
 
 class RegionalMarketTests(TestCase):
+    def test_one_market_snapshot_per_city_and_one_prevention_quote_per_actor(self):
+        game = controlled()
+        state = game.state
+        city = state.cities[SOURCE]
+        for town in (1, 2):
+            facilities._pool(state)['cities'][SOURCE]['town'] = town
+            with patch.object(pricing, 'snapshot', wraps=pricing.snapshot) as prices, \
+                 patch.object(facilities, '_prevention_quote', wraps=facilities._prevention_quote) as quotes:
+                rows = facilities.view(game, state)['cities']
+            self.assertEqual(prices.call_count, len(state.cities))
+            self.assertEqual(quotes.call_count, sum(len(r['eligible_actors']) for r in rows.values()))
+            self.assertEqual(rows[SOURCE]['market']['price'], pricing.snapshot(game, state, SOURCE))
+            self.assertEqual(rows[SOURCE]['market']['price']['town'], town)
+            for direction in ('buy', 'sell'):
+                self.assertEqual(rows[SOURCE]['trade'][direction],
+                                 facilities._trade_quote(game, state, city, town, direction))
+
     def test_generation_rejects_late_or_unaffordable_routes_before_calm_meal_pricing(self):
         from remake import regional_procurement as market, supply_batch, transport_candidates
         game = controlled()

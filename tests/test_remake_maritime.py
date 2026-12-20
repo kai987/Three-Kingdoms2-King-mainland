@@ -148,6 +148,23 @@ class MaritimeTests(unittest.TestCase):
                                      owner != 'shu')
                     scan.assert_not_called()
 
+    def test_direct_water_checks_only_matching_links_and_reads_new_permissions(self):
+        game = Campaign(self.catalog)
+        game.command('new', dict(faction='wu', seed=2026), 0)
+        state = game.state
+        treaties = state.extension['diplomacy']['treaties']
+        with using_backend('python'), game._strategy_routes():
+            for owner, allied, allowed in [('wu', False, True), ('shu', False, False),
+                                             ('shu', True, True), ('shu', False, False)]:
+                state.cities['kuaiji'].owner = owner
+                treaties['shu|wu'] = state.turn + int(allied)
+                with patch.object(route_network, 'denied', side_effect=AssertionError('global scan')):
+                    for target, mode in [('wujun', 'river'), ('liaodong', 'sea')]:
+                        quote = game._travel_path(state, 'xindu', target, 'wu', mode, adjacent=True)
+                        self.assertEqual(quote is not None, allowed, (owner, allied, mode))
+                    # The attack target itself is still exempt.
+                    self.assertIsNotNone(game._travel_path(state, 'xindu', 'kuaiji', 'wu', 'river', adjacent=True))
+
     def test_qiantang_and_hostile_territory(self):
         from remake import logistics, march_preview
         for backend in ('python','rust'):

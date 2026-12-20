@@ -5,7 +5,7 @@ from .view_transport import encoding
 from . import world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import city_names,map_names,presentation,faction_colors
-from .city_economy import (frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
+from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
                            monthly_income, opening_monthly_income, profile_at, profiles_at, stationed_troops, town_level)
 from .officer_relations import opening_values
 from .dated_events import visible_factions
@@ -189,7 +189,8 @@ class CampaignSession:
             city_keys = dict.fromkeys((*self.game.catalog.data.get('city_income', {}), *state.cities))
             income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
                       for key in city_keys}
-            stationed = stationed_troops(self.game, state)
+            absent = absent_troops(self.game, state)
+            stationed = stationed_troops(self.game, state, absent)
             upkeep = garrison_grain(self.game, state, stationed=stationed)
             result['catalog']['city_income'] = income
             balances, details = {}, {}
@@ -229,10 +230,12 @@ class CampaignSession:
             result['catalog']['city_agriculture'] = details
             from . import faction_economy, logistics_strategy, military_budget, war_recovery
             if logistics_strategy.enabled(state):
-                owners = sorted({city.owner for city in state.cities.values()} - {'neutral'})
+                batch = military_budget.ReportInputs(
+                    self.game, state, absent, result['catalog']['facilities'].get('headquarters'))
                 reports, cities = {}, {}
-                for owner in owners:
-                    plan = faction_economy.plan(self.game, state, owner, stationed=stationed, incomes=income)
+                for owner in sorted(batch.holdings):
+                    plan = faction_economy.plan(self.game, state, owner, stationed=stationed,
+                                                incomes=income, report=batch)
                     reports[owner] = plan.summary(state)
                     if logistics_strategy.war_recovery(state):
                         reports[owner]['recovery'] = war_recovery.Forecast(self.game,state,owner,plan).view()

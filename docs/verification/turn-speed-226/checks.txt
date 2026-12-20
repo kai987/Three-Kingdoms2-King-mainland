@@ -1,0 +1,29 @@
+browser scopes: all 84 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+browser timings: reviewed weighted bins, deterministic membership, complete coverage, new-case fallback, empty scopes, retry cost and hostile/missing report rejection passed
+----------------------------------------------------------------------
+Ran 341 tests in 233.751s
+
+OK
+  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:3647:1 › first batch of real Worker openings keeps preview and live initial stats aligned (14.7s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:3651:1 › second batch of real Worker openings keeps preview and live initial stats aligned (10.3s)
+
+  2 passed (29.0s)
+Chromium 156.0.8078.4
+base d4adeec5e8b37bebc3264632fa87ba11fd6ea66161682fbc789eb9c21a90053c
+new a2a6f278f8825935c4bcc3e8b5055ace5d30f953cd6a9b638f11c3f9a050f77d
+pythonMs 208-10 526.44 480.95 8.64
+pythonMs 190-01 489.21 448.7 8.28
+pythonMs 235-01 357.31 331.24 7.3
+pythonMs first 564.86 505.28 10.55
+pythonMs all 455.99 418.38 8.25
+browser-commandMs 208-10 761.37 683.87 10.18
+browser-commandMs 190-01 790.57 731.27 7.5
+browser-commandMs 235-01 528.57 496.07 6.15
+browser-commandMs first 845.27 715.0 15.41
+browser-commandMs all 694.48 636.99 8.28
+browser-ms 208-10 777.5 699.23 10.07
+browser-ms 190-01 807.47 748.57 7.29
+browser-ms 235-01 544.1 511.3 6.03
+browser-ms first 860.77 730.6 15.12
+browser-ms all 710.44 653.91 7.96
+{'diplomacy': 148, 'plan': 1175, 'action': 216, 'settle': 36}

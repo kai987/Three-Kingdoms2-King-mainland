@@ -252,7 +252,10 @@ class TravelCampaign:
         # Direct attacks only test the physical legs joining this pair. Keep
         # permissions out of the shared adjacency and current on every quote.
         direct = adjacent and mode in ('fastest', 'land')
-        denied = frozenset() if direct else route_network.denied(self, state, owner, attacks=adjacent)
+        # River and sea also select one leg, but break ties by route ID.
+        direct_water = adjacent and mode in ('river', 'sea')
+        denied = (frozenset() if direct or direct_water
+                  else route_network.denied(self, state, owner, attacks=adjacent))
         graph = self._python_route_graph(state, denied=denied)
         if direct or mode in ('river','sea','special','explore'):
             routes, adjoining, prepared = graph
@@ -260,8 +263,8 @@ class TravelCampaign:
             # searches. A one-off player query can simply scan its own graph.
             if getattr(self, '_ai_routes', None) is not None:
                 routes = self._neighbors_by_origin(routes, adjoining, 'fastest').get(source, ())
-            if direct:
-                candidates = [row for row in routes if (mode != 'land' or row['mode'] == 'land')
+            if direct or direct_water:
+                candidates = [row for row in routes if (mode == 'fastest' or row['mode'] == mode)
                               and (row['from'], row['to']) in ((source, target), (target, source))
                               and not route_network.attack_denied(self, state, owner, row['id'])]
             elif mode == 'explore':

@@ -3413,6 +3413,33 @@ async function expectPortraitVariant(page,image,personId,thumbnail=false){
   .toEqual([path,thumbnail?128:512,thumbnail?160:640]);
 }
 
+// Resolve each selected catalog independently in one Python process per batch.
+// Only the compact expected values return to Node. Browser previews, new games
+// and downloaded saves still come from the shipped Worker through the UI.
+function openingReferences(scenarios){
+ const raw=execFileSync(process.env.PYTHON||'python3',['-B','-c',`
+import json,sys
+from pathlib import Path
+sys.path.insert(0, 'source')
+from remake.campaign import Catalog
+from remake.grain_units import stocks
+
+def reference(scenario):
+    catalog=Catalog(Path('game/data/campaigns') / (scenario.removeprefix('mainland') + '.json'))
+    if catalog.data['id'] != scenario:
+        raise ValueError(scenario)
+    resources, troops=catalog.opening_garrisons
+    return dict(initial_officers=catalog.data['initial_officers'],
+                initial_free_officers=catalog.data['initial_free_officers'], troops=troops,
+                resources={city: stocks(values) for city, values in resources.items()})
+
+print(json.dumps({scenario:reference(scenario) for scenario in sys.argv[1:]}))
+`,...scenarios],{cwd:new URL('../',import.meta.url),encoding:'utf8',maxBuffer:16*1024*1024});
+ const references=JSON.parse(raw);
+ assert.deepEqual(Object.keys(references),scenarios);
+ return references;
+}
+
 async function verifyOpeningBatch(page,testInfo,batchId){
  test.setTimeout(600_000);
  const people=JSON.parse(await readFile(new URL('../game/config/campaigns/people.json',import.meta.url),'utf8')).people;
@@ -3436,22 +3463,13 @@ async function verifyOpeningBatch(page,testInfo,batchId){
  expect(availableScenarios).toHaveLength(29);
  const scenarios=browserScopes.selectOpeningScenarioIds(availableScenarios,browserScope,batchId);
  await testInfo.attach('opening-scenario-scope',{body:Buffer.from(JSON.stringify({full:browserScope.full,scenario_ids:scenarios},null,2)),contentType:'application/json'});
+ const references=openingReferences(scenarios);
  let checkedServing=0,checkedFree=0,expectedServing=0,expectedFree=0;
  for(const scenario of scenarios){
   const catalog=JSON.parse(await readFile(new URL(`../game/data/campaigns/${scenario.slice('mainland'.length)}.json`,import.meta.url),'utf8'));
   expect(catalog.id).toBe(scenario);
-  const openingReference=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',`
-import json,sys
-from pathlib import Path
-sys.path.insert(0, 'source')
-from remake.campaign import Catalog
-from remake.grain_units import stocks
-catalog=Catalog(Path('game/data/campaigns') / (sys.argv[1] + '.json'))
-resources, troops=catalog.opening_garrisons
-print(json.dumps(dict(initial_officers=catalog.data['initial_officers'],
-    initial_free_officers=catalog.data['initial_free_officers'], troops=troops,
-    resources={city: stocks(values) for city, values in resources.items()})))
-`,scenario.slice('mainland'.length)], {cwd:new URL('../',import.meta.url),encoding:'utf8'}));
+  const openingReference=references[scenario];
+  const byCity=Map.groupBy(openingReference.initial_officers,officer=>officer.city);
   const servingPeople=openingReference.initial_officers.map(row=>row.person_id).sort();
   const freePeople=openingReference.initial_free_officers.map(row=>row.person_id).sort();
   expectedServing+=servingPeople.length;expectedFree+=freePeople.length;
@@ -3540,32 +3558,37 @@ print(json.dumps(dict(initial_officers=catalog.data['initial_officers'],
   for(const city of previews){
    const loss=impacts.get(city.id);
    const live=saved.state.cities[city.id],resources=openingReference.resources[city.id];
-   const authored=openingReference.initial_officers.filter(officer=>officer.city===city.id);
+   const authored=byCity.get(city.id)??[];
    const officers=live.roster.officer_ids.map(id=>saved.state.officers[id]);
-   expect(live.owner).toBe(catalog.initial_owners[city.id]);
+   // Plain downloaded rows need strict value comparisons, not a Playwright
+   // trace step per field. Keep the scenario and city in each failure.
+   const label=`${scenario}/${city.id}`;
+   assert.equal(live.owner,catalog.initial_owners[city.id],`${label} owner`);
    for(const key of ['gold','grain','reserves']){
     const before=live[key]+(loss?.[key]??0);
-    expect(before,`${scenario}/${city.id} initial ${key}`).toBe(city[key]);
-    expect(before,`${scenario}/${city.id} opening reference ${key}`).toBe(resources[key]);
+    assert.equal(before,city[key],`${label} initial ${key}`);
+    assert.equal(before,resources[key],`${label} opening reference ${key}`);
    }
    const citySoldiers=live.reserves+officers.reduce((sum,officer)=>sum+officer.troops,0);
    initialSoldiers+=citySoldiers;
-   expect(officers.map(officer=>officer.person_id).sort()).toEqual(authored.map(officer=>officer.person_id).sort());
+   assert.deepEqual(officers.map(officer=>officer.person_id).sort(),
+    authored.map(officer=>officer.person_id).sort(),`${label} initial officers`);
    for(const officer of officers){
-    expect(officer.troops,`${scenario}/${officer.person_id} opening strength`).toBe(openingReference.troops[officer.person_id]);
+    assert.equal(officer.troops,openingReference.troops[officer.person_id],`${label}/${officer.person_id} opening strength`);
    }
-   expect(Object.fromEntries(officers.map(officer=>[officer.person_id,officer.troops]))).toEqual(
-    Object.fromEntries(city.officers.map(officer=>[officer.person_id,officer.troops])));
+   assert.deepEqual(Object.fromEntries(officers.map(officer=>[officer.person_id,officer.troops])),
+    Object.fromEntries(city.officers.map(officer=>[officer.person_id,officer.troops])),`${label} preview strength`);
    const development=saved.state.extension.city_development.cities[city.id];
    const opening=city.city_development;
    const rate=loss?.rate??0;
-   expect(development,`${scenario}/${city.id} first settlement`).toMatchObject({
+   const {land,industry,population,governance}=development;
+   assert.deepEqual({land,industry,population,governance},{
     land:opening.land-Math.floor(opening.land*rate/100),
     industry:opening.industry-(loss?.disaster==='flood'?Math.floor(opening.industry*rate/100):0),
     population:opening.population-(displaced[city.id]?.displaced??0)-(epidemics[city.id]?.last??0),
     governance:opening.governance
-   });
-   expect(mapOwners[city.id],`${scenario}/${city.id} visible map ownership`).toBe(live.owner);
+   },`${label} first settlement`);
+   assert.equal(mapOwners[city.id],live.owner,`${label} visible map ownership`);
   }
   expect(saved.state.soldiers).toEqual({initial:initialSoldiers,recruited:0,lost:0});
   const liveOfficers=Object.values(saved.state.officers);

@@ -97,6 +97,26 @@ class StrategicAITests(unittest.TestCase):
         game.command('new',dict(faction='shu',seed=2026,difficulty='normal'),0)
         return game
 
+    def test_diplomatic_frontiers_scan_routes_once_per_proposal_and_recheck_control(self):
+        from remake import diplomacy_ai
+        game = self.new()
+        state = game.state
+        ai = StrategicAI(game, state)
+        with game._strategy_routes():
+            for owner in ('wu', 'shu', 'neutral'):
+                state.cities['jiangxia'].owner = owner
+                expected = {}
+                for city in state.cities.values():
+                    if city.owner != 'neutral':
+                        expected.setdefault(city.owner, set()).update(
+                            other.id for other in ai.neighbors(city)
+                            if other.owner not in (city.owner, 'neutral'))
+                with patch.object(game, '_known_routes', wraps=game._known_routes) as scan:
+                    holdings, borders = diplomacy_ai._frontiers(ai)
+                self.assertEqual(scan.call_count, 1)
+                self.assertEqual(borders, expected)
+                self.assertEqual(set(holdings), set(expected))
+
     def ai_turn(self,game):
         self.assertEqual(game.state.phase,'city')
         turn=game.state.turn

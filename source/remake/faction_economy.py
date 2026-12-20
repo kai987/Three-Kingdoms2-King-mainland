@@ -470,7 +470,7 @@ class _PlanInputs:
 
 def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=HORIZON,
          granary=False, except_order=None, coordinated=False, forecast_memo=None, budget_memo=None, roster_memo=None,
-         economy_memo=None):
+         economy_memo=None, report=None):
     # The scheduler owns its short-lived memo and discards changed endpoints.
     # Across schedulers, check the full production and price inputs again.
     # Never write caller-supplied estimates into the shared price book.
@@ -485,7 +485,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     projected_convoys = {} if granary or coordinated else None
     budgets = (military_budget.budgets(game,state,owner,stationed=stationed,incomes=incomes,
                                       inbound_cache=projected_convoys, memo=budget_memo, roster_memo=roster_memo,
-                                      dependencies=dependencies) if base is None else base)
+                                      dependencies=dependencies, report=report) if base is None else base)
     if not budgets:
         return FactionEconomyPlan(owner, {}, {}, Commitments(), 0)
     from . import strategic_granary, winter_strategy
@@ -550,7 +550,8 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
         for march in state.extension.get('travel', {}).get('marches', ()):
             if march['owner'] == owner:
                 away.update(march['officers'])
-    absent = dependencies.absent if dependencies is not None else city_economy.absent_troops(game, state)
+    inputs = report if report is not None else dependencies
+    absent = inputs.absent if inputs is not None else city_economy.absent_troops(game, state)
     away.update(ident for ident in absent if state.officers[ident].faction_id == owner and state.officers[ident].alive)
     from . import transport_infrastructure as wharf
     wharf_inbound = (wharf.planned_receipts(game, state, owner, turns)
@@ -570,7 +571,9 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     # A same-turn annex or headquarters transfer can invalidate a forecast
     # without changing stock, production, troops or any outstanding shipment.
     storage = public_granary.enabled(state)
-    seats = public_granary.headquarters(game, state) if storage and (caching or forecast_memo is not None) else None
+    seats = report.seats if report is not None else None
+    if storage and seats is None and (caching or forecast_memo is not None):
+        seats = public_granary.headquarters(game, state)
     if caching:
         prices = budget_memo if budget_memo is not None else dependencies.prices
     for key, row in budgets.items():

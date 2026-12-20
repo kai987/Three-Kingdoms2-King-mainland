@@ -385,13 +385,15 @@ def _inbound(state, key, *, game=None):
     return dict(result,grain=sum(inbound_grain(game,r,state) for r in rows),officers=0)
 
 
-def _fronts(game, state, owner, *, holdings=None):
-    routes = game._known_routes(state)
-    phase = getattr(game, '_ai_routes', None)
-    if phase is not None and phase[0] is game.catalog.data:
-        # _neighbors indexes these same dated, directional links once per AI phase.
+def _fronts(game, state, owner, *, holdings=None, graph=None):
+    if graph is None:
+        routes = game._known_routes(state)
+        phase = getattr(game, '_ai_routes', None)
+        if phase is not None and phase[0] is game.catalog.data:
+            graph = game._directional_neighbors(routes, phase[1])
+    if graph is not None:
+        # The AI phase or a single all-faction report owns this physical index.
         cities = holdings if holdings is not None else (c.id for c in state.cities.values() if c.owner == owner)
-        graph = game._directional_neighbors(routes, phase[1])
         # Most treaties have nothing to do with this supply route. Resolve
         # each neighbouring owner once and discard the answers after this
         # query: a treaty, coalition or capture can change within the same turn.

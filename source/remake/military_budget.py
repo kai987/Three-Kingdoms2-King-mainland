@@ -91,20 +91,36 @@ def _staffed_budget(state, city, absent, ruler, staff):
     return active, buyer, gold, grain
 
 
+class ReportInputs:
+    """One synchronous view. Rebuild after any command, even on the same day."""
+
+    def __init__(self, game, state, absent, seats):
+        self.absent = absent
+        self.seats = seats
+        self.holdings = {}
+        for key, city in state.cities.items():
+            if city.owner != 'neutral':
+                self.holdings.setdefault(city.owner, {})[key] = city
+        self.graph = game._directional_neighbors(game._known_routes(state), {})
+
+
 def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,memo=None,roster_memo=None,
-            dependencies=None):
+            dependencies=None, report=None):
     """Only one absent-person, front and shipment scan for this faction quote."""
     from . import domestic, facilities, grain_market, logistics
 
     if not enabled(state) or owner=='neutral':
         return {}
-    cities={city.id:city for city in state.cities.values() if city.owner==owner}
+    cities = (report.holdings.get(owner) if report is not None else
+              {city.id:city for city in state.cities.values() if city.owner==owner})
     if not cities:
         return {}
-    absent = dependencies.absent if dependencies is not None else city_economy.absent_troops(game,state)
+    inputs = report if report is not None else dependencies
+    absent = inputs.absent if inputs is not None else city_economy.absent_troops(game,state)
     ruler = state.extension.get('leaders', {}).get(owner)
     staff = state.extension.get('civil_staff', {}).get('people', {})
-    front={city.id for city in logistics._fronts(game,state,owner,holdings=cities)}
+    graph = report.graph if report is not None else None
+    front = {city.id for city in logistics._fronts(game, state, owner, holdings=cities, graph=graph)}
     data=game.catalog.data
     granaries=set(data.get('logistics_granary_cities',()))
     in_transit=defaultdict(int)

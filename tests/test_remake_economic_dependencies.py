@@ -47,6 +47,28 @@ class PlanningTests(TestCase):
         self.assertEqual(repr(actual),repr(reference))
         return actual
 
+    def test_all_faction_report_scans_roads_once_and_keeps_each_plan_current(self):
+        from remake import city_economy, military_budget, public_granary
+        game, state = self.game, self.state
+        with patch.object(game, '_ai_routes', None):
+            for amount in (10, 2000):
+                self.city.grain = amount
+                absent = city_economy.absent_troops(game, state)
+                stationed = city_economy.stationed_troops(game, state, absent)
+                seats = public_granary.headquarters(game, state)
+                owners = sorted({c.owner for c in state.cities.values()} - {'neutral'})
+                self.assertGreater(len(owners), 1)
+                expected = {k: economy.plan(game, state, k, stationed=stationed) for k in owners}
+                with patch.object(game, '_known_routes', wraps=game._known_routes) as scan, \
+                     patch.object(city_economy, 'absent_troops', wraps=city_economy.absent_troops) as roster:
+                    batch = military_budget.ReportInputs(game, state, absent, seats)
+                    actual = {k: economy.plan(game, state, k, stationed=stationed, report=batch)
+                              for k in sorted(batch.holdings)}
+                self.assertEqual(scan.call_count, 1)
+                roster.assert_not_called()
+                self.assertEqual(repr(actual), repr(expected))
+                self.assertEqual(actual['wei'].budgets[self.city.id]['stock'], amount)
+
     def test_phase_prices_are_borrowed_until_enrichment_and_results_are_private(self):
         from remake import military_budget
         budgets = military_budget.budgets

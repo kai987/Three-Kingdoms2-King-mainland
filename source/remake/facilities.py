@@ -378,6 +378,10 @@ def market_rate(game, town, direction, month, *, state=None, city=None):
         quote = market_pricing.snapshot(game, state, city, town)
         if quote is not None:
             return quote[direction]
+    return _unpriced_market_rate(game, town, direction, month, state, city)
+
+
+def _unpriced_market_rate(game, town, direction, month, state, city):
     base = market_base(game, town, direction, state)
     if direction == 'buy' and city is not None and month == state.month:
         from .historical_disasters import premium
@@ -397,7 +401,11 @@ MARKET_FAILURES = {
 
 def _trade_quote(game, state, city, town, direction, *, seats=None):
     price = market_pricing.snapshot(game, state, city.id, town)
-    rate = price[direction] if price else market_rate(game, town, direction, state.month, state=state, city=city.id)
+    return _trade_at_price(game, state, city, town, direction, price, seats)
+
+
+def _trade_at_price(game, state, city, town, direction, price, seats):
+    rate = price[direction] if price else _unpriced_market_rate(game, town, direction, state.month, state, city.id)
     batch, cap = _rule(game, 'trade_batch_grain'), _rule(game, 'trade_max_batches')
     market = grain_market.available(state, city.id, direction)
     market_batches = None if market is None else market // batch
@@ -971,8 +979,15 @@ def view(game, state):
                     stock[slot].append(dict(item,eligible_targets=targets,
                         can_buy=ready and command_books.can_spend(state,city.owner,'buy_equipment') and bool(targets) and city.gold>=item['price']))
         development_gold, development_grain = TOWN_UPGRADE_COSTS.get(row['town'], (0, 0))
-        prevention={str(i):dict(_prevention_quote(game,city,row,state.officers[i]),
-            can_prevent=ready and command_books.can_spend(state,city.owner,'improve_prevention') and _prevention_quote(game,city,row,state.officers[i])['can_prevent']) for i in actors}
+        # The buy, sell and market panels describe the same city snapshot.
+        # Commands always read a fresh quote, including later this turn.
+        price = market_pricing.snapshot(game, state, key, row['town'])
+        prevention = {}
+        can_pay = ready and command_books.can_spend(state, city.owner, 'improve_prevention')
+        for ident in actors:
+            quote = _prevention_quote(game, city, row, state.officers[ident])
+            quote['can_prevent'] = can_pay and quote['can_prevent']
+            prevention[str(ident)] = quote
         result['cities'][key]=dict(owner=city.owner,town=row['town'],preparedness=row['preparedness'],damage=row['damage'],
             services=['hospital','market']+(['school','armory'] if row['town']>=2 else []),
             can_manage=_ready(state,city.owner),can_act=ready,eligible_actors=actors,
@@ -980,7 +995,7 @@ def view(game, state):
             develop=dict(from_town=row['town'],to_town=min(3,row['town']+1),gold=development_gold,grain=development_grain,
                 can_develop=ready and row['town']<3 and command_books.can_spend(state,city.owner,'develop_town')
                     and city.gold>=development_gold and city.grain>=development_grain),
-            trade={direction:_trade_quote(game, state, city, row['town'], direction, seats=seats)
+            trade={direction:_trade_at_price(game, state, city, row['town'], direction, price, seats)
                    for direction in ('buy', 'sell')},
             prevention_quotes=prevention)
         if public_granary.enabled(state):
@@ -993,7 +1008,7 @@ def view(game, state):
             result['cities'][key]['market'] = dict(market, next_restock_month=(state.month % 12) + 1,
                 next_restock_year=state.year + (state.month == 12))
             if (city.owner == state.player or state.player == 'observer') and market_pricing.stage(state):
-                result['cities'][key]['market']['price'] = market_pricing.snapshot(game,state,key,row['town'])
+                result['cities'][key]['market']['price'] = price
     seismic_recovery.overview(state, result['cities'])
     if economy_rules.version(state) == economy_rules.CURRENT:
         rates = result['rules']['market_sell_rates']

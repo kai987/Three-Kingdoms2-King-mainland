@@ -318,6 +318,37 @@ class BattleGridTests(unittest.TestCase):
                     self.assertLessEqual(sum(call.args[1] == side for call in active.call_args_list), 1)
                 self.assertLessEqual(learned.call_count, 1)
 
+    def test_tactic_batch_reads_one_distance_and_rechecks_movement_and_points(self):
+        _, state, battle = fixture()
+        actor, target = battle['attackers'][0], battle['defenders'][0]
+        position(battle, actor['id'], 5, 5)
+        args = state, battle, actor, target, 'attackers', 'defenders', 'plain'
+        field = plain()
+        field['classes'][5][5] = 0
+        with patch.object(grid, '_field', return_value=field):
+            for x, points in [(6, 20), (10, 20), (11, 20), (6, 0), (6, 20)]:
+                position(battle, target['id'], x, 5)
+                battle['extended']['tactical']['points']['attackers'] = points
+                expected = [i for i, t in enumerate(TACTICS) if not tactic_reason(*args, t)]
+                with patch.object(grid, '_tactic_distances', wraps=grid._tactic_distances) as distances, \
+                     patch.object(grid, '_action_reason', wraps=grid._action_reason) as checks:
+                    actual = legal_tactics(*args, TACTICS)
+                    self.assertEqual(actual, expected)
+                    self.assertLessEqual(distances.call_count, 1)
+                    self.assertEqual(checks.call_count, 1)
+                if x == 11:
+                    self.assertEqual(actual, [11])
+                self.assertEqual(0 in actual, x <= 10 and points > 0)
+
+    def test_grid_does_not_price_unused_pairs(self):
+        _, state, battle = fixture(2, 3)
+        with patch.object(tactical_ai.ai_core, 'enabled', return_value=False), \
+             patch.object(tactical_ai, 'expected_attack', wraps=tactical_ai.expected_attack) as price:
+            result = tactical_ai._grid_candidates(state, battle, 'attackers', 'defenders', 'plain',
+                TACTICS, damage_percent=32, depth=0, responding=False, allowed_actors=set())
+            self.assertEqual([option['kind'] for option in result], ['wait'])
+            price.assert_not_called()
+
     def test_saved_point_ceiling_uses_opening_army_not_reduced_live_troops(self):
         game, state, battle = fixture(attackers=3)
         row = battle['extended']['tactical']

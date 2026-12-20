@@ -26,12 +26,18 @@ def _recent_order(state, owner, target, action):
 
 def _frontiers(ai):
     holdings, borders = defaultdict(list), defaultdict(set)
-    for city in ai.state.cities.values():
+    game, state = ai.game, ai.state
+    # Resolve dated physical links once for this proposal. A preceding order
+    # can have transferred cities, so never cache their owners or borders.
+    phase = getattr(game, '_ai_routes', None)
+    graph = game._directional_neighbors(game._known_routes(state),
+                                        phase[1] if phase and phase[0] is game.catalog.data else {})
+    for city in state.cities.values():
         if city.owner == 'neutral':
             continue
         holdings[city.owner].append(city)
-        borders[city.owner].update(neighbor.id for neighbor in ai.neighbors(city)
-                                  if neighbor.owner not in (city.owner, 'neutral'))
+        borders[city.owner].update(key for key in graph.get(city.id, ()) if key in state.cities
+                                  and state.cities[key].owner not in (city.owner, 'neutral'))
     return holdings, borders
 
 

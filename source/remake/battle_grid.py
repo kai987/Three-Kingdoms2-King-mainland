@@ -293,20 +293,43 @@ def tactic_range_reason(battle, actor, target, tid):
         return ''
     if not _int(tid, 0, len(TACTIC_COSTS)-1):
         return '計略編號無效。'
-    side, acting = _unit(battle, actor)
-    reason = _action_reason(battle, actor, side)
+    reason = _action_reason(battle, actor)
     if reason:
         return reason
-    row = battle['extended']['tactical']
-    if row['points'][side] < TACTIC_COSTS[tid]:
+    side, acting = _unit(battle, actor)
+    points = battle['extended']['tactical']['points'][side]
+    distances = (None if tid == 11 or points < TACTIC_COSTS[tid]
+                 else _tactic_distances(battle, side, acting, target))
+    return _range_reason(tid, points, distances)
+
+
+def tactics_in_range(battle, actor, target, learned):
+    """Read the live pair once. No result survives a move, cast or change of side."""
+    if _action_reason(battle, actor):
+        return []
+    side, acting = _unit(battle, actor)
+    points = battle['extended']['tactical']['points'][side]
+    distances = _tactic_distances(battle, side, acting, target)
+    return [tid for tid in range(learned) if not _range_reason(tid, points, distances)]
+
+
+def _tactic_distances(battle, side, acting, target):
+    other, victim = _unit(battle, target)
+    if other == side or victim is None or not _live(battle, victim):
+        return None
+    positions = battle['extended']['tactical']['positions']
+    first, second = positions[str(acting['id'])], positions[str(victim['id'])]
+    return abs(first['x']-second['x']), abs(first['y']-second['y'])
+
+
+def _range_reason(tid, points, distances):
+    if points < TACTIC_COSTS[tid]:
         return '本方機動力不足。'
     if tid == 11:  # Ambush is cast on the actor; the old UI target is ignored.
         return ''
-    other, victim = _unit(battle, target)
-    if other == side or victim is None or not _live(battle, victim):
+    if distances is None:
         return '請選擇有效的敵方部隊。'
-    first, second = row['positions'][str(acting['id'])], row['positions'][str(victim['id'])]
-    dx, dy = abs(first['x']-second['x']), abs(first['y']-second['y'])
+    dx, dy = distances
     if tid in (6, 9, 13) and dx+dy != 1:
         return '此計略必須與敵軍上下左右相鄰。'
     if max(dx, dy) > 5:
