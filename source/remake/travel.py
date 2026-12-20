@@ -556,6 +556,9 @@ class TravelCampaign:
 
     def _queue_march(self, state, source, target, ids, kind, mode='fastest', *, battle_grain=None,
                      supply_detour=False, staging_budgets=None, march_stock=None, leading_offensive=False):
+        from .world_campaign import protected
+        if kind == 'attack' and source.owner != state.player and protected(source.owner,target.id):
+            raise GameError('域外勢力不得主動進攻本土城池。')
         if kind == 'attack' and southern_mission.blocks_settlement(state, source.owner, target.id):
             raise GameError('呂宋正在進行宣化南行劇情，請從呂宋的築城計畫派遣船隊。')
         if kind == 'attack' and historical_campaigns.allied(state, source.owner, target.owner):

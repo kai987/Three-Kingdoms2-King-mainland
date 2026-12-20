@@ -37,29 +37,27 @@
   return {...node,berth,position:[berth[0]+dx,berth[1]+dy]};
  }
  const position=city=>cities[city.id]??point(base.position(city));
- // Fixed sites. Index once per atlas, considering each nearby pair once.
- // The icon keeps its size across scenarios. Only open sites share hit areas.
+ // Same scale for every fort; its tier supplies the dimensions. Fit only
+ // displayed markers. Routes and administrative seats keep surveyed positions.
+ const markerScale=.76;
  function layout(cities){
- const sizes=new Map(),neighbors=new Map(),buckets=new Map();
+ const neighbors=new Map(),buckets=new Map();
  for(const [id,[x,y]] of Object.entries(cities)){
   const col=Math.floor(x/42),row=Math.floor(y/42);
-  sizes.set(id,.87);
   neighbors.set(id,[]);
   for(let i=col-1;i<=col+1;i++)for(let j=row-1;j<=row+1;j++){
    for(const other of buckets.get(i+':'+j)??[]){
-    const [u,v]=cities[other],dx=Math.abs(x-u),dy=Math.abs(y-v);
-    if(dx>=42||dy>=42)continue;
+    const [u,v]=cities[other];
+    if(Math.abs(x-u)>=42||Math.abs(y-v)>=42)continue;
     neighbors.get(id).push(other);
     neighbors.get(other).push(id);
-    const scale=Math.max(.24,Math.round(Math.max(dx/38,dy/35)*100)/100);
-    for(const k of [id,other])sizes.set(k,Math.min(sizes.get(k),scale));
    }
   }
   const key=col+':'+row;
   if(!buckets.has(key))buckets.set(key,[]);
   buckets.get(key).push(id);
  }
- const iconScale=id=>sizes.get(id)??1;
+ const iconScale=()=>markerScale;
  // Clip each overlapping square at the perpendicular bisectors. SVG draw
  // order must never decide which castle owns a point at its own centre.
  function hitPolygon(id,active){
@@ -81,6 +79,40 @@
   return poly.map(([a,b])=>(x+a).toFixed(3)+','+(y+b).toFixed(3)).join(' ');
  }
  return {iconScale,hitPolygon};
+ }
+ function markers(active,point,profiles){
+  // One spatial index per rendered scene. Only pairs within two hit radii
+  // can collide after a displacement. Work on copies, never on the atlas.
+  const coords={},width={},bins=new Map(),pairs=[];
+  for(const city of active){
+   const id=city.id,[x,y]=point(city),cx=Math.floor(x/90),cy=Math.floor(y/90);
+   coords[id]=[x,y];
+   width[id]=({giant:44,large:38}[profiles[id]?.tier]||31)*markerScale;
+   for(let i=cx-1;i<=cx+1;i++)for(let j=cy-1;j<=cy+1;j++){
+    for(const other of bins.get(i+':'+j)||[]){
+     const [u,v]=coords[other];
+     if(Math.abs(x-u)<90&&Math.abs(y-v)<90)pairs.push([id,other]);
+    }
+   }
+   const key=cx+':'+cy;
+   if(!bins.has(key))bins.set(key,[]);
+   bins.get(key).push(id);
+  }
+  for(let n=0;n<16;n++){
+   let moved=false;
+   for(const [a,b] of pairs){
+    const u=coords[a],v=coords[b],dx=u[0]-v[0],dy=u[1]-v[1];
+    const gap=(width[a]+width[b])/2+1;
+    const x=gap-Math.abs(dx),y=gap*.78-Math.abs(dy);
+    if(x<.05||y<.05)continue;
+    const k=x<y?0:1,step=(k?y:x)*Math.sign(u[k]-v[k]||1)/2;
+    u[k]+=step;v[k]-=step;moved=true;
+   }
+   if(!moved)break;
+  }
+  for(const p of Object.values(coords))for(let i=0;i<2;i++)p[i]=+p[i].toFixed(3);
+  return {point:city=>coords[city.id],hitPolygon:layout(coords).hitPolygon};
+
  }
  const drawn=new Map();
  const write=pts=>'M'+pts.map(p=>p.join(' ')).join('L');
@@ -160,5 +192,5 @@
  root.GameMapLabelCosts={width:338,height:256,step:4,runs:roads.labels};
  root.GameMapRelief={width:676,height:512,step:2,runs:atlas.districts};
  root.GameMapRegistration=Object.freeze({registerWorld,uniqueSegments,position,path,bed,seaPath,applyDivides,labelCost:base.labelCost,
-  sourcePosition:base.position,point,wharf,project,layout,...layout(cities),units:projection.units});
+  sourcePosition:base.position,point,wharf,project,layout,markers,...layout(cities),units:projection.units});
 })(globalThis);

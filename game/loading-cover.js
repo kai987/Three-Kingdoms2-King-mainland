@@ -7,6 +7,7 @@
   ja:{subtitle:'大陸戦役',scenario:'184年・黄巾の乱',description:'兵馬を整え、戦役の開始を準備しています。',manifest:'ゲームのバージョン情報を確認しています……',loading:'ゲームデータのダウンロードと実行環境の準備中です……',initializing:'戦役画面を準備しています……',ready:'準備が整いました。ゲームを開始してください。',start:'ゲーム開始',failed:'ゲームを読み込めません。接続を確認して、もう一度お試しください。',runtime:'実行環境',working:'準備中',done:'準備完了',bytes:'ゲームデータの読み込み量',excludes:'実行環境を除く',playMusic:'音楽を再生',musicOn:'音楽：入',musicOff:'音楽：切',gesture:'画面のクリック・タッチかキー操作で、原版のタイトル曲を再生します。',musicHint:'音量はゲーム内設定と共通です。別のタブでは再生を一時停止します。',noAudio:'このブラウザーでは音声を再生できません。'}
  };
  const state={phase:'manifest',receivedBytes:0,runtimeReady:false,failed:false,ready:false,canRetry:false};
+ let switchArt,classic=false,classicReady=false;
  let cover,subtitle,scenario,description,message,slot,observer,attached,home,pendingPanel,dismissed=false,motion;
  let startButton,soundButton,audioNote,audio,openingReady=false,mapLayer,lastMapMarkup,stageNode,sceneNode,sceneObserver;
  const background=new Map();
@@ -35,6 +36,8 @@
   const language=locale(),words=copy[language];
   cover.setAttribute('data-l10n-native',language);cover.setAttribute('lang',language);
   cover.setAttribute('data-phase',state.failed?'failed':openingReady?'ready':state.ready?'initializing':state.phase);
+  switchArt.textContent=language==='ja'?(classic?'夕景に戻す':'旧版の表紙'):(classic?'江城夕照':'經典封面');
+  switchArt.setAttribute('aria-pressed',String(classic));
   subtitle.textContent=words.subtitle;scenario.textContent=words.scenario;description.textContent=words.description;
   let text=state.failed?words.failed:openingReady?words.ready:words[state.ready?'initializing':state.phase]||words.loading;
   if(!state.failed&&!state.ready&&state.phase==='loading'){
@@ -85,11 +88,12 @@
  function motionChanged(){if(cover&&!dismissed)cover.setAttribute('data-motion',motion?.matches?'still':'animated');}
  function fitScene(){
   const width=stageNode?.clientWidth,height=stageNode?.clientHeight;
-  if(dismissed||!(width>0&&height>0))return;
+  if(dismissed||!classic||!(width>0&&height>0))return;
   const unit=Math.min(width/16,height/9);
   sceneNode.style.width=16*unit+'px';sceneNode.style.height=9*unit+'px';
  }
  function refreshMap(){
+  if(!classic)return;
   const source=doc.querySelector('#world-map');
   if(!mapLayer||!source||typeof source.cloneNode!=='function')return;
   const markup=source.outerHTML;if(markup===lastMapMarkup)return;
@@ -187,13 +191,30 @@
   description=element('p','loading-cover-description');description.id='game-loading-description';heading.append(title,subtitle,scenario,description);
   const stage=element('div','loading-cover-stage');stageNode=stage;stage.setAttribute('aria-hidden','true');
   const scene=element('div','loading-cover-scene');sceneNode=scene;
-  const march=element('div','loading-cover-march');march.append(figure('soldier'),figure('soldier'),figure('soldier'),figure('rider'));
-  scene.append(mapLayer,image('/assets/loading/cover.png','loading-cover-art'),image('/assets/loading/cover.png','loading-cover-foreground'));stage.append(scene,march);
+  const painting=image('/assets/loading/river-dusk.webp','cover-painting');
+  switchArt=element('button','cover-switch');switchArt.id='cover-switch';switchArt.type='button';
+  function changeArt(value){
+   classic=value;cover.setAttribute('data-cover',classic?'classic':'river');
+   if(classic&&!classicReady){
+    classicReady=true;
+    const march=element('div','loading-cover-march');
+    march.append(figure('soldier'),figure('soldier'),figure('soldier'),figure('rider'));
+    scene.append(mapLayer,image('/assets/loading/cover.png','loading-cover-art'),image('/assets/loading/cover.png','loading-cover-foreground'));
+    stage.append(scene,march);
+   }
+   if(classic){fitScene();refreshMap();}
+   else{mapLayer.replaceChildren?.();lastMapMarkup=null;}
+   render();
+  }
+  painting.onerror=()=>{if(!dismissed){changeArt(true);switchArt.hidden=true;}};
+  switchArt.onclick=()=>changeArt(!classic);
+  cover.setAttribute('data-cover','river');
+  cover.append(painting);
   const footer=element('footer','loading-cover-footer');message=element('p','loading-cover-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');slot=element('div','loading-cover-status-slot');
   startButton=element('button','loading-cover-start');startButton.id='game-loading-start';startButton.type='button';startButton.hidden=true;startButton.disabled=true;startButton.onclick=enterGame;
   const audioControls=element('div','loading-cover-audio');soundButton=element('button','loading-cover-sound');soundButton.id='game-loading-sound';soundButton.type='button';soundButton.onclick=toggleMusic;
   audioNote=element('p','loading-cover-audio-note');audioNote.id='game-loading-audio-note';soundButton.setAttribute('aria-describedby',audioNote.id);audioControls.append(soundButton,audioNote);
-  footer.append(message,slot,startButton,audioControls);shell.append(heading,stage,footer);cover.append(shell);doc.body.append(cover);
+  footer.append(message,slot,startButton,audioControls);shell.append(heading,stage,footer);cover.append(shell,switchArt);doc.body.append(cover);
   fitScene();root.addEventListener?.('resize',fitScene);
   if(typeof root.ResizeObserver==='function'){sceneObserver=new root.ResizeObserver(fitScene);sceneObserver.observe(stage);}
   try{motion=root.matchMedia?.('(prefers-reduced-motion: reduce)');}catch{}

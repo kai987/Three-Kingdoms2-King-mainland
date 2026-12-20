@@ -22,21 +22,29 @@ LAND = {
     'desert': ['dunhuang xiyu shanshan yutian wucha', 'xiyu yanqi qiuci shule',
                'shule yutian', 'xiyu cheshi'],
     'mountain': ['yanqi cheshi', 'qiuci wusun yueban', 'wusun cheshi', 'wusun shule',
-                 'lelang gaya', 'rinan linyi', 'yongchang shan halin', 'halin pyu',
+                 'taxila wucha', 'lelang gaya', 'rinan linyi', 'yongchang shan halin', 'halin pyu',
                  'pyu ksetra', 'ksetra jinlin', 'linyi funan', 'yamatai kuna'],
-    'plain': ['matsura ito na fumi', 'funan oceo', 'funan jinlin dunxun panpan langyaxiu'],
+    'plain': ['taxila mathura tamralipti', 'yunzhong danhan east_xianbei buyeo yilou',
+              'east_xianbei liucheng', 'buyeo xuantu', 'matsura ito na fumi', 'funan oceo', 'funan jinlin dunxun panpan langyaxiu'],
 }
 SEA = ['gaya tsushima iki matsura', 'na toma yamatai', 'linyi oceo',
-       'oceo dunxun', 'panpan langyaxiu sidiao yediao', 'dunxun ksetra']
+       'oceo dunxun', 'panpan langyaxiu sidiao yediao', 'dunxun ksetra', 'ksetra tamralipti madurai anuradhapura', 'anuradhapura dunxun']
 # Intermediate waypoints constrain the game corridors, not claims of measured journeys.
 WAY = {
+    'taxila:wucha': [(73.1,35.3),(74.4,35.9),(74.9,36.55),(75.4,36.85)],
+    'taxila:mathura': [(74.3,32.1),(75.6,31.3),(77.2,28.6)],
+    'mathura:tamralipti': [(80.4,26.45),(81.85,25.45),(85.15,25.6),(87.65,24.95)],
     'lelang:gaya': [(126.9,37.5),(127.5,36.3)], 'linyi:funan': [(107.6,14),(106,12)],
     'funan:jinlin': [(104.6,12.3),(103,13.5),(101,13.8)],
     'ksetra:jinlin': [(96.5,17.3),(97.9,16.7),(99.2,15.6)],
     'wusun:cheshi': [(81.5,43.8),(85.7,44.4)], 'shanshan:yutian': [(85.5,37.8),(83,37)],
 }
 # Embarkation points on the correct side of the Malay Peninsula and Kyushu.
-PIERS = {'dunxun:ksetra': [(98.29,10.35),(95.26,16)],
+PIERS = {'madurai:anuradhapura': [(79.1,9.25),(79.95,8.96)],
+         'anuradhapura:dunxun': [(81.25,8.58),(98.29,10.35)],
+         'ksetra:tamralipti': [(94.3,16),(88,21.5)],
+         'tamralipti:madurai': [(88,21.5),(79.25,9.5)],
+         'dunxun:ksetra': [(98.29,10.35),(95.26,16)],
          'langyaxiu:sidiao': [(101.29,7.05),(104.67,-1.24)],
          'na:toma': [(130.32,33.68),(134,34.56)],
          'toma:yamatai': [(134,34.56),(135.3,34.55)]}
@@ -102,7 +110,7 @@ def coast(atlas):
 
 def sites():
     places = {}
-    for filename in ['west','maritime']:
+    for filename in ['west','maritime','frontiers']:
         for line in (ROOT/f'config/atlas/{filename}.txt').read_text().splitlines():
             if not line.strip() or line.startswith('#'):
                 continue
@@ -153,6 +161,15 @@ def districts(land):
     # latitude correction. Tiny islands are below the resolution of some masks.
     rows=json.loads((ROOT/'map-history-data.js').read_text().split('=',1)[1].split(';')[0])
     by_id={r['id']:r for r in rows if r['region'] not in ('C','A','Q')}
+    # These are stylised strategic catchments, clipped to the same land
+    # mask as the original districts. No change to the historical overlay.
+    for line in (ROOT/'config/atlas/frontiers.txt').read_text().splitlines():
+        if not line or line.startswith('#'):
+            continue
+        left, polygon=line.split('|')
+        _,key,_,_,_,lon,lat=left.split()
+        points=[to_xy(tuple(map(float,p.split(',')))) for p in polygon.split()]
+        by_id[key]=dict(ll=[float(lon),float(lat)],d='M'+'L'.join(f'{x:.3f},{y:.3f}' for x,y in points))
     out={}
     for k,r in by_id.items():
         if not r['d']:

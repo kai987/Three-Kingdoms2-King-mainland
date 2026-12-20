@@ -5,6 +5,7 @@ from hashlib import sha256
 from math import asin, ceil, cos, radians, sin, sqrt
 import json
 
+from . import grain_units
 from .world_sites import SITES, ROUTES
 
 WEST = 'https://zh.wikisource.org/zh-hant/後漢書/卷88'
@@ -12,6 +13,11 @@ WA = 'https://zh.wikisource.org/zh-hant/三國志/卷30'
 SOUTH = 'https://zh.wikisource.org/zh-hant/梁書/卷54'
 PYU = 'https://whc.unesco.org/en/list/1444/'
 SOURCES = {
+    'mathura': 'https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d',
+    'taxila': 'https://whc.unesco.org/en/list/139/',
+    'madurai': 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai',
+    'tamralipti': 'https://en.banglapedia.org/index.php/Tamralipti',
+    'anuradhapura': 'https://whc.unesco.org/en/list/200/',
     'pyu': PYU, 'halin': PYU, 'ksetra': PYU,
     'shan': 'https://zh.wikisource.org/zh-hant/後漢書/卷86',
     'yediao': 'https://zh.wikisource.org/zh-hant/後漢書/卷6',
@@ -25,6 +31,81 @@ OASES = {'qiuci','shule','yutian','yanqi','cheshi','shanshan'}
 HIGHLANDS = {'wucha','wusun','shan','tsushima','gaya'}
 CENTRES = {'qiuci','shule','yutian','yamatai','funan','linyi','pyu'}
 # Keep stock and transit ownership independent of an uncertain ancient ruler.
+# Only contemporary or approximated political units, not modern nation states.
+# The western commander's office is an administrative garrison, not a kingdom.
+EXTRA = frozenset(k for k,v in SITES.items() if v[-1] in ('N','S'))
+PARENT = {'oceo':'funan','ksetra':'pyu','halin':'pyu','east_xianbei':'danhan','mathura':'taxila'}
+POLITIES = {'pyu':'驃城邦','danhan':'鮮卑','taxila':'貴霜','madurai':'潘地亞',
+            'anuradhapura':'獅子國','tamralipti':'耽摩栗底港','xiyu':'西域長史府'}
+OWNERS = {k:'realm_'+PARENT.get(k,k) for k in SITES}
+REALMS = frozenset(OWNERS.values())
+# Stable game roles. Never silently reassign an existing historical person.
+ROLES = {key:1084+2*i for i,key in enumerate(SITES)}
+
+
+def protected(owner, destination):
+    # Map membership stays fixed across conquests. No test of dynasty or ethnicity.
+    return owner in REALMS and destination not in SITES
+
+
+def stock(key):
+    center = key in CENTRES or key in ('taxila','mathura','madurai','anuradhapura','danhan','buyeo')
+    trade = key in PORTS or key in OASES
+    return dict(gold=850 if trade else 680,grain=4200 if center else 2800,
+                reserves=800 if center else 450)
+
+
+def garrison(key):
+    return (1850,950) if stock(key)['reserves']==800 else (740,460)
+
+
+def realm_preview():
+    from .map_presentation import frontier_colors
+    colors = dict(frontier_colors(tuple(sorted(REALMS))))
+    factions, resources = [], {}
+    for key,(name,*_) in SITES.items():
+        owner = OWNERS[key]
+        if key not in PARENT:
+            title = POLITIES.get(key,name)
+            factions.append(dict(id=owner, name=title, world_realm=True, color=colors[owner],
+                                 captain=name+'主', city=key,
+                                 standard=[title[0],0,1], initial_officers=0,
+                                 ruler_person_id='world-'+key+'-chief'))
+        totals=resources.setdefault(owner,dict(gold=0,grain=0,reserves=0,troops=0,cities=0))
+        totals['cities']+=1
+        totals['troops']+=sum(garrison(key))
+        for field,value in stock(key).items():
+            totals[field]+=value*(grain_units.CURRENT if field=='grain' else 1)
+    counts={k:2*v['cities'] for k,v in resources.items()}
+    for row in factions:
+        row['initial_officers']=counts[row['id']]
+    return dict(factions=factions,faction_colors=colors,initial_owners=OWNERS.copy(),faction_resources=resources,
+                faction_officers=counts)
+
+
+def staff(data, key):
+    name=SITES[key][0]
+    year=data['start_year']
+    for i,amount in enumerate(garrison(key)):
+        chief=i==0 and key not in PARENT
+        ident=ROLES[key]+i
+        person='world-'+key+('-guard' if i else '-chief')
+        label=name+('主' if chief else '守' if i==0 else '尉')
+        data['people'].append(dict(person_id=person,name=label,runtime_id=ident,
+            birth_year=year-30-i,service_year=year,death_year=year+45-i,
+            chronology_basis='world_role_game_estimate',portrait_policy='generic_placeholder',
+            profile=dict(health_max=80,martial_strength=68+6*i,intellect=72-7*i,virtue=65,
+                         terrain_affinity=2,source_stats={},basis={})))
+        data['initial_officers'].append(dict(person_id=person,city=key,troops=amount,ruler=chief,
+                                             resolve_death_year=False))
+        data['appearance_windows'][person]=[]
+        data['equipment_initial'][person]=dict(weapon_id=0,armor_id=0,basis='world_role_game_estimate')
+        if chief:
+            data['faction_rulers'][OWNERS[key]]=ident
+        if not i:
+            data['initial_governors'][key]=dict(person_id=person,source=data['city_history'][key]['sources'][0])
+
+
 def terrain(key):
     if key in HIGHLANDS:
         return 'mountain'
@@ -81,26 +162,37 @@ def additions(data):
         positions[key]=position(coords[key])
         cities.append(dict(id=key,name=name,position=positions[key],terrain=terrain(key),world_site=True))
     legs=[leg(a,b,t,via,coords,positions,data['travel_rules']) for a,b,t,via in ROUTES]
-    return dict(cities=cities,regional_roads=[r for r in legs if r['mode']=='land'],
+    return dict(cities=cities,**realm_preview(),regional_roads=[r for r in legs if r['mode']=='land'],
                 sea_routes=[r for r in legs if r['mode']=='sea'])
 
 
-def configure(data,pack):
+def configure(data,pack,legacy=False):
+    sites={k:v for k,v in SITES.items() if not legacy or k not in EXTRA}
+    if legacy:
+        pack['cities']=[c for c in pack['cities'] if c['id'] in sites]
+        for field in ('regional_roads','sea_routes'):
+            pack[field]=[r for r in pack[field] if r['from'] not in EXTRA and r['to'] not in EXTRA]
+    else:
+        data['factions'].extend(pack['factions'])
+        data['officer_count']+=2*len(sites)
     data['full_world']=True
     data['title']+=' · 全域'
-    data['city_count']+=len(SITES)
+    data['city_count']+=len(sites)
     data['cities'].extend(pack['cities'])
     for field in ('active_cities','added_city_ids'):
-        data[field].extend(SITES)
-    for key,(name,seat,note,east,north,group) in SITES.items():
+        data[field].extend(sites)
+    for key,(name,seat,note,east,north,group) in sites.items():
         if key in data['initial_owners']:
             raise ValueError('Duplicate world seat '+key)
-        source=WEST if group=='X' else WA if group in 'WK' else SOUTH
+        source=WEST if group=='X' else WA if group in 'WKN' else SOUTH
         source=SOURCES.get(key,source)
         data['city_history'][key]=dict(
             detail=f'{name} · {seat}（{note}）。地望有異說，地圖採候選位置。地方據點可佔領，兵糧、人口與道路為遊戲推定。',
             detail_ja=f'{name} · {seat}（{note}）。比定地の一例。占領可能な在地拠点で、兵糧・人口・経路は推定値です。',
             neutral_label=name+'（中立）',sources=[source])
+        if not legacy:
+            data['city_history'][key]['detail']+=' 守臣與君長為遊戲配置的職位，並非考定人名。'
+            data['city_history'][key]['detail_ja']+=' 君長と守将はゲーム上の役職名です。'
         data['city_coordinates'][key]=[east,north]
         data['initial_owners'][key]='neutral'
         data['city_profiles'][key]=dict(tier='normal',label='普通城',basis='world_frontier_estimate')
@@ -111,6 +203,10 @@ def configure(data,pack):
         data['city_income'][key]=dict(gold=26 if trade else 16,grain=65 if centre else 45,reserves=20)
         data['initial_city_development'][key]=dict(land=120 if centre else 85,industry=110 if trade else 65,
             population=24000 if centre else 9600 if trade else 5400,governance=50)
+        if not legacy:
+            data['initial_owners'][key]=OWNERS[key]
+            data['initial_city_resources'][key]=stock(key)
+            staff(data,key)
     for field,links in (('regional_roads','links'),('sea_routes','sea_links')):
         for row in pack[field]:
             ends=[row['from'],row['to']]
@@ -119,25 +215,32 @@ def configure(data,pack):
             data['travel_routes'].append(row)
             data['transit_control'][row['id']]=ends
     ports=data['travel_hazards']['coastal_cities']
-    ports.extend(sorted(PORTS-set(ports)))
+    ports.extend(sorted({k for r in pack['sea_routes'] for k in (r['from'],r['to'])}-set(ports)))
 
 
 @lru_cache(maxsize=1)
-def identity(base_hash):
+def identity(base_hash,legacy=False):
     # Separate the save and route caches even when the scenario ID is identical.
-    rules=json.dumps([SITES,ROUTES],separators=(',',':'))
-    return sha256(('world-1:'+base_hash+':'+rules).encode()).hexdigest()
+    if legacy:
+        sites={k:v for k,v in SITES.items() if k not in EXTRA}
+        routes=[r for r in ROUTES if r[0] not in EXTRA and r[1] not in EXTRA]
+        version,settings='world-1:',[sites,routes]
+    else:
+        version,settings='world-2:',[SITES,ROUTES,OWNERS,ROLES]
+    rules=json.dumps(settings,separators=(',',':'))
+    return sha256((version+base_hash+':'+rules).encode()).hexdigest()
 
 
-def expand(base,pack):
+def expand(base,pack,legacy=False):
     # The base catalog may be a lazy Pyodide entry. No second file load.
     catalog=copy(base)
     for field,descriptor in vars(type(base)).items():
         if isinstance(descriptor,cached_property):
             vars(catalog).pop(field,None)
     catalog.data=deepcopy(base.data)
-    configure(catalog.data,deepcopy(pack))
-    catalog.sha256=identity(base.sha256)
+    configure(catalog.data,deepcopy(pack),legacy)
+    catalog.index_people()
+    catalog.sha256=identity(base.sha256,legacy)
     catalog.data['travel_rules']['geometry_sha256']=catalog.sha256
     catalog.index_geography()
     return catalog

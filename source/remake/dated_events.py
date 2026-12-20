@@ -106,7 +106,7 @@ def visible_factions(catalog, state=None):
                 # Polity/scenario labels remain the opening's source data.
                 # A real succession changes only this live display row;
                 # faction identity, colors, ownership and save data stay fixed.
-                if leader!=catalog.data['faction_rulers'].get(row['id']):
+                if not row.get('world_realm') and leader!=catalog.data['faction_rulers'].get(row['id']):
                     row['name']=name
             row['display_name']=row['captain'] if '势力' in row['name'] or '勢力' in row['name'] else row['name']
         rows.append(row)

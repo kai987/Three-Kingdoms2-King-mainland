@@ -86,6 +86,9 @@ assert.equal((initial.listeners.get('game-language-change')||[]).length,0);
 
 const japanese=fixture({language:'ja',prefix:'/nested/game/'});assert.equal(japanese.node('game-loading-cover').getAttribute('lang'),'ja');
 assert.equal(classNode(japanese,'loading-cover-subtitle').textContent,'大陸戦役');assert.equal(classNode(japanese,'loading-cover-scenario').textContent,'184年・黄巾の乱');
+assert.equal(japanese.node('game-loading-cover').getAttribute('data-cover'),'river');
+assert.equal(classNode(japanese,'cover-painting').src,'https://game.example/nested/game/assets/loading/river-dusk.webp');
+japanese.node('cover-switch').onclick();
 assert.equal(classNode(japanese,'loading-cover-art').src,'https://game.example/nested/game/assets/loading/cover.png','Early boot assets honor the actual project subpath before paths.js is ready');
 for(const [kind,name,count] of [['rider','rider',1],['soldier','infantry',3]]){
  const figures=japanese.all().filter(node=>node.className==='loading-cover-figure loading-cover-'+kind);
@@ -99,7 +102,7 @@ for(const [kind,name,count] of [['rider','rider',1],['soldier','infantry',3]]){
 japanese.window.GameI18n={locale:'zh-Hant'};japanese.emit('game-language-change');assert.equal(classNode(japanese,'loading-cover-subtitle').textContent,'大陸戰役');
 japanese.window.GameI18n.locale='ja';japanese.emit('game-language-change');japanese.window.GameLoadingCover.update({phase:'loading',receivedBytes:1024,runtimeReady:true});
 assert(classNode(japanese,'loading-cover-message').textContent.includes('実行環境を除く'));assert(classNode(japanese,'loading-cover-message').textContent.includes('準備完了'));
-const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.equal(blocked.node('game-loading-cover').getAttribute('lang'),'zh-Hant');assert.equal(classNode(blocked,'loading-cover-art').src,'/nested/assets/loading/cover.png');
+const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.equal(blocked.node('game-loading-cover').getAttribute('lang'),'zh-Hant');blocked.node('cover-switch').onclick();assert.equal(classNode(blocked,'loading-cover-art').src,'/nested/assets/loading/cover.png');
 
 const retried=fixture(),{panel,button}=retried.status(),oldParent=panel.parentNode,oldNext=panel.nextSibling;
 let retryCount=0;button.onclick=()=>{retryCount++;retried.window.GameLoadingCover.update({phase:'manifest',failed:false,ready:false});};
@@ -115,7 +118,7 @@ assert.equal(retried.window.GameLoadingCover.attachStatus(panel),false,'A post-r
 panel.hidden=false;assert(!retried.node('game-loading-cover').contains(panel));
 
 const images=fixture({reduced:true});assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'still');images.changeMotion(false);assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'animated');images.changeMotion(true);assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'still');
-const art=classNode(images,'loading-cover-art');images.emit('error',{target:art});assert(art.hidden);assert.equal(images.node('game-loading-cover').getAttribute('data-art-failed'),'true');
+classNode(images,'cover-painting').onerror();const art=classNode(images,'loading-cover-art');images.emit('error',{target:art});assert(art.hidden);assert.equal(images.node('game-loading-cover').getAttribute('data-art-failed'),'true');
 for(const img of images.all().filter(node=>node.tagName==='IMG'))images.emit('error',{target:img});images.control('begin');images.mutate();assert(!images.node('game-loading-cover').hidden);assert(!images.node('game-loading-start').disabled);images.node('game-loading-start').onclick();assert(images.node('game-loading-cover').hidden,'Even failure of every decoration never blocks the explicit start');
 assert(/@media\s*\(prefers-reduced-motion\s*:\s*reduce\)/.test(css));assert(/\[data-motion=still\].*animation:none/.test(css));assert(/#game-loading-cover\[hidden\]\{display:none\}/.test(css));
 assert(/image-rendering:pixelated/.test(css));assert(!/transition:.*(?:opacity|visibility)/.test(css),'Dismissal has no forced fade delay');
@@ -148,7 +151,7 @@ async function musicChecks(){
  // still carry out its displayed "play" intent rather than toggling off.
  await player.unlock();sound.onclick();await Promise.resolve();assert(!settings.muted);assert(status.playing);assert.equal(sound.getAttribute('aria-pressed'),'true');
  sound.onclick();assert(settings.muted);assert(!status.playing);assert.equal(sound.textContent,'音樂：關');
- music.emit('pointerdown',{target:classNode(music,'loading-cover-art'),isTrusted:true});await Promise.resolve();assert(settings.muted,'Other cover gestures never override a saved mute preference');
+ music.emit('pointerdown',{target:classNode(music,'cover-painting'),isTrusted:true});await Promise.resolve();assert(settings.muted,'Other cover gestures never override a saved mute preference');
  player.configure({bgmVolume:0});sound.onclick();await Promise.resolve();assert(!settings.muted);assert.equal(settings.bgmVolume,.35);assert(status.playing);
  music.control('begin');music.mutate();assert(!music.node('game-loading-cover').hidden);music.window.GameI18n={locale:'ja'};music.emit('game-language-change');assert.equal(start.textContent,'ゲーム開始');assert.equal(sound.textContent,'音楽：入');
  start.onclick();await Promise.resolve();assert(!status.coverActive);assert(calls.some(row=>row[0]==='play'&&row[1]==='confirm'));assert.equal((music.listeners.get('pointerdown')||[]).length,0);assert.equal((music.listeners.get('keydown')||[]).length,0);

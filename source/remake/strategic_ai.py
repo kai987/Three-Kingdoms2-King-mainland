@@ -4,6 +4,7 @@ Coordinated columns use the ordinary roster and travel limits. Allied columns
 can share one deployment when they reach their common target.
 Planning only reads published state; actual recruitment still owns its RNG roll.
 """
+from .world_campaign import protected
 from collections import Counter, defaultdict
 from copy import copy
 from itertools import combinations
@@ -392,6 +393,8 @@ class StrategicAI:
         return plan is None or plan['can_depart']
 
     def attack_option(self, city, target, *, require_grain=True):
+        if protected(city.owner,target.id):
+            return None
         ids = self.army(city, target.id)
         joint = self.game._allied_attack_info(self.state, target, city.owner)
         if joint:
@@ -503,7 +506,7 @@ class StrategicAI:
             sources = (city for city in self.state.cities.values() if city.owner == owner)
         for source in sources:
             for target in self.neighbors(source):
-                if (target.id not in reserved and target.owner != owner
+                if (not protected(owner,target.id) and target.id not in reserved and target.owner != owner
                         and not historical_campaigns.allied(self.state, owner, target.owner)
                         and (not respect_notice or not defensive_coalitions.waiting(self.state, owner, target.owner))):
                     approaches[target.id].append(source)
@@ -657,7 +660,7 @@ class StrategicAI:
         if old and old['last_turn'] == turn:
             return old
         target = self.state.cities.get(old['target']) if old else None
-        valid = target and target.owner != owner and not historical_campaigns.allied(self.state, owner, target.owner)
+        valid = target and not protected(owner,target.id) and target.owner != owner and not historical_campaigns.allied(self.state, owner, target.owner)
         if valid:
             pending = []
             active = {m['id'] for m in self.state.extension['travel']['marches']}
@@ -864,7 +867,7 @@ class StrategicAI:
             if joint:
                 ids = ids[:joint['remaining']]
             quote = self.quote(city, target, order['mode'], adjacent=True) if target else None
-            usable = (ids and target and target.owner != city.owner
+            usable = (ids and target and not protected(city.owner,target.id) and target.owner != city.owner
                       and not historical_campaigns.allied(self.state, city.owner, target.owner)
                       and not defensive_coalitions.waiting(self.state, city.owner, target.owner)
                       and all(i in self.army(city,target.id) for i in ids))

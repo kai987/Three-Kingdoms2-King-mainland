@@ -72,6 +72,8 @@ def mobilize_reserves(catalog, *, frontier=None):
         return max(profile.martial_strength, profile.intellect * 9 // 10)
 
     for city, roster in garrisons.items():
+        if data.get('full_world') and catalog.map_cities[city].get('world_site'):
+            continue  # World garrisons already include the opening mobilization.
         is_front = city in frontier
         military_center = data.get('city_profiles', {}).get(city, {}).get('economy_production') == 'military'
         budget_percent = (60 if military_center else 55) if is_front else 25
@@ -200,7 +202,7 @@ def resolve(catalog):
     for row in data['initial_officers']:
         city, person = row['city'], row['person_id']
         owner = data['initial_owners'][city]
-        if owner == 'neutral':
+        if owner == 'neutral' or (data.get('full_world') and catalog.map_cities[city].get('world_site')):
             continue
         increase = (20 if city in frontier else 12) + bonus.get(owner, 0)
         troops[person] = min(OFFICER_TROOP_CAP, troops[person] * (100 + increase) // 100)

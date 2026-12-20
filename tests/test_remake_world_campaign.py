@@ -34,7 +34,7 @@ class WorldCampaign(TestCase):
                                 base.data['travel_rules']['geometry_sha256'])
             self.assertEqual(full.map_cities['yueban']['name'], '悅般國')
             self.assertEqual(set(s.game.state.cities)-set(base.data['active_cities']), set(world_campaign.SITES))
-            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 42)
+            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 55)
             self.assertTrue(result['catalog']['full_world'])
             with grain_units.using(s.game.state), s.game._strategy_routes():
                 ai = StrategicAI(s.game, s.game.state)
@@ -65,9 +65,16 @@ class WorldCampaign(TestCase):
         self.assertNotIn('linyi',base.map_cities)
         self.assertNotIn('linyi',base.data['city_coordinates'])
 
-    def test_ai_dispatch_arrival_and_occupation_after_resume(self):
+    def test_legacy_ai_dispatch_arrival_and_occupation_after_resume(self):
         s = self.session()
-        s.command('new',dict(faction='observer',seed=2026,full_world=True,disaster_rules_version=18),0)
+        from remake.campaign import Campaign
+        self.assertEqual(world_campaign.identity('x',True),
+                         '4335f46d00c1d8e1145e02edd40ac96d40821f3ba08c440f1de2e89a781bd583')
+        catalog=world_campaign.expand(s.game.catalog,s._world_pack,legacy=True)
+        original=Campaign(catalog,record_journal=False)
+        original.command('new',dict(faction='observer',seed=2026,disaster_rules_version=18),0)
+        s.load_save(original.export_save(compact=True),s.revision)
+        self.assertNotIn('danhan',s.game.state.cities)
         self.assertEqual(s.game.state.cities['linyi'].owner,'neutral')
         for turn in range(2,5):
             s.command('observe_turn',{},s.revision)
@@ -80,6 +87,107 @@ class WorldCampaign(TestCase):
             s.load_save(copy,s.revision)
             self.assertEqual(copy,s.export_save(compact=True))
         self.assertTrue(s.game.state.cities['linyi'].roster.officer_ids)
+
+
+    def test_realms_have_live_garrisons_and_ai_respects_the_mainland(self):
+        s = self.session()
+        result = s.command('new',dict(faction='observer',seed=2026,full_world=True),0)
+        pack = result['catalog']['world_pack']
+        t = s.game.state
+        self.assertEqual(len(world_campaign.SITES),42)
+        self.assertEqual(len(world_campaign.REALMS),37)
+        for key,owner in world_campaign.OWNERS.items():
+            self.assertEqual(t.cities[key].owner,owner)
+            self.assertEqual(pack['initial_owners'][key],owner)
+            self.assertEqual(len(t.cities[key].roster.officer_ids),2)
+            self.assertIn(owner,t.extension['leaders'])
+            self.assertEqual(result['catalog']['faction_resources'][owner],pack['faction_resources'][owner])
+        with grain_units.using(t),s.game._strategy_routes():
+            ai = StrategicAI(s.game,t)
+            for owner in world_campaign.REALMS:
+                self.assertLessEqual(set(ai.attack_approaches(owner)),world_campaign.SITES.keys())
+            self.assertIn('linyi',ai.attack_approaches('shi_xie'))
+            self.assertIn('taxila',ai.attack_approaches('realm_wucha'))
+            self.assertIn('buyeo',ai.attack_approaches('realm_danhan'))
+            self.assertIsNone(ai.attack_option(t.cities['linyi'],t.cities['rinan']))
+            with self.assertRaises(GameError):
+                s.game._queue_march(t,t.cities['linyi'],t.cities['rinan'],
+                                    t.cities['linyi'].roster.officer_ids[:1],'attack','land')
+        attacks=set()
+        for turn in range(2,5):
+            s.command('observe_turn',{},s.revision)
+            self.assertEqual(s.game.state.turn,turn)
+            for m in s.game.state.extension['travel']['marches']:
+                if m['kind']=='attack' and m['owner'] in world_campaign.REALMS:
+                    self.assertIn(m['target'],world_campaign.SITES)
+                    attacks.add((m['source'],m['target']))
+            save=s.export_save(compact=True)
+            s.load_save(save,s.revision)
+            self.assertEqual(s.export_save(compact=True),save)
+        self.assertTrue(attacks)
+
+    def test_cross_region_attack_uses_the_real_pass_and_roster(self):
+        s = self.session()
+        view = s.command('new',dict(faction='observer',seed=2026,full_world=True),0)
+        palette = view['catalog']['faction_colors']
+        self.assertEqual(len(palette),len(set(palette.values())))
+        for owner,color in view['catalog']['world_pack']['faction_colors'].items():
+            self.assertEqual(palette[owner],color)
+        t = s.game.state
+        with grain_units.using(t),s.game._strategy_routes():
+            ai = StrategicAI(s.game,t)
+            city,target = t.cities['taxila'],t.cities['wucha']
+            choice = ai.attack_option(city,target)
+            self.assertIsNotNone(choice)
+            ai.issue_attack(city,target,choice['officers'],choice['mode'],None)
+            march = t.extension['travel']['marches'][-1]
+            self.assertEqual((march['source'],march['target'],march['kind']),('taxila','wucha','attack'))
+
+    def test_paused_control_is_reversible_and_allocation_stays_paid(self):
+        s=self.session()
+        s.command('new',dict(faction='observer',seed=2026,full_world=True),0)
+        def switch(faction):
+            s.command('observer_control',dict(faction=faction),s.revision)
+        def control_snapshot():
+            t=s.game.state
+            return t.turn,t.day,t.rng.draws,t.soldiers.copy(),list(t.completed_ai_turns)
+        before=control_snapshot()
+        for invalid in ('observer','neutral','missing',[],None):
+            with self.assertRaises(GameError):
+                switch(invalid)
+        self.assertEqual(s.revision,1)
+        with patch.object(s.game,'_ai',wraps=s.game._ai) as ai:
+            switch('realm_danhan')
+            with self.assertRaises(GameError):
+                switch('shi_xie')
+            with self.assertRaises(GameError):
+                s.command('observe_turn',{},s.revision)
+            with self.assertRaises(GameError):
+                s.command('observer_control',dict(faction='observer'),1)
+            t=s.game.state
+            officer=t.cities['danhan'].roster.officer_ids[0]
+            start=t.officers[officer].troops
+            s.command('allocate',dict(city='danhan',officer=officer,troops=start+1),s.revision)
+            self.assertEqual(ai.call_count,0)
+        save=s.export_save(compact=True)
+        s.load_save(save,s.revision)
+        switch('observer')
+        paid=s.game.state.extension['command_books']['factions']['realm_danhan']
+        self.assertEqual(paid['used'],1)
+        switch('shi_xie')
+        switch('observer')
+        switch('realm_danhan')
+        self.assertEqual(s.game.state.officers[officer].troops,start+1)
+        self.assertEqual(paid,s.game.state.extension['command_books']['factions']['realm_danhan'])
+        switch('observer')
+        self.assertEqual(control_snapshot(),before)
+        with patch.object(s.game,'_ai',wraps=s.game._ai) as ai:
+            s.command('observe_turn',{},s.revision)
+            self.assertEqual(ai.call_count,1)
+        self.assertEqual(s.game.state.turn,before[0]+1)
+        s.command('new',dict(faction='shi_xie',seed=2026),s.revision)
+        with self.assertRaises(GameError):
+            switch('observer')
 
 
 class FloodSettlement(TestCase):

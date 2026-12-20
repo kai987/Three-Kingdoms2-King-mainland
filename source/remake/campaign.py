@@ -204,6 +204,10 @@ class Catalog:
         canals.configure(self.data)
         r = self.data['rules']
         self.rules = GameRules(r['city_officer_capacity'], r['battle_officers_per_side'], r['runtime_capacity'])
+        self.index_people()
+        self.index_geography()
+
+    def index_people(self):
         self.by_id, self.definitions, self.profiles = {}, {}, {}
         for row in self.data['people']:
             ident = integer(row['runtime_id'], 0, self.rules.runtime_capacity-1, 'historical officer ID')
@@ -217,7 +221,6 @@ class Catalog:
         self.ids = {row['person_id']: ident for ident, row in self.by_id.items()}
         self.factions = {f['id']: f for f in self.data['factions']}
         officer_relations.validate_catalog(self)
-        self.index_geography()
 
     def index_geography(self):
         self.map_cities = {c['id']: c for c in self.data['cities']}
@@ -643,7 +646,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         with self.lock, grain_units.using(None if kind == 'new' else self.state):
             if not isinstance(payload, dict):
                 raise GameError('操作参数无效。')
-            if self.state and self.state.player == observer.SEAT and kind not in ('new', 'observe_turn'):
+            if self.state and self.state.player == observer.SEAT and kind not in ('new', 'observe_turn', 'observer_control'):
                 raise GameError('观战模式中，各势力由电脑行动。')
             # Domain idempotency survives saves and restores, even after the UI
             # has already advanced to another phase/revision.
@@ -740,6 +743,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         personnel_reservation.configure(candidate, payload[personnel_reservation.FIELD])
                     if campaign_id is not None:
                         candidate.extension['campaign_id'] = campaign_id
+                elif kind == 'observer_control' and self.state is not None:
+                    # Seat changes are not a new action/turn. Do not run calendar,
+                    # AI, payroll, events or stock settlement a second time.
+                    candidate = deepcopy(self.state)
+                    observer.switch(candidate, payload)
                 else:
                     if self.state is None:
                         raise GameError('请先选择势力。')
@@ -803,34 +811,35 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         # An arriving transfer can fill the city offering the heir a post.
                         self._reconcile_factions(candidate)
                     self._synchronize_siege(candidate)
-                city_development.synchronize(self,candidate)
-                record_events(self, self.state, candidate, kind, payload)
-                historical_campaigns.process(self,candidate)
-                southern_mission.process(self,candidate)
-                if kind != 'new' and candidate.turn != self.state.turn:
-                    from . import defensive_coalitions
-                    defensive_coalitions.open_turn(self, candidate)
-                diplomacy.synchronize(self,candidate)
-                civil_staff.synchronize(self, candidate, opening=kind == 'new', monthly=candidate.day == 1)
-                logistics.synchronize(self,candidate)
-                transport_infrastructure.synchronize(self,candidate)
-                domestic.synchronize(self,candidate)
-                treasures.synchronize(self,candidate)
-                if kind != 'new' and candidate.turn != self.state.turn:
-                    payroll.finish_turn(self, candidate)
-                else:
-                    payroll.prune(self, candidate)
-                facilities.synchronize(self,candidate)
-                public_granary.reconcile(self, candidate)
-                equipment.synchronize(self,candidate)
-                if kind != 'new':
-                    domestic.rebalance_changed_garrisons(self, self.state, candidate)
-                from . import occupation_budget, staging_supply
-                staging_supply.synchronize(candidate)
-                strategic_granary.synchronize(candidate)
-                transshipment.synchronize(self,candidate,settle_demand=kind != 'new' and candidate.turn != self.state.turn)
-                occupation_budget.prune(candidate)
-                route_safety.reconcile(self,candidate)
+                if kind != 'observer_control':
+                    city_development.synchronize(self,candidate)
+                    record_events(self, self.state, candidate, kind, payload)
+                    historical_campaigns.process(self,candidate)
+                    southern_mission.process(self,candidate)
+                    if kind != 'new' and candidate.turn != self.state.turn:
+                        from . import defensive_coalitions
+                        defensive_coalitions.open_turn(self, candidate)
+                    diplomacy.synchronize(self,candidate)
+                    civil_staff.synchronize(self, candidate, opening=kind == 'new', monthly=candidate.day == 1)
+                    logistics.synchronize(self,candidate)
+                    transport_infrastructure.synchronize(self,candidate)
+                    domestic.synchronize(self,candidate)
+                    treasures.synchronize(self,candidate)
+                    if kind != 'new' and candidate.turn != self.state.turn:
+                        payroll.finish_turn(self, candidate)
+                    else:
+                        payroll.prune(self, candidate)
+                    facilities.synchronize(self,candidate)
+                    public_granary.reconcile(self, candidate)
+                    equipment.synchronize(self,candidate)
+                    if kind != 'new':
+                        domestic.rebalance_changed_garrisons(self, self.state, candidate)
+                    from . import occupation_budget, staging_supply
+                    staging_supply.synchronize(candidate)
+                    strategic_granary.synchronize(candidate)
+                    transshipment.synchronize(self,candidate,settle_demand=kind != 'new' and candidate.turn != self.state.turn)
+                    occupation_budget.prune(candidate)
+                    route_safety.reconcile(self,candidate)
                 from .restore_routes import validating_load
                 with validating_load(self.catalog.data, candidate):
                     self.validate(candidate)

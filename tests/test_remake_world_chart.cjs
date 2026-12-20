@@ -49,8 +49,8 @@ with open('game/data/campaigns/208-10.json',encoding='utf-8') as f:
 `],{cwd:root+'..'}));
 reg.registerWorld(pack);
 const pathOf=ps=>'M'+ps.map(p=>p.join(' ')).join('L');
-const forks=require('../docs/verification/map-226/forks.json');
-assert.equal(forks.length,13);
+const forks=require('../docs/verification/world-227/forks.json');
+assert.equal(forks.length,14);
 function edges(d){
  const result=[];
  for(const part of d.split(/(?=M)/)){
@@ -62,6 +62,21 @@ function edges(d){
 for(const wide of [false,true]){
  GameMapExtent.select(wide);
  const map=GameMapRegistration;
+ const seats=[...data.cities.filter(c=>data.active_cities.includes(c.id)),...pack.cities];
+ const survey=seats.map(map.position).map(p=>p.slice()),layout=map.markers(seats,map.position,data.city_profiles);
+ assert.equal(new Set(seats.map(c=>map.iconScale(c.id))).size,1);
+ assert.deepEqual(seats.map(map.position),survey);
+ const ids=new Set(seats.map(c=>c.id));
+ const footprints=seats.map(c=>({point:layout.point(c),width:({giant:42,large:36}[data.city_profiles[c.id]?.tier]||29)*map.iconScale(c.id)}));
+ for(const [i,{point:[x,y],width}] of footprints.entries()){
+  assert(Number.isFinite(x)&&Number.isFinite(y));
+  const poly=layout.hitPolygon(seats[i].id,ids);
+  if(poly)assert(!/NaN|Infinity/.test(poly));
+  for(const {point:[u,v],width:w} of footprints.slice(0,i)){
+   const gap=(width+w)/2;
+   assert(Math.abs(x-u)>=gap||Math.abs(y-v)>=gap*.65,'crowded marker '+seats[i].id);
+  }
+ }
  for(const [a,b,parts] of GameCanalLines){
   let point=map.position({id:a});
   for(const ps of parts){
@@ -114,7 +129,7 @@ const context={world:GameMapExtent.world(data.world),position:chart.position,rea
  active:rows.filter(c=>c.world_site||data.active_cities.includes(c.id)),game:{cities:{}},catalog:{}};
 const mesh=realms.districts(context);
 assert.equal(mesh,realms.districts(context));
-assert.equal(mesh.paths.length,175);
+assert.equal(mesh.paths.length,184);
 const population=people.prepare(context);
 for(const site of pack.cities){
  assert.match(mesh.paths[context.active.indexOf(site)],/^M.+Z$/);
@@ -123,5 +138,5 @@ for(const site of pack.cities){
 const base=realms.districts({...context,active:context.active.filter(c=>!c.world_site)});
 assert.equal(base.zones,mesh.zones);
 assert.equal(base.areas.size,142);
-assert.equal(mesh.areas.size,175);
-console.log('World campaign: 37 coastal reaches, 84 directional routes, 175 districts');
+assert.equal(mesh.areas.size,184);
+console.log('World campaign: 37 coastal reaches, 110 directional routes, 184 districts');

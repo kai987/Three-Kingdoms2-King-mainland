@@ -18,7 +18,7 @@ from build_geography import encode
 from geographic_routes import cells, endpoints, parse, resample, route, simplify, stroke
 
 ROOT = GAME.parent
-REPORT = ROOT / 'docs/verification/map-226'
+REPORT = ROOT / 'docs/verification/world-227'
 WIDE = SOURCE / 'road-relief.zlib'
 
 

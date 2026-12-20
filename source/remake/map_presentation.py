@@ -210,6 +210,24 @@ def _faction_colors(identities):
     return tuple([('neutral','#ffffff'),*sorted(chosen.items())])
 
 
+@lru_cache(maxsize=1)
+def frontier_colors(identities):
+    """Extend the fixed native palette once. Opening preview and live seats agree."""
+    reserved = {*_FACTION_COLORS.values(), *_FACTION_SWATCHES, '#ffffff', '#000000'}
+    scores = {color:min(color_distance(color, old) for old in reserved)
+              for color in _extended_faction_swatches() if color not in reserved}
+    result = []
+    for key in identities:
+        best = max(scores, key=scores.get)
+        result.append((key, best))
+        del scores[best]
+        for color in scores:
+            scores[color] = min(scores[color], color_distance(color, best))
+    return tuple(result)
+
+
 def faction_colors(catalog):
     """Return an independent display palette without changing save/catalog data."""
-    return dict(_faction_colors(tuple(sorted(key for key in catalog.factions if key!='neutral'))))
+    extra = {key:row['color'] for key,row in catalog.factions.items() if row.get('world_realm')}
+    native = tuple(sorted(key for key in catalog.factions if key!='neutral' and key not in extra))
+    return {**dict(_faction_colors(native)), **extra}

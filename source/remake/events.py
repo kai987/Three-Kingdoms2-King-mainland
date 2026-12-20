@@ -700,7 +700,9 @@ def validate(campaign, state):
         if harvest:
             bonuses = row['details'].get('bonuses')
             if (row['month'] != 10 or row['day'] != 1 or row['audience'] != 'player'
-                    or row['person_ids'] or row['factions'] != [state.player] or state.player == observer.SEAT
+                    or row['person_ids'] or len(row['factions']) != 1
+                    or row['factions'][0] not in state.extension.get('observer_control', (state.player,))
+                    or row['factions'][0] == observer.SEAT
                     or not row['city_ids'] or not isinstance(bonuses, list)
                     or len(bonuses) != len(row['city_ids'])
                     or any(type(bonus) is not int or not 0 <= bonus <= 100000000 for bonus in bonuses)):

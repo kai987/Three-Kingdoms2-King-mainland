@@ -44,5 +44,7 @@ def region(city_id):
         return CITY_REGION[city_id]
     from .world_sites import SITES
     if city_id in SITES:
+        if SITES[city_id][-1]=='N':
+            return 'northwest' if city_id=='danhan' else 'liaodong'
         return 'northwest' if SITES[city_id][-1]=='X' else 'overseas'
     return 'unassigned'

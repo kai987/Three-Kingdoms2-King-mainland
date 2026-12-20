@@ -554,7 +554,10 @@ class CampaignSession:
                 raise GameError('存档所属战役不可用，进度未改变。')
             base=self.catalogs[scenario]
             full=save.get('catalog_sha256')==world_campaign.identity(base.sha256)
-            candidate=Campaign(self.world_catalog(base) if full else base, record_journal=self.record_journal)
+            catalog=self.world_catalog(base) if full else base
+            if not full and self._world_pack and save.get('catalog_sha256')==world_campaign.identity(base.sha256,True):
+                catalog=world_campaign.expand(base,self._world_pack,legacy=True)
+            candidate=Campaign(catalog, record_journal=self.record_journal)
             candidate.revision=self.revision
             result=candidate.load_save(save,revision)
             self.game=candidate
