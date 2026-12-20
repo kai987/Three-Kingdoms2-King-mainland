@@ -174,6 +174,8 @@ class Catalog:
         self.appearance_year_corrections.update(succession.apply_appearance_corrections(self.data))
         san14_opening_posts.apply(self.data)
         runan_campaign.configure_catalog(self.data)
+        from . import canals
+        canals.configure(self.data)
         r = self.data['rules']
         self.rules = GameRules(r['city_officer_capacity'], r['battle_officers_per_side'], r['runtime_capacity'])
         self.by_id, self.definitions, self.profiles = {}, {}, {}

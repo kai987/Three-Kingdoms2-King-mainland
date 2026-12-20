@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, Catalog, digest
 from remake.errors import GameError
 from remake import battle_placement, battle_reinforcements, city_development, civil_staff, diplomacy, domestic, events, facilities, historical_campaigns as history, strategic_ai, treasures
+from remake import canals
 from remake.historical_chapters import CHAPTERS, GOGURYEO_EXPEDITION, GUANQIU_JIAN, WANG_QI, DONGCHEON
 from remake.march_core import using_backend
 from remake.officers import transfer_officers
@@ -1157,6 +1158,32 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assert_unresolved_battle(game, 'wei', 'gongsun', 'liaoxi', 'liaodong')
         self.assertEqual(len(self.events(game, history.LIAODONG)), 1)
 
+    def test_canal_openings_are_one_shot_chronicles(self):
+        for key,work in canals.WORKS.items():
+            with self.subTest(work=work.name):
+                from unittest.mock import patch
+                kind = canals.kind(key)
+                self.assertEqual(history.RULES[kind], (work.start,work.start,(),()))
+                # Keep births, deaths and holdings coherent. Exercise the
+                # event transport on one live board, isolating its date gate.
+                date = (208,10)
+                with patch.dict(history.RULES, {kind:(date,date,(),())}):
+                    game = self.opening('208-10','wei')
+                    event, = self.events(game,kind)
+                    self.assertEqual((event['year'],event['month'],event['day']),(*date,1))
+                    self.assertEqual(event['audience'],'world')
+                    for current in (game,self.resume(game)):
+                        history.process(current,current.state)
+                        self.assertEqual(self.events(current,kind),[event])
+
+    def test_canal_actual_dates(self):
+        for scenario,key in [('202-06','sui'),('238-01','baima'),('238-01','lukou')]:
+            work = canals.WORKS[key]
+            game = self.opening(scenario,'wei',start_month=work.start[1])
+            row, = self.events(game,canals.kind(key))
+            self.assertEqual((row['year'],row['month']),work.start)
+            self.resume(game)
+
     def test_remaining_historical_chapters_emit_once_without_scripted_outcomes(self):
         scenarios = {
             '188-06': 'youzhou_pacification', '190-01': 'dong_zhuo_coalition',
@@ -1169,7 +1196,8 @@ class HistoricalCampaignTests(unittest.TestCase):
         }
         cases = [*scenarios.items(), ('190-01', 'dong_zhuo_relocation'), ('227-02', 'wu_funan'),
                  ('249-01', 'jiuzhen_revolt')]
-        self.assertEqual(set(CHAPTERS) - {*history.FRONTIER_SORTIES, history.LONGYOU_RESPONSE},
+        self.assertEqual(set(CHAPTERS) - {*history.FRONTIER_SORTIES, history.LONGYOU_RESPONSE,
+                                           *(canals.kind(k) for k in canals.WORKS)},
                          {f'historical_{name}' for _, name in cases})
         for scenario, name in cases:
             with self.subTest(scenario=scenario):

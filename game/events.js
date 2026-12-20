@@ -4,7 +4,9 @@
  const CITY_POPULATION_LIMIT=1999999;
  const RELOCATION_LOOT_LIMITS={gold:50000,grain:100000,treasure:99};
  const civilEntry=(typeof module==='object'&&module.exports?require('./portraits.js'):root.GamePortraits)?.civilEntry;
+ const canals=typeof module==='object'&&module.exports?require('./map-canals.js'):root.GameCanals;
  const CHAPTER_TEXT=Object.freeze({
+  ...canals?.chapters,
   historical_wu_funan:{
    title:["呂岱遣使南海","呂岱、南海へ使者を送る"],
    counts:[1,2,2],front:false,
@@ -303,6 +305,9 @@
   officer_death:'memorial'
  });
  const SCENE_ALT=Object.freeze({
+  'canal-north':['河北工役開渠築岸','河北で堤を築く人々'],
+  'canal-grain':['修渠後運送軍糧的船隊','改修された水路を進む兵糧船'],
+  'canal-south':['江東山間的渠堰與作士','江東の丘陵で堰を築く作士'],
   earthquake:['地震時市集瓦片落下，行人相互攙扶','揺れで市場の瓦が落ち、人々が支え合う光景'],
   'road-interrupted':['地震震斷山谷間的木橋','地震で崩れ落ちた谷間の木橋'],
   'road-restored':['行旅牽馬走過修復的木橋','修復された木橋を馬を引いて渡る旅人'],
@@ -337,7 +342,7 @@
   if(row.kind==='disaster_chronicle')return CHRONICLE[row.details?.episode]?.scene||'drought';
   if(row.kind==='quake_damage')return row.details?.causes?.some?.(c=>['outburst','backwater','tsunami'].includes(c))?'flood':'earthquake';
   if(row.kind==='city_disaster')return row.details?.disaster==='flood'?'flood':'drought';
-  return ESTABLISHED_SCENES[row.kind]??row.kind.replaceAll('_','-');
+  return CHAPTER_TEXT[row.kind]?.scene??ESTABLISHED_SCENES[row.kind]??row.kind.replaceAll('_','-');
  }
  const STAFF=new Set(['staff_candidate','staff_hired','staff_declined','staff_expired','staff_salary','staff_allegiance']);
  const OPERATIONS=new Set(['domestic_report','transport_departed','transport_arrived','transport_returned','transport_weather']);

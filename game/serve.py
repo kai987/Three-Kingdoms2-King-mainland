@@ -62,7 +62,9 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'staff-hired', 'staff-salary', 'succession', 'tactic', 'town-developed',
                    'transport-arrived', 'transport-departed', 'transport-returned', 'transport-weather',
                    'treasure-found', 'treasure-search-failed', 'treasure-sold', 'wedding', 'wu-southern-mission',
-                   'historical-wu-funan', 'historical-jiuzhen-revolt',)
+                   'historical-wu-funan', 'historical-jiuzhen-revolt', 'canal-north', 'canal-south', 'canal-grain',
+                   'canal-sui', 'canal-pinglu', 'canal-quan', 'canal-xin', 'canal-li', 'canal-jia',
+                   'canal-taolu', 'canal-baima', 'canal-lukou', 'canal-huaiyang', 'canal-baichi',)
 MAX_BODY_BYTES = 2 * 1024 * 1024
 AUDIT_LIMITS = {'file_opens': 5000, 'imports': 1024, 'requests': 4096, 'denied_access': 1024}
 
@@ -799,6 +801,8 @@ def main():
               '/assets/map-geographic-preview.webp': ('assets/map-geographic-preview.webp', 'image/webp'),
               '/map-administration.js': ('map-administration.js', 'text/javascript; charset=utf-8'),
               '/map-history-data.js': ('map-history-data.js', 'text/javascript; charset=utf-8'),
+              '/map-canal-data.js': ('map-canal-data.js', 'text/javascript; charset=utf-8'),
+              '/map-canals.js': ('map-canals.js', 'text/javascript; charset=utf-8'),
               '/map-history.js': ('map-history.js', 'text/javascript; charset=utf-8'),
               '/map-history.css': ('map-history.css', 'text/css; charset=utf-8'),
               '/map-extent.js': ('map-extent.js', 'text/javascript; charset=utf-8'),

@@ -81,6 +81,17 @@
   drawn.set(key,write(pts));
   drawn.set(b+':'+a,write(pts.slice().reverse()));
  }
+ // Both the route preview and map use these registered geographic legs.
+ for(const [a,b,parts] of root.GameCanalLines||[]){
+  for(const [i,points] of parts.entries()){
+   const line=points.map(p=>project(...p).map(n=>+n.toFixed(3)));
+   if(i===0)line[0]=cities[a];
+   if(i===parts.length-1)line[line.length-1]=cities[b];
+   for(const [u,v,pts] of [[points[0],points.at(-1),line],[points.at(-1),points[0],line.slice().reverse()]]){
+    drawn.set(u.join(' ')+':'+v.join(' '),write(pts));
+   }
+  }
+ }
  function stroke(piece){
   if(!piece)return '';
   const ends=/^M([\d.]+ [\d.]+).*?[LQ ]([\d.]+ [\d.]+)$/.exec(piece);
@@ -94,7 +105,25 @@
  const bed=d=>convert(base.bed(d));
  function seaPath(d,seen){
   const s=base.seaPath(d,seen);
-  return s===null?null:convert(s);
+  if(s===null)return null;
+  const projected=convert(s);
+  if(!seen)return projected;
+  // Different named sea legs may follow the same stretch after shoreline
+  // registration. Break the pen on a duplicate, never bridge over a gap.
+  let result='';
+  for(const part of projected.split(/(?=M)/)){
+   const points=part.slice(1).split('L');
+   let pen=false;
+   for(let i=1;i<points.length;i++){
+    const a=points[i-1],b=points[i];
+    const key='coast:'+(a<b?a+':'+b:b+':'+a);
+    if(seen.has(key)){pen=false;continue;}
+    seen.add(key);
+    result+=(pen?'':'M'+a)+'L'+b;
+    pen=true;
+   }
+  }
+  return result;
  }
  function applyDivides(grid){
   if(grid.width!==676||grid.height!==512||grid.step!==2)return;

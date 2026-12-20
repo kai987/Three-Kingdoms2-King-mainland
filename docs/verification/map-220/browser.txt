@@ -1,0 +1,10 @@
+Running 2 tests using 1 worker
+486 opening flag samples
+  ✓  1 [desktop-chromium] › docs/verification/map-220/chart.spec.mjs:4:1 › Map 2.20 projections, navigation, canal accounts, and population (12.9s)
+  ✓  2 [touch-chromium] › docs/verification/map-220/chart.spec.mjs:4:1 › Map 2.20 projections, navigation, canal accounts, and population (11.3s)
+  2 passed (29.2s)
+Running 2 tests using 1 worker
+486 opening flag samples
+  ✓  1 [desktop-chromium] › docs/verification/map-220/chart.spec.mjs:4:1 › Map 2.20 projections, navigation, canal accounts, and population (13.8s)
+  ✓  2 [touch-chromium] › docs/verification/map-220/chart.spec.mjs:4:1 › Map 2.20 projections, navigation, canal accounts, and population (15.2s)
+  2 passed (30.7s)

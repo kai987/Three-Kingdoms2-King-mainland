@@ -112,7 +112,7 @@ for(const line of reg.bed(city_road_bed.path).split(/(?=M)/).map(points))
  assert(connected.has([line[0],line.at(-1)].sort().join(':')),'unconnected trunk');
 assert.equal(Object.keys(routes).length,564);assert.equal(sea,328);
 const bridges=Object.keys(GameMapGeoBridges.bridges).length;
-assert.equal(bridges,369);
+assert.equal(bridges,356);
 for(const [id,b] of Object.entries(GameMapGeoBridges.bridges)){
  assert.equal(physical[cell(b.center)],3,id+' center off water');
  assert(b.water_length>0&&b.water_length<=16,id+' span');

@@ -6,8 +6,8 @@
     9,
     4,
     8,
-    44,
-    41,
+    43,
+    42,
     111,
     36,
     25
@@ -17,9 +17,9 @@
     4096
   ],
   "sea": 134714,
-  "water": 17392,
+  "water": 17408,
   "anchors": "f3fbbf28aa6397528dbfdf2e0e010ceea25e44aae3ccbf15ceee0325d006f97c",
-  "preview": "c54d3997bc6b2234e44fc9666345de746080360ecbcc2431daf10311dd443eec",
+  "preview": "7f1e78b7f8ea9243d5cf47427b0fd23d0935a7c2383837cc6938f38c999a10c2",
   "forts": {
     "assets/map-fort-normal.webp": "ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c",
     "assets/map-fort-large.webp": "c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8",
@@ -42,8 +42,8 @@
     "build_regional_relief.py": "ef4397f7772b6fd289b801b59c0a3aecebd5ddc4c76276dba307d0a77705d4ab",
     "map-source/elevation-tiles.sha256": "28406083cba6a9fe1d2784596bd906bd61eb2be50099c1ccea54bb0c3ef4a768",
     "config/water-corrections.json": "26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2",
-    "map-geography.js": "71e530460d0c0f09b24f258a49553c22aa7d0d799950287288985747144f3adc",
-    "build_geography.py": "0bdd2cfc0cabdc474f1583aadaef342ac52f7d17b76d76ecca1020058216f7a2",
+    "map-geography.js": "ca223f791dbf6ade9be2a551c6550536eef9fae1d9c7f44ad049b2c021cf73c0",
+    "build_geography.py": "4178e8b9fddea70e8c11e8f2f7ea08dd46da6905c9d57cba2ded1e9aeb09da0f",
     "geographic_routes.py": "0b5c51b8568d14fc6ecd8faad640ae349df1fdbe5f115bf5396aae6b69d922a2",
     "geographic_grid.py": "c1f7daff5704096bbbdb2d68a1de9c8f52b7a9015b7585df09656ab523f26aad",
     "config/geographic-216.json": "4fe17f86a179f4206ad134f1239ab0bd57eeae990d192fed58b038b0ec0f3412",
@@ -51,6 +51,6 @@
     "map-source/geographic-tiles.sha256": "c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c"
   },
   "output": "assets/map-regions.webp",
-  "sha256": "4d5d46a34307e03ce4004b71e9eee553890c98cbcda192c2373d238780066d0a",
-  "bytes": 7991416
+  "sha256": "63beedc4e43e204028657cf57fd88fab9b4ded55b7695036586cbd97136ff701",
+  "bytes": 7993072
 }

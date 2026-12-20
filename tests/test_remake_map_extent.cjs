@@ -4,7 +4,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const root=__dirname+'/../game/';
 const html=fs.readFileSync(root+'index.html','utf8');
 let last=-1;
-for(const file of ['map-relief','map-corridors','map-registration','map-geography','project-map','map-geo-bridges','map-extent']){
+for(const file of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','project-map','map-geo-bridges','map-extent']){
  const index=html.indexOf('/'+file+'.js');
  assert(index>last,file+' load order');last=index;
  require(root+file+'.js');
@@ -86,15 +86,41 @@ for(const [tag,row] of Object.entries(routeTable)){
  assert.equal(reg.path(row.parts.map(p=>p.d).join('')),result.join(''));
 }
 assert.equal(Object.keys(routeTable).length,564);assert.equal(river,193);assert.equal(sea,328);
-assert.equal(Object.keys(GameMapGeoBridges.bridges).length,369);
+assert.equal(Object.keys(GameMapGeoBridges.bridges).length,356);
 for(const [key,bridge] of Object.entries(bridges.bridges)){
  const wide=GameMapGeoBridges.bridges[key];
  assert.deepEqual(wide.center,extent.fromBase(bridge.center));
  assert.equal(wide.d,extent.convert(bridge.d));
 }
 for(const [d,keys] of Object.entries(bridges.by_path))assert.deepEqual(GameMapGeoBridges.by_path[extent.convert(d)],keys);
+for(const chart of [reg,base]){
+ for(const [a,b,parts] of GameCanalLines){
+  let prev=chart.position({id:a});
+  for(const part of parts){
+   const d=chart.path('M'+part.map(p=>p.join(' ')).join('L'));
+   const xy=d.slice(1).split('L').map(p=>p.split(' ').map(Number));
+   assert.deepEqual(xy[0],prev,'canal continuity '+a+' '+b);
+   prev=xy.at(-1);
+  }
+  assert.deepEqual(prev,chart.position({id:b}));
+ }
+ const drawn=new Set(),shared=new Set();
+ for(const route of Object.values(routeTable))for(const p of route.parts){
+  if(p.mode!=='sea')continue;
+  const line=chart.seaPath(p.d,drawn);
+  for(const piece of line.split(/(?=M)/)){
+   const coords=piece.slice(1).split('L');
+   for(let i=1;i<coords.length;i++){
+    const edge=[coords[i-1],coords[i]].sort().join(':');
+    assert(!shared.has(edge),'dual sea stroke '+edge);
+    shared.add(edge);
+   }
+  }
+ }
+ assert(shared.size>100);
+}
 extent.select(false);
 assert.equal(base,GameMapRegistration);
 assert.equal(bridges,GameMapGeoBridges);
-const summary={cases,visits,cities:names.length,maxError,routes:Object.keys(routeTable).length,river,sea,bridges:369};
+const summary={cases,visits,cities:names.length,maxError,routes:Object.keys(routeTable).length,river,sea,bridges:356};
 console.log(JSON.stringify(summary,null,2));

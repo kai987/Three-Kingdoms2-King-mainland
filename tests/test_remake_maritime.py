@@ -23,8 +23,8 @@ class MaritimeTests(unittest.TestCase):
 
     def test_new_connections_and_calendar(self):
         routes = [r for r in self.routes.values() if r.get('maritime')]
-        self.assertEqual(len(routes), 49)
-        self.assertEqual(sum(r['mode'] == 'sea' for r in routes), 26)
+        self.assertEqual(len(routes), 81)
+        self.assertEqual(sum(r['mode'] == 'sea' for r in routes), 58)
         for a, targets in {
             'xindu': ['liaodong','nanhai','hepu','jiaozhi'],
             'jianan': ['wujun','danyang','kuaiji','liaodong','nanhai','hepu','jiaozhi'],

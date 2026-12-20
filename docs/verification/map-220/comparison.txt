@@ -1,0 +1,246 @@
+early
+......................................F............F..F...........F.FF..
+======================================================================
+FAIL: test_goguryeo_named_officers_march_and_capture_guonei_on_settlement (test_remake_historical_campaigns.HistoricalCampaignTests.test_goguryeo_named_officers_march_and_capture_guonei_on_settlement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1283, in test_goguryeo_named_officers_march_and_capture_guonei_on_settlement
+    self.assertEqual((move['kind'], move['target'], move['officers']),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ('transfer', 'xuantu', [ids[WANG_QI]]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('attack', 'guonei', [151]) != ('transfer', 'xuantu', [45])
+
+First differing element 0:
+'attack'
+'transfer'
+
+- ('attack', 'guonei', [151])
++ ('transfer', 'xuantu', [45])
+
+======================================================================
+FAIL: test_remaining_historical_chapters_emit_once_without_scripted_outcomes (test_remake_historical_campaigns.HistoricalCampaignTests.test_remaining_historical_chapters_emit_once_without_scripted_outcomes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1172, in test_remaining_historical_chapters_emit_once_without_scripted_outcomes
+    self.assertEqual(set(CHAPTERS) - {*history.FRONTIER_SORTIES, history.LONGYOU_RESPONSE},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {f'historical_{name}' for _, name in cases})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'historical_canal_li'
+'historical_canal_baichi'
+'historical_canal_bai'
+'historical_canal_huaiyang'
+'historical_canal_quan'
+'historical_canal_pinglu'
+'historical_canal_bian'
+'historical_canal_baima'
+'historical_canal_sui'
+'historical_canal_pogang'
+'historical_canal_taolu'
+'historical_canal_lukou'
+'historical_canal_xin'
+'historical_canal_jia'
+
+======================================================================
+FAIL: test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 261, in test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore
+    self.assertEqual((army['source'], army['target'], army['quote']['days']), ('qiao', 'runan', 7))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('qiao', 'runan', 10) != ('qiao', 'runan', 7)
+
+First differing element 2:
+10
+7
+
+- ('qiao', 'runan', 10)
+?                   ^^
+
++ ('qiao', 'runan', 7)
+?                   ^
+
+
+======================================================================
+FAIL: test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender (test_remake_historical_campaigns.HistoricalCampaignTests.test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1703, in test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender
+    self.assertTrue(historical_front)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1682, in test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact
+    self.assertNotIn('xiangyang', game._neighbors('nanjun', game.state))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'xiangyang' unexpectedly found in ['badong', 'jiangxia', 'wuling', 'xiangyang', 'yidu', 'yiling', 'yiyang']
+
+======================================================================
+FAIL: test_xiapi_remains_a_goal_until_a_legal_route_exists (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiapi_remains_a_goal_until_a_legal_route_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1724, in test_xiapi_remains_a_goal_until_a_legal_route_exists
+    self.assertNotIn('xiapi', adjacent)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'xiapi' unexpectedly found in {'nanyang', 'shangdang', 'henan', 'runan', 'pengcheng', 'bohai', 'donglai', 'hongnong', 'taishan', 'hedong', 'chenliu', 'jingzhao', 'henei', 'wei', 'dongjun', 'qiao', 'xiapi', 'xiangyang', 'donghai', 'jiyin', 'qinghe', 'pingyuan', 'shanyang', 'langya', 'lean', 'dongping', 'qi', 'liang', 'yingchuan', 'jinan', 'fengyi', 'lelang', 'lu'}
+
+----------------------------------------------------------------------
+Ran 72 tests in 86.091s
+
+FAILED (failures=6)
+
+base
+F.FFFF
+======================================================================
+FAIL: test_goguryeo_named_officers_march_and_capture_guonei_on_settlement (test_remake_historical_campaigns.HistoricalCampaignTests.test_goguryeo_named_officers_march_and_capture_guonei_on_settlement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1283, in test_goguryeo_named_officers_march_and_capture_guonei_on_settlement
+    self.assertEqual((move['kind'], move['target'], move['officers']),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ('transfer', 'xuantu', [ids[WANG_QI]]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('attack', 'guonei', [151]) != ('transfer', 'xuantu', [45])
+
+First differing element 0:
+'attack'
+'transfer'
+
+- ('attack', 'guonei', [151])
++ ('transfer', 'xuantu', [45])
+
+======================================================================
+FAIL: test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 261, in test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore
+    self.assertEqual((army['source'], army['target'], army['quote']['days']), ('qiao', 'runan', 7))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('qiao', 'runan', 10) != ('qiao', 'runan', 7)
+
+First differing element 2:
+10
+7
+
+- ('qiao', 'runan', 10)
+?                   ^^
+
++ ('qiao', 'runan', 7)
+?                   ^
+
+
+======================================================================
+FAIL: test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender (test_remake_historical_campaigns.HistoricalCampaignTests.test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1703, in test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender
+    self.assertTrue(historical_front)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1682, in test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact
+    self.assertNotIn('xiangyang', game._neighbors('nanjun', game.state))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'xiangyang' unexpectedly found in ['badong', 'jiangxia', 'wuling', 'xiangyang', 'yidu', 'yiling', 'yiyang']
+
+======================================================================
+FAIL: test_xiapi_remains_a_goal_until_a_legal_route_exists (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiapi_remains_a_goal_until_a_legal_route_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1724, in test_xiapi_remains_a_goal_until_a_legal_route_exists
+    self.assertNotIn('xiapi', adjacent)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'xiapi' unexpectedly found in {'hongnong', 'pingyuan', 'hedong', 'dongjun', 'pengcheng', 'qi', 'shanyang', 'jinan', 'shangdang', 'liang', 'qiao', 'fengyi', 'lean', 'jiyin', 'lu', 'xiapi', 'nanyang', 'yingchuan', 'runan', 'donglai', 'chenliu', 'wei', 'qinghe', 'donghai', 'dongping', 'langya', 'jingzhao', 'taishan', 'xiangyang', 'henei', 'bohai', 'lelang', 'henan'}
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.667s
+
+FAILED (failures=5)
+
+paired
+test_goguryeo_named_officers_march_and_capture_guonei_on_settlement (test_remake_historical_campaigns.HistoricalCampaignTests.test_goguryeo_named_officers_march_and_capture_guonei_on_settlement) ... FAIL
+test_remaining_historical_chapters_emit_once_without_scripted_outcomes (test_remake_historical_campaigns.HistoricalCampaignTests.test_remaining_historical_chapters_emit_once_without_scripted_outcomes) ... ok
+test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore) ... FAIL
+test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender (test_remake_historical_campaigns.HistoricalCampaignTests.test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender) ... FAIL
+test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact) ... FAIL
+test_xiapi_remains_a_goal_until_a_legal_route_exists (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiapi_remains_a_goal_until_a_legal_route_exists) ... FAIL
+
+======================================================================
+FAIL: test_goguryeo_named_officers_march_and_capture_guonei_on_settlement (test_remake_historical_campaigns.HistoricalCampaignTests.test_goguryeo_named_officers_march_and_capture_guonei_on_settlement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1311, in test_goguryeo_named_officers_march_and_capture_guonei_on_settlement
+    self.assertEqual((move['kind'], move['target'], move['officers']),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ('transfer', 'xuantu', [ids[WANG_QI]]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('attack', 'guonei', [151]) != ('transfer', 'xuantu', [45])
+
+First differing element 0:
+'attack'
+'transfer'
+
+- ('attack', 'guonei', [151])
++ ('transfer', 'xuantu', [45])
+
+======================================================================
+FAIL: test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 262, in test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore
+    self.assertEqual((army['source'], army['target'], army['quote']['days']), ('qiao', 'runan', 7))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('qiao', 'runan', 10) != ('qiao', 'runan', 7)
+
+First differing element 2:
+10
+7
+
+- ('qiao', 'runan', 10)
+?                   ^^
+
++ ('qiao', 'runan', 7)
+?                   ^
+
+
+======================================================================
+FAIL: test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender (test_remake_historical_campaigns.HistoricalCampaignTests.test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1731, in test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender
+    self.assertTrue(historical_front)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1710, in test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact
+    self.assertNotIn('xiangyang', game._neighbors('nanjun', game.state))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'xiangyang' unexpectedly found in ['badong', 'jiangxia', 'wuling', 'xiangyang', 'yidu', 'yiling', 'yiyang']
+
+======================================================================
+FAIL: test_xiapi_remains_a_goal_until_a_legal_route_exists (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiapi_remains_a_goal_until_a_legal_route_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_campaigns.py", line 1752, in test_xiapi_remains_a_goal_until_a_legal_route_exists
+    self.assertNotIn('xiapi', adjacent)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'xiapi' unexpectedly found in {'lelang', 'henei', 'xiangyang', 'liang', 'taishan', 'donglai', 'jinan', 'shangdang', 'chenliu', 'henan', 'wei', 'pengcheng', 'bohai', 'yingchuan', 'hedong', 'donghai', 'qinghe', 'lu', 'lean', 'qiao', 'dongping', 'hongnong', 'fengyi', 'xiapi', 'nanyang', 'jiyin', 'langya', 'dongjun', 'runan', 'jingzhao', 'qi', 'shanyang', 'pingyuan'}
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.599s
+
+FAILED (failures=5)

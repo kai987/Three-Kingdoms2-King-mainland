@@ -2,6 +2,8 @@
 
 from typing import NamedTuple
 
+from . import canals
+
 
 LONGYOU_RESPONSE = 'historical_longyou_response'
 LONGYOU_CITIES = ('nanan', 'tianshui', 'anding')
@@ -48,6 +50,9 @@ LU_DAI = 'san14-candidate-0985'
 LU_YIN = 'san14-candidate-0897'
 
 CHAPTERS = {
+    # Calendar chronicles belong to the waterways, not to a particular ruler.
+    **{canals.kind(k): Chapter(w.start, w.start, (), (), (), (w.route.split(':')[0],), (),
+                               w.name+'動工。'+w.note) for k,w in canals.WORKS.items()},
     WU_FUNAN: Chapter(
         # Scenario window after Shi Hui. Lü Dai's biography does not name the
         # emissary. Liang shu 54 separately names the two envoys to Funan.

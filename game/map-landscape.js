@@ -66,7 +66,9 @@
   return mark&&((date?.year||0)*12+(date?.month||1)>=year*12+month)?mark:faction?.captain||'';
  }
  function insignia(name,position=''){
-  const mark=/^\p{Script=Han}/u.exec(name||'')?.[0];
+  // Only translate the glyph, never an entire name as a UI phrase (金 → 資金).
+  const first=/^\p{Script=Han}/u.exec(name||'')?.[0];
+  const mark=first&&(root?.GameI18n?.traditional?.(first)||first);
   if(!mark)return '';
   return `<text class="banner-mark"${position} data-l10n-literal="" dx="13.1" dy="-13.5" text-anchor="middle" font-family="Kaiti TC, KaiTi, Songti TC, serif" font-weight="900" font-size="10.8" fill="#fff3c0" stroke="#361909" stroke-width="1" paint-order="stroke" aria-hidden="true">${mark}</text>`;
  }

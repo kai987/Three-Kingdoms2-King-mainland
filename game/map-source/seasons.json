@@ -7,13 +7,13 @@
     "map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
     "map-source/geographic-metres.zlib": "dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac",
     "map-source/atlas-water.json": "ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac",
-    "map-geography.js": "71e530460d0c0f09b24f258a49553c22aa7d0d799950287288985747144f3adc"
+    "map-geography.js": "ca223f791dbf6ade9be2a551c6550536eef9fae1d9c7f44ad049b2c021cf73c0"
   },
   "outputs": {
-    "assets/map-spring.webp": "4496bc188621dc2ee29a458cd0832068ea17704196d754c2db81b11d4e7d5fb2",
-    "assets/map-summer.webp": "319dbb26d454142e412f73fb5585b705e798ad05b3e4a4891cd4c98df14581fd",
-    "assets/map-autumn.webp": "796f55141b8b0209a69e5e7e3c3da45cc7c656dfadbf99c3983bfcbfd7a35662",
-    "assets/map-winter.webp": "bb11ed16c0a9c8e1e7c687b684226901e2472addf2a655c119b1fcfc2a03f81f",
-    "assets/map-land.png": "bef0a7e76f22d9122ff7bead87b5a745061add4a44e8b13ab27b2637921f07a8"
+    "assets/map-spring.webp": "11bb0db8ea64d79f70ffd30fe24d5e63c3748962f8c881618f6275e5f5dfa313",
+    "assets/map-summer.webp": "e2c5d29363ff9ca282d24952ec4b6899ce871b28a3c27d6a0c474c8219d3f559",
+    "assets/map-autumn.webp": "a67e521941b62f2148191831ea7c8ed3fef3d113524bdcdabf1dff76eb44b824",
+    "assets/map-winter.webp": "7987205a30c21764695866a0ae48fe5843ecec19a8f60160b96f197612f4cb86",
+    "assets/map-land.png": "9c8de24e74c5e145791b7fe22b2c73590014e33c69a9bdc4c60f2f9ccdfd292f"
   }
 }

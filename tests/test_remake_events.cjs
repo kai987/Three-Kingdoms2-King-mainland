@@ -85,7 +85,26 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert(!validEvent({...chronicled,year:209}));
  assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));
  const sceneIds=Object.keys(KINDS).filter(k=>!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,114);
+ assert.equal(sceneIds.length,128);
+ const workEntries=Object.entries(globalThis.GameCanalData);
+ assert.equal(workEntries.length,14);
+ for(const [kind,w] of workEntries){
+  const [year,month]=w.start;
+  const event=row(1,kind,{year,month,person_ids:[],city_ids:['home'],factions:[],audience:'world',details:{}});
+  assert(validEvent(event),kind);
+  const ui=fixture([event]);
+  ui.events.observe(view([event]),{newGame:true});ui.drain();
+  assertScene(ui.modal.innerHTML,w.scene);
+  for(const term of [w.name,'遊戲估算',w.workers.toLocaleString('en-US'),w.gold.toLocaleString('en-US')]){
+   assert(ui.modal.innerHTML.includes(term),kind+' '+term);
+  }
+  ui.events.dispose();
+  const account=(date,day=1)=>GameCanals.account(w,{year:date[0],month:date[1],day});
+  assert.equal(account([year-1,12]).status,0);
+  assert.deepEqual(account(w.start),{status:1,elapsed:0,spent:0,labor:0});
+  assert.equal(account(w.start,11).labor,10*w.workers);
+  assert.deepEqual(account(w.opens),{status:2,elapsed:w.months*3,spent:w.gold,labor:w.workers*w.months*30});
+ }
  for(const scene of sceneIds)assert.match(scene,/^[a-z-]+$/);
  sceneIds.push(sceneForEvent(row(1,'city_disaster',{details:{disaster:'flood'}})));
  for(const episode of ['sanfu','swarm','famine','chibi','jianan','luoyang']){
@@ -114,7 +133,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,128,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,142,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');

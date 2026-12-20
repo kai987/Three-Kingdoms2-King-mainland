@@ -88,12 +88,13 @@
  }
  function controls(t){
   const heading=t('廣域圖 · 等距圓柱投影','広域図 · 正距円筒図法');
-  const home=t('戰役圖 · 等積投影','戦役図 · 正積図法');
-  const name=active?t('戰役圖','戦役図'):t('廣域圖','広域図');
+  const home=t('蘭伯特方位等積投影','ランベルト正積方位図法');
+  const name=active?t('蘭伯特等積','ランベルト'):t('等距圓柱','正距円筒');
   const options=points.map(([id,zh,ja])=>`<option value="${id}">${t(zh,ja)}</option>`).join('');
   return `<div class="projection-tools">
    <button type="button" id="map-projection" aria-controls="world-map" title="${active?home:heading}">
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="4" ry="8"/><path d="M2 10H18M4 5H16M4 15H16"/></svg>${name}</button>
+   <button type="button" id="map-canals" aria-haspopup="dialog">${t('漕渠','運河')}</button>
    <button type="button" id="map-history" aria-haspopup="dialog">${t('史圖','史図')}</button>
    ${active?`<select id="map-landmark" aria-label="${heading}" title="${heading}">
     <option value="">${t('定位','移動')}</option><option value="all">${t('全圖','全図')}</option>${options}</select>`:''}</div>`;
@@ -108,6 +109,7 @@
   const next=template.content.querySelector('button');
   button.innerHTML=next.innerHTML;
   button.title=next.title;
+  stage.querySelector('#map-canals').textContent=t('漕渠','運河');
   stage.querySelector('#map-history').textContent=t('史圖','史図');
   if(!menu)return;
   const options=template.content.querySelector('select');
@@ -116,10 +118,11 @@
   menu.setAttribute('aria-label',options.title);
   stage.querySelector('.extent-marks').outerHTML=marks(t);
  }
- function bind(stage,t,redraw,focus,reset,locked){
+ function bind(stage,t,redraw,focus,reset,locked,date){
   const button=stage.querySelector('#map-projection'),menu=stage.querySelector('#map-landmark');
   if(!button)return;
   const history=stage.querySelector('#map-history');
+  stage.querySelector('#map-canals').onclick=()=>{if(!locked())root.GameCanals.open(t,date);};
   history.onclick=()=>{
    if(locked())return;
    const district=stage.querySelector('#world-map[data-districts]')&&stage.querySelector('#city-jump')?.value;
@@ -155,7 +158,9 @@
    menu.value='';
   };
  }
- root.GameMapExtent=Object.freeze({get active(){return active;},width,height,fromBase,convert,asset,
+ // Select before any map consumer captures positions or initializes a camera.
+ if(root.document&&base&&bridges)select(true);
+ root.GameMapExtent=Object.freeze({equalArea:base?.project,get active(){return active;},width,height,fromBase,convert,asset,
   world:baseWorld=>active?{...baseWorld,x:0,y:0,width,height,projection:'eqc'}:baseWorld,
   select,controls,marks,bind,project,inverse,language});
 })(globalThis);

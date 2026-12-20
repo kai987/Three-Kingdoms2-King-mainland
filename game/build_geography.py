@@ -16,7 +16,7 @@ from build_atlas_water import historic_lakes, spans
 from geographic_grid import (GAME, SOURCE, PROJECTION, H, W, forward, elevations,
                              polygon, shore, vectors)
 from geographic_routes import (Registration, approaches, endpoints, key, parse,
-                               route, sea_mask, sea_nodes, simplify, stroke)
+                               cells, route, sea_mask, sea_nodes, simplify, stroke)
 
 
 def config(name):
@@ -98,12 +98,31 @@ def hydrography(cache,fetch,reg,land,paths,channels):
         section = line[i:j+1] if i<=j else line[j:i+1][::-1]
         return np.vstack((a,section,b))
 
+    # Mainland Han only (Natural Earth also has a Korean Han). Retain the
+    # pre-1194 independent Huai estuary, not today's Hongze reservoir.
+    han = sorted((p for p in natural['Han'] if p[:,0].min()<forward([120,32])[0]),
+                 key=lambda p:p[:,0].min())
+    han = np.vstack([forward([[106.28,32.83]]),*(p if p[0,0]<p[-1,0] else p[::-1] for p in han)])
+    huai = np.vstack([forward([[113.34,32.4],[113.54,32.38]]),
+                      *sorted(natural['Huai'],key=lambda p:p[0,0]),
+                      forward([[116.57,32.55],[116.68,32.55],[116.78,32.6],
+                               [116.9,32.7],[116.86,32.77],[117.02,32.78],[117.1,32.87],
+                               [117.18,32.94],[117.32,32.91],[117.4,32.95],[117.52,32.94],
+                               [117.65,32.88],[117.76,32.96],[117.86,33.13],[118.04,33.13],
+                               [118.19,33.05],[118.31,33.08],[118.5,33.02],[118.65,33.16],
+                               [118.71,33.27],[118.92,33.43],[118.99,33.52],[119.09,33.62],
+                               [119.23,33.71],[119.31,33.85]]),reg.fixed[1069,359]])
+    courses = {'han':han,'huai':huai}
     network = config('river-network')
     names = {endpoints(r['points']):r['id'] for r in network['reaches']}
     rivers = {}
     for raw,points in paths['rivers'].items():
         xy = reg.line(points)
         reach = names.get(raw,'')
+        if reach.split(':')[0] in courses:
+            xy = join(courses[reach.split(':')[0]],xy[0],xy[-1])
+        elif raw in {'996 379:1101 359','894 392:945 381','996 379:1031 375','856 417:894 392'}:
+            xy = join(huai,xy[0],xy[-1])
         if reach=='yellow:jincheng:shuofang':
             xy = join(upper,xy[0],xy[-1])
         if reach.startswith('yangtze:') and reach.split(':')[1] in {
@@ -115,7 +134,9 @@ def hydrography(cache,fetch,reg,land,paths,channels):
         rivers[endpoints(points)] = simplify(xy,.33)
     # Non-navigable reaches still supply a continuous channel to the chart.
     for k,pts in channels['unserved'].items():
-        if k=='yellow:great-bend':
+        if k in {'han:upper','huai:upper','huai:old-mouth'}:
+            line = courses[k.split(':')[0]]
+        elif k=='yellow:great-bend':
             line = join(upper,reg.ports[tuple(pts[0])],reg.ports[(641,326)])
         else:
             line = reg.line(channels['display'].get(k,pts))
@@ -139,6 +160,9 @@ def hydrography(cache,fetch,reg,land,paths,channels):
         line = reg.line(channels['display'].get(k,knots))
         if k=='pampanga':
             line = forward([[121.11,16.15],[121.08,15.75],[120.9,15.4],[120.78,15.1],[120.66,14.8]])
+        if outlet in courses:
+            target = courses[outlet]
+            line[-1] = target[np.argmin(np.linalg.norm(target-line[-1],axis=1))]
         if outlet=='sea':
             line = np.vstack((line,marine.data[marine.query(line[-1])[1]]))
         elif outlet in targets:
@@ -175,6 +199,13 @@ def build(cache,fetch):
     sea = sea_mask(land)
     ports = sea_nodes(config_geo,config('maritime-211'),
                       [p for mode,p in strokes.values() if mode=='sea'],sea,land)
+    # A berth is on the navigable river, not at an inland county seat.
+    # Legacy reach identifiers stay valid in saved orders.
+    for berth,geo in {(605,455):(110.82,32.83),(816,432):(114.98,32.39),
+                    (856,417):(115.44,32.42),(894,392):(116.26,32.57),
+                    (904,386):(116.5,32.49),(996,379):(118.5,33.02),
+                    (1031,375):(118.99,33.52)}.items():
+        reg.ports[berth] = forward(geo)
     reg.fixed.update(reg.ports)
     reg.fixed.update(ports)
     # Some historic pier identifiers refer to a corner of the sea cell.
@@ -198,7 +229,7 @@ def build(cache,fetch):
     cost = np.where(land,1+(relief>500).astype(int),0).astype(np.uint8)
     terrain = np.minimum(2,relief/730)+water*5.5
     depth = distance_transform_edt(sea)
-    sailing = np.clip((depth-5)*.025,0,.7)+np.clip(2-depth,0,1)*.28
+    sailing = np.clip((depth-3)*.14,0,3.5)+np.clip(2-depth,0,1)*.45
     result = {}
     labels = np.zeros_like(land)
     for tag,(mode,p) in strokes.items():
@@ -208,6 +239,15 @@ def build(cache,fetch):
         if mode=='sea':
             a,b = ports[tuple(p[0])],ports[tuple(p[-1])]
             line = route(a,b,sea,sailing)
+            # Round coastal bends, retaining exact piers. Never cut across a
+            # headland, even where the original route hugs a single wet cell.
+            for _ in range(2):
+                u,v = line[:-1],line[1:]
+                arcs = np.stack((.78*u+.22*v,.22*u+.78*v),axis=1)
+                smooth = np.vstack((a,arcs.reshape(-1,2),b)).round(3)
+                if not sea[cells(smooth)].all():
+                    break
+                line = smooth
         elif mode=='river':
             line = rivers.get(tag)
             if line is None and rev in rivers:

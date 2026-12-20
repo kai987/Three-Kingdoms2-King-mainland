@@ -59,3 +59,45 @@
  #history-info strong{font-size:16px}
  #history-map small{font-size:12px}
 }
+
+.canal-water .canal-bed{stroke:#1587ac;stroke-width:3.8}
+.canal-water .excavation{stroke:#ffbf54;stroke-width:3;stroke-dasharray:3 4}
+#stage [data-layers-off~="river"] .canal-water{display:none}
+#canal-book {
+ width:min(920px,95vw);height:min(656px,93dvh);padding:0;
+ border:1px solid #d3ae65;border-radius:8px;background:#112a28;color:#fff2d1;
+ font:16px/1.65 "Songti TC","Hiragino Mincho ProN",serif;
+ box-shadow:0 20px 55px #0007
+}
+#canal-book[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#canal-book::backdrop{background:#061614aa}
+#canal-book header{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid #b18b4c}
+#canal-book h2,#canal-book h3{margin:0;color:#ffe1a1;font-size:22px;letter-spacing:.05em}
+#canal-book button{font:inherit;cursor:pointer;background:none;color:inherit;border:none}
+#canal-book header button{margin-left:auto;padding:4px 12px;border:1px solid #a58a52;border-radius:4px}
+.canal-pages{display:grid;grid-template-columns:205px 1fr;min-height:0}
+#canal-book nav,#canal-book article{overflow:auto;overscroll-behavior:contain}
+#canal-book nav{display:flex;flex-direction:column;gap:1px;background:#0e211e;padding:6px}
+#canal-book nav button{text-align:left;padding:8px 16px;white-space:nowrap;line-height:1.5;border-radius:3px}
+#canal-book small{display:block;font:12px/1.6 system-ui;color:#c7b990}
+#canal-book button:hover{background:#29483d}
+#canal-book [aria-current=true]{background:#ecd097;color:#302614;font-weight:700}
+#canal-book [aria-current=true] small{color:#675738}
+#canal-book img{display:block;width:100%;aspect-ratio:3/1;object-fit:cover}
+#canal-book section{padding:20px 26px}
+#canal-book p{margin:9px 0}
+#canal-book h3 small{display:inline;margin-left:10px}
+#canal-book progress{width:100%;height:10px;accent-color:#c6a765}
+.canal-figures{display:flex;gap:5px 18px;flex-wrap:wrap;font:15px/1.8 system-ui;color:#ffdf97}
+#canal-book .canal-note{font-size:14px;color:#c5d2c6}
+#canal-book a{color:#efcb86;font-size:14px}
+@media(max-width:820px){
+ #history-map header{grid-template-columns:1fr 1fr auto auto}
+ #history-map #history-site{grid-column:2/5}
+ #history-map #history-projection{font-size:12px;padding:4px}
+ #canal-book header{padding:9px;gap:8px;font-size:14px}
+ #canal-book h2{font-size:18px}
+ #canal-book section{padding:14px}
+ .canal-pages{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);min-width:0}
+ #canal-book nav{flex-direction:row}
+}
