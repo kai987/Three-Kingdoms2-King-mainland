@@ -270,7 +270,7 @@ class CapacityGameTests(TestCase):
     def test_real_chibi_river_quote_and_departure_share_a_land_bottleneck(self):
         game=Campaign(Catalog(Path(__file__).resolve().parents[1]/'game/data/campaigns/208-10.json'))
         game.command('new',dict(faction='wu',seed=2026,transport_capacity_rules_version=303),0)
-        source,target=(game.state.cities[key] for key in ('lujiang','danyang'))
+        source,target=(game.state.cities[key] for key in ('qichun','lujiang'))
         ident=logistics._eligible(game,game.state,source)[0]
         game.command('set_logistics',dict(city=source.id,policy=dict(
             enabled=True,target_city=target.id,reserve_grain=0,max_grain=100_000)),game.revision)
@@ -308,7 +308,7 @@ class CapacityGameTests(TestCase):
         game.command('new',dict(faction='wu',seed=2026,transport_capacity_rules_version=303,
                                strategic_granary_rules_version=302),0)
         state=game.state
-        source,target=(state.cities[key] for key in ('lujiang','danyang'))
+        source,target=(state.cities[key] for key in ('qichun','lujiang'))
         ident=logistics._eligible(game,state,source)[0]
         source.grain=130_000
         policy=logistics._pool(state)['cities'][source.id]['policy']

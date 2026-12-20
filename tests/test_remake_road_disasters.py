@@ -87,7 +87,7 @@ class RoadDisasters(DisasterFixture):
         self.assertEqual(sum(len(ids.split()) for _, ids in rd.REGIONS), len(rd.ZONES))
         self.assertEqual(set(rd.ZONES), set(self.session.game.catalog.map_cities))
         index = rd.road_index()
-        self.assertEqual(len(index.curves), 530)
+        self.assertEqual(len(index.curves), 535)
         # Retain the pre-2.12 id even though Hefei sorts ahead of Qiao.
         pier = '736a2ff7f108cf67'
         self.assertIn(pier, index.sections['qiao:jiujiang:river'])

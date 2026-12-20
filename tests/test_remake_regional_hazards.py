@@ -256,7 +256,7 @@ class Regional(DisasterFixture):
             for day,total in ((1,24),(11,30),(21,30)):
                 hazards.step(g.catalog,t,data,(190,5,day),13+day//10,active,{})
                 self.assertEqual(data['crop'],{'liang':total})
-        with patch.object(hazards,'crop_percent',return_value=6):
+        with patch.object(hazards,'production_losses',return_value=(6, 0)):
             for winter in (85,99):
                 with patch('remake.winter_agriculture.multiplier',return_value=winter):
                     income, info = city_economy.climate_production(g,'jingzhao',t)

@@ -70,7 +70,7 @@ class LateRulerReviewTests(unittest.TestCase):
     def setUpClass(cls):
         # Canonical sources, rather than the generated files, are the input.
         # Route timing is unrelated to historical availability and identity.
-        _, sources = load_sources(timing=False)
+        _, sources = load_sources()
         cls.data = {row['id'].removeprefix('mainland'): row for row in sources}
         cls.raw_people = json.loads(
             (ROOT / 'game/config/campaigns/people.json').read_text())['people']

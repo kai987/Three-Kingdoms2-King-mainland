@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, Catalog, digest
 from remake.errors import GameError
 from remake import battle_placement, battle_reinforcements, city_development, civil_staff, diplomacy, domestic, events, facilities, historical_campaigns as history, strategic_ai, treasures
-from remake import canals
+from remake import canals, grain_units
 from remake.historical_chapters import CHAPTERS, GOGURYEO_EXPEDITION, GUANQIU_JIAN, WANG_QI, DONGCHEON
 from remake.march_core import using_backend
 from remake.officers import transfer_officers
@@ -259,7 +259,7 @@ class HistoricalCampaignTests(unittest.TestCase):
                        if call.args[2].id == 'runan' and liu_bei in call.args[3]]
         self.assertEqual(len(expeditions), 1)
         army, = [row for row in game.state.extension['travel']['marches'] if liu_bei in row['officers']]
-        self.assertEqual((army['source'], army['target'], army['quote']['days']), ('qiao', 'runan', 7))
+        self.assertEqual((army['source'], army['target'], army['quote']['days']), ('qiao', 'runan', 10))
         self.assertGreater(army['arrival_turn'], army['departure_turn'])
         self.assertGreater(army['supply']['loaded'], 0)
         self.assertFalse(self.events(game, runan.FIRST_JOIN))
@@ -1714,7 +1714,9 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertFalse(history.allied(game.state, 'shu', 'wu'))
         self.assertEqual(history.priority_targets(game.state, 'shu', {'xiangyang', 'yiyang', 'jiangxia'}),
                          ({'xiangyang', 'yiyang'}, 'xiangyang'))
-        self.assertNotIn('xiangyang', game._neighbors('nanjun', game.state))
+        self.assertIn('xiangyang', game._neighbors('nanjun', game.state))
+        dangyang = game._travel_path(game.state, 'nanjun', 'xiangyang', 'shu', 'land', adjacent=True)
+        self.assertEqual(dangyang['routes'][0]['id'], 'nanjun:xiangyang:dangyang:land')
         actor = game.state.cities['xincheng'].roster.officer_ids[0]
         self.march_to_battle(game, 'xincheng', 'xiangyang', actor)
         self.assert_unresolved_battle(game, 'shu', 'wei', 'xincheng', 'xiangyang')
@@ -1726,6 +1728,28 @@ class HistoricalCampaignTests(unittest.TestCase):
         guan_yu = game.catalog.ids['san14-candidate-0147']
         self.march_to_battle(game, 'nanjun', 'yiyang', guan_yu)
         self.assert_unresolved_battle(game, 'shu', 'wei', 'nanjun', 'yiyang')
+
+    def test_hanzhong_sortie_uses_affordable_detachment_without_rebuilding_army(self):
+        game = self.opening('263-05', 'shu')
+        game.command('end_turn', {}, game.revision)
+        state = game.state
+        city, target = state.cities['fufeng'], state.cities['hanzhong']
+        before = (city.grain, list(city.roster.officer_ids))
+        with grain_units.using(state), game._strategy_routes():
+            ai = strategic_ai.StrategicAI(game, state)
+            ids = ai.army(city, target.id)
+            with patch.object(ai, 'army', wraps=ai.army) as roster:
+                plan = ai.attack_option(city, target)
+            roster.assert_called_once_with(city, target.id)
+            self.assertEqual(plan['officers'], [ids[0], ids[3]])
+            self.assertEqual(plan['survivors'], 14606)
+            self.assertTrue(ai.provisioned(city, plan['officers'], plan['quote']))
+            self.assertTrue(ai.affordable_sortie(city, target, plan['officers'], plan['quote']))
+            for extra in ids[1:3]:
+                trial = [ids[0], extra]
+                self.assertFalse(ai.provisioned(city, trial, plan['quote'])
+                                 and ai.affordable_sortie(city, target, trial, plan['quote']))
+        self.assertEqual(before, (city.grain, list(city.roster.officer_ids)))
 
     def test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender(self):
         game = self.opening('263-05', 'shu')
@@ -1751,8 +1775,9 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertEqual(game.state.cities['guangling'].owner, 'wei')
         self.assertIn('xiapi', game._neighbors('guangling', game.state))
         self.assertEqual(history.priority_targets(game.state, 'wei', {'xiapi'}), ({'xiapi'}, 'xiapi'))
-        # A counterfactual hostile Guangling closes the new legal approach
-        # until Cao Cao controls another adjacent city.
+        # Both Guangling and the Liang river link now approach Xiapi.
+        self.assertIn('xiapi', game._neighbors('liang', game.state))
+        game.state.cities['liang'].owner = 'lubu'
         game.state.cities['guangling'].owner = 'lubu'
         adjacent = {target for city in game.state.cities.values() if city.owner == 'wei'
                     for target in game._neighbors(city.id, game.state) if target in game.state.cities}

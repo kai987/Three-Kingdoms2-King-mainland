@@ -976,6 +976,9 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
                    and transport_coordination.enabled(state))
     if coordinated:
         transport_coordination.run(game, state, owner, 'followup')
+    if automatic and owner != state.player:
+        from . import city_development
+        city_development.stabilize(game, state, owner)
     strategic = strategic_granary.enabled(state)
     planned = (logistics_strategy.enabled(state) or strategic) and owner not in (state.player, 'neutral')
     economy_plan = (faction_economy.plan(game, state, owner, granary=strategic, coordinated=coordinated)
@@ -1007,11 +1010,12 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
         treasures.synchronize(game,state)
         treasures.auto_turn(game, state, owner, food_priority=food_priority)
         if owner != state.player:
-            from . import city_development, regional_market
+            from . import regional_market
             if not coordinated:
                 regional_market.automatic_trade(game,state,owner,shortages)
             treasures.ai_idle_turn(game, state, owner, food_priority=food_priority)
-            city_development.auto_turn(game, state, owner, shortages=shortages)
+            city_development.auto_turn(game, state, owner, shortages=shortages, checked_unrest=True,
+                                       budgets=economy_plan.budgets if economy_plan else None)
             if coordinated:
                 from . import logistics
                 transport_coordination.run(game, state, owner, 'elective')

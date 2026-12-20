@@ -119,6 +119,9 @@ def configure(data):
     """
     from copy import deepcopy
     from .estuary_data import CANALS, PASSAGES
+    if 'transit_control' not in data:
+        # Source-only rosters and pre-timing catalogs have no compiled legs.
+        return
     sea = {r['id']:r for r in data.get('sea_routes',())}
     if 'xindu:liaodong:sea' not in sea or PASSAGES[0][0]['id'] in sea:
         return

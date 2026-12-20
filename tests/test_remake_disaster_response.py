@@ -198,7 +198,7 @@ class DisasterResponse(TestCase):
         case.open(116863, 12)
         for origin, officer in [('fuxian',960), ('hanzhong',937)]:
             case.order('transfer', source=origin, target='shujun', officers=[officer], route_mode='land')
-        case.until(15)
+        case.until(14)
         case.send(True, 'shujun', 'zhuti', 924)
         case.send(False, 'shujun', 'zhuti', 937)
         t = case.until(16)

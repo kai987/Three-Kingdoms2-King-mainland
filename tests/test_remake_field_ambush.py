@@ -296,14 +296,18 @@ class FieldAmbushTests(unittest.TestCase):
         for n in (100, 101, 700):
             with self.subTest(n=n):
                 g = prepared(strength=n)
+                lost = g.state.soldiers["lost"]
                 cast(g)
+                self.assertEqual(soldier(g.state.battle, "attackers", ATTACKER)["troops"], n - 100)
                 cmd = dict(battle_id=g.state.battle["id"])
                 g.command("retreat", cmd, g.revision)
                 other = clone(g, True)
                 for game in (g, other):
                     game.command("settle", cmd, game.revision)
                     before = game.export_save()
-                    self.assertEqual(game.state.officers[ATTACKER].troops, n - 100)
+                    # Retreat can reassign the survivors to the garrison.
+                    self.assertEqual(game.state.soldiers["lost"] - lost, 100)
+                    self.assertIn(ATTACKER, game.state.cities["hanzhong"].roster.officer_ids)
                     game.command("settle", cmd, game.revision)
                     self.assertEqual(before, game.export_save())
                 self.assertEqual(g.to_dict(), other.to_dict())

@@ -37,7 +37,7 @@ def checkpoint():
     market_pricing.refresh(state)
     with grain_units.using(state):
         opening = faction_economy.plan(game, state, 'wei', coordinated=True, granary=True)
-        food.grain = opening.cities[food.id].timeline[0][1] + 10
+        food.grain = sum(bill for _, bill, _ in opening.cities[food.id].timeline[:2]) + 10
     game.validate(state)
     return game.export_save(compact=True)
 
@@ -47,12 +47,13 @@ def bids(game):
     food, source = state.cities['runan'], state.cities['jiujiang']
     plan = faction_economy.plan(game, state, 'wei', coordinated=True, granary=True)
     operation = transport_candidates.Pass(game, state, 'wei', efficient=True)
-    need = plan.cities[food.id].timeline[1][1] + 100
-    due = operation.now + 20
+    need = plan.cities[food.id].timeline[2][1] + 100
+    # The current route takes two turns. Stock is needed after receipt.
+    due = operation.now + 30
     demand = Demand('wei','city',food.id,1,due,need,need,installments=((due,need),),channels=('local','regional'))
     local = operation._market(demand, plan, set())
     market = regional_market.Planner(game,state,'wei',decision=plan,automatic=True,include_routes=True,coordinated=True)
-    offers, _ = market.options(food, need, source=source.id, deadline=20, recovery_reserve=True)
+    offers, _ = market.options(food, need, source=source.id, deadline=30, recovery_reserve=True)
     quote = offers[0]
     # Use the actual posted route/escort/cargo. Both trade and dispatch reprice at execution.
     trip = (quote['days'],quote['return_days'],quote['days'],quote['escort_rations'],None,None)
@@ -93,7 +94,7 @@ def replay(saved, enabled):
         assert scheduler._try_recovery(game,state,choices,opening['books'],0,operation,Counter(),set(),plan)
         settled = snapshot()
         game.validate(state)
-        for _ in range(2):
+        for _ in range(3):
             game._complete_turn(state)
             transport_infrastructure.synchronize(game,state)
             if state.phase == 'arrivals':

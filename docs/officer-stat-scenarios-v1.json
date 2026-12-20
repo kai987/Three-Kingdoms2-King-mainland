@@ -17,24 +17,24 @@
     "officer_relations_sha256": "c309e4ca0798949e7f691e0e15bad321d80070454978441d524767763775ad23"
   },
   "summary": {
-    "cities": 4053,
-    "serving": 9165,
+    "cities": 4111,
+    "serving": 9173,
     "rulers": 360,
-    "ordinary_serving": 8805,
+    "ordinary_serving": 8813,
     "free": 2644,
-    "total_instantiated": 11809,
+    "total_instantiated": 11817,
     "initial_health_changed": 2937,
     "health_cap_increased": 1237,
     "ordinary_loyalty_changed": 1697,
     "source_context_applied": 1561,
     "source_context_mismatch_defaults": 995,
     "source_ruler_marker_nonruler_defaults": 18,
-    "no_source_loyalty_defaults": 6231,
+    "no_source_loyalty_defaults": 6239,
     "relationship_matches": 405,
     "relationship_exceptions": 15,
     "relationship_loyalty_increased": 311,
-    "preview_cities_checked": 4053,
-    "preview_officers_checked": 9165
+    "preview_cities_checked": 4111,
+    "preview_officers_checked": 9173
   },
   "scenarios": [
     {
@@ -44,7 +44,7 @@
       "month": 2,
       "player": "han",
       "seed": 2026,
-      "cities": 128,
+      "cities": 130,
       "serving": 140,
       "rulers": 11,
       "ordinary_serving": 129,
@@ -66,7 +66,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 128,
+      "preview_cities_checked": 130,
       "preview_officers_checked": 140,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -207,7 +207,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "4b41841ae6d41c235874f902fde4f42651049883b85f0d40f82b5615af17f862",
+      "opening_save_sha256": "ffdc3b31f387bd20d4bcd45b065976afa3155a816dda4f72547c91b2de9aa1de",
       "changed_people": [
         {
           "person_id": "san14-candidate-0016",
@@ -1292,7 +1292,7 @@
       "month": 6,
       "player": "han",
       "seed": 2026,
-      "cities": 129,
+      "cities": 131,
       "serving": 117,
       "rulers": 13,
       "ordinary_serving": 104,
@@ -1314,7 +1314,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 129,
+      "preview_cities_checked": 131,
       "preview_officers_checked": 117,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -1455,7 +1455,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "378fb611de159f70989edb9b00e56b9dfee534fd3ea9ca094e8faef61345aa29",
+      "opening_save_sha256": "dc7642e36274ccfa559584ef04829e95bf1a6d99124c328630dfc4a4b5cdab20",
       "changed_people": [
         {
           "person_id": "san14-candidate-0016",
@@ -2894,7 +2894,7 @@
       "month": 1,
       "player": "dong_zhuo",
       "seed": 2026,
-      "cities": 129,
+      "cities": 131,
       "serving": 266,
       "rulers": 29,
       "ordinary_serving": 237,
@@ -2916,7 +2916,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 129,
+      "preview_cities_checked": 131,
       "preview_officers_checked": 266,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -3057,7 +3057,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "171f015a48e66569ba998d959e6341bd07b0972b1ebb82b6f9932e8137fdb0c5",
+      "opening_save_sha256": "3b5f8fe3c7b94a5d41614e8dbc05c043cef148d7c958eaed693c5d8819f40962",
       "changed_people": [
         {
           "person_id": "san14-candidate-0006",
@@ -5024,7 +5024,7 @@
       "month": 10,
       "player": "dong_zhuo",
       "seed": 2026,
-      "cities": 129,
+      "cities": 131,
       "serving": 316,
       "rulers": 25,
       "ordinary_serving": 291,
@@ -5046,7 +5046,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 129,
+      "preview_cities_checked": 131,
       "preview_officers_checked": 316,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -5187,7 +5187,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "5f31aafc34e55f1d39bd66ed2e2a7908de33181baae4cb76af5addf225b31d9a",
+      "opening_save_sha256": "8385f31bec9253fbfd3f70b0adbd1ab06786d0d3bf70bb5c13a0384ecb775ae3",
       "changed_people": [
         {
           "person_id": "san14-candidate-0006",
@@ -7225,7 +7225,7 @@
       "month": 6,
       "player": "yuan_shao",
       "seed": 2026,
-      "cities": 131,
+      "cities": 133,
       "serving": 305,
       "rulers": 25,
       "ordinary_serving": 280,
@@ -7247,7 +7247,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 131,
+      "preview_cities_checked": 133,
       "preview_officers_checked": 305,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -7388,7 +7388,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "9f0735b1f388d7bc635b36768c95d643e7bda6d5b5a462e79cc0dc4e3b3108d7",
+      "opening_save_sha256": "d4334ba889471fc728d07cf792ecacca41a61ca7e2da076d69bb9fad8c86da94",
       "changed_people": [
         {
           "person_id": "san14-candidate-0006",
@@ -9525,7 +9525,7 @@
       "month": 6,
       "player": "yuan_shao",
       "seed": 2026,
-      "cities": 134,
+      "cities": 136,
       "serving": 293,
       "rulers": 24,
       "ordinary_serving": 269,
@@ -9547,7 +9547,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 134,
+      "preview_cities_checked": 136,
       "preview_officers_checked": 293,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -9702,7 +9702,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "557b37419a06be2675f0ec268f6171381f05ff3c360926de0818dd5ad6454751",
+      "opening_save_sha256": "a52a6f37b78732221360b6627afd841e5b91579b899d771cb7694c12c069facc",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -12137,7 +12137,7 @@
       "month": 7,
       "player": "yuan_shao",
       "seed": 2026,
-      "cities": 135,
+      "cities": 137,
       "serving": 290,
       "rulers": 24,
       "ordinary_serving": 266,
@@ -12159,7 +12159,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 135,
+      "preview_cities_checked": 137,
       "preview_officers_checked": 290,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -12216,7 +12216,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "52df0777a29c79b148af6bf62b921521ef61573dfe5f0bf0d5fe20df786bb209",
+      "opening_save_sha256": "0b442e27da14c3a76d8a11b869f8630ee82e995b567e929e4e1f0d42295c9f59",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -14600,7 +14600,7 @@
       "month": 3,
       "player": "yuan_shao",
       "seed": 2026,
-      "cities": 134,
+      "cities": 136,
       "serving": 308,
       "rulers": 22,
       "ordinary_serving": 286,
@@ -14622,7 +14622,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 134,
+      "preview_cities_checked": 136,
       "preview_officers_checked": 308,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -14777,7 +14777,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "121730b5a9e808be11e96e0f06fb37061f5dde96b84cfa162c43d137584406f6",
+      "opening_save_sha256": "c4d8591eae2cacbdd3fec2b287575550e051eb3a9cb31f817ee4de1468d259c0",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -17253,7 +17253,7 @@
       "month": 1,
       "player": "yuan_shao",
       "seed": 2026,
-      "cities": 136,
+      "cities": 138,
       "serving": 322,
       "rulers": 14,
       "ordinary_serving": 308,
@@ -17275,7 +17275,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 136,
+      "preview_cities_checked": 138,
       "preview_officers_checked": 322,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -17416,7 +17416,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "ca9bffcd0b886f4fa26aa3c52aeacd6e0542d3789fdfeacbdf5288ad257d0296",
+      "opening_save_sha256": "39b86c5fc0496a9b33d50fdb962bc38dc2e71b20320cb7671d4e86783b4773e1",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -19940,7 +19940,7 @@
       "month": 5,
       "player": "yuan_shao",
       "seed": 2026,
-      "cities": 137,
+      "cities": 139,
       "serving": 309,
       "rulers": 14,
       "ordinary_serving": 295,
@@ -19962,7 +19962,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 137,
+      "preview_cities_checked": 139,
       "preview_officers_checked": 309,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -20005,7 +20005,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "b5d935a3bf26cdda9512b6863f27f0196cf08c4c926e2afc5286b9319aeda072",
+      "opening_save_sha256": "4fced6e107f7ec23475e881a8ee7305eba81396a9274d653fad24f53d19d084c",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -22481,7 +22481,7 @@
       "month": 6,
       "player": "wei",
       "seed": 2026,
-      "cities": 136,
+      "cities": 138,
       "serving": 329,
       "rulers": 17,
       "ordinary_serving": 312,
@@ -22503,7 +22503,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 136,
+      "preview_cities_checked": 138,
       "preview_officers_checked": 329,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -22644,7 +22644,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "e9c26889caa2d22eef8b5423a66f385343a5975e1d53e46349bdb2bd12ecdf26",
+      "opening_save_sha256": "57313c1237815e06dbaf0eab4df9817dfee02656024d9806ae1ac9e96f199eaa",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -25067,7 +25067,7 @@
       "month": 9,
       "player": "wei",
       "seed": 2026,
-      "cities": 137,
+      "cities": 139,
       "serving": 356,
       "rulers": 13,
       "ordinary_serving": 343,
@@ -25089,7 +25089,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 137,
+      "preview_cities_checked": 139,
       "preview_officers_checked": 356,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -25230,7 +25230,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "b622f5118c40f0478d83f7cfd3938567c1167b080b8440265949aace57709d5f",
+      "opening_save_sha256": "be2e5c192a57792e9ac1af00a09756c276c147bf7bef0238fb397f9aa5b28911",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -27699,7 +27699,7 @@
       "month": 10,
       "player": "wei",
       "seed": 2026,
-      "cities": 140,
+      "cities": 142,
       "serving": 398,
       "rulers": 16,
       "ordinary_serving": 382,
@@ -27721,7 +27721,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 140,
+      "preview_cities_checked": 142,
       "preview_officers_checked": 398,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -27918,7 +27918,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "3ca917560960de7d36f91c1c6b8591d2e15f165a66bf2a8404101dfade5975e3",
+      "opening_save_sha256": "cec579e46b6d7de9e949fdd83e75f87b109e5746998039a83ff5447e0dfc15f7",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -30325,7 +30325,7 @@
       "month": 6,
       "player": "wei",
       "seed": 2026,
-      "cities": 140,
+      "cities": 142,
       "serving": 398,
       "rulers": 11,
       "ordinary_serving": 387,
@@ -30347,7 +30347,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 140,
+      "preview_cities_checked": 142,
       "preview_officers_checked": 398,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -30390,7 +30390,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "5bab3e440e3182a6268e7d4572994a416c30bfcce2d948deae24b0df9a160681",
+      "opening_save_sha256": "67b68b8e4abeed22d7d8381fe4808537cbb1bb9f324ee1c1058d0a288f8b4b30",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -32820,7 +32820,7 @@
       "month": 11,
       "player": "wei",
       "seed": 2026,
-      "cities": 140,
+      "cities": 142,
       "serving": 387,
       "rulers": 9,
       "ordinary_serving": 378,
@@ -32842,7 +32842,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 140,
+      "preview_cities_checked": 142,
       "preview_officers_checked": 387,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -32913,7 +32913,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "1196aa31bc0d639805bfc47850b77875ac4c868d3e7c844e5a99e3011ad0ff9e",
+      "opening_save_sha256": "52648854d73cbf08f2942782d3c8537de9d5dcd523535cc8a3dc97b911c1100b",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -35313,7 +35313,7 @@
       "month": 7,
       "player": "wei",
       "seed": 2026,
-      "cities": 140,
+      "cities": 142,
       "serving": 396,
       "rulers": 11,
       "ordinary_serving": 385,
@@ -35335,7 +35335,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 140,
+      "preview_cities_checked": 142,
       "preview_officers_checked": 396,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -35518,7 +35518,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "65f9695012c8db8445fa1f9110118114109c1f40437156f30128eee27e13fd2a",
+      "opening_save_sha256": "3a419c98008af843353422ad800f0d8b485abf745a62696ed743139d348d06fe",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -37925,7 +37925,7 @@
       "month": 6,
       "player": "wei",
       "seed": 2026,
-      "cities": 140,
+      "cities": 142,
       "serving": 388,
       "rulers": 12,
       "ordinary_serving": 376,
@@ -37947,7 +37947,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 140,
+      "preview_cities_checked": 142,
       "preview_officers_checked": 388,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -38004,7 +38004,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "d43b09a4dacf3001d9c7596c0b6fad74b56c3ec282321e986ce818fe41c805ae",
+      "opening_save_sha256": "b26509c83494806e40423a3aee404f8a2ef1683e63bd5e9e9cc64f5e39729a0c",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -40245,7 +40245,7 @@
       "month": 12,
       "player": "wei",
       "seed": 2026,
-      "cities": 140,
+      "cities": 142,
       "serving": 369,
       "rulers": 10,
       "ordinary_serving": 359,
@@ -40267,7 +40267,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 140,
+      "preview_cities_checked": 142,
       "preview_officers_checked": 369,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -40464,7 +40464,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "78f522cc445defa52340d2e8027b525686a190faa3c3cdb52458d5b46b9ef039",
+      "opening_save_sha256": "c55298961d553043ad23bb96bfe3d8a8b839fde65d7f1240324c07358f3c9baa",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -42720,7 +42720,7 @@
       "month": 8,
       "player": "wei",
       "seed": 2026,
-      "cities": 143,
+      "cities": 145,
       "serving": 371,
       "rulers": 6,
       "ordinary_serving": 365,
@@ -42742,7 +42742,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 143,
+      "preview_cities_checked": 145,
       "preview_officers_checked": 371,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -42883,7 +42883,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "741c5c03e440dad11991fde5518f2134a84c79218fab64e7756419ae1fe39cf1",
+      "opening_save_sha256": "185233ef5b54afed4e9cfb420e0c9364c104885a45ba15db31f5ccdc32c9857e",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -45093,7 +45093,7 @@
       "month": 7,
       "player": "wei",
       "seed": 2026,
-      "cities": 143,
+      "cities": 145,
       "serving": 375,
       "rulers": 6,
       "ordinary_serving": 369,
@@ -45115,7 +45115,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 143,
+      "preview_cities_checked": 145,
       "preview_officers_checked": 375,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -45256,7 +45256,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "be74d8ab6704c409c91cf96d27159ec4c49499957ccd645e16426a10e7999bfd",
+      "opening_save_sha256": "fbb24d29499b86ed2451bc9b81d799898d2de016507c478f6fc8242ec5d5251f",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -47385,7 +47385,7 @@
       "month": 7,
       "player": "wei",
       "seed": 2026,
-      "cities": 144,
+      "cities": 146,
       "serving": 397,
       "rulers": 6,
       "ordinary_serving": 391,
@@ -47407,7 +47407,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 144,
+      "preview_cities_checked": 146,
       "preview_officers_checked": 397,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -47548,7 +47548,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "785a92b0a5437e6b264f87fb8f052d26a57c55d617135eb1c419b96102e47a1b",
+      "opening_save_sha256": "652346f84f7058b8d33688cfa3d3edb1e95b858736f28dad5ac8d000199965bb",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -49689,7 +49689,7 @@
       "month": 7,
       "player": "wei",
       "seed": 2026,
-      "cities": 147,
+      "cities": 149,
       "serving": 359,
       "rulers": 6,
       "ordinary_serving": 353,
@@ -49711,7 +49711,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 147,
+      "preview_cities_checked": 149,
       "preview_officers_checked": 359,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -49852,7 +49852,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "a3a9483b20fe62b95d0deffb157c1cbecab2ae31d6e83db1172046b1fc8e0fbd",
+      "opening_save_sha256": "48ccb15042b85c5cf41be71d644fd7097a3256cd32e73a7b4c79519680a87af4",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -51573,7 +51573,7 @@
       "month": 7,
       "player": "wei",
       "seed": 2026,
-      "cities": 148,
+      "cities": 150,
       "serving": 320,
       "rulers": 7,
       "ordinary_serving": 313,
@@ -51595,7 +51595,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 148,
+      "preview_cities_checked": 150,
       "preview_officers_checked": 320,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -51736,7 +51736,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "099f20c8541dc881d615c6aae4694c4823973b5aec726427a4d380a8cdd7b08a",
+      "opening_save_sha256": "c99819f398fdb8b81c4ef7591a99cf4713aedb8ddef5f863971a4d5b11366240",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -53174,7 +53174,7 @@
       "month": 2,
       "player": "wei",
       "seed": 2026,
-      "cities": 148,
+      "cities": 150,
       "serving": 334,
       "rulers": 5,
       "ordinary_serving": 329,
@@ -53196,7 +53196,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 148,
+      "preview_cities_checked": 150,
       "preview_officers_checked": 334,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -53337,7 +53337,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "b5b324cbaaf67b5a675a21c8720a0342d61f1e38c42b780e01021c5052c9274e",
+      "opening_save_sha256": "9e3f204c26f98fb0297586b7ce24554a0a9e17afbd6b2f3e984d5f6f5b9f293d",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -54619,19 +54619,19 @@
       "month": 2,
       "player": "wei",
       "seed": 2026,
-      "cities": 148,
-      "serving": 307,
+      "cities": 150,
+      "serving": 309,
       "rulers": 5,
-      "ordinary_serving": 302,
+      "ordinary_serving": 304,
       "free": 27,
-      "total_instantiated": 334,
+      "total_instantiated": 336,
       "initial_health_changed": 57,
       "health_cap_increased": 24,
       "ordinary_loyalty_changed": 23,
       "source_context_applied": 24,
       "source_context_mismatch_defaults": 32,
       "source_ruler_marker_nonruler_defaults": 0,
-      "no_source_loyalty_defaults": 246,
+      "no_source_loyalty_defaults": 248,
       "relationship_matches": 1,
       "relationship_exceptions": 0,
       "relationship_loyalty_increased": 1,
@@ -54641,8 +54641,8 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 148,
-      "preview_officers_checked": 307,
+      "preview_cities_checked": 150,
+      "preview_officers_checked": 309,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
       "save_roundtrip_bytes_equal": true,
@@ -54782,7 +54782,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "307e35a32b3666d238060ff25189ca6b4619d62ed8aee6d2557319ae5547a078",
+      "opening_save_sha256": "8d4ee7e38e88e8381b7207e209fc3b0ca798f1190b62140ea928854fff1ec830",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -55728,19 +55728,19 @@
       "month": 1,
       "player": "wei",
       "seed": 2026,
-      "cities": 148,
-      "serving": 304,
+      "cities": 150,
+      "serving": 306,
       "rulers": 5,
-      "ordinary_serving": 299,
+      "ordinary_serving": 301,
       "free": 31,
-      "total_instantiated": 335,
+      "total_instantiated": 337,
       "initial_health_changed": 56,
       "health_cap_increased": 22,
       "ordinary_loyalty_changed": 22,
       "source_context_applied": 23,
       "source_context_mismatch_defaults": 32,
       "source_ruler_marker_nonruler_defaults": 0,
-      "no_source_loyalty_defaults": 244,
+      "no_source_loyalty_defaults": 246,
       "relationship_matches": 1,
       "relationship_exceptions": 0,
       "relationship_loyalty_increased": 1,
@@ -55750,8 +55750,8 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 148,
-      "preview_officers_checked": 304,
+      "preview_cities_checked": 150,
+      "preview_officers_checked": 306,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
       "save_roundtrip_bytes_equal": true,
@@ -55821,7 +55821,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "2ff28d1d53d5ac4bcb7cd89a58824239458fc1ba4706f9e955a3cea621480296",
+      "opening_save_sha256": "e883c4097a82855cd6a7c0c76efede9cef3e97512b4fabf5bcfa3a3e18f700ec",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -56751,19 +56751,19 @@
       "month": 1,
       "player": "wei",
       "seed": 2026,
-      "cities": 148,
-      "serving": 299,
+      "cities": 150,
+      "serving": 301,
       "rulers": 5,
-      "ordinary_serving": 294,
+      "ordinary_serving": 296,
       "free": 24,
-      "total_instantiated": 323,
+      "total_instantiated": 325,
       "initial_health_changed": 46,
       "health_cap_increased": 18,
       "ordinary_loyalty_changed": 23,
       "source_context_applied": 21,
       "source_context_mismatch_defaults": 24,
       "source_ruler_marker_nonruler_defaults": 0,
-      "no_source_loyalty_defaults": 249,
+      "no_source_loyalty_defaults": 251,
       "relationship_matches": 3,
       "relationship_exceptions": 0,
       "relationship_loyalty_increased": 3,
@@ -56773,8 +56773,8 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 148,
-      "preview_officers_checked": 299,
+      "preview_cities_checked": 150,
+      "preview_officers_checked": 301,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
       "save_roundtrip_bytes_equal": true,
@@ -56914,7 +56914,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "eb4a6669934d303b1ca3ad36ad3d41a1aece1845cc464eca2541594ed2e903d9",
+      "opening_save_sha256": "5176eb3c018dd875125963deb333bab7bafce075c1bc64bc1e6624f1c21c9c89",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -57730,19 +57730,19 @@
       "month": 1,
       "player": "wei",
       "seed": 2026,
-      "cities": 149,
-      "serving": 248,
+      "cities": 151,
+      "serving": 250,
       "rulers": 4,
-      "ordinary_serving": 244,
+      "ordinary_serving": 246,
       "free": 52,
-      "total_instantiated": 300,
+      "total_instantiated": 302,
       "initial_health_changed": 26,
       "health_cap_increased": 12,
       "ordinary_loyalty_changed": 14,
       "source_context_applied": 11,
       "source_context_mismatch_defaults": 14,
       "source_ruler_marker_nonruler_defaults": 0,
-      "no_source_loyalty_defaults": 219,
+      "no_source_loyalty_defaults": 221,
       "relationship_matches": 4,
       "relationship_exceptions": 0,
       "relationship_loyalty_increased": 4,
@@ -57752,8 +57752,8 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 149,
-      "preview_officers_checked": 248,
+      "preview_cities_checked": 151,
+      "preview_officers_checked": 250,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
       "save_roundtrip_bytes_equal": true,
@@ -57893,7 +57893,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "54ebe58568785ed164c2fdf7e8a594ae10972f8697bf37bb65ba5e9f50589433",
+      "opening_save_sha256": "73f886b67367f3dd5d983a3ffc67648255dad7e917a103759dd008cb84967d5e",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -58412,7 +58412,7 @@
       "month": 5,
       "player": "wei",
       "seed": 2026,
-      "cities": 152,
+      "cities": 154,
       "serving": 164,
       "rulers": 5,
       "ordinary_serving": 159,
@@ -58434,7 +58434,7 @@
       },
       "city_capacity": 99,
       "battle_capacity": 10,
-      "preview_cities_checked": 152,
+      "preview_cities_checked": 154,
       "preview_officers_checked": 164,
       "preview_rng_unchanged": true,
       "preview_save_bytes_unchanged": true,
@@ -58575,7 +58575,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "95247406fc868efcaa7032298bb3af6ed8c6ab67e1f1d153d7612c4c11e927f0",
+      "opening_save_sha256": "dae92e0a5629df1e032a36a739c6be1d9312bdabf6af9775d46695d72ac9fcb6",
       "changed_people": [
         {
           "person_id": "san14-candidate-0348",

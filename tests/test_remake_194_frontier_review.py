@@ -42,7 +42,7 @@ class Frontier194ReviewTests(unittest.TestCase):
     def setUpClass(cls):
         # Read canonical sources directly, independently of release generation.
         # Movement geometry is not under test, so its release hashes are unused.
-        _, sources = load_sources(timing=False)
+        _, sources = load_sources()
         cls.data = next(row for row in sources if row['id'] == 'mainland194-06')
         cls.other = next(row for row in sources if row['id'] == 'mainland190-01')
         cls.temp = tempfile.TemporaryDirectory(prefix='tk2-frontier194-')

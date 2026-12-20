@@ -19,8 +19,8 @@ ORIGIN = 'danyang'
 DONOR = 'wujun'
 FIRST_ORIGIN = 'xindu'
 OWNER = 'wu'
-MARCH_ORIGIN = 'poyang'
-MARCH_DONOR = 'xindu'
+MARCH_ORIGIN = 'qichun'
+MARCH_DONOR = 'yuzhang'
 
 
 class Headless(Campaign):
@@ -57,7 +57,7 @@ def start(kind, player=OWNER, *, mode='full', weather=0, engine=Headless, funded
         policy=logistics._pool(state)['cities'][home_id]['policy']
         policy.update(enabled=True,reserve_officers=0)
         roads={raw['id']:raw for raw in game._known_routes(state)}
-        road=roads['danyang:wujun:land@0-2' if kind=='convoy' else 'poyang:xindu:land']
+        road=roads['danyang:wujun:land@0-2' if kind=='convoy' else 'qichun:yuzhang:land']
         outward,_=route_safety._road_quotes(game,state,road,origin_id,home_id)
         cutoff=outward['days']*winter_travel.QUANTA//2
         if kind=='convoy':
@@ -72,7 +72,10 @@ def start(kind, player=OWNER, *, mode='full', weather=0, engine=Headless, funded
             dynamic='winter' in supply
             outbound=route_safety._scope(game,state,journey['quote'],0,travel,dynamic)[1]
             crossing=route_safety._scope(game,state,outward,0,2*cutoff if funded_exit else cutoff,dynamic)[1]
-            amount=route_safety._amount(state,units,outbound+crossing)+2
+            # The new 17-day first leg leaves three days at the depot.
+            waits = 20 - journey['quote']['days']
+            wait_weight = route_safety._wait(game, state, outward, 0, waits, dynamic)[0] if funded_exit else 0
+            amount=route_safety._amount(state,units,outbound+crossing+wait_weight)+2
             base.grain += supply['loaded']-amount
             supply['loaded']=supply['remaining']=amount
             # This second turn reaches Danyang. Keep the actual convoy, road and
@@ -140,6 +143,16 @@ class RoadSafetyTests(unittest.TestCase):
     def test_archived_safe_receipt_boundaries_through_real_observer_commands(self):
         fixtures=ROOT/'tests/fixtures/route-safety-v3053'
         index=json.loads((fixtures/'index.json').read_bytes())
+        # Keep the original 3.05.3 receipts with their source saves. Adding
+        # the two northern seats changes the state and strategic RNG sequence.
+        # Compare all twelve current turn digests, plus the real receipt below.
+        migrated=json.loads((fixtures/'map-224.json').read_bytes())
+        self.assertEqual(set(index), set(migrated))
+        for name, delta in migrated.items():
+            self.assertEqual([r['turn'] for r in delta['legacy_commands']],
+                             [r['turn'] for r in index[name]['legacy_commands']])
+            self.assertLessEqual(delta.keys(), {'legacy_commands','legacy_action','expected_action','receipt_tick'})
+            index[name].update(delta)
         open_queue = strategic_ai._open_ai_queue
 
         def open_archived_queue(game, state):
@@ -207,7 +220,7 @@ class RoadSafetyTests(unittest.TestCase):
                                  (case['expected_action'],case['expected_city']))
                 if name=='guangling-211':
                     self.assertEqual(chosen['reason'],'funded_rear_refuge')
-                    self.assertEqual(chosen['selected']['required'],643)
+                    self.assertEqual(chosen['selected']['required'],735)
 
                 clone=Headless(scenario,record_journal=False)
                 clone.load_save(candidate.export_save(compact=True),0)

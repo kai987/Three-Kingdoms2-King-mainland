@@ -21,11 +21,11 @@ class MilitaryMapTests(TestCase):
         session = opening('208-10', 'wu')
         game = session.game
         state = game.state
-        own, ally, target = (state.cities[key] for key in ('luling', 'jiangxia', 'changsha'))
+        own, ally, target = (state.cities[key] for key in ('lujiang', 'jiangxia', 'hefei'))
         def fighters(city):
             return [i for i in city.roster.officer_ids if state.officers[i].troops > 0][:5]
         first, second = fighters(own), fighters(ally)
-        game._queue_march(state, ally, target, second, 'attack')
+        game._queue_march(state, ally, state.cities['changsha'], second, 'attack')
         rev = session.revision
         before = session.military_map(str(rev))
         self.assertEqual((before['columns'], before['curves']), ([], {}))

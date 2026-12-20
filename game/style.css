@@ -206,8 +206,7 @@ user-select:none;
 cursor:grab
 }
 /* Smooth the continuous painting at fractional zoom. Keep castle sprites crisp. */
-:is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image[href*="map-regions.webp"]{image-rendering:auto}
-:is(#world-map,[data-transfer-supply-svg]) > image[href*="map-wide.webp"]{image-rendering:auto}
+:is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image:is([href*="map-regions.webp"],[href*="map-wide.webp"]){image-rendering:auto}
 #world-map.dragging,#world-map.dragging .city-hit,#world-map.dragging .map-city-name{cursor:grabbing}
 .map-zoom-controls{grid-column:1;grid-row:1;display:flex;align-items:center;border:2px solid #000;background:var(--paper);font:14px/1.25 var(--ui)}
 .map-zoom-controls button{min-width:32px;min-height:32px;padding:0 6px;border:0;font-size:20px;line-height:1}
@@ -1745,7 +1744,7 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #map-landscape>image{opacity:.42;mix-blend-mode:color}
 #map-landscape[data-season=winter]>image{mix-blend-mode:normal;opacity:.77}
 #map-landscape image,.loading-cover-world-map image[href*="/map-"]{image-rendering:auto}
-#world-map>image:not([href*="map-regions.webp"])~#map-landscape{display:none}
+#world-map>image:not([href*="map-regions.webp"],[href*="map-wide.webp"])~#map-landscape{display:none}
 #stage[data-network=true] #map-landscape image{filter:none}
 #stage:is([data-topic=army],[data-topic=grain],[data-topic=people]) #map-landscape{opacity:.47}
 #stage:not([data-topic=disaster]) .land-impacts{opacity:.82}

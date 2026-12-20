@@ -539,12 +539,12 @@ class DevelopmentCampaignTests(unittest.TestCase):
         real_execute = development.execute
         calls = []
 
-        def compare_service(current_game, state, payload, owner):
+        def compare_service(current_game, state, payload, owner, **context):
             expected = deepcopy(state)
             before_gold = state.cities[payload['city']].gold
             before_books = command_books.remaining(state, owner)
             before_draws = state.rng.draws
-            actual = real_execute(current_game, state, payload, owner)
+            actual = real_execute(current_game, state, payload, owner, **context)
             expected_receipt = real_execute(current_game, expected, payload, owner)
             self.assertEqual(actual, expected_receipt)
             self.assertEqual(state, expected)

@@ -104,7 +104,7 @@ class HazardMarchTests(unittest.TestCase):
         game=self.game('wei');before=game.export_save()
         quote=game._travel_path(game.state,'yinping','shujun','wei','special',adjacent=True)
         self.assertIsNotNone(quote)
-        self.assertEqual(quote['routes'][0]['days'],quote['routes'][0]['base_days']*2)
+        self.assertEqual(quote['routes'][0]['days'],quote['routes'][0]['base_days']*2 + 4)  # Four bridges, after the terrain multiplier.
         self.assertIsNone(game._travel_path(game.state,'shujun','yinping','shu','special',adjacent=True))
         ziwu=game._travel_path(game.state,'hanzhong','jingzhao','wei','special')
         self.assertEqual(ziwu['days'],40)
@@ -248,8 +248,15 @@ class HazardMarchTests(unittest.TestCase):
         # A pending save from before arrival must still pay the full loss.
         loaded = Campaign(game.catalog)
         loaded.load_save(game.export_save(), 0)
+        # The longer itinerary also crosses a monthly payroll. Count only
+        # this arrival, independently of other losses during the journey.
+        while loaded.state.turn < loaded.state.extension['travel']['marches'][0]['arrival_turn']:
+            loaded._complete_turn(loaded.state)
+            loaded._spawn_eligible(loaded.state)
+            loaded._reconcile_factions(loaded.state)
+            loaded.validate(loaded.state)
         lost = loaded.state.soldiers['lost']
-        self.arrive(loaded)
+        loaded.command('arrivals', {}, loaded.revision)
         self.assertEqual(sum(loaded.state.officers[i].troops for i in ids), 10000)
         self.assertEqual(loaded.state.soldiers['lost'] - lost, 20000)
         self.assertTrue(set(ids).isdisjoint(loaded.state.cities['shujun'].roster.officer_ids))

@@ -1085,7 +1085,7 @@ function bindRoadMap(conditions){
   return entry;
  });
  for(const group of shared.values()){
-  if(group.length>1)group.forEach((entry,i)=>{entry.offset=(i-(group.length-1)/2)*22;});
+  if(group.length>1)group.forEach((entry,i)=>{entry.baseOffset=(i-(group.length-1)/2)*22;});
  }
  return signs;
 }
@@ -1466,14 +1466,25 @@ function renderMap(){
  };
  const navigationControls=(scale,forceNames=false)=>{
   const zoom=mapCamera.zoom;
-  if(scale)disasterMap?.resize(scale,zoom);
   if(scale&&lastScale!==scale){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
    $('#world-map').dataset.ink=ink;
    if(extent?.active)$('#world-map').style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
-   for(const {sign,point,offset} of roadSigns)sign.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${1/scale}) translate(${offset} 0)`);
+   // Nearby midpoints can still overlap after changing projection or zoom.
+   // Reserve the displayed positions before laying out disaster callouts.
+   const placed=[];
+   for(const entry of roadSigns){
+    const {sign,point,baseOffset=0}=entry,x=point.x*scale,y=point.y*scale;
+    let offset=baseOffset;
+    for(let i=1;placed.some(([px,py])=>Math.hypot(x+offset-px,y-py)<21);i++)
+     offset=baseOffset+(i%2?1:-1)*Math.ceil(i/2)*22;
+    entry.offset=offset;
+    placed.push([x+offset,y]);
+    sign.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${1/scale}) translate(${offset} 0)`);
+   }
   }
+  if(scale)disasterMap?.resize(scale,zoom);
   if(scale&&namePlan&&(!nameKey||cityLabels==='major'||forceNames)){
    const settings=namePlan.settings(zoom,scale);
    if(forceNames||nameKey!==settings.key){

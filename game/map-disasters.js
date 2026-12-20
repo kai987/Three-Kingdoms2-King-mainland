@@ -408,7 +408,7 @@
    else if('back' in d)show();
    else{
     modal.close();
-    if('locate' in d)focus(...points.get(selected));
+    if('locate' in d){focus(...points.get(selected));paint();}
     if('route' in d){
      if(hidden.delete('closed'))refresh();
      frame.querySelector('#condition-note-'+d.route).click();
@@ -481,7 +481,10 @@
       <title>${label}</title><rect x="-13" y="-13" width="26" height="26" rx="5" stroke="#ffca72"/>
       ${glyph('field',-8,-8)}</g></g>`);
    });
-   for(const {row,types} of list){
+   // Reserve the selected report first, even when nearby cities are crowded.
+   const focusRow=selected&&list.find(item=>item.row.id===selected);
+   const ordered=focusRow?[focusRow,...list.filter(item=>item!==focusRow)]:list;
+   for(const {row,types} of ordered){
     const {id,now,state:s}=row,first=types[0];
     // The road already has a dedicated midpoint sign.
     if(first.phase==='road')continue;
@@ -510,8 +513,8 @@
      w=Math.max(13,icons.length*10+3+(caption?nameWidth/2:0),textHalf+6);h=caption?22:13;
      const dx=radius+w+3,dy=radius+h+4;
      const candidates=[[0,-dy],[dx,-dy],[-dx,-dy],[dx,0],[-dx,0],[0,dy],[dx,dy],[-dx,dy]];
-     if(!overview){
-      for(const gap of [16,32,48])for(const direction of [-1,1]){
+     if(!overview||id===selected){
+      for(const gap of id===selected?[16,32,48,64,80,96]:[16,32,48])for(const direction of [-1,1]){
        candidates.push([0,(dy+gap)*direction],[direction*(dx+gap),0]);
        for(const step of [-1,1])candidates.push([direction*dx,(dy+gap)*step],[direction*(dx+gap),dy*step]);
       }

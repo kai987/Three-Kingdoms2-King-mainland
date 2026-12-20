@@ -381,8 +381,12 @@ class FieldDamage(DisasterFixture):
         self.open(116863, 7)
         for origin, officer in [('fuxian',960), ('hanzhong',937)]:
             self.order('transfer',source=origin,target='shujun',officers=[officer],route_mode='land')
-        self.until(15)
-        self.send(convoy, 'shujun', 'zhuti', 924)
+        # Start in Wenshan so the 30-day approach reaches the depot on
+        # the actual quake tick. Mid-road columns cannot turn at a node.
+        self.until(9)
+        self.order('transfer', source='shujun', target='wenshan', officers=[924, 960, 937], route_mode='land')
+        self.until(13)
+        self.send(convoy, 'wenshan', 'zhuti', 924)
         return self.until(16)
 
     def send(self, convoy, source, target, officer):
@@ -394,6 +398,9 @@ class FieldDamage(DisasterFixture):
     def test_arrival_before_closure_is_not_a_new_departure(self):
         for version in (6,7):
             self.open(1231,version,'dong_zhuo')
+            from remake import diplomacy
+            # Tianshui now controls part of the Fufeng approach.
+            diplomacy.reconcile_treaty(self.session.game.state, 'dong_zhuo', 'ma_teng', duration=10)
             self.order('depart',source='fufeng',target='hanzhong',officers=[41],route_mode='land')
             for turn in range(1,4):
                 self.order('end_turn')
@@ -419,7 +426,7 @@ class FieldDamage(DisasterFixture):
                 rd.settle(s.game,t)
                 row, = field.view(s.game,t)['impacts']
                 self.assertEqual((row['degree'],row['progress'],row['lost'],t.officers[937].troops),
-                                 (6,6666,22,700))
+                                 (6,6250,22,700))
                 self.assertEqual(settle.call_count,1)
                 self.assertFalse(field.view(s.game,t)['units'][0]['block']['current'])
             if convoy:
@@ -456,10 +463,13 @@ class FieldDamage(DisasterFixture):
 
     def test_slide_before_and_after_the_same_break(self):
         from remake import seismic_field as field
-        for turn,progress,trapped,lost,days in [(14,4166,True,318,20),(13,8333,False,74,34)]:
+        # 29 or 39 approach days place the same officer just before or
+        # beyond the slide on the 25-day Qianwei road.
+        for origin,turn,progress,trapped,lost,days in [('zitong',12,4400,True,318,40),('baxi',10,8400,False,104,64)]:
             self.open(116863,7)
+            self.order('transfer',source='shujun',target=origin,officers=[924],route_mode='land')
             self.until(turn)
-            self.send(False,'shujun','zhuti',924)
+            self.send(False,origin,'zhuti',924)
             t = self.until(16)
             report = field.view(self.session.game,t)
             unit, = report['units']
@@ -482,7 +492,7 @@ class FieldDamage(DisasterFixture):
             t = self.blocked(convoy)
             unit, = field.view(s.game,t)['units']
             self.assertEqual(unit['plans']['detour'],['qianwei','shujun','yuexi','zhuti'])
-            self.assertEqual(unit['plans']['retreat'],['qianwei','shujun'])
+            self.assertEqual(unit['plans']['retreat'],['qianwei','shujun','wenshan'])
             self.assertEqual(unit['block']['turns'],3)
             save = s.export_save(compact=True)
             original = t.cities['qianwei'].gold
@@ -503,12 +513,12 @@ class FieldDamage(DisasterFixture):
                     self.assertEqual(after,s.export_save())
                     self.reload(True)
                     if convoy and action in ('detour','wait'):
-                        returning, = self.until(23).extension['logistics']['convoys']
+                        returning, = self.until(25 if action=='detour' else 23).extension['logistics']['convoys']
                         self.assertTrue(returning['delivery_done'])
-                        self.assertEqual(returning['target'],'shujun')
-                    end = self.until(26 if convoy else 23)
+                        self.assertEqual(returning['target'],'wenshan')
+                    end = self.until(33 if convoy else 25)
                     self.assertFalse(list(field.columns(end)))
-                    city = 'shujun' if convoy or action=='retreat' else 'zhuti'
+                    city = 'wenshan' if convoy or action=='retreat' else 'zhuti'
                     self.assertIn(924,end.cities[city].roster.officer_ids)
                     self.reload()
 

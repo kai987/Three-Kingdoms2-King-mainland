@@ -427,7 +427,7 @@ test('pixel loading cover animates, plays the original title and waits for Start
   await expect.poll(()=>page.evaluate(()=>window.GameMapTerrain?.controller?.active)).toBe(true);
   const actualGeography=await sourceMap.evaluate(mapSignature);
   const painted=actualGeography.terrain.map(row=>row.href);
-  expect(painted.filter(href=>/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/.test(href))).toHaveLength(1);
+  expect(painted.filter(href=>/\/assets\/map-wide\.webp\?v=[a-f0-9]{64}$/.test(href))).toHaveLength(1);
   for(const tier of ['normal','large','giant','outpost']){
    expect(painted.filter(href=>new RegExp('/assets/map-fort-'+tier+'[.]webp[?]v=[a-f0-9]{64}$').test(href))).toHaveLength(1);
   }
@@ -792,7 +792,7 @@ test('city intelligence shows the development figures and uses the map name for 
  expect(await tacticalSave(page)).toEqual(before);
  const recordedCity=()=>page.evaluate(()=>Object.keys(view.catalog.logistics.personnel_decisions)[0]||null);
  let source=await recordedCity();
- for(let step=0;!source&&step<3;step++){
+ for(let step=0;!source&&step<8;step++){
   await tacticalControl(page,'observer-step');await waitIdle(page);await tacticalDismiss(page);
   source=await recordedCity();
  }
@@ -972,6 +972,9 @@ test('observer speed changes cadence without resuming a pause and city counts fo
 
 test('city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered',async({page},testInfo)=>{
  await opening(page);await page.locator('#scenario').selectOption('mainland207-09');await page.locator('input[name=faction][value=shu]').check();
+ // Check the new default first. The channel samples below use campaign projection coordinates.
+ await expect(page.locator('#world-map #map-landscape > image')).toHaveAttribute('href',/map-wide-autumn[.]webp[?]v=[a-f0-9]{64}$/);
+ await page.locator('#map-projection').click();
  const portrait=page.locator('#setup-summary .portrait-frame');await portrait.scrollIntoViewIfNeeded();
  const aligned=await page.locator('#setup-summary').evaluate(node=>{const a=node.querySelector('.portrait-frame').getBoundingClientRect(),b=node.querySelector('.setup-summary-copy').getBoundingClientRect();return {portrait:(a.top+a.bottom)/2,copy:(b.top+b.bottom)/2,height:a.height};});
  expect(aligned.height).toBe(40);expect(Math.abs(aligned.portrait-aligned.copy)).toBeLessThan(.6);
@@ -1001,7 +1004,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
   return {href,size:[image.naturalWidth,image.naturalHeight],filter:getComputedStyle(background).imageRendering,
-   points:[[490,414],[498,434],[506,438],[510,448],[514,450],[516,456],[522,458],[530,466],[828,158],[758,192],[796,166],[806,146],[816,370],[458,424],[460,442],[400,546],[396,566],[436,546],[704,206],[608,312],[900,330],[944,392],[902,382]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*4+4,y*4+4,1,1).data]}))};
+   points:[[490,414],[498,434],[506,438],[510,448],[514,450],[516,456],[522,458],[530,466],[828,158],[758,192],[796,166],[806,146],[816,370],[458,424],[460,442],[400,546],[395,566],[435,546],[704,206],[608,312],[900,330],[944,392],[902,382]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*4+4,y*4+4,1,1).data]}))};
  });
  expect(visibleWater.href).toMatch(/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/);
  expect(visibleWater.size).toEqual([5408,4096]);
@@ -1018,7 +1021,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  const layers=await map.evaluate(svg=>{const nodes=[...svg.children];return {bed:nodes.findIndex(n=>n.hasAttribute('data-city-road-bed')),firstCastle:nodes.findIndex(n=>n.classList.contains('city-hit'))};});expect(layers.bed).toBeLessThan(layers.firstCastle);
  // Diagnostic camera changes affect only SVG presentation in this isolated
  // browser. They never inject campaign state, move cities or execute orders.
- for(const [id,x,y] of [['hedong',673.537,295.221],['henei',731.14,299.706],['xiangyang',699,401]]){
+ for(const [id,x,y] of [['hedong',673.537,295.221],['henei',731.14,299.706],['xiangyang',705,401]]){
   const hit=map.locator('.city-hit[data-city="'+id+'"] .city-hit-area');
   await expect(hit).toHaveAttribute('x',String(x-21));
   await expect(hit).toHaveAttribute('y',String(y-21));
@@ -1026,7 +1029,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  }
  const originalBox=await map.getAttribute('viewBox');await map.scrollIntoViewIfNeeded();
  expect(await map.evaluate(svg=>svg.querySelector('.banner-silk').getBBox().width)).toBeGreaterThanOrEqual(13);
- await expect(map.locator('.banner-silk')).toHaveAttribute('fill','currentColor');
+ await expect(map.locator('.banner-silk').first()).toHaveAttribute('fill','currentColor');
  const geometry=await map.evaluate(svg=>Array.from(svg.querySelectorAll('.city-hit'),hit=>{
   const image=hit.querySelector('.fort-walls');
   if(!image)return null;
@@ -1593,7 +1596,7 @@ test('Map 2.1 realm boundaries, capitals and visibility share the campaign camer
 
 test('Map 2.0 switches live topics without resetting the camera or changing saves',async({page},testInfo)=>{
  const terrain=[];
- page.on('response',response=>{if(response.url().includes('/assets/map-regions.webp'))terrain.push(response.url());});
+ page.on('response',response=>{if(response.url().includes('/assets/map-wide.webp'))terrain.push(response.url());});
  await openBeltEarthquake(page,'63996',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page),city=original.state.cities.wuwei;
@@ -1630,7 +1633,7 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
  await page.keyboard.press('Escape');await expect(page.locator('#map-disasters')).toBeHidden();
  await tab('realm').click();
  await expect(page.locator('#stage')).toHaveAttribute('data-network','false');
- await expect(label).toHaveText('姑臧');
+ await expect(label).toHaveText('武威');
  await expect(map).toHaveAttribute('viewBox',before);
  expect(await svg.evaluate(el=>el.isConnected)).toBe(true);
  await page.locator('#map-roads').click();await tab('disaster').click();await tab('army').click();
@@ -3008,7 +3011,7 @@ test('Han Sui and the December 212 Shu opening remain playable with reviewed fro
  await scenarios.selectOption('mainland194-06');await page.locator('input[name=faction][value=wei]').check();
  expect(await factionFill('shujun','liu_zhang')).toBe(yiFill);
  await expect(marker('jiyin')).toHaveAttribute('data-owner','wei');
- await expect(marker('jiyin')).toHaveAttribute('aria-label',/^鄄城，曹操$/);
+ await expect(marker('jiyin')).toHaveAttribute('aria-label',/^濟陰，曹操$/);
  // Zhang Miao's allied army is independently selectable, rather than an
  // ordinary Lü Bu garrison. Cao Cao still opens in the Juancheng proxy.
  await expect(marker('chenliu')).toHaveAttribute('data-owner','zhang_miao');
@@ -3035,24 +3038,26 @@ test('Han Sui and the December 212 Shu opening remain playable with reviewed fro
 
 test('dated Xiaopei Qiao names and city scales appear in real scenario information',async({page},testInfo)=>{
  await opening(page);
- for(const[scenario,mapName,name,scale]of[
-  ['mainland217-07','小沛','小沛','普通城'],
-  ['mainland219-07','譙','譙郡','普通城'],
-  ['mainland221-07','譙','譙郡','大城'],
+ for(const[scenario,mapName,scale]of[
+  ['mainland217-07','沛國','普通城'],
+  ['mainland219-07','譙郡','普通城'],
+  ['mainland221-07','譙郡','大城'],
  ]){
   await page.locator('#scenario').selectOption(scenario);
   await expect(page.locator('#city-jump option[value=qiao]')).toContainText(mapName+' ·');
   await page.locator('#city-jump').selectOption('qiao');
   const info=page.locator('.city-information[data-inspected-city=qiao]');
   await expect(info).toBeVisible();
-  await expect(page.locator('#dialog-title')).toContainText(name);
+  await expect(page.locator('#dialog-title')).toContainText(mapName);
+  if(scenario==='mainland217-07')await expect(info.locator('[data-city-alias]')).toContainText('小沛');
   await expect(info.locator('p.small').filter({hasText:/地形/})).toContainText(scale);
   await closeDialog(page);
  }
  await page.locator('#city-jump').selectOption('dongjun');
  const puyang=page.locator('.city-information[data-inspected-city=dongjun]');
  await expect(puyang).toBeVisible();
- await expect(page.locator('#dialog-title')).toContainText('濮陽');
+ await expect(page.locator('#dialog-title')).toContainText('東郡');
+ await expect(puyang.locator('[data-city-alias]')).toContainText('濮陽');
  await expect(puyang.locator('p.small').filter({hasText:/地形/})).toContainText('普通城');
  await page.locator('#dialog-language').selectOption('ja');
  await expect(puyang.locator('p.small').filter({hasText:/地形/})).toContainText('通常都市');
@@ -3063,7 +3068,8 @@ test('dated Xiaopei Qiao names and city scales appear in real scenario informati
 
 test('Jiangxia Changsha offers distinct inland water and land routes through real WASM and saved commands',async({page},testInfo)=>{
  await opening(page);
- await page.locator('#scenario').selectOption('mainland217-07');
+ // The upstream reach crosses Nanjun. Wu now controls it in July 221.
+ await page.locator('#scenario').selectOption('mainland221-07');
  await expect(page.locator('#world-map [data-river-route]')).not.toHaveCount(0);
  await expect(page.locator('#world-map [data-regional-road="jiangxia-changsha"]')).not.toHaveCount(0);
  await page.locator('input[name=faction][value=wu]').check();
@@ -3201,7 +3207,7 @@ test('map march preview shows the downstream route and a usable detour against a
  await expect(preview.locator('[data-march-status="available"]')).toBeVisible();
  const downstream=preview.locator('[data-march-option]').filter({hasText:/水路/});
  // This later opening labels the same Shuofang site by its county seat.
- await expect(downstream).toContainText(/金城.*臨戎/);
+ await expect(downstream).toContainText(/金城.*朔方/);
  await expect(downstream).toContainText(/17\s*日/);
  await expect(downstream.locator('.map-march-path')).toBeInViewport({ratio:0.98});
  const availableLine=segments('available').locator('.map-march-line').first();
@@ -3869,12 +3875,12 @@ test('manual treasure transport preserves cargo, rations and saved travel while 
  const firstLeg=quote.routes[0];
  expect(quote.path.slice(0,2)).toEqual(['shujun','guanghan']);
  expect(before.state.cities.guanghan.owner).toBe('shu');
- expect(firstLeg).toMatchObject({mode:'land',terrain:'plain',days:2});
+ expect(firstLeg).toMatchObject({mode:'land',terrain:'plain',days:4});
  const units=convoy.officers.reduce((sum,id)=>sum+before.state.officers[id].troops+100,0);
- // July 217, seed 2026: the published routes weigh 21.65 and 32.60 standard days.
- expect(quote.days).toBe(17);
- const outward=Math.ceil(units*2165000/(50*100000));
- const returning=Math.ceil(units*3260000/(50*100000));
+ // July 217, seed 2026: the published routes weigh 26.35 and 37.30 standard days.
+ expect(quote.days).toBe(21);
+ const outward=Math.ceil(units*2635000/(50*100000));
+ const returning=Math.ceil(units*3730000/(50*100000));
  const rations=Math.ceil((outward+returning)*110/100);
  expect(rations).toBe(expectedTransport.cost_grain);
  expect(convoy.journeys[0].supply).toMatchObject({loaded:rations,consumed:0,remaining:rations});
@@ -4828,7 +4834,7 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?126:updates.length);
+ expect(result).toHaveLength(fullInventory?142:updates.length);
  if(fullInventory){
   const scenes=['earthquake','road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-first-mission','historical-runan-cao-ren','historical-runan-second-mission',

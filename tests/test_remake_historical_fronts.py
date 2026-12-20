@@ -86,12 +86,14 @@ class HistoricalFrontTests(TestCase):
         with patch.dict(FRONTS, clear=True):
             previous = CampaignSession([CHIBI])
             previous.command('new', dict(faction='wei', seed=2026), 0)
+            strength = previous.military_map(str(previous.revision))['cities']['nanjun']['active']
+            self.assertEqual(strength, 18_542)
             old = previous.export_save()
         session = CampaignSession([CHIBI])
         session.preview_city('mainland208-10', 'nanjun')
         session.load_save(old, 0)
         self.assertEqual(session.export_save(), old)
-        self.assertEqual(session.military_map(str(session.revision))['cities']['nanjun']['active'], 18_748)
+        self.assertEqual(session.military_map(str(session.revision))['cities']['nanjun']['active'], strength)
         session.command('new', dict(faction='wei', seed=2026), session.revision)
         self.assertEqual(session.military_map(str(session.revision))['cities']['nanjun']['active'], 90_000)
 

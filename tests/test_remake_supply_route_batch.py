@@ -73,11 +73,13 @@ class SupplyRouteBatchTests(TestCase):
         self.assertIsNotNone(reference)
         with game._strategy_routes():
             self.assertEqual(read(), reference)
-            _, adjacency, _ = game._python_route_graph(state)
+            from remake import route_network
+            denied = route_network.denied(game, state, state.cities[b].owner)
+            _, adjacency, _ = game._python_route_graph(state, denied=denied)
             index = adjacency['fastest']
-            self.assertEqual(index[a], [r for r in routes if a in (r['from'], r['to'])])
+            self.assertEqual(index[a], [r for r in routes if a in (r['from'], r['to']) and r['id'] not in denied])
             self.assertEqual(read(), reference)
-            self.assertIs(game._python_route_graph(state)[1]['fastest'], index)
+            self.assertIs(game._python_route_graph(state, denied=denied)[1]['fastest'], index)
             state.month = state.month % 12 + 1
             self.assertIsNot(game._python_route_graph(state)[1], adjacency)
             changed = read()

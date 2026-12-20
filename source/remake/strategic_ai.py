@@ -414,6 +414,17 @@ class StrategicAI:
                 if require_grain and (not self.provisioned(city,selected,quote)
                         or not self.affordable_sortie(city,target,selected,quote)):
                     continue
+                if self.military_budget and require_grain and size + 1 < len(ids):
+                    # A large next detachment can exceed the reserve. Probe
+                    # smaller replacements in strength order, without dropping
+                    # guards or expanding the set of routes. At most 8 probes.
+                    for extra in ids[size+1:]:
+                        trial = [*selected, extra]
+                        if (self.provisioned(city, trial, quote)
+                                and self.affordable_sortie(city, target, trial, quote)):
+                            selected = trial
+                            strength = self.survivors(quote, trial)
+                            break
                 cost=0
                 if self.military_budget:
                     cost=march_grain(self.state,selected,quote,game=self.game)

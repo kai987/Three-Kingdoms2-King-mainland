@@ -27,7 +27,9 @@ from remake.strategic_ai import StrategicAI
 SOURCE, RELAY, TARGET, FAR = 'nanyang', 'nanjun', 'bajun', 'jiangxia'
 ARMS = ((0, 0), (0, 3062), (306, 0), (306, 3062))
 CLIMATE = dict(depth=8, cold=2, severity=0, snow_seen=True, snow_cover_run=4)
-M1_CATALOG = '14bffc33be4a3e37e7b48a645b69567ac52a8c11026b817a3330d0c4d4bc7c7f'
+M1_CATALOG = ('14bffc33be4a3e37e7b48a645b69567ac52a8c11026b817a3330d0c4d4bc7c7f'
+              if os.environ.get('TK2_REFILL_ENGINE') else
+              '65145851fa56201d8735217944698b16445dc9c8da433d0eafb41e8fa470335f')
 M1_STATE = '028f9555e6e392a9a79f6785cdeb9fe770abcb1281a032031463cfbecc7b526c'
 CASE = 'controlled-node-refill-cold-affordability'
 

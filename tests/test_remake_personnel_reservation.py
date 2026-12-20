@@ -56,7 +56,7 @@ class PersonnelReservationTests(unittest.TestCase):
         self.assertEqual(settled['source_present'], food['source_present']-1)
         for arm in (control,result):
             meals = [e for e in arm['events'] if e['kind']=='city_meal_settled']
-            self.assertEqual(len(meals), 2)
+            self.assertEqual(len(meals), 3)
             self.assertTrue(all(e['paid_grain']==e['required_grain']>0 for e in meals))
         self.assertGreater(sum(e['paid_grain'] for e in meals), food['food'])
 

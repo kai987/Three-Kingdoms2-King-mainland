@@ -3,9 +3,9 @@
   "review_revision": "2026-10-27",
   "base_commit": "69a6e8f01239159b91e150637f888278af3b7a88",
   "review_sha256": "fb38ef837fad2783b70ac326f3496bfb45f322b274a8d062c7f5bc0aa65efdba",
-  "presentation_sha256": "242e4349f6952057d242219a48b3b0447266c30194e8043c3b28c24223c5b6ca",
-  "locale_sha256": "550f16d68a08071486f8b05f49216c5616b799d7411554e3d49cd8f61c28dc7b",
-  "japanese_sha256": "4190647234e3329f4fd185b6284f330b660f9df7b3bc4c4e35455641fbe1e5d7",
+  "presentation_sha256": "44f7b1104df8efaebef330de01ef03f42eeef193e43d2b0af0edd91e29d66ebe",
+  "locale_sha256": "6db20593e4162d60412e567888da0d1867af5de049c977af91af6b370a782494",
+  "japanese_sha256": "26a68e8ba4b8939da11407aca161a5695686c0f7afdc60d1ea7f0ab6960560fb",
   "baseline_serving_non_ruler_reviews": 283,
   "pool": [
     {
@@ -1525,9 +1525,9 @@
         }
       ],
       "material": {
-        "gold": 160769,
-        "grain": 572441,
-        "soldiers": 214902
+        "gold": 161769,
+        "grain": 575365,
+        "soldiers": 216282
       },
       "placement_counts": {
         "reference_classes": {
@@ -1777,13 +1777,15 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [
         "bian_zhang",
         "song_jian"
       ],
-      "catalog_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5"
+      "catalog_sha256": "a55bbb60ab0c634baf8979ca4bfe817b2fa6e752bccb8902ed9e59394ad04fd3"
     },
     {
       "id": "mainland188-06",
@@ -2953,9 +2955,9 @@
         }
       ],
       "material": {
-        "gold": 161094,
-        "grain": 574456,
-        "soldiers": 210517
+        "gold": 162094,
+        "grain": 577380,
+        "soldiers": 211897
       },
       "placement_counts": {
         "reference_classes": {
@@ -3281,10 +3283,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "47a2befe11315e84474a90ec3f7b4412b6c12efe2ad257bc7f46bf9c06e2ddbc"
+      "catalog_sha256": "191695d614afd8e4cf5db7800c654234dfa2b93df75dc218e8edc7035a53eb33"
     },
     {
       "id": "mainland190-01",
@@ -4554,9 +4558,9 @@
         }
       ],
       "material": {
-        "gold": 156300,
-        "grain": 546570,
-        "soldiers": 245967
+        "gold": 157195,
+        "grain": 549319,
+        "soldiers": 247207
       },
       "placement_counts": {
         "reference_classes": {
@@ -5236,10 +5240,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "5b79c8dcca15cb542b823eeae2a4b4c2699068b6d41a5c261477ee0389bb5610"
+      "catalog_sha256": "37e6976d93297b7b74dfcfc13456cb231a1b6dcce9b8d6b2f7f54a0676dc6e2a"
     },
     {
       "id": "mainland191-10",
@@ -6477,9 +6483,9 @@
         }
       ],
       "material": {
-        "gold": 154240,
-        "grain": 539045,
-        "soldiers": 259187
+        "gold": 155135,
+        "grain": 541794,
+        "soldiers": 260427
       },
       "placement_counts": {
         "reference_classes": {
@@ -6742,10 +6748,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "160d8833a76c70883a6e719300fe3c80fc44aa3d3d130323b9278072da9b7026"
+      "catalog_sha256": "1831b5a866c37e2d891a23011828230dc0c5ae4f03d9b3d45e07146f845bb364"
     },
     {
       "id": "mainland194-06",
@@ -7982,9 +7990,9 @@
         }
       ],
       "material": {
-        "gold": 152730,
-        "grain": 532800,
-        "soldiers": 255872
+        "gold": 153625,
+        "grain": 535549,
+        "soldiers": 257112
       },
       "placement_counts": {
         "reference_classes": {
@@ -8488,10 +8496,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "fe3a6a48bbeaf4b8cc32045dadbd2e3e8b062a23f546afc79bc2d9b704d804b7"
+      "catalog_sha256": "d1a459faa83974fcd7542c6937305bda742d4162e65796af7e7364a9367d8df5"
     },
     {
       "id": "mainland196-06",
@@ -9712,9 +9722,9 @@
         }
       ],
       "material": {
-        "gold": 152340,
-        "grain": 530985,
-        "soldiers": 256107
+        "gold": 153155,
+        "grain": 533397,
+        "soldiers": 257347
       },
       "placement_counts": {
         "reference_classes": {
@@ -10135,10 +10145,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "35966476dfce77d0b2cd6f06de126f0acdf57c6c0da45fd6519b06be306c2882"
+      "catalog_sha256": "4564885c535c6439516021b8174b2517efd86cc09ebc4c10b4141d3a28adcfe5"
     },
     {
       "id": "mainland197-07",
@@ -11367,9 +11379,9 @@
         }
       ],
       "material": {
-        "gold": 153440,
-        "grain": 536250,
-        "soldiers": 252522
+        "gold": 154255,
+        "grain": 538662,
+        "soldiers": 253762
       },
       "placement_counts": {
         "reference_classes": {
@@ -12040,10 +12052,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "a236a3bde6107980bf24a5fdf6d5df28fe6d0a183bfd95ec8b76c74f74a407bf"
+      "catalog_sha256": "a7686e7a11ec72702596020a5914a918a1bea2352cc00f8195a60330d43245c3"
     },
     {
       "id": "mainland198-03",
@@ -13246,9 +13260,9 @@
         }
       ],
       "material": {
-        "gold": 153845,
-        "grain": 537260,
-        "soldiers": 259967
+        "gold": 154660,
+        "grain": 539672,
+        "soldiers": 261207
       },
       "placement_counts": {
         "reference_classes": {
@@ -13814,10 +13828,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "04b91b99b34b9a2bd131425a56f2be87cc202adc4b4010968713496987bb4541"
+      "catalog_sha256": "e13ee2140c73882ab90e8720ba87bf803bbddb0f87ab56e56fe8c435a9b43895"
     },
     {
       "id": "mainland200-01",
@@ -14986,9 +15002,9 @@
         }
       ],
       "material": {
-        "gold": 166765,
-        "grain": 596770,
-        "soldiers": 278987
+        "gold": 167630,
+        "grain": 599257,
+        "soldiers": 280257
       },
       "placement_counts": {
         "reference_classes": {
@@ -15318,10 +15334,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60"
+      "catalog_sha256": "c2fb1d63db55abe6aa349cde6ef0531609f304504d263511166595395d0ed744"
     },
     {
       "id": "mainland201-05",
@@ -16490,9 +16508,9 @@
         }
       ],
       "material": {
-        "gold": 166805,
-        "grain": 596920,
-        "soldiers": 275117
+        "gold": 167670,
+        "grain": 599407,
+        "soldiers": 276387
       },
       "placement_counts": {
         "reference_classes": {
@@ -16685,10 +16703,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "d3e3b0deae1bf3f5cc382abd1339ad4ee62b62481a8f70b29a027bc3ecde4dd0"
+      "catalog_sha256": "0808b3d0efdf680913df77dea0e02bd6d3eec5a46b1c9f21fa2ccaabe200bce4"
     },
     {
       "id": "mainland202-06",
@@ -17861,9 +17881,9 @@
         }
       ],
       "material": {
-        "gold": 166815,
-        "grain": 597135,
-        "soldiers": 281877
+        "gold": 167680,
+        "grain": 599622,
+        "soldiers": 283147
       },
       "placement_counts": {
         "reference_classes": {
@@ -18163,10 +18183,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "4455518219a681bfda2833da75ad90025eb9217ec2e96f8378a03a0c00a0a783"
+      "catalog_sha256": "87bb0868fa6556171634c7ddcc96584813875ab5999fc8efbf9fc0548af6b2fc"
     },
     {
       "id": "mainland207-09",
@@ -19319,9 +19341,9 @@
         }
       ],
       "material": {
-        "gold": 172060,
-        "grain": 620333,
-        "soldiers": 286847
+        "gold": 172925,
+        "grain": 622820,
+        "soldiers": 288117
       },
       "placement_counts": {
         "reference_classes": {
@@ -19700,10 +19722,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e"
+      "catalog_sha256": "a62b963d3085b25d0836b96747b1e36e83bc1b5be09bd0b0645e65cec6cc7334"
     },
     {
       "id": "mainland208-10",
@@ -20859,9 +20883,9 @@
         }
       ],
       "material": {
-        "gold": 166449,
-        "grain": 591456,
-        "soldiers": 295501
+        "gold": 167314,
+        "grain": 593943,
+        "soldiers": 296771
       },
       "placement_counts": {
         "reference_classes": {
@@ -21197,10 +21221,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c"
+      "catalog_sha256": "bc40941af0886a50cd0ac90e5064eb68bc4bf35bc5fa489b365c6cf6dd139b06"
     },
     {
       "id": "mainland209-06",
@@ -22320,9 +22346,9 @@
         }
       ],
       "material": {
-        "gold": 166479,
-        "grain": 591569,
-        "soldiers": 295689
+        "gold": 167344,
+        "grain": 594056,
+        "soldiers": 296959
       },
       "placement_counts": {
         "reference_classes": {
@@ -22518,10 +22544,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "e92c1ea1c50e4036d01b4c138643df565023c195758cfa820322ce9ae5d3f3fb"
+      "catalog_sha256": "cb488e1a8da5f5f29718d100d155aee3b7460f4e75650e1576393952d35e6911"
     },
     {
       "id": "mainland210-11",
@@ -23635,9 +23663,9 @@
         }
       ],
       "material": {
-        "gold": 166484,
-        "grain": 591706,
-        "soldiers": 292414
+        "gold": 167349,
+        "grain": 594193,
+        "soldiers": 293684
       },
       "placement_counts": {
         "reference_classes": {
@@ -23890,10 +23918,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "7272fe2fcaa911d4cc444c7d19ffc450e789902bfa78a08c7474b43c5d330762"
+      "catalog_sha256": "c47609cfa8e84c6cc3e4125039c1e52cbe2f23771e25ba06b27adb8b39ac4259"
     },
     {
       "id": "mainland211-07-tongguan",
@@ -25012,9 +25042,9 @@
         }
       ],
       "material": {
-        "gold": 176502,
-        "grain": 624537,
-        "soldiers": 312484
+        "gold": 177422,
+        "grain": 627449,
+        "soldiers": 313934
       },
       "placement_counts": {
         "reference_classes": {
@@ -25360,10 +25390,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "195dac335055509ffb36ea8b78841f6cb9ace4f034a19761a455bfa834073b9c"
+      "catalog_sha256": "6d3997783eec4e6c5a26c33d903f105019361167bd25054810db40c639f0548c"
     },
     {
       "id": "mainland212-06",
@@ -26486,9 +26518,9 @@
         }
       ],
       "material": {
-        "gold": 176502,
-        "grain": 624562,
-        "soldiers": 308894
+        "gold": 177422,
+        "grain": 627474,
+        "soldiers": 310344
       },
       "placement_counts": {
         "reference_classes": {
@@ -26740,10 +26772,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "20d6f7c5589432a3b3c7d9252e343f51c57ee38e48e48b32d46c59f429f6f148"
+      "catalog_sha256": "628d9fd871d1025a46ba62ff9c2f2d60a3fc0c72b9cd237adacef9f691d5d02b"
     },
     {
       "id": "mainland212-12",
@@ -27853,9 +27887,9 @@
         }
       ],
       "material": {
-        "gold": 176524,
-        "grain": 624737,
-        "soldiers": 302622
+        "gold": 177444,
+        "grain": 627649,
+        "soldiers": 304072
       },
       "placement_counts": {
         "reference_classes": {
@@ -28145,10 +28179,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "4cf23d78c069376236abdd71ad6555ad3145ea2ae53c628960dee6881c180f23"
+      "catalog_sha256": "a0ced32b702538de07031e8c6e3021138770a5e9863959777b83e7c3d17b876c"
     },
     {
       "id": "mainland215-08",
@@ -29236,9 +29272,9 @@
         }
       ],
       "material": {
-        "gold": 177604,
-        "grain": 630687,
-        "soldiers": 305824
+        "gold": 178574,
+        "grain": 633837,
+        "soldiers": 307309
       },
       "placement_counts": {
         "reference_classes": {
@@ -29557,10 +29593,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "8b51331cebd069a756803d79408663ccdcc7008d58b69bfe54737dcc3f60686a"
+      "catalog_sha256": "7319a16cd92a1e7a41cad356faf9e2c8014c29b9fb5e4da17df4d27eab954b84"
     },
     {
       "id": "mainland217-07",
@@ -30650,9 +30688,9 @@
         }
       ],
       "material": {
-        "gold": 177932,
-        "grain": 629894,
-        "soldiers": 306737
+        "gold": 178902,
+        "grain": 633044,
+        "soldiers": 308222
       },
       "placement_counts": {
         "reference_classes": {
@@ -31019,10 +31057,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "f09ec6459b1f11ee1d979ba0abf63b1807d604f2a17e6b9ccf8d6891bffd01eb"
+      "catalog_sha256": "746932bdb11263a473c9f79c24f2f7335df568131c490bdf0093a52749715f46"
     },
     {
       "id": "mainland219-07",
@@ -32114,9 +32154,9 @@
         }
       ],
       "material": {
-        "gold": 171558,
-        "grain": 602402,
-        "soldiers": 304791
+        "gold": 172528,
+        "grain": 605552,
+        "soldiers": 306276
       },
       "placement_counts": {
         "reference_classes": {
@@ -32420,10 +32460,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "6562a758571aad5d285758be5d732f77c896049eb6d02e02e711348a0a5b1be6"
+      "catalog_sha256": "cd46745b774dd791144a68bce60f04a58eb9b701b7694142637d279524bea87b"
     },
     {
       "id": "mainland221-07",
@@ -33511,9 +33553,9 @@
         }
       ],
       "material": {
-        "gold": 188830,
-        "grain": 651962,
-        "soldiers": 307487
+        "gold": 189905,
+        "grain": 655362,
+        "soldiers": 309012
       },
       "placement_counts": {
         "reference_classes": {
@@ -33840,10 +33882,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "b2c57117aed0744898419336bf02bf9e49884ea0ba7947a0635e5de51e044f62"
+      "catalog_sha256": "b42f6b5280ecbe202f01be37cbe7738420bf33e60fad49244e75aa921bf50d69"
     },
     {
       "id": "mainland225-07",
@@ -34932,9 +34976,9 @@
         }
       ],
       "material": {
-        "gold": 191833,
-        "grain": 665117,
-        "soldiers": 298022
+        "gold": 192908,
+        "grain": 668517,
+        "soldiers": 299547
       },
       "placement_counts": {
         "reference_classes": {
@@ -35218,10 +35262,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "09678281bce9c669fb0968aba165f659eb23a7a6273b2568eb2ffff3954d0d6e"
+      "catalog_sha256": "a915dd3795be4262cab9ed7366b9c28bd385dbbc343c0ed9c1fce477b8fce6cd"
     },
     {
       "id": "mainland227-02",
@@ -36296,9 +36342,9 @@
         }
       ],
       "material": {
-        "gold": 193135,
-        "grain": 660017,
-        "soldiers": 308365
+        "gold": 194240,
+        "grain": 663342,
+        "soldiers": 309960
       },
       "placement_counts": {
         "reference_classes": {
@@ -36664,10 +36710,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8"
+      "catalog_sha256": "2650e5e2ff94993e10d9aa41cc271ab0cca187e1a32069404407ed2a5204f84f"
     },
     {
       "id": "mainland234-02",
@@ -37736,9 +37784,9 @@
         }
       ],
       "material": {
-        "gold": 193905,
-        "grain": 662905,
-        "soldiers": 301157
+        "gold": 195010,
+        "grain": 666230,
+        "soldiers": 302752
       },
       "placement_counts": {
         "reference_classes": {
@@ -38065,10 +38113,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "1e2fe4d33f641459b8911f0d1f77f7f8e80031cd4ca289d8dfdb41fb6cd3f598"
+      "catalog_sha256": "79730ee541fc06847cc9938766875ab2d069dc9a83bf900bd701c486baef7a3e"
     },
     {
       "id": "mainland235-01",
@@ -39131,9 +39181,9 @@
         }
       ],
       "material": {
-        "gold": 201137,
-        "grain": 709374,
-        "soldiers": 304059
+        "gold": 202267,
+        "grain": 712849,
+        "soldiers": 305654
       },
       "placement_counts": {
         "reference_classes": {
@@ -39348,10 +39398,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "8e150191a9957296c4bccf3d33bd8a3acf2f1ca2c37183e8d9743c7725c5dba8"
+      "catalog_sha256": "b5a5556f754b42b726a6bb232250b61f3c0e52298df9249797e456666ef1ffef"
     },
     {
       "id": "mainland238-01",
@@ -40420,9 +40472,9 @@
         }
       ],
       "material": {
-        "gold": 201230,
-        "grain": 709674,
-        "soldiers": 301637
+        "gold": 202360,
+        "grain": 713149,
+        "soldiers": 303232
       },
       "placement_counts": {
         "reference_classes": {
@@ -40749,10 +40801,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "35a2b26d69eb44dc7afff7f62ec69ebfac42167e84884dfc9b101f11c39010e6"
+      "catalog_sha256": "ad7757db675493d1eae56595f53933cb82bf44cea0c17dfa8e1c956cca084f78"
     },
     {
       "id": "mainland249-01",
@@ -41812,9 +41866,9 @@
         }
       ],
       "material": {
-        "gold": 211110,
-        "grain": 737103,
-        "soldiers": 292249
+        "gold": 212235,
+        "grain": 740653,
+        "soldiers": 293804
       },
       "placement_counts": {
         "reference_classes": {
@@ -42175,10 +42229,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "24c2385c8f739fb463190dff95f9b3e98f76de8c83ca450ad7b95ecce2cdf6e9"
+      "catalog_sha256": "7f5b1e04c4c1f452a21ea566eb5f80e80bfe171e30ac4eb3ff863a1ddcedac10"
     },
     {
       "id": "mainland263-05",
@@ -43243,9 +43299,9 @@
         }
       ],
       "material": {
-        "gold": 198157,
-        "grain": 677467,
-        "soldiers": 256832
+        "gold": 199232,
+        "grain": 680617,
+        "soldiers": 258357
       },
       "placement_counts": {
         "reference_classes": {
@@ -43522,10 +43578,12 @@
         "chengyang": "城阳",
         "shixing": "始兴",
         "shian": "始安",
-        "dongguan": "东莞"
+        "dongguan": "东莞",
+        "shangjun": "上郡",
+        "dingxiang": "定襄"
       },
       "dormant_factions": [],
-      "catalog_sha256": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+      "catalog_sha256": "aad2e71843f78ac5eb788df2d80d94cdaf75699d8235ca204649ecd6ec20e484"
     }
   ]
 }

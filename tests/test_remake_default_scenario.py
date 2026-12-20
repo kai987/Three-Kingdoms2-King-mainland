@@ -78,10 +78,10 @@ class DefaultScenarioTests(unittest.TestCase):
 
 class StaticDefaultManifestTests(unittest.TestCase):
     def build_manifest(self, folder, identities):
-        # Exercise the real manifest selection with tiny substituted assets;
-        # do not copy the full release or regenerate any catalog for this test.
+        # Include the verified terrain set, but omit unrelated game assets.
+        maps = {key: key for key in (WEB.REGIONAL_MAP, *WEB.SEASON_MAPS, *WEB.FORT_MAPS, *WEB.EXTENT_MAPS)}
         rows = [dict(id=identity) for identity in identities]
-        with patch.object(WEB, 'static_allowlist', return_value={'index.html': 'index.html', 'wasm/march_core.wasm': 'wasm/march_core.wasm'}), \
+        with patch.object(WEB, 'static_allowlist', return_value={**maps, 'index.html': 'index.html', 'wasm/march_core.wasm': 'wasm/march_core.wasm'}), \
                 patch.object(WEB, 'copy_pyodide'), \
                 patch.object(WEB, 'write_cloud_config'), \
                 patch.object(WEB, 'runtime_catalogs', return_value=(rows, {})), \

@@ -11,7 +11,7 @@ from hashlib import sha256
 from . import capital_openings, command_books, commandery_population, grain_units, large_city_population
 from . import ordinary_population_north, ordinary_population_southeast
 from . import ordinary_population_southwest, ordinary_population_west
-from . import economy_rules, winter_climate, epidemic_effects, epidemics
+from . import economy_rules, winter_climate, epidemic_effects, epidemics, seismic_belts
 from .city_economy import climate_production, monthly_income, opening_development, tier_at, town_level
 from .errors import GameError
 from .officers import ref_sort_key
@@ -452,7 +452,7 @@ def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, abs
                 governance_gain_min=governance_min, governance_gain_max=governance_max, eligible=reason is None, reason=reason)
 
 
-def quote(game, state, city_id, actor, kind, owner=None):
+def quote(game, state, city_id, actor, kind, owner=None, *, absent=None):
     if not isinstance(kind, str) or kind not in ACTIONS or not isinstance(city_id, str) or city_id not in state.cities:
         raise GameError('都市開發參數無效。')
     from .officers import parse_officer_ref
@@ -462,20 +462,22 @@ def quote(game, state, city_id, actor, kind, owner=None):
         raise GameError('請選擇有效的本城武將。') from error
     city = state.cities[city_id]
     return _quote(game, state, city, actor, kind, state.player if owner is None else owner,
-                  _governor_bonus_percent(game, state, city))
+                  _governor_bonus_percent(game, state, city, absent=absent), absent=absent)
 
 
-def execute(game, state, payload, owner):
+def execute(game, state, payload, owner, *, batch_absent=None):
     """One accepted operation consumes one shared order and two seeded draws."""
     if not isinstance(payload, dict) or set(payload) != {'city', 'actor', 'kind'}:
         raise GameError('都市開發參數無效。')
-    offer = quote(game, state, payload['city'], payload['actor'], payload['kind'], owner)
+    offer = quote(game, state, payload['city'], payload['actor'], payload['kind'], owner, absent=batch_absent)
     if not offer['eligible']:
         raise GameError({'disabled': '本戰役未啟用都市開發。', 'at_capacity': '開發與統治度已達上限。',
                          'gold': '本城資金不足，請備妥報價上限。', 'command_books': '本勢力命令書不足。'}
                         .get(offer['reason'], '請選擇本城健康、在場且可任職的執行武將。'))
     # Eligibility precedes every write/draw; Campaign commands execute on copies.
-    synchronize(game, state)
+    # Only auto_turn supplies a roster snapshot after synchronizing ownership.
+    if batch_absent is None:
+        synchronize(game, state)
     city = state.cities[payload['city']]
     row = state.extension['city_development']['cities'][city.id]
     field, actor = offer['development'], offer['actor']
@@ -515,6 +517,10 @@ def on_disaster(game, state, city_id, kind, severity):
     return dict(land_loss=land, industry_loss=industry)
 
 
+def _unrest_band(governance):
+    return 3 if governance < 20 else 2 if governance < 30 else 1 if governance < 40 else 0 if governance < 50 else -1
+
+
 def month_rollover(game, state):
     if 'city_development' not in state.extension:
         return []
@@ -534,7 +540,7 @@ def month_rollover(game, state):
             row['cooldown'] -= 1
             continue
         governance = row['governance']
-        index = 3 if governance < 20 else 2 if governance < 30 else 1 if governance < 40 else 0 if governance < 50 else -1
+        index = _unrest_band(governance)
         if index < 0 or state.rng.next()%100 >= (5, 10, 30, 50)[index]:
             continue
         row['cooldown'] = 6
@@ -560,7 +566,52 @@ def month_rollover(game, state):
     return results
 
 
-def auto_turn(game, state, owner, *, shortages=None):
+def _organize(state, city, row, field):
+    before = row[field]
+    command_books.spend(state, city, 'organize_city')
+    row[field] = min(LIMITS[field], before + (POPULATION_UNIT if field == 'population' else 1))
+    return dict(city=city.id, development=field, before=before, after=row[field],
+                gain=row[field]-before, gold=0)
+
+
+def stabilize(game, state, owner):
+    """One urgent civic order after food relief and before optional purchases.
+
+    Use the normal receipt as the guard, including after a save or interruption.
+    The city must still belong to the acting owner. No change to another faction.
+    """
+    if (not seismic_belts.seasonal(state) or owner in (state.player, 'neutral')
+            or state.phase != 'ai' or not command_books.can_spend(state, owner, 'organize_city')):
+        return
+    from .facilities import _ready
+    rules = _rules(game)
+    pool = state.extension.get('city_development')
+    if (not pool or not _ready(state, owner) or not rules['enabled']
+            or not rules['ai_enabled'] or not rules['unrest_enabled']):
+        return
+    ledger = state.extension['command_books']['factions'][owner]
+    if any(r['kind'] == 'organize_city' for r in ledger['orders']):
+        return
+    # Avoid a world scan for each owner. The command ledger lists opening
+    # holdings. Acquisitions join the regular development pass below.
+    candidates = []
+    for key in ledger['city_ids']:
+        city = state.cities.get(key)
+        row = pool['cities'].get(key)
+        if city is None or city.owner != owner or not row or row['cooldown']:
+            continue
+        score = row['governance']
+        band = _unrest_band(score)
+        if band >= 0:
+            candidates.append((-band, _unrest_band(score+1) == band, score, -row['population'], key))
+    if candidates:
+        key = min(candidates)[-1]
+        result = _organize(state, state.cities[key], pool['cities'][key], 'governance')
+        game._note(state, f'{game.catalog.map_cities[key]["name"]}整頓城政，統治度增加1。')
+        return result
+
+
+def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unrest=False):
     """Use each remaining order on the best affordable city improvement."""
     from .facilities import _battle_ids, _ready, _resident
     from .grain_relief import imminent_shortages
@@ -574,6 +625,10 @@ def auto_turn(game, state, owner, *, shortages=None):
     if pool['auto_turns'].get(owner) == state.turn:
         return []
     pool['auto_turns'][owner] = state.turn
+    modern = seismic_belts.seasonal(state)
+    first = None if checked_unrest else stabilize(game, state, owner)
+    if first and not command_books.can_spend(state, owner):
+        return [first]
     cities = {key: city for key, city in state.cities.items() if city.owner == owner}
     rows = {key: pool['cities'][key] for key in cities}
     totals = {field: sum(row[field] for row in rows.values()) for field in ACTIONS.values()}
@@ -581,18 +636,28 @@ def auto_turn(game, state, owner, *, shortages=None):
     shortages = shortages or {}
     urgent = imminent_shortages(shortages)
     gold_floor = rules['ai_gold_floor']
+    floors, population_caps = {}, {}
+    if modern:
+        from . import payroll, seismic_recovery
+        camps = seismic_recovery.sites(state)
+        for key, city in cities.items():
+            wages = (budgets[key]['wage_gold'] if budgets and key in budgets
+                     else payroll.monthly_due(state, city)['gold'])
+            floors[key] = max(gold_floor, wages)
+            town = town_level(game, state, key)
+            blocked = camps.get(key, {}).get('waiting') or epidemics.active(state, key)
+            population_caps[key] = 0 if blocked else economy_rules.TOWN_AGRICULTURE[town].population_cap
     developers = {}
     absent = game._march_ids(state) | _battle_ids(state)
     for key, city in cities.items():
-        if key in urgent or city.gold < gold_floor + _gold_choices(1)[-1]:
+        if key in urgent or city.gold < floors.get(key,gold_floor) + _gold_choices(1)[-1]:
             continue
-        actors = [ident for ident in city.roster.officer_ids
+        actors = [(_profile(game,state,ident).intellect,ident) for ident in city.roster.officer_ids
                   if _resident(game, state, city, ident, working=True, healthy=True, absent=absent)]
         if actors:
             by_cost = {}
-            for ident in sorted(actors, key=lambda ident: (-_profile(game, state, ident).intellect, ref_sort_key(ident))):
-                cost = _gold_choices(_profile(game, state, ident).intellect)[-1]
-                by_cost.setdefault(cost, ident)
+            for intellect, ident in sorted(actors, key=lambda pair: (-pair[0],ref_sort_key(pair[1]))):
+                by_cost.setdefault(_gold_choices(intellect)[-1], ident)
             developers[key] = tuple(by_cost.items())
 
     def rank(key, field):
@@ -601,24 +666,34 @@ def auto_turn(game, state, owner, *, shortages=None):
                     1 if field == 'industry' and city.gold <= 2 * gold_floor else 2)
         local = row[field] * 10000 // max(1, row['baseline'][field])
         faction = totals[field] * 10000 // baselines[field]
-        return priority, local + faction, row['governance'], key, field
+        governance = row['governance']
+        if modern:
+            danger = _unrest_band(governance) if rules['unrest_enabled'] and not row['cooldown'] else -1
+            # A guaranteed +1 can unlock higher taxes on both grain and trade.
+            step = tax_rate(min(100,governance+1)) > tax_rate(governance)
+            return -danger, priority, not step, local + faction, governance, key, field
+        return priority, local + faction, governance, key, field
 
     def fields(key):
         row = rows[key]
         return (field for field in totals if row[field] < LIMITS[field]
-                and (field != 'population' or key not in shortages))
+                and (field != 'population' or key not in shortages and
+                     (not modern or row[field] < population_caps[key])))
 
-    results = []
+    results = [first] if first else []
     upkeep = {}
     kinds = {field: kind for kind, field in ACTIONS.items()}
     for _ in range(command_books.remaining(state, owner)):
-        affordable = {key: next((ident for cost, ident in actors if cities[key].gold >= gold_floor + cost), None)
+        affordable = {key: next((ident for cost, ident in actors if cities[key].gold >= floors.get(key,gold_floor) + cost), None)
                       for key, actors in developers.items()}
         paid = min((rank(key, field) for key, actor in affordable.items()
                     if actor is not None for field in fields(key)), default=None)
         if paid:
             *_, key, field = paid
-            receipt = execute(game, state, dict(city=key, kind=kinds[field], actor=affordable[key]), owner)
+            # Development changes gold, books and the row, never marching or
+            # fighting units. Each paid order still obtains its own live quote.
+            receipt = execute(game, state, dict(city=key, kind=kinds[field], actor=affordable[key]),
+                              owner, batch_absent=absent)
             totals[field] += receipt['gain']
             results.append(dict(city=key, **receipt))
             continue
@@ -634,15 +709,12 @@ def auto_turn(game, state, owner, *, shortages=None):
             if unpaid is None:
                 break
             *_, key, field = unpaid
-        row = rows[key]
-        before = row[field]
-        row[field] = min(LIMITS[field], before + (POPULATION_UNIT if field == 'population' else 1))
-        gain = row[field] - before
-        command_books.spend(state, cities[key], 'organize_city')
+        receipt = _organize(state, cities[key], rows[key], field)
+        gain = receipt['gain']
         if field in totals:
             totals[field] += gain
         upkeep[key, field] = upkeep.get((key, field), 0) + gain
-        results.append(dict(city=key, development=field, before=before, after=row[field], gain=gain, gold=0))
+        results.append(receipt)
 
     labels = {'governance': '統治度', 'land': '土地', 'industry': '產業', 'population': '人口'}
     for (key, field), gain in upkeep.items():

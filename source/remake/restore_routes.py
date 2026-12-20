@@ -183,6 +183,11 @@ def _restore_envoys(data):
 def restore_map_221(data):
     if data['travel_rules'].get('geometry_sha256') != '740af3d7b8ec000b458dd30f630249372ca810a6a82419d4d9553b0a17da9888':
         return False
+    # A custom scenario can share the route geometry without the two mission
+    # assignments. It cannot be an exact predecessor of this compiled edition.
+    from .southern_mission import ENVOYS
+    if not all(pid in data.get('era_assignments', {}) for pid in ENVOYS):
+        return False
     _restore_envoys(data)
     for field in ('travel_routes', 'sea_routes'):
         data[field] = [before_luzon_landing(row) for row in data[field]]

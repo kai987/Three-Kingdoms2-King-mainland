@@ -19,6 +19,95 @@ sys.path.insert(0, str(transport.ROOT / 'game'))
 from serve import GameHTTPServer, TestBench as Bench, make_handler
 
 
+class GovernanceTests(TestCase):
+    def setUp(self):
+        self.game = campaign('208-10', version=18).session.game
+        self.state = self.game.state
+        self.state.phase = 'ai'
+        self.rows = self.state.extension['city_development']['cities']
+        self.towns = {k: c for k, c in self.state.cities.items() if c.owner == 'wu'}
+        for key, city in self.towns.items():
+            city.gold = 5000
+            city.grain = 20000
+            self.rows[key].update(governance=75, cooldown=0)
+
+    def limit_books(self, count):
+        while command_books.remaining(self.state, 'wu') > count:
+            command_books.spend(self.state, self.towns['wuchang'], 'develop_land')
+
+    def test_urgent_order_once_and_new_owner_protected(self):
+        self.limit_books(2)
+        self.rows['danyang']['governance'] = 49
+        self.towns['danyang'].gold = 0
+        self.rows['wuchang'].update(governance=12, cooldown=1)
+        self.rows['xindu']['governance'] = 15
+        self.towns['xindu'].owner = 'wei'
+        before = self.state.rng.draws
+        receipt = city_development.stabilize(self.game, self.state, 'wu')
+        self.assertEqual((receipt['city'], receipt['after'], receipt['gold']), ('danyang', 50, 0))
+        self.rows['wuchang']['cooldown'] = 0
+        self.assertIsNone(city_development.stabilize(self.game, self.state, 'wu'))
+        self.assertIsNone(city_development.stabilize(self.game, self.state, 'wei'))
+        self.assertEqual((self.state.rng.draws, command_books.remaining(self.state, 'wu')), (before, 1))
+        self.assertEqual((self.rows['xindu']['governance'], self.rows['wuchang']['governance']), (15, 12))
+
+    def test_single_batch_rechecks_books_gold_and_actor_quotes(self):
+        from remake import facilities
+        dev = city_development
+        g, s = self.game, self.state
+        before = {k: c.gold for k, c in self.towns.items()}
+        books = command_books.remaining(s, 'wu')
+        with patch.object(g, '_march_ids', wraps=g._march_ids) as marches, \
+                patch.object(facilities, '_battle_ids', wraps=facilities._battle_ids) as battles, \
+                patch.object(dev, 'synchronize', wraps=dev.synchronize) as sync, \
+                patch.object(dev, 'quote', wraps=dev.quote) as quotes:
+            actions = dev.auto_turn(g, s, 'wu')
+            self.assertEqual(dev.auto_turn(g, s, 'wu'), [])
+            self.assertEqual([m.call_count for m in (marches, battles, sync, quotes)], [1, 1, 1, books])
+        self.assertGreater(books, 1)
+        self.assertEqual(len(actions), books)
+        for key, town in self.towns.items():
+            self.assertEqual(before[key] - town.gold, sum(a['gold'] for a in actions if a['city'] == key))
+
+    def test_population_growth_only_with_spare_fields_and_capacity(self):
+        from types import SimpleNamespace
+        from remake import economy_rules
+        self.limit_books(1)
+        for key in self.towns:
+            self.rows[key].update(governance=100, population=150000, land=999, industry=999)
+        key = 'wuchang'
+        cap = economy_rules.TOWN_AGRICULTURE[city_development.town_level(self.game, self.state, key)].population_cap
+        for reason in ('cap', 'shortage', 'camp', 'epidemic', 'open'):
+            with self.subTest(reason=reason):
+                s = deepcopy(self.state)
+                s.extension['city_development']['cities'][key]['population'] = cap if reason == 'cap' else 10000
+                shortages = {key: SimpleNamespace(zero_in=99)} if reason == 'shortage' else {}
+                if reason == 'camp':
+                    recovery.sites(s)[key] = dict(waiting=100)
+                if reason == 'epidemic':
+                    epi.sites(s)[key] = dict(start=1, duration=9)
+                result = city_development.auto_turn(self.game, s, 'wu', shortages=shortages)
+                self.assertEqual([(r['city'], r['development']) for r in result],
+                                 [(key, 'population')] if reason == 'open' else [])
+
+    def test_tax_step_and_wages_before_paid_growth(self):
+        self.limit_books(2)
+        for city in self.towns.values():
+            city.gold = 0
+        self.towns['wuchang'].gold = 500
+        self.towns['xindu'].gold = 500
+        self.rows['xindu']['governance'] = 70
+        before = deepcopy(self.state)
+        actions = city_development.auto_turn(self.game, self.state, 'wu')
+        self.assertEqual(actions[0]['city'], 'xindu')
+        self.assertGreater(city_development.tax_rate(self.rows['xindu']['governance']), 60)
+        actions = city_development.auto_turn(self.game, before, 'wu',
+            budgets={'xindu': {'wage_gold': 500}, 'wuchang': {'wage_gold': 474}})
+        self.assertEqual([r['city'] for r in actions if r['gold']], ['wuchang'])
+        self.assertGreaterEqual(before.cities['wuchang'].gold, 474)
+        self.assertEqual(before.cities['xindu'].gold, 500)
+
+
 class SeasonalTests(TestCase):
     def test_three_waves_save_replay_and_totals(self):
         for seat in ('wei', 'observer'):

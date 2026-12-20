@@ -23,6 +23,10 @@ def fixture():
     def officers(city):
         return [ident for ident in city.roster.officer_ids if state.officers[ident].troops > 0][:5]
 
+    # The Luling approach crosses Guiyang. Both armies retain their real
+    # commanders and the coalition still has to win the battle at Changsha.
+    from remake import diplomacy
+    diplomacy.reconcile_treaty(state, own.owner, state.cities['guiyang'].owner, duration=12)
     first, second = officers(own), officers(allied)
     assert len(first) == len(second) == 5
     game._queue_march(state, allied, target, second, 'attack')

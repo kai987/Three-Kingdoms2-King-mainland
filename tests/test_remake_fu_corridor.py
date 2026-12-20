@@ -74,6 +74,9 @@ class FuCompiledCorridorContractTests(unittest.TestCase):
     def test_compiled_modes_are_direct_independent_and_keep_river_direction(self):
         data = json.loads((ROOT / 'game/data/campaigns/217-07.json').read_text())
         travel, state = travel_for(data), hostile_state(data)
+        # The land road crosses Jiangyang, the river crosses Baxi.
+        for key in ('jiangyang', 'baxi'):
+            state.cities[key].owner = 'friendly'
         quotes = {}
         for source, target in (('fuxian', 'bajun'), ('bajun', 'fuxian')):
             for mode in ('land', 'river'):

@@ -40,6 +40,7 @@ SONG_IF_OPENINGS = {'mainland197-07', 'mainland201-05', 'mainland209-06',
 ORIGINAL_184_SOLDIERS = 194760
 EARLY_EXPANSION_RESERVES = {
     'hefei': 510, 'guangling': 630, 'chaisang': 510,
+    'shangjun': 720, 'dingxiang': 660,
     'xicheng': 792, 'shangyong': 790, 'yiling': 990,
     'wuchang': 1320,  # E County is present in the 184 opening.
 }
@@ -96,7 +97,7 @@ class SongJianLuXingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Canonical sources, rather than release artifacts, are the input.
-        _, rows = load_sources(timing=False)
+        _, rows = load_sources()
         cls.data = {row['id']: row for row in rows}
         cls.temp = tempfile.TemporaryDirectory(prefix='tk2-local-revolt-')
         cls.catalogs = {}

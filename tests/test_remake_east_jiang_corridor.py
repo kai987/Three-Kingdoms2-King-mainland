@@ -120,6 +120,8 @@ class EastJiangCompiledTests(unittest.TestCase):
             for source, target in (('donghai', 'danyang'), ('danyang', 'donghai')):
                 with self.subTest(backend=backend, source=source), using_backend(backend):
                     state = state_for(self.data, {'donghai', 'xiapi', 'danyang'})
+                    self.assertIsNone(travel._travel_path(state, source, target, 'friendly', 'land'))
+                    state.cities['guangling'].owner = 'friendly'
                     quote = travel._travel_path(state, source, target, 'friendly', 'land')
                     self.assertIsNotNone(quote)
                     self.assertEqual(quote['path'], [source, 'xiapi', target])
@@ -149,7 +151,7 @@ class EastJiangCompiledTests(unittest.TestCase):
         for backend in ('python', 'rust'):
             for source, target in (('fuxian', 'jiangyang'), ('jiangyang', 'fuxian')):
                 with self.subTest(backend=backend, source=source), using_backend(backend):
-                    state = state_for(self.data, {'fuxian', 'bajun', 'jiangyang'})
+                    state = state_for(self.data, {'fuxian', 'bajun', 'jiangyang', 'baxi', 'nanguang'})
                     quote = travel._travel_path(state, source, target, 'friendly', 'fastest')
                     self.assertEqual(quote['path'], [source, 'bajun', target])
                     self.assertEqual(quote['modes'], ['river'])

@@ -470,7 +470,9 @@ def dispatch_frontier_sorties(game, state):
                     or game._city_occupancy(state, staging) >= game.catalog.rules.city_officer_capacity):
                 continue
             try:
-                game._queue_march(state, home, staging, [ident], 'transfer', 'land')
+                # The Liaodong road can cross hostile Guonei. Use the same
+                # lawful multimodal search as an ordinary reinforcement.
+                game._queue_march(state, home, staging, [ident], 'transfer', 'fastest')
             except GameError:
                 continue
             waiting = True

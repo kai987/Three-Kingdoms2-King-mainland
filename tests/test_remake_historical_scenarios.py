@@ -867,7 +867,7 @@ class FrozenRulerAuditNegativeTests(unittest.TestCase):
     def expected_material(self):
         stocks = [self.data['initial_city_resources'][city] for city in (
             'shuofang', 'wuyuan', 'yunzhong', 'donglai', 'langya', 'taishan', 'xuantu', 'liucheng', 'guonei', 'nanan',
-            'liang', 'pengcheng', 'lu', 'youbeiping', 'lean', 'xijun', 'guangwei')]
+            'liang', 'pengcheng', 'lu', 'youbeiping', 'lean', 'xijun', 'guangwei', 'shangjun', 'dingxiang')]
         missing = self.data['initial_city_resources']['daifang']
         gold, grain, soldiers = (sum(city[field] for city in stocks) - missing[field] for field in ('gold', 'grain', 'reserves'))
         soldiers += 5050 + 2480  # The 194 Wuhuan and Goguryeo frontier garrisons.

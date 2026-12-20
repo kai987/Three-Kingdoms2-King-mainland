@@ -1212,6 +1212,12 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             development['cities'][key] = city_development._new_city(self, state, city, development['schema'])
             if markets is not None:
                 markets[key] = grain_market._restock(0, grain_market.supply(1, 0), grain_market._month(state))
+                if market_pricing.POOL in ext:
+                    # Prices already quoted this turn must not be recalculated on load.
+                    snapshots = market_pricing.pool(state)['snapshots']
+                    if key in snapshots:
+                        raise ValueError('Unexpected frontier price in predecessor')
+                    snapshots[key] = [markets[key]['stock'], markets[key]['monthly_supply']]
 
     def load_save(self, payload, revision):
         with self.lock:
