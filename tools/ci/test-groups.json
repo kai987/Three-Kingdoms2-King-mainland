@@ -1071,6 +1071,44 @@
         "save"
       ]
     },
+    "tests/test_remake_canals.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "economy",
+        "save",
+        "event-scenes"
+      ]
+    },
+    "tests/test_remake_maritime.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
+    "tests/test_remake_map_221.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_strategy_lab.py": {
+      "tier": "related",
+      "groups": [
+        "boot",
+        "map",
+        "economy",
+        "logistics",
+        "save",
+        "battle"
+      ]
+    },
     "tests/test_remake_epidemics.py": {
       "tier": "related",
       "groups": [

@@ -87,6 +87,28 @@ WORKS = {
 }
 
 
+def _work_calendar():
+    # Fixed during a process. No per-city scan of projects in income forecasts.
+    calendar = {}
+    for work in WORKS.values():
+        a,b = work.route.split(':')
+        cities = (a, *work.via, b)
+        size, extra = divmod(work.workers, len(cities))
+        for offset in range(work.months):
+            year, month = divmod(work.start[0]*12 + work.start[1]-1 + offset, 12)
+            for i, key in enumerate(cities):
+                entry = (year, month+1, key)
+                calendar[entry] = calendar.get(entry, 0) + size + int(i < extra)
+    return calendar
+
+
+_WORKERS = _work_calendar()
+
+
+def workers(key, date):
+    return _WORKERS.get((*date, key), 0)
+
+
 def kind(key):
     return 'historical_canal_' + key
 

@@ -1,0 +1,86 @@
+## chibi.txt
+prior False sent True turn5 5830 turn6 5830 turn7 5247 total 9600
+{'attackers': 29, 'defenders': 20}
+prior False sent False turn5 5830 turn6 5830 turn7 5247 total 9605
+prior True sent True turn5 1123 turn6 1123 turn7 1010 total 1996
+{'attackers': 13, 'defenders': 20}
+prior True sent False turn5 1123 turn6 1123 turn7 1010 total 2001
+
+## map-224-replay.log
+test_real_quake_and_completed_column (test_remake_epidemics.Epidemics.test_real_quake_and_completed_column) ... FAIL
+test_chibi_attrition_spirit_and_training (test_remake_epidemics.SevereEpidemics.test_chibi_attrition_spirit_and_training) ... ERROR
+test_battle_result_and_duplicate (test_remake_refugees.Refugees.test_battle_result_and_duplicate) ... ERROR
+test_dispatch_and_restore (test_remake_canals.CanalNavigation.test_dispatch_and_restore) ... ok
+
+======================================================================
+ERROR: test_chibi_attrition_spirit_and_training (test_remake_epidemics.SevereEpidemics.test_chibi_attrition_spirit_and_training)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "../map-224/tests/test_remake_epidemics.py", line 536, in test_chibi_attrition_spirit_and_training
+    case.order('arrivals')
+    ~~~~~~~~~~^^^^^^^^^^^^
+  File "../map-224/tests/test_remake_regional_hazards.py", line 22, in order
+    return s.command(kind,payload,s.revision)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "../map-224/source/remake/session.py", line 316, in command
+    else:result=self.game.command(kind,payload,revision)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "../map-224/source/remake/campaign.py", line 797, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "../map-224/source/remake/travel.py", line 1000, in _arrivals
+    if state.phase != 'arrivals': raise GameError('当前没有待处理的到达事件。')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+remake.errors.GameError: 当前没有待处理的到达事件。
+
+======================================================================
+ERROR: test_battle_result_and_duplicate (test_remake_refugees.Refugees.test_battle_result_and_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "../map-224/tests/test_remake_refugees.py", line 92, in test_battle_result_and_duplicate
+    battle = state.battle['id']
+             ~~~~~~~~~~~~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_real_quake_and_completed_column (test_remake_epidemics.Epidemics.test_real_quake_and_completed_column)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "../map-224/tests/test_remake_epidemics.py", line 192, in test_real_quake_and_completed_column
+    self.assertEqual(contacts,{'jiangxia':{('march','nanjun')}})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: defaultdict(<class 'set'>, {}) != {'jiangxia': {('march', 'nanjun')}}
+
+----------------------------------------------------------------------
+Ran 4 tests in 12.149s
+
+FAILED (failures=1, errors=2)
+
+## old3.log
+test_generation_rejects_empty_load_but_keeps_return_priority_and_paid_gold (test_remake_transport_coordination.CoordinationTests.test_generation_rejects_empty_load_but_keeps_return_priority_and_paid_gold) ... ok
+test_chibi_dispatch_vs_garrison_old_and_new (test_remake_linked_weather.LinkedWeatherTests.test_chibi_dispatch_vs_garrison_old_and_new) ...
+  test_chibi_dispatch_vs_garrison_old_and_new (test_remake_linked_weather.LinkedWeatherTests.test_chibi_dispatch_vs_garrison_old_and_new) (version=12, departed=False) ... FAIL
+  test_chibi_dispatch_vs_garrison_old_and_new (test_remake_linked_weather.LinkedWeatherTests.test_chibi_dispatch_vs_garrison_old_and_new) (version=13, departed=True) ... FAIL
+
+======================================================================
+FAIL: test_chibi_dispatch_vs_garrison_old_and_new (test_remake_linked_weather.LinkedWeatherTests.test_chibi_dispatch_vs_garrison_old_and_new) (version=12, departed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "../map-224/tests/test_remake_linked_weather.py", line 156, in test_chibi_dispatch_vs_garrison_old_and_new
+    self.assertEqual(history.details(receipt)['troops'],total)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 9605 != 9603
+
+======================================================================
+FAIL: test_chibi_dispatch_vs_garrison_old_and_new (test_remake_linked_weather.LinkedWeatherTests.test_chibi_dispatch_vs_garrison_old_and_new) (version=13, departed=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "../map-224/tests/test_remake_linked_weather.py", line 156, in test_chibi_dispatch_vs_garrison_old_and_new
+    self.assertEqual(history.details(receipt)['troops'],total)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 24001 != 24000
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.742s
+
+FAILED (failures=2)

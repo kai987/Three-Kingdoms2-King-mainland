@@ -505,7 +505,69 @@ def static_file_bytes(here, name):
     return target.read_bytes()
 
 
-def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
+class TestBench:
+    """One explicitly opted-in, loopback-only game. No test parameters in saves."""
+    limits = {'grain':(0, 500), 'gold':(0, 500), 'outbreak':(0, 500), 'speed':(50, 300)}
+
+    def __init__(self, session):
+        self.session = session
+        self.rates = dict.fromkeys(self.limits, 100)
+        self.original = {key:c.sha256 for key,c in session.catalogs.items()}
+        for catalog in session.catalogs.values():
+            catalog.test_rates = self.rates
+            self._speed(catalog, 100)
+
+    def _speed(self, catalog, speed):
+        # A saved itinerary must replay at its original speed. Lab files are
+        # intentionally incompatible with production and other movement presets.
+        key = catalog.data['id']
+        catalog.data['_test_speed'] = speed
+        catalog.sha256 = hashlib.sha256(f'lab:{self.original[key]}:{speed}'.encode()).hexdigest()
+
+    def snapshot(self):
+        s = self.session
+        with s.lock:
+            return dict(rates=self.rates.copy(), revision=s.revision,
+                        active_speed=s.game.catalog.data['_test_speed'], active=s.game.state is not None)
+
+    def apply(self, data):
+        from remake.errors import GameError
+        s = self.session
+        with s.lock:
+            rates = data.get('rates')
+            if (data.keys() != {'rates','revision'} or type(data['revision']) is not int
+                    or type(rates) is not dict or rates.keys() != self.limits.keys()
+                    or any(type(rates[k]) is not int or not lo <= rates[k] <= hi
+                           for k,(lo,hi) in self.limits.items())):
+                raise GameError('測試參數超出範圍。')
+            if data['revision'] != s.revision:
+                raise GameError('進度已變更，請重新開啟測試參數。',409)
+            if rates != self.rates:
+                self.rates.update(rates)
+                if s.game.state is None:
+                    self._speed(s.game.catalog, rates['speed'])
+                s._opening_incomes.clear()
+                s._opening_previews = None
+                s.game.revision += 1
+            return self.snapshot()
+
+    def start(self, payload, execute):
+        s = self.session
+        with s.lock:
+            key = payload.get('scenario',s.game.catalog.data['id']) if isinstance(payload,dict) else None
+            catalog = s.catalogs.get(key) if isinstance(key,str) else None
+            if catalog is None:
+                return execute()
+            old = catalog.data['_test_speed']
+            self._speed(catalog, self.rates['speed'])
+            try:
+                return execute()
+            except Exception:
+                self._speed(catalog, old)
+                raise
+
+
+def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE, *, lab=None):
     from remake.errors import GameError, INVALID_SAVE_MESSAGE
     from remake.view_transport import VIEW_CACHE_REQUEST, ViewTransport, encoding_response
 
@@ -513,6 +575,11 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
 
     def campaign_view(path, payload, tokens):
         def execute():
+            if lab and (path == '/api/load' or payload.get('kind') == 'new'):
+                return lab.start(payload.get('save' if path == '/api/load' else 'payload'), submit)
+            return submit()
+
+        def submit():
             if path == '/api/load':
                 return game.load_save(payload.get('save'), payload.get('revision'))
             return game.command(payload.get('kind'), payload.get('payload', {}), payload.get('revision'))
@@ -611,6 +678,8 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
 
         def do_GET(self):
             try:
+                if lab and self.path == '/api/test-rates':
+                    return self.send(200, lab.snapshot())
                 if self.path == '/api/state':
                     return self.send(200, game.view())
                 if self.path == '/api/cloud-config':
@@ -661,6 +730,9 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
                     name, mime = static[static_path]
                     try:
                         data = static_file_bytes(here, name)
+                        if lab and name == 'index.html':
+                            data = data.replace(b'</head>', b'<link rel="stylesheet" href="/test-lab.css">'
+                                               b'<script src="/test-lab.js" defer></script></head>')
                     except OSError:
                         return self.send(404, {'error': '未找到这个资源。'})
                     etag = '"' + hashlib.sha256(data).hexdigest() + '"'
@@ -676,7 +748,8 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
 
         def do_POST(self):
             try:
-                if self.path not in ('/api/command', '/api/load', '/api/transfer-preview', '/api/logistics-preview', '/api/regional-market-preview', '/api/strategic-granary-preview', '/api/infrastructure-preview'):
+                tuning = lab is not None and self.path == '/api/test-rates'
+                if not tuning and self.path not in ('/api/command', '/api/load', '/api/transfer-preview', '/api/logistics-preview', '/api/regional-market-preview', '/api/strategic-granary-preview', '/api/infrastructure-preview'):
                     return self.send(404, {'error': '未找到这个操作。'})
                 lengths = self.headers.get_all('Content-Length', [])
                 if (self.headers.get_all('Transfer-Encoding') or len(lengths) != 1
@@ -707,6 +780,8 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
                 payload = strict_json(raw)
                 if not isinstance(payload, dict):
                     raise ValueError('payload')
+                if tuning:
+                    return self.send(200, lab.apply(payload))
                 if self.path in ('/api/load', '/api/command'):
                     headers = self.headers.get_all('X-TK2-Observer-View', [])
                     tokens = VIEW_CACHE_REQUEST.fullmatch(headers[0]) if len(headers) == 1 else None
@@ -743,7 +818,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8878)
     parser.add_argument('--audit-log', type=Path)
+    parser.add_argument('--test-lab', action='store_true', help='Local parameter panel. Disables cloud and isolates saves.')
     args = parser.parse_args()
+    if args.test_lab:
+        import os
+        os.environ['MARCH_CORE_BACKEND'] = 'python'
     audit = AuditLog() if args.audit_log else None
 
     def audit_hook(event, values):
@@ -764,7 +843,7 @@ def main():
     sys.path.insert(0, str(ROOT / 'source'))
     from remake.session import CampaignSession
     from remake.cloud_config import public_config, content_security_policy
-    cloud_config = public_config(HERE / 'config/cloud-save-public.json')
+    cloud_config = dict(enabled=False, slots=5) if args.test_lab else public_config(HERE / 'config/cloud-save-public.json')
     cloud_csp = content_security_policy(cloud_config)
     current_index = json.loads((HERE / 'data/campaigns/index.json').read_text())
     game = CampaignSession([HERE / 'data' / name for name in current_index['catalogs']],
@@ -910,7 +989,11 @@ def main():
     static.update(battlefield_static_assets())
     static.update(enhanced_battle_static_assets())
 
-    Handler = make_handler(game, cloud_config, cloud_csp, static, audit)
+    lab = TestBench(game) if args.test_lab else None
+    if lab:
+        static['/test-lab.js'] = ('test-lab.js','text/javascript; charset=utf-8')
+        static['/test-lab.css'] = ('test-lab.css','text/css; charset=utf-8')
+    Handler = make_handler(game, cloud_config, cloud_csp, static, audit, lab=lab)
 
     server = GameHTTPServer(('127.0.0.1', args.port), Handler)
     def stop(signum, frame):

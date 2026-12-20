@@ -681,7 +681,7 @@ test('faction resources show current allies and large factions receive 40 comman
 
 function assertCurrentRules(saved){
  expect(saved.state.extension).toMatchObject({
-  public_granary:{version:1},road_disasters:{version:17,epidemics:{}},
+  public_granary:{version:1},road_disasters:{version:18,epidemics:{}},
   weather_rules_version:23,weather_forecast_version:231,winter_weather:{options:{exceptional_cold_wave:true}},
   transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
   strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},

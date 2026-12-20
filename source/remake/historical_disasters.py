@@ -69,6 +69,48 @@ def _cities(state, name, elapsed=0):
     return EPISODES[name].sites
 
 
+# Campaign hotspots, not estimates of historical deaths. At onset, allocate
+# 40% of the combined population, including (not in addition to) the worst cities.
+HOTSPOTS = frozenset(('wei', 'yingchuan', 'henan', 'nanyang'))
+
+
+def jianan_targets(basis):
+    targets = {}
+    residents = assigned = 0
+    for keys in JIANAN_WAVES.values():
+        group = {k:basis[k][0] for k in keys if k in basis and basis[k][0]}
+        residents += sum(group.values())
+        budget = (residents*40+50)//100 - assigned
+        severe = {k:(n*70+50)//100 for k,n in group.items() if k in HOTSPOTS}
+        # A depopulated hinterland may make both targets impossible. The
+        # combined limit takes precedence. Never borrow people from later waves.
+        remaining = min(sum(severe.values()), budget)
+        for part, amount in ((severe, remaining),
+                             ({k:n for k,n in group.items() if k not in HOTSPOTS}, budget-remaining)):
+            total = sum(part.values())
+            if not total:
+                targets.update(dict.fromkeys(part, 0))
+                continue
+            running = prior = 0
+            for key, n in part.items():
+                running += n
+                upto = (amount*running + total//2)//total
+                targets[key] = upto-prior
+                prior = upto
+            assigned += amount
+    return targets
+
+
+def _allocate_wave(state, name, basis, offset):
+    if name == 'jianan' and seismic_belts.seasonal(state) and offset in JIANAN_WAVES:
+        targets = jianan_targets(basis)
+        for key in JIANAN_WAVES[offset]:
+            if key in targets:
+                disease = epidemics.sites(state)[key]
+                quota = targets[key]
+                disease.update(quota=quota, rate=(quota*10000+disease['basis']//2)//disease['basis'])
+
+
 def _next_wave(state, row):
     # Only append when due. A later wave must see the population after migration.
     name = row['episode']
@@ -78,6 +120,7 @@ def _next_wave(state, row):
         residents = state.extension['city_development']['cities'][key]['population']
         row['basis'][key] = [residents, 0, []]
         epidemics.start(state,key,name)
+    _allocate_wave(state, name, row['basis'], state.turn-row['turn'])
 
 
 def ledger(state):
@@ -255,6 +298,7 @@ def advance(game, state):
         for officer in officers:
             officer.troops -= sick(officer.troops, chibi_percent(state))
         state.soldiers['lost'] += recruits + troops
+    _allocate_wave(state, name, basis, 0)
     row = dict(episode=name, turn=state.turn, basis=basis)
     if name == 'chibi' and chibi_percent(state) != 10:
         row['attrition'] = chibi_percent(state)

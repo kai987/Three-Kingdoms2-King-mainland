@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import replace
 from itertools import groupby
-from . import monsoon_followup, winter_travel
+from . import monsoon_followup, winter_travel, transport_capacity, seismic_belts
 from time import process_time
 
 from . import army_relief, command_books, convoy_relief, faction_economy, logistics
@@ -140,6 +140,12 @@ def _discover(game, state, owner, plan, priority, additional):
                if transport_emergency.stage(state) >= transport_emergency.EXTERNAL_RELIEF else None)
     rows = list(transport_demands.military(game, state, army, convoys))
     rows.extend(d for key in plan.cities if (d := transport_demands.city_shortage(game, state, plan, key)) is not None)
+    if priority == 2 and seismic_belts.seasonal(state):
+        incoming = {r['target'] for r in logistics._pool(state)['convoys']
+                    if r['owner'] == owner and not r['delivery_done'] and r['status'] != 'returning'
+                    and r['cargo']['gold'] and r['target_march'] is None and 'convoy_relief' not in r}
+        rows = [transport_demands.purchase_funds(game,state,plan,d,incoming)
+                if d.kind == 'city' and d.remaining and d.priority <= 2 else d for d in rows]
     if priority >= 3:
         prepared = feature(state, 'preparation')
         if prepared:
@@ -248,6 +254,9 @@ def run(game, state, owner, phase):
             return False
         phases[phase] = state.turn
     if state.extension.get(FIELD) in RECOVERY_VERSIONS:
+        if phase == 'urgent' and seismic_belts.seasonal(state):
+            with transport_capacity.urgent_relief():
+                return _run_recovery(game, state, owner, phase)
         return _run_recovery(game, state, owner, phase)
     support = {} if shadow else state.extension[POOL]['support'].get(owner, {})
     goals = support['goals'] if support.get('turn') == state.turn else {}
@@ -408,6 +417,7 @@ def _run_recovery(game, state, owner, phase):
     origins = command_books.remaining(state, owner)
     recorder = _observer.get()[0]
     work, refused, available_sources = Counter(), set(), set()
+    urgent = False
     while True:
         with reading_marches(game, state), winter_travel.candidate_quotes(game, state):
             plan = faction_economy.plan(game, state, owner, granary=strategic_granary.enabled(state),
@@ -423,6 +433,12 @@ def _run_recovery(game, state, owner, phase):
         reviews = state.extension.get(grain_timing.POOL, {})
         actionable = [row for row in demands if (row.remaining or row.gold) and
                       (row.priority <= PHASES[phase] or reviews and grain_timing.due(reviews, row, state.turn))]
+        previous = urgent
+        urgent = (phase == 'urgent' and seismic_belts.seasonal(state)
+                  and any(d.kind == 'city' and d.priority <= 2 and d.remaining for d in actionable))
+        if previous != urgent and operation.city_offers:
+            operation.city_offers.lanes.clear()
+        transport_capacity.refresh_relief(state, plan, urgent)
         books = command_books.remaining(state, owner)
         reserve = _reserved_books(state, owner)
         stock = transport_demands.source_stock(state, plan) if recorder is not None else 0
@@ -451,7 +467,8 @@ def _run_recovery(game, state, owner, phase):
                         if _defer_city_quote(row, operation.now):
                             operation.failures[row.demand.key]['after_near_term_meals'] += 1
                             work['deferred_city_quotes'] += 1
-                            if phase != 'urgent':
+                            if phase != 'urgent' or (urgent and row.demand.priority <= 2
+                                    and not row.demand.reliable and row.command_books <= books-reserve):
                                 deferred.append(row)
                         else:
                             kept.append(row)

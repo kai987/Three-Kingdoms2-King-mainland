@@ -86,7 +86,7 @@ class Refugees(TestCase):
 
     def test_battle_result_and_duplicate(self):
         case = campaign('208-10',version=14)
-        case.at(6)
+        case.at(5)  # Two travel turns for the 11-day land route.
         case.order('depart',source='nanjun',target='jiangxia',officers=[100],route_mode='land')
         state = case.at(7)
         battle = state.battle['id']

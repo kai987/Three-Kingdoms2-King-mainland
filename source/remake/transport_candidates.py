@@ -160,6 +160,9 @@ class Pass:
             return True
         at = candidate.conservative_arrival if demand.priority <= 2 else candidate.arrival
         remaining = self._needed(demand, at)
+        if (remaining and demand.kind == 'city' and demand.gold and candidate.channel == 'ordinary'
+                and candidate.gold >= demand.gold and not candidate.load):
+            return True
         if not remaining or not candidate.net:
             self._reasons(demand, candidate.source)['too_late_or_already_covered'] += 1
             return False
@@ -253,6 +256,13 @@ class Pass:
         if forecast is not None:
             net = min(net, winter_forecast.net_cargo(cargo, forecast))
         lower = min(net, winter_forecast.net_cargo(cargo, pressure)) if pressure is not None else net
+        if demand.kind == 'city' and needed and gold:
+            if net >= needed:
+                gold = 0
+            elif net <= rations and gold == demand.gold:
+                # Preserve scarce grain at home when the escort would eat
+                # more than it delivers. Only money travels, never meal credit.
+                cargo = net = lower = 0
         candidate = Candidate(demand, 'ordinary', source, target.id, ids, mode, arrival,
                          conservative_arrival, net, lower, cargo, rations, days, returning, BOOK,
                          dict(floor=floor, path=quote['path']), gold)

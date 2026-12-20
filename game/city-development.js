@@ -24,6 +24,7 @@
    return '<details data-locale-only="'+locale+'" data-l10n-native="'+locale+'" data-city-agriculture><summary>'+choose(locale,'農業與月收支明細','農業と月間収支の内訳')+'</summary><dl class="development-stats">'+
     field('居民人口','住民人口',number(detail.population),'population')+
     field('町等級','町の段階',number(detail.town),'town')+
+    (detail.canal_workers?field('修渠徵工','運河工事中',number(detail.canal_workers),'canal-workers'):'')+
     field('計入產糧人口','生産対象人口',number(detail.effective_population)+' / '+number(detail.population_cap),'effective-population')+
     field('人口產糧倍率','人口の収穫倍率',times(detail.population_multiplier),'population-multiplier')+
     field('町產糧加成','町の収穫補正','+'+rate(detail.town_bonus_percent),'town-bonus')+

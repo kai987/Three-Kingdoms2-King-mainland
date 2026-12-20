@@ -19,8 +19,22 @@
   const faction=id=>tr((view.catalog?.factions||[]).find(row=>row.id===id)?.display_name||(view.catalog?.factions||[]).find(row=>row.id===id)?.name||pick(language,'本方','自軍'));
   return {person,role,city,faction,tr,t:(tc,ja)=>pick(language,tc,ja),language,view};
  }
+ if(typeof module==='object'&&module.exports){
+  require('./map-canal-data.js');
+  require('./map-history.js');
+ }
  // Every event has an explicit exchange; no historical quotation is implied.
  const EVENTS={
+  ...Object.fromEntries(Object.entries(root.GameCanalData||{}).map(([id,w])=>[id,c=>[
+   ['messenger',c.t(`${w.name}開工了，工期預計${w.months}個月。`,`${w.name}が着工しました。工期は${w.months}か月の予定です。`)],
+   ['clerk',c.view.catalog?.map_epidemics?.seasonal?
+    c.t('工役已從各地務農人手中扣除，完工後再歸田。','工事に出た者は農作業を離れ、竣工後に田畑に戻ります。'):
+    c.t('工期和徵調人數都記在運河簿中。','工期と動員数は運河の台帳に記しました。')]
+  ]])),
+  ...Object.fromEntries(Object.entries(root.GameMapHistory?.embassy||{}).map(([id,stop])=>[id,c=>[
+   ['messenger',c.t(`使團送來了「${stop.title[0]}」的見聞。`,`使節団から「${stop.title[1]}」の報告が届きました。`)],
+   ['clerk',c.t('已附上使團航線，可對照查閱。','使節の航路を添えました。地図と照らし合わせてご覧ください。')]
+  ]])),
   campaign_start:(c,d)=>[['messenger',c.t('各城名冊與軍需已呈上，請下達本旬方略。','各都市の名簿と軍需をお届けしました。今旬の方針をご指示ください。')],['subject',c.t('先察城防與人才，再定進退。諸將各守其職。','まず城の守りと人材を見よう。諸将はそれぞれの務めを果たせ。')]],
   officer_appeared:c=>[['messenger',c.t(`${c.subject.name}已在${c.place}現身，可遣人尋訪。`,`${c.subject.name}が${c.place}に現れました。使者を遣わして訪ねられます。`)],['clerk',c.t('已記入待訪名冊，是否登用仍須當面相詢。','在野の名簿に記しました。仕官の意思は本人にお尋ねください。')]],
   recruit_success:c=>[['actor',c.t('願請閣下出仕，共理軍民之事。','どうか仕官し、共に軍と民を支えていただきたい。')],['subject',c.t('既蒙相邀，願盡己力。','お招きに応じ、力を尽くしましょう。')]],

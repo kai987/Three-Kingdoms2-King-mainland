@@ -5,7 +5,7 @@ those still waiting, never a party that has already left. Rates are game
 parameters per ten thousand. All numbers of people are whole population units.
 """
 
-from . import seismic_damage, seismic_recovery as recovery, strategic_granary
+from . import seismic_belts, seismic_damage, seismic_recovery as recovery, strategic_granary
 
 UNIT = recovery.UNIT
 CAUSES = ('war', 'hunger', 'weather')
@@ -64,7 +64,7 @@ def _advance_home(state, key, site):
     quiet = state.turn-max(site['turn'], flight['last'])
     if quiet >= recovery.INTERVAL and site['waiting'] and not site['damage']:
         # Local recovery is gradual. A grainless town cannot repatriate a camp.
-        room = min(site['waiting'], recovery.BATCH, recovery._home_room(state, key),
+        room = min(site['waiting'], recovery.batch(state,key), recovery._home_room(state, key),
                    recovery._hundreds(recovery._free_grain(state, state.cities[key])))
         if room:
             recovery.house(state, key, room, assisted=False)
@@ -128,7 +128,7 @@ def _migrate(game, state, ledger, origins):
                      key=lambda k: (state.cities[k].owner != owner, -slots[k], k), default=None)
         if target is None:
             continue
-        people = min(site['waiting'], slots[target])
+        people = min(site['waiting'], slots[target], recovery.batch(state,source))
         site['waiting'] -= people
         site['flight']['transit'] = dict(target=target, people=people)
         slots[target] -= people
@@ -165,13 +165,17 @@ def validate(state, key, site, reserved):
     party = flight['transit']
     if party is None:
         return flight['lost']
+    # Populations can change after dispatch (epidemic, recruitment, battle).
+    # Check the hard ceiling here, not a newly recomputed departure allowance.
+    ceiling = (recovery._hundreds(recovery.MAX_POPULATION//100)
+               if seismic_belts.seasonal(state) else recovery.BATCH)
     if (type(party) is not dict or set(party) != {'target','people'}
             or type(party['target']) is not str or party['target'] not in state.cities or party['target'] == key
             or type(party['people']) is not int or party['people'] % UNIT
-            or not 0 < party['people'] <= recovery.BATCH):
+            or not 0 < party['people'] <= ceiling):
         raise ValueError('Migration party')
     reserved[party['target']] += party['people']
-    if reserved[party['target']] > recovery.BATCH:
+    if reserved[party['target']] > ceiling:
         raise ValueError('Migration slots')
     return party['people'] + flight['lost']
 

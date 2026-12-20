@@ -82,6 +82,13 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
    assert.match(ui.modal.innerHTML,labels[n]);
   }
  }
+ for(const locale of ['zh-Hant','ja']){
+  const ui=fixture(),snapshot=view([outbreak]);
+  snapshot.catalog={...catalog,map_epidemics:{dynamic:true,impacts:true,seasonal:true}};
+  ui.i18n.locale=locale;ui.setView(snapshot);ui.events.observe(snapshot,{newGame:true});ui.drain();
+  assert.match(ui.modal.innerHTML,/34.*40%.*魏郡.*南陽.*70%/);
+  assert.doesNotMatch(ui.modal.innerHTML,/25%/);
+ }
  assert(!validEvent({...chronicled,year:209}));
  assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));
  const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));

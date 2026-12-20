@@ -341,7 +341,19 @@ def _income_rows(game, state, city_id, opening=None):
     return row, row['baseline']
 
 
-def adjust_income(game, state, city_id, income, *, opening=None, town=None):
+def field_workers(game, state, key, population, town, date=None):
+    from . import canals, seismic_belts
+    available = economy_rules.effective_population(population, town)
+    if state is not None and not seismic_belts.seasonal(state):
+        return available, 0
+    if date is None:
+        date = ((state.year,state.month) if state is not None else
+                (game.catalog.data['start_year'], game.catalog.data['start_month']))
+    assigned = min(available, canals.workers(key, date))
+    return available-assigned, assigned
+
+
+def adjust_income(game, state, city_id, income, *, opening=None, town=None, date=None):
     """Apply the same income formula to a live city or an opening preview."""
     result = dict(income)
     if not _rules(game)['enabled']:
@@ -352,7 +364,8 @@ def adjust_income(game, state, city_id, income, *, opening=None, town=None):
             continue
         if resource == 'grain' and economy_rules.version(state) == economy_rules.CURRENT:
             town = town_level(game, state, city_id) if town is None else town
-            result['grain'] = economy_rules.adjusted_grain(result['grain'], row['population'], town,
+            workers, _ = field_workers(game,state,city_id,row['population'],town,date)
+            result['grain'] = economy_rules.adjusted_grain(result['grain'], workers, town,
                 row['land'], baseline['land'], tax_rate(row['governance']), tax_rate(baseline['governance']))
         else:
             numerator = _legacy_factor(row, field, baseline['land'])
@@ -368,10 +381,10 @@ def agriculture_details(game, state, city_id, town, *, opening=None):
     if economy_rules.version(state) != economy_rules.CURRENT or not _rules(game)['enabled']:
         return None
     row, baseline = _income_rows(game, state, city_id, opening)
-    effective = economy_rules.effective_population(row['population'], town)
+    effective, assigned = field_workers(game,state,city_id,row['population'],town)
     factors = economy_rules.TOWN_AGRICULTURE[town]
     land, reference = economy_rules.land_factors(row['land'], baseline['land'])
-    return dict(town=town, population=row['population'], effective_population=effective,
+    return dict(town=town, population=row['population'], effective_population=effective, canal_workers=assigned,
                 population_cap=factors.population_cap, population_multiplier=economy_rules.population_multiplier(effective),
                 town_bonus_percent=factors.grain_bonus_percent, resident_rate_percent=factors.resident_rate_percent,
                 land=row['land'], land_multiplier=land/reference, land_stage=economy_rules.land_stage(row['land']),

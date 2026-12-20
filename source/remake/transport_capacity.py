@@ -148,7 +148,43 @@ def automation(state, owner):
     return state.phase == 'ai' and owner != state.player
 
 
+_relief_floors = ContextVar('relief_floors', default=None)
+
+
+@contextmanager
+def urgent_relief():
+    # One AI phase only. The in-memory overrides are never written into
+    # player policies, saved settings or another faction's transport pass.
+    token = _relief_floors.set({})
+    try:
+        yield
+    finally:
+        _relief_floors.reset(token)
+
+
+def refresh_relief(state, plan, hungry):
+    from . import logistics
+    floors = _relief_floors.get()
+    if floors is None:
+        return
+    floors.clear()
+    if not hungry:
+        return
+    default = grain_units.amount(logistics.DEFAULT_POLICY['reserve_grain'])
+    for key, budget in plan.budgets.items():
+        policy = state.extension['logistics']['cities'][key]['policy']
+        if (policy['enabled'] and policy['reserve_grain'] == default
+                and not budget['threatened'] and plan.cities[key].zero_in is None):
+            required = max(budget['minimum_export_floor'], budget['safety_reserve'],
+                           budget['next_installment'])
+            if required < default:
+                floors[id(policy)] = required
+
+
 def ai_policy(state, owner, policy, *, automatic):
+    floors = _relief_floors.get()
+    if automatic and owner != state.player and floors and id(policy) in floors:
+        policy = dict(policy, reserve_grain=floors[id(policy)])
     if (automatic and owner != state.player and enabled(state, 'mode_aware_ai_policy')
             and policy['enabled'] and not policy['allow_sea']):
         return dict(policy, allow_sea=True)

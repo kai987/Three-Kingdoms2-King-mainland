@@ -1,5 +1,5 @@
 """Dated demand derived from the faction's published grain forecasts."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 
 from . import granary_demand, logistics, strategic_granary
@@ -48,6 +48,23 @@ class Demand:
         if not self.installments:
             return self.remaining
         return sum(amount for due, amount in self.installments if due <= self.original_deadline)
+
+
+def purchase_funds(game, state, plan, demand, inbound):
+    # Only finance a real local market. Do not count money as a meal.
+    from . import facilities
+    city = state.cities[demand.target]
+    if not city.roster.officer_ids or city.id in inbound:
+        return demand
+    quote = facilities.emergency_quote(game,state,city,demand.remaining)
+    batch = facilities._rule(game,'trade_batch_grain')
+    order = min(demand.remaining, plan.cities[city.id].monthly,
+                quote['market_stock'] or 0, batch*facilities._rule(game,'trade_max_batches'))
+    if not order:
+        return demand
+    cost = (order*quote['rate']+batch-1)//batch
+    gap = cost + plan.budgets[city.id]['wage_gold'] - city.gold
+    return replace(demand, gold=gap) if gap > 0 else demand
 
 
 def city_shortage(game, state, plan, key):

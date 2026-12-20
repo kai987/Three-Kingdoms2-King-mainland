@@ -1,0 +1,289 @@
+## regression.txt
+test_ai_uses_same_service_and_quake_does_not_double_debit (test_remake_epidemics.Epidemics.test_ai_uses_same_service_and_quake_does_not_double_debit) ... ok
+test_columns_one_scan_no_double_hop_and_defence_floor (test_remake_epidemics.Epidemics.test_columns_one_scan_no_double_hop_and_defence_floor) ... ok
+test_five_bands_all_durations_carry_and_caps (test_remake_epidemics.Epidemics.test_five_bands_all_durations_carry_and_caps) ... ok
+test_in_transit_isolation_returns_people_and_prevents_departure (test_remake_epidemics.Epidemics.test_in_transit_isolation_returns_people_and_prevents_departure) ... ok
+test_jianan_once_per_turn_both_seats_and_expiry (test_remake_epidemics.Epidemics.test_jianan_once_per_turn_both_seats_and_expiry) ... ok
+test_legacy_chibi_and_real_turn_commands (test_remake_epidemics.Epidemics.test_legacy_chibi_and_real_turn_commands) ... ok
+test_luoyang_calendar_and_real_transport_contact (test_remake_epidemics.Epidemics.test_luoyang_calendar_and_real_transport_contact) ... ok
+test_paid_care_and_isolation_repeat_declined_and_replay (test_remake_epidemics.Epidemics.test_paid_care_and_isolation_repeat_declined_and_replay) ... ok
+test_real_quake_and_completed_column (test_remake_epidemics.Epidemics.test_real_quake_and_completed_column) ... ok
+test_tampering_never_replaces_live_campaign (test_remake_epidemics.Epidemics.test_tampering_never_replaces_live_campaign) ... ok
+test_dynamic_ledger_rejects_invalid_waves_and_credits (test_remake_epidemics.RegionalEpidemics.test_dynamic_ledger_rejects_invalid_waves_and_credits) ... ok
+test_dynamic_population_credit_orders_and_distress (test_remake_epidemics.RegionalEpidemics.test_dynamic_population_credit_orders_and_distress) ... ok
+test_four_phase_weights_and_short_episodes (test_remake_epidemics.RegionalEpidemics.test_four_phase_weights_and_short_episodes) ... ok
+test_wave_clock_and_replay (test_remake_epidemics.RegionalEpidemics.test_wave_clock_and_replay) ... ok
+test_actual_peak_income_flight_and_rollback (test_remake_epidemics.SevereEpidemics.test_actual_peak_income_flight_and_rollback) ... ok
+test_both_clocks_and_crossing_fractions (test_remake_epidemics.SevereEpidemics.test_both_clocks_and_crossing_fractions) ... ok
+test_chibi_attrition_spirit_and_training (test_remake_epidemics.SevereEpidemics.test_chibi_attrition_spirit_and_training) ... ok
+test_entering_reinforcements_receive_one_spirit_modifier (test_remake_epidemics.SevereEpidemics.test_entering_reinforcements_receive_one_spirit_modifier) ... ok
+test_illness_does_not_kill_protected_or_remove_troops (test_remake_epidemics.SevereEpidemics.test_illness_does_not_kill_protected_or_remove_troops) ... ok
+test_luoyang_local_clock_and_court_books (test_remake_epidemics.SevereEpidemics.test_luoyang_local_clock_and_court_books) ... ok
+test_orders_change_future_income_only_and_closing_month_is_paid_once (test_remake_epidemics.SevereEpidemics.test_orders_change_future_income_only_and_closing_month_is_paid_once) ... ok
+test_severe_outbreak_reads_the_absence_roster_once (test_remake_epidemics.SevereEpidemics.test_severe_outbreak_reads_the_absence_roster_once) ... ok
+test_training_damage_is_persistent_and_separate_from_spirit (test_remake_epidemics.SevereEpidemics.test_training_damage_is_persistent_and_separate_from_spirit) ... ok
+test_whole_person_targets_and_protected_shares (test_remake_epidemics.SevereEpidemics.test_whole_person_targets_and_protected_shares) ... ok
+test_calendar (test_remake_canals.CanalNavigation.test_calendar) ... ok
+test_directional_quotes (test_remake_canals.CanalNavigation.test_directional_quotes) ... ok
+test_dispatch_and_restore (test_remake_canals.CanalNavigation.test_dispatch_and_restore) ... ok
+test_shared_estuaries (test_remake_canals.CanalNavigation.test_shared_estuaries) ... ok
+test_battle_result_and_duplicate (test_remake_refugees.Refugees.test_battle_result_and_duplicate) ... ok
+test_border_preference_closure_and_shared_capacity (test_remake_refugees.Refugees.test_border_preference_closure_and_shared_capacity) ... ok
+test_both_seats_weather_departure_arrival_once_and_save (test_remake_refugees.Refugees.test_both_seats_weather_departure_arrival_once_and_save) ... ok
+test_chronicle_real_jianan_and_famine (test_remake_refugees.Refugees.test_chronicle_real_jianan_and_famine) ... ok
+test_epidemic_and_displacement_pairs (test_remake_refugees.Refugees.test_epidemic_and_displacement_pairs) ... ok
+test_food_shortage_share_no_extra_charge_and_recovery (test_remake_refugees.Refugees.test_food_shortage_share_no_extra_charge_and_recovery) ... ok
+test_illness_even_at_full_protection_requires_the_camp (test_remake_refugees.Refugees.test_illness_even_at_full_protection_requires_the_camp) ... ok
+test_luoyang_calendar_receipt (test_remake_refugees.Refugees.test_luoyang_calendar_receipt) ... ok
+test_real_quake_ledger_and_replay (test_remake_refugees.Refugees.test_real_quake_ledger_and_replay) ... ok
+test_reject_tampered_transit_and_source_balance (test_remake_refugees.Refugees.test_reject_tampered_transit_and_source_balance) ... ok
+test_turn_commands_and_legacy (test_remake_refugees.Refugees.test_turn_commands_and_legacy) ... ok
+test_1200_seeded_market_transactions_and_rollover_conserve_resources (test_remake_grain_market.GrainMarketTests.test_1200_seeded_market_transactions_and_rollover_conserve_resources) ... ok
+test_city_and_coalition_battle_share_physical_inventory (test_remake_grain_market.GrainMarketTests.test_city_and_coalition_battle_share_physical_inventory) ... ok
+test_jiangxia_supply_and_towns_reference (test_remake_grain_market.GrainMarketTests.test_jiangxia_supply_and_towns_reference) ... ok
+test_neutral_markets_use_only_base_supply (test_remake_grain_market.GrainMarketTests.test_neutral_markets_use_only_base_supply) ... ok
+test_restock_caps_overflow_idempotent_and_monthly_income_reused (test_remake_grain_market.GrainMarketTests.test_restock_caps_overflow_idempotent_and_monthly_income_reused) ... ok
+test_transaction_conserves_stock_and_rejects_stale_commands (test_remake_grain_market.GrainMarketTests.test_transaction_conserves_stock_and_rejects_stale_commands) ... ok
+test_upgrade_reprices_without_refill_and_flood_drought_change_next_supply (test_remake_grain_market.GrainMarketTests.test_upgrade_reprices_without_refill_and_flood_drought_change_next_supply) ... ok
+test_automatic_trade_needs_its_own_flag_and_honors_the_monthly_quota (test_remake_regional_market.RegionalMarketTests.test_automatic_trade_needs_its_own_flag_and_honors_the_monthly_quota) ... ok
+test_battle_uses_target_snapshot_and_competes_for_the_last_batch (test_remake_regional_market.RegionalMarketTests.test_battle_uses_target_snapshot_and_competes_for_the_last_batch) ... ok
+test_changed_donor_subset_is_traversed_once_and_reuses_prepared_direction_books (test_remake_regional_market.RegionalMarketTests.test_changed_donor_subset_is_traversed_once_and_reuses_prepared_direction_books) ... ok
+test_commitment_and_transfer_properties (test_remake_regional_market.RegionalMarketTests.test_commitment_and_transfer_properties) ... ok
+test_failed_dispatch_is_exactly_one_committed_market_purchase (test_remake_regional_market.RegionalMarketTests.test_failed_dispatch_is_exactly_one_committed_market_purchase) ... ok
+test_generation_rejects_late_or_unaffordable_routes_before_calm_meal_pricing (test_remake_regional_market.RegionalMarketTests.test_generation_rejects_late_or_unaffordable_routes_before_calm_meal_pricing) ... ok
+test_generation_weather_rejection_precedes_market_budget (test_remake_regional_market.RegionalMarketTests.test_generation_weather_rejection_precedes_market_budget) ... ok
+test_normal_emergency_regional_orders_share_live_stock_with_stable_price (test_remake_regional_market.RegionalMarketTests.test_normal_emergency_regional_orders_share_live_stock_with_stable_price) ... ok
+test_order_arrival_sale_and_save_custody (test_remake_regional_market.RegionalMarketTests.test_order_arrival_sale_and_save_custody) ... ok
+test_ownership_eligibility_and_cancellation (test_remake_regional_market.RegionalMarketTests.test_ownership_eligibility_and_cancellation) ... ok
+test_preview_does_not_change_random_state_and_reuses_route_work (test_remake_regional_market.RegionalMarketTests.test_preview_does_not_change_random_state_and_reuses_route_work) ... ok
+test_price_vectors_and_properties (test_remake_regional_market.RegionalMarketTests.test_price_vectors_and_properties) ... ok
+test_procurement_shortfalls_keep_rejection_order_and_expire_prices (test_remake_regional_market.RegionalMarketTests.test_procurement_shortfalls_keep_rejection_order_and_expire_prices) ... ok
+test_regional_page_matches_destination_reference_including_blockers (test_remake_regional_market.RegionalMarketTests.test_regional_page_matches_destination_reference_including_blockers) ... ok
+test_scheduler_reuses_sources_only_for_the_current_decision (test_remake_regional_market.RegionalMarketTests.test_scheduler_reuses_sources_only_for_the_current_decision) ... ok
+test_scoped_prices_follow_published_stock_and_town_and_do_not_alias (test_remake_regional_market.RegionalMarketTests.test_scoped_prices_follow_published_stock_and_town_and_do_not_alias) ... ok
+test_tagged_transport_properties (test_remake_regional_market.RegionalMarketTests.test_tagged_transport_properties) ... ok
+test_actual_appointments_and_ordinary_reserves_do_not_masquerade_as_approved_orders (test_remake_transport_coordination.CoordinationTests.test_actual_appointments_and_ordinary_reserves_do_not_masquerade_as_approved_orders) ... ok
+test_actual_march_refills_keep_player_orders_and_protect_ai_city_meals (test_remake_transport_coordination.CoordinationTests.test_actual_march_refills_keep_player_orders_and_protect_ai_city_meals) ... ok
+test_actual_meal_ledger_is_exhaustive_and_read_only (test_remake_transport_coordination.CoordinationTests.test_actual_meal_ledger_is_exhaustive_and_read_only) ... ok
+test_bounded_deterministic_conflicts_in_1200_resource_draws (test_remake_transport_coordination.CoordinationTests.test_bounded_deterministic_conflicts_in_1200_resource_draws) ... ok
+test_bounded_report_eviction_reopens_only_the_reverse_lane (test_remake_transport_coordination.CoordinationTests.test_bounded_report_eviction_reopens_only_the_reverse_lane) ... ok
+test_budget_deferral_is_distinct_from_a_failed_quote (test_remake_transport_coordination.CoordinationTests.test_budget_deferral_is_distinct_from_a_failed_quote) ... ok
+test_budget_memo_reprices_changed_endpoints_and_returns_independent_rows (test_remake_transport_coordination.CoordinationTests.test_budget_memo_reprices_changed_endpoints_and_returns_independent_rows) ... ok
+test_cannot_run_the_same_phase_twice_or_issue_player_orders (test_remake_transport_coordination.CoordinationTests.test_cannot_run_the_same_phase_twice_or_issue_player_orders) ... ok
+test_cargo_quote_profiles_share_daily_weights_and_preserve_each_remainder (test_remake_transport_coordination.CoordinationTests.test_cargo_quote_profiles_share_daily_weights_and_preserve_each_remainder) ... ok
+test_city_batch_matches_independent_cities_after_a_regional_outlook_changes (test_remake_transport_coordination.CoordinationTests.test_city_batch_matches_independent_cities_after_a_regional_outlook_changes) ... ok
+test_city_economic_results_refresh_receipts_and_endpoints (test_remake_transport_coordination.CoordinationTests.test_city_economic_results_refresh_receipts_and_endpoints) ... ok
+test_consumption_candidate_preserves_older_saves_and_has_a_separate_meal_switch (test_remake_transport_coordination.CoordinationTests.test_consumption_candidate_preserves_older_saves_and_has_a_separate_meal_switch) ... ok
+test_demand_identity_after_edit_and_ordered_rejection_reuse (test_remake_transport_coordination.CoordinationTests.test_demand_identity_after_edit_and_ordered_rejection_reuse) ... ok
+test_escort_eligibility_shared_across_locked_and_absent_choices_until_replan (test_remake_transport_coordination.CoordinationTests.test_escort_eligibility_shared_across_locked_and_absent_choices_until_replan) ... ok
+test_faction_route_book_rechecks_ownership_weather_and_transit (test_remake_transport_coordination.CoordinationTests.test_faction_route_book_rechecks_ownership_weather_and_transit) ... ok
+test_fixed_bills_reprice_shared_personnel_independently_of_cash (test_remake_transport_coordination.CoordinationTests.test_fixed_bills_reprice_shared_personnel_independently_of_cash) ... ok
+test_forecast_batch_matches_scalar_across_payment_boundaries (test_remake_transport_coordination.CoordinationTests.test_forecast_batch_matches_scalar_across_payment_boundaries) ... ok
+test_fresh_procurement_index_tracks_pending_and_same_turn_purchases (test_remake_transport_coordination.CoordinationTests.test_fresh_procurement_index_tracks_pending_and_same_turn_purchases) ... ok
+test_fresh_rejections_preserve_repeated_reasons_and_lane_order (test_remake_transport_coordination.CoordinationTests.test_fresh_rejections_preserve_repeated_reasons_and_lane_order) ... ok
+test_fresh_single_source_reuses_only_verified_physics (test_remake_transport_coordination.CoordinationTests.test_fresh_single_source_reuses_only_verified_physics) ... ok
+test_fresh_supply_preserves_blocker_counts_and_order_across_mixed_lanes (test_remake_transport_coordination.CoordinationTests.test_fresh_supply_preserves_blocker_counts_and_order_across_mixed_lanes) ... ok
+test_funded_wait_keeps_a_legal_rendezvous_before_the_first_unfunded_day (test_remake_transport_coordination.CoordinationTests.test_funded_wait_keeps_a_legal_rendezvous_before_the_first_unfunded_day) ... ok
+test_generation_deadline_cache_resets_for_revised_installments (test_remake_transport_coordination.CoordinationTests.test_generation_deadline_cache_resets_for_revised_installments) ... ok
+test_generation_prices_overlapping_donor_pages_once_until_an_order (test_remake_transport_coordination.CoordinationTests.test_generation_prices_overlapping_donor_pages_once_until_an_order) ... ok
+test_generation_rejects_empty_load_but_keeps_return_priority_and_paid_gold (test_remake_transport_coordination.CoordinationTests.test_generation_rejects_empty_load_but_keeps_return_priority_and_paid_gold) ... ok
+test_granary_capacity_weather_and_transshipment_can_coexist (test_remake_transport_coordination.CoordinationTests.test_granary_capacity_weather_and_transshipment_can_coexist) ... ok
+test_incremental_forecasts_match_100_dynamic_stock_states_and_reuse_only_unchanged_inputs (test_remake_transport_coordination.CoordinationTests.test_incremental_forecasts_match_100_dynamic_stock_states_and_reuse_only_unchanged_inputs) ... ok
+test_invalid_quote_tries_the_next_offer_and_partial_purchase_rebuilds (test_remake_transport_coordination.CoordinationTests.test_invalid_quote_tries_the_next_offer_and_partial_purchase_rebuilds) ... ok
+test_late_calendar_and_partially_used_commitment_use_real_warehouse_space (test_remake_transport_coordination.CoordinationTests.test_late_calendar_and_partially_used_commitment_use_real_warehouse_space) ... ok
+test_marching_personnel_read_ends_before_repricing_or_relief (test_remake_transport_coordination.CoordinationTests.test_marching_personnel_read_ends_before_repricing_or_relief) ... ok
+test_market_failure_keeps_purchased_stock_and_does_not_debit_dispatch (test_remake_transport_coordination.CoordinationTests.test_market_failure_keeps_purchased_stock_and_does_not_debit_dispatch) ... ok
+test_monthly_schedule_invalidates_season_and_development (test_remake_transport_coordination.CoordinationTests.test_monthly_schedule_invalidates_season_and_development) ... ok
+test_near_term_meal_priority_respects_the_actual_debit_boundary (test_remake_transport_coordination.CoordinationTests.test_near_term_meal_priority_respects_the_actual_debit_boundary) ... ok
+test_ninth_route_and_alternative_source_survive_complete_candidate_search (test_remake_transport_coordination.CoordinationTests.test_ninth_route_and_alternative_source_survive_complete_candidate_search) ... ok
+test_one_receipt_may_credit_only_one_episode_and_excludes_returns (test_remake_transport_coordination.CoordinationTests.test_one_receipt_may_credit_only_one_episode_and_excludes_returns) ... ok
+test_only_wide_fresh_groups_use_batch_and_restart_after_interruption (test_remake_transport_coordination.CoordinationTests.test_only_wide_fresh_groups_use_batch_and_restart_after_interruption) ... ok
+test_pagination_checks_the_thirteenth_demand_and_refreshes_completed_demands (test_remake_transport_coordination.CoordinationTests.test_pagination_checks_the_thirteenth_demand_and_refreshes_completed_demands) ... ok
+test_powered_forward_receipt_does_not_reset_original_due_date_or_double_credit (test_remake_transport_coordination.CoordinationTests.test_powered_forward_receipt_does_not_reset_original_due_date_or_double_credit) ... ok
+test_pricing_network_rebuilds_granary_profile_after_season_and_reserve_change (test_remake_transport_coordination.CoordinationTests.test_pricing_network_rebuilds_granary_profile_after_season_and_reserve_change) ... ok
+test_priority_keeps_unique_donor_and_defers_tiny_discretionary_freight (test_remake_transport_coordination.CoordinationTests.test_priority_keeps_unique_donor_and_defers_tiny_discretionary_freight) ... ok
+test_quoted_commitments_recheck_between_orders_and_exclusions (test_remake_transport_coordination.CoordinationTests.test_quoted_commitments_recheck_between_orders_and_exclusions) ... ok
+test_real_convoy_uses_one_book_actual_escort_and_safe_source_stock (test_remake_transport_coordination.CoordinationTests.test_real_convoy_uses_one_book_actual_escort_and_safe_source_stock) ... ok
+test_recovery_refreshes_changed_supply_lanes_and_keeps_clean_rejections (test_remake_transport_coordination.CoordinationTests.test_recovery_refreshes_changed_supply_lanes_and_keeps_clean_rejections) ... ok
+test_recovery_roster_snapshot_expires_after_a_compound_order (test_remake_transport_coordination.CoordinationTests.test_recovery_roster_snapshot_expires_after_a_compound_order) ... ok
+test_recovery_run_is_deterministic_with_incremental_mode_and_readonly_observer (test_remake_transport_coordination.CoordinationTests.test_recovery_run_is_deterministic_with_incremental_mode_and_readonly_observer) ... ok
+test_replanning_rechecks_grain_committed_to_marches (test_remake_transport_coordination.CoordinationTests.test_replanning_rechecks_grain_committed_to_marches) ... ok
+test_replay_reprices_only_changed_pairs_and_preserves_repeated_blockers (test_remake_transport_coordination.CoordinationTests.test_replay_reprices_only_changed_pairs_and_preserves_repeated_blockers) ... ok
+test_repricing_keeps_forecast_fields_and_isolates_batch_buffers (test_remake_transport_coordination.CoordinationTests.test_repricing_keeps_forecast_fields_and_isolates_batch_buffers) ... ok
+test_requote_pays_higher_return_cost_with_a_smaller_legal_load (test_remake_transport_coordination.CoordinationTests.test_requote_pays_higher_return_cost_with_a_smaller_legal_load) ... ok
+test_same_phase_rust_batch_invalidates_only_changed_city_inputs (test_remake_transport_coordination.CoordinationTests.test_same_phase_rust_batch_invalidates_only_changed_city_inputs) ... ok
+test_same_plan_shares_policy_and_escort_checks_but_honors_each_channel (test_remake_transport_coordination.CoordinationTests.test_same_plan_shares_policy_and_escort_checks_but_honors_each_channel) ... ok
+test_same_turn_staging_index_respects_multiple_nodes_expiry_and_retreat (test_remake_transport_coordination.CoordinationTests.test_same_turn_staging_index_respects_multiple_nodes_expiry_and_retreat) ... ok
+test_segment_integrals_match_scalar_daily_exposure (test_remake_transport_coordination.CoordinationTests.test_segment_integrals_match_scalar_daily_exposure) ... ok
+test_shadow_matches_old_rules_through_actual_turns (test_remake_transport_coordination.CoordinationTests.test_shadow_matches_old_rules_through_actual_turns) ... ok
+test_shared_donors_match_independent_rules_after_source_changes (test_remake_transport_coordination.CoordinationTests.test_shared_donors_match_independent_rules_after_source_changes) ... ok
+test_shared_source_checks_apply_channel_absences_then_expire_on_replan (test_remake_transport_coordination.CoordinationTests.test_shared_source_checks_apply_channel_absences_then_expire_on_replan) ... ok
+test_short_emergency_life_saving_delivery_is_not_subject_to_stock_economics (test_remake_transport_coordination.CoordinationTests.test_short_emergency_life_saving_delivery_is_not_subject_to_stock_economics) ... ok
+test_timeline_counts_each_installment_once_and_keeps_uncertain_grain_conditional (test_remake_transport_coordination.CoordinationTests.test_timeline_counts_each_installment_once_and_keeps_uncertain_grain_conditional) ... ok
+test_transit_honors_the_real_booking_and_never_draws_the_same_lock_twice (test_remake_transport_coordination.CoordinationTests.test_transit_honors_the_real_booking_and_never_draws_the_same_lock_twice) ... ok
+test_version_is_independent_and_reads_both_save_formats_across_backends (test_remake_transport_coordination.CoordinationTests.test_version_is_independent_and_reads_both_save_formats_across_backends) ... ok
+test_wide_batch_keeps_all_channel_offers_payments_and_rejections (test_remake_transport_coordination.CoordinationTests.test_wide_batch_keeps_all_channel_offers_payments_and_rejections) ... ok
+test_chibi_dispatch_vs_garrison_old_and_new (test_remake_linked_weather.LinkedWeatherTests.test_chibi_dispatch_vs_garrison_old_and_new) ... ok
+test_cold_front_frost_dry_dust_and_receding_swarm (test_remake_linked_weather.LinkedWeatherTests.test_cold_front_frost_dry_dust_and_receding_swarm) ... ok
+test_dry_then_storm_flood_cross_year_and_once_per_turn (test_remake_linked_weather.LinkedWeatherTests.test_dry_then_storm_flood_cross_year_and_once_per_turn) ... ok
+test_hydrology_and_carry_reject_rehashed_mutations (test_remake_linked_weather.LinkedWeatherTests.test_hydrology_and_carry_reject_rehashed_mutations) ... ok
+test_three_dry_slots_rain_break_thaw_and_seasonal_river (test_remake_linked_weather.LinkedWeatherTests.test_three_dry_slots_rain_break_thaw_and_seasonal_river) ... ok
+test_yield_does_not_compound_carry_or_charge_the_warehouse (test_remake_linked_weather.LinkedWeatherTests.test_yield_does_not_compound_carry_or_charge_the_warehouse) ... ok
+test_calendar_once_player_and_observer (test_remake_historical_disasters.HistoricalDisasters.test_calendar_once_player_and_observer) ... ok
+test_changed_receipts_rejected_atomically (test_remake_historical_disasters.HistoricalDisasters.test_changed_receipts_rejected_atomically) ... ok
+test_chibi_arrival_and_side_specific_grant (test_remake_historical_disasters.HistoricalDisasters.test_chibi_arrival_and_side_specific_grant) ... FAIL
+test_chibi_garrisons_and_jianan_civilians (test_remake_historical_disasters.HistoricalDisasters.test_chibi_garrisons_and_jianan_civilians) ... FAIL
+test_compound_famine_zero_income_once_then_recovery (test_remake_historical_disasters.HistoricalDisasters.test_compound_famine_zero_income_once_then_recovery) ... ok
+test_famine_production_and_actual_trade (test_remake_historical_disasters.HistoricalDisasters.test_famine_production_and_actual_trade) ... ok
+test_illustrated_harvest_preserves_historical_floor_and_report (test_remake_historical_disasters.HistoricalDisasters.test_illustrated_harvest_preserves_historical_floor_and_report) ... ok
+test_prior_fronts_keep_the_same_disaster_receipts (test_remake_historical_disasters.HistoricalDisasters.test_prior_fronts_keep_the_same_disaster_receipts) ... FAIL
+
+======================================================================
+FAIL: test_chibi_arrival_and_side_specific_grant (test_remake_historical_disasters.HistoricalDisasters.test_chibi_arrival_and_side_specific_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_historical_disasters.py", line 129, in test_chibi_arrival_and_side_specific_grant
+    self.check_chibi_arrival(5_828, daily_points=32)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./tests/test_remake_historical_disasters.py", line 135, in check_chibi_arrival
+    self.assertEqual(state.officers[100].troops,strength)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5830 != 5828
+
+======================================================================
+FAIL: test_chibi_garrisons_and_jianan_civilians (test_remake_historical_disasters.HistoricalDisasters.test_chibi_garrisons_and_jianan_civilians)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_historical_disasters.py", line 165, in test_chibi_garrisons_and_jianan_civilians
+    self.check_epidemics(9_003 + 600)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "./tests/test_remake_historical_disasters.py", line 176, in check_epidemics
+    self.assertEqual(hist.details(receipt)['troops'],troops)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 9605 != 9603
+
+======================================================================
+FAIL: test_prior_fronts_keep_the_same_disaster_receipts (test_remake_historical_disasters.HistoricalDisasters.test_prior_fronts_keep_the_same_disaster_receipts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_historical_disasters.py", line 34, in test_prior_fronts_keep_the_same_disaster_receipts
+    self.check_chibi_arrival(1_135, daily_points=16)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./tests/test_remake_historical_disasters.py", line 135, in check_chibi_arrival
+    self.assertEqual(state.officers[100].troops,strength)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1123 != 1135
+
+----------------------------------------------------------------------
+Ran 138 tests in 205.034s
+
+FAILED (failures=3)
+
+## hist.log
+test_gold_and_food_then_purchase (test_remake_strategy_lab.TransportTests.test_gold_and_food_then_purchase) ... ok
+test_gold_only_then_purchase (test_remake_strategy_lab.TransportTests.test_gold_only_then_purchase) ... ok
+test_rear_purchase_and_legacy_policy (test_remake_strategy_lab.TransportTests.test_rear_purchase_and_legacy_policy) ... ok
+test_calendar_once_player_and_observer (test_remake_historical_disasters.HistoricalDisasters.test_calendar_once_player_and_observer) ... ok
+test_changed_receipts_rejected_atomically (test_remake_historical_disasters.HistoricalDisasters.test_changed_receipts_rejected_atomically) ... ok
+test_chibi_arrival_and_side_specific_grant (test_remake_historical_disasters.HistoricalDisasters.test_chibi_arrival_and_side_specific_grant) ... ok
+test_chibi_garrisons_and_jianan_civilians (test_remake_historical_disasters.HistoricalDisasters.test_chibi_garrisons_and_jianan_civilians) ... ok
+test_compound_famine_zero_income_once_then_recovery (test_remake_historical_disasters.HistoricalDisasters.test_compound_famine_zero_income_once_then_recovery) ... ok
+test_famine_production_and_actual_trade (test_remake_historical_disasters.HistoricalDisasters.test_famine_production_and_actual_trade) ... ok
+test_illustrated_harvest_preserves_historical_floor_and_report (test_remake_historical_disasters.HistoricalDisasters.test_illustrated_harvest_preserves_historical_floor_and_report) ... ok
+test_prior_fronts_keep_the_same_disaster_receipts (test_remake_historical_disasters.HistoricalDisasters.test_prior_fronts_keep_the_same_disaster_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 29.806s
+
+OK
+shipment mixed poyang {'grain': 2046, 'gold': 85, 'reserves': 0, 'treasure': 0} 4 {'gold': 85, 'grain': 1727, 'reserves': 0, 'treasure': 0}
+local mixed 6343
+shipment gold poyang {'grain': 0, 'gold': 85, 'reserves': 0, 'treasure': 0} 4 {'gold': 85, 'grain': 0, 'reserves': 0, 'treasure': 0}
+local gold 6834
+shipment regional yuzhang {'gold': 0, 'grain': 2231, 'reserves': 0, 'treasure': 0} 5 {'gold': 0, 'grain': 1863, 'reserves': 0, 'treasure': 0}
+
+## economy.log
+test_legacy_records_added_only_on_first_upgrade (test_remake_map_221.NorthernDistrictTests.test_legacy_records_added_only_on_first_upgrade) ... ok
+test_missing_current_and_duplicate_legacy_city_are_rejected_atomically (test_remake_map_221.NorthernDistrictTests.test_missing_current_and_duplicate_legacy_city_are_rejected_atomically) ... ok
+test_opening_labels_reused_but_not_shared_with_callers (test_remake_map_221.NorthernDistrictTests.test_opening_labels_reused_but_not_shared_with_callers) ... ok
+test_command_and_batch_cannot_bypass_a_third_country (test_remake_maritime.MaritimeTests.test_command_and_batch_cannot_bypass_a_third_country) ... ok
+test_departure_and_save (test_remake_maritime.MaritimeTests.test_departure_and_save) ... ok
+test_each_transition_once_and_native_parity (test_remake_maritime.MaritimeTests.test_each_transition_once_and_native_parity) ... ok
+test_new_connections_and_calendar (test_remake_maritime.MaritimeTests.test_new_connections_and_calendar) ... ok
+test_only_exact_predecessor_quotes_match (test_remake_maritime.MaritimeTests.test_only_exact_predecessor_quotes_match) ... ok
+test_qiantang_and_hostile_territory (test_remake_maritime.MaritimeTests.test_qiantang_and_hostile_territory) ... ok
+test_yi_si_huai_connection_and_departure (test_remake_maritime.MaritimeTests.test_yi_si_huai_connection_and_departure) ... ok
+test_1200_seeded_random_agricultural_cases (test_remake_economy_v2.AgricultureV2Tests.test_1200_seeded_random_agricultural_cases) ... ok
+test_jiangxia_population_and_full_land_reference (test_remake_economy_v2.AgricultureV2Tests.test_jiangxia_population_and_full_land_reference) ... ok
+test_jiangxia_preview_live_and_upgrade_at_low_population (test_remake_economy_v2.AgricultureV2Tests.test_jiangxia_preview_live_and_upgrade_at_low_population) ... ok
+test_land_and_tax_edges_damage_and_recovery (test_remake_economy_v2.AgricultureV2Tests.test_land_and_tax_edges_damage_and_recovery) ... ok
+test_old_unmarked_save_preserves_published_rule_and_stock (test_remake_economy_v2.AgricultureV2Tests.test_old_unmarked_save_preserves_published_rule_and_stock) ... ok
+test_all_29_opening_income_previews_and_three_saved_developments (test_remake_city_development.DevelopmentCampaignTests.test_all_29_opening_income_previews_and_three_saved_developments) ... ok
+test_dated_opening_estimates_preserve_v8_through_v10_saves (test_remake_city_development.DevelopmentCampaignTests.test_dated_opening_estimates_preserve_v8_through_v10_saves) ... ok
+test_development_reaches_exact_population_cap_and_round_trips_save (test_remake_city_development.DevelopmentCampaignTests.test_development_reaches_exact_population_cap_and_round_trips_save) ... ok
+test_historical_openings_preserve_previous_population_baselines (test_remake_city_development.DevelopmentCampaignTests.test_historical_openings_preserve_previous_population_baselines) ... ok
+test_legacy_city_development_save_keeps_progress_and_income_baseline (test_remake_city_development.DevelopmentCampaignTests.test_legacy_city_development_save_keeps_progress_and_income_baseline) ... ok
+test_luoyang_fixed_opening_preserves_previous_saves (test_remake_city_development.DevelopmentCampaignTests.test_luoyang_fixed_opening_preserves_previous_saves) ... ok
+test_real_ai_turn_executes_the_same_paid_development_and_seeded_effect (test_remake_city_development.DevelopmentCampaignTests.test_real_ai_turn_executes_the_same_paid_development_and_seeded_effect) ... ok
+test_ai_repairs_its_weak_industry_before_other_development (test_remake_city_development.DevelopmentTests.test_ai_repairs_its_weak_industry_before_other_development) ... ok
+test_ai_uses_each_remaining_book_and_never_acts_for_player (test_remake_city_development.DevelopmentTests.test_ai_uses_each_remaining_book_and_never_acts_for_player) ... ok
+test_chance_strict_boundary_and_neutral_or_stable_no_draw (test_remake_city_development.DevelopmentTests.test_chance_strict_boundary_and_neutral_or_stable_no_draw) ... ok
+test_disasters_reuse_residual_and_do_not_draw_or_touch_governance (test_remake_city_development.DevelopmentTests.test_disasters_reuse_residual_and_do_not_draw_or_touch_governance) ... ok
+test_forecast_reuses_production_only_while_all_inputs_match (test_remake_city_development.DevelopmentTests.test_forecast_reuses_production_only_while_all_inputs_match) ... ok
+test_governor_bonus_rates_appointment_and_all_development_quotes (test_remake_city_development.DevelopmentTests.test_governor_bonus_rates_appointment_and_all_development_quotes) ... ok
+test_grain_uses_continuous_population_and_town_caps_regardless_of_opening_population (test_remake_city_development.DevelopmentTests.test_grain_uses_continuous_population_and_town_caps_regardless_of_opening_population) ... ok
+test_income_independent_production_fields_and_difficulty (test_remake_city_development.DevelopmentTests.test_income_independent_production_fields_and_difficulty) ... ok
+test_intellect_gold_bands_and_exact_effect_floor_order (test_remake_city_development.DevelopmentTests.test_intellect_gold_bands_and_exact_effect_floor_order) ... ok
+test_missing_extension_views_quotes_and_income_are_pure (test_remake_city_development.DevelopmentTests.test_missing_extension_views_quotes_and_income_are_pure) ... ok
+test_negative_events_exact_floor_order_and_separate_categories (test_remake_city_development.DevelopmentTests.test_negative_events_exact_floor_order_and_separate_categories) ... ok
+test_ownership_preserves_metrics_and_validation_rejects_tampered_schema (test_remake_city_development.DevelopmentTests.test_ownership_preserves_metrics_and_validation_rejects_tampered_schema) ... ok
+test_population_loss_at_cap_retains_valid_partial_hundred (test_remake_city_development.DevelopmentTests.test_population_loss_at_cap_retains_valid_partial_hundred) ... ok
+test_population_units_and_actual_cap_governance (test_remake_city_development.DevelopmentTests.test_population_units_and_actual_cap_governance) ... ok
+test_quote_extrema_equal_exhaustive_effects_for_every_intellect_and_cap_boundary (test_remake_city_development.DevelopmentTests.test_quote_extrema_equal_exhaustive_effects_for_every_intellect_and_cap_boundary) ... ok
+test_refusals_precede_initialization_draws_and_payment (test_remake_city_development.DevelopmentTests.test_refusals_precede_initialization_draws_and_payment) ... ok
+test_same_city_same_actor_can_spend_more_than_one_order (test_remake_city_development.DevelopmentTests.test_same_city_same_actor_can_spend_more_than_one_order) ... ok
+test_actual_days_caps_partial_start_and_no_duplicates (test_remake_winter_agriculture.WinterAgriculture.test_actual_days_caps_partial_start_and_no_duplicates) ... ok
+test_exceptional_wave_merges_daily_snow (test_remake_winter_agriculture.WinterAgriculture.test_exceptional_wave_merges_daily_snow) ... ok
+test_forecast_separates_pending_risk_and_known_income (test_remake_winter_agriculture.WinterAgriculture.test_forecast_separates_pending_risk_and_known_income) ... ok
+test_frozen_multipliers_apply_once_after_integer_production (test_remake_winter_agriculture.WinterAgriculture.test_frozen_multipliers_apply_once_after_integer_production) ... ok
+test_legacy_mask_matches_every_legacy_region_and_ice_field (test_remake_winter_agriculture.WinterAgriculture.test_legacy_mask_matches_every_legacy_region_and_ice_field) ... ok
+test_market_and_september_use_adjusted_regular_once (test_remake_winter_agriculture.WinterAgriculture.test_market_and_september_use_adjusted_regular_once) ... ok
+test_new_versions_are_opt_in_and_save_roundtrip_is_read_only (test_remake_winter_agriculture.WinterAgriculture.test_new_versions_are_opt_in_and_save_roundtrip_is_read_only) ... ok
+test_winter_probability_and_distribution_keep_ten_day_slots (test_remake_winter_agriculture.WinterAgriculture.test_winter_probability_and_distribution_keep_ten_day_slots) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 56.341s
+
+OK
+
+## new.log
+test_all_route_types (test_remake_strategy_lab.LabTests.test_all_route_types) ... ok
+test_live_rate_flows_into_next_monthly_credit_once (test_remake_strategy_lab.LabTests.test_live_rate_flows_into_next_monthly_credit_once) ... ok
+test_no_panel_in_production_or_static_release (test_remake_strategy_lab.LabTests.test_no_panel_in_production_or_static_release) ... ok
+test_speed_locked_save_and_real_departure (test_remake_strategy_lab.LabTests.test_speed_locked_save_and_real_departure) ... ok
+test_canal_worker_forecast_cache_and_completion (test_remake_strategy_lab.SeasonalTests.test_canal_worker_forecast_cache_and_completion) ... ok
+test_interventions_reduce_losses_without_delayed_catchup (test_remake_strategy_lab.SeasonalTests.test_interventions_reduce_losses_without_delayed_catchup) ... ok
+test_monthly_seeding_and_lagged_flood_one_check_per_destination (test_remake_strategy_lab.SeasonalTests.test_monthly_seeding_and_lagged_flood_one_check_per_destination) ... ok
+test_proportional_migration_bounded_by_both_towns (test_remake_strategy_lab.SeasonalTests.test_proportional_migration_bounded_by_both_towns) ... ok
+test_three_waves_save_replay_and_totals (test_remake_strategy_lab.SeasonalTests.test_three_waves_save_replay_and_totals) ... ok
+test_gold_and_food_then_purchase (test_remake_strategy_lab.TransportTests.test_gold_and_food_then_purchase) ... ok
+test_gold_only_then_purchase (test_remake_strategy_lab.TransportTests.test_gold_only_then_purchase) ... ok
+test_rear_purchase_and_legacy_policy (test_remake_strategy_lab.TransportTests.test_rear_purchase_and_legacy_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 17.421s
+
+OK
+routes {'land': 327, 'sea': 71, 'river': 87}
+monthly danyang 4602 9204
+march 100 11
+march 200 6
+march 73 15
+canal danyang 35600 {'gold': 128, 'grain': 6904, 'reserves': 99} {'gold': 128, 'grain': 5480, 'reserves': 99}
+jianan wei 1860706 744282 {'wei': (130800, 91560), 'yingchuan': (137700, 96390), 'henan': (77400, 54180), 'nanyang': (75200, 52640)}
+jianan observer 1860706 744282 {'wei': (130800, 91560), 'yingchuan': (137700, 96390), 'henan': (77400, 54180), 'nanyang': (75200, 52640)}
+shipment mixed poyang {'grain': 2046, 'gold': 85, 'reserves': 0, 'treasure': 0} 4 {'gold': 85, 'grain': 1727, 'reserves': 0, 'treasure': 0}
+local mixed 6343
+shipment gold poyang {'grain': 0, 'gold': 85, 'reserves': 0, 'treasure': 0} 4 {'gold': 85, 'grain': 0, 'reserves': 0, 'treasure': 0}
+local gold 6834
+shipment regional yuzhang {'gold': 0, 'grain': 2231, 'reserves': 0, 'treasure': 0} 5 {'gold': 0, 'grain': 1863, 'reserves': 0, 'treasure': 0}

@@ -141,14 +141,16 @@ class LinkedWeatherTests(TestCase):
         self.assertEqual((state.cities['nanjun'].grain, state.rng), (start, rng))
 
     def test_chibi_dispatch_vs_garrison_old_and_new(self):
-        for version, departed, total, sent_loss in [(12,False,9_603,0), (13,False,24_004,0),
-                                                  (13,True,24_000,1_457)]:
+        for version, departed, total, sent_loss in [(12,False,9_605,0), (13,False,24_004,0),
+                                                  (13,True,24_001,1_458)]:
             with self.subTest(version=version, departed=departed):
                 c = campaign('208-10',version=version)
-                state = c.at(6)
+                state = c.at(5 if departed else 6)  # Two travel turns on the 11-day road.
                 strength = state.officers[100].troops
                 if departed:
                     c.order('depart',source='nanjun',target='jiangxia',officers=[100],route_mode='land')
+                    c.advance()
+                    self.assertNotEqual(c.session.game.state.phase, 'arrivals')
                 c.advance()
                 session = c.session
                 state = session.game.state

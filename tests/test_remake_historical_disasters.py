@@ -31,8 +31,8 @@ class HistoricalDisasters(TestCase):
     def test_prior_fronts_keep_the_same_disaster_receipts(self):
         with patch.dict(FRONTS, clear=True):
             self.check_famine_grain(29_754, 28_585)
-            self.check_chibi_arrival(1_135, daily_points=16)
-            self.check_epidemics(2_025)
+            self.check_chibi_arrival(1_123, daily_points=16)
+            self.check_epidemics(2_001)
 
     def check_famine_grain(self, before_harvest, after_harvest):
         # Real July sequence. No replacement of the generator or crop ledger.
@@ -126,14 +126,16 @@ class HistoricalDisasters(TestCase):
             self.assertEqual(regular[2]-affected[2],65)
 
     def test_chibi_arrival_and_side_specific_grant(self):
-        self.check_chibi_arrival(5_828, daily_points=32)
+        self.check_chibi_arrival(5_830, daily_points=32)
 
     def check_chibi_arrival(self, strength, *, daily_points):
         case = campaign('208-10')
         sick = (strength + 9) // 10
-        state = case.at(6)
+        state = case.at(5)  # Two travel turns to Jiangxia.
         self.assertEqual(state.officers[100].troops,strength)
         case.order('depart',source='nanjun',target='jiangxia',officers=[100],route_mode='land')
+        case.advance()
+        self.assertNotEqual(case.session.game.state.phase,'arrivals')
         case.advance()
         state = case.session.game.state
         self.assertEqual(state.phase,'arrivals')
@@ -146,7 +148,7 @@ class HistoricalDisasters(TestCase):
         self.assertEqual(battle['target'],'jiangxia')
         for day in range(1,5):
             points = battle['extended']['tactical']['points']
-            # The two deployments arrive with 1,021 and 5,245 troops.
+            # The two deployments arrive with 1,010 and 5,247 troops.
             # Both lose three points on days 1-3 and recover on day 4.
             self.assertEqual(points, dict(attackers=daily_points - (3 if day <= 3 else 0), defenders=20))
             if day<4:
@@ -162,7 +164,7 @@ class HistoricalDisasters(TestCase):
 
     def test_chibi_garrisons_and_jianan_civilians(self):
         # One ceiling per officer, including the separate Yiling garrison.
-        self.check_epidemics(9_003 + 600)
+        self.check_epidemics(9_605)
 
     def check_epidemics(self, chibi_losses):
         for scenario,turn,kind,people,troops in (

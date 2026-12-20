@@ -94,6 +94,14 @@ def _monthly_base_income(data, city_id, date):
     return income
 
 
+def _test_income(game, income):
+    tuning = getattr(game.catalog, 'test_rates', None)
+    if tuning:
+        income = dict(income, grain=income['grain']*tuning['grain']//100,
+                      gold=income['gold']*tuning['gold']//100)
+    return income
+
+
 def opening_monthly_income(game, city_id, *, development=None, facility=None):
     from . import city_development, facilities
 
@@ -102,7 +110,7 @@ def opening_monthly_income(game, city_id, *, development=None, facility=None):
     if facility is None:
         facility = facilities.opening_view(data, city_id)
     income = city_development.adjust_income(game, None, city_id, income, opening=development, town=facility['town'])
-    return scale_monthly_grain(facilities.income_after_damage(income, facility['damage']))
+    return _test_income(game, scale_monthly_grain(facilities.income_after_damage(income, facility['damage'])))
 
 
 def production_basis(game, state, city_id, row, town=None):
@@ -122,7 +130,9 @@ def _normal_income(game, city_id, state, date, town):
     row = state.extension.get('city_development', {}).get('cities', {}).get(city_id)
     cache = phase[1] if phase and phase[0] is game.catalog.data and row is not None else None
     if cache is not None:
-        key = ('income', city_id, tier_at(game.catalog.data, city_id, *date),
+        from . import canals, seismic_belts
+        workers = canals.workers(city_id, date) if seismic_belts.seasonal(state) else 0
+        key = ('income', city_id, workers, tier_at(game.catalog.data, city_id, *date),
                production_basis(game, state, city_id, row, town))
         if key in cache:
             return cache[key].copy()
@@ -130,8 +140,8 @@ def _normal_income(game, city_id, state, date, town):
 
     income = _monthly_base_income(game.catalog.data, city_id, date)
     if city_id in state.cities:
-        income = city_development.adjust_income(game, state, city_id, income, town=town)
-    income = scale_monthly_grain(facilities.adjusted_income(state, city_id, income))
+        income = city_development.adjust_income(game, state, city_id, income, town=town, date=date)
+    income = _test_income(game, scale_monthly_grain(facilities.adjusted_income(state, city_id, income)))
     if cache is not None:
         cache[key] = income.copy()
     return income

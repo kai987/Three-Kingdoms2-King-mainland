@@ -184,8 +184,10 @@ class Epidemics(TestCase):
             self.assertEqual(len(epi.sites(state)['jingzhao']['ticks'][0]), 3 if version >= 16 else 2)
             case.reload(True)
         case = campaign('208-10',version=15)
-        case.at(6)
+        case.at(5)  # The land route now takes 11 days.
         case.order('depart',source='nanjun',target='jiangxia',officers=[100],route_mode='land')
+        self.assertFalse(epi._contacts(case.session.game.state,{'nanjun'}))
+        case.advance()
         self.assertFalse(epi._contacts(case.session.game.state,{'nanjun'}))
         case.advance()
         contacts = epi._contacts(case.session.game.state,{'nanjun'})
@@ -525,10 +527,11 @@ class SevereEpidemics(TestCase):
 
     def test_chibi_attrition_spirit_and_training(self):
         case = campaign('208-10',version=17)
-        case.at(6)
+        case.at(5)  # Reach Jiangxia on the historical outbreak turn.
         case.order('depart',source='nanjun',target='jiangxia',officers=[100],route_mode='land')
         g = case.session.game
         trained = domestic.unit_morale(g,g.state,100)
+        case.advance()
         initial = g.state.officers[100].troops
         case.advance()
         self.assertEqual(g.state.officers[100].troops,initial-(initial*27+99)//100)

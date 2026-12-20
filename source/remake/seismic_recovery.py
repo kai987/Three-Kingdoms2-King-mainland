@@ -90,6 +90,14 @@ def _hundreds(n):
     return max(0, n)//UNIT*UNIT
 
 
+def batch(state, key):
+    # In v18 each origin and receiving city can handle 1% of residents.
+    # One household group remains possible even after a complete evacuation.
+    if not seismic_belts.seasonal(state):
+        return BATCH
+    return max(UNIT, _hundreds(_population(state,key)['population']//100))
+
+
 def _home_room(state, key):
     return _hundreds(MAX_POPULATION-_population(state, key)['population'])
 
@@ -115,7 +123,7 @@ def quote(state, city):
     wall = seismic_damage.wall_loss(state, city.id)
     rate = seismic_damage.WALL_WORK
     points = min(WORK, max(damage, (wall+rate-1)//rate))
-    places = min(BATCH, waiting, _home_room(state, city.id)) if waiting else 0
+    places = min(batch(state,city.id), waiting, _home_room(state, city.id)) if waiting else 0
     grain = min(places, _hundreds(_free_grain(state, city))) if places else 0
     next_repair = INTERVAL-(state.turn-site['turn'])%INTERVAL if damage or wall else None
     offer = dict(damage=damage, waiting=waiting, repair=points, gold=points*GOLD_PER_POINT,
@@ -179,7 +187,7 @@ def _host_room(state, key):
     room = _hundreds(ceiling - _population(state, key)['population'])
     if not room:
         return 0
-    return min(BATCH, room, _hundreds(_free_grain(state, state.cities[key])))
+    return min(batch(state,key), room, _hundreds(_free_grain(state, state.cities[key])))
 
 
 def advance(game, state):

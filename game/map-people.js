@@ -5,7 +5,7 @@
  const metrics={population:['常住','居住者'],density:['密度','密度'],waiting:['待安置','未定住'],lost:['疫損','疫病損失']};
  const filters={all:['全部','すべて'],flow:['遷徙','移動'],waiting:['流民','避難民'],epidemic:['疫情','疫病']};
  const phases={latent:['潛伏','潜伏'],spread:['擴散','拡大'],peak:['高峰','最盛'],decline:['衰退','減衰']};
- const causes={quake:['震後','震災後'],camp:['安置區','避難所'],refugees:['流民','避難民'],march:['行軍','行軍'],
+ const causes={season:['時疫','季節性流行'],flood:['水災後','水害後'],quake:['震後','震災後'],camp:['安置區','避難所'],refugees:['流民','避難民'],march:['行軍','行軍'],
   convoy:['運輸','輸送'],chibi:['赤壁','赤壁'],jianan:['建安大疫','建安の大疫'],luoyang:['洛陽大疫','洛陽の大疫']};
  const formatter=new Intl.NumberFormat('en-US');
  const number=n=>Number.isFinite(n)?formatter.format(n):'—';
@@ -133,6 +133,7 @@
       (d.hardship>100?` · ${t('已含民困加成','困窮補正込み')} +${d.hardship-100}%`:''));
     }
     if(d.target!=null){
+     if(d.course_percent!=null)lines.push(`${t('此城全程基準','この都市の基準')} ${d.course_percent}%`);
      lines.push(`${t('無干預全程疫損','無対策時の総損失')} ${number(d.target)} · ${t('防疫挽救','対策で救済')} ${number(d.spared)}`);
     }
     if(d.crop!=null&&(d.phases.length||d.crop||d.trade)){

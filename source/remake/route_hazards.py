@@ -231,6 +231,33 @@ _python_allocate_survivors = allocate_survivors
 
 def _python_evaluate_leg(data, route, source, target, departure_month):
     leg = _base_leg(data, route, source, target, departure_month)
+    # The opt-in local test server uses the Python route engine for both
+    # previews and committed paths. Fixed crossings and transfers keep their cost.
+    speed = data.get('_test_speed', 100)
+    if speed != 100:
+        def scaled(days):
+            return (days*100 + speed-1)//speed
+        fixed = route.get('bridge_days', 0) + route.get('transfer_days', 0)
+        if leg['mode'] == 'river':
+            leg['water_days'] = scaled(leg['water_days'])
+            leg['land_access_days'] = scaled(leg['land_access_days'])
+            leg['days'] = leg['water_days'] + leg['land_access_days'] + leg['embark_days']
+            for reach in leg['river_segments']:
+                reach['speed_km_per_day'] = _json_numbers(reach['speed_km_per_day']*speed/100)
+            if leg.get('speed_km_per_day'):
+                leg['speed_km_per_day'] = _json_numbers(leg['speed_km_per_day']*speed/100)
+        elif leg['mode'] == 'sea':
+            rules = data['travel_rules']
+            access = ceil(leg.get('land_km',0)/rules['speeds']['plain'])
+            charge = access + rules.get('embark_days',2)
+            if not leg['hazard']:
+                charge += fixed + route.get('inland_days', [0])[0]
+            leg['days'] = charge + scaled(max(0,leg['days']-charge))
+            if leg['hazard']:
+                leg['hazard']['speed_km_per_day'] = _json_numbers(leg['hazard']['speed_km_per_day']*speed/100)
+        elif leg['mode'] == 'land':
+            charge = 0 if leg['hazard'] else fixed
+            leg['days'] = charge + scaled(max(1,leg['days']-charge))
     # Calm sea and regular roads keep the already charged catalog days.
     recomputed = route['mode'] == 'river' or leg['hazard'] is not None
     if recomputed:

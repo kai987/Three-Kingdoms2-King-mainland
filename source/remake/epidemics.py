@@ -2,6 +2,7 @@
 
 Version 15 uses the opening population, version 16 the current population.
 Version 17 apportions a fixed opening target by phase and current population.
+Version 18 adds a pooled Jian'an budget and seasonal and flood exposure.
 The credit field records permanently spared lives in v17, rounding carry
 in older saves. None of these rules change campaign RNG.
 """
@@ -35,7 +36,7 @@ def dynamic(state):
 
 
 def impacts(state):
-    return getattr(state,'extension',{}).get('road_disasters',{}).get('version') == seismic_belts.EPIDEMIC_IMPACT_VERSION
+    return getattr(state,'extension',{}).get('road_disasters',{}).get('version') in seismic_belts.IMPACT_VERSIONS
 
 
 def dated_profile(state, cause):
@@ -143,6 +144,24 @@ def _contacts(state, sources):
     return incoming
 
 
+# Map's season calendar, Jan–Dec. Relative frequencies supplied for the
+# campaign. The absolute scale and one-turn flood bonus are gameplay choices.
+SEASONS = (15,15,17,17,17,30,30,30,11,11,11,15)
+
+
+def background(state):
+    if not seismic_belts.seasonal(state):
+        return {}
+    regular = 3*SEASONS[state.month-1] if state.day == 1 and state.turn > 1 else 0
+    risks = {k:regular for k in state.cities if _district(state,k)['population']} if regular else {}
+    history = state.extension['road_disasters']['regional']['history']
+    if len(history) >= 2 and history[-2]['turn'] == state.turn-1:
+        for key, hits in history[-2]['hits'].items():
+            if 'flood' in hits and key in state.cities:
+                risks[key] = regular + 200*hits['flood']
+    return risks
+
+
 def _seed(game, state, rows):
     from . import city_economy, seismic_recovery
     sources = set()
@@ -153,21 +172,31 @@ def _seed(game, state, rows):
             sources.add(key)
     incoming = _contacts(state,sources)
     camps = {k for k,r in seismic_recovery.sites(state).items() if r['waiting'] >= 500}
-    candidates = (camps | incoming.keys()) - rows.keys()
+    risks = background(state)
+    frequency = getattr(game.catalog, 'test_rates', {}).get('outbreak', 100) if risks else 100
+    candidates = (camps | incoming.keys() | risks.keys()) - rows.keys()
     if not candidates:
         return
     troops = city_economy.stationed_troops(game,state,cities={k:state.cities[k] for k in candidates})
     for key in sorted(candidates):
         pressure = pressure_score(state,key,troops.get(key,0))
         contacts = sorted(incoming.get(key,()))
-        if not contacts and pressure < 3:
+        exposed = bool(contacts or key in camps and pressure >= 3)
+        if not exposed and key not in risks:
             continue
         defence = state.extension['facilities']['cities'][key]['preparedness']
         score = (18 if contacts else 0) + 4*pressure + min(10,3*len(contacts))
         # One campaign check per destination regardless of how many columns arrive.
-        if _draw(state,key,'entry') % 10000 < max(300,score*(100-defence//2)):
+        threshold = max(300,score*(100-defence//2)) if exposed else 0
+        risk = risks.get(key,0)
+        draw = _draw(state,key,'entry') % 10000
+        if draw < threshold:
             cause, origin = contacts[0] if contacts else ('camp',None)
-            start(state,key,cause,origin=origin,pressure=pressure)
+        elif draw < threshold + risk*frequency*(100-defence//2)//10000:
+            cause, origin = ('flood' if risk >= 200 else 'season'), None
+        else:
+            continue
+        start(state,key,cause,origin=origin,pressure=pressure)
 
 
 def _fraction(row, index, multiplier, hardship=None):
@@ -183,6 +212,8 @@ def _fraction(row, index, multiplier, hardship=None):
 
 def target(row):
     """Gross whole-person mortality budget at onset, rounded half up."""
+    if 'quota' in row:
+        return row['quota']
     return (row['basis'] * row['rate'] + 5000) // 10000
 
 
@@ -311,12 +342,16 @@ def view(state):
             result[key].update(residents=people, hardship=hardship,
                                rate_percent=round(100*numerator/denominator,5))
     projection = dict(cities=result,prices=dict(PRICES))
+    if seismic_belts.seasonal(state):
+        projection['seasonal'] = True
     if severe:
         from . import epidemic_effects as effects, domestic
         projection.update(impacts=True, court_closed=effects.court_closed(state))
         for key, city in result.items():
             crop, trade = effects.monthly(state,key,(state.year,state.month))
             item = sites(state)[key]
+            if 'quota' in item:
+                city['course_percent'] = item['rate']/100
             city.update(crop=crop, trade=trade, spirit=effects.spirit_penalty(state,key,state.cities[key].owner),
                         training=domestic.morale(state,key), target=target(item), spared=item['credit'])
     if revised:
@@ -331,12 +366,22 @@ def validate(state, *, replay=False):
     rows = sites(state)
     if type(rows) is not dict or not rows.keys() <= state.cities.keys():
         raise ValueError('Epidemic ledger')
-    numbers = {'start','level','duration','rate','basis','lost','last','care','isolate','ordered','credit'}
+    quotas = {}
+    seasonal = seismic_belts.seasonal(state)
+    if seasonal and replay:
+        from . import historical_disasters as history
+        for receipt in history.ledger(state):
+            if receipt['episode'] == 'jianan':
+                quotas = history.jianan_targets(receipt['basis'])
+    allowed = SOURCES | {'flood', 'season'} if seasonal else SOURCES
+    standard = {'start','level','duration','rate','basis','lost','last','care','isolate','ordered','credit'}
     for key,row in rows.items():
+        allocated = seasonal and isinstance(row,dict) and row.get('cause') == 'jianan'
+        numbers = standard | {'quota'} if allocated else standard
         if (type(row) is not dict or row.keys()!=numbers|{'cause','origin','ticks'}
                 or any(type(row[k]) is not int or row[k]<0 for k in numbers)
                 or not 1 <= row['level'] <= 5 or not 1 <= row['start'] <= state.turn
-                or type(row['cause']) is not str or row['cause'] not in SOURCES
+                or type(row['cause']) is not str or row['cause'] not in allowed
                 or not row['basis'] or not city_development.valid_population(row['basis'],state)
                 or (not revised and row['lost'] > row['basis'])
                 or (not severe and (row['lost'] % UNIT or row['last'] % UNIT))
@@ -352,7 +397,11 @@ def validate(state, *, replay=False):
             raise ValueError('Invalid epidemic origin')
         low, high, small, large = BANDS[row['level']-1]
         age = state.turn-row['start']+1
-        if row['cause'] in DATED:
+        if allocated:
+            valid = (row['quota'] <= row['basis'] and (not replay or row['quota'] == quotas.get(key))
+                     and row['duration'] == 18 and row['level'] == 4
+                     and row['rate'] == (row['quota']*10000+row['basis']//2)//row['basis'])
+        elif row['cause'] in DATED:
             valid = dated_profile(state,row['cause']) == (row['level'],row['duration'],row['rate'])
         else:
             valid = low <= row['duration'] <= high and small <= row['rate'] <= large

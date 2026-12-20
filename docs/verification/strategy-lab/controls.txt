@@ -1,0 +1,33 @@
+## node.log
+capacity_ui
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+events
+events: 141 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+map_people
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+economy_supply_events
+economy/supply events: strict snapshots, bilingual outcomes, dedicated backdrops and read-only playback passed
+dialogue
+dialogue: all 141 events, 65 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+
+## options.log
+17 0 []
+18 1 [('regional', 'yuzhang', 'danyang', 2231)]
+
+## browser.log
+Running 1 test using 1 worker
+
+(node) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+qiao { gold: 28, grain: 792, reserves: 27 } { gold: 42, grain: 1584, reserves: 27 } {
+  rates: { grain: 200, gold: 150, outbreak: 0, speed: 200 },
+  revision: 3,
+  active_speed: 200,
+  active: true
+}
+  ✓  1 [desktop-chromium] › docs/verification/strategy-lab/lab.spec.mjs:2:1 › Isolated test settings, live income and new campaign speed (8.9s)
+
+  1 passed (12.6s)
