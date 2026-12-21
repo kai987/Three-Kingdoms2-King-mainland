@@ -1,0 +1,14 @@
+{
+  "base": "c83711f2795570d5baac9efeb46209aa6c80275f",
+  "candidate": "47697219ad3448040480c1569fd5bd0dbbec10c9",
+  "trees": {
+    "game": "16bf313a5655a7bb655c7175792a25d173a0048c",
+    "source": "c68e2cf8659a0281b6bb7cd7d74d70e893755da1",
+    "tests": "df842ed64cd26c9ce307a5bfd7134fecaa5b5227",
+    "crates": "bf67d057f0098336a2c66e210ea38b5ead72cc12",
+    "tools/browser-tests": "fd29097627097163655bf175cf693ec507fc34d4"
+  },
+  "browser": ["quake-damage", "quake-tsunami", "quake-aftershocks", "quake-recovery", "quake-loss", "vietnam-earthquake", "island-earthquake", "map-disasters"],
+  "rules": ["aftershocks", "seismic_damage", "seismic_recovery", "road_disasters", "quake_losses", "coastal_passage", "events", "event_transitions", "hazard_json", "http_server"],
+  "openings": []
+}
