@@ -678,6 +678,7 @@ jobs:
         /tests/browser_ui.spec.mjs
         /tests/browser_soldier_ui.spec.mjs
         /game/data/campaigns/index.json
+        /game/data/supplements/index.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

@@ -11,6 +11,19 @@ function load(value,options={}){
  return scopes.loadBrowserScope({planPath:file,...options});
 }
 try{
+ // The final aggregator runs outside the full checkout used by the shards.
+ // Rebuild its scenario list with only the indexes declared by that job.
+ const root=path.resolve(__dirname,'..');
+ const workflow=fs.readFileSync(path.join(root,'.github/workflows/web-checks.yml'),'utf8');
+ const sparse=workflow.match(/FULL_GATE_SPARSE_PATHS: \|\n((?: +\/[^\n]+\n)+)/);
+ assert(sparse,'The full gate must declare its browser inputs');
+ for(const entry of sparse[1].trim().split(/\s+/)){
+  if(!entry.startsWith('/game/data/')||!entry.endsWith('/index.json'))continue;
+  const target=path.join(directory,entry);
+  fs.mkdirSync(path.dirname(target),{recursive:true});
+  fs.copyFileSync(path.join(root,entry),target);
+ }
+ assert.deepEqual(scopes.knownScenarioIds(directory),known,'The gate must see every scenario tested in the browser');
  const full=scopes.loadBrowserScope({planPath:''});
  assert.equal(full.full,true);assert.equal(full.selectedCases.length,84);
  for(const group of ['map','save','scenarios']){
