@@ -65,18 +65,23 @@ class WorldRoadDisasters(TestCase):
         s.load_save(save, s.revision)
         state, catalog = s.game.state, s.game.catalog
         self.assertEqual(state.turn, 2)
-        self.assertEqual(road_disasters.blocked(state), {key})
+        self.assertEqual(road_disasters.blocked(state), {key,'saro:gaya:land','mokji:gaya:land'})
         piece, = road_disasters.catalog_index(catalog).sections[key]
         self.assertEqual(seismic_field.breaks(key, 'lelang'), {piece: (5000, 1000)})
-        marker, = [row for row in view['catalog']['map_road_status'] if row.get('reason') == 'earthquake']
+        markers = {row['id']:row for row in view['catalog']['map_road_status'] if row.get('reason') == 'earthquake'}
+        self.assertEqual(len(markers),3)
+        marker = markers['quake-'+piece]
         self.assertEqual((marker['id'], marker['reopens']), ('quake-' + piece, [190, 1, 21]))
         interruption = march_preview._interruption(state, catalog.disaster_land_routes[key])
         self.assertEqual([p['d'] for p in interruption['segments']], marker['paths'])
         result = s.command('observe_turn', {}, s.revision)
-        self.assertFalse(road_disasters.blocked(s.game.state))
+        self.assertEqual(road_disasters.blocked(s.game.state), {'saro:gaya:land'})
         self.assertNotIn(marker['id'], [r['id'] for r in result['catalog']['map_road_status']])
         s.load_save(s.export_save(compact=True), s.revision)
         self.assertEqual(s.game.state.turn, 3)
+        for _ in range(2):
+            s.command('observe_turn', {}, s.revision)
+        self.assertFalse(road_disasters.blocked(s.game.state))
 
     def test_world_tsunami_marks_only_the_sea_part(self):
         from remake import march_preview
@@ -117,7 +122,7 @@ class WorldCampaign(TestCase):
                                 base.data['travel_rules']['geometry_sha256'])
             self.assertEqual(full.map_cities['yueban']['name'], '悅般國')
             self.assertEqual(set(s.game.state.cities)-set(base.data['active_cities']), set(world_campaign.SITES))
-            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 55)
+            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 65)
             self.assertTrue(result['catalog']['full_world'])
             with grain_units.using(s.game.state), s.game._strategy_routes():
                 ai = StrategicAI(s.game, s.game.state)
@@ -149,8 +154,8 @@ class WorldCampaign(TestCase):
         self.assertNotIn('linyi',base.data['city_coordinates'])
 
     def test_legacy_ai_dispatch_arrival_and_occupation_after_resume(self):
-        s = self.session()
         from remake.campaign import Campaign
+        s = self.session()
         self.assertEqual(world_campaign.identity('x',True),
                          '4335f46d00c1d8e1145e02edd40ac96d40821f3ba08c440f1de2e89a781bd583')
         catalog=world_campaign.expand(s.game.catalog,s._world_pack,legacy=True)
@@ -177,8 +182,8 @@ class WorldCampaign(TestCase):
         result = s.command('new',dict(faction='observer',seed=2026,full_world=True),0)
         pack = result['catalog']['world_pack']
         t = s.game.state
-        self.assertEqual(len(world_campaign.SITES),42)
-        self.assertEqual(len(world_campaign.REALMS),37)
+        self.assertEqual(len(world_campaign.SITES),47)
+        self.assertEqual(len(world_campaign.REALMS),42)
         for key,owner in world_campaign.OWNERS.items():
             self.assertEqual(t.cities[key].owner,owner)
             self.assertEqual(pack['initial_owners'][key],owner)
@@ -317,3 +322,113 @@ class FloodSettlement(TestCase):
             self.assertEqual(town['population'],86500)
             self.assertEqual(people(t),before)
             self.assertEqual(refugees.share(town['population'],800),6900)
+
+
+class FrontierIdentities(TestCase):
+    def session(self):
+        return CampaignSession([ROOT/'game/data/campaigns/208-10.json'],record_journal=False)
+
+    def test_world_two_keeps_old_garrisons_and_travel_times(self):
+        s=self.session()
+        old=world_campaign.expand(s.game.catalog,s._world_pack,legacy=2)
+        self.assertEqual(old.sha256,'4cdd997a511f6fabd9decdb67cb5e3972bdff326a97ef6c2aebb97a93d94a9bc')
+        self.assertEqual(len(old.data['active_cities']),184)
+        self.assertNotIn('saro',old.data['active_cities'])
+        new=s.world_catalog(s.game.catalog)
+        legs={r['id']:r for r in old.data['travel_routes']}
+        for leg in new.data['travel_routes']:
+            key=leg['id']
+            if key in world_campaign.BRIDGE_DAYS and key in legs:
+                self.assertEqual(legs[key]['bridge_days'],0)
+                self.assertEqual(leg['days']-legs[key]['days'],leg['bridge_days'])
+        self.assertEqual(len({tuple(p['profile'][k] for k in ('martial_strength','intellect','virtue'))
+                              for p in new.data['people'] if p['person_id'].startswith('world-')}),94)
+
+    def test_monsoon_replay_uses_saved_world_catalog(self):
+        from remake import linked_weather, regional_hazards
+        from remake.campaign import Campaign, digest
+
+        s = self.session()
+        base = s.game.catalog
+        # 208-10, seed 3127. Rain 5 floods Yamatai only under the 184-city band.
+        # These regional state hashes come from V3.1.0.1 and the peninsula branch.
+        cases = (
+            (2, 'gaya', '73fbb885ec4f2627ff134c4b66d9f9aee0122454871757b4e575aa100f3426fb'),
+            (False, 'okjeo', '40966448b3d8d3a3ae37648ea32b4af937550e3577df29054127030d7b357b0d'),
+        )
+        for legacy, basin, expected in cases:
+            with self.subTest(basin=basin):
+                catalog = world_campaign.expand(base, s._world_pack, legacy=legacy)
+                game = Campaign(catalog, record_journal=False)
+                game.command('new', dict(faction='observer', seed=3127, disaster_rules_version=19), 0)
+                data = regional_hazards.pool(game.state)
+                self.assertEqual(digest(data), expected)
+                self.assertEqual(data['history'][-1]['hits'].get('yamatai'),
+                                 {'flood': 1} if legacy else None)
+                save = game.export_save(compact=True)
+                s.load_save(save, s.revision)
+                self.assertEqual(s.export_save(compact=True), save)
+
+                # Neighbouring cities share exactly one band draw even in a subset.
+                bands = []
+                def draw(stream, key, *, limit):
+                    if stream == 'rain-band':
+                        bands.append(key)
+                    return regional_hazards.roll(3127, 1, stream, key, limit=limit)
+
+                linked_weather.water(catalog, regional_hazards.empty(), (208, 10, 1), 1,
+                                     {'gaya', 'yamatai'}, {}, draw, regional=True)
+                self.assertEqual(bands, ['monsoon-' + basin])
+
+    def test_local_pool_and_assets(self):
+        from hashlib import sha256
+        from remake import civil_staff, local_staff
+        s=self.session()
+        s.command('new',dict(faction='realm_saro',full_world=True,seed=228),0)
+        self.assertEqual(set(local_staff.NAMES),{owner[6:] for owner in world_campaign.REALMS}|{'wuhuan','goguryeo'})
+        state=s.game.state
+        names=set()
+        files=ROOT/'game/assets/frontier'
+        for key in (*world_campaign.SITES,'liucheng','guonei'):
+            culture=local_staff.locale(key)
+            pool=local_staff.NAMES[culture]
+            seen=set()
+            for number in range(1,100):
+                record=civil_staff._recruit_record(s.game,state,number,origin=key)
+                names.add(record['name'])
+                index=pool.index(record['name'])+1
+                self.assertEqual(record['portrait'],f'local-{culture}-{index}')
+                seen.add(index)
+                self.assertTrue((files/(record['portrait']+'.webp')).is_file())
+            self.assertEqual(seen,{1,2,3,4,5})
+        self.assertEqual(len(names),220)
+        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),340)
+        for key in world_campaign.SITES:
+            for title in ('chief','guard'):
+                self.assertTrue((files/f'world-{key}-{title}.webp').is_file())
+
+    def test_offer_hire_and_restore_identity(self):
+        from remake import civil_staff
+        s=self.session()
+        s.command('new',dict(faction='realm_saro',full_world=True,seed=228),0)
+        state=s.game.state
+        row=state.extension['civil_staff']['cities']['saro']
+        city=state.cities['saro']
+        # Reproduce a one-officer shortage without changing the scenario roster.
+        with patch.object(civil_staff,'_effective_count',return_value=1):
+            civil_staff._offer(s.game,state,city,row,'ordinary')
+            person=row['candidate'].copy()
+            self.assertEqual(person['portrait'],'local-saro-2')
+            self.assertEqual(person['name'],'昔達')
+            row['candidate']['portrait']='local-saro-3'
+            with self.assertRaisesRegex(ValueError,'identity'):
+                civil_staff.validate(s.game,state)
+            row['candidate']['portrait']=person['portrait']
+            before=city.gold
+            s.command('hire_staff',dict(city='saro',candidate=person['id']),s.revision)
+        self.assertEqual(s.game.state.cities['saro'].gold,before-civil_staff.RULES['hire_gold'])
+        save=s.export_save(compact=True)
+        s.load_save(save,s.revision)
+        hired=s.game.state.extension['civil_staff']['people'][person['id']]
+        self.assertEqual(hired['portrait'],person['portrait'])
+        self.assertEqual(s.export_save(compact=True),save)

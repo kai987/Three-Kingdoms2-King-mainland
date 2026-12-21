@@ -52,7 +52,7 @@ function renderCalls(start,end,extra){
  vm.createContext(ctx);
  vm.runInContext(source.slice(source.indexOf(' const ink=new Set(),bridgePaths='),source.indexOf(' const cityRoadBed=')),ctx);
  vm.runInContext(source.slice(source.indexOf(' const registeredPath='),source.indexOf(' const extras=preview?.road_additions')),ctx);
- if([' const regionalRoads=',' const navigableSeas='].includes(start)){
+ if([' const regionalRoutes=',' const navigableSeas='].includes(start)){
   ctx.drawnRiverReaches=new Set();
   vm.runInContext(source.slice(source.indexOf(' const roadAvailable='),source.indexOf(' const seaPairs=')),ctx);
  }
@@ -61,12 +61,12 @@ function renderCalls(start,end,extra){
 let calls=renderCalls(' const expansionRoads=',' const seaRoutes=',{view:{catalog:{world:{},map_presentation:{expansion_connections:[draws.single,draws.sea]}}}});
 assert.equal(calls.length,2);assert.deepEqual(calls[0].options,{smooth:false,from:'a',to:'b'});assert.deepEqual(calls[1].options,{smooth:false,from:null,to:'b'});
 assert.deepEqual(calls[1].points,[[80,80],[91,91]],'The final original approach remains the destination approach');
-calls=renderCalls(' const navigableSeas=',' const regionalRoads=',{seaRoutes:[draws.sea],seaPairs:new Set(),discoveredIds:new Set()});
+calls=renderCalls(' const navigableSeas=',' const regionalRoutes=',{seaRoutes:[draws.sea],seaPairs:new Set(),discoveredIds:new Set()});
 assert.equal(calls.length,1);assert.deepEqual(calls[0].options,{smooth:false,from:null,to:'b'});
 const completeSea={...draws.sea,draw:draws.sea.draw.map(p=>({...p,skip:false}))};
-calls=renderCalls(' const navigableSeas=',' const regionalRoads=',{seaRoutes:[completeSea],seaPairs:new Set(),discoveredIds:new Set()});
+calls=renderCalls(' const navigableSeas=',' const regionalRoutes=',{seaRoutes:[completeSea],seaPairs:new Set(),discoveredIds:new Set()});
 assert.equal(calls.length,2);assert.deepEqual(calls[0].options,{smooth:false,from:'a',to:null});assert.deepEqual(calls[1].options,{smooth:false,from:null,to:'b'});
-calls=renderCalls(' const regionalRoads=',' const offsets=',{preview:{regional_roads:[draws.region]}});
+calls=renderCalls(' const regionalRoutes=',' const offsets=',{preview:{regional_roads:[draws.region]}});
 assert.equal(calls.length,1);assert.deepEqual(calls[0].options,{from:null,to:'b'},'The shared mountain junction is never replaced by the source city');
 const yinping={from:'yinping',to:'shujun',new_branch:[[250,402],[196,447],[214,502]]};
 calls=renderCalls(' const roads=',' const drawnAccess=',{extras:[['yinping','shujun']],view:{catalog:{map_presentation:{added_land_roads:[yinping]}}}});

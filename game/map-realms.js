@@ -135,6 +135,11 @@
      if(!cost){shore=true;break;}
      if(cost===3)river=true;
     }
+    if(grid.exclusive){
+     // Round each turn inside its own half-cell. Shared reverse curves
+     // cannot cut across a narrow neighbour or separate at a junction.
+     result.push([cx,cy]);continue;
+    }
     if(shore){
      // Double controls interpolate the original vertex at a narrow shore.
      result.push([cx,cy],[cx,cy]);continue;
@@ -275,8 +280,46 @@
   return path;
  }
 
+ // Reproject each mainland cell lookup once per relief grid. A single
+ // zone per cell feeds borders, fill, names and population in full-world mode.
+ function worldLookup(grid,extent){
+  const pixels=new Int32Array(936*900).fill(-1);
+  for(let y=0;y<900;y++)for(let x=0;x<936;x++){
+   const [u,v]=extent.equalArea(72+(2*x+1)/26,50-(2*y+1)/30);
+   const i=Math.floor(u/grid.step),j=Math.floor(v/grid.step);
+   if(i>=0&&i<grid.width&&j>=0&&j<grid.height)pixels[y*936+x]=j*grid.width+i;
+  }
+  return pixels;
+ }
+ function worldDistricts(sites,core,lookup,districts){
+  const width=936,height=900,step=2;
+  const costs=new Uint8Array(lookup.length),zones=new Uint16Array(lookup.length);
+  for(let p=0;p<lookup.length;p++){
+   const q=lookup[p];
+   if(q>=0){zones[p]=core.zones[q];costs[p]=core.grid.costs[q];}
+  }
+  sites.forEach(([id],i)=>{
+   const runs=districts[id];if(!runs)return;
+   for(let j=0;j<runs.length;j+=2){
+    const start=runs[j],end=runs[j+1];
+    zones.fill(i+1,start,end);
+    for(let p=start;p<end;p++)if(!costs[p])costs[p]=1;
+   }
+  });
+  const grid={width,height,step,costs,atlas:true,exclusive:true};
+  const totals=new Float64Array(sites.length);
+  for(let row=0;row<height;row++){
+   const km2=111.195**2*4/(26*30)*Math.cos((50-(2*row+1)/30)*Math.PI/180);
+   for(let p=row*width;p<(row+1)*width;p++)if(zones[p]&&costs[p]!==3)totals[zones[p]-1]+=km2;
+  }
+  const areas=new Map(sites.map(([id],i)=>[id,Math.round(totals[i])]));
+  const provinces=sites.map(([id])=>globalThis.GameMapAdministration?.provinces[id]??id);
+  const mesh=trace(grid,zones,sites.length);
+  return {...mesh,areas,grid,zones,provinces,provincePath:provinceLines(mesh.edges,provinces)};
+ }
+
  function geography(relief){
-  let grid,key,result,wide,expanded,extraKey;
+  let grid,key,result,wide,expanded,extraKey,lookup;
   return (sites,world)=>{
    const extent=world.projection==='eqc'&&globalThis.GameMapExtent;
    grid??=unpack(relief);
@@ -305,9 +348,8 @@
    if(cut<0)return wide;
    const extra=sites.slice(cut).map(([id])=>id),ids=extra.join(':');
    if(!expanded||ids!==extraKey){
-    const areas=new Map(wide.areas);
-    for(const id of extra)areas.set(id,districts[id][1]);
-    expanded={...wide,areas,paths:wide.paths.concat(extra.map(id=>districts[id][0]))};
+    lookup??=worldLookup(grid,extent);
+    expanded=worldDistricts(sites,result,lookup,districts);
     extraKey=ids;
    }
    return expanded;

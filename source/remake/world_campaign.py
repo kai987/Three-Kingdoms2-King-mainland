@@ -7,6 +7,7 @@ import json
 
 from . import grain_units
 from .world_sites import SITES, ROUTES
+from .world_bridges import BRIDGE_DAYS
 
 WEST = 'https://zh.wikisource.org/zh-hant/後漢書/卷88'
 WA = 'https://zh.wikisource.org/zh-hant/三國志/卷30'
@@ -33,7 +34,8 @@ CENTRES = {'qiuci','shule','yutian','yamatai','funan','linyi','pyu'}
 # Keep stock and transit ownership independent of an uncertain ancient ruler.
 # Only contemporary or approximated political units, not modern nation states.
 # The western commander's office is an administrative garrison, not a kingdom.
-EXTRA = frozenset(k for k,v in SITES.items() if v[-1] in ('N','S'))
+PENINSULA = frozenset(k for k,v in SITES.items() if v[-1]=='P')
+EXTRA = PENINSULA | frozenset(k for k,v in SITES.items() if v[-1] in ('N','S'))
 PARENT = {'oceo':'funan','ksetra':'pyu','halin':'pyu','east_xianbei':'danhan','mathura':'taxila'}
 POLITIES = {'pyu':'驃城邦','danhan':'鮮卑','taxila':'貴霜','madurai':'潘地亞',
             'anuradhapura':'獅子國','tamralipti':'耽摩栗底港','xiyu':'西域長史府'}
@@ -83,7 +85,18 @@ def realm_preview():
                 faction_officers=counts)
 
 
-def staff(data, key):
+def role_profile(person, i, classic):
+    if classic:
+        return dict(health_max=80,martial_strength=68+6*i,intellect=72-7*i,virtue=65,
+                    terrain_affinity=2,source_stats={},basis={})
+    # Stable individual rolls. No culture, title change or scenario multiplier.
+    roll=sha256(('officer-v1:'+person).encode()).digest()
+    return dict(health_max=70+roll[0]%25, martial_strength=55+6*i+roll[1]%27,
+                intellect=61-6*i+roll[2]%25, virtue=50+roll[3]%31,
+                terrain_affinity=roll[4]%3,source_stats={},basis={})
+
+
+def staff(data, key, classic=False):
     name=SITES[key][0]
     year=data['start_year']
     for i,amount in enumerate(garrison(key)):
@@ -93,9 +106,8 @@ def staff(data, key):
         label=name+('主' if chief else '守' if i==0 else '尉')
         data['people'].append(dict(person_id=person,name=label,runtime_id=ident,
             birth_year=year-30-i,service_year=year,death_year=year+45-i,
-            chronology_basis='world_role_game_estimate',portrait_policy='generic_placeholder',
-            profile=dict(health_max=80,martial_strength=68+6*i,intellect=72-7*i,virtue=65,
-                         terrain_affinity=2,source_stats={},basis={})))
+            chronology_basis='world_role_game_estimate',portrait_policy='generic_placeholder' if classic else 'generated',
+            profile=role_profile(person,i,classic)))
         data['initial_officers'].append(dict(person_id=person,city=key,troops=amount,ruler=chief,
                                              resolve_death_year=False))
         data['appearance_windows'][person]=[]
@@ -147,9 +159,11 @@ def leg(a,b,kind,via,coordinates,positions,rules):
         land=sum(km(u,v) for u,v in zip(path,path[1:]))*rules['detours'][kind]
         water=0
         days=ceil(land/speed[kind])
-    return {'id':f'{a}:{b}:{mode}','from':a,'to':b,'mode':mode,'terrain':kind,
+    route_id=f'{a}:{b}:{mode}'
+    bridges=BRIDGE_DAYS.get(route_id,0)
+    return {'id':route_id,'from':a,'to':b,'mode':mode,'terrain':kind,
             'distance_km':round(land+water,1),'land_km':round(land,1),'sea_km':round(water,1),
-            'days':max(1,days),'draw':draw,'bridge_days':0,'transfer_days':2 if sea else 0}
+            'days':max(1,days)+bridges,'draw':draw,'bridge_days':bridges,'transfer_days':2 if sea else 0}
 
 
 GATEWAYS = {k for a,b,_,_ in ROUTES for k in (a,b) if k not in SITES}
@@ -173,13 +187,17 @@ def additions(data):
 
 
 def configure(data,pack,legacy=False):
-    sites={k:v for k,v in SITES.items() if not legacy or k not in EXTRA}
+    excluded=PENINSULA if legacy==2 else EXTRA if legacy else ()
+    sites={k:v for k,v in SITES.items() if k not in excluded}
     if legacy:
         pack['cities']=[c for c in pack['cities'] if c['id'] in sites]
         for field in ('regional_roads','sea_routes'):
-            pack[field]=[r for r in pack[field] if r['from'] not in EXTRA and r['to'] not in EXTRA]
-    else:
-        data['factions'].extend(pack['factions'])
+            pack[field]=[r for r in pack[field] if r['from'] not in excluded and r['to'] not in excluded]
+            for row in pack[field]:
+                row['days']-=row['bridge_days']
+                row['bridge_days']=0
+    if legacy is not True:
+        data['factions'].extend(r for r in pack['factions'] if r['city'] in sites)
         data['officer_count']+=2*len(sites)
     data['full_world']=True
     data['title']+=' · 全域'
@@ -190,13 +208,13 @@ def configure(data,pack,legacy=False):
     for key,(name,seat,note,east,north,group) in sites.items():
         if key in data['initial_owners']:
             raise ValueError('Duplicate world seat '+key)
-        source=WEST if group=='X' else WA if group in 'WKN' else SOUTH
+        source=WEST if group=='X' else WA if group in 'WKNP' else SOUTH
         source=SOURCES.get(key,source)
         data['city_history'][key]=dict(
             detail=f'{name} · {seat}（{note}）。地望有異說，地圖採候選位置。地方據點可佔領，兵糧、人口與道路為遊戲推定。',
             detail_ja=f'{name} · {seat}（{note}）。比定地の一例。占領可能な在地拠点で、兵糧・人口・経路は推定値です。',
             neutral_label=name+'（中立）',sources=[source])
-        if not legacy:
+        if legacy is not True:
             data['city_history'][key]['detail']+=' 守臣與君長為遊戲配置的職位，並非考定人名。'
             data['city_history'][key]['detail_ja']+=' 君長と守将はゲーム上の役職名です。'
         data['city_coordinates'][key]=[east,north]
@@ -209,10 +227,10 @@ def configure(data,pack,legacy=False):
         data['city_income'][key]=dict(gold=26 if trade else 16,grain=65 if centre else 45,reserves=20)
         data['initial_city_development'][key]=dict(land=120 if centre else 85,industry=110 if trade else 65,
             population=24000 if centre else 9600 if trade else 5400,governance=50)
-        if not legacy:
+        if legacy is not True:
             data['initial_owners'][key]=OWNERS[key]
             data['initial_city_resources'][key]=stock(key)
-            staff(data,key)
+            staff(data,key,classic=legacy==2)
     for field,links in (('regional_roads','links'),('sea_routes','sea_links')):
         for row in pack[field]:
             ends=[row['from'],row['to']]
@@ -224,15 +242,19 @@ def configure(data,pack,legacy=False):
     ports.extend(sorted({k for r in pack['sea_routes'] for k in (r['from'],r['to'])}-set(ports)))
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=12)
 def identity(base_hash,legacy=False):
     # Separate the save and route caches even when the scenario ID is identical.
-    if legacy:
+    if legacy==2:
+        sites={k:v for k,v in SITES.items() if k not in PENINSULA}
+        routes=[r for r in ROUTES if r[0] not in PENINSULA and r[1] not in PENINSULA]
+        version,settings='world-2:',[sites,routes,{k:OWNERS[k] for k in sites},{k:ROLES[k] for k in sites}]
+    elif legacy:
         sites={k:v for k,v in SITES.items() if k not in EXTRA}
         routes=[r for r in ROUTES if r[0] not in EXTRA and r[1] not in EXTRA]
         version,settings='world-1:',[sites,routes]
     else:
-        version,settings='world-2:',[SITES,ROUTES,OWNERS,ROLES]
+        version,settings='world-3:',[SITES,ROUTES,OWNERS,ROLES,BRIDGE_DAYS]
     rules=json.dumps(settings,separators=(',',':'))
     return sha256((version+base_hash+':'+rules).encode()).hexdigest()
 

@@ -50,7 +50,7 @@ _PROFILES = (
     ('ksetra funan oceo jinlin dunxun', (5,6,7,8,9,10), 32, 235),
     ('linyi panpan langyaxiu', (9,10,11,12), 34, 205),
     ('sidiao yediao', (11,12,1,2,3), 30, 185),
-    ('gaya tsushima iki matsura ito na fumi yamatai kuna toma', (6,7,8,9), 24, 175),
+    ('okjeo dongye baekje mokji saro gaya tsushima iki matsura ito na fumi yamatai kuna toma', (6,7,8,9), 24, 175),
     ('danhan east_xianbei buyeo yilou', (6,7,8), 17, 210),
     ('wusun yueban cheshi shule qiuci yanqi xiyu yutian wucha shanshan', (4,5,6,7), 6, 345),
 )
@@ -79,12 +79,15 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False):
     deficits = set(last.get('deficit', ())).intersection(earlier.get('deficit', ()))
     soaked = set(last.get('wet', ()))
     record, links, zones = {}, {}, {}
+    # The basin name seeds both settlement and replay. Pre-peninsula worlds
+    # used Gaya. Select by saved geography even when processing a city subset.
+    peninsula = 'okjeo' if regional and 'okjeo' in catalog.climate.cities else 'gaya'
     for city in sorted(active):
         site = catalog.climate.cities[city]
         region = site['climate_region_id']
         profile = CLIMATE.get(city) if regional else None
         if profile:
-            region = 'monsoon-' + profile[0]
+            region = 'monsoon-' + (peninsula if profile[0] == 'okjeo' else profile[0])
         if region not in zones:
             # Neighbours share a wet/dry tendency but not the same rainfall.
             zones[region] = draw('rain-band', region, limit=5)

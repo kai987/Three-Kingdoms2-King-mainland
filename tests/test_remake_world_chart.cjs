@@ -49,7 +49,7 @@ with open('game/data/campaigns/208-10.json',encoding='utf-8') as f:
 `],{cwd:root+'..'}));
 reg.registerWorld(pack);
 const pathOf=ps=>'M'+ps.map(p=>p.join(' ')).join('L');
-const forks=require('../docs/verification/world-227/forks.json');
+const forks=require('../docs/verification/peninsula-atlas/forks.json');
 assert.equal(forks.length,14);
 function edges(d){
  const result=[];
@@ -129,14 +129,33 @@ const context={world:GameMapExtent.world(data.world),position:chart.position,rea
  active:rows.filter(c=>c.world_site||data.active_cities.includes(c.id)),game:{cities:{}},catalog:{}};
 const mesh=realms.districts(context);
 assert.equal(mesh,realms.districts(context));
-assert.equal(mesh.paths.length,184);
+assert.equal(mesh.paths.length,189);
 const population=people.prepare(context);
 for(const site of pack.cities){
  assert.match(mesh.paths[context.active.indexOf(site)],/^M.+Z$/);
  assert(population.byId.get(site.id).area>0);
 }
 const base=realms.districts({...context,active:context.active.filter(c=>!c.world_site)});
-assert.equal(base.zones,mesh.zones);
+assert.notEqual(base.zones,mesh.zones);
+for(const [i,c] of context.active.entries()){
+ const [x,y]=context.position(c);
+ assert.equal(mesh.zones[Math.floor(y/2)*936+Math.floor(x/2)],i+1,c.id);
+}
+const painted=new Uint8Array(mesh.zones.length);
+for(const [key,runs] of Object.entries(GameWorldChart.districts)){
+ const zone=context.active.findIndex(c=>c.id===key)+1;
+ assert(zone>0);
+ for(let i=0;i<runs.length;i+=2)for(let j=runs[i];j<runs[i+1];j++){
+  assert.equal(painted[j]++,0,key);
+  assert.equal(mesh.zones[j],zone,key);
+ }
+}
+for(const r of [...pack.regional_roads,...pack.sea_routes]){
+ assert.equal(r.bridge_days,GameLandChart.bridges[r.id]?.length||0,r.id);
+}
+assert(GameLandChart.bridges['saro:gaya:land']?.length);
+assert(GameLandChart.bridges['dunxun:ksetra:sea']?.length);
+assert([...mesh.areas.values()].every(a=>a>0));
 assert.equal(base.areas.size,142);
-assert.equal(mesh.areas.size,184);
-console.log('World campaign: 37 coastal reaches, 110 directional routes, 184 districts');
+assert.equal(mesh.areas.size,189);
+console.log('World campaign: 37 coastal reaches, 130 directional routes, 189 districts');

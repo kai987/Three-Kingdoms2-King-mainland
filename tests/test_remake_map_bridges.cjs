@@ -21,6 +21,16 @@ assert.equal((html.match(/data-river-bridge="b2"/g)||[]).length,1);assert(html.i
 assert(!context.mapBridgeLayer(['<path class="coastal-lane" d="SEA"/>']).includes('data-river-bridge="b2"'),'Sea-lane geometry never requests a bridge');
 assert(!context.mapBridgeLayer(['<path class="river-lane" d="SEA"/>']).includes('data-river-bridge="b2"'),'Sailing along an inland river never requests a bridge');
 assert(!context.mapBridgeLayer([]).includes('data-river-bridge="b2"'),'An inactive dynamic road does not show its bridge');
+// Full-world approaches use the same deck in the printed atlas and campaign projection.
+const route={id:'saro:gaya:land'};
+context.GameLandChart={bridges:{[route.id]:[[[26,60],[52,90]]]}};
+context.GameMapExtent={active:true,equalArea:(x,y)=>[x,y]};
+html=context.mapBridgeLayer([],[],[route,route]);
+assert.equal((html.match(/data-river-bridge="world-saro:gaya:land-0"/g)||[]).length,1);
+assert(html.includes('d="M26 60L52 90"'));
+context.GameMapExtent.active=false;
+assert(context.mapBridgeLayer([],[],[route]).includes('d="M73 48L74 47"'));
+assert(!context.mapBridgeLayer([],[],[]).includes('world-saro:gaya:land-0'));
 context.view.catalog.map_presentation={};assert.equal(context.mapBridgeLayer([]),'','Absent optional metadata retains legacy display');
 const scene=app.slice(app.indexOf('<svg id="world-map"')).split('</svg>')[0];
 const order=['${regionalRoads}','${navigableSeas}','${navigableRivers}','${bridges}','${epicentres.contours}',

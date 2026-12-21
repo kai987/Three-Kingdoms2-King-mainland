@@ -143,7 +143,7 @@ def static_allowlist():
     spec = importlib.util.spec_from_file_location('tk2_static_allowlist', source)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    for helper in ('portrait_static_assets', 'civil_portrait_static_assets',
+    for helper in ('portrait_static_assets', 'civil_portrait_static_assets', 'frontier_portrait_static_assets',
                    'audio_effect_static_assets', 'original_ui_static_assets', 'equipment_icon_static_assets',
                    'event_scene_static_assets',
                    'battle_static_assets', 'battlefield_static_assets', 'siege_static_assets', 'battle_marker_static_assets',

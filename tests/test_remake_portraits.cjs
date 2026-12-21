@@ -143,6 +143,12 @@ const source=fs.readFileSync(require('node:path').join(__dirname,'../game/app.js
  assert.equal(shipped.by_runtime_id['1044'],'historical-wang-jian-liaodong');
  assert.equal(shipped.people['historical-wang-jian-liaodong'].kind,'nes_original');
  assert.equal(shipped.people['historical-wang-jian-liaodong'].original_id,11);
+ function frontName(pid){
+  if(pid==='san14-candidate-0201')return 'north-wuhuan-qiuliju';
+  if(pid==='san14-candidate-0740')return 'north-wuhuan-tadun';
+  if(/^historical-(?:goguryeo|wuhuan)-/.test(pid))return pid.replace('historical-','north-');
+ }
+ let northCount=0;
  for(const[pid,row]of Object.entries(shipped.people)){
   if(row.kind==='generic_placeholder'){
    assert.equal(released.asset(pid),null);
@@ -153,8 +159,12 @@ const source=fs.readFileSync(require('node:path').join(__dirname,'../game/app.js
    continue;
   }
   assert.deepEqual(row.white,{path:`/assets/portraits/white/${pid}.png`,width:512,height:640},pid);
-  assert.deepEqual(released.asset(pid),{...row.white,enhanced:true},pid);
+  if(frontName(pid)){
+   northCount++;
+   assert.deepEqual(released.asset(pid),{path:`/assets/frontier/${frontName(pid)}.webp`,width:224,height:224,enhanced:false});
+  }else assert.deepEqual(released.asset(pid),{...row.white,enhanced:true},pid);
  }
+ assert.equal(northCount,26);
  const refinedPeople=Object.keys(shipped.people).filter(pid=>shipped.people[pid].refined).sort();
  assert.deepEqual(refinedPeople,['historical-liu-yan-shu','historical-xiahou-bo','historical-xue-yong','historical-yuan-chen']);
  const xue='historical-xue-yong',xueRow=shipped.people[xue];
@@ -193,10 +203,10 @@ const source=fs.readFileSync(require('node:path').join(__dirname,'../game/app.js
  for(const[at,pid]of additions.entries()){
   const runtime=1024+at;assert.equal(peoplePool.people[pid].runtime_id,runtime);
   assert.equal(shipped.by_runtime_id[String(runtime)],pid);assert.equal(released.personId(appendedCatalog,runtime),pid);
-  assert.equal(released.asset(pid).path,`/assets/portraits/white/${pid}.png`);
+  assert.equal(released.asset(pid).path,frontName(pid)?`/assets/frontier/${frontName(pid)}.webp`:`/assets/portraits/white/${pid}.png`);
   const visible=released.html(pid,peoplePool.people[pid].name,{size:'detail',source:true});
   assert(visible.includes(`data-portrait-person="${pid}"`));
-  assert(visible.includes('512×640白底'));assert(visible.includes('非史實容貌'));assert(!visible.includes('4倍放大'));
+  assert(visible.includes(frontName(pid)?'正面繪像':'512×640白底'));assert(visible.includes('非史實容貌'));assert(!visible.includes('4倍放大'));
   assert.equal(shipped.people[pid].enhanced.rendering,'redrawn128');
   assert.equal(shipped.people[pid].kind,'generated');assert.equal(shipped.people[pid].original_id,null);
  }

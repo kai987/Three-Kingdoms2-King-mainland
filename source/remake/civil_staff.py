@@ -9,7 +9,7 @@ from hashlib import sha256
 import re
 
 from .errors import GameError
-from . import command_books, historical_campaigns, payroll, view_transport
+from . import local_staff, command_books, historical_campaigns, payroll, view_transport
 from .officers import (OfficerProfile, PersonDefinition, initialize_officer,
                        is_generated_ref, year_state, YearState)
 
@@ -26,7 +26,8 @@ PORTRAIT_POOLS = {
     'male': tuple(f'clerk-{number:02d}' for number in range(1, 8)),
     'female': tuple(f'clerk-{number:02d}' for number in range(8, 11)),
 }
-PORTRAITS = LEGACY_PORTRAITS + PORTRAIT_POOLS['male'] + PORTRAIT_POOLS['female']
+PORTRAITS = (LEGACY_PORTRAITS + PORTRAIT_POOLS['male'] + PORTRAIT_POOLS['female']
+             + tuple(f'local-{key}-{i}' for key in local_staff.NAMES for i in range(1,6)))
 _ID = re.compile(r'clerk-([0-9]{6,12})\Z')
 _CITY_FIELDS = {'owner', 'owner_since_tick', 'shortage_since_month',
                 'zero_since_tick', 'last_checked_month', 'misses',
@@ -158,6 +159,17 @@ def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=
     return dict(record, profile=record['profile'].copy())
 
 
+def _recruit_record(campaign, state, number, origin):
+    """Localize modern portraits without altering the archived identity source."""
+    person = _immutable_record(campaign, state, number)
+    culture = local_staff.locale(origin) if origin else None
+    if culture and 'gender' in person:
+        index = _seed(f'{SCHEMA}:local:{state.seed}:{number}:{origin}') % 5
+        person.update(origin=origin, gender='male' if index < 3 else 'female',
+                      name=local_staff.NAMES[culture][index], portrait=f'local-{culture}-{index+1}')
+    return person
+
+
 @lru_cache(maxsize=4096)
 def _identity_template(seed, number, names, legacy, legacy_portrait):
     random = _seed(f'{SCHEMA}:person:{seed}:{number}')
@@ -281,7 +293,7 @@ def _offer(campaign, state, city, row, reason):
     number = pool['next_id']
     if number > 1000000:
         return
-    person = _immutable_record(campaign, state, number)
+    person = _recruit_record(campaign, state, number, city.id)
     pool['next_id'] += 1
     m = month_index(state)
     person.update(health=person['profile']['health_max'], troops=0, experience=0,
@@ -620,9 +632,9 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
     seen = set()
     migrations = []
 
-    def record(person, employee=False):
+    def record(person, employee=False, city_id=None):
         fields = _EMPLOYEE_FIELDS if employee else _RECORD_FIELDS
-        if not isinstance(person, dict) or set(person) - {'gender'} != fields:
+        if not isinstance(person, dict) or set(person) - {'gender','origin'} != fields:
             raise ValueError('Civil staff person fields')
         match = _ID.fullmatch(person['id']) if isinstance(person['id'], str) else None
         if match is None or person['id'] in seen:
@@ -631,7 +643,13 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
         if not 1 <= number < pool['next_id'] or person['id'] != f'clerk-{number:06d}':
             raise ValueError('Civil staff sequence')
         seen.add(person['id'])
-        expected = _immutable_record(campaign, state, number)
+        # Older saves have no origin and retain their exact previous identity.
+        origin=person.get('origin')
+        if 'origin' in person and (not isinstance(origin,str) or origin not in state.cities
+                                   or not local_staff.locale(origin) or 'gender' not in person
+                                   or not employee and origin!=city_id):
+            raise ValueError('Civil staff origin')
+        expected = _recruit_record(campaign, state, number, origin)
         if 'gender' not in person and 'gender' in expected:
             expected = _immutable_record(campaign, state, number, legacy_portrait=True)
         if ('gender' in person) != ('gender' in expected):
@@ -673,7 +691,7 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
                 or not _int(row['cooldown_until_month'], 0, m+RULES['cooldown_months'])):
             raise ValueError('Civil staff city ledger')
         if row['candidate'] is not None:
-            record(row['candidate'])
+            record(row['candidate'], city_id=key)
         if city_occupancy(state, city) > campaign.catalog.rules.city_officer_capacity:
             raise ValueError('Civil staff combined city capacity')
     for key, person in pool['people'].items():

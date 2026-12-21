@@ -23,14 +23,19 @@ LAND = {
                'shule yutian', 'xiyu cheshi'],
     'mountain': ['yanqi cheshi', 'qiuci wusun yueban', 'wusun cheshi', 'wusun shule',
                  'taxila wucha', 'lelang gaya', 'rinan linyi', 'yongchang shan halin', 'halin pyu',
-                 'pyu ksetra', 'ksetra jinlin', 'linyi funan', 'yamatai kuna'],
+                 'pyu ksetra', 'ksetra jinlin', 'linyi funan', 'yamatai kuna',
+                 'guonei okjeo dongye saro gaya', 'lelang okjeo', 'baekje dongye', 'mokji saro'],
     'plain': ['taxila mathura tamralipti', 'yunzhong danhan east_xianbei buyeo yilou',
-              'east_xianbei liucheng', 'buyeo xuantu', 'matsura ito na fumi', 'funan oceo', 'funan jinlin dunxun panpan langyaxiu'],
+              'east_xianbei liucheng', 'buyeo xuantu', 'matsura ito na fumi', 'funan oceo', 'funan jinlin dunxun panpan langyaxiu',
+              'lelang baekje mokji gaya'],
 }
 SEA = ['gaya tsushima iki matsura', 'na toma yamatai', 'linyi oceo',
        'oceo dunxun', 'panpan langyaxiu sidiao yediao', 'dunxun ksetra', 'ksetra tamralipti madurai anuradhapura', 'anuradhapura dunxun']
 # Intermediate waypoints constrain the game corridors, not claims of measured journeys.
 WAY = {
+    'okjeo:dongye': [(127.25,39.15),(127.59,38.59),(128.32,38.02)],
+    'dongye:saro': [(128.76,37.3),(128.87,36.66)],
+    'lelang:okjeo': [(126.69,39.44)],
     'taxila:wucha': [(73.1,35.3),(74.4,35.9),(74.9,36.55),(75.4,36.85)],
     'taxila:mathura': [(74.3,32.1),(75.6,31.3),(77.2,28.6)],
     'mathura:tamralipti': [(80.4,26.45),(81.85,25.45),(85.15,25.6),(87.65,24.95)],
@@ -157,8 +162,7 @@ def atlas_routes(places,land):
 
 
 def districts(land):
-    # Split multi-site states by nearest seat. Count only land pixels, with
-    # latitude correction. Tiny islands are below the resolution of some masks.
+    # Player and observer render the same exclusive land claims.
     rows=json.loads((ROOT/'map-history-data.js').read_text().split('=',1)[1].split(';')[0])
     by_id={r['id']:r for r in rows if r['region'] not in ('C','A','Q')}
     # These are stylised strategic catchments, clipped to the same land
@@ -170,29 +174,35 @@ def districts(land):
         _,key,_,_,_,lon,lat=left.split()
         points=[to_xy(tuple(map(float,p.split(',')))) for p in polygon.split()]
         by_id[key]=dict(ll=[float(lon),float(lat)],d='M'+'L'.join(f'{x:.3f},{y:.3f}' for x,y in points))
-    out={}
-    for k,r in by_id.items():
-        if not r['d']:
-            continue
-        import re
+    # Resolve every overlapping claim (including the Pyu and Funan ports)
+    # on one board. A run is [first cell, exclusive end] on the relief grid.
+    import re
+    keys=list(by_id)
+    owner=np.full((900,936),-1,dtype=np.int16)
+    distance=np.full(owner.shape,np.inf)
+    mask=np.zeros(land.shape,'uint8')
+    for i,k in enumerate(keys):
+        # The satellite seats share the parent polygon.
+        r=by_id[{'halin':'pyu','ksetra':'pyu','oceo':'funan'}.get(k,k)]
         pts=np.array(re.findall(r'(-?[\d.]+),(-?[\d.]+)',r['d']),float)
-        mask=np.zeros(land.shape,'uint8')
+        mask.fill(0)
         cv2.fillPoly(mask,[np.rint(pts).astype('int32')],1)
-        yy,xx=np.where(mask & land)
-        keys=[k]+{'pyu':['halin','ksetra'],'funan':['oceo']}.get(k,[])
-        closest=cKDTree([to_xy(by_id[i]['ll']) for i in keys]).query(np.c_[xx,yy])[1]
-        for i,ident in enumerate(keys):
-            selected=closest==i
-            x,y=xx[selected],yy[selected]
-            if not len(x):
-                raise ValueError('No land for '+ident)
-            mask.fill(0)
-            mask[y,x]=1
-            outlines=cv2.findContours(mask,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)[0]
-            rings=[cv2.approxPolyDP(v,.85,True).reshape(-1,2) for v in outlines]
-            path=''.join('M'+'L'.join(str(u)+' '+str(v) for u,v in ring)+'Z' for ring in rings if len(ring)>=3)
-            area=int(round((111.195**2/(26*30))*np.cos(np.deg2rad(50-(y+.5)/30)).sum()))
-            out[ident]=[path,area]
+        # A town can straddle a one-cell river bank (e.g. Mathura).
+        # Preserve its occupied bank without filling the surrounding channel.
+        u,v=to_xy(by_id[k]['ll'])
+        cells=mask[1::2,1::2] & land[1::2,1::2]
+        cells[int(v//2),int(u//2)]=1
+        y,x=np.where(cells)
+        delta=(2*x+1-u)**2+(2*y+1-v)**2
+        take=delta<distance[y,x]
+        owner[y[take],x[take]]=i
+        distance[y[take],x[take]]=delta[take]
+    out={}
+    for i,k in enumerate(keys):
+        runs=np.flatnonzero(np.diff(np.r_[False,owner.ravel()==i,False]))
+        if not len(runs):
+            raise ValueError('No land for '+k)
+        out[k]=runs.tolist()
     return out
 
 

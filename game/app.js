@@ -396,13 +396,22 @@ function mapBackgroundHref(original){
  const value=view.catalog.map_presentation?.road_center_corrections?.backgrounds?.[original]||original;
  return typeof GamePaths==='undefined'?value:GamePaths.asset(value);
 }
-function mapBridgeLayer(layers,complete=[]){
+function mapBridgeLayer(layers,complete=[],routes=[]){
  const meta=globalThis.GameMapGeoBridges||view.catalog.map_presentation?.road_bridges;if(!meta)return '';
  const ids=new Set(meta.baked);
  for(const d of complete)for(const id of meta.by_path[d]||[])ids.add(id);
  for(const layer of layers)for(const match of layer.matchAll(/<path class="road-underlay" d="([^"]+)"/g))
   for(const id of meta.by_path[match[1]]||[])ids.add(id);
- return [...ids].map(id=>{const bridge=meta.bridges[id];if(!bridge)return '';
+ const spans=new Map([...ids].map(id=>[id,meta.bridges[id]]));
+ for(const route of routes){
+  const decks=globalThis.GameLandChart?.bridges?.[route.id];
+  if(!decks)continue;
+  for(const [i,points] of decks.entries()){
+   const path=globalThis.GameMapExtent.active?points:points.map(([x,y])=>GameMapExtent.equalArea(72+x/26,50-y/30));
+   spans.set('world-'+route.id+'-'+i,{d:'M'+path.map(p=>p.join(' ')).join('L')});
+  }
+ }
+ return [...spans].map(([id,bridge])=>{if(!bridge)return '';
   return `<g data-river-bridge="${escapeHtml(id)}" fill="none" stroke-linecap="butt" stroke-linejoin="round" pointer-events="none">${meta.style.map(style=>`<path d="${escapeHtml(bridge.d)}" stroke="${style.stroke}" stroke-width="${style.width}"/>`).join('')}</g>`;
  }).join('');
 }
@@ -1445,7 +1454,8 @@ function renderMap(){
   const arrow=r.one_way&&index===r.draw.length-2?' marker-end="url(#oneway-river-arrow)"':'';
   return part.mode==='river'?`<path class="river-lane" d="${d}" data-river-route="${escapeHtml(r.id)}"${part.reach_id?' data-river-reach="'+escapeHtml(part.reach_id)+'"':''}${arrow}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
- const regionalRoads=(preview?.regional_roads||view.catalog.regional_roads||[]).filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)&&roadAvailable(r)).flatMap(r=>r.draw.map((part,index)=>{
+ const regionalRoutes=(preview?.regional_roads||view.catalog.regional_roads||[]).filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)&&roadAvailable(r));
+ const regionalRoads=regionalRoutes.flatMap(r=>r.draw.map((part,index)=>{
   if(!firstAccess(part))return '';
   const d=registeredPath(part.points,{from:index===0&&!r.shared_junction?r.from:null,to:index===r.draw.length-1?r.to:null});
   return `<g data-regional-road="${r.from}-${r.to}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
@@ -1468,7 +1478,8 @@ function renderMap(){
   const stem=x===a&&y===b?'':`<g pointer-events="none" stroke="#2d2114" stroke-width="1.1"><path d="M${a} ${b}L${x} ${y}"/><circle cx="${a}" cy="${b}" r="1.7" fill="#ffe890"/></g>`;
   return stem+`<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y}) scale(.75)"><title>${label}</title><rect x="-12" y="-12" width="24" height="24" fill="transparent"/><path d="M0-8L8 0L0 8L-8 0Z"/><path d="M-4 0H4"/></g>`;
  }).join('');
- const bridges=mapBridgeLayer([roads,expansionRoads,regionalRoads,navigableSeas,navigableRivers],bridgePaths);
+ const bridges=mapBridgeLayer([roads,expansionRoads,regionalRoads,navigableSeas,navigableRivers],bridgePaths,
+  fullWorld?[...regionalRoutes,...seaRoutes.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to))]:[]);
  const labelName={major:'主城',giant:'巨大都市',large:'大都市',all:'全部',none:'关闭'}[cityLabels];
  const searchName=GameI18n.locale==='ja'?'都市・勢力を検索':'搜尋城池或勢力';
  const fullscreenName=GameI18n.locale==='ja'?'全画面表示':'全螢幕地圖';

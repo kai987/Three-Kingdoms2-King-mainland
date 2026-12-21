@@ -6,8 +6,18 @@
  const pathPattern=/^\/assets\/portraits\/(?:original|generated)\/[A-Za-z0-9_-]+\.png$/;
  const enhancedPathPattern=/^\/assets\/portraits\/enhanced\/[A-Za-z0-9_-]{1,128}\.png$/;
  const personPattern=/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/;
+ const frontier=key=>({kind:'generated',fictional:true,original_id:null,
+  path:'/assets/frontier/'+key+'.webp',width:224,height:224});
+ const northern=new Map([
+  ['san14-candidate-0201','north-wuhuan-qiuliju'],['san14-candidate-0740','north-wuhuan-tadun']
+ ]);
+ for(const [realm,keys] of Object.entries({
+  wuhuan:'nanlou supuyan wuyan sufuwan',
+  goguryeo:'gogukcheon sansang dongcheon jungcheon gyesu queen-u ugeo yeonin annyu eulpaso goyuru myeongnim-eosu bak-wigeo deungnae miru yu-okgu nyuyu dayu eumu myeongnim-holdo'
+ }))for(const key of keys.split(' '))northern.set('historical-'+realm+'-'+key,'north-'+realm+'-'+key);
  function civilEntry(key){
   if(typeof key!=='string')return null;
+  if(/^local-[a-z_]{2,24}-[1-5]$/.test(key))return frontier(key);
   const base='/assets/civil-staff';
   const identity={kind:'generated',fictional:true,original_id:null};
   if(/^clerk-[123]$/.test(key))return {...identity,path:`${base}/${key}.png`,width:32,height:40,
@@ -75,8 +85,11 @@
     generated.set(person.id,Object.freeze(row));
    }
   }
-  function entry(id){return typeof id==='string'?(generated.get(id)||index?.people[id]||
-   (id==='historical-cai-yang-runan'?caiYang:null)):null;}
+  function entry(id){
+   if(northern.has(id))return {...frontier(northern.get(id)),fictional:false};
+   return typeof id==='string'?(generated.get(id)||index?.people[id]||
+   (/^world-[a-z_]{2,24}-(?:chief|guard)$/.test(id)?frontier(id):
+   id==='historical-cai-yang-runan'?caiYang:null)):null;}
   function selectedAsset(row,size){
    if(!row?.path)return null;
    if((size==='roster'||size==='library')&&row.thumbnail&&!failedPaths.has(row.thumbnail.path))return{...row.thumbnail,enhanced:true};
@@ -92,7 +105,9 @@
   }
   function civilHtml(key,rawName,{className='civil-staff-portrait',locale:language=locale()}={}){
    if(!['civil-staff-portrait','event-staff-face'].includes(className))className='civil-staff-portrait';
-   const value=civilAsset(key),title=language==='ja'?'架空の文吏・共通肖像':'架空文吏・共用肖像',name=i18n?.t?i18n.t(String(rawName||''),language):String(rawName||'');
+   const value=civilAsset(key),title=value?.path.includes('/frontier/')
+    ?(language==='ja'?'架空の文吏・正面肖像':'架空文吏・正面繪像')
+    :(language==='ja'?'架空の文吏・共通肖像':'架空文吏・共用肖像'),name=i18n?.t?i18n.t(String(rawName||''),language):String(rawName||'');
    return value?`<img data-civil-portrait="${escape(key)}" data-civil-name="${escape(rawName||'')}" class="${className}" src="${escape(root.GamePaths?.asset(value.path)||value.path)}" width="${value.width}" height="${value.height}" alt="${escape(name?name+'・'+title:title)}" loading="lazy" decoding="async">`:`<span class="${className} civil-staff-placeholder" role="img" aria-label="${escape(title)}">吏</span>`;
   }
   function description(row,asset=null){
@@ -108,6 +123,7 @@
    const enhanced=asset?.enhanced;
    if(enhanced&&row.enhanced?.rendering==='nearest4x')return text('新增繪製像素肖像・4倍放大・非史實容貌','新規制作のドット肖像・4倍拡大・史実の容貌ではありません');
    if(enhanced&&row.enhanced?.rendering==='redrawn128')return text('新增繪製像素肖像・128×160補繪・非史實容貌','新規制作のドット肖像・128×160描き直し・史実の容貌ではありません');
+   if(row.path?.startsWith('/assets/frontier/'))return text('在地人物・正面繪像・非史實容貌','現地人物・正面肖像・史実の容貌ではありません');
    if(row.fictional){
     if(row.width===512)return text('架空武將・512×640白底共用肖像','架空の武将・512×640白背景の共通肖像');
     return enhanced?text('架空武將・共用像素肖像・明暗強化','架空の武将・共通ドット肖像・陰影強化'):text('架空武將・共用原版像素肖像','架空の武将・共通の原作ドット肖像');
