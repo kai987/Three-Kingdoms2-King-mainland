@@ -13,18 +13,30 @@
 - 三張新增原創場景與既有江景輪播。新人物採正面繪像，文吏依招募地抽取五對姓名和面貌，聘用後不隨遷調更換。220 位文吏、94 位全域武將、26 位烏桓與高句麗人物共 340 份相異 WebP。所有圖均經 Chromium 解碼為 224 × 224。五官、姿勢與衣飾採人工目視檢查。94 位全域武將的武力、智力、德行組合各異。
 - Python 61 項、Node 七組、桌面 Chromium 兩項通過。輪播測試檢查漸變中點、循環、減少動態及經典封面切換。招募測試用固定缺員條件，檢驗候選、偽造肖像拒絕、扣款、錄用與重載。曾發現舊劇本缺少帶方、兩地姓名重複、馬圖拉河岸中心落空、舊震災測試只預期一條斷路等問題，修正後重驗。未做歷史確切疆界或人物真容認證。
 
+## 正面肖像與相容性複驗
+
+- 首輪分支 `b13d5124` 的[全量檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/50709111789)失敗。重編路線來源校驗值及繁體用詞，舊圖 653 條過橋紀錄和 283 條通行控制紀錄未變。招募地的姓名與圖像配對獨立於舊姓名產生器。
+- 逐欄核對運輸存檔回放。十二個回合中，只有葭萌案例第七、八回合的國內城候選人改為優羅。測試先驗證姓名、性別、肖像和招募地，再在副本上還原該候選人的舊欄位以比對封存雜湊。沒有重寫原始回合或隨機數預期。文吏、運輸、行軍存檔及全域四組共 41 項通過。繁體詞庫、194 邊地與宋建呂興三組共 19 項通過。不同批次有重疊，不累加。離線複查時發現道路測試的擷取範圍缺少區域道路篩選式，已校正擷取起點並加驗重複橋梁、投影切換與路線隱藏。78 個 Node 測試檔均通過。
+- 二十九種開局合計 5,474 個城心均落於自身區域，沒有空面積，重取相同幾何時複用同一物件。詳見 atlas-review.cjs。
+- 依原圖順序重繪 25 個第四號文吏，維持姓名、檔名與招募順序。眉眼放鬆、嘴角自然微揚，避免誇張笑容。以五官與輪廓作人工比較，雜湊只檢查檔案是否不同。圖鑑內有「重繪 25 人」及「只看五官」檢視，產物位於 `build/verify`。畫面年齡與服裝是角色美術設計，不由存檔年齡動態繪製。
+
 ## 重現
 
 在根目錄使用專案的瀏覽器與 Web 依賴。修改幾何時先編譯 world chart，再編譯 land chart。橋梁在離線產製時按路徑及水域重新計算，執行期讀取常數。
 
 ```sh
 export NODE_PATH="$PWD/tools/browser-tests/node_modules" PYTHONPATH=source:tests MARCH_CORE_BACKEND=python
+# 修改地圖來源後以 node game/build_map_bridges.cjs --passages 更新清單
+python3 -B game/build_campaigns.py --check
 python3 -B game/build_world_chart.py --check
 python3 -B game/build_land_chart.py --check
+node docs/verification/peninsula-atlas/atlas-review.cjs
 python3 -B docs/verification/world-227/check.py >build/peninsula-openings.jsonl
 diff -u docs/verification/peninsula-atlas/openings.jsonl build/peninsula-openings.jsonl
 python3 -B -m unittest test_remake_world_campaign test_remake_coastal_passage test_remake_civil_staff test_remake_civil_portrait_static test_remake_portrait_static
-for group in portraits civil_portraits events loading_cover map_realms map_extent world_chart; do node tests/test_remake_$group.cjs || exit 1; done
+python3 -B -m unittest test_remake_locales test_remake_194_frontier_review test_remake_songjian_luxing
+python3 -B -m unittest test_remake_civil_staff_campaign test_remake_transport_safety test_remake_march_save_compat test_remake_world_campaign
+for file in tests/test_remake_*.cjs; do node "$file" || exit 1; done
 python3 -B game/build_web.py
 node tools/browser-tests/node_modules/@playwright/test/cli.js test --config tools/browser-tests/playwright.config.mjs --workers=1 --project=desktop-chromium --grep 'World campaign toggles|pixel loading cover'
 python3 -B docs/verification/peninsula-atlas/faces.py

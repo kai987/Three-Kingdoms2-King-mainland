@@ -150,15 +150,20 @@ def initialize(campaign, state):
     synchronize(campaign, state, opening=True)
 
 
-def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=False, origin=None):
+def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=False):
     """Independent per-ID source; validation can verify generated attributes."""
     names = getattr(campaign.catalog, 'historical_names', None)
     if names is None:
         names = frozenset(row['name'] for row in campaign.catalog.by_id.values())
     record = _identity_template(state.seed, number, frozenset(names), legacy, legacy_portrait)
-    person = dict(record, profile=record['profile'].copy())
-    if origin:
-        culture = local_staff.locale(origin)
+    return dict(record, profile=record['profile'].copy())
+
+
+def _recruit_record(campaign, state, number, origin):
+    """Localize modern portraits without altering the archived identity source."""
+    person = _immutable_record(campaign, state, number)
+    culture = local_staff.locale(origin) if origin else None
+    if culture and 'gender' in person:
         index = _seed(f'{SCHEMA}:local:{state.seed}:{number}:{origin}') % 5
         person.update(origin=origin, gender='male' if index < 3 else 'female',
                       name=local_staff.NAMES[culture][index], portrait=f'local-{culture}-{index+1}')
@@ -288,8 +293,7 @@ def _offer(campaign, state, city, row, reason):
     number = pool['next_id']
     if number > 1000000:
         return
-    origin = city.id if local_staff.locale(city.id) else None
-    person = _immutable_record(campaign, state, number, origin=origin)
+    person = _recruit_record(campaign, state, number, city.id)
     pool['next_id'] += 1
     m = month_index(state)
     person.update(health=person['profile']['health_max'], troops=0, experience=0,
@@ -645,7 +649,7 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
                                    or not local_staff.locale(origin) or 'gender' not in person
                                    or not employee and origin!=city_id):
             raise ValueError('Civil staff origin')
-        expected = _immutable_record(campaign, state, number, origin=origin)
+        expected = _recruit_record(campaign, state, number, origin)
         if 'gender' not in person and 'gender' in expected:
             expected = _immutable_record(campaign, state, number, legacy_portrait=True)
         if ('gender' in person) != ('gender' in expected):

@@ -1,5 +1,6 @@
 """Road relief assertions against real 208-10 roads and the saved engine."""
 from contextlib import ExitStack
+from copy import deepcopy
 import gzip
 from hashlib import sha256
 import json
@@ -191,6 +192,16 @@ class RoadSafetyTests(unittest.TestCase):
                     for expected in case['legacy_commands']:
                         old.command('observe_turn',{},old.revision)
                         doc=old.to_dict()
+                        # In this replay the only new offer is at Guonei on turn 7.
+                        # Check its four changed identity fields before comparing
+                        # the rest of the snapshot to the original, unmodified digest.
+                        if name == 'jiameng' and expected['turn'] in (7, 8):
+                            doc = deepcopy(doc)
+                            clerk = doc['extension']['civil_staff']['cities']['guonei']['candidate']
+                            self.assertEqual((clerk['origin'], clerk['name'], clerk['gender'], clerk['portrait']),
+                                             ('guonei', '優羅', 'female', 'local-goguryeo-5'))
+                            del clerk['origin']
+                            clerk.update(name='唐伯章', gender='male', portrait='clerk-07')
                         self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
                                              state=digest(doc),rng=doc['rng']),expected)
                 legacy=next(d for d in legacy_decisions if d['unit_id']==case['id'] and d['tick']==case['tick'])

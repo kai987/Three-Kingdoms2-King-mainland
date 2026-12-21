@@ -358,7 +358,7 @@ class FrontierIdentities(TestCase):
             pool=local_staff.NAMES[culture]
             seen=set()
             for number in range(1,100):
-                record=civil_staff._immutable_record(s.game,state,number,origin=key)
+                record=civil_staff._recruit_record(s.game,state,number,origin=key)
                 names.add(record['name'])
                 index=pool.index(record['name'])+1
                 self.assertEqual(record['portrait'],f'local-{culture}-{index}')
