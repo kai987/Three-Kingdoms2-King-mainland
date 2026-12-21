@@ -5976,6 +5976,9 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await page.locator('#city-jump').selectOption('danhan');
  await expect(page.locator('#observer-return')).toBeVisible();
  await openAllocation(page);
+ const returning=(paused.state.extension.battle_reinforcement_returns||[]).filter(r=>r.owner==='realm_danhan');
+ const options=await page.locator('#allocation-officer option').evaluateAll(rows=>rows.map(o=>o.value));
+ for(const row of returning)for(const id of row.officers)expect(options).not.toContain(String(id));
  const officer=await page.locator('#allocation-officer').inputValue();
  const amount=Number(await page.locator('#allocation-troops').inputValue())+1;
  await setTroops(page,amount);await closeDialog(page);await waitIdle(page);

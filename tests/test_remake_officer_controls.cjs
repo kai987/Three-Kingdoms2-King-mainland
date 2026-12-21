@@ -3,6 +3,26 @@
 const commandBookFixture=require('./fixtures/command-books.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../game/app.js'),'utf8'),elements=new Map();
+// Match Travel._march_ids during observer handover. The source roster still
+// contains returning reinforcements until the journey actually finishes.
+{
+ let reads=0;
+ const officers={1:{alive:true,faction_id:'wei'},2:{alive:true,faction_id:'wei'},
+  3:{alive:false,faction_id:'wei'},4:{alive:true,faction_id:'wu'}};
+ const extension={travel:{marches:[{officers:[5]}]},
+  get battle_reinforcement_returns(){reads++;return [{officers:[1,3,4],owner:'wei'}];},
+  diplomacy:{envoys:{wu:{envoy:7}}},runan_yuan_audience:{officer:8}};
+ const game={officers,extension,battle:{extended:{reinforcements:{pending:[{officers:[2],owner:'wei'}]}}}};
+ const catalog={logistics:{marching_officers:[6]},transport_infrastructure:{marching_officers:[9]}};
+ const frame=vm.createContext({view:{game,catalog}});
+ vm.runInContext(source.slice(source.indexOf('const marching='),source.indexOf('const usesLogisticsV2=')),frame);
+ const ids=()=>Array.from(vm.runInContext('marching()',frame)).sort();
+ assert.deepEqual(ids(),[1,2,5,6,7,8,9]);
+ assert.deepEqual(ids(),[1,2,5,6,7,8,9]);
+ assert.equal(reads,1);
+ frame.view={game:{officers,extension:{}},catalog:{}};
+ assert.deepEqual(ids(),[]);
+}
 const element=selector=>{
  if(['#route-mode','#transfer-estimate'].includes(selector))return null;
  if(!elements.has(selector))elements.set(selector,{value:'',min:'',max:'',innerHTML:'',textContent:'',disabled:false});

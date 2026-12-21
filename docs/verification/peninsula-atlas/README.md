@@ -28,12 +28,13 @@
 
 ## V3.1.0.2 合併驗收
 
-本版整合 `3e139339` 與 `da86eab2`。分支原始清單保存在 [da86eab2](https://github.com/kai987/Three-Kingdoms2-King-mainland/tree/da86eab227543913ac8b1c8e9a57de3b5a613377/docs/verification/peninsula-atlas)。本目錄校驗清單更新了說明、季風區選擇與兩項測試檔案，原始開局記錄保持不變。
+本版整合 `3e139339` 與 `da86eab2`。分支原始清單保存在 [da86eab2](https://github.com/kai987/Three-Kingdoms2-King-mainland/tree/da86eab227543913ac8b1c8e9a57de3b5a613377/docs/verification/peninsula-atlas)。本目錄校驗清單更新了說明、季風區選擇、在途人員篩選與相關測試，原始開局記錄保持不變。
 
 - 新增五座城後，雨帶的首個地名改為東沃沮。舊版赤壁全域第 61 旬讀檔時，重算降雨與原記錄不符。現在結算與重播按存檔的城池目錄選取雨帶。舊圖使用 `monsoon-gaya`，新圖使用 `monsoon-okjeo`，同一旬每次計算每區只抽一次。災情校驗規則維持原樣。
 - 用赤壁 208 年 10 月全域、種子 3127 核對兩版雨帶、邪馬臺淹水差異與區域歷史摘要。測試為 `test_remake_world_campaign.FrontierIdentities.test_monsoon_replay_uses_saved_world_catalog`。
 - 從 V3.1.0.1 的種子 2026 全域觀戰重播匯出第 61 旬，讀入本版並單步推進。第 62 旬汾渭與巽他海溝兩筆地震應正常結算。以 `digest(verified_save_content(save))` 比較 V3.1.0.1 第 62 旬存檔，預期均為 `00315523d5d3d46bffca7b8c1a9ce1e2c2e608e0427ce2d2be4031d2cc69e4ff`。原始輸入的重現程式與逐旬校驗值見 [V3.1.0.1 地震驗收](https://github.com/kai987/Three-Kingdoms2-King-mainland/tree/v3.1.0.1/docs/verification/quake-latitude)。
 - 全域瀏覽器案例在選取扶餘時，要求君主正面像的檔名及解碼尺寸符合 `world-buyeo-chief.webp`、224 × 224。
+- 190 年全域觀戰進入第二旬，接管鮮卑後，返程援軍仍在城內名冊中。介面原先可選正在返程的武將，導致編兵由規則端拒絕。現在各名冊共用當次狀態的在途名單；指令、切換控制、讀檔及重新取得狀態時失效。以 `node tests/test_remake_officer_controls.cjs` 檢查重複查詢、更新與可選資格，瀏覽器實際核對編兵存檔及交還 AI 後的命令書。
 
 ## 重現
 

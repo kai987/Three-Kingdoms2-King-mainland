@@ -83,7 +83,28 @@ const isRuler=id=>GameOfficerChoices.isRuler(id,view?.game?.extension?.leaders);
 const portraitHtml=(id,size='roster',source=false,personId=null,displayName=null)=>GamePortraits.html(personId||GamePortraits.personId(view.catalog,id),displayName??name(id),{size,source});
 const faction=id=>id==='neutral'?'无主':factionDisplayName(view.catalog.factions.find(f=>f.id===id))||'守备军';
 const capacity=()=>view.catalog.rules.city_officer_capacity;
-const marching=()=>new Set([...(view.game?.extension?.travel?.marches||[]).flatMap(r=>r.officers),...(view.catalog.logistics?.marching_officers||[]),...(view.catalog.transport_infrastructure?.marching_officers||[]),...Object.values(view.game?.extension?.diplomacy?.envoys||{}).map(row=>row.envoy)]);
+const marching=(()=>{
+ // Every command, load and state refresh replaces view. Scan once per
+ // snapshot so same-turn control changes cannot reuse the previous roster.
+ const byView=new WeakMap();
+ return ()=>{
+  if(byView.has(view))return byView.get(view);
+  const game=view.game,ext=game?.extension||{};
+  const ids=new Set([...(ext.travel?.marches||[]).flatMap(row=>row.officers),
+   ...(view.catalog.logistics?.marching_officers||[]),
+   ...(view.catalog.transport_infrastructure?.marching_officers||[]),
+   ...Object.values(ext.diplomacy?.envoys||{}).map(row=>row.envoy)]);
+  if(ext.runan_yuan_audience)ids.add(ext.runan_yuan_audience.officer);
+  for(const orders of [game?.battle?.extended?.reinforcements?.pending,ext.battle_reinforcement_returns]){
+   for(const order of orders||[])for(const id of order.officers){
+    const officer=game.officers[id];
+    if(officer?.alive&&officer.faction_id===order.owner)ids.add(id);
+   }
+  }
+  byView.set(view,ids);
+  return ids;
+ };
+})();
 const usesLogisticsV2=()=>view.game?.extension?.logistics_rules_version===2;
 const routeModes=()=>['fastest','land',...(view.catalog.river_routes?.length?['river']:[]),...(view.catalog.travel_hazards?['special','sea','explore']:[])];
 const routeModeSelect=(mode='fastest')=>`<div class="route-choice"><label class="field" id="route-field">行军路线<select id="route-mode" data-exploring="${mode==='explore'}"></select></label><p class="small" id="route-unavailable" hidden>没有已知的可用路线。</p><button type="button" id="route-explore" aria-pressed="false" hidden>探索未知航路</button></div>`;
