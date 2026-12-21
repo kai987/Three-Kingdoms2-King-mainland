@@ -784,7 +784,6 @@ function selectFaction(){
  gameAudio.setScene('menu');
  const current=view.catalog.scenario_id;
  const scenarios=view.catalog.scenarios,pack=view.catalog.world_pack;
- globalThis.GameLoadingCover?.setScenarios?.(scenarios);
  let fullWorld=!!view.catalog.full_world;
  const initial=scenarios.find(x=>x.id===current)||scenarios[0];
  $('#main-menu').disabled=true;$('#main-menu').setAttribute('aria-expanded','true');
@@ -865,8 +864,8 @@ function selectFaction(){
   if(art)bindPainting($('#scenario-cover'),Array.isArray(opening.title)?battlePlain(...opening.title):opening.title,art,GameLoadingCover.historicalArt(base,true));
   for(const episode of episodes)bindPainting($(`[data-art="${episode.key}"]`),battlePlain(...episode.title),episode.url,episode.large);
   if(observerEntry)$('#setup-summary').insertAdjacentHTML('afterend',`<p id="observation-help" class="small">${battleText('觀戰可暫停接管勢力，下令後交還 AI。','一時停止して勢力を操作し、AIに戻せます。')}</p>`);
-  const refreshPreview=(id=setupPreview.faction,focus=setupPreview.focus)=>{
-   setPreviewFaction(id,focus);
+  const refreshPreview=(id=setupPreview.faction,focus=setupPreview.focus,reveal=false)=>{
+   setPreviewFaction(id,focus,reveal);
    if(setupPreview.district)setupPreview.district=setupPreview.focus;
    $('#library').disabled=true;renderMap();
   };
@@ -899,7 +898,7 @@ function selectFaction(){
   };
   document.querySelectorAll('input[name=faction]').forEach(input=>input.onchange=()=>refreshPreview(input.value,null));
   if($('#cancel-setup'))$('#cancel-setup').onclick=()=>{setupPreview=null;render();$('#main-menu').focus();};
-  refreshPreview();
+  refreshPreview(preferred,focus,!!keep?.reveal);
   $('#scenario').onchange=()=>draw($('#scenario').value);
   if(keep)$('#seed').value=keep.seed;
   if($('#full-world'))$('#full-world').onchange=e=>{
@@ -927,6 +926,10 @@ function selectFaction(){
   if(observerEntry)$('#begin-observation').onclick=()=>start('observer');
  };
  draw(initial.id);
+ globalThis.GameLoadingCover?.setScenarios?.(scenarios,(scenario,faction)=>{
+  if(!setupPreview||!$('#begin')||!scenarios.some(row=>row.id===scenario))return;
+  draw(scenario,{faction,seed:$('#seed').value,reveal:true});
+ });
  $('#scenario').focus();
 }
 function previewRulerPortrait(preview,chosen){

@@ -208,6 +208,42 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  assert.equal(classNode(f,'loading-cover-scenario').textContent,'184年起事前・張角傳道');
  queue.shift().fn();
  assert.equal(frames.at(-1).src,frames[0].src);
+
+ // Check the actual Start handler once per painting, including multiple
+ // protagonists inside one gallery, against the playable opening rosters.
+ const picks={
+  '184-02':'yellow_turban yellow_turban han yellow_turban',
+  '188-06':'han','190-01':'yuan_shao','191-10':'yuan_shao','194-06':'wei',
+  '196-06':'wei wei','198-03':'lubu','200-01':'wei wei','202-06':'yuan_shang',
+  '207-09':'wei shu shu','208-10':'wei shu wu wu','211-07-tongguan':'ma_teng',
+  '212-12':'shu','215-08':'wei wu','217-07':'shu','219-07':'shu wu',
+  '221-07':'shu wu','225-07':'shu','227-02':'shu shu','234-02':'shu shu',
+  '238-01':'wei','249-01':'wei wei','263-05':'wei','279-11':'wei'
+ };
+ const roster=['campaigns','supplements'].flatMap(group=>read(group+'/index.json').catalogs.map(read));
+ const choices=Object.entries(picks).flatMap(([key,ids])=>ids.split(' ').map(id=>['mainland'+key,id]));
+ assert.equal(choices.length,expected.length+1);
+ for(const [index,[scenario,faction]] of choices.entries()){
+  assert(roster.find(r=>r.id===scenario).factions.some(r=>r.id===faction),scenario+' '+faction);
+  const page=fixture({language:index%2?'ja':'zh-Hant'}),calls=[];
+  let tick,last;
+  page.window.setTimeout=fn=>tick=fn;
+  const createNode=page.document.createElement;
+  page.document.createElement=tag=>{const node=createNode(tag);if(tag==='img')last=node;return node;};
+  page.window.GameLoadingCover.setScenarios(rows,(...args)=>calls.push(args));
+  page.control('begin');page.mutate();page.changeMotion(false);
+  for(let i=0;i<index;i++){
+   tick();assert(last.src.endsWith('/'+expected[i]+'.webp'));last.onload();
+  }
+  // A slow next download must neither select the next scene nor reopen the menu.
+  if(index<expected.length)tick();
+  assert.deepEqual(calls,[]);
+  page.node('game-loading-start').onclick();
+  if(index<expected.length)last.onload();
+  page.node('game-loading-start').onclick();
+  assert.deepEqual(calls,[[scenario,faction]],'Start on '+(expected[index-1]??'zhang-jiao'));
+ }
+ console.log('40 covers selected the expected playable factions exactly once');
 }
 
 const retried=fixture(),{panel,button}=retried.status(),oldParent=panel.parentNode,oldNext=panel.nextSibling;

@@ -1,0 +1,31 @@
+v24.22.3
+Python 3.13.16
+40 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.130s
+
+OK
+{"output": "build/web", "files": 5720, "bytes": 809573230, "commit": "5e5a674385565a980a0981165d2e7eabfd3f8ae9", "content_sha256": "38834be11f97ec148d8fc372b8f929b621f1c30ffbaa356e66692426b374198e"}
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (21.7s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:522:1 › recovery callback waits for title Start (9.3s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:833:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (14.5s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (23.3s)
+  ✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:522:1 › recovery callback waits for title Start (9.9s)
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:833:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (14.5s)
+  6 passed (1.6m)
+  ✓   1 [desktop-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › changshe selects 184-02 han (6.2s)
+  ✓   2 [desktop-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › river-dusk selects 208-10 wei (6.6s)
+  ✓   3 [desktop-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › changban selects 208-10 shu (6.5s)
+  ✓   4 [desktop-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › red-fleet selects 208-10 wu (7.5s)
+  ✓   5 [desktop-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › 217-07 selects 217-07 shu (7.8s)
+  ✓   6 [desktop-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › yiling selects 221-07 wu (7.4s)
+  ✓   7 [touch-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › changshe selects 184-02 han (7.1s)
+  ✓   8 [touch-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › river-dusk selects 208-10 wei (7.5s)
+  ✓   9 [touch-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › changban selects 208-10 shu (7.7s)
+  ✓  10 [touch-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › red-fleet selects 208-10 wu (8.0s)
+  ✓  11 [touch-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › 217-07 selects 217-07 shu (8.2s)
+  ✓  12 [touch-chromium] › docs/verification/cover-entry/entry.spec.mjs:9:2 › yiling selects 221-07 wu (7.5s)
+  12 passed (1.5m)

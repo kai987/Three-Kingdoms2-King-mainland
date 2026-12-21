@@ -499,6 +499,7 @@ test('pixel loading cover animates, plays the original title and waits for Start
   await expect.poll(()=>page.evaluate(()=>gameAudio.getStatus().coverActive)).toBe(false);
   await expect(page.locator('#game-engine-status')).toBeHidden();
   await expect(page.locator('#scenario')).toHaveValue('mainland184-02');
+  await expect(page.locator('input[name=faction]:checked')).toHaveValue('yellow_turban');
   await expect(page.locator('#map-date')).toHaveAttribute('datetime','0184-02-01');
   await expect(page.locator('#world-map .city-hit')).not.toHaveCount(0);
   await expect(page.locator('#allocate')).toHaveCount(0);
@@ -831,6 +832,9 @@ test('city intelligence shows the development figures and uses the map name for 
 
 test('observer speed changes cadence without resuming a pause and city counts follow ownership',async({page})=>{
  await opening(page);
+ // This resource fixture belongs to He Jin, irrespective of the title painting.
+ await page.locator('#scenario').selectOption('mainland184-02');
+ await page.locator('input[name=faction][value=han]').check();
  const hanResources=/金\s*17,?360\s*·\s*糧\s*602,?610\s*·\s*兵士\s*124,?000\s*·\s*預備兵\s*13,?243\s*·\s*現役\s*49/;
  const openingResources=page.locator('.faction-choice [data-faction-resources="han"]');
  const openingSummary=page.locator('#setup-summary');

@@ -78,18 +78,36 @@
   const depiction=openingScenes.get(row.id);
   return {when:depiction?.[0]??row.id.slice('mainland'.length),title:depiction?depiction.slice(1):row.title,url};
  }
+ // These are playable faction IDs in the linked opening, not the year or
+ // the ruler's name in the caption. For instance, 279's wei slot is Jin.
+ const openingLeads={
+  '184-02':'yellow_turban','188-06':'han','190-01':'yuan_shao','191-10':'yuan_shao',
+  '194-06':'wei','196-06':'wei','198-03':'lubu','200-01':'wei','202-06':'yuan_shang',
+  '207-09':'shu','208-10':'wu','211-07-tongguan':'ma_teng','212-12':'shu',
+  '215-08':'wu','217-07':'shu','219-07':'shu','221-07':'shu','225-07':'shu',
+  '227-02':'shu','234-02':'shu','238-01':'wei','249-01':'wei','263-05':'wei','279-11':'wei'
+ };
+ // A gallery can show several sides of the same campaign.
+ const episodeLeads={
+  changshe:'han','winter-beacon':'wei','river-dusk':'wei',changban:'shu',
+  xiaoyao:'wei','white-robes':'wu',yiling:'wu'
+ };
  function paintings(row){
   const opening=openingArt(row);
   if(!opening)return [];
-  return [opening,...episodeArts(row)];
+  const lead=openingLeads[row.id.slice('mainland'.length)];
+  return [opening,...episodeArts(row)].map(art=>({
+   ...art,scenario:row.id,faction:episodeLeads[art.key]??lead
+  }));
  }
  // Start before the campaign catalog arrives. Its first four entries are
  // identical, so loading it never resets or replays the current scene.
  const initial=paintings({id:'mainland184-02'}).sort(byDate);
- let scenes=initial,currentScene=null,pendingImage,sceneTimer;
- function setScenarios(rows){
-  if(dismissed||scenes!==initial)return;
-  if(rows.length)scenes=initial.concat(rows.filter(row=>row.id!=='mainland184-02').flatMap(paintings)).sort(byDate);
+ let scenes=initial,currentScene=null,pendingImage,sceneTimer,chooseOpening;
+ function setScenarios(rows,choose){
+  if(dismissed)return;
+  chooseOpening=choose;
+  if(scenes===initial&&rows.length)scenes=initial.concat(rows.filter(row=>row.id!=='mainland184-02').flatMap(paintings)).sort(byDate);
  }
  function restartScenes(){
   root.clearTimeout?.(sceneTimer);
@@ -251,7 +269,7 @@
   if(dismissed||!cover)return;
   dismissed=true;cover.hidden=true;cover.setAttribute('aria-hidden','true');
   doc.removeEventListener('visibilitychange',motionChanged);
-  scenes=[];restartScenes();
+  scenes=[];chooseOpening=null;restartScenes();
   // Release the decorative city tree before campaign selectors become active.
   mapLayer?.replaceChildren?.();lastMapMarkup=null;
   sceneObserver?.disconnect();root.removeEventListener?.('resize',fitScene);
@@ -265,7 +283,10 @@
  }
  function enterGame(){
   checkReady();if(!openingReady||state.failed||dismissed)return;
+  // Capture the captioned image, never a pending download or the next timer.
+  const scene=currentScene??initial[0],choose=chooseOpening;
   void audio?.unlock();audio?.play('confirm');dismiss();
+  choose?.(scene.scenario,scene.faction);
   (doc.querySelector('#scenario')||doc.querySelector('#begin')||doc.querySelector('#allocate'))?.focus?.({preventScroll:true});
  }
  function checkReady(){
