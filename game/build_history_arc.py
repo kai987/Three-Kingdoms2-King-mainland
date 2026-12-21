@@ -13,6 +13,10 @@ def entry(s):
     chapter = book+'/卷'+s.source[1:].zfill(2)
     sides = list(dict.fromkeys(owner for _,owner in s.seats))
     action = {
+        'ganlu':('曹髦遇弒，司馬昭暫掌魏政 · 六月若條件允許則迎立曹奐',
+                 '曹髦が弑され、司馬昭が一時国政を担う · 六月に条件が整えば曹奐を擁立'),
+        'longzhong':('採納隆中對 · 孫權仍主政時，對吳外交 +10（至上限）',
+                     '隆中対を採用 · 孫権が君主なら対呉感情 +10（上限まで）'),
         'fleet':('優先進軍吳境，勝負由實戰決定','呉への進撃を優先、勝敗は戦闘次第'),
         'jiahq':('維持各路進軍優先','諸軍の進撃を引き続き優先'),
         'floodfan':('襄陽軍糧損失 30%，蜀軍優先攻襄陽','襄陽の兵糧を30%失い蜀軍は襄陽を優先'),
@@ -46,9 +50,17 @@ def entry(s):
     if len(sides)==2 and key not in SURRENDER:
         delta=10 if key in ('himiko','seal') else -8
         effect=tuple(t+f' · 外交 {delta:+d}' for t in effect)
-    return dict(counts=[len(sides),len(s.cast),len(s.seats)],front=False,title=s.title,
+    sources = [chapter]
+    if key == 'ganlu':
+        sources.extend(('晉書/卷002', '資治通鑑/卷077', '世說新語/賢媛'))
+    row = dict(counts=[len(sides),len(s.cast),len(s.seats)],front=False,title=s.title,
                 text=s.context,alternative=s.alternative,effect=effect,
-                sources=[[chapter,'https://zh.wikisource.org/zh-hant/'+chapter]])
+                sources=[[name,'https://zh.wikisource.org/zh-hant/'+name] for name in sources])
+    if key == 'ganlu':
+        row['intro'] = (
+            '「司馬昭之心，路人所知也。」曹髦決意親討司馬昭。王經苦諫，王沈、王業卻已出宮告密。宮中僅有數百人可用，還要拔劍登輦，親自出宮嗎？',
+            '「司馬昭の心は道行く者さえ知っている」。曹髦は自ら司馬昭を討つと決めた。王経は諫めたが、王沈と王業はすでに宮中を抜け出し密告した。手勢はわずか数百人。それでも剣を抜き、輦に乗って出撃するか。')
+    return row
 
 
 def refresh(file,start,end,rows):

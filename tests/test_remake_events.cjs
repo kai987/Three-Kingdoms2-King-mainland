@@ -91,8 +91,24 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  }
  assert(!validEvent({...chronicled,year:209}));
  assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));
+ for(const locale of ['zh-Hant','ja']){
+  for(const branch of ['record','diverge']){
+   const historic=branch==='record';
+   const event=row(1,'historical_arc_ganlu',{year:260,month:5,day:1,audience:'world',factions:['wei'],
+    city_ids:['henan'],person_ids:['san14-candidate-0530','san14-candidate-0348','san14-candidate-0130'],
+    details:{branch,gold:historic?0:-50,grain:0,relation:0,morale:historic?-10:4,troops:historic?300:0}});
+   assert(validEvent(event));
+   const ui=fixture([event]);
+   ui.i18n.locale=locale;
+   ui.events.observe(view([event]),{newGame:true});ui.drain();
+   assertScene(ui.modal.innerHTML,'historical-arc-ganlu');
+   const terms=locale==='ja'?['成済',historic?'司馬昭が一時国政を担う':'挙兵を見送る']:['成濟',historic?'司馬昭暫掌魏政':'暫緩討昭'];
+   for(const term of terms)assert(ui.modal.innerHTML.includes(term),term);
+   ui.events.dispose();
+  }
+ }
  const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,186);
+ assert.equal(sceneIds.length,187);
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
  for(const [kind,w] of workEntries){
@@ -140,7 +156,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,200,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,201,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');

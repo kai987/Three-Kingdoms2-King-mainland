@@ -8,6 +8,7 @@ import importlib.util
 import json
 import subprocess
 import struct
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -132,7 +133,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
             expected[f'{prefix}{key}.webp'] = (1672, 941)
             expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
         self.assertEqual(len(expected), 48)
-        for key in ('baima', 'longzhong', 'xiaoyao', 'white-robes'):
+        for key in ('baima', 'longzhong', 'xiaoyao', 'white-robes', 'ganlu'):
             expected[f'{prefix}{key}.webp'] = (1672, 941)
             expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
         self.assertEqual(SERVER.historical_cover_static_assets(),
@@ -161,6 +162,9 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 seen.add(hashlib.sha256(raw).digest())
         self.assertEqual(len(seen), 12)
 
+    def test_history_chapter_entries_match_the_rules_and_scene_allowlist(self):
+        subprocess.run([sys.executable, '-B', 'game/build_history_arc.py', '--check'], cwd=ROOT, check=True)
+
     def test_event_backdrops_are_shipped_by_both_entry_points(self):
         static = SERVER.event_scene_static_assets()
         prefix = 'assets/event-scenes/'
@@ -171,7 +175,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         self.assertEqual(static, {'/' + name: (name, 'image/webp') for name in expected})
         self.assertEqual({str(file.relative_to(ROOT / 'game'))
                           for file in (ROOT / 'game' / prefix).glob('*.webp')}, expected)
-        self.assertEqual(len(expected), 200)
+        self.assertEqual(len(expected), 201)
         for scene in ('first-mission', 'cao-ren', 'second-mission'):
             self.assertIn(f'{prefix}historical-runan-{scene}.webp', expected)
         hashes = {}

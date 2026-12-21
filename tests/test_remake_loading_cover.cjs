@@ -122,7 +122,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   assert.equal(ms,delay);timers.delete(fn);fn();
  }
  const early={id:'mainland184-02',title:'黃巾之亂'},late={id:'mainland211-07-tongguan',title:'潼關之戰'};
- for(const [opening,name] of [['200-01','baima'],['207-09','longzhong'],['215-08','xiaoyao'],['219-07','white-robes']]){
+ for(const [opening,name] of [['200-01','baima'],['207-09','longzhong'],['215-08','xiaoyao'],['219-07','white-robes'],['249-01','ganlu']]){
   const row={id:'mainland'+opening};
   assert.equal(api.episodeArt(row).url,'/nested/assets/loading/history/'+name+'.webp');
   assert.equal(api.episodeArt(row,true).url,'/nested/assets/loading/history/4k/'+name+'.webp');

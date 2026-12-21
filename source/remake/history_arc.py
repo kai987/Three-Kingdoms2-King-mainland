@@ -19,8 +19,8 @@ EXISTING = dict(longzhong='historical_three_visits',
                 sima='historical_gaopingling', yinping='historical_wei_invades_shu')
 # Date, ownership and actual duty outrank the historical script.
 DEATH = {'zhangjue':607, 'hejin':132, 'lubu':736, 'changan':42, 'sunce':557, 'baidi':952,
-         'masu':765, 'wuzhang':440, 'weiyan':189, 'maicheng':147, 'zhonghui':406}
-HEIRS = {'sunce':553, 'baidi':945, 'lubu':42, 'changan':893}
+         'masu':765, 'wuzhang':440, 'weiyan':189, 'maicheng':147, 'zhonghui':406, 'ganlu':530}
+HEIRS = {'sunce':553, 'baidi':945, 'lubu':42, 'changan':893, 'ganlu':348}
 SURRENDER = {'chengdu','jianye'}
 RAIDS = dict(guangzong=20, wuchao=40, fire=35, white=20, jieting=25,
              wangling=10, guanqiu=15, dan=25, yinping=20, floodfan=30,
@@ -30,7 +30,7 @@ RAIDS = dict(guangzong=20, wuchao=40, fire=35, white=20, jieting=25,
 CONFLICTS = set(RAIDS) | SURRENDER | {'fleet','jiahq','xuyou','huang','maicheng'}
 # Political alternatives still carry a cost but do not remove a person or city.
 SPIRIT = dict(scarves=10, sunquan=8, wei=10, han=10, wu=10, jin=10, regent=8,
-              sima=6, khan=10, seal=5, fleet=8, huang=5, himiko=4, steppe=-8,
+              sima=6, ganlu=-10, khan=10, seal=5, fleet=8, huang=5, himiko=4, steppe=-8,
               capital=-10, eunuchs=-10, kebineng=-10, floodfan=-20, chencang=-4, wuyin=10, qishan=-3,
               jlongxi=-2, jtao=4, jescort=3, jniutou=-8, jxiping=-3, jnanan=-5,
               jdidao=8, jtaoxi=12, jduan=-15, jluo=-3, jhouhe=-10, jiahq=6)
@@ -134,6 +134,8 @@ def _eligible(game, state, s, choices):
     from .historical_campaigns import attack_blocked
     if len(sides) == 2 and s.key in CONFLICTS and attack_blocked(state, *sides):
         return False
+    if s.key == 'ganlu' and x['leaders']['wei'] not in state.cities['henan'].roster.officer_ids:
+        return False
     for person, side, ruler in s.cast:
         ident = game.catalog.ids.get(person)
         officer = state.officers.get(ident)
@@ -157,6 +159,8 @@ def _options(game, state, s):
         away = game._march_ids(state)
         home = next((c for c in state.cities.values() if ident in c.roster.officer_ids),None)
         available = home is not None and ident not in away
+        if key == 'ganlu' and game.catalog.ids[pid(130)] in away:
+            return None
         if key == 'xuyou':
             target = state.cities['yingchuan']
             available = (available and ident != x['leaders'][owner] and
@@ -353,6 +357,8 @@ def valid_details(s,d):
                 and 0<=d['morale']<=4)
     if s.key == 'longzhong':
         return 0 <= d['relation'] <= 10 and d['gold'] == d['grain'] == d['troops'] == d['morale'] == 0
+    if s.key == 'ganlu' and not SPIRIT['ganlu'] <= d['morale'] <= 0:
+        return False
     if len(set(side for _,side in s.seats)) == 1 or s.key in SURRENDER:
         if d['relation'] != 0:
             return False

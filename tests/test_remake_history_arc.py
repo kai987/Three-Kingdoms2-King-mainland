@@ -1,5 +1,7 @@
 """History 2.0: real commands and saves, using the historical opening fixtures."""
+import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys
 import unittest
 from unittest.mock import patch
@@ -7,6 +9,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'source'))
 import test_remake_historical_campaigns as fixtures
 from remake import history_arc as arc, historical_campaigns, observer, diplomacy, domestic, strategic_ai
+from remake import succession_depositions
 from remake.errors import GameError
 
 
@@ -28,6 +31,136 @@ class HistoryChoices(unittest.TestCase):
             game.command(arc.COMMAND, payload, revision)
         self.assertEqual(game.revision, revision)
         return game
+
+    def _ganlu_court(self, faction='wei'):
+        # Reuse the late Wei roster after its reviewed debut dates are applied.
+        # Rewind the test court only. The full 249 opening is covered by replay.py.
+        data = fixtures.Catalog(fixtures.ROOT / 'game/data/campaigns/263-05.json').data
+        data['start_year'] = 260
+        people = {row['person_id']: row for row in data['people']}
+        mao, huan = arc.pid(530), arc.pid(503)
+        data['faction_rulers']['wei'] = people[mao]['runtime_id']
+        next(row for row in data['factions'] if row['id'] == 'wei')['captain'] = people[mao]['name']
+        for field in ('initial_officers', 'initial_free_officers'):
+            data[field] = [row for row in data[field] if (people[row['person_id']]['service_year'] or 0) <= 260]
+        ruler = next(row for row in data['initial_officers'] if row['person_id'] == huan)
+        ruler.update(person_id=mao, resolve_death_year=True)
+        data['initial_free_officers'].append(dict(person_id=huan, city='henan'))
+        data['appearance_locations'][mao] = 'henan'
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'court.json'
+            path.write_text(json.dumps(data, ensure_ascii=False))
+            game = fixtures.Headless(fixtures.Catalog(path))
+        game.command('new', dict(faction=faction, seed=2026), 0)
+        return game
+
+    def _to_june(self, game):
+        with patch.object(strategic_ai, '_open_ai_queue'):
+            for _ in range(3):
+                self.base.advance(game)
+                self.base.arrivals(game)
+        self.assertEqual((game.state.year, game.state.month, game.state.day), (260, 6, 1))
+        return self.base.resume(game)
+
+    def test_ganlu_once_then_june_accession(self):
+        game = self._ganlu_court()
+        state = game.state
+        mao, zhao, huan = (game.catalog.ids[arc.pid(n)] for n in (530, 348, 503))
+        before = game.export_save()
+        for _ in range(2):
+            choice, = arc.view(game, state)
+            self.assertTrue(choice['can_record'])
+            self.assertEqual(choice['city'], 'henan')
+        self.assertEqual(game.export_save(), before)
+        game = self.choose(game, 'ganlu')
+        event, = self.base.events(game, arc.kind('ganlu'))
+        released = state.officers[mao].troops
+        self.assertEqual(event['details'], dict(branch='record', gold=0, grain=0, troops=released,
+                                               relation=0, morale=-10))
+        self.assertEqual(game.state.cities['henan'].reserves, state.cities['henan'].reserves + released)
+        self.assertEqual(domestic.morale(game.state, 'henan'), domestic.morale(state, 'henan') - 10)
+        self.assertFalse(game.state.officers[mao].alive)
+        self.assertNotIn(mao, game.state.cities['henan'].roster.officer_ids)
+        self.assertEqual(game.state.extension['leaders']['wei'], zhao)
+        self.assertFalse(self.base.events(game, 'officer_death'))
+        self.assertEqual(game.state.rng.draws, state.rng.draws)
+        self.assertFalse(arc.valid_details(arc.STORIES[event['kind']], dict(event['details'], morale=-11)))
+        game = self._to_june(game)
+        self.assertEqual(game.state.extension['leaders']['wei'], huan)
+        self.assertEqual(game.state.officers[huan].loyalty, 100)
+        self.assertEqual(game.state.cities['henan'].roster.officer_ids.count(huan), 1)
+        self.assertTrue(game.state.officers[zhao].alive)
+        self.assertEqual(len(self.base.events(game, arc.kind('ganlu'))), 1)
+        self.assertEqual([e['person_ids'] for e in self.base.events(game, 'succession')
+                          if e['factions'] == ['wei']], [[arc.pid(348)], [arc.pid(503)]])
+        after = game.export_save()
+        succession_depositions.process(game, game.state)
+        self.assertEqual(game.export_save(), after)
+
+    def test_ganlu_diverge_or_skip_keeps_cao_mao(self):
+        for choose in (True, False):
+            with self.subTest(choose=choose):
+                game = self._ganlu_court()
+                mao = game.catalog.ids[arc.pid(530)]
+                if choose:
+                    gold = game.state.cities['henan'].gold
+                    game = self.choose(game, 'ganlu', 'diverge')
+                    self.assertEqual(game.state.cities['henan'].gold, gold - 50)
+                    self.assertEqual(game.state.extension[arc.REPRIEVES], {arc.pid(530): 1})
+                    self.assertEqual(game.person_definition(game.state, mao).death_year, 263)
+                game = self._to_june(game)
+                self.assertFalse(arc.view(game, game.state))
+                self.assertEqual(len(self.base.events(game, arc.kind('ganlu'))), int(choose))
+                self.assertTrue(game.state.officers[mao].alive)
+                self.assertEqual(game.state.extension['leaders']['wei'], mao)
+                # Even a matching interim leader without a historical choice is insufficient.
+                game.state.extension['leaders']['wei'] = game.catalog.ids[arc.pid(348)]
+                before = game.export_save()
+                succession_depositions.process(game, game.state)
+                self.assertEqual(game.export_save(), before)
+
+    def test_ganlu_rechecks_court_at_choice_and_accession(self):
+        game = self._ganlu_court()
+        s = game.state
+        payload = dict(kind=arc.kind('ganlu'), branch='record')
+        mao, zhao, jia, huan = (game.catalog.ids[arc.pid(n)] for n in (530, 348, 130, 503))
+        for actor, field, value in ((s.cities['henan'], 'owner', 'wu'), (s.officers[zhao], 'alive', False),
+                                    (s.officers[jia], 'faction_id', 'shu'), (s, 'month', 4)):
+            with patch.object(actor, field, value):
+                self.assertFalse(arc.view(game, s))
+        with patch.dict(s.extension['leaders'], wei=zhao):
+            self.assertFalse(arc.view(game, s))
+        roster = s.cities['henan'].roster.officer_ids
+        roster.remove(mao)
+        self.assertFalse(arc.view(game, s))
+        roster.append(mao)
+        for absent in (mao, zhao, jia):
+            with patch.object(game, '_march_ids', return_value={absent}):
+                self.assertFalse(arc.view(game, s)[0]['can_record'])
+                with self.assertRaises(GameError):
+                    arc.execute(game, s, payload)
+        with patch.dict(s.extension, lifespan='none'):
+            self.assertFalse(arc.view(game, s)[0]['can_record'])
+        game = self.choose(game, 'ganlu')
+        s = game.state
+        s.month = 6
+        for obj, field, value in ((s.cities['henan'], 'owner', 'wu'), (s.officers[huan], 'alive', False),
+                                  (s.officers[huan], 'faction_id', 'shu')):
+            with patch.object(obj, field, value):
+                before = game.export_save()
+                succession_depositions.process(game, s)
+                self.assertEqual(game.export_save(), before)
+
+    def test_ganlu_observer_and_other_player_use_one_resolution(self):
+        for faction in (observer.SEAT, 'shu'):
+            with self.subTest(faction=faction):
+                game = self._ganlu_court(faction)
+                self.assertFalse(arc.view(game, game.state))
+                game.command('observe_turn' if faction == observer.SEAT else 'end_turn', {}, game.revision)
+                game = self.base.resume(game)
+                arc.finish(game, game.state)
+                self.assertEqual(len(self.base.events(game, arc.kind('ganlu'))), 1)
+                self.assertEqual(game.state.extension['leaders']['wei'], game.catalog.ids[arc.pid(348)])
 
     def _third_visit(self):
         game = self.base.opening('207-09', 'shu')

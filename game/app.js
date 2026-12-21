@@ -619,7 +619,7 @@ function showHistoryChoices(){
   return `<article class="history-choice">
    <img src="${escapeHtml(globalThis.GamePaths?.asset(path)||path)}" alt="">
    <div><small>${view.game.year} · ${view.game.month}　${place}</small>
-    <h3>${battleText(...story.title)}</h3><p>${battleText(...story.text)}</p>
+    <h3>${battleText(...story.title)}</h3><p>${battleText(...(story.intro??story.text))}</p>
     ${reprieve?'<p>'+battleText('若改寫，該武將壽命延長三年，仍可能戰死。','分岐を選ぶと当人の寿命が三年延びます。戦死は防げません。')+'</p>':''}
     <div class="history-actions">
      <button data-story="${index}" data-path="record" ${can_record?'':'disabled'}>${battleText('依循史勢','史実に沿う')}<small>${battleText(...story.effect)}</small></button>

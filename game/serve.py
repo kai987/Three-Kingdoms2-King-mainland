@@ -120,6 +120,7 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'historical-arc-jhouhe',
                    'historical-arc-jiahq',
                    'historical-arc-longzhong',
+                   'historical-arc-ganlu',
                    # END history-arc
                    'historical-wu-funan', 'historical-jiuzhen-revolt', 'historical-xiping-revolt', 'canal-north', 'canal-south', 'canal-grain',
                    'canal-sui', 'canal-pinglu', 'canal-quan', 'canal-xin', 'canal-li', 'canal-jia',
@@ -245,9 +246,9 @@ def playable_catalogs():
 
 
 def historical_cover_static_assets():
-    """Publish the catalog paintings and the four curated historical scenes."""
+    """Publish the catalog paintings and the curated historical scenes."""
     assets = {}
-    keys = ['baima', 'longzhong', 'xiaoyao', 'white-robes']
+    keys = ['baima', 'longzhong', 'xiaoyao', 'white-robes', 'ganlu']
     keys.extend(Path(name).stem for name in playable_catalogs()
                 if re.fullmatch(r'(?:campaigns|supplements)/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name))
     for key in keys:

@@ -63,7 +63,7 @@ try{
   assert.equal(lines[1].name,'孫尚香');
  }
  const chapterView=clone(base);
- for(const [person_id,name] of [['xu-shu','徐庶'],['zhuge-liang','諸葛亮'],['cao-ren','曹仁'],['sima-yi','司馬懿'],['cao-shuang','曹爽'],['cao-fang','曹芳']])
+ for(const [person_id,name] of [['xu-shu','徐庶'],['zhuge-liang','諸葛亮'],['cao-ren','曹仁'],['sima-yi','司馬懿'],['cao-shuang','曹爽'],['cao-fang','曹芳'],['cao-mao','曹髦']])
   chapterView.catalog.library.push({person_id,name});
  const chapterSpeakers=[
   ['historical_three_visits',['liu-bei','xu-shu','zhuge-liang'],['xu-shu','liu-bei']],
@@ -77,6 +77,12 @@ try{
  for(const language of ['zh-Hant','ja'])for(const [kind,person_ids,expected] of chapterSpeakers){
   const exchange=dialogue.event(row(kind,1,{person_ids,details:{}}),chapterView,language,i18n);
   assert.deepEqual(exchange.map(line=>line.personId),expected,kind+' uses the chapter participants in speaking order');
+ }
+ for(const language of ['zh-Hant','ja']){
+  const lines=branch=>dialogue.event(row('historical_arc_ganlu',1,{person_ids:['cao-mao','sima-zhao','jia-chong'],details:{branch}}),chapterView,language,i18n);
+  assert.deepEqual(lines('record').map(line=>line.personId),[undefined,undefined],'Only messengers speak after the assassination');
+  assert.match(lines('record')[1].text,/成[濟済]/);
+  assert.equal(lines('diverge')[1].personId,'cao-mao');
  }
  const owned=row('equipment_acquired',1,{person_ids:['liu-bei','guan-yu'],details:{actor:'liu-bei',target:'guan-yu',from_person:'guan-yu',method:'owned'}});
  const loot=row('equipment_acquired',1,{person_ids:['guan-yu','cao-cao'],details:{actor:'guan-yu',target:'guan-yu',from_person:'cao-cao',method:'duel'}});

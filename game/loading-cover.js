@@ -30,7 +30,8 @@
   ['mainland200-01',['baima','200年・白馬之戰，萬眾取首','200年・白馬の戦い、関羽の一騎駆け']],
   ['mainland207-09',['longzhong','207年・隆中對','207年・隆中対']],
   ['mainland215-08',['xiaoyao','215年・逍遙津之戰','215年・逍遥津の戦い']],
-  ['mainland219-07',['white-robes','219年・白衣渡江','219年・白衣の渡江']]
+  ['mainland219-07',['white-robes','219年・白衣渡江','219年・白衣の渡江']],
+  ['mainland249-01',['ganlu','260年・甘露之變','260年・甘露の変']]
  ]);
  function episodeArt(row,fullSize=false){
   const episode=episodes.get(row.id);

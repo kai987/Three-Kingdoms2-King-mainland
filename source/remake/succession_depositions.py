@@ -1,4 +1,4 @@
-"""Conditional historical accessions following the removal of a living ruler."""
+"""Conditional historical accessions after a change of control at court."""
 
 from . import officer_relations
 
@@ -12,7 +12,20 @@ _DEPOSITIONS = {
 
 def process(game, state):
     """Apply a documented change if the court still matches at the month boundary."""
-    rule = _DEPOSITIONS.get((state.year, state.month))
+    month = state.year, state.month
+    rule = _DEPOSITIONS.get(month)
+    if month == (260, 6):
+        # Sima Zhao holds power between the assassination and Cao Huan's accession.
+        # A different route to the same leader must not trigger the enthronement.
+        from . import history_arc
+        event = history_arc.kind('ganlu')
+        capital = state.cities.get('henan')
+        if (not capital or capital.owner != 'wei'
+                or event not in state.extension.get(history_arc.RECEIPTS, {})
+                or history_arc.decisions(state).get(event) != 'record'):
+            return
+        regent = history_arc.pid(history_arc.HEIRS['ganlu'])
+        rule = ('wei', regent, regent, history_arc.pid(503))
     if rule is None:
         return
     faction, previous, regent, successor = rule
