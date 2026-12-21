@@ -333,7 +333,18 @@ test('pixel loading cover animates, plays the original title and waits for Start
   }
   await expect(page.locator('#begin')).toHaveCount(0);
   await expect(cover).toHaveAttribute('data-cover','river');
-  await expect.poll(()=>cover.locator('.cover-painting').evaluate(n=>n.complete&&n.naturalWidth>1200)).toBe(true);
+  const paintings=cover.locator('.cover-painting');
+  await expect(paintings).toHaveCount(4);
+  await expect.poll(()=>paintings.evaluateAll(nodes=>nodes.every(n=>n.complete&&n.naturalWidth>1200))).toBe(true);
+  const opacity=await cover.locator('.cover-slide').evaluateAll(slides=>[0,5250,7000,13000,19000,24000,31000].map(ms=>
+   slides.map(el=>{
+    const [animation]=el.getAnimations();animation.currentTime=ms;
+    return Number(getComputedStyle(el).opacity);
+   })));
+  expect(opacity).toEqual([[0,0,0],[0.5,0,0],[1,0,0],[0,1,0],[0,0,1],[0,0,0],[1,0,0]]);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(cover.locator('.cover-slide').first()).toHaveCSS('opacity','0');
+  await page.emulateMedia({reducedMotion:'no-preference'});
   await expect(cover.locator('.loading-cover-march')).toHaveCount(0);
   await page.screenshot({path:testInfo.outputPath('river-dusk.png')});
   await page.locator('#cover-switch').click();

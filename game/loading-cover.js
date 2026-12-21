@@ -210,6 +210,12 @@
   switchArt.onclick=()=>changeArt(!classic);
   cover.setAttribute('data-cover','river');
   cover.append(painting);
+  // The first scene stays under the others while they decode, or if one fails.
+  for(const name of ['winter-beacon','red-fleet','spring-town']){
+   const slide=image('/assets/loading/'+name+'.webp','cover-painting cover-slide');
+   slide.decoding='async';slide.fetchPriority='low';
+   cover.append(slide);
+  }
   const footer=element('footer','loading-cover-footer');message=element('p','loading-cover-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');slot=element('div','loading-cover-status-slot');
   startButton=element('button','loading-cover-start');startButton.id='game-loading-start';startButton.type='button';startButton.hidden=true;startButton.disabled=true;startButton.onclick=enterGame;
   const audioControls=element('div','loading-cover-audio');soundButton=element('button','loading-cover-sound');soundButton.id='game-loading-sound';soundButton.type='button';soundButton.onclick=toggleMusic;
