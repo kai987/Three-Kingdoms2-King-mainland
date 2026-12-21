@@ -1009,8 +1009,8 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  await expect(page.locator('#world-map #map-landscape > image')).toHaveAttribute('href',/map-wide-autumn[.]webp[?]v=[a-f0-9]{64}$/);
  await page.locator('#map-projection').click();
  const portrait=page.locator('#setup-summary .portrait-frame');await portrait.scrollIntoViewIfNeeded();
- const aligned=await page.locator('#setup-summary').evaluate(node=>{const a=node.querySelector('.portrait-frame').getBoundingClientRect(),b=node.querySelector('.setup-summary-copy').getBoundingClientRect();return {portrait:(a.top+a.bottom)/2,copy:(b.top+b.bottom)/2,height:a.height};});
- expect(aligned.height).toBe(40);expect(Math.abs(aligned.portrait-aligned.copy)).toBeLessThan(.6);
+ const aligned=await page.locator('#setup-summary').evaluate(node=>{const a=node.querySelector('.portrait-frame').getBoundingClientRect(),b=node.querySelector('.setup-summary-copy').getBoundingClientRect();return {portrait:(a.left+a.right)/2,copy:(b.left+b.right)/2,height:a.height,gap:b.top-a.bottom};});
+ expect(aligned.height).toBeGreaterThanOrEqual(108);expect(aligned.gap).toBeGreaterThanOrEqual(0);expect(Math.abs(aligned.portrait-aligned.copy)).toBeLessThan(.6);
  await historyScreenshot(page,testInfo,'ruler-portrait-centered',{fullPage:false});
  const map=page.locator('#world-map');await expect(map.locator('[data-city-road-bed]')).toHaveCount(1);await expect(map.locator('.city-hit[data-city=yidu]')).toHaveCount(0);await expect(map.locator('[data-inactive-city=yidu]')).toHaveCount(1);
  // Sample fixed projected channel cells on the final 4x painting, including under bridges.
@@ -1159,8 +1159,11 @@ test('dialogs, language, limits, save/load and automatic recovery use the real c
  const boxes=await page.locator('.city-command-tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>{const r=node.getBoundingClientRect();return {top:r.top,width:r.width,height:r.height};}));expect(Math.max(...boxes.map(r=>r.top))-Math.min(...boxes.map(r=>r.top))).toBeLessThanOrEqual(1);for(const box of boxes){expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);}
  expect(await page.locator('#inspector .resources dt').allTextContents()).toEqual(['資金','糧','預備兵']);
  const pairs=await page.locator('#inspector .resources .resource-pair').evaluateAll(nodes=>nodes.map(node=>{const a=node.querySelector('dt').getBoundingClientRect(),b=node.querySelector('dd').getBoundingClientRect();return{a:a.top,b:b.top};}));expect(pairs).toHaveLength(3);for(const pair of pairs)expect(Math.abs(pair.a-pair.b)).toBeLessThanOrEqual(3);
- for(const icon of await page.locator('.city-command-tabs img[data-original-ui]').all()){
-  await expect(icon).toBeVisible();await expect.poll(()=>icon.evaluate(node=>node.complete&&node.naturalWidth>0)).toBe(true);
+ const icons=page.locator('.city-command-tabs .command-icon');
+ await expect(icons).toHaveCount(4);
+ for(const icon of await icons.all()){
+  await expect(icon).toBeVisible();await expect(icon).toHaveCSS('background-image',/court-orders[.]webp/);
+  await expect.poll(()=>icon.locator('img[data-original-ui]').evaluate(node=>node.complete&&node.naturalWidth>0)).toBe(true);
  }
  await page.locator('#city-command-tab-army').focus();await page.keyboard.press('End');
  await expect(page.locator('#city-command-tab-town')).toBeFocused();await expect(page.locator('#city-command-panel-town')).toBeVisible();
@@ -4653,7 +4656,7 @@ test('succession updates live faction names and ruler portraits while historical
  };
  for(const locale of ['zh-Hant','ja']){
   await language(locale);await inspect('[data-current-faction-label]');await verifyLive();await historyScreenshot(page,testInfo,'successor-owner-'+locale);
-  const face=await portrait.boundingBox(),text=await identity.locator('[data-current-faction-label]').boundingBox();expect(Math.abs(face.y+face.height/2-text.y-text.height/2)).toBeLessThanOrEqual(2);
+  const face=await portrait.boundingBox(),text=await identity.locator('[data-current-faction-label]').boundingBox();expect(Math.abs(face.x+face.width/2-text.x-text.width/2)).toBeLessThanOrEqual(2);expect(Math.abs(face.y+face.height-text.y-text.height)).toBeLessThanOrEqual(2);
   await page.locator('#main-menu').click();await page.locator('#scenario').selectOption(fixture.save.scenario);await page.locator(`input[name=faction][value="${fixture.owner}"]`).check();
   const historical=page.locator('#setup-summary');await expect(historical.locator(`[data-portrait-person="${fixture.previous.person_id}"]`)).toBeVisible();await expect(historical).toContainText(await currentLabel(fixture.previous.name));await expect(historical.locator(`[data-portrait-person="${fixture.selected.person_id}"]`)).toHaveCount(0);expect(await tacticalSave(page)).toEqual(after,'A historical preview never rewrites the running ruler or faction');
   await page.locator('#cancel-setup').click();await inspect('[data-current-faction-label]');await verifyLive();

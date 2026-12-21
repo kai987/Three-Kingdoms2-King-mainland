@@ -1,0 +1,24 @@
+40 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+original UI: original capture mappings, individual remake equipment identities, truthful provenance, bilingual escaping, subpath URLs and image failure fallback passed
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+civil portraits: three128x160 variants, original hashes/geometry/ink/palette, fixedclerkIDs, allportraitsurfaces, snapshotfallback, locale/escaping and read-only state passed
+
+Desktop integration (before fullscreen journal fix)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (21.8s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1006:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (12.7s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1139:1 › dialogs, language, limits, save/load and automatic recovery use the real campaign (28.4s)
+  ✘  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1292:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (44.4s)
+  ✓  5 [desktop-chromium] › tests/browser_ui.spec.mjs:4633:1 › succession updates live faction names and ruler portraits while historical previews and saves stay intact (23.7s)
+    Locator:  locator('#journal')
+    Expected: visible
+    Received: hidden
+Rebuild and final verification
+{"output": "build/web", "files": 5723, "bytes": 810516124, "commit": "748a1c6d9c79612d28b9b453dcd47c69e68869ca", "content_sha256": "157e7287298b1c8095db5f07905c6c3723b7f2ec336064d3f0ca74390b12d977"}
+build/court/check.log:  ✓  1 [desktop-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (12.3s)
+build/court/check.log:  ✓  2 [touch-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (13.2s)
+build/court/check.log:  2 passed (27.2s)
+build/court/map.log:  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1292:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (15.7s)
+build/court/map.log:  1 passed (16.7s)

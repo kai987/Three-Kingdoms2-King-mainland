@@ -105,7 +105,6 @@
  const initial=paintings({id:'mainland184-02'}).sort(byDate);
  let scenes=initial,currentScene=null,pendingImage,sceneTimer,chooseOpening;
  function setScenarios(rows,choose){
-  if(dismissed)return;
   chooseOpening=choose;
   if(scenes===initial&&rows.length)scenes=initial.concat(rows.filter(row=>row.id!=='mainland184-02').flatMap(paintings)).sort(byDate);
  }
@@ -208,7 +207,7 @@
  }
  function blockBackground(){
   for(const node of doc.body.children){
-   if(node===cover||node.tagName==='SCRIPT'||node.tagName==='STYLE')continue;
+   if(node===cover||node.tagName==='DIALOG'||node.tagName==='SCRIPT'||node.tagName==='STYLE')continue;
    if(!background.has(node))background.set(node,node.getAttribute('inert'));
    node.setAttribute('inert','');
   }
@@ -269,7 +268,7 @@
   if(dismissed||!cover)return;
   dismissed=true;cover.hidden=true;cover.setAttribute('aria-hidden','true');
   doc.removeEventListener('visibilitychange',motionChanged);
-  scenes=[];chooseOpening=null;restartScenes();
+  restartScenes();
   // Release the decorative city tree before campaign selectors become active.
   mapLayer?.replaceChildren?.();lastMapMarkup=null;
   sceneObserver?.disconnect();root.removeEventListener?.('resize',fitScene);
@@ -280,6 +279,12 @@
   doc.removeEventListener('game-language-change',render);doc.removeEventListener('error',imageError,true);
   doc.removeEventListener('pointerdown',unlockMusic,true);doc.removeEventListener('keydown',unlockMusic,true);
   motion?.removeEventListener?.('change',motionChanged);
+ }
+ function returnToTitle(){
+  if(!dismissed||!cover)return;
+  dismissed=false;cover.hidden=false;cover.removeAttribute('aria-hidden');
+  audio?.setCoverActive(true);
+  listen();startButton.focus?.({preventScroll:true});
  }
  function enterGame(){
   checkReady();if(!openingReady||state.failed||dismissed)return;
@@ -366,8 +371,11 @@
   const audioControls=element('div','loading-cover-audio');soundButton=element('button','loading-cover-sound');soundButton.id='game-loading-sound';soundButton.type='button';soundButton.onclick=toggleMusic;
   audioNote=element('p','loading-cover-audio-note');audioNote.id='game-loading-audio-note';soundButton.setAttribute('aria-describedby',audioNote.id);audioControls.append(soundButton,audioNote);
   footer.append(message,slot,startButton,audioControls);shell.append(heading,stage,footer);cover.append(shell,switchArt);doc.body.append(cover);
+  listen();
+ }
+ function listen(){
   fitScene();root.addEventListener?.('resize',fitScene);
-  if(typeof root.ResizeObserver==='function'){sceneObserver=new root.ResizeObserver(fitScene);sceneObserver.observe(stage);}
+  if(typeof root.ResizeObserver==='function'){sceneObserver=new root.ResizeObserver(fitScene);sceneObserver.observe(stageNode);}
   try{motion=root.matchMedia?.('(prefers-reduced-motion: reduce)');}catch{}
   motionChanged();motion?.addEventListener?.('change',motionChanged);
   doc.addEventListener('visibilitychange',motionChanged);
@@ -380,6 +388,6 @@
   if(pendingPanel){attachStatus(pendingPanel);pendingPanel=null;}
   prepareAudio();render();checkReady();
  }
- root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,openingArt,episodeArts,setScenarios,whenEntered:()=>entered});
+ root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,openingArt,episodeArts,setScenarios,returnToTitle,dismiss,whenEntered:()=>entered});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window);
