@@ -3,10 +3,9 @@
  --song:'Songti TC','Songti SC','Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK TC',serif;
  --brush:'Kaiti TC','STKaiti','BiauKai','Yu Mincho',var(--song);
  --brass:#bc995e;--ivory:#f9e9c4;--pale:#edcc87;
- --lacquer:radial-gradient(ellipse at 45% 0%,#17423c80,transparent 72%),linear-gradient(116deg,#061f1e,#092d2b 50%,#041a19);
+ --lacquer:radial-gradient(ellipse at 45% 0%,#20524855,transparent 72%),linear-gradient(116deg,#031717,#092524 50%,#031716);
  --leaf:linear-gradient(116deg,#ad7940,#e7bd77 14%,#fff1b4 38%,#f1d18c 60%,#dca759 91%,#b77c3c);
  --parchment:linear-gradient(110deg,#f4dfb4,#fff5d9 42%,#f0dbb2);
- --greek-key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'%3E%3Cpath fill='none' stroke='%23e5bf79' stroke-width='1.6' d='M1 38V1h37M1 26h7V8h18V1M1 17h16V1M12 12h10v10H12v-5h14V8h6V1M1 32h7V22H1'/%3E%3C/svg%3E");
  --orders:url("assets/court-orders.webp");
 }
 body:not([data-map-screen]){background:#031513;color:var(--ivory);padding:7px 10px 10px}
@@ -49,7 +48,7 @@ body #notice.error:not(:empty){color:#871c14}
 #game-loading-cover::after{
  content:"";position:fixed;inset:7px;pointer-events:none;border:1px solid #ecc67a;
  box-shadow:inset 0 0 0 3px #180e05a6,inset 0 0 0 4px #b18d5194;
- background:var(--greek-key) top left/32px 32px no-repeat;z-index:5
+ z-index:5
 }
 #game-loading-cover[data-cover=river] .loading-cover-shell{
  width:clamp(340px,31vw,580px);padding:6vh 0 7vh;margin:0 0 0 2.4vw;gap:clamp(22px,5.7vh,72px);
@@ -75,7 +74,7 @@ body #notice.error:not(:empty){color:#871c14}
  text-shadow:0 2px 5px #000;
 }
 #title-actions button::before,#game-loading-cover[data-cover=river] #game-loading-start::before,
-#inspector .city-command-tabs .command-icon{
+#inspector .city-command-tabs .command-icon,#inspector .court-orders button:not([role=tab])::before{
  content:"";display:block;width:1.33em;aspect-ratio:1;background:var(--orders) var(--x,0%) var(--y,0%)/300% 200% no-repeat;
  filter:drop-shadow(1px 2px 2px #0007);
 }
@@ -112,17 +111,17 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
 .court-scroll{display:flex;flex-direction:column}
 .court-chapters{display:flex;flex-direction:column;position:relative;overflow:auto;gap:10px;padding:3px;scrollbar-width:thin;flex:1;min-height:0}
 #inspector button.court-chapter{
- height:clamp(82px,13vh,173px);flex:none;position:relative;display:grid;grid-template-columns:52% 48%;padding:0;
+ height:max(85px,calc((100% - 40px)/5));flex:none;position:relative;display:grid;grid-template-columns:60% 40%;padding:0;
  overflow:hidden;white-space:normal;align-items:center;background:#061c1b;border:1px solid #96794d;border-radius:0;
- color:var(--ivory);text-align:left;font:700 clamp(15px,1.22vw,24px)/1.22 var(--song)
+ color:var(--ivory);text-align:left;font:700 clamp(15px,1.32vw,28px)/1.22 var(--song)
 }
 #inspector button.court-chapter[aria-pressed=true],#inspector button.court-chapter:hover{
  background:#113530;border-color:#ffdc8e;box-shadow:0 0 0 2px #d4a74f,0 0 12px #ffcb6266;z-index:1
 }
-.court-chapter img,.court-chapter i{position:absolute;inset:0;width:62%;height:100%;object-fit:cover;object-position:72% center;mask-image:linear-gradient(90deg,#000 57%,transparent)}
+.court-chapter img,.court-chapter i{position:absolute;inset:0;width:72%;height:100%;object-fit:cover;object-position:77% center;mask-image:linear-gradient(90deg,#000 65%,transparent)}
 .court-chapter i{background:linear-gradient(45deg,#783926,#aa7844)}
 .court-chapter>span{grid-column:2;position:relative;padding-right:5px;overflow-wrap:anywhere;text-wrap:balance}
-.court-chapter b{display:block;width:100%;font:600 1.12em Georgia,serif;color:#f9cf7f;border-bottom:1px solid #a38550;margin-bottom:5px;padding-bottom:3px}
+.court-chapter b{display:block;width:100%;font:600 1.05em var(--song);color:#f9cf7f;border-bottom:1px solid #a38550;margin-bottom:5px;padding-bottom:3px}
 .court-scenes{display:flex;gap:6px;overflow:auto;scrollbar-width:thin}
 #inspector .court-scenes :is(#scenario-cover,.scenario-scene){display:block;flex:1;height:64px;min-width:68px;width:auto;margin:0;border:1px solid #a08652;position:relative;overflow:hidden;padding:0;background:#051c19}
 #inspector .court-scenes button img{display:block;width:100%;height:100%;object-fit:cover}
@@ -160,14 +159,45 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
 #inspector.setup-menu .choice-list .faction-choice:has(input:checked){background:#235149;box-shadow:inset 3px 0 #eda844}
 #inspector.setup-menu .faction-choice-resources{font-size:13px;color:#e1cd9f}
 #inspector.setup-menu #setup-summary{display:flex;flex-direction:column;align-items:stretch;flex:none;gap:7px;order:-1;position:relative;color:var(--ivory);margin:0;padding:0;background:none;border:none}
-#inspector #setup-summary .setup-ruler-portrait{display:grid;place-items:center;height:clamp(118px,24vh,322px);background:#0a211f;border:1px solid #b7985a;overflow:hidden}
+#inspector #setup-summary .setup-ruler-portrait{display:grid;place-items:center;height:clamp(125px,min(22vw,35vh),530px);background:#0a211f;border:1px solid #b7985a;overflow:hidden}
 #inspector #setup-summary .officer-portrait,#inspector #setup-summary .portrait-frame{height:100%;width:100%;outline:none;border:0;max-height:inherit;min-height:0}
 #inspector #setup-summary .officer-portrait{display:block}
 #inspector #setup-summary .portrait-frame img,#inspector .owner .portrait-frame img{object-fit:contain;image-rendering:auto}
-#inspector .setup-summary-copy{display:block;gap:5px;font:500 15px/1.4 var(--song);text-align:left}
-#inspector .setup-summary-copy strong{display:block;font:700 clamp(23px,2vw,36px) var(--brush);color:var(--ivory);text-align:center;letter-spacing:.15em;border-bottom:1px solid var(--brass);padding-bottom:5px}
-#inspector .setup-summary-copy strong i{display:inline-block;width:.62em;height:.85em;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);margin-right:.55em}
-#inspector .setup-summary-copy>.court-resources{display:block;border-block:1px solid #ab8e5555;padding-block:4px;font-variant-numeric:tabular-nums}
+#inspector .setup-summary-copy{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font:500 15px/1.4 var(--song);
+ text-align:left;align-content:start;min-width:0;font-variant-numeric:tabular-nums
+}
+#inspector .setup-summary-copy strong{
+ grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.55em;color:var(--ivory);
+ padding-block:.17em .28em;font:700 clamp(25px,min(2.5vw,4vh),48px)/1.15 var(--brush);
+ letter-spacing:.1em;border-bottom:1px solid var(--brass);overflow-wrap:anywhere
+}
+.court-banner{
+ display:grid;place-items:center;position:relative;width:1em;height:1.16em;flex:none;
+ background:#e3c07d;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)
+}
+.court-banner::after{
+ content:attr(data-mark);position:absolute;inset:2px;text-align:center;letter-spacing:0;
+ font:700 .61em/1.4 var(--brush);background:linear-gradient(110deg,#0004,transparent,#0005),var(--standard,#80552a);
+ color:#fff3cd;text-shadow:0 1px 3px #000;clip-path:inherit
+}
+#inspector .setup-summary-copy .court-resources{display:contents}
+#inspector .setup-summary-copy :is(.court-seat,.court-cities,[data-resource=troops],[data-resource=grain]){
+ display:grid;grid-column:1/-1;grid-template-columns:14% 37% 1fr;align-items:center;
+ padding:0 4%;min-height:clamp(31px,4.3vh,58px);border-bottom:1px solid #ba995e91;
+ font:600 clamp(17px,min(1.47vw,2.5vh),30px)/1.2 var(--song);color:#faedcd
+}
+#inspector .setup-summary-copy :is(.court-seat,.court-cities,.faction-stat) b{font-weight:500;color:#fff0c9}
+#inspector .setup-summary-copy [data-resource=troops]{order:1}
+#inspector .setup-summary-copy [data-resource=grain]{order:2}
+#inspector .setup-summary-copy :is([data-resource=reserve],[data-resource=gold],[data-resource=officers]){
+ order:3;display:flex;flex-wrap:wrap;gap:0 .3em;justify-content:center;align-content:center;
+ padding:6px 1px;font:500 clamp(13px,1vw,18px)/1.25 var(--song);color:#d6b781
+}
+#inspector .setup-summary-copy small{order:4;grid-column:1/-1;color:#ded0b2;font-size:12px;text-align:center}
+.court-seat::before,.court-cities::before,.setup-summary-copy :is([data-resource=grain],[data-resource=troops])::before{
+ content:"";width:1.2em;height:1.12em;background:#dfbd7e;mask:var(--emblem) center/contain no-repeat
+}
 #inspector :is(.setup-ruler-portrait,.owner) [data-portrait-person="san14-candidate-0521"]{--ruler-x:0%}
 #inspector :is(.setup-ruler-portrait,.owner) [data-portrait-person="san14-candidate-0952"]{--ruler-x:50%}
 #inspector :is(.setup-ruler-portrait,.owner) [data-portrait-person="san14-candidate-0553"]{--ruler-x:100%}
@@ -177,7 +207,7 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
 #inspector :is(.setup-ruler-portrait,.owner) :is([data-portrait-person="san14-candidate-0521"],[data-portrait-person="san14-candidate-0952"],[data-portrait-person="san14-candidate-0553"]) .portrait-frame img{opacity:0}
 @media(min-width:1001px) and (min-height:541px){
  body:not([data-map-screen]) main .game-layout:has(#inspector.setup-menu){
-  --wing:clamp(245px,24vw,455px);grid-template-columns:var(--wing) minmax(0,1fr) max(var(--wing),285px);
+  --wing:clamp(255px,25vw,550px);grid-template-columns:var(--wing) minmax(0,1fr) max(var(--wing),285px);
   grid-template-rows:minmax(0,1fr) auto;grid-template-areas:". stage ." ". . .";
  }
  body:not([data-map-screen]) main #inspector.setup-menu{
@@ -219,15 +249,16 @@ body #inspector .court-city{display:grid;grid-template-columns:minmax(0,40%) min
 #inspector .court-city~.command-books{color:var(--ivory);background:#143734;border:1px solid #86734e;margin:0}
 #inspector .court-city~.command-books::before{content:"";display:inline-block;vertical-align:middle;width:28px;height:24px;background:var(--orders) 0 0/300% 200%;margin-right:8px}
 #inspector .court-city~#disaster-advice{background:#622619;color:#ffedbd;border:1px solid #be854a}
-body #inspector .city-command-tabs button[role=tab]{
+body #inspector .court-orders button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;
  background:#0c2e2b;color:var(--ivory);border:1px solid #b18b4e;border-radius:1px;
  font:700 18px/1.2 var(--brush);padding:6px 1px;gap:3px;min-height:76px;
 }
 body #inspector .city-command-tabs button[role=tab][aria-selected=true]{
  background:var(--leaf);color:#1a1408;box-shadow:inset 0 0 0 2px #ffdc9a,inset 0 0 0 3px #593813
 }
-body #inspector .city-command-tabs button[role=tab]:hover{border-color:#ffdfa5;filter:brightness(1.25)}
-#inspector .city-command-tabs .command-icon{width:clamp(38px,5.8vh,68px);max-width:90%;image-rendering:auto}
+body #inspector .court-orders button:enabled:hover{border-color:#ffdfa5;filter:brightness(1.25)}
+#inspector .court-orders .command-icon,body #inspector .court-orders button:not([role=tab])::before{width:clamp(38px,5.8vh,68px);max-width:90%;image-rendering:auto}
 #city-command-tab-army{--x:50%}
 #city-command-tab-warehouse{--x:100%;--y:100%}
 #city-command-tab-town{--x:100%}
@@ -257,10 +288,19 @@ body #map-tray button:is(:hover,[aria-expanded=true]){background:var(--leaf);col
 @media(max-height:800px) and (min-width:1001px){
  body #inspector:not(.setup-menu):has(.city-command-tabs){gap:5px;padding:9px}
  body #inspector .court-city{grid-template-columns:105px 1fr}
- body #inspector .city-command-tabs .command-icon{width:38px}
- body #inspector .city-command-tabs button[role=tab]{min-height:68px}
+ body #inspector .court-orders .command-icon,body #inspector .court-orders button:not([role=tab])::before{width:38px}
+ body #inspector .court-orders button{min-height:60px;padding-block:3px}
  #inspector .court-city~.city-command-overview{font-size:14px}
- #inspector #setup-summary .setup-ruler-portrait{height:max(118px,21vh)}
+ #inspector #setup-summary .setup-ruler-portrait{height:max(118px,31vh)}
+}
+@media(min-width:1001px) and (max-height:760px){
+ body #inspector:not(.setup-menu):has(.city-command-tabs){gap:3px}
+ body #inspector:has(.city-command-tabs)>.inspector-heading{padding-bottom:3px}
+ body #inspector .court-orders{gap:4px}
+ body #inspector .court-orders button{min-height:44px;flex-direction:row;gap:6px;font-size:16px}
+ body #inspector .court-orders .command-icon,body #inspector .court-orders button:not([role=tab])::before{width:29px}
+ body #inspector .city-command-footer.actions{padding:4px 0}
+ body #inspector #city-command-footer #end-turn{min-height:44px;font-size:21px}
 }
 
 /* Secondary windows keep a light writing area for forms and dense tables. */
@@ -296,8 +336,8 @@ body #dialog .court-gallery button:hover{color:var(--pale);outline:2px solid #d1
 }
 #inspector .court-chapter img,#inspector .court-scenes img,#dialog .court-gallery img,
 #inspector .portrait-frame,#game-loading-cover button::before,#inspector .command-books::before{image-rendering:auto}
-#inspector #setup-summary .portrait-frame{background-position-y:9%}
-#inspector .setup-summary-copy small{display:block;color:#ddc795;font-size:12px;margin-top:5px}
+#inspector #setup-summary .portrait-frame{background-position-y:0%}
+
 body #map-dock .map-zoom-controls,body #map-dock .map-zoom-controls output,body #map-dock .city-jump select,
 body #inspector:has(.city-command-tabs) .inspector-heading button,body .mobile-inspector-bar:not([hidden]){
  background:#102f2b;color:var(--ivory);border-color:var(--brass)
@@ -322,7 +362,7 @@ body[data-map-screen] #inspector.setup-menu{background:#041c1a}
  #inspector.setup-menu>.setup-content{overflow:visible;flex:none}
  #inspector.setup-menu .choice-list,#inspector.setup-menu .choice-list:has([hidden]){flex:0 0 230px}
  body #inspector .court-city{grid-template-columns:min(40%,145px) 1fr}
- body #inspector .city-command-tabs button[role=tab]{font-size:16px}
+ body #inspector .court-orders button{font-size:16px}
  #inspector .court-scroll{flex:none}
  .court-chapters{flex:0 0 90px;flex-direction:row}
  #inspector button.court-chapter{width:207px;height:78px}
@@ -343,4 +383,114 @@ body[data-map-screen] #inspector.setup-menu{background:#041c1a}
  #game-loading-cover[data-cover=river] .loading-cover-subtitle{font-size:15px;margin:2px 0}
  #game-loading-cover[data-cover=river] .loading-cover-heading{padding:0}
  #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),#title-actions button{font-size:18px;height:max(36px,10.7vh)}
+}
+
+/* Han ornament on the frame, without shrinking the content or its hit targets. */
+:root{
+ --court-frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none' stroke='%23dfbd79' stroke-width='1.7'%3E%3Cpath id='k' d='M1 40V1h39M1 25h8V9h16V1M1 17h16V1M13 13h9v9h-9v-5h13V6h6V1M1 32h6V22H1'/%3E%3Cuse href='%23k' transform='translate(80 0) scale(-1 1)'/%3E%3Cuse href='%23k' transform='translate(80 80) scale(-1)'/%3E%3Cuse href='%23k' transform='translate(0 80) scale(1 -1)'/%3E%3C/svg%3E");
+}
+#game-loading-cover[data-cover=river]::after,body #map-menu.topbar,#inspector.setup-menu .court-scroll,
+body #inspector:not(.setup-menu):has(.court-orders),#inspector.setup-menu .setup-content,
+#inspector .court-orders button,body #dialog:not(:has(.scenario-art-full)) .dialog-heading,
+#inspector.setup-menu>.setup-fields,#inspector.setup-menu>.actions{
+ border-image:var(--court-frame) 39 / 18px / 0 stretch;
+}
+#game-loading-cover[data-cover=river]::after{border-image-width:40px}
+body #map-menu.topbar{border-image-width:24px;background:var(--lacquer);padding-inline:clamp(14px,1.8vw,42px)}
+#inspector .court-orders button{border-image-width:11px}
+body #map-menu.topbar :is(button,summary):not(:hover),body #map-dock.map-dock :is(button,select):not(:hover,.selected,[aria-pressed=true]){
+ color:var(--ivory);background:#062321;border:1px solid #a98a57
+}
+body #map-dock.map-dock,body #map-menu.topbar .journal{background:var(--lacquer)}
+body #map-dock.map-dock :is(button.selected,button[aria-pressed=true],button:hover:enabled){color:#282114;background:var(--leaf)}
+body #map-menu.topbar #court-back{font:600 clamp(17px,1.35vw,26px) var(--brush);padding-inline:1em;letter-spacing:.12em}
+#court-era>strong::after,.setup-summary-copy strong::after{
+ content:attr(data-seal);display:inline-block;color:#ef7046;writing-mode:vertical-rl;font:600 .34em/1.2 var(--song);
+ vertical-align:middle;outline:1px solid #b8492a;outline-offset:2px;letter-spacing:.05em;margin-inline:0 .55em
+}
+#court-era>strong::after{margin-left:1.1em}
+.setup-summary-copy strong::after{content:"主君";font-size:.32em}
+#court-era>span{font-size:clamp(20px,2.05vw,44px)}
+#court-era strong{font-size:clamp(22px,2.33vw,46px)}
+#inspector .court-scroll{gap:8px}
+#inspector .setup-scenario{order:1}
+#inspector.setup-menu .setup-scenario select{background:#0b2928;color:var(--ivory);border:1px solid #a48c5e}
+#inspector .court-chapter[aria-pressed=true]{box-shadow:inset 0 0 19px #ca942440,0 0 0 2px #facd74,0 0 11px #cf8a31}
+.court-seat{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M4 10h24l-3 4H7zM1 9l8-3 7-5 7 5 8 3zM6 15h20v10h3v3h-9v-7a4 4 0 0 0-8 0v7H3v-3h3z'/%3E%3C/svg%3E")}
+.court-cities{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M5 8l11-7 11 7zm4 2h14v4H9zM2 20l7-4h14l7 4zM4 22h24v6H4z'/%3E%3C/svg%3E")}
+[data-resource=troops]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Ccircle cx='16' cy='6' r='4'/%3E%3Ccircle cx='5' cy='10' r='3'/%3E%3Ccircle cx='27' cy='10' r='3'/%3E%3Cpath d='M10 28V17a6 6 0 0 1 12 0v11zM1 26v-9q4-5 7 0v9zm23 0v-9q3-5 7 0v9z'/%3E%3C/svg%3E")}
+[data-resource=grain]{--emblem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M5 9Q14-2 27 9zm0 2h10v16H3zm12 0h10l2 16H17z'/%3E%3C/svg%3E")}
+#inspector.setup-menu #court-choose{
+ order:-1;flex:none;cursor:pointer;background:#123632;color:#ffe4a7;border:1px solid var(--brass);
+ font:600 clamp(16px,1.18vw,24px) var(--song);min-height:42px;letter-spacing:.1em
+}
+#inspector.setup-menu #setup-summary{order:-2}
+#inspector.setup-menu #court-choose:hover{background:var(--leaf);color:#2e1e09}
+#inspector.setup-menu .setup-content{scrollbar-width:thin;scrollbar-color:#846f47 #061b19;overscroll-behavior:contain}
+#inspector.setup-menu .setup-search input{background:#051e1d;color:var(--ivory)}
+#inspector.setup-menu .setup-search input::placeholder{color:#cebda7}
+#inspector.setup-menu>.setup-fields .world-option input{width:1.25em;height:1.25em;accent-color:#dbbb75}
+#inspector.setup-menu>.setup-fields :is(.world-option,label.field),#inspector.setup-menu>.actions button{
+ font-size:clamp(16px,1.4vw,29px)
+}
+#inspector.setup-menu>.setup-fields select{font-size:clamp(16px,1.2vw,24px)}
+#inspector.setup-menu>.actions #begin{font-size:clamp(20px,2.05vw,40px);min-height:48px}
+#inspector.setup-menu>.actions #begin-observation{order:1}
+#inspector.setup-menu>.actions #cancel-setup{font-size:15px}
+@media(min-width:1001px) and (min-height:541px){
+ body:not([data-map-screen]) #inspector.setup-menu .choice-list{flex:0 0 clamp(220px,44vh,620px)}
+ body:not([data-map-screen]) #inspector.setup-menu #setup-summary{min-height:calc(100% - 62px);gap:0}
+ body:not([data-map-screen]) #inspector.setup-menu .setup-summary-copy{align-content:space-evenly}
+ body:not([data-map-screen]) #inspector.setup-menu .setup-search{scroll-margin-top:12px}
+ body:not([data-map-screen]) #inspector.setup-menu .setup-content{padding:9px 14px 10px}
+ body:not([data-map-screen]) #inspector.setup-menu #setup-summary .setup-ruler-portrait{height:clamp(119px,min(23vw,calc(61vh - 271px)),535px)}
+ body:not([data-map-screen]) #inspector.setup-menu:has(#cancel-setup)>.actions #begin{font-size:clamp(17px,1.3vw,27px)}
+}
+@media(max-width:1150px){
+ #court-era>strong::after{display:none}
+ #court-era>span{font-size:16px}
+ #inspector.setup-menu>.setup-fields :is(.world-option,label.field){font-size:15px}
+}
+@media(max-width:1000px),(max-height:540px){
+ #inspector .setup-scenario{order:-1}
+ #inspector.setup-menu #court-choose{display:none}
+ #inspector .setup-summary-copy strong{font-size:28px}
+ #inspector .setup-summary-copy :is(.court-seat,.court-cities,[data-resource=grain],[data-resource=troops]){font-size:18px}
+}
+body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
+#inspector .court-orders{display:grid;flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#inspector .court-orders .city-command-tabs{display:contents}
+#inspector .court-orders #court-diplomacy{--y:100%;grid-column:1;grid-row:2}
+#inspector .court-orders #court-supply{--x:50%;--y:100%;grid-column:2;grid-row:2}
+#inspector .court-orders #city-command-tab-town{grid-column:3;grid-row:1}
+#inspector .court-orders #city-command-tab-warehouse{grid-column:3;grid-row:2}
+#inspector .court-orders button[aria-selected=true]{outline-offset:-4px}
+#inspector .court-orders button:focus-visible{outline:2px solid #ffe3ac;outline-offset:-5px}
+#stage:has(#district-layer) #world-map:not([data-districts]) :is(#realm-areas,#realm-marks){display:inline}
+#world-map[data-districts] :is(#realm-areas,#realm-marks){display:none!important}
+#stage:has(#district-layer) #realm-areas .realm-tints{opacity:.54}
+#stage:has(#district-layer) #realm-areas :is(.realm-halo,.province-borders){display:none}
+#stage:has(#district-layer) #realm-areas .realm-case{stroke-width:1.65;stroke:#352216}
+#stage:has(#district-layer) #realm-areas :is(.realm-rim,.realm-frontier){stroke:#ffdf92;stroke-width:1;stroke-dasharray:none}
+#stage:has(#district-layer):not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.23}
+#stage:has(#district-layer) .realm-title{font-family:var(--brush);fill:#ffecca;opacity:1;stroke-width:.11em}
+@media(min-width:1001px){
+ #inspector .court-chapter img{width:97%;left:-25%;object-position:85% center;mask-image:linear-gradient(90deg,#000 77%,transparent)}
+ #inspector .setup-summary-copy strong{font-size:clamp(28px,min(3vw,4.6vh),54px)}
+ #inspector.setup-menu>.actions #cancel-setup{font-size:clamp(13px,.93vw,17px);text-wrap:balance}
+}
+/* Use Japanese glyphs throughout, including controls with a browser UI font
+   and the SVG map labels. Keep the game's illustrated logo in its own face. */
+html:lang(ja){
+ --song:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP","MS PMincho",serif;
+ --brush:var(--song);--display:var(--song);--ui:var(--song)
+}
+html:lang(ja) body :where(*):not(.loading-cover-name,.loading-cover-number){
+ font-family:var(--song)!important
+}
+.court-chapter b small{font-size:.62em;letter-spacing:.03em;color:#ffe6ad;padding:1px 3px;border:1px solid #b87346;background:#6d2e18;vertical-align:middle}
+@media(min-width:1001px) and (max-height:742px){
+ body:not([data-map-screen]) #inspector.setup-menu #setup-summary .setup-ruler-portrait{height:clamp(114px,calc(82vh - 380px),222px)}
+ #inspector .setup-summary-copy small{font-size:11px}
+ body #inspector.setup-menu>.setup-fields,body #inspector.setup-menu>.actions{padding-block:6px}
 }

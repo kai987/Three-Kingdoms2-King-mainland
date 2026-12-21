@@ -43,7 +43,9 @@ const checked=()=>radios.filter(row=>row.checked).map(row=>row.value);
 // using this scenario's year/month ownership instead of the running campaign.
 cityElements[1].onclick({detail:1});
 assert.equal(context.setupPreview.faction,'wei');assert.equal(context.setupPreview.focus,'occupied');
-assert.deepEqual(checked(),['wei']);assert(summary.textContent.includes('曹操 · 2座都市 · 根據地'));
+assert.deepEqual(checked(),['wei']);assert(summary.textContent.includes('曹操根據地'));
+assert.match(summary.innerHTML,/class="court-cities".*<b>2<\/b>/);
+assert.match(summary.innerHTML,/data-mark="曹"/);
 for(const name of ['燕郡','鲁国','魯國','齊郡','上郡','代郡','東郡','梁國','奴國','邪馬臺國']){
  assert.equal(context.shortMapName(name),name.slice(0,-1));
 }
@@ -51,7 +53,7 @@ for(const name of ['郡','魯','西域長史府','樂浪','上黨','國都'])ass
 assert(summary.innerHTML.includes('data-setup-faction-base="capital">許</span>'));
 assert(summary.innerHTML.includes('class="setup-ruler-portrait"'));assert(summary.innerHTML.includes('data-portrait-person="san14-candidate-0002"'));
 assert(summary.innerHTML.indexOf('setup-ruler-portrait')<summary.innerHTML.indexOf('setup-summary-copy'),'The dated ruler portrait precedes the introduction');
-assert(summary.textContent.includes('金 200 · 兵糧 1000 · 兵士 860 · 預備兵 300 · 現役 4人'));assert.deepEqual(information,['occupied']);assert.equal(cityRenders,0);
+assert(summary.textContent.includes('兵士 860兵糧 1,000金 200預備兵 300現役 4人'));assert.deepEqual(information,['occupied']);assert.equal(cityRenders,0);
 assert.equal(JSON.stringify(context.mapCamera),camera);assert.deepEqual(cameraCalls,[],'Map clicks retain the current pan/zoom');
 assert.equal(list.scrollTop,70,'Only the faction list scrolls to reveal its checked row');
 
@@ -75,7 +77,7 @@ context.busy=true;context.choosePreviewCity('livehome',true);context.busy=false;
 // Switching scenarios uses the new dated snapshot even when the city key and
 // live campaign owner do not change; selection never uses game.cities owners.
 context.setupPreview=scenario(225,{livehome:'han',capital:'wei',occupied:'wu',empty:'neutral'});context.preview=context.setupPreview;context.owners=context.preview.initial_owners;
-cityElements[1].onclick({detail:1});assert.equal(context.setupPreview.faction,'wu');assert.deepEqual(checked(),['wu']);assert(summary.textContent.includes('孙权 · 1座都市'));assert(summary.textContent.includes('金 225 · 兵糧 950 · 兵士 1240 · 預備兵 560 · 現役 6人'));
+cityElements[1].onclick({detail:1});assert.equal(context.setupPreview.faction,'wu');assert.deepEqual(checked(),['wu']);assert(summary.textContent.includes('孙权根據地'));assert.match(summary.innerHTML,/class="court-cities".*<b>1<\/b>/);assert(summary.textContent.includes('兵士 1,240兵糧 950金 225預備兵 560現役 6人'));
 assert(summary.innerHTML.includes('data-portrait-person="san14-candidate-0003"'),'Map selection also replaces the ruler portrait');
 assert.equal(context.setPreviewFaction('wei'),true);assert.equal(context.setupPreview.focus,'capital','A radio selection retains its existing capital-focus behavior');assert.deepEqual(checked(),['wei']);
 assert.equal(context.setPreviewFaction('neutral'),false);assert.deepEqual(checked(),['wei']);
@@ -109,7 +111,7 @@ for(const name of ['南中勢力','南中势力','士燮势力']){
  context.setupPreview={...later,factions:[ruler]};
  context.setPreviewFaction('wu');
  assert.equal(context.factionDisplayName(ruler),'孟获');
- assert(summary.textContent.includes('孟获 · '));assert(!summary.textContent.includes(name));
+ assert(summary.textContent.includes('孟获根據地'));assert(!summary.textContent.includes(name));
  assert(summary.innerHTML.includes('data-portrait-person="san14-candidate-0845"'));
  assert(summary.innerHTML.includes('data-portrait-name="孟获"'));
 }

@@ -154,6 +154,12 @@ function setupResourceSummary(id,preview,includeCities=false){
  const r=factionResources(id,preview);
  const cities=includeCities?[`<span class="faction-stat faction-choice-cities">都市 ${r?.cities??'—'}</span>`]:[];
  if(!r)return [...cities,'资源资料待载入'].join(' · ');
+ if(!includeCities){
+  return [['troops','兵士',r.troops],['grain','兵糧',r.grain],['gold','金',r.gold],
+          ['reserve','預備兵',r.reserves],['officers','現役',r.officers]].map(([key,label,n])=>
+   `<span class="faction-stat" data-resource="${key}"${key==='gold'?' data-l10n-literal':''}>${label} <b>${n?.toLocaleString('en-US')??'—'}${key==='officers'?'人':''}</b></span>`
+  ).join('');
+ }
  return [...cities,
   `<span class="faction-stat" data-l10n-literal>金 ${r.gold}</span>`,
   `<span class="faction-stat">兵糧 ${r.grain}</span>`,
@@ -835,14 +841,21 @@ function titleActions(scenarios){
  };
 }
 
+// Fictional chapters borrow related paintings only for the chooser, never
+// entering the dated history deck or changing the cover's opening faction.
+const alternatePaintings={
+ 'mainland197-07':'198-03','mainland201-05':'200-01','mainland209-06':'208-10',
+ 'mainland210-11':'215-08','mainland212-06':'211-07-tongguan','mainland235-01':'234-02'
+};
 function scrollOfYears(rows,selected){
  return rows.map(row=>{
-  const art=globalThis.GameLoadingCover?.openingArt?.(row);
+  const related=row.main_scenario?.fictional&&alternatePaintings[row.id];
+  const art=globalThis.GameLoadingCover?.openingArt?.(related?{id:'mainland'+related}:row);
   const label=row.main_scenario?.title||row.title.split(' · ').at(-1);
   const caption=row.main_scenario?.title_i18n;
   return `<button type="button" class="court-chapter" data-chapter="${escapeHtml(row.id)}" aria-pressed="${row.id===selected}">
    ${art?`<img loading="lazy" alt="" src="${escapeHtml(art.url)}">`:'<i aria-hidden="true"></i>'}
-   <span><b>${row.year} · ${String(row.month).padStart(2,'0')}</b>${caption?.ja?battleText(caption['zh-Hant']||label,caption.ja):escapeHtml(label)}</span></button>`;
+   <span><b>${related?'<small>IF</small> ':''}${row.year} · ${String(row.month).padStart(2,'0')}</b>${caption?.ja?battleText(caption['zh-Hant']||label,caption.ja):escapeHtml(label)}</span></button>`;
  }).join('');
 }
 
@@ -870,7 +883,7 @@ function selectFaction(){
   const groups=[[false,'史实'],[true,'假想']];
   const fictional=x=>!!x.main_scenario?.fictional;
   const grouped=groups.map(([kind,label])=>({label,rows:scenarios.filter(x=>fictional(x)===kind).sort((a,b)=>a.year-b.year||a.month-b.month||a.id.localeCompare(b.id))}));
-  const timeline=grouped.flatMap(group=>group.rows);
+  const timeline=grouped.flatMap(group=>group.rows).sort((a,b)=>a.year-b.year||a.month-b.month);
   const options=grouped.map(({label,rows})=>rows.length?`<optgroup label="${label}">${rows.map(x=>`<option value="${x.id}"${x.main_scenario?.group==='dlc'?' data-scenario-dlc="true"':''} ${x.id===scenario?'selected':''}>${escapeHtml(x.title)}${x.main_scenario?.group==='dlc'?' · DLC':''}</option>`).join('')}</optgroup>`:'').join('');
   const expectedCount=Number(document.querySelector('meta[name="game-campaign-count"]')?.content)||scenarios.length;
   const realCount=scenarios.filter(x=>!fictional(x)).length,imaginaryCount=scenarios.length-realCount;
@@ -907,6 +920,7 @@ function selectFaction(){
 
   </div><div class="setup-content">
   ${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
+  <button type="button" id="court-choose" aria-controls="faction-search">${battleText('切換勢力','勢力を変更')} <span aria-hidden="true">⌄</span></button>
   <div class="setup-search"><label for="faction-search">${battleText('選擇勢力','勢力を選択')}</label>
    <input id="faction-search" type="search" autocomplete="off" placeholder="${battlePlain('查找勢力、君主或城池','勢力・君主・都市を検索')}">
    <output id="faction-count" for="faction-search">${option.factions.length}</output></div>
@@ -925,7 +939,7 @@ function selectFaction(){
   <details class="seed-settings"><summary>随机种子</summary><label class="seed-label" for="seed">随机种子<input id="seed" type="number" min="1" max="4294967295" step="1" value="2026" aria-describedby="seed-help"></label><p id="seed-help" class="small">控制招募、战斗等随机判定；相同种子与操作可重现战局。</p></details></details></div>`;
   $('#inspector').classList.add('setup-menu');
   const observerEntry=view.catalog.observer_mode?`<button id="begin-observation" aria-describedby="observation-help">${battleText('開始觀戰','観戦を開始')}</button>`:'';
-  $('#court-era').innerHTML=`<strong>${battleText('選擇劇本','シナリオ選択')}</strong><span>${escapeHtml(base.title)}</span><button id="court-back">${battleText('返回','戻る')}</button>`;
+  $('#court-era').innerHTML=`<strong data-seal="${fictional(base)?'假想':'史傳'}">${battleText('選擇劇本','シナリオ選択')}</strong><span>${escapeHtml(base.title)}</span><button id="court-back">${battleText('返回','戻る')}</button>`;
   $('#court-back').onclick=()=>globalThis.GameLoadingCover?.returnToTitle?.();
   $('#inspector').innerHTML=`${content}<div class="actions">${view.game?`<button class="primary" id="cancel-setup">${view.game.phase==='finished'?'返回战役结果':'继续当前战役'}</button>`:''}<button class="${view.game?'':'primary'}" id="begin">${view.game?'开始新战役':'开始战役'}</button>${observerEntry}</div>`;
   const chapters=$('.court-chapters');
@@ -964,10 +978,23 @@ function selectFaction(){
    $('#library').disabled=true;renderMap();
   };
   const search=$('#faction-search');
+  const column=$('#inspector .setup-content');
+  const chooser=$('#court-choose');
+  function showRuler(){
+   column.scrollTop=0;
+   if(chooser.offsetHeight)chooser.focus({preventScroll:true});
+  }
+  chooser.onclick=()=>{
+   if(column.scrollTop>column.clientHeight/3)return showRuler();
+   search.focus({preventScroll:true});
+   search.closest('.setup-search').scrollIntoView({block:'start'});
+  };
   search.onkeydown=event=>{
    if(event.isComposing)return;
    if(event.key==='Escape'&&search.value){
     event.preventDefault();search.value='';search.oninput();
+   }else if(event.key==='Escape'&&chooser.offsetHeight){
+    event.preventDefault();showRuler();
    }else if(event.key==='ArrowDown'){
     event.preventDefault();
     document.querySelector('.choice-list .faction-choice:not([hidden]) input:checked')?.focus();
@@ -990,7 +1017,11 @@ function selectFaction(){
     refreshPreview(visible.value,null);
    }
   };
-  document.querySelectorAll('input[name=faction]').forEach(input=>input.onchange=()=>refreshPreview(input.value,null));
+  document.querySelectorAll('input[name=faction]').forEach(input=>{
+   input.onchange=()=>refreshPreview(input.value,null);
+   // Keep focus in the list for arrow navigation. A pointer can reselect the current ruler.
+   input.onclick=event=>{if(event.detail&&chooser.offsetHeight)showRuler();};
+  });
   if($('#cancel-setup'))$('#cancel-setup').onclick=()=>{setupPreview=null;render();$('#main-menu').focus();};
   refreshPreview(preferred,focus,!!keep?.reveal);
   $('#scenario').onchange=()=>draw($('#scenario').value);
@@ -1046,17 +1077,27 @@ function setPreviewFaction(id,focus=null,reveal=false){
  let selected;
  document.querySelectorAll('input[name=faction]').forEach(input=>{input.checked=input.value===chosen.id;if(input.checked)selected=input;});
  const count=Object.values(preview.initial_owners).filter(owner=>owner===chosen.id).length;
- const location=battleText(` · ${count}座都市 · 根據地`,` · ${count}都市 · 本拠`)+
-  `<span data-setup-faction-base="${escapeHtml(chosen.city)}">${escapeHtml(mapCityName(chosen.city))}</span>`;
+ const standard=globalThis.GameMapLandscape?.standard?.(chosen,preview)||chosen.captain;
+ const glyph=/^\p{Script=Han}/u.exec(standard||'')?.[0]||'';
+ const mark=GameI18n.traditional?.(glyph)||glyph;
+ const colour=globalThis.GameMapLandscape?.pigment?.(chosen.id,preview.faction_colors?.[chosen.id])||preview.faction_colors?.[chosen.id];
+ const flag=`<i class="court-banner" aria-hidden="true" data-l10n-literal data-mark="${escapeHtml(mark)}"></i>`;
+ const location=`<span class="court-seat">${battleText('根據地','本拠')}`+
+  `<span data-setup-faction-base="${escapeHtml(chosen.city)}">${escapeHtml(mapCityName(chosen.city))}</span></span>
+  <span class="court-cities">${battleText('城池','都市')}<b>${count}</b></span>`;
  const note=battleText('地圖已預覽本劇本歸屬，開始後才建立新戰役。','開始時の所属を表示中です。確定すると新しく開始します。');
  $('#setup-summary').innerHTML=`${previewRulerPortrait(preview,chosen)}<span class="setup-summary-copy">
-  <strong><i style="background:${escapeHtml(preview.faction_colors?.[chosen.id]||'#b68b42')}"></i>${escapeHtml(factionDisplayName(chosen))}</strong>${location}<span class="court-resources">${setupResourceSummary(chosen.id,preview)}</span><small>${note}</small></span>`;
+  <strong>${flag}${escapeHtml(factionDisplayName(chosen))}</strong>${location}<span class="court-resources">${setupResourceSummary(chosen.id,preview)}</span><small>${note}</small></span>`;
+ const banner=$('#setup-summary').querySelector?.('.court-banner');
+ if(banner&&/^#[\da-f]{6}$/i.test(colour))banner.style.setProperty('--standard',colour);
  if(reveal&&selected){
   const row=selected.closest('.faction-choice'),list=row?.closest('.choice-list');
   if(row?.hidden){
    $('#faction-search').value='';
    $('#faction-search').oninput();
   }
+  const column=list?.closest?.('.setup-content');
+  if(column?.querySelector('#court-choose')?.offsetHeight)column.scrollTop=0;
   if(list){const item=row.getBoundingClientRect(),box=list.getBoundingClientRect();if(item.top<box.top)list.scrollTop+=item.top-box.top;else if(item.bottom>box.bottom)list.scrollTop+=item.bottom-box.bottom;}
  }
  return true;
@@ -1349,7 +1390,7 @@ function bindRoadMap(conditions){
 }
 
 // Reflow only when a readability threshold changes, never on pan.
-function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,player,major,mode,markerPoint}){
+function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,player,major,mode,markerPoint,opening=false}){
  const rank=c=>c.id===focused?5:capitals.has(c.id)?4:player&&owners[c.id]===player?3:
   ['giant','large'].includes(profiles[c.id]?.tier)?2:major.has(c.id)?1:0;
  const auto=mode==='major';
@@ -1360,8 +1401,13 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
  }
  function markup({level,size},labelFor=mapCityName,metric=false,wharves=[]){
   if(mode==='none')return '';
-  const visible=c=>auto?level>=2||rank(c)>=(level===1||size<=18?1:2):
-   mode==='all'||profiles[c.id]?.tier===mode;
+  function visible(c){
+   if(!auto)return mode==='all'||profiles[c.id]?.tier===mode;
+   // Preserve space for faction names in the chooser, even when zoomed in.
+   if(opening)return c.id===focused||capitals.has(c.id)||profiles[c.id]?.tier==='giant'||
+    (level>=2&&player&&owners[c.id]===player);
+   return level>=2||rank(c)>=(level===1||size<=18?1:2);
+  }
   const sparse=auto&&(level<3||metric);
   const options={size,sparse,wharves,markerPoint,profiles,owners,metric,priority:sparse?rank:undefined};
   return layoutCityLabels(active,offsets,world,labelFor,visible,options)
@@ -1529,7 +1575,7 @@ function renderMap(){
  if(preview)$('#date').textContent=`${GameCalendar.text(date)} · 选择势力`;
  const showTopics=!!(mapTopics&&game&&!preview&&!mapAction);
  const canInspect=preview&&mapRealms&&globalThis.GameMapRelief;
- const topicLayer=id=>showTopics?`<g id="${id}" aria-hidden="true" pointer-events="none"></g>`:'';
+ const topicLayer=id=>showTopics||(canInspect&&id.startsWith('realm-'))?`<g id="${id}" aria-hidden="true" pointer-events="none"></g>`:'';
  let namePlan,nameKey,roadSigns=[],lastScale;
  if(!reuseMap){
  const spritePixels=pixels=>pixels.map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="4"/>`).join('');
@@ -1647,7 +1693,7 @@ function renderMap(){
   return `<g data-regional-road="${r.from}-${r.to}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
  const offsets=preview?.city_label_offsets||view.catalog.city_label_offsets||{};
- namePlan=mapNamePlan({active,markerPoint,offsets,world,profiles:cityProfiles,owners,focused,mode:cityLabels,
+ namePlan=mapNamePlan({active,markerPoint,offsets,world,profiles:cityProfiles,owners,focused,mode:cityLabels,opening:!!canInspect,
   capitals:new Set(factions.map(f=>f.city)),player:preview?.faction||game?.player,
   major:new Set([...added,...view.catalog.map_presentation.labelled_city_ids])});
  // The topic bar changes the available height. Let the camera measure the
@@ -1712,6 +1758,10 @@ function renderMap(){
   <h3 id="map-march-heading" tabindex="-1"></h3><div id="map-march-detail" role="status" tabindex="0"></div>
   <div class="map-march-actions" hidden><button class="primary" id="continue-map-departure" disabled>${battleText('選擇出征武將','出陣する武将を選ぶ')}</button></div>
  </section></div>`:''}`;
+ if(canInspect)mapRealms.paint({
+  stage:$('#stage'),opening:owners,catalog:preview,active,world,position:cityPoint,escape:escapeHtml,
+  owner:id=>GameI18n.t(ownerName(owners[id],id))
+ });
  mapRenderCache?.remember($('#world-map'),sceneKey);
  }
  // Refresh handlers even when the SVG is retained: commands replace the game
@@ -2132,6 +2182,8 @@ function diplomacyInterface(){
 function refreshDiplomacyButton(){
  const button=$('#faction-diplomacy');
  if(button)button.disabled=!diplomacyInterface()?.canOpen();
+ const shortcut=$('#court-diplomacy');
+ if(shortcut)shortcut.disabled=!button||button.disabled;
 }
 function treasuryInterface(){
  if(!treasuryUI&&typeof GameTreasury!=='undefined')treasuryUI=GameTreasury.create({getView:()=>view,cityName:id=>cityName(id),openDialog:(...args)=>openDialog(...args),command:(kind,payload)=>command(kind,payload),dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
@@ -2940,7 +2992,10 @@ function renderCity(){
  ${grainRecoveryNotice(city.id,{faction:true})||grainRecoveryNotice(city.id)}
  ${view.catalog.disaster_advice?`<button type="button" id="disaster-advice" aria-controls="dialog">${battleText('民政官 · 救災提案','民政官・救災の提案')} <b>${view.catalog.disaster_advice.items.length}</b></button>`:''}
  ${commandBookHint()}${owned?allocationCompatibilityNotice():''}<div class="city-information-entry"><p class="small" data-city-occupancy="${cityOccupancy(city)}" data-city-capacity="${capacity()}">驻城 ${cityOccupancy(city)}/${capacity()}；每方出战上限10人。</p><button id="city-information">${cityCommandText('都市情報','都市情報')}</button></div>
- ${cityCommandTabs(city)}${cityCommandOrder.map(key=>cityCommandPanel(city,key,panels[key]||`<p class="small">${cityCommandText('目前沒有可用命令。','現在、利用できる命令はありません。')}</p>`)).join('')}
+ <div class="court-orders">${cityCommandTabs(city)}
+ <button type="button" id="court-diplomacy" aria-controls="dialog" disabled>${cityCommandText('外交','外交')}</button>
+ <button type="button" id="court-supply" aria-controls="dialog" ${owned&&view.catalog.domestic?'':'disabled'}>${cityCommandText('支援','支援')}</button>
+ </div>${cityCommandOrder.map(key=>cityCommandPanel(city,key,panels[key]||`<p class="small">${cityCommandText('目前沒有可用命令。','現在、利用できる命令はありません。')}</p>`)).join('')}
  <details class="city-roster-summary"><summary>${cityCommandText(`武將名冊（${city.roster.officer_ids.length}人）`,`武将一覧（${city.roster.officer_ids.length}人）`)}</summary><ul class="city-roster-list">${city.roster.officer_ids.map(id=>`<li><button type="button" id="city-roster-${escapeHtml(id)}" data-city-roster-officer="${escapeHtml(id)}"><span class="officer-identity">${portraitHtml(id)}<span>${escapeHtml(name(id))}${marching().has(id)?'（在途）':''}</span></span><span>${view.game.officers[id].troops}${cityCommandText('兵','兵')}</span></button></li>`).join('')||`<li>${cityCommandText('暫無駐軍','駐屯する武将はいません')}</li>`}</ul></details>
  <details class="city-background"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">城池背景與收入</span><span data-locale-only="ja" data-l10n-native="ja">都市の背景・収入</span></summary>
  ${city.owner!=='neutral'?`<p class="small faction-total">${escapeHtml(faction(city.owner))}合计：${resourceSummary(city.owner,null)}</p>`:''}
@@ -2967,7 +3022,12 @@ function renderCity(){
  if($('#transfer'))$('#transfer').onclick=()=>transferCity(city);
  if(view.catalog.civil_staff&&$('#civil-staff'))$('#civil-staff').onclick=()=>showCivilStaff(city.id);
  if($('#city-domestic'))$('#city-domestic').onclick=()=>delegationInterface()?.open(city.id,'domestic');
- if($('#city-logistics'))$('#city-logistics').onclick=()=>delegationInterface()?.open(city.id,'logistics');
+ const logistics=$('#city-logistics'),supply=$('#court-supply'),diplomacy=$('#court-diplomacy');
+ if(logistics)logistics.onclick=()=>delegationInterface()?.open(city.id,'logistics');
+ supply.onclick=()=>logistics?.click();
+ const entry=$('#faction-diplomacy');
+ diplomacy.disabled=!entry||entry.disabled;
+ diplomacy.onclick=()=>entry?.click();
  if($('#city-treasury'))$('#city-treasury').onclick=()=>treasuryInterface()?.open(city.id);
  if($('#city-facilities'))$('#city-facilities').onclick=()=>facilitiesInterface()?.open(city.id);
  if($('#city-development'))$('#city-development').onclick=()=>cityDevelopmentInterface()?.open(city.id);

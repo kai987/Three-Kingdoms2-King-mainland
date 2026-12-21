@@ -851,7 +851,10 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  expect(layout.resourceTop).toBeGreaterThanOrEqual(layout.headingBottom);
  expect(Math.abs(layout.cityIndent)).toBeLessThanOrEqual(1);
  for(const resources of [openingResources,openingSummary]){
-  await expect(resources).toContainText(hanResources);
+  if(resources===openingResources)await expect(resources).toContainText(hanResources);
+  else for(const [key,value] of Object.entries({gold:'17,360',grain:'602,610',troops:'124,000',reserve:'13,243',officers:'49人'})){
+   await expect(resources.locator('[data-resource="'+key+'"] b')).toHaveText(value);
+  }
   await expect(resources).not.toContainText('文吏');
  }
  const lifespan=page.locator('#lifespan');
@@ -1156,7 +1159,12 @@ test('dialogs, language, limits, save/load and automatic recovery use the real c
  await (await dismissBatch.count()?dismissBatch:openingEvent.locator('[data-event-next]')).click();
  await expect(openingEvent).not.toBeVisible();
  await expect(page.locator('.city-command-tabs [role=tab]')).toHaveCount(4);
- const boxes=await page.locator('.city-command-tabs [role=tab]').evaluateAll(nodes=>nodes.map(node=>{const r=node.getBoundingClientRect();return {top:r.top,width:r.width,height:r.height};}));expect(Math.max(...boxes.map(r=>r.top))-Math.min(...boxes.map(r=>r.top))).toBeLessThanOrEqual(1);for(const box of boxes){expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);}
+ const boxes=await page.locator('.court-orders button').evaluateAll(nodes=>nodes.map(node=>{const r=node.getBoundingClientRect();return {top:Math.round(r.top),left:Math.round(r.left),width:r.width,height:r.height};}));
+ expect(boxes).toHaveLength(6);
+ expect(new Set(boxes.map(b=>b.top)).size).toBe(2);
+ expect(new Set(boxes.map(b=>b.left)).size).toBe(3);
+ expect(new Set(boxes.map(b=>b.left+'-'+b.top)).size).toBe(6);
+ for(const box of boxes){expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);}
  expect(await page.locator('#inspector .resources dt').allTextContents()).toEqual(['資金','糧','預備兵']);
  const pairs=await page.locator('#inspector .resources .resource-pair').evaluateAll(nodes=>nodes.map(node=>{const a=node.querySelector('dt').getBoundingClientRect(),b=node.querySelector('dd').getBoundingClientRect();return{a:a.top,b:b.top};}));expect(pairs).toHaveLength(3);for(const pair of pairs)expect(Math.abs(pair.a-pair.b)).toBeLessThanOrEqual(3);
  const icons=page.locator('.city-command-tabs .command-icon');
@@ -2670,18 +2678,26 @@ test('city size labels and the report adapt to available space while retaining m
  const city=await page.locator('#city-jump').inputValue();
  const geometry=()=>page.evaluate(()=>{
   const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
-  return{docked:document.querySelector('.topbar').contains(document.querySelector('.journal')),reports:document.querySelectorAll('#journal').length,restarts:document.querySelectorAll('#restart').length,header:rect('.topbar'),heading:rect('.topbar-heading'),nav:rect('.topbar nav'),report:rect('.journal'),stage:rect('#stage'),main:rect('main'),side:rect('#inspector'),scrollWidth:document.documentElement.scrollWidth,width:innerWidth};
+  return{docked:document.querySelector('.topbar').contains(document.querySelector('.journal')),reports:document.querySelectorAll('#journal').length,restarts:document.querySelectorAll('#restart').length,header:rect('.topbar'),heading:rect('.topbar-heading'),nav:rect('.topbar nav'),report:rect('.journal'),stage:rect('#stage'),main:rect('main'),
+   left:rect('.court-scroll'),side:rect('.setup-content'),settings:rect('.setup-fields'),actions:rect('#inspector>.actions'),
+   scrollWidth:document.documentElement.scrollWidth,width:innerWidth};
  });
  for(const viewport of [{width:1920,height:1080},{width:1440,height:900},{width:1280,height:800}]){
   await page.setViewportSize(viewport);
   await expect.poll(async()=>(await geometry()).docked).toBe(true);
   const g=await geometry();
   expect(g.reports).toBe(1);expect(g.restarts).toBe(1);
-  expect(g.heading.right).toBeLessThanOrEqual(g.report.x);
-  expect(g.report.right).toBeLessThanOrEqual(g.nav.x);
-  expect(g.report.bottom).toBeLessThanOrEqual(g.header.bottom);
-  expect(Math.abs(g.stage.bottom-g.main.bottom)).toBeLessThan(2);
-  expect(Math.abs((g.stage.width-8)/(g.stage.height-8)-1352/1024)).toBeLessThan(.002);
+  // The opening map shares a row with both panels. Only the actual SVG must preserve scale.
+  expect(g.left.right).toBeLessThanOrEqual(g.stage.x);
+  expect(g.stage.right).toBeLessThanOrEqual(g.side.x);
+  expect(g.stage.bottom).toBeLessThanOrEqual(g.settings.y);
+  expect(g.side.bottom).toBeLessThanOrEqual(g.actions.y);
+  expect(Math.abs(g.settings.bottom-g.main.bottom)).toBeLessThan(2);
+  expect(g.stage.width).toBeGreaterThan(Math.max(g.side.width,g.left.width));
+  const scales=await page.locator('#world-map').evaluate(svg=>{
+   const {a,b,c,d}=svg.getScreenCTM();return [Math.hypot(a,b),Math.hypot(c,d)];
+  });
+  expect(scales[0]).toBeGreaterThan(0);expect(scales[0]).toBeCloseTo(scales[1],4);
   expect(g.side.width).toBeLessThan(viewport.width*.4);
   await expect(page.locator('#world-map')).toHaveAttribute('data-zoom',zoom);
   await expect(page.locator('#city-jump')).toHaveValue(city);
@@ -2696,7 +2712,8 @@ test('city size labels and the report adapt to available space while retaining m
   await expect.poll(async()=>(await geometry()).docked).toBe(false);
   await expect(page.locator('.game-layout>.journal')).toHaveCount(1);
   const g=await geometry();expect(g.reports).toBe(1);expect(g.restarts).toBe(1);expect(g.scrollWidth).toBeLessThanOrEqual(g.width);
-  if(viewport.width<=1000)expect(g.report.y).toBeGreaterThanOrEqual(g.side.bottom);
+  await expect(page.locator('.journal')).toBeHidden();
+  if(viewport.width<=1000)expect(g.side.y).toBeGreaterThanOrEqual(g.stage.bottom);
   await expect(page.locator('#world-map')).toHaveAttribute('data-zoom',zoom);
   await expect(labels).toHaveAttribute('data-label-mode','large');
  }
@@ -2709,6 +2726,19 @@ test('city size labels and the report adapt to available space while retaining m
  await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('zh-Hant');
  await expect(labels).toHaveAttribute('title','城名：全部');
  await page.locator('#utility-menu summary').click();
+ // The live report is shown after leaving the chooser. Check its actual docked position.
+ await page.locator('#begin').click();
+ await expect(page.locator('#end-turn')).toBeAttached({timeout:90000});
+ await expect(page.locator('.topbar>.journal')).toBeVisible();
+ const report=await page.locator('.journal').boundingBox(),header=await page.locator('.topbar').boundingBox();
+ const heading=await page.locator('.topbar-heading').boundingBox(),nav=await page.locator('.topbar nav').boundingBox();
+ expect(heading.x+heading.width).toBeLessThanOrEqual(report.x);
+ expect(report.x+report.width).toBeLessThanOrEqual(nav.x);
+ expect(report.y+report.height).toBeLessThanOrEqual(header.y+header.height);
+ await page.setViewportSize({width:390,height:844});
+ await expect(page.locator('.game-layout>.journal')).toBeVisible();
+ const compact=await page.locator('.journal').boundingBox(),side=await page.locator('#inspector').boundingBox();
+ expect(compact.y).toBeGreaterThanOrEqual(side.y+side.height);
  expect(errors.get(page)).toEqual([]);
 });
 

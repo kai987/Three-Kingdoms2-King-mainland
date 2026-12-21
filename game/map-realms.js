@@ -561,12 +561,13 @@
    const {stage,game,catalog,world,active,position,escape}=context;
    const host=stage.querySelector('#realm-areas'),pins=stage.querySelector('#realm-marks');
    stage.dataset.realms='off';
-   if(!host||!pins||!enabled)return;
-   const {seats,targets}=status(context);
+   if(!host||!pins||(!enabled&&!context.opening))return;
+   // The chooser has no live game, contested destinations or headquarters badges.
+   const {seats,targets}=context.opening?{seats:new Map(),targets:new Set()}:status(context);
    const sites=active.map(c=>[c.id,...position(c)]);
    const shape=geometry(sites,world);
    if(!shape)return;
-   const owners=sites.map(([id])=>game.cities[id].owner);
+   const owners=sites.map(([id])=>context.opening?(context.opening[id]||'neutral'):game.cities[id].owner);
    const colours=owners.map(owner=>colour(owner,catalog));
    const ownership=JSON.stringify(owners);
    if(mesh!==shape||domain!==ownership){
