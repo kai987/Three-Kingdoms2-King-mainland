@@ -1,0 +1,43 @@
+{
+  "failing_modules": 12,
+  "selected_modules": [
+    "tests/test_remake_194_frontier_review.py",
+    "tests/test_remake_march_save_compat.py",
+    "tests/test_remake_transport_safety.py"
+  ],
+  "omitted_modules": [
+    "tests/test_remake_ci_scoped_runner.py",
+    "tests/test_remake_civil_staff_campaign.py",
+    "tests/test_remake_dlc_campaigns.py",
+    "tests/test_remake_jingnan_prefects.py",
+    "tests/test_remake_locales.py",
+    "tests/test_remake_placement_completion.py",
+    "tests/test_remake_retainer_openings.py",
+    "tests/test_remake_ruler_late_review.py",
+    "tests/test_remake_songjian_luxing.py"
+  ],
+  "failing_ui": 2,
+  "omitted_ui": [
+    [
+      "dong-zhuo-relocation",
+      null
+    ],
+    [
+      "opening-catalog-first",
+      "mainland225-07"
+    ]
+  ],
+  "shared_failed_runs": [
+    50686902558,
+    50687316552,
+    50709111789,
+    50712140482
+  ],
+  "full_only_join_failures": [
+    50686902558,
+    50689163180
+  ],
+  "no_shared_failure": [
+    50689163180
+  ]
+}

@@ -1,0 +1,274 @@
+[
+  {
+    "run": 50712140482,
+    "commit_prefix": "54d27e6d",
+    "name": "verify / source-and-browser",
+    "job": 156485013867,
+    "failed_steps": [
+      "Current campaign and source builds"
+    ],
+    "log_sha256": "6c3ab998250683943b74111c947cfa43cf19b8cbb8f780ab377b5d0557b42cd3",
+    "diagnostic": "Scenario-stat audit report is stale"
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / source-and-browser",
+    "job": 156475469196,
+    "failed_steps": [
+      "Current campaign and source builds"
+    ],
+    "log_sha256": "e9737c957aa7ad3b09ee1b93d7f33c11df03a921960d3f1ae6a52b8c0a43ac91",
+    "diagnostic": "Rendered timing geometry source differs: game/map-realms.js"
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (rust, 2)",
+    "job": 156476094601,
+    "failed_steps": [
+      "Campaign behavior with rust marching, shard 2/6"
+    ],
+    "log_sha256": "ba6f39e3ed4b368c9d95a8c52c627dc2009a8af08a4e7687a44fb064cd0f0e26",
+    "methods": [
+      "test_remake_locales.test_offline_rebuild_is_deterministic_without_touching_catalogs"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (rust, 4)",
+    "job": 156476094615,
+    "failed_steps": [
+      "Campaign behavior with rust marching, shard 4/6"
+    ],
+    "log_sha256": "a63d7c77fcdd254316b6717aa6d20e0e2b798ee985b32d8c5c538d02e75e1b4c",
+    "methods": [
+      "test_remake_civil_staff_campaign.test_load_upgrades_legacy_candidates_and_employees_without_replaying_rng",
+      "test_remake_civil_staff_campaign.test_portraits_survive_hiring_and_reload_for_both_genders_and_prior_saves",
+      "test_remake_placement_completion.test_canonical_rebuild_preserves_sources_catalogs_and_portrait_bytes",
+      "test_remake_retainer_openings.setUpClass",
+      "test_remake_transport_safety.test_archived_safe_receipt_boundaries_through_real_observer_commands"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (rust, 3)",
+    "job": 156476094627,
+    "failed_steps": [
+      "Campaign behavior with rust marching, shard 3/6"
+    ],
+    "log_sha256": "6d39c6525e70b4b27daba8b3763c1391815347d6098f2dc11a2bf095d0eeb7ce",
+    "methods": [
+      "test_remake_dlc_campaigns.test_canonical_build_retimes_entry_into_shu_without_removing_tongguan",
+      "test_remake_jingnan_prefects.setUpClass",
+      "test_remake_ruler_late_review.setUpClass"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (rust, 6)",
+    "job": 156476094634,
+    "failed_steps": [
+      "Campaign behavior with rust marching, shard 6/6"
+    ],
+    "log_sha256": "6ed3770c88f117de4685cd2e05412f0257586cd6f223d46cdef2edbbeb55965e",
+    "methods": [
+      "test_remake_ci_scoped_runner.test_real_194_current_source_opening_three_turns_and_cross_backend_saves"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (python, 5)",
+    "job": 156476094644,
+    "failed_steps": [
+      "Campaign behavior with python marching, shard 5/6"
+    ],
+    "log_sha256": "37a4a5507fbe0d2c310bf552924dcb3c3b84157c6399aa71a77e3756a033367d",
+    "methods": [
+      "test_remake_dlc_campaigns.test_canonical_build_retimes_entry_into_shu_without_removing_tongguan",
+      "test_remake_placement_completion.test_canonical_rebuild_preserves_sources_catalogs_and_portrait_bytes"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (python, 2)",
+    "job": 156476094648,
+    "failed_steps": [
+      "Campaign behavior with python marching, shard 2/6"
+    ],
+    "log_sha256": "1658779017c51037975a370f4ad9ecd8bd3ca965d66c80608d5ba5086d514723",
+    "methods": [
+      "test_remake_194_frontier_review.setUpClass",
+      "test_remake_songjian_luxing.setUpClass"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (rust, 1)",
+    "job": 156476094652,
+    "failed_steps": [
+      "Campaign behavior with rust marching, shard 1/6"
+    ],
+    "log_sha256": "3a447a8df4986b2e51896de6ddce49fcee2a2f9808d93ec20ffdbc7e57671a57",
+    "methods": [
+      "test_remake_194_frontier_review.setUpClass",
+      "test_remake_march_save_compat.setUpClass",
+      "test_remake_march_save_compat.test_full_campaigns_and_cross_backend_pending_save_loads_match_reference"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (python, 1)",
+    "job": 156476094661,
+    "failed_steps": [
+      "Campaign behavior with python marching, shard 1/6"
+    ],
+    "log_sha256": "c7814ab0bdc552bb747b705d9f1ff2cc4b9211a0be569955faefb99521d48a22",
+    "methods": [
+      "test_remake_civil_staff_campaign.test_load_upgrades_legacy_candidates_and_employees_without_replaying_rng",
+      "test_remake_civil_staff_campaign.test_portraits_survive_hiring_and_reload_for_both_genders_and_prior_saves",
+      "test_remake_jingnan_prefects.setUpClass"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (rust, 5)",
+    "job": 156476094664,
+    "failed_steps": [
+      "Campaign behavior with rust marching, shard 5/6"
+    ],
+    "log_sha256": "05824fc06e6b31e24f20b7b252e6d7904b392a25f2d8edb3600642dc107c804a",
+    "methods": [
+      "test_remake_songjian_luxing.setUpClass"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (python, 3)",
+    "job": 156476094672,
+    "failed_steps": [
+      "Campaign behavior with python marching, shard 3/6"
+    ],
+    "log_sha256": "57576ba3234e781316d31d883fd3ab88fcc911d6f88c7e5c727064d1fb767159",
+    "methods": [
+      "test_remake_locales.test_offline_rebuild_is_deterministic_without_touching_catalogs"
+    ]
+  },
+  {
+    "run": 50709111789,
+    "commit_prefix": "b13d5124",
+    "name": "verify / campaign-rules (python, 4)",
+    "job": 156476094707,
+    "failed_steps": [
+      "Campaign behavior with python marching, shard 4/6"
+    ],
+    "log_sha256": "08075986d9101e9a19a561301121adf0c27d2c0cf8690c47b89b979e92109341",
+    "methods": [
+      "test_remake_ci_scoped_runner.test_real_194_current_source_opening_three_turns_and_cross_backend_saves",
+      "test_remake_march_save_compat.setUpClass",
+      "test_remake_march_save_compat.test_full_campaigns_and_cross_backend_pending_save_loads_match_reference",
+      "test_remake_retainer_openings.setUpClass",
+      "test_remake_ruler_late_review.setUpClass",
+      "test_remake_transport_safety.test_archived_safe_receipt_boundaries_through_real_observer_commands"
+    ]
+  },
+  {
+    "run": 50689163180,
+    "commit_prefix": "c83711f2",
+    "name": "verify / campaign-soak",
+    "job": 156420777037,
+    "failed_steps": [
+      "Require every execution and exact Python/Rust state, save and RNG parity"
+    ],
+    "log_sha256": "e5e8e117f1fd02119780a66856b926ed661bf29761e5caa33556ecb37a896847",
+    "diagnostic": "Missing full-duration replay executions"
+  },
+  {
+    "run": 50687316552,
+    "commit_prefix": "6189babe",
+    "name": "verify / source-and-browser",
+    "job": 156406427633,
+    "failed_steps": [
+      "Current campaign and source builds"
+    ],
+    "log_sha256": "979b6636a0f2fa466a6714f2c74252a7b789bd837f49de8ca19766137f1f1d0e",
+    "diagnostic": "Ruler affiliation report is stale"
+  },
+  {
+    "run": 50687316552,
+    "commit_prefix": "6189babe",
+    "name": "verify / browser-ui (desktop-chromium, 4)",
+    "job": 156407015055,
+    "failed_steps": [
+      "Show the selected scope and execute actual browser controls"
+    ],
+    "log_sha256": "fb21820d3380d5dc89ad98c62f73ca641bd48fae0c8979333dcde72c511716b1",
+    "browser": "dong-zhuo-relocation"
+  },
+  {
+    "run": 50687316552,
+    "commit_prefix": "6189babe",
+    "name": "verify / browser-ui (touch-chromium, 1)",
+    "job": 156407015058,
+    "failed_steps": [
+      "Show the selected scope and execute actual browser controls"
+    ],
+    "log_sha256": "e6d4596f06a0a134b5e861c975dfbf6dcfc4bdbd1e936e9a6bbe29d423c1cc4d",
+    "browser": "opening-catalog-first",
+    "scenario": "mainland225-07"
+  },
+  {
+    "run": 50687316552,
+    "commit_prefix": "6189babe",
+    "name": "verify / browser-ui (touch-chromium, 2)",
+    "job": 156407015099,
+    "failed_steps": [
+      "Show the selected scope and execute actual browser controls"
+    ],
+    "log_sha256": "99d4d447dc530221a97fd9c6d54c3076cf3233c3556c647f9f6fc198af1166ab",
+    "browser": "dong-zhuo-relocation"
+  },
+  {
+    "run": 50687316552,
+    "commit_prefix": "6189babe",
+    "name": "verify / browser-ui (desktop-chromium, 1)",
+    "job": 156407015106,
+    "failed_steps": [
+      "Show the selected scope and execute actual browser controls"
+    ],
+    "log_sha256": "12bd546991f6a900cb884dee24238638307344ebf633dcd78d39ee9fb99a239f",
+    "browser": "opening-catalog-first",
+    "scenario": "mainland225-07"
+  },
+  {
+    "run": 50686902558,
+    "commit_prefix": "dc990184",
+    "name": "verify / scope",
+    "job": 156404953854,
+    "failed_steps": [
+      "Check save compatibility, Japanese error messages and the historical test budget before the matrix"
+    ],
+    "log_sha256": "cb237c9dd5c222daee979d1b720290fce49ec7e49a5b6a0f2ecd6790e3272562",
+    "diagnostic": "test_all_runtime_game_errors_have_a_japanese_translation (test_remake_message_locales.MessageLocaleTests.test_all_runtime_game_errors_have_a_japanese_translation)"
+  },
+  {
+    "run": 50686902558,
+    "commit_prefix": "dc990184",
+    "name": "verify / campaign-soak",
+    "job": 156405085634,
+    "failed_steps": [
+      "Require every execution and exact Python/Rust state, save and RNG parity"
+    ],
+    "log_sha256": "fb9a1992b07b7595d9fe62f4f1737e453e01afbf605cd722dabdc6871272f734",
+    "diagnostic": "Replay executor matrix failed, was cancelled, skipped or is missing"
+  }
+]

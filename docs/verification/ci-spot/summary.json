@@ -1,0 +1,85 @@
+{
+  "run": 50721590630,
+  "rotation": 929,
+  "full_gate": "success",
+  "full_fail": [],
+  "estimate_no_spot_queue_s": 780,
+  "previous_full_runs": {
+    "50692076575": {
+      "wall_s": 1050,
+      "runner_s": 11724
+    },
+    "50699087709": {
+      "wall_s": 1004,
+      "runner_s": 12145
+    },
+    "50714173807": {
+      "wall_s": 1052,
+      "runner_s": 12487
+    },
+    "50717609922": {
+      "wall_s": 1015,
+      "runner_s": 12306
+    }
+  },
+  "sample_fail": [],
+  "full_red_sample_green": false,
+  "comparable_green": true,
+  "ready": {
+    "full_s": 1116,
+    "sample_s": 1049,
+    "saved_s": 67,
+    "reduction_pct": 6.0
+  },
+  "runner": {
+    "full_s": 12638,
+    "sample_s": 4225,
+    "saved_s": 8413,
+    "reduction_pct": 66.57
+  },
+  "common_s": 1087,
+  "trial_extra_s": 3138,
+  "full_gate_ready_s": 1144,
+  "workflow_s": 1145,
+  "full_last": "campaign-rules (rust, 1)",
+  "full_gate_cost_s": 22,
+  "spot_wait_s": {
+    "spot-trial (desktop-1)": 6,
+    "spot-trial (desktop-2)": 118,
+    "spot-trial (python)": 6,
+    "spot-trial (replay-1)": 17,
+    "spot-trial (replay-2)": 7,
+    "spot-trial (rust)": 21,
+    "spot-trial (touch-1)": 244,
+    "spot-trial (touch-2)": 269
+  },
+  "full_gate_overhead_s": 28,
+  "sample_last": "spot-trial (touch-2)",
+  "common_ready_s": 557,
+  "groups": {
+    "full_ui": {
+      "ready_s": 1039,
+      "runner_s": 5771
+    },
+    "spot_ui": {
+      "ready_s": 1049,
+      "runner_s": 1835
+    },
+    "full_rules": {
+      "ready_s": 1116,
+      "runner_s": 4259
+    },
+    "spot_rules": {
+      "ready_s": 543,
+      "runner_s": 719
+    },
+    "full_soak": {
+      "ready_s": 1033,
+      "runner_s": 1521
+    },
+    "spot_soak": {
+      "ready_s": 662,
+      "runner_s": 584
+    }
+  }
+}
