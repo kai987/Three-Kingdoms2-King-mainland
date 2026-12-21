@@ -13,11 +13,16 @@ WEST = 'https://zh.wikisource.org/zh-hant/後漢書/卷88'
 WA = 'https://zh.wikisource.org/zh-hant/三國志/卷30'
 SOUTH = 'https://zh.wikisource.org/zh-hant/梁書/卷54'
 PYU = 'https://whc.unesco.org/en/list/1444/'
+PLATEAU = frozenset(('huangzhong','liangshao','zhangzhung'))
 GANGES = frozenset(('saketa','kausambi','pataliputra','campa'))
 ARCHIVED_ROUTES = [r for r in ALL_ROUTES if r[:2] == ['mathura','tamralipti']]
 ROUTES = [r for r in ALL_ROUTES if r not in ARCHIVED_ROUTES]
-OLD_ROUTES = [r for r in ALL_ROUTES if not GANGES.intersection(r[:2])]
+GANGES_ROUTES = [r for r in ROUTES if not PLATEAU.intersection(r[:2])]
+OLD_ROUTES = [r for r in ALL_ROUTES if not (GANGES | PLATEAU).intersection(r[:2])]
 SOURCES = {
+    'huangzhong':'https://zh.wikisource.org/wiki/後漢書/卷87',
+    'liangshao':'https://zh.wikisource.org/zh-hant/三國志/卷16',
+    'zhangzhung':'https://www.xizang.gov.cn/xwzx_406/bmkx/201812/t20181216_20407.html',
     **dict.fromkeys(GANGES, 'https://depts.washington.edu/silkroad/exhibit/kushans/essay.html'),
     'mathura': 'https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d',
     'taxila': 'https://whc.unesco.org/en/list/139/',
@@ -34,13 +39,13 @@ SOURCES = {
 }
 PORTS = frozenset(k for a,b,t,_ in ROUTES if t == 'sea' for k in (a,b))
 OASES = {'qiuci','shule','yutian','yanqi','cheshi','shanshan'}
-HIGHLANDS = {'wucha','wusun','shan','tsushima','gaya'}
+HIGHLANDS = PLATEAU | {'wucha','wusun','shan','tsushima','gaya'}
 CENTRES = {'qiuci','shule','yutian','yamatai','funan','linyi','pyu'}
 # Keep stock and transit ownership independent of an uncertain ancient ruler.
 # Only contemporary or approximated political units, not modern nation states.
 # The western commander's office is an administrative garrison, not a kingdom.
 PENINSULA = frozenset(k for k,v in SITES.items() if v[-1]=='P')
-EXTRA = PENINSULA | frozenset(k for k,v in SITES.items() if v[-1] in ('N','S'))
+EXTRA = PENINSULA | frozenset(k for k,v in SITES.items() if v[-1] in ('N','S','H'))
 PARENT = {**dict.fromkeys(GANGES,'taxila'),'oceo':'funan','ksetra':'pyu','halin':'pyu','east_xianbei':'danhan','mathura':'taxila'}
 POLITIES = {'pyu':'驃城邦','danhan':'鮮卑','taxila':'貴霜','madurai':'潘地亞',
             'anuradhapura':'獅子國','tamralipti':'耽摩栗底港','xiyu':'西域長史府'}
@@ -68,7 +73,9 @@ def garrison(key):
 
 def realm_preview(sites=SITES):
     from .map_presentation import frontier_colors
-    colors = dict(frontier_colors(tuple(sorted(REALMS))))
+    # Append new colours without reassigning older realm flags.
+    order = sorted(REALMS, key=lambda k:(k[6:] in PLATEAU,k))
+    colors = dict(frontier_colors(tuple(order)))
     factions, resources = [], {}
     for key,(name,*_) in sites.items():
         owner = OWNERS[key]
@@ -201,7 +208,7 @@ def configure(data,pack,legacy=False):
         pack['cities']=[c for c in pack['cities'] if c['id'] in sites]
         for field in ('regional_roads','sea_routes'):
             pack[field]=[r for r in pack[field] if r['from'] not in excluded and r['to'] not in excluded]
-            if legacy==3:
+            if legacy in (3,4):
                 continue
             for row in pack[field]:
                 row['days']-=row['bridge_days']
@@ -224,6 +231,11 @@ def configure(data,pack,legacy=False):
             detail=f'{name} · {seat}（{note}）。地望有異說，地圖採候選位置。地方據點可佔領，兵糧、人口與道路為遊戲推定。',
             detail_ja=f'{name} · {seat}（{note}）。比定地の一例。占領可能な在地拠点で、兵糧・人口・経路は推定値です。',
             neutral_label=name+'（中立）',sources=[source])
+        if key in PLATEAU:
+            data['city_history'][key]['detail']+=(' 阿里古墓為文化區線索，象雄王都與年代未定。' if key=='zhangzhung'
+                else ' 羌部活動區按河谷推定，兩部的獨立建制為遊戲設計。')
+            data['city_history'][key]['detail_ja']+=(' ガリの遺跡から推定した文化圏。王都と年代は未確定です。' if key=='zhangzhung'
+                else ' 羌の活動域を河谷に仮置きしました。独立勢力としての扱いはゲーム上の設定です。')
         if key in GANGES:
             data['city_history'][key]['detail']+=' 拉巴塔克銘文所列地名。沿用貴霜勢力為劇本推定，並非各年實控記錄。'
             data['city_history'][key]['detail_ja']+=' ラバータク碑文の地名。各年代のクシャーナ朝所属はゲーム上の推定です。'
@@ -256,10 +268,12 @@ def configure(data,pack,legacy=False):
 
 
 def excluded_sites(legacy):
+    if legacy==4:
+        return PLATEAU
     if legacy==3:
-        return GANGES
+        return GANGES | PLATEAU
     if legacy==2:
-        return PENINSULA | GANGES
+        return PENINSULA | GANGES | PLATEAU
     return EXTRA if legacy else ()
 
 
@@ -268,8 +282,11 @@ def identity(base_hash,legacy=False):
     # Dict order and the original bridge schedule are part of each save ID.
     excluded=excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
-    routes=[r for r in OLD_ROUTES if not excluded.intersection(r[:2])] if legacy else ROUTES
-    version=1 if legacy is True else legacy or 4
+    routes=ROUTES
+    if legacy:
+        source=GANGES_ROUTES if legacy==4 else OLD_ROUTES
+        routes=[r for r in source if not excluded.intersection(r[:2])]
+    version=1 if legacy is True else legacy or 5
     settings=[sites,routes]
     if version>=2:
         settings.extend([{k:OWNERS[k] for k in sites},{k:ROLES[k] for k in sites}])
@@ -289,8 +306,9 @@ def expand(base,pack,legacy=False):
     catalog.data=deepcopy(base.data)
     if legacy:
         # Recreate the original officer counts as well as the route schedule.
-        sites={k:v for k,v in SITES.items() if k not in GANGES}
-        pack=additions(base.data, OLD_ROUTES, sites)
+        omitted=PLATEAU if legacy==4 else PLATEAU | GANGES
+        sites={k:v for k,v in SITES.items() if k not in omitted}
+        pack=additions(base.data, GANGES_ROUTES if legacy==4 else OLD_ROUTES, sites)
     else:
         pack=deepcopy(pack)
     configure(catalog.data,pack,legacy)

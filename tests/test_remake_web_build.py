@@ -145,6 +145,18 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 self.assertNotIn(digest, seen)
                 seen.add(digest)
 
+    def test_four_opening_paintings_keep_original_and_offer_uhd(self):
+        published = WEB.static_allowlist()
+        seen = set()
+        for name in ('river-dusk', 'winter-beacon', 'red-fleet', 'spring-town'):
+            for folder in ('', 'refined/', '4k/'):
+                path = f'assets/loading/{folder}{name}.webp'
+                self.assertEqual(published[path], path)
+                raw = WEB.safe_read(ROOT / 'game', path)
+                self.assertEqual(self.backdrop_size(raw), (3840,2160) if folder == '4k/' else (1672,941))
+                seen.add(hashlib.sha256(raw).digest())
+        self.assertEqual(len(seen), 12)
+
     def test_event_backdrops_are_shipped_by_both_entry_points(self):
         static = SERVER.event_scene_static_assets()
         prefix = 'assets/event-scenes/'
@@ -155,7 +167,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         self.assertEqual(static, {'/' + name: (name, 'image/webp') for name in expected})
         self.assertEqual({str(file.relative_to(ROOT / 'game'))
                           for file in (ROOT / 'game' / prefix).glob('*.webp')}, expected)
-        self.assertEqual(len(expected), 142)
+        self.assertEqual(len(expected), 143)
         for scene in ('first-mission', 'cao-ren', 'second-mission'):
             self.assertIn(f'{prefix}historical-runan-{scene}.webp', expected)
         hashes = {}

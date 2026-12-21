@@ -44,6 +44,9 @@ class Chapter(NamedTuple):
 
 # Chronicles have no scripted conquest, expedition order or change of AI plans.
 WU_FUNAN = 'historical_wu_funan'
+XIPING_REVOLT = 'historical_xiping_revolt'
+QU_YAN = 'san14-candidate-0190'
+SU_ZE = 'san14-candidate-0536'
 JIUZHEN_REVOLT = 'historical_jiuzhen_revolt'
 SUN_QUAN = 'san14-candidate-0553'
 LU_DAI = 'san14-candidate-0985'
@@ -62,6 +65,15 @@ CHAPTERS = {
         officers=((LU_DAI, 'wu'),),
         cities=('nanhai', 'jiaozhi'), people=(SUN_QUAN, LU_DAI),
         note='呂岱平交州後，遣使南行宣化。',
+    ),
+    # The spring window is a game estimate after Cao Cao's death.
+    # Wei succession can differ between saves, so check the frontier officers.
+    XIPING_REVOLT: Chapter(
+        start=(220, 2), end=(220, 5), leaders=(),
+        holdings=(('xiping', 'wei'), ('jincheng', 'wei')),
+        officers=((SU_ZE, 'wei'),),
+        cities=('xiping', 'jincheng'), people=(QU_YAN, SU_ZE),
+        note='西平麴演起事，自稱護羌校尉。金城太守蘇則出兵。',
     ),
     JIUZHEN_REVOLT: Chapter(
         start=(248, 1), end=(248, 12),

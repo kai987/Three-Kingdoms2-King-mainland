@@ -7,6 +7,7 @@ from .errors import GameError
 from .officers import recruitment_loyalty, transfer_officers
 from . import grain_units, capital_openings, city_development, command_books, facilities, officer_relations, treasures, runan_campaign
 from .historical_chapters import (
+    XIPING_REVOLT, QU_YAN,
     CHAPTERS, DONG_ZHUO_RELOCATION, FRONTIER_SORTIES, JIUZHEN_REVOLT, WU_FUNAN, LONGYOU_CITIES, LONGYOU_GOVERNOR, LONGYOU_JOINERS, LONGYOU_RESPONSE, WUHUAN_EXPEDITION,
 )
 
@@ -121,6 +122,7 @@ BATTLE_STAGES = {
 }
 EVENT_FACTIONS = {kind: factions[:2] if kind == ALLIANCE else factions
                   for kind, (_, _, factions, _) in RULES.items()}
+EVENT_FACTIONS[XIPING_REVOLT] = ('wei',)
 EVENT_FACTIONS[ALLIANCE_ENDED] = SUN_LIU
 EVENT_FACTIONS[HEFEI_DEFENSE] = ('wei', 'wu')
 EVENT_FACTIONS[DINGJUN] = ('shu', 'wei')
@@ -401,7 +403,7 @@ def _record(game, state, receipts, kind, cities, *, details=None):
     factions = EVENT_FACTIONS[kind]
     # Battle stages, preparations and the court relocation leave existing plans in place.
     if (kind not in BATTLE_STAGES and kind not in runan_campaign.PEOPLE
-            and kind not in (HANZHONG_PREPARATION, DONG_ZHUO_RELOCATION, WU_FUNAN, JIUZHEN_REVOLT)):
+            and kind not in (HANZHONG_PREPARATION, DONG_ZHUO_RELOCATION, WU_FUNAN, JIUZHEN_REVOLT, XIPING_REVOLT)):
         for owner in factions:
             state.extension['ai_strategy'].pop(owner, None)
     game._emit_event(state, kind, city_ids=cities, factions=factions, audience='world',
@@ -527,6 +529,10 @@ def process(game, state):
         # New campaigns announce the envoys once when the fleet sails.
         if kind == WU_FUNAN or kind in receipts or not start <= now <= end:
             continue
+        if kind == XIPING_REVOLT:
+            rebel = state.officers.get(game.catalog.ids.get(QU_YAN))
+            if not rebel or not rebel.alive or rebel.faction_id is not None:
+                continue
         if kind == SOUTH and ALLIANCE not in receipts:
             continue
         if kind == XIANG_BOUNDARY and (not diplomacy.modern(state) or state.turn == 1):

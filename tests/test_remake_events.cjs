@@ -92,7 +92,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert(!validEvent({...chronicled,year:209}));
  assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));
  const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,128);
+ assert.equal(sceneIds.length,129);
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
  for(const [kind,w] of workEntries){
@@ -140,7 +140,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,142,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,143,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');
@@ -521,6 +521,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   }
  }
  const newCampaigns=[
+  {kind:'historical_xiping_revolt',date:[220,2],sides:['wei'],people:['san14-candidate-0190','san14-candidate-0536'],cities:['xiping','jincheng'],snippets:['護羌校尉','護羌校尉'],primarySource:'三國志/卷16'},
   {kind:"historical_wu_funan",date:[227,2],sides:["wu"],people:["san14-candidate-0553","san14-candidate-0985"],cities:["nanhai","jiaozhi"],snippets:["中郎康泰","中郎の康泰"],primarySource:"https://zh.wikisource.org/zh-hant/三國志/卷60"},
   {kind:"historical_jiuzhen_revolt",date:[248,1],sides:["wu"],people:["san14-candidate-0553","san14-candidate-0897"],cities:["jiuzhen","jiaozhi"],snippets:["趙貞娘","趙貞娘"],primarySource:"https://zh.wikisource.org/zh-hant/三國志/卷61"},
   {kind:"historical_youzhou_pacification",date:[188,6],sides:["liu_yu","zhang_chun"],people:["san14-candidate-0932","san14-candidate-0266","san14-candidate-0628","san14-candidate-0612"],cities:["liaoxi","yuyang","yan"],snippets:["張純與張舉聯合烏桓起事","張純と張挙が烏桓と結ん"],primarySource:"https://zh.wikisource.org/zh-hant/資治通鑑/卷059"},

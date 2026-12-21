@@ -122,7 +122,7 @@ class WorldCampaign(TestCase):
                                 base.data['travel_rules']['geometry_sha256'])
             self.assertEqual(full.map_cities['yueban']['name'], '悅般國')
             self.assertEqual(set(s.game.state.cities)-set(base.data['active_cities']), set(world_campaign.SITES))
-            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 71)
+            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 76)
             self.assertTrue(result['catalog']['full_world'])
             with grain_units.using(s.game.state), s.game._strategy_routes():
                 ai = StrategicAI(s.game, s.game.state)
@@ -182,8 +182,8 @@ class WorldCampaign(TestCase):
         result = s.command('new',dict(faction='observer',seed=2026,full_world=True),0)
         pack = result['catalog']['world_pack']
         t = s.game.state
-        self.assertEqual(len(world_campaign.SITES),51)
-        self.assertEqual(len(world_campaign.REALMS),42)
+        self.assertEqual(len(world_campaign.SITES),54)
+        self.assertEqual(len(world_campaign.REALMS),45)
         for key,owner in world_campaign.OWNERS.items():
             self.assertEqual(t.cities[key].owner,owner)
             self.assertEqual(pack['initial_owners'][key],owner)
@@ -342,13 +342,22 @@ class FrontierIdentities(TestCase):
                 self.assertEqual(legs[key]['bridge_days'],0)
                 self.assertEqual(leg['days']-legs[key]['days'],leg['bridge_days'])
         self.assertEqual(len({tuple(p['profile'][k] for k in ('martial_strength','intellect','virtue'))
-                              for p in new.data['people'] if p['person_id'].startswith('world-')}),102)
+                              for p in new.data['people'] if p['person_id'].startswith('world-')}),108)
 
     def test_kushan_seats_and_previous_direct_road(self):
         s = self.session()
         old = world_campaign.expand(s.game.catalog, s._world_pack, legacy=3)
         self.assertEqual(old.sha256, '8e8bbc86e6e0f6ea83d227f3506a6a054abd1d800e54f05db246c935c050e22f')
-        new = s.world_catalog(s.game.catalog)
+        new = world_campaign.expand(s.game.catalog, s._world_pack, legacy=4)
+        self.assertEqual(new.sha256, 'ccdf1225db139bd2b8298126ae2e3c307c98614a58f74816f9efa74000acda9f')
+        latest = s.world_catalog(s.game.catalog)
+        self.assertEqual(set(latest.data['active_cities']) - set(new.data['active_cities']),
+                         {'huangzhong', 'liangshao', 'zhangzhung'})
+        for place in world_campaign.PLATEAU:
+            self.assertTrue(latest.climate.cities[place]['snow_enabled'])
+            self.assertEqual(latest.climate.cities[place]['elevation_class'], 'highland')
+        self.assertEqual(latest.climate.land('yutian:zhangzhung:land','yutian','zhangzhung','mountain'),
+                         (('northwest', 16),))
         extra = {'saketa', 'kausambi', 'pataliputra', 'campa'}
         self.assertEqual(set(new.data['active_cities']) - set(old.data['active_cities']), extra)
         self.assertEqual({k for k,v in new.data['initial_owners'].items() if v == 'realm_taxila'},
@@ -372,7 +381,8 @@ class FrontierIdentities(TestCase):
         # These regional state hashes come from V3.1.0.1 and the peninsula branch.
         cases = (
             (2, 'gaya', '73fbb885ec4f2627ff134c4b66d9f9aee0122454871757b4e575aa100f3426fb'),
-            (False, 'okjeo', 'f3c2606c06996e1747e96b7421311a109b0540210cf48bf2b47e3e820f1c47d1'),
+            (False, 'okjeo', '6050258ac6824b0e03f554a75e4035d6d824eebfec921386a1dbf033c2fb3923'),
+            (4, 'okjeo', 'f3c2606c06996e1747e96b7421311a109b0540210cf48bf2b47e3e820f1c47d1'),
             (3, 'okjeo', '40966448b3d8d3a3ae37648ea32b4af937550e3577df29054127030d7b357b0d'),
         )
         for legacy, basin, expected in cases:
@@ -420,8 +430,8 @@ class FrontierIdentities(TestCase):
                 seen.add(index)
                 self.assertTrue((files/(record['portrait']+'.webp')).is_file())
             self.assertEqual(seen,{1,2,3,4,5})
-        self.assertEqual(len(names),220)
-        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),348)
+        self.assertEqual(len(names),235)
+        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),369)
         for key in world_campaign.SITES:
             for title in ('chief','guard'):
                 self.assertTrue((files/f'world-{key}-{title}.webp').is_file())

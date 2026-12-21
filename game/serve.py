@@ -62,7 +62,7 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'staff-hired', 'staff-salary', 'succession', 'tactic', 'town-developed',
                    'transport-arrived', 'transport-departed', 'transport-returned', 'transport-weather',
                    'treasure-found', 'treasure-search-failed', 'treasure-sold', 'wedding', 'wu-southern-mission',
-                   'historical-wu-funan', 'historical-jiuzhen-revolt', 'canal-north', 'canal-south', 'canal-grain',
+                   'historical-wu-funan', 'historical-jiuzhen-revolt', 'historical-xiping-revolt', 'canal-north', 'canal-south', 'canal-grain',
                    'canal-sui', 'canal-pinglu', 'canal-quan', 'canal-xin', 'canal-li', 'canal-jia',
                    'canal-taolu', 'canal-baima', 'canal-lukou', 'canal-huaiyang', 'canal-baichi',)
 MAX_BODY_BYTES = 2 * 1024 * 1024
@@ -884,6 +884,14 @@ def main():
               '/assets/site-icon-180.png': ('assets/site-icon-180.png', 'image/png'),
               '/loading-cover.js': ('loading-cover.js', 'text/javascript; charset=utf-8'),
               '/loading-cover.css': ('loading-cover.css', 'text/css; charset=utf-8'),
+              '/assets/loading/4k/river-dusk.webp': ('assets/loading/4k/river-dusk.webp', 'image/webp'),
+              '/assets/loading/4k/winter-beacon.webp': ('assets/loading/4k/winter-beacon.webp', 'image/webp'),
+              '/assets/loading/4k/red-fleet.webp': ('assets/loading/4k/red-fleet.webp', 'image/webp'),
+              '/assets/loading/4k/spring-town.webp': ('assets/loading/4k/spring-town.webp', 'image/webp'),
+              '/assets/loading/refined/river-dusk.webp': ('assets/loading/refined/river-dusk.webp', 'image/webp'),
+              '/assets/loading/refined/winter-beacon.webp': ('assets/loading/refined/winter-beacon.webp', 'image/webp'),
+              '/assets/loading/refined/red-fleet.webp': ('assets/loading/refined/red-fleet.webp', 'image/webp'),
+              '/assets/loading/refined/spring-town.webp': ('assets/loading/refined/spring-town.webp', 'image/webp'),
               '/assets/loading/river-dusk.webp': ('assets/loading/river-dusk.webp', 'image/webp'),
               '/assets/loading/winter-beacon.webp': ('assets/loading/winter-beacon.webp', 'image/webp'),
               '/assets/loading/red-fleet.webp': ('assets/loading/red-fleet.webp', 'image/webp'),

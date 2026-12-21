@@ -48,7 +48,7 @@ with open('game/data/campaigns/208-10.json',encoding='utf-8') as f:
     print(json.dumps(additions(json.load(f))))
 `],{cwd:root+'..'}));
 assert.deepEqual(pack.archived_roads.map(r=>r.id),['mathura:tamralipti:land']);
-assert.equal(pack.regional_roads.length+pack.sea_routes.length,71);
+assert.equal(pack.regional_roads.length+pack.sea_routes.length,76);
 reg.registerWorld(pack);
 const pathOf=ps=>'M'+ps.map(p=>p.join(' ')).join('L');
 const forks=require('../docs/verification/peninsula-atlas/forks.json');
@@ -131,7 +131,7 @@ const context={world:GameMapExtent.world(data.world),position:chart.position,rea
  active:rows.filter(c=>c.world_site||data.active_cities.includes(c.id)),game:{cities:{}},catalog:{}};
 const mesh=realms.districts(context);
 assert.equal(mesh,realms.districts(context));
-assert.equal(mesh.paths.length,193);
+assert.equal(mesh.paths.length,196);
 const population=people.prepare(context);
 for(const site of pack.cities){
  assert.match(mesh.paths[context.active.indexOf(site)],/^M.+Z$/);
@@ -159,5 +159,5 @@ assert(GameLandChart.bridges['saro:gaya:land']?.length);
 assert(GameLandChart.bridges['dunxun:ksetra:sea']?.length);
 assert([...mesh.areas.values()].every(a=>a>0));
 assert.equal(base.areas.size,142);
-assert.equal(mesh.areas.size,193);
-console.log('World campaign: 37 coastal reaches, 142 directional routes, 193 districts');
+assert.equal(mesh.areas.size,196);
+console.log('World campaign: 37 coastal reaches, 152 directional routes, 196 districts');

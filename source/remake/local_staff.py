@@ -7,6 +7,9 @@ from .world_campaign import PARENT, SITES
 
 # Each row pairs the three male and two female paintings for one locale.
 NAMES = {
+    'huangzhong': '滇洛 零達 研渠 阿禾 迷珠',
+    'liangshao': '燒當勒 先達 梁朔 離央 素蘭',
+    'zhangzhung': '達欽 桑布 朗扎 雍措 洛姆',
     'yueban': '阿闥 白勒 烏洛 伊蘭 薩妲',
     'wusun': '翕昆 烏達 彌車 芷蘭 細娜',
     'cheshi': '車利 達密 烏延 采羅 娜合',

@@ -77,6 +77,19 @@
  function image(path,className){
   const node=element('img',className);node.src=asset(path);node.alt='';node.draggable=false;node.setAttribute('aria-hidden','true');return node;
  }
+ // Use the rendered pixel width of a 16:9 cover, including portrait crops.
+ // Only fetch one variant per slide. Keep the original art as a fallback.
+ function openingArt(name,classes){
+  const node=element('img',classes);
+  node.alt='';node.draggable=false;node.setAttribute('aria-hidden','true');
+  const path=folder=>asset('/assets/loading/'+folder+name+'.webp');
+  const width=Math.max(root.innerWidth||0,(root.innerHeight||0)*16/9)*(root.devicePixelRatio||1);
+  const detailed=width>1800&&!root.navigator?.connection?.saveData;
+  node.originalArt=path('');
+  if(name!=='river-dusk'){node.decoding='async';node.fetchPriority='low';}
+  node.src=path(detailed?'4k/':'refined/');
+  return node;
+ }
  function figure(type){
   const node=element('span','loading-cover-figure loading-cover-'+type);
   node.append(image('/assets/loading/march-'+(type==='rider'?'rider':'infantry')+'-v2.png','loading-cover-frame'));
@@ -235,6 +248,14 @@
  }
  function imageError(event){
   const target=event?.target;if(!cover||!target||!cover.contains(target)||target.tagName!=='IMG')return;
+  if(target.originalArt){
+   // The capture listener runs before the first slide's classic fallback.
+   event.stopPropagation();
+   const original=target.originalArt;
+   delete target.originalArt;
+   target.src=original;
+   return;
+  }
   target.hidden=true;
   if(target.className==='loading-cover-art')cover.setAttribute('data-art-failed','true');
  }
@@ -249,7 +270,7 @@
   description=element('p','loading-cover-description');description.id='game-loading-description';heading.append(title,subtitle,scenario,description);
   const stage=element('div','loading-cover-stage');stageNode=stage;stage.setAttribute('aria-hidden','true');
   const scene=element('div','loading-cover-scene');sceneNode=scene;
-  const painting=image('/assets/loading/river-dusk.webp','cover-painting');
+  const painting=openingArt('river-dusk','cover-painting');
   switchArt=element('button','cover-switch');switchArt.id='cover-switch';switchArt.type='button';
   function changeArt(value){
    classic=value;cover.setAttribute('data-cover',classic?'classic':'river');
@@ -270,9 +291,7 @@
   cover.append(painting);
   // The first scene stays under the others while they decode, or if one fails.
   for(const name of ['winter-beacon','red-fleet','spring-town']){
-   const slide=image('/assets/loading/'+name+'.webp','cover-painting cover-slide');
-   slide.decoding='async';slide.fetchPriority='low';
-   cover.append(slide);
+   cover.append(openingArt(name,'cover-painting cover-slide'));
   }
   const footer=element('footer','loading-cover-footer');message=element('p','loading-cover-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');slot=element('div','loading-cover-status-slot');
   startButton=element('button','loading-cover-start');startButton.id='game-loading-start';startButton.type='button';startButton.hidden=true;startButton.disabled=true;startButton.onclick=enterGame;

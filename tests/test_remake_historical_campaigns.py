@@ -29,6 +29,39 @@ class HistoricalCampaignTests(unittest.TestCase):
         backend.__enter__()
         self.addCleanup(backend.__exit__, None, None, None)
 
+    def test_xiping_revolt_requires_free_qu_yan_and_reports_once(self):
+        game = self.opening('219-07', 'wei')
+        kind = history.XIPING_REVOLT
+        state = game.state
+        state.year, state.month, state.day, state.turn = 220, 2, 1, 22
+        before = state.rng.draws
+        rebel = state.officers[game.catalog.ids[history.QU_YAN]]
+        for actor, field, value in ((rebel, 'alive', False), (rebel, 'faction_id', 'wei'),
+                                    (state.cities['xiping'], 'owner', 'shu'),
+                                    (state.officers[game.catalog.ids['san14-candidate-0536']], 'faction_id', None),
+                                    (state, 'month', 6)):
+            old = getattr(actor, field)
+            setattr(actor, field, value)
+            history.process(game, state)
+            self.assertFalse(self.events(game, kind))
+            setattr(actor, field, old)
+        history.process(game, state)
+        history.process(game, state)
+        event, = self.events(game, kind)
+        self.assertEqual(event['city_ids'], ['xiping', 'jincheng'])
+        self.assertEqual(state.rng.draws, before)
+        self.assertEqual(state.cities['xiping'].owner, 'wei')
+        self.assertTrue(rebel.alive)
+        history.validate_event(game.catalog, state, event)
+        history.validate_state(game.catalog, state)
+        # Pin an eligible opening to exercise serialization with its real turn clock.
+        saved = self.opening('219-07', 'wei', start_year=220, start_month=2)
+        restored = self.resume(saved)
+        history.process(restored, restored.state)
+        self.assertEqual(len(self.events(restored, kind)), 1)
+        alternate = self.opening('219-07', 'wei', start_year=220, start_month=2, group='if')
+        self.assertFalse(self.events(alternate, kind))
+
     def opening(self, scenario, faction, *, start_year=None, start_month=None, group=None, initial_alliance=None,
                 legacy_logistics=False):
         path = ROOT / 'game/data/campaigns' / (scenario + '.json')
@@ -1196,7 +1229,7 @@ class HistoricalCampaignTests(unittest.TestCase):
         }
         cases = [*scenarios.items(), ('190-01', 'dong_zhuo_relocation'),
                  ('249-01', 'jiuzhen_revolt')]
-        self.assertEqual(set(CHAPTERS) - {*history.FRONTIER_SORTIES, history.LONGYOU_RESPONSE, history.WU_FUNAN,
+        self.assertEqual(set(CHAPTERS) - {history.XIPING_REVOLT, *history.FRONTIER_SORTIES, history.LONGYOU_RESPONSE, history.WU_FUNAN,
                                            *(canals.kind(k) for k in canals.WORKS)},
                          {f'historical_{name}' for _, name in cases})
         for scenario, name in cases:

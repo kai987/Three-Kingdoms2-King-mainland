@@ -560,7 +560,7 @@ class CampaignSession:
             full=save.get('catalog_sha256')==world_campaign.identity(base.sha256)
             catalog=self.world_catalog(base) if full else base
             if not full and self._world_pack and save.get('catalog_sha256')!=base.sha256:
-                for legacy in (3,2,True):
+                for legacy in (4,3,2,True):
                     if save.get('catalog_sha256')==world_campaign.identity(base.sha256,legacy):
                         catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)
                         break

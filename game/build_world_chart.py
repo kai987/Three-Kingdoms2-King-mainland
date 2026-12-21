@@ -24,7 +24,8 @@ LAND = {
     'mountain': ['yanqi cheshi', 'qiuci wusun yueban', 'wusun cheshi', 'wusun shule',
                  'taxila wucha', 'lelang gaya', 'rinan linyi', 'yongchang shan halin', 'halin pyu',
                  'pyu ksetra', 'ksetra jinlin', 'linyi funan', 'yamatai kuna',
-                 'guonei okjeo dongye saro gaya', 'lelang okjeo', 'baekje dongye', 'mokji saro'],
+                 'guonei okjeo dongye saro gaya', 'lelang okjeo', 'baekje dongye', 'mokji saro',
+                 'xiping huangzhong liangshao shanshan', 'yutian zhangzhung taxila'],
     'plain': ['taxila mathura tamralipti', 'yunzhong danhan east_xianbei buyeo yilou',
               'east_xianbei liucheng', 'buyeo xuantu', 'matsura ito na fumi', 'funan oceo', 'funan jinlin dunxun panpan langyaxiu',
               'lelang baekje mokji gaya',
@@ -35,6 +36,13 @@ SEA = ['gaya tsushima iki matsura', 'na toma yamatai', 'linyi oceo',
        'oceo dunxun', 'panpan langyaxiu sidiao yediao', 'dunxun ksetra', 'ksetra tamralipti madurai anuradhapura', 'anuradhapura dunxun']
 # Intermediate waypoints constrain the game corridors, not claims of measured journeys.
 WAY = {
+    'xiping:huangzhong': [(101.53,36.68),(101.4,36.63)],
+    'huangzhong:liangshao': [(101.1,36.43),(100.58,36.23),(100.49,35.88)],
+    'liangshao:shanshan': [(99.23,35.68),(98.46,36.22),(97.3,36.4),(96.4,36.42),
+                          (94.75,36.37),(93.06,37.18),(91.34,37.91),(89.91,38.52)],
+    'yutian:zhangzhung': [(79.61,36.23),(79.48,35.19),(79.9,34.34),(80.1,32.5)],
+    'zhangzhung:taxila': [(79.59,32.42),(78.5,33.15),(77.59,34.14),(76.73,34.43),
+                          (75.6,35.28),(74.37,35.52),(73.34,34.77)],
     'mathura:saketa': [(78.6,27.1),(79.86,27.23),(80.88,26.86)],
     'mathura:kausambi': [(78.04,27.14),(79.04,26.78),(80.29,26.29)],
     'kausambi:saketa': [(81.84,25.55),(81.93,26.2)],

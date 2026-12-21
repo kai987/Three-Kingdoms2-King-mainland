@@ -11,7 +11,7 @@ for(const row of [...coverProvenance.sources,...coverProvenance.runtime]){
  assert.equal(require('node:crypto').createHash('sha256').update(raw).digest('hex'),row.sha256,'Generated source/runtime provenance: '+row.path);
  assert.equal(raw.length,row.bytes);assert.deepEqual([raw.readUInt32BE(16),raw.readUInt32BE(20)],row.size);
 }
-function fixture({language='zh-Hant',storageThrows=false,loading=false,reduced=false,prefix='/Three-Kingdoms2-King-mainland/',paths=false,audio=null}={}){
+function fixture({width=1366,dpr=1,saveData=false,language='zh-Hant',storageThrows=false,loading=false,reduced=false,prefix='/Three-Kingdoms2-King-mainland/',paths=false,audio=null}={}){
  const listeners=new Map(),observers=[],timers=[],mediaListeners=new Set();
  class Element{
   constructor(tag){this.tagName=tag.toUpperCase();this.nodeType=1;this.children=[];this.attributes={};this.hidden=false;this.disabled=false;this.textContent='';this.parentNode=null;}
@@ -42,7 +42,7 @@ function fixture({language='zh-Hant',storageThrows=false,loading=false,reduced=f
   disconnect(){this.connected=false;}
  }
  const media={matches:reduced,addEventListener(type,fn){assert.equal(type,'change');mediaListeners.add(fn);},removeEventListener(type,fn){assert.equal(type,'change');mediaListeners.delete(fn);}};
- const window={document,MutationObserver,localStorage:{getItem(key){assert.equal(key,'three-kingdoms-language');if(storageThrows)throw Error('blocked');return language;}},matchMedia:query=>{assert.equal(query,'(prefers-reduced-motion: reduce)');return media;}};
+ const window={innerWidth:width,devicePixelRatio:dpr,navigator:{connection:{saveData}},document,MutationObserver,localStorage:{getItem(key){assert.equal(key,'three-kingdoms-language');if(storageThrows)throw Error('blocked');return language;}},matchMedia:query=>{assert.equal(query,'(prefers-reduced-motion: reduce)');return media;}};
  if(audio)window.GameAudio={page:()=>audio};
  if(paths)window.GamePaths={asset:value=>prefix+value.slice(1)};
  vm.runInNewContext(source,{window,URL,console,setTimeout:(...args)=>timers.push(args)});
@@ -84,10 +84,16 @@ assert.equal(cover.getAttribute('aria-hidden'),'true');assert(!initial.observers
 initial.window.GameLoadingCover.update({failed:true,ready:false});assert(cover.hidden,'A later campaign error never restarts the initial cover');
 assert.equal((initial.listeners.get('game-language-change')||[]).length,0);
 
+for(const [options,size] of [[{width:3840},'4k'],[{width:1920,dpr:2},'4k'],[{width:3840,saveData:true},'refined']]){
+ const screen=fixture(options);
+ const slides=screen.all().filter(n=>n.className?.startsWith('cover-painting'));
+ assert.deepEqual(slides.map(n=>n.src.split('/loading/')[1]),
+  ['river-dusk','winter-beacon','red-fleet','spring-town'].map(name=>size+'/'+name+'.webp'));
+}
 const japanese=fixture({language:'ja',prefix:'/nested/game/'});assert.equal(japanese.node('game-loading-cover').getAttribute('lang'),'ja');
 assert.equal(classNode(japanese,'loading-cover-subtitle').textContent,'大陸戦役');assert.equal(classNode(japanese,'loading-cover-scenario').textContent,'184年・黄巾の乱');
 assert.equal(japanese.node('game-loading-cover').getAttribute('data-cover'),'river');
-assert.equal(classNode(japanese,'cover-painting').src,'https://game.example/nested/game/assets/loading/river-dusk.webp');
+assert.equal(classNode(japanese,'cover-painting').src,'https://game.example/nested/game/assets/loading/refined/river-dusk.webp');
 japanese.node('cover-switch').onclick();
 assert.equal(classNode(japanese,'loading-cover-art').src,'https://game.example/nested/game/assets/loading/cover.png','Early boot assets honor the actual project subpath before paths.js is ready');
 for(const [kind,name,count] of [['rider','rider',1],['soldier','infantry',3]]){
@@ -145,8 +151,12 @@ assert.equal(retried.window.GameLoadingCover.attachStatus(panel),false,'A post-r
 panel.hidden=false;assert(!retried.node('game-loading-cover').contains(panel));
 
 const images=fixture({reduced:true});assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'still');images.changeMotion(false);assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'animated');images.changeMotion(true);assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'still');
-classNode(images,'cover-painting').onerror();const art=classNode(images,'loading-cover-art');images.emit('error',{target:art});assert(art.hidden);assert.equal(images.node('game-loading-cover').getAttribute('data-art-failed'),'true');
-for(const img of images.all().filter(node=>node.tagName==='IMG'))images.emit('error',{target:img});images.control('begin');images.mutate();assert(!images.node('game-loading-cover').hidden);assert(!images.node('game-loading-start').disabled);images.node('game-loading-start').onclick();assert(images.node('game-loading-cover').hidden,'Even failure of every decoration never blocks the explicit start');
+const firstArt=classNode(images,'cover-painting');
+let stopped=false;
+images.emit('error',{target:firstArt,stopPropagation(){stopped=true;}});
+assert(stopped&&firstArt.src.endsWith('/loading/river-dusk.webp')&&!firstArt.hidden);
+firstArt.onerror();const art=classNode(images,'loading-cover-art');images.emit('error',{target:art});assert(art.hidden);assert.equal(images.node('game-loading-cover').getAttribute('data-art-failed'),'true');
+for(const img of images.all().filter(node=>node.tagName==='IMG'))images.emit('error',{target:img,stopPropagation(){}});images.control('begin');images.mutate();assert(!images.node('game-loading-cover').hidden);assert(!images.node('game-loading-start').disabled);images.node('game-loading-start').onclick();assert(images.node('game-loading-cover').hidden,'Even failure of every decoration never blocks the explicit start');
 assert(/@media\s*\(prefers-reduced-motion\s*:\s*reduce\)/.test(css));assert(/\[data-motion=still\].*animation:none/.test(css));assert(/#game-loading-cover\[hidden\]\{display:none\}/.test(css));
 assert(/image-rendering:pixelated/.test(css));assert(!/transition:.*(?:opacity|visibility)/.test(css),'Dismissal has no forced fade delay');
 

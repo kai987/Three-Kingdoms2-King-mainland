@@ -20,6 +20,9 @@ REGIONS = {
 }
 WINTER_MONTHS = (11, 12, 1, 2, 3)
 ISLANDS = frozenset({'yizhou', 'zhuya', 'luzon'})
+# The upper Sutlej sits south of the latitude cutoff but remains on the
+# high plateau. Use the existing winter profile for its passes and settlement.
+PLATEAU = frozenset({'zhangzhung','huangzhong','liangshao'})
 SOUTHERN_HEIGHTS = frozenset({'yuexi', 'yunnan', 'jianning'})
 # Explicit physical navigable reaches, with sensitivity in percent.
 # Named rivers absent from the playable navigation graph are not invented.
@@ -90,7 +93,8 @@ class ClimateMap:
         for key, terrain in sorted(self.terrain.items()):
             lon, lat = self.coordinates[key]
             high = terrain == 'mountain' or key in SOUTHERN_HEIGHTS
-            region = ('tropical_islands' if key in ISLANDS else
+            region = ('northwest' if key in PLATEAU else
+                      'tropical_islands' if key in ISLANDS else
                       classify(lon, lat, high=high, southern_height=key in SOUTHERN_HEIGHTS))
             result[key] = dict(climate_region_id=region, elevation_class='highland' if high else 'lowland',
                                snow_enabled=bool(REGIONS[region][1]), freeze_region_id=region)
@@ -99,6 +103,9 @@ class ClimateMap:
     def land(self, ident, source, target, terrain):
         key = ident, source, target, terrain
         if key not in self._land:
+            if 'zhangzhung' in (source, target):
+                self._land[key] = (('northwest', SAMPLES),)
+                return self._land[key]
             left, right = self.coordinates[source], self.coordinates[target]
             high = terrain == 'mountain' or ':ziwu' in ident
             southern = high and {source, target} <= SOUTHERN_HEIGHTS
