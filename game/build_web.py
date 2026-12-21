@@ -259,9 +259,10 @@ def python_bundle(output):
 
 
 def runtime_catalogs(output):
-    index = json.loads(safe_read(HERE, 'data/campaigns/index.json'))
+    names = [name for group in ('campaigns', 'supplements')
+             for name in json.loads(safe_read(HERE, f'data/{group}/index.json'))['catalogs']]
     rows, paths = [], []
-    for name in index['catalogs']:
+    for name in names:
         raw = safe_read(HERE, 'data/' + name)
         data = json.loads(raw)
         identity = data['id']

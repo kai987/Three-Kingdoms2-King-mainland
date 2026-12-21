@@ -15,7 +15,9 @@ function strings(value,label,{allowed=null,nonempty=false}={}){
 }
 function knownScenarioIds(root=ROOT){
  const index=JSON.parse(fs.readFileSync(path.join(root,'game/data/campaigns/index.json'),'utf8'));
- const ids=index.summary?.map(row=>row.id);strings(ids,'canonical scenario_ids',{nonempty:true});return ids;
+ const extra=JSON.parse(fs.readFileSync(path.join(root,'game/data/supplements/index.json'),'utf8'));
+ const ids=index.summary.map(row=>row.id).concat(extra.catalogs.map(file=>'mainland'+path.basename(file,'.json')));
+ strings(ids,'canonical scenario_ids',{nonempty:true});return ids;
 }
 function readCaseTitles(source){
  const starts=/^\s*test(?:\.(only|skip|fixme))?\s*\(/gm,titles=[];let match;

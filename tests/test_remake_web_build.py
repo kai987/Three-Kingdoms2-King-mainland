@@ -123,6 +123,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         data = ROOT / 'game/data'
         catalogs = json.loads((data / 'campaigns/index.json').read_bytes())['catalogs']
         expected = {}
+        catalogs.extend(json.loads((data / 'supplements/index.json').read_bytes())['catalogs'])
         for name in catalogs:
             row = json.loads((data / name).read_bytes())
             if row.get('main_scenario', {}).get('fictional'):
@@ -130,7 +131,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
             key = row['id'].removeprefix('mainland')
             expected[f'{prefix}{key}.webp'] = (1672, 941)
             expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
-        self.assertEqual(len(expected), 46)
+        self.assertEqual(len(expected), 48)
         self.assertEqual(SERVER.historical_cover_static_assets(),
                          {'/' + name: (name, 'image/webp') for name in expected})
         published = {name: source for name, source in WEB.static_allowlist().items() if name.startswith(prefix)}
@@ -167,7 +168,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         self.assertEqual(static, {'/' + name: (name, 'image/webp') for name in expected})
         self.assertEqual({str(file.relative_to(ROOT / 'game'))
                           for file in (ROOT / 'game' / prefix).glob('*.webp')}, expected)
-        self.assertEqual(len(expected), 183)
+        self.assertEqual(len(expected), 199)
         for scene in ('first-mission', 'cao-ren', 'second-mission'):
             self.assertIn(f'{prefix}historical-runan-{scene}.webp', expected)
         hashes = {}
@@ -441,7 +442,8 @@ class WebReleaseArtifact(unittest.TestCase):
         cls.folder = tempfile.TemporaryDirectory(prefix='tk2-web-build-test-')
         cls.output = Path(cls.folder.name) / 'release'
         cls.before = {path: WEB.sha256(path.read_bytes())
-                      for path in (ROOT / 'game/data/campaigns').glob('*.json')}
+                      for group in ('campaigns','supplements')
+                      for path in (ROOT / 'game/data' / group).glob('*.json')}
         WEB.build(cls.output)
         cls.manifest = json.loads((cls.output / 'runtime/engine-manifest.json').read_text())
 
@@ -451,7 +453,7 @@ class WebReleaseArtifact(unittest.TestCase):
 
     def test_catalog_original_bytes_and_save_identity_remain_exact(self):
         rows = self.manifest['catalogs']
-        self.assertEqual(len(rows), len(self.before) - 1)
+        self.assertEqual(len(rows), len(self.before) - 2)
         self.assertEqual(self.manifest['initial_scenario'], 'mainland184-02')
         for row in rows:
             original = ROOT / row['path'].removeprefix('/tk2/')
@@ -518,6 +520,7 @@ class WebReleaseArtifact(unittest.TestCase):
         # IDs or the same transport decoder run on both sides.
         from remake.session import CampaignSession
         index = json.loads((ROOT / 'game/data/campaigns/index.json').read_text())
+        index['catalogs'].extend(json.loads((ROOT / 'game/data/supplements/index.json').read_text())['catalogs'])
         expected = CampaignSession([ROOT / 'game/data' / name
                                     for name in index['catalogs']])._scenario_previews()
         self.assertEqual(previews, expected)

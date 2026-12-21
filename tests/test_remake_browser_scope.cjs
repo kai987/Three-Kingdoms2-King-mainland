@@ -84,7 +84,7 @@ try{
  }
  const local=load(plan(['scenarios'],['mainland184-02'],{schema:'shared-plan',head:'opaque-provenance',web:{enabled:true}}));
  assert.deepEqual(local.selectedCases.map(row=>row.id),['transport-coordination','observer-speed','opening-catalog-first','first-session-guide']);
- assert.deepEqual(scopes.selectScenarioIds(known,local),['mainland184-02'],'A local scenario plan cannot silently expand the deep opening loop to all 29');
+ assert.deepEqual(scopes.selectScenarioIds(known,local),['mainland184-02'],'A local scenario plan cannot silently expand the deep opening loop to all 30');
  assert.deepEqual(scopes.selectScenarioIds(known,full),known);
  const historical=load(plan(['scenarios'],['mainland188-06']));
  assert.deepEqual(historical.selectedCases.map(row=>row.id),['han-sui-shu','opening-catalog-first']);
@@ -92,7 +92,7 @@ try{
  for(const group of ['people','scenarios'])assert(load(plan([group],['mainland190-01'])).selectedCases.some(row=>row.id==='dong-zhuo-relocation'));
  assert(!historical.selectedCases.some(row=>row.id==='dong-zhuo-relocation'));
  const openingBatches=scopes.OPENING_CASES.map(id=>scopes.selectOpeningScenarioIds(known,full,id));
- assert.deepEqual(openingBatches.map(batch=>batch.length),[18,11]);
+ assert.deepEqual(openingBatches.map(batch=>batch.length),[18,12]);
  assert.deepEqual([...openingBatches.flat()].sort(),[...known].sort());
  assert.deepEqual(scopes.selectOpeningScenarioIds(known,local,'opening-catalog-first'),['mainland184-02']);
  assert.throws(()=>scopes.selectOpeningScenarioIds(known,local,'opening-catalog-second'),/outside the selected test scope/);
@@ -122,5 +122,5 @@ try{
  assert.throws(()=>scopes.loadBrowserScope({planPath:broken}),/cannot read plan JSON/);
  const cli=spawnSync(process.execPath,[path.join(__dirname,'../tools/browser-tests/scope.cjs'),'--plan',broken],{encoding:'utf8'});
  assert.notEqual(cli.status,0);assert(cli.stderr.includes('Browser test scope:'));
- console.log(`browser scopes: all ${full.selectedCases.length} cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed`);
+ console.log(`browser scopes: all ${full.selectedCases.length} cases registered, both opening batches cover 30 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed`);
 }finally{fs.rmSync(directory,{recursive:true,force:true});}

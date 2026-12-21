@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'source'))
-from remake.history_arc import STORIES, SURRENDER, DEATH, RAIDS, SPIRIT
+from remake.history_arc import STORIES, SURRENDER, DEATH, RAIDS, SPIRIT, EXPEDITIONS
 
 
 def entry(s):
@@ -13,6 +13,9 @@ def entry(s):
     chapter = book+'/卷'+s.source[1:].zfill(2)
     sides = list(dict.fromkeys(owner for _,owner in s.seats))
     action = {
+        'fleet':('優先進軍吳境，勝負由實戰決定','呉への進撃を優先、勝敗は戦闘次第'),
+        'jiahq':('維持各路進軍優先','諸軍の進撃を引き続き優先'),
+        'floodfan':('襄陽軍糧損失 30%，蜀軍優先攻襄陽','襄陽の兵糧を30%失い蜀軍は襄陽を優先'),
         'xuyou':('許攸轉投曹操','許攸が曹操に仕える'),
         'sunce':('孫策身亡，孫權繼位','孫策が死去し孫権が継ぐ'),
         'baidi':('劉備病逝，劉禪繼位','劉備が死去し劉禅が継ぐ'),
@@ -30,6 +33,9 @@ def entry(s):
     elif key in DEATH:
         who={607:'張角',132:'何進',765:'馬謖',440:'諸葛亮',189:'魏延',147:'關羽',406:'鍾會'}[DEATH[key]]
         effect=(who+'身亡，所部歸入預備兵',who.replace('關','関').replace('會','会')+'が死亡し配下は予備兵に移る')
+    elif key in EXPEDITIONS:
+        effect=(f'漢中出征耗糧 {RAIDS[key]}%，優先攻向目標郡，勝負由實戰決定',
+                f'漢中の兵糧を {RAIDS[key]}% 消費し目標郡を優先、勝敗は戦闘次第')
     elif key in RAIDS:
         effect=(f'本城損失現糧 {RAIDS[key]}%',f'対象都市の兵糧を {RAIDS[key]}% 失う')
     else:

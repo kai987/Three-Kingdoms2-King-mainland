@@ -103,6 +103,22 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'historical-arc-seal',
                    'historical-arc-fleet',
                    'historical-arc-regent',
+                   'historical-arc-floodfan',
+                   'historical-arc-chencang',
+                   'historical-arc-wuyin',
+                   'historical-arc-qishan',
+                   'historical-arc-jlongxi',
+                   'historical-arc-jtao',
+                   'historical-arc-jescort',
+                   'historical-arc-jniutou',
+                   'historical-arc-jxiping',
+                   'historical-arc-jnanan',
+                   'historical-arc-jdidao',
+                   'historical-arc-jtaoxi',
+                   'historical-arc-jduan',
+                   'historical-arc-jluo',
+                   'historical-arc-jhouhe',
+                   'historical-arc-jiahq',
                    # END history-arc
                    'historical-wu-funan', 'historical-jiuzhen-revolt', 'historical-xiping-revolt', 'canal-north', 'canal-south', 'canal-grain',
                    'canal-sui', 'canal-pinglu', 'canal-quan', 'canal-xin', 'canal-li', 'canal-jia',
@@ -221,12 +237,17 @@ def equipment_icon_static_assets():
     return result
 
 
+def playable_catalogs():
+    # Append independent openings without changing the frozen campaign index.
+    return [name for group in ('campaigns', 'supplements')
+            for name in json.loads((HERE / 'data' / group / 'index.json').read_text(encoding='utf-8'))['catalogs']]
+
+
 def historical_cover_static_assets():
     """Only campaign filenames from the shipped catalog can supply cover art."""
-    catalog = json.loads((HERE / 'data/campaigns/index.json').read_text(encoding='utf-8'))
     assets = {}
-    for name in catalog['catalogs']:
-        if not re.fullmatch(r'campaigns/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name):
+    for name in playable_catalogs():
+        if not re.fullmatch(r'(?:campaigns|supplements)/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name):
             continue
         for size in ('', '4k/'):
             path = f'assets/loading/history/{size}{Path(name).stem}.webp'
@@ -916,8 +937,7 @@ def main():
     from remake.cloud_config import public_config, content_security_policy
     cloud_config = dict(enabled=False, slots=5) if args.test_lab else public_config(HERE / 'config/cloud-save-public.json')
     cloud_csp = content_security_policy(cloud_config)
-    current_index = json.loads((HERE / 'data/campaigns/index.json').read_text())
-    game = CampaignSession([HERE / 'data' / name for name in current_index['catalogs']],
+    game = CampaignSession([HERE / 'data' / name for name in playable_catalogs()],
                            record_journal=bool(args.audit_log))
     static = {'/': ('index.html', 'text/html; charset=utf-8'),
               '/favicon.ico': ('favicon.ico', 'image/x-icon'),

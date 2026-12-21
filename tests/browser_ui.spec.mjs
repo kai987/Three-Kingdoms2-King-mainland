@@ -3304,10 +3304,10 @@ test('map march preview shows the downstream route and a usable detour against a
 test('scenario totals and DLC labels stay bilingual while island history remains neutral',async({page},testInfo)=>{
  await opening(page);
  const select=page.locator('#scenario'),counter=page.locator('#scenario-count');
- await expect(select.locator('option')).toHaveCount(29);
+ await expect(select.locator('option')).toHaveCount(30);
  await expect(select.locator('optgroup')).toHaveCount(2);
- await expect(counter).toHaveAttribute('data-scenario-count','29');
- await expect(counter).toContainText(/史實\s*23/,{useInnerText:true});
+ await expect(counter).toHaveAttribute('data-scenario-count','30');
+ await expect(counter).toContainText(/史實\s*24/,{useInnerText:true});
  await expect(counter).toContainText(/假想\s*6/,{useInnerText:true});
  await expect(select.locator('option[data-scenario-dlc]')).toHaveCount(7);
  const dlcIds=['mainland198-03','mainland202-06','mainland211-07-tongguan','mainland215-08'];
@@ -3320,7 +3320,7 @@ test('scenario totals and DLC labels stay bilingual while island history remains
  await page.locator('#utility-menu summary').click();
  await page.locator('#language').selectOption('ja');
  await expect(select).toHaveValue('mainland202-06');
- await expect(counter).toContainText(/史実\s*23/,{useInnerText:true});
+ await expect(counter).toContainText(/史実\s*24/,{useInnerText:true});
  await expect(counter).toContainText(/仮想\s*6/,{useInnerText:true});
  await expect(select.locator('optgroup')).toHaveCount(2);
  await expect(select.locator('option[data-scenario-dlc]')).toHaveCount(7);
@@ -3399,7 +3399,7 @@ test('a stale local API menu warns without restarting or changing its campaign',
  await expect(page.locator('#scenario-count')).toHaveAttribute('data-scenario-count','25');
  await expect(warning).toBeVisible();
  await expect(warning).toContainText('目前服務仍載入舊版25篇劇本',{useInnerText:true});
- await expect(warning).toContainText('本頁版本應有29篇',{useInnerText:true});
+ await expect(warning).toContainText('本頁版本應有30篇',{useInnerText:true});
  await expect(warning).toContainText('請先儲存進度',{useInnerText:true});
  const link=warning.locator('a[data-update-game]');
  await expect(link).toHaveAttribute('href','https://kai987.github.io/Three-Kingdoms2-King-mainland/');
@@ -3442,11 +3442,15 @@ from remake.campaign import Catalog
 from remake.grain_units import stocks
 
 def reference(scenario):
-    catalog=Catalog(Path('game/data/campaigns') / (scenario.removeprefix('mainland') + '.json'))
+    name = scenario.removeprefix('mainland') + '.json'
+    path = Path('game/data/campaigns') / name
+    if not path.exists():
+        path = Path('game/data/supplements') / name
+    catalog = Catalog(path)
     if catalog.data['id'] != scenario:
         raise ValueError(scenario)
     resources, troops=catalog.opening_garrisons
-    return dict(initial_officers=catalog.data['initial_officers'],
+    return dict(path=path.as_posix(), initial_officers=catalog.data['initial_officers'],
                 initial_free_officers=catalog.data['initial_free_officers'], troops=troops,
                 resources={city: stocks(values) for city, values in resources.items()})
 
@@ -3477,13 +3481,13 @@ async function verifyOpeningBatch(page,testInfo,batchId){
  };
  await opening(page);
  const availableScenarios=await page.locator('#scenario option').evaluateAll(rows=>rows.map(row=>row.value));
- expect(availableScenarios).toHaveLength(29);
+ expect(availableScenarios).toHaveLength(30);
  const scenarios=browserScopes.selectOpeningScenarioIds(availableScenarios,browserScope,batchId);
  await testInfo.attach('opening-scenario-scope',{body:Buffer.from(JSON.stringify({full:browserScope.full,scenario_ids:scenarios},null,2)),contentType:'application/json'});
  const references=openingReferences(scenarios);
  let checkedServing=0,checkedFree=0,expectedServing=0,expectedFree=0;
  for(const scenario of scenarios){
-  const catalog=JSON.parse(await readFile(new URL(`../game/data/campaigns/${scenario.slice('mainland'.length)}.json`,import.meta.url),'utf8'));
+  const catalog=JSON.parse(await readFile(new URL('../'+references[scenario].path,import.meta.url),'utf8'));
   expect(catalog.id).toBe(scenario);
   const openingReference=references[scenario];
   const byCity=Map.groupBy(openingReference.initial_officers,officer=>officer.city);

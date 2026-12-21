@@ -25,7 +25,7 @@ const manifest=jsonFile(path.join(build,'runtime/engine-manifest.json'));
 assert.equal(manifest.schema,'tk2-browser-engine-v1');
 assert.equal(manifest.pyodide_version,'314.0.7');
 assert.equal(jsonFile(path.join(runtimeDirectory,'package.json')).version,manifest.pyodide_version);
-assert.equal(manifest.catalogs.length,29,'the release includes all 29 scenarios');
+assert.equal(manifest.catalogs.length,30,'the release includes all 30 scenarios');
 function artifact(url){
  assert.equal(typeof url,'string');
  const resolved=path.resolve(build,url);
@@ -37,7 +37,7 @@ assert.equal(sha(bundle),manifest.python_bundle.sha256,'shipped Python bundle in
 assert.equal(sha(previewBytes),manifest.previews.sha256,'shipped opening preview integrity');
 const packedPreviews=JSON.parse(decode(previewBytes));
 const previews=Array.isArray(packedPreviews)?packedPreviews:packedPreviews.rows.map(row=>({...row.values,...Object.fromEntries(Object.entries(row.refs).map(([field,index])=>[field,packedPreviews.shared[index].value]))}));
-assert.equal(previews.length,29);
+assert.equal(previews.length,30);
 const initial=manifest.initial_scenario;
 const another=manifest.catalogs.find(row=>row.id!==initial)?.id;
 assert(another,'a second scenario is required for the lazy switching check');
@@ -166,10 +166,10 @@ json.dumps({'maps':len(_battle_library()[0]),'cities':len(_battle_library()[1]),
  createBridge('primary');createBridge('isolated');
  const isolatedMenu=state('isolated');
  assert.equal(isolatedMenu.game,null);
- assert.equal(isolatedMenu.catalog.scenarios.length,29);
+ assert.equal(isolatedMenu.catalog.scenarios.length,30);
  let view=state();
  assert.equal(view.game,null);
- assert.equal(view.catalog.scenarios.length,29);
+ assert.equal(view.catalog.scenarios.length,30);
  assert.deepEqual(view.catalog.scenarios.map(row=>row.id),previews.map(row=>row.id));
  const opening=previews.find(row=>row.id===initial);
  const eligible=opening.factions.map(row=>row.id).filter(id=>opening.faction_officers[id]>=2&&opening.faction_resources[id]?.cities>0);

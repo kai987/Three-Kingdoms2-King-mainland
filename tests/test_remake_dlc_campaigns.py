@@ -41,7 +41,8 @@ class DlcCampaignTests(unittest.TestCase):
                     self.count = int(attributes['content'])
         page = CampaignCount()
         page.feed((ROOT / 'game/index.html').read_text())
-        self.assertEqual(page.count, len(self.catalogs), 'Stale-service warnings must use the published scenario count')
+        supplements = json.loads((ROOT/'game/data/supplements/index.json').read_text())['catalogs']
+        self.assertEqual(page.count, len(self.catalogs) + len(supplements), 'Stale-service warnings must use the published scenario count')
         self.assertEqual(self.index['default'], 'mainland217-07')
         fictional = {key for key, c in self.catalogs.items()
                      if c.data['main_scenario'].get('fictional', False)}

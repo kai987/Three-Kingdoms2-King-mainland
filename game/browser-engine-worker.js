@@ -43,7 +43,7 @@ async function verified(data,expected){
  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
  if(!/^[a-f0-9]{64}$/.test(expected||'')||digest!==expected)throw Error('Runtime integrity mismatch');return data;
 }
-function filePath(value){return typeof value==='string'&&/^\/tk2\/game\/data\/campaigns\/[A-Za-z0-9_-]+\.json$/.test(value);}
+function filePath(value){return typeof value==='string'&&/^\/tk2\/game\/data\/(?:campaigns|supplements)\/[A-Za-z0-9_-]+\.json$/.test(value);}
 async function catalogData(row){
  const zipped=await bytes(row.url,4*1024*1024,row.sha256);
  const stream=new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -62,7 +62,7 @@ async function previewData(row){
  return verified(raw,row.sha256);
 }
 function installCatalog(row,raw){
- py.FS.mkdirTree('/tk2/game/data/campaigns');py.FS.writeFile(row.path,raw);loaded.add(row.id);
+ py.FS.mkdirTree(row.path.slice(0,row.path.lastIndexOf('/')));py.FS.writeFile(row.path,raw);loaded.add(row.id);
  while(loaded.size>2){
   const oldest=loaded.values().next().value;loaded.delete(oldest);
   const retired=manifest.catalogs.find(row=>row.id===oldest);if(retired&&filePath(retired.path))py.FS.unlink(retired.path);

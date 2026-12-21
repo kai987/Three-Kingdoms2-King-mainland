@@ -1,0 +1,26 @@
+{
+  "schema": "tk2-jin-opening-v1",
+  "id": "mainland279-11",
+  "base": "mainland263-05",
+  "title": "天下歸晉",
+  "summary": "羊祜生前籌畫伐吳。咸寧五年十一月，司馬炎命賈充在襄陽節度，六路水陸並進。晉軍從廣陵、合肥、汝南、弋陽、襄陽、巴東集結，孫皓仍據建業。二十餘萬取自《晉書》，各路兵額及駐城為本作推定。",
+  "ja": "羊祜の生前の献策を受け、司馬炎は賈充に襄陽での総指揮を命じた。広陵・合肥・汝南・弋陽・襄陽・巴東から水陸六軍が進み、孫皓は建業を守る。総勢二十余万は『晋書』による。各軍の兵数と配置は本作の推定。",
+  "sources": ["https://zh.wikisource.org/zh-hant/晉書/卷003","https://zh.wikisource.org/zh-hant/晉書/卷034","https://zh.wikisource.org/zh-hant/晉書/卷040","https://zh.wikisource.org/zh-hant/晉書/卷042","https://zh.wikisource.org/zh-hant/三國志/卷48"],
+  "fronts": [
+    ["guangling","涂中",30000,["司马伷","王业","何桢"]],
+    ["hefei","江西",40000,["王浑","胡渊","荀𫖮","蒋班"]],
+    ["runan","武昌",30000,["王戎","石鉴","陈骞"]],
+    ["yiyang_runan","夏口",30000,["胡奋","诸葛绪","杨肇"]],
+    ["xiangyang","江陵",40000,["杜预","周旨","贾充","杨济"]],
+    ["badong","長江",40000,["王濬","唐彬","蒋舒","王含"]]
+  ],
+  "posts": {
+    "henan":["司马炎","张华","荀勗","裴楷","山涛","羊琇","任恺"],
+    "jingzhao":["司马攸","刘寔"],"liaodong":["卫瓘"],"wuwei":["马隆"],"tianshui":["王颀"],
+    "shujun":["陈寿","李密"],"hanzhong":["邓良"],"bajun":["向充"],"zitong":["习隆"],"jiujiang":["文鸯"],
+    "danyang":["孙皓","张悌","岑昏","胡冲","薛莹"],"nanjun":["伍延","孙歆"],"jianping":["吾彦"],
+    "lujiang":["沈莹","诸葛靓","孙震"],"wuchang":["陶濬"],"jiangxia":["左奕"],"wujun":["何植"],
+    "jiaozhi":["陶璜"],"cangwu":["滕修"],"linhai":["虞忠"],"kuaiji":["虞昺"],"yuzhang":["董朝"],
+    "nanhai":["郭马"]
+  }
+}

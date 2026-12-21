@@ -13,7 +13,7 @@ FIELDS = {'branch', 'gold', 'grain', 'morale', 'relation', 'troops'}
 PARENTS = dict(guangzong='scarves', eunuchs='hejin', capital='eunuchs', changan='lubu',
                sunquan='sunce', wuchao='xuyou', fire='huang', maicheng='white',
                masu='jieting', weiyan='wuzhang', regent='baidi', chengdu='yinping',
-               zhonghui='chengdu', seal='himiko', jianye='fleet')
+               zhonghui='chengdu', seal='himiko', jianye='fleet', jiahq='fleet')
 EXISTING = dict(xuyou='historical_guandu', huang='historical_cao_southern_campaign',
                 sima='historical_gaopingling', yinping='historical_wei_invades_shu')
 # Date, ownership and actual duty outrank the historical script.
@@ -22,12 +22,25 @@ DEATH = {'zhangjue':607, 'hejin':132, 'lubu':736, 'changan':42, 'sunce':557, 'ba
 HEIRS = {'sunce':553, 'baidi':945, 'lubu':42, 'changan':893}
 SURRENDER = {'chengdu','jianye'}
 RAIDS = dict(guangzong=20, wuchao=40, fire=35, white=20, jieting=25,
-             wangling=10, guanqiu=15, dan=25, yinping=20)
-CONFLICTS = set(RAIDS) | SURRENDER | {'fleet','xuyou','huang','maicheng'}
+             wangling=10, guanqiu=15, dan=25, yinping=20, floodfan=30,
+             chencang=15, wuyin=8, qishan=16, jlongxi=6, jtao=8, jescort=7,
+             jniutou=12, jxiping=10, jnanan=15, jdidao=8, jtaoxi=10, jduan=16,
+             jluo=12, jhouhe=12)
+CONFLICTS = set(RAIDS) | SURRENDER | {'fleet','jiahq','xuyou','huang','maicheng'}
 # Political alternatives still carry a cost but do not remove a person or city.
 SPIRIT = dict(scarves=10, sunquan=8, wei=10, han=10, wu=10, jin=10, regent=8,
               sima=6, khan=10, seal=5, fleet=8, huang=5, himiko=4, steppe=-8,
-              capital=-10, eunuchs=-10, kebineng=-10)
+              capital=-10, eunuchs=-10, kebineng=-10, floodfan=-20, chencang=-4, wuyin=10, qishan=-3,
+              jlongxi=-2, jtao=4, jescort=3, jniutou=-8, jxiping=-3, jnanan=-5,
+              jdidao=8, jtaoxi=12, jduan=-15, jluo=-3, jhouhe=-10, jiahq=6)
+# Target lists are hints for ordinary AI orders, never forced city transfers.
+EXPEDITIONS = ('chencang','wuyin','qishan','jlongxi','jtao','jescort','jniutou',
+               'jxiping','jnanan','jdidao','jtaoxi','jduan','jluo','jhouhe')
+CAMPAIGN_TARGETS = {story.kind: tuple(city for city, _ in story.seats[1:])
+                    for story in STORIES.values() if story.key in EXPEDITIONS}
+CAMPAIGN_TARGETS['historical_arc_floodfan'] = ('xiangyang',)
+CAMPAIGN_TARGETS['historical_arc_fleet'] = ('danyang','lujiang','wuchang','jiangxia',
+                                            'nanjun','jianping','yidu')
 COST = 50
 REPRIEVES = 'history_reprieves'
 
@@ -65,13 +78,16 @@ def _due(game, state):
     return BY_MONTH.get(state.year*12 + state.month-1, ())
 
 
-def _parent_ok(s, receipts, choices):
+def _parent_ok(s, receipts, choices, catalog):
     parent = PARENTS.get(s.key)
     if parent and choices.get(kind(parent)) != 'record':
         return False
     if s.key in EXISTING and EXISTING[s.key] not in receipts:
         return False
-    if s.key in ('fleet','jianye') and choices.get(kind('jin')) != 'record':
+    if (s.key in ('fleet','jianye') and catalog.data['id'] != 'mainland279-11'
+            and choices.get(kind('jin')) != 'record'):
+        return False
+    if s.key == 'jianye' and choices.get(kind('jiahq')) == 'diverge':
         return False
     if s.key == 'kebineng' and choices.get(kind('khan')) == 'diverge':
         return False
@@ -81,7 +97,10 @@ def _parent_ok(s, receipts, choices):
 def _eligible(game, state, s, choices):
     x = state.extension
     receipts = x.get(RECEIPTS, {})
-    if state.phase != 'city' or s.kind in receipts or not _parent_ok(s, receipts, choices):
+    if state.phase != 'city' or s.kind in receipts or not _parent_ok(s, receipts, choices, game.catalog):
+        return False
+    if (s.key == 'fleet' and game.catalog.data['id'] == 'mainland279-11'
+            and x['leaders'].get('wei') != game.catalog.ids[pid(345)]):
         return False
     if any(city not in state.cities or state.cities[city].owner != side
            or side in x['pending_succession'] or x['leaders'].get(side) is None
@@ -284,7 +303,7 @@ def validate(catalog,state,receipts):
     for k in active:
         s, turn = STORIES[k], receipts[k]
         stamp = catalog.data['start_year']*12 + catalog.data['start_month']-1 + (turn-1)//3
-        if (not s.start <= stamp < s.start+s.months or not _parent_ok(s,receipts,choices)
+        if (not s.start <= stamp < s.start+s.months or not _parent_ok(s,receipts,choices,catalog)
                 or any(c not in catalog.map_cities or f not in catalog.factions for c,f in s.seats)
                 or any(p not in catalog.ids for p,_,_ in s.cast)):
             raise ValueError('Invalid chapter prerequisites')

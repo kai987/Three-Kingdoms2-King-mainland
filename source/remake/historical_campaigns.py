@@ -646,11 +646,27 @@ def _priority_event(state):
         if kind in receipts and _date(state) <= RULES[kind][1] and not any(
                 owner in ended for owner in EVENT_FACTIONS[kind]):
             return kind
+    for story in history_arc.BY_MONTH.get(state.year*12 + state.month-1, ()):
+        event = story.kind
+        if event not in receipts or event not in history_arc.CAMPAIGN_TARGETS:
+            continue
+        sides = EVENT_FACTIONS[event]
+        if any(side in ended for side in sides) or attack_blocked(state, *sides):
+            continue
+        choices = history_arc.decisions(state)
+        if (choices.get(event) == 'record' and
+                (story.key != 'fleet' or choices.get(history_arc.kind('jiahq')) != 'diverge')):
+            return event
     return None
 
 
 def priority_factions(state):
-    event = _priority_event(state)
+    return _priority_owners(_priority_event(state))
+
+
+def _priority_owners(event):
+    if event in history_arc.CAMPAIGN_TARGETS:
+        return ('shu',) if event == history_arc.kind('floodfan') else EVENT_FACTIONS[event][:1]
     if event in (SOUTH, YILING, *FRONT_PRIORITIES):
         return EVENT_FACTIONS[event][:1]
     if event == LONGYOU_RESPONSE:
@@ -660,12 +676,21 @@ def priority_factions(state):
 
 def priority_targets(state, owner, targets):
     event = _priority_event(state)
-    if owner not in priority_factions(state):
+    if owner not in _priority_owners(event):
         return set(), None
     sides = EVENT_FACTIONS[event][:2] if event in FRONT_PRIORITIES else EVENT_FACTIONS[event]
     opponents = [faction for faction in sides
                  if faction != owner and not allied(state, owner, faction)]
     eligible = {key for key in targets if state.cities[key].owner in opponents}
+    if event in history_arc.CAMPAIGN_TARGETS:
+        front = history_arc.CAMPAIGN_TARGETS[event]
+        # Open up the river first. A direct strike from Guangling remains a legal
+        # ordinary order, but gains no campaign bonus before a foothold exists.
+        if event == history_arc.kind('fleet') and not any(
+                city in state.cities and state.cities[city].owner == owner for city in front[1:]):
+            front = front[1:]
+        eligible.intersection_update(front)
+        return eligible, next((city for city in front if city in eligible), None)
     if event == LONGYOU_RESPONSE or event in FRONT_PRIORITIES:
         front = LONGYOU_CITIES if event == LONGYOU_RESPONSE else FRONTS[event][1]
         eligible.intersection_update(front)
