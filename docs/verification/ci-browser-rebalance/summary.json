@@ -1,0 +1,111 @@
+{
+  "candidate": {
+    "after_first_start_s": 964,
+    "browser_jobs_s": {
+      "desktop-chromium": [
+        604,
+        610,
+        764,
+        665
+      ],
+      "touch-chromium": [
+        605,
+        576,
+        574,
+        708
+      ]
+    },
+    "browser_peak_s": 764,
+    "browser_range_s": 190,
+    "browser_ready_s": 912,
+    "browser_runner_s": 5106,
+    "browser_window_s": 766,
+    "completed_jobs": 36,
+    "first_job_s": 10,
+    "gate_s": 54,
+    "gate_web_download_s": 38,
+    "last": "browser-ui (desktop-chromium, 3)",
+    "rules_ready_s": 810,
+    "runner_s": 12171,
+    "soak_ready_s": 862,
+    "tests_ready_s": 912,
+    "web_content_sha256": "8461520267e3bf77cd4244393fa6a81b5003b15e09eb380634ea8fe40be8637a",
+    "web_ready_s": 141,
+    "workflow_s": 974
+  },
+  "cases_per_device": 84,
+  "control": {
+    "after_first_start_s": 971,
+    "browser_jobs_s": {
+      "desktop-chromium": [
+        799,
+        495,
+        655,
+        800
+      ],
+      "touch-chromium": [
+        695,
+        625,
+        634,
+        757
+      ]
+    },
+    "browser_peak_s": 800,
+    "browser_range_s": 305,
+    "browser_ready_s": 955,
+    "browser_runner_s": 5460,
+    "browser_window_s": 801,
+    "completed_jobs": 36,
+    "first_job_s": 20,
+    "gate_s": 29,
+    "gate_web_download_s": 17,
+    "last": "browser-ui (desktop-chromium, 4)",
+    "rules_ready_s": 893,
+    "runner_s": 12644,
+    "soak_ready_s": 840,
+    "tests_ready_s": 955,
+    "web_content_sha256": "744a6c90cd8286898eb11291c75549bd020c4c7fc2617cebcc430c9e69d9f3ee",
+    "web_ready_s": 148,
+    "workflow_s": 991
+  },
+  "identical_replays": true,
+  "savings": {
+    "after_first_start_s": {
+      "saved_pct": 0.72,
+      "saved_s": 7
+    },
+    "browser_peak_s": {
+      "saved_pct": 4.5,
+      "saved_s": 36
+    },
+    "browser_ready_s": {
+      "saved_pct": 4.5,
+      "saved_s": 43
+    },
+    "browser_runner_s": {
+      "saved_pct": 6.48,
+      "saved_s": 354
+    },
+    "browser_window_s": {
+      "saved_pct": 4.37,
+      "saved_s": 35
+    },
+    "runner_s": {
+      "saved_pct": 3.74,
+      "saved_s": 473
+    },
+    "tests_ready_s": {
+      "saved_pct": 4.5,
+      "saved_s": 43
+    },
+    "workflow_s": {
+      "saved_pct": 1.72,
+      "saved_s": 17
+    }
+  },
+  "targets_met": {
+    "browser_peak_s": false,
+    "runner_s": true,
+    "workflow_s": false
+  }
+}
