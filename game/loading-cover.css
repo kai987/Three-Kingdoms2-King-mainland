@@ -85,9 +85,20 @@
 [data-cover=river] .loading-cover-audio{margin-top:24px}
 [data-cover=river] .loading-cover-sound{background:#091f21bc;border:1px solid #f1d29077;color:#ffecb9;letter-spacing:.1em;font-family:inherit}
 [data-cover=river] .loading-cover-sound[aria-pressed=true]{color:#181000;background:#f8d878}
+/* Keep the topknot, command baton and the full 周 on the standard in frame. */
+[data-cover=river] .cover-slide[src$="/red-fleet.webp"]{
+ box-sizing:border-box;background:#041915;object-position:86% top;
+ padding-block:max(0px,calc(50vh - 31.25vw));
+ padding-left:max(0px,calc(100vw - 100vh * 20 / 9));
+}
 @media(max-aspect-ratio:1/1){
  [data-cover=river] .cover-painting{object-position:81% center}
- [data-cover=river] .cover-slide[src$="/red-fleet.webp"]{object-position:87% center}
+ [data-cover=river] .cover-slide[src$="/red-fleet.webp"]{
+  --fleet-top:max(58px,calc(env(safe-area-inset-top) + 52px));
+  --fleet-height:min(86vw,clamp(32svh,100svh - 434px,55svh));
+  object-position:94% top;
+  padding:var(--fleet-top) 0 calc(100vh - var(--fleet-top) - var(--fleet-height));
+ }
  [data-cover=river]::before{background:linear-gradient(0deg,#041915fc 6%,#041915bd 39%,transparent 78%)}
  /* A full-height portrait crop loses the rider's trophy and most of the formation. */
  [data-cover=river]:has(.history-slide){--scene-top:max(68px,calc(env(safe-area-inset-top) + 52px));--scene-height:min(55svh,80vw)}
@@ -113,11 +124,11 @@
 @keyframes cover-cycle{0%,31.26%,100%{opacity:0}6.25%,31.25%{opacity:1}}
 @keyframes cover-last{0%,31.25%,100%{opacity:0}6.25%,25%{opacity:1}}
 [data-cover=river][data-motion=animated][data-history] .cover-slide{animation:none}
-/* Leave the centre of the battlefield unobstructed, even on a 4:3 display. */
+/* Keep controls in the same left column through the opening and history cycle. */
 @media(aspect-ratio > 1/1){
- [data-cover=river]:has(.history-slide) .loading-cover-shell{margin-left:1vw;width:min(31vw,520px)}
- [data-cover=river]:has(.history-slide) .loading-cover-title{font-size:min(6.5vw,13vh,108px);gap:1vw}
- [data-cover=river]:has(.history-slide) .loading-cover-scenario{letter-spacing:.12em}
+ [data-cover=river][data-motion=animated] .loading-cover-shell{margin-left:1vw;width:min(31vw,520px)}
+ [data-cover=river][data-motion=animated] .loading-cover-title{font-size:min(6.5vw,13vh,108px);gap:1vw}
+ [data-cover=river][data-motion=animated] .loading-cover-scenario{letter-spacing:.12em}
  [data-cover=river] .history-slide{box-sizing:border-box;padding-block:max(0px,calc(50vh - 31.25vw));background:#041915}
  [data-cover=river] .history-slide[src*="/history/baima.webp"]{object-position:52% top}
  [data-cover=river] .history-slide[src*="/history/changban.webp"]{object-position:54% top}
