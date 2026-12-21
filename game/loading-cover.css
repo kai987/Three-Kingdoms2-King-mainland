@@ -56,7 +56,7 @@
 
 .loading-cover-world-map image{filter:brightness(.62) saturate(.9) sepia(.2)}
 
-/* River at dusk. The painting stays behind live, localized controls. */
+/* Chronological paintings. The painting stays behind live, localized controls. */
 .cover-switch{position:absolute;z-index:3;inset:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) auto auto;min-height:40px;padding:6px 16px;border:1px solid #eac98891;background:#091f21df;color:#ffe5ad;font:16px/1.4 'Songti TC','Yu Mincho',serif;cursor:pointer}
 .cover-switch:hover,.cover-switch:focus-visible{background:#ffdf9f;color:#102324}
 [data-cover=classic] .cover-painting,[data-cover=river] .loading-cover-stage{display:none}
@@ -77,7 +77,7 @@
 [data-cover=river] .loading-cover-subtitle{display:flex;align-items:center;justify-content:center;gap:1em;color:#ebcb8b;letter-spacing:.52em;margin:14px 0 26px;padding-left:.52em;font-size:clamp(19px,2.1vw,32px)}
 [data-cover=river] .loading-cover-subtitle::before,[data-cover=river] .loading-cover-subtitle::after{content:"";height:1px;width:12%;background:linear-gradient(90deg,transparent,#f0ce89)}
 [data-cover=river] .loading-cover-subtitle::after{transform:rotate(180deg)}
-[data-cover=river] .loading-cover-scenario{color:#f6e7cb;font-size:clamp(15px,1.35vw,20px);letter-spacing:.22em}
+[data-cover=river] .loading-cover-scenario{color:#f6e7cb;font-size:clamp(15px,1.35vw,20px);letter-spacing:.12em;line-height:1.4;block-size:2.8em;display:grid;align-content:center;text-wrap:balance;overflow-wrap:anywhere}
 [data-cover=river] .loading-cover-description,[data-cover=river][data-phase=ready] .loading-cover-message,[data-cover=river] .loading-cover-audio-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [data-cover=river] .loading-cover-footer{margin:0;border:0;padding:0 16px;min-height:125px;}
 [data-cover=river] .loading-cover-message{color:#ffebba;text-shadow:0 1px 6px #000}
@@ -86,24 +86,23 @@
 [data-cover=river] .loading-cover-sound{background:#091f21bc;border:1px solid #f1d29077;color:#ffecb9;letter-spacing:.1em;font-family:inherit}
 [data-cover=river] .loading-cover-sound[aria-pressed=true]{color:#181000;background:#f8d878}
 /* Keep the topknot, command baton and the full 周 on the standard in frame. */
-[data-cover=river] .cover-slide[src$="/red-fleet.webp"]{
+[data-cover=river] .cover-painting[src$="/red-fleet.webp"]{
  box-sizing:border-box;background:#041915;object-position:86% top;
  padding-block:max(0px,calc(50vh - 31.25vw));
  padding-left:max(0px,calc(100vw - 100vh * 20 / 9));
 }
 @media(max-aspect-ratio:1/1){
  [data-cover=river] .cover-painting{object-position:81% center}
- [data-cover=river] .cover-slide[src$="/red-fleet.webp"]{
+ [data-cover=river] .cover-painting[src$="/red-fleet.webp"]{
   --fleet-top:max(58px,calc(env(safe-area-inset-top) + 52px));
   --fleet-height:min(86vw,clamp(32svh,100svh - 434px,55svh));
   object-position:94% top;
   padding:var(--fleet-top) 0 calc(100vh - var(--fleet-top) - var(--fleet-height));
  }
- [data-cover=river]::before{background:linear-gradient(0deg,#041915fc 6%,#041915bd 39%,transparent 78%)}
  /* A full-height portrait crop loses the rider's trophy and most of the formation. */
- [data-cover=river]:has(.history-slide){--scene-top:max(68px,calc(env(safe-area-inset-top) + 52px));--scene-height:min(55svh,80vw)}
- [data-cover=river] .history-slide{box-sizing:border-box;padding:var(--scene-top) 0 calc(100svh - var(--scene-top) - var(--scene-height));object-position:74% center;background:#041915}
- [data-cover=river]:has(.history-slide)::before{background:linear-gradient(transparent calc(var(--scene-top) + var(--scene-height) * .8),#041915 calc(var(--scene-top) + var(--scene-height)))}
+ [data-cover=river]{--scene-top:max(68px,calc(env(safe-area-inset-top) + 52px));--scene-height:min(55svh,80vw)}
+ [data-cover=river] .cover-painting{box-sizing:border-box;padding:var(--scene-top) 0 calc(100svh - var(--scene-top) - var(--scene-height));object-position:74% center;background:#041915}
+ [data-cover=river]::before{background:linear-gradient(transparent calc(var(--scene-top) + var(--scene-height) * .8),#041915 calc(var(--scene-top) + var(--scene-height)))}
  [data-cover=river] .loading-cover-shell{margin:0 auto;width:100%;justify-content:flex-end;gap:5svh;padding:80px 12px max(6svh,28px)}
  [data-cover=river] .loading-cover-title{font-size:clamp(56px,14vw,112px)}
 }
@@ -115,21 +114,12 @@
  [data-cover=river] .loading-cover-start{min-height:45px}
  [data-cover=river] .loading-cover-audio{margin-top:12px}
 }
-/* Each frame settles for 4.5s and dissolves for 1.5s. Incoming scenes
-   cover the preceding frame completely before it leaves the stack. */
-.cover-slide{opacity:0}
-[data-cover=river][data-motion=animated] .cover-slide{animation:cover-cycle 24s linear infinite both;animation-delay:4.5s}
-[data-cover=river][data-motion=animated] .cover-slide+.cover-slide{animation-delay:10.5s}
-[data-cover=river][data-motion=animated] .cover-slide+.cover-slide+.cover-slide{animation-delay:16.5s;animation-name:cover-last}
-@keyframes cover-cycle{0%,31.26%,100%{opacity:0}6.25%,31.25%{opacity:1}}
-@keyframes cover-last{0%,31.25%,100%{opacity:0}6.25%,25%{opacity:1}}
-[data-cover=river][data-motion=animated][data-history] .cover-slide{animation:none}
 /* Keep controls in the same left column through the opening and history cycle. */
 @media(aspect-ratio > 1/1){
- [data-cover=river][data-motion=animated] .loading-cover-shell{margin-left:1vw;width:min(31vw,520px)}
- [data-cover=river][data-motion=animated] .loading-cover-title{font-size:min(6.5vw,13vh,108px);gap:1vw}
- [data-cover=river][data-motion=animated] .loading-cover-scenario{letter-spacing:.12em}
- [data-cover=river] .history-slide{box-sizing:border-box;padding-block:max(0px,calc(50vh - 31.25vw));background:#041915}
+ [data-cover=river] .loading-cover-shell{margin-left:1vw;width:min(31vw,520px)}
+ [data-cover=river] .loading-cover-title{font-size:min(6.5vw,13vh,108px);gap:1vw}
+ [data-cover=river] .loading-cover-scenario{font-size:clamp(12px,1.35vw,20px)}
+ [data-cover=river] .cover-painting{box-sizing:border-box;padding-block:max(0px,calc(50vh - 31.25vw));background:#041915}
  [data-cover=river] .history-slide[src*="/history/baima.webp"]{object-position:52% top}
  [data-cover=river] .history-slide[src*="/history/changban.webp"]{object-position:54% top}
 }
@@ -137,6 +127,12 @@
  [data-cover=river] .history-slide[src*="/history/baima.webp"]{object-position:90% top}
 }
 .history-slide{animation:history-dissolve 1.5s linear both}
+[data-cover=river] .cover-painting[src$="/spring-town.webp"]{object-position:88% 30%}
+[data-cover=river] .cover-painting[src$="/changshe.webp"]{object-position:89% 45%}
+[data-cover=river] .cover-painting[src$="/guangzong.webp"]{object-position:69% 20%}
+[data-cover=river] .cover-painting[src$="/winter-beacon.webp"]{object-position:80% top}
+[data-cover=river] .cover-painting[src$="/river-dusk.webp"]{object-position:92% top}
+[data-cover=river] .cover-painting[src$="/zhang-jiao.webp"]{object-position:78% 26%}
 /* Preserve the 陸 standard on the right and the burning camps above the valley. */
 [data-cover=river] .history-slide[src$="/history/yiling.webp"]{object-position:100% 25%}
 .history-slide.leaving{animation:history-return 1.5s linear both}

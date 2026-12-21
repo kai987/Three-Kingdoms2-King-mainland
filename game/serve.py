@@ -248,7 +248,7 @@ def playable_catalogs():
 def historical_cover_static_assets():
     """Publish the catalog paintings and the curated historical scenes."""
     assets = {}
-    keys = ['baima', 'longzhong', 'changban', 'xiaoyao', 'white-robes', 'yiling', 'eight-formations', 'wooden-ox', 'ganlu']
+    keys = ['zhang-jiao', 'changshe', 'guangzong', 'baima', 'longzhong', 'changban', 'xiaoyao', 'white-robes', 'yiling', 'eight-formations', 'wooden-ox', 'ganlu']
     keys.extend(Path(name).stem for name in playable_catalogs()
                 if re.fullmatch(r'(?:campaigns|supplements)/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name))
     for key in keys:

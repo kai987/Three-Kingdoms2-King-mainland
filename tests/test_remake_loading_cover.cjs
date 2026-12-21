@@ -25,7 +25,7 @@ function fixture({width=1366,dpr=1,saveData=false,language='zh-Hant',storageThro
   getAttribute(name){return name==='id'?this.id??null:this.attributes[name]??null;}
   removeAttribute(name){delete this.attributes[name];}
   focus(){document.activeElement=this;}
-  querySelector(selector){assert(selector.startsWith('#'),'test fixture only queries stable IDs');return descendants(this).find(node=>node.id===selector.slice(1))||null;}
+  querySelector(selector){if(selector==='.history-slide')return null;assert(selector.startsWith('#'),'test fixture only queries stable IDs');return descendants(this).find(node=>node.id===selector.slice(1))||null;}
  }
  const descendants=node=>node.children.flatMap(child=>[child,...descendants(child)]);
  const html=new Element('html'),body=new Element('body'),notice=new Element('p'),inspector=new Element('aside');
@@ -62,7 +62,7 @@ assert.equal(cover.getAttribute('data-phase'),'manifest');assert.equal(classNode
 assert(initial.node('game-loading-start').hidden);assert(initial.node('game-loading-start').disabled);
 assert.equal(initial.inspector.getAttribute('inert'),'','The covered application cannot receive pointer or keyboard actions');
 initial.node('game-loading-start').onclick();assert(!cover.hidden,'An early start cannot bypass initialization');
-assert.equal(classNode(initial,'loading-cover-scenario').textContent,'184年・黃巾之亂');
+assert.equal(classNode(initial,'loading-cover-scenario').textContent,'184年起事前・張角傳道');
 assert.equal(initial.node('game-loading-title').children.map(node=>node.textContent).join(''),'三國志Ⅱ');
 assert(initial.all().filter(node=>node.tagName==='IMG').every(node=>node.alt===''&&node.getAttribute('aria-hidden')==='true'),'Decorative artwork does not compete with live boot status');
 assert.equal(initial.timers.length,0,'No minimum duration, fake progress timer, or delayed dismissal is added');
@@ -84,34 +84,15 @@ assert.equal(cover.getAttribute('aria-hidden'),'true');assert(!initial.observers
 initial.window.GameLoadingCover.update({failed:true,ready:false});assert(cover.hidden,'A later campaign error never restarts the initial cover');
 assert.equal((initial.listeners.get('game-language-change')||[]).length,0);
 
-for(const [options,size] of [[{width:3840},'4k'],[{width:1920,dpr:2},'4k'],[{width:3840,saveData:true},'refined']]){
+for(const [options,size] of [[{width:3840},'4k/'],[{width:1920,dpr:2},'4k/'],[{width:3840,saveData:true},'']]){
  const screen=fixture(options);
  const slides=screen.all().filter(n=>n.className?.startsWith('cover-painting'));
- assert.deepEqual(slides.map(n=>n.src.split('/loading/')[1]),
-  ['river-dusk','winter-beacon','red-fleet','spring-town'].map(name=>size+'/'+name+'.webp'));
-}
-{
- const f=fixture(),caption=classNode(f,'loading-cover-scenario');
- const [,fleet,spring]=f.all().filter(n=>n.className==='cover-painting cover-slide');
- fleet.onanimationstart();
- assert.equal(caption.textContent,'208年・赤壁，周瑜督戰');
- f.window.GameI18n={locale:'ja'};f.emit('game-language-change');
- assert.equal(caption.textContent,'208年・赤壁、周瑜の指揮');
- spring.onanimationstart();
- assert.equal(caption.textContent,'184年・黄巾の乱');
- fleet.onanimationiteration();
- assert.equal(caption.textContent,'208年・赤壁、周瑜の指揮');
- f.changeMotion(true);
- assert.equal(caption.textContent,'184年・黄巾の乱');
- f.changeMotion(false);
- fleet.onanimationstart();
- f.node('cover-switch').onclick();
- assert.equal(caption.textContent,'184年・黄巾の乱');
+ assert.deepEqual(slides.map(n=>n.src.split('/loading/')[1]),['history/'+size+'zhang-jiao.webp']);
 }
 const japanese=fixture({language:'ja',prefix:'/nested/game/'});assert.equal(japanese.node('game-loading-cover').getAttribute('lang'),'ja');
-assert.equal(classNode(japanese,'loading-cover-subtitle').textContent,'大陸戦役');assert.equal(classNode(japanese,'loading-cover-scenario').textContent,'184年・黄巾の乱');
+assert.equal(classNode(japanese,'loading-cover-subtitle').textContent,'大陸戦役');assert.equal(classNode(japanese,'loading-cover-scenario').textContent,'184年の蜂起前、張角の布教');
 assert.equal(japanese.node('game-loading-cover').getAttribute('data-cover'),'river');
-assert.equal(classNode(japanese,'cover-painting').src,'https://game.example/nested/game/assets/loading/refined/river-dusk.webp');
+assert.equal(classNode(japanese,'cover-painting').src,'https://game.example/nested/game/assets/loading/history/zhang-jiao.webp');
 japanese.node('cover-switch').onclick();
 assert.equal(classNode(japanese,'loading-cover-art').src,'https://game.example/nested/game/assets/loading/cover.png','Early boot assets honor the actual project subpath before paths.js is ready');
 for(const [kind,name,count] of [['rider','rider',1],['soldier','infantry',3]]){
@@ -140,23 +121,34 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   assert.equal(ms,delay);timers.delete(fn);fn();
  }
  const early={id:'mainland184-02',title:'黃巾之亂'},late={id:'mainland211-07-tongguan',title:'潼關之戰'};
- for(const [opening,name] of [['200-01','baima'],['207-09','longzhong'],['208-10','changban'],['215-08','xiaoyao'],['219-07','white-robes'],['221-07','yiling'],['227-02','eight-formations'],['234-02','wooden-ox'],['249-01','ganlu']]){
+ for(const [opening,name] of [['184-02','zhang-jiao'],['184-02','changshe'],['184-02','guangzong'],['200-01','baima'],['207-09','longzhong'],['208-10','changban'],['215-08','xiaoyao'],['219-07','white-robes'],['221-07','yiling'],['227-02','eight-formations'],['234-02','wooden-ox'],['249-01','ganlu']]){
   const row={id:'mainland'+opening};
-  assert.equal(api.episodeArt(row).url,'/nested/assets/loading/history/'+name+'.webp');
-  assert.equal(api.episodeArt(row,true).url,'/nested/assets/loading/history/4k/'+name+'.webp');
-  assert.equal(api.episodeArt({...row,main_scenario:{fictional:true}}),null);
+  const art=api.episodeArts(row).find(a=>a.key===name);
+  assert.equal(art.url,'/nested/assets/loading/history/'+name+'.webp');
+  assert.equal(art.large,'/nested/assets/loading/history/4k/'+name+'.webp');
+  assert.equal(api.episodeArts({...row,main_scenario:{fictional:true}}).length,0);
  }
- assert.equal(api.episodeArt(early),null);
- const fire=api.episodeArt({id:'mainland221-07'});
+ assert.equal(api.episodeArts(early).length,3);
+ const fire=api.episodeArts({id:'mainland221-07'})[0];
  assert.equal(fire.when,'222-06');
  assert.deepEqual([...fire.title],['222年・夷陵，陸遜火燒連營','222年・夷陵の戦い、陸遜の火計']);
  const imaginary={id:'mainland197-07',main_scenario:{fictional:true}};
  assert.equal(api.historicalArt(imaginary),null);
  assert.equal(api.historicalArt({id:'mainland../184-02'}),null);
  assert.equal(api.historicalArt(late,true),'/nested/assets/loading/history/4k/211-07-tongguan.webp');
- api.setScenarios([late,imaginary,early,{id:'mainland207-09',title:'三顧茅廬'}]);assert.equal(pictures.length,0);
- tick(22500);assert.equal(pictures[0].src,'/nested/assets/loading/history/184-02.webp');
+ api.setScenarios([late,imaginary,early,{id:'mainland207-09',title:'三顧茅廬'}]);f.changeMotion(false);assert.equal(pictures.length,0);
+ tick(4500);assert.equal(pictures[0].src,'/nested/assets/loading/history/184-02.webp');
  pictures[0].onerror();tick(6000);
+ for(const key of ['changshe','guangzong','winter-beacon']){
+  const skipped=pictures.pop();
+  assert(skipped.src.endsWith('/'+key+'.webp'));
+  if(key==='winter-beacon'){
+   assert(skipped.src.includes('/refined/'));
+   skipped.onerror();
+   assert.equal(skipped.src,'/nested/assets/loading/winter-beacon.webp');
+  }
+  skipped.onerror();tick(6000);
+ }
  assert.equal(pictures[1].src,'/nested/assets/loading/history/207-09.webp');
  pictures[1].onerror();tick(6000);
  assert.equal(pictures[2].src,'/nested/assets/loading/history/longzhong.webp');
@@ -169,7 +161,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  tick(6000);
  assert.equal(pictures[3].src,'/nested/assets/loading/history/211-07-tongguan.webp');
  f.changeMotion(true);pictures[3].onload();assert.equal(timers.size,0,'Late artwork cannot resume a stopped carousel');
- f.changeMotion(false);tick(22500);
+ f.changeMotion(false);tick(4500);
  f.node('cover-switch').onclick();pictures[4].onload();assert.equal(timers.size,0);
  f.node('cover-switch').onclick();assert.equal(timers.size,1);
  f.control('begin');f.mutate();f.node('game-loading-start').onclick();assert.equal(timers.size,0);
@@ -190,27 +182,30 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  f.window.clearTimeout=()=>{};
  const create=f.document.createElement;
  f.document.createElement=tag=>{const element=create(tag);if(tag==='img')frames.push(element);return element;};
- api.setScenarios(rows);
+ api.setScenarios(rows);f.changeMotion(false);
  assert.deepEqual(rows.map(r=>r.id),order,'No reordering of the actual scenario menu');
  const expected=[
-  '184-02','188-06','190-01','191-10','194-06','196-06','198-03','baima','200-01','202-06',
-  '207-09','longzhong','changban','208-10','211-07-tongguan','212-12','xiaoyao','215-08','217-07',
+  '184-02','changshe','guangzong','188-06','190-01','191-10','194-06','spring-town','196-06','198-03','baima','200-01','202-06',
+  'winter-beacon','207-09','longzhong','river-dusk','changban','red-fleet','208-10','211-07-tongguan','212-12','xiaoyao','215-08','217-07',
   '219-07','white-robes','221-07','yiling','225-07','227-02','eight-formations','wooden-ox','234-02',
   '238-01','249-01','ganlu','263-05','279-11'
  ];
  for(const [i,key] of expected.entries()){
   assert.equal(queue.length,1);
   const {fn,ms}=queue.shift();
-  assert.equal(ms,i?6000:22500);
+  assert.equal(ms,i?6000:4500);
   fn();
   assert.equal(frames.length,i+1,'Only one preview requested at a time');
-  assert.equal(frames[i].src,'/nested/assets/loading/history/'+key+'.webp');
+  const tiered=['river-dusk','spring-town','winter-beacon','red-fleet'].includes(key);
+  assert.equal(frames[i].src,'/nested/assets/loading/'+(tiered?'refined/':'history/')+key+'.webp');
+  if(tiered)frames[i].onerror();
   frames[i].onerror();
  }
  const cover=f.node('game-loading-cover'),lookup=cover.querySelector.bind(cover);
  cover.querySelector=selector=>selector==='.history-slide'?null:lookup(selector);
  queue.shift().fn();
- assert.equal(queue[0].ms,22500,'Restart after the original four opening scenes');
+ assert.equal(queue[0].ms,6000,'Return to the first painting before a new cycle');
+ assert.equal(classNode(f,'loading-cover-scenario').textContent,'184年起事前・張角傳道');
  queue.shift().fn();
  assert.equal(frames.at(-1).src,frames[0].src);
 }
@@ -228,11 +223,11 @@ retried.control('allocate');retried.mutate();assert(!retried.node('game-loading-
 assert.equal(retried.window.GameLoadingCover.attachStatus(panel),false,'A post-ready engine error stays in the document instead of moving into a hidden cover');
 panel.hidden=false;assert(!retried.node('game-loading-cover').contains(panel));
 
-const images=fixture({reduced:true});assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'still');images.changeMotion(false);assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'animated');images.changeMotion(true);assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'still');
+const images=fixture({reduced:true,width:3840});assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'still');images.changeMotion(false);assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'animated');images.changeMotion(true);assert.equal(images.node('game-loading-cover').getAttribute('data-motion'),'still');
 const firstArt=classNode(images,'cover-painting');
 let stopped=false;
 images.emit('error',{target:firstArt,stopPropagation(){stopped=true;}});
-assert(stopped&&firstArt.src.endsWith('/loading/river-dusk.webp')&&!firstArt.hidden);
+assert(stopped&&firstArt.src.endsWith('/loading/history/zhang-jiao.webp')&&!firstArt.hidden);
 firstArt.onerror();const art=classNode(images,'loading-cover-art');images.emit('error',{target:art});assert(art.hidden);assert.equal(images.node('game-loading-cover').getAttribute('data-art-failed'),'true');
 for(const img of images.all().filter(node=>node.tagName==='IMG'))images.emit('error',{target:img,stopPropagation(){}});images.control('begin');images.mutate();assert(!images.node('game-loading-cover').hidden);assert(!images.node('game-loading-start').disabled);images.node('game-loading-start').onclick();assert(images.node('game-loading-cover').hidden,'Even failure of every decoration never blocks the explicit start');
 assert(/@media\s*\(prefers-reduced-motion\s*:\s*reduce\)/.test(css));assert(/\[data-motion=still\].*animation:none/.test(css));assert(/#game-loading-cover\[hidden\]\{display:none\}/.test(css));

@@ -27,101 +27,116 @@
  }
  // The menu groups paintings by opening. The carousel orders what they depict.
  // The final letter breaks ties within a month (e.g. the sortie before the retreat).
- const episodes=new Map([
-  ['mainland200-01',['baima','200-04','200年・白馬之戰，萬眾取首','200年・白馬の戦い、関羽が顔良の首を取る']],
-  ['mainland207-09',['longzhong','207-09b','207年・隆中對','207年・隆中対']],
-  ['mainland208-10',['changban','208-09','208年・長坂，趙雲護主脫險','208年・長坂、趙雲が幼主を救う']],
-  ['mainland215-08',['xiaoyao','215-08a','215年・逍遙津，張遼突陣','215年・逍遥津、張遼の突撃']],
-  ['mainland219-07',['white-robes','219-11','219年・白衣渡江','219年・白衣の渡江']],
-  ['mainland221-07',['yiling','222-06','222年・夷陵，陸遜火燒連營','222年・夷陵の戦い、陸遜の火計']],
+ const episodes=[
+  ['mainland184-02','zhang-jiao','184-02a','184年起事前・張角傳道','184年の蜂起前、張角の布教'],
+  ['mainland184-02','changshe','184-05','184年・長社，皇甫嵩火攻','184年・長社、皇甫嵩の火攻め'],
+  ['mainland184-02','guangzong','184-10','184年・廣宗，張梁戰死','184年・広宗、張梁の戦死'],
+  ['mainland196-06','spring-town','196-08','196年・曹操奉迎漢獻帝','196年・曹操、献帝を迎える'],
+  ['mainland207-09','winter-beacon','207-08','207年・白狼山，曹操北征烏桓','207年・白狼山、曹操の烏桓遠征'],
+  ['mainland208-10','river-dusk','208-07','208年・曹操南征荊州','208年・曹操の荊州南征'],
+  ['mainland208-10','red-fleet','208-12a','208年・赤壁，周瑜督戰','208年・赤壁、周瑜の指揮'],
+  ['mainland200-01','baima','200-04','200年・白馬之戰，萬眾取首','200年・白馬の戦い、関羽が顔良の首を取る'],
+  ['mainland207-09','longzhong','207-09b','207年・隆中對','207年・隆中対'],
+  ['mainland208-10','changban','208-09','208年・長坂，趙雲護主脫險','208年・長坂、趙雲が幼主を救う'],
+  ['mainland215-08','xiaoyao','215-08a','215年・逍遙津，張遼突陣','215年・逍遥津、張遼の突撃'],
+  ['mainland219-07','white-robes','219-11','219年・白衣渡江','219年・白衣の渡江'],
+  ['mainland221-07','yiling','222-06','222年・夷陵，陸遜火燒連營','222年・夷陵の戦い、陸遜の火計'],
   // Hanzhong is the setting, not a claim that the diagram was devised in 227.
-  ['mainland227-02',['eight-formations','227-02b','227年・漢中演兵，推演八陣圖','227年・漢中の練兵、八陣の図']],
-  ['mainland234-02',['wooden-ox','231-01','231–234年・巧思，連弩與木牛流馬','231–234年・巧みな工夫、連弩と木牛流馬']],
-  ['mainland249-01',['ganlu','260-05','260年・甘露之變','260年・甘露の変']]
- ]);
+  ['mainland227-02','eight-formations','227-02b','227年・漢中演兵，推演八陣圖','227年・漢中の練兵、八陣の図'],
+  ['mainland234-02','wooden-ox','231-01','231–234年・巧思，連弩與木牛流馬','231–234年・巧みな工夫、連弩と木牛流馬'],
+  ['mainland249-01','ganlu','260-05','260年・甘露之變','260年・甘露の変']
+ ];
  const openingScenes=new Map([
+  ['mainland184-02',['184-02b','184年・黃巾起義','184年・黄巾の乱']],
+  ['mainland196-06',['196-09','196年・漢獻帝遷都許縣','196年・献帝、許へ遷都']],
+  ['mainland198-03',['198-10','198年・下邳，呂布被圍','198年・下邳、呂布包囲戦']],
   ['mainland200-01',['200-10','200年・官渡之戰，夜襲烏巢','200年・官渡の戦い、烏巣夜襲']],
+  ['mainland207-09',['207-09a','207年・三顧茅廬','207年・三顧の礼']],
+  ['mainland208-10',['208-12b','208年・赤壁，黃蓋火攻','208年・赤壁、黄蓋の火攻め']],
   ['mainland215-08',['215-08b','215年・合肥撤軍，孫權躍津','215年・合肥撤退、孫権の跳躍']],
+  ['mainland217-07',['219-01','219年・定軍山，黃忠出擊','219年・定軍山、黄忠の出撃']],
   ['mainland219-07',['219-08','219年・樊城，水淹七軍','219年・樊城、水没する七軍']],
-  ['mainland234-02',['234-08','234年・秋風五丈原','234年・五丈原の秋風']]
+  ['mainland234-02',['234-08','234年・秋風五丈原','234年・五丈原の秋風']],
+  ['mainland263-05',['263-10','263年・鄧艾偷渡陰平','263年・鄧艾、陰平を越える']],
+  ['mainland279-11',['279-11','279年・晉軍伐吳','279年・晋軍の呉征討']]
  ]);
- function episodeArt(row,fullSize=false){
-  const episode=episodes.get(row.id);
-  if(!episode||row.main_scenario?.fictional)return null;
-  const [name,when,zh,ja]=episode;
-  return {when,title:[zh,ja],url:asset('/assets/loading/history/'+(fullSize?'4k/':'')+name+'.webp')};
+ // The four former title paintings have a refined tier and a smaller fallback.
+ const tiered=new Set(['spring-town','winter-beacon','river-dusk','red-fleet']);
+ function episodeArts(row){
+  if(row.main_scenario?.fictional)return [];
+  return episodes.filter(([id])=>id===row.id).map(([,key,when,zh,ja])=>{
+   const path=folder=>asset('/assets/loading/'+folder+key+'.webp');
+   const base=tiered.has(key)?'':'history/';
+   return {key,when,title:[zh,ja],url:path(base),large:path(base+'4k/'),
+    refined:tiered.has(key)?path('refined/'):null};
+  }).sort(byDate);
  }
- // Keep the four opening paintings, then load only the next dated scene.
- // The campaign selector still works if a painting cannot be decoded.
- const chibiTitle=['208年・赤壁，周瑜督戰','208年・赤壁、周瑜の指揮'];
- let scenes=[],currentScene=null,pendingImage,sceneTimer,chibiSlide=null;
+ function byDate(a,b){return a.when.localeCompare(b.when);}
+ function openingArt(row){
+  const url=historicalArt(row);
+  if(!url)return null;
+  const depiction=openingScenes.get(row.id);
+  return {when:depiction?.[0]??row.id.slice('mainland'.length),title:depiction?depiction.slice(1):row.title,url};
+ }
+ function paintings(row){
+  const opening=openingArt(row);
+  if(!opening)return [];
+  return [opening,...episodeArts(row)];
+ }
+ // Start before the campaign catalog arrives. Its first four entries are
+ // identical, so loading it never resets or replays the current scene.
+ const initial=paintings({id:'mainland184-02'}).sort(byDate);
+ let scenes=initial,currentScene=null,pendingImage,sceneTimer;
  function setScenarios(rows){
-  if(dismissed||scenes.length)return;
-  scenes=rows.flatMap(row=>{
-   const url=historicalArt(row);
-   if(!url)return [];
-   const depiction=openingScenes.get(row.id);
-   const opening={when:depiction?.[0]??row.id.slice('mainland'.length),title:depiction?depiction.slice(1):row.title,url};
-   const episode=episodeArt(row);
-   return episode?[opening,episode]:[opening];
-  }).sort((a,b)=>a.when.localeCompare(b.when));
-  restartScenes();
+  if(dismissed||scenes!==initial)return;
+  if(rows.length)scenes=initial.concat(rows.filter(row=>row.id!=='mainland184-02').flatMap(paintings)).sort(byDate);
  }
  function restartScenes(){
   root.clearTimeout?.(sceneTimer);
   pendingImage=null;currentScene=null;
   if(!cover)return;
-  cover.removeAttribute('data-history');
   cover.querySelectorAll?.('.history-slide').forEach(node=>node.remove());
-  if(!dismissed&&!classic&&!motion?.matches&&!doc.hidden&&scenes.length){
-   sceneTimer=root.setTimeout(()=>advanceScene(0),22500);
+  if(!dismissed&&!classic&&!motion?.matches&&!doc.hidden){
+   sceneTimer=root.setTimeout?.(()=>advanceScene(1),4500);
   }
   render();
  }
  function advanceScene(index){
-  if(index===scenes.length){
+  const previous=cover.querySelector('.history-slide');
+  if(index>=scenes.length){
    currentScene=null;render();
-   cover.removeAttribute('data-history');
-   const last=cover.querySelector('.history-slide');
-   if(last){last.classList.add('leaving');last.onanimationend=()=>last.remove();}
-   sceneTimer=root.setTimeout(()=>advanceScene(0),22500);
+   if(previous){previous.classList.add('leaving');previous.onanimationend=()=>previous.remove();}
+   sceneTimer=root.setTimeout(()=>advanceScene(1),6000);
    return;
   }
   const row=scenes[index],node=element('img','cover-painting history-slide');
   pendingImage=node;node.alt='';node.draggable=false;node.fetchPriority='low';
+  const next=()=>{sceneTimer=root.setTimeout(()=>advanceScene(index+1),6000);};
   node.onload=()=>{
    if(node!==pendingImage)return;
-   const previous=cover.querySelector('.history-slide');
-   node.onanimationend=()=>{
-    previous?.remove();node.onanimationend=null;
-    if(node.isConnected)cover.setAttribute('data-history','true');
-   };
+   node.onanimationend=()=>{previous?.remove();node.onanimationend=null;};
    cover.append(node);currentScene=row;render();
-   sceneTimer=root.setTimeout(()=>advanceScene(index+1),6000);
+   next();
   };
   node.onerror=()=>{
-   if(node===pendingImage)sceneTimer=root.setTimeout(()=>advanceScene(index+1),6000);
+   if(node!==pendingImage)return;
+   if(node.originalArt){node.src=node.originalArt;delete node.originalArt;}
+   else next();
   };
-  node.src=row.url;
+  loadPainting(node,row);
+ }
+ function loadPainting(node,row){
+  const width=Math.max(root.innerWidth||0,(root.innerHeight||0)*16/9)*(root.devicePixelRatio||1);
+  const detailed=width>1800&&!root.navigator?.connection?.saveData;
+  const url=(row.refined||row===initial[0])&&detailed?row.large:row.refined||row.url;
+  if(url!==row.url)node.originalArt=row.url;
+  node.src=url;
  }
  function element(tag,className,text){
   const node=doc.createElement(tag);if(className)node.className=className;if(text)node.textContent=text;return node;
  }
  function image(path,className){
   const node=element('img',className);node.src=asset(path);node.alt='';node.draggable=false;node.setAttribute('aria-hidden','true');return node;
- }
- // Use the rendered pixel width of a 16:9 cover, including portrait crops.
- // Only fetch one variant per slide. Keep the original art as a fallback.
- function openingArt(name,classes){
-  const node=element('img',classes);
-  node.alt='';node.draggable=false;node.setAttribute('aria-hidden','true');
-  const path=folder=>asset('/assets/loading/'+folder+name+'.webp');
-  const width=Math.max(root.innerWidth||0,(root.innerHeight||0)*16/9)*(root.devicePixelRatio||1);
-  const detailed=width>1800&&!root.navigator?.connection?.saveData;
-  node.originalArt=path('');
-  if(name!=='river-dusk'){node.decoding='async';node.fetchPriority='low';}
-  node.src=path(detailed?'4k/':'refined/');
-  return node;
  }
  function figure(type){
   const node=element('span','loading-cover-figure loading-cover-'+type);
@@ -133,10 +148,10 @@
   const language=locale(),words=copy[language];
   cover.setAttribute('data-l10n-native',language);cover.setAttribute('lang',language);
   cover.setAttribute('data-phase',state.failed?'failed':openingReady?'ready':state.ready?'initializing':state.phase);
-  switchArt.textContent=language==='ja'?(classic?'夕景に戻す':'旧版の表紙'):(classic?'江城夕照':'經典封面');
+  switchArt.textContent=language==='ja'?(classic?'史実の表紙':'旧版の表紙'):(classic?'史實封面':'經典封面');
   switchArt.setAttribute('aria-pressed',String(classic));
   subtitle.textContent=words.subtitle;description.textContent=words.description;
-  const title=currentScene?.title??(chibiSlide&&!chibiSlide.hidden?chibiTitle:null);
+  const title=classic?null:(currentScene??initial[0]).title;
   scenario.textContent=Array.isArray(title)?title[language==='ja'?1:0]:
    currentScene?(root.GameI18n?.t?.(title,language)??title):words.scenario;
   let text=state.failed?words.failed:openingReady?words.ready:words[state.ready?'initializing':state.phase]||words.loading;
@@ -187,7 +202,6 @@
  }
  function motionChanged(){
   if(!cover||dismissed)return;
-  chibiSlide=null;
   cover.setAttribute('data-motion',motion?.matches||doc.hidden?'still':'animated');
   restartScenes();
  }
@@ -293,7 +307,6 @@
    return;
   }
   target.hidden=true;
-  if(target===chibiSlide)render();
   if(target.className==='loading-cover-art')cover.setAttribute('data-art-failed','true');
  }
  function start(){
@@ -307,10 +320,10 @@
   description=element('p','loading-cover-description');description.id='game-loading-description';heading.append(title,subtitle,scenario,description);
   const stage=element('div','loading-cover-stage');stageNode=stage;stage.setAttribute('aria-hidden','true');
   const scene=element('div','loading-cover-scene');sceneNode=scene;
-  const painting=openingArt('river-dusk','cover-painting');
+  const painting=element('img','cover-painting');
+  painting.alt='';painting.draggable=false;painting.setAttribute('aria-hidden','true');
   switchArt=element('button','cover-switch');switchArt.id='cover-switch';switchArt.type='button';
   function changeArt(value){
-   chibiSlide=null;
    classic=value;cover.setAttribute('data-cover',classic?'classic':'river');
    if(classic&&!classicReady){
     classicReady=true;
@@ -326,18 +339,7 @@
   painting.onerror=()=>{if(!dismissed){changeArt(true);switchArt.hidden=true;}};
   switchArt.onclick=()=>changeArt(!classic);
   cover.setAttribute('data-cover','river');
-  cover.append(painting);
-  // The first scene stays under the others while they decode, or if one fails.
-  for(const name of ['winter-beacon','red-fleet','spring-town']){
-   const slide=openingArt(name,'cover-painting cover-slide');
-   // Follow the actual crossfades, including repeat cycles on slower starts.
-   slide.onanimationstart=slide.onanimationiteration=()=>{
-    if(dismissed||classic||cover.getAttribute('data-motion')!=='animated')return;
-    chibiSlide=name==='red-fleet'?slide:null;
-    render();
-   };
-   cover.append(slide);
-  }
+  cover.append(painting);loadPainting(painting,initial[0]);
   const footer=element('footer','loading-cover-footer');message=element('p','loading-cover-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');slot=element('div','loading-cover-status-slot');
   startButton=element('button','loading-cover-start');startButton.id='game-loading-start';startButton.type='button';startButton.hidden=true;startButton.disabled=true;startButton.onclick=enterGame;
   const audioControls=element('div','loading-cover-audio');soundButton=element('button','loading-cover-sound');soundButton.id='game-loading-sound';soundButton.type='button';soundButton.onclick=toggleMusic;
@@ -357,6 +359,6 @@
   if(pendingPanel){attachStatus(pendingPanel);pendingPanel=null;}
   prepareAudio();render();checkReady();
  }
- root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,episodeArt,setScenarios,whenEntered:()=>entered});
+ root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,openingArt,episodeArts,setScenarios,whenEntered:()=>entered});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window);

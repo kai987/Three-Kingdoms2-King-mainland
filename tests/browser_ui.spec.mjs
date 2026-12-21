@@ -333,20 +333,24 @@ test('pixel loading cover animates, plays the original title and waits for Start
   }
   await expect(page.locator('#begin')).toHaveCount(0);
   await expect(cover).toHaveAttribute('data-cover','river');
-  const paintings=cover.locator('.cover-painting');
-  await expect(paintings).toHaveCount(4);
-  await expect.poll(()=>paintings.evaluateAll(nodes=>nodes.every(n=>n.complete&&n.naturalWidth>1200))).toBe(true);
-  const opacity=await cover.locator('.cover-slide').evaluateAll(slides=>[0,5250,7000,13000,19000,24000,31000].map(ms=>
-   slides.map(el=>{
-    const [animation]=el.getAnimations();animation.currentTime=ms;
-    return Number(getComputedStyle(el).opacity);
-   })));
-  expect(opacity).toEqual([[0,0,0],[0.5,0,0],[1,0,0],[0,1,0],[0,0,1],[0,0,0],[1,0,0]]);
+  const firstPainting=cover.locator('.cover-painting').first();
+  await expect(firstPainting).toHaveAttribute('src',/\/zhang-jiao\.webp$/);
+  await expect.poll(()=>firstPainting.evaluate(n=>n.complete&&n.naturalWidth>1200)).toBe(true);
+  const second=cover.locator('.history-slide').first();
+  await expect(second).toHaveAttribute('src',/\/184-02\.webp$/);
+  const opacity=await second.evaluate(el=>{
+   const [fade]=el.getAnimations();
+   fade.pause();
+   return [0,750,1500].map(ms=>{fade.currentTime=ms;return Number(getComputedStyle(el).opacity);});
+  });
+  expect(opacity).toEqual([0,0.5,1]);
+  await expect(cover.locator('.loading-cover-scenario')).toHaveText('184年・黃巾起義');
   await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(cover.locator('.cover-slide').first()).toHaveCSS('opacity','0');
+  await expect(cover.locator('.history-slide')).toHaveCount(0);
+  await expect(cover.locator('.loading-cover-scenario')).toContainText('張角');
   await page.emulateMedia({reducedMotion:'no-preference'});
   await expect(cover.locator('.loading-cover-march')).toHaveCount(0);
-  await page.screenshot({path:testInfo.outputPath('river-dusk.png')});
+  await page.screenshot({path:testInfo.outputPath('zhang-jiao.png')});
   await page.locator('#cover-switch').click();
   await expect(cover).toHaveAttribute('data-cover','classic');
   await expect(cover.locator('.loading-cover-map')).toBeEmpty();
@@ -5114,14 +5118,15 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
 
 test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a save',async({page},testInfo)=>{
  await opening(page);
- for(const [scenario,art] of [['200-01','baima'],['208-10','changban'],['215-08','xiaoyao'],['219-07','white-robes'],['221-07','yiling'],['227-02','eight-formations'],['234-02','wooden-ox'],['249-01','ganlu'],['207-09','longzhong']]){
+ for(const [scenario,art] of [['184-02','zhang-jiao'],['184-02','changshe'],['184-02','guangzong'],['196-06','spring-town'],['207-09','winter-beacon'],['208-10','river-dusk'],['208-10','red-fleet'],['200-01','baima'],['208-10','changban'],['215-08','xiaoyao'],['219-07','white-robes'],['221-07','yiling'],['227-02','eight-formations'],['234-02','wooden-ox'],['249-01','ganlu'],['207-09','longzhong']]){
   await page.locator('#scenario').selectOption('mainland'+scenario);
-  const preview=page.locator(`#scenario-scene img[src$="/history/${art}.webp"]`);
+  const card=page.locator(`.scenario-scene[data-art="${art}"]`);
+  const preview=card.locator('img');
   const dimensions=locator=>locator.evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight];});
   expect(await dimensions(preview)).toEqual([1672,941]);
   await expect(page.locator('#scenario-cover img')).toHaveAttribute('src',new RegExp('/history/'+scenario+'[.]webp$'));
-  await page.locator('#scenario-scene').click();
-  expect(await dimensions(page.locator(`.scenario-art-full[src$="/history/4k/${art}.webp"]`))).toEqual([3840,2160]);
+  await card.click();
+  expect(await dimensions(page.locator(`.scenario-art-full[src$="/4k/${art}.webp"]`))).toEqual([3840,2160]);
   await page.locator('#dialog [data-cancel]').click();
  }
  await page.locator('#difficulty').selectOption('easy');

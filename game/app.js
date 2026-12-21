@@ -811,8 +811,9 @@ function selectFaction(){
   const scenarioExtra=`${meta.story_note_i18n?.['zh-Hant']?`<p>${escapeHtml(meta.story_note_i18n['zh-Hant'])}</p>`:''}${meta.official_same_date_title?`<p>同年月官方剧本：${escapeHtml(meta.official_same_date_title['zh-Hant'])}。</p>`:''}${meta.scope_note?`<p>${escapeHtml(meta.scope_note)}</p>`:''}${chronology?`<details class="chronology-exceptions"><summary>人物年代例外</summary><p>以下个别年代修订仅适用于本剧本。游戏设定不等同史实。</p><ul>${chronology}</ul></details>`:''}`;
   const lifespanOptions=Object.entries(lifespanLabels).map(([id,labels])=>
    `<option value="${id}" data-l10n-native="${GameI18n.locale}" ${campaignLifespan===id?'selected':''}>${labels[GameI18n.locale==='ja'?1:0]}</option>`).join('');
-  const art=globalThis.GameLoadingCover?.historicalArt?.(base);
-  const episode=globalThis.GameLoadingCover?.episodeArt?.(base);
+  const opening=globalThis.GameLoadingCover?.openingArt?.(base);
+  const art=opening?.url;
+  const episodes=globalThis.GameLoadingCover?.episodeArts?.(base)??[];
   const banner=art?`<button type="button" id="scenario-cover">
     <img alt="" decoding="async" src="${escapeHtml(art)}">
     <span>${battleText('放大封面','表紙を拡大')} <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
@@ -820,7 +821,7 @@ function selectFaction(){
   const content=`<div class="setup-content"><div class="setup-fields">
   <label class="field setup-scenario" for="scenario">选择剧本<select id="scenario">${options}</select></label>
   ${banner}
-  ${episode?`<button type="button" id="scenario-scene"><img alt="" decoding="async" src="${escapeHtml(episode.url)}"><span>${battleText(...episode.title)}</span></button>`:''}
+  ${episodes.map(episode=>`<button type="button" class="scenario-scene" data-art="${episode.key}"><img alt="" decoding="async" src="${escapeHtml(episode.url)}"><span>${battleText(...episode.title)}</span></button>`).join('')}
   <label class="field" for="difficulty">游戏难度<select id="difficulty">${['easy','normal','hard'].map(id=>`<option value="${id}" ${campaignDifficulty===id?'selected':''}>${difficultyName(id)}</option>`).join('')}</select></label>
   <label class="field" for="lifespan">${battleText('武將壽命','武将の寿命')}<select id="lifespan" aria-describedby="lifespan-help">${lifespanOptions}</select></label></div>
   ${catalogSummary}
@@ -861,8 +862,8 @@ function selectFaction(){
     enlarged.onerror=()=>{enlarged.onerror=null;enlarged.src=small;link.hidden=true;};
    };
   }
-  if(art)bindPainting($('#scenario-cover'),base.title,art,GameLoadingCover.historicalArt(base,true));
-  if(episode)bindPainting($('#scenario-scene'),battlePlain(...episode.title),episode.url,GameLoadingCover.episodeArt(base,true).url);
+  if(art)bindPainting($('#scenario-cover'),Array.isArray(opening.title)?battlePlain(...opening.title):opening.title,art,GameLoadingCover.historicalArt(base,true));
+  for(const episode of episodes)bindPainting($(`[data-art="${episode.key}"]`),battlePlain(...episode.title),episode.url,episode.large);
   if(observerEntry)$('#setup-summary').insertAdjacentHTML('afterend',`<p id="observation-help" class="small">${battleText('觀戰可暫停接管勢力，下令後交還 AI。','一時停止して勢力を操作し、AIに戻せます。')}</p>`);
   const refreshPreview=(id=setupPreview.faction,focus=setupPreview.focus)=>{
    setPreviewFaction(id,focus);
