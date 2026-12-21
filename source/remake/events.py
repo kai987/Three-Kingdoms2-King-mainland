@@ -666,7 +666,16 @@ def validate(campaign, state):
             if isinstance(value, dict):
                 # Only aftershock loss rows carry two additional integer fields.
                 limit = 12 if depth == 2 and row['kind'] == 'earthquake' and 'aftershock' in row['details'] else 10
-                return len(value) <= limit and all(isinstance(k, str) and len(k) <= 80 and value_ok(v, depth+1) for k, v in value.items())
+                if len(value) > limit:
+                    return False
+                if depth == 1 and row['kind'] == 'earthquake' and value is row['details'].get('origin'):
+                    # Latitude is signed in hundredths of a degree. The exact origin
+                    # is checked against the seeded shock below, including its sign.
+                    lat = value.get('lat')
+                    if type(lat) is not int or not -9000 <= lat <= 9000:
+                        return False
+                    value = {k: v for k, v in value.items() if k != 'lat'}
+                return all(isinstance(k, str) and len(k) <= 80 and value_ok(v, depth+1) for k, v in value.items())
             return False
         event_details = row['details']
         if row['kind'] == 'battle_result' and 'experience' in event_details:

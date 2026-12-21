@@ -5,7 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from remake import canals, coastal_passage, diplomacy, linked_weather, refugees, regional_hazards
-from remake import road_disasters, seismic_recovery, world_sites
+from remake import events, road_disasters, seismic_belts, seismic_recovery, world_sites
 from remake.errors import GameError
 from remake.session import CampaignSession
 
@@ -109,6 +109,87 @@ class SeasonalWeather(TestCase):
         for version,world in ((18,True),(19,False)):
             old = start(seed=1164,version=version,world=world)
             self.assertFalse(any('kyushu' in q['event'] for q in old.view()['catalog']['map_earthquakes']))
+
+    def test_each_world_belt_can_be_saved_at_the_scenario_opening(self):
+        # Choose real first-slot shocks so that adding another belt requires
+        # a reproducible event, not just a nonzero calendar frequency.
+        seeds = dict(tianshan=38, java=301, sunda=342, kyushu=392, nankai=646,
+                     sagaing=907, himalaya=1842, kinki=2354)
+        self.assertEqual(set(seeds), {belt.key for belt in seismic_belts.WORLD_BELTS})
+        s = CampaignSession([ROOT/'game/data/campaigns/208-10.json'], record_journal=False)
+        for belt, seed in seeds.items():
+            with self.subTest(belt=belt):
+                s.command('new', dict(faction='observer', seed=seed, full_world=True,
+                                      disaster_rules_version=19), s.revision)
+                rows = s.game.state.extension['events']['items']
+                self.assertEqual(sum(r['kind'] == 'earthquake' and r['details']['event'] == 'belt-208-' + belt
+                                     for r in rows), 1)
+                reload_game(self, s)
+
+    def test_chibi_turn_62_validates_both_hemispheres(self):
+        # Exercise just the disaster phase here. Full observer replay starts
+        # from October 208 in the standalone acceptance script.
+        s = start(seed=2026)
+        state = s.game.state
+        state.year, state.month, state.day = road_disasters.date_at(state, 62)
+        state.turn = 62
+        state.extension[road_disasters.POOL]['settled_turn'] = 61
+        self.assertEqual((state.year, state.month, state.day), (210, 6, 11))
+        with patch.object(road_disasters, '_impacts', wraps=road_disasters._impacts) as impacts:
+            road_disasters.settle(s.game, state)
+            road_disasters.settle(s.game, state)
+            events.validate(s.game, state)
+            self.assertEqual(impacts.call_count, 1)
+        reports = [r['details'] for r in state.extension['events']['items']
+                   if r['kind'] == 'earthquake' and r['turn'] == 62]
+        self.assertCountEqual([(d['event'], d['origin']['lat']) for d in reports],
+                              [('belt-210-fenwei', 3931), ('belt-210-sunda', -765)])
+
+    def test_southern_latitude_survives_turn_commit_and_reload(self):
+        # Deterministic October 208 world calendars. Sunda also has an aftershock.
+        for seed, belt, latitudes in ((378, 'sunda', [-554, -556]), (2651, 'java', [-660])):
+            with self.subTest(belt=belt):
+                s = start(seed=seed)
+                for turn, latitude in enumerate(latitudes, start=2):
+                    revision = s.revision
+                    s.command('observe_turn', {}, revision)
+                    self.assertEqual((s.game.state.turn, s.revision), (turn, revision + 1))
+                    rows = [r for r in s.game.state.extension['events']['items']
+                            if r['kind'] == 'earthquake' and r['turn'] == turn
+                            and r['details']['event'].startswith('belt-208-' + belt)]
+                    report, = rows
+                    self.assertEqual(report['details']['origin']['lat'], latitude)
+                    self.assertEqual('aftershock' in report['details'], turn == 3)
+                    snapshot = s.export_save(compact=True)
+                    road_disasters.settle(s.game, s.game.state)
+                    s.view()
+                    self.assertEqual(s.export_save(compact=True), snapshot)
+                    with self.assertRaises(GameError):
+                        s.command('observe_turn', {}, revision)
+                    reload_game(self, s)
+                    self.assertEqual(s.export_save(compact=True), snapshot)
+
+    def test_southern_latitude_does_not_relax_other_event_fields(self):
+        from remake.campaign import digest
+
+        s = start(seed=378)
+        s.command('observe_turn', {}, s.revision)
+        original = s.export_save()
+        revision = s.revision
+        for key, value in (('lat', -555), ('lat', -9001), ('lat', -554.0), ('lat', True),
+                           ('depth', -14), ('lon', -1), ('major', -1)):
+            with self.subTest(key=key, value=value):
+                save = deepcopy(original)
+                rows = save['state']['extension']['events']['items']
+                report, = [r for r in rows if r['kind'] == 'earthquake'
+                           and r['details']['event'] == 'belt-208-sunda']
+                report['details']['origin'][key] = value
+                del save['checksum']
+                save['checksum'] = digest(save)
+                with self.assertRaises(GameError):
+                    s.load_save(save, revision)
+                self.assertEqual(s.revision, revision)
+                self.assertEqual(s.export_save(), original)
 
     def test_dry_intervals_and_opposite_monsoon_seasons(self):
         self.assertEqual(world_sites.SITES.keys(),linked_weather.CLIMATE.keys())
