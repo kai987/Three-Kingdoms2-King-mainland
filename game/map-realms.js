@@ -286,6 +286,66 @@
   return path;
  }
 
+ // A diagonal step in the terrain search or resampling at a frontier can
+ // leave slivers detached from the district seat. Work only on the display
+ // partition, never the transit partition. Keep true offshore islands.
+ function joinFragments(grid,zones,sites,coreCount=sites.length){
+  const {width:w,step}=grid,offsets=[-1,1,-w,w];
+  const seen=new Uint8Array(zones.length),queue=new Int32Array(zones.length);
+  let end=0;
+  for(const [i,[,x,y]] of sites.entries()){
+   const p=Math.floor(y/step)*w+Math.floor(x/step);
+   if(zones[p]===i+1){seen[p]=1;queue[end++]=p;}
+  }
+  // Remove one-cell spurs with a clear majority across their shared edges.
+  // Never move a seat, move land into water or edit the compiled atlas runs.
+  for(let p=w;p<zones.length-w;p++){
+   const id=zones[p];
+   if(!id||id>coreCount||seen[p]||p%w===0||p%w===w-1)continue;
+   const l=zones[p-1],r=zones[p+1],t=zones[p-w],b=zones[p+w];
+   const vote=l===r&&(l===t||l===b)?l:t===b&&(t===l||t===r)?t:0;
+   if(vote)zones[p]=vote;
+  }
+  for(let head=0;head<end;head++){
+   const p=queue[head],x=p%w;
+   for(const d of offsets){
+    if((!x&&d===-1)||(x===w-1&&d===1))continue;
+    const q=p+d;
+    if(!seen[q]&&zones[q]===zones[p]){seen[q]=1;queue[end++]=q;}
+   }
+  }
+  // Grow from anchored neighbours only. Unreachable islands retain their
+  // existing assignment. No propagation across open sea or blank terrain.
+  for(let head=0;head<end;head++){
+   const p=queue[head],x=p%w;
+   for(const d of offsets){
+    if((!x&&d===-1)||(x===w-1&&d===1))continue;
+    const q=p+d;
+    if(!seen[q]&&zones[q]&&zones[q]<=coreCount){
+     zones[q]=zones[p];seen[q]=1;queue[end++]=q;
+    }
+   }
+  }
+ }
+
+ // The shoreline mask has tiny closed voids after rasterisation. Bridge
+ // these for SVG ink only. They must never contribute area or carry orders.
+ function districtTrace(grid,zones,count){
+  const w=grid.width,ink=zones.slice(),limit=8;
+  const pixels=new Set();
+  for(let p=w;p<zones.length-w;p++){
+   if(ink[p]||!ink[p-1]||!ink[p-w])continue;
+   pixels.clear();pixels.add(p);
+   for(const q of pixels){
+    const x=q%w;
+    if(!x||x===w-1||q<w||q>=ink.length-w||pixels.size>limit){pixels.clear();break;}
+    for(const n of [q-1,q+1,q-w,q+w])if(!ink[n])pixels.add(n);
+   }
+   for(const q of pixels)ink[q]=ink[p-1];
+  }
+  return trace({...grid,exclusive:true},ink,count);
+ }
+
  // Reproject each mainland cell lookup once per relief grid. A single
  // zone per cell feeds borders, fill, names and population in full-world mode.
  function worldLookup(grid,extent){
@@ -309,10 +369,13 @@
    for(let j=0;j<runs.length;j+=2){
     const start=runs[j],end=runs[j+1];
     zones.fill(i+1,start,end);
-    for(let p=start;p<end;p++)if(!costs[p])costs[p]=1;
+    costs.fill(1,start,end);
    }
   });
   const grid={width,height,step,costs,atlas:true,exclusive:true};
+  const water=globalThis.GameWorldChart.water||[];
+  for(let j=0;j<water.length;j+=2)costs.fill(3,water[j],water[j+1]);
+  joinFragments(grid,zones,sites,core.areas.size);
   const totals=new Float64Array(sites.length);
   for(let row=0;row<height;row++){
    const km2=111.195**2*4/(26*30)*Math.cos((50-(2*row+1)/30)*Math.PI/180);
@@ -320,7 +383,7 @@
   }
   const areas=new Map(sites.map(([id],i)=>[id,Math.round(totals[i])]));
   const provinces=sites.map(([id])=>globalThis.GameMapAdministration?.provinces[id]??id);
-  const mesh=trace(grid,zones,sites.length);
+  const mesh=districtTrace(grid,zones,sites.length);
   return {...mesh,areas,grid,zones,provinces,provincePath:provinceLines(mesh.edges,provinces)};
  }
 
@@ -341,7 +404,8 @@
    const signature=JSON.stringify(survey);
    if(signature!==key){
     const zones=partition(grid,survey,surveyHints(grid,survey));
-    const mesh=trace(grid,zones,survey.length);
+    if(grid.cellKm2)joinFragments(grid,zones,survey);
+    const mesh=grid.cellKm2?districtTrace(grid,zones,survey.length):trace(grid,zones,survey.length);
     const provinces=survey.map(([id])=>globalThis.GameMapAdministration?.provinces[id]);
     result={...mesh,zones,grid,areas:landAreas(grid,zones,survey),provinces,
      provincePath:provinceLines(mesh.edges,provinces)};

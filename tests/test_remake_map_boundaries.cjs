@@ -37,6 +37,9 @@ for(const name of fs.readdirSync(root+'data/campaigns').filter(f=>/^\d.*\.json$/
  }
  for(const [i,[key,x,y]] of sites.entries()){
   assert.equal(m.zones[R.seed(grid,x,y)],i+1,key);
+  // Each regional district has one outline. Closed pinholes and isolated
+  // diagonal cells (notably Badong and Pingyuan) used to add extra rings.
+  assert.match(m.paths[i],/^M[^MZ]+Z$/,name+' '+key);
   assert(cells[i]>0);
   assert.equal(m.areas.get(key),Math.round(cells[i]*grid.cellKm2));
   if(old[i]!==cells[i])result.changed++;

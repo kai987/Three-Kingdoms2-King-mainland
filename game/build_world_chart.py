@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import zlib
 
 import cv2
 import numpy as np
-from scipy.ndimage import distance_transform_edt
+from scipy.ndimage import binary_fill_holes, distance_transform_edt, find_objects, label
 from scipy.spatial import cKDTree
 
 from geographic_routes import cells, endpoints, parse, route, sea_mask
@@ -179,7 +180,65 @@ def atlas_routes(places,land):
     return result
 
 
-def districts(land):
+def mainland_mask(atlas, shape):
+    """Match worldLookup's cell centres, without assuming any scenario owners."""
+    from geographic_grid import forward
+    runs = np.frombuffer(b64decode(atlas['districts']), dtype='u1')
+    core = np.repeat(runs >> 6, (runs & 63)+1).reshape(512,676)
+    y,x = np.indices(shape)
+    coords = np.stack((72+(2*x+1)/26, 50-(2*y+1)/30), axis=-1)
+    u,v = np.moveaxis((forward(coords)//2).astype(int),-1,0)
+    inside = (u>=0)&(u<676)&(v>=0)&(v<512)
+    return inside & (core[v.clip(0,511),u.clip(0,675)]>0)
+
+
+def join_districts(owner, pins, mainland, surface):
+    """Repair seams on the shared lattice, before generating the exclusive runs."""
+    claimed = owner >= 0
+    footprint = claimed | mainland
+    # Close interior gaps only. Do not expand into open frontier or across sea.
+    gaps = binary_fill_holes(footprint) & ~footprint & surface
+    # Keep real islands. A split on the same connected land is a clipping
+    # artefact unless the piece contains its own seat.
+    masses,_ = label((footprint & surface) | gaps)
+    for i,window in enumerate(find_objects(owner+1)):
+        board = owner[window]
+        parts,n = label(board==i)
+        if n<=1:
+            continue
+        y,x = pins[i]
+        home = parts[y-window[0].start,x-window[1].start]
+        split = (board==i) & (parts!=home) & (masses[window]==masses[y,x])
+        board[split] = -1
+        gaps[window] |= split & ~mainland[window]
+    # Grow one edge at a time. A nearest point across a strait is ineligible.
+    while gaps.any():
+        adjacent = cv2.dilate(owner,cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3)))
+        take = gaps & (adjacent>=0)
+        if not take.any():
+            break
+        owner[take] = adjacent[take]
+        gaps[take] = False
+
+    # Trim single-cell tips between named districts. A vote for the core
+    # (-1) is valid only on the mainland, never along an unclaimed coast.
+    edge = np.pad(np.where((owner<0) & ~mainland,-2,owner),1,constant_values=-2)
+    pinned = set(pins)
+    for y,x in zip(*np.where(owner>=0)):
+        if (y,x) in pinned:
+            continue
+        a,b = edge[y+1,x],edge[y+1,x+2]
+        c,d = edge[y,x+1],edge[y+2,x+1]
+        vote = a if a==b and a in (c,d) else c if c==d and c in (a,b) else -2
+        if vote>=0 or (vote==-1 and mainland[y,x]):
+            edge[y+1,x+1] = owner[y,x] = vote
+
+
+def intervals(mask):
+    return np.flatnonzero(np.diff(np.r_[False,mask.ravel(),False])).tolist()
+
+
+def districts(atlas):
     # Player and observer render the same exclusive land claims.
     rows=json.loads((ROOT/'map-history-data.js').read_text().split('=',1)[1].split(';')[0])
     by_id={r['id']:r for r in rows if r['region'] not in ('C','A','Q')}
@@ -197,31 +256,36 @@ def districts(land):
     import re
     keys=list(by_id)
     owner=np.full((900,936),-1,dtype=np.int16)
+    # The art alpha cuts out inland water. The routing relief distinguishes
+    # inland water (bit 7) from open sea (zero), including at river mouths.
+    terrain=np.frombuffer(zlib.decompress((ROOT/'map-source/road-relief.zlib').read_bytes()),'u1').reshape(owner.shape)
+    surface=terrain!=0
+    pins=[]
     distance=np.full(owner.shape,np.inf)
-    mask=np.zeros(land.shape,'uint8')
+    mask=np.zeros((1800,1872),'uint8')
     for i,k in enumerate(keys):
         # The satellite seats share the parent polygon.
         r=by_id[{'halin':'pyu','ksetra':'pyu','oceo':'funan'}.get(k,k)]
         pts=np.array(re.findall(r'(-?[\d.]+),(-?[\d.]+)',r['d']),float)
         mask.fill(0)
         cv2.fillPoly(mask,[np.rint(pts).astype('int32')],1)
-        # A town can straddle a one-cell river bank (e.g. Mathura).
-        # Preserve its occupied bank without filling the surrounding channel.
         u,v=to_xy(by_id[k]['ll'])
-        cells=mask[1::2,1::2] & land[1::2,1::2]
-        cells[int(v//2),int(u//2)]=1
+        cells=mask[1::2,1::2] & surface
+        pins.append((int(v//2),int(u//2)))
+        assert surface[pins[-1]], k
+        cells[pins[-1]]=1
         y,x=np.where(cells)
         delta=(2*x+1-u)**2+(2*y+1-v)**2
         take=delta<distance[y,x]
         owner[y[take],x[take]]=i
         distance[y[take],x[take]]=delta[take]
+    join_districts(owner,pins,mainland_mask(atlas,owner.shape),surface)
     out={}
     for i,k in enumerate(keys):
-        runs=np.flatnonzero(np.diff(np.r_[False,owner.ravel()==i,False]))
-        if not len(runs):
-            raise ValueError('No land for '+k)
-        out[k]=runs.tolist()
-    return out
+        if owner[pins[i]]!=i or not np.any((owner==i)&(terrain<128)):
+            raise ValueError('Invalid district for '+k)
+        out[k]=intervals(owner==i)
+    return out,intervals((owner>=0)&(terrain>=128))
 
 
 if __name__=='__main__':
@@ -230,7 +294,8 @@ if __name__=='__main__':
     places=sites()
     land=cv2.imread(str(ROOT/'assets/map-wide-land.png'),-1)[:,:,3]>127
     routes=atlas_routes(places,land)
-    chart=dict(coast=coastlines,sites={k:v[3:5] for k,v in places.items()},districts=districts(land))
+    claims,water=districts(original)
+    chart=dict(coast=coastlines,sites={k:v[3:5] for k,v in places.items()},districts=claims,water=water)
     outputs={
         ROOT/'world-chart.js':'globalThis.GameWorldChart='+json.dumps(chart,ensure_ascii=False,separators=(',',':'))+';\n',
         ROOT.parent/'source/remake/world_sites.py':'"""Generated by game/build_world_chart.py. Coordinates in degrees."""\nSITES = '+repr(places)+'\nROUTES = '+repr(routes)+'\n',

@@ -144,14 +144,32 @@ for(const [i,c] of context.active.entries()){
  assert.equal(mesh.zones[Math.floor(y/2)*936+Math.floor(x/2)],i+1,c.id);
 }
 const painted=new Uint8Array(mesh.zones.length);
+let wet=0;
 for(const [key,runs] of Object.entries(GameWorldChart.districts)){
  const zone=context.active.findIndex(c=>c.id===key)+1;
  assert(zone>0);
  for(let i=0;i<runs.length;i+=2)for(let j=runs[i];j<runs[i+1];j++){
   assert.equal(painted[j]++,0,key);
   assert.equal(mesh.zones[j],zone,key);
+  assert(relief[j]>0,'open sea '+key);
+  assert.equal(mesh.grid.costs[j]===3,relief[j]>=128,key);
+  if(relief[j]>=128)wet++;
  }
 }
+assert(wet>3000,'river and lake cells need a district, but must not add farmland');
+const area=new Float64Array(context.active.length);
+for(const [p,zone] of mesh.zones.entries()){
+ if(!zone||mesh.grid.costs[p]===3)continue;
+ const lat=50-(2*Math.floor(p/936)+1)/30;
+ area[zone-1]+=111.195**2*4/(26*30)*Math.cos(lat*Math.PI/180);
+}
+for(const [i,{id}] of context.active.entries()){
+ assert.equal(population.byId.get(id).area,Math.round(area[i]),id);
+}
+for(const id of ['xiping','liangshao','huangzhong','east_xianbei','yuyang','shanggu','xiyu','dunhuang','mathura']){
+ assert.match(mesh.paths[context.active.findIndex(c=>c.id===id)],/^M[^MZ]+Z$/,id);
+}
+assert.equal(context.active[mesh.zones[115*936+576]-1]?.id,'east_xianbei','gap north of Yuyang');
 for(const r of [...pack.regional_roads,...pack.sea_routes,...pack.archived_roads]){
  assert.equal(r.bridge_days,GameLandChart.bridges[r.id]?.length||0,r.id);
 }
