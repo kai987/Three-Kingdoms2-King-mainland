@@ -342,6 +342,10 @@
   const shell=element('div','loading-cover-shell'),heading=element('header','loading-cover-heading'),title=element('h1','loading-cover-title');title.id='game-loading-title';
   mapLayer=element('div','loading-cover-map');mapLayer.setAttribute('aria-hidden','true');
   title.append(element('span','loading-cover-name','三國志'),element('span','loading-cover-number','Ⅱ'));
+  // The two text spans remain the accessible title and the fallback for a failed image.
+  const brush=image('/assets/ui20/title.webp','court-title-art');
+  brush.onload=()=>title.setAttribute('data-brush','ready');
+  title.append(brush);
   subtitle=element('p','loading-cover-subtitle');scenario=element('p','loading-cover-scenario');
   description=element('p','loading-cover-description');description.id='game-loading-description';heading.append(title,subtitle,scenario,description);
   const stage=element('div','loading-cover-stage');stageNode=stage;stage.setAttribute('aria-hidden','true');
