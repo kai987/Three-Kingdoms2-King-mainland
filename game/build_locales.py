@@ -105,6 +105,8 @@ def build(output=HERE / 'locales/zh-hant.json'):
     first['phrases'].update({'刘辟': '劉辟', '钟会': '鍾會', '钟繇': '鍾繇',
                               '于吉': '于吉', '范疆': '范疆', '范强': '范強'})
     first['phrases']['于夫罗'] = '於夫羅'
+    # Jiang Wei's alternative at Luogu refers to a valley passage.
+    first['phrases']['谷道'] = '谷道'
     for stage in (first, second):
         for field in ('phrases', 'characters'):
             stage[field] = dict(sorted(stage[field].items()))

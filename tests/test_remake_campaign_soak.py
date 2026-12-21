@@ -154,6 +154,32 @@ class CampaignSoakTests(unittest.TestCase):
                 initial['reserves']+sum(before['state']['officers'][str(i)]['troops'] for i in ids))
             self.assertTrue(all(0 <= replay.game.state.officers[i].troops <= OFFICER_TROOP_CAP for i in ids))
 
+    def test_han_defence_pays_for_a_real_truce_only_after_losing_a_third(self):
+        catalog = soak.Catalog(ROOT/'game/data/campaigns/184-02.json')
+        with using_backend('python'):
+            replay = soak.Replay(catalog, 'han', 2026, 'python')
+            replay.administer()
+            state = replay.game.state
+            count = sum(c.owner == 'han' for c in state.cities.values())
+            before = replay.game.export_save()
+            # Vary only the reference size, keeping the real campaign intact.
+            threshold = (3 * count + 1) // 2
+            replay.seek_truce(threshold - 1)
+            self.assertEqual(replay.game.export_save(), before)
+            books = soak.command_books.remaining(state, 'han')
+            gold = {key: c.gold for key, c in state.cities.items()}
+            replay.seek_truce(threshold)
+            self.assertEqual(replay.commands['diplomacy'], 1)
+            payload = replay.recent_commands[-1]['payload']
+            self.assertEqual(payload['action'], 'truce')
+            after = replay.game.state
+            payer = after.cities[payload['city']]
+            self.assertEqual(gold[payer.id] - payer.gold, soak.dynamic_diplomacy.COMPENSATION)
+            self.assertGreaterEqual(payer.gold, 500)
+            self.assertEqual(sum(gold.values()), sum(c.gold for c in after.cities.values()))
+            self.assertEqual(soak.command_books.remaining(after, 'han'), books - soak.command_books.cost('diplomacy'))
+            replay.restore()
+
     def test_faction_offices_choose_from_all_cities_in_the_real_184_opening(self):
         catalog = soak.Catalog(ROOT/'game/data/campaigns/184-02.json')
         with using_backend('python'):

@@ -725,9 +725,10 @@ test('new campaigns select the latest experiments and localize the observer tran
  await expect(ledger.locator('summary')).toHaveText('輸送統籌',{useInnerText:true});
  if(!await ledger.locator('tbody tr').count()){
   await page.locator('#observer-step').click();
-  await tacticalDismiss(page);
  }
  await expect(ledger.locator('tbody tr')).not.toHaveCount(0,{timeout:120_000});
+ await waitIdle(page);
+ await tacticalDismiss(page);
  const saved=await tacticalSave(page);
  assertCurrentRules(saved);
  expect(saved.state.extension.transport_coordination.features.pagination).toBe(true);
@@ -778,8 +779,9 @@ test('city intelligence shows the development figures and uses the map name for 
  await closeDialog(page);
  await expect(page.locator(`#setup-summary [data-setup-faction-base="${city}"]`)).toHaveText(await mapLabel());
 
- // The personnel report uses an earlier dispatch policy. Load that real campaign.
- await loadLegacyCampaign(page,{ai_logistics_strategy_version:undefined,transport_coordination_rules_version:undefined},'observer');
+ // With dynamic diplomacy seed 3 produces a real Longxi personnel report
+ // on turn 4 under the earlier dispatch policy. No report is injected.
+ await loadLegacyCampaign(page,{seed:3,ai_logistics_strategy_version:undefined,transport_coordination_rules_version:undefined},'observer');
  await waitIdle(page);
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','paused');
  await tacticalControl(page,'observer-toggle');
@@ -940,6 +942,12 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  const speedControl=await speed.elementHandle();
  await speed.selectOption('slow');
  await expectNextAfter(3600,openingTurn);
+ // The Yellow Turban chapter pauses autoplay until it is acknowledged.
+ await page.clock.runFor(16);
+ const chapter=page.locator('#event-dialog [data-event-kind="historical_arc_scarves"]');
+ await expect(chapter).toBeVisible();
+ await chapter.locator('[data-event-next]').press('Enter');
+ await expect(page.locator('#event-dialog')).toBeHidden();
  await readCityCounts(await tacticalSave(page));
  expect(await speed.evaluate((node,original)=>node===original,speedControl)).toBe(true);
  await speedControl.dispose();
@@ -3226,7 +3234,7 @@ test('map march preview shows the downstream route and a usable detour against a
  await start('mainland188-06','han_sui','jincheng');
  await clickCityCommand(page,'depart');
  await cityJump.selectOption('shuofang');
- await expect(preview.locator('[data-march-reason="foreign_territory"]')).toContainText(/隴西.*南安.*同盟/);
+ await expect(preview.locator('[data-march-reason="foreign_territory"]')).toContainText(/隴西.*南安.*沒有通行權，無法借道/);
  await expect(preview.locator('[data-march-option]')).toHaveCount(0);
  await expect(page.locator('#continue-map-departure:enabled')).toHaveCount(0);
  // The player can still attack the faction that controls this stretch.
@@ -3371,7 +3379,7 @@ test('a stale local API menu warns without restarting or changing its campaign',
   const response=await route.fetch();
   const prefix=`'use strict';\n(() => {
    const original=window.fetch.bind(window);
-   const excluded=new Set(['mainland198-03','mainland202-06','mainland211-07-tongguan','mainland215-08']);
+   const excluded=new Set(['mainland198-03','mainland202-06','mainland211-07-tongguan','mainland215-08','mainland279-11']);
    window.fetch=async function(input,settings={}){
     const result=await original(input,settings);
     const path=typeof input==='string'?input:new URL(input.url,location.href).pathname;
@@ -4911,8 +4919,9 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?142:updates.length);
+ expect(result).toHaveLength(fullInventory?199:updates.length);
  if(fullInventory){
+  expect(result.filter(([path])=>path.includes('/historical-arc-'))).toHaveLength(56);
   const scenes=['earthquake','road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-first-mission','historical-runan-cao-ren','historical-runan-second-mission',
    'historical-runan-gong-du-joins','historical-runan-cai-yang-defeated',

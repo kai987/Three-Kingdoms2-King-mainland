@@ -300,6 +300,13 @@ def _offer(campaign, state, city, row, reason):
                   offered_month=m, expires_month=m + RULES['candidate_months'])
     row['candidate'] = person
     row['misses'] = 0
+    if reason == 'opening' and 'events' in state.extension:
+        # Large realms can fill the journal with offers before the first
+        # render. Keep prior disaster receipts and the campaign introduction.
+        # Every candidate remains available in the city, including overflow.
+        from .events import LIMIT
+        if len(state.extension['events']['items']) >= LIMIT:
+            return
     _emit(campaign, state, 'staff_candidate', city, person=person, reason=reason)
 
 

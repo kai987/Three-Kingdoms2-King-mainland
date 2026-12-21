@@ -75,7 +75,15 @@ def _due(game, state):
     if (state is None or state.phase != 'city'
             or (game.catalog.data.get('main_scenario') or {}).get('group') == 'if'):
         return ()
-    return BY_MONTH.get(state.year*12 + state.month-1, ())
+    due = BY_MONTH.get(state.year*12 + state.month-1, ())
+    if due:
+        # These decisions and dynamic diplomacy shipped together. The latter
+        # is the persisted opening marker. Never start a new chain in an old
+        # save, but honour choices already recorded by a development build.
+        from . import diplomacy
+        if not diplomacy.modern(state) and STORIES.keys().isdisjoint(state.extension.get(RECEIPTS, {})):
+            return ()
+    return due
 
 
 def _parent_ok(s, receipts, choices, catalog):

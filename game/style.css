@@ -1917,6 +1917,9 @@ body #map-menu.topbar{background:linear-gradient(105deg,#102c28,#1d433d);border:
 body #map-menu.topbar h1{font-family:'Songti TC','Yu Mincho',serif;font-weight:700;color:#fadd9e}
 body #map-menu.topbar .journal{background:#102c28;color:#f6eacb;border:1px solid #bb9c6366}
 body #map-menu.topbar :is(#date,.journal-heading,.journal-heading h2){color:#e8ce96;border-color:#b99b6055}
+/* Preserve both lines of dialogue in the compact header journal. */
+body #map-menu.topbar > .journal .journal-heading{padding-bottom:2px}
+body #map-menu.topbar > .journal .journal-heading h2{font-size:16px;line-height:1.25}
 body #map-menu.topbar :is(button,summary){border:1px solid #ccae69;background:#12312e;color:#fff0c8;font-family:system-ui,sans-serif}
 body #map-menu.topbar :is(button,summary):hover:not(:disabled){background:#f8deaa;color:#302413}
 body #map-menu.topbar :disabled{opacity:.58}

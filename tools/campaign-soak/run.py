@@ -21,6 +21,8 @@ from remake.difficulty import get_settings
 from remake.march_core import using_backend
 from remake.officers import ref_sort_key
 from remake.tactical_ai import choose_action
+from remake import diplomacy, diplomacy_ai, dynamic_diplomacy, grain_relief
+from remake.strategic_ai import StrategicAI
 from remake import battle_grid, battle_placement, battle_reinforcements, command_books, domestic, economy_rules, logistics, march_supply
 
 CASES = {
@@ -28,7 +30,7 @@ CASES = {
     'middle': dict(scenario='217-07', faction='wei', turns=144),
     'late': dict(scenario='263-05', faction='wu', turns=72),
 }
-POLICY = 'defensive-administrator-v8-han-rear-reserve'
+POLICY = 'defensive-administrator-v9-han-defensive-truce'
 
 
 class HeadlessCampaign(Campaign):
@@ -234,6 +236,36 @@ class Replay:
         self.command('battle_reinforce', battle_id=battle['id'], source=city, route=route, officers=officers)
         return True
 
+    def seek_truce(self, initial):
+        game, state = self.game, self.game.state
+        owner = state.player
+        if not diplomacy.modern(state) or command_books.remaining(state, owner) <= command_books.cost('diplomacy'):
+            return
+        # Hold the opening normally. Only buy breathing room after losing at
+        # least a third of the initial territory, with a book left for defence.
+        remaining = sum(c.owner == owner for c in state.cities.values())
+        if 3 * remaining > 2 * initial:
+            return
+        ai = StrategicAI(game, state)
+        council = diplomacy_ai.Council(ai)
+        threats = {side for side in council.border_owners.get(owner, ())
+                   if council.powers.get(side, 0) > council.powers[owner]}
+        if not threats:
+            return
+        offers = diplomacy.command_options(game, state, owner, hostile=council.conflicts[1], council=council)
+        if not offers['can_command']:
+            return
+        rivals = [target['id'] for target in offers['targets'] if target['id'] in threats
+                  and target['actions'].get('truce')
+                  and dynamic_diplomacy.truce_receiver(council.holdings[target['id']]) is not None]
+        if not rivals:
+            return
+        hungry = grain_relief.imminent_shortages(ai.grain_outlook(owner)[1])
+        payer = diplomacy_ai._truce_source(state, [c for c in offers['cities'] if c['id'] not in hungry])
+        if payer:
+            target = min(rivals, key=lambda side: (-council.powers[side], side))
+            self.command('diplomacy', action='truce', target=target, **payer)
+
     def administer(self):
         game, state = self.game, self.game.state
         han_continuity = game.catalog.data['id'] == 'mainland184-02' and state.player == 'han'
@@ -334,11 +366,15 @@ class Replay:
                     break
 
     def run(self, turns):
+        han = self.game.catalog.data['id'] == 'mainland184-02' and self.game.state.player == 'han'
+        opening = sum(side == 'han' for side in self.initial['ownership'].values()) if han else 0
         for index in range(turns):
             self.resolve()
             if self.game.state.phase == 'finished':
                 break
             self.administer()
+            if han:
+                self.seek_truce(opening)
             prior = self.game.state.turn
             self.command('end_turn')
             self.resolve()

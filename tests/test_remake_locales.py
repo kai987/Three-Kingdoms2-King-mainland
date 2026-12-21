@@ -25,6 +25,7 @@ class TraditionalLocaleTests(unittest.TestCase):
     def test_ui_place_and_officer_names_use_traditional_with_context(self):
         for original, expected in [
             ('三国·大陆战役', '三國·大陸戰役'),
+            ('不入谷道，整頓守備', '不入谷道，整頓守備'),
             ('选择武将，确认出征，预备兵与粮食', '選擇武將，確認出征，預備兵與糧食'),
             ('阴平、成都、长安、洛阳、建业、山阴、郁林', '陰平、成都、長安、洛陽、建業、山陰、鬱林'),
             ('于禁、于吉、刘辟、钟会、钟繇、范疆', '于禁、于吉、劉辟、鍾會、鍾繇、范疆'),

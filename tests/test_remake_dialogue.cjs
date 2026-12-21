@@ -38,6 +38,20 @@ try{
  }
  assert.equal(JSON.stringify([base,after,payload]),bytes,'All projections preserve state, receipt and request bytes');
  assert.deepEqual(dialogue.event(row('unrecognized'),base),[]);assert.deepEqual(dialogue.command('unrecognized',{},base,after),[]);
+ assert.equal(dialogue.COMMANDS.history_choice,'event');
+ const page=fs.readFileSync(path.join(__dirname,'../game/index.html'),'utf8');
+ assert(page.includes('/events.js')&&page.indexOf('/events.js')<page.indexOf('/dialogue.js'));
+ for(const language of ['zh-Hant','ja']){
+  const receipt=details=>dialogue.event(freeze(row('historical_arc_baidi',1,{details})),base,language,i18n);
+  const recorded=receipt({branch:'record',gold:0,troops:137});
+  const changed=receipt({branch:'diverge',gold:-37,troops:0});
+  assert(recorded.every(line=>!line.personId),'No posthumous dialogue');
+  assert.match(recorded[0].text,language==='ja'?/白帝城の遺託/:/白帝託孤/);
+  assert.match(recorded[1].text,/137/);
+  assert.match(changed[0].text,language==='ja'?/療養/:/延醫/);
+  assert.doesNotMatch(changed[0].text,/白帝城の遺託|白帝託孤/);
+  assert.match(changed[1].text,/37/);
+ }
  const joined=dialogue.event(row('recruit_success'),base,'ja',i18n);assert.equal(joined[0].personId,'liu-bei');assert.equal(joined[1].personId,'guan-yu');assert.equal(joined[1].name,'関羽');
  const opening=dialogue.event(row('campaign_start',1,{person_ids:[]}),base);assert.equal(opening[1].personId,'liu-bei','Missing opening participant falls back to actual ruler');
  const coup=dialogue.event(row('faction_coup',1,{person_ids:['liu-bei','guan-yu','cao-cao']}),base);assert.equal(coup[1].personId,'cao-cao','Coup dialogue belongs to successor, never the victims');

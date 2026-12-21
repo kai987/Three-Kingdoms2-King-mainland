@@ -25,6 +25,24 @@ class JinOpening(unittest.TestCase):
         game.command('new', dict(faction=faction, seed=2026), 0)
         return game
 
+    def test_opening_flood_receipt_survives_large_recruitment_batch(self):
+        from remake.events import LIMIT
+        game = fixtures.Headless(fixtures.Catalog(CATALOG))
+        game.command('new', dict(faction='wei', seed=2026, disaster_rules_version=19), 0)
+        state = game.state
+        offers = state.extension['civil_staff']['cities']
+        self.assertEqual(sum(bool(row['candidate']) for row in offers.values()), 122)
+        journal = state.extension['events']['items']
+        self.assertEqual(len(journal), LIMIT)
+        self.assertEqual(sum(row['kind'] == 'campaign_start' for row in journal), 1)
+        receipt, = [row for row in journal if row['kind'] == 'city_disaster'
+                    and row['city_ids'] == ['guangping']]
+        loss = receipt['details']
+        self.assertEqual((loss['disaster'], loss['gold'], loss['grain']), ('flood', 14, 592))
+        city = state.cities['guangping']
+        self.assertEqual((city.gold, city.grain), (699, 29028))
+        self.assertEqual(self.base.resume(game).state.extension['events']['items'], journal)
+
     def choose(self, game, key, branch='record'):
         payload = dict(kind=arc.kind(key), branch=branch)
         game.command(arc.COMMAND, payload, game.revision)
