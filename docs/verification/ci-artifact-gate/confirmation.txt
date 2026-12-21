@@ -1,0 +1,2 @@
+2026-12-21T05:46:27.3328791Z Matched post-replay bytes and live GitHub artifact metadata
+2026-12-21T05:46:27.3329559Z Verified candidate 17410272681, content SHA-256 a3f1b97a41300a789b7bfe7c2e017ea7d55843121d07c40c237bd2a23ebdd5da
