@@ -20,6 +20,12 @@
 - 二十九種開局合計 5,474 個城心均落於自身區域，沒有空面積，重取相同幾何時複用同一物件。詳見 atlas-review.cjs。
 - 依原圖順序重繪 25 個第四號文吏，維持姓名、檔名與招募順序。眉眼放鬆、嘴角自然微揚，避免誇張笑容。以五官與輪廓作人工比較，雜湊只檢查檔案是否不同。圖鑑內有「重繪 25 人」及「只看五官」檢視，產物位於 `build/verify`。畫面年齡與服裝是角色美術設計，不由存檔年齡動態繪製。
 
+## 開局稽核
+
+[第二輪全量檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/50712140482)在劇本屬性報告停下。使用原查核程式重建報告，逐一以種子 2026、相同劇本和君主進行兩次開局。對照組停用在地人名選擇，存檔須符合基線紀錄。新版須符合目前報告。兩組存檔的狀態逐欄比較，原始結果見 identities.jsonl。
+
+29 個一般劇本中，11 個開局相同，18 個開局只有柳城文吏的姓名、肖像、招募地以及對應事件顯示改變，其中 6 個也改變性別。其餘狀態包括武將能力、兵力、資源及隨機數均相同。君主歸屬報告僅更新繁體詞庫雜湊。重算需要本機 Git 具有基線提交。
+
 ## 重現
 
 在根目錄使用專案的瀏覽器與 Web 依賴。修改幾何時先編譯 world chart，再編譯 land chart。橋梁在離線產製時按路徑及水域重新計算，執行期讀取常數。
@@ -27,7 +33,12 @@
 ```sh
 export NODE_PATH="$PWD/tools/browser-tests/node_modules" PYTHONPATH=source:tests MARCH_CORE_BACKEND=python
 # 修改地圖來源後以 node game/build_map_bridges.cjs --passages 更新清單
+mkdir -p build
 python3 -B game/build_campaigns.py --check
+python3 -B tools/officer-placement/audit_campaign_stats.py --check
+python3 -B tools/scenario-history/ruler_audit.py --check
+python3 -B docs/verification/peninsula-atlas/check-identities.py >build/peninsula-identities.jsonl
+diff -u docs/verification/peninsula-atlas/identities.jsonl build/peninsula-identities.jsonl
 python3 -B game/build_world_chart.py --check
 python3 -B game/build_land_chart.py --check
 node docs/verification/peninsula-atlas/atlas-review.cjs
