@@ -43,6 +43,10 @@ jobs:
       resupply: ${{ steps.plan.outputs.resupply }}
       publish: ${{ steps.plan.outputs.publish }}
       reuse: ${{ steps.plan.outputs.reuse }}
+      parity_check: >-
+        ${{ steps.plan.outputs.full == 'true' && steps.plan.outputs.publish == 'false' &&
+            steps.plan.outputs.reuse == 'false' && steps.mode.outputs.independent == 'false' &&
+            (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -513,6 +517,8 @@ jobs:
           retention-days: 7
   wasm-parity:
     needs: [scope, web-build]
+    outputs:
+      checked_candidate: ${{ steps.recheck.outputs.checked_candidate }}
     if: needs.scope.outputs.web == 'true' && needs.scope.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -548,6 +554,18 @@ jobs:
         run: |
           python -B tools/ci/gate.py artifact --root build/web --head "$GITHUB_SHA" --content-sha256 "$CONTENT_SHA"
           node tests/browser_engine_smoke.mjs build/web
+      - name: Recheck downloaded candidate bytes after replay
+        id: recheck
+        if: needs.scope.outputs.parity_check == 'true' && github.run_attempt == '1'
+        env:
+          CANDIDATE_ID: ${{ needs.web-build.outputs.artifact_id }}
+          CANDIDATE_ARCHIVE_SHA: ${{ needs.web-build.outputs.archive_sha256 }}
+          CONTENT_SHA: ${{ needs.web-build.outputs.content_sha256 }}
+        run: |
+          python -B tools/ci/verified_web.py record --root build/web \
+            --record build/checked.json --head "$GITHUB_SHA" \
+            --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+          printf 'checked_candidate=%s\n' "$(cat build/checked.json)" >> "$GITHUB_OUTPUT"
   browser-ui:
     needs: [scope, web-build]
     if: needs.scope.outputs.web == 'true' && needs.scope.outputs.reuse != 'true' && needs.scope.outputs.independent != 'true'
@@ -652,6 +670,8 @@ jobs:
     outputs:
       verified_attempt: ${{ steps.candidate.outputs.attempt }}
     env:
+      # Reruns can retain old scope outputs. Require this attempt's context.
+      FROM_PARITY: ${{ needs.scope.outputs.parity_check == 'true' && github.run_attempt == '1' }}
       FULL_GATE_SPARSE_PATHS: |
         /tools/ci/
         /tools/browser-tests/
@@ -718,8 +738,9 @@ jobs:
           overwrite: true
           if-no-files-found: error
           retention-days: 7
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        if: needs.scope.outputs.web == 'true'
+      - name: Download candidate for direct gate verification
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: needs.scope.outputs.web == 'true' && env.FROM_PARITY != 'true'
         with:
           artifact-ids: ${{ needs.web-build.outputs.artifact_id }}
           path: build/web
@@ -728,11 +749,14 @@ jobs:
         id: candidate
         if: needs.scope.outputs.web == 'true'
         env:
+          GH_TOKEN: ${{ env.FROM_PARITY == 'true' && github.token || '' }}
           CANDIDATE_ID: ${{ needs.web-build.outputs.artifact_id }}
           CANDIDATE_ARCHIVE_SHA: ${{ needs.web-build.outputs.archive_sha256 }}
           CONTENT_SHA: ${{ needs.web-build.outputs.content_sha256 }}
         run: |
-          python -B tools/ci/verified_web.py record --root build/web \
+          source_args=(--root build/web)
+          if [ "$FROM_PARITY" = true ]; then source_args=(--parity-dir build/ci); fi
+          python -B tools/ci/verified_web.py record "${source_args[@]}" \
             --record build/ci/verified-candidate.json --head "$GITHUB_SHA" \
             --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
           printf 'attempt=%s\n' "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"

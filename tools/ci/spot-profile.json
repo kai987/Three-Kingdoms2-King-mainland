@@ -4,7 +4,7 @@
   "trees": {
     "game": "16bf313a5655a7bb655c7175792a25d173a0048c",
     "source": "c68e2cf8659a0281b6bb7cd7d74d70e893755da1",
-    "tests": "ea69c5ff32c2b93629af0de1e4d7ec15e3b3cb4e",
+    "tests": "e7f7bb4cf46ace95552978bdb5526e3049f05184",
     "crates": "bf67d057f0098336a2c66e210ea38b5ead72cc12",
     "tools/browser-tests": "f76f3aca41d77f0d3f02643358f4ec74d47bdeca"
   },

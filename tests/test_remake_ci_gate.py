@@ -218,6 +218,68 @@ class VerifiedCandidateTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 verified_web.validate_record(dict(self.record, **changes), **self.context)
 
+    def test_full_gate_confirms_same_artifact_without_redownloading_it(self):
+        request = plan('full', publish=False)
+        inputs = dict(self.context, **self.inputs, attempt=1)
+        checked = verified_web.make_record(self.source, **inputs)
+        needs = outcomes(request)
+        needs['wasm-parity']['outputs'] = {'checked_candidate': json.dumps(checked)}
+        metadata = dict(id=22, name='candidate-web-' + HEAD, workflow_run={'id': 12},
+                        digest='sha256:' + checked['archive_sha256'], expired=False)
+        calls = []
+
+        def confirm(record=checked, jobs=needs, artifact=metadata, scope=request, attempt=1):
+            states = deepcopy(jobs)
+            states['wasm-parity']['outputs'] = {} if record is None else {'checked_candidate': json.dumps(record)}
+            (self.root / 'needs.json').write_text(json.dumps(states))
+            (self.root / 'test-plan.json').write_text(json.dumps(scope))
+            def api(endpoint):
+                calls.append(endpoint)
+                return artifact
+            return verified_web.confirm_parity(self.root, 'test/repo', api=api, **dict(inputs, attempt=attempt))
+
+        with patch.object(verified_web, 'verify_artifact', side_effect=AssertionError('Unexpected download')):
+            self.assertEqual(confirm(), checked)
+        self.assertEqual(calls, ['repos/test/repo/actions/artifacts/22'])
+        for mismatch in (None, {}, dict(checked, run_id=13), dict(checked, attempt=2),
+                         dict(checked, commit='c' * 40), dict(checked, artifact_id=23),
+                         dict(checked, archive_sha256='e' * 64), dict(checked, content_sha256='d' * 64)):
+            with self.subTest(mismatch=mismatch), self.assertRaises(ValueError):
+                confirm(record=mismatch)
+        for job in ('wasm-parity', 'browser-ui', 'web-build', 'campaign-soak'):
+            for result in ('failure', 'skipped', 'cancelled'):
+                with self.subTest(job=job, result=result), self.assertRaises(ValueError):
+                    confirm(jobs={**needs, job: dict(result=result)})
+        with self.assertRaises(ValueError):
+            confirm(attempt=2)
+        for scope in (plan('full'), plan(publish=False),
+                      dict(request, manual_reuse=dict(run_id=10, attempt=1, head=HEAD, tree='b' * 40))):
+            with self.subTest(mode=scope['mode']), self.assertRaises(ValueError):
+                confirm(scope=scope)
+        self.assertEqual(len(calls), 1, 'Invalid upstream evidence must fail before the API request')
+        for change in ({'id': 23}, {'expired': True}, {'digest': 'sha256:' + '0' * 64},
+                       {'name': 'other'}, {'workflow_run': {'id': 13}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                confirm(artifact=dict(metadata, **change))
+
+    def test_gate_checks_bytes_before_and_after_smoke_and_uses_direct_download_for_reuse(self):
+        workflow = (ROOT / '.github/workflows/web-checks.yml').read_text()
+        scope = workflow.split('      parity_check: >-', 1)[1].split('    steps:', 1)[0]
+        for name, value in [('full', 'true'), ('publish', 'false'), ('reuse', 'false'), ('independent', 'false')]:
+            self.assertIn(f".outputs.{name} == '{value}'", scope)
+        parity = workflow.split('  wasm-parity:\n', 1)[1].split('  browser-ui:\n', 1)[0]
+        final = workflow.split('  gate:\n', 1)[1].split('  sample-ui:\n', 1)[0]
+        self.assertIn('checked_candidate: ${{ steps.recheck.outputs.checked_candidate }}', parity)
+        self.assertLess(parity.index('node tests/browser_engine_smoke.mjs'), parity.index('verified_web.py record'))
+        for stage in (parity, final):
+            self.assertIn("needs.scope.outputs.parity_check == 'true' && github.run_attempt == '1'", stage)
+            self.assertIn('CANDIDATE_ARCHIVE_SHA: ${{ needs.web-build.outputs.archive_sha256 }}', stage)
+        self.assertIn("if: needs.scope.outputs.web == 'true' && env.FROM_PARITY != 'true'", final)
+        self.assertIn('source_args=(--root build/web)', final)
+        self.assertIn('source_args=(--parity-dir build/ci)', final)
+        self.assertLess(final.index('aggregate-timings.mjs'), final.index('verified_web.py record'))
+        self.assertLess(final.index('verified_web.py record'), final.index('Upload the verified candidate record'))
+
     def test_tampered_archive_files_and_paths_are_rejected(self):
         (self.source / 'index.html').write_text('modified')
         with self.assertRaisesRegex(ValueError, 'Release file changed'):

@@ -219,7 +219,7 @@ TK2_TEST_PLAN=build/ci/full-plan.json node tools/browser-tests/node_modules/@pla
 
 [共用流程](../.github/workflows/web-checks.yml)只建置一次`candidate-web-SHA`，先驗真實WASM與CPU回放；桌面與觸屏的各分片在獨立runner下載同一份候選包，各自檢查commit、檔案清單和內容SHA，再執行所需用例。物流／補給有獨立的條件工作。
 
-[最終閘門](../tools/ci/gate.py)根據計畫核對每項必要工作，失敗、取消、意外跳過或缺失都拒絕；通過後再次驗證原候選包，才保留`verified-web-SHA`。按計畫不需要的工作可顯示skipped，不能冒充已測過。
+[最終閘門](../tools/ci/gate.py)依照計畫核對必要工作與覆蓋。首次、非發佈且未沿用其他驗收結果的全量執行，由 WASM 工作在回放前後核驗下載的實際檔案。所有必要工作成功後，閘門以[候選包驗證程式](../tools/ci/verified_web.py)核對回放後的檢查結果、原建置輸出及 GitHub 上指定封存的 ID、名稱、工作流、摘要與有效狀態，通過才保留 `verified-candidate-SHA-attempt-N`。必要工作失敗、取消、意外跳過、資料不符或查詢失敗均不得通過。外部 PR、局部驗證、重跑、沿用及發佈的網站驗收仍由閘門直接下載並核驗。
 
 [Pages流程](../.github/workflows/pages.yml)只接受本倉庫main推送的成功精確commit與同次計畫，純說明文檔的`publish=false`不發布。手動Pages發布明確要求完整驗證；所有發布都前後核對目前main與完整檔案SHA，直接部署通過測試的原產物，不重新建置、不執行下載包內的程式碼。較新推送可取代舊推送驗證，較舊commit不發布。
 
