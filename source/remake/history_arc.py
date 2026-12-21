@@ -1,0 +1,313 @@
+"""Conditional chapters. The city command and the two end-turn paths share resolve()."""
+from dataclasses import replace
+
+from . import dated_events, domestic, officer_relations
+from .errors import GameError
+from .history_stories import STORIES, BY_MONTH
+from .officers import transfer_officers
+
+COMMAND = 'history_choice'
+RECEIPTS = 'historical_campaigns'
+FIELDS = {'branch', 'gold', 'grain', 'morale', 'relation', 'troops'}
+# Parent must have taken the historical branch, even after log rotation.
+PARENTS = dict(guangzong='scarves', eunuchs='hejin', capital='eunuchs', changan='lubu',
+               sunquan='sunce', wuchao='xuyou', fire='huang', maicheng='white',
+               masu='jieting', weiyan='wuzhang', regent='baidi', chengdu='yinping',
+               zhonghui='chengdu', seal='himiko', jianye='fleet')
+EXISTING = dict(xuyou='historical_guandu', huang='historical_cao_southern_campaign',
+                sima='historical_gaopingling', yinping='historical_wei_invades_shu')
+# Date, ownership and actual duty outrank the historical script.
+DEATH = {'zhangjue':607, 'hejin':132, 'lubu':736, 'changan':42, 'sunce':557, 'baidi':952,
+         'masu':765, 'wuzhang':440, 'weiyan':189, 'maicheng':147, 'zhonghui':406}
+HEIRS = {'sunce':553, 'baidi':945, 'lubu':42, 'changan':893}
+SURRENDER = {'chengdu','jianye'}
+RAIDS = dict(guangzong=20, wuchao=40, fire=35, white=20, jieting=25,
+             wangling=10, guanqiu=15, dan=25, yinping=20)
+CONFLICTS = set(RAIDS) | SURRENDER | {'fleet','xuyou','huang','maicheng'}
+# Political alternatives still carry a cost but do not remove a person or city.
+SPIRIT = dict(scarves=10, sunquan=8, wei=10, han=10, wu=10, jin=10, regent=8,
+              sima=6, khan=10, seal=5, fleet=8, huang=5, himiko=4, steppe=-8,
+              capital=-10, eunuchs=-10, kebineng=-10)
+COST = 50
+REPRIEVES = 'history_reprieves'
+
+
+def definition(state, person):
+    # Save an indexed, validated list. Never mutate the shared scenario template.
+    if state and REPRIEVES in state.extension:
+        saved = state.extension[REPRIEVES]
+        if not isinstance(saved, dict):
+            raise ValueError('Invalid historical reprieve collection')
+        if person.person_id not in saved or person.death_year is None:
+            return person
+        return replace(person, death_year=person.death_year + 3)
+    return person
+
+
+def pid(number):
+    return f'san14-candidate-{number:04}'
+
+
+def kind(key):
+    return 'historical_arc_' + key
+
+
+def decisions(state):
+    log = state.extension['events']
+    return {r['kind']:r['details'].get('branch') for rows in (log.get('milestones', ()), log['items'])
+            for r in rows if r['kind'] in STORIES}
+
+
+def _due(game, state):
+    if (state is None or state.phase != 'city'
+            or (game.catalog.data.get('main_scenario') or {}).get('group') == 'if'):
+        return ()
+    return BY_MONTH.get(state.year*12 + state.month-1, ())
+
+
+def _parent_ok(s, receipts, choices):
+    parent = PARENTS.get(s.key)
+    if parent and choices.get(kind(parent)) != 'record':
+        return False
+    if s.key in EXISTING and EXISTING[s.key] not in receipts:
+        return False
+    if s.key in ('fleet','jianye') and choices.get(kind('jin')) != 'record':
+        return False
+    if s.key == 'kebineng' and choices.get(kind('khan')) == 'diverge':
+        return False
+    return True
+
+
+def _eligible(game, state, s, choices):
+    x = state.extension
+    receipts = x.get(RECEIPTS, {})
+    if state.phase != 'city' or s.kind in receipts or not _parent_ok(s, receipts, choices):
+        return False
+    if any(city not in state.cities or state.cities[city].owner != side
+           or side in x['pending_succession'] or x['leaders'].get(side) is None
+           for city, side in s.seats):
+        return False
+    sides = list(dict.fromkeys(owner for _,owner in s.seats))
+    from .historical_campaigns import attack_blocked
+    if len(sides) == 2 and s.key in CONFLICTS and attack_blocked(state, *sides):
+        return False
+    for person, side, ruler in s.cast:
+        ident = game.catalog.ids.get(person)
+        officer = state.officers.get(ident)
+        if not officer or not officer.alive or officer.faction_id != side:
+            return False
+        if ruler and x['leaders'][side] != ident:
+            return False
+    return True
+
+
+def _options(game, state, s):
+    """Compute only on a candidate month. Never retain a roster across commands."""
+    owner = s.seats[0][1]
+    city = state.cities[s.seats[0][0]]
+    key = s.key
+    x = state.extension
+    available = True
+    if key in DEATH or key == 'xuyou':
+        person = DEATH.get(key,217)
+        ident = game.catalog.ids[pid(person)]
+        away = game._march_ids(state)
+        home = next((c for c in state.cities.values() if ident in c.roster.officer_ids),None)
+        available = home is not None and ident not in away
+        if key == 'xuyou':
+            target = state.cities['yingchuan']
+            available = (available and ident != x['leaders'][owner] and
+                         game._city_occupancy(state,target) < game.catalog.rules.city_officer_capacity)
+        elif x.get('lifespan') == 'none':
+            available = False
+        elif x['leaders'][owner] == ident:
+            heir = game.catalog.ids.get(pid(HEIRS[key])) if key in HEIRS else None
+            if heir is not None:
+                candidate = state.officers.get(heir)
+                available = (available and candidate is not None and candidate.alive
+                             and candidate.faction_id == owner and heir not in away)
+            else:
+                available = available and any(o.alive and o.faction_id == owner and i!=ident
+                                              for i,o in state.officers.items())
+        if available:
+            return (home,ident)
+        return None
+    if key=='jin' and game.catalog.ids[pid(345)] in game._march_ids(state):
+        return None
+    if key in SURRENDER:
+        # A busy expedition/convoy cannot be silently discarded on annexation.
+        if (any(m['owner']==owner for m in x['travel']['marches'])
+                or any(c['owner']==owner for c in x.get('logistics',{}).get('convoys',()))
+                or any(state.officers[i].faction_id==owner for i in game._march_ids(state)
+                       if i in state.officers)):
+            return None
+        approaches = ('guanghan','jiameng','hanzhong','yinping') if key=='chengdu' else (
+            'wujun','lujiang','wuchang','nanjun','chaisang')
+        if not any(c in state.cities and state.cities[c].owner=='wei' for c in approaches):
+            return None
+    return (city,None)
+
+
+def view(game, state):
+    due = _due(game,state)
+    if not due or state.player in state.extension['pending_succession']:
+        return []
+    choices = decisions(state)
+    result = []
+    for s in due:
+        city, owner = s.seats[0]
+        if state.player == owner and _eligible(game,state,s,choices):
+            result.append(dict(kind=s.kind, city=city, can_record=_options(game,state,s) is not None,
+                               cost=min(COST,state.cities[city].gold),
+                               reprieve=s.key in DEATH and state.extension.get('lifespan')!='none'))
+    return result
+
+
+def execute(game,state,payload):
+    if (set(payload) != {'kind','branch'} or not isinstance(payload['kind'],str)
+            or payload['branch'] not in ('record','diverge')):
+        raise GameError('歷史抉擇參數無效。')
+    s = STORIES.get(payload['kind'])
+    if (not s or s not in _due(game,state) or state.player != s.seats[0][1]
+            or not _eligible(game,state,s,decisions(state))):
+        raise GameError('局勢已變，無法再作此抉擇。')
+    options = _options(game,state,s) if payload['branch']=='record' else None
+    if not options and payload['branch']=='record':
+        raise GameError('人物、戰線或運輸狀態不允許這項處置。')
+    _resolve(game,state,s,options)
+
+
+def finish(game,state):
+    due = _due(game,state)
+    if not due:
+        return
+    choices = decisions(state)
+    for s in due:
+        if not _eligible(game,state,s,choices):
+            continue
+        owner = s.seats[0][1]
+        # The player may still act until the last ten-day period. Never auto-surrender
+        # the player's realm or kill their ruler when they skip a prompt.
+        if owner == state.player:
+            if state.day != 21 or s.key in DEATH or s.key in SURRENDER:
+                continue
+        options = _options(game,state,s)
+        if not options:
+            continue
+        if s.key in SURRENDER and sum(c.owner==owner for c in state.cities.values()) > 4:
+            continue
+        _resolve(game,state,s,options)
+        choices[s.kind]='record'
+
+
+def _resolve(game,state,s,options):
+    from . import diplomacy
+    x, key = state.extension, s.key
+    city = state.cities[s.seats[0][0]]
+    owner = city.owner
+    sides = list(dict.fromkeys(side for _,side in s.seats))
+    before = (city.gold, city.grain, domestic.morale(state,city.id))
+    actual = dict(branch='record' if options else 'diverge', relation=0, troops=0)
+    spirit = SPIRIT.get(key,-6 if key in RAIDS or key in DEATH else 0)
+    if not options:
+        if key in DEATH and x.get('lifespan')!='none':
+            x.setdefault(REPRIEVES,{})[pid(DEATH[key])] = state.turn
+        city.gold -= min(COST,city.gold)
+        spirit = 4
+    elif key in DEATH:
+        home,ident = options
+        actual['troops'] = dated_events.retire_resident(game,state,state.officers[ident],home)
+        if key in HEIRS and x['leaders'][owner] == ident:
+            heir = game.catalog.ids[pid(HEIRS[key])]
+            x['leaders'][owner] = heir
+            state.officers[heir].loyalty = 100
+            officer_relations.apply_faction(game,state,owner)
+        game._reconcile_factions(state)
+    elif key == 'xuyou':
+        home,ident = options
+        officer = state.officers[ident]
+        transfer_officers(home.roster,state.cities['yingchuan'].roster,[ident])
+        officer.faction_id = 'wei'
+        officer.loyalty = 75
+        officer_relations.apply(game,state,ident)
+        x['officer_actions'][str(ident)] = state.turn
+        spirit = -5
+    elif key in SURRENDER:
+        diplomacy._accept_surrender(game,state,'wei',owner,[c for c in state.cities.values() if c.owner==owner])
+    elif key in RAIDS:
+        city.grain -= city.grain * RAIDS[key] // 100
+    elif key == 'jin':
+        ident = game.catalog.ids[pid(345)]
+        previous = x['leaders']['wei']
+        if previous != ident:
+            state.officers[previous].loyalty = min(state.officers[previous].loyalty,99)
+            x['leaders']['wei'] = ident
+            state.officers[ident].loyalty = 100
+            officer_relations.apply_faction(game,state,'wei')
+    elif key == 'steppe':
+        east = state.cities['east_xianbei']
+        # Separate the eastern levy from the main muster without creating troops.
+        split = min(city.reserves//3, max(0,99999-east.reserves))
+        city.reserves -= split
+        domestic.add_reserves(game,state,east,split,morale_value=before[2])
+        actual['troops'] = split
+    if options and len(sides)==2 and diplomacy.KEY in x and key not in SURRENDER:
+        delta = 10 if key in ('seal','himiko') else -8
+        old = diplomacy.relation(state,*sides)
+        actual['relation'] = diplomacy._change_relation(state,*sides,delta)-old
+    unit = x.get('domestic',{}).get('cities',{}).get(city.id)
+    if unit and city.owner==owner:
+        unit['morale'] = min(100,max(0,unit['morale']+spirit))
+    actual.update(gold=city.gold-before[0], grain=city.grain-before[1],
+                  morale=domestic.morale(state,city.id)-before[2])
+    x.setdefault(RECEIPTS,{})[s.kind]=state.turn
+    game._emit_event(state,s.kind,city_ids=[c for c,_ in s.seats],factions=sides,
+                     person_ids=[p for p,_,_ in s.cast],details=actual,audience='world')
+    game._note(state,s.title[0] if options else s.alternative[0])
+
+
+def validate(catalog,state,receipts):
+    active = receipts.keys() & STORIES.keys()
+    if not active:
+        if REPRIEVES in state.extension:
+            raise ValueError('Orphaned historical reprieve')
+        return
+    choices = decisions(state)
+    expected = {pid(num):receipts[kind(key)] for key,num in DEATH.items()
+                if choices.get(kind(key))=='diverge' and state.extension.get('lifespan')!='none'}
+    saved = state.extension.get(REPRIEVES)
+    if ((expected or REPRIEVES in state.extension) and
+            (not expected or saved != expected or any(type(v) is not int for v in saved.values()))):
+        raise ValueError('Invalid historical reprieve')
+    if choices.keys() != active or any(v not in ('record','diverge') for v in choices.values()):
+        raise ValueError('History choice ledger mismatch')
+    for k in active:
+        s, turn = STORIES[k], receipts[k]
+        stamp = catalog.data['start_year']*12 + catalog.data['start_month']-1 + (turn-1)//3
+        if (not s.start <= stamp < s.start+s.months or not _parent_ok(s,receipts,choices)
+                or any(c not in catalog.map_cities or f not in catalog.factions for c,f in s.seats)
+                or any(p not in catalog.ids for p,_,_ in s.cast)):
+            raise ValueError('Invalid chapter prerequisites')
+        for parent in (kind(PARENTS.get(s.key,'')),EXISTING.get(s.key)):
+            if parent in receipts and receipts[parent] > turn:
+                raise ValueError('Reversed history chapters')
+
+
+def valid_details(s,d):
+    if (d.keys()!=FIELDS or d['branch'] not in ('record','diverge')
+            or any(type(d[k]) is not int for k in FIELDS-{'branch'})):
+        return False
+    if d['branch']=='diverge':
+        return (-COST <= d['gold'] <= 0 and d['grain']==d['relation']==d['troops']==0
+                and 0<=d['morale']<=4)
+    if len(set(side for _,side in s.seats)) == 1 or s.key in SURRENDER:
+        if d['relation'] != 0:
+            return False
+    elif s.key in ('himiko','seal'):
+        if not 0 <= d['relation'] <= 10:
+            return False
+    elif not -8 <= d['relation'] <= 0:
+        return False
+    return (d['gold']==0 and -100<=d['morale']<=100
+            and 0<=d['troops']<=99999 and (s.key in DEATH or s.key=='steppe' or not d['troops'])
+            and d['grain']<=0 and (s.key in RAIDS or not d['grain']))

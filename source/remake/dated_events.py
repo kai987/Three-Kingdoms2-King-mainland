@@ -93,9 +93,19 @@ def dormant(catalog, state, faction):
 
 def visible_factions(catalog, state=None):
     rows=[]
+    choices={}
+    receipts = state.extension.get('historical_campaigns', {}) if state else {}
+    if any('historical_arc_'+key in receipts for key in ('wei','han','wu','jin')):
+        from .history_arc import decisions
+        choices=decisions(state)
     for source in catalog.factions.values():
         row=dict(source)
         if dormant(catalog,state,row['id']):continue
+        title = 'han' if row['id']=='shu' else row['id']
+        if row['id'] in ('wei','shu','wu') and choices.get('historical_arc_'+title) == 'diverge':
+            row.pop('standard',None)
+        if row['id']=='wei' and choices.get('historical_arc_jin')=='record':
+            row['standard']=['晉',265,12]
         if state is not None:
             leader=state.extension['leaders'].get(row['id'])
             person=catalog.by_id.get(leader) or state.extension.get('civil_staff',{}).get('people',{}).get(leader)

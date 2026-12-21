@@ -110,3 +110,18 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 .diplomacy-map > svg { display: block; width: 100%; height: clamp(175px, 33vh, 330px); }
 .diplomacy-map figcaption { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px 14px; font-size: .85em; }
 .diplomacy-map figcaption svg { margin-right: .4em; }
+
+/* History 2.0 shares the city inspector and its native modal. */
+#history-decide { background:#7c3023; color:#fff5d4; border-color:#532319; }
+#dialog:has(.history-choice) { width:min(860px,96vw); }
+.history-choice { margin-block:12px; border:1px solid #935c32; background:#fff2d4; color:#30251a; }
+.history-choice img { display:block; width:100%; aspect-ratio:3; object-fit:cover; }
+.history-choice>div { padding:clamp(10px,2vw,21px); }
+.history-choice h3 { font-size:clamp(19px,2.7vw,28px); margin:5px 0; letter-spacing:.06em; }
+.history-choice p { line-height:1.65; margin:7px 0 16px; }
+.history-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:10px; }
+#dialog .history-actions button { padding:12px; text-align:left; line-height:1.45; white-space:normal; height:auto; }
+#dialog .history-actions button:not(:disabled) { background:#283e39; color:#fff3d7; }
+#dialog .history-actions button[data-path=diverge] { background:#743525; color:#fff3d7; }
+.history-actions small { display:block; padding-top:6px; font-size:14px; font-weight:400; color:inherit; }
+#dialog .history-actions button:not(:disabled):hover { filter:brightness(1.18); }

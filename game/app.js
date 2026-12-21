@@ -566,7 +566,7 @@ async function command(kind,payload={}){
    if(kind==='observe_turn'&&view.game.year>previousView.game?.year)checkpoint='observer-year';
   }else if(kind==='new')checkpoint='new';
   else if(kind==='settle'||['result','finished'].includes(view.game?.phase))checkpoint='battle';
-  else if(kind==='battle_place'||kind==='three_visits'||kind==='southern_mission'||
+  else if(kind==='battle_place'||kind==='history_choice'||kind==='three_visits'||kind==='southern_mission'||
    ['stage','worked','paused'].some(key=>view.catalog?.southern_mission?.[key]!==previousView.catalog?.southern_mission?.[key]))checkpoint='progress';
   else if(kind==='end_turn'||previousTurn!==view.game?.turn)checkpoint='turn';
   await scene?.play();
@@ -606,6 +606,37 @@ function openDialog(title,body,actions,{allocation=null}={}){
  if(!dialog.open)dialog.showModal();
  dialog.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>dialog.close());
  return generation;
+}
+function showHistoryChoices(){
+ const rows=view.catalog.history_choices||[];
+ if(!rows.length||busy)return;
+ const cards=rows.map(({kind,city,cost,can_record,reprieve},index)=>{
+  const story=GameEvents.story(kind);
+  const path='/assets/event-scenes/'+kind.replaceAll('_','-')+'.webp';
+  const town=view.catalog.cities.find(c=>c.id===city);
+  const place=escapeHtml(town?.name||city);
+  const hint=can_record?'':battleText('人物不在任、壽命設定、運輸或戰線條件不符。','人物・寿命設定・輸送・戦線の条件を満たしていません。');
+  return `<article class="history-choice">
+   <img src="${escapeHtml(globalThis.GamePaths?.asset(path)||path)}" alt="">
+   <div><small>${view.game.year} · ${view.game.month}　${place}</small>
+    <h3>${battleText(...story.title)}</h3><p>${battleText(...story.text)}</p>
+    ${reprieve?'<p>'+battleText('若改寫，該武將壽命延長三年，仍可能戰死。','分岐を選ぶと当人の寿命が三年延びます。戦死は防げません。')+'</p>':''}
+    <div class="history-actions">
+     <button data-story="${index}" data-path="record" ${can_record?'':'disabled'}>${battleText('依循史勢','史実に沿う')}<small>${battleText(...story.effect)}</small></button>
+     <button data-story="${index}" data-path="diverge">${battleText(...story.alternative)}<small>${battleText('金 −'+cost+' · 士氣 +4（上限 100）','金 −'+cost+' · 士気 +4（上限 100）')}</small></button>
+    </div>${hint}</div></article>`;
+ }).join('');
+ openDialog(battlePlain('歷史抉擇','歴史の岐路'),cards+
+  '<p class="small">'+battleText('可先返回調兵。下旬結束時，未選事件依史勢處理；本方死亡或投降須主動選擇。','戻って軍を動かせます。下旬終了時に史実に沿って処理します。自勢力の死亡と降伏は選択が必要です。')+'</p>',
+  '<button data-cancel>'+battleText('返回','戻る')+'</button>');
+ dialog.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>{
+  const kind=rows[Number(button.dataset.story)].kind;
+  const branch=button.dataset.path;
+  if(branch==='record'&&['historical_arc_chengdu','historical_arc_jianye'].includes(kind)&&
+    !window.confirm(battlePlain('確定交出全部城池、結束本方戰役？','全都市を引き渡し戦役を終了しますか？')))return;
+  dialog.close();
+  command('history_choice',{kind,branch});
+ });
 }
 function refreshLifespanLabels(){
  for(const option of $('#lifespan')?.options||[]){
@@ -2825,6 +2856,13 @@ function renderCity(){
  if($('#city-facilities'))$('#city-facilities').onclick=()=>facilitiesInterface()?.open(city.id);
  if($('#city-development'))$('#city-development').onclick=()=>cityDevelopmentInterface()?.open(city.id);
  if($('#city-civic'))$('#city-civic').onclick=()=>facilitiesInterface()?.open(city.id,{section:'civic'});
+ if(view.catalog.history_choices?.length){
+  const button=document.createElement('button');
+  button.id='history-decide';
+  button.innerHTML=battleText('歷史抉擇','歴史の岐路')+' · '+view.catalog.history_choices.length;
+  button.onclick=showHistoryChoices;
+  $('#end-turn').before(button);
+ }
  $('#end-turn').onclick=()=>command('end_turn');
  // City-only map navigation also replaces the inspector. Keep its live faction
  // ledger here rather than relying on the outer full-campaign render.

@@ -6,7 +6,7 @@ remake designs. No original engine, ROM tables or control IR are loaded.
 from contextlib import contextmanager
 from dataclasses import replace
 from .errors import GameError
-from . import grain_units, historical_campaigns, observer, southern_mission, three_visits
+from . import grain_units, historical_campaigns, history_arc, observer, southern_mission, three_visits
 from . import battle_experience, field_ambush
 from . import presentation, equipment, command_books, battle_grid, siege, battle_allegiance, battle_services, officer_relations, battle_supply, battle_conditions, battle_placement, battle_auto_deployment
 from . import battle_reinforcements, route_hazards
@@ -1430,7 +1430,8 @@ class ExpandedCampaign:
                     templates[ident]['regnal_title'] = row['regnal_title']
             officer = state.officers.get(ident) if state else None
             intellect = officer.profile.intellect if officer else profile.intellect
-            entry = dict(templates[ident],
+            person = history_arc.definition(state,person)
+            entry = dict(templates[ident], death=person.death_year,
                 year_state=(self._runtime_year_state(state, person) if officer and officer.alive
                             else year_state(person, date)).value,
                 faction=officer.faction_id if officer else None, alive=officer.alive if officer else None,
@@ -1484,7 +1485,10 @@ class ExpandedCampaign:
         if battle_reinforcements.RETURNS in x:fields.add(battle_reinforcements.RETURNS)
         from . import dated_events, succession
         if dated_events.enabled(self.catalog):fields.add('dated_events')
-        if historical_campaigns.RECEIPTS in x:fields.add(historical_campaigns.RECEIPTS)
+        if historical_campaigns.RECEIPTS in x:
+            fields.add(historical_campaigns.RECEIPTS)
+            if history_arc.REPRIEVES in x:
+                fields.add(history_arc.REPRIEVES)
         from . import runan_campaign
         if runan_campaign.SOUTHWARD in x:
             fields.add(runan_campaign.SOUTHWARD)

@@ -2,7 +2,7 @@
 
 from math import dist
 
-from . import public_granary
+from . import public_granary, history_arc
 from .errors import GameError
 from .officers import recruitment_loyalty, transfer_officers
 from . import grain_units, capital_openings, city_development, command_books, facilities, officer_relations, treasures, runan_campaign
@@ -174,6 +174,12 @@ NOTES = {
     LIAODONG: '曹叡下诏讨辽东，司马懿所在的魏军准备进兵襄平。',
     **{kind: row.note for kind, row in CHAPTERS.items()},
 }
+
+
+for _kind, _story in history_arc.STORIES.items():
+    EVENT_FACTIONS[_kind] = tuple(dict.fromkeys(side for _,side in _story.seats))
+    EVENT_CITIES[_kind] = tuple(c for c,_ in _story.seats)
+    EVENT_PEOPLE[_kind] = tuple(p for p,_,_ in _story.cast)
 
 
 def _date(state):
@@ -691,6 +697,8 @@ def validate_state(catalog, state):
         if type(turn) is not int or not 1 <= turn <= state.turn:
             raise ValueError('Historical campaign receipt turn')
         date = _turn_date(catalog, turn)
+        if kind in history_arc.STORIES:
+            continue
         if kind == ALLIANCE_CONTINUING:
             if (catalog.data['id'] != JINGZHOU_OPENING or not (219, 7) <= date < JINGZHOU_RUPTURE
                     or ALLIANCE in receipts or not set((*SUN_LIU, 'wei')) <= set(catalog.factions)):
@@ -720,6 +728,7 @@ def validate_state(catalog, state):
                 or any(city not in state.cities for city, _ in holdings)
                 or any(person not in catalog.ids for person in (*_leader_ids(factions, kind), *_event_people(kind)))):
             raise ValueError('Historical campaign receipt')
+    history_arc.validate(catalog,state,receipts)
     if SOUTH in receipts and (ALLIANCE not in receipts or receipts[ALLIANCE] > receipts[SOUTH]):
         raise ValueError('Historical alliance must precede the southern campaign')
     if MARRIAGE in receipts and (ALLIANCE not in receipts or receipts[ALLIANCE] >= receipts[MARRIAGE]):
@@ -789,7 +798,9 @@ def validate_event(catalog, state, row):
         cities_ok = cities == list(EVENT_CITIES[kind])
     details = row['details']
     people = list(_event_people(kind))
-    if kind in runan_campaign.PEOPLE:
+    if kind in history_arc.STORIES:
+        details_ok = history_arc.valid_details(history_arc.STORIES[kind],details)
+    elif kind in runan_campaign.PEOPLE:
         details_ok = runan_campaign.valid_details(kind, details)
     elif kind == LONGYOU_RESPONSE and details:
         joined = details.get('joined')

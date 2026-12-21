@@ -19,6 +19,7 @@ from . import seismic_field
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
+from . import history_arc
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
 from . import civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
 from .campaign_expansion import ExpandedCampaign
@@ -408,14 +409,17 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     self.catalog.factions.get(owner,{}).get('name',owner))
 
     def person_definition(self, state, ident):
-        return civil_staff.definition(state.extension['civil_staff']['people'][ident]) if is_generated_ref(ident) else self.catalog.definitions[self.catalog.by_id[ident]['person_id']]
+        return civil_staff.definition(state.extension['civil_staff']['people'][ident]) if is_generated_ref(ident) else history_arc.definition(state,self.catalog.definitions[self.catalog.by_id[ident]['person_id']])
 
     def person_profile(self, state, ident):
         base = civil_staff.officer_profile(state.extension['civil_staff']['people'][ident]) if is_generated_ref(ident) else self.catalog.profiles[ident]
         return facilities.learned_profile(state,ident,base)
 
     def all_person_definitions(self, state):
-        return [*self.catalog.definitions.values(), *(civil_staff.definition(p) for p in state.extension.get('civil_staff', {}).get('people', {}).values())]
+        people = self.catalog.definitions.values()
+        if history_arc.REPRIEVES in state.extension:
+            people = [history_arc.definition(state,p) for p in people]
+        return [*people, *(civil_staff.definition(p) for p in state.extension.get('civil_staff', {}).get('people', {}).values())]
 
     def _city_occupancy(self, state, city):
         return len(city.roster.officer_ids)
@@ -615,6 +619,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 'grain_recovery': (grain_relief.recovery_view(self, state, state.player)
                                                    if state and state.phase == 'city' and state.player in self.catalog.factions
                                                    else {}),
+                                **({'history_choices': choices} if (choices := history_arc.view(self,state)) else {}),
                                 'three_visits': three_visits.view(self, state),
                                 'southern_mission': southern_mission.view(self, state),
                                 'domestic':domestic.view(self,state),
@@ -777,6 +782,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                'end_turn': self._end_turn, 'ai': self._ai, 'arrivals': self._arrivals,
                                'observe_turn': self._observe_turn,
                                'diplomacy': lambda state, payload: diplomacy.execute(self, state, payload, state.player),
+                               history_arc.COMMAND: lambda state,payload: history_arc.execute(self,state,payload),
                                three_visits.COMMAND: lambda state, payload: three_visits.execute(self, state, payload),
                                southern_mission.COMMAND: lambda state, payload: southern_mission.execute(self, state, payload),
                                'hire_staff': self._hire_staff, 'reject_staff': self._reject_staff,
@@ -1005,6 +1011,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             raise GameError('请先选择继承君主。')
         if state.phase != 'city':
             raise GameError('请先完成当前操作或战果结算。')
+        history_arc.finish(self,state)
+        if state.phase == 'finished':
+            return
         if 'domestic' in state.extension:
             from .domestic import finish_faction_turn
             finish_faction_turn(self,state,state.player)
@@ -1017,6 +1026,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         """Run one strategic turn and its due AI battles in one transaction."""
         if state.player != observer.SEAT or state.phase != 'city' or payload:
             raise GameError('当前不能推进观战。')
+        history_arc.finish(self,state)
+        if state.phase == 'finished':
+            return
         state.phase = 'ai'
         self._ai(state, {'turn': state.turn})
         if state.phase == 'arrivals':

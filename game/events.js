@@ -7,6 +7,48 @@
  const canals=typeof module==='object'&&module.exports?require('./map-canals.js'):root.GameCanals;
  const CHAPTER_TEXT=Object.freeze({
   ...canals?.chapters,
+ // BEGIN history-arc
+  historical_arc_scarves:{"counts":[2,2,2],"front":false,"title":["黃巾舉事","黄巾の蜂起"],"text":["張角以太平道聯絡各地，事洩後各方提前起兵。","張角は太平道の信徒を各地で組織し、発覚を機に一斉に挙兵した。"],"alternative":["分散部眾，避開廣宗決戰","兵を分けて広宗の決戦を避ける"],"effect":["依史勢推進 · 士氣 +10 · 外交 -8","史実に沿って進める · 士気 +10 · 外交 -8"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
+  historical_arc_guangzong:{"counts":[2,2,2],"front":false,"title":["廣宗圍城","広宗包囲"],"text":["漢軍圍攻廣宗。皇甫嵩後來趁守軍鬆懈，在夜間進兵。","漢軍は広宗を包囲し、皇甫嵩は守備の隙を突いて夜襲した。"],"alternative":["轉移糧秣，守住營寨","兵糧を移して陣を固める"],"effect":["本城損失現糧 20% · 士氣 -6 · 外交 -8","対象都市の兵糧を 20% 失う · 士気 -6 · 外交 -8"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
+  historical_arc_zhangjue:{"counts":[1,1,1],"front":false,"title":["張角病逝","張角の病没"],"text":["漢軍攻破廣宗時，張角已病逝，張梁戰死。確切病逝月份未詳。","広宗陥落時には張角はすでに病没し、張梁は戦死した。病没月は不明。"],"alternative":["延醫，暫緩交權","医師を招き代替わりを延期"],"effect":["張角身亡，所部歸入預備兵 · 士氣 -6","張角が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
+  historical_arc_hejin:{"counts":[1,1,1],"front":false,"title":["何進遇害","何進の暗殺"],"text":["何進謀誅宦官，入宮後遭張讓等人伏殺。","宦官を排除しようとした何進は宮中で張譲らに殺された。"],"alternative":["拒絕單獨入宮","単身での参内を拒む"],"effect":["何進身亡，所部歸入預備兵 · 士氣 -6","何進が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["後漢書/卷69","https://zh.wikisource.org/zh-hant/後漢書/卷69"]]},
+  historical_arc_eunuchs:{"counts":[1,0,1],"front":false,"title":["十常侍之亂","十常侍の乱"],"text":["袁紹等攻入宮省，張讓等挾少帝與陳留王出逃。","袁紹らが宮中に攻め入り、張譲らは少帝と陳留王を連れて逃れた。"],"alternative":["封鎖宮門，先護二王","宮門を固め二人を保護"],"effect":["依史勢推進 · 士氣 -10","史実に沿って進める · 士気 -10"],"sources":[["後漢書/卷69","https://zh.wikisource.org/zh-hant/後漢書/卷69"]]},
+  historical_arc_capital:{"counts":[2,1,2],"front":false,"title":["董卓入洛","董卓の入洛"],"text":["董卓迎帝還洛，收編何進舊部，掌握朝政。","董卓は皇帝を迎え、何進の旧兵を吸収し朝廷を掌握した。"],"alternative":["拒西涼軍入城","西涼軍の入城を拒否"],"effect":["依史勢推進 · 士氣 -10 · 外交 -8","史実に沿って進める · 士気 -10 · 外交 -8"],"sources":[["三國志/卷06","https://zh.wikisource.org/zh-hant/三國志/卷06"]]},
+  historical_arc_lubu:{"counts":[1,3,1],"front":false,"title":["王允與呂布誅董卓","王允と呂布の董卓誅殺"],"text":["王允與呂布密謀，董卓入未央宮時遇伏身亡。","王允と呂布が謀り、董卓は未央宮に入る際に討たれた。"],"alternative":["查驗宿衛，護送董卓","近衛兵を調べ董卓を護衛"],"effect":["董卓身亡，王允主持朝政 · 士氣 -6","董卓が死去し王允が朝政を執る · 士気 -6"],"sources":[["三國志/卷06","https://zh.wikisource.org/zh-hant/三國志/卷06"]]},
+  historical_arc_changan:{"counts":[1,3,1],"front":false,"title":["李傕郭汜反攻長安","李傕と郭汜の長安攻め"],"text":["李傕、郭汜等收聚涼州兵反攻，呂布敗走，王允遇害。","李傕と郭汜らは涼州兵を集めて反撃し、呂布は敗走、王允は殺された。"],"alternative":["赦免涼州舊部","涼州軍を赦免する"],"effect":["王允身亡，李傕掌權 · 士氣 -6","王允が死去し李傕が実権を握る · 士気 -6"],"sources":[["三國志/卷06","https://zh.wikisource.org/zh-hant/三國志/卷06"]]},
+  historical_arc_sunce:{"counts":[1,2,1],"front":false,"title":["孫策遇刺","孫策襲撃"],"text":["孫策出獵，遭許貢門客襲擊。臨終前將江東託付孫權。","狩りに出た孫策は許貢の食客に襲われ、死に臨んで江東を孫権に託した。"],"alternative":["增派護衛，取消獨獵","護衛を増やし単独の狩りを中止"],"effect":["孫策身亡，孫權繼位 · 士氣 -6","孫策が死去し孫権が継ぐ · 士気 -6"],"sources":[["三國志/卷46","https://zh.wikisource.org/zh-hant/三國志/卷46"]]},
+  historical_arc_sunquan:{"counts":[1,1,1],"front":false,"title":["孫權繼領江東","孫権、江東を継ぐ"],"text":["張昭、周瑜等輔佐孫權，江東諸將漸次歸心。","張昭や周瑜らが孫権を支え、江東の諸将はしだいに従った。"],"alternative":["開府厚賞部曲","諸将と兵を厚く報いる"],"effect":["依史勢推進 · 士氣 +8","史実に沿って進める · 士気 +8"],"sources":[["三國志/卷47","https://zh.wikisource.org/zh-hant/三國志/卷47"]]},
+  historical_arc_xuyou:{"counts":[2,3,2],"front":false,"title":["許攸夜奔曹營","許攸、曹操の陣へ"],"text":["許攸離開袁紹，向曹操指出烏巢糧屯的弱點。","袁紹を離れた許攸は、烏巣の兵糧庫の弱点を曹操に告げた。"],"alternative":["安撫許攸，封鎖糧報","許攸を慰留し糧庫の情報を守る"],"effect":["許攸轉投曹操 · 士氣 -5 · 外交 -8","許攸が曹操に仕える · 士気 -5 · 外交 -8"],"sources":[["三國志/卷01","https://zh.wikisource.org/zh-hant/三國志/卷01"]]},
+  historical_arc_wuchao:{"counts":[2,3,2],"front":false,"title":["夜襲烏巢","烏巣夜襲"],"text":["曹操親率輕兵夜襲淳于瓊糧營，袁軍軍心動搖。","曹操は自ら軽装兵を率いて淳于瓊の糧営を襲い、袁軍は動揺した。"],"alternative":["分倉設伏，保住軍糧","兵糧を分散し伏兵を置く"],"effect":["本城損失現糧 40% · 士氣 -6 · 外交 -8","対象都市の兵糧を 40% 失う · 士気 -6 · 外交 -8"],"sources":[["三國志/卷01","https://zh.wikisource.org/zh-hant/三國志/卷01"]]},
+  historical_arc_huang:{"counts":[2,3,2],"front":false,"title":["黃蓋詐降","黄蓋の偽降"],"text":["黃蓋見曹軍船艦相連，建議火攻，先以書信詐降。","曹軍の船が連なるのを見た黄蓋は火攻めを提案し、偽りの降書を送った。"],"alternative":["放棄火計，整軍固守","火計を見送り守りを固める"],"effect":["依史勢推進 · 士氣 +5 · 外交 -8","史実に沿って進める · 士気 +5 · 外交 -8"],"sources":[["三國志/卷54","https://zh.wikisource.org/zh-hant/三國志/卷54"]]},
+  historical_arc_fire:{"counts":[2,3,2],"front":false,"title":["火燒赤壁","赤壁の火攻め"],"text":["黃蓋以蒙衝載薪灌油，乘風縱火，火勢延及岸上營寨。","黄蓋は薪と油を積んだ船を風に乗せ、炎は岸の陣営にまで広がった。"],"alternative":["解開船陣，設哨攔舟","船を離し哨船で迎撃"],"effect":["本城損失現糧 35% · 士氣 -6 · 外交 -8","対象都市の兵糧を 35% 失う · 士気 -6 · 外交 -8"],"sources":[["三國志/卷54","https://zh.wikisource.org/zh-hant/三國志/卷54"]]},
+  historical_arc_white:{"counts":[2,2,2],"front":false,"title":["呂蒙白衣渡江","呂蒙の白衣渡江"],"text":["呂蒙讓精兵扮作商旅收取沿江哨所，直抵南郡。","呂蒙は精兵を商人に扮させて川沿いの見張りを押さえ、南郡に迫った。"],"alternative":["查驗商舟，加固江防","商船を検め川岸を警備"],"effect":["本城損失現糧 20% · 士氣 -6 · 外交 -8","対象都市の兵糧を 20% 失う · 士気 -6 · 外交 -8"],"sources":[["三國志/卷54","https://zh.wikisource.org/zh-hant/三國志/卷54"]]},
+  historical_arc_maicheng:{"counts":[2,2,2],"front":false,"title":["關羽敗走麥城","関羽、麦城へ退く"],"text":["江陵失守，關羽退往麥城，突圍時在臨沮一帶被俘。","江陵を失った関羽は麦城へ退き、脱出の際に臨沮付近で捕らえられた。"],"alternative":["開山路，接應關羽","間道を開き関羽を救援"],"effect":["關羽身亡，所部歸入預備兵 · 士氣 -6 · 外交 -8","関羽が死亡し配下は予備兵に移る · 士気 -6 · 外交 -8"],"sources":[["三國志/卷54","https://zh.wikisource.org/zh-hant/三國志/卷54"]]},
+  historical_arc_wei:{"counts":[1,1,1],"front":false,"title":["曹丕代漢","曹丕の受禅"],"text":["漢獻帝禪位，曹丕於繁陽受禪，改元黃初。","献帝から帝位を譲られた曹丕は繁陽で即位し、黄初と改元した。"],"alternative":["暫奉漢室，撥錢安民","漢室を奉じ民を慰撫"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷02","https://zh.wikisource.org/zh-hant/三國志/卷02"]]},
+  historical_arc_han:{"counts":[1,2,1],"front":false,"title":["劉備成都稱帝","劉備、成都で即位"],"text":["劉備在成都即皇帝位，延續漢號，改元章武。","成都で即位した劉備は漢の国号を継ぎ、章武と改元した。"],"alternative":["緩議尊號，先安巴蜀","即位を延期し巴蜀を安定"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"]]},
+  historical_arc_wu:{"counts":[1,1,1],"front":false,"title":["孫權武昌稱帝","孫権、武昌で即位"],"text":["孫權在武昌即皇帝位，改元黃龍，後遷都建業。","武昌で即位した孫権は黄龍と改元し、のちに建業へ遷都した。"],"alternative":["暫守王號，整頓水軍","王号を保ち水軍を整備"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷47","https://zh.wikisource.org/zh-hant/三國志/卷47"]]},
+  historical_arc_baidi:{"counts":[1,3,2],"front":false,"title":["白帝託孤","白帝城の遺託"],"text":["劉備病篤於永安，託孤諸葛亮，以李嚴為副。","永安で病に伏した劉備は諸葛亮に後事を託し、李厳を副とした。"],"alternative":["延醫留駕，暫緩託孤","療養を優先し委任を延期"],"effect":["劉備病逝，劉禪繼位 · 士氣 -6","劉備が死去し劉禅が継ぐ · 士気 -6"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"]]},
+  historical_arc_jieting:{"counts":[2,3,2],"front":false,"title":["街亭失守","街亭の敗戦"],"text":["馬謖違背部署，在街亭被張郃擊敗，蜀軍退回漢中。","馬謖は指示に背き街亭で張郃に敗れ、蜀軍は漢中へ退いた。"],"alternative":["當道下寨，守住水源","街道に陣を敷き水源を守る"],"effect":["本城損失現糧 25% · 士氣 -6 · 外交 -8","対象都市の兵糧を 25% 失う · 士気 -6 · 外交 -8"],"sources":[["三國志/卷35","https://zh.wikisource.org/zh-hant/三國志/卷35"]]},
+  historical_arc_masu:{"counts":[1,2,1],"front":false,"title":["諸葛亮治馬謖之罪","馬謖の軍律違反"],"text":["《諸葛亮傳》記戮謖謝眾，《馬良傳》亦記下獄物故，本作採軍法處死一說。","諸葛亮伝には処刑、馬良伝には獄死とある。本作では軍律による処刑を採る。"],"alternative":["赦其死罪，留用馬謖","死罪を免じ馬謖を留める"],"effect":["馬謖身亡，所部歸入預備兵 · 士氣 -6","馬謖が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["三國志/卷35","https://zh.wikisource.org/zh-hant/三國志/卷35"]]},
+  historical_arc_wuzhang:{"counts":[1,1,1],"front":false,"title":["諸葛亮病逝五丈原","諸葛亮、五丈原で病没"],"text":["諸葛亮與魏軍相持百餘日，病逝軍中。","魏軍と百日余り対峙した諸葛亮は陣中で病没した。"],"alternative":["提早撤軍，延醫休養","早く撤兵し療養させる"],"effect":["諸葛亮身亡，所部歸入預備兵 · 士氣 -6","諸葛亮が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["三國志/卷35","https://zh.wikisource.org/zh-hant/三國志/卷35"]]},
+  historical_arc_weiyan:{"counts":[1,2,1],"front":false,"title":["魏延與楊儀之爭","魏延と楊儀の対立"],"text":["退軍時魏延、楊儀互相表奏謀反。魏延部眾離散，馬岱追斬魏延。","撤退中に魏延と楊儀は互いに反逆を訴え、兵を失った魏延は馬岱に斬られた。"],"alternative":["分道撤軍，調解二將","別路で撤兵させ両将を仲裁"],"effect":["魏延身亡，所部歸入預備兵 · 士氣 -6","魏延が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["三國志/卷40","https://zh.wikisource.org/zh-hant/三國志/卷40"]]},
+  historical_arc_wangling:{"counts":[1,2,1],"front":false,"title":["淮南一叛・王凌之謀","淮南一叛・王凌の計画"],"text":["王凌謀立楚王曹彪，司馬懿沿水路疾進，王凌迎降。","楚王曹彪の擁立を図った王凌は、司馬懿の急進を受けて降伏した。"],"alternative":["以詔安撫淮南諸軍","詔で淮南の諸軍を慰撫"],"effect":["本城損失現糧 10% · 士氣 -6","対象都市の兵糧を 10% 失う · 士気 -6"],"sources":[["三國志/卷28","https://zh.wikisource.org/zh-hant/三國志/卷28"]]},
+  historical_arc_guanqiu:{"counts":[1,3,1],"front":false,"title":["淮南二叛・毌丘儉文欽起兵","淮南二叛・毌丘倹と文欽"],"text":["毌丘儉、文欽自壽春舉兵討司馬師，兵敗後文欽奔吳。","毌丘倹と文欽は寿春で司馬師討伐の兵を挙げ、敗れた文欽は呉に逃れた。"],"alternative":["撤回徵令，分兵駐防","召還を撤回し分駐させる"],"effect":["本城損失現糧 15% · 士氣 -6","対象都市の兵糧を 15% 失う · 士気 -6"],"sources":[["三國志/卷28","https://zh.wikisource.org/zh-hant/三國志/卷28"]]},
+  historical_arc_dan:{"counts":[1,2,1],"front":false,"title":["淮南三叛・壽春之圍","淮南三叛・寿春包囲"],"text":["諸葛誕據壽春求援於吳，司馬昭長圍其城，翌年城破。","寿春に拠った諸葛誕は呉に救援を求めた。司馬昭が包囲し翌年陥落した。"],"alternative":["留任諸葛誕，餉軍安眾","諸葛誕を留任させて軍を慰撫"],"effect":["本城損失現糧 25% · 士氣 -6","対象都市の兵糧を 25% 失う · 士気 -6"],"sources":[["三國志/卷28","https://zh.wikisource.org/zh-hant/三國志/卷28"]]},
+  historical_arc_sima:{"counts":[1,1,1],"front":false,"title":["司馬氏掌政","司馬氏の執政"],"text":["高平陵之變後，曹爽一黨覆滅，司馬氏掌握魏廷大權。","高平陵の変で曹爽一派が失脚し、司馬氏が魏の実権を握った。"],"alternative":["分掌禁軍，制衡太傅","禁軍を分け太傅を牽制"],"effect":["依史勢推進 · 士氣 +6","史実に沿って進める · 士気 +6"],"sources":[["三國志/卷04","https://zh.wikisource.org/zh-hant/三國志/卷04"]]},
+  historical_arc_yinping:{"counts":[2,1,2],"front":false,"title":["鄧艾偷渡陰平","鄧艾、陰平を越える"],"text":["鄧艾從陰平進入險道，出江由，逼近成都。","鄧艾は陰平から険路を越え江由に出て、成都に迫った。"],"alternative":["封險道，增援江由","間道を塞ぎ江由に増援"],"effect":["本城損失現糧 20% · 士氣 -6 · 外交 -8","対象都市の兵糧を 20% 失う · 士気 -6 · 外交 -8"],"sources":[["三國志/卷28","https://zh.wikisource.org/zh-hant/三國志/卷28"]]},
+  historical_arc_chengdu:{"counts":[2,2,2],"front":false,"title":["成都請降","成都の降伏"],"text":["綿竹失守後，劉禪聽從譙周之議，向鄧艾請降。","綿竹を失った劉禅は譙周の進言を受けて鄧艾に降伏した。"],"alternative":["拒降，固守成都","降伏を拒み成都を守る"],"effect":["全勢力歸降，交出所有城池與軍隊，本方戰役結束","全都市と軍勢を引き渡して降伏し、自勢力の戦役を終了"],"sources":[["三國志/卷33","https://zh.wikisource.org/zh-hant/三國志/卷33"]]},
+  historical_arc_zhonghui:{"counts":[1,1,1],"front":false,"title":["鍾會之亂","鍾会の乱"],"text":["鍾會在成都拘禁諸將，與姜維謀變，亂軍攻入，二人皆死。","鍾会は成都で諸将を拘束し姜維と挙兵を企てたが、乱兵に両者とも殺された。"],"alternative":["分置諸軍，調離鍾會","諸軍を分け鍾会を転任"],"effect":["鍾會身亡，所部歸入預備兵 · 士氣 -6","鍾会が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["三國志/卷28","https://zh.wikisource.org/zh-hant/三國志/卷28"]]},
+  historical_arc_jin:{"counts":[1,1,1],"front":false,"title":["司馬炎受禪建晉","司馬炎、西晋を建てる"],"text":["泰始元年十二月，司馬炎受魏禪，改國號為晉。","泰始元年十二月、司馬炎は魏の禅譲を受けて国号を晋とした。"],"alternative":["維持魏統，暫緩禪讓","魏を存続させ禅譲を見送る"],"effect":["司馬炎執掌朝廷，改旗為晉 · 士氣 +10","司馬炎が即位し晋の旗に替わる · 士気 +10"],"sources":[["晉書/卷003","https://zh.wikisource.org/zh-hant/晉書/卷003"]]},
+  historical_arc_jianye:{"counts":[2,2,2],"front":false,"title":["王濬入建業，晉滅吳","王濬、建業に入る"],"text":["王濬舟師直抵建業，孫皓出降。天下統一仍依本局實際領地判定。","王濬が建業に達し孫皓が降伏した。天下統一は実際の領地で判定する。"],"alternative":["保留江防，拒絕投降","長江の守りを固め降伏を拒む"],"effect":["全勢力歸降，交出所有城池與軍隊，本方戰役結束","全都市と軍勢を引き渡して降伏し、自勢力の戦役を終了"],"sources":[["晉書/卷042","https://zh.wikisource.org/zh-hant/晉書/卷042"]]},
+  historical_arc_himiko:{"counts":[2,0,2],"front":false,"title":["卑彌呼遣使帶方","卑弥呼、帯方に遣使"],"text":["倭女王遣難升米等至帶方求朝貢。景初二年與三年有異說，本作留出兩年窗口。","倭の女王は難升米らを帯方に派遣した。景初二年と三年の異説を踏まえ両年に機会を設けた。"],"alternative":["改派商船，暫不朝貢","商船だけを送り朝貢を延期"],"effect":["依史勢推進 · 士氣 +4 · 外交 +10","史実に沿って進める · 士気 +4 · 外交 +10"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
+  historical_arc_steppe:{"counts":[1,0,2],"front":false,"title":["鮮卑諸部分立","鮮卑諸部の分立"],"text":["檀石槐死後各部漸分，步度根、軻比能等先後崛起。開局以分部調兵表現離心。","檀石槐の死後、諸部が分立し歩度根や軻比能らが台頭した。兵の分散で表現する。"],"alternative":["會盟諸部，共守牧地","諸部を結び牧地を共同防衛"],"effect":["分調三分之一預備兵至東部 · 士氣 -8","予備兵の三分の一を東部に移す · 士気 -8"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
+  historical_arc_kebineng:{"counts":[2,0,2],"front":false,"title":["軻比能遇刺","軻比能暗殺"],"text":["幽州刺史王雄遣韓龍刺殺軻比能，鮮卑諸部再度分散。","幽州刺史王雄が韓龍を送り軻比能を暗殺させると、鮮卑の諸部は再び分かれた。"],"alternative":["搜查來客，加強王帳守備","来客を調べ本営を警備"],"effect":["部眾離散，軍心受挫 · 士氣 -10 · 外交 -8","諸部が離散し士気が下がる · 士気 -10 · 外交 -8"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
+  historical_arc_khan:{"counts":[1,0,2],"front":false,"title":["軻比能崛起","軻比能の台頭"],"text":["軻比能以勇健、賞罰公平得眾。此處取魏初聯絡諸部為推演時點。","軻比能は勇気と公平な賞罰で人望を得た。魏初に諸部を結ぶ場面として描く。"],"alternative":["各部自治，賞賜牧民","各部の自治を認め牧民を慰労"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
+  historical_arc_seal:{"counts":[2,0,2],"front":false,"title":["親魏倭王金印","親魏倭王の金印"],"text":["魏授卑彌呼親魏倭王，賜金印紫綬。詔命與渡海送達有時間差。","魏は卑弥呼に親魏倭王の称号と金印紫綬を授けた。詔と印の到着には時差があった。"],"alternative":["只許互市，暫緩冊封","交易のみ許し冊封を延期"],"effect":["依史勢推進 · 士氣 +5 · 外交 +10","史実に沿って進める · 士気 +5 · 外交 +10"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
+  historical_arc_fleet:{"counts":[2,3,2],"front":false,"title":["晉軍順江伐吳","晋軍、長江を下る"],"text":["王濬自益州率水軍東下，杜預攻江陵，多路進軍。","王濬は益州から水軍を東へ進め、杜預は江陵を攻めた。"],"alternative":["按兵修船，暫緩東征","船を修理し東征を見送る"],"effect":["依史勢推進 · 士氣 +8 · 外交 -8","史実に沿って進める · 士気 +8 · 外交 -8"],"sources":[["晉書/卷042","https://zh.wikisource.org/zh-hant/晉書/卷042"]]},
+  historical_arc_regent:{"counts":[1,2,1],"front":false,"title":["諸葛亮輔政","諸葛亮の輔政"],"text":["劉禪繼位，諸葛亮受命輔政，開府治事。","劉禅が即位し、諸葛亮は丞相府を開いて政務を担った。"],"alternative":["分任政務，安定朝局","政務を分担し朝廷を安定"],"effect":["依史勢推進 · 士氣 +8","史実に沿って進める · 士気 +8"],"sources":[["三國志/卷35","https://zh.wikisource.org/zh-hant/三國志/卷35"]]},
+ // END history-arc
   historical_wu_funan:{
    title:["呂岱遣使南海","呂岱、南海へ使者を送る"],
    counts:[1,2,2],front:false,
@@ -537,6 +579,14 @@
   }
   const [factions,people,cities]=HISTORICAL_CAMPAIGNS[row.kind];
   let validDetails=Object.keys(row.details).length===0;
+  if(CHAPTER_TEXT[row.kind]?.alternative){
+   const d=row.details;
+   validDetails=Object.keys(d).sort().join(',')==='branch,gold,grain,morale,relation,troops'&&
+    ['record','diverge'].includes(d.branch)&&['gold','grain','morale','relation','troops'].every(k=>Number.isSafeInteger(d[k]))&&
+    d.gold<=0&&d.gold>=-50&&d.grain<=0&&d.troops>=0&&d.troops<=99999&&Math.abs(d.morale)<=100&&
+    d.relation>=-8&&d.relation<=10&&(d.branch==='record'?d.gold===0:
+     d.grain===0&&d.troops===0&&d.relation===0&&d.morale>=0&&d.morale<=4);
+  }
   if(row.kind==='historical_dong_zhuo_relocation')validDetails=validDongZhuoRelocation(row,grainScale);
   if(RUNAN_JOINS.has(row.kind)){
    const d=row.details;
@@ -824,6 +874,13 @@
    const observing=view?.game?.player==='observer';
    const chapter=CHAPTER_TEXT[row.kind];
    if(chapter){
+    if(chapter.alternative){
+     const d=row.details;
+     const deltas=[['gold','金','金'],['grain','糧','兵糧'],['morale','士氣','士気'],['relation','外交','外交'],['troops','調入預備兵','予備兵に移動']]
+      .filter(([k])=>d[k]).map(([k,tc,ja])=>text(tc,ja)+' '+(d[k]>0?'+':'')+d[k].toLocaleString());
+     const action=d.branch==='diverge'?text('本局改寫 · ','別の道 · ')+text(...chapter.alternative):text('本局 · ','今回 · ')+text(...chapter.effect).split(' · ')[0];
+     return action+'。'+(deltas.length?deltas.join('　')+'。':'')+' '+text('史載：','史書：')+text(...chapter.text);
+    }
     const history=text(...(chapter.aftermath&&row.month===9?chapter.aftermath:chapter.text));
     if(row.kind==='historical_longyou_response'&&Array.isArray(row.details.joined)){
      const joined=names({...row,person_ids:row.details.joined},true).people.join(text('、','・'));
@@ -1291,6 +1348,7 @@
    if(row.kind==='earthquake'&&row.details.aftershock)return text('餘震速報','余震速報');
    if(row.kind==='transport_returned'&&row.details.reason==='empty_closed')return text('空運隊結案','空の輸送隊の任務終了');
    if(row.kind==='march_retreat'&&['node_wait_rescue','node_wait_no_exit'].includes(row.details.reason))return text('部隊滯留','部隊の足止め');
+   if(CHAPTER_TEXT[row.kind]?.alternative&&row.details.branch==='diverge')return text('改寫 · ','分岐 · ')+text(...CHAPTER_TEXT[row.kind].alternative);
    return row.kind==='tactic'&&row.details.qimen_phase==='daily'?text('奇門日界效果','奇門の日界効果'):text(...KINDS[row.kind]);
   }
   function eventDate(row){return `${row.year}年${row.month}月${{1:'上旬',11:'中旬',21:'下旬'}[row.day]}`;}
@@ -1519,5 +1577,5 @@
    dispose(){clear();disposed=true;modal?.removeEventListener?.('cancel',onCancel);modal?.removeEventListener?.('close',onClose);parent?.removeEventListener?.('close',requestPump);doc?.removeEventListener?.('game-language-change',onLanguage);}
   });
  }
- if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent};else root.GameEvents={create,chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
+ if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent};else root.GameEvents={create,story:kind=>CHAPTER_TEXT[kind],chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
 })(typeof window==='object'?window:globalThis);

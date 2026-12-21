@@ -1,0 +1,66 @@
+"""Refresh the static scene allowlist and bilingual History 2.0 event entries."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'source'))
+from remake.history_arc import STORIES, SURRENDER, DEATH, RAIDS, SPIRIT
+
+
+def entry(s):
+    book = {'S':'三國志','H':'後漢書','J':'晉書'}[s.source[0]]
+    chapter = book+'/卷'+s.source[1:].zfill(2)
+    sides = list(dict.fromkeys(owner for _,owner in s.seats))
+    action = {
+        'xuyou':('許攸轉投曹操','許攸が曹操に仕える'),
+        'sunce':('孫策身亡，孫權繼位','孫策が死去し孫権が継ぐ'),
+        'baidi':('劉備病逝，劉禪繼位','劉備が死去し劉禅が継ぐ'),
+        'lubu':('董卓身亡，王允主持朝政','董卓が死去し王允が朝政を執る'),
+        'changan':('王允身亡，李傕掌權','王允が死去し李傕が実権を握る'),
+        'jin':('司馬炎執掌朝廷，改旗為晉','司馬炎が即位し晋の旗に替わる'),
+        'steppe':('分調三分之一預備兵至東部','予備兵の三分の一を東部に移す'),
+        'kebineng':('部眾離散，軍心受挫','諸部が離散し士気が下がる'),
+    }
+    key=s.key
+    if key in SURRENDER:
+        effect=('全勢力歸降，交出所有城池與軍隊，本方戰役結束','全都市と軍勢を引き渡して降伏し、自勢力の戦役を終了')
+    elif key in action:
+        effect=action[key]
+    elif key in DEATH:
+        who={607:'張角',132:'何進',765:'馬謖',440:'諸葛亮',189:'魏延',147:'關羽',406:'鍾會'}[DEATH[key]]
+        effect=(who+'身亡，所部歸入預備兵',who.replace('關','関').replace('會','会')+'が死亡し配下は予備兵に移る')
+    elif key in RAIDS:
+        effect=(f'本城損失現糧 {RAIDS[key]}%',f'対象都市の兵糧を {RAIDS[key]}% 失う')
+    else:
+        effect=('依史勢推進','史実に沿って進める')
+    morale=SPIRIT.get(key,-6 if key in RAIDS or key in DEATH else -5 if key=='xuyou' else 0)
+    if morale:
+        effect=tuple(t+f' · 士氣 {morale:+d}' if i==0 else t+f' · 士気 {morale:+d}' for i,t in enumerate(effect))
+    if len(sides)==2 and key not in SURRENDER:
+        delta=10 if key in ('himiko','seal') else -8
+        effect=tuple(t+f' · 外交 {delta:+d}' for t in effect)
+    return dict(counts=[len(sides),len(s.cast),len(s.seats)],front=False,title=s.title,
+                text=s.context,alternative=s.alternative,effect=effect,
+                sources=[[chapter,'https://zh.wikisource.org/zh-hant/'+chapter]])
+
+
+def refresh(file,start,end,rows):
+    path=ROOT/'game'/file
+    content=path.read_text()
+    first=content.index(start)+len(start)
+    last=content.index(end,first)
+    new=content[:first]+'\n'+'\n'.join(rows)+'\n'+content[last:]
+    if '--check' in sys.argv:
+        if new!=content:
+            raise SystemExit('Rebuild '+file)
+    else:
+        path.write_text(new)
+
+
+if __name__=='__main__':
+    refresh('events.js','// BEGIN history-arc',' // END history-arc',
+            ['  '+k+':'+json.dumps(entry(s),ensure_ascii=False,separators=(',',':'))+','
+             for k,s in STORIES.items()])
+    refresh('serve.py','# BEGIN history-arc','                   # END history-arc',
+            ["                   '"+k.replace('_','-')+"'," for k in STORIES])

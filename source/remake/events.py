@@ -5,7 +5,7 @@ conquests, consume random numbers, or acknowledge/advance a game from the UI.
 """
 from copy import deepcopy
 import re
-from . import historical_campaigns, observer, southern_mission, three_visits, runan_campaign
+from . import historical_campaigns, history_arc, observer, southern_mission, three_visits, runan_campaign
 from . import grain_units, seismic_damage, historical_disasters, regional_hazards
 from .battle_supply import COALITION_LIMIT, denominator, MAX_BATTLE_DAILY_UNITS
 from .city_development import LIMITS as DEVELOPMENT_LIMITS, POPULATION_UNIT, valid_population
@@ -76,6 +76,7 @@ DETAILS = {
     'faction_coup': {'coup_id','reason','released_troops'},
     'faction_coup_skipped': {'coup_id','reason','released_troops'},
     **{kind: set() for kind in historical_campaigns.EVENT_FACTIONS},
+    **dict.fromkeys(history_arc.STORIES, history_arc.FIELDS),
     historical_campaigns.DONG_ZHUO_RELOCATION: historical_campaigns.DONG_ZHUO_RELOCATION_DETAILS,
     historical_campaigns.LONGYOU_RESPONSE: {'joined', 'governor_withdrew'},
     **dict.fromkeys((runan_campaign.FIRST_JOIN, runan_campaign.SECOND_JOIN), runan_campaign.JOIN_DETAILS),
@@ -519,7 +520,16 @@ def transition(campaign, before, after, kind, payload):
              factions=[] if observing else [after.player], details=dict(difficulty=after.extension['difficulty'],
              scenario_title=campaign.catalog.data['title']), audience='world' if observing else 'player')
         return
+    # A historical chapter already narrates this exact loss or transfer. Other
+    # officer changes in the same command still need their normal notification.
+    settled = after.extension.get(history_arc.RECEIPTS, {}).keys() - before.extension.get(history_arc.RECEIPTS, {}).keys()
+    narrated = {history_arc.pid(history_arc.DEATH[s.key]) for k in settled
+                if (s := history_arc.STORIES.get(k)) and s.key in history_arc.DEATH}
+    if history_arc.kind('xuyou') in settled:
+        narrated.add(history_arc.pid(217))
     for ident, officer in sorted(after.officers.items(), key=lambda item: ref_sort_key(item[0])):
+        if officer.person_id in narrated:
+            continue
         previous = before.officers.get(ident)
         if kind == three_visits.COMMAND and officer.person_id == three_visits.ZHUGE_LIANG:
             continue  # The Longzhong scene records its own enlistment.
@@ -657,6 +667,8 @@ def validate(campaign, state):
             if value is None or type(value) is bool:
                 return True
             if type(value) is int:
+                if row['kind'] in history_arc.STORIES:
+                    return -(2**53-1) <= value <= 2**53-1
                 return (-1 if row['kind']=='equipment_acquired' else 0) <= value <= 2**53-1
             if isinstance(value, str):
                 return len(value) <= 500
