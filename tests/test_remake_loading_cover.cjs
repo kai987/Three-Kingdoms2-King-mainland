@@ -140,13 +140,16 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   assert.equal(ms,delay);timers.delete(fn);fn();
  }
  const early={id:'mainland184-02',title:'黃巾之亂'},late={id:'mainland211-07-tongguan',title:'潼關之戰'};
- for(const [opening,name] of [['200-01','baima'],['207-09','longzhong'],['208-10','changban'],['215-08','xiaoyao'],['219-07','white-robes'],['227-02','eight-formations'],['234-02','wooden-ox'],['249-01','ganlu']]){
+ for(const [opening,name] of [['200-01','baima'],['207-09','longzhong'],['208-10','changban'],['215-08','xiaoyao'],['219-07','white-robes'],['221-07','yiling'],['227-02','eight-formations'],['234-02','wooden-ox'],['249-01','ganlu']]){
   const row={id:'mainland'+opening};
   assert.equal(api.episodeArt(row).url,'/nested/assets/loading/history/'+name+'.webp');
   assert.equal(api.episodeArt(row,true).url,'/nested/assets/loading/history/4k/'+name+'.webp');
   assert.equal(api.episodeArt({...row,main_scenario:{fictional:true}}),null);
  }
  assert.equal(api.episodeArt(early),null);
+ const fire=api.episodeArt({id:'mainland221-07'});
+ assert.equal(fire.when,'222-06');
+ assert.deepEqual([...fire.title],['222年・夷陵，陸遜火燒連營','222年・夷陵の戦い、陸遜の火計']);
  const imaginary={id:'mainland197-07',main_scenario:{fictional:true}};
  assert.equal(api.historicalArt(imaginary),null);
  assert.equal(api.historicalArt({id:'mainland../184-02'}),null);
@@ -192,7 +195,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  const expected=[
   '184-02','188-06','190-01','191-10','194-06','196-06','198-03','baima','200-01','202-06',
   '207-09','longzhong','changban','208-10','211-07-tongguan','212-12','xiaoyao','215-08','217-07',
-  '219-07','white-robes','221-07','225-07','227-02','eight-formations','wooden-ox','234-02',
+  '219-07','white-robes','221-07','yiling','225-07','227-02','eight-formations','wooden-ox','234-02',
   '238-01','249-01','ganlu','263-05','279-11'
  ];
  for(const [i,key] of expected.entries()){

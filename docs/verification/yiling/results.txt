@@ -1,0 +1,22 @@
+game/assets/loading/history/yiling.webp
+  Width: 1672
+  Height: 941
+No error detected.
+game/assets/loading/history/4k/yiling.webp
+  Width: 3840
+  Height: 2160
+No error detected.
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.911s
+
+OK
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+All shipped loading images match game/assets/loading.
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (42.4s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:5115:1 › Liu Bei can make three visits and recruit Zhuge Liang after restoring a save (44.6s)
+  2 passed (1.5m)
+  ✓  1 [desktop-chromium] › docs/verification/yiling/carousel.spec.mjs:3:1 › Yiling follows the original camp scene and the full painting opens from the menu (9.9s)
+  ✓  2 [touch-chromium] › docs/verification/yiling/carousel.spec.mjs:3:1 › Yiling follows the original camp scene and the full painting opens from the menu (10.7s)
+  ✓  3 [wide-chromium] › docs/verification/yiling/carousel.spec.mjs:3:1 › Yiling follows the original camp scene and the full painting opens from the menu (10.1s)
+  3 passed (33.1s)
