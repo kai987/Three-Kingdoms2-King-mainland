@@ -10,6 +10,10 @@ on:
         description: Run every regression group
         type: boolean
         default: true
+      spot_only:
+        description: Run the independent sample on codex/ci-spot-independent (disable force_full)
+        type: boolean
+        default: false
   schedule:
     # Daily full regression at 03:00 Japan time; verification only.
     - cron: '0 18 * * *'
@@ -27,4 +31,5 @@ jobs:
   verify:
     uses: ./.github/workflows/web-checks.yml
     with:
+      independent: ${{ github.event_name == 'workflow_dispatch' && inputs.spot_only && !inputs.force_full }}
       force_full: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.force_full) }}

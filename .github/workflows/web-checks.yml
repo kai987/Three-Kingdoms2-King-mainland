@@ -9,6 +9,9 @@ on:
       force_full:
         type: boolean
         default: false
+      independent:
+        type: boolean
+        default: false
       publish:
         type: boolean
         default: false
@@ -24,6 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      independent: ${{ steps.mode.outputs.independent }}
       study: ${{ steps.plan.outputs.study }}
       archive_ref: ${{ steps.plan.outputs.archive_ref }}
       archive_dir: ${{ steps.plan.outputs.archive_dir }}
@@ -49,10 +53,18 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'
+      - name: Isolate manual sample from every approval and publication path
+        id: mode
+        env:
+          INDEPENDENT: ${{ inputs.independent }}
+          ALLOWED: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/ci-spot-independent' && !inputs.force_full && !inputs.publish }}
+        run: |
+          if [ "$INDEPENDENT" = true ] && [ "$ALLOWED" != true ]; then exit 1; fi
+          printf 'independent=%s\n' "$INDEPENDENT" >> "$GITHUB_OUTPUT"
       - name: Select required checks from cumulative source changes
         env:
           GH_TOKEN: ${{ github.token }}
-          FORCE_FULL: ${{ inputs.force_full }}
+          FORCE_FULL: ${{ inputs.force_full || inputs.independent }}
           PUBLISH_REQUESTED: ${{ inputs.publish }}
         run: |
           mkdir -p build/ci
@@ -208,7 +220,7 @@ jobs:
           retention-days: 3
   campaign-rules:
     needs: [scope, native-rules]
-    if: needs.scope.outputs.rules == 'true' && needs.scope.outputs.reuse != 'true'
+    if: needs.scope.outputs.rules == 'true' && needs.scope.outputs.reuse != 'true' && needs.scope.outputs.independent != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}
     strategy:
@@ -273,8 +285,8 @@ jobs:
     # Keep every turn and seed; budget the complete replay instead of trimming it.
     timeout-minutes: 40
     strategy:
-      # Reserve the browser slots even when native rules finish first.
-      max-parallel: 3
+      # Full runs reserve browser slots. The smaller experiment can fit all eight fragments.
+      max-parallel: ${{ needs.scope.outputs.independent == 'true' && 8 || 3 }}
       fail-fast: false
       matrix:
         include:
@@ -538,7 +550,7 @@ jobs:
           node tests/browser_engine_smoke.mjs build/web
   browser-ui:
     needs: [scope, web-build]
-    if: needs.scope.outputs.web == 'true' && needs.scope.outputs.reuse != 'true'
+    if: needs.scope.outputs.web == 'true' && needs.scope.outputs.reuse != 'true' && needs.scope.outputs.independent != 'true'
     runs-on: ubuntu-latest
     # Allow for runner variability in the full touch suite with the expanded map.
     timeout-minutes: ${{ matrix.project == 'touch-chromium' && 40 || 35 }}
@@ -634,7 +646,7 @@ jobs:
           retention-days: 7
   gate:
     needs: [scope, offline-evidence, docs-check, native-rules, source-and-browser, scoped-tests, campaign-rules, campaign-soak, web-build, wasm-parity, browser-ui, resupply-ui]
-    if: always()
+    if: always() && needs.scope.outputs.independent != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -744,20 +756,64 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # Paired pilot only. No publication, PR proof, gate dependency or reuse.
-  spot-trial:
-    if: >-
-      github.event_name == 'workflow_dispatch' && inputs.force_full && !inputs.publish &&
-      github.ref == 'refs/heads/codex/ci-spot-trial' &&
-      needs.scope.outputs.mode == 'full' && needs.scope.outputs.reuse != 'true'
-    needs: [scope, native-rules, web-build]
+  sample-ui:
+    needs: [scope, web-build]
+    if: needs.scope.outputs.independent == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
-    continue-on-error: true
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        lane: [desktop-1, desktop-2, touch-1, touch-2, python, rust, replay-1, replay-2]
+        lane: [touch-1, touch-2, touch-3, desktop-1, desktop-2, desktop-3]
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.gitignore
+            /.github/actions/browser-tools/
+            /tests/
+            /tools/browser-tests/
+            /tools/ci/
+            /source/
+            /game/config/
+            /game/data/
+            /game/assets/map-presentation.json
+            /game/assets/battlefields/index.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.13'
+      - uses: ./.github/actions/browser-tools
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          artifact-ids: ${{ needs.web-build.outputs.artifact_id }}
+          path: build/web
+          merge-multiple: true
+      - name: Require the exact immutable candidate
+        env:
+          CONTENT_SHA: ${{ needs.web-build.outputs.content_sha256 }}
+        run: python -B tools/ci/gate.py artifact --root build/web --head "$GITHUB_SHA" --content-sha256 "$CONTENT_SHA"
+      - name: Execute the frozen independent sample
+        run: python -B tools/ci/spot.py "$LANE" --rotation 929
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: sample-lane-${{ matrix.lane }}-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: build/spot/${{ matrix.lane }}.json
+          if-no-files-found: error
+          retention-days: 7
+  sample-rules:
+    needs: [scope, native-rules]
+    if: needs.scope.outputs.independent == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [python-1, rust-1, python-2, rust-2]
     env:
       LANE: ${{ matrix.lane }}
     steps:
@@ -767,42 +823,59 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'
-      - uses: ./.github/actions/browser-tools
-        if: startsWith(matrix.lane, 'desktop-') || startsWith(matrix.lane, 'touch-')
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        if: startsWith(matrix.lane, 'desktop-') || startsWith(matrix.lane, 'touch-')
-        with:
-          artifact-ids: ${{ needs.web-build.outputs.artifact_id }}
-          path: build/web
-          merge-multiple: true
-      - name: Check the same candidate as full CI
-        if: startsWith(matrix.lane, 'desktop-') || startsWith(matrix.lane, 'touch-')
-        env:
-          CONTENT_SHA: ${{ needs.web-build.outputs.content_sha256 }}
-        run: python -B tools/ci/gate.py artifact --root build/web --head "$GITHUB_SHA" --content-sha256 "$CONTENT_SHA"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        if: matrix.lane == 'python' || matrix.lane == 'rust'
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: tools/web-runtime/package-lock.json
-      - if: matrix.lane == 'python' || matrix.lane == 'rust'
+      - name: Install the pinned runtime so release-boundary tests cannot skip
         run: |
           npm ci --prefix tools/web-runtime --ignore-scripts
           test -f tools/web-runtime/node_modules/pyodide/package.json
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        if: matrix.lane == 'python' || matrix.lane == 'rust' || startsWith(matrix.lane, 'replay-')
         with:
           name: native-reference-${{ github.sha }}
           path: build
-      - if: matrix.lane == 'python' || matrix.lane == 'rust' || startsWith(matrix.lane, 'replay-')
+      - name: Restore this run's checked native reference
         run: tar -xf build/native-reference.tar -C build
-      - name: Run independent spot checks
-        run: python -B tools/ci/spot.py "$LANE"
+      - name: Execute the frozen independent sample
+        run: python -B tools/ci/spot.py "$LANE" --rotation 929
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: spot-${{ matrix.lane }}-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          name: sample-lane-${{ matrix.lane }}-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: build/spot/${{ matrix.lane }}.json
+          if-no-files-found: error
+          retention-days: 7
+  sample-report:
+    needs: [scope, native-rules, source-and-browser, web-build, wasm-parity, resupply-ui, campaign-soak, sample-ui, sample-rules]
+    if: always() && needs.scope.outputs.independent == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/ci/
+            /tools/browser-tests/
+            /tests/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: sample-lane-*-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: build/sample-inputs
+      - name: Require all selected cases and full replay parity without issuing a release receipt
+        env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+          CONTENT_SHA: ${{ needs.web-build.outputs.content_sha256 }}
+        run: python -B tools/ci/spot.py verify --rotation 929
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: independent-sample-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: build/sample-summary.json
           if-no-files-found: error
           retention-days: 7

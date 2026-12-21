@@ -11,7 +11,12 @@ const plan = JSON.parse(fs.readFileSync(0, 'utf8'));
 const all = scopes.loadBrowserScope({planPath: null});
 const cases = all.selectedCases.filter(row => plan.browser.includes(row.id));
 assert.deepEqual(cases.map(row => row.id).sort(), [...plan.browser].sort());
-const bin = shards.partition(cases, project, {count: 2})[Number(shard) - 1];
+// Overlay measured sample costs. A new case inherits the reviewed full-suite
+// duration, then the ordinary unknown-case fallback. Leave full CI untouched.
+const pilot = require('./spot-weights.json');
+const baseline = structuredClone(shards.BASELINE);
+Object.assign(baseline.projects[project], pilot.projects[project]);
+const bin = shards.partition(cases, project, {count: 3, baseline})[Number(shard) - 1];
 assert(bin.cases.length > 0);
 const openingPlan = {mode: 'scoped', full: false, groups: scopes.CANONICAL_GROUPS,
                      scenario_ids: plan.openings};
@@ -22,7 +27,7 @@ const opened = scopes.OPENING_CASES.flatMap(id =>
 assert.deepEqual(opened.sort(), [...plan.openings].sort());
 const ids = bin.cases.map(row => row.id);
 fs.writeFileSync('build/spot/bin.json', JSON.stringify(ids));
-console.log({project, shard, ids, opened});
+console.log({project, shard, ids, opened, estimated_ms: bin.estimated_ms});
 const result = spawnSync(process.execPath, [
   'tools/browser-tests/node_modules/@playwright/test/cli.js', 'test',
   '--config', 'tools/ci/spot.config.mjs', '--project', project,

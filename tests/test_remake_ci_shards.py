@@ -104,7 +104,11 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertCountEqual(entries[:8], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 5)])
         replay = workflow.split('  campaign-soak-replay:\n', 1)[1].split('  campaign-soak:\n', 1)[0]
         self.assertIn('      max-parallel: 7\n', rules)
-        self.assertIn('      max-parallel: 3\n', replay)
+        self.assertIn("      max-parallel: ${{ needs.scope.outputs.independent == 'true' && 8 || 3 }}\n", replay)
+        self.assertIn("github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/ci-spot-independent' && !inputs.force_full && !inputs.publish", workflow)
+        self.assertIn('if [ "$INDEPENDENT" = true ] && [ "$ALLOWED" != true ]; then exit 1; fi', workflow)
+        self.assertIn("    if: always() && needs.scope.outputs.independent != 'true'", workflow.split('  gate:\n', 1)[1])
+        self.assertIn("needs.scope.outputs.independent != 'true'", rules)
         self.assertEqual(entries[7], ('python', '4'))
         self.assertIn('--workers 2', rules)
         self.assertIn("fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4]' || '[1,2,3]')", workflow)
