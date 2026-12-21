@@ -471,7 +471,11 @@ class ObserverDiplomacyTests(unittest.TestCase):
         self.reach_surrender_pressure(observed)
         city = observed.state.cities['nanyang']
         roster = city.roster.officer_ids.copy()
-        self.advance(observed)
+        state_type = type(observed.state)
+        with patch.object(state_type, 'fork_for_turn', autospec=True,
+                          side_effect=state_type.fork_for_turn) as forks:
+            self.advance(observed)
+        self.assertEqual(forks.call_count, 2)  # observer command and one speculative surrender
         event, = self.events(observed, 'surrender', ('shu', 'wei'))
         self.assertEqual(event['factions'], ['shu', 'wei'])
         self.assertTrue(event['details']['success'])

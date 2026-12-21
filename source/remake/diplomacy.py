@@ -1,5 +1,4 @@
 """Faction diplomacy, captives and treaties in the ten-day campaign."""
-from copy import deepcopy
 
 from . import public_granary
 from . import command_books, grain_relief, logistics, officer_relations, succession, treasures
@@ -684,7 +683,7 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
         if success and ai_turn:
             # An AI turn can try another order after a rejection. Surrender may
             # return several columns or convoys before finding one that cannot dock.
-            staged = deepcopy(state)
+            staged = state.fork_for_turn()
             _accept_surrender(game, staged, owner, target, _holdings(staged, target))
             vars(state).update(vars(staged))
         elif success:

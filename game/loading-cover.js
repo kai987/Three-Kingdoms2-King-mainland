@@ -30,6 +30,7 @@
  const episodes=new Map([
   ['mainland200-01',['baima','200-04','200年・白馬之戰，萬眾取首','200年・白馬の戦い、関羽が顔良の首を取る']],
   ['mainland207-09',['longzhong','207-09b','207年・隆中對','207年・隆中対']],
+  ['mainland208-10',['changban','208-09','208年・長坂，趙雲護主脫險','208年・長坂、趙雲が幼主を救う']],
   ['mainland215-08',['xiaoyao','215-08a','215年・逍遙津，張遼突陣','215年・逍遥津、張遼の突撃']],
   ['mainland219-07',['white-robes','219-11','219年・白衣渡江','219年・白衣の渡江']],
   // Hanzhong is the setting, not a claim that the diagram was devised in 227.

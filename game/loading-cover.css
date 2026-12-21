@@ -119,6 +119,7 @@
  [data-cover=river]:has(.history-slide) .loading-cover-scenario{letter-spacing:.12em}
  [data-cover=river] .history-slide{box-sizing:border-box;padding-block:max(0px,calc(50vh - 31.25vw));background:#041915}
  [data-cover=river] .history-slide[src*="/history/baima.webp"]{object-position:52% top}
+ [data-cover=river] .history-slide[src*="/history/changban.webp"]{object-position:54% top}
 }
 @media(max-aspect-ratio:1/1){
  [data-cover=river] .history-slide[src*="/history/baima.webp"]{object-position:90% top}

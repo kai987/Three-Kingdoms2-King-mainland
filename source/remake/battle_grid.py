@@ -491,7 +491,8 @@ _NEIGHBORS = tuple(
 )
 
 
-def _paths(state, battle, actor, budget=None):
+def _paths(state, battle, actor, budget=None, *, destination=None):
+    """Search one move to its first optimal arrival, or the entire reachable field."""
     side, unit = _unit(battle, actor)
     if unit is None:
         raise GameError('請選擇有效的部隊。')
@@ -528,6 +529,8 @@ def _paths(state, battle, actor, budget=None):
                 continue
             distances[point] = proposed
             previous[point] = here
+            if point == destination:
+                return source, distances, previous
             heappush(queue, (proposed, neighbor))
     return source, distances, previous
 
@@ -539,8 +542,8 @@ def move_quote(game, state, battle, actor, x, y):
     reason = move_reason(battle, actor, side)
     if reason:
         raise GameError(reason)
-    source, distances, previous = _paths(state, battle, actor)
     destination = (x, y)
+    source, distances, previous = _paths(state, battle, actor, destination=destination)
     if destination == source:
         raise GameError('請選擇不同的移動目的地。')
     if destination not in distances:

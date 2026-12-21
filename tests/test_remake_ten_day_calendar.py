@@ -17,6 +17,31 @@ class TenDayCalendarTests(unittest.TestCase):
         self.game = Campaign(controlled_catalog())
         self.game.command('new', dict(faction='shu', seed=2026), 0)
 
+    def test_turn_forks_once_per_command_and_rolls_back_nested_mutation(self):
+        game = self.game
+        initial, prior = game.state, game.export_save()
+        state_type = type(initial)
+
+        def reject(candidate, payload):
+            candidate.extension['events']['items'].clear()
+            candidate.rng.next()
+            next(iter(candidate.cities.values())).reserves += 1
+            raise GameError('rejected')
+
+        with patch.object(state_type, 'fork_for_turn', autospec=True,
+                          side_effect=state_type.fork_for_turn) as forks:
+            with patch.object(game, '_end_turn', side_effect=reject), self.assertRaises(GameError):
+                game.command('end_turn', {}, game.revision)
+            self.assertIs(game.state, initial)
+            self.assertEqual(game.export_save(), prior)
+            self.assertEqual(forks.call_count, 1)
+            game.command('end_turn', {}, game.revision)
+            self.assertEqual((initial.phase, game.state.phase), ('city', 'ai'))
+            game.command('ai', dict(turn=1), game.revision)
+            game.command('ai', dict(turn=1), game.revision - 1)
+            self.assertEqual(game.state.completed_ai_turns, [1])
+            self.assertEqual(forks.call_count, 3)
+
     def test_three_turns_advance_one_fixed30_day_month_and_reset_city_actions(self):
         game = self.game
         rng = deepcopy(game.state.rng)

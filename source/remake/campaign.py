@@ -133,6 +133,11 @@ class CampaignState:
     extension: dict = field(default_factory=dict)
     soldiers: dict = field(default_factory=lambda: {'initial': 0, 'recruited': 0, 'lost': 0})
 
+    def fork_for_turn(self):
+        """Isolate a transaction on the in-memory game graph, including shared references."""
+        # Only bytes just produced here are decoded. Saves still go through validated JSON.
+        return pickle.loads(pickle.dumps(self, protocol=5))
+
 
 # Only declared dataclass fields belong on the wire. The enclosing session lock
 # stays held until JSON encoding finishes; save exports and public views remain detached.
@@ -761,11 +766,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 else:
                     if self.state is None:
                         raise GameError('请先选择势力。')
-                    # Clone this process's typed, already-loaded graph, preserving
-                    # shared references and rollback isolation. File imports still
-                    # use the validated JSON decoder exclusively.
-                    candidate = (pickle.loads(pickle.dumps(self.state, protocol=5))
-                                 if kind == 'observe_turn' else deepcopy(self.state))
+                    if kind in ('end_turn', 'ai', 'arrivals', 'observe_turn'):
+                        candidate = self.state.fork_for_turn()
+                    else:
+                        candidate = deepcopy(self.state)
                     self._supply_event_floor=candidate.extension['events']['next_id']
                     methods = {'persuade_officer': self._persuade_officer, 'recruit_officer': self._recruit_officer, 'transfer': self._transfer,
                                'tactic': self._tactic, 'duel_start': self._duel_start, 'duel_action': self._duel_action,

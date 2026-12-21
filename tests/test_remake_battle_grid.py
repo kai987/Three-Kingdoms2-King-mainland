@@ -107,6 +107,25 @@ class BattleGridTests(unittest.TestCase):
                 self.assertEqual(tuple(grid.movement_cost(state, actor, c) for c in range(6)), row)
                 self.assertTrue(all(cost > 0 for cost in row), 'Water and mountains are costly, not impassable')
 
+    def test_single_move_stops_at_first_optimal_arrival_and_rechecks_occupancy(self):
+        game, state, battle = fixture()
+        position(battle, 1, 0, 0)
+        position(battle, 101, 20, 10)
+        position(battle, 102, 21, 10)
+        with patch.object(grid, '_field', return_value=plain()):
+            _, distances, previous = grid._paths(state, battle, 1)
+            with patch.object(grid, 'heappop', wraps=grid.heappop) as pops:
+                quote = grid.move_quote(game, state, battle, 1, 1, 0)
+                self.assertEqual(pops.call_count, 1)
+            self.assertEqual(quote['cost'], distances[1, 0])
+            self.assertEqual(quote['path'], [dict(x=0, y=0), dict(x=1, y=0)])
+            diagonal = grid.move_quote(game, state, battle, 1, 1, 1)
+            self.assertEqual(diagonal['cost'], distances[1, 1])
+            self.assertEqual(tuple(diagonal['path'][1].values()), previous[1, 1])
+            position(battle, 101, 1, 0)
+            with self.assertRaisesRegex(GameError, '占據'):
+                grid.move_quote(game, state, battle, 1, 1, 0)
+
     def test_path_prices_once_per_query_and_reads_same_turn_changes(self):
         _, state, battle = fixture()
         actor = battle['attackers'][0]
