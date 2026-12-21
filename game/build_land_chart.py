@@ -201,8 +201,8 @@ def survey(atlas):
 
 def world(atlas):
     sys.path.insert(0,str(ROOT/'source'))
-    from remake.world_campaign import additions
-    data = additions(json.loads((GAME/'data/campaigns/208-10.json').read_text()))
+    from remake.world_campaign import additions, ALL_ROUTES
+    data = additions(json.loads((GAME/'data/campaigns/208-10.json').read_text()), ALL_ROUTES)
     result = {}
     for row in data['regional_roads']+data['sea_routes']:
         for i,part in enumerate(row['draw']):

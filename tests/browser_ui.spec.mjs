@@ -5879,7 +5879,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(seats).toHaveCount(142);
  await page.locator('input[name=faction][value=wei]').check();
  await toggle.check();
- await expect(seats).toHaveCount(189);
+ await expect(seats).toHaveCount(193);
  const search=page.locator('#faction-search');
  await search.fill('no_such_realm');
  await expect(page.locator('#begin')).toBeDisabled();
@@ -5887,6 +5887,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('input[value=realm_buyeo]')).toBeChecked();
  const ruler=page.locator('#setup-summary [data-portrait-person="world-buyeo-chief"] img');
  await ruler.scrollIntoViewIfNeeded();
+ await expect(ruler).toHaveCSS('object-fit','cover');
  await expect.poll(()=>ruler.evaluate(image=>image.complete&&image.naturalWidth===224&&image.naturalHeight===224)).toBe(true);
  expect(new URL(await ruler.getAttribute('src'),page.url()).pathname).toMatch(/\/assets\/frontier\/world-buyeo-chief\.webp$/);
  await search.fill('鮮卑');
@@ -5912,7 +5913,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('[data-city="saro"].city-hit')).toHaveAttribute('data-owner','realm_saro');
  await expect(page.locator('[data-coastal-route="gaya-tsushima"]')).toHaveCount(1);
  await page.locator('#map-districts').click();
- await expect(page.locator('path[data-district]')).toHaveCount(189);
+ await expect(page.locator('path[data-district]')).toHaveCount(193);
  await page.locator('#city-jump').selectOption('shule');
  await expect(page.locator('#district-name')).toContainText('疏勒');
  await page.screenshot({path:testInfo.outputPath('shule.png')});
@@ -5923,7 +5924,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('input[name=faction][value=wei]')).toBeChecked();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- await expect(seats).toHaveCount(189);
+ await expect(seats).toHaveCount(193);
  const saved=await tacticalSave(page);
  expect(saved.state.cities.yamatai.owner).toBe('realm_yamatai');
  expect(saved.state.cities.anuradhapura.owner).toBe('realm_anuradhapura');
@@ -5940,7 +5941,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await page.locator('#load').click();
  await page.locator('#save-file').setInputFiles({name:'world.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});
  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
- await expect(seats).toHaveCount(189);
+ await expect(seats).toHaveCount(193);
  expect((await tacticalSave(page)).catalog_sha256).toBe(saved.catalog_sha256);
  await tacticalDismiss(page);
  await page.locator('#main-menu').click();

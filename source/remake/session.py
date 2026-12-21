@@ -559,10 +559,11 @@ class CampaignSession:
             base=self.catalogs[scenario]
             full=save.get('catalog_sha256')==world_campaign.identity(base.sha256)
             catalog=self.world_catalog(base) if full else base
-            if not full and self._world_pack and save.get('catalog_sha256')==world_campaign.identity(base.sha256,True):
-                catalog=world_campaign.expand(base,self._world_pack,legacy=True)
-            elif not full and self._world_pack and save.get('catalog_sha256')==world_campaign.identity(base.sha256,2):
-                catalog=world_campaign.expand(base,self._world_pack,legacy=2)
+            if not full and self._world_pack and save.get('catalog_sha256')!=base.sha256:
+                for legacy in (3,2,True):
+                    if save.get('catalog_sha256')==world_campaign.identity(base.sha256,legacy):
+                        catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)
+                        break
             candidate=Campaign(catalog, record_journal=self.record_journal)
             candidate.revision=self.revision
             result=candidate.load_save(save,revision)

@@ -22,6 +22,22 @@ assert.deepEqual(R.borders(mesh.edges,['wu','wu','wei']),{internal:'',frontier:'
 assert.deepEqual(R.borders(mesh.edges,['wu','neutral','wu']),{internal:'',frontier:'M2 0V3'});
 assert.deepEqual(R.borders(mesh.edges,['neutral','neutral','wu']),{internal:'',frontier:''});
 
+// A diagonal staircase should have a straight interior, with no change to
+// the discrete partition. No independent traces on opposite sides of a seam.
+const ramp=Uint8Array.from({length:100},(_,i)=>i%10<=Math.floor(i/10)?1:2);
+const before=ramp.slice();
+const smooth=R.trace({width:10,height:10,step:2,costs:ramp,atlas:true,exclusive:true},ramp,2);
+assert.deepEqual(ramp,before);
+assert.equal(smooth.edges.length,1);
+const controls=[...smooth.edges[0].d.matchAll(/Q([.0-9]+) ([.0-9]+)/g)];
+assert(controls.length>10);
+for(const [,x,y] of controls.slice(2,-2))assert.equal(Number(x)-Number(y),1);
+assert(smooth.paths.every(d=>d.endsWith('Z')&&d.includes('Q')));
+const island=R.trace({width:10,height:10,step:2,costs:ramp,atlas:true,exclusive:true},
+                     ramp.map(id=>id===2?0:id),1);
+assert.equal(island.edges.length,0);
+assert.match(island.paths[0],/Q/);
+
 const packed={width:7,height:3,step:1,runs:btoa(String.fromCharCode(67,0,69,0,69,0,65))};
 assert.deepEqual(R.unpack(packed),land);
 const build=R.geography(packed);

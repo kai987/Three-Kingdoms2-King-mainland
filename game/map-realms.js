@@ -95,10 +95,11 @@
    links.get(a).push({to:b,d});
   }
   function segment(a,b,start,end){
-   if(!a||!b){
-    add(a,start,end,line(start,end));add(b,end,start,line(end,start));
-    return;
-   }
+   // Trace unowned coastlines like a shared outline, without drawing a
+   // political border there. Land beyond the frontier is already exterior.
+   a ||= exterior;
+   b ||= exterior;
+   if(a===b)return;
    const left=Math.min(a,b),right=Math.max(a,b),key=left*(count+1)+right;
    if(!edges.has(key))edges.set(key,{a:left-1,b:right-1,segments:[]});
    edges.get(key).segments.push(a===left?[start,end]:[end,start]);
@@ -120,7 +121,7 @@
    }
   }
   // A single chain supplies the visible rim and both adjacent colour fills.
-  // Coasts are never moved. Shore contacts and multi-way junctions are fixed.
+  // Endpoints and multi-way junctions stay fixed. Never smooth the area grid.
   // Eighths and their midpoints are exact in binary, including reversed
   // traversal. Decimal tenths produced inconsistent scan-line ties.
   const point=v=>[x(v),y(v)],round=v=>Math.round(v*8)/8;
@@ -130,19 +131,24 @@
     const v=nodes[i],[cx,cy]=point(v);
     const col=v%stride,row=Math.floor(v/stride);
     let shore=false,river=false;
-    for(let j=row-2;j<row+2&&!shore;j++)for(let k=col-2;k<col+2;k++){
+    for(let j=row-2;!grid.exclusive&&j<row+2&&!shore;j++)for(let k=col-2;k<col+2;k++){
      const cost=k>=0&&k<w&&j>=0&&j<h?terrain[j*w+k]:0;
      if(!cost){shore=true;break;}
      if(cost===3)river=true;
     }
-    if(grid.exclusive){
-     // Round each turn inside its own half-cell. Shared reverse curves
-     // cannot cut across a narrow neighbour or separate at a junction.
-     result.push([cx,cy]);continue;
-    }
-    if(shore){
-     // Double controls interpolate the original vertex at a narrow shore.
-     result.push([cx,cy],[cx,cy]);continue;
+    if(grid.exclusive||shore){
+     // A symmetric binomial filter cancels alternating grid steps. Keep
+     // controls inside their half-cell even on a one-cell neck or island.
+     const radius=Math.min(2,i,last-i);
+     const smooth=(coord,c)=>{
+      const near=coord(nodes[i-1])+coord(nodes[i+1]);
+      const mean=radius===1?(near+2*c)/4:
+       (coord(nodes[i-2])+4*near+6*c+coord(nodes[i+2]))/16;
+      const cap=step*3/8;
+      return round(c+Math.max(-cap,Math.min(cap,mean-c)));
+     };
+     result.push([smooth(x,cx),smooth(y,cy)]);
+     continue;
     }
     const spacing=grid.atlas?5:2;
     if((i-1)%spacing&&i<last-1)continue;

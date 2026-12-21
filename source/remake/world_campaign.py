@@ -6,14 +6,19 @@ from math import asin, ceil, cos, radians, sin, sqrt
 import json
 
 from . import grain_units
-from .world_sites import SITES, ROUTES
+from .world_sites import SITES, ROUTES as ALL_ROUTES
 from .world_bridges import BRIDGE_DAYS
 
 WEST = 'https://zh.wikisource.org/zh-hant/後漢書/卷88'
 WA = 'https://zh.wikisource.org/zh-hant/三國志/卷30'
 SOUTH = 'https://zh.wikisource.org/zh-hant/梁書/卷54'
 PYU = 'https://whc.unesco.org/en/list/1444/'
+GANGES = frozenset(('saketa','kausambi','pataliputra','campa'))
+ARCHIVED_ROUTES = [r for r in ALL_ROUTES if r[:2] == ['mathura','tamralipti']]
+ROUTES = [r for r in ALL_ROUTES if r not in ARCHIVED_ROUTES]
+OLD_ROUTES = [r for r in ALL_ROUTES if not GANGES.intersection(r[:2])]
 SOURCES = {
+    **dict.fromkeys(GANGES, 'https://depts.washington.edu/silkroad/exhibit/kushans/essay.html'),
     'mathura': 'https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d',
     'taxila': 'https://whc.unesco.org/en/list/139/',
     'madurai': 'https://www.incredibleindia.gov.in/en/tamil-nadu/madurai',
@@ -36,7 +41,7 @@ CENTRES = {'qiuci','shule','yutian','yamatai','funan','linyi','pyu'}
 # The western commander's office is an administrative garrison, not a kingdom.
 PENINSULA = frozenset(k for k,v in SITES.items() if v[-1]=='P')
 EXTRA = PENINSULA | frozenset(k for k,v in SITES.items() if v[-1] in ('N','S'))
-PARENT = {'oceo':'funan','ksetra':'pyu','halin':'pyu','east_xianbei':'danhan','mathura':'taxila'}
+PARENT = {**dict.fromkeys(GANGES,'taxila'),'oceo':'funan','ksetra':'pyu','halin':'pyu','east_xianbei':'danhan','mathura':'taxila'}
 POLITIES = {'pyu':'驃城邦','danhan':'鮮卑','taxila':'貴霜','madurai':'潘地亞',
             'anuradhapura':'獅子國','tamralipti':'耽摩栗底港','xiyu':'西域長史府'}
 OWNERS = {k:'realm_'+PARENT.get(k,k) for k in SITES}
@@ -61,11 +66,11 @@ def garrison(key):
     return (1850,950) if stock(key)['reserves']==800 else (740,460)
 
 
-def realm_preview():
+def realm_preview(sites=SITES):
     from .map_presentation import frontier_colors
     colors = dict(frontier_colors(tuple(sorted(REALMS))))
     factions, resources = [], {}
-    for key,(name,*_) in SITES.items():
+    for key,(name,*_) in sites.items():
         owner = OWNERS[key]
         if key not in PARENT:
             title = POLITIES.get(key,name)
@@ -173,26 +178,31 @@ def supports(data):
     return GATEWAYS.issubset(data.get('active_cities', ())) and 'travel_rules' in data
 
 
-def additions(data):
+def additions(data, routes=ROUTES, sites=SITES):
     coords=dict(data['city_coordinates'])
     positions={city['id']:city['position'] for city in data['cities']}
     cities=[]
-    for key,(name,seat,note,east,north,group) in SITES.items():
+    for key,(name,seat,note,east,north,group) in sites.items():
         coords[key]=[east,north]
         positions[key]=position(coords[key])
         cities.append(dict(id=key,name=name,position=positions[key],terrain=terrain(key),world_site=True))
-    legs=[leg(a,b,t,via,coords,positions,data['travel_rules']) for a,b,t,via in ROUTES]
-    return dict(cities=cities,**realm_preview(),regional_roads=[r for r in legs if r['mode']=='land'],
+    legs=[leg(a,b,t,via,coords,positions,data['travel_rules']) for a,b,t,via in routes]
+    # Register old polylines for resumed marches, never as new-game options.
+    archived = [leg(a,b,t,via,coords,positions,data['travel_rules'])
+                for a,b,t,via in ARCHIVED_ROUTES] if routes is ROUTES else []
+    return dict(cities=cities,**realm_preview(sites),archived_roads=archived,regional_roads=[r for r in legs if r['mode']=='land'],
                 sea_routes=[r for r in legs if r['mode']=='sea'])
 
 
 def configure(data,pack,legacy=False):
-    excluded=PENINSULA if legacy==2 else EXTRA if legacy else ()
+    excluded = excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
     if legacy:
         pack['cities']=[c for c in pack['cities'] if c['id'] in sites]
         for field in ('regional_roads','sea_routes'):
             pack[field]=[r for r in pack[field] if r['from'] not in excluded and r['to'] not in excluded]
+            if legacy==3:
+                continue
             for row in pack[field]:
                 row['days']-=row['bridge_days']
                 row['bridge_days']=0
@@ -214,6 +224,9 @@ def configure(data,pack,legacy=False):
             detail=f'{name} · {seat}（{note}）。地望有異說，地圖採候選位置。地方據點可佔領，兵糧、人口與道路為遊戲推定。',
             detail_ja=f'{name} · {seat}（{note}）。比定地の一例。占領可能な在地拠点で、兵糧・人口・経路は推定値です。',
             neutral_label=name+'（中立）',sources=[source])
+        if key in GANGES:
+            data['city_history'][key]['detail']+=' 拉巴塔克銘文所列地名。沿用貴霜勢力為劇本推定，並非各年實控記錄。'
+            data['city_history'][key]['detail_ja']+=' ラバータク碑文の地名。各年代のクシャーナ朝所属はゲーム上の推定です。'
         if legacy is not True:
             data['city_history'][key]['detail']+=' 守臣與君長為遊戲配置的職位，並非考定人名。'
             data['city_history'][key]['detail_ja']+=' 君長と守将はゲーム上の役職名です。'
@@ -242,21 +255,29 @@ def configure(data,pack,legacy=False):
     ports.extend(sorted({k for r in pack['sea_routes'] for k in (r['from'],r['to'])}-set(ports)))
 
 
-@lru_cache(maxsize=12)
-def identity(base_hash,legacy=False):
-    # Separate the save and route caches even when the scenario ID is identical.
+def excluded_sites(legacy):
+    if legacy==3:
+        return GANGES
     if legacy==2:
-        sites={k:v for k,v in SITES.items() if k not in PENINSULA}
-        routes=[r for r in ROUTES if r[0] not in PENINSULA and r[1] not in PENINSULA]
-        version,settings='world-2:',[sites,routes,{k:OWNERS[k] for k in sites},{k:ROLES[k] for k in sites}]
-    elif legacy:
-        sites={k:v for k,v in SITES.items() if k not in EXTRA}
-        routes=[r for r in ROUTES if r[0] not in EXTRA and r[1] not in EXTRA]
-        version,settings='world-1:',[sites,routes]
-    else:
-        version,settings='world-3:',[SITES,ROUTES,OWNERS,ROLES,BRIDGE_DAYS]
+        return PENINSULA | GANGES
+    return EXTRA if legacy else ()
+
+
+@lru_cache(maxsize=128)
+def identity(base_hash,legacy=False):
+    # Dict order and the original bridge schedule are part of each save ID.
+    excluded=excluded_sites(legacy)
+    sites={k:v for k,v in SITES.items() if k not in excluded}
+    routes=[r for r in OLD_ROUTES if not excluded.intersection(r[:2])] if legacy else ROUTES
+    version=1 if legacy is True else legacy or 4
+    settings=[sites,routes]
+    if version>=2:
+        settings.extend([{k:OWNERS[k] for k in sites},{k:ROLES[k] for k in sites}])
+    if version>=3:
+        active={(a,b) for a,b,_,_ in routes}
+        settings.append({k:v for k,v in BRIDGE_DAYS.items() if tuple(k.split(':')[:2]) in active})
     rules=json.dumps(settings,separators=(',',':'))
-    return sha256((version+base_hash+':'+rules).encode()).hexdigest()
+    return sha256((f'world-{version}:'+base_hash+':'+rules).encode()).hexdigest()
 
 
 def expand(base,pack,legacy=False):
@@ -266,7 +287,13 @@ def expand(base,pack,legacy=False):
         if isinstance(descriptor,cached_property):
             vars(catalog).pop(field,None)
     catalog.data=deepcopy(base.data)
-    configure(catalog.data,deepcopy(pack),legacy)
+    if legacy:
+        # Recreate the original officer counts as well as the route schedule.
+        sites={k:v for k,v in SITES.items() if k not in GANGES}
+        pack=additions(base.data, OLD_ROUTES, sites)
+    else:
+        pack=deepcopy(pack)
+    configure(catalog.data,pack,legacy)
     catalog.index_people()
     catalog.sha256=identity(base.sha256,legacy)
     catalog.data['travel_rules']['geometry_sha256']=catalog.sha256

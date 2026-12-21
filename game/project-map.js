@@ -136,7 +136,7 @@
  let registered=false;
  function registerWorld(pack){
   if(registered||!pack)return;
-  for(const row of [...pack.regional_roads,...pack.sea_routes]){
+  for(const row of [...pack.regional_roads,...pack.sea_routes,...(pack.archived_roads||[])]){
    for(const [i,{points}] of row.draw.entries()){
     const line=roads.frontier[row.id+'/'+i]?.slice()??points.map(point);
     if(i===0)line[0]=cities[row.from];

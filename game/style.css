@@ -1,6 +1,4 @@
-/* Original NES visual reference: pink panels and native pixel portraits
-   Pink panels, black grid/cursor, 16px glyphs. Expanded map and web controls
-   deliberately retain their existing layout and accessible native semantics. */
+/* Shared ink, warm paper and bronze framing for campaign controls. */
 @font-face{
 font-family:Unifont;
 src:url('/assets/unifont.woff') format('woff');
@@ -9,17 +7,19 @@ font-weight:400
 }
 
 :root{
---paper:#ffd4c8;
---ink:#000;
---line:#000;
---accent:#000;
---muted:#573c37;
+--paper:#f7efd9;
+--ink:#18322e;
+--line:#ae8a51;
+--accent:#873a25;
+--muted:#66543a;
+--jade:#123630;
+--gold:#ffe3a7;
 --wei:#fcfcfc;
 --shu:#f8b800;
 --wu:#f85898;
 --neutral:#747474;
---ui:Unifont,monospace;
---display:Unifont,monospace;
+--ui:system-ui,'PingFang TC','Yu Gothic',sans-serif;
+--display:'Songti TC','Yu Mincho',serif;
 color-scheme:light
 }
 
@@ -1794,7 +1794,7 @@ body[data-map-screen] #map-topics button[aria-pressed=true]{
 #world-map:not([data-districts]) :is(#district-layer,.district-seat),
 #world-map[data-districts] .city-hit>:not(.district-seat,title),
 #stage:not([data-network=true]) #world-map[data-districts] :is(.road-line,.road-underlay,.coastal-lane,.river-lane,[data-river-bridge]){display:none}
-#district-layer path{stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#district-layer path{shape-rendering:geometricPrecision;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #district-layer [data-district]{cursor:pointer;fill-opacity:.68;stroke:#24241ee0;stroke-width:1.1}
 #district-layer .inspected{fill:#ffdb77;fill-opacity:.85}
 #district-layer .district-outline{
@@ -1913,17 +1913,17 @@ body[data-map-screen]:not(:has(#map-tray.folded)) #world-map[data-projection=eqc
 .observer-return{align-items:center;flex-wrap:wrap}
 /* The setup shell shares one ink/paper palette with the map dock. */
 body:has(#inspector.setup-menu){background:#091c1a;--paper:#f6eacb;--ink:#192b25}
-body:has(#inspector.setup-menu) .topbar{background:linear-gradient(105deg,#102c28,#1d433d);border:1px solid #b99b60;box-shadow:inset 0 0 0 3px #fcd48914;color:#fff1c9;font-family:system-ui,sans-serif}
-body:has(#inspector.setup-menu) .topbar h1{font-family:'Songti TC','Yu Mincho',serif;font-weight:700;color:#fadd9e}
-body:has(#inspector.setup-menu) .topbar .journal{background:#102c28;color:#f6eacb;border:1px solid #bb9c6366}
-body:has(#inspector.setup-menu) .topbar :is(#date,.journal-heading){color:#e8ce96;border-color:#b99b6055}
-body:has(#inspector.setup-menu) .topbar :is(button,summary){border:1px solid #ccae69;background:#12312e;color:#fff0c8;font-family:system-ui,sans-serif}
-body:has(#inspector.setup-menu) .topbar :is(button,summary):hover:not(:disabled){background:#f8deaa;color:#302413}
-body:has(#inspector.setup-menu) .topbar :disabled{opacity:.58}
+body #map-menu.topbar{background:linear-gradient(105deg,#102c28,#1d433d);border:1px solid #b99b60;box-shadow:inset 0 0 0 3px #fcd48914;color:#fff1c9;font-family:system-ui,sans-serif}
+body #map-menu.topbar h1{font-family:'Songti TC','Yu Mincho',serif;font-weight:700;color:#fadd9e}
+body #map-menu.topbar .journal{background:#102c28;color:#f6eacb;border:1px solid #bb9c6366}
+body #map-menu.topbar :is(#date,.journal-heading,.journal-heading h2){color:#e8ce96;border-color:#b99b6055}
+body #map-menu.topbar :is(button,summary){border:1px solid #ccae69;background:#12312e;color:#fff0c8;font-family:system-ui,sans-serif}
+body #map-menu.topbar :is(button,summary):hover:not(:disabled){background:#f8deaa;color:#302413}
+body #map-menu.topbar :disabled{opacity:.58}
 body:has(#inspector.setup-menu) :is(#stage,.map-dock){border-color:#b99b60}
-body:has(#inspector.setup-menu) .map-dock{background:#e9d7ae;color:#22190f}
-body:has(#inspector.setup-menu) .map-dock :is(button,select){background:#f6edda;color:#12312e;border:1px solid #977447}
-body:has(#inspector.setup-menu) .map-dock :is(button.selected,button:hover:not(:disabled)){background:#183b34;color:#ffebb9}
+body #map-dock.map-dock{background:#e9d7ae;color:#22190f}
+body #map-dock.map-dock :is(button,select){background:#f6edda;color:#12312e;border:1px solid #977447}
+body #map-dock.map-dock :is(button.selected,button:hover:not(:disabled)){background:#183b34;color:#ffebb9}
 #inspector.setup-menu .setup-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
 #inspector.setup-menu .setup-fields label{min-width:0}
 #scenario-cover{
@@ -1952,5 +1952,68 @@ body:has(#inspector.setup-menu) .map-dock :is(button.selected,button:hover:not(:
 #inspector.setup-menu .choice-list:has([hidden]){flex-basis:auto;min-height:86px;flex-grow:0;max-height:255px}
 #inspector.setup-menu .setup-content:has(#faction-search:focus) .choice-list{min-height:145px}
 
-/* Preserve the square, front-facing paintings within legacy 4:5 frames. */
-body img[src*="/assets/frontier/"]{object-fit:contain;image-rendering:auto}
+/* The same hierarchy applies to city orders, utility menus and confirmations.
+   Keep event paintings, tactical overlays and full-size covers independent. */
+body[data-map-screen] :is(#map-menu,#map-dock,#inspector,.journal,.map-march-panel),
+:is(#order-confirm-dialog,#dialog:not(:has(.scenario-art-full))),.utility-panel{
+ border:1px solid var(--line);outline:1px solid #fff1c3;outline-offset:-4px;
+ box-shadow:0 12px 40px #09231f66;scrollbar-color:#ac8c54 var(--paper)
+}
+body[data-map-screen] #inspector,.journal,.map-march-panel,
+:is(#order-confirm-dialog,#dialog:not(:has(.scenario-art-full))),.utility-panel{
+ background:linear-gradient(115deg,#fff9e9,transparent 46%),var(--paper);color:var(--ink)
+}
+body #map-menu .utility-panel{background:#f6eacb;color:var(--jade);border:1px solid #b79a5d}
+body #map-menu .utility-panel button{background:#fffaec;color:var(--jade)}
+body #map-menu .utility-panel button:hover:enabled{background:var(--gold);color:var(--jade)}
+body #map-dock :is(.map-toolbar,.map-zoom-controls){border:0;gap:2px}
+body #map-dock .map-zoom-controls output{color:var(--jade)}
+#inspector:not(.setup-menu){border:1px solid var(--line);outline:1px solid #f7dca4;outline-offset:-4px}
+#inspector :is(.city-roster-summary,.city-background,.faction-ledger,.city-command-footer){border-top:1px solid #b99b6080}
+#inspector .city-command-footer{bottom:-12px;padding:8px 0 12px}
+#inspector .city-command-footer #end-turn{background:var(--jade);color:var(--gold);border:1px solid var(--line)}
+#inspector .city-command-panel button{padding-inline:5px;text-wrap:balance}
+#inspector .city-command-panel .action-pair{gap:6px}
+#inspector:not(.setup-menu) details>summary{color:var(--jade);font-weight:600}
+#inspector .city-command-tabs [role=tab]{justify-content:center}
+body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
+:is(#inspector:not(.setup-menu),.journal,#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog,.map-march-panel)
+ :is(.inspector-heading,.dialog-heading,.journal-heading){
+ border-bottom:1px solid var(--line);padding-bottom:10px;align-items:center;color:#70331f
+}
+:is(#inspector:not(.setup-menu),#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog,.journal) h2{
+ font:700 clamp(21px,2vw,27px)/1.3 var(--display);letter-spacing:.035em;color:#69311f
+}
+#inspector .inspector-heading .owner{border:1px solid var(--line);color:var(--jade);font-weight:600}
+#inspector .resources{background:var(--jade);border:1px solid #b9985d;color:#fff7dc;gap:4px 12px}
+#inspector .resources dt{color:var(--gold);font-size:.875em}
+#inspector .resources dd{font-weight:600}
+#inspector :is(.command-books,.city-command-panel,.city-roster-list,.roster-scroll){
+ background:#eaddbc66;border:1px solid #b99b6080
+}
+#inspector .command-books{border-inline-start:3px solid var(--accent);font-variant-numeric:tabular-nums}
+:is(#inspector:not(.setup-menu),#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog,.map-march-panel,.journal)
+ :where(button:not(.primary,#disaster-advice,#end-turn),select,input:not([type=checkbox],[type=radio],[type=range])){
+ background:#fffaec;color:var(--ink);border:1px solid var(--line);border-radius:3px
+}
+:is(#inspector:not(.setup-menu),#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog,.journal,.map-march-panel)
+ button:not(:disabled):is(:hover,[aria-selected=true],[aria-pressed=true],.selected){
+ background:var(--jade);color:var(--gold);border-color:#ae8a51
+}
+#inspector .city-command-tabs [aria-selected=true]{box-shadow:inset 0 -3px #eac074}
+#inspector .city-roster-list button{border-width:0 0 1px;border-color:#b99b6060;border-radius:0}
+:is(#inspector:not(.setup-menu),#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog) button.primary{
+ background:var(--accent);color:#fff6dc;border:1px solid #783420;border-radius:3px;font-weight:600
+}
+:is(#inspector,#dialog,#order-confirm-dialog) button.primary:not(:disabled):hover{background:#692b1c;color:#fff}
+:is(#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog) .dialog-actions{border-top:1px solid #b99b6080;padding-top:12px}
+:is(#inspector,#dialog,#order-confirm-dialog) :is(input,select){accent-color:var(--jade)}
+:is(#inspector,#dialog,#order-confirm-dialog) th{background:#e9dbb8;color:var(--jade)}
+:is(#inspector,#dialog,#order-confirm-dialog) :is(th,td){border-color:#ad905c80}
+:is(#dialog,#order-confirm-dialog)::backdrop{background:#041917a8}
+@media(max-width:520px){
+ :is(#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog){padding:16px}
+ #dialog .dialog-actions{gap:6px}
+ #dialog .dialog-actions button{min-height:44px;padding-inline:10px}
+ #inspector .resources{font-size:14px}
+}

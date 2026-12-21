@@ -122,7 +122,7 @@ class WorldCampaign(TestCase):
                                 base.data['travel_rules']['geometry_sha256'])
             self.assertEqual(full.map_cities['yueban']['name'], '悅般國')
             self.assertEqual(set(s.game.state.cities)-set(base.data['active_cities']), set(world_campaign.SITES))
-            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 65)
+            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 71)
             self.assertTrue(result['catalog']['full_world'])
             with grain_units.using(s.game.state), s.game._strategy_routes():
                 ai = StrategicAI(s.game, s.game.state)
@@ -182,7 +182,7 @@ class WorldCampaign(TestCase):
         result = s.command('new',dict(faction='observer',seed=2026,full_world=True),0)
         pack = result['catalog']['world_pack']
         t = s.game.state
-        self.assertEqual(len(world_campaign.SITES),47)
+        self.assertEqual(len(world_campaign.SITES),51)
         self.assertEqual(len(world_campaign.REALMS),42)
         for key,owner in world_campaign.OWNERS.items():
             self.assertEqual(t.cities[key].owner,owner)
@@ -342,7 +342,25 @@ class FrontierIdentities(TestCase):
                 self.assertEqual(legs[key]['bridge_days'],0)
                 self.assertEqual(leg['days']-legs[key]['days'],leg['bridge_days'])
         self.assertEqual(len({tuple(p['profile'][k] for k in ('martial_strength','intellect','virtue'))
-                              for p in new.data['people'] if p['person_id'].startswith('world-')}),94)
+                              for p in new.data['people'] if p['person_id'].startswith('world-')}),102)
+
+    def test_kushan_seats_and_previous_direct_road(self):
+        s = self.session()
+        old = world_campaign.expand(s.game.catalog, s._world_pack, legacy=3)
+        self.assertEqual(old.sha256, '8e8bbc86e6e0f6ea83d227f3506a6a054abd1d800e54f05db246c935c050e22f')
+        new = s.world_catalog(s.game.catalog)
+        extra = {'saketa', 'kausambi', 'pataliputra', 'campa'}
+        self.assertEqual(set(new.data['active_cities']) - set(old.data['active_cities']), extra)
+        self.assertEqual({k for k,v in new.data['initial_owners'].items() if v == 'realm_taxila'},
+                         extra | {'taxila', 'mathura'})
+        direct = 'mathura:tamralipti:land'
+        roads = lambda cat: {r['id']: r for r in cat.data['travel_routes']}
+        self.assertEqual(roads(old)[direct]['bridge_days'], 10)
+        self.assertNotIn(direct, roads(new))
+        self.assertEqual(set(roads(new)) - set(roads(old)), {
+            'mathura:saketa:land', 'saketa:pataliputra:land', 'pataliputra:campa:land',
+            'campa:tamralipti:land', 'mathura:kausambi:land', 'kausambi:saketa:land',
+            'kausambi:pataliputra:land'})
 
     def test_monsoon_replay_uses_saved_world_catalog(self):
         from remake import linked_weather, regional_hazards
@@ -354,17 +372,18 @@ class FrontierIdentities(TestCase):
         # These regional state hashes come from V3.1.0.1 and the peninsula branch.
         cases = (
             (2, 'gaya', '73fbb885ec4f2627ff134c4b66d9f9aee0122454871757b4e575aa100f3426fb'),
-            (False, 'okjeo', '40966448b3d8d3a3ae37648ea32b4af937550e3577df29054127030d7b357b0d'),
+            (False, 'okjeo', 'f3c2606c06996e1747e96b7421311a109b0540210cf48bf2b47e3e820f1c47d1'),
+            (3, 'okjeo', '40966448b3d8d3a3ae37648ea32b4af937550e3577df29054127030d7b357b0d'),
         )
         for legacy, basin, expected in cases:
-            with self.subTest(basin=basin):
+            with self.subTest(basin=basin, legacy=legacy):
                 catalog = world_campaign.expand(base, s._world_pack, legacy=legacy)
                 game = Campaign(catalog, record_journal=False)
                 game.command('new', dict(faction='observer', seed=3127, disaster_rules_version=19), 0)
                 data = regional_hazards.pool(game.state)
                 self.assertEqual(digest(data), expected)
                 self.assertEqual(data['history'][-1]['hits'].get('yamatai'),
-                                 {'flood': 1} if legacy else None)
+                                 {'flood': 1} if legacy == 2 else None)
                 save = game.export_save(compact=True)
                 s.load_save(save, s.revision)
                 self.assertEqual(s.export_save(compact=True), save)
@@ -402,7 +421,7 @@ class FrontierIdentities(TestCase):
                 self.assertTrue((files/(record['portrait']+'.webp')).is_file())
             self.assertEqual(seen,{1,2,3,4,5})
         self.assertEqual(len(names),220)
-        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),340)
+        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),348)
         for key in world_campaign.SITES:
             for title in ('chief','guard'):
                 self.assertTrue((files/f'world-{key}-{title}.webp').is_file())

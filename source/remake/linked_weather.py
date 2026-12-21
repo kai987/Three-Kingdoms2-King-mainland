@@ -43,8 +43,8 @@ def carry(history, month):
 # Wet months, local flood threshold per thousand and dry-season deficit
 # threshold. In Bengal and the peninsular rain shadow the seasons differ.
 _PROFILES = (
-    ('taxila mathura', (6,7,8,9), 25, 340),
-    ('tamralipti', (6,7,8,9,10), 45, 260),
+    ('taxila mathura saketa kausambi', (6,7,8,9), 25, 340),
+    ('tamralipti pataliputra campa', (6,7,8,9,10), 45, 260),
     ('madurai anuradhapura', (10,11,12), 31, 295),
     ('pyu halin shan', (5,6,7,8,9), 18, 300),
     ('ksetra funan oceo jinlin dunxun', (5,6,7,8,9,10), 32, 235),

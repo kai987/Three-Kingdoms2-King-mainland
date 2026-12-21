@@ -47,6 +47,8 @@ from remake.world_campaign import additions
 with open('game/data/campaigns/208-10.json',encoding='utf-8') as f:
     print(json.dumps(additions(json.load(f))))
 `],{cwd:root+'..'}));
+assert.deepEqual(pack.archived_roads.map(r=>r.id),['mathura:tamralipti:land']);
+assert.equal(pack.regional_roads.length+pack.sea_routes.length,71);
 reg.registerWorld(pack);
 const pathOf=ps=>'M'+ps.map(p=>p.join(' ')).join('L');
 const forks=require('../docs/verification/peninsula-atlas/forks.json');
@@ -107,7 +109,7 @@ assert.equal(relief.length,936*900);
 GameMapExtent.select(true);
 const chart=GameMapRegistration;
 const rows=[...data.cities,...pack.cities],byId=new Map(rows.map(c=>[c.id,chart.position(c)]));
-for(const r of [...pack.regional_roads,...pack.sea_routes]){
+for(const r of [...pack.regional_roads,...pack.sea_routes,...pack.archived_roads]){
  for(const reverse of [false,true]){
   let p=byId.get(reverse?r.to:r.from);
   for(const part of reverse?r.draw.slice().reverse():r.draw){
@@ -129,7 +131,7 @@ const context={world:GameMapExtent.world(data.world),position:chart.position,rea
  active:rows.filter(c=>c.world_site||data.active_cities.includes(c.id)),game:{cities:{}},catalog:{}};
 const mesh=realms.districts(context);
 assert.equal(mesh,realms.districts(context));
-assert.equal(mesh.paths.length,189);
+assert.equal(mesh.paths.length,193);
 const population=people.prepare(context);
 for(const site of pack.cities){
  assert.match(mesh.paths[context.active.indexOf(site)],/^M.+Z$/);
@@ -150,12 +152,12 @@ for(const [key,runs] of Object.entries(GameWorldChart.districts)){
   assert.equal(mesh.zones[j],zone,key);
  }
 }
-for(const r of [...pack.regional_roads,...pack.sea_routes]){
+for(const r of [...pack.regional_roads,...pack.sea_routes,...pack.archived_roads]){
  assert.equal(r.bridge_days,GameLandChart.bridges[r.id]?.length||0,r.id);
 }
 assert(GameLandChart.bridges['saro:gaya:land']?.length);
 assert(GameLandChart.bridges['dunxun:ksetra:sea']?.length);
 assert([...mesh.areas.values()].every(a=>a>0));
 assert.equal(base.areas.size,142);
-assert.equal(mesh.areas.size,189);
-console.log('World campaign: 37 coastal reaches, 130 directional routes, 189 districts');
+assert.equal(mesh.areas.size,193);
+console.log('World campaign: 37 coastal reaches, 142 directional routes, 193 districts');

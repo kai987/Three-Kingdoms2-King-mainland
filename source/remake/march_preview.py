@@ -31,7 +31,7 @@ def _world_geometry():
                     raise ValueError('Conflicting world gateway positions')
 
     result = dict(base)
-    for a, b, kind, via in world.ROUTES:
+    for a, b, kind, via in world.ALL_ROUTES:
         mode = 'sea' if kind == 'sea' else 'land'
         key = f'{a}:{b}:{mode}'
         if key in result:

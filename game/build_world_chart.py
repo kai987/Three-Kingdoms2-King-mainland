@@ -27,12 +27,22 @@ LAND = {
                  'guonei okjeo dongye saro gaya', 'lelang okjeo', 'baekje dongye', 'mokji saro'],
     'plain': ['taxila mathura tamralipti', 'yunzhong danhan east_xianbei buyeo yilou',
               'east_xianbei liucheng', 'buyeo xuantu', 'matsura ito na fumi', 'funan oceo', 'funan jinlin dunxun panpan langyaxiu',
-              'lelang baekje mokji gaya'],
+              'lelang baekje mokji gaya',
+              'mathura saketa pataliputra campa tamralipti', 'mathura kausambi saketa',
+              'kausambi pataliputra'],
 }
 SEA = ['gaya tsushima iki matsura', 'na toma yamatai', 'linyi oceo',
        'oceo dunxun', 'panpan langyaxiu sidiao yediao', 'dunxun ksetra', 'ksetra tamralipti madurai anuradhapura', 'anuradhapura dunxun']
 # Intermediate waypoints constrain the game corridors, not claims of measured journeys.
 WAY = {
+    'mathura:saketa': [(78.6,27.1),(79.86,27.23),(80.88,26.86)],
+    'mathura:kausambi': [(78.04,27.14),(79.04,26.78),(80.29,26.29)],
+    'kausambi:saketa': [(81.84,25.55),(81.93,26.2)],
+    'saketa:pataliputra': [(83.34,26.72),(84.4,26.04)],
+    'kausambi:pataliputra': [(81.85,25.45),(83.02,25.32),(84.1,25.56)],
+    'pataliputra:campa': [(85.7,25.46),(86.44,25.37)],
+    'campa:tamralipti': [(87.68,24.95),(87.92,23.82)],
+    # The direct Mathura to Tamralipti leg is retained for older saves only.
     'okjeo:dongye': [(127.25,39.15),(127.59,38.59),(128.32,38.02)],
     'dongye:saro': [(128.76,37.3),(128.87,36.66)],
     'lelang:okjeo': [(126.69,39.44)],
