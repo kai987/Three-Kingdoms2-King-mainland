@@ -674,8 +674,18 @@ def _priority_owners(event):
     return EVENT_FACTIONS.get(event, ())
 
 
-def priority_targets(state, owner, targets):
+def priority_fronts(state, borders):
+    """Resolve the active campaign once for the current diplomatic proposals."""
     event = _priority_event(state)
+    return {owner: _priority_targets(state, owner, borders[owner], event)[0]
+            for owner in _priority_owners(event) if owner in borders}
+
+
+def priority_targets(state, owner, targets):
+    return _priority_targets(state, owner, targets, _priority_event(state))
+
+
+def _priority_targets(state, owner, targets, event):
     if owner not in _priority_owners(event):
         return set(), None
     sides = EVENT_FACTIONS[event][:2] if event in FRONT_PRIORITIES else EVENT_FACTIONS[event]

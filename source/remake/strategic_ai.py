@@ -1125,14 +1125,19 @@ def _open_ai_queue(campaign, state):
 
     owners = {city.owner for city in state.cities.values() if city.owner not in (state.player, 'neutral')}
     planner = StrategicAI(campaign, state)
+    council = None
     for owner in sorted(owners, key=order):
-        for payload in diplomacy_ai.orders(planner, owner):
+        if council is None:
+            council = diplomacy_ai.Council(planner)
+        for payload in diplomacy_ai.orders(planner, owner, council=council):
             try:
                 # This private proposal already checked the ally's route, troops
                 # and provision. The command still rechecks the live diplomatic rules.
                 diplomacy.execute(campaign, state, payload, owner, qualified_attack=True)
             except GameError:
                 continue
+            # A successful order can change borders, treaties or available forces.
+            council = None
             if state.phase != 'ai':
                 return
             if planner.v21:

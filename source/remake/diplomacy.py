@@ -243,15 +243,18 @@ def faction_power(state, cities):
                for city in cities)
 
 
-def _can_surrender(state, score, cities, enemy):
+def _can_surrender(state, score, cities, enemy, powers=None):
     if score < (1 if modern(state) else 20):
         return False
     ratio = 2 if score >= friendly(state) else 3
-    return (len(cities) >= ratio * len(enemy)
-            and faction_power(state, cities) >= ratio * faction_power(state, enemy))
+    if len(cities) < ratio * len(enemy):
+        return False
+    if powers is not None:
+        return powers[cities[0].owner] >= ratio * powers[enemy[0].owner]
+    return faction_power(state, cities) >= ratio * faction_power(state, enemy)
 
 
-def _options(game, state, owner, target, own, other, aid_cities=()):
+def _options(game, state, owner, target, own, other, aid_cities=(), *, powers=None):
     from . import historical_campaigns
     historical = historical_campaigns.historical_allied(state, owner, target)
     end = expiry(state, owner, target)
@@ -279,7 +282,7 @@ def _options(game, state, owner, target, own, other, aid_cities=()):
                              return_captives=bool(prisoners and _return_city(game, state, own)),
                              request_attack=bool(attacks and not requested_target(state, target)),
                              request_grain=bool(pact and any(city['amount'] for city in aid_cities)),
-                             surrender=pact is None and _can_surrender(state, score, own, other)))
+                             surrender=pact is None and _can_surrender(state, score, own, other, powers)))
 
 
 def view(game, state):
@@ -291,9 +294,9 @@ def view(game, state):
     return command_options(game, state, state.player)
 
 
-def command_options(game, state, owner, *, hostile=None):
+def command_options(game, state, owner, *, hostile=None, council=None):
     result = dict(max_turns=MAX_TURNS, can_command=False, cities=[], targets=[])
-    own = _holdings(state, owner)
+    own = _holdings(state, owner) if council is None else council.sorted_cities.get(owner)
     if not own:
         return result
     travelling = game._march_ids(state)
@@ -305,14 +308,20 @@ def command_options(game, state, owner, *, hostile=None):
             limits = {key: min(limit, treasures.count(state, city.id) if key=='treasure' else getattr(city, key))
                       for key in LIMITS for limit, _ in (gift_limits(key, state=state),)}
             result['cities'].append(dict(id=city.id, envoys=envoys, limits=limits))
-    by_owner = {}
-    for city in state.cities.values():
-        if city.owner not in {owner, 'neutral'}:
-            by_owner.setdefault(city.owner, []).append(city)
+    if council is None:
+        by_owner = {}
+        for city in state.cities.values():
+            if city.owner not in {owner, 'neutral'}:
+                by_owner.setdefault(city.owner, []).append(city)
+        for cities in by_owner.values():
+            cities.sort(key=lambda c: c.id)
+    else:
+        by_owner = council.sorted_cities
     aid = grain_relief.aid_cities(game, state, owner) if owner == state.player else {}
     result['grain_relief'] = aid
-    result['targets'] = [_options(game, state, owner, target, own, sorted(cities, key=lambda c: c.id), aid.values())
-                         for target, cities in sorted(by_owner.items())]
+    result['targets'] = [_options(game, state, owner, target, own, cities, aid.values(),
+                                  powers=council.powers if council is not None else None)
+                         for target, cities in sorted(by_owner.items()) if target != owner]
     if modern(state):
         if hostile is None:
             hostile = active_conflicts(state)[1]

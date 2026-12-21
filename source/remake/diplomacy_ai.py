@@ -43,6 +43,10 @@ def _frontiers(ai):
 
 def _gift(state, cities, target_cities, current, desired, *, game=None, multiplier=1, resources=GIFT_RESERVE):
     """Give only surplus and stop at the smallest amount that meets the goal."""
+    if not cities:
+        return None
+    room = {key: max(diplomacy.gift_space(game, state, other, key) for other in target_cities)
+            for key in resources}
     choices = []
     for city in cities:
         source = state.cities[city['id']]
@@ -52,8 +56,7 @@ def _gift(state, cities, target_cities, current, desired, *, game=None, multipli
             if resource == 'grain':
                 reserve = grain_units.amount(reserve)
             stock = getattr(source, resource)
-            maximum = min(stock // 2, stock - reserve, city['limits'][resource],
-                          max(diplomacy.gift_space(game, state, other, resource) for other in target_cities))
+            maximum = min(stock // 2, stock - reserve, city['limits'][resource], room[resource])
             minimum = diplomacy.gift_minimum(resource, multiplier, current, state)
             if maximum < minimum:
                 continue
@@ -97,15 +100,33 @@ def _request_target(ai, target, enemy_owners, marches, ally_cities, historical_t
     return None
 
 
-def orders(ai, owner):
+class Council:
+    """Read-only facts shared between proposals until an order changes the board."""
+    def __init__(self, ai):
+        state = ai.state
+        self.conflicts = diplomacy.active_conflicts(state)
+        self.holdings, borders = _frontiers(ai)
+        self.sorted_cities = {side: sorted(cities, key=lambda c: c.id)
+                              for side, cities in self.holdings.items()}
+        self.powers = {side: diplomacy.faction_power(state, cities)
+                       for side, cities in self.holdings.items()}
+        self.border_owners = {side: {state.cities[k].owner for k in keys}
+                              for side, keys in borders.items()}
+        self.fronts = historical_campaigns.priority_fronts(state, borders)
+        self.opponents = {side: {state.cities[k].owner for k in keys}
+                          for side, keys in self.fronts.items()}
+
+
+def orders(ai, owner, *, council=None):
     """Return deterministic proposals. Only the shared service can commit them."""
     game, state = ai.game, ai.state
     books = state.extension['command_books']['factions'].get(owner)
     if (not books or owner == state.player or not command_books.can_spend(state, owner, 'diplomacy')
             or any(row['kind'] == 'diplomacy' for row in books['orders'])):
         return []
-    active, hostile_pairs = diplomacy.active_conflicts(state)
-    options = diplomacy.command_options(game, state, owner, hostile=hostile_pairs)
+    council = council or Council(ai)
+    active, hostile_pairs = council.conflicts
+    options = diplomacy.command_options(game, state, owner, hostile=hostile_pairs, council=council)
     if not options['can_command']:
         return []
     cities = options['cities']
@@ -113,13 +134,9 @@ def orders(ai, owner):
                       key=lambda pair: _envoy_key(state, *pair))
     base = dict(city=city, envoy=envoy['id'])
 
-    holdings, borders = _frontiers(ai)
-    border_owners = {faction: {state.cities[key].owner for key in keys} for faction, keys in borders.items()}
-    historical_fronts = {faction: historical_campaigns.priority_targets(state, faction, keys)[0]
-                         for faction, keys in borders.items()}
-    historical_opponents = {faction: {state.cities[key].owner for key in keys}
-                            for faction, keys in historical_fronts.items()}
-    powers = {faction: diplomacy.faction_power(state, owned) for faction, owned in holdings.items()}
+    holdings, border_owners = council.holdings, council.border_owners
+    historical_fronts, historical_opponents = council.fronts, council.opponents
+    powers = council.powers
     own_borders = border_owners.get(owner, set())
     discretionary = command_books.remaining(state, owner) > command_books.cost('diplomacy')
     proposals = []
