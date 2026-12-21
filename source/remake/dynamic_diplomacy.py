@@ -70,8 +70,13 @@ def options(state, owner, row, hostile):
         row['actions']['surrender'] = False
 
 
-def sign(state, city, target, other, action):
+def truce_receiver(other):
     from . import facilities
+    receiver = min(other, key=lambda c: (c.gold, c.id))
+    return receiver if receiver.gold + COMPENSATION <= facilities.LIMIT else None
+
+
+def sign(state, city, target, other, action):
     from .errors import GameError
 
     owner = city.owner
@@ -84,8 +89,8 @@ def sign(state, city, target, other, action):
             d._change_relation(state, owner, faction, -5)
         return d._change_relation(state, owner, target, -40)
     if action == 'truce':
-        receiver = min(other, key=lambda c: (c.gold, c.id))
-        if city.gold < COMPENSATION or receiver.gold + COMPENSATION > facilities.LIMIT:
+        receiver = truce_receiver(other)
+        if city.gold < COMPENSATION or receiver is None:
             raise GameError('停戰賠款無法交割。')
         city.gold -= COMPENSATION
         receiver.gold += COMPENSATION

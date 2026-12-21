@@ -1,7 +1,7 @@
 """Read-only strategy for the same diplomacy orders available to players."""
 from collections import defaultdict
 
-from . import command_books, diplomacy, dynamic_diplomacy, grain_relief, grain_units, historical_campaigns, succession
+from . import command_books, diplomacy, diplomacy_envoys, dynamic_diplomacy, grain_relief, grain_units, historical_campaigns, succession
 from .officers import ref_sort_key
 
 TREATY_TURNS = 12
@@ -100,11 +100,27 @@ def _request_target(ai, target, enemy_owners, marches, ally_cities, historical_t
     return None
 
 
+def _truce_source(state, donors):
+    # An envoy's stats do not change a truce. Pay from the largest safe balance
+    # and leave the most heavily armed officers available for defence.
+    minimum = GIFT_RESERVE['gold'] + dynamic_diplomacy.COMPENSATION
+    payer = min((row for row in donors if state.cities[row['id']].gold >= minimum),
+                key=lambda row: (-state.cities[row['id']].gold, row['id']), default=None)
+    if payer is None:
+        return None
+    envoy = min(payer['envoys'], key=lambda e: (state.officers[e['id']].troops, ref_sort_key(e['id'])))
+    return dict(city=payer['id'], envoy=envoy['id'])
+
+
 class Council:
     """Read-only facts shared between proposals until an order changes the board."""
     def __init__(self, ai):
         state = ai.state
         self.conflicts = diplomacy.active_conflicts(state)
+        # Goodwill is logged only on arrival. Count outbound gifts as pending
+        # even across a save or a diversion to a new capital.
+        self.pending_gifts = {(row['owner'], row['target'])
+                              for row in diplomacy_envoys._missions(state).values()}
         self.holdings, borders = _frontiers(ai)
         self.sorted_cities = {side: sorted(cities, key=lambda c: c.id)
                               for side, cities in self.holdings.items()}
@@ -145,8 +161,11 @@ def orders(ai, owner, *, council=None):
     food_priority = grain_relief.imminent_shortages(shortages)
     donors = [city for city in cities if city['id'] not in food_priority]
 
+    payer = _truce_source(state, donors) if recovering and discretionary and diplomacy.modern(state) else None
+
     def add(rank, target, action, **fields):
-        proposals.append((rank, target, dict(base, action=action, target=target) | fields))
+        threat = powers[target] if action == 'truce' else 0
+        proposals.append(((rank, -threat, target), dict(base, action=action, target=target) | fields))
 
     friendly = diplomacy.friendly(state)
     strengths = (diplomacy.military_strengths(state)
@@ -159,15 +178,17 @@ def orders(ai, owner, *, council=None):
         multiplier = diplomacy.gift_factor(state, owner, target, score, strengths=strengths)
         protected_front = (target in historical_opponents.get(owner, set())
                            or owner in historical_opponents.get(target, set()))
-        can_gift = actions['goodwill'] and discretionary and (target, 'goodwill') not in recent
+        can_gift = (actions['goodwill'] and discretionary and (target, 'goodwill') not in recent
+                    and (owner, target) not in council.pending_gifts)
         if (discretionary and not recovering and actions.get('commerce') and target != state.player
                 and not protected_front and target in own_borders):
             add(3, target, 'commerce')
         if recovering:
-            if (discretionary and actions.get('truce') and target != state.player
+            if (payer and actions.get('truce') and target != state.player
                     and not protected_front and powers[target] > powers[owner]
-                    and state.cities[city].gold >= GIFT_RESERVE['gold'] + dynamic_diplomacy.COMPENSATION):
-                add(2, target, 'truce')
+                    and dynamic_diplomacy.truce_receiver(holdings[target]) is not None):
+                add(1, target, 'truce', **payer)
+                continue
             if (discretionary and target in own_borders and not option['alliance']
                     and not protected_front and (owner, target) not in hostile_pairs
                     and (target, owner) not in hostile_pairs):
@@ -177,7 +198,7 @@ def orders(ai, owner, *, council=None):
                     gift = _gift(state, donors, holdings[target], score, diplomacy.NORMAL, game=game, multiplier=multiplier,
                                  resources=('gold',))
                     if gift:
-                        add(1, target, 'goodwill', **gift)
+                        add(2, target, 'goodwill', **gift)
             continue
         if actions['return_captives']:
             captives = (state.officers[row['id']] for row in option['captives'])
@@ -225,4 +246,4 @@ def orders(ai, owner, *, council=None):
         if actions['alliance']:
             add(5, target, 'alliance', duration=TREATY_TURNS)
 
-    return [payload for _, _, payload in sorted(proposals, key=lambda row: row[:2])]
+    return [payload for _, payload in sorted(proposals, key=lambda row: row[0])]

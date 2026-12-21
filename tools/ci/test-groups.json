@@ -25,6 +25,15 @@
         "save"
       ]
     },
+    "tests/test_remake_ai_council.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
     "tests/test_remake_ai_deployment.py": {
       "tier": "related",
       "groups": [
@@ -674,6 +683,26 @@
       "tier": "related",
       "groups": [
         "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_history_arc.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "people",
+        "battle",
+        "save",
+        "event-scenes"
+      ]
+    },
+    "tests/test_remake_jin_opening.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "people",
+        "map",
+        "battle",
         "save"
       ]
     },
