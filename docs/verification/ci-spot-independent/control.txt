@@ -1,0 +1,2 @@
+previous test_remake_coastal_passage.SeasonalWeather.test_chibi_turn_62_validates_both_hemispheres ValueError: Campaign event JSON value
+candidate test_remake_coastal_passage.SeasonalWeather.test_chibi_turn_62_validates_both_hemispheres pass

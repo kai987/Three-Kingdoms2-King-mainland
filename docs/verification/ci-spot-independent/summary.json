@@ -1,0 +1,137 @@
+{
+  "comparable_green": true,
+  "content_sha256": "744a6c90cd8286898eb11291c75549bd020c4c7fc2617cebcc430c9e69d9f3ee",
+  "coverage": {
+    "cases_per_device": [
+      34,
+      84
+    ],
+    "historical_modules": 12,
+    "historical_ui": 2,
+    "modules_per_backend": [
+      63,
+      215
+    ],
+    "openings": [
+      7,
+      29
+    ],
+    "replays": [
+      6,
+      6
+    ]
+  },
+  "full": {
+    "active_jobs": 36,
+    "all_runner_s": 12644,
+    "final_ready_s": 990,
+    "first_start_s": 20,
+    "groups": {
+      "replays": {
+        "last": "campaign-soak",
+        "ready_s": 840,
+        "runner_s": 1679
+      },
+      "rules": {
+        "last": "campaign-rules (python, 5)",
+        "ready_s": 893,
+        "runner_s": 4321
+      },
+      "shared": {
+        "last": "source-and-browser",
+        "ready_s": 636,
+        "runner_s": 1155
+      },
+      "ui": {
+        "last": "browser-ui (desktop-chromium, 4)",
+        "ready_s": 955,
+        "runner_s": 5460
+      }
+    },
+    "id": 50728526745,
+    "last": "browser-ui (desktop-chromium, 4)",
+    "number": 931,
+    "ready_from_first_job_s": 935,
+    "ready_s": 955,
+    "runner_s": 12615,
+    "workflow_s": 991
+  },
+  "full_failures": 0,
+  "head": "004ac7b30d2840a04fc93e5c87da0fd380858b85",
+  "identical_replays": true,
+  "miss_rate": null,
+  "order": "sample-first",
+  "reductions": {
+    "all_runner_s": {
+      "reduction_pct": 54.23,
+      "saved_s": 6857
+    },
+    "final_ready_s": {
+      "reduction_pct": -20.4,
+      "saved_s": -202
+    },
+    "ready_from_first_job_s": {
+      "reduction_pct": 43.64,
+      "saved_s": 408
+    },
+    "ready_s": {
+      "reduction_pct": -23.35,
+      "saved_s": -223
+    },
+    "runner_s": {
+      "reduction_pct": 54.19,
+      "saved_s": 6836
+    },
+    "workflow_s": {
+      "reduction_pct": -20.38,
+      "saved_s": -202
+    }
+  },
+  "sample": {
+    "active_jobs": 26,
+    "all_runner_s": 5787,
+    "final_ready_s": 1192,
+    "first_start_s": 651,
+    "groups": {
+      "replays": {
+        "last": "campaign-soak",
+        "ready_s": 1078,
+        "runner_s": 1575
+      },
+      "rules": {
+        "last": "sample-rules (rust-2)",
+        "ready_s": 1178,
+        "runner_s": 1291
+      },
+      "shared": {
+        "last": "source-and-browser",
+        "ready_s": 1031,
+        "runner_s": 854
+      },
+      "ui": {
+        "last": "sample-ui (touch-2)",
+        "ready_s": 1157,
+        "runner_s": 2059
+      }
+    },
+    "id": 50726069843,
+    "last": "sample-rules (rust-2)",
+    "number": 930,
+    "ready_from_first_job_s": 527,
+    "ready_s": 1178,
+    "runner_s": 5779,
+    "ui_wait_after_build_s": {
+      "sample-ui (desktop-1)": 7,
+      "sample-ui (desktop-2)": 18,
+      "sample-ui (desktop-3)": 6,
+      "sample-ui (touch-1)": 7,
+      "sample-ui (touch-2)": 7,
+      "sample-ui (touch-3)": 20
+    },
+    "workflow_s": 1193
+  },
+  "targets_met": {
+    "ready_s": false,
+    "runner_s": true
+  }
+}
