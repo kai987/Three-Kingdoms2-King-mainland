@@ -106,3 +106,7 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
  [data-diplomacy-dialog] .field { margin: 3px 0; }
  [data-diplomacy-dialog] .trade-unit { margin: 0; }
 }
+.diplomacy-map { margin: 8px 0; padding: 10px; background: #172936; color: #fff7de; border-radius: 6px; }
+.diplomacy-map > svg { display: block; width: 100%; height: clamp(175px, 33vh, 330px); }
+.diplomacy-map figcaption { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px 14px; font-size: .85em; }
+.diplomacy-map figcaption svg { margin-right: .4em; }

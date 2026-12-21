@@ -79,7 +79,9 @@ class ViewTransport:
         # Read-only route quotes depend on ownership, active cities, player,
         # year/month, winter travel conditions, allied transit and discovered routes. Troops, gold, phase, RNG and revision
         # never enter route search. Catalog bytes fix geometry and all rules.
-        allies = sorted({owner for pair in catalog.get('non_aggression', [])
+        passage = game['extension'].get('diplomacy', {}).get('passage', {}) if game else {}
+        transit = catalog.get('non_aggression', []) + [key.split('|') for key in passage]
+        allies = sorted({owner for pair in transit
                          if game is not None and game['player'] in pair
                          for owner in pair if owner != game['player']})
         route_key = [source_sha, None if game is None else [game['player'], game['year'], game['month'],

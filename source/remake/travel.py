@@ -528,7 +528,7 @@ class TravelCampaign:
                 if state.officers[ident].troops > 0 and state.officers[ident].health > 0]
 
     def _allied_attack_rows(self, state, target, owner):
-        if target.owner in ('neutral', owner) or historical_campaigns.allied(state, owner, target.owner):
+        if target.owner in ('neutral', owner) or historical_campaigns.attack_blocked(state, owner, target.owner):
             return []
         columns = [row for row in state.extension['travel']['marches']
                    if row['kind'] == 'attack' and row['target'] == target.id
@@ -537,7 +537,7 @@ class TravelCampaign:
                    and self._attack_members(state, row)]
         allies = [row for row in columns if row['owner'] not in (owner, target.owner)
                   and historical_campaigns.allied(state, owner, row['owner'])
-                  and not historical_campaigns.allied(state, row['owner'], target.owner)]
+                  and not historical_campaigns.attack_blocked(state, row['owner'], target.owner)]
         if not allies:
             return []
         partner = min(allies, key=lambda row: row['id'])['owner']
@@ -561,8 +561,8 @@ class TravelCampaign:
             raise GameError('域外勢力不得主動進攻本土城池。')
         if kind == 'attack' and southern_mission.blocks_settlement(state, source.owner, target.id):
             raise GameError('呂宋正在進行宣化南行劇情，請從呂宋的築城計畫派遣船隊。')
-        if kind == 'attack' and historical_campaigns.allied(state, source.owner, target.owner):
-            raise GameError('同盟期间，不能向盟友出征。')
+        if kind == 'attack' and historical_campaigns.attack_blocked(state, source.owner, target.owner):
+            raise GameError('同盟或停戰期間，不能向此城出征。')
         order = 'depart' if kind == 'attack' else 'transfer'
         command_books.require(state, source.owner, order)
         if (kind == 'attack' and not (leading_offensive and state.phase == 'ai' and source.owner != state.player)
@@ -1039,7 +1039,7 @@ class TravelCampaign:
                 row['supply']['retreat_requested']=True;row['supply']['waiting']=True;row['reason']='target_changed'
                 self._resolve_supply_retreats(state)
                 continue
-            if historical_campaigns.allied(state, row['owner'], target.owner):
+            if historical_campaigns.attack_blocked(state, row['owner'], target.owner):
                 row['supply']['retreat_requested']=True;row['supply']['waiting']=True;row['reason']='target_changed'
                 self._resolve_supply_retreats(state)
                 continue

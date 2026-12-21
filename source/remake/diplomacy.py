@@ -4,7 +4,7 @@ from copy import deepcopy
 from . import public_granary
 from . import command_books, grain_relief, logistics, officer_relations, succession, treasures
 from . import grain_units
-from . import defensive_coalitions
+from . import defensive_coalitions, dynamic_diplomacy as dynamic
 from .errors import GameError
 from .officers import deserialize_officer_ref, parse_officer_ref, ref_sort_key, recruitment_loyalty
 
@@ -28,6 +28,7 @@ PARAMETERS = {
     'request_attack': {'attack_city'},
     'request_grain': {'aid_city'},
     'surrender': set(),
+    **{action: set() for action in dynamic.ACTIONS},
 }
 
 
@@ -162,6 +163,7 @@ def battle_relations(game, state, battle):
             if first == second or defensive_coalitions.partners(state, first, second):
                 continue
             if current:
+                dynamic.forget(state, _pair(first, second))
                 _section(state, 'treaties').pop(_pair(first, second), None)
             _change_relation(state, first, second, -maximum(state) if current else -12)
 
@@ -180,6 +182,7 @@ def synchronize(game, state):
         return
     ended = state.extension['ended_factions']
     defensive_coalitions.prune(state)
+    dynamic.prune(state)
     for key in list(data['treaties']):
         pair = key.split('|')
         if not expiry(state, *pair) or _rupture_now(state, key):
@@ -200,13 +203,13 @@ def synchronize(game, state):
 
 
 def requested_target(state, ally):
-    from .historical_campaigns import allied as has_alliance
+    from .historical_campaigns import allied as has_alliance, attack_blocked
     row = _section(state, 'requests').get(ally)
     if row is None or row['until'] <= state.turn or not has_alliance(state, row['requester'], ally):
         return None
     city = state.cities[row['city']]
-    if (city.owner != row['enemy'] or has_alliance(state, ally, city.owner)
-            or has_alliance(state, row['requester'], city.owner)):
+    if (city.owner != row['enemy'] or attack_blocked(state, ally, city.owner)
+            or attack_blocked(state, row['requester'], city.owner)):
         return None
     if any(march['id'] > row['after_march'] and march['owner'] == ally
            and march['kind'] == 'attack' and march['target'] == city.id
@@ -263,8 +266,8 @@ def _options(game, state, owner, target, own, other, aid_cities=()):
             for key in game._neighbors(city.id, state):
                 enemy = state.cities.get(key)
                 if (enemy and enemy.owner not in {owner, target, 'neutral'}
-                        and not historical_campaigns.allied(state, target, enemy.owner)
-                        and not historical_campaigns.allied(state, owner, enemy.owner)):
+                        and not historical_campaigns.attack_blocked(state, target, enemy.owner)
+                        and not historical_campaigns.attack_blocked(state, owner, enemy.owner)):
                     attacks.add(key)
     aid_number = _section(state, 'grain_aid').get(f'{owner}|{target}', 0) + 1
     return dict(id=target, stage=stage(score, state), score=score, alliance=pact, attack_cities=sorted(attacks),
@@ -288,7 +291,7 @@ def view(game, state):
     return command_options(game, state, state.player)
 
 
-def command_options(game, state, owner):
+def command_options(game, state, owner, *, hostile=None):
     result = dict(max_turns=MAX_TURNS, can_command=False, cities=[], targets=[])
     own = _holdings(state, owner)
     if not own:
@@ -310,6 +313,11 @@ def command_options(game, state, owner):
     result['grain_relief'] = aid
     result['targets'] = [_options(game, state, owner, target, own, sorted(cities, key=lambda c: c.id), aid.values())
                          for target, cities in sorted(by_owner.items())]
+    if modern(state):
+        if hostile is None:
+            hostile = active_conflicts(state)[1]
+        for row in result['targets']:
+            dynamic.options(state, owner, row, hostile)
     result['can_command'] = bool(result['cities'] and result['targets'] and command_books.can_spend(state, owner, 'diplomacy')
                                  and owner not in state.extension['pending_succession'])
     roads = None
@@ -325,7 +333,7 @@ def command_options(game, state, owner):
         roads = diplomacy_envoys.quotes(game, state, [city['id'] for city in result['cities']], result['targets'])
     if owner == state.player and result['cities']:
         from . import friendly_trade
-        trades = friendly_trade.offers(game, state, owner, [row['id'] for row in result['cities']], by_owner, roads=roads)
+        trades = friendly_trade.offers(game, state, owner, [row['id'] for row in result['cities']], by_owner, roads=roads, hostile=hostile)
         for target in result['targets']:
             if target['id'] in trades:
                 target['trade'] = trades[target['id']]
@@ -620,7 +628,9 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
         if not aid.get(key, {}).get('amount'):
             raise GameError('該城未面臨缺糧，或本方有足夠的糧可及時調撥。')
     option = _options(game, state, owner, target, own, other, aid.values())
-    if not option['actions'][action]:
+    if modern(state) and (action in dynamic.ACTIONS or action == 'surrender'):
+        dynamic.options(state, owner, option, active_conflicts(state)[1])
+    if not option['actions'].get(action):
         raise GameError('目前外交感情或戰局條件不符合。')
     command_books.require(state, owner, 'diplomacy')
     target_name = game.faction_name(state, target)
@@ -634,7 +644,9 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
         return
     details = {}
     event_city = city_id
-    if action == 'goodwill':
+    if action in dynamic.ACTIONS:
+        score = dynamic.sign(state, city, target, other, action)
+    elif action == 'goodwill':
         score = _goodwill(state, city, envoy, target, other, score, payload, game=game)
     elif action == 'alliance':
         duration = payload['duration']
@@ -673,7 +685,8 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
     command_books.spend(state, state.cities[city_id], 'diplomacy')
     state.extension['officer_actions'][str(ident)] = state.turn
     result = '達成' if success else '遭拒'
-    names = {'goodwill':'親善','alliance':'同盟','return_captives':'歸還俘虜',
+    names = {'truce':'停戰','renounce':'解盟','passage':'借道','commerce':'通商協定',
+             'goodwill':'親善','alliance':'同盟','return_captives':'歸還俘虜',
              'request_attack':'請求攻擊','request_grain':'請求糧援','surrender':'勸告投降'}
     game._note(state, f'{game.person_name(state, ident)}向{target_name}提出{names[action]}，結果：{result}。')
     game._emit_event(state, 'diplomacy_result', person_ids=list(dict.fromkeys([envoy.person_id]+([person] if person else []))),
@@ -691,10 +704,12 @@ def validate(game, state):
     sections = {'grain_aid', defensive_coalitions.FIELD}
     if modern(state):
         from . import diplomacy_envoys
+        sections.update(dynamic.FIELDS)
         sections.update((diplomacy_envoys.MISSIONS, diplomacy_envoys.REFUNDS, 'version'))
     if (not isinstance(data, dict) or set(data) - sections != required
             or any(not isinstance(section, dict) for name, section in data.items() if name != 'version')):
         raise ValueError('Invalid diplomacy records')
+    dynamic.validate(data, factions, state.turn)
     defensive_coalitions.validate(data.get(defensive_coalitions.FIELD, {}), factions, state)
     for key, count in data.get('grain_aid', {}).items():
         pair = key.split('|')

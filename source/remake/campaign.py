@@ -1134,6 +1134,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         month_changed = state.day > 30
         monthly_losses = ()
         if month_changed:
+            from . import dynamic_diplomacy
+            dynamic_diplomacy.month_end(self, state)
             harvest = facilities.close_harvest(self, state)
             state.day = 1
             state.month += 1

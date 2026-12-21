@@ -52,6 +52,20 @@ async function test(){
  await command({action:'goodwill',resource:'treasure',amount:3});
  assert.match(current.body,/外交指令已執行/);
 
+ view.catalog.diplomacy.version=2;
+ view.catalog.cities=[{id:'chengdu',position:[22,33]},{id:'xiangyang',position:[87,46]}];
+ view.game.cities.chengdu.owner='shu';
+ view.game.cities.xiangyang={owner:'wu'};
+ target.score=50;target.stage='normal';target.agreements={passage:5};
+ for(const action of ['passage','truce','commerce','renounce']){
+  target.actions[action]=true;
+  select('action',action);
+  assert.match(current.body,/普通 50/);
+  assert.match(current.body,/借道 5 旬/);
+  assert.equal(current.body.match(/<circle [^>]*><title>/g).length,2);
+  assert.equal(current.body.match(/<svg width="12"/g).length,6);
+  await command({action});
+ }
  select('action','alliance');assert.equal(input('duration','200').value,'72');
  await command({action:'alliance',duration:72});
  select('action','return_captives');assert.match(current.body,/丁卓/);
@@ -107,6 +121,6 @@ async function test(){
  view.game.player='observer';
  assert(!ui.canOpen());assert(!ui.open());assert.equal(await element('submit').onclick(),false);
  ui.dispose();assert.equal(listeners.size,0);
- console.log('diplomacy UI: bilingual stage and alliance, seven commands including friendly trade, live eligibility and command-book guards passed');
+ console.log('diplomacy UI: bilingual stage and alliance, eleven commands including trade and agreements, live eligibility and command-book guards passed');
 }
 test().catch(error=>{console.error(error);process.exitCode=1;});

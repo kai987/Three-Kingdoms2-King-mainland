@@ -42,7 +42,7 @@ def leading_faction_cities(state):
 def leading_attack_allowed(state, owner, opponent):
     return (opponent not in (owner, 'neutral')
             and diplomacy.relation(state, owner, opponent) < diplomacy.friendly(state)
-            and not historical_campaigns.allied(state, owner, opponent))
+            and not historical_campaigns.attack_blocked(state, owner, opponent))
 
 
 class StrategicAI:
@@ -507,7 +507,7 @@ class StrategicAI:
         for source in sources:
             for target in self.neighbors(source):
                 if (not protected(owner,target.id) and target.id not in reserved and target.owner != owner
-                        and not historical_campaigns.allied(self.state, owner, target.owner)
+                        and not historical_campaigns.attack_blocked(self.state, owner, target.owner)
                         and (not respect_notice or not defensive_coalitions.waiting(self.state, owner, target.owner))):
                     approaches[target.id].append(source)
         return approaches
@@ -529,6 +529,7 @@ class StrategicAI:
         return historical_campaigns.priority_targets(self.state, owner, targets)
 
     def objective(self, owner, preferred=None):
+        from . import dynamic_diplomacy
         approaches = self.attack_approaches(owner)
         targets = sorted(approaches)
         priority, first = self.priority_targets(owner, targets)
@@ -565,6 +566,7 @@ class StrategicAI:
         for key in targets:
             target = self.state.cities[key]
             defend = self.strength(target)
+            diplomacy_cost = 0 if priority else dynamic_diplomacy.attack_cost(self.state, owner, target.owner)
             joint = self.game._allied_attack_info(self.state, target, owner)
             potential.append((defend, -target.grain, target.id))
             options = [o for city in approaches[key] if command_books.can_spend(self.state, owner, 'depart')
@@ -633,7 +635,7 @@ class StrategicAI:
                         risk = sum(self.war_budget(self.state.cities[order['source']],target,order['officers'],route)
                                    ['recovery_risk'] for order,route in scheduled)
                         score -= risk // 2
-                    feasible.append((-score, size, target.id, tuple(o['source'] for o in members), orders))
+                    feasible.append((diplomacy_cost-score, size, target.id, tuple(o['source'] for o in members), orders))
                 if feasible:
                     # Do not send a second column merely to overrun an empty
                     # city that one legal army can already take safely.
@@ -660,7 +662,7 @@ class StrategicAI:
         if old and old['last_turn'] == turn:
             return old
         target = self.state.cities.get(old['target']) if old else None
-        valid = target and not protected(owner,target.id) and target.owner != owner and not historical_campaigns.allied(self.state, owner, target.owner)
+        valid = target and not protected(owner,target.id) and target.owner != owner and not historical_campaigns.attack_blocked(self.state, owner, target.owner)
         if valid:
             pending = []
             active = {m['id'] for m in self.state.extension['travel']['marches']}
@@ -868,7 +870,7 @@ class StrategicAI:
                 ids = ids[:joint['remaining']]
             quote = self.quote(city, target, order['mode'], adjacent=True) if target else None
             usable = (ids and target and not protected(city.owner,target.id) and target.owner != city.owner
-                      and not historical_campaigns.allied(self.state, city.owner, target.owner)
+                      and not historical_campaigns.attack_blocked(self.state, city.owner, target.owner)
                       and not defensive_coalitions.waiting(self.state, city.owner, target.owner)
                       and all(i in self.army(city,target.id) for i in ids))
             budget=self.war_budget(city,target,ids,quote) if usable and quote is not None else None

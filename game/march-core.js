@@ -2,7 +2,8 @@
 'use strict';
 (function(root){
  const geometryKey=view=>view.catalog.travel_rules.geometry_sha256||'';
- const alliesOf=view=>[...new Set((view.catalog.non_aggression||[])
+ const alliesOf=view=>[...new Set((view.catalog.non_aggression||[]).concat(
+  Object.keys(view.game.extension?.diplomacy?.passage||{}).map(key=>key.split('|')))
   .filter(pair=>pair.includes(view.game.player)).flatMap(pair=>pair.filter(faction=>faction!==view.game.player)))].sort();
  // Route quotes depend on road conditions, rather than the command revision.
  // Canonical copies avoid recalculating the full batch when roster/resources,

@@ -61,6 +61,11 @@ const makeView=revision=>({revision,catalog:{scenario_id:'same-catalog',travel_r
  const routeBase=makeView(1);routeBase.game.extension.travel.discovered=['seen-route','another-route'];await routeAdapter.update(routeBase);
  const orderOnly=JSON.parse(JSON.stringify(routeBase));orderOnly.revision=2;orderOnly.game.cities={b:orderOnly.game.cities.b,a:orderOnly.game.cities.a};orderOnly.game.extension.travel.discovered.reverse();const orderBefore=JSON.stringify(orderOnly);
  await routeAdapter.update(orderOnly);assert.equal(routeWorker.sent.filter(row=>row.request.op==='batch').length,1,'Equivalent city/discovery ordering does not repeat a batch');assert.equal(JSON.stringify(orderOnly),orderBefore,'Canonical cache keys never reorder the supplied game state');
+ const passage=structuredClone(routeBase),alliance=structuredClone(routeBase);
+ passage.game.extension.diplomacy={passage:{'shu|wei':13}};
+ alliance.catalog.non_aggression=[['shu','wei']];
+ assert.notEqual(stateKey(routeBase),stateKey(passage),'Passage changes transit immediately');
+ assert.equal(stateKey(passage),stateKey(alliance),'Equivalent access shares the route batch');
  const changes=[
   ['year',view=>{view.game.year=218;}],['month',view=>{view.game.month=8;}],['ownership',view=>{view.game.cities.b.owner='neutral';}],
   ['allied transit',view=>{view.catalog.non_aggression=[['shu','wei']];}],

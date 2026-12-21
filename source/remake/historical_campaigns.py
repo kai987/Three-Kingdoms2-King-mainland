@@ -602,8 +602,16 @@ def allied(state, first, second):
     return historical_allied(state, first, second) or (first != second and diplomacy.allied(state, first, second))
 
 
+def attack_blocked(state, owner, other):
+    from .dynamic_diplomacy import remaining
+    return allied(state, owner, other) or bool(remaining(state, 'truce', owner, other))
+
+
 def transit_allowed(state, owner, other):
-    return other in {owner, 'neutral'} or allied(state, owner, other)
+    if other in {owner, 'neutral'} or allied(state, owner, other):
+        return True
+    from .dynamic_diplomacy import remaining
+    return bool(remaining(state, 'passage', owner, other))
 
 
 def _priority_event(state):

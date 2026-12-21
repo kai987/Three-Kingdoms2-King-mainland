@@ -1972,7 +1972,7 @@ function bindCityGrainWarning(container){
  if(button)button.onclick=()=>diplomacyInterface()?.open({aidCity:button.dataset.cityGrainAid});
 }
 function diplomacyInterface(){
- if(!diplomacyUI&&typeof GameDiplomacy!=='undefined')diplomacyUI=GameDiplomacy.create({getView:()=>view,cityName,factionName:faction,openDialog,command,dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
+ if(!diplomacyUI&&typeof GameDiplomacy!=='undefined')diplomacyUI=GameDiplomacy.create({getView:()=>view,cityPoint,cityName,factionName:faction,openDialog,command,dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
  return diplomacyUI;
 }
 function refreshDiplomacyButton(){
@@ -2882,7 +2882,8 @@ function actionTargetCities(kind,city){
 }
 function isDepartureTarget(city){
  const player=view.game.player;
- return !!city&&city.owner!==player&&!view.catalog.non_aggression?.some(pair=>pair.includes(player)&&pair.includes(city.owner));
+ const truces=view.game.extension?.diplomacy?.truce;
+ return !!city&&city.owner!==player&&!truces?.[[player,city.owner].sort().join('|')]&&!view.catalog.non_aggression?.some(pair=>pair.includes(player)&&pair.includes(city.owner));
 }
 function rejectDepartureTarget(){
  return notice(GameI18n.locale==='ja'?'この都市には出陣できません。':'目前不能向這座城出征。',true);
@@ -3044,7 +3045,7 @@ function mapMarchRestriction(row){
   closed:()=>date?battleText(`目前封閉，預計 ${date} 開放。`,`現在は通行止めです。${date}に再開予定です。`):battleText('目前封閉，無法通行。','現在は通行止めです。'),
   not_yet_open:()=>battleText(`尚未開通，預計 ${date} 開放。`,`まだ開通していません。${date}に開通予定です。`),
   river_frozen:()=>battleText('河段完全冰封，改走可通行的路線，或等解凍。','河川が全面結氷しています。通行可能な経路を使うか、解氷を待ちます。'),
-  foreign_territory:()=>battleText(`途經 ${tc(row.via)} 轄區，未結盟，無法借道。`,`${ja(row.via)} の領内を通るため、同盟が必要です。`),
+  foreign_territory:()=>battleText(`途經 ${tc(row.via)} 轄區，沒有通行權，無法借道。`,`${ja(row.via)} の領内を通るには通行許可が必要です。`),
   requires_stop:()=>battleText(`必須在 ${tc(row.via||[])} 停靠，不能直接通行。`,`${ja(row.via||[])} を経由するため、直行できません。`)
  };
  return phrasing[row.reason]?`<li data-march-reason="${escapeHtml(row.reason)}">${mapMarchKey('restricted',row.segments)}${mapMarchMode(row)} · ${phrasing[row.reason]()}</li>`:'';

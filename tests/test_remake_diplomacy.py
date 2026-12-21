@@ -563,6 +563,104 @@ class CurrentDiplomacyTests(unittest.TestCase):
         return game.command('diplomacy', dict(action=action, city=city, envoy=actor, target=target, **extra),
                             game.revision)
 
+    def test_paid_truce_blocks_attack_but_does_not_grant_transit(self):
+        from remake import march_preview, strategic_ai
+        game = self.start()
+        diplomacy._change_relation(game.state, 'shu', 'wu', -50)
+        before = game.state.cities['xiangyang'].gold
+        self.order(game, 'truce', target='wu')
+        state = game.state
+        self.assertEqual(state.cities['xiangyang'].gold, before-300)
+        self.assertEqual(state.cities['nanjun'].gold, 2300)
+        self.assertFalse(historical_campaigns.transit_allowed(state, 'shu', 'wu'))
+        self.assertFalse(strategic_ai.leading_attack_allowed(state, 'wu', 'shu'))
+        self.assertEqual(march_preview.preview(game, state, 'xiangyang','nanjun', game.revision)['status'],
+                         'non_aggression')
+        with self.assertRaisesRegex(GameError, '停戰'):
+            game.command('depart', dict(source='xiangyang', target='nanjun',
+                         officers=state.cities['xiangyang'].roster.officer_ids[:1]), game.revision)
+        saved = game.export_save()
+        loaded = Campaign(game.catalog)
+        loaded.load_save(saved, 0)
+        self.assertEqual(loaded.export_save(), saved)
+        for _ in range(6):
+            loaded._complete_turn(loaded.state)
+            diplomacy.synchronize(loaded, loaded.state)
+        self.assertFalse(historical_campaigns.attack_blocked(loaded.state, 'shu','wu'))
+        self.assertEqual(diplomacy.relation(loaded.state, 'shu', 'wu'), 10)
+
+    def test_passage_not_alliance_path_refresh_and_malformed_expiry(self):
+        from remake import march_core
+        game = self.start()
+        diplomacy._change_relation(game.state, 'shu', 'wu', 10)
+        def quote():
+            return game._travel_path(game.state, 'xiangyang', 'jiangxia', 'shu', 'land')
+        self.assertIsNone(quote())
+        self.order(game, 'passage', target='wu')
+        self.assertFalse(historical_campaigns.attack_blocked(game.state, 'shu', 'wu'))
+        for engine in ('python', 'rust') if march_core.backend_status()['engine']=='rust' else ('python',):
+            with march_core.using_backend(engine):
+                self.assertEqual(quote()['path'], ['xiangyang','nanjun','jiangxia'])
+        dates = diplomacy._pool(game.state)['passage']
+        for bad in (True, game.state.turn, game.state.turn+13):
+            with patch.dict(dates, {'shu|wu':bad}), self.assertRaises(ValueError):
+                diplomacy.validate(game, game.state)
+        game.state.turn += 12
+        diplomacy.synchronize(game, game.state)
+        self.assertFalse(dates)
+        self.assertIsNone(quote())
+
+    def test_renounce_costs_trust_but_expiration_does_not(self):
+        game = self.start()
+        diplomacy.reconcile_treaty(game.state, 'shu', 'wu', duration=2)
+        self.order(game, 'renounce', target='wu')
+        self.assertFalse(historical_campaigns.allied(game.state, 'shu', 'wu'))
+        self.assertEqual(diplomacy.relation(game.state, 'wu', 'shu'), 10)
+        self.assertEqual(diplomacy.relation(game.state, 'wei', 'shu'), 45)
+        self.assertEqual(diplomacy.relation(game.state, 'wei', 'wu'), 50)
+        diplomacy.reconcile_treaty(game.state, 'shu', 'wu', duration=1)
+        game.state.turn += 1
+        diplomacy.synchronize(game, game.state)
+        self.assertEqual(diplomacy.relation(game.state, 'shu', 'wu'), 50)
+
+    def test_one_month_scan_for_three_turns_no_read_side_effects(self):
+        from remake import dynamic_diplomacy as dynamics
+        game = self.start()
+        with patch.object(dynamics, 'borders', wraps=dynamics.borders) as borders:
+            for _ in range(3):
+                game._complete_turn(game.state)
+                diplomacy.synchronize(game, game.state)
+            self.assertEqual(borders.call_count, 1)
+            self.assertEqual(diplomacy.relation(game.state, 'shu', 'wu'), 51)
+            before = game.export_save()
+            game.view()
+            game.view()
+            self.assertEqual(game.export_save(), before)
+            self.assertEqual(borders.call_count, 1)
+
+    def test_pressure_shared_rival_trading_partner_and_active_war(self):
+        from remake import dynamic_diplomacy as dynamics
+        game = self.start()
+        state = game.state
+        for city in state.cities.values():
+            if city.owner == 'shu':
+                city.owner = 'wei'
+        state.cities['xiangyang'].owner = 'shu'
+        state.cities['extra'] = deepcopy(state.cities['nanyang'])
+        state.cities['extra'].id = 'extra'
+        contacts = {'wei':{'shu','wu'},'wu':{'wei','shu'},'shu':{'wei','wu'}}
+        with patch.object(dynamics, 'borders', return_value=contacts):
+            dynamics.record_trade(state, 'wei','shu')
+            self.assertGreater(dynamics.attack_cost(state, 'wei', 'shu'),
+                               dynamics.attack_cost(state, 'wei', 'wu'))
+            dynamics.month_end(game, state)
+            self.assertEqual(diplomacy.relation(state, 'wu','wei'), 48)
+            self.assertEqual(diplomacy.relation(state, 'shu','wei'), 52)
+            self.assertEqual(diplomacy.relation(state, 'shu','wu'), 52)
+            with patch.object(diplomacy, 'active_conflicts', return_value=(set(),{('wei','wu')})):
+                dynamics.month_end(game, state)
+                self.assertEqual(diplomacy.relation(state, 'wu','wei'), 48)
+
     def test_current_thresholds_and_gift_terms(self):
         from remake import grain_units
         state = self.start().state
@@ -839,6 +937,60 @@ class FriendlyTradeTests(unittest.TestCase):
         self.session.load_save(saved, self.session.revision)
         self.assertEqual(balances(self.session.game.state), actual)
 
+    def test_normal_trade_cutoff_first_trade_only_and_compact(self):
+        from remake import friendly_trade, dynamic_diplomacy as dynamics
+        state, game = self.state, self.game
+        def target():
+            return next(t for t in diplomacy.view(game, game.state)['targets'] if t['id']=='han_xuan')
+        with patch.object(diplomacy, 'active_conflicts', wraps=diplomacy.active_conflicts) as scan:
+            row = target()
+            self.assertEqual(scan.call_count, 1)
+        self.assertEqual(row['score'], 50)
+        q = row['trade'][0]
+        city = q['city']
+        def order(action, **details):
+            actor = diplomacy._envoys(game.state, game.state.cities[city], game._march_ids(game.state))[0]
+            game.command('diplomacy', dict(action=action, target='han_xuan', city=city,
+                         envoy=actor.runtime_id, **details), game.revision)
+        fields = {k:q[k] for k in friendly_trade.FIELDS - {'batches'}}
+        diplomacy._change_relation(state,'shu','han_xuan',-1)
+        self.assertNotIn('trade', target())
+        before = game.export_save()
+        with self.assertRaises(GameError):
+            order('trade', **fields, batches=1)
+        self.assertEqual(game.export_save(), before)
+        diplomacy._change_relation(state,'shu','han_xuan',1)
+        order('trade', **fields, batches=1)
+        self.assertEqual(target()['score'], 51)
+        self.assertTrue(target()['actions']['commerce'])
+        dynamics.record_trade(game.state, 'han_xuan', 'shu')
+        self.assertEqual(target()['score'], 51)
+        order('commerce')
+        self.assertEqual(target()['agreements'], {'commerce':12})
+        saved = game.export_save()
+        game.load_save(saved, game.revision)
+        self.assertEqual(game.export_save(), saved)
+        game._complete_turn(game.state)
+        diplomacy.synchronize(game, game.state)
+        dynamics.record_trade(game.state, 'shu','han_xuan')
+        self.assertEqual(target()['score'], 53)
+        self.assertFalse(target()['actions']['commerce'])
+
+    def test_trade_search_skips_distant_partners_and_battle_clears_terms(self):
+        from remake import friendly_trade, dynamic_diplomacy as dynamics
+        with patch.object(friendly_trade, '_reachable', wraps=friendly_trade._reachable) as walk:
+            offers = friendly_trade.offers(self.game, self.state, 'shu', ['jiangxia'],
+                                           list(self.game.catalog.factions))
+        self.assertIn('wu', offers)
+        self.assertLess(walk.call_count, 20)
+        self.assertEqual(diplomacy.relation(self.state,'realm_yamatai','realm_kuna'), 20)
+        dynamics.record_trade(self.state, 'shu','wu')
+        key = 'shu|wu'
+        diplomacy._pool(self.state)['commerce'] = {key:self.state.turn+12}
+        diplomacy.battle_relations(self.game, self.state, dict(attacker='shu', defender='wu', extended={}))
+        self.assertNotIn(key, diplomacy._section(self.state, dynamics.TRADE))
+        self.assertNotIn(key, diplomacy._section(self.state, 'commerce'))
+
     def test_purchase_and_restore_grain(self):
         self.check_transfer('grain', 'buy')
 
@@ -889,8 +1041,10 @@ class FriendlyTradeTests(unittest.TestCase):
             reject()
         with patch.object(public_granary, 'room', return_value=q['size']-1):
             reject()
-        diplomacy._pool(state)['relations'][diplomacy._pair('shu','wu')] = 69
-        reject()
+        diplomacy._pool(state)['relations'][diplomacy._pair('shu','wu')] = 49
+        # A scripted alliance imposes a floor of 50. Remove it for a true 49.
+        with patch.object(historical_campaigns, 'historical_allied', return_value=False):
+            reject()
 
     def test_ai_emergency_respects_player_and_invalidates_both_budgets(self):
         from types import SimpleNamespace
@@ -904,6 +1058,9 @@ class FriendlyTradeTests(unittest.TestCase):
                              grain_outlooks=dict(shu=1, wu=1))
         shortages = {'jiangxia': SimpleNamespace(zero_in=1, first_missing=1200)}
         state.player = 'wu'
+        # Only Wu may offer grain here. Normal third parties now qualify too.
+        for owner in {c.owner for c in state.cities.values()} - {'shu','wu','neutral'}:
+            diplomacy._pool(state)['relations'][diplomacy._pair('shu', owner)] = 49
         market['stock'] = 0
         self.assertFalse(friendly_trade.emergency_purchase(ai, 'shu', shortages))
         state.player = observer.SEAT

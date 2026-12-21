@@ -77,6 +77,17 @@ def apply(catalog, state, pool, pair_key):
     present = {city.owner for city in state.cities.values()} - {'neutral'}
     defined = set(catalog.factions) - {'neutral'}
     relations = list(RELATIONS.get(scenario, ()))
+    # Regional ties are gameplay estimates, not claims of formal alliances.
+    # Sanguozhi 30 (Wa, Yilou, Okjeo) and Liang shu 54 (Dunsun).
+    for a, b, score in (
+        ('realm_yamatai', 'realm_kuna', DANGEROUS),
+        ('realm_ito', 'realm_yamatai', FRIENDLY),
+        ('realm_dunxun', 'realm_funan', 65),
+        ('realm_okjeo', 'goguryeo', 45),
+        ('realm_buyeo', 'realm_yilou', DANGEROUS if state.year >= 224 else DISCORD),
+    ):
+        if {a, b} <= present:
+            pool['relations'].setdefault(pair_key(a, b), score)
     treaties = list(TREATIES.get(scenario, ()))
     if scenario in COALITIONS:
         members, opponent = COALITIONS[scenario]

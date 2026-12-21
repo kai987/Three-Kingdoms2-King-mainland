@@ -89,7 +89,7 @@ def _disaster_status(catalog, state, game, quotes):
         # Reuse the current player's already filtered quotes. Never label a
         # transfer through friendly cities as a direct attack.
         if (game and state.cities[a].owner == state.player and route_allowed(catalog.data, leg, a, b)
-                and not historical_campaigns.allied(state, state.player, state.cities[b].owner)):
+                and not historical_campaigns.attack_blocked(state, state.player, state.cities[b].owner)):
             route = quotes.get(f'{a}:{b}:fastest')
             row['alternative'] = None
             if route:
@@ -344,7 +344,7 @@ def preview(game, state, source, target, revision):
 
     data = game.catalog.data
     owner = state.cities[target].owner
-    if historical_campaigns.allied(state, state.player, owner):
+    if historical_campaigns.attack_blocked(state, state.player, owner):
         result['status'] = 'non_aggression'
         return result
 
@@ -495,7 +495,7 @@ def preview_logistics(game,state,source,target,ids,mode,purpose,cargo,reserves,r
 
     owner = state.cities[source].owner
     target_owner = state.cities[target].owner
-    if purpose == 'attack' and (owner == target_owner or historical_campaigns.allied(state,owner,target_owner)):
+    if purpose == 'attack' and (owner == target_owner or historical_campaigns.attack_blocked(state,owner,target_owner)):
         return dict(revision=revision,primary=None,fastest=None,minimum=None,blocked_reason='allied_destination')
     if purpose == 'convoy':
         policy = state.extension['logistics']['cities'][source]['policy']

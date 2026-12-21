@@ -37,6 +37,9 @@ def side_for(state, battle, owner):
     allied_to = [any(historical_campaigns.allied(state, owner, faction) for faction in group)
                  for group in (attackers, defenders)]
     if owner != 'neutral' and allied_to.count(True) == 1:
+        opponents = defenders if allied_to[0] else attackers
+        if any(historical_campaigns.attack_blocked(state, owner, faction) for faction in opponents):
+            return None
         return SIDES[allied_to.index(True)]
     return None
 

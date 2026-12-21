@@ -8,7 +8,11 @@
  };
  const actions={
   goodwill:{name:['親善','親善'],note:['派使節送出資金、兵糧或寶物，改善兩勢力的外交感情。','使者が資金・兵糧・宝を贈り、両勢力の外交感情を改善します。']},
-  trade:{name:['友好貿易','友好交易'],note:['友好以上且商路暢通時可即時交割。對方會保留口糧與軍需，只列出有供需的報價。','友好以上で交易路があれば即時に決済します。相手の食糧・軍需の備蓄を除き、取引可能な条件だけを表示します。']},
+  trade:{name:['友好貿易','友好交易'],note:['平常（普通，50）以上且商路暢通時可即時交割。每對勢力每旬首次成交感情 +1。對方會保留口糧與軍需，只列出有供需的報價。','普通（50）以上で交易路があれば即時に決済します。両勢力間で毎旬初回の取引は外交感情 +1。相手の食糧・軍需の備蓄を除き、取引可能な条件だけを表示します。']},
+  commerce:{modern:true,name:['通商協定','通商協定'],note:['近三旬曾交易且感情達 50，簽約 12 旬。每批買糧少付 1 金，買寶少付 5 金，每旬首次成交感情改為 +2。','直近3旬に取引があり、外交感情50以上で12旬の協定を結びます。購入時に兵糧は1口につき金1、宝は金5引き。毎旬初回の取引は外交感情 +2。']},
+  truce:{modern:true,name:['停戰','停戦'],note:['感情低於 50、無在途進攻或攻勢預警時，派出城付給對方 300 金。停戰 6 旬，每月感情 +5，最多回升至 50。','外交感情50未満で進軍・攻勢予告がない時、派遣元が相手に金300を支払い6旬停戦します。毎月の外交感情 +5、上限50。']},
+  passage:{modern:true,name:['借道','通行許可'],note:['感情達 60 可互相借道 12 旬，不提供同盟保護。','外交感情60以上で12旬の相互通行を認めます。同盟による保護はありません。']},
+  renounce:{modern:true,name:['解盟','同盟破棄'],note:['只可解除一般同盟。同時終止雙邊協定，對方感情 −40，其他勢力 −5。','通常の同盟と二国間の協定を解除します。相手との外交感情 −40、その他の勢力とは −5。']},
   alliance:{name:['同盟','同盟'],note:['外交感情須達平常。盟友互不攻擊，部隊可通過同盟領地。','外交感情が平常以上で締結できます。同盟中は互いに攻撃せず、同盟領を通過できます。']},
   return_captives:{name:['歸還俘虜','捕虜返還'],note:['請對方交還被俘的本勢力武將。','相手勢力に捕らわれた自勢力の武将の返還を求めます。']},
   request_attack:{name:['請求攻擊','攻撃要請'],note:['可請求友好以上的同盟勢力攻打第三方據點，部隊按行軍規則出陣。','友好以上の同盟勢力に第三勢力の拠点への攻撃を要請します。部隊は行軍ルールに従って出陣します。']},
@@ -105,6 +109,7 @@
      if(!q||!Number.isSafeInteger(batches)||batches<1||batches>q.maximum)return null;
      return {...commandData,resource:q.resource,direction:q.direction,partner_city:q.partner_city,rate:q.rate,batches};
     }
+    case 'commerce':case 'truce':case 'passage':case 'renounce':return commandData;
     case 'alliance':return {...commandData,duration:bounded(draft.duration,current.max_turns,1)};
     case 'return_captives':return prisoner?{...commandData,prisoner:prisoner.id}:null;
     case 'request_attack':return attackCity?{...commandData,attack_city:attackCity}:null;
@@ -116,11 +121,40 @@
   function usable(row){
    return canOpen()&&!pending&&active.identity===identity()&&books?.can(getView(),'diplomacy')===true&&!!payload(row);
   }
+  const sentiment=t=>stage(t)+(Number.isInteger(t.score)?' '+t.score:'');
+  const terms=t=>[...(t.conflict?[text('交戰','交戦')]:[]),
+   ...Object.entries(t.agreements||{}).map(([k,n])=>actionName(k,locale())+' '+n+' 旬'),
+   ...(t.recent_trade?[text('近期往來','取引あり')]:[])].join(' · ')||'—';
+  function diplomacyMap(targets){
+   const v=getView(),rows=new Map(targets.map(t=>[t.id,t]));
+   const colors=['#e6b849','#6cc3ff','#56cf95','#d5cbbb','#ff9851','#ff575d'];
+   const labels=[text('我方','自勢力'),text('同盟','同盟'),text('友好以上','友好以上'),text('普通','普通'),text('不和以下','不和以下'),text('交戰','交戦')];
+   const points=[];
+   for(const c of v.catalog.cities||[]){
+    const owner=v.game.cities[c.id]?.owner,t=rows.get(owner),own=owner===v.game.player;
+    if(!own&&!t)continue;
+    const pos=options.cityPoint?.(c)||c.position;
+    if(!pos?.every(Number.isFinite))continue;
+    const group=own?0:t.conflict?5:t.alliance?1:t.score>=70?2:t.score>=50?3:4;
+    points.push({pos,group,selected:owner===active.draft.target,label:translate(cityName(c.id))+' · '+translate(factionName(owner))+(t?' · '+sentiment(t):'')});
+   }
+   if(!points.length)return '';
+   const xs=points.map(p=>p.pos[0]),ys=points.map(p=>p.pos[1]);
+   const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(1,Math.max(...xs)-x),h=Math.max(1,Math.max(...ys)-y);
+   const r=Math.max(w,h)/115,pad=r*3;
+   const terrain=doc?.querySelector?.('#world-map > image');
+   const backdrop=terrain?`<image opacity=".48" ${['href','x','y','width','height'].map(k=>`${k}="${escape(terrain.getAttribute(k))}"`).join(' ')}/>`:'';
+   const focus=points.filter(p=>p.selected).map(({pos})=>`<circle cx="${pos[0]}" cy="${pos[1]}" r="${2*r}" fill="none" stroke="white" stroke-width="${.42*r}"/>`).join('');
+   return `<figure class="diplomacy-map"><svg role="img" aria-label="${text('各城外交關係','都市別の外交関係')}" viewBox="${x-pad} ${y-pad} ${w+pad*2} ${h+pad*2}">
+    ${backdrop}${focus}${points.sort((a,b)=>b.group-a.group).map(({pos,group,label})=>`<circle cx="${pos[0]}" cy="${pos[1]}" r="${group===0?r*1.45:r}" fill="${colors[group]}" stroke="#172936" stroke-width="${r/4}"><title>${escape(label)}</title></circle>`).join('')}
+   </svg><figcaption><span>◎ ${escape(translate(factionName(active.draft.target)))}</span>${labels.map((v,i)=>`<span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="${colors[i]}"/></svg>${v}</span>`).join('')}</figcaption></figure>`;
+  }
   function relations(targets){
    if(!targets.length)return `<p>${text('目前沒有可交涉的其他勢力。','現在は交渉できる他勢力がありません。')}</p>`;
    return `<details data-diplomacy-relations><summary>${text('查看各勢力的外交感情','各勢力との外交感情を確認')}</summary>
-   <div class="diplomacy-relations-scroll"><table><thead><tr><th scope="col">${text('勢力','勢力')}</th><th scope="col">${text('外交感情','外交感情')}</th><th scope="col">${text('同盟','同盟')}</th></tr></thead>
-   <tbody>${targets.map(target=>`<tr><th scope="row">${escape(translate(factionName(target.id)))}</th><td>${escape(stage(target))}</td><td>${escape(alliance(target))}</td></tr>`).join('')}</tbody></table></div></details>`;
+   ${diplomacyMap(targets)}
+   <div class="diplomacy-relations-scroll"><table><thead><tr><th scope="col">${text('勢力','勢力')}</th><th scope="col">${text('外交感情','外交感情')}</th><th scope="col">${text('同盟','同盟')}</th><th scope="col">${text('往來與協定','交流と協定')}</th></tr></thead>
+   <tbody>${targets.map(target=>`<tr><th scope="row">${escape(translate(factionName(target.id)))}</th><td>${escape(sentiment(target))}</td><td>${escape(alliance(target))}</td><td>${escape(terms(target))}</td></tr>`).join('')}</tbody></table></div></details>`;
   }
   function extra(row){
    const {current,draft,target,captives,prisoner,attackCities,attackCity,aidCities,aidCity,maximum,minimum,route}=row;
@@ -189,10 +223,10 @@
    const body=`<section data-diplomacy-dialog data-l10n-native="${locale()}">
     ${relations(current.targets)}
     ${pendingEnvoys(current.envoys)}
-    ${target?`<p class="small" data-diplomacy-stage="${escape(target.stage)}">${text('外交感情','外交感情')} · <strong>${escape(stage(target))}</strong>　${text('同盟','同盟')} · ${escape(alliance(target))}</p>`:''}
+    ${target?`<p class="small" data-diplomacy-stage="${escape(target.stage)}">${text('外交感情','外交感情')} · <strong>${escape(sentiment(target))}</strong>　${text('同盟','同盟')} · ${escape(alliance(target))}　${escape(terms(target))}</p>`:''}
     <div class="diplomacy-fields">
-     ${field('diplomacy-target',text('交涉勢力','交渉相手'),target?.id,row.partners.map(t=>[t.id,translate(factionName(t.id))+' · '+stage(t)]))}
-     ${field('diplomacy-action',text('外交指令','外交指令'),draft.action,Object.entries(actions).map(([id,item])=>[id,text(...item.name)]))}
+     ${field('diplomacy-target',text('交涉勢力','交渉相手'),target?.id,row.partners.map(t=>[t.id,translate(factionName(t.id))+' · '+sentiment(t)]))}
+     ${field('diplomacy-action',text('外交指令','外交指令'),draft.action,Object.entries(actions).filter(([,item])=>!item.modern||modern()).map(([id,item])=>[id,text(...item.name)]))}
      ${field('diplomacy-city',text('派出城池','派遣元の都市'),city?.id,row.cities.map(c=>[c.id,translate(cityName(c.id))]))}
      ${field('diplomacy-envoy',text('使節武將','使者の武将'),envoy?.id,envoys.map(row=>[row.id,envoyLabel(row)]))}
     </div>

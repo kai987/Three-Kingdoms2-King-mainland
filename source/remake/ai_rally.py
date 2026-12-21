@@ -76,7 +76,7 @@ def stage(ai, front, opponent, gap, holdings, marching):
 def reinforce(ai, city, target):
     """Send only the troops needed to make a neighboring attack viable."""
     state, owner = ai.state, city.owner
-    if (target.owner == owner or historical_campaigns.allied(state, owner, target.owner)
+    if (target.owner == owner or historical_campaigns.attack_blocked(state, owner, target.owner)
             or not command_books.can_spend(state, owner, 'transfer')):
         return False
     # One direct attacker must not strip another of a useful column.

@@ -1,7 +1,7 @@
 """Read-only strategy for the same diplomacy orders available to players."""
 from collections import defaultdict
 
-from . import command_books, diplomacy, grain_relief, grain_units, historical_campaigns, succession
+from . import command_books, diplomacy, dynamic_diplomacy, grain_relief, grain_units, historical_campaigns, succession
 from .officers import ref_sort_key
 
 TREATY_TURNS = 12
@@ -104,7 +104,8 @@ def orders(ai, owner):
     if (not books or owner == state.player or not command_books.can_spend(state, owner, 'diplomacy')
             or any(row['kind'] == 'diplomacy' for row in books['orders'])):
         return []
-    options = diplomacy.command_options(game, state, owner)
+    active, hostile_pairs = diplomacy.active_conflicts(state)
+    options = diplomacy.command_options(game, state, owner, hostile=hostile_pairs)
     if not options['can_command']:
         return []
     cities = options['cities']
@@ -119,7 +120,6 @@ def orders(ai, owner):
     historical_opponents = {faction: {state.cities[key].owner for key in keys}
                             for faction, keys in historical_fronts.items()}
     powers = {faction: diplomacy.faction_power(state, owned) for faction, owned in holdings.items()}
-    active, hostile_pairs = diplomacy.active_conflicts(state)
     own_borders = border_owners.get(owner, set())
     discretionary = command_books.remaining(state, owner) > command_books.cost('diplomacy')
     proposals = []
@@ -143,7 +143,14 @@ def orders(ai, owner):
         protected_front = (target in historical_opponents.get(owner, set())
                            or owner in historical_opponents.get(target, set()))
         can_gift = actions['goodwill'] and discretionary and (target, 'goodwill') not in recent
+        if (discretionary and not recovering and actions.get('commerce') and target != state.player
+                and not protected_front and target in own_borders):
+            add(3, target, 'commerce')
         if recovering:
+            if (discretionary and actions.get('truce') and target != state.player
+                    and not protected_front and powers[target] > powers[owner]
+                    and state.cities[city].gold >= GIFT_RESERVE['gold'] + dynamic_diplomacy.COMPENSATION):
+                add(2, target, 'truce')
             if (discretionary and target in own_borders and not option['alliance']
                     and not protected_front and (owner, target) not in hostile_pairs
                     and (target, owner) not in hostile_pairs):

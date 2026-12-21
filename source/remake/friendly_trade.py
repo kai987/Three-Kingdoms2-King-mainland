@@ -1,5 +1,5 @@
-"""Spot purchases between friendly treasuries. Quotes never survive a command."""
-from . import (command_books, diplomacy, diplomacy_envoys,
+"""Spot purchases between treasuries at normal relations or better. Quotes never survive a command."""
+from . import (command_books, diplomacy, diplomacy_envoys, dynamic_diplomacy,
                facilities, grain_market, grain_relief, historical_campaigns,
                public_granary, strategic_granary, treasures)
 from .errors import GameError
@@ -39,42 +39,63 @@ def _prices(game, state, city):
             'sell': {'grain': min(buy, sell), 'treasure': treasure + 5}}
 
 
-def offers(game, state, owner, origins, targets, *, roads=None):
+def offers(game, state, owner, origins, targets, *, roads=None, hostile=None):
     """Read-only. Share routes, stock and headquarters only inside this snapshot."""
     if not origins or not targets:
         return {}
     friends = [key for key in targets if key not in (owner, 'neutral', state.player)
                and key not in state.extension['pending_succession']
-               and diplomacy.effective_relation(state, owner, key) >= diplomacy.friendly(state)
+               and diplomacy.effective_relation(state, owner, key) >= diplomacy.NORMAL
                and not diplomacy._rupture_now(state, diplomacy._pair(owner, key))]
     if not friends:
         return {}
-    _, hostile = diplomacy.active_conflicts(state)
+    if hostile is None:
+        _, hostile = diplomacy.active_conflicts(state)
     incoming = roads if roads is not None else diplomacy_envoys._roads(game, state)
     outgoing = {}
+    # A trade route can only reach a first foreign counter via our own,
+    # neutral or allied cities. Screen all candidates in one undirected pass,
+    # then verify actual direction and mutual transit per surviving partner.
+    adjacent = {}
     for end, links in incoming.items():
         for start, distance in links:
             outgoing.setdefault(start, []).append((end, distance))
+            adjacent.setdefault(start, set()).add(end)
+            adjacent.setdefault(end, set()).add(start)
+    allies = {other for other in game.catalog.factions if historical_campaigns.allied(state, owner, other)}
+    by_owner = {}
+    for city in state.cities.values():
+        by_owner.setdefault(city.owner, []).append(city)
+    accessible = allies | {owner, 'neutral'}
+    seen, todo, frontier = set(origins), list(origins), set()
+    for key in todo:
+        for neighbor in adjacent.get(key, ()):
+            if neighbor in seen:
+                continue
+            seen.add(neighbor)
+            holder = state.cities[neighbor].owner
+            frontier.add(holder)
+            if holder in accessible:
+                todo.append(neighbor)
     seats = public_granary.headquarters(game, state)
     wallets = {key: _wallet(game, state, state.cities[key], seats) for key in origins}
     batch = facilities._rule(game, 'trade_batch_grain')
     results = {}
     for partner in friends:
-        if (owner, partner) in hostile or (partner, owner) in hostile:
+        if partner not in frontier or (owner, partner) in hostile or (partner, owner) in hostile:
             continue
         permitted = {owner, partner, 'neutral'}
-        permitted.update(key for key in game.catalog.factions if key not in permitted
-                         and historical_campaigns.allied(state, owner, key)
-                         and historical_campaigns.allied(state, partner, key))
+        permitted.update(key for key in allies if historical_campaigns.allied(state, partner, key))
         reachable = {key: {direction: _reachable(graph, state, key, permitted)
                            for direction, graph in (('buy', incoming), ('sell', outgoing))}
                      for key in origins}
         reachable_ids = set().union(*(places for paths in reachable.values() for places in paths.values()))
-        markets = [c for c in state.cities.values() if c.owner == partner and c.id in reachable_ids]
+        markets = [c for c in by_owner.get(partner, ()) if c.id in reachable_ids]
         if not markets:
             continue
         surplus = {c.id: n for n, c in grain_relief.allied_stocks(game, state, partner)}
         needs = grain_relief.forecasts(game, state, partner)
+        compact = dynamic_diplomacy.remaining(state, 'commerce', owner, partner)
         rows = []
         for market in sorted(markets, key=lambda c: c.id):
             there = _wallet(game, state, market, seats)
@@ -89,6 +110,9 @@ def offers(game, state, owner, origins, targets, *, roads=None):
             if need and need.zero_in is not None:
                 there['treasure_room'] = 0
             prices = _prices(game, state, market)
+            if compact:
+                prices['buy']['grain'] -= 1
+                prices['buy']['treasure'] -= 5
             for key, here in wallets.items():
                 for direction, rates in prices.items():
                     if market.id not in reachable[key][direction]:
@@ -128,6 +152,7 @@ def settle(game, state, city, target, payload):
         label = '寶'
     buyer.gold -= price
     seller.gold += price
+    dynamic_diplomacy.record_trade(state, city.owner, target)
     game._note(state, f'{game.faction_name(state, seller.owner)} → {game.faction_name(state, buyer.owner)}'
                       f'　{label} {amount} ／ 金 {price}')
 
