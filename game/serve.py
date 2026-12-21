@@ -451,6 +451,21 @@ def portrait_static_assets(here=HERE):
     return static
 
 
+def frontier_portrait_static_assets(here=HERE):
+    root = Path(here).resolve()
+    folder = root / 'assets/frontier'
+    if folder.is_symlink() or folder.parent.is_symlink() or not folder.is_dir():
+        return {}
+    result = {}
+    for target in sorted(folder.glob('*.webp')):
+        if (target.is_symlink() or not target.is_file() or not re.fullmatch(
+                r'(?:local-[a-z_]{2,24}-[1-5]|world-[a-z_]{2,24}-(?:chief|guard)|north-(?:goguryeo|wuhuan)-[a-z-]{3,20})\.webp', target.name)):
+            continue
+        path = target.relative_to(root).as_posix()
+        result['/'+path] = (path, 'image/webp')
+    return result
+
+
 def civil_portrait_static_assets(here=HERE):
     """Allow only the fixed civil portrait keys used by current and legacy saves."""
     root = Path(here).resolve()
@@ -856,6 +871,9 @@ def main():
               '/loading-cover.js': ('loading-cover.js', 'text/javascript; charset=utf-8'),
               '/loading-cover.css': ('loading-cover.css', 'text/css; charset=utf-8'),
               '/assets/loading/river-dusk.webp': ('assets/loading/river-dusk.webp', 'image/webp'),
+              '/assets/loading/winter-beacon.webp': ('assets/loading/winter-beacon.webp', 'image/webp'),
+              '/assets/loading/red-fleet.webp': ('assets/loading/red-fleet.webp', 'image/webp'),
+              '/assets/loading/spring-town.webp': ('assets/loading/spring-town.webp', 'image/webp'),
               '/assets/loading/cover.png': ('assets/loading/cover.png', 'image/png'),
               '/assets/loading/march-rider-v2.png': ('assets/loading/march-rider-v2.png', 'image/png'),
               '/assets/loading/march-infantry-v2.png': ('assets/loading/march-infantry-v2.png', 'image/png'),
@@ -981,6 +999,7 @@ def main():
               '/assets/unifont.woff': ('assets/unifont.woff', 'font/woff')}
     static.update(portrait_static_assets())
     static.update(civil_portrait_static_assets())
+    static.update(frontier_portrait_static_assets())
     static.update(audio_effect_static_assets())
     static.update(original_ui_static_assets())
     static.update(event_scene_static_assets())

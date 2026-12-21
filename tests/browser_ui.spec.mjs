@@ -333,7 +333,18 @@ test('pixel loading cover animates, plays the original title and waits for Start
   }
   await expect(page.locator('#begin')).toHaveCount(0);
   await expect(cover).toHaveAttribute('data-cover','river');
-  await expect.poll(()=>cover.locator('.cover-painting').evaluate(n=>n.complete&&n.naturalWidth>1200)).toBe(true);
+  const paintings=cover.locator('.cover-painting');
+  await expect(paintings).toHaveCount(4);
+  await expect.poll(()=>paintings.evaluateAll(nodes=>nodes.every(n=>n.complete&&n.naturalWidth>1200))).toBe(true);
+  const opacity=await cover.locator('.cover-slide').evaluateAll(slides=>[0,5250,7000,13000,19000,24000,31000].map(ms=>
+   slides.map(el=>{
+    const [animation]=el.getAnimations();animation.currentTime=ms;
+    return Number(getComputedStyle(el).opacity);
+   })));
+  expect(opacity).toEqual([[0,0,0],[0.5,0,0],[1,0,0],[0,1,0],[0,0,1],[0,0,0],[1,0,0]]);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(cover.locator('.cover-slide').first()).toHaveCSS('opacity','0');
+  await page.emulateMedia({reducedMotion:'no-preference'});
   await expect(cover.locator('.loading-cover-march')).toHaveCount(0);
   await page.screenshot({path:testInfo.outputPath('river-dusk.png')});
   await page.locator('#cover-switch').click();
@@ -5868,7 +5879,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(seats).toHaveCount(142);
  await page.locator('input[name=faction][value=wei]').check();
  await toggle.check();
- await expect(seats).toHaveCount(184);
+ await expect(seats).toHaveCount(189);
  const search=page.locator('#faction-search');
  await search.fill('no_such_realm');
  await expect(page.locator('#begin')).toBeDisabled();
@@ -5893,9 +5904,11 @@ test('World campaign toggles districts, includes foreign routes and restores the
  expect(sizes.giant[0]).toBeGreaterThan(sizes.large[0]);expect(sizes.large[0]).toBeGreaterThan(sizes.normal[0]);
  await expect(page.locator('#map-projection')).toBeHidden();
  await expect(page.locator('[data-regional-road="dunhuang-xiyu"]')).toHaveCount(1);
+ await expect(page.locator('[data-river-bridge^="world-saro:gaya:land-"]')).toHaveCount(1);
+ await expect(page.locator('[data-city="saro"].city-hit')).toHaveAttribute('data-owner','realm_saro');
  await expect(page.locator('[data-coastal-route="gaya-tsushima"]')).toHaveCount(1);
  await page.locator('#map-districts').click();
- await expect(page.locator('path[data-district]')).toHaveCount(184);
+ await expect(page.locator('path[data-district]')).toHaveCount(189);
  await page.locator('#city-jump').selectOption('shule');
  await expect(page.locator('#district-name')).toContainText('疏勒');
  await page.screenshot({path:testInfo.outputPath('shule.png')});
@@ -5906,7 +5919,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('input[name=faction][value=wei]')).toBeChecked();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- await expect(seats).toHaveCount(184);
+ await expect(seats).toHaveCount(189);
  const saved=await tacticalSave(page);
  expect(saved.state.cities.yamatai.owner).toBe('realm_yamatai');
  expect(saved.state.cities.anuradhapura.owner).toBe('realm_anuradhapura');
@@ -5923,7 +5936,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await page.locator('#load').click();
  await page.locator('#save-file').setInputFiles({name:'world.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});
  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
- await expect(seats).toHaveCount(184);
+ await expect(seats).toHaveCount(189);
  expect((await tacticalSave(page)).catalog_sha256).toBe(saved.catalog_sha256);
  await tacticalDismiss(page);
  await page.locator('#main-menu').click();

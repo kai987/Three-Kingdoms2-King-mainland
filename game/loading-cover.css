@@ -95,3 +95,11 @@
  [data-cover=river] .loading-cover-start{min-height:45px}
  [data-cover=river] .loading-cover-audio{margin-top:12px}
 }
+/* Each frame settles for 4.5s and dissolves for 1.5s. Incoming scenes
+   cover the preceding frame completely before it leaves the stack. */
+.cover-slide{opacity:0}
+[data-cover=river][data-motion=animated] .cover-slide{animation:cover-cycle 24s linear infinite both;animation-delay:4.5s}
+[data-cover=river][data-motion=animated] .cover-slide+.cover-slide{animation-delay:10.5s}
+[data-cover=river][data-motion=animated] .cover-slide+.cover-slide+.cover-slide{animation-delay:16.5s;animation-name:cover-last}
+@keyframes cover-cycle{0%,31.26%,100%{opacity:0}6.25%,31.25%{opacity:1}}
+@keyframes cover-last{0%,31.25%,100%{opacity:0}6.25%,25%{opacity:1}}

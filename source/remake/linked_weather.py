@@ -50,7 +50,7 @@ _PROFILES = (
     ('ksetra funan oceo jinlin dunxun', (5,6,7,8,9,10), 32, 235),
     ('linyi panpan langyaxiu', (9,10,11,12), 34, 205),
     ('sidiao yediao', (11,12,1,2,3), 30, 185),
-    ('gaya tsushima iki matsura ito na fumi yamatai kuna toma', (6,7,8,9), 24, 175),
+    ('okjeo dongye baekje mokji saro gaya tsushima iki matsura ito na fumi yamatai kuna toma', (6,7,8,9), 24, 175),
     ('danhan east_xianbei buyeo yilou', (6,7,8), 17, 210),
     ('wusun yueban cheshi shule qiuci yanqi xiyu yutian wucha shanshan', (4,5,6,7), 6, 345),
 )

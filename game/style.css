@@ -1929,3 +1929,6 @@ body:has(#inspector.setup-menu) .map-dock :is(button.selected,button:hover:not(:
 #inspector.setup-menu .world-option small{font-size:12px}
 #inspector.setup-menu .choice-list:has([hidden]){flex-basis:auto;min-height:86px;flex-grow:0;max-height:255px}
 #inspector.setup-menu .setup-content:has(#faction-search:focus) .choice-list{min-height:145px}
+
+/* Preserve the square, front-facing paintings within legacy 4:5 frames. */
+body img[src*="/assets/frontier/"]{object-fit:contain;image-rendering:auto}
