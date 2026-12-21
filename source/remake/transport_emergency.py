@@ -13,6 +13,9 @@ from .route_hazards import evaluate_leg, route_allowed
 
 
 def _hazard_risk(leg):
+    if leg.get('plateau'):
+        from .plateau_march import forecast
+        return 100-forecast(leg,10000)//100
     hazard=leg.get('hazard')
     if not hazard:
         return 0

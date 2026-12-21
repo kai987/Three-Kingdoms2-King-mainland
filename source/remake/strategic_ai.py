@@ -255,7 +255,12 @@ class StrategicAI:
             else:
                 n, d = hazard['survival_numerator'], hazard['survival_denominator']
             troops = allocate_survivors(troops, n, d)
-        return sum(troops)
+        strength = sum(troops)
+        for leg in quote['routes']:
+            if leg.get('plateau'):
+                from .plateau_march import forecast
+                strength = forecast(leg, strength, arrival=leg is quote['routes'][-1])
+        return strength
 
     def safe(self, quote, ids):
         if not quote or winter_travel.quote_turns(self.game,self.state,quote) > self.settings['max_route_turns']:

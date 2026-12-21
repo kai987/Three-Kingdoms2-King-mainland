@@ -995,7 +995,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
 
     def _damage(self, state, attacker, defender):
         spread = 90 + state.rng.next() % 21
-        base = attacker['troops'] * (attacker['martial'] + 40) * self.catalog.data['rules']['battle_damage_percent'] * spread
+        effective = attacker['troops']
+        if 'altitude' in state.extension.get('travel',{}):
+            from .plateau_march import impairment
+            effective = effective*(100-impairment(state,attacker['id']))//100
+        base = effective * (attacker['martial'] + 40) * self.catalog.data['rules']['battle_damage_percent'] * spread
         amount=max(1,base//((defender['martial']+80)*10000))
         support=(state.battle or {}).get('extended',{}).get('support',{}).get(str(attacker['id']),{})
         factor=max(80,min(110,100+(support.get('morale',70)-70)//3))
@@ -1162,6 +1166,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         else:
             city_economy.settle_turn_grain(self, state)
         state.turn += 1
+        if 'altitude' in state.extension.get('travel',{}):
+            from .plateau_march import recover
+            recover(state)
         if road_disasters.POOL in state.extension:
             road_disasters.settle(self, state, monthly_losses)
         market_pricing.refresh(state)

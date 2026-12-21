@@ -1320,7 +1320,12 @@ class TravelCampaign:
         from .restore_routes import validators
         route_allowed, evaluate_leg = validators(self.catalog.data)
         x=state.extension['travel']
-        if not isinstance(x,dict) or set(x)!={'counter','marches','battle_arrival','discovered'}:
+        fields={'counter','marches','battle_arrival','discovered'}
+        if isinstance(x,dict) and 'altitude' in x and self.catalog.data.get('plateau_march'):
+            from .plateau_march import validate_status
+            validate_status(state)
+            fields.add('altitude')
+        if not isinstance(x,dict) or set(x)!=fields:
             raise ValueError('hazard travel fields')
         integer(x['counter'],0,1000000,'march counter')
         if type(x['battle_arrival']) is not bool or x['battle_arrival'] and state.phase not in {'battle','result'}:

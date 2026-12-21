@@ -265,6 +265,9 @@ def _route_restrictions(data, routes, state, source, target, denied=()):
 
 
 def _compact_quote(data, quote, **details):
+    passes=[dict(leg['plateau'],origin=leg['from']) for leg in quote['routes'] if leg.get('plateau')]
+    if passes:
+        details['plateau']=passes
     return dict(path=quote['path'], days=quote['days'], modes=quote['modes'],
                 route_ids=[route['id'] for route in quote['routes']],
                 segments=_quote_segments(data, quote['routes']), **details)

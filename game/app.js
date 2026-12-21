@@ -263,6 +263,17 @@ function factionLedger({observer=false}={}){
  <p class="small">${battleText('兵士為武將所率的兵力，現役為在籍武將人數。行軍與戰鬥中的人員也計入。','兵士は武将が率いる兵の数、現役は所属武将の人数です。行軍中・戦闘中の部隊も集計に含まれます。')}</p>
  <div class="faction-ledger-scroll"><table${observer?' class="faction-ledger-with-base"':''}><thead><tr><th scope="col">势力</th><th scope="col"${observer?' aria-sort="descending"':''}>都市</th>${observer?`<th scope="col">${battleText('本據','本拠')}</th>`:''}<th scope="col">同盟</th><th scope="col">現役</th><th scope="col">兵士</th><th scope="col">預備兵</th><th scope="col" data-l10n-literal>金</th><th scope="col">兵糧</th></tr></thead><tbody>${rows}</tbody></table></div></details>${logisticsView}${recoveryView}${coordinationOverview(standings,names)}`;
 }
+function plateauRisk(quote){
+ const passes=quote.plateau??(quote.routes||[]).filter(r=>r.plateau).map(r=>({...r.plateau,origin:r.from}));
+ if(!passes.length)return '';
+ const peak=Math.max(...passes.map(r=>r.peak)),capacity=Math.min(...passes.map(r=>r.capacity));
+ const estimates=passes.map(r=>r.estimates[r.origin]);
+ const loss=(100*(1-estimates.reduce((n,r)=>n*(1-r.loss_bps/10000),1))).toFixed(2);
+ const sick=estimates.at(-1).sick;
+ return '<span class="plateau-risk" role="note">'+battleText(
+  `高原山路 · 分段海拔最高約 ${peak} 米 · 載量 ${capacity}% · 平時估計折損 ${loss}%，出山口時約 ${sick}% 暫時不適。雪阻、缺糧會加重折損。`,
+  `高地の山道・区間標高は最高約 ${peak} m・積載量 ${capacity}%・通常の推定損耗 ${loss}%、通過時に約 ${sick}% が一時不調。雪や兵糧不足で損耗が増えます。`)+'</span>';
+}
 function routeRisk(quote){
  const lines=(quote.routes||[]).filter(r=>r.hazard).map(r=>{
   const h=r.hazard,lo=h.loss_percent_min,hi=h.loss_percent_max;
@@ -280,7 +291,7 @@ function routeRisk(quote){
  }
  const inland=(quote.routes||[]).filter(r=>r.mode==='river');
  const riverInfo=inland.length?`<div class="river-flow-info" role="note"><p>内河不适用海路季风、暴风雨减员。</p>${inland.flatMap(r=>(r.river_segments||[]).map(segment=>{const riverName=segment.name_tc&&segment.name_ja?[escapeHtml(segment.name_tc),escapeHtml(segment.name_ja)]:segment.speed_key==='yangtze'?['長江','長江']:['湘水（含洞庭出口）','湘水（洞庭出口を含む）'],flow=segment.flow==='downstream'?['順流','下り']:['逆流','上り'];return `<p data-locale-only="zh-Hant" data-l10n-native="zh-Hant">${riverName[0]}：${flow[0]} · 航速${segment.speed_km_per_day}公里/日。</p><p data-locale-only="ja" data-l10n-native="ja">${riverName[1]}：${flow[1]} · 航速${segment.speed_km_per_day}km/日。</p>`;})).join('')}</div>`:'';
- return riverInfo+(lines.length?`<div class="route-risks" role="note">${[...new Set(lines)].map(line=>`<p>${line}</p>`).join('')}<p>损耗从行军武将的带兵中结算；确认前不抽取事件结果、不扣兵。</p></div>`:'');
+ return plateauRisk(quote)+riverInfo+(lines.length?`<div class="route-risks" role="note">${[...new Set(lines)].map(line=>`<p>${line}</p>`).join('')}<p>损耗从行军武将的带兵中结算；确认前不抽取事件结果、不扣兵。</p></div>`:'');
 }
 function travelEstimate(source,target,mode='fastest',q=travelQuote(source,target,mode)){
  if(!q)return '<p class="small">没有符合条件的路线。</p>';
@@ -3160,7 +3171,7 @@ function renderMapMarchPreview(){
   no_direct_route:()=>battleText('目前沒有可直達此城的出征路線。','この都市へ直接出陣できる経路はありません。'),
   same_city:()=>battleText('出發地與目的地相同。','出発地と同じ都市です。別の都市を選んでください。')
  };
- const option=row=>`<li data-march-option="${escapeHtml(row.mode)}"><strong>${mapMarchKey('available',row.segments)}${mapMarchMode(row)} · ${escapeHtml(row.days)}日</strong><span class="map-march-path">${mapMarchPath(row.path)}</span></li>`;
+ const option=row=>`<li data-march-option="${escapeHtml(row.mode)}"><strong>${mapMarchKey('available',row.segments)}${mapMarchMode(row)} · ${escapeHtml(row.days)}日</strong><span class="map-march-path">${mapMarchPath(row.path)}</span>${plateauRisk(row)}</li>`;
  const detour=result?.detour;
  const detourHeading=detour?.kind==='transfer'?battleText('調動武將的替代路線','武将の移動に使える迂回路'):battleText('經本方城池分段出征','自勢力の都市を経由する出陣案');
  const detourNote=detour?.kind==='staged_attack'?battleText(
@@ -3209,11 +3220,13 @@ function marchSupplyHtml(s,history=[]){
  if(!s)return '';
  const route=s.route_days??s.elapsed_days??0,waiting=Math.max(0,(s.elapsed_days??0)-route),received=s.received??0,lost=s.lost??0,shortage=s.shortage_days??0,streak=s.shortage_streak??0,
   total=history.reduce((sum,row)=>({consumed:sum.consumed+(row.supply?.consumed??0),lost:sum.lost+(row.supply?.lost??0)}),{consumed:s.consumed,lost});
+ const highLoss=(s.altitude||[]).reduce((total,r)=>total+r.lost,0);
+ const high=s.altitude?.length?'<br>'+battleText(`高原減員 ${highLoss}`,`高地での損耗 ${highLoss}`):'';
  const coast=[...(s.refills||[]).filter(r=>r.kind==='coast'),...(s.coastal_raids||[])].sort((a,b)=>a.tick-b.tick).map(r=>{
   const name=escapeHtml(cityName(r.coast||r.source));
   return '<br>'+name+' · '+(r.coast?battleText(`沿岸遇襲，損兵 ${r.lost}`,`沿岸で襲撃、兵 ${r.lost} 名を喪失`):battleText(`靠泊補給 ${r.grain} 糧，休整一日`,`寄港して兵糧 ${r.grain} を補給、1 日休養`));
  }).join('');
- return `<span data-supply-loaded="${s.loaded}" data-supply-consumed="${s.consumed}" data-supply-remaining="${s.remaining}" data-supply-route-days="${route}" data-supply-waiting-days="${waiting}" data-supply-shortage="${streak}"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">本程隨軍糧：初裝${s.loaded} · 途中補給${received} · 已耗${s.consumed} · 剩餘${s.remaining}<br>前進${route}日 · 等待${waiting}日 · 缺糧${shortage}日（連續${streak}日） · 斷糧減員${lost}${s.retreat_requested?' · 已觸發撤退':''}${history.length?`<br>往返累計耗糧${total.consumed} · 斷糧減員${total.lost}`:''}</span><span data-locale-only="ja" data-l10n-native="ja" hidden>現在の行程の兵糧：初期積載${s.loaded}・途中補給${received}・消費${s.consumed}・残り${s.remaining}<br>前進${route}日・待機${waiting}日・食糧不足${shortage}日（連続${streak}日）・飢餓損耗${lost}${s.retreat_requested?'・撤退が発動':''}${history.length?`<br>往復の累計消費${total.consumed}・飢餓損耗${total.lost}`:''}</span>${coast}</span>`;
+ return `<span data-supply-loaded="${s.loaded}" data-supply-consumed="${s.consumed}" data-supply-remaining="${s.remaining}" data-supply-route-days="${route}" data-supply-waiting-days="${waiting}" data-supply-shortage="${streak}"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">本程隨軍糧：初裝${s.loaded} · 途中補給${received} · 已耗${s.consumed} · 剩餘${s.remaining}<br>前進${route}日 · 等待${waiting}日 · 缺糧${shortage}日（連續${streak}日） · 斷糧減員${lost}${s.retreat_requested?' · 已觸發撤退':''}${history.length?`<br>往返累計耗糧${total.consumed} · 斷糧減員${total.lost}`:''}</span><span data-locale-only="ja" data-l10n-native="ja" hidden>現在の行程の兵糧：初期積載${s.loaded}・途中補給${received}・消費${s.consumed}・残り${s.remaining}<br>前進${route}日・待機${waiting}日・食糧不足${shortage}日（連続${streak}日）・飢餓損耗${lost}${s.retreat_requested?'・撤退が発動':''}${history.length?`<br>往復の累計消費${total.consumed}・飢餓損耗${total.lost}`:''}</span>${coast}${high}</span>`;
 }
 function marchSupplyRuleHtml(){
  return '<p class="small"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">出發只預裝至下一座本方城的口糧，途中由本方城池補給；沿途沒有本方城池時預裝全程。等待也每日耗糧，缺糧會暫停前進並每日損兵1%，連續10日於旬末撤退。可從本方城派運輸隊向在途部隊送糧。兵糧按兵數、隨行人數與實際日數累計取整。</span><span data-locale-only="ja" data-l10n-native="ja" hidden>次の自勢力都市までの兵糧を積み、途中は自勢力の都市から補給します。経由地に自勢力の都市がなければ全行程分を積みます。待機中も毎日消費し、不足時は前進を止め、1日1%の兵を失います。10日連続で不足すると旬末に撤退します。自勢力の都市から行軍部隊へ兵糧を届けられます。兵数・同行人数・実際の日数に基づき累計で切り上げます。</span></p>';

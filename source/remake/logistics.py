@@ -137,7 +137,7 @@ def _cargo_change(row, kind, new_cargo, day, reference=None):
                               kind_of_change=kind,before=before.copy(),after=new_cargo.copy(),reference=reference)
 
 
-def advance_supply(game, state, row, through_turn=None, *, absolute_tick=None, parts=None, weather_parts=None, road_motion=None):
+def advance_supply(game, state, row, through_turn=None, *, absolute_tick=None, parts=None, weather_parts=None, road_motion=None, passes=None):
     from .march_supply import advance_unit,current_city
     if winter_weather.detailed():
         from . import winter_transport
@@ -183,7 +183,7 @@ def advance_supply(game, state, row, through_turn=None, *, absolute_tick=None, p
                         unit_kind='convoy',cargo=cargo,on_cargo_change=changed,
                         on_cargo_day=apply_loss if LOSS_FIELD in row else None,
                         absolute_tick=absolute_tick,parts=parts,self_funded=managed or 'convoy_relief' in row or 'road_relief' in row,
-                        weather_parts=weather_parts,road_motion=road_motion)
+                        weather_parts=weather_parts,road_motion=road_motion,passes=passes)
     journey=row['journeys'][-1]
     if 'regional' in row:
         from . import regional_market

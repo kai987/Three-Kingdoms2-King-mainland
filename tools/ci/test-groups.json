@@ -1137,6 +1137,16 @@
         "save"
       ]
     },
+    "tests/test_remake_plateau_march.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "logistics",
+        "battle",
+        "save"
+      ]
+    },
     "tests/test_remake_world_campaign.py": {
       "tier": "related",
       "groups": [

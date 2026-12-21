@@ -258,6 +258,9 @@ def _python_evaluate_leg(data, route, source, target, departure_month):
         elif leg['mode'] == 'land':
             charge = 0 if leg['hazard'] else fixed
             leg['days'] = charge + scaled(max(1,leg['days']-charge))
+            if 'plateau' in leg:
+                from .plateau_march import estimate
+                leg['plateau']['estimates'][source] = estimate(leg['id'],source,leg['days'])
     # Calm sea and regular roads keep the already charged catalog days.
     recomputed = route['mode'] == 'river' or leg['hazard'] is not None
     if recomputed:

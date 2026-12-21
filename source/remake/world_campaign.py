@@ -5,7 +5,7 @@ from hashlib import sha256
 from math import asin, ceil, cos, radians, sin, sqrt
 import json
 
-from . import grain_units
+from . import grain_units, plateau_march
 from .world_sites import SITES, ROUTES as ALL_ROUTES
 from .world_bridges import BRIDGE_DAYS
 
@@ -185,7 +185,7 @@ def supports(data):
     return GATEWAYS.issubset(data.get('active_cities', ())) and 'travel_rules' in data
 
 
-def additions(data, routes=ROUTES, sites=SITES):
+def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
     coords=dict(data['city_coordinates'])
     positions={city['id']:city['position'] for city in data['cities']}
     cities=[]
@@ -194,6 +194,9 @@ def additions(data, routes=ROUTES, sites=SITES):
         positions[key]=position(coords[key])
         cities.append(dict(id=key,name=name,position=positions[key],terrain=terrain(key),world_site=True))
     legs=[leg(a,b,t,via,coords,positions,data['travel_rules']) for a,b,t,via in routes]
+    if altitude:
+        for road in legs:
+            plateau_march.configure(road,data['travel_rules']['speeds']['mountain'])
     # Register old polylines for resumed marches, never as new-game options.
     archived = [leg(a,b,t,via,coords,positions,data['travel_rules'])
                 for a,b,t,via in ARCHIVED_ROUTES] if routes is ROUTES else []
@@ -274,25 +277,29 @@ def excluded_sites(legacy):
         return GANGES | PLATEAU
     if legacy==2:
         return PENINSULA | GANGES | PLATEAU
-    return EXTRA if legacy else ()
+    return EXTRA if legacy and legacy!=5 else ()
 
 
 @lru_cache(maxsize=128)
 def identity(base_hash,legacy=False):
     # Dict order and the original bridge schedule are part of each save ID.
+    version=1 if legacy is True else legacy or 6
+    if version==5:
+        legacy=False
     excluded=excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
     routes=ROUTES
     if legacy:
         source=GANGES_ROUTES if legacy==4 else OLD_ROUTES
         routes=[r for r in source if not excluded.intersection(r[:2])]
-    version=1 if legacy is True else legacy or 5
     settings=[sites,routes]
     if version>=2:
         settings.extend([{k:OWNERS[k] for k in sites},{k:ROLES[k] for k in sites}])
     if version>=3:
         active={(a,b) for a,b,_,_ in routes}
         settings.append({k:v for k,v in BRIDGE_DAYS.items() if tuple(k.split(':')[:2]) in active})
+    if version>=6:
+        settings.extend([plateau_march.HEIGHTS,plateau_march.SPEED,plateau_march.THRESHOLDS])
     rules=json.dumps(settings,separators=(',',':'))
     return sha256((f'world-{version}:'+base_hash+':'+rules).encode()).hexdigest()
 
@@ -304,14 +311,18 @@ def expand(base,pack,legacy=False):
         if isinstance(descriptor,cached_property):
             vars(catalog).pop(field,None)
     catalog.data=deepcopy(base.data)
-    if legacy:
+    if legacy==5:
+        pack=additions(base.data, altitude=False)
+    elif legacy:
         # Recreate the original officer counts as well as the route schedule.
         omitted=PLATEAU if legacy==4 else PLATEAU | GANGES
         sites={k:v for k,v in SITES.items() if k not in omitted}
         pack=additions(base.data, GANGES_ROUTES if legacy==4 else OLD_ROUTES, sites)
     else:
         pack=deepcopy(pack)
-    configure(catalog.data,pack,legacy)
+    configure(catalog.data,pack,False if legacy==5 else legacy)
+    if not legacy:
+        catalog.data['plateau_march']=True
     catalog.index_people()
     catalog.sha256=identity(base.sha256,legacy)
     catalog.data['travel_rules']['geometry_sha256']=catalog.sha256

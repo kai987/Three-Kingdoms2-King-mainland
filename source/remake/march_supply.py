@@ -1,6 +1,6 @@
 """Deterministic daily food, real checkpoints and auditable starvation."""
 from copy import deepcopy
-from . import coastal_passage, seismic_belts
+from . import coastal_passage, seismic_belts, plateau_march
 from . import army_ration_budget, logistics_rules as rules, node_refill
 from . import road_disasters, regional_hazards, seismic_field, transport_capacity, winter_travel, winter_weather
 from .grain_units import denominator
@@ -239,7 +239,7 @@ def _next_legal_refill(state, quote, owner, progress):
 
 def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',cargo=None,
                  on_cargo_change=None,on_cargo_day=None,absolute_tick=None,parts=None,self_funded=False,
-                 weather_parts=None,road_motion=None,node_meals=None):
+                 weather_parts=None,road_motion=None,node_meals=None,passes=None):
     supply=journey['supply'];quote=journey['quote']
     target=absolute_tick if absolute_tick is not None else ((through_turn or state.turn)-1)*10
     if supply['closed_tick'] is not None:return 0
@@ -267,6 +267,8 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
     coastal = seismic_belts.coastal(state) and any(r.get('mode') == 'sea' for r in quote.get('routes', ()))
     # No strategic order or disaster tick can intervene inside this meal batch.
     field_index = seismic_field.barriers(state) if seismic_field.enabled(state) else None
+    if passes is None:
+        passes=plateau_march.schedule(quote) if any(r.get('plateau') for r in quote.get('routes',())) else {}
     spent=0
     for tick in range(supply['clock_tick']+1,target+1):
         if supply['route_days']>=quote['days'] and not supply['waiting']:
@@ -504,6 +506,10 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
         _record(supply,tick,meal)
         if coastal and moved:
             coastal_passage.arrive(game,state,unit,journey,ids,units,position,tick)
+        if passes and progress!=supply['route_days'] and supply['route_days'] in passes:
+            bps,sick=passes[supply['route_days']]
+            rate=plateau_march.exposure(bps,meal,winter_travel.QUANTA if dynamic else 1)
+            plateau_march.settle(game,state,unit,journey,ids,tick,rate,sick,unit_kind=='convoy')
         if tick%10==0:
             recent=[r for r in supply['starvation'] if tick-10<r['tick']<=tick]
             if recent:
@@ -543,7 +549,15 @@ def process_march_supply(game,state,through_turn=None):
     from . import route_safety
     road_enabled=state.extension.get(route_safety.MODE)=='full'
     facility_paths=transport_infrastructure.prepare_day(game,state) if facilities_clock is not None else None
-    plans={};weather_plans={}
+    plans={};weather_plans={};altitude_plans={}
+    def passes_for(journey):
+        if not game.catalog.data.get('plateau_march'):
+            return ()
+        key=id(journey['quote'])
+        if key not in altitude_plans:
+            quote=journey['quote']
+            altitude_plans[key]=plateau_march.schedule(quote) if any(r.get('plateau') for r in quote['routes']) else ()
+        return altitude_plans[key]
     def plan_for(journey):
         if book_version(journey['supply'])!=rules.CURRENT:
             return None
@@ -572,13 +586,13 @@ def process_march_supply(game,state,through_turn=None):
         node_meals = node_refill.Protection(game, state) if protect_nodes and rows else None
         for row in list(rows):
             if row['supply']['clock_tick']<tick:
-                used+=advance_unit(game,state,row,row,through_turn,absolute_tick=tick,parts=plan_for(row),
+                used+=advance_unit(game,state,row,row,through_turn,absolute_tick=tick,parts=plan_for(row),passes=passes_for(row),
                     weather_parts=weather_plan(row),road_motion=road_frame.motion('march',row) if road_frame else None,
                     node_meals=node_meals)
         for row in list(convoys):
             if row['journeys'][-1]['supply']['clock_tick']<tick:
                 used+=logistics.advance_supply(game,state,row,through_turn,absolute_tick=tick,
-                    parts=plan_for(row['journeys'][-1]),weather_parts=weather_plan(row['journeys'][-1]),
+                    parts=plan_for(row['journeys'][-1]),passes=passes_for(row['journeys'][-1]),weather_parts=weather_plan(row['journeys'][-1]),
                     road_motion=road_frame.motion('convoy',row) if road_frame else None)
         logistics.rendezvous(game,state,tick=tick)
         if road_frame:
@@ -621,6 +635,9 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
     coastal = coastal or seismic_belts.coastal(army_state)
     if coastal and 'coastal_raids' in supply:
         fields=fields|{'coastal_raids'}
+    plateau=any(leg.get('plateau') for leg in quote.get('routes',()))
+    if plateau and 'altitude' in supply:
+        fields=fields|{'altitude'}
     if allow_quakes and 'quakes' in supply:
         fields=fields|{'quakes'}
     if set(supply)!=fields or version is not None and actual_version!=version:
@@ -642,7 +659,7 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
         distance=0
         for index,leg in enumerate(quote['routes']):
             distance+=leg['days']*scale;nodes[distance]=quote['path'][index+1]
-    numbers=fields-{'coastal_raids','chibi','quakes','schema','waiting','retreat_requested','refills','starvation','periods','closed_tick','ration_manifests','winter','road_checks'}
+    numbers=fields-{'altitude','coastal_raids','chibi','quakes','schema','waiting','retreat_requested','refills','starvation','periods','closed_tick','ration_manifests','winter','road_checks'}
     if any(type(supply[k])is not int or not 0<=supply[k]<=
            (MAX_TRAVELLING_SOLDIERS if k=='lost' else LIMIT) for k in numbers):
         raise ValueError('Segment supply integers')
@@ -759,6 +776,8 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
         for receipt in refills:
             if receipt['kind']=='city' and nodes.get(positions.get(receipt['tick']))!=receipt['source']:
                 raise ValueError('City supplied a unit that was elsewhere')
+    if plateau:
+        plateau_march.validate(supply,quote,positions,scale)
     if coastal and ('coastal_raids' in supply or any(r['kind']=='coast' for r in refills)):
         coastal_passage.validate(game.catalog,supply,quote,positions,dynamic is not None)
     if 'quakes' in supply:

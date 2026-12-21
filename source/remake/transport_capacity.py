@@ -205,7 +205,7 @@ def physical(game, state, quote, *, stages=None):
             if kind not in RATIOS:
                 continue
             modes.add('river' if kind.startswith('river_') else 'sea' if kind == 'sea' else 'land')
-            value = RATIOS[kind]
+            value = leg['plateau']['capacity'] if kind=='mountain' and leg.get('plateau') else RATIOS[kind]
             if limiting is None or value < limiting['percent']:
                 limiting = dict(route=leg['id'], source=leg['from'], target=leg['to'],
                                 mode=kind, stage=place, percent=value)

@@ -204,10 +204,10 @@ def settle(game, state, reports, fresh):
 
 
 def losses(book):
-    if not book.get('quakes') and not book.get('coastal_raids') and 'chibi' not in book:
+    if not book.get('quakes') and not book.get('altitude') and not book.get('coastal_raids') and 'chibi' not in book:
         return book['starvation']
-    # Same tick order is meal, coast, earthquake, then historical illness.
-    entries = [*book['starvation'], *book.get('coastal_raids',()), *book.get('quakes',())]
+    # Same tick order is meal, coast, altitude, earthquake, then historical illness.
+    entries = [*book['starvation'], *book.get('coastal_raids',()), *book.get('altitude',()), *book.get('quakes',())]
     if 'chibi' in book:
         entries.append(book['chibi'])
     return sorted(entries, key=lambda r: r['tick'])
