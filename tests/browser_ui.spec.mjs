@@ -4919,10 +4919,10 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?199:updates.length);
+ expect(result).toHaveLength(fullInventory?200:updates.length);
  if(fullInventory){
-  expect(result.filter(([path])=>path.includes('/historical-arc-'))).toHaveLength(56);
-  const scenes=['earthquake','road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
+  expect(result.filter(([path])=>path.includes('/historical-arc-'))).toHaveLength(57);
+  const scenes=['historical-arc-longzhong','earthquake','road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-first-mission','historical-runan-cao-ren','historical-runan-second-mission',
    'historical-runan-gong-du-joins','historical-runan-cai-yang-defeated',
    'historical-runan-cao-expedition','historical-runan-liu-biao-refuge','historical-xiang-river-boundary'];
@@ -5114,7 +5114,16 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
 
 test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a save',async({page},testInfo)=>{
  await opening(page);
- await page.locator('#scenario').selectOption('mainland207-09');
+ for(const [scenario,art] of [['200-01','baima'],['215-08','xiaoyao'],['219-07','white-robes'],['207-09','longzhong']]){
+  await page.locator('#scenario').selectOption('mainland'+scenario);
+  const preview=page.locator(`#scenario-scene img[src$="/history/${art}.webp"]`);
+  const dimensions=locator=>locator.evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight];});
+  expect(await dimensions(preview)).toEqual([1672,941]);
+  await expect(page.locator('#scenario-cover img')).toHaveAttribute('src',new RegExp('/history/'+scenario+'[.]webp$'));
+  await page.locator('#scenario-scene').click();
+  expect(await dimensions(page.locator(`.scenario-art-full[src$="/history/4k/${art}.webp"]`))).toEqual([3840,2160]);
+  await page.locator('#dialog [data-cancel]').click();
+ }
  await page.locator('#difficulty').selectOption('easy');
  await page.locator('input[name=faction][value=shu]').check();
  await page.locator('#begin').click();
@@ -5245,7 +5254,7 @@ print(json.dumps(game.export_save(compact=True), ensure_ascii=False))
  await waitForStory('historical_longzhong');
  backgrounds.push(await assertEventScene(page,event,'longzhong-study'));
  expect(new Set(backgrounds).size).toBe(4);
- await expect(event.locator('#event-title')).toContainText(/隆中[對対]/);
+ await expect(event.locator('#event-title')).toContainText(/孔明出山|孔明仕官/);
  const final=await liveProgress([startTurn,startTurn+1,startTurn+2]),recruited=zhuge(final);
  expect(recruited?.faction_id).toBe('shu');
  expect(final.state.cities.yiyang.roster.officer_ids).toContain(recruited.runtime_id);
@@ -5255,6 +5264,24 @@ print(json.dumps(game.export_save(compact=True), ensure_ascii=False))
  await tacticalDismiss(page);
  await expect(page.locator('#visit-zhuge-liang:enabled')).toHaveCount(0);
  expect(await tacticalSave(page)).toEqual(final);
+ await tacticalControl(page,'history-decide');
+ await expect(page.locator('.history-choice h3')).toContainText(/隆中[對対]/);
+ await page.locator('#dialog [data-cancel]').click();
+ expect(await tacticalSave(page)).toEqual(final);
+ await tacticalControl(page,'history-decide');
+ const branch=testInfo.project.name==='touch-chromium'?'diverge':'record';
+ await page.locator(`#dialog [data-path="${branch}"]`).click();
+ await waitForStory('historical_arc_longzhong');
+ await assertEventScene(page,event,'historical-arc-longzhong');
+ await expect(event.locator('#event-description')).toContainText('秦川');
+ await tacticalDismiss(page);
+ const plan=await tacticalSave(page);
+ expect(plan.state.extension.historical_campaigns.historical_arc_longzhong).toBe(startTurn+2);
+ const records=plan.state.extension.events.items.filter(row=>row.kind==='historical_arc_longzhong');
+ expect(records).toHaveLength(1);
+ expect(records[0].details.branch).toBe(branch);
+ expect(plan.state.cities.yiyang.roster.officer_ids).toEqual(final.state.cities.yiyang.roster.officer_ids);
+ await expect(page.locator('#history-decide')).toHaveCount(0);
  expect(errors.get(page)).toEqual([]);
 });
 

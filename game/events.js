@@ -64,6 +64,7 @@
   historical_arc_jluo:{"counts":[2,1,2],"front":false,"title":["姜維北伐十・駱谷","姜維北伐十・駱谷"],"text":["魏調兵討諸葛誕。姜維乘虛出駱谷，至芒水挑戰，司馬望、鄧艾據險不出。","魏が諸葛誕の乱に兵を割く隙に駱谷から進む。芒水で挑むも司馬望と鄧艾は守りを固めた。"],"alternative":["不入谷道，整頓守備","谷に入らず守備を整える"],"effect":["漢中出征耗糧 12%，優先攻向目標郡，勝負由實戰決定 · 士氣 -3 · 外交 -8","漢中の兵糧を 12% 消費し目標郡を優先、勝敗は戦闘次第 · 士気 -3 · 外交 -8"],"sources":[["三國志/卷44","https://zh.wikisource.org/zh-hant/三國志/卷44"]]},
   historical_arc_jhouhe:{"counts":[2,1,2],"front":false,"title":["姜維北伐十一・侯和","姜維北伐十一・侯和"],"text":["姜維出侯和，為鄧艾所破，退往沓中。此後魏軍轉入攻蜀。","侯和に出た姜維は鄧艾に敗れ沓中に退いた。やがて魏は蜀への侵攻に転じる。"],"alternative":["撤回漢中，防魏南下","漢中に戻り魏の南下に備える"],"effect":["漢中出征耗糧 12%，優先攻向目標郡，勝負由實戰決定 · 士氣 -10 · 外交 -8","漢中の兵糧を 12% 消費し目標郡を優先、勝敗は戦闘次第 · 士気 -10 · 外交 -8"],"sources":[["三國志/卷44","https://zh.wikisource.org/zh-hant/三國志/卷44"]]},
   historical_arc_jiahq:{"counts":[2,3,2],"front":false,"title":["賈充節度襄陽","賈充、襄陽で諸軍を統べる"],"text":["賈充任大都督，楊濟副之，南屯襄陽，統籌諸軍。水軍順江而下，陸軍分道策應。","大都督賈充は副将楊済と襄陽に駐屯し諸軍を統べた。水軍が長江を下り、陸軍が各道から支える。"],"alternative":["各軍自守，暫緩合擊","各軍を守備に回し連携を見送る"],"effect":["維持各路進軍優先 · 士氣 +6 · 外交 -8","諸軍の進撃を引き続き優先 · 士気 +6 · 外交 -8"],"sources":[["晉書/卷040","https://zh.wikisource.org/zh-hant/晉書/卷040"]]},
+  historical_arc_longzhong:{"counts":[1,2,1],"front":false,"title":["隆中對","隆中対"],"text":["諸葛亮勸劉備避曹操之鋒，結好孫權。跨有荊、益，據險自守，西和諸戎，南撫夷越，內修政理。待天下有變，荊州軍向宛、洛，益州軍出秦川。","諸葛亮は曹操との正面衝突を避け、孫権と結ぶよう劉備に説いた。荊州と益州の険を守り、西と南の諸族と和し、内政を整える。時が来れば荊州から宛・洛陽へ、益州から秦川へ進む。"],"alternative":["暫緩結援，先犒賞守軍","提携を急がず、守備兵をねぎらう"],"effect":["採納隆中對 · 孫權仍主政時，對吳外交 +10（至上限）","隆中対を採用 · 孫権が君主なら対呉感情 +10（上限まで）"],"sources":[["三國志/卷35","https://zh.wikisource.org/zh-hant/三國志/卷35"]]},
  // END history-arc
   historical_wu_funan:{
    title:["呂岱遣使南海","呂岱、南海へ使者を送る"],
@@ -268,7 +269,7 @@
  const THREE_VISITS=Object.freeze({
   historical_three_visits_first:['初訪隆中','隆中への一訪'],
   historical_three_visits_second:['再訪隆中','隆中への再訪'],
-  historical_longzhong:['隆中對','隆中対']
+  historical_longzhong:['三顧茅廬・孔明出山','三顧の礼・孔明仕官']
  });
  if(typeof module==='object'&&module.exports)require('./map-history.js');
  const embassy=root.GameMapHistory.embassy;
@@ -926,7 +927,7 @@
     case 'luzon_landing':return d.can_build?text('使節已登陸呂宋北岸。可派至少一萬名士兵築城，由鄰近吳城按旬調撥金與兵糧。','使節がルソン北岸に上陸しました。兵1万人以上を送り、近隣の呉領から旬ごとに金と兵糧を送って築城できます。'):text('使節路經呂宋，島上已有城池，船隊繼續南行。','使節はルソンに立ち寄りました。島にはすでに都市があり、船団は南へ進みます。');
     case 'luzon_settlement_completed':return text(`呂宋經${d.work_days}日施工完成，${d.troops}人入城，編入預備兵。`,`ルソンは延べ${d.work_days}日の工事で完成しました。兵${d.troops}人が入城し、予備兵に編入されました。`);
     case 'historical_three_visits_second':return text('劉備第二次到隆中，仍未見到諸葛亮，便留下書信。下旬可再訪。','劉備は再び隆中を訪ねたが、諸葛亮に会えず、書状を残した。次の旬にまた訪ねられる。');
-    case 'historical_longzhong':return text(`劉備第三次到隆中，終於見到諸葛亮。兩人議定方略，諸葛亮應邀出仕，已列入${n.cities[0]}的武將名冊。`,`三度目の訪問で、劉備はついに諸葛亮と会った。方略を語り合った後、諸葛亮は招きに応じて仕官し、${n.cities[0]}の武将名簿に加わった。`);
+    case 'historical_longzhong':return text(`劉備第三次到隆中，終於見到諸葛亮。諸葛亮應邀出仕，已列入${n.cities[0]}的武將名冊。`,`三度目の訪問で、劉備はついに諸葛亮と会った。諸葛亮は招きに応じて仕官し、${n.cities[0]}の武将名簿に加わった。`);
     case 'diplomacy_result':{
      const envoy=n.people[0],prisoner=n.people[1],targetCity=n.cities[1],sender=n.factions[0];
      const current=view?.catalog?.diplomacy?.version===2;

@@ -25,13 +25,30 @@
   if(!key||row.main_scenario?.fictional)return null;
   return asset('/assets/loading/history/'+(fullSize?'4k/':'')+key[1]+'.webp');
  }
+ // A second painting belongs to its scenario without creating a new opening.
+ const episodes=new Map([
+  ['mainland200-01',['baima','200年・白馬之戰，萬眾取首','200年・白馬の戦い、関羽の一騎駆け']],
+  ['mainland207-09',['longzhong','207年・隆中對','207年・隆中対']],
+  ['mainland215-08',['xiaoyao','215年・逍遙津之戰','215年・逍遥津の戦い']],
+  ['mainland219-07',['white-robes','219年・白衣渡江','219年・白衣の渡江']]
+ ]);
+ function episodeArt(row,fullSize=false){
+  const episode=episodes.get(row.id);
+  if(!episode||row.main_scenario?.fictional)return null;
+  const [name,zh,ja]=episode;
+  return {title:[zh,ja],url:asset('/assets/loading/history/'+(fullSize?'4k/':'')+name+'.webp')};
+ }
  // Keep the four opening paintings, then load only the next dated scene.
  // The campaign selector still works if a painting cannot be decoded.
  let scenes=[],currentScene=null,pendingImage,sceneTimer;
  function setScenarios(rows){
   if(dismissed||scenes.length)return;
-  scenes=rows.map(row=>({title:row.title,url:historicalArt(row)})).filter(row=>row.url)
-   .sort((a,b)=>a.url.localeCompare(b.url));
+  scenes=[...rows].sort((a,b)=>a.id.localeCompare(b.id)).flatMap(row=>{
+   const url=historicalArt(row);
+   if(!url)return [];
+   const episode=episodeArt(row);
+   return [{title:row.title,url},...(episode?[episode]:[])];
+  });
   restartScenes();
  }
  function restartScenes(){
@@ -103,7 +120,9 @@
   switchArt.textContent=language==='ja'?(classic?'夕景に戻す':'旧版の表紙'):(classic?'江城夕照':'經典封面');
   switchArt.setAttribute('aria-pressed',String(classic));
   subtitle.textContent=words.subtitle;description.textContent=words.description;
-  scenario.textContent=currentScene?(root.GameI18n?.t?.(currentScene.title,language)??currentScene.title):words.scenario;
+  const title=currentScene?.title;
+  scenario.textContent=Array.isArray(title)?title[language==='ja'?1:0]:
+   currentScene?(root.GameI18n?.t?.(title,language)??title):words.scenario;
   let text=state.failed?words.failed:openingReady?words.ready:words[state.ready?'initializing':state.phase]||words.loading;
   if(!state.failed&&!state.ready&&state.phase==='loading'){
    text+='\n'+words.runtime+'：'+(state.runtimeReady?words.done:words.working);
@@ -312,6 +331,6 @@
   if(pendingPanel){attachStatus(pendingPanel);pendingPanel=null;}
   prepareAudio();render();checkReady();
  }
- root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,setScenarios,whenEntered:()=>entered});
+ root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,episodeArt,setScenarios,whenEntered:()=>entered});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window);

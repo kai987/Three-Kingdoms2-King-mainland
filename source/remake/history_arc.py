@@ -14,7 +14,8 @@ PARENTS = dict(guangzong='scarves', eunuchs='hejin', capital='eunuchs', changan=
                sunquan='sunce', wuchao='xuyou', fire='huang', maicheng='white',
                masu='jieting', weiyan='wuzhang', regent='baidi', chengdu='yinping',
                zhonghui='chengdu', seal='himiko', jianye='fleet', jiahq='fleet')
-EXISTING = dict(xuyou='historical_guandu', huang='historical_cao_southern_campaign',
+EXISTING = dict(longzhong='historical_three_visits',
+                xuyou='historical_guandu', huang='historical_cao_southern_campaign',
                 sima='historical_gaopingling', yinping='historical_wei_invades_shu')
 # Date, ownership and actual duty outrank the historical script.
 DEATH = {'zhangjue':607, 'hejin':132, 'lubu':736, 'changan':42, 'sunce':557, 'baidi':952,
@@ -71,6 +72,16 @@ def decisions(state):
             for r in rows if r['kind'] in STORIES}
 
 
+def longzhong_city(state, turn):
+    """The audience follows the third visit in its month, at Liu Bei's actual seat."""
+    visits = state.extension.get('three_visits')
+    if isinstance(visits, list) and len(visits) == 3 and isinstance(visits[2], dict):
+        last = visits[2].get('turn')
+        if type(last) is int and last <= turn and (last-1)//3 == (turn-1)//3:
+            return visits[2].get('city')
+    return None
+
+
 def _due(game, state):
     if (state is None or state.phase != 'city'
             or (game.catalog.data.get('main_scenario') or {}).get('group') == 'if'):
@@ -83,6 +94,11 @@ def _due(game, state):
         from . import diplomacy
         if not diplomacy.modern(state) and STORIES.keys().isdisjoint(state.extension.get(RECEIPTS, {})):
             return ()
+        plan = STORIES[kind('longzhong')]
+        if plan in due:
+            seat = longzhong_city(state, state.turn)
+            return tuple(s._replace(seats=((seat, 'shu'),)) if s is plan else s
+                         for s in due if s is not plan or seat)
     return due
 
 
@@ -194,8 +210,8 @@ def execute(game,state,payload):
     if (set(payload) != {'kind','branch'} or not isinstance(payload['kind'],str)
             or payload['branch'] not in ('record','diverge')):
         raise GameError('歷史抉擇參數無效。')
-    s = STORIES.get(payload['kind'])
-    if (not s or s not in _due(game,state) or state.player != s.seats[0][1]
+    s = next((item for item in _due(game,state) if item.kind == payload['kind']), None)
+    if (not s or state.player != s.seats[0][1]
             or not _eligible(game,state,s,decisions(state))):
         raise GameError('局勢已變，無法再作此抉擇。')
     options = _options(game,state,s) if payload['branch']=='record' else None
@@ -241,6 +257,12 @@ def _resolve(game,state,s,options):
             x.setdefault(REPRIEVES,{})[pid(DEATH[key])] = state.turn
         city.gold -= min(COST,city.gold)
         spirit = 4
+    elif key == 'longzhong':
+        from .historical_campaigns import _has_leaders
+        # A diplomatic overture is neither a treaty nor a transfer of territory.
+        if diplomacy.KEY in x and 'wu' not in x['pending_succession'] and _has_leaders(state, ('wu',)):
+            old = diplomacy.relation(state, owner, 'wu')
+            actual['relation'] = diplomacy._change_relation(state, owner, 'wu', 10) - old
     elif key in DEATH:
         home,ident = options
         actual['troops'] = dated_events.retire_resident(game,state,state.officers[ident],home)
@@ -310,6 +332,8 @@ def validate(catalog,state,receipts):
         raise ValueError('History choice ledger mismatch')
     for k in active:
         s, turn = STORIES[k], receipts[k]
+        if s.key == 'longzhong' and not longzhong_city(state, turn):
+            raise ValueError('Longzhong requires a completed third visit')
         stamp = catalog.data['start_year']*12 + catalog.data['start_month']-1 + (turn-1)//3
         if (not s.start <= stamp < s.start+s.months or not _parent_ok(s,receipts,choices,catalog)
                 or any(c not in catalog.map_cities or f not in catalog.factions for c,f in s.seats)
@@ -327,6 +351,8 @@ def valid_details(s,d):
     if d['branch']=='diverge':
         return (-COST <= d['gold'] <= 0 and d['grain']==d['relation']==d['troops']==0
                 and 0<=d['morale']<=4)
+    if s.key == 'longzhong':
+        return 0 <= d['relation'] <= 10 and d['gold'] == d['grain'] == d['troops'] == d['morale'] == 0
     if len(set(side for _,side in s.seats)) == 1 or s.key in SURRENDER:
         if d['relation'] != 0:
             return False

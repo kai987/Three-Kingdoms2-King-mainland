@@ -2,10 +2,11 @@
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'source'))
 import test_remake_historical_campaigns as fixtures
-from remake import history_arc as arc, historical_campaigns, observer
+from remake import history_arc as arc, historical_campaigns, observer, diplomacy, domestic, strategic_ai
 from remake.errors import GameError
 
 
@@ -27,6 +28,75 @@ class HistoryChoices(unittest.TestCase):
             game.command(arc.COMMAND, payload, revision)
         self.assertEqual(game.revision, revision)
         return game
+
+    def _third_visit(self):
+        game = self.base.opening('207-09', 'shu')
+        for visit in range(1, 4):
+            self.assertEqual(arc.view(game, game.state), [])
+            with self.assertRaises(GameError):
+                game.command(arc.COMMAND, dict(kind=arc.kind('longzhong'), branch='record'), game.revision)
+            game.command('three_visits', dict(visit=visit), game.revision)
+            if visit < 3:
+                with patch.object(strategic_ai, '_open_ai_queue'):
+                    self.base.advance(game)
+                self.base.arrivals(game)
+        return self.base.resume(game)
+
+    def test_longzhong_requires_three_visits_and_settles_only_once(self):
+        for branch in ('record', 'diverge'):
+            with self.subTest(branch=branch):
+                game = self._third_visit()
+                state, kind = game.state, arc.kind('longzhong')
+                saved = game.export_save()
+                for _ in range(2):
+                    choice, = arc.view(game, state)
+                    self.assertEqual((choice['kind'], choice['city']), (kind, 'yiyang'))
+                self.assertEqual(game.export_save(), saved)
+                before = diplomacy.relation(state, 'shu', 'wu')
+                gold = state.cities['yiyang'].gold
+                spirit = domestic.morale(state, 'yiyang')
+                roster = list(state.cities['yiyang'].roster.officer_ids)
+                game = self.choose(game, 'longzhong', branch)
+                event, = self.base.events(game, kind)
+                self.assertEqual(event['turn'], 3)
+                self.assertEqual(event['city_ids'], ['yiyang'])
+                self.assertEqual(game.state.cities['yiyang'].roster.officer_ids, roster)
+                self.assertEqual(arc.view(game, game.state), [])
+                arc.finish(game, game.state)
+                self.assertEqual(len(self.base.events(game, kind)), 1)
+                self.assertEqual(diplomacy.relation(game.state, 'shu', 'wu'),
+                                 before + (10 if branch == 'record' else 0))
+                self.assertEqual(game.state.cities['yiyang'].gold, gold - (50 if branch == 'diverge' else 0))
+                self.assertEqual(domestic.morale(game.state, 'yiyang'),
+                                 min(100, spirit + (4 if branch == 'diverge' else 0)))
+                self.assertEqual(state.rng.draws, game.state.rng.draws)
+                game.state.extension['three_visits'].pop()
+                with self.assertRaises(ValueError):
+                    historical_campaigns.validate_state(game.catalog, game.state)
+
+    def test_longzhong_month_end_and_lapsed_window(self):
+        game = self._third_visit()
+        before = diplomacy.relation(game.state, 'shu', 'wu')
+        game.command('end_turn', {}, game.revision)
+        game = self.base.resume(game)
+        self.assertEqual(diplomacy.relation(game.state, 'shu', 'wu'), before + 10)
+        self.assertEqual(len(self.base.events(game, arc.kind('longzhong'))), 1)
+        self.assertIsNone(arc.longzhong_city(game.state, 4))
+
+    def test_longzhong_respects_live_rulers_seat_and_relation_limit(self):
+        game = self._third_visit()
+        state = game.state
+        visits = state.extension['three_visits']
+        visits[-1]['city'] = 'xiangyang'
+        self.assertEqual(arc.view(game, state), [], 'cannot spend a different ruler’s gold')
+        visits[-1]['city'] = 'yiyang'
+        officer = state.officers[game.catalog.ids[arc.pid(440)]]
+        officer.alive = False
+        self.assertFalse(arc.view(game, state))
+        officer.alive = True
+        diplomacy._change_relation(state, 'shu', 'wu', 1000)
+        game = self.choose(game, 'longzhong')
+        self.assertEqual(self.base.events(game, arc.kind('longzhong'))[0]['details']['relation'], 0)
 
     def test_two_paths_and_same_turn_follow_up(self):
         for branch in ('record', 'diverge'):

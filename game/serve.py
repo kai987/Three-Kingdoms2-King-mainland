@@ -119,6 +119,7 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'historical-arc-jluo',
                    'historical-arc-jhouhe',
                    'historical-arc-jiahq',
+                   'historical-arc-longzhong',
                    # END history-arc
                    'historical-wu-funan', 'historical-jiuzhen-revolt', 'historical-xiping-revolt', 'canal-north', 'canal-south', 'canal-grain',
                    'canal-sui', 'canal-pinglu', 'canal-quan', 'canal-xin', 'canal-li', 'canal-jia',
@@ -244,13 +245,14 @@ def playable_catalogs():
 
 
 def historical_cover_static_assets():
-    """Only campaign filenames from the shipped catalog can supply cover art."""
+    """Publish the catalog paintings and the four curated historical scenes."""
     assets = {}
-    for name in playable_catalogs():
-        if not re.fullmatch(r'(?:campaigns|supplements)/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name):
-            continue
+    keys = ['baima', 'longzhong', 'xiaoyao', 'white-robes']
+    keys.extend(Path(name).stem for name in playable_catalogs()
+                if re.fullmatch(r'(?:campaigns|supplements)/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name))
+    for key in keys:
         for size in ('', '4k/'):
-            path = f'assets/loading/history/{size}{Path(name).stem}.webp'
+            path = f'assets/loading/history/{size}{key}.webp'
             if (HERE / path).is_file() and not (HERE / path).is_symlink():
                 assets['/' + path] = (path, 'image/webp')
     return assets

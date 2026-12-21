@@ -122,17 +122,34 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   assert.equal(ms,delay);timers.delete(fn);fn();
  }
  const early={id:'mainland184-02',title:'黃巾之亂'},late={id:'mainland211-07-tongguan',title:'潼關之戰'};
+ for(const [opening,name] of [['200-01','baima'],['207-09','longzhong'],['215-08','xiaoyao'],['219-07','white-robes']]){
+  const row={id:'mainland'+opening};
+  assert.equal(api.episodeArt(row).url,'/nested/assets/loading/history/'+name+'.webp');
+  assert.equal(api.episodeArt(row,true).url,'/nested/assets/loading/history/4k/'+name+'.webp');
+  assert.equal(api.episodeArt({...row,main_scenario:{fictional:true}}),null);
+ }
+ assert.equal(api.episodeArt(early),null);
  const imaginary={id:'mainland197-07',main_scenario:{fictional:true}};
  assert.equal(api.historicalArt(imaginary),null);
  assert.equal(api.historicalArt({id:'mainland../184-02'}),null);
  assert.equal(api.historicalArt(late,true),'/nested/assets/loading/history/4k/211-07-tongguan.webp');
- api.setScenarios([late,imaginary,early]);assert.equal(pictures.length,0);
+ api.setScenarios([late,imaginary,early,{id:'mainland207-09',title:'三顧茅廬'}]);assert.equal(pictures.length,0);
  tick(22500);assert.equal(pictures[0].src,'/nested/assets/loading/history/184-02.webp');
  pictures[0].onerror();tick(6000);
- assert.equal(pictures[1].src,'/nested/assets/loading/history/211-07-tongguan.webp');
- f.changeMotion(true);pictures[1].onload();assert.equal(timers.size,0,'Late artwork cannot resume a stopped carousel');
+ assert.equal(pictures[1].src,'/nested/assets/loading/history/207-09.webp');
+ pictures[1].onerror();tick(6000);
+ assert.equal(pictures[2].src,'/nested/assets/loading/history/longzhong.webp');
+ const cover=f.node('game-loading-cover'),lookup=cover.querySelector.bind(cover);
+ cover.querySelector=selector=>selector==='.history-slide'?null:lookup(selector);
+ pictures[2].onload();
+ assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中對');
+ f.window.GameI18n={locale:'ja'};f.emit('game-language-change');
+ assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中対');
+ tick(6000);
+ assert.equal(pictures[3].src,'/nested/assets/loading/history/211-07-tongguan.webp');
+ f.changeMotion(true);pictures[3].onload();assert.equal(timers.size,0,'Late artwork cannot resume a stopped carousel');
  f.changeMotion(false);tick(22500);
- f.node('cover-switch').onclick();pictures[2].onload();assert.equal(timers.size,0);
+ f.node('cover-switch').onclick();pictures[4].onload();assert.equal(timers.size,0);
  f.node('cover-switch').onclick();assert.equal(timers.size,1);
  f.control('begin');f.mutate();f.node('game-loading-start').onclick();assert.equal(timers.size,0);
 }

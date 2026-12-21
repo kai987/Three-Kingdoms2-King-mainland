@@ -812,6 +812,7 @@ function selectFaction(){
   const lifespanOptions=Object.entries(lifespanLabels).map(([id,labels])=>
    `<option value="${id}" data-l10n-native="${GameI18n.locale}" ${campaignLifespan===id?'selected':''}>${labels[GameI18n.locale==='ja'?1:0]}</option>`).join('');
   const art=globalThis.GameLoadingCover?.historicalArt?.(base);
+  const episode=globalThis.GameLoadingCover?.episodeArt?.(base);
   const banner=art?`<button type="button" id="scenario-cover">
     <img alt="" decoding="async" src="${escapeHtml(art)}">
     <span>${battleText('放大封面','表紙を拡大')} <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
@@ -819,6 +820,7 @@ function selectFaction(){
   const content=`<div class="setup-content"><div class="setup-fields">
   <label class="field setup-scenario" for="scenario">选择剧本<select id="scenario">${options}</select></label>
   ${banner}
+  ${episode?`<button type="button" id="scenario-scene"><img alt="" decoding="async" src="${escapeHtml(episode.url)}"><span>${battleText(...episode.title)}</span></button>`:''}
   <label class="field" for="difficulty">游戏难度<select id="difficulty">${['easy','normal','hard'].map(id=>`<option value="${id}" ${campaignDifficulty===id?'selected':''}>${difficultyName(id)}</option>`).join('')}</select></label>
   <label class="field" for="lifespan">${battleText('武將壽命','武将の寿命')}<select id="lifespan" aria-describedby="lifespan-help">${lifespanOptions}</select></label></div>
   ${catalogSummary}
@@ -846,19 +848,21 @@ function selectFaction(){
   $('#inspector').classList.add('setup-menu');
   const observerEntry=view.catalog.observer_mode?`<button id="begin-observation" aria-describedby="observation-help">${battleText('開始觀戰','観戦を開始')}</button>`:'';
   $('#inspector').innerHTML=`<div class="inspector-heading"><h2>主菜单</h2></div>${content}<div class="actions">${view.game?`<button class="primary" id="cancel-setup">${view.game.phase==='finished'?'返回战役结果':'继续当前战役'}</button>`:''}<button class="${view.game?'':'primary'}" id="begin">${view.game?'开始新战役':'开始战役'}</button>${observerEntry}</div>`;
-  if(art){
-   const preview=$('#scenario-cover'),picture=preview.querySelector('img');
+  function bindPainting(preview,title,small,large){
+   const picture=preview.querySelector('img');
    picture.onerror=()=>{preview.hidden=true;};
    if(picture.complete&&!picture.naturalWidth)preview.hidden=true;
    preview.onclick=()=>{
-    const full=escapeHtml(GameLoadingCover.historicalArt(base,true));
-    if(!openDialog(base.title,`<img class="scenario-art-full" width="3840" height="2160" src="${full}" alt="${escapeHtml(base.title)}">`,
+    const full=escapeHtml(large);
+    if(!openDialog(title,`<img class="scenario-art-full" width="3840" height="2160" src="${full}" alt="${escapeHtml(title)}">`,
      `<a href="${full}" target="_blank" rel="noopener">${battleText('開啟 4K 圖片','4K 画像を開く')}</a>
       <button data-cancel>${battleText('關閉','閉じる')}</button>`))return;
     const enlarged=dialog.querySelector('.scenario-art-full'),link=dialog.querySelector('.dialog-actions a');
-    enlarged.onerror=()=>{enlarged.onerror=null;enlarged.src=art;link.hidden=true;};
+    enlarged.onerror=()=>{enlarged.onerror=null;enlarged.src=small;link.hidden=true;};
    };
   }
+  if(art)bindPainting($('#scenario-cover'),base.title,art,GameLoadingCover.historicalArt(base,true));
+  if(episode)bindPainting($('#scenario-scene'),battlePlain(...episode.title),episode.url,GameLoadingCover.episodeArt(base,true).url);
   if(observerEntry)$('#setup-summary').insertAdjacentHTML('afterend',`<p id="observation-help" class="small">${battleText('觀戰可暫停接管勢力，下令後交還 AI。','一時停止して勢力を操作し、AIに戻せます。')}</p>`);
   const refreshPreview=(id=setupPreview.faction,focus=setupPreview.focus)=>{
    setPreviewFaction(id,focus);
@@ -2730,8 +2734,9 @@ function threeVisitsPanel(progress){
   wait_turn:['本旬已拜訪，下旬可再來。','今旬は訪ねました。次の旬に再訪できます。'],
   leader_unavailable:['劉備目前無法親自前往。','現在、劉備は自ら訪ねられません。'],
   city_full:['請先為諸葛亮騰出一個武將名額。','先に諸葛亮のために武将の空きを1名分確保してください。'],
+  plan_ready:['請在「歷史抉擇」聽取隆中對。','「歴史の岐路」で隆中対を聞けます。'],
   zhuge_unavailable:['目前無法在隆中拜見諸葛亮。','現在、隆中で諸葛亮に会うことはできません。']
- }[reason];
+ }[view.catalog.history_choices?.some(row=>row.kind==='historical_arc_longzhong')?'plan_ready':reason];
  return `<p class="small" id="three-visits-status" data-three-visits-progress="${escapeHtml(completed)}"><strong>${cityCommandText(`三顧茅廬 ${completed}/3`,`三顧の礼 ${completed}/3`)}</strong>${status?`<br>${cityCommandText(...status)}`:''}</p>${next===null?'':`<button type="button" id="visit-zhuge-liang" aria-describedby="three-visits-status"${ready?'':' disabled'}>${cityCommandText(`第${next}次拜訪諸葛亮`,`諸葛亮を訪ねる（第${next}回）`)}</button>`}`;
 }
 function showLuzonProject(){

@@ -13,7 +13,7 @@ RECOMMENDATION = 'historical_three_visits'
 STAGES = ('historical_three_visits_first', 'historical_three_visits_second',
           'historical_longzhong')
 NOTES = ('刘备初访隆中，诸葛亮不在。', '刘备再访隆中，又未见到诸葛亮。',
-         '刘备三访隆中，诸葛亮献隆中对，随后加入刘备势力。')
+         '刘备三访隆中，诸葛亮应邀出山。')
 OWNER = 'shu'
 SITE = 'xiangyang'
 OPENING_CITY = 'yiyang'
