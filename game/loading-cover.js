@@ -25,31 +25,43 @@
   if(!key||row.main_scenario?.fictional)return null;
   return asset('/assets/loading/history/'+(fullSize?'4k/':'')+key[1]+'.webp');
  }
- // A second painting belongs to its scenario without creating a new opening.
+ // The menu groups paintings by opening. The carousel orders what they depict.
+ // The final letter breaks ties within a month (e.g. the sortie before the retreat).
  const episodes=new Map([
-  ['mainland200-01',['baima','200年・白馬之戰，萬眾取首','200年・白馬の戦い、関羽の一騎駆け']],
-  ['mainland207-09',['longzhong','207年・隆中對','207年・隆中対']],
-  ['mainland215-08',['xiaoyao','215年・逍遙津之戰','215年・逍遥津の戦い']],
-  ['mainland219-07',['white-robes','219年・白衣渡江','219年・白衣の渡江']],
-  ['mainland249-01',['ganlu','260年・甘露之變','260年・甘露の変']]
+  ['mainland200-01',['baima','200-04','200年・白馬之戰，萬眾取首','200年・白馬の戦い、関羽が顔良の首を取る']],
+  ['mainland207-09',['longzhong','207-09b','207年・隆中對','207年・隆中対']],
+  ['mainland215-08',['xiaoyao','215-08a','215年・逍遙津，張遼突陣','215年・逍遥津、張遼の突撃']],
+  ['mainland219-07',['white-robes','219-11','219年・白衣渡江','219年・白衣の渡江']],
+  // Hanzhong is the setting, not a claim that the diagram was devised in 227.
+  ['mainland227-02',['eight-formations','227-02b','227年・漢中演兵，推演八陣圖','227年・漢中の練兵、八陣の図']],
+  ['mainland234-02',['wooden-ox','231-01','231–234年・巧思，連弩與木牛流馬','231–234年・巧みな工夫、連弩と木牛流馬']],
+  ['mainland249-01',['ganlu','260-05','260年・甘露之變','260年・甘露の変']]
+ ]);
+ const openingScenes=new Map([
+  ['mainland200-01',['200-10','200年・官渡之戰，夜襲烏巢','200年・官渡の戦い、烏巣夜襲']],
+  ['mainland215-08',['215-08b','215年・合肥撤軍，孫權躍津','215年・合肥撤退、孫権の跳躍']],
+  ['mainland219-07',['219-08','219年・樊城，水淹七軍','219年・樊城、水没する七軍']],
+  ['mainland234-02',['234-08','234年・秋風五丈原','234年・五丈原の秋風']]
  ]);
  function episodeArt(row,fullSize=false){
   const episode=episodes.get(row.id);
   if(!episode||row.main_scenario?.fictional)return null;
-  const [name,zh,ja]=episode;
-  return {title:[zh,ja],url:asset('/assets/loading/history/'+(fullSize?'4k/':'')+name+'.webp')};
+  const [name,when,zh,ja]=episode;
+  return {when,title:[zh,ja],url:asset('/assets/loading/history/'+(fullSize?'4k/':'')+name+'.webp')};
  }
  // Keep the four opening paintings, then load only the next dated scene.
  // The campaign selector still works if a painting cannot be decoded.
  let scenes=[],currentScene=null,pendingImage,sceneTimer;
  function setScenarios(rows){
   if(dismissed||scenes.length)return;
-  scenes=[...rows].sort((a,b)=>a.id.localeCompare(b.id)).flatMap(row=>{
+  scenes=rows.flatMap(row=>{
    const url=historicalArt(row);
    if(!url)return [];
+   const depiction=openingScenes.get(row.id);
+   const opening={when:depiction?.[0]??row.id.slice('mainland'.length),title:depiction?depiction.slice(1):row.title,url};
    const episode=episodeArt(row);
-   return [{title:row.title,url},...(episode?[episode]:[])];
-  });
+   return episode?[opening,episode]:[opening];
+  }).sort((a,b)=>a.when.localeCompare(b.when));
   restartScenes();
  }
  function restartScenes(){

@@ -5114,7 +5114,7 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
 
 test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a save',async({page},testInfo)=>{
  await opening(page);
- for(const [scenario,art] of [['200-01','baima'],['215-08','xiaoyao'],['219-07','white-robes'],['249-01','ganlu'],['207-09','longzhong']]){
+ for(const [scenario,art] of [['200-01','baima'],['215-08','xiaoyao'],['219-07','white-robes'],['227-02','eight-formations'],['234-02','wooden-ox'],['249-01','ganlu'],['207-09','longzhong']]){
   await page.locator('#scenario').selectOption('mainland'+scenario);
   const preview=page.locator(`#scenario-scene img[src$="/history/${art}.webp"]`);
   const dimensions=locator=>locator.evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight];});

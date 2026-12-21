@@ -122,7 +122,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   assert.equal(ms,delay);timers.delete(fn);fn();
  }
  const early={id:'mainland184-02',title:'黃巾之亂'},late={id:'mainland211-07-tongguan',title:'潼關之戰'};
- for(const [opening,name] of [['200-01','baima'],['207-09','longzhong'],['215-08','xiaoyao'],['219-07','white-robes'],['249-01','ganlu']]){
+ for(const [opening,name] of [['200-01','baima'],['207-09','longzhong'],['215-08','xiaoyao'],['219-07','white-robes'],['227-02','eight-formations'],['234-02','wooden-ox'],['249-01','ganlu']]){
   const row={id:'mainland'+opening};
   assert.equal(api.episodeArt(row).url,'/nested/assets/loading/history/'+name+'.webp');
   assert.equal(api.episodeArt(row,true).url,'/nested/assets/loading/history/4k/'+name+'.webp');
@@ -152,6 +152,46 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  f.node('cover-switch').onclick();pictures[4].onload();assert.equal(timers.size,0);
  f.node('cover-switch').onclick();assert.equal(timers.size,1);
  f.control('begin');f.mutate();f.node('game-loading-start').onclick();assert.equal(timers.size,0);
+}
+
+// Shuffle the actual selectable catalog and simulate a missing image at every step.
+// Dates belong to the paintings, not necessarily to the openings they accompany.
+{
+ const f=fixture({paths:true,prefix:'/nested/'}),api=f.window.GameLoadingCover;
+ const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,'../game/data/',name),'utf8'));
+ const rows=['campaigns','supplements'].flatMap(group=>read(group+'/index.json').catalogs.map(name=>{
+  const {id,title,main_scenario}=read(name);
+  return {id,title,main_scenario};
+ })).reverse();
+ const order=rows.map(r=>r.id);
+ const frames=[],queue=[];
+ f.window.setTimeout=(fn,ms)=>{queue.push({fn,ms});return fn;};
+ f.window.clearTimeout=()=>{};
+ const create=f.document.createElement;
+ f.document.createElement=tag=>{const element=create(tag);if(tag==='img')frames.push(element);return element;};
+ api.setScenarios(rows);
+ assert.deepEqual(rows.map(r=>r.id),order,'No reordering of the actual scenario menu');
+ const expected=[
+  '184-02','188-06','190-01','191-10','194-06','196-06','198-03','baima','200-01','202-06',
+  '207-09','longzhong','208-10','211-07-tongguan','212-12','xiaoyao','215-08','217-07',
+  '219-07','white-robes','221-07','225-07','227-02','eight-formations','wooden-ox','234-02',
+  '238-01','249-01','ganlu','263-05','279-11'
+ ];
+ for(const [i,key] of expected.entries()){
+  assert.equal(queue.length,1);
+  const {fn,ms}=queue.shift();
+  assert.equal(ms,i?6000:22500);
+  fn();
+  assert.equal(frames.length,i+1,'Only one preview requested at a time');
+  assert.equal(frames[i].src,'/nested/assets/loading/history/'+key+'.webp');
+  frames[i].onerror();
+ }
+ const cover=f.node('game-loading-cover'),lookup=cover.querySelector.bind(cover);
+ cover.querySelector=selector=>selector==='.history-slide'?null:lookup(selector);
+ queue.shift().fn();
+ assert.equal(queue[0].ms,22500,'Restart after the original four opening scenes');
+ queue.shift().fn();
+ assert.equal(frames.at(-1).src,frames[0].src);
 }
 
 const retried=fixture(),{panel,button}=retried.status(),oldParent=panel.parentNode,oldNext=panel.nextSibling;
