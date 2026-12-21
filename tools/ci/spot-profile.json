@@ -4,9 +4,9 @@
   "trees": {
     "game": "16bf313a5655a7bb655c7175792a25d173a0048c",
     "source": "c68e2cf8659a0281b6bb7cd7d74d70e893755da1",
-    "tests": "afeaccef5d1e8a51a36635e119a95d7e1495a15a",
+    "tests": "ea69c5ff32c2b93629af0de1e4d7ec15e3b3cb4e",
     "crates": "bf67d057f0098336a2c66e210ea38b5ead72cc12",
-    "tools/browser-tests": "fd29097627097163655bf175cf693ec507fc34d4"
+    "tools/browser-tests": "f76f3aca41d77f0d3f02643358f4ec74d47bdeca"
   },
   "browser": ["quake-damage", "quake-tsunami", "quake-aftershocks", "quake-recovery", "quake-loss", "vietnam-earthquake", "island-earthquake", "map-disasters"],
   "rules": ["aftershocks", "seismic_damage", "seismic_recovery", "road_disasters", "quake_losses", "coastal_passage", "events", "event_transitions", "hazard_json", "http_server"],

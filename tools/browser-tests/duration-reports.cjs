@@ -1,7 +1,7 @@
 /* Parse data-only CI reports and retain complete selected-case coverage. */
 'use strict';
 const assert=require('node:assert/strict'),weighted=require('./case-shards.cjs');
-function aggregate(reports,selection,head,{baseline=weighted.BASELINE}={}){
+function aggregate(reports,selection,head,{baseline=weighted.baselineFor(weighted.countFor(selection))}={}){
  assert(/^[a-f0-9]{40}$/.test(head),'Timing reports require an exact source commit');
  assert.equal(reports.length,weighted.PROJECTS.length*weighted.countFor(selection),'Every device/shard timing report is required');
  const seen=new Set(),totals=[],cases=[];

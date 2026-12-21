@@ -6,6 +6,10 @@ const {OPENING_CASES}=require('./scope.cjs');
 const PROJECTS=Object.freeze(['desktop-chromium','touch-chromium']),COUNT=4;
 const countFor=selection=>selection.full?COUNT:3;
 const BASELINE=JSON.parse(fs.readFileSync(path.join(__dirname,'case-durations.json'),'utf8'));
+// Full CI runs two workers per job. Scoped checks and the independent
+// three-shard pilot retain their original cost model.
+const FULL_BASELINE=JSON.parse(fs.readFileSync(path.join(__dirname,'full-case-durations.json'),'utf8'));
+const baselineFor=count=>count===COUNT?FULL_BASELINE:BASELINE;
 function validateBaseline(value){
  if(value?.schema!=='tk2-browser-duration-baseline-v1'||!value.projects||typeof value.projects!=='object'||Array.isArray(value.projects))throw Error('Unknown browser duration baseline');
  if(!Number.isSafeInteger(value.default_duration_ms)||value.default_duration_ms<1||value.default_duration_ms>3600000)throw Error('Invalid default browser duration');
@@ -22,7 +26,7 @@ function validateBaseline(value){
  return value;
 }
 function costMultiplier(baseline,project,index){return baseline.shard_cost_multipliers?.[project]?.[index-1]??1000;}
-function partition(cases,project,{baseline=BASELINE,count=COUNT}={}){
+function partition(cases,project,{count=COUNT,baseline=baselineFor(count)}={}){
  validateBaseline(baseline);
  if(!PROJECTS.includes(project)||!Number.isSafeInteger(count)||count<1||count>16)throw Error('Invalid browser shard device/count');
  if(baseline.shard_cost_multipliers?.[project]&&count!==COUNT)throw Error('Measured browser shard costs require the reviewed shard count');
@@ -51,4 +55,4 @@ function selectedShard(selection,project,index,options={}){
  if(!Number.isInteger(index)||index<1||index>count)throw Error('Invalid browser shard index');
  return partition(selection.selectedCases,project,{...options,count})[index-1];
 }
-module.exports={PROJECTS,COUNT,countFor,BASELINE,validateBaseline,costMultiplier,partition,grep,selectedShard};
+module.exports={PROJECTS,COUNT,countFor,BASELINE,baselineFor,validateBaseline,costMultiplier,partition,grep,selectedShard};

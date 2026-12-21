@@ -29,7 +29,7 @@ assert.deepEqual(balanced.map(bin=>bin.cases.length),[4,4,4,2],'A twice-as-slow 
 assert(balanced.every(bin=>bin.estimated_ms===40000));
 assert.deepEqual(balanced.flatMap(bin=>bin.cases.map(row=>row.id)).sort(),equalCases.map(row=>row.id).sort());
 assert.throws(()=>weighted.partition(equalCases,'touch-chromium',{baseline:unequal,count:2}),'Measured slot costs cannot silently spread to unmeasured slots');
-const equalCosts=clone(weighted.BASELINE);delete equalCosts.shard_cost_multipliers;
+const equalCosts=clone(weighted.baselineFor(weighted.COUNT));delete equalCosts.shard_cost_multipliers;
 assert.deepEqual(weighted.partition(selection.selectedCases,'desktop-chromium'),weighted.partition(selection.selectedCases,'desktop-chromium',{baseline:equalCosts}),'Touch calibration cannot change desktop membership');
 assert.throws(()=>weighted.partition(selection.selectedCases,'other-browser'));assert.throws(()=>weighted.selectedShard(selection,'desktop-chromium',0));
 function samples(selected=selection){return weighted.PROJECTS.flatMap(project=>weighted.partition(selected.selectedCases,project,{count:weighted.countFor(selected)}).map(bin=>({schema:'tk2-browser-case-timings-v1',commit:head,project,shard:bin.index,status:'passed',cases:bin.cases.map(row=>({project,id:row.id,title:row.title,duration_ms:10,attempts:[{retry:0,status:'passed',duration_ms:10}]}))})));}
@@ -42,6 +42,18 @@ assert.equal(samples(scoped).length,6);
 assert.equal(reports.aggregate(samples(scoped),scoped,head).summary.executions,selection.selectedCases.length*2);
 assert.throws(()=>weighted.selectedShard(scoped,'desktop-chromium',4));
 assert.throws(()=>reports.aggregate(samples(scoped),selection,head),'Full gate cannot accept three shards per device');
+// Verify both sides of the full-only change, including the actual report gate.
+const legacy=require('../tools/browser-tests/case-durations.json');
+const fullWeights=require('../tools/browser-tests/full-case-durations.json');
+assert.deepEqual(result.summary.baseline_source,fullWeights.source);
+assert.deepEqual(reports.aggregate(samples(scoped),scoped,head).summary.baseline_source,legacy.source);
+for(const project of weighted.PROJECTS){
+ const cases=selection.selectedCases;
+ assert.deepEqual(weighted.partition(cases,project),weighted.partition(cases,project,{baseline:fullWeights}));
+ assert.deepEqual(weighted.partition(cases,project,{count:3}),weighted.partition(cases,project,{count:3,baseline:legacy}));
+}
+assert.throws(()=>reports.aggregate(sample,selection,head,{baseline:legacy}),/omitted or duplicated/,
+ 'A report from a different full-suite assignment must not satisfy the gate');
 const tiny={full:false,selectedCases:selection.selectedCases.slice(0,1)};assert.equal(reports.aggregate(samples(tiny),tiny,head).summary.executions,2,'Empty scoped bins retain explicit reports and do not invent executions');
 // Exercise the actual reporter lifecycle without launching a browser or game.
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),'tk2-browser-timings-')),reporter=new Reporter({outputDir:directory}),row=selection.selectedCases[0],test={title:row.title,parent:{project:()=>({name:'desktop-chromium'})}};
