@@ -90,6 +90,24 @@ for(const [options,size] of [[{width:3840},'4k'],[{width:1920,dpr:2},'4k'],[{wid
  assert.deepEqual(slides.map(n=>n.src.split('/loading/')[1]),
   ['river-dusk','winter-beacon','red-fleet','spring-town'].map(name=>size+'/'+name+'.webp'));
 }
+{
+ const f=fixture(),caption=classNode(f,'loading-cover-scenario');
+ const [,fleet,spring]=f.all().filter(n=>n.className==='cover-painting cover-slide');
+ fleet.onanimationstart();
+ assert.equal(caption.textContent,'208年・赤壁，周瑜督戰');
+ f.window.GameI18n={locale:'ja'};f.emit('game-language-change');
+ assert.equal(caption.textContent,'208年・赤壁、周瑜の指揮');
+ spring.onanimationstart();
+ assert.equal(caption.textContent,'184年・黄巾の乱');
+ fleet.onanimationiteration();
+ assert.equal(caption.textContent,'208年・赤壁、周瑜の指揮');
+ f.changeMotion(true);
+ assert.equal(caption.textContent,'184年・黄巾の乱');
+ f.changeMotion(false);
+ fleet.onanimationstart();
+ f.node('cover-switch').onclick();
+ assert.equal(caption.textContent,'184年・黄巾の乱');
+}
 const japanese=fixture({language:'ja',prefix:'/nested/game/'});assert.equal(japanese.node('game-loading-cover').getAttribute('lang'),'ja');
 assert.equal(classNode(japanese,'loading-cover-subtitle').textContent,'大陸戦役');assert.equal(classNode(japanese,'loading-cover-scenario').textContent,'184年・黄巾の乱');
 assert.equal(japanese.node('game-loading-cover').getAttribute('data-cover'),'river');

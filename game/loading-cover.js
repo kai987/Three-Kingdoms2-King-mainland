@@ -52,7 +52,8 @@
  }
  // Keep the four opening paintings, then load only the next dated scene.
  // The campaign selector still works if a painting cannot be decoded.
- let scenes=[],currentScene=null,pendingImage,sceneTimer;
+ const chibiTitle=['208年・赤壁，周瑜督戰','208年・赤壁、周瑜の指揮'];
+ let scenes=[],currentScene=null,pendingImage,sceneTimer,chibiSlide=null;
  function setScenarios(rows){
   if(dismissed||scenes.length)return;
   scenes=rows.flatMap(row=>{
@@ -134,7 +135,7 @@
   switchArt.textContent=language==='ja'?(classic?'夕景に戻す':'旧版の表紙'):(classic?'江城夕照':'經典封面');
   switchArt.setAttribute('aria-pressed',String(classic));
   subtitle.textContent=words.subtitle;description.textContent=words.description;
-  const title=currentScene?.title;
+  const title=currentScene?.title??(chibiSlide&&!chibiSlide.hidden?chibiTitle:null);
   scenario.textContent=Array.isArray(title)?title[language==='ja'?1:0]:
    currentScene?(root.GameI18n?.t?.(title,language)??title):words.scenario;
   let text=state.failed?words.failed:openingReady?words.ready:words[state.ready?'initializing':state.phase]||words.loading;
@@ -185,6 +186,7 @@
  }
  function motionChanged(){
   if(!cover||dismissed)return;
+  chibiSlide=null;
   cover.setAttribute('data-motion',motion?.matches||doc.hidden?'still':'animated');
   restartScenes();
  }
@@ -290,6 +292,7 @@
    return;
   }
   target.hidden=true;
+  if(target===chibiSlide)render();
   if(target.className==='loading-cover-art')cover.setAttribute('data-art-failed','true');
  }
  function start(){
@@ -306,6 +309,7 @@
   const painting=openingArt('river-dusk','cover-painting');
   switchArt=element('button','cover-switch');switchArt.id='cover-switch';switchArt.type='button';
   function changeArt(value){
+   chibiSlide=null;
    classic=value;cover.setAttribute('data-cover',classic?'classic':'river');
    if(classic&&!classicReady){
     classicReady=true;
@@ -324,7 +328,14 @@
   cover.append(painting);
   // The first scene stays under the others while they decode, or if one fails.
   for(const name of ['winter-beacon','red-fleet','spring-town']){
-   cover.append(openingArt(name,'cover-painting cover-slide'));
+   const slide=openingArt(name,'cover-painting cover-slide');
+   // Follow the actual crossfades, including repeat cycles on slower starts.
+   slide.onanimationstart=slide.onanimationiteration=()=>{
+    if(dismissed||classic||cover.getAttribute('data-motion')!=='animated')return;
+    chibiSlide=name==='red-fleet'?slide:null;
+    render();
+   };
+   cover.append(slide);
   }
   const footer=element('footer','loading-cover-footer');message=element('p','loading-cover-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');slot=element('div','loading-cover-status-slot');
   startButton=element('button','loading-cover-start');startButton.id='game-loading-start';startButton.type='button';startButton.hidden=true;startButton.disabled=true;startButton.onclick=enterGame;

@@ -87,6 +87,7 @@
 [data-cover=river] .loading-cover-sound[aria-pressed=true]{color:#181000;background:#f8d878}
 @media(max-aspect-ratio:1/1){
  [data-cover=river] .cover-painting{object-position:81% center}
+ [data-cover=river] .cover-slide[src$="/red-fleet.webp"]{object-position:87% center}
  [data-cover=river]::before{background:linear-gradient(0deg,#041915fc 6%,#041915bd 39%,transparent 78%)}
  /* A full-height portrait crop loses the rider's trophy and most of the formation. */
  [data-cover=river]:has(.history-slide){--scene-top:max(68px,calc(env(safe-area-inset-top) + 52px));--scene-height:min(55svh,80vw)}
