@@ -179,6 +179,20 @@ def equipment_icon_static_assets():
     return result
 
 
+def historical_cover_static_assets():
+    """Only campaign filenames from the shipped catalog can supply cover art."""
+    catalog = json.loads((HERE / 'data/campaigns/index.json').read_text(encoding='utf-8'))
+    assets = {}
+    for name in catalog['catalogs']:
+        if not re.fullmatch(r'campaigns/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name):
+            continue
+        for size in ('', '4k/'):
+            path = f'assets/loading/history/{size}{Path(name).stem}.webp'
+            if (HERE / path).is_file() and not (HERE / path).is_symlink():
+                assets['/' + path] = (path, 'image/webp')
+    return assets
+
+
 def event_scene_static_assets():
     """Publish the reviewed event backdrops without exposing other artwork."""
     return {f'/assets/event-scenes/{scene}.webp':
@@ -1003,6 +1017,7 @@ def main():
     static.update(audio_effect_static_assets())
     static.update(original_ui_static_assets())
     static.update(event_scene_static_assets())
+    static.update(historical_cover_static_assets())
     static.update(equipment_icon_static_assets())
     static.update(battle_static_assets())
     static.update(siege_static_assets())

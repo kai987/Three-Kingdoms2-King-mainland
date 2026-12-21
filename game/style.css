@@ -1926,6 +1926,28 @@ body:has(#inspector.setup-menu) .map-dock :is(button,select){background:#f6edda;
 body:has(#inspector.setup-menu) .map-dock :is(button.selected,button:hover:not(:disabled)){background:#183b34;color:#ffebb9}
 #inspector.setup-menu .setup-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
 #inspector.setup-menu .setup-fields label{min-width:0}
+#scenario-cover{
+ grid-column:1/-1;position:relative;overflow:hidden;height:clamp(92px,14svh,148px);
+ border:1px solid #ac8646;background:#0a2625;padding:0;cursor:zoom-in
+}
+#scenario-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:65% 45%;image-rendering:auto}
+#scenario-cover>span{
+ position:absolute;inset:0;display:flex;align-items:end;gap:7px;padding:10px 12px;
+ background:linear-gradient(35deg,#041b1ded,transparent 53%);color:#ffe5ab;
+ font:600 14px/1 'Songti TC','Yu Mincho',serif;letter-spacing:.1em
+}
+#scenario-cover:is(:hover,:focus-visible)>span{box-shadow:inset 0 0 0 2px #f8cf7e;color:white}
+#dialog:has(.scenario-art-full){
+ width:min(96vw,calc((100dvh - 144px) * 1.7778 + 26px),3866px);min-width:min(94vw,440px);
+ padding:12px;max-height:96dvh;background:#091f1f;color:#ffe6ad;border:1px solid #bd944f;outline:none
+}
+#dialog:has(.scenario-art-full) .dialog-heading{align-items:center;margin:0 0 10px}
+#dialog:has(.scenario-art-full) h2{font:600 clamp(16px,2vw,26px)/1.25 'Songti TC','Yu Mincho',serif;letter-spacing:.05em}
+#dialog:has(.scenario-art-full) .dialog-actions{margin:10px 0 0;padding:0;border:0}
+#dialog:has(.scenario-art-full) :is(button,select){border:1px solid #bb985c;background:#133331;color:#ffedbd;font:16px/1.4 system-ui,sans-serif;padding:5px 14px}
+#dialog:has(.scenario-art-full) button:hover{background:#ffdf9f;color:#102324}
+#dialog:has(.scenario-art-full) .dialog-actions a{color:#ffdf9f;font:16px/1.4 system-ui,sans-serif;align-self:center}
+.scenario-art-full{display:block;width:100%;height:auto;max-height:calc(100dvh - 144px);object-fit:contain;image-rendering:auto}
 #inspector.setup-menu .world-option small{font-size:12px}
 #inspector.setup-menu .choice-list:has([hidden]){flex-basis:auto;min-height:86px;flex-grow:0;max-height:255px}
 #inspector.setup-menu .setup-content:has(#faction-search:focus) .choice-list{min-height:145px}

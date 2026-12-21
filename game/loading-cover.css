@@ -103,3 +103,8 @@
 [data-cover=river][data-motion=animated] .cover-slide+.cover-slide+.cover-slide{animation-delay:16.5s;animation-name:cover-last}
 @keyframes cover-cycle{0%,31.26%,100%{opacity:0}6.25%,31.25%{opacity:1}}
 @keyframes cover-last{0%,31.25%,100%{opacity:0}6.25%,25%{opacity:1}}
+[data-cover=river][data-motion=animated][data-history] .cover-slide{animation:none}
+.history-slide{animation:history-dissolve 1.5s linear both}
+.history-slide.leaving{animation:history-return 1.5s linear both}
+@keyframes history-dissolve{from{opacity:0}to{opacity:1}}
+@keyframes history-return{to{opacity:0}}

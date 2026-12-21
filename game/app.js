@@ -753,6 +753,7 @@ function selectFaction(){
  gameAudio.setScene('menu');
  const current=view.catalog.scenario_id;
  const scenarios=view.catalog.scenarios,pack=view.catalog.world_pack;
+ globalThis.GameLoadingCover?.setScenarios?.(scenarios);
  let fullWorld=!!view.catalog.full_world;
  const initial=scenarios.find(x=>x.id===current)||scenarios[0];
  $('#main-menu').disabled=true;$('#main-menu').setAttribute('aria-expanded','true');
@@ -779,8 +780,14 @@ function selectFaction(){
   const scenarioExtra=`${meta.story_note_i18n?.['zh-Hant']?`<p>${escapeHtml(meta.story_note_i18n['zh-Hant'])}</p>`:''}${meta.official_same_date_title?`<p>同年月官方剧本：${escapeHtml(meta.official_same_date_title['zh-Hant'])}。</p>`:''}${meta.scope_note?`<p>${escapeHtml(meta.scope_note)}</p>`:''}${chronology?`<details class="chronology-exceptions"><summary>人物年代例外</summary><p>以下个别年代修订仅适用于本剧本。游戏设定不等同史实。</p><ul>${chronology}</ul></details>`:''}`;
   const lifespanOptions=Object.entries(lifespanLabels).map(([id,labels])=>
    `<option value="${id}" data-l10n-native="${GameI18n.locale}" ${campaignLifespan===id?'selected':''}>${labels[GameI18n.locale==='ja'?1:0]}</option>`).join('');
+  const art=globalThis.GameLoadingCover?.historicalArt?.(base);
+  const banner=art?`<button type="button" id="scenario-cover">
+    <img alt="" decoding="async" src="${escapeHtml(art)}">
+    <span>${battleText('放大封面','表紙を拡大')} <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  </button>`:'';
   const content=`<div class="setup-content"><div class="setup-fields">
   <label class="field setup-scenario" for="scenario">选择剧本<select id="scenario">${options}</select></label>
+  ${banner}
   <label class="field" for="difficulty">游戏难度<select id="difficulty">${['easy','normal','hard'].map(id=>`<option value="${id}" ${campaignDifficulty===id?'selected':''}>${difficultyName(id)}</option>`).join('')}</select></label>
   <label class="field" for="lifespan">${battleText('武將壽命','武将の寿命')}<select id="lifespan" aria-describedby="lifespan-help">${lifespanOptions}</select></label></div>
   ${catalogSummary}
@@ -808,6 +815,19 @@ function selectFaction(){
   $('#inspector').classList.add('setup-menu');
   const observerEntry=view.catalog.observer_mode?`<button id="begin-observation" aria-describedby="observation-help">${battleText('開始觀戰','観戦を開始')}</button>`:'';
   $('#inspector').innerHTML=`<div class="inspector-heading"><h2>主菜单</h2></div>${content}<div class="actions">${view.game?`<button class="primary" id="cancel-setup">${view.game.phase==='finished'?'返回战役结果':'继续当前战役'}</button>`:''}<button class="${view.game?'':'primary'}" id="begin">${view.game?'开始新战役':'开始战役'}</button>${observerEntry}</div>`;
+  if(art){
+   const preview=$('#scenario-cover'),picture=preview.querySelector('img');
+   picture.onerror=()=>{preview.hidden=true;};
+   if(picture.complete&&!picture.naturalWidth)preview.hidden=true;
+   preview.onclick=()=>{
+    const full=escapeHtml(GameLoadingCover.historicalArt(base,true));
+    if(!openDialog(base.title,`<img class="scenario-art-full" width="3840" height="2160" src="${full}" alt="${escapeHtml(base.title)}">`,
+     `<a href="${full}" target="_blank" rel="noopener">${battleText('開啟 4K 圖片','4K 画像を開く')}</a>
+      <button data-cancel>${battleText('關閉','閉じる')}</button>`))return;
+    const enlarged=dialog.querySelector('.scenario-art-full'),link=dialog.querySelector('.dialog-actions a');
+    enlarged.onerror=()=>{enlarged.onerror=null;enlarged.src=art;link.hidden=true;};
+   };
+  }
   if(observerEntry)$('#setup-summary').insertAdjacentHTML('afterend',`<p id="observation-help" class="small">${battleText('觀戰可暫停接管勢力，下令後交還 AI。','一時停止して勢力を操作し、AIに戻せます。')}</p>`);
   const refreshPreview=(id=setupPreview.faction,focus=setupPreview.focus)=>{
    setPreviewFaction(id,focus);

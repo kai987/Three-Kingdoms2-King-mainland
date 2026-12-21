@@ -20,6 +20,57 @@
   if(typeof root.GamePaths?.asset==='function')return root.GamePaths.asset(value);
   try{return new URL(value.slice(1),doc.baseURI).href;}catch{return value;}
  }
+ function historicalArt(row,fullSize=false){
+  const key=/^mainland(\d{3}-\d{2}(?:-[a-z]+)?)$/.exec(row.id);
+  if(!key||row.main_scenario?.fictional)return null;
+  return asset('/assets/loading/history/'+(fullSize?'4k/':'')+key[1]+'.webp');
+ }
+ // Keep the four opening paintings, then load only the next dated scene.
+ // The campaign selector still works if a painting cannot be decoded.
+ let scenes=[],currentScene=null,pendingImage,sceneTimer;
+ function setScenarios(rows){
+  if(dismissed||scenes.length)return;
+  scenes=rows.map(row=>({title:row.title,url:historicalArt(row)})).filter(row=>row.url)
+   .sort((a,b)=>a.url.localeCompare(b.url));
+  restartScenes();
+ }
+ function restartScenes(){
+  root.clearTimeout?.(sceneTimer);
+  pendingImage=null;currentScene=null;
+  if(!cover)return;
+  cover.removeAttribute('data-history');
+  cover.querySelectorAll?.('.history-slide').forEach(node=>node.remove());
+  if(!dismissed&&!classic&&!motion?.matches&&!doc.hidden&&scenes.length){
+   sceneTimer=root.setTimeout(()=>advanceScene(0),22500);
+  }
+  render();
+ }
+ function advanceScene(index){
+  if(index===scenes.length){
+   currentScene=null;render();
+   cover.removeAttribute('data-history');
+   const last=cover.querySelector('.history-slide');
+   if(last){last.classList.add('leaving');last.onanimationend=()=>last.remove();}
+   sceneTimer=root.setTimeout(()=>advanceScene(0),22500);
+   return;
+  }
+  const row=scenes[index],node=element('img','cover-painting history-slide');
+  pendingImage=node;node.alt='';node.draggable=false;node.fetchPriority='low';
+  node.onload=()=>{
+   if(node!==pendingImage)return;
+   const previous=cover.querySelector('.history-slide');
+   node.onanimationend=()=>{
+    previous?.remove();node.onanimationend=null;
+    if(node.isConnected)cover.setAttribute('data-history','true');
+   };
+   cover.append(node);currentScene=row;render();
+   sceneTimer=root.setTimeout(()=>advanceScene(index+1),6000);
+  };
+  node.onerror=()=>{
+   if(node===pendingImage)sceneTimer=root.setTimeout(()=>advanceScene(index+1),6000);
+  };
+  node.src=row.url;
+ }
  function element(tag,className,text){
   const node=doc.createElement(tag);if(className)node.className=className;if(text)node.textContent=text;return node;
  }
@@ -38,7 +89,8 @@
   cover.setAttribute('data-phase',state.failed?'failed':openingReady?'ready':state.ready?'initializing':state.phase);
   switchArt.textContent=language==='ja'?(classic?'夕景に戻す':'旧版の表紙'):(classic?'江城夕照':'經典封面');
   switchArt.setAttribute('aria-pressed',String(classic));
-  subtitle.textContent=words.subtitle;scenario.textContent=words.scenario;description.textContent=words.description;
+  subtitle.textContent=words.subtitle;description.textContent=words.description;
+  scenario.textContent=currentScene?(root.GameI18n?.t?.(currentScene.title,language)??currentScene.title):words.scenario;
   let text=state.failed?words.failed:openingReady?words.ready:words[state.ready?'initializing':state.phase]||words.loading;
   if(!state.failed&&!state.ready&&state.phase==='loading'){
    text+='\n'+words.runtime+'：'+(state.runtimeReady?words.done:words.working);
@@ -85,7 +137,11 @@
   const value=background.get(node);if(value===null)node.removeAttribute('inert');else node.setAttribute('inert',value);
   background.delete(node);
  }
- function motionChanged(){if(cover&&!dismissed)cover.setAttribute('data-motion',motion?.matches?'still':'animated');}
+ function motionChanged(){
+  if(!cover||dismissed)return;
+  cover.setAttribute('data-motion',motion?.matches||doc.hidden?'still':'animated');
+  restartScenes();
+ }
  function fitScene(){
   const width=stageNode?.clientWidth,height=stageNode?.clientHeight;
   if(dismissed||!classic||!(width>0&&height>0))return;
@@ -131,6 +187,8 @@
  function dismiss(){
   if(dismissed||!cover)return;
   dismissed=true;cover.hidden=true;cover.setAttribute('aria-hidden','true');
+  doc.removeEventListener('visibilitychange',motionChanged);
+  scenes=[];restartScenes();
   // Release the decorative city tree before campaign selectors become active.
   mapLayer?.replaceChildren?.();lastMapMarkup=null;
   sceneObserver?.disconnect();root.removeEventListener?.('resize',fitScene);
@@ -204,7 +262,7 @@
    }
    if(classic){fitScene();refreshMap();}
    else{mapLayer.replaceChildren?.();lastMapMarkup=null;}
-   render();
+   restartScenes();
   }
   painting.onerror=()=>{if(!dismissed){changeArt(true);switchArt.hidden=true;}};
   switchArt.onclick=()=>changeArt(!classic);
@@ -225,6 +283,7 @@
   if(typeof root.ResizeObserver==='function'){sceneObserver=new root.ResizeObserver(fitScene);sceneObserver.observe(stage);}
   try{motion=root.matchMedia?.('(prefers-reduced-motion: reduce)');}catch{}
   motionChanged();motion?.addEventListener?.('change',motionChanged);
+  doc.addEventListener('visibilitychange',motionChanged);
   doc.addEventListener('game-language-change',render);doc.addEventListener('error',imageError,true);
   doc.addEventListener('pointerdown',unlockMusic,true);doc.addEventListener('keydown',unlockMusic,true);
   if(typeof root.MutationObserver==='function'){
@@ -234,6 +293,6 @@
   if(pendingPanel){attachStatus(pendingPanel);pendingPanel=null;}
   prepareAudio();render();checkReady();
  }
- root.GameLoadingCover=Object.freeze({update,attachStatus,whenEntered:()=>entered});
+ root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,setScenarios,whenEntered:()=>entered});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window);

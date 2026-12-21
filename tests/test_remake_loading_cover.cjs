@@ -104,6 +104,33 @@ japanese.window.GameI18n.locale='ja';japanese.emit('game-language-change');japan
 assert(classNode(japanese,'loading-cover-message').textContent.includes('実行環境を除く'));assert(classNode(japanese,'loading-cover-message').textContent.includes('準備完了'));
 const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.equal(blocked.node('game-loading-cover').getAttribute('lang'),'zh-Hant');blocked.node('cover-switch').onclick();assert.equal(classNode(blocked,'loading-cover-art').src,'/nested/assets/loading/cover.png');
 
+{
+ const f=fixture({paths:true,prefix:'/nested/'}),api=f.window.GameLoadingCover;
+ const timers=new Map(),pictures=[];
+ f.window.setTimeout=(fn,delay)=>{timers.set(fn,delay);return fn;};
+ f.window.clearTimeout=fn=>timers.delete(fn);
+ const create=f.document.createElement;
+ f.document.createElement=tag=>{const node=create(tag);if(tag==='img')pictures.push(node);return node;};
+ function tick(delay){
+  assert.equal(timers.size,1);const [[fn,ms]]=timers;
+  assert.equal(ms,delay);timers.delete(fn);fn();
+ }
+ const early={id:'mainland184-02',title:'黃巾之亂'},late={id:'mainland211-07-tongguan',title:'潼關之戰'};
+ const imaginary={id:'mainland197-07',main_scenario:{fictional:true}};
+ assert.equal(api.historicalArt(imaginary),null);
+ assert.equal(api.historicalArt({id:'mainland../184-02'}),null);
+ assert.equal(api.historicalArt(late,true),'/nested/assets/loading/history/4k/211-07-tongguan.webp');
+ api.setScenarios([late,imaginary,early]);assert.equal(pictures.length,0);
+ tick(22500);assert.equal(pictures[0].src,'/nested/assets/loading/history/184-02.webp');
+ pictures[0].onerror();tick(6000);
+ assert.equal(pictures[1].src,'/nested/assets/loading/history/211-07-tongguan.webp');
+ f.changeMotion(true);pictures[1].onload();assert.equal(timers.size,0,'Late artwork cannot resume a stopped carousel');
+ f.changeMotion(false);tick(22500);
+ f.node('cover-switch').onclick();pictures[2].onload();assert.equal(timers.size,0);
+ f.node('cover-switch').onclick();assert.equal(timers.size,1);
+ f.control('begin');f.mutate();f.node('game-loading-start').onclick();assert.equal(timers.size,0);
+}
+
 const retried=fixture(),{panel,button}=retried.status(),oldParent=panel.parentNode,oldNext=panel.nextSibling;
 let retryCount=0;button.onclick=()=>{retryCount++;retried.window.GameLoadingCover.update({phase:'manifest',failed:false,ready:false});};
 retried.mutate();assert.equal(panel.getAttribute('inert'),'');

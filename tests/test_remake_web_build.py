@@ -118,6 +118,33 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         self.assertEqual(kind, b'VP8X')
         return int.from_bytes(raw[24:27], 'little') + 1, int.from_bytes(raw[27:30], 'little') + 1
 
+    def test_historical_covers_have_distinct_previews_and_4k_art_at_both_entry_points(self):
+        prefix = 'assets/loading/history/'
+        data = ROOT / 'game/data'
+        catalogs = json.loads((data / 'campaigns/index.json').read_bytes())['catalogs']
+        expected = {}
+        for name in catalogs:
+            row = json.loads((data / name).read_bytes())
+            if row.get('main_scenario', {}).get('fictional'):
+                continue
+            key = row['id'].removeprefix('mainland')
+            expected[f'{prefix}{key}.webp'] = (1672, 941)
+            expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
+        self.assertEqual(len(expected), 46)
+        self.assertEqual(SERVER.historical_cover_static_assets(),
+                         {'/' + name: (name, 'image/webp') for name in expected})
+        published = {name: source for name, source in WEB.static_allowlist().items() if name.startswith(prefix)}
+        self.assertEqual(published, {name: name for name in expected})
+        seen = set()
+        for name, size in expected.items():
+            with self.subTest(name=name):
+                raw = WEB.safe_read(ROOT / 'game', name)
+                self.assertEqual((raw[:4], raw[8:12]), (b'RIFF', b'WEBP'))
+                self.assertEqual(self.backdrop_size(raw), size)
+                digest = hashlib.sha256(raw).hexdigest()
+                self.assertNotIn(digest, seen)
+                seen.add(digest)
+
     def test_event_backdrops_are_shipped_by_both_entry_points(self):
         static = SERVER.event_scene_static_assets()
         prefix = 'assets/event-scenes/'
