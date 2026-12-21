@@ -60,3 +60,49 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
  dialog[open]:has(.disaster-advice) { display:block; overflow:auto; }
  .disaster-advice ol { overflow:visible; }
 }
+
+/* The same ink, paper and seal colours carry through the command hierarchy. */
+#inspector.setup-menu .faction-choice:focus-within,
+#inspector.setup-menu .setup-search input:focus-visible,
+#utility-menu .utility-panel button:focus-visible,
+#inspector .city-command-tabs button:focus-visible,
+#dialog [data-diplomacy-dialog] :is(input,select,summary):focus-visible {
+ outline: 3px solid #bd6b25;
+ outline-offset: -3px;
+}
+#faction-empty { color: #81341e; margin: 0; padding: 8px 0; }
+#utility-menu .utility-panel { background: #f6eacb; color: #192b25; border: 1px solid #b99b60; gap: 8px; }
+#utility-menu .utility-panel button { background: #fff9e8; color: #143f38; border: 1px solid #a08653; }
+#utility-menu .utility-panel :is(#faction-domestic,#faction-diplomacy):enabled,
+#inspector .city-command-tabs [aria-selected=true] { color: #ffedbe; background: #17473f; border-color: #143f38; }
+#utility-menu .utility-panel button:hover:enabled,
+#inspector .city-command-tabs [aria-selected=false]:hover,
+#inspector .city-command-panel button:hover:enabled { background: #f9e6b8; color: #482615; }
+#inspector .city-command-panel.actions { gap: 8px; border: 1px solid #a08653; background: #f6eacb; }
+#inspector .city-command-panel button { background: #fffaee; color: #143f38; border: 1px solid #a08653; }
+#inspector #city-trade { background: #17473f; color: #fff0cb; }
+#dialog:has([data-diplomacy-dialog]) { background: #fffaee; color: #192b25; border: 2px solid #ae8a4c; }
+[data-diplomacy-stage] { padding: 9px 12px; background: #f5e8c8; border-left: 4px solid #ae8a4c; }
+[data-diplomacy-dialog] .field { min-width: 0; margin: 6px 0; line-height: 1.55; }
+[data-diplomacy-dialog] .field :is(select,input) {
+ width: 100%; min-width: 0; min-height: 44px; padding: 6px;
+ background: #fffcf5; border: 1px solid #a08653; color: #192b25; font: 16px/1.35 system-ui,sans-serif;
+}
+[data-diplomacy-dialog] .trade-fields { margin-top: 10px; border-top: 1px solid #b69962; padding-top: 6px; }
+.trade-unit { align-self: end; margin: 8px 0; padding: 8px 0; }
+#trade-total, .trade-empty { display: block; padding: 10px 12px; line-height: 1.55; }
+#trade-total { flex: 1 1 240px; min-width: 0; background: #143f38; color: #fff2cc; font-variant-numeric: tabular-nums; }
+.trade-empty { color: #7b321c; background: #f6eacb; }
+#dialog:has([data-diplomacy-dialog]) .dialog-actions {
+ position: sticky; bottom: -24px; margin-top: 8px; padding-block: 10px; background: #fffaee; border-top: 1px solid #b69962;
+}
+#dialog:has([data-diplomacy-dialog]) .dialog-actions button { min-height: 44px; }
+#dialog #diplomacy-submit:enabled { background: #8a3221; color: #fff2da; border: 1px solid #612016; }
+@media(max-width:600px){
+ #dialog:has([data-diplomacy-dialog]) .dialog-actions { bottom: -16px; }
+ #trade-total { flex-basis: 100%; padding-block: 6px; font-size: 15px; }
+}
+@media(max-width:520px){
+ [data-diplomacy-dialog] .field { margin: 3px 0; }
+ [data-diplomacy-dialog] .trade-unit { margin: 0; }
+}

@@ -1,0 +1,174 @@
+"""Spot purchases between friendly treasuries. Quotes never survive a command."""
+from . import (command_books, diplomacy, diplomacy_envoys,
+               facilities, grain_market, grain_relief, historical_campaigns,
+               public_granary, strategic_granary, treasures)
+from .errors import GameError
+
+FIELDS = {'resource', 'direction', 'partner_city', 'rate', 'batches'}
+CASH_FLOOR = 500
+MAX_LOTS = {'grain': 100, 'treasure': 3}
+
+
+def _reachable(graph, state, origin, permitted):
+    """Walk from the trade counter to all available cities, once per direction."""
+    seen, todo = {origin}, [origin]
+    for key in todo:
+        for other, _ in graph.get(key, ()):
+            if other not in seen and state.cities[other].owner in permitted:
+                seen.add(other)
+                todo.append(other)
+    return seen
+
+
+def _wallet(game, state, city, seats):
+    stock = strategic_granary.available(state, city) if strategic_granary.enabled(state) else city.grain
+    count = treasures.count(state, city.id)
+    room = treasures.RULES['city_cap'] - count if city.id in state.extension.get('treasury', {}).get('cities', {}) else 0
+    return dict(gold=city.gold, grain=stock, treasure=count, gold_room=facilities.LIMIT-city.gold,
+                grain_room=public_granary.room(game, state, city, seats), treasure_room=room)
+
+
+def _prices(game, state, city):
+    town = state.extension['facilities']['cities'][city.id]['town']
+    # Use the counterparty's local seasonal prices. Keep a spread even when
+    # both sides of the local market quote the same price.
+    buy = facilities.market_rate(game, town, 'buy', state.month, state=state, city=city.id)
+    sell = facilities.market_rate(game, town, 'sell', state.month, state=state, city=city.id)
+    treasure = treasures.RULES['sell_gold_per_treasure']
+    return {'buy': {'grain': buy + 1, 'treasure': treasure + 20},
+            'sell': {'grain': min(buy, sell), 'treasure': treasure + 5}}
+
+
+def offers(game, state, owner, origins, targets, *, roads=None):
+    """Read-only. Share routes, stock and headquarters only inside this snapshot."""
+    if not origins or not targets:
+        return {}
+    friends = [key for key in targets if key not in (owner, 'neutral', state.player)
+               and key not in state.extension['pending_succession']
+               and diplomacy.effective_relation(state, owner, key) >= diplomacy.friendly(state)
+               and not diplomacy._rupture_now(state, diplomacy._pair(owner, key))]
+    if not friends:
+        return {}
+    _, hostile = diplomacy.active_conflicts(state)
+    incoming = roads if roads is not None else diplomacy_envoys._roads(game, state)
+    outgoing = {}
+    for end, links in incoming.items():
+        for start, distance in links:
+            outgoing.setdefault(start, []).append((end, distance))
+    seats = public_granary.headquarters(game, state)
+    wallets = {key: _wallet(game, state, state.cities[key], seats) for key in origins}
+    batch = facilities._rule(game, 'trade_batch_grain')
+    results = {}
+    for partner in friends:
+        if (owner, partner) in hostile or (partner, owner) in hostile:
+            continue
+        permitted = {owner, partner, 'neutral'}
+        permitted.update(key for key in game.catalog.factions if key not in permitted
+                         and historical_campaigns.allied(state, owner, key)
+                         and historical_campaigns.allied(state, partner, key))
+        reachable = {key: {direction: _reachable(graph, state, key, permitted)
+                           for direction, graph in (('buy', incoming), ('sell', outgoing))}
+                     for key in origins}
+        reachable_ids = set().union(*(places for paths in reachable.values() for places in paths.values()))
+        markets = [c for c in state.cities.values() if c.owner == partner and c.id in reachable_ids]
+        if not markets:
+            continue
+        surplus = {c.id: n for n, c in grain_relief.allied_stocks(game, state, partner)}
+        needs = grain_relief.forecasts(game, state, partner)
+        rows = []
+        for market in sorted(markets, key=lambda c: c.id):
+            there = _wallet(game, state, market, seats)
+            there['gold'] = max(0, market.gold - CASH_FLOOR)
+            there['grain'] = min(there['grain'], surplus.get(market.id, 0))
+            there['treasure'] = max(0, there['treasure'] - 1)
+            # The AI replenishes at most two months of food or three treasures.
+            need = needs.get(market.id)
+            missing = 2 * need.monthly - market.grain if need else 0
+            there['grain_room'] = min(there['grain_room'], max(0, missing))
+            there['treasure_room'] = min(there['treasure_room'], max(0, 3 - treasures.count(state, market.id)))
+            if need and need.zero_in is not None:
+                there['treasure_room'] = 0
+            prices = _prices(game, state, market)
+            for key, here in wallets.items():
+                for direction, rates in prices.items():
+                    if market.id not in reachable[key][direction]:
+                        continue
+                    buyer, seller = (here, there) if direction == 'buy' else (there, here)
+                    for resource, rate in rates.items():
+                        size = batch if resource == 'grain' else 1
+                        limit = min(MAX_LOTS[resource], buyer['gold']//rate, seller['gold_room']//rate,
+                                    seller[resource]//size, buyer[resource+'_room']//size)
+                        if limit > 0:
+                            rows.append(dict(city=key, partner_city=market.id, direction=direction,
+                                             resource=resource, rate=rate, size=size, maximum=limit))
+        if rows:
+            results[partner] = rows
+    return results
+
+
+def settle(game, state, city, target, payload):
+    lots = payload['batches']
+    if (type(lots) is not int or lots <= 0 or type(payload['rate']) is not int
+            or any(type(payload[key]) is not str for key in ('direction', 'resource', 'partner_city'))):
+        raise GameError('交易數量或報價無效。')
+    rows = offers(game, state, city.owner, [city.id], [target]).get(target, ())
+    quote = next((row for row in rows if all(payload[k] == row[k] for k in FIELDS - {'batches'})), None)
+    if not quote or lots > quote['maximum']:
+        raise GameError('交易條件已變更，請重新確認報價。')
+    market = state.cities[quote['partner_city']]
+    buyer, seller = (city, market) if quote['direction'] == 'buy' else (market, city)
+    amount, price = lots * quote['size'], lots * quote['rate']
+    if quote['resource'] == 'grain':
+        seller.grain -= amount
+        buyer.grain += amount
+        label = '糧'
+    else:
+        treasures.debit(state, seller.id, amount)
+        treasures.credit(state, buyer.id, amount)
+        label = '寶'
+    buyer.gold -= price
+    seller.gold += price
+    game._note(state, f'{game.faction_name(state, seller.owner)} → {game.faction_name(state, buyer.owner)}'
+                      f'　{label} {amount} ／ 金 {price}')
+
+
+def emergency_purchase(ai, owner, shortages):
+    """Try once after internal relief. Never make the human an automatic seller."""
+    state, game = ai.state, ai.game
+    if (state.phase != 'ai' or owner == state.player
+            or not command_books.can_spend(state, owner, 'diplomacy')
+            or owner in state.extension['pending_succession']
+            or any(row['kind'] == 'diplomacy' for row in state.extension['command_books']['factions'][owner]['orders'])):
+        return False
+    urgent = [key for key, forecast in shortages.items()
+              if forecast.zero_in in (0, 1) and state.cities[key].gold > CASH_FLOOR
+              and grain_market.available(state, key, 'buy') == 0]
+    if not urgent:
+        return False
+    travelling = game._march_ids(state)
+    envoys = {key: people[0].runtime_id for key in urgent
+              if (people := diplomacy._envoys(state, state.cities[key], travelling))}
+    choices = []
+    for target, rows in offers(game, state, owner, envoys, sorted(game.catalog.factions)).items():
+        for row in rows:
+            if row['resource'] != 'grain' or row['direction'] != 'buy':
+                continue
+            key, rate, size = row['city'], row['rate'], row['size']
+            forecast = shortages[key]
+            need = getattr(forecast, 'first_missing', None)
+            if need is None:
+                need = sum(gap for turn, gap in forecast.gaps if turn == 1)
+            lots = min(row['maximum'], (state.cities[key].gold-CASH_FLOOR)//rate, (need+size-1)//size)
+            if lots > 0:
+                order = dict(action='trade', city=key, target=target, envoy=envoys[key],
+                             resource='grain', direction='buy', partner_city=row['partner_city'],
+                             rate=rate, batches=lots)
+                choices.append(((max(0, need-lots*size), rate, -need, key, target, row['partner_city']), order))
+    if not choices:
+        return False
+    order = min(choices, key=lambda item: item[0])[1]
+    diplomacy.execute(game, state, order, owner)
+    for key in (owner, order['target']):
+        ai.economy_plans.pop(key, None)
+        ai.grain_outlooks.pop(key, None)
+    return True

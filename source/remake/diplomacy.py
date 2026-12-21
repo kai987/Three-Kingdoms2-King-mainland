@@ -139,6 +139,15 @@ def _rupture_now(state, pair):
             and state.extension.get(historical_campaigns.RECEIPTS, {}).get(historical_campaigns.ALLIANCE_ENDED) == state.turn)
 
 
+def active_conflicts(state):
+    active = {(march['owner'], march['target']) for march in state.extension['travel']['marches']
+              if march['kind'] == 'attack' and march['status'] == 'outbound'}
+    hostile_pairs = {(attacker, state.cities[key].owner) for attacker, key in active}
+    for attacker, campaign in defensive_coalitions.campaigns(state).items():
+        hostile_pairs.update((attacker, target) for target in campaign['targets'])
+    return active, hostile_pairs
+
+
 def battle_relations(game, state, battle):
     attackers = set(battle.get('extended', {}).get('coalition', {}).get('provisions', (battle['attacker'],)))
     defenders = {battle['defender']}
@@ -303,6 +312,7 @@ def command_options(game, state, owner):
                          for target, cities in sorted(by_owner.items())]
     result['can_command'] = bool(result['cities'] and result['targets'] and command_books.can_spend(state, owner, 'diplomacy')
                                  and owner not in state.extension['pending_succession'])
+    roads = None
     if modern(state) and owner == state.player:
         from . import diplomacy_envoys
         result.update(version=CURRENT, envoys=diplomacy_envoys.view(game, state, owner))
@@ -312,7 +322,14 @@ def command_options(game, state, owner):
             factor = gift_factor(state, owner, target['id'], score, strengths=strength)
             target['gift_minimums'] = {key: gift_minimum(key, factor, score, state) for key in LIMITS}
             target['gift_factor'] = factor
-        diplomacy_envoys.quotes(game, state, [city['id'] for city in result['cities']], result['targets'])
+        roads = diplomacy_envoys.quotes(game, state, [city['id'] for city in result['cities']], result['targets'])
+    if owner == state.player and result['cities']:
+        from . import friendly_trade
+        trades = friendly_trade.offers(game, state, owner, [row['id'] for row in result['cities']], by_owner, roads=roads)
+        for target in result['targets']:
+            if target['id'] in trades:
+                target['trade'] = trades[target['id']]
+                target['actions']['trade'] = True
     return result
 
 
@@ -557,7 +574,11 @@ def _attack_request_accepted(game, state, ally, target, score):
 
 def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=None):
     action = payload.get('action')
-    if type(action) is not str or action not in PARAMETERS or set(payload) != {'action','city','envoy','target'} | PARAMETERS[action]:
+    from . import friendly_trade
+    if type(action) is not str:
+        raise GameError('外交指令參數無效。')
+    fields = friendly_trade.FIELDS if action == 'trade' else PARAMETERS.get(action)
+    if fields is None or set(payload) != {'action','city','envoy','target'} | fields:
         raise GameError('外交指令參數無效。')
     city_id, target = payload['city'], payload['target']
     ai_turn = state.phase == 'ai' and owner != state.player
@@ -577,6 +598,12 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
     if ident not in available or not other:
         raise GameError('請選擇可行動的本城使者及仍有城池的勢力。')
     envoy = available[ident]
+    if action == 'trade':
+        command_books.require(state, owner, 'diplomacy')
+        friendly_trade.settle(game, state, city, target, payload)
+        command_books.spend(state, city, 'diplomacy')
+        state.extension['officer_actions'][str(ident)] = state.turn
+        return
     aid = {}
     if action == 'request_grain':
         from . import historical_campaigns

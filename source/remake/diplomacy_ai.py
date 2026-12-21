@@ -16,12 +16,12 @@ def _envoy_key(state, city, envoy):
     return (-(envoy['intellect'] + envoy['virtue']), officer.troops, city, ref_sort_key(envoy['id']))
 
 
-def _recent_order(state, owner, target, action):
-    return any(row['kind'] == 'diplomacy_result'
-               and row['turn'] > state.turn - REPEAT_TURNS
-               and row['factions'] == [owner, target]
-               and row['details']['action'] == action
-               for row in state.extension['events']['items'])
+def _recent_orders(state, owner):
+    # One read per proposal batch. Rebuild after any intervening action.
+    return {(row['factions'][1], row['details']['action'])
+            for row in state.extension['events']['items']
+            if row['kind'] == 'diplomacy_result' and row['turn'] > state.turn - REPEAT_TURNS
+            and row['factions'][0] == owner}
 
 
 def _frontiers(ai):
@@ -119,12 +119,7 @@ def orders(ai, owner):
     historical_opponents = {faction: {state.cities[key].owner for key in keys}
                             for faction, keys in historical_fronts.items()}
     powers = {faction: diplomacy.faction_power(state, owned) for faction, owned in holdings.items()}
-    active = {(march['owner'], march['target']) for march in state.extension['travel']['marches']
-              if march['kind'] == 'attack' and march['status'] == 'outbound'}
-    hostile_pairs = {(attacker, state.cities[key].owner) for attacker, key in active}
-    from .defensive_coalitions import campaigns
-    for attacker, campaign in campaigns(state).items():
-        hostile_pairs.update((attacker, target) for target in campaign['targets'])
+    active, hostile_pairs = diplomacy.active_conflicts(state)
     own_borders = border_owners.get(owner, set())
     discretionary = command_books.remaining(state, owner) > command_books.cost('diplomacy')
     proposals = []
@@ -139,13 +134,15 @@ def orders(ai, owner):
     friendly = diplomacy.friendly(state)
     strengths = (diplomacy.military_strengths(state)
                  if diplomacy.modern(state) and any(row['score'] == 0 for row in options['targets']) else {})
+    recent = _recent_orders(state, owner)
     for option in options['targets']:
         target, actions, score = option['id'], option['actions'], option['score']
+        if target not in own_borders and (recovering or not (actions['return_captives'] or actions['request_attack'])):
+            continue
         multiplier = diplomacy.gift_factor(state, owner, target, score, strengths=strengths)
         protected_front = (target in historical_opponents.get(owner, set())
                            or owner in historical_opponents.get(target, set()))
-        recent = lambda action: _recent_order(state, owner, target, action)
-        can_gift = actions['goodwill'] and discretionary and not recent('goodwill')
+        can_gift = actions['goodwill'] and discretionary and (target, 'goodwill') not in recent
         if recovering:
             if (discretionary and target in own_borders and not option['alliance']
                     and not protected_front and (owner, target) not in hostile_pairs
@@ -182,7 +179,7 @@ def orders(ai, owner):
                 add(1, target, 'surrender')
         if not discretionary:
             continue
-        if actions['request_attack'] and not recent('request_attack'):
+        if actions['request_attack'] and (target, 'request_attack') not in recent:
             attack_city = _request_target(ai, option, own_borders, active, holdings[target],
                                           historical_fronts.get(target, set()))
             if attack_city:

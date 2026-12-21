@@ -1202,6 +1202,12 @@ def run(campaign, state, payload):
             relief_done.add(city.owner)
             ai.grain_outlooks[city.owner] = outlook
             ai.economy_plans.pop(city.owner, None)
+            if outlook[1]:
+                from . import friendly_trade
+                if friendly_trade.emergency_purchase(ai, city.owner, outlook[1]):
+                    outlook = ai.grain_outlook(city.owner)
+                    if not command_books.can_spend(state, city.owner):
+                        continue
             if not ai.coordinated_transport and winter_weather.stage(state)>=5:
                 from . import winter_strategy
                 winter_strategy.prepare(ai,city.owner)

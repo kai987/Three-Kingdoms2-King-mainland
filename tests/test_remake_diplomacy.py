@@ -794,5 +794,180 @@ class CurrentDiplomacyTests(unittest.TestCase):
         self.assertTrue(command_books.can_depart(game.state, 'nanyang'))
 
 
+class FriendlyTradeTests(unittest.TestCase):
+    def setUp(self):
+        from remake.session import CampaignSession
+        self.session = CampaignSession([ROOT / 'game/data/campaigns/208-10.json'], record_journal=False)
+        self.session.command('new', dict(faction='shu', seed=2026, full_world=True), 0)
+        self.game = self.session.game
+        self.state = self.game.state
+
+    def quote(self, resource='grain', direction='buy'):
+        data = diplomacy.view(self.game, self.state)
+        target = next(t for t in data['targets'] if t['id'] == 'wu')
+        q = next(q for q in target['trade'] if q['resource'] == resource and q['direction'] == direction)
+        envoy = next(c['envoys'][0]['id'] for c in data['cities'] if c['id'] == q['city'])
+        return q, dict(action='trade', city=q['city'], envoy=envoy, target='wu', resource=resource,
+                       direction=direction, partner_city=q['partner_city'], rate=q['rate'], batches=1)
+
+    def check_transfer(self, resource, direction):
+        from remake import grain_market
+        q, order = self.quote(resource, direction)
+        before = command_books.remaining(self.state, 'shu')
+        keys = order['city'], order['partner_city']
+        def balances(state):
+            return [(state.cities[k].gold, state.cities[k].grain if resource == 'grain' else treasures.count(state, k))
+                    for k in keys]
+        prior = balances(self.state)
+        market = deepcopy(grain_market.row(self.state, keys[0]))
+        ledger = deepcopy(self.state.extension['treasury']['ledger'])
+        self.session.command('diplomacy', order, self.session.revision)
+        after = self.session.game.state
+        actual = balances(after)
+        sign = 1 if direction == 'buy' else -1
+        for i in range(2):
+            self.assertEqual(actual[i], (prior[i][0] - sign*q['rate'], prior[i][1] + sign*q['size']))
+            sign *= -1
+        self.assertEqual(market, grain_market.row(after, keys[0]))
+        self.assertEqual(ledger, after.extension['treasury']['ledger'])
+        self.assertEqual(command_books.remaining(after, 'shu'), before-command_books.cost('diplomacy'))
+        self.assertEqual(after.extension['officer_actions'][str(order['envoy'])], after.turn)
+        saved = self.session.export_save(compact=True)
+        with self.assertRaises(GameError):
+            self.session.command('diplomacy', order, self.session.revision)
+        self.assertEqual(self.session.export_save(compact=True), saved)
+        self.session.load_save(saved, self.session.revision)
+        self.assertEqual(balances(self.session.game.state), actual)
+
+    def test_purchase_and_restore_grain(self):
+        self.check_transfer('grain', 'buy')
+
+    def test_purchase_and_restore_treasure(self):
+        self.check_transfer('treasure', 'buy')
+
+    def test_sell_and_restore_treasure(self):
+        self.check_transfer('treasure', 'sell')
+
+    def test_sale_only_to_understocked_partner_with_cash(self):
+        from remake import friendly_trade
+        state = self.state
+        other = state.cities['chaisang']
+        other.grain = 0
+        other.gold = friendly_trade.CASH_FLOOR
+        def quotes():
+            return [q for q in friendly_trade.offers(self.game, state, 'shu', ['jiangxia'], ['wu']).get('wu', [])
+                    if q['resource'] == 'grain' and q['direction'] == 'sell' and q['partner_city'] == other.id]
+        self.assertFalse(quotes())
+        other.gold += 1000
+        q = quotes()[0]
+        self.assertLessEqual(q['rate']*q['maximum'], 1000)
+        envoy = diplomacy._envoys(state, state.cities['jiangxia'], self.game._march_ids(state))[0].runtime_id
+        order = dict(action='trade', city=q['city'], envoy=envoy, target='wu', resource='grain',
+                     direction='sell', partner_city=other.id, rate=q['rate'], batches=q['maximum'])
+        diplomacy.execute(self.game, state, order, 'shu')
+        self.assertEqual(other.grain, q['size']*q['maximum'])
+        self.assertGreaterEqual(other.gold, friendly_trade.CASH_FLOOR)
+
+    def test_reject_stale_rate_hostility_capacity_and_unreachable_counterparty_atomically(self):
+        from remake import public_granary
+        q, order = self.quote()
+        state = self.state
+        def reject(**fields):
+            before = digest(self.game.export_save())
+            with self.assertRaises(GameError):
+                diplomacy.execute(self.game, state, order | fields, 'shu')
+            self.assertEqual(digest(self.game.export_save()), before)
+        for value in (True, -1, 0, 1.5, q['maximum']+1):
+            reject(batches=value)
+        reject(rate=q['rate']-1)
+        reject(partner_city=q['city'])
+        reject(direction='unknown')
+        reject(resource='gold')
+        with patch.object(diplomacy, 'active_conflicts', return_value=(set(), {('wu', 'shu')})):
+            reject()
+        with patch.object(self.game, '_known_routes', return_value=[]):
+            reject()
+        with patch.object(public_granary, 'room', return_value=q['size']-1):
+            reject()
+        diplomacy._pool(state)['relations'][diplomacy._pair('shu','wu')] = 69
+        reject()
+
+    def test_ai_emergency_respects_player_and_invalidates_both_budgets(self):
+        from types import SimpleNamespace
+        from remake import friendly_trade, grain_market
+        state = self.state
+        state.phase = 'ai'
+        market = grain_market.row(state, 'jiangxia')
+        state.cities['jiangxia'].grain = 0
+        state.cities['jiangxia'].gold = 2000
+        ai = SimpleNamespace(state=state, game=self.game, economy_plans=dict(shu=1, wu=1),
+                             grain_outlooks=dict(shu=1, wu=1))
+        shortages = {'jiangxia': SimpleNamespace(zero_in=1, first_missing=1200)}
+        state.player = 'wu'
+        market['stock'] = 0
+        self.assertFalse(friendly_trade.emergency_purchase(ai, 'shu', shortages))
+        state.player = observer.SEAT
+        shortages['jiangxia'].zero_in = 0
+        market['stock'] = 1000
+        self.assertFalse(friendly_trade.emergency_purchase(ai, 'shu', shortages))
+        market['stock'] = 0
+        self.assertTrue(friendly_trade.emergency_purchase(ai, 'shu', shortages))
+        self.assertEqual(state.cities['jiangxia'].grain, 2000)
+        self.assertFalse(ai.economy_plans or ai.grain_outlooks)
+        self.assertFalse(friendly_trade.emergency_purchase(ai, 'shu', shortages))
+
+    def test_rejected_persuasion_leaves_roster_and_skips_world_reconciliation(self):
+        game, state = self.game, self.state
+        city = state.cities['jiangxia']
+        actor = city.roster.officer_ids[0]
+        target = state.cities['chaisang'].roster.officer_ids[0]
+        choice = dict(actor=actor, id=target, method='persuade_officer', chance=5)
+        with patch.object(type(state.rng), 'next', return_value=99), patch.object(game, '_reconcile_factions') as reconcile:
+            self.assertTrue(domestic._personnel(game, state, city, choice))
+            self.assertEqual(state.officers[target].faction_id, 'wu')
+            self.assertFalse(domestic.can_attempt(state, 'shu', target))
+            reconcile.assert_not_called()
+
+    def test_envoy_graph_and_equipment_views_do_not_leak_changes(self):
+        from remake import diplomacy_envoys, equipment
+        game, state = self.game, self.state
+        with game._strategy_routes():
+            with patch.object(diplomacy_envoys.route_hazards, '_python_route_allowed',
+                              wraps=diplomacy_envoys.route_hazards._python_route_allowed) as allowed:
+                first = diplomacy_envoys._roads(game, state)
+                calls = allowed.call_count
+                self.assertGreater(calls, 0)
+                self.assertIs(first, diplomacy_envoys._roads(game, state))
+                self.assertEqual(allowed.call_count, calls)
+                with patch.object(game, '_known_routes', return_value=[]):
+                    self.assertEqual(diplomacy_envoys._roads(game, state), {})
+        for field in ('source', 'signature'):
+            person = next(k for k, row in game.catalog.data['equipment_initial'].items() if row.get(field))
+            view = equipment.initial_view(game, person)
+            view['initial'][field].clear()
+            self.assertTrue(equipment.initial_view(game, person)['initial'][field])
+
+    def test_reconciliation_rechecks_new_owner_and_living_officers_in_same_turn(self):
+        class Roster(dict):
+            scans = 0
+            def items(self):
+                self.scans += 1
+                return super().items()
+        state = self.state
+        state.officers = Roster(state.officers)
+        self.game._reconcile_factions(state)
+        first = state.officers.scans
+        self.assertEqual(first, 1)
+        for city in state.cities.values():
+            if city.owner == 'shu':
+                city.owner = 'wu'
+        for person in state.officers.values():
+            if person.faction_id == 'shu':
+                person.alive = False
+        self.game._reconcile_factions(state)
+        self.assertIn('shu', state.extension['ended_factions'])
+        self.assertEqual(state.officers.scans, 2*first)
+
+
 if __name__ == '__main__':
     unittest.main()

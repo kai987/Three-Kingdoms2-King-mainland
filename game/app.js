@@ -800,6 +800,7 @@ function selectFaction(){
       <span>${escapeHtml(f.captain)} · ${escapeHtml(mapCityName(f.city))}</span>
     </span><span class="faction-choice-resources" data-faction-resources="${f.id}">${setupResourceSummary(f.id,option,true)}</span></span>
   </label>`).join('')}</div>
+  <p id="faction-empty" role="status" class="small" hidden>${battleText('查無勢力，按 Esc 清除搜尋。','該当する勢力がありません。Escで検索を解除できます。')}</p>
   <p id="setup-summary" class="small" aria-live="polite"></p>
   <details class="setup-options"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">進階設定與劇本資料</span><span data-locale-only="ja" data-l10n-native="ja">詳細設定・シナリオ資料</span></summary><p id="lifespan-help" class="small">${battleText('選「無」時，武將不會因年齡自然死亡。','「なし」では、武将は加齢による自然死を迎えません。')}</p><details class="difficulty-notes"><summary>游戏难度</summary><p class="small" id="difficulty-help">简单：较少进攻，使用普通攻击；普通：长期目标、双路协同；困难：更积极进攻、三路协同与完整计略评估。各档沿用相同的资源与战斗规则。</p></details>
   ${option.main_scenario?`<details class="scenario-notes"><summary>剧本资料与配置范围</summary>${scenarioKind}<p>${escapeHtml(option.main_scenario.summary)}</p>${scenarioExtra}<p>本作${option.cities}城改编，现有${option.configured}份完整属性。${option.main_scenario.virtue_default_policy?'部分德值按用户指定暂设60，人物库可查评分来源。':''}新年代的部分归属为前后快照推定，未确认者不自动入场。</p>${option.main_scenario.city_chronology_note?`<p class="small">${escapeHtml(option.main_scenario.city_chronology_note)}</p>`:''}${scenarioSource}</details>`:scenarioKind}
@@ -814,6 +815,15 @@ function selectFaction(){
    $('#library').disabled=true;renderMap();
   };
   const search=$('#faction-search');
+  search.onkeydown=event=>{
+   if(event.isComposing)return;
+   if(event.key==='Escape'&&search.value){
+    event.preventDefault();search.value='';search.oninput();
+   }else if(event.key==='ArrowDown'){
+    event.preventDefault();
+    document.querySelector('.choice-list .faction-choice:not([hidden]) input:checked')?.focus();
+   }
+  };
   search.oninput=()=>{
    const term=search.value.trim().toLowerCase().replace(/扶[余餘]/g,'夫餘');
    let count=0;
@@ -823,6 +833,7 @@ function selectFaction(){
     if(!node.hidden)count++;
    }
    $('#faction-count').textContent=String(count);
+   $('#faction-empty').hidden=count!==0;
    const visible=document.querySelector('.choice-list .faction-choice:not([hidden]) input');
    $('#begin').disabled=!visible;
    if(visible&&!document.querySelector('.choice-list .faction-choice:not([hidden]) input:checked')){
@@ -2750,7 +2761,7 @@ function renderCity(){
  const panels={
   city:owned?`${showVisits?threeVisitsPanel(visits):''}${view.catalog.city_development?`<button id="city-development">${cityCommandText('城池開發','都市の開発')}</button>`:''}${view.catalog.facilities?`<button id="city-civic">${cityCommandText('設施整備與防災','施設整備・防災')}</button>`:''}${view.catalog.domestic?`<button id="city-domestic">${cityCommandText('勢力內政委任','勢力の内政担当')}</button>`:''}<button id="recruit-officer" ${(!hasCommandBook('recruit_officer')&&!hasCommandBook('persuade_officer'))||!available.length||cityOccupancy(city)>=capacity()||city.gold<60?'disabled':''}>招募 / 劝降</button>${view.catalog.civil_staff?'<button id="civil-staff">地方文吏</button>':''}`:unavailable,
   army:owned?`<div class="action-pair"><button id="allocate" class="primary" ${!hasCommandBook('allocate')||!city.roster.officer_ids.some(i=>!marching().has(i))?'disabled':''}>编兵</button><button id="depart"${departUnavailable?'':' class="primary"'}>${departUnavailable?cityCommandText('查看行軍路線','行軍経路を確認'):'出征'}</button></div>${GameCommandBooks.activeAllocation(view,city.id)?`<button id="continue-allocation">${cityCommandText('繼續上次配兵','前回の編制を続ける')}</button>`:''}<div class="action-pair"><button id="transfer" ${!hasCommandBook('transfer')||!available.length?'disabled':''}>调动武将</button><button id="recruit" ${!hasCommandBook('recruit')||city.gold<20||city.grain<(view.catalog.rules?.recruit_grain_per_100??30)?'disabled':''}>征募预备兵</button></div>`:unavailable,
-  warehouse:owned?`${view.catalog.treasury?`<button id="city-treasury">${cityCommandText('寶庫與賞賜','宝庫・褒美')}</button>`:''}${view.catalog.domestic?'<button id="city-logistics">前線支援</button>':''}`:unavailable,
+  warehouse:owned?`${view.catalog.diplomacy?.targets.some(t=>t.trade?.some(q=>q.city===city.id))?`<button id="city-trade" aria-controls="dialog">${cityCommandText('友好貿易','友好交易')}</button>`:''}${view.catalog.treasury?`<button id="city-treasury">${cityCommandText('寶庫與賞賜','宝庫・褒美')}</button>`:''}${view.catalog.domestic?'<button id="city-logistics">前線支援</button>':''}`:unavailable,
   town:owned?view.catalog.facilities?`<button id="city-facilities">${cityCommandText('進入城內設施','町の施設へ')}</button>`:`<p class="small">${cityCommandText('本城的設施資料尚未提供。','この都市の施設情報は未登録です。')}</p>`:unavailable
  };
  $('#inspector').innerHTML=`<div class="inspector-heading"><h2>${escapeHtml(cityName(city.id))}</h2><span class="owner">${factionIdentityHtml(city.owner)}</span></div>
@@ -2775,6 +2786,7 @@ function renderCity(){
   $('#observer-return').onclick=()=>command('observer_control',{faction:'observer'});
  }
  bindCityCommandGroups(city);
+ if($('#city-trade'))$('#city-trade').onclick=()=>diplomacyInterface()?.open({tradeCity:city.id});
  if($('#disaster-advice'))$('#disaster-advice').onclick=showDisasterAdvice;
  bindCityGrainWarning($('#inspector'));
  const visitButton=showVisits&&$('#visit-zhuge-liang');
@@ -4376,6 +4388,16 @@ function showLoadDialog(){
 $('#load').onclick=showLoadDialog;
 const utilityMenu=$('#utility-menu'),utilityTrigger=utilityMenu?.querySelector?.('summary');
 if(utilityTrigger&&utilityMenu.addEventListener){
+ utilityMenu.addEventListener('keydown',event=>{
+  if(!utilityMenu.open||event.target.closest('select')||!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
+  const items=[...utilityMenu.querySelectorAll('.utility-panel button:enabled')].filter(el=>el.getClientRects().length);
+  if(!items.length)return;
+  event.preventDefault();
+  const at=items.indexOf(event.target);
+  const next=event.key==='Home'?0:event.key==='End'?items.length-1:
+   event.key==='ArrowUp'?(at<=0?items.length-1:at-1):(at+1)%items.length;
+  items[next].focus();
+ });
  utilityMenu.addEventListener('click',event=>{const button=event.target.closest('button');if(button&&!button.disabled)utilityMenu.removeAttribute('open');});
  document.addEventListener('pointerdown',event=>{if(utilityMenu.open&&!utilityMenu.contains(event.target))utilityMenu.removeAttribute('open');});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&utilityMenu.open){utilityMenu.removeAttribute('open');utilityTrigger.focus();event.preventDefault();}});

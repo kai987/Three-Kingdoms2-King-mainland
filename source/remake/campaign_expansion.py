@@ -1247,11 +1247,20 @@ class ExpandedCampaign:
     def _reconcile_factions(self,state,*,declined_recruit=None):
         from . import dated_events, diplomacy, succession
         x=state.extension
+        # A succession can recruit a free nominee and an elimination can
+        # neutralize cities. Neither moves a member to another pending faction.
+        # Rebuild on EVERY call, including a second action in this same turn.
+        rosters, holdings = {}, {}
+        for ident, officer in state.officers.items():
+            if officer.alive:
+                rosters.setdefault(officer.faction_id, []).append(ident)
+        for city in state.cities.values():
+            holdings.setdefault(city.owner, []).append(city)
         for faction in sorted(self.catalog.factions):
             if dated_events.dormant(self.catalog,state,faction):
                 continue
-            alive=[i for i,o in state.officers.items() if o.alive and o.faction_id==faction]
-            cities=[c for c in state.cities.values() if c.owner==faction]
+            alive = rosters.get(faction, [])
+            cities = holdings.get(faction, [])
             previous=x['leaders'].get(faction)
             heir=None
             if cities and previous not in alive:

@@ -41,8 +41,16 @@ def _officer_cities(game, state):
 
 
 def _roads(game, state):
+    routes = game._known_routes(state)
+    phase = getattr(game, '_ai_routes', None)
+    # _known_routes retains the dated, discovered and passable list during
+    # an AI phase. Any closure, ice or discovery yields a different list.
+    cache = phase[1] if phase and phase[0] is game.catalog.data else None
+    key = ('envoy_roads', id(routes))
+    if cache is not None and key in cache:
+        return cache[key]
     incoming = {}
-    for edge in game._known_routes(state):
+    for edge in routes:
         a, b = edge['from'], edge['to']
         if a not in state.cities or b not in state.cities:
             continue
@@ -50,6 +58,8 @@ def _roads(game, state):
         for start, end in ((a, b), (b, a)):
             if route_hazards._python_route_allowed(game.catalog.data, edge, start, end):
                 incoming.setdefault(end, []).append((start, distance))
+    if cache is not None:
+        cache[key] = incoming
     return incoming
 
 
@@ -91,6 +101,7 @@ def quotes(game, state, cities, targets):
             origin: dict(city=court, days=_days(game, distance))
             for origin, distance in distances.items()
         }
+    return incoming
 
 
 def _stock(state, city, resource):

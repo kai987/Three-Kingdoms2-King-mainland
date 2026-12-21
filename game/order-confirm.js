@@ -41,6 +41,16 @@
   }
   if(kind==='field_response'&&payload.action==='repair')action+=' · '+view.catalog.map_field.price+' 金';
   if(kind==='diplomacy')action=root.GameDiplomacy?.actionName(payload.action,locale)||action;
+  if(kind==='diplomacy'&&payload.action==='trade'){
+   const partner=view.catalog.diplomacy.targets.find(t=>t.id===payload.target);
+   const quote=partner?.trade?.find(q=>q.city===id&&q.partner_city===payload.partner_city&&
+    q.resource===payload.resource&&q.direction===payload.direction&&q.rate===payload.rate);
+   if(!quote||!Number.isSafeInteger(payload.batches)||payload.batches<1||payload.batches>quote.maximum)throw Error(choose(locale,'報價已變更，請重新確認。','提示価格が変わりました。再度確認してください。'));
+   const market=options.cityName?.(quote.partner_city)||quote.partner_city;
+   const side=quote.direction==='buy'?choose(locale,'買入','購入'):choose(locale,'賣出','売却');
+   const item=quote.resource==='grain'?'兵糧':choose(locale,'寶物','宝');
+   action=`${options.translate?.(market,locale)||market} · ${side}${item} ${quote.size*payload.batches} ／ ${quote.rate*payload.batches} 金`;
+  }
   if(kind==='allocate'&&Array.isArray(payload.allocations)){
    allocation_count=payload.allocations.length;
    allocation_delta=payload.allocations.reduce((sum,row)=>sum+row.troops-(view.game.officers?.[row.officer]?.troops??0),0);

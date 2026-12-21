@@ -88,7 +88,15 @@ def build_initials(people, original_records, appearance_profiles=None):
 
 def _initial(game, officer):
     initials = game.catalog.data.get('equipment_initial', {})
-    value = deepcopy(initials[officer.person_id]) if officer.person_id in initials else _normal(officer.profile)
+    if officer.person_id in initials:
+        # validate() restricts these two nested records to scalar fields.
+        # Keep every view independently mutable, including provenance.
+        value = initials[officer.person_id].copy()
+        for field in ('source', 'signature'):
+            if value.get(field) is not None:
+                value[field] = value[field].copy()
+    else:
+        value = _normal(officer.profile)
     item('weapon',value['weapon_id']);item('armor',value['armor_id'])
     return value
 

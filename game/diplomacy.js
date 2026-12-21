@@ -8,6 +8,7 @@
  };
  const actions={
   goodwill:{name:['親善','親善'],note:['派使節送出資金、兵糧或寶物，改善兩勢力的外交感情。','使者が資金・兵糧・宝を贈り、両勢力の外交感情を改善します。']},
+  trade:{name:['友好貿易','友好交易'],note:['友好以上且商路暢通時可即時交割。對方會保留口糧與軍需，只列出有供需的報價。','友好以上で交易路があれば即時に決済します。相手の食糧・軍需の備蓄を除き、取引可能な条件だけを表示します。']},
   alliance:{name:['同盟','同盟'],note:['外交感情須達平常。盟友互不攻擊，部隊可通過同盟領地。','外交感情が平常以上で締結できます。同盟中は互いに攻撃せず、同盟領を通過できます。']},
   return_captives:{name:['歸還俘虜','捕虜返還'],note:['請對方交還被俘的本勢力武將。','相手勢力に捕らわれた自勢力の武将の返還を求めます。']},
   request_attack:{name:['請求攻擊','攻撃要請'],note:['可請求友好以上的同盟勢力攻打第三方據點，部隊按行軍規則出陣。','友好以上の同盟勢力に第三勢力の拠点への攻撃を要請します。部隊は行軍ルールに従って出陣します。']},
@@ -56,10 +57,26 @@
    text('史實同盟','史実同盟'):text(`剩餘 ${target.alliance.turns} 旬`,`残り ${target.alliance.turns} 旬`);
   const envoyLabel=envoy=>`${translate(envoy.name)} · 知 ${envoy.intellect} · ${text('德','徳')} ${envoy.virtue}`;
   const native=value=>`<span data-l10n-native="${locale()}">${escape(value)}</span>`;
+  const dealName=q=>text(q.direction==='buy'?'買入':'賣出',q.direction==='buy'?'購入':'売却')+' · '+text(...resources[q.resource]);
+  const dealKey=q=>[q.direction,q.resource].join('-');
+  function tradeSummary(q,lots){
+   const amount=q.size*lots,price=q.rate*lots;
+   return `${translate(cityName(q.partner_city))} · ${dealName(q)} ${amount.toLocaleString(locale())} ／ ${price.toLocaleString(locale())} 金`;
+  }
   function selection(){
    const current=data(),draft=active.draft;
-   const city=find(current.cities,draft.city)||current.cities[0];
-   const target=find(current.targets,draft.target)||current.targets[0];
+   const trading=draft.action==='trade';
+   const partners=trading?current.targets.filter(t=>t.trade?.length):current.targets;
+   const target=find(partners,draft.target)||partners.find(t=>t.trade?.some(q=>q.city===draft.city))||partners[0];
+   const cities=trading?current.cities.filter(c=>target?.trade.some(q=>q.city===c.id)):current.cities;
+   const city=find(cities,draft.city)||cities[0];
+   const offers=trading?(target?.trade||[]).filter(q=>q.city===city?.id):[];
+   const deals=new Map(offers.map(q=>[dealKey(q),dealName(q)]));
+   if(!deals.has(draft.deal))draft.deal=deals.keys().next().value;
+   const markets=offers.filter(q=>dealKey(q)===draft.deal).sort((a,b)=>
+    (a.direction==='buy'?a.rate-b.rate:b.rate-a.rate)||b.maximum-a.maximum);
+   const quote=markets.find(q=>q.partner_city===draft.market)||markets[0];
+   draft.market=quote?.partner_city;
    const envoys=[...(city?.envoys||[])].sort((a,b)=>
     (b.intellect+b.virtue)-(a.intellect+a.virtue)||b.virtue-a.virtue);
    const envoy=find(envoys,draft.envoy)||envoys[0];
@@ -72,7 +89,7 @@
    const maximum=city?.limits?.[draft.resource]??0;
    const minimum=target?.gift_minimums?.[draft.resource]??1;
    const route=target?.goodwill_routes?.[city?.id];
-   return {current,draft,city,target,envoys,envoy,captives,prisoner,attackCities,attackCity,aidCities,aidCity,maximum,minimum,route};
+   return {current,draft,city,target,partners,cities,deals,markets,quote,envoys,envoy,captives,prisoner,attackCities,attackCity,aidCities,aidCity,maximum,minimum,route};
   }
   function payload(row){
    const {current,draft,city,target,envoy,prisoner,attackCity,aidCity,maximum,minimum,route}=row;
@@ -82,6 +99,11 @@
     case 'goodwill':{
      const amount=bounded(draft.amount,maximum);
      return amount>=minimum&&(!modern()||route)?{...commandData,resource:draft.resource,amount}:null;
+    }
+    case 'trade':{
+     const q=row.quote,batches=Number(draft.lots);
+     if(!q||!Number.isSafeInteger(batches)||batches<1||batches>q.maximum)return null;
+     return {...commandData,resource:q.resource,direction:q.direction,partner_city:q.partner_city,rate:q.rate,batches};
     }
     case 'alliance':return {...commandData,duration:bounded(draft.duration,current.max_turns,1)};
     case 'return_captives':return prisoner?{...commandData,prisoner:prisoner.id}:null;
@@ -114,6 +136,17 @@
      return `<div class="diplomacy-fields">${field('diplomacy-resource',text('贈禮種類','贈り物の種類'),draft.resource,Object.entries(resources).map(([id,name])=>[id,text(...name)]))}
       ${number('diplomacy-amount',text(`贈禮數量（最多 ${maximum}）`,`贈る量（最大 ${maximum}）`),bounded(draft.amount,maximum,minimum),minimum,maximum)}</div>`+
       (modern()?`<p class="small" data-goodwill-journey>${escape(journey)} ${escape(terms)}</p>`:'');
+    }
+    case 'trade':{
+     const q=row.quote;
+     if(!q)return `<p role="status" class="trade-empty">${text('目前沒有可成交的報價。可先以親善改善關係，並確認使節、資金、庫存與通路。','現在取引できる相手がいません。親善で関係を改善し、使者・資金・在庫・経路を確認してください。')}</p>`;
+     const lots=Number(draft.lots);
+     return `<div class="diplomacy-fields trade-fields">
+      ${field('diplomacy-deal',text('交易項目','取引内容'),draft.deal,[...row.deals])}
+      ${field('diplomacy-market',text('對方城池 · 單價','相手の都市・単価'),draft.market,row.markets.map(m=>[m.partner_city,`${translate(cityName(m.partner_city))} · ${m.rate} 金`]))}
+      ${number('diplomacy-lots',text(`批數（最多 ${q.maximum}）`,`口数（最大 ${q.maximum}）`),Number.isSafeInteger(lots)?lots:1,1,q.maximum)}
+      <p class="trade-unit">${text('每批','1口')}　${text(...resources[q.resource])} ${q.size} ／ ${q.rate} 金</p>
+     </div>`;
     }
     case 'alliance':
      return number('diplomacy-duration',text(`同盟期間（最多 ${current.max_turns} 旬／24 個月）`,`同盟期間（最大 ${current.max_turns} 旬／24か月）`),
@@ -150,7 +183,7 @@
     ?text('外交感情須達普通。盟友互不攻擊，部隊可通過同盟領地。',
           '外交感情が普通以上で締結できます。同盟中は互いに攻撃せず、同盟領を通過できます。')
     :text(...action.note);
-   const feedback=active.result==='sent'?text('使節已出發，抵達後結算親善。','使者を派遣しました。到着後に親善を処理します。'):
+   const feedback=active.receipt?text('成交　','成立　')+tradeSummary(active.receipt,active.receipt.batches):active.result==='sent'?text('使節已出發，抵達後結算親善。','使者を派遣しました。到着後に親善を処理します。'):
     active.result==='done'?text('外交指令已執行。詳情請查看戰報。','外交指令を実行しました。詳しい結果は報告を確認してください。'):
     active.result==='blocked'?text('外交指令未執行。','外交指令は実行されませんでした。'):'';
    const body=`<section data-diplomacy-dialog data-l10n-native="${locale()}">
@@ -158,9 +191,9 @@
     ${pendingEnvoys(current.envoys)}
     ${target?`<p class="small" data-diplomacy-stage="${escape(target.stage)}">${text('外交感情','外交感情')} · <strong>${escape(stage(target))}</strong>　${text('同盟','同盟')} · ${escape(alliance(target))}</p>`:''}
     <div class="diplomacy-fields">
-     ${field('diplomacy-target',text('交涉勢力','交渉相手'),target?.id,current.targets.map(row=>[row.id,translate(factionName(row.id))]))}
+     ${field('diplomacy-target',text('交涉勢力','交渉相手'),target?.id,row.partners.map(t=>[t.id,translate(factionName(t.id))+' · '+stage(t)]))}
      ${field('diplomacy-action',text('外交指令','外交指令'),draft.action,Object.entries(actions).map(([id,item])=>[id,text(...item.name)]))}
-     ${field('diplomacy-city',text('派出城池','派遣元の都市'),city?.id,current.cities.map(row=>[row.id,translate(cityName(row.id))]))}
+     ${field('diplomacy-city',text('派出城池','派遣元の都市'),city?.id,row.cities.map(c=>[c.id,translate(cityName(c.id))]))}
      ${field('diplomacy-envoy',text('使節武將','使者の武将'),envoy?.id,envoys.map(row=>[row.id,envoyLabel(row)]))}
     </div>
     ${extra(row)}
@@ -170,13 +203,20 @@
     ${books?.html(getView(),{kind:'diplomacy',locale:locale()})||''}
     ${feedback?`<p class="small" role="status">${escape(feedback)}</p>`:''}
    </section>`;
-   openDialog('外交',body,`<button type="button" data-cancel>${native(text('關閉','閉じる'))}</button><button type="button" id="diplomacy-submit" class="primary" ${usable(row)?'':'disabled'}>${native(text(...action.name))}</button>`);
+   const total=row.quote?`<output id="trade-total" data-l10n-native="${locale()}" for="diplomacy-lots" aria-live="polite">${escape(tradeSummary(row.quote,Number(draft.lots)))}</output>`:'';
+   openDialog('外交',body,`${total}<button type="button" data-cancel>${native(text('關閉','閉じる'))}</button><button type="button" id="diplomacy-submit" class="primary" ${usable(row)?'':'disabled'}>${native(text(...action.name))}</button>`);
    if(!showing())return;
    const relationsElement=dialog.querySelector('[data-diplomacy-relations]');
    if(relationsElement)relationsElement.open=!!relationsOpen;
-   for(const [id,key] of [['target','target'],['action','action'],['city','city'],['envoy','envoy'],['resource','resource'],['prisoner','prisoner'],['attack-city','attack_city'],['aid-city','aid_city']]){
+   for(const [id,key] of [['target','target'],['action','action'],['city','city'],['envoy','envoy'],['resource','resource'],['prisoner','prisoner'],['attack-city','attack_city'],['aid-city','aid_city'],['market','market'],['deal','deal']]){
     const input=query('diplomacy-'+id);
-    if(input)input.onchange=()=>{draft[key]=input.value;active.result=null;render();};
+    if(input)input.onchange=()=>{
+     draft[key]=input.value;
+     if(key!=='envoy')draft.lots=1;
+     if(key==='deal'||key==='target'||key==='city')draft.market=null;
+     active.result=active.receipt=null;
+     render();
+    };
    }
    for(const [key,min,max] of [['amount',row.minimum,row.maximum],['duration',1,current.max_turns]]){
     const input=query('diplomacy-'+key);
@@ -188,6 +228,14 @@
     };
     input.onblur=()=>{draft[key]=bounded(input.value,max,min);input.value=String(draft[key]);};
    }
+   const lots=query('diplomacy-lots');
+   if(lots)lots.oninput=()=>{
+    draft.lots=lots.value;
+    const valid=payload(row);
+    query('trade-total').textContent=valid?tradeSummary(row.quote,valid.batches):
+     text(`請輸入 1 至 ${row.quote.maximum} 的整數。`,`1～${row.quote.maximum}の整数を入力してください。`);
+    query('diplomacy-submit').disabled=!usable(row);
+   };
    query('diplomacy-submit').onclick=submit;
    i18n?.apply?.();
    if(focused)query(focused)?.focus?.({preventScroll:true});
@@ -203,15 +251,17 @@
    let done=false;
    try{done=await command('diplomacy',draft)===true;}catch{}finally{pending=false;}
    if(active===token&&showing()&&active.identity===identity()){
+    active.receipt=done&&row.quote?{...row.quote,batches:draft.batches}:null;
+    active.draft.lots=1;
     active.result=done?(modern()&&draft.action==='goodwill'?'sent':'done'):'blocked';
     render();
    }
    return done;
   }
-  function open({aidCity}={}){
+  function open({aidCity,tradeCity}={}){
    if(!canOpen()||pending)return false;
    const target=aidCity?data().targets.find(row=>row.actions?.request_grain):null;
-   active={identity:identity(),draft:{action:aidCity?'request_grain':'goodwill',target:target?.id,
+   active={identity:identity(),draft:{action:tradeCity?'trade':aidCity?'request_grain':'goodwill',target:target?.id,city:tradeCity,lots:1,
     aid_city:aidCity,resource:'gold',amount:1,duration:data().max_turns}};
    render();
    return showing();

@@ -66,6 +66,26 @@ async function test(){
  assert.match(current.body,/襄陽 · 糧 2400/);
  assert.match(current.body,/第 4 次求援.*低於友好/);
  await command({action:'request_grain',aid_city:'xiangyang'});
+ target.actions.trade=true;
+ target.trade=[{city:'chengdu',partner_city:'xiangyang',direction:'buy',resource:'grain',size:1000,rate:11,maximum:4}];
+ select('action','trade');
+ assert.match(current.actions,/襄陽 · 買入 · 兵糧 1,000 ／ 11 金/);
+ for(const lots of ['','1.5','-1','5']){
+  input('lots',lots);
+  assert(element('submit').disabled);
+ }
+ input('lots','3');
+ assert.match(nodes.get('trade-total').textContent,/3,000 ／ 33 金/);
+ const purchase={action:'trade',resource:'grain',direction:'buy',batches:3,partner_city:'xiangyang',rate:11};
+ assert.match(orders.quote(view,'diplomacy',{...purchase,city:'chengdu',target:'wu'},{
+  books:{cost:()=>1},locale:'ja',cityName:key=>key==='chengdu'?'成都':'襄陽'
+ }).message,/襄陽 · 購入兵糧 3000 ／ 33 金/);
+ await command(purchase);
+ assert.match(current.body,/成交.*襄陽.*3,000 ／ 33 金/);
+ target.trade=[];
+ select('action','trade');
+ assert(element('submit').disabled);
+ assert.match(current.body,/目前沒有可成交的報價/);
  select('action','surrender');await command({action:'surrender'});
  target.actions.surrender=false;
  const submitted=submissions.length;
@@ -87,6 +107,6 @@ async function test(){
  view.game.player='observer';
  assert(!ui.canOpen());assert(!ui.open());assert.equal(await element('submit').onclick(),false);
  ui.dispose();assert.equal(listeners.size,0);
- console.log('diplomacy UI: bilingual stage and alliance, all six canonical payloads, live eligibility and command-book guards passed');
+ console.log('diplomacy UI: bilingual stage and alliance, seven commands including friendly trade, live eligibility and command-book guards passed');
 }
 test().catch(error=>{console.error(error);process.exitCode=1;});

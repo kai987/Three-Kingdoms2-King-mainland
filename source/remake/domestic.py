@@ -696,7 +696,9 @@ def _personnel(game, state, city, choice=None):
             _refresh_faction_offices(game, state, city.owner)
     else:
         game._attempt_defection(state, city, actor, choice['id'])
-        game._reconcile_factions(state)
+        # Refusal spends the order but never changes allegiance or rosters.
+        if state.officers[choice['id']].faction_id == city.owner:
+            game._reconcile_factions(state)
     success = state.officers[choice['id']].faction_id == city.owner
     attempts = _pool(state)['attempts'].setdefault(city.owner, {})
     attempts[str(choice['id'])] = dict(turn=state.turn,
