@@ -1,0 +1,25 @@
+{"output": "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/web", "files": 5760, "bytes": 814384349, "commit": "84f3756e2965d7460f9a90205a78b7b3022a7272", "content_sha256": "b670583ec58dcda1e18064fff1e87948c98ad38d795f3b67ca59f75b052d30f7"}
+Kai 1370 required code points, 1371 matching non-space entries
+Inscription 22 required code points, 481 matching non-space entries
+十月上 matched reviewed outlines
+game/assets/court-inscription.woff: OK
+game/assets/court-kai.woff: OK
+Court-Inscription-Regular.ttf: OK
+Court-Kai-Regular.ttf: OK
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+civil portraits: three128x160 variants, original hashes/geometry/ink/palette, fixedclerkIDs, allportraitsurfaces, snapshotfallback, locale/escaping and read-only state passed
+  ✓  2 [desktop-chromium] › docs/verification/court-kai/kai.spec.mjs:3:1 › name stamps, textured plates and live language changes (13.4s)
+  ✓  1 [touch-chromium] › docs/verification/court-kai/kai.spec.mjs:3:1 › name stamps, textured plates and live language changes (13.6s)
+  2 passed (14.7s)
+  ✓  2 [desktop-chromium] › docs/verification/court-mirror/mirror.spec.mjs:3:1 › mirror artwork, scalloped return and unchanged navigation (12.5s)
+  ✓  1 [touch-chromium] › docs/verification/court-mirror/mirror.spec.mjs:3:1 › mirror artwork, scalloped return and unchanged navigation (12.5s)
+  2 passed (13.5s)
+  ✓  1 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:4:1 › reference framing, toolbar balances and army commands (13.5s)
+  ✓  2 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:81:1 › Chibi link loads the plates, selects Wu and keeps ruler identity (7.5s)
+  2 passed (21.8s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:4663:1 › succession updates live faction names and ruler portraits while historical previews and saves stay intact (24.8s)
+  1 passed (25.8s)
+} [ '94ae671ae35929dc90cec4e26ceb685da5a8e2d1' ] bad 0 unlinked 0
+bad size 0
+screens 135 matched layers 2870 mismatches 0 []
+boards 135 issues 0

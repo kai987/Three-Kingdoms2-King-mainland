@@ -30,7 +30,7 @@ document.addEventListener('game-language-change',()=>{
  disasterMap?.refresh();
  mapTopics?.language(GameI18n.locale);
 });
-const difficultyName=id=>({easy:'简单',normal:'普通',hard:'困难'}[id]||'普通');
+const difficultyName=id=>({easy:'初級',normal:'中級',hard:'上級'}[id]||'中級');
 const $=s=>document.querySelector(s), dialog=$('#dialog'),survivorPreviews=new WeakMap();
 const shownRecruitOffers=new WeakSet();
 const gameAudio=GameAudio.page();
@@ -2731,9 +2731,9 @@ function factionIdentityHtml(owner){
  const row=view.catalog.factions?.find(f=>f.id===owner);
  const face=row?.ruler_person_id&&typeof GamePortraits!=='undefined'?GamePortraits.html(row.ruler_person_id,row.captain||'',{size:'detail'}):'';
  const label=faction(owner);
- // Use the seal face only for complete names, including both locale spellings.
- const engraved=/^[丕东丞主令仮传何假備傳公关军刘劉卓印史司吕君吳吴呂呉堅士备孙孫宋尚巾布帝延张張想懿操昭晉晋曹术权東権權汉漢炎王璋相禅禪策紹绍羽董蜀術表袁角記记超軍进進關馬马魏魯鲁黃黄]+$/u.test(label);
- return `<span class="faction-ruler-identity" data-current-faction="${escapeHtml(owner)}">${face}<span data-current-faction-label${engraved?' data-miu':''}>${escapeHtml(label)}</span></span>`;
+ // Keep country titles separate from the current ruler's personal mark.
+ const personal=face&&row.captain&&label===row.captain;
+ return `<span class="faction-ruler-identity" data-current-faction="${escapeHtml(owner)}">${face}<span data-current-faction-label${personal?' data-personal-label':''}>${escapeHtml(label)}</span></span>`;
 }
 function allocationCompatibilityNotice(){
  if(typeof GameCommandBooks!=='undefined'&&GameCommandBooks.allocationSupported(view))return '';

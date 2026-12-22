@@ -137,7 +137,11 @@
    const alt=available?`${name}${text('的肖像','の肖像')}`:`${name} · ${missing}`;
    const image=available?`<img data-portrait-image src="${escape(imageUrl(asset.path))}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async" draggable="false">`:
     `<span class="portrait-placeholder" role="img" aria-label="${escape(alt)}"><span aria-hidden="true">？</span></span>`;
-   return `<span class="portrait-frame">${image}</span>${source?`<span class="portrait-source" data-l10n-native="${locale()}">${escape(available?description(row,asset):missing)}</span>`:''}`;
+   // The frame is rebuilt on locale changes and image failures. Never stamp a placeholder.
+   const stamp=available&&(size==='detail'||size==='duel')?name.replace(/\s+/gu,''):'';
+   const mark=stamp?
+    `<span aria-hidden="true" class="portrait-seal${Array.from(stamp).length>3?' long-name':''}"><span>${escape(stamp)}</span></span>`:'';
+   return `<span class="portrait-frame">${image}${mark}</span>${source?`<span class="portrait-source" data-l10n-native="${locale()}">${escape(available?description(row,asset):missing)}</span>`:''}`;
   }
   function html(id,name,{size='roster',source=false}={}){
    if(!SIZES.has(size))size='roster';

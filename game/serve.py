@@ -1117,6 +1117,11 @@ def main():
               '/assets/map-western-range.png': ('assets/map-western-range.png', 'image/png'),
               '/assets/city-positions.json': ('assets/city-positions.json', 'application/json; charset=utf-8'),
               '/assets/officer-biographies.json': ('assets/officer-biographies.json', 'application/json; charset=utf-8'),
+              '/assets/controls/jade.svg': ('assets/controls/jade.svg', 'image/svg+xml'),
+              '/assets/controls/difficulty.svg': ('assets/controls/difficulty.svg', 'image/svg+xml'),
+              '/assets/controls/hammered.png': ('assets/controls/hammered.png', 'image/png'),
+              '/assets/court-kai.woff': ('assets/court-kai.woff', 'font/woff'),
+              '/assets/court-inscription.woff': ('assets/court-inscription.woff', 'font/woff'),
               '/assets/court-miu.woff': ('assets/court-miu.woff', 'font/woff'),
               '/assets/unifont.woff': ('assets/unifont.woff', 'font/woff')}
     static.update(portrait_static_assets())

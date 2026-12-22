@@ -5,7 +5,18 @@
  font-display:swap;
  font-weight:400
 }
+@font-face{
+ font-family:"Court Kai";
+ src:url("assets/court-kai.woff") format("woff");
+ font-display:swap
+}
+@font-face{
+ font-family:"Court Inscription";
+ src:url("assets/court-inscription.woff") format("woff");
+ font-display:swap
+}
 :root{
+ --court-title:"Court Inscription",var(--brush);
  --song:'Songti TC','Songti SC','Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK TC',serif;
  --brush:'Kaiti TC','STKaiti','BiauKai','Yu Mincho',var(--song);
  --brass:#bc995e;--ivory:#f9e9c4;--pale:#edcc87;
@@ -531,7 +542,7 @@ html:lang(ja){
  --song:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP","MS PMincho",serif;
  --brush:var(--song);--display:var(--song);--ui:var(--song)
 }
-html:lang(ja) body :where(*):not(.loading-cover-name,.loading-cover-number){
+html:lang(ja) body :where(*):not(.loading-cover-name,.loading-cover-number,.portrait-seal,.portrait-seal *){
  font-family:var(--song)!important
 }
 .court-chapter b small{font-size:.62em;letter-spacing:.03em;color:#ffe6ad;padding:1px 3px;border:1px solid #b87346;background:#6d2e18;vertical-align:middle}
@@ -798,11 +809,6 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
   inset:auto 6px 7px auto;writing-mode:vertical-rl;background:#500f06;color:#ffbc79;
   font-size:15px;padding:3px;max-height:85%;overflow-wrap:anywhere;border:1px solid #ad5027
  }
- #inspector .court-city .owner:has(.portrait-frame) [data-miu]{
-  font:400 clamp(16px,1.17vw,21px)/1.04 "Court Miu",var(--song);
-  text-orientation:upright;letter-spacing:0;font-synthesis:none;color:#ff885a;
-  border-color:#e44a21;border-radius:4px;background:#350905;text-shadow:none
- }
  #inspector .court-city~.city-command-overview{margin:0}
  #inspector .court-city~#disaster-advice{min-height:38px;padding-block:3px}
  body #inspector .court-orders button{font-size:clamp(18px,min(1.55vw,2.7vh),29px);padding:4px 1px}
@@ -965,6 +971,14 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
    --finish:var(--court-gilt);--metal:var(--bright-rim);--letter:#201606;
    text-shadow:0 1px 1px #fffa;box-shadow:inset 0 0 6px #6b411955,0 2px 6px #0005
   }
+  &:lang(zh-Hant){font-family:var(--court-title);font-weight:400;font-synthesis:none}
+  &:is(.city-command-panel.actions button):enabled:not([aria-selected=true],[aria-pressed=true],:has(img,svg,.portrait-frame)){
+   background:transparent;border:1px solid transparent;
+   border-image:url("assets/controls/jade.svg") 12 fill / 9px;
+   color:#faeac9;box-shadow:none;
+   &:is(:hover,:focus-visible){filter:brightness(1.35);color:#ffdf94}
+   &:active{filter:brightness(.86)}
+  }
   &:disabled{--metal:var(--muted-rim);filter:grayscale(.65);opacity:.62;cursor:not-allowed}
   &:active:enabled{box-shadow:inset 0 3px 10px #170f06a8;filter:brightness(.88)}
   &:focus-visible{outline:2px solid #ffe6a0;outline-offset:-5px}
@@ -1046,7 +1060,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible){
   --plate:url("assets/controls/main-selected.svg")
  }
- body #inspector.setup-menu>.actions #begin{--plate:url("assets/controls/start-selected.svg")}
+ body #inspector.setup-menu>.actions #begin{--plate:url("assets/controls/start-selected.svg");--foil:none}
  body #inspector #city-command-footer #end-turn{--plate:url("assets/controls/turn-selected.svg")}
  body #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
  body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible),
@@ -1054,7 +1068,8 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  body #inspector #city-command-footer #end-turn:not([hidden]){
   border-image:none;border-color:transparent;border-radius:0;
   background:var(--plate) center / 100% 100% no-repeat border-box,
-    var(--court-gilt);
+    var(--foil,url("assets/controls/hammered.png")) center / 100% 100% no-repeat border-box;
+  background-blend-mode:normal;
   position:relative;isolation:isolate;
   color:#211604;text-shadow:0 1px 1px #fff9;
   box-shadow:0 4px 10px #000b;outline:none
@@ -1075,8 +1090,11 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   outline:2px solid #fff7c0;outline-offset:-3px
  }
  body #inspector.setup-menu>.setup-fields label.field select{
-  background:var(--court-gilt);background-blend-mode:normal,multiply,normal;
-  color:#211604;border-image:url("assets/controls/shortcut-selected.svg") 21 / 14px;border-radius:0
+  appearance:none;text-align:center;text-align-last:center;padding-inline:.65em 1.55em;
+  background:conic-gradient(from -47deg at 50% 100%,#171809 94deg,transparent 95deg) right .6em center / .83em .46em no-repeat,
+   url("assets/controls/difficulty.svg") center / 100% 100% no-repeat border-box;
+  background-color:transparent;color:#171205;border:1px solid transparent;
+  border-image:none;border-radius:0;box-shadow:none
  }
  body #inspector.setup-menu .world-option input{
   appearance:none;border:2px solid #d5b374;border-radius:0;background:var(--court-action);
@@ -1085,5 +1103,53 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  body #inspector.setup-menu .world-option input:checked::before{
   content:"";width:.35em;height:.7em;border:solid #ffeabc;border-width:0 2px 2px 0;
   transform:translateY(-10%) rotate(39deg)
+ }
+}
+
+/* Name seals use the same 25 × 47 / 67 proportions as the editable portrait plates.
+   Text flows top to bottom in em squares, independent of OS vertical font metrics. */
+:is(.portrait-detail,.portrait-duel) .portrait-frame{position:relative;container-type:inline-size}
+.portrait-seal{
+ position:absolute;z-index:1;right:5%;bottom:8%;pointer-events:none;
+ padding:.16em .125em .19em;border-radius:.22em;
+ font:400 clamp(13px,12cqi,20px)/1 "Court Kai",var(--brush);
+ letter-spacing:0;text-align:center;text-indent:0;white-space:normal;word-break:break-all;
+ writing-mode:horizontal-tb;font-synthesis:none;text-shadow:none;
+ background:linear-gradient(90deg,#e44c1f30,#27000417 45%,#ae361317 90%,#2b06005c),
+  linear-gradient(175deg,#7e2011,#711408 15%,#630a04 48%,#6d1007 77%,#590b04 92%,#741008);
+ box-shadow:inset .06em .06em .05em #dc73446b,0 0 0 .014em #4a1108,0 .08em .14em #26090080;
+}
+.portrait-seal>span{
+ display:block;width:1em;color:#d6bc91;
+ filter:drop-shadow(.012em .024em .02em #410f04);
+}
+@supports (background-clip:text){
+ .portrait-seal>span{
+  background:linear-gradient(137deg,#ab7b55,#ccb68e 21%,#bd9f79 36%,#d6c3a3 53%,#ae8157 70%,#caa77c 90%,#a77751);
+  background-clip:text;color:transparent
+ }
+}
+.portrait-seal.long-name{font-size:clamp(11px,9.6cqi,15px)}
+.portrait-duel .portrait-seal{font-size:clamp(10px,13cqi,15px)}
+.portrait-duel .portrait-seal.long-name{font-size:clamp(8px,10cqi,12px)}
+#inspector .court-city .owner:has(.portrait-seal) [data-personal-label]{
+ background:none;color:transparent;text-shadow:none;inset:auto 0 0;padding:0;writing-mode:horizontal-tb;
+ border:0;font-size:1px;line-height:1;overflow:hidden
+}
+#inspector .court-city .owner:has(.portrait-seal) [data-current-faction-label]:not([data-personal-label]){
+ inset:auto auto 8px 7px;writing-mode:horizontal-tb;max-width:63%;padding:2px 3px
+}
+:lang(zh-Hant) body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#map-tray,dialog,.journal)
+ :is(button,.topbar summary,select,.court-orders button,#begin,#end-turn,#game-loading-start,#court-back){
+ font-family:var(--court-title);font-weight:400;font-synthesis:none
+}
+:lang(zh-Hant) body #inspector.setup-menu>.setup-fields label.field select{
+ font-family:var(--court-title);font-weight:400;line-height:1.1
+}
+
+@media(min-width:1350px) and (min-height:801px){
+ body #inspector.setup-menu>.setup-fields label.field select{
+  min-width:clamp(144px,10.7vw,199px);height:clamp(44px,3.1vw,54px);
+  font-size:clamp(24px,1.83vw,35px)
  }
 }
