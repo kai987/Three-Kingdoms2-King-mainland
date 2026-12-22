@@ -1,4 +1,4 @@
-"""Build the missing UI 3.7 outlines and a localized Japanese brush subset."""
+"""Build the UI supplement, Japanese brush face and traditional Kai reading face."""
 from pathlib import Path
 import sys
 from fontTools import subset
@@ -64,27 +64,45 @@ def extend(chars, source):
     write(fb.font, "court-inscription-text.woff2")
 
 
-def reading_subset(chars, source, family, filename):
+def reading_subset(chars, source, family, filename, *, traditional=False):
     font = TTFont(source)
     opts = subset.Options()
     opts.name_IDs = ["*"]
     opts.layout_features = []
     selection = subset.Subsetter(options=opts)
     # Keep the same numbers, Western punctuation and Latin initials as the Chinese interface.
-    selection.populate(unicodes={cp for cp in chars if cp >= 0x3000})
+    required = {cp for cp in chars if cp >= 0x3000}
+    aliases = {}
+    if traditional:
+        # Retain TW-Kai's running-text proportions, including full-width punctuation.
+        cmap = font.getBestCmap()
+        aliases = {ord(c): ord(t) for c, t in ALIASES.items()
+                   if ord(c) in required and ord(c) not in cmap}
+    selection.populate(unicodes=required | set(aliases.values()))
     selection.subset(font)
+    if traditional:
+        cmap = font.getBestCmap().copy()
+        cmap.update({cp: cmap[target] for cp, target in aliases.items()})
+        missing = required - cmap.keys()
+        if missing:
+            raise ValueError("Missing Kai characters: " + "".join(map(chr, sorted(missing))))
+        FontBuilder(font=font).setupCharacterMap(cmap)
     names = font["name"]
     for record in names.names:
         if record.nameID in (1, 3, 4, 6, 16):
             record.string = (family.replace(" ", "") + "-Regular" if record.nameID == 6 else family).encode(record.getEncoding())
-    names.setName(Path("game/assets/unifont-OFL-1.1.txt").read_text(), 13, 3, 1, 1033)
+    if traditional:
+        names.setName("TW-Kai subset. Open Government Data License, version 1.0", 13, 3, 1, 1033)
+        names.setName("https://data.gov.tw/en/license", 14, 3, 1, 1033)
+    else:
+        names.setName(Path("game/assets/unifont-OFL-1.1.txt").read_text(), 13, 3, 1, 1033)
     write(font, filename)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5:
-        sys.exit("Usage: menu.py chars.txt TW-Kai.ttf YujiSyuku-Regular.ttf LXGWWenKaiTC-Medium.ttf")
+    if len(sys.argv) != 4:
+        sys.exit("Usage: menu.py chars.txt TW-Kai.ttf YujiSyuku-Regular.ttf")
     chars = set(map(ord, Path(sys.argv[1]).read_text().strip())) | {32}
     extend(chars, sys.argv[2])
     reading_subset(chars, sys.argv[3], "Court Brush JP", "court-brush-jp.woff2")
-    reading_subset(chars, sys.argv[4], "Court Reading", "court-reading.woff2")
+    reading_subset(chars, sys.argv[2], "Court Reading", "court-reading.woff2", traditional=True)

@@ -24,7 +24,9 @@
 @font-face{
  font-family:"Court Reading";
  src:url("assets/court-reading.woff2") format("woff2");
- unicode-range:U+3000-9FFF,U+FF01-FF60;
+ /* The original TW-Kai outlines leave more space around each character. */
+ size-adjust:104%;
+ unicode-range:U+3000-9FFF,U+FF01-FF60,U+20000-2FFFF;
  font-display:swap
 }
 @font-face{
