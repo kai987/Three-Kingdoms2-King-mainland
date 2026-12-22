@@ -1390,6 +1390,14 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  &[aria-pressed=true]::before{background:#e9c279;box-shadow:inset 0 0 0 1px #49351c}
  &[aria-pressed=false]{color:#d9cfb3}
 }
+/* Keep the same fitted paths when the camera enters the close view. */
+#stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=regional]:not([data-districts]){
+ & [data-trail]{d:var(--trail)}
+ & [data-road-tier=trunk]:has(>.trail-ink)>use{display:none}
+ & :is(.trail-bed,.trail-ink){display:inline;fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+ & .trail-bed{stroke:#664725;stroke-width:5;opacity:.44}
+ & .trail-ink{stroke:#dbb87f;stroke-width:2.8;opacity:.9}
+}
 #stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=local]:not([data-districts]){
  & #realm-areas .realm-tints [data-territory]{stroke-opacity:0}
  & #realm-areas .realm-tints .selected-realm{stroke-opacity:1}
@@ -1404,12 +1412,12 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .wharf-stem circle{r:.68px}
  & [data-river-bridge]{opacity:.91}
  & [data-trail]{d:var(--trail)}
- & .road-underlay{stroke:#785c33;stroke-width:5.8;opacity:.43}
- & .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3.2;opacity:.93}
+ & .road-underlay{stroke:#50371d;stroke-width:5.1;opacity:.4}
+ & .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3;opacity:.86}
  & [data-road-tier=trunk]:has(>.trail-ink)>use{display:none}
  & :is(.trail-bed,.trail-ink){display:inline;fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
- & .trail-bed{stroke:#785c33;stroke-width:6.7;opacity:.46}
- & .trail-ink{stroke:url(#road-earth) #dfbc86;stroke-width:3.95;opacity:.96}
+ & .trail-bed{stroke:#50371d;stroke-width:6.2;opacity:.43}
+ & .trail-ink{stroke:url(#road-earth) #dfbc86;stroke-width:3.8;opacity:.9}
  & :is(.river-lane,.coastal-lane){opacity:.12}
  &:has(.city-tablet[data-focused]) .city-hit.selected:not(.action-target,.march-preview-target,:hover,:focus-visible) .city-outline{stroke:none}
  & .city-tablet[data-focused] path{stroke:#ffdf8e;stroke-width:2.5;fill:#134239}

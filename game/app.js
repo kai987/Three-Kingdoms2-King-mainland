@@ -1863,7 +1863,7 @@ function renderMap(){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
    $('#world-map').dataset.ink=ink;
-   landscape?.prepareRoads?.($('#world-map'),scale>=2.2);
+   landscape?.prepareRoads?.($('#world-map'),scale>=1.4);
    $('#world-map').dataset.range=scale>=2.2?'local':scale<1.4?'atlas':'regional';
    if(extent?.active)$('#world-map').style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
    // Nearby midpoints can still overlap after changing projection or zoom.

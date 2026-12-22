@@ -307,7 +307,7 @@
  // Walk two exits at equal distance from an existing junction. A shared
  // approach must stay within one road width for a sustained run. Stop before
  // a bridge or the next junction. Never redirect an unrelated nearby road.
- function commonApproach(a,b,clearance){
+ function commonApproach(a,b,clearance,field){
   const distance=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
   function walker(path){
    let i=1,start=0,end=distance(path[0],path[1]);
@@ -328,18 +328,29 @@
    const gap=distance(p.point,q.point);
    // A bridge may end at the common origin. Leave its deck untouched.
    const protectedBank=Math.min(clearance(...p.point),clearance(...q.point))<.25;
-   if(gap>2||protectedBank&&gap>.15)break;
+   if(field){
+    // A wider common stem is safe only on the same dry valley floor.
+    // The gap must open gradually. Preserve separate banks and passes.
+    if(gap>Math.min(3.6,.42*t+.4)||!field.corridor(p.point,q.point))break;
+    if(protectedBank&&t>1.5&&gap>.35)break;
+   }else if(gap>2||protectedBank&&gap>.15)break;
    if(t===p.end||t===q.end){
     if(a.at(-1)===b.at(-1)&&p.last&&q.last&&Math.abs(p.end-q.end)<=2)return {whole:true};
     break;
    }
-   if(!protectedBank&&t>=7&&p.end-t>=(p.last?3:.6)&&q.end-t>=(q.last?3:.6))best={p,q};
+   if(field){
+    if(!protectedBank&&t>=6&&p.end-t>.9&&q.end-t>Math.max(2,gap*1.25)){
+     const reach=Math.max(4,gap*1.8);
+     const tail=q.end-t>reach+1?b[q.i].map((v,k)=>+(q.point[k]+(v-q.point[k])*reach/(q.end-t)).toFixed(3)):null;
+     if(field.dryJoin(p.point,q.point,tail||b[q.i],clearance))best={p,q,tail};
+    }
+   }else if(!protectedBank&&t>=7&&p.end-t>=(p.last?3:.6)&&q.end-t>=(q.last?3:.6))best={p,q};
    // Test every vertex as well as the intervening ground along long edges.
    t=Math.min(t+1,p.end,q.end);
   }
   return best;
  }
- function joinApproaches(roads,clearance){
+ function joinApproaches(roads,clearance,field){
   const vertices=new Map();
   for(const road of roads){
    road.parts=road.parts.map(part=>part.map(pair=>{
@@ -383,7 +394,7 @@
      const main=runs[i];
      if(!alive(main,end))continue;
      const a=orient(main,end),b=orient(branch,end);
-     const match=commonApproach(a,b,clearance);
+     const match=commonApproach(a,b,clearance)||(field&&commonApproach(a,b,clearance,field));
      if(!match)continue;
      if(match.whole){
       branch.splice(branch[0]===end?0:branch.length-b.length+1,b.length-1);
@@ -396,7 +407,9 @@
      if(anchor===fork)main.splice(at,0,anchor);
      forks.add(anchor);
      const count=q.i+(b[q.i].join()===anchor.join()?1:0);
-     branch.splice(branch[0]===end?0:branch.length-count,count,anchor);
+     const start=branch[0]===end;
+     const join=match.tail?[anchor,match.tail]:[anchor];
+     branch.splice(start?0:branch.length-count,count,...(start?join:join.reverse()));
     }
    }
   }
@@ -454,7 +467,8 @@
    if(near)for(const [a,b] of near)sq=Math.min(sq,(x-a)**2+(y-b)**2);
    return Math.max(0,(Math.sqrt(sq)-1.8)/4.2);
   }
-  const forks=joinApproaches([...roads.values()],clearance);
+  const field=root?.GameRoadFit?.survey(svg.dataset?.projection);
+  const forks=joinApproaches([...roads.values()],clearance,field);
   for(const [original,{parts,nodes}] of roads){
    const line=parts.map(part=>'M'+part.join('L')).join('');
    if(line===original)continue;
@@ -464,9 +478,9 @@
    }
    if(!line)roads.delete(original);
   }
-  return {roads,forks,clearance};
+  return {roads,forks,clearance,field};
  }
- function paintTrails(svg,{roads,forks,clearance}){
+ function paintTrails(svg,{roads,forks,clearance,field}){
   for(const {parts,nodes} of roads.values()){
    let stroke='';
    for(const part of parts){
@@ -476,7 +490,7 @@
      const point=part[i].split(' ').map(Number);
      segment.push(point);
      if(i===part.length-1||forks.has(part[i])){
-      stroke+=trail(segment,clearance);
+      stroke+=field?root.GameRoadFit.fit(segment,field,clearance):trail(segment,clearance);
       segment=[point];
      }
     }

@@ -115,6 +115,9 @@ def verify_world_surface(chart):
 
 def verify_extent(assets):
     verify_world_surface(assets['world-chart.js'])
+    digest = sha256(safe_read(HERE, 'map-source/road-relief.zlib') + assets['assets/map-wide.webp'])
+    if not assets['map-road-field.js'].partition(b'\n')[0].endswith(digest.encode()):
+        raise ValueError('Stale road terrain. Run game/build_road_field.py')
     record = json.loads(safe_read(HERE, 'map-source/extent.json'))
     sources = ('build_extent.py', 'render_extent.cjs', 'geographic_grid.py', 'geographic_routes.py',
                'river_widths.py', 'river_curves.py', 'map-river-curves.js', 'config/river-network.json', 'config/river-bends-29.json', 'config/atlas-28.json',
