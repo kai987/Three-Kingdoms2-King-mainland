@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赤壁之战 · 道路合并实机对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071c1b;color:#f7e6c6;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1220px,94%);margin:2.8vh auto}
+header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:600 clamp(23px,3vw,34px)/1.3 "Kaiti SC",serif;margin:5px 0 10px;letter-spacing:.06em}
+a{color:#edca8c;text-decoration:none;border-bottom:1px solid #ac8654}
+small,footer{color:#bbbead;font-size:14px}
+nav{justify-content:flex-start;gap:6px;margin:12px 0}
+button{padding:7px 25px;background:#0d2826;color:inherit;border:1px solid #7a6d4b;font:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#e9c889;color:#211b11;border-color:#ffedc5}
+figure{margin:0;position:relative;isolation:isolate;border:1px solid #bd9960;--cut:47%;background:#152924}
+img{width:100%;display:block;pointer-events:none}
+#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#bar{position:absolute;top:0;bottom:0;left:var(--cut);background:#ffedb7;width:2px;box-shadow:0 0 6px #28200c}
+#bar::after{content:'‹  ›';position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);white-space:pre;background:#16281ff0;border:1px solid #ffe7a6;border-radius:50%;width:34px;line-height:34px;text-align:center;font-size:19px}
+figure b{position:absolute;background:#051c1af0;bottom:12px;padding:4px 14px;font-weight:500;pointer-events:none;border:1px solid #b79a6c}
+#left{left:12px}#right{right:12px}
+input{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;margin:0;opacity:0;touch-action:pan-y}
+figure:has(:focus-visible){outline:2px solid #efcca0;outline-offset:3px}
+p{margin:8px 0 13px}
+footer{margin-top:12px;gap:5px}
+@media(max-width:680px){button{flex:auto;padding:6px 4px}figure b{font-size:12px;padding:3px 6px;bottom:5px}#left{left:5px}#right{right:5px}p,footer{font-size:14px}header{gap:2px}}
+</style>
+<main>
+ <header><div><small>建安十三年十月　·　赤壁之战　/　全域</small><h1>道路合并实机对照</h1></div><a href="http://127.0.0.1:8947/Three-Kingdoms2-King-mainland/#red-fleet">进入游戏 ↗</a></header>
+ <nav aria-label="查看地区"></nav>
+ <p id="note" aria-live="polite"></p>
+ <figure>
+  <img id="after" alt="合并后"><img id="before" alt="合并前">
+  <div id="bar"></div><b id="left">合并前</b><b id="right">合并后</b>
+  <input type="range" min="0" max="100" value="47" aria-label="合并前画面所占百分比">
+ </figure>
+ <footer><span>拖动分隔线或用方向键对照，双击画面恢复居中。</span><span>同一剧本开局　·　21 倍近景　·　关闭势力色</span></footer>
+</main>
+<script>
+const rows=[
+ ['xiangyang','襄阳','看章陵北面的金色田野。襄阳向东北出城的两条路共用一段干道，到田野尽头再分去颍川和汝南。'],
+ ['yinping','阴平','沿阴平东侧河岸向南看。两条贴着河岸的路合并后，在涪县附近分岔，西侧的山路仍独立通行。'],
+ ['hepu','合浦','看合浦西南通往海湾的引道。由不同航线共用的进港道路只画一次，沿海的连接保持原位。'],
+ ['yunzhong','云中','从云中南门到河岸共用一段出城路，随后分往定襄和雁门。两座桥都在原位。'],
+ ['xihe','西河','从西河向西看。两条道路先沿岸共用一段，接近河湾时分向原有的两处渡桥。']
+];
+const $=id=>document.getElementById(id),slider=document.querySelector('input'),nav=document.querySelector('nav');
+function slide(){
+ document.querySelector('figure').style.setProperty('--cut',slider.value+'%');
+ $('left').style.visibility=slider.value<20?'hidden':'visible';
+ $('right').style.visibility=slider.value>80?'hidden':'visible';
+}
+slider.oninput=slide;
+slider.ondblclick=()=>{slider.value=50;slide()};
+for(const [id,title,note] of rows){
+ const button=document.createElement('button');
+ button.textContent=title;
+ button.onclick=()=>{
+  for(const item of nav.children)item.setAttribute('aria-pressed',item===button);
+  for(const side of ['before','after'])$(side).src=id+'-'+side+'.png';
+  $('note').textContent=note;
+  slider.value=47;slide();
+ };
+ nav.append(button);
+}
+nav.firstChild.click();
+</script>
+</html>

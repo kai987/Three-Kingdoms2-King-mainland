@@ -1,0 +1,38 @@
+before {
+  cities: [
+    196,
+    'dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee'
+  ],
+  roads: [
+    300,
+    'a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283'
+  ],
+  water: [
+    138,
+    '6281ee9681814271aec807aa8d00126b5a65a708ba167ef789b911c611c12d1b'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
+after {
+  cities: [
+    196,
+    'dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee'
+  ],
+  roads: [
+    278,
+    'c737e2b0c9ec5e9a2cede8ee396e1eda5e64f062793c74417e95556d29a5d87c'
+  ],
+  water: [
+    138,
+    '6281ee9681814271aec807aa8d00126b5a65a708ba167ef789b911c611c12d1b'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
+1360 five pairs, keyboard, reset and layout verified
+390 five pairs, keyboard, reset and layout verified

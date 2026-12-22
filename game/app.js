@@ -454,7 +454,10 @@ function mapBridgeLayer(layers,complete=[],routes=[]){
   return `<g data-river-bridge="${escapeHtml(id)}" fill="none" stroke-linecap="butt" stroke-linejoin="round" pointer-events="none">${meta.style.map(style=>`<path d="${escapeHtml(bridge.d)}" stroke="${style.stroke}" stroke-width="${style.width}"/>`).join('')}</g>`;
  }).join('');
 }
-const mapAccessKey=points=>[points[0].join(','),points.at(-1).join(',')].sort().join(':');
+const mapAccessKey=points=>{
+ const forward=JSON.stringify(points),backward=JSON.stringify([...points].reverse());
+ return forward<backward?forward:backward;
+};
 function notice(text='',error=false){$('#notice').textContent=text;$('#notice').classList.toggle('error',error);if(error)gameAudio.play('error');}
 function clearDialogueFeedback(){dialogueFeedback=null;document.querySelectorAll('[data-command-feedback]').forEach(node=>node.remove());}
 function refreshDialogueFeedback(){
@@ -1699,12 +1702,13 @@ function renderMap(){
  const hazardous=!!(preview?preview.travel_hazards:view.catalog.travel_hazards);
  const roads=view.catalog.map_presentation.added_land_roads.filter(r=>extras.some(e=>e.includes(r.from)&&e.includes(r.to))).map(r=>{
   const d=registeredPath(r.new_branch,{to:r.to});
+  if(!d)return '';
   const oneway=hazardous&&r.from==='yinping'&&r.to==='shujun';
   return `<g data-road="${r.from}-${r.to}"${oneway?' data-oneway="yinping-shujun"':''}><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"${oneway?' marker-end="url(#oneway-road-arrow)"':''}/></g>`;
  }).join('');
  const drawnAccess=new Set(),drawnRiverReaches=new Set();
  const firstAccess=part=>{if(part.mode!=='land')return true;const key=mapAccessKey(part.points);if(drawnAccess.has(key))return false;drawnAccess.add(key);return true;};
- const expansionRoads=preview?.world||!preview&&view.catalog.world?view.catalog.map_presentation.expansion_connections.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>r.draw.map((part,index)=>{if(hazardous&&(part.mode==='sea'||!firstAccess(part)))return '';const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});return part.mode==='sea'?`<path class="coastal-lane" d="${d}" data-coastal-route="${r.from}-${r.to}"/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;})).join(''):'';
+ const expansionRoads=preview?.world||!preview&&view.catalog.world?view.catalog.map_presentation.expansion_connections.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>r.draw.map((part,index)=>{if(hazardous&&(part.mode==='sea'||!firstAccess(part)))return '';const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';return part.mode==='sea'?`<path class="coastal-lane" d="${d}" data-coastal-route="${r.from}-${r.to}"/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;})).join(''):'';
  const seaRoutes=hazardous?[...(preview?.sea_routes||view.catalog.sea_routes||[]),...(!preview?view.catalog.discovered_routes||[]:[])]:[];
  const discoveredIds=new Set(!preview?(view.catalog.discovered_routes||[]).map(r=>r.id||[r.from,r.to].sort().join(':')):[]);
  const roadAvailable=r=>{const n=date.year*12+date.month,w=r.availability;return (!w||(!w.from||n>=w.from[0]*12+w.from[1])&&(!w.to||n<w.to[0]*12+w.to[1]))&&!(r.closures||[]).some(p=>n>=p.from[0]*12+p.from[1]&&n<p.to[0]*12+p.to[1]);};
@@ -1737,6 +1741,7 @@ function renderMap(){
   const projected=stream&&(globalThis.GameMapRegistration?.path(stream)??stream);
   const d=projected?(part.mode==='land'?paintRoad(projected):projected)
    :registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});
+  if(!d)return '';
   const arrow=r.one_way&&index===r.draw.length-2?' marker-end="url(#oneway-river-arrow)"':'';
   return part.mode==='river'?`<path class="river-lane" d="${d}" data-river-route="${escapeHtml(r.id)}"${part.reach_id?' data-river-reach="'+escapeHtml(part.reach_id)+'"':''}${arrow}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
@@ -1744,6 +1749,7 @@ function renderMap(){
  const regionalRoads=regionalRoutes.flatMap(r=>r.draw.map((part,index)=>{
   if(!firstAccess(part))return '';
   const d=registeredPath(part.points,{from:index===0&&!r.shared_junction?r.from:null,to:index===r.draw.length-1?r.to:null});
+  if(!d)return '';
   return `<g data-regional-road="${r.from}-${r.to}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
  const offsets=preview?.city_label_offsets||view.catalog.city_label_offsets||{};
@@ -1857,7 +1863,7 @@ function renderMap(){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
    $('#world-map').dataset.ink=ink;
-   if(scale>=2.2)landscape?.prepareRoads?.($('#world-map'));
+   landscape?.prepareRoads?.($('#world-map'),scale>=2.2);
    $('#world-map').dataset.range=scale>=2.2?'local':scale<1.4?'atlas':'regional';
    if(extent?.active)$('#world-map').style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
    // Nearby midpoints can still overlap after changing projection or zoom.
@@ -3261,13 +3267,19 @@ function renderMapMarchRoutes(result,layer=$('#map-march-routes'),arrowId='map-m
   [primaryKind,options],
   ['supply-detour',supplyDetour?[supplyDetour]:[]],
  ];
- const shapes=[];
+ const shapes=[],projected=new Map();
  for(const [kind,routes] of groups){
-  const drawn=new Set();
+  // Keep restrictions, supply alternatives and one-way marks independent.
+  const drawn=new Set(),land=new Set();
   for(const {segments=[]} of routes)for(const segment of segments){
    if(!segment.d||drawn.has(segment.d))continue;
    drawn.add(segment.d);
-   const d=escapeHtml(globalThis.GameMapRegistration?.path(segment.d,segment.to)??segment.d),from=escapeHtml(segment.from),to=escapeHtml(segment.to);
+   const chart=globalThis.GameMapRegistration,key=segment.to+':'+segment.d;
+   if(!projected.has(key))projected.set(key,chart?.path(segment.d,segment.to)??segment.d);
+   const full=projected.get(key);
+   const line=segment.mode==='land'&&!segment.one_way?chart?.uniqueSegments?.(full,land)??full:full;
+   if(!line)continue;
+   const d=escapeHtml(line),from=escapeHtml(segment.from),to=escapeHtml(segment.to);
    const shared=sharedPaths.has(segment.d)&&(kind===primaryKind||kind==='supply-detour');
    const onTop=shared&&kind==='supply-detour';
    const directed=segment.one_way&&!(shared&&kind===primaryKind&&detourDirections.has(segment.d));

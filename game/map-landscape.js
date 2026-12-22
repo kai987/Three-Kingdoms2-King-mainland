@@ -247,23 +247,194 @@
   }
   return line;
  }
+ // Different surveys of one road can have extra vertices. Index only points
+ // on the very same line (the chart uses thousandths). Crossings do not join.
+ function splitOverlaps(roads){
+  const lines=new Map();
+  function edge(a,b){
+   const [x,y]=a,[u,v]=b;
+   let dx=Math.round(u*1000)-Math.round(x*1000),dy=Math.round(v*1000)-Math.round(y*1000);
+   let m=Math.abs(dx),n=Math.abs(dy);
+   while(n)[m,n]=[n,m%n];
+   const sign=dx<0||(!dx&&dy<0)?-1:1;
+   dx=sign*dx/m;dy=sign*dy/m;
+   return dx+','+dy+','+(dx*Math.round(y*1000)-dy*Math.round(x*1000));
+  }
+  for(const road of roads)for(const part of road.parts){
+   for(let i=1;i<part.length;i++){
+    const a=part[i-1],b=part[i];
+    if(a===b)continue;
+    const key=edge(a,b);
+    if(!lines.has(key))lines.set(key,new Set());
+    lines.get(key).add(a).add(b);
+   }
+  }
+  // Sort a line once, even when many connections share the same axis.
+  for(const [key,points] of lines){
+   const sorted=[...points].sort(([x,y],[u,v])=>x-u||y-v);
+   lines.set(key,{sorted,index:new Map(sorted.map((p,i)=>[p,i]))});
+  }
+  const used=new Set(),seen=new Set(),forks=new Set();
+  for(const road of roads){
+   const paths=[];
+   for(const part of road.parts){
+    let path;
+    for(let i=1;i<part.length;i++){
+     const a=part[i-1],b=part[i];
+     if(a===b)continue;
+     const {sorted,index}=lines.get(edge(a,b));
+     const first=index.get(a),last=index.get(b),step=Math.sign(last-first);
+     for(let j=first;j!==last;j+=step){
+      const p=sorted[j],q=sorted[j+step];
+      const key=step>0?p+':'+q:q+':'+p;
+      if(used.has(key))path=null;
+      else{
+       used.add(key);
+       if(!path)paths.push(path=[p]);
+       path.push(q);
+      }
+     }
+    }
+   }
+   road.parts=paths;
+   for(const path of paths)for(const point of path){
+    if(seen.has(point))forks.add(point);
+    seen.add(point);
+   }
+  }
+  return forks;
+ }
+ // Walk two exits at equal distance from an existing junction. A shared
+ // approach must stay within one road width for a sustained run. Stop before
+ // a bridge or the next junction. Never redirect an unrelated nearby road.
+ function commonApproach(a,b,clearance){
+  const distance=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+  function walker(path){
+   let i=1,start=0,end=distance(path[0],path[1]);
+   return t=>{
+    while(t>=end&&i+1<path.length){
+     start=end;
+     end+=distance(path[i],path[i+1]);
+     i++;
+    }
+    const p=path[i-1],q=path[i];
+    return {i,end,last:i===path.length-1,point:p.map((v,k)=>v+(q[k]-v)*(t-start)/(end-start))};
+   };
+  }
+  const left=walker(a),right=walker(b);
+  let best;
+  for(let t=0;;){
+   const p=left(t),q=right(t);
+   const gap=distance(p.point,q.point);
+   // A bridge may end at the common origin. Leave its deck untouched.
+   const protectedBank=Math.min(clearance(...p.point),clearance(...q.point))<.25;
+   if(gap>2||protectedBank&&gap>.15)break;
+   if(t===p.end||t===q.end){
+    if(a.at(-1)===b.at(-1)&&p.last&&q.last&&Math.abs(p.end-q.end)<=2)return {whole:true};
+    break;
+   }
+   if(!protectedBank&&t>=7&&p.end-t>=(p.last?3:.6)&&q.end-t>=(q.last?3:.6))best={p,q};
+   // Test every vertex as well as the intervening ground along long edges.
+   t=Math.min(t+1,p.end,q.end);
+  }
+  return best;
+ }
+ function joinApproaches(roads,clearance){
+  const vertices=new Map();
+  for(const road of roads){
+   road.parts=road.parts.map(part=>part.map(pair=>{
+    const p=pair.split(' ').map(v=>+Number(v).toFixed(3)),key=p.join();
+    if(!vertices.has(key))vertices.set(key,p);
+    return vertices.get(key);
+   }));
+  }
+  const forks=splitOverlaps(roads),exits=new Map();
+  for(const road of roads){
+   const runs=[];
+   for(const path of road.parts){
+    let start=0;
+    const group=[];
+    runs.push(group);
+    for(let i=1;i<path.length;i++){
+     if(i!==path.length-1&&!forks.has(path[i]))continue;
+     const run=path.slice(start,i+1);
+     group.push(run);
+     start=i;
+     if(road.directed||run[0]===run.at(-1))continue;
+     for(const end of [run[0],run.at(-1)]){
+      if(!exits.has(end))exits.set(end,[]);
+      exits.get(end).push(run);
+     }
+    }
+   }
+   road.parts=runs;
+  }
+  // A new fork is an anchor too. Never trim through it from the far end.
+  const alive=(run,end)=>run.length>1&&(run[0]===end||run.at(-1)===end);
+  function orient(run,end){
+   const path=run[0]===end?run:[...run].reverse();
+   const next=path.findIndex((p,i)=>i&&forks.has(p));
+   return next>0?path.slice(0,next+1):path;
+  }
+  for(const [end,runs] of exits){
+   for(let j=1;j<runs.length;j++){
+    const branch=runs[j];
+    for(let i=0;i<j&&alive(branch,end);i++){
+     const main=runs[i];
+     if(!alive(main,end))continue;
+     const a=orient(main,end),b=orient(branch,end);
+     const match=commonApproach(a,b,clearance);
+     if(!match)continue;
+     if(match.whole){
+      branch.splice(branch[0]===end?0:branch.length-b.length+1,b.length-1);
+      continue;
+     }
+     const {p,q}=match;
+     const fork=p.point.map(x=>+x.toFixed(3));
+     const at=main[0]===end?p.i:main.length-p.i;
+     const anchor=a[p.i-1].join()===fork.join()?a[p.i-1]:fork;
+     if(anchor===fork)main.splice(at,0,anchor);
+     forks.add(anchor);
+     const count=q.i+(b[q.i].join()===anchor.join()?1:0);
+     branch.splice(branch[0]===end?0:branch.length-count,count,anchor);
+    }
+   }
+  }
+  for(const road of roads){
+   const parts=[];
+   for(const group of road.parts){
+    let path;
+    for(const run of group){
+     if(run.length<2)continue;
+     if(path?.at(-1)===run[0])path.push(...run.slice(1));
+     else parts.push(path=run);
+    }
+   }
+   road.parts=parts.map(run=>run.map(p=>p.join(' ')));
+  }
+  return new Set([...forks].map(p=>p.join(' ')));
+ }
  // Each SVG owns its paths. A change of projection, scenario or road set
  // creates a fresh SVG. Panning, zooming and switching topics reuse it.
- const painted=new WeakSet();
- function prepareRoads(svg){
-  if(painted.has(svg))return;
-  painted.add(svg);
-  const roads=new Map(),forks=new Set(),seen=new Set(),decks=new Map();
+ const networks=new WeakMap();
+ function prepareRoads(svg,local=true){
+  let network=networks.get(svg);
+  if(!network){
+   network=roadNetwork(svg);
+   networks.set(svg,network);
+  }
+  if(!local||network.painted)return;
+  network.painted=true;
+  paintTrails(svg,network);
+ }
+ function roadNetwork(svg){
+  const roads=new Map(),decks=new Map();
   for(const path of svg.querySelectorAll('#map-land-geometry,path.road-line,path.road-underlay')){
    const d=path.getAttribute('d');
    if(!d||!/^[ML0-9. -]+$/.test(d))continue;
    if(!roads.has(d)){
     const parts=d.slice(1).split('M').map(part=>part.split('L'));
-    roads.set(d,{parts,nodes:[]});
-    for(const part of parts)for(const key of part){
-     if(seen.has(key))forks.add(key);
-     seen.add(key);
-    }
+    roads.set(d,{parts,nodes:[],directed:!!path.parentNode?.dataset?.oneway});
    }
    roads.get(d).nodes.push(path);
   }
@@ -283,6 +454,19 @@
    if(near)for(const [a,b] of near)sq=Math.min(sq,(x-a)**2+(y-b)**2);
    return Math.max(0,(Math.sqrt(sq)-1.8)/4.2);
   }
+  const forks=joinApproaches([...roads.values()],clearance);
+  for(const [original,{parts,nodes}] of roads){
+   const line=parts.map(part=>'M'+part.join('L')).join('');
+   if(line===original)continue;
+   for(const node of nodes){
+    if(line)node.setAttribute('d',line);
+    else node.parentNode?.remove();
+   }
+   if(!line)roads.delete(original);
+  }
+  return {roads,forks,clearance};
+ }
+ function paintTrails(svg,{roads,forks,clearance}){
   for(const {parts,nodes} of roads.values()){
    let stroke='';
    for(const part of parts){
