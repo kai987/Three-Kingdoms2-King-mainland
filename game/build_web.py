@@ -42,6 +42,7 @@ DETAIL_MAPS = tuple(f'assets/map-detail/{projection}-{x}-{y}.webp'
                     for x in range(count) for y in range(count))
 EXTENT_MAPS = DETAIL_MAPS + ('assets/map-wide.webp', 'assets/map-wide-land.png') + tuple(
     f'assets/map-wide-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter'))
+MARINE_MAPS = tuple(f'assets/map-{name}.webp' for name in ('river-boat', 'sea-junk', 'canal-ripples'))
 FORT_MAPS = tuple(f'assets/map-fort-{s}.webp' for s in ('normal', 'large', 'giant', 'outpost'))
 SEASON_MAPS = tuple(f'assets/map-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter')) + ('assets/map-land.png',)
 EXTRA_ASSETS = ('paths.js', 'browser-engine.js', 'browser-engine-worker.js')
@@ -91,7 +92,9 @@ def verify_regional_map(raw, assets=None):
     anchors = [[c['id'], c['position'], [round(v*1e6) for v in campaign['city_coordinates'][c['id']]]]
                for c in campaign['cities']]
     forts = {key: safe_read(HERE, key) if assets is None else assets.get(key, b'') for key in FORT_MAPS}
+    tiles = {name: sha256(safe_read(HERE, name)) for name in DETAIL_MAPS if '/laea-' in name}
     if (record.get('schema') != 'regional-map-v2'
+            or record.get('sourceTiles') != tiles
             or record.get('forts') != {name: sha256(body) for name, body in forts.items()}
             or any(body[8:12] != b'WEBP' or len(body) > 512*1024 for body in forts.values())
             or record.get('output') != REGIONAL_MAP
@@ -196,12 +199,15 @@ def rewrite_html(raw, assets=None):
                      version_url, tag, flags=re.IGNORECASE)
         if (assets and 'map-landscape.js' in assets and match[1].lower() == 'script'
                 and re.search(r"""\bsrc\s*=\s*(["'])map-landscape\.js(?:[?#][^"']*)?\1""", tag, re.I)):
-            tag = re.sub(r"""\sdata-(?:seasons|forts|detail)\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)
+            tag = re.sub(r"""\sdata-(?:seasons|forts|detail|marine)\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)
             stamp = sha256(json_bytes([sha256(assets[key]) for key in SEASON_MAPS]))
             tag = tag[:-1] + ' data-seasons="' + stamp + '">'
             if all(key in assets for key in DETAIL_MAPS):
                 detail = sha256(json_bytes([sha256(assets[key]) for key in DETAIL_MAPS]))
                 tag = tag[:-1] + ' data-detail="' + detail + '">'
+            if all(key in assets for key in MARINE_MAPS):
+                marine = sha256(json_bytes([sha256(assets[key]) for key in MARINE_MAPS]))
+                tag = tag[:-1] + ' data-marine="' + marine + '">'
             if all(key in assets for key in FORT_MAPS):
                 forts = sha256(json_bytes([sha256(assets[key]) for key in FORT_MAPS]))
                 tag = tag[:-1] + ' data-forts="' + forts + '">'

@@ -54,7 +54,7 @@ function encodeTile({regional,x,y,w,h}){
   }
  }
  ctx.putImageData(tile,0,0);
- return patch.toDataURL('image/webp',.86).split(',')[1];
+ return patch.toDataURL('image/webp',.91).split(',')[1];
 }
 
 async function main(){
@@ -68,19 +68,6 @@ async function main(){
   const data=name=>'data:image/png;base64,'+read('map-source/'+name+'.png').toString('base64');
   const sourceArt={grid,levels,geography,additions,
    land:data('regional-land'),valleys:data('valleys'),woodlands:data('woodlands'),ridges:data('ridges')};
-  const {webp,preview,...stats}=await page.evaluate(paint,sourceArt);
-  const seasons=await page.evaluate(draw,{heights:levels,relief:{...grid,extent:true},additions});
-  const files={'assets/map-wide.webp':webp};
-  for(const [file,encoded] of Object.entries(seasons))files[file.replace('map-','map-wide-')]=encoded;
-  const receipt={schema:'map-extent-v1',bounds,dry,stats,grid:sha(source),
-   inputs:Object.fromEntries(inputs.map(name=>[name,sha(read(name))])),outputs:{}};
-  for(const [file,encoded] of Object.entries(files)){
-   const bytes=Buffer.from(encoded,'base64');
-   if(!bytes.length||bytes.length>16*1024*1024)throw Error('Invalid size for '+file+' '+bytes.length);
-   receipt.outputs[file]=sha(bytes);
-   console.log(file,bytes.length);
-  }
-  for(const [file,encoded] of Object.entries(files))fs.writeFileSync(path.join(__dirname,file),Buffer.from(encoded,'base64'));
   await page.addScriptTag({path:path.join(__dirname,'map-geography.js')});
   await page.addScriptTag({path:path.join(__dirname,'map-extent.js')});
   // Register every opening once on the master sheet. No per-scenario
@@ -94,7 +81,22 @@ async function main(){
     ...Object.values(globalThis.GameWorldChart.sites).map(ll=>project(...ll))];
   const crossings=[...Object.values(globalThis.GameMapGeoBridges.bridges).map(b=>fromBase(b.center)),
     ...Object.values(globalThis.GameLandChart.bridges).flat(2)];
-  await page.evaluate(paint,{...sourceArt,detail:true,towns,crossings});
+  // Paint once. Decode neither a second illustration nor an overview
+  // for the tiles. Both are sampled from the same full-resolution pixels.
+  const {webp,preview,...stats}=await page.evaluate(paint,{...sourceArt,towns,crossings});
+  if(stats.masterPixels.join()!=='14976,14400')throw Error('Wrong master resolution');
+  const seasons=await page.evaluate(draw,{heights:levels,relief:{...grid,extent:true},additions});
+  const files={'assets/map-wide.webp':webp};
+  for(const [file,encoded] of Object.entries(seasons))files[file.replace('map-','map-wide-')]=encoded;
+  const receipt={schema:'map-extent-v1',bounds,dry,stats,grid:sha(source),
+   inputs:Object.fromEntries(inputs.map(name=>[name,sha(read(name))])),outputs:{}};
+  for(const [file,encoded] of Object.entries(files)){
+   const bytes=Buffer.from(encoded,'base64');
+   if(!bytes.length||bytes.length>16*1024*1024)throw Error('Invalid size for '+file+' '+bytes.length);
+   receipt.outputs[file]=sha(bytes);
+   console.log(file,bytes.length);
+  }
+  for(const [file,encoded] of Object.entries(files))fs.writeFileSync(path.join(__dirname,file),Buffer.from(encoded,'base64'));
   fs.mkdirSync(path.join(__dirname,'assets/map-detail'),{recursive:true});
   for(const [projection,count,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
    for(let row=0;row<count;row++)for(let col=0;col<count;col++){

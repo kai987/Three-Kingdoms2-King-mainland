@@ -212,6 +212,8 @@
  }
  // Merchant craft are scenery. Sample only active navigable reaches once per
  // map instance, beneath forts and outside all hit targets and unit layers.
+ const marineStamp=root?.document?.currentScript?.getAttribute('data-marine');
+ const marine=file=>asset(file,/^[a-f0-9]{64}$/.test(marineStamp||'')?'?v='+marineStamp:'');
  function paintShipping(svg,layer){
   const used=new Set(),boats=[];
   for(const reach of svg.querySelectorAll('.river-lane,.coastal-lane')){
@@ -221,20 +223,21 @@
    const u=Math.floor(x/12),v=Math.floor(y/12);
    if(used.has(u+','+v))continue;
    for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++)used.add(i+','+j);
-   const size=length>49?.185:.14;
-   boats.push(`<use href="#merchant-sail" transform="translate(${x} ${y}) scale(${u%2?size:-size} ${size})"/>`);
+   const sea=reach.classList.contains('coastal-lane');
+   const size=sea?(length>49?8.4:6.4):(length>49?5.2:4.3);
+   // Match the broadside to the local course. The mast stays vertical.
+   const lead=reach.getPointAtLength(length*.53+1);
+   const flip=(lead.x-x)*(lead.y-y)<0?-1:1;
+   const mode=sea?'sea':'river';
+   boats.push(`<use href="#merchant-${mode}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})"/>`);
   }
-  layer.innerHTML=`<defs>
-   <linearGradient id="bamboo-cloth"><stop stop-color="#ae7846"/><stop offset=".52" stop-color="#ffe1a0"/><stop offset="1" stop-color="#ba8650"/></linearGradient>
-   <g id="merchant-sail" stroke-linejoin="round">
-    <ellipse cy="1.2" rx="10" ry="1.6" fill="#113439" opacity=".63"/>
-    <path d="M-12-1Q-4 3 12 .6M-8 2Q-6 3 5 2.5M-14 0l-5-1" fill="none" stroke="#c5e2d3" stroke-width=".48" opacity=".78"/>
-    <path d="M-10-4Q-3-1 11-4L7 .2Q-1 1.7-8 0Z" fill="#5c351f" stroke="#291d12" stroke-width=".65"/>
-    <path d="M-9-3Q-2 0 10-3M-5-1H6" fill="none" stroke="#dfb777" stroke-width=".56"/>
-    <path d="M-2-3V-22M5-3V-16M-10-3L-2-21 11-4" stroke="#412917" stroke-width=".55" fill="none"/>
-    <path d="M-6-18L-1-21Q3-13 1-6L-7-5ZM4-14L7-15Q10-10 9-6H4Z" stroke="#613d26" stroke-width=".4" fill="url(#bamboo-cloth)"/>
-    <path d="M-6-15L0-17M-6-12L1-14M-7-9L2-10M4-11L8-12M4-8L9-9" stroke="#614329" stroke-width=".44" opacity=".7"/>
-   </g></defs>${boats.join('')}`;
+  const craft=(kind,file,y,h)=>`<g id="merchant-${kind}">
+    <ellipse cy="-.015" rx=".392" ry=".072" fill="#10333b" opacity=".65" transform="rotate(14)"/>
+    <path d="M-.73-.16Q-.28.064.33.105L.46.086M-.53-.038Q-.17.1.11.107M-.72-.105l.11.037" fill="none" stroke="#cbe7da" stroke-width=".018" opacity=".84"/>
+    <image href="${marine(file)}" x="-.5" y="${y}" width="1" height="${h}"/>
+   </g>`;
+  layer.innerHTML=`<defs>${craft('river','river-boat.webp',-.53,275/425)}
+   ${craft('sea','sea-junk.webp',-.82,427/457)}</defs>${boats.join('')}`;
  }
  // Resample by arc length, not by vertex count. The symmetric stencil
  // gives the same bend traversed in reverse. Endpoints and forks are fixed.
@@ -377,8 +380,15 @@
    const image=svg.ownerDocument.createElementNS(svg.namespaceURI,'image');
    image.dataset.tile=key;
    for(const [attr,value] of Object.entries({x:u-.125,y:v-.125,width:w+.25,height:h+.25}))image.setAttribute(attr,value);
-   image.addEventListener('error',()=>image.remove(),{once:true});
-   image.setAttribute('href',asset('detail/'+key+'.webp',detailSuffix));
+   // The overview stays underneath until decoding finishes. Retry a
+   // transient miss once, only while this tile belongs to the live view.
+   const url=asset('detail/'+key+'.webp',detailSuffix);
+   image.addEventListener('error',()=>{
+    if(image.parentNode!==layer)return;
+    image.addEventListener('error',()=>image.remove(),{once:true});
+    image.setAttribute('href',url+(detailSuffix?'&':'?')+'retry=1');
+   },{once:true});
+   image.setAttribute('href',url);
    layer.append(image);
   }
  }
@@ -409,7 +419,7 @@
   }
   apply();
  }
- const api={prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

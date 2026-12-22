@@ -46,9 +46,23 @@
    // Draw the surveyed channel even if one of its terminal cities has not
    // been founded yet. Only the live route layer has navigable lane marks.
    const d=route.draw.filter(p=>p.mode==='river').map(p=>reg.path(smooth(p.points))).join('');
-   if(d)lines.push(`<path d="${d}" data-work-channel="${id}" class="${status===1?'excavation':'canal-bed'}"><title>${w.name}</title></path>`);
+   if(!d)continue;
+   // A dredged route already has a painted riverbed on the master.
+   // Only a new cutting needs an embankment over the historical terrain.
+   const cut=w.course.length>0;
+   const state=status===1?'excavation':cut?'canal-bed':'canal-dredged';
+   if(status===2&&cut){
+    lines.push(`<path class="canal-bank" d="${d}"/><path class="canal-shallows" d="${d}"/>`);
+   }
+   lines.push(`<path d="${d}" data-work-channel="${id}" class="${state}"><title>${w.name}</title></path>`);
   }
-  return `<g class="canal-water" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">${lines.join('')}</g>`;
+  if(!lines.length)return '';
+  const image=root.GameMapLandscape?.marine('canal-ripples.webp')||'/assets/map-canal-ripples.webp';
+  return `<g class="canal-water" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <defs><pattern id="canal-current" width="41" height="21" patternUnits="userSpaceOnUse">
+     <rect width="41" height="21" fill="#36788a"/>
+     <image href="${image}" width="41" height="21" preserveAspectRatio="none" opacity=".65"/>
+    </pattern></defs>${lines.join('')}</g>`;
  }
  function open(t,date){
   if(document.getElementById('canal-book'))return;

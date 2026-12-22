@@ -60,7 +60,10 @@
  #history-map small{font-size:12px}
 }
 
-.canal-water .canal-bed{stroke:#1587ac;stroke-width:3.8}
+.canal-water .canal-bank{stroke:#604f31;stroke-width:4.15;opacity:.72}
+.canal-water .canal-shallows{stroke:#8db5aa;stroke-width:3.57}
+.canal-water .canal-bed{stroke:url(#canal-current) #306b7c;stroke-width:3.04}
+.canal-water .canal-dredged{stroke:url(#canal-current) #417f89;stroke-width:1.5;opacity:.15}
 .canal-water .excavation{stroke:#ffbf54;stroke-width:3;stroke-dasharray:3 4}
 #stage [data-layers-off~="river"] .canal-water{display:none}
 #canal-book {

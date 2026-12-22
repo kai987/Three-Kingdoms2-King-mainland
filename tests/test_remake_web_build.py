@@ -359,6 +359,18 @@ class WebBuildBoundaries(unittest.TestCase):
                 WEB.verify_regional_map(raw, changed)
             self.assertNotEqual(first, WEB.rewrite_html(tag, changed))
 
+    def test_marine_sprites_and_water_are_published_and_versioned(self):
+        names = WEB.static_allowlist()
+        self.assertNotIn('map-source/merchant-vessels.png', names)
+        assets = {key: WEB.safe_read(WEB.HERE, names[key])
+                  for key in (*WEB.SEASON_MAPS, *WEB.MARINE_MAPS, 'map-landscape.js')}
+        tag = b'  <script src="/map-landscape.js" defer></script>'
+        first = WEB.rewrite_html(tag, assets)
+        self.assertRegex(first, rb'data-marine="[a-f0-9]{64}"')
+        for key in WEB.MARINE_MAPS:
+            self.assertEqual(assets[key][8:12], b'WEBP')
+            self.assertNotEqual(first, WEB.rewrite_html(tag, {**assets, key: assets[key][:-1]}))
+
     def test_season_layers_publish_static_assets_and_refuse_stale_art(self):
         names = WEB.static_allowlist()
         self.assertEqual(names['map-landscape.js'], 'map-landscape.js')

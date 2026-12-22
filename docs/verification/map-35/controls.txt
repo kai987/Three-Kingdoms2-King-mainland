@@ -1,0 +1,8 @@
+desktop selected through transparent fill gongsun
+touch selected through transparent fill gongsun
+{"device":"desktop","stage":"opening","curved":187,"steps":51,"skins":0,"trunk":true,"zoom":24,"projection":"eqc","range":"local","width":661.28125,"height":604.5,"tiles":["eqc-3-1"],"city":"wei","inFrame":true,"dockOverflow":0}
+{"device":"touch","stage":"opening","curved":187,"steps":51,"skins":0,"trunk":true,"zoom":24,"projection":"eqc","range":"local","width":378,"height":286.28125,"tiles":["eqc-3-1"],"city":"wei","inFrame":true,"dockOverflow":0}
+{"device":"desktop","stage":"lambert","curved":193,"steps":45,"skins":0,"trunk":true,"zoom":16,"projection":"laea","range":"local","width":661.28125,"height":604.5,"tiles":["laea-2-0","laea-2-1"],"city":"wei","inFrame":true,"dockOverflow":0}
+{"device":"touch","stage":"lambert","curved":193,"steps":45,"skins":0,"trunk":true,"zoom":24,"projection":"laea","range":"local","width":378,"height":286.28125,"tiles":["laea-2-0","laea-2-1"],"city":"wei","inFrame":true,"dockOverflow":0}
+{"device":"desktop","stage":"campaign","curved":187,"steps":51,"skins":0,"trunk":true,"zoom":22,"projection":"eqc","range":"local","width":1006.8125,"height":657.21875,"tiles":["eqc-3-1"],"city":"yingchuan","inFrame":true,"dockOverflow":0}
+{"device":"touch","stage":"campaign","curved":187,"steps":51,"skins":0,"trunk":true,"zoom":24,"projection":"eqc","range":"local","width":378,"height":286.28125,"tiles":["eqc-3-1"],"city":"yingchuan","inFrame":true,"dockOverflow":0}

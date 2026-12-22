@@ -6,12 +6,30 @@
     4096
   ],
   "sourcePixels": [
-    5616,
-    5400
+    10816,
+    8192
   ],
+  "sourceTiles": {
+    "assets/map-detail/laea-0-0.webp": "7e253bbc3e955078650a61a3a321d0766032956b8614f6fd2ddb14f877de4de7",
+    "assets/map-detail/laea-1-0.webp": "55f25dbf2f7e78d680b2e1663ac5e6271fada04fbf607781baf143f9fa41f5fe",
+    "assets/map-detail/laea-2-0.webp": "d6e170c222b75b483e4120e1a16e866df30c91fffb1c5bacbed403c26c4854b5",
+    "assets/map-detail/laea-3-0.webp": "0fd8b71aa6be1c01c70de5e90497214f3f976459ae189ef65c5bfda8e0121940",
+    "assets/map-detail/laea-0-1.webp": "1d306b09b1d3e7c40bbb1539f3a683c4e63a4cda6f8a1c4fa32264b7b4eb0e86",
+    "assets/map-detail/laea-1-1.webp": "73cc7043c5c14b5cdf719a8709954ea53dd456d6eff583714c8bc2d29adf896a",
+    "assets/map-detail/laea-2-1.webp": "66f7f13a560912154176b60f2f6f05bf98edd5f4b22a5ed599da954922f8af88",
+    "assets/map-detail/laea-3-1.webp": "5f50163c8d83161a91d40d4893a6d3df2147431cce8c6b2360f616c1eb41e25a",
+    "assets/map-detail/laea-0-2.webp": "9563a9cf68e198a8e8abfe9c084334fe0ed07689366d953b49f25163962f6fd2",
+    "assets/map-detail/laea-1-2.webp": "2707f13615b8334cb7df3b8765440398ae6063fd1594ab7b8db933ee351f5b9d",
+    "assets/map-detail/laea-2-2.webp": "f65dd77bed3e2a2305bf21cf49c6302115513e285897733752fbbf28698aeb1d",
+    "assets/map-detail/laea-3-2.webp": "bd9e7dd44847bc8c148abbbdd557f84b597da388408ca85cf582e7628bfab280",
+    "assets/map-detail/laea-0-3.webp": "734b8d1d7119e067cd29430f5f2b1e8dc53bceedbed906326ed0b7b03b9739e2",
+    "assets/map-detail/laea-1-3.webp": "e477ec5cab18e435b525d57fd6e18737528ee7827cb767c52461283a43b88ef1",
+    "assets/map-detail/laea-2-3.webp": "c15558952314320372b6461f55d35be37ffa1d77b0d7aefc4851f8a43b77f0bd",
+    "assets/map-detail/laea-3-3.webp": "feca3ebb4d5f397e7b1797488916ac0c0e122fa450f86fa826d4ad2e3d10e9aa"
+  },
   "projection": "laea",
   "anchors": "9769077bd9d522ad2535006b2f8f02677586b87bd9c6717fda801257372231af",
-  "preview": "76acd340ee70cda69e5d149cad0af1f8f9ad1b2e594e5396eb09b0fd9aad41ef",
+  "preview": "04634e411f07f2fe4506ba869c610eb110a4f478ba9a3608d22f7189d4a2fe8c",
   "forts": {
     "assets/map-fort-normal.webp": "ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c",
     "assets/map-fort-large.webp": "c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8",
@@ -19,10 +37,10 @@
     "assets/map-fort-outpost.webp": "eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d"
   },
   "inputs": {
-    "campaign_crop.cjs": "30335f91c124ed89cbc9295cebbbf02f34954dcd155877b47436e5f3b4913c21",
+    "campaign_crop.cjs": "7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28",
     "map-extent.js": "ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801",
-    "assets/map-wide.webp": "d0fccfe1304abd7524ed33a50f6391467ef1661e410eebd614973fcfc026dd7f",
-    "render_regional_map.cjs": "31212a016a840ab763115a282dca079af7bf6c4085406c2f6896bef64b79c4de",
+    "assets/map-wide.webp": "7e796a309d352f508a888d692005ebf5d86467d2cf3a990edb48381f6d03ac2c",
+    "render_regional_map.cjs": "3a9f9d8fb571deded7a4ea543123165f1c8fe6a40ad47855240f8c531eb48809",
     "config/southern-29.json": "7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25",
     "build_map_relief.py": "1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172",
     "config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",
@@ -46,6 +64,6 @@
     "map-source/geographic-tiles.sha256": "c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c"
   },
   "output": "assets/map-regions.webp",
-  "sha256": "725023b7b742a4147e319c251f745166e91b07b1092cfeda0714efd6a3f1ccf8",
-  "bytes": 7091184
+  "sha256": "851f56424b58ebcf6214c303e94ff43589e9c0c51b04f70425b09ce425a5c631",
+  "bytes": 10421842
 }
