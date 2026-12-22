@@ -408,6 +408,14 @@ def soldier_combat_static_assets(here=None):
         return {}
 
 
+def map_canal_static_assets():
+    # Serve only compiled works, never the source survey or build receipts.
+    keys = 'xin li jia taolu baima lukou bian huaiyang baichi pogang'.split()
+    files = (f'assets/map-canals/{key}-{projection}.webp'
+             for key in keys for projection in ('eqc', 'laea'))
+    return {'/' + name: (name, 'image/webp') for name in files}
+
+
 def map_detail_static_assets():
     files = (f'assets/map-detail/{projection}-{x}-{y}.webp'
              for projection, count in [('eqc', 6), ('laea', 4)]
@@ -997,6 +1005,7 @@ def main():
               '/map-administration.js': ('map-administration.js', 'text/javascript; charset=utf-8'),
               '/map-history-data.js': ('map-history-data.js', 'text/javascript; charset=utf-8'),
               '/map-canal-data.js': ('map-canal-data.js', 'text/javascript; charset=utf-8'),
+              '/map-canal-art.js': ('map-canal-art.js', 'text/javascript; charset=utf-8'),
               '/map-canals.js': ('map-canals.js', 'text/javascript; charset=utf-8'),
               '/map-history.js': ('map-history.js', 'text/javascript; charset=utf-8'),
               '/map-history.css': ('map-history.css', 'text/css; charset=utf-8'),
@@ -1157,6 +1166,7 @@ def main():
     static.update(soldier_combat_static_assets())
     static.update(battlefield_static_assets())
     static.update(map_detail_static_assets())
+    static.update(map_canal_static_assets())
     static.update(enhanced_battle_static_assets())
 
     lab = TestBench(game) if args.test_lab else None

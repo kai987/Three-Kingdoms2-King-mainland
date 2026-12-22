@@ -59,38 +59,46 @@ function encodeTile({regional,x,y,w,h}){
  return patch.toDataURL('image/webp',.91).split(',')[1];
 }
 
-async function main(){
- const source=fs.readFileSync(path.join(process.argv[2],'extent.json'));
- const {grid,levels,geography,additions,bounds,dry,riverLanes}=JSON.parse(source);
+// The natural master and dated waterworks share the same inputs.
+async function prepare(page,source,proof=false){
+ const {grid,levels,geography,additions,riverLanes}=JSON.parse(source);
  require('./map-river-curves.js');
  if(JSON.stringify(riverLanes)!==JSON.stringify(globalThis.GameRiverCurves))
   throw Error('Rebuild river curves and extent grid together');
  if(!geography.riverArt)throw Error('Rebuild the extent grid with registered river artwork');
- geography.riverProof=process.argv.includes('--river-proof');
+ geography.riverProof=proof;
  const {land,projection}=global.GameMapGeography;
  geography.campaign={land,projection};
+ const data=name=>'data:image/png;base64,'+read('map-source/'+name+'.png').toString('base64');
+ const sourceArt={grid,levels,geography,additions,
+  land:data('regional-land'),valleys:data('valleys'),woodlands:data('woodlands'),ridges:data('ridges'),riparian:data('riparian')};
+ await page.addScriptTag({path:path.join(__dirname,'map-geography.js')});
+ await page.addScriptTag({path:path.join(__dirname,'map-extent.js')});
+ // Register every opening once on the master sheet. No per-scenario
+ // changes to the water survey or the campaign's movement graph.
+ require('./map-extent.js');
+ require('./world-chart.js');
+ require('./map-geo-bridges.js');
+ require('./land-chart.js');
+ const {project,fromBase}=globalThis.GameMapExtent;
+ const towns=[...Object.values(globalThis.GameMapGeography.cities).map(fromBase),
+   ...Object.values(globalThis.GameWorldChart.sites).map(ll=>project(...ll))];
+ const crossings=[...Object.values(globalThis.GameMapGeoBridges.bridges).map(b=>fromBase(b.center)),
+   ...Object.values(globalThis.GameLandChart.bridges).flat(2)];
+ return {...sourceArt,towns,crossings};
+}
+
+async function main(){
+ const source=fs.readFileSync(path.join(process.argv[2],'extent.json'));
+ const {bounds,dry}=JSON.parse(source);
  const browser=await chromium.launch({channel:'chromium'});
  try{
   const page=await browser.newPage();
-  const data=name=>'data:image/png;base64,'+read('map-source/'+name+'.png').toString('base64');
-  const sourceArt={grid,levels,geography,additions,
-   land:data('regional-land'),valleys:data('valleys'),woodlands:data('woodlands'),ridges:data('ridges'),riparian:data('riparian')};
-  await page.addScriptTag({path:path.join(__dirname,'map-geography.js')});
-  await page.addScriptTag({path:path.join(__dirname,'map-extent.js')});
-  // Register every opening once on the master sheet. No per-scenario
-  // changes to the water survey or the campaign's movement graph.
-  require('./map-extent.js');
-  require('./world-chart.js');
-  require('./map-geo-bridges.js');
-  require('./land-chart.js');
-  const {project,fromBase}=globalThis.GameMapExtent;
-  const towns=[...Object.values(globalThis.GameMapGeography.cities).map(fromBase),
-    ...Object.values(globalThis.GameWorldChart.sites).map(ll=>project(...ll))];
-  const crossings=[...Object.values(globalThis.GameMapGeoBridges.bridges).map(b=>fromBase(b.center)),
-    ...Object.values(globalThis.GameLandChart.bridges).flat(2)];
+  const prepared=await prepare(page,source,process.argv.includes('--river-proof'));
+  const {geography,levels,grid,additions}=prepared;
   // Paint once. Decode neither a second illustration nor an overview
   // for the tiles. Both are sampled from the same full-resolution pixels.
-  const {webp,preview,...stats}=await page.evaluate(paint,{...sourceArt,towns,crossings});
+  const {webp,preview,...stats}=await page.evaluate(paint,prepared);
   if(stats.masterPixels.join()!=='14976,14400')throw Error('Wrong master resolution');
   if(geography.riverProof){
    const proof=await page.evaluate(()=>{
@@ -134,4 +142,5 @@ async function main(){
   require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,script)],{stdio:'inherit'});
  }
 }
-main().catch(error=>{console.error(error);process.exitCode=1;});
+module.exports={prepare};
+if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;});

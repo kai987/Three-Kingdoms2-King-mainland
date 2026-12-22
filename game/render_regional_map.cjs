@@ -694,205 +694,6 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
     // Preserve its wet core even between two opposite banks.
     return Math.max(mix(original,value,.87)+.23,Math.min(.48,original+.18));
   }
-  // Draw water last. The bank is continuous over every brush and river mouth.
-  const final=ctx.getImageData(0,0,canvas.width,canvas.height),rgb=final.data;
-  // Store a temporary dry-land mask in the alpha channel. It clips the
-  // foot of each rocky outcrop before either projection is sampled.
-  const fringe=[];
-  for(let j=0,k=0;j<canvas.height;j++) {
-    const y=(j+.5)/scale;
-    for(let i=0;i<canvas.width;i++,k+=4) {
-      rgb[k+3]=255;
-      const x=(i+.5)/scale;
-      let d=sample(coast,x,y),r=sample(channels,x,y);
-      let bedIndex=-1;
-      if(art&&i>=art.left&&i<art.left+art.stride&&j>=art.top&&j<art.top+art.rows)
-        bedIndex=(j-art.top)*art.stride+i-art.left;
-      let dx=0,dy=0,seat=0,surveyed=r;
-      {
-        const a=Math.min(W-2,Math.floor(x)),b=Math.min(H-2,Math.floor(y));
-        const point=k=>mix(mix(banks[k],banks[k+2],x-a),mix(banks[k+2*W],banks[k+2*W+2],x-a),y-b);
-        const index=2*(a+b*W);
-        dx=point(index);dy=point(index+1);
-        const p=a+b*W;
-        seat=mix(mix(quays[p],quays[p+1],x-a),mix(quays[p+W],quays[p+W+1],x-a),y-b);
-        if(Math.abs(r)<7)r=bendField(channels,x+dx,y+dy,w,h,sample(channels,x+dx,y+dy));
-      }
-      if(survey){
-        const {cols,rows,c,s,radius}=survey,a=cols[i],b=rows[j];
-        const k=radius*Math.sqrt(2/(1+s*b.sin+c*b.cos*a.cos));
-        const u=676+k*b.cos*a.sin,v=512-k*(c*b.sin-s*b.cos*a.cos);
-        const blend=clamp(Math.min(u,v,1352-u,1024-v)/12);
-        if(blend){
-          d=mix(d,sample(survey.coast,u,v,676,512),blend);
-          let river=sample(survey.rivers,u,v,676,512);
-          surveyed=mix(surveyed,river,blend);
-          if(Math.abs(river)<7){
-            const east=u+dx,north=v+dy;
-            river=bendField(survey.rivers,east,north,676,512,sample(survey.rivers,east,north,676,512));
-          }
-          r=mix(r,river,blend);
-          if(bedIndex>=0&&(art.bed[bedIndex]>-6||surveyed>-4)){
-            const base=art.bed[bedIndex],anchor=art.core[bedIndex];
-            const fixed=sample(art.protectedWater,u,v,676,512);
-            // Replace abandoned curves, including the strips between the
-            // three old Hai tributaries. Keep lakes and other basins intact.
-            const reach=Math.max(clamp((base+6)/2.4),clamp((surveyed+4)/2));
-            const weight=blend*reach*clamp(-fixed*.72);
-            const ripple=.43*noise(x/5,y/4)+.23*noise(x*.52,y*.66)
-              +.14*noise(x*.84,y*.93)+.16*clamp(r-base)-.08;
-            const line=Math.max(base+ripple,anchor);
-            r=mix(r,line,weight);
-            surveyed=Math.max(anchor-.1,mix(surveyed,Math.max(line-.17,base-.21),weight));
-            if(proof&&fixed>=0)proof[bedIndex]=4;
-          }
-        }
-      }
-      const speckle=grain(i,j);
-      const fine=noise(x/3,y/2);
-      const shore=d+.32*fine+.12*speckle;
-      if(proof&&bedIndex>=0&&(shore>0||d>0))proof[bedIndex]|=2;
-      if(shore>0) {
-        rgb[k+3]=0;
-        const brush=noise(x/18,y/9), swell=noise(x/74,y/56);
-        const depth=Math.max(0,shore*(1+.21*brush+.35*swell));
-        const shelf=Math.exp(-depth/26), shallows=Math.exp(-depth/5.4);
-        const streak=noise(x/6,y*1.4+3*brush);
-        const wave=clamp((streak-.28)*7)*clamp(.36+swell+brush);
-        const wash=4*speckle+6*fine+12*brush+15*swell+7*streak+wave*21+current(i,j)*.65;
-        const foam=clamp(1.2-shore)*54+clamp(1-Math.abs(depth-3.6))*23;
-        rgb[k]=5+11*shelf+48*shallows+wash*.72+foam*.85;
-        rgb[k+1]=63+39*shelf+42*shallows+wash+foam*.98;
-        rgb[k+2]=73+35*shelf+27*shallows+wash+foam*.94;
-      } else {
-        // Raise chroma in midtones while protecting pale snow and dark
-        // crevices. Ochre highlights and green canopies retain separate hues.
-        const ink=.30*rgb[k]+.59*rgb[k+1]+.11*rgb[k+2];
-        const tone=clamp((230-ink)/55)*clamp(ink/64);
-        const sun=tone*(-8+.13*(ink-112));
-        for(let c=0;c<3;c++)rgb[k+c]+=sun-tone*(rgb[k+c]-ink)*.08;
-        // Retain the painted surface up to the bank.
-        const edge=clamp((shore+2.2)/1.76);
-        const shadow=clamp(1-Math.abs(shore+.52)*2);
-        const value=4*speckle-shadow*60;
-        rgb[k]=mix(rgb[k],207,edge)+value;
-        rgb[k+1]=mix(rgb[k+1],187,edge)+value;
-        rgb[k+2]=mix(rgb[k+2],148,edge)+value;
-        // Slate shadows stay distinct from the deep blue of narrow streams.
-        rgb[k]=Math.max(rgb[k],rgb[k+2]-21);
-      }
-      const cell=Math.floor(y)*W+Math.floor(x);
-      const crop=grainBelt[cell];
-      const dryGround=steppe[cell];
-      if(shore<=0){
-        // Break up the foot of each long ridge with the smaller, craggy
-        // forest brush. Sample continuously in world space, never per tile.
-        const band=terrain[3].density[cell];
-        if(band>.12||seat>0){
-          // Use the wrapped, upright paintings for both dry layers. A
-          // reflected texture here would invert villages and duplicate peaks.
-          const u=i+187+Math.round(32*noise(x/19,y/31));
-          const v=j+79+Math.round(17*noise(y/12,x/27));
-          const forest=terrain[3],floor=terrain[4];
-          const grove=4*((v%forest.th)*forest.tw+u%forest.tw);
-          const field=4*((v%floor.th)*floor.tw+u%floor.tw);
-          const cliff=clamp((rgb[k]-rgb[k+1]+2)/27)*clamp((rgb[k]-90)/70);
-          const patch=noise(x/15,y/9)+.45*noise(x/5,y/4)+.12*fine;
-          const trees=clamp((band-.12)*1.7)*clamp(.43+patch*3.4)*(1-.92*cliff);
-          // A low terrace above the water line around fortified sites.
-          const meadow=clamp((seat-.13)*1.95+patch*.91)*clamp(seat*6);
-          for(let c=0;c<3;c++){
-            const canopy=mix(rgb[k+c],forest.px[grove+c],trees);
-            rgb[k+c]=mix(canopy,floor.px[field+c],meadow*(.92-.73*crop));
-          }
-        }
-        // Blue-green shadow, yellow-green canopy and sunlit ochre fields.
-        const lum=rgb[k]*.3+rgb[k+1]*.59+rgb[k+2]*.11;
-        const wood=clamp((rgb[k+1]-rgb[k+2])/35)*clamp((215-lum)/60);
-        const dark=clamp((122-lum)/95),gold=clamp((lum-93)/70);
-        rgb[k]+=wood*(14*gold-12*dark);
-        rgb[k+1]+=wood*(6+7*gold-3*dark);
-        rgb[k+2]+=wood*(7+12*dark-14*gold);
-      }
-      if(wide&&shore<=0){
-        const l=.3*rgb[k]+.59*rgb[k+1]+.11*rgb[k+2];
-        const warm=clamp((l-60)/94),sun=clamp((220-l)/60);
-        if(crop>0){
-          // Keep tree shadows dark and the hedges green between fields.
-          const ears=crop*warm*sun*clamp((rgb[k]-rgb[k+1]+21)/36);
-          rgb[k]+=ears*29;rgb[k+1]+=ears*8;rgb[k+2]-=ears*13;
-        }
-        if(dryGround>0){
-          const grass=noise(x/24,y/14)+.48*noise(x/11,y/7);
-          const dry=dryGround*clamp(.71+fine*.28+grass*.72)*clamp(.28-r*.22)*sun;
-          const grit=noise(x/8,y/5)*14+speckle*6;
-          rgb[k]=mix(rgb[k],l+14+warm*17+grit,dry);
-          rgb[k+1]=mix(rgb[k+1],l+2+warm*6+grit,dry);
-          rgb[k+2]=mix(rgb[k+2],l+4-warm*51+grit,dry);
-        }
-        if(valley[cell]>0){
-          // Thin, discontinuous layers of air behind sunlit slopes.
-          const air=valley[cell]*clamp(.6+noise(x/15,y/3)+fine*.27)*.4*(1-seat);
-          rgb[k]=mix(rgb[k],151,air);rgb[k+1]=mix(rgb[k+1],183,air);rgb[k+2]=mix(rgb[k+2],202,air);
-        }
-      }
-      if(r>-4.4&&d<=0){
-        // Broken tree line above a recessed bank, sun-facing rock ledges,
-        // wet gravel and shallows, on both sides of every channel.
-        const stone=noise(x*1.57,y*2.1),tuft=noise(x*.73,y*1.08);
-        const ledge=noise(x*.32,y*.47),reed=noise(x*2.7,y*1.8);
-        const chip=noise(x*3.6+fine,y*3.2+tuft);
-        const bend=r+clamp(1-r*1.8)*(.47*tuft+.23*stone+.085*speckle+.39*ledge+.16*chip);
-        // Anchor the wet core and the dry divide before downsampling.
-        // Let the bank meander freely in the strip between the two.
-        const inner=Math.min(.49,surveyed+.21-1.35*clamp(-surveyed*2));
-        const outer=Math.max(-.84,surveyed*1.5+.8);
-        const lip=Math.min(outer,Math.max(inner,bend));
-        if(proof&&bedIndex>=0&&lip>=0)proof[bedIndex]|=1;
-        // Scatter in world space along the actual cut bank, including the
-        // campaign survey. The delta uses reeds, gorges get exposed rock.
-        if(!(i%4)&&!(j%4)&&lip<-.46&&lip>-1.62&&grain(i+37,j)<-.451){
-          const crag=rolling(Math.floor(x),Math.floor(y))>325;
-          const kind=grain(i,j+5)+.5;
-          const rocky=crag||dryGround>.46;
-          fringe.push([i,j,kind<(rocky?.64:.2)?2:kind<.74?3:kind<.87?0:1]);
-        }
-        const side=noise(x/10,y/8);
-        const bluff=clamp(.51+side+ledge*.52);
-        const grove=4*(reflect(2*j)*608+reflect(2*i+Math.round(6*fine)));
-        const leaf=thicket[grove+1];
-        const shelf=.13+1.13*bluff+.78*tuft+.39*reed+seat*(.38+.37*stone);
-        const slope=clamp((lip+shelf)*6.1)*clamp(.85+ledge+.92*stone+.51*tuft+chip*.4);
-        const shadow=clamp(1-Math.abs(lip+shelf+.14)*2.4);
-        const shrub=clamp(1-Math.abs(lip+shelf+.96)*.49)*clamp(.64+tuft+reed+leaf/310);
-        const sun=clamp(.46+stone*1.32+tuft+ledge*.7);
-        // Use the painted outcrops for facets above the waterline.
-        // The darkest side of each ledge is just below its lit rim.
-        const rock=4*(reflect(j+Math.round(3*tuft))*608+reflect(i+Math.round(4*fine)));
-        const facets=thicket[rock]*.37+thicket[rock+1]*.41-74;
-        const clay=19*tuft+16*ledge+stone*42+34*sun+18*speckle-42*shadow
-          +seat*(11+31*reed+11*sun)+facets*.98+chip*38;
-        // A broken ochre rim, dark wet stone below and a fine bright
-        // thread of foam. The edge stays within the surveyed channel.
-        const water=clamp(.52+lip*7.5),deep=clamp(lip*.49);
-        const shoreLight=clamp(1-Math.abs(lip+.31+.09*reed)*6.8)*(17+43*sun);
-        const surface=current(i,j)*.71+fine*14+noise(x/7,y/5)*18;
-        const wave=noise(x*.59,y*3.6+fine+tuft*.38);
-        const ripple=noise(x*1.09+stone*.32,y*6.3+tuft+ledge);
-        const glint=clamp((ripple+.32*wave-.28)*9.3);
-        const wetEdge=clamp(1-Math.abs(lip+.099)*8.4);
-        const foam=clamp(1-Math.abs(lip-.24)*2.46)*clamp(.41+wave+stone+seat*.19);
-        const reflected=clamp(1-lip*.85)*clamp(.45+tuft-side+wave);
-        const wash=surface+wave*20+foam*83+glint*(24+31*sun)+ripple*12+speckle*6-reflected*38;
-        const shallows=clamp(1-lip*.84)*(11+10*tuft);
-        rgb[k+3]=255*(1-water);
-        const bank=(base,green,rock)=>mix(mix(base,green,shrub)-shadow*11,rock+clay+shoreLight,slope)-28*wetEdge;
-        rgb[k]=mix(bank(rgb[k],thicket[grove],109),43-23*deep+wash*.93+shallows,water);
-        rgb[k+1]=mix(bank(rgb[k+1],leaf,87),120-36*deep+wash+shallows,water);
-        rgb[k+2]=mix(bank(rgb[k+2],thicket[grove+2],57),140-39*deep+wash+shallows*.8,water);
-      }
-    }
-  }
   // Prepare each small brush once. Composite from back to front without
   // allocating another map-sized surface or laying stones in the stream.
   const brush=await texture(riparian);
@@ -905,35 +706,255 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
       ink.drawImage(brush,sx,sy,sw,sh,0,0,width,pad.height);
       return ink.getImageData(0,0,width,pad.height);
     }));
-  for(const [i,j,kind] of fringe){
-    const {data,width,height}=stamps[kind][Math.floor((grain(j,i)+.5)*4)];
-    const flip=grain(i+4,j-3)<0;
-    const left=i-(width>>1),top=j-Math.round(height*.84);
-    if(left<0||top<0||left+width>final.width||top+height>final.height)continue;
-    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-      const p=4*((top+y)*final.width+left+x),s=4*(y*width+(flip?width-1-x:x));
-      const alpha=rgb[p+3]*data[s+3]*.92/65025;
-      for(let c=0;c<3;c++)rgb[p+c]=mix(rgb[p+c],data[s+c],alpha);
+
+  // A commissioned canal uses a small window of the very same master.
+  // World indices drive noise, shade and bank placement. Only the output
+  // buffer and the stencil are local to the window.
+  function finish(x0,y0,width,height,cut,wet){
+    // Draw water last. The bank is continuous over every brush and river mouth.
+    const final=ctx.getImageData(x0,y0,width,height),rgb=final.data;
+    // Store a temporary dry-land mask in the alpha channel. It clips the
+    // foot of each rocky outcrop before either projection is sampled.
+    const fringe=[];
+    for(let j=y0,k=0;j<y0+height;j++) {
+      const y=(j+.5)/scale;
+      for(let i=x0;i<x0+width;i++,k+=4) {
+        rgb[k+3]=255;
+        const x=(i+.5)/scale;
+        let d=sample(coast,x,y),r=sample(channels,x,y);
+        let bedIndex=-1;
+        if(art&&i>=art.left&&i<art.left+art.stride&&j>=art.top&&j<art.top+art.rows)
+          bedIndex=(j-art.top)*art.stride+i-art.left;
+        let dx=0,dy=0,seat=0,surveyed=r;
+        {
+          const a=Math.min(W-2,Math.floor(x)),b=Math.min(H-2,Math.floor(y));
+          const point=k=>mix(mix(banks[k],banks[k+2],x-a),mix(banks[k+2*W],banks[k+2*W+2],x-a),y-b);
+          const index=2*(a+b*W);
+          dx=point(index);dy=point(index+1);
+          const p=a+b*W;
+          seat=mix(mix(quays[p],quays[p+1],x-a),mix(quays[p+W],quays[p+W+1],x-a),y-b);
+          if(Math.abs(r)<7)r=bendField(channels,x+dx,y+dy,w,h,sample(channels,x+dx,y+dy));
+        }
+        if(survey){
+          const {cols,rows,c,s,radius}=survey,a=cols[i],b=rows[j];
+          const k=radius*Math.sqrt(2/(1+s*b.sin+c*b.cos*a.cos));
+          const u=676+k*b.cos*a.sin,v=512-k*(c*b.sin-s*b.cos*a.cos);
+          const blend=clamp(Math.min(u,v,1352-u,1024-v)/12);
+          if(blend){
+            d=mix(d,sample(survey.coast,u,v,676,512),blend);
+            let river=sample(survey.rivers,u,v,676,512);
+            surveyed=mix(surveyed,river,blend);
+            if(Math.abs(river)<7){
+              const east=u+dx,north=v+dy;
+              river=bendField(survey.rivers,east,north,676,512,sample(survey.rivers,east,north,676,512));
+            }
+            r=mix(r,river,blend);
+            if(bedIndex>=0&&(art.bed[bedIndex]>-6||surveyed>-4)){
+              const base=art.bed[bedIndex],anchor=art.core[bedIndex];
+              const fixed=sample(art.protectedWater,u,v,676,512);
+              // Replace abandoned curves, including the strips between the
+              // three old Hai tributaries. Keep lakes and other basins intact.
+              const reach=Math.max(clamp((base+6)/2.4),clamp((surveyed+4)/2));
+              const weight=blend*reach*clamp(-fixed*.72);
+              const ripple=.43*noise(x/5,y/4)+.23*noise(x*.52,y*.66)
+                +.14*noise(x*.84,y*.93)+.16*clamp(r-base)-.08;
+              const line=Math.max(base+ripple,anchor);
+              r=mix(r,line,weight);
+              surveyed=Math.max(anchor-.1,mix(surveyed,Math.max(line-.17,base-.21),weight));
+              if(proof&&fixed>=0)proof[bedIndex]=4;
+            }
+          }
+        }
+        // A new cutting only adds water. Use the original shore, brush and
+        // lighting pass at both banks, leaving existing deeper water intact.
+        if(cut && cut[k>>2]>-5){
+          const depth=cut[k>>2];
+          const ripple=.28*noise(x/5,y/4)+.16*noise(x*.52,y*.66)+.09*noise(x*.84,y*.93);
+          const edge=Math.max(depth-.10,depth+ripple);
+          r=Math.max(r,edge);
+          surveyed=Math.max(surveyed,depth-.12,edge-.18);
+        }
+        const speckle=grain(i,j);
+        const fine=noise(x/3,y/2);
+        const shore=d+.32*fine+.12*speckle;
+        if(proof&&bedIndex>=0&&(shore>0||d>0))proof[bedIndex]|=2;
+        if(shore>0) {
+          rgb[k+3]=0;
+          const brush=noise(x/18,y/9), swell=noise(x/74,y/56);
+          const depth=Math.max(0,shore*(1+.21*brush+.35*swell));
+          const shelf=Math.exp(-depth/26), shallows=Math.exp(-depth/5.4);
+          const streak=noise(x/6,y*1.4+3*brush);
+          const wave=clamp((streak-.28)*7)*clamp(.36+swell+brush);
+          const wash=4*speckle+6*fine+12*brush+15*swell+7*streak+wave*21+current(i,j)*.65;
+          const foam=clamp(1.2-shore)*54+clamp(1-Math.abs(depth-3.6))*23;
+          rgb[k]=5+11*shelf+48*shallows+wash*.72+foam*.85;
+          rgb[k+1]=63+39*shelf+42*shallows+wash+foam*.98;
+          rgb[k+2]=73+35*shelf+27*shallows+wash+foam*.94;
+        } else {
+          // Raise chroma in midtones while protecting pale snow and dark
+          // crevices. Ochre highlights and green canopies retain separate hues.
+          const ink=.30*rgb[k]+.59*rgb[k+1]+.11*rgb[k+2];
+          const tone=clamp((230-ink)/55)*clamp(ink/64);
+          const sun=tone*(-8+.13*(ink-112));
+          for(let c=0;c<3;c++)rgb[k+c]+=sun-tone*(rgb[k+c]-ink)*.08;
+          // Retain the painted surface up to the bank.
+          const edge=clamp((shore+2.2)/1.76);
+          const shadow=clamp(1-Math.abs(shore+.52)*2);
+          const value=4*speckle-shadow*60;
+          rgb[k]=mix(rgb[k],207,edge)+value;
+          rgb[k+1]=mix(rgb[k+1],187,edge)+value;
+          rgb[k+2]=mix(rgb[k+2],148,edge)+value;
+          // Slate shadows stay distinct from the deep blue of narrow streams.
+          rgb[k]=Math.max(rgb[k],rgb[k+2]-21);
+        }
+        const cell=Math.floor(y)*W+Math.floor(x);
+        const crop=grainBelt[cell];
+        const dryGround=steppe[cell];
+        if(shore<=0){
+          // Break up the foot of each long ridge with the smaller, craggy
+          // forest brush. Sample continuously in world space, never per tile.
+          const band=terrain[3].density[cell];
+          if(band>.12||seat>0){
+            // Use the wrapped, upright paintings for both dry layers. A
+            // reflected texture here would invert villages and duplicate peaks.
+            const u=i+187+Math.round(32*noise(x/19,y/31));
+            const v=j+79+Math.round(17*noise(y/12,x/27));
+            const forest=terrain[3],floor=terrain[4];
+            const grove=4*((v%forest.th)*forest.tw+u%forest.tw);
+            const field=4*((v%floor.th)*floor.tw+u%floor.tw);
+            const cliff=clamp((rgb[k]-rgb[k+1]+2)/27)*clamp((rgb[k]-90)/70);
+            const patch=noise(x/15,y/9)+.45*noise(x/5,y/4)+.12*fine;
+            const trees=clamp((band-.12)*1.7)*clamp(.43+patch*3.4)*(1-.92*cliff);
+            // A low terrace above the water line around fortified sites.
+            const meadow=clamp((seat-.13)*1.95+patch*.91)*clamp(seat*6);
+            for(let c=0;c<3;c++){
+              const canopy=mix(rgb[k+c],forest.px[grove+c],trees);
+              rgb[k+c]=mix(canopy,floor.px[field+c],meadow*(.92-.73*crop));
+            }
+          }
+          // Blue-green shadow, yellow-green canopy and sunlit ochre fields.
+          const lum=rgb[k]*.3+rgb[k+1]*.59+rgb[k+2]*.11;
+          const wood=clamp((rgb[k+1]-rgb[k+2])/35)*clamp((215-lum)/60);
+          const dark=clamp((122-lum)/95),gold=clamp((lum-93)/70);
+          rgb[k]+=wood*(14*gold-12*dark);
+          rgb[k+1]+=wood*(6+7*gold-3*dark);
+          rgb[k+2]+=wood*(7+12*dark-14*gold);
+        }
+        if(wide&&shore<=0){
+          const l=.3*rgb[k]+.59*rgb[k+1]+.11*rgb[k+2];
+          const warm=clamp((l-60)/94),sun=clamp((220-l)/60);
+          if(crop>0){
+            // Keep tree shadows dark and the hedges green between fields.
+            const ears=crop*warm*sun*clamp((rgb[k]-rgb[k+1]+21)/36);
+            rgb[k]+=ears*29;rgb[k+1]+=ears*8;rgb[k+2]-=ears*13;
+          }
+          if(dryGround>0){
+            const grass=noise(x/24,y/14)+.48*noise(x/11,y/7);
+            const dry=dryGround*clamp(.71+fine*.28+grass*.72)*clamp(.28-r*.22)*sun;
+            const grit=noise(x/8,y/5)*14+speckle*6;
+            rgb[k]=mix(rgb[k],l+14+warm*17+grit,dry);
+            rgb[k+1]=mix(rgb[k+1],l+2+warm*6+grit,dry);
+            rgb[k+2]=mix(rgb[k+2],l+4-warm*51+grit,dry);
+          }
+          if(valley[cell]>0){
+            // Thin, discontinuous layers of air behind sunlit slopes.
+            const air=valley[cell]*clamp(.6+noise(x/15,y/3)+fine*.27)*.4*(1-seat);
+            rgb[k]=mix(rgb[k],151,air);rgb[k+1]=mix(rgb[k+1],183,air);rgb[k+2]=mix(rgb[k+2],202,air);
+          }
+        }
+        if(r>-4.4&&d<=0){
+          // Broken tree line above a recessed bank, sun-facing rock ledges,
+          // wet gravel and shallows, on both sides of every channel.
+          const stone=noise(x*1.57,y*2.1),tuft=noise(x*.73,y*1.08);
+          const ledge=noise(x*.32,y*.47),reed=noise(x*2.7,y*1.8);
+          const chip=noise(x*3.6+fine,y*3.2+tuft);
+          const bend=r+clamp(1-r*1.8)*(.47*tuft+.23*stone+.085*speckle+.39*ledge+.16*chip);
+          // Anchor the wet core and the dry divide before downsampling.
+          // Let the bank meander freely in the strip between the two.
+          const inner=Math.min(.49,surveyed+.21-1.35*clamp(-surveyed*2));
+          const outer=Math.max(-.84,surveyed*1.5+.8);
+          const lip=Math.min(outer,Math.max(inner,bend));
+          if(proof&&bedIndex>=0&&lip>=0)proof[bedIndex]|=1;
+          // Scatter in world space along the actual cut bank, including the
+          // campaign survey. The delta uses reeds, gorges get exposed rock.
+          if(!(i%4)&&!(j%4)&&lip<-.46&&lip>-1.62&&grain(i+37,j)<-.451){
+            const crag=rolling(Math.floor(x),Math.floor(y))>325;
+            const kind=grain(i,j+5)+.5;
+            const rocky=crag||dryGround>.46;
+            fringe.push([i,j,kind<(rocky?.64:.2)?2:kind<.74?3:kind<.87?0:1]);
+          }
+          const side=noise(x/10,y/8);
+          const bluff=clamp(.51+side+ledge*.52);
+          const grove=4*(reflect(2*j)*608+reflect(2*i+Math.round(6*fine)));
+          const leaf=thicket[grove+1];
+          const shelf=.13+1.13*bluff+.78*tuft+.39*reed+seat*(.38+.37*stone);
+          const slope=clamp((lip+shelf)*6.1)*clamp(.85+ledge+.92*stone+.51*tuft+chip*.4);
+          const shadow=clamp(1-Math.abs(lip+shelf+.14)*2.4);
+          const shrub=clamp(1-Math.abs(lip+shelf+.96)*.49)*clamp(.64+tuft+reed+leaf/310);
+          const sun=clamp(.46+stone*1.32+tuft+ledge*.7);
+          // Use the painted outcrops for facets above the waterline.
+          // The darkest side of each ledge is just below its lit rim.
+          const rock=4*(reflect(j+Math.round(3*tuft))*608+reflect(i+Math.round(4*fine)));
+          const facets=thicket[rock]*.37+thicket[rock+1]*.41-74;
+          const clay=19*tuft+16*ledge+stone*42+34*sun+18*speckle-42*shadow
+            +seat*(11+31*reed+11*sun)+facets*.98+chip*38;
+          // A broken ochre rim, dark wet stone below and a fine bright
+          // thread of foam. The edge stays within the surveyed channel.
+          const water=clamp(.52+lip*7.5),deep=clamp(lip*.49);
+          const shoreLight=clamp(1-Math.abs(lip+.31+.09*reed)*6.8)*(17+43*sun);
+          const surface=current(i,j)*.71+fine*14+noise(x/7,y/5)*18;
+          const wave=noise(x*.59,y*3.6+fine+tuft*.38);
+          const ripple=noise(x*1.09+stone*.32,y*6.3+tuft+ledge);
+          const glint=clamp((ripple+.32*wave-.28)*9.3);
+          const wetEdge=clamp(1-Math.abs(lip+.099)*8.4);
+          const foam=clamp(1-Math.abs(lip-.24)*2.46)*clamp(.41+wave+stone+seat*.19);
+          const reflected=clamp(1-lip*.85)*clamp(.45+tuft-side+wave);
+          const wash=surface+wave*20+foam*83+glint*(24+31*sun)+ripple*12+speckle*6-reflected*38;
+          const shallows=clamp(1-lip*.84)*(11+10*tuft);
+          rgb[k+3]=255*(1-water);
+          const bank=(base,green,rock)=>mix(mix(base,green,shrub)-shadow*11,rock+clay+shoreLight,slope)-28*wetEdge;
+          rgb[k]=mix(bank(rgb[k],thicket[grove],109),43-23*deep+wash*.93+shallows,water);
+          rgb[k+1]=mix(bank(rgb[k+1],leaf,87),120-36*deep+wash+shallows,water);
+          rgb[k+2]=mix(bank(rgb[k+2],thicket[grove+2],57),140-39*deep+wash+shallows*.8,water);
+        }
+      }
     }
-  }
+    for(const [i,j,kind] of fringe){
+      const {data,width,height}=stamps[kind][Math.floor((grain(j,i)+.5)*4)];
+      const flip=grain(i+4,j-3)<0;
+      const left=i-x0-(width>>1),top=j-y0-Math.round(height*.84);
+      if(left<0||top<0||left+width>final.width||top+height>final.height)continue;
+      for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+        const p=4*((top+y)*final.width+left+x),s=4*(y*width+(flip?width-1-x:x));
+        const alpha=rgb[p+3]*data[s+3]*.92/65025;
+        for(let c=0;c<3;c++)rgb[p+c]=mix(rgb[p+c],data[s+c],alpha);
+      }
+    }
 
-  // Recover brush detail lost when several slopes overlap. Compare two
-  // spatial scales in luminance only. Limit both overshoot and the gain
-  // on already hard edges. Work in the master, never across a tile edge.
-  const stride=final.width,L=new Uint8Array(stride*final.height);
-  for(let i=0,k=0;i<L.length;i++,k+=4){
-    L[i]=(77*rgb[k]+150*rgb[k+1]+29*rgb[k+2]+128)>>8;
-    rgb[k+3]=255;
+    // Recover brush detail lost when several slopes overlap. Compare two
+    // spatial scales in luminance only. Limit both overshoot and the gain
+    // on already hard edges. Work in the master, never across a tile edge.
+    const stride=final.width,L=new Uint8Array(stride*final.height);
+    for(let i=0,k=0;i<L.length;i++,k+=4){
+      L[i]=(77*rgb[k]+150*rgb[k+1]+29*rgb[k+2]+128)>>8;
+      if(wet)wet[i]=255-rgb[k+3];
+      rgb[k+3]=255;
+    }
+    for(let y=3;y<final.height-3;y++)for(let x=3;x<stride-3;x++){
+      const p=y*stride+x,k=4*p,v=L[p];
+      const fine=v-(L[p-1]+L[p+1]+L[p-stride]+L[p+stride])*.25;
+      const broad=v-(L[p-3]+L[p+3]+L[p-3*stride]+L[p+3*stride])*.25;
+      const correction=(fine*.42+broad*.27)/(1+Math.abs(fine)/32+Math.abs(broad)/65);
+      const delta=Math.min(15,Math.max(-15,correction));
+      for(let c=0;c<3;c++)rgb[k+c]+=delta;
+    }
+    return final;
   }
-  for(let y=3;y<final.height-3;y++)for(let x=3;x<stride-3;x++){
-    const p=y*stride+x,k=4*p,v=L[p];
-    const fine=v-(L[p-1]+L[p+1]+L[p-stride]+L[p+stride])*.25;
-    const broad=v-(L[p-3]+L[p+3]+L[p-3*stride]+L[p+3*stride])*.25;
-    const correction=(fine*.42+broad*.27)/(1+Math.abs(fine)/32+Math.abs(broad)/65);
-    const delta=Math.min(15,Math.max(-15,correction));
-    for(let c=0;c<3;c++)rgb[k+c]+=delta;
+  if(geography.canalWindows){
+    globalThis.paintCanalWindow=finish;
+    return;
   }
-
+  const final=finish(0,0,canvas.width,canvas.height);
   // The full-resolution painting remains available to both tile encoders.
   // Downsample the same pixels for the overview, including banks and quays.
   globalThis.detailMaster=final;

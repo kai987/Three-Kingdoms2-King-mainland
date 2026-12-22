@@ -830,7 +830,7 @@
   "grid": "b43e2808bd450d633adcabcb79997dc2f97256c69b2e3ced22269b39b4d86399",
   "inputs": {
     "build_extent.py": "fdb47d807a5bf32648664a2d349498170f4e810f773a19d3be36f188e34c099a",
-    "render_extent.cjs": "fcd8e1a138806f8445610e5fff1bbee5f7dfdb24cfbe87e7fca8ee604bab5349",
+    "render_extent.cjs": "40369988123ff3aa1af58ab5c3f719e70c713fc4695c82848659f057b2114160",
     "geographic_grid.py": "c1f7daff5704096bbbdb2d68a1de9c8f52b7a9015b7585df09656ab523f26aad",
     "geographic_routes.py": "335185cb8eb0a4da04e5e7db14d83497d4d1bb219d1a936916f2fa8f3cc4a0a4",
     "river_widths.py": "c2049767a7952b5c07c98a898c22cce0555cdb5c8c8a38156ba83e9ef59bf791",
@@ -844,7 +844,7 @@
     "build_map_bridges.cjs": "1c5cea482dfe78cbd9b7ff05775d5cc3995cf2c465dcd788e148cc1ffa1a7a24",
     "map-source/atlas-water.json": "ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac",
     "build_geography.py": "e296f697cdcd9cfe1627c26b7e47b56b285ec62dca8d81f6e6feadfbef76b23c",
-    "render_regional_map.cjs": "bd7191251783e0a1ec374544a1c54e5dcf1e8376ad7c9ffe3e6c9ebe9450f318",
+    "render_regional_map.cjs": "5b702c0466cf7685b068b240380a967479920d9e2946a801bdb05c8cd30f018c",
     "render_seasons.cjs": "5dc9836bfa926d4b7e6c7424dd349947d24dc344748a827601db58c4958160af",
     "map-geography.js": "92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9",
     "config/geographic-216.json": "2eee1fc2093d887ce7c8b262dbba33fa5199a0fc575bc6b667d759d01fee68ce",

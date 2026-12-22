@@ -1,0 +1,82 @@
+[
+  {
+    "key": "xin",
+    "samples": 241,
+    "existing": 4,
+    "miss": 0,
+    "eqc": 29112,
+    "laea": 33316
+  },
+  {
+    "key": "li",
+    "samples": 126,
+    "existing": 12,
+    "miss": 0,
+    "eqc": 9009,
+    "laea": 11167
+  },
+  {
+    "key": "jia",
+    "samples": 237,
+    "existing": 28,
+    "miss": 0,
+    "eqc": 20883,
+    "laea": 26198
+  },
+  {
+    "key": "taolu",
+    "samples": 370,
+    "existing": 34,
+    "miss": 0,
+    "eqc": 31501,
+    "laea": 39867
+  },
+  {
+    "key": "baima",
+    "samples": 172,
+    "existing": 37,
+    "miss": 0,
+    "eqc": 13362,
+    "laea": 16222
+  },
+  {
+    "key": "lukou",
+    "samples": 108,
+    "existing": 0,
+    "miss": 0,
+    "eqc": 9515,
+    "laea": 11296
+  },
+  {
+    "key": "bian",
+    "samples": 301,
+    "existing": 205,
+    "miss": 0,
+    "eqc": 9961,
+    "laea": 12721
+  },
+  {
+    "key": "baichi",
+    "samples": 293,
+    "existing": 75,
+    "miss": 0,
+    "eqc": 13226,
+    "laea": 17080
+  },
+  {
+    "key": "huaiyang",
+    "samples": 184,
+    "existing": 16,
+    "miss": 0,
+    "eqc": 14730,
+    "laea": 18547
+  },
+  {
+    "key": "pogang",
+    "samples": 318,
+    "existing": 0,
+    "miss": 0,
+    "eqc": 30317,
+    "laea": 38609
+  }
+]

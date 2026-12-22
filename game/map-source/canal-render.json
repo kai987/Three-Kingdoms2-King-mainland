@@ -1,0 +1,43 @@
+{
+  "grid": "b43e2808bd450d633adcabcb79997dc2f97256c69b2e3ced22269b39b4d86399",
+  "inputs": {
+    "map-canal-data.js": "6c6f1ecfd39f19541f8b41c1d63c7df2620446c656b9e3bd0de2a12e3ebaa322",
+    "project-map.js": "8c77fc78c4235b6bae9a5120ea74e5de3bf957b56316e9b247c16a23d20fd5bb",
+    "render_canals.cjs": "7c29abf8360cef46c4e9cb315b5612678c1e108da4ca040976b15e5ddb078f80",
+    "render_extent.cjs": "40369988123ff3aa1af58ab5c3f719e70c713fc4695c82848659f057b2114160",
+    "render_regional_map.cjs": "5b702c0466cf7685b068b240380a967479920d9e2946a801bdb05c8cd30f018c",
+    "map-extent.js": "ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801",
+    "map-geography.js": "92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9",
+    "map-geo-bridges.js": "32508d162adbfa87cbea6d1737ffa502d1b1a25029afb8514126ffb428075495",
+    "world-chart.js": "e316e1794811ef6754eabf53243fd6733728108b289d16f20ca00d845db34ea7",
+    "land-chart.js": "08c461f5032b50941977da990d882a8dea2ad02849d483a3de7a6561af53254e",
+    "map-source/regional-land.png": "e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7",
+    "map-source/valleys.png": "0416fae90b00165dcf97ee200be4a9ca4d688a34750b4771abc6644c0437e73d",
+    "map-source/woodlands.png": "020600cddab92d58c372653d7506a958663d98b421b7261c303db4ef33688ae2",
+    "map-source/ridges.png": "cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8",
+    "map-source/riparian.png": "6b6a2756d1effacfa6dcdf0caeb3557435f3f7b4c20466657cecdce330e0ddff"
+  },
+  "outputs": {
+    "assets/map-canals/xin-eqc.webp": "7db5256801b89b97113cdce20fea686938e834a4cdafd4774d2e12a867aca12c",
+    "assets/map-canals/xin-laea.webp": "d58c9b7dbb1bf5c53658bc60412cc40e49a6e611860b39d8add2eb813ad073e0",
+    "assets/map-canals/li-eqc.webp": "9745bef725603f13566201513d30d7dc11beca178be546f2abaa68eaac040b38",
+    "assets/map-canals/li-laea.webp": "e3bf64519c2d50bb38092ca919b657e9dfd22cf55b9e376e439385a6069de594",
+    "assets/map-canals/jia-eqc.webp": "8e7fb1c2f1f0ee9f3c3dd7d688d9cbb50dd7d22e4f19e8535076556621a5466e",
+    "assets/map-canals/jia-laea.webp": "02b4b0ef8dcc89ced4380b70598040cdecaaba489dec9aa0c93965b27059d6c8",
+    "assets/map-canals/taolu-eqc.webp": "37cb55b2a38bcca01d8b246b0ddfe2f9d3afaf2726aa538fdd77c1f1f7a66f8a",
+    "assets/map-canals/taolu-laea.webp": "848146bcf7dcbc9c1637e7c606af134fa134eff8fd3b00f25a52c988370ac4ed",
+    "assets/map-canals/baima-eqc.webp": "e3271dd3f7ba27f4c1f48b65a97a1358b06254038c6cdbbbafffd8db829e6378",
+    "assets/map-canals/baima-laea.webp": "3e9c879ac0fa4f1276eba3ae08d287cd9ed7965fd9bc8717492611e53f1a7ecb",
+    "assets/map-canals/lukou-eqc.webp": "8b8a607b43354a663ae11285dafcc71503883f2525ff3fd9d2459e60341b5645",
+    "assets/map-canals/lukou-laea.webp": "b2fe327960d2350196f80dfcbd35b0f54481f39da90d1eaae0195939e0d7e1be",
+    "assets/map-canals/bian-eqc.webp": "ded0c3e717a712a785b74bb3c66d2e6da5899ef94761ea9726cac2b490825496",
+    "assets/map-canals/bian-laea.webp": "ab703658f40d589f62a57d3e023d1f9a097e37872e8f4e8e81e780c8bf60c055",
+    "assets/map-canals/baichi-eqc.webp": "f0a49a1e9640e6412b330370889a3a0935f965b08bee9260a5ae426f7ec92241",
+    "assets/map-canals/baichi-laea.webp": "5e95b42a74bcfe14a9b3a91e66ace244435ca9f33e1c4ca8fa1ae40de4e96fdf",
+    "assets/map-canals/huaiyang-eqc.webp": "70ab98471c5b338c319924211735cb3966455a83f9ec033036410a4f9c577eac",
+    "assets/map-canals/huaiyang-laea.webp": "8a3cbca0684392239a87987ffa5037eedb5f7da7435166a3bd20fa156f5f3e38",
+    "assets/map-canals/pogang-eqc.webp": "ed881f842517462120d01d08f2746c26cff8d5ec3996413a3ca345a4501bf06c",
+    "assets/map-canals/pogang-laea.webp": "381f2c7de5439d1e43554c9a02fc23c485049118b47e92855bfdd9de8ef60d05",
+    "map-canal-art.js": "4b13fd4ad9686125ab8d5a80d94209025cd89129b4767d61e5dc14dc868dba1c"
+  }
+}

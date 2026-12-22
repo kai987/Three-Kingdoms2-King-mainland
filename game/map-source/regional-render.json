@@ -40,7 +40,7 @@
     "campaign_crop.cjs": "7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28",
     "map-extent.js": "ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801",
     "assets/map-wide.webp": "b5a8ad7ea5e08b552247586432be87a06b7b511a5d48681e4326fc02e2e946c5",
-    "render_regional_map.cjs": "bd7191251783e0a1ec374544a1c54e5dcf1e8376ad7c9ffe3e6c9ebe9450f318",
+    "render_regional_map.cjs": "5b702c0466cf7685b068b240380a967479920d9e2946a801bdb05c8cd30f018c",
     "config/southern-29.json": "7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25",
     "build_map_relief.py": "1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172",
     "config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",

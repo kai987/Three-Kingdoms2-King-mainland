@@ -33,12 +33,15 @@
   title:[w.name+'動工',w.name+'の着工'],counts:[0,0,1],front:false,scene:w.scene,
   text:[w.history[0]+details(w,zh),w.history[1]+details(w,ja)],sources:sources[w.source]
  }]));
+ // Only completed increments overlay previous waterworks. Cache the static
+ // opening order, never an account, route list, date or active projection.
+ const works=Object.entries(data).sort(([,a],[,b])=>index(a.opens)-index(b.opens));
  function layer(routes,date,smooth){
   const reg=root.GameMapRegistration;
   if(!reg)return '';
   const index=new Map(routes.filter(r=>r.mode==='river').map(r=>[r.canal||r.from+':'+r.to,r]));
   const lines=[];
-  for(const [id,w] of Object.entries(data)){
+  for(const [id,w] of works){
    const status=account(w,date).status;
    if(!status)continue;
    const route=index.get(w.course.length?id.slice('historical_canal_'.length):w.route);
@@ -51,18 +54,24 @@
    // Only a new cutting needs an embankment over the historical terrain.
    const cut=w.course.length>0;
    const state=status===1?'excavation':cut?'canal-bed':'canal-dredged';
-   if(status===2&&cut){
-    lines.push(`<path class="canal-bank" d="${d}"/><path class="canal-shallows" d="${d}"/>`);
+   if(status===1){
+    lines.push(`<path class="excavation-cut" d="${d}"/>`);
+   }else if(cut){
+    const view=root.GameMapExtent?.active?'eqc':'laea';
+    const patch=root.GameCanalArt?.[w.route]?.[view];
+    if(patch){
+     const [x,y,width,height]=patch.rect;
+     const file='/'+patch.file;
+     const url=(root.GamePaths?.asset(file)??file)+'?v='+patch.hash;
+     lines.push(`<g class="canal-bank"><image data-canal="${id}" href="${url}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/></g>`);
+    }else{
+     lines.push(`<path class="canal-bank" d="${d}"/>`);
+    }
    }
    lines.push(`<path d="${d}" data-work-channel="${id}" class="${state}"><title>${w.name}</title></path>`);
   }
   if(!lines.length)return '';
-  const image=root.GameMapLandscape?.marine('canal-ripples.webp')||'/assets/map-canal-ripples.webp';
-  return `<g class="canal-water" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <defs><pattern id="canal-current" width="41" height="21" patternUnits="userSpaceOnUse">
-     <rect width="41" height="21" fill="#36788a"/>
-     <image href="${image}" width="41" height="21" preserveAspectRatio="none" opacity=".65"/>
-    </pattern></defs>${lines.join('')}</g>`;
+  return `<g class="canal-water" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">${lines.join('')}</g>`;
  }
  function open(t,date){
   if(document.getElementById('canal-book'))return;

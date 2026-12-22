@@ -1526,7 +1526,7 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
 #map-topics #topic-index {border-left:1px solid #a08c5e;color:var(--atlas-gold);font-size:14px}
 #map-topics button:focus-visible,#map-topic-list button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 #stage:is([data-topic=grain],[data-topic=army],[data-topic=people]) #world-map {
- & > image, & #map-detail image {
+ & > image, & #map-detail image, & .canal-water image {
   filter:saturate(.48) brightness(.72)
  }
 }

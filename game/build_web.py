@@ -121,6 +121,17 @@ def verify_extent(assets):
         raise ValueError('Stale cylindrical map. Rebuild the elevation grid and run game/render_extent.cjs')
 
 
+def verify_canal_art(assets):
+    record = json.loads(safe_read(HERE, 'map-source/canal-render.json'))
+    extent = json.loads(safe_read(HERE, 'map-source/extent.json'))
+    files = {name: sha256(body) for name, body in assets.items()
+             if name == 'map-canal-art.js' or name.startswith('assets/map-canals/')}
+    if (not record.get('inputs') or record.get('grid') != extent['grid']
+            or any(sha256(safe_read(HERE, name)) != digest for name, digest in record['inputs'].items())
+            or record.get('outputs') != files or len(files) != 21):
+        raise ValueError('Stale canal art. Run node game/render_canals.cjs with the current extent grid')
+
+
 def verify_seasons(assets):
     record = json.loads(safe_read(HERE, 'map-source/seasons.json'))
     sources = ('campaign_crop.cjs', 'map-extent.js', *(name.replace('map-', 'map-wide-') for name in SEASON_MAPS),
@@ -155,7 +166,7 @@ def static_allowlist():
                    'audio_effect_static_assets', 'original_ui_static_assets', 'equipment_icon_static_assets',
                    'event_scene_static_assets', 'historical_cover_static_assets',
                    'battle_static_assets', 'battlefield_static_assets', 'siege_static_assets', 'battle_marker_static_assets',
-                   'soldier_combat_static_assets', 'map_detail_static_assets', 'enhanced_battle_static_assets'):
+                   'soldier_combat_static_assets', 'map_detail_static_assets', 'map_canal_static_assets', 'enhanced_battle_static_assets'):
         assets.update(getattr(module, helper)())
     for name in EXTRA_ASSETS:
         assets['/' + name] = (name, 'text/javascript; charset=utf-8')
@@ -373,6 +384,7 @@ def build(output):
         verify_regional_map(assets[REGIONAL_MAP], assets)
         verify_seasons(assets)
         verify_extent(assets)
+        verify_canal_art(assets)
         assets['index.html'] = rewrite_html(assets['index.html'], assets)
         for name, raw in assets.items():
             put(staging, name, raw)

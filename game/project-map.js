@@ -136,7 +136,8 @@
  // Both the route preview and map use these registered geographic legs.
  for(const [a,b,parts] of root.GameCanalLines||[]){
   for(const [i,points] of parts.entries()){
-   const line=points.map(p=>project(...p).map(n=>+n.toFixed(3)));
+   const channel=i===1&&root.GameCanalArt?.[a+':'+b];
+   const line=channel?channel.line:points.map(p=>project(...p).map(n=>+n.toFixed(3)));
    if(i===0)line[0]=cities[a];
    if(i===parts.length-1)line[line.length-1]=cities[b];
    for(const [u,v,pts] of [[points[0],points.at(-1),line],[points.at(-1),points[0],line.slice().reverse()]]){
