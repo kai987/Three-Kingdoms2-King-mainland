@@ -1,0 +1,28 @@
+--- a/game/court.css
++++ b/game/court.css
+@@ -1342 +1342 @@
+- & .realm-tints{opacity:.14;filter:none;mix-blend-mode:color}
++ & .realm-tints{opacity:.46;filter:none;mix-blend-mode:color}
+@@ -1354 +1354 @@
+- opacity:.46;filter:saturate(.82);
++ opacity:.65;
+--- a/game/style.css
++++ b/game/style.css
+@@ -215,2 +215 @@
+-#map-detail image,#merchant-shipping,#merchant-shipping image,.canal-water image,
+-.fort-pivot,.fort-ground,#shore-brushes,
++#map-detail image,#merchant-shipping image,.canal-water image,
+@@ -1530 +1529 @@
+-  filter:saturate(.48) brightness(.72)
++ filter:saturate(.48) brightness(.72)
+--- a/game/map-landscape.js
++++ b/game/map-landscape.js
+@@ -94,4 +94,4 @@
+-    <use href="#verge" opacity=".7" transform="translate(5.6 8.98) rotate(-13) scale(1.85 1.31)"/>
+-    <use href="#verge" opacity=".72" transform="translate(-6 9.1) rotate(15) scale(-1.64 1.42)"/>
+-    <use href="#copse" transform="translate(-12.7 1.4) scale(-1.17 1.49)"/>
+-    <use href="#scrub" transform="translate(13 2.3) scale(1.21 1.88)"/>
++    <use href="#verge" transform="translate(3.5 9.7) rotate(-7) scale(2.1 1.34)"/>
++    <use href="#verge" transform="translate(-5.4 9.45) rotate(12) scale(-1.82 1.33)"/>
++    <use href="#copse" transform="translate(-13.3 1.1) scale(-1.28 1.42)"/>
++    <use href="#scrub" transform="translate(13.4 2.1) scale(1.3 1.86)"/>

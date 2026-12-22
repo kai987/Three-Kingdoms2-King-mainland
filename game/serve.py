@@ -1124,6 +1124,7 @@ def main():
               '/assets/map-river-boat.webp': ('assets/map-river-boat.webp', 'image/webp'),
               '/assets/map-sea-junk.webp': ('assets/map-sea-junk.webp', 'image/webp'),
               '/assets/map-canal-ripples.webp': ('assets/map-canal-ripples.webp', 'image/webp'),
+              '/assets/map-riparian.webp': ('assets/map-riparian.webp', 'image/webp'),
               '/assets/map-fort-normal.webp': ('assets/map-fort-normal.webp', 'image/webp'),
               '/assets/map-fort-large.webp': ('assets/map-fort-large.webp', 'image/webp'),
               '/assets/map-fort-giant.webp': ('assets/map-fort-giant.webp', 'image/webp'),

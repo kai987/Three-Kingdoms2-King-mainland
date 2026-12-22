@@ -53,6 +53,8 @@
  const towns={normal:[29,19],large:[36,27],giant:[42,31],outpost:[32,23]};
  const fortHash=root?.document?.currentScript?.getAttribute('data-forts');
  const fortSuffix=/^[a-f0-9]{64}$/i.test(fortHash||'')?'?v='+fortHash:'';
+ const marineStamp=root?.document?.currentScript?.getAttribute('data-marine');
+ const marine=file=>asset(file,/^[a-f0-9]{64}$/.test(marineStamp||'')?'?v='+marineStamp:'');
  // The same road centre lines carry a sunlit, mottled earth surface in
  // close view. Keep the pattern in map units so it stays fixed on pan.
  const earth=`<pattern id="road-earth" patternUnits="userSpaceOnUse" width="8" height="6">
@@ -62,9 +64,9 @@
    <path d="M1 2l1.4-.1M3 3h.8M5 4l2 .6M4 1l.7-.2" stroke="#fff0b7" stroke-width=".13"/>
   </pattern>
   <linearGradient id="ridge-air" x2="0%" y2="100%">
-   <stop stop-color="#96bada" stop-opacity=".55"/>
-   <stop offset=".31" stop-color="#abc6dc" stop-opacity=".31"/>
-   <stop offset=".69" stop-color="#bfdae5" stop-opacity=".09"/>
+   <stop stop-color="#96bada" stop-opacity=".34"/>
+   <stop offset=".31" stop-color="#abc6dc" stop-opacity=".17"/>
+   <stop offset=".69" stop-color="#bfdae5" stop-opacity=".04"/>
    <stop offset="1" stop-color="#cee2ec" stop-opacity="0"/>
   </linearGradient>
   <radialGradient id="fort-foot">
@@ -73,31 +75,35 @@
    <stop offset=".82" stop-color="#866734" stop-opacity=".36"/>
    <stop offset="1" stop-color="#71662d" stop-opacity="0"/>
   </radialGradient>
-  <g id="copse" opacity=".76">
-   <path fill="#132515" d="M-2 0Q-2-1-1-1Q-.7-2 .5-1.5Q1-1.7 1.3-.8Q2-.8 2 .2L.3 .6-1 .4Z"/>
-   <path fill="#516129" d="M-1.9-.4Q-1.7-1.1-1-1Q-.5-2 .5-1.4L.7-.8 0-.9-.6-.3-1-.55Z"/>
-   <path fill="#ada03d" d="M-1-1Q-.6-2 .2-1.48L-.5-1.28-.7-.9ZM.6-1.1L1-.95 1.1-.7Z"/>
-  </g>`;
+  <image id="shore-brushes" width="768" height="512" href="${marine('riparian.webp')}"/>
+  <svg id="copse" x="-3" y="-2.5" width="6" height="3" viewBox="8 36 365 180" overflow="hidden"><use href="#shore-brushes"/></svg>
+  <svg id="scrub" x="-3" y="-1.8" width="6" height="2.2" viewBox="392 74 368 142" overflow="hidden"><use href="#shore-brushes"/></svg>
+  <svg id="ledge" x="-3" y="-2.2" width="6" height="2.6" viewBox="8 304 366 161" overflow="hidden"><use href="#shore-brushes"/></svg>
+  <svg id="verge" x="-3" y="-1.8" width="6" height="2.2" viewBox="392 322 368 133" overflow="hidden"><use href="#shore-brushes"/></svg>`;
  const paintings=Object.entries(towns).map(([key,[w,h]])=>{
   const src=asset('fort-'+key+'.webp',fortSuffix);
+  // Keep the apron and both flanks clear of each tier's actual gate.
+  const gate={giant:-1.9,large:-5.1,normal:-6.2,outpost:1.5}[key];
+  const side=key==='giant'?1:.86;
   return `<g id="fort-${key}">
    <ellipse cx="0" cy="${h*.235}" rx="${w*.46}" ry="${h*.135}" fill="#231c11" opacity=".48"/>
    <g class="fort-ground" transform="translate(0 1) scale(${w/30} ${h/20})">
-    <ellipse cx=".6" cy="4.1" rx="18.4" ry="8.6" fill="url(#fort-foot)"/>
-    <path d="M-14 3L-11 6.7 -5 9.7 1.6 10.4 9 8.6 14.7 4.2 14.2 2 1 6 -6 6Z" fill="#362f1d" opacity=".35"/>
-    <path d="M-13 4L-11 6.5 -5 9.3 1.6 9.9 8.4 8.4 13.2 5 14 3 8 4 -6 5Z" fill="url(#road-earth)" opacity=".36"/>
-    <use href="#copse" transform="translate(-13.6 2.4) scale(.88)"/>
-    <use href="#copse" transform="translate(13.4 3) scale(.84)"/>
+    <ellipse cx=".65" cy="4.9" rx="18.2" ry="8.6" fill="url(#fort-foot)"/>
+    <use href="#ledge" transform="translate(-12 5.3) rotate(18) scale(-1.22 1.28)"/>
+    <use href="#ledge" transform="translate(12.1 5.7) rotate(-18) scale(1.29 1.27)"/>
+    <use href="#verge" opacity=".7" transform="translate(5.6 8.98) rotate(-13) scale(1.85 1.31)"/>
+    <use href="#verge" opacity=".72" transform="translate(-6 9.1) rotate(15) scale(-1.64 1.42)"/>
+    <use href="#copse" transform="translate(-12.7 1.4) scale(-1.17 1.49)"/>
+    <use href="#scrub" transform="translate(13 2.3) scale(1.21 1.88)"/>
    </g>
    <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
    <image class="fort-art"${key==='normal'?' transform="scale(-1 1)"':''} x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
    <g class="fort-ground" transform="translate(0 1) scale(${w/30} ${h/20})">
-    <use href="#copse" transform="translate(-11 5.8) scale(.73)"/>
-    <use href="#copse" transform="translate(10.4 6.3) scale(-.92 .92)"/>
-    <use href="#copse" transform="translate(8.3 7.7) scale(.6)"/>
-    <use href="#copse" transform="translate(-8.7 7.1) scale(-.54 .54)"/>
-    <use href="#copse" transform="translate(6.8 8.4) scale(.46)"/>
-    <path fill="#a08857" stroke="#473c23" stroke-width=".12" d="M-7 8l.75-.33.49.5-.97.22ZM4.4 9l.45-.37.89.1.16.37-.91.18ZM11.6 6l.34-.59.45.13.27.41Z"/>
+    <use href="#scrub" transform="translate(-12 5.1) rotate(18) scale(-1.07 1.01)"/>
+    <use href="#copse" transform="translate(11.9 5.45) rotate(-13) scale(${side} 1.13)"/>
+    <use href="#scrub" transform="translate(8 7.88) rotate(-20) scale(1.02 .91)"/>
+    <use href="#copse" transform="translate(${gate-4.4} ${key==='normal'||key==='large'?6.6:8.92}) scale(-.87 .76)"/>
+    <use href="#scrub" transform="translate(${gate+4.4} 9.4) scale(.86 .73)"/>
    </g>
   </g>`;
  }).join('');
@@ -212,8 +218,6 @@
  }
  // Merchant craft are scenery. Sample only active navigable reaches once per
  // map instance, beneath forts and outside all hit targets and unit layers.
- const marineStamp=root?.document?.currentScript?.getAttribute('data-marine');
- const marine=file=>asset(file,/^[a-f0-9]{64}$/.test(marineStamp||'')?'?v='+marineStamp:'');
  function paintShipping(svg,layer){
   const used=new Set(),boats=[];
   for(const reach of svg.querySelectorAll('.river-lane,.coastal-lane')){

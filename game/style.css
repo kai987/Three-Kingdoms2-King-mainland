@@ -212,7 +212,8 @@ user-select:none;
 cursor:grab
 }
 /* Smooth the continuous painting at fractional zoom. Keep castle sprites crisp. */
-#map-detail image,#merchant-shipping image,.canal-water image,
+#map-detail image,#merchant-shipping,#merchant-shipping image,.canal-water image,
+.fort-pivot,.fort-ground,#shore-brushes,
 :is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image:is([href*="map-regions.webp"],[href*="map-wide.webp"]){image-rendering:auto}
 #world-map.dragging,#world-map.dragging .city-hit,#world-map.dragging .map-city-name{cursor:grabbing}
 .map-zoom-controls{grid-column:1;grid-row:1;display:flex;align-items:center;border:2px solid #000;background:var(--paper);font:14px/1.25 var(--ui)}
@@ -1524,8 +1525,10 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
 #map-topics button[aria-pressed=true] svg{color:inherit}
 #map-topics #topic-index {border-left:1px solid #a08c5e;color:var(--atlas-gold);font-size:14px}
 #map-topics button:focus-visible,#map-topic-list button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-#stage:is([data-topic=grain],[data-topic=army],[data-topic=people]) #world-map>image {
- filter:saturate(.48) brightness(.72)
+#stage:is([data-topic=grain],[data-topic=army],[data-topic=people]) #world-map {
+ & > image, & #map-detail image {
+  filter:saturate(.48) brightness(.72)
+ }
 }
 #stage:is([data-topic=grain],[data-topic=army],[data-topic=people]) .map-city-name {
  stroke:#0f201f;stroke-width:.24em;fill:#ffedc1
@@ -1573,7 +1576,6 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 
 /* Map 2.1. Land below the road network, small insignia above the castles. */
 #stage:not([data-topic=realm][data-realms=on]) :is(#realm-areas,#realm-marks){display:none}
-#stage[data-topic=realm][data-realms=on] #world-map>image{filter:saturate(1.23)}
 .realm-tints{opacity:.46}
 .realm-tints [data-territory],#people-areas [data-people-district]{
  stroke:#15211f;stroke-width:.85;vector-effect:non-scaling-stroke;stroke-linejoin:round

@@ -1,0 +1,2 @@
+1440 px 21 decoded pairs matched. Layout, toggle and slider passed.
+390 px 21 decoded pairs matched. Layout, toggle and slider passed.

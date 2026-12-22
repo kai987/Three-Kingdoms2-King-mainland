@@ -10,7 +10,7 @@ const read=name=>fs.readFileSync(path.join(__dirname,name));
 const inputs=['build_extent.py','render_extent.cjs','geographic_grid.py','geographic_routes.py',
  'build_geography.py','render_regional_map.cjs','render_seasons.cjs','map-geography.js',
  'config/geographic-216.json','map-source/extent-tiles.sha256','map-source/geographic-vectors.json',
- 'map-source/regional-land.png','map-source/valleys.png', 'map-source/woodlands.png', 'map-extent.js', 'world-chart.js', 'land-chart.js', 'map-geo-bridges.js','map-source/ridges.png'];
+ 'map-source/regional-land.png','map-source/valleys.png', 'map-source/woodlands.png', 'map-extent.js', 'world-chart.js', 'land-chart.js', 'map-geo-bridges.js','map-source/ridges.png','map-source/riparian.png'];
 
 // Neighbouring tiles overlap by a pixel to avoid hairline gaps on fractional zoom.
 // Sample both projections from one master, at eight pixels per world unit.
@@ -67,7 +67,7 @@ async function main(){
   const page=await browser.newPage();
   const data=name=>'data:image/png;base64,'+read('map-source/'+name+'.png').toString('base64');
   const sourceArt={grid,levels,geography,additions,
-   land:data('regional-land'),valleys:data('valleys'),woodlands:data('woodlands'),ridges:data('ridges')};
+   land:data('regional-land'),valleys:data('valleys'),woodlands:data('woodlands'),ridges:data('ridges'),riparian:data('riparian')};
   await page.addScriptTag({path:path.join(__dirname,'map-geography.js')});
   await page.addScriptTag({path:path.join(__dirname,'map-extent.js')});
   // Register every opening once on the master sheet. No per-scenario

@@ -1,6 +1,12 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {detail}=require('../game/map-landscape.js');
+const {detail,castles}=require('../game/map-landscape.js');
+// Reuse one shoreline atlas for the four tiers without another pass
+// over the live city list or any additional per-city image requests.
+assert.equal((castles.match(/id="shore-brushes"/g)||[]).length,1);
+assert.match(castles,/href="\/assets\/map-riparian\.webp"/);
+assert.equal((castles.match(/href="#shore-brushes"/g)||[]).length,4);
+assert.equal((castles.match(/class="fort-ground"/g)||[]).length,8);
 const receipt=require('../game/map-source/extent.json');
 assert.deepEqual(receipt.stats.masterPixels,[1872*8,1800*8]);
 assert.deepEqual(receipt.stats.pixels,[1872*3,1800*3]);

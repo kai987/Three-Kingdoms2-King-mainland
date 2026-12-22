@@ -608,7 +608,6 @@ body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
 #inspector .court-orders button:focus-visible{outline:2px solid #ffe3ac;outline-offset:-5px}
 #stage:has(#district-layer) #world-map:not([data-districts]) :is(#realm-areas,#realm-marks){display:inline}
 #world-map[data-districts] :is(#realm-areas,#realm-marks){display:none!important}
-#stage:has(#district-layer) #realm-areas .realm-tints{opacity:.54}
 #stage:has(#district-layer) #realm-areas :is(.realm-halo,.province-borders){display:none}
 #stage:has(#district-layer) #realm-areas .realm-case{stroke-width:1.65;stroke:#352216}
 #stage:has(#district-layer) #realm-areas :is(.realm-rim,.realm-frontier){stroke:#ffdf92;stroke-width:1;stroke-dasharray:none}
@@ -721,13 +720,6 @@ body #inspector.setup-menu #court-choose{border-image:var(--court-rim) 34 / 12px
  #inspector.setup-menu>.setup-fields label[for=lifespan]::before{background-position:50% 0}
 }
 
-/* The campaign and dialog surfaces share inks and focus treatment.
-   Tone down only terrain, never markers, flags, city labels or alerts. */
-#stage:has(#district-layer):not([data-network=true]) #world-map:not([data-districts])>image,
-#stage[data-topic=realm][data-realms=on]:not([data-network=true]) #world-map>image{
- filter:saturate(.77) sepia(.12) brightness(.93)
-}
-#stage:has(#district-layer) #realm-areas .realm-tints{opacity:.48}
 #stage #map-topics,#stage #map-topic-list,#stage #map-tray,#stage #map-dock{
  --atlas-text:var(--ui);background:var(--lacquer)
 }
@@ -848,7 +840,6 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
  #inspector.setup-menu>.setup-fields .world-option input{accent-color:#eac375;width:1.32em;height:1.32em}
  #inspector.setup-menu>.actions:not(:has(:where(#cancel-setup))) #begin{flex:1.95;letter-spacing:.1em}
  #inspector.setup-menu>.actions:not(:has(#cancel-setup)) #begin-observation{font-size:clamp(17px,1.18vw,24px)}
- #stage:has(#district-layer) #world-map:not([data-districts]) .realm-tints{opacity:.64;filter:saturate(.68)}
  #stage:has(#district-layer) #world-map:not([data-districts]) .realm-title{
   stroke:#21190e;stroke-width:.08em;transform-box:fill-box;transform-origin:center;transform:scale(1.3)
  }
@@ -1345,9 +1336,10 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  }
 }
 
-/* Map 3.0. Keep the political wash separate from the survey and route overlays. */
+/* The same wash must cover the overview and the detail tiles. Only the
+   opening map needs stronger territory colours for picking a faction. */
 #stage #world-map:not([data-districts]) #realm-areas{
- & .realm-tints{opacity:.5;filter:none}
+ & .realm-tints{opacity:.14;filter:none;mix-blend-mode:color}
  & [data-faction=wei]{fill:#203f68}
  & [data-faction=wu]{fill:#9f4128}
  & [data-faction=shu]{fill:#416728}
@@ -1359,13 +1351,11 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .province-borders{stroke:#ffdf94;stroke-width:.85;opacity:.74}
 }
 #stage:has(#district-layer) #world-map:not([data-districts]) #realm-areas .realm-tints{
- opacity:.57;
+ opacity:.46;filter:saturate(.82);
  & [data-territory]{stroke:#ffdd9a;stroke-opacity:.55}
  & .selected-realm{filter:none;stroke:#ffe199;stroke-opacity:.9;stroke-width:1.15}
 }
-#stage[data-topic=realm][data-realms=on] #world-map>image{filter:none}
 #stage:has(#district-layer):not([data-network=true]) #world-map[data-range=atlas]:not([data-districts]){
- & #realm-areas .realm-tints{filter:saturate(.75);opacity:.54}
  & #realm-areas .realm-tints [data-territory]{stroke:#ffdf99;stroke-opacity:.8}
  & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.46)}
  & :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.09}
@@ -1403,14 +1393,11 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  &[aria-pressed=false]{color:#d9cfb3}
 }
 #stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=local]:not([data-districts]){
- & #realm-areas .realm-tints{opacity:.09;filter:none}
- &:has(#district-layer) #realm-areas .realm-tints{opacity:.22}
  & #realm-areas .realm-tints [data-territory]{stroke-opacity:0}
  & #realm-areas .realm-tints .selected-realm{stroke-opacity:1}
  & #realm-areas :is(.realm-halo,.province-borders,.realm-case),& .realm-title{display:none}
  & #realm-areas :is(.realm-rim,.realm-frontier){opacity:.56;stroke-width:1.15}
  & #merchant-shipping{display:inline}
- & #map-detail image{filter:none}
  & .river-lane{stroke:#cbe7d8;stroke-dasharray:2 7;stroke-width:1.25}
  & [data-river-bridge]>path:first-child{stroke:#472c18;stroke-width:1.18}
  & [data-river-bridge]>path:last-child{stroke:#c6a16b;stroke-width:.82;stroke-dasharray:.3 .06}
