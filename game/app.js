@@ -870,6 +870,17 @@ function selectFaction(){
  const scenarios=view.catalog.scenarios,pack=view.catalog.world_pack;
  titleActions(scenarios);
  let fullWorld=!!view.catalog.full_world;
+ // Keep the opening atlas intact. Frame the first explicit chapter choice
+ // once, leaving manual zoom, full-world and resumed campaigns alone.
+ let frameChapter=!view.game;
+ function chooseChapter(id,keep){
+  const atlas=globalThis.GameMapExtent;
+  const frame=frameChapter&&atlas?.active&&!fullWorld&&mapMode==='all'&&mapCamera?.zoom===1&&!mapCamera.filling;
+  frameChapter=false;
+  draw(id,keep);
+  // The Central Plains and middle Yangtze share the frame on the wide EQC map.
+  if(frame)mapNavigation?.focus(...atlas.project(112,33.5),2.5);
+ }
  const initial=scenarios.find(x=>x.id===current)||scenarios[0];
  $('#main-menu').disabled=true;$('#main-menu').setAttribute('aria-expanded','true');
  if($('#faction-diplomacy'))$('#faction-diplomacy').disabled=true;
@@ -952,7 +963,7 @@ function selectFaction(){
    const choice=event.target.closest('[data-chapter]');
    if(!choice||choice.dataset.chapter===scenario)return;
    const scroll=chapters.scrollTop,left=chapters.scrollLeft;
-   draw(choice.dataset.chapter,{seed:$('#seed').value});
+   chooseChapter(choice.dataset.chapter,{seed:$('#seed').value});
    $('.court-chapters').scrollTo(left,scroll);
    $('.court-chapter[aria-pressed=true]').focus({preventScroll:true});
   };
@@ -1024,7 +1035,7 @@ function selectFaction(){
   });
   if($('#cancel-setup'))$('#cancel-setup').onclick=()=>{setupPreview=null;render();$('#main-menu').focus();};
   refreshPreview(preferred,focus,!!keep?.reveal);
-  $('#scenario').onchange=()=>draw($('#scenario').value);
+  $('#scenario').onchange=()=>chooseChapter($('#scenario').value);
   if(keep)$('#seed').value=keep.seed;
   if($('#full-world'))$('#full-world').onchange=e=>{
    fullWorld=e.target.checked;
@@ -1053,7 +1064,8 @@ function selectFaction(){
  draw(initial.id);
  globalThis.GameLoadingCover?.setScenarios?.(scenarios,(scenario,faction)=>{
   if(!setupPreview||!$('#begin')||!scenarios.some(row=>row.id===scenario))return;
-  draw(scenario,{faction,seed:$('#seed').value,reveal:true});
+  const open=scenario===initial.id?draw:chooseChapter;
+  open(scenario,{faction,seed:$('#seed').value,reveal:true});
  });
  $('#scenario').focus();
 }
@@ -1405,7 +1417,7 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
    if(!auto)return mode==='all'||profiles[c.id]?.tier===mode;
    // Preserve space for faction names in the chooser, even when zoomed in.
    if(opening)return c.id===focused||capitals.has(c.id)||profiles[c.id]?.tier==='giant'||
-    (level>=2&&player&&owners[c.id]===player);
+    (level>=3&&player&&owners[c.id]===player);
    return level>=2||rank(c)>=(level===1||size<=18?1:2);
   }
   const sparse=auto&&(level<3||metric);

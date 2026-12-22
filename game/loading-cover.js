@@ -103,6 +103,11 @@
  // Start before the campaign catalog arrives. Its first four entries are
  // identical, so loading it never resets or replays the current scene.
  const initial=paintings({id:'mainland184-02'}).sort(byDate);
+ // A direct link to the illustrated Chibi menu uses the same opening and
+ // faction mapping as its carousel entry. Leave normal chronology untouched.
+ const pinned=root.location?.hash==='#red-fleet'
+  ?paintings({id:'mainland208-10'}).find(row=>row.key==='red-fleet'):null;
+ const first=pinned??initial[0];
  let scenes=initial,currentScene=null,pendingImage,sceneTimer,chooseOpening;
  function setScenarios(rows,choose){
   chooseOpening=choose;
@@ -113,7 +118,7 @@
   pendingImage=null;currentScene=null;
   if(!cover)return;
   cover.querySelectorAll?.('.history-slide').forEach(node=>node.remove());
-  if(!dismissed&&!classic&&!motion?.matches&&!doc.hidden){
+  if(!pinned&&!dismissed&&!classic&&!motion?.matches&&!doc.hidden){
    sceneTimer=root.setTimeout?.(()=>advanceScene(1),4500);
   }
   render();
@@ -145,7 +150,8 @@
  function loadPainting(node,row){
   const width=Math.max(root.innerWidth||0,(root.innerHeight||0)*16/9)*(root.devicePixelRatio||1);
   const detailed=width>1800&&!root.navigator?.connection?.saveData;
-  const url=(row.refined||row===initial[0])&&detailed?row.large:row.refined||row.url;
+  const url=row===pinned?asset('/assets/court/red-cliffs.webp'):
+   (row.refined||row===initial[0])&&detailed?row.large:row.refined||row.url;
   if(url!==row.url)node.originalArt=row.url;
   node.src=url;
  }
@@ -168,7 +174,7 @@
   switchArt.textContent=language==='ja'?(classic?'史実の表紙':'旧版の表紙'):(classic?'史實封面':'經典封面');
   switchArt.setAttribute('aria-pressed',String(classic));
   subtitle.textContent=words.subtitle;description.textContent=words.description;
-  const title=classic?null:(currentScene??initial[0]).title;
+  const title=classic?null:(currentScene??first).title;
   scenario.textContent=Array.isArray(title)?title[language==='ja'?1:0]:
    currentScene?(root.GameI18n?.t?.(title,language)??title):words.scenario;
   let text=state.failed?words.failed:openingReady?words.ready:words[state.ready?'initializing':state.phase]||words.loading;
@@ -289,7 +295,7 @@
  function enterGame(){
   checkReady();if(!openingReady||state.failed||dismissed)return;
   // Capture the captioned image, never a pending download or the next timer.
-  const scene=currentScene??initial[0],choose=chooseOpening;
+  const scene=classic?initial[0]:(currentScene??first),choose=chooseOpening;
   void audio?.unlock();audio?.play('confirm');dismiss();
   choose?.(scene.scenario,scene.faction);
   (doc.querySelector('#scenario')||doc.querySelector('#begin')||doc.querySelector('#allocate'))?.focus?.({preventScroll:true});
@@ -366,10 +372,13 @@
    else{mapLayer.replaceChildren?.();lastMapMarkup=null;}
    restartScenes();
   }
-  painting.onerror=()=>{if(!dismissed){changeArt(true);switchArt.hidden=true;}};
+  painting.onerror=()=>{
+   if(pinned&&painting.originalArt){painting.src=painting.originalArt;delete painting.originalArt;return;}
+   if(!dismissed){changeArt(true);switchArt.hidden=true;}
+  };
   switchArt.onclick=()=>changeArt(!classic);
   cover.setAttribute('data-cover','river');
-  cover.append(painting);loadPainting(painting,initial[0]);
+  cover.append(painting);loadPainting(painting,first);
   const footer=element('footer','loading-cover-footer');message=element('p','loading-cover-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');slot=element('div','loading-cover-status-slot');
   startButton=element('button','loading-cover-start');startButton.id='game-loading-start';startButton.type='button';startButton.hidden=true;startButton.disabled=true;startButton.onclick=enterGame;
   const audioControls=element('div','loading-cover-audio');soundButton=element('button','loading-cover-sound');soundButton.id='game-loading-sound';soundButton.type='button';soundButton.onclick=toggleMusic;

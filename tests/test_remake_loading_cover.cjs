@@ -11,7 +11,7 @@ for(const row of [...coverProvenance.sources,...coverProvenance.runtime]){
  assert.equal(require('node:crypto').createHash('sha256').update(raw).digest('hex'),row.sha256,'Generated source/runtime provenance: '+row.path);
  assert.equal(raw.length,row.bytes);assert.deepEqual([raw.readUInt32BE(16),raw.readUInt32BE(20)],row.size);
 }
-function fixture({width=1366,dpr=1,saveData=false,language='zh-Hant',storageThrows=false,loading=false,reduced=false,prefix='/Three-Kingdoms2-King-mainland/',paths=false,audio=null}={}){
+function fixture({hash="",width=1366,dpr=1,saveData=false,language='zh-Hant',storageThrows=false,loading=false,reduced=false,prefix='/Three-Kingdoms2-King-mainland/',paths=false,audio=null}={}){
  const listeners=new Map(),observers=[],timers=[],mediaListeners=new Set();
  class Element{
   constructor(tag){this.tagName=tag.toUpperCase();this.nodeType=1;this.children=[];this.attributes={};this.hidden=false;this.disabled=false;this.textContent='';this.parentNode=null;}
@@ -42,7 +42,7 @@ function fixture({width=1366,dpr=1,saveData=false,language='zh-Hant',storageThro
   disconnect(){this.connected=false;}
  }
  const media={matches:reduced,addEventListener(type,fn){assert.equal(type,'change');mediaListeners.add(fn);},removeEventListener(type,fn){assert.equal(type,'change');mediaListeners.delete(fn);}};
- const window={innerWidth:width,devicePixelRatio:dpr,navigator:{connection:{saveData}},document,MutationObserver,localStorage:{getItem(key){assert.equal(key,'three-kingdoms-language');if(storageThrows)throw Error('blocked');return language;}},matchMedia:query=>{assert.equal(query,'(prefers-reduced-motion: reduce)');return media;}};
+ const window={location:{hash},innerWidth:width,devicePixelRatio:dpr,navigator:{connection:{saveData}},document,MutationObserver,localStorage:{getItem(key){assert.equal(key,'three-kingdoms-language');if(storageThrows)throw Error('blocked');return language;}},matchMedia:query=>{assert.equal(query,'(prefers-reduced-motion: reduce)');return media;}};
  if(audio)window.GameAudio={page:()=>audio};
  if(paths)window.GamePaths={asset:value=>prefix+value.slice(1)};
  vm.runInNewContext(source,{window,URL,console,setTimeout:(...args)=>timers.push(args)});
@@ -55,6 +55,21 @@ function fixture({width=1366,dpr=1,saveData=false,language='zh-Hant',storageThro
  };
 }
 const classNode=(f,name)=>f.all().find(node=>node.className===name);
+for(const language of ['zh-Hant','ja']){
+ const linked=fixture({hash:'#red-fleet',language,paths:true,dpr:2}),picks=[];
+ const painting=classNode(linked,'cover-painting');
+ assert.match(painting.src,/assets\/court\/red-cliffs\.webp$/);
+ assert.match(classNode(linked,'loading-cover-scenario').textContent,/周瑜/);
+ linked.window.GameLoadingCover.setScenarios([{id:'mainland208-10'}],(...pair)=>picks.push(pair));
+ linked.window.setTimeout=()=>assert.fail('A pinned menu must not rotate');
+ linked.control('begin');linked.mutate();linked.changeMotion(false);
+ painting.onerror();
+ assert.match(painting.src,/assets\/loading\/red-fleet\.webp$/);
+ linked.node('game-loading-start').onclick();
+ linked.node('game-loading-start').onclick();
+ assert.deepEqual(picks,[['mainland208-10','wu']]);
+}
+
 const initial=fixture(),cover=initial.node('game-loading-cover');
 assert(cover&&!cover.hidden,'The first parsed page has a visible cover without waiting for any artwork');
 assert.equal(cover.getAttribute('role'),'region');assert.equal(cover.getAttribute('aria-labelledby'),'game-loading-title');
