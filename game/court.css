@@ -1116,7 +1116,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   background-blend-mode:normal;
   position:relative;isolation:isolate;
   color:#211604;text-shadow:0 1px 1px #fff9;
-  box-shadow:0 4px 10px #000b;outline:none
+  box-shadow:0 4px 10px #000b;outline:0 none
  }
  /* Keep the engraving square when the turn plate spans the inspector. */
  body #inspector #city-command-footer #end-turn:not([hidden]){
@@ -1130,9 +1130,11 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   width:22.9%;aspect-ratio:92/57;left:7.7%;filter:none;
   background:url("assets/controls/standard.webp") center/contain no-repeat
  }
+ /* Let the engraved corners show through. Keyboard focus lights the plate. */
  body #game-loading-cover[data-cover=river] :is(#game-loading-start,#title-actions button):focus-visible,
  body #inspector :is(#begin,#end-turn):focus-visible:not([hidden]){
-  outline:2px solid #fff7c0;outline-offset:-3px
+  outline:0 none;
+  &:not(:active){filter:brightness(1.12)}
  }
  body #inspector.setup-menu>.setup-fields label.field select{
   appearance:none;text-align:center;text-align-last:center;padding-inline:.65em 1.55em;
