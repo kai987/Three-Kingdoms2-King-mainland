@@ -1,0 +1,18 @@
+  ✘   1 [touch-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (21.9s)
+  ✘   2 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (21.6s)
+  ✓   4 [desktop-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (23.2s)
+  ✓   3 [touch-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (25.0s)
+  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:1635:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (15.0s)
+  ✓   6 [touch-chromium] › tests/browser_ui.spec.mjs:1635:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (16.0s)
+  ✓   7 [desktop-chromium] › tests/browser_ui.spec.mjs:3161:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (10.6s)
+  ✓   8 [touch-chromium] › tests/browser_ui.spec.mjs:3161:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (12.5s)
+  ✓   9 [desktop-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (41.6s)
+  ✓  10 [touch-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (44.1s)
+    Error: River at 758,192
+    Expected: > 65
+    Received:   -31
+    Error: River at 758,192
+    Expected: > 65
+    Received:   -31
+  2 failed
+  8 passed (2.1m)

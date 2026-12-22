@@ -990,6 +990,7 @@ def main():
               '/map-geography.js': ('map-geography.js', 'text/javascript; charset=utf-8'),
               '/land-chart.js': ('land-chart.js', 'text/javascript; charset=utf-8'),
               '/world-chart.js': ('world-chart.js', 'text/javascript; charset=utf-8'),
+              '/map-river-curves.js': ('map-river-curves.js', 'text/javascript; charset=utf-8'),
               '/project-map.js': ('project-map.js', 'text/javascript; charset=utf-8'),
               '/map-geo-bridges.js': ('map-geo-bridges.js', 'text/javascript; charset=utf-8'),
               '/assets/map-geographic-preview.webp': ('assets/map-geographic-preview.webp', 'image/webp'),

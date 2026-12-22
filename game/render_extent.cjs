@@ -8,7 +8,7 @@ const {paint}=require('./render_regional_map.cjs');
 const {draw}=require('./render_seasons.cjs');
 const read=name=>fs.readFileSync(path.join(__dirname,name));
 const inputs=['build_extent.py','render_extent.cjs','geographic_grid.py','geographic_routes.py',
- 'river_widths.py','config/river-network.json','config/river-bends-29.json','config/atlas-28.json',
+ 'river_widths.py','river_curves.py','map-river-curves.js','config/river-network.json','config/river-bends-29.json','config/atlas-28.json',
  'config/southern-29.json','config/maritime-211.json','build_map_bridges.cjs','map-source/atlas-water.json',
  'build_geography.py','render_regional_map.cjs','render_seasons.cjs','map-geography.js',
  'config/geographic-216.json','map-source/extent-tiles.sha256','map-source/geographic-vectors.json',
@@ -61,7 +61,10 @@ function encodeTile({regional,x,y,w,h}){
 
 async function main(){
  const source=fs.readFileSync(path.join(process.argv[2],'extent.json'));
- const {grid,levels,geography,additions,bounds,dry}=JSON.parse(source);
+ const {grid,levels,geography,additions,bounds,dry,riverLanes}=JSON.parse(source);
+ require('./map-river-curves.js');
+ if(JSON.stringify(riverLanes)!==JSON.stringify(globalThis.GameRiverCurves))
+  throw Error('Rebuild river curves and extent grid together');
  if(!geography.riverArt)throw Error('Rebuild the extent grid with registered river artwork');
  geography.riverProof=process.argv.includes('--river-proof');
  const {land,projection}=global.GameMapGeography;

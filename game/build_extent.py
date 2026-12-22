@@ -64,13 +64,14 @@ def landscape(cache, fetch):
     z = resample_elevations(cache, fetch, lon, lat, 'extent-tiles.sha256', (44, 21, 57, 33))
     z[~land.repeat(2, axis=0).repeat(2, axis=1)] = 0
     geo = config('geographic-216')
-    art = dict(extent=True, riverArt=river_art(cache, fetch),
+    rivers, lanes = river_art(cache, fetch)
+    art = dict(extent=True, riverArt=rivers,
                ridges={k: [name, project(pts).round(3).tolist()]
                        for k, (name, pts) in geo['watersheds'].items()},
                dry_basin=['柴達木', project(geo['basin']).round(3).tolist()])
     grid = dict(width=W//2, height=H//2, step=2, runs=encode(land.astype(np.uint8), 6))
     return dict(grid=grid, additions=list(runs(water)), geography=art, bounds=BOUNDS,
-                dry=dry, levels=b64encode(z.tobytes()).decode())
+                dry=dry, riverLanes=lanes, levels=b64encode(z.tobytes()).decode())
 
 
 if __name__ == '__main__':
@@ -79,5 +80,7 @@ if __name__ == '__main__':
     parser.add_argument('--fetch', action='store_true')
     args = parser.parse_args()
     data = landscape(args.cache, args.fetch)
+    lanes = json.dumps(data['riverLanes'], separators=(',', ':'))
+    (GAME / 'map-river-curves.js').write_text('globalThis.GameRiverCurves=' + lanes + ';\n')
     (args.cache / 'extent.json').write_text(json.dumps(data, separators=(',', ':')))
     print('Grid', W, H, 'coastal/river cell corrections', data['dry'])

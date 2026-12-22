@@ -602,7 +602,7 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
     const bed=new Float32Array(rows*stride).fill(-16);
     const core=new Float32Array(bed.length).fill(-16);
     for(const {key,points} of lines){
-      const canal=key==='hangou';
+      const canal=['hangou','baigou','quanzhou','pinglu'].includes(key);
       const knots=points.map(([x,y,width])=>{
         const relief=rolling(Math.round(x),Math.round(y));
         const radius=width*.5*(canal?1:1-.145*clamp((relief-180)/710));
@@ -732,10 +732,13 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
             river=bendField(survey.rivers,east,north,676,512,sample(survey.rivers,east,north,676,512));
           }
           r=mix(r,river,blend);
-          if(bedIndex>=0&&art.bed[bedIndex]>-6){
+          if(bedIndex>=0&&(art.bed[bedIndex]>-6||surveyed>-4)){
             const base=art.bed[bedIndex],anchor=art.core[bedIndex];
             const fixed=sample(art.protectedWater,u,v,676,512);
-            const weight=clamp((base+6)/2.4)*clamp(-fixed*.72);
+            // Replace abandoned curves, including the strips between the
+            // three old Hai tributaries. Keep lakes and other basins intact.
+            const reach=Math.max(clamp((base+6)/2.4),clamp((surveyed+4)/2));
+            const weight=blend*reach*clamp(-fixed*.72);
             const ripple=.43*noise(x/5,y/4)+.23*noise(x*.52,y*.66)
               +.14*noise(x*.84,y*.93)+.16*clamp(r-base)-.08;
             const line=Math.max(base+ripple,anchor);

@@ -3,7 +3,8 @@ from collections import defaultdict
 
 import numpy as np
 
-from build_geography import hydrography, register
+from build_geography import config, hydrography, register
+from river_curves import fit, RETRACE
 from geographic_grid import inverse
 from geographic_routes import stroke
 
@@ -41,6 +42,33 @@ WIDTHS = {
     'shu_old': (.96, 1.51), 'bian': (1.43, 2.05), 'hangou': (1.4, 1.4),
 }
 
+# Shared northern reaches. The Hai carries the combined flow downstream.
+WIDTHS.update({
+    'hai': (3.47, 3.88), 'zhang': (1.1, 2.54), 'fuyang': (.99, 1.76),
+    'hutuo': (1.16, 2.29), 'ziya': (2.12, 3.47), 'daqing': (1.04, 2.04),
+    'yang': (.97, 1.49), 'yongding': (1.09, 2.46), 'lu': (1.18, 2.24),
+    'chaobai': (.98, 1.65), 'baigou': (1.38, 1.38),
+    'quanzhou': (1.32, 1.32), 'pinglu': (1.32, 1.32),
+    'yu': (3.2, 3.74), 'pearl:yulin:cangwu': (3.74, 4.42),
+    'pearl:cangwu:nanhai': (4.42, 5.18), '1086 613:1104 620': (1.9, 2.57),
+    'qian': (1.65, 3.92), 'liao': (1.85, 3.88), 'taizi': (1.31, 2.61),
+    'taihu_east': (2.35, 2.65), 'shu_huai': (.95, 1.95),
+})
+# Other sparse tributaries use their previous cartographic class.
+SPARSE = set("""
+shule dang hei shiyang bayin keluke_out buha huangshui qin songkhram pampanga
+da lo red_delta yi_luo yi_henan maqu_bai maqu_hei dahei su datong daxia tao
+zuli qingshui kuye wuding yan fen wei_head jing bei_luo ba beipan gui bei dong
+han_chao yalu datong_east daling biliu
+""".split())
+YELLOW = ('tongguan:hongnong', 'hongnong:hedong', 'hedong:henan', 'henan:henei',
+          'henei:wei', 'wei:dongjun', 'dongjun:qinghe', 'qinghe:pingyuan',
+          'pingyuan:jinan', 'wei-jin-mouth')
+for i, reach in enumerate(YELLOW):
+    WIDTHS['yellow:'+reach] = (3.88 + i*.186, 3.88 + (i+1)*.186)
+for reach in ('fufeng:jingzhao', 'jingzhao:fengyi', 'fengyi:tongguan'):
+    WIDTHS['wei:'+reach] = (3.21, 3.21)
+
 # Parallel navigation records follow the same water. Anchor them without
 # painting a second full-width channel. Some are keyed by legacy pier pairs.
 PORTS = {
@@ -56,6 +84,7 @@ PORTS = {
 class RiverArt:
     def __init__(self):
         self.lines = defaultdict(list)
+        self.widths = WIDTHS.copy()
 
     def add(self, key, line, width):
         if key == 'huai:old-mouth':
@@ -63,17 +92,19 @@ class RiverArt:
             if not np.array_equal(self.lines['huai:upper'][0], line):
                 raise ValueError('Huai survey changed')
             return
-        if key in WIDTHS or key in PORTS or key.startswith(('yangtze:', 'han:', 'huai:')):
+        if key in SPARSE:
+            self.widths[key] = (max(1.12, width*.46), width*.93)
+        if key in self.widths or key in PORTS or key in RETRACE or key.startswith(('yangtze:', 'han:', 'huai:')):
             self.lines[key].append(line)
         else:
             stroke(self.keep, line, width)
 
     def courses(self):
-        missing = (WIDTHS.keys() | PORTS) - self.lines.keys()
+        missing = (self.widths.keys() | PORTS | RETRACE.keys()) - self.lines.keys()
         if missing:
             raise ValueError(f'Unregistered watercourses: {sorted(missing)}')
         for key, parts in self.lines.items():
-            start, end = WIDTHS.get(key, (0, 0))
+            start, end = self.widths.get(key, (0, 0))
             # Jinsha has two sequential survey sections. The two Du sources
             # are independent, each ending at the same confluence.
             lengths = [np.linalg.norm(np.diff(p, axis=0), axis=1) for p in parts]
@@ -91,8 +122,10 @@ class RiverArt:
 
 
 def river_art(cache, fetch):
-    reg, land, paths, channels, *_ = register(cache, fetch)
+    reg, land, paths, channels, strokes, *_ = register(cache, fetch)
     ink = RiverArt()
     hydrography(cache, fetch, reg, land, paths, channels, ink)
     # Keep lakes and neighbouring basins separate from the strokes being resized.
-    return dict(lines=list(ink.courses()), keep=np.flatnonzero(ink.keep & land).tolist())
+    rows = list(ink.courses())
+    overlay = fit(rows, strokes, config('river-network'))
+    return dict(lines=rows, keep=np.flatnonzero(ink.keep & land).tolist()), overlay

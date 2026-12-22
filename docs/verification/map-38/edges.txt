@@ -1,0 +1,1 @@
+84 opaque shared edges. Maximum mean channel difference 3.6405791299706434

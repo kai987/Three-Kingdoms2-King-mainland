@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>河道合流与弯道 · 实机对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 53% 0%,#153f37,#061f1c 68%,#041411);color:#f9e6bc;font:16px/1.55 "PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:1500px;padding:22px 32px 14px;margin:auto}
+header,.bar,footer,nav,.control{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+header{padding-bottom:13px;border-bottom:1px solid #997646}
+h1,h2,button,a,.label{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-weight:600;letter-spacing:.05em}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(24px,2.35vw,36px);line-height:1.3;color:#ffdc90}
+nav{gap:4px}
+button,a{color:inherit;text-decoration:none;padding:6px 13px;background:#0e3029;border:1px solid #a2814d;font-size:17px;cursor:pointer}
+button:hover,a:hover{background:#285146}
+button[aria-pressed=true],a{background:linear-gradient(135deg,#d2a355,#ffe2a1 52%,#cba35d);color:#291e0d;box-shadow:inset 0 0 0 2px #89684188}
+a:hover{color:#ffdc90}
+.bar{margin:16px 0 14px}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{position:relative;isolation:isolate;overflow:hidden;outline:1px solid #9e7b48;outline-offset:3px;border:1px solid #c59856;background:#04221f;margin:4px;aspect-ratio:1.45}
+img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.label{position:absolute;top:10px;left:10px;background:#041915eb;color:#fce7bc;padding:3px 13px;border:1px solid #e8bc73;font-size:18px}
+#new .label{right:10px;left:auto;color:#fee6a6}
+#compare.wipe{display:block;position:relative;width:min(100%,calc(148vh - 375px));min-width:min(100%,620px);margin:0 auto;cursor:ew-resize;touch-action:pan-y}
+.wipe figure{margin:0;width:100%;aspect-ratio:auto}
+.wipe #old{position:absolute;inset:0}
+.wipe #new img{clip-path:inset(0 0 0 var(--x))}
+.wipe #new{background:none}
+.wipe #new:before{content:'';background:#ffeaaf;width:2px;height:100%;position:absolute;left:var(--x);z-index:3;box-shadow:0 0 4px #101810}
+.wipe #new:after{content:'‹　›';background:#ffe6a4;position:absolute;color:#1b170e;z-index:4;font-size:18px;line-height:36px;width:36px;text-align:center;top:50%;left:var(--x);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 6px #101810}
+#wiper{width:100%;accent-color:#efce82;height:13px;margin:13px 0 0;cursor:ew-resize}
+footer{padding-top:14px;gap:6px}
+#desc{color:#e5dbbb;font-size:16px}
+small{font-size:14px;color:#afc5b7}
+#back{border:none;color:#e9c680;padding:0;background:none;box-shadow:none;font-size:16px}
+@media(max-width:940px){main{padding:15px}.bar{gap:8px}header{gap:8px}a,button{padding:6px 10px;font-size:16px}.control{gap:6px}#compare{gap:12px}}
+@media(max-width:700px){#compare{grid-template-columns:1fr}.label{font-size:15px;top:6px;padding:2px 10px}main{padding:12px}h1{font-size:23px}a,button{font-size:15px;padding:5px 8px}.control{justify-content:space-between;width:100%}.bar{margin:12px 0}.bar nav:first-child{width:100%}.bar nav:first-child button{flex:1;padding:6px 3px}#desc{font-size:15px}#compare.wipe{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>河道合流与弯道 · 实机对照</h1>
+<div class="control"><nav id="basin" aria-label="水系"><button>汇流河段</button><button>长江支流</button></nav>
+<a href="http://127.0.0.1:8947/Three-Kingdoms2-King-mainland/#red-fleet" target="_blank" rel="noopener">进入游戏 ↗</a></div></header>
+<div class="bar"><nav id="areas" aria-label="实机取景"></nav><div class="control"><button id="ground" aria-pressed="true">只看地形</button><nav id="style" aria-label="对照方式"><button>并排看</button><button>拖动对照</button></nav></div></div>
+<div id="compare">
+<figure id="old"><img alt="修改前"><span class="label">原版</span></figure>
+<figure id="new"><img alt="修改后"><span class="label">新版</span></figure>
+</div>
+<input id="wiper" aria-label="原版所占比例" type="range" min="1" max="99" value="50" hidden>
+<footer><p id="desc" aria-live="polite"></p><a id="back" href="hai-new.png" rel="noopener" target="_blank">新版原尺寸 ↗</a></footer>
+<small>地形取自游戏近景图块。关闭「只看地形」查看赤壁之战开局实机，已隐藏势力色。原版与新版采用相同取景和缩放。</small>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const subjects=[
+ [['hai','子牙河','留意章武与渤海之间的水道。漳水、子牙河与大清河分两次汇流，向东北共用一个河床。'],
+  ['lu','潞水','潮白河提前汇入潞水，泉州渠保留独立走向。'],
+  ['ying','颍水','旧航线与河床在颍水下段分离。新版以泊位为准，共用一条弯曲的水道。'],
+  ['qian','钱塘江','来自西南的航线沿钱塘江河床入海。沿岸各港口坐标不变。'],
+  ['cangwu','郁江','在郁林附近结束重复描绘，保留向东至苍梧的水路。']],
+ [['xiang','湘江','零陵到湘东之间的水路增加连续弯道。耒水汇入湘江后共用河床。'],
+  ['wu','乌江','从山间的长直段观察连续河弯和两侧的岸线。'],
+  ['jialing','嘉陵江','白龙江与嘉陵江在上游汇合。'],
+  ['gan','赣江','沿赣江向北看，贡水在弯道处汇入。'],
+  ['qingjiang','清江','保留原有河谷走向，在长直段内增加大小不同的河弯。']]
+];
+const buttons=(id,idx)=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(idx===i)));
+let river=0, area=0, terrain=true;
+$('#ground').onclick=()=>{
+ terrain=!terrain;
+ $('#ground').setAttribute('aria-pressed',String(terrain));
+ focusArea(area);
+};
+function focusArea(n){
+ area=n;buttons('#areas',n);const [id,name,desc]=subjects[river][n];
+ const path=(terrain?'terrain-':'')+id;
+ for(const side of ['old','new']){
+  const img=$('#'+side+' img');
+  img.src=path+'-'+side+'.png';
+  img.alt=name+(side==='old'?'原版':'新版')+(terrain?'地形':'实机');
+ }
+ $('#desc').textContent=desc;
+ $('#back').href=path+'-new.png';
+}
+function basin(i){
+ river=i;buttons('#basin',i);
+ $('#areas').replaceChildren(...subjects[i].map((r,j)=>{const b=document.createElement('button');b.textContent=r[1];b.onclick=()=>focusArea(j);return b}));
+ focusArea(0);
+}
+function mode(i){
+ $('#compare').classList.toggle('wipe',!!i);buttons('#style',i);$('#wiper').hidden=!i;
+}
+function move(n){n=Math.max(1,Math.min(99,n));$('#wiper').value=n;$('#compare').style.setProperty('--x',n+'%')}
+[...$('#basin').children].forEach((b,i)=>b.onclick=()=>basin(i));
+[...$('#style').children].forEach((b,i)=>b.onclick=()=>mode(i));
+$('#wiper').oninput=e=>move(e.target.value);
+const c=$('#compare');
+function drag(e){const box=c.getBoundingClientRect();move((e.clientX-box.left)/box.width*100)}
+c.onpointerdown=e=>{if(!c.classList.contains('wipe')||e.button!==0)return;c.setPointerCapture(e.pointerId);drag(e)};
+c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))drag(e)};
+window.onhashchange=()=>basin(location.hash==='#yangtze'?1:0);
+basin(location.hash==='#yangtze'?1:0);mode(innerWidth<700?1:0);move(50);
+</script>
+</body></html>

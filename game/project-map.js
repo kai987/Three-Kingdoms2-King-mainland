@@ -126,7 +126,9 @@
  }
  const drawn=new Map();
  const write=pts=>'M'+pts.map(p=>p.join(' ')).join('L');
- for(const [key,pts] of Object.entries({...paths,...roads.paths,...frontier?.coast})){
+ // Replace only the displayed water geometry. Saved endpoints, cost and
+ // reach IDs stay on the canonical survey. Reverse paths share every bend.
+ for(const [key,pts] of Object.entries({...paths,...root.GameRiverCurves,...roads.paths,...frontier?.coast})){
   const [a,b]=key.split(':');
   drawn.set(key,write(pts));
   drawn.set(b+':'+a,write(pts.slice().reverse()));
