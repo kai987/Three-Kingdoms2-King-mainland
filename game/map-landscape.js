@@ -56,17 +56,38 @@
  // The same road centre lines carry a sunlit, mottled earth surface in
  // close view. Keep the pattern in map units so it stays fixed on pan.
  const earth=`<pattern id="road-earth" patternUnits="userSpaceOnUse" width="8" height="6">
-   <rect width="8" height="6" fill="#cea975" fill-opacity=".93"/>
-   <path d="M0 1L3 0 6 1 8 3 4 2 2 3ZM2 4L5 5 8 4 6 6 3 5Z" fill="#f3d69a"/>
+   <rect width="8" height="6" fill="#d5b580" fill-opacity=".94"/>
+   <path d="M0 1L3 0 6 1 8 3 4 2 2 3ZM2 4L5 5 8 4 6 6 3 5Z" fill="#efcf99" opacity=".72"/>
    <path d="M0 3l2-.2m1 1l.45-.14M5 1h1.4M6 4l.8-.2M1 5l.65.08M3 1.1l.4.1" stroke="#96734e" opacity=".7" stroke-width=".18"/>
    <path d="M1 2l1.4-.1M3 3h.8M5 4l2 .6M4 1l.7-.2" stroke="#fff0b7" stroke-width=".13"/>
-  </pattern>`;
+  </pattern>
+  <radialGradient id="fort-foot">
+   <stop stop-color="#332a17"/>
+   <stop offset=".63" stop-color="#332c12" stop-opacity=".54"/>
+   <stop offset=".81" stop-color="#605126" stop-opacity=".23"/>
+   <stop offset="1" stop-color="#71662d" stop-opacity="0"/>
+  </radialGradient>
+  <g id="copse" opacity=".76">
+   <path fill="#132515" d="M-2 0Q-2-1-1-1Q-.7-2 .5-1.5Q1-1.7 1.3-.8Q2-.8 2 .2L.3 .6-1 .4Z"/>
+   <path fill="#516129" d="M-1.9-.4Q-1.7-1.1-1-1Q-.5-2 .5-1.4L.7-.8 0-.9-.6-.3-1-.55Z"/>
+   <path fill="#ada03d" d="M-1-1Q-.6-2 .2-1.48L-.5-1.28-.7-.9ZM.6-1.1L1-.95 1.1-.7Z"/>
+  </g>`;
  const paintings=Object.entries(towns).map(([key,[w,h]])=>{
   const src=asset('fort-'+key+'.webp',fortSuffix);
   return `<g id="fort-${key}">
    <ellipse cx="0" cy="${h*.235}" rx="${w*.46}" ry="${h*.135}" fill="#231c11" opacity=".48"/>
+   <g class="fort-ground" transform="translate(0 1) scale(${w/30} ${h/20})">
+    <ellipse cx=".6" cy="4.1" rx="18" ry="7.8" fill="url(#fort-foot)"/>
+    <use href="#copse" transform="translate(-13.6 2.4) scale(.88)"/>
+    <use href="#copse" transform="translate(13.4 3) scale(.84)"/>
+   </g>
    <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
    <image class="fort-art"${key==='normal'?' transform="scale(-1 1)"':''} x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
+   <g class="fort-ground" transform="translate(0 1) scale(${w/30} ${h/20})">
+    <use href="#copse" transform="translate(-11 5.8) scale(.73)"/>
+    <use href="#copse" transform="translate(10.4 6.3) scale(-.92 .92)"/>
+    <use href="#copse" transform="translate(8.3 7.7) scale(.6)"/>
+   </g>
   </g>`;
  }).join('');
  // A lance, a red knot and a gold-edged field with trailing silk.
@@ -226,7 +247,7 @@
    const [a,b]=track[i-1],[c,d]=track[i+1];
    const len=Math.hypot(c-a,d-b)||1;
    const nx=(d-b)/len,ny=(a-c)/len;
-   const wave=(u,v)=>1.7*Math.sin(.26*u+.146*v)+.69*Math.sin(.45*u-.36*v);
+   const wave=(u,v)=>2.55*Math.sin(.18*u+.106*v)+1.04*Math.sin(.39*u-.31*v)+.3*Math.sin(.76*u+.55*v);
    const offset=nx*wave(x,y)+ny*wave(y,-x);
    const k=clearance(x,y)*Math.min(1,i*.55,(n-i)*.55);
    return [x+k*(nx*offset+(a+c-2*x)*.23),y+k*(ny*offset+(b+d-2*y)*.23)];

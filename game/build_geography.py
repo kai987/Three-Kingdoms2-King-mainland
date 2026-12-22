@@ -163,6 +163,18 @@ def hydrography(cache,fetch,reg,land,paths,channels):
         if outlet in courses:
             target = courses[outlet]
             line[-1] = target[np.argmin(np.linalg.norm(target-line[-1],axis=1))]
+        if k == 'du':
+            # The old stroke starts inside the Yangtze at Badong after
+            # registration. Both Du headwaters drain north of the divide.
+            # Keep the surveyed lower course, including the Han junction.
+            fork = forward([110.02, 32.01])
+            west = forward([[109.41,31.78],[109.5,31.92],[109.66,31.88],
+                            [109.75,31.98],[109.88,32.04]])
+            south = forward([[110.03,31.60],[110.12,31.72],[110.08,31.84],
+                             [110.13,31.93]])
+            for source in (west,south):
+                stroke(water,np.vstack((source,fork)),2.1)
+            line = np.vstack((fork, [644,398], line[-1]))
         if outlet=='sea':
             line = np.vstack((line,marine.data[marine.query(line[-1])[1]]))
         elif outlet in targets:
@@ -214,8 +226,9 @@ def build(cache,fetch):
         if hypot2(new,old)<10:
             reg.fixed[old] = ports[new]
     water,rivers = hydrography(cache,fetch,reg,land,paths,channel)
-    # A city anchor is the nearest land cell only when the true point is wet.
-    cities = nearby(land & ~water,reg.cities)
+    # Retain Badong's established north-bank seat. Removing the false
+    # channel exposes the old port approach, not a new city location.
+    cities = nearby(land & ~water,{**reg.cities,'badong':np.array([629.,431.])})
     for cid,p in paths['cities']:
         reg.fixed[tuple(p)] = cities[cid]
     # Keep all road junctions consistently inland and all piers on the same shore.
@@ -259,6 +272,10 @@ def build(cache,fetch):
         else:
             line = simplify(reg.line(p),.36)
             line = approaches(p,line,land,ports,terrain,water)
+            # The Badong–Fuling approach crosses the Yangtze beside the
+            # seat. Keep that crossing when the north bank becomes dry.
+            if tag == '555 476:474 530':
+                line = np.vstack((line[0], [623,439], [607,439], [595,453], line[-1]))
             stroke(labels,line,2.4)
         result[tag] = np.round(line,3).tolist()
     water &= land

@@ -1365,6 +1365,9 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 }
 #stage[data-topic=realm][data-realms=on] #world-map>image{filter:none}
 #stage:has(#district-layer):not([data-network=true]) #world-map[data-range=atlas]:not([data-districts]){
+ & #realm-areas .realm-tints{filter:saturate(.75);opacity:.54}
+ & #realm-areas .realm-tints [data-territory]{stroke:#ffdf99;stroke-opacity:.8}
+ & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.46)}
  & :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.09}
  & .fort-pivot{transform:scale(.86)}
  & .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
@@ -1375,14 +1378,17 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .city-hit:not(:hover,:focus-visible) .city-outline{stroke:none}
  & .city-tablet{opacity:.87}
 }
+.fort-ground{display:var(--show-ground,none);pointer-events:none}
 #world-map[data-range=local]{
+ --show-ground:inline;
  & .fort-pivot{transform:scale(var(--miniature))}
  & .fort-standard{transform:translate(6px,-3px) scale(.48)}
  & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}
  & .city-tablet .map-city-name{font-weight:500}
  & .fort-leaders>*{vector-effect:non-scaling-stroke;stroke-width:1.4;opacity:.65}
  & .fort-leaders circle{r:.5px}
- & [data-map-wharf]>path{transform:scale(.49)}
+ & [data-map-wharf]>path{transform:scale(.31)}
+ & [data-map-wharf]:is(:focus-visible,:hover)>path{transform:scale(.49)}
  & [data-headquarters]{transform-box:fill-box;transform-origin:center;scale:.42}
 }
 /* The wash is independent of the realm overlay. Zero opacity preserves
@@ -1409,16 +1415,17 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .river-lane{stroke:#cbe7d8;stroke-dasharray:2 7;stroke-width:1.25}
  & [data-river-bridge]>path:first-child{stroke:#472c18;stroke-width:1.18}
  & [data-river-bridge]>path:last-child{stroke:#c6a16b;stroke-width:.82;stroke-dasharray:.3 .06}
- & .wharf-stem{stroke-width:.3}
+ & .wharf-stem{opacity:0}
+ & .wharf-stem:has(+[data-map-wharf]:is(:hover,:focus-visible)){opacity:1;stroke-width:.3}
  & .wharf-stem circle{r:.68px}
  & [data-river-bridge]{opacity:.91}
  & [data-trail]{d:var(--trail)}
- & .road-underlay{stroke:#68492a;stroke-width:4.8;opacity:.49}
- & .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:2.85;opacity:.86}
+ & .road-underlay{stroke:#785c33;stroke-width:5.8;opacity:.43}
+ & .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3.2;opacity:.93}
  & [data-road-tier=trunk]:has(>.trail-ink)>use{display:none}
  & :is(.trail-bed,.trail-ink){display:inline;fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
- & .trail-bed{stroke:#68492a;stroke-width:5.4;opacity:.49}
- & .trail-ink{stroke:url(#road-earth) #dfbc86;stroke-width:3.55;opacity:.95}
+ & .trail-bed{stroke:#785c33;stroke-width:6.7;opacity:.46}
+ & .trail-ink{stroke:url(#road-earth) #dfbc86;stroke-width:3.95;opacity:.96}
  & :is(.river-lane,.coastal-lane){opacity:.12}
  &:has(.city-tablet[data-focused]) .city-hit.selected:not(.action-target,.march-preview-target,:hover,:focus-visible) .city-outline{stroke:none}
  & .city-tablet[data-focused] path{stroke:#ffdf8e;stroke-width:2.5;fill:#134239}

@@ -1,0 +1,6 @@
+{"file":"build/font-compare/show/landscape/xu-map.png","sha256":"dd22d146ed1116577d6eddc85d7ae30a7913031a996a8d96e7a80d2b13cd74c1","rows":[["dark",24,42,53,35,22],["mid",31,104,100,52,56],["lit",19,187,153,76,112],["cool",24,55,89,99,45]]}
+{"file":"build/font-compare/show/landscape/yang-map.png","sha256":"80e726c0967b6cac6696c2c3e0848d2a4c55f6065318b67ac9d9c4c9ea3ed95b","rows":[["dark",17,44,57,43,20],["mid",26,99,98,64,43],["lit",18,183,156,96,89],["cool",37,52,92,96,46]]}
+{"file":"build/m32/xu-map.png","sha256":"1dd2af86a53538c006b7e5b613f59d35aa370ee37a7ce1ef81ed13a68e5b5f40","rows":[["dark",20,42,57,35,27],["mid",35,100,100,59,49],["lit",17,178,153,91,88],["cool",25,45,87,90,47]]}
+{"file":"build/m32/yang-map.png","sha256":"79263fbdbdbaa6ce8341b12e2b817a3c9d55d25512e1856e37a7935e684d0d62","rows":[["dark",24,44,57,34,27],["mid",37,101,99,56,51],["lit",17,177,151,85,94],["cool",20,49,88,89,43]]}
+{"file":"build/m33/xu-map.png","sha256":"6c7dbd884bd873bee47b3e3731825fa8aedffc0ed530c5396038ac5a80832395","rows":[["dark",16,43,60,37,28],["mid",36,98,100,60,48],["lit",17,177,155,95,83],["cool",28,43,86,90,50]]}
+{"file":"build/m33/yang-map.png","sha256":"e274e246acaa6a24eb31df08b7ee6f74fd9debbbf8d3797670e5ac18d1dbcd2e","rows":[["dark",20,44,59,37,27],["mid",37,99,99,57,50],["lit",17,177,154,88,90],["cool",23,47,87,89,46]]}

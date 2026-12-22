@@ -82,6 +82,19 @@ const sample=(p,q,kind,tag)=>{
 };
 let sea=0,river=0;
 const routes=require(root+'config/route-geometry.json').routes;
+// Du tributaries drain into the Han. A land divide must separate both
+// headwaters from the Yangtze, even when the shipping overlay is hidden.
+assert.deepEqual(atlas.cities.badong,[629,431]);
+for(let y=416;y<430;y+=2)for(let x=618;x<=652;x+=2)
+ assert([1,2].includes(physical[cell([x,y])]),'Du / Yangtze divide '+[x,y]);
+for(const p of [[622,408],[640,414],[644,394],[646,384],[628,432]])
+ assert.equal(physical[cell(p)],3,'missing reach '+p);
+const navigable=Object.values(routes).filter(row=>row.parts.some(p=>p.mode==='river'));
+for(const legs of [navigable,require(root+'config/river-network.json').connections])
+ assert(!legs.some(({from,to})=>[from,to].sort().join(':')==='badong:shangyong'));
+for(const tag of ['xicheng:shangyong:river','shangyong:xincheng:river','fuling:badong:river','badong:yidu:river'])
+ assert(routes[tag].parts.some(p=>p.mode==='river'),tag);
+assert(routes['badong:xincheng:land'].parts.every(p=>p.mode==='land'));
 const connected=new Set(),byCity=atlas.cities;
 for(const [tag,row] of Object.entries(routes)){
  let now=byCity[row.from];
@@ -112,7 +125,7 @@ for(const line of reg.bed(city_road_bed.path).split(/(?=M)/).map(points))
  assert(connected.has([line[0],line.at(-1)].sort().join(':')),'unconnected trunk');
 assert.equal(Object.keys(routes).length,569);assert.equal(sea,328);
 const bridges=Object.keys(GameMapGeoBridges.bridges).length;
-assert.equal(bridges,369);
+assert.equal(bridges,368);
 for(const [id,b] of Object.entries(GameMapGeoBridges.bridges)){
  assert.equal(physical[cell(b.center)],3,id+' center off water');
  assert(b.water_length>0&&b.water_length<=16,id+' span');

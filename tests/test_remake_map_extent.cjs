@@ -129,7 +129,7 @@ for(const [tag,row] of Object.entries(routeTable)){
  assert.equal(reg.path(row.parts.map(p=>p.d).join('')),result.join(''));
 }
 assert.equal(Object.keys(routeTable).length,569);assert.equal(river,193);assert.equal(sea,328);
-assert.equal(Object.keys(GameMapGeoBridges.bridges).length,369);
+assert.equal(Object.keys(GameMapGeoBridges.bridges).length,368);
 for(const [key,bridge] of Object.entries(bridges.bridges)){
  const wide=GameMapGeoBridges.bridges[key];
  assert.deepEqual(wide.center,extent.fromBase(bridge.center));

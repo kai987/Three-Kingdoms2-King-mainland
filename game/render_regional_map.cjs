@@ -274,7 +274,7 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
       const pick=(s)=>grain(i+17*b+s,j*67+s)+.5;
       const [left,top,width,height]=set[Math.floor(pick(1)*set.length)];
       const lush=b===0||b===3||b===4;
-      const ratio=lush?1.3+.56*pick(2):.72+.26*pick(2);
+      const ratio=detail&&b===3?1.02+.23*pick(2):lush?1.3+.56*pick(2):.72+.26*pick(2);
       const sw=Math.min(width,(dx+2*pad)*ratio),sh=Math.min(height,(dy+2*pad)*ratio);
       ink.clearRect(0,0,stamp.width,stamp.height);
       ink.save();
@@ -447,7 +447,13 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
     if(kind>=4){
       const low=kind===7||kind===4;
       const top=low?580:0,h=low?400:495;
-      const rise=height*(low?.8:1);
+      // Broad crests sit behind the painted foreground. Let patches of
+      // the denser valley forest break through between outcrops.
+      const rise=detail?Math.min(height*(low?.68:.85),width*.34):height*(low?.8:1);
+      if(detail){
+        ctx.globalAlpha=low?.57:.93;
+        if(lean!==undefined)ctx.transform(1,-lean*.55,0,1,0,0);
+      }
       ctx.drawImage(wooded,0,top,1536,h,-width/2,-rise*.64,width,rise);
       ctx.restore();
       continue;
@@ -496,8 +502,9 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
   // taper to zero at crossings. Sample towards the seat to push the visible
   // channel away from its walls, without erasing the channel underneath.
   const banks=detail?new Float32Array(W*H*2):null;
+  const quays=detail?new Float32Array(W*H):null;
   if(detail){
-    const quays=new Float32Array(W*H),fixed=new Float32Array(W*H);
+    const fixed=new Float32Array(W*H);
     function influence(points,out,rx,ry,offset){
       for(const [cx,cy] of points){
         for(let j=Math.max(0,Math.ceil(cy+offset-ry));j<=Math.min(H-1,cy+offset+ry);j++)
@@ -507,7 +514,7 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
           }
       }
     }
-    influence(towns,quays,18,12,2);
+    influence(towns,quays,19,13,2);
     influence(crossings,fixed,7,7,0);
     for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){
       const p=j*W+i,f=clamp(1-1.25*fixed[p]);
@@ -528,7 +535,9 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
     const row=i=>cubic(data[i-1],data[i],data[i+1],data[i+2],x-a);
     const idx=b*w+a;
     const value=cubic(row(idx-w),row(idx),row(idx+w),row(idx+w+w),y-b);
-    return mix(original,value,.87)+.23;
+    // A single-cell headwater has no deep samples on either side.
+    // Preserve its wet core even between two opposite banks.
+    return Math.max(mix(original,value,.87)+.23,Math.min(.48,original+.18));
   }
   // Draw water last. The bank is continuous over every brush and river mouth.
   const final=ctx.getImageData(0,0,canvas.width,canvas.height),rgb=final.data;
@@ -538,12 +547,14 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
       rgb[k+3]=255;
       const x=(i+.5)/scale;
       let d=sample(coast,x,y),r=sample(channels,x,y);
-      let dx=0,dy=0;
+      let dx=0,dy=0,seat=0;
       if(detail){
         const a=Math.min(W-2,Math.floor(x)),b=Math.min(H-2,Math.floor(y));
         const point=k=>mix(mix(banks[k],banks[k+2],x-a),mix(banks[k+2*W],banks[k+2*W+2],x-a),y-b);
         const index=2*(a+b*W);
         dx=point(index);dy=point(index+1);
+        const p=a+b*W;
+        seat=mix(mix(quays[p],quays[p+1],x-a),mix(quays[p+W],quays[p+W+1],x-a),y-b);
         if(Math.abs(r)<7)r=bendField(channels,x+dx,y+dy,w,h,sample(channels,x+dx,y+dy));
       }
       if(survey){
@@ -593,13 +604,34 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
         rgb[k]=Math.max(rgb[k],rgb[k+2]-21);
       }
       if(detail&&shore<=0){
+        // Break up the foot of each long ridge with the smaller, craggy
+        // forest brush. Sample continuously in world space, never per tile.
+        const band=terrain[3].density[Math.floor(y)*W+Math.floor(x)];
+        if(band>.12||seat>0){
+          // Use the wrapped, upright paintings for both dry layers. A
+          // reflected texture here would invert villages and duplicate peaks.
+          const u=i+187+Math.round(32*noise(x/19,y/31));
+          const v=j+79+Math.round(17*noise(y/12,x/27));
+          const forest=terrain[3],floor=terrain[4];
+          const grove=4*((v%forest.th)*forest.tw+u%forest.tw);
+          const field=4*((v%floor.th)*floor.tw+u%floor.tw);
+          const cliff=clamp((rgb[k]-rgb[k+1]+2)/27)*clamp((rgb[k]-90)/70);
+          const patch=noise(x/15,y/9)+.45*noise(x/5,y/4)+.12*fine;
+          const trees=clamp((band-.12)*1.7)*clamp(.43+patch*3.4)*(1-.92*cliff);
+          // A low terrace above the water line around fortified sites.
+          const meadow=clamp((seat-.07)*2.4+patch*.66)*clamp(seat*6);
+          for(let c=0;c<3;c++){
+            const canopy=mix(rgb[k+c],forest.px[grove+c],trees);
+            rgb[k+c]=mix(canopy,floor.px[field+c],meadow*.92);
+          }
+        }
         // Blue-green shadow, yellow-green canopy and sunlit ochre fields.
         const lum=rgb[k]*.3+rgb[k+1]*.59+rgb[k+2]*.11;
         const wood=clamp((rgb[k+1]-rgb[k+2])/35)*clamp((215-lum)/60);
         const dark=clamp((122-lum)/95),gold=clamp((lum-93)/70);
-        rgb[k]+=wood*(15*gold-9*dark);
-        rgb[k+1]+=wood*(6+4*gold);
-        rgb[k+2]+=wood*(8+11*dark-15*gold);
+        rgb[k]+=wood*(14*gold-12*dark);
+        rgb[k+1]+=wood*(6+7*gold-3*dark);
+        rgb[k+2]+=wood*(7+12*dark-14*gold);
       }
       if (r>(detail?-4.4:-1.55) && d<=0) {
         const channel = r+.32*fine+.06*speckle+.45*noise(x/17,y/13);
@@ -608,27 +640,28 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
           // wet gravel and shallows, on both sides of every channel.
           const stone=noise(x*1.57,y*2.1),tuft=noise(x*.73,y*1.08);
           const ledge=noise(x*.32,y*.47),reed=noise(x*2.7,y*1.8);
-          const lip=r+.32*tuft+.18*stone+.10*speckle;
+          const lip=r+clamp(1-r*1.8)*(.57*tuft+.27*stone+.13*speckle+.34*ledge);
           const side=noise(x/10,y/8);
           const bluff=clamp(.51+side+ledge*.52);
           const grove=4*(reflect(2*j)*608+reflect(2*i+Math.round(6*fine)));
           const leaf=thicket[grove+1];
-          const shelf=.18+1.07*bluff+.63*tuft+.26*reed;
-          const slope=clamp((lip+shelf)*2.8)*clamp(.68+ledge+.6*stone+.4*tuft);
+          const shelf=.16+1.48*bluff+.76*tuft+.35*reed;
+          const slope=clamp((lip+shelf)*3.4)*clamp(.77+ledge+.8*stone+.4*tuft);
           const shadow=clamp(1-Math.abs(lip+shelf+.14)*2.4);
-          const shrub=clamp(1-Math.abs(lip+shelf+.96)*.52)*clamp(.74+tuft+reed+leaf/360);
+          const shrub=clamp(1-Math.abs(lip+shelf+.96)*.49)*clamp(.64+tuft+reed+leaf/310);
           const sun=clamp(.46+stone*1.32+tuft+ledge*.7);
-          const clay=16*tuft+22*ledge+stone*32+33*sun+36*speckle-23*shadow;
-          const water=clamp(.52+lip*3.4),deep=clamp(lip*.48);
-          const shoreLight=clamp(1-Math.abs(lip+.37)*3.45)*(16+38*sun);
+          const clay=24*tuft+26*ledge+stone*44+43*sun+40*speckle-36*shadow;
+          const water=clamp(.52+lip*4.6),deep=clamp(lip*.49);
+          const shoreLight=clamp(1-Math.abs(lip+.37)*3.45)*(7+30*sun);
           const surface=current(i,j)*.56+fine*16+noise(x/7,y/5)*18;
           const wave=noise(x*.54,y*3.1+fine+tuft*.38);
           const foam=clamp(1-Math.abs(lip-.30)*2.65)*clamp(.32+wave+stone);
-          const wash=surface+wave*16+foam*49+clamp((wave-.32)*10)*27+speckle*4;
+          const reflected=clamp(1-lip*.85)*clamp(.45+tuft-side+wave);
+          const wash=surface+wave*21+foam*69+clamp((wave-.32)*10)*31+speckle*5-reflected*32;
           const bank=(base,green,rock)=>mix(mix(base,green,shrub)-shadow*11,rock+clay+shoreLight,slope);
-          rgb[k]=mix(bank(rgb[k],thicket[grove],113),57-29*deep+wash*.92,water);
-          rgb[k+1]=mix(bank(rgb[k+1],leaf,90),111-41*deep+wash,water);
-          rgb[k+2]=mix(bank(rgb[k+2],thicket[grove+2],55),113-36*deep+wash,water);
+          rgb[k]=mix(bank(rgb[k],thicket[grove],109),60-33*deep+wash*.92,water);
+          rgb[k+1]=mix(bank(rgb[k+1],leaf,87),119-48*deep+wash,water);
+          rgb[k+2]=mix(bank(rgb[k+2],thicket[grove+2],57),126-43*deep+wash,water);
           continue;
         }
         const water=clamp((channel+.28)*1.92);
