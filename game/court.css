@@ -1410,3 +1410,11 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 #inspector #setup-summary [data-portrait-person^="world-"] img{object-fit:cover}
 
 #merchant-shipping{display:none;pointer-events:none}
+
+/* Make room for the four-digit zoom readout beside the weather controls. */
+@container (max-width:420px){
+ #map-dock #map-date{display:block;text-align:center;font-size:13px;padding:1px}
+ #map-dock #map-date span{display:block}
+ #map-dock #map-date::before{margin-right:3px}
+ #map-dock :is(#map-roads,#map-weather){font-size:13px;padding-inline:4px}
+}

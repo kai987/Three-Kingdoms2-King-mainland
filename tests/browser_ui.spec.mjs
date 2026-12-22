@@ -1314,7 +1314,7 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:1,x:x-20,y},{id:2,x:x+20,y}]});
   for(let step=1;step<=7;step++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{id:1,x:x-20-step*10,y},{id:2,x:x+20+step*10,y}]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await expect(map).toHaveAttribute('data-zoom','4');
+  expect(Number(await map.getAttribute('data-zoom'))).toBeGreaterThan(4);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:1,x:x-90,y},{id:2,x:x+90,y}]});
   for(let step=1;step<=8;step++){const radius=90-step*10.75;await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{id:1,x:x-radius,y},{id:2,x:x+radius,y}]});}
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
@@ -1323,16 +1323,16 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
   await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+48,y+24,{steps:8});await page.mouse.up();
   await expect(map).not.toHaveAttribute('viewBox',before);
   for(let step=0;step<5;step++)await page.mouse.wheel(0,-1200);
-  await expect(map).toHaveAttribute('data-zoom','4');
-  for(let step=0;step<5;step++)await page.mouse.wheel(0,1200);
+  await expect(map).toHaveAttribute('data-zoom','24');
+  for(let step=0;step<6;step++)await page.mouse.wheel(0,1200);
   await expect(map).toHaveAttribute('data-zoom','1');
  }
  await expect(page.locator('#dialog')).not.toBeVisible();
- for(let step=0;step<8;step++){
+ for(let step=0;step<15;step++){
   if(await page.locator('#map-zoom-in').isDisabled())break;
   await page.locator('#map-zoom-in').click();
  }
- await expect(map).toHaveAttribute('data-zoom','4');
+ await expect(map).toHaveAttribute('data-zoom','24');
  await expect(page.locator('#map-zoom-in')).toBeDisabled();
  await page.locator('#all-map').click();
  await expect(map).toHaveAttribute('data-zoom','1');

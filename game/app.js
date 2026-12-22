@@ -1555,8 +1555,10 @@ function renderMap(){
   if(extent&&!extent.active)extent.select(true);
   globalThis.GameMapRegistration?.registerWorld?.(view.catalog.world_pack);
  }
+ // Both Map 3.0 projections have close-up tiles. Keep the camera limit
+ // local to this view, including when the projection returns the catalog object.
  const world=extent?.world(campaignWorld)??campaignWorld;
- if(fullWorld)world.maxZoom=24;
+ const maxZoom=24;
  const locationText=(zh,ja)=>GameI18n.locale==='ja'?ja:zh;
  const baseBackgroundHref=mapBackgroundHref(world.background);
  const backgroundHref=extent?.active?extent.asset():globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
@@ -1603,7 +1605,7 @@ function renderMap(){
  const sceneKey=mapRenderCache?.key({
   embassy:missionChart?[visited,itinerary.length]:null,
   scenario:preview?.id||view.catalog.scenario_id,preview:!!preview,focused,previewFaction:preview?.faction,
-  mode:mapMode,labels:cityLabels,locale:GameI18n.locale,date:[date.year,date.month,date.day],world,backgroundHref,
+  mode:mapMode,fullWorld,labels:cityLabels,locale:GameI18n.locale,date:[date.year,date.month,date.day],world,backgroundHref,
   positions:board.map(c=>[c.id,cityPoint(c)]),
   cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),preview?cityName(c.id):c.name||c.id,ownerName(owners[c.id],c.id),mapColor(owners[c.id]||'neutral'),!!c.settlement_site,cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
   added,capitals:factions.map(f=>[f.city,f.captain,f.standard]),player:game?.player,presentation:view.catalog.map_presentation,
@@ -1774,7 +1776,8 @@ function renderMap(){
   <p id="map-empty" hidden>${battleText('查無相符城池','一致する都市がありません')}</p>
   <div id="map-matches"></div>
  </dialog>`;
- const toolbar=`<div class="map-toolbar" role="group" aria-label="地图视角"><button id="region" class="${mapMode==='region'?'selected':''}" aria-pressed="${mapMode==='region'}">本城</button><button id="all-map" class="${mapMode==='all'?'selected':''}" aria-pressed="${mapMode==='all'}">全图</button><label class="city-jump"><select id="city-jump" aria-label="选择城池" ${busy?'disabled':''}>${active.map(c=>`<option value="${c.id}" ${c.id===focused?'selected':''} ${mapAction?.kind==='recruit'&&!mapAction.targets.includes(c.id)?'disabled':''}>${escapeHtml(mapCityName(c.id))} · ${escapeHtml(ownerName(owners[c.id],c.id))}</option>`).join('')}</select></label>
+ const zoomLabel=locationText('地圖縮放比例（1–24 倍）','地図の倍率（1～24倍）');
+ const toolbar=`<div class="map-toolbar" role="group" aria-label="地图视角"><button id="region" class="${mapMode==='region'?'selected':''}" aria-pressed="${mapMode==='region'}">本城</button><button type="button" id="map-closeup" title="${locationText('放大至選定城池','選択した都市を拡大')}">近景</button><button id="all-map" class="${mapMode==='all'?'selected':''}" aria-pressed="${mapMode==='all'}">全图</button><label class="city-jump"><select id="city-jump" aria-label="选择城池" ${busy?'disabled':''}>${active.map(c=>`<option value="${c.id}" ${c.id===focused?'selected':''} ${mapAction?.kind==='recruit'&&!mapAction.targets.includes(c.id)?'disabled':''}>${escapeHtml(mapCityName(c.id))} · ${escapeHtml(ownerName(owners[c.id],c.id))}</option>`).join('')}</select></label>
  <button type="button" id="map-find" title="${searchName}" aria-label="${searchName}" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="8" r="5.5"/><path d="M12 12L18 18"/></svg></button><button id="map-labels" data-label-mode="${cityLabels}" aria-label="切换城名显示" title="城名：${labelName}"><span class="map-labels-full">城名：${labelName}</span><span class="map-labels-compact">${{major:'名：主',giant:'名：巨',large:'名：大',all:'名：全',none:'名：隐'}[cityLabels]}</span></button>
  <button type="button" id="map-fullscreen" title="${fullscreenName}" aria-label="${fullscreenName}">
   <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg>
@@ -1802,8 +1805,8 @@ function renderMap(){
  </div>
  ${!preview&&view.catalog.weather?`<div class="map-weather-control"><button id="map-weather" type="button" aria-pressed="false">${battleText('天氣','天候')}</button></div>`:''}
  ${!preview&&view.catalog.weather?`<div id="map-weather-key" hidden>${battleText('高山雪線為季節示意，圓點表示實際降雪及積雪 · 水路由淺至深為浮冰、部分封凍、完全冰封','山の雪線は季節の目安。実際の降雪・積雪は円で表示。水路は淡い順に流氷、一部結氷、全面結氷。')}</div>`:''}
- <div class="map-zoom-controls" role="group" aria-label="地图缩放比例（1–4倍）"><button id="map-zoom-out" aria-label="缩小地图" title="缩小地图">−</button><output id="map-zoom" aria-label="地图缩放比例（1–4倍）">100%</output><button id="map-zoom-in" aria-label="放大地图" title="放大地图">＋</button></div>
- <p id="map-gesture-help" class="visually-hidden">拖动地图；滚轮或双指缩放，范围1到4倍。</p>
+ <div class="map-zoom-controls" role="group" aria-label="${zoomLabel}"><button id="map-zoom-out" aria-label="缩小地图" title="缩小地图">−</button><output id="map-zoom" aria-label="${zoomLabel}">100%</output><button id="map-zoom-in" aria-label="放大地图" title="放大地图">＋</button></div>
+ <p id="map-gesture-help" class="visually-hidden">${locationText('拖曳地圖，用滾輪或雙指縮放至 24 倍。點選近景放大至選定城池。','ドラッグで移動、ホイールまたはピンチで最大24倍に拡大。近景で選択した都市を拡大。')}</p>
  <div class="map-bottom-bar">${toolbar}<time id="map-date" data-season="${landscape?.seasonName(date.month)||''}" datetime="${GameCalendar.iso(date)}" aria-label="${GameCalendar.text(date)}">${date.year}年<span>${date.month}月${GameCalendar.period(date.day)}</span></time></div>
  </div>${picker}${reports?'<dialog id="map-disasters" aria-labelledby="disaster-heading"></dialog>':''}${mapAction&&!marchMap?actionPrompt:''}</div>
  ${marchMap?`<div class="map-march-panel" id="map-march-panel">${actionPrompt}<section id="map-march-preview" aria-labelledby="map-march-heading" hidden>
@@ -1883,7 +1886,7 @@ function renderMap(){
    }
   }
   $('#map-zoom').textContent=`${Math.round(zoom*100)}%`;
-  $('#map-zoom-out').disabled=zoom<=1+1e-6;$('#map-zoom-in').disabled=zoom>=(world.maxZoom||4)-1e-6;
+  $('#map-zoom-out').disabled=zoom<=1+1e-6;$('#map-zoom-in').disabled=zoom>=maxZoom-1e-6;
   for(const[id,selected]of [['region',mapMode==='region'],['all-map',zoom<=1+1e-6&&!mapCamera.filling],['map-fill',!!mapCamera.filling]]){$('#'+id).classList.toggle('selected',selected);$('#'+id).setAttribute('aria-pressed',String(selected));}
  };
  let topicNames;
@@ -1929,22 +1932,27 @@ function renderMap(){
  }
  if(!reuseMap){
   let initialCameraUpdate=true;
-  mapNavigation=MapNavigation.attach($('#world-map'),{world,initial:mapCamera||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
+  mapNavigation=MapNavigation.attach($('#world-map'),{world:{...world,maxZoom},initial:mapCamera||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
  }else navigationControls();
  if(mapNavigation.actions)mapNavigation.actions.district=districts?id=>{if(!busy)districts.select(id);}:null;
  $('#city-jump').disabled=busy;
  $('#region').onclick=()=>{mapNavigation.focus(center[0],center[1],3);mapMode='region';navigationControls();};
+ $('#map-closeup').onclick=()=>{
+  // Aim for one screen pixel per painted detail pixel. Smaller screens
+  // reach the camera limit first, while large windows need fewer steps.
+  const box=$('#world-map').getBoundingClientRect();
+  const fit=Math.min(box.width/world.width,box.height/world.height);
+  const zoom=Math.min(maxZoom,Math.max(1,Math.round(8/fit)));
+  const district=preview?.district&&board.find(c=>c.id===preview.district);
+  const point=district?cityPoint(district):center;
+  mapNavigation.focus(...point,zoom);
+ };
  $('#all-map').onclick=()=>mapNavigation.reset();
  extent?.bind($('#stage'),locationText,()=>renderMap(),
   (x,y)=>mapNavigation.focus(x,y,3),()=>mapNavigation.reset(),()=>busy||!!mapAction,date);
  // The regional Lambert crop omits most of the frontier. Keep all seats
  // reachable on the complete EQC sheet for the life of a full campaign.
  $('#world-map').toggleAttribute('data-full-world',fullWorld);
- if(fullWorld){
-  for(const node of document.querySelectorAll('.map-zoom-controls,#map-zoom'))
-   node.setAttribute('aria-label',locationText('地圖縮放比例（1–24 倍）','地図の倍率（1～24倍）'));
-  $('#map-gesture-help').textContent=locationText('拖曳地圖，用滾輪或雙指縮放至 24 倍。','ドラッグで移動、ホイールまたはピンチで最大24倍に拡大。');
- }
  if($('#map-projection')){
   $('#map-projection').hidden=fullWorld;
   $('#map-projection').disabled=fullWorld;
