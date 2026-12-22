@@ -27,6 +27,9 @@ assert.notEqual(tilted,straight);
 assert(tilted.endsWith('20 0'));
 const [oblique]=survey(['M0 0'+tilted],diagonal);
 assert(Math.hypot(oblique[0][0]-oblique.at(-1)[0],oblique[0][1]-oblique.at(-1)[1])<4);
+const dx=oblique.at(-1)[0]-oblique[0][0],dy=oblique.at(-1)[1]-oblique[0][1];
+assert(Math.abs(1.6*dx+dy)<=Math.sin(Math.PI/12)*Math.hypot(1.6,1)*Math.hypot(dx,dy),
+ 'Approaches turn to cross within 15 degrees of the channel normal');
 const lagoon=(x,y)=>x>3&&x<16&&Math.abs(y)<1.25;
 const bank=align([0,0],straight,lagoon,grade);
 assert.notEqual(bank,straight);
@@ -35,6 +38,23 @@ assert.deepEqual(survey(['M0 0'+bank],lagoon),[]);
 assert.equal(align([0,0],straight,()=>false,grade),straight);
 const eqc=banks('eqc'),laea=banks('laea');
 for(const p of [[679,455],[720,420],[1170,380],[334,150]])assert.equal(eqc(...GameMapExtent.fromBase(p)),laea(...p));
+
+// At Shouchun the handoff is in the river. Change only the approach,
+// keeping the dry spit between the two channels out of the deck.
+const south=align([1163.292,524.857],'L1165.216 522.509L1166.062 520.084',eqc,grade);
+assert(south.endsWith('1166.062 520.084'));
+const arms=survey(['M1163.292 524.857'+south],eqc,()=>true);
+assert.equal(arms.length,2);
+assert(arms[0].at(-1)[1]>arms[1][0][1]);
+assert.deepEqual(arms[1].at(-1),[1166.062,520.084]);
+// The two roads east of Tianshui once joined into one 6.9-unit deck
+// following the river. Both must still reach the exact same junction.
+const west=align([895.896,463.8],'L896.842 463.97L897.788 464.14Q898.734 464.309 899.696 464.394Q900.657 464.479 902.519 464.988',eqc,grade);
+const east=align([902.519,464.988],'Q904.439 465.286 905.384 465.511Q906.33 465.735 907.282 465.922Q908.235 466.109 909.188 466.296',eqc,grade);
+assert(west.endsWith('902.519 464.988')&&east.endsWith('909.188 466.296'));
+const joined=survey(['M895.896 463.8'+west,'M902.519 464.988'+east],eqc);
+assert.equal(joined.length,1);
+assert(joined[0].reduce((sum,[x,y],i,ps)=>i?sum+Math.hypot(x-ps[i-1][0],y-ps[i-1][1]):0,0)<3);
 
 function scene(d){
  let scans=0,reads=0,paints=0;
@@ -48,9 +68,9 @@ function scene(d){
  prepareRoads(svg,false);
  assert.equal(paints,1);
  for(const local of [true,true,false,true])prepareRoads(svg,local);
- assert.deepEqual([scans,reads,paints],[2,1,2]);
+ assert.deepEqual([scans,reads,paints],[2,1,1],'One set of bridge spans at all scales');
  return layer['bridge-trails'];
 }
 assert(scene('M960.516 518.552L972.9 519.3').includes('L'));
 assert.equal(scene('M734.532 327.453L734.7 327.6'),'','Replacement scene discards previous decks');
-console.log('Bridge landings, piers, islands, oblique approaches, both projections and one fitting per scale and scene passed');
+console.log('Bridge landings, piers, islands, oblique approaches, both projections and one fitting per scene passed');

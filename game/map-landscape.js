@@ -436,7 +436,7 @@
    network=roadNetwork(svg);
    networks.set(svg,network);
   }
-  if(!local||network.painted)return;
+  if(network.painted||!local&&!network.layer)return;
   network.painted=true;
   paintTrails(svg,network);
  }
@@ -483,10 +483,6 @@
   }
   const layer=root?.GameBridgeFit&&root.GameBridgeBanks&&svg.querySelector?.('#bridge-layer');
   const marked=layer&&root.GameBridgeFit.registered(sites);
-  if(layer){
-   const strokes=[...roads.values()].map(road=>road.parts.map(p=>'M'+p.join('L')).join(''));
-   root.GameBridgeFit.paint(layer,svg.dataset.projection,strokes,false,marked);
-  }
   return {roads,forks,clearance,field,layer,marked};
  }
  function paintTrails(svg,{roads,forks,clearance,field,layer,marked}){
@@ -509,23 +505,14 @@
    }
    if(layer)trails.push(stroke);
    for(const node of nodes){
-    if(node.id==='map-land-geometry'){
-     // The overview trunks are SVG <use> instances. Descendant CSS on the
-     // definition cannot reliably style the path inside their shadow trees.
-     const group=svg.querySelector('[data-road-tier="trunk"]');
-     for(const type of ['bed','ink']){
-      const path=svg.ownerDocument.createElementNS(svg.namespaceURI,'path');
-      path.setAttribute('class','trail-'+type);
-      path.setAttribute('d',stroke);
-      group.append(path);
-     }
-     continue;
-    }
+    // Set the path on the definition itself. Both trunk <use> elements and
+    // all topic layers keep their styles but share the very same geometry.
     node.style.setProperty('--trail','path("'+stroke+'")');
-    node.setAttribute('data-trail','');
+    if(node.id==='map-land-geometry')node.style.setProperty('d','var(--trail)');
+    else node.setAttribute('data-trail','');
    }
   }
-  if(layer)root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,true,marked);
+  if(layer)root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,marked);
  }
  // The overview remains visible under slow or missing tiles.
  // A pan within a tile set reuses the tile nodes.

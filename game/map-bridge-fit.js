@@ -43,25 +43,77 @@
  // Reorient an oblique crossing around its wet midpoint. Only the short
  // approaches within this run may move. City positions and forks are stops.
  const bezier=(a,b,c,t)=>lerp(lerp(a,b,t),lerp(b,c,t),t);
- const angles=[12,-12,24,-24,36,-36,48,-48,60,-60].map(d=>{
+ // Estimate the local river normal from the two banks, independent of
+ // the direction in which the old road entered the water. Weight the centre
+ // of the disk more heavily to limit the influence of neighbouring bends.
+ const disk=[];
+ for(let y=-9;y<=9;y++)for(let x=-9;x<=9;x++){
+  const w=1-(x*x+y*y)/100;
+  if(w>0)disk.push([x*.4,y*.4,w]);
+ }
+ function normal([x,y],water){
+  let n=0,sx=0,sy=0,xx=0,xy=0,yy=0;
+  for(const [u,v,w] of disk){
+   if(!water(x+u,y+v))continue;
+   n+=w;sx+=w*u;sy+=w*v;xx+=w*u*u;xy+=w*u*v;yy+=w*v*v;
+  }
+  if(n<1)return;
+  xx-=sx*sx/n;xy-=sx*sy/n;yy-=sy*sy/n;
+  if(Math.hypot(xx-yy,2*xy)<.08*(xx+yy))return;
+  const angle=.5*Math.atan2(2*xy,xx-yy);
+  return [-Math.sin(angle),Math.cos(angle)];
+ }
+ const curve=(c,p)=>'Q'+pair(c)+' '+pair(p);
+ const shift=(p,x,y,t)=>[p[0]+x*t,p[1]+y*t];
+ const rotations=degrees=>degrees.map(d=>{
   const a=d*Math.PI/180;
   return [Math.sin(a),Math.cos(a)];
  });
+
+ const deviations=[0,7,-7,14,-14,23,-23,34,-34];
+ const angles=rotations(deviations);
+ const landings=angles.concat(rotations([...deviations,44,-44,52,-52].map(d=>180+d)));
+
+ // Make a tangent transition between the retained road and the bridge.
+ // The intermediate controls share a tangent, including on the return leg.
+ function approach(anchor,head,u,v,edge,water,field){
+  const reach=distance(anchor,head);
+  if(reach<.24||reach>15)return;
+  const along=((anchor[0]-head[0])*u+(anchor[1]-head[1])*v)/reach;
+  if(along<-.4)return;
+  const bend=shift(head,u,v,Math.min(1.12,.35*reach));
+  const lead=lerp(anchor,edge,.38);
+  const c=lerp(lead,lerp(anchor,head,.32),.55);
+  const joint=lerp(c,bend,.5);
+  if(distance(anchor,c)<.05)return;
+  const count=Math.ceil(reach*6);
+  for(let j=0;j<=count;j++){
+   const t=j/count;
+   if(water(...bezier(head,bend,joint,t))||water(...bezier(joint,c,anchor,t)))return;
+  }
+  const slope=field.cost(joint)-field.cost(lerp(anchor,edge,.45));
+  if(slope>2.8)return;
+  return {out:curve(c,joint)+curve(bend,head),back:curve(bend,joint)+curve(c,anchor),
+   cost:.13*reach+.28*(1-along)+.16*Math.max(0,slope)};
+ }
+
  function crossing(points,start,end,water,field){
-  const a=points[start],b=points[end],mid=points[(start+end)>>1];
-  const length=distance(a,b);
-  if(length<2.1||length>20||distance(lerp(a,b,.5),mid)>1)return;
+  const a=points[start],b=points[end],length=distance(a,b);
+  if(length<.68||length>24)return;
+  const openLeft=start===0,openRight=end===points.length-1;
+  if(openLeft&&openRight)return;
   let left=start,right=end;
-  while(left>0&&distance(a,points[left])<3.8&&!points[left-1].wet)left--;
-  while(right<points.length-1&&distance(b,points[right])<3.8&&!points[right+1].wet)right++;
+  while(left>0&&distance(a,points[left])<4.6&&!points[left-1].wet)left--;
+  while(right<points.length-1&&distance(b,points[right])<4.6&&!points[right+1].wet)right++;
   while(left<start&&points[left].boundary===undefined)left++;
-  while(right>end&&!points[right].boundary)right--;
+  while(right>end&&points[right].boundary===undefined)right--;
   const p=points[left],q=points[right];
-  if(p.wet||q.wet||distance(p,a)<1.1||distance(b,q)<1.1)return;
+  if(!openLeft&&p.wet||!openRight&&q.wet)return;
   const dx=(b[0]-a[0])/length,dy=(b[1]-a[1])/length;
+  const mid=points[(start+end)>>1];
   // On the inside of a river bend the two landings can be on the same
   // bank. Take a short continuous dry shoulder there, never cut an island.
-  if(length<=8){
+  if(!openLeft&&!openRight&&length>=2.1&&length<=8&&distance(mid,lerp(a,b,.5))<1){
    const ceiling=Math.max(field.cost(p),field.cost(q))+2;
    for(const offset of [.7,1.25,1.85,2.45]){
     for(const sign of [-1,1]){
@@ -79,36 +131,57 @@
     }
    }
   }
-  let best=length+.02,choice;
-  for(const [sin,cos] of angles){
-   const u=dx*cos-dy*sin,v=dy*cos+dx*sin;
-   function shore(sign,original,anchor){
-    const at=t=>[mid[0]+u*sign*t,mid[1]+v*sign*t];
-    let t=.1;
-    while(t<length&&water(...at(t)))t+=.1;
-    if(t>=length||t<.45)return;
-    const head=at(t+.13),shift=distance(head,original);
-    const reach=distance(anchor,head);
-    if(shift>2.8||reach<.75||reach>6.2)return;
-    const advance=((anchor[0]-head[0])*u+(anchor[1]-head[1])*v)*sign/reach;
-    if(advance<.12)return;
-    const control=at(t+.13+Math.min(.95,.34*reach));
-    for(let k=0;k<32;k++)if(water(...bezier(head,control,anchor,k/32)))return;
-    // Avoid a steep or rocky landing even if it would save timber.
-    const cost=field.cost(control)-field.cost(lerp(anchor,original,.4));
-    if(cost>1.7)return;
-    return {head,control,penalty:shift*.14+(1-advance)*.55+Math.max(0,cost)*.25};
+  // A wet endpoint can be a fixed city, a fork, or a wharf. Never move it
+  // to the opposite bank, or extend the approach beyond this road.
+  const centre=openLeft?a:openRight?b:mid;
+  const axis=normal(centre,water);
+  if(!axis||!water(...centre))return;
+  let [nx,ny]=axis;
+  if(nx*dx+ny*dy<0){nx=-nx;ny=-ny}
+  const oblique=Math.abs(nx*dy-ny*dx);
+  if(oblique<.105&&distance(mid,lerp(a,b,.5))<.35)return;
+  // Where a pair of roads hand off in the channel, the old tangent
+  // alone may point to the wrong shore. Test both sides of the normal
+  // when the old road runs almost parallel to the water.
+  const split=(openLeft||openRight)&&oblique>.82;
+  const max=length+Math.min(split ? .85 : .35,.16*length);
+  let best=length+.13*(distance(a,p)+distance(b,q))+3.1*oblique*oblique,choice;
+  const offsets=openLeft||openRight?[0]:[0,.65,-.65,1.4,-1.4,2.2,-2.2];
+  const fixed={out:'',back:'',cost:0};
+  for(const offset of offsets){
+   const site=shift(centre,-ny,nx,offset);
+   // Never skip an island or jump to a different arm of the river.
+   if(offset&&[.25,.5,.75,1].some(t=>!water(...lerp(centre,site,t))))continue;
+   for(const [sin,cos] of (split?landings:angles)){
+    const u=nx*cos-ny*sin,v=ny*cos+nx*sin;
+    if(dx*u+dy*v<-.15)continue;
+    function shore(sign){
+     let t=.08;
+     // Look beyond a thin spit with no room to turn. The final
+     // survey still stops the boards on each side of dry ground.
+     while(t<max){
+      if(!water(...shift(site,u,v,sign*t))&&
+         (cos>0||!water(...shift(site,u,v,sign*(t+.45)))))break;
+      t+=.1;
+     }
+     if(t>=max||t<.18)return;
+     return shift(site,u,v,sign*(t+.16));
+    }
+    const h=openLeft?p:shore(-1),k=openRight?q:shore(1);
+    if(!h||!k)continue;
+    const width=distance(h,k);
+    if(width>max+.46||width<.78)continue;
+    const penalty=width-.32+sin*sin*3.1+.18*Math.abs(offset);
+    if(penalty>=best)continue;
+    const first=openLeft?fixed:approach(p,h,-u,-v,a,water,field);
+    if(!first)continue;
+    const last=openRight?fixed:approach(q,k,u,v,b,water,field);
+    if(!last)continue;
+    const score=penalty+first.cost+last.cost;
+    if(score>=best)continue;
+    best=score;
+    choice={from:p.boundary,to:q.boundary,d:first.out+'L'+pair(k)+last.back};
    }
-   const first=shore(-1,a,p);
-   if(!first)continue;
-   const last=shore(1,b,q);
-   if(!last)continue;
-   const score=distance(first.head,last.head)+first.penalty+last.penalty;
-   if(score>=best)continue;
-   best=score;
-   const curve=(control,target)=>'Q'+pair(control)+' '+pair(target);
-   choice={from:p.boundary,to:q.boundary,
-    d:curve(first.control,first.head)+'L'+pair(last.head)+curve(last.control,q)};
   }
   return choice;
  }
@@ -118,28 +191,31 @@
  // The two ends are fixed. Reject detours that add a crossing or save little.
  function causeway(points,start,end,water,field){
   const a=points[start],b=points[end],len=distance(a,b);
-  if(len<7||len>65||(end-start)*.1>len*1.55)return;
+  if(len<3.5||len>65||(end-start)*.1>len*1.75)return;
   const dx=(b[1]-a[1])/len,dy=(a[0]-b[0])/len;
-  const n=Math.ceil(len/1.15);
+  const n=Math.ceil(len/.67);
+  const axis=normal(points[(start+end)>>1],water);
   let prev=[{p:a,offset:0,total:0}];
   for(let i=0;i<=n;i++){
    const p=points[start+Math.round(i*(end-start)/n)];
    const base=lerp(a,b,i/n);
-   if(distance(base,p)>3.2)return;
+   if(distance(base,p)>5.5)return;
    if(!i)continue;
-   const limit=Math.min(10,i*2,(n-i)*2);
+   const limit=Math.min(12,i*4,(n-i)*4);
    const row=[];
    for(let offset=-limit;offset<=limit;offset++){
     const q=[p[0]+dx*.5*offset,p[1]+dy*.5*offset];
-    const price=.011*offset*offset+.095*field.cost(q);
+    const price=.008*offset*offset+.055*field.cost(q);
     let total=Infinity,via;
     for(const step of prev){
      const change=offset-step.offset;
-     if(Math.abs(change)>2)continue;
+     if(Math.abs(change)>4)continue;
      const reach=distance(step.p,q);
      let wet=0;
+     if(step.total+price+reach>total)continue;
      for(let j=1;j<=5;j++)if(water(...lerp(step.p,q,(j-.5)/5)))wet++;
-     const cost=step.total+price+reach*(.55+wet*.77)+.125*change*change;
+     const drift=axis?Math.abs(axis[0]*(q[1]-step.p[1])-axis[1]*(q[0]-step.p[0])):0;
+     const cost=step.total+price+reach+wet*(1.5*reach+1.35*drift)+.075*change*change;
      if(cost<total){total=cost;via=step}
     }
     row.push({p:q,offset,total,via});
@@ -149,7 +225,8 @@
   const route=[];
   for(let step=prev[0];step;step=step.via)route.push(step.p);
   route.reverse();
-  let d='',p=a,wet=0,old=0,runs=0,was=false;
+  // A wet endpoint may meet a spit of dry land before the crossing.
+  let d='',p=a,wet=0,old=0,runs=Number(a.wet||b.wet),streak=0,dry=0;
   for(let j=start;j<=end;j++){
    if(points[j].wet){
     old++;
@@ -162,17 +239,20 @@
    const count=Math.ceil((distance(p,ctrl)+distance(ctrl,q))*10);
    for(let k=1;k<=count;k++){
     const now=water(...bezier(p,ctrl,q,k/count));
-    if(now&&!was)runs--;
-    if(now)wet++;
-    was=now;
+    // Ignore isolated shore pixels within a span, as in survey().
+    if(now){
+     wet++;
+     dry=0;
+     if(++streak===4)runs--;
+    }else if(++dry>=2)streak=0;
    }
    p=q;
   }
-  if(runs<0||wet>old*.72||old-wet<23)return;
+  if(runs<0||wet>old*.79||old-wet<13)return;
   return {from:a.boundary,to:b.boundary,d};
  }
 
- function align(origin,stroke,water,field){
+ function align(origin,stroke,water,field,refine=false){
   const first=origin.slice();
   first.boundary=0;first.wet=water(...origin);
   const points=[first];
@@ -194,19 +274,31 @@
    if(!points[j].wet)continue;
    const start=j;
    while(points[j+1]?.wet)j++;
-   if(j-start<20)continue;
+   if(j-start<6)continue;
    let fit;
-   if(j-start>55){
+   if(!refine&&j-start>38){
     let stop=j;
     // Group close wet channels only when separated by short sandbars.
     for(let k=j+1;k<points.length&&k-stop<32;k++)if(points[k].wet)stop=k;
-    if(stop-start>75){
-     let left=Math.max(0,start-32),right=Math.min(points.length-1,stop+32);
-     while(left<start&&points[left].boundary===undefined)left++;
+    if(stop-start>38){
+     let begin=start;
+     // Include isolated spray and nearby narrow branches before the main
+     // channel when the intervening spit has no usable road vertex.
+     for(let k=start-1;k>=0&&begin-k<26;k--){
+      if(points[k].boundary<pos)break;
+      if(points[k].wet)begin=k;
+     }
+     let left=begin,right=stop;
+     while(left>0&&begin-left<36&&!points[left-1].wet&&!(points[left-1].boundary<pos))left--;
+     while(right+1<points.length&&right-stop<36&&!points[right+1].wet)right++;
+     while(left<begin&&points[left].boundary===undefined)left++;
      while(right>stop&&points[right].boundary===undefined)right--;
      if(points[left].boundary>=pos&&points[right].boundary!==undefined)
       fit=causeway(points,left,right,water,field);
-     if(fit)j=stop;
+     if(fit){
+      fit.d=align(points[left],fit.d,water,field,true);
+      j=stop;
+     }
     }
    }
    if(!fit)fit=crossing(points,start,j,water,field);
@@ -365,11 +457,11 @@
   return decks;
  }
 
- function paint(layer,projection,strokes,close,marked){
+ function paint(layer,projection,strokes,marked){
   const spans=survey(strokes,banks(projection),marked);
   const line=spans.map(ps=>'M'+ps.map(pair).join('L')).join('');
   const group=layer.ownerDocument.createElementNS(layer.namespaceURI,'g');
-  group.setAttribute('class',close?'bridge-trails':'bridge-roads');
+  group.setAttribute('class','bridge-trails');
   group.setAttribute('fill','none');
   group.setAttribute('stroke-linejoin','round');
   group.setAttribute('stroke-linecap','butt');

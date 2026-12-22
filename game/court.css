@@ -1392,7 +1392,8 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 }
 /* The register keeps route IDs and the original approach protection.
    Paint only the decks surveyed on the currently displayed road stroke. */
-#bridge-layer[data-fitted] .bridge-register,.bridge-trails{display:none}
+#bridge-layer[data-fitted] .bridge-register{display:none}
+#world-map [data-trail]{d:var(--trail)}
 #bridge-layer{
  & .span-shadow{stroke:#14201a;opacity:.36;stroke-width:var(--bridge-width);transform:translate(.07px,.13px)}
  & .span-rail{stroke:#503722;stroke-width:var(--bridge-width)}
@@ -1404,17 +1405,10 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .span-boards{stroke:#e9bf7a;stroke-dasharray:none}
  & .span-shadow{display:none}
 }
-#stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map:is([data-range=regional],[data-range=local]):not([data-districts]){
- & .bridge-trails{display:inline}
- & .bridge-roads{display:none}
-}
-/* Keep the same fitted paths when the camera enters the close view. */
+/* Only line weight and texture change with the camera. */
 #stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=regional]:not([data-districts]){
- & [data-trail]{d:var(--trail)}
- & [data-road-tier=trunk]:has(>.trail-ink)>use{display:none}
- & :is(.trail-bed,.trail-ink){display:inline;fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
- & .trail-bed{stroke:#664725;stroke-width:5;opacity:.44}
- & .trail-ink{stroke:#dbb87f;stroke-width:2.8;opacity:.9}
+ & [data-road-tier=trunk] .road-underlay{stroke:#664725;stroke-width:5;opacity:.44}
+ & [data-road-tier=trunk] .road-line{stroke:#dbb87f;stroke-width:2.8;opacity:.9}
 }
 #stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=local]:not([data-districts]){
  & #realm-areas .realm-tints [data-territory]{stroke-opacity:0}
@@ -1429,13 +1423,10 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .wharf-stem:has(+[data-map-wharf]:is(:hover,:focus-visible)){opacity:1;stroke-width:.3}
  & .wharf-stem circle{r:.68px}
  & #bridge-layer{opacity:.96}
- & [data-trail]{d:var(--trail)}
  & .road-underlay{stroke:#50371d;stroke-width:5.1;opacity:.4}
  & .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3;opacity:.86}
- & [data-road-tier=trunk]:has(>.trail-ink)>use{display:none}
- & :is(.trail-bed,.trail-ink){display:inline;fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
- & .trail-bed{stroke:#50371d;stroke-width:6.2;opacity:.43}
- & .trail-ink{stroke:url(#road-earth) #dfbc86;stroke-width:3.8;opacity:.9}
+ & [data-road-tier=trunk] .road-underlay{stroke:#50371d;stroke-width:6.2;opacity:.43}
+ & [data-road-tier=trunk] .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3.8;opacity:.9}
  & :is(.river-lane,.coastal-lane){opacity:.12}
  &:has(.city-tablet[data-focused]) .city-hit.selected:not(.action-target,.march-preview-target,:hover,:focus-visible) .city-outline{stroke:none}
  & .city-tablet[data-focused] path{stroke:#ffdf8e;stroke-width:2.5;fill:#134239}
@@ -1460,7 +1451,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 
 #stage[data-network=true] [data-layers-off~="river"] [data-vessel=river],
 #stage[data-network=true] [data-layers-off~="sea"] [data-vessel=sea]{display:none}
-#merchant-shipping,.trail-bed,.trail-ink{display:none;pointer-events:none}
+#merchant-shipping{display:none;pointer-events:none}
 
 /* Make room for the four-digit zoom readout beside the weather controls. */
 @container (max-width:420px){

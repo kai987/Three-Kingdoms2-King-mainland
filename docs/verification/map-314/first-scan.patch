@@ -1,0 +1,29 @@
+--- game/map-bridge-fit.js	2026-12-23 06:08:48
++++ build/m314/first-scan/map-bridge-fit.js	2026-12-23 06:08:48
+@@ -68 +68 @@
+- const rotations=degrees=>degrees.map(d=>{
++ const angles=[0,7,-7,14,-14,23,-23,34,-34].map(d=>{
+@@ -73,4 +72,0 @@
+- const deviations=[0,7,-7,14,-14,23,-23,34,-34];
+- const angles=rotations(deviations);
+- const landings=angles.concat(rotations([...deviations,44,-44,52,-52].map(d=>180+d)));
+-
+@@ -143,5 +139 @@
+-  // Where a pair of roads hand off in the channel, the old tangent
+-  // alone may point to the wrong shore. Test both sides of the normal
+-  // when the old road runs almost parallel to the water.
+-  const split=(openLeft||openRight)&&oblique>.82;
+-  const max=length+Math.min(split ? .85 : .35,.16*length);
++  const max=length+Math.min(.35,.16*length);
+@@ -155 +147 @@
+-   for(const [sin,cos] of (split?landings:angles)){
++   for(const [sin,cos] of angles){
+@@ -160,7 +152 @@
+-     // Look beyond a thin spit with no room to turn. The final
+-     // survey still stops the boards on each side of dry ground.
+-     while(t<max){
+-      if(!water(...shift(site,u,v,sign*t))&&
+-         (cos>0||!water(...shift(site,u,v,sign*(t+.45)))))break;
+-      t+=.1;
+-     }
++     while(t<max&&water(...shift(site,u,v,sign*t)))t+=.1;
