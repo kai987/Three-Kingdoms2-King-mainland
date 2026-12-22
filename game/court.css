@@ -79,7 +79,7 @@ body #notice.error:not(:empty){color:#871c14}
  font:700 clamp(20px,min(2.2vw,4.4vh),42px)/1.25 var(--brush);letter-spacing:.14em;
  padding:0 0 0 .8em;min-height:0;height:clamp(46px,8.7vh,96px);
  border:none;border-radius:0;outline:none;box-shadow:none;color:var(--ivory);
- background:linear-gradient(90deg,transparent,#c39958 33%,#f6dc97 50%,#c39958 67%,transparent) center bottom/100% 1px no-repeat;
+ background:transparent;
  text-shadow:0 2px 5px #000;
 }
 #title-actions button::before,#game-loading-cover[data-cover=river] #game-loading-start::before,
@@ -93,7 +93,7 @@ body #notice.error:not(:empty){color:#871c14}
 #title-gallery{--y:100%}
 #title-settings{--x:50%;--y:100%}
 #title-credits{--x:100%;--y:100%}
-#title-actions button::after{content:"";position:absolute;bottom:-3px;left:49%;width:6px;height:6px;transform:rotate(45deg);border:1px solid #e5bc74;background:#112e29}
+
 #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
 #game-loading-cover #title-actions button:is(:hover,:focus-visible),
 body #inspector.setup-menu>.actions #begin,body #inspector #end-turn,body #inspector .city-command-tabs button[aria-selected=true]{
@@ -102,7 +102,7 @@ body #inspector.setup-menu>.actions #begin,body #inspector #end-turn,body #inspe
 }
 #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]){height:clamp(45px,7.55vh,90px);margin:0 0 7px;box-shadow:inset 0 0 0 2px #ffe9a6,0 0 0 1px #926327,0 1px 15px #e7b44235}
 #game-loading-cover #game-loading-start:not([hidden]):is(:focus-visible,:hover),body #inspector #end-turn:hover,body #inspector #begin:hover{filter:brightness(1.12)}
-#game-loading-start::before{filter:sepia(1) brightness(.4)!important}
+
 .court-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
 #dialog .court-gallery button{padding:4px 4px 10px;font-size:15px}
 .court-gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:6px}
@@ -406,13 +406,12 @@ body[data-map-screen] #inspector.setup-menu{background:#041c1a}
 }
 #game-loading-cover[data-cover=river]::after,body #map-menu.topbar,#inspector.setup-menu .court-scroll,
 body #inspector:not(.setup-menu):has(.court-orders),#inspector.setup-menu .setup-content,
-#inspector .court-orders button,body #dialog:not(:has(.scenario-art-full)) .dialog-heading,
+body #dialog:not(:has(.scenario-art-full)) .dialog-heading,
 #inspector.setup-menu>.setup-fields,#inspector.setup-menu>.actions{
  border-image:var(--court-frame) 39 / 18px / 0 stretch;
 }
 #game-loading-cover[data-cover=river]::after{border-image-width:40px}
 body #map-menu.topbar{border-image-width:24px;background:var(--lacquer);padding-inline:clamp(14px,1.8vw,42px)}
-#inspector .court-orders button{border-image-width:11px}
 body #map-menu.topbar :is(button,summary):not(:hover),body #map-dock.map-dock :is(button,select):not(:hover,.selected,[aria-pressed=true]){
  color:var(--ivory);background:var(--bronze);border:1px solid #a98a57
 }
@@ -517,20 +516,29 @@ html:lang(ja) body :where(*):not(.loading-cover-name,.loading-cover-number){
  }
  #game-loading-cover[data-cover=river] [data-brush=ready] span{opacity:0}
 }
+/* Each row owns the line above it, with a solid 14px inlay at the
+   reference viewport. Inset the second rule so the line cannot cross it. */
+#game-loading-cover[data-cover=river] #title-actions{
+ --fillet:linear-gradient(90deg,transparent,#c9a563 19%,#f8cd73 53%,#ab8540 78%,transparent);
+ --inlay:clamp(10px,1.49vh,14px);
+ position:relative
+}
+#game-loading-cover[data-cover=river] #title-actions::after{
+ content:"";position:absolute;inset:auto 6.5% 0 1.5%;height:1.5px;background:var(--fillet);pointer-events:none
+}
+#game-loading-cover[data-cover=river] #title-actions button{
+ background:var(--fillet) 19% top / 92% 1.5px no-repeat
+}
 #game-loading-cover[data-cover=river] #title-actions button::after{
- width:.24em;height:.24em;left:50%;transform:translate(-50%,30%);bottom:0;
- outline:1px solid #e1b976;outline-offset:2px;border-color:#cfaa68
+ content:"";position:absolute;left:52.8%;width:var(--inlay);height:var(--inlay);
+ top:calc(var(--inlay) / -2 + .75px);transform:translateX(-50%);pointer-events:none;z-index:1;
+ background:#111812;border:1.7px solid #c49a54;outline:1px solid #dabc75;
+ outline-offset:clamp(-5px,calc(var(--inlay) / -2 + 2px),-3px);box-sizing:border-box
 }
 #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible)::before{
  filter:sepia(.9) brightness(.45)
 }
 #game-loading-cover[data-cover=river] #title-actions button:disabled{opacity:.56}
-#game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
-#game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible),
-body #inspector #city-command-footer #end-turn,body #inspector.setup-menu>.actions #begin{
- border-image:var(--court-frame) 39 / 16px;
- box-shadow:inset 0 0 0 2px #462907,inset 0 0 14px #71350050,0 2px 10px #0006
-}
 
 /* Scenario emblems and character plates */
 #inspector .setup-ruler-portrait{--ruler-art:url("assets/ui20/court-rulers.webp")}
@@ -595,10 +603,6 @@ body #inspector.setup-menu #court-choose{border-image:var(--court-frame) 39 / 12
  --atlas-text:var(--song);background:var(--lacquer)
 }
 #stage #map-topics button{font-family:var(--song);letter-spacing:.04em}
-#stage #map-topics button[aria-pressed=true]{
- background:var(--leaf);color:#261605;border-image:var(--court-frame) 39 / 11px
-}
-#stage #map-topics button:enabled:hover{color:#ffecb7;background:#244d41;border-color:#c5a569}
 #inspector .court-city .court-stats div:first-child{
  background:#00181680;border:1px solid #bc975a;border-image:var(--court-frame) 39 / 10px;
  padding-inline:.6em
@@ -671,13 +675,11 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
  #game-loading-cover[data-cover=river] .loading-cover-heading{padding:0}
  #game-loading-cover[data-cover=river] .loading-cover-subtitle{margin:0;line-height:1.35;letter-spacing:.8em}
  #game-loading-cover[data-cover=river] .loading-cover-footer{width:78%;margin-right:7%}
- #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]){margin-bottom:1.65vh;padding-left:1.55em;font-size:clamp(24px,min(2.4vw,4.4vh),45px)}
+ #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]){margin-top:.22vh;margin-bottom:1.65vh;padding-left:1.35em;font-size:clamp(24px,min(2.4vw,4.4vh),45px)}
  #game-loading-cover[data-cover=river] #title-actions button{
-  height:clamp(50px,8.95vh,100px);letter-spacing:.17em;padding-left:1.55em
+  height:clamp(50px,8.92vh,100px);letter-spacing:.16em;padding-left:1.55em
  }
- #game-loading-cover[data-cover=river] #title-actions{border-top:1px solid #c1995577}
- #game-loading-cover[data-cover=river] #title-actions button::after{top:-.18em;bottom:auto;transform:translateX(-50%)}
- #game-loading-cover[data-cover=river] #title-actions button::before{filter:saturate(.65) drop-shadow(0 2px 2px #000)}
+ #game-loading-cover[data-cover=river] #title-actions button::before{left:9%;filter:saturate(.6) brightness(.9) drop-shadow(1px 3px 2px #0009)}
  #game-loading-cover[data-cover=river]::before{
   background:linear-gradient(90deg,#001311 0%,#011714f2 14%,#021715d9 24%,#031b1933 38%,transparent 52%),linear-gradient(0deg,#050e0fd9,transparent 18%)
  }
@@ -798,20 +800,13 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
 
 /* Shared gilt frame, cut at the ends of the corner ornament. */
 #game-loading-cover[data-cover=river]::after{
- border-image:var(--court-rim) 46 / clamp(20px,2.6vw,46px);inset:5px
+ border-image:url("assets/controls/outer.svg") 46 / clamp(20px,2.75vw,46px);inset:5px;
+ box-shadow:none;filter:brightness(.86) saturate(.67)
 }
 #game-loading-cover[data-cover=river] :is(#title-actions button,#game-loading-start:not([hidden])){
  font-family:var(--song)
 }
-#game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
-body #inspector.setup-menu>.actions #begin,body #inspector #city-command-footer #end-turn{
- border-image:var(--court-rim) 46 / 18px
-}
-#inspector .court-orders button,body #inspector .city-command-panel.actions button,
-body #map-menu.topbar .utility-panel,body #map-tray button,body #stage #map-topics,
-body :is(#dialog,#order-confirm-dialog) .dialog-actions button{
- border-image:var(--court-rim) 46 / 12px
-}
+body #map-menu.topbar .utility-panel{border-image:var(--court-rim) 46 / 16px}
 body #map-menu.topbar,body #inspector:not(.setup-menu):has(.court-orders),
 #inspector.setup-menu>.setup-fields,#inspector.setup-menu>.actions,
 body :is(#dialog:not(:has(.scenario-art-full)),#order-confirm-dialog) .dialog-heading{
@@ -904,9 +899,136 @@ body #dialog :is(.facility-service-tabs,.facility-civic-tabs,.facility-amount,.a
  opacity:.68;filter:grayscale(.7)
 }
 body #dialog .facility-visual{background:var(--parchment);border-color:var(--brass)}
-body #stage :is(.army-tabs,.grain-tabs,.disaster-filters) button{
- font-family:var(--song);background:var(--bronze);color:var(--ivory);border-color:var(--brass)
+
+/* Control artwork follows the approved plates. Slice the shortcut and order
+   frames independently of the surface, so narrow controls keep square corners.
+   The three wide silk buttons carry their own paired cloud ornaments. */
+:root{
+ --court-silk:radial-gradient(ellipse at 50% 45%,#ffefbf 0%,#eec47c 64%,#bb7838 100%);
+ --court-action:linear-gradient(#0a2b27a0,#031815de),var(--lacquer);
+ --court-highlight:linear-gradient(#26574999,#12372eb5),var(--lacquer);
+ --court-gilt:radial-gradient(ellipse,#fff1c897,#ce903587),var(--materials) center / 100% 307% no-repeat,var(--court-silk);
 }
-body #stage :is(.army-tabs,.grain-tabs,.disaster-filters) button:enabled:is([aria-selected=true],[aria-pressed=true],:hover){
- background:var(--leaf);color:#21180b
+@media(forced-colors:none){
+ /* Keep the classic cover, map signals, chapter illustrations and unit
+    identifiers intact. All other menus, including new dialog actions, opt in. */
+ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#stage,dialog,.journal,.mobile-inspector-bar)
+ :is(button,.topbar summary):not(#game-loading-start,#title-actions button,#begin,#end-turn,#map-topics button,
+ .court-chapter,.scenario-scene,#scenario-cover,[data-gallery],.unit,#map-road-key button:is(.hazard,.epicentre,.closed)){
+  --rim:var(--order-rim,url("assets/controls/shortcut-normal.svg") 26);
+  --bright-rim:var(--order-bright,url("assets/controls/shortcut-selected.svg") 26);
+  --edge:var(--control-edge,clamp(10px,.8em,19px));
+  --finish:var(--control-face,var(--court-action));
+  --metal:var(--rim);
+  --letter:#ffecc5;
+  font-family:var(--song);color:var(--letter);background:var(--finish);
+  background-blend-mode:normal,multiply,normal;
+  border-color:#bda16a;border-radius:0;border-image:var(--metal) / var(--edge);
+  text-shadow:0 1px 2px #000b;box-shadow:0 2px 4px #0004;
+  &:is(:hover,:focus-visible):not(:disabled){
+   --finish:var(--court-highlight);--metal:var(--bright-rim);
+   box-shadow:inset 0 0 9px #fff5ac33,0 0 5px #c6a35c44
+  }
+  &:is(.primary:not(.city-command-panel button),[type=submit],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],.selected):not(:disabled){
+   --finish:var(--court-gilt);--metal:var(--bright-rim);--letter:#201606;
+   text-shadow:0 1px 1px #fffa;box-shadow:inset 0 0 0 3px #6b4119,0 2px 6px #0005
+  }
+  &:disabled{filter:grayscale(.65);opacity:.62;cursor:not-allowed}
+  &:active:enabled{box-shadow:inset 0 3px 10px #170f06a8;filter:brightness(.88)}
+  &:focus-visible{outline:2px solid #ffe6a0;outline-offset:-5px}
+  & :is(small,.small){color:inherit}
+ }
+ body #inspector .court-orders{
+  --order-rim:url("assets/controls/action-normal.svg") 39;
+  --order-bright:url("assets/controls/action-selected.svg") 39;
+  --control-edge:clamp(20px,3.65vh,38px);
+  --control-face:linear-gradient(#04181677,#041816b8),var(--lacquer);
+  letter-spacing:.07em
+ }
+ body #inspector .court-orders button .command-icon,
+ body #inspector .court-orders button:not([role=tab])::before{
+  filter:saturate(.44) brightness(1.04) drop-shadow(1px 3px 2px #000b)
+ }
+ body #inspector .court-orders button[aria-selected=true] .command-icon{
+  filter:saturate(.44) brightness(.67) drop-shadow(1px 3px 2px #0008)
+ }
+ body #inspector #disaster-advice{--control-face:linear-gradient(#732f20,#4a190f)}
+ body #map-menu .journal-heading,body #stage :is(.projection-tools,.map-toolbar,.map-zoom-controls){--control-edge:9px}
+ body #stage #map-topics{
+  border-image:url("assets/controls/tabs.svg") 32 / clamp(13px,1.38vw,24px);background:var(--lacquer)
+ }
+ body #stage #map-topics button{
+  color:var(--ivory);box-shadow:none;border:1px solid transparent;border-radius:0;
+  background:transparent;text-shadow:0 2px 3px #000
+ }
+ body #stage #map-topics button+button{
+  border-left:1px solid #bf985e;border-image:linear-gradient(transparent 15%,#daba7a 15% 85%,transparent 85%) 1 / 0 0 0 1px
+ }
+ body #stage #map-topics button:is(:hover,[aria-pressed=true],[aria-expanded=true]){
+  color:#ffdf8a;background:#88642538;box-shadow:inset 0 -2px #f0ce82
+ }
+ body :is(#inspector .scenario-scene,#scenario-cover,#dialog [data-gallery],#map-road-key button:is(.hazard,.epicentre,.closed),#inspector button.unit){
+  border-image:url("assets/controls/shortcut-normal.svg") 26 / 10px
+ }
+ body #inspector.setup-menu button.court-chapter img{filter:saturate(.62) brightness(.88)}
+ body #inspector.setup-menu button.court-chapter[aria-pressed=true]{
+  outline:2px solid #ffde89;outline-offset:-2px;box-shadow:0 0 11px #ffca4caa
+ }
+ body #inspector .city-command-panel.actions{--control-edge:clamp(13px,1.16em,22px)}
+ body #inspector.setup-menu .setup-summary-copy strong .court-banner{
+  order:-1;margin-right:0
+ }
+ body #inspector.setup-menu .setup-summary-copy strong:has(.court-banner)::before{
+  content:"";flex:none;margin-inline:-.17em;height:1.12em;width:1px;background:#ceae68
+ }
+ body #game-loading-cover[data-cover=river] #game-loading-start,
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible){
+  --plate:url("assets/controls/main-selected.svg")
+ }
+ body #inspector.setup-menu>.actions #begin{--plate:url("assets/controls/start-selected.svg")}
+ body #inspector #city-command-footer #end-turn{--plate:url("assets/controls/turn-selected.svg")}
+ body #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible),
+ body #inspector.setup-menu>.actions #begin:not([hidden]),
+ body #inspector #city-command-footer #end-turn:not([hidden]){
+  border-image:none;border-color:transparent;border-radius:0;
+  background:var(--plate) center / 100% 100% no-repeat border-box,
+    #edc27a var(--materials) center / 100% 307% no-repeat border-box;
+  position:relative;isolation:isolate;
+  color:#211604;text-shadow:0 1px 1px #fff9;
+  box-shadow:0 4px 10px #000b;outline:1px solid #372307;outline-offset:-6px
+ }
+ /* Hold the clouds at the ends when the turn bar spans the whole inspector. */
+ body #inspector #city-command-footer #end-turn:not([hidden]){
+  border-image:var(--plate) 24 66 fill / 16px min(21%,52px);
+  background:var(--court-silk)
+ }
+ body #game-loading-cover[data-cover=river] #game-loading-start::after,
+ body #inspector.setup-menu>.actions #begin::after,
+ body #inspector #city-command-footer #end-turn::after{
+  content:"";position:absolute;inset:3px;pointer-events:none;z-index:-1;
+  background:var(--materials) center / 100% 307% no-repeat;opacity:.37;mix-blend-mode:multiply
+ }
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible){
+  border-width:0
+ }
+ body #game-loading-cover[data-cover=river] #game-loading-start::before{
+  width:2.04em;aspect-ratio:1.37;left:8.7%;filter:brightness(.21) saturate(.7)
+ }
+ body #game-loading-cover[data-cover=river] :is(#game-loading-start,#title-actions button):focus-visible,
+ body #inspector :is(#begin,#end-turn):focus-visible:not([hidden]){
+  outline:2px solid #fff7c0;outline-offset:-3px
+ }
+ body #inspector.setup-menu>.setup-fields label.field select{
+  background:var(--court-gilt);background-blend-mode:normal,multiply,normal;
+  color:#211604;border-image:url("assets/controls/shortcut-selected.svg") 26 / 14px;border-radius:0
+ }
+ body #inspector.setup-menu .world-option input{
+  appearance:none;border:2px solid #d5b374;border-radius:0;background:var(--court-action);
+  box-shadow:0 1px 4px #0007;display:grid;place-content:center
+ }
+ body #inspector.setup-menu .world-option input:checked::before{
+  content:"";width:.35em;height:.7em;border:solid #ffeabc;border-width:0 2px 2px 0;
+  transform:translateY(-10%) rotate(39deg)
+ }
 }

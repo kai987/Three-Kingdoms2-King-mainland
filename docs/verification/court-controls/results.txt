@@ -1,0 +1,73 @@
+Base 05aac7041dd94d412fe271daa157ef7dd25dfa73
+{"mobile":false,"dividers":[["8.82812px","8.82812px","2px","rgb(17, 46, 41)","-6.62112px"],["8.82812px","8.82812px","2px","rgb(17, 46, 41)","-6.62112px"],["8.82812px","8.82812px","2px","rgb(17, 46, 41)","-6.62112px"],["8.82812px","8.82812px","2px","rgb(17, 46, 41)","-6.62112px"],["8.82812px","8.82812px","2px","rgb(17, 46, 41)","-6.62112px"]]}
+{"name":"cover","mobile":false,"count":3,"missing":[{"key":"game-loading-start","trim":"-","over":0},{"key":"game-loading-sound","trim":"-","over":0},{"key":"cover-switch","trim":"-","over":0}]}
+{"name":"settings","mobile":false,"count":2,"missing":[{"key":"audio-test","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0}]}
+{"name":"setup","mobile":false,"count":21,"missing":[{"key":"court-back","trim":"-","over":0},{"key":"load","trim":"-","over":0},{"key":"cloud-save","trim":"-","over":0},{"key":"faction-domestic","trim":"-","over":0},{"key":"faction-diplomacy","trim":"-","over":0},{"key":"library","trim":"-","over":0},{"key":"event-history","trim":"-","over":0},{"key":"rules","trim":"-","over":0},{"key":"tutorial","trim":"-","over":0},{"key":"audio-settings","trim":"-","over":0},{"key":"map-roads","trim":"-","over":0},{"key":"map-zoom-out","trim":"-","over":0},{"key":"map-zoom-in","trim":"-","over":0},{"key":"region","trim":"-","over":0},{"key":"all-map","trim":"-","over":0},{"key":"map-find","trim":"-","over":0},{"key":"map-labels","trim":"-","over":0},{"key":"map-fullscreen","trim":"-","over":0},{"key":"court-choose","trim":"-","over":0},{"key":"begin","trim":"-","over":0},{"key":"begin-observation","trim":"-","over":0}]}
+{"name":"city","mobile":false,"count":18,"missing":[{"key":"BUTTON","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0},{"key":"topic-index","trim":"-","over":0},{"key":"disaster-advice","trim":"-","over":0},{"key":"city-command-tab-city","trim":"-","over":0},{"key":"city-command-tab-army","trim":"-","over":0},{"key":"city-command-tab-warehouse","trim":"-","over":0},{"key":"city-command-tab-town","trim":"-","over":0},{"key":"court-diplomacy","trim":"-","over":0},{"key":"court-supply","trim":"-","over":0},{"key":"allocate","trim":"-","over":0},{"key":"depart","trim":"-","over":0},{"key":"transfer","trim":"-","over":0},{"key":"recruit","trim":"-","over":0},{"key":"end-turn","trim":"-","over":0}]}
+{"name":"diplomacy","mobile":false,"count":2,"missing":[{"key":"BUTTON","trim":"-","over":0},{"key":"diplomacy-submit","trim":"-","over":0}]}
+{"mobile":true,"dividers":[["5.03125px","5.03125px","2px","rgb(17, 46, 41)","48.6719px"],["5.03125px","5.03125px","2px","rgb(17, 46, 41)","48.6719px"],["5.03125px","5.03125px","2px","rgb(17, 46, 41)","48.6719px"],["5.03125px","5.03125px","2px","rgb(17, 46, 41)","48.6719px"],["5.03125px","5.03125px","2px","rgb(17, 46, 41)","48.6719px"]]}
+{"name":"cover","mobile":true,"count":3,"missing":[{"key":"game-loading-start","trim":"-","over":0},{"key":"game-loading-sound","trim":"-","over":0},{"key":"cover-switch","trim":"-","over":0}]}
+{"name":"settings","mobile":true,"count":2,"missing":[{"key":"audio-test","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0}]}
+{"name":"setup","mobile":true,"count":20,"missing":[{"key":"court-back","trim":"-","over":0},{"key":"load","trim":"-","over":0},{"key":"cloud-save","trim":"-","over":0},{"key":"faction-domestic","trim":"-","over":0},{"key":"faction-diplomacy","trim":"-","over":0},{"key":"library","trim":"-","over":0},{"key":"event-history","trim":"-","over":0},{"key":"rules","trim":"-","over":0},{"key":"tutorial","trim":"-","over":0},{"key":"audio-settings","trim":"-","over":0},{"key":"map-roads","trim":"-","over":0},{"key":"map-zoom-out","trim":"-","over":0},{"key":"map-zoom-in","trim":"-","over":0},{"key":"region","trim":"-","over":0},{"key":"all-map","trim":"-","over":0},{"key":"map-find","trim":"-","over":0},{"key":"map-labels","trim":"-","over":0},{"key":"map-fullscreen","trim":"-","over":0},{"key":"begin","trim":"-","over":0},{"key":"begin-observation","trim":"-","over":0}]}
+{"name":"city","mobile":true,"count":18,"missing":[{"key":"BUTTON","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0},{"key":"BUTTON","trim":"-","over":0},{"key":"topic-index","trim":"-","over":0},{"key":"disaster-advice","trim":"-","over":0},{"key":"city-command-tab-city","trim":"-","over":0},{"key":"city-command-tab-army","trim":"-","over":0},{"key":"city-command-tab-warehouse","trim":"-","over":0},{"key":"city-command-tab-town","trim":"-","over":0},{"key":"court-diplomacy","trim":"-","over":0},{"key":"court-supply","trim":"-","over":0},{"key":"allocate","trim":"-","over":0},{"key":"depart","trim":"-","over":0},{"key":"transfer","trim":"-","over":0},{"key":"recruit","trim":"-","over":0},{"key":"end-turn","trim":"-","over":0}]}
+{"name":"diplomacy","mobile":true,"count":2,"missing":[{"key":"BUTTON","trim":"-","over":0},{"key":"diplomacy-submit","trim":"-","over":0}]}
+Early static run with the old selected topic background
+{"output": "build/web", "files": 5740, "bytes": 813114720, "commit": "05aac7041dd94d412fe271daa157ef7dd25dfa73", "content_sha256": "1cd0c0aaab2e71d84235a2c45a207435e2c381d44e08e31847c3884cd552cade"}
+    Error: expect(locator).toHaveCSS(expected) failed
+    Locator:  locator('#map-topics button[aria-pressed=true]').first()
+    Expected: "none"
+    Received: "linear-gradient(108deg, rgba(246, 228, 188, 0.5), rgba(255, 241, 197, 0.45) 42%, rgba(235, 196, 134, 0.4)), url(\"assets/ui20/surfaces.webp\")"
+    Error: expect(locator).toHaveCSS(expected) failed
+    Locator:  locator('#map-topics button[aria-pressed=true]').first()
+    Expected: "none"
+    Received: "linear-gradient(108deg, rgba(246, 228, 188, 0.5), rgba(255, 241, 197, 0.45) 42%, rgba(235, 196, 134, 0.4)), url(\"assets/ui20/surfaces.webp\")"
+  2 failed
+Final static build and serial browser runs
+{"output": "build/web", "files": 5740, "bytes": 813114174, "commit": "05aac7041dd94d412fe271daa157ef7dd25dfa73", "content_sha256": "73b4c89d4f882f4e7b2ae40e636c8e90c28621a082a5bb596f95fd828853fa6a"}
+{"mobile":false,"dividers":[["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"],["14px","14px","-5px","rgb(17, 24, 18)","-6.25px"]]}
+{"name":"cover","mobile":false,"count":3,"missing":[]}
+{"name":"settings","mobile":false,"count":2,"missing":[]}
+{"name":"setup","mobile":false,"count":21,"missing":[]}
+{"name":"city","mobile":false,"count":13,"missing":[]}
+{"name":"diplomacy","mobile":false,"count":2,"missing":[]}
+  ✓  1 [desktop-chromium] › docs/verification/court-controls/controls.spec.mjs:4:1 › menu trim, action states and nested controls (11.3s)
+{"mobile":true,"dividers":[["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"],["12.5625px","12.5625px","-4px","rgb(17, 24, 18)","-5.5378px"]]}
+{"name":"cover","mobile":true,"count":3,"missing":[]}
+{"name":"settings","mobile":true,"count":2,"missing":[]}
+{"name":"setup","mobile":true,"count":20,"missing":[]}
+{"name":"city","mobile":true,"count":13,"missing":[]}
+{"name":"diplomacy","mobile":true,"count":2,"missing":[]}
+  ✓  2 [touch-chromium] › docs/verification/court-controls/controls.spec.mjs:4:1 › menu trim, action states and nested controls (12.0s)
+  2 passed (25.4s)
+{"button":{"x":79,"y":303.09375,"width":404.28125,"height":71.03125},"heading":835.484375,"portrait":{"x":1254,"y":94.453125,"width":398,"height":352.875},"zoom":"2.5","labels":15}
+{"width":1672,"height":941,"orders":249.75,"clearance":19.109375,"overflow":0,"anchored":true}
+{"width":1920,"height":1080,"orders":285.59375,"clearance":108.625,"overflow":0,"anchored":true}
+{"width":1500,"height":820,"orders":181.96875,"clearance":41.9375,"overflow":0,"anchored":true}
+{"width":1440,"height":900,"orders":158,"clearance":75.0625,"overflow":0,"anchored":false}
+{"width":1280,"height":800,"orders":147.1875,"clearance":21.390625,"overflow":0,"anchored":false}
+{"width":1280,"height":720,"orders":92,"clearance":6.578125,"overflow":0,"anchored":false}
+{"width":1024,"height":820,"orders":158,"clearance":19.703125,"overflow":0,"anchored":false}
+  ✓  1 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:4:1 › reference framing, toolbar balances and army commands (13.1s)
+  ✓  2 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:81:1 › Chibi link loads the plates, selects Wu and keeps ruler identity (7.3s)
+  2 passed (21.2s)
+  ✓  1 [desktop-chromium] › docs/verification/ui-2.0/materials.spec.mjs:3:1 › illustrated cover, ruler plates and campaign menu materials (12.4s)
+  ✓  2 [desktop-chromium] › docs/verification/ui-2.0/materials.spec.mjs:83:1 › missing wordmark keeps the text title and start action (6.1s)
+  ✓  3 [touch-chromium] › docs/verification/ui-2.0/materials.spec.mjs:3:1 › illustrated cover, ruler plates and campaign menu materials (12.0s)
+  1 skipped
+  3 passed (32.2s)
+  ✓  1 [desktop-chromium] › docs/verification/court-menu-v2/refine.spec.mjs:3:1 › 197 Japanese chooser, dated banner, districts and campaign shortcuts (14.1s)
+  1 passed (14.9s)
+  ✓  1 [desktop-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (13.6s)
+  ✓  2 [touch-chromium] › docs/verification/court-menu/court.spec.mjs:2:1 › cover, history, scenario, orders and resume (14.5s)
+  2 passed (29.5s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1657:1 › Map 2.0 switches live topics without resetting the camera or changing saves (16.4s)
+  1 passed (17.4s)
+40 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 2.220s
+
+OK
