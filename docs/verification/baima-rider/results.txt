@@ -1,0 +1,30 @@
+[base]
+31562fcf1c3506a07a7584d116041f68a2bb5677627fc5533e0bc022dc9ad3ed  game/assets/loading/history/baima.webp
+c6c7b60daf02ab62fc335c01f1a56a9537da0b212e35cd9e3fab2a5b92d2d286  game/assets/loading/history/4k/baima.webp
+[candidate]
+8f4f986328a4ee431f3e2f0afe59b032396ddd177dce738959b1a3fa61cb7e94  game/assets/loading/history/baima.webp
+65bd7be7e24cc3bdeb5c99921f7c33801fdf9304875b1602f827fae304ba0737  game/assets/loading/history/4k/baima.webp
+[unselected]
+ad0c1f09252a5a3bd81cffca04b7b5c0f09ac475649a84160789e819feb738bc  generated_images/exec-86f3413c-a327-4c1d-894e-489e374f0b8a.png
+[shaft]
+build/baima-revision/before.webp
+x 1175 1185 1195 1205 1215 1265 1275 1295 1315 1345 1375 1395 1415
+y 405 396.1 385.4 375.7 365.6 316.1 307.1 288.5 267.6 238.8 209.6 189.4 169.1
+maximum perpendicular deviation 0.72 px
+game/assets/loading/history/baima.webp
+x 1175 1185 1195 1205 1215 1265 1275 1295 1315 1345 1375 1395 1415
+y 405.1 393.4 385.2 375.2 365.5 315.7 306.7 287.8 268.3 237.9 208.5 189.9 169.5
+maximum perpendicular deviation 0.90 px
+[checks]
+40 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.627s
+
+OK
+zh-Hant 1672 941 200年・白馬之戰，萬眾取首 1672x941 -> mainland200-01/wei -> 3840x2160 OK
+ja 390 844 200年・白馬の戦い、関羽が顔良の首を取る 1672x941 -> mainland200-01/wei -> 3840x2160 OK
+[static SHA-256]
+8f4f986328a4ee431f3e2f0afe59b032396ddd177dce738959b1a3fa61cb7e94  build/web/assets/loading/history/baima.webp
+65bd7be7e24cc3bdeb5c99921f7c33801fdf9304875b1602f827fae304ba0737  build/web/assets/loading/history/4k/baima.webp
