@@ -116,7 +116,10 @@ async function decode(env,index=0){env.images[index].onload();await Promise.reso
  // site has HTML-injected hashes. A made-up query key returns 404 locally.
  for(const [month,key] of [[3,'spring'],[6,'summer'],[9,'autumn'],[12,'winter']]){
   const images=[...L.paint(month,data,String).matchAll(/<image [^>]*?href="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(images,['/assets/map-'+key+'.webp','/assets/map-land.png']);
+  // Keep the season clock and disaster stencil while the old skins are retired.
+  assert(L.paint(month,data,String).includes('data-season="'+key+'"'));
+  assert.deepEqual(images,['/assets/map-land.png']);
+  assert.doesNotMatch(L.paint(month,[],String),/<image/);
  }
  assert.equal((html.match(/data-impact="fire"/g)||[]).length,1);
  assert.doesNotMatch(html,/data-impact="locust"/);

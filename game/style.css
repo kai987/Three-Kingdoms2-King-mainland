@@ -1751,8 +1751,6 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #stage:not([data-network=true]) [data-river-bridge]>path:last-child{
  stroke:#edc783;stroke-width:2.75;stroke-dasharray:1.36 .21
 }
-#map-landscape>image{opacity:.42;mix-blend-mode:color}
-#map-landscape[data-season=winter]>image{mix-blend-mode:normal;opacity:.77}
 #map-landscape image,.loading-cover-world-map image[href*="/map-"]{image-rendering:auto}
 #world-map>image:not([href*="map-regions.webp"],[href*="map-wide.webp"])~#map-landscape{display:none}
 #stage[data-network=true] #map-landscape image{filter:none}

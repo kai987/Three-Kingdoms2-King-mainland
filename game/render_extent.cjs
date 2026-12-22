@@ -10,7 +10,7 @@ const read=name=>fs.readFileSync(path.join(__dirname,name));
 const inputs=['build_extent.py','render_extent.cjs','geographic_grid.py','geographic_routes.py',
  'build_geography.py','render_regional_map.cjs','render_seasons.cjs','map-geography.js',
  'config/geographic-216.json','map-source/extent-tiles.sha256','map-source/geographic-vectors.json',
- 'map-source/regional-land.png','map-source/valleys.png', 'map-source/woodlands.png','map-source/ridges.png'];
+ 'map-source/regional-land.png','map-source/valleys.png', 'map-source/woodlands.png', 'map-extent.js', 'world-chart.js', 'land-chart.js', 'map-geo-bridges.js','map-source/ridges.png'];
 
 // Neighbouring tiles overlap by a pixel to avoid hairline gaps on fractional zoom.
 // Sample both projections from one master, at eight pixels per world unit.
@@ -83,7 +83,18 @@ async function main(){
   for(const [file,encoded] of Object.entries(files))fs.writeFileSync(path.join(__dirname,file),Buffer.from(encoded,'base64'));
   await page.addScriptTag({path:path.join(__dirname,'map-geography.js')});
   await page.addScriptTag({path:path.join(__dirname,'map-extent.js')});
-  await page.evaluate(paint,{...sourceArt,detail:true});
+  // Register every opening once on the master sheet. No per-scenario
+  // changes to the water survey or the campaign's movement graph.
+  require('./map-extent.js');
+  require('./world-chart.js');
+  require('./map-geo-bridges.js');
+  require('./land-chart.js');
+  const {project,fromBase}=globalThis.GameMapExtent;
+  const towns=[...Object.values(globalThis.GameMapGeography.cities).map(fromBase),
+    ...Object.values(globalThis.GameWorldChart.sites).map(ll=>project(...ll))];
+  const crossings=[...Object.values(globalThis.GameMapGeoBridges.bridges).map(b=>fromBase(b.center)),
+    ...Object.values(globalThis.GameLandChart.bridges).flat(2)];
+  await page.evaluate(paint,{...sourceArt,detail:true,towns,crossings});
   fs.mkdirSync(path.join(__dirname,'assets/map-detail'),{recursive:true});
   for(const [projection,count,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
    for(let row=0;row<count;row++)for(let col=0;col<count;col++){

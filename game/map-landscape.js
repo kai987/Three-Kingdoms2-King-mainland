@@ -66,7 +66,7 @@
   return `<g id="fort-${key}">
    <ellipse cx="0" cy="${h*.235}" rx="${w*.46}" ry="${h*.135}" fill="#231c11" opacity=".48"/>
    <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
-   <image class="fort-art" x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
+   <image class="fort-art"${key==='normal'?' transform="scale(-1 1)"':''} x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
   </g>`;
  }).join('');
  // A lance, a red knot and a gold-edged field with trailing silk.
@@ -103,8 +103,8 @@
   return `<svg class="realm-banner" viewBox="0 -33 26 31" width="27" height="32" color="${colour}" aria-hidden="true">
    <use href="#castle-outline-pixels"/><use href="#castle-fill-pixels"/>${insignia(name)}</svg>`;
  }
- function miniature(tier){
-  return tier==='giant'?.94:tier==='large'?.86:.8;
+ function miniature(tier,spacing=1){
+  return (tier==='giant'?.94:tier==='large'?.86:.8)*spacing;
  }
  function frame(key,x,y){
   const [w,h]=key==='site'?[18,18]:towns[key];
@@ -175,7 +175,6 @@
      <path d="${d}" stroke="${['quake','slide','locust','drought','blight'].includes(type)?'#542e18':fire?'#ffdc74':'#ecfaff'}" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" fill="${fire?'#c3320d':'none'}" opacity=".84"/></g>`;
   }).join('');
   return `<g id="map-landscape" data-season="${key}" aria-hidden="true" pointer-events="none">
-   <image href="${layer(key+'.webp')}" width="${width}" height="${height}"/>
    ${marks.length?`<defs>${defs}<mask id="land-stencil" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><image width="${width}" height="${height}" href="${layer('land.png')}"/></mask></defs>
     <g mask="url(#land-stencil)" class="land-impacts">${marks.join('')}</g>`:''}</g>`;
  }
@@ -204,6 +203,109 @@
     <path d="M-6-18L-1-21Q3-13 1-6L-7-5ZM4-14L7-15Q10-10 9-6H4Z" stroke="#613d26" stroke-width=".4" fill="url(#bamboo-cloth)"/>
     <path d="M-6-15L0-17M-6-12L1-14M-7-9L2-10M4-11L8-12M4-8L9-9" stroke="#614329" stroke-width=".44" opacity=".7"/>
    </g></defs>${boats.join('')}`;
+ }
+ // Resample by arc length, not by vertex count. The symmetric stencil
+ // gives the same bend traversed in reverse. Endpoints and forks are fixed.
+ function trail(points,clearance){
+  const at=[0];
+  for(let i=1;i<points.length;i++)
+   at.push(at[i-1]+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));
+  const end=at.at(-1),n=Math.ceil(end/2.6);
+  if(n<2)return 'L'+points.at(-1).join(' ');
+  let edge=1;
+  const track=[points[0]];
+  for(let i=1;i<n;i++){
+   const t=end*i/n;
+   while(at[edge]<t)edge++;
+   const f=(t-at[edge-1])/(at[edge]-at[edge-1]);
+   track.push(points[edge-1].map((v,k)=>v+(points[edge][k]-v)*f));
+  }
+  track.push(points.at(-1));
+  const bend=track.map(([x,y],i)=>{
+   if(!i||i===n)return [x,y];
+   const [a,b]=track[i-1],[c,d]=track[i+1];
+   const len=Math.hypot(c-a,d-b)||1;
+   const nx=(d-b)/len,ny=(a-c)/len;
+   const wave=(u,v)=>1.7*Math.sin(.26*u+.146*v)+.69*Math.sin(.45*u-.36*v);
+   const offset=nx*wave(x,y)+ny*wave(y,-x);
+   const k=clearance(x,y)*Math.min(1,i*.55,(n-i)*.55);
+   return [x+k*(nx*offset+(a+c-2*x)*.23),y+k*(ny*offset+(b+d-2*y)*.23)];
+  });
+  const pair=p=>p.map(x=>+x.toFixed(3)).join(' ');
+  let line='';
+  for(let i=1;i<n;i++){
+   const mid=bend[i].map((v,j)=>(v+bend[i+1][j])/2);
+   line+='Q'+pair(bend[i])+' '+pair(i===n-1?bend[n]:mid);
+  }
+  return line;
+ }
+ // Each SVG owns its paths. A change of projection, scenario or road set
+ // creates a fresh SVG. Panning, zooming and switching topics reuse it.
+ const painted=new WeakSet();
+ function prepareRoads(svg){
+  if(painted.has(svg))return;
+  painted.add(svg);
+  const roads=new Map(),forks=new Set(),seen=new Set(),decks=new Map();
+  for(const path of svg.querySelectorAll('#map-land-geometry,path.road-line,path.road-underlay')){
+   const d=path.getAttribute('d');
+   if(!d||!/^[ML0-9. -]+$/.test(d))continue;
+   if(!roads.has(d)){
+    const parts=d.slice(1).split('M').map(part=>part.split('L'));
+    roads.set(d,{parts,nodes:[]});
+    for(const part of parts)for(const key of part){
+     if(seen.has(key))forks.add(key);
+     seen.add(key);
+    }
+   }
+   roads.get(d).nodes.push(path);
+  }
+  for(const span of svg.querySelectorAll('[data-river-bridge]>path:first-child')){
+   for(const pair of span.getAttribute('d').matchAll(/(-?[\d.]+) (-?[\d.]+)/g)){
+    const x=+pair[1],y=+pair[2],u=Math.floor(x/8),v=Math.floor(y/8);
+    for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++){
+     const key=i+':'+j;
+     if(!decks.has(key))decks.set(key,[]);
+     decks.get(key).push([x,y]);
+    }
+   }
+  }
+  function clearance(x,y){
+   let sq=36;
+   const near=decks.get(Math.floor(x/8)+':'+Math.floor(y/8));
+   if(near)for(const [a,b] of near)sq=Math.min(sq,(x-a)**2+(y-b)**2);
+   return Math.max(0,(Math.sqrt(sq)-1.8)/4.2);
+  }
+  for(const {parts,nodes} of roads.values()){
+   let stroke='';
+   for(const part of parts){
+    stroke+='M'+part[0];
+    let segment=[part[0].split(' ').map(Number)];
+    for(let i=1;i<part.length;i++){
+     const point=part[i].split(' ').map(Number);
+     segment.push(point);
+     if(i===part.length-1||forks.has(part[i])){
+      stroke+=trail(segment,clearance);
+      segment=[point];
+     }
+    }
+   }
+   for(const node of nodes){
+    if(node.id==='map-land-geometry'){
+     // The overview trunks are SVG <use> instances. Descendant CSS on the
+     // definition cannot reliably style the path inside their shadow trees.
+     const group=svg.querySelector('[data-road-tier="trunk"]');
+     for(const type of ['bed','ink']){
+      const path=svg.ownerDocument.createElementNS(svg.namespaceURI,'path');
+      path.setAttribute('class','trail-'+type);
+      path.setAttribute('d',stroke);
+      group.append(path);
+     }
+     continue;
+    }
+    node.style.setProperty('--trail','path("'+stroke+'")');
+    node.setAttribute('data-trail','');
+   }
+  }
  }
  // The overview remains visible under slow or missing tiles.
  // A pan within a tile set performs no DOM writes.
@@ -266,7 +368,7 @@
   }
   apply();
  }
- const api={bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

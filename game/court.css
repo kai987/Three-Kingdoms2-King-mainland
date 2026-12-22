@@ -1397,7 +1397,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  &[aria-pressed=false]{color:#d9cfb3}
 }
 #stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=local]:not([data-districts]){
- & #realm-areas .realm-tints{opacity:.13;filter:none}
+ & #realm-areas .realm-tints{opacity:.09;filter:none}
  &:has(#district-layer) #realm-areas .realm-tints{opacity:.22}
  & #realm-areas .realm-tints [data-territory]{stroke-opacity:0}
  & #realm-areas .realm-tints .selected-realm{stroke-opacity:1}
@@ -1412,9 +1412,13 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .wharf-stem{stroke-width:.3}
  & .wharf-stem circle{r:.68px}
  & [data-river-bridge]{opacity:.91}
+ & [data-trail]{d:var(--trail)}
  & .road-underlay{stroke:#68492a;stroke-width:4.8;opacity:.49}
  & .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:2.85;opacity:.86}
- & [data-road-tier=trunk] .road-line{stroke-width:3.55;opacity:.95}
+ & [data-road-tier=trunk]:has(>.trail-ink)>use{display:none}
+ & :is(.trail-bed,.trail-ink){display:inline;fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+ & .trail-bed{stroke:#68492a;stroke-width:5.4;opacity:.49}
+ & .trail-ink{stroke:url(#road-earth) #dfbc86;stroke-width:3.55;opacity:.95}
  & :is(.river-lane,.coastal-lane){opacity:.12}
  &:has(.city-tablet[data-focused]) .city-hit.selected:not(.action-target,.march-preview-target,:hover,:focus-visible) .city-outline{stroke:none}
  & .city-tablet[data-focused] path{stroke:#ffdf8e;stroke-width:2.5;fill:#134239}
@@ -1437,7 +1441,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 /* Square frontier portraits fill the ruler panel edge to edge. */
 #inspector #setup-summary [data-portrait-person^="world-"] img{object-fit:cover}
 
-#merchant-shipping{display:none;pointer-events:none}
+#merchant-shipping,.trail-bed,.trail-ink{display:none;pointer-events:none}
 
 /* Make room for the four-digit zoom readout beside the weather controls. */
 @container (max-width:420px){

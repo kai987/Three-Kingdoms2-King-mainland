@@ -1,5 +1,7 @@
 # 地形與道路渲染來源
 
+[Map 3.2](../../docs/verification/map-32/) 恢復 3.0 的四格城郭，普通城在顯示時水平鏡射。遠景底圖維持 3.1，近景使用城址和橋位控制河灣，另行繪製岸坡與植被。舊季節覆層暫停顯示，仍保留災害遮罩。重繪見該版驗收紀錄。
+
 [Map 3.1](../../docs/verification/map-31/) 使用 ImageGen 繪製的兩列林山圖層 `woodlands.png` 與四格城郭 `forts.png`。前者按地勢疊加，後者由 `render_regional_map.cjs` 分格輸出。雪山及旱地仍取自 `ridges.png`。重建全圖、兩種投影的近景圖塊與城郭，執行 `node game/render_extent.cjs build/m31`，輸入格網見該版驗收紀錄。
 
 [Map 2.26 陸路](../../docs/verification/map-226/) 以 geographic-metres.zlib 和 road-relief.zlib 離線調整主圖與全域地圖的道路。更新底層地理後，依序執行 `python3 -B game/build_land_chart.py` 與 `node game/build_map_bridges.cjs --geographic`，再以相同指令加上 `--check` 驗證。全域高程異動時，先用通過 extent.json 摘要檢查的原始格重製 road-relief.zlib。遊戲只載入產生的 land-chart.js 與橋位圖層。

@@ -1115,7 +1115,7 @@ function setPreviewFaction(id,focus=null,reveal=false){
  }
  return true;
 }
-function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[],profiles={},owners={},metric=false,detail=false,markerPoint=cityPoint}={}){
+function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[],profiles={},owners={},metric=false,detail=false,spacing,markerPoint=cityPoint}={}){
  const pad=detail?size*.14:Math.ceil(size/8);
  const tablet=!!globalThis.GameMapLandscape;
  const above=[0,tablet?-20-2*pad:-17,'middle'];
@@ -1154,7 +1154,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   if(detail){
    // The miniature and its standard share a pivot with the full-size fort.
    // Keep the original hit cell and stockade position independent of zoom.
-   const factor=art.miniature(tier),half=w*factor/2,rise=h*factor/2;
+   const factor=art.miniature(tier,spacing?.get(city.id)),half=w*factor/2,rise=h*factor/2;
    indexBox(icons,[x-half,y-rise,x+half,y+rise+scale]);
    const k=scale*factor*(tier==='outpost'?.75:1);
    if(!site)indexBox(icons,[x+6*k,y-19*k,x+17*k,y-4*k]);
@@ -1420,7 +1420,7 @@ function bindRoadMap(conditions){
 }
 
 // Reflow only when a readability threshold changes, never on pan.
-function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,player,major,mode,markerPoint,opening=false}){
+function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,player,major,mode,markerPoint,spacing,opening=false}){
  const rank=c=>c.id===focused?5:capitals.has(c.id)?4:player&&owners[c.id]===player?3:
   ['giant','large'].includes(profiles[c.id]?.tier)?2:major.has(c.id)?1:0;
  const auto=mode==='major';
@@ -1440,7 +1440,7 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
    return level>=2||rank(c)>=(level===1||size<=18?1:2);
   }
   const sparse=auto&&(level<3||metric);
-  const options={size,detail,sparse,wharves,markerPoint,profiles,owners,metric,priority:sparse?rank:undefined};
+  const options={size,detail,sparse,wharves,spacing,markerPoint,profiles,owners,metric,priority:sparse?rank:undefined};
   return layoutCityLabels(active,offsets,world,labelFor,visible,options)
    .map(({city,name,x,y,anchor,bounds,scale})=>{
     const text=`<text class="map-city-name" x="${x}" y="${y}" text-anchor="${anchor}" data-city-label="${city.id}" aria-hidden="true">${escapeHtml(name)}</text>`;
@@ -1687,7 +1687,7 @@ function renderMap(){
   const clip=poly?`<defs><clipPath id="hit-${c.id}"><polygon points="${poly}"/></clipPath></defs>`:'';
   const limit=poly?` clip-path="url(#hit-${c.id})"`:'';
   const fit=iconScale===1?'':` transform="translate(${x} ${y}) scale(${iconScale}) translate(${-x} ${-y})"`;
-  const pivot=pigment?` class="fort-pivot" style="transform-origin:${x}px ${y}px;--miniature:${landscape.miniature(tier)}"`:'';
+  const pivot=pigment?` class="fort-pivot" style="transform-origin:${x}px ${y}px;--miniature:${landscape.miniature(tier,markers?.spacing?.get(c.id))}"`:'';
   const actionable=mapAction?.targets.includes(c.id);
   return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
  }).join('');
@@ -1747,7 +1747,7 @@ function renderMap(){
   return `<g data-regional-road="${r.from}-${r.to}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
  const offsets=preview?.city_label_offsets||view.catalog.city_label_offsets||{};
- namePlan=mapNamePlan({active,markerPoint,offsets,world,profiles:cityProfiles,owners,focused,mode:cityLabels,opening:!!canInspect,
+ namePlan=mapNamePlan({active,markerPoint,spacing:markers?.spacing,offsets,world,profiles:cityProfiles,owners,focused,mode:cityLabels,opening:!!canInspect,
   capitals,player:preview?.faction||game?.player,
   major:new Set([...added,...view.catalog.map_presentation.labelled_city_ids])});
  // The topic bar changes the available height. Let the camera measure the
@@ -1857,6 +1857,7 @@ function renderMap(){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
    $('#world-map').dataset.ink=ink;
+   if(scale>=2.2)landscape?.prepareRoads?.($('#world-map'));
    $('#world-map').dataset.range=scale>=2.2?'local':scale<1.4?'atlas':'regional';
    if(extent?.active)$('#world-map').style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
    // Nearby midpoints can still overlap after changing projection or zoom.

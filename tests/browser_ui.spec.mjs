@@ -1009,7 +1009,9 @@ test('observer speed changes cadence without resuming a pause and city counts fo
 test('city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered',async({page},testInfo)=>{
  await opening(page);await page.locator('#scenario').selectOption('mainland207-09');await page.locator('input[name=faction][value=shu]').check();
  // Check the new default first. The channel samples below use campaign projection coordinates.
- await expect(page.locator('#world-map #map-landscape > image')).toHaveAttribute('href',/map-wide-autumn[.]webp[?]v=[a-f0-9]{64}$/);
+ await expect(page.locator('#world-map #map-landscape')).toHaveAttribute('data-season','autumn');
+ await expect(page.locator('#world-map #map-landscape > image')).toHaveCount(0);
+ await expect(page.locator('#world-map > image').first()).toHaveAttribute('href',/map-wide[.]webp[?]v=[a-f0-9]{64}$/);
  const wash=page.locator('#map-realm-colour');
  await expect(wash).toHaveAttribute('aria-pressed','true');
  await wash.click();
@@ -1028,7 +1030,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  // A correct hydrology source alone does not prove that players can see it.
  await expect.poll(()=>page.evaluate(async()=>await GameMapTerrain.controller.ready)).toBe(true);
  await expect(map.locator('#map-landscape')).toHaveAttribute('data-season','autumn');
- await expect(map.locator('#map-landscape > image')).toHaveAttribute('href',/map-autumn[.]webp[?]v=[a-f0-9]{64}$/);
+ await expect(map.locator('#map-landscape > image')).toHaveCount(0);
  await expect(map.locator('.city-tablet').first()).toBeVisible();
  await expect(map.locator('.map-fort').first()).toBeVisible();
  const fortArt=await map.locator('image.fort-art').evaluateAll(nodes=>Promise.all(nodes.map(async node=>{

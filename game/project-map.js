@@ -98,6 +98,16 @@
    if(!bins.has(key))bins.set(key,[]);
    bins.get(key).push(id);
   }
+  // Reuse the existing candidate pairs before marker displacement. The
+  // close-view scale never alters a surveyed point or its pick polygon.
+  const spacing=new Map(active.map(c=>[c.id,1.09]));
+  for(const [a,b] of pairs){
+   const dx=coords[a][0]-coords[b][0],dy=coords[a][1]-coords[b][1];
+   const ratio=Math.hypot(dx,dy*1.3)/((width[a]+width[b])/2);
+   const size=Math.max(.73,Math.min(1.09,.43+.43*ratio));
+   spacing.set(a,Math.min(spacing.get(a),size));
+   spacing.set(b,Math.min(spacing.get(b),size));
+  }
   for(let n=0;n<16;n++){
    let moved=false;
    for(const [a,b] of pairs){
@@ -111,7 +121,7 @@
    if(!moved)break;
   }
   for(const p of Object.values(coords))for(let i=0;i<2;i++)p[i]=+p[i].toFixed(3);
-  return {point:city=>coords[city.id],hitPolygon:layout(coords).hitPolygon};
+  return {point:city=>coords[city.id],spacing,hitPolygon:layout(coords).hitPolygon};
 
  }
  const drawn=new Map();
