@@ -162,20 +162,28 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
 .court-scroll{display:flex;flex-direction:column}
 .court-chapters{display:flex;flex-direction:column;position:relative;overflow:auto;gap:10px;padding:3px;scrollbar-width:thin;flex:1;min-height:0}
 #inspector button.court-chapter{
- height:max(85px,calc((100% - 40px)/5));flex:none;position:relative;display:grid;grid-template-columns:60% 40%;padding:0;
+ height:max(85px,calc((100% - 40px)/5));flex:none;position:relative;display:grid;--scene:60%;grid-template-columns:var(--scene) 1fr;padding:0;
  overflow:hidden;white-space:normal;align-items:center;background:#061c1b;border:1px solid #96794d;border-radius:0;
  color:var(--ivory);text-align:left;font:700 clamp(15px,1.32vw,28px)/1.22 var(--ui)
 }
 #inspector button.court-chapter[aria-pressed=true],#inspector button.court-chapter:hover{
  background:#113530;border-color:#ffdc8e;box-shadow:0 0 0 2px #d4a74f,0 0 12px #ffcb6266;z-index:1
 }
-.court-chapter img,.court-chapter i{position:absolute;inset:0;width:72%;height:100%;object-fit:cover;object-position:77% center;mask-image:linear-gradient(90deg,#000 65%,transparent)}
+/* The history plates reserve their left third for the cover logo. Crop
+   that margin inside the card, fading only where the date begins. */
+.court-chapter img,.court-chapter i{
+ position:absolute;inset:0 auto 0 -31%;width:calc(var(--scene) + 36%);height:100%;
+ object-fit:cover;object-position:90% center;mask-image:linear-gradient(90deg,#000 82%,transparent)
+}
 .court-chapter i{background:linear-gradient(45deg,#783926,#aa7844)}
 .court-chapter>span{grid-column:2;position:relative;padding-right:5px;overflow-wrap:anywhere;text-wrap:balance}
 .court-chapter b{display:block;width:100%;font:600 1.05em var(--ui);color:#f9cf7f;border-bottom:1px solid #a38550;margin-bottom:5px;padding-bottom:3px}
 .court-scenes{display:flex;gap:6px;overflow:auto;scrollbar-width:thin}
 #inspector .court-scenes :is(#scenario-cover,.scenario-scene){display:block;flex:1;height:64px;min-width:68px;width:auto;margin:0;border:1px solid #a08652;position:relative;overflow:hidden;padding:0;background:#051c19}
-#inspector .court-scenes button img{display:block;width:100%;height:100%;object-fit:cover}
+#inspector .court-scenes button img{
+ display:block;position:absolute;inset:0 0 auto auto;width:144%;height:100%;
+ object-fit:cover;object-position:right 35%
+}
 #inspector .court-scenes button>span{
  display:block;position:absolute;inset:auto 0 0;padding:4px 2px;color:#ffe5b2;background:#031514de;
  font:600 12px/1.3 var(--ui);letter-spacing:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
@@ -290,7 +298,10 @@ body #map-dock .map-zoom-controls output,body #map-dock .map-date,body #map-dock
 }
 .journal-date{white-space:nowrap;font-family:var(--ui)}
 #journal .journal-date{margin-inline-end:1em}
-.journal-text,.rules-body p,#journal .dialogue-turn>span{font-family:var(--prose)}
+.journal-text,.rules-body :is(p,li),#journal .dialogue-turn>span,
+.scenario-notes :is(p,li),.difficulty-notes p,.seed-settings p,.library-entry-summary p{
+ font-family:var(--prose);font-synthesis:none
+}
 body #dialog[open]:has(.journal-history){
  width:min(1060px,96vw);height:min(790px,88dvh);max-width:96vw;
  display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
@@ -465,9 +476,8 @@ body[data-map-screen] #inspector.setup-menu{background:#041c1a}
  .court-chapters{flex:0 0 90px;flex-direction:row}
  #inspector button.court-chapter{width:207px;height:78px}
  #inspector.setup-menu button.court-chapter:lang(ja){
-  grid-template-columns:49% 51%;font-size:15px;
+  --scene:49%;font-size:15px;
   & b{white-space:nowrap;font-size:14px;margin-bottom:3px}
-  & img{width:60%;mask-image:linear-gradient(90deg,#000 58%,transparent 90%)}
  }
  #inspector #setup-summary .setup-ruler-portrait{height:clamp(140px,53vw,300px)}
 }
@@ -522,9 +532,9 @@ body #map-menu.topbar :is(button,summary):not(:hover),body #map-dock.map-dock :i
 body #map-dock.map-dock,body #map-menu.topbar .journal{background:var(--lacquer)}
 body #map-dock.map-dock :is(button.selected,button[aria-pressed=true],button:hover:enabled){color:#282114;background:var(--leaf)}
 body #map-menu.topbar #court-back{
- font:700 clamp(18px,1.9vw,32px)/1.12 var(--ui);letter-spacing:.09em;
+ font:700 clamp(18px,2.12vw,36px)/1.08 var(--ui);letter-spacing:.09em;
  min-width:clamp(76px,7.9vw,132px);min-height:clamp(40px,2.75vw,46px);
- padding:4px .65em;white-space:nowrap
+ padding:3px .53em;white-space:nowrap
 }
 #court-era>strong::after,.setup-summary-copy strong::after{
  content:attr(data-seal);display:inline-block;flex:none;vertical-align:middle;white-space:nowrap;
@@ -562,7 +572,7 @@ body #map-menu.topbar #court-back{
  font-size:clamp(16px,1.4vw,29px)
 }
 #inspector.setup-menu>.setup-fields select{font-size:clamp(16px,1.2vw,24px)}
-#inspector.setup-menu>.actions #begin{font-size:clamp(20px,2.05vw,40px);min-height:48px}
+#inspector.setup-menu>.actions #begin{font-size:clamp(20px,2.3vw,40px);min-height:48px}
 #inspector.setup-menu>.actions #begin-observation{order:1}
 #inspector.setup-menu>.actions #cancel-setup{font-size:15px}
 @media(min-width:1001px) and (min-height:541px){
@@ -615,7 +625,6 @@ body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
  }
 }
 @media(min-width:1001px){
- #inspector .court-chapter img{width:97%;left:-25%;object-position:85% center;mask-image:linear-gradient(90deg,#000 77%,transparent)}
  #inspector .setup-summary-copy strong{font-size:clamp(28px,min(3vw,4.6vh),54px)}
  #inspector.setup-menu>.actions #cancel-setup{font-size:clamp(13px,.93vw,17px);text-wrap:balance}
 }
@@ -826,10 +835,9 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
  }
  #court-era>strong{font-size:clamp(32px,3vw,54px);line-height:1.1}
  #inspector.setup-menu button.court-chapter{
-  font-size:clamp(18px,min(1.61vw,3vh),30px);grid-template-columns:57% 43%;
+  font-size:clamp(18px,min(1.61vw,3vh),30px);--scene:57%;
   background-color:#051e1c
  }
- #inspector .court-chapter img{width:93%;left:-25%;mask-image:linear-gradient(90deg,#000 78%,transparent)}
  #inspector .court-chapter[aria-pressed=true]{outline:2px solid #f8dd8d;outline-offset:-3px}
  #inspector.setup-menu .court-chapter b{font-weight:500;margin-bottom:.2em}
  #inspector.setup-menu>.setup-fields{justify-content:space-evenly;gap:0}
@@ -1153,7 +1161,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible){
   --plate:url("assets/controls/main-selected.svg")
  }
- body #inspector.setup-menu>.actions #begin{--plate:url("assets/controls/start-selected.svg");--foil:none}
+ body #inspector.setup-menu>.actions #begin{--plate:url("assets/controls/start-selected.svg");--foil:none;--plate-ink:#100d05}
  body #inspector #city-command-footer #end-turn{--plate:url("assets/controls/turn-selected.svg")}
  body #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
  body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible),
@@ -1164,7 +1172,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
     var(--foil,url("assets/controls/hammered.png")) center / 100% 100% no-repeat border-box;
   background-blend-mode:normal;
   position:relative;isolation:isolate;
-  color:#211604;text-shadow:0 1px 1px #fff9;
+  color:var(--plate-ink,#211604);text-shadow:0 1px 1px #fff9;
   box-shadow:0 4px 10px #000b;outline:0 none
  }
  /* Keep the engraving square when the turn plate spans the inspector. */
@@ -1246,7 +1254,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 @media(min-width:1350px) and (min-height:801px){
  body #inspector.setup-menu>.setup-fields label.field select{
   min-width:clamp(144px,10.7vw,199px);height:clamp(44px,3.1vw,54px);
-  font-size:clamp(24px,1.83vw,35px)
+  font-size:clamp(24px,2vw,36px)
  }
 }
 
@@ -1274,19 +1282,18 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
    padding:calc(10px + .64vh) 2.56vw 10px .95vw;min-height:clamp(82px,10.6vh,116px);
    & button{height:clamp(53px,min(4.2vw,8vh),88px)}
    & #begin:not([hidden]){
-    flex:0 0 min(20.28vw,425px);font-size:min(2.58vw,4.5vh,52px);
-    letter-spacing:.04em;line-height:1.1;padding:0 .3em;white-space:nowrap
+    flex:0 0 min(20.28vw,425px);font-size:min(2.72vw,4.8vh,54px);
+    letter-spacing:0;line-height:1.1;padding:0 .3em;white-space:nowrap
    }
    & #begin:lang(ja),&:has(#cancel-setup) #begin{font-size:min(1.84vw,3.45vh,37px)}
    & #begin-observation,& #cancel-setup{flex:1 1 0;font-size:clamp(16px,1.14vw,23px);line-height:1.25}
   }
  }
  body:not([data-map-screen]) #inspector.setup-menu .court-chapter{
-  height:max(95px,calc((100% - 30px)/4));grid-template-columns:61% 39%;
+  height:max(95px,calc((100% - 30px)/4));--scene:61%;
   font-size:clamp(21px,min(1.72vw,3.1vh),32px);
   scroll-snap-align:start;
   & b:has(small){font-size:.84em}
-  & img{left:0;width:61%;mask-image:linear-gradient(90deg,transparent,#000 29%);object-position:65% 50%}
   &>span{padding-inline:.34em}
   & b{letter-spacing:0;white-space:nowrap;font-size:.94em}
  }

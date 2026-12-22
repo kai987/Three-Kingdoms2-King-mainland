@@ -1,0 +1,70 @@
+基線 ef9a6b8c46d6cf8cd0d84aa9c2fb7f483b1a40b7，原稿 176 × 41，修改前 169 × 40。
+首輪 47.05 px 的實機字面 183 × 44，偏大。原始三份字型、字庫、語系及 Web 測試如下。
+build/ui44/delivery/TW-Kai.ttf: OK
+build/ui31/fonts/YujiSyuku-Regular.ttf: OK
+build/ui31/fonts/LXGWWenKaiTC-Medium.ttf: OK
+Corpus SHA-256 2f598e9ca00a6f73da7323791e1b82438c5e47643045e4b27f3cc9ae1ad1da25
+3859 required code points, 603 original, 3258 added, 0 missing
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+i18n runtime: 63 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed
+..............................................
+----------------------------------------------------------------------
+Ran 46 tests in 55.632s
+
+OK
+末輪只修正主按鈕字級及限定墨色變數作用範圍。以此版重新驗證五組畫面。
+{"output": "build/web", "files": 5768, "bytes": 818935963, "commit": "ef9a6b8c46d6cf8cd0d84aa9c2fb7f483b1a40b7", "content_sha256": "a831f255a391d87934370e60af8b6f28e1a9257f7ab216092cc9285f5f6c7a30"}
+{
+  lang: 'zh-Hant',
+  mobile: true,
+  cards: 30,
+  first: [ 0.3178245335450576, 10.25, 0 ],
+  primary: [ 20, 0 ]
+}
+{ ink: [ 175, 43 ] }
+{
+  lang: 'zh-Hant',
+  mobile: false,
+  cards: 30,
+  first: [ 0.31699754359118915, 20, 0 ],
+  primary: [ 45.168, 0 ]
+}
+{
+  lang: 'ja',
+  mobile: false,
+  cards: 30,
+  first: [ 0.31699754359118915, 20, 0 ],
+  primary: [ 30.7648, 0 ]
+}
+{ mobile: false, notes: 32 }
+{
+  lang: 'ja',
+  mobile: true,
+  cards: 30,
+  first: [ 0.3589490674318508, 10.265625, 0 ],
+  primary: [ 20, 0 ]
+}
+  ✓  1 [desktop-chromium] › docs/verification/court-plates/plates.spec.mjs:3:1 › scenario artwork, primary plate and campaign notes (12.9s)
+{ mobile: true, notes: 32 }
+  ✓  2 [touch-chromium] › docs/verification/court-plates/plates.spec.mjs:3:1 › scenario artwork, primary plate and campaign notes (14.5s)
+
+  2 passed (15.6s)
+build/plates/final-court-alignment.log
+  2 passed (22.1s)
+build/plates/final-court-d.log
+  2 passed (14.4s)
+build/plates/final-court-kai.log
+  2 passed (13.1s)
+build/plates/final-court-menu-v2.log
+  1 passed (15.3s)
+另測 UI 2.2 舊分隔線條件。桌面與觸控各一例，兩版均在舊條件停止。
+build/plates/original.log:    Expected: "16px"
+build/plates/original.log:    Received: "382.078px"
+build/plates/original.log:    Expected: "13.125px"
+build/plates/original.log:    Received: "313.438px"
+build/plates/original.log:  2 failed
+build/plates/court-controls.log:    Expected: "16px"
+build/plates/court-controls.log:    Received: "382.078px"
+build/plates/court-controls.log:    Expected: "13.125px"
+build/plates/court-controls.log:    Received: "313.438px"
+build/plates/court-controls.log:  2 failed

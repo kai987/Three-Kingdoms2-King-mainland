@@ -13,7 +13,7 @@ const lang = env.window.GameI18n;
 lang.ready.then(()=>{
   const chars = new Set(execFileSync(process.execPath, [__dirname+'/coverage.cjs'], {encoding:'utf8'}));
   const chunks = new Set();
-  for (const glob of ['game/index.html','game/*.{css,js}','game/config/*.json','game/assets/*.json','game/data/*/*.json',
+  for (const glob of ['game/index.html','game/*.{css,js}','game/config/**/*.json','game/assets/*.json','game/data/*/*.json',
                        'game/locales/*-ja.json','source/remake/**/*.py']) {
     for (const path of fs.globSync(glob)) {
       for (const part of fs.readFileSync(path,'utf8').match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff01-\uff60]+/gu)||[]) chunks.add(part);
