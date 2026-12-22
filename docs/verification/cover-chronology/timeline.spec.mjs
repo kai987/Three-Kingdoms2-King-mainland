@@ -16,7 +16,7 @@ const landmarks={
  'winter-beacon':[[1394,130],[762,505],[898,243]],
  'river-dusk':[[1307,207],[804,320],[807,549],[1485,30],[1595,130]],
  '217-07':[[1042,460],[1099,477],[1163,511],[1420,461],[1498,489],[1315,222],[1221,800],[800,355],[828,391],[1008,545],[1061,599]],
- 'red-fleet':[[1220,141],[679,519],[1612,49]]
+ 'red-fleet':[[1116,216],[759,411],[1517,93]]
 };
 
 for(const lang of ['zh-Hant','ja']){
@@ -71,10 +71,14 @@ for(const lang of ['zh-Hant','ja']){
      return [left,top,width,height];
     });
     return {key:new URL(img.src).pathname.split('/').pop().split('.')[0],title:caption.textContent,controls,hidden,
+     pixels:[img.naturalWidth,img.naturalHeight],
      overflow:caption.scrollWidth>caption.clientWidth+1||caption.scrollHeight>caption.clientHeight+1};
    },landmarks[key]||[]);
    rows.push(row);
    expect(row.key).toBe(key);
+   if(key==='red-fleet'||key==='baima'){
+    expect(row.pixels).toEqual(info.project.name==='desktop-chromium'?[1672,941]:[3840,2160]);
+   }
    expect(row.title).toBeTruthy();
    expect.soft(row.hidden,key).toEqual([]);
    expect.soft(row.controls,key).toEqual(rows[0].controls);

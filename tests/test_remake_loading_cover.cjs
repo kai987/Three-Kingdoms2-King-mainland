@@ -58,7 +58,8 @@ const classNode=(f,name)=>f.all().find(node=>node.className===name);
 for(const language of ['zh-Hant','ja']){
  const linked=fixture({hash:'#red-fleet',language,paths:true,dpr:2}),picks=[];
  const painting=classNode(linked,'cover-painting');
- assert.match(painting.src,/assets\/court\/red-cliffs\.webp$/);
+ assert.match(painting.src,/assets\/loading\/4k\/red-fleet\.webp$/);
+ assert.match(classNode(fixture({hash:'#red-fleet',language,paths:true,dpr:1}),'cover-painting').src,/assets\/court\/red-cliffs\.webp$/);
  assert.match(classNode(linked,'loading-cover-scenario').textContent,/周瑜/);
  linked.window.GameLoadingCover.setScenarios([{id:'mainland208-10'}],(...pair)=>picks.push(pair));
  linked.window.setTimeout=()=>assert.fail('A pinned menu must not rotate');

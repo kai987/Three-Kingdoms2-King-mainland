@@ -170,7 +170,7 @@
   nav.actions.tap=e=>{
    // The district itself is an exact touch target, even at overview zoom.
    if(svg.hasAttribute?.('data-districts'))return;
-   if(e.target.closest('[data-map-wharf],[data-city-label],[data-road-sign],[data-disaster-city],[data-field-unit]'))return;
+   if(e.target.closest('.selectable-realm,[data-map-wharf],[data-city-label],[data-road-sign],[data-disaster-city],[data-field-unit]'))return;
    const rect=svg.getBoundingClientRect(),box=svg.viewBox.baseVal;
    const scale=rect.width/box.width;
    if(scale*42>=38)return;

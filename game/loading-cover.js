@@ -150,8 +150,8 @@
  function loadPainting(node,row){
   const width=Math.max(root.innerWidth||0,(root.innerHeight||0)*16/9)*(root.devicePixelRatio||1);
   const detailed=width>1800&&!root.navigator?.connection?.saveData;
-  const url=row===pinned?asset('/assets/court/red-cliffs.webp'):
-   (row.refined||row===initial[0])&&detailed?row.large:row.refined||row.url;
+  const url=row===pinned&&!detailed?asset('/assets/court/red-cliffs.webp'):
+   (row.refined||row===initial[0]||row.key==='baima')&&detailed?row.large:row.refined||row.url;
   if(url!==row.url)node.originalArt=row.url;
   node.src=url;
  }

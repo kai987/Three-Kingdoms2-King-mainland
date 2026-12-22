@@ -1,0 +1,50 @@
+40 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+i18n runtime: 63 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed
+test_event_backdrops_are_shipped_by_both_entry_points (test_remake_web_build.EventSceneStaticBoundaries.test_event_backdrops_are_shipped_by_both_entry_points) ... ok
+test_four_opening_paintings_keep_original_and_offer_uhd (test_remake_web_build.EventSceneStaticBoundaries.test_four_opening_paintings_keep_original_and_offer_uhd) ... ok
+test_historical_covers_have_distinct_previews_and_4k_art_at_both_entry_points (test_remake_web_build.EventSceneStaticBoundaries.test_historical_covers_have_distinct_previews_and_4k_art_at_both_entry_points) ... ok
+test_history_chapter_entries_match_the_rules_and_scene_allowlist (test_remake_web_build.EventSceneStaticBoundaries.test_history_chapter_entries_match_the_rules_and_scene_allowlist) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.634s
+
+OK
+zh-Hant wu 12 孫權 根據地 吳 城池 12 兵士 68,000 糧 673,750 金 18,920 預備兵 10,097 現役 79人 地圖已預覽本劇本歸屬，開始後才建立新戰役。
+[data-chapter="mainland219-07"]>span CourtInscription-Regular 13
+.court-seat STSongti-TC-Bold 4
+.court-cities b STSongti-TC-Regular 2
+.court-resources [data-resource=troops] STSongti-TC-Bold 2, STSongti-TC-Regular 6
+.setup-summary-copy strong CourtMiu-Regular 2, CourtInscription-Regular 2
+zh-Hant wei 65 曹操 根據地 鄴 城池 65 兵士 254,000 糧 2,871,080 金 79,729 預備兵 62,472 現役 171人 地圖已預覽本劇本歸屬，開始後才建立新戰役。
+zh-Hant wu 12 孫權 根據地 吳 城池 12 兵士 68,000 糧 673,750 金 18,920 預備兵 10,097 現役 79人 地圖已預覽本劇本歸屬，開始後才建立新戰役。
+zh-Hant wei 65 曹操 根據地 鄴 城池 65 兵士 254,000 糧 2,871,080 金 79,729 預備兵 62,472 現役 171人 地圖已預覽本劇本歸屬，開始後才建立新戰役。
+ja wu 12 孫権 本拠 呉 都市 12 兵士 68,000 糧 673,750 金 18,920 予備兵 10,097 現役 79人 開始時の所属を表示中です。確定すると新しく開始します。
+ja wei 65 曹操 本拠 鄴 都市 65 兵士 254,000 糧 2,871,080 金 79,729 予備兵 62,472 現役 171人 開始時の所属を表示中です。確定すると新しく開始します。
+ja wu 12 孫権 本拠 呉 都市 12 兵士 68,000 糧 673,750 金 18,920 予備兵 10,097 現役 79人 開始時の所属を表示中です。確定すると新しく開始します。
+ja wei 65 曹操 本拠 鄴 都市 65 兵士 254,000 糧 2,871,080 金 79,729 予備兵 62,472 現役 171人 開始時の所属を表示中です。確定すると新しく開始します。
+zh-Hant 1672 941 200年・白馬之戰，萬眾取首 1672x941 -> mainland200-01/wei -> 3840x2160 OK
+ja 390 844 200年・白馬の戦い、関羽が顔良の首を取る 1672x941 -> mainland200-01/wei -> 3840x2160 OK
+Kai 1372 characters
+Inscription 603 characters
+Kai 1370 required code points, 1371 matching non-space entries
+Inscription 22 required code points, 602 matching non-space entries
+十月上 matched reviewed outlines
+  ✓  3 [touch-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls zh-Hant (18.5s)
+  ✓  1 [desktop-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls zh-Hant (19.2s)
+  ✓  2 [wide-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls zh-Hant (20.9s)
+  ✓  4 [touch-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls ja (16.1s)
+  ✓  5 [desktop-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls ja (15.5s)
+  ✓  6 [wide-chromium] › docs/verification/cover-chronology/timeline.spec.mjs:23:2 › Chronological cycle and fixed controls ja (14.5s)
+  6 passed (36.9s)
+ja-desktop-chromium 41 matched including wrap, geometry or crop mismatches 35 -> 0
+ja-touch-chromium 41 matched including wrap, geometry or crop mismatches 2 -> 0
+ja-wide-chromium 41 matched including wrap, geometry or crop mismatches 35 -> 0
+zh-Hant-desktop-chromium 41 matched including wrap, geometry or crop mismatches 33 -> 0
+zh-Hant-touch-chromium 41 matched including wrap, geometry or crop mismatches 2 -> 0
+zh-Hant-wide-chromium 41 matched including wrap, geometry or crop mismatches 32 -> 0

@@ -851,11 +851,11 @@ function scrollOfYears(rows,selected){
  return rows.map(row=>{
   const related=row.main_scenario?.fictional&&alternatePaintings[row.id];
   const art=globalThis.GameLoadingCover?.openingArt?.(related?{id:'mainland'+related}:row);
-  const label=row.main_scenario?.title||row.title.split(' · ').at(-1);
   const caption=row.main_scenario?.title_i18n;
+  const label=GameI18n.traditional(caption?.['zh-Hant']||row.main_scenario?.title||row.title.split(' · ').at(-1));
   return `<button type="button" class="court-chapter" data-chapter="${escapeHtml(row.id)}" aria-pressed="${row.id===selected}">
    ${art?`<img loading="lazy" alt="" src="${escapeHtml(art.url)}">`:'<i aria-hidden="true"></i>'}
-   <span><b>${related?'<small>IF</small> ':''}${row.year} · ${String(row.month).padStart(2,'0')}</b>${caption?.ja?battleText(caption['zh-Hant']||label,caption.ja):escapeHtml(label)}</span></button>`;
+   <span><b>${related?'<small>IF</small> ':''}${row.year} · ${String(row.month).padStart(2,'0')}</b>${caption?.ja?battleText(label,caption.ja):escapeHtml(label)}</span></button>`;
  }).join('');
 }
 
@@ -1012,7 +1012,8 @@ function selectFaction(){
    }
   };
   search.oninput=()=>{
-   const term=search.value.trim().toLowerCase().replace(/扶[余餘]/g,'夫餘');
+   const query=search.value.trim().toLowerCase();
+   const term=(GameI18n.locale==='zh-Hant'?GameI18n.traditional(query):query).replace(/扶[余餘]/g,'夫餘');
    let count=0;
    for(const node of document.querySelectorAll('.choice-list .faction-choice')){
     const text=node.querySelector('.faction-choice-heading').textContent.toLowerCase();
@@ -1439,7 +1440,7 @@ function districtToolbar(count){
    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>
    ${battleText('區域地圖','地域図')}
   </button>
-  <div id="district-intro">${battleText('金線為州界，點選郡縣查看面積','金線は州界。郡県を選択して面積を表示')}<span class="district-count">${battleText(count+' 個區域',count+' 地域')}</span></div>
+  <div id="district-intro">${battleText('點選領地切換勢力，開啟區域地圖查看面積','領地を選んで勢力を切替。地域図で面積を表示')}<span class="district-count">${battleText(count+' 個區域',count+' 地域')}</span></div>
   <div id="district-detail" role="status" hidden>
    <svg id="district-shape" width="44" height="32" aria-hidden="true"><path/></svg>
    <strong id="district-name"></strong>
@@ -1454,6 +1455,23 @@ function districtToolbar(count){
 function bindDistrictPreview(preview,active,world){
  const svg=$('#world-map'),layer=$('#district-layer'),button=$('#map-districts');
  const detail=$('#district-detail'),jump=$('#city-jump'),shape=$('#district-shape');
+ // The realm groups can be reused after a change of ruler. Bind once per
+ // group, reading ownership from this opening, never from the active save.
+ const playable=new Set(preview.factions.map(f=>f.id));
+ for(const group of [$('#realm-areas'),$('#realm-marks')]){
+  for(const node of group.querySelectorAll('[data-territory],[data-realm-title]')){
+   const owner=node.dataset.faction||node.dataset.realmTitle;
+   node.classList.toggle('selectable-realm',playable.has(owner));
+   node.classList.toggle('selected-realm',owner===preview.faction);
+  }
+  group.onclick=e=>{
+   if(busy||preview.district||mapNavigation.shouldSuppressClick(e))return;
+   const row=e.target.closest('.selectable-realm')?.dataset;
+   if(!row)return;
+   const id=row.territory;
+   if(setPreviewFaction(id?preview.initial_owners[id]:row.realmTitle,id,true))renderMap();
+  };
+ }
  let current;
  function prepare(){
   if(layer.firstElementChild)return true;
@@ -1480,10 +1498,11 @@ function bindDistrictPreview(preview,active,world){
   $('#district-name').textContent=(province?province+' · ':'')+cityName(id);
   $('#district-value').textContent=Number(path.dataset.area).toLocaleString('en-US');
  }
- function select(id){
+ function select(id,fromMap=true){
   preview.district=id;
   jump.value=id;
   display(id);
+  if(fromMap&&setPreviewFaction(preview.initial_owners[id],id,true))renderMap();
  }
  function toggle(enabled){
   if(enabled&&!prepare()){button.disabled=true;return;}
@@ -1491,7 +1510,7 @@ function bindDistrictPreview(preview,active,world){
   button.setAttribute('aria-pressed',String(enabled));
   $('#district-intro').hidden=enabled;
   detail.hidden=!enabled;
-  if(enabled)select(preview.district||preview.focus);
+  if(enabled)select(preview.district||preview.focus,false);
   else{preview.district=null;jump.value=preview.focus;}
  }
  button.onclick=()=>{if(!busy)toggle(!preview.district);};
