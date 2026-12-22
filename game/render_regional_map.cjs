@@ -22,7 +22,7 @@ require('./map-geography.js');
 
 // Keep the same two-pixel world grid as the realm layer. Use the compiled
 // hydrography, including replacements for the retired river corridors.
-async function paint({grid, land, valleys, levels, ridges, geography, additions, detail=false}) {
+async function paint({grid, land, valleys, woodlands, levels, ridges, geography, additions, detail=false}) {
   const {width:w, height:h, step} = grid;
   const wide = !!geography.extent;
   const W = w*step, H = h*step, scale = detail ? 8 : wide ? 3 : 4;
@@ -108,6 +108,18 @@ async function paint({grid, land, valleys, levels, ridges, geography, additions,
       const core=sea ? .80 : .52;
       smooth[i]=mask[i]?Math.max(core,curve):Math.min(-.88,curve);
     }
+    // A narrow, sign-preserving pass rounds raster stair steps in the
+    // close view. Every surveyed cell retains its original classification.
+    if(detail){
+      const softened=smooth.slice();
+      for(let i=w+1;i<n-w-1;i++){
+        if(Math.abs(smooth[i])>3||i%w===0||i%w===w-1)continue;
+        const avg=(smooth[i]*4+smooth[i-w]+smooth[i+w]+smooth[i-1]+smooth[i+1])/8;
+        const min=sea?.45:.37;
+        softened[i]=mask[i]?Math.max(min,avg):Math.min(-min,avg);
+      }
+      return softened;
+    }
     return smooth;
   }
   const coast=field(ocean), channels=field(river);
@@ -175,7 +187,7 @@ async function paint({grid, land, valleys, levels, ridges, geography, additions,
     const delta=(elevation(x+2,y)-elevation(x-2,y))*.64+(elevation(x,y+2)-elevation(x,y-2))*.43;
     const plateau=loess(west,north,z);
     const slope=clamp((rise-100)/560+broken*.25);
-    let base=0,extra=5,k=slope;
+    let base=0,extra=west>393&&north>=176?3:5,k=slope;
     if(wide&&z>3030&&west<490){
       base=5;extra=6;k=clamp((z-3030)/1160);
     }else if(wide&&west<480+noise(x/110,y/84)*138&&north<232+wet*58){
@@ -227,7 +239,7 @@ async function paint({grid, land, valleys, levels, ridges, geography, additions,
     if(monsoon>0){
       paddy[p]=monsoon*clamp((235-z)/180);
       if(z<160){base=0;extra=4;k=mix(k,clamp(.14+z/240+wet*.35),monsoon);}
-      else if(monsoon>.5){base=3;extra=5;k=clamp((z-450)/2300);}
+      else if(monsoon>.5){base=3;extra=5;k=clamp((z-1500)/2000);}
     }
     // The two Isan basins are slightly higher than the coastal deltas.
     // Keep their alluvial floors clear and the Phu Phan divide forested.
@@ -347,6 +359,8 @@ async function paint({grid, land, valleys, levels, ridges, geography, additions,
   ctx.putImageData(layer,0,0);
   // Fit overlapping ridge paintings to the high ground, back to front.
   // No summit is placed from the decorative scroll's original geography.
+  const wooded=await texture(woodlands);
+  if(wooded.width!==1536||wooded.height!==1024)throw Error('Unexpected woodland atlas');
   const mountains=await texture(ridges),sites=[],counts=Array(9).fill(0);
   const placed=new Uint8Array(W*H);
   for(const spacing of [48,28]){
@@ -426,9 +440,31 @@ async function paint({grid, land, valleys, levels, ridges, geography, additions,
     ctx.translate(x,y);
     ctx.transform(1,lean??grain(x*2,y)*.23,0,1,0,0);
     if(flip)ctx.scale(-1,1);
+    // Let the vegetation and stone share the same level of detail as the
+    // surrounding canopy. Keep the dry and alpine paintings above tree line.
+    if(kind>=4){
+      const low=kind===7||kind===4;
+      const top=low?580:0,h=low?400:495;
+      const rise=height*(low?.8:1);
+      ctx.drawImage(wooded,0,top,1536,h,-width/2,-rise*.64,width,rise);
+      ctx.restore();
+      continue;
+    }
     ctx.globalAlpha=.88+grain(x,y)*.18;
     const sx=[0,593,1184][kind%3],sy=[44,326,622][Math.floor(kind/3)];
-    ctx.drawImage(mountains,sx,sy,590,224,-width/2,-height*.64,width,height);
+    // Large alpine and loess ranges otherwise stretch the old painting
+    // over twice its native size. Layer smaller spurs around the crest.
+    const span=Math.max(width/74,height/32);
+    if(detail&&span>1){
+      const k=1/span;
+      for(const side of [-1,1]){
+        ctx.save();
+        ctx.scale(side,1);
+        ctx.drawImage(mountains,sx,sy,590,224,width*(.5-k),-height*.53*k,width*k,height*k);
+        ctx.restore();
+      }
+      ctx.drawImage(mountains,sx,sy,590,224,-width*k/2,-height*.64*k,width*k,height*k);
+    }else ctx.drawImage(mountains,sx,sy,590,224,-width/2,-height*.64,width,height);
     ctx.restore();
   }
   // Inside the campaign, evaluate the original signed fields directly at
@@ -505,16 +541,35 @@ async function paint({grid, land, valleys, levels, ridges, geography, additions,
       }
       if (r>-1.55 && d<=0) {
         const channel = r+.32*fine+.06*speckle+.45*noise(x/17,y/13);
+        if(detail){
+          // Vary the margin only. Sub-pixel erosion never moves the surveyed
+          // water centre or any bridge, and uses continuous master coordinates.
+          const rock=noise(x*1.38,y*1.76),scree=noise(x*.66,y*.82);
+          const rough=.52*fine+.38*noise(x/8,y/5)+.37*rock+.48*scree+.12*speckle;
+          const lip=r+Math.max(-.34,Math.min(.34,rough))*clamp(1-Math.abs(r)*.8);
+          const water=clamp(.5+lip*3.8),deep=clamp(lip*.72);
+          const stone=clamp(1-Math.abs(lip+.35)*1.75)*clamp(.72+scree+rock);
+          const shade=clamp(1-Math.abs(lip+.07)*5.5)*42;
+          const light=stone*(rock*102+speckle*36+fine*35)-shade;
+          const wave=noise(x*.58,y*3.1+fine+scree*.34);
+          const foam=clamp(1-Math.abs(lip-.21)*4)*clamp(.45+wave+rock);
+          const wash=current(i,j)*.87+wave*17+foam*72+clamp((wave-.3)*10)*30
+            +speckle*5+noise(x/8,y/5)*25+fine*12;
+          rgb[k]=mix(mix(rgb[k],171,stone)+light,57-37*deep+wash*.87,water);
+          rgb[k+1]=mix(mix(rgb[k+1],151,stone)+light,123-51*deep+wash,water);
+          rgb[k+2]=mix(mix(rgb[k+2],107,stone)+light,136-47*deep+wash,water);
+          continue;
+        }
         const water=clamp((channel+.28)*1.92);
         const bank=clamp(1-Math.abs(channel+.64)*1.1)*.56;
         const wave=noise(x/2,y*2.7+fine),glint=clamp((wave-.31)*9);
         const v=3*speckle+9*fine+15*noise(x/14,y/8)+13*wave+26*glint+current(i,j)*.42;
         const deep=clamp((channel-.45)/1.92);
-        rgb[k]=mix(mix(rgb[k],184,bank),detail?54-29*deep:29+deep,water)+v;
-        rgb[k+1]=mix(mix(rgb[k+1],185,bank),detail?126-46*deep:144-51*deep,water)+v;
+        rgb[k]=mix(mix(rgb[k],184,bank),29+deep,water)+v;
+        rgb[k+1]=mix(mix(rgb[k+1],185,bank),144-51*deep,water)+v;
         // Keep a cool bias on narrow streams next to ochre banks under
         // WebP chroma subsampling.
-        rgb[k+2]=mix(mix(rgb[k+2],154,bank),detail?150-54*deep:209-86*deep,water)+v;
+        rgb[k+2]=mix(mix(rgb[k+2],154,bank),209-86*deep,water)+v;
       }
     }
   }
@@ -538,9 +593,9 @@ async function paint({grid, land, valleys, levels, ridges, geography, additions,
 // let the browser mipmap each tiny town without borrowing its neighbours.
 async function towns(source){
   const img=new Image();img.src=source;await img.decode();
-  if(img.width!==1254||img.height!==1254)throw Error('Unexpected town sheet');
-  const rects={normal:[68,160,488,315],large:[638,80,600,446],
-    giant:[2,713,624,458],outpost:[688,765,504,352]};
+  if(img.width!==1774||img.height!==887)throw Error('Unexpected town sheet');
+  const rects={normal:[40,75,820,335],large:[905,10,862,416],
+    giant:[0,431,888,450],outpost:[906,488,860,390]};
   const result={};
   for(const [city,[x,y,w,h]] of Object.entries(rects)){
     const paper=document.createElement('canvas');

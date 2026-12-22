@@ -1010,7 +1010,15 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  await opening(page);await page.locator('#scenario').selectOption('mainland207-09');await page.locator('input[name=faction][value=shu]').check();
  // Check the new default first. The channel samples below use campaign projection coordinates.
  await expect(page.locator('#world-map #map-landscape > image')).toHaveAttribute('href',/map-wide-autumn[.]webp[?]v=[a-f0-9]{64}$/);
+ const wash=page.locator('#map-realm-colour');
+ await expect(wash).toHaveAttribute('aria-pressed','true');
+ await wash.click();
+ await expect(page.locator('#realm-areas .realm-tints')).toHaveCSS('opacity','0');
  await page.locator('#map-projection').click();
+ await expect(wash).toHaveAttribute('aria-pressed','false');
+ await expect(page.locator('#realm-areas .realm-tints')).toHaveCSS('opacity','0');
+ await wash.click();
+ await expect(page.locator('#realm-areas .realm-tints')).not.toHaveCSS('opacity','0');
  const portrait=page.locator('#setup-summary .portrait-frame');await portrait.scrollIntoViewIfNeeded();
  const aligned=await page.locator('#setup-summary').evaluate(node=>{const a=node.querySelector('.portrait-frame').getBoundingClientRect(),b=node.querySelector('.setup-summary-copy').getBoundingClientRect();return {portrait:(a.left+a.right)/2,copy:(b.left+b.right)/2,height:a.height,gap:b.top-a.bottom};});
  expect(aligned.height).toBeGreaterThanOrEqual(108);expect(aligned.gap).toBeGreaterThanOrEqual(0);expect(Math.abs(aligned.portrait-aligned.copy)).toBeLessThan(.6);
@@ -1618,6 +1626,15 @@ test('Map 2.1 realm boundaries, capitals and visibility share the campaign camer
  const border=await map.locator('#realm-border').getAttribute('d');
  expect(border.length).toBeGreaterThan(0);
  const viewBox=await map.getAttribute('viewBox');
+ // Hiding the wash leaves the faction borders, headquarters and camera intact.
+ const wash=page.locator('#map-realm-colour');
+ await wash.click();
+ await expect(map.locator('.realm-tints')).toHaveCSS('opacity','0');
+ await expect(marks).toBeVisible();
+ await expect(map.locator('#realm-border')).toHaveAttribute('d',border);
+ await expect(map).toHaveAttribute('viewBox',viewBox);
+ await wash.click();
+ await expect(map.locator('.realm-tints')).not.toHaveCSS('opacity','0');
  await index.click();
  await expect(list.locator('button[data-only=conflict]')).toBeDisabled();
  await expect(list.locator('h3 .realm-banner').first()).toBeVisible();

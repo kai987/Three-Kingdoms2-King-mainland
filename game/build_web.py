@@ -108,7 +108,7 @@ def verify_extent(assets):
     sources = ('build_extent.py', 'render_extent.cjs', 'geographic_grid.py', 'geographic_routes.py',
                'build_geography.py', 'render_regional_map.cjs', 'render_seasons.cjs', 'map-geography.js',
                'config/geographic-216.json', 'map-source/extent-tiles.sha256', 'map-source/geographic-vectors.json',
-               'map-source/regional-land.png', 'map-source/valleys.png', 'map-source/ridges.png')
+               'map-source/regional-land.png', 'map-source/valleys.png', 'map-source/woodlands.png', 'map-source/ridges.png')
     if (record.get('schema') != 'map-extent-v1' or record.get('bounds') != [72, -10, 144, 50]
             or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}
             or record.get('outputs') != {name: sha256(assets.get(name, b'')) for name in EXTENT_MAPS}

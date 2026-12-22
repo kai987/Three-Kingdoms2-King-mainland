@@ -1953,6 +1953,7 @@ function renderMap(){
  // The regional Lambert crop omits most of the frontier. Keep all seats
  // reachable on the complete EQC sheet for the life of a full campaign.
  $('#world-map').toggleAttribute('data-full-world',fullWorld);
+ landscape?.bindColour?.($('#world-map'),$('.projection-tools'));
  if($('#map-projection')){
   $('#map-projection').hidden=fullWorld;
   $('#map-projection').disabled=fullWorld;

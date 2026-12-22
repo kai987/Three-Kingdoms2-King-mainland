@@ -10,7 +10,7 @@ const read=name=>fs.readFileSync(path.join(__dirname,name));
 const inputs=['build_extent.py','render_extent.cjs','geographic_grid.py','geographic_routes.py',
  'build_geography.py','render_regional_map.cjs','render_seasons.cjs','map-geography.js',
  'config/geographic-216.json','map-source/extent-tiles.sha256','map-source/geographic-vectors.json',
- 'map-source/regional-land.png','map-source/valleys.png','map-source/ridges.png'];
+ 'map-source/regional-land.png','map-source/valleys.png', 'map-source/woodlands.png','map-source/ridges.png'];
 
 // Neighbouring tiles overlap by a pixel to avoid hairline gaps on fractional zoom.
 // Sample both projections from one master, at eight pixels per world unit.
@@ -54,7 +54,7 @@ function encodeTile({regional,x,y,w,h}){
   }
  }
  ctx.putImageData(tile,0,0);
- return patch.toDataURL('image/webp',.81).split(',')[1];
+ return patch.toDataURL('image/webp',.86).split(',')[1];
 }
 
 async function main(){
@@ -67,7 +67,7 @@ async function main(){
   const page=await browser.newPage();
   const data=name=>'data:image/png;base64,'+read('map-source/'+name+'.png').toString('base64');
   const sourceArt={grid,levels,geography,additions,
-   land:data('regional-land'),valleys:data('valleys'),ridges:data('ridges')};
+   land:data('regional-land'),valleys:data('valleys'),woodlands:data('woodlands'),ridges:data('ridges')};
   const {webp,preview,...stats}=await page.evaluate(paint,sourceArt);
   const seasons=await page.evaluate(draw,{heights:levels,relief:{...grid,extent:true},additions});
   const files={'assets/map-wide.webp':webp};

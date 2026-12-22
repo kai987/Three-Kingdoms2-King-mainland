@@ -524,7 +524,7 @@
   });
   group.innerHTML=`<defs><pattern id="realm-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
     <rect width="5" height="12" fill="#ff4321" fill-opacity=".74"/><path d="M5 0V12" stroke="#ffdf9f" stroke-width="2"/>
-   </pattern><path id="realm-border" d="${internal}"/></defs>
+   </pattern><path id="realm-border" d="${internal}" vector-effect="non-scaling-stroke"/></defs>
    <g class="realm-tints">${patches.join('')}</g>${hatching.join('')}
    <path class="province-borders" d="${mesh.provincePath}"/>
    <path class="realm-frontier" d="${frontier}"/>

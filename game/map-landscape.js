@@ -53,10 +53,18 @@
  const towns={normal:[29,19],large:[36,27],giant:[42,31],outpost:[32,23]};
  const fortHash=root?.document?.currentScript?.getAttribute('data-forts');
  const fortSuffix=/^[a-f0-9]{64}$/i.test(fortHash||'')?'?v='+fortHash:'';
+ // The same road centre lines carry a sunlit, mottled earth surface in
+ // close view. Keep the pattern in map units so it stays fixed on pan.
+ const earth=`<pattern id="road-earth" patternUnits="userSpaceOnUse" width="8" height="6">
+   <rect width="8" height="6" fill="#cea975" fill-opacity=".93"/>
+   <path d="M0 1L3 0 6 1 8 3 4 2 2 3ZM2 4L5 5 8 4 6 6 3 5Z" fill="#f3d69a"/>
+   <path d="M0 3l2-.2m1 1l.45-.14M5 1h1.4M6 4l.8-.2M1 5l.65.08M3 1.1l.4.1" stroke="#96734e" opacity=".7" stroke-width=".18"/>
+   <path d="M1 2l1.4-.1M3 3h.8M5 4l2 .6M4 1l.7-.2" stroke="#fff0b7" stroke-width=".13"/>
+  </pattern>`;
  const paintings=Object.entries(towns).map(([key,[w,h]])=>{
   const src=asset('fort-'+key+'.webp',fortSuffix);
   return `<g id="fort-${key}">
-   <ellipse cx="0" cy="${h*.21}" rx="${w*.43}" ry="${h*.27}" fill="#35230f" opacity=".44"/>
+   <ellipse cx="0" cy="${h*.235}" rx="${w*.46}" ry="${h*.135}" fill="#231c11" opacity=".48"/>
    <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
    <image class="fort-art" x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
   </g>`;
@@ -64,7 +72,7 @@
  // A lance, a red knot and a gold-edged field with trailing silk.
  // All three views reuse the same cloth. Only the commander's seal varies.
  const cloth='M5.7-25.5C11-27.4 15.5-23.4 21-24.7L20.3-9.3C14.8-8 11-12.1 5.7-10Z';
- const castles=`${paintings}
+ const castles=`${earth}${paintings}
  <g id="castle-outline-pixels" shape-rendering="geometricPrecision" stroke="#361d10" stroke-linejoin="round">
   <path d="M5-4V-28" stroke-width="2.2"/><path d="M5-4V-28" stroke="#efbf69" stroke-width="1"/>
   <path d="M5-32.2L6.55-28.5 5-27 3.45-28.5Z" fill="#ffdf85" stroke-width=".7"/>
@@ -96,7 +104,7 @@
    <use href="#castle-outline-pixels"/><use href="#castle-fill-pixels"/>${insignia(name)}</svg>`;
  }
  function miniature(tier){
-  return tier==='giant'?.86:tier==='large'?.76:.7;
+  return tier==='giant'?.94:tier==='large'?.86:.8;
  }
  function frame(key,x,y){
   const [w,h]=key==='site'?[18,18]:towns[key];
@@ -231,7 +239,34 @@
    layer.append(image);
   }
  }
- const api={detail,season,pigment,project,paint,castles,banner,standard,insignia,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ // A display preference shared by the chooser and the campaign. It must
+ // not reconstruct the realm mesh or touch selection, orders or the camera.
+ const washKey='three-kingdoms-realm-colour';
+ let coloured=true;
+ try{coloured=root?.localStorage?.getItem(washKey)!=='off';}catch{/* Session only. */}
+ function bindColour(svg,tools){
+  if(!svg?.toggleAttribute)return;
+  let button=tools?.querySelector('#map-realm-colour');
+  if(tools&&!button){
+   button=tools.ownerDocument.createElement('button');
+   button.type='button';
+   button.id='map-realm-colour';
+   button.textContent='勢力色';
+   button.setAttribute('aria-controls','realm-areas');
+   tools.prepend(button);
+   button.onclick=()=>{
+    coloured=!coloured;
+    apply();
+    try{root.localStorage.setItem(washKey,coloured?'on':'off');}catch{/* Session only. */}
+   };
+  }
+  function apply(){
+   svg.toggleAttribute('data-no-realm-colour',!coloured);
+   button?.setAttribute('aria-pressed',String(coloured));
+  }
+  apply();
+ }
+ const api={bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

@@ -1,5 +1,7 @@
 # 地形與道路渲染來源
 
+[Map 3.1](../../docs/verification/map-31/) 使用 ImageGen 繪製的兩列林山圖層 `woodlands.png` 與四格城郭 `forts.png`。前者按地勢疊加，後者由 `render_regional_map.cjs` 分格輸出。雪山及旱地仍取自 `ridges.png`。重建全圖、兩種投影的近景圖塊與城郭，執行 `node game/render_extent.cjs build/m31`，輸入格網見該版驗收紀錄。
+
 [Map 2.26 陸路](../../docs/verification/map-226/) 以 geographic-metres.zlib 和 road-relief.zlib 離線調整主圖與全域地圖的道路。更新底層地理後，依序執行 `python3 -B game/build_land_chart.py` 與 `node game/build_map_bridges.cjs --geographic`，再以相同指令加上 `--check` 驗證。全域高程異動時，先用通過 extent.json 摘要檢查的原始格重製 road-relief.zlib。遊戲只載入產生的 land-chart.js 與橋位圖層。
 
 [Map 2.17 廣域圖](../../docs/verification/map-217/) 沿用下方 2.16 的戰役地理資料。先執行 `python3 -B game/build_extent.py build/m217 --fetch`，再執行 `node game/render_extent.cjs build/m217`。離線取樣使用 [182 張高程圖磚](extent-tiles.sha256) 及 [Natural Earth 向量資料](geographic-vectors.json)，背景、四季與遮罩的來源及輸出雜湊見 [extent.json](extent.json)。共用畫筆或地形讀取器有改動時，須一併重建兩種投影的繪製紀錄。遊戲只在切換時請求廣域圖資。
