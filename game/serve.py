@@ -1019,6 +1019,7 @@ def main():
               '/map-road-field.js': ('map-road-field.js', 'text/javascript; charset=utf-8'),
               '/map-bridge-banks.js': ('map-bridge-banks.js', 'text/javascript; charset=utf-8'),
               '/map-bridge-fit.js': ('map-bridge-fit.js', 'text/javascript; charset=utf-8'),
+              '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),
               '/map-road-fit.js': ('map-road-fit.js', 'text/javascript; charset=utf-8'),
               '/map-landscape.js': ('map-landscape.js', 'text/javascript; charset=utf-8'),
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),

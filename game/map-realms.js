@@ -406,7 +406,8 @@
    const districts=extent&&globalThis.GameWorldChart?.districts;
    const cut=districts?sites.findIndex(([id])=>districts[id]):-1;
    const core=cut<0?sites:sites.slice(0,cut);
-   const survey=extent?core.map(([id])=>[id,...globalThis.GameMapGeography.cities[id]]):core;
+   const regional=globalThis.GameMapRegistration?.regional??globalThis.GameMapGeography?.cities;
+   const survey=extent?core.map(([id])=>[id,...regional[id]]):core;
    const signature=JSON.stringify(survey);
    if(signature!==key){
     const zones=partition(grid,survey,surveyHints(grid,survey));

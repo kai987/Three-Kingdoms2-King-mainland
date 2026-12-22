@@ -1569,6 +1569,9 @@ function renderMap(){
  const date={day:1,...(preview||game||view.catalog.scenarios.find(s=>s.id===view.catalog.scenario_id))};
  if(!preview&&view.catalog.canal_paid)date.canalPaid=view.catalog.canal_paid;
  const board=preview?.map_cities||view.catalog.cities;
+ const opening=preview||view.catalog.scenarios?.find(s=>s.id===view.catalog.scenario_id)||
+  {scenario_id:view.catalog.scenario_id,...date};
+ globalThis.GameMapChronology?.select(opening);
  const playable=new Set(preview?.active_cities||view.catalog.active_cities);
  const aliases=(preview||view.catalog).map_names;
  const active=board.filter(c=>playable.has(c.id)).map(c=>aliases?.[c.id]?{...c,name:aliases[c.id]}:c);
@@ -1606,6 +1609,7 @@ function renderMap(){
  const itinerary=missionChart?.itinerary(mission);
  const destination=itinerary?.[visited];
  const sceneKey=mapRenderCache?.key({
+  survey:chart?.epoch,
   embassy:missionChart?[visited,itinerary.length]:null,
   scenario:preview?.id||view.catalog.scenario_id,preview:!!preview,focused,previewFaction:preview?.faction,
   mode:mapMode,fullWorld,labels:cityLabels,locale:GameI18n.locale,date:[date.year,date.month,date.day],world,backgroundHref,
@@ -1692,7 +1696,7 @@ function renderMap(){
   const fit=iconScale===1?'':` transform="translate(${x} ${y}) scale(${iconScale}) translate(${-x} ${-y})"`;
   const pivot=pigment?` class="fort-pivot" style="transform-origin:${x}px ${y}px;--miniature:${landscape.miniature(tier,markers?.spacing?.get(c.id))}"`:'';
   const actionable=mapAction?.targets.includes(c.id);
-  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
+  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))}${chart?.seat?.(c.id)?' · '+escapeHtml(chart.seat(c.id)):''} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
  }).join('');
  const registeredPath=(points,options)=>{
   const d=landMapPath(points,options);
@@ -1863,7 +1867,9 @@ function renderMap(){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
    $('#world-map').dataset.ink=ink;
-   landscape?.prepareRoads?.($('#world-map'));
+   const svg=$('#world-map');
+   if(!svg.querySelector('[data-chibi]'))globalThis.GameMapChronology?.attach(svg,svg.querySelector('#map-detail'));
+   landscape?.prepareRoads?.(svg);
    $('#world-map').style?.setProperty('--bridge-width',Math.max(.85,5.4/scale)+'px');
    $('#world-map').dataset.range=scale>=2.2?'local':scale<1.4?'atlas':'regional';
    if(extent?.active)$('#world-map').style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
@@ -3321,6 +3327,7 @@ function renderTransferSupplyMap(host,result){
   <g data-transfer-supply-layer></g><g class="transfer-supply-pins">${pins}</g>
  </svg>`;
  const svg=host.querySelector('[data-transfer-supply-svg]'),layer=svg.querySelector('[data-transfer-supply-layer]');
+ globalThis.GameMapChronology?.attach(svg,svg.querySelector('image'));
  renderMapMarchRoutes(result,layer,arrowId);
  if(!layer.firstElementChild){host.replaceChildren();return;}
  const bounds=layer.getBBox();

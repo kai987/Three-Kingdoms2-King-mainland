@@ -179,7 +179,16 @@
   const find=q=>dialog.querySelector(q);
   const svg=find('svg'),info=find('#history-info'),theory=find('#history-theory');
   const area=find('#history-region'),list=find('#history-site');
+  const epoch=root.GameMapRegistration?.epoch;
+  const dated=epoch&&root.GameMapChronology?.seats(epoch);
+  root.GameMapChronology?.attach(svg,svg.querySelector(':scope > image'),!view);
   const records=root.GameHistoricalPlaces.map((r,i)=>{
+   const entry=r.region==='C'&&dated?.[r.id];
+   if(entry){
+    const [seat,lon,lat]=entry;
+    r={...r,seat:seat.replace('～',''),source:seat.endsWith('～')?'H?':'H',
+     locality:t('劇本開局 · ','シナリオ開始 · ')+Math.floor(epoch/100)+'年',ll:[lon,lat],dated:true};
+   }
    const [x,y]=project(...r.ll);
    return {...r,x,y,color:placeColor(r,i)};
   });
@@ -212,7 +221,7 @@
     }
    }
    const [lon,lat]=r.ll,code=r.source[0];
-   const source='CA'.includes(r.region)?(code==='P'?t('遊戲代用點','ゲーム上の位置'):
+   const source=r.dated?t('分期參照點','時期別の参考地点'):'CA'.includes(r.region)?(code==='P'?t('遊戲代用點','ゲーム上の位置'):
     names[code]+t(' · 治所約址',' · 治所の概位')):t('區域推定','推定範囲');
    const qualifier=r.source.endsWith('?')?t(' · 存疑',' · 異説あり'):'';
    const province=root.GameMapAdministration.provinces[r.id];

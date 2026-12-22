@@ -28,6 +28,8 @@
   const project=projection==='laea'?root.GameMapExtent.fromBase:null;
   return (x,y)=>{
    if(project)[x,y]=project([x,y]);
+   if(x>1116&&x<1208&&y>354&&y<427.5&&root.GameMapChronology)
+    [x,y]=root.GameMapChronology.inverse(x,y);
    x=Math.floor(x*8);y=Math.floor(y*8);
    if(x<0||y<0||x>=width||y>=height)return false;
    const k=y*width+x;

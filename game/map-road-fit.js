@@ -31,8 +31,13 @@
   const project=projection==='laea'?root.GameMapExtent.fromBase:p=>p;
   function cell(a,b){
    if(a<0||a>=width*2||b<0||b>=height*2)return -1;
+   const id=1+b*width*2+a;
+   if(a>=1116&&a<1208&&b>=354&&b<428&&root.GameMapChronology){
+    const [x,y]=root.GameMapChronology.inverse(a+.5,b+.5);
+    a=Math.floor(x);b=Math.floor(y);
+   }
    const value=cells[(b>>1)*width+(a>>1)];
-   return value<16||value&(1<<((a&1)+2*(b&1)))?1+b*width*2+a:0;
+   return value<16||value&(1<<((a&1)+2*(b&1)))?id:0;
   }
   function water(p){
    const [x,y]=project(p);
@@ -58,7 +63,10 @@
    return (rank||4)*.57+bankPenalty[coast[i]];
   }
   function cost(p){
-   const [x,y]=project(p),u=x/2-.5,v=y/2-.5;
+   let [x,y]=project(p);
+   if(x>1116&&x<1208&&y>354&&y<427.5&&root.GameMapChronology)
+    [x,y]=root.GameMapChronology.inverse(x,y);
+   const u=x/2-.5,v=y/2-.5;
    const a=Math.floor(u),b=Math.floor(v),i=b*width+a;
    if(a<0||b<0||a>=width-1||b>=height-1)return 20;
    const s=u-a,t=v-b;
