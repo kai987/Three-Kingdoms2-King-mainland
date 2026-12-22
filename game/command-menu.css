@@ -86,7 +86,7 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 [data-diplomacy-dialog] .field { min-width: 0; margin: 6px 0; line-height: 1.55; }
 [data-diplomacy-dialog] .field :is(select,input) {
  width: 100%; min-width: 0; min-height: 44px; padding: 6px;
- background: #fffcf5; border: 1px solid #a08653; color: #192b25; font: 16px/1.35 system-ui,sans-serif;
+ background: #fffcf5; border: 1px solid #a08653; color: #192b25; font: 16px/1.35 var(--ui);
 }
 [data-diplomacy-dialog] .trade-fields { margin-top: 10px; border-top: 1px solid #b69962; padding-top: 6px; }
 .trade-unit { align-self: end; margin: 8px 0; padding: 8px 0; }

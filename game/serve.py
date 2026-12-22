@@ -1127,6 +1127,9 @@ def main():
               '/assets/controls/hammered.png': ('assets/controls/hammered.png', 'image/png'),
               '/assets/court-kai.woff': ('assets/court-kai.woff', 'font/woff'),
               '/assets/court-inscription.woff': ('assets/court-inscription.woff', 'font/woff'),
+              '/assets/court-inscription-text.woff2': ('assets/court-inscription-text.woff2', 'font/woff2'),
+              '/assets/court-brush-jp.woff2': ('assets/court-brush-jp.woff2', 'font/woff2'),
+              '/assets/court-reading.woff2': ('assets/court-reading.woff2', 'font/woff2'),
               '/assets/court-miu.woff': ('assets/court-miu.woff', 'font/woff'),
               '/assets/unifont.woff': ('assets/unifont.woff', 'font/woff')}
     static.update(portrait_static_assets())

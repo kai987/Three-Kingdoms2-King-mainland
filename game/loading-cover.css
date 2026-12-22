@@ -57,7 +57,7 @@
 .loading-cover-world-map image{filter:brightness(.62) saturate(.9) sepia(.2)}
 
 /* Chronological paintings. The painting stays behind live, localized controls. */
-.cover-switch{position:absolute;z-index:3;inset:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) auto auto;min-height:40px;padding:6px 16px;border:1px solid #eac98891;background:#091f21df;color:#ffe5ad;font:16px/1.4 'Songti TC','Yu Mincho',serif;cursor:pointer}
+.cover-switch{position:absolute;z-index:3;inset:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) auto auto;min-height:40px;padding:6px 16px;border:1px solid #eac98891;background:#091f21df;color:#ffe5ad;font:16px/1.4 var(--ui);cursor:pointer}
 .cover-switch:hover,.cover-switch:focus-visible{background:#ffdf9f;color:#102324}
 [data-cover=classic] .cover-painting,[data-cover=river] .loading-cover-stage{display:none}
 [data-cover=classic] .loading-cover-shell{padding-top:64px}
@@ -66,7 +66,7 @@
 @media(aspect-ratio > 1/1){
  .cover-switch{right:auto;left:max(18px,env(safe-area-inset-left))}
 }
-#game-loading-cover[data-cover=river]{background:#092220;font-family:'Songti TC','Yu Mincho',serif}
+#game-loading-cover[data-cover=river]{background:#092220;font-family:var(--ui)}
 [data-cover=river]::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#041a1be6,#041b1a91 30%,transparent 65%),linear-gradient(0deg,#0416148c,transparent 35%)}
 [data-cover=river] .loading-cover-shell{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(32px,8vh,102px);width:min(46%,620px);padding:76px 0 38px;margin-left:4vw}
 [data-cover=river] .loading-cover-heading{border:none;padding:0;color:#fff0c8;text-shadow:0 2px 8px #000}
@@ -81,7 +81,7 @@
 [data-cover=river] .loading-cover-description,[data-cover=river][data-phase=ready] .loading-cover-message,[data-cover=river] .loading-cover-audio-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [data-cover=river] .loading-cover-footer{margin:0;border:0;padding:0 16px;min-height:125px;}
 [data-cover=river] .loading-cover-message{color:#ffebba;text-shadow:0 1px 6px #000}
-[data-cover=river] .loading-cover-start{margin:0;min-height:58px;width:min(86%,302px);background:linear-gradient(110deg,#e0ad60,#ffe6ac,#d2994e);color:#341d0b;border:1px solid #4a2b0d;outline:1px solid #f9d394;outline-offset:3px;font:700 22px/1.3 'Songti TC','Yu Mincho',serif;letter-spacing:.22em;text-indent:.22em;padding:8px;box-shadow:0 8px 24px #0007}
+[data-cover=river] .loading-cover-start{margin:0;min-height:58px;width:min(86%,302px);background:linear-gradient(110deg,#e0ad60,#ffe6ac,#d2994e);color:#341d0b;border:1px solid #4a2b0d;outline:1px solid #f9d394;outline-offset:3px;font:700 22px/1.3 var(--ui);letter-spacing:.22em;text-indent:.22em;padding:8px;box-shadow:0 8px 24px #0007}
 [data-cover=river] .loading-cover-audio{margin-top:24px}
 [data-cover=river] .loading-cover-sound{background:#091f21bc;border:1px solid #f1d29077;color:#ffecb9;letter-spacing:.1em;font-family:inherit}
 [data-cover=river] .loading-cover-sound[aria-pressed=true]{color:#181000;background:#f8d878}

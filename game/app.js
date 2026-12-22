@@ -454,7 +454,6 @@ function mapBridgeLayer(layers,complete=[],routes=[]){
  }).join('');
 }
 const mapAccessKey=points=>[points[0].join(','),points.at(-1).join(',')].sort().join(':');
-const displayLog=text=>view.catalog.cities.filter(c=>c.administrative_name!==cityName(c.id)).reduce((s,c)=>s.replaceAll(c.administrative_name,cityName(c.id)),text);
 function notice(text='',error=false){$('#notice').textContent=text;$('#notice').classList.toggle('error',error);if(error)gameAudio.play('error');}
 function clearDialogueFeedback(){dialogueFeedback=null;document.querySelectorAll('[data-command-feedback]').forEach(node=>node.remove());}
 function refreshDialogueFeedback(){
@@ -4045,6 +4044,31 @@ function showOpeningOfficer(officer,{year,month,city,cityName:place,back}){
 }
 function battleText(tc,ja){return `<span data-locale-only="zh-Hant" data-l10n-native="zh-Hant" ${GameI18n.locale==='ja'?'hidden':''}>${escapeHtml(tc)}</span><span data-locale-only="ja" data-l10n-native="ja" ${GameI18n.locale==='ja'?'':'hidden'}>${escapeHtml(ja)}</span>`;}
 function battlePlain(tc,ja){return GameI18n.locale==='ja'?ja:tc;}
+function journalRows(entries){
+ if(!entries.length)return '';
+ // Resolve each city once per rendering, so a new scenario or renamed seat
+ // never reuses another view's labels. Keep the historical replacement order.
+ const changes=[];
+ for(const city of view.catalog.cities){
+  const label=cityName(city.id);
+  if(city.administrative_name&&city.administrative_name!==label)changes.push([city.administrative_name,label]);
+ }
+ return entries.map(entry=>{
+  const line=changes.reduce((s,[before,after])=>s.replaceAll(before,after),entry);
+  const date=/^(\d+年\d+月(?:[上中下]旬)?)　/u.exec(line);
+  const stamp=date?`<span class="journal-date">${escapeHtml(date[1])}</span>`:'';
+  return `<li>${stamp}<span class="journal-text">${escapeHtml(date?line.slice(date[0].length):line)}</span></li>`;
+ }).join('');
+}
+function expandJournal(){
+ if(busy||!view?.game||dialog.open)return;
+ const rows=view.game.log.slice().reverse();
+ const body=rows.length?`<ol class="journal-history" tabindex="0">${journalRows(rows)}</ol>`
+  :`<p class="journal-history" tabindex="0">${battleText('尚無戰報。','報告はまだありません。')}</p>`;
+ openDialog('',body,`<button type="button" data-cancel>${battleText('關閉','閉じる')}</button>`);
+ $('#dialog-title').innerHTML=battleText('戰報','報告')+` <small>${rows.length} ${battleText('則','件')}</small>`;
+ dialog.querySelector('.journal-history').focus({preventScroll:true});
+}
 function battleTactical(){return typeof GameBattleScene==='undefined'?null:GameBattleScene.tacticalView(view);}
 function battlePlacement(){const p=battleTactical()?.placement;return p?.pending?p:null;}
 function placementPoint(){return battleDestination||battlePosition(battlePlacement()?.actor);}
@@ -4343,7 +4367,7 @@ function renderBattle(){
  const labels={victory:own==='attackers'?(coalition?battleText('聯軍獲勝','連合軍の勝利'):'本方胜利'):'本方城池失守',defeat:own==='attackers'?'本方败退':'本方守城成功',retreat:'攻方退却'};
  const claim=coalition&&b.outcome==='victory'?battleClaimant(b):null;
  const captureNotice=claim?`<p data-coalition-captor="${escapeHtml(claim)}">${battleText(`城池由${GameI18n.t(faction(claim),'zh-Hant')}占領。`,`${GameI18n.t(faction(claim),'ja')}が都市を占領します。`)}</p>`:'';
- updateBattleControls(`<h2 class="battle-title">${game.phase==='result'?'战果':battleText('本方行動','自軍の行動')}</h2>${game.phase==='result'?`<p class="outcome">${labels[b.outcome]}</p>${captureNotice}${battleExperienceHtml(view.catalog.battle_experience,{details:true})}<p>接收战果后，兵员、名册与城池资源一起结算。</p>`:`<p class="phase-description">本方${friendly.length}人，对方${hostile.length}人。</p><p class="battle-ap" data-battle-ap="${ownPoints}" data-battle-ap-cap="${ownCap}">${battleText(`共用機動：本方 ${ownPoints}/${ownCap} · 對方 ${foePoints}/${foeCap}`,`共有機動力：自軍 ${ownPoints}/${ownCap}・敵軍 ${foePoints}/${foeCap}`)}</p><p class="battle-selection">${battleText('選擇','選択')}：${actor===null?'—':escapeHtml(name(actor))} → ${target===null?'—':escapeHtml(name(target))}</p>`}${ambushStatus}${movement}<ul class="battle-log">${b.log.slice(-8).map(t=>`<li>${escapeHtml(displayLog(t))}</li>`).join('')}</ul><div class="actions">${game.phase==='result'?'<button id="settle" class="primary">接收战果</button>':`<p class="small battle-action-reason" role="status">${!allowed?escapeHtml(GameI18n.t(battleActionReason('attack'))):battleText('已接觸敵軍，可普通攻擊。','敵に接触しており、通常攻撃できます。')}</p><button id="attack" class="primary" ${!allowed?'disabled':''}>${battleText(`攻擊 · ${board?.attack_cost??'—'}機動`,`攻撃・機動力${board?.attack_cost??'—'}`)}</button>${b.extended?`<div class="action-pair"><button id="tactic" ${!tacticsAllowed?'disabled':''}>${battleText('計略','計略')}</button><button id="duel" ${!duelAllowed?'disabled':''}>${battleText(`單挑 · ${board?.duel_cost??'—'}機動`,`一騎討ち・機動力${board?.duel_cost??'—'}`)}</button></div>`:''}<div class="action-pair"><button id="battle-wait" ${!board?.can_end?'disabled':''} title="${escapeHtml(battlePlain('結束整個本方的行動，隨後由敵方行動。','自軍全体の行動を終え、敵軍に手番を渡します。'))}">${battleText('結束本方行動','自軍の行動終了')}</button><button id="retreat">退却</button></div>`}</div>`);
+ updateBattleControls(`<h2 class="battle-title">${game.phase==='result'?'战果':battleText('本方行動','自軍の行動')}</h2>${game.phase==='result'?`<p class="outcome">${labels[b.outcome]}</p>${captureNotice}${battleExperienceHtml(view.catalog.battle_experience,{details:true})}<p>接收战果后，兵员、名册与城池资源一起结算。</p>`:`<p class="phase-description">本方${friendly.length}人，对方${hostile.length}人。</p><p class="battle-ap" data-battle-ap="${ownPoints}" data-battle-ap-cap="${ownCap}">${battleText(`共用機動：本方 ${ownPoints}/${ownCap} · 對方 ${foePoints}/${foeCap}`,`共有機動力：自軍 ${ownPoints}/${ownCap}・敵軍 ${foePoints}/${foeCap}`)}</p><p class="battle-selection">${battleText('選擇','選択')}：${actor===null?'—':escapeHtml(name(actor))} → ${target===null?'—':escapeHtml(name(target))}</p>`}${ambushStatus}${movement}<ul class="battle-log">${journalRows(b.log.slice(-8))}</ul><div class="actions">${game.phase==='result'?'<button id="settle" class="primary">接收战果</button>':`<p class="small battle-action-reason" role="status">${!allowed?escapeHtml(GameI18n.t(battleActionReason('attack'))):battleText('已接觸敵軍，可普通攻擊。','敵に接触しており、通常攻撃できます。')}</p><button id="attack" class="primary" ${!allowed?'disabled':''}>${battleText(`攻擊 · ${board?.attack_cost??'—'}機動`,`攻撃・機動力${board?.attack_cost??'—'}`)}</button>${b.extended?`<div class="action-pair"><button id="tactic" ${!tacticsAllowed?'disabled':''}>${battleText('計略','計略')}</button><button id="duel" ${!duelAllowed?'disabled':''}>${battleText(`單挑 · ${board?.duel_cost??'—'}機動`,`一騎討ち・機動力${board?.duel_cost??'—'}`)}</button></div>`:''}<div class="action-pair"><button id="battle-wait" ${!board?.can_end?'disabled':''} title="${escapeHtml(battlePlain('結束整個本方的行動，隨後由敵方行動。','自軍全体の行動を終え、敵軍に手番を渡します。'))}">${battleText('結束本方行動','自軍の行動終了')}</button><button id="retreat">退却</button></div>`}</div>`);
  if(game.phase==='result')$('#settle').onclick=async()=>{
   let next=own==='defenders'||b.outcome==='victory'?b.target:b.source;
   if(coalition&&own==='attackers'){
@@ -4556,6 +4580,7 @@ function render(){
  $('#library').disabled=!view.catalog.library;
  $('#save').disabled=!game;
  $('#restart').disabled=!game;
+ $('#journal-expand').disabled=!game;
  $('#main-menu').disabled=busy||!game||!!setupPreview;
  $('#main-menu').setAttribute('aria-expanded',String(!!setupPreview));refreshDomesticButton();refreshDiplomacyButton();
  cloudSaveUI?.refreshButton();
@@ -4572,7 +4597,7 @@ function render(){
  if(view.catalog.route_safety&&['city','arrivals'].includes(game.phase)&&!isObserver())appendInspector(roadSafetyPanel());
  if($('#open-road-safety'))$('#open-road-safety').onclick=openRoadSafety;
  if(game.extension&&!$('#inspector .faction-ledger'))appendInspector(factionLedger());
- $('#journal').innerHTML=game.log.slice(-5).map(t=>`<li>${escapeHtml(displayLog(t))}</li>`).join('');
+ $('#journal').innerHTML=journalRows(game.log.slice(-5));
  refreshDialogueFeedback();
  }finally{
   if($('#tutorial'))$('#tutorial').disabled=typeof tutorial==='undefined'||!tutorial||!view?.game||!!setupPreview||isObserver();
@@ -4599,6 +4624,7 @@ $('#main-menu').onclick=()=>{if(!busy)selectFaction();};
 $('#faction-domestic').onclick=()=>delegationInterface()?.open(null,'domestic');
 $('#faction-diplomacy')?.addEventListener('click',()=>diplomacyInterface()?.open());
 $('#restart').onclick=()=>selectFaction();
+$('#journal-expand').onclick=expandJournal;
 $('#save').onclick=async()=>{
  if(busy)return;
  try{

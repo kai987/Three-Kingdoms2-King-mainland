@@ -115,7 +115,13 @@
     <section id="stage" aria-label="戰役地圖"></section>
     <aside id="inspector" aria-label="目前操作"><p>正在準備戰役……</p></aside>
     <section class="journal" aria-labelledby="journal-title">
-      <div class="journal-heading"><h2 id="journal-title">戰報</h2><button id="restart">重開戰役</button></div>
+      <div class="journal-heading">
+        <h2 id="journal-title">戰報</h2>
+        <button type="button" id="journal-expand" aria-haspopup="dialog" aria-controls="dialog" disabled>
+          <span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">放大</span><span data-locale-only="ja" data-l10n-native="ja" hidden>拡大</span>
+        </button>
+        <button id="restart">重開戰役</button>
+      </div>
       <ol id="journal"><li>選擇勢力後開始。</li></ol>
     </section>
     </div>

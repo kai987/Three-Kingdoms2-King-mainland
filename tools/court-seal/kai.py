@@ -13,11 +13,13 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from shapely.geometry.polygon import orient
 
-if len(sys.argv) != 5:
-    sys.exit("Usage: kai.py TW-Kai.ttf chars.txt output-directory Court-Inscription-1.1.ttf")
-ft = TTFont(sys.argv[1])
-gs = ft.getGlyphSet()
-cmap = ft.getBestCmap()
+def load_source(path):
+    global ft, gs, cmap
+    ft = TTFont(path)
+    gs = ft.getGlyphSet()
+    cmap = ft.getBestCmap()
+
+
 names = ["曹操", "劉備", "孫權", "關羽", "趙雲", "諸葛亮"]
 
 
@@ -301,5 +303,9 @@ def build(face, chars, base=None):
     print(face, len(mapping), "characters")
 
 
-build("Kai", Path(sys.argv[2]).read_text().strip() + "守備軍")
-build("Inscription", Path(__file__).with_name("labels.txt").read_text().strip(), sys.argv[4])
+if __name__ == "__main__":
+    if len(sys.argv) != 5:
+        sys.exit("Usage: kai.py TW-Kai.ttf chars.txt output-directory Court-Inscription-1.1.ttf")
+    load_source(sys.argv[1])
+    build("Kai", Path(sys.argv[2]).read_text().strip() + "守備軍")
+    build("Inscription", Path(__file__).with_name("labels.txt").read_text().strip(), sys.argv[4])

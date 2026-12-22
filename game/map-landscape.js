@@ -89,7 +89,7 @@
   const first=/^\p{Script=Han}/u.exec(name||'')?.[0];
   const mark=first&&(root?.GameI18n?.traditional?.(first)||first);
   if(!mark)return '';
-  return `<text class="banner-mark"${position} data-l10n-literal="" dx="13.1" dy="-13.5" text-anchor="middle" font-family="Kaiti TC, KaiTi, Songti TC, serif" font-weight="900" font-size="10.8" fill="#fff3c0" stroke="#361909" stroke-width="1" paint-order="stroke" aria-hidden="true">${mark}</text>`;
+  return `<text class="banner-mark"${position} data-l10n-literal="" dx="13.1" dy="-13.5" text-anchor="middle" font-family="var(--ui)" font-weight="900" font-size="10.8" fill="#fff3c0" stroke="#361909" stroke-width="1" paint-order="stroke" aria-hidden="true">${mark}</text>`;
  }
  function banner(colour,name){
   return `<svg class="realm-banner" viewBox="0 -33 26 31" width="27" height="32" color="${colour}" aria-hidden="true">

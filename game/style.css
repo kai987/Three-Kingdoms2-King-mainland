@@ -18,8 +18,9 @@ font-weight:400
 --shu:#f8b800;
 --wu:#f85898;
 --neutral:#747474;
---ui:system-ui,'PingFang TC','Yu Gothic',sans-serif;
---display:'Songti TC','Yu Mincho',serif;
+--inscription:"Court Inscription","Court Inscription Text";
+--ui:var(--inscription),"Kaiti TC","KaiTi",serif;
+--display:var(--ui);
 color-scheme:light
 }
 
@@ -31,6 +32,7 @@ margin:0 auto;
 background:#000;
 color:var(--ink);
 font:16px/1.5 var(--ui);
+font-synthesis-weight:none;
 height:100dvh;
 max-width:1920px;
 display:grid;
@@ -50,7 +52,7 @@ a{
 color:inherit;
 text-underline-offset:4px
 }
-button,input,select{
+button,input,select,textarea{
 font:inherit;
 color:inherit
 }
@@ -121,9 +123,13 @@ min-width:72px;
 padding:6px 10px
 }
 .utility-menu{position:relative;min-width:0}
-.utility-menu>summary{list-style:none;border:2px solid #000;min-height:40px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.utility-menu>summary{display:flex;align-items:center;justify-content:center;gap:.36em;list-style:none;border:2px solid #000;min-height:40px;padding:6px 10px;cursor:pointer;white-space:nowrap}
 .utility-menu>summary::-webkit-details-marker{display:none}
-.utility-menu>summary::after{content:' ▾'}
+.utility-menu>summary::after{
+content:"";flex:none;width:.68em;height:.43em;background:currentColor;
+clip-path:polygon(0 0,100% 0,50% 100%)
+}
+.utility-menu[open]>summary::after{transform:rotate(180deg)}
 .utility-menu[open]>summary{background:#000;color:var(--paper)}
 .utility-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(336px,calc(100vw - 32px));padding:12px;background:var(--paper);border:4px double #000;outline:2px solid var(--paper)}
 .utility-panel .language-picker{grid-column:1 / -1;display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -923,7 +929,7 @@ padding:4px 1px
 }
 .nav-full{display:none}
 .topbar .nav-short:not([hidden]){display:inline}
-.utility-menu>summary{min-height:44px;padding:4px 1px;font-size:14px;text-align:center;display:flex;align-items:center;justify-content:center}
+.utility-menu>summary{min-height:44px;padding:4px 1px;font-size:14px;text-align:center;gap:.2em}
 .utility-panel button{padding:6px 8px}
 main{
 container-type:normal
@@ -1495,7 +1501,7 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
    every zoom; in fullscreen the command tray and panels have precedence. */
 #map-topics,#map-topic-list {
  --atlas-ink:#122522;--atlas-gold:#f2d598;
- --atlas-text:"PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
+ --atlas-text:var(--ui);
  color:#fff3d7;background:var(--atlas-ink);font:15px/1.4 var(--atlas-text);
 }
 #map-topics {
@@ -1588,7 +1594,7 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 .realm-case{stroke:#102643;stroke-width:3.7;vector-effect:non-scaling-stroke}
 .realm-rim{stroke:#c8ffff;stroke-width:1.7;vector-effect:non-scaling-stroke}
 .realm-title{
- font-family:"Kaiti TC","STKaiti","KaiTi","YuMincho","Songti TC",serif;
+ font-family:var(--ui);
  fill:color-mix(in srgb,currentColor 20%,#fff8df);font-weight:700;letter-spacing:.055em;
  stroke:color-mix(in srgb,currentColor 45%,#292418);stroke-width:.09em;
  paint-order:stroke;stroke-linejoin:round;opacity:.93;pointer-events:none
@@ -1757,7 +1763,7 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #stage[data-topic=people]:not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.22}
 .city-tablet path{fill:#111e1c;fill-opacity:.94;stroke:#e2bf78;stroke-width:.9;stroke-linejoin:round;pointer-events:none}
 .city-tablet .map-city-name{
- font-family:"Songti TC","Hiragino Mincho ProN","Noto Serif CJK TC",serif;
+ font-family:var(--ui);
  fill:#fff0c9;font-weight:600;stroke:none;font-size:.96em
 }
 .map-fort{pointer-events:none}
@@ -1770,7 +1776,7 @@ body[data-map-screen][data-map-panel=""] .season-tablet{
  display:flex;position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));
  padding:5px 13px;gap:12px;align-items:center;pointer-events:none;color:#ffedc5;background:#112325ee;
  border:1px solid #efcf88;outline:1px solid #352717;border-radius:4px;
- font:600 16px/1.22 "Songti TC","Hiragino Mincho ProN",serif;letter-spacing:.05em;
+ font:600 16px/1.22 var(--ui);letter-spacing:.05em;
  box-shadow:inset 0 0 0 2px #594832,0 2px 5px #17100366
 }
 .season-tablet b{color:#ffda87}
@@ -1778,7 +1784,7 @@ body[data-map-screen] #map-topics{
  background:linear-gradient(#1f3534,#0c1e1e);border-color:#d8b978;
  box-shadow:inset 0 0 0 2px #594832,0 2px 6px #07171680;padding:3px
 }
-body[data-map-screen] #map-topics button{font-family:"Songti TC","Hiragino Mincho ProN",serif;font-weight:600}
+body[data-map-screen] #map-topics button{font-family:var(--ui);font-weight:600}
 body[data-map-screen] #map-topics button[aria-pressed=true]{
  background:linear-gradient(#ffedb7,#e4b963);border:1px solid #fae6ae;box-shadow:inset 0 0 0 1px #ac7e3b
 }
@@ -1808,10 +1814,10 @@ body[data-map-screen] #map-topics button[aria-pressed=true]{
  display:flex;flex:none;align-items:center;gap:14px;padding:4px 16px 4px 5px;
  color:#f8edce;background:linear-gradient(#203935,#102421);
  border-block:1px solid #d7b879;box-shadow:inset 0 0 0 2px #433c29;
- font:15px/1.25 "PingFang TC","Hiragino Sans",sans-serif;white-space:nowrap
+ font:15px/1.25 var(--ui);white-space:nowrap
 }
 #map-districts{
- display:flex;align-items:center;gap:7px;color:#ffde97;font:600 16px/1.25 "Songti TC","Hiragino Mincho ProN",serif;
+ display:flex;align-items:center;gap:7px;color:#ffde97;font:600 16px/1.25 var(--ui);
  padding:4px 14px;min-height:36px;background:#203531;border:1px solid #bfa371;border-radius:3px
 }
 #map-districts:hover{border-color:#ffeead;background:#34524b}
@@ -1820,9 +1826,9 @@ body[data-map-screen] #map-topics button[aria-pressed=true]{
 #district-intro:not([hidden]),#district-detail:not([hidden]){display:flex;align-items:center;gap:12px;flex:1;min-width:0}
 .district-count,.district-area{margin-left:auto}
 .district-count,.district-hint{color:#c0cec1;font-size:13px}
-#district-name{font:600 19px/1.2 "Songti TC","Hiragino Mincho ProN",serif;overflow:hidden;text-overflow:ellipsis}
+#district-name{font:600 19px/1.2 var(--ui);overflow:hidden;text-overflow:ellipsis}
 #district-shape{fill:#f4ce83;filter:drop-shadow(0 1px 1px #080e0b)}
-#district-value{color:#ffda87;font:600 20px/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+#district-value{color:#ffda87;font:600 20px/1.2 var(--ui);font-variant-numeric:tabular-nums}
 body[data-map-screen] #district-bar{
  position:fixed;z-index:7;bottom:var(--panel-edge);left:50%;transform:translateX(-50%);
  width:min(660px,calc(100vw - 18px));border:1px solid #e2c488;border-radius:5px
@@ -1851,7 +1857,7 @@ body[data-map-screen]:not([data-map-panel=""]) #district-bar{display:none}
 }
 .projection-tools :is(button,select){
  border:0;border-radius:2px;background:transparent;color:#ffdfa2;padding:4px 8px;min-height:32px;
- font:600 15px/1.2 "Songti TC","Hiragino Mincho ProN",serif;letter-spacing:.04em;cursor:pointer
+ font:600 15px/1.2 var(--ui);letter-spacing:.04em;cursor:pointer
 }
 #world-map[data-full-world] .extent-marks,.projection-tools button[hidden]{display:none}
 .projection-tools button{display:flex;align-items:center;gap:5px}
@@ -1861,7 +1867,7 @@ body[data-map-screen]:not([data-map-panel=""]) #district-bar{display:none}
 .projection-tools :focus-visible{outline:2px solid #ffee9a}
 .projection-tools button[aria-busy=true]{opacity:.65;cursor:progress}
 .extent-marks text{fill:#fff0bc;stroke:#251f12;stroke-width:6px;stroke-linejoin:round;paint-order:stroke;
- font:700 var(--landmark-size,31px)/1.2 "Songti TC","Hiragino Mincho ProN",serif;letter-spacing:.09em}
+ font:700 var(--landmark-size,31px)/1.2 var(--ui);letter-spacing:.09em}
 body[data-map-screen]:not([data-map-panel=""]) .projection-tools{display:none}
 /* Leave Java above the floating topic and command bars in the full view. */
 body[data-map-screen]:not(:has(#map-tray.folded)) #world-map[data-projection=eqc]{
@@ -1883,12 +1889,12 @@ body[data-map-screen]:not(:has(#map-tray.folded)) #world-map[data-projection=eqc
 }
 
 /* Campaign selection and the spectator's reversible command seat. */
-#inspector.setup-menu{--ink:#212e2a;--paper:#f9efd8;background:linear-gradient(110deg,#fff6df,#eddfbf);color:var(--ink);border:1px solid #b88a43;box-shadow:0 10px 32px #04191166,inset 0 0 0 4px #f7e3b2;font-family:system-ui,sans-serif;gap:10px}
+#inspector.setup-menu{--ink:#212e2a;--paper:#f9efd8;background:linear-gradient(110deg,#fff6df,#eddfbf);color:var(--ink);border:1px solid #b88a43;box-shadow:0 10px 32px #04191166,inset 0 0 0 4px #f7e3b2;font-family:var(--ui);gap:10px}
 #inspector.setup-menu .inspector-heading{border-bottom:1px solid #ab8449;padding:0 0 10px;color:#663522}
-#inspector.setup-menu h2,.setup-menu .faction-choice-name{font-family:'Songti TC','Yu Mincho',serif;font-weight:bold;letter-spacing:.08em}
+#inspector.setup-menu h2,.setup-menu .faction-choice-name{font-family:var(--ui);font-weight:bold;letter-spacing:.08em}
 #inspector.setup-menu .setup-content{gap:9px}
 .setup-menu label.field,.setup-search label{font-size:14px;color:#584627;font-weight:600;letter-spacing:.06em}
-#inspector.setup-menu :is(select,input:not([type=radio],[type=checkbox])){background:#fffaed;color:#192f2b;border:1px solid #b7a179;font:15px/1.4 system-ui,sans-serif;padding:6px 8px;min-width:0}
+#inspector.setup-menu :is(select,input:not([type=radio],[type=checkbox])){background:#fffaed;color:#192f2b;border:1px solid #b7a179;font:15px/1.4 var(--ui);padding:6px 8px;min-width:0}
 .setup-menu .world-option{background:#f5e8c8;border:1px solid #c6ac73;line-height:1.3;font-size:15px}
 .setup-menu .world-option:has(:checked){color:#fff6d3;background:#15473f;box-shadow:inset 4px 0 #e9b967}
 .setup-menu :is(#lifespan-help,#scenario-count,.intro,#observation-help){color:#635439;font-size:13px;line-height:1.45;margin:0}
@@ -1904,7 +1910,7 @@ body[data-map-screen]:not(:has(#map-tray.folded)) #world-map[data-projection=eqc
 .setup-menu .faction-choice-name{font-size:19px}
 #inspector.setup-menu .setup-options{color:#493a24;border:0;border-top:1px solid #ba9d69}
 #inspector.setup-menu>.actions{padding-top:9px;border-color:#b89758;border-width:1px}
-#inspector.setup-menu>.actions button,.observer-return button,.observer-transfer button{font:600 16px/1.4 system-ui,sans-serif;letter-spacing:.06em;border:1px solid #b9904e;background:#143f38;color:#ffedbe;min-height:44px;padding:8px 12px;box-shadow:inset 0 0 0 2px #ffffff10}
+#inspector.setup-menu>.actions button,.observer-return button,.observer-transfer button{font:600 16px/1.4 var(--ui);letter-spacing:.06em;border:1px solid #b9904e;background:#143f38;color:#ffedbe;min-height:44px;padding:8px 12px;box-shadow:inset 0 0 0 2px #ffffff10}
 #inspector.setup-menu>.actions .primary{background:#8a3221;color:#fff2da}
 #inspector.setup-menu>.actions button:hover,.observer-return button:hover,.observer-transfer button:hover:not(:disabled){background:#572819;color:#ffecad}
 .observer-transfer,.observer-return{display:flex;align-items:end;justify-content:space-between;gap:10px;padding:10px;margin:10px 0;background:#f8edcf;color:#143f38;border:1px solid #b8985d}
@@ -1913,14 +1919,14 @@ body[data-map-screen]:not(:has(#map-tray.folded)) #world-map[data-projection=eqc
 .observer-return{align-items:center;flex-wrap:wrap}
 /* The setup shell shares one ink/paper palette with the map dock. */
 body:has(#inspector.setup-menu){background:#091c1a;--paper:#f6eacb;--ink:#192b25}
-body #map-menu.topbar{background:linear-gradient(105deg,#102c28,#1d433d);border:1px solid #b99b60;box-shadow:inset 0 0 0 3px #fcd48914;color:#fff1c9;font-family:system-ui,sans-serif}
-body #map-menu.topbar h1{font-family:'Songti TC','Yu Mincho',serif;font-weight:700;color:#fadd9e}
+body #map-menu.topbar{background:linear-gradient(105deg,#102c28,#1d433d);border:1px solid #b99b60;box-shadow:inset 0 0 0 3px #fcd48914;color:#fff1c9;font-family:var(--ui)}
+body #map-menu.topbar h1{font-family:var(--ui);font-weight:700;color:#fadd9e}
 body #map-menu.topbar .journal{background:#102c28;color:#f6eacb;border:1px solid #bb9c6366}
 body #map-menu.topbar :is(#date,.journal-heading,.journal-heading h2){color:#e8ce96;border-color:#b99b6055}
 /* Preserve both lines of dialogue in the compact header journal. */
 body #map-menu.topbar > .journal .journal-heading{padding-bottom:2px}
 body #map-menu.topbar > .journal .journal-heading h2{font-size:16px;line-height:1.25}
-body #map-menu.topbar :is(button,summary){border:1px solid #ccae69;background:#12312e;color:#fff0c8;font-family:system-ui,sans-serif}
+body #map-menu.topbar :is(button,summary){border:1px solid #ccae69;background:#12312e;color:#fff0c8;font-family:var(--ui)}
 body #map-menu.topbar :is(button,summary):hover:not(:disabled){background:#f8deaa;color:#302413}
 body #map-menu.topbar :disabled{opacity:.58}
 body:has(#inspector.setup-menu) :is(#stage,.map-dock){border-color:#b99b60}
@@ -1938,7 +1944,7 @@ body #map-dock.map-dock :is(button.selected,button:hover:not(:disabled)){backgro
 :is(#scenario-cover,.scenario-scene)>span{
  position:absolute;inset:0;display:flex;align-items:end;gap:7px;padding:10px 12px;
  background:linear-gradient(35deg,#041b1ded,transparent 53%);color:#ffe5ab;
- font:600 14px/1 'Songti TC','Yu Mincho',serif;letter-spacing:.1em
+ font:600 14px/1 var(--ui);letter-spacing:.1em
 }
 #scenario-cover:has(+ .scenario-scene + .scenario-scene:last-of-type:nth-of-type(3)){grid-column:1/-1}
 #inspector .scenario-scene>span{background:linear-gradient(0deg,#031919f2,transparent 75%);line-height:1.35;text-align:left}
@@ -1948,11 +1954,11 @@ body #map-dock.map-dock :is(button.selected,button:hover:not(:disabled)){backgro
  padding:12px;max-height:96dvh;background:#091f1f;color:#ffe6ad;border:1px solid #bd944f;outline:none
 }
 #dialog:has(.scenario-art-full) .dialog-heading{align-items:center;margin:0 0 10px}
-#dialog:has(.scenario-art-full) h2{font:600 clamp(16px,2vw,26px)/1.25 'Songti TC','Yu Mincho',serif;letter-spacing:.05em}
+#dialog:has(.scenario-art-full) h2{font:600 clamp(16px,2vw,26px)/1.25 var(--ui);letter-spacing:.05em}
 #dialog:has(.scenario-art-full) .dialog-actions{margin:10px 0 0;padding:0;border:0}
-#dialog:has(.scenario-art-full) :is(button,select){border:1px solid #bb985c;background:#133331;color:#ffedbd;font:16px/1.4 system-ui,sans-serif;padding:5px 14px}
+#dialog:has(.scenario-art-full) :is(button,select){border:1px solid #bb985c;background:#133331;color:#ffedbd;font:16px/1.4 var(--ui);padding:5px 14px}
 #dialog:has(.scenario-art-full) button:hover{background:#ffdf9f;color:#102324}
-#dialog:has(.scenario-art-full) .dialog-actions a{color:#ffdf9f;font:16px/1.4 system-ui,sans-serif;align-self:center}
+#dialog:has(.scenario-art-full) .dialog-actions a{color:#ffdf9f;font:16px/1.4 var(--ui);align-self:center}
 .scenario-art-full{display:block;width:100%;height:auto;max-height:calc(100dvh - 144px);object-fit:contain;image-rendering:auto}
 #inspector.setup-menu .world-option small{font-size:12px}
 #inspector.setup-menu .choice-list:has([hidden]){flex-basis:auto;min-height:86px;flex-grow:0;max-height:255px}

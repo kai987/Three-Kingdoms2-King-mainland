@@ -1,0 +1,64 @@
+基線 8718efbff9e41f9a107278208691903c428f696d
+首輪字型檢查在兩個非文字容器取不到字形，改查 dt 與 dd 實際文字。
+戰場測試最初未載入共用函式，已將格式化放回兩個視圖共用的程式區段。
+繁中重建首輪 45/46，重新產生詞典，再補「摺」。五項既有畫面驗證使用補「摺」之前的版本，最後重新驗證 D 版兩種尺寸與兩項對白測試。
+Corpus SHA-256 30a1a67a064b0d9e3fca3a220b9d93f821eed4607d1f630eed95733c897fdba6
+3819 required code points, 603 original, 3218 added, 0 missing
+{"output": "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/build/web", "files": 5768, "bytes": 818893857, "commit": "8718efbff9e41f9a107278208691903c428f696d", "content_sha256": "2340dd83456b0aa54c56710d1972f224b012ff2e7591add5f6cca836d3b0dd70"}
+..............................................
+----------------------------------------------------------------------
+Ran 46 tests in 57.245s
+
+OK
+test_remake_journal
+journal: 200 rows, one label resolution per city per render, escaped text, fresh labels
+test_remake_battle_controls
+battle controls: authoritative positions/targets/costs, repeated same-officer commands, preview-only selection, roster-focused four-key navigation/Enter, modal/editable/busy/native-control guards, bounded cursor and zero local state/RNG writes passed
+test_remake_battle_view
+battle view: live canvas/roster/control reuse, keyed ordering, focus/scroll/details, mode/new-battle reset, neutral missing-receipt fallback and shared read-only semantic feedback passed
+test_remake_portraits
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+test_remake_dialogue
+dialogue: all 200 events, 67 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+test_remake_command_books
+command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed
+test_remake_delegation_ui
+delegation UI: mixed refs, fictional portraits, loyalty, faction-wide offices, authoritative reserve allocation totals/ordered details/reports, zero and inactive previews, bilingual drafts, bounded budgets, task ordering, support payloads, phase/action guards and read-only review passed
+test_remake_i18n_runtime
+i18n runtime: 63 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed
+test_remake_preview_factions
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+  ✓  2 [desktop-chromium] › docs/verification/court-kai/kai.spec.mjs:3:1 › name stamps, textured plates and live language changes (12.9s)
+  ✓  1 [touch-chromium] › docs/verification/court-kai/kai.spec.mjs:3:1 › name stamps, textured plates and live language changes (13.1s)
+  2 passed (14.4s)
+{"button":{"x":77.96875,"y":302.953125,"width":402.203125,"height":73.015625},"heading":833.2109375,"portrait":{"x":1241.96875,"y":101,"width":410.03125,"height":352.875},"zoom":"2.5","labels":15}
+{"width":1672,"height":941,"orders":303.1875,"clearance":40.40625,"overflow":0,"anchored":true}
+{"width":1920,"height":1080,"orders":354.0625,"clearance":113.890625,"overflow":0,"anchored":true}
+{"width":1500,"height":820,"orders":181.96875,"clearance":140.0625,"overflow":0,"anchored":true}
+{"width":1440,"height":900,"orders":158,"clearance":175.296875,"overflow":0,"anchored":false}
+{"width":1280,"height":800,"orders":147.1875,"clearance":66.390625,"overflow":0,"anchored":false}
+{"width":1280,"height":720,"orders":92,"clearance":51.578125,"overflow":0,"anchored":false}
+{"width":1024,"height":820,"orders":158,"clearance":67.609375,"overflow":0,"anchored":false}
+  ✓  1 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:4:1 › reference framing, toolbar balances and army commands (14.9s)
+  ✓  2 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:81:1 › Chibi link loads the plates, selects Wu and keeps ruler identity (7.8s)
+  2 passed (23.6s)
+  ✓  1 [desktop-chromium] › docs/verification/court-menu-v2/refine.spec.mjs:3:1 › 197 Japanese chooser, dated banner, districts and campaign shortcuts (14.4s)
+  1 passed (15.4s)
+{"#game-loading-start":["CourtInscription-Regular"]}
+{"#game-loading-start":["CourtInscription-Regular"]}
+{"#setup-summary .court-seat":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary .court-cities":["CourtInscription-Regular"],"#setup-summary [data-resource=troops]":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=grain]":["CourtInscription-Regular"],"#setup-summary [data-resource=gold]":["CourtInscription-Regular"],"#setup-summary [data-resource=reserve]":["CourtInscription-Regular"],"#setup-summary [data-resource=officers]":["CourtInscription-Regular"]}
+{"#setup-summary .court-seat":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary .court-cities":["CourtInscription-Regular"],"#setup-summary [data-resource=troops]":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=grain]":["CourtInscription-Regular"],"#setup-summary [data-resource=gold]":["CourtInscription-Regular"],"#setup-summary [data-resource=reserve]":["CourtInscription-Regular"],"#setup-summary [data-resource=officers]":["CourtInscription-Regular"]}
+{"#setup-summary .court-seat":["CourtBrushJP-Regular"],"#setup-summary .court-cities":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=troops]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=grain]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=gold]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=reserve]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=officers]":["CourtBrushJP-Regular","CourtInscription-Regular"]}
+{".court-stats dt":["CourtInscription-Regular"],".court-stats dd":["CourtInscriptionText-Regular","CourtInscription-Regular"],".court-stats div:nth-child(2) dd":["CourtInscription-Regular"],".city-brief p.small":["CourtInscription-Regular"],"#city-command-tab-town":["CourtInscription-Regular"],".resources dt":["CourtInscription-Regular"],".resources dd":["CourtInscription-Regular"],".command-books":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#date":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#utility-menu summary":["CourtInscription-Regular"]}
+{"#utility-menu #library":["CourtInscription-Regular"],"#language":["CourtInscription-Regular"]}
+{".journal-history .journal-date":["CourtInscription-Regular"],".journal-history .journal-text":["CourtReading-Regular","CourtInscription-Regular"]}
+{".court-stats dt":["CourtInscription-Regular"],".court-stats dd":["CourtInscriptionText-Regular","CourtInscription-Regular"],".court-stats div:nth-child(2) dd":["CourtInscription-Regular"],".city-brief p.small":["CourtInscription-Regular"],"#city-command-tab-town":["CourtInscription-Regular"],".resources dt":["CourtInscription-Regular"],".resources dd":["CourtInscription-Regular"],".command-books":["CourtInscriptionText-Regular","CourtInscription-Regular"]}
+{".journal-history .journal-date":["CourtInscription-Regular"],".journal-history .journal-text":["CourtReading-Regular","CourtInscription-Regular"]}
+{"#dialog h2":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#dialog button:not([hidden])":["CourtInscriptionText-Regular","CourtInscription-Regular"]}
+  ✓  1 [desktop-chromium] › docs/verification/court-d/type.spec.mjs:3:1 › D lettering on setup, city, utility menu and facility dialog (12.5s)
+{"#dialog h2":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#dialog button:not([hidden])":["CourtInscriptionText-Regular","CourtInscription-Regular"]}
+  ✓  2 [touch-chromium] › docs/verification/court-d/type.spec.mjs:3:1 › D lettering on setup, city, utility menu and facility dialog (13.8s)
+  2 passed (14.9s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5330:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state (21.4s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:5330:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state (23.0s)
+  2 passed (24.1s)
