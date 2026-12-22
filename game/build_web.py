@@ -106,7 +106,15 @@ def verify_regional_map(raw, assets=None):
         raise ValueError('Stale regional map. Run node game/render_regional_map.cjs')
 
 
+def verify_world_surface(chart):
+    # A current painting alone cannot certify the district water mask.
+    data = json.loads(chart.partition(b'=')[2].rstrip(b';\n'))
+    if data.get('reliefSha256') != sha256(safe_read(HERE, 'map-source/road-relief.zlib')):
+        raise ValueError('Stale district water classification. Run game/build_world_chart.py')
+
+
 def verify_extent(assets):
+    verify_world_surface(assets['world-chart.js'])
     record = json.loads(safe_read(HERE, 'map-source/extent.json'))
     sources = ('build_extent.py', 'render_extent.cjs', 'geographic_grid.py', 'geographic_routes.py',
                'river_widths.py', 'river_curves.py', 'map-river-curves.js', 'config/river-network.json', 'config/river-bends-29.json', 'config/atlas-28.json',

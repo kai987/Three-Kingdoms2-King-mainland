@@ -1,0 +1,31 @@
+[WebServer] (node:44054) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 2 workers
+
+(node:44065) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (19.7s)
+  ✓   1 [touch-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (22.6s)
+
+  ✓   3 [desktop-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (21.1s)
+
+  ✓   4 [touch-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (24.3s)
+
+  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:1635:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (15.9s)
+  ✓   6 [touch-chromium] › tests/browser_ui.spec.mjs:1635:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (16.9s)
+
+  ✓   7 [desktop-chromium] › tests/browser_ui.spec.mjs:1695:1 › Map 2.0 switches live topics without resetting the camera or changing saves (18.6s)
+  ✓   8 [touch-chromium] › tests/browser_ui.spec.mjs:1695:1 › Map 2.0 switches live topics without resetting the camera or changing saves (18.6s)
+  ✓   9 [desktop-chromium] › tests/browser_ui.spec.mjs:3161:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (11.0s)
+
+  ✓  10 [touch-chromium] › tests/browser_ui.spec.mjs:3161:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (13.2s)
+
+  ✓  11 [desktop-chromium] › tests/browser_ui.spec.mjs:5688:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (31.4s)
+  ✓  12 [touch-chromium] › tests/browser_ui.spec.mjs:5688:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (32.8s)
+  ✓  13 [desktop-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (38.5s)
+  ✓  14 [touch-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (39.9s)
+
+  14 passed (2.8m)

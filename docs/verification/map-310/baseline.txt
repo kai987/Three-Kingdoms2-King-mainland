@@ -1,0 +1,14 @@
+node:assert:128
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: okjeo
+
+true !== false
+
+    at Object.<anonymous> (tests/test_remake_world_chart.cjs:155:10)
+Traceback (most recent call last):
+  File "game/build_world_chart.py", line 306, in <module>
+    assert file.read_text()==body,file
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: game/world-chart.js

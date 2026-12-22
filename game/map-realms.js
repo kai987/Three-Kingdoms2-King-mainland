@@ -373,8 +373,14 @@
    }
   });
   const grid={width,height,step,costs,atlas:true,exclusive:true};
-  const water=globalThis.GameWorldChart.water||[];
-  for(let j=0;j<water.length;j+=2)costs.fill(3,water[j],water[j+1]);
+  // Correct the surface, not ownership. A legacy save can omit some of the
+  // frontier sites, so never turn an unassigned cell into district terrain.
+  const {water=[],dry=[]}=globalThis.GameWorldChart;
+  for(const [runs,cost] of [[water,3],[dry,1]]){
+   for(let j=0;j<runs.length;j+=2){
+    for(let p=runs[j];p<runs[j+1];p++)if(costs[p])costs[p]=cost;
+   }
+  }
   joinFragments(grid,zones,sites,core.areas.size);
   const totals=new Float64Array(sites.length);
   for(let row=0;row<height;row++){

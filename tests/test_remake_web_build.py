@@ -327,6 +327,15 @@ class WebBuildBoundaries(unittest.TestCase):
                     WEB.safe_read(root, path)
             self.assertEqual(WEB.safe_read(root, 'target'), b'public')
 
+    def test_district_water_must_follow_the_routing_grid(self):
+        chart = WEB.safe_read(WEB.HERE, 'world-chart.js')
+        WEB.verify_world_surface(chart)
+        with patch.object(WEB, 'safe_read', return_value=b'changed relief'):
+            with self.assertRaisesRegex(ValueError, 'Stale district water'):
+                WEB.verify_world_surface(chart)
+        with self.assertRaisesRegex(ValueError, 'Stale district water'):
+            WEB.verify_world_surface(b'globalThis.GameWorldChart={"water":[]};\n')
+
     def test_regional_map_is_current_and_its_inputs_are_not_published(self):
         names = WEB.static_allowlist()
         self.assertEqual(names[WEB.REGIONAL_MAP], WEB.REGIONAL_MAP)

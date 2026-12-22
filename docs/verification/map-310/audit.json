@@ -1,0 +1,786 @@
+{
+  "pairs": [
+    {
+      "id": "184-02/core",
+      "geometry": "ee22ed07fd93bfda2ae8abb37870662694ea8a5975f9af91f938ef63e654a60d",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "184-02/full",
+      "geometry": "f5e84a6d44b494baa3ebfe1b586142da9eb0fb61a0e616e4f51de713c18ae019",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "188-06/core",
+      "geometry": "1b3b80fc43464c40916656554117d0aa245b5bfb9aadbbaf9a1122ef226ac85c",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "188-06/full",
+      "geometry": "017eae659c84b4d230181a28befd69b8a56bfc435ab58600f969726a1e2338c6",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "190-01/core",
+      "geometry": "1b3b80fc43464c40916656554117d0aa245b5bfb9aadbbaf9a1122ef226ac85c",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "190-01/full",
+      "geometry": "017eae659c84b4d230181a28befd69b8a56bfc435ab58600f969726a1e2338c6",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "191-10/core",
+      "geometry": "1b3b80fc43464c40916656554117d0aa245b5bfb9aadbbaf9a1122ef226ac85c",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "191-10/full",
+      "geometry": "017eae659c84b4d230181a28befd69b8a56bfc435ab58600f969726a1e2338c6",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "194-06/core",
+      "geometry": "308c56f698e374d44d1bad3394e6e69d1ce60eb743225c4196d72a0340c387e6",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "194-06/full",
+      "geometry": "c97cf9ea2aa3b7510ef26ffdca2b7562bd897ae1bc9f9e5899f98f0e518211e5",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "196-06/core",
+      "geometry": "f8fe27b01aa6ab0fd95c7a2d93832bef22d10bad1a6297eaeb4230df052762b8",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "196-06/full",
+      "geometry": "3e6a88cf11cc1ff0a051c8dbf70ee4d313ce2ae0a4d75de3d7ac53436e9892f2",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "197-07/core",
+      "geometry": "a48ae26fe5911394e284d43556c0268a41dc2ba0d8e21cd77270c7cb388187b9",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "197-07/full",
+      "geometry": "fc4b08b21076637fe6ae4e9374e3b21d193516fbac9d549c60ea73e0ba082126",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "198-03/core",
+      "geometry": "f8fe27b01aa6ab0fd95c7a2d93832bef22d10bad1a6297eaeb4230df052762b8",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "198-03/full",
+      "geometry": "3e6a88cf11cc1ff0a051c8dbf70ee4d313ce2ae0a4d75de3d7ac53436e9892f2",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "200-01/core",
+      "geometry": "01a1b15e97494e825eeaa92a9fc6176ba796b5a817f5928c38c88038d65ff1f0",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "200-01/full",
+      "geometry": "f2d125e1f58cc9e6663de8af98f7aefe67fc5cfae674a510704bab7eaa9c4524",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "201-05/core",
+      "geometry": "c6c87fe4f3907ac722e86ab8572f37a03250a0c0af0dea04432cb14c0a7ee4be",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "201-05/full",
+      "geometry": "0666a8885a6d2b21034d94499198e268edc2579ea40e0e815f1f5654f5875901",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "202-06/core",
+      "geometry": "01a1b15e97494e825eeaa92a9fc6176ba796b5a817f5928c38c88038d65ff1f0",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "202-06/full",
+      "geometry": "f2d125e1f58cc9e6663de8af98f7aefe67fc5cfae674a510704bab7eaa9c4524",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "207-09/core",
+      "geometry": "13bc81de9acf785e3ab537a99fe8fbc86e9371f8397ecac81a84b4a8d4e73842",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "207-09/full",
+      "geometry": "09536d515eace5535a8d998314cefd29f26650b3a241d9bc235813573b1f9834",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "208-10/core",
+      "geometry": "6ac27bd7d0f899b6788da3f086174d84b23948d0dd71ba103a6a1fba022c4b72",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "208-10/full",
+      "geometry": "1ccf412abeb821006fe810756e11e2c0b48327bd6e14f76f739c6aab465beeb9",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "208-10/legacy1",
+      "geometry": "24dc880080e1f0c0e6c8f5ef62febf9b436b0b13d5925c20b92182c9866924e9",
+      "assigned": 144512,
+      "wet": 12225,
+      "unassigned": 697888,
+      "priorErrors": 29,
+      "changedAreas": 11,
+      "remaining": 0
+    },
+    {
+      "id": "208-10/legacy2",
+      "geometry": "b78bd55c0e292f9b8d608acfc1c0d1a6bffcce183348558e12daf659b281d1f3",
+      "assigned": 168925,
+      "wet": 13574,
+      "unassigned": 673475,
+      "priorErrors": 29,
+      "changedAreas": 11,
+      "remaining": 0
+    },
+    {
+      "id": "208-10/legacy3",
+      "geometry": "9d65d8415e2094a5664bd9dea6b13df7b3d8112af02ee622e837177d3801f478",
+      "assigned": 170595,
+      "wet": 13674,
+      "unassigned": 671805,
+      "priorErrors": 29,
+      "changedAreas": 11,
+      "remaining": 0
+    },
+    {
+      "id": "208-10/legacy4",
+      "geometry": "400684954ca035de7bda5b5844c762fa16e2ac84520484e8c76d3d0740f4144d",
+      "assigned": 175013,
+      "wet": 14113,
+      "unassigned": 667387,
+      "priorErrors": 29,
+      "changedAreas": 11,
+      "remaining": 0
+    },
+    {
+      "id": "209-06/core",
+      "geometry": "6ac27bd7d0f899b6788da3f086174d84b23948d0dd71ba103a6a1fba022c4b72",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "209-06/full",
+      "geometry": "1ccf412abeb821006fe810756e11e2c0b48327bd6e14f76f739c6aab465beeb9",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "210-11/core",
+      "geometry": "6ac27bd7d0f899b6788da3f086174d84b23948d0dd71ba103a6a1fba022c4b72",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "210-11/full",
+      "geometry": "1ccf412abeb821006fe810756e11e2c0b48327bd6e14f76f739c6aab465beeb9",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "211-07-tongguan/core",
+      "geometry": "6ac27bd7d0f899b6788da3f086174d84b23948d0dd71ba103a6a1fba022c4b72",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "211-07-tongguan/full",
+      "geometry": "1ccf412abeb821006fe810756e11e2c0b48327bd6e14f76f739c6aab465beeb9",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "212-06/core",
+      "geometry": "6ac27bd7d0f899b6788da3f086174d84b23948d0dd71ba103a6a1fba022c4b72",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "212-06/full",
+      "geometry": "1ccf412abeb821006fe810756e11e2c0b48327bd6e14f76f739c6aab465beeb9",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "212-12/core",
+      "geometry": "6ac27bd7d0f899b6788da3f086174d84b23948d0dd71ba103a6a1fba022c4b72",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "212-12/full",
+      "geometry": "1ccf412abeb821006fe810756e11e2c0b48327bd6e14f76f739c6aab465beeb9",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "215-08/core",
+      "geometry": "04ef4e15139d59484be3cdb52c19b3cd69749ec0254ab0d85e550619fc903e8e",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "215-08/full",
+      "geometry": "935a7314fd3fe3e8d85b5bf76b685b039c55d49a8c9447787d2b007628377217",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "217-07/core",
+      "geometry": "04ef4e15139d59484be3cdb52c19b3cd69749ec0254ab0d85e550619fc903e8e",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "217-07/full",
+      "geometry": "935a7314fd3fe3e8d85b5bf76b685b039c55d49a8c9447787d2b007628377217",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "219-07/core",
+      "geometry": "b6a529022480812e9d350cdb62126994b92c105caf85f03845b36bfb83864bc2",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "219-07/full",
+      "geometry": "a34f57970f0b9b8444c873c8c18222419ca6000b9a7eb2bf6e2fb284f7c549d3",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "221-07/core",
+      "geometry": "bc59c45be2fd6864cca988ec97cc8bfd78a145dbdcc621eb7b22e35853706607",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "221-07/full",
+      "geometry": "1a00032e5bbcc34f725cbc962c0154370a3ec54f1de2fd3ad2e7413cfb2a2835",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "225-07/core",
+      "geometry": "7af05cb982846a971bbb552354485e68cea20ac32a71186c48365f3db10b9089",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "225-07/full",
+      "geometry": "61962b8b89b39a1c318c8a430a0d0f7ab602dc72fcb4dbd8df2b6d63eac3626b",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "227-02/core",
+      "geometry": "7af05cb982846a971bbb552354485e68cea20ac32a71186c48365f3db10b9089",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "227-02/full",
+      "geometry": "61962b8b89b39a1c318c8a430a0d0f7ab602dc72fcb4dbd8df2b6d63eac3626b",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "234-02/core",
+      "geometry": "7af05cb982846a971bbb552354485e68cea20ac32a71186c48365f3db10b9089",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "234-02/full",
+      "geometry": "61962b8b89b39a1c318c8a430a0d0f7ab602dc72fcb4dbd8df2b6d63eac3626b",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "235-01/core",
+      "geometry": "7af05cb982846a971bbb552354485e68cea20ac32a71186c48365f3db10b9089",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "235-01/full",
+      "geometry": "61962b8b89b39a1c318c8a430a0d0f7ab602dc72fcb4dbd8df2b6d63eac3626b",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "238-01/core",
+      "geometry": "7af05cb982846a971bbb552354485e68cea20ac32a71186c48365f3db10b9089",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "238-01/full",
+      "geometry": "61962b8b89b39a1c318c8a430a0d0f7ab602dc72fcb4dbd8df2b6d63eac3626b",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "249-01/core",
+      "geometry": "536abc51352bcb6a3f40f2ef0194c565452d3d352d40c79153e58654c26c2cf7",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "249-01/full",
+      "geometry": "d7ca3f9938c19cc29f9dead8736d4d184c339008904ee9e98cfb7fd13f509bb5",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "263-05/core",
+      "geometry": "6c3075f7f356bc03fdd7ceda9759b0628081edc2c081854f0ffdbc144f6b16e2",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "263-05/full",
+      "geometry": "98ccbefb9f2b74115b9c30bdd94c24db91c8ec481f607f5a3de295df6e2e671a",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    },
+    {
+      "id": "279-11/core",
+      "geometry": "14ea89f7bca8db2da40785e3c5f1cd3662fbeab8c446f5322dfc8559b1c21edc",
+      "assigned": 119602,
+      "wet": 12821,
+      "unassigned": 226510,
+      "priorErrors": 0,
+      "changedAreas": 0,
+      "remaining": 0
+    },
+    {
+      "id": "279-11/full",
+      "geometry": "aef2006d42f4626e43ef313e03ebbc6553a3cb5050abab65ebc2af8c98030c5e",
+      "assigned": 177583,
+      "wet": 14271,
+      "unassigned": 664817,
+      "priorErrors": 44,
+      "changedAreas": 12,
+      "remaining": 0
+    }
+  ],
+  "repairs": [
+    {
+      "id": "anding",
+      "before": 63856,
+      "after": 63908,
+      "type": "land",
+      "cells": [
+        201697
+      ]
+    },
+    {
+      "id": "jingzhao",
+      "before": 19543,
+      "after": 19596,
+      "type": "land",
+      "cells": [
+        220439
+      ]
+    },
+    {
+      "id": "nanjun",
+      "before": 22751,
+      "after": 22806,
+      "type": "land",
+      "cells": [
+        275706
+      ]
+    },
+    {
+      "id": "bajun",
+      "before": 28945,
+      "after": 29000,
+      "type": "land",
+      "cells": [
+        287801
+      ]
+    },
+    {
+      "id": "lelang",
+      "before": 19908,
+      "after": 19957,
+      "type": "land",
+      "cells": [
+        155138
+      ]
+    },
+    {
+      "id": "fufeng",
+      "before": 16242,
+      "after": 16294,
+      "type": "land",
+      "cells": [
+        221370
+      ]
+    },
+    {
+      "id": "zhangye",
+      "before": 42642,
+      "after": 42692,
+      "type": "land",
+      "cells": [
+        154809
+      ]
+    },
+    {
+      "id": "julu",
+      "before": 4377,
+      "after": 4428,
+      "type": "land",
+      "cells": [
+        174652
+      ]
+    },
+    {
+      "id": "jiameng",
+      "before": 9219,
+      "after": 9273,
+      "type": "land",
+      "cells": [
+        247542
+      ]
+    },
+    {
+      "id": "fuxian",
+      "before": 3784,
+      "after": 3838,
+      "type": "land",
+      "cells": [
+        259697
+      ]
+    },
+    {
+      "id": "okjeo",
+      "before": 39903,
+      "after": 40807,
+      "type": "land",
+      "cells": [
+        118664,
+        118665,
+        118666,
+        119600,
+        119601,
+        120535,
+        120536,
+        120537,
+        121470,
+        121471,
+        122404,
+        122405,
+        122406,
+        122407,
+        123338,
+        123339,
+        123340,
+        123341,
+        124276
+      ]
+    },
+    {
+      "id": "huangzhong",
+      "before": 36011,
+      "after": 35256,
+      "type": "water",
+      "cells": [
+        174466,
+        174467,
+        174468,
+        174469,
+        175405,
+        175406,
+        175407,
+        176342,
+        176343,
+        176344,
+        177280,
+        177281,
+        177282,
+        177283,
+        178217
+      ]
+    }
+  ]
+}

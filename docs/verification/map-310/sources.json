@@ -1,0 +1,44 @@
+{
+  "regional": {
+    "cells": 346112,
+    "wet": 17507,
+    "sea": 134714
+  },
+  "full": {
+    "cells": 842400,
+    "wet": 24031,
+    "sea": 446474
+  },
+  "reservedCityCells": [
+    "anding",
+    "jingzhao",
+    "nanjun",
+    "bajun",
+    "lelang",
+    "fufeng",
+    "zhangye",
+    "julu",
+    "jiameng",
+    "fuxian"
+  ],
+  "matchingWetSiteCells": [
+    "mathura",
+    "saketa",
+    "kausambi",
+    "huangzhong",
+    "liangshao",
+    "zhangzhung"
+  ],
+  "screenComparisons": {
+    "okjeo": {
+      "pixels": 875490,
+      "changed": 0,
+      "maxChannelDelta": 0
+    },
+    "huangzhong": {
+      "pixels": 875490,
+      "changed": 1098,
+      "maxChannelDelta": 1
+    }
+  }
+}
