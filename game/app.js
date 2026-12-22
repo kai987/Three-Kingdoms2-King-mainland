@@ -403,9 +403,10 @@ function factionCastleColors(id){
   default:return ['#000',accent];
  }
 }
-function castleSprite([border,fill],position='',tier='normal',captain=''){
+function castleSprite([border,fill],position='',tier='normal',captain='',origin=null){
  const walls=globalThis.GameMapLandscape&&tier!=='banner'?`<use class="fort-walls" href="#fort-${tier}"${position}/>`:'';
- return `${walls}<use class="castle-border" href="#castle-outline-pixels"${position} fill="${escapeHtml(border)}"/><use class="castle-fill" href="#castle-fill-pixels"${position} fill="${escapeHtml(fill)}"/>${globalThis.GameMapLandscape?.insignia?.(captain,position)||''}`;
+ const banner=`<use class="castle-border" href="#castle-outline-pixels"${position} fill="${escapeHtml(border)}"/><use class="castle-fill" href="#castle-fill-pixels"${position} fill="${escapeHtml(fill)}"/>${globalThis.GameMapLandscape?.insignia?.(captain,position)||''}`;
+ return origin&&walls?`${walls}<g class="fort-standard" style="transform-origin:${origin[0]}px ${origin[1]}px">${banner}</g>`:walls+banner;
 }
 function smoothMapPath(points){
  if(!Array.isArray(points)||points.length<2)return '';
@@ -1114,8 +1115,8 @@ function setPreviewFaction(id,focus=null,reveal=false){
  }
  return true;
 }
-function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[],profiles={},owners={},metric=false,markerPoint=cityPoint}={}){
- const pad=Math.ceil(size/8);
+function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[],profiles={},owners={},metric=false,detail=false,markerPoint=cityPoint}={}){
+ const pad=detail?size*.14:Math.ceil(size/8);
  const tablet=!!globalThis.GameMapLandscape;
  const above=[0,tablet?-20-2*pad:-17,'middle'];
  const nearby=[above,[0,38,'middle'],[-23,8,'end'],[23,8,'start'],
@@ -1127,7 +1128,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
  const positions=cities.map(c=>markerPoint(c));
  // Within this layout pass only, compare a label against nearby icons
  // and placed text. Wide labels occupy every strip they cross.
- const icons=new Map(),placed=new Map();
+ const icons=new Map(),placed=new Map(),local=[];
  const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
  function indexBox(index,box){
   for(let i=Math.floor(box[0]/64),end=Math.floor(box[2]/64);i<=end;i++){
@@ -1150,6 +1151,16 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   const scale=globalThis.GameMapRegistration?.iconScale?.(city.id)??1;
   const [left,topEdge,width,height]=art.frame(tier,x,y);
   const [l,t,w,h]=[x+(left-x)*scale,y+(topEdge-y)*scale,width*scale,height*scale];
+  if(detail){
+   // The miniature and its standard share a pivot with the full-size fort.
+   // Keep the original hit cell and stockade position independent of zoom.
+   const factor=art.miniature(tier),half=w*factor/2,rise=h*factor/2;
+   indexBox(icons,[x-half,y-rise,x+half,y+rise+scale]);
+   const k=scale*factor*(tier==='outpost'?.75:1);
+   if(!site)indexBox(icons,[x+6*k,y-19*k,x+17*k,y-4*k]);
+   local[i]={half,rise,flag:k*6};
+   continue;
+  }
   indexBox(icons,[l-1,t-1,l+w+1,t+h+1]);
   if(!site){
    const k=scale*(tier==='outpost'?.75:1);
@@ -1165,7 +1176,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   // Unifont uses half-width digits. Count only the numeric topic suffix this way.
   const translated=GameI18n.t(name),suffix=translated.match(/ [+-]?[0-9,]+$/u);
   const width=(Array.from(translated).length-(suffix?suffix[0].length/2:0))*size;
-  const gutter=tablet?Math.ceil(size*.4):pad;
+  const gutter=detail?size*.56:tablet?Math.ceil(size*.4):pad;
   const ownFrame=[x-21,y-13,x+21,y+21];
   const offset=offsets[city.id];
   const preferred=offset?.[0]===0&&offset[1]===-24&&offset[2]==='middle'?above:offset||above;
@@ -1173,7 +1184,14 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   const clear=tablet?[[0,size+19,'middle'],[0,-34-2*pad,'middle'],
    [-23-gutter,size/2,'end'],[27+gutter,size/2,'start'],
    [-gutter-1,-17-2*pad,'end'],[gutter+27,-17-2*pad,'start']]:[];
-  const unique=new Map([...clear,...wide,preferred,...nearby].map(point=>[point.join(','),point]));
+  const choices=[...clear,...wide,preferred,...nearby];
+  if(detail){
+   const {half,rise,flag}=local[index];
+   const dx=Math.min(0,flag-width/2-gutter-.4);
+   choices.unshift([dx,-rise-pad*2-.4,'middle'],[0,rise+size+1.4,'middle'],
+    [-half-gutter-.5,size*.36,'end'],[half+gutter+.5,size*.36,'start']);
+  }
+  const unique=new Map(choices.map(point=>[point.join(','),point]));
   if(!sparse){
    for(const dy of [-16,25,-28,38,-40,50])for(const dx of [-16,16,-28,28])
     unique.set([dx,dy,'middle'].join(','),[dx,dy,'middle']);
@@ -1185,7 +1203,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   const inside=b=>b[0]>=world.x&&b[1]>=top&&b[2]<=world.x+world.width&&b[3]<=top+world.height;
   const fit=({bounds:b})=>inside(b)&&(tablet||!overlaps(b,ownFrame))&&!occupied(icons,b);
   const valid=candidates.filter(fit);
-  if(tablet){
+  if(tablet&&!detail){
    // Price only feasible locations. Keep a nearby name preferable to a
    // remote patch of clear ground, even in the floodplain.
    const score=new Map(valid.map(c=>{
@@ -1408,10 +1426,11 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
  const auto=mode==='major';
  function settings(zoom,scale){
   const level=zoom>=3?3:zoom>=1.9?2:zoom>=1.5?1:0;
-  const size=auto&&scale?Math.max(12,Math.min(44,2*Math.ceil(5.5/scale))):16;
-  return {level,size,key:level+'-'+size};
+  const detail=scale>=2.2&&!!globalThis.GameMapLandscape?.miniature;
+  const size=detail?Math.min(8,Math.max(3,Math.round(30/scale))):auto&&scale?Math.max(12,Math.min(44,2*Math.ceil(5.5/scale))):16;
+  return {level,size,detail,key:level+'-'+size};
  }
- function markup({level,size},labelFor=mapCityName,metric=false,wharves=[]){
+ function markup({level,size,detail=false},labelFor=mapCityName,metric=false,wharves=[]){
   if(mode==='none')return '';
   function visible(c){
    if(!auto)return mode==='all'||profiles[c.id]?.tier===mode;
@@ -1421,13 +1440,14 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
    return level>=2||rank(c)>=(level===1||size<=18?1:2);
   }
   const sparse=auto&&(level<3||metric);
-  const options={size,sparse,wharves,markerPoint,profiles,owners,metric,priority:sparse?rank:undefined};
+  const options={size,detail,sparse,wharves,markerPoint,profiles,owners,metric,priority:sparse?rank:undefined};
   return layoutCityLabels(active,offsets,world,labelFor,visible,options)
    .map(({city,name,x,y,anchor,bounds,scale})=>{
     const text=`<text class="map-city-name" x="${x}" y="${y}" text-anchor="${anchor}" data-city-label="${city.id}" aria-hidden="true">${escapeHtml(name)}</text>`;
     if(!globalThis.GameMapLandscape||metric)return text;
     const [l,t,r,b]=bounds;
-    return `<g class="city-tablet"${scale?' font-size="'+(scale*size)+'"':''}><path d="M${l+3} ${t}H${r-3}l3 3V${b-3}l-3 3H${l+3}l-3-3V${t+3}Z"/>${text}</g>`;
+    const cut=Math.min(3,size*.26);
+    return `<g class="city-tablet"${city.id===focused?' data-focused=""':''}${scale?' font-size="'+(scale*size)+'"':''}><path d="M${l+cut} ${t}H${r-cut}l${cut} ${cut}V${b-cut}l-${cut} ${cut}H${l+cut}l-${cut} -${cut}V${t+cut}Z"/>${text}</g>`;
    }).join('');
  }
  return {settings,markup};
@@ -1638,6 +1658,7 @@ function renderMap(){
  const mountainMask=recolor?.patches.map(p=>p.runs.map(([y,x,n])=>`M${x} ${y}h${n}v1h-${n}z`).join('')).join('')||'';
  const mountainDefs=mountainMask?`<clipPath id="western-mountain-faces"><path d="${mountainMask}"/></clipPath><filter id="western-mountain-color" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${recolor.color_matrix.join(' ')}"/></filter>`:'';
  const mountainColors=mountainMask?`<g clip-path="url(#western-mountain-faces)" data-terrain-recolor="chengdu-west"><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}" filter="url(#western-mountain-color)"/></g>`:'';
+ const capitals=new Set(factions.map(f=>f.city));
  const markers=chart?.markers?.(active,cityPoint,cityProfiles);
  const markerPoint=markers?.point||cityPoint;
  const leaders=[];
@@ -1653,10 +1674,10 @@ function renderMap(){
   const position=outpost?'':` x="${x}" y="${y}"`;
   const layers=site
    ?`<path d="M${x-9},${y} L${x},${y-9} L${x+9},${y} L${x},${y+9} Z" fill="#102824" fill-opacity=".75" stroke="#fff" stroke-width="2" stroke-dasharray="4 2"/>`
-   :castleSprite(factionCastleColors(owner),position,tier,globalThis.GameMapLandscape?.standard?.(factionsById.get(owner),date)||factionsById.get(owner)?.captain);
+   :castleSprite(factionCastleColors(owner),position,tier,globalThis.GameMapLandscape?.standard?.(factionsById.get(owner),date)||factionsById.get(owner)?.captain,outpost?[0,0]:[x,y]);
   const pigment=globalThis.GameMapLandscape?.pigment(owner,mapColor(owner));
   const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(0.75)">${layers}</g>`:layers;
-  const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}">${seal}</g>`:seal;
+  const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}"${capitals.has(c.id)?' data-capital=""':''}>${seal}</g>`:seal;
   const [left,top,w,h]=globalThis.GameMapLandscape?.frame(tier,x,y)??[x-20,y-11,40,30];
   const iconScale=globalThis.GameMapRegistration?.iconScale?.(c.id)??1;
   const poly=(markers||chart)?.hitPolygon?.(c.id,activeIds);
@@ -1664,8 +1685,9 @@ function renderMap(){
   const clip=poly?`<defs><clipPath id="hit-${c.id}"><polygon points="${poly}"/></clipPath></defs>`:'';
   const limit=poly?` clip-path="url(#hit-${c.id})"`:'';
   const fit=iconScale===1?'':` transform="translate(${x} ${y}) scale(${iconScale}) translate(${-x} ${-y})"`;
+  const pivot=pigment?` class="fort-pivot" style="transform-origin:${x}px ${y}px;--miniature:${landscape.miniature(tier)}"`:'';
   const actionable=mapAction?.targets.includes(c.id);
-  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
+  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
  }).join('');
  const registeredPath=(points,options)=>{
   const d=landMapPath(points,options);
@@ -1724,7 +1746,7 @@ function renderMap(){
  })).join('');
  const offsets=preview?.city_label_offsets||view.catalog.city_label_offsets||{};
  namePlan=mapNamePlan({active,markerPoint,offsets,world,profiles:cityProfiles,owners,focused,mode:cityLabels,opening:!!canInspect,
-  capitals:new Set(factions.map(f=>f.city)),player:preview?.faction||game?.player,
+  capitals,player:preview?.faction||game?.player,
   major:new Set([...added,...view.catalog.map_presentation.labelled_city_ids])});
  // The topic bar changes the available height. Let the camera measure the
  // live viewport before placing campaign labels, including their metric.
@@ -1737,7 +1759,7 @@ function renderMap(){
  const infrastructure=wharves.map(n=>{
   const [x,y]=n.position,label=escapeHtml(battlePlain(n.name_tc,n.name_ja));
   const [a,b]=n.berth??n.position;
-  const stem=x===a&&y===b?'':`<g pointer-events="none" stroke="#2d2114" stroke-width="1.1"><path d="M${a} ${b}L${x} ${y}"/><circle cx="${a}" cy="${b}" r="1.7" fill="#ffe890"/></g>`;
+  const stem=x===a&&y===b?'':`<g class="wharf-stem" pointer-events="none" stroke="#2d2114" stroke-width="1.1"><path d="M${a} ${b}L${x} ${y}"/><circle cx="${a}" cy="${b}" r="1.7" fill="#ffe890"/></g>`;
   return stem+`<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y}) scale(.75)"><title>${label}</title><rect x="-12" y="-12" width="24" height="24" fill="transparent"/><path d="M0-8L8 0L0 8L-8 0Z"/><path d="M-4 0H4"/></g>`;
  }).join('');
  const bridges=mapBridgeLayer([roads,expansionRoads,regionalRoads,navigableSeas,navigableRivers],bridgePaths,
@@ -1763,7 +1785,7 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${canalWater}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}<g class="fort-leaders" pointer-events="none" fill="#ffe5a5" stroke="#422c15" stroke-width="1.2">${leaders.join('')}</g>${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${canalWater}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}${bridges}<g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}<g class="fort-leaders" pointer-events="none" fill="#ffe5a5" stroke="#422c15" stroke-width="1.2">${leaders.join('')}</g>${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  ${landscape&&!mapAction?`<div class="season-tablet" data-season-month="${date.month}">${date.year}年 ${date.month}月 <b>${landscape.seasonName(date.month)}</b></div>`:''}
  ${!mapAction&&extent?extent.controls(locationText):''}
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
@@ -1800,7 +1822,8 @@ function renderMap(){
  const choose=(id,inspect=false)=>{
   if(busy)return;
   if(districts&&preview.district){
-   districts.select(id);
+   // A location jump in district mode inspects area without changing sides.
+   districts.select(id,inspect);
    if(!inspect)mapNavigation.focus(...cityPoint(board.find(c=>c.id===id)),mapCamera.zoom);
    return;
   }
@@ -1831,6 +1854,7 @@ function renderMap(){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
    $('#world-map').dataset.ink=ink;
+   $('#world-map').dataset.range=scale>=2.2?'local':scale<1.4?'atlas':'regional';
    if(extent?.active)$('#world-map').style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
    // Nearby midpoints can still overlap after changing projection or zoom.
    // Reserve the displayed positions before laying out disaster callouts.
@@ -1845,14 +1869,15 @@ function renderMap(){
     sign.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${1/scale}) translate(${offset} 0)`);
    }
   }
+  if(scale)landscape?.detail?.($('#world-map'),scale);
   if(scale)disasterMap?.resize(scale,zoom);
-  if(scale&&namePlan&&(!nameKey||cityLabels==='major'||forceNames)){
+  if(scale&&namePlan){
    const settings=namePlan.settings(zoom,scale);
    if(forceNames||nameKey!==settings.key){
     const names=$('#map-names');
     names.setAttribute('font-size',settings.size);
     names.innerHTML=namePlan.markup(settings,showTopics?topicName:mapCityName,showTopics&&mapTopics.hasValues,
-     showTopics&&['grain','people'].includes($('#stage').dataset.topic)?wharves:[]);
+     settings.detail||showTopics&&['grain','people'].includes($('#stage').dataset.topic)?wharves:[]);
     names.querySelectorAll('[data-city-label]').forEach(mapTopics?.bindTarget||bindMapTarget);
     nameKey=settings.key;
    }

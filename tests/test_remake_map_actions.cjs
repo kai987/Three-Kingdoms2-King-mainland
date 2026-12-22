@@ -29,6 +29,7 @@ context.request=async path=>{
 };
 context.hasCommandBook=kind=>commandBookFixture.api.can(view,kind);context.commandBookReason=kind=>commandBookFixture.api.reason(view,kind);
 vm.createContext(context);
+vm.runInContext(source.slice(source.indexOf('function plateauRisk('),source.indexOf('function routeRisk(')),context);
 vm.runInContext(source.slice(source.indexOf('const routeModes='),source.indexOf('function factionResources(')),context);
 vm.runInContext(source.slice(source.indexOf('function departureLimit('),source.indexOf('function departure(')),context);
 function testSupplyOverlay(){

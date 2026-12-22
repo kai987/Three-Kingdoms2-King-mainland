@@ -95,6 +95,9 @@
   return `<svg class="realm-banner" viewBox="0 -33 26 31" width="27" height="32" color="${colour}" aria-hidden="true">
    <use href="#castle-outline-pixels"/><use href="#castle-fill-pixels"/>${insignia(name)}</svg>`;
  }
+ function miniature(tier){
+  return tier==='giant'?.86:tier==='large'?.76:.7;
+ }
  function frame(key,x,y){
   const [w,h]=key==='site'?[18,18]:towns[key];
   const scale=key==='outpost'?.75:1;
@@ -168,7 +171,67 @@
    ${marks.length?`<defs>${defs}<mask id="land-stencil" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><image width="${width}" height="${height}" href="${layer('land.png')}"/></mask></defs>
     <g mask="url(#land-stencil)" class="land-impacts">${marks.join('')}</g>`:''}</g>`;
  }
- const api={season,pigment,project,paint,castles,banner,standard,insignia,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ // Merchant craft are scenery. Sample only active navigable reaches once per
+ // map instance, beneath forts and outside all hit targets and unit layers.
+ function paintShipping(svg,layer){
+  const used=new Set(),boats=[];
+  for(const reach of svg.querySelectorAll('.river-lane,.coastal-lane')){
+   const length=reach.getTotalLength();
+   if(length<24)continue;
+   const {x,y}=reach.getPointAtLength(length*.53);
+   const u=Math.floor(x/12),v=Math.floor(y/12);
+   if(used.has(u+','+v))continue;
+   for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++)used.add(i+','+j);
+   const size=length>49?.185:.14;
+   boats.push(`<use href="#merchant-sail" transform="translate(${x} ${y}) scale(${u%2?size:-size} ${size})"/>`);
+  }
+  layer.innerHTML=`<defs>
+   <linearGradient id="bamboo-cloth"><stop stop-color="#ae7846"/><stop offset=".52" stop-color="#ffe1a0"/><stop offset="1" stop-color="#ba8650"/></linearGradient>
+   <g id="merchant-sail" stroke-linejoin="round">
+    <ellipse cy="1.2" rx="10" ry="1.6" fill="#113439" opacity=".63"/>
+    <path d="M-12-1Q-4 3 12 .6M-8 2Q-6 3 5 2.5M-14 0l-5-1" fill="none" stroke="#c5e2d3" stroke-width=".48" opacity=".78"/>
+    <path d="M-10-4Q-3-1 11-4L7 .2Q-1 1.7-8 0Z" fill="#5c351f" stroke="#291d12" stroke-width=".65"/>
+    <path d="M-9-3Q-2 0 10-3M-5-1H6" fill="none" stroke="#dfb777" stroke-width=".56"/>
+    <path d="M-2-3V-22M5-3V-16M-10-3L-2-21 11-4" stroke="#412917" stroke-width=".55" fill="none"/>
+    <path d="M-6-18L-1-21Q3-13 1-6L-7-5ZM4-14L7-15Q10-10 9-6H4Z" stroke="#613d26" stroke-width=".4" fill="url(#bamboo-cloth)"/>
+    <path d="M-6-15L0-17M-6-12L1-14M-7-9L2-10M4-11L8-12M4-8L9-9" stroke="#614329" stroke-width=".44" opacity=".7"/>
+   </g></defs>${boats.join('')}`;
+ }
+ // The overview remains visible under slow or missing tiles.
+ // A pan within a tile set performs no DOM writes.
+ const stamp=root?.document?.currentScript?.getAttribute('data-detail');
+ const detailSuffix=/^[a-f0-9]{64}$/.test(stamp||'')?'?v='+stamp:'';
+ function detail(svg,scale){
+  const layer=svg?.querySelector?.('#map-detail');
+  if(!layer)return;
+  if(scale<3.5){
+   if(layer.firstChild)layer.replaceChildren();
+   return;
+  }
+  const ships=svg.querySelector('#merchant-shipping');
+  if(ships&&!ships.firstChild)paintShipping(svg,ships);
+  const projection=svg.dataset.projection;
+  const [w,h,count]=projection==='eqc'?[312,300,6]:[338,256,4];
+  const {x,y,width,height}=svg.viewBox.baseVal;
+  const tiles=new Map();
+  for(let j=Math.max(0,Math.floor(y/h));j<Math.min(count,Math.ceil((y+height)/h));j++){
+   for(let i=Math.max(0,Math.floor(x/w));i<Math.min(count,Math.ceil((x+width)/w));i++){
+    tiles.set(projection+'-'+i+'-'+j,[i*w,j*h]);
+   }
+  }
+  for(const image of Array.from(layer.children)){
+   if(!tiles.delete(image.dataset.tile))image.remove();
+  }
+  for(const [key,[u,v]] of tiles){
+   const image=svg.ownerDocument.createElementNS(svg.namespaceURI,'image');
+   image.dataset.tile=key;
+   for(const [attr,value] of Object.entries({x:u-.125,y:v-.125,width:w+.25,height:h+.25}))image.setAttribute(attr,value);
+   image.addEventListener('error',()=>image.remove(),{once:true});
+   image.setAttribute('href',asset('detail/'+key+'.webp',detailSuffix));
+   layer.append(image);
+  }
+ }
+ const api={detail,season,pigment,project,paint,castles,banner,standard,insignia,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

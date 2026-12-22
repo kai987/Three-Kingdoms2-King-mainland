@@ -1,0 +1,10 @@
+Running 8 tests using 2 workers
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (18.8s)
+  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (23.1s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1606:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (16.9s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:1606:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (19.2s)
+  ✓  5 [desktop-chromium] › tests/browser_ui.spec.mjs:3123:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (13.0s)
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:3123:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (14.3s)
+  ✓  7 [desktop-chromium] › tests/browser_ui.spec.mjs:5956:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (40.0s)
+  ✓  8 [touch-chromium] › tests/browser_ui.spec.mjs:5956:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (40.1s)
+  8 passed (1.6m)

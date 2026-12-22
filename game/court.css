@@ -1344,3 +1344,69 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   }
  }
 }
+
+/* Map 3.0. Keep the political wash separate from the survey and route overlays. */
+#stage #world-map:not([data-districts]) #realm-areas{
+ & .realm-tints{opacity:.55;filter:saturate(.76)}
+ & [data-faction=wei]{fill:#203f68}
+ & [data-faction=wu]{fill:#9f4128}
+ & [data-faction=shu]{fill:#416728}
+ & [data-faction=liu_zhang],& [data-faction=liu_yan]{fill:#23614e}
+ & [data-faction=ma_teng]{fill:#703454}
+ & .realm-halo{stroke:#39220d;stroke-width:3;opacity:.48}
+ & .realm-case{stroke:#3a2d18;stroke-width:2.5}
+ & :is(.realm-rim,.realm-frontier){stroke:#f8d793;stroke-width:1.3;stroke-dasharray:none;filter:none}
+ & .province-borders{stroke:#ffdf94;stroke-width:.85;opacity:.74}
+}
+#stage:has(#district-layer) #world-map:not([data-districts]) #realm-areas .realm-tints{
+ opacity:.66;
+ & [data-territory]{stroke:#ffdd9a;stroke-opacity:.55}
+ & .selected-realm{filter:brightness(1.13);stroke:#ffe199;stroke-opacity:.77;stroke-width:.95}
+}
+#stage[data-topic=realm][data-realms=on] #world-map>image{filter:none}
+#stage:has(#district-layer):not([data-network=true]) #world-map[data-range=atlas]:not([data-districts]){
+ & :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.09}
+ & .fort-pivot{transform:scale(.86)}
+ & .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
+ & .city-hit:not(:hover,:focus-visible,.selected) .map-fort:not([data-capital],[data-tier=giant],[data-tier=large]){
+  opacity:.78;
+  & .fort-standard{display:none}
+ }
+ & .city-hit:not(:hover,:focus-visible) .city-outline{stroke:none}
+ & .city-tablet{opacity:.87}
+}
+#world-map[data-range=local]{
+ & .fort-pivot{transform:scale(var(--miniature))}
+ & .fort-standard{transform:translate(6px,-3px) scale(.48)}
+ & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}
+ & .city-tablet .map-city-name{font-weight:500}
+ & .fort-leaders>*{vector-effect:non-scaling-stroke;stroke-width:1.4;opacity:.65}
+ & .fort-leaders circle{r:.5px}
+ & [data-map-wharf]>path{transform:scale(.49)}
+ & [data-headquarters]{transform-box:fill-box;transform-origin:center;scale:.42}
+}
+#stage:not(:has(#district-layer))[data-topic=realm]:not([data-network=true]) #world-map[data-range=local]{
+ & #realm-areas .realm-tints{opacity:.06;filter:none}
+ & #realm-areas :is(.realm-halo,.province-borders,.realm-case),& .realm-title{display:none}
+ & #realm-areas :is(.realm-rim,.realm-frontier){opacity:.38;stroke-width:.19}
+ & .canal-bed{stroke:#2c6474;opacity:.88}
+ & #merchant-shipping{display:inline;opacity:.87}
+ & #map-detail image{filter:saturate(.8) brightness(.91)}
+ & .river-lane{stroke:#cbe7d8;stroke-dasharray:2 7;stroke-width:1.25}
+ & [data-river-bridge]>path:first-child{stroke:#472c18;stroke-width:1.43}
+ & [data-river-bridge]>path:last-child{stroke:#d0ac73;stroke-width:1;stroke-dasharray:.39 .07}
+ & .wharf-stem{stroke-width:.3}
+ & .wharf-stem circle{r:.68px}
+ & :is(.road-underlay,.road-line,[data-river-bridge]){opacity:.88}
+ & .road-underlay{stroke:#644627;stroke-width:6}
+ & .road-line{stroke:#e1c08b}
+ & :is(.river-lane,.coastal-lane){opacity:.25}
+ &:has(.city-tablet[data-focused]) .city-hit.selected:not(.action-target,.march-preview-target,:hover,:focus-visible) .city-outline{stroke:none}
+ & .city-tablet[data-focused] path{stroke:#ffdf8e;stroke-width:2.5;fill:#134239}
+ & .city-tablet[data-focused] text{fill:#ffdfa2}
+}
+
+/* Square frontier portraits fill the ruler panel edge to edge. */
+#inspector #setup-summary [data-portrait-person^="world-"] img{object-fit:cover}
+
+#merchant-shipping{display:none;pointer-events:none}

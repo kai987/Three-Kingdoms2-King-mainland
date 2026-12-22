@@ -408,6 +408,13 @@ def soldier_combat_static_assets(here=None):
         return {}
 
 
+def map_detail_static_assets():
+    files = (f'assets/map-detail/{projection}-{x}-{y}.webp'
+             for projection, count in [('eqc', 6), ('laea', 4)]
+             for x in range(count) for y in range(count))
+    return {'/' + name: (name, 'image/webp') for name in files}
+
+
 def enhanced_battle_static_assets(here=None):
     return _listed_assets(here, 'battle-enhanced', 'tk2-battle-enhanced-v1',
                           r'[A-Za-z0-9_-]+\.png', index_fallback=True, scale=4)
@@ -1145,6 +1152,7 @@ def main():
     static.update(battle_marker_static_assets())
     static.update(soldier_combat_static_assets())
     static.update(battlefield_static_assets())
+    static.update(map_detail_static_assets())
     static.update(enhanced_battle_static_assets())
 
     lab = TestBench(game) if args.test_lab else None

@@ -22,10 +22,10 @@ require('./map-geography.js');
 
 // Keep the same two-pixel world grid as the realm layer. Use the compiled
 // hydrography, including replacements for the retired river corridors.
-async function paint({grid, land, levels, ridges, geography, additions}) {
+async function paint({grid, land, valleys, levels, ridges, geography, additions, detail=false}) {
   const {width:w, height:h, step} = grid;
   const wide = !!geography.extent;
-  const W = w*step, H = h*step, scale = wide ? 3 : 4;
+  const W = w*step, H = h*step, scale = detail ? 8 : wide ? 3 : 4;
   // Convert only the decorative biome thresholds. Elevations, water and
   // ridge coordinates are sampled directly in the requested projection.
   const climateX=x=>wide?(x-1020)*1.13+676:x;
@@ -41,6 +41,21 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
     return image;
   }
   const atlas = await texture(land);
+  const fields = await texture(valleys);
+  if(fields.width!==1254||fields.height!==1254)throw Error('Unexpected valley atlas');
+  // Keep a safe inset around each paint sample. Reflect the wave texture
+  // at the ends, warping the reflection axes to avoid a visible tile grid.
+  const foamCanvas=document.createElement('canvas');
+  foamCanvas.width=foamCanvas.height=608;
+  const waves=foamCanvas.getContext('2d');
+  waves.drawImage(fields,636,636,608,608,0,0,608,608);
+  const ripple=waves.getImageData(0,0,608,608).data;
+  const reflect=i=>Math.abs((i+608)%1214-607);
+  function current(i,j) {
+    const u=reflect(Math.floor(i+68*noise(i/260,j/174)));
+    const v=reflect(Math.floor(j+42*noise(j/189,i/178)));
+    return ripple[4*(v*608+u)+1]-84;
+  }
   if (step!==2 || W!==(wide?1872:1352) || H!==(wide?1800:1024) || atlas.naturalWidth!==1448 || atlas.naturalHeight!==1086)
     throw Error('Unexpected regional source dimensions');
   const ocean = new Uint8Array(w*h), river = new Uint8Array(w*h);
@@ -129,11 +144,11 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
   // Each tile is a rect of the art atlas in native pixels. The hinterland
   // has a different mix of vegetation from the valley floors.
   const pieces=[
-    [[800,293,492,212],[863,303,519,174],[741,317,413,177]],  // cultivated plains
+    [[10,10,604,604]],  // cultivated plains
     [[399,3,444,96],[600,33,351,110]],                       // open steppe
     [[0,0,271,123],[16,0,301,103]],                         // dunes
-    [[760,691,670,382],[212,745,553,330],[770,536,584,334]],// wooded hills
-    [[114,456,350,118],[830,298,402,175]],                  // basins
+    [[10,640,604,604]],// wooded hills
+    [[640,10,604,604]],                  // basins
     [[324,300,352,160],[375,100,422,181],[974,6,449,209]], // rocky uplands
     [[1,222,140,350],[1,370,119,291]],                      // snowfields
     [[239,33,202,161],[162,90,202,127]],                   // dry foothills
@@ -244,11 +259,14 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
     for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
       const pick=(s)=>grain(i+17*b+s,j*67+s)+.5;
       const [left,top,width,height]=set[Math.floor(pick(1)*set.length)];
-      const sw=Math.min(width,(dx+2*pad)*(.72+.26*pick(2))),sh=Math.min(height,(dy+2*pad)*(.73+.27*pick(3)));
+      const lush=b===0||b===3||b===4;
+      const ratio=lush?1.3+.56*pick(2):.72+.26*pick(2);
+      const sw=Math.min(width,(dx+2*pad)*ratio),sh=Math.min(height,(dy+2*pad)*ratio);
       ink.clearRect(0,0,stamp.width,stamp.height);
       ink.save();
       if(pick(7)>.5){ink.translate(stamp.width,0);ink.scale(-1,1);}
-      ink.drawImage(atlas,left+(width-sw)*pick(4),top+(height-sh)*pick(5),sw,sh,0,0,stamp.width,stamp.height);
+      ink.imageSmoothingQuality="high";
+      ink.drawImage(lush?fields:atlas,left+(width-sw)*pick(4),top+(height-sh)*pick(5),sw,sh,0,0,stamp.width,stamp.height);
       ink.restore();
       ink.save();ink.globalCompositeOperation='destination-in';
       for(const [a,c] of [[stamp.width,0],[0,stamp.height]]){
@@ -463,18 +481,18 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
         const shelf=Math.exp(-depth/26), shallows=Math.exp(-depth/5.4);
         const streak=noise(x/6,y*1.4+3*brush);
         const wave=clamp((streak-.28)*7)*clamp(.36+swell+brush);
-        const wash=9*speckle+11*fine+13*brush+23*swell+11*streak+wave*46;
+        const wash=4*speckle+6*fine+12*brush+15*swell+7*streak+wave*19+current(i,j)*.57;
         const foam=clamp(1.2-shore)*54+clamp(1-Math.abs(depth-3.6))*23;
-        rgb[k]=28+25*shelf+6*shallows+wash+foam*.85;
-        rgb[k+1]=82+51*shelf+35*shallows+wash+foam*.98;
-        rgb[k+2]=108+43*shelf+33*shallows+wash+foam*.94;
+        rgb[k]=5+11*shelf+48*shallows+wash*.72+foam*.85;
+        rgb[k+1]=63+39*shelf+42*shallows+wash+foam*.98;
+        rgb[k+2]=73+35*shelf+27*shallows+wash+foam*.94;
       } else {
         // Raise chroma in midtones while protecting pale snow and dark
         // crevices. Ochre highlights and green canopies retain separate hues.
         const ink=.30*rgb[k]+.59*rgb[k+1]+.11*rgb[k+2];
         const tone=clamp((230-ink)/55)*clamp(ink/64);
-        const sun=tone*(6+.075*(ink-90));
-        for(let c=0;c<3;c++)rgb[k+c]+=sun+tone*(rgb[k+c]-ink)*.23;
+        const sun=tone*(-8+.13*(ink-112));
+        for(let c=0;c<3;c++)rgb[k+c]+=sun-tone*(rgb[k+c]-ink)*.08;
         // Retain the painted surface up to the bank.
         const edge=clamp((shore+2.2)/1.76);
         const shadow=clamp(1-Math.abs(shore+.52)*2);
@@ -490,15 +508,21 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
         const water=clamp((channel+.28)*1.92);
         const bank=clamp(1-Math.abs(channel+.64)*1.1)*.56;
         const wave=noise(x/2,y*2.7+fine),glint=clamp((wave-.31)*9);
-        const v=6*speckle+17*fine+19*noise(x/14,y/8)+17*wave+28*glint;
+        const v=3*speckle+9*fine+15*noise(x/14,y/8)+13*wave+26*glint+current(i,j)*.42;
         const deep=clamp((channel-.45)/1.92);
-        rgb[k]=mix(mix(rgb[k],211,bank),36-16*deep,water)+v;
-        rgb[k+1]=mix(mix(rgb[k+1],200,bank),155-34*deep,water)+v;
-        // Shallow tributaries lose blue to adjacent ochre banks under
-        // WebP chroma subsampling. Preserve the original deep-water tone.
-        rgb[k+2]=mix(mix(rgb[k+2],160,bank),210-43*deep,water)+v;
+        rgb[k]=mix(mix(rgb[k],184,bank),detail?54-29*deep:29+deep,water)+v;
+        rgb[k+1]=mix(mix(rgb[k+1],185,bank),detail?126-46*deep:144-51*deep,water)+v;
+        // Keep a cool bias on narrow streams next to ochre banks under
+        // WebP chroma subsampling.
+        rgb[k+2]=mix(mix(rgb[k+2],154,bank),detail?150-54*deep:209-86*deep,water)+v;
       }
     }
+  }
+  if(detail){
+    // Keep the master on the offline page while the encoder reads tiles.
+    // A second full-sized copy never crosses the Playwright transport.
+    globalThis.detailMaster=final;
+    return;
   }
   ctx.putImageData(final,0,0);
   const small=document.createElement('canvas');

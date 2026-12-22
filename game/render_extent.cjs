@@ -10,7 +10,52 @@ const read=name=>fs.readFileSync(path.join(__dirname,name));
 const inputs=['build_extent.py','render_extent.cjs','geographic_grid.py','geographic_routes.py',
  'build_geography.py','render_regional_map.cjs','render_seasons.cjs','map-geography.js',
  'config/geographic-216.json','map-source/extent-tiles.sha256','map-source/geographic-vectors.json',
- 'map-source/regional-land.png','map-source/ridges.png'];
+ 'map-source/regional-land.png','map-source/valleys.png','map-source/ridges.png'];
+
+// Neighbouring tiles overlap by a pixel to avoid hairline gaps on fractional zoom.
+// Sample both projections from one master, at eight pixels per world unit.
+function encodeTile({regional,x,y,w,h}){
+ const {data:src,width:stride}=globalThis.detailMaster;
+ const patch=document.createElement('canvas'),ctx=patch.getContext('2d');
+ patch.width=w*8+2;patch.height=h*8+2;
+ const tile=ctx.createImageData(patch.width,patch.height),out=tile.data;
+ if(!regional){
+  for(let j=0;j<patch.height;j++){
+   const row=4*(Math.max(0,Math.min(1800*8-1,y*8+j-1))*stride+x*8);
+   const start=j*patch.width*4+4;
+   out.set(src.subarray(row,row+w*32),start);
+   out.set(src.subarray(row-(x?4:0),row-(x?4:0)+4),start-4);
+   const right=row+w*32-(x+w===1872?4:0);
+   out.set(src.subarray(right,right+4),start+w*32);
+  }
+ }else{
+  // Interpolate the same survey grid used by campaign_crop.cjs.
+  const line=v=>Array.from({length:w+3},(_,u)=>GameMapExtent.fromBase([x+u-1,v]));
+  let top=line(y-1);
+  for(let b=-1;b<=h;b++){
+   const bottom=line(y+b+1);
+   for(let j=Math.max(0,-1-8*b);j<8&&8*b+j<=8*h;j++){
+    const fy=(j+.5)/8;
+    let index=((b*8+j+1)*patch.width)*4;
+    for(let a=-1;a<=w;a++){
+     const u=top[a+1][0]*(1-fy)+bottom[a+1][0]*fy,v=top[a+1][1]*(1-fy)+bottom[a+1][1]*fy;
+     const du=top[a+2][0]*(1-fy)+bottom[a+2][0]*fy-u,dv=top[a+2][1]*(1-fy)+bottom[a+2][1]*fy-v;
+     for(let i=Math.max(0,-1-8*a);i<8&&8*a+i<=8*w;i++){
+      const sx=u*8+du*(i+.5)-.5,sy=v*8+dv*(i+.5)-.5;
+      const left=Math.floor(sx),above=Math.floor(sy),fx=sx-left,f=sy-above;
+      const p=(above*stride+left)*4,q=p+stride*4;
+      if(p<0||q+7>=src.length)throw Error('Tile outside master');
+      for(let k=0;k<3;k++)out[index++]=(src[p+k]*(1-fx)+src[p+k+4]*fx)*(1-f)+(src[q+k]*(1-fx)+src[q+k+4]*fx)*f;
+      out[index++]=255;
+     }
+    }
+   }
+   top=bottom;
+  }
+ }
+ ctx.putImageData(tile,0,0);
+ return patch.toDataURL('image/webp',.81).split(',')[1];
+}
 
 async function main(){
  const source=fs.readFileSync(path.join(process.argv[2],'extent.json'));
@@ -21,8 +66,9 @@ async function main(){
  try{
   const page=await browser.newPage();
   const data=name=>'data:image/png;base64,'+read('map-source/'+name+'.png').toString('base64');
-  const {webp,preview,...stats}=await page.evaluate(paint,{grid,levels,geography,additions,
-   land:data('regional-land'),ridges:data('ridges')});
+  const sourceArt={grid,levels,geography,additions,
+   land:data('regional-land'),valleys:data('valleys'),ridges:data('ridges')};
+  const {webp,preview,...stats}=await page.evaluate(paint,sourceArt);
   const seasons=await page.evaluate(draw,{heights:levels,relief:{...grid,extent:true},additions});
   const files={'assets/map-wide.webp':webp};
   for(const [file,encoded] of Object.entries(seasons))files[file.replace('map-','map-wide-')]=encoded;
@@ -35,6 +81,20 @@ async function main(){
    console.log(file,bytes.length);
   }
   for(const [file,encoded] of Object.entries(files))fs.writeFileSync(path.join(__dirname,file),Buffer.from(encoded,'base64'));
+  await page.addScriptTag({path:path.join(__dirname,'map-geography.js')});
+  await page.addScriptTag({path:path.join(__dirname,'map-extent.js')});
+  await page.evaluate(paint,{...sourceArt,detail:true});
+  fs.mkdirSync(path.join(__dirname,'assets/map-detail'),{recursive:true});
+  for(const [projection,count,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
+   for(let row=0;row<count;row++)for(let col=0;col<count;col++){
+    const file=`assets/map-detail/${projection}-${col}-${row}.webp`;
+    const bytes=Buffer.from(await page.evaluate(encodeTile,{regional:projection==='laea',x:col*w,y:row*h,w,h}),'base64');
+    if(!bytes.length||bytes.length>4*1024*1024)throw Error('Invalid tile '+file);
+    receipt.outputs[file]=sha(bytes);
+    console.log(file,bytes.length);
+    fs.writeFileSync(path.join(__dirname,file),bytes);
+   }
+  }
   fs.writeFileSync(path.join(__dirname,'map-source/extent.json'),JSON.stringify(receipt,null,2)+'\n');
   fs.writeFileSync(path.join(process.argv[2],'overview.webp'),Buffer.from(preview,'base64'));
  }finally{await browser.close();}

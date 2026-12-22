@@ -37,7 +37,10 @@ PYODIDE_HASHES = {
 }
 LICENSE_HASH = '1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5'
 REGIONAL_MAP = 'assets/map-regions.webp'
-EXTENT_MAPS = ('assets/map-wide.webp', 'assets/map-wide-land.png') + tuple(
+DETAIL_MAPS = tuple(f'assets/map-detail/{projection}-{x}-{y}.webp'
+                    for projection, count in [('eqc', 6), ('laea', 4)]
+                    for x in range(count) for y in range(count))
+EXTENT_MAPS = DETAIL_MAPS + ('assets/map-wide.webp', 'assets/map-wide-land.png') + tuple(
     f'assets/map-wide-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter'))
 FORT_MAPS = tuple(f'assets/map-fort-{s}.webp' for s in ('normal', 'large', 'giant', 'outpost'))
 SEASON_MAPS = tuple(f'assets/map-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter')) + ('assets/map-land.png',)
@@ -105,7 +108,7 @@ def verify_extent(assets):
     sources = ('build_extent.py', 'render_extent.cjs', 'geographic_grid.py', 'geographic_routes.py',
                'build_geography.py', 'render_regional_map.cjs', 'render_seasons.cjs', 'map-geography.js',
                'config/geographic-216.json', 'map-source/extent-tiles.sha256', 'map-source/geographic-vectors.json',
-               'map-source/regional-land.png', 'map-source/ridges.png')
+               'map-source/regional-land.png', 'map-source/valleys.png', 'map-source/ridges.png')
     if (record.get('schema') != 'map-extent-v1' or record.get('bounds') != [72, -10, 144, 50]
             or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}
             or record.get('outputs') != {name: sha256(assets.get(name, b'')) for name in EXTENT_MAPS}
@@ -147,7 +150,7 @@ def static_allowlist():
                    'audio_effect_static_assets', 'original_ui_static_assets', 'equipment_icon_static_assets',
                    'event_scene_static_assets', 'historical_cover_static_assets',
                    'battle_static_assets', 'battlefield_static_assets', 'siege_static_assets', 'battle_marker_static_assets',
-                   'soldier_combat_static_assets', 'enhanced_battle_static_assets'):
+                   'soldier_combat_static_assets', 'map_detail_static_assets', 'enhanced_battle_static_assets'):
         assets.update(getattr(module, helper)())
     for name in EXTRA_ASSETS:
         assets['/' + name] = (name, 'text/javascript; charset=utf-8')
@@ -193,9 +196,12 @@ def rewrite_html(raw, assets=None):
                      version_url, tag, flags=re.IGNORECASE)
         if (assets and 'map-landscape.js' in assets and match[1].lower() == 'script'
                 and re.search(r"""\bsrc\s*=\s*(["'])map-landscape\.js(?:[?#][^"']*)?\1""", tag, re.I)):
-            tag = re.sub(r"""\sdata-(?:seasons|forts)\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)
+            tag = re.sub(r"""\sdata-(?:seasons|forts|detail)\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)
             stamp = sha256(json_bytes([sha256(assets[key]) for key in SEASON_MAPS]))
             tag = tag[:-1] + ' data-seasons="' + stamp + '">'
+            if all(key in assets for key in DETAIL_MAPS):
+                detail = sha256(json_bytes([sha256(assets[key]) for key in DETAIL_MAPS]))
+                tag = tag[:-1] + ' data-detail="' + detail + '">'
             if all(key in assets for key in FORT_MAPS):
                 forts = sha256(json_bytes([sha256(assets[key]) for key in FORT_MAPS]))
                 tag = tag[:-1] + ' data-forts="' + forts + '">'
