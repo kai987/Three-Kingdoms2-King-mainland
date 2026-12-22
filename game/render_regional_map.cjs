@@ -587,6 +587,72 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
       rows:angles(canvas.height,50,-1/30)};
   }
   const survey=wide?surveyFields(geography.campaign):null;
+  // Work only inside the selected watersheds. Distances are measured at
+  // master resolution, before cutting tiles or projecting to the campaign.
+  function variableBeds({lines,keep}) {
+    const fixed=new Uint8Array(676*512);
+    for(const p of keep)fixed[p]=1;
+    let west=W,east=0,north=H,south=0;
+    for(const {points} of lines)for(const [x,y] of points){
+      west=Math.min(west,x);east=Math.max(east,x);
+      north=Math.min(north,y);south=Math.max(south,y);
+    }
+    const left=(Math.floor(west)-14)*scale,top=(Math.floor(north)-14)*scale;
+    const stride=(Math.ceil(east)+14)*scale-left,rows=(Math.ceil(south)+14)*scale-top;
+    const bed=new Float32Array(rows*stride).fill(-16);
+    const core=new Float32Array(bed.length).fill(-16);
+    for(const {key,points} of lines){
+      const canal=key==='hangou';
+      const knots=points.map(([x,y,width])=>{
+        const relief=rolling(Math.round(x),Math.round(y));
+        const radius=width*.5*(canal?1:1-.145*clamp((relief-180)/710));
+        return [x*scale-left,y*scale-top,radius];
+      });
+      for(let n=1;n<knots.length;n++){
+        const [ax,ay,a]=knots[n-1],[bx,by,b]=knots[n];
+        const dx=bx-ax,dy=by-ay,len2=dx*dx+dy*dy;
+        if(!len2)continue;
+        // Navigation traces can overlap the survey. Only pin their wet
+        // centre so the route never contributes a second full-width bed.
+        const pad=(Math.max(a,b)+7)*scale;
+        const x0=Math.floor(Math.min(ax,bx)-pad),x1=Math.ceil(Math.max(ax,bx)+pad);
+        const y0=Math.floor(Math.min(ay,by)-pad),y1=Math.ceil(Math.max(ay,by)+pad);
+        for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
+          const u=i+.5-ax,v=j+.5-ay,t=clamp((u*dx+v*dy)/len2);
+          const dist=Math.sqrt((u-dx*t)**2+(v-dy*t)**2)/scale;
+          const p=j*stride+i;
+          let wet=.40;
+          if(a>0){
+            const taper=n===1&&a<.68&&!canal ? .18*clamp(1-t*Math.sqrt(len2)/(scale*3)) : 0;
+            const radius=mix(a,b,t)-taper;
+            bed[p]=Math.max(bed[p],radius-dist);
+            // Leave room for a broken outer rim, but protect the interior
+            // from bank noise when the regional overview is downsampled.
+            wet=Math.max(.32,.92*radius);
+          }
+          core[p]=Math.max(core[p],wet-dist);
+        }
+      }
+    }
+    // Soften only the signed distance near the bank. Confluences are
+    // combined before smoothing and every registered vertex stays fixed.
+    const work=bed.slice();
+    for(const [input,output,step] of [[bed,work,1],[work,bed,stride]]){
+      for(let p=10*stride;p<bed.length-10*stride;p++){
+        if(input[p]<-4)continue;
+        let sum=0;
+        for(let i=-9;i<=9;i++)sum+=input[p+step*i]*(10-Math.abs(i));
+        output[p]=Math.max(output[p]-.135,mix(output[p],sum/100,.82));
+      }
+    }
+    // Pin secondary port traces after smoothing. A narrow strip of land
+    // between the navigation line and the survey must not be averaged away.
+    for(let p=0;p<bed.length;p++)bed[p]=Math.max(bed[p],core[p]);
+    return {left,top,stride,rows,bed,core,protectedWater:field(fixed,676,false)};
+  }
+  const art=geography.riverArt?variableBeds(geography.riverArt):null;
+  const proof=geography.riverProof&&art?new Uint8Array(art.bed.length):null;
+  if(proof)globalThis.riverProof={left:art.left,top:art.top,stride:art.stride,scale,proof};
   // Store short-range displacements on the one-unit master grid. Bends
   // taper to zero at crossings. Sample towards the seat to push the visible
   // channel away from its walls, without erasing the channel underneath.
@@ -639,6 +705,9 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
       rgb[k+3]=255;
       const x=(i+.5)/scale;
       let d=sample(coast,x,y),r=sample(channels,x,y);
+      let bedIndex=-1;
+      if(art&&i>=art.left&&i<art.left+art.stride&&j>=art.top&&j<art.top+art.rows)
+        bedIndex=(j-art.top)*art.stride+i-art.left;
       let dx=0,dy=0,seat=0,surveyed=r;
       {
         const a=Math.min(W-2,Math.floor(x)),b=Math.min(H-2,Math.floor(y));
@@ -663,11 +732,23 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
             river=bendField(survey.rivers,east,north,676,512,sample(survey.rivers,east,north,676,512));
           }
           r=mix(r,river,blend);
+          if(bedIndex>=0&&art.bed[bedIndex]>-6){
+            const base=art.bed[bedIndex],anchor=art.core[bedIndex];
+            const fixed=sample(art.protectedWater,u,v,676,512);
+            const weight=clamp((base+6)/2.4)*clamp(-fixed*.72);
+            const ripple=.43*noise(x/5,y/4)+.23*noise(x*.52,y*.66)
+              +.14*noise(x*.84,y*.93)+.16*clamp(r-base)-.08;
+            const line=Math.max(base+ripple,anchor);
+            r=mix(r,line,weight);
+            surveyed=Math.max(anchor-.1,mix(surveyed,Math.max(line-.17,base-.21),weight));
+            if(proof&&fixed>=0)proof[bedIndex]=4;
+          }
         }
       }
       const speckle=grain(i,j);
       const fine=noise(x/3,y/2);
       const shore=d+.32*fine+.12*speckle;
+      if(proof&&bedIndex>=0&&(shore>0||d>0))proof[bedIndex]|=2;
       if(shore>0) {
         rgb[k+3]=0;
         const brush=noise(x/18,y/9), swell=noise(x/74,y/56);
@@ -764,6 +845,7 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
         const inner=Math.min(.49,surveyed+.21-1.35*clamp(-surveyed*2));
         const outer=Math.max(-.84,surveyed*1.5+.8);
         const lip=Math.min(outer,Math.max(inner,bend));
+        if(proof&&bedIndex>=0&&lip>=0)proof[bedIndex]|=1;
         // Scatter in world space along the actual cut bank, including the
         // campaign survey. The delta uses reeds, gorges get exposed rock.
         if(!(i%4)&&!(j%4)&&lip<-.46&&lip>-1.62&&grain(i+37,j)<-.451){

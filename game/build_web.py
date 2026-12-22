@@ -109,6 +109,8 @@ def verify_regional_map(raw, assets=None):
 def verify_extent(assets):
     record = json.loads(safe_read(HERE, 'map-source/extent.json'))
     sources = ('build_extent.py', 'render_extent.cjs', 'geographic_grid.py', 'geographic_routes.py',
+               'river_widths.py', 'config/river-network.json', 'config/river-bends-29.json', 'config/atlas-28.json',
+               'config/southern-29.json', 'config/maritime-211.json', 'build_map_bridges.cjs', 'map-source/atlas-water.json',
                'build_geography.py', 'render_regional_map.cjs', 'render_seasons.cjs', 'map-geography.js',
                'config/geographic-216.json', 'map-source/extent-tiles.sha256', 'map-source/geographic-vectors.json',
                'map-source/regional-land.png', 'map-source/valleys.png', 'map-source/woodlands.png', 'map-extent.js', 'world-chart.js', 'land-chart.js', 'map-geo-bridges.js', 'map-source/ridges.png','map-source/riparian.png')

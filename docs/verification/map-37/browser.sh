@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+node tools/browser-tests/node_modules/@playwright/test/cli.js test \
+  --config tools/browser-tests/playwright.config.mjs --workers=2 --reporter=list \
+  -g 'map mouse/touch pan|dated Xiaopei|World campaign|city road beds|Map 2.1 realm'

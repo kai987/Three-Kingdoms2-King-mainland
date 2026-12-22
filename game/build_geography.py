@@ -4,6 +4,7 @@ from base64 import b64encode
 from collections import defaultdict
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -120,7 +121,7 @@ def surveyed_branches(natural, reaches, yellow, yangtze):
     }
 
 
-def hydrography(cache,fetch,reg,land,paths,channels):
+def hydrography(cache,fetch,reg,land,paths,channels,ink=None):
     """Keep the surveyed navigation terminals and share the same ink with the boat paths."""
     water = np.zeros_like(land)
     lakes = {}
@@ -141,6 +142,16 @@ def hydrography(cache,fetch,reg,land,paths,channels):
         x,y = (reg.fit(pts)//2).astype(int).T
         water[y,x] = True
 
+    if ink is not None:
+        ink.keep = water.copy()
+
+    # Share the exact registered polylines with the optional art pass.
+    # The campaign still uses the original strokes, including every port.
+    def channel(key, line, width):
+        stroke(water,line,width)
+        if ink is not None:
+            ink.add(key,line,width)
+
     # New margins include the full headwaters and neighbouring drainages.
     # Present-day lower Huang and reclaimed delta channels are deliberately omitted.
     natural = defaultdict(list)
@@ -152,7 +163,7 @@ def hydrography(cache,fetch,reg,land,paths,channels):
                     'Mekong','Namhan','Nakdong','Cagayan','Chao Phraya','Ping','Yom',
                     'Ussuri','N\'Mai','Mytinge','Irrawaddy Delta','Tumen','Mun','Chi','Hong'}:
             # Leave a dry cell between parallel gorges of the N'Mai and Nu.
-            stroke(water,line,1.6 if name=="N'Mai" else 3.2)
+            channel(name,line,1.6 if name=="N'Mai" else 3.2)
     # Match adjoining sections by their upstream/downstream ends. Do not
     # carry the modern Yellow River east across the historical floodplain.
     def extend(main,pieces,at_start=False):
@@ -170,9 +181,9 @@ def hydrography(cache,fetch,reg,land,paths,channels):
     upper = extend(max(natural['Huang'],key=len),natural['Huang'],at_start=True)
     middle = extend(max(natural['Chang Jiang'],key=len),natural['Chang Jiang'])
     lower = extend(max(natural['Yangtze'],key=len),natural['Yangtze'],at_start=True)
-    stroke(water,upper,4)
-    stroke(water,middle,4.4)
-    stroke(water,lower,4.4)
+    channel('Huang',upper,4)
+    channel('Chang Jiang',middle,4.4)
+    channel('Yangtze',lower,4.4)
     # Close the short gaps between separately catalogued reaches.
     def join(line,a,b):
         i,j = [int(np.argmin(np.linalg.norm(line-p,axis=1))) for p in (a,b)]
@@ -221,9 +232,9 @@ def hydrography(cache,fetch,reg,land,paths,channels):
             line = join(upper,reg.ports[tuple(pts[0])],reg.ports[(641,326)])
         else:
             line = reg.line(channels['display'].get(k,pts))
-        stroke(water,line,4)
-    for line in rivers.values():
-        stroke(water,line,4)
+        channel(k,line,4)
+    for tag,line in rivers.items():
+        channel(names.get(tag,tag),line,4)
 
     extras = {**atlas['rivers'],**config('southern-29')['rivers'],**channels['tributaries']}
     replaced = {'yellow_head','jinsha','jinsha_lower','yalong','yalong_head','mekong',
@@ -245,7 +256,7 @@ def hydrography(cache,fetch,reg,land,paths,channels):
                 line=np.vstack((line,marine.data[marine.query(line[-1])[1]]))
             if np.max(np.linalg.norm(np.diff(line,axis=0),axis=1))>32:
                 raise ValueError('Disconnected survey for '+k)
-            stroke(water,line,min(width,3.4))
+            channel(k,line,min(width,3.4))
             continue
         line = reg.line(channels['display'].get(k,knots))
         if k=='pampanga':
@@ -263,7 +274,7 @@ def hydrography(cache,fetch,reg,land,paths,channels):
             south = forward([[110.03,31.60],[110.12,31.72],[110.08,31.84],
                              [110.13,31.93]])
             for source in (west,south):
-                stroke(water,np.vstack((source,fork)),2.1)
+                channel('du:head',np.vstack((source,fork)),2.1)
             line = np.vstack((fork, [644,398], line[-1]))
         if outlet=='sea':
             line = np.vstack((line,marine.data[marine.query(line[-1])[1]]))
@@ -272,20 +283,21 @@ def hydrography(cache,fetch,reg,land,paths,channels):
             q = points[np.argmin(np.linalg.norm(points-line[-1],axis=1))]
             if np.linalg.norm(q-line[-1])<35:
                 line = np.vstack((line,q))
-        stroke(water,line,min(width,3.8))
+        channel(k,line,min(width,3.8))
     return water & land,rivers
 
 
-def build(cache,fetch):
+def register(cache,fetch):
+    """Shared control points for campaign geography and offline painting."""
     args = ['node','game/build_map_bridges.cjs','--atlas-paths']
-    paths = json.loads(subprocess.check_output(args,cwd=GAME.parent))
+    env = os.environ.copy()
+    env.setdefault('NODE_PATH',str(GAME.parent/'tools/browser-tests/node_modules'))
+    paths = json.loads(subprocess.check_output(args,cwd=GAME.parent,env=env))
     campaign = json.loads((GAME/'data/campaigns/208-10.json').read_bytes())
     config_geo = config('geographic-216')
     land = shore(cache,fetch)
     for ring in config_geo['shoreCuts'].values():
         polygon(land,forward(ring),False)
-    heights = elevations(cache,fetch)
-    heights[~land.repeat(2,axis=0).repeat(2,axis=1)] = 0
     channel = config('river-bends-29')
     reg = Registration(config_geo,paths,campaign,config('river-network'),channel['ports'])
     # The stable lookup key is the endpoints of a *registered* legacy stroke.
@@ -315,6 +327,14 @@ def build(cache,fetch):
         new = min(ports,key=lambda p:hypot2(p,old))
         if hypot2(new,old)<10:
             reg.fixed[old] = ports[new]
+    return reg,land,paths,channel,strokes,sea,ports
+
+
+def build(cache,fetch):
+    reg,land,paths,channel,strokes,sea,ports = register(cache,fetch)
+    config_geo = config('geographic-216')
+    heights = elevations(cache,fetch)
+    heights[~land.repeat(2,axis=0).repeat(2,axis=1)] = 0
     water,rivers = hydrography(cache,fetch,reg,land,paths,channel)
     # Preserve established seats beside the corrected Yangtze, Min and Yu.
     seats={'badong':[629,431],'wenshan':[459,411],'shujun':[471,443],'yulin':[625,701]}

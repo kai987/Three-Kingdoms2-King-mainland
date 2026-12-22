@@ -9,6 +9,7 @@ import numpy as np
 from build_geography import config, encode
 from geographic_grid import GAME, forward, inverse, polygon, resample_elevations, vectors
 from geographic_routes import stroke
+from river_widths import river_art
 
 
 BOUNDS = (72, -10, 144, 50)
@@ -63,7 +64,7 @@ def landscape(cache, fetch):
     z = resample_elevations(cache, fetch, lon, lat, 'extent-tiles.sha256', (44, 21, 57, 33))
     z[~land.repeat(2, axis=0).repeat(2, axis=1)] = 0
     geo = config('geographic-216')
-    art = dict(extent=True,
+    art = dict(extent=True, riverArt=river_art(cache, fetch),
                ridges={k: [name, project(pts).round(3).tolist()]
                        for k, (name, pts) in geo['watersheds'].items()},
                dry_basin=['柴達木', project(geo['basin']).round(3).tolist()])

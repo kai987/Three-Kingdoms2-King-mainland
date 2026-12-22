@@ -8,6 +8,8 @@ const {paint}=require('./render_regional_map.cjs');
 const {draw}=require('./render_seasons.cjs');
 const read=name=>fs.readFileSync(path.join(__dirname,name));
 const inputs=['build_extent.py','render_extent.cjs','geographic_grid.py','geographic_routes.py',
+ 'river_widths.py','config/river-network.json','config/river-bends-29.json','config/atlas-28.json',
+ 'config/southern-29.json','config/maritime-211.json','build_map_bridges.cjs','map-source/atlas-water.json',
  'build_geography.py','render_regional_map.cjs','render_seasons.cjs','map-geography.js',
  'config/geographic-216.json','map-source/extent-tiles.sha256','map-source/geographic-vectors.json',
  'map-source/regional-land.png','map-source/valleys.png', 'map-source/woodlands.png', 'map-extent.js', 'world-chart.js', 'land-chart.js', 'map-geo-bridges.js','map-source/ridges.png','map-source/riparian.png'];
@@ -60,6 +62,8 @@ function encodeTile({regional,x,y,w,h}){
 async function main(){
  const source=fs.readFileSync(path.join(process.argv[2],'extent.json'));
  const {grid,levels,geography,additions,bounds,dry}=JSON.parse(source);
+ if(!geography.riverArt)throw Error('Rebuild the extent grid with registered river artwork');
+ geography.riverProof=process.argv.includes('--river-proof');
  const {land,projection}=global.GameMapGeography;
  geography.campaign={land,projection};
  const browser=await chromium.launch({channel:'chromium'});
@@ -85,6 +89,18 @@ async function main(){
   // for the tiles. Both are sampled from the same full-resolution pixels.
   const {webp,preview,...stats}=await page.evaluate(paint,{...sourceArt,towns,crossings});
   if(stats.masterPixels.join()!=='14976,14400')throw Error('Wrong master resolution');
+  if(geography.riverProof){
+   const proof=await page.evaluate(()=>{
+    const {proof,...bounds}=globalThis.riverProof;
+    const runs=[];
+    for(let a=0,b=0;a<proof.length;a=b){
+     while(b<proof.length&&proof[b]===proof[a])b++;
+     if(proof[a])runs.push(a,b-a,proof[a]);
+    }
+    return {...bounds,runs};
+   });
+   fs.writeFileSync(path.join(process.argv[2],'river-proof.json'),JSON.stringify(proof));
+  }
   const seasons=await page.evaluate(draw,{heights:levels,relief:{...grid,extent:true},additions});
   const files={'assets/map-wide.webp':webp};
   for(const [file,encoded] of Object.entries(seasons))files[file.replace('map-','map-wide-')]=encoded;

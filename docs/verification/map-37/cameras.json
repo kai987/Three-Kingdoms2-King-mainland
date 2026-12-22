@@ -1,0 +1,320 @@
+{
+  "regional": {
+    "box": "1040.9920262673731 529.118 119.48994746525392 112.5",
+    "tiles": [
+      "eqc-3-1",
+      "eqc-3-2"
+    ],
+    "geometry": {
+      "cities": [
+        142,
+        "89a1e9dc052031654d6104ad491f48ef77f31a596a2ca539dfaddf67773dac67"
+      ],
+      "roads": [
+        215,
+        "8a48074fe5141131ccc62f894fb907fa7bfe4ffc29b01f1021cd9a0b5f9a8700"
+      ],
+      "bridges": [
+        331,
+        "a1827ad16986648470222346881abc3a9709a98c2f4b38b9cf95a61dc53bee88"
+      ],
+      "water": [
+        123,
+        "5c27184043a4b75462bd342faad1ced2001fc48af9a44f9ca8b534f2685f5c96"
+      ],
+      "ships": [
+        61,
+        "8f27f7073c7fa5c32bfe9b054144501dbc401b1ed637c2fbde9aa17c7a7c5e53"
+      ]
+    }
+  },
+  "overview": {
+    "box": "787.6027299872032 330 664.7945400255936 450",
+    "tiles": [],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        0,
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    }
+  },
+  "bajun": {
+    "box": "818.1009986157801 559.75 161.7980027684398 112.5",
+    "tiles": [
+      "eqc-2-1",
+      "eqc-3-1",
+      "eqc-2-2",
+      "eqc-3-2"
+    ],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        74,
+        "bc3d2f350928f361e17fba39edcc8f1948346e05fa8a1453b4f8da0800048005"
+      ]
+    }
+  },
+  "badong": {
+    "box": "905.1009986157801 508.75 161.7980027684398 112.5",
+    "tiles": [
+      "eqc-2-1",
+      "eqc-3-1",
+      "eqc-2-2",
+      "eqc-3-2"
+    ],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        74,
+        "bc3d2f350928f361e17fba39edcc8f1948346e05fa8a1453b4f8da0800048005"
+      ]
+    }
+  },
+  "nanjun": {
+    "box": "966.9006824968008 541.75 166.1986350063984 112.5",
+    "tiles": [
+      "eqc-3-1",
+      "eqc-3-2"
+    ],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        74,
+        "bc3d2f350928f361e17fba39edcc8f1948346e05fa8a1453b4f8da0800048005"
+      ]
+    }
+  },
+  "jiangxia": {
+    "box": "1018.1009986157801 528.75 161.7980027684398 112.5",
+    "tiles": [
+      "eqc-3-1",
+      "eqc-3-2"
+    ],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        74,
+        "bc3d2f350928f361e17fba39edcc8f1948346e05fa8a1453b4f8da0800048005"
+      ]
+    }
+  },
+  "chaisang": {
+    "box": "1065.10099861578 554.75 161.7980027684398 112.5",
+    "tiles": [
+      "eqc-3-1",
+      "eqc-3-2"
+    ],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        74,
+        "bc3d2f350928f361e17fba39edcc8f1948346e05fa8a1453b4f8da0800048005"
+      ]
+    }
+  },
+  "danyang": {
+    "box": "1143.10099861578 484.75 161.7980027684398 112.5",
+    "tiles": [
+      "eqc-3-1",
+      "eqc-4-1"
+    ],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        74,
+        "bc3d2f350928f361e17fba39edcc8f1948346e05fa8a1453b4f8da0800048005"
+      ]
+    }
+  },
+  "runan": {
+    "box": "1021.9006824968008 472.75 166.1986350063984 112.5",
+    "tiles": [
+      "eqc-3-1"
+    ],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        74,
+        "bc3d2f350928f361e17fba39edcc8f1948346e05fa8a1453b4f8da0800048005"
+      ]
+    }
+  },
+  "jiujiang": {
+    "box": "1076.9006824968008 467.75 166.1986350063984 112.5",
+    "tiles": [
+      "eqc-3-1"
+    ],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        74,
+        "bc3d2f350928f361e17fba39edcc8f1948346e05fa8a1453b4f8da0800048005"
+      ]
+    }
+  },
+  "guangling": {
+    "box": "1140.9006824968008 442.75 166.1986350063984 112.5",
+    "tiles": [
+      "eqc-3-1",
+      "eqc-4-1"
+    ],
+    "geometry": {
+      "cities": [
+        196,
+        "dda6cd482b64ac5c8765e6aa37ae3ea0c5bc5de494811008d40f38281ec20fee"
+      ],
+      "roads": [
+        300,
+        "a4b4b606f13334b0a78c37f55b93d442b79e36842768fad0128f69ad669fb283"
+      ],
+      "bridges": [
+        410,
+        "15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0"
+      ],
+      "water": [
+        138,
+        "ee2808023d6756f7f3db13220e51df71073e7070827c0f7bdebdbb2ccfc89529"
+      ],
+      "ships": [
+        74,
+        "bc3d2f350928f361e17fba39edcc8f1948346e05fa8a1453b4f8da0800048005"
+      ]
+    }
+  }
+}
