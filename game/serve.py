@@ -1117,6 +1117,7 @@ def main():
               '/assets/map-western-range.png': ('assets/map-western-range.png', 'image/png'),
               '/assets/city-positions.json': ('assets/city-positions.json', 'application/json; charset=utf-8'),
               '/assets/officer-biographies.json': ('assets/officer-biographies.json', 'application/json; charset=utf-8'),
+              '/assets/court-miu.woff': ('assets/court-miu.woff', 'font/woff'),
               '/assets/unifont.woff': ('assets/unifont.woff', 'font/woff')}
     static.update(portrait_static_assets())
     static.update(civil_portrait_static_assets())

@@ -1,0 +1,23 @@
+59 designs, 83 code points, complete gate and metrics
+3326d41ed1c629467fb42c1d1cfb40024fc323d86ebc4dd285a8b537fd4f03ec 16148 court-miu.woff
+3052d23a7310b2c44c4ab57382a5c7ea08b39f05fbb1699f70910adc90e4fc8b 31320 Court-Miu-Regular.ttf
+officer controls: comparable attributes, deterministic purpose sort, numeric bounds, exact conservation and persistent allocation passed
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 2.035s
+
+OK
+  ✓  2 [touch-chromium] › docs/verification/court-seal/seal.spec.mjs:3:1 › local seal type, scenario identity and complete name fallback (15.0s)
+  ✓  1 [desktop-chromium] › docs/verification/court-seal/seal.spec.mjs:3:1 › local seal type, scenario identity and complete name fallback (15.0s)
+  2 passed (16.0s)
+  ✓  1 [desktop-chromium] › docs/verification/court-menu-v2/refine.spec.mjs:3:1 › 197 Japanese chooser, dated banner, districts and campaign shortcuts (14.2s)
+  1 passed (14.9s)
+  ✓  1 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:4:1 › reference framing, toolbar balances and army commands (13.1s)
+  ✓  2 [desktop-chromium] › docs/verification/court-alignment/alignment.spec.mjs:81:1 › Chibi link loads the plates, selects Wu and keeps ruler identity (7.7s)
+  2 passed (21.6s)
+  ✓  2 [touch-chromium] › docs/verification/court-mirror/mirror.spec.mjs:3:1 › mirror artwork, scalloped return and unchanged navigation (13.5s)
+  ✓  1 [desktop-chromium] › docs/verification/court-mirror/mirror.spec.mjs:3:1 › mirror artwork, scalloped return and unchanged navigation (13.7s)
+  2 passed (14.6s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:4663:1 › succession updates live faction names and ruler portraits while historical previews and saves stay intact (25.7s)
+  1 passed (26.7s)
+{"files": 5755, "bytes": 813275653, "commit": "090f8f38d2bea8ef17e9a139d087b3b9ba33c95b", "content_sha256": "9bdc524c3f39a59b2f9d42f4ce45f0b27c32a30ac430c913f44f072fced6c007"}

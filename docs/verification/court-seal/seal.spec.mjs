@@ -1,0 +1,51 @@
+import {test,expect} from '../../../tools/browser-tests/node_modules/@playwright/test/index.mjs';
+
+test('local seal type, scenario identity and complete name fallback',async({page},info)=>{
+ const mobile=info.project.name==='touch-chromium',errors=[],requests=[];
+ const el=s=>page.locator(s).first();
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',r=>{if(r.url().includes('court-miu.woff'))requests.push([r.status(),r.headers()['content-type']])});
+ await page.setViewportSize(mobile?{width:390,height:844}:{width:1672,height:941});
+ await page.addInitScript(l=>localStorage.setItem('three-kingdoms-language',l),mobile?'ja':'zh-Hant');
+ await page.goto('./#red-fleet');
+ const start=el('#game-loading-start');
+ await start.waitFor({timeout:165000});
+ await start.click();
+ const seal=async(s,pseudo='::after')=>{
+  await el(s).waitFor({state:'attached'});
+  const css=await el(s).evaluate(async(n,p)=>{
+   await document.fonts.ready;
+   const a=getComputedStyle(n,p);
+   return [a.fontFamily,a.content,a.writingMode,a.display,a.fontSize];
+  },pseudo);
+  console.log(s,css);
+  expect(css[0]).toContain('Court Miu');
+  expect(css[2]).toBe('vertical-rl');
+  return css;
+ };
+ await el('input[name=faction][value=wei]').check();
+ await expect(el('#court-era strong')).toHaveAttribute('data-seal','史傳');
+ if(!mobile)expect((await seal('#court-era strong'))[1]).toContain('史傳');
+ expect((await seal('.setup-summary-copy strong'))[1]).toContain('主君');
+ const loaded=await page.evaluate(async()=> (await document.fonts.load('17px "Court Miu"','史傳假想主君漢印東漢曹操')).map(f=>f.status));
+ expect(loaded).toEqual(['loaded']);
+ expect(requests).toHaveLength(1);
+ expect(requests[0][0]).toBe(200);
+ await page.screenshot({path:info.outputPath('scenario.png')});
+ await el('[data-chapter="mainland197-07"]').click();
+ await expect(el('#court-era strong')).toHaveAttribute('data-seal','假想');
+ if(!mobile)expect((await seal('#court-era strong'))[1]).toContain('假想');
+ await el('[data-chapter="mainland208-10"]').click();
+ await el('input[name=faction][value=wei]').check();
+ await el('#begin').click();
+ await page.waitForFunction(()=>!!document.querySelector('#end-turn')&&!document.body.classList.contains('busy'));
+ for(let i=0;i<20&&await el('#event-dialog').isVisible();i++)await el('#event-dialog :is([data-event-skip],[data-event-next])').click();
+ const label='[data-current-faction-label]';
+ await expect(el(label)).toContainText('曹操');
+ await expect(el(label)).toHaveAttribute('data-miu','');
+ if(!mobile)await seal(label,null);
+ await page.screenshot({path:info.outputPath('city.png')});
+ expect(await page.evaluate(()=>factionIdentityHtml('neutral').includes('data-miu'))).toBe(false);
+ expect(requests).toHaveLength(1);
+ expect(errors).toEqual([]);
+});
