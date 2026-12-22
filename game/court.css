@@ -611,7 +611,7 @@ body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
 #stage:has(#district-layer) #realm-areas :is(.realm-halo,.province-borders){display:none}
 #stage:has(#district-layer) #realm-areas .realm-case{stroke-width:1.65;stroke:#352216}
 #stage:has(#district-layer) #realm-areas :is(.realm-rim,.realm-frontier){stroke:#ffdf92;stroke-width:1;stroke-dasharray:none}
-#stage:has(#district-layer):not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.23}
+#stage:has(#district-layer):not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.23}
 #stage:has(#district-layer) .realm-title{font-family:var(--ui);fill:#ffecca;opacity:1;stroke-width:.11em}
 /* Only the opening map accepts taps on land. Leave routes, castle targets
    and the campaign's separate thematic overlays in their own layers. */
@@ -1358,7 +1358,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 #stage:has(#district-layer):not([data-network=true]) #world-map[data-range=atlas]:not([data-districts]){
  & #realm-areas .realm-tints [data-territory]{stroke:#ffdf99;stroke-opacity:.8}
  & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.46)}
- & :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.09}
+ & :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.09}
  & .fort-pivot{transform:scale(.86)}
  & .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
  & .city-hit:not(:hover,:focus-visible,.selected) .map-fort:not([data-capital],[data-tier=giant],[data-tier=large]){
@@ -1390,6 +1390,24 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  &[aria-pressed=true]::before{background:#e9c279;box-shadow:inset 0 0 0 1px #49351c}
  &[aria-pressed=false]{color:#d9cfb3}
 }
+/* The register keeps route IDs and the original approach protection.
+   Paint only the decks surveyed on the currently displayed road stroke. */
+#bridge-layer[data-fitted] .bridge-register,.bridge-trails{display:none}
+#bridge-layer{
+ & .span-shadow{stroke:#14201a;opacity:.36;stroke-width:var(--bridge-width);transform:translate(.07px,.13px)}
+ & .span-rail{stroke:#503722;stroke-width:var(--bridge-width)}
+ & .span-timber{stroke:#8f6037;stroke-width:calc(var(--bridge-width)*.84)}
+ & .span-boards{stroke:#d2ae76;stroke-width:calc(var(--bridge-width)*.72);stroke-dasharray:.21 .045}
+}
+#stage[data-network=true] #bridge-layer{
+ & .span-rail{stroke:#51371e}
+ & .span-boards{stroke:#e9bf7a;stroke-dasharray:none}
+ & .span-shadow{display:none}
+}
+#stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map:is([data-range=regional],[data-range=local]):not([data-districts]){
+ & .bridge-trails{display:inline}
+ & .bridge-roads{display:none}
+}
 /* Keep the same fitted paths when the camera enters the close view. */
 #stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=regional]:not([data-districts]){
  & [data-trail]{d:var(--trail)}
@@ -1410,7 +1428,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .wharf-stem{opacity:0}
  & .wharf-stem:has(+[data-map-wharf]:is(:hover,:focus-visible)){opacity:1;stroke-width:.3}
  & .wharf-stem circle{r:.68px}
- & [data-river-bridge]{opacity:.91}
+ & #bridge-layer{opacity:.96}
  & [data-trail]{d:var(--trail)}
  & .road-underlay{stroke:#50371d;stroke-width:5.1;opacity:.4}
  & .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3;opacity:.86}

@@ -1423,7 +1423,7 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
 /* Map 1.2–1.3. Filters affect only the combined view. Route safety signs
    return in ordinary play even if the player filtered them in the atlas. */
 #stage:not([data-network=true]) :is(#disaster-marks,#disaster-flows,[data-intensity-band]),
-#stage[data-network=true] [data-layers-off~="land"] :is(.road-line,.road-underlay,[data-river-bridge],.map-key.trunk,.map-key.branch),
+#stage[data-network=true] [data-layers-off~="land"] :is(.road-line,.road-underlay,[id=bridge-layer],.map-key.trunk,.map-key.branch),
 #stage[data-network=true] [data-layers-off~="river"] :is(.river-lane,.map-key.river),
 #stage[data-network=true] [data-layers-off~="sea"] :is(.coastal-lane,.map-key.sea),
 #stage[data-network=true] [data-layers-off~="closed"] :is(.map-condition,.map-condition-sign,#map-road-key button).closed,
@@ -1760,8 +1760,8 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #stage:is([data-topic=army],[data-topic=grain],[data-topic=people]) #map-landscape{opacity:.47}
 #stage:not([data-topic=disaster]) .land-impacts{opacity:.82}
 #stage[data-topic=realm]:not([data-network=true]) .road-line{stroke:#805735}
-#stage[data-topic=realm][data-realms=on]:not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.36}
-#stage[data-topic=people]:not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.22}
+#stage[data-topic=realm][data-realms=on]:not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.36}
+#stage[data-topic=people]:not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.22}
 .city-tablet path{fill:#111e1c;fill-opacity:.94;stroke:#e2bf78;stroke-width:.9;stroke-linejoin:round;pointer-events:none}
 .city-tablet .map-city-name{
  font-family:var(--ui);
@@ -1800,7 +1800,7 @@ body[data-map-screen] #map-topics button[aria-pressed=true]{
 /* Opening atlas. Keep transport lines opt-in so shared county edges are clear. */
 #world-map:not([data-districts]) :is(#district-layer,.district-seat),
 #world-map[data-districts] .city-hit>:not(.district-seat,title),
-#stage:not([data-network=true]) #world-map[data-districts] :is(.road-line,.road-underlay,.coastal-lane,.river-lane,[data-river-bridge]){display:none}
+#stage:not([data-network=true]) #world-map[data-districts] :is(.road-line,.road-underlay,.coastal-lane,.river-lane,[id=bridge-layer]){display:none}
 #district-layer path{shape-rendering:geometricPrecision;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #district-layer [data-district]{cursor:pointer;fill-opacity:.68;stroke:#24241ee0;stroke-width:1.1}
 #district-layer .inspected{fill:#ffdb77;fill-opacity:.85}

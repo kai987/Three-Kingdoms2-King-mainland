@@ -451,8 +451,11 @@
    }
    roads.get(d).nodes.push(path);
   }
+  const sites=[];
   for(const span of svg.querySelectorAll('[data-river-bridge]>path:first-child')){
-   for(const pair of span.getAttribute('d').matchAll(/(-?[\d.]+) (-?[\d.]+)/g)){
+   const d=span.getAttribute('d');
+   sites.push(d);
+   for(const pair of d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)){
     const x=+pair[1],y=+pair[2],u=Math.floor(x/8),v=Math.floor(y/8);
     for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++){
      const key=i+':'+j;
@@ -478,9 +481,17 @@
    }
    if(!line)roads.delete(original);
   }
-  return {roads,forks,clearance,field};
+  const layer=root?.GameBridgeFit&&root.GameBridgeBanks&&svg.querySelector?.('#bridge-layer');
+  const marked=layer&&root.GameBridgeFit.registered(sites);
+  if(layer){
+   const strokes=[...roads.values()].map(road=>road.parts.map(p=>'M'+p.join('L')).join(''));
+   root.GameBridgeFit.paint(layer,svg.dataset.projection,strokes,false,marked);
+  }
+  return {roads,forks,clearance,field,layer,marked};
  }
- function paintTrails(svg,{roads,forks,clearance,field}){
+ function paintTrails(svg,{roads,forks,clearance,field,layer,marked}){
+  const trails=[];
+  const water=layer&&field&&root.GameBridgeFit.banks(svg.dataset.projection);
   for(const {parts,nodes} of roads.values()){
    let stroke='';
    for(const part of parts){
@@ -490,11 +501,13 @@
      const point=part[i].split(' ').map(Number);
      segment.push(point);
      if(i===part.length-1||forks.has(part[i])){
-      stroke+=field?root.GameRoadFit.fit(segment,field,clearance):trail(segment,clearance);
+      const line=field?root.GameRoadFit.fit(segment,field,clearance):trail(segment,clearance);
+      stroke+=water?root.GameBridgeFit.align(segment[0],line,water,field):line;
       segment=[point];
      }
     }
    }
+   if(layer)trails.push(stroke);
    for(const node of nodes){
     if(node.id==='map-land-geometry'){
      // The overview trunks are SVG <use> instances. Descendant CSS on the
@@ -512,6 +525,7 @@
     node.setAttribute('data-trail','');
    }
   }
+  if(layer)root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,true,marked);
  }
  // The overview remains visible under slow or missing tiles.
  // A pan within a tile set reuses the tile nodes.

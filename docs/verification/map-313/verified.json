@@ -1,0 +1,3521 @@
+{
+ "registered": 452,
+ "visible_ids": 440,
+ "inactive": [
+  "bridge-351",
+  "bridge-352",
+  "world-mathura:tamralipti:land-0",
+  "world-mathura:tamralipti:land-1",
+  "world-mathura:tamralipti:land-2",
+  "world-mathura:tamralipti:land-3",
+  "world-mathura:tamralipti:land-4",
+  "world-mathura:tamralipti:land-5",
+  "world-mathura:tamralipti:land-6",
+  "world-mathura:tamralipti:land-7",
+  "world-mathura:tamralipti:land-8",
+  "world-mathura:tamralipti:land-9"
+ ],
+ "unpaired": [],
+ "openings": {
+  "mainland184-02-0": {
+   "original": {
+    "count": 317,
+    "length": 1899.69,
+    "on_land": 1041.634,
+    "dry_spans": 46,
+    "long_landings": 286,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 339,
+    "length": 1197.128,
+    "on_land": 84.158,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 328,
+    "length": 1044.214,
+    "on_land": 80.917,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 354,
+    "length": 1251.586,
+    "on_land": 90.824,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland184-02-1": {
+   "original": {
+    "count": 396,
+    "length": 2307.56,
+    "on_land": 1242.555,
+    "dry_spans": 62,
+    "long_landings": 364,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 412,
+    "length": 1456.915,
+    "on_land": 103.511,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 395,
+    "length": 1244.93,
+    "on_land": 98.852,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 435,
+    "length": 1524.337,
+    "on_land": 112.574,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland184-02-laea": {
+   "original": {
+    "count": 317,
+    "length": 2076.285,
+    "on_land": 1134.34,
+    "dry_spans": 46,
+    "long_landings": 288,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 342,
+    "length": 1309.058,
+    "on_land": 86.747,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 334,
+    "length": 1149.922,
+    "on_land": 83.382,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 360,
+    "length": 1369.47,
+    "on_land": 92.911,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland188-06-0": {
+   "original": {
+    "count": 317,
+    "length": 1899.69,
+    "on_land": 1041.634,
+    "dry_spans": 46,
+    "long_landings": 286,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 339,
+    "length": 1197.128,
+    "on_land": 84.158,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 328,
+    "length": 1044.214,
+    "on_land": 80.917,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 354,
+    "length": 1251.586,
+    "on_land": 90.824,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland188-06-1": {
+   "original": {
+    "count": 396,
+    "length": 2307.56,
+    "on_land": 1242.555,
+    "dry_spans": 62,
+    "long_landings": 364,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 412,
+    "length": 1456.915,
+    "on_land": 103.511,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 395,
+    "length": 1244.93,
+    "on_land": 98.852,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 435,
+    "length": 1524.337,
+    "on_land": 112.574,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland188-06-laea": {
+   "original": {
+    "count": 317,
+    "length": 2076.285,
+    "on_land": 1134.34,
+    "dry_spans": 46,
+    "long_landings": 288,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 342,
+    "length": 1309.058,
+    "on_land": 86.747,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 334,
+    "length": 1149.922,
+    "on_land": 83.382,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 360,
+    "length": 1369.47,
+    "on_land": 92.911,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland190-01-0": {
+   "original": {
+    "count": 317,
+    "length": 1899.69,
+    "on_land": 1041.634,
+    "dry_spans": 46,
+    "long_landings": 286,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 339,
+    "length": 1197.128,
+    "on_land": 84.158,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 328,
+    "length": 1044.214,
+    "on_land": 80.917,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 354,
+    "length": 1251.586,
+    "on_land": 90.824,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland190-01-1": {
+   "original": {
+    "count": 396,
+    "length": 2307.56,
+    "on_land": 1242.555,
+    "dry_spans": 62,
+    "long_landings": 364,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 412,
+    "length": 1456.915,
+    "on_land": 103.511,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 395,
+    "length": 1244.93,
+    "on_land": 98.852,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 435,
+    "length": 1524.337,
+    "on_land": 112.574,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland190-01-laea": {
+   "original": {
+    "count": 317,
+    "length": 2076.285,
+    "on_land": 1134.34,
+    "dry_spans": 46,
+    "long_landings": 288,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 342,
+    "length": 1309.058,
+    "on_land": 86.747,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 334,
+    "length": 1149.922,
+    "on_land": 83.382,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 360,
+    "length": 1369.47,
+    "on_land": 92.911,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland191-10-0": {
+   "original": {
+    "count": 317,
+    "length": 1899.69,
+    "on_land": 1041.634,
+    "dry_spans": 46,
+    "long_landings": 286,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 339,
+    "length": 1197.128,
+    "on_land": 84.158,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 328,
+    "length": 1044.214,
+    "on_land": 80.917,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 354,
+    "length": 1251.586,
+    "on_land": 90.824,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland191-10-1": {
+   "original": {
+    "count": 396,
+    "length": 2307.56,
+    "on_land": 1242.555,
+    "dry_spans": 62,
+    "long_landings": 364,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 412,
+    "length": 1456.915,
+    "on_land": 103.511,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 395,
+    "length": 1244.93,
+    "on_land": 98.852,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 435,
+    "length": 1524.337,
+    "on_land": 112.574,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland191-10-laea": {
+   "original": {
+    "count": 317,
+    "length": 2076.285,
+    "on_land": 1134.34,
+    "dry_spans": 46,
+    "long_landings": 288,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 342,
+    "length": 1309.058,
+    "on_land": 86.747,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 334,
+    "length": 1149.922,
+    "on_land": 83.382,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 360,
+    "length": 1369.47,
+    "on_land": 92.911,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland194-06-0": {
+   "original": {
+    "count": 317,
+    "length": 1899.69,
+    "on_land": 1041.634,
+    "dry_spans": 46,
+    "long_landings": 286,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 338,
+    "length": 1190.207,
+    "on_land": 83.639,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 327,
+    "length": 1037.294,
+    "on_land": 80.398,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 353,
+    "length": 1245.072,
+    "on_land": 90.545,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland194-06-1": {
+   "original": {
+    "count": 396,
+    "length": 2307.56,
+    "on_land": 1242.555,
+    "dry_spans": 62,
+    "long_landings": 364,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 411,
+    "length": 1449.994,
+    "on_land": 102.993,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 394,
+    "length": 1238.009,
+    "on_land": 98.333,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 434,
+    "length": 1517.823,
+    "on_land": 112.295,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland194-06-laea": {
+   "original": {
+    "count": 317,
+    "length": 2076.285,
+    "on_land": 1134.34,
+    "dry_spans": 46,
+    "long_landings": 288,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 341,
+    "length": 1301.732,
+    "on_land": 86.308,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 333,
+    "length": 1142.597,
+    "on_land": 82.942,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 359,
+    "length": 1362.429,
+    "on_land": 92.632,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland196-06-0": {
+   "original": {
+    "count": 321,
+    "length": 1922.297,
+    "on_land": 1049.369,
+    "dry_spans": 46,
+    "long_landings": 289,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 340,
+    "length": 1202.181,
+    "on_land": 84.137,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 329,
+    "length": 1042.664,
+    "on_land": 80.935,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 355,
+    "length": 1257.47,
+    "on_land": 91.203,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland196-06-1": {
+   "original": {
+    "count": 400,
+    "length": 2330.167,
+    "on_land": 1250.29,
+    "dry_spans": 62,
+    "long_landings": 367,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 413,
+    "length": 1461.967,
+    "on_land": 103.49,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 396,
+    "length": 1243.38,
+    "on_land": 98.87,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 436,
+    "length": 1530.221,
+    "on_land": 112.953,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland196-06-laea": {
+   "original": {
+    "count": 321,
+    "length": 2101.452,
+    "on_land": 1142.935,
+    "dry_spans": 46,
+    "long_landings": 291,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 344,
+    "length": 1316.517,
+    "on_land": 87.185,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 336,
+    "length": 1149.222,
+    "on_land": 83.68,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 361,
+    "length": 1375.669,
+    "on_land": 93.091,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland197-07-0": {
+   "original": {
+    "count": 322,
+    "length": 1929.904,
+    "on_land": 1054.101,
+    "dry_spans": 46,
+    "long_landings": 290,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 346,
+    "length": 1212.525,
+    "on_land": 85.545,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 335,
+    "length": 1053.009,
+    "on_land": 82.343,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 359,
+    "length": 1265.857,
+    "on_land": 92.159,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland197-07-1": {
+   "original": {
+    "count": 401,
+    "length": 2337.775,
+    "on_land": 1255.022,
+    "dry_spans": 62,
+    "long_landings": 368,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 419,
+    "length": 1472.312,
+    "on_land": 104.898,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 402,
+    "length": 1253.725,
+    "on_land": 100.278,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 440,
+    "length": 1538.609,
+    "on_land": 113.909,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland197-07-laea": {
+   "original": {
+    "count": 322,
+    "length": 2109.954,
+    "on_land": 1148.224,
+    "dry_spans": 46,
+    "long_landings": 292,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 349,
+    "length": 1326.488,
+    "on_land": 88.476,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 341,
+    "length": 1159.192,
+    "on_land": 84.971,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 365,
+    "length": 1385.004,
+    "on_land": 94.088,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland198-03-0": {
+   "original": {
+    "count": 321,
+    "length": 1922.297,
+    "on_land": 1049.369,
+    "dry_spans": 46,
+    "long_landings": 289,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 340,
+    "length": 1202.181,
+    "on_land": 84.137,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 329,
+    "length": 1042.664,
+    "on_land": 80.935,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 355,
+    "length": 1257.47,
+    "on_land": 91.203,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland198-03-1": {
+   "original": {
+    "count": 400,
+    "length": 2330.167,
+    "on_land": 1250.29,
+    "dry_spans": 62,
+    "long_landings": 367,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 413,
+    "length": 1461.967,
+    "on_land": 103.49,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 396,
+    "length": 1243.38,
+    "on_land": 98.87,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 436,
+    "length": 1530.221,
+    "on_land": 112.953,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland198-03-laea": {
+   "original": {
+    "count": 321,
+    "length": 2101.452,
+    "on_land": 1142.935,
+    "dry_spans": 46,
+    "long_landings": 291,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 344,
+    "length": 1316.517,
+    "on_land": 87.185,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 336,
+    "length": 1149.222,
+    "on_land": 83.68,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 361,
+    "length": 1375.669,
+    "on_land": 93.091,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland200-01-0": {
+   "original": {
+    "count": 323,
+    "length": 1933.744,
+    "on_land": 1057.646,
+    "dry_spans": 46,
+    "long_landings": 291,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 342,
+    "length": 1205.778,
+    "on_land": 84.634,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 331,
+    "length": 1046.262,
+    "on_land": 81.432,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 357,
+    "length": 1261.054,
+    "on_land": 91.658,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland200-01-1": {
+   "original": {
+    "count": 402,
+    "length": 2341.615,
+    "on_land": 1258.566,
+    "dry_spans": 62,
+    "long_landings": 369,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 415,
+    "length": 1465.565,
+    "on_land": 103.987,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 398,
+    "length": 1246.977,
+    "on_land": 99.367,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 438,
+    "length": 1533.805,
+    "on_land": 113.408,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland200-01-laea": {
+   "original": {
+    "count": 323,
+    "length": 2113.776,
+    "on_land": 1151.884,
+    "dry_spans": 46,
+    "long_landings": 293,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 346,
+    "length": 1320.345,
+    "on_land": 87.683,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 338,
+    "length": 1153.049,
+    "on_land": 84.178,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 363,
+    "length": 1379.469,
+    "on_land": 93.549,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland201-05-0": {
+   "original": {
+    "count": 324,
+    "length": 1941.352,
+    "on_land": 1062.378,
+    "dry_spans": 46,
+    "long_landings": 292,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 348,
+    "length": 1216.122,
+    "on_land": 86.042,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 337,
+    "length": 1056.606,
+    "on_land": 82.84,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 361,
+    "length": 1269.442,
+    "on_land": 92.614,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland201-05-1": {
+   "original": {
+    "count": 403,
+    "length": 2349.222,
+    "on_land": 1263.299,
+    "dry_spans": 62,
+    "long_landings": 370,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 421,
+    "length": 1475.909,
+    "on_land": 105.395,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 404,
+    "length": 1257.322,
+    "on_land": 100.775,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 442,
+    "length": 1542.193,
+    "on_land": 114.364,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland201-05-laea": {
+   "original": {
+    "count": 324,
+    "length": 2122.279,
+    "on_land": 1157.173,
+    "dry_spans": 46,
+    "long_landings": 294,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 351,
+    "length": 1330.316,
+    "on_land": 88.975,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 343,
+    "length": 1163.02,
+    "on_land": 85.47,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 367,
+    "length": 1388.804,
+    "on_land": 94.546,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland202-06-0": {
+   "original": {
+    "count": 323,
+    "length": 1933.744,
+    "on_land": 1057.646,
+    "dry_spans": 46,
+    "long_landings": 291,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 342,
+    "length": 1205.778,
+    "on_land": 84.634,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 331,
+    "length": 1046.262,
+    "on_land": 81.432,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 357,
+    "length": 1261.054,
+    "on_land": 91.658,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland202-06-1": {
+   "original": {
+    "count": 402,
+    "length": 2341.615,
+    "on_land": 1258.566,
+    "dry_spans": 62,
+    "long_landings": 369,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 415,
+    "length": 1465.565,
+    "on_land": 103.987,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 398,
+    "length": 1246.977,
+    "on_land": 99.367,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 438,
+    "length": 1533.805,
+    "on_land": 113.408,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland202-06-laea": {
+   "original": {
+    "count": 323,
+    "length": 2113.776,
+    "on_land": 1151.884,
+    "dry_spans": 46,
+    "long_landings": 293,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 346,
+    "length": 1320.345,
+    "on_land": 87.683,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 338,
+    "length": 1153.049,
+    "on_land": 84.178,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 363,
+    "length": 1379.469,
+    "on_land": 93.549,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland207-09-0": {
+   "original": {
+    "count": 326,
+    "length": 1949.722,
+    "on_land": 1065.438,
+    "dry_spans": 46,
+    "long_landings": 294,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 345,
+    "length": 1215.644,
+    "on_land": 85.39,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 334,
+    "length": 1056.127,
+    "on_land": 82.188,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 360,
+    "length": 1271.052,
+    "on_land": 92.595,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland207-09-1": {
+   "original": {
+    "count": 405,
+    "length": 2357.592,
+    "on_land": 1266.359,
+    "dry_spans": 62,
+    "long_landings": 372,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 418,
+    "length": 1475.43,
+    "on_land": 104.744,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 401,
+    "length": 1256.843,
+    "on_land": 100.123,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 441,
+    "length": 1543.803,
+    "on_land": 114.345,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland207-09-laea": {
+   "original": {
+    "count": 326,
+    "length": 2130.213,
+    "on_land": 1159.903,
+    "dry_spans": 46,
+    "long_landings": 296,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 349,
+    "length": 1330.464,
+    "on_land": 88.479,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 341,
+    "length": 1163.168,
+    "on_land": 84.974,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 366,
+    "length": 1389.778,
+    "on_land": 94.445,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland208-10-0": {
+   "original": {
+    "count": 331,
+    "length": 1979.188,
+    "on_land": 1079.852,
+    "dry_spans": 46,
+    "long_landings": 298,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 355,
+    "length": 1237.553,
+    "on_land": 87.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 344,
+    "length": 1078.037,
+    "on_land": 84.529,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 368,
+    "length": 1291.053,
+    "on_land": 94.507,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland208-10-1": {
+   "original": {
+    "count": 410,
+    "length": 2387.058,
+    "on_land": 1280.773,
+    "dry_spans": 62,
+    "long_landings": 376,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 428,
+    "length": 1497.34,
+    "on_land": 107.084,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 411,
+    "length": 1278.753,
+    "on_land": 102.463,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 449,
+    "length": 1563.804,
+    "on_land": 116.257,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland208-10-laea": {
+   "original": {
+    "count": 331,
+    "length": 2162.712,
+    "on_land": 1175.751,
+    "dry_spans": 46,
+    "long_landings": 300,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 358,
+    "length": 1353.102,
+    "on_land": 90.728,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 350,
+    "length": 1185.806,
+    "on_land": 87.223,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 374,
+    "length": 1411.807,
+    "on_land": 96.401,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland209-06-0": {
+   "original": {
+    "count": 331,
+    "length": 1979.188,
+    "on_land": 1079.852,
+    "dry_spans": 46,
+    "long_landings": 298,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 355,
+    "length": 1237.553,
+    "on_land": 87.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 344,
+    "length": 1078.037,
+    "on_land": 84.529,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 368,
+    "length": 1291.053,
+    "on_land": 94.507,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland209-06-1": {
+   "original": {
+    "count": 410,
+    "length": 2387.058,
+    "on_land": 1280.773,
+    "dry_spans": 62,
+    "long_landings": 376,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 428,
+    "length": 1497.34,
+    "on_land": 107.084,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 411,
+    "length": 1278.753,
+    "on_land": 102.463,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 449,
+    "length": 1563.804,
+    "on_land": 116.257,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland209-06-laea": {
+   "original": {
+    "count": 331,
+    "length": 2162.712,
+    "on_land": 1175.751,
+    "dry_spans": 46,
+    "long_landings": 300,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 358,
+    "length": 1353.102,
+    "on_land": 90.728,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 350,
+    "length": 1185.806,
+    "on_land": 87.223,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 374,
+    "length": 1411.807,
+    "on_land": 96.401,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland210-11-0": {
+   "original": {
+    "count": 331,
+    "length": 1979.188,
+    "on_land": 1079.852,
+    "dry_spans": 46,
+    "long_landings": 298,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 355,
+    "length": 1237.553,
+    "on_land": 87.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 344,
+    "length": 1078.037,
+    "on_land": 84.529,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 368,
+    "length": 1291.053,
+    "on_land": 94.507,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland210-11-1": {
+   "original": {
+    "count": 410,
+    "length": 2387.058,
+    "on_land": 1280.773,
+    "dry_spans": 62,
+    "long_landings": 376,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 428,
+    "length": 1497.34,
+    "on_land": 107.084,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 411,
+    "length": 1278.753,
+    "on_land": 102.463,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 449,
+    "length": 1563.804,
+    "on_land": 116.257,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland210-11-laea": {
+   "original": {
+    "count": 331,
+    "length": 2162.712,
+    "on_land": 1175.751,
+    "dry_spans": 46,
+    "long_landings": 300,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 358,
+    "length": 1353.102,
+    "on_land": 90.728,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 350,
+    "length": 1185.806,
+    "on_land": 87.223,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 374,
+    "length": 1411.807,
+    "on_land": 96.401,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland211-07-tongguan-0": {
+   "original": {
+    "count": 331,
+    "length": 1979.188,
+    "on_land": 1079.852,
+    "dry_spans": 46,
+    "long_landings": 298,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 355,
+    "length": 1237.553,
+    "on_land": 87.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 344,
+    "length": 1078.037,
+    "on_land": 84.529,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 368,
+    "length": 1291.053,
+    "on_land": 94.507,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland211-07-tongguan-1": {
+   "original": {
+    "count": 410,
+    "length": 2387.058,
+    "on_land": 1280.773,
+    "dry_spans": 62,
+    "long_landings": 376,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 428,
+    "length": 1497.34,
+    "on_land": 107.084,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 411,
+    "length": 1278.753,
+    "on_land": 102.463,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 449,
+    "length": 1563.804,
+    "on_land": 116.257,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland211-07-tongguan-laea": {
+   "original": {
+    "count": 331,
+    "length": 2162.712,
+    "on_land": 1175.751,
+    "dry_spans": 46,
+    "long_landings": 300,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 358,
+    "length": 1353.102,
+    "on_land": 90.728,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 350,
+    "length": 1185.806,
+    "on_land": 87.223,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 374,
+    "length": 1411.807,
+    "on_land": 96.401,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland212-06-0": {
+   "original": {
+    "count": 331,
+    "length": 1979.188,
+    "on_land": 1079.852,
+    "dry_spans": 46,
+    "long_landings": 298,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 355,
+    "length": 1237.553,
+    "on_land": 87.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 344,
+    "length": 1078.037,
+    "on_land": 84.529,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 368,
+    "length": 1291.053,
+    "on_land": 94.507,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland212-06-1": {
+   "original": {
+    "count": 410,
+    "length": 2387.058,
+    "on_land": 1280.773,
+    "dry_spans": 62,
+    "long_landings": 376,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 428,
+    "length": 1497.34,
+    "on_land": 107.084,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 411,
+    "length": 1278.753,
+    "on_land": 102.463,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 449,
+    "length": 1563.804,
+    "on_land": 116.257,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland212-06-laea": {
+   "original": {
+    "count": 331,
+    "length": 2162.712,
+    "on_land": 1175.751,
+    "dry_spans": 46,
+    "long_landings": 300,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 358,
+    "length": 1353.102,
+    "on_land": 90.728,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 350,
+    "length": 1185.806,
+    "on_land": 87.223,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 374,
+    "length": 1411.807,
+    "on_land": 96.401,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland212-12-0": {
+   "original": {
+    "count": 331,
+    "length": 1979.188,
+    "on_land": 1079.852,
+    "dry_spans": 46,
+    "long_landings": 298,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 355,
+    "length": 1237.553,
+    "on_land": 87.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 344,
+    "length": 1078.037,
+    "on_land": 84.529,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 368,
+    "length": 1291.053,
+    "on_land": 94.507,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland212-12-1": {
+   "original": {
+    "count": 410,
+    "length": 2387.058,
+    "on_land": 1280.773,
+    "dry_spans": 62,
+    "long_landings": 376,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 428,
+    "length": 1497.34,
+    "on_land": 107.084,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 411,
+    "length": 1278.753,
+    "on_land": 102.463,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 449,
+    "length": 1563.804,
+    "on_land": 116.257,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland212-12-laea": {
+   "original": {
+    "count": 331,
+    "length": 2162.712,
+    "on_land": 1175.751,
+    "dry_spans": 46,
+    "long_landings": 300,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 358,
+    "length": 1353.102,
+    "on_land": 90.728,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 350,
+    "length": 1185.806,
+    "on_land": 87.223,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 374,
+    "length": 1411.807,
+    "on_land": 96.401,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland215-08-0": {
+   "original": {
+    "count": 334,
+    "length": 2002.756,
+    "on_land": 1090.319,
+    "dry_spans": 46,
+    "long_landings": 300,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 362,
+    "length": 1265.159,
+    "on_land": 89.563,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 351,
+    "length": 1099.733,
+    "on_land": 86.361,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 375,
+    "length": 1318.243,
+    "on_land": 96.041,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland215-08-1": {
+   "original": {
+    "count": 413,
+    "length": 2410.627,
+    "on_land": 1291.24,
+    "dry_spans": 62,
+    "long_landings": 378,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 435,
+    "length": 1524.945,
+    "on_land": 108.916,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 418,
+    "length": 1300.449,
+    "on_land": 104.295,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 456,
+    "length": 1590.994,
+    "on_land": 117.791,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland215-08-laea": {
+   "original": {
+    "count": 334,
+    "length": 2188.693,
+    "on_land": 1187.21,
+    "dry_spans": 46,
+    "long_landings": 302,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 365,
+    "length": 1383.165,
+    "on_land": 92.579,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 357,
+    "length": 1208.862,
+    "on_land": 89.133,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 381,
+    "length": 1441.609,
+    "on_land": 98.049,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland217-07-0": {
+   "original": {
+    "count": 334,
+    "length": 2002.756,
+    "on_land": 1090.319,
+    "dry_spans": 46,
+    "long_landings": 300,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 362,
+    "length": 1265.159,
+    "on_land": 89.563,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 351,
+    "length": 1099.733,
+    "on_land": 86.361,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 375,
+    "length": 1318.243,
+    "on_land": 96.041,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland217-07-1": {
+   "original": {
+    "count": 413,
+    "length": 2410.627,
+    "on_land": 1291.24,
+    "dry_spans": 62,
+    "long_landings": 378,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 435,
+    "length": 1524.945,
+    "on_land": 108.916,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 418,
+    "length": 1300.449,
+    "on_land": 104.295,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 456,
+    "length": 1590.994,
+    "on_land": 117.791,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland217-07-laea": {
+   "original": {
+    "count": 334,
+    "length": 2188.693,
+    "on_land": 1187.21,
+    "dry_spans": 46,
+    "long_landings": 302,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 365,
+    "length": 1383.165,
+    "on_land": 92.579,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 357,
+    "length": 1208.862,
+    "on_land": 89.133,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 381,
+    "length": 1441.609,
+    "on_land": 98.049,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland219-07-0": {
+   "original": {
+    "count": 337,
+    "length": 2020.7,
+    "on_land": 1094.336,
+    "dry_spans": 46,
+    "long_landings": 301,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 364,
+    "length": 1278.577,
+    "on_land": 89.962,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 353,
+    "length": 1113.152,
+    "on_land": 86.759,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 377,
+    "length": 1331.683,
+    "on_land": 96.46,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland219-07-1": {
+   "original": {
+    "count": 416,
+    "length": 2428.571,
+    "on_land": 1295.257,
+    "dry_spans": 62,
+    "long_landings": 379,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 437,
+    "length": 1538.364,
+    "on_land": 109.315,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 420,
+    "length": 1313.867,
+    "on_land": 104.694,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 458,
+    "length": 1604.434,
+    "on_land": 118.21,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland219-07-laea": {
+   "original": {
+    "count": 337,
+    "length": 2208.687,
+    "on_land": 1191.68,
+    "dry_spans": 46,
+    "long_landings": 303,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 367,
+    "length": 1398.072,
+    "on_land": 92.979,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 359,
+    "length": 1223.768,
+    "on_land": 89.533,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 383,
+    "length": 1456.539,
+    "on_land": 98.469,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland221-07-0": {
+   "original": {
+    "count": 340,
+    "length": 2036.727,
+    "on_land": 1106.771,
+    "dry_spans": 47,
+    "long_landings": 304,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 364,
+    "length": 1268.856,
+    "on_land": 89.64,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 353,
+    "length": 1103.43,
+    "on_land": 86.438,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 378,
+    "length": 1326.162,
+    "on_land": 96.617,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland221-07-1": {
+   "original": {
+    "count": 419,
+    "length": 2444.598,
+    "on_land": 1307.692,
+    "dry_spans": 63,
+    "long_landings": 382,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 437,
+    "length": 1528.643,
+    "on_land": 108.994,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 420,
+    "length": 1304.146,
+    "on_land": 104.373,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 459,
+    "length": 1598.913,
+    "on_land": 118.367,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland221-07-laea": {
+   "original": {
+    "count": 340,
+    "length": 2226.199,
+    "on_land": 1205.342,
+    "dry_spans": 47,
+    "long_landings": 306,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 368,
+    "length": 1388.795,
+    "on_land": 92.957,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 360,
+    "length": 1214.491,
+    "on_land": 89.511,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 384,
+    "length": 1450.524,
+    "on_land": 98.609,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland225-07-0": {
+   "original": {
+    "count": 340,
+    "length": 2036.727,
+    "on_land": 1106.771,
+    "dry_spans": 47,
+    "long_landings": 304,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 365,
+    "length": 1271.736,
+    "on_land": 89.958,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 354,
+    "length": 1106.311,
+    "on_land": 86.756,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 379,
+    "length": 1329.07,
+    "on_land": 96.836,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland225-07-1": {
+   "original": {
+    "count": 419,
+    "length": 2444.598,
+    "on_land": 1307.692,
+    "dry_spans": 63,
+    "long_landings": 382,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 438,
+    "length": 1531.523,
+    "on_land": 109.311,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 421,
+    "length": 1307.026,
+    "on_land": 104.691,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 460,
+    "length": 1601.821,
+    "on_land": 118.586,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland225-07-laea": {
+   "original": {
+    "count": 340,
+    "length": 2226.199,
+    "on_land": 1205.342,
+    "dry_spans": 47,
+    "long_landings": 306,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 369,
+    "length": 1391.846,
+    "on_land": 93.176,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 361,
+    "length": 1217.542,
+    "on_land": 89.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 385,
+    "length": 1453.617,
+    "on_land": 98.768,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland227-02-0": {
+   "original": {
+    "count": 340,
+    "length": 2036.727,
+    "on_land": 1106.771,
+    "dry_spans": 47,
+    "long_landings": 304,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 365,
+    "length": 1271.736,
+    "on_land": 89.958,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 354,
+    "length": 1106.311,
+    "on_land": 86.756,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 379,
+    "length": 1329.07,
+    "on_land": 96.836,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland227-02-1": {
+   "original": {
+    "count": 419,
+    "length": 2444.598,
+    "on_land": 1307.692,
+    "dry_spans": 63,
+    "long_landings": 382,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 438,
+    "length": 1531.523,
+    "on_land": 109.311,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 421,
+    "length": 1307.026,
+    "on_land": 104.691,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 460,
+    "length": 1601.821,
+    "on_land": 118.586,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland227-02-laea": {
+   "original": {
+    "count": 340,
+    "length": 2226.199,
+    "on_land": 1205.342,
+    "dry_spans": 47,
+    "long_landings": 306,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 369,
+    "length": 1391.846,
+    "on_land": 93.176,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 361,
+    "length": 1217.542,
+    "on_land": 89.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 385,
+    "length": 1453.617,
+    "on_land": 98.768,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland234-02-0": {
+   "original": {
+    "count": 340,
+    "length": 2036.727,
+    "on_land": 1106.771,
+    "dry_spans": 47,
+    "long_landings": 304,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 365,
+    "length": 1271.736,
+    "on_land": 89.958,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 354,
+    "length": 1106.311,
+    "on_land": 86.756,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 379,
+    "length": 1329.07,
+    "on_land": 96.836,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland234-02-1": {
+   "original": {
+    "count": 419,
+    "length": 2444.598,
+    "on_land": 1307.692,
+    "dry_spans": 63,
+    "long_landings": 382,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 438,
+    "length": 1531.523,
+    "on_land": 109.311,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 421,
+    "length": 1307.026,
+    "on_land": 104.691,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 460,
+    "length": 1601.821,
+    "on_land": 118.586,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland234-02-laea": {
+   "original": {
+    "count": 340,
+    "length": 2226.199,
+    "on_land": 1205.342,
+    "dry_spans": 47,
+    "long_landings": 306,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 369,
+    "length": 1391.846,
+    "on_land": 93.176,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 361,
+    "length": 1217.542,
+    "on_land": 89.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 385,
+    "length": 1453.617,
+    "on_land": 98.768,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland235-01-0": {
+   "original": {
+    "count": 340,
+    "length": 2036.727,
+    "on_land": 1106.771,
+    "dry_spans": 47,
+    "long_landings": 304,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 365,
+    "length": 1271.736,
+    "on_land": 89.958,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 354,
+    "length": 1106.311,
+    "on_land": 86.756,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 379,
+    "length": 1329.07,
+    "on_land": 96.836,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland235-01-1": {
+   "original": {
+    "count": 419,
+    "length": 2444.598,
+    "on_land": 1307.692,
+    "dry_spans": 63,
+    "long_landings": 382,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 438,
+    "length": 1531.523,
+    "on_land": 109.311,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 421,
+    "length": 1307.026,
+    "on_land": 104.691,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 460,
+    "length": 1601.821,
+    "on_land": 118.586,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland235-01-laea": {
+   "original": {
+    "count": 340,
+    "length": 2226.199,
+    "on_land": 1205.342,
+    "dry_spans": 47,
+    "long_landings": 306,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 369,
+    "length": 1391.846,
+    "on_land": 93.176,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 361,
+    "length": 1217.542,
+    "on_land": 89.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 385,
+    "length": 1453.617,
+    "on_land": 98.768,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland238-01-0": {
+   "original": {
+    "count": 340,
+    "length": 2036.727,
+    "on_land": 1106.771,
+    "dry_spans": 47,
+    "long_landings": 304,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 365,
+    "length": 1271.736,
+    "on_land": 89.958,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 354,
+    "length": 1106.311,
+    "on_land": 86.756,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 379,
+    "length": 1329.07,
+    "on_land": 96.836,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland238-01-1": {
+   "original": {
+    "count": 419,
+    "length": 2444.598,
+    "on_land": 1307.692,
+    "dry_spans": 63,
+    "long_landings": 382,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 438,
+    "length": 1531.523,
+    "on_land": 109.311,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 421,
+    "length": 1307.026,
+    "on_land": 104.691,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 460,
+    "length": 1601.821,
+    "on_land": 118.586,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland238-01-laea": {
+   "original": {
+    "count": 340,
+    "length": 2226.199,
+    "on_land": 1205.342,
+    "dry_spans": 47,
+    "long_landings": 306,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 369,
+    "length": 1391.846,
+    "on_land": 93.176,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 361,
+    "length": 1217.542,
+    "on_land": 89.731,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 385,
+    "length": 1453.617,
+    "on_land": 98.768,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland249-01-0": {
+   "original": {
+    "count": 346,
+    "length": 2062.46,
+    "on_land": 1125.421,
+    "dry_spans": 49,
+    "long_landings": 310,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 370,
+    "length": 1282.794,
+    "on_land": 92.049,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 359,
+    "length": 1117.368,
+    "on_land": 88.847,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 385,
+    "length": 1339.477,
+    "on_land": 98.644,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland249-01-1": {
+   "original": {
+    "count": 425,
+    "length": 2470.331,
+    "on_land": 1326.341,
+    "dry_spans": 65,
+    "long_landings": 388,
+    "max_land": 9.4084,
+    "max_road_gap": 0.3173
+   },
+   "trimmed": {
+    "count": 443,
+    "length": 1542.581,
+    "on_land": 111.402,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 426,
+    "length": 1318.084,
+    "on_land": 106.781,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 466,
+    "length": 1612.228,
+    "on_land": 120.395,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland249-01-laea": {
+   "original": {
+    "count": 346,
+    "length": 2253.686,
+    "on_land": 1225.282,
+    "dry_spans": 49,
+    "long_landings": 312,
+    "max_land": 10.5036,
+    "max_road_gap": 0.267
+   },
+   "trimmed": {
+    "count": 374,
+    "length": 1404.466,
+    "on_land": 95.285,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0569
+   },
+   "close": {
+    "count": 365,
+    "length": 1227.001,
+    "on_land": 90.746,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0565
+   },
+   "atlas": {
+    "count": 390,
+    "length": 1466.238,
+    "on_land": 100.858,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland263-05-0": {
+   "original": {
+    "count": 359,
+    "length": 2131.756,
+    "on_land": 1163.775,
+    "dry_spans": 52,
+    "long_landings": 321,
+    "max_land": 9.4084,
+    "max_road_gap": 0.5314
+   },
+   "trimmed": {
+    "count": 379,
+    "length": 1315.764,
+    "on_land": 94.084,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 367,
+    "length": 1141.062,
+    "on_land": 90.743,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 393,
+    "length": 1370.399,
+    "on_land": 100.2,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland263-05-1": {
+   "original": {
+    "count": 438,
+    "length": 2539.627,
+    "on_land": 1364.696,
+    "dry_spans": 68,
+    "long_landings": 399,
+    "max_land": 9.4084,
+    "max_road_gap": 0.5314
+   },
+   "trimmed": {
+    "count": 452,
+    "length": 1575.551,
+    "on_land": 113.437,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 434,
+    "length": 1341.777,
+    "on_land": 108.678,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 474,
+    "length": 1643.15,
+    "on_land": 121.95,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland263-05-laea": {
+   "original": {
+    "count": 359,
+    "length": 2331.145,
+    "on_land": 1268.201,
+    "dry_spans": 52,
+    "long_landings": 323,
+    "max_land": 10.5036,
+    "max_road_gap": 0.6541
+   },
+   "trimmed": {
+    "count": 383,
+    "length": 1441.1,
+    "on_land": 97.258,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0577
+   },
+   "close": {
+    "count": 373,
+    "length": 1252.958,
+    "on_land": 92.577,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0577
+   },
+   "atlas": {
+    "count": 398,
+    "length": 1500.91,
+    "on_land": 102.652,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  },
+  "mainland279-11-0": {
+   "original": {
+    "count": 361,
+    "length": 2141.498,
+    "on_land": 1167.189,
+    "dry_spans": 52,
+    "long_landings": 323,
+    "max_land": 9.4084,
+    "max_road_gap": 0.5314
+   },
+   "trimmed": {
+    "count": 387,
+    "length": 1336.135,
+    "on_land": 96.094,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 375,
+    "length": 1159.534,
+    "on_land": 92.753,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 401,
+    "length": 1390.851,
+    "on_land": 102.133,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland279-11-1": {
+   "original": {
+    "count": 440,
+    "length": 2549.368,
+    "on_land": 1368.11,
+    "dry_spans": 68,
+    "long_landings": 401,
+    "max_land": 9.4084,
+    "max_road_gap": 0.5314
+   },
+   "trimmed": {
+    "count": 460,
+    "length": 1595.922,
+    "on_land": 115.448,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2591,
+    "max_road_gap": 0.0614
+   },
+   "close": {
+    "count": 442,
+    "length": 1360.25,
+    "on_land": 110.688,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2191,
+    "max_road_gap": 0.0614
+   },
+   "atlas": {
+    "count": 482,
+    "length": 1663.603,
+    "on_land": 123.883,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2999,
+    "max_road_gap": 0.0495
+   }
+  },
+  "mainland279-11-laea": {
+   "original": {
+    "count": 361,
+    "length": 2342.112,
+    "on_land": 1272.037,
+    "dry_spans": 52,
+    "long_landings": 325,
+    "max_land": 10.5036,
+    "max_road_gap": 0.6541
+   },
+   "trimmed": {
+    "count": 392,
+    "length": 1464.161,
+    "on_land": 99.385,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0577
+   },
+   "close": {
+    "count": 382,
+    "length": 1273.91,
+    "on_land": 94.684,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.3781,
+    "max_road_gap": 0.0577
+   },
+   "atlas": {
+    "count": 406,
+    "length": 1523.335,
+    "on_land": 104.425,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.2799,
+    "max_road_gap": 0.0498
+   }
+  }
+ },
+ "reserve": {
+  "bridge-351": {
+   "inactive": [
+    "bridge-351"
+   ],
+   "atlas": {
+    "count": 1,
+    "length": 3.267,
+    "on_land": 0.279,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.1394,
+    "max_road_gap": 0.0381
+   },
+   "close": {
+    "count": 1,
+    "length": 3.267,
+    "on_land": 0.279,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.1394,
+    "max_road_gap": 0.0289
+   }
+  },
+  "bridge-352": {
+   "inactive": [
+    "bridge-352"
+   ],
+   "atlas": {
+    "count": 2,
+    "length": 8.417,
+    "on_land": 0.556,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.139,
+    "max_road_gap": 0.0396
+   },
+   "close": {
+    "count": 2,
+    "length": 8.728,
+    "on_land": 0.537,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.1392,
+    "max_road_gap": 0.0424
+   }
+  },
+  "mathura:tamralipti:land": {
+   "inactive": [
+    "world-mathura:tamralipti:land-0",
+    "world-mathura:tamralipti:land-1",
+    "world-mathura:tamralipti:land-2",
+    "world-mathura:tamralipti:land-3",
+    "world-mathura:tamralipti:land-4",
+    "world-mathura:tamralipti:land-5",
+    "world-mathura:tamralipti:land-6",
+    "world-mathura:tamralipti:land-7",
+    "world-mathura:tamralipti:land-8",
+    "world-mathura:tamralipti:land-9"
+   ],
+   "atlas": {
+    "count": 6,
+    "length": 21.989,
+    "on_land": 1.575,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.1399,
+    "max_road_gap": 0.0284
+   },
+   "close": {
+    "count": 6,
+    "length": 19.315,
+    "on_land": 1.434,
+    "dry_spans": 0,
+    "long_landings": 0,
+    "max_land": 0.1792,
+    "max_road_gap": 0.0344
+   }
+  }
+ }
+}
