@@ -1,0 +1,25 @@
+[WebServer] (node:94430) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 2 workers
+
+(node:94462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:94463) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (38.5s)
+  ✓   1 [touch-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (44.9s)
+
+  ✓   3 [desktop-chromium] › tests/browser_ui.spec.mjs:1316:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (25.3s)
+
+  ✓   4 [touch-chromium] › tests/browser_ui.spec.mjs:1316:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (27.5s)
+
+  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:1622:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (17.0s)
+
+  ✓   6 [touch-chromium] › tests/browser_ui.spec.mjs:1622:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (17.5s)
+  ✓   7 [desktop-chromium] › tests/browser_ui.spec.mjs:3148:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (11.6s)
+  ✓   8 [touch-chromium] › tests/browser_ui.spec.mjs:3148:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (13.9s)
+  ✓   9 [desktop-chromium] › tests/browser_ui.spec.mjs:5981:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (43.1s)
+  ✓  10 [touch-chromium] › tests/browser_ui.spec.mjs:5981:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (44.6s)
+
+  10 passed (2.6m)

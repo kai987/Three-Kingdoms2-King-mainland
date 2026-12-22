@@ -1,0 +1,690 @@
+{
+ "before": {
+  "strokes": {
+   "core": 265,
+   "margin": 167
+  },
+  "unmatched": {
+   "core": [],
+   "margin": []
+  },
+  "divides": {
+   "upper / dadu": [
+    {
+     "shared": 3,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "Jinsha#1 / nanpan": [
+    {
+     "shared": 1,
+     "minCells": 0.0
+    },
+    {
+     "shared": 1,
+     "minCells": 0.0
+    }
+   ],
+   "lo / yu": [
+    {
+     "shared": 1,
+     "minCells": 0.0
+    },
+    {
+     "shared": 0,
+     "minCells": 1.0
+    }
+   ],
+   "beipan / chishui": [
+    {
+     "shared": 0,
+     "minCells": 6.708
+    },
+    {
+     "shared": 0,
+     "minCells": 5.385
+    }
+   ],
+   "shule / datong": [
+    {
+     "shared": 0,
+     "minCells": 1.0
+    },
+    {
+     "shared": 0,
+     "minCells": 1.0
+    }
+   ],
+   "Tumen / yalu": [
+    {
+     "shared": 0,
+     "minCells": 1.0
+    },
+    {
+     "shared": 0,
+     "minCells": 1.0
+    }
+   ],
+   "zuli / wei_head": [
+    {
+     "shared": 1,
+     "minCells": 0.0
+    },
+    {
+     "shared": 1,
+     "minCells": 0.0
+    }
+   ],
+   "tao / wei_head": [
+    {
+     "shared": 0,
+     "minCells": 1.414
+    },
+    {
+     "shared": 0,
+     "minCells": 1.414
+    }
+   ],
+   "N'Mai / Nu#1": [
+    {
+     "shared": 0,
+     "minCells": 1.0
+    },
+    {
+     "shared": 0,
+     "minCells": 1.0
+    }
+   ],
+   "min_head / tuo": [
+    {
+     "shared": 0,
+     "minCells": 1.0
+    },
+    {
+     "shared": 0,
+     "minCells": 1.0
+    }
+   ],
+   "du / middle": [
+    {
+     "shared": 0,
+     "minCells": 12.0
+    },
+    {
+     "shared": 0,
+     "minCells": 10.77
+    }
+   ],
+   "du#1 / middle": [
+    {
+     "shared": 0,
+     "minCells": 8.0
+    },
+    {
+     "shared": 0,
+     "minCells": 7.0
+    }
+   ],
+   "du#2 / middle": [
+    {
+     "shared": 0,
+     "minCells": 15.0
+    },
+    {
+     "shared": 0,
+     "minCells": 14.0
+    }
+   ]
+  },
+  "mouths": {
+   "dadu / min:qianwei:nanguang": [
+    {
+     "shared": 4,
+     "minCells": 0.0
+    },
+    {
+     "shared": 4,
+     "minCells": 0.0
+    }
+   ],
+   "nanpan / hongshui": [
+    {
+     "shared": 3,
+     "minCells": 0.0
+    },
+    {
+     "shared": 1,
+     "minCells": 0.0
+    }
+   ],
+   "chishui / middle": [
+    {
+     "shared": 1,
+     "minCells": 0.0
+    },
+    {
+     "shared": 1,
+     "minCells": 0.0
+    }
+   ],
+   "yu / hongshui": [
+    {
+     "shared": 0,
+     "minCells": 4.243
+    },
+    {
+     "shared": 0,
+     "minCells": 4.123
+    }
+   ],
+   "datong / huangshui": [
+    {
+     "shared": 3,
+     "minCells": 0.0
+    },
+    {
+     "shared": 3,
+     "minCells": 0.0
+    }
+   ],
+   "qu / ba_qu": [
+    {
+     "shared": 3,
+     "minCells": 0.0
+    },
+    {
+     "shared": 3,
+     "minCells": 0.0
+    }
+   ],
+   "Hong / lo": [
+    {
+     "shared": 0,
+     "minCells": 2.236
+    },
+    {
+     "shared": 0,
+     "minCells": 1.414
+    }
+   ],
+   "daxia / upper": [
+    {
+     "shared": 5,
+     "minCells": 0.0
+    },
+    {
+     "shared": 4,
+     "minCells": 0.0
+    }
+   ],
+   "qingyi_shu / dadu": [
+    {
+     "shared": 0,
+     "minCells": 1.0
+    },
+    {
+     "shared": 0,
+     "minCells": 1.0
+    }
+   ],
+   "min_head / min:shujun:qianwei": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "beipan / hongshui": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 1,
+     "minCells": 0.0
+    }
+   ],
+   "hongshui / pearl:yulin:cangwu": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "liu / hongshui": [
+    {
+     "shared": 1,
+     "minCells": 0.0
+    },
+    {
+     "shared": 1,
+     "minCells": 0.0
+    }
+   ],
+   "zuli / upper": [
+    {
+     "shared": 3,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "tao / upper": [
+    {
+     "shared": 5,
+     "minCells": 0.0
+    },
+    {
+     "shared": 4,
+     "minCells": 0.0
+    }
+   ],
+   "maqu_bai / upper": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 0,
+     "minCells": 1.414
+    }
+   ],
+   "maqu_hei / upper": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "qu / jialing:dianjiang:bajun": [
+    {
+     "shared": 6,
+     "minCells": 0.0
+    },
+    {
+     "shared": 5,
+     "minCells": 0.0
+    }
+   ],
+   "min_fujian / 1086 613:1104 620": [
+    {
+     "shared": 32,
+     "minCells": 0.0
+    },
+    {
+     "shared": 22,
+     "minCells": 0.0
+    }
+   ]
+  },
+  "gongGan": [
+   {
+    "shared": 1,
+    "minCells": 0.0
+   },
+   {
+    "shared": 0,
+    "minCells": 1.0
+   }
+  ]
+ },
+ "after": {
+  "strokes": {
+   "core": 265,
+   "margin": 167
+  },
+  "unmatched": {
+   "core": [],
+   "margin": []
+  },
+  "divides": {
+   "upper / dadu": [
+    {
+     "shared": 0,
+     "minCells": 9.0
+    },
+    {
+     "shared": 0,
+     "minCells": 9.0
+    }
+   ],
+   "Jinsha#1 / nanpan": [
+    {
+     "shared": 0,
+     "minCells": 14.866
+    },
+    {
+     "shared": 0,
+     "minCells": 13.416
+    }
+   ],
+   "lo / yu": [
+    {
+     "shared": 0,
+     "minCells": 27.459
+    },
+    {
+     "shared": 0,
+     "minCells": 24.187
+    }
+   ],
+   "beipan / chishui": [
+    {
+     "shared": 0,
+     "minCells": 20.518
+    },
+    {
+     "shared": 0,
+     "minCells": 18.439
+    }
+   ],
+   "shule / datong": [
+    {
+     "shared": 0,
+     "minCells": 4.472
+    },
+    {
+     "shared": 0,
+     "minCells": 3.606
+    }
+   ],
+   "Tumen / yalu": [
+    {
+     "shared": 0,
+     "minCells": 3.606
+    },
+    {
+     "shared": 0,
+     "minCells": 4.123
+    }
+   ],
+   "zuli / wei_head": [
+    {
+     "shared": 0,
+     "minCells": 6.325
+    },
+    {
+     "shared": 0,
+     "minCells": 5.385
+    }
+   ],
+   "tao / wei_head": [
+    {
+     "shared": 0,
+     "minCells": 8.062
+    },
+    {
+     "shared": 0,
+     "minCells": 8.062
+    }
+   ],
+   "N'Mai / Nu#1": [
+    {
+     "shared": 0,
+     "minCells": 2.0
+    },
+    {
+     "shared": 0,
+     "minCells": 2.0
+    }
+   ],
+   "min_head / tuo": [
+    {
+     "shared": 0,
+     "minCells": 3.0
+    },
+    {
+     "shared": 0,
+     "minCells": 3.0
+    }
+   ],
+   "du / middle": [
+    {
+     "shared": 0,
+     "minCells": 12.0
+    },
+    {
+     "shared": 0,
+     "minCells": 10.77
+    }
+   ],
+   "du#1 / middle": [
+    {
+     "shared": 0,
+     "minCells": 8.0
+    },
+    {
+     "shared": 0,
+     "minCells": 7.0
+    }
+   ],
+   "du#2 / middle": [
+    {
+     "shared": 0,
+     "minCells": 15.0
+    },
+    {
+     "shared": 0,
+     "minCells": 14.0
+    }
+   ]
+  },
+  "mouths": {
+   "dadu / min:qianwei:nanguang": [
+    {
+     "shared": 4,
+     "minCells": 0.0
+    },
+    {
+     "shared": 4,
+     "minCells": 0.0
+    }
+   ],
+   "nanpan / hongshui": [
+    {
+     "shared": 4,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "chishui / middle": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 1,
+     "minCells": 0.0
+    }
+   ],
+   "yu / hongshui": [
+    {
+     "shared": 6,
+     "minCells": 0.0
+    },
+    {
+     "shared": 3,
+     "minCells": 0.0
+    }
+   ],
+   "datong / huangshui": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "qu / ba_qu": [
+    {
+     "shared": 3,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "Hong / lo": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 1,
+     "minCells": 0.0
+    }
+   ],
+   "daxia / upper": [
+    {
+     "shared": 5,
+     "minCells": 0.0
+    },
+    {
+     "shared": 5,
+     "minCells": 0.0
+    }
+   ],
+   "qingyi_shu / dadu": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 1,
+     "minCells": 0.0
+    }
+   ],
+   "min_head / min:shujun:qianwei": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "beipan / hongshui": [
+    {
+     "shared": 4,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "hongshui / pearl:yulin:cangwu": [
+    {
+     "shared": 4,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "liu / hongshui": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "zuli / upper": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "tao / upper": [
+    {
+     "shared": 4,
+     "minCells": 0.0
+    },
+    {
+     "shared": 3,
+     "minCells": 0.0
+    }
+   ],
+   "maqu_bai / upper": [
+    {
+     "shared": 5,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "maqu_hei / upper": [
+    {
+     "shared": 2,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ],
+   "qu / jialing:dianjiang:bajun": [
+    {
+     "shared": 6,
+     "minCells": 0.0
+    },
+    {
+     "shared": 5,
+     "minCells": 0.0
+    }
+   ],
+   "min_fujian / 1086 613:1104 620": [
+    {
+     "shared": 3,
+     "minCells": 0.0
+    },
+    {
+     "shared": 2,
+     "minCells": 0.0
+    }
+   ]
+  },
+  "gongGan": [
+   {
+    "shared": 1,
+    "minCells": 0.0
+   },
+   {
+    "shared": 0,
+    "minCells": 1.0
+   }
+  ]
+ }
+}

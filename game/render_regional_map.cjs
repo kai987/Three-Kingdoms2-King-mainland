@@ -182,6 +182,7 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
   const basin=geography.dry_basin[1];
   const crest=(x,y)=>Math.min(...ranges.map(([,line])=>distance(line[1],x,y)));
   const basinMask=new Float32Array(W*H),paddy=new Float32Array(W*H);
+  const steppe=new Float32Array(W*H),grainBelt=new Float32Array(W*H),valley=new Float32Array(W*H);
   const biome=new Uint8Array(W*H*2),weight=new Float32Array(W*H),light=new Float32Array(W*H);
   for(let y=0,p=0;y<H;y++)for(let x=0;x<W;x++,p++){
     const z=metres[p],rise=rolling(x,y),wet=noise(x/46,y/41),broken=noise(x/14,y/10);
@@ -253,6 +254,24 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
         base=0;extra=4;k=mix(k,clamp(.28+wet*.32+(985-y)/122),floodplain);
       }
     }
+    if(wide){
+      // Gobi, Yinshan and the drier part of the Mongolian Plateau. Allow
+      // forest to return towards the Khingan, Altai and northern taiga.
+      const arid=steppe[p]=clamp(Math.min((x-480)/174,(1260-x)/206,
+        (y-52)/95,(326-y)/66)+wet*.46+broken*.24)*clamp((3170-z)/490);
+      if(arid>.53&&base!==2&&extra!==2){
+        base=1;extra=7;k=clamp(.17+slope*.52+broken*.36);
+      }
+      // The wheat belt follows low ground down the alluvial plain.
+      const plain=1-((x-1098)/144)**2-((y-468)/116)**2;
+      const crop=grainBelt[p]=clamp(plain*2+.41*wet+.27*broken)
+        *clamp((385-z)/190)*clamp((432-rise)/247);
+      if(crop>.2){
+        base=0;extra=4;k=clamp(.11+wet*.68+broken*.41)*(1-.68*crop);
+      }
+      const hollow=Math.max(elevation(x-5,y+6),elevation(x+5,y+6))-z;
+      valley[p]=clamp((hollow-48)/392)*clamp((rise-170)/340)*(1-arid*.82);
+    }
     biome[2*p]=base;biome[2*p+1]=extra;weight[p]=k;
     light[p]=Math.max(-33,Math.min(32,delta*.074))+wet*18+broken*8;
   }
@@ -319,6 +338,7 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
     }
   }
   smooth(light,1);smooth(basinMask,4);smooth(paddy,5);
+  if(wide){smooth(steppe,3);smooth(grainBelt,3);smooth(valley,2);}
   for(const [band,tile] of terrain.entries()){
     const density=tile.density=new Float32Array(W*H);
     for(let p=0;p<density.length;p++){
@@ -389,11 +409,14 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
       if(shelf&&t<.45)continue;
       if(high&&u<.50)continue;
       if(z<400&&rise<320&&t>.23)continue;
-      const kind=high?0:shelf?1:dry?2:
+      // Break up the skyline where dry bedrock gives way to grassland.
+      const bare=steppe[y*W+x]>.46;
+      if(bare&&rise<360&&t<.52)continue;
+      const kind=high?0:bare?(u<.38?3:2):shelf?1:dry?2:
         south?(x<593&&y>635&&u>.59?8:rise>530?6:7):
         rise<350?7:u<.27&&z>1800?3:u<.59?4:5;
-      const width=(spacing===48?1:.53)*(39+size*78)*(grain(x+23,y)*.53+1);
-      const height=width*(.33+grain(x,y+33)*.14)*(kind===1?.83:1.13);
+      const width=(bare?.61+.33*u:1)*(spacing===48?1:.53)*(39+size*78)*(grain(x+23,y)*.53+1);
+      const height=width*(.33+grain(x,y+33)*.14)*(bare?.58+.39*t:kind===1?.83:1.13);
       // Keep flat neighbouring basins visible even on the steeper scarps.
       const extent=(dir)=>{
         for(let i=6;i<width/2;i+=4){
@@ -451,6 +474,12 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
       // the denser valley forest break through between outcrops.
       const rise=detail?Math.min(height*(low?.68:.85),width*.34):height*(low?.8:1);
       if(detail){
+        if(!low&&rise>13){
+          // A distant, broken ridge behind the main crest. Only use
+          // existing mountain sites, never cover open plains with peaks.
+          ctx.globalAlpha=.41;
+          ctx.drawImage(wooded,0,top,1536,h,-width*.32,-rise*.97,width*.75,rise*.71);
+        }
         ctx.globalAlpha=low?.57:.93;
         if(lean!==undefined)ctx.transform(1,-lean*.55,0,1,0,0);
       }
@@ -514,7 +543,7 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
           }
       }
     }
-    influence(towns,quays,19,13,2);
+    influence(towns,quays,21,14,2);
     influence(crossings,fixed,7,7,0);
     for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){
       const p=j*W+i,f=clamp(1-1.25*fixed[p]);
@@ -603,10 +632,13 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
         // Slate shadows stay distinct from the deep blue of narrow streams.
         rgb[k]=Math.max(rgb[k],rgb[k+2]-21);
       }
+      const cell=Math.floor(y)*W+Math.floor(x);
+      const crop=grainBelt[cell];
+      const dryGround=steppe[cell];
       if(detail&&shore<=0){
         // Break up the foot of each long ridge with the smaller, craggy
         // forest brush. Sample continuously in world space, never per tile.
-        const band=terrain[3].density[Math.floor(y)*W+Math.floor(x)];
+        const band=terrain[3].density[cell];
         if(band>.12||seat>0){
           // Use the wrapped, upright paintings for both dry layers. A
           // reflected texture here would invert villages and duplicate peaks.
@@ -619,10 +651,10 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
           const patch=noise(x/15,y/9)+.45*noise(x/5,y/4)+.12*fine;
           const trees=clamp((band-.12)*1.7)*clamp(.43+patch*3.4)*(1-.92*cliff);
           // A low terrace above the water line around fortified sites.
-          const meadow=clamp((seat-.07)*2.4+patch*.66)*clamp(seat*6);
+          const meadow=clamp((seat-.13)*1.95+patch*.91)*clamp(seat*6);
           for(let c=0;c<3;c++){
             const canopy=mix(rgb[k+c],forest.px[grove+c],trees);
-            rgb[k+c]=mix(canopy,floor.px[field+c],meadow*.92);
+            rgb[k+c]=mix(canopy,floor.px[field+c],meadow*(.92-.73*crop));
           }
         }
         // Blue-green shadow, yellow-green canopy and sunlit ochre fields.
@@ -632,6 +664,28 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
         rgb[k]+=wood*(14*gold-12*dark);
         rgb[k+1]+=wood*(6+7*gold-3*dark);
         rgb[k+2]+=wood*(7+12*dark-14*gold);
+      }
+      if(wide&&shore<=0){
+        const l=.3*rgb[k]+.59*rgb[k+1]+.11*rgb[k+2];
+        const warm=clamp((l-60)/94),sun=clamp((220-l)/60);
+        if(crop>0){
+          // Keep tree shadows dark and the hedges green between fields.
+          const ears=crop*warm*sun*clamp((rgb[k]-rgb[k+1]+21)/36);
+          rgb[k]+=ears*29;rgb[k+1]+=ears*8;rgb[k+2]-=ears*13;
+        }
+        if(dryGround>0){
+          const grass=noise(x/24,y/14)+.48*noise(x/11,y/7);
+          const dry=dryGround*clamp(.71+fine*.28+grass*.72)*clamp(.28-r*.22)*sun;
+          const grit=noise(x/8,y/5)*14+speckle*6;
+          rgb[k]=mix(rgb[k],l+14+warm*17+grit,dry);
+          rgb[k+1]=mix(rgb[k+1],l+2+warm*6+grit,dry);
+          rgb[k+2]=mix(rgb[k+2],l+4-warm*51+grit,dry);
+        }
+        if(valley[cell]>0){
+          // Thin, discontinuous layers of air behind sunlit slopes.
+          const air=valley[cell]*clamp(.6+noise(x/15,y/3)+fine*.27)*.4*(1-seat);
+          rgb[k]=mix(rgb[k],151,air);rgb[k+1]=mix(rgb[k+1],183,air);rgb[k+2]=mix(rgb[k+2],202,air);
+        }
       }
       if (r>(detail?-4.4:-1.55) && d<=0) {
         const channel = r+.32*fine+.06*speckle+.45*noise(x/17,y/13);
@@ -645,19 +699,24 @@ async function paint({grid, land, valleys, woodlands, levels, ridges, geography,
           const bluff=clamp(.51+side+ledge*.52);
           const grove=4*(reflect(2*j)*608+reflect(2*i+Math.round(6*fine)));
           const leaf=thicket[grove+1];
-          const shelf=.16+1.48*bluff+.76*tuft+.35*reed;
+          const shelf=.13+1.13*bluff+.78*tuft+.39*reed+seat*(.38+.37*stone);
           const slope=clamp((lip+shelf)*3.4)*clamp(.77+ledge+.8*stone+.4*tuft);
           const shadow=clamp(1-Math.abs(lip+shelf+.14)*2.4);
           const shrub=clamp(1-Math.abs(lip+shelf+.96)*.49)*clamp(.64+tuft+reed+leaf/310);
           const sun=clamp(.46+stone*1.32+tuft+ledge*.7);
-          const clay=24*tuft+26*ledge+stone*44+43*sun+40*speckle-36*shadow;
+          // Use the painted outcrops for facets above the waterline.
+          // The darkest side of each ledge is just below its lit rim.
+          const rock=4*(reflect(j+Math.round(3*tuft))*608+reflect(i+Math.round(4*fine)));
+          const facets=thicket[rock]*.37+thicket[rock+1]*.41-74;
+          const clay=19*tuft+16*ledge+stone*42+34*sun+18*speckle-42*shadow
+            +seat*(11+31*reed+11*sun)+facets*.73;
           const water=clamp(.52+lip*4.6),deep=clamp(lip*.49);
-          const shoreLight=clamp(1-Math.abs(lip+.37)*3.45)*(7+30*sun);
+          const shoreLight=clamp(1-Math.abs(lip+.37)*3.45)*(6+25*sun);
           const surface=current(i,j)*.56+fine*16+noise(x/7,y/5)*18;
           const wave=noise(x*.54,y*3.1+fine+tuft*.38);
-          const foam=clamp(1-Math.abs(lip-.30)*2.65)*clamp(.32+wave+stone);
+          const foam=clamp(1-Math.abs(lip-.24)*2.46)*clamp(.41+wave+stone+seat*.19);
           const reflected=clamp(1-lip*.85)*clamp(.45+tuft-side+wave);
-          const wash=surface+wave*21+foam*69+clamp((wave-.32)*10)*31+speckle*5-reflected*32;
+          const wash=surface+wave*21+foam*85+clamp((wave-.32)*10)*31+speckle*5-reflected*32;
           const bank=(base,green,rock)=>mix(mix(base,green,shrub)-shadow*11,rock+clay+shoreLight,slope);
           rgb[k]=mix(bank(rgb[k],thicket[grove],109),60-33*deep+wash*.92,water);
           rgb[k+1]=mix(bank(rgb[k+1],leaf,87),119-48*deep+wash,water);

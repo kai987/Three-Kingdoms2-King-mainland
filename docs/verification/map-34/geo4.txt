@@ -1,0 +1,23 @@
+map-geography.js 342214 92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9
+geographic-metres.zlib 1302430 dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac
+Grid 1872 1800 coastal/river cell corrections ['anding', 'jingzhao', 'nanjun', 'bajun', 'lelang', 'fufeng', 'zhangye', 'julu', 'jiameng', 'fuxian']
+World bridges 89 on 41 routes
+457 92 142 51 14
+{
+  "output": "game/assets/map-bridges.json",
+  "land_strokes": 534,
+  "baked_strokes": 218,
+  "dynamic_strokes": 325,
+  "water_crossings": 398,
+  "unique_bridges": 363,
+  "baked_bridges": 195,
+  "dynamic_bridge_paths": 123,
+  "existing_bridge_marks": 47,
+  "long_crossings": [],
+  "zangke_jiangzhou": [
+    "bridge-257"
+  ],
+  "zangke_fuling": [
+    "bridge-257"
+  ]
+}

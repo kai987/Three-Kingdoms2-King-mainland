@@ -61,10 +61,16 @@
    <path d="M0 3l2-.2m1 1l.45-.14M5 1h1.4M6 4l.8-.2M1 5l.65.08M3 1.1l.4.1" stroke="#96734e" opacity=".7" stroke-width=".18"/>
    <path d="M1 2l1.4-.1M3 3h.8M5 4l2 .6M4 1l.7-.2" stroke="#fff0b7" stroke-width=".13"/>
   </pattern>
+  <linearGradient id="ridge-air" x2="0%" y2="100%">
+   <stop stop-color="#96bada" stop-opacity=".55"/>
+   <stop offset=".31" stop-color="#abc6dc" stop-opacity=".31"/>
+   <stop offset=".69" stop-color="#bfdae5" stop-opacity=".09"/>
+   <stop offset="1" stop-color="#cee2ec" stop-opacity="0"/>
+  </linearGradient>
   <radialGradient id="fort-foot">
    <stop stop-color="#332a17"/>
-   <stop offset=".63" stop-color="#332c12" stop-opacity=".54"/>
-   <stop offset=".81" stop-color="#605126" stop-opacity=".23"/>
+   <stop offset=".62" stop-color="#362d17" stop-opacity=".7"/>
+   <stop offset=".82" stop-color="#866734" stop-opacity=".36"/>
    <stop offset="1" stop-color="#71662d" stop-opacity="0"/>
   </radialGradient>
   <g id="copse" opacity=".76">
@@ -77,7 +83,9 @@
   return `<g id="fort-${key}">
    <ellipse cx="0" cy="${h*.235}" rx="${w*.46}" ry="${h*.135}" fill="#231c11" opacity=".48"/>
    <g class="fort-ground" transform="translate(0 1) scale(${w/30} ${h/20})">
-    <ellipse cx=".6" cy="4.1" rx="18" ry="7.8" fill="url(#fort-foot)"/>
+    <ellipse cx=".6" cy="4.1" rx="18.4" ry="8.6" fill="url(#fort-foot)"/>
+    <path d="M-14 3L-11 6.7 -5 9.7 1.6 10.4 9 8.6 14.7 4.2 14.2 2 1 6 -6 6Z" fill="#362f1d" opacity=".35"/>
+    <path d="M-13 4L-11 6.5 -5 9.3 1.6 9.9 8.4 8.4 13.2 5 14 3 8 4 -6 5Z" fill="url(#road-earth)" opacity=".36"/>
     <use href="#copse" transform="translate(-13.6 2.4) scale(.88)"/>
     <use href="#copse" transform="translate(13.4 3) scale(.84)"/>
    </g>
@@ -87,6 +95,9 @@
     <use href="#copse" transform="translate(-11 5.8) scale(.73)"/>
     <use href="#copse" transform="translate(10.4 6.3) scale(-.92 .92)"/>
     <use href="#copse" transform="translate(8.3 7.7) scale(.6)"/>
+    <use href="#copse" transform="translate(-8.7 7.1) scale(-.54 .54)"/>
+    <use href="#copse" transform="translate(6.8 8.4) scale(.46)"/>
+    <path fill="#a08857" stroke="#473c23" stroke-width=".12" d="M-7 8l.75-.33.49.5-.97.22ZM4.4 9l.45-.37.89.1.16.37-.91.18ZM11.6 6l.34-.59.45.13.27.41Z"/>
    </g>
   </g>`;
  }).join('');
@@ -329,12 +340,21 @@
   }
  }
  // The overview remains visible under slow or missing tiles.
- // A pan within a tile set performs no DOM writes.
+ // A pan within a tile set reuses the tile nodes.
  const stamp=root?.document?.currentScript?.getAttribute('data-detail');
  const detailSuffix=/^[a-f0-9]{64}$/.test(stamp||'')?'?v='+stamp:'';
  function detail(svg,scale){
   const layer=svg?.querySelector?.('#map-detail');
   if(!layer)return;
+  // Atmospheric perspective follows the camera, below routes, labels and
+  // city hits. The near two thirds retain the original local contrast.
+  const horizon=svg.querySelector('#map-horizon');
+  if(horizon){
+   const {x,y,width,height}=svg.viewBox.baseVal;
+   const depth=Math.min(1,Math.max(0,(scale-3.5)/4));
+   const transform=depth ? `translate(${x} ${y}) scale(${width} ${height*.35*depth})` : 'scale(0)';
+   if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
+  }
   if(scale<3.5){
    if(layer.firstChild)layer.replaceChildren();
    return;

@@ -1050,11 +1050,17 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
   return {href,size:[image.naturalWidth,image.naturalHeight],filter:getComputedStyle(background).imageRendering,
-   points:[[490,414],[498,434],[506,438],[510,448],[514,450],[516,456],[522,458],[530,466],[828,158],[758,192],[796,166],[806,146],[816,370],[458,424],[460,442],[400,546],[395,566],[435,546],[704,206],[608,312],[900,330],[944,392],[902,382]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*4+4,y*4+4,1,1).data]}))};
+   retired:[[458,424],[460,442]].map(([x,y])=>[...ctx.getImageData(x*4+4,y*4+4,1,1).data]),
+   points:[[490,414],[498,434],[506,438],[510,448],[514,450],[516,456],[522,458],[530,466],[828,158],[758,192],[796,166],[806,146],[816,370],[456,424],[466,442],[400,546],[395,566],[435,546],[704,206],[608,312],[900,330],[944,392],[902,382]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*4+4,y*4+4,1,1).data]}))};
  });
  expect(visibleWater.href).toMatch(/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/);
  expect(visibleWater.size).toEqual([5408,4096]);
  expect(visibleWater.filter).toBe('auto');
+ // Old Min headwater and Qingyi bends must be dry in the same image.
+ for(const [r,g,b,a] of visibleWater.retired){
+  expect(a).toBe(255);
+  expect(b-g).toBeLessThan(0);
+ }
  for(const {x,y,rgba:[r,g,b,a]} of visibleWater.points){
   expect(a).toBe(255);
   expect(b-r,`River at ${x},${y}`).toBeGreaterThan(65);

@@ -11,7 +11,7 @@
   ],
   "projection": "laea",
   "anchors": "9769077bd9d522ad2535006b2f8f02677586b87bd9c6717fda801257372231af",
-  "preview": "2be9df40f90802a0dd7ce796d8d0f7f179f0febf48e0c80733cf48e9fe26188a",
+  "preview": "76acd340ee70cda69e5d149cad0af1f8f9ad1b2e594e5396eb09b0fd9aad41ef",
   "forts": {
     "assets/map-fort-normal.webp": "ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c",
     "assets/map-fort-large.webp": "c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8",
@@ -21,8 +21,8 @@
   "inputs": {
     "campaign_crop.cjs": "30335f91c124ed89cbc9295cebbbf02f34954dcd155877b47436e5f3b4913c21",
     "map-extent.js": "ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801",
-    "assets/map-wide.webp": "5cd5a4e80942647c226380989b32a80e9d5d193408c2d78302a11c703fe24ced",
-    "render_regional_map.cjs": "d92dfa0d6da734c36a53a3eab3a4068e31d7d58c32cbecd9529db361705e5029",
+    "assets/map-wide.webp": "d0fccfe1304abd7524ed33a50f6391467ef1661e410eebd614973fcfc026dd7f",
+    "render_regional_map.cjs": "31212a016a840ab763115a282dca079af7bf6c4085406c2f6896bef64b79c4de",
     "config/southern-29.json": "7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25",
     "build_map_relief.py": "1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172",
     "config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",
@@ -37,15 +37,15 @@
     "build_regional_relief.py": "ef4397f7772b6fd289b801b59c0a3aecebd5ddc4c76276dba307d0a77705d4ab",
     "map-source/elevation-tiles.sha256": "28406083cba6a9fe1d2784596bd906bd61eb2be50099c1ccea54bb0c3ef4a768",
     "config/water-corrections.json": "26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2",
-    "map-geography.js": "a0589eb2e5d6ae592c65c62477bb25396e530c0fce960ab839088410eb9aa1a7",
-    "build_geography.py": "8d37a00200b0cef3a59bf8d8cd7930e64acb698dab2672bb754f06b09e2a0fb8",
+    "map-geography.js": "92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9",
+    "build_geography.py": "0f6e2cc4e6122e62005f9fb4c14604afc948fb58b0bd16b9fa5e827e7453d829",
     "geographic_routes.py": "335185cb8eb0a4da04e5e7db14d83497d4d1bb219d1a936916f2fa8f3cc4a0a4",
     "geographic_grid.py": "c1f7daff5704096bbbdb2d68a1de9c8f52b7a9015b7585df09656ab523f26aad",
-    "config/geographic-216.json": "a79971ea6ff585c10b36c1a0b543c746269a52846fd45239fdb28d6bd065c7e0",
+    "config/geographic-216.json": "2eee1fc2093d887ce7c8b262dbba33fa5199a0fc575bc6b667d759d01fee68ce",
     "map-source/geographic-vectors.json": "2734af42ed1fa4027621248efe3066c2e8280255462786666a972e0447ceb91d",
     "map-source/geographic-tiles.sha256": "c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c"
   },
   "output": "assets/map-regions.webp",
-  "sha256": "d9594ee5ea121ee749061be8d424cd446c7e4e8306ab5b8e454f6a8cb9822cf3",
-  "bytes": 7168534
+  "sha256": "725023b7b742a4147e319c251f745166e91b07b1092cfeda0714efd6a3f1ccf8",
+  "bytes": 7091184
 }

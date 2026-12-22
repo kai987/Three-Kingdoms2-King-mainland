@@ -1,0 +1,100 @@
+{
+ "grand": {
+  "old": {
+   "pixels": 615930,
+   "gold": 11854,
+   "green": 88127,
+   "sha256": "d3b6f63f2484ef960883018180683ce4bf1793853929e03d1787370618fbaee1"
+  },
+  "map": {
+   "pixels": 615930,
+   "gold": 5938,
+   "green": 84723,
+   "sha256": "8e6a9c79ff4990c040399dc1ad7b7adddfa342389646d49a41d15f4d1ab22567"
+  }
+ },
+ "xu": {
+  "old": {
+   "pixels": 1178816,
+   "gold": 59354,
+   "green": 371898,
+   "sha256": "3b89cb29e92ca7bc954248cee08acb8ec22d3e77398c97add79b9c5347a1eee8"
+  },
+  "map": {
+   "pixels": 1178816,
+   "gold": 93509,
+   "green": 289864,
+   "sha256": "1df0949eaf7104af21e550120a20c05392cff57f0ea7a7dcfe73156b9e8cc509"
+  }
+ },
+ "yang": {
+  "old": {
+   "pixels": 1150128,
+   "gold": 83110,
+   "green": 380307,
+   "sha256": "2bef03439016c7cfe974f87d3c69b4c489ec967a671744f7fd22ddb1dc60bf11"
+  },
+  "map": {
+   "pixels": 1150128,
+   "gold": 64851,
+   "green": 356576,
+   "sha256": "9ae875474a60d99eade3e2a200a41fc79c092ab76df3b2dc0281a8c01991f50d"
+  }
+ },
+ "cangwu": {
+  "old": {
+   "pixels": 615930,
+   "gold": 17247,
+   "green": 201988,
+   "sha256": "5c5fc7e7b4179aba951d555e3dd6180b7479e3000b14f97e1bbb484e3a65a7ff"
+  },
+  "map": {
+   "pixels": 615930,
+   "gold": 13352,
+   "green": 170778,
+   "sha256": "5f314314571eea1aef4cb319335272587745b441c5aee5cb8111eea4c8dccd84"
+  }
+ },
+ "badong": {
+  "old": {
+   "pixels": 1182728,
+   "gold": 32153,
+   "green": 648074,
+   "sha256": "99c7cfe74837feaad3f445b8232ec023b2213cb770a177d597682bb11ce85f17"
+  },
+  "map": {
+   "pixels": 1182728,
+   "gold": 28514,
+   "green": 614548,
+   "sha256": "2fc4eee1b44b05c9ffbd608dcf035f2341db323682fd528d93c9fc4e1e925a12"
+  }
+ },
+ "steppe": {
+  "old": {
+   "pixels": 1182728,
+   "gold": 188135,
+   "green": 304143,
+   "sha256": "2370287c08920fb49918a4ecc79c28279efd56888c5f67d3db1842065edb76f2"
+  },
+  "map": {
+   "pixels": 1182728,
+   "gold": 211911,
+   "green": 49715,
+   "sha256": "48b918cbe898143ea016ee996304ea062190e77b81f9d4b0d56ffd7f00ee2f42"
+  }
+ },
+ "east": {
+  "old": {
+   "pixels": 1182728,
+   "gold": 386394,
+   "green": 216207,
+   "sha256": "3e7e96015fa213ab3ca1d777e89f1119e51f3dbcd45bf59bb10e23b2ed7f9d22"
+  },
+  "map": {
+   "pixels": 1182728,
+   "gold": 333015,
+   "green": 213293,
+   "sha256": "7df9315643f5f70040d85ff2dc08d4df241e412d62134f15ef26a72f05ab6f22"
+  }
+ }
+}

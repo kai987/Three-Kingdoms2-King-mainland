@@ -102,7 +102,7 @@ for(const name of fs.readdirSync(root+'data/campaigns').filter(f=>/^\d.*\.json$/
  }
  cases[name]={n:active.length,area:total};
 }
-assert.equal(pairs,2855);assert.equal(borders,551);
+assert.equal(pairs,2855);assert.equal(borders,553);
 assert.equal(pigments.size,59);
 assert.notEqual(pigment('custom','#123456'),pigment('custom','#654321'));
 console.log('Faction colors:',pairs,'pairs including',borders,'opening borders passed');
@@ -129,7 +129,7 @@ for(const [tag,row] of Object.entries(routeTable)){
  assert.equal(reg.path(row.parts.map(p=>p.d).join('')),result.join(''));
 }
 assert.equal(Object.keys(routeTable).length,569);assert.equal(river,193);assert.equal(sea,328);
-assert.equal(Object.keys(GameMapGeoBridges.bridges).length,368);
+assert.equal(Object.keys(GameMapGeoBridges.bridges).length,363);
 for(const [key,bridge] of Object.entries(bridges.bridges)){
  const wide=GameMapGeoBridges.bridges[key];
  assert.deepEqual(wide.center,extent.fromBase(bridge.center));

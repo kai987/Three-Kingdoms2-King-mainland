@@ -7,15 +7,17 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
  const layer={children:[],get firstChild(){return this.children[0]},
   replaceChildren(){this.children=[];writes++},append(el){this.children.push(el);writes++}};
  const ships={firstChild:null,set innerHTML(s){this.firstChild=s}};
+ const air={transform:'scale(0)',getAttribute(k){return this[k]},setAttribute(k,v){this[k]=v;writes++}};
  const box={x:0,y:0,width:w,height:h};
  const svg={viewBox:{baseVal:box},dataset:{projection},
-  querySelector:s=>s==='#map-detail'?layer:ships,
+  querySelector:s=>s==='#map-detail'?layer:s==='#map-horizon'?air:ships,
   querySelectorAll:()=>{reads++;return [{getTotalLength:()=>50,getPointAtLength:()=>({x:24,y:48})}]},
   ownerDocument:{createElementNS:()=>({dataset:{},setAttribute(k,v){this[k]=v},addEventListener(){},remove(){layer.children.splice(layer.children.indexOf(this),1);writes++}})}};
  for(let row=0;row<n;row++)for(let col=0;col<n;col++){
   box.x=col*w;box.y=row*h;
   detail(svg,8);
   assert.equal(layer.children.length,1);
+  assert.equal(air.transform,`translate(${box.x} ${box.y}) scale(${w} ${h*.35})`);
   const tile=layer.firstChild;
   const path='assets/map-detail/'+projection+'-'+col+'-'+row+'.webp';
   assert.equal(tile.href,'/'+path);
@@ -35,6 +37,7 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
  detail(svg,7);
  assert.equal(layer.children.length,4);
  detail(svg,1);
+ assert.equal(air.transform,'scale(0)');
  assert.equal(layer.children.length,0);
  assert.equal(reads,1);
  console.log(projection,n*n,'verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed');

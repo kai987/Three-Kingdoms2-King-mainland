@@ -89,6 +89,19 @@ for(let y=416;y<430;y+=2)for(let x=618;x<=652;x+=2)
  assert([1,2].includes(physical[cell([x,y])]),'Du / Yangtze divide '+[x,y]);
 for(const p of [[622,408],[640,414],[644,394],[646,384],[628,432]])
  assert.equal(physical[cell(p)],3,'missing reach '+p);
+// Sample both the retired heads and the downstream mouths. Removing a
+// whole tributary would also pass a test of the divide alone.
+for(const [name,points] of Object.entries({
+ 'Dadu / Yellow':[[417,335],[419,337],[419,339],[425,349]],
+ 'Nanpan / Jinsha':[[427,585],[429,585]],
+ 'Lo / Yu':[[491,721],[493,721],[491,723],[493,727]],
+ 'Datong / Shule':[[353,171],[355,171],[355,173],[359,173]],
+ 'Yalu / Tumen':[[1095,37],[1095,39]],
+ 'Zuli and Tao / Wei':[[495,283],[495,285],[497,289],[489,291]],
+ 'N’Mai / Nu':[[297,511],[297,513]]
+}))for(const p of points)assert([1,2].includes(physical[cell(p)]),name+' divide '+p);
+for(const p of [[467,475],[545,625],[515,507],[641,687],[449,241]])
+ assert.equal(physical[cell(p)],3,'missing confluence '+p);
 const navigable=Object.values(routes).filter(row=>row.parts.some(p=>p.mode==='river'));
 for(const legs of [navigable,require(root+'config/river-network.json').connections])
  assert(!legs.some(({from,to})=>[from,to].sort().join(':')==='badong:shangyong'));
@@ -125,7 +138,7 @@ for(const line of reg.bed(city_road_bed.path).split(/(?=M)/).map(points))
  assert(connected.has([line[0],line.at(-1)].sort().join(':')),'unconnected trunk');
 assert.equal(Object.keys(routes).length,569);assert.equal(sea,328);
 const bridges=Object.keys(GameMapGeoBridges.bridges).length;
-assert.equal(bridges,368);
+assert.equal(bridges,363);
 for(const [id,b] of Object.entries(GameMapGeoBridges.bridges)){
  assert.equal(physical[cell(b.center)],3,id+' center off water');
  assert(b.water_length>0&&b.water_length<=16,id+' span');
