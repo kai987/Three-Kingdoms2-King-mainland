@@ -5,8 +5,8 @@ import numpy as np
 
 from build_geography import config, hydrography, register
 from river_curves import fit, RETRACE
-from geographic_grid import inverse
-from geographic_routes import stroke
+from geographic_grid import forward, inverse
+from geographic_routes import simplify, stroke
 
 
 # These are cartographic classes, not historical measurements. Keep the scale
@@ -128,4 +128,51 @@ def river_art(cache, fetch):
     # Keep lakes and neighbouring basins separate from the strokes being resized.
     rows = list(ink.courses())
     overlay = fit(rows, strokes, config('river-network'))
+    lower_yellow(rows, overlay)
     return dict(lines=rows, keep=np.flatnonzero(ink.keep & land).tolist()), overlay
+
+
+def lower_yellow(rows, overlay):
+    """Eastern Han lower Yellow. See docs/verification/map-315/README.md.
+
+    The endpoints at Puyang and the coastal cell are physical anchors.
+    The three intermediate stops are river transfers for the existing
+    cities. Spline handles describe a corridor, not excavated riverbanks.
+    Equal station spacing and shared tangents keep bends continuous.
+    """
+    from scipy.interpolate import CubicSpline
+
+    course = (
+        ('yellow:dongjun:qinghe', '825 273:873 245',
+         [(1118.52,427.50), (1122.6,426.6), (1125.6,423.2), (1129.2,422.4),
+          (1132.0,418.4), (1133.5,414.2), (1138.3,412.3), (1141.7,408.3),
+          (1142.4,404.6), (1146.8,401.8), (1148.4,396.4)]),
+        ('yellow:qinghe:pingyuan', '873 245:932 218',
+         [(1149.0,394.1), (1151.9,391.0), (1155.2,390.9)]),
+        ('yellow:pingyuan:jinan', '932 218:964 199',
+         [(1158.3,388.2), (1162.1,387.3), (1164.7,383.8), (1169.1,382.4),
+          (1173.0,383.2), (1176.1,381.2)]),
+        ('yellow:wei-jin-mouth', '964 199:995 187',
+         [(1180.92,381.9), (1185.7,380.3), (1188.5,376.3), (1188.4,372.1),
+          (1192.5,368.5), (1196.0,363.4), (1201.2,362.6), (1206.651,357.312)]),
+    )
+    by_key = {row['key']:row for row in rows}
+    guide = np.array([pt for _,_,ps in course for pt in ps])
+    chain = np.r_[0.,np.linalg.norm(np.diff(guide,axis=0),axis=1).cumsum()]
+    spline = CubicSpline(chain,guide,axis=0,bc_type='natural')
+    index = 0
+    for key,tag,points in course:
+        end = min(index+len(points),len(chain)-1)
+        a,b = chain[index],chain[end]
+        line = spline(np.linspace(a,b,1+int(np.ceil((b-a)/.38))))
+        old = by_key[key]['points']
+        widths = np.linspace(old[0][2],old[-1][2],len(line))
+        by_key[key]['points'] = np.column_stack((line,widths)).tolist()
+        native = forward(line/[26,-30]+[72,50])
+        if index == 0:
+            native[0] = overlay[tag][0]
+        if end == len(chain)-1:
+            native[-1] = overlay[tag][-1]
+        overlay[tag] = simplify(native,.035).round(3).tolist()
+        index = end
+    by_key['964 199:995 186']['points'] = [[x,y,0.] for x,y in line]

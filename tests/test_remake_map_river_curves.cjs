@@ -7,6 +7,7 @@ for(const file of ['map-registration','map-geography','map-river-curves','map-ge
 const html = fs.readFileSync(__dirname+'/../game/index.html','utf8');
 assert.ok(html.indexOf('/map-river-curves.js')>0&&html.indexOf('/map-river-curves.js')<html.indexOf('/project-map.js'));
 const original=GameMapGeography.paths, curves=GameRiverCurves;
+const ports={'873 245':[1149,394.1],'932 218':[1158.3,388.2],'964 199':[1180.92,381.9]};
 const snapshot=JSON.stringify(original);
 let scans=0;
 globalThis.GameRiverCurves=new Proxy(curves,{ownKeys(obj){scans++;return Reflect.ownKeys(obj)}});
@@ -19,8 +20,13 @@ for(const wide of [false,true,false]){
  for(const [id,line] of Object.entries(curves)){
   const [a,b]=id.split(':');
   const old=original[id];
-  assert.deepEqual(line[0],old[0],id+' upstream berth');
-  assert.deepEqual(line.at(-1),old.at(-1),id+' downstream berth');
+  for(const [key,i] of [[a,0],[b,-1]]){
+   const point=line.at(i);
+   if(ports[key]){
+    const eq=GameMapExtent.fromBase(point);
+    assert(Math.hypot(eq[0]-ports[key][0],eq[1]-ports[key][1])<.002,id+' registered 208 wharf');
+   }else assert.deepEqual(point,old.at(i),id+' unchanged berth');
+  }
   for(const reverse of [false,true]){
    const input='M'+(reverse?[b,a]:[a,b]).join('L');
    const points=reverse?[...line].reverse():line;
@@ -33,4 +39,4 @@ for(const wide of [false,true,false]){
 }
 assert.equal(scans,1,'the static chart is registered only once');
 assert.equal(JSON.stringify(original),snapshot,'registered curves leave the campaign survey untouched');
-console.log('River art:',Object.keys(curves).length,'lanes, two projections, fixed endpoints, reverse travel, one registration');
+console.log('River art:',Object.keys(curves).length,'lanes, two projections, fixed and dated endpoints, reverse travel, one registration');

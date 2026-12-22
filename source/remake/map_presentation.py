@@ -40,8 +40,16 @@ def map_names(data, year, month, names, profiles):
     """Sparse aliases. Dated seats remain available to events and city details."""
     aliases = {}
     histories = data.get('city_history', {})
+    # The Chibi survey places these districts at Yangdi and Wanling.
+    # Do not label those positions Xu or Moling. A running campaign keeps
+    # its opening survey even when the narrative changes its capital name.
+    opening = (data.get('start_year', year), data.get('start_month', month))
+    district_until = {'yingchuan': (220, 11), 'danyang': (221, 1)}
     for site in data['cities']:
         key = site['id']
+        if key in district_until and opening < district_until[key]:
+            aliases[key] = site['name']
+            continue
         profile = profiles.get(key, {})
         if profile.get('kind') != 'frontier_outpost' and profile.get('tier') in ('large', 'giant'):
             continue

@@ -1,0 +1,42 @@
+--- a/game/map-chronology.js
++++ b/game/map-chronology.js
+@@ -50 +50 @@
+-  const m=String(scenario?.scenario_id||scenario?.id||'').match(/(\d{3})-(\d{2})$/);
++  const m=String(scenario?.scenario_id||scenario?.id||'').match(/(\d{3})-(\d{2})(?:-[a-z]+)?$/);
+@@ -63 +63 @@
+-    date>=20907&&date<21406?['皖（爭奪期）～',116.57,30.63]:
++    date>=20906&&date<21406?['皖（爭奪期）～',116.57,30.63]:
+@@ -65 +65,6 @@
+-   jiangxia:['夏口～',114.30,30.55],
++   // 209-06 is the only opening giving Jiangxia to Wei. From 224 the
++   // Wu seat shares Wuchang. Keep the Xia-kou garrison as the playable
++   // node (the final two optional coordinates), and date the atlas seat.
++   jiangxia:date<20801?['西陵～',114.80,30.85]:
++    date===20906?['石陽～',113.60,30.77]:
++    date>=22401?['武昌～',114.89,30.40,114.31,30.57]:['沙羨（夏口）～',114.31,30.57],
+@@ -133 +138 @@
+-   const target=entry?round(E.project(entry[1],entry[2])):point;
++   const target=entry?round(E.project(...entry.slice(-2))):point;
+@@ -141,0 +147,4 @@
++  // Two unchanged sea-waypoint IDs are present on both the coastal and
++  // regional charts. Use the offshore survey on either side of the seam.
++  for(const [old,next] of [[[1005,445],[1001,445]],[[943,263],[935,255]]])
++   pins.set(pair(asView(old)),asView(next));
+@@ -177,0 +187,6 @@
++  // The old Huai estuary is a river leg inside two coastal routes.
++  // Its final sea waypoint was missing from the painted river key. Use
++  // the common trunk to the tidal flats, then join the offshore lane.
++  const estuary=atlas.paths['996 379:1069 359'];
++  const mouth=estuary&&[...estuary.slice(0,-1),[906.692,323.231],
++   [912.04,323.305],[923.052,327.168],[937.28,332.84]].map(p=>pair(asView(p)));
+@@ -180,0 +196,2 @@
++   if(mouth&&s.startsWith('M'+mouth[0]+'L')&&s.endsWith('L'+mouth.at(-1)))return 'M'+mouth.join('L');
++   if(mouth&&s.startsWith('M'+mouth.at(-1)+'L')&&s.endsWith('L'+mouth[0]))return 'M'+mouth.slice().reverse().join('L');
+@@ -216 +233 @@
+-   epoch:date,seat:id=>records[id]?.[0]||'',
++   epoch:date,seat:id=>records[id]?.length===5?'夏口（郡治武昌）':records[id]?.[0]||'',
+@@ -295 +312 @@
+- function attach(svg,anchor,wide=E.active){
++ function attach(svg,anchor,wide=E.active,offset){
+@@ -299,0 +317 @@
++  if(offset)node.setAttribute('transform','translate('+offset.join(' ')+')');

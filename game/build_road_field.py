@@ -39,6 +39,11 @@ def build():
     rgb = np.asarray(image.convert('RGB'), dtype=np.int16)
     r, g, b = rgb.transpose(2, 0, 1)
     wet = ((b-r > 31) & (g-r > 15)).reshape(1800, 3, 1872, 3).sum(axis=(1, 3)) >= 4
+    # In the Eastern Han lower Yellow corridor the old relief still
+    # includes abandoned channels. Let the 1-unit painted water bits
+    # identify the current channel. Never expose offshore cells.
+    flat = np.s_[176:216, 557:604]
+    dry[flat] = relief[flat] > 0
     # Exposed cliff paint has a warm face, contrasting shadow and little
     # green. Prefer the valley between faces over the painted rock itself.
     stone = ((r > g+10) & (g > 95) & (g-b < 73)).reshape(900, 6, 936, 6).mean(axis=(1, 3))

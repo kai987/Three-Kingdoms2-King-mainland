@@ -1,0 +1,256 @@
+checks.log
+tests/test_remake_map_actions.cjs
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+tests/test_remake_map_boundaries.cjs
+{
+  "visits": 4111,
+  "land": 3096649,
+  "guided": 2429789,
+  "before": 1784956,
+  "after": 2242129,
+  "changed": 3995
+}
+tests/test_remake_map_bridge_fit.cjs
+Bridge landings, piers, islands, oblique approaches, both projections and one fitting per scene passed
+tests/test_remake_map_bridges.cjs
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+tests/test_remake_map_canal_art.cjs
+canal survey, stages and one route scan verified 14 works, 2 projections, 144 renders
+tests/test_remake_map_chronology.cjs
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+tests/test_remake_map_detail.cjs
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+tests/test_remake_map_disasters.cjs
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+tests/test_remake_map_extent.cjs
+Faction colors: 2855 pairs including 553 opening borders passed
+{
+  "cases": {
+    "184-02.json": {
+      "n": 130,
+      "area": 4714339
+    },
+    "188-06.json": {
+      "n": 131,
+      "area": 4714339
+    },
+    "190-01.json": {
+      "n": 131,
+      "area": 4714339
+    },
+    "191-10.json": {
+      "n": 131,
+      "area": 4714339
+    },
+    "194-06.json": {
+      "n": 133,
+      "area": 4714340
+    },
+    "196-06.json": {
+      "n": 136,
+      "area": 4714339
+    },
+    "197-07.json": {
+      "n": 137,
+      "area": 4714338
+    },
+    "198-03.json": {
+      "n": 136,
+      "area": 4714339
+    },
+    "200-01.json": {
+      "n": 138,
+      "area": 4714339
+    },
+    "201-05.json": {
+      "n": 139,
+      "area": 4714338
+    },
+    "202-06.json": {
+      "n": 138,
+      "area": 4714339
+    },
+    "207-09.json": {
+      "n": 139,
+      "area": 4714339
+    },
+    "208-10.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "209-06.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "210-11.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "211-07-tongguan.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "212-06.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "212-12.json": {
+      "n": 142,
+      "area": 4714339
+    },
+    "215-08.json": {
+      "n": 145,
+      "area": 4714340
+    },
+    "217-07.json": {
+      "n": 145,
+      "area": 4714340
+    },
+    "219-07.json": {
+      "n": 146,
+      "area": 4714340
+    },
+    "221-07.json": {
+      "n": 149,
+      "area": 4714342
+    },
+    "225-07.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "227-02.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "234-02.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "235-01.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "238-01.json": {
+      "n": 150,
+      "area": 4714342
+    },
+    "249-01.json": {
+      "n": 151,
+      "area": 4714343
+    },
+    "263-05.json": {
+      "n": 154,
+      "area": 4714342
+    }
+  },
+  "visits": 4111,
+  "cities": 160,
+  "maxError": 0.000019230769240152767,
+  "routes": 569,
+  "river": 193,
+  "sea": 328,
+  "bridges": 363
+}
+tests/test_remake_map_geography.cjs
+Map 2.16 4111 sites, 569 routes, 328 sea legs, 193 river legs, 363 bridges
+tests/test_remake_map_grain.cjs
+Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed
+Unified grain and transport: inbound 186, route, visibility, cargo and filters passed
+tests/test_remake_map_history.cjs
+atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 216 sites per theory, all mapped seats inside their polygons
+tests/test_remake_map_military.cjs
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+tests/test_remake_map_navigation.cjs
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+tests/test_remake_map_people.cjs
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+tests/test_remake_map_realms.cjs
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+tests/test_remake_map_render_cache.cjs
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+tests/test_remake_map_river_curves.cjs
+River art: 66 lanes, two projections, fixed and dated endpoints, reverse travel, one registration
+tests/test_remake_map_road_fit.cjs
+Terrain fitting: two projections, shoulder clearance, bridge anchors, shared departure, scene invalidation and one pass per scene passed
+tests/test_remake_map_road_merges.cjs
+Roads: partial and reverse overlaps, shared exits, crossings, bridges, alternate routes, zoom reuse and march projections passed
+tests/test_remake_map_surface.cjs
+Verified district terrain and dry area for 64 grids, including four legacy rosters
+tests/test_remake_map_terrain.cjs
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+tests/test_remake_map_topics.cjs
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+tests/test_remake_map_trails.cjs
+Map 3.2: stable reverse curves, fork and bridge anchors, one scan per layer, density and gate orientation passed
+tests/test_remake_road_paths.cjs
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 569 connected routes, 69 strait passages, registered rivers and matching military curves
+tests/test_remake_world_chart.cjs
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts
+tests/test_remake_events.cjs
+events: 200 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+.......................................................................................................................
+----------------------------------------------------------------------
+Ran 119 tests in 159.919s
+OK
+browser.log
+Running 20 tests using 2 workers
+  ✓   1 [desktop-chromium] › tests/browser_ui.spec.mjs:763:1 › city intelligence shows the development figures and uses the map name for headquarters (27.3s)
+  ✓   2 [touch-chromium] › tests/browser_ui.spec.mjs:763:1 › city intelligence shows the development figures and uses the map name for headquarters (30.1s)
+  ✓   3 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (25.8s)
+  ✓   4 [touch-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (28.3s)
+  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (26.0s)
+  ✓   6 [touch-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (28.4s)
+  ✓   7 [desktop-chromium] › tests/browser_ui.spec.mjs:1635:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (18.9s)
+  ✓   8 [touch-chromium] › tests/browser_ui.spec.mjs:1635:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (20.1s)
+  ✓   9 [desktop-chromium] › tests/browser_ui.spec.mjs:1695:1 › Map 2.0 switches live topics without resetting the camera or changing saves (20.7s)
+  ✓  10 [touch-chromium] › tests/browser_ui.spec.mjs:1695:1 › Map 2.0 switches live topics without resetting the camera or changing saves (20.5s)
+  ✓  11 [desktop-chromium] › tests/browser_ui.spec.mjs:3161:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (14.3s)
+  ✓  12 [touch-chromium] › tests/browser_ui.spec.mjs:3161:1 › dated Xiaopei Qiao names and city scales appear in real scenario information (15.9s)
+  ✓  13 [desktop-chromium] › tests/browser_ui.spec.mjs:3263:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (31.9s)
+  ✓  14 [touch-chromium] › tests/browser_ui.spec.mjs:3263:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (33.0s)
+  ✓  15 [desktop-chromium] › tests/browser_ui.spec.mjs:4882:1 › march preview discloses a downstream depot shortage before moving officers (16.9s)
+  ✓  16 [touch-chromium] › tests/browser_ui.spec.mjs:4882:1 › march preview discloses a downstream depot shortage before moving officers (17.0s)
+  ✓  17 [desktop-chromium] › tests/browser_ui.spec.mjs:5688:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (35.7s)
+  ✓  18 [touch-chromium] › tests/browser_ui.spec.mjs:5688:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (36.9s)
+  ✓  19 [desktop-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (48.8s)
+  ✓  20 [touch-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (49.1s)
+  20 passed (4.7m)
+live.log
+camera [ 'atlas', 'regional', 'local', 'atlas' ] [
+  '7678d72d17cbeac82410eef6e4171ee29a2dfb9499d94b4a639ebbf7e83b5735',
+  'b301e6718585a91dddaddd9e1e02b5155dac35411134ef834e685fb31dce7e7c',
+  '82ba44d329c01e3e33260082966960e492ea6152a711541793d52b5e7be29ab3'
+]
+camera [ 'atlas', 'regional', 'local', 'atlas' ] [
+  '44ee2b3116c3f869269764ee86cf21b1553cad6d97220d6c69b60c22846b5323',
+  '9aabee2b46e31005fff8f40bed94ed56773ba12f4df21d7539517009292c22a5',
+  '83d644420b33e8dcee301219edbc656efc459a58aa94cf49b11fa0b814a3aa8c'
+]
+after {
+  cities: [
+    196,
+    'e2de1281f5c41ff34d55387f9d7dbf53d46029c7c5f65764560c5a857285ba5f'
+  ],
+  roads: [
+    278,
+    '50e7b717313a98dc806d01e58d39781e91f2b2c5d222535e499af368e21047f6'
+  ],
+  water: [
+    138,
+    'b3589e89233d95663c6560655627f6e7a20d7fe3371c12b6b7eb32f3471093f7'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
+gallery.log
+1360 8 pairs, keyboard, reset and layout verified
+390 8 pairs, keyboard, reset and layout verified

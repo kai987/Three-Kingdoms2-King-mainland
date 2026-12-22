@@ -1,7 +1,7 @@
 /* Map 3.15 — display survey, Chibi opening (208-10).
  * Keep the itinerary graph, construction dates, costs and saves in original
  * coordinates. Both cameras derive their map from the same geographic pins.
- * See docs/map-315.md for evidence, unresolved sites and period conventions. */
+ * See docs/verification/map-315/README.md for evidence, unresolved sites and period conventions. */
 'use strict';
 (function(root){
  const E=root.GameMapExtent;
@@ -9,45 +9,10 @@
  const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
  const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
  const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
- const box=[1116,354,1208,427.5];
- const inside=(x,y)=>x>box[0]&&x<box[2]&&y>box[1]&&y<box[3];
- // Two monotone piecewise-affine shears register the painted banks to the
- // Eastern Han lower Yellow corridor. Inverse order gives an exact pullback
- // for the raster, terrain sampler and bridge mask, with no painted seam.
- function profile(x,points){
-  for(let i=1;i<points.length;i++){
-   const [l,a]=points[i-1],[r,b]=points[i];
-   if(x>=l&&x<=r)return a+(b-a)*(x-l)/(r-l);
-  }
-  return 0;
- }
- const east=[[388,0],[394,4.5],[406,9],[418,6],[427.5,0]];
- const south=[[1126,0],[1146,4.5],[1156,-1],[1163,-4.8],
-              [1172,-10.8],[1181,-12.8],[1196,-6],[1208,0]];
- function tent(v,lo,m,hi,d,back){
-  if(v<=lo||v>=hi||!d)return v;
-  const a=back?m+d:m,b=back?m:m+d;
-  return v<=a?lo+(v-lo)*(b-lo)/(a-lo):hi-(hi-v)*(hi-b)/(hi-a);
- }
- function forward([x,y]){
-  if(inside(x,y)){
-   x=tent(x,1116,1138,1163,profile(y,east),false);
-   y=tent(y,Math.max(354,389-2.5*Math.max(0,x-1137)),394,427.5,profile(x,south),false);
-  }
-  return [x,y];
- }
- function inverse(x,y){
-  if(inside(x,y)){
-   y=tent(y,Math.max(354,389-2.5*Math.max(0,x-1137)),394,427.5,profile(x,south),true);
-   x=tent(x,1116,1138,1163,profile(y,east),true);
-  }
-  return [x,y];
- }
-
  // The opening anchors the survey. A conquest or the passage of a turn
  // must not move a town, transfer a port, or revive a retired commandery.
  function opening(scenario){
-  const m=String(scenario?.scenario_id||scenario?.id||'').match(/(\d{3})-(\d{2})$/);
+  const m=String(scenario?.scenario_id||scenario?.id||'').match(/(\d{3})-(\d{2})(?:-[a-z]+)?$/);
   const year=+(m?.[1]||scenario?.start_year||scenario?.year||208);
   const month=+(m?.[2]||scenario?.start_month||scenario?.month||1);
   return year*100+month;
@@ -60,9 +25,14 @@
    yingchuan:wei?['許昌',113.96,34.02]:['陽翟',113.47,34.16],
    danyang:date<22101?['宛陵',118.74,30.95]:['建業～',118.80,32.06],
    lujiang:date<19601?['舒～',116.91,31.21]:
-    date>=20907&&date<21406?['皖（爭奪期）～',116.57,30.63]:
+    date>=20906&&date<21406?['皖（爭奪期）～',116.57,30.63]:
     date>=28004?['六安～',116.5,31.75]:['皖～',116.57,30.63],
-   jiangxia:['夏口～',114.30,30.55],
+   // 209-06 is the only opening giving Jiangxia to Wei. From 224 the
+   // Wu seat shares Wuchang. Keep the Xia-kou garrison as the playable
+   // node (the final two optional coordinates), and date the atlas seat.
+   jiangxia:date<20801?['西陵～',114.80,30.85]:
+    date===20906?['石陽～',113.60,30.77]:
+    date>=22401?['武昌～',114.89,30.40,114.31,30.57]:['沙羨（夏口）～',114.31,30.57],
    jiangyang:[date<21301?'江陽縣～':'江陽～',105.43,28.89],
    yiyang:[date<22201?'章陵～':'安昌～',112.77,32],
    hepu:['合浦～',109.32,21.71],
@@ -130,7 +100,7 @@
   const records=seats(date),cities={},regional={},pins=new Map(),drifts=new Map();
   for(const [id,old] of Object.entries(atlas.cities)){
    const entry=records[id],point=E.fromBase(old);
-   const target=entry?round(E.project(entry[1],entry[2])):point;
+   const target=entry?round(E.project(...entry.slice(-2))):point;
    const landed=dry(target,wet);
    const laea=same(point,landed)?old:round(E.equalArea(...E.inverse(landed)));
    regional[id]=laea;
@@ -139,13 +109,19 @@
    pins.set(key,cities[id]);
    drifts.set(key,dist(landed,point));
   }
-  function terrain(p){
-   const q=eq(p);
-   if(!inside(...q))return p;
-   const v=forward(q);
-   return same(q,v)?p:local(round(v));
+  // Two unchanged sea-waypoint IDs are present on both the coastal and
+  // regional charts. Use the offshore survey on either side of the seam.
+  for(const [old,next] of [[[1005,445],[1001,445]],[[943,263],[935,255]]])
+   pins.set(pair(asView(old)),asView(next));
+  // Ship lanes already follow the new master. Move only the dry approach
+  // and sign for each transfer to exactly the same registered berth.
+  for(const key of ['825 273:873 245','873 245:932 218','932 218:964 199']){
+   const old=atlas.paths[key].at(-1),next=root.GameRiverCurves[key].at(-1);
+   const name=pair(asView(old));
+   pins.set(name,asView(next));
+   drifts.set(name,dist(E.fromBase(old),E.fromBase(next)));
   }
-  const lookup=p=>pins.get(pair(p))??terrain(p);
+  const lookup=p=>pins.get(pair(p))??p;
   const direct=s=>pair(lookup(coords(s)));
   // A fork is shared by three or more neighbours. Never erase one while
   // trimming a shifted road. Count the actual painted segments only once.
@@ -175,9 +151,17 @@
   // Cache reverse travel against the very same polyline, including the
   // tie-breaks of the terrain search. Long roads can move at both ends.
   const memo=new Map();
+  // The old Huai estuary is a river leg inside two coastal routes.
+  // Its final sea waypoint was missing from the painted river key. Use
+  // the common trunk to the tidal flats, then join the offshore lane.
+  const estuary=atlas.paths['996 379:1069 359'];
+  const mouth=estuary&&[...estuary.slice(0,-1),[906.692,323.231],
+   [912.04,323.305],[923.052,327.168],[937.28,332.84]].map(p=>pair(asView(p)));
   function line(s){
    if(!s)return '';
    if(memo.has(s))return memo.get(s);
+   if(mouth&&s.startsWith('M'+mouth[0]+'L')&&s.endsWith('L'+mouth.at(-1)))return 'M'+mouth.join('L');
+   if(mouth&&s.startsWith('M'+mouth.at(-1)+'L')&&s.endsWith('L'+mouth[0]))return 'M'+mouth.slice().reverse().join('L');
    if(!/^M[-\d. ]+(L[-\d. ]+)+$/.test(s))
     return s.replace(numberPair,matched=>direct(matched));
    const raw=s.slice(1).split('L'),first=raw[0],last=raw.at(-1);
@@ -207,23 +191,19 @@
    const key=adjust(d);
    by_path[key]=[...new Set([...(by_path[key]||[]),...ids])];
   }
-  const bridges={};
-  for(const [id,b] of Object.entries(meta.bridges)){
-   bridges[id]={...b,center:terrain(b.center),d:b.d.replace(numberPair,(_,x,y)=>pair(terrain([+x,+y])))};
-  }
   const pier=p=>({'763 432':[710,426],'1089 406':[1067,403],'1145 427':[1105,409],'1093 397':[1064,397]})[pair(p)]||p;
   const chart=Object.freeze({...base,...base.layout(cities),regional,
-   epoch:date,seat:id=>records[id]?.[0]||'',
+   epoch:date,seat:id=>records[id]?.length===5?'夏口（郡治武昌）':records[id]?.[0]||'',
    position:c=>cities[c.id]??base.position(c),
    point:p=>lookup(base.point(pier(p))),
    path:(d,to)=>adjust(base.path(d,to)),bed:d=>adjust(base.bed(d)),
    seaPath:(d,seen)=>adjust(base.seaPath(d,seen)),
    wharf(node){
-    const sign=base.wharf({...node,position:pier(node.position)}),berth=terrain(sign.berth);
+    const sign=base.wharf({...node,position:pier(node.position)}),berth=lookup(sign.berth);
     return {...sign,berth,position:round(sign.position.map((v,i)=>v+berth[i]-sign.berth[i]))};
    }
   });
-  return {chart,meta:{...meta,bridges,by_path}};
+  return {chart,meta:{...meta,by_path}};
  }
  let current;
  function select(scenario){
@@ -236,79 +216,5 @@
   root.GameMapGeoBridges=current.meta;
  }
 
- // Pull a small window of the original 8 px/unit painting. No re-encoding
- // of the entire atlas. A shared, lossless crop stays below routes, canals,
- // fog and overlays at every zoom level. CSP permits same-origin and data:.
- const paints=new Map();
- function repaint(image,wide,overview){
-  const edge=box.flatMap((x,i)=>i%2?[]:[box[1],box[3]].map(y=>
-   wide?[x,y]:E.equalArea(...E.inverse([x,y]))));
-  const xs=edge.map(p=>p[0]),ys=edge.map(p=>p[1]);
-  const left=Math.floor(Math.min(...xs))-1,top=Math.floor(Math.min(...ys))-1;
-  const width=Math.ceil(Math.max(...xs))-left+1,height=Math.ceil(Math.max(...ys))-top+1;
-  const canvas=root.document.createElement('canvas');
-  const factor=overview?image.naturalWidth/E.width:8;
-  const x0=overview?0:936-.125,y0=overview?0:300-.125;
-  const ox=Math.floor((box[0]-x0)*factor)-2,oy=Math.floor((box[1]-y0)*factor)-2;
-  const w=Math.ceil((box[2]-box[0])*factor)+5,h=Math.ceil((box[3]-box[1])*factor)+5;
-  canvas.width=w;canvas.height=h;
-  const ctx=canvas.getContext('2d');
-  ctx.drawImage(image,-ox,-oy);
-  const src=ctx.getImageData(0,0,w,h).data;
-  canvas.width=width*8;canvas.height=height*8;
-  const pixels=ctx.createImageData(canvas.width,canvas.height),out=pixels.data;
-  for(let row=0,i=0;row<canvas.height;row++){
-   for(let col=0;col<canvas.width;col++,i+=4){
-    const u=left+(col+.5)/8,v=top+(row+.5)/8;
-    const [x,y]=wide?[u,v]:E.fromBase([u,v]);
-    if(!inside(x,y))continue;
-    const [a,b]=inverse(x,y);
-    const px=(a-x0)*factor-ox-.5,py=(b-y0)*factor-oy-.5;
-    const dx=px-Math.floor(px),dy=py-Math.floor(py);
-    const at=4*(Math.floor(py)*w+Math.floor(px)),next=at+4*w;
-    for(let k=0;k<3;k++){
-     out[i+k]=(1-dy)*((1-dx)*src[at+k]+dx*src[at+k+4])+
-                  dy*((1-dx)*src[next+k]+dx*src[next+k+4]);
-    }
-    // Feather the unmoved fringe at tile and overview resolutions.
-    out[i+3]=255*Math.min(1,Math.max(Math.hypot(a-x,b-y)*2,
-     Math.min(x-box[0],box[2]-x,y-box[1],box[3]-y)/3));
-   }
-  }
-  ctx.putImageData(pixels,0,0);
-  return {x:left,y:top,width,height,href:canvas.toDataURL('image/png')};
- }
- async function paint(wide){
-  let overview=false;
-  const image=new root.Image();
-  const stamp=root.document.querySelector('script[data-detail]')?.dataset.detail;
-  const path='/assets/map-detail/eqc-3-1.webp';
-  image.src=(root.GamePaths?.asset(path)??path)+(stamp?'?v='+stamp:'');
-  try{await image.decode();}
-  catch{
-   overview=true;
-   image.src=E.asset();
-   await image.decode();
-  }
-  return repaint(image,wide,overview);
- }
- function attach(svg,anchor,wide=E.active){
-  if(!anchor||!root.Image||!root.document||!svg?.insertBefore)return;
-  if(!paints.has(wide))paints.set(wide,paint(wide));
-  const node=svg.ownerDocument.createElementNS(svg.namespaceURI,'image');
-  node.setAttribute('data-chibi','pending');
-  node.setAttribute('pointer-events','none');
-  node.setAttribute('aria-hidden','true');
-  node.setAttribute('preserveAspectRatio','none');
-  anchor.parentNode.insertBefore(node,anchor.nextSibling);
-  paints.get(wide).then(attrs=>{
-   for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
-   node.setAttribute('data-chibi','208');
-  }).catch(error=>{
-   paints.delete(wide);
-   node.remove();
-   root.console?.warn('Map 3.15: could not decode historical river crop',error);
-  });
- }
- root.GameMapChronology=Object.freeze({select,opening,seats,forward,inverse,attach});
+ root.GameMapChronology=Object.freeze({select,opening,seats});
 })(globalThis);

@@ -1080,7 +1080,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   expect(b-g,`River at ${x},${y}`).toBeGreaterThan(8);
  }
  await expect(map.locator('#city-road-bed-mask,[data-terrain-repair],image[href*="map-city-ground"]')).toHaveCount(0);
- const paths=await map.locator('[data-city-road-bed] #map-land-geometry').getAttribute('d');expect(paths).toMatch(/(?:M|L)679 455/);expect(paths).toMatch(/(?:M|L)712\.909 310\.053/);expect(paths).toMatch(/(?:M|L)669 313/);
+ const paths=await map.locator('[data-city-road-bed] #map-land-geometry').getAttribute('d');expect(paths).toMatch(/(?:M|L)678\.608 455\.395/);expect(paths).toMatch(/(?:M|L)712\.909 310\.053/);expect(paths).toMatch(/(?:M|L)669 313/);
  await expect(map.locator('use.road-line[href="#map-land-geometry"]')).toHaveCount(1);
  const ink=await map.locator('#map-land-geometry,path.road-underlay').evaluateAll(nodes=>{
   const edges=new Set(),duplicates=[];
@@ -1102,7 +1102,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  const layers=await map.evaluate(svg=>{const nodes=[...svg.children];return {bed:nodes.findIndex(n=>n.hasAttribute('data-city-road-bed')),firstCastle:nodes.findIndex(n=>n.classList.contains('city-hit'))};});expect(layers.bed).toBeLessThan(layers.firstCastle);
  // Diagnostic camera changes affect only SVG presentation in this isolated
  // browser. They never inject campaign state, move cities or execute orders.
- for(const [id,x,y] of [['hedong',673.537,295.221],['henei',731.14,299.706],['xiangyang',705,401]]){
+ for(const [id,x,y] of [['hedong',673.537,295.221],['henei',730.92,298.904],['xiangyang',705,401]]){
   const hit=map.locator('.city-hit[data-city="'+id+'"] .city-hit-area');
   await expect(hit).toHaveAttribute('x',String(x-21));
   await expect(hit).toHaveAttribute('y',String(y-21));

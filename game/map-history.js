@@ -181,7 +181,6 @@
   const area=find('#history-region'),list=find('#history-site');
   const epoch=root.GameMapRegistration?.epoch;
   const dated=epoch&&root.GameMapChronology?.seats(epoch);
-  root.GameMapChronology?.attach(svg,svg.querySelector(':scope > image'),!view);
   const records=root.GameHistoricalPlaces.map((r,i)=>{
    const entry=r.region==='C'&&dated?.[r.id];
    if(entry){

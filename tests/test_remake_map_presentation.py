@@ -12,7 +12,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'source'))
 sys.path.insert(0,str(ROOT/'game'))
-from remake.map_presentation import city_names,presentation
+from remake.map_presentation import city_names,map_names,presentation
 from remake.session import CampaignSession
 from build_map_presentation import road_center_corrections
 from build_portrait_manifest import png_pixels
@@ -45,6 +45,17 @@ class MapPresentationTests(unittest.TestCase):
         self.assertEqual(s.game.catalog.map_cities['yingchuan']['name'],'颍川')
         for year,expected_name in ((184,'许县'),(220,'许县'),(221,'许昌'),(238,'许昌')):
             self.assertEqual(city_names(s.game.catalog,year)['yingchuan'],expected_name)
+
+    def test_chibi_district_labels_stay_on_the_opening_survey(self):
+        early, late = [ROOT/'game/data/campaigns'/f'{date}.json' for date in ('208-10','221-07')]
+        session = CampaignSession([early, late])
+        chibi, wu = session._scenario_previews()
+        for city, district, original, later in [('yingchuan','颍川','许县','许昌'),('danyang','丹阳','秣陵','建业')]:
+            self.assertEqual(chibi['map_names'][city], district)
+            self.assertEqual(chibi['city_names'][city], original)
+            self.assertEqual(wu['map_names'].get(city,wu['city_names'][city]), later)
+        catalog = session.catalogs[chibi['id']]
+        self.assertEqual(map_names(catalog.data,225,7,city_names(catalog,225,7),chibi['city_profiles'])['danyang'],'丹阳')
 
     def test_all_current_previews_use_their_own_opening_ownership_and_active_domain(self):
         s=CampaignSession(self.paths);view=s.view()
