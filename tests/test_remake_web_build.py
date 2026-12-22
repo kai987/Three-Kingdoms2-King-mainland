@@ -363,7 +363,8 @@ class WebBuildBoundaries(unittest.TestCase):
         names = WEB.static_allowlist()
         self.assertNotIn('map-source/merchant-vessels.png', names)
         self.assertNotIn('map-source/riparian.png', names)
-        self.assertIn('assets/map-riparian.webp', WEB.MARINE_MAPS)
+        self.assertNotIn('assets/map-riparian.webp', names)
+        self.assertNotIn('assets/map-riparian.webp', WEB.MARINE_MAPS)
         assets = {key: WEB.safe_read(WEB.HERE, names[key])
                   for key in (*WEB.SEASON_MAPS, *WEB.MARINE_MAPS, 'map-landscape.js')}
         tag = b'  <script src="/map-landscape.js" defer></script>'

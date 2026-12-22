@@ -68,43 +68,12 @@
    <stop offset=".31" stop-color="#abc6dc" stop-opacity=".17"/>
    <stop offset=".69" stop-color="#bfdae5" stop-opacity=".04"/>
    <stop offset="1" stop-color="#cee2ec" stop-opacity="0"/>
-  </linearGradient>
-  <radialGradient id="fort-foot">
-   <stop stop-color="#332a17"/>
-   <stop offset=".62" stop-color="#362d17" stop-opacity=".7"/>
-   <stop offset=".82" stop-color="#866734" stop-opacity=".36"/>
-   <stop offset="1" stop-color="#71662d" stop-opacity="0"/>
-  </radialGradient>
-  <image id="shore-brushes" width="768" height="512" href="${marine('riparian.webp')}"/>
-  <svg id="copse" x="-3" y="-2.5" width="6" height="3" viewBox="8 36 365 180" overflow="hidden"><use href="#shore-brushes"/></svg>
-  <svg id="scrub" x="-3" y="-1.8" width="6" height="2.2" viewBox="392 74 368 142" overflow="hidden"><use href="#shore-brushes"/></svg>
-  <svg id="ledge" x="-3" y="-2.2" width="6" height="2.6" viewBox="8 304 366 161" overflow="hidden"><use href="#shore-brushes"/></svg>
-  <svg id="verge" x="-3" y="-1.8" width="6" height="2.2" viewBox="392 322 368 133" overflow="hidden"><use href="#shore-brushes"/></svg>`;
+  </linearGradient>`;
  const paintings=Object.entries(towns).map(([key,[w,h]])=>{
   const src=asset('fort-'+key+'.webp',fortSuffix);
-  // Keep the apron and both flanks clear of each tier's actual gate.
-  const gate={giant:-1.9,large:-5.1,normal:-6.2,outpost:1.5}[key];
-  const side=key==='giant'?1:.86;
   return `<g id="fort-${key}">
-   <ellipse cx="0" cy="${h*.235}" rx="${w*.46}" ry="${h*.135}" fill="#231c11" opacity=".48"/>
-   <g class="fort-ground" transform="translate(0 1) scale(${w/30} ${h/20})">
-    <ellipse cx=".65" cy="4.9" rx="18.2" ry="8.6" fill="url(#fort-foot)"/>
-    <use href="#ledge" transform="translate(-12 5.3) rotate(18) scale(-1.22 1.28)"/>
-    <use href="#ledge" transform="translate(12.1 5.7) rotate(-18) scale(1.29 1.27)"/>
-    <use href="#verge" opacity=".7" transform="translate(5.6 8.98) rotate(-13) scale(1.85 1.31)"/>
-    <use href="#verge" opacity=".72" transform="translate(-6 9.1) rotate(15) scale(-1.64 1.42)"/>
-    <use href="#copse" transform="translate(-12.7 1.4) scale(-1.17 1.49)"/>
-    <use href="#scrub" transform="translate(13 2.3) scale(1.21 1.88)"/>
-   </g>
    <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
    <image class="fort-art"${key==='normal'?' transform="scale(-1 1)"':''} x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
-   <g class="fort-ground" transform="translate(0 1) scale(${w/30} ${h/20})">
-    <use href="#scrub" transform="translate(-12 5.1) rotate(18) scale(-1.07 1.01)"/>
-    <use href="#copse" transform="translate(11.9 5.45) rotate(-13) scale(${side} 1.13)"/>
-    <use href="#scrub" transform="translate(8 7.88) rotate(-20) scale(1.02 .91)"/>
-    <use href="#copse" transform="translate(${gate-4.4} ${key==='normal'||key==='large'?6.6:8.92}) scale(-.87 .76)"/>
-    <use href="#scrub" transform="translate(${gate+4.4} 9.4) scale(.86 .73)"/>
-   </g>
   </g>`;
  }).join('');
  // A lance, a red knot and a gold-edged field with trailing silk.

@@ -1020,12 +1020,12 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  await page.locator('#map-closeup').click();
  await expect(page.locator('#map-detail image').first()).toBeVisible();
  expect(await pigments()).toEqual(atlas);
- for(const selector of ['#world-map > image','#map-detail image','#shore-brushes']){
+ for(const selector of ['#world-map > image','#map-detail image']){
   const layer=page.locator(selector).first();
   await expect(layer).toHaveCSS('filter','none');
   await expect(layer).toHaveCSS('image-rendering','auto');
  }
- await expect(page.locator('#shore-brushes')).toHaveAttribute('href',/map-riparian\.webp\?v=[a-f0-9]{64}$/);
+ await expect(page.locator('#world-map :is(.fort-ground,#fort-foot,#shore-brushes)')).toHaveCount(0);
  await page.locator('#all-map').click();
  await wash.click();
  await expect(page.locator('#realm-areas .realm-tints')).toHaveCSS('opacity','0');

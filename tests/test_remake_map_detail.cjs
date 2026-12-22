@@ -1,12 +1,14 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {detail,castles}=require('../game/map-landscape.js');
-// Reuse one shoreline atlas for the four tiers without another pass
-// over the live city list or any additional per-city image requests.
-assert.equal((castles.match(/id="shore-brushes"/g)||[]).length,1);
-assert.match(castles,/href="\/assets\/map-riparian\.webp"/);
-assert.equal((castles.match(/href="#shore-brushes"/g)||[]).length,4);
-assert.equal((castles.match(/class="fort-ground"/g)||[]).length,8);
+// All four tiers share only the original wall art and its loading fallback.
+assert.doesNotMatch(castles,/fort-ground|fort-foot|shore-brushes|map-riparian/);
+for(const kind of ['normal','large','giant','outpost']){
+ const group=castles.split('<g id="fort-'+kind+'">')[1].split('</g>')[0];
+ assert.equal((group.match(/<image /g)||[]).length,1);
+ assert(group.includes('map-fort-'+kind+'.webp'));
+ assert.doesNotMatch(group,/<ellipse|<use |<filter/);
+}
 const receipt=require('../game/map-source/extent.json');
 assert.deepEqual(receipt.stats.masterPixels,[1872*8,1800*8]);
 assert.deepEqual(receipt.stats.pixels,[1872*3,1800*3]);

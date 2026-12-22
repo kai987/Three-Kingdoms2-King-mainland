@@ -1368,9 +1368,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .city-hit:not(:hover,:focus-visible) .city-outline{stroke:none}
  & .city-tablet{opacity:.87}
 }
-.fort-ground{display:var(--show-ground,none);pointer-events:none}
 #world-map[data-range=local]{
- --show-ground:inline;
  & .fort-pivot{transform:scale(var(--miniature))}
  & .fort-standard{transform:translate(6px,-3px) scale(.48)}
  & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}

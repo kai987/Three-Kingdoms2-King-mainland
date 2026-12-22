@@ -42,7 +42,7 @@ DETAIL_MAPS = tuple(f'assets/map-detail/{projection}-{x}-{y}.webp'
                     for x in range(count) for y in range(count))
 EXTENT_MAPS = DETAIL_MAPS + ('assets/map-wide.webp', 'assets/map-wide-land.png') + tuple(
     f'assets/map-wide-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter'))
-MARINE_MAPS = tuple(f'assets/map-{name}.webp' for name in ('river-boat', 'sea-junk', 'canal-ripples', 'riparian'))
+MARINE_MAPS = tuple(f'assets/map-{name}.webp' for name in ('river-boat', 'sea-junk', 'canal-ripples'))
 FORT_MAPS = tuple(f'assets/map-fort-{s}.webp' for s in ('normal', 'large', 'giant', 'outpost'))
 SEASON_MAPS = tuple(f'assets/map-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter')) + ('assets/map-land.png',)
 EXTRA_ASSETS = ('paths.js', 'browser-engine.js', 'browser-engine-worker.js')

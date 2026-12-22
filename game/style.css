@@ -213,7 +213,7 @@ cursor:grab
 }
 /* Smooth the continuous painting at fractional zoom. Keep castle sprites crisp. */
 #map-detail image,#merchant-shipping,#merchant-shipping image,.canal-water image,
-.fort-pivot,.fort-ground,#shore-brushes,
+.fort-pivot,
 :is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image:is([href*="map-regions.webp"],[href*="map-wide.webp"]){image-rendering:auto}
 #world-map.dragging,#world-map.dragging .city-hit,#world-map.dragging .map-city-name{cursor:grabbing}
 .map-zoom-controls{grid-column:1;grid-row:1;display:flex;align-items:center;border:2px solid #000;background:var(--paper);font:14px/1.25 var(--ui)}
