@@ -2998,15 +2998,18 @@ function renderCity(){
   town:owned?view.catalog.facilities?`<button id="city-facilities">${cityCommandText('進入城內設施','町の施設へ')}</button>`:`<p class="small">${cityCommandText('本城的設施資料尚未提供。','この都市の施設情報は未登録です。')}</p>`:unavailable
  };
  $('#inspector').innerHTML=`<div class="inspector-heading"><h2>${escapeHtml(cityName(city.id))}</h2></div>
- <div class="court-city"><div class="owner">${factionIdentityHtml(city.owner)}</div>${cityPortraitStats(city)}</div>
+ <div class="court-city"><div class="owner">${factionIdentityHtml(city.owner)}</div><div class="city-brief">${cityPortraitStats(city)}
  <p class="small city-command-overview">${escapeHtml(cityTypeLabel(scale))}${Number.isFinite(training)?` · ${cityCommandText('訓練度','練度')} ${training}/100`:''}</p>
+ <p class="small" data-city-occupancy="${cityOccupancy(city)}" data-city-capacity="${capacity()}">驻城 ${cityOccupancy(city)}/${capacity()}；每方出战上限10人。</p></div></div>
  ${outpost?frontierOutpostNote(outpost,city.owner):''}
  ${showExpedition?`<button type="button" id="luzon-project">${cityCommandText('呂宋築城計畫','ルソンの築城計画')}</button>`:''}
  <dl class="resources"><div class="resource-pair"><dt>資金</dt><dd>${city.gold}</dd></div><div class="resource-pair"><dt>兵糧</dt><dd>${city.grain}</dd></div><div class="resource-pair"><dt>預備兵</dt><dd>${city.reserves}</dd></div></dl>
  ${cityGrainWarning(city.id)||cityGrainWarning(Object.values(view.catalog.diplomacy?.grain_relief||{})[0]?.id,{showCity:true})}
  ${grainRecoveryNotice(city.id,{faction:true})||grainRecoveryNotice(city.id)}
+ ${commandBookHint()}${owned?allocationCompatibilityNotice():''}
+ <div class="city-information-entry">
  ${view.catalog.disaster_advice?`<button type="button" id="disaster-advice" aria-controls="dialog">${battleText('民政官 · 救災提案','民政官・救災の提案')} <b>${view.catalog.disaster_advice.items.length}</b></button>`:''}
- ${commandBookHint()}${owned?allocationCompatibilityNotice():''}<div class="city-information-entry"><p class="small" data-city-occupancy="${cityOccupancy(city)}" data-city-capacity="${capacity()}">驻城 ${cityOccupancy(city)}/${capacity()}；每方出战上限10人。</p><button id="city-information">${cityCommandText('都市情報','都市情報')}</button></div>
+ <button id="city-information">${cityCommandText('都市情報','都市情報')}</button></div>
  <div class="court-orders">${cityCommandTabs(city)}
  <button type="button" id="court-diplomacy" aria-controls="dialog" disabled>${cityCommandText('外交','外交')}</button>
  <button type="button" id="court-supply" aria-controls="dialog" ${owned&&view.catalog.domestic?'':'disabled'}>${cityCommandText('支援','支援')}</button>
@@ -3016,7 +3019,7 @@ function renderCity(){
  ${city.owner!=='neutral'?`<p class="small faction-total">${escapeHtml(faction(city.owner))}合计：${resourceSummary(city.owner,null)}</p>`:''}
  ${naming?.detail?`<p class="small city-name-detail">${escapeHtml(naming.detail)}</p>`:''}
  <p class="small city-scale">${scale&&income?`${escapeHtml(cityTypeLabel(scale))} · ${city.owner==='neutral'?'无主城暂无月收入':`每月金${income.gold} / 粮${income.grain} / 预备兵${income.reserves}`}`:'本城资源资料待载入。'}</p>
- ${cityEconomyNote(scale)}</details><div class="city-command-footer actions" id="city-command-footer">${owned?'':'<button id="home">返回本城</button>'}<button id="end-turn">结束本旬</button></div>`;
+ ${cityEconomyNote(scale)}</details><div class="city-command-footer actions" id="city-command-footer">${owned?'':'<button id="home">返回本城</button>'}<button id="end-turn">${cityCommandText('下一旬','次の旬へ')}</button></div>`;
  if(game.extension?.observer_control?.includes(game.player)){
   $('#inspector').insertAdjacentHTML('afterbegin',`<div class="observer-return"><strong>${escapeHtml(faction(game.player))}</strong>
    <button id="observer-return">${battleText('交還 AI，返回觀戰','AIに任せて観戦に戻る')}</button></div>`);
