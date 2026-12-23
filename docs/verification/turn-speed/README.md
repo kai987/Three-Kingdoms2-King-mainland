@@ -26,3 +26,18 @@ python3 -B tools/scenario-history/ruler_audit.py --check
 python3 -B game/build_web.py --output build/m426/site
 node tools/map-426/live.cjs
 ```
+
+## 合併後驗收
+
+首次主線檢查 51443621736 發現勢力地圖來源指紋尚未更新。以 Node 和 Playwright 執行 `node game/build_map_bridges.cjs --passages --output build/turn-speed/check-bridges.json` 重新編譯，route-passages.json 僅 map-realms.js 雜湊變動。重新檢查劇本與地形後，補齊最小發行包測試的地圖輸入。第一次只補 world-chart.js 時仍缺 map-road-field.js，補入道路、河岸、河口和運河後兩例通過。
+
+本機伺服器原先拒絕行內樣式，改為 SVG 原點與逐項設定數值，保留原安全政策。瀏覽器改驗實際 GIS 路段與渡口、分級城牆、人物新圖及素材版本，切換回舊投影仍檢查四類道路與原水面。窄屏達 24 倍時載入近景。這些整合改動未更動計時的 GIS 函數或回合引擎。驗收結果見 integration.txt。補給按預設 CI 組態保留兩項 V2.1.1 專用跳過項。重現指令使用 Node 24，在安裝 tools/browser-tests 鎖定依賴及 Chromium 後執行。
+
+```sh
+PYTHONPATH=source:game:tests python3 -B -m unittest test_remake_web_build test_remake_default_scenario.StaticDefaultManifestTests
+python3 -B game/build_campaigns.py --check
+python3 -B game/build_web.py --output build/web
+node tools/browser-tests/node_modules/@playwright/test/cli.js test -c tools/browser-tests/resupply.config.mjs
+node tools/browser-tests/node_modules/@playwright/test/cli.js test -c tools/browser-tests/playwright.config.mjs -g 'city road beds|World campaign|Jiangxia Changsha|map mouse/touch|Map 2.0 switches|pixel loading cover'
+node tools/browser-tests/node_modules/@playwright/test/cli.js test -c tools/browser-tests/playwright.config.mjs --project=desktop-chromium -g 'officer encyclopedia|actual equipment appears|World campaign'
+```

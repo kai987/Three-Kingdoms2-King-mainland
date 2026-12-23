@@ -235,9 +235,13 @@ def rewrite_html(raw, assets=None):
                      version_url, tag, flags=re.IGNORECASE)
         if (assets and 'map-landscape.js' in assets and match[1].lower() == 'script'
                 and re.search(r"""\bsrc\s*=\s*(["'])map-landscape\.js(?:[?#][^"']*)?\1""", tag, re.I)):
-            tag = re.sub(r"""\sdata-(?:seasons|forts|detail|marine)\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)
+            tag = re.sub(r"""\sdata-(?:seasons|forts|detail|marine|gis)\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)
             stamp = sha256(json_bytes([sha256(assets[key]) for key in SEASON_MAPS]))
             tag = tag[:-1] + ' data-seasons="' + stamp + '">'
+            gis = {key: sha256(assets[key]) for key in sorted(assets)
+                   if key.startswith('assets/map-426/') and key.endswith('.webp')}
+            if gis:
+                tag = tag[:-1] + ' data-gis="' + sha256(json_bytes(gis)) + '">'
             if all(key in assets for key in DETAIL_MAPS):
                 detail = sha256(json_bytes([sha256(assets[key]) for key in DETAIL_MAPS]))
                 tag = tag[:-1] + ' data-detail="' + detail + '">'

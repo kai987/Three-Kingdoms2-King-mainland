@@ -1,0 +1,60 @@
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": true}
+{
+  "output": "build/turn-speed/check-bridges.json",
+  "legs": 653,
+  "bridges": 287
+}
+..
+----------------------------------------------------------------------
+Ran 2 tests in 18.767s
+
+OK
+.................................
+----------------------------------------------------------------------
+Ran 33 tests in 30.527s
+
+OK
+v24.22.3
+RUN tests/test_remake_road_paths.cjs
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 569 connected routes, 69 strait passages, registered rivers and matching military curves
+RUN tests/test_remake_map_detail.cjs
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+RUN tests/test_remake_map_navigation.cjs
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+RUN tests/test_remake_map_realms.cjs
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+RUN tests/test_remake_audio_commands.cjs
+command audio: 16 original tactic families, duel acceptance/moves, result priority, one turn cue and rejected-command feedback passed
+RUN tests/test_remake_capacity_ui.cjs
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+30 openings including all possible works and discoveries. Directed land checks 19756 water checks 16564 unique voyages 324
+Decoded 149 WebPs, 16 px/unit, 29952 x 28800 plus gutters, fort sizes and alpha OK
+resupply.log:  ✓  1 [desktop-resupply] › tests/browser_resupply.spec.mjs:85:1 › a real courier feeds a waiting column at a city and its escorts return home (13.2s)
+resupply.log:  ✓  2 [desktop-resupply] › tests/browser_resupply.spec.mjs:142:1 › a column without rescue loses troops and begins a real return after ten shortage days (8.1s)
+resupply.log:  ✓  4 [touch-resupply] › tests/browser_resupply.spec.mjs:85:1 › a real courier feeds a waiting column at a city and its escorts return home (17.4s)
+resupply.log:  ✓  5 [touch-resupply] › tests/browser_resupply.spec.mjs:142:1 › a column without rescue loses troops and begins a real return after ten shortage days (9.8s)
+resupply.log:  2 skipped
+resupply.log:  4 passed (1.1m)
+final.log:  ✓   3 [desktop-chromium] › tests/browser_ui.spec.mjs:1023:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (17.3s)
+final.log:  ✓   1 [desktop-chromium] › tests/browser_ui.spec.mjs:1355:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (20.7s)
+final.log:  ✓   2 [desktop-chromium] › tests/browser_ui.spec.mjs:323:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (23.0s)
+final.log:  ✓   4 [desktop-chromium] › tests/browser_ui.spec.mjs:1729:1 › Map 2.0 switches live topics without resetting the camera or changing saves (15.4s)
+final.log:  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:3229:1 › Jiangxia Changsha offers distinct inland water and land routes through real WASM and saved commands (22.1s)
+final.log:  ✓   6 [desktop-chromium] › tests/browser_ui.spec.mjs:6028:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (33.9s)
+final.log:  ✓   7 [touch-chromium] › tests/browser_ui.spec.mjs:323:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (24.8s)
+final.log:  ✓   8 [touch-chromium] › tests/browser_ui.spec.mjs:1023:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (20.5s)
+final.log:  ✓  10 [touch-chromium] › tests/browser_ui.spec.mjs:1729:1 › Map 2.0 switches live topics without resetting the camera or changing saves (15.3s)
+final.log:  ✓   9 [touch-chromium] › tests/browser_ui.spec.mjs:1355:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (26.9s)
+final.log:  ✓  11 [touch-chromium] › tests/browser_ui.spec.mjs:3229:1 › Jiangxia Changsha offers distinct inland water and land routes through real WASM and saved commands (28.3s)
+final.log:  ✓  12 [touch-chromium] › tests/browser_ui.spec.mjs:6028:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (37.1s)
+final.log:  12 passed (1.9m)
+people.log:  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:3806:1 › officer encyclopedia distinguishes initial body, remake cap and contextual loyalty in both languages (16.0s)
+people.log:  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:6033:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (33.7s)
+people.log:  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:4330:1 › actual equipment appears in city intelligence and person details with server weight previews, exclusive initial gear and saved replacements (1.3m)
+people.log:  3 passed (1.3m)

@@ -382,6 +382,17 @@ class WebBuildBoundaries(unittest.TestCase):
                 WEB.verify_regional_map(raw, changed)
             self.assertNotEqual(first, WEB.rewrite_html(tag, changed))
 
+    def test_gis_cache_key_tracks_world_tiles_and_forts(self):
+        tag = b'  <script src="/map-landscape.js" defer></script>'
+        assets = {key: b'test' for key in (*WEB.SEASON_MAPS, 'map-landscape.js')}
+        keys = ['assets/map-426/' + name + '.webp' for name in ('world', 'eqc-0-0', 'normal')]
+        assets.update(dict.fromkeys(keys, b'v1'))
+        first = WEB.rewrite_html(tag, assets)
+        self.assertRegex(first, rb'data-gis="[a-f0-9]{64}"')
+        self.assertEqual(first, WEB.rewrite_html(tag, dict(reversed(list(assets.items())))))
+        for key in keys:
+            self.assertNotEqual(first, WEB.rewrite_html(tag, {**assets, key: b'v2'}))
+
     def test_marine_sprites_and_water_are_published_and_versioned(self):
         names = WEB.static_allowlist()
         self.assertNotIn('map-source/merchant-vessels.png', names)

@@ -67,6 +67,16 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
  assert.equal(air.transform,'scale(0)');
  assert.equal(layer.children.length,0);
  assert.equal(reads,1);
+ if(projection==='eqc'){
+  Object.assign(box,{x:0,y:0,width:78,height:75});
+  Object.assign(svg.dataset,{gis:'426',zoom:'24'});
+  detail(svg,4.7);
+  assert.equal(layer.children.length,1);
+  assert.match(layer.firstChild.href,/map-426\/eqc-0-0.webp/);
+  svg.dataset.zoom='12';
+  detail(svg,2.35);
+  assert.equal(layer.children.length,0);
+ }
  console.log(projection,n*n,'verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed');
 }
 

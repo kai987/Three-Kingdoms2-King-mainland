@@ -5,6 +5,8 @@
  const season=month=>Math.floor(((month+9)%12)/3);
  const version=root?.document?.currentScript?.getAttribute('data-seasons');
  const suffix=/^[a-f0-9]{64}$/i.test(version||'')?'?v='+version:'';
+ const gisVersion=root?.document?.currentScript?.getAttribute('data-gis');
+ const gisSuffix=/^[a-f0-9]{64}$/.test(gisVersion||'')?'?v='+gisVersion:'';
  const asset=(file,query=suffix)=>(root?.GamePaths?.asset('/assets/map-'+file)||'/assets/map-'+file)+query;
  // Final flag and territory pigments. The legacy castle-mask swatches still
  // live in the catalog. Subduing them a second time collapsed distinct hues.
@@ -582,7 +584,10 @@
    const transform=depth ? `translate(${x} ${y}) scale(${width} ${height*.35*depth})` : 'scale(0)';
    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
   }
-  if(scale<(svg.dataset.gis?5:3.5)){
+  // Narrow phones can reach the camera limit before five CSS pixels per
+  // map unit. Keep the full-resolution layer reachable at maximum zoom.
+  const atLimit=svg.dataset.gis&&Number(svg.dataset.zoom)>=24;
+  if(!atLimit&&scale<(svg.dataset.gis?5:3.5)){
    networks.get(svg)?.detail?.(scale);
    tileWindows.delete(layer);
    if(layer.firstChild)layer.replaceChildren();
@@ -620,7 +625,7 @@
    for(const [attr,value] of Object.entries({x:u-pad,y:v-pad,width:w+2*pad,height:h+2*pad}))image.setAttribute(attr,value);
    // The overview stays underneath until decoding finishes. Retry a
    // transient miss once, only while this tile belongs to the live view.
-   const url=svg.dataset.gis?asset('426/'+key+'.webp',''):asset('detail/'+key+'.webp',detailSuffix);
+   const url=svg.dataset.gis?asset('426/'+key+'.webp',gisSuffix):asset('detail/'+key+'.webp',detailSuffix);
    image.addEventListener('error',()=>{
     if(image.parentNode!==layer)return;
     image.addEventListener('error',()=>image.remove(),{once:true});
@@ -673,8 +678,8 @@
  }
  // The painted plan is symmetric about its gate. Project both sides
  // together into a shallow southwest-facing view, keeping the pin fixed.
- const gisCastles=castles.replaceAll('class="fort-art"','class="fort-art" transform="matrix(.97 .095 -.24 .96 0 0)"').replace(/map-fort-(normal|large|giant|outpost)\.webp(?:\?v=[a-f0-9]+)?/g,'map-426/$1.webp');
- const api={gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const gisCastles=castles.replaceAll('class="fort-art"','class="fort-art" transform="matrix(.97 .095 -.24 .96 0 0)"').replace(/map-fort-(normal|large|giant|outpost)\.webp(?:\?v=[a-f0-9]+)?/g,'map-426/$1.webp'+gisSuffix);
+ const api={gisSuffix,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

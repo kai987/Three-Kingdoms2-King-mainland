@@ -406,7 +406,7 @@ function factionCastleColors(id){
 function castleSprite([border,fill],position='',tier='normal',captain='',origin=null){
  const walls=globalThis.GameMapLandscape&&tier!=='banner'?`<use class="fort-walls" href="#fort-${tier}"${position}/>`:'';
  const banner=`<use class="castle-border" href="#castle-outline-pixels"${position} fill="${escapeHtml(border)}"/><use class="castle-fill" href="#castle-fill-pixels"${position} fill="${escapeHtml(fill)}"/>${globalThis.GameMapLandscape?.insignia?.(captain,position)||''}`;
- return origin&&walls?`${walls}<g class="fort-standard" style="transform-origin:${origin[0]}px ${origin[1]}px">${banner}</g>`:walls+banner;
+ return origin&&walls?`${walls}<g class="fort-standard" transform-origin="${origin[0]} ${origin[1]}">${banner}</g>`:walls+banner;
 }
 function smoothMapPath(points){
  if(!Array.isArray(points)||points.length<2)return '';
@@ -1579,7 +1579,7 @@ function renderMap(){
  const opening=preview||view.catalog.scenarios?.find(s=>s.id===view.catalog.scenario_id)||
   {scenario_id:view.catalog.scenario_id,...date};
  globalThis.GameMapChronology?.select(opening,fullWorld);
- const backgroundHref=globalThis.GameMapRegistration?.gis?mapBackgroundHref('/assets/map-426/world.webp'):
+ const backgroundHref=globalThis.GameMapRegistration?.gis?mapBackgroundHref('/assets/map-426/world.webp')+(globalThis.GameMapLandscape?.gisSuffix??''):
   extent?.active?extent.asset():globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
  const playable=new Set(preview?.active_cities||view.catalog.active_cities);
  const aliases=(preview||view.catalog).map_names;
@@ -1704,7 +1704,7 @@ function renderMap(){
   const limit=poly?` clip-path="url(#hit-${c.id})"`:'';
   const fit=iconScale===1?'':` transform="translate(${x+sx} ${y+sy}) scale(${iconScale}) translate(${-x} ${-y})"`;
   const wallFit=(landscape?.wallFit?.(tier,markers?.spacing?.get(c.id))??1)*shoreScale;
-  const pivot=pigment?` class="fort-pivot" style="transform-origin:${x}px ${y}px;--town-origin:${x}px ${y}px;--wall-fit:${wallFit};--flag-local:${landscape.flagScale?.(iconScale,true)??.48};--flag-wide:${landscape.flagScale?.(iconScale,false)??1};--miniature:${landscape.miniature(tier,markers?.spacing?.get(c.id))}"`:'';
+  const pivot=pigment?` class="fort-pivot" transform-origin="${x} ${y}" data-fort-fit="${wallFit} ${landscape.flagScale?.(iconScale,true)??.48} ${landscape.flagScale?.(iconScale,false)??1} ${landscape.miniature(tier,markers?.spacing?.get(c.id))}"`:'';
   const actionable=mapAction?.targets.includes(c.id);
   const seat=chart?.seat?.(c.id);
   const alias=seat&&aliases?.[c.id]&&['danyang','yingchuan'].includes(c.id)?
@@ -1848,6 +1848,17 @@ function renderMap(){
   <h3 id="map-march-heading" tabindex="-1"></h3><div id="map-march-detail" role="status" tabindex="0"></div>
   <div class="map-march-actions" hidden><button class="primary" id="continue-map-departure" disabled>${battleText('選擇出征武將','出陣する武将を選ぶ')}</button></div>
  </section></div>`:''}`;
+ // The local server blocks inline style attributes. Apply the four numeric
+ // fit factors once per freshly built scene, before caching the rendered SVG.
+ for(const pivot of $('#stage').querySelectorAll('[data-fort-fit]')){
+  const [wall,local,wide,miniature]=pivot.dataset.fortFit.split(' ');
+  const [x,y]=pivot.getAttribute('transform-origin').split(' ');
+  pivot.style.setProperty('--town-origin',x+'px '+y+'px');
+  pivot.style.setProperty('--wall-fit',wall);
+  pivot.style.setProperty('--flag-local',local);
+  pivot.style.setProperty('--flag-wide',wide);
+  pivot.style.setProperty('--miniature',miniature);
+ }
  if(canInspect)mapRealms.paint({
   stage:$('#stage'),opening:owners,catalog:preview,active,world,position:cityPoint,escape:escapeHtml,
   owner:id=>GameI18n.t(ownerName(owners[id],id))

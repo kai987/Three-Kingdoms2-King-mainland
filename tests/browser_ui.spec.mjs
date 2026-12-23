@@ -1,6 +1,7 @@
 /* Shipped HTML + Worker + Pyodide in isolated Chromium contexts.
  * Campaign changes use visible controls, never injected game state.
  */
+import '../game/court-rulers.js';
 import {test,expect} from '../tools/browser-tests/node_modules/@playwright/test/index.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
@@ -45,6 +46,20 @@ test.beforeEach(async({page},testInfo)=>{
  page.on('console',message=>{if(message.type()==='error')observed.push(message.text());});
  if(testInfo.title!=='Disaster 1.11 civil advice defers freely and spends one confirmed book per order'&&testInfo.title!=='command-book confirmations and one paid city allocation flow preserve cancellation and save recovery')await approveVisibleOrders(page);
 });
+// Check every road and crossing in the actual SVG, including the parts
+// shared with another city. GIS batches roads and deduplicates crossings.
+async function expectSurveyRoad(page,date,a,b){
+ const report=await page.locator('#world-map[data-gis="426"]').evaluate((svg,[date,a,b])=>{
+  const rows=GameGISData.dates[date].roads.map(i=>GameGISData.roads[i]).filter(r=>r[0]===a&&r[1]===b);
+  const land=new Set(svg.querySelector('#gis-roads').getAttribute('d').split('M'));
+  const wet=new Set([...svg.querySelectorAll('[data-short-crossing],[data-ferry]')].map(n=>n.getAttribute('d')));
+  const path=ps=>ps.map(p=>p.join(' ')).join('L');
+  const parts=rows.flatMap(r=>r[2]);
+  return [rows.length,parts.some(p=>p[0]===1),parts.some(p=>p[0]===0),
+   parts.every(([water,ps])=>water?wet.has('M'+path(ps))||wet.has('M'+path([...ps].reverse())):land.has(path(ps)))];
+ },[date,a,b]);
+ expect(report).toEqual([1,true,true,true]);
+}
 async function opening(page){
  await page.goto('./');
  await enterScenarioMenu(page);
@@ -448,9 +463,9 @@ test('pixel loading cover animates, plays the original title and waits for Start
   await expect.poll(()=>page.evaluate(()=>window.GameMapTerrain?.controller?.active)).toBe(true);
   const actualGeography=await sourceMap.evaluate(mapSignature);
   const painted=actualGeography.terrain.map(row=>row.href);
-  expect(painted.filter(href=>/\/assets\/map-wide\.webp\?v=[a-f0-9]{64}$/.test(href))).toHaveLength(1);
+  expect(painted.filter(href=>/\/assets\/map-426\/world\.webp\?v=[a-f0-9]{64}$/.test(href))).toHaveLength(1);
   for(const tier of ['normal','large','giant','outpost']){
-   expect(painted.filter(href=>new RegExp('/assets/map-fort-'+tier+'[.]webp[?]v=[a-f0-9]{64}$').test(href))).toHaveLength(1);
+   expect(painted.filter(href=>new RegExp('/assets/map-426/'+tier+'[.]webp[?]v=[a-f0-9]{64}$').test(href))).toHaveLength(1);
   }
   expect(actualGeography.cities.length).toBeGreaterThan(0);
   expect(new Set(actualGeography.cities.map(city=>city.id)).size).toBe(actualGeography.cities.length);
@@ -1011,7 +1026,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  // Check the new default first. The channel samples below use campaign projection coordinates.
  await expect(page.locator('#world-map #map-landscape')).toHaveAttribute('data-season','autumn');
  await expect(page.locator('#world-map #map-landscape > image')).toHaveCount(0);
- await expect(page.locator('#world-map > image').first()).toHaveAttribute('href',/map-wide[.]webp[?]v=[a-f0-9]{64}$/);
+ await expect(page.locator('#world-map > image').first()).toHaveAttribute('href',/map-426\/world[.]webp[?]v=[a-f0-9]{64}$/);
  const wash=page.locator('#map-realm-colour');
  await expect(wash).toHaveAttribute('aria-pressed','true');
  const tint=page.locator('#realm-areas .realm-tints');
@@ -1019,6 +1034,11 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  const atlas=await pigments();
  await page.locator('#map-closeup').click();
  await expect(page.locator('#map-detail image').first()).toBeVisible();
+ const stamp=await page.locator('script[data-gis]').getAttribute('data-gis');
+ expect(stamp).toMatch(/^[a-f0-9]{64}$/);
+ for(const href of await page.locator('#map-detail image').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')))){
+  expect(href).toMatch(new RegExp('/assets/map-426/eqc-[0-9]+-[0-9]+[.]webp[?]v='+stamp+'$'));
+ }
  expect(await pigments()).toEqual(atlas);
  for(const selector of ['#world-map > image','#map-detail image']){
   const layer=page.locator(selector).first();
@@ -1116,9 +1136,16 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   if(!image)return null;
   const outline=hit.querySelector('.city-outline').getBoundingClientRect(),castle=image.getBoundingClientRect();
   const scale=hit.querySelector('.city-outline').getScreenCTM().a;
+  // Only walls shrink for crowding. Undo that transform about the seat
+  // before checking the original one-unit gap on all four sides.
+  const fit=Number(getComputedStyle(image).getPropertyValue('--wall-fit'));
+  if(!(fit>0&&fit<=1))throw Error('invalid wall scale '+hit.dataset.city);
+  const dx=(outline.width-2*scale)*(1-fit)/2,dy=(outline.height-2*scale)*(1-fit)/2;
+  const topShift=scale*(1-fit);
   return [hit.dataset.city,hit.querySelector('.map-fort').dataset.tier,
    hit.querySelector('.city-hit-area').getBBox().width,hit.querySelector('.city-outline').getBBox().width,
-   [castle.left-outline.left,castle.top-outline.top,outline.right-castle.right,outline.bottom-castle.bottom].map(n=>n/scale)];
+   [castle.left-outline.left-dx,castle.top-outline.top-dy+topShift,
+    outline.right-castle.right-dx,outline.bottom-castle.bottom-dy-topShift].map(n=>n/scale)];
  }).filter(Boolean));
  for(const [id,tier,hit,width,gaps] of geometry){
   expect(hit,id).toBe(42);
@@ -1380,6 +1407,12 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
   expect(await page.locator('.map-dock').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(0);
  };
  await checkDock();
+ // The GIS projection paints all four classes in one shared path.
+ await expect(map).toHaveAttribute('data-gis','426');
+ await expect(map.locator('use.road-line[href="#gis-roads"]')).toHaveCount(1);
+ await expect(map.locator('#gis-roads')).toHaveAttribute('vector-effect','non-scaling-stroke');
+ await expect(map.locator('use.road-line[href="#gis-roads"]')).toHaveCSS('stroke-width','1.25px');
+ await page.locator('#map-projection').click();
  const lines=await map.evaluate(svg=>['[data-road-tier=trunk]','[data-regional-road]','[data-access-road]','[data-road]'].map(group=>{
   const path=svg.querySelector(group+' .road-line');
   return path&&[getComputedStyle(path).strokeWidth,getComputedStyle(path).vectorEffect];
@@ -1387,6 +1420,8 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  const stroke=await map.evaluate(svg=>getComputedStyle(svg).getPropertyValue('--road-ink').trim());
  expect(parseFloat(stroke)).toBeGreaterThanOrEqual(1);
  expect(lines).toEqual(Array(4).fill([stroke+'px','non-scaling-stroke']));
+ await page.locator('#map-projection').click();
+ await expect(map).toHaveAttribute('data-gis','426');
  await page.locator('#region').click();
  for(const id of ['hanzhong','zitong'])await expect(map.locator(`[data-city-label="${id}"]`)).toBeVisible();
  await page.locator('#all-map').click();
@@ -1694,7 +1729,7 @@ test('Map 2.1 realm boundaries, capitals and visibility share the campaign camer
 
 test('Map 2.0 switches live topics without resetting the camera or changing saves',async({page},testInfo)=>{
  const terrain=[];
- page.on('response',response=>{if(response.url().includes('/assets/map-wide.webp'))terrain.push(response.url());});
+ page.on('response',response=>{if(response.url().includes('/assets/map-426/world.webp'))terrain.push(response.url());});
  await openBeltEarthquake(page,'63996',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page),city=original.state.cities.wuwei;
@@ -3197,7 +3232,7 @@ test('Jiangxia Changsha offers distinct inland water and land routes through rea
  // The upstream reach crosses Nanjun. Wu now controls it in July 221.
  await page.locator('#scenario').selectOption('mainland221-07');
  await expect(page.locator('#world-map [data-river-route]')).not.toHaveCount(0);
- await expect(page.locator('#world-map [data-regional-road="jiangxia-changsha"]')).not.toHaveCount(0);
+ await expectSurveyRoad(page,'22107','jiangxia','changsha');
  await page.locator('input[name=faction][value=wu]').check();
  await page.locator('#begin').click();
  await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
@@ -3510,11 +3545,15 @@ test('a stale local API menu warns without restarting or changing its campaign',
 
 async function expectPortraitVariant(page,image,personId,thumbnail=false){
  const variant=thumbnail?'thumb':'white',extension=thumbnail?'webp':'png';
- const path=new URL('assets/portraits/'+variant+'/'+personId+'.'+extension,page.url()).pathname;
+ const side=globalThis.CourtRulers[personId];
+ const relative=side?'assets/court/rulers/'+(thumbnail?'thumb/':'')+personId+'.webp':
+  'assets/portraits/'+variant+'/'+personId+'.'+extension;
+ const path=new URL(relative,page.url()).pathname;
+ const size=side?(thumbnail?[176,176]:[side,side]):(thumbnail?[128,160]:[512,640]);
  await image.scrollIntoViewIfNeeded();
  await expect.poll(()=>image.evaluate(node=>node.complete&&node.currentSrc
   ?[new URL(node.currentSrc).pathname,node.naturalWidth,node.naturalHeight]:null))
-  .toEqual([path,thumbnail?128:512,thumbnail?160:640]);
+  .toEqual([path,...size]);
 }
 
 // Resolve each selected catalog independently in one Python process per batch.
@@ -3626,7 +3665,7 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    const portrait=page.locator('#setup-summary [data-portrait-person]');
    await expect(portrait).toHaveAttribute('data-portrait-person',personId);
    await expect(portrait).toHaveAttribute('data-portrait-name',catalog.factions.find(row=>row.id===side).captain);
-   await expectPortraitVariant(page,portrait.locator('img'),personId,true);
+   await expectPortraitVariant(page,portrait.locator('img'),personId);
    await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
    await expect(portrait).toHaveAttribute('data-portrait-person',personId);
    const rulerName={song_jian:'宋建',nanman:'孟獲',lu_xing:'呂興',gongsun:'公孫淵'}[side];
@@ -6008,8 +6047,8 @@ test('World campaign toggles districts, includes foreign routes and restores the
  const ruler=page.locator('#setup-summary [data-portrait-person="world-buyeo-chief"] img');
  await ruler.scrollIntoViewIfNeeded();
  await expect(ruler).toHaveCSS('object-fit','cover');
- await expect.poll(()=>ruler.evaluate(image=>image.complete&&image.naturalWidth===224&&image.naturalHeight===224)).toBe(true);
- expect(new URL(await ruler.getAttribute('src'),page.url()).pathname).toMatch(/\/assets\/frontier\/world-buyeo-chief\.webp$/);
+ await expect.poll(()=>ruler.evaluate(image=>image.complete&&image.naturalWidth===408&&image.naturalHeight===408)).toBe(true);
+ expect(new URL(await ruler.getAttribute('src'),page.url()).pathname).toMatch(/\/assets\/court\/rulers\/world-buyeo-chief\.webp$/);
  await search.fill('鮮卑');
  await expect(page.locator('#begin')).toBeEnabled();
  await expect(page.locator('.faction-choice:visible')).toHaveCount(1);
@@ -6026,20 +6065,28 @@ test('World campaign toggles districts, includes foreign routes and restores the
    const box=node.querySelector('.city-outline'),tier=node.querySelector('.map-fort')?.dataset.tier;
    const k=GameMapRegistration.iconScale(node.dataset.city);
    if(Math.abs(box.closest('.fort-pivot').parentNode.getScreenCTM().a/camera-k)>.0001)throw Error('fort scale '+node.dataset.city);
-   scales.add(k);
+   const wall=node.querySelector('.fort-walls');
+   if(wall){
+    const pivot=box.closest('.fort-pivot');
+    const fit=Number(getComputedStyle(pivot).getPropertyValue('--wall-fit'));
+    const rendered=wall.getScreenCTM().a/pivot.getScreenCTM().a;
+    if(!(fit>0&&fit<=1&&Math.abs(rendered-fit)<.0001))throw Error('wall fit '+node.dataset.city);
+    scales.add(k*fit);
+   }
    if(tier)(widths[tier]??=new Set()).add((box.getBoundingClientRect().width/k).toFixed(2));
   }
   const sizes=Object.fromEntries(Object.entries(widths).map(([k,v])=>[k,[...v].map(Number)]));
   return {sizes,scales:[...scales]};
  });
- expect(Math.max(...scales)).toBe(.52);
+ expect(Math.max(...scales)).toBeLessThanOrEqual(.52);
+ expect(Math.max(...scales)).toBeGreaterThan(.48);
  expect(Math.min(...scales)).toBeGreaterThan(0);
  expect(scales.length).toBeGreaterThan(1);
  for(const widths of Object.values(sizes))expect(Math.max(...widths)-Math.min(...widths)).toBeLessThan(.02);
  expect(sizes.giant[0]).toBeGreaterThan(sizes.large[0]);expect(sizes.large[0]).toBeGreaterThan(sizes.normal[0]);
  await expect(page.locator('#map-projection')).toBeHidden();
- await expect(page.locator('[data-regional-road="dunhuang-xiyu"]')).toHaveCount(1);
- await expect(page.locator('[data-river-bridge^="world-saro:gaya:land-"]')).toHaveCount(1);
+ await expectSurveyRoad(page,'20810','dunhuang','xiyu');
+ await expectSurveyRoad(page,'20810','saro','gaya');
  await expect(page.locator('[data-city="saro"].city-hit')).toHaveAttribute('data-owner','realm_saro');
  await expect(page.locator('[data-coastal-route="gaya-tsushima"]')).toHaveCount(1);
  await page.locator('#map-districts').click();
