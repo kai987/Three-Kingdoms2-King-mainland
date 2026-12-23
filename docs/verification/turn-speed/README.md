@@ -41,3 +41,12 @@ node tools/browser-tests/node_modules/@playwright/test/cli.js test -c tools/brow
 node tools/browser-tests/node_modules/@playwright/test/cli.js test -c tools/browser-tests/playwright.config.mjs -g 'city road beds|World campaign|Jiangxia Changsha|map mouse/touch|Map 2.0 switches|pixel loading cover'
 node tools/browser-tests/node_modules/@playwright/test/cli.js test -c tools/browser-tests/playwright.config.mjs --project=desktop-chromium -g 'officer encyclopedia|actual equipment appears|World campaign'
 ```
+
+第二次主線檢查 51445882650 的瀏覽器工作只下載指定源碼及已驗證發行包，未包含 game/court-rulers.js。移除測試端的源碼匯入，改讀頁面實際載入的君主索引，再比對已解碼圖像路徑與尺寸。按 .github/workflows/web-checks.yml 的 browser-ui 稀疏目錄重現，Playwright 成功列出兩個裝置共 168 例。
+
+戰場資訊切換鍵沿用專用的深淺色系，保留懸停對比度 4.5 的下限。劇本數測試先展開進階設定，該操作使語言選單收起時，切回繁中前再次打開。原先直接選擇隱藏的語言欄位曾在兩個裝置逾時。兩者分開複測，以下為合併復驗方式。原始效能樣本及測試輸入未變。
+
+```sh
+node tools/browser-tests/node_modules/@playwright/test/cli.js test -c tools/browser-tests/playwright.config.mjs -g 'field soldier formations|Map 1.3 distinguishes|scenario totals and DLC'
+node tools/browser-tests/node_modules/@playwright/test/cli.js test -c tools/browser-tests/playwright.config.mjs --project=desktop-chromium -g 'first batch of real Worker|second batch of real Worker|officer encyclopedia'
+```

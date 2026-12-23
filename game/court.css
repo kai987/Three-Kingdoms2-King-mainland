@@ -1028,7 +1028,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
     identifiers intact. All other menus, including new dialog actions, opt in. */
  body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#stage,#map-tray,dialog,.journal,.mobile-inspector-bar)
  :is(button,.topbar summary):not(#game-loading-start,#title-actions button,#begin,#end-turn,#map-topics button,
- .court-chapter,.scenario-scene,#scenario-cover,[data-gallery],.unit,#map-road-key button:is(.hazard,.epicentre,.closed)){
+ .court-chapter,.scenario-scene,#scenario-cover,[data-gallery],.unit,[data-soldier-label-toggle],#map-road-key button:is(.hazard,.epicentre,.closed)){
   --rim:var(--order-rim,url("assets/controls/shortcut-normal.svg") 21);
   --hover-rim:var(--order-hover,url("assets/controls/shortcut-hover.svg") 21);
   --bright-rim:var(--order-bright,url("assets/controls/shortcut-selected.svg") 21);

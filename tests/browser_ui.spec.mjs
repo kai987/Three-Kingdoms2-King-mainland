@@ -1,7 +1,6 @@
 /* Shipped HTML + Worker + Pyodide in isolated Chromium contexts.
  * Campaign changes use visible controls, never injected game state.
  */
-import '../game/court-rulers.js';
 import {test,expect} from '../tools/browser-tests/node_modules/@playwright/test/index.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
@@ -3426,6 +3425,12 @@ test('map march preview shows the downstream route and a usable detour against a
 test('scenario totals and DLC labels stay bilingual while island history remains neutral',async({page},testInfo)=>{
  await opening(page);
  const select=page.locator('#scenario'),counter=page.locator('#scenario-count');
+ const showTotals=async()=>{
+  const options=page.locator('details.setup-options');
+  if(!await options.evaluate(el=>el.open))await options.locator(':scope > summary').click();
+  await expect(counter).toBeVisible();
+ };
+ await showTotals();
  await expect(select.locator('option')).toHaveCount(30);
  await expect(select.locator('optgroup')).toHaveCount(2);
  await expect(counter).toHaveAttribute('data-scenario-count','30');
@@ -3442,11 +3447,13 @@ test('scenario totals and DLC labels stay bilingual while island history remains
  await page.locator('#utility-menu summary').click();
  await page.locator('#language').selectOption('ja');
  await expect(select).toHaveValue('mainland202-06');
+ await showTotals();
  await expect(counter).toContainText(/史実\s*24/,{useInnerText:true});
  await expect(counter).toContainText(/仮想\s*6/,{useInnerText:true});
  await expect(select.locator('optgroup')).toHaveCount(2);
  await expect(select.locator('option[data-scenario-dlc]')).toHaveCount(7);
  for(const id of dlcIds)await expect(select.locator(`option[value="${id}"][data-scenario-dlc]`)).toContainText('DLC');
+ if(!await page.locator('#language').isVisible())await page.locator('#utility-menu summary').click();
  await page.locator('#language').selectOption('zh-Hant');
  await page.locator('#utility-menu summary').click();
  await select.selectOption('mainland217-07');
@@ -3545,7 +3552,11 @@ test('a stale local API menu warns without restarting or changing its campaign',
 
 async function expectPortraitVariant(page,image,personId,thumbnail=false){
  const variant=thumbnail?'thumb':'white',extension=thumbnail?'webp':'png';
- const side=globalThis.CourtRulers[personId];
+ // Browser workers only receive the verified release. Check the shipped
+ // person index and require the matching resource to decode at its real size.
+ const side=await page.evaluate(id=>window.CourtRulers[id],personId);
+ if(personId==='san14-candidate-0521')expect(side).toBe(881);
+ if(personId==='san14-candidate-0952')expect(side).toBe(718);
  const relative=side?'assets/court/rulers/'+(thumbnail?'thumb/':'')+personId+'.webp':
   'assets/portraits/'+variant+'/'+personId+'.'+extension;
  const path=new URL(relative,page.url()).pathname;
@@ -3665,6 +3676,7 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    const portrait=page.locator('#setup-summary [data-portrait-person]');
    await expect(portrait).toHaveAttribute('data-portrait-person',personId);
    await expect(portrait).toHaveAttribute('data-portrait-name',catalog.factions.find(row=>row.id===side).captain);
+   await expect(portrait.locator('img')).toHaveAttribute('src',new RegExp('/court/rulers/'+personId+'[.]webp$'));
    await expectPortraitVariant(page,portrait.locator('img'),personId);
    await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
    await expect(portrait).toHaveAttribute('data-portrait-person',personId);
