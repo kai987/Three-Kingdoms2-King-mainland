@@ -1471,3 +1471,15 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  #map-dock #map-date::before{margin-right:3px}
  #map-dock :is(#map-roads,#map-weather){font-size:13px;padding-inline:4px}
 }
+
+/* Jetty symbols stay in survey units so their wharves follow the bank. */
+#harbours{pointer-events:none}
+#world-map[data-range=atlas] #harbours{display:none}
+#stage[data-network=true] #world-map[data-range=atlas] #harbours{display:inline}
+#stage[data-network=true] [data-layers-off~="river"] [data-port-kind=river],
+#stage[data-network=true] [data-layers-off~="sea"] [data-port-kind=sea]{display:none}
+#world-map .harbour-action circle{stroke:#ffe09c;stroke-width:1.7;vector-effect:non-scaling-stroke;stroke-dasharray:3 3}
+#world-map .harbour-action[data-wharf-status=frozen] circle{stroke:#b9ddf7}
+#world-map .harbour-action[data-wharf-status=inactive] circle{stroke:#bdb8ae}
+#world-map .harbour-action:is(:hover,:focus-visible) circle{stroke:#fff;stroke-width:2.5;stroke-dasharray:none}
+#world-map[data-range=atlas] .harbour-action circle{fill:#edbf72;stroke:#372311;stroke-dasharray:none}

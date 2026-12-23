@@ -1716,9 +1716,10 @@ function renderMap(){
   const oneway=hazardous&&r.from==='yinping'&&r.to==='shujun';
   return `<g data-road="${r.from}-${r.to}"${oneway?' data-oneway="yinping-shujun"':''}><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"${oneway?' marker-end="url(#oneway-road-arrow)"':''}/></g>`;
  }).join('');
+ const docks=chart?.harbourRoad?globalThis.GameHarbours.scene(chart,paintRoad):null;
  const drawnAccess=new Set(),drawnRiverReaches=new Set();
  const firstAccess=part=>{if(part.mode!=='land')return true;const key=mapAccessKey(part.points);if(drawnAccess.has(key))return false;drawnAccess.add(key);return true;};
- const expansionRoads=preview?.world||!preview&&view.catalog.world?view.catalog.map_presentation.expansion_connections.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>r.draw.map((part,index)=>{if(hazardous&&(part.mode==='sea'||!firstAccess(part)))return '';const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';return part.mode==='sea'?`<path class="coastal-lane" d="${d}" data-coastal-route="${r.from}-${r.to}"/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;})).join(''):'';
+ const expansionRoads=preview?.world||!preview&&view.catalog.world?view.catalog.map_presentation.expansion_connections.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>r.draw.map((part,index)=>{if(hazardous&&(part.mode==='sea'||docks&&r.draw.some(p=>p.mode==='sea')||!firstAccess(part)))return '';const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';return part.mode==='sea'?`<path class="coastal-lane" d="${d}" data-coastal-route="${r.from}-${r.to}"/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;})).join(''):'';
  const seaRoutes=hazardous?[...(preview?.sea_routes||view.catalog.sea_routes||[]),...(!preview?view.catalog.discovered_routes||[]:[])]:[];
  const discoveredIds=new Set(!preview?(view.catalog.discovered_routes||[]).map(r=>r.id||[r.from,r.to].sort().join(':')):[]);
  const roadAvailable=r=>{const n=date.year*12+date.month,w=r.availability;return (!w||(!w.from||n>=w.from[0]*12+w.from[1])&&(!w.to||n<w.to[0]*12+w.to[1]))&&!(r.closures||[]).some(p=>n>=p.from[0]*12+p.from[1]&&n<p.to[0]*12+p.to[1]);};
@@ -1732,6 +1733,10 @@ function renderMap(){
  const navigableSeas=seaRoutes.filter(r=>{
   const key=[r.from,r.to].sort().join(':');if(seaPairs.has(key)||!activeIds.has(r.from)||!activeIds.has(r.to))return false;seaPairs.add(key);return true;
  }).flatMap(r=>(r.draw||[]).map((part,index)=>{
+  if(docks&&part.mode==='land'){
+   const link=docks.approach(r,index);
+   if(link!==null)return link;
+  }
   if(!firstAccess(part))return '';
   if(part.mode!=='land'&&!firstLane(part))return '';
   const stream=part.mode==='land'?null:smoothMapPath(part.points);
@@ -1745,6 +1750,10 @@ function renderMap(){
  const riverLines=preview?.river_routes||view.catalog.river_routes||[];
  const canalWater=globalThis.GameCanals?.layer(riverLines,date,smoothMapPath)||'';
  const navigableRivers=riverLines.filter(r=>roadAvailable(r)&&activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>(r.draw||[]).map((part,index)=>{
+  if(docks&&part.mode==='land'){
+   const link=docks.approach(r,index);
+   if(link!==null)return link;
+  }
   if(!firstAccess(part))return '';
   if(part.mode==='river'&&!firstLane(part))return '';
   const stream=part.mode==='river'||r.canal?smoothMapPath(part.points):null;
@@ -1777,6 +1786,7 @@ function renderMap(){
  const infrastructure=wharves.map(n=>{
   const [x,y]=n.position,label=escapeHtml(battlePlain(n.name_tc,n.name_ja));
   const [a,b]=n.berth??n.position;
+  if(n.harbour&&docks?.entries.has(n.harbour))return `<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" class="harbour-action" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y})"><title>${label}</title><rect x="-4" y="-4" width="8" height="8" fill="transparent"/><circle cy="-.45" r="4.2" fill="none"/></g>`;
   const stem=x===a&&y===b?'':`<g class="wharf-stem" pointer-events="none" stroke="#2d2114" stroke-width="1.1"><path d="M${a} ${b}L${x} ${y}"/><circle cx="${a}" cy="${b}" r="1.7" fill="#ffe890"/></g>`;
   return stem+`<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y}) scale(.75)"><title>${label}</title><rect x="-12" y="-12" width="24" height="24" fill="transparent"/><path d="M0-8L8 0L0 8L-8 0Z"/><path d="M-4 0H4"/></g>`;
  }).join('');
@@ -1804,7 +1814,7 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${canalWater}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${canalWater}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${castles}${docks?.icons()||''}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  ${landscape&&!mapAction?`<div class="season-tablet" data-season-month="${date.month}">${date.year}年 ${date.month}月 <b>${landscape.seasonName(date.month)}</b></div>`:''}
  ${!mapAction&&extent?extent.controls(locationText):''}
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
@@ -2301,6 +2311,10 @@ function wharfRoutePreview(host,route,source){
  if(!row?.draw?.length)return;
  const chart=globalThis.GameMapRegistration;
  const parts=row.draw.map(({mode,points},i)=>{
+  if(mode==='land'&&chart?.harbourRoad){
+   const entry=chart.harbourRoad((i?row.to:row.from)+'@'+(i?points[0]:points.at(-1)));
+   if(entry)return '<path data-wharf-preview-mode="land" d="'+entry.d+'"/>';
+  }
   const d=mode==='river'||row.canal?smoothMapPath(points):landMapPath(points,{
    smooth:false,from:i===0?row.from:null,to:i===row.draw.length-1?row.to:null
   });
@@ -2309,7 +2323,7 @@ function wharfRoutePreview(host,route,source){
  if(source!==row.from)parts.reverse();
  const banks=(view.catalog.transport_infrastructure?.nodes||[]).filter(n=>n.anchor===row.from||n.anchor===row.to);
  const circles=banks.map(n=>{
-  const [x,y]=chart?.point?.(n.position)??n.position;
+  const [x,y]=chart?.wharf?.(n)?.berth??chart?.point?.(n.position)??n.position;
   return '<circle cx="'+x+'" cy="'+y+'" r="4"/>';
  });
  host.innerHTML='<svg class="wharf-route-preview" aria-hidden="true">'+parts.join('')+circles.join('')+'</svg>';

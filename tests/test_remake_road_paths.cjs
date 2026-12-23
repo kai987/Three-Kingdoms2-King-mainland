@@ -44,7 +44,7 @@ const part=(points,mode='land',skip=false)=>({points,mode,skip}),draws={
  region:{from:'a',to:'b',draw:[part([[11,11],[50,50]],'land',true),part([[50,50],[91,91]])]}
 };
 function renderCalls(start,end,extra){
- const calls=[],ctx={preview:null,hazardous:true,activeIds:new Set(['a','b']),date:{year:217,month:7},
+ const calls=[],ctx={preview:null,chart:null,docks:null,hazardous:true,activeIds:new Set(['a','b']),date:{year:217,month:7},
   view:{catalog:{world:{},map_presentation:{expansion_connections:[],added_land_roads:[]},sea_routes:[],regional_roads:[]}},
   firstAccess:p=>!p.skip,escapeHtml:String,smoothMapPath:()=> 'SEA',
   landMapPath:(points,options)=>{calls.push({points,options});return 'LAND';},...extra};
@@ -66,6 +66,13 @@ assert.equal(calls.length,1);assert.deepEqual(calls[0].options,{smooth:false,fro
 const completeSea={...draws.sea,draw:draws.sea.draw.map(p=>({...p,skip:false}))};
 calls=renderCalls(' const navigableSeas=',' const regionalRoutes=',{seaRoutes:[completeSea],seaPairs:new Set(),discoveredIds:new Set()});
 assert.equal(calls.length,2);assert.deepEqual(calls[0].options,{smooth:false,from:'a',to:null});assert.deepEqual(calls[1].options,{smooth:false,from:null,to:'b'});
+// A surveyed transfer paints both original ends once, through the harbour layer.
+const ends=[],docks={approach:(route,i)=>{ends.push(i);return '<g/>'}};
+calls=renderCalls(' const navigableSeas=',' const regionalRoutes=',{seaRoutes:[completeSea],seaPairs:new Set(),discoveredIds:new Set(),docks});
+assert.deepEqual(ends,[0,2]);
+assert.equal(calls.length,0);
+calls=renderCalls(' const expansionRoads=',' const seaRoutes=',{docks,view:{catalog:{world:{},map_presentation:{expansion_connections:[draws.single,completeSea]}}}});
+assert.equal(calls.length,1,'Expansion keeps the ordinary land road, leaving the shared sea transfer to the harbour layer');
 calls=renderCalls(' const regionalRoutes=',' const offsets=',{preview:{regional_roads:[draws.region]}});
 assert.equal(calls.length,1);assert.deepEqual(calls[0].options,{from:null,to:'b'},'The shared mountain junction is never replaced by the source city');
 const yinping={from:'yinping',to:'shujun',new_branch:[[250,402],[196,447],[214,502]]};

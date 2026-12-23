@@ -251,7 +251,7 @@
     return {...sign,berth,position:round(sign.position.map((v,i)=>v+berth[i]-sign.berth[i]))};
    }
   });
-  return {chart,meta:{...meta,by_path}};
+  return {chart:root.GameHarbours?.register(chart,wide)??chart,meta:{...meta,by_path}};
  }
  let current;
  function select(scenario){

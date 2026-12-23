@@ -1,0 +1,87 @@
+試作一，選最近水面誤入獨立河灣，停止輸出
+river:292,278:428,112 ('disconnected water', (np.float64(836.2439460430595), np.float64(425.03578751818947)), (np.float64(838.3125), np.float64(430.0625)))
+sea:2603.5,1019.5:2681.5,1186.5 ('disconnected water', (np.float64(602.811802148666), np.float64(1027.811802148666)), (np.float64(602.9375), np.float64(1017.5625)))
+試作二，按進港航向選同一水面，加耶仍受沙嘴影響，延長取樣距離
+sea:3477.5,441.5:3490.5,473.5 ('disconnected water', (np.float64(1482.033592354232), np.float64(444.7648535203763)), (np.float64(1483.1619672346014), np.float64(450.16196723460155)))
+首次瀏覽器測試在遼東發現重複進城邊，改以共用道路繪製器去重
+    +   "977.522 71.512:979.481 73.287",
+版圖初驗遇到舊分段點差異；等待世界圖時應讀 full_world，修正選項條件後重跑
+  'trunk 18353 20.409 524.202L1121.751 526.254L1123.093 vs 19.615 522.988L1120.409 524.202L1121.751'
+page.waitForFunction: Timeout 30000ms exceeded.
+首次 Node 測試隔離執行渲染片段時缺 docks，補入舊版空值與新版接口案例
+ReferenceError: docks is not defined
+圖集重建
+paths 322 pins 207 merged 16
+Node
+tests/test_remake_map_actions.cjs
+tests/test_remake_map_bank_bends.cjs
+tests/test_remake_map_boundaries.cjs
+tests/test_remake_map_bridge_fit.cjs
+tests/test_remake_map_bridges.cjs
+tests/test_remake_map_canal_art.cjs
+tests/test_remake_map_chibi.cjs
+tests/test_remake_map_chronology.cjs
+tests/test_remake_map_corridors.cjs
+tests/test_remake_map_detail.cjs
+tests/test_remake_map_disasters.cjs
+tests/test_remake_map_extent.cjs
+tests/test_remake_map_fork_banks.cjs
+tests/test_remake_map_fort_sites.cjs
+tests/test_remake_map_geography.cjs
+tests/test_remake_map_grain.cjs
+tests/test_remake_map_harbours.cjs
+tests/test_remake_map_history.cjs
+tests/test_remake_map_junctions.cjs
+tests/test_remake_map_military.cjs
+tests/test_remake_map_navigation.cjs
+tests/test_remake_map_people.cjs
+tests/test_remake_map_ramps.cjs
+tests/test_remake_map_realms.cjs
+tests/test_remake_map_render_cache.cjs
+tests/test_remake_map_river_curves.cjs
+tests/test_remake_map_road_fit.cjs
+tests/test_remake_map_road_merges.cjs
+tests/test_remake_map_road_sharing.cjs
+tests/test_remake_map_round_bends.cjs
+tests/test_remake_map_surface.cjs
+tests/test_remake_map_terrain.cjs
+tests/test_remake_map_topics.cjs
+tests/test_remake_map_trails.cjs
+tests/test_remake_road_paths.cjs
+tests/test_remake_world_chart.cjs
+tests/test_remake_events.cjs
+OK
+Ran 100 tests in 137.124s
+桌面及觸控瀏覽器
+  ✓   1 [desktop-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (23.9s)
+  ✓   2 [touch-chromium] › tests/browser_ui.spec.mjs:1009:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (26.0s)
+  ✓   3 [desktop-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (26.8s)
+  ✓   4 [touch-chromium] › tests/browser_ui.spec.mjs:1329:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (30.0s)
+  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:3263:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (37.9s)
+  ✓   6 [touch-chromium] › tests/browser_ui.spec.mjs:3263:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (39.0s)
+  ✓   7 [desktop-chromium] › tests/browser_ui.spec.mjs:5628:1 › wharf facilities default to current routing and dispatch a real river relay in both languages (19.9s)
+  ✓   8 [touch-chromium] › tests/browser_ui.spec.mjs:5628:1 › wharf facilities default to current routing and dispatch a real river relay in both languages (21.8s)
+  ✓   9 [desktop-chromium] › tests/browser_ui.spec.mjs:5889:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (1.1m)
+  ✓  10 [touch-chromium] › tests/browser_ui.spec.mjs:5889:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (1.2m)
+  ✓  11 [desktop-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (1.1m)
+  ✓  12 [touch-chromium] › tests/browser_ui.spec.mjs:5994:1 › World campaign toggles districts, includes foreign routes and restores the expanded save (1.0m)
+  12 passed (4.2m)
+行軍曲線讀回，清河兼作城池與碼頭的點
+AssertionError [ERR_ASSERTION]: qinghe:pingyuan:river part 0
+Harbour overlays, dates, projections, relay and cache reuse verified
+eqc legs 322 dry before 155 after 0 routes 324 ports 143 missing 0 gaps 0
+[] [] []
+laea legs 322 dry before 155 after 0 routes 324 ports 143 missing 0 gaps 0
+[] [] []
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:3263:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (35.5s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:3263:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (37.7s)
+  2 passed (38.9s)
+yangtze [ 91, 68, 114, 38, 76 ]
+liaodong [ 91, 68, 114, 38, 76 ]
+badong [ 91, 68, 114, 38, 76 ]
+daifang [ 91, 68, 114, 38, 76 ]
+pearl [ 91, 68, 114, 38, 76 ]
+xin [ 91, 68, 114, 38, 76 ]
+yellow [ 91, 68, 114, 38, 76 ]
+1440 seven comparisons loaded
+390 seven comparisons loaded

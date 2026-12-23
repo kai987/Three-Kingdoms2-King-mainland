@@ -446,7 +446,7 @@
   network.detail=paintTrails(svg,network);
  }
  function roadNetwork(svg){
-  const roads=new Map(),decks=new Map(),towns=[],lanes=[];
+  const roads=new Map(),decks=new Map(),towns=[],lanes=[],approaches=[];
   const waterPaths='.river-lane,.coastal-lane,[data-work-channel]';
   for(const path of svg.querySelectorAll('#map-land-geometry,path.road-line,path.road-underlay,.city-hit[data-road-town],'+waterPaths)){
    if(path.dataset?.roadTown){
@@ -457,6 +457,12 @@
     continue;
    }
    const d=path.getAttribute('d');
+   // Surveyed approaches already end at a specific jetty. The city-road
+   // merger would otherwise prune these degree-one vertices as dead ends.
+   if(path.parentNode?.hasAttribute?.('data-harbour-road')){
+    if(d&&path.classList.contains('road-line'))approaches.push(d);
+    continue;
+   }
    if(path.matches?.(waterPaths)){if(d)lanes.push(d);continue}
    if(!d||!/^[ML0-9. -]+$/.test(d))continue;
    if(!roads.has(d)){
@@ -497,9 +503,9 @@
   }
   const layer=root?.GameBridgeFit&&root.GameBridgeBanks&&svg.querySelector?.('#bridge-layer');
   const marked=layer&&root.GameBridgeFit.registered(sites);
-  return {roads,forks,clearance,field,layer,marked,towns,lanes};
+  return {roads,forks,clearance,field,layer,marked,towns,lanes,approaches};
  }
- function paintTrails(svg,{roads,forks,clearance,field,layer,marked,towns,lanes}){
+ function paintTrails(svg,{roads,forks,clearance,field,layer,marked,towns,lanes,approaches}){
   const fitted=[];
   const water=layer&&field&&root.GameBridgeFit.banks(svg.dataset.projection);
   for(const {parts,nodes,directed} of roads.values()){
@@ -543,6 +549,7 @@
    }
   }
   if(layer){
+   trails.push(...approaches);
    const spans=root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,marked,stops);
    return root.GameRoadside?.prepare(svg,trails,spans);
   }

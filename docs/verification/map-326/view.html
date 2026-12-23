@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>航道與港口 · 地圖 3.26</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061916;color:#ffe5ae;font:17px/1.65 Georgia,"Songti TC",serif}
+main{max-width:1160px;margin:auto;padding:12px 18px 28px}
+header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between}
+h1{font-size:clamp(22px,3vw,30px);letter-spacing:.08em;margin:5px 0}a{color:#f5d599}small{font:14px Georgia;color:#c2a369;letter-spacing:.05em}
+button{font:inherit;cursor:pointer;color:inherit;background:transparent;padding:3px 14px;border:1px solid #876b42}
+button:hover,button[aria-pressed=true]{color:#201900;background:#f3d396}section{margin:14px 0;border:1px solid #b49859}
+#scene{position:relative;overflow:hidden;touch-action:pan-y;cursor:ew-resize;--pos:30%}
+img{display:block;max-width:100%;margin:auto}#scene img{width:100%}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#scene::after{content:'';position:absolute;left:var(--pos);top:0;bottom:0;width:2px;background:#ffe19a;box-shadow:0 0 4px #342100}
+input{width:100%;accent-color:#e3bf77;cursor:ew-resize;margin:0}footer label{flex:1;text-align:center}
+
+@media(max-width:650px){body{font-size:15px}main{padding:10px}button{padding:3px 9px}nav{gap:5px}small{display:none}}
+</style>
+<main>
+<header><h1>航道與港口 <small>MAP 3.26</small></h1><a id="play">進入遊戲 ↗</a></header>
+<nav aria-label="選擇對照畫面"></nav>
+<section id="scene"><img id="now" alt="新版"><img id="old" alt="原版"></section>
+<footer><button id="before">原版</button><label>左右拖動分界線<input aria-label="原版顯示比例" type="range" min="0" max="100" value="30"></label><button id="after">新版</button></footer>
+
+</main>
+<script>
+const find=s=>document.querySelector(s),scene=find('#scene'),range=find('input');
+find('#play').href='http://'+location.hostname+':8947/Three-Kingdoms2-King-mainland/#red-fleet';
+function slide(v){range.value=v;scene.style.setProperty('--pos',range.value+'%')}
+range.oninput=()=>slide(range.value);
+find('#before').onclick=()=>slide(100);
+find('#after').onclick=()=>slide(0);
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);scene.onpointermove(e)};
+scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))slide(100*(e.clientX-scene.getBoundingClientRect().left)/scene.clientWidth)};
+for(const [key,title] of Object.entries({pearl:'南海郡',yangtze:'長江口',liaodong:'遼東',badong:'巴東',daifang:'帶方',xin:'右北平',yellow:'黃河'})){
+ const button=document.createElement('button');
+ button.textContent=title;find('nav').append(button);
+ button.onclick=()=>{
+  for(const b of find('nav').children)b.setAttribute('aria-pressed',b===button);
+
+
+  find('#old').src=key+'-before.png';find('#now').src=key+'-after.png';slide(24)
+ };
+}
+find('nav button').click();
+</script>
+</html>

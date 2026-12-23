@@ -1020,6 +1020,8 @@ def main():
               '/map-bridge-banks.js': ('map-bridge-banks.js', 'text/javascript; charset=utf-8'),
               '/map-bridge-fit.js': ('map-bridge-fit.js', 'text/javascript; charset=utf-8'),
               '/map-fort-sites.js': ('map-fort-sites.js', 'text/javascript; charset=utf-8'),
+              '/map-harbour-data.js': ('map-harbour-data.js', 'text/javascript; charset=utf-8'),
+              '/map-harbours.js': ('map-harbours.js', 'text/javascript; charset=utf-8'),
               '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),
               '/map-road-fit.js': ('map-road-fit.js', 'text/javascript; charset=utf-8'),
               '/map-roadside.js': ('map-roadside.js', 'text/javascript; charset=utf-8'),
