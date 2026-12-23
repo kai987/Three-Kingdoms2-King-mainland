@@ -443,7 +443,7 @@
   }
   if(network.painted||!local&&!network.layer)return;
   network.painted=true;
-  paintTrails(svg,network);
+  network.detail=paintTrails(svg,network);
  }
  function roadNetwork(svg){
   const roads=new Map(),decks=new Map();
@@ -521,7 +521,10 @@
     else node.setAttribute('data-trail','');
    }
   }
-  if(layer)root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,marked,stops);
+  if(layer){
+   const spans=root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,marked,stops);
+   return root.GameRoadside?.prepare(svg,trails,spans);
+  }
  }
  // The overview remains visible under slow or missing tiles.
  // A pan within a tile set reuses the tile nodes.
@@ -540,6 +543,7 @@
    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
   }
   if(scale<3.5){
+   networks.get(svg)?.detail?.(scale);
    if(layer.firstChild)layer.replaceChildren();
    return;
   }
@@ -569,9 +573,11 @@
     image.addEventListener('error',()=>image.remove(),{once:true});
     image.setAttribute('href',url+(detailSuffix?'&':'?')+'retry=1');
    },{once:true});
+   image.addEventListener('load',()=>{image.dataset.ready='1'},{once:true});
    image.setAttribute('href',url);
    layer.append(image);
   }
+  networks.get(svg)?.detail?.(scale);
  }
  // A display preference shared by the chooser and the campaign. It must
  // not reconstruct the realm mesh or touch selection, orders or the camera.

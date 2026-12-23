@@ -189,7 +189,7 @@
  // Fitting slopes and aligning bridges can put two formerly separate
  // approaches on top of each other. Work on those final curves. Only
  // compare arms of the SAME surveyed fork, never a nearby crossing.
- function share(strokes,field,wet,forks){
+ function share(strokes,field,wet,forks,observe){
   const exits=new Map(),parts=[],candidates=[],stops=new Set();
   const flip=edges=>edges.slice().reverse().map(({a,c,b})=>({a:b,c,b:a}));
   const at=({a,c,b},t)=>c?mix(mix(a,c,t),mix(c,b,t),t):mix(a,b,t);
@@ -331,17 +331,34 @@
   // The bridge alignment can also produce an exactly repeated head
   // shorter than the minimum length for a shared approach. Lift the pen
   // on the second traversal, including reverse quadratics.
-  const used=new Set();
-  const trails=strokes.map(({d,directed},i)=>{
-   if(directed)return d;
-   let ink='',end;
+  const used=new Set(),paths=[],byStroke=strokes.map(()=>[]);
+  for(const i of strokes.keys()){
+   let path;
    for(const {edges,move} of parts[i]){
-    if(move||!edges.length)end=null;
+    if(move||!edges.length)path=null;
     for(const e of edges){
      const a=keyOf(e.a),b=keyOf(e.b);
      const key=(a<b?a+':'+b:b+':'+a)+(e.c?'Q'+keyOf(e.c):'');
-     if(used.has(key)){end=null;continue}
+     if(used.has(key)){path=null;continue}
      used.add(key);
+     if(!path||path.end!==a){
+      path={edges:[]};
+      paths.push(path);
+      byStroke[i].push(path);
+     }
+     path.edges.push(e);
+     path.end=b;
+    }
+   }
+  }
+  ramps(paths,field,wet,stops,observe,strokes);
+  const trails=strokes.map(({d,directed},i)=>{
+   if(directed)return d;
+   let ink='';
+   for(const path of byStroke[i]){
+    let end;
+    for(const run of path.runs)for(const e of run.edges){
+     const a=keyOf(e.a),b=keyOf(e.b);
      if(a!==end)ink+='M'+a;
      ink+=e.c?'Q'+keyOf(e.c)+' '+b:'L'+b;
      end=b;
@@ -350,6 +367,228 @@
    return ink||d.split(/[LQ]/,1)[0];
   });
   return {trails,stops};
+ }
+ // Once bridge alignment and long approaches have been shared, short
+ // fan-outs can remain on either side of the new forks. Index the actual
+ // strokes once. Never cut through a pen lift, a junction or a one-way.
+ function ramps(paths,field,wet,stops,observe,strokes){
+  const points=new Map(),exits=new Map(),offers=[];
+  function mark(p,stop){
+   const key=p.join();
+   const count=points.get(key)||0;
+   points.set(key,stop?Infinity:count+1);
+   return key;
+  }
+  const oneWay=[];
+  for(const {d,directed} of strokes)if(directed){
+   let a;
+   for(const [,op,coords] of d.matchAll(/([MLQ])([^MLQ]+)/g)){
+    const values=coords.split(' ').map(Number),b=values.slice(-2);
+    if(op!=='M')oneWay.push({a,c:op==='Q'?values.slice(0,2):null,b});
+    mark(b,true);
+    a=b;
+   }
+  }
+  for(const {edges} of paths){
+   for(const [i,e] of edges.entries()){
+    e.start=mark(e.a,!i);
+    e.end=mark(e.b,i===edges.length-1);
+   }
+  }
+  const flip=edges=>edges.slice().reverse().map(({a,c,b})=>({a:b,c,b:a}));
+  const round=p=>p.map(v=>Math.round(v*1000)/1000);
+  const angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
+  const delta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+  const entry=e=>angle(e.a,e.c||e.b),exit=e=>angle(e.c||e.a,e.b);
+  const at=({a,c,b},t)=>c?mix(mix(a,c,t),mix(c,b,t),t):mix(a,b,t);
+  const rad=Math.PI/180;
+  for(const path of paths){
+   const {edges}=path;
+   path.runs=[];
+   for(let i=0,j=0;j<edges.length;j++){
+    if(points.get(edges[j].end)===2)continue;
+    const run={edges:edges.slice(i,j+1)};
+    path.runs.push(run);
+    const start=edges[i].start,end=edges[j].end;
+    i=j+1;
+    if(start===end)continue;
+    for(const key of [start,end]){
+     const reverse=key===end;
+     if(!exits.has(key))exits.set(key,[]);
+     exits.get(key).push({run,reverse,heading:reverse?exit(edges[j])+Math.PI:entry(run.edges[0])});
+    }
+   }
+  }
+  // Compare at equal distances even if one arm has more survey knots.
+  function walk(arm){
+   if(arm.steps)return arm.steps;
+   const edges=arm.reverse?flip(arm.run.edges):arm.run.edges;
+   const samples=[edges[0].a],knots=[0];
+   let length=0,a=samples[0];
+   for(const e of edges){
+    const count=e.c?4:1;
+    for(let j=1;j<=count;j++){
+     const b=j===count?e.b:at(e,j/count),step=distance(a,b);
+     while(samples.length*.25<=length+step&&step>0)
+      samples.push(mix(a,b,(samples.length*.25-length)/step));
+     length+=step;
+     a=b;
+    }
+    knots.push(length);
+    if(length>42)break;
+   }
+   return arm.steps={edges,knots,samples};
+  }
+  function land(a,b){
+   const gap=distance(a,b);
+   if(wet(...a)||wet(...b))return false;
+   if(gap<.1)return true;
+   const ceiling=Math.max(field.cost(a),field.cost(b))+.95;
+   for(let i=1;i<gap*6;i++){
+    const q=mix(a,b,i/(gap*6));
+    if(wet(...q)||field.cost(q)>ceiling)return false;
+   }
+   return field.corridor(a,b)||!!(field.water(a)||field.water(b));
+  }
+  // Permit two approaches to use the same bridge only if both enter
+  // and leave the same strip of water. A glance along a bank, a pier
+  // and an island between two channels are not shared crossings.
+  function crossing(x,y,k,limit){
+   const begin=k;
+   let common=0;
+   while(k<limit){
+    const p=x[k],q=y[k],u=wet(...p),v=wet(...q);
+    if(!u&&!v)break;
+    if(distance(p,q)>1.5)return begin;
+    if(u&&v){
+     if(![.2,.4,.6,.8].every(t=>wet(...mix(p,q,t))))return begin;
+     common++;
+    }else if(!common&&k-begin>=3)return begin;
+    k++;
+   }
+   return common>=3&&k-begin-common<=6&&k<limit?k:begin;
+  }
+  // The inner controls flank their exact midpoint. This gives both
+  // quadratics one common tangent, with a shallow take-off and an exit
+  // tangent to the remaining branch. Reject hooks and sharp returns.
+  function bend(p,heading,forward,q,tail){
+   const len=distance(p,q),axis=angle(p,q);
+   if(len<2.2||Math.abs(delta(axis,heading))>51*rad||Math.abs(delta(tail,axis))>47*rad)return;
+   const turn=heading+Math.max(-23*rad,Math.min(23*rad,delta(axis,heading)));
+   if(Math.abs(delta(turn,forward))>24*rad)return;
+   const shift=(p,b,f)=>round([p[0]+Math.cos(b)*len*f,p[1]+Math.sin(b)*len*f]);
+   const c=shift(p,turn,.24),d=shift(q,tail,-.24),m=round(mix(c,d,.5));
+   if(Math.abs(delta(angle(c,d),turn))>46*rad||Math.abs(delta(angle(c,d),tail))>46*rad)return;
+   return [{a:p,c,b:m},{a:m,c:d,b:q}];
+  }
+  // A shallow tangent is not enough when an approach doubles back.
+  // Search only the cells intersected by the two new quadratics.
+  const grid=new Map();
+  function cells(e){
+   const {a,b}=e,c=e.c||a;
+   const result=[];
+   for(let x=Math.floor(Math.min(a[0],b[0],c[0])/8);x<=Math.max(a[0],b[0],c[0])/8;x++)
+    for(let y=Math.floor(Math.min(a[1],b[1],c[1])/8);y<=Math.max(a[1],b[1],c[1])/8;y++)
+     result.push(x+y*1024);
+   return result;
+  }
+  function index(e){
+   for(const cell of cells(e)){
+    if(!grid.has(cell))grid.set(cell,[]);
+    grid.get(cell).push(e);
+   }
+  }
+  oneWay.forEach(index);
+  for(const path of paths)for(const e of path.edges)index(e);
+  const side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+  function pointsOn(e){
+   if(!e.poly)e.poly=e.c?[e.a,...Array.from({length:15},(_,i)=>at(e,(i+1)/16)),e.b]:[e.a,e.b];
+   return e.poly;
+  }
+  function crosses(ramp,removed){
+   for(const e of ramp){
+    const v=pointsOn(e);
+    for(const key of cells(e))for(const other of grid.get(key)||[]){
+     if(removed.has(other))continue;
+     const w=pointsOn(other);
+     for(let i=1;i<v.length;i++){
+      const a=v[i-1],b=v[i];
+      for(let j=1;j<w.length;j++){
+       const p=w[j-1],q=w[j];
+       if(side(a,b,p)*side(a,b,q)<-1e-15&&side(p,q,a)*side(p,q,b)<-1e-15)return true;
+      }
+     }
+    }
+   }
+   return false;
+  }
+  function propose(main,branch,reach){
+   const a=walk(main),b=walk(branch);
+   for(let i=a.knots.length-2;i>0;i--){
+    const s=a.knots[i];
+    if(s>reach||s<1.9)continue;
+    const p=a.edges[i].a;
+    if(!land(p,b.samples[Math.round(s*4)]))continue;
+    for(let j=1;j<b.knots.length-1;j++){
+     const end=b.knots[j];
+     if(end<s+2.25)continue;
+     if(end>s+8)break;
+     const q=b.edges[j].a;
+     const ramp=bend(p,exit(a.edges[i-1]),entry(a.edges[i]),q,entry(b.edges[j]));
+     if(!ramp)continue;
+     const saved=end-ramp.reduce((sum,e)=>sum+distance(e.a,e.c)+distance(e.c,e.b),0);
+     if(saved<1.55)continue;
+     const count=Math.ceil((end-s)*10);
+     let safe=true;
+     for(let k=0;k<=count;k++){
+      const t=k/count,x=t<.5?at(ramp[0],2*t):at(ramp[1],2*t-1);
+      const y=b.samples[Math.round((s+(end-s)*t)*4)];
+      if(!y||distance(x,y)>2.6||field.cost(x)>field.cost(y)+.95||!land(x,y)){safe=false;break}
+     }
+     if(!safe)continue;
+     const removed=new Set(branch.reverse?branch.run.edges.slice(-j):branch.run.edges.slice(0,j));
+     if(!crosses(ramp,removed))return {main,branch,saved,p,ramp,removed,rest:[...ramp,...b.edges.slice(j)]};
+    }
+   }
+  }
+  for(const [key,arms] of exits){
+   if(arms.length<3)continue;
+   for(let i=0;i<arms.length;i++)for(let j=i+1;j<arms.length;j++){
+    const a=arms[i],b=arms[j];
+    if(Math.abs(delta(a.heading,b.heading))>39*rad)continue;
+    const x=walk(a).samples,y=walk(b).samples;
+    const limit=Math.min(128,x.length,y.length);
+    let k=0;
+    while(k<limit){
+     if(distance(x[k],y[k])>Math.min(2.2,.25+.45*k/4))break;
+     if(land(x[k],y[k])){k++;continue}
+     const next=crossing(x,y,k,limit);
+     if(next===k)break;
+     k=next;
+    }
+    if(k<16)continue;
+    for(const proposal of [propose(a,b,(k-1)/4),propose(b,a,(k-1)/4)]){
+     if(proposal)offers.push(proposal);
+    }
+   }
+  }
+  offers.sort((a,b)=>b.saved-a.saved);
+  const taken=new Set();
+  for(const {main,branch,p,ramp,removed,rest} of offers){
+   if(main.run.cut||branch.run.cut||branch.run.host||taken.has(p))continue;
+   if(crosses(ramp,removed))continue;
+   ramp.forEach(index);
+   main.run.host=true;
+   branch.run.cut=true;
+   taken.add(p);
+   const start=walk(main).edges[0].a;
+   stops.add(start.join());
+   branch.run.edges=branch.reverse?flip(rest):rest;
+   if(observe){
+    const curve=({a,c,b})=>({a,c,b});
+    observe({start,ramp:ramp.map(curve),from:curve(walk(main).edges[0]),other:curve(walk(branch).edges[0])});
+   }
+  }
  }
  const api={survey,fit,share};
  root.GameRoadFit=api;

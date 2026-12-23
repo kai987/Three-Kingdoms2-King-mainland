@@ -1,0 +1,96 @@
+--- accepted
++++ trial
+@@ -335 +335 @@
+-  for(const i of strokes.keys()){
++  for(const [i,{directed}] of strokes.entries()){
+@@ -345 +345 @@
+-      path={edges:[]};
++      path={edges:[],directed};
+@@ -382 +381,0 @@
+-  const oneWay=[];
+@@ -384,9 +383,4 @@
+-   let a;
+-   for(const [,op,coords] of d.matchAll(/([MLQ])([^MLQ]+)/g)){
+-    const values=coords.split(' ').map(Number),b=values.slice(-2);
+-    if(op!=='M')oneWay.push({a,c:op==='Q'?values.slice(0,2):null,b});
+-    mark(b,true);
+-    a=b;
+-   }
+-  }
+-  for(const {edges} of paths){
++   for(const [,coords] of d.matchAll(/[MLQ]([^MLQ]+)/g))
++    mark(coords.split(' ').slice(-2).map(Number),true);
++  }
++  for(const {edges,directed} of paths){
+@@ -394,2 +388,2 @@
+-    e.start=mark(e.a,!i);
+-    e.end=mark(e.b,i===edges.length-1);
++    e.start=mark(e.a,directed||!i);
++    e.end=mark(e.b,directed||i===edges.length-1);
+@@ -405,0 +400 @@
++   if(path.directed)continue;
+@@ -484,41 +478,0 @@
+-  // A shallow tangent is not enough when an approach doubles back.
+-  // Search only the cells intersected by the two new quadratics.
+-  const grid=new Map();
+-  function cells(e){
+-   const {a,b}=e,c=e.c||a;
+-   const result=[];
+-   for(let x=Math.floor(Math.min(a[0],b[0],c[0])/8);x<=Math.max(a[0],b[0],c[0])/8;x++)
+-    for(let y=Math.floor(Math.min(a[1],b[1],c[1])/8);y<=Math.max(a[1],b[1],c[1])/8;y++)
+-     result.push(x+y*1024);
+-   return result;
+-  }
+-  function index(e){
+-   for(const cell of cells(e)){
+-    if(!grid.has(cell))grid.set(cell,[]);
+-    grid.get(cell).push(e);
+-   }
+-  }
+-  oneWay.forEach(index);
+-  for(const path of paths)for(const e of path.edges)index(e);
+-  const side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+-  function pointsOn(e){
+-   if(!e.poly)e.poly=e.c?[e.a,...Array.from({length:15},(_,i)=>at(e,(i+1)/16)),e.b]:[e.a,e.b];
+-   return e.poly;
+-  }
+-  function crosses(ramp,removed){
+-   for(const e of ramp){
+-    const v=pointsOn(e);
+-    for(const key of cells(e))for(const other of grid.get(key)||[]){
+-     if(removed.has(other))continue;
+-     const w=pointsOn(other);
+-     for(let i=1;i<v.length;i++){
+-      const a=v[i-1],b=v[i];
+-      for(let j=1;j<w.length;j++){
+-       const p=w[j-1],q=w[j];
+-       if(side(a,b,p)*side(a,b,q)<-1e-15&&side(p,q,a)*side(p,q,b)<-1e-15)return true;
+-      }
+-     }
+-    }
+-   }
+-   return false;
+-  }
+@@ -529 +483 @@
+-    if(s>reach||s<1.9)continue;
++    if(s>reach||s<2.2)continue;
+@@ -540 +494 @@
+-     if(saved<1.55)continue;
++     if(saved<1.8)continue;
+@@ -548,3 +502 @@
+-     if(!safe)continue;
+-     const removed=new Set(branch.reverse?branch.run.edges.slice(-j):branch.run.edges.slice(0,j));
+-     if(!crosses(ramp,removed))return {main,branch,saved,p,ramp,removed,rest:[...ramp,...b.edges.slice(j)]};
++     if(safe)return {main,branch,saved,p,ramp,rest:[...ramp,...b.edges.slice(j)]};
+@@ -577 +529 @@
+-  for(const {main,branch,p,ramp,removed,rest} of offers){
++  for(const {main,branch,p,ramp,rest} of offers){
+@@ -579,2 +530,0 @@
+-   if(crosses(ramp,removed))continue;
+-   ramp.forEach(index);
+@@ -587,4 +537 @@
+-   if(observe){
+-    const curve=({a,c,b})=>({a,c,b});
+-    observe({start,ramp:ramp.map(curve),from:curve(walk(main).edges[0]),other:curve(walk(branch).edges[0])});
+-   }
++   observe?.({start,ramp,from:walk(main).edges[0],other:walk(branch).edges[0]});

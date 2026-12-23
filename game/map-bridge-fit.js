@@ -472,8 +472,22 @@
    path.setAttribute('d',line);
    group.append(path);
   }
+  // Short stone sills sit inside the surveyed footprint, so the deck
+  // never grows further inland. Keep them out of the strategic register.
+  const feet=[];
+  for(const span of spans){
+   for(const [p,q] of [[span[0],span[1]],[span.at(-1),span.at(-2)]]){
+    const len=distance(p,q);
+    if(len>.5)feet.push('M'+pair(p)+'L'+pair(lerp(p,q,.18/len)));
+   }
+  }
+  const sill=layer.ownerDocument.createElementNS(layer.namespaceURI,'path');
+  sill.setAttribute('class','span-footings');
+  sill.setAttribute('d',feet.join(''));
+  group.append(sill);
   layer.append(group);
   layer.setAttribute('data-fitted','');
+  return spans;
  }
  const api={banks,align,registered,survey,paint};
  root.GameBridgeFit=api;

@@ -1,0 +1,131 @@
+--- accepted
++++ trial
+@@ -335 +335 @@
+-  for(const i of strokes.keys()){
++  for(const [i,{directed}] of strokes.entries()){
+@@ -345 +345 @@
+-      path={edges:[]};
++      path={edges:[],directed};
+@@ -354 +354 @@
+-  ramps(paths,field,wet,stops,observe,strokes);
++  ramps(paths,field,wet,stops,observe);
+@@ -374 +374 @@
+- function ramps(paths,field,wet,stops,observe,strokes){
++ function ramps(paths,field,wet,stops,observe){
+@@ -382,11 +382 @@
+-  const oneWay=[];
+-  for(const {d,directed} of strokes)if(directed){
+-   let a;
+-   for(const [,op,coords] of d.matchAll(/([MLQ])([^MLQ]+)/g)){
+-    const values=coords.split(' ').map(Number),b=values.slice(-2);
+-    if(op!=='M')oneWay.push({a,c:op==='Q'?values.slice(0,2):null,b});
+-    mark(b,true);
+-    a=b;
+-   }
+-  }
+-  for(const {edges} of paths){
++  for(const {edges,directed} of paths){
+@@ -394,2 +384,2 @@
+-    e.start=mark(e.a,!i);
+-    e.end=mark(e.b,i===edges.length-1);
++    e.start=mark(e.a,directed||!i);
++    e.end=mark(e.b,directed||i===edges.length-1);
+@@ -405,0 +396 @@
++   if(path.directed)continue;
+@@ -453,18 +443,0 @@
+-  // Permit two approaches to use the same bridge only if both enter
+-  // and leave the same strip of water. A glance along a bank, a pier
+-  // and an island between two channels are not shared crossings.
+-  function crossing(x,y,k,limit){
+-   const begin=k;
+-   let common=0;
+-   while(k<limit){
+-    const p=x[k],q=y[k],u=wet(...p),v=wet(...q);
+-    if(!u&&!v)break;
+-    if(distance(p,q)>1.5)return begin;
+-    if(u&&v){
+-     if(![.2,.4,.6,.8].every(t=>wet(...mix(p,q,t))))return begin;
+-     common++;
+-    }else if(!common&&k-begin>=3)return begin;
+-    k++;
+-   }
+-   return common>=3&&k-begin-common<=6&&k<limit?k:begin;
+-  }
+@@ -484,41 +456,0 @@
+-  // A shallow tangent is not enough when an approach doubles back.
+-  // Search only the cells intersected by the two new quadratics.
+-  const grid=new Map();
+-  function cells(e){
+-   const {a,b}=e,c=e.c||a;
+-   const result=[];
+-   for(let x=Math.floor(Math.min(a[0],b[0],c[0])/8);x<=Math.max(a[0],b[0],c[0])/8;x++)
+-    for(let y=Math.floor(Math.min(a[1],b[1],c[1])/8);y<=Math.max(a[1],b[1],c[1])/8;y++)
+-     result.push(x+y*1024);
+-   return result;
+-  }
+-  function index(e){
+-   for(const cell of cells(e)){
+-    if(!grid.has(cell))grid.set(cell,[]);
+-    grid.get(cell).push(e);
+-   }
+-  }
+-  oneWay.forEach(index);
+-  for(const path of paths)for(const e of path.edges)index(e);
+-  const side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+-  function pointsOn(e){
+-   if(!e.poly)e.poly=e.c?[e.a,...Array.from({length:15},(_,i)=>at(e,(i+1)/16)),e.b]:[e.a,e.b];
+-   return e.poly;
+-  }
+-  function crosses(ramp,removed){
+-   for(const e of ramp){
+-    const v=pointsOn(e);
+-    for(const key of cells(e))for(const other of grid.get(key)||[]){
+-     if(removed.has(other))continue;
+-     const w=pointsOn(other);
+-     for(let i=1;i<v.length;i++){
+-      const a=v[i-1],b=v[i];
+-      for(let j=1;j<w.length;j++){
+-       const p=w[j-1],q=w[j];
+-       if(side(a,b,p)*side(a,b,q)<-1e-15&&side(p,q,a)*side(p,q,b)<-1e-15)return true;
+-      }
+-     }
+-    }
+-   }
+-   return false;
+-  }
+@@ -529 +461 @@
+-    if(s>reach||s<1.9)continue;
++    if(s>reach||s<2.2)continue;
+@@ -531 +462,0 @@
+-    if(!land(p,b.samples[Math.round(s*4)]))continue;
+@@ -540 +471 @@
+-     if(saved<1.55)continue;
++     if(saved<1.8)continue;
+@@ -548,3 +479 @@
+-     if(!safe)continue;
+-     const removed=new Set(branch.reverse?branch.run.edges.slice(-j):branch.run.edges.slice(0,j));
+-     if(!crosses(ramp,removed))return {main,branch,saved,p,ramp,removed,rest:[...ramp,...b.edges.slice(j)]};
++     if(safe)return {main,branch,saved,p,ramp,rest:[...ramp,...b.edges.slice(j)]};
+@@ -560 +488,0 @@
+-    const limit=Math.min(128,x.length,y.length);
+@@ -562,6 +490,2 @@
+-    while(k<limit){
+-     if(distance(x[k],y[k])>Math.min(2.2,.25+.45*k/4))break;
+-     if(land(x[k],y[k])){k++;continue}
+-     const next=crossing(x,y,k,limit);
+-     if(next===k)break;
+-     k=next;
++    for(;k<Math.min(128,x.length,y.length);k++){
++     if(distance(x[k],y[k])>Math.min(2.2,.25+.45*k/4)||!land(x[k],y[k]))break;
+@@ -577 +501 @@
+-  for(const {main,branch,p,ramp,removed,rest} of offers){
++  for(const {main,branch,p,ramp,rest} of offers){
+@@ -579,2 +502,0 @@
+-   if(crosses(ramp,removed))continue;
+-   ramp.forEach(index);
+@@ -587,4 +509 @@
+-   if(observe){
+-    const curve=({a,c,b})=>({a,c,b});
+-    observe({start,ramp:ramp.map(curve),from:curve(walk(main).edges[0]),other:curve(walk(branch).edges[0])});
+-   }
++   observe?.({start,ramp,from:walk(main).edges[0],other:walk(branch).edges[0]});

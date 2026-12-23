@@ -1022,6 +1022,7 @@ def main():
               '/map-fort-sites.js': ('map-fort-sites.js', 'text/javascript; charset=utf-8'),
               '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),
               '/map-road-fit.js': ('map-road-fit.js', 'text/javascript; charset=utf-8'),
+              '/map-roadside.js': ('map-roadside.js', 'text/javascript; charset=utf-8'),
               '/map-landscape.js': ('map-landscape.js', 'text/javascript; charset=utf-8'),
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),
               '/map-military.js': ('map-military.js', 'text/javascript; charset=utf-8'),

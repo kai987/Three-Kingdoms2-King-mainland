@@ -1394,12 +1394,21 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 /* The register keeps route IDs and the original approach protection.
    Paint only the decks surveyed on the currently displayed road stroke. */
 #bridge-layer[data-fitted] .bridge-register{display:none}
+#roadside-detail image{image-rendering:auto}
+#stage[data-network=true] #roadside-detail,#world-map[data-districts] #roadside-detail{display:none}
+#stage:is([data-topic=army],[data-topic=people],[data-topic=grain]) #roadside-detail{opacity:.45}
 #world-map [data-trail]{d:var(--trail)}
 #bridge-layer{
  & .span-shadow{stroke:#14201a;opacity:.36;stroke-width:var(--bridge-width);transform:translate(.07px,.13px)}
  & .span-rail{stroke:#503722;stroke-width:var(--bridge-width)}
  & .span-timber{stroke:#8f6037;stroke-width:calc(var(--bridge-width)*.84)}
  & .span-boards{stroke:#d2ae76;stroke-width:calc(var(--bridge-width)*.72);stroke-dasharray:.21 .045}
+}
+#bridge-layer .span-footings{display:none}
+#stage:not([data-network=true]) #world-map[data-range=local] #bridge-layer{
+ & .span-footings{display:inline;stroke:#53432e;stroke-width:calc(var(--bridge-width)*1.13);opacity:.86}
+ & .span-rail{stroke:#50351c}
+ & .span-boards{stroke:#cfab72;stroke-dasharray:.17 .055 .21 .04 .18 .055}
 }
 #stage[data-network=true] #bridge-layer{
  & .span-rail{stroke:#51371e}
