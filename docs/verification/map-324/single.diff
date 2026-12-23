@@ -1,0 +1,46 @@
+@@ -1792,3 +1792,2 @@
+-    if(!city||!west)return;
+-    const east=junction(city,-4,-6,1.5),bend=junction(city,-4.8,-13,1.2);
+-    const fork=north?junction(city,-8,-7,1.5):bend;
++    if(!city||!north||!west)return;
++    const east=junction(city,-4,-6,1.5),fork=junction(city,-8,-7,1.5);
+@@ -1798,4 +1797 @@
+-    const via=bend&&bend!==fork&&live(bend).length===3&&!bend.town;
+-    const loop=to(via?bend:east);
+-    const up=north?to(north):from.find(r=>r.points.at(-1).p[1]<city.p[1]-42);
+-    const left=to(west)||from.find(r=>distance(r.points.at(-1).p,west.p)<4);
++    const loop=to(east),up=to(north),left=to(west);
+@@ -1803,2 +1799,2 @@
+-    if(!loop||!up||!left||!south||new Set([loop,up,left]).size!==3)return;
+-    const high=nearest(up.points,aim(east,.4,north?-7.5:-8.7)),low=nearest(left.points,aim(city,-10.3,-6));
++    if(!loop||!up||!left||!south)return;
++    const high=nearest(up.points,aim(east,.4,-7.5)),low=nearest(left.points,aim(fork,-2.4,1.5));
+@@ -1809,12 +1804,0 @@
+-    // Some later openings keep a second road to the northern pass.
+-    // Bring its upper arm into Dongguan before removing the lower loop.
+-    let pass;
+-    if(via){
+-     const extra=arms(bend),down=extra.find(r=>r.points.at(-1)===east);
+-     const ridge=extra.find(r=>r.points.at(-1).p[1]<north.p[1]-18);
+-     if(!down||!ridge)return;
+-     const point=nearest(ridge.points,aim(north,-3,1.3));
+-     for(const e of [...down.path,...head(ridge,point)])cut.add(e);
+-     pass=plan('langya-pass',bend,point,north,point,[[-.62,1.42],[-.25,1.38]],cut,ridge.path[0].i);
+-     if(!pass)return;
+-    }
+@@ -1826,2 +1810 @@
+-    const toward=round([landing[0]+2.2,landing[1]-.65]);
+-    if(vertices.has(landing.join())||!clearArc(landing,toward,city.p,.34))return;
++    if(vertices.has(landing.join())||!clearArc(landing,spur.c,city.p,.34))return;
+@@ -1830,3 +1813,3 @@
+-    const right=plan('langya-east',fork,high,east,high,[[.84,-.05],[.73,-.12]],cut,up.path[0].i);
+-    const lower=plan('langya-west',fork,low,low,bank,[[-.46,-1.32],[-.33,-1.22]],cut,left.path[0].i);
+-    if(right&&lower){right();lower();pass?.();spur.c=toward;spur.poly=null;span.split=spur.split=true}
++    const right=plan('langya-east',fork,high,east,high,[[.21,-.05],[.32,-.12],[.1,0]],cut,up.path[0].i);
++    const lower=plan('langya-west',fork,low,low,bank,[[-.55,-.86],[-.33,-.95],[-.5,-1.15]],cut,left.path[0].i);
++    if(right&&lower){right();lower();span.split=spur.split=true}
+@@ -1854,2 +1837,2 @@
+-    const top=plan('yidu-north',fork,tip,tee,tip,[[1.32,.38,.21],[1.23,.38,.24]],cut,up.path[j].i);
+-    const right=plan('yidu-east',fork,east,tee,east,[[-.98,-.28,.21],[-1.04,-.31,.25]],cut,out.path[0].i);
++    const top=plan('yidu-north',fork,tip,tee,tip,[[1.04,.38],[.85,.38]],cut,up.path[j].i);
++    const right=plan('yidu-east',fork,east,tee,east,[[-.74,-.28],[-.65,-.31]],cut,out.path[0].i);

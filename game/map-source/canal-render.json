@@ -3,7 +3,7 @@
   "inputs": {
     "map-canal-data.js": "6c6f1ecfd39f19541f8b41c1d63c7df2620446c656b9e3bd0de2a12e3ebaa322",
     "project-map.js": "f83ae77631de27c07dfba497f0b79c1bf42526bc2ee7a09790b3ed41bfe1b38c",
-    "render_canals.cjs": "7c29abf8360cef46c4e9cb315b5612678c1e108da4ca040976b15e5ddb078f80",
+    "render_canals.cjs": "69cc3449cba15d5e0e02be26197ff9ece7492479fd7bbfbdad144d9764eba962",
     "render_extent.cjs": "40369988123ff3aa1af58ab5c3f719e70c713fc4695c82848659f057b2114160",
     "render_regional_map.cjs": "7e402d04c19f5fb2f234aea1faf3d107d91168ebe074782dd9060e9be9f35ef6",
     "map-extent.js": "0766f106de7cf8e67b5facdf6308cd281cd5dbfac937d92fe004ea73a7b832f4",
@@ -18,8 +18,8 @@
     "map-source/riparian.png": "6b6a2756d1effacfa6dcdf0caeb3557435f3f7b4c20466657cecdce330e0ddff"
   },
   "outputs": {
-    "assets/map-canals/xin-eqc.webp": "7db5256801b89b97113cdce20fea686938e834a4cdafd4774d2e12a867aca12c",
-    "assets/map-canals/xin-laea.webp": "d58c9b7dbb1bf5c53658bc60412cc40e49a6e611860b39d8add2eb813ad073e0",
+    "assets/map-canals/xin-eqc.webp": "13d1c321dc73c0841982349ccdfbca18931c98c2cf97bfcb2e8731a7997dc4cf",
+    "assets/map-canals/xin-laea.webp": "bda742654224213c880c11c31ebcdede7b37f5017034a113043b5bb953874edd",
     "assets/map-canals/li-eqc.webp": "9745bef725603f13566201513d30d7dc11beca178be546f2abaa68eaac040b38",
     "assets/map-canals/li-laea.webp": "e3bf64519c2d50bb38092ca919b657e9dfd22cf55b9e376e439385a6069de594",
     "assets/map-canals/jia-eqc.webp": "8e7fb1c2f1f0ee9f3c3dd7d688d9cbb50dd7d22e4f19e8535076556621a5466e",
@@ -38,6 +38,6 @@
     "assets/map-canals/huaiyang-laea.webp": "8a3cbca0684392239a87987ffa5037eedb5f7da7435166a3bd20fa156f5f3e38",
     "assets/map-canals/pogang-eqc.webp": "ed881f842517462120d01d08f2746c26cff8d5ec3996413a3ca345a4501bf06c",
     "assets/map-canals/pogang-laea.webp": "381f2c7de5439d1e43554c9a02fc23c485049118b47e92855bfdd9de8ef60d05",
-    "map-canal-art.js": "ca9e9dee5205bf92b171e8e970c34410279f54dc9fb312eb5688489b1a0fb706"
+    "map-canal-art.js": "6cbfe00a2638030b87056eaedab203fd1e19673633805e5fc7b94a7fcc04307a"
   }
 }

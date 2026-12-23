@@ -1710,32 +1710,41 @@
     const cut=run.path.slice(Math.min(x,y),Math.max(x,y));
     const removed=new Set(cut);
     if(!reaches(u,a,removed)||!reaches(v,b,removed))return;
+    const draw=plan(name,u,v,a,b,bends,removed,cut[0].i);
+    if(!draw)return;
+    draw();
+    return true;
+   }
+   function plan(name,u,v,a,b,bends,removed,i){
     const d=distance(a.p,b.p),h=direction(a.p,b.p);
-    for(const [start,end] of bends){
-     const c=round(aim(a,d*.32*Math.cos(h+start),d*.32*Math.sin(h+start)));
-     const f=round(aim(b,-d*.32*Math.cos(h+end),-d*.32*Math.sin(h+end)));
+    for(const [start,end,arm=.32] of bends){
+     const c=round(aim(a,d*arm*Math.cos(h+start),d*arm*Math.sin(h+start)));
+     const f=round(aim(b,-d*arm*Math.cos(h+end),-d*arm*Math.sin(h+end)));
      const p=round(mix(c,f,.5));
      const pair=[{a:a.p,c,b:p},{a:p,c:f,b:b.p}];
+     if(name==='fork'&&pair.some(e=>field.cost(e.c)>Math.max(field.cost(a.p),field.cost(b.p))+2))continue;
      if(vertices.has(p.join())||pair.some(e=>!clearArc(e.a,e.c,e.b,.34))||intersects(pair,removed))continue;
-     for(const e of removed)e.keep=false;
-     const mid={p,adj:[]},i=cut[0].i;
-     for(const e of [{a,b:mid,c},{a:mid,b,c:f}]){
-      Object.assign(e,{i,keep:true,split:true,rebend:true});
-      e.a.adj.push(e);e.b.adj.push(e);parts[i].push(e);edges.push(e);
-     }
-     if(inspect)inspect({kind:'approach',name,start:u.p,end:v.p,pair});
-     return true;
+     return ()=>{
+      for(const e of removed)e.keep=false;
+      const mid={p,adj:[]};
+      for(const e of [{a,b:mid,c},{a:mid,b,c:f}]){
+       Object.assign(e,{i,keep:true,split:true,rebend:true});
+       e.a.adj.push(e);e.b.adj.push(e);parts[i].push(e);edges.push(e);
+      }
+      if(inspect)inspect({kind:'approach',name,start:u.p,end:v.p,pair});
+     };
     }
    }
    // After removing a bypass the surviving roads may now run together
    // well beyond the old junction. Walk through retired junctions, but
-   // stop at live branches, castles, bridges and one-way roads.
-   function lead(start,e){
+   // stop at live branches, castles and one-way roads. An explicit
+   // comparison across banks may follow an existing bridge.
+   function lead(start,e,across=false){
     const path=[],points=[start];
     let v=start,len=0;
-    while(e&&!directed.has(e.i)&&!e.rebend&&len<42){
+    while(e&&!directed.has(e.i)&&(across||!e.rebend)&&len<(across?52:42)){
      const w=other(e,v);
-     if(w===start||wet(...w.p)||wet(...mix(v.p,w.p,.5)))break;
+     if(w===start||!across&&(wet(...w.p)||wet(...mix(v.p,w.p,.5))))break;
      path.push(e);points.push(w);len+=distance(v.p,w.p);
      const out=live(w);
      if(w.town||out.length!==2)break;
@@ -1775,6 +1784,165 @@
      if(converge(v,l,r)||converge(v,r,l))break;
     }
    }
+   // At Langya two old tees joined the east and west bank twice
+   // above a third crossing. Keep the southern deck, join both roads
+   // back on their own bank. Commit only if BOTH approaches are safe.
+   function valley(){
+    const city=gates.get('langya'),north=gates.get('dongguan'),west=gates.get('taishan');
+    if(!city||!west)return;
+    const east=junction(city,-4,-6,1.5),bend=junction(city,-4.8,-13,1.2);
+    const fork=north?junction(city,-8,-7,1.5):bend;
+    if(!east||!fork||east.town||fork.town||live(east).length!==3||live(fork).length!==3)return;
+    const arms=v=>live(v).map(e=>lead(v,e,true));
+    const from=arms(fork),to=v=>from.find(r=>r.points.at(-1)===v);
+    const via=bend&&bend!==fork&&live(bend).length===3&&!bend.town;
+    const loop=to(via?bend:east);
+    const up=north?to(north):from.find(r=>r.points.at(-1).p[1]<city.p[1]-42);
+    const left=to(west)||from.find(r=>distance(r.points.at(-1).p,west.p)<4);
+    const south=arms(east).find(r=>r.points.at(-1).p[1]>city.p[1]+10);
+    if(!loop||!up||!left||!south||new Set([loop,up,left]).size!==3)return;
+    const high=nearest(up.points,aim(east,.4,north?-7.5:-8.7)),low=nearest(left.points,aim(city,-10.3,-6));
+    const bank=nearest(south.points,aim(east,-3,3.3));
+    const head=(r,v)=>r.path.slice(0,r.points.indexOf(v));
+    const cut=new Set([...loop.path,...head(up,high),...head(left,low)]);
+    if(![high,low,bank].every(v=>v!==fork&&v!==east)||!reaches(bank,east,cut))return;
+    // Some later openings keep a second road to the northern pass.
+    // Bring its upper arm into Dongguan before removing the lower loop.
+    let pass;
+    if(via){
+     const extra=arms(bend),down=extra.find(r=>r.points.at(-1)===east);
+     const ridge=extra.find(r=>r.points.at(-1).p[1]<north.p[1]-18);
+     if(!down||!ridge)return;
+     const point=nearest(ridge.points,aim(north,-3,1.3));
+     for(const e of [...down.path,...head(ridge,point)])cut.add(e);
+     pass=plan('langya-pass',bend,point,north,point,[[-.62,1.42],[-.25,1.38]],cut,ridge.path[0].i);
+     if(!pass)return;
+    }
+    // The old junction sits on the waterline. Extend the existing
+    // straight bridge approach inland, then turn north on dry ground.
+    const span=south.path[0],spur=live(east).find(e=>other(e,east)===city);
+    if(span.c||!spur?.c||directed.has(spur.i))return;
+    const old=east.p,landing=round(mix(old,south.points[1].p,-.52));
+    const toward=round([landing[0]+2.2,landing[1]-.65]);
+    if(vertices.has(landing.join())||!clearArc(landing,toward,city.p,.34))return;
+    east.p=landing;
+    span.poly=spur.poly=null;
+    const right=plan('langya-east',fork,high,east,high,[[.84,-.05],[.73,-.12]],cut,up.path[0].i);
+    const lower=plan('langya-west',fork,low,low,bank,[[-.46,-1.32],[-.33,-1.22]],cut,left.path[0].i);
+    if(right&&lower){right();lower();pass?.();spur.c=toward;spur.poly=null;span.split=spur.split=true}
+    else{east.p=old;span.poly=spur.poly=null}
+   }
+   valley();
+   // The two Yidu approaches used overlapping bridge decks. Retain
+   // the northern span and split the road on its far (dry) landing.
+   function yidu(){
+    const gate=gates.get('yidu');
+    if(!gate)return;
+    const fork=junction(gate,5.5,3,1.2);
+    if(!fork||fork.town||live(fork).length!==4)return;
+    const routes=live(fork).filter(e=>other(e,fork).p[1]<fork.p[1]&&other(e,fork).p[0]>fork.p[0]-.5).map(e=>lead(fork,e,true));
+    if(routes.length!==2||routes.some(r=>!r.path.length))return;
+    const [up,out]=routes.sort((a,b)=>a.points[1].p[0]-b.points[1].p[0]);
+    const head=nearest(up.points,aim(fork,4,-4.3)),tip=nearest(up.points,aim(fork,4,-6.3));
+    const east=nearest(out.points,aim(fork,7,-3));
+    const j=up.points.indexOf(head),k=up.points.indexOf(tip),n=out.points.indexOf(east);
+    if(j<2||k<=j||n<3||!wet(...head.p))return;
+    const cut=new Set([...up.path.slice(j,k),...out.path.slice(0,n)]);
+    const tee={p:round(aim(head,1.15,-.52)),adj:[]};
+    if(vertices.has(tee.p.join())||!clearCap(tee.p,.34))return;
+    if(intersects([{a:head.p,b:tee.p,c:mix(head.p,tee.p,.5)}],cut))return;
+    const top=plan('yidu-north',fork,tip,tee,tip,[[1.32,.38,.21],[1.23,.38,.24]],cut,up.path[j].i);
+    const right=plan('yidu-east',fork,east,tee,east,[[-.98,-.28,.21],[-1.04,-.31,.25]],cut,out.path[0].i);
+    if(!top||!right)return;
+    const i=up.path[j].i,e={a:head,b:tee,i,split:true,keep:true};
+    top();right();
+    head.adj.push(e);tee.adj.push(e);parts[i].push(e);edges.push(e);
+   }
+   yidu();
+   // At the Wusun lake outlet the usable strip narrows just above the
+   // landing. Split the existing curve a little farther along its tangent.
+   function lakeside(){
+    const gate=gates.get('wusun');
+    if(!gate)return;
+    const fork=junction(gate,.5,-4.4,1);
+    if(!fork||fork.town||live(fork).length!==4)return;
+    const arms=live(fork).filter(e=>other(e,fork).p[0]>fork.p[0]).map(e=>lead(fork,e,true));
+    if(arms.length!==2||arms.some(r=>!r.path.length))return;
+    const [north,east]=arms.sort((a,b)=>a.points.at(-1).p[1]-b.points.at(-1).p[1]);
+    const high=nearest(north.points,aim(fork,5,-9.5)),a=nearest(east.points,aim(fork,5.4,-5));
+    const arc=east.path[east.points.indexOf(a)],end=arc&&other(arc,a);
+    if(!arc?.c||a===fork||high===fork||!wet(...end.p))return;
+    const t=.30,c=round(mix(a.p,arc.c,t)),f=round(mix(arc.c,end.p,t));
+    const split={p:round(mix(c,f,t)),adj:[]};
+    if(!clearArc(a.p,c,split.p,.34)||vertices.has(split.p.join()))return;
+    const cut=new Set(north.path.slice(0,north.points.indexOf(high)));
+    const branch=plan('wusun',fork,high,split,high,[[.41,.54,.13],[.41,.54,.09],[.35,.54,.15],[.29,.54,.12],[.26,.54,.16]],cut,north.path[0].i);
+    if(!branch)return;
+    branch();
+    arc.a=a;arc.b=split;arc.c=c;arc.split=true;arc.poly=null;
+    const tail={a:split,b:end,i:arc.i,c:f,keep:true,split:true};
+    end.adj[end.adj.indexOf(arc)]=tail;
+    split.adj.push(arc,tail);edges.push(tail);parts[arc.i].push(tail);
+   }
+   lakeside();
+   // At a short fan, compare by distance along the rendered curves.
+   // Comparing just the vertices misses heavily resampled banks and
+   // quadratic bends with only two knots. Never cross an active gate.
+   function stations(v,e){
+    const r=lead(v,e,true),sample=[v.p],at=[0];
+    let length=0;
+    for(let j=0;j<r.path.length;j++){
+     const a=r.points[j].p,b=r.points[j+1].p,c=r.path[j].c;
+     let last=a;
+     for(const p of line(a,c,b).slice(1)){
+      const step=distance(last,p);
+      while(sample.length*.25<=length+step)sample.push(mix(last,p,(sample.length*.25-length)/step));
+      length+=step;last=p;
+     }
+     at.push(length);
+    }
+    return {...r,sample,at};
+   }
+   function extend(v,host,side,reach){
+    for(let j=host.path.length-1;j>0;j--){
+     const length=host.at[j],a=host.points[j];
+     if(length>reach+.5||length<2||!clearCap(a.p,.34))continue;
+     const straight=heading(a,host.path[j-1])+Math.PI,along=heading(a,host.path[j]);
+     for(let k=1;k<=side.path.length;k++){
+      const b=side.points[k],d=distance(a.p,b.p);
+      if(side.at[k]<length+.9||side.at[k]>length+10||d<1.15||d>10)continue;
+      const h=direction(a.p,b.p),exit=side.path[k]?heading(b,side.path[k])-h:0;
+      if(turn(h,straight)>1.32||turn(h,along)>1.32||Math.cos(exit)<.5)continue;
+      const sign=Math.sin(h-along)<0?-1:1;
+      const bends=[];
+      for(const angle of [.42,.34,.26]){
+       const start=along+sign*angle;
+       if(turn(start,straight)>.77||turn(start,h)>1.0)continue;
+       for(const arm of [.32,.21,.42,.14])bends.push([start-h,exit,arm]);
+      }
+      if(bends.length&&replace('fork',side,v,b,a,b,bends))return true;
+     }
+    }
+   }
+   function shorten(v){
+    const arms=live(v);
+    if(v.town||arms.length<3)return;
+    const tracks=new Map();
+    function track(e){
+     if(!tracks.has(e))tracks.set(e,stations(v,e));
+     return tracks.get(e);
+    }
+    for(let i=0;i<arms.length;i++)for(let j=i+1;j<arms.length;j++){
+     if(turn(heading(v,arms[i]),heading(v,arms[j]))>.7)continue;
+     const l=track(arms[i]),r=track(arms[j]);
+     let k=1;
+     while(k<Math.min(l.sample.length,r.sample.length)&&
+       distance(l.sample[k],r.sample[k])<=Math.min(2,.25+.45*k/4))k++;
+     if(k<16)continue;
+     if(extend(v,l,r,k/4)||extend(v,r,l,k/4))return;
+    }
+   }
+   for(const v of hubs)shorten(v);
    // Enter the existing Runan road from Xiaopei's south gate on the
    // same bank. Keep later forks leading to Ruyin and its own castle.
    const pei=gates.get('qiao'),liang=gates.get('liang');

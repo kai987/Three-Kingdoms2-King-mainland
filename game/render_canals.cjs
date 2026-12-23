@@ -49,7 +49,12 @@ function records(){
   const key=id.slice('historical_canal_'.length),width=widths[key];
   assert.ok(width>0,'Set drawing width for '+key);
   const line=alignment(w.course);
-  rows.push({key,route:w.route,line,width,eqc:line.map(GameMapExtent.fromBase),
+  // Xin's surveyed transport leg begins on the plain, east of the stream.
+  // Extend only the finished painting back into the wetted channel. Keep
+  // the historical line for work progress, route matching and navigation.
+  const mouth=key==='xin'?[[1169.1,303.25],[1171.4,303.02],[1172.9,302.98],[1174.1,303.3]]:[];
+  const windowLine=mouth.map(([x,y])=>GameMapRegistration.project(72+x/26,50-y/30)).concat(line);
+  rows.push({key,route:w.route,line,windowLine,width,eqc:mouth.concat(line.map(GameMapExtent.fromBase)),
    date:w.opens[0]*12+w.opens[1]});
  }
  return rows.sort((a,b)=>a.date-b.date);
@@ -86,6 +91,11 @@ function draw({rows,index,scale}){
  const previous=new Uint8Array(field.length),wet=new Uint8Array(field.length);
  for(let i=0;i<index;i++)cut(rows[i]);
  const before=globalThis.paintCanalWindow(left,top,width,height,field,previous).data;
+ if(row.key==='xin'){
+  const [x,y]=row.eqc[0];
+  if(previous[Math.floor(x*scale)-left+(Math.floor(y*scale)-top)*width]<128)
+   throw Error('Xin mouth outside existing river');
+ }
  cut(row);
  const after=globalThis.paintCanalWindow(left,top,width,height,field,wet).data;
  // Identical pixels remain transparent even at lake mouths. Filter colours
@@ -108,7 +118,7 @@ function draw({rows,index,scale}){
   return out;
  }
  function encode(regional){
-  const rect=box(regional?row.line:row.eqc,8);
+  const rect=box(regional?row.windowLine:row.eqc,8);
   const [x,y,w,h]=rect;
   const canvas=document.createElement('canvas');
   canvas.width=w*scale;canvas.height=h*scale;

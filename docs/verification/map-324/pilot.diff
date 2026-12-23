@@ -1,0 +1,3 @@
+@@ -1756 +1756 @@
+-     if(distance(a.p,start.p)<12)return;
++     if(distance(a.p,start.p)<3.25)return;

@@ -1,0 +1,16 @@
+@@ -1826,2 +1826 @@
+-    const toward=round([landing[0]+2.2,landing[1]-.65]);
+-    if(vertices.has(landing.join())||!clearArc(landing,toward,city.p,.34))return;
++    if(vertices.has(landing.join())||!clearArc(landing,spur.c,city.p,.34))return;
+@@ -1830,3 +1829,3 @@
+-    const right=plan('langya-east',fork,high,east,high,[[.84,-.05],[.73,-.12]],cut,up.path[0].i);
+-    const lower=plan('langya-west',fork,low,low,bank,[[-.46,-1.32],[-.33,-1.22]],cut,left.path[0].i);
+-    if(right&&lower){right();lower();pass?.();spur.c=toward;spur.poly=null;span.split=spur.split=true}
++    const right=plan('langya-east',fork,high,east,high,[[.21,-.05],[.32,-.12],[.1,0]],cut,up.path[0].i);
++    const lower=plan('langya-west',fork,low,low,bank,[[-.55,-.86],[-.33,-.95],[-.5,-1.15]],cut,left.path[0].i);
++    if(right&&lower){right();lower();pass?.();span.split=spur.split=true}
+@@ -1854,2 +1853,2 @@
+-    const top=plan('yidu-north',fork,tip,tee,tip,[[1.32,.38,.21],[1.23,.38,.24]],cut,up.path[j].i);
+-    const right=plan('yidu-east',fork,east,tee,east,[[-.98,-.28,.21],[-1.04,-.31,.25]],cut,out.path[0].i);
++    const top=plan('yidu-north',fork,tip,tee,tip,[[1.04,.38],[.85,.38]],cut,up.path[j].i);
++    const right=plan('yidu-east',fork,east,tee,east,[[-.74,-.28],[-.65,-.31]],cut,out.path[0].i);
