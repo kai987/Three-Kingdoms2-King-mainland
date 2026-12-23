@@ -978,18 +978,25 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
           masterPixels:[final.width,final.height],northernPeaks,pixels:[overview.width,overview.height],sea:ocean.reduce((a,b)=>a+b),water:river.reduce((a,b)=>a+b)};
 }
 
-// Crop the transparent sprite sheet only at build time. Individual textures
-// let the browser mipmap each tiny town without borrowing its neighbours.
-async function towns(source){
+// Keep the outpost on the original sheet. Export the three front-facing
+// paintings independently so the browser can mipmap them at map scale.
+const portraits=['towns/normal','towns/large','axis/giant'].map(key=>'art/map-400-forts/'+key+'.png');
+async function towns({source,art}){
   const img=new Image();img.src=source;await img.decode();
   if(img.width!==1254||img.height!==1254)throw Error('Unexpected town sheet');
-  const rects={normal:[68,160,488,315],large:[638,80,600,446],
-    giant:[2,713,624,458],outpost:[688,765,504,352]};
   const result={};
-  for(const [city,[x,y,w,h]] of Object.entries(rects)){
-    const paper=document.createElement('canvas');
-    paper.width=w;paper.height=h;
-    paper.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h);
+  for(const [city,url] of Object.entries({...art,outpost:null})){
+    const paper=document.createElement('canvas'),ctx=paper.getContext('2d');
+    if(url){
+      const picture=new Image();picture.src=url;await picture.decode();
+      paper.width={normal:512,large:640,giant:768}[city];
+      paper.height=Math.round(paper.width*picture.height/picture.width);
+      ctx.imageSmoothingQuality='high';
+      ctx.drawImage(picture,0,0,paper.width,paper.height);
+    }else{
+      paper.width=504;paper.height=352;
+      ctx.drawImage(img,688,765,504,352,0,0,504,352);
+    }
     result['assets/map-fort-'+city+'.webp']=paper.toDataURL('image/webp',.94).split(',')[1];
   }
   return result;
@@ -1008,7 +1015,8 @@ async function main() {
     if(process.argv.includes('--check')){
       if(!fallback.equals(read(low)))throw Error('Stale map preview');
     }else fs.writeFileSync(path.join(root,low),fallback);
-    const sprites=await page.evaluate(towns,data(forts));
+    const art=Object.fromEntries(portraits.map(key=>[path.basename(key,'.png'),data('../'+key)]));
+    const sprites=await page.evaluate(towns,{source:data(forts),art});
     const townsByName={};
     for(const [name,encoded] of Object.entries(sprites)){
       const bytes=Buffer.from(encoded,'base64');
@@ -1023,6 +1031,7 @@ async function main() {
     const positions=campaign.cities.map(c=>[c.id,c.position,campaign.city_coordinates[c.id].map(v=>Math.round(v*1e6))]);
     const anchors=sha(JSON.stringify(positions)+'\n');
     const record={schema:'regional-map-v2',chromium:browser.version(),...stats,anchors,preview:sha(fallback),forts:townsByName,
+      portraits:Object.fromEntries(portraits.map(key=>[key,sha(read('../'+key))])),
       inputs:Object.fromEntries(inputs.map(key=>[key,sha(read(key))])),output:bitmap,sha256:sha(output),bytes:output.length};
     if(process.argv.includes('--check')) {
       if(sha(read(bitmap))!==record.sha256 || read(receipt).toString()!==JSON.stringify(record,null,2)+'\n')

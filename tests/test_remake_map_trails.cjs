@@ -14,8 +14,14 @@ assert(miniature('large',spacing.get('a'))<miniature('large',spacing.get('c')));
 assert.equal(fit([cities[0]]).spacing.get('a'),spacing.get('c'));
 assert.equal(reads,4);
 assert.deepEqual(cities.map(c=>c.xy),[[0,0],[18,1],[150,1]]);
-assert.match(castles,/id="fort-normal"[^]*?<image class="fort-art" transform="scale\(-1 1\)"/);
-assert.equal((castles.match(/class="fort-art" transform=/g)||[]).length,1);
+assert.doesNotMatch(castles,/class="fort-art" transform=/);
+const {wallFit}=require('../game/map-landscape.js');
+for(const tier of ['normal','large','giant']){
+ assert(wallFit(tier,spacing.get('a'))<wallFit(tier,spacing.get('c')));
+ assert(wallFit(tier,1.09)<=1);
+}
+assert(wallFit('normal')<wallFit('large')&&wallFit('large')<wallFit('giant'));
+assert.equal(wallFit('outpost',.73),1);
 
 function ink(paths,bridges=[]){
  let scans=0,writes=0;

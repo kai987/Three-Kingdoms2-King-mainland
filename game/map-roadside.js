@@ -66,7 +66,7 @@
   ctx.setTransform(unit,0,0,unit,-originX,-originY);
   ctx.lineCap='round';
   ctx.lineJoin='round';
-  for(const [span,value] of [[1.85,39],[1.28,87],[.9,142],[.65,211],[.38,255]]){
+  for(const [span,value] of [[3,20],[2.18,48],[1.55,80],[1.10,124],[.78,178],[.53,227],[.34,255]]){
    ctx.strokeStyle='rgb('+value+',0,0)';
    ctx.lineWidth=span;
    ctx.stroke(road);
@@ -106,7 +106,7 @@
     // Keep stone faces and woodland separate from sunlit crop parcels.
     const crop=farm*clamp((g-blue-40)/43)*clamp((r-g+12)/25)*clamp((g-68)/51);
     const ridge=pass*clamp((g-24)/55)*clamp((143-blue)/64);
-    const riparian=Math.max(shore,.36*pass,.29*farm);
+    const riparian=Math.max(shore,.64,.82*pass,.71*farm);
     let red=r,green=g,azure=blue,opacity=0;
     if(!wet&&(crop||ridge)){
      // Local relief from the original fine tile, including the direction
@@ -119,17 +119,20 @@
      opacity=Math.max(crop*.66,ridge*.57);
     }
     if(!wet&&roadside>0){
-     const power=Math.max(pass,farm,shore);
-     const shoulder=clamp(roadside*1.55+grain*.33+(patch-.5)*.37);
-     const bank=pass>.3&&patch<.54;
-     const turf=roadside<.49&&rough<.58;
-     const h=grain*47+(patch-.5)*32+((X+2*Y)%5===0?9:0);
-     if(turf){red=83+h;green=91+h;azure=36+h*.5}
-     else if(bank){red=124+h;green=101+h;azure=65+h}
-     else{red=178+h;green=136+h;azure=74+h}
-     opacity=power*shoulder*(bank?.7:.62);
+     // Thin out the canopy to either side of a worn centre. Carry the
+     // surrounding colour into the grass instead of painting a green
+     // outline through dry passes, cropland or desert.
+     const canopy=clamp((g-blue-6)/25)*clamp((g-r+17)/28);
+     const centre=clamp((roadside-.26)*2.2+(patch-.5)*.24+grain*.14);
+     const verge=clamp(roadside*3.3+(rough-.5)*.52);
+     const h=grain*32+(patch-.5)*25+(rough-.5)*18;
+     const grass=canopy*(.58+noise(X>>3,Y>>3)*.42);
+     red=centre*187+(1-centre)*(r*.33+104-grass*68)+h;
+     green=centre*148+(1-centre)*(g*.33+85-grass*14)+h;
+     azure=centre*91+(1-centre)*(blue*.33+49-grass*27)+h*.69;
+     opacity=centre*.94+(1-centre)*verge*(.36+.36*canopy);
     }
-    if(edge<8&&riparian&&channel[index]<9){
+    if(edge<8&&channel[index]<9){
      const falloff=clamp(1-(edge+grain*1.6)/7)*clamp((9-channel[index])/3);
      const gleam=(banks[index+width]-banks[index-width]+banks[index+1]-banks[index-1])*8;
      if(wet){
@@ -138,17 +141,23 @@
       const glint=(noise(X>>2,Y)-.5)*36+gleam;
       red=foam?195:46+glint;green=foam?214:140+glint;azure=foam?192:144+glint;
       opacity=riparian*falloff*(foam?.54:.46);
-     }else if(edge<4+patch*3&&roadside<.63){
-      const reed=edge>1.3&&noise(X>>1,Y>>2)<.36;
-      const h=gleam+grain*42+(rough-.5)*49-(edge<.1?33:0);
-      red=(reed?80:154)+h;green=(reed?91:125)+h;azure=(reed?37:89)+h;
-      opacity=riparian*falloff*.74;
+     }else if(roadside<.27){
+      // Continuous shifts between silt, sandy shelves, reed beds and
+      // exposed rock. Use world coordinates across patch boundaries.
+      const reach=Math.sin(X*.025+Math.sin(Y*.037)*1.8)+Math.sin(Y*.049-X*.017);
+      const reed=clamp((reach+.24)*1.6+noise(X>>1,Y>>2)-.45)*clamp(edge*.72);
+      const sand=clamp(-reach-.28);
+      const h=gleam*.7+grain*35+(rough-.5)*38-(edge<.9?31:0);
+      red=148+48*sand-63*reed+h;
+      green=120+43*sand-12*reed+h;
+      azure=82+26*sand-41*reed+h*.8;
+      opacity=riparian*falloff*(.47+.45*Math.max(sand,reed))*(1-roadside*3);
      }
     }
     if(!wet&&step>0){
      const h=grain*36+(rough-.5)*30;
      red=173+h;green=139+h;azure=90+h;
-     opacity=Math.max(pass,farm,shore)*step*.81;
+     opacity=step*.87;
     }
     if(opacity<=.01)continue;
     pixels[k]=red;pixels[k+1]=green;pixels[k+2]=azure;pixels[k+3]=255*opacity;
@@ -240,7 +249,6 @@
     const u=source.x.baseVal.value+.125,v=source.y.baseVal.value+.125;
     for(let x=u;x<u+w;x+=size)for(let y=v;y<v+h;y+=size){
      if(x>box.x+box.width||x+size<box.x||y>box.y+box.height||y+size<box.y)continue;
-     if(![0,size/2,size].some(i=>[0,size/2,size].some(j=>weights(project([x+i,y+j])).some(Boolean))))continue;
      const key=x+'-'+y;
      visible.add(key);
      if(!tiles.has(key)){pending.set(key,{x,y,source});continue}

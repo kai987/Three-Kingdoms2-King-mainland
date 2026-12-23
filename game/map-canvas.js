@@ -51,11 +51,8 @@
   // Tag once per new scene. Never move a hit target, change a path or
   // rescan the city collection in the drag loop.
   for(const town of svg.querySelectorAll('.city-hit[data-road-town]')){
-   const [x,y,cx,cy]=town.dataset.roadTown.split(' ').map(Number);
-   if(inside(x,y)){
-    town.setAttribute('data-painted-town','');
-    if(!inside(cx,cy))town.setAttribute('data-edge-town','');
-   }
+   const [x,y]=town.dataset.roadTown.split(' ').map(Number);
+   if(inside(x,y))town.setAttribute('data-painted-town','');
   }
   stats.scenes++;
   const viewport=doc.createElement('div');
@@ -69,7 +66,7 @@
   }
   const mode=tool('map-version','4.0','切換原版與 Canvas',()=>{enabled=!enabled;refresh();});
   tool('map-d22','D2-2','回到燕趙齊魯',()=>focus(target));
-  const view=tool('map-art','原畫','暫隱旗幟、城名與勢力色',()=>{clean=!clean;update();});
+  const view=tool('map-art','原畫','暫隱旗幟、城名、勢力色與災情暈染',()=>{clean=!clean;update();});
   if(!action)viewport.after(panel);
   let pending=false,ready=false,state='';
   function update(){

@@ -7,6 +7,15 @@ const {prepareRoads}=require('../game/map-landscape.js');
 
 const road='M0 0L20 0',channel=x=>x>=5&&x<10;
 const [deck]=survey([road],channel);
+const ramps=[];
+assert.deepEqual(survey([road],channel,()=>false,undefined,ramps),[deck]);
+assert.equal(ramps.length,2);
+for(const [i,shape] of ramps.entries()){
+ assert.match(shape,/^M.*Z$/);
+ const points=shape.slice(1,-1).split('L').map(pair=>pair.split(' ').map(Number));
+ assert(points.every(([x,y])=>!channel(x)&&Math.abs(x-(i?10:5))<1.5&&Math.abs(y)<=.425));
+ assert(Math.abs(points[0][1])>Math.abs(points[points.length/2-1][1]));
+}
 assert(deck[0][0]<5&&deck[0][0]>4.8&&deck.at(-1)[0]>=10&&deck.at(-1)[0]<10.2);
 assert.equal(survey([road],()=>false).length,0);
 assert.equal(survey([road],x=>channel(x)||x>=12&&x<16).length,2,'Dry island separates two spans');

@@ -1703,7 +1703,8 @@ function renderMap(){
   const clip=poly?`<defs><clipPath id="hit-${c.id}"><polygon points="${poly}"/></clipPath></defs>`:'';
   const limit=poly?` clip-path="url(#hit-${c.id})"`:'';
   const fit=iconScale===1?'':` transform="translate(${x} ${y}) scale(${iconScale}) translate(${-x} ${-y})"`;
-  const pivot=pigment?` class="fort-pivot" style="transform-origin:${x}px ${y}px;--flag-local:${landscape.flagScale?.(iconScale,true)??.48};--flag-wide:${landscape.flagScale?.(iconScale,false)??1};--miniature:${landscape.miniature(tier,markers?.spacing?.get(c.id))}"`:'';
+  const wallFit=landscape?.wallFit?.(tier,markers?.spacing?.get(c.id))??1;
+  const pivot=pigment?` class="fort-pivot" style="transform-origin:${x}px ${y}px;--town-origin:${x}px ${y}px;--wall-fit:${wallFit};--flag-local:${landscape.flagScale?.(iconScale,true)??.48};--flag-wide:${landscape.flagScale?.(iconScale,false)??1};--miniature:${landscape.miniature(tier,markers?.spacing?.get(c.id))}"`:'';
   const actionable=mapAction?.targets.includes(c.id);
   const seat=chart?.seat?.(c.id);
   const alias=seat&&aliases?.[c.id]&&['danyang','yingchuan'].includes(c.id)?

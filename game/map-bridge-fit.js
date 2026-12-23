@@ -404,7 +404,31 @@
   };
  }
 
- function survey(strokes,water,marked=()=>false,stops){
+ // Shape the dirt fan along the actual dry approach, never by extending
+ // a straight timber span inland. Stop at a junction or the next channel.
+ function apron(samples,wet,edge,dir,head){
+  const points=[head];
+  let length=0;
+  for(let i=edge+dir;samples[i]&&!wet[i]&&length<1.16;i+=dir){
+   const p=samples[i];
+   if((p[0]-head[0])*(p[0]-samples[edge][0])+(p[1]-head[1])*(p[1]-samples[edge][1])<=0)continue;
+   const gap=distance(points.at(-1),p);
+   if(gap<.035)continue;
+   length+=gap;points.push(p);
+  }
+  if(length<.24)return '';
+  const left=[],right=[];
+  let walked=0;
+  for(let i=0;i<points.length;i++){
+   const p=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(i+1,points.length-1)];
+   if(i)walked+=distance(points[i-1],p);
+   const t=walked/length,r=.425-.25*t*t*(3-2*t);
+   const k=r/(distance(a,b)||1),x=(a[1]-b[1])*k,y=(b[0]-a[0])*k;
+   left.push(pair([p[0]+x,p[1]+y]));right.push(pair([p[0]-x,p[1]-y]));
+  }
+  return 'M'+left.concat(right.reverse()).join('L')+'Z';
+ }
+ function survey(strokes,water,marked=()=>false,stops,ramps){
   const decks=[];
   for(const line of strands(strokes,stops)){
    const samples=[line[0]];
@@ -452,6 +476,10 @@
     const u=.28*(a[1]-b[1])/length,v=.28*(b[0]-a[0])/length;
     // A short glancing contact with one bank is not a crossing.
     if(length<1.6&&!marked(middle)&&!(water(middle[0]+u,middle[1]+v)&&water(middle[0]-u,middle[1]-v)))continue;
+    if(ramps){
+     if(!openStart)ramps.push(apron(samples,wet,start,-1,a));
+     if(!openEnd)ramps.push(apron(samples,wet,i,1,b));
+    }
     decks.push(timber([a,...samples.slice(start,i+1),b],water));
    }
   }
@@ -459,7 +487,7 @@
  }
 
  function paint(layer,projection,strokes,marked,stops){
-  const spans=survey(strokes,banks(projection),marked,stops);
+  const ramps=[],spans=survey(strokes,banks(projection),marked,stops,ramps);
   const line=spans.map(ps=>'M'+ps.map(pair).join('L')).join('');
   const group=layer.ownerDocument.createElementNS(layer.namespaceURI,'g');
   group.setAttribute('class','bridge-trails');
@@ -472,6 +500,10 @@
    path.setAttribute('d',line);
    group.append(path);
   }
+  const verge=layer.ownerDocument.createElementNS(layer.namespaceURI,'path');
+  verge.setAttribute('class','span-approach');
+  verge.setAttribute('d',ramps.join(''));
+  group.append(verge);
   // Short stone sills sit inside the surveyed footprint, so the deck
   // never grows further inland. Keep them out of the strategic register.
   const feet=[];

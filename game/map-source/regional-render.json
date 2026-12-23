@@ -31,16 +31,21 @@
   "anchors": "9769077bd9d522ad2535006b2f8f02677586b87bd9c6717fda801257372231af",
   "preview": "5c4ba0dbe6a1c479294f95fdd5db2a059170c0a143709ef10af48c1c32bbbb46",
   "forts": {
-    "assets/map-fort-normal.webp": "ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c",
-    "assets/map-fort-large.webp": "c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8",
-    "assets/map-fort-giant.webp": "379fb84ce9522b57300fe468c54ad7e968ab98c84b3b3deea7813b62ab45b6e9",
+    "assets/map-fort-normal.webp": "9297a586b67af7eed7e3c2ed6977bb0ed3b1c5b65120e27e611571e5966a9a64",
+    "assets/map-fort-large.webp": "f70252207acc97409d1a9d79edce27c2293da313360fbff957e4cade139f0c7a",
+    "assets/map-fort-giant.webp": "54ccae9791264128a36d14fc67120ee4537fb45a772b90215a86d1b6e0308e76",
     "assets/map-fort-outpost.webp": "eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d"
+  },
+  "portraits": {
+    "art/map-400-forts/towns/normal.png": "5f9e18c752f8ca95e03fa2aec0db06476bb21d5fccedfd07658654b71ccfcb58",
+    "art/map-400-forts/towns/large.png": "e55c016769f7af4747aac91989904eb59ada4a27ac35b062bf5fbf36a289d52d",
+    "art/map-400-forts/axis/giant.png": "c30e209ba9b30ef22007f1f8e9cbbbc21e060b6b12968fd70a1f94ea9ad97b23"
   },
   "inputs": {
     "campaign_crop.cjs": "7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28",
     "map-extent.js": "0766f106de7cf8e67b5facdf6308cd281cd5dbfac937d92fe004ea73a7b832f4",
     "assets/map-wide.webp": "96a9b89273b11796d450c60e1fa54d437e7ad3e22c04d656bcbf23d4b35cfda2",
-    "render_regional_map.cjs": "7e402d04c19f5fb2f234aea1faf3d107d91168ebe074782dd9060e9be9f35ef6",
+    "render_regional_map.cjs": "e893fa77811f8f0cdad061b09e922677455bda912b55fead7cc60dcf56f9e26d",
     "config/southern-29.json": "7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25",
     "build_map_relief.py": "1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172",
     "config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",

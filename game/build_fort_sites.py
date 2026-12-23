@@ -58,13 +58,22 @@ def masks():
         yield water
 
 
+# Preserve the registered Map 3 survey across artwork upgrades. These
+# alpha windows are byte-identical to the four original WebP alpha planes.
+@cache
+def registration_mask(tier):
+    x, y, w, h = {'normal': (68, 160, 488, 315), 'large': (638, 80, 600, 446),
+                  'giant': (2, 713, 624, 458), 'outpost': (688, 765, 504, 352)}[tier]
+    with Image.open(GAME / 'map-source/forts.png') as im:
+        return np.asarray(im.getchannel('A'))[y:y+h, x:x+w]
+
+
 @cache
 def silhouette(tier,scale):
     # SVG's xMidYMid meet samples the original alpha channel. Include a
     # second size for crowded roads and give the gate double weight.
     w,h=DIMS[tier]
-    with Image.open(GAME/f'assets/map-fort-{tier}.webp') as im:
-        a=np.asarray(im.getchannel('A'))
+    a = registration_mask(tier)
     j,i=np.indices((2*int(h*scale*5)+1,2*int(w*scale*5)+1))
     y,x=j-j.max()//2,i-i.max()//2
     raw=min(w/a.shape[1],h/a.shape[0])

@@ -73,7 +73,7 @@
   const src=asset('fort-'+key+'.webp',fortSuffix);
   return `<g id="fort-${key}">
    <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
-   <image class="fort-art"${key==='normal'?' transform="scale(-1 1)"':''} x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
+   <image class="fort-art" x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
   </g>`;
  }).join('');
  // A lance, a red knot and a gold-edged field with trailing silk.
@@ -114,6 +114,13 @@
  // the pole planted on the roof, even for compact island garrisons.
  function flagScale(scale,detail){
   return (detail?.395:.805)/scale;
+ }
+ // The original survey constrains the maximum footprint on both banks.
+ // Apply extra clearance only to the new, fuller wall silhouettes. The
+ // standard, pick area, label anchor and site transform stay unchanged.
+ function wallFit(tier,spacing=1){
+  const limit={normal:.87,large:.93,giant:.98}[tier];
+  return limit?limit*Math.min(1,Math.max(.85,.55+.45*spacing)):1;
  }
  function miniature(tier,spacing=1){
   return (tier==='giant'?.94:tier==='large'?.86:.8)*spacing;
@@ -645,7 +652,7 @@
    `<svg x="${x/scale}" y="${y/scale}" width="${w/scale}" height="${h/scale}" viewBox="${u} ${v} ${w} ${h}" overflow="hidden"><use href="#estuary-atlas"/></svg>`);
   return `<g id="map-estuaries" pointer-events="none" aria-hidden="true"><defs><image id="estuary-atlas" href="${url}" width="${width}" height="${height}"/></defs>${windows.join('')}</g>`;
  }
- const api={estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

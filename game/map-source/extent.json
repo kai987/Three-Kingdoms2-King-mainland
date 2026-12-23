@@ -844,7 +844,7 @@
     "build_map_bridges.cjs": "1c5cea482dfe78cbd9b7ff05775d5cc3995cf2c465dcd788e148cc1ffa1a7a24",
     "map-source/atlas-water.json": "ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac",
     "build_geography.py": "e296f697cdcd9cfe1627c26b7e47b56b285ec62dca8d81f6e6feadfbef76b23c",
-    "render_regional_map.cjs": "7e402d04c19f5fb2f234aea1faf3d107d91168ebe074782dd9060e9be9f35ef6",
+    "render_regional_map.cjs": "e893fa77811f8f0cdad061b09e922677455bda912b55fead7cc60dcf56f9e26d",
     "render_seasons.cjs": "5dc9836bfa926d4b7e6c7424dd349947d24dc344748a827601db58c4958160af",
     "map-geography.js": "92b6b10855bac397f61f84c52385e46c89f7852c639df2b1aa65fde3a0a5c1d9",
     "config/geographic-216.json": "2eee1fc2093d887ce7c8b262dbba33fa5199a0fc575bc6b667d759d01fee68ce",

@@ -43,6 +43,7 @@ DETAIL_MAPS = tuple(f'assets/map-detail/{projection}-{x}-{y}.webp'
 EXTENT_MAPS = DETAIL_MAPS + ('assets/map-wide.webp', 'assets/map-wide-land.png') + tuple(
     f'assets/map-wide-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter'))
 MARINE_MAPS = tuple(f'assets/map-{name}.webp' for name in ('river-boat', 'sea-junk', 'canal-ripples'))
+FORT_PAINTINGS = tuple(f'art/map-400-forts/{s}.png' for s in ('towns/normal', 'towns/large', 'axis/giant'))
 FORT_MAPS = tuple(f'assets/map-fort-{s}.webp' for s in ('normal', 'large', 'giant', 'outpost'))
 SEASON_MAPS = tuple(f'assets/map-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter')) + ('assets/map-land.png',)
 EXTRA_ASSETS = ('paths.js', 'browser-engine.js', 'browser-engine-worker.js')
@@ -95,6 +96,7 @@ def verify_regional_map(raw, assets=None):
     tiles = {name: sha256(safe_read(HERE, name)) for name in DETAIL_MAPS if '/laea-' in name}
     if (record.get('schema') != 'regional-map-v2'
             or record.get('sourceTiles') != tiles
+            or record.get('portraits') != {name: sha256(safe_read(ROOT, name)) for name in FORT_PAINTINGS}
             or record.get('forts') != {name: sha256(body) for name, body in forts.items()}
             or any(body[8:12] != b'WEBP' or len(body) > 512*1024 for body in forts.values())
             or record.get('output') != REGIONAL_MAP
