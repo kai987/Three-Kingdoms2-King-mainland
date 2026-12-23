@@ -27,6 +27,27 @@ async function audit(browser,touch){
  const revised=await page.isVisible('#delta');
  const coastal=await page.isVisible('[data-id="bohai-sea"]');
  const survey=await page.isVisible('#review-link');
+ const xinhe=await page.isVisible('#xinhe-link');
+ if(process.env.REQUIRE_420)assert(xinhe);
+ if(xinhe){
+  await click('#xinhe-link');await go('xinhe');
+  assert.match(await page.innerText('#record'),/东接渤海至辽西航线/);
+  const modes=new Set();
+  for(const mode of ['old','new','both']){
+   await click('[data-phase="'+mode+'"]');await settle();
+   assert.equal(await page.evaluate(()=>pins.filter(p=>p[1]==='xinhe').length),mode==='old'?0:2);
+   assert(await page.evaluate(()=>['yuyang','youbeiping'].every(id=>pins.some(p=>p[1]===id&&p[5]))));
+   modes.add(await page.evaluate(()=>canvas.toDataURL().length));
+  }
+  assert.equal(modes.size,3);
+  for(const [name,id] of [['渔阳新河港','yuyang'],['右北平港','youbeiping']]){
+   await click('#related button:has-text("'+name+'")');await go(id);
+   assert(await page.evaluate(()=>hits.some(h=>h[4]==='xinhe')));
+   await click('#related button:has-text("新河联运全线")');await go('xinhe');
+  }
+  await click('#related button:has-text("渤海至辽西")');await go('voyage-107');
+  await click('[data-id="yan"]');await go('yan');
+ }
  if(process.env.REQUIRE_419)assert(survey);
  if(survey){
   await click('#review-link');await go('crossings');
@@ -156,16 +177,22 @@ async function audit(browser,touch){
   }
   info(saved);return index.size;
  });
- assert.equal(count,survey?694:coastal?662:647);
+ assert.equal(count,xinhe?695:survey?694:coastal?662:647);
  await click('#files summary');
  const links=await page.locator('#links a').evaluateAll(as=>as.map(a=>a.href));
- assert.equal(links.length,survey?19:coastal?18:revised?16:15);
+ assert.equal(links.length,xinhe?20:survey?19:coastal?18:revised?16:15);
  for(const link of links)assert.equal((await page.request.head(link)).status(),200,link);
  if(revised){
   const fresh=page.waitForEvent('download');
   await click('[download="connections.geojson"]');
   assert.deepEqual(fs.readFileSync(await (await fresh).path()),fs.readFileSync('build/m417/public/connections.geojson'));
   console.log('three ferries, six heads, toggle, mouth comparison, voyage link and GeoJSON OK');
+ }
+ if(xinhe){
+  const fresh=page.waitForEvent('download');
+  await click('[download="xinhe.geojson"]');
+  assert.deepEqual(fs.readFileSync(await (await fresh).path()),fs.readFileSync('build/m420/public/xinhe.geojson'));
+  console.log('Xinhe west and sea joins, port links, phases and GeoJSON OK');
  }
  if(survey){
   const next=page.waitForEvent('download');

@@ -80,13 +80,25 @@ function catalog(){
    add(n.id,'ford',n.name,n,pts,[n.reason,n.action,n.status,...refs].join(' '));
   }
  }
+ const x=data.xinhe;
+ if(x){
+  $('edition').textContent='MAP 4.20';
+  $('xinhe-link').hidden=false;
+  groups.transfer='河海联运';
+  const [west,,east]=x.route;
+  index.get('yuyang').pts.push(...data.lanes[west]);
+  index.get('youbeiping').pts.push(...data.lanes[east]);
+  add('xinhe','transfer','新河联运',x,x.route.flatMap(k=>data.lanes[k]),'渔阳新河港 右北平港 西接 出海');
+ }
  const used=new Set();
  data.voyages.forEach((v,i)=>{
   for(const [key] of v.parts)used.add(key);
   const canal=Object.values(data.canals).find(c=>c.opens[0]*100+c.opens[1]<=20810&&c.route===v.from+':'+v.to);
   if(canal)v.canal=canal;
   const name=city(v.from)+' — '+city(v.to)+' · '+(canal?canal.name:labels[v.group]);
-  add('voyage-'+i,'water',name,v,v.parts.flatMap(([id])=>data.lanes[id]),v.id);
+  const pts=v.parts.flatMap(([id])=>data.lanes[id]);
+  if(x&&v.id==='historical_canal_xin')pts.push(...data.lanes[x.route[0]],...data.lanes[x.route[2]]);
+  add('voyage-'+i,'water',name,v,pts,v.id);
  });
  for(const h of data.history){
   h.shapes=data.historyShapes.filter(a=>a.id===h.id);
@@ -95,7 +107,7 @@ function catalog(){
   add('history-'+h.id,'history',h.title,h,pts,h.id==='mouth'?'黄河口航线 济南':'');
  }
  data.activeLanes=[...used].filter(k=>!data.oldLanes?.[k]);
- data.otherLanes=Object.keys(data.lanes).filter(k=>!used.has(k)&&k!=='941,165:992,184').map(k=>data.lanes[k]);
+ data.otherLanes=Object.keys(data.lanes).filter(k=>!x?.route.includes(k)&&!used.has(k)&&k!=='941,165:992,184').map(k=>data.lanes[k]);
  const l=data.legacy;
  l.gameBridge=new Path2D(data.bridges.join(''));
  l.roadPath=new Path2D(l.roads.join(''));l.bridgePath=new Path2D(l.bridges.join(''));l.lanes=new Path2D(l.waterways.join(''));
@@ -125,7 +137,7 @@ async function raster(k){
   shade:arr(u,fine?7:4),relief:arr(Uint16Array,fine?2:7),form:arr(u,fine?6:9),
   original:fine?arr(u,8,1248*1200):arr(u,5),proposed:fine?null:arr(u,6)};
 }
-function reviewing(){return current?.type==='ford'||current?.id==='crossings'}
+function reviewing(){return current?.type==='ford'||current?.id==='crossings'||Boolean(data.xinhe&&isXinhe(current))}
 function waterAt(r,x,y){
  if(r.k==='layers'){
   if(layers.oldLane)return r.original[y*1248+x];
@@ -174,6 +186,7 @@ function legend(){
  if(layers.shared)d.append(document.createElement('br'),'紫线　公共路段');
  if(current?.type==='ford'&&phase==='old')d.append(document.createElement('br'),'4.18 原线　沿用勘察水面');
  if(current?.type==='ford'&&phase==='both')d.append(document.createElement('br'),'灰虚线 原线　金线 建议');
+ if(data.xinhe&&isXinhe(current))d.append(document.createElement('br'),phase==='old'?'4.19 原航线':'金线 拟接航段　青线 原航道');
  if(current?.obj.since)d.append(document.createElement('br'),'紫色虚线　后设郡道路');
  if(current?.obj.links&&current.obj.ends)d.append(document.createElement('br'),phase==='old'?'原图仅标渡线':'方块 渡头　圆点 接路处');
  if(current?.id==='history-mouth'&&data.oldLanes)d.append(document.createElement('br'),phase==='both'?'紫虚线 原航线　金线 新航线':phase==='new'?'金线 新航线':'紫虚线 原航线');
@@ -243,6 +256,34 @@ function approaches(site,active){
 }
 function lane(key){
  return phase==='old'&&data.bohai?.before[key]||data.lanes[key];
+}
+function isXinhe(e){
+ return e&&['xinhe','yuyang','youbeiping','voyage-266'].includes(e.id);
+}
+function drawXinhe(e){
+ const x=data.xinhe;
+ if(!x)return;
+ const focus=isXinhe(e);
+ if(!focus&&!layers.lane)return;
+ const [west,canal,east]=x.route;
+ const old=phase==='old';
+ if(focus){
+  const routes=old?[...Object.values(x.original),data.lanes[x.west[0]],data.lanes[x.west[1]],data.lanes[canal]]:
+                    [...x.west,canal,...x.east].map(k=>data.lanes[k]);
+  for(const ps of routes){
+   line(ps,'#14475e',5);line(ps,'#aff8f3',2.6);
+  }
+ }
+ if(old)return;
+ for(const k of [west,east]){
+  const ps=data.lanes[k];
+  line(ps,'#0a455f',focus?6:4);
+  line(ps,'#ffdb78',focus?3.5:2.1,phase==='both'?[8,4]:[]);
+ }
+ if(focus){
+  pins.push([data.lanes[west][0],'xinhe','circle','#10485a','西侧航道汇合点',true]);
+  pins.push([data.lanes[east].at(-1),'xinhe','circle','#10485a','外海汇合点',true]);
+ }
 }
 function bohaiTransfer(active){
  const b=data.bohai;
@@ -337,7 +378,14 @@ function vectors(){
  if(layers.future)for(const ps of Object.values(data.later))line(ps,'#95344b',2.6,[7,4]);
  if(layers.otherLane)for(const ps of data.otherLanes)line(ps,'#6c476d',2,[2,5]);
  if(layers.otherRoad)for(const p of data.extras)line(p.points,'#a94d26',2,[3,4]);
- if(layers.lane)for(const k of data.activeLanes)line(lane(k),'#d4fbff',1.45,[4,5]);
+ if(layers.lane){
+  const original=data.xinhe&&phase==='old'?data.xinhe.original:null;
+  for(const k of data.activeLanes){
+   if(original&&(k===data.xinhe.west[2]||data.xinhe.east.includes(k)))continue;
+   line(lane(k),'#d4fbff',1.45,[4,5]);
+  }
+  if(original)for(const ps of Object.values(original))line(ps,'#d4fbff',1.45,[4,5]);
+ }
  if(layers.gameRoad)for(const p of Object.values(data.ports))line(p.key===data.bohai?.outer?data.bohai.oldRoad:p.points,'#71465d',2,[3,4]);
  const marked=new Set();
  function passage(c,t){
@@ -399,6 +447,7 @@ function vectors(){
   if(a&&phase!=='old'&&s.id!=='bohai-sea')pins.push([s.new.pier[0],s.id,'square','#9c6025','',true]);
  }
  const highlight=new Set(e?.type==='water'?r.stops:e?.type==='port'?[r.key]:study?.registry?[study.registry]:[]);
+ if(data.xinhe&&isXinhe(e))for(const k of data.xinhe.ports)highlight.add(k);
  const transfer=data.bohai&&['bohai-sea','bohai','city-bohai',data.bohai.outer,data.bohai.inner].includes(e?.id);
  if(transfer&&phase!=='old'){
   highlight.add(data.bohai.inner);highlight.add(data.bohai.outer);
@@ -426,6 +475,7 @@ function vectors(){
   const ps=phase==='old'&&r.key===data.bohai?.outer?data.bohai.oldRoad:r.points;
   line(ps,'#fff5c6',6);line(ps,'#af321d',3);
  }
+ drawXinhe(e);
  for(const p of Object.values(data.ports)){
   const active=highlight.has(p.key);
   if(!layers.port&&!active)continue;
@@ -466,7 +516,9 @@ function symbols(){
  for(const [x,y,id,c,name,a] of labels){
   g.font=(a?'600 14':'500 12')+'px system-ui';g.textAlign='center';g.textBaseline='middle';
   const w=g.measureText(name).width+13;
-  for(const [dx,dy] of [[0,-23],[0,23],[w/2+11,0],[-w/2-11,0],[w/2+9,-22],[-w/2-9,22],[-w/2-10,-23],[w/2+10,23],[0,42],[0,-42]]){
+  const below=id==='xinhe'&&name==='外海汇合点';
+  const anchor=id==='xinhe'&&W<500?clamp(x,1+w/2,W-2-w/2)-x:0;
+  for(const [dx,dy] of [[anchor,below?23:-23],[anchor,below?-23:23],[w/2+11,0],[-w/2-11,0],[w/2+9,-22],[-w/2-9,22],[-w/2-10,-23],[w/2+10,23],[0,42],[0,-42]]){
    const u=x+dx-w/2,v=y+dy-11;
    if(u<1||v<1||u+w>W-1||v+22>H-1||busy.some(([i,j,b,h])=>u<i+b+3&&u+w+3>i&&v<j+h+2&&v+24>j))continue;
    g.beginPath();g.roundRect(u,v,w,22,4);g.fillStyle=c;g.fill();g.lineWidth=1;g.strokeStyle='#fff4d7';g.stroke();
@@ -549,7 +601,15 @@ function info(e){
   el('strong',dateNote(r));
   if(r.id==='leling'||r.laterTown==='leling')el('p','208 年开局尚未单列乐陵郡。213 年是剧本采用的分界，具体设郡月份待考。两条道路按剧本连城关系和地形规划。');
  }
- if(e.id==='crossings'){
+ if(data.xinhe&&isXinhe(e)&&e.id!=='xinhe')jump('xinhe','查看新河联运全线');
+ if(e.id==='xinhe'){
+  jump('yuyang','渔阳新河港 · 西接');jump('youbeiping','右北平港 · 出海');
+  jump('voyage-84','燕郡至渔阳北港');jump('voyage-107','渤海至辽西');
+  el('strong',phase==='old'?'原航线在两港中断':'西接燕郡、渔阳北港，东接渤海至辽西航线');
+  el('p','渔阳北港与渔阳新河港是两处泊位。新河西口沿河汊接入原航道，右北平港顺河口出海，在海上主线分向渤海或辽西。');
+  table([['航段','图上估算'],...['西侧汇合点至渔阳新河港','新河两港之间','右北平港至外海汇合点'].map((title,i)=>[title,r.km[i]+' km'])]);
+  el('small','金线为 GIS 拟议航段，沿用现有水面和泊位。具体线位及水深未获史料确认。游戏航权和开渠机制保持原样。');
+ }else if(e.id==='crossings'){
   el('strong','48 次过水记录　32 处原点位　31 处建议点位');
   el('p','先核对两岸，再合并钜鹿东口。序号沿用原记录，共用路段只列一次。点击条目查看原线、依据及相关道路。');
   el('p','史据高表示有对应交通事件，中表示有具名地段或相关设施，低表示仅能参照区域水系。31 处精确落点均为低可信度。');
@@ -710,7 +770,7 @@ function choose(id,reset=true){
  $('item').value=id;
  for(const b of document.querySelectorAll('[data-id]'))b.setAttribute('aria-pressed',b.dataset.id===id);
  if(data.reviews){
-  const panel=$('layers'),survey=e.type==='ford'||e.id==='crossings';
+  const panel=$('layers'),survey=e.type==='ford'||e.id==='crossings'||e.id==='xinhe';
   if(survey&&panel.open){panel.dataset.reopen='yes';panel.open=false}
   if(!survey&&panel.dataset.reopen){panel.open=true;delete panel.dataset.reopen}
   if(survey&&W<=600)canvas.scrollIntoView({block:'start'});
@@ -774,7 +834,7 @@ async function load(){
  await Promise.all(['han','d22','layers'].map(raster));
  catalog();controls();
  $('notice').textContent=data.sheets.han.notice;
- for(const [file,title] of Object.entries({...(data.reviews?{'survey419.geojson':'津港考证、城际路与公共路段 · 4.19'}:{}),...(data.bohai?{'bohai.geojson':'渤海河海联运 · 4.18','roads.geojson':'燕赵齐鲁城际路与过水点 · 4.18'}:{}),...(data.oldLanes?{'connections.geojson':'三津接路与出海线 · 4.17'}:{}),'additions.geojson':'北扩两港 · 4.16','survey-208.gpkg':'19 港与三津 · 4.15','han.geojson':'汉中港津 · 4.15','d22.geojson':'燕赵齐鲁港津 · 4.15','d22-414.geojson':'燕赵齐鲁接驳 · 4.14','han-414.geojson':'汉中接驳 · 4.14','d22-413.geojson':'燕赵齐鲁城际路 · 4.13','han-413.geojson':'汉中城际路 · 4.13','d22-208.gpkg':'史地考证 · 4.11','history.geojson':'查勘图形 · 4.11','d22-terrain.tif':'高程、坡度与高差','d22-forms.tif':'地貌分类','d22-water.tif':'旧水面','sites.geojson':'原始城港点位','atlas.json':'全图索引及向量数据'})){
+ for(const [file,title] of Object.entries({...(data.xinhe?{'xinhe.geojson':'新河两端与河海联运 · 4.20'}:{}),...(data.reviews?{'survey419.geojson':'津港考证、城际路与公共路段 · 4.19'}:{}),...(data.bohai?{'bohai.geojson':'渤海河海联运 · 4.18','roads.geojson':'燕赵齐鲁城际路与过水点 · 4.18'}:{}),...(data.oldLanes?{'connections.geojson':'三津接路与出海线 · 4.17'}:{}),'additions.geojson':'北扩两港 · 4.16','survey-208.gpkg':'19 港与三津 · 4.15','han.geojson':'汉中港津 · 4.15','d22.geojson':'燕赵齐鲁港津 · 4.15','d22-414.geojson':'燕赵齐鲁接驳 · 4.14','han-414.geojson':'汉中接驳 · 4.14','d22-413.geojson':'燕赵齐鲁城际路 · 4.13','han-413.geojson':'汉中城际路 · 4.13','d22-208.gpkg':'史地考证 · 4.11','history.geojson':'查勘图形 · 4.11','d22-terrain.tif':'高程、坡度与高差','d22-forms.tif':'地貌分类','d22-water.tif':'旧水面','sites.geojson':'原始城港点位','atlas.json':'全图索引及向量数据'})){
   const a=document.createElement('a');a.download=file;a.href=file;a.textContent=title+' ↓ '+file.split('.').at(-1);$('links').append(a);
  }
  ready=true;W=canvas.clientWidth;H=canvas.clientHeight;

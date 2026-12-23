@@ -1,0 +1,11 @@
+bidirectional network 9 nodes 8 legs, junction degrees 4 and 3
+936,84:943,109 6621 samples, dry 0, sea transitions 0
+943,109:978,73 10018 samples, dry 0, sea transitions 0
+956,135:943,109 5686 samples, dry 0, sea transitions 0
+943,109:117.2,39.87 9125 samples, dry 0, sea transitions 0
+117.2,39.87:118.72,39.7 12252 samples, dry 0, sea transitions 0
+118.72,39.7:xin-sea 4633 samples, dry 0, sea transitions 1
+1017,177:xin-sea 4802 samples, dry 0, sea transitions 0
+xin-sea:1071,157 6057 samples, dry 0, sea transitions 0
+unchanged destinations 267 resegmented 7 forward and reverse joins 1592 gaps 0
+GeoJSON 8 lines 4 points, all matched

@@ -45,3 +45,6 @@ th,td{padding:6px;border-bottom:1px solid var(--line)}th{background:#efecdf;font
 #review-list small{margin-left:auto}
 #review-list button:hover,.review-roads button:hover{background:#e3ebdf}
 #record a{line-height:1.9}
+
+#xinhe-link{width:100%;margin:-5px 0 12px;padding:9px;background:#e0eeee;border:1px solid #a5c5c9;color:#104e60}
+#xinhe-link[aria-pressed=true]{background:#105769;color:#fff8dd}
