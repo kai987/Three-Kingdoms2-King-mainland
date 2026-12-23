@@ -1,0 +1,20 @@
+records {'river': 11, 'coast': 5, 'port': 15, 'ferry': 4} features 99 sources 23
+p-wei 魏郡 · 淇口转运 建议复核 19.1 dry 0.0
+p-dongjun 东郡 · 黄河 原位待考 0.0 wet 0.5
+p-qinghe 清河 · 黄河侧 建议复核 32.3 dry 0.0
+p-pingyuan 平原 · 黄河 原位待考 0.0 wet 0.1
+p-jinan 济南 · 黄河 原位待考 0.0 wet 0.4
+p-qinghe-west 清河 · 白沟方向 原位待考 0.0 wet 0.1
+p-bohai 渤海 · 浮阳方向 原位待考 0.0 wet 0.1
+p-julu 钜鹿 · 大陆泽东缘 原位待考 0.0 wet 0.1
+p-hejian 河间 · 水网转运 原位待考 0.0 wet 0.2
+p-yuyang 渔阳 · 新河西口 建议复核 31.2 wet 0.0
+p-youbeiping 右北平 · 新河东段 建议复核 24.9 dry 0.0
+p-lu 鲁 · 泗水 建议复核 32.3 dry 0.0
+p-langya 琅邪 · 开阳城东 建议复核 30.8 dry 0.0
+p-beihai 北海 · 莱州湾 原位待考 0.0 wet 4.2
+p-liaoxi 辽西 · 冀东近海 原位待考 0.0 wet 0.5
+yanjin 延津 新增线索 - wet 0.0
+baima 白马津与黎阳 新增线索 - dry 0.0
+cangting 仓亭津 新增线索 - dry 0.0
+zhanggong 张公渡 新增线索 - wet 0.0

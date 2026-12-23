@@ -1,0 +1,4 @@
+1440 900 35 records + citations, wheel drag 3 views, line registration, switches, no overflow/errors OK
+390 844 tap pinch 3 views, line registration, switches, no overflow/errors OK
+844 390 tap pinch 3 views, line registration, switches, no overflow/errors OK
+320 680 tap pinch 3 views, line registration, switches, no overflow/errors OK
