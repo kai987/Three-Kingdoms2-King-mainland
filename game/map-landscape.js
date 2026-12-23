@@ -627,7 +627,18 @@
   }
   apply();
  }
- const api={marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ // Fixed world coordinates for all zoom levels. One atlas is shared by
+ // both projections. Clip each window before painting ports and canals.
+ function estuaries(projection){
+  const art=root?.GameEstuaries;
+  if(!art)return '';
+  const {width,height,scale,hash}=art;
+  const url=asset('estuaries.webp','?v='+hash);
+  const windows=art[projection==='eqc'?'eqc':'laea'].map(([x,y,w,h,u,v])=>
+   `<svg x="${x/scale}" y="${y/scale}" width="${w/scale}" height="${h/scale}" viewBox="${u} ${v} ${w} ${h}" overflow="hidden"><use href="#estuary-atlas"/></svg>`);
+  return `<g id="map-estuaries" pointer-events="none" aria-hidden="true"><defs><image id="estuary-atlas" href="${url}" width="${width}" height="${height}"/></defs>${windows.join('')}</g>`;
+ }
+ const api={estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

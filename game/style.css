@@ -212,7 +212,7 @@ user-select:none;
 cursor:grab
 }
 /* Smooth the continuous painting at fractional zoom. Keep castle sprites crisp. */
-#map-detail image,#merchant-shipping,#merchant-shipping image,.canal-water image,
+#map-detail image,#map-estuaries,#merchant-shipping,#merchant-shipping image,.canal-water image,
 .fort-pivot,
 :is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image:is([href*="map-regions.webp"],[href*="map-wide.webp"]){image-rendering:auto}
 #world-map.dragging,#world-map.dragging .city-hit,#world-map.dragging .map-city-name{cursor:grabbing}
@@ -1526,7 +1526,7 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
 #map-topics #topic-index {border-left:1px solid #a08c5e;color:var(--atlas-gold);font-size:14px}
 #map-topics button:focus-visible,#map-topic-list button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 #stage:is([data-topic=grain],[data-topic=army],[data-topic=people]) #world-map {
- & > image, & #map-detail image, & .canal-water image {
+ & > image, & #map-detail image, & #map-estuaries, & .canal-water image {
   filter:saturate(.48) brightness(.72)
  }
 }

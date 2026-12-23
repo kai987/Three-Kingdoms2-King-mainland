@@ -121,6 +121,13 @@ def verify_extent(assets):
     extent = safe_read(HERE, 'map-source/extent.json')
     if not assets['map-bridge-banks.js'].partition(b'\n')[0].endswith(sha256(extent).encode()):
         raise ValueError('Stale bridge banks. Run game/build_bridge_banks.py')
+    pigment = json.loads(safe_read(HERE, 'map-source/estuary-render.json'))
+    inputs = ('render_estuaries.cjs', 'map-source/extent.json', 'map-bridge-banks.js',
+              'map-bridge-fit.js', 'project-map.js')
+    outputs = ('map-estuaries.js', 'assets/map-estuaries.webp')
+    if (pigment.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in inputs}
+            or pigment.get('outputs') != {name: sha256(assets.get(name, b'')) for name in outputs}):
+        raise ValueError('Stale estuary art. Run node game/render_estuaries.cjs')
     record = json.loads(extent)
     sources = ('build_extent.py', 'render_extent.cjs', 'geographic_grid.py', 'geographic_routes.py',
                'river_widths.py', 'river_curves.py', 'map-river-curves.js', 'config/river-network.json', 'config/river-bends-29.json', 'config/atlas-28.json',

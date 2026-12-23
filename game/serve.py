@@ -1023,6 +1023,8 @@ def main():
               '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),
               '/map-road-fit.js': ('map-road-fit.js', 'text/javascript; charset=utf-8'),
               '/map-roadside.js': ('map-roadside.js', 'text/javascript; charset=utf-8'),
+              '/map-estuaries.js': ('map-estuaries.js', 'text/javascript; charset=utf-8'),
+              '/assets/map-estuaries.webp': ('assets/map-estuaries.webp', 'image/webp'),
               '/map-landscape.js': ('map-landscape.js', 'text/javascript; charset=utf-8'),
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),
               '/map-military.js': ('map-military.js', 'text/javascript; charset=utf-8'),

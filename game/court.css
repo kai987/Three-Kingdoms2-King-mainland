@@ -105,7 +105,7 @@ body #notice.error:not(:empty){color:#871c14}
 #game-loading-cover[data-cover=river] .loading-cover-name{background:linear-gradient(#fff2ba,#d3a249);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(2px 4px 3px #0009);-webkit-text-stroke:1px #f4d393}
 #game-loading-cover[data-cover=river] .loading-cover-number{font-size:.39em;color:#e04d32;background:#35150de6;border:3px solid #be4129;outline:1px solid #cd502e;outline-offset:-6px;padding:.04em .09em;border-radius:4px;transform:none;align-self:end;margin-bottom:.26em}
 #game-loading-cover[data-cover=river] .loading-cover-subtitle{font-family:var(--ui);letter-spacing:.6em;margin:8px 0 0;font-weight:600;color:#f2d18b;text-shadow:0 2px 3px #00100c}
-#game-loading-cover[data-cover=river] .loading-cover-scenario{position:fixed;bottom:4.7vh;right:3.4vw;height:auto;width:auto;max-width:56%;font:600 clamp(18px,1.8vw,34px)/1.4 var(--ui);text-align:right;text-shadow:0 2px 5px #000,0 1px 10px #000}
+#game-loading-cover[data-cover=river] .loading-cover-scenario{position:fixed;bottom:4.7vh;right:3.4vw;height:auto;width:auto;max-width:56%;font:400 clamp(18px,1.8vw,34px)/1.4 var(--ui);font-synthesis:none;text-align:right;text-shadow:0 2px 5px #000,0 1px 10px #000}
 @media(aspect-ratio > 1/1){
  #game-loading-cover[data-cover=river] .loading-cover-scenario{width:56%}
 }
@@ -940,6 +940,9 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
 }
 #game-loading-cover[data-cover=river] :is(#title-actions button,#game-loading-start:not([hidden])){
  font-family:var(--ui)
+}
+#game-loading-cover[data-cover=river] #game-loading-start:lang(zh-Hant){
+ font-weight:400;font-synthesis:none;-webkit-text-stroke:.014em currentColor
 }
 /* Only the depicted person receives the two Chibi plates. The underlying
    portrait remains available if this optional illustration cannot load. */

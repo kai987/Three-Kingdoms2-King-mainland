@@ -20,6 +20,28 @@ def write(font, filename):
     print(filename, len(font.getBestCmap()), "characters")
 
 
+def balance_titles(source):
+    """Replace the heavier plate cuts with the companion face's regular hand."""
+    kai.load_source(source)
+    path = ASSETS / "court-inscription.woff"
+    font = TTFont(path, recalcTimestamp=False)
+    cmap = font.getBestCmap()
+    for char in "開始戰役口中下旬":
+        name = cmap[ord(char)]
+        shape = kai.adapt(char, display=True)
+        # Preserve the opening plate's larger ink box beside 遊戲.
+        if char in "開始":
+            shape = kai.scale(shape, xfact=1.11, yfact=1.13, origin=(125, 100))
+        outline = kai.glyph(shape)
+        outline.recalcBounds(font["glyf"])
+        font["glyf"][name] = outline
+        advance, _ = font["hmtx"][name]
+        font["hmtx"][name] = (advance, outline.xMin)
+    font["head"].fontRevision = 1.3
+    font["name"].setName("Version 1.3", 5, 3, 1, 1033)
+    font.save(path)
+
+
 def extend(chars, source):
     kai.load_source(source)
     original = TTFont(ASSETS / "court-inscription.woff").getBestCmap()
@@ -103,6 +125,7 @@ if __name__ == "__main__":
     if len(sys.argv) != 4:
         sys.exit("Usage: menu.py chars.txt TW-Kai.ttf YujiSyuku-Regular.ttf")
     chars = set(map(ord, Path(sys.argv[1]).read_text().strip())) | {32}
+    balance_titles(sys.argv[2])
     extend(chars, sys.argv[2])
     reading_subset(chars, sys.argv[3], "Court Brush JP", "court-brush-jp.woff2")
     reading_subset(chars, sys.argv[2], "Court Reading", "court-reading.woff2", traditional=True)
