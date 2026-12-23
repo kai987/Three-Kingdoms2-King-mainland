@@ -1,0 +1,401 @@
+// The atlas host supplies the camera, palettes, marker collision and canvas.
+const cache=new Map(),pending=new Set(),queue=new Set();
+const xinKey='historical_canal_xin', rows=new Map();
+const kindNames={city:'城池',port:'港口',road:'道路',cross:'过水点',ferry:'津渡',canal:'运河',voyage:'航程',river:'水系'};
+const defaults={city:'城池',port:'港口津渡',road:'城际道路',access:'接港道路',cross:'过水点',pass:'山口候选',river:'内河航线',sea:'沿海航线',explore:'探索航线',canal:'运河工程',grid:'分幅边界',old:'原线对照'};
+let connectivity,d,epoch,date,open,selection,roads,ports,lanes,activeCross,needed=[],loaded=0;
+export let xin;
+const month=pair=>pair[0]*100+pair[1];
+const stamp=t=>Math.floor(t/100)+' 年 '+t%100+' 月';
+const label=k=>epoch.active[k]?.label||d.towns[k]?.name||k;
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const optionsFor=pairs=>pairs.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join('');
+const link=(id,n)=>`<button data-pick="${esc(id)}">${esc(n)}</button>`;
+const src=(url,title)=>/^https?:\/\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a> `:'';
+const datesOK=v=>(!v.event||open.has(v.event))&&(!v.dates||v.dates.some(k=>open.has(k)));
+const title=r=>label(r.src)+' — '+(r.pier?d.ports[r.dst].label:label(r.dst));
+const bounds=(x,y,w,h)=>[[x,y],[x+w,y+h]];
+const visibleBox=([x,y,w,h])=>Math.abs(x+w/2-center[0])<(W/z+w)/2&&Math.abs(y+h/2-center[1])<(H/z+h)/2;
+export const wet=(r,i)=>r.water[i]===1||r.water[i]===2&&xin;
+async function obtain(key){
+ const [x,y,w,h]=key==='overview'?[312,0,1248,1200]:d.tiles[key].bounds;
+ const scale=key==='overview'?1:8,n=w*h*scale*scale;
+ const raw=await binary(key+'.bin');
+ if(raw.byteLength!==n*9)throw Error(key);
+ const r={k:key,national:true,x,y,w,h,scale,width:w*scale,height:h*scale,heightM:new Int16Array(raw,0,n),
+  slope:new Uint16Array(raw,2*n,n),relief:new Uint16Array(raw,4*n,n),form:new Uint8Array(raw,6*n,n),
+  shade:new Uint8Array(raw,7*n,n),water:new Uint8Array(raw,8*n,n)};
+ cache.set(key,r);
+}
+function pump(){
+ while(pending.size<2&&queue.size){
+  const k=queue.values().next().value;queue.delete(k);
+  if(!needed.includes(k)||pending.has(k)||cache.has(k))continue;
+  pending.add(k);
+  obtain(k).catch(()=>{$('readout').textContent=k+' 图幅读取失败，请刷新'}).finally(()=>{
+   pending.delete(k);pump();schedule();
+  });
+ }
+}
+function terrain(){
+ const list=Object.keys(d.tiles).filter(k=>visibleBox(d.tiles[k].bounds));
+ needed=(z>2||W<500&&z>=1.3)?list.sort((a,b)=>distance(a)-distance(b)).slice(0,4):[];
+ function distance(k){
+  const [x,y,w,h]=d.tiles[k].bounds;
+  return Math.hypot(x+w/2-center[0],y+h/2-center[1]);
+ }
+ for(const k of cache.keys())if(k!=='overview'&&!needed.includes(k))cache.delete(k);
+ loaded=0;
+ for(const k of ['overview',...needed]){
+  const r=cache.get(k);
+  if(!r){queue.add(k);continue}
+  g.drawImage(paint(r),r.x,r.y,r.w,r.h);
+  if(k!=='overview')loaded++;
+ }
+ pump();
+ if(layers.grid)for(const k of list){
+  const [x,y,w,h]=d.tiles[k].bounds;
+  g.strokeStyle='#26443892';g.lineWidth=1/z;g.setLineDash([4/z,5/z]);g.strokeRect(x,y,w,h);g.setLineDash([]);
+  g.fillStyle='#123a33';g.font=`600 ${12/z}px system-ui`;g.fillText(k,x+6/z,y+17/z);
+ }
+ const tier=needed.length?loaded===needed.length?'精查格网':'加载图幅 '+loaded+'/'+needed.length:'全图概览';
+ const key=base+tier;
+ if($('guide').dataset.key!==key){
+  $('guide').dataset.key=key;
+  const legend=base==='form'?forms.slice(1).map((n,i)=>`<i style="background:#${palettes.form[i+1]}"></i>${n}`).join(''):
+   `<b style="background:linear-gradient(90deg,${palettes[base].map(c=>'#'+c)})"></b>${stops[base].join('　')} ${base==='grade'?'°':'m'}`;
+  $('guide').innerHTML=`<strong>${tier}</strong>　城 ●　港 ◆　津 ■　<em style="color:#91411d">陆路</em><em style="color:#00617c">航线</em><br>${legend}`;
+ }
+}
+export function render(){
+ terrain();
+ const selected=rows.get(selection),thin=z<1.5;
+ if(layers.canal)for(const t of d.joins){
+  if(!open.has(t.event)||!datesOK(d.paths[t.host]))continue;
+  if(t.proposed)line(t.p,'#793f76',2.4,[3,4]);
+  if(z>2)pin(t.p[0],t.event,'diamond','#723872',z>12?(t.proposed?'拟接渠':'拟转运'):'');
+ }
+ function pin(point,id,shape,color,name=''){
+  pins.push([point,id,shape,color,name,selection===id]);
+ }
+ for(const [k,c] of Object.entries(d.canals)){
+  if(!layers.canal||date<month(c.start))continue;
+  for(const edge of c.edges){
+   const p=d.paths[edge].p;
+   if(!open.has(k))line(p,'#8c381b',2.4,[5,4]);
+   else if(c.course.length)line(p,'#297994',Math.max(2,.68*z));
+  }
+ }
+ for(const [k,l] of lanes){
+  if(!layers[l.kind]||l.kind==='canal'&&!layers.canal)continue;
+  const sea=l.kind==='sea',explore=l.kind==='explore';
+  line(l.p,explore?'#ffedb871':sea?'#b1e5eb':'#043d5a',explore?.9:thin?1:1.75,explore?[2,6]:sea?[6,4]:[]);
+ }
+ for(const r of roads){
+  if(!(r.pier?layers.access:layers.road))continue;
+  line(r.p,r.pier?'#955123':'#754127',thin?.9:2);
+  if(r.pier)line(r.pier,'#673719',2);
+  if(layers.pass&&r.pass)pin(r.pass,'r'+r.num,'diamond','#573e61','山口候选');
+ }
+ for(const [k,v] of activeCross){
+  if(!layers.cross||z<1.7&&k!==selection)continue;
+  if(v.p.length===2)line(v.p,'#f9db97',2.3);
+  pin(v.at,k,'square','#a44a28',z>28?v.kind:'');
+ }
+ for(const s of Object.values(d.studies))if(s.ends&&layers.port){
+  for(const l of s.links)line(l.points,'#87471b',2);
+  line(s.ends,'#fff2ba',2,[4,3]);pin(s.ends[0],s.id,'square','#872917',s.name);
+ }
+ if(layers.old){
+  if(selected?.type==='river'&&selected.obj.p)line(selected.obj.p,'#822861',2,[4,3]);
+  for(const [k,c] of Object.entries(epoch.active)){
+   const old=d.towns[k].old;
+   if(String(c.xy)!==String(old)){line([old,c.xy],'#822861',1.6,[3,3]);pin(old,k,'square','#822861','原'+label(k))}
+  }
+  for(const [k,v] of ports)if(String(v.old)!==String(v.position)){
+   line([v.old,v.position],'#822861',1.5,[2,3]);pin(v.old,k,'square','#822861','原港');
+  }
+  for(const v of Object.values(d.paths))if(v.old)line(v.old,'#822861',1.5,[4,3]);
+ }
+ for(const [k,v] of ports)if(layers.port||selection===k)
+  pin(v.position,k,'diamond',v.modes.some(m=>m==='sea'||m==='explore')?'#164584':'#016471',z>5||k===selection?v.label:'');
+ for(const [k,c] of Object.entries(epoch.active))if(layers.city||selection===k)
+  pin(c.xy,k,'circle','#163c34',c.label);
+ if(thin&&layers.city)for(const k of ['liaodong','dunhuang','nanhai','jiangxia','henan','shujun','wujun','jincheng','yan','jiaozhi'])
+  if(epoch.active[k])pins.push([epoch.active[k].xy,k,'circle','#163c34',label(k),true]);
+ if(selected){
+  for(const p of selected.lines){
+   if(!p.length)continue;
+   line(p,'#582c20',5);line(p,'#ffcc53',3,selected.preview?[5,5]:[]);
+  }
+  for(const p of selected.dots)pin(p,selection,'circle','#9f3020',selected.name);
+ }
+}
+function catalog(){
+ rows.clear();
+ open=new Set(Object.keys(d.canals).filter(k=>date>=month(d.canals[k].opens)));
+ xin=open.has(xinKey);
+ const enter=(id,type,name,obj,lines=[],dots=[],extra='',preview=false)=>rows.set(id,{id,type,name,obj,lines,dots,preview,query:[name,extra,id].join(' ').toLowerCase()});
+ for(const [k,c] of Object.entries(epoch.active))enter(k,'city',c.label,c,[],[c.xy],[c.seat,d.towns[k].name,d.towns[k].traditional,c.tile].join(' '));
+ ports=Object.entries(d.ports).filter(([,v])=>epoch.active[v.id]&&datesOK(v));
+ for(const [k,v] of ports)enter(k,'port',v.label,v,[],[v.position],v.tile);
+ lanes=Object.entries(d.paths).filter(([,v])=>datesOK(v));
+ connectivity=new Map();
+ for(const proposals of [false,true]){
+  const graph=new Map();
+  function join([a,b]){
+   if(!graph.has(a))graph.set(a,new Set());
+   if(!graph.has(b))graph.set(b,new Set());
+   graph.get(a).add(b);graph.get(b).add(a);
+  }
+  for(const [,v] of lanes)if(v.kind!=='explore')join(v.nodes);
+  for(const t of d.joins)if(open.has(t.event)&&datesOK(d.paths[t.host])&&(proposals||!t.proposed))
+   join([d.paths[t.edge].nodes[0],d.paths[t.host].nodes[0]]);
+  const reach=new Set([d.ports['bohai@992,184'].node]);
+  for(const key of reach)for(const j of graph.get(key)||[])reach.add(j);
+  for(const n of reach)if(!connectivity.has(n))connectivity.set(n,proposals?'依赖拟接渠，不能确认直航。':'可接常规海路 · 按勘察线及拟转运点计算。');
+ }
+ roads=epoch.roads.map(i=>d.roads[i]).filter(r=>!r.pier||datesOK(d.ports[r.dst]));
+ activeCross=[];
+ for(const r of roads){
+  enter('r'+r.num,'road',title(r),r,r.pier?[r.p,r.pier]:[r.p],[],r.id);
+  r.cross.forEach((c,j)=>{
+   if(!datesOK(c))return;
+   const id='c'+r.num+'-'+j,at=c.p[0].map((n,i)=>(n+c.p.at(-1)[i])/2);
+   activeCross.push([id,{...c,at}]);
+   enter(id,'cross',title(r)+' · '+c.kind,{...c,r},[r.p],[at],d.reviews[c.review]?.name||'');
+  });
+ }
+ for(const v of d.voyages){
+  if(!v.stops.every(k=>rows.has(k))||!v.parts.every(([k])=>datesOK(d.paths[k])))continue;
+  enter('v'+v.id,'voyage',label(v.from)+' — '+label(v.to)+' · '+({river:'内河',sea:'海路',explore:'探索',canal:'运河'})[v.group],v,v.parts.map(([k])=>d.paths[k].p));
+ }
+ for(const s of Object.values(d.studies))if(s.ends)enter(s.id,'ferry',s.name,s,[s.ends,...s.links.map(l=>l.points)],s.ends);
+ for(const [k,c] of Object.entries(d.canals))enter(k,'canal',c.name,c,c.edges.map(edge=>d.paths[edge].p),[],c.route,!open.has(k));
+ for(const v of d.strokes){
+  const river=v.name||d.rivers[v.river]?.name_tc||({Yalong:'雅砻江',Jinsha:'金沙江',Yangtze:'长江',liao:'辽河',yongding:'永定河',zhang:'漳水',hutuo:'滹沱河',fuyang:'滏阳河',ziya:'子牙河',daqing:'大清河',si:'泗水',yi_shu:'沂沭水系',hai:'海河'})[v.river]||v.key;
+  const p=v.aligned?[v.aligned]:(v.replacement?[d.paths[v.replacement].p]:[v.p]);
+  enter('h'+v.index,'river',river+' · '+(v.index+1),v,p,[],river.replace('黃','黄').replace('長','长').replace('漢','汉')+' '+v.key);
+ }
+ const pearl=d.paths['737,796:796,824'];
+ enter('pearl','river','珠江口 · 番禺古海湾',{key:'珠江口',refs:['GZ']},[pearl.p],[],'南海');
+ $('summary').textContent=`${Object.keys(epoch.active).length} 城 · ${ports.length} 港 · ${roads.length} 路 · ${open.size} 项通航`;
+ $('work-state').textContent=stamp(date);
+ $('work').value=date;
+ $('epoch').value=epoch.date;
+ $('when').textContent=stamp(date);
+ if(!rows.has(selection))selection=null;
+ list();details();schedule();
+}
+
+function list(){
+ const q=$('search').value.trim().toLowerCase(),t=$('type').value;
+ const pairs=[];
+ for(const [k,v] of rows)if((!t||t===v.type)&&v.query.includes(q))pairs.push([k,kindNames[v.type]+' · '+v.name]);
+ $('item').innerHTML=optionsFor(pairs.length?pairs:[['','本期开局没有匹配项']]);
+ if(pairs.some(([k])=>k===selection))$('item').value=selection;
+ $('locate').disabled=!pairs.length;
+}
+function details(){
+ const chosen=rows.get(selection);
+ if(!chosen){
+  $('record').innerHTML=`<h2>全国城港路网</h2><p>跨 30 个开局共 160 城，分布在 22 幅。切换剧本查看当时启用的城池，切换工程月份可单独比较运河。点选图标或检索对象查看线路和证据。</p>
+   <p>海港为蓝色菱形，内河港为青色菱形。津渡候选、山口及道路均为勘察建议。当前有 ${activeCross.length} 个过水记录，含共线路段。</p>
+   <h3>重点复核</h3>${link('pearl','珠江出海')}${link('hanzhong','汉中')}${link('jiangxia','江夏')}${link(xinKey,'新河')}${link('baima','白马津')}${link('jincheng','金城')}`;
+  return;
+ }
+ const {type,name,obj:v,id}=chosen;
+ let html=`<div class="rowTitle">${kindNames[type]}　/　${esc(epoch.title)}</div><h2>${esc(name)}</h2>`;
+ const para=t=>{if(t)html+='<p>'+esc(t)+'</p>'};
+ const sources=urls=>{html+=[...new Set(urls||[])].map((u,i)=>src(u,'资料 '+(i+1))).join('')};
+ const cite=s=>{
+  if(!s)return;
+  if(s.evidence)para('史据 '+s.evidence+'　定位 '+s.location);
+  para(s.reason);para(s.caveat);
+  for(const ref of s.refs||[]){
+   const q=d.sources[ref];
+   if(q){html+=src(q.url,q.title);para(q.note)}
+  }
+ };
+ const related=items=>{if(items.length)html+='<div>'+items.join('')+'</div>'};
+ if(type==='city'){
+  const c=d.towns[id];
+  para(v.tile+'　'+v.seat+'　'+v.height+' m');
+  para('接道点　'+coord(v.xy));
+  para('史地参照　'+v.ref.map(n=>Number(n).toFixed(4)+'°').join(' / '));
+  para('原图　'+coord(c.old)+'　·　'+c.place);
+  para(c.note||'沿用项目治所表，已核对地形与接道，精确城址待考。');
+  if(!c.sources.length&&!['hanzhong','xicheng'].includes(id))para('来源为项目 3.17 地名表，缺独立城址引文。');
+  if(c.attestation){
+   const ref=c.attestation;
+   html+=src(ref.url,ref.title+' · '+ref.name);
+   para(ref.note);
+  }
+  sources(c.sources.filter(url=>url!==c.attestation?.url));
+  if(['hanzhong','xicheng'].includes(id))cite(d.studies[id]);
+  const changes=[];
+  let old='';
+  for(const e of d.epochs){
+   const t=e.active[id],key=t?t.seat+' '+t.label:'未启用';
+   if(key!==old){changes.push(stamp(e.date)+'　'+key);old=key}
+  }
+  if(changes.length>1)para('开局对照　'+changes.join(' · '));
+  related(ports.filter(([,p])=>p.id===id).map(([k,p])=>link(k,p.label)));
+  related(roads.filter(r=>!r.pier&&[r.src,r.dst].includes(id)).map(r=>link('r'+r.num,'至'+label(id===r.src?r.dst:r.src))));
+ }else if(type==='port'){
+  para(v.tile+'　'+coord(v.position));
+  if(v.dates)related(v.dates.map(k=>link(k,d.canals[k].name)));
+  para('原泊位　'+coord(v.old));
+  const route=roads.find(r=>r.dst===id);
+  related([link(v.id,label(v.id)),...(route?[link('r'+route.num,'接港路 '+route.km+' km')]:[])]);
+  if(!v.study)para('按登记泊位及水陆格网校核，码头位置为推定。');
+  cite(v);cite(d.studies[v.study]);
+  const direct=lanes.filter(([,l])=>l.kind!=='explore'&&l.nodes.includes(v.node));
+  const status=connectivity.get(v.node);
+  para(status||'本期未通航，需经陆路转运。');
+  para('常规相接航段 '+direct.length+' 条。'+(direct.some(([,l])=>l.coastal)?'已补入沿海支线。':''));
+  related([...rows.values()].filter(r=>r.type==='voyage'&&r.obj.stops.includes(id)).map(r=>link(r.id,r.name)));
+ }else if(type==='road'){
+  para(`${v.km} km　平均坡度 ${v.mean}°　最高 ${v.peak} m`);
+  const min=Math.min(...v.profile),span=Math.max(...v.profile)-min||1;
+  html+=`<svg viewBox="0 0 284 55" role="img" aria-label="沿线现代高程"><path fill="#b7cda8" stroke="#457356" d="M0 54 ${v.profile.map((h,i)=>'L'+i*4+' '+(51-47*(h-min)/span)).join(' ')} L284 54Z"/></svg>`;
+  para(v.method==='DEM'?'现代高程、坡度与过水成本推算，优先共用通道。线位及渡法待考。':'沿用 '+v.method+' 勘察线。');
+  related([link(v.src,label(v.src)),link(v.dst,v.pier?d.ports[v.dst].label:label(v.dst))]);
+  const parents=Object.keys(epoch.routes).filter(k=>epoch.routes[k].some((t,i,arr)=>
+   (t===v.src&&arr[i+1]===v.dst)||(t===v.dst&&arr[i+1]===v.src)));
+  if(!v.pier&&!parents.some(k=>d.catalog[k].history?.basis))para('该段缺单独道路史证，按剧本连接和地形推定。');
+  for(const key of parents){
+   const rec=d.catalog[key].history;
+   if(epoch.routes[key].length>2)para(epoch.routes[key].map(label).join(' → '));
+   para(rec?.basis);sources([rec?.source,...(rec?.sources||[])].filter(t=>typeof t==='string'));
+  }
+  related(v.cross.flatMap((c,i)=>datesOK(c)?[link('c'+v.num+'-'+i,c.kind)]:[]));
+ }else if(type==='cross'){
+  para(v.kind+'　'+coord(v.p[0]));
+  if(v.review)cite(d.reviews[v.review]);
+  else para('按道路与水面交叠定位。图面河宽经过夸张，无法据此确定古桥长度或渡口年代。');
+  related([link('r'+v.r.num,title(v.r))]);
+ }else if(type==='voyage'){
+  para(v.parts.length+' 段　'+(v.group==='explore'?'探索线单列，不计入常规海路。':'按共同节点衔接。'));
+  related(v.stops.map(k=>link(k,d.ports[k].label)));
+  const h=d.catalog[v.id]?.history;
+  para(h?.basis);sources(h?.sources);
+  for(const [k] of v.parts){
+   const edge=d.paths[k],r=d.rivers[edge.river];
+   if(r){para(r.name_tc);sources(r.sources)}
+   if(edge.event)related([link(edge.event,d.canals[edge.event].name)]);
+  }
+ }else if(type==='canal'){
+  para((open.has(id)?'已通航':date<month(v.start)?'未动工 · 虚线预览':'施工中 · 未通航')+'　'+stamp(date));
+  para('开工 '+stamp(month(v.start))+'　通航 '+stamp(month(v.opens)));
+  para(v.history[0]);para('工程月份按游戏事件推算。切换下列节点只改变工程状态，保留当前剧本城池。');
+  html+=`<button data-date="${month(v.start)}">开工时</button><button data-date="${month(v.opens)}">通航时</button>`;
+  related(v.stops.filter(k=>rows.has(k)).map(k=>link(k,d.ports[k].label)));
+  for(const t of d.joins.filter(t=>t.event===id)){
+   para((t.proposed?'紫色虚线为拟接渠，待证，未计入直航。':'与既有水道相交，拟作转运点。')+' '+coord(t.p[0]));
+  }
+  sources(v.refs);
+ }else if(type==='river'){
+  para(v.key);cite(v);
+  if(v.flag)para(v.flag+' 开启原线对照查看旧线。');
+  if(v.study)cite(d.history.find(q=>q.id===v.study));
+  if(v.inside)para('原线 '+v.inside+' 个格网内顶点，'+v.dry+' 个偏离新水面。'+(v.aligned?'循新水面重拟中心线，古槽位置待核。':v.replacement?'改用登记水上走廊。':'保留参考线。'));
+  sources(d.rivers[v.river]?.sources);
+ }else cite(v);
+ $('record').innerHTML=html;
+}
+function chooseRecord(id,zoom=true){
+ const row=rows.get(id);if(!row)return;
+ selection=id;
+ if($('item').querySelector('option[value="'+CSS.escape(id)+'"]'))$('item').value=id;
+ else{$('search').value='';$('type').value='';list()}
+ if(zoom)fit([...row.dots,...row.lines.flat()],row.type==='city'?52:30);
+ $('readout').textContent='';details();schedule();
+ history.replaceState(null,'','#national/'+epoch.date+'/'+date+'/'+encodeURIComponent(id));
+}
+export function inspect(x,y){
+ const hit=hits.slice().reverse().find(([u,v,w,h])=>x>=u&&x<=u+w&&y>=v&&y<=v+h);
+ if(hit&&rows.has(hit[4])){chooseRecord(hit[4],false);return}
+ const p=world(x,y);
+ const r=[...cache.values()].reverse().find(t=>p[0]>=t.x&&p[0]<t.x+t.w&&p[1]>=t.y&&p[1]<t.y+t.h);
+ if(!r)return;
+ const i=Math.floor((p[1]-r.y)*r.scale)*r.width+Math.floor((p[0]-r.x)*r.scale);
+ g.save();g.lineWidth=.68;
+ const cut=lanes.some(([,v])=>v.kind==='canal'&&g.isPointInStroke(path(v.p),...p));
+ g.restore();
+ $('readout').textContent=`${coord(p)}　${r.k==='overview'?'概览':r.k} · ${wet(r,i)||cut?'水面':forms[r.form[i]]} · ${r.heightM[i]} m · ${r.slope[i]/10}° · 高差 ${r.relief[i]} m`;
+}
+export function home(){
+ selection=null;center=[1017,610];z=Math.min((W-36)/873,(H-66)/838);details();schedule();
+ $('tile').value='';history.replaceState(null,'','#national/'+epoch.date+'/'+date);
+}
+function setTime(t){
+ date=+t;catalog();
+ if(selection)chooseRecord(selection,false);
+ else history.replaceState(null,'','#national/'+epoch.date+'/'+date);
+}
+export async function startSurvey(){
+ document.body.classList.add('national');
+ document.querySelector('nav').innerHTML='<button id="home">全国</button><button id="deltaView">D2-2</button><a href="#xinhe">分区详查 ↗</a>';
+ document.querySelector('header div').innerHTML='<b id="when"></b><small>MAP 4.21 · GIS</small>';
+ document.querySelector('.phase').remove();document.querySelector('[data-base="game"]').remove();
+ document.querySelector('aside').innerHTML=`
+ <div class="line"><h2>时序勘察</h2><span id="summary"></span></div>
+ <div class="line"><select aria-label="剧本开局" id="epoch"></select></div>
+ <div class="line"><select aria-label="运河事件" id="work"></select><span id="work-state"></span></div>
+ <div class="line"><select aria-label="图幅" id="tile"></select></div>
+ <div class="line"><select id="type" aria-label="类别"></select><input id="search" type="search" placeholder="搜城池、港口、河流…" aria-label="检索"></div>
+ <div class="line"><select id="item" aria-label="勘察对象"></select><button id="locate">定位</button></div>
+ <div id="readout" role="status"></div>
+ <details open id="layers"><summary>图层管理 <small>可叠加</small></summary><div id="checks"></div></details>
+ <section id="record" aria-live="polite"></section>
+ <details id="files"><summary>全国 GIS 数据下载</summary><div id="links"><a download href="national.gpkg">WGS84 线路、坐标、年代与来源 ↓ GPKG</a><a download href="national.json">完整时序索引 ↓ JSON</a><a download href="national.tif">高程、坡度、高差、地貌、晕渲、水陆 ↓ TIFF · 287 MB</a></div></details>
+ <details><summary>底图来源与判读</summary><p>以 208 年为水系底本。分幅精查格网约 0.46 公里，全图概览为抽样。现代高程用于推算地形，古河槽、海岸及泊位不等同现代测量值。未定过水方式仅作候选。时序模拟不改变战役。</p>
+ <p>${src('https://registry.opendata.aws/terrain-tiles/','Mapzen Terrain Tiles')}${src('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','数据署名')} · Natural Earth</p><p id="notice"></p></details>`;
+ d=await (await fetch('national.json')).json();
+ d.roads.forEach((v,i)=>v.num=i);
+ const [,opening,work,id]=location.hash.split('/');
+ epoch=d.epochs.find(e=>e.date===+opening)||d.epochs.find(e=>e.date===20810);
+ date=+work||epoch.date;
+ $('notice').textContent=d.notice;
+ $('epoch').innerHTML=optionsFor(d.epochs.map(e=>[e.date,e.title]));
+ $('tile').innerHTML=optionsFor([['','全国 · 22 幅有城地区'],...Object.entries(d.tiles).map(([k,v])=>[k,k+'　'+(v.towns.length?v.towns.slice(0,3).map(t=>d.towns[t].name).join('、')+' · '+v.towns.length+' 城':'过境图幅')])]);
+ $('type').innerHTML=optionsFor([['','全部资料'],...Object.entries(kindNames)]);
+ function workMenu(){
+  const events=new Map([[epoch.date,'工程随开局']]);
+  for(const v of Object.values(d.canals))for(const [key,n] of [['start','施工'],['opens','通航']]){
+   const t=month(v[key]);events.set(t,[events.get(t),v.name+n].filter(Boolean).join(' / '));
+  }
+  $('work').innerHTML=optionsFor([...events].sort((a,b)=>a[0]-b[0]));
+ }
+ workMenu();
+ $('epoch').onchange=()=>{epoch=d.epochs.find(e=>e.date===+$('epoch').value);workMenu();setTime(epoch.date);if(selection)chooseRecord(selection)};
+ $('work').onchange=()=>setTime($('work').value);
+ $('tile').onchange=()=>{const k=$('tile').value;if(!k)return home();selection=null;fit(bounds(...d.tiles[k].bounds));details()};
+ $('home').onclick=home;
+ $('deltaView').onclick=()=>{$('tile').value='D2-2';$('tile').onchange()};
+ $('search').oninput=list;$('type').onchange=()=>{$('search').value='';list()};
+ $('item').onchange=()=>chooseRecord($('item').value);
+ $('search').onkeydown=e=>{if(e.key==='Enter')chooseRecord($('item').value)};
+ $('locate').onclick=()=>{chooseRecord($('item').value);canvas.scrollIntoView({block:'nearest'})};
+ $('focus').onclick=()=>selection?chooseRecord(selection):home();
+ $('record').onclick=e=>{
+  if(e.target.dataset.pick)chooseRecord(e.target.dataset.pick);
+  if(e.target.dataset.date)setTime(e.target.dataset.date);
+ };
+ layers.water=true;
+ for(const [k,n] of Object.entries(defaults)){
+  const l=document.createElement('label'),box=document.createElement('input');
+  box.type='checkbox';box.id='show-'+k;layers[k]=box.checked=!['old','explore','pass','grid'].includes(k);
+  box.onchange=()=>{layers[k]=box.checked;schedule()};l.append(box,n);$('checks').append(l);
+ }
+ const buttons=document.querySelectorAll('[data-base]');
+ for(const b of buttons)b.onclick=()=>{base=b.dataset.base;for(const q of buttons)q.setAttribute('aria-pressed',b===q);schedule()};
+ buttons[0].click();
+ await obtain('overview');
+ W=canvas.clientWidth;H=canvas.clientHeight;
+ ready=true;cameraControls();catalog();
+ if(id&&rows.has(decodeURIComponent(id)))chooseRecord(decodeURIComponent(id));else home();
+ $('loading').hidden=true;
+ window.addEventListener('hashchange',()=>location.reload());
+}

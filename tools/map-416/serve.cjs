@@ -19,6 +19,12 @@ const survey=path.resolve('build/m419/public');
 if(fs.existsSync(path.join(survey,'survey419.geojson')))allow(survey,'atlas.json survey419.geojson');
 const xinhe=path.resolve('build/m420/public');
 if(fs.existsSync(path.join(xinhe,'xinhe.geojson')))allow(xinhe,'atlas.json xinhe.geojson');
+const national=path.resolve('build/m421/public');
+if(fs.existsSync(path.join(national,'national.json'))){
+ allow('tools/map-421','national.js');
+ allow(national,'national.json national.tif national.gpkg overview.bin');
+ for(const k of fs.readdirSync(national))if(/^[B-E][1-4](-[1-4])?\.bin$/.test(k))allow(national,k);
+}
 allow('game/assets','map-wide.webp map-d22-412.webp');
 allow('build/m410/public','layers.bin d22-terrain.tif d22-forms.tif d22-water.tif sites.geojson');
 allow('build/m411/public','history.geojson d22-208.gpkg');

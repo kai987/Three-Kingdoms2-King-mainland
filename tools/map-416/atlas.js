@@ -145,8 +145,9 @@ function waterAt(r,x,y){
  }
  return (phase==='old'&&!reviewing()?r.original:r.proposed)[y*1248+x];
 }
+let national;
 function paint(r){
- const key=[base,phase,phase==='old'&&reviewing(),layers.water,layers.oldLane].join();
+ const key=[base,national?.xin,phase,phase==='old'&&reviewing(),layers.water,layers.oldLane].join();
  if(r.last===key)return r.surface;
  const c=r.surface??=document.createElement('canvas');c.width=r.width;c.height=r.height;
  const ctx=c.getContext('2d'),im=ctx.createImageData(c.width,c.height),pixels=im.data;
@@ -158,7 +159,7 @@ function paint(r){
  const vals={height:r.heightM,grade:r.slope,form:r.form,relief:r.relief}[base];
  for(let y=0,i=0;y<r.height;y++)for(let x=0;x<r.width;x++,i++){
   const a=Math.floor((x+.5)*1248/r.width),b=Math.floor((y+.5)*r.h*8/r.height);
-  const wet=layers.water&&waterAt(r,a,b);
+  const wet=layers.water&&(r.national?national.wet(r,i):waterAt(r,a,b));
   const old=r.k==='han'&&phase==='both'&&layers.water&&r.original[i];
   const color=wet?[44,124,153]:old?[155,198,203]:base==='form'&&!vals[i]?[202,196,166]:lut[clamp(vals[i]*(base==='height'||base==='relief'?10:1),0,lut.length-1)];
   const shade=wet?0:(r.shade[i]-128)*(base==='height'?1:.55);
@@ -534,11 +535,15 @@ function draw(){
  if(canvas.width!==Math.round(W*dpi)||canvas.height!==Math.round(H*dpi)){canvas.width=W*dpi;canvas.height=H*dpi}
  g.setTransform(dpi,0,0,dpi,0,0);g.fillStyle='#dfd9c4';g.fillRect(0,0,W,H);
  g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-center[0],-center[1]);g.lineCap='round';g.lineJoin='round';
- ground();pins=[];vectors();surveys(current);g.restore();
+ pins=[];
+ if(national)national.render();
+ else{ground();vectors();surveys(current)}
+ g.restore();
  const km=111.32*Math.cos((50-center[1]/30)*Math.PI/180)/26/z;
  const len=[.5,1,2,5,10,20,50,100,200,500,1000].filter(i=>i/km<(W<500?48:80)).at(-1)||.2;
  $('scale').textContent=len+' km';$('scale').style.width=len/km+'px';
- legend();symbols();
+ if(!national)legend();
+ symbols();
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
 function fit(pts,min=0){
@@ -554,12 +559,14 @@ function markView(key){
  history.replaceState(null,'','#'+encodeURIComponent(key));
 }
 function view(key){
+ if(national)return national.home();
  markView(key);
  const [a,b]=views[key];center=a.map((p,i)=>(p+b[i])/2);
  z=Math.min((W-24)/(b[0]-a[0]),(H-64)/(b[1]-a[1]));
  schedule();
 }
 function inspect(x,y){
+ if(national)return national.inspect(x,y);
  const hit=hits.slice().reverse().find(([i,j,w,h])=>x>=i&&x<=i+w&&y>=j&&y<=j+h);
  if(hit&&index.has(hit[4])){choose(hit[4]);return}
  const pt=world(x,y);
@@ -799,6 +806,9 @@ function controls(){
  $('item').onchange=()=>choose($('item').value,false);
  $('locate').onclick=()=>{choose($('item').value,false);canvas.scrollIntoView({block:'nearest'})};
  $('focus').onclick=()=>choose(current.id);
+ cameraControls();
+}
+function cameraControls(){
  $('plus').onclick=()=>magnify(1.45);$('minus').onclick=()=>magnify(1/1.45);
  canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-clamp(e.deltaY,-200,200)*.002),e.offsetX,e.offsetY)};
  canvas.onkeydown=e=>{
@@ -825,6 +835,7 @@ function controls(){
  new ResizeObserver(schedule).observe(canvas);
 }
 function start(){
+ if(location.hash.startsWith('#national'))return location.reload();
  const hash=decodeURIComponent(location.hash.slice(1));
  choose(index.has(hash)?hash:'yan');
  if(views[hash])view(hash);
@@ -841,4 +852,9 @@ async function load(){
  start();update();$('loading').hidden=true;
  window.addEventListener('hashchange',start);
 }
-load().catch(e=>{console.error(e);$('loading').textContent='地图载入失败，请检查数据文件'});
+async function boot(){
+ if(!location.hash.startsWith('#national'))return load();
+ national=await import('./national.js');
+ await national.startSurvey();
+}
+boot().catch(e=>{console.error(e);$('loading').textContent='地图载入失败，请检查数据文件'});
