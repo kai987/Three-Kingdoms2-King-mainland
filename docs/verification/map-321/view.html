@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三国战役 · 沿岸弯道与城路 · 实机对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071c1b;color:#f7e6c6;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1137px,94%);margin:2.8vh auto}
+header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:600 clamp(23px,3vw,34px)/1.3 "Kaiti SC",serif;margin:5px 0 10px;letter-spacing:.06em}
+a{color:#edca8c;text-decoration:none;border-bottom:1px solid #ac8654}
+small,footer{color:#bbbead;font-size:14px}
+nav{justify-content:flex-start;gap:6px;margin:12px 0}
+button{padding:6px 18px;background:#0d2826;color:inherit;border:1px solid #7a6d4b;font:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#e9c889;color:#211b11;border-color:#ffedc5}
+figure{margin:0;position:relative;isolation:isolate;border:1px solid #bd9960;--cut:47%;background:#152924}
+.frame{overflow:hidden}
+img{width:100%;display:block;pointer-events:none;transform-origin:var(--x) var(--y)}
+.zoom img{transform:scale(var(--zoom,2.05))}
+#zoom{margin-left:auto}
+header a{margin-left:3px}
+@media(max-width:680px){#zoom{margin-left:0;padding:5px 14px}header div{width:100%}}
+#previous{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#bar{position:absolute;top:0;bottom:0;left:var(--cut);background:#ffedb7;width:2px;box-shadow:0 0 6px #28200c}
+#bar::after{content:'‹  ›';position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);white-space:pre;background:#16281ff0;border:1px solid #ffe7a6;border-radius:50%;width:34px;line-height:34px;text-align:center;font-size:19px}
+figure b{position:absolute;background:#051c1af0;bottom:12px;padding:4px 14px;font-weight:500;pointer-events:none;border:1px solid #b79a6c}
+#left{left:12px}#right{right:12px}
+input{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;margin:0;opacity:0;touch-action:pan-y}
+figure:has(:focus-visible){outline:2px solid #efcca0;outline-offset:3px}
+p{margin:8px 0 13px}
+footer{margin-top:12px;gap:5px}
+@media(max-width:680px){button{flex:auto;padding:6px 4px}figure b{font-size:12px;padding:3px 6px;bottom:5px}#left{left:5px}#right{right:5px}p,footer{font-size:14px}header{gap:2px}}
+details{margin-top:20px;border-top:1px solid #866634;padding:14px 0 35px}
+summary{cursor:pointer;color:#f1ce8e;font-size:19px}
+#filter,#edition{background:#16322e;border:1px solid #9c8353;color:inherit;padding:6px;font:inherit}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+td,th{border-bottom:1px solid #3d5044;padding:7px 3px}
+th{color:#d7b478;font-weight:500}
+td:nth-child(4){color:#f3cf82}
+@media(max-width:680px){table{font-size:13px}td:last-child,th:last-child{display:none}#zoom{margin-left:0}header a{margin-right:4px}nav{display:grid;grid-template-columns:repeat(4,1fr)}}
+</style>
+<main>
+ <header><div><small id="scenario">建安十三年十月　·　赤壁之战　/　全域</small><h1>沿岸弯道与城路 · 实机对照</h1></div><a href="#audit">核对 44 对道路 ↓</a><button id="zoom" aria-pressed="true">查看全景</button><a href="http://127.0.0.1:8947/Three-Kingdoms2-King-mainland/#red-fleet">进入游戏 ↗</a></header>
+ <nav aria-label="查看地区"></nav>
+ <div class="compare"><label>对照版本　<select id="edition"><option value="320">3.20 · 清理断头路后</option><option value="319">3.19 · 原始路网</option></select></label></div>
+ <p id="note" aria-live="polite"></p>
+ <figure>
+  <div class="frame"><img id="after" alt="3.21 调整后"></div><div id="previous" class="frame"><img id="before" alt="3.19 调整前"></div>
+  <div id="bar"></div><b id="left">3.19　原路</b><b id="right">3.21　调整后</b>
+  <input type="range" min="0" max="100" value="47" aria-label="原路画面所占百分比">
+ </figure>
+ <footer><span>拖动分隔线或用方向键对照，双击画面恢复居中。</span><span>同一剧本开局　·　21 倍近景　·　关闭势力色</span></footer>
+ <details id="audit">
+  <summary>赤壁全域 · 44 对相邻道路核对表</summary>
+  <p>原路网的统计以 3.19 为起点。3.20 处理城外断头路，3.21 继续处理只有两支的急折。按城堡实际位置反查路网。赤壁全域原有 119 个路端停在城外，调整后 100 个路端均落在城堡范围内。原有 16,117 对陆路互通的城池全部保留。单独通向船只的接驳线不再画成城际道路，水运规则不变。</p>
+  <p>沿道路每隔 0.25 个图上单位取样。两路从同一点出发，间距不超过 2 个单位、延续至少 4 个单位，才计为一对。</p>
+  <p>原有 44 对中，15 对共用路段，9 对清除岔尾，9 对因相邻支路调整退出清单，11 对保留。新路口出现 6 对短距离并行，复测共 17 对。按路口累计的并行长度由 276.75 降至 124 个地图单位。</p>
+  <p>最小夹角大于 45° 的岔口由 117 处降至 36 处。保留清单见下方。城下、河边和密集交汇点需要结合岸线与接入距离判断。</p>
+  <label>筛选　<select id="filter"><option value="">全部</option><option>共用</option><option>清除岔尾</option><option>相邻分支调整</option><option>保留</option></select></label>　<small id="total"></small>
+  <table><thead><tr><th>编号</th><th>近城</th><th>原长</th><th>处理</th><th>地表</th><th>原路口坐标</th></tr></thead><tbody></tbody></table>
+ </details>
+ <details id="angles"><summary>赤壁全域 · 36 处仍大于 45° 的岔口</summary>
+ <p>列出各路口最小夹角。城距为路口到原城池坐标的距离，零表示旧路口就在城池锚点。地表按路口和周围 2 个地图单位采样。</p>
+ <table><thead><tr><th>近城</th><th>夹角</th><th>支路</th><th>城距</th><th>地表</th><th>坐标</th></tr></thead><tbody id="angleRows"></tbody></table></details>
+</main>
+<script>
+const rows=[
+ ['bohai','渤海','看渤海城西侧的河湾。原路向北探入水中再折返，新路沿南岸平缓转向东北。向右拖看旧路，向左拖看新路。',42,54],
+ ['bajun','江州','看城东两座桥之间的水面。原来止于江心的木桥已收回，南边通往对岸的桥保留。',55,52],
+ ['dalian','大连','看辽东半岛南端。金州一带的陆地已连通，两侧海湾和南面的航线保留。',51,50],
+ ['baxi','巴西','城东北的过河处，比较合流后桥尾的变化。',51,51],
+ ['xijun','西郡','城南支线在干道处分流，越过干道后多出的路尾已去掉。',51,52],
+ ['donghai','东海','原路偏向城西北，现由弯曲引道接入城堡。',50,52],
+ ['qiao','谯郡','沿城外官道看通向城堡的短路，原来的城际线路仍保留。',51,53],
+ ['tianshui','天水','山坡与城堡之间补了进城路。对照坡道的转弯方向。',50,53],
+ ['hanzhong','汉中','看汉中城外的谷地，比较桥头与山坡上的分岔。',47,52],
+ ['jiangxia','江夏','看江夏附近的出城路，比较清理前后河岸旁的支路。',46,50],
+ ['chenliu','陈留','看陈留四周的田野，比较多条道路在城边的分岔位置。',49,52],
+ ['guangling','广陵','看临水路口和桥头。沿岸路和跨河路各自接回原方向。',50,48]
+];
+const $=id=>document.getElementById(id),slider=document.querySelector('input'),nav=document.querySelector('nav');
+function slide(){
+ document.querySelector('figure').style.setProperty('--cut',slider.value+'%');
+ $('left').style.visibility=slider.value<20?'hidden':'visible';
+ $('right').style.visibility=slider.value>80?'hidden':'visible';
+}
+slider.oninput=slide;
+slider.ondblclick=()=>{slider.value=50;slide()};
+const figure=document.querySelector('figure');
+figure.classList.add('zoom');
+$('zoom').onclick=()=>{
+ const zoomed=figure.classList.toggle('zoom');
+ $('zoom').textContent=zoomed?'查看全景':'放大路口';
+ $('zoom').setAttribute('aria-pressed',zoomed);
+};
+let selected;
+function compare(){
+ const latest=$('edition').value==='320';
+ $('left').textContent=latest?'3.20　清理后':'3.19　原路';
+ $('before').src=selected+(latest?'prior':'')+'-before.png';
+ $('after').src=selected+'-after.png';
+}
+$('edition').onchange=compare;
+for(const [id,title,note,x,y] of rows){
+ const button=document.createElement('button');
+ button.textContent=title;
+ button.onclick=()=>{
+  for(const item of nav.children)item.setAttribute('aria-pressed',item===button);
+  selected=id;compare();
+  figure.style.setProperty('--zoom',id==='bohai'?3.6:2.05);
+  figure.style.setProperty('--x',x+'%');
+  figure.style.setProperty('--y',y+'%');
+  $('note').textContent=note;
+  slider.value=id==='bohai'?21:47;slide();
+ };
+ nav.append(button);
+}
+nav.firstChild.click();
+for(const row of /*ANGLES*/[]){
+ const tr=document.querySelector('#angleRows').insertRow();
+ for(const value of row)tr.insertCell().textContent=value;
+}
+const auditRows=/*REVIEW*/[];
+function showRows(){
+ const rows=auditRows.filter(r=>!$('filter').value||r[3]===$('filter').value);
+ $('total').textContent=rows.length+' 对';
+ const body=document.querySelector('#audit tbody');
+ body.replaceChildren();
+ for(const values of rows){
+  const tr=body.insertRow();
+  for(const value of values)tr.insertCell().textContent=value;
+ }
+}
+$('filter').onchange=showRows;
+document.querySelector('a[href="#audit"]').onclick=()=>{$('audit').open=true};
+if(location.hash==='#audit')$('audit').open=true;
+showRows();
+</script>
+</html>

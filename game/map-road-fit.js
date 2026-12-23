@@ -1342,6 +1342,9 @@
    for(const v of vertices.values()){v.order=0;v.live=false;v.parent=v.via=null}
    trace();
   }
+  // A fork can become a two-arm hairpin when its old landing disappears.
+  // Smooth only through bends, never a live fork, a gate or a one-way edge.
+  trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect);
   return parts.map((path,i)=>{
    if(path.every(e=>e.keep&&!e.split))return trails[i];
    let d='',last;
@@ -1352,6 +1355,159 @@
    }
    return d||trails[i].split(/[LQ]/,1)[0];
   });
+ }
+ function trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect){
+  const other=(e,v)=>e.a===v?e.b:e.a,round=p=>p.map(n=>+n.toFixed(3));
+  const live=v=>v.adj.filter(e=>e.keep);
+  const direction=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
+  const turn=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+  const heading=(v,e)=>direction(v.p,e.c||other(e,v).p);
+  function choices(start,first){
+   const list=[],cut=[];
+   let v=start,length=0,t=first;
+   while(t&&cut.length<9){
+    if(directed.has(t.i)||t.rebend)break;
+    const w=other(t,v);
+    length+=distance(v.p,w.p);
+    if(w===start||length>12)break;
+    cut.push(t);
+    const arms=live(w);
+    const through=!w.town&&arms.length===2;
+    const nextEdge=through&&arms.find(x=>x!==t);
+    // Follow the retained tangent back into the new bend.
+    const h=through?heading(w,nextEdge)+Math.PI:heading(w,t);
+    list.push({v:w,p:w.p,h,length,cut:cut.slice(),through});
+    if(through&&!nextEdge.c&&!directed.has(nextEdge.i)&&!wet(...w.p)&&
+       wet(...mix(w.p,other(nextEdge,w).p,.5))){
+     // Carry a straight bridge approach a little farther inland before
+     // turning, without altering the crossing line or either bank.
+     const p=round([w.p[0]+.6*Math.cos(h),w.p[1]+.6*Math.sin(h)]);
+     if(!vertices.has(p.join())&&clearArc(w.p,mix(w.p,p,.5),p,0))
+      list.push({v:w,p,h,length,cut:cut.slice(),through,landing:nextEdge});
+    }
+    // A submerged fork can be the third side of a folded crossing. Keep
+    // the through bridge and branch from its dry approach on the same bank.
+    if(!through&&!w.town&&arms.length===3&&wet(...w.p)){
+     for(const side of arms)if(side!==t){
+      let u=w,edge=side;
+      for(let i=0;i<4;i++){
+       if(directed.has(edge.i))break;
+       const host=other(edge,u),branch=live(host);
+       if(host.town||branch.length!==2||distance(w.p,host.p)>6)break;
+       if(!wet(...host.p))list.push({v:host,p:host.p,h:heading(host,edge),length,cut:cut.slice(),host:true});
+       u=host;edge=branch.find(x=>x!==edge);
+      }
+     }
+    }
+    if(!through)break;
+    v=w;
+    t=nextEdge;
+   }
+   return list;
+  }
+  function clearArc(a,c,b,r){
+   const n=Math.max(16,Math.ceil((distance(a,c)+distance(c,b))*16));
+   for(let j=0;j<=n;j++){
+    const t=j/n,p=mix(mix(a,c,t),mix(c,b,t),t);
+    if(wet(...p))return false;
+    // Include the interior of the shoulder. A narrow strip of water
+    // can fall between the centre and a dry outer sample.
+    for(let k=0;k<24;k++){
+     const h=k*Math.PI/12,x=Math.cos(h),y=Math.sin(h);
+     for(let offset=r;offset>0;offset-=.09)
+      if(wet(p[0]+offset*x,p[1]+offset*y))return false;
+    }
+   }
+   return true;
+  }
+  const side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+  function line(a,c,b){
+   return c?Array.from({length:17},(_,j)=>mix(mix(a,c,j/16),mix(c,b,j/16),j/16)):[a,b];
+  }
+  function intersects(pair,removed){
+   const existing=new Set();
+   for(const {a,c,b} of pair){
+    const points=line(a,c,b);
+    nearby(c,14,v=>{for(const e of v.adj)if(e.keep&&!removed.has(e))existing.add(e)});
+    for(const e of existing){
+     const road=e.poly??=line(e.a.p,e.c,e.b.p);
+     for(let i=1;i<points.length;i++)for(let j=1;j<road.length;j++){
+      const x=points[i-1],y=points[i],u=road[j-1],v=road[j];
+      if(side(x,y,u)*side(x,y,v)<-1e-15&&side(u,v,x)*side(u,v,y)<-1e-15)return true;
+     }
+    }
+   }
+   return false;
+  }
+  function reroute(v,left,right){
+   const options=[];
+   for(const a of left)for(const b of right){
+    const d=distance(a.p,b.p),h=direction(a.p,b.p);
+    if(d<1.2||a.length+b.length-d<.15||(a.host&&b.host))continue;
+    const x=turn(h,a.h),y=turn(h+Math.PI,b.h);
+    if((x>1.6&&a.through)||(y>1.6&&b.through))continue;
+    if(wet(...a.p)||wet(...b.p))continue;
+    options.push({a,b,d,h,cost:a.length+b.length+3*(x+y)});
+   }
+   options.sort((a,b)=>a.cost-b.cost);
+   for(const r of [.52,.34])for(const {a,b,d,h} of options){
+    const control=(arm,angle)=>{
+     const limit=arm.host ? .38 : arm.through ? 0 : arm.v.town ? 1.3 : .30;
+     const diff=Math.atan2(Math.sin(angle-arm.h),Math.cos(angle-arm.h));
+     const theta=arm.h+Math.sign(diff)*Math.min(limit,Math.abs(diff));
+     return round([arm.p[0]+Math.cos(theta)*d*.29,arm.p[1]+Math.sin(theta)*d*.29]);
+    };
+    const c=control(a,h),f=control(b,h+Math.PI);
+    const removed=new Set([...a.cut,...b.cut]);
+    const offsets=[0,.65,-.65,1.3,-1.3,2.1,-2.1];
+    if(d>10&&wet(...v.p))offsets.push(null);
+    for(const offset of offsets){
+     if(Math.abs(offset)>d*.42)continue;
+     const ctrls=[c,f];
+     if(offset===null){
+      // On a narrow shelf, follow the level of the downstream landing
+      // along the bank instead of cutting across a meander.
+      const reverse=a.p[0]>b.p[0];
+      const [start,u,z,end]=reverse?[b.p,f,c,a.p]:[a.p,c,f,b.p];
+      const finish=round(mix(end,z,.2));
+      const shelf=t=>round([mix(start,end,t)[0],finish[1]+.45*(.75-t)]);
+      ctrls.splice(0,2,round(mix(start,u,.26)),shelf(.15),shelf(.36),shelf(.58),shelf(.72),finish);
+      if(reverse)ctrls.reverse();
+     }
+     if(offset)for(const u of [.62,.38]){
+      const p=mix(a.p,b.p,u);
+      ctrls.splice(1,0,round([p[0]-Math.sin(h)*offset,p[1]+Math.cos(h)*offset]));
+     }
+     const points=[a.p,...ctrls.slice(1).map((x,i)=>round(mix(ctrls[i],x,.5))),b.p];
+     const pair=ctrls.map((c,i)=>({a:points[i],c,b:points[i+1]}));
+     if(points.slice(1,-1).some(p=>vertices.has(p.join())))continue;
+     if(pair.some(e=>turn(direction(e.a,e.c),direction(e.c,e.b))>1.85||distance(e.a,e.b)<.1))continue;
+     const limit=Math.max(field.cost(a.p),field.cost(b.p))+2;
+     if(pair.some(e=>field.cost(e.c)>limit||!clearArc(e.a,e.c,e.b,r)))continue;
+     if(intersects(pair,removed))continue;
+     const i=a.cut[0].i;
+     for(const end of [a,b])if(end.landing){
+      end.v.p=end.p;end.landing.split=true;end.landing.poly=null;
+     }
+     for(const edge of removed)edge.keep=false;
+     let start=a.v;
+     for(const {c,b:p} of pair){
+      const end=p===b.p?b.v:{p,adj:[]};
+      const e={a:start,b:end,c,i,keep:true,rebend:true,split:true};
+      parts[i].push(e);start.adj.push(e);end.adj.push(e);edges.push(e);
+      start=end;
+     }
+     if(inspect)inspect({kind:'bend',start:v.p,r,pair,bank:!!(a.host||b.host)});
+     return;
+    }
+   }
+  }
+  for(const v of vertices.values()){
+   if(v.town)continue;
+   const arms=live(v);
+   if(arms.length!==2||turn(heading(v,arms[0]),heading(v,arms[1]))>Math.PI/3)continue;
+   reroute(v,choices(v,arms[0]),choices(v,arms[1]));
+  }
  }
  const api={survey,fit,share,landings,gates,cityRoads};
  root.GameRoadFit=api;
