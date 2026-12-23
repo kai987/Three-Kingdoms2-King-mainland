@@ -1102,7 +1102,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  const layers=await map.evaluate(svg=>{const nodes=[...svg.children];return {bed:nodes.findIndex(n=>n.hasAttribute('data-city-road-bed')),firstCastle:nodes.findIndex(n=>n.classList.contains('city-hit'))};});expect(layers.bed).toBeLessThan(layers.firstCastle);
  // Diagnostic camera changes affect only SVG presentation in this isolated
  // browser. They never inject campaign state, move cities or execute orders.
- for(const [id,x,y] of [['hedong',673.537,295.221],['henei',730.92,298.904],['xiangyang',705,401]]){
+ for(const [id,x,y] of [['hedong',673.537,295.221],['henei',730.92,298.904],['xiangyang',699.01,402.823]]){
   const hit=map.locator('.city-hit[data-city="'+id+'"] .city-hit-area');
   await expect(hit).toHaveAttribute('x',String(x-21));
   await expect(hit).toHaveAttribute('y',String(y-21));
@@ -6017,14 +6017,24 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('[data-city="east_xianbei"].city-hit')).toHaveAttribute('data-owner','realm_danhan');
  await search.fill('');
  await page.locator('input[name=faction][value=wei]').check();
- const sizes=await seats.evaluateAll(nodes=>{
-  const widths={};
+ // Same-tier sprites share dimensions before the shoreline fit. Test
+ // each real transform as well as the normalised widths (including islands).
+ const {sizes,scales}=await seats.evaluateAll(nodes=>{
+  const widths={},scales=new Set();
+  const camera=nodes[0].ownerSVGElement.getScreenCTM().a;
   for(const node of nodes){
    const box=node.querySelector('.city-outline'),tier=node.querySelector('.map-fort')?.dataset.tier;
-   if(tier)(widths[tier]??=new Set()).add(box.getBoundingClientRect().width.toFixed(2));
+   const k=GameMapRegistration.iconScale(node.dataset.city);
+   if(Math.abs(box.closest('.fort-pivot').parentNode.getScreenCTM().a/camera-k)>.0001)throw Error('fort scale '+node.dataset.city);
+   scales.add(k);
+   if(tier)(widths[tier]??=new Set()).add((box.getBoundingClientRect().width/k).toFixed(2));
   }
-  return Object.fromEntries(Object.entries(widths).map(([k,v])=>[k,[...v].map(Number)]));
+  const sizes=Object.fromEntries(Object.entries(widths).map(([k,v])=>[k,[...v].map(Number)]));
+  return {sizes,scales:[...scales]};
  });
+ expect(Math.max(...scales)).toBe(.52);
+ expect(Math.min(...scales)).toBeGreaterThan(0);
+ expect(scales.length).toBeGreaterThan(1);
  for(const widths of Object.values(sizes))expect(Math.max(...widths)-Math.min(...widths)).toBeLessThan(.02);
  expect(sizes.giant[0]).toBeGreaterThan(sizes.large[0]);expect(sizes.large[0]).toBeGreaterThan(sizes.normal[0]);
  await expect(page.locator('#map-projection')).toBeHidden();

@@ -1,7 +1,7 @@
 /* Map 3.15 — display survey, Chibi opening (208-10).
  * Keep the itinerary graph, construction dates, costs and saves in original
  * coordinates. Both cameras derive their map from the same geographic pins.
- * See docs/verification/map-315/README.md for evidence, unresolved sites and period conventions. */
+ * See docs/verification/map-315/README.md and docs/verification/map-316/README.md for evidence, unresolved sites and period conventions. */
 'use strict';
 (function(root){
  const E=root.GameMapExtent;
@@ -22,6 +22,13 @@
   // A trailing ～ indicates either an approximate time boundary or a
   // strategic representative of a divided commandery. See the source notes.
   return {
+   // First pair: historical reference. Optional second pair: a dry road
+   // landing on the right side of a river widened by the cartographer.
+   lean:date<26512?['臨濟～',117.74,37.13]:['高苑～',117.80,36.90],
+   badong:[date<22201||date>=28001?'魚復～':'永安～',109.57,31.05,109.53,31.14],
+   jianping:date<26001?['巫縣～',109.84,31.28]:['巫城～',109.89,31.07,109.94,31.16],
+   bajun:['江州～',106.56,29.56,106.38,29.55],
+   xiangyang:['襄陽～',112.14,32.01,112.06,31.96],
    yingchuan:wei?['許昌',113.96,34.02]:['陽翟',113.47,34.16],
    danyang:date<22101?['宛陵',118.74,30.95]:['建業～',118.80,32.06],
    lujiang:date<19601?['舒～',116.91,31.21]:
@@ -97,7 +104,7 @@
   const asView=p=>wide?E.fromBase(p):p;
   const field=root.GameRoadField&&root.GameRoadFit?.survey('eqc');
   const wet=root.GameBridgeBanks&&root.GameBridgeFit?root.GameBridgeFit.banks('eqc'):()=>false;
-  const records=seats(date),cities={},regional={},pins=new Map(),drifts=new Map();
+  const records=seats(date),cities={},regional={},sites={},scales={},pins=new Map(),drifts=new Map();
   for(const [id,old] of Object.entries(atlas.cities)){
    const entry=records[id],point=E.fromBase(old);
    const target=entry?round(E.project(...entry.slice(-2))):point;
@@ -105,6 +112,9 @@
    const laea=same(point,landed)?old:round(E.equalArea(...E.inverse(landed)));
    regional[id]=laea;
    cities[id]=wide?landed:laea;
+   const fit=root.GameFortSites?.[id+':'+landed.join(',')];
+   sites[id]=fit?local(fit.slice(0,2)):cities[id];
+   scales[id]=fit?.[2]??base.iconScale(id);
    const key=pair(asView(old));
    pins.set(key,cities[id]);
    drifts.set(key,dist(landed,point));
@@ -192,8 +202,13 @@
    by_path[key]=[...new Set([...(by_path[key]||[]),...ids])];
   }
   const pier=p=>({'763 432':[710,426],'1089 406':[1067,403],'1145 427':[1105,409],'1093 397':[1064,397]})[pair(p)]||p;
-  const chart=Object.freeze({...base,...base.layout(cities),regional,
-   epoch:date,seat:id=>records[id]?.length===5?'夏口（郡治武昌）':records[id]?.[0]||'',
+  // The survey drives routes. Only the artwork, labels and hit cells
+  // use these offsets. Build the spatial index once per opening/projection.
+  const adjusted={positions:sites,hitPolygon:base.layout(sites).hitPolygon};
+  const chart=Object.freeze({...base,hitPolygon:adjusted.hitPolygon,regional,
+   iconScale:id=>scales[id]??base.iconScale(id),
+   markers:(active,point,profiles)=>base.markers(active,point,profiles,adjusted),
+   epoch:date,seat:id=>id==='jiangxia'&&records[id]?.length===5?'夏口（郡治武昌）':records[id]?.[0]||'',
    position:c=>cities[c.id]??base.position(c),
    point:p=>lookup(base.point(pier(p))),
    path:(d,to)=>adjust(base.path(d,to)),bed:d=>adjust(base.bed(d)),

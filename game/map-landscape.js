@@ -110,6 +110,11 @@
   return `<svg class="realm-banner" viewBox="0 -33 26 31" width="27" height="32" color="${colour}" aria-hidden="true">
    <use href="#castle-outline-pixels"/><use href="#castle-fill-pixels"/>${insignia(name)}</svg>`;
  }
+ // Restore a legible standard independently of the smaller wall. Keep
+ // the pole planted on the roof, even for compact island garrisons.
+ function flagScale(scale,detail){
+  return (detail?.395:.805)/scale;
+ }
  function miniature(tier,spacing=1){
   return (tier==='giant'?.94:tier==='large'?.86:.8)*spacing;
  }
@@ -591,7 +596,7 @@
   }
   apply();
  }
- const api={marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

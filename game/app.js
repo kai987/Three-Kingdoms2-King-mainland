@@ -1160,18 +1160,19 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
    const factor=art.miniature(tier,spacing?.get(city.id)),half=w*factor/2,rise=h*factor/2;
    indexBox(icons,[x-half,y-rise,x+half,y+rise+scale]);
    const k=scale*factor*(tier==='outpost'?.75:1);
-   if(!site)indexBox(icons,[x+6*k,y-19*k,x+17*k,y-4*k]);
-   local[i]={half,rise,flag:k*6};
+   const cloth=k*(art.flagScale?.(scale,true)??.48);
+   if(!site)indexBox(icons,[x+5*k,y-3*k-33*cloth,x+5*k+25*cloth,y-3*k-4*cloth]);
+   local[i]={half,rise,flag:5*k,peak:Math.max(rise,3*k+33*cloth)};
    continue;
   }
   indexBox(icons,[l-1,t-1,l+w+1,t+h+1]);
   if(!site){
-   const k=scale*(tier==='outpost'?.75:1);
+   const k=scale*(tier==='outpost'?.75:1)*(art.flagScale?.(scale,false)??1);
    indexBox(icons,[x,y-33*k,x+26*k,y-4*k]);
   }
  }
  // The wharf layer is above the grain labels and keeps its full hit target.
- for(const {position:[x,y]} of wharves)indexBox(icons,[x-12,y-12,x+12,y+12]);
+ for(const {position:[x,y]} of wharves)indexBox(icons,[x-9,y-9,x+9,y+9]);
  const top=world.y||0;
  const plans=cities.flatMap((city,index)=>{
   if(!visible(city))return [];
@@ -1189,9 +1190,12 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
    [-gutter-1,-17-2*pad,'end'],[gutter+27,-17-2*pad,'start']]:[];
   const choices=[...clear,...wide,preferred,...nearby];
   if(detail){
-   const {half,rise,flag}=local[index];
+   const {half,rise,flag,peak}=local[index];
    const dx=Math.min(0,flag-width/2-gutter-.4);
-   choices.unshift([dx,-rise-pad*2-.4,'middle'],[0,rise+size+1.4,'middle'],
+   // A quay beside the gate can block the default tablet. Try over
+   // the pennant before sending the name across the channel.
+   choices.unshift([dx,-rise-pad*2-.4,'middle'],[0,-peak-pad*2-.4,'middle'],
+    [dx,-peak-pad*2-.4,'middle'],[0,rise+size+1.4,'middle'],
     [-half-gutter-.5,size*.36,'end'],[half+gutter+.5,size*.36,'start']);
   }
   const unique=new Map(choices.map(point=>[point.join(','),point]));
@@ -1694,7 +1698,7 @@ function renderMap(){
   const clip=poly?`<defs><clipPath id="hit-${c.id}"><polygon points="${poly}"/></clipPath></defs>`:'';
   const limit=poly?` clip-path="url(#hit-${c.id})"`:'';
   const fit=iconScale===1?'':` transform="translate(${x} ${y}) scale(${iconScale}) translate(${-x} ${-y})"`;
-  const pivot=pigment?` class="fort-pivot" style="transform-origin:${x}px ${y}px;--miniature:${landscape.miniature(tier,markers?.spacing?.get(c.id))}"`:'';
+  const pivot=pigment?` class="fort-pivot" style="transform-origin:${x}px ${y}px;--flag-local:${landscape.flagScale?.(iconScale,true)??.48};--flag-wide:${landscape.flagScale?.(iconScale,false)??1};--miniature:${landscape.miniature(tier,markers?.spacing?.get(c.id))}"`:'';
   const actionable=mapAction?.targets.includes(c.id);
   const seat=chart?.seat?.(c.id);
   const alias=seat&&aliases?.[c.id]&&['danyang','yingchuan'].includes(c.id)?

@@ -37,9 +37,9 @@
   return {...node,berth,position:[berth[0]+dx,berth[1]+dy]};
  }
  const position=city=>cities[city.id]??point(base.position(city));
- // Same scale for every fort; its tier supplies the dimensions. Fit only
- // displayed markers. Routes and administrative seats keep surveyed positions.
- const markerScale=.76;
+ // Keep the previous density reference so reducing the sprite width
+ // does not inadvertently enlarge crowded cities at close zoom.
+ const markerScale=.52,densityScale=.76;
  function layout(cities){
  const neighbors=new Map(),buckets=new Map();
  for(const [id,[x,y]] of Object.entries(cities)){
@@ -80,14 +80,14 @@
  }
  return {iconScale,hitPolygon};
  }
- function markers(active,point,profiles){
+ function markers(active,point,profiles,sites){
   // One spatial index per rendered scene. Only pairs within two hit radii
   // can collide after a displacement. Work on copies, never on the atlas.
   const coords={},width={},bins=new Map(),pairs=[];
   for(const city of active){
    const id=city.id,[x,y]=point(city),cx=Math.floor(x/90),cy=Math.floor(y/90);
    coords[id]=[x,y];
-   width[id]=({giant:44,large:38}[profiles[id]?.tier]||31)*markerScale;
+   width[id]=({giant:44,large:38}[profiles[id]?.tier]||31)*densityScale;
    for(let i=cx-1;i<=cx+1;i++)for(let j=cy-1;j<=cy+1;j++){
     for(const other of bins.get(i+':'+j)||[]){
      const [u,v]=coords[other];
@@ -108,6 +108,9 @@
    spacing.set(a,Math.min(spacing.get(a),size));
    spacing.set(b,Math.min(spacing.get(b),size));
   }
+  // The offline fit accounts for both neighbouring walls and shorelines.
+  // A second unconstrained collision pass here would push forts back into water.
+  if(sites)return {point:c=>sites.positions[c.id]??coords[c.id],spacing,hitPolygon:sites.hitPolygon};
   for(let n=0;n<16;n++){
    let moved=false;
    for(const [a,b] of pairs){

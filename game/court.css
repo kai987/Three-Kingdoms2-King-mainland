@@ -1368,9 +1368,10 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .city-hit:not(:hover,:focus-visible) .city-outline{stroke:none}
  & .city-tablet{opacity:.87}
 }
+#world-map .fort-standard{transform:scale(var(--flag-wide,1))}
 #world-map[data-range=local]{
  & .fort-pivot{transform:scale(var(--miniature))}
- & .fort-standard{transform:translate(6px,-3px) scale(.48)}
+ & .fort-standard{transform:translate(5px,-3px) scale(var(--flag-local,.48))}
  & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}
  & .city-tablet .map-city-name{font-weight:500}
  & .fort-leaders>*{vector-effect:non-scaling-stroke;stroke-width:1.4;opacity:.65}

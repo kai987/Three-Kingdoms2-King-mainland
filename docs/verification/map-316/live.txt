@@ -1,0 +1,28 @@
+camera [ 'atlas', 'regional', 'local', 'atlas' ] [
+  'e5b99fdf59fec974d6d100d6bca9d6c20d8df5433912b9a71732a49985f4f975',
+  '3a0553ca02fe5e24d2f4f7497098fb8f630a37015a55541b4c0bee4ca3961319',
+  '85b47bd2769ec838100e92eeabe3fd428aa8460613e0de0d8b91eca95a6643aa'
+]
+camera [ 'atlas', 'regional', 'local', 'atlas' ] [
+  '9cb4dc4253cafe6f0f46b08c3b93c342c9f4f4c5e4ed4431ef442d6e391e0ec0',
+  'c8597cdaa104489c35b328b466345ba35055bc6cbc2bad095a9a4ee9c24cdcba',
+  '9de9aa7e9f927fea6a6d1c761a6ea7d0dcd7ab47fb5f878ab396bfa00b555404'
+]
+after {
+  cities: [
+    196,
+    '4569c48d7a6bbf36eaa05009e37946323d17270d7c6e8b4d450c21ab535d3e26'
+  ],
+  roads: [
+    278,
+    'e601fd7a22e3dc4912e95bc787cdc9e60f0bddc2a5426c174ecf60def6247515'
+  ],
+  water: [
+    138,
+    'b3589e89233d95663c6560655627f6e7a20d7fe3371c12b6b7eb32f3471093f7'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
