@@ -26,10 +26,15 @@ function add(id,type,name,obj,pts,extra=''){
  index.set(id,entry);return entry;
 }
 function catalog(){
+ if(data.oldLanes){
+  $('edition').textContent='MAP 4.17';
+  $('delta').hidden=false;
+  switches.ferry='渡口接路';
+ }
  const refs=new Map(data.studies.map(r=>[r.id,r]));
  const labels={sea:'海路',explore:'探索',canal:'新河',river:'内河'};
  for(const s of data.studies){
-  const pts=s.ends||[...s.new.road,...s.new.pier,...(s.game||s.old.road),...(s.gap||[])];
+  const pts=s.links?s.links.flatMap(l=>l.points):s.ends||[...s.new.road,...s.new.pier,...(s.game||s.old.road),...(s.gap||[])];
   add(s.id,'study',s.name,s,pts,s.title+' '+(s.id==='yan'?'蓟 薊':''));
  }
  for(const t of Object.values(data.towns))add('city-'+t.id,'town',t.name,t,[t.xy],t.seat);
@@ -49,9 +54,10 @@ function catalog(){
  for(const h of data.history){
   h.shapes=data.historyShapes.filter(a=>a.id===h.id);
   const pts=h.shapes.filter(a=>a.role!=='search').flatMap(a=>a.type==='Point'?[a.points]:a.points);
-  add('history-'+h.id,'history',h.title,h,pts);
+  if(h.id==='mouth'&&data.oldLanes)pts.push(...Object.keys(data.oldLanes).flatMap(k=>data.lanes[k]));
+  add('history-'+h.id,'history',h.title,h,pts,h.id==='mouth'?'黄河口航线 济南':'');
  }
- data.activeLanes=[...used].map(k=>data.lanes[k]);
+ data.activeLanes=[...used].filter(k=>!data.oldLanes?.[k]).map(k=>data.lanes[k]);
  data.otherLanes=Object.keys(data.lanes).filter(k=>!used.has(k)).map(k=>data.lanes[k]);
  const l=data.legacy;
  l.gameBridge=new Path2D(data.bridges.join(''));
@@ -61,7 +67,7 @@ function catalog(){
  }
  for(const [k,name] of Object.entries(switches)){
   const label=document.createElement('label'),input=document.createElement('input');
-  input.type='checkbox';input.id='layer-'+k;input.checked=['city','port','trunk','access','bridge','lane','bounds','water','fine'].includes(k);
+  input.type='checkbox';input.id='layer-'+k;input.checked=['city','port','trunk','access','bridge','lane','bounds','water','fine','ferry'].includes(k);
   layers[k]=input.checked;
   input.onchange=()=>{layers[k]=input.checked;schedule()};
   label.append(input,name);$('checks').append(label);
@@ -123,6 +129,8 @@ function legend(){
  const d=document.createElement('div');
  d.textContent='● 城池　◆ 泊位'+(layers.future?'　┄ 后期运河':'');
  if(current?.type==='study'&&current.obj.new&&phase==='both')d.append(document.createElement('br'),'紫虚线 原路　红实线 建议路');
+ if(current?.obj.links&&current.obj.ends)d.append(document.createElement('br'),phase==='old'?'原图仅标渡线':'方块 渡头　圆点 接路处');
+ if(current?.id==='history-mouth'&&data.oldLanes)d.append(document.createElement('br'),phase==='both'?'紫虚线 原航线　金线 新航线':phase==='new'?'金线 新航线':'紫虚线 原航线');
  a.append(d);
 }
 const visible=r=>{const [x,y]=screen(r.origin);return x<W&&y<H&&x+156*z>0&&y+r.h*z>0};
@@ -163,6 +171,25 @@ function historyShape(h,active){
 function crossing(c){
  line(c.points,'#492e24',5);line(c.points,c.kind==='bridge'?'#f6c67a':'#b3f7ff',3,[1,3]);
 }
+function outlet(id,active){
+ if(phase!=='new'){
+  line(data.oldLanes[id],'#f7ecd8',active?4:2,[6,4]);
+  line(data.oldLanes[id],'#664469',active?2.5:1.4,[6,4]);
+ }
+ if(phase!=='old'){
+  line(data.lanes[id],'#06405c',active?6:3);
+  line(data.lanes[id],'#ffe28c',active?3.5:1.6);
+ }
+}
+function approaches(site,active){
+ if(phase==='old'||!layers.ferry)return;
+ for(const link of site.links){
+  const ps=link.points;
+  line(ps,'#fff6d6',active?6:4);line(ps,active?'#ac3e19':'#974519',active?3.5:2.3);
+  pins.push([ps[0],site.id,'square','#88401a',active?(link.side?'北岸':'南岸'):'',active]);
+  pins.push([ps.at(-1),site.id,'circle','#28553f',active?link.km+' km':'',active]);
+ }
+}
 function vectors(){
  const e=current,r=e?.obj,study=e?.type==='study'&&r;
  const l=data.legacy;
@@ -178,6 +205,14 @@ function vectors(){
  if(layers.gameRoad)for(const p of Object.values(data.ports))line(p.points,'#71465d',2,[3,4]);
  if(layers.bridge)for(const t of data.trunks)for(const c of t.crossings)crossing(c);
  for(const h of data.history)historyShape(h,e?.type==='history'&&r===h);
+ if(data.oldLanes)for(const id of Object.keys(data.oldLanes)){
+  const selected=e?.id==='history-mouth';
+  if((layers.lane||selected)&&!r?.parts?.some(([k])=>k===id))outlet(id,selected);
+  if(selected){
+   pins.push([data.lanes[id][0],e.id,'diamond','#14506a','黄河口',true]);
+   pins.push([data.lanes[id].at(-1),e.id,'circle','#14506a','外海分岔',true]);
+  }
+ }
  for(const s of data.studies){
   const a=s===study;
   if(a&&s.game&&phase!=='new'&&!layers.display)pins.push([s.game[0],s.id,'square','#654967','实机城标',true]);
@@ -189,6 +224,7 @@ function vectors(){
   }
   if(s.ends){
    if(layers.bridge||a)crossing({points:s.ends});
+   if(s.links)approaches(s,a);
    if(layers.port||a)pins.push([s.anchor,s.id,'diamond','#7e4521',s.name,a]);
    continue;
   }
@@ -217,7 +253,7 @@ function vectors(){
  const highlight=new Set(e?.type==='water'?r.stops:e?.type==='port'?[r.key]:study?.registry?[study.registry]:[]);
  const owners=new Set([...highlight].map(k=>data.ports[k].id));
  if(e?.type==='water'){
-  for(const [id] of r.parts){line(data.lanes[id],'#06405c',5.5);line(data.lanes[id],'#ffeb9a',3,[6,4])}
+  for(const [id] of r.parts){if(data.oldLanes?.[id]){outlet(id,true);continue}line(data.lanes[id],'#06405c',5.5);line(data.lanes[id],'#ffeb9a',3,[6,4])}
  }else if(e?.type==='land'){
   line(r.points,'#fff4d8',6);line(r.points,'#ad3919',3.4);owners.add(r.from);owners.add(r.to);
   if(layers.bridge)for(const c of r.crossings)crossing(c);
@@ -355,6 +391,7 @@ function info(e){
  }else if(e.type==='water'){
   for(const k of r.stops)jump(data.ports[k].study||k);
   el('p',e.name+'，共 '+r.parts.length+' 个航段。按剧本登记线显示，实际通行受游戏条件限制。');
+  if(r.parts.some(([id])=>data.oldLanes?.[id]))jump('history-mouth','查看黄河口改线');
   if(r.canal)el('p','剧本开通时间　'+r.canal.opens.join(' 年 ')+' 月。'+r.canal.history[0]);
   table(r.stops.map(key=>[city(data.ports[key].id),coord(data.ports[key].position)]));
  }else{
@@ -364,6 +401,24 @@ function info(e){
    if(entry)jump('history-'+entry.id,'4.11 比定');
    if(r.water)el('button','白沟至渤海全段',related).onclick=()=>fit(r.water.flat());
   }
+  if(e.id==='history-mouth'&&data.oldLanes){
+   for(const i of data.deltaRoutes)jump('voyage-'+i);
+   el('strong','黄河口出海段 · 济南至辽东、东莱共用');
+   el('p','沿河口切线出海，向北绕开岸滩，再接回原外海分岔。紫色虚线为旧航线，金线为修订航线。');
+  }
+  if(r.ends&&r.links){
+   el('strong','渡口两岸接路 · 地形规划');
+   const linked=new Set();
+   table(r.links.map(l=>{
+    const id=l.target.replace(/-[01]$/,'');
+    const target=index.get(id);
+    if(!linked.has(id))jump(id);
+    linked.add(id);
+    return [l.side?'北岸':'南岸',target.name+(l.target===id?'':'南岸接路'),l.km+' km'];
+   }));
+   el('p','里程量至接路处。原图只标渡线，对照和建议显示两岸道路。');
+  }
+  if(e.type==='history'&&r.group==='ferry'&&index.get(r.id)?.obj.links)jump(r.id,'查看两岸接路');
   el('p','史据 '+r.evidence+'　定位 '+r.location+(r.km?'　查勘半径 '+r.km+' km':''));
   el('strong',r.action);el('p',r.reason);el('p',r.caveat);
   if(r.new){
@@ -462,7 +517,7 @@ async function load(){
  await Promise.all(['han','d22','layers'].map(raster));
  catalog();controls();
  $('notice').textContent=data.sheets.han.notice;
- for(const [file,title] of Object.entries({'additions.geojson':'北扩两港 · 4.16','survey-208.gpkg':'19 港与三津 · 4.15','han.geojson':'汉中港津 · 4.15','d22.geojson':'燕赵齐鲁港津 · 4.15','d22-414.geojson':'燕赵齐鲁接驳 · 4.14','han-414.geojson':'汉中接驳 · 4.14','d22-413.geojson':'燕赵齐鲁城际路 · 4.13','han-413.geojson':'汉中城际路 · 4.13','d22-208.gpkg':'史地考证 · 4.11','history.geojson':'查勘图形 · 4.11','d22-terrain.tif':'高程、坡度与高差','d22-forms.tif':'地貌分类','d22-water.tif':'旧水面','sites.geojson':'原始城港点位','atlas.json':'全图索引及向量数据'})){
+ for(const [file,title] of Object.entries({...(data.oldLanes?{'connections.geojson':'三津接路与出海线 · 4.17'}:{}),'additions.geojson':'北扩两港 · 4.16','survey-208.gpkg':'19 港与三津 · 4.15','han.geojson':'汉中港津 · 4.15','d22.geojson':'燕赵齐鲁港津 · 4.15','d22-414.geojson':'燕赵齐鲁接驳 · 4.14','han-414.geojson':'汉中接驳 · 4.14','d22-413.geojson':'燕赵齐鲁城际路 · 4.13','han-413.geojson':'汉中城际路 · 4.13','d22-208.gpkg':'史地考证 · 4.11','history.geojson':'查勘图形 · 4.11','d22-terrain.tif':'高程、坡度与高差','d22-forms.tif':'地貌分类','d22-water.tif':'旧水面','sites.geojson':'原始城港点位','atlas.json':'全图索引及向量数据'})){
   const a=document.createElement('a');a.download=file;a.href=file;a.textContent=title+' ↓ '+file.split('.').at(-1);$('links').append(a);
  }
  ready=true;W=canvas.clientWidth;H=canvas.clientHeight;

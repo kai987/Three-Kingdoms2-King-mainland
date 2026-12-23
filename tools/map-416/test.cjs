@@ -24,6 +24,31 @@ async function audit(browser,touch){
  assert(await page.evaluate(()=>hits.some(h=>h[4]==='yan'&&h[2]>20)));
  await page.locator('#chart').click({position:{x:123,y:157}});
  assert.match(await page.innerText('#reading'),/坡度/);
+ const revised=await page.isVisible('#delta');
+ if(process.env.REQUIRE_417)assert(revised);
+ if(revised){
+  for(const id of ['yanjin','baima','cangting']){
+   await click('[data-id="'+id+'"]');await go(id);
+   assert.match(await page.innerText('#record'),/渡口两岸接路/);
+   assert.equal(await page.locator('#record table:first-of-type tr').count(),2);
+   assert.equal(await page.evaluate(()=>pins.filter(p=>p[1]===current.id&&p[2]==='square').length),2);
+  }
+  await click('#layer-ferry');await settle();
+  assert(!await page.evaluate(()=>pins.some(p=>p[1]===current.id&&p[2]==='square')));
+  await click('#layer-ferry');
+  await click('[data-id="history-mouth"]');await go('history-mouth');
+  assert.match(await page.innerText('#record'),/济南至辽东、东莱共用/);
+  const frames=new Set();
+  for(const phase of ['old','new','both']){
+   await click('[data-phase="'+phase+'"]');await settle();
+   frames.add(await page.evaluate(()=>canvas.toDataURL().length));
+  }
+  assert.equal(frames.size,3);
+  await click('#related button:has-text("东莱")');await settle();
+  assert.match(await page.innerText('#record'),/济南.*东莱/s);
+  await click('#related button:has-text("查看黄河口改线")');await go('history-mouth');
+  await click('[data-id="yan"]');await go('yan');
+ }
  await click('#related button:has-text("渔阳")');await go('voyage-84');
  assert.match(await page.innerText('#record'),/206 年/);
  await click('[data-id="yuyang-north"]');await go('yuyang-north');
@@ -61,8 +86,14 @@ async function audit(browser,touch){
  assert.equal(count,647);
  await click('#files summary');
  const links=await page.locator('#links a').evaluateAll(as=>as.map(a=>a.href));
- assert.equal(links.length,15);
+ assert.equal(links.length,revised?16:15);
  for(const link of links)assert.equal((await page.request.head(link)).status(),200,link);
+ if(revised){
+  const fresh=page.waitForEvent('download');
+  await click('[download="connections.geojson"]');
+  assert.deepEqual(fs.readFileSync(await (await fresh).path()),fs.readFileSync('build/m417/public/connections.geojson'));
+  console.log('three ferries, six heads, toggle, mouth comparison, voyage link and GeoJSON OK');
+ }
  const download=page.waitForEvent('download');
  await click('[download="additions.geojson"]');
  assert.deepEqual(fs.readFileSync(await (await download).path()),fs.readFileSync('build/m416/public/additions.geojson'));

@@ -34,3 +34,7 @@ th,td{padding:6px;border-bottom:1px solid var(--line)}th{background:#efecdf;font
 @media(max-width:600px){.tools button{font-size:12px;padding:7px}.modes{left:8px;top:8px}.phase{top:51px;left:8px;right:auto}.zoom{bottom:10px;right:9px}.zoom button{font-size:19px}.north{top:12px;right:14px}#guide{font-size:11px;padding:5px;bottom:9px;left:8px;max-width:59%}#scale{left:62%;bottom:14px}aside{padding:14px}#checks{gap:10px 1px}}
 @media(min-width:941px) and (max-width:1030px){.tools button{padding:7px}}
 @media(max-width:365px){header svg,.north{display:none}nav button{padding:7px 5px}#shortcuts button{padding:6px 3px}#guide{max-width:56%}}
+
+#delta:not([hidden]){display:flex;gap:4px;margin:-10px 0 16px}
+#delta button{flex:auto;font-size:12px;padding:6px 4px;border:1px solid #afc6ba;background:#e5efea}
+#delta button[aria-pressed=true]{background:var(--ink);color:#fff4d2}

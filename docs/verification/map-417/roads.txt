@@ -1,0 +1,7 @@
+baima-0 to dongjun:jiyin:land 9 km 50.1 mean 0.06 end [1119.868862, 431.438775]
+baima-1 to dongjun:wei:land 55 km 35.9 mean 0.11 end [1113.938262, 423.9375]
+yanjin-0 to baima-0 6 km 47.3 mean 0.05 end [1107.643893, 434.129895]
+yanjin-1 to wei 117 km 57.1 mean 0.17 end [1102.173009, 428.052342]
+cangting-0 to dongping:pingyuan:land 44 km 33.3 mean 0.16 end [1149.3125, 417.1875]
+cangting-1 to dongping:pingyuan:land 184 km 78.1 mean 0.01 end [1151.563262, 399.6875]
+rerouted ['jinan:liaodong:sea', 'jinan:donglai:sea']

@@ -6,7 +6,7 @@
 <svg width="43" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 32 17 8l9 15 5-8 11 17M11 18l6 2 4-4M2 36h40M5 40h34"/><circle cx="32" cy="7" r="4"/></svg>
 <h1>山川道里</h1><span>三国地理图集</span>
 <nav><button data-view="world">全图</button><button data-view="both">两区</button><button data-view="han">汉中</button><button data-view="d22">燕赵齐鲁</button></nav>
-<div>建安十三年 · 208<small>MAP 4.16</small></div></header>
+<div>建安十三年 · 208<small id="edition">MAP 4.16</small></div></header>
 <main>
 <section id="sheet">
 <canvas id="chart" tabindex="0" aria-label="拖动平移，滚轮或双指缩放，点击图标查看资料，点地形查看取样数据"></canvas>
@@ -24,6 +24,7 @@
 <div class="line"><select id="type" aria-label="数据类别"></select><input type="search" id="search" placeholder="搜城池、港口、河流…" aria-label="搜索"></div>
 <div class="line"><select id="item" aria-label="查看对象"></select><button id="locate">定位</button></div>
 <div id="shortcuts"><button data-id="yan">燕郡港</button><button data-id="yuyang-north">渔阳北港</button><button data-id="qinghe-west">清河西港</button><button data-id="hanzhong">汉中港</button></div>
+<div id="delta" hidden><button data-id="yanjin">延津</button><button data-id="baima">白马津</button><button data-id="cangting">仓亭津</button><button data-id="history-mouth">黄河口航线</button></div>
 </div>
 <details open id="layers"><summary>图层管理 <small>可叠加</small></summary><div id="checks"></div></details>
 <section id="record" aria-live="polite"></section>

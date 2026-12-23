@@ -14,8 +14,27 @@
    return !!(mask.charCodeAt(i>>3)&(128>>(i&7)));
   };
  }
+ // Follow the 208 river tangent out of the delta. The first offshore
+ // segment previously doubled back toward the former mouth. Both voyages
+ // use the same curve and the same northern fork in either direction.
+ const mouthKey='995,187:1017,177';
+ function outlet(){
+  const start=data.lanes['964,199:995,187'].at(-1);
+  const points=[start];
+  function arc(b,c,d){
+   const a=points.at(-1);
+   for(let i=1;i<=40;i++){
+    const t=i/40,u=1-t;
+    points.push(a.map((v,j)=>+(u*u*u*v+3*u*u*t*b[j]+3*u*t*t*c[j]+t*t*t*d[j]).toFixed(5)));
+   }
+  }
+  arc([1208.1,374.59],[1209.5,368.8],[1207.9,362.4]);
+  arc([1205.5,352.8],[1203.8,342.5],[1208.312,336.688]);
+  return points;
+ }
+ const offshore=outlet();
  function register(base){
-  return {...base,lanes:{...base.lanes,...data.lanes},roads:{...base.roads,...data.roads}};
+  return {...base,lanes:{...base.lanes,...data.lanes,[mouthKey]:offshore},roads:{...base.roads,...data.roads}};
  }
  function ground(){
   const url='/assets/map-d22-412.webp';
