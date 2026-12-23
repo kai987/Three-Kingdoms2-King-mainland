@@ -1,0 +1,12 @@
+a995f33266deb64bd0aaa778e7984e56184f9faaf6a1c12c1fff14850a434bc5  art/map-d22-paint/D2-2.webp
+d4e6b52527e524f5121fa17de5fb7af77b24135576401e24ed8645a5085bfc18  art/map-d22-paint/cities.png
+6d7455fdaed84f13745287b33587fcc1834790281a3182ef409075487b3ac08d  art/map-d22-paint/harbours.png
+db10ddd7fd94064501cc59f6474749bb2c221c1ea1c68263fe11aec458f7b3cf  docs/verification/map-d22-paint/README.md
+32ed53f0e526966a5820e9b48a8dc21843e6a29eceabb3f8212e88d29d9876d1  docs/verification/map-d22-paint/audit.cjs
+88c41c14bfd27d97a5b424bf30ace145bd117d8678013dd396e5bbfde411f0d5  docs/verification/map-d22-paint/briefs.txt
+e36fd3c9563c193e93f8943c8b2b51cfe68039d7583d61fa938efbee01acea2b  docs/verification/map-d22-paint/checks.txt
+5839e1f7f09dc595967cfbd29b361d53cda1e6fcafe27e9dec8e216603bf42f7  docs/verification/map-d22-paint/inputs.sha256
+af5faca6f4c744e2dd51fd4f313c28f117ec0e31b524684c85dc0d5e7cc9179c  docs/verification/map-d22-paint/placed.json
+e5ec95a6fffbc947396d56787e3461752e3a2fae983104c3ad9759163581410f  docs/verification/map-d22-paint/plan.md
+598b6343b4b25e10320c112ad72398d5ac0a09c635fac87871816cb5e85a77c9  docs/verification/map-d22-paint/replay.sh
+f638d6756b6036ae5a9d0ffd7bdc0b92179fa00bcd79fb0f0cff3a59f5cc4aae  docs/verification/map-d22-paint/scene.cjs

@@ -1,0 +1,9 @@
+gate out of bounds or no dry path [ 'jiyin', 'langya' ]
+painted 4992 4800 approaches 26 elements 922
+towns 28 max single-axis pixel rounding 0.492
+ports 15 max single-axis pixel rounding 0.484
+boats 7 max single-axis pixel rounding 0.500
+roads 105, bridges 28, land endpoints 56, water samples 252
+full decode 4992 x 4800 opaque WebP
+a995f33266deb64bd0aaa778e7984e56184f9faaf6a1c12c1fff14850a434bc5  build/d22-paint/D2-2.webp
+af5faca6f4c744e2dd51fd4f313c28f117ec0e31b524684c85dc0d5e7cc9179c  build/d22-paint/placed.json
