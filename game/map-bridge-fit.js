@@ -311,7 +311,7 @@
 
  // Flatten only the rendered strokes, including the exact quadratics used
  // at close range. A move always lifts the pen, even between nearby shores.
- function strands(strokes){
+ function strands(strokes,stops){
   const parts=[],ends=new Map();
   for(const d of strokes){
    let path;
@@ -345,6 +345,7 @@
    for(let side=0;side<2;side++){
     for(;;){
      const end=line.at(-1).join(),adj=ends.get(end);
+     if(stops?.has(end))break;
      const next=adj.length===2&&adj.find(p=>!used.has(p));
      if(!next)break;
      used.add(next);
@@ -403,9 +404,9 @@
   };
  }
 
- function survey(strokes,water,marked=()=>false){
+ function survey(strokes,water,marked=()=>false,stops){
   const decks=[];
-  for(const line of strands(strokes)){
+  for(const line of strands(strokes,stops)){
    const samples=[line[0]];
    for(let i=1;i<line.length;i++){
     const a=line[i-1],b=line[i],n=Math.ceil(distance(a,b)*10);
@@ -457,8 +458,8 @@
   return decks;
  }
 
- function paint(layer,projection,strokes,marked){
-  const spans=survey(strokes,banks(projection),marked);
+ function paint(layer,projection,strokes,marked,stops){
+  const spans=survey(strokes,banks(projection),marked,stops);
   const line=spans.map(ps=>'M'+ps.map(pair).join('L')).join('');
   const group=layer.ownerDocument.createElementNS(layer.namespaceURI,'g');
   group.setAttribute('class','bridge-trails');

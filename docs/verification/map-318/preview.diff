@@ -1,0 +1,9 @@
+--- accepted
++++ trial
+@@ -316,4 +316,2 @@
+-    // Both orientations matter at three-way forks. One arm may
+-    // become a trunk for a longer approach before this one is handled.
+-    for(const choice of [proposal(a,b,reach),proposal(b,a,reach)])
+-     if(choice)candidates.push(choice);
++    const choice=proposal(a,b,reach)||proposal(b,a,reach);
++    if(choice)candidates.push(choice);

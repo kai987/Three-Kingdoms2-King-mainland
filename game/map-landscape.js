@@ -491,9 +491,9 @@
   return {roads,forks,clearance,field,layer,marked};
  }
  function paintTrails(svg,{roads,forks,clearance,field,layer,marked}){
-  const trails=[];
+  const fitted=[];
   const water=layer&&field&&root.GameBridgeFit.banks(svg.dataset.projection);
-  for(const {parts,nodes} of roads.values()){
+  for(const {parts,nodes,directed} of roads.values()){
    let stroke='';
    for(const part of parts){
     stroke+='M'+part[0];
@@ -508,7 +508,11 @@
      }
     }
    }
-   if(layer)trails.push(stroke);
+   fitted.push({d:stroke,directed,nodes});
+  }
+  const {trails,stops}=water?root.GameRoadFit.share(fitted,field,water,forks):{trails:fitted.map(t=>t.d)};
+  for(const [i,{nodes}] of fitted.entries()){
+   const stroke=trails[i];
    for(const node of nodes){
     // Set the path on the definition itself. Both trunk <use> elements and
     // all topic layers keep their styles but share the very same geometry.
@@ -517,7 +521,7 @@
     else node.setAttribute('data-trail','');
    }
   }
-  if(layer)root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,marked);
+  if(layer)root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,marked,stops);
  }
  // The overview remains visible under slow or missing tiles.
  // A pan within a tile set reuses the tile nodes.

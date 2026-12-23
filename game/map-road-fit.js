@@ -186,7 +186,172 @@
   }
   return line;
  }
- const api={survey,fit};
+ // Fitting slopes and aligning bridges can put two formerly separate
+ // approaches on top of each other. Work on those final curves. Only
+ // compare arms of the SAME surveyed fork, never a nearby crossing.
+ function share(strokes,field,wet,forks){
+  const exits=new Map(),parts=[],candidates=[],stops=new Set();
+  const flip=edges=>edges.slice().reverse().map(({a,c,b})=>({a:b,c,b:a}));
+  const at=({a,c,b},t)=>c?mix(mix(a,c,t),mix(c,b,t),t):mix(a,b,t);
+  // Coordinates have already been rounded by the fitter.
+  const keyOf=p=>p.join(' ');
+  for(const {d,directed} of strokes){
+   const rows=[];
+   parts.push(rows);
+   if(directed)continue;
+   let run,a,restart;
+   for(const [,op,args] of d.matchAll(/([MLQ])([^MLQ]+)/g)){
+    const p=args.split(' ').map(Number),b=p.slice(-2);
+    if(op==='M')run=null;
+    else{
+     if(!run)rows.push(run={move:restart,edges:[]});
+     run.edges.push({a,c:op==='Q'?p.slice(0,2):null,b});
+    }
+    a=b;
+    restart=op==='M';
+    if(forks.has(keyOf(b)))run=null;
+   }
+   for(const row of rows){
+    const start=keyOf(row.edges[0].a),end=keyOf(row.edges.at(-1).b);
+    if(start===end)continue;
+    for(const key of [start,end]){
+     if(!exits.has(key))exits.set(key,[]);
+     exits.get(key).push({row,reverse:key===end});
+    }
+   }
+  }
+
+  // Equal arc stations let a long straight edge match a denser survey
+  // in either direction. Record real knots for both sides of the splice.
+  function trace(exit){
+   if(exit.track)return exit.track;
+   const edges=exit.reverse?flip(exit.row.edges):exit.row.edges;
+   const samples=[edges[0].a],knots=[0];
+   let length=0,prev=samples[0];
+   for(const e of edges){
+    const n=e.c?Math.max(2,Math.ceil((distance(e.a,e.c)+distance(e.c,e.b))*2)):1;
+    for(let j=1;j<=n;j++){
+     const p=j===n?e.b:at(e,j/n),step=distance(prev,p);
+     while(samples.length*.4<=length+step&&step>0)
+      samples.push(mix(prev,p,(samples.length*.4-length)/step));
+     length+=step;
+     prev=p;
+    }
+    knots.push(length);
+   }
+   return exit.track={edges,samples,knots,length};
+  }
+
+  function connected(x,y,gap){
+   if(gap<=.15)return true;
+   if([.25,.5,.75].some(f=>wet(...mix(x,y,f))))return false;
+   // At a bridge lip the coarse terrain cell can still report water
+   // for two dry points on the same bank. Trust the finer bank mask
+   // only for sub-cell separations, never across a slope barrier.
+   return field.corridor(x,y)||gap<=.75&&(field.water(x)||field.water(y));
+  }
+
+  function common(left,right){
+   const a=left.samples,b=right.samples;
+   let reach=0;
+   for(let i=1;i<Math.min(a.length,b.length);i++){
+    const x=a[i],y=b[i],gap=distance(x,y);
+    if(gap>Math.min(3.9,.18*i+.25))break;
+    const u=wet(...x),v=wet(...y);
+    if(u||v){
+     // Share only a narrow crossing, never opposite shores or piers.
+     if(gap>1.15||u!==v&&gap>.75||u&&v&&!wet(...mix(x,y,.5)))break;
+    }else if(!connected(x,y,gap))break;
+    reach=i*.4;
+   }
+   return reach;
+  }
+
+  function proposal(main,branch,reach){
+   const a=trace(main),b=trace(branch);
+   if(reach>=Math.max(a.length,b.length)-.41&&keyOf(a.edges.at(-1).b)===keyOf(b.edges.at(-1).b))
+    return {main,branch,saved:b.length,rest:[]};
+   // Keep a real knot of the dominant road. Ease into the outgoing
+   // tangent of the other road, on dry land, before its next junction.
+   for(let i=a.edges.length-1;i>=1;i--){
+    const s=a.knots[i];
+    if(s>reach+.001||a.length-s<.85)continue;
+    if(s<4.8)break;
+    const x=a.edges[i].a;
+    if(wet(...x))continue;
+    const gap=distance(x,b.samples[Math.round(s/.4)]);
+    const lead=Math.max(2.2,gap*1.7);
+    for(let j=1;j<=b.edges.length;j++){
+     const end=b.knots[j];
+     if(end<s+lead)continue;
+     if(end>s+lead+4.5)break;
+     const tail=b.edges[j-1],y=tail.b;
+     if(wet(...y)||distance(x,y)<1)continue;
+     const look=tail.c||tail.a;
+     const c=mix(y,look,Math.min(1.65,.45*distance(x,y)/(distance(y,look)||1)));
+     const link={a:x,c:c.map(n=>+n.toFixed(3)),b:y};
+     let safe=true;
+     const n=Math.ceil((end-s)*8);
+     for(let k=0;k<=n;k++){
+      const p=at(link,k/n),q=b.samples[Math.min(b.samples.length-1,Math.round((s+(end-s)*k/n)/.4))];
+      const delta=distance(p,q);
+      if(wet(...p)||wet(...q)||delta>4.1||field.cost(p)>field.cost(q)+1.25||
+         !connected(p,q,delta)){safe=false;break}
+     }
+     if(!safe)continue;
+     const saved=end-distance(x,c)-distance(c,y);
+     if(saved>=4)return {main,branch,saved,rest:[link,...b.edges.slice(j)]};
+    }
+   }
+  }
+
+  for(const [key,arms] of exits){
+   // At a wet fork, sharing an exit must never join unrelated bridges
+   // end-to-end just because only two strokes are still visible.
+   if(arms.length>2)stops.add(key.replace(' ',','));
+   for(let i=0;i<arms.length;i++)for(let j=i+1;j<arms.length;j++){
+    const a=arms[i],b=arms[j];
+    const reach=common(trace(a),trace(b));
+    if(reach<4.8)continue;
+    // Both orientations matter at three-way forks. One arm may
+    // become a trunk for a longer approach before this one is handled.
+    for(const choice of [proposal(a,b,reach),proposal(b,a,reach)])
+     if(choice)candidates.push(choice);
+   }
+  }
+  // A main road can carry several branches. Do not cut it away later,
+  // or allow two independent splices to consume the same short arm.
+  candidates.sort((a,b)=>b.saved-a.saved);
+  for(const {main,branch,rest} of candidates){
+   if(main.row.changed||branch.row.changed||branch.row.trunk)continue;
+   main.row.trunk=true;
+   branch.row.changed=true;
+   branch.row.edges=branch.reverse?flip(rest):rest;
+  }
+  // The bridge alignment can also produce an exactly repeated head
+  // shorter than the minimum length for a shared approach. Lift the pen
+  // on the second traversal, including reverse quadratics.
+  const used=new Set();
+  const trails=strokes.map(({d,directed},i)=>{
+   if(directed)return d;
+   let ink='',end;
+   for(const {edges,move} of parts[i]){
+    if(move||!edges.length)end=null;
+    for(const e of edges){
+     const a=keyOf(e.a),b=keyOf(e.b);
+     const key=(a<b?a+':'+b:b+':'+a)+(e.c?'Q'+keyOf(e.c):'');
+     if(used.has(key)){end=null;continue}
+     used.add(key);
+     if(a!==end)ink+='M'+a;
+     ink+=e.c?'Q'+keyOf(e.c)+' '+b:'L'+b;
+     end=b;
+    }
+   }
+   return ink||d.split(/[LQ]/,1)[0];
+  });
+  return {trails,stops};
+ }
+ const api={survey,fit,share};
  root.GameRoadFit=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
