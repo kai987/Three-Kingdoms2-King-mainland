@@ -7,7 +7,12 @@ let labels=[],data,selected,filter,mode='height',center,zoom,scale,width,height,
 const toGrid=p=>[(p[0]-data.origin[0])*8,(p[1]-data.origin[1])*8];
 const screen=p=>[(p[0]-center[0])*scale+width/2,(p[1]-center[1])*scale+height/2];
 const grid=(x,y)=>[(x-width/2)/scale+center[0],(y-height/2)/scale+center[1]];
-const name=k=>data.towns[k].name;
+const name=k=>data.towns[k]?.name??data.byPort.get(k)?.name;
+let portMode=false;
+const options=()=>portMode?data.ports:data.routes;
+function routeTitle(r){
+ return r.access?name(r.from)+' → '+r.name+(r.kind==='sea'?' · 海港':' · 内河'):name(r.from)+' → '+name(r.to);
+}
 const colors={
  height:['#93be90','#c2d39a','#e7db9d','#d7ae73','#ac7451','#92715a','#f8f2d7'],
  grade:['#b8d6a0','#afc577','#ebd485','#e9a35e','#c15e37','#862f28','#512b34']
@@ -50,9 +55,12 @@ async function load(key){
  d.heightPx=d.height;delete d.height;
  d.z=new Int16Array(b,0,n);d.slope=new Uint16Array(b,n*2,n);
  d.shade=new Uint8Array(b,n*4,n);d.wet=new Uint8Array(b,n*5,n);
- for(const r of d.routes){
+ d.access=!!d.ports[0]?.access;
+ d.byPort=new Map(d.ports.map(p=>[p.id,p]));
+ for(const r of d.access?[...d.routes,...d.ports]:d.routes){
   let total=0;
-  r.lengths=r.points.map(([x,y],i)=>{
+  r.land=r.access?r.points.slice(0,r.points.length-r.pier.length+1):r.points;
+  r.lengths=r.land.map(([x,y],i)=>{
    if(i)total+=Math.hypot((x-r.points[i-1][0])*111.32*Math.cos((50-y/30)*Math.PI/180)/26,(y-r.points[i-1][1])*110.97/30);
    return total;
   });
@@ -70,6 +78,18 @@ function dot(x,y,r,fill,stroke){
 }
 function road(r,active){
  const size=clamp(scale**.45, .84,1.8);
+ if(r.access){
+  const {pier,land}=r;
+  line(land,'#fffbe9',size*(active?6:4.8));
+  line(land,active?'#bc331e':'#006775',size*(active?3.6:2.7));
+  line(pier,'#41311e',size*4);
+  ctx.save();ctx.lineCap='butt';
+  line(pier,'#fff3bc',size*2.6,[4*size,3*size]);
+  ctx.restore();
+  const a=screen(toGrid(r.landing)),b=screen(toGrid(pier.at(-1)));
+  if(Math.hypot(a[0]-b[0],a[1]-b[1])>17)dot(...a,4,'#fff3bc','#49381c');
+  return;
+ }
  line(r.points,active?'#fff6d9':'#58371f',size*(active?6:4.7));
  line(r.points,active?'#bc331e':'#ffe5a0',size*(active?3.6:2.6));
 }
@@ -99,22 +119,32 @@ function draw(){
  ctx.save();ctx.beginPath();ctx.rect(ox,oy,data.width*scale,data.heightPx*scale);ctx.clip();
  ctx.strokeStyle='#3b533426';ctx.lineWidth=.8;ctx.setLineDash([2,5]);ctx.beginPath();
  for(let i=1;i<6;i++){const x=ox+i*208*scale;ctx.moveTo(x,0);ctx.lineTo(x,height)}
- for(let i=1;i<5;i++){const y=oy+i*240*scale;ctx.moveTo(0,y);ctx.lineTo(width,y)}
+ for(let i=1;i<data.heightPx/240;i++){const y=oy+i*240*scale;ctx.moveTo(0,y);ctx.lineTo(width,y)}
  ctx.stroke();ctx.setLineDash([]);
  const routes=$('roads').checked?data.routes.filter(r=>r!==selected&&(!filter||[r.from,r.to].includes(filter))):[];
- if($('ports').checked){
+ const portLayer=$('ports').checked;
+ if(portLayer){
   for(const pair of Object.values(data.holds))crossing({kind:'ferry',points:pair});
- }
- if($('ports').checked)for(const p of data.ports){
-  line(p.path,'#4c402b',3.5);line(p.path,'#fff4cb',2,[4,3]);
-  dot(...screen(toGrid(p.path.at(-1))),5,'#3d92a4','#fff5ce');
+  for(const p of data.ports){
+   if(data.access){
+    if(p!==selected&&(!filter||p.from===filter))routes.push(p);
+   }else{
+    line(p.path,'#4c402b',3.5);line(p.path,'#fff4cb',2,[4,3]);
+    dot(...screen(toGrid(p.path.at(-1))),5,'#3d92a4','#fff5ce');
+   }
+  }
  }
  for(const r of routes)road(r,false);
  road(selected,true);
- if($('compare').checked)line([selected.points[0],selected.points.at(-1)],'#382749',2,[5,5]);
+ if($('compare').checked)line([selected.land[0],selected.land.at(-1)],'#382749',2,[5,5]);
  if($('cross').checked)for(const r of [...routes,selected])for(const c of r.crossings)crossing(c);
  ctx.restore();
  const pins=Object.values(data.towns).map(t=>({t,p:screen(toGrid(t.xy)),active:[selected.from,selected.to].includes(t.id)}));
+ if(data.access)for(const p of data.ports){
+  if((portLayer&&(!filter||filter===p.from))||p===selected){
+   pins.push({t:p,p:screen(toGrid(p.points.at(-1))),active:p===selected});
+  }
+ }
  labels=[];
  const occupied=pins.map(({p:[x,y]})=>[x-6,y-6,x+6,y+6]);
  const rect=canvas.getBoundingClientRect();
@@ -123,9 +153,16 @@ function draw(){
  }
  const font=data.key==='han'?15:(width<520?11:13);
  ctx.font='600 '+font+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
- for(const {t,p:[x,y],active} of pins.sort((a,b)=>b.active-a.active)){
+ for(const {t,p:[x,y],active} of pins.sort((a,b)=>b.active-a.active||Number(!!b.t.access)-Number(!!a.t.access))){
   if(x<0||x>width||y<0||y>height)continue;
-  dot(x,y,active?6.4:4.6,active?'#ab321c':'#133934','#fff4c7');
+  if(t.access){
+   const sea=t.kind==='sea',n=sea?6:4,r=sea?9:7;
+   ctx.beginPath();
+   for(let i=0;i<n;i++)ctx.lineTo(x+Math.sin(2*Math.PI*i/n)*r,y-Math.cos(2*Math.PI*i/n)*r);
+   ctx.closePath();ctx.fillStyle=sea?'#364575':'#006675';ctx.fill();
+   ctx.strokeStyle='#fff9d5';ctx.lineWidth=1.6;ctx.stroke();
+   dot(x,y,2,active?'#ffd276':'#fffce0');
+  }else dot(x,y,active?6.4:4.6,active?'#ab321c':'#133934','#fff4c7');
   const w=ctx.measureText(t.name).width/2+(width<520?4:7),h=font/2+(width<520?2:4);
   const offsets=[[0,-h-10],[0,h+10],[w+10,0],[-w-10,0],[w+5,h+7],[-w-5,-h-7]];
   let label;
@@ -137,7 +174,7 @@ function draw(){
   }
   if(!label)continue;
   const [u,v]=label;occupied.push([u-w,v-h,u+w,v+h]);labels.push([t.id,u,v,w,h]);
-  ctx.fillStyle=active?'#842719':'#103833ed';ctx.strokeStyle='#f8e9bb';ctx.lineWidth=1;
+  ctx.fillStyle=active?'#842719':t.access?(t.kind==='sea'?'#364575':'#005b6c'):'#103833ed';ctx.strokeStyle='#f8e9bb';ctx.lineWidth=1;
   ctx.beginPath();ctx.roundRect(u-w,v-h,2*w,2*h,4);ctx.fill();ctx.stroke();
   ctx.fillStyle='#fff5d4';ctx.fillText(t.name,u,v+.5);
  }
@@ -176,19 +213,33 @@ function profile(t){
 }
 function choose(r){
  selected=r;cursor=null;$('route').value=r.id;
- $('start').textContent=name(r.from);$('end').textContent=name(r.to);
+ $('start').textContent=name(r.from);$('end').textContent=name(r.to)+(r.access?'岸边':'');
+ $('distanceLabel').textContent=r.access?'到岸里程':'估算里程';
  $('km').textContent=r.km+' km';$('slope').textContent=r.mean+'°';$('count').textContent=r.crossings.length+' 处';
  const delta=+(r.km-r.direct.km).toFixed(1);
  const bridges=r.crossings.filter(c=>c.kind==='bridge').length;
  $('explain').textContent='直线距离 '+r.direct.km+' km，沿途平均地表坡度 '+r.direct.mean+'°。规划线'+(delta>0?'多走 '+delta+' km':'与直线等长')+'，'+(r.crossings.length?'建议 '+bridges+' 处桥位、'+(r.crossings.length-bridges)+' 处渡口。':'无需过水。');
+ if(r.access){
+  $('explain').textContent=(r.sharedKm?'出城后有 '+r.sharedKm+' km 与城际路共线。':'独立接入城址。')+
+   (r.crossings.length?'途中沿用城际桥位。':'途中无需过河。')+'虚线连接岸边和泊位，不计入道路里程。';
+ }
  profile();schedule();
 }
 function list(id){
+ if(data.access){
+  if(id&&!options().some(r=>[r.from,r.to].includes(id)))portMode=!portMode;
+  $('quays').setAttribute('aria-pressed',portMode);
+  $('intercity').setAttribute('aria-pressed',!portMode);
+  $('routeTitle').textContent=portMode?'查看港城接驳':'查看城际路段';
+  if(portMode)$('ports').checked=true;
+  else $('roads').checked=true;
+ }
  filter=id;
- const rs=data.routes.filter(r=>!id||[r.from,r.to].includes(id));
- $('route').replaceChildren(...rs.map(r=>new Option(name(r.from)+' → '+name(r.to),r.id)));
- if(id)$('route').add(new Option('显示全部城际道路','all'));
+ const rs=options().filter(r=>!id||[r.from,r.to].includes(id));
+ $('route').replaceChildren(...rs.map(r=>new Option(routeTitle(r),r.id)));
+ if(id)$('route').add(new Option('显示全部路段','all'));
  $('read').textContent=id?name(id)+' · '+rs.length+' 条相连陆路。再次点击该城或复位可返回全图。':'点击城市筛选相连道路，点击路线查看剖面。';
+ if(portMode&&!id)$('read').textContent='点港口可放大接驳路。切换城际道路可查看主路和过河位置。';
  choose(rs[0]);
 }
 function reset(){
@@ -208,10 +259,24 @@ async function switchTo(key){
   data=result;$('sheet').dataset.key=key;
   document.querySelectorAll('nav button').forEach(n=>n.setAttribute('aria-pressed',n.dataset.zone===key));
   $('area').textContent=zones[key];$('total').textContent=Object.keys(data.towns).length+' 城 · '+data.routes.length+' 条陆路';
-  $('portlabel').hidden=key!=='d22';
+  portMode=data.access;
+  $('portlabel').hidden=!data.access&&key!=='d22';
+  $('connections').hidden=$('terminalHelp').hidden=$('accessKey').hidden=!data.access;
+  if(data.access){
+   document.title='山川道里 · 港城道路勘察';
+   document.querySelector('h1 small').textContent='港城道路勘察';
+   $('focus').hidden=false;
+   $('roadsText').textContent='城际道路';
+   $('sheet').setAttribute('data-extra','');
+   $('total').textContent=data.ports.length+' 港 · '+data.routes.length+' 条城际路';
+   $('porttext').textContent=key==='han'?'港口接驳':'港路与旧津';
+   document.querySelector('.edition small').textContent='MAP 4.14';
+   $('export').textContent='下载道路、港口与桥渡 · GeoJSON ↓';
+  }
   $('export').href=key+'.geojson';$('notice').textContent=data.notice;
   terrain();reset();list(null);
-  choose(data.routes.find(r=>r.id===(key==='han'?'jiameng:hanzhong:land':'dongjun:wei:land')));
+  if(portMode)choose(data.ports.find(p=>p.from===(key==='han'?'hanzhong':'qinghe')));
+  else choose(data.routes.find(r=>r.id===(key==='han'?'jiameng:hanzhong:land':'dongjun:wei:land')));
   $('load').hidden=true;history.replaceState(null,'','#'+key);
  }catch(e){$('load').textContent='地形载入失败，请刷新页面';console.error(e)}
 }
@@ -222,12 +287,22 @@ for(const id of ['height','grade'])$(id).onclick=()=>{
  terrain();schedule();
 };
 for(const id of ['roads','cross','ports','compare'])$(id).onchange=schedule;
+$('quays').onclick=()=>{portMode=true;list(null);reset()};
+$('intercity').onclick=()=>{portMode=false;list(null);reset()};
+$('ports').onchange=()=>{
+ if(portMode&&!$('ports').checked){portMode=false;list(null)}
+ schedule();
+};
 $('route').onchange=e=>{
  if(e.target.value==='all'){list(null);reset();return}
- const r=data.routes.find(r=>r.id===e.target.value);choose(r);
+ focusRoute(options().find(r=>r.id===e.target.value));
+};
+$('focus').onclick=()=>{focusRoute(selected);canvas.scrollIntoView({block:'nearest'})};
+function focusRoute(r){
+ choose(r);
  const ps=r.points.map(toGrid),x=ps.map(p=>p[0]),y=ps.map(p=>p[1]);
  center=[(Math.min(...x)+Math.max(...x))/2,(Math.min(...y)+Math.max(...y))/2];
- zoom=clamp(Math.min((width-150)/(Math.max(...x)-Math.min(...x)),(height-165)/(Math.max(...y)-Math.min(...y)))/Math.min(width/data.width,height/data.heightPx),1,5);
+ zoom=clamp(Math.min((width-150)/(Math.max(...x)-Math.min(...x)),(height-165)/(Math.max(...y)-Math.min(...y)))/Math.min(width/data.width,height/data.heightPx),1,r.access?30:5);
  schedule();
 };
 $('profile').onpointermove=e=>{
@@ -238,19 +313,32 @@ $('profile').onpointermove=e=>{
 $('profile').onpointerleave=()=>{if(data){cursor=null;profile();schedule()}};
 function pick(x,y){
  const label=labels.find(([,u,v,w,h])=>Math.abs(u-x)<=w&&Math.abs(v-y)<=h);
- if(label){list(filter===label[0]?null:label[0]);return}
+ if(label){
+  const port=data.byPort.get(label[0]);
+  if(port?.access){portMode=true;list(null);focusRoute(port)}
+  else list(filter===label[0]?null:label[0]);
+  return;
+ }
  const p=grid(x,y),dist=q=>{const g=toGrid(q);return Math.hypot(g[0]-p[0],g[1]-p[1])*scale};
  const near=Object.values(data.towns).sort((a,b)=>dist(a.xy)-dist(b.xy))[0];
+ if(data.access&&$('ports').checked){
+  const ports=data.ports.filter(p=>!filter||p.from===filter);
+  const port=ports.find(p=>dist(p.points.at(-1))<Math.min(12,dist(near.xy)+.01));
+  if(port){portMode=true;list(null);focusRoute(port);return}
+ }
  if(dist(near.xy)<13){list(filter===near.id?null:near.id);return}
  let best=11,route;
- for(const r of data.routes){
-  if(filter&&![r.from,r.to].includes(filter)||!$('roads').checked&&r!==selected)continue;
+ for(const r of data.access?[...data.routes,...data.ports]:data.routes){
+  if(filter&&![r.from,r.to].includes(filter)||!$(r.access?'ports':'roads').checked&&r!==selected)continue;
   for(const q of r.points){
    const s=dist(q);
    if(s<best){route=r;best=s}
   }
  }
- if(route){choose(route);return}
+ if(route){
+  if(portMode!==!!route.access){portMode=!!route.access;list(null)}
+  choose(route);return;
+ }
  const [u,v]=p.map(Math.floor);
  if(u<0||v<0||u>=data.width||v>=data.heightPx)return;
  const i=v*data.width+u;
@@ -258,7 +346,7 @@ function pick(x,y){
 }
 function magnify(k,x=width/2,y=height/2){
  if(!data)return;
- const prev=zoom;zoom=clamp(prev*k,1,10);
+ const prev=zoom;zoom=clamp(prev*k,1,data.access?36:10);
  center=center.map((n,i)=>n+((i?y:x)-(i?height:width)/2)*(1-prev/zoom)/scale);schedule();
 }
 $('home').onclick=()=>{if(data){if(filter)list(null);reset()}};

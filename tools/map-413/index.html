@@ -22,23 +22,29 @@
 <aside>
 <div class="heading"><h2 id="area">地形选线</h2><span id="total"></span></div>
 <div class="legend"><span><i></i>规划道路</span><span><i class="active"></i>所选路线</span><span><i class="pier"></i>候选桥位</span><span><i class="boat"></i>候选渡口</span></div>
-<label class="field">查看城际路段<select id="route"></select></label>
+<div id="connections" hidden>
+<button id="quays" aria-pressed="true">港城接驳</button><button id="intercity" aria-pressed="false">城际道路</button>
+</div>
+<label class="field" for="route" id="routeTitle">查看城际路段</label>
+<div class="pick"><select id="route"></select><button id="focus" hidden>定位</button></div>
 <div id="info" aria-live="polite">
-<div class="stats"><div>估算里程<b id="km"></b></div><div>平均地表坡度<b id="slope"></b></div><div>过水处<b id="count"></b></div></div>
+<div class="stats"><div><span id="distanceLabel">估算里程</span><b id="km"></b></div><div>平均地表坡度<b id="slope"></b></div><div>过水处<b id="count"></b></div></div>
 <div class="heading"><h3>沿线高程</h3><span id="peak"></span></div>
 <canvas id="profile" aria-label="沿线地表高程剖面"></canvas>
 <div class="ends"><b id="start"></b><span id="track">移动查看海拔</span><b id="end"></b></div>
 <p id="explain"></p>
 </div>
 <div class="switches">
-<label><input id="roads" type="checkbox" checked>全部道路</label>
-<label><input id="compare" type="checkbox">两城直线</label>
+<label><input id="roads" type="checkbox" checked><span id="roadsText">全部道路</span></label>
+<label><input id="compare" type="checkbox">端点直线</label>
 <label><input id="cross" type="checkbox" checked>桥渡标记</label>
-<label id="portlabel"><input id="ports" type="checkbox">港口与旧津</label>
+<label id="portlabel"><input id="ports" type="checkbox"><span id="porttext">港口与旧津</span></label>
 </div>
+<div id="accessKey" hidden><span>━ 港路</span><span>◆ 内河港</span><span>⬢ 海港</span><span>┅ 码头</span></div>
 <div id="read">点选城池筛选相连道路，点选路线查看剖面。</div>
 <details><summary>选线依据与限制</summary>
-<p>以 208 年剧本登记城址为端点，只规划两端都在本选区的陆路。汉中图的阆中对应巴西郡。D2-2 的港口与旧津图层保留 4.12 的泊位、接驳和三处推定津址。北部两城通过图外道路与其他区域相连。</p>
+<p>以 208 年剧本登记城址为端点，只规划两端都在本选区的陆路。汉中图的阆中对应巴西郡。D2-2 沿用 4.12 的泊位和三处推定津址。北部两城通过图外道路与其他区域相连。</p>
+<p id="terminalHelp" hidden>接驳路从登记城址接到岸边，再由码头连到原泊位。蓝绿色为港路，红色为所选路段，虚线为码头。里程与剖面止于岸边，过水处只统计途中跨河。为接通渔阳，在 D2-2 北面补充一度 GLO-90 地形，仅增加渔阳城作为接驳端点。</p>
 <p>按区域坡度、相对高差、距岸和过水代价选线，优先复用已规划路段。过水标记根据游戏水面宽度及既有津址推定。游戏水宽经过夸张，桥渡类型与位置仍待复核。</p>
 <p>底图为现代地表。汉中用 GLO-90，燕赵齐鲁用 GLO-30，统一到游戏水岸网格，每格约 0.45 公里。里程为水平距离，坡度为经过区域的地表坡度，均不用于战役结算。候选路线未经古道考证。</p>
 <p id="notice"></p></details>

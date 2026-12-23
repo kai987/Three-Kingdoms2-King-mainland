@@ -2,7 +2,7 @@
 'use strict';
 const http=require('node:http'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const port=Number(process.env.PORT||8965),lan=process.env.LAN;
-const site=path.resolve('build/m413/public');
+const site=path.resolve(process.env.ATLAS_VERSION==='414'?'build/m414/public':'build/m413/public');
 const mime={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',json:'application/json',
  geojson:'application/geo+json',bin:'application/octet-stream',tif:'image/tiff'};
 const pages=new Set(['index.html','atlas.css','atlas.js']);
@@ -21,7 +21,6 @@ function serve(host){
   if(!fs.existsSync(file)||fs.realpathSync(file)!==file)return fail(404);
   const headers={'Content-Type':mime[name.split('.').pop()],'Content-Length':fs.statSync(file).size,
    'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"};
-  if(name==='layers.bin')headers['Content-Encoding']='gzip';
   res.writeHead(200,headers);
   if(req.method==='HEAD')return res.end();
   const read=fs.createReadStream(file);

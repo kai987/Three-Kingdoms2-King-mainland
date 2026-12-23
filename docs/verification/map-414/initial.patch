@@ -1,0 +1,51 @@
+--- access.py
++++ access.py
+@@ -97,4 +97 @@
+-    # A raster shoreline can step in and out of the final straight leg.
+-    # Accept only a single continuous stretch of water from shore to berth.
+-    return [rc for rc in sorted(cells) if len(list(spans(
+-        np.array([berth,np.array(rc[::-1])+.5]),wet)))==1]
++    return sorted(cells)
+@@ -132,2 +128,0 @@
+-    bridges={}
+-    used=np.zeros_like(wet,bool)
+@@ -135,4 +129,0 @@
+-        for c in road['crossings']:
+-            if c['kind']=='bridge':
+-                ends=tuple(sorted(tuple(q) for q in (c['points'][0],c['points'][-1])))
+-                bridges[ends]=road['id']
+@@ -140 +130,0 @@
+-        used[tuple(xy.astype(int)[:,::-1].T)]=True
+@@ -142,0 +133,4 @@
++    used=np.zeros_like(wet,bool)
++    for paths in trunks.values():
++        for path in paths:
++            used[tuple(path.astype(int)[:,::-1].T)]=True
+@@ -188,3 +182,2 @@
+-        r.update(profile(land,z,slope,metric))
+-        r['landKm']=r['km']
+-        r['totalKm']=profile(line,z,slope,metric)['km']
++        r.update(profile(line,z,slope,metric))
++        r['landKm']=profile(land,z,slope,metric)['km']
+@@ -193 +186 @@
+-        r['direct']=profile(np.linspace(src,pier[0],250),z,slope,metric)
++        r['direct']=profile(np.linspace(src,berth,250),z,slope,metric)
+@@ -198,6 +191,3 @@
+-            ends=tuple(sorted(tuple(q) for q in world(part[[0,-1]])))
+-            # The frozen trunk vertices have already been rounded to 6 decimals.
+-            link=next((road for pair,road in bridges.items()
+-                       if np.allclose(pair,ends,rtol=0,atol=.000002)),None)
+-            assert link, (pid,ends)
+-            r['crossings'].append(dict(kind='bridge',points=world(part),road=link))
++            mode='bridge' if np.linalg.norm(part[-1]-part[0])<23 else 'ferry'
++            r['crossings'].append(dict(kind=mode,points=world(part)))
++            add(mode,world(part),road=pid)
+@@ -205,2 +195 @@
+-        add('port_road',world(land),id=pid,city=city,km=r['landKm'],shared_km=r['sharedKm'],
+-            bridges=[c['road'] for c in r['crossings']])
++        add('port_road',world(land),id=pid,city=city,km=r['landKm'],shared_km=r['sharedKm'])
+@@ -209,2 +198,2 @@
+-        print(pid,r['name'],'km',r['totalKm'],'road',r['landKm'],'shared',r['sharedKm'],
+-              'wet intervals',[round(float(np.linalg.norm(p[-1]-p[0])),1) for p in water])
++        print(pid,r['name'],'km',r['km'],'road',r['landKm'],'shared',r['sharedKm'],
++              'wet intervals',[round(np.linalg.norm(p[-1]-p[0]),1) for p in water])
