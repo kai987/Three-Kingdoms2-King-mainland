@@ -38,3 +38,5 @@ th,td{padding:6px;border-bottom:1px solid var(--line)}th{background:#efecdf;font
 #delta:not([hidden]){display:flex;gap:4px;margin:-10px 0 16px}
 #delta button{flex:auto;font-size:12px;padding:6px 4px;border:1px solid #afc6ba;background:#e5efea}
 #delta button[aria-pressed=true]{background:var(--ink);color:#fff4d2}
+
+@media(max-width:460px){#delta:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr)}}

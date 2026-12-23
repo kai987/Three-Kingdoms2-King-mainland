@@ -25,6 +25,50 @@ async function audit(browser,touch){
  await page.locator('#chart').click({position:{x:123,y:157}});
  assert.match(await page.innerText('#reading'),/坡度/);
  const revised=await page.isVisible('#delta');
+ const coastal=await page.isVisible('[data-id="bohai-sea"]');
+ if(process.env.REQUIRE_418)assert(coastal);
+ if(coastal){
+  await click('[data-id="city-leling"]');await go('city-leling');
+  assert.match(await page.innerText('#record'),/213 年 1 月/);
+  assert.equal(await page.locator('#related button').count(),2);
+  for(const enabled of [false,true]){
+   await click('#layer-later');await settle();
+   assert.equal(await page.evaluate(()=>pins.some(p=>p[1]==='city-leling')),enabled);
+  }
+  await click('#related button:has-text("济南")');await go(encodeURIComponent('jinan:leling:land'));
+  assert.match(await page.innerText('#record'),/共用济南港接路与拟议北岸接点/);
+  assert.match(await page.innerText('#record'),/过水 2 处，待核 1 处/);
+  for(const mode of ['old','new','both']){
+   await click('[data-phase="'+mode+'"]');await settle();
+   assert.equal(await page.evaluate(()=>pins.some(p=>p[4]==='拟议北岸接点')),mode!=='old');
+  }
+  for(const target of ['过水待核','拟议渡线']){
+   await click('#related button:has-text("'+target+'")');await settle();
+  }
+  await click('#related button:has-text("乐陵")');await go('city-leling');
+  await click('#related button:has-text("平原")');await go(encodeURIComponent('pingyuan:leling:land'));
+  assert.match(await page.innerText('#record'),/全程走陆路，无需过水/);
+  for(const [id,key,label] of [['baima','dongjun:wei:land','白马津'],['cangting','dongping:pingyuan:land','仓亭津']]){
+   await click('[data-id="'+id+'"]');await go(id);
+   await page.locator('#related button').filter({hasText:id==='baima'?'魏郡':'平原'}).first().click();
+   await go(encodeURIComponent(key));
+   assert((await page.innerText('#record')).includes('经'+label+'及两岸接路'));
+  }
+  await click('[data-id="bohai-sea"]');await go('bohai-sea');
+  assert.match(await page.innerText('#record'),/渤海内河港 → 渤海海港 → 外海航线/);
+  assert.equal(await page.locator('#related details button').count(),17);
+  for(const mode of ['old','new','both']){
+   await click('[data-phase="'+mode+'"]');await settle();
+   const labels=await page.evaluate(()=>pins.map(p=>p[4]));
+   assert.equal(labels.includes('旧海港'),mode!=='new');
+   assert.equal(labels.includes('外海汇入点'),mode!=='old');
+   assert.equal(labels.includes('渤海海港'),mode!=='old');
+  }
+  await click('#related button:has-text("渤海内河港")');await go('bohai');
+  await click('#related button:has-text("渤海海港")');await go('bohai-sea');
+  await click('#related summary');await click('#related button:has-text("辽东")');await go('voyage-125');
+  await click('[data-id="yan"]');await go('yan');
+ }
  if(process.env.REQUIRE_417)assert(revised);
  if(revised){
   for(const id of ['yanjin','baima','cangting']){
@@ -83,16 +127,26 @@ async function audit(browser,touch){
   }
   info(saved);return index.size;
  });
- assert.equal(count,647);
+ assert.equal(count,coastal?662:647);
  await click('#files summary');
  const links=await page.locator('#links a').evaluateAll(as=>as.map(a=>a.href));
- assert.equal(links.length,revised?16:15);
+ assert.equal(links.length,coastal?18:revised?16:15);
  for(const link of links)assert.equal((await page.request.head(link)).status(),200,link);
  if(revised){
   const fresh=page.waitForEvent('download');
   await click('[download="connections.geojson"]');
   assert.deepEqual(fs.readFileSync(await (await fresh).path()),fs.readFileSync('build/m417/public/connections.geojson'));
   console.log('three ferries, six heads, toggle, mouth comparison, voyage link and GeoJSON OK');
+ }
+ if(coastal){
+  const roads=page.waitForEvent('download');
+  await click('[download="roads.geojson"]');
+  assert.deepEqual(fs.readFileSync(await (await roads).path()),fs.readFileSync('build/m418/public/roads.geojson'));
+  console.log('Leling both roads, dated layer, pending crossing and proposed landing and GeoJSON OK');
+  const link=page.waitForEvent('download');
+  await click('[download="bohai.geojson"]');
+  assert.deepEqual(fs.readFileSync(await (await link).path()),fs.readFileSync('build/m418/public/bohai.geojson'));
+  console.log('Bohai two piers, old/new/both, 17 explorations and GeoJSON OK');
  }
  const download=page.waitForEvent('download');
  await click('[download="additions.geojson"]');

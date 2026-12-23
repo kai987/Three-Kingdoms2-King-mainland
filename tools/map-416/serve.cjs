@@ -13,6 +13,8 @@ allow(__dirname,'index.html atlas.css atlas.js');
 allow(site,'atlas.json han.bin d22.bin additions.geojson');
 const delta=path.resolve('build/m417/public');
 if(fs.existsSync(path.join(delta,'connections.geojson')))allow(delta,'atlas.json connections.geojson');
+const coast=path.resolve('build/m418/public');
+if(fs.existsSync(path.join(coast,'bohai.geojson')))allow(coast,'atlas.json bohai.geojson roads.geojson');
 allow('game/assets','map-wide.webp map-d22-412.webp');
 allow('build/m410/public','layers.bin d22-terrain.tif d22-forms.tif d22-water.tif sites.geojson');
 allow('build/m411/public','history.geojson d22-208.gpkg');

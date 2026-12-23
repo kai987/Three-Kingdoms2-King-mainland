@@ -25,24 +25,47 @@ function add(id,type,name,obj,pts,extra=''){
  const entry={id,type,name,obj,pts,query:[name,id,extra].join(' ').toLowerCase()};
  index.set(id,entry);return entry;
 }
+function distantEnds(id){
+ return data.trunks.filter(t=>t.laterTown===id).flatMap(t=>t.points);
+}
+function dateNote(t){
+ const date=([y,m])=>y+' 年 '+m+' 月';
+ return '剧本设定自 '+date(t.since)+' 启用'+(t.until?'，至 '+date(t.until)+' 撤销':'')+'。图中虚线供后期规划参考。';
+}
 function catalog(){
  if(data.oldLanes){
   $('edition').textContent='MAP 4.17';
   $('delta').hidden=false;
   switches.ferry='渡口接路';
  }
+ if(data.bohai){
+  $('edition').textContent='MAP 4.18';
+  document.querySelector('[data-id="bohai-sea"]').hidden=false;
+  switches.later='后设郡与道路';
+  switches.bridge='过水与渡线';
+  const btn=document.createElement('button');
+  btn.dataset.id='city-leling';btn.textContent='乐陵';
+  $('delta').append(btn);
+ }
  const refs=new Map(data.studies.map(r=>[r.id,r]));
  const labels={sea:'海路',explore:'探索',canal:'新河',river:'内河'};
  for(const s of data.studies){
   const pts=s.links?s.links.flatMap(l=>l.points):s.ends||[...s.new.road,...s.new.pier,...(s.game||s.old.road),...(s.gap||[])];
+  if(s.id==='bohai-sea')pts.push(...data.bohai.river,...data.bohai.south,data.bohai.split);
   add(s.id,'study',s.name,s,pts,s.title+' '+(s.id==='yan'?'蓟 薊':''));
  }
- for(const t of Object.values(data.towns))add('city-'+t.id,'town',t.name,t,[t.xy],t.seat);
+ for(const t of Object.values(data.towns)){
+  const pts=t.since?distantEnds(t.id):[t.xy];
+  add('city-'+t.id,'town',t.name,t,pts,t.seat);
+ }
  for(const p of Object.values(data.ports)){
   const name=refs.get(p.study)?.name||city(p.id)+(p.modes.includes('river')?'河港':'海港');
   add(p.key,'port',name+' · '+coord(p.position),p,p.points);
  }
- for(const t of data.trunks)add(t.id,'land',city(t.from)+' — '+city(t.to),t,t.points);
+ for(const t of data.trunks){
+  const route=t.id.includes(':lulong:')?' · 卢龙道':t.id==='liaoxi:yuyang:land'?' · 滨海道':'';
+  add(t.id,'land',city(t.from)+' — '+city(t.to)+route+(t.since?' · '+t.since[0]+' 年起':''),t,t.points);
+ }
  const used=new Set();
  data.voyages.forEach((v,i)=>{
   for(const [key] of v.parts)used.add(key);
@@ -57,8 +80,8 @@ function catalog(){
   if(h.id==='mouth'&&data.oldLanes)pts.push(...Object.keys(data.oldLanes).flatMap(k=>data.lanes[k]));
   add('history-'+h.id,'history',h.title,h,pts,h.id==='mouth'?'黄河口航线 济南':'');
  }
- data.activeLanes=[...used].filter(k=>!data.oldLanes?.[k]).map(k=>data.lanes[k]);
- data.otherLanes=Object.keys(data.lanes).filter(k=>!used.has(k)).map(k=>data.lanes[k]);
+ data.activeLanes=[...used].filter(k=>!data.oldLanes?.[k]);
+ data.otherLanes=Object.keys(data.lanes).filter(k=>!used.has(k)&&k!=='941,165:992,184').map(k=>data.lanes[k]);
  const l=data.legacy;
  l.gameBridge=new Path2D(data.bridges.join(''));
  l.roadPath=new Path2D(l.roads.join(''));l.bridgePath=new Path2D(l.bridges.join(''));l.lanes=new Path2D(l.waterways.join(''));
@@ -67,7 +90,7 @@ function catalog(){
  }
  for(const [k,name] of Object.entries(switches)){
   const label=document.createElement('label'),input=document.createElement('input');
-  input.type='checkbox';input.id='layer-'+k;input.checked=['city','port','trunk','access','bridge','lane','bounds','water','fine','ferry'].includes(k);
+  input.type='checkbox';input.id='layer-'+k;input.checked=['city','port','trunk','access','bridge','lane','bounds','water','fine','ferry','later'].includes(k);
   layers[k]=input.checked;
   input.onchange=()=>{layers[k]=input.checked;schedule()};
   label.append(input,name);$('checks').append(label);
@@ -129,6 +152,10 @@ function legend(){
  const d=document.createElement('div');
  d.textContent='● 城池　◆ 泊位'+(layers.future?'　┄ 后期运河':'');
  if(current?.type==='study'&&current.obj.new&&phase==='both')d.append(document.createElement('br'),'紫虚线 原路　红实线 建议路');
+ if(current?.id==='bohai-sea'&&phase!=='old')d.append(document.createElement('br'),'金线 河海联运　方块 接岸点');
+ if(data.bohai&&layers.bridge&&visible(regions.d22))d.append(document.createElement('br'),'橙点 待核过水　青虚线 拟渡');
+ if(current?.obj.via&&phase==='both')d.append(document.createElement('br'),'灰虚线 原路　彩线 经津港');
+ if(current?.obj.since)d.append(document.createElement('br'),'紫色虚线　后设郡道路');
  if(current?.obj.links&&current.obj.ends)d.append(document.createElement('br'),phase==='old'?'原图仅标渡线':'方块 渡头　圆点 接路处');
  if(current?.id==='history-mouth'&&data.oldLanes)d.append(document.createElement('br'),phase==='both'?'紫虚线 原航线　金线 新航线':phase==='new'?'金线 新航线':'紫虚线 原航线');
  a.append(d);
@@ -169,6 +196,11 @@ function historyShape(h,active){
  }
 }
 function crossing(c){
+ if(c.kind==='pending'||c.kind==='proposed'){
+  line(c.points,'#256a80',7);
+  line(c.points,c.kind==='proposed'?'#8afff2':'#ffc88a',3,c.kind==='proposed'?[5,4]:[.3,5]);
+  return;
+ }
  line(c.points,'#492e24',5);line(c.points,c.kind==='bridge'?'#f6c67a':'#b3f7ff',3,[1,3]);
 }
 function outlet(id,active){
@@ -190,6 +222,30 @@ function approaches(site,active){
   pins.push([ps.at(-1),site.id,'circle','#28553f',active?link.km+' km':'',active]);
  }
 }
+function lane(key){
+ return phase==='old'&&data.bohai?.before[key]||data.lanes[key];
+}
+function bohaiTransfer(active){
+ const b=data.bohai;
+ if(!b)return;
+ if(phase!=='old'&&(layers.lane||active)){
+  const channel=[...b.river,...b.south.slice(1)];
+  if(active){
+   const ps=data.lanes['993,155:1017,177'];
+   const join=ps.findIndex(p=>p[0]===b.merge[0]&&p[1]===b.merge[1]);
+   channel.push(...ps.slice(join+1));
+   pins.push([b.merge,'bohai-sea','circle','#14506a','外海汇入点',true]);
+   pins.push([b.bank,'bohai-sea','square','#90331c','接岸点',true]);
+  }
+  line(channel,'#06405c',active?6:3);
+  line(channel,'#ffe28c',active?3.4:1.6);
+ }
+ if(phase==='both'&&active){
+  const prev=b.before['992,184:1048,233'];
+  line(prev.slice(0,11),'#ffeedd',3,[4,4]);line(prev.slice(0,11),'#675076',1.6,[4,4]);
+  pins.push([b.oldPort,'bohai-sea','square','#654967','旧海港',true]);
+ }
+}
 function vectors(){
  const e=current,r=e?.obj,study=e?.type==='study'&&r;
  const l=data.legacy;
@@ -197,13 +253,25 @@ function vectors(){
  if(layers.legacy){line(l.roadPath,'#624338',2);line(l.bridgePath,'#eccb8f',3)}
  if(layers.oldLane)line(l.lanes,'#455887',1.7,[6,4]);
  if(layers.oldPorts)for(const p of l.ports)pins.push([p.p,p.id,'square','#79507d','旧·'+p.name,false]);
- if(layers.trunk)for(const t of data.trunks){line(t.points,'#5c3c27',3.5);line(t.points,'#ffe1a5',1.9)}
+ const focusTown=e?.type==='town'&&r.since?r.id:null;
+ const showRoad=t=>!t.since||layers.later;
+ const roadPoints=t=>phase==='old'&&t.previous||t.points;
+ const oldPlan=t=>phase==='old'&&t.previous;
+ for(const t of data.trunks){
+  if(!showRoad(t)||!layers.trunk)continue;
+  if(t.previous&&phase==='both'&&r===t)line(t.previous,'#5f5963',2.5,[4,5]);
+  if(t.laterTown===focusTown)continue;
+  if(t.since){
+   const w=2.2;
+   line(roadPoints(t),'#fff5d7',w+2);line(roadPoints(t),'#743452',w,[8,4]);
+  }else{line(roadPoints(t),'#5c3c27',3.5);line(roadPoints(t),'#ffe1a5',1.9)}
+ }
  if(layers.future)for(const ps of Object.values(data.later))line(ps,'#95344b',2.6,[7,4]);
  if(layers.otherLane)for(const ps of data.otherLanes)line(ps,'#6c476d',2,[2,5]);
  if(layers.otherRoad)for(const p of data.extras)line(p.points,'#a94d26',2,[3,4]);
- if(layers.lane)for(const ps of data.activeLanes)line(ps,'#d4fbff',1.45,[4,5]);
- if(layers.gameRoad)for(const p of Object.values(data.ports))line(p.points,'#71465d',2,[3,4]);
- if(layers.bridge)for(const t of data.trunks)for(const c of t.crossings)crossing(c);
+ if(layers.lane)for(const k of data.activeLanes)line(lane(k),'#d4fbff',1.45,[4,5]);
+ if(layers.gameRoad)for(const p of Object.values(data.ports))line(p.key===data.bohai?.outer?data.bohai.oldRoad:p.points,'#71465d',2,[3,4]);
+ if(layers.bridge)for(const t of data.trunks)if(showRoad(t)&&!oldPlan(t))for(const c of t.crossings)crossing(c);
  for(const h of data.history)historyShape(h,e?.type==='history'&&r===h);
  if(data.oldLanes)for(const id of Object.keys(data.oldLanes)){
   const selected=e?.id==='history-mouth';
@@ -229,11 +297,11 @@ function vectors(){
    continue;
   }
   if(layers.access||a){
-   if(phase!=='new')line(s.game||[...s.old.road,...s.old.pier.slice(1)],'#654967',a?3:1.9,[5,4]);
+   if(phase!=='new'&&(s.id!=='bohai-sea'||phase==='old'||a))line(s.game||[...s.old.road,...s.old.pier.slice(1)],'#654967',a?3:1.9,[5,4]);
    if(phase!=='old'){
     line(s.new.road,'#fff7d8',a?6:3.8);line(s.new.road,a?'#ae341b':'#116556',a?3.5:2.1);
     line(s.new.pier,'#ffebb3',3,[1,4]);
-    if(layers.bridge)for(const points of s.new.bridges)crossing({kind:'bridge',points});
+    if(layers.bridge)for(const points of s.new.bridges)crossing({kind:data.bohai&&['jinan','hejian'].includes(s.id)?'pending':'bridge',points});
    }
   }
   if(phase!=='old'&&(a||layers.river)){
@@ -248,30 +316,53 @@ function vectors(){
    if(layers.city||a)pins.push([s.new.road[0],s.id,'circle','#9d3520','拟·'+s.city,a]);
    if(layers.port||a)pins.push([s.new.pier.at(-1),s.id,'diamond','#006066','拟·'+s.name,a]);
   }
-  if(a&&phase!=='old')pins.push([s.new.pier[0],s.id,'square','#9c6025','',true]);
+  if(a&&phase!=='old'&&s.id!=='bohai-sea')pins.push([s.new.pier[0],s.id,'square','#9c6025','',true]);
  }
  const highlight=new Set(e?.type==='water'?r.stops:e?.type==='port'?[r.key]:study?.registry?[study.registry]:[]);
+ const transfer=data.bohai&&['bohai-sea','bohai','city-bohai',data.bohai.outer,data.bohai.inner].includes(e?.id);
+ if(transfer&&phase!=='old'){
+  highlight.add(data.bohai.inner);highlight.add(data.bohai.outer);
+ }
+ bohaiTransfer(transfer);
+ if(focusTown&&layers.later)for(const t of data.trunks)if(t.laterTown===focusTown){
+  line(roadPoints(t),'#fff5d7',5.5);line(roadPoints(t),'#743452',3.5,[8,4]);
+  if(layers.bridge&&!oldPlan(t))for(const c of t.crossings){
+   crossing(c);
+   if(c.kind==='proposed')pins.push([c.points.at(-1),t.id,'square','#126563','拟议北岸接点',true]);
+  }
+ }
  const owners=new Set([...highlight].map(k=>data.ports[k].id));
  if(e?.type==='water'){
-  for(const [id] of r.parts){if(data.oldLanes?.[id]){outlet(id,true);continue}line(data.lanes[id],'#06405c',5.5);line(data.lanes[id],'#ffeb9a',3,[6,4])}
- }else if(e?.type==='land'){
-  line(r.points,'#fff4d8',6);line(r.points,'#ad3919',3.4);owners.add(r.from);owners.add(r.to);
-  if(layers.bridge)for(const c of r.crossings)crossing(c);
- }else if(e?.type==='port'){line(r.points,'#fff5c6',6);line(r.points,'#af321d',3)}
+  for(const [id] of r.parts){if(data.oldLanes?.[id]){outlet(id,true);continue}line(lane(id),'#06405c',5.5);line(lane(id),'#ffeb9a',3,[6,4])}
+ }else if(e?.type==='land'&&showRoad(r)){
+  line(roadPoints(r),'#fff4d8',6);line(roadPoints(r),r.since?'#743452':'#ad3919',3.4,r.since?[8,4]:[]);owners.add(r.from);owners.add(r.to);
+  if(layers.bridge&&!oldPlan(r))for(const c of r.crossings)crossing(c);
+  if(r.via&&!oldPlan(r))for(const c of r.crossings)if(c.site){
+   const site=index.get(c.site).obj;
+   if(c.kind==='proposed')pins.push([c.points.at(-1),r.id,'square','#126563','拟议北岸接点',true]);
+   else pins.push([site.anchor,site.id,'diamond','#7e4521',site.name,true]);
+  }
+ }else if(e?.type==='port'){
+  const ps=phase==='old'&&r.key===data.bohai?.outer?data.bohai.oldRoad:r.points;
+  line(ps,'#fff5c6',6);line(ps,'#af321d',3);
+ }
  for(const p of Object.values(data.ports)){
   const active=highlight.has(p.key);
   if(!layers.port&&!active)continue;
   if(phase==='new'&&['hanzhong','xicheng'].includes(p.study)&&!['water','port'].includes(e?.type))continue;
-  const label=p.study?index.get(p.study).name:city(p.id)+(p.modes.includes('river')?'河港':'海港');
-  pins.push([p.position,p.study||p.key,'diamond',active?'#99351b':'#005a67',label,active]);
+  const label=p.key===data.bohai?.outer&&phase==='old'?'旧海港':p.study?index.get(p.study).name:city(p.id)+(p.modes.includes('river')?'河港':'海港');
+  const pos=p.key===data.bohai?.outer&&phase==='old'?data.bohai.oldPort:p.position;
+  pins.push([pos,p.study||p.key,'diamond',active?'#99351b':'#005a67',label,active]);
  }
+ if(focusTown&&layers.later)for(const t of data.trunks)if(t.laterTown===focusTown){owners.add(t.from);owners.add(t.to)}
  for(const t of Object.values(data.towns)){
+  if(t.since&&!layers.later)continue;
   const a=owners.has(t.id)||e?.type==='town'&&r===t;
   if(layers.display){
    line([t.xy,t.display],'#51362a',1,[2,3]);pins.push([t.display,'city-'+t.id,'square','#635590','',false]);
   }
   if(phase==='new'&&['hanzhong','xicheng'].includes(t.id)&&!['town','port','land','water'].includes(e?.type))continue;
-  if(layers.city||a)pins.push([t.xy,'city-'+t.id,'circle','#183931',t.name,a]);
+  if(layers.city||a)pins.push([t.xy,'city-'+t.id,'circle',t.since?'#743452':'#183931',t.since?t.name+' · '+t.since[0]:t.name,a]);
  }
 }
 let hits=[];
@@ -374,20 +465,42 @@ function info(e){
   if(p.links.length>4)el('h3','相连航线 · '+p.links.length,related);
   for(const i of p.links)jump('voyage-'+i);
  }
+ if(r.since){
+  el('strong',dateNote(r));
+  if(r.id==='leling'||r.laterTown==='leling')el('p','208 年开局尚未单列乐陵郡。213 年是剧本采用的分界，具体设郡月份待考。两条道路按剧本连城关系和地形规划。');
+ }
  if(e.type==='town'){
   for(const p of Object.values(data.ports))if(p.id===r.id)jump(p.study||p.key);
   for(const t of data.trunks)if([t.from,t.to].includes(r.id))jump(t.id);
+  if(r.id==='leling')el('p','平原方向全程走陆路。济南方向共用济南港接路，北岸接点为拟议位置，港路还有一处过水方式待核。');
   table([['登记城址',coord(r.xy)],['实机图标',coord(r.display)],['EQC',r.xy.join(', ')]]);
   if(r.seat)el('p','治所参考　'+r.seat);
  }else if(e.type==='port'){
   jump('city-'+r.id);if(r.study)jump(r.study,'查看港城勘察');
   voyages(r);table([['泊位',coord(r.position)],['图标起点',coord(r.points[0])]]);
   if(!r.study)el('strong','仅有游戏登记，未单独考证港址。');
-  el('p','游戏泊位按水路端点登记。实机接驳从城池图标画至泊位，勘察道路以登记城址为起点。');
+  el('p',r.study==='bohai-sea'?'本页为 GIS 修订方案，游戏数据保持原样。':'游戏泊位按水路端点登记。实机接驳从城池图标画至泊位，勘察道路以登记城址为起点。');
  }else if(e.type==='land'){
   jump('city-'+r.from);jump('city-'+r.to);profile(r);
   table([['线位','距离','平均地表坡度'],['直线',r.direct.km+' km',r.direct.mean+'°'],['规划',r.km+' km',r.mean+'°']]);
-  el('p','城际规划 · '+r.crossings.filter(c=>c.kind==='bridge').length+' 处桥位，'+r.crossings.filter(c=>c.kind==='ferry').length+' 处候选渡口。');
+  if(r.via){
+   const site=index.get(r.via);
+   jump(r.via,'查看'+site.name);
+   el('strong',r.via==='jinan'?'共用济南港接路与拟议北岸接点':'经'+site.name+'及两岸接路');
+   el('p','初稿 '+r.priorKm+' km，调整后 '+r.km+' km。'+(r.via==='jinan'?'只登记了南岸港口，北岸位置据水面推算，渡运尚待考证。':'渡头位置采用港津勘察方案。'));
+   if(phase==='old')el('small','地图显示初稿。下列过水点及里程按调整方案列出。');
+  }
+  if(r.surveySheet==='d22'){
+   const count=r.crossings.filter(c=>c.kind==='pending').length;
+   el('p',r.crossings.length?'过水 '+r.crossings.length+' 处，待核 '+count+' 处。橙点表示过水方式未定。':'全程走陆路，无需过水。');
+   for(const [i,c] of r.crossings.entries()){
+    const label=c.kind==='pending'?'过水待核':c.kind==='proposed'?'拟议渡线':index.get(c.site).name;
+    el('button',label+' '+(i+1),related).onclick=()=>{
+     if(phase==='old'&&r.via)document.querySelector('[data-phase="new"]').click();
+     fit(c.points,8);
+    };
+   }
+  }else el('p','城际规划 · '+r.crossings.filter(c=>c.kind==='bridge').length+' 处桥位，'+r.crossings.filter(c=>c.kind==='ferry').length+' 处候选渡口。');
  }else if(e.type==='water'){
   for(const k of r.stops)jump(data.ports[k].study||k);
   el('p',e.name+'，共 '+r.parts.length+' 个航段。按剧本登记线显示，实际通行受游戏条件限制。');
@@ -396,10 +509,28 @@ function info(e){
   table(r.stops.map(key=>[city(data.ports[key].id),coord(data.ports[key].position)]));
  }else{
   if(r.registry){
-   const port=data.ports[r.registry];jump('city-'+port.id,'查看'+r.city+'城址');voyages(port);
+   const port=data.ports[r.registry];jump('city-'+port.id,'查看'+r.city+'城址');
+   if(port.id==='bohai'&&data.bohai)jump(r.id==='bohai'?'bohai-sea':'bohai');
+   if(r.id!=='bohai-sea')voyages(port);
    const entry=data.history.find(t=>t.original===r.registry);
    if(entry)jump('history-'+entry.id,'4.11 比定');
    if(r.water)el('button','白沟至渤海全段',related).onclick=()=>fit(r.water.flat());
+  }
+  if(data.bohai&&['baima','cangting','jinan'].includes(e.id)){
+   if(e.id==='jinan')el('p','接港路有一处过水待核。北岸接点属规划推测，尚不能确认古渡。');
+   for(const t of data.trunks)if(t.via===e.id&&!r.links?.some(l=>l.target===t.id))jump(t.id);
+  }
+  if(e.id==='bohai-sea'){
+   el('p','仅修改 GIS 规划。游戏地图和通行规则保持原样。');
+   const b=data.bohai;
+   el('strong','渤海内河港 → 渤海海港 → 外海航线');
+   table([['内河港至海港',b.km.river+' km'],['海港至汇入点',b.km.south+' km'],['旧泊位',coord(b.oldPort)]]);
+   const exp=el('details','',related);
+   el('summary','关联探索航线 · '+data.ports[b.outer].links.length,exp);
+   for(const i of data.ports[b.outer].links){
+    const id='voyage-'+i;
+    el('button',index.get(id).name,exp).onclick=()=>choose(id);
+   }
   }
   if(e.id==='history-mouth'&&data.oldLanes){
    for(const i of data.deltaRoutes)jump('voyage-'+i);
@@ -426,6 +557,7 @@ function info(e){
    if(r.old)cols.push(['原城址',coord(r.old.road[0])],['原泊位',coord(r.old.pier.at(-1))],['到岸里程',r.old.km+' → '+r.new.km+' km']);
    else cols.push(['图标起点',coord(r.game[0])],['到岸里程',r.new.km+' km']);
    table(cols);
+   if(r.id==='bohai-sea')el('small','从实机城标到岸约 '+data.bohai.km.road+' km，勘察里程从登记城址起算。');
    if(!r.old&&phase==='old')el('small','实机接驳无高程剖面，下图显示建议路。');
    profile(phase==='old'&&r.old?r.old:r.new);
   }else if(r.ends)table([['查勘中心',coord(r.anchor)],['南岸',coord(r.ends[0])],['北岸',coord(r.ends[1])]]);
@@ -451,11 +583,12 @@ function options(){
  $('item').replaceChildren(...list.map(e=>new Option(e.name,e.id)));
  if(!list.length)$('item').add(new Option('没有匹配项',''));
  if(list.includes(current))$('item').value=current.id;
- $('total').textContent=list.length+' 项 · 208 年';
+ $('total').textContent=list.length+' 项 · 208 年'+(data.bohai?'基准':'');
 }
 function choose(id,reset=true){
  const e=index.get(id);if(!e)return;
  current=e;
+ if(e.obj.since&&data.bohai)layers.later=$('layer-later').checked=true;
  if(reset){$('type').value=e.type;$('search').value='';options()}
  $('item').value=id;
  for(const b of document.querySelectorAll('[data-id]'))b.setAttribute('aria-pressed',b.dataset.id===id);
@@ -517,7 +650,7 @@ async function load(){
  await Promise.all(['han','d22','layers'].map(raster));
  catalog();controls();
  $('notice').textContent=data.sheets.han.notice;
- for(const [file,title] of Object.entries({...(data.oldLanes?{'connections.geojson':'三津接路与出海线 · 4.17'}:{}),'additions.geojson':'北扩两港 · 4.16','survey-208.gpkg':'19 港与三津 · 4.15','han.geojson':'汉中港津 · 4.15','d22.geojson':'燕赵齐鲁港津 · 4.15','d22-414.geojson':'燕赵齐鲁接驳 · 4.14','han-414.geojson':'汉中接驳 · 4.14','d22-413.geojson':'燕赵齐鲁城际路 · 4.13','han-413.geojson':'汉中城际路 · 4.13','d22-208.gpkg':'史地考证 · 4.11','history.geojson':'查勘图形 · 4.11','d22-terrain.tif':'高程、坡度与高差','d22-forms.tif':'地貌分类','d22-water.tif':'旧水面','sites.geojson':'原始城港点位','atlas.json':'全图索引及向量数据'})){
+ for(const [file,title] of Object.entries({...(data.bohai?{'bohai.geojson':'渤海河海联运 · 4.18','roads.geojson':'燕赵齐鲁城际路与过水点 · 4.18'}:{}),...(data.oldLanes?{'connections.geojson':'三津接路与出海线 · 4.17'}:{}),'additions.geojson':'北扩两港 · 4.16','survey-208.gpkg':'19 港与三津 · 4.15','han.geojson':'汉中港津 · 4.15','d22.geojson':'燕赵齐鲁港津 · 4.15','d22-414.geojson':'燕赵齐鲁接驳 · 4.14','han-414.geojson':'汉中接驳 · 4.14','d22-413.geojson':'燕赵齐鲁城际路 · 4.13','han-413.geojson':'汉中城际路 · 4.13','d22-208.gpkg':'史地考证 · 4.11','history.geojson':'查勘图形 · 4.11','d22-terrain.tif':'高程、坡度与高差','d22-forms.tif':'地貌分类','d22-water.tif':'旧水面','sites.geojson':'原始城港点位','atlas.json':'全图索引及向量数据'})){
   const a=document.createElement('a');a.download=file;a.href=file;a.textContent=title+' ↓ '+file.split('.').at(-1);$('links').append(a);
  }
  ready=true;W=canvas.clientWidth;H=canvas.clientHeight;
