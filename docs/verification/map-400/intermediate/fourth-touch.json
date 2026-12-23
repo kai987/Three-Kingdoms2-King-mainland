@@ -1,0 +1,88 @@
+{
+ "name": "touch",
+ "timings": [
+  {
+   "version": "4.0",
+   "id": "jinan",
+   "ms": 130.5
+  },
+  {
+   "version": "3.26",
+   "id": "pingyuan",
+   "ms": 983.2000000476837
+  },
+  {
+   "version": "3.26",
+   "id": "jinan",
+   "ms": 939.8000000715256
+  },
+  {
+   "version": "4.0",
+   "id": "pingyuan",
+   "ms": 112.20000004768372
+  }
+ ],
+ "moving": [
+  "translate3d(64px, 16px, 0px) scale(1)",
+  70.00000762939453,
+  15.593770980834961,
+  832
+ ],
+ "gesture": [
+  [
+   "pointerdown",
+   422,
+   314.6640625
+  ],
+  [
+   "pointermove",
+   430,
+   316.6640625
+  ],
+  [
+   "lostpointercapture",
+   438,
+   318.6640625
+  ],
+  [
+   "pointermove",
+   438,
+   318.6640625
+  ],
+  [
+   "pointermove",
+   446,
+   320.6640625
+  ],
+  [
+   "pointermove",
+   454,
+   322.6640625
+  ],
+  [
+   "pointermove",
+   462,
+   324.6640625
+  ],
+  [
+   "pointermove",
+   470,
+   326.6640625
+  ],
+  [
+   "pointermove",
+   478,
+   328.6640625
+  ],
+  [
+   "pointermove",
+   486,
+   330.6640625
+  ]
+ ],
+ "stats": {
+  "decodes": 1,
+  "paints": 1,
+  "scenes": 5
+ }
+}

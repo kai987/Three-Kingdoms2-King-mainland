@@ -1483,3 +1483,55 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 #world-map .harbour-action[data-wharf-status=inactive] circle{stroke:#bdb8ae}
 #world-map .harbour-action:is(:hover,:focus-visible) circle{stroke:#fff;stroke-width:2.5;stroke-dasharray:none}
 #world-map[data-range=atlas] .harbour-action circle{fill:#edbf72;stroke:#372311;stroke-dasharray:none}
+
+/* Map 4.0 · D2-2. Only suppress scenery covered by the painting.
+   Preserve the original interactive SVG, tactical overlays and route inspection. */
+#map-canvas{display:none;image-rendering:auto;overflow:hidden}
+#map-canvas canvas{display:block;width:100%;height:100%;image-rendering:auto}
+#world-map[data-d22] #map-canvas{display:block}
+#world-map[data-d22] [data-painted-town]:not([data-edge-town]) .fort-walls{display:none}
+#world-map[data-d22] [data-painted-town] .fort-standard{
+ transform:translate(5px,-4px) scale(var(--flag-local,.48))
+}
+#world-map[data-d22=full]>:is(image,#map-detail,#roadside-detail,#map-estuaries,.canal-water,#map-horizon){display:none!important}
+#stage:not([data-network=true]) #world-map[data-d22=full] :is(#merchant-shipping,#harbours,.road-line,.road-underlay,#bridge-layer,.river-lane:not([data-ice-state]),.coastal-lane){display:none!important}
+#stage:not([data-network=true]) #world-map[data-d22=edge] :is(#merchant-shipping,#harbours,.road-line,.road-underlay,#bridge-layer,.river-lane:not([data-ice-state]),.coastal-lane){
+ clip-path:url(#map-surround)
+}
+#stage:not([data-network=true]):is([data-topic=realm],:has(#district-layer)) #world-map[data-map-art]:not([data-districts]) :is(#realm-areas,#realm-marks,#map-names,.fort-standard){
+ opacity:0;pointer-events:none
+}
+.map-study{
+ position:absolute;top:10px;left:10px;display:flex;padding:3px;gap:2px;align-items:stretch;
+ border:1px solid #d4ae69;background:#06201ff2;border-radius:4px;box-shadow:0 1px 5px #19100366
+}
+#stage .map-study button{
+ cursor:pointer;min-height:32px;min-width:42px;padding:3px 8px;font:600 15px/1.2 var(--ui);letter-spacing:.02em;
+ color:#f6dfa9;border:none;background:none;box-shadow:none;border-radius:2px
+}
+#stage .map-study button[aria-pressed=true]{background:#ebca88;color:#211609}
+#stage .map-study button:hover{box-shadow:inset 0 0 0 1px #f7d69b}
+#stage .map-study button:disabled{opacity:.58;cursor:default}
+body[data-map-screen] #stage .season-tablet:has(~.map-study),
+body[data-map-screen] #stage .map-study~.season-tablet{display:none}
+@container(max-width:560px){
+ .map-study{top:6px;left:5px;gap:0}
+ #stage .map-study button{min-width:36px;font-size:13px;padding:3px 5px}
+}
+.map-viewport{display:flex;flex-direction:column;overflow:hidden;min-height:0;flex:1}
+.map-viewport.moving #world-map{
+ transform-origin:0 0;overflow:visible;clip-path:inset(-28%);will-change:transform
+}
+@media(max-width:1000px),(max-height:540px){
+ body:not([data-map-screen]) .map-viewport{flex:none}
+}
+@container(max-width:540px){
+ #stage .map-frame .map-viewport~.projection-tools{top:5px;right:5px;max-width:calc(100% - 10px);flex-direction:row;gap:1px}
+ #stage .map-frame .map-viewport~.projection-tools :is(select,button){padding:3px 5px;white-space:nowrap;gap:3px;font-size:12px}
+ #stage .map-frame .map-viewport~.projection-tools select{min-width:0;max-width:5.2em}
+ .map-study{top:49px}
+ body:not([data-map-screen]) .map-frame:has(#map-topics) .map-viewport~.projection-tools{
+  position:static;flex:none;flex-direction:row;max-width:none;justify-content:space-between
+ }
+ body:not([data-map-screen]) .map-frame:has(#map-topics) .map-study{top:5px}
+}

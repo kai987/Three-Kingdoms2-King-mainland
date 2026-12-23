@@ -49,12 +49,32 @@
   }
   reset(){return this.focus(this.world.x+this.world.width/2,this.world.y+this.world.height/2,1);}
  }
- function attach(svg,{world,initial,onChange=()=>{}}){
-  const win=svg.ownerDocument.defaultView,rect=()=>svg.getBoundingClientRect();let size=rect();
+ function attach(svg,{world,initial,onChange=()=>{},motion}){
+  const win=svg.ownerDocument.defaultView,rect=()=>motion?.rect()||svg.getBoundingClientRect();let size=rect();
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
   let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
   const now=()=>win.performance.now();
-  function paint(){if(destroyed)return;const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot(),camera.viewportWidth/b.width);}
+  function paint(){if(destroyed)return;cancelFrame();const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot(),camera.viewportWidth/b.width);}
+  // Accumulate every input delta in world space. Commit only the last
+  // camera of a frame when a raster sample is active. Commands, resize
+  // and the end of a drag always expose the final camera synchronously.
+  let frame=null,settle=null;
+  function cancelFrame(){
+   if(frame!==null){win.cancelAnimationFrame(frame);frame=null;}
+   if(settle!==null){win.clearTimeout(settle);settle=null;}
+   motion?.reset();
+  }
+  function requestPaint(){
+   if(!motion?.active()||!win.requestAnimationFrame){paint();return;}
+   if(settle!==null){win.clearTimeout(settle);settle=null;}
+   if(frame===null)frame=win.requestAnimationFrame(()=>{
+    frame=null;
+    if(!motion.move(camera.box(),camera.viewportWidth,camera.viewportHeight))paint();
+    else if(!pointers.size){
+     settle=win.setTimeout(paint,125);
+    }
+   });
+  }
   function local(point){const r=rect();return {x:(point.x-r.left)/Math.max(1,r.width),y:(point.y-r.top)/Math.max(1,r.height)};}
   function capture(id){try{svg.setPointerCapture(id);}catch{}}
   function release(id){try{if(svg.hasPointerCapture(id))svg.releasePointerCapture(id);}catch{}}
@@ -64,6 +84,7 @@
    gestured=true;svg.classList.add('dragging');for(const id of pointers.keys())capture(id);
   }
   function down(e){
+   if(settle!==null||(frame!==null&&!pointers.size))paint();
    if(e.pointerType!=='touch'&&e.button!==0)return;
    // Mobile browsers can retarget a tap to a nearby nameplate. Preserve
    // the district below the fingertip, but commit only after gesture checks.
@@ -79,14 +100,18 @@
    if(pointers.size>=2){
     const[a,b]=[...pointers.values()],center=local({x:(a.current.x+b.current.x)/2,y:(a.current.y+b.current.y)/2});
     const distance=Math.max(1,Math.hypot(a.current.x-b.current.x,a.current.y-b.current.y));
-    camera.zoomAt(pinch.zoom*distance/pinch.distance,center.x,center.y,pinch.anchor);e.preventDefault();paint();return;
+    camera.zoomAt(pinch.zoom*distance/pinch.distance,center.x,center.y,pinch.anchor);e.preventDefault();requestPaint();return;
    }
    if(!p.dragging&&Math.hypot(p.current.x-p.origin.x,p.current.y-p.origin.y)<DRAG_THRESHOLD)return;
    p.dragging=true;gestured=true;capture(e.pointerId);svg.classList.add('dragging');e.preventDefault();
-   camera.panPixels(p.current.x-p.last.x,p.current.y-p.last.y);p.last=p.current;paint();
+   camera.panPixels(p.current.x-p.last.x,p.current.y-p.last.y);p.last=p.current;requestPaint();
   }
   function finish(e){
+   // Transferring implicit touch capture from a child to the SVG bubbles
+   // a loss from that child. The pointer is still dragging on the map.
+   if(e.type==='lostpointercapture'&&e.target!==svg)return;
    if(!pointers.has(e.pointerId))return;
+   if(frame!==null||motion?.rect())paint();
    pointers.delete(e.pointerId);release(e.pointerId);pinch=null;
    if(pointers.size>=2)startPinch();
    else if(pointers.size===1){const p=[...pointers.values()][0];p.origin=p.last=p.current;p.dragging=gestured;}
@@ -104,14 +129,14 @@
     }else actions.tap?.(e);
    }
   }
-  function zoomBy(factor,clientX,clientY){
+  function zoomBy(factor,clientX,clientY,defer=false){
    if(!(factor>0)||!Number.isFinite(factor))return;
    const p=Number.isFinite(clientX)&&Number.isFinite(clientY)?local({x:clientX,y:clientY}):{x:.5,y:.5};
-   camera.zoomAt(camera.zoom*factor,p.x,p.y);paint();
+   camera.zoomAt(camera.zoom*factor,p.x,p.y);if(defer)requestPaint();else paint();
   }
   function wheel(e){
    e.preventDefault();const r=rect(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
-   zoomBy(Math.exp(-clamp(delta,-240,240)*.0025),e.clientX,e.clientY);
+   zoomBy(Math.exp(-clamp(delta,-240,240)*.0025),e.clientX,e.clientY,true);
   }
   function resize(){const r=rect();if(r.width===size.width&&r.height===size.height)return;size=r;camera.resize(r.width,r.height);if(pointers.size>=2)startPinch();paint();}
   function listen(target,name,fn,options){target.addEventListener(name,fn,options);listeners.push(()=>target.removeEventListener(name,fn,options));}
@@ -124,7 +149,7 @@
    actions,snapshot:()=>camera.snapshot(),zoomBy,shouldSuppressClick,resize,
    fill(x,y){resize();camera.fill(x,y);paint();},
    focus(x,y,zoom=3){camera.focus(x,y,zoom);paint();},reset(){camera.reset();paint();},
-   destroy(){destroyed=true;for(const remove of listeners)remove();observer?.disconnect();for(const id of pointers.keys())release(id);pointers.clear();svg.classList.remove('dragging');}
+   destroy(){destroyed=true;cancelFrame();for(const remove of listeners)remove();observer?.disconnect();for(const id of pointers.keys())release(id);pointers.clear();svg.classList.remove('dragging');}
   };
  }
  // Work in screen pixels. A hit box growing in world units would swallow

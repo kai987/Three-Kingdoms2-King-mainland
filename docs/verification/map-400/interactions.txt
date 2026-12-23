@@ -1,0 +1,82 @@
+desktop { x: 422.1875, y: 120, width: 1006.8125, height: 657.21875 } pointer 925.59375 448.609375
+topics, controls, dragging, zoom and model OK { decodes: 1, paints: 1, scenes: 3 }
+desktop { x: 1153.607, y: 387.927, zoom: 3 } [ 1153.607, 387.927 ] [
+  { version: '4.0', id: 'jinan', ms: 146.5 },
+  { version: '3.26', id: 'pingyuan', ms: 960.8999999761581 },
+  { version: '3.26', id: 'jinan', ms: 929.7999999523163 },
+  { version: '4.0', id: 'pingyuan', ms: 130.30000007152557 }
+]
+{
+  name: 'desktop',
+  timings: [
+    { version: '4.0', id: 'jinan', ms: 146.5 },
+    { version: '3.26', id: 'pingyuan', ms: 960.8999999761581 },
+    { version: '3.26', id: 'jinan', ms: 929.7999999523163 },
+    { version: '4.0', id: 'pingyuan', ms: 130.30000007152557 }
+  ],
+  moving: [
+    'translate3d(64.0002px, 16px, 0px) scale(1)',
+    486.1877136230469,
+    136.00003051757812,
+    1006.8125
+  ],
+  gesture: [
+    [ 'pointermove', 925.59375, 448.609375 ],
+    [ 'pointerdown', 925.59375, 448.609375 ],
+    [ 'pointermove', 933.59375, 450.609375 ],
+    [ 'pointermove', 941.59375, 452.609375 ],
+    [ 'pointermove', 949.59375, 454.609375 ],
+    [ 'pointermove', 957.59375, 456.609375 ],
+    [ 'pointermove', 965.59375, 458.609375 ],
+    [ 'pointermove', 973.59375, 460.609375 ],
+    [ 'pointermove', 981.59375, 462.609375 ],
+    [ 'pointermove', 989.59375, 464.609375 ]
+  ],
+  stats: { decodes: 1, paints: 1, scenes: 5 }
+}
+touch { x: 6, y: -0.40625, width: 832, height: 630.140625 } pointer 422 314.6640625
+topics, controls, dragging, zoom and model OK { decodes: 1, paints: 1, scenes: 3 }
+portrait controls [
+  [ 'map-version', 15, 8.59375, 36 ],
+  [ 'map-d22', 51, 8.59375, 37.828125 ],
+  [ 'map-art', 88.828125, 8.59375, 36.53125 ],
+  [ 'map-realm-colour', 9, 288.875, 60.890625 ],
+  [ 'map-canals', 129.484375, 288.875, 34.96875 ],
+  [ 'map-history', 224.046875, 288.875, 34.96875 ]
+]
+touch { x: 1153.607, y: 387.927, zoom: 3 } [ 1153.607, 387.927 ] [
+  { version: '4.0', id: 'jinan', ms: 128.70000004768372 },
+  { version: '3.26', id: 'pingyuan', ms: 938.1000000238419 },
+  { version: '3.26', id: 'jinan', ms: 925.3000000715256 },
+  { version: '4.0', id: 'pingyuan', ms: 117.20000004768372 }
+]
+{
+  name: 'touch',
+  timings: [
+    { version: '4.0', id: 'jinan', ms: 128.70000004768372 },
+    { version: '3.26', id: 'pingyuan', ms: 938.1000000238419 },
+    { version: '3.26', id: 'jinan', ms: 925.3000000715256 },
+    { version: '4.0', id: 'pingyuan', ms: 117.20000004768372 }
+  ],
+  moving: [
+    'translate3d(64px, 16px, 0px) scale(1)',
+    70.00000762939453,
+    15.593770980834961,
+    832
+  ],
+  gesture: [
+    [ 'pointerdown', 422, 314.6640625 ],
+    [ 'pointermove', 430, 316.6640625 ],
+    [ 'lostpointercapture', 438, 318.6640625 ],
+    [ 'pointermove', 438, 318.6640625 ],
+    [ 'pointermove', 446, 320.6640625 ],
+    [ 'pointermove', 454, 322.6640625 ],
+    [ 'pointermove', 462, 324.6640625 ],
+    [ 'pointermove', 470, 326.6640625 ],
+    [ 'pointermove', 478, 328.6640625 ],
+    [ 'pointermove', 486, 330.6640625 ]
+  ],
+  stats: { decodes: 1, paints: 1, scenes: 5 }
+}
+missing fallback and scenario switch OK
+plain fallback and scenario switch OK

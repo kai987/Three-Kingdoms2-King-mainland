@@ -1027,6 +1027,8 @@ def main():
               '/map-roadside.js': ('map-roadside.js', 'text/javascript; charset=utf-8'),
               '/map-estuaries.js': ('map-estuaries.js', 'text/javascript; charset=utf-8'),
               '/assets/map-estuaries.webp': ('assets/map-estuaries.webp', 'image/webp'),
+              '/map-canvas.js': ('map-canvas.js', 'text/javascript; charset=utf-8'),
+              '/assets/map-d22.png': ('assets/map-d22.png', 'image/png'),
               '/map-landscape.js': ('map-landscape.js', 'text/javascript; charset=utf-8'),
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),
               '/map-military.js': ('map-military.js', 'text/javascript; charset=utf-8'),

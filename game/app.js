@@ -1068,6 +1068,12 @@ function selectFaction(){
  draw(initial.id);
  globalThis.GameLoadingCover?.setScenarios?.(scenarios,(scenario,faction)=>{
   if(!setupPreview||!$('#begin')||!scenarios.some(row=>row.id===scenario))return;
+  const sample=globalThis.GameMapCanvas?.scenario;
+  if(sample&&pack&&scenarios.some(row=>row.id===sample)){
+   fullWorld=true;
+   chooseChapter(sample,{faction:'wei',seed:$('#seed').value,reveal:true});
+   return;
+  }
   const open=scenario===initial.id?draw:chooseChapter;
   open(scenario,{faction,seed:$('#seed').value,reveal:true});
  });
@@ -1457,7 +1463,7 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
     return `<g class="city-tablet"${city.id===focused?' data-focused=""':''}${scale?' font-size="'+(scale*size)+'"':''}><path d="M${l+cut} ${t}H${r-cut}l${cut} ${cut}V${b-cut}l-${cut} ${cut}H${l+cut}l-${cut} -${cut}V${t+cut}Z"/>${text}</g>`;
    }).join('');
  }
- return {settings,markup};
+ return {settings,markup,focus(id){focused=id;}};
 }
 
 function districtToolbar(count){
@@ -1603,7 +1609,8 @@ function renderMap(){
  const landscape=globalThis.GameMapLandscape;
  const environment=landscape?.project(active,cityPoint,preview?null:view.catalog.weather,reports)||[];
  const cityProfiles=preview?.city_profiles||view.catalog.city_profiles||{};
- const focused=preview?.focus||selectedCity,selected=board.find(c=>c.id===focused),center=selected?cityPoint(selected):[760,440];
+ const focused=preview?.focus||selectedCity,selected=board.find(c=>c.id===focused);
+ let center=selected?cityPoint(selected):[760,440];
  // Only presentation inputs belong in this key. Troops, funds, RNG and command
  // revisions do not change the map, and must not reset its DOM or gestures.
  const mapRenderCache=typeof GameMapRenderCache==='undefined'?null:GameMapRenderCache;
@@ -1873,10 +1880,31 @@ function renderMap(){
    }
   }
   if(!inspect){const city=board.find(c=>c.id===id);if(city)mapNavigation.focus(...cityPoint(city),mapCamera?.zoom||1);}
-  renderMap();
+  // At close range the realm sheet uses a dense, focus-independent
+  // layout. Only change selection here. Recompute sparse/metric labels
+  // normally, and invalidate reuse for the next game-driven render.
+  if(inspect&&!preview&&!mapAction&&game.phase==='city'&&!isObserver()&&
+     canvas?.motion.active()&&mapCamera.zoom>=3&&$('#stage').dataset.topic==='realm'&&!mapTopics.hasValues){
+   const svg=$('#world-map');
+   svg.querySelector('.city-hit.selected')?.classList.remove('selected');
+   svg.querySelector(`[data-city="${id}"]`).classList.add('selected');
+   svg.querySelector('.city-tablet[data-focused]')?.removeAttribute('data-focused');
+   svg.querySelector(`[data-city-label="${id}"]`)?.closest('.city-tablet')?.setAttribute('data-focused','');
+   canvas.names.focus(id);
+   center=cityPoint(board.find(c=>c.id===id));
+   $('#city-jump').value=id;
+   mapRenderCache?.remember(svg,null);
+   return showCityInformation(id,{local:true});
+  }else renderMap();
   if(inspect)$(`[data-city="${id}"]`).focus({preventScroll:true});
   if(inspect||preview||game.phase!=='city')showCityInformation(id);
  };
+ const canvas=globalThis.GameMapCanvas?.bind($('#world-map'),{
+  opening:preview?.id||view.catalog.scenario_id,fullWorld,date,action:!!mapAction,
+  focus:p=>mapNavigation.focus(p.x,p.y,p.zoom),
+  refresh:()=>{if(lastScale&&!canvas.draw(lastScale))landscape?.detail?.($('#world-map'),lastScale);}
+ });
+ if(canvas&&namePlan)canvas.names=namePlan;
  const navigationControls=(scale,forceNames=false)=>{
   const zoom=mapCamera.zoom;
   if(scale&&lastScale!==scale){
@@ -1900,7 +1928,7 @@ function renderMap(){
     sign.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${1/scale}) translate(${offset} 0)`);
    }
   }
-  if(scale)landscape?.detail?.($('#world-map'),scale);
+  if(scale&&!canvas?.draw(scale))landscape?.detail?.($('#world-map'),scale);
   if(scale)disasterMap?.resize(scale,zoom);
   if(scale&&namePlan){
    const settings=namePlan.settings(zoom,scale);
@@ -1960,7 +1988,7 @@ function renderMap(){
  }
  if(!reuseMap){
   let initialCameraUpdate=true;
-  mapNavigation=MapNavigation.attach($('#world-map'),{world:{...world,maxZoom},initial:mapCamera||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
+  mapNavigation=MapNavigation.attach($('#world-map'),{world:{...world,maxZoom},motion:canvas?.motion,initial:canvas?.initial||mapCamera||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
  }else navigationControls();
  if(mapNavigation.actions)mapNavigation.actions.district=districts?id=>{if(!busy)districts.select(id);}:null;
  $('#city-jump').disabled=busy;
@@ -2122,9 +2150,11 @@ function cityMonsoonShipments(id){
   ${monsoonRangeText(row.interval)}${row.credit_cap==null?'':` · ${battleText('在途計入上限','輸送中の算入上限')} ${row.credit_cap.toLocaleString(GameI18n.locale)}`}${row.received===null?'':` · ${battleText('實際入倉','実際の入庫量')} ${row.received}`}</p>`).join('');
 }
 
-async function showCityInformation(id){
+async function showCityInformation(id,{local=false}={}){
  const preview=setupPreview,title=cityName(id)+' · 城池资料',close='<button data-cancel autofocus>关闭资料</button>';
- const generation=openDialog(title,'<p>正在读取城池资料……</p>',close);
+ // Live inspection already has the roster. Open once and let the active
+ // localisation observer handle just the changed inspector and dialog.
+ const generation=local?dialogGeneration:openDialog(title,'<p>正在读取城池资料……</p>',close);
  if(generation===undefined)return;
  try{
   let data;
@@ -2138,7 +2168,7 @@ async function showCityInformation(id){
     owner_name:faction(c.owner),governor:view.catalog.treasury?.cities?.[id]?.governor,terrain:def.terrain,profile:view.catalog.city_profiles[id],income:view.catalog.city_income[id],grain_balance:view.catalog.city_grain_balance?.[id],agriculture:view.catalog.city_agriculture?.[id],history:view.catalog.city_history?.[id],frontier_outpost:view.catalog.frontier_outposts?.[id],
     officers:c.roster.officer_ids.map(i=>{const o=view.game.officers[i];return {id:i,name:name(i),martial_strength:o.profile.martial_strength,intellect:o.profile.intellect,virtue:o.profile.virtue,loyalty:o.loyalty,is_ruler:isRuler(i),health:o.health,troops:o.troops,experience:o.experience,equipment:view.catalog.equipment?.officers?.[String(i)]};})}};
   }
-  if(!dialog.open||generation!==dialogGeneration||preview!==setupPreview)return;
+  if((!local&&!dialog.open)||generation!==dialogGeneration||preview!==setupPreview)return;
   const c=data.city,naming=view.catalog.map_presentation.city_names[id],history=c.history,troops=c.officers.reduce((n,o)=>n+o.troops,0);
   const administration=history?.administrative_names?.findLast(({from_date:[year,month]})=>
    year<data.year||year===data.year&&month<=data.month);
@@ -2214,10 +2244,10 @@ async function showCityInformation(id){
     if(preview)showOpeningOfficer(officer,{...data,cityName:cityName(id),back});
     else showPerson(officer.id,{back,fromCity:true});
    };
-   GameI18n.apply();
+   if(!local)GameI18n.apply();
   };
   draw();
- }catch(e){if(dialog.open&&generation===dialogGeneration)openDialog(title,`<p role="alert">${escapeHtml(e.message)}</p>`,close);}
+ }catch(e){if((local||dialog.open)&&generation===dialogGeneration)openDialog(title,`<p role="alert">${escapeHtml(e.message)}</p>`,close);}
 }
 
 function cityEconomyNote(profile){

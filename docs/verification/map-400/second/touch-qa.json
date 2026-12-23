@@ -1,0 +1,36 @@
+{
+ "name": "touch",
+ "timings": [
+  {
+   "version": "4.0",
+   "id": "jinan",
+   "ms": 977.8000000715256
+  },
+  {
+   "version": "3.26",
+   "id": "pingyuan",
+   "ms": 914.2000000476837
+  },
+  {
+   "version": "3.26",
+   "id": "jinan",
+   "ms": 916
+  },
+  {
+   "version": "4.0",
+   "id": "pingyuan",
+   "ms": 914.7000000476837
+  }
+ ],
+ "moving": [
+  "",
+  6,
+  -0.40625,
+  832
+ ],
+ "stats": {
+  "decodes": 1,
+  "paints": 1,
+  "scenes": 7
+ }
+}

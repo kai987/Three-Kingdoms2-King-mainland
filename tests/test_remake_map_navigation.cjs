@@ -67,3 +67,41 @@ svg.fire('pointerdown',touch(6,350,250));win.fire('pointermove',touch(6,400,250)
 svg.fire('click',touch(6,400,250));assert.deepEqual(districts,['changsha'],'Pan must not select');
 nav.zoomBy(1e6);near(nav.snapshot().zoom,4);nav.zoomBy(1e-6);near(nav.snapshot().zoom,1);const final=changes;nav.destroy();svg.fire('wheel',{deltaY:-100});win.fire('pointermove',{clientX:600});assert.equal(changes,final);assert(!svg.captured.size);
 console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed');
+
+// Check both the number of composite submissions and their world coordinates.
+{
+ const surface=new Surface(),frames=new Map(),timers=new Map();
+ surface.ownerDocument={defaultView:win};
+ let seq=0,layer=null,moves=0,paints=0,allowed=true;
+ win.requestAnimationFrame=f=>{frames.set(++seq,f);return seq};
+ win.cancelAnimationFrame=id=>frames.delete(id);
+ win.setTimeout=f=>{timers.set(++seq,f);return seq};
+ win.clearTimeout=id=>timers.delete(id);
+ const flush=queue=>{
+  assert.equal(queue.size,1);
+  const [[id,f]]=queue;queue.delete(id);f();
+ };
+ const initial={x:600,y:500,zoom:3},reference=new Camera(world,1000,500,initial);
+ const motion={
+  active:()=>allowed,rect:()=>layer&&surface.getBoundingClientRect(),
+  move(box){moves++;layer=box;return true;},reset(){layer=null;}
+ };
+ const n=attach(surface,{world,initial,motion,onChange(){paints++}});
+ surface.fire('pointerdown');
+ for(const clientX of [412,430,470])win.fire('pointermove',{clientX});
+ reference.panPixels(70,0);
+ flush(frames);assert.equal(moves,1);assert.equal(paints,1);near(layer.x,reference.box().x);
+ surface.fire('lostpointercapture',{type:'lostpointercapture',target:{}});
+ win.fire('pointermove',{clientX:490});reference.panPixels(20,0);
+ win.fire('pointerup');assert.equal(frames.size,0);assert.equal(layer,null);
+ near(n.snapshot().x,reference.x);assert.equal(paints,2);
+ const wheel=()=>surface.fire('wheel',{deltaY:-10,clientX:500});
+ for(let i=0;i<3;i++){wheel();reference.zoomAt(reference.zoom*Math.exp(.025),.5,.5);}
+ flush(frames);near(layer.width,reference.box().width);assert.equal(moves,2);
+ flush(timers);assert.equal(layer,null);assert.equal(paints,3);
+ near(Number(surface.viewBox.split(' ')[2]),reference.box().width);
+ wheel();flush(frames);n.reset();assert.equal(timers.size,0);near(n.snapshot().zoom,1);
+ allowed=false;wheel();assert.equal(frames.size,0);assert.equal(paints,5);
+ allowed=true;wheel();n.destroy();assert.equal(frames.size,0);assert.equal(timers.size,0);
+ console.log('map motion: burst, world position, settle, command, fallback and disposal passed');
+}
