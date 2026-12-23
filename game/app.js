@@ -553,7 +553,7 @@ async function command(kind,payload={}){
  const dialogueBefore=view;
  if(!silentDialogue&&typeof clearDialogueFeedback==='function')clearDialogueFeedback();
  const resumeAutosave=localAutosave?.status().state==='saving';
- localAutosave?.invalidate();let checkpoint=null;
+ localAutosave?.invalidate();let checkpoint=null,completed=false;
  setBusy(true);notice();
  try{
   const previousView=view,previousTurn=view.game?.turn,previousOutcome=audioOutcome;
@@ -591,11 +591,15 @@ async function command(kind,payload={}){
   else if(kind==='end_turn'||previousTurn!==view.game?.turn)checkpoint='turn';
   await scene?.play();
   if(!silentDialogue&&typeof showDialogueFeedback==='function')showDialogueFeedback(kind,payload,dialogueBefore,view);
+  completed=true;
   return true;
  }
  catch(e){notice(e.message,true);if(!silentDialogue&&typeof showDialogueFeedback==='function')showDialogueFeedback(kind,payload,dialogueBefore,view,e.message);return false;}
  finally{
-  if(kind!=='observe_turn'||observerSpeed!=='instant')await new Promise(resolve=>setTimeout(resolve,180));
+  // These stages have already committed and rendered a new phase. Preserve
+  // the input guard on repeated orders, errors and paced observation.
+  const advanced=completed&&(kind==='end_turn'||kind==='ai'||kind==='arrivals');
+  if(!advanced&&(kind!=='observe_turn'||observerSpeed!=='instant'))await new Promise(resolve=>setTimeout(resolve,180));
   observerYearSaving=checkpoint==='observer-year';
   setBusy(false);
   if(observerYearSaving){

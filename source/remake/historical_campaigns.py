@@ -626,6 +626,33 @@ def transit_allowed(state, owner, other):
     return bool(remaining(state, 'passage', owner, other))
 
 
+def transit_owners(state, owner):
+    """One synchronous route query. Never retain this across orders.
+
+    Only scripted partners, treaty signatories and coalition members can
+    grant access. Recheck the usual predicate for expiry, ended factions,
+    event receipts and permission changes, even during the same turn.
+    """
+    from . import defensive_coalitions, diplomacy
+    candidates = set()
+    for pair in (SUN_LIU, GUANZHONG_COALITION):
+        if owner in pair:
+            candidates.update(pair)
+    for kind in ('treaties', 'passage'):
+        for key in diplomacy._section(state, kind):
+            a, _, b = key.partition('|')
+            if a == owner:
+                candidates.add(b)
+            elif b == owner:
+                candidates.add(a)
+    for row in defensive_coalitions.campaigns(state).values():
+        if owner in row['members']:
+            candidates.update(row['members'])
+    allowed = {owner, 'neutral'}
+    allowed.update(f for f in candidates - allowed if transit_allowed(state, owner, f))
+    return frozenset(allowed)
+
+
 def _priority_event(state):
     receipts = state.extension.get(RECEIPTS, {})
     ended = state.extension.get('ended_factions', ())

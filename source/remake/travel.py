@@ -159,8 +159,9 @@ class TravelCampaign:
         if enabled() and not winter_weather.movement(state):
             if mode not in self._travel_modes():
                 raise GameError('请选择有效的行军路线。')
-            denied = route_network.denied(self, state, owner, attacks=adjacent)
-            return invoke('path', data=self.catalog.data, **state_input(state, owner, denied=denied),
+            permitted = historical_campaigns.transit_owners(state, owner)
+            denied = route_network.denied(self, state, owner, attacks=adjacent, permitted=permitted)
+            return invoke('path', data=self.catalog.data, **state_input(state, owner, denied=denied, permitted=permitted),
                           source=source, target=target, owner=owner, mode=mode,
                           adjacent=adjacent)
         return self._python_travel_path(state, source, target, owner, mode, adjacent=adjacent)
@@ -306,14 +307,13 @@ class TravelCampaign:
         # Unfiltered AI batches can share weather-adjusted legs and adjacency
         # within the current route phase. Access and paths are still per query.
         scoped = None if prepared_directions is None else (prepared_directions, {})
+        permitted = historical_campaigns.transit_owners(state, owner)
         graph = self._python_route_graph(state, scoped=scoped, batch_supply=len(targets) > 1,
-                                         denied=route_network.denied(self, state, owner))
+                                         denied=route_network.denied(self, state, owner, permitted=permitted))
         allowed = {}
         if getattr(self, '_supply_search', None) is not None:
             # Only settled physical paths survive successive queries. Territory
             # and alliances are checked again before selecting a search tree.
-            permitted = {f for f in {c.owner for c in state.cities.values()}
-                         if historical_campaigns.transit_allowed(state, owner, f)}
             access = frozenset(k for k, c in state.cities.items() if c.owner in permitted)
             # Keep suspended searches outside the graph they iterate, so
             # releasing the turn also releases every frontier immediately.
@@ -1133,8 +1133,10 @@ class TravelCampaign:
 
     def _travel_view(self, state):
         from .march_core import enabled, invoke, state_input
-        denied = (route_network.denied(self, state, state.player, attacks=True)
-                  if state is not None and state.player != observer.SEAT else frozenset())
+        permitted = denied = frozenset()
+        if state is not None and state.player != observer.SEAT:
+            permitted = historical_campaigns.transit_owners(state, state.player)
+            denied = route_network.denied(self, state, state.player, attacks=True, permitted=permitted)
         rust_enabled = enabled() and not winter_weather.movement(state)
         if rust_enabled:
             # Reuse metadata construction without a second route search.
@@ -1147,7 +1149,8 @@ class TravelCampaign:
                                            if row['id'] in discovered]
             if state.player != observer.SEAT:
                 result['travel_quotes'] = invoke('batch', data=self.catalog.data,
-                                                **state_input(state, state.player, denied=denied), player=state.player)
+                                                **state_input(state, state.player, denied=denied, permitted=permitted),
+                                                player=state.player)
         if state is not None and state.player != observer.SEAT:
             if denied:
                 result['denied_transit'] = sorted(denied)

@@ -77,20 +77,21 @@ def attack_denied(game, state, owner, ident):
                not transit_allowed(state, owner, cities[k].owner) for k in via)
 
 
-def denied(game, state, owner, *, attacks=False):
+def denied(game, state, owner, *, attacks=False, permitted=None):
     """Filter physical legs before path search, without changing geography.
 
     Shared inputs are immutable city catchments. Only the current owners of
     active cities matter. Open sea has no owner. During an AI phase reuse one
     decision per ownership/alliance snapshot, never per date alone.
     """
-    from .historical_campaigns import transit_allowed
+    from .historical_campaigns import transit_owners
     data = game.catalog.data
     control = data.get('transit_control')
     if not control:
         return frozenset()
     owners = {k: c.owner for k, c in state.cities.items()}
-    permitted = frozenset(f for f in set(owners.values()) if transit_allowed(state, owner, f))
+    if permitted is None:
+        permitted = transit_owners(state, owner)
     enemy = getattr(game, '_relief_enemy', None)
     phase = getattr(game, '_ai_routes', None)
     cache = phase[1] if phase is not None and phase[0] is data else None

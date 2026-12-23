@@ -40,7 +40,11 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
   assert.equal(bytes.toString('ascii',12,16),'VP8X');
   assert.deepEqual([bytes.readUIntLE(24,3)+1,bytes.readUIntLE(27,3)+1],[w*8+2,h*8+2]);
   const before=writes;
+  let scans=0;
+  const key=tile.dataset.tile;
+  Object.defineProperty(tile.dataset,'tile',{configurable:true,get(){scans++;return key;}});
   detail(svg,9);
+  assert.equal(scans,0,'No tile enumeration inside the unchanged window');
   assert.equal(writes,before);
   assert.equal(layer.firstChild,tile);
  }

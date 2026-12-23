@@ -165,6 +165,47 @@ class MaritimeTests(unittest.TestCase):
                     # The attack target itself is still exempt.
                     self.assertIsNotNone(game._travel_path(state, 'xindu', 'kuaiji', 'wu', 'river', adjacent=True))
 
+    def test_one_transit_snapshot_per_query_and_live_diplomacy(self):
+        from remake import defensive_coalitions, historical_campaigns as history, march_core
+        game = Campaign(self.catalog)
+        game.command('new', dict(faction='wu', seed=2026), 0)
+        state = game.state
+        pool = state.extension['diplomacy']
+        treaties = pool['treaties']
+        passage = pool.setdefault('passage', {})
+        coalitions = pool.setdefault(defensive_coalitions.FIELD, {})
+        state.cities['kuaiji'].owner = 'wei'
+        treaties.pop('wei|wu', None)
+        original = history.transit_owners
+        with game._strategy_routes(), using_backend('rust'):
+            def check(expected):
+                with patch.object(history, 'transit_owners', wraps=original) as calls:
+                    path = game._travel_path(state, 'xindu', 'wujun', 'wu', 'river')
+                    calls.assert_called_once_with(state, 'wu')
+                self.assertEqual(path is not None, expected)
+                allowed = original(state, 'wu')
+                projected = march_core.state_input(state, 'wu', permitted=allowed)['cities']
+                for row in projected:
+                    holder = state.cities[row['id']].owner
+                    can_cross = history.transit_allowed(state, 'wu', holder)
+                    self.assertEqual(holder in allowed, can_cross)
+                    self.assertEqual(row['owner'], 'neutral' if can_cross and holder != 'wu' else holder)
+
+            check(False)
+            passage['wei|wu'] = state.turn + 1
+            check(True)
+            passage['wei|wu'] = state.turn
+            check(False)
+            treaties['wei|wu'] = state.turn + 1
+            check(True)
+            del treaties['wei|wu']
+            coalitions['shu'] = {'members': ['wu', 'wei']}
+            check(True)
+            del coalitions['shu']
+            check(False)
+            state.cities['kuaiji'].owner = 'neutral'
+            check(True)
+
     def test_qiantang_and_hostile_territory(self):
         from remake import logistics, march_preview
         for backend in ('python','rust'):

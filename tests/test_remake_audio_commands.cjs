@@ -5,15 +5,16 @@ const text=fs.readFileSync(require.resolve('../game/app.js'),'utf8');
 const body=text.slice(text.indexOf('async function command('),text.indexOf('\nfunction openDialog('));
 const effects=JSON.parse(fs.readFileSync(require.resolve('../game/assets/audio/effects.json'),'utf8'));
 async function check(kind,payload,previous,next,expected,{result=null,error=false,presentation=null}={}){
- const heard=[],context={GameBattleView:require('../game/battle-view.js'),busy:false,observerYearSaving:false,view:{revision:1,game:previous},audioOutcome:null,localAutosave:null,confirmOrderCommand:async()=>true,
+ const delays=[],heard=[],context={GameBattleView:require('../game/battle-view.js'),busy:false,observerYearSaving:false,view:{revision:1,game:previous},audioOutcome:null,localAutosave:null,confirmOrderCommand:async()=>true,
   gameAudio:{play:id=>heard.push(id)},setBusy:value=>{context.busy=value;},
   notice:(_message,bad)=>{if(bad)context.gameAudio.play('error');},
   request:async()=>{if(error)throw Error('Rejected');return{revision:2,game:next,presentation};},
-  render:()=>{if(result){context.audioOutcome='result:new';context.gameAudio.play(result);}},setTimeout:fn=>fn()};
+  render:()=>{if(result){context.audioOutcome='result:new';context.gameAudio.play(result);}},setTimeout:(fn,ms)=>{delays.push(ms);fn();}};
  vm.createContext(context);vm.runInContext(body,context);
  assert.equal(await context.command(kind,payload),!error);
  assert.deepEqual(heard,[expected],kind+' must produce exactly one result cue');
  assert.equal(context.busy,false);
+ assert.deepEqual(delays,!error&&['end_turn','ai','arrivals'].includes(kind)?[]:[180]);
 }
 (async()=>{
  const before={turn:1,battle:{id:1,log:['older event']}},after={turn:1,battle:{id:1,log:['older event','effect applied','counterattack'],extended:{duel:null}}};
@@ -37,6 +38,8 @@ async function check(kind,payload,previous,next,expected,{result=null,error=fals
  await check('retreat',{},before,after,'defeat',{result:'defeat'});
  await check('end_turn',{},before,{turn:1,phase:'ai'},'confirm');
  await check('ai',{},before,{turn:2,phase:'city'},'turn');
+ await check('arrivals',{},before,{turn:2,phase:'city'},'turn');
+ await check('end_turn',{},before,after,'error',{error:true});
  await check('allocate',{},before,after,'confirm');
  await check('depart',{},before,after,'march');
  await check('attack',{},before,after,'error',{error:true});

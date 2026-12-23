@@ -85,9 +85,9 @@ assert.equal(context.mapBackgroundHref(world.background),world.background,'Absen
 context.view.catalog.map_presentation={road_center_corrections:{backgrounds:{'/assets/map-navigation.png':'/assets/map-road-centers.png'}}};
 assert.equal(context.mapBackgroundHref(world.background),'/assets/map-road-centers.png');
 assert.equal(context.mapBackgroundHref('/assets/map-basin.png'),'/assets/map-basin.png');
-const cameraContext={preview:null,view:{catalog:{world}},mapBackgroundHref:context.mapBackgroundHref};
+const cameraContext={preview:null,game:null,view:{catalog:{world,scenarios:[]}},mapBackgroundHref:context.mapBackgroundHref};
 vm.createContext(cameraContext);
-const worldStart=source.indexOf(' const campaignWorld='),worldEnd=source.indexOf(' const date=',worldStart);
+const worldStart=source.indexOf(' const campaignWorld='),worldEnd=source.indexOf(' const playable=',worldStart);
 vm.runInContext(source.slice(worldStart,worldEnd)+'\nglobalThis.renderedWorld={world,backgroundHref,cameraKey};',cameraContext);
 assert.equal(cameraContext.renderedWorld.backgroundHref,'/assets/map-road-centers.png');
 assert.equal(cameraContext.renderedWorld.cameraKey,'0:0:1352:1024:/assets/map-navigation.png');
@@ -106,7 +106,7 @@ assert(!source.includes('<image href="${world.background}"'));
 // Existing owned castles need their outline above roads just as new castles
 // do. Relying on the background outline lets dynamic center-bound paths
 // paint across their black edge. Both masks keep the same native geometry.
-const castleContext={chart:null,factionsById:new Map(),active:[{id:'old',position:[100,200]},{id:'empty',position:[300,400]},{id:'outpost',position:[500,600]}],
+const castleContext={chart:null,landscape:null,factionsById:new Map(),active:[{id:'old',position:[100,200]},{id:'empty',position:[300,400]},{id:'outpost',position:[500,600]}],
  owners:{old:'shu',empty:'neutral'},cityPoint:c=>c.position,mapColor:id=>id==='neutral'?'#ffffff':'#0088ff',
  cityProfiles:{outpost:{kind:'frontier_outpost'}},cityTypeLabel:()=> '邊塞據點',
  focused:null,preview:null,mapAction:null,mapCityName:id=>id,ownerName:id=>id,escapeHtml:String};

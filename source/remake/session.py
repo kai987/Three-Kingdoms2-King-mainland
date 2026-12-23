@@ -15,6 +15,18 @@ from .treasures import opening_stock as opening_treasure_stock
 DEFAULT_SCENARIO = 'mainland184-02'
 
 
+def _copy_geography(value):
+    """Detach the world pack's JSON containers without copying immutable leaves."""
+    kind = type(value)
+    if kind is dict:
+        return {k: _copy_geography(v) for k, v in value.items()}
+    if kind is list:
+        return [_copy_geography(v) for v in value]
+    if kind in (str, int, float, bool, type(None)):
+        return value
+    return deepcopy(value)
+
+
 def _agricultural_balance(factors, balance, bonus, active_bill, wage, facility):
     return dict(factors, damage=facility['damage'], regular_grain=balance['production'] - bonus,
                 civil_bonus=bonus, civilian_grain=balance['civilian'], active_grain=active_bill,
@@ -273,7 +285,7 @@ class CampaignSession:
         result['catalog']['travel_hazards']=self.game.catalog.data.get('travel_hazards')
         for field in ('added_city_ids','regional_roads','river_routes','city_label_offsets','city_history'):
             result['catalog'][field]=self.game.catalog.data.get(field,[] if field in ('added_city_ids','regional_roads','river_routes') else {})
-        result['catalog']['world_pack']=self._world_pack if encoding() else deepcopy(self._world_pack)
+        result['catalog']['world_pack']=self._world_pack if encoding() else _copy_geography(self._world_pack)
         result['catalog']['full_world']=bool(self.game.catalog.data.get('full_world'))
         result['catalog']['scenarios']=self._scenario_previews()
         return result
@@ -318,6 +330,10 @@ class CampaignSession:
             for row in self._opening_previews:
                 data=self.catalogs[row['id']].data
                 row['map_names']=map_names(data,row['year'],row['month'],row['city_names'],row['city_profiles'])
+        # As for world_pack, the locked serializer only reads these static
+        # summaries. No references escape an encoded reply.
+        if encoding():
+            return self._opening_previews
         return [dict(row,
             map_names=dict(row['map_names']),
             initial_owners=dict(row['initial_owners']),

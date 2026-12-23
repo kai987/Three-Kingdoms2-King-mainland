@@ -1,0 +1,22 @@
+30 openings including all possible works and discoveries. Directed land checks 19756 water checks 16564 unique voyages 324
+Decoded 149 WebPs, 16 px/unit, 29952 x 28800 plus gutters, fort sizes and alpha OK
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+Harbour overlays, dates, projections, relay and cache reuse verified
+Road sharing: reversed curves, duplicate heads, barriers, forks, arrows, bridge stops and one pass per scene passed
+command audio: 16 original tactic families, duel acceptance/moves, result priority, one turn cue and rejected-command feedback passed
+Autosave: exact JSON bytes, campaign-scoped rotation, legacy migration, UTF-8 budget, prioritized quota fallback, atomic failure, serialized exports, stale request/restore protection, manual-save isolation and bilingual recovery UI passed
+App autosave integration: new/turn/result/settlement/load checkpoints, noncritical commands, rejected operations, busy/stale guards and in-flight retry passed
+events: 200 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+dialogue: all 200 events, 67 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+46 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed

@@ -569,6 +569,7 @@
  // A pan within a tile set reuses the tile nodes.
  const stamp=root?.document?.currentScript?.getAttribute('data-detail');
  const detailSuffix=/^[a-f0-9]{64}$/.test(stamp||'')?'?v='+stamp:'';
+ const tileWindows=new WeakMap();
  function detail(svg,scale){
   const layer=svg?.querySelector?.('#map-detail');
   if(!layer)return;
@@ -583,6 +584,7 @@
   }
   if(scale<(svg.dataset.gis?5:3.5)){
    networks.get(svg)?.detail?.(scale);
+   tileWindows.delete(layer);
    if(layer.firstChild)layer.replaceChildren();
    return;
   }
@@ -591,9 +593,20 @@
   const projection=svg.dataset.projection;
   const [w,h,count]=svg.dataset.gis?[156,150,12]:projection==='eqc'?[312,300,6]:[338,256,4];
   const {x,y,width,height}=svg.viewBox.baseVal;
+  const left=Math.max(0,Math.floor(x/w)),right=Math.min(count,Math.ceil((x+width)/w));
+  const top=Math.max(0,Math.floor(y/h)),bottom=Math.min(count,Math.ceil((y+height)/h));
+  const previous=tileWindows.get(layer);
+  // Horizon and overlay updates remain live during a pan. A failed image
+  // removes its node, so the next frame must reconcile the window again.
+  if(previous&&previous.projection===projection&&previous.count===count&&
+     previous.left===left&&previous.top===top&&previous.right===right&&previous.bottom===bottom&&
+     layer.children.length===previous.size){
+   networks.get(svg)?.detail?.(scale);
+   return;
+  }
   const tiles=new Map();
-  for(let j=Math.max(0,Math.floor(y/h));j<Math.min(count,Math.ceil((y+height)/h));j++){
-   for(let i=Math.max(0,Math.floor(x/w));i<Math.min(count,Math.ceil((x+width)/w));i++){
+  for(let j=top;j<bottom;j++){
+   for(let i=left;i<right;i++){
     tiles.set(projection+'-'+i+'-'+j,[i*w,j*h]);
    }
   }
@@ -617,6 +630,7 @@
    image.setAttribute('href',url);
    layer.append(image);
   }
+  tileWindows.set(layer,{projection,count,left,right,top,bottom,size:layer.children.length});
   networks.get(svg)?.detail?.(scale);
  }
  // A display preference shared by the chooser and the campaign. It must

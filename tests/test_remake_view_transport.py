@@ -40,6 +40,23 @@ class ViewTransportTests(unittest.TestCase):
         self.transport = ViewTransport()
         self.sha = catalog.sha256
 
+    def test_one_opening_snapshot_only_inside_locked_encoding(self):
+        from remake.view_transport import encoding_response
+        session = CampaignSession([ROOT/'game/data/campaigns/208-10.json'], record_journal=False)
+        ordinary = session.view()['catalog']
+        self.assertEqual(ordinary['world_pack'], deepcopy(session._world_pack))
+        self.assertIsNot(ordinary['world_pack'], session._world_pack)
+        ordinary['world_pack']['factions'][0]['name'] = 'edited'
+        ordinary['scenarios'][0]['initial_owners'].clear()
+        with session.lock, encoding_response():
+            for _ in range(2):
+                catalog = session.view()['catalog']
+                self.assertIs(catalog['scenarios'], session._opening_previews)
+                self.assertIs(catalog['world_pack'], session._world_pack)
+                self.assertNotEqual(catalog['world_pack']['factions'][0]['name'], 'edited')
+                self.assertTrue(catalog['scenarios'][0]['initial_owners'])
+        self.assertIsNot(session.view()['catalog']['scenarios'], session._opening_previews)
+
     def test_full_and_cached_views_are_identical_after_real_commands(self):
         first = self.session.view()
         packet = self.transport.pack(first, self.sha)

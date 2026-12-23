@@ -104,9 +104,24 @@
     arcs.get(resolve(a)+':'+resolve(b))||arcs.get(start+':'+resolve(b))||arcs.get(resolve(a)+':'+end);
    return ps?line(ps):base.path(d,to);
   }
+  // One immutable transport layer per registered opening/projection. The
+  // survey geometry is fixed, but route order determines which shared lane
+  // supplies the arrow, discovery class and tooltip. Never key by date alone.
+  let lastKey,lastLayer,lastSymbols;
   function scene({activeIds,seaRoutes,riverLines,discoveredIds}){
+   const routes=[...riverLines,...seaRoutes];
+   const symbols=root.GameHarbours.symbols;
+   const key=JSON.stringify([[...activeIds],[...discoveredIds],
+    routes.map(r=>[r.id,r.from,r.to,r.canal,r.mode,!!r.one_way])]);
+   if(key===lastKey&&symbols===lastSymbols)return lastLayer;
+   const layer=buildLayer(activeIds,routes,discoveredIds,symbols);
+   lastKey=key;
+   lastSymbols=symbols;
+   return lastLayer=Object.freeze(layer);
+  }
+  function buildLayer(activeIds,routes,discoveredIds,symbols){
    const land=[],spans=new Map(),piers=[],lanes=new Map(),used=new Set();
-   for(const r of [...riverLines,...seaRoutes]){
+   for(const r of routes){
     if(!activeIds.has(r.from)||!activeIds.has(r.to))continue;
     const v=voyageIndex.get(r.id)||voyageIndex.get('historical_canal_'+r.canal)||
      byPair.get(r.from+':'+r.to+':'+(r.mode==='river'?'river':'sea'));
@@ -149,7 +164,7 @@
     '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
     '<g fill="none" pointer-events="none">'+[...lanes.values()].join('')+'</g>';
    return {lines,spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
-    icons:'<g id="harbours" pointer-events="none">'+root.GameHarbours.symbols+icons.join('')+'</g>'};
+    icons:'<g id="harbours" pointer-events="none">'+symbols+icons.join('')+'</g>'};
   }
   const gis={scene,expanded,segments,journey,inland:(id,tier)=>e.sites[id]?.[3]?.[tier],focus:mode==='426'?{x:1044.815,y:588.003,zoom:18}:null,
    channel:id=>data.works[id]?.[2].map(k=>line(data.paths[k][1])).join('')};
