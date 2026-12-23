@@ -36,11 +36,14 @@ if(fs.existsSync(path.join(survey423,'national.json'))){
   if(fs.existsSync(path.join(survey423,file)))allow(survey423,file);
  }
 }
-const survey424=path.resolve('build/m424/public');
-if(fs.existsSync(path.join(survey424,'national.json'))){
- allow(survey424,'national.json national.gpkg national.tif water208.json water208.geojson water208.gpkg');
- for(const file of fs.readdirSync(survey424)){
-  if(/^(added-)?(overview|[B-E][1-4](-[1-4])?)\.bin$/.test(file))allow(survey424,file);
+const survey425=path.resolve('build/m425/public');
+const current=fs.existsSync(path.join(survey425,'national.json'));
+const nationwide=current?survey425:path.resolve('build/m424/public');
+if(current)allow(survey425,'banks425.geojson');
+if(fs.existsSync(path.join(nationwide,'national.json'))){
+ allow(nationwide,'national.json national.gpkg national.tif water208.json water208.geojson water208.gpkg');
+ for(const file of fs.readdirSync(nationwide)){
+  if(/^(added-)?(overview|[B-E][1-4](-[1-4])?)\.bin$/.test(file))allow(nationwide,file);
  }
 }
 allow('game/assets','map-wide.webp map-d22-412.webp');

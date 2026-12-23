@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const assert=require('node:assert/strict');
-const data=process.env.REQUIRE_424?require('../../build/m424/public/national.json'):require('../../build/m423/public/national.json');
+const data=process.env.REQUIRE_425?require('../../build/m425/public/national.json'):process.env.REQUIRE_424?require('../../build/m424/public/national.json'):require('../../build/m423/public/national.json');
 const root='http://127.0.0.1:'+(process.env.PORT||18986)+'/';
 async function check(browser,mobile){
  const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1360,height:830},isMobile:mobile,hasTouch:mobile});
@@ -47,7 +47,7 @@ async function check(browser,mobile){
  }
  await p.selectOption('#epoch','20810');
  await p.selectOption('#work','23809');
- assert.equal(await p.locator('#item option').count(),process.env.REQUIRE_424?191:140);
+ assert.equal(await p.locator('#item option').count(),process.env.REQUIRE_425?192:process.env.REQUIRE_424?191:140);
  assert.deepEqual(errors,[]);
  console.log(mobile?'mobile':'desktop','3 valley profiles, 2 ports, shared landings, direct links, 30 dated ferry lists and 238 opening OK');
  await p.close();

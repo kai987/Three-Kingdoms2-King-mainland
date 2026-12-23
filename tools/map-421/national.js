@@ -90,6 +90,7 @@ export function render(){
    else if(c.course.length)line(p,'#297994',Math.max(2,.68*z));
   }
  }
+ if(layers.seaOld)for(const p of Object.values(d.seaSurvey.previous))line(p,'#ffbc80',1.4,[3,4]);
  for(const [k,l] of lanes){
   if(!layers[l.kind]||l.kind==='canal'&&!layers.canal)continue;
   const sea=l.kind==='sea',explore=l.kind==='explore';
@@ -142,7 +143,7 @@ export function render(){
    line(r.p,'#ffefc8',6);line(r.p,color,3.4);
    pin(r.controls[Math.floor(r.controls.length/2)][1],'r'+r.num,'diamond',color,r.valley);
   }
- }else if(selected){
+ }else if(selected&&selected.type!=='coast'){
   if(selected.obj.controls)for(const [name,p]of selected.obj.controls)pin(p,selection,'diamond','#573e61',name);
   for(const p of selected.lines){
    if(!p.length)continue;
@@ -192,6 +193,8 @@ function catalog(){
  for(const [key,c]of Object.entries(d.channels||{})){
   enter('bank-'+key,'river',c.name+' · 通航河宽',{...c,key},c.parts.map(t=>t.p),[],'扩宽 三倍');
  }
+ for(const [k,v] of Object.entries(d.seaSurvey?.areas||{}))
+  enter('coast-'+k,'coast',v.name+' · 沿海航线',v,v.keys.map(key=>d.paths[key].p));
  const crossings=new Map();
  for(const r of roads){
   enter('r'+r.num,'road',title(r),r,r.pier?[r.p,r.pier]:[r.p],[],r.id+(r.valley?' 长安 '+r.controls.map(c=>c[0]).join(' '):''));
@@ -247,7 +250,7 @@ function details(){
  const chosen=rows.get(selection);
  if(!chosen){
   $('record').innerHTML=`<h2>全国城港路网</h2><p>跨 30 个开局共 160 城，分布在 22 幅。切换剧本查看当时启用的城池，切换工程月份可单独比较运河。点选图标或检索对象查看线路和证据。</p>
-   <p>海港为蓝色菱形，内河港为青色菱形。${d.channels?'勾选「扩宽对照」以浅青色查看新增水面。通航河流图宽 ×3，贴城处局部收岸。':''}当前有 ${activeCross.filter(([,v])=>v.track).length} 处选定津口，另有延津、白马津、仓亭津。编号津口是规划选址。</p>
+   <p>海港为蓝色菱形，内河港为青色菱形。${d.channels?'勾选「扩宽对照」以浅青色查看新增水面。通航河流水面渐宽至下游，贴城处局部收岸。':''}当前有 ${activeCross.filter(([,v])=>v.track).length} 处选定津口，另有延津、白马津、仓亭津。编号津口是规划选址。</p>
    <h3>重点复核</h3>${link('pearl','珠江出海')}${link('hanzhong','汉中')}${link('jiangxia','江夏')}${link(xinKey,'新河')}${link('baima','白马津')}${link('jincheng','金城')}`;
   return;
  }
@@ -272,6 +275,10 @@ function details(){
    html+='<p><i style="display:inline-block;width:20px;height:4px;vertical-align:middle;background:'+palette[key]+'"></i> '+link('r'+r.num,key)+' '+r.km+' km · 最高 '+r.peak+' m</p>';
    para(r.controls.map(c=>c[0]).join(' → '));
   }
+ }else if(type==='coast'){
+  para('这里有 '+v.keys.length+' 段海线，其中 '+v.shared+' 段由多条航程共用。');
+  para('浅青虚线为现航线。勾选「旧海线」查看橙色旧线，选择航程可高亮全程。');
+  related(d.voyages.filter(t=>rows.has('v'+t.id)&&t.parts.some(([k])=>v.keys.includes(k))).map(t=>link('v'+t.id,label(t.from)+' — '+label(t.to))));
  }else if(type==='ferry'&&v.track){
   para('两岸共用 · 本期 '+v.roads.length+' 条道路');
   for(const [i,p]of v.ends.entries())para((i?'乙岸　':'甲岸　')+coord(p));
@@ -365,8 +372,8 @@ function details(){
   sources(v.refs);
  }else if(type==='river'){
   if(v.parts){
-   para('相对图宽 · 扩宽前 → 扩宽后');
-   for(const [i,t] of v.parts.entries())para(['前','中','后'][i]+'段　'+t.base+' → '+t.width+'　×3');
+   para(v.profile?'河面全宽 · 图上单位 · 连续渐宽':'相对图宽 · 扩宽前 → 扩宽后');
+   for(const [i,t] of v.parts.entries())para((v.profile?['上游','中游','下游'][i]:['前段','中段','后段'][i])+'　'+t.base+' → '+t.width+'　×3');
    para('沿 4.22 水系与浑河展开，保留原有航槽。城址附近局部收岸，汇流及河口取水面并集。图宽不代表古代实测米数。');
    html+='<a href="#hydro/'+esc(v.key)+'">查看古水系依据 ↗</a>';
   }else{para(v.key);cite(v)}
@@ -448,6 +455,13 @@ export async function startSurvey(){
    defaults.delta='扩宽对照';
    $('quick423').insertAdjacentHTML('beforeend',link('bank-jiang','长江')+link('bank-yellow','黄河')+link('bank-hun','浑河')+link('baima','白马津'));
   }
+  if(d.seaSurvey){
+   document.querySelector('header small').textContent='MAP 4.25 · GIS';
+   kindNames.coast='沿海航线';
+   defaults.seaOld='旧海线';
+   $('quick423').insertAdjacentHTML('beforeend',link('coast-bohai','渤海湾')+link('coast-zhemin','浙闽')+link('coast-lingnan','岭南')+link('coast-gulf','北部湾'));
+   $('links').insertAdjacentHTML('beforeend','<a download href="banks425.geojson">通航河面 · 1 倍与 3 倍 ↓ GeoJSON</a>');
+  }
   $('quick423').onclick=e=>{if(e.target.dataset.pick)chooseRecord(e.target.dataset.pick)};
  }
  d.roads.forEach((v,i)=>v.num=i);
@@ -483,7 +497,7 @@ export async function startSurvey(){
  layers.water=true;
  for(const [k,n] of Object.entries(defaults)){
   const l=document.createElement('label'),box=document.createElement('input');
-  box.type='checkbox';box.id='show-'+k;layers[k]=box.checked=!['old','explore','pass','grid','delta'].includes(k);
+  box.type='checkbox';box.id='show-'+k;layers[k]=box.checked=!['old','explore','pass','grid','delta','seaOld'].includes(k);
   box.onchange=()=>{layers[k]=box.checked;schedule()};l.append(box,n);$('checks').append(l);
  }
  const buttons=document.querySelectorAll('[data-base]');

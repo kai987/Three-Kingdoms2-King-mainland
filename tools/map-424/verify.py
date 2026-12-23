@@ -4,7 +4,9 @@ import rasterio,sqlite3,fiona
 from shapely.geometry import LineString,Point
 from collections import Counter
 
-folder=Path('build/m424')
+import sys
+continuous='--continuous' in sys.argv
+folder=Path('build/m425' if continuous else 'build/m424')
 out=folder/'public'
 prior=Path('build/m423/public')
 d=read(out/'national.json')
@@ -14,7 +16,9 @@ base=read('build/m422/public/water208.json')
 names={r['id']:r for r in hydro['items']}
 assert len(names)==172 and len(d['channels'])==32
 assert set(d['laneIndex'])=={k for k,v in d['paths'].items() if v['kind']=='river'}
-assert before['paths']==d['paths'] and before['canals']==d['canals']
+def compare_lanes(db):
+    return {k:v for k,v in db['paths'].items() if not continuous or v['kind']!='sea'}
+assert compare_lanes(before)==compare_lanes(d) and before['canals']==d['canals']
 for old in base['items']:
     k=old['id']
     f=names[k]
@@ -23,13 +27,14 @@ for old in base['items']:
         continue
     assert old['kind']=='river' and f['p']==old['p']
     for t,w in zip(old['widths'],f['widths']):
-        assert t['modern_m']==w['modern_m'] and t['ids']==w['ids'] and t['relative']==w['base']
+        assert t['modern_m']==w['modern_m'] and t['ids']==w['ids']
+        if not continuous or k not in ('yellowUp','yellow','shared'):assert t['relative']==w['base']
 for k,v in d['channels'].items():
     assert len(v['parts'])==3 and v['lanes']
     for i,t in enumerate(v['parts']):
         assert abs(t['width']-3*t['base'])<1e-8 and t['width']==names[k]['widths'][i]['relative']
         if i:assert v['parts'][i-1]['p'][-1]==t['p'][0]
-assert all(t['base']==.875 for t in d['channels']['hun']['parts'])
+if not continuous:assert all(t['base']==.875 for t in d['channels']['hun']['parts'])
 assert len(read(out/'water208.geojson')['features'])==172
 for file in ['national','water208']:
     with sqlite3.connect(out/(file+'.gpkg')) as db:
@@ -81,7 +86,9 @@ for e,b in zip(d['epochs'],before['epochs']):
         if not r.get('pier'):assert r['p'][-1]==e['active'][r['dst']]['xy']
     assert set(e['fords']+e['reservedFords'])=={c['ford']for i in e['roads'] for c in d['roads'][i]['cross']if 'ford'in c}
 assert len(d['epochs'])==30
-assert d['voyages']==before['voyages'] and len(d['voyages'])==276
+def itinerary(db):
+    return [dict(v,parts=[p for p in v['parts'] if not continuous or db['paths'][p[0]]['kind']!='sea']) for v in db['voyages']]
+assert itinerary(d)==itinerary(before) and len(d['voyages'])==276
 for v in d['voyages']:
     pos=d['ports'][v['stops'][0]]['position']
     for k,rev in v['parts']:

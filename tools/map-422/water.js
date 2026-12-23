@@ -67,7 +67,7 @@ export function render(){
   pins.push([eq([x,y]),choice.id,'diamond','#783817',n,true]);
  $('guide').innerHTML=old?'<strong>4.21 水系原线</strong>　现代岸线参照':
   '<strong>建安十三年</strong>　<span style="color:#075885">━ 河</span>　<span style="color:#673b70">┄ 渠</span>　<span style="color:#803719">━ 所选</span><br>青斑 · 湖泽　深青 · 拟岸　灰 · 今貌'+
-  (arch?'<br><span id="legend-old">棕虚线 · 4.21 水系与现代岸线</span>':'')+(toggles.uncertain?'<br>玫红 · 低可信定位':'')+(toggles.variant?'<br>紫色点线 · 待核异说':'');
+  (toggles.width&&checks.baseline?'<br>通航河面 · '+(toggles.baseline?'基准 1 倍':'扩宽 3 倍'):'')+(arch?'<br><span id="legend-old">棕虚线 · 4.21 水系与现代岸线</span>':'')+(toggles.uncertain?'<br>玫红 · 低可信定位':'')+(toggles.variant?'<br>紫色点线 · 待核异说':'');
 }
 function trace(a,active){
  const p=a.xy,lake=a.kind==='lake',canal=a.kind==='canal',other=a.kind==='variant';
@@ -79,7 +79,12 @@ function trace(a,active){
   if(active)line(q,'#fff0c6',w+2.5);
   line(q,c,w,dash);
  };
- if(toggles.width&&a.rank)a.parts.forEach((q,i)=>draw(q,(a.multiplier||1)*Math.max(active?2.7:1,(.65+(a.widths[i].base??a.widths[i].relative)*.61)*scale)));
+ if(toggles.width&&a.surfaces){
+  const face=a.surfaces[toggles.baseline?1:3];
+  g.fillStyle=c;g.fill(face,'evenodd');
+  targets.push([face,a.id,true]);
+  if(active)line(face,'#fff0c6',1);
+ }else if(toggles.width&&a.rank)a.parts.forEach((q,i)=>draw(q,(a.multiplier||1)*Math.max(active?2.7:1,(.65+(a.widths[i].base??a.widths[i].relative)*.61)*scale)));
  else draw(p,active?3.4:1.55);
  targets.push([p,a.id,lake]);
  if(!active&&!a.method.startsWith('现代参照')&&a.kind==='river'&&((a.rank>=4&&z<2.4)||z>2.4&&a.rank>=3||z>6)){
@@ -92,7 +97,7 @@ export function inspect(x,y){
  if(hit)return select(hit[4],false);
  const p=world(x,y);
  g.save();g.resetTransform();g.lineWidth=10/z;
- const match=targets.slice().reverse().find(([q,,fill])=>g.isPointInStroke(path(q),...p)||fill&&g.isPointInPath(path(q),...p));
+ const match=targets.slice().reverse().find(([q,,fill])=>g.isPointInStroke(path(q),...p)||fill&&g.isPointInPath(path(q),...p,'evenodd'));
  g.restore();
  if(match)return select(match[1],false);
  const r=[...cache.values()].reverse().find(t=>p[0]>=t.x&&p[0]<t.x+t.w&&p[1]>=t.y&&p[1]<t.y+t.h);
@@ -125,9 +130,9 @@ function details(){
  const others=related.find(ids=>ids.includes(a.id))||[];
  const old=a.old.length?'对照 4.21 · '+a.old.map(i=>'#'+i).join('、'):'无直接配对旧河段';
  const width=a.rank?`<h3>河宽 · 现代邻近河段</h3>
- ${a.multiplier?`<p><strong>通航图宽 ×3</strong>　${a.widths.map(w=>w.base+' → '+w.relative).join('　')}</p><a href="#national/20810/20810/bank-${esc(a.id)}">查看两岸港津与道路 ↗</a>`:''}
+ ${a.multiplier?`<p><strong>通航图宽 ×3</strong>${a.faces?' · 上中下游连续河面<br>':''}　${a.widths.map(w=>w.base+' → '+w.relative).join('　')}</p><a href="#national/20810/20810/bank-${esc(a.id)}">查看两岸港津与道路 ↗</a>${a.faces?'<p>勾选「原宽 1 倍」对比基准河面。此处展示设计河岸，城址避让和合流以全国路网图为准。</p>':''}`:''}
  <div class="widths">${a.widths.map(({modern_m,ids},i)=>`<div>${['前','中','后'][i]}段<b>${modern_m?modern_m+' m':'缺测'}</b>${ids.length} 个河段</div>`).join('')}</div>
- <p>${esc(a.width_note)}按图线三等分。图示宽度 ${a.rank} 级（共 5 级），古宽无实测。表中为现代邻近同向河段中位数，可能属于其他支流。${a.kind==='river'?'':'人工渠与异说不匹配。'}</p>`:'';
+ <p>${esc(a.width_note)}现代参照按图线三等分。图示宽度 ${a.rank} 级（共 5 级），古宽无实测。表中为现代邻近同向河段中位数，可能属于其他支流。${a.kind==='river'?'':'人工渠与异说不匹配。'}</p>`:'';
  $('record').innerHTML=`<div class="rowTitle">${kinds[a.kind]}　/　${a.method}</div><h2>${esc(a.name)}</h2>
  <div class="grades">${grade('史据',a.evidence)}${grade('定位',a.location)}${a.rank?grade('古宽','低'):''}</div>
  <p>${esc(a.note)}</p>${a.join?`<p>与${rows.get(a.parent).name} · ${a.join}</p>`:''}
@@ -178,18 +183,24 @@ export async function mount(d,rasters){
   r.xy=(r.p||r.old).map(eq);
   if(r.kind==='lake')r.xy.push(r.xy[0]);
   r.box=frame(r.xy);
+  if(r.faces){
+   r.surfaces={1:area([r.faces[1]]),3:area([r.faces[3]])};
+   checks.baseline='原宽 1 倍';
+   r.box=frame(r.faces[3][0].map(eq));
+  }
   if(r.rank)r.parts=thirds(r.xy);
   if(r.id){
    r.query=canon([r.id,r.name,r.note,...r.anchors.map(t=>t[0]),...r.old.map(i=>db.ledger[i].basin)].join(' '));
    rows.set(r.id,r);
   }
  }
+ const version=checks.baseline?'4.25':'4.24';
  document.body.classList.add('hydro');
- document.title='建安十三年 · 古水系勘察 | Map 4.24';
- document.querySelector('header div').innerHTML='建安十三年 · 208<small>MAP 4.24 · GIS</small>';
+ document.title='建安十三年 · 古水系勘察 | Map '+version;
+ document.querySelector('header div').innerHTML='建安十三年 · 208<small>MAP '+version+' · GIS</small>';
  document.querySelector('nav').innerHTML='<button id="home">全国</button><a href="#national">城港路网</a><a href="#xinhe">分区详查</a>';
  document.querySelector('aside').innerHTML=`
- <div class="line"><h2>古水系勘察</h2><span id="summary">208 年 · Map 4.24</span></div>
+ <div class="line"><h2>古水系勘察</h2><span id="summary">208 年 · Map ${version}</span></div>
  <div id="examples">${Object.entries(quick).map(([k,n])=>button(k,n)).join('')}</div>
  <div class="line"><select id="type" aria-label="水系类别">${option('','全部类别')+Object.entries(kinds).map(([k,v])=>option(k,v)).join('')}</select>
  <input type="search" id="search" aria-label="水系检索" placeholder="搜河流、湖泊、古地名"></div>
@@ -211,7 +222,13 @@ export async function mount(d,rasters){
  for(const [k,n]of Object.entries(checks)){
   const l=document.createElement('label'),b=document.createElement('input');
   b.type='checkbox';b.id='layer-'+k;b.checked=!!toggles[k];
-  b.onchange=()=>{toggles[k]=b.checked;if(k==='grid')layers.grid=b.checked;schedule()};
+  b.onchange=()=>{
+   toggles[k]=b.checked;
+   if(k==='grid')layers.grid=b.checked;
+   if(k==='baseline'&&b.checked)toggles.width=$('layer-width').checked=true;
+   if(k==='width'&&!b.checked&&checks.baseline)toggles.baseline=$('layer-baseline').checked=false;
+   schedule();
+  };
   l.append(b,n);$('checks').append(l);
  }
  $('type').onchange=list;$('search').oninput=list;
