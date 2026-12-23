@@ -3,7 +3,7 @@
   "chromium": "156.0.8078.4",
   "inputs": {
     "campaign_crop.cjs": "7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28",
-    "map-extent.js": "ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801",
+    "map-extent.js": "0766f106de7cf8e67b5facdf6308cd281cd5dbfac937d92fe004ea73a7b832f4",
     "assets/map-wide-spring.webp": "df8802ed6ba20bf14e86394aa1f6b5ed168c2027e285bfb3ba6b76dfcd241a22",
     "assets/map-wide-summer.webp": "425f7768a421530c95e8ebd14c02564b0c3990ccd9d267f56044cfc659a9d9a3",
     "assets/map-wide-autumn.webp": "eb37b7eb0d4c27c2216997b391486d925407a6a6dc91fbddd70a8a1320707f07",

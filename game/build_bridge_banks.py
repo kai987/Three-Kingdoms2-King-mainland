@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from jinzhou_survey import retain_outside
 
 HERE = Path(__file__).parent
 OUTPUT = HERE / 'map-bridge-banks.js'
@@ -22,6 +23,8 @@ def build():
                 rgb = np.asarray(im, dtype=np.int16)[1:-1, 1:-1]
             r, g, b = rgb.transpose(2, 0, 1)
             blue = (b-r > 31) & (g-r > 15)
+            if tile.name == 'eqc-4-1.webp':
+                retain_outside(blue, tile.name)
             water[y*2400:(y+1)*2400, x*2496:(x+1)*2496] = blue
     # Alternating dry and wet runs. Lengths are unsigned base-128 integers.
     changes = np.flatnonzero(np.diff(water.reshape(-1), prepend=False))

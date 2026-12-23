@@ -20,6 +20,7 @@
   // Do not fill the former delta with district colour. The route
   // compiler's original geography stays intact.
   if(grid.physical)for(const p of globalThis.GameTidalCells||[])grid.physical[p]=grid.costs[p]=0;
+  if(grid.physical)for(const p of globalThis.GameMapExtent?.isthmus||[])grid.physical[p]=grid.costs[p]=1;
   return grid;
  }
 

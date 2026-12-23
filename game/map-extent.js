@@ -160,7 +160,10 @@
  }
  // Select before any map consumer captures positions or initializes a camera.
  if(root.document&&base&&bridges)select(true);
- root.GameMapExtent=Object.freeze({equalArea:base?.project,get active(){return active;},width,height,fromBase,convert,asset,
+ // The two bays meet after rounding the narrow Jinzhou isthmus to the
+ // survey grid. Restore the neck only, without touching the shipping lanes.
+ const isthmus=Object.freeze([[472,76],[473,76],[473,77],[474,77],[473,78]].map(([i,j])=>j*676+i));
+ root.GameMapExtent=Object.freeze({isthmus,equalArea:base?.project,get active(){return active;},width,height,fromBase,convert,asset,
   world:baseWorld=>active?{...baseWorld,x:0,y:0,width,height,projection:'eqc'}:baseWorld,
   select,controls,marks,bind,project,inverse,language});
 })(globalThis);

@@ -12,7 +12,7 @@
   "sourceTiles": {
     "assets/map-detail/laea-0-0.webp": "fd1733bcd8ecb26208e8dfe0f7f57f7c16be952cedaa5362fdaaad7b0dedc997",
     "assets/map-detail/laea-1-0.webp": "53954c047952e029744c061d11dbce69a7d5edf54ea38d783488a04348dd6e80",
-    "assets/map-detail/laea-2-0.webp": "40ffa7ad74299b0ae7ecdbaf529c86142be3ae1bafb8f214eb7efd90304fdd62",
+    "assets/map-detail/laea-2-0.webp": "e53100baa597f390384483e03a4481f1999a98038edd42a444544d0b62aa8b6b",
     "assets/map-detail/laea-3-0.webp": "5c853f5bfe99e0273b05b90bdc61eec4457d380e69705360a3c5ff962098b252",
     "assets/map-detail/laea-0-1.webp": "4683b1721676b699b9936f1f38e0e75fa30ee54193ff95aa6668fa03eb080e07",
     "assets/map-detail/laea-1-1.webp": "b4e034ee6c6634c5adc24faf59ac988799a52e5e792fd66017aadf5048f1f423",
@@ -29,7 +29,7 @@
   },
   "projection": "laea",
   "anchors": "9769077bd9d522ad2535006b2f8f02677586b87bd9c6717fda801257372231af",
-  "preview": "9ce9084cfdd94f8c804234ce7414eaf4d72bf8c6674fe7c2efc16b38fd5d431c",
+  "preview": "5c4ba0dbe6a1c479294f95fdd5db2a059170c0a143709ef10af48c1c32bbbb46",
   "forts": {
     "assets/map-fort-normal.webp": "ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c",
     "assets/map-fort-large.webp": "c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8",
@@ -38,9 +38,9 @@
   },
   "inputs": {
     "campaign_crop.cjs": "7e3158386fd312ee16028248b8eedd188e8be84bf1362aca9ad71f7fbb593b28",
-    "map-extent.js": "ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801",
-    "assets/map-wide.webp": "16284b1f8b7488e0b084a32f5c1d4fbbbb04d5bb46aff6c4d24a0ce0fd541637",
-    "render_regional_map.cjs": "ed7a5bb3d817eb1f4368da851fd2f85aec90fddaf6de387f3a50125764a9d297",
+    "map-extent.js": "0766f106de7cf8e67b5facdf6308cd281cd5dbfac937d92fe004ea73a7b832f4",
+    "assets/map-wide.webp": "96a9b89273b11796d450c60e1fa54d437e7ad3e22c04d656bcbf23d4b35cfda2",
+    "render_regional_map.cjs": "7e402d04c19f5fb2f234aea1faf3d107d91168ebe074782dd9060e9be9f35ef6",
     "config/southern-29.json": "7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25",
     "build_map_relief.py": "1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172",
     "config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",
@@ -64,6 +64,6 @@
     "map-source/geographic-tiles.sha256": "c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c"
   },
   "output": "assets/map-regions.webp",
-  "sha256": "9e8551dcc62299b9bb8aa56e82e351a4037cbfa2b6ab4454af848a7448e993fd",
-  "bytes": 11370364
+  "sha256": "1995456c9d135f4753d12cb128dd584cfba1628dcd0c464567eb3c1b9bba44bb",
+  "bytes": 11370062
 }

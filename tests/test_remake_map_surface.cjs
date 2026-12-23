@@ -14,6 +14,26 @@ function survey(src=game){
  const land=[];
  for(const n of Buffer.from(GameMapGeography.land,'base64'))for(let j=0;j<=(n&63);j++)land.push(n>>6);
  assert.equal(land.length,676*512);assert.equal(relief.length,936*900);
+ // The frozen route rasters predate the Jinzhou correction. Verify the
+ // four restored land cells and their three projected sample centres
+ // independently before including them in the dry-area expectation.
+ if(GameMapExtent.isthmus){
+  assert.deepEqual(GameMapExtent.isthmus,[51848,51849,52525,52526,53201]);
+  assert.equal(land[51849],1);
+  require(path.join(src,'map-bridge-banks.js'));
+  const water=require(path.join(src,'map-bridge-fit.js')).banks('eqc');
+  for(const p of [51848,52525,52526,53201]){
+   assert.equal(land[p],0);
+   const point=GameMapExtent.fromBase([2*(p%676)+1,2*Math.floor(p/676)+1]);
+   assert(!water(...point),'wet isthmus '+p);
+   land[p]=1;
+  }
+  for(const p of [154148,155085,155086]){
+   assert.equal(relief[p],0);
+   assert(!water(2*(p%936)+1,2*Math.floor(p/936)+1),'wet world neck '+p);
+   relief[p]=1;
+  }
+ }
  const extra=Object.keys(GameWorldChart.sites).map(id=>({id,world_site:true}));
  const excluded=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',
   "import json,sys;sys.path.insert(0,'source');from remake.world_campaign import excluded_sites;print(json.dumps([sorted(excluded_sites(n)) for n in [1,2,3,4]]))"],

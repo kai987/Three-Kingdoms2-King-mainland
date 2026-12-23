@@ -1704,7 +1704,7 @@ function renderMap(){
   const alias=seat&&aliases?.[c.id]&&['danyang','yingchuan'].includes(c.id)?
    ' · '+locationText('戰役名','シナリオ名')+' '+seatName(c.id):'';
   const title=escapeHtml(mapCityName(c.id)+(seat?' · '+seat:'')+alias);
-  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${alias?title:escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${title} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
+  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-road-town="${ax} ${ay} ${x} ${y}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${alias?title:escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${title} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
  }).join('');
  const registeredPath=(points,options)=>{
   const d=landMapPath(points,options);
@@ -1762,7 +1762,7 @@ function renderMap(){
   if(!firstAccess(part))return '';
   const d=registeredPath(part.points,{from:index===0&&!r.shared_junction?r.from:null,to:index===r.draw.length-1?r.to:null});
   if(!d)return '';
-  return `<g data-regional-road="${r.from}-${r.to}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
+  return `<g data-regional-road="${r.from}-${r.to}"${r.shared_junction?' data-shared-junction=""':''}><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
  const offsets=preview?.city_label_offsets||view.catalog.city_label_offsets||{};
  namePlan=mapNamePlan({active,markerPoint,spacing:markers?.spacing,offsets,world,profiles:cityProfiles,owners,focused,mode:cityLabels,opening:!!canInspect,

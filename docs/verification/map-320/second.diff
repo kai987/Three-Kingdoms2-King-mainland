@@ -1,0 +1,76 @@
+--- pilot-fit.cjs
++++ second-fit.cjs
+@@ -733 +733 @@
+-    if(n<16)continue;
++    if(n<15)continue;
+@@ -752 +752,69 @@
+-  // WIDE
++  // Choose a through direction near the bisector of the two outgoing
++  // legs. Never turn an unrelated through crossing into a common road.
++  function options(arm,min,max,target){
++   const {knots}=walk(arm);
++   const choices=[];
++   for(let n=1;n<knots.length;n++){
++    if(knots[n]>max||!open(arm,n))break;
++    if(knots[n]>=min)choices.push(n);
++   }
++   return choices.sort((i,j)=>Math.abs(knots[i]-target)-Math.abs(knots[j]-target));
++  }
++  function takeoff(main,arm){
++   // Peel away before a T. The other two arms must already form a
++   // continuous trunk at the old fork, since both stay in place.
++   const direction=Math.sign(delta(arm.heading,main.heading+Math.PI));
++   for(const s of [2.65,2.1,1.5,1.1]){
++    const host=station(main,s);
++    if(!host||turn(main.heading,host.heading)>18*rad)continue;
++    const along=walk(main).samples;
++    let dry=true;
++    for(let i=0;i<=s*4;i++)if(wet(...along[i])){dry=false;break}
++    if(!dry)continue;
++    const h=host.heading+Math.PI+direction*22*rad;
++    for(const n of options(arm,2.5,7,4.75)){
++     const link=connector(arm,host.p,h,0,n);
++     if(link)return {host,link};
++    }
++   }
++  }
++  function ease(arm,h){
++   const p=first(arm).a;
++   for(const n of options(arm,1.7,7.5,4.8)){
++    const link=connector(arm,p,h,0,n);
++    if(link)return link;
++   }
++  }
++  function smooth({arms,pairs}){
++   const p=first(arms[0]).a;
++   if(wet(...p)||arms.some(a=>!open(a,1)))return;
++   for(const {a,b,gap} of pairs){
++    if(gap>122*rad)break;
++    for(const [main,arm] of [[a,b],[b,a]]){
++     const incoming=arms.find(v=>v!==main&&v!==arm&&turn(v.heading,main.heading+Math.PI)<23*rad);
++     if(!incoming||gap<52*rad)continue;
++     const result=takeoff(incoming,arm);
++     if(result)return commit('early',incoming,arm,result.host,[result.link]);
++    }
++    // At a Y, keep the junction pinned, fair both sides if necessary.
++    const side=Math.sign(delta(b.heading,a.heading));
++    const centre=a.heading+side*gap/2;
++    const back=arms.find(v=>v!==a&&v!==b&&turn(v.heading+Math.PI,centre)<33*rad);
++    if(back&&arms.length===3){
++     const axis=centre+Math.max(-10*rad,Math.min(10*rad,delta(back.heading+Math.PI,centre)));
++     const one=ease(a,axis-side*11.5*rad);
++     const two=one&&ease(b,axis+side*11.5*rad);
++     if(two){
++      for(const e of one.edges)index(e);
++      if(!crosses(two.edges,two.removed))return commit('fan',a,b,null,[one,two]);
++     }
++    }
++    for(const [main,arm] of [[a,b],[b,a]]){
++     const heading=main.heading+Math.sign(delta(arm.heading,main.heading))*23*rad;
++     const link=ease(arm,heading);
++     if(link)return commit('ease',main,arm,null,[link]);
++    }
++   }
++  }
++  for(const fork of wide)smooth(fork);
++

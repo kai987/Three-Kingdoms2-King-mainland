@@ -9,6 +9,7 @@ from functools import cache
 
 import numpy as np
 from PIL import Image
+from jinzhou_survey import retain_outside
 from scipy.signal import fftconvolve
 from geographic_grid import forward
 
@@ -49,7 +50,11 @@ def masks():
             for j in range(n):
                 with Image.open(GAME/f'assets/map-detail/{proj}-{i}-{j}.webp') as im:
                     r,g,b=np.asarray(im,dtype=np.int16)[1:-1,1:-1,:3].transpose(2,0,1)
-                water[j*h:(j+1)*h,i*w:(i+1)*w]=(b-r>31)&(g-r>15)
+                blue = (b-r>31)&(g-r>15)
+                name = f'{proj}-{i}-{j}.webp'
+                if name in ('eqc-4-1.webp', 'laea-2-0.webp'):
+                    retain_outside(blue, name)
+                water[j*h:(j+1)*h,i*w:(i+1)*w] = blue
         yield water
 
 

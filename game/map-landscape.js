@@ -446,9 +446,18 @@
   network.detail=paintTrails(svg,network);
  }
  function roadNetwork(svg){
-  const roads=new Map(),decks=new Map();
-  for(const path of svg.querySelectorAll('#map-land-geometry,path.road-line,path.road-underlay')){
+  const roads=new Map(),decks=new Map(),towns=[],lanes=[];
+  const waterPaths='.river-lane,.coastal-lane,[data-work-channel]';
+  for(const path of svg.querySelectorAll('#map-land-geometry,path.road-line,path.road-underlay,.city-hit[data-road-town],'+waterPaths)){
+   if(path.dataset?.roadTown){
+    if(path.querySelector('.fort-walls')){
+     const values=path.dataset.roadTown.split(' ').map(Number);
+     towns.push([values.slice(0,2),values.slice(2)]);
+    }
+    continue;
+   }
    const d=path.getAttribute('d');
+   if(path.matches?.(waterPaths)){if(d)lanes.push(d);continue}
    if(!d||!/^[ML0-9. -]+$/.test(d))continue;
    if(!roads.has(d)){
     const parts=d.slice(1).split('M').map(part=>part.split('L'));
@@ -488,9 +497,9 @@
   }
   const layer=root?.GameBridgeFit&&root.GameBridgeBanks&&svg.querySelector?.('#bridge-layer');
   const marked=layer&&root.GameBridgeFit.registered(sites);
-  return {roads,forks,clearance,field,layer,marked};
+  return {roads,forks,clearance,field,layer,marked,towns,lanes};
  }
- function paintTrails(svg,{roads,forks,clearance,field,layer,marked}){
+ function paintTrails(svg,{roads,forks,clearance,field,layer,marked,towns,lanes}){
   const fitted=[];
   const water=layer&&field&&root.GameBridgeFit.banks(svg.dataset.projection);
   for(const {parts,nodes,directed} of roads.values()){
@@ -510,7 +519,19 @@
    }
    fitted.push({d:stroke,directed,nodes});
   }
-  const {trails,stops}=water?root.GameRoadFit.share(fitted,field,water,forks):{trails:fitted.map(t=>t.d)};
+  const planner=root?.GameRoadFit;
+  const {trails:planned,stops}=water?planner.share(fitted,field,water,forks,null,{detail:true}):{trails:fitted.map(t=>t.d)};
+  let trails=planned;
+  if(water&&planner.landings){
+   const shared=new Set(),directed=new Set();
+   for(const [i,row] of fitted.entries()){
+    if(row.directed)directed.add(i);
+    if(row.nodes.some(n=>n.parentNode?.hasAttribute?.('data-shared-junction')))shared.add(i);
+   }
+   const context={sites:towns,cities:towns.map(v=>v[0]),shared,directed,original:forks,water:lanes};
+   const linked=planner.gates(planner.landings(planned,water,context),water,field,context);
+   trails=planner.cityRoads(linked,water,field,context);
+  }
   for(const [i,{nodes}] of fitted.entries()){
    const stroke=trails[i];
    for(const node of nodes){

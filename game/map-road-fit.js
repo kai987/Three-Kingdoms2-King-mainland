@@ -189,7 +189,7 @@
  // Fitting slopes and aligning bridges can put two formerly separate
  // approaches on top of each other. Work on those final curves. Only
  // compare arms of the SAME surveyed fork, never a nearby crossing.
- function share(strokes,field,wet,forks,observe){
+ function share(strokes,field,wet,forks,observe,review){
   const exits=new Map(),parts=[],candidates=[],stops=new Set();
   const flip=edges=>edges.slice().reverse().map(({a,c,b})=>({a:b,c,b:a}));
   const at=({a,c,b},t)=>c?mix(mix(a,c,t),mix(c,b,t),t):mix(a,b,t);
@@ -351,7 +351,7 @@
     }
    }
   }
-  ramps(paths,field,wet,stops,observe,strokes);
+  ramps(paths,field,wet,stops,observe,strokes,review);
   const trails=strokes.map(({d,directed},i)=>{
    if(directed)return d;
    let ink='';
@@ -371,7 +371,7 @@
  // Once bridge alignment and long approaches have been shared, short
  // fan-outs can remain on either side of the new forks. Index the actual
  // strokes once. Never cut through a pen lift, a junction or a one-way.
- function ramps(paths,field,wet,stops,observe,strokes){
+ function ramps(paths,field,wet,stops,observe,strokes,review){
   const points=new Map(),exits=new Map(),offers=[];
   function mark(p,stop){
    const key=p.join();
@@ -589,8 +589,771 @@
     observe({start,ramp:ramp.map(curve),from:curve(walk(main).edges[0]),other:curve(walk(branch).edges[0])});
    }
   }
+  if(review) easeForks(paths,stops,oneWay,field,wet,review.inspect,
+   {flip,round,angle,delta,entry,exit,at,walk,land,crossing,grid,index,crosses,cells});
  }
- const api={survey,fit,share};
+ // Work on the actual visible forks, including the new junctions left by
+ // sharing a bridge. An XY crossing alone never creates a turning movement.
+ function easeForks(paths,stops,oneWay,field,wet,review,tools){
+  const {flip,round,angle,delta,entry,exit,at,walk,land,crossing,grid,index,crosses}=tools;
+  const rad=Math.PI/180,turn=(a,b)=>Math.abs(delta(a,b));
+  const nodes=new Map(),pinned=new Set(),fans=new Map(),runs=[];
+  grid.clear();
+  for(const e of oneWay){
+   index(e);
+   pinned.add(e.a.join());pinned.add(e.b.join());
+  }
+  for(const path of paths){
+   const edges=path.runs.flatMap(r=>r.edges);
+   path.edges=edges;
+   for(let i=0;i<edges.length;i++){
+    const e=edges[i];
+    index(e);
+    e.start=e.a.join();e.end=e.b.join();
+    for(const k of [e.start,e.end])nodes.set(k,(nodes.get(k)||0)+1);
+    if(!i||edges[i-1].end!==e.start)pinned.add(e.start);
+    if(!edges[i+1]||edges[i+1].a.join()!==e.end)pinned.add(e.end);
+   }
+  }
+  for(const path of paths){
+   path.runs=[];
+   const {edges}=path;
+   for(let i=0,j=0;j<edges.length;j++){
+    const start=edges[i].start,end=edges[j].end;
+    if(nodes.get(end)===2&&!pinned.has(end))continue;
+    const run={edges:edges.slice(i,j+1),cuts:[null,null]};
+    i=j+1;
+    runs.push(run);
+    path.runs.push(run);
+    if(start===end)continue;
+    for(const key of [start,end]){
+     if(nodes.get(key)<3)continue;
+     const reverse=key===end;
+     const heading=reverse?exit(edges[j])+Math.PI:entry(run.edges[0]);
+     if(!fans.has(key))fans.set(key,[]);
+     fans.get(key).push({reverse,heading,run});
+    }
+   }
+  }
+  const first=arm=>walk(arm).edges[0];
+  const open=(arm,n)=>{
+   const [here,there]=arm.reverse?[1,0]:[0,1];
+   return !arm.run.cuts[here]&&n+(arm.run.cuts[there]?.n||0)<=arm.run.edges.length;
+  };
+  // Split the original curve at an interior station (de Casteljau).
+  // Both halves keep the same line of travel, even on a sparse survey.
+  function station(arm,s){
+   const {edges,knots}=walk(arm);
+   const n=knots.findIndex(v=>v>=s);
+   if(n<1||!open(arm,n)||knots.at(-1)-s<.45)return;
+   const e=edges[n-1],t=(s-knots[n-1])/(knots[n]-knots[n-1]);
+   const p=round(at(e,t));
+   if(distance(p,e.a)<.16||distance(p,e.b)<.16||wet(...p)||nodes.has(p.join()))return;
+   const u={a:e.a,c:e.c&&round(mix(e.a,e.c,t)),b:p};
+   const v={a:p,c:e.c&&round(mix(e.c,e.b,t)),b:e.b};
+   if(turn(exit(u),entry(v))>1.5*rad)return;
+   return {arm,n,p,heading:entry(v),edges:[...edges.slice(0,n-1),u,v]};
+  }
+  // Two quadratic arcs with a common tangent. Keep forward progress on
+  // both halves, including when the old approach was almost perpendicular.
+  function arc(p,h,q,tail){
+   const length=distance(p,q),axis=angle(p,q);
+   if(length<1.6||turn(axis,h)>67*rad||turn(tail,axis)>55*rad)return;
+   const shift=(a,b,t)=>round([a[0]+Math.cos(b)*t,a[1]+Math.sin(b)*t]);
+   const c=shift(p,h,length*.255),d=shift(q,tail,-length*.24);
+   const m=round(mix(c,d,.5)),middle=angle(c,d);
+   if(turn(h,middle)>80*rad||turn(tail,middle)>64*rad)return;
+   return [{a:p,c,b:m},{a:m,c:d,b:q}];
+  }
+  function connector(arm,p,h,s,n){
+   const {edges,knots,samples}=walk(arm),end=knots[n];
+   const q=edges[n-1].b;
+   const tail=n<edges.length?entry(edges[n]):exit(edges[n-1]);
+   const ramp=arc(p,h,q,tail);
+   if(!ramp)return;
+   const count=Math.ceil((end-s)*9);
+   for(let i=0;i<=count;i++){
+    const t=i/count,x=t<.5?at(ramp[0],2*t):at(ramp[1],2*t-1);
+    // The first part of an upstream take-off still follows the main road.
+    const y=samples[Math.min(samples.length-1,Math.round((s+(end-s)*t)*4))];
+    if(!y||distance(x,y)>3.6||field.cost(x)>field.cost(y)+1.15||!land(x,y))return;
+   }
+   const removed=new Set(arm.reverse?arm.run.edges.slice(-n):arm.run.edges.slice(0,n));
+   if(crosses(ramp,removed))return;
+   return {arm,n,edges:ramp,removed};
+  }
+  function separated(left,right){
+   const ends=edges=>walk({run:{edges}}).samples;
+   const a=ends(left),b=ends(right);
+   if(Math.min(a.length,b.length)<=15)return true;
+   for(let i=15;i>=1;i--)if(distance(a[i],b[i])>Math.min(2.02,.25+.45*i/4))return true;
+   return false;
+  }
+  const onward=c=>[...c.edges,...walk(c.arm).edges.slice(c.n)];
+  function commit(kind,main,branch,host,changes){
+   const start=first(main).a;
+   const changeset=host?[host,...changes]:changes;
+   for(const c of changeset){
+    c.arm.run.cuts[+c.arm.reverse]=c;
+    for(const e of c.edges)index(e);
+   }
+   stops.add(start.join());
+   if(review){
+    const clean=({a,c,b})=>({a,c,b});
+    review({kind,start,from:clean(first(main)),other:clean(first(branch)),
+      ramps:changes.map(r=>r.edges.map(clean))});
+   }
+  }
+  // A close pair may end at a short arm or at a bridge. Search from
+  // the far end back, without passing the next fork or skipping a bank.
+  function extend(main,arm,reach){
+   const {edges,knots,samples}=walk(arm);
+   for(let s=reach;s>=1.4;s-=.375){
+    const host=station(main,s);
+    if(!host||!land(host.p,samples[Math.round(s*4)]))continue;
+    for(let n=1;n<knots.length;n++){
+     const end=knots[n];
+     if(end<s+1.7)continue;
+     if(end>s+8||!open(arm,n))break;
+     const gap=delta(angle(host.p,edges[n-1].b),host.heading);
+     const h=host.heading+Math.sign(gap)*Math.min(Math.abs(gap)+5*rad,23*rad);
+     const branch=connector(arm,host.p,h,s,n);
+     if(!branch)continue;
+     const saved=end-branch.edges.reduce((len,e)=>len+distance(e.a,e.c)+distance(e.c,e.b),0);
+     if(saved<1)continue;
+     return {main,arm,host,branch,saved};
+    }
+   }
+  }
+  // Two angled roads can cross the same narrow stream at slightly
+  // different stations. Match wet samples across the stream itself. A
+  // sliver of dry land in between disqualifies the shared crossing.
+  function offsetFord(x,y,k,n){
+   if(!k)return k;
+   const left=[],right=[];
+   for(let j=k;j<n&&j-k<22;j++){
+    const a=x[j],b=y[j];
+    if(distance(a,b)>1.55)break;
+    const l=wet(...a),r=wet(...b);
+    if(!l&&!r&&land(a,b)){
+     if(!left.length||!right.length)return k;
+     for(let t=0;t<=8;t++){
+      const p=left[Math.round(t*(left.length-1)/8)],q=right[Math.round(t*(right.length-1)/8)];
+      if(distance(p,q)>1.7||![.15,.3,.5,.7,.85].every(u=>wet(...mix(p,q,u))))return k;
+     }
+     return j+1;
+    }
+    if(l)left.push(a);
+    if(r)right.push(b);
+   }
+   return k;
+  }
+  const close=[],wide=[];
+  for(const [key,arms] of fans){
+   if(arms.length<3)continue;
+   let smallest=Infinity;
+   const pairs=[];
+   for(let i=0;i<arms.length;i++)for(let j=i+1;j<arms.length;j++){
+    const a=arms[i],b=arms[j],gap=turn(a.heading,b.heading);
+    pairs.push({a,b,gap});
+    smallest=Math.min(smallest,gap);
+    if(gap>48*rad)continue;
+    const x=walk(a).samples,y=walk(b).samples,limit=Math.min(x.length,y.length,144);
+    let n=0;
+    while(n<limit&&distance(x[n],y[n])<=Math.min(2,.25+.45*n/4))n++;
+    if(n<15)continue;
+    let k=0;
+    while(k<n){
+     if(land(x[k],y[k])){k++;continue}
+     let next=crossing(x,y,k,n);
+     if(next===k)next=offsetFord(x,y,k,n);
+     if(next===k)break;
+     k=next;
+    }
+    close.push({a,b,reach:(k-1)/4});
+   }
+   if(smallest>32*rad)wide.push({key,arms,pairs:pairs.sort((a,b)=>a.gap-b.gap)});
+  }
+  for(const {a,b,reach} of close.sort((a,b)=>b.reach-a.reach)){
+   if(reach<1.4||!open(a,1)||!open(b,1))continue;
+   const x=extend(a,b,reach),y=extend(b,a,reach);
+   const best=!y||x&&x.saved>=y.saved?x:y;
+   if(best)commit('share',best.main,best.arm,best.host,[best.branch]);
+  }
+
+  // Choose a through direction near the bisector of the two outgoing
+  // legs. Never turn an unrelated through crossing into a common road.
+  function options(arm,min,max,target){
+   const {knots}=walk(arm);
+   const choices=[];
+   for(let n=1;n<knots.length;n++){
+    if(knots[n]>max||!open(arm,n))break;
+    if(knots[n]>=min)choices.push(n);
+   }
+   return choices.sort((i,j)=>Math.abs(knots[i]-target)-Math.abs(knots[j]-target));
+  }
+  function takeoff(main,arm,beyond){
+   // Peel away before a T. The other two arms must already form a
+   // continuous trunk at the old fork, since both stay in place.
+   const direction=Math.sign(delta(arm.heading,main.heading+Math.PI));
+   for(const s of [2.65,2.1,1.5,1.1]){
+    const host=station(main,s);
+    if(!host||turn(main.heading,host.heading)>18*rad)continue;
+    const along=walk(main).samples;
+    let dry=true;
+    for(let i=0;i<=s*4;i++)if(wet(...along[i])){dry=false;break}
+    if(!dry)continue;
+    const h=host.heading+Math.PI+direction*22*rad;
+    for(const n of options(arm,2.5,7,4.75)){
+     const link=connector(arm,host.p,h,0,n);
+     if(link&&separated(onward(link),[...flip(host.edges.slice(0,-1)),...walk(beyond).edges]))return {host,link};
+    }
+   }
+  }
+  function ease(arm,h){
+   const p=first(arm).a;
+   for(const n of options(arm,1.7,7.5,4.8)){
+    const link=connector(arm,p,h,0,n);
+    if(link)return link;
+   }
+  }
+  function smooth({arms,pairs}){
+   const p=first(arms[0]).a;
+   if(wet(...p)||arms.some(a=>!open(a,1)))return;
+   for(const {a,b,gap} of pairs){
+    if(gap>122*rad)break;
+    for(const [main,arm] of [[a,b],[b,a]]){
+     const incoming=arms.find(v=>v!==main&&v!==arm&&turn(v.heading,main.heading+Math.PI)<23*rad);
+     if(!incoming||gap<52*rad)continue;
+     const result=takeoff(incoming,arm,main);
+     if(result)return commit('early',incoming,arm,result.host,[result.link]);
+    }
+    // At a Y, keep the junction pinned, fair both sides if necessary.
+    const side=Math.sign(delta(b.heading,a.heading));
+    const centre=a.heading+side*gap/2;
+    const back=arms.find(v=>v!==a&&v!==b&&turn(v.heading+Math.PI,centre)<33*rad);
+    if(back&&arms.length===3&&gap>=50*rad){
+     const axis=centre+Math.max(-10*rad,Math.min(10*rad,delta(back.heading+Math.PI,centre)));
+     const one=ease(a,axis-side*11.5*rad);
+     const two=one&&ease(b,axis+side*11.5*rad);
+     if(two&&separated(onward(one),onward(two))){
+      // Check the two new branches against one another before publishing either.
+      const previous=grid;
+      const scratch=new Map();
+      for(const e of one.edges)for(const k of tools.cells(e)){
+       if(!scratch.has(k))scratch.set(k,previous.get(k));
+       previous.set(k,[...(previous.get(k)||[]),e]);
+      }
+      const blocked=crosses(two.edges,two.removed);
+      for(const [k,v] of scratch)if(v)previous.set(k,v);else previous.delete(k);
+      if(!blocked)return commit('fan',a,b,null,[one,two]);
+     }
+    }
+    for(const [main,arm] of [[a,b],[b,a]]){
+     const heading=main.heading+Math.sign(delta(arm.heading,main.heading))*23*rad;
+     const link=ease(arm,heading);
+     if(link&&separated(onward(link),walk(main).edges))return commit('ease',main,arm,null,[link]);
+    }
+   }
+  }
+  for(const fork of wide)smooth(fork);
+
+  for(const {cuts:[head,tail],edges} of runs){
+   if(tail)edges.splice(edges.length-tail.n,tail.n,...flip(tail.edges));
+   if(head)edges.splice(0,head.n,...head.edges);
+  }
+ }
+ // The simulation still needs the entire trip to the boat. Stop the ink at
+ // the bank before measuring decks, so it cannot leave a bridge in midstream.
+ function landings(trails,wet,{cities,water,shared,inspect,original,directed}){
+  const links=new Map(),ports=new Set(),towns=new Set(cities.map(p=>p.join()));
+  const side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+  const round=p=>p.map(x=>+x.toFixed(3));
+  const pos=({a,c,b},t)=>c?mix(mix(a,c,t),mix(c,b,t),t):mix(a,b,t);
+  const orient=(e,reverse)=>reverse?{a:e.b,b:e.a,c:e.c}:e;
+  for(const d of water)for(const [,x,y] of d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g))ports.add([+x,+y].join());
+  const parts=trails.map((d,i)=>{
+   let a;
+   const list=[];
+   for(const [,cmd,args] of d.matchAll(/([MLQ])([^MLQ]+)/g)){
+    const values=args.split(' ').map(Number),b=values.slice(-2);
+    if(cmd!=='M'){
+     const e={a,b,c:cmd==='Q'?values.slice(0,2):null,i};
+     list.push(e);
+     for(const p of [a,b]){
+      const key=p.join();
+      if(!links.has(key))links.set(key,[]);
+      links.get(key).push(e);
+     }
+    }
+    a=b;
+   }
+   return list;
+  });
+  const changed=new Set();
+  function cut(e){e.removed=true;changed.add(e.i)}
+  function report(kind,start,end){
+   if(inspect)inspect({kind,start,end});
+  }
+  function bank(path){
+   const start=path[0].a;
+   if(!wet(...start))return;
+   for(const {e,reverse} of path){
+    const edge=orient(e,reverse);
+    const n=Math.ceil((edge.c?distance(edge.a,edge.c)+distance(edge.c,edge.b):distance(edge.a,edge.b))*16);
+    for(let i=1;i<=n;i++){
+     const t=i/n,p=round(pos(edge,t));
+     if(wet(...p))continue;
+     // Split at the first dry sample and retain the original landward arc.
+     changed.add(e.i);
+     if(distance(p,edge.b)<.06){cut(e);report('bank',start,edge.b);return}
+     if(e.c)e.c=round(mix(e.c,edge.b,t));
+     if(reverse)e.b=p;else e.a=p;
+     report('bank',start,p);
+     return;
+    }
+    cut(e);
+   }
+   report('bank',start,path.at(-1).b);
+  }
+  // A declared shared approach can overshoot the rendered trunk when the
+  // valley fitter shifts it. Require a real intersection, not proximity.
+  function rejoin(path){
+   const skipped=new Set(path.map(r=>r.e)),start=path[0].a;
+   const near=[];
+   for(const [key,rows] of links){
+    if(rows.length!==2||skipped.has(rows[0])||skipped.has(rows[1]))continue;
+    const p=key.split(',').map(Number);
+    if(distance(start,p)<=13)near.push(p);
+   }
+   const hit=path.findIndex(({a,b})=>near.some(p=>links.get(p.join()).some(e=>
+    side(a,b,e.a)*side(a,b,e.b)<0&&side(e.a,e.b,a)*side(e.a,e.b,b)<0)));
+   if(hit<0)return;
+   const pivot=path[hit].b;
+   const hosts=near.filter(p=>distance(p,pivot)<4.2&&!wet(...p));
+   hosts.sort((a,b)=>Math.abs(distance(a,pivot)-2.6)-Math.abs(distance(b,pivot)-2.6));
+   for(const p of hosts){
+    for(let j=hit+1;j<path.length;j++){
+     const {b:q,e,reverse}=path[j],len=distance(p,q);
+     if(distance(pivot,q)<3||len<3)continue;
+     if(len>8)break;
+     const other=orient(e,reverse),tangent=other.c||other.a;
+     const axis=Math.atan2(q[1]-p[1],q[0]-p[0]);
+     for(const host of links.get(p.join())){
+      const h=orient(host,host.b.join()===p.join()),to=h.c||h.b;
+      const angle=Math.atan2(to[1]-p[1],to[0]-p[0]);
+      const gap=Math.atan2(Math.sin(axis-angle),Math.cos(axis-angle));
+      if(Math.abs(gap)>1.23)continue;
+      const turn=angle+Math.sign(gap)*Math.min(.39,Math.abs(gap));
+      const c=round([p[0]+Math.cos(turn)*len*.28,p[1]+Math.sin(turn)*len*.28]);
+      const d=round(mix(q,tangent,len*.24/distance(q,tangent))),m=round(mix(c,d,.5));
+      const arc=[{a:p,c,b:m},{a:m,c:d,b:q}];
+      if(arc.some(edge=>Array.from({length:49},(_,k)=>pos(edge,k/48)).some(v=>wet(...v))))continue;
+      for(const row of path.slice(0,j))cut(row.e);
+      changed.add(e.i);
+      e.replace=reverse?arc.reverse().map(t=>orient(t,true)):arc;
+      report('junction',start,p);
+      return;
+     }
+    }
+   }
+  }
+  for(const [key,rows] of links){
+   if(rows.length!==1||towns.has(key)||rows[0].removed||directed.has(rows[0].i))continue;
+   const path=[];
+   let end=key,e=rows[0];
+   while(e){
+    const reverse=e.b.join()===end,{a,b}=orient(e,reverse);
+    path.push({e,a,b,reverse});
+    end=b.join();
+    const next=links.get(end);
+    if(next.length!==2||towns.has(end)||ports.has(end))break;
+    e=next[0]===e?next[1]:next[0];
+   }
+   if(ports.has(key))bank(path);
+   else if(shared.has(rows[0].i))rejoin(path);
+   else if(towns.size&&original.has(key.replace(',',' '))&&links.get(end).length>=3&&path.length<=6){
+    // A redundant end left after both parallel arms joined another
+    // street. Only remove the old twig as far as its first live fork.
+    const length=path.reduce((sum,row)=>sum+distance(row.a,row.b),0);
+    if(length>6)continue;
+    for(const row of path)cut(row.e);
+    report('twig',path[0].a,path.at(-1).b);
+   }
+  }
+  return trails.map((d,i)=>{
+   if(!changed.has(i))return d;
+   let ink='',end;
+   for(const edge of parts[i]){
+    if(edge.removed)continue;
+    for(const e of edge.replace||[edge]){
+     const a=pair(e.a),b=pair(e.b);
+     if(a!==end)ink+='M'+a;
+     ink+=e.c?'Q'+pair(e.c)+' '+b:'L'+b;
+     end=b;
+    }
+   }
+   return ink||d.split(/[LQ]/,1)[0];
+  });
+ }
+ // The seat and the small castle can be on different patches of ground.
+ // Route the last few units to the visible gate using only the existing
+ // approach network of this town. Do not invent links between two towns.
+ function gates(trails,wet,field,{sites,directed,inspect}){
+  const links=new Map(),grid=new Map(),roads=trails.slice();
+  const sample=(a,c,b,t)=>c?mix(mix(a,c,t),mix(c,b,t),t):mix(a,b,t);
+  const round=p=>p.map(n=>+n.toFixed(3));
+  const dir=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
+  const side=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+  function cells(a,b,c,visit){
+   for(let x=Math.floor(Math.min(a[0],b[0],c[0])/8);x<=Math.max(a[0],b[0],c[0])/8;x++)
+    for(let y=Math.floor(Math.min(a[1],b[1],c[1])/8);y<=Math.max(a[1],b[1],c[1])/8;y++)
+     visit(x+y*1024);
+  }
+  function add(a,c,b,i,newStreet){
+   const e={a,c,b};
+   cells(a,b,c||a,k=>{
+    if(!grid.has(k))grid.set(k,[]);
+    grid.get(k).push(e);
+   });
+   if(newStreet||directed.has(i))return;
+   for(const [p,q] of [[a,b],[b,a]]){
+    const k=p.join();
+    if(!links.has(k))links.set(k,[]);
+    links.get(k).push({p,q,c,i});
+   }
+  }
+  for(const [i,d] of trails.entries()){
+   let a;
+   for(const [,op,args] of d.matchAll(/([MLQ])([^MLQ]+)/g)){
+    const v=args.split(' ').map(Number),b=v.slice(-2);
+    if(op!=='M')add(a,op==='Q'?v.slice(0,2):null,b,i);
+    a=b;
+   }
+  }
+  function poly(e){
+   if(!e.poly)e.poly=e.c?Array.from({length:17},(_,j)=>sample(e.a,e.c,e.b,j/16)):[e.a,e.b];
+   return e.poly;
+  }
+  const roots=new Set(sites.map(([p])=>p.join()));
+  for(const [origin,goal] of sites){
+   const key=origin.join(),offset=distance(origin,goal);
+   if(offset<=1.5||!links.has(key))continue;
+   const seen=new Set([key]),queue=[key],candidates=[],obstacles=new Set();
+   let nearest=offset;
+   for(const node of queue){
+    const arms=links.get(node),p=arms[0].p,d=distance(p,goal);
+    nearest=Math.min(nearest,d);
+    if(nearest<=1.5)break;
+    if(d<offset+5&&!wet(...p))candidates.push({arms,p,d});
+    for(const {q,c} of arms){
+     for(let j=1;j<8;j++)nearest=Math.min(nearest,distance(sample(p,c,q,j/8),goal));
+     const k=q.join();
+     if(!seen.has(k)&&!roots.has(k)&&distance(origin,q)<offset+6){
+      seen.add(k);queue.push(k);
+     }
+    }
+   }
+   if(nearest<=1.5)continue;
+   const r=offset+6;
+   cells([goal[0]-r,goal[1]-r],[goal[0]+r,goal[1]+r],goal,k=>{
+    for(const e of grid.get(k)||[])obstacles.add(e);
+   });
+   const lines=[];
+   for(const e of obstacles){
+    const pts=poly(e);
+    for(let j=1;j<pts.length;j++){
+     const a=pts[j-1],b=pts[j];
+     if(distance(a,goal)<r+2)lines.push({a,b,x0:Math.min(a[0],b[0]),x1:Math.max(a[0],b[0]),y0:Math.min(a[1],b[1]),y1:Math.max(a[1],b[1])});
+    }
+   }
+   let best;
+   for(const {arms,p,d} of candidates.sort((a,b)=>a.d-b.d)){
+    if(best&&d>=best.score)break;
+    const axis=dir(p,goal);
+    for(const {c,q,i} of arms){
+     const heading=dir(p,c||q),gap=Math.atan2(Math.sin(axis-heading),Math.cos(axis-heading));
+     if(Math.abs(gap)>1.9&&arms.length>1)continue;
+     const angle=arms.length===1?axis:heading+Math.sign(gap)*.4;
+     for(const weight of [.35,.55,.21]){
+      const ctrl=round([p[0]+d*weight*Math.cos(angle),p[1]+d*weight*Math.sin(angle)]);
+      if(Math.abs(Math.atan2(Math.sin(dir(ctrl,goal)-angle),Math.cos(dir(ctrl,goal)-angle)))>1.41)continue;
+      const n=Math.max(16,Math.ceil(d*8));
+      let score=d+.36*Math.abs(gap),cross=false;
+      if(best&&score>=best.score)continue;
+      for(let j=1;j<=n;j++){
+       const t=sample(p,ctrl,goal,j/n);
+       score+=(field.cost(t)*.11+(wet(...t)?11:0))*d/n;
+       if(best&&score>=best.score){cross=true;break}
+      }
+      if(cross)continue;
+      const x0=Math.min(p[0],ctrl[0],goal[0]),x1=Math.max(p[0],ctrl[0],goal[0]);
+      const y0=Math.min(p[1],ctrl[1],goal[1]),y1=Math.max(p[1],ctrl[1],goal[1]);
+      const curve=poly({a:p,b:goal,c:ctrl});
+      for(const l of lines){
+       if(l.x0>x1||l.x1<x0||l.y0>y1||l.y1<y0)continue;
+       const {a,b}=l;
+       for(let k=1;k<curve.length;k++){
+        const u=curve[k-1],v=curve[k];
+        if(side(a,b,u)*side(a,b,v)<-1e-15&&side(u,v,a)*side(u,v,b)<-1e-15){cross=true;break}
+       }
+       if(cross)break;
+      }
+      if(!cross)best={p,ctrl,i,score};
+     }
+    }
+   }
+   if(!best){
+    // A returning trunk can already run under the opposite wall.
+    for(const {a,b} of lines){
+     const dx=b[0]-a[0],dy=b[1]-a[1];
+     const t=Math.max(0,Math.min(1,((goal[0]-a[0])*dx+(goal[1]-a[1])*dy)/(dx*dx+dy*dy||1)));
+     nearest=Math.min(nearest,distance(mix(a,b,t),goal));
+    }
+    if(nearest>1.5&&inspect)inspect({kind:'unmet',start:origin,end:goal,nearest});
+    continue;
+   }
+   const {p,ctrl,i}=best;
+   roads[i]+='M'+pair(p)+'Q'+pair(ctrl)+' '+pair(goal);
+   add(p,ctrl,goal,i,true);
+   if(inspect)inspect({kind:'gate',start:origin,end:goal,p,ctrl});
+  }
+  return roads;
+ }
+ // Treat visible castles as the only destinations. A dry port, an old seat
+ // or a loop reached via a single fork is not a second destination.
+ function cityRoads(trails,wet,field,{sites,directed,inspect}){
+  if(!sites.length)return trails;
+  const vertices=new Map(),near=new Map(),edges=[],towns=[];
+  function node(p){
+   const key=p.join();
+   if(vertices.has(key))return vertices.get(key);
+   const v={p,adj:[],degree:0};
+   vertices.set(key,v);
+   const cell=Math.floor(p[0]/8)+1024*Math.floor(p[1]/8);
+   if(!near.has(cell))near.set(cell,[]);
+   near.get(cell).push(v);
+   return v;
+  }
+  const parts=trails.map((d,i)=>{
+   const path=[];
+   let a;
+   for(const [,op,args] of d.matchAll(/([MLQ])([^MLQ]+)/g)){
+    const v=args.split(' ').map(Number),b=node(v.slice(-2));
+    if(op!=='M'){
+     const e={a,b,c:op==='Q'?v.slice(0,2):null,i};
+     edges.push(e);path.push(e);a.adj.push(e);b.adj.push(e);
+    }
+    a=b;
+   }
+   return path;
+  });
+  function nearby(p,r,visit){
+   for(let x=Math.floor((p[0]-r)/8);x<=Math.floor((p[0]+r)/8);x++)
+    for(let y=Math.floor((p[1]-r)/8);y<=Math.floor((p[1]+r)/8);y++)
+     for(const v of near.get(x+1024*y)||[])visit(v);
+  }
+  // A gate can be over a bend between samples. Subdivide that curve
+  // without moving the underlying route or joining a geometric crossing.
+  const round=p=>p.map(x=>+x.toFixed(3));
+  function gate(p){
+   let closest,limit=1.501;
+   nearby(p,2,v=>{
+    const d=distance(p,v.p);
+    if(v.adj.length&&d<limit){closest=v;limit=d}
+   });
+   if(closest)return closest;
+   let edge,t,point;
+   nearby(p,6,v=>{
+    for(const e of v.adj){
+     const a=e.a.p,b=e.b.p;
+     for(let j=1;j<32;j++){
+      const f=j/32,q=e.c?mix(mix(a,e.c,f),mix(e.c,b,f),f):mix(a,b,f),d=distance(p,q);
+      if(d<limit){edge=e;t=f;point=q;limit=d}
+     }
+    }
+   });
+   if(!edge)return;
+   const {a,b,c,i}=edge;
+   const v=node(round(point));
+   if(v===a||v===b)return v;
+   const next={a:v,b,c:c&&round(mix(c,b.p,t)),i};
+   edge.b=v;
+   if(c)edge.c=round(mix(a.p,c,t));
+   b.adj[b.adj.indexOf(edge)]=next;
+   v.adj.push(edge,next);edges.push(next);
+   parts[i].splice(parts[i].indexOf(edge)+1,0,next);
+   edge.split=true;
+   return v;
+  }
+  for(const [origin,p] of sites){
+   const closest=gate(p);
+   if(!closest)continue;
+   closest.town=true;
+   towns.push(closest);
+   if(distance(origin,p)>1.5)nearby(origin,12,v=>{
+    if(distance(v.p,origin)<12)v.moved=true;
+   });
+   if(inspect)inspect({kind:'terminal',start:origin,end:closest.p});
+  }
+  const other=(e,v)=>e.a===v?e.b:e.a;
+  // Add a virtual root linked to every castle. Only its biconnected block
+  // lies on simple paths between distinct towns. Iterative DFS avoids a
+  // recursive walk through thousands of sampled bends on a world board.
+  function trace(){
+   let serial=0;
+   for(const start of towns){
+    if(start.order)continue;
+    const stack=[start],order=[];
+    while(stack.length){
+     const v=stack.at(-1);
+     if(!v.order){
+      v.order=++serial;v.low=v.town?0:serial;v.next=0;
+      order.push(v);
+     }
+     const e=v.adj[v.next++];
+     if(!e){
+      stack.pop();
+      if(v.parent)v.parent.low=Math.min(v.parent.low,v.low);
+     }else if(e.keep!==false&&e!==v.via){
+      const w=other(e,v);
+      if(w.order)v.low=Math.min(v.low,w.order);
+      else{w.parent=v;w.via=e;stack.push(w)}
+     }
+    }
+    for(const v of order)v.live=!v.parent||v.parent.live&&v.low<v.parent.order;
+   }
+   for(const e of edges)e.keep=e.keep!==false&&!!(e.a.live&&e.b.live);
+  }
+  trace();
+  for(const e of edges)if(e.keep){e.a.degree++;e.b.degree++}
+  // Collapse bends into arms before looking for short duplicate corridors.
+  // Compare real terrain and crossings, never trade a bridge for a long detour.
+  const arms=[];
+  for(const v of vertices.values())if(v.degree&&(v.degree!==2||v.town))v.arms=[];
+  for(const v of vertices.values())if(v.arms)for(const first of v.adj){
+   if(!first.keep||first.arm)continue;
+   const arm={a:v,path:[],length:0,cost:0};
+   let e=first,w=v;
+   do{
+    e.arm=arm;arm.path.push(e);
+    w=other(e,w);
+    if(w.arms)break;
+    e=w.adj.find(t=>t.keep&&t!==e);
+   }while(e);
+   arm.b=w;
+   v.arms.push(arm);w.arms.push(arm);
+   for(const t of arm.path)arm.length+=distance(t.a.p,t.b.p);
+   if(arm.length>26||arm.path.some(t=>directed.has(t.i)))continue;
+   for(const t of arm.path){
+    const a=t.a.p,b=t.b.p,p=mix(a,b,.5),q=t.c?mix(p,t.c,.5):p;
+    arm.cost+=distance(a,b)*(1+.08*field.cost(q)+(wet(...q)?1.4:0));
+   }
+   arms.push(arm);
+  }
+  // Restrict alternatives to a local cycle near a relocated seat. Check
+  // against the remaining network each time so paired cuts cannot isolate it.
+  for(const arm of arms.sort((a,b)=>b.cost-a.cost)){
+   if(arm.a.town||arm.b.town||arm.length<3)continue;
+   if((!arm.a.moved&&!arm.b.moved)||arm.locked)continue;
+   const limit=Math.min(36,arm.length*1.65),queue=[arm.a],dist=new Map([[arm.a,0]]),via=new Map();
+   for(const v of queue){
+    if(dist.has(arm.b))break;
+    for(const t of v.arms){
+     if(t===arm||t.cut||!t.cost)continue;
+     const w=other(t,v),length=dist.get(v)+t.length;
+     if(length>limit||length>=(dist.get(w)??Infinity))continue;
+     dist.set(w,length);via.set(w,t);queue.push(w);
+    }
+   }
+   if(!dist.has(arm.b))continue;
+   // Retain the replacement corridor, including both of its end forks.
+   for(let w=arm.b;w!==arm.a;w=other(via.get(w),w))via.get(w).locked=true;
+   arm.cut=true;
+   for(const e of arm.path)e.keep=false;
+   if(inspect)inspect({kind:'bypass',start:arm.a.p,end:arm.b.p,length:arm.length,via:dist.get(arm.b)});
+  }
+  // Two nearby decks can share one crossing when their far ends already
+  // meet on dry ground. Move the other fork upstream of the retained deck.
+  function sameBank(a,b){
+   const seen=new Set([a]),queue=[[a,0]];
+   for(const [v,length] of queue){
+    if(v===b)return true;
+    if(v.town)continue;
+    for(const t of v.adj){
+     if(!t.keep||directed.has(t.i))continue;
+     const w=other(t,v),next=length+distance(v.p,w.p);
+     if(next>12||seen.has(w)||wet(...w.p)||wet(...mix(v.p,w.p,.5)))continue;
+     queue.push([w,next]);seen.add(w);
+    }
+   }
+   return false;
+  }
+  function combine(host,a,b,e,u,v){
+   if(u.town||v.town||a.town||[u,v,a].some(p=>p.adj.filter(t=>t.keep).length!==2))return;
+   const lead=u.adj.find(t=>t.keep&&t!==e),q=other(lead,u);
+   if(directed.has(lead.i)||wet(...q.p)||q===a||q.town||q.degree!==2||lead===host)return;
+   const d=distance(a.p,q.p);
+   if(d<1.8||d>4.6||!sameBank(b,v))return;
+   const arm=a.adj.find(t=>t.keep&&t!==host),heading=arm.c||other(arm,a).p;
+   const angle=(p,r)=>Math.atan2(r[1]-p[1],r[0]-p[0]);
+   const h=angle(a.p,heading),gap=angle(a.p,q.p)-h;
+   const turn=Math.atan2(Math.sin(gap),Math.cos(gap));
+   if(Math.abs(turn)>1.48)return;
+   const theta=h+Math.sign(turn)*Math.min(.39,Math.abs(turn));
+   const c=round([a.p[0]+d*.32*Math.cos(theta),a.p[1]+d*.32*Math.sin(theta)]);
+   const tail=lead.c||u.p,ctrl=round(mix(q.p,tail,d*.29/distance(q.p,tail)));
+   const m=round(mix(c,ctrl,.5));
+   if(vertices.has(m.join()))return;
+   const ceiling=Math.max(field.cost(a.p),field.cost(q.p))+1;
+   for(const [p,r,s] of [[a.p,c,m],[m,ctrl,q.p]]){
+    for(let j=0;j<=32;j++){
+     const t=j/32,x=mix(mix(p,r,t),mix(r,s,t),t);
+     if(wet(...x)||field.cost(x)>ceiling)return;
+    }
+   }
+   const mid=node(m),i=e.i;
+   e.keep=lead.keep=false;
+   for(const edge of [{a,b:mid,c,i},{a:mid,b:q,c:ctrl,i}]){
+    edge.a.adj.push(edge);edge.b.adj.push(edge);
+    edges.push(edge);parts[i].push(edge);edge.split=true;
+   }
+   if(inspect)inspect({kind:'ford',start:u.p,end:a.p,ramps:[[{a:a.p,c,b:m},{a:m,c:ctrl,b:q.p}]]});
+   return true;
+  }
+  const crossings=new Map(),used=new Set();
+  for(const e of edges){
+   const {a,b}=e;
+   if(!e.keep||e.c||(!a.moved&&!b.moved)||directed.has(e.i)||distance(a.p,b.p)<1.4)continue;
+   if(wet(...a.p)||wet(...b.p)||!wet(...mix(a.p,b.p,.5)))continue;
+   for(const [u,v] of [[a,b],[b,a]]){
+    nearby(u.p,2.3,p=>{
+     const host=crossings.get(p);
+     if(!host?.keep||!e.keep||used.has(host)||used.has(e)||distance(p.p,u.p)>2.3)return;
+     const r=other(host,p);
+     if(distance(r.p,v.p)>2.3||distance(r.p,u.p)<2.4)return;
+     if(combine(host,p,r,e,u,v)){used.add(host);used.add(e)}
+    });
+   }
+   crossings.set(a,e);crossings.set(b,e);
+  }
+  // Cutting a second loop at a neighbouring fork can expose a new tail.
+  if(used.size||arms.some(arm=>arm.cut)){
+   for(const v of vertices.values()){v.order=0;v.live=false;v.parent=v.via=null}
+   trace();
+  }
+  return parts.map((path,i)=>{
+   if(path.every(e=>e.keep&&!e.split))return trails[i];
+   let d='',last;
+   for(const {a,b,c,keep} of path)if(keep){
+    if(a!==last)d+='M'+pair(a.p);
+    d+=c?'Q'+pair(c)+' '+pair(b.p):'L'+pair(b.p);
+    last=b;
+   }
+   return d||trails[i].split(/[LQ]/,1)[0];
+  });
+ }
+ const api={survey,fit,share,landings,gates,cityRoads};
  root.GameRoadFit=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

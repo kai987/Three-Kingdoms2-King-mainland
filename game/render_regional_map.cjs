@@ -579,6 +579,7 @@ async function paint({grid, land, valleys, woodlands, riparian, levels, ridges, 
     // Carve the early Bohai shoreline on the native signed field. Both
     // views and all canal windows inherit the ordinary shelf and foam.
     for(const cell of geography.riverArt?.tidal||[])sea[cell]=1;
+    for(const cell of globalThis.GameMapExtent.isthmus)sea[cell]=0;
     const coast=field(sea,676,true),rivers=field(beds,676,false);
     const rad=Math.PI/180,s=Math.sin(projection.lat*rad),c=Math.cos(projection.lat*rad);
     const radius=projection.units*projection.radius;
