@@ -514,7 +514,9 @@
  }
  function paintTrails(svg,{roads,forks,clearance,field,layer,marked,towns,lanes,approaches}){
   const fitted=[];
-  const water=layer&&field&&root.GameBridgeFit.banks(svg.dataset.projection);
+  const delta=layer&&svg.querySelector('#d22-412')&&root.GameD22;
+  const banks=layer&&field&&root.GameBridgeFit.banks(svg.dataset.projection);
+  const water=delta&&banks?delta.banks(banks):banks;
   for(const {parts,nodes,directed} of roads.values()){
    let stroke='';
    for(const part of parts){
@@ -557,7 +559,8 @@
   }
   if(layer){
    trails.push(...approaches);
-   const spans=root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,marked,stops);
+   const spans=root.GameBridgeFit.paint(layer,svg.dataset.projection,trails,marked,stops,water||undefined);
+   if(delta&&water)delta.landings(layer,trails,water);
    return root.GameRoadside?.prepare(svg,trails,spans);
   }
  }

@@ -2,12 +2,14 @@
  * permissions, discoveries, time, cargo, transfers and canal openings. */
 'use strict';
 (function(root){
- const data=root.GameHarbourData;
- if(!data)return;
+ const baseline=root.GameHarbourData;
+ if(!baseline)return;
  const pair=p=>p.join(' ');
  // Project once per dated chart. Reverse voyages reuse the exact vertices.
  // No rendered visibility or ownership is stored in this cache.
  function register(base,wide){
+  const delta=wide&&base.epoch===20810&&root.GameD22?.enabled?root.GameD22:null;
+  const data=delta?delta.register(baseline):baseline;
   const lines=new Map(),roads=new Map();
   const project=wide?p=>p:([x,y])=>root.GameMapExtent.equalArea(72+x/26,50-y/30).map(v=>+v.toFixed(3));
   function road(key){
@@ -62,7 +64,7 @@
    if(!found.some(Boolean))return base.path(d,to);
    return parts.map((s,i)=>found[i]??base.path(s,to)).join('');
   }
-  return Object.freeze({...base,path,harbourRoad:road,
+  return Object.freeze({...base,path,harbourRoad:road,delta,
    seaPath(d,seen){
     const full=lookup(d);
     if(!full)return base.seaPath(d,seen);

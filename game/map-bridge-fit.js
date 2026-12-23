@@ -486,8 +486,8 @@
   return decks;
  }
 
- function paint(layer,projection,strokes,marked,stops){
-  const ramps=[],spans=survey(strokes,banks(projection),marked,stops,ramps);
+ function paint(layer,projection,strokes,marked,stops,water=banks(projection)){
+  const ramps=[],spans=survey(strokes,water,marked,stops,ramps);
   const line=spans.map(ps=>'M'+ps.map(pair).join('L')).join('');
   const group=layer.ownerDocument.createElementNS(layer.namespaceURI,'g');
   group.setAttribute('class','bridge-trails');

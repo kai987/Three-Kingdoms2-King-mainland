@@ -1,0 +1,5 @@
+opencv-python-headless==4.13.0.92
+scikit-image==0.25.2
+networkx==3.5
+lazy-loader==0.4
+packaging==24.2

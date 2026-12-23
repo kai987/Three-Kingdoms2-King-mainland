@@ -56,7 +56,8 @@
    const state=status===1?'excavation':cut?'canal-bed':'canal-dredged';
    if(status===1){
     lines.push(`<path class="excavation-cut" d="${d}"/>`);
-   }else if(cut){
+   }else if(cut&&!(reg.delta&&id==='historical_canal_xin')){
+    // D2-2 already includes the completed Xin bed. Keep the live work path below.
     const view=root.GameMapExtent?.active?'eqc':'laea';
     const patch=root.GameCanalArt?.[w.route]?.[view];
     if(patch){

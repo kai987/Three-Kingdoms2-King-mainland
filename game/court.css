@@ -1539,3 +1539,14 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
  }
  body:not([data-map-screen]) .map-frame:has(#map-topics) .map-study{top:5px}
 }
+#stage .map-study #delta-view{
+ color:#f3d59b;background:#06201f;border:none;font:600 15px var(--ui);
+ padding:4px;max-width:8em;min-height:29px;cursor:pointer
+}
+@container(max-width:540px){
+ #stage .map-study #delta-view{font-size:13px;min-height:24px}
+}
+#world-map:not([data-port-review]) #delta-notes{display:none}
+#world-map[data-port-review] :is(#map-names,#realm-areas,#realm-marks,.fort-standard,.land-impacts){opacity:0;pointer-events:none}
+#delta-notes text{font-family:var(--ui);font-weight:600;stroke:none}
+#delta-notes>g>g{transform-box:fill-box;transform-origin:center;scale:var(--pin-size,1)}
