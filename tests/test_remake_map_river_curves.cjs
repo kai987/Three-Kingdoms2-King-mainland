@@ -7,7 +7,7 @@ for(const file of ['map-registration','map-geography','map-river-curves','map-ge
 const html = fs.readFileSync(__dirname+'/../game/index.html','utf8');
 assert.ok(html.indexOf('/map-river-curves.js')>0&&html.indexOf('/map-river-curves.js')<html.indexOf('/project-map.js'));
 const original=GameMapGeography.paths, curves=GameRiverCurves;
-const ports={'873 245':[1149,394.1],'932 218':[1158.3,388.2],'964 199':[1180.92,381.9]};
+const ports={'873 245':[1149,394.1],'932 218':[1158.3,388.2],'964 199':[1180.92,381.9],'995 187':[1203.9,375.6]};
 const snapshot=JSON.stringify(original);
 let scans=0;
 globalThis.GameRiverCurves=new Proxy(curves,{ownKeys(obj){scans++;return Reflect.ownKeys(obj)}});

@@ -17,6 +17,9 @@
   globalThis.GameMapRegistration?.applyDivides(grid);
   // Separate the edge of the playable marches from a real coastline.
   if(grid.cellKm2)grid.physical=decode(width,height,globalThis.GameMapGeography.land);
+  // Do not fill the former delta with district colour. The route
+  // compiler's original geography stays intact.
+  if(grid.physical)for(const p of globalThis.GameTidalCells||[])grid.physical[p]=grid.costs[p]=0;
   return grid;
  }
 

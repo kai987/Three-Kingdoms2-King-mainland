@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤壁战役 · 城池与水系核对表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081d1b;color:#f7ebd0;font:16px/1.6 system-ui,sans-serif}
+main{width:min(1090px,92%);margin:3vh auto 8vh}a{color:#edcb92;text-underline-offset:4px}
+header,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
+small,summary,output{color:#e1bb7b}h1{font:600 clamp(25px,3.5vw,38px) "Kaiti SC",serif;letter-spacing:.08em;margin:.4em 0}
+p{margin:.6em 0}details{padding:.75em 0;border-block:1px solid #735f40;margin-bottom:1.2em}summary{cursor:pointer}
+input,select{max-width:100%;border-radius:3px;background:#10332d;border:1px solid #8b7048;color:inherit;padding:.4em .8em;font:inherit}
+div{overflow:auto;max-height:65vh;margin:14px 0}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:.64em .75em;border-bottom:1px solid #31504a;text-align:left}
+th{position:sticky;top:0;background:#1b3f37;color:#eac58b;font-weight:500}
+td:nth-last-child(-n+3){text-align:right}tbody tr:hover{background:#15352e}
+td:first-child{color:#f8ce8b}td:nth-child(2){color:#c5d7ca}
+footer{color:#b9c7bb;font-size:.91em}
+</style>
+<main>
+<header><small>三国战役　·　历年治所　/　Map 3.17</small><a href="./">查看八组实机对照 ↗</a></header>
+<h1>城池与水系核对表</h1>
+<p>214 个地点中，原表 21 处疑点已有 11 处补充分期或定位依据，10 处保留原表疑注。另有 3 处采用代用点。经纬度仅供定位，城图会沿岸稍作避让。</p>
+<details open><summary>怎样看分期与异说</summary>
+<p>北海从剧县改用平寿的时间取魏太和六年，实际迁治可能更早。朱崖自 242 年起列徐闻侨治，战役仍操作岛上据点。<a href="https://www.aisixiang.com/data/189384.html">庐江</a>和<a href="https://tgaz.fudan.edu.cn/tgaz/placename/hvd_34528">江夏</a>分治时各取一个代表点。279 年十一月，吴方庐江仍用皖，晋方治六安。</p>
+<p><a href="https://shandong-chorography.org/database/b5/section/5/article/288/">东汉黄河</a>取利津东南入海，<a href="https://swj.wuhan.gov.cn/tzdt/jcss/202310/t20231030_2290375.html">汉水入江口</a>暂取鲁山北麓。<a href="https://cjournal.hep.com.cn/1000-2383/CN/1159923810020549166">云梦泽</a>以夏水、涌水和多片湖沼表现。各剧本共用这张汉末底图。</p>
+</details>
+<details><summary>赤壁全域 · 9 段桥梁方向复核</summary>
+<p>下表列出河面开阔或多水道交汇、在半径 4 处难以定向的桥段。向上下游多看一段，以半径 6 和 8 各估一次。90° 表示垂直横跨。中点和长度均按全域底图单位记录。</p>
+<div><table><thead><tr><th>邻近城池</th><th>桥面中点</th><th>桥长</th><th>最远伸上陆地</th><th>半径 6</th><th>半径 8</th></tr></thead><tbody id="crossings"></tbody></table></div>
+</details>
+<form role="search" onsubmit="return false">
+<select id="date" aria-label="剧本开局"></select>
+<input type="search" aria-label="搜索城池" placeholder="城名、治所或拼音代号">
+<select id="status" aria-label="核对范围">
+<option value="">全部地点</option><option value="原表存疑">原表存疑</option><option value="代用點">代用点</option>
+<option value="見分期考證">按剧本分期</option><option value="外圍示意">外围示意</option><option value="沿用原表定位">沿用原表</option>
+</select><output aria-live="polite"></output></form>
+<div><table><thead><tr><th>城池</th><th>定位依据</th><th>治所或参照点</th><th>东经 / 北纬</th><th>208 年原压水</th><th>208 年新压水</th><th>跨剧本最高</th></tr></thead><tbody id="locations"></tbody></table></div>
+<footer>选择剧本可切换参考位置。「未设」指战役尚未启用这个地点。前两项压水率取赤壁开局全域近景，末列取新版 30 个剧本、90 组地图中的最大值。百分比按城墙下半部与底图水色的重叠面积估算。破折号表示该开局没有建城图像。地点名采用游戏繁体，波浪号标记近似定位或年代。</footer>
+</main>
+<script>
+const rows=/*ROWS*/[];
+const $=s=>document.querySelector(s),pct=n=>n&&n!=='—'?Number(n).toFixed(2)+'%':'—';
+const dates=/*DATES*/[];
+for(const {date,label} of dates)$('#date').add(new Option(label,date));
+$('#date').value='20810';
+for(const [id,x,y,len,land,six,eight] of /*BRIDGES*/[]){
+ const tr=$('#crossings').insertRow();
+ for(const item of [rows.find(r=>r.p[0]===id)?.p[1]||id,x+' / '+y,len,land,six+'°',eight+'°'])tr.insertCell().textContent=item;
+}
+function show(){
+ const scene=dates[$('#date').selectedIndex],active=new Set(scene.active);
+
+ const q=$('input').value.trim().toLowerCase(),group=$('#status').value,body=$('#locations');
+ body.replaceChildren();
+ for(const row of rows){
+  const {p,a,alias}=row;
+  const ref=scene.seats[p[0]]||[p[3],p[9],p[10]];
+  const tag=active.has(p[0])?ref[0]:'未设';
+  if((group&&p[14]!==group)||!p.concat(alias,tag).join(' ').toLowerCase().includes(q))continue;
+  const tr=body.insertRow();
+  for(const value of [p[1],p[14],tag,tag==='未设'?'—':(+ref[1]).toFixed(2)+' / '+(+ref[2]).toFixed(2),pct(a[6]),pct(a[7]),pct(a[4])])tr.insertCell().textContent=value;
+ }
+ $('output').textContent=body.rows.length+' 处';
+}
+$('input').oninput=$('#date').onchange=$('#status').onchange=show;show();
+</script>
+</html>

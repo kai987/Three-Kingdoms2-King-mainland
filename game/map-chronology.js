@@ -1,7 +1,7 @@
-/* Map 3.15 — display survey, Chibi opening (208-10).
+/* Map 3.17 — display survey, Chibi opening (208-10).
  * Keep the itinerary graph, construction dates, costs and saves in original
  * coordinates. Both cameras derive their map from the same geographic pins.
- * See docs/verification/map-315/README.md and docs/verification/map-316/README.md for evidence, unresolved sites and period conventions. */
+ * See docs/verification/map-317/README.md for evidence, unresolved sites and period conventions. */
 'use strict';
 (function(root){
  const E=root.GameMapExtent;
@@ -18,7 +18,7 @@
   return year*100+month;
  }
  function seats(date){
-  const wei=date>=22011;
+  const wei=date>=22011,jin=date>=26512;
   // A trailing ～ indicates either an approximate time boundary or a
   // strategic representative of a divided commandery. See the source notes.
   return {
@@ -31,9 +31,11 @@
    xiangyang:['襄陽～',112.14,32.01,112.06,31.96],
    yingchuan:wei?['許昌',113.96,34.02]:['陽翟',113.47,34.16],
    danyang:date<22101?['宛陵',118.74,30.95]:['建業～',118.80,32.06],
+   // In 279-11 the playable Lujiang is still Wu's Wan, across the
+   // frontier from Jin's Lu'an. A dynasty boundary alone cannot move it.
    lujiang:date<19601?['舒～',116.91,31.21]:
     date>=20906&&date<21406?['皖（爭奪期）～',116.57,30.63]:
-    date>=28004?['六安～',116.5,31.75]:['皖～',116.57,30.63],
+    date>=28004?['舒～',116.91,31.21]:jin?['皖（吳）～',116.57,30.63]:['皖～',116.57,30.63],
    // 209-06 is the only opening giving Jiangxia to Wei. From 224 the
    // Wu seat shares Wuchang. Keep the Xia-kou garrison as the playable
    // node (the final two optional coordinates), and date the atlas seat.
@@ -48,7 +50,24 @@
    yunnan:date>=22510?['梇棟～',101.24,25.58]:['雲南縣～',100.75,25.41],
    changli:['昌黎～',121.23,41.51],
    linchuan:['臨汝～',116.36,27.98],
-   beihai:['劇～',118.81,36.73]
+   // The two gazetteer snapshots bound the transfer, not its exact year.
+   beihai:date<23201?['劇～',118.81,36.73]:['平壽～',119.07,36.62],
+   zhangwu:date>=21501&&date<25001||jin?['東平舒～',116.6219,38.6959]:['章武縣～',117.3127,38.2804],
+   yiyang_runan:wei?['西陽～',114.806,32.0565]:['弋陽～',114.9973,32.1693],
+   zangke:jin?['萬壽～',107.50,27.15]:['故且蘭～',107.7555,26.8016],
+   nanguang:[date>=23801&&date<26201?'南廣～':'南廣縣～',104.2479,28.0755],
+   gaoliang:[date>=22001?'高涼～':'高涼縣～',111.9639,22.0718],
+   anding:['臨涇～',107.34,35.36],
+   cangwu:['廣信～',111.31,23.49],
+   rinan:['西捲～',107.11,16.82],
+   // Xuwen on the mainland, with an independent island garrison. The
+   // cross-strait connection must remain usable in both directions.
+   zhuya:date>=24201?['徐聞（僑治）～',110.1565,20.2611,110.35,19.97]:['島上據點～',110.35,19.97],
+   // A campaign slot survives the withdrawal of a border administration.
+   // Never move the entire frontier to a relocated county in the interior.
+   shuofang:[date<21501?'臨戎～':date<23501?'朔方故地～':'朔方（復置）～',107.065,40.521],
+   shangjun:[date<21501?'膚施～':'上郡故地～',109.75,38.05],
+   dingxiang:[date<21501?'善無～':'定襄故地～',112.32,40.08]
   };
  }
  // Dry registration for icons on exaggerated channels or miniature islands.
@@ -131,6 +150,13 @@
    pins.set(name,asView(next));
    drifts.set(name,dist(E.fromBase(old),E.fromBase(next)));
   }
+  // The two marine legs already start at the registered Han-era
+  // estuary. Snap the harbour lookup without running a dry-road search.
+  const delta='964 199:995 187';
+  if(root.GameRiverCurves?.[delta])pins.set(pair(asView(atlas.paths[delta].at(-1))),
+   asView(root.GameRiverCurves[delta].at(-1)));
+  const outbound='995 187:1017 177',outer=root.GameWorldChart?.coast?.[outbound];
+  if(outer)pins.set(pair(asView(atlas.paths[outbound].at(-1))),asView(outer.at(-1)));
   const lookup=p=>pins.get(pair(p))??p;
   const direct=s=>pair(lookup(coords(s)));
   // A fork is shared by three or more neighbours. Never erase one while
@@ -208,7 +234,14 @@
   const chart=Object.freeze({...base,hitPolygon:adjusted.hitPolygon,regional,
    iconScale:id=>scales[id]??base.iconScale(id),
    markers:(active,point,profiles)=>base.markers(active,point,profiles,adjusted),
-   epoch:date,seat:id=>id==='jiangxia'&&records[id]?.length===5?'夏口（郡治武昌）':records[id]?.[0]||'',
+   epoch:date,seat(id){
+    const entry=records[id];
+    if(entry?.length===5){
+     if(id==='jiangxia')return '夏口（郡治武昌）';
+     if(id==='zhuya')return '島上據點（僑治徐聞）';
+    }
+    return entry?.[0]||'';
+   },
    position:c=>cities[c.id]??base.position(c),
    point:p=>lookup(base.point(pier(p))),
    path:(d,to)=>adjust(base.path(d,to)),bed:d=>adjust(base.bed(d)),

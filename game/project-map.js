@@ -131,7 +131,8 @@
  const write=pts=>'M'+pts.map(p=>p.join(' ')).join('L');
  // Replace only the displayed water geometry. Saved endpoints, cost and
  // reach IDs stay on the canonical survey. Reverse paths share every bend.
- for(const [key,pts] of Object.entries({...paths,...root.GameRiverCurves,...roads.paths,...frontier?.coast})){
+ // Register dated estuaries last so the old seaward leg cannot mask a new mouth.
+ for(const [key,pts] of Object.entries({...paths,...roads.paths,...frontier?.coast,...root.GameRiverCurves})){
   const [a,b]=key.split(':');
   drawn.set(key,write(pts));
   drawn.set(b+':'+a,write(pts.slice().reverse()));

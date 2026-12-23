@@ -4,8 +4,8 @@ from collections import defaultdict
 import numpy as np
 
 from build_geography import config, hydrography, register
-from river_curves import fit, RETRACE
-from geographic_grid import forward, inverse
+from river_curves import fit, RETRACE, read_chart
+from geographic_grid import forward, inverse, polygon
 from geographic_routes import simplify, stroke
 
 
@@ -129,13 +129,15 @@ def river_art(cache, fetch):
     rows = list(ink.courses())
     overlay = fit(rows, strokes, config('river-network'))
     lower_yellow(rows, overlay)
-    return dict(lines=rows, keep=np.flatnonzero(ink.keep & land).tolist()), overlay
+    jianghan(rows, overlay, ink.keep)
+    return dict(lines=rows, keep=np.flatnonzero(ink.keep & land).tolist(),
+                tidal=bohai()), overlay
 
 
 def lower_yellow(rows, overlay):
     """Eastern Han lower Yellow. See docs/verification/map-315/README.md.
 
-    The endpoints at Puyang and the coastal cell are physical anchors.
+    Puyang is fixed. At Lijin the last river station is also the first sea station.
     The three intermediate stops are river transfers for the existing
     cities. Spline handles describe a corridor, not excavated riverbanks.
     Equal station spacing and shared tangents keep bends continuous.
@@ -153,8 +155,8 @@ def lower_yellow(rows, overlay):
          [(1158.3,388.2), (1162.1,387.3), (1164.7,383.8), (1169.1,382.4),
           (1173.0,383.2), (1176.1,381.2)]),
         ('yellow:wei-jin-mouth', '964 199:995 187',
-         [(1180.92,381.9), (1185.7,380.3), (1188.5,376.3), (1188.4,372.1),
-          (1192.5,368.5), (1196.0,363.4), (1201.2,362.6), (1206.651,357.312)]),
+         [(1180.92,381.9), (1185.7,380.3), (1188.6,376.7), (1192.1,376.0),
+          (1195.2,377.3), (1198.4,376.7), (1200.6,375.2), (1203.9,375.6)]),
     )
     by_key = {row['key']:row for row in rows}
     guide = np.array([pt for _,_,ps in course for pt in ps])
@@ -171,8 +173,99 @@ def lower_yellow(rows, overlay):
         native = forward(line/[26,-30]+[72,50])
         if index == 0:
             native[0] = overlay[tag][0]
-        if end == len(chain)-1:
-            native[-1] = overlay[tag][-1]
         overlay[tag] = simplify(native,.035).round(3).tolist()
         index = end
     by_key['964 199:995 186']['points'] = [[x,y,0.] for x,y in line]
+    # The offshore waypoint remains identical. Only the river/sea transfer
+    # moves, with a short tidal approach into the old bay. Never draw the
+    # abandoned course all the way up to the modern delta.
+    sea = '995 187:1017 177'
+    outer = read_chart('map-geography.js')['paths'][sea][-1]
+    approach = forward(np.array([[1205.7,374.6],[1207.2,372.1],[1208.0,368.6],
+                                 [1208.6,363.7],[1208.7,357.9],[1209.1,351.8]])
+                       /[26,-30]+[72,50])
+    overlay[sea] = [overlay[tag][-1], *approach.round(3).tolist(), outer]
+
+
+def bohai():
+    """Early delta envelope, sampled on the same native grid as the coast.
+    The central shore follows the Lijin corridor. The north/east edges
+    close offshore, so neither endpoint forms a cut across dry land.
+    """
+    edge = np.array([(1181,330),(1186,348),(1191,357),(1191.8,361.6),
+                     (1194.3,364.7),(1196.9,370.2),(1200.1,371.6),
+                     (1203.3,376.4),(1208.6,378.1),(1212.9,376.7),
+                     (1217.6,378.5),(1220.1,374.8),(1223.1,372.2),
+                     (1226.4,366.1),(1233,362),(1233,337),(1214,329)])
+    cells = np.zeros((512,676),bool)
+    polygon(cells,forward(edge/[26,-30]+[72,50]),True)
+    return np.flatnonzero(cells).tolist()
+
+
+def jianghan(rows, overlay, keep):
+    """Late Han floodplain. Neither seasonal lake arms nor the Xia and
+    Yong distributaries create new military routes. See map-317 sources.
+    """
+    from scipy.interpolate import CubicSpline, PchipInterpolator
+    def channel(points):
+        knots = np.array(points)
+        s = np.r_[0.,np.linalg.norm(np.diff(knots[:,:2],axis=0),axis=1).cumsum()]
+        stations = np.unique(np.r_[s,np.arange(0,s[-1],.32)])
+        xy = CubicSpline(s,knots[:,:2],bc_type='natural')(stations)
+        width = PchipInterpolator(s,knots[:,2])(stations)
+        return np.column_stack((xy,width))
+
+    # Drop only the coarse inherited lake marks in this basin. The new
+    # lake margins go through the painter's ordinary stone and reed pass.
+    j,i = np.where(keep)
+    lon,lat = inverse(i*2+1,j*2+1)
+    old = (lon>113.05)&(lon<114.08)&(lat>30.15)&(lat<30.86)
+    keep[j[old],i[old]] = False
+    lines = {r['key']:r for r in rows}
+    han = np.array(lines['han:upper']['points'])
+    tag = '710 426:845 525'
+    lane = np.array(lines[tag]['points'])
+    # A common river and shipping station below Zhongxiang. Hold the
+    # upstream reach, keep a northerly lower Han and reach the north side
+    # of Lushan. Keep the three-way ferry exactly shared with the Yangtze.
+    start = np.linalg.norm(han[:,:2]-[1053.2,568.1],axis=1).argmin()
+    cut = np.linalg.norm(lane[:,:2]-han[start,:2],axis=1).argmin()
+    assert np.linalg.norm(lane[cut,:2]-han[start,:2]) < .05
+    mouth = lines['yangtze:hankou:wuchang']['points'][0][:2]
+    lower = channel([han[start],(1054.5,571.3,3.26),(1058.6,574.6,3.31),
+                     (1059.8,578.0,3.34),(1063.8,579.6,3.37),(1066.9,581.8,3.46),
+                     (1071.6,581.3,3.48),(1075.6,582.5,3.57),(1079.4,580.4,3.61),
+                     (1083.1,580.7,3.65),(1085.6,578.5,3.68),(1089.0,578.2,3.71),
+                     (1091.7,580.4,3.73),(1095.4,581.0,3.78),(*mouth,3.81)])
+    lines['han:upper']['points'] = np.vstack([han[:start],lower]).tolist()
+    route = np.vstack([lane[:cut,:2], lower[:,:2]])
+    lines[tag]['points'] = np.column_stack([route,np.zeros(len(route))]).tolist()
+    original = read_chart('map-geography.js')['paths'][tag]
+    projected = forward(route/[26,-30]+[72,50])
+    projected[0],projected[-1] = original[0],original[-1]
+    overlay[tag] = simplify(projected,.03).round(3).tolist()
+    # Skip the small backtrack where the old Hankou survey doubled back.
+    main = lines['Yangtze']['points']
+    k = np.linalg.norm(np.array(main)[:,:2]-mouth,axis=1).argmin()
+    assert np.linalg.norm(np.array(main[k][:2])-mouth) < .7
+    main[k][:2] = mouth
+    # Widths describe dry-season channels, pools and intermittent lagoons,
+    # not an estimate of discharge. Keep natural levees to the west and
+    # between the alternating lobes east of ancient Huarong.
+    features = {
+        'xia:huarong':[(1048.1,594.0,1.8),(1052.2,592.1,1.67),(1055.8,592.9,1.54),
+                       (1059.3,592.4,1.4),(1062.7,590.0,1.4),(1066.0,590.3,1.53),
+                       (1070.8,588.2,1.65),(1074.6,588.2,1.68),(1076.6,585.8,1.57),(1075.6,582.5,1.64)],
+        'yong:marsh':[(1049.3,600.7,1.55),(1053.4,599.8,1.53),(1056.4,598.1,1.35),
+                      (1060.5,598.9,1.3),(1064.3,597.1,1.12),(1068.1,597.7,1.2)],
+        'yunmeng:west':[(1059.3,592.4,1.1),(1061.6,594.5,2.7),(1064.6,594.1,1.55),
+                        (1067.2,596.5,3.83),(1070.0,597.3,2.4),(1072.5,596.8,1.0)],
+        'yunmeng:east':[(1074.6,588.2,1.0),(1076.2,591.7,2.5),(1079.2,592.6,4.9),
+                        (1082.4,591.7,3.8),(1084.3,594.3,5.2),(1083.7,596.9,2.5),(1086.6,599.0,1.23)],
+        'yunmeng:south':[(1066.5,603.9,1.3),(1069.8,602.7,3.85),(1073.6,601.9,2.63),
+                         (1075.9,599.6,5.66),(1079.8,598.4,3.5),(1082.7,600.9,1.86)],
+        'yunmeng:north':[(1070.4,588.4,1.2),(1071.5,590.9,2.9),(1073.0,592.6,1.6)],
+        'yunmeng:shoal':[(1061.6,600.9,.84),(1063.6,601.9,2.17),(1065.8,601.2,.73)],
+    }
+    for key,controls in features.items():
+        rows.append(dict(key=key,points=channel(controls).tolist()))

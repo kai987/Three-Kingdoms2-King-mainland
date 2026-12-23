@@ -1,0 +1,56 @@
+before {
+  cities: [
+    196,
+    '4569c48d7a6bbf36eaa05009e37946323d17270d7c6e8b4d450c21ab535d3e26'
+  ],
+  roads: [
+    278,
+    'e601fd7a22e3dc4912e95bc787cdc9e60f0bddc2a5426c174ecf60def6247515'
+  ],
+  water: [
+    138,
+    'b3589e89233d95663c6560655627f6e7a20d7fe3371c12b6b7eb32f3471093f7'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
+camera [ 'atlas', 'regional', 'local', 'atlas' ] [
+  'c51a37addb4b88852dc0bd912adf8d93bd259681d121af51af067949021ae997',
+  '7ba283ea904f2108f3d37c003e24d668e46dd15ac41e010151fbdef1f7eccd35',
+  '1647cff751e4b7e125808700f466be2840bfc031dcb4d3f7ef6ad0b11c8e31f2'
+]
+Live berths [
+  [ 920.4, 609 ],
+  [ 976.82, 569.1 ],
+  [ 1102.4, 427.5 ],
+  [ 1118.52, 427.5 ],
+  [ 1022.06, 795.3 ],
+  [ 1072.656, 806.1 ]
+]
+camera [ 'atlas', 'regional', 'local', 'atlas' ] [
+  '777e56c7c7e5ce70617037b085c85a790bf25d495e9aa35d7545a74019e27141',
+  '418c66d9cb847c9b4bd002180e251ed08774830406e4de1785e926b02844205d',
+  '49ced2e8eba16b5e3eef89ce19af281f02889e419badf1be0c2b9e4cd062d6a0'
+]
+after {
+  cities: [
+    196,
+    '08ea0d469b686d006db1b1471af22ef7bf80b17d75929911412583a9ed7044bc'
+  ],
+  roads: [
+    278,
+    '1e5a1f84d732b8ac687e74f22c02898065be106d847f0efce110e170a2fb66fb'
+  ],
+  water: [
+    138,
+    '0e4b8c1b6d014be2caaaaa1a2ffaf98d0dfaf4e0370356e9744367a2803ab4e2'
+  ],
+  bridges: [
+    410,
+    '15939e67899f0d958b2c62a4fe7016328f391e9735ceebe4cf93c31e58142be0'
+  ]
+} []
+1360 8 pairs, keyboard, reset, layout, 214 entries, search and 10 unresolved locations verified
+390 8 pairs, keyboard, reset, layout, 214 entries, search and 10 unresolved locations verified

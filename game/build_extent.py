@@ -81,6 +81,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     data = landscape(args.cache, args.fetch)
     lanes = json.dumps(data['riverLanes'], separators=(',', ':'))
-    (GAME / 'map-river-curves.js').write_text('globalThis.GameRiverCurves=' + lanes + ';\n')
+    tidal = json.dumps(data['geography']['riverArt']['tidal'], separators=(',', ':'))
+    (GAME / 'map-river-curves.js').write_text('globalThis.GameRiverCurves=' + lanes + ';\n'
+                                              'globalThis.GameTidalCells=' + tidal + ';\n')
     (args.cache / 'extent.json').write_text(json.dumps(data, separators=(',', ':')))
     print('Grid', W, H, 'coastal/river cell corrections', data['dry'])

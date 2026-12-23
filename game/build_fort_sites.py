@@ -97,6 +97,9 @@ LIMITS={
     'lean': (1186,383,1200,398), 'badong': (973,554,979,566),
     'bajun': (886,600,895,616), 'jiangyang': (856,620,869,631),
     'xiangyang': (1030,541,1043,553), 'wuchang': (1107,590,1118,601),
+    # Keep Bushan back from the edge of the bend. The reduced zoom
+    # silhouette catches the water even though the centre stays dry.
+    'yulin': (977,806,984,812),
     'chaisang': (1129,610,1146,623), 'nanjun': (1034,577,1054,589),
     'guangling': (1223,516,1243,529), 'pingyuan': (1143,375,1156,388),
 }
