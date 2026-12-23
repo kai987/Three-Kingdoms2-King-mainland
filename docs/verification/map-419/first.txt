@@ -1,0 +1,17 @@
+bank pairs and centres 48 -> 32
+Julu west bank [15, 16] combined 02/17/18
+19 qinghe-west bank [1129.466962, 386.243925] approach 69 vertices
+24 bohai bank [1159.2445, 345.100488] approach 35 vertices
+28 lu bank [1170.28615, 429.987925] approach 15 vertices
+39 yan bank [1156.76205, 297.4986] approach 8 vertices
+anping:changshan:land 128.5 -> 128.8
+julu:qinghe:land 115.5 -> 130.1
+yan:bohai:land 211.4 -> 217.4
+taishan:lu:land 81.2 -> 80.5
+fanyang:shanggu:land 127.9 -> 128.1
+liaoxi:yuyang:land 223.4 -> 223.7
+yan:yuyang:land 75.4 -> 74.9
+hejian:zhangwu:land 118.1 -> 118.5
+julu:guangping:land 118.7 -> 118.7
+wei:guangping:land 68.6 -> 69.2
+unique wet corridors 31

@@ -1,0 +1,49 @@
+bank pairs and centres 48 -> 32
+Julu west bank [15, 16] combined 02/17/18
+19 qinghe-west bank [1129.466962, 386.243925] approach 69 vertices
+24 bohai bank [1161.190375, 345.244812] approach 36 vertices
+28 lu bank [1170.28615, 429.987925] approach 15 vertices
+39 yan bank [1156.76205, 297.4986] approach 8 vertices
+anping:changshan:land 128.5 -> 128.8
+julu:qinghe:land 115.5 -> 130.1
+yan:bohai:land 211.4 -> 212.8
+taishan:lu:land 81.2 -> 80.5
+fanyang:shanggu:land 127.9 -> 128.1
+liaoxi:yuyang:land 223.4 -> 223.7
+yan:yuyang:land 75.4 -> 74.9
+hejian:zhangwu:land 118.1 -> 118.5
+julu:guangping:land 118.7 -> 118.7
+wei:guangping:land 68.6 -> 69.2
+unique wet corridors 31
+ford-01 南皮西路 [1, 22, 45] 方式待核 中 W1 S10
+ford-02 钜鹿东口 [2, 17, 18] 方式待核 中 H110 S10
+ford-03 清河北路 [3] 方式待核 中 S9 S10
+ford-04 邯郸东北 [4, 46, 48] 方式待核 低 S10 H110
+ford-05 邺北漳水 [5, 8, 16, 47] 方式待核 中 W1 S10
+ford-06 信都西北 [6] 方式待核 中 S10
+ford-07 下博方向 [7] 方式待核 低 S10
+ford-09 常山北路 [9] 方式待核 低 S10 H110
+ford-10 蓟城西南 [10, 13, 35] 方式待核 中 S13 BJ
+ford-11 内黄东路 [11] 方式待核 中 W1 S9
+ford-12 洹水方向 [12] 方式待核 低 S9 S10
+ford-14 巨马水沿线 [14] 方式待核 低 S12
+ford-15 济南接港路 [15, 42] 接港路待核 中 S8
+ford-19 清河西港 [19] 港侧拟渡 高 H9 S9
+ford-20 河间东口 [20, 43] 接港路待核 中 S10
+ford-21 河间东汊 [21, 44] 方式待核 低 S10 S11
+ford-23 燕南平原 [23] 方式待核 中 W1 S14
+ford-24 浮阳沿岸 [24] 港侧拟渡 中 S9 S10 W1
+ford-25 文安方向 [25] 方式待核 低 S11 S12
+ford-26 沂水北路 [26, 33] 方式待核 中 S25
+ford-27 鲁城西路 [27] 方式待核 低 S25
+ford-28 鲁港北岸 [28] 港侧拟渡 中 H110 S25
+ford-29 辽西滨海道 [29, 36] 方式待核 高 W1 S14
+ford-30 临济方向 [30, 31] 方式待核 中 S8
+ford-32 开阳东路 [32] 方式待核 低 S25 S26
+ford-34 上谷西路 [34] 方式待核 低 S13
+ford-37 上谷东路西汊 [37] 方式待核 低 S13 S14
+ford-38 上谷东路东汊 [38] 方式待核 低 S14
+ford-39 燕郡港东岸 [39] 港侧拟渡 中 W1 S13 S14
+ford-40 渔阳西南 [40] 方式待核 低 S14
+ford-41 卢龙道渡濡水 [41] 渡水走廊 高 W1 S14
+split segments 116 shared 60 features 158

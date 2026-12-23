@@ -26,6 +26,35 @@ async function audit(browser,touch){
  assert.match(await page.innerText('#reading'),/坡度/);
  const revised=await page.isVisible('#delta');
  const coastal=await page.isVisible('[data-id="bohai-sea"]');
+ const survey=await page.isVisible('#review-link');
+ if(process.env.REQUIRE_419)assert(survey);
+ if(survey){
+  await click('#review-link');await go('crossings');
+  assert.equal(await page.locator('#review-list button').count(),31);
+  assert.equal(await page.evaluate(()=>pins.filter(p=>p[1].startsWith('ford-')).length),31);
+  assert.equal(await page.inputValue('#item'),'crossings');
+  await click('#review-list button:has-text("钜鹿东口")');await go('ford-02');
+  assert.equal(await page.locator('.review-roads button').count(),3);
+  await click('#related button:has-text("下一处")');await go('ford-03');
+  await page.fill('#search','界桥');await click('#locate');await go('ford-19');
+  assert.match(await page.innerText('#record'),/初平三年/);
+  assert.equal(await page.locator('#record a').count(),2);
+  const modes=new Set();
+  for(const mode of ['old','new','both']){
+   await click('[data-phase="'+mode+'"]');await settle();
+   modes.add(await page.evaluate(()=>canvas.toDataURL().length));
+  }
+  assert.equal(modes.size,3);
+  await click('.review-roads button:has-text("#19")');await go(encodeURIComponent('julu:qinghe:land'));
+  await click('#related button:has-text("考证 · 清河西港")');await go('ford-19');
+  await click('.review-roads button:has-text("查看清河西港")');await go('qinghe-west');
+  for(const k of ['shared','review']){
+   await click('#layer-'+k);await settle();
+   assert(await page.evaluate(k=>layers[k],k));
+   await click('#layer-'+k);
+  }
+  await click('[data-id="yan"]');await go('yan');
+ }
  if(process.env.REQUIRE_418)assert(coastal);
  if(coastal){
   await click('[data-id="city-leling"]');await go('city-leling');
@@ -127,16 +156,22 @@ async function audit(browser,touch){
   }
   info(saved);return index.size;
  });
- assert.equal(count,coastal?662:647);
+ assert.equal(count,survey?694:coastal?662:647);
  await click('#files summary');
  const links=await page.locator('#links a').evaluateAll(as=>as.map(a=>a.href));
- assert.equal(links.length,coastal?18:revised?16:15);
+ assert.equal(links.length,survey?19:coastal?18:revised?16:15);
  for(const link of links)assert.equal((await page.request.head(link)).status(),200,link);
  if(revised){
   const fresh=page.waitForEvent('download');
   await click('[download="connections.geojson"]');
   assert.deepEqual(fs.readFileSync(await (await fresh).path()),fs.readFileSync('build/m417/public/connections.geojson'));
   console.log('three ferries, six heads, toggle, mouth comparison, voyage link and GeoJSON OK');
+ }
+ if(survey){
+  const next=page.waitForEvent('download');
+  await click('[download="survey419.geojson"]');
+  assert.deepEqual(fs.readFileSync(await (await next).path()),fs.readFileSync('build/m419/public/survey419.geojson'));
+  console.log('31 crossing records, Jieqiao search, related routes, shared layer, phases and GeoJSON OK');
  }
  if(coastal){
   const roads=page.waitForEvent('download');

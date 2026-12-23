@@ -40,3 +40,8 @@ th,td{padding:6px;border-bottom:1px solid var(--line)}th{background:#efecdf;font
 #delta button[aria-pressed=true]{background:var(--ink);color:#fff4d2}
 
 @media(max-width:460px){#delta:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr)}}
+#review-link{width:100%;margin:-5px 0 12px;padding:9px;background:var(--ink);color:#fff4d2}
+#review-list button,.review-roads button{display:flex;align-items:center;width:100%;text-align:left;font-size:13px;padding:10px 6px;border-bottom:1px solid var(--line);border-radius:0}
+#review-list small{margin-left:auto}
+#review-list button:hover,.review-roads button:hover{background:#e3ebdf}
+#record a{line-height:1.9}

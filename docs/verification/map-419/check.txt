@@ -1,0 +1,5 @@
+48/48 traceable, 31 unique, historical evidence {'中': 15, '低': 13, '高': 3}
+unconfirmed exact coordinates 31
+33 towns 63 roads, changed 10 offshore 0 unmarked water 0 samples 582811
+unique edges 10668 shared edges 3427 duplicates 0
+GeoJSON {'review': 31, 'road': 63, 'ferry': 2, 'proposed': 2, 'shared': 60} voyages unchanged 267
