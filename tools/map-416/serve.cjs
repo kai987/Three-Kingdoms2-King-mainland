@@ -52,6 +52,11 @@ allow('build/m411/public','history.geojson d22-208.gpkg');
 allow('build/m415/public','survey-208.gpkg han.geojson d22.geojson');
 for(const version of [413,414])for(const key of ['han','d22'])
  files.set(key+'-'+version+'.geojson',path.resolve('build/m'+version+'/public/'+key+'.geojson'));
+const extended=path.resolve('build/m426/public');
+if(fs.existsSync(path.join(extended,'world.json'))){
+ allow(extended,'world.json world.bin world.gpkg');
+ for(const file of fs.readdirSync(extended))if(/^[A-F][1-6]\.bin$/.test(file))allow(extended,file);
+}
 const active=()=>os.networkInterfaces().en0?.some(n=>n.address===lan&&n.netmask==='255.255.255.0');
 function serve(host){
  const server=http.createServer((req,res)=>{

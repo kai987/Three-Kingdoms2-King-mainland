@@ -1,0 +1,18 @@
+desktop 196 城 · 122 港 · 438 路 · 5 项通航 []
+desktop {"cities":196,"ports":116,"missing":[],"unknown":[],"wharves":[],"mismatch":0,"source":["/Three-Kingdoms2-King-mainland/assets/map-426/normal.webp","/Three-Kingdoms2-King-mainland/assets/map-426/large.webp","/Three-Kingdoms2-King-mainland/assets/map-426/giant.webp","/Three-Kingdoms2-King-mainland/assets/map-426/outpost.webp"],"sample":"1330.42 261.9 1330.42 261.9","first":[[281,563],[335,602],[404,578]],"canals":5}
+desktop madurai madurai
+desktop iki iki
+desktop bohai bohai
+desktop hanzhong hanzhong
+desktop nanjun nanjun
+desktop selected nanjun
+desktop turn 11 errors []
+touch 196 城 · 122 港 · 438 路 · 5 项通航 []
+touch {"cities":196,"ports":116,"missing":[],"unknown":[],"wharves":[],"mismatch":0,"source":["/Three-Kingdoms2-King-mainland/assets/map-426/normal.webp","/Three-Kingdoms2-King-mainland/assets/map-426/large.webp","/Three-Kingdoms2-King-mainland/assets/map-426/giant.webp","/Three-Kingdoms2-King-mainland/assets/map-426/outpost.webp"],"sample":"1330.42 261.9 1330.42 261.9","first":[[281,563],[335,602],[404,578]],"canals":5}
+touch madurai madurai
+touch iki iki
+touch bohai bohai
+touch hanzhong hanzhong
+touch nanjun nanjun
+touch selected nanjun
+touch turn 11 errors []

@@ -443,6 +443,7 @@
  // creates a fresh SVG. Panning, zooming and switching topics reuse it.
  const networks=new WeakMap();
  function prepareRoads(svg,local=true){
+  if(svg.dataset?.gis)return;
   let network=networks.get(svg);
   if(!network){
    network=roadNetwork(svg);
@@ -580,7 +581,7 @@
    const transform=depth ? `translate(${x} ${y}) scale(${width} ${height*.35*depth})` : 'scale(0)';
    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
   }
-  if(scale<3.5){
+  if(scale<(svg.dataset.gis?5:3.5)){
    networks.get(svg)?.detail?.(scale);
    if(layer.firstChild)layer.replaceChildren();
    return;
@@ -588,7 +589,7 @@
   const ships=svg.querySelector('#merchant-shipping');
   if(ships&&!ships.firstChild)paintShipping(svg,ships);
   const projection=svg.dataset.projection;
-  const [w,h,count]=projection==='eqc'?[312,300,6]:[338,256,4];
+  const [w,h,count]=svg.dataset.gis?[156,150,12]:projection==='eqc'?[312,300,6]:[338,256,4];
   const {x,y,width,height}=svg.viewBox.baseVal;
   const tiles=new Map();
   for(let j=Math.max(0,Math.floor(y/h));j<Math.min(count,Math.ceil((y+height)/h));j++){
@@ -602,14 +603,15 @@
   for(const [key,[u,v]] of tiles){
    const image=svg.ownerDocument.createElementNS(svg.namespaceURI,'image');
    image.dataset.tile=key;
-   for(const [attr,value] of Object.entries({x:u-.125,y:v-.125,width:w+.25,height:h+.25}))image.setAttribute(attr,value);
+   const pad=svg.dataset.gis?1/16:1/8;
+   for(const [attr,value] of Object.entries({x:u-pad,y:v-pad,width:w+2*pad,height:h+2*pad}))image.setAttribute(attr,value);
    // The overview stays underneath until decoding finishes. Retry a
    // transient miss once, only while this tile belongs to the live view.
-   const url=asset('detail/'+key+'.webp',detailSuffix);
+   const url=svg.dataset.gis?asset('426/'+key+'.webp',''):asset('detail/'+key+'.webp',detailSuffix);
    image.addEventListener('error',()=>{
     if(image.parentNode!==layer)return;
     image.addEventListener('error',()=>image.remove(),{once:true});
-    image.setAttribute('href',url+(detailSuffix?'&':'?')+'retry=1');
+    image.setAttribute('href',url+(url.includes('?')?'&':'?')+'retry=1');
    },{once:true});
    image.addEventListener('load',()=>{image.dataset.ready='1'},{once:true});
    image.setAttribute('href',url);
@@ -655,7 +657,10 @@
    `<svg x="${x/scale}" y="${y/scale}" width="${w/scale}" height="${h/scale}" viewBox="${u} ${v} ${w} ${h}" overflow="hidden"><use href="#estuary-atlas"/></svg>`);
   return `<g id="map-estuaries" pointer-events="none" aria-hidden="true"><defs><image id="estuary-atlas" href="${url}" width="${width}" height="${height}"/></defs>${windows.join('')}</g>`;
  }
- const api={estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ // The painted plan is symmetric about its gate. Project both sides
+ // together into a shallow southwest-facing view, keeping the pin fixed.
+ const gisCastles=castles.replaceAll('class="fort-art"','class="fort-art" transform="matrix(.97 .095 -.24 .96 0 0)"').replace(/map-fort-(normal|large|giant|outpost)\.webp(?:\?v=[a-f0-9]+)?/g,'map-426/$1.webp');
+ const api={gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

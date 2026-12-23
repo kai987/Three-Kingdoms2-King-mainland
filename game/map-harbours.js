@@ -136,5 +136,5 @@
  <use href="#quay-skiff" x="12" y="16"/><path d="M30 12V-20" stroke="#573415" stroke-width="1.8"/>
  <path d="M31-18Q43-10 43 3L31 7Z" fill="url(#quay-oak)" stroke="#583218"/><path d="M31-10l7-2m-7 7 10-3m-10 9 11-4" stroke="#855129" fill="none"/>
  </g></defs>`;
- root.GameHarbours=Object.freeze({register,scene});
+ root.GameHarbours=Object.freeze({register,scene,symbols});
 })(globalThis);

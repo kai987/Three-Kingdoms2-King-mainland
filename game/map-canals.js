@@ -48,7 +48,7 @@
    if(!route)continue;
    // Draw the surveyed channel even if one of its terminal cities has not
    // been founded yet. Only the live route layer has navigable lane marks.
-   const d=route.draw.filter(p=>p.mode==='river').map(p=>reg.path(smooth(p.points))).join('');
+   const d=reg.gis?.channel(id)||route.draw.filter(p=>p.mode==='river').map(p=>reg.path(smooth(p.points))).join('');
    if(!d)continue;
    // A dredged route already has a painted riverbed on the master.
    // Only a new cutting needs an embankment over the historical terrain.
@@ -59,7 +59,7 @@
    }else if(cut&&!(reg.delta&&id==='historical_canal_xin')){
     // D2-2 already includes the completed Xin bed. Keep the live work path below.
     const view=root.GameMapExtent?.active?'eqc':'laea';
-    const patch=root.GameCanalArt?.[w.route]?.[view];
+    const patch=!reg.gis&&root.GameCanalArt?.[w.route]?.[view];
     if(patch){
      const [x,y,width,height]=patch.rect;
      const file='/'+patch.file;

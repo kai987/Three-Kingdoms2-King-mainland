@@ -254,12 +254,13 @@
   return {chart:root.GameHarbours?.register(chart,wide)??chart,meta:{...meta,by_path}};
  }
  let current;
- function select(scenario){
+ function select(scenario,expanded=false){
   if(!E||!root.GameMapGeography||!root.GameMapGeoBridges)return;
   const date=opening(scenario);
-  if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date)return;
+  if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date&&(!current.chart.gis||current.chart.gis.expanded===expanded))return;
   E.select(E.active);
-  current=build(date,root.GameMapRegistration,root.GameMapGeoBridges);
+  const chart=root.GameGIS?.register(root.GameMapRegistration,date,expanded);
+  current=chart?{chart,meta:root.GameMapGeoBridges}:build(date,root.GameMapRegistration,root.GameMapGeoBridges);
   root.GameMapRegistration=current.chart;
   root.GameMapGeoBridges=current.meta;
  }

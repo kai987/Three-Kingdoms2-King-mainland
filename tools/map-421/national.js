@@ -19,10 +19,10 @@ const bounds=(x,y,w,h)=>[[x,y],[x+w,y+h]];
 const visibleBox=([x,y,w,h])=>Math.abs(x+w/2-center[0])<(W/z+w)/2&&Math.abs(y+h/2-center[1])<(H/z+h)/2;
 export const wet=(r,i)=>r.water[i]===1||r.water[i]===2&&xin;
 async function obtain(key){
- const [x,y,w,h]=key==='overview'?[312,0,1248,1200]:d.tiles[key].bounds;
+ const [x,y,w,h]=key==='overview'?(d.world426?[0,0,1872,1800]:[312,0,1248,1200]):d.tiles[key].bounds;
  const scale=key==='overview'?1:8,n=w*h*scale*scale;
- const [raw,added]=await Promise.all([binary(key+'.bin'),
-  !study&&d.changedSheets?.includes(key)?binary('added-'+key+'.bin'):null]);
+ const [raw,added]=await Promise.all([binary(d.world426&&key==='overview'?'world.bin':key+'.bin'),
+  !study&&!(d.world426&&key==='overview')&&d.changedSheets?.includes(key)?binary('added-'+key+'.bin'):null]);
  if(added&&added.byteLength!==Math.ceil(n/8))throw Error('added-'+key);
  if(raw.byteLength!==n*9)throw Error(key);
  const r={k:key,added:added&&new Uint8Array(added),national:true,x,y,w,h,scale,width:w*scale,height:h*scale,heightM:new Int16Array(raw,0,n),
@@ -108,7 +108,7 @@ export function render(){
    line(v.track,'#fff0bb',3);
    line(v.track,'#87401e',1.6,[4,4]);
    if(z>10){
-    for(const p of v.ends)pin(p,k,'square','#853c1c');
+    for(const p of v.ends||v.p)pin(p,k,'square','#853c1c');
    }else pin(v.at,k,'square','#853c1c');
    continue;
   }
@@ -249,7 +249,7 @@ function list(){
 function details(){
  const chosen=rows.get(selection);
  if(!chosen){
-  $('record').innerHTML=`<h2>全国城港路网</h2><p>跨 30 个开局共 160 城，分布在 22 幅。切换剧本查看当时启用的城池，切换工程月份可单独比较运河。点选图标或检索对象查看线路和证据。</p>
+  $('record').innerHTML=`<h2>全国城港路网</h2><p>跨 30 个开局共 ${Object.keys(d.towns).length} 城，分布在 ${Object.values(d.tiles).filter(t=>t.towns.length).length} 幅。切换剧本查看当时启用的城池，切换工程月份可单独比较运河。点选图标或检索对象查看线路和证据。</p>
    <p>海港为蓝色菱形，内河港为青色菱形。${d.channels?'勾选「扩宽对照」以浅青色查看新增水面。通航河流水面渐宽至下游，贴城处局部收岸。':''}当前有 ${activeCross.filter(([,v])=>v.track).length} 处选定津口，另有延津、白马津、仓亭津。编号津口是规划选址。</p>
    <h3>重点复核</h3>${link('pearl','珠江出海')}${link('hanzhong','汉中')}${link('jiangxia','江夏')}${link(xinKey,'新河')}${link('baima','白马津')}${link('jincheng','金城')}`;
   return;
@@ -323,7 +323,7 @@ function details(){
   cite(v);cite(d.studies[v.study]);
   const direct=lanes.filter(([,l])=>l.kind!=='explore'&&l.nodes.includes(v.node));
   const status=connectivity.get(v.node);
-  para(status||'本期未通航，需经陆路转运。');
+  para(status||(direct.length?'本区可通航，未与渤海主网直接连通。':'本期未通航，需经陆路转运。'));
   para('常规相接航段 '+direct.length+' 条。'+(direct.some(([,l])=>l.coastal)?'已补入沿海支线。':''));
   related([...rows.values()].filter(r=>r.type==='voyage'&&r.obj.stops.includes(id)).map(r=>link(r.id,r.name)));
  }else if(type==='road'){
@@ -408,7 +408,10 @@ export function inspect(x,y){
 }
 export function home(){
  if(study)return study.home();
- selection=null;center=[1017,610];z=Math.min((W-36)/873,(H-66)/838);details();schedule();
+ selection=null;
+ center=d.world426?[936,900]:[1017,610];
+ z=d.world426?Math.min((W-36)/1872,(H-66)/1800):Math.min((W-36)/873,(H-66)/838);
+ details();schedule();
  $('tile').value='';history.replaceState(null,'','#national/'+epoch.date+'/'+date);
 }
 function setTime(t){
@@ -435,7 +438,8 @@ export async function startSurvey(){
  <details id="files"><summary>全国 GIS 数据下载</summary><div id="links"><a download href="national.gpkg">WGS84 线路、坐标、年代与来源 ↓ GPKG</a><a download href="national.json">完整时序索引 ↓ JSON</a><a download href="national.tif">高程、坡度、高差、地貌、晕渲、水陆 ↓ TIFF · 287 MB</a></div></details>
  <details><summary>底图来源与判读</summary><p>以 208 年为水系底本。分幅精查格网约 0.46 公里，全图概览为抽样。现代高程用于推算地形，古河槽、海岸及泊位不等同现代测量值。未定过水方式仅作候选。时序模拟不改变战役。</p>
  <p>${src('https://registry.opendata.aws/terrain-tiles/','Mapzen Terrain Tiles')}${src('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','数据署名')} · Natural Earth</p><p id="notice"></p></details>`;
- d=await (await fetch('national.json')).json();
+ const world=new URLSearchParams(location.search).has('world')&&!location.hash.startsWith('#hydro');
+ d=await (await fetch(world?'world.json':'national.json')).json();
  if(location.hash.startsWith('#hydro')){
   layers.water=false;
   study=await import('./water.js');
@@ -464,13 +468,20 @@ export async function startSurvey(){
   }
   $('quick423').onclick=e=>{if(e.target.dataset.pick)chooseRecord(e.target.dataset.pick)};
  }
+ if(d.world426){
+  document.querySelector('header small').textContent='MAP 4.26 · 全域 GIS';
+  $('links').innerHTML='<a download href="world.gpkg">全域线路、城港与年代 ↓ GPKG</a><a download href="world.json">全域时序索引 ↓ JSON</a>';
+  $('quick423').insertAdjacentHTML('afterbegin',link('shule','疏勒')+link('yamatai','邪马台')+link('madurai','南印度')+link('yediao','叶调'));
+  d.notice='全域 48 幅 · 扩展区依据剧本地望与高程推定，港津为规划位置。河宽对照限原全国范围的分幅精查。';
+ }
+ $('summary').insertAdjacentHTML('afterend',world?'<a href="?#national">返回全国勘察</a>':'<a href="?world=1#national">全域勘察 · 214 城</a>');
  d.roads.forEach((v,i)=>v.num=i);
  const [,opening,work,id]=location.hash.split('/');
  epoch=d.epochs.find(e=>e.date===+opening)||d.epochs.find(e=>e.date===20810);
  date=+work||epoch.date;
  $('notice').textContent=d.notice;
  $('epoch').innerHTML=optionsFor(d.epochs.map(e=>[e.date,e.title]));
- $('tile').innerHTML=optionsFor([['','全国 · 22 幅有城地区'],...Object.entries(d.tiles).map(([k,v])=>[k,k+'　'+(v.towns.length?v.towns.slice(0,3).map(t=>d.towns[t].name).join('、')+' · '+v.towns.length+' 城':'过境图幅')])]);
+ $('tile').innerHTML=optionsFor([['',world?'全域 · 48 幅':'全国 · 22 幅有城地区'],...Object.entries(d.tiles).map(([k,v])=>[k,k+'　'+(v.towns.length?v.towns.slice(0,3).map(t=>d.towns[t].name).join('、')+' · '+v.towns.length+' 城':'过境图幅')])]);
  $('type').innerHTML=optionsFor([['','全部资料'],...Object.entries(kindNames)]);
  function workMenu(){
   const events=new Map([[epoch.date,'工程随开局']]);
