@@ -1405,17 +1405,28 @@
    }
    return list;
   }
+  // Check the whole road bed along the normal. Only the end caps need
+  // discs, and alternative bends frequently share the same two caps.
+  const caps=new Map();
+  function clearCap(p,r){
+   const key=p.join()+'/'+r;
+   if(caps.has(key))return caps.get(key);
+   let dry=!wet(...p);
+   for(let k=0;k<32&&dry;k++){
+    const h=k*Math.PI/16,x=Math.cos(h),y=Math.sin(h);
+    for(let t=r;t>0;t-=.08)if(wet(p[0]+t*x,p[1]+t*y)){dry=false;break}
+   }
+   caps.set(key,dry);return dry;
+  }
   function clearArc(a,c,b,r){
-   const n=Math.max(16,Math.ceil((distance(a,c)+distance(c,b))*16));
-   for(let j=0;j<=n;j++){
-    const t=j/n,p=mix(mix(a,c,t),mix(c,b,t),t);
+   if(!clearCap(a,r)||!clearCap(b,r))return false;
+   const n=Math.max(16,Math.ceil((distance(a,c)+distance(c,b))*18));
+   for(let j=1;j<n;j++){
+    const t=j/n,u=mix(a,c,t),v=mix(c,b,t),p=mix(u,v,t);
     if(wet(...p))return false;
-    // Include the interior of the shoulder. A narrow strip of water
-    // can fall between the centre and a dry outer sample.
-    for(let k=0;k<24;k++){
-     const h=k*Math.PI/12,x=Math.cos(h),y=Math.sin(h);
-     for(let offset=r;offset>0;offset-=.09)
-      if(wet(p[0]+offset*x,p[1]+offset*y))return false;
+    const len=distance(u,v)||1,x=(v[1]-u[1])/len,y=(u[0]-v[0])/len;
+    for(let offset=r;offset>0;offset-=.07){
+     if(wet(p[0]+offset*x,p[1]+offset*y)||wet(p[0]-offset*x,p[1]-offset*y))return false;
     }
    }
    return true;
@@ -1439,7 +1450,7 @@
    }
    return false;
   }
-  function reroute(v,left,right){
+  function reroute(v,left,right,soft){
    const options=[];
    for(const a of left)for(const b of right){
     const d=distance(a.p,b.p),h=direction(a.p,b.p);
@@ -1447,10 +1458,12 @@
     const x=turn(h,a.h),y=turn(h+Math.PI,b.h);
     if((x>1.6&&a.through)||(y>1.6&&b.through))continue;
     if(wet(...a.p)||wet(...b.p))continue;
-    options.push({a,b,d,h,cost:a.length+b.length+3*(x+y)});
+    const tight=soft?Math.max(0,4-a.length)+Math.max(0,4-b.length):0;
+    options.push({a,b,d,h,cost:a.length+b.length+3*(x+y)+tight*2.5});
    }
    options.sort((a,b)=>a.cost-b.cost);
    for(const r of [.52,.34])for(const {a,b,d,h} of options){
+    if(!clearCap(a.p,r)||!clearCap(b.p,r))continue;
     const control=(arm,angle)=>{
      const limit=arm.host ? .38 : arm.through ? 0 : arm.v.town ? 1.3 : .30;
      const diff=Math.atan2(Math.sin(angle-arm.h),Math.cos(angle-arm.h));
@@ -1502,11 +1515,107 @@
     }
    }
   }
-  for(const v of vertices.values()){
+  // Where a long sweep cannot fit, trim the two incident curves in place.
+  // Their de Casteljau controls give the exact entry and departure tangents.
+  function fillet(v,arms,folded){
+   if(arms.some(e=>directed.has(e.i)||e.rebend))return;
+   const [l,r]=arms,removed=new Set(arms);
+   // Folded spurs often double back along the same road. Cut farther
+   // back on both arms to clear the overlap before fitting the return.
+   const span=Math.min(folded?2.6:1.9,...arms.map(e=>distance(v.p,other(e,v).p)*(folded ? .96 : .78)));
+   function trim(e,size,weight){
+    const p=v.p,q=other(e,v).p,c=e.c||mix(p,q,.5),t=size/distance(p,q);
+    const u=mix(p,c,t),w=mix(c,q,t),x=mix(u,w,t);
+    return {e,p:round(x),c:round(mix(x,u,weight)),outer:e.c&&round(w)};
+   }
+   const trims=folded?[1,.91,.84,.78,.7,.64,.54,.4].flatMap(t=>[.48,.32,.65,.82].map(w=>[t,t,w]))
+    .concat([[.54,.351,.82],[.351,.54,.82]]):[[1,1,.64],[.76,.76,.64],[.52,.52,.64],[.32,.32,.64],[.22,.22,.64],
+    [1,.62,.28],[.62,1,.28],[1,.84,.22],[.84,1,.22],[1,1,.22],[.32,.32,.22]];
+   for(const [left,right,weight] of trims){
+    if(span*Math.min(left,right)<.14)continue;
+    const a=trim(l,span*left,weight),b=trim(r,span*right,weight);
+    const m=round(mix(a.c,b.c,.5));
+    if(distance(a.p,b.p)<.10||[a.p,m,b.p].some(p=>vertices.has(p.join())))continue;
+    const pair=[{a:a.p,c:a.c,b:m},{a:m,c:b.c,b:b.p}];
+    if(pair.some(e=>turn(direction(e.a,e.c),direction(e.c,e.b))>1.88))continue;
+    // Inside an existing span, keep the centreline submerged. On land,
+    // leave a dry shoulder. A water/land transition stays at its bank.
+    const deck=wet(...v.p),landing=wet(...a.p)!==wet(...b.p);
+    if(landing){
+     // On an existing approach only a single transition is allowed.
+     let crossings=0,last=wet(...a.p);
+     for(const {a,c,b} of pair)for(let j=1;j<=32;j++){
+      const t=j/32,water=wet(...mix(mix(a,c,t),mix(c,b,t),t));
+      if(water!==last)crossings++;
+      last=water;
+     }
+     if(crossings!==1)continue;
+    }else if(deck){
+     if(pair.some(({a,c,b})=>Array.from({length:33},(_,k)=>k/32)
+      .some(t=>!wet(...mix(mix(a,c,t),mix(c,b,t),t)))))continue;
+    }else if(pair.some(({a,c,b})=>!clearArc(a,c,b,.31)))continue;
+    if(intersects(pair,removed))continue;
+    const mid={p:m,adj:[]};
+    v.adj=[];
+    for(const {e,p,c,outer} of [a,b]){
+     const end={p,adj:[e]};
+     if(e.a===v)e.a=end;else e.b=end;
+     e.c=outer;e.split=true;e.poly=null;
+     const link={a:end,b:mid,c,i:e.i,keep:true,rebend:true,split:true};
+     end.adj.push(link);mid.adj.push(link);edges.push(link);parts[e.i].push(link);
+    }
+    if(inspect)inspect({kind:'fillet',start:v.p,deck,landing,pair});
+    return;
+   }
+  }
+  // On a narrow shelf a bank can run right up to an existing endpoint.
+  // Keep both outer tangents and shift only the common knot. No part of
+  // the old shoulder may lose clearance, even next to a fixed approach.
+  function shelf(v,arms){
+   if(arms.some(e=>!e.c||e.rebend||directed.has(e.i)))return;
+   const [a,b]=arms.map(e=>other(e,v).p),removed=new Set(arms);
+   if(distance(a,b)<.5||wet(...v.p))return;
+   const point=({a,c,b},t)=>mix(mix(a,c,t),mix(c,b,t),t);
+   const prior=[{a,c:arms[0].c,b:v.p},{a:v.p,c:arms[1].c,b}];
+   for(const weight of [.5,.35,.65,.8,.2])for(const pull of [.6,.8,.4,1,1.2]){
+    const c=round(mix(a,arms[0].c,pull)),f=round(mix(b,arms[1].c,pull)),m=round(mix(c,f,weight));
+    if(vertices.has(m.join())||!clearCap(m,.34))continue;
+    const pair=[{a,c,b:m},{a:m,c:f,b}];
+    const safe=pair.every((e,k)=>{
+     if(turn(direction(e.a,e.c),direction(e.c,e.b))>1.6)return false;
+     const n=Math.max(40,Math.ceil((distance(e.a,e.c)+distance(e.c,e.b))*24));
+     for(let j=0;j<=n;j++){
+      const p=point(e,j/n);
+      if(clearCap(p,.34))continue;
+      if(!clearCap(p,.16))return false;
+      const old=point(prior[k],j/n);
+      for(const r of [.30,.26,.22,.18])if(clearCap(old,r)&&!clearCap(p,r))return false;
+     }
+     return true;
+    });
+    if(!safe||intersects(pair,removed))continue;
+    const start=v.p;
+    v.p=m;
+    for(const [i,e] of arms.entries()){
+     e.c=pair[i].c;e.split=e.rebend=true;e.poly=null;
+    }
+    if(inspect)inspect({kind:'shelf',start,pair,prior});
+    return;
+   }
+  }
+  // Resolve the tightest reversals before spending space on wider bends.
+  for(const pass of [0,1,2])for(const v of vertices.values()){
    if(v.town)continue;
    const arms=live(v);
-   if(arms.length!==2||turn(heading(v,arms[0]),heading(v,arms[1]))>Math.PI/3)continue;
-   reroute(v,choices(v,arms[0]),choices(v,arms[1]));
+   if(arms.length!==2)continue;
+   const angle=turn(heading(v,arms[0]),heading(v,arms[1]));
+   if(angle>Math.PI*.75)continue;
+   if(pass===2){
+    fillet(v,arms,angle<=Math.PI/3);
+    if(v.adj.length)shelf(v,arms);
+   }else if((angle>Math.PI/3)===!!pass){
+    reroute(v,choices(v,arms[0]),choices(v,arms[1]),pass===1);
+   }
   }
  }
  const api={survey,fit,share,landings,gates,cityRoads};
