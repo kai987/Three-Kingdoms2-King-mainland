@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山川道里 · 城际道路勘察</title>
+<link rel="stylesheet" href="atlas.css"><script defer src="atlas.js"></script></head>
+<body>
+<header>
+<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 32 17 8l9 15 5-8 11 17M11 18l6 2 4-4M2 36h40M5 40h34"/><circle cx="32" cy="7" r="4"/></svg>
+<h1>山川道里 <small>城际道路勘察</small></h1>
+<nav aria-label="选择区域"><button data-zone="han">汉中六城</button><button data-zone="d22">燕赵齐鲁</button></nav>
+<div class="edition">建安十三年 · 208 <small>MAP 4.13</small></div>
+</header>
+<main>
+<section id="sheet" aria-label="交互地形图">
+<canvas id="chart" tabindex="0" aria-label="点击城市或道路，拖动平移，滚轮或双指缩放，Home 复位"></canvas>
+<div class="tools"><button id="height" aria-pressed="true">高程</button><button id="grade" aria-pressed="false">坡度</button></div>
+<div class="north">北<svg viewBox="0 0 32 37" fill="#fffce7" stroke="currentColor" stroke-width="1.3"><path d="M16 2 29 34 16 27 3 34Z"/><path fill="currentColor" d="M16 2V27L3 34Z"/></svg></div>
+<div class="nav"><button id="plus" aria-label="放大">＋</button><button id="home" aria-label="复位">⌂</button><button id="minus" aria-label="缩小">−</button></div>
+<div id="scale"></div>
+<div id="bar"><b id="range"></b><div id="ramp"></div><div id="ticks"></div></div>
+<div id="load" role="status">正在读取高程和路网…</div>
+</section>
+<aside>
+<div class="heading"><h2 id="area">地形选线</h2><span id="total"></span></div>
+<div class="legend"><span><i></i>规划道路</span><span><i class="active"></i>所选路线</span><span><i class="pier"></i>候选桥位</span><span><i class="boat"></i>候选渡口</span></div>
+<label class="field">查看城际路段<select id="route"></select></label>
+<div id="info" aria-live="polite">
+<div class="stats"><div>估算里程<b id="km"></b></div><div>平均地表坡度<b id="slope"></b></div><div>过水处<b id="count"></b></div></div>
+<div class="heading"><h3>沿线高程</h3><span id="peak"></span></div>
+<canvas id="profile" aria-label="沿线地表高程剖面"></canvas>
+<div class="ends"><b id="start"></b><span id="track">移动查看海拔</span><b id="end"></b></div>
+<p id="explain"></p>
+</div>
+<div class="switches">
+<label><input id="roads" type="checkbox" checked>全部道路</label>
+<label><input id="compare" type="checkbox">两城直线</label>
+<label><input id="cross" type="checkbox" checked>桥渡标记</label>
+<label id="portlabel"><input id="ports" type="checkbox">港口与旧津</label>
+</div>
+<div id="read">点选城池筛选相连道路，点选路线查看剖面。</div>
+<details><summary>选线依据与限制</summary>
+<p>以 208 年剧本登记城址为端点，只规划两端都在本选区的陆路。汉中图的阆中对应巴西郡。D2-2 的港口与旧津图层保留 4.12 的泊位、接驳和三处推定津址。北部两城通过图外道路与其他区域相连。</p>
+<p>按区域坡度、相对高差、距岸和过水代价选线，优先复用已规划路段。过水标记根据游戏水面宽度及既有津址推定。游戏水宽经过夸张，桥渡类型与位置仍待复核。</p>
+<p>底图为现代地表。汉中用 GLO-90，燕赵齐鲁用 GLO-30，统一到游戏水岸网格，每格约 0.45 公里。里程为水平距离，坡度为经过区域的地表坡度，均不用于战役结算。候选路线未经古道考证。</p>
+<p id="notice"></p></details>
+<a id="export" download>下载选区道路与桥渡 · GeoJSON ↓</a>
+</aside></main>
+</body></html>

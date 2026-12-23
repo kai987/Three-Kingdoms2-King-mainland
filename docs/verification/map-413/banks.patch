@@ -1,0 +1,40 @@
+--- plan.py
++++ plan.py
+@@ -68 +68 @@
+-def trace(cost,used,source,target,pins):
++def trace(cost,used,source,target):
+@@ -77,13 +76,0 @@
+-        # Do not turn a direct strategic road into a mandatory intermediate
+-        # city stop. Limit excessive detours without requiring a straight line.
+-        yy,xx=np.ogrid[lo[0]:hi[0],lo[1]:hi[1]]
+-        excess=(np.hypot(yy-a[0],xx-a[1])+np.hypot(yy-b[0],xx-b[1]))/np.linalg.norm(b-a)-1
+-        field*=1+6*excess**2
+-        for i,j in pins:
+-            if (i,j) in (source,target): continue
+-            u,v=i-lo[0],j-lo[1]
+-            if -12<=u<field.shape[0]+12 and -12<=v<field.shape[1]+12:
+-                r,c=max(0,u-12),max(0,v-12)
+-                patch=field[r:u+13,c:v+13]
+-                dy,dx=np.ogrid[:patch.shape[0],:patch.shape[1]]
+-                patch[np.hypot(dy+r-u,dx+c-v)<10]=np.inf
+@@ -119,9 +106,8 @@
+-            # Ease bends only as far as the bank allows. Never relocate a
+-            # dry road across the source of a tributary during smoothing.
+-            safe=np.minimum(1.6,bank[tuple(np.asarray(part).T)])
+-            for _ in range(6):
+-                gap=nd.map_coordinates(bank,(proposal[:,::-1]-.5).T,order=1)
+-                conflict=(gap<safe-.01)&~inside
+-                if not conflict.any():break
+-                band=nd.maximum_filter1d(conflict,size=5)
+-                proposal[band]=(proposal[band]+xy[band])*.5
++            if not inside.any():
++                # A rounded bend just beyond a headwater must stay on the
++                # dry side, even when all original grid nodes were dry.
++                while np.min(nd.map_coordinates(bank,(proposal[:,::-1]-.5).T,order=1))<1.45:
++                    if np.max(np.abs(proposal-xy))<.1:
++                        proposal=xy
++                        break
++                    proposal=(proposal+xy)*.5
+@@ -204 +190 @@
+-        path=trace(cost,used,pins[r['from']],pins[r['to']],anchors)
++        path=trace(cost,used,pins[r['from']],pins[r['to']])

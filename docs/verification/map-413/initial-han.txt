@@ -1,0 +1,8 @@
+han grid (960, 1248) towns 6 routes 7
+baxi:hanzhong:land 291.3 2.99 7.37 3
+baxi:zitong:land 72.4 2.28 3.23 0
+hanzhong:wudu:land 177.5 4.48 6.92 2
+hanzhong:zitong:land 275.8 2.92 7.94 3
+jiameng:hanzhong:land 165.4 3.21 6.0 2
+jiameng:zitong:land 111.3 2.51 4.92 1
+xicheng:hanzhong:land 191.8 2.32 6.55 1

@@ -1,0 +1,2 @@
+han towns 6 roads 7 km 1206.9 samples 33147 unmatched 0 sea 0 bridge occurrences 5 ferry occurrences 0 lower mean slope 7
+d22 towns 28 roads 49 km 5735.3 samples 160675 unmatched 0 sea 0 bridge occurrences 32 ferry occurrences 4 lower mean slope 36

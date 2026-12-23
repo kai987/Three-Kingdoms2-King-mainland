@@ -1,0 +1,44 @@
+--- plan.py
++++ plan.py
+@@ -68 +68 @@
+-def trace(cost,used,source,target,pins):
++def trace(cost,used,source,target):
+@@ -76,14 +76 @@
+-        field=cost[sl]*np.where(used[sl],.76,1.)
+-        # Do not turn a direct strategic road into a mandatory intermediate
+-        # city stop. Limit excessive detours without requiring a straight line.
+-        yy,xx=np.ogrid[lo[0]:hi[0],lo[1]:hi[1]]
+-        excess=(np.hypot(yy-a[0],xx-a[1])+np.hypot(yy-b[0],xx-b[1]))/np.linalg.norm(b-a)-1
+-        field*=1+6*excess**2
+-        for i,j in pins:
+-            if (i,j) in (source,target): continue
+-            u,v=i-lo[0],j-lo[1]
+-            if -12<=u<field.shape[0]+12 and -12<=v<field.shape[1]+12:
+-                r,c=max(0,u-12),max(0,v-12)
+-                patch=field[r:u+13,c:v+13]
+-                dy,dx=np.ogrid[:patch.shape[0],:patch.shape[1]]
+-                patch[np.hypot(dy+r-u,dx+c-v)<10]=np.inf
++        field=cost[sl]*np.where(used[sl],.65,1.)
+@@ -103 +90 @@
+-def smooth(path,vertices,anchors,wet,bank):
++def smooth(path,vertices,anchors,wet):
+@@ -119,9 +105,0 @@
+-            # Ease bends only as far as the bank allows. Never relocate a
+-            # dry road across the source of a tributary during smoothing.
+-            safe=np.minimum(1.6,bank[tuple(np.asarray(part).T)])
+-            for _ in range(6):
+-                gap=nd.map_coordinates(bank,(proposal[:,::-1]-.5).T,order=1)
+-                conflict=(gap<safe-.01)&~inside
+-                if not conflict.any():break
+-                band=nd.maximum_filter1d(conflict,size=5)
+-                proposal[band]=(proposal[band]+xy[band])*.5
+@@ -180,2 +158 @@
+-    cost[bank<=1.5]+=7
+-    cost[wet>0]=4.2+.17*depth[wet>0]
++    cost[wet>0]=8+.52*depth[wet>0]
+@@ -204 +181 @@
+-        path=trace(cost,used,pins[r['from']],pins[r['to']],anchors)
++        path=trace(cost,used,pins[r['from']],pins[r['to']])
+@@ -217 +194 @@
+-        line=smooth(strings[r['id']],vertices,anchors,wet,bank)
++        line=smooth(strings[r['id']],vertices,anchors,wet)
