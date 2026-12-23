@@ -835,7 +835,7 @@ function cameraControls(){
  new ResizeObserver(schedule).observe(canvas);
 }
 function start(){
- if(location.hash.startsWith('#national'))return location.reload();
+ if(/^#(national|hydro)(?:\/|$)/.test(location.hash))return location.reload();
  const hash=decodeURIComponent(location.hash.slice(1));
  choose(index.has(hash)?hash:'yan');
  if(views[hash])view(hash);
@@ -853,7 +853,7 @@ async function load(){
  window.addEventListener('hashchange',start);
 }
 async function boot(){
- if(!location.hash.startsWith('#national'))return load();
+ if(!/^#(national|hydro)(?:\/|$)/.test(location.hash))return load();
  national=await import('./national.js');
  await national.startSurvey();
 }

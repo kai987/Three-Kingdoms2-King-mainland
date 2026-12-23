@@ -69,3 +69,28 @@ th,td{padding:6px;border-bottom:1px solid var(--line)}th{background:#efecdf;font
 .national .rowTitle{font-size:12px;color:#826435;font-weight:600;margin-bottom:5px}
 .national .tools button{padding:8px}
 @media(max-width:600px){.national #scale{bottom:85px;right:62px}.national nav button,.national header a{font-size:12px;padding:7px 5px}.national header svg{display:none}.national #guide{max-width:79%}}
+.hydro-link{display:block;text-decoration:none;color:#175046;background:#ede5cf;border:1px solid #cbbb8f;padding:9px 5px;text-align:center;margin:0 0 10px;border-radius:5px}
+.hydro-link:hover{background:#e1d4b4}
+.hydro #record h2{margin:7px 0;font-size:20px}
+.hydro #record p,.hydro details p{font-size:13px;line-height:1.65;margin:8px 0}
+.hydro .grades{display:flex;gap:7px;flex-wrap:wrap}
+.hydro .grades span{border-radius:4px;padding:4px 8px;font-size:12px;background:#d8ebe1}
+.hydro .grades .low{background:#f4e5cf;color:#803d1e}
+.hydro #examples button[aria-pressed=true]{background:#194f48;color:white}
+.hydro #examples{display:flex;flex-wrap:wrap;margin-bottom:6px}
+.hydro .source{display:block;color:#23594e;margin:6px 0;font-size:13px}
+.hydro .source small{display:block;color:#625948;font-weight:400}
+.hydro .widths{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:#e8eee6;border-radius:5px;padding:9px 0;line-height:1.6;font-size:12px}
+.hydro .widths b{display:block;font-size:15px}
+.hydro #checks{gap:8px}
+.hydro #guide{max-width:65%}
+.hydro #record .related{display:flex;flex-wrap:wrap}
+.hydro #record .related button{color:#154b44}
+.hydro #record .related button:hover{background:#cddecd}
+.hydro #legend-old{color:#974828}
+.hydro .phase button{font-variant-numeric:tabular-nums}
+@media(max-width:680px){.hydro .phase{top:55px;left:8px;right:auto}.hydro #guide{max-width:71%}.hydro #scale{right:62px;bottom:72px}.hydro #checks{gap:8px 2px}.hydro .tools button{padding:7px 8px}}
+.hydro #record table{font-size:12px;width:100%;text-align:left;margin-top:8px}
+.hydro #record td:first-child{min-width:84px}
+.hydro #record td:nth-child(2){min-width:34px}
+.hydro #record td a{font-size:11px}

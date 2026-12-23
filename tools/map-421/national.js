@@ -3,7 +3,7 @@ const cache=new Map(),pending=new Set(),queue=new Set();
 const xinKey='historical_canal_xin', rows=new Map();
 const kindNames={city:'城池',port:'港口',road:'道路',cross:'过水点',ferry:'津渡',canal:'运河',voyage:'航程',river:'水系'};
 const defaults={city:'城池',port:'港口津渡',road:'城际道路',access:'接港道路',cross:'过水点',pass:'山口候选',river:'内河航线',sea:'沿海航线',explore:'探索航线',canal:'运河工程',grid:'分幅边界',old:'原线对照'};
-let connectivity,d,epoch,date,open,selection,roads,ports,lanes,activeCross,needed=[],loaded=0;
+let study,connectivity,d,epoch,date,open,selection,roads,ports,lanes,activeCross,needed=[],loaded=0;
 export let xin;
 const month=pair=>pair[0]*100+pair[1];
 const stamp=t=>Math.floor(t/100)+' 年 '+t%100+' 月';
@@ -60,7 +60,7 @@ function terrain(){
  }
  const tier=needed.length?loaded===needed.length?'精查格网':'加载图幅 '+loaded+'/'+needed.length:'全图概览';
  const key=base+tier;
- if($('guide').dataset.key!==key){
+ if(!study&&$('guide').dataset.key!==key){
   $('guide').dataset.key=key;
   const legend=base==='form'?forms.slice(1).map((n,i)=>`<i style="background:#${palettes.form[i+1]}"></i>${n}`).join(''):
    `<b style="background:linear-gradient(90deg,${palettes[base].map(c=>'#'+c)})"></b>${stops[base].join('　')} ${base==='grade'?'°':'m'}`;
@@ -69,6 +69,7 @@ function terrain(){
 }
 export function render(){
  terrain();
+ if(study)return study.render();
  const selected=rows.get(selection),thin=z<1.5;
  if(layers.canal)for(const t of d.joins){
   if(!open.has(t.event)||!datesOK(d.paths[t.host]))continue;
@@ -314,6 +315,7 @@ function chooseRecord(id,zoom=true){
  history.replaceState(null,'','#national/'+epoch.date+'/'+date+'/'+encodeURIComponent(id));
 }
 export function inspect(x,y){
+ if(study)return study.inspect(x,y);
  const hit=hits.slice().reverse().find(([u,v,w,h])=>x>=u&&x<=u+w&&y>=v&&y<=v+h);
  if(hit&&rows.has(hit[4])){chooseRecord(hit[4],false);return}
  const p=world(x,y);
@@ -326,6 +328,7 @@ export function inspect(x,y){
  $('readout').textContent=`${coord(p)}　${r.k==='overview'?'概览':r.k} · ${wet(r,i)||cut?'水面':forms[r.form[i]]} · ${r.heightM[i]} m · ${r.slope[i]/10}° · 高差 ${r.relief[i]} m`;
 }
 export function home(){
+ if(study)return study.home();
  selection=null;center=[1017,610];z=Math.min((W-36)/873,(H-66)/838);details();schedule();
  $('tile').value='';history.replaceState(null,'','#national/'+epoch.date+'/'+date);
 }
@@ -340,6 +343,7 @@ export async function startSurvey(){
  document.querySelector('header div').innerHTML='<b id="when"></b><small>MAP 4.21 · GIS</small>';
  document.querySelector('.phase').remove();document.querySelector('[data-base="game"]').remove();
  document.querySelector('aside').innerHTML=`
+ <a class="hydro-link" href="#hydro">208 年古水系　进入专项勘察　↗</a>
  <div class="line"><h2>时序勘察</h2><span id="summary"></span></div>
  <div class="line"><select aria-label="剧本开局" id="epoch"></select></div>
  <div class="line"><select aria-label="运河事件" id="work"></select><span id="work-state"></span></div>
@@ -353,6 +357,17 @@ export async function startSurvey(){
  <details><summary>底图来源与判读</summary><p>以 208 年为水系底本。分幅精查格网约 0.46 公里，全图概览为抽样。现代高程用于推算地形，古河槽、海岸及泊位不等同现代测量值。未定过水方式仅作候选。时序模拟不改变战役。</p>
  <p>${src('https://registry.opendata.aws/terrain-tiles/','Mapzen Terrain Tiles')}${src('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','数据署名')} · Natural Earth</p><p id="notice"></p></details>`;
  d=await (await fetch('national.json')).json();
+ if(location.hash.startsWith('#hydro')){
+  layers.water=false;
+  study=await import('./water.js');
+  await obtain('overview');
+  W=canvas.clientWidth;H=canvas.clientHeight;
+  await study.mount(d,cache);
+  ready=true;cameraControls();schedule();
+  $('loading').hidden=true;
+  window.addEventListener('hashchange',()=>location.reload());
+  return;
+ }
  d.roads.forEach((v,i)=>v.num=i);
  const [,opening,work,id]=location.hash.split('/');
  epoch=d.epochs.find(e=>e.date===+opening)||d.epochs.find(e=>e.date===20810);

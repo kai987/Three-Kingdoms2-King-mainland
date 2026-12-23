@@ -25,6 +25,11 @@ if(fs.existsSync(path.join(national,'national.json'))){
  allow(national,'national.json national.tif national.gpkg overview.bin');
  for(const k of fs.readdirSync(national))if(/^[B-E][1-4](-[1-4])?\.bin$/.test(k))allow(national,k);
 }
+const hydro=path.resolve('build/m422/public');
+if(fs.existsSync(path.join(hydro,'water208.json'))){
+ allow('tools/map-422','water.js');
+ allow(hydro,'water208.json water208.gpkg water208.geojson');
+}
 allow('game/assets','map-wide.webp map-d22-412.webp');
 allow('build/m410/public','layers.bin d22-terrain.tif d22-forms.tif d22-water.tif sites.geojson');
 allow('build/m411/public','history.geojson d22-208.gpkg');
