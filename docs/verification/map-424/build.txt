@@ -1,0 +1,16 @@
+classified 96 natural rivers 32 separate waterways 6
+added cells 1813949
+seats intersecting 63 ['liaodong', 'wei', 'jingzhao', 'henan', 'jiujiang', 'yuzhang', 'yulin', 'jiangxia', 'nanjun', 'cangwu', 'changsha', 'lingling', 'hanzhong', 'shujun', 'bajun', 'tianshui', 'dongjun', 'qiao', 'xiapi', 'badong', 'wuling', 'wenshan', 'baxi', 'qianwei', 'jiangyang', 'luling', 'qichun', 'anping', 'pingyuan', 'henei', 'hongnong', 'fengyi', 'fufeng', 'longxi', 'xiangyang', 'yanmen', 'wuchang', 'jiameng', 'fuxian', 'guangling', 'chaisang', 'xicheng', 'yiling', 'shuofang', 'wuyuan', 'xuantu', 'pengcheng', 'lean', 'nanan', 'guangwei', 'xindu', 'jiangxia', 'yidu', 'jiangxia', 'leling', 'yiyang_runan', 'danyang', 'runan', 'guangping', 'hengyang', 'xiangdong', 'jianping', 'changshan']
+new water 1732585
+ports moved 66
+common approaches 28
+rerouted 364
+ford inventory 217 retained 143 retired ['ford002', 'ford016', 'ford019', 'ford022', 'ford024', 'ford032', 'ford036', 'ford040', 'ford046', 'ford115', 'ford123', 'ford129', 'ford133', 'ford137', 'ford139', 'ford141']
+Huai [[67, 0], [230, 2]]
+named baima dongjun:wei:land 0.3
+named baima dongjun:wei:land 0.0
+named yanjin dongjun:chenliu:land 3.4
+named yanjin chenliu:henei:land 43.4
+named cangting dongping:pingyuan:land 0.2
+named cangting dongping:pingyuan:land 0.1
+GPKG [('seats', 4270), ('ports', 121), ('roads', 484), ('passes', 258), ('crossings', 471), ('piers', 134), ('ferries', 220), ('approaches', 6), ('lanes', 315), ('transfers', 9), ('proposals', 3), ('hydro_reference', 220), ('hydro_survey', 222), ('navigable', 96), ('landings', 434), ('valleys', 3)]

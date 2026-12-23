@@ -4,7 +4,7 @@ const rows=new Map();
 const kinds={river:'河流',canal:'人工渠',lake:'湖泊与洼地',coast:'岸线',variant:'异说'};
 const checks={river:'主要河流',minor:'支流小河',lake:'湖泽范围',coast:'海岸线',canal:'人工渠',variant:'异说',width:'相对河宽',anchor:'沿程地望',city:'208 城池',grid:'分幅边界',uncertain:'标出低可信',proxy:'现代参照'};
 const toggles={river:true,minor:true,lake:true,canal:true,coast:true,proxy:true,anchor:true,width:true};
-const quick={zhang:'漳水',hutuo:'滹沱河',yellow:'黄河',jiang:'长江',yunmeng:'云梦泽',delta:'古河口'};
+const quick={hun:'浑河',zhang:'漳水',hutuo:'滹沱河',yellow:'黄河',jiang:'长江',yunmeng:'云梦泽',delta:'古河口'};
 const related=[['qing','zhuo','zhang','hutuo','shared','alt','pinglu','baigou','qinghe','dalu','bohai'],
  ['yellowUp','yellow','ji','juye','delta'],['huai','huaiLake','huaiSea','r124','r158'],
  ['jiang','han','r213','yunmeng','dongting','gan','pengli','yangSea','tai'],['xi','lingnan','nan','r206','r207']];
@@ -79,7 +79,7 @@ function trace(a,active){
   if(active)line(q,'#fff0c6',w+2.5);
   line(q,c,w,dash);
  };
- if(toggles.width&&a.rank)a.parts.forEach((q,i)=>draw(q,Math.max(active?2.7:1,(.65+a.widths[i].relative*.61)*scale)));
+ if(toggles.width&&a.rank)a.parts.forEach((q,i)=>draw(q,(a.multiplier||1)*Math.max(active?2.7:1,(.65+(a.widths[i].base??a.widths[i].relative)*.61)*scale)));
  else draw(p,active?3.4:1.55);
  targets.push([p,a.id,lake]);
  if(!active&&!a.method.startsWith('现代参照')&&a.kind==='river'&&((a.rank>=4&&z<2.4)||z>2.4&&a.rank>=3||z>6)){
@@ -125,6 +125,7 @@ function details(){
  const others=related.find(ids=>ids.includes(a.id))||[];
  const old=a.old.length?'对照 4.21 · '+a.old.map(i=>'#'+i).join('、'):'无直接配对旧河段';
  const width=a.rank?`<h3>河宽 · 现代邻近河段</h3>
+ ${a.multiplier?`<p><strong>通航图宽 ×3</strong>　${a.widths.map(w=>w.base+' → '+w.relative).join('　')}</p><a href="#national/20810/20810/bank-${esc(a.id)}">查看两岸港津与道路 ↗</a>`:''}
  <div class="widths">${a.widths.map(({modern_m,ids},i)=>`<div>${['前','中','后'][i]}段<b>${modern_m?modern_m+' m':'缺测'}</b>${ids.length} 个河段</div>`).join('')}</div>
  <p>${esc(a.width_note)}按图线三等分。图示宽度 ${a.rank} 级（共 5 级），古宽无实测。表中为现代邻近同向河段中位数，可能属于其他支流。${a.kind==='river'?'':'人工渠与异说不匹配。'}</p>`:'';
  $('record').innerHTML=`<div class="rowTitle">${kinds[a.kind]}　/　${a.method}</div><h2>${esc(a.name)}</h2>
@@ -184,11 +185,11 @@ export async function mount(d,rasters){
   }
  }
  document.body.classList.add('hydro');
- document.title='建安十三年 · 古水系勘察 | Map 4.22';
- document.querySelector('header div').innerHTML='建安十三年 · 208<small>MAP 4.22 · GIS</small>';
+ document.title='建安十三年 · 古水系勘察 | Map 4.24';
+ document.querySelector('header div').innerHTML='建安十三年 · 208<small>MAP 4.24 · GIS</small>';
  document.querySelector('nav').innerHTML='<button id="home">全国</button><a href="#national">城港路网</a><a href="#xinhe">分区详查</a>';
  document.querySelector('aside').innerHTML=`
- <div class="line"><h2>古水系勘察</h2><span id="summary">208 年 · Map 4.22</span></div>
+ <div class="line"><h2>古水系勘察</h2><span id="summary">208 年 · Map 4.24</span></div>
  <div id="examples">${Object.entries(quick).map(([k,n])=>button(k,n)).join('')}</div>
  <div class="line"><select id="type" aria-label="水系类别">${option('','全部类别')+Object.entries(kinds).map(([k,v])=>option(k,v)).join('')}</select>
  <input type="search" id="search" aria-label="水系检索" placeholder="搜河流、湖泊、古地名"></div>
@@ -198,7 +199,7 @@ export async function mount(d,rasters){
  <div id="readout"></div><section id="record" aria-live="polite"></section>
  <details><summary>判读规则与数据来源</summary>
  <p>高 · 有明确记载或多个沿程地名相符。中 · 有流域或相邻时代依据。低 · 故渎争议、年代未定或仅用现代地貌。史据指地物或事件存在，定位指大致走廊，均不保证精确坐标。</p>
- <p>海岸以现代陆地外缘为参照，六处候选湾区向内陆调整。湖泽包括滩地、分汊及季节性湿地。图线不代表通航权。4.21 仅对照旧河线，海岸采用现代参照。</p>
+ <p>海岸以现代陆地外缘为参照，六处候选湾区向内陆调整。湖泽包括滩地、分汊及季节性湿地。通航河流图宽按原相对宽度放大三倍，表内现代河宽不变。图线不代表通航权。4.21 仅对照旧河线，海岸采用现代参照。</p>
  <p>相对宽度按小渠、支流、区域干流、大河、主干五级，分段递增仅为示意。GRWL 排除湖库、潮汐与运河。2 公里内轴向差不超过 30°，同一现代河段至少匹配 3 个采样点才计入。缺测不推值。</p>
  ${['NE','DEM','GW'].map(source).join('')}<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">地形数据署名 ↗</a></details>
  <details id="files"><summary>GIS 数据下载</summary><div id="links"><a download href="water208.gpkg">古水系、旧线与来源 ↓ GeoPackage</a><a download href="water208.geojson">提案要素 ↓ GeoJSON</a><a download href="water208.json">底表、岸线与索引 ↓ JSON</a></div></details>`;

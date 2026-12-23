@@ -1,0 +1,2 @@
+desktop 172 records, anchors, three modes, search, overlays, terrain, downloads and return OK
+mobile 172 records, anchors, three modes, search, overlays, terrain, downloads and return OK

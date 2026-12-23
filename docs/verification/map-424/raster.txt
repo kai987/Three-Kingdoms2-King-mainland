@@ -1,0 +1,23 @@
+classified 96 natural rivers 32 separate waterways 6
+added cells 1813949
+seats intersecting 63 ['liaodong', 'wei', 'jingzhao', 'henan', 'jiujiang', 'yuzhang', 'yulin', 'jiangxia', 'nanjun', 'cangwu', 'changsha', 'lingling', 'hanzhong', 'shujun', 'bajun', 'tianshui', 'dongjun', 'qiao', 'xiapi', 'badong', 'wuling', 'wenshan', 'baxi', 'qianwei', 'jiangyang', 'luling', 'qichun', 'anping', 'pingyuan', 'henei', 'hongnong', 'fengyi', 'fufeng', 'longxi', 'xiangyang', 'yanmen', 'wuchang', 'jiameng', 'fuxian', 'guangling', 'chaisang', 'xicheng', 'yiling', 'shuofang', 'wuyuan', 'xuantu', 'pengcheng', 'lean', 'nanan', 'guangwei', 'xindu', 'jiangxia', 'yidu', 'jiangxia', 'leling', 'yiyang_runan', 'danyang', 'runan', 'guangping', 'hengyang', 'xiangdong', 'jianping', 'changshan']
+new water 1732585
+updated overview
+updated C1
+updated C2-1
+updated C2-2
+updated C2-3
+updated C2-4
+updated C3-2
+updated D1
+updated D2-1
+updated D2-2
+updated D2-3
+updated D2-4
+updated D3-1
+updated D3-2
+updated D3-3
+updated D3-4
+updated E1
+updated E2
+updated E3

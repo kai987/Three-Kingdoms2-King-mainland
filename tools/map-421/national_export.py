@@ -25,7 +25,7 @@ def export(d,db):
                     study=c.get('review',''),banks=json.dumps(xy(c['p'])))
     for k,v in d['studies'].items():
         if 'ends' not in v:continue
-        feature('ferries',k,'LineString',v['ends'],name=v['name'])
+        feature('ferries',k,'LineString',v.get('track424',v['ends']),name=v['name'])
         for t in v['links']:feature('approaches',t['id'],'LineString',t['points'],target=t['target'])
     for k,v in d['paths'].items():
         feature('lanes',k,'LineString',v['p'],src=v['nodes'][0],dst=v['nodes'][1],mode=v['kind'],event=v['event'] or ' '.join(v.get('dates',[])))
@@ -38,6 +38,10 @@ def export(d,db):
         lines=r.get('segments',[d['paths'][r['replacement']]['p'] if 'replacement' in r else r.get('aligned',r['p'])])
         for p in lines:feature('hydro_survey',r['index'],'LineString',p,river=key,flag=r.get('flag',''),method='constrained' if 'aligned'in r else 'reach' if 'replacement'in r else 'reference')
     feature('hydro_survey','estuary','LineString',d['mouth'],river='pearl:mouth',flag='GZ',method='GZ')
+    for k,c in d.get('channels',{}).items():
+        for i,t in enumerate(c['parts']):
+            feature('navigable',k+'-'+str(i+1),'LineString',t['p'],river=c['name'],base=t['base'],width=t['width'],
+                    scale=3,lanes=json.dumps(c['lanes']),refs=' '.join(c['refs']))
     if 'fords' in d:
         feature('hydro_survey','hun','LineString',d['hun']['p'],river='浑河',flag='HN HR',method='valley')
         for k,f in d['fords'].items():

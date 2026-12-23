@@ -147,7 +147,7 @@ function waterAt(r,x,y){
 }
 let national;
 function paint(r){
- const key=[base,national?.xin,phase,phase==='old'&&reviewing(),layers.water,layers.oldLane].join();
+ const key=[base,national?.xin,phase,phase==='old'&&reviewing(),layers.water,layers.oldLane,layers.delta].join();
  if(r.last===key)return r.surface;
  const c=r.surface??=document.createElement('canvas');c.width=r.width;c.height=r.height;
  const ctx=c.getContext('2d'),im=ctx.createImageData(c.width,c.height),pixels=im.data;
@@ -161,7 +161,8 @@ function paint(r){
   const a=Math.floor((x+.5)*1248/r.width),b=Math.floor((y+.5)*r.h*8/r.height);
   const wet=layers.water&&(r.national?national.wet(r,i):waterAt(r,a,b));
   const old=r.k==='han'&&phase==='both'&&layers.water&&r.original[i];
-  const color=wet?[44,124,153]:old?[155,198,203]:base==='form'&&!vals[i]?[202,196,166]:lut[clamp(vals[i]*(base==='height'||base==='relief'?10:1),0,lut.length-1)];
+  const added=wet&&layers.delta&&r.added&&(r.added[i>>3]&(128>>(i&7)));
+  const color=added?[119,214,205]:wet?[44,124,153]:old?[155,198,203]:base==='form'&&!vals[i]?[202,196,166]:lut[clamp(vals[i]*(base==='height'||base==='relief'?10:1),0,lut.length-1)];
   const shade=wet?0:(r.shade[i]-128)*(base==='height'?1:.55);
   for(let j=0;j<3;j++)pixels[4*i+j]=color[j]+shade;
   pixels[i*4+3]=255;

@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const assert=require('node:assert/strict');
-const data=require('../../build/m422/public/water208.json');
+const data=process.env.REQUIRE_424?require('../../build/m424/public/water208.json'):require('../../build/m422/public/water208.json');
 const root='http://127.0.0.1:'+(process.env.PORT||18982)+'/';
 async function test(browser,touch){
  const device=touch?'mobile':'desktop';
