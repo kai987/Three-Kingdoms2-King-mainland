@@ -1,0 +1,2 @@
+desktop 1400x900 22 records, phases, water reach, picking, sources, cache, 3 downloads OK
+touch 390x844 22 records, phases, water reach, picking, sources, cache, 3 downloads OK

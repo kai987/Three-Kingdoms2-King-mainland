@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山川道里 · 港津勘察</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="atlas.css"><script defer src="atlas.js"></script></head>
+<body>
+<header>
+<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 32 17 8l9 15 5-8 11 17M11 18l6 2 4-4M2 36h40M5 40h34"/><circle cx="32" cy="7" r="4"/></svg>
+<h1>山川道里 <small>港津勘察</small></h1>
+<nav aria-label="选择区域"><button data-zone="han">汉中六城</button><button data-zone="d22">燕赵齐鲁</button></nav>
+<div class="edition">建安十三年 · 208 <small>MAP 4.15</small></div>
+</header>
+<main>
+<section id="sheet" aria-label="交互地形图">
+<canvas id="chart" tabindex="0" aria-label="点击港渡，拖动平移，滚轮或双指缩放，Home 复位"></canvas>
+<div class="tools"><button id="height" aria-pressed="true">高程</button><button id="grade" aria-pressed="false">坡度</button></div>
+<div class="tools phases"><button id="old">原图</button><button id="both" aria-pressed="true">对照</button><button id="new">建议</button></div>
+<div class="north">北<svg viewBox="0 0 32 37" fill="#fffce7" stroke="currentColor" stroke-width="1.3"><path d="M16 2 29 34 16 27 3 34Z"/><path fill="currentColor" d="M16 2V27L3 34Z"/></svg></div>
+<div class="nav"><button id="plus" aria-label="放大">＋</button><button id="home" aria-label="复位">⌂</button><button id="minus" aria-label="缩小">−</button></div>
+<div id="scale"></div>
+<div id="bar"><b id="range"></b><div id="ramp"></div><div id="ticks"></div></div>
+<div id="load" role="status">正在读取高程和路网…</div>
+</section>
+<aside>
+<div class="heading"><h2 id="area">港渡勘察</h2><span id="count"></span></div>
+<div class="pick"><select id="route" aria-label="选择港口或渡口"></select><button id="focus">定位</button></div>
+<div class="quick"><button data-site="hanzhong">汉中</button><button data-site="xicheng">西城</button><button data-site="qinghe-west">清河西港</button><button data-site="baima">白马津</button></div>
+<div class="key"><span>┄ 原线</span><span>━ 建议路</span><span>◆ 泊位</span><span>□ 岸点</span></div>
+<section id="record" aria-live="polite">
+<div class="heading"><h3 id="title"></h3><span id="kind"></span></div>
+<div class="rank"><span id="evidence"></span><span id="location"></span><span id="radius"></span></div>
+<p id="action"></p><button id="waterView" hidden>查看白沟至渤海全段</button><p id="why"></p><p id="limit"></p>
+<table><thead><tr><th>位置与里程</th><th>4.14 原位</th><th>208 年建议</th></tr></thead><tbody id="coords"></tbody></table>
+<div id="gradebox">
+<div class="heading"><h3>到岸高程</h3><span id="peak"></span></div>
+<canvas id="profile" aria-label="接驳路高程剖面"></canvas>
+<div class="heading"><span id="slope"></span><span id="bridges"></span></div>
+</div>
+<h3>史料与比定依据</h3>
+<div id="refs"></div>
+</section>
+<details><summary>水岸、里程与可信度说明</summary>
+<p>地形采用现代 Copernicus DEM。蓝色为游戏水面，建议图在南郑、西城按地形收窄汉水，浅蓝为对照图中原水面超出部分。青白虚线表示查勘水系，橙色虚线表示通航存疑。灰褐虚线为旧路，朱红线为建议路，两线重合时建议路在上。点「原图」可单独查看。</p>
+<p>经度在前，纬度在后，单位为度。坐标仅供配准。两版里程均止于岸边，岸点至泊位用点线示意，不能据游戏河宽估算实际桥长与码头长度。原图可见淡金色城际路参考线，建议图仅比较港路。</p>
+<p>史据评估文献对事件或水系的支持，定位评估能否缩小查勘区。高指直接记载，中指间接或后出材料，低指仅有弱线索。虚线圈为人工选取的查勘半径，不能当作统计置信区间。三津的史据针对汉末交通，未证实 208 年当日水情。港口沿用游戏名。</p>
+<p id="notice"></p></details>
+<a id="export" download>下载原位与建议线 · GeoJSON ↓</a>
+<a id="package" href="survey-208.gpkg" download>下载两区 GIS 数据与史料 · GeoPackage ↓</a></aside></main></body></html>
