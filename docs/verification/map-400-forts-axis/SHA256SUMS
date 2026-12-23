@@ -1,0 +1,11 @@
+30c1c2391bb012a86e69921f35fc7a194d21efe936ddd2efe240a90f00f4c76d  art/map-400-forts/normal.png
+9b8a537a2e941bdd1989e47496c706c8b5ce716ac9a49b13b0874ddb476be8cd  art/map-400-forts/large.png
+c03c2f848d791091a2c45e7e1910a591358451dcb23f396984e5a0bb55aec0f6  art/map-400-forts/giant.png
+c30e209ba9b30ef22007f1f8e9cbbbc21e060b6b12968fd70a1f94ea9ad97b23  art/map-400-forts/axis/giant.png
+83ad2be12a7b48b4944a535d3d4b4b0b28b6e641242b8fdb142a5f5729ac97d3  art/map-400-forts/axis/index.html
+13f335c37f9b93e009b2d7af8a8e2a8d3ec5001c8180b4c98d1de50ad078e806  art/map-400-forts/axis/normal.png
+81d7497c4fd9161774bcc4bd9b075aa405badae23b3493f42451daf09e91a795  docs/verification/map-400-forts-axis/README.md
+2539ac321bf10ab0b6a764fd8432c8bbb6b689b766888e41993dd8eedddad853  docs/verification/map-400-forts-axis/plan.md
+122155f0cb0e06ba7b08531183f70e6a4f3409b79bd971b24efd7349cdcdc4d2  docs/verification/map-400-forts-axis/prompts.json
+c757b8b45b36ed0180a8e23690d3d21aed874831fc83d90b14507d9e747675d1  docs/verification/map-400-forts-axis/audit.cjs
+96d90d9934cfab253bf84c00c6b990eeebf6d50d83007225997b6ef4394632b3  docs/verification/map-400-forts-axis/checks.txt
