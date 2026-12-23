@@ -260,13 +260,6 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
  content:"";width:1.46em;height:1.42em;background:var(--court-icons) var(--symbol) / 300% 300% no-repeat;
  filter:saturate(.72) brightness(1.18)
 }
-#inspector :is(.setup-ruler-portrait,.owner) [data-portrait-person="san14-candidate-0521"]{--ruler-x:0%}
-#inspector :is(.setup-ruler-portrait,.owner) [data-portrait-person="san14-candidate-0952"]{--ruler-x:50%}
-#inspector :is(.setup-ruler-portrait,.owner) [data-portrait-person="san14-candidate-0553"]{--ruler-x:100%}
-#inspector :is(.setup-ruler-portrait,.owner) :is([data-portrait-person="san14-candidate-0521"],[data-portrait-person="san14-candidate-0952"],[data-portrait-person="san14-candidate-0553"]) .portrait-frame{
- background:var(--ruler-art,url("assets/court-rulers.webp")) var(--ruler-x) 18% / 300% auto no-repeat
-}
-#inspector :is(.setup-ruler-portrait,.owner) :is([data-portrait-person="san14-candidate-0521"],[data-portrait-person="san14-candidate-0952"],[data-portrait-person="san14-candidate-0553"]) .portrait-frame img{opacity:0}
 @media(min-width:1001px) and (min-height:541px){
  body:not([data-map-screen]) main .game-layout:has(#inspector.setup-menu){
   --wing:clamp(255px,25.72vw,550px);grid-template-columns:var(--wing) minmax(0,1fr) max(var(--wing),285px);
@@ -447,7 +440,9 @@ body #dialog .court-gallery button:hover{color:var(--pale);outline:2px solid #d1
 }
 #inspector .court-chapter img,#inspector .court-scenes img,#dialog .court-gallery img,
 #inspector .portrait-frame,#game-loading-cover button::before,#inspector .command-books::before{image-rendering:auto}
-#inspector #setup-summary .portrait-frame{background-position-y:0%}
+#inspector :is(#setup-summary,.owner) .portrait-frame img[src*="/assets/court/rulers/"]{
+ object-fit:cover;object-position:50% 25%
+}
 
 body #map-dock .map-zoom-controls,body #map-dock .map-zoom-controls output,body #map-dock .city-jump select,
 body #inspector:has(.city-command-tabs) .inspector-heading button,body .mobile-inspector-bar:not([hidden]){
@@ -672,7 +667,6 @@ html:lang(ja) .map-city-name{font-family:var(--ui)}
 #game-loading-cover[data-cover=river] #title-actions button:disabled{opacity:.56}
 
 /* Scenario emblems and character plates */
-#inspector .setup-ruler-portrait{--ruler-art:url("assets/ui20/court-rulers.webp")}
 #inspector #setup-summary .setup-ruler-portrait,.court-city .owner{position:relative}
 #setup-summary .setup-ruler-portrait::after,.court-city .owner:has(.portrait-frame)::after{
  content:"";pointer-events:none;position:absolute;inset:0;border:1px solid #c6a366;
@@ -943,18 +937,6 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
 }
 #game-loading-cover[data-cover=river] #game-loading-start:lang(zh-Hant){
  font-weight:400;font-synthesis:none;-webkit-text-stroke:.014em currentColor
-}
-/* Only the depicted person receives the two Chibi plates. The underlying
-   portrait remains available if this optional illustration cannot load. */
-#inspector :is(.setup-ruler-portrait,.court-city .owner) [data-portrait-person="san14-candidate-0521"] .portrait-frame{
- position:relative
-}
-#inspector :is(.setup-ruler-portrait,.court-city .owner) [data-portrait-person="san14-candidate-0521"] .portrait-frame::before{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:url("assets/court/cao.webp") 0 0 / 200% auto no-repeat
-}
-#inspector .court-city .owner [data-portrait-person="san14-candidate-0521"] .portrait-frame::before{
- background-size:252% auto;background-position:91% 4%
 }
 .court-seat{--symbol:0% 50%}
 .court-cities{--symbol:50% 50%}

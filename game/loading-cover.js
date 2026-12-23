@@ -20,9 +20,19 @@
   if(typeof root.GamePaths?.asset==='function')return root.GamePaths.asset(value);
   try{return new URL(value.slice(1),doc.baseURI).href;}catch{return value;}
  }
+ // Only reviewed alternate openings have paintings. Keep their captions
+ // distinct from the historical episodes even before the catalog loads.
+ const alternate=new Map([
+  ['mainland197-07',['皇帝呂布','皇帝呂布','lubu']],
+  ['mainland201-05',['華北霸者・袁紹','華北の覇者・袁紹','yuan_shao']],
+  ['mainland209-06',['志在千里','志在千里','wei']],
+  ['mainland210-11',['二分天下之計','天下二分計','wu']],
+  ['mainland212-06',['錦馬超展翅高飛','錦馬超飛翔','ma_teng']],
+  ['mainland235-01',['越過秋風','秋風越えて','shu']]
+ ]);
  function historicalArt(row,fullSize=false){
   const key=/^mainland(\d{3}-\d{2}(?:-[a-z]+)?)$/.exec(row.id);
-  if(!key||row.main_scenario?.fictional)return null;
+  if(!key||(row.main_scenario?.fictional&&!alternate.has(row.id)))return null;
   return asset('/assets/loading/history/'+(fullSize?'4k/':'')+key[1]+'.webp');
  }
  // The menu groups paintings by opening. The carousel orders what they depict.
@@ -75,6 +85,11 @@
  function openingArt(row){
   const url=historicalArt(row);
   if(!url)return null;
+  if(alternate.has(row.id)){
+   const [zh,ja]=alternate.get(row.id),when=row.id.slice('mainland'.length);
+   const prefix=when.slice(0,3)+'年・';
+   return {when,title:[prefix+'假想・'+zh,prefix+'仮想・'+ja],url,large:historicalArt(row,true)};
+  }
   const depiction=openingScenes.get(row.id);
   return {when:depiction?.[0]??row.id.slice('mainland'.length),title:depiction?depiction.slice(1):row.title,url};
  }
@@ -95,14 +110,16 @@
  function paintings(row){
   const opening=openingArt(row);
   if(!opening)return [];
-  const lead=openingLeads[row.id.slice('mainland'.length)];
+  const lead=alternate.get(row.id)?.[2]??openingLeads[row.id.slice('mainland'.length)];
   return [opening,...episodeArts(row)].map(art=>({
    ...art,scenario:row.id,faction:episodeLeads[art.key]??lead
   }));
  }
  // Start before the campaign catalog arrives. Its first four entries are
  // identical, so loading it never resets or replays the current scene.
- const initial=paintings({id:'mainland184-02'}).sort(byDate);
+ const standard=paintings({id:'mainland184-02'}).sort(byDate);
+ const alternateOnly=root.location?.hash==='#if';
+ const initial=alternateOnly?Array.from(alternate.keys(),id=>paintings({id})[0]):standard;
  // A direct link to the illustrated Chibi menu uses the same opening and
  // faction mapping as its carousel entry. Leave normal chronology untouched.
  const pinned=root.location?.hash==='#red-fleet'
@@ -111,7 +128,7 @@
  let scenes=initial,currentScene=null,pendingImage,sceneTimer,chooseOpening;
  function setScenarios(rows,choose){
   chooseOpening=choose;
-  if(scenes===initial&&rows.length)scenes=initial.concat(rows.filter(row=>row.id!=='mainland184-02').flatMap(paintings)).sort(byDate);
+  if(!alternateOnly&&scenes===initial&&rows.length)scenes=initial.concat(rows.filter(row=>row.id!=='mainland184-02').flatMap(paintings)).sort(byDate);
  }
  function restartScenes(){
   root.clearTimeout?.(sceneTimer);
@@ -151,7 +168,7 @@
   const width=Math.max(root.innerWidth||0,(root.innerHeight||0)*16/9)*(root.devicePixelRatio||1);
   const detailed=width>1800&&!root.navigator?.connection?.saveData;
   const url=row===pinned&&!detailed?asset('/assets/court/red-cliffs.webp'):
-   (row.refined||row===initial[0]||row.key==='baima')&&detailed?row.large:row.refined||row.url;
+   (row.refined||row===initial[0]||row.key==='baima'||alternate.has(row.scenario))&&detailed?row.large:row.refined||row.url;
   if(url!==row.url)node.originalArt=row.url;
   node.src=url;
  }
@@ -171,7 +188,7 @@
   const language=locale(),words=copy[language];
   cover.setAttribute('data-l10n-native',language);cover.setAttribute('lang',language);
   cover.setAttribute('data-phase',state.failed?'failed':openingReady?'ready':state.ready?'initializing':state.phase);
-  switchArt.textContent=language==='ja'?(classic?'史実の表紙':'旧版の表紙'):(classic?'史實封面':'經典封面');
+  switchArt.textContent=language==='ja'?(classic?'絵巻の表紙':'旧版の表紙'):(classic?'繪卷封面':'經典封面');
   switchArt.setAttribute('aria-pressed',String(classic));
   subtitle.textContent=words.subtitle;description.textContent=words.description;
   const title=classic?null:(currentScene??first).title;
@@ -295,7 +312,7 @@
  function enterGame(){
   checkReady();if(!openingReady||state.failed||dismissed)return;
   // Capture the captioned image, never a pending download or the next timer.
-  const scene=classic?initial[0]:(currentScene??first),choose=chooseOpening;
+  const scene=classic?standard[0]:(currentScene??first),choose=chooseOpening;
   void audio?.unlock();audio?.play('confirm');dismiss();
   choose?.(scene.scenario,scene.faction);
   (doc.querySelector('#scenario')||doc.querySelector('#begin')||doc.querySelector('#allocate'))?.focus?.({preventScroll:true});
@@ -373,7 +390,7 @@
    restartScenes();
   }
   painting.onerror=()=>{
-   if(pinned&&painting.originalArt){painting.src=painting.originalArt;delete painting.originalArt;return;}
+   if((pinned||alternateOnly)&&painting.originalArt){painting.src=painting.originalArt;delete painting.originalArt;return;}
    if(!dismissed){changeArt(true);switchArt.hidden=true;}
   };
   switchArt.onclick=()=>changeArt(!classic);

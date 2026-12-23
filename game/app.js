@@ -844,21 +844,15 @@ function titleActions(scenarios){
  };
 }
 
-// Fictional chapters borrow related paintings only for the chooser, never
-// entering the dated history deck or changing the cover's opening faction.
-const alternatePaintings={
- 'mainland197-07':'198-03','mainland201-05':'200-01','mainland209-06':'208-10',
- 'mainland210-11':'215-08','mainland212-06':'211-07-tongguan','mainland235-01':'234-02'
-};
 function scrollOfYears(rows,selected){
  return rows.map(row=>{
-  const related=row.main_scenario?.fictional&&alternatePaintings[row.id];
-  const art=globalThis.GameLoadingCover?.openingArt?.(related?{id:'mainland'+related}:row);
+  const fictional=row.main_scenario?.fictional;
+  const art=globalThis.GameLoadingCover?.openingArt?.(row);
   const caption=row.main_scenario?.title_i18n;
   const label=GameI18n.traditional(caption?.['zh-Hant']||row.main_scenario?.title||row.title.split(' · ').at(-1));
   return `<button type="button" class="court-chapter" data-chapter="${escapeHtml(row.id)}" aria-pressed="${row.id===selected}">
    ${art?`<img loading="lazy" alt="" src="${escapeHtml(art.url)}">`:'<i aria-hidden="true"></i>'}
-   <span><b>${related?'<small>IF</small> ':''}${row.year} · ${String(row.month).padStart(2,'0')}</b>${caption?.ja?battleText(label,caption.ja):escapeHtml(label)}</span></button>`;
+   <span><b>${fictional?'<small>IF</small> ':''}${row.year} · ${String(row.month).padStart(2,'0')}</b>${caption?.ja?battleText(label,caption.ja):escapeHtml(label)}</span></button>`;
  }).join('');
 }
 

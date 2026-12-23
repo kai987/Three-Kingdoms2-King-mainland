@@ -245,6 +245,18 @@ def playable_catalogs():
             for name in json.loads((HERE / 'data' / group / 'index.json').read_text(encoding='utf-8'))['catalogs']]
 
 
+def court_ruler_static_assets():
+    """Publish only the named portraits from the generated client registry."""
+    assets = {'/court-rulers.js': ('court-rulers.js', 'text/javascript; charset=utf-8')}
+    registry = (HERE / 'court-rulers.js').read_text(encoding='utf-8')
+    for key in re.findall(r'^  "((?:san14-candidate-[0-9]{4}|historical-[a-z-]+|world-[a-z_]+-chief))":', registry, re.M):
+        for tier in ('', 'thumb/'):
+            path = f'assets/court/rulers/{tier}{key}.webp'
+            if (HERE / path).is_file() and not (HERE / path).is_symlink():
+                assets['/' + path] = (path, 'image/webp')
+    return assets
+
+
 def historical_cover_static_assets():
     """Publish the catalog paintings and the curated historical scenes."""
     assets = {}
@@ -1180,6 +1192,7 @@ def main():
     static.update(original_ui_static_assets())
     static.update(event_scene_static_assets())
     static.update(historical_cover_static_assets())
+    static.update(court_ruler_static_assets())
     static.update(equipment_icon_static_assets())
     static.update(battle_static_assets())
     static.update(siege_static_assets())

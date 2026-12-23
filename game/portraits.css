@@ -37,3 +37,4 @@
 /* Keep the original 4:5 slots. Trim only the sides of square frontier art. */
 body img[src*="/assets/frontier/"],body .dialogue-face img[src*="/assets/frontier/"],
 body .portrait-frame img[src*="/assets/frontier/"]{object-fit:cover;object-position:center;image-rendering:auto}
+body .portrait-frame img[src*="/assets/court/rulers/"]{object-fit:cover;object-position:center;image-rendering:auto}

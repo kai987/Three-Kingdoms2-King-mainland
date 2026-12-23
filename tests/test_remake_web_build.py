@@ -127,12 +127,10 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         catalogs.extend(json.loads((data / 'supplements/index.json').read_bytes())['catalogs'])
         for name in catalogs:
             row = json.loads((data / name).read_bytes())
-            if row.get('main_scenario', {}).get('fictional'):
-                continue
             key = row['id'].removeprefix('mainland')
             expected[f'{prefix}{key}.webp'] = (1672, 941)
             expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
-        self.assertEqual(len(expected), 48)
+        self.assertEqual(len(expected), 60)
         for key in ('zhang-jiao', 'changshe', 'guangzong', 'baima', 'longzhong', 'changban', 'xiaoyao', 'white-robes', 'yiling', 'eight-formations', 'wooden-ox', 'ganlu'):
             expected[f'{prefix}{key}.webp'] = (1672, 941)
             expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
@@ -149,6 +147,22 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 digest = hashlib.sha256(raw).hexdigest()
                 self.assertNotIn(digest, seen)
                 seen.add(digest)
+
+    def test_ruler_assets_are_bound_to_the_registry_at_both_entry_points(self):
+        registry = (ROOT / 'game/court-rulers.js').read_text()
+        people = json.loads(registry.split('Object.freeze(', 1)[1].split(');', 1)[0])
+        self.assertEqual(len(people), 122)
+        expected = {'/court-rulers.js': ('court-rulers.js', 'text/javascript; charset=utf-8')}
+        for key in people:
+            for tier in ('', 'thumb/'):
+                name = f'assets/court/rulers/{tier}{key}.webp'
+                expected['/' + name] = (name, 'image/webp')
+                pixels = 176 if tier else people[key]
+                self.assertEqual(self.backdrop_size(WEB.safe_read(ROOT / 'game', name)), (pixels, pixels))
+        self.assertEqual(SERVER.court_ruler_static_assets(), expected)
+        published = WEB.static_allowlist()
+        for url, (path, _) in expected.items():
+            self.assertEqual(published[url[1:]], path)
 
     def test_four_opening_paintings_keep_original_and_offer_uhd(self):
         published = WEB.static_allowlist()

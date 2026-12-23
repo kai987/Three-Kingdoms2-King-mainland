@@ -85,12 +85,26 @@
     generated.set(person.id,Object.freeze(row));
    }
   }
-  function entry(id){
+  function baseEntry(id){
    if(northern.has(id))return {...frontier(northern.get(id)),fictional:false};
    return typeof id==='string'?(generated.get(id)||index?.people[id]||
    (/^world-[a-z_]{2,24}-(?:chief|guard)$/.test(id)?frontier(id):
    id==='historical-cai-yang-runan'?caiYang:null)):null;}
+  // Bind artwork to a person, never a faction. Retain the old asset chain
+  // for partial downloads, old installations and non-ruler officers.
+  function entry(id){
+   const base=baseEntry(id),side=root.CourtRulers?.[id];
+   if(!Number.isInteger(side))return base;
+   const dir='/assets/court/rulers/';
+   return {...base,painting:{path:dir+id+'.webp',width:side,height:side},
+    head:{path:dir+'thumb/'+id+'.webp',width:176,height:176}};
+  }
   function selectedAsset(row,size){
+   if(row?.painting){
+    const compact=size==='roster'||size==='library'||size==='battle';
+    const art=(compact?[row.head,row.painting]:[row.painting,row.head]).find(item=>!failedPaths.has(item.path));
+    if(art)return {...art,enhanced:true,painted:true};
+   }
    if(!row?.path)return null;
    if((size==='roster'||size==='library')&&row.thumbnail&&!failedPaths.has(row.thumbnail.path))return{...row.thumbnail,enhanced:true};
    const variant=[row.white,row.refined,row.enhanced].find(item=>item&&!failedPaths.has(item.path));
@@ -98,7 +112,7 @@
    return failedPaths.has(row.path)?null:{path:row.path,width:row.width||index?.width||32,height:row.height||index?.height||40,enhanced:false};
   }
   function asset(id){return selectedAsset(entry(id));}
-  const assetPaths=row=>[row.path,row.enhanced?.path,row.refined?.path,row.white?.path,row.thumbnail?.path];
+  const assetPaths=row=>[row.painting?.path,row.head?.path,row.path,row.enhanced?.path,row.refined?.path,row.white?.path,row.thumbnail?.path];
   function failAsset(id,path){const row=entry(id);if(!row||typeof path!=='string'||!assetPaths(row).includes(path))return false;failedPaths.add(path);refresh();return true;}
   function civilAsset(key){
    return selectedAsset(civilEntry(key));
@@ -111,6 +125,7 @@
    return value?`<img data-civil-portrait="${escape(key)}" data-civil-name="${escape(rawName||'')}" class="${className}" src="${escape(root.GamePaths?.asset(value.path)||value.path)}" width="${value.width}" height="${value.height}" alt="${escape(name?name+'・'+title:title)}" loading="lazy" decoding="async">`:`<span class="${className} civil-staff-placeholder" role="img" aria-label="${escape(title)}">吏</span>`;
   }
   function description(row,asset=null){
+   if(asset?.painted)return text('君主繪像・非史實容貌','君主肖像・史実の容貌ではありません');
    if(!row)return text(status==='idle'||status==='loading'?'肖像準備中':'肖像待補',status==='idle'||status==='loading'?'肖像を準備中':'肖像は未設定です');
    if(row.kind==='generic_placeholder')return text('共用武將占位肖像','共通の武将用仮肖像');
    if(row.thumbnail&&asset?.path===row.thumbnail.path)return row.kind==='nes_original'

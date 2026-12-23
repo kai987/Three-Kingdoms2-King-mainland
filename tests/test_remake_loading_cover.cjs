@@ -149,13 +149,15 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  assert.equal(fire.when,'222-06');
  assert.deepEqual([...fire.title],['222年・夷陵，陸遜火燒連營','222年・夷陵の戦い、陸遜の火計']);
  const imaginary={id:'mainland197-07',main_scenario:{fictional:true}};
- assert.equal(api.historicalArt(imaginary),null);
+ assert.equal(api.historicalArt(imaginary),'/nested/assets/loading/history/197-07.webp');
+ assert.equal(api.historicalArt({...imaginary,id:'mainland299-01'}),null);
+ assert.deepEqual([...api.openingArt(imaginary).title],['197年・假想・皇帝呂布','197年・仮想・皇帝呂布']);
  assert.equal(api.historicalArt({id:'mainland../184-02'}),null);
  assert.equal(api.historicalArt(late,true),'/nested/assets/loading/history/4k/211-07-tongguan.webp');
  api.setScenarios([late,imaginary,early,{id:'mainland207-09',title:'三顧茅廬'}]);f.changeMotion(false);assert.equal(pictures.length,0);
  tick(4500);assert.equal(pictures[0].src,'/nested/assets/loading/history/184-02.webp');
  pictures[0].onerror();tick(6000);
- for(const key of ['changshe','guangzong','winter-beacon']){
+ for(const key of ['changshe','guangzong','197-07','winter-beacon']){
   const skipped=pictures.pop();
   assert(skipped.src.endsWith('/'+key+'.webp'));
   if(key==='winter-beacon'){
@@ -201,10 +203,10 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  api.setScenarios(rows);f.changeMotion(false);
  assert.deepEqual(rows.map(r=>r.id),order,'No reordering of the actual scenario menu');
  const expected=[
-  '184-02','changshe','guangzong','188-06','190-01','191-10','194-06','spring-town','196-06','198-03','baima','200-01','202-06',
-  'winter-beacon','207-09','longzhong','river-dusk','changban','red-fleet','208-10','211-07-tongguan','212-12','xiaoyao','215-08','217-07',
+  '184-02','changshe','guangzong','188-06','190-01','191-10','194-06','spring-town','196-06','197-07','198-03','baima','200-01','201-05','202-06',
+  'winter-beacon','207-09','longzhong','river-dusk','changban','red-fleet','208-10','209-06','210-11','211-07-tongguan','212-06','212-12','xiaoyao','215-08','217-07',
   '219-07','white-robes','221-07','yiling','225-07','227-02','eight-formations','wooden-ox','234-02',
-  '238-01','249-01','ganlu','263-05','279-11'
+  '235-01','238-01','249-01','ganlu','263-05','279-11'
  ];
  for(const [i,key] of expected.entries()){
   assert.equal(queue.length,1);
@@ -230,11 +232,11 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  const picks={
   '184-02':'yellow_turban yellow_turban han yellow_turban',
   '188-06':'han','190-01':'yuan_shao','191-10':'yuan_shao','194-06':'wei',
-  '196-06':'wei wei','198-03':'lubu','200-01':'wei wei','202-06':'yuan_shang',
-  '207-09':'wei shu shu','208-10':'wei shu wu wu','211-07-tongguan':'ma_teng',
+  '196-06':'wei wei','197-07':'lubu','198-03':'lubu','200-01':'wei wei','201-05':'yuan_shao','202-06':'yuan_shang',
+  '207-09':'wei shu shu','208-10':'wei shu wu wu','209-06':'wei','210-11':'wu','211-07-tongguan':'ma_teng','212-06':'ma_teng',
   '212-12':'shu','215-08':'wei wu','217-07':'shu','219-07':'shu wu',
   '221-07':'shu wu','225-07':'shu','227-02':'shu shu','234-02':'shu shu',
-  '238-01':'wei','249-01':'wei wei','263-05':'wei','279-11':'wei'
+  '235-01':'shu','238-01':'wei','249-01':'wei wei','263-05':'wei','279-11':'wei'
  };
  const roster=['campaigns','supplements'].flatMap(group=>read(group+'/index.json').catalogs.map(read));
  const choices=Object.entries(picks).flatMap(([key,ids])=>ids.split(' ').map(id=>['mainland'+key,id]));
@@ -259,7 +261,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   page.node('game-loading-start').onclick();
   assert.deepEqual(calls,[[scenario,faction]],'Start on '+(expected[index-1]??'zhang-jiao'));
  }
- console.log('40 covers selected the expected playable factions exactly once');
+ console.log(choices.length+' covers selected the expected playable factions exactly once');
 }
 
 const retried=fixture(),{panel,button}=retried.status(),oldParent=panel.parentNode,oldNext=panel.nextSibling;
