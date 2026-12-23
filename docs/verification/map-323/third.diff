@@ -1,0 +1,69 @@
+--- fit.js
++++ third-fit.js
+@@ -1376,5 +1375,0 @@
+-  function samples(run){
+-   return run.samples??=run.points.concat(run.path.filter(e=>e.c).map(e=>({
+-    p:mix(mix(e.a.p,e.b.p,.5),e.c,.5)
+-   })));
+-  }
+@@ -1401,2 +1395,0 @@
+-   // Sampling the knots alone can equate two very different arches
+-   // whose endpoints coincide. Include the middle of each quadratic.
+@@ -1407,2 +1400 @@
+-   const route=alternate.flatMap(samples),strand=samples(run);
+-   if(!shadows(strand,route,width)||!shadows(route,strand,width))continue;
++   if(!shadows(run.points,track,width)||!shadows(track,run.points,width))continue;
+@@ -1686,3 +1678 @@
+-    const p=aim(v,x,y),local=[];
+-    nearby(p,r,t=>{if(t.runs)local.push(t)});
+-    const w=nearest(local,p);
++    const p=aim(v,x,y),w=nearest(hubs,p);
+@@ -1730,48 +1719,0 @@
+-   // After removing a bypass the surviving roads may now run together
+-   // well beyond the old junction. Walk through retired junctions, but
+-   // stop at live branches, castles, bridges and one-way roads.
+-   function lead(start,e){
+-    const path=[],points=[start];
+-    let v=start,len=0;
+-    while(e&&!directed.has(e.i)&&!e.rebend&&len<42){
+-     const w=other(e,v);
+-     if(w===start||wet(...w.p)||wet(...mix(v.p,w.p,.5)))break;
+-     path.push(e);points.push(w);len+=distance(v.p,w.p);
+-     const out=live(w);
+-     if(w.town||out.length!==2)break;
+-     e=out.find(t=>t!==e);v=w;
+-    }
+-    return {path,points};
+-   }
+-   function converge(start,host,side){
+-    // Pair stations by position to allow for different sampling densities.
+-    let end=0;
+-    for(const v of host.points.slice(1)){
+-     const q=nearest(side.points,v.p);
+-     if(distance(v.p,q.p)>2.5||wet(...mix(v.p,q.p,.5)))break;
+-     end++;
+-    }
+-    for(let j=end;j>=2;j--){
+-     const a=host.points[j];
+-     if(distance(a.p,start.p)<12)return;
+-     const near=side.points.indexOf(nearest(side.points,a.p));
+-     for(let k=near+2;k<Math.min(side.path.length,near+6);k++){
+-      const b=side.points[k],next=side.path[k];
+-      const h=direction(a.p,b.p),enter=heading(a,host.path[j-1])+Math.PI-h;
+-      const exit=heading(b,next)-h;
+-      if(Math.cos(enter)<.6||Math.cos(exit)<.6||distance(a.p,b.p)<3)continue;
+-      if(replace('shared',side,start,b,a,b,[[Math.atan2(Math.sin(enter),Math.cos(enter))*.65,exit]]))return true;
+-     }
+-    }
+-   }
+-   for(const v of hubs){
+-    if(v.town||v.runs.length<3)continue;
+-    const arms=live(v);
+-    if(arms.length!==3)continue;
+-    for(let i=0;i<3;i++){
+-     const a=arms[i],b=arms[(i+1)%3];
+-     if(turn(heading(v,a),heading(v,b))>.7)continue;
+-     const l=lead(v,a),r=lead(v,b);
+-     if(converge(v,l,r)||converge(v,r,l))break;
+-    }
+-   }

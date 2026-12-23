@@ -1374,8 +1374,6 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .fort-standard{transform:translate(5px,-3px) scale(var(--flag-local,.48))}
  & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}
  & .city-tablet .map-city-name{font-weight:500}
- & .fort-leaders>*{vector-effect:non-scaling-stroke;stroke-width:1.4;opacity:.65}
- & .fort-leaders circle{r:.5px}
  & [data-map-wharf]>path{transform:scale(.31)}
  & [data-map-wharf]:is(:focus-visible,:hover)>path{transform:scale(.49)}
  & [data-headquarters]{transform-box:fill-box;transform-origin:center;scale:.42}

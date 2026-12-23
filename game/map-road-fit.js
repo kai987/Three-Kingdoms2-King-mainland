@@ -1186,10 +1186,12 @@
    edge.split=true;
    return v;
   }
-  for(const [origin,p] of sites){
+  const gatesById=new Map();
+  for(const [origin,p,id] of sites){
    const closest=gate(p);
    if(!closest)continue;
    closest.town=true;
+   if(id)gatesById.set(id,closest);
    towns.push(closest);
    if(distance(origin,p)>1.5)nearby(origin,12,v=>{
     if(distance(v.p,origin)<12)v.moved=true;
@@ -1342,9 +1344,80 @@
    for(const v of vertices.values()){v.order=0;v.live=false;v.parent=v.via=null}
    trace();
   }
+  // Rebuild the junction graph after the landing and gate changes. The
+  // old arms can now end in the middle of a road. Keep every castle as a
+  // stop, including one whose access lies inside an original SVG stroke.
+  const hubs=[],runs=[],visited=new Set();
+  const active=v=>v.adj.filter(e=>e.keep);
+  for(const v of vertices.values()){
+   const n=active(v).length;
+   if(n&&(v.town||n!==2)){v.runs=[];hubs.push(v)}
+  }
+  for(const a of hubs)for(const first of active(a)){
+   if(visited.has(first))continue;
+   let v=a,e=first;
+   const path=[],points=[a],run={a,path,points,length:0};
+   do{
+    visited.add(e);path.push(e);
+    const w=other(e,v);
+    run.length+=distance(v.p,w.p);points.push(w);v=w;
+    if(v.runs)break;
+    e=v.adj.find(t=>t.keep&&t!==e);
+   }while(e&&!visited.has(e));
+   if(!v.runs||v===a||path.some(t=>directed.has(t.i)))continue;
+   run.b=v;runs.push(run);a.runs.push(run);v.runs.push(run);
+  }
+  // A longer strand may shadow several shorter roads. Only reuse an
+  // existing two-way corridor that follows the same strip in both directions.
+  function shadows(path,track,limit){
+   const sq=limit*limit;
+   return path.every(v=>track.some(w=>(v.p[0]-w.p[0])**2+(v.p[1]-w.p[1])**2<=sq));
+  }
+  function samples(run){
+   return run.samples??=run.points.concat(run.path.filter(e=>e.c).map(e=>({
+    p:mix(mix(e.a.p,e.b.p,.5),e.c,.5)
+   })));
+  }
+  for(const run of runs.sort((a,b)=>b.length-a.length)){
+   const {a,b,length}=run;
+   if(length<8||length>96||run.locked||a.runs.length<2||b.runs.length<2)continue;
+   // The Dongguan river valley and the north approach to Guangling
+   // have an intermediate gate across several short connector arms.
+   const gate=gatesById.get('dongguan');
+   const valley=gate&&distance(a.p,gate.p)<32&&distance(b.p,gate.p)<32;
+   const cap=length*(valley?1.62:1.34),dist=new Map([[a,0]]),via=new Map(),queue=[a];
+   for(const v of queue){
+    if(v===b)continue;
+    for(const link of v.runs){
+     if(link===run||link.cut)continue;
+     const w=other(link,v),d=dist.get(v)+link.length;
+     if(d>cap||d>=(dist.get(w)??Infinity)||d+distance(w.p,b.p)>cap)continue;
+     dist.set(w,d);via.set(w,link);queue.push(w);
+    }
+   }
+   if(!via.has(b))continue;
+   const alternate=[];
+   for(let v=b;v!==a;v=other(via.get(v),v))alternate.push(via.get(v));
+   // Sampling the knots alone can equate two very different arches
+   // whose endpoints coincide. Include the middle of each quadratic.
+   const track=alternate.flatMap(r=>r.points);
+   const through=id=>track.some(v=>v!==a&&v!==b&&v===gatesById.get(id));
+   if(dist.get(b)>length*1.34&&!through('dongguan'))continue;
+   const width=through('guangling')&&dist.get(b)<length*1.13?20:valley?12:Math.min(12,3+length*.145);
+   const route=alternate.flatMap(samples),strand=samples(run);
+   if(!shadows(strand,route,width)||!shadows(route,strand,width))continue;
+   for(const link of alternate)link.locked=true;
+   run.cut=true;
+   for(const e of run.path)e.keep=false;
+   if(inspect)inspect({kind:'corridor',start:a.p,end:b.p,length,via:dist.get(b)});
+  }
+  if(runs.some(r=>r.cut)){
+   for(const v of vertices.values()){v.order=0;v.live=false;v.parent=v.via=null}
+   trace();
+  }
   // A fork can become a two-arm hairpin when its old landing disappears.
   // Smooth only through bends, never a live fork, a gate or a one-way edge.
-  trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect);
+  trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect,hubs,gatesById);
   return parts.map((path,i)=>{
    if(path.every(e=>e.keep&&!e.split))return trails[i];
    let d='',last;
@@ -1356,7 +1429,7 @@
    return d||trails[i].split(/[LQ]/,1)[0];
   });
  }
- function trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect){
+ function trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect,hubs,gates){
   const other=(e,v)=>e.a===v?e.b:e.a,round=p=>p.map(n=>+n.toFixed(3));
   const live=v=>v.adj.filter(e=>e.keep);
   const direction=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]);
@@ -1603,6 +1676,149 @@
     return;
    }
   }
+  // Plan from the actual gates. The same junction can move in different
+  // projections, or stop being a junction when the seat changes.
+  function realign(){
+   if(!gates.size)return;
+   const nearest=(list,p)=>list.reduce((a,b)=>!a||distance(b.p,p)<distance(a.p,p)?b:a,null);
+   const aim=(v,x,y)=>[v.p[0]+x,v.p[1]+y];
+   function junction(v,x,y,r){
+    const p=aim(v,x,y),local=[];
+    nearby(p,r,t=>{if(t.runs)local.push(t)});
+    const w=nearest(local,p);
+    return w&&distance(w.p,p)<r?w:null;
+   }
+   const link=(a,b)=>a&&b&&a.runs.find(t=>other(t,a)===b&&t.path.every(e=>e.keep));
+   // Each end of the new curve must already be on the corresponding
+   // side of the replaced stretch, without crossing a one-way edge.
+   function reaches(start,end,removed){
+    const q=[start],seen=new Set(q);
+    for(const v of q){
+     if(v===end)return true;
+     for(const e of live(v)){
+      if(removed.has(e)||directed.has(e.i))continue;
+      const w=other(e,v);
+      if(!seen.has(w)&&distance(w.p,start.p)<50){seen.add(w);q.push(w)}
+     }
+    }
+    return false;
+   }
+   function replace(name,run,u,v,a,b,bends){
+    if(!run||!a||!b||!u||!v||a===b||!run.path.every(e=>e.keep))return;
+    const x=run.points.indexOf(u),y=run.points.indexOf(v);
+    if(x<0||y<0||x===y)return;
+    const cut=run.path.slice(Math.min(x,y),Math.max(x,y));
+    const removed=new Set(cut);
+    if(!reaches(u,a,removed)||!reaches(v,b,removed))return;
+    const d=distance(a.p,b.p),h=direction(a.p,b.p);
+    for(const [start,end] of bends){
+     const c=round(aim(a,d*.32*Math.cos(h+start),d*.32*Math.sin(h+start)));
+     const f=round(aim(b,-d*.32*Math.cos(h+end),-d*.32*Math.sin(h+end)));
+     const p=round(mix(c,f,.5));
+     const pair=[{a:a.p,c,b:p},{a:p,c:f,b:b.p}];
+     if(vertices.has(p.join())||pair.some(e=>!clearArc(e.a,e.c,e.b,.34))||intersects(pair,removed))continue;
+     for(const e of removed)e.keep=false;
+     const mid={p,adj:[]},i=cut[0].i;
+     for(const e of [{a,b:mid,c},{a:mid,b,c:f}]){
+      Object.assign(e,{i,keep:true,split:true,rebend:true});
+      e.a.adj.push(e);e.b.adj.push(e);parts[i].push(e);edges.push(e);
+     }
+     if(inspect)inspect({kind:'approach',name,start:u.p,end:v.p,pair});
+     return true;
+    }
+   }
+   // After removing a bypass the surviving roads may now run together
+   // well beyond the old junction. Walk through retired junctions, but
+   // stop at live branches, castles, bridges and one-way roads.
+   function lead(start,e){
+    const path=[],points=[start];
+    let v=start,len=0;
+    while(e&&!directed.has(e.i)&&!e.rebend&&len<42){
+     const w=other(e,v);
+     if(w===start||wet(...w.p)||wet(...mix(v.p,w.p,.5)))break;
+     path.push(e);points.push(w);len+=distance(v.p,w.p);
+     const out=live(w);
+     if(w.town||out.length!==2)break;
+     e=out.find(t=>t!==e);v=w;
+    }
+    return {path,points};
+   }
+   function converge(start,host,side){
+    // Pair stations by position to allow for different sampling densities.
+    let end=0;
+    for(const v of host.points.slice(1)){
+     const q=nearest(side.points,v.p);
+     if(distance(v.p,q.p)>2.5||wet(...mix(v.p,q.p,.5)))break;
+     end++;
+    }
+    for(let j=end;j>=2;j--){
+     const a=host.points[j];
+     if(distance(a.p,start.p)<12)return;
+     const near=side.points.indexOf(nearest(side.points,a.p));
+     for(let k=near+2;k<Math.min(side.path.length,near+6);k++){
+      const b=side.points[k],next=side.path[k];
+      const h=direction(a.p,b.p),enter=heading(a,host.path[j-1])+Math.PI-h;
+      const exit=heading(b,next)-h;
+      if(Math.cos(enter)<.6||Math.cos(exit)<.6||distance(a.p,b.p)<3)continue;
+      if(replace('shared',side,start,b,a,b,[[Math.atan2(Math.sin(enter),Math.cos(enter))*.65,exit]]))return true;
+     }
+    }
+   }
+   for(const v of hubs){
+    if(v.town||v.runs.length<3)continue;
+    const arms=live(v);
+    if(arms.length!==3)continue;
+    for(let i=0;i<3;i++){
+     const a=arms[i],b=arms[(i+1)%3];
+     if(turn(heading(v,a),heading(v,b))>.7)continue;
+     const l=lead(v,a),r=lead(v,b);
+     if(converge(v,l,r)||converge(v,r,l))break;
+    }
+   }
+   // Enter the existing Runan road from Xiaopei's south gate on the
+   // same bank. Keep later forks leading to Ruyin and its own castle.
+   const pei=gates.get('qiao'),liang=gates.get('liang');
+   if(pei&&gates.has('runan')){
+    const east=junction(pei,9,0,3),south=junction(pei,0,32,3);
+    const spur=link(pei,east);
+    const stem=south?.runs.find(t=>t.length>60&&other(t,south).p[1]<pei.p[1]-15);
+    const branch=east?.runs.find(t=>other(t,east).p[1]>pei.p[1]+18);
+    if(spur&&stem&&branch&&stem.path.every(e=>e.keep)){
+     for(const dy of [13,14.5,11,10,16]){
+      const target=nearest(stem.points,aim(pei,-1,dy));
+      if(replace('qiao',branch,east,other(branch,east),pei,target,[[-.32,.18],[-.16,.15],[.16,-.1],[-.4,.42],[.32,-.18]]))break;
+     }
+    }
+   }
+   if(liang&&pei){
+    const north=junction(liang,4,-12,3),east=junction(pei,11,-4,3);
+    const road=link(north,east);
+    if(road){
+     const target=nearest(road.points,aim(liang,5,8));
+     replace('liang',road,north,target,liang,target,[[.26,.43],[-.1,.35],[.2,.18]]);
+    }
+   }
+   // Leave the southeast crossing for the coast road. Xuantu can
+   // approach Liaodong by the upland on the north side of both streams.
+   const dong=gates.get('liaodong'),xu=gates.get('xuantu');
+   if(dong&&xu){
+    const from=junction(dong,3,4,2.8),to=junction(xu,15,11,3);
+    replace('liaodong',link(from,to),from,to,dong,xu,[[.38,.21],[.17,.38],[.27,-.15],[-.32,-.15]]);
+   }
+   // The southern pair at Taiyuan met at the tip of a V. Move the west
+   // road onto the south approach inland, then round the exposed tip.
+   const tai=gates.get('taiyuan');
+   if(tai){
+    const tip=junction(tai,18,8,2.3);
+    const west=tip?.runs.find(t=>other(t,tip).p[0]<tip.p[0]-30);
+    const south=tip?.runs.find(t=>other(t,tip).p[1]>tip.p[1]+26);
+    if(west&&south&&south.path.every(e=>e.keep)){
+     const start=nearest(west.points,aim(tip,-11,4)),end=nearest(south.points,aim(tip,-3,4));
+     replace('taiyuan',west,start,tip,start,end,[[-.33,-.56],[-.27,-.35],[-.15,-.38]]);
+    }
+   }
+  }
+  realign();
   // Resolve the tightest reversals before spending space on wider bends.
   for(const pass of [0,1,2])for(const v of vertices.values()){
    if(v.town)continue;

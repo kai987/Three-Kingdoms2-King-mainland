@@ -1,0 +1,117 @@
+--- fit.js
++++ pilot-fit.js
+@@ -1369,0 +1370 @@
++  if(inspect)for(const {a,b,length} of runs)inspect({kind:'run',start:a.p,end:b.p,length});
+@@ -1379,5 +1380 @@
+-   // The Dongguan river valley and the north approach to Guangling
+-   // have an intermediate gate across several short connector arms.
+-   const gate=gatesById.get('dongguan');
+-   const valley=gate&&distance(a.p,gate.p)<32&&distance(b.p,gate.p)<32;
+-   const cap=length*(valley?1.62:1.34),dist=new Map([[a,0]]),via=new Map(),queue=[a];
++   const cap=length*1.34,dist=new Map([[a,0]]),via=new Map(),queue=[a];
+@@ -1396,4 +1393 @@
+-   const track=alternate.flatMap(r=>r.points);
+-   const through=id=>track.some(v=>v!==a&&v!==b&&v===gatesById.get(id));
+-   if(dist.get(b)>length*1.34&&!through('dongguan'))continue;
+-   const width=through('guangling')&&dist.get(b)<length*1.13?20:valley?12:Math.min(12,3+length*.145);
++   const width=Math.min(12,3+length*.145),track=alternate.flatMap(r=>r.points);
+@@ -1412 +1406 @@
+-  trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect,hubs,gatesById);
++  trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect);
+@@ -1424 +1418 @@
+- function trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect,hubs,gates){
++ function trimBends(vertices,parts,edges,nearby,wet,field,directed,inspect){
+@@ -1671,93 +1664,0 @@
+-  // Plan from the actual gates. The same junction can move in different
+-  // projections, or stop being a junction when the seat changes.
+-  function realign(){
+-   if(!gates.size)return;
+-   const nearest=(list,p)=>list.reduce((a,b)=>!a||distance(b.p,p)<distance(a.p,p)?b:a,null);
+-   const aim=(v,x,y)=>[v.p[0]+x,v.p[1]+y];
+-   function junction(v,x,y,r){
+-    const p=aim(v,x,y),w=nearest(hubs,p);
+-    return w&&distance(w.p,p)<r?w:null;
+-   }
+-   const link=(a,b)=>a&&b&&a.runs.find(t=>other(t,a)===b&&t.path.every(e=>e.keep));
+-   // Each end of the new curve must already be on the corresponding
+-   // side of the replaced stretch, without crossing a one-way edge.
+-   function reaches(start,end,removed){
+-    const q=[start],seen=new Set(q);
+-    for(const v of q){
+-     if(v===end)return true;
+-     for(const e of live(v)){
+-      if(removed.has(e)||directed.has(e.i))continue;
+-      const w=other(e,v);
+-      if(!seen.has(w)&&distance(w.p,start.p)<50){seen.add(w);q.push(w)}
+-     }
+-    }
+-    return false;
+-   }
+-   function replace(name,run,u,v,a,b,bends){
+-    if(!run||!a||!b||!u||!v||a===b||!run.path.every(e=>e.keep))return;
+-    const x=run.points.indexOf(u),y=run.points.indexOf(v);
+-    if(x<0||y<0||x===y)return;
+-    const cut=run.path.slice(Math.min(x,y),Math.max(x,y));
+-    const removed=new Set(cut);
+-    if(!reaches(u,a,removed)||!reaches(v,b,removed))return;
+-    const d=distance(a.p,b.p),h=direction(a.p,b.p);
+-    for(const [start,end] of bends){
+-     const c=round(aim(a,d*.32*Math.cos(h+start),d*.32*Math.sin(h+start)));
+-     const f=round(aim(b,-d*.32*Math.cos(h+end),-d*.32*Math.sin(h+end)));
+-     const p=round(mix(c,f,.5));
+-     const pair=[{a:a.p,c,b:p},{a:p,c:f,b:b.p}];
+-     if(vertices.has(p.join())||pair.some(e=>!clearArc(e.a,e.c,e.b,.34))||intersects(pair,removed))continue;
+-     for(const e of removed)e.keep=false;
+-     const mid={p,adj:[]},i=cut[0].i;
+-     for(const e of [{a,b:mid,c},{a:mid,b,c:f}]){
+-      Object.assign(e,{i,keep:true,split:true,rebend:true});
+-      e.a.adj.push(e);e.b.adj.push(e);parts[i].push(e);edges.push(e);
+-     }
+-     if(inspect)inspect({kind:'approach',name,start:u.p,end:v.p,pair});
+-     return true;
+-    }
+-   }
+-   // Enter the existing Runan road from Xiaopei's south gate on the
+-   // same bank. Keep later forks leading to Ruyin and its own castle.
+-   const pei=gates.get('qiao'),liang=gates.get('liang');
+-   if(pei&&gates.has('runan')){
+-    const east=junction(pei,9,0,3),south=junction(pei,0,32,3);
+-    const spur=link(pei,east);
+-    const stem=south?.runs.find(t=>t.length>60&&other(t,south).p[1]<pei.p[1]-15);
+-    const branch=east?.runs.find(t=>other(t,east).p[1]>pei.p[1]+18);
+-    if(spur&&stem&&branch&&stem.path.every(e=>e.keep)){
+-     for(const dy of [13,14.5,11,10,16]){
+-      const target=nearest(stem.points,aim(pei,-1,dy));
+-      if(replace('qiao',branch,east,other(branch,east),pei,target,[[-.32,.18],[-.16,.15],[.16,-.1],[-.4,.42],[.32,-.18]]))break;
+-     }
+-    }
+-   }
+-   if(liang&&pei){
+-    const north=junction(liang,4,-12,3),east=junction(pei,11,-4,3);
+-    const road=link(north,east);
+-    if(road){
+-     const target=nearest(road.points,aim(liang,5,8));
+-     replace('liang',road,north,target,liang,target,[[.26,.43],[-.1,.35],[.2,.18]]);
+-    }
+-   }
+-   // Leave the southeast crossing for the coast road. Xuantu can
+-   // approach Liaodong by the upland on the north side of both streams.
+-   const dong=gates.get('liaodong'),xu=gates.get('xuantu');
+-   if(dong&&xu){
+-    const from=junction(dong,3,4,2.8),to=junction(xu,15,11,3);
+-    replace('liaodong',link(from,to),from,to,dong,xu,[[.38,.21],[.17,.38],[.27,-.15],[-.32,-.15]]);
+-   }
+-   // The southern pair at Taiyuan met at the tip of a V. Move the west
+-   // road onto the south approach inland, then round the exposed tip.
+-   const tai=gates.get('taiyuan');
+-   if(tai){
+-    const tip=junction(tai,18,8,2.3);
+-    const west=tip?.runs.find(t=>other(t,tip).p[0]<tip.p[0]-30);
+-    const south=tip?.runs.find(t=>other(t,tip).p[1]>tip.p[1]+26);
+-    if(west&&south&&south.path.every(e=>e.keep)){
+-     const start=nearest(west.points,aim(tip,-11,4)),end=nearest(south.points,aim(tip,-3,4));
+-     replace('taiyuan',west,start,tip,start,end,[[-.33,-.56],[-.27,-.35],[-.15,-.38]]);
+-    }
+-   }
+-  }
+-  realign();

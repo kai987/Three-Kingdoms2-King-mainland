@@ -452,7 +452,7 @@
    if(path.dataset?.roadTown){
     if(path.querySelector('.fort-walls')){
      const values=path.dataset.roadTown.split(' ').map(Number);
-     towns.push([values.slice(0,2),values.slice(2)]);
+     towns.push([values.slice(0,2),values.slice(2),path.dataset.city]);
     }
     continue;
    }
