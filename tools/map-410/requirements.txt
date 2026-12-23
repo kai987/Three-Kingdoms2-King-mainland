@@ -1,0 +1,10 @@
+numpy==2.2.2
+scipy==1.15.2
+rasterio==1.4.3
+affine==3.0.1
+attrs==26.1.0
+certifi==2026.11.20
+click==8.5.1
+click-plugins==1.1.1.2
+cligj==0.7.2
+pyparsing==3.3.4
