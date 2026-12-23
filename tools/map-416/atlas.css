@@ -94,3 +94,6 @@ th,td{padding:6px;border-bottom:1px solid var(--line)}th{background:#efecdf;font
 .hydro #record td:first-child{min-width:84px}
 .hydro #record td:nth-child(2){min-width:34px}
 .hydro #record td a{font-size:11px}
+#quick423{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:5px;margin-bottom:10px}
+#quick423 button{padding:8px 2px;background:#e6ebdf;font-size:13px}
+#quick423 button:hover{background:#cddfce}

@@ -30,6 +30,12 @@ if(fs.existsSync(path.join(hydro,'water208.json'))){
  allow('tools/map-422','water.js');
  allow(hydro,'water208.json water208.gpkg water208.geojson');
 }
+const survey423=path.resolve('build/m423/public');
+if(fs.existsSync(path.join(survey423,'national.json'))){
+ for(const file of ['atlas.json','national.json','national.gpkg','national.tif','overview.bin','D2-4.bin','E1.bin']){
+  if(fs.existsSync(path.join(survey423,file)))allow(survey423,file);
+ }
+}
 allow('game/assets','map-wide.webp map-d22-412.webp');
 allow('build/m410/public','layers.bin d22-terrain.tif d22-forms.tif d22-water.tif sites.geojson');
 allow('build/m411/public','history.geojson d22-208.gpkg');

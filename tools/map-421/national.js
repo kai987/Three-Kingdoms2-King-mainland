@@ -5,6 +5,7 @@ const kindNames={city:'城池',port:'港口',road:'道路',cross:'过水点',fer
 const defaults={city:'城池',port:'港口津渡',road:'城际道路',access:'接港道路',cross:'过水点',pass:'山口候选',river:'内河航线',sea:'沿海航线',explore:'探索航线',canal:'运河工程',grid:'分幅边界',old:'原线对照'};
 let study,connectivity,d,epoch,date,open,selection,roads,ports,lanes,activeCross,needed=[],loaded=0;
 export let xin;
+const palette={'褒斜道':'#83341e','傥骆道':'#075460','子午道':'#633784'};
 const month=pair=>pair[0]*100+pair[1];
 const stamp=t=>Math.floor(t/100)+' 年 '+t%100+' 月';
 const label=k=>epoch.active[k]?.label||d.towns[k]?.name||k;
@@ -13,7 +14,7 @@ const optionsFor=pairs=>pairs.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}<
 const link=(id,n)=>`<button data-pick="${esc(id)}">${esc(n)}</button>`;
 const src=(url,title)=>/^https?:\/\//.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a> `:'';
 const datesOK=v=>(!v.event||open.has(v.event))&&(!v.dates||v.dates.some(k=>open.has(k)));
-const title=r=>label(r.src)+' — '+(r.pier?d.ports[r.dst].label:label(r.dst));
+const title=r=>(r.valley?r.valley+' · ':'')+label(r.src)+' — '+(r.pier?d.ports[r.dst].label:label(r.dst));
 const bounds=(x,y,w,h)=>[[x,y],[x+w,y+h]];
 const visibleBox=([x,y,w,h])=>Math.abs(x+w/2-center[0])<(W/z+w)/2&&Math.abs(y+h/2-center[1])<(H/z+h)/2;
 export const wet=(r,i)=>r.water[i]===1||r.water[i]===2&&xin;
@@ -100,6 +101,14 @@ export function render(){
  }
  for(const [k,v] of activeCross){
   if(!layers.cross||z<1.7&&k!==selection)continue;
+  if(v.track){
+   line(v.track,'#fff0bb',3);
+   line(v.track,'#87401e',1.6,[4,4]);
+   if(z>10){
+    for(const p of v.ends)pin(p,k,'square','#853c1c');
+   }else pin(v.at,k,'square','#853c1c');
+   continue;
+  }
   if(v.p.length===2)line(v.p,'#f9db97',2.3);
   pin(v.at,k,'square','#a44a28',z>28?v.kind:'');
  }
@@ -114,22 +123,32 @@ export function render(){
    if(String(c.xy)!==String(old)){line([old,c.xy],'#822861',1.6,[3,3]);pin(old,k,'square','#822861','原'+label(k))}
   }
   for(const [k,v] of ports)if(String(v.old)!==String(v.position)){
-   line([v.old,v.position],'#822861',1.5,[2,3]);pin(v.old,k,'square','#822861','原港');
+   line([v.old,v.bank||v.position],'#822861',1.5,[2,3]);pin(v.old,k,'square','#822861','原港');
   }
   for(const v of Object.values(d.paths))if(v.old)line(v.old,'#822861',1.5,[4,3]);
  }
- for(const [k,v] of ports)if(layers.port||selection===k)
-  pin(v.position,k,'diamond',v.modes.some(m=>m==='sea'||m==='explore')?'#164584':'#016471',z>5||k===selection?v.label:'');
- for(const [k,c] of Object.entries(epoch.active))if(layers.city||selection===k)
+ for(const [k,v] of ports)if(layers.port&&selection!==k)
+  pin(v.bank||v.position,k,'diamond',v.modes.some(m=>m==='sea'||m==='explore')?'#164584':'#016471',z>5?v.label:'');
+ for(const [k,c] of Object.entries(epoch.active))if(layers.city&&selection!==k)
   pin(c.xy,k,'circle','#163c34',c.label);
  if(thin&&layers.city)for(const k of ['liaodong','dunhuang','nanhai','jiangxia','henan','shujun','wujun','jincheng','yan','jiaozhi'])
   if(epoch.active[k])pins.push([epoch.active[k].xy,k,'circle','#163c34',label(k),true]);
- if(selected){
+ if(selection==='qinling'){
+  for(const r of selected.obj){
+   const color=palette[r.valley];
+   line(r.p,'#ffefc8',6);line(r.p,color,3.4);
+   pin(r.controls[Math.floor(r.controls.length/2)][1],'r'+r.num,'diamond',color,r.valley);
+  }
+ }else if(selected){
+  if(selected.obj.controls)for(const [name,p]of selected.obj.controls)pin(p,selection,'diamond','#573e61',name);
   for(const p of selected.lines){
    if(!p.length)continue;
    line(p,'#582c20',5);line(p,'#ffcc53',3,selected.preview?[5,5]:[]);
   }
-  for(const p of selected.dots)pin(p,selection,'circle','#9f3020',selected.name);
+  for(const [i,p]of selected.dots.entries()){
+   const name=selected.obj.track?selected.obj.name+(i?' · 乙岸':' · 甲岸'):selected.name;
+   pin(p,selection,selected.type==='port'?'diamond':selected.obj.track?'square':'circle','#9f3020',name);
+  }
  }
 }
 function catalog(){
@@ -139,7 +158,10 @@ function catalog(){
  const enter=(id,type,name,obj,lines=[],dots=[],extra='',preview=false)=>rows.set(id,{id,type,name,obj,lines,dots,preview,query:[name,extra,id].join(' ').toLowerCase()});
  for(const [k,c] of Object.entries(epoch.active))enter(k,'city',c.label,c,[],[c.xy],[c.seat,d.towns[k].name,d.towns[k].traditional,c.tile].join(' '));
  ports=Object.entries(d.ports).filter(([,v])=>epoch.active[v.id]&&datesOK(v));
- for(const [k,v] of ports)enter(k,'port',v.label,v,[],[v.position],v.tile);
+ for(const [k,v] of ports){
+  const access=v.bank&&d.roads.find(r=>r.dst===k);
+  enter(k,'port',v.label,v,access?[access.p,access.pier]:[],[v.bank||v.position],v.tile);
+ }
  lanes=Object.entries(d.paths).filter(([,v])=>datesOK(v));
  connectivity=new Map();
  for(const proposals of [false,true]){
@@ -158,14 +180,31 @@ function catalog(){
  }
  roads=epoch.roads.map(i=>d.roads[i]).filter(r=>!r.pier||datesOK(d.ports[r.dst]));
  activeCross=[];
+ if(d.valleys){
+  const three=d.valleys.map(i=>d.roads[i]);
+  enter('qinling','road','汉中至长安 · 秦岭三道',three,three.map(v=>v.p),[],'京兆 秦岭 古道');
+  enter('hun','river',d.hun.name,d.hun,[d.hun.p]);
+ }
+ const crossings=new Map();
  for(const r of roads){
-  enter('r'+r.num,'road',title(r),r,r.pier?[r.p,r.pier]:[r.p],[],r.id);
+  enter('r'+r.num,'road',title(r),r,r.pier?[r.p,r.pier]:[r.p],[],r.id+(r.valley?' 长安 '+r.controls.map(c=>c[0]).join(' '):''));
   r.cross.forEach((c,j)=>{
    if(!datesOK(c))return;
+   if(c.ford){
+    if(!crossings.has(c.ford))crossings.set(c.ford,[]);
+    crossings.get(c.ford).push(r);
+    return;
+   }
    const id='c'+r.num+'-'+j,at=c.p[0].map((n,i)=>(n+c.p.at(-1)[i])/2);
    activeCross.push([id,{...c,at}]);
    enter(id,'cross',title(r)+' · '+c.kind,{...c,r},[r.p],[at],d.reviews[c.review]?.name||'');
   });
+ }
+ for(const [id,members]of crossings){
+  const f=d.fords[id],at=f.track[Math.floor(f.track.length/2)];
+  activeCross.push([id,{...f,at}]);
+  const name=f.name+' · '+title(members[0]);
+  enter(id,'ferry',name,{...f,roads:members},[f.track],f.ends,'津渡 '+members.map(title).join(' '));
  }
  for(const v of d.voyages){
   if(!v.stops.every(k=>rows.has(k))||!v.parts.every(([k])=>datesOK(d.paths[k])))continue;
@@ -201,7 +240,7 @@ function details(){
  const chosen=rows.get(selection);
  if(!chosen){
   $('record').innerHTML=`<h2>全国城港路网</h2><p>跨 30 个开局共 160 城，分布在 22 幅。切换剧本查看当时启用的城池，切换工程月份可单独比较运河。点选图标或检索对象查看线路和证据。</p>
-   <p>海港为蓝色菱形，内河港为青色菱形。津渡候选、山口及道路均为勘察建议。当前有 ${activeCross.length} 个过水记录，含共线路段。</p>
+   <p>海港为蓝色菱形，内河港为青色菱形。当前有 ${activeCross.filter(([,v])=>v.track).length} 处选定津口，另有延津、白马津、仓亭津。编号津口是规划选址。</p>
    <h3>重点复核</h3>${link('pearl','珠江出海')}${link('hanzhong','汉中')}${link('jiangxia','江夏')}${link(xinKey,'新河')}${link('baima','白马津')}${link('jincheng','金城')}`;
   return;
  }
@@ -219,7 +258,19 @@ function details(){
   }
  };
  const related=items=>{if(items.length)html+='<div>'+items.join('')+'</div>'};
- if(type==='city'){
+ if(id==='qinling'){
+  para('西、中、东三路。点选其中一条查看谷口、里程、高程和依据。');
+  for(const key of ['褒斜道','傥骆道','子午道']){
+   const r=v.find(t=>t.valley===key);
+   html+='<p><i style="display:inline-block;width:20px;height:4px;vertical-align:middle;background:'+palette[key]+'"></i> '+link('r'+r.num,key)+' '+r.km+' km · 最高 '+r.peak+' m</p>';
+   para(r.controls.map(c=>c[0]).join(' → '));
+  }
+ }else if(type==='ferry'&&v.track){
+  para('两岸共用 · 本期 '+v.roads.length+' 条道路');
+  for(const [i,p]of v.ends.entries())para((i?'乙岸　':'甲岸　')+coord(p));
+  related(v.roads.map(r=>link('r'+r.num,title(r))));
+  cite(v);
+ }else if(type==='city'){
   const c=d.towns[id];
   para(v.tile+'　'+v.seat+'　'+v.height+' m');
   para('接道点　'+coord(v.xy));
@@ -242,14 +293,15 @@ function details(){
   }
   if(changes.length>1)para('开局对照　'+changes.join(' · '));
   related(ports.filter(([,p])=>p.id===id).map(([k,p])=>link(k,p.label)));
-  related(roads.filter(r=>!r.pier&&[r.src,r.dst].includes(id)).map(r=>link('r'+r.num,'至'+label(id===r.src?r.dst:r.src))));
+  related(roads.filter(r=>!r.pier&&[r.src,r.dst].includes(id)).map(r=>link('r'+r.num,(r.valley?r.valley+' · ':'')+'至'+label(id===r.src?r.dst:r.src))));
  }else if(type==='port'){
-  para(v.tile+'　'+coord(v.position));
+  para(v.tile+'　'+(v.bank?'陆侧港址　':'')+coord(v.bank||v.position));
+  if(v.bank)para('靠船点　'+coord(v.position));
   if(v.dates)related(v.dates.map(k=>link(k,d.canals[k].name)));
   para('原泊位　'+coord(v.old));
   const route=roads.find(r=>r.dst===id);
   related([link(v.id,label(v.id)),...(route?[link('r'+route.num,'接港路 '+route.km+' km')]:[])]);
-  if(!v.study)para('按登记泊位及水陆格网校核，码头位置为推定。');
+  if(!v.study&&!v.bank)para('按登记泊位及水陆格网校核，码头位置为推定。');
   cite(v);cite(d.studies[v.study]);
   const direct=lanes.filter(([,l])=>l.kind!=='explore'&&l.nodes.includes(v.node));
   const status=connectivity.get(v.node);
@@ -260,17 +312,20 @@ function details(){
   para(`${v.km} km　平均坡度 ${v.mean}°　最高 ${v.peak} m`);
   const min=Math.min(...v.profile),span=Math.max(...v.profile)-min||1;
   html+=`<svg viewBox="0 0 284 55" role="img" aria-label="沿线现代高程"><path fill="#b7cda8" stroke="#457356" d="M0 54 ${v.profile.map((h,i)=>'L'+i*4+' '+(51-47*(h-min)/span)).join(' ')} L284 54Z"/></svg>`;
-  para(v.method==='DEM'?'现代高程、坡度与过水成本推算，优先共用通道。线位及渡法待考。':'沿用 '+v.method+' 勘察线。');
+  if(v.valley){
+   related([link('qinling','对照秦岭三道')]);
+   para(v.controls.map(c=>c[0]).join(' → '));cite(v);
+  }else para(v.method==='DEM'?'现代高程、坡度与过水成本推算，优先共用通道。线位及渡法待考。':'沿用 '+v.method+' 勘察线。');
   related([link(v.src,label(v.src)),link(v.dst,v.pier?d.ports[v.dst].label:label(v.dst))]);
   const parents=Object.keys(epoch.routes).filter(k=>epoch.routes[k].some((t,i,arr)=>
    (t===v.src&&arr[i+1]===v.dst)||(t===v.dst&&arr[i+1]===v.src)));
-  if(!v.pier&&!parents.some(k=>d.catalog[k].history?.basis))para('该段缺单独道路史证，按剧本连接和地形推定。');
-  for(const key of parents){
+  if(!v.valley&&!v.pier&&!parents.some(k=>d.catalog[k].history?.basis))para('该段缺单独道路史证，按剧本连接和地形推定。');
+  for(const key of v.valley?[]:parents){
    const rec=d.catalog[key].history;
    if(epoch.routes[key].length>2)para(epoch.routes[key].map(label).join(' → '));
    para(rec?.basis);sources([rec?.source,...(rec?.sources||[])].filter(t=>typeof t==='string'));
   }
-  related(v.cross.flatMap((c,i)=>datesOK(c)?[link('c'+v.num+'-'+i,c.kind)]:[]));
+  related(v.cross.flatMap((c,i)=>datesOK(c)?[link(c.ford||'c'+v.num+'-'+i,c.ford?d.fords[c.ford].name:c.kind)]:[]));
  }else if(type==='cross'){
   para(v.kind+'　'+coord(v.p[0]));
   if(v.review)cite(d.reviews[v.review]);
@@ -310,7 +365,7 @@ function chooseRecord(id,zoom=true){
  selection=id;
  if($('item').querySelector('option[value="'+CSS.escape(id)+'"]'))$('item').value=id;
  else{$('search').value='';$('type').value='';list()}
- if(zoom)fit([...row.dots,...row.lines.flat()],row.type==='city'?52:30);
+ if(zoom)fit([...row.dots,...row.lines.flat()],row.type==='city'?52:row.obj.bank||row.obj.track?12:30);
  $('readout').textContent='';details();schedule();
  history.replaceState(null,'','#national/'+epoch.date+'/'+date+'/'+encodeURIComponent(id));
 }
@@ -367,6 +422,12 @@ export async function startSurvey(){
   $('loading').hidden=true;
   window.addEventListener('hashchange',()=>location.reload());
   return;
+ }
+ if(d.fords){
+  document.querySelector('header small').textContent='MAP 4.23 · GIS';
+  const mouth=Object.values(d.fords).find(f=>f.members.some(([i,j])=>d.roads[i].cross[j].huai));
+  $('summary').parentElement.insertAdjacentHTML('afterend','<div id="quick423">'+link('qinling','秦岭三道')+link('xuantu@1205,23','玄菟港')+link('luzon@1134,925','吕宋港')+link(mouth.id,'淮口津渡')+'</div>');
+  $('quick423').onclick=e=>{if(e.target.dataset.pick)chooseRecord(e.target.dataset.pick)};
  }
  d.roads.forEach((v,i)=>v.num=i);
  const [,opening,work,id]=location.hash.split('/');

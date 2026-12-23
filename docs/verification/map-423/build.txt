@@ -1,0 +1,10 @@
+Huai mouth isolated components removed [1, 4, 10, 5]
+玄菟内河港 old km 116.4 road km 5.6 bank [123.646635, 41.80625] pier [123.646339, 41.790515]
+吕宋海港 old km 22.9 road km 18.7 bank [121.574519, 18.39375] pier [121.574519, 18.402083]
+褒斜道 290.8 1758 1 simple True
+子午道 322.3 2360 5 simple True
+Huai shared crossing guangling:xiapi:land [('津渡候选', [[119.408669, 33.862487], [119.31213, 33.950321]])]
+Huai shared crossing xiapi:danyang:land [('津渡候选', [[119.312401, 33.950086], [119.408935, 33.862256]])]
+crossing records 332 selected 159 shared 88 roads adjusted 119
+208 sites 135 reserved 2
+GPKG [('seats', 4270), ('ports', 121), ('roads', 484), ('passes', 206), ('crossings', 521), ('piers', 134), ('ferries', 162), ('approaches', 6), ('lanes', 315), ('transfers', 9), ('proposals', 3), ('hydro_reference', 220), ('hydro_survey', 222), ('landings', 318), ('valleys', 3)]

@@ -1,0 +1,4 @@
+GeoPackage OK. 28 sheets x 6 bands and overview match. Huai cells 20, Hun cells 1832
+328 original candidates matched, unmatched 0. Huai 4 to ford132 . Added 6. All 332 tracks on roads, 318 dry landings. No new self-intersections.
+30 openings, all road ends and named ferry approaches connected. 135 active + 2 reserved in 208, 159 overall. Valley controls and profiles OK.
+Two dry port roads, wet berths, all 276 voyages matched, canals unchanged, baseline water lanes dry samples 0.
