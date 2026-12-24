@@ -162,7 +162,23 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
  padding:10px;min-width:0;min-height:0;gap:10px;scrollbar-color:#a98a52 #031e1c;scrollbar-width:thin;
 }
 .court-scroll{display:flex;flex-direction:column}
-.court-chapters{display:flex;flex-direction:column;position:relative;overflow:auto;gap:10px;padding:3px;scrollbar-width:thin;flex:1;min-height:0}
+.court-chapters{--heading-height:clamp(24px,1.725vw,34.5px);display:flex;flex-direction:column;position:relative;overflow:auto;gap:10px;padding:3px;scrollbar-width:thin;flex:1;min-height:0}
+/* Narrow layouts use an independently scrollable row for each group. */
+#inspector .court-volume{
+ display:var(--volume-display,contents);flex:none;position:relative;gap:10px;
+ overflow-x:auto;scrollbar-width:thin;padding:3px;scroll-padding-inline-start:40px
+}
+.court-volume-heading{
+ writing-mode:var(--volume-orientation,horizontal-tb);left:-3px;
+ display:flex;align-items:center;gap:.7em;color:#ffdf99;flex:none;
+ font:500 clamp(16px,1.15vw,23px)/1.5 var(--ui);letter-spacing:.14em;
+ position:sticky;top:-3px;z-index:2;background:#061d1a;
+}
+.court-volume-heading::before,.court-volume-heading::after{
+ content:"";height:1px;background:linear-gradient(90deg,transparent,#b99053);flex:1
+}
+.court-volume-heading::after{transform:rotate(180deg)}
+.court-chapters{scroll-padding-block-start:calc(var(--heading-height) + 10px)}
 #inspector button.court-chapter{
  height:max(85px,calc((100% - 40px)/5));flex:none;position:relative;display:grid;--scene:60%;grid-template-columns:var(--scene) 1fr;padding:0;
  overflow:hidden;white-space:normal;align-items:center;background:#061c1b;border:1px solid #96794d;border-radius:0;
@@ -449,7 +465,7 @@ body #inspector:has(.city-command-tabs) .inspector-heading button,body .mobile-i
  background:#102f2b;color:var(--ivory);border-color:var(--brass)
 }
 body[data-map-screen] #inspector.setup-menu .court-scroll{flex:none}
-body[data-map-screen] #inspector.setup-menu .court-chapters{height:98px;flex:none;flex-direction:row}
+body[data-map-screen] #inspector.setup-menu .court-chapters{flex:none;--volume-display:flex;--volume-orientation:vertical-rl}
 body[data-map-screen] #inspector button.court-chapter{width:204px;height:86px}
 body[data-map-screen] #inspector.setup-menu .setup-content{flex:none;overflow:visible}
 body[data-map-screen] #inspector.setup-menu .setup-fields{flex-wrap:wrap}
@@ -470,7 +486,9 @@ body[data-map-screen] #inspector.setup-menu{background:#041c1a}
  body #inspector .court-city{grid-template-columns:min(40%,145px) 1fr}
  body #inspector .court-orders button{font-size:16px}
  #inspector .court-scroll{flex:none}
- .court-chapters{flex:0 0 90px;flex-direction:row}
+ .court-chapters{flex:none;--volume-display:flex;--volume-orientation:vertical-rl}
+ #inspector.setup-menu button.court-chapter:has(small){--scene:51%}
+ #inspector.setup-menu .court-chapter b:has(small){font-size:14px;white-space:nowrap}
  #inspector button.court-chapter{width:207px;height:78px}
  #inspector.setup-menu button.court-chapter:lang(ja){
   --scene:49%;font-size:15px;
@@ -1268,7 +1286,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   }
  }
  body:not([data-map-screen]) #inspector.setup-menu .court-chapter{
-  height:max(95px,calc((100% - 30px)/4));--scene:61%;
+  height:max(95px,calc((100% - var(--heading-height) - 40px)/4));--scene:61%;
   font-size:clamp(21px,min(1.72vw,3.1vh),32px);
   scroll-snap-align:start;
   & b:has(small){font-size:.84em}

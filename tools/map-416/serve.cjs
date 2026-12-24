@@ -57,6 +57,25 @@ if(fs.existsSync(path.join(extended,'world.json'))){
  allow(extended,'world.json world.bin world.gpkg');
  for(const file of fs.readdirSync(extended))if(/^[A-F][1-6]\.bin$/.test(file))allow(extended,file);
 }
+// The game survey must replace all three current views together. Keep the
+// earlier regional studies available under their historical file names.
+const synced=path.resolve('build/m502/public');
+const stamp=path.join(synced,'survey.json');
+if(fs.existsSync(stamp)){
+ const info=JSON.parse(fs.readFileSync(stamp,'utf8'));
+ const {createHash}=require('node:crypto');
+ for(const [key,file] of [['game','game/map-gis-data.js'],['overview','game/assets/map-426/world.webp']]){
+  if(createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==info[key])
+   throw Error('GIS 与实机版本不一致，请执行 tools/map-502/sync.sh');
+ }
+ allow('tools/map-421','national.js');
+ allow('tools/map-422','water.js');
+ allow(synced,'survey.json national.json national.tif national.gpkg world.json world.gpkg water208.json water208.gpkg water208.geojson banks.geojson');
+ for(const key of [...files.keys()])if(key.startsWith('added-')||key==='banks425.geojson')files.delete(key);
+ for(const file of fs.readdirSync(synced)){
+  if(/^(added-)?(overview|world|[A-F][1-6](-[1-4])?)\.bin$/.test(file))allow(synced,file);
+ }
+}
 const active=()=>os.networkInterfaces().en0?.some(n=>n.address===lan&&n.netmask==='255.255.255.0');
 function serve(host){
  const server=http.createServer((req,res)=>{

@@ -869,6 +869,16 @@ function selectFaction(){
  gameAudio.setScene('menu');
  const current=view.catalog.scenario_id;
  const scenarios=view.catalog.scenarios,pack=view.catalog.world_pack;
+ // Keep the catalogue in its original order for the title carousel. Both
+ // selectors share these two sorted lists for the lifetime of this menu.
+ const fictional=row=>!!row.main_scenario?.fictional;
+ const grouped=[
+  {label:'史实',heading:battleText('歷史劇本','史実シナリオ'),rows:[]},
+  {label:'假想',heading:battleText('假想劇本','仮想シナリオ'),rows:[]}
+ ];
+ for(const row of scenarios)grouped[Number(fictional(row))].rows.push(row);
+ for(const {rows} of grouped)rows.sort((a,b)=>a.year-b.year||a.month-b.month||a.id.localeCompare(b.id));
+ const [realCount,imaginaryCount]=grouped.map(g=>g.rows.length);
  titleActions(scenarios);
  let fullWorld=!!view.catalog.full_world;
  // Keep the opening atlas intact. Frame the first explicit chapter choice
@@ -892,13 +902,11 @@ function selectFaction(){
   const preferred=option.factions.some(f=>f.id===keep?.faction)?keep.faction:(option.factions.some(f=>f.id===view.game?.player)?view.game.player:option.factions.some(f=>f.id==='shu')?'shu':option.factions[0].id);
   const focus=option.factions.find(f=>f.id===preferred).city;
   setupPreview={...option,faction:preferred,focus,district:setupPreview?.district?focus:null};
-  const groups=[[false,'史实'],[true,'假想']];
-  const fictional=x=>!!x.main_scenario?.fictional;
-  const grouped=groups.map(([kind,label])=>({label,rows:scenarios.filter(x=>fictional(x)===kind).sort((a,b)=>a.year-b.year||a.month-b.month||a.id.localeCompare(b.id))}));
-  const timeline=grouped.flatMap(group=>group.rows).sort((a,b)=>a.year-b.year||a.month-b.month);
+  const chaptersHTML=grouped.map(({heading,rows},i)=>rows.length?`<div class="court-volume" role="group" aria-labelledby="volume-${i}">
+    <div class="court-volume-heading" id="volume-${i}">${heading}</div>
+    ${scrollOfYears(rows,scenario)}</div>`:'').join('');
   const options=grouped.map(({label,rows})=>rows.length?`<optgroup label="${label}">${rows.map(x=>`<option value="${x.id}"${x.main_scenario?.group==='dlc'?' data-scenario-dlc="true"':''} ${x.id===scenario?'selected':''}>${escapeHtml(x.title)}${x.main_scenario?.group==='dlc'?' · DLC':''}</option>`).join('')}</optgroup>`:'').join('');
   const expectedCount=Number(document.querySelector('meta[name="game-campaign-count"]')?.content)||scenarios.length;
-  const realCount=scenarios.filter(x=>!fictional(x)).length,imaginaryCount=scenarios.length-realCount;
   const catalogSummary=`<p id="scenario-count" class="small" data-scenario-count="${scenarios.length}"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">共${scenarios.length}篇 · 史實${realCount}／假想${imaginaryCount}；DLC按年代排列。</span><span data-locale-only="ja" data-l10n-native="ja">全${scenarios.length}本 · 史実${realCount}／仮想${imaginaryCount}。DLCは年代順に表示します。</span></p>`;
   const catalogWarning=scenarios.length<expectedCount?`<aside id="scenario-version-warning" role="status"><p data-locale-only="zh-Hant" data-l10n-native="zh-Hant">目前服務仍載入舊版${scenarios.length}篇劇本，本頁版本應有${expectedCount}篇。請先儲存進度，再開啟線上最新版；重新整理無法更新這個舊服務。最新版請新開戰役，原戰役可留在此分頁繼續。</p><p data-locale-only="ja" data-l10n-native="ja">現在のサーバーには旧版${scenarios.length}本が読み込まれています。このページの版は${expectedCount}本です。進行状況を保存してからオンライン最新版を開いてください。この旧サーバーはページの再読み込みでは更新されません。最新版は新規戦役用です。進行中の戦役は元のタブで続けられます。</p><a data-update-game href="https://kai987.github.io/Three-Kingdoms2-King-mainland/" target="_blank" rel="noopener noreferrer"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">開啟線上最新版</span><span data-locale-only="ja" data-l10n-native="ja">オンライン最新版を開く</span></a></aside>`:'';
   const meta=option.main_scenario||{},sources=meta.official_source?[meta.official_source]:meta.source_urls||[];
@@ -920,7 +928,7 @@ function selectFaction(){
   </button>`:'';
   const content=`<section class="court-scroll">
   <label class="field setup-scenario" for="scenario">选择剧本<select id="scenario">${options}</select></label>
-  <div class="court-chapters">${scrollOfYears(timeline,scenario)}</div>
+  <div class="court-chapters">${chaptersHTML}</div>
   <div class="court-scenes">${banner}
   ${episodes.map(episode=>`<button type="button" class="scenario-scene" data-art="${episode.key}" title="${escapeHtml(battlePlain(...episode.title))}"><img alt="" decoding="async" src="${escapeHtml(episode.url)}"><span>${battleText(...episode.title.map(shortCaption))}</span></button>`).join('')}
   </div></section>
@@ -957,15 +965,19 @@ function selectFaction(){
   const chapters=$('.court-chapters');
   const active=chapters.querySelector('[aria-pressed=true]');
   if(active){
-   chapters.scrollLeft=active.offsetLeft-(chapters.clientWidth-active.offsetWidth)/2;
-   chapters.scrollTop=active.offsetTop-(chapters.clientHeight-active.offsetHeight)/2;
+   const list=active.offsetParent===chapters?chapters:active.parentElement;
+   list.scrollLeft=active.offsetLeft-(list.clientWidth-active.offsetWidth)/2;
+   list.scrollTop=active.offsetTop-(list.clientHeight-active.offsetHeight)/2;
   }
   chapters.onclick=event=>{
    const choice=event.target.closest('[data-chapter]');
    if(!choice||choice.dataset.chapter===scenario)return;
    const scroll=chapters.scrollTop,left=chapters.scrollLeft;
+   const positions=Array.from(chapters.children,v=>v.scrollLeft);
    chooseChapter(choice.dataset.chapter,{seed:$('#seed').value});
-   $('.court-chapters').scrollTo(left,scroll);
+   const next=$('.court-chapters');
+   next.scrollTo(left,scroll);
+   Array.from(next.children).forEach((v,i)=>{v.scrollLeft=positions[i];});
    $('.court-chapter[aria-pressed=true]').focus({preventScroll:true});
   };
   function bindPainting(preview,title,small,large){

@@ -18,4 +18,5 @@ python3 -Bu "$t/verify.py" | tee "$b/verify.txt"
 if [[ "${1:-}" == --install ]]; then
     cp "$b/tiles/"{eqc-*,world}.webp game/assets/map-426/
     cp "$b/map-gis-data.js" game/
+    tools/map-502/sync.sh
 fi

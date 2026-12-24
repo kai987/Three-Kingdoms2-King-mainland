@@ -21,8 +21,9 @@ export const wet=(r,i)=>r.water[i]===1||r.water[i]===2&&xin;
 async function obtain(key){
  const [x,y,w,h]=key==='overview'?(d.world426?[0,0,1872,1800]:[312,0,1248,1200]):d.tiles[key].bounds;
  const scale=key==='overview'?1:8,n=w*h*scale*scale;
- const [raw,added]=await Promise.all([binary(d.world426&&key==='overview'?'world.bin':key+'.bin'),
-  !study&&!(d.world426&&key==='overview')&&d.changedSheets?.includes(key)?binary('added-'+key+'.bin'):null]);
+ const sheet=d.world426&&key==='overview'?'world':key;
+ const [raw,added]=await Promise.all([binary(sheet+'.bin'),
+  !study&&d.changedSheets?.includes(sheet)?binary('added-'+sheet+'.bin'):null]);
  if(added&&added.byteLength!==Math.ceil(n/8))throw Error('added-'+key);
  if(raw.byteLength!==n*9)throw Error(key);
  const r={k:key,added:added&&new Uint8Array(added),national:true,x,y,w,h,scale,width:w*scale,height:h*scale,heightM:new Int16Array(raw,0,n),
@@ -104,7 +105,7 @@ export function render(){
  }
  for(const [k,v] of activeCross){
   if(!layers.cross||z<1.7&&k!==selection)continue;
-  if(v.track){
+  if(v.track&&(v.ends||!d.survey)){
    line(v.track,'#fff0bb',3);
    line(v.track,'#87401e',1.6,[4,4]);
    if(z>10){
@@ -112,7 +113,7 @@ export function render(){
    }else pin(v.at,k,'square','#853c1c');
    continue;
   }
-  if(v.p.length===2)line(v.p,'#f9db97',2.3);
+  if(v.p.length===2)line(v.track||v.p,'#f9db97',2.3);
   pin(v.at,k,'square','#a44a28',z>28?v.kind:'');
  }
  for(const s of Object.values(d.studies))if(s.ends&&layers.port&&s.id!==selection){
@@ -150,7 +151,7 @@ export function render(){
    line(p,'#582c20',5);line(p,'#ffcc53',3,selected.preview?[5,5]:[]);
   }
   for(const [i,p]of selected.dots.entries()){
-   const name=selected.obj.track||selected.obj.track424?selected.obj.name+(i?' · 乙岸':' · 甲岸'):selected.name;
+   const name=selected.type==='ferry'?selected.obj.name+(i?' · 乙岸':' · 甲岸'):selected.name;
    pin(p,selection,selected.type==='port'?'diamond':selected.type==='ferry'?'square':'circle','#9f3020',name);
   }
  }
@@ -191,7 +192,7 @@ function catalog(){
   enter('hun','river',d.hun.name,d.hun,[d.hun.p]);
  }
  for(const [key,c]of Object.entries(d.channels||{})){
-  enter('bank-'+key,'river',c.name+' · 通航河宽',{...c,key},c.parts.map(t=>t.p),[],'扩宽 三倍');
+  enter('bank-'+key,'river',c.name+' · 通航河宽',{...c,key},c.parts.map(t=>t.p),[],'扩宽 '+(c.multiplier??3)+' 倍');
  }
  for(const [k,v] of Object.entries(d.seaSurvey?.areas||{}))
   enter('coast-'+k,'coast',v.name+' · 沿海航线',v,v.keys.map(key=>d.paths[key].p));
@@ -373,7 +374,7 @@ function details(){
  }else if(type==='river'){
   if(v.parts){
    para(v.profile?'河面全宽 · 图上单位 · 连续渐宽':'相对图宽 · 扩宽前 → 扩宽后');
-   for(const [i,t] of v.parts.entries())para((v.profile?['上游','中游','下游'][i]:['前段','中段','后段'][i])+'　'+t.base+' → '+t.width+'　×3');
+   for(const [i,t] of v.parts.entries())para((v.profile?['上游','中游','下游'][i]:['前段','中段','后段'][i])+'　'+t.base+' → '+t.width+'　×'+(v.multiplier??3));
    para('沿 4.22 水系与浑河展开，保留原有航槽。城址附近局部收岸，汇流及河口取水面并集。图宽不代表古代实测米数。');
    html+='<a href="#hydro/'+esc(v.key)+'">查看古水系依据 ↗</a>';
   }else{para(v.key);cite(v)}
@@ -435,7 +436,7 @@ export async function startSurvey(){
  <div id="readout" role="status"></div>
  <details open id="layers"><summary>图层管理 <small>可叠加</small></summary><div id="checks"></div></details>
  <section id="record" aria-live="polite"></section>
- <details id="files"><summary>全国 GIS 数据下载</summary><div id="links"><a download href="national.gpkg">WGS84 线路、坐标、年代与来源 ↓ GPKG</a><a download href="national.json">完整时序索引 ↓ JSON</a><a download href="national.tif">高程、坡度、高差、地貌、晕渲、水陆 ↓ TIFF · 287 MB</a></div></details>
+ <details id="files"><summary>全国 GIS 数据下载</summary><div id="links"><a download href="national.gpkg">WGS84 线路、坐标、年代与来源 ↓ GPKG</a><a download href="national.json">完整时序索引 ↓ JSON</a><a download href="national.tif">高程、坡度、高差、地貌、晕渲、水陆 ↓ TIFF</a></div></details>
  <details><summary>底图来源与判读</summary><p>以 208 年为水系底本。分幅精查格网约 0.46 公里，全图概览为抽样。现代高程用于推算地形，古河槽、海岸及泊位不等同现代测量值。未定过水方式仅作候选。时序模拟不改变战役。</p>
  <p>${src('https://registry.opendata.aws/terrain-tiles/','Mapzen Terrain Tiles')}${src('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','数据署名')} · Natural Earth</p><p id="notice"></p></details>`;
  const world=new URLSearchParams(location.search).has('world')&&!location.hash.startsWith('#hydro');
@@ -454,7 +455,7 @@ export async function startSurvey(){
  if(d.fords){
   document.querySelector('header small').textContent=d.channels?'MAP 4.24 · GIS':'MAP 4.23 · GIS';
   const mouth=Object.values(d.fords).find(f=>f.members.some(([i,j])=>d.roads[i].cross[j].huai));
-  $('summary').parentElement.insertAdjacentHTML('afterend','<div id="quick423">'+link('qinling','秦岭三道')+link('xuantu@1205,23','玄菟港')+link('luzon@1134,925','吕宋港')+link(mouth.id,'淮口津渡')+'</div>');
+  $('summary').parentElement.insertAdjacentHTML('afterend','<div id="quick423">'+link('qinling','秦岭三道')+link('xuantu@1205,23','玄菟港')+link('luzon@1134,925','吕宋港')+(mouth?link(mouth.id,'淮口津渡'):'')+'</div>');
   if(d.channels){
    defaults.delta='扩宽对照';
    $('quick423').insertAdjacentHTML('beforeend',link('bank-jiang','长江')+link('bank-yellow','黄河')+link('bank-hun','浑河')+link('baima','白马津'));
@@ -464,7 +465,7 @@ export async function startSurvey(){
    kindNames.coast='沿海航线';
    defaults.seaOld='旧海线';
    $('quick423').insertAdjacentHTML('beforeend',link('coast-bohai','渤海湾')+link('coast-zhemin','浙闽')+link('coast-lingnan','岭南')+link('coast-gulf','北部湾'));
-   $('links').insertAdjacentHTML('beforeend','<a download href="banks425.geojson">通航河面 · 1 倍与 3 倍 ↓ GeoJSON</a>');
+   if(!d.survey)$('links').insertAdjacentHTML('beforeend','<a download href="banks425.geojson">通航河面 · 1 倍与 3 倍 ↓ GeoJSON</a>');
   }
   $('quick423').onclick=e=>{if(e.target.dataset.pick)chooseRecord(e.target.dataset.pick)};
  }
@@ -473,6 +474,14 @@ export async function startSurvey(){
   $('links').innerHTML='<a download href="world.gpkg">全域线路、城港与年代 ↓ GPKG</a><a download href="world.json">全域时序索引 ↓ JSON</a>';
   $('quick423').insertAdjacentHTML('afterbegin',link('shule','疏勒')+link('yamatai','邪马台')+link('madurai','南印度')+link('yediao','叶调'));
   d.notice='全域 48 幅 · 扩展区依据剧本地望与高程推定，港津为规划位置。河宽对照限原全国范围的分幅精查。';
+ }
+ if(d.survey){
+  const {version,ratio}=d.survey;
+  document.querySelector('header small').textContent='MAP '+version+(world?' · 全域':' · 全国')+' GIS';
+  document.title='建安十三年 · '+(world?'全域':'全国')+'勘察 | Map '+version;
+  $('links').insertAdjacentHTML('beforeend','<a download href="banks.geojson">通航河面 · 1 倍与 '+ratio+' 倍 ↓ GeoJSON</a>');
+  $('quick423').insertAdjacentHTML('afterend','<p>与实机同步 · 通航河宽 ×'+ratio+' · 上游窄，下游宽</p>');
+  if(world)d.notice='全域 48 幅 · 扩展区依据剧本地望与高程推定，港津为规划位置。';
  }
  $('summary').insertAdjacentHTML('afterend',world?'<a href="?#national">返回全国勘察</a>':'<a href="?world=1#national">全域勘察 · 214 城</a>');
  d.roads.forEach((v,i)=>v.num=i);

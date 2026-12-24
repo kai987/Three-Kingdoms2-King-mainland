@@ -67,7 +67,7 @@ export function render(){
   pins.push([eq([x,y]),choice.id,'diamond','#783817',n,true]);
  $('guide').innerHTML=old?'<strong>4.21 水系原线</strong>　现代岸线参照':
   '<strong>建安十三年</strong>　<span style="color:#075885">━ 河</span>　<span style="color:#673b70">┄ 渠</span>　<span style="color:#803719">━ 所选</span><br>青斑 · 湖泽　深青 · 拟岸　灰 · 今貌'+
-  (toggles.width&&checks.baseline?'<br>通航河面 · '+(toggles.baseline?'基准 1 倍':'扩宽 3 倍'):'')+(arch?'<br><span id="legend-old">棕虚线 · 4.21 水系与现代岸线</span>':'')+(toggles.uncertain?'<br>玫红 · 低可信定位':'')+(toggles.variant?'<br>紫色点线 · 待核异说':'');
+  (toggles.width&&checks.baseline?'<br>通航河面 · '+(toggles.baseline?'基准 1 倍':'扩宽 '+(db.survey?.ratio??3)+' 倍'):'')+(arch?'<br><span id="legend-old">棕虚线 · 4.21 水系与现代岸线</span>':'')+(toggles.uncertain?'<br>玫红 · 低可信定位':'')+(toggles.variant?'<br>紫色点线 · 待核异说':'');
 }
 function trace(a,active){
  const p=a.xy,lake=a.kind==='lake',canal=a.kind==='canal',other=a.kind==='variant';
@@ -80,7 +80,7 @@ function trace(a,active){
   line(q,c,w,dash);
  };
  if(toggles.width&&a.surfaces){
-  const face=a.surfaces[toggles.baseline?1:3];
+  const face=a.surfaces[toggles.baseline?1:a.multiplier];
   g.fillStyle=c;g.fill(face,'evenodd');
   targets.push([face,a.id,true]);
   if(active)line(face,'#fff0c6',1);
@@ -130,7 +130,7 @@ function details(){
  const others=related.find(ids=>ids.includes(a.id))||[];
  const old=a.old.length?'对照 4.21 · '+a.old.map(i=>'#'+i).join('、'):'无直接配对旧河段';
  const width=a.rank?`<h3>河宽 · 现代邻近河段</h3>
- ${a.multiplier?`<p><strong>通航图宽 ×3</strong>${a.faces?' · 上中下游连续河面<br>':''}　${a.widths.map(w=>w.base+' → '+w.relative).join('　')}</p><a href="#national/20810/20810/bank-${esc(a.id)}">查看两岸港津与道路 ↗</a>${a.faces?'<p>勾选「原宽 1 倍」对比基准河面。此处展示设计河岸，城址避让和合流以全国路网图为准。</p>':''}`:''}
+ ${a.multiplier?`<p><strong>通航图宽 ×${a.multiplier}</strong>${a.faces?' · 上中下游连续河面<br>':''}　${a.widths.map(w=>w.base+' → '+w.relative).join('　')}</p><a href="#national/20810/20810/bank-${esc(a.id)}">查看两岸港津与道路 ↗</a>${a.faces?'<p>勾选「原宽 1 倍」对比基准河面。此处展示设计河岸，城址避让和合流以全国路网图为准。</p>':''}`:''}
  <div class="widths">${a.widths.map(({modern_m,ids},i)=>`<div>${['前','中','后'][i]}段<b>${modern_m?modern_m+' m':'缺测'}</b>${ids.length} 个河段</div>`).join('')}</div>
  <p>${esc(a.width_note)}现代参照按图线三等分。图示宽度 ${a.rank} 级（共 5 级），古宽无实测。表中为现代邻近同向河段中位数，可能属于其他支流。${a.kind==='river'?'':'人工渠与异说不匹配。'}</p>`:'';
  $('record').innerHTML=`<div class="rowTitle">${kinds[a.kind]}　/　${a.method}</div><h2>${esc(a.name)}</h2>
@@ -184,9 +184,9 @@ export async function mount(d,rasters){
   if(r.kind==='lake')r.xy.push(r.xy[0]);
   r.box=frame(r.xy);
   if(r.faces){
-   r.surfaces={1:area([r.faces[1]]),3:area([r.faces[3]])};
+   r.surfaces={1:area([r.faces[1]]),[r.multiplier]:area([r.faces[r.multiplier]])};
    checks.baseline='原宽 1 倍';
-   r.box=frame(r.faces[3][0].map(eq));
+   r.box=frame(r.faces[r.multiplier][0].map(eq));
   }
   if(r.rank)r.parts=thirds(r.xy);
   if(r.id){
@@ -194,7 +194,7 @@ export async function mount(d,rasters){
    rows.set(r.id,r);
   }
  }
- const version=checks.baseline?'4.25':'4.24';
+ const version=db.survey?.version??(checks.baseline?'4.25':'4.24');
  document.body.classList.add('hydro');
  document.title='建安十三年 · 古水系勘察 | Map '+version;
  document.querySelector('header div').innerHTML='建安十三年 · 208<small>MAP '+version+' · GIS</small>';
@@ -210,10 +210,10 @@ export async function mount(d,rasters){
  <div id="readout"></div><section id="record" aria-live="polite"></section>
  <details><summary>判读规则与数据来源</summary>
  <p>高 · 有明确记载或多个沿程地名相符。中 · 有流域或相邻时代依据。低 · 故渎争议、年代未定或仅用现代地貌。史据指地物或事件存在，定位指大致走廊，均不保证精确坐标。</p>
- <p>海岸以现代陆地外缘为参照，六处候选湾区向内陆调整。湖泽包括滩地、分汊及季节性湿地。通航河流图宽按原相对宽度放大三倍，表内现代河宽不变。图线不代表通航权。4.21 仅对照旧河线，海岸采用现代参照。</p>
+ <p>海岸以现代陆地外缘为参照，六处候选湾区向内陆调整。湖泽包括滩地、分汊及季节性湿地。通航河流图宽按原相对宽度放大 ${db.survey?.ratio??3} 倍，表内现代河宽不变。图线不代表通航权。4.21 仅对照旧河线，海岸采用现代参照。</p>
  <p>相对宽度按小渠、支流、区域干流、大河、主干五级，分段递增仅为示意。GRWL 排除湖库、潮汐与运河。2 公里内轴向差不超过 30°，同一现代河段至少匹配 3 个采样点才计入。缺测不推值。</p>
  ${['NE','DEM','GW'].map(source).join('')}<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">地形数据署名 ↗</a></details>
- <details id="files"><summary>GIS 数据下载</summary><div id="links"><a download href="water208.gpkg">古水系、旧线与来源 ↓ GeoPackage</a><a download href="water208.geojson">提案要素 ↓ GeoJSON</a><a download href="water208.json">底表、岸线与索引 ↓ JSON</a></div></details>`;
+ <details id="files"><summary>GIS 数据下载</summary><div id="links">${db.survey?'<a download href="banks.geojson">基准与实机设计河面 ↓ GeoJSON</a>':''}<a download href="water208.gpkg">古水系、旧线与来源 ↓ GeoPackage</a><a download href="water208.geojson">提案要素 ↓ GeoJSON</a><a download href="water208.json">底表、岸线与索引 ↓ JSON</a></div></details>`;
  $('sheet').insertAdjacentHTML('beforeend','<div class="tools phase"><button data-mode="old">4.21 原线</button><button data-mode="both">对照</button><button data-mode="new">208 提案</button></div>');
  for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>compare(b.dataset.mode);
  const bases=document.querySelectorAll('[data-base]');
