@@ -1,0 +1,39 @@
+﻿識別,分區,名稱,建議類別,坐標依據,東經,北緯,新X,新Y,高程概估m,原圖內,草場方案km²,說明,史料及坐標來源
+budu,north,步度根部,現有營地,原圖位置,112.5,41.9,1365.0,543.0,1532,1,177550,彈汗山舊庭，沿用遊戲位置。作步度根部開局代用點，並無證據證明他在此常駐。魏初南移，233 年後撤銷其獨立勢力。,https://zh.wikisource.org/zh-hant/三國志/卷30
+kebi,north,軻比能部,建議主營,設計推定,114.8,41.34,1424.8,559.8,1357,1,117350,代郡、上谷塞外的張北草原。以靠近邊塞及互市路線為約束。235 年被刺後換首領，不延用本人。,https://zh.wikisource.org/zh-hant/三國志/卷30
+suli,north,素利等東部諸落,現有營地,原圖位置,119.0,43.0,1534.0,510.0,643,1,206919,遼西、右北平、漁陽以北。素利、彌加、厥機各有部眾，先共用東部據點。228 年素利死後由成律歸代攝其部。,https://zh.wikisource.org/zh-hant/三國志/卷30
+fuluo,north,扶羅韓部,事件候選,設計推定,113.9,41.35,1401.4,559.5,1323,1,,桑乾會盟只證明一次行動。建安期可設附屬遊騎，遇害後人馬轉屬，不另造一座長期城池。,https://zh.wikisource.org/zh-hant/三國志/卷30
+liwei,north,拓跋部 · 盛樂,後期候選,設計推定,111.76,40.49,1345.76,585.3,1096,1,,在今和林格爾一帶。依後出的魏書紀年，約 258 年起採用，屬漠南。208 年不提前設拓跋都城。,https://zh.wikisource.org/wiki/魏書/卷1
+selenga,north,北方丁令 · 色楞格,建議主營,設計推定,106.25,50.98,1202.5,270.6,564,0,229973,貝加爾湖以南的河谷草原，作北方丁令活動區代表。古籍方位較粗，不能據此確定統一君長或都邑。,https://depts.washington.edu/silkroad/texts/weilue/notes11_30.html
+irtysh,north,西方丁令 · 額爾齊斯,待考營地,設計推定,80.25,51.3,526.5,261.0,209,0,,額爾齊斯河上游草原。魏略另記康居以北的丁令，與匈奴北方丁令的關係有疑問，先不合併或另立國。,https://depts.washington.edu/silkroad/texts/weilue/weilue.html
+jiankun,north,堅昆 · 西說,互斥候選,設計推定,73.3,55.0,345.8,150.0,80,0,,依魏略康居西北的方向，取額爾齊斯河中游、鄂木斯克附近作試點。定位有爭議，不與東說同時啟用。,https://depts.washington.edu/silkroad/texts/weilue/weilue.html
+abakan,north,堅昆 · 東說,互斥候選,設計推定,91.32,53.57,814.32,192.9,272,0,,阿巴坎與上葉尼塞河盆地。後世材料與三世紀記載有出入，僅供比較。隔昆與堅昆也不重複建國。,https://depts.washington.edu/silkroad/texts/weilue/notes11_30.html
+hude,north,呼得 · 巴爾喀什西緣,待考營地,設計推定,73.9,46.85,361.4,394.5,455,1,,烏孫西北、康居東北的方向參考。西域草原候選，並非漠北核心。,https://depts.washington.edu/silkroad/texts/weilue/weilue.html
+orkhon,north,鄂爾渾河牧地,季節牧地,設計推定,102.72,47.46,1110.72,376.2,1390,1,179374,河谷越冬和轉場用地，建議爭奪或共用。保留古代地理背景，不把後世哈剌和林城畫入漢末。,https://whc.unesco.org/en/list/1759/
+tuul,north,土拉河牧地,季節牧地,設計推定,106.42,47.83,1206.92,365.1,1406,1,122409,河谷水草節點。前代考古遺址不能直接證實 208 年的部落歸屬。,https://whc.unesco.org/en/list/1759/
+kerulen,north,克魯倫河牧地,季節牧地,設計推定,110.2,47.29,1305.2,381.3,1233,1,223172,東部草原通道。可供多部移動，地形選址，不假定素利或軻比能長期控制。,https://zh.wikisource.org/zh-hant/三國志/卷30
+khovd,north,科布多河牧地,季節牧地,設計推定,91.62,48.34,822.12,349.8,1183,1,141301,阿爾泰東麓河谷，保留不明勢力與通道。不得由匈奴遺存直接推出三世紀北匈奴王庭。,https://whc.unesco.org/en/list/1759/
+569531631,west,布路沙布邏 · 白沙瓦,建議主城,古址參考,71.578746,34.012385,301.0474,779.62845,327,0,,犍陀羅重心。建議作 208 年貴霜的西部主城，秣菟羅作東部中心。迦膩色迦時的都城傳統不足以確定 208 年君主常駐處。,https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d | https://pleiades.stoa.org/places/569531631
+59668,west,迦畢試 · 貝格拉姆,建議城址,古址參考,69.310488,34.992542,242.07269,750.22374,1473,0,,興都庫什山南麓。控制山口與喀布爾河谷之間的交換路線。,https://www.iranicaonline.org/articles/begram-the-site-of-ancient-kapisa-is-located-80/ | https://pleiades.stoa.org/places/59668
+961886,west,縛喝 · 巴爾赫,建議城址,古址參考,66.901097,36.767941,179.42852,696.96177,339,0,,巴克特里亞的綠洲重鎮，北部核心。三世紀薩珊擴張後須隨劇本另判。,https://www.iranicaonline.org/articles/kushanshahs-01/ | https://pleiades.stoa.org/places/961886
+971886,west,呾蜜 · 鐵爾梅茲,建議城址,古址參考,67.192481,37.26427,187.00451,682.0719,295,0,,古城在阿姆河北岸，優先作北部行政據點及渡口，勿與對岸城址合併定位。,https://whc.unesco.org/en/tentativelists/5298/ | https://pleiades.stoa.org/places/971886
+971739,west,達爾韋爾津丘,建議城址,古址參考,67.860712,38.099515,204.37851,657.01455,463,0,,蘇爾漢河谷城址，控制北行通道。古名及是否為早期都城不確定。,https://whc.unesco.org/en/tentativelists/5298/ | https://pleiades.stoa.org/places/971739
+59942,west,那揭羅曷 · 賈拉拉巴德附近,建議城址,古址近似,70.460128,34.430195,271.96333,767.09415,571,0,,喀布爾河中游谷口，以古地名資料庫概略點代用，城址本身仍待考。,https://www.iranicaonline.org/articles/kushan-dynasty-i-history/ | https://pleiades.stoa.org/places/59942
+961905,west,埃姆希丘,建議城址,古址參考,65.787068,36.706686,150.46377,698.79942,345,0,,希比爾甘附近，見貴霜及其後時期遺物。作巴克特里亞西緣候選城，不當作精確國界。,https://www.iranicaonline.org/articles/kushanshahs-01/ | https://pleiades.stoa.org/places/961905
+59993,west,布色羯邏伐底 · 查爾薩達,附屬據點,古址近似,71.616854,34.143959,302.0382,775.68123,305,0,,與白沙瓦距離近。作河谷和渡口副據點，不額外設一級大城。,https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d | https://pleiades.stoa.org/places/59993
+59885,west,喀布爾河谷,附屬據點,古址近似,69.171335,34.520762,238.45471,764.37714,1819,0,,古聚落區參照，與迦畢試分列。宜作山口通道，不套用後代都城規模。,https://www.iranicaonline.org/articles/begram-the-site-of-ancient-kapisa-is-located-80/ | https://pleiades.stoa.org/places/59885
+59666,west,阿克拉 · 班努,待考據點,古址參考,70.634624,32.877293,276.50022,813.68121,330,0,,印度河以西班努盆地，作南下道路候選。古址有據，208 年管轄待核。,https://www.iranicaonline.org/articles/kushan-dynasty-i-history/ | https://pleiades.stoa.org/places/59666
+971878,west,蘇爾赫科塔爾,祭祀遺址,古址參考,68.565613,36.050464,222.70594,718.48608,615,0,,貴霜祭祀建築及銘文遺址，宜作地標或山口事件，不能直接折算成大型城池。,https://www.iranicaonline.org/articles/kushan-dynasty-i-history/ | https://pleiades.stoa.org/places/971878
+961901,west,迪勒貝爾津,附屬據點,古址參考,66.526371,37.022771,169.68565,689.31687,295,0,,巴爾赫西北的設防聚落。與巴爾赫共享綠洲腹地。,https://www.iranicaonline.org/articles/kushanshahs-01/ | https://pleiades.stoa.org/places/961901
+971894,west,托普拉克卡拉 · 阿姆河南岸,附屬據點,古址參考,67.181079,37.037412,186.70805,688.87764,299,0,,貴霜設防城址。可作鐵爾梅茲對岸渡口，不與花剌子模同名遺址混淆。,https://whc.unesco.org/en/tentativelists/5298/ | https://pleiades.stoa.org/places/971894
+59669,west,舊坎大哈,邊界待考,古址參考,65.6597,31.601,147.1522,851.97,1004,0,,阿拉霍西亞通道，時段與控制權有爭議。保留道路候選，208 年暫不塗貴霜實控色。,https://www.iranicaonline.org/articles/kushan-dynasty-i-history/ | https://pleiades.stoa.org/places/59669
+961874,west,赫拉特,鄰區參照,古址參考,62.189142,34.345567,56.91769,769.63299,923,0,,西側綠洲和商路參照。保留安息至薩珊的變化，不直接配給貴霜。,https://www.iranicaonline.org/articles/herat-ii/ | https://pleiades.stoa.org/places/961874
+961873,west,梅爾夫 · 木鹿,鄰區參照,古址參考,62.192122,37.666391,56.99517,670.00827,232,0,,馬爾吉亞那綠洲，提供向西地圖留白及商路背景。不能以貴霜錢幣流通證明政治領有。,https://whc.unesco.org/en/list/886/ | https://pleiades.stoa.org/places/961873
+59915,west,撒馬爾罕 · 康國故地,鄰區參照,古址參考,66.947223,39.656498,180.6278,610.30506,709,0,,粟特方向參照，不以後世國號作 208 年國名，不計為貴霜直轄。,https://www.iranicaonline.org/articles/kushan-dynasty-i-history/ | https://pleiades.stoa.org/places/59915
+74261593,west,錫爾蘇赫遺址,城址校對,古址參考,72.84939,33.774316,334.08414,786.77052,505,1,,用於比對遊戲呾叉始羅，兩點只算一城。保留原有位置。,https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d | https://pleiades.stoa.org/places/74261593
+taxila,west,呾叉始羅,原圖城池,原圖位置,72.86,33.77,334.36,786.9,505,1,,沿用遊戲城位。屬犍陀羅或秣菟羅核心區。,https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d
+mathura,west,秣菟羅,原圖城池,原圖位置,77.646635,27.46875,458.81251,975.9375,180,1,,沿用遊戲城位。屬犍陀羅或秣菟羅核心區。,https://www.metmuseum.org/essays/kushan-empire-ca-second-century-b-c-third-century-a-d
+saketa,west,娑枳多,原圖城池,原圖位置,82.15625,26.752083,576.0625,997.43751,102,1,,沿用遊戲城位。拉巴塔克銘文涉及的東方城市。遊戲歸屬沿用劇本推定，銘文不足以證明 208 年仍屬直轄。,https://depts.washington.edu/silkroad/exhibit/kushans/essay.html
+kausambi,west,憍賞彌,原圖城池,原圖位置,81.391827,25.372917,556.1875,1038.81249,104,1,,沿用遊戲城位。拉巴塔克銘文涉及的東方城市。遊戲歸屬沿用劇本推定，銘文不足以證明 208 年仍屬直轄。,https://depts.washington.edu/silkroad/exhibit/kushans/essay.html
+pataliputra,west,華氏城,原圖城池,原圖位置,85.14,25.6,653.64,1032.0,55,1,,沿用遊戲城位。拉巴塔克銘文涉及的東方城市。遊戲歸屬沿用劇本推定，銘文不足以證明 208 年仍屬直轄。,https://depts.washington.edu/silkroad/exhibit/kushans/essay.html
+campa,west,瞻波,原圖城池,原圖位置,86.93,25.25,700.18,1042.5,40,1,,沿用遊戲城位。拉巴塔克銘文涉及的東方城市。遊戲歸屬沿用劇本推定，銘文不足以證明 208 年仍屬直轄。,https://depts.washington.edu/silkroad/exhibit/kushans/essay.html

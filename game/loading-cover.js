@@ -107,10 +107,13 @@
   changshe:'han','winter-beacon':'wei','river-dusk':'wei',changban:'shu',
   xiaoyao:'wei','white-robes':'wu',yiling:'wu'
  };
+ function scenarioLead(id){
+  return alternate.get(id)?.[2]??(id?.startsWith('mainland')?openingLeads[id.slice('mainland'.length)]:undefined);
+ }
  function paintings(row){
   const opening=openingArt(row);
   if(!opening)return [];
-  const lead=alternate.get(row.id)?.[2]??openingLeads[row.id.slice('mainland'.length)];
+  const lead=scenarioLead(row.id);
   return [opening,...episodeArts(row)].map(art=>({
    ...art,scenario:row.id,faction:episodeLeads[art.key]??lead
   }));
@@ -456,6 +459,6 @@
   if(pendingPanel){attachStatus(pendingPanel);pendingPanel=null;}
   prepareAudio();render();checkReady();
  }
- root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,openingArt,episodeArts,alternateLead,setScenarios,returnToTitle,dismiss,whenEntered:()=>entered});
+ root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,openingArt,episodeArts,alternateLead,scenarioLead,setScenarios,returnToTitle,dismiss,whenEntered:()=>entered});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window);

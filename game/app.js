@@ -901,7 +901,7 @@ function selectFaction(){
   const option=fullWorld?expandedPreview(base,pack):base;
   // A faction slot can have a different ruler by date (e.g. Ma Chao
   // occupies ma_teng in 212). Reuse the title painting's reviewed cast.
-  const lead=fictional(base)?globalThis.GameLoadingCover?.alternateLead?.(base.id):null;
+  const lead=globalThis.GameLoadingCover?.scenarioLead?.(base.id);
   const candidates=[keep?.faction,lead,view.game?.player,'shu'];
   const byId=new Map(option.factions.map(f=>[f.id,f]));
   const choice=byId.get(candidates.find(id=>byId.has(id)))||option.factions[0];
@@ -976,7 +976,8 @@ function selectFaction(){
   }
   chapters.onclick=event=>{
    const choice=event.target.closest('[data-chapter]');
-   if(!choice||choice.dataset.chapter===scenario)return;
+   if(!choice)return;
+   if(choice.dataset.chapter===scenario&&(!byId.has(lead)||setupPreview.faction===lead))return;
    const scroll=chapters.scrollTop,left=chapters.scrollLeft;
    const positions=Array.from(chapters.children,v=>v.scrollLeft);
    chooseChapter(choice.dataset.chapter,{seed:$('#seed').value});
@@ -1086,7 +1087,7 @@ function selectFaction(){
   const sample=globalThis.GameGIS?.sample||globalThis.GameMapCanvas?.scenario;
   if(sample&&pack&&scenarios.some(row=>row.id===sample)){
    fullWorld=true;
-   chooseChapter(sample,{faction:'wei',seed:$('#seed').value,reveal:true});
+   chooseChapter(sample,{seed:$('#seed').value,reveal:true});
    return;
   }
   const open=scenario===initial.id?draw:chooseChapter;

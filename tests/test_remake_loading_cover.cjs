@@ -248,6 +248,18 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   '235-01':'shu','238-01':'wei','249-01':'wei wei','263-05':'wei','279-11':'wei'
  };
  const roster=['campaigns','supplements'].flatMap(group=>read(group+'/index.json').catalogs.map(read));
+ // A chapter uses its opening lead, even when another general appears in
+ // the adjacent painting. Verify against an independent dated roster.
+ const chapters=require('../tools/map-507/cast.json');
+ assert.equal(chapters.filter(row=>!row[4]).length,24);
+ assert.equal(chapters.length,30);
+ for(const [id,,lead,ruler,fictional] of chapters){
+  assert.equal(api.scenarioLead(id),lead,id);
+  const chapter=roster.find(r=>r.id===id);
+  assert.equal(!!chapter.main_scenario.fictional,fictional);
+  assert.equal(chapter.factions.find(r=>r.id===lead)?.captain,ruler,id);
+ }
+ assert.equal(api.scenarioLead('missing'),undefined);
  const choices=Object.entries(picks).flatMap(([key,ids])=>ids.split(' ').map(id=>['mainland'+key,id]));
  assert.equal(choices.length,expected.length+1);
  for(const [index,[scenario,faction]] of choices.entries()){
