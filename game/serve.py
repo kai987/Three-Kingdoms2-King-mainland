@@ -1047,6 +1047,7 @@ def main():
               '/map-d22-412-data.js': ('map-d22-412-data.js', 'text/javascript; charset=utf-8'),
               '/assets/map-d22-412.webp': ('assets/map-d22-412.webp', 'image/webp'),
               '/map-harbours.js': ('map-harbours.js', 'text/javascript; charset=utf-8'),
+              '/map-rim-districts.js': ('map-rim-districts.js', 'text/javascript; charset=utf-8'),
               '/map-rim-data.js': ('map-rim-data.js', 'text/javascript; charset=utf-8'),
               '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),

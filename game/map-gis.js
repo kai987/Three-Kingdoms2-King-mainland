@@ -52,6 +52,12 @@
    legacy.set(String(old),id);
    legacy.set(String(base.sourcePosition({id,position:old})),id);
   }
+  const rim=expanded&&root.GameRimDistricts;
+  if(rim)for(const [key,,x,y] of root.GameRimData.markers){
+   const id=rim.keys[key];
+   positions[id]=[x,y];
+   legacy.set(String([+(x+2000).toFixed(3),+y.toFixed(3)]),id);
+  }
   const layout=base.layout(positions);
   const add=(a,b,ps)=>{
    if(!arcs.has(a+':'+b)){
@@ -59,6 +65,21 @@
     arcs.set(b+':'+a,reverse(ps));
    }
   };
+  const trails=new Map();
+  if(rim)for(const [key,,ps] of root.GameRimData.routes){
+   const [a,b]=key.split('-').map(k=>rim.keys[k]);
+   add(a,b,ps);
+   // Reverse the very same quadratic controls, including the half segment
+   // at the terminal. March highlights must coincide with the painted road.
+   trails.set(ps,root.GameMapRim.smooth(ps));
+   const back=arcs.get(b+':'+a),[x,y]=back[0],[u,v]=back[1];
+   trails.set(back,'M'+x+' '+y+'L'+(x+u)/2+' '+(y+v)/2+
+    back.slice(1,-1).map(([p,q],i)=>{
+     const [s,t]=back[i+2],last=i===back.length-3;
+     return 'Q'+p+' '+q+' '+(last?s:(p+s)/2)+' '+(last?t:(q+t)/2);
+    }).join(''));
+  }
+  const trail=ps=>trails.get(ps)??line(ps);
   const roads=e.roads.map(i=>{
    const [a,b,parts,pier]=data.roads[i],points=parts.flatMap(p=>p[1]);
    if(pier.length){
@@ -94,7 +115,7 @@
    const v=voyageIndex.get(id);
    if(!v){
     const ps=arcs.get(from+':'+to);
-    return ps&&[{mode:'land',d:line(ps)}];
+    return ps&&[{mode:'land',d:trail(ps)}];
    }
    const [a,b]=v.stops.map(key=>ports.get(key));
    if(!a||!b)return;
@@ -125,7 +146,7 @@
    const start=legacy.get(a),end=legacy.get(b);
    const ps=arcs.get((start||resolve(a))+':'+(end||resolve(b)))||
     arcs.get(resolve(a)+':'+resolve(b))||arcs.get(start+':'+resolve(b))||arcs.get(resolve(a)+':'+end);
-   return ps?line(ps):base.path(d,to);
+   return ps?trail(ps):base.path(d,to);
   }
   // One immutable transport layer per registered opening/projection. The
   // survey geometry is fixed, but route order determines which shared lane

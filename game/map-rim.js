@@ -1,4 +1,4 @@
-// Geographic annotations. Never insert hypothesized routes into campaign pathfinding.
+// Survey layer shared by the reference atlas and playable world.
 'use strict';
 (function(root){
  const data=root.GameRimData;
@@ -38,7 +38,27 @@
  }).join('');
  const tent='<path d="M-3 1L-2-1 0-2.2 2-1 3 1 0 1.8Z" fill="#f7deb0" stroke="#583817" stroke-width=".23"/>'+
   '<path d="M-2.4-.2Q0 .7 2.4-.2M0-2V0" fill="none" stroke="#98532f" stroke-width=".31"/><path d="M-.6 1.6V.3H.6V1.6Z" fill="#483228"/>';
- function layer(t){
+ const chart=root.GameRimDistricts;
+ const camps=new Set(data.markers.filter(([,kind])=>kind==='camp'||kind==='pasture').map(([key])=>chart?.keys[key]));
+ const isCamp=id=>camps.has(id);
+ const camp=position=>'<use class="fort-walls" href="#rim-camp"'+position+'/>';
+ const tents='<defs><g id="rim-camp"><g transform="translate(-7 -4) scale(2.4)">'+tent+'</g>'+
+  '<g transform="translate(7 -4) scale(2.4)">'+tent+'</g><g transform="translate(0 3) scale(3.4)">'+tent+'</g></g></defs>';
+ let prepared;
+ function prepare(pack){
+  if(!pack||!chart||prepared)return;
+  const {cities,anchors}=root.GameMapGeography;
+  const project=root.GameMapExtent.equalArea;
+  for(const [id,ll] of Object.entries(chart.sites))cities[id]=project(...ll);
+  // Western longitudes are to the left of the original 2000 namespace.
+  for(const row of pack.regional_roads)if(chart.sites[row.from]||chart.sites[row.to]){
+   for(const {points} of row.draw)for(const [x,y] of points)if(x<2000){
+    anchors[x+' '+y]=project(72+(x-2000)/26,50-y/30);
+   }
+  }
+  prepared=true;
+ }
+ function layer(t,playable=false){
   const marks=data.markers.map(([id,type,x,y])=>{
    const title=t(...names[id]),w=title.length*3.18+3;
    const icon=type==='pasture'?'<g transform="scale(.75)">'+tent+'</g>':type==='camp'?
@@ -52,7 +72,7 @@
   const regions=[[-102,330,'大夏','バクトリア'],[-60,560,'犍陀羅','ガンダーラ'],
    [925,-146,'貝加爾湖','バイカル湖'],[846,-44,'色楞格','セレンガ']].map(([x,y,zh,ja])=>
     '<text x="'+x+'" y="'+y+'" fill="#ffeaba" stroke="#112825" stroke-width="4" paint-order="stroke" style="font-size:24px;font-weight:600" text-anchor="middle">'+t(zh,ja)+'</text>').join('');
-  return '<g id="map-rim" pointer-events="none" stroke-linejoin="round" stroke-linecap="round">'+links+marks+'<g class="rim-regions">'+regions+'</g></g>';
+  return '<g id="map-rim" data-playable="'+Number(playable)+'" pointer-events="none" stroke-linejoin="round" stroke-linecap="round">'+links+(playable?tents:marks)+'<g class="rim-regions">'+regions+'</g></g>';
  }
  function options(stage,t){
   const menu=stage.querySelector('#map-landmark');
@@ -73,7 +93,8 @@
  }
  function language(stage,locale){
   const t=(zh,ja)=>locale==='ja'?ja:zh;
-  if(options(stage,t))stage.querySelector('#map-rim').outerHTML=layer(t);
+  const group=stage.querySelector('#map-rim');
+  if(group&&options(stage,t))group.outerHTML=layer(t,group.dataset.playable==='1');
  }
- root.GameMapRim={bounds:{x:-312,y:-300,width:2184,height:2100},cameras,layer,bind,language};
+ root.GameMapRim={bounds:{x:-312,y:-300,width:2184,height:2100},cameras,layer,bind,language,smooth,prepare,isCamp,camp};
 })(globalThis);

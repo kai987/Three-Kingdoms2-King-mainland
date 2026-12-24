@@ -9,7 +9,7 @@ from hashlib import sha256
 import re
 
 from .errors import GameError
-from . import local_staff, command_books, historical_campaigns, payroll, view_transport
+from . import rim_sites, local_staff, command_books, historical_campaigns, payroll, view_transport
 from .officers import (OfficerProfile, PersonDefinition, initialize_officer,
                        is_generated_ref, year_state, YearState)
 
@@ -72,6 +72,8 @@ def _draw(pool):
 
 
 def target(campaign, city_id):
+    if city_id in rim_sites.SITES:
+        return 3  # two garrison officers and a local administrator
     tier = campaign.catalog.data.get('city_profiles', {}).get(city_id, {}).get('tier')
     return RULES['large_target'] if tier in {'large', 'giant'} else RULES['ordinary_target']
 
@@ -165,6 +167,8 @@ def _recruit_record(campaign, state, number, origin):
     culture = local_staff.locale(origin) if origin else None
     if culture and 'gender' in person:
         index = _seed(f'{SCHEMA}:local:{state.seed}:{number}:{origin}') % 5
+        if origin in rim_sites.SITES:
+            index = (_seed(f'{SCHEMA}:rim:{state.seed}:{culture}') + number) % len(local_staff.NAMES[culture])
         person.update(origin=origin, gender='male' if index < 3 else 'female',
                       name=local_staff.NAMES[culture][index], portrait=f'local-{culture}-{index+1}')
     return person
@@ -438,6 +442,7 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
         return
     if not opening and state.day != 1:
         return
+    rim_offers = []
     for key, city in sorted(state.cities.items()):
         row = pool['cities'][key]
         if row['last_checked_month'] == m:
@@ -449,6 +454,9 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
                 or row['cooldown_until_month'] > m
                 or city_count(state, key) >= limit
                 or city_occupancy(state, city) >= campaign.catalog.rules.city_officer_capacity):
+            continue
+        if opening and key in rim_sites.SITES:
+            rim_offers.append(key)
             continue
         if opening and count == 0:
             _offer(campaign, state, city, row, 'opening')
@@ -467,6 +475,10 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
             _offer(campaign, state, city, row, 'ordinary')
         else:
             row['misses'] += 1
+    # Once per opening, after ordinary vacancies. Preserve earlier clerk IDs
+    # and keep each locale's offers consecutive so its names don't repeat.
+    for key in sorted(rim_offers, key=lambda k: (local_staff.locale(k), k)):
+        _offer(campaign, state, state.cities[key], pool['cities'][key], 'opening')
 
 
 def _blocked_reason(campaign, state, city, owner):

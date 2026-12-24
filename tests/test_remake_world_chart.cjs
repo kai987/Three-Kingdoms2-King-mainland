@@ -43,9 +43,11 @@ const data=require(root+'data/campaigns/208-10.json');
 const pack=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',`
 import json,sys
 sys.path.insert(0,'source')
-from remake.world_campaign import additions
+# This raster covers the original atlas only. The 5.14 tests check the
+# expanded mesh, including the negative coordinates beyond this raster.
+from remake.world_campaign import additions, ORIGINAL_SITES, V6_ROUTES
 with open('game/data/campaigns/208-10.json',encoding='utf-8') as f:
-    print(json.dumps(additions(json.load(f))))
+    print(json.dumps(additions(json.load(f), V6_ROUTES, ORIGINAL_SITES)))
 `],{cwd:root+'..'}));
 assert.deepEqual(pack.archived_roads.map(r=>r.id),['mathura:tamralipti:land']);
 assert.equal(pack.regional_roads.length+pack.sea_routes.length,76);

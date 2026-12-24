@@ -89,7 +89,7 @@
   const exterior=count+1;
   const zone=p=>zones[p]||(!grid.costs[p]&&terrain[p]?exterior:0);
   const sides=Array.from({length:count+1},()=>new Map()),edges=new Map();
-  const x=v=>(v%stride)*step,y=v=>Math.floor(v/stride)*step;
+  const x=v=>(v%stride)*step+(grid.ox||0),y=v=>Math.floor(v/stride)*step+(grid.oy||0);
   const move=v=>'M'+x(v)+' '+y(v);
   const line=(a,b)=>grid.atlas?'L'+x(b)+' '+y(b):a%stride===b%stride?'V'+y(b):'H'+x(b);
   function add(id,a,b,d){
@@ -129,10 +129,23 @@
   // Eighths and their midpoints are exact in binary, including reversed
   // traversal. Decimal tenths produced inconsistent scan-line ties.
   const point=v=>[x(v),y(v)],round=v=>Math.round(v*8)/8;
-  function knots(nodes){
+  function knots(nodes,rim){
    const result=[point(nodes[0])],last=nodes.length-1;
    for(let i=1;i<last;i++){
     const v=nodes[i],[cx,cy]=point(v);
+    if(rim){
+     // Symmetric moving average along the common boundary. Ease into fixed
+     // junctions, limit corner cutting and round to identical binary knots.
+     const radius=Math.min(i,last-i,6);
+     if(radius===6&&i%2)continue;
+     const relax=(coord,c)=>{
+      let total=0;
+      for(let j=-radius;j<=radius;j++)total+=coord(nodes[i+j])*(radius+1-Math.abs(j));
+      return round(c+Math.max(-2.5,Math.min(2.5,total/(radius+1)**2-c)));
+     };
+     result.push([relax(x,cx),relax(y,cy)]);
+     continue;
+    }
     const col=v%stride,row=Math.floor(v/stride);
     let shore=false,river=false;
     for(let j=row-2;!grid.exclusive&&j<row+2&&!shore;j++)for(let k=col-2;k<col+2;k++){
@@ -201,8 +214,9 @@
      for(let v=p;v!==q;v+=delta)chain.push(v+delta);
      end=q;edge=degree.get(q)===2?next.get(q):null;
     }
-    const straight=chain.length<=4&&segments.length===1;
-    const pts=straight?null:knots(chain);
+    const rim=grid.rim?.has(a+1)||grid.rim?.has(b+1);
+    const straight=!rim&&chain.length<=4&&segments.length===1;
+    const pts=straight?null:knots(chain,rim);
     const forward=pts&&pts.length>2?curve(pts):line(start,end);
     const backward=pts&&pts.length>2?curve(pts.reverse()):line(end,start);
     add(a+1,start,end,forward);add(b+1,end,start,backward);
@@ -368,8 +382,9 @@
   return pixels;
  }
  function worldDistricts(sites,core,lookup,districts){
-  const width=936,height=900,step=2;
-  const costs=new Uint8Array(lookup.length),zones=new Uint16Array(lookup.length);
+  const step=2;
+  let width=936,height=900;
+  let costs=new Uint8Array(lookup.length),zones=new Uint16Array(lookup.length);
   for(let p=0;p<lookup.length;p++){
    const q=lookup[p];
    if(q>=0){zones[p]=core.zones[q];costs[p]=core.grid.costs[q];}
@@ -382,7 +397,7 @@
     costs.fill(1,start,end);
    }
   });
-  const grid={width,height,step,costs,atlas:true,exclusive:true};
+  let grid={width,height,step,costs,atlas:true,exclusive:true};
   // Correct the surface, not ownership. A legacy save can omit some of the
   // frontier sites, so never turn an unassigned cell into district terrain.
   const {water=[],dry=[]}=globalThis.GameWorldChart;
@@ -391,10 +406,33 @@
     for(let p=runs[j];p<runs[j+1];p++)if(costs[p])costs[p]=cost;
    }
   }
-  joinFragments(grid,zones,sites,core.areas.size);
+  const atlas=globalThis.GameRimDistricts;
+  const cut=atlas?sites.findIndex(([id])=>atlas.runs[id]):-1;
+  joinFragments(grid,zones,cut<0?sites:sites.slice(0,cut),core.areas.size);
+  if(cut>=0){
+   // Retain the exact old cells. Only new-game districts use the wider
+   // origin. Saved 1–6 maps retain their original index and dimensions.
+   const pad=old=>{
+    const next=new old.constructor(1092*1050);
+    for(let y=0;y<height;y++)next.set(old.subarray(y*width,(y+1)*width),(y+150)*1092+156);
+    return next;
+   };
+   costs=pad(costs);zones=pad(zones);
+   width=1092;height=1050;
+   const rim=new Set();
+   sites.forEach(([id],i)=>{
+    const runs=atlas.runs[id];if(!runs)return;
+    rim.add(i+1);
+    for(let j=0;j<runs.length;j+=2){
+     zones.fill(i+1,runs[j],runs[j+1]);costs.fill(1,runs[j],runs[j+1]);
+    }
+   });
+   for(let j=0;j<atlas.wet.length;j+=2)costs.fill(3,atlas.wet[j],atlas.wet[j+1]);
+   grid={...grid,width,height,costs,ox:-312,oy:-300,rim};
+  }
   const totals=new Float64Array(sites.length);
   for(let row=0;row<height;row++){
-   const km2=111.195**2*4/(26*30)*Math.cos((50-(2*row+1)/30)*Math.PI/180);
+   const km2=111.195**2*4/(26*30)*Math.cos((50-((grid.oy||0)+2*row+1)/30)*Math.PI/180);
    for(let p=row*width;p<(row+1)*width;p++)if(zones[p]&&costs[p]!==3)totals[zones[p]-1]+=km2;
   }
   const areas=new Map(sites.map(([id],i)=>[id,Math.round(totals[i])]));
@@ -502,7 +540,8 @@
    const g=groups.get(owner);g.count++;g.x+=x;g.y+=y;lookup.push(g);
   });
   const dist=new Uint16Array(zones.length).fill(0xffff);
-  for(const [,x,y] of sites){
+  for(const [,u,v] of sites){
+   const x=u-(grid.ox||0),y=v-(grid.oy||0);
    const a=Math.max(0,Math.floor((x-19)/step)),b=Math.min(w,Math.ceil((x+19)/step));
    for(let j=Math.max(0,Math.floor((y-36)/step));j<Math.min(h,Math.ceil((y+20)/step));j++)
     dist.fill(0,j*w+a,j*w+b);
@@ -519,7 +558,7 @@
    if(!dist[p])continue;
    const r=dist[p]=Math.min(dist[p],1+Math.min(dist[p+1],dist[p+w-1],dist[p+w],dist[p+w+1]));
    if(r*step<16||grid.costs[p]===3)continue;
-   const g=lookup[zones[p]],cx=(x+.5)*step,cy=(y+.5)*step;
+   const g=lookup[zones[p]],cx=(x+.5)*step+(grid.ox||0),cy=(y+.5)*step+(grid.oy||0);
    const score=Math.min(54,r*step)-.11*Math.hypot(cx-g.x/g.count,cy-g.y/g.count);
    if(!g.best||g.best.score<score)g.best={i:g.i,x:cx,y:cy,r:r*step,score};
   }
