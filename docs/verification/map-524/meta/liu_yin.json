@@ -1,0 +1,27 @@
+{
+ "key": "liu_yin",
+ "sha": "cb6ee10b25332678101114e15013553771b67eb02fb64ba02e92bb9bd432604e",
+ "x": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "y": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "tiles": [
+  {
+   "num": 587,
+   "id": "san14-candidate-0923",
+   "side": 1254,
+   "path": "build/m524/tiles/liu_yin-587.webp",
+   "hash": "aed43b54da166b04383ff9bd76e5ac7c8d66b09dcb30b614a9bbbe965accdf92"
+  }
+ ]
+}

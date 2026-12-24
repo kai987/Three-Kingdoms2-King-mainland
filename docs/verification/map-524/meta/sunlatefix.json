@@ -1,0 +1,27 @@
+{
+ "key": "sunlatefix",
+ "sha": "098e0da24820abf883d297af8291b1a75b8f07f2c800268bfb8843aa0dc3a13e",
+ "x": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "y": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "tiles": [
+  {
+   "num": 1222,
+   "id": "san14-candidate-0553",
+   "side": 1254,
+   "path": "build/m524/tiles/sunlatefix-1222.webp",
+   "hash": "17f4c6ea3529665d9279e1a3e742609df190ba5e5f08e94beb32f18ac4c5fcce"
+  }
+ ]
+}

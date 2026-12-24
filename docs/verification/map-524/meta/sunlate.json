@@ -1,0 +1,27 @@
+{
+ "key": "sunlate",
+ "sha": "4daaa94a6d3328b25410a628ff8aaddd0956cfb1a4329a43e3b3dcc42f3560d1",
+ "x": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "y": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "tiles": [
+  {
+   "num": 1222,
+   "id": "san14-candidate-0553",
+   "side": 1254,
+   "path": "build/m524/tiles/sunlate-1222.webp",
+   "hash": "9e77216f7b6010e90ea2296527ca96e6d6b01a52f52a82438cd2a46590079a31"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "key": "south",
+ "sha": "013dadabbd7588337869c4faea70d474cd0742ee074419f98194914322120277",
+ "x": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   45
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   76
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1100,
+   "id": "san14-candidate-0553",
+   "side": 619,
+   "path": "build/m524/tiles/south-1100.webp",
+   "hash": "3fc55e1327adfedd94ce4d5a69026e24851bde348bffbc90f96681e83a0b4171"
+  },
+  {
+   "num": 123,
+   "id": "historical-goguryeo-queen-u",
+   "side": 619,
+   "path": "build/m524/tiles/south-123.webp",
+   "hash": "b1fe22cda412049968f38c6903ef4baa9059b472ed7453b31415f5329c7db64b"
+  },
+  {
+   "num": 855,
+   "id": "san14-candidate-0332",
+   "side": 619,
+   "path": "build/m524/tiles/south-855.webp",
+   "hash": "dd4c7645fff105404e74aa5b83e44117a2b97e7a37e68db2e19d91058fc02052"
+  },
+  {
+   "num": 455,
+   "id": "san14-candidate-0730",
+   "side": 619,
+   "path": "build/m524/tiles/south-455.webp",
+   "hash": "8fbbb6b72e900cb485ca21107d619741fd06c1fe4797e888f6bb641e0a2fdf16"
+  }
+ ]
+}

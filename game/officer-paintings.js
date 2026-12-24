@@ -1099,7 +1099,7 @@ globalThis.OfficerPaintings=Object.freeze({
  "world-zhangbei-guard": 242,
  "world-zhangzhung-guard": 305
 });
-// Map 5.22 · center X/Y and span in thousandths, followed by reflection.
+// Map 5.24 · center X/Y and span in thousandths, followed by reflection.
 globalThis.PortraitFraming=Object.freeze({
  "historical-beigong-boyu":[480,425,840,0],
  "historical-bi-sheng":[440,470,870,0],
@@ -1707,7 +1707,7 @@ globalThis.PortraitFraming=Object.freeze({
  "san14-candidate-0519":[520,420,790,0],
  "san14-candidate-0520":[620,480,750,1],
  "san14-candidate-0521":[510,350,510,0],
- "san14-candidate-0521@royal":[540,350,480,1],
+ "san14-candidate-0521@royal":[545,350,480,1],
  "san14-candidate-0522":[545,405,740,1],
  "san14-candidate-0523":[525,485,840,0],
  "san14-candidate-0524":[590,465,810,0],
@@ -1741,7 +1741,7 @@ globalThis.PortraitFraming=Object.freeze({
  "san14-candidate-0552":[530,405,800,0],
  "san14-candidate-0553":[535,270,480,0],
  "san14-candidate-0553@royal":[510,355,480,0],
- "san14-candidate-0554":[555,335,580,0],
+ "san14-candidate-0554":[525,335,480,0],
  "san14-candidate-0555":[535,405,760,1],
  "san14-candidate-0556":[405,420,800,0],
  "san14-candidate-0557":[580,320,570,0],
@@ -2325,4 +2325,48 @@ globalThis.PortraitFraming=Object.freeze({
  "world-zhangbei-guard":[490,395,780,0],
  "world-zhangzhung-chief":[485,280,550,0],
  "world-zhangzhung-guard":[610,415,770,1]
+});
+// First calendar year, source width, then the same framing fields as above.
+globalThis.PortraitLater=Object.freeze({
+ "historical-expansion-0016":[263,410,520,450,890,0],
+ "historical-goguryeo-queen-u":[222,619,625,430,740,0],
+ "san14-candidate-0022":[236,410,570,450,850,0],
+ "san14-candidate-0044":[242,410,530,405,750,1],
+ "san14-candidate-0051":[244,243,530,420,830,0],
+ "san14-candidate-0055":[233,243,580,435,830,1],
+ "san14-candidate-0060":[266,410,555,370,730,0],
+ "san14-candidate-0091":[217,619,540,345,610,0],
+ "san14-candidate-0150":[221,243,510,430,850,0],
+ "san14-candidate-0172":[197,410,410,465,810,0],
+ "san14-candidate-0235":[229,410,550,455,890,0],
+ "san14-candidate-0241":[225,619,540,395,780,0],
+ "san14-candidate-0250":[227,410,590,460,810,0],
+ "san14-candidate-0310":[231,243,545,420,830,0],
+ "san14-candidate-0332":[218,619,595,450,800,0],
+ "san14-candidate-0335":[221,243,580,420,830,0],
+ "san14-candidate-0341":[202,410,490,320,630,0],
+ "san14-candidate-0344":[244,1254,510,340,670,0],
+ "san14-candidate-0457":[251,410,580,455,810,0],
+ "san14-candidate-0532":[241,410,530,415,820,0],
+ "san14-candidate-0553":[242,619,535,270,480,0],
+ "san14-candidate-0553@royal":[242,1254,505,355,480,0],
+ "san14-candidate-0559":[234,410,570,465,850,0],
+ "san14-candidate-0579":[240,410,540,435,820,0],
+ "san14-candidate-0596":[223,619,560,385,640,1],
+ "san14-candidate-0600":[221,410,440,465,870,0],
+ "san14-candidate-0615":[231,243,570,410,810,0],
+ "san14-candidate-0662":[248,410,530,440,870,0],
+ "san14-candidate-0674":[192,410,530,405,800,0],
+ "san14-candidate-0715":[231,243,540,430,850,0],
+ "san14-candidate-0730":[256,619,550,435,860,0],
+ "san14-candidate-0735":[221,243,525,450,890,0],
+ "san14-candidate-0749":[232,242,515,465,920,0],
+ "san14-candidate-0751":[224,242,545,425,840,0],
+ "san14-candidate-0823":[213,242,470,450,890,0],
+ "san14-candidate-0847":[233,410,500,510,930,0],
+ "san14-candidate-0888":[229,410,520,430,810,0],
+ "san14-candidate-0904":[228,243,520,445,880,0],
+ "san14-candidate-0923":[249,1254,495,415,750,0],
+ "san14-candidate-0960":[236,410,595,450,800,0],
+ "san14-candidate-0994":[203,243,460,440,870,0]
 });

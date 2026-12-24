@@ -1,0 +1,27 @@
+{
+ "key": "hao2",
+ "sha": "35d6889252fbf29c5a7b2d37ffc6aa9fb01f34de1fb8d976a1d453f5b08ce22f",
+ "x": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "y": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "tiles": [
+  {
+   "num": 1173,
+   "id": "san14-candidate-0554",
+   "side": 1254,
+   "path": "build/m524/tiles/hao2-1173.webp",
+   "hash": "7031ccb1370700f16a1fc9df818eb899a130c02d67e250bdc28ca68d2bd02bb9"
+  }
+ ]
+}

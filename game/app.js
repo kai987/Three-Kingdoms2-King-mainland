@@ -81,7 +81,10 @@ $('#inspector').addEventListener('click',event=>{
 const escapeHtml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const name=id=>view.catalog.names[String(id)]||'武将';
 const isRuler=id=>GameOfficerChoices.isRuler(id,view?.game?.extension?.leaders);
-const portraitHtml=(id,size='roster',source=false,personId=null,displayName=null)=>GamePortraits.html(personId||GamePortraits.personId(view.catalog,id),displayName??name(id),{size,source});
+const portraitHtml=(id,size='roster',source=false,personId=null,displayName=null)=>{
+ const identity=personId||GamePortraits.personId(view.catalog,id);
+ return GamePortraits.html(identity,displayName??name(id),{size,source,year:setupPreview?.year,enthroned:setupPreview?.crowned?.has(identity)});
+};
 const faction=id=>id==='neutral'?'无主':factionDisplayName(view.catalog.factions.find(f=>f.id===id))||'守备军';
 const capacity=()=>view.catalog.rules.city_officer_capacity;
 const marching=(()=>{
@@ -970,7 +973,10 @@ function selectFaction(){
   const byId=new Map(option.factions.map(f=>[f.id,f]));
   const choice=byId.get(candidates.find(id=>byId.has(id)))||option.factions[0];
   const preferred=choice.id,focus=choice.city;
-  setupPreview={...option,faction:preferred,focus,district:setupPreview?.district?focus:null};
+  // Resolve reigns once per opening. A running game's rulers must not leak into a preview.
+  const crowned=new Set();
+  for(const row of byId.values())if(GamePortraits.imperial?.(row,option))crowned.add(row.ruler_person_id);
+  setupPreview={...option,crowned,faction:preferred,focus,district:setupPreview?.district?focus:null};
   const retained=keep?.fromList&&$('#inspector .court-scroll');
   const chaptersHTML=retained?'':grouped.map(({heading,rows},i)=>rows.length?`<div class="court-volume" role="group" aria-labelledby="volume-${i}">
     <div class="court-volume-heading" id="volume-${i}">${heading}</div>
@@ -1205,7 +1211,7 @@ function previewRulerPortrait(preview,chosen){
  const rulerId=preview.faction_rulers?.[chosen.id];
  const personId=chosen.ruler_person_id??(rulerId!==undefined?GamePortraits.personId(view.catalog,rulerId):null);
  const enthroned=GamePortraits.imperial?.(chosen,preview)??false;
- return personId?`<span class="setup-ruler-portrait">${GamePortraits.html(personId,chosen.captain||'',{size:'detail',enthroned})}</span>`:'';
+ return personId?`<span class="setup-ruler-portrait">${GamePortraits.html(personId,chosen.captain||'',{size:'detail',enthroned,year:preview.year})}</span>`:'';
 }
 function factionDisplayName(row){
  // Live rows come from the current leader; opening previews retain their own
