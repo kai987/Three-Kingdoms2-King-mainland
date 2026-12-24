@@ -76,7 +76,7 @@
   const src=gis?asset('426/'+key+'.webp',gisSuffix):asset('fort-'+key+'.webp',fortSuffix);
   return `<g id="fort-${key}">
    <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
-   <image class="fort-art"${gis?' transform="rotate(5)"':''} x="${-w/2}" y="${(gis?0:1)-h/2}" width="${w}" height="${h}" href="${src}"/>
+   <image class="fort-art" x="${-w/2}" y="${(gis?0:1)-h/2}" width="${w}" height="${h}" href="${src}"/>
   </g>`;
  }).join('');
  // A lance, a red knot and a gold-edged field with trailing silk.
@@ -118,22 +118,19 @@
  function flagScale(scale,detail){
   return (detail?.395:.805)/scale;
  }
- // The original survey constrains the maximum footprint on both banks.
- // Apply extra clearance only to the new, fuller wall silhouettes. The
- // standard, pick area, label anchor and site transform stay unchanged.
- function wallFit(tier,spacing=1){
-  const limit={normal:.87,large:.93,giant:.98}[tier];
-  return limit?limit*Math.min(1,Math.max(.85,.55+.45*spacing)):1;
+ // Square GIS paintings already encode the relative town sizes. The
+ // rectangular legacy paintings need their original tier-specific margins.
+ function wallFit(tier,gis=false){
+  return gis?1:({normal:.87,large:.93,giant:.98}[tier]??1);
  }
- function miniature(tier,spacing=1,gis=false){
-  if(gis&&tier==='outpost')return Math.min(.68,.8*spacing);
-  return (tier==='giant'?.94:tier==='large'?.86:.8)*spacing;
+ function miniature(tier,gis=false){
+  if(gis&&tier!=='site')return .6;
+  return tier==='giant'?.94:tier==='large'?.86:.8;
  }
- // Keep a solitary garrison smaller than even the most crowded town.
- function outpostScale(gis=false){return gis ? .5 : .75;}
+ function outpostScale(){return .75;}
  function frame(key,x,y,gis=false){
   const [w,h]=key==='site'?[18,18]:(gis?gisTowns:towns)[key];
-  const scale=key==='outpost'?outpostScale(gis):1;
+  const scale=key==='outpost'?outpostScale():1;
   return [x-w*scale/2-1,y+(gis||key==='site'?0:scale)-h*scale/2-1,w*scale+2,h*scale+2];
  }
 

@@ -1,0 +1,24 @@
+desktop 20810 atlas 195 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75]} centre 0.000121 angle 0.00 missing []
+desktop 20810 regional 195 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75]} centre 0.000121 angle 0.00 missing []
+desktop 20810 local 195 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75]} centre 0.000121 angle 0.00 missing []
+island hits [
+  [ 'matsura', 'matsura' ],
+  [ 'ito', 'ito' ],
+  [ 'na', 'na' ],
+  [ 'fumi', 'fumi' ]
+]
+desktop 22107 atlas 202 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75],"outpost":[3.0375,3.0375]} centre 0.000121 angle 0.00 missing []
+desktop 22107 regional 202 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75],"outpost":[3.0375,3.0375]} centre 0.000121 angle 0.00 missing []
+desktop 22107 local 202 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75],"outpost":[3.0375,3.0375]} centre 0.000121 angle 0.00 missing []
+touch 20810 atlas 195 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75]} centre 0.000121 angle 0.00 missing []
+touch 20810 regional 195 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75]} centre 0.000121 angle 0.00 missing []
+touch 20810 local 195 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75]} centre 0.000121 angle 0.00 missing []
+island hits [
+  [ 'matsura', 'matsura' ],
+  [ 'ito', 'ito' ],
+  [ 'na', 'na' ],
+  [ 'fumi', 'fumi' ]
+]
+touch 22107 atlas 202 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75],"outpost":[3.0375,3.0375]} centre 0.000121 angle 0.00 missing []
+touch 22107 regional 202 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75],"outpost":[3.0375,3.0375]} centre 0.000121 angle 0.00 missing []
+touch 22107 local 202 {"normal":[5.4,5.4],"giant":[8.1,8.1],"large":[6.75,6.75],"outpost":[3.0375,3.0375]} centre 0.000121 angle 0.00 missing []

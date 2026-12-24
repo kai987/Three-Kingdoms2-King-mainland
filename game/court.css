@@ -1373,8 +1373,8 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & #realm-areas .realm-tints [data-territory]{stroke:#ffdf99;stroke-opacity:.8}
  & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.46)}
  & :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.09}
- & .fort-pivot{transform:scale(.86)}
- & .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
+ &:not([data-gis]) .fort-pivot{transform:scale(.86)}
+ &:not([data-gis]) .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
  & .city-hit:not(:hover,:focus-visible,.selected) .map-fort:not([data-capital],[data-tier=giant],[data-tier=large]){
   opacity:.78;
   & .fort-standard{display:none}
@@ -1383,8 +1383,9 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .city-tablet{opacity:.87}
 }
 #world-map .fort-standard{transform:scale(var(--flag-wide,1))}
+/* The surveyed square artwork has one footprint across all camera ranges. */
+#world-map:is([data-range=local],[data-gis]) .fort-pivot{transform:scale(var(--miniature))}
 #world-map[data-range=local]{
- & .fort-pivot{transform:scale(var(--miniature))}
  & .fort-standard{transform:translate(5px,-3px) scale(var(--flag-local,.48))}
  & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}
  & .city-tablet .map-city-name{font-weight:500}

@@ -123,7 +123,7 @@
   const asView=p=>wide?E.fromBase(p):p;
   const field=root.GameRoadField&&root.GameRoadFit?.survey('eqc');
   const wet=root.GameBridgeBanks&&root.GameBridgeFit?root.GameBridgeFit.banks('eqc'):()=>false;
-  const records=seats(date),cities={},regional={},sites={},scales={},pins=new Map(),drifts=new Map();
+  const records=seats(date),cities={},regional={},sites={},pins=new Map(),drifts=new Map();
   for(const [id,old] of Object.entries(atlas.cities)){
    const entry=records[id],point=E.fromBase(old);
    const target=entry?round(E.project(...entry.slice(-2))):point;
@@ -133,7 +133,6 @@
    cities[id]=wide?landed:laea;
    const fit=root.GameFortSites?.[id+':'+landed.join(',')];
    sites[id]=fit?local(fit.slice(0,2)):cities[id];
-   scales[id]=fit?.[2]??base.iconScale(id);
    const key=pair(asView(old));
    pins.set(key,cities[id]);
    drifts.set(key,dist(landed,point));
@@ -232,7 +231,6 @@
   // use these offsets. Build the spatial index once per opening/projection.
   const adjusted={positions:sites,hitPolygon:base.layout(sites).hitPolygon};
   const chart=Object.freeze({...base,hitPolygon:adjusted.hitPolygon,regional,
-   iconScale:id=>scales[id]??base.iconScale(id),
    markers:(active,point,profiles)=>base.markers(active,point,profiles,adjusted),
    epoch:date,seat(id){
     const entry=records[id];

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map 5.09 · 城图对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071a19;color:#ffebc0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1440px;margin:auto;padding:clamp(12px,2vw,28px)}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header,footer{justify-content:space-between}h1{font:600 clamp(19px,2vw,32px)/1.5 serif;margin:0}
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{border:1px solid #846b40;background:#122c29;border-radius:4px;padding:.28rem .78rem;cursor:pointer}
+button[aria-pressed=true],button:hover{color:#231807;background:#eccb86}
+figure{position:relative;margin:.9rem auto;border:1px solid #bd9755;background:#122c29;overflow:hidden}
+img{width:100%;display:block}#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#edge{position:absolute;top:0;bottom:0;width:2px;left:var(--split);background:#ffe3a1;pointer-events:none}
+input{display:block;flex:1;min-width:80px;accent-color:#f7d498;cursor:ew-resize}
+small{color:#b1c6b1}a{text-decoration:underline;text-underline-offset:.15em}
+</style>
+<main>
+<header><h1>城图对照 · Map 5.09</h1><nav aria-label="选择地点"></nav></header>
+<figure style="--split:0%"><img id="current" alt="校正后实机截图"><img id="old" alt="校正前实机截图"><i id="edge"></i></figure>
+<footer><button id="before">修改前</button><input aria-label="拖动对比" type="range" min="0" max="100" value="0"><button id="after">修改后</button></footer>
+<footer><small>拖动滑块对照同一位置的两次实机截图。左侧为原版，右侧为新版。</small><a href="http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/?map5=jiangxia#red-fleet">进入江夏实机地图</a></footer>
+</main>
+<script>
+const el=s=>document.querySelector(s),slider=el('input');
+function split(x){
+ slider.value=x;
+ el('figure').style.setProperty('--split',x+'%');
+ el('#before').setAttribute('aria-pressed',x==100);
+ el('#after').setAttribute('aria-pressed',x==0);
+}
+slider.oninput=()=>split(slider.value);
+el('#before').onclick=()=>split(100);
+el('#after').onclick=()=>split(0);
+for(const [key,title] of Object.entries({'desktop-jiangxia':'江夏','desktop-shu':'成都','desktop-islands':'伊都','desktop-zhuya':'珠崖','desktop-outpost':'朔方','touch-jiangxia':'触屏'})){
+ const button=document.createElement('button');
+ button.textContent=title;
+ button.onclick=()=>{
+  for(const n of document.querySelectorAll('nav button'))n.setAttribute('aria-pressed',n===button);
+  el('#current').src='after/'+key+'.jpg';
+  el('#old').src='before/'+key+'.jpg';
+ };
+ el('nav').append(button);
+}
+el('nav button').click();
+split(0);
+</script>
+</html>

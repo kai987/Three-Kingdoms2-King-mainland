@@ -37,8 +37,7 @@
   return {...node,berth,position:[berth[0]+dx,berth[1]+dy]};
  }
  const position=city=>cities[city.id]??point(base.position(city));
- // Keep the previous density reference so reducing the sprite width
- // does not inadvertently enlarge crowded cities at close zoom.
+ // Density is used only to separate unregistered legacy locations.
  const markerScale=.52,densityScale=.76;
  function layout(cities){
  const neighbors=new Map(),buckets=new Map();
@@ -81,6 +80,9 @@
  return {iconScale,hitPolygon};
  }
  function markers(active,point,profiles,sites){
+  // Surveyed points already have a spatial index. Neighbour distances
+  // must not change their size or displace the registered approaches.
+  if(sites)return {point:c=>sites.positions[c.id]??point(c),hitPolygon:sites.hitPolygon};
   // One spatial index per rendered scene. Only pairs within two hit radii
   // can collide after a displacement. Work on copies, never on the atlas.
   const coords={},width={},bins=new Map(),pairs=[];
@@ -98,19 +100,6 @@
    if(!bins.has(key))bins.set(key,[]);
    bins.get(key).push(id);
   }
-  // Reuse the existing candidate pairs before marker displacement. The
-  // close-view scale never alters a surveyed point or its pick polygon.
-  const spacing=new Map(active.map(c=>[c.id,1.09]));
-  for(const [a,b] of pairs){
-   const dx=coords[a][0]-coords[b][0],dy=coords[a][1]-coords[b][1];
-   const ratio=Math.hypot(dx,dy*1.3)/((width[a]+width[b])/2);
-   const size=Math.max(.73,Math.min(1.09,.43+.43*ratio));
-   spacing.set(a,Math.min(spacing.get(a),size));
-   spacing.set(b,Math.min(spacing.get(b),size));
-  }
-  // The offline fit accounts for both neighbouring walls and shorelines.
-  // A second unconstrained collision pass here would push forts back into water.
-  if(sites)return {point:c=>sites.positions[c.id]??coords[c.id],spacing,hitPolygon:sites.hitPolygon};
   for(let n=0;n<16;n++){
    let moved=false;
    for(const [a,b] of pairs){
@@ -124,7 +113,7 @@
    if(!moved)break;
   }
   for(const p of Object.values(coords))for(let i=0;i<2;i++)p[i]=+p[i].toFixed(3);
-  return {point:city=>coords[city.id],spacing,hitPolygon:layout(coords).hitPolygon};
+  return {point:city=>coords[city.id],hitPolygon:layout(coords).hitPolygon};
 
  }
  const drawn=new Map();

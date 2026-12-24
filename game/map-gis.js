@@ -209,9 +209,23 @@
    return {lines,spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
     icons:'<g id="harbours" pointer-events="none">'+symbols+[...landings.values()].join('')+icons.join('')+'</g>'};
   }
-  const gis={scene,expanded,segments,journey,inland:(id,tier)=>e.sites[id]?.[3]?.[tier],focus,
+  // The old inland offsets put Ito and Fumi on top of Na. Adjust only
+  // these two normal fort paintings and their short dry approaches.
+  function inland(id,tier){
+   const site=e.sites[id];
+   if(site&&tier==='normal'){
+    const [x,y]=site[0];
+    if(id==='ito'&&x===1513.98&&y===493.8)return [0,4];
+    if(id==='fumi'&&x===1521.26&&y===492.9)return [4.5,4];
+   }
+   return site?.[3]?.[tier];
+  }
+  const gis={scene,expanded,segments,journey,inland,focus,
    channel:id=>data.works[id]?.[2].map(k=>line(data.paths[k][1])).join('')};
   return Object.freeze({...base,...layout,regional,epoch:date,gis,path,harbourRoad,
+   // All square paintings use the same projection scale. Keep the original
+   // diamond for an unbuilt site. Inland offsets are positions only.
+   iconScale:tier=>tier==='site'?layout.iconScale():.375,
    markers:(active,point,profiles)=>base.markers(active,point,profiles,{positions,hitPolygon:layout.hitPolygon}),
    position:c=>positions[c.id]??base.position(c),seat:id=>e.sites[id]?.[1]||'',
    point:p=>positions[legacy.get(String(p))]??base.point(p),

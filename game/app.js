@@ -1171,7 +1171,7 @@ function setPreviewFaction(id,focus=null,reveal=false){
  }
  return true;
 }
-function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[],profiles={},owners={},metric=false,detail=false,spacing,markerPoint=cityPoint}={}){
+function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[],profiles={},owners={},metric=false,detail=false,markerPoint=cityPoint}={}){
  const pad=detail?size*.14:Math.ceil(size/8);
  const tablet=!!globalThis.GameMapLandscape;
  const above=[0,tablet?-20-2*pad:-17,'middle'];
@@ -1199,20 +1199,22 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   }
   return false;
  }
- const art=globalThis.GameMapLandscape;
+ const art=globalThis.GameMapLandscape,chart=globalThis.GameMapRegistration,gis=!!chart?.gis;
  for(const [i,[x,y]] of positions.entries()){
   if(!tablet){indexBox(icons,[x-17,y-9,x+17,y+17]);continue;}
   const city=cities[i],site=city.settlement_site&&(owners[city.id]||'neutral')==='neutral';
   const tier=site?'site':art.tier(profiles[city.id]);
-  const scale=globalThis.GameMapRegistration?.iconScale?.(city.id)??1;
-  const [left,topEdge,width,height]=art.frame(tier,x,y);
-  const [l,t,w,h]=[x+(left-x)*scale,y+(topEdge-y)*scale,width*scale,height*scale];
+  const scale=chart?.iconScale?.(tier)??1;
+  const outpost=tier==='outpost'?art.outpostScale():1;
+  const [left,topEdge,width,height]=art.frame(tier,x,y,gis);
+  const unit=scale*(gis||detail?art.miniature(tier,gis):1);
+  const [l,t,w,h]=[x+(left-x)*unit,y+(topEdge-y)*unit,width*unit,height*unit];
   if(detail){
    // The miniature and its standard share a pivot with the full-size fort.
    // Keep the original hit cell and stockade position independent of zoom.
-   const factor=art.miniature(tier,spacing?.get(city.id)),half=w*factor/2,rise=h*factor/2;
+   const half=w/2,rise=h/2;
    indexBox(icons,[x-half,y-rise,x+half,y+rise+scale]);
-   const k=scale*factor*(tier==='outpost'?.75:1);
+   const k=unit*outpost;
    const cloth=k*(art.flagScale?.(scale,true)??.48);
    if(!site)indexBox(icons,[x+5*k,y-3*k-33*cloth,x+5*k+25*cloth,y-3*k-4*cloth]);
    local[i]={half,rise,flag:5*k,peak:Math.max(rise,3*k+33*cloth)};
@@ -1220,7 +1222,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   }
   indexBox(icons,[l-1,t-1,l+w+1,t+h+1]);
   if(!site){
-   const k=scale*(tier==='outpost'?.75:1)*(art.flagScale?.(scale,false)??1);
+   const k=unit*outpost*(art.flagScale?.(scale,false)??1);
    indexBox(icons,[x,y-33*k,x+26*k,y-4*k]);
   }
  }
@@ -1480,7 +1482,7 @@ function bindRoadMap(conditions){
 }
 
 // Reflow only when a readability threshold changes, never on pan.
-function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,player,major,mode,markerPoint,spacing,opening=false}){
+function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,player,major,mode,markerPoint,opening=false}){
  const rank=c=>c.id===focused?5:capitals.has(c.id)?4:player&&owners[c.id]===player?3:
   ['giant','large'].includes(profiles[c.id]?.tier)?2:major.has(c.id)?1:0;
  const auto=mode==='major';
@@ -1500,7 +1502,7 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
    return level>=2||rank(c)>=(level===1||size<=18?1:2);
   }
   const sparse=auto&&(level<3||metric);
-  const options={size,detail,sparse,wharves,spacing,markerPoint,profiles,owners,metric,priority:sparse?rank:undefined};
+  const options={size,detail,sparse,wharves,markerPoint,profiles,owners,metric,priority:sparse?rank:undefined};
   return layoutCityLabels(active,offsets,world,labelFor,visible,options)
    .map(({city,name,x,y,anchor,bounds,scale})=>{
     const text=`<text class="map-city-name" x="${x}" y="${y}" text-anchor="${anchor}" data-city-label="${city.id}" aria-hidden="true">${escapeHtml(name)}</text>`;
@@ -1743,11 +1745,11 @@ function renderMap(){
    ?`<path d="M${x-9},${y} L${x},${y-9} L${x+9},${y} L${x},${y+9} Z" fill="#102824" fill-opacity=".75" stroke="#fff" stroke-width="2" stroke-dasharray="4 2"/>`
    :castleSprite(factionCastleColors(owner),position,tier,globalThis.GameMapLandscape?.standard?.(factionsById.get(owner),date)||factionsById.get(owner)?.captain,outpost?[0,0]:[x,y]);
   const pigment=globalThis.GameMapLandscape?.pigment(owner,mapColor(owner));
-  const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(${landscape?.outpostScale?.(!!centres)??.75})">${layers}</g>`:layers;
+  const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(${landscape?.outpostScale?.()??.75})">${layers}</g>`:layers;
   const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}"${capitals.has(c.id)?' data-capital=""':''}>${seal}</g>`:seal;
   const [left,top,w,h]=globalThis.GameMapLandscape?.frame(tier,x,y,!!centres)??[x-20,y-11,40,30];
-  const iconScale=globalThis.GameMapRegistration?.iconScale?.(c.id)??1;
-  const [sx,sy,shoreScale]=chart?.gis?.inland(c.id,tier)||[0,0,1];
+  const iconScale=chart?.iconScale?.(tier)??1;
+  const [sx,sy]=chart?.gis?.inland(c.id,tier)||[0,0];
   const cx=x+sx,cy=y+sy;
   centres?.set(c.id,[cx,cy]);
   const poly=(markers||chart)?.hitPolygon?.(c.id,activeIds);
@@ -1755,8 +1757,8 @@ function renderMap(){
   const clip=poly?`<defs><clipPath id="hit-${c.id}"><polygon points="${poly}"/></clipPath></defs>`:'';
   const limit=poly?` clip-path="url(#hit-${c.id})"`:'';
   const fit=iconScale===1&&!sx&&!sy?'':` transform="translate(${cx} ${cy}) scale(${iconScale}) translate(${-x} ${-y})"`;
-  const wallFit=(landscape?.wallFit?.(tier,markers?.spacing?.get(c.id))??1)*shoreScale;
-  const pivot=pigment?` class="fort-pivot" transform-origin="${x} ${y}" data-fort-fit="${wallFit} ${landscape.flagScale?.(iconScale,true)??.48} ${landscape.flagScale?.(iconScale,false)??1} ${landscape.miniature(tier,markers?.spacing?.get(c.id),!!centres)}"`:'';
+  const wallFit=landscape?.wallFit?.(tier,!!centres)??1;
+  const pivot=pigment?` class="fort-pivot" transform-origin="${x} ${y}" data-fort-fit="${wallFit} ${landscape.flagScale?.(iconScale,true)??.48} ${landscape.flagScale?.(iconScale,false)??1} ${landscape.miniature(tier,!!centres)}"`:'';
   const actionable=mapAction?.targets.includes(c.id);
   const seat=chart?.seat?.(c.id);
   const alias=seat&&aliases?.[c.id]&&['danyang','yingchuan'].includes(c.id)?
@@ -1833,7 +1835,7 @@ function renderMap(){
   return `<g data-regional-road="${r.from}-${r.to}"${r.shared_junction?' data-shared-junction=""':''}><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
  const offsets=preview?.city_label_offsets||view.catalog.city_label_offsets||{};
- namePlan=mapNamePlan({active,markerPoint,spacing:markers?.spacing,offsets,world,profiles:cityProfiles,owners,focused,mode:cityLabels,opening:!!canInspect,
+ namePlan=mapNamePlan({active,markerPoint:centres?c=>centres.get(c.id):markerPoint,offsets,world,profiles:cityProfiles,owners,focused,mode:cityLabels,opening:!!canInspect,
   capitals,player:preview?.faction||game?.player,
   major:new Set([...added,...view.catalog.map_presentation.labelled_city_ids])});
  // The topic bar changes the available height. Let the camera measure the
