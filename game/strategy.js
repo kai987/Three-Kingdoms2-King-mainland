@@ -127,6 +127,35 @@
   }
  };
 
+ Object.assign(messages,{ally_sent:['盟軍出發，撥糧','援軍出陣・支給糧'],joint:['兩軍出發，約定旬','両軍出陣・会戦旬'],
+  delayed:['路線、守備或軍需不足，約定旬','経路・守備・軍需不足、予定旬'],lapsed:['會師逾期','合流期限切れ']});
+ panels.allies={
+  title:['會師','共闘'],
+  render({game,catalog,t,city,id,name,faction}){
+   const p=game.extension.strategy_council?.pacts?.[game.player];
+   const notice='<p>'+t('締約用一本命令書，兩軍出發時各用一本。盟軍出發才撥糧。單方已出兵後取消或逾期，感情減五。','締約に命令書一枚。出陣は各軍一枚。援軍出発時のみ糧を支給。一方の出陣後に取消・期限切れで感情−5。')+'</p>';
+   if(p)return '<h3>'+escape(city(p.home))+' ＋ '+escape(city(p.base))+' → '+escape(city(p.target))+'</h3><p>'+
+    t('約定旬','会戦旬')+' #'+p.due+' · '+escape(name(p.actor))+' · '+p.grant+t(' 糧',' 糧')+'</p>'+
+    '<p>'+t('本軍','自軍')+' '+(p.sent?'#'+p.sent:t('集結中','集結中'))+' · '+escape(faction(p.ally))+' '+(p.joined?'#'+p.joined:t('集結中','集結中'))+'</p>'+
+    (id===p.home?(!p.joined&&!p.sent&&p.due<p.start+12?button('postpone',t('延後一旬','一旬延期')):'')+button('cancel',t('取消會師','中止')):
+     '<p>'+t('請至集結城變更約定。','本拠で約定を変更できます。')+'</p>')+notice;
+   const offers=catalog.council.joint;
+   if(!offers[id])return '<p>'+t('需有感情至少 50 的盟友，兩軍均與同一敵城相鄰且可開戰。','感情50以上の同盟国と同じ敵都市に隣接し、両軍が交戦可能な場合に選べます。')+'</p>'+
+    '<p>'+t('可用集結城','集結可能な都市')+' · '+escape(Object.keys(offers).map(city).join('、')||'—')+'</p>';
+   const actors=game.cities[id].roster.officer_ids.filter(i=>Number.isInteger(i)&&game.officers[i].troops>0).map(i=>[i,name(i)+' · '+game.officers[i].troops]);
+   return '<h3>'+escape(city(id))+' · '+t('第','第')+game.turn+t('旬','旬')+'</h3>'+
+     field(t('盟軍與目標','同盟軍と目標'),select('plan',offers[id].map(([target,base])=>[target+'|'+base,faction(game.cities[base].owner)+' · '+city(base)+' → '+city(target)])))+
+     field(t('我方出戰','出陣武将'),select('actor',actors))+field(t('幾旬後會師','合流までの旬数'),number('turns',3,12))+
+     field(t('盟軍糧餉','援軍への糧'),number('grant',0,Math.min(5000,Math.floor(game.cities[id].grain/4))))+
+     (actors.length?button('agree',t('約定夾攻','挟撃を約す')):'')+notice;
+  },
+  order(ctx,action,host){
+   if(action!=='agree')return {action};
+   const [target,base]=input(host,'plan').split('|');
+   return {action,target,base,actor:+input(host,'actor'),turns:+input(host,'turns'),grant:+input(host,'grant')};
+  }
+ };
+
  const military = root?.GameMapMilitary?.create();
  let serial = 0;
  async function open(api,id,tab='front') {

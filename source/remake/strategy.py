@@ -13,7 +13,7 @@ HULLS = {
     'ocean': (180, 9, 1500, 32, 'sea'),
 }
 MISSIONS = ('escort', 'patrol', 'blockade')
-REPORTS = {'guard','supply','farm','industry','attack','deferred','invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
+REPORTS = {'delayed','ally_sent','joint','lapsed','guard','supply','farm','industry','attack','deferred','invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
 
 
 def check(condition):
@@ -30,8 +30,8 @@ def report(state, pool, owner, city, kind, amount=0):
     del pool['reports'][:-60]
 
 
-def lanes(game, state):
-    return {r['id']: r for r in game._known_routes(state)
+def lanes(game, state, routes=None):
+    return {r['id']: r for r in (game._known_routes(state) if routes is None else routes)
             if r['mode'] in ('sea', 'river') and r['from'] in state.cities and r['to'] in state.cities}
 
 
@@ -48,8 +48,10 @@ def hostile(state, owner, enemy):
 def view(game, state):
     if not state or state.phase != 'city' or state.player == 'observer':
         return {}
+    from . import strategy_alliance
+    routes = game._known_routes(state)
     ports = {}
-    for key, route in lanes(game, state).items():
+    for key, route in lanes(game, state, routes).items():
         for home in (route['from'], route['to']):
             if state.cities[home].owner != state.player:
                 continue
@@ -57,7 +59,7 @@ def view(game, state):
             owner = state.cities[target].owner
             ports.setdefault(home, []).append(dict(id=key, target=target, mode=route['mode'],
                                                   hostile=hostile(state, state.player, owner)))
-    return dict(ports=ports, hulls=HULLS.copy())
+    return dict(ports=ports, hulls=HULLS.copy(), joint=strategy_alliance.opportunities(game,state,routes))
 
 
 def check_keys(payload, *keys):
@@ -108,6 +110,9 @@ def execute(game, state, data):
     home = game._owned_city(state, data.get('city'))
     pool = state.extension.setdefault(KEY, new_pool())
     action = data.get('action')
+    if action in ('agree','postpone','cancel'):
+        from . import strategy_alliance
+        return strategy_alliance.configure(game,state,home,pool,data)
     if action in ('district','disband'):
         from . import strategy_districts
         return strategy_districts.configure(game,state,home,pool,data)
@@ -211,7 +216,7 @@ def validate(game, state):
     def valid(test):
         if not test:
             raise ValueError('Invalid strategy council')
-    valid(isinstance(pool, dict) and set(pool)-{'districts'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
+    valid(isinstance(pool, dict) and set(pool)-{'districts','pacts'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
     valid(type(pool['settled']) is int and 0 <= pool['settled'] <= state.turn)
     valid(isinstance(pool['reports'], list) and len(pool['reports']) <= 60)
     for r in pool['reports']:
@@ -221,6 +226,8 @@ def validate(game, state):
               and type(r['turn']) is int and 1 <= r['turn'] <= state.turn)
     from . import strategy_districts
     strategy_districts.validate(game,state,pool,valid)
+    from . import strategy_alliance
+    strategy_alliance.validate(game,state,pool,valid)
     valid(isinstance(pool['fleets'], dict))
     for key, f in pool['fleets'].items():
         valid(key in state.cities and isinstance(f,dict) and set(f)=={

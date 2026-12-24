@@ -136,3 +136,40 @@ class Council(unittest.TestCase):
         self.game.command('end_turn',{},self.game.revision)
         self.assertEqual(self.pool['reports'][-1]['kind'],'farm')
         self.resume()
+
+    def joint(self,turns=1):
+        self.game=Campaign(Catalog(ROOT/'game/data/campaigns/207-09.json'))
+        v=self.game.command('new',dict(faction='liu_biao',seed=2026),0)
+        self.assertIn(['nanyang','yiyang'],v['catalog']['council']['joint']['xiangyang'])
+        self.order('agree','xiangyang',actor=999,base='yiyang',target='nanyang',turns=turns,grant=100)
+
+    def test_joint_arrivals_and_replay(self):
+        self.joint()
+        self.game.command('end_turn',{},self.game.revision)
+        self.game.command('ai',dict(turn=1),self.game.revision)
+        marches=[r for r in self.game.state.extension['travel']['marches'] if r['target']=='nanyang']
+        self.assertEqual({r['source'] for r in marches},{'xiangyang','yiyang'})
+        self.assertEqual([r['arrival_turn'] for r in marches],[2,2])
+        self.assertFalse(self.pool['pacts'])
+        self.assertEqual([r['amount'] for r in self.pool['reports'] if r['kind']=='ally_sent'],[100])
+        before=self.game.export_save()
+        self.game.command('ai',dict(turn=1),self.game.revision)
+        self.assertEqual(before,self.game.export_save())
+        clone=Campaign(self.game.catalog)
+        clone.load_save(before,0)
+        self.assertEqual(before,clone.export_save())
+        clone.command('arrivals',{},clone.revision)
+        self.assertEqual(set(clone.state.battle['extended']['coalition']['sources'].values()),{'xiangyang','yiyang'})
+
+    def test_joint_change_and_capture(self):
+        self.joint(3)
+        self.order('postpone','xiangyang')
+        self.assertEqual(self.pool['pacts']['liu_biao']['due'],5)
+        self.order('cancel','xiangyang')
+        self.assertFalse(self.pool['pacts'])
+        self.joint()
+        self.game.state.cities['nanyang'].owner='neutral'
+        from remake.strategy_alliance import advance
+        advance(self.game,self.game.state,None)
+        self.assertFalse(self.pool['pacts'])
+        self.assertFalse(self.game.state.extension['travel']['marches'])

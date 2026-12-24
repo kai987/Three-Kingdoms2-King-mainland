@@ -1172,6 +1172,9 @@ def run(campaign, state, payload):
         if state.phase != 'ai':
             return
     x = state.extension
+    if x.get('strategy_council',{}).get('pacts'):
+        from . import strategy_alliance
+        strategy_alliance.advance(campaign,state,StrategicAI(campaign,state))
     ai = StrategicAI(campaign,state)
     campaigns = defensive_coalitions.campaigns(state)
     leading = leading_faction_cities(state) if campaigns and ai.budget and not ai._resuming_shared_attack_budget() else {}
