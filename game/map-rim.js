@@ -68,11 +68,11 @@
    const labelY=id==='59885'||id==='961886'?6:-6;
    return '<g data-rim-site="'+id+'" transform="translate('+x+' '+y+')">'+icon+
     '<g class="rim-label" transform="translate(0 '+labelY+')"><rect x="'+(-w/2)+'" y="-2.65" width="'+w+'" height="5.3" fill="#113630" stroke="#f1ce88" stroke-width=".23" rx=".8"/>'+
-    '<text style="font-size:3.12px" text-anchor="middle" y="1.06" fill="#fff1c9">'+title+'</text></g></g>';
+    '<text text-anchor="middle" y="1.06" fill="#fff1c9">'+title+'</text></g></g>';
   }).join('');
   const regions=[[-102,330,'大夏','バクトリア'],[-60,560,'犍陀羅','ガンダーラ'],
    [925,-146,'貝加爾湖','バイカル湖'],[846,-44,'色楞格','セレンガ']].map(([x,y,zh,ja])=>
-    '<text x="'+x+'" y="'+y+'" fill="#ffeaba" stroke="#112825" stroke-width="4" paint-order="stroke" style="font-size:24px;font-weight:600" text-anchor="middle">'+t(zh,ja)+'</text>').join('');
+    '<text x="'+x+'" y="'+y+'" fill="#ffeaba" stroke="#112825" stroke-width="4" paint-order="stroke" text-anchor="middle">'+t(zh,ja)+'</text>').join('');
   return '<g id="map-rim" data-playable="'+Number(playable)+'" pointer-events="none" stroke-linejoin="round" stroke-linecap="round">'+links+(playable?tents:marks)+'<g class="rim-regions">'+regions+'</g></g>';
  }
  function options(stage,t){

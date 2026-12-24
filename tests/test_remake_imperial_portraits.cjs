@@ -23,6 +23,8 @@ function expect(person,royal){
  for(const size of ['roster','library','battle','duel','detail']){
   const markup=faces.html(person,'君主',{size});
   assert(markup.includes('src="'+at+person+'.webp"'),person+' '+size);
+  assert.doesNotMatch(markup,/\sstyle=/);
+  if(royal&&size==='roster')assert.match(markup,/data-face-crop="royal-\d+"/);
   assert.equal(markup.includes('data-face-crop'),!['duel','detail'].includes(size));
  }
  assert.equal(faces.asset(person).path,at+person+'.webp');

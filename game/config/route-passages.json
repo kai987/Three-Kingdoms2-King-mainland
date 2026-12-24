@@ -1,7 +1,7 @@
 {
   "sources": {
     "game/config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",
-    "game/map-realms.js": "0a74d1b19326faf850452712266ebfee3415c73b339e55f56bb4b05306295fac",
+    "game/map-realms.js": "b5f6b6d9d497c74fcce5b51f58d3a8e440a28bf3840f8cf925d3066202f4d7da",
     "game/config/route-geometry.json": "e7c4e24e86f847fc07399cace28a7551d6f81cd75c83c6df76c72b457c187323",
     "game/config/maritime-211.json": "3069bf7a5860c2a781d139773fa2e9f6201a04278f6d2a7959eac794d82619d9",
     "game/config/river-bends-29.json": "cb3ee93d263c5c557f98ec2359450b92be72f5554303bc446ea7f24a9a2ffa90",

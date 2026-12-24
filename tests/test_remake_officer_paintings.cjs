@@ -10,6 +10,15 @@ const faces=create({fetch:async()=>({ok:true,json:async()=>index})});
 const roster=Object.keys(OfficerPaintings),rulers=Object.keys(CourtRulers);
 const ids=new Set([...roster,...rulers]);
 assert.deepEqual([roster.length,rulers.length,ids.size],[1098,122,1220]);
+const css=fs.readFileSync(path.join(game,'portraits.css'),'utf8');
+const crops=new Map([...css.matchAll(/img\[data-face-crop="([^"]+)"\]\{transform:scale\(([\d.]+)\) translate\(([-\d.]+)%,([-\d.]+)%\)\}/g)]
+ .map(([,key,scale,x,y])=>[key,[-x/100,-y/100,1/scale]]));
+function checkCrop(markup,asset){
+ assert.doesNotMatch(markup,/\sstyle=/,'The local game disallows inline styles');
+ const preset=markup.match(/data-face-crop="([^"]+)"/)?.[1];
+ assert(crops.has(preset),preset+' has no stylesheet crop');
+ asset.crop.forEach((value,i)=>assert(Math.abs(value-crops.get(preset)[i])<1e-8,preset+' crop differs from battle'));
+}
 const digests=new Set();
 function verify(file,expected){
  const bytes=fs.readFileSync(game+file);
@@ -38,6 +47,7 @@ function verify(file,expected){
   verify(asset.path,asset.width);
   for(const size of ['roster','library','battle','duel','detail']){
    const markup=faces.html(id,id,{size});
+   if(size==='roster')checkCrop(markup,faces.entry(id).painting);
    assert(markup.includes('src="'+asset.path+'"'),id);
    assert.equal(markup.includes('data-face-crop'),!['duel','detail'].includes(size));
   }

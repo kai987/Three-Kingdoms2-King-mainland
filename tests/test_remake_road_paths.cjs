@@ -106,7 +106,7 @@ assert(!source.includes('<image href="${world.background}"'));
 // Existing owned castles need their outline above roads just as new castles
 // do. Relying on the background outline lets dynamic center-bound paths
 // paint across their black edge. Both masks keep the same native geometry.
-const castleContext={chart:null,landscape:null,factionsById:new Map(),active:[{id:'old',position:[100,200]},{id:'empty',position:[300,400]},{id:'outpost',position:[500,600]}],
+const castleContext={chart:null,rim:null,landscape:null,factionsById:new Map(),active:[{id:'old',position:[100,200]},{id:'empty',position:[300,400]},{id:'outpost',position:[500,600]}],
  owners:{old:'shu',empty:'neutral'},cityPoint:c=>c.position,mapColor:id=>id==='neutral'?'#ffffff':'#0088ff',
  cityProfiles:{outpost:{kind:'frontier_outpost'}},cityTypeLabel:()=> '邊塞據點',
  focused:null,preview:null,mapAction:null,mapCityName:id=>id,ownerName:id=>id,escapeHtml:String};

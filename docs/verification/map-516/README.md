@@ -64,3 +64,11 @@ facilities._new_city 127208 0
 staging_supply.route_key 232952 21168
 treasures._governor 129919 59131
 ```
+
+## 合併檢查修正
+
+[第一次合併驗證](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51586109823)發現分區輸入摘要過期、域外測試未登記、靜態伺服器字型失載、行內裁像樣式被阻擋、擴圖災情圖層被隱藏，以及幾處測試仍依賴舊的底圖、比例與城市數。
+
+在原版本編譯環境執行 `node game/build_map_bridges.cjs --passages --output build/m516/bridge-audit.json`，共 653 條路段、287 座橋。對照 ddd0364c 的 route-passages.json，653 條 crossing 與 283 條 control 記錄全同，唯一差異是 map-realms.js 的來源摘要。劇本與地形建置檢查均通過。新登記的域外模組僅列入一個分片。測試使用當前全域圖的 210 個據點、兩個鮮卑勢力、方形城圖的統一倍率及同源裁像資料。保留各次存檔、火災洪水可見性、地圖路線與畫面重用檢查。樣式修正未變更換旬或選篇程式，計時仍使用原始記錄。
+
+本機曾斷線，重連後核對原分支。單獨重跑被中止的編譯、道路與計略測試。版面、地形、域外、道路、畫像腳本與新舊合計 101 個 JavaScript 測試檔均有通過記錄。後續以合併請求完整重跑為準。

@@ -185,8 +185,10 @@
    const row=entry(id),asset=selectedAsset(row,size,enthroned),available=!!asset,name=labelName(rawName),width=asset?.width||index?.width||32,height=asset?.height||index?.height||40;
    const missing=row&&!available&&row.kind!=='generic_placeholder'?text('肖像載入失敗','肖像を読み込めませんでした'):description(row);
    const alt=available?`${name}${text('的肖像','の肖像')}`:`${name} · ${missing}`;
-   const [left,top,span]=asset?.crop||[0,0,1];
-   const crop=asset?.crop?` data-face-crop style="transform:scale(${1/span}) translate(${-100*left}%,${-100*top}%)"`:'';
+   // Only the nine calibrated crops have stylesheet rules. The local
+   // server forbids inline styles, including transforms in HTML strings.
+   const preset=asset?.crop&&(asset.imperial?'royal-'+royalLeft[id]:Math.round(asset.crop[2]*100));
+   const crop=preset?` data-face-crop="${preset}"`:'';
    const image=available?`<img data-portrait-image${crop} src="${escape(imageUrl(asset.path))}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async" draggable="false">`:
     `<span class="portrait-placeholder" role="img" aria-label="${escape(alt)}"><span aria-hidden="true">？</span></span>`;
    // The frame is rebuilt on locale changes and image failures. Never stamp a placeholder.

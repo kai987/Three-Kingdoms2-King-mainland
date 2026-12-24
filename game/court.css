@@ -12,13 +12,13 @@
 }
 @font-face{
  font-family:"Court Inscription";
- src:url("assets/court-inscription.woff?v=1.4") format("woff");
+ src:url("assets/court-inscription.woff?v=9f1c157d795fa564cc37d49a6313adef2de3a2900a1f390fa8b368c7523e394e") format("woff");
  font-display:swap
 }
 /* The companion file only supplies characters absent from the approved plates. */
 @font-face{
  font-family:"Court Inscription Text";
- src:url("assets/court-inscription-text.woff2?v=1.4") format("woff2");
+ src:url("assets/court-inscription-text.woff2?v=763c8faa630f3df14dde68fcd768b312be998dd9a7ad647abe0d4d243a5653f0") format("woff2");
  font-display:swap
 }
 @font-face{
@@ -1576,6 +1576,8 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #harbours,#merchant-shipping{image-rendering:auto}
 
 /* Survey points remain visible under the closer camera without covering play targets. */
+#map-rim .rim-label text{font-size:3.12px}
+#map-rim .rim-regions text{font-size:24px;font-weight:600}
 #world-map:not([data-range=atlas]) #map-rim .rim-regions,
 #world-map:not([data-range=local]) #map-rim .rim-label{display:none}
 #world-map[data-range=atlas] #map-rim [data-corridor]{opacity:.58}

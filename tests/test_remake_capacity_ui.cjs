@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..'),source=fs.readFileSync(path.join(root,'game/app.js'),'utf8');
 const logisticsVersion=source.match(/^const usesLogisticsV2=.*;$/m)[0];
 const elements=new Map(),element=selector=>{
- if(selector==='#transfer-estimate'||selector==='#route-mode')return null;
+ if(selector==='#transfer-estimate'||selector==='#route-mode'||selector==='.court-scenes')return null;
  if(!elements.has(selector))elements.set(selector,{innerHTML:'',value:'',disabled:false,attributes:{},classList:{add(){},remove(){}},setAttribute(key,value){this.attributes[key]=String(value);},focus(){this.focused=true;},insertAdjacentHTML(){},querySelector(){return null;}});
  return elements.get(selector);
 };
