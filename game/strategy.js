@@ -90,6 +90,43 @@
   }
  };
 
+ const policies={guard:['補足守備','守備補充'],supply:['調糧','輸送'],farm:['墾田','開墾'],industry:['興業','産業振興'],attack:['出征','出陣']};
+ Object.assign(messages,policies,{deferred:['條件不足，暫緩','条件不足で延期']});
+ const field=(label,input)=>'<label>'+label+' '+input+'</label>';
+ const select=(key,items,selected)=>'<select name="'+key+'">'+items.map(([value,label])=>
+   '<option value="'+escape(value)+'" '+(value===selected?'selected':'')+'>'+escape(label)+'</option>').join('')+'</select>';
+ const number=(key,value,max)=>'<input type="number" name="'+key+'" min="0" max="'+max+'" value="'+value+'">';
+ const input=(host,key)=>host.querySelector('[name="'+key+'"]').value;
+ panels.district={
+  title:['軍團','軍団'],
+  render({id,game,t,name,city,catalog,front,report}) {
+   const all=game.extension.strategy_council?.districts||{}, d=all[id];
+   const occupied=new Map(Object.entries(all).flatMap(([seat,row])=>row.members.map(k=>[k,seat])));
+   const cities=Object.values(game.cities).filter(c=>c.owner===game.player);
+   const seat=occupied.get(id);
+   if(seat&&seat!==id)return '<p>'+t('隸屬軍團，請至治所調整','所属軍団の本拠で変更')+' · '+escape(city(seat))+'</p>';
+   const actors=game.cities[id].roster.officer_ids.filter(Number.isInteger).map(i=>[i,name(i)]);
+   const goals=front.military.rivals.map(k=>[k,city(k)]);
+   const kinds=Object.entries(policies).filter(([k])=>k!=='attack'||goals.length).map(([k,v])=>[k,t(...v)]);
+   return '<h3>'+escape(city(id))+' · '+t('軍團本營','軍団本拠')+'</h3>'+
+    '<p>'+t('每旬最多使用一本命令書。守備優先補最低守軍，調糧由高至低，出征從本營發兵。','毎旬命令書一枚まで。守備兵の少ない都市を補充し、備蓄の多い都市から輸送。本拠から出陣。')+'</p>'+
+    field(t('都督','都督'),select('leader',actors,d?.leader))+field(t('授權','委任'),select('policy',kinds,d?.policy))+
+    field(t('留糧','確保糧'),number('grain',d?.grain??5000,999999))+field(t('守備底線','守備兵下限'),number('reserve',d?.reserve??500,99999))+
+    (goals.length?field(t('出征目標','攻略目標'),select('objective',goals,d?.objective)):'')+
+    '<fieldset><legend>'+t('轄區','管轄')+'</legend>'+cities.map(c=>'<label><input type="checkbox" name="member" value="'+escape(c.id)+'" '+
+      (c.id===id||d?.members.includes(c.id)?'checked ':'')+(c.id===id||occupied.has(c.id)&&occupied.get(c.id)!==id?'disabled':'')+'>'+
+      escape(city(c.id))+' · '+(c.reserves+report.get(c.id).military.active)+' / '+c.grain+'</label>').join('')+'</fieldset>'+
+    '<small>'+t('城名後為守軍與現糧，灰色為本營或其他軍團。','都市名の横は守備兵と備蓄。灰色は本拠または他軍団。')+'</small>'+
+    (actors.length?button('district',t('確認委任','委任する')):'')+(d?button('disband',t('解除委任','委任解除')):'');
+  },
+  order(ctx,action,host){
+   if(action==='disband')return {action};
+   const policy=input(host,'policy');
+   return {action,policy,leader:+input(host,'leader'),grain:+input(host,'grain'),reserve:+input(host,'reserve'),
+     objective:policy==='attack'?input(host,'objective'):'',members:[...host.querySelectorAll('[name=member]:checked')].map(el=>el.value)};
+  }
+ };
+
  const military = root?.GameMapMilitary?.create();
  let serial = 0;
  async function open(api,id,tab='front') {

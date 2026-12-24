@@ -99,3 +99,40 @@ class Council(unittest.TestCase):
         bad['checksum']=digest(bad)
         with self.assertRaises(GameError):
             self.game.load_save(bad,self.game.revision)
+
+    def district(self,policy='guard',grain=5000):
+        self.order('district',leader=999,members=['jiangxia'],policy=policy,
+                   reserve=15000,grain=grain,objective='nanjun' if policy=='attack' else '')
+
+    def test_district_guard_and_limit(self):
+        self.district()
+        self.resume()
+        def strength():
+            c=self.game.state.cities['jiangxia']
+            return c.reserves+sum(self.game.state.officers[i].troops for i in c.roster.officer_ids)
+        saved = strength()
+        before = command_books.remaining(self.game.state,'shu')
+        self.game.command('end_turn',{},self.game.revision)
+        self.assertEqual(strength(),saved+100)
+        self.assertEqual(command_books.remaining(self.game.state,'shu'),before-1)
+        self.assertEqual(self.pool['reports'][-1]['kind'],'guard')
+        self.resume()
+
+    def test_district_floor_and_disband(self):
+        self.district(grain=999999)
+        with self.assertRaises(GameError):
+            self.order('district',leader=999,members=['jiangxia','nanjun'],policy='guard',
+                       reserve=500,grain=0,objective='')
+        self.order('disband')
+        self.assertFalse(self.pool['districts'])
+        self.district(grain=999999)
+        before=command_books.remaining(self.game.state,'shu')
+        self.game.command('end_turn',{},self.game.revision)
+        self.assertEqual(command_books.remaining(self.game.state,'shu'),before)
+        self.assertEqual(self.pool['reports'][-1]['kind'],'deferred')
+
+    def test_district_farm(self):
+        self.district('farm')
+        self.game.command('end_turn',{},self.game.revision)
+        self.assertEqual(self.pool['reports'][-1]['kind'],'farm')
+        self.resume()

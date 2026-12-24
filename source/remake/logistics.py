@@ -1089,7 +1089,7 @@ def _journey(game, state, source, target, mode, quote, ids, reserves, *, from_ca
 
 def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planner=None, donor_budget=None, allocation=None,
              convoy_relief_quote=None, regional_order=None, strategic_order=None, strategic_path=None,
-             strategic_floor=None, transshipment_quote=None, coordination_offer=None, road_order=None):
+             strategic_floor=None, transshipment_quote=None, coordination_offer=None, road_order=None, reserve_floor=0):
     from . import transport_emergency, transshipment
     if (not isinstance(payload, dict) or set(payload) - {'source', 'target', 'officers', 'cargo', 'route_mode','target_march','target_convoy'}
             or not isinstance(payload.get('source'), str) or not isinstance(payload.get('target'), str)
@@ -1220,7 +1220,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
             and army is None and rescue is None
             and road_order is None and cargo['grain']>max(0,public_granary.room(game,state,target)-_inbound(state,target.id)['grain'])):
         raise GameError('目的城不足以接收本次貨糧。')
-    if source.grain - cargo['grain'] - grain < policy['reserve_grain']:
+    if source.grain - cargo['grain'] - grain < max(reserve_floor, policy['reserve_grain']):
         raise GameError('运输队粮食不足，或低于本城保留量。')
     if cargo['treasure'] > _treasure_count(state,source.id):
         raise GameError('本城的宝数量不足。')

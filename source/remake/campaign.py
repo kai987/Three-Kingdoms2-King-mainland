@@ -857,6 +857,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     transshipment.synchronize(self,candidate,settle_demand=kind != 'new' and candidate.turn != self.state.turn)
                     occupation_budget.prune(candidate)
                     route_safety.reconcile(self,candidate)
+                    if strategy.KEY in candidate.extension:
+                        from . import strategy_districts
+                        strategy_districts.synchronize(candidate, candidate.extension[strategy.KEY])
                 from .restore_routes import validating_load
                 with validating_load(self.catalog.data, candidate):
                     self.validate(candidate)
@@ -1021,6 +1024,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             raise GameError('请先选择继承君主。')
         if state.phase != 'city':
             raise GameError('请先完成当前操作或战果结算。')
+        if strategy.KEY in state.extension:
+            from . import strategy_districts
+            strategy_districts.advance(self, state, state.extension[strategy.KEY], human=True)
         history_arc.finish(self,state)
         if state.phase == 'finished':
             return

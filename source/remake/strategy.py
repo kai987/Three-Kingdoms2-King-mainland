@@ -13,7 +13,7 @@ HULLS = {
     'ocean': (180, 9, 1500, 32, 'sea'),
 }
 MISSIONS = ('escort', 'patrol', 'blockade')
-REPORTS = {'invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
+REPORTS = {'guard','supply','farm','industry','attack','deferred','invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
 
 
 def check(condition):
@@ -108,6 +108,9 @@ def execute(game, state, data):
     home = game._owned_city(state, data.get('city'))
     pool = state.extension.setdefault(KEY, new_pool())
     action = data.get('action')
+    if action in ('district','disband'):
+        from . import strategy_districts
+        return strategy_districts.configure(game,state,home,pool,data)
     if action in ('build', 'sail', 'stand_down'):
         return fleet_order(game, state, home, pool, data)
     check(False)
@@ -208,7 +211,7 @@ def validate(game, state):
     def valid(test):
         if not test:
             raise ValueError('Invalid strategy council')
-    valid(isinstance(pool, dict) and set(pool) == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
+    valid(isinstance(pool, dict) and set(pool)-{'districts'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
     valid(type(pool['settled']) is int and 0 <= pool['settled'] <= state.turn)
     valid(isinstance(pool['reports'], list) and len(pool['reports']) <= 60)
     for r in pool['reports']:
@@ -216,6 +219,8 @@ def validate(game, state):
               and r['city'] in state.cities and r['owner'] in game.catalog.factions and r['kind'] in REPORTS
               and type(r['amount']) is int and 0 <= r['amount'] <= 999999999
               and type(r['turn']) is int and 1 <= r['turn'] <= state.turn)
+    from . import strategy_districts
+    strategy_districts.validate(game,state,pool,valid)
     valid(isinstance(pool['fleets'], dict))
     for key, f in pool['fleets'].items():
         valid(key in state.cities and isinstance(f,dict) and set(f)=={
@@ -245,6 +250,8 @@ def plan(game, state):
     pool = state.extension.get(KEY)
     if not pool:
         return
+    from . import strategy_districts
+    strategy_districts.advance(game,state,pool,human=False)
     ships = pool['fleets']
     attacks = [f for f in ships.values() if f['mission']=='blockade']
     if not attacks:
