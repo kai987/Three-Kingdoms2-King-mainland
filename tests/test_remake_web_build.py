@@ -172,6 +172,15 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 expected['/' + name] = (name, 'image/webp')
                 pixels = 176 if tier else people[key]
                 self.assertEqual(self.backdrop_size(WEB.safe_read(ROOT / 'game', name)), (pixels, pixels))
+        for identity in ('0521', '0952', '0553', '0032'):
+            key = 'san14-candidate-' + identity
+            self.assertIn(key, people)
+            for tier, pixels in (('', 1254), ('thumb/', 176)):
+                name = f'assets/court/rulers/imperial/{tier}{key}.webp'
+                expected['/' + name] = (name, 'image/webp')
+                raw = WEB.safe_read(ROOT / 'game', name)
+                self.assertEqual(self.backdrop_size(raw), (pixels, pixels))
+                self.assertNotEqual(raw, WEB.safe_read(ROOT / 'game', name.replace('imperial/', '')))
         self.assertEqual(SERVER.court_ruler_static_assets(), expected)
         published = WEB.static_allowlist()
         for url, (path, _) in expected.items():

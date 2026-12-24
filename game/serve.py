@@ -250,7 +250,11 @@ def court_ruler_static_assets():
     assets = {'/court-rulers.js': ('court-rulers.js', 'text/javascript; charset=utf-8')}
     registry = (HERE / 'court-rulers.js').read_text(encoding='utf-8')
     for key in re.findall(r'^  "((?:san14-candidate-[0-9]{4}|historical-[a-z-]+|world-[a-z_]+-chief))":', registry, re.M):
-        for tier in ('', 'thumb/'):
+        tiers = ('', 'thumb/')
+        if key in ('san14-candidate-0521', 'san14-candidate-0952',
+                   'san14-candidate-0553', 'san14-candidate-0032'):
+            tiers += ('imperial/', 'imperial/thumb/')
+        for tier in tiers:
             path = f'assets/court/rulers/{tier}{key}.webp'
             if (HERE / path).is_file() and not (HERE / path).is_symlink():
                 assets['/' + path] = (path, 'image/webp')

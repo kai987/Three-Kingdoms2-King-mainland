@@ -1137,7 +1137,8 @@ function previewRulerPortrait(preview,chosen){
  // cannot identify a ruler after succession, so neither is used as a fallback.
  const rulerId=preview.faction_rulers?.[chosen.id];
  const personId=chosen.ruler_person_id??(rulerId!==undefined?GamePortraits.personId(view.catalog,rulerId):null);
- return personId?`<span class="setup-ruler-portrait">${GamePortraits.html(personId,chosen.captain||'',{size:'detail'})}</span>`:'';
+ const enthroned=GamePortraits.imperial?.(chosen,preview)??false;
+ return personId?`<span class="setup-ruler-portrait">${GamePortraits.html(personId,chosen.captain||'',{size:'detail',enthroned})}</span>`:'';
 }
 function factionDisplayName(row){
  // Live rows come from the current leader; opening previews retain their own
@@ -4739,6 +4740,7 @@ function render(){
  try{
  if(!view)return;
  GamePortraits.registerGenerated?.(view.catalog.civil_staff);
+ GamePortraits.registerReigns?.(view.catalog,view.game);
  if(typeof gameEvents!=='undefined')gameEvents?.pump();
  if($('#event-history'))$('#event-history').disabled=busy||!!setupPreview||!view.game?.extension?.events?.items?.length;
  if(mapAction&&(view.revision!==mapAction.revision||view.game?.phase!=='city'||setupPreview))mapAction=null;
