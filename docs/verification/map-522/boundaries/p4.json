@@ -1,0 +1,93 @@
+{
+ "key": "p4",
+ "sha": "5100ff3d86f6bfc9b6e4749fc1b0aff169995d4bc60415f275292e9df64a4ba3",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   37,
+   44
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   72,
+   67
+  ]
+ },
+ "tiles": [
+  {
+   "num": 403,
+   "id": "san14-candidate-0313",
+   "side": 410,
+   "path": "build/m522/tiles/p4-403.webp",
+   "hash": "a9532770e727929b826d0c0c9ea8bf4e24bcfb5b0b170d720a567891220f47fc"
+  },
+  {
+   "num": 561,
+   "id": "san14-candidate-0602",
+   "side": 410,
+   "path": "build/m522/tiles/p4-561.webp",
+   "hash": "e3acd2c1b724f4e89d401d7819110df5ad0dd6e1932ebf7d69f167e32e29cb73"
+  },
+  {
+   "num": 585,
+   "id": "san14-candidate-0039",
+   "side": 410,
+   "path": "build/m522/tiles/p4-585.webp",
+   "hash": "ee214b89eb1c00bc55d88c9a96e52d14a2aff880b53a968fb1679c0a46d65715"
+  },
+  {
+   "num": 660,
+   "id": "san14-candidate-0438",
+   "side": 410,
+   "path": "build/m522/tiles/p4-660.webp",
+   "hash": "faa10d16c02427361abfdb04e371d8c7136c8e13bb756307638a9525275ece46"
+  },
+  {
+   "num": 771,
+   "id": "san14-candidate-0569",
+   "side": 410,
+   "path": "build/m522/tiles/p4-771.webp",
+   "hash": "f75da5b0ab5826647e830e587b5d2b1ad234ad74f1d79b7c8d9d3c8466f98f8e"
+  },
+  {
+   "num": 833,
+   "id": "historical-expansion-0016",
+   "side": 410,
+   "path": "build/m522/tiles/p4-833.webp",
+   "hash": "51ba20cb9a17b0cce7aef88beb6bce5324976f171d92d0feff6e2230daa06369"
+  },
+  {
+   "num": 935,
+   "id": "san14-candidate-0570",
+   "side": 410,
+   "path": "build/m522/tiles/p4-935.webp",
+   "hash": "780c8958caecc41b732cf5a95fda4271db7868af0b4342452816b460ad7a5a15"
+  },
+  {
+   "num": 959,
+   "id": "san14-candidate-0803",
+   "side": 410,
+   "path": "build/m522/tiles/p4-959.webp",
+   "hash": "e249044895b283490eff512fd0b2fac7078d17f2a68751e043f19ac12eb9c968"
+  },
+  {
+   "num": 965,
+   "id": "san14-candidate-0995",
+   "side": 410,
+   "path": "build/m522/tiles/p4-965.webp",
+   "hash": "74fab10f41db3b9131409b41498cc66891d7fb97f0a61d9fc6564f8ef8198e7c"
+  }
+ ]
+}

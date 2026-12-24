@@ -1,0 +1,93 @@
+{
+ "key": "bloom",
+ "sha": "efd3c894d01a35a5322c995db38b27a42ed5453810aac192eb0c9ae032e0642c",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   62,
+   61
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   417,
+   836,
+   1254
+  ],
+  "strength": [
+   53,
+   67
+  ]
+ },
+ "tiles": [
+  {
+   "num": 76,
+   "id": "san14-candidate-0457",
+   "side": 409,
+   "path": "build/m522/tiles/bloom-76.webp",
+   "hash": "af70a577b4a424f6fd5fb12061f753a50c2be2a4727ed1c56ea56ab849900a2d"
+  },
+  {
+   "num": 82,
+   "id": "san14-candidate-0580",
+   "side": 409,
+   "path": "build/m522/tiles/bloom-82.webp",
+   "hash": "b0ab69e0160dfdd0fac5993d5c19e457afb016af9aed64207656cdfcca3479be"
+  },
+  {
+   "num": 93,
+   "id": "san14-candidate-0819",
+   "side": 409,
+   "path": "build/m522/tiles/bloom-93.webp",
+   "hash": "563dfea432c3963896e0029474cc6e0daada90e36998be1d1febba9d288e8752"
+  },
+  {
+   "num": 28,
+   "id": "san14-candidate-0825",
+   "side": 410,
+   "path": "build/m522/tiles/bloom-28.webp",
+   "hash": "e27d90131bf28aca5c529a93ed3dec9c31847978ba883004c721458d2a5b125a"
+  },
+  {
+   "num": 21,
+   "id": "san14-candidate-0249",
+   "side": 410,
+   "path": "build/m522/tiles/bloom-21.webp",
+   "hash": "89aeb580fc4577a8736cd65df8a8032556209b8fd7b94cf741bd69e6f149b49d"
+  },
+  {
+   "num": 64,
+   "id": "san14-candidate-0050",
+   "side": 410,
+   "path": "build/m522/tiles/bloom-64.webp",
+   "hash": "aaf27139f269dbb6c6269d853c1799f224afc83917d92e0e21a72ac414508e08"
+  },
+  {
+   "num": 24,
+   "id": "san14-candidate-0041",
+   "side": 410,
+   "path": "build/m522/tiles/bloom-24.webp",
+   "hash": "73d552029f10bf5939d3fe0318c51b9d7fb112676d064d160dfd8be9ffae2f23"
+  },
+  {
+   "num": 95,
+   "id": "san14-candidate-0858",
+   "side": 410,
+   "path": "build/m522/tiles/bloom-95.webp",
+   "hash": "44291d20290d56b5874cd35f9685015f0a29fc008c0f68c2431853aad53695ed"
+  },
+  {
+   "num": 123,
+   "id": "historical-goguryeo-queen-u",
+   "side": 410,
+   "path": "build/m522/tiles/bloom-123.webp",
+   "hash": "5ebbc093e0d8333e3ad36eb95e730b552fa6a42fba627bf6b2533b359ee44cc2"
+  }
+ ]
+}

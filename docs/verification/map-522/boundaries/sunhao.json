@@ -1,0 +1,27 @@
+{
+ "key": "sunhao",
+ "sha": "861e54b37b3897bd65c469166a52aec2047461cccb283512d9a236f77aa4bbea",
+ "x": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "y": {
+  "edges": [
+   0,
+   1254
+  ],
+  "strength": []
+ },
+ "tiles": [
+  {
+   "num": 1173,
+   "id": "san14-candidate-0554",
+   "side": 1246,
+   "path": "build/m522/tiles/sunhao-1173.webp",
+   "hash": "1afada2926c9d407b952a1dd3f44937b78e8f565072a51b179166e3d5027205f"
+  }
+ ]
+}

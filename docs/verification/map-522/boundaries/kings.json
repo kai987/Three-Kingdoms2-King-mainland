@@ -1,0 +1,54 @@
+{
+ "key": "kings",
+ "sha": "0db9faf961bcc0d0b6931e40ea9c52bd07d2fb75122c725fff7180885535115c",
+ "x": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   51
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   51
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1098,
+   "id": "san14-candidate-0521",
+   "side": 619,
+   "path": "build/m522/tiles/kings-1098.webp",
+   "hash": "301c91285229b3d9b52221f23c70205bbf853009a9ce2210dcb5a6244fcbc9a6"
+  },
+  {
+   "num": 1099,
+   "id": "san14-candidate-0952",
+   "side": 619,
+   "path": "build/m522/tiles/kings-1099.webp",
+   "hash": "2c97994351bbb7d064e4b992eb34989ab45631cb0d76724c15cb8fdbf8618f36"
+  },
+  {
+   "num": 1100,
+   "id": "san14-candidate-0553",
+   "side": 619,
+   "path": "build/m522/tiles/kings-1100.webp",
+   "hash": "44bc847c870bbcfea0216fa331f8f9c6f9f7f271c0f0be3ab3b05858e68d0df7"
+  },
+  {
+   "num": 34,
+   "id": "san14-candidate-0518",
+   "side": 619,
+   "path": "build/m522/tiles/kings-34.webp",
+   "hash": "aed2dd248a1ec3a9cf6400127f63de3fa312dc0611b57411057707ddaf77285e"
+  }
+ ]
+}

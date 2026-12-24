@@ -1,0 +1,93 @@
+{
+ "key": "c3",
+ "sha": "47f39fa0eab54e06f38c625c4f8591b4fed363e92f91daa23487e7e4c4ba89a8",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   38,
+   42
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   68,
+   52
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1193,
+   "id": "world-kuna-chief",
+   "side": 410,
+   "path": "build/m522/tiles/c3-1193.webp",
+   "hash": "4e993f5b3e3f39f9048ea84a3cab34c2c2b1a8aeeaf51c7abb6f93b03111b6ef"
+  },
+  {
+   "num": 1190,
+   "id": "world-na-chief",
+   "side": 410,
+   "path": "build/m522/tiles/c3-1190.webp",
+   "hash": "cbe8fe0a0a1df54007f443c42da51f42fc23336971854a5aec76a177ba08a42a"
+  },
+  {
+   "num": 1165,
+   "id": "san14-candidate-0262",
+   "side": 410,
+   "path": "build/m522/tiles/c3-1165.webp",
+   "hash": "0abd70dc9aa1a380fd81cf7b2b3f16c16985bde8a6eab74c9a85620a3ade3ef4"
+  },
+  {
+   "num": 1160,
+   "id": "san14-candidate-0515",
+   "side": 410,
+   "path": "build/m522/tiles/c3-1160.webp",
+   "hash": "b6a5a6c15594f097357d158b7a8de10f4ebcfa480bf8775b575385589e0e9df2"
+  },
+  {
+   "num": 1129,
+   "id": "san14-candidate-0047",
+   "side": 410,
+   "path": "build/m522/tiles/c3-1129.webp",
+   "hash": "80153ade1367e0148eec0641712c98ff1c0be83e83072928bb335f721a3d5def"
+  },
+  {
+   "num": 55,
+   "id": "san14-candidate-0713",
+   "side": 410,
+   "path": "build/m522/tiles/c3-55.webp",
+   "hash": "2005689bfb4e80fd5798e12c490bfc4c58b928262ae6ebab4f4da3e25b4d3604"
+  },
+  {
+   "num": 1173,
+   "id": "san14-candidate-0554",
+   "side": 410,
+   "path": "build/m522/tiles/c3-1173.webp",
+   "hash": "45ac467cf1bf25b395ad1d2b4136b8708899d5510635c643c0b209740cc07e66"
+  },
+  {
+   "num": 674,
+   "id": "san14-candidate-0111",
+   "side": 410,
+   "path": "build/m522/tiles/c3-674.webp",
+   "hash": "61612990677d7c702957d964fe11f60d778856b884a39b5627d15fd0a0441297"
+  },
+  {
+   "num": 227,
+   "id": "san14-candidate-0659",
+   "side": 410,
+   "path": "build/m522/tiles/c3-227.webp",
+   "hash": "9a8830f0be36d2191e8030c77b6de58e9d81366d80edeaf0e6789e0b5538f6c3"
+  }
+ ]
+}

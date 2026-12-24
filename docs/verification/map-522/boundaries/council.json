@@ -1,0 +1,54 @@
+{
+ "key": "council",
+ "sha": "bc3e61449f0cfef49331572885315023fb643d1685601c0e81cac31c30faefa9",
+ "x": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   59
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   84
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1125,
+   "id": "san14-candidate-0268",
+   "side": 619,
+   "path": "build/m522/tiles/council-1125.webp",
+   "hash": "32fb324aedc940b160ea9bd03df6489cf13829ff574e46816b5436c4b9594266"
+  },
+  {
+   "num": 1140,
+   "id": "san14-candidate-0638",
+   "side": 619,
+   "path": "build/m522/tiles/council-1140.webp",
+   "hash": "a3bfcde3b403981662140594bdd3214111a0aa33793d57a6796467a2a06a567a"
+  },
+  {
+   "num": 1191,
+   "id": "world-fumi-chief",
+   "side": 619,
+   "path": "build/m522/tiles/council-1191.webp",
+   "hash": "d079c369bf7e2f6aa7bb9b1a29c872f9b3b4b17a61e329e10d71a60b2c6ea87d"
+  },
+  {
+   "num": 123,
+   "id": "historical-goguryeo-queen-u",
+   "side": 619,
+   "path": "build/m522/tiles/council-123.webp",
+   "hash": "d214e161e992b82f45b7e74919cb2c5fe57dfd3382cccddb99e2274209a4852a"
+  }
+ ]
+}

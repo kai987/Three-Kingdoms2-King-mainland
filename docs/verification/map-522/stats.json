@@ -1,0 +1,27 @@
+{
+ "total": 1224,
+ "changed": 180,
+ "actions": {
+  "保留": 1044,
+  "精修": 94,
+  "重绘": 29,
+  "另行调整": 57
+ },
+ "scanned": 748472,
+ "unmatched": 0,
+ "before": 143,
+ "after": 32,
+ "womenMax": 0.810881,
+ "womenPairs": 0,
+ "new": 0,
+ "changedOver": 0,
+ "down": 0,
+ "largestOffset": 0.005368,
+ "minimumMargin": 0.083494,
+ "onePass": [
+  282,
+  1104
+ ],
+ "variants": 224,
+ "rejected": 44
+}

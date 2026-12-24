@@ -1,0 +1,54 @@
+{
+ "key": "silkroad",
+ "sha": "99032b5a1bc83a7294e902c351707bf99eafb0768429e2919aef55d94ec695c4",
+ "x": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   76
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   90
+  ]
+ },
+ "tiles": [
+  {
+   "num": 52,
+   "id": "san14-candidate-0346",
+   "side": 619,
+   "path": "build/m522/tiles/silkroad-52.webp",
+   "hash": "a3f38a8e8218633983195dbc19e197561bf9d26570021ffdd95035dd36381082"
+  },
+  {
+   "num": 53,
+   "id": "san14-candidate-0348",
+   "side": 619,
+   "path": "build/m522/tiles/silkroad-53.webp",
+   "hash": "84f41c14d4e50a04a9c4bb751c072c98ae46537a8fcc8e29b4d7da7bf44b7849"
+  },
+  {
+   "num": 58,
+   "id": "san14-candidate-0254",
+   "side": 619,
+   "path": "build/m522/tiles/silkroad-58.webp",
+   "hash": "98ddd951905dfe4bc201087c7cad52cf5c8f7d3c028fe42819f26b8ae1c1e7a0"
+  },
+  {
+   "num": 585,
+   "id": "san14-candidate-0039",
+   "side": 619,
+   "path": "build/m522/tiles/silkroad-585.webp",
+   "hash": "9b2e488c07af88bb3fbc31cf1fd8b1562831fba1b90184b6a93ffeee1a7cb6bc"
+  }
+ ]
+}

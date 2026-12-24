@@ -1,0 +1,2466 @@
+[
+ {
+  "num": 33,
+  "key": "helm",
+  "sha": "e286d52410acd5124c6cba7b20ca1438527f92111237b91e9509f3a37f7e44cf",
+  "cue": [
+   0.0053,
+   0.0001,
+   0.0632
+  ],
+  "used": false
+ },
+ {
+  "num": 42,
+  "key": "helm",
+  "sha": "cece71634a80e0b01b87e52a29a9f2728dc92740c477356ff3251ad64283f582",
+  "cue": [
+   0.0033,
+   0.0001,
+   0.0106
+  ],
+  "used": false
+ },
+ {
+  "num": 600,
+  "key": "helm",
+  "sha": "e87ca898744295d0a4136b058372cbada43e845c26320b9053b3444e642c94f2",
+  "cue": [
+   0.0007,
+   0.0003,
+   0.0196
+  ],
+  "used": true
+ },
+ {
+  "num": 608,
+  "key": "helm",
+  "sha": "ec7db6d6549bb5d946e7f79e46955644f10a7a22856f565058179a583ede5aa3",
+  "cue": [
+   0.0009,
+   0.0004,
+   0.0177
+  ],
+  "used": true
+ },
+ {
+  "num": 76,
+  "key": "bloom",
+  "sha": "af70a577b4a424f6fd5fb12061f753a50c2be2a4727ed1c56ea56ab849900a2d",
+  "cue": [
+   0.0005,
+   0.0004,
+   0.0002
+  ],
+  "used": true
+ },
+ {
+  "num": 82,
+  "key": "bloom",
+  "sha": "b0ab69e0160dfdd0fac5993d5c19e457afb016af9aed64207656cdfcca3479be",
+  "cue": [
+   0.0008,
+   0.4701,
+   0.0042
+  ],
+  "used": true
+ },
+ {
+  "num": 93,
+  "key": "bloom",
+  "sha": "563dfea432c3963896e0029474cc6e0daada90e36998be1d1febba9d288e8752",
+  "cue": [
+   0.0009,
+   0.0001,
+   0.0102
+  ],
+  "used": false
+ },
+ {
+  "num": 28,
+  "key": "bloom",
+  "sha": "e27d90131bf28aca5c529a93ed3dec9c31847978ba883004c721458d2a5b125a",
+  "cue": [
+   0.0001,
+   0.6243,
+   0.0095
+  ],
+  "used": false
+ },
+ {
+  "num": 21,
+  "key": "bloom",
+  "sha": "89aeb580fc4577a8736cd65df8a8032556209b8fd7b94cf741bd69e6f149b49d",
+  "cue": [
+   0.0013,
+   0.0001,
+   0.0069
+  ],
+  "used": false
+ },
+ {
+  "num": 64,
+  "key": "bloom",
+  "sha": "aaf27139f269dbb6c6269d853c1799f224afc83917d92e0e21a72ac414508e08",
+  "cue": [
+   0.0005,
+   0.0023,
+   0.0002
+  ],
+  "used": true
+ },
+ {
+  "num": 24,
+  "key": "bloom",
+  "sha": "73d552029f10bf5939d3fe0318c51b9d7fb112676d064d160dfd8be9ffae2f23",
+  "cue": [
+   0.0002,
+   0.0014,
+   0.0205
+  ],
+  "used": true
+ },
+ {
+  "num": 95,
+  "key": "bloom",
+  "sha": "44291d20290d56b5874cd35f9685015f0a29fc008c0f68c2431853aad53695ed",
+  "cue": [
+   0.0002,
+   0.0568,
+   0.0001
+  ],
+  "used": true
+ },
+ {
+  "num": 123,
+  "key": "bloom",
+  "sha": "5ebbc093e0d8333e3ad36eb95e730b552fa6a42fba627bf6b2533b359ee44cc2",
+  "cue": [
+   0.0002,
+   0.0039,
+   0.0099
+  ],
+  "used": false
+ },
+ {
+  "num": 16,
+  "key": "silk",
+  "sha": "e106cfaa05e0976a756d28147778e69ea2a3ed07fdcfd247a69f6e5e4ff19961",
+  "cue": [
+   0.0002,
+   0.0002,
+   0.003
+  ],
+  "used": true
+ },
+ {
+  "num": 22,
+  "key": "silk",
+  "sha": "9383e90408d32bfbfe156d776f2a87d329151a8a0698349bb355a7680ea1b941",
+  "cue": [
+   0.0007,
+   0.0,
+   0.0106
+  ],
+  "used": true
+ },
+ {
+  "num": 66,
+  "key": "silk",
+  "sha": "80fc0d13f45fdab3b2742b4610b52ba76cfea367903a7d964b04e3fd91e0cbba",
+  "cue": [
+   0.0004,
+   0.05,
+   0.0026
+  ],
+  "used": true
+ },
+ {
+  "num": 69,
+  "key": "silk",
+  "sha": "3ce413fe20bfe95c09be32e5cc1a8c9e0f5dc98afd74d461776937d99c95f9c6",
+  "cue": [
+   0.0003,
+   0.0096,
+   0.0007
+  ],
+  "used": true
+ },
+ {
+  "num": 81,
+  "key": "silk",
+  "sha": "ef273f4ccb45abe8751ec1bbf6e458537a7bfdbc3249802dd27dabdfe95d5818",
+  "cue": [
+   0.0007,
+   0.0001,
+   0.0051
+  ],
+  "used": true
+ },
+ {
+  "num": 85,
+  "key": "silk",
+  "sha": "0512bbf02fc1f667449a091fdf784fbc3e4740b30ebd9dcb220b7aca197f6800",
+  "cue": [
+   0.0002,
+   0.0165,
+   0.0044
+  ],
+  "used": true
+ },
+ {
+  "num": 87,
+  "key": "silk",
+  "sha": "58cece06cf1ed9027da1f7db8e641ba7228a34fcec920b27c7175f46ce4d5a53",
+  "cue": [
+   0.0005,
+   0.0004,
+   0.0007
+  ],
+  "used": true
+ },
+ {
+  "num": 94,
+  "key": "silk",
+  "sha": "8da8ae26a111edb13e7541c606bbf17175c1e312eb93f3789678bcffd567f1b2",
+  "cue": [
+   0.0008,
+   0.2501,
+   0.0006
+  ],
+  "used": true
+ },
+ {
+  "num": 96,
+  "key": "silk",
+  "sha": "f81d08285483f5d43451ce92658ba15fb47f4e85db86102249ce30bb1782cd34",
+  "cue": [
+   0.0008,
+   0.0,
+   0.002
+  ],
+  "used": true
+ },
+ {
+  "num": 323,
+  "key": "brush",
+  "sha": "73a7e4a6a5af7db22b3703fc6570a8cd37b104f726a6172786d235c0eabd8eb0",
+  "cue": [
+   0.0064,
+   0.0001,
+   0.0322
+  ],
+  "used": false
+ },
+ {
+  "num": 681,
+  "key": "brush",
+  "sha": "169f67ead3dc127074379f76aa968a1627b6cf08da1b2e47a318cec87486390d",
+  "cue": [
+   0.0015,
+   0.002,
+   0.0172
+  ],
+  "used": false
+ },
+ {
+  "num": 1007,
+  "key": "brush",
+  "sha": "eab24fad96c8062afde1640bf8532f19d48578b2f6296294de4f65bd403efeb8",
+  "cue": [
+   0.0033,
+   0.0017,
+   0.0395
+  ],
+  "used": false
+ },
+ {
+  "num": 1217,
+  "key": "brush",
+  "sha": "be1b4fb835b4780c0b40726a8a38874c0d313eb47c8f5ffd0a070f56f4f09f2c",
+  "cue": [
+   0.0036,
+   0.0022,
+   0.0515
+  ],
+  "used": false
+ },
+ {
+  "num": 1002,
+  "key": "brush",
+  "sha": "4d7cf2e13e5c3a70878ea411342eb4d99a3b2820e5f253f34d7c6b1e96aeae87",
+  "cue": [
+   0.0044,
+   0.0,
+   0.0124
+  ],
+  "used": true
+ },
+ {
+  "num": 813,
+  "key": "brush",
+  "sha": "9e6ebd78e4afb153c9276ff3e950ec8319d1fdd628b04927696bf76295be0ec7",
+  "cue": [
+   0.0047,
+   0.0003,
+   0.024
+  ],
+  "used": false
+ },
+ {
+  "num": 804,
+  "key": "brush",
+  "sha": "139722e02dbd45f52145064d4b1db6707571c4268f9bfb04f041ac9840ddb6cd",
+  "cue": [
+   0.001,
+   0.0001,
+   0.0287
+  ],
+  "used": true
+ },
+ {
+  "num": 1144,
+  "key": "brush",
+  "sha": "fbad3b0073298126c435d71b3f11463a1ee60601e7a0f0f58229025e9320bb11",
+  "cue": [
+   0.0013,
+   0.0106,
+   0.0771
+  ],
+  "used": false
+ },
+ {
+  "num": 519,
+  "key": "brush",
+  "sha": "57e71a4b5968accfda82cc8353e9ee1f8f827ab89d2025693996209f674c4691",
+  "cue": [
+   0.0021,
+   0.0001,
+   0.0299
+  ],
+  "used": false
+ },
+ {
+  "num": 257,
+  "key": "brush",
+  "sha": "5738b84856e0b62dde773a504055dfb5874c02f5149b933d168a71759946a491",
+  "cue": [
+   0.0026,
+   0.0003,
+   0.0529
+  ],
+  "used": false
+ },
+ {
+  "num": 567,
+  "key": "brush",
+  "sha": "0930f3ba8e01053507c7e1676af08e0b19b07a1098754c99a7f190bed77b25fd",
+  "cue": [
+   0.0037,
+   0.0001,
+   0.0073
+  ],
+  "used": false
+ },
+ {
+  "num": 440,
+  "key": "brush",
+  "sha": "2cddef1e952e81bdb4b9c86bd429e0ad5184cf87b1dc5354f4efe8559d89e74c",
+  "cue": [
+   0.0093,
+   0.0,
+   0.0117
+  ],
+  "used": false
+ },
+ {
+  "num": 168,
+  "key": "brush",
+  "sha": "a94db131d093a0cb57bc74b7282efac0b389f13bb94aeb7c84cb6360e7a1d65e",
+  "cue": [
+   0.0068,
+   0.0,
+   0.1245
+  ],
+  "used": false
+ },
+ {
+  "num": 489,
+  "key": "brush",
+  "sha": "926fa27c620775cc9be786d92c1f8929b763fd9f9c77aeb51efe7c2f0702279b",
+  "cue": [
+   0.0008,
+   0.0004,
+   0.0364
+  ],
+  "used": false
+ },
+ {
+  "num": 218,
+  "key": "brush",
+  "sha": "3c362662eb9ff3caf822b34865b2458c7f29f55cf8e04e9ab8bd00f62832dcbb",
+  "cue": [
+   0.0094,
+   0.0,
+   0.0232
+  ],
+  "used": true
+ },
+ {
+  "num": 61,
+  "key": "brush",
+  "sha": "5bd300113d6366c3c6d594fd5a0dca4183845dc0e855b52fa116cae9da171164",
+  "cue": [
+   0.0037,
+   0.0005,
+   0.0296
+  ],
+  "used": false
+ },
+ {
+  "num": 328,
+  "key": "p0",
+  "sha": "c848d5c76189d55a79bc0a7ab668463906add22583b48d93396740094e94dcd5",
+  "cue": [
+   0.0011,
+   0.005,
+   0.0071
+  ],
+  "used": true
+ },
+ {
+  "num": 368,
+  "key": "p0",
+  "sha": "f5caf13134ebf822ba9a69b4bc57df28a06aa3e51ad8da037015ac2ac9fabe36",
+  "cue": [
+   0.0009,
+   0.0368,
+   0.0215
+  ],
+  "used": false
+ },
+ {
+  "num": 663,
+  "key": "p0",
+  "sha": "262a9c6c0f2b18e600d704f9815677f29d362712741b4dc033e0874ced5f2dbd",
+  "cue": [
+   0.0038,
+   0.009,
+   0.0082
+  ],
+  "used": true
+ },
+ {
+  "num": 840,
+  "key": "p0",
+  "sha": "adc23c155e5c9970f52fa3ef22cdeed7bea9dda9786a1d2efb7e61b991c512e1",
+  "cue": [
+   0.0035,
+   0.0024,
+   0.0043
+  ],
+  "used": true
+ },
+ {
+  "num": 994,
+  "key": "p0",
+  "sha": "a9dd59b309e112aa632a71a51221635924fe7db244597aa017b19c0c79a58648",
+  "cue": [
+   0.0013,
+   0.0016,
+   0.0055
+  ],
+  "used": false
+ },
+ {
+  "num": 1191,
+  "key": "p0",
+  "sha": "2e1c0ab0944205a57e6a8ac7a1f1fa8fb38644d6a685bfb9b0593ad88f6d2c3a",
+  "cue": [
+   0.0004,
+   0.004,
+   0.0132
+  ],
+  "used": false
+ },
+ {
+  "num": 239,
+  "key": "p0",
+  "sha": "cef3355a63a82e18576d61daebae072aecd60330469dbd59edf251d2313fbb70",
+  "cue": [
+   0.0012,
+   0.0,
+   0.0126
+  ],
+  "used": true
+ },
+ {
+  "num": 281,
+  "key": "p0",
+  "sha": "ab71a6f659b041dfc945afd609adb7e745c08a73ea7690119b96d1a4efbee393",
+  "cue": [
+   0.0046,
+   0.0,
+   0.0179
+  ],
+  "used": false
+ },
+ {
+  "num": 313,
+  "key": "p0",
+  "sha": "f9eb6bc4847cb1c88758a2b04f3c0a689286766f2279059962570ffad73c8120",
+  "cue": [
+   0.0035,
+   0.0001,
+   0.0022
+  ],
+  "used": true
+ },
+ {
+  "num": 363,
+  "key": "p0",
+  "sha": "2c84dab863259d185f237354edaac017d38d44ac5ccc325e6ece3cc5a034c7fe",
+  "cue": [
+   0.0005,
+   0.0136,
+   0.0087
+  ],
+  "used": true
+ },
+ {
+  "num": 423,
+  "key": "p0",
+  "sha": "f14c5a423543279c619d2b4296ab403cd8fc79cd5156ffce7be13e1e4f86738d",
+  "cue": [
+   0.0128,
+   0.0,
+   0.2155
+  ],
+  "used": true
+ },
+ {
+  "num": 469,
+  "key": "p0",
+  "sha": "6532fb4bca3e325b4f5671a5e8cdebc60049a2f394fd6d0c87d9987b460db4d8",
+  "cue": [
+   0.0106,
+   0.0,
+   0.0023
+  ],
+  "used": true
+ },
+ {
+  "num": 504,
+  "key": "p0",
+  "sha": "2038ab704955359b757912819f0e1fee0f9746d260338a5c9e7b9e4d28b6c045",
+  "cue": [
+   0.0006,
+   0.0001,
+   0.0213
+  ],
+  "used": true
+ },
+ {
+  "num": 524,
+  "key": "p0",
+  "sha": "150d3c866d0f8b6ed0b38650136a1b6c66f8b071bae7de9f7c7e5cdd649d122b",
+  "cue": [
+   0.0008,
+   0.0004,
+   0.0149
+  ],
+  "used": true
+ },
+ {
+  "num": 569,
+  "key": "p0",
+  "sha": "d06bc3a926d8135bd17f5bb35c9dfa1647dd4c5cfdfac1482161dee829875f97",
+  "cue": [
+   0.002,
+   0.0001,
+   0.0079
+  ],
+  "used": true
+ },
+ {
+  "num": 604,
+  "key": "p0",
+  "sha": "1783b7714b73612b9c4ff011a6b17605c0dd4b02c7fe6a3346c606c360a5bd34",
+  "cue": [
+   0.0057,
+   0.0001,
+   0.0163
+  ],
+  "used": true
+ },
+ {
+  "num": 619,
+  "key": "p1",
+  "sha": "ff0f65cc445d5256918342b9f6027b85b771a4c30f2f7f13fa49a5e203c8a49f",
+  "cue": [
+   0.0076,
+   0.0058,
+   0.0367
+  ],
+  "used": true
+ },
+ {
+  "num": 758,
+  "key": "p1",
+  "sha": "96f195895c11b0925e71c7f077e15782976f8aab7a4cc0a3e78402a931b7ddee",
+  "cue": [
+   0.0086,
+   0.0,
+   0.0064
+  ],
+  "used": true
+ },
+ {
+  "num": 775,
+  "key": "p1",
+  "sha": "8d7705dc227f0d9deacfa443441541fdec122efcf2cec24442c0e41b63717c2e",
+  "cue": [
+   0.0065,
+   0.0,
+   0.0136
+  ],
+  "used": true
+ },
+ {
+  "num": 850,
+  "key": "p1",
+  "sha": "b45935eac96e5ad90cf45c2589a78e80f87447ecb6980e4809e559ac583f901e",
+  "cue": [
+   0.002,
+   0.0061,
+   0.0202
+  ],
+  "used": true
+ },
+ {
+  "num": 913,
+  "key": "p1",
+  "sha": "745175d83d9ff86c4f1529577cd52780aa164be17a623e06366cc1754fefcf77",
+  "cue": [
+   0.002,
+   0.0004,
+   0.002
+  ],
+  "used": true
+ },
+ {
+  "num": 924,
+  "key": "p1",
+  "sha": "a95e3441dc8de7271ff23ab8e5eb5987b2b9531514031a028a455dfea0738175",
+  "cue": [
+   0.0032,
+   0.0005,
+   0.139
+  ],
+  "used": true
+ },
+ {
+  "num": 962,
+  "key": "p1",
+  "sha": "599afac430533289954e88bba42acacb4f75264cdbb9fdf9d6bf8a47b2ded7fb",
+  "cue": [
+   0.0026,
+   0.0,
+   0.0469
+  ],
+  "used": true
+ },
+ {
+  "num": 1017,
+  "key": "p1",
+  "sha": "71a22ba0691b129b81424cc6f26d428703ace0d4755a9c1d791d93c0be6be7f7",
+  "cue": [
+   0.0008,
+   0.0005,
+   0.024
+  ],
+  "used": true
+ },
+ {
+  "num": 1048,
+  "key": "p1",
+  "sha": "569f8778c7d25dd9bd867fcdfe8a35d26f8c38e7df80a547034e0515a5fd56ae",
+  "cue": [
+   0.0043,
+   0.0,
+   0.0318
+  ],
+  "used": true
+ },
+ {
+  "num": 357,
+  "key": "p1",
+  "sha": "f8f6afc1c06ed878e633b28c7a3c7da7e9320700410743dcac7187cb41f15612",
+  "cue": [
+   0.001,
+   0.001,
+   0.0245
+  ],
+  "used": false
+ },
+ {
+  "num": 501,
+  "key": "p1",
+  "sha": "14dd627fcec4e38470a0244fdd2994078e40cb9de1e56797cf9f85ea8b27bd48",
+  "cue": [
+   0.0007,
+   0.0005,
+   0.0169
+  ],
+  "used": true
+ },
+ {
+  "num": 545,
+  "key": "p1",
+  "sha": "dbcd01dd3aef44d71e45db1f8138bcfc01c61c3d9707baf9d887e92816ec57b8",
+  "cue": [
+   0.0013,
+   0.0001,
+   0.0088
+  ],
+  "used": true
+ },
+ {
+  "num": 890,
+  "key": "p1",
+  "sha": "2e08ba76f3958f6c9a8a2b89820a5629f8ae7f6da96eaa31287858d26aa7016b",
+  "cue": [
+   0.0036,
+   0.0,
+   0.0046
+  ],
+  "used": true
+ },
+ {
+  "num": 949,
+  "key": "p1",
+  "sha": "53c5b179fa833e145f3a21076cf211054b2da8dfacc151cf099a91cab643d0d2",
+  "cue": [
+   0.0004,
+   0.0015,
+   0.0119
+  ],
+  "used": true
+ },
+ {
+  "num": 1087,
+  "key": "p1",
+  "sha": "4d0fe980bf47c68f658c02144c8ede3847ef418af327d5f74b019dbf1146fb8d",
+  "cue": [
+   0.0159,
+   0.0,
+   0.0068
+  ],
+  "used": true
+ },
+ {
+  "num": 178,
+  "key": "p1",
+  "sha": "8af8c6d651e5b34922abf63a3c4fab89d7b1451d8ec0c288a5efa7eba10743fe",
+  "cue": [
+   0.0037,
+   0.0001,
+   0.1997
+  ],
+  "used": true
+ },
+ {
+  "num": 235,
+  "key": "p2",
+  "sha": "d88146b16f27ab156289241da645fa2b1b5a6fd33e4402506916ea5fe3f85714",
+  "cue": [
+   0.0026,
+   0.0044,
+   0.006
+  ],
+  "used": true
+ },
+ {
+  "num": 240,
+  "key": "p2",
+  "sha": "6b9d0c444c3adeed626880fe5f9cb17898601947bd6b03569597823b2ff452e2",
+  "cue": [
+   0.0007,
+   0.0084,
+   0.0971
+  ],
+  "used": false
+ },
+ {
+  "num": 302,
+  "key": "p2",
+  "sha": "98f96c67632213fc073d993d92cf22548329fc912773a062c0dde2685188383b",
+  "cue": [
+   0.0122,
+   0.0001,
+   0.0181
+  ],
+  "used": true
+ },
+ {
+  "num": 318,
+  "key": "p2",
+  "sha": "f5704a30e0edf859082ca94cd7b0c5c8420a7afcaf55f62cd5727a5add753748",
+  "cue": [
+   0.0004,
+   0.0074,
+   0.0434
+  ],
+  "used": true
+ },
+ {
+  "num": 455,
+  "key": "p2",
+  "sha": "72566af88461dedbe9732bab39bf0a9735c7985ded1174f818b7fb843a186545",
+  "cue": [
+   0.0134,
+   0.0,
+   0.0036
+  ],
+  "used": true
+ },
+ {
+  "num": 456,
+  "key": "p2",
+  "sha": "2fa0efa4e8d0a564bb6320a75f54fea49e6ce2258fa379e5a266d8efbcd942d6",
+  "cue": [
+   0.0067,
+   0.0046,
+   0.0113
+  ],
+  "used": true
+ },
+ {
+  "num": 498,
+  "key": "p2",
+  "sha": "af480b6f3417745798db42471bb0ca7e15fca4ea900f346bc14cb4a1c659677f",
+  "cue": [
+   0.0049,
+   0.0028,
+   0.044
+  ],
+  "used": true
+ },
+ {
+  "num": 525,
+  "key": "p2",
+  "sha": "51391733292fd47e1a8594ce19186ac4bb3f2664266ab7e8d6f0bb5ed9de7217",
+  "cue": [
+   0.0173,
+   0.0,
+   0.0068
+  ],
+  "used": true
+ },
+ {
+  "num": 563,
+  "key": "p2",
+  "sha": "9d7b8ad5b031554ae696f59e5c3cfa3152b285bc5a9512145259709ee863a530",
+  "cue": [
+   0.0606,
+   0.0,
+   0.0542
+  ],
+  "used": true
+ },
+ {
+  "num": 653,
+  "key": "p2",
+  "sha": "f3bcb2eea672a6b01548ce918f22cf95f3895a61512d882223181d3dafb71438",
+  "cue": [
+   0.0039,
+   0.0001,
+   0.0046
+  ],
+  "used": true
+ },
+ {
+  "num": 698,
+  "key": "p2",
+  "sha": "1c169124687ed498d48673e04efb7203370a7f9df2e9430dcebc77ac3d072105",
+  "cue": [
+   0.0152,
+   0.0,
+   0.0098
+  ],
+  "used": true
+ },
+ {
+  "num": 713,
+  "key": "p2",
+  "sha": "1e4574f767199be13c2070833b5c6d1887d0f756353f1492bef0a56799970bd0",
+  "cue": [
+   0.0006,
+   0.0012,
+   0.0668
+  ],
+  "used": true
+ },
+ {
+  "num": 716,
+  "key": "p2",
+  "sha": "ce8783a46c1e69a720e1d8107d8396b464e5ac088a67580dcdb2b0fd7b6d46d3",
+  "cue": [
+   0.0023,
+   0.0002,
+   0.016
+  ],
+  "used": true
+ },
+ {
+  "num": 749,
+  "key": "p2",
+  "sha": "d2b3f66a2dc1257e99d7884f4dcc9bea48afb75eeaf97c682240e6494113f139",
+  "cue": [
+   0.0052,
+   0.0,
+   0.0044
+  ],
+  "used": true
+ },
+ {
+  "num": 767,
+  "key": "p2",
+  "sha": "38b8751bc98473c8e8c8d7f4fea04153c793a120415ff6174b66668f14f617a7",
+  "cue": [
+   0.0033,
+   0.0002,
+   0.0009
+  ],
+  "used": true
+ },
+ {
+  "num": 830,
+  "key": "p2",
+  "sha": "6c3d58138b24c496da057d7dd3c9bd9b10ac8ed23ef4880355d136060aa2df4a",
+  "cue": [
+   0.004,
+   0.0025,
+   0.0175
+  ],
+  "used": true
+ },
+ {
+  "num": 841,
+  "key": "p3",
+  "sha": "9826c93ebca8f21357fcae641272b92b3e4e71397a067f9366f58f6aada55691",
+  "cue": [
+   0.0015,
+   0.0013,
+   0.0063
+  ],
+  "used": true
+ },
+ {
+  "num": 875,
+  "key": "p3",
+  "sha": "595c7653b4d5986b8a1fd1104b746edc9dc60d49da6ee7995f08208ea1f9d5ff",
+  "cue": [
+   0.0057,
+   0.0,
+   0.0012
+  ],
+  "used": true
+ },
+ {
+  "num": 921,
+  "key": "p3",
+  "sha": "6a81cc0bcdd90a6d00cf69ee6c72a98848a3759c54735c212e72975d58d3711d",
+  "cue": [
+   0.0024,
+   0.0002,
+   0.0032
+  ],
+  "used": true
+ },
+ {
+  "num": 1004,
+  "key": "p3",
+  "sha": "4d67ae6fbe367f37de6417ecf0a4770d44d33235b2a4a007afbf0f29235463ab",
+  "cue": [
+   0.0075,
+   0.0,
+   0.0023
+  ],
+  "used": false
+ },
+ {
+  "num": 1040,
+  "key": "p3",
+  "sha": "d3d8dba5918c953f39d8211f465e70c04c457830f792374bfe922ee0aa4af36d",
+  "cue": [
+   0.0268,
+   0.0,
+   0.0241
+  ],
+  "used": true
+ },
+ {
+  "num": 1057,
+  "key": "p3",
+  "sha": "803afa4c3fdafd0d14d571afd01a727aeccd327ed0f213a481734d77e9c2fdfb",
+  "cue": [
+   0.0058,
+   0.001,
+   0.0256
+  ],
+  "used": true
+ },
+ {
+  "num": 1089,
+  "key": "p3",
+  "sha": "f96a130a27dded7bff1f3d1ac474542f1b07972d4dc77a446483802fc6e25436",
+  "cue": [
+   0.0013,
+   0.0057,
+   0.0295
+  ],
+  "used": true
+ },
+ {
+  "num": 1090,
+  "key": "p3",
+  "sha": "b75cb7c01cf9e3052a229cde38377321c3b2214a8a44fd9cb1c0e569ac6b1882",
+  "cue": [
+   0.0012,
+   0.0001,
+   0.0178
+  ],
+  "used": true
+ },
+ {
+  "num": 1125,
+  "key": "p3",
+  "sha": "8707c5bb1cad32992b4bf4b157c388f74d55d546f281298ec2fe085ef92bebc1",
+  "cue": [
+   0.0025,
+   0.0028,
+   0.0781
+  ],
+  "used": false
+ },
+ {
+  "num": 1140,
+  "key": "p3",
+  "sha": "dc91bb9fa95d43b9be7c70ef311a8afcc5a48781d42a799ce084e3c39f4cacea",
+  "cue": [
+   0.022,
+   0.003,
+   0.1443
+  ],
+  "used": false
+ },
+ {
+  "num": 52,
+  "key": "p3",
+  "sha": "6aedec7b84ba96153b8172a53dc06d2fbc1b1b2ca1cb1aaf55285322e929f7ef",
+  "cue": [
+   0.0096,
+   0.0,
+   0.0097
+  ],
+  "used": false
+ },
+ {
+  "num": 53,
+  "key": "p3",
+  "sha": "5e6fccde58abd3cf2f7570e1379c8e41950e17e3d2e4d9318c0362f2dad4d0dd",
+  "cue": [
+   0.0006,
+   0.0001,
+   0.0696
+  ],
+  "used": false
+ },
+ {
+  "num": 58,
+  "key": "p3",
+  "sha": "40ed2ca0266490ca786d2d427202d49933cd4e777734569a533b25e7336bcab0",
+  "cue": [
+   0.0031,
+   0.0004,
+   0.0821
+  ],
+  "used": false
+ },
+ {
+  "num": 176,
+  "key": "p3",
+  "sha": "39922f1172f919c562a6a5238f757ab470ec2cbe265bef424cbfeeede8f25231",
+  "cue": [
+   0.0012,
+   0.0001,
+   0.0482
+  ],
+  "used": true
+ },
+ {
+  "num": 309,
+  "key": "p3",
+  "sha": "ac6b14b19dddd4e0abd058c78f60e127ccbe586fd2aeef6a3b7017cdd6b8e7a7",
+  "cue": [
+   0.0034,
+   0.0003,
+   0.0137
+  ],
+  "used": true
+ },
+ {
+  "num": 340,
+  "key": "p3",
+  "sha": "69e4ab33ef9a3b5fc59be21566fd04e123851b6e0b8fda460ea0b479697cfae7",
+  "cue": [
+   0.0016,
+   0.0004,
+   0.0075
+  ],
+  "used": true
+ },
+ {
+  "num": 403,
+  "key": "p4",
+  "sha": "a9532770e727929b826d0c0c9ea8bf4e24bcfb5b0b170d720a567891220f47fc",
+  "cue": [
+   0.0019,
+   0.0,
+   0.0511
+  ],
+  "used": true
+ },
+ {
+  "num": 561,
+  "key": "p4",
+  "sha": "e3acd2c1b724f4e89d401d7819110df5ad0dd6e1932ebf7d69f167e32e29cb73",
+  "cue": [
+   0.0003,
+   0.0061,
+   0.0017
+  ],
+  "used": true
+ },
+ {
+  "num": 585,
+  "key": "p4",
+  "sha": "ee214b89eb1c00bc55d88c9a96e52d14a2aff880b53a968fb1679c0a46d65715",
+  "cue": [
+   0.0002,
+   0.0001,
+   0.0113
+  ],
+  "used": false
+ },
+ {
+  "num": 660,
+  "key": "p4",
+  "sha": "faa10d16c02427361abfdb04e371d8c7136c8e13bb756307638a9525275ece46",
+  "cue": [
+   0.0017,
+   0.0001,
+   0.0027
+  ],
+  "used": true
+ },
+ {
+  "num": 771,
+  "key": "p4",
+  "sha": "f75da5b0ab5826647e830e587b5d2b1ad234ad74f1d79b7c8d9d3c8466f98f8e",
+  "cue": [
+   0.0019,
+   0.0001,
+   0.0151
+  ],
+  "used": true
+ },
+ {
+  "num": 833,
+  "key": "p4",
+  "sha": "51ba20cb9a17b0cce7aef88beb6bce5324976f171d92d0feff6e2230daa06369",
+  "cue": [
+   0.0022,
+   0.0,
+   0.0125
+  ],
+  "used": true
+ },
+ {
+  "num": 935,
+  "key": "p4",
+  "sha": "780c8958caecc41b732cf5a95fda4271db7868af0b4342452816b460ad7a5a15",
+  "cue": [
+   0.0024,
+   0.0001,
+   0.0379
+  ],
+  "used": true
+ },
+ {
+  "num": 959,
+  "key": "p4",
+  "sha": "e249044895b283490eff512fd0b2fac7078d17f2a68751e043f19ac12eb9c968",
+  "cue": [
+   0.0014,
+   0.0013,
+   0.0236
+  ],
+  "used": true
+ },
+ {
+  "num": 965,
+  "key": "p4",
+  "sha": "74fab10f41db3b9131409b41498cc66891d7fb97f0a61d9fc6564f8ef8198e7c",
+  "cue": [
+   0.0019,
+   0.0003,
+   0.0075
+  ],
+  "used": true
+ },
+ {
+  "num": 34,
+  "key": "p5",
+  "sha": "d4983ae0b542a21232cfc02f2db8d2e599786b7f5c8f80050689abad872c0b8c",
+  "cue": [
+   0.0016,
+   0.0026,
+   0.0456
+  ],
+  "used": false
+ },
+ {
+  "num": 60,
+  "key": "p5",
+  "sha": "0c2211278591fd67223fa4eac38aa3e013c4df6b2e4540eed19a4d2ef1004d1e",
+  "cue": [
+   0.0019,
+   0.0007,
+   0.0187
+  ],
+  "used": true
+ },
+ {
+  "num": 245,
+  "key": "p5",
+  "sha": "1fb2199f8dfebb471ad03d060f3086040fe020d219ae02c7b13c7faca9d64092",
+  "cue": [
+   0.0007,
+   0.0111,
+   0.0845
+  ],
+  "used": false
+ },
+ {
+  "num": 287,
+  "key": "p5",
+  "sha": "0d86cca0e055202046221667a0b2133365de6638340732e564dd0c566e715fcc",
+  "cue": [
+   0.0006,
+   0.0001,
+   0.0049
+  ],
+  "used": true
+ },
+ {
+  "num": 359,
+  "key": "p5",
+  "sha": "c351d78e08973d35b504b1af19f267ef745b24bc366dc434b3f18c1a60db9ee3",
+  "cue": [
+   0.0033,
+   0.0,
+   0.0022
+  ],
+  "used": true
+ },
+ {
+  "num": 487,
+  "key": "p5",
+  "sha": "e66200c5f0825dc5649d69ab2330dab6fe4e50fc0f4f3d736ccce0d28105722c",
+  "cue": [
+   0.0011,
+   0.0,
+   0.0021
+  ],
+  "used": true
+ },
+ {
+  "num": 509,
+  "key": "p5",
+  "sha": "4daa1a30ebb7c9bdf3c2bc9d9ef856e6f704bdd29e3a34aee84d19145b3396fb",
+  "cue": [
+   0.0031,
+   0.0,
+   0.0065
+  ],
+  "used": true
+ },
+ {
+  "num": 531,
+  "key": "p5",
+  "sha": "8bcf3d5aa4db33d76cb4b1980cda75de25bfb5a7c14f9898d85a2fb8b40a4807",
+  "cue": [
+   0.0042,
+   0.0,
+   0.0047
+  ],
+  "used": true
+ },
+ {
+  "num": 769,
+  "key": "p5",
+  "sha": "89ad4b0d01b99c03d64797163e7eff7242d71162b39cb06a69f10399a99fb3d8",
+  "cue": [
+   0.0056,
+   0.0,
+   0.0072
+  ],
+  "used": true
+ },
+ {
+  "num": 1098,
+  "key": "kings",
+  "sha": "301c91285229b3d9b52221f23c70205bbf853009a9ce2210dcb5a6244fcbc9a6",
+  "cue": [
+   0.0043,
+   0.0032,
+   0.1668
+  ],
+  "used": true
+ },
+ {
+  "num": 1099,
+  "key": "kings",
+  "sha": "2c97994351bbb7d064e4b992eb34989ab45631cb0d76724c15cb8fdbf8618f36",
+  "cue": [
+   0.0016,
+   0.1087,
+   0.23
+  ],
+  "used": true
+ },
+ {
+  "num": 1100,
+  "key": "kings",
+  "sha": "44bc847c870bbcfea0216fa331f8f9c6f9f7f271c0f0be3ab3b05858e68d0df7",
+  "cue": [
+   0.0002,
+   0.0038,
+   0.0324
+  ],
+  "used": false
+ },
+ {
+  "num": 34,
+  "key": "kings",
+  "sha": "aed2dd248a1ec3a9cf6400127f63de3fa312dc0611b57411057707ddaf77285e",
+  "cue": [
+   0.0016,
+   0.0022,
+   0.0333
+  ],
+  "used": false
+ },
+ {
+  "num": 355,
+  "key": "c0",
+  "sha": "2b9e17ffe5d7c6209915457b5ee118dc98f2ed3a863c8eb96865f19e137c02a7",
+  "cue": [
+   0.0019,
+   0.2639,
+   0.0045
+  ],
+  "used": true
+ },
+ {
+  "num": 550,
+  "key": "c0",
+  "sha": "5578096db75f56cca0cde94a9af267d5657b9858da0685cb29cba0108acf8b93",
+  "cue": [
+   0.0034,
+   0.0,
+   0.0138
+  ],
+  "used": true
+ },
+ {
+  "num": 530,
+  "key": "c0",
+  "sha": "f73d745cdb64663630221c3f400514b163886cd7b265177a6edef6bfabd79757",
+  "cue": [
+   0.002,
+   0.005,
+   0.0144
+  ],
+  "used": true
+ },
+ {
+  "num": 434,
+  "key": "c0",
+  "sha": "6d2b2281e9e258c0e37663895a71ba69483e6c22710809dc05616587fc2e7377",
+  "cue": [
+   0.0023,
+   0.0,
+   0.0177
+  ],
+  "used": true
+ },
+ {
+  "num": 632,
+  "key": "c0",
+  "sha": "3e22fc84f61b05ed509f6d8381bb44d1445647ab548501419e806ba2a9f07bb4",
+  "cue": [
+   0.0027,
+   0.0,
+   0.0088
+  ],
+  "used": true
+ },
+ {
+  "num": 507,
+  "key": "c0",
+  "sha": "34c5bf07df80807cacf3a60810a637fb895e49efe481646865a78c7e535e1501",
+  "cue": [
+   0.0009,
+   0.0132,
+   0.0188
+  ],
+  "used": true
+ },
+ {
+  "num": 349,
+  "key": "c0",
+  "sha": "f7afef409ba41fe7ef863ca7260f9b8efe6bb9f06d3c381d2535a4bcf9d59881",
+  "cue": [
+   0.0003,
+   0.0002,
+   0.0156
+  ],
+  "used": true
+ },
+ {
+  "num": 628,
+  "key": "c0",
+  "sha": "4789fb232f6012d77f1723d058103e134d61c57cd29ded0d2f57b8f6f09fccf4",
+  "cue": [
+   0.0026,
+   0.0002,
+   0.0239
+  ],
+  "used": true
+ },
+ {
+  "num": 374,
+  "key": "c0",
+  "sha": "b9c0a57d5635644d9dcc00fa5ff1ab1357def548e8fdbd186780027d4700e984",
+  "cue": [
+   0.0026,
+   0.0,
+   0.0008
+  ],
+  "used": true
+ },
+ {
+  "num": 1093,
+  "key": "c0",
+  "sha": "d0ba8ff0e9fd7ac9d76375f9a9388c6b31674f4f509ebc17194f31e9674e1f0b",
+  "cue": [
+   0.0324,
+   0.0,
+   0.0035
+  ],
+  "used": true
+ },
+ {
+  "num": 1020,
+  "key": "c0",
+  "sha": "3d61db6732dc14d617193a5e13185eb0171007122ecc1b0f02618d41b4a0025e",
+  "cue": [
+   0.0027,
+   0.0007,
+   0.0161
+  ],
+  "used": true
+ },
+ {
+  "num": 975,
+  "key": "c0",
+  "sha": "601a8fdabfa4af725dbacec11c28d696127a33f11e27c2222e21a15cbba7bc5e",
+  "cue": [
+   0.002,
+   0.0047,
+   0.0066
+  ],
+  "used": true
+ },
+ {
+  "num": 794,
+  "key": "c0",
+  "sha": "4d07ecfd2dfa44752d0522c21550353eb35c6028c37c422af5c0035715c69b7d",
+  "cue": [
+   0.0113,
+   0.0,
+   0.0023
+  ],
+  "used": true
+ },
+ {
+  "num": 722,
+  "key": "c0",
+  "sha": "d04e0e6dba194dbbec04fd7c88aee9c6aa20e440e935f6017cca120273767e6a",
+  "cue": [
+   0.0141,
+   0.0,
+   0.0139
+  ],
+  "used": true
+ },
+ {
+  "num": 671,
+  "key": "c0",
+  "sha": "a036edc484416bf797c73d754f2e63834236e62c137dbf4cd6dd5cbfbeb577e7",
+  "cue": [
+   0.0005,
+   0.0089,
+   0.0131
+  ],
+  "used": true
+ },
+ {
+  "num": 558,
+  "key": "c0",
+  "sha": "f81b069ca076890ea1e5386c5714ae1bdfde7c4dd44cc72f1c6cf068d4418a5f",
+  "cue": [
+   0.0008,
+   0.0147,
+   0.0459
+  ],
+  "used": true
+ },
+ {
+  "num": 518,
+  "key": "c1",
+  "sha": "e54760962bce8608a7684588e5eb3516b2c98a9ca686ec1aa2b21f7ce2116182",
+  "cue": [
+   0.0279,
+   0.0,
+   0.0014
+  ],
+  "used": true
+ },
+ {
+  "num": 396,
+  "key": "c1",
+  "sha": "be5486304e4f25ba2ef08c643278af80eaf62ac295a5af4878eae6477a9f6ad0",
+  "cue": [
+   0.0016,
+   0.0057,
+   0.0254
+  ],
+  "used": true
+ },
+ {
+  "num": 383,
+  "key": "c1",
+  "sha": "aa014a3d7f8a5bf4a0c4ecb5014d5107fb31a58a6cc9ed3d6bd37ddd0a03b911",
+  "cue": [
+   0.0016,
+   0.0062,
+   0.0023
+  ],
+  "used": true
+ },
+ {
+  "num": 316,
+  "key": "c1",
+  "sha": "cf6cbfcd4493f67ef15dc4fd190ae03383719e415fb186f446dbc5e94ea71456",
+  "cue": [
+   0.0014,
+   0.0016,
+   0.1254
+  ],
+  "used": true
+ },
+ {
+  "num": 271,
+  "key": "c1",
+  "sha": "6eadcd1151ab4706adb2d818ba4700cb8f6b05c84dc3c7a14938acd52f3f600d",
+  "cue": [
+   0.001,
+   0.0003,
+   0.0007
+  ],
+  "used": true
+ },
+ {
+  "num": 260,
+  "key": "c1",
+  "sha": "3487e1d0fa646715f3666205d0ede55d8639df50d6e7d23d5649c31fd6598d35",
+  "cue": [
+   0.0096,
+   0.0,
+   0.0704
+  ],
+  "used": true
+ },
+ {
+  "num": 1088,
+  "key": "c1",
+  "sha": "537c4a99466322624f857555bf917d3a1cc3a5a65cb559000e91abce36f73f1e",
+  "cue": [
+   0.0039,
+   0.0005,
+   0.0135
+  ],
+  "used": true
+ },
+ {
+  "num": 1058,
+  "key": "c1",
+  "sha": "aa87584e40bf1f3db4f2061c7d09491a23b3d98c7e75e9c6af8ef805dbec4a91",
+  "cue": [
+   0.0011,
+   0.0002,
+   0.0011
+  ],
+  "used": true
+ },
+ {
+  "num": 1052,
+  "key": "c1",
+  "sha": "3a90e180dcad9ba755b15857323e8fa1860b5397d74f2d28cdd00e7427493c8f",
+  "cue": [
+   0.0014,
+   0.001,
+   0.0154
+  ],
+  "used": true
+ },
+ {
+  "num": 1032,
+  "key": "c1",
+  "sha": "3e7596c945a1cd54fe4a7a56a2319f83c07e9deae9119f98868661f0477cfd8c",
+  "cue": [
+   0.0027,
+   0.0,
+   0.0041
+  ],
+  "used": true
+ },
+ {
+  "num": 1024,
+  "key": "c1",
+  "sha": "2e9a7e3118085a0ed63f7526f6a3b26f9919cc0bbdada95d74fb6400c78475bb",
+  "cue": [
+   0.0017,
+   0.0,
+   0.0358
+  ],
+  "used": true
+ },
+ {
+  "num": 1006,
+  "key": "c1",
+  "sha": "15f4ea6f7e905a3fa7f5824606bd200aef2fe7fa6912dc3a83a7d9672950dbbc",
+  "cue": [
+   0.0032,
+   0.0057,
+   0.0057
+  ],
+  "used": true
+ },
+ {
+  "num": 995,
+  "key": "c1",
+  "sha": "43e9a95c34f440d3466ff00265030ee3e5edb46d98cd18c302957cb026984876",
+  "cue": [
+   0.0006,
+   0.0001,
+   0.0053
+  ],
+  "used": true
+ },
+ {
+  "num": 955,
+  "key": "c1",
+  "sha": "31213b3638068b5b41ca139e2c47e250d5cf4e49fcfa9fbd1c2b4ba116ad128e",
+  "cue": [
+   0.0015,
+   0.0,
+   0.0011
+  ],
+  "used": true
+ },
+ {
+  "num": 944,
+  "key": "c1",
+  "sha": "acf84a410aa9aa0b035f816babd6346579daaee9a6665c8412411e32f199041d",
+  "cue": [
+   0.009,
+   0.0,
+   0.0348
+  ],
+  "used": true
+ },
+ {
+  "num": 838,
+  "key": "c1",
+  "sha": "6df2fbb0776cc2b175c6bc2c64967a478d44c15cb271efc8745d34cb830c43b7",
+  "cue": [
+   0.0012,
+   0.0012,
+   0.0061
+  ],
+  "used": true
+ },
+ {
+  "num": 835,
+  "key": "c2",
+  "sha": "120251a4676efc3eaeef6a5aa3662ca1255d843fa95a28b45a2823507add04ab",
+  "cue": [
+   0.0023,
+   0.0002,
+   0.0122
+  ],
+  "used": true
+ },
+ {
+  "num": 777,
+  "key": "c2",
+  "sha": "6988eaf27f8499355093c2f88ff4c558902ae912966b2ae5952220d9071f1c88",
+  "cue": [
+   0.0062,
+   0.0,
+   0.0012
+  ],
+  "used": true
+ },
+ {
+  "num": 690,
+  "key": "c2",
+  "sha": "6b241d6f14f9b3e5a1d2fa0b9543fa42825df63c73b4cac625994a75197128cc",
+  "cue": [
+   0.0028,
+   0.0003,
+   0.0078
+  ],
+  "used": true
+ },
+ {
+  "num": 667,
+  "key": "c2",
+  "sha": "e12fce2b755bd90ed110a02ca1e9472e8078b8cdeb68bed499109bf5ad2ddba6",
+  "cue": [
+   0.0167,
+   0.0001,
+   0.0094
+  ],
+  "used": true
+ },
+ {
+  "num": 649,
+  "key": "c2",
+  "sha": "74869a076e2164fa452462c9887d5cc2515a752dd34200b5523e2fc1039e7ac5",
+  "cue": [
+   0.0025,
+   0.0003,
+   0.0018
+  ],
+  "used": true
+ },
+ {
+  "num": 643,
+  "key": "c2",
+  "sha": "40cc97713d42dda12919bd37b6d97e40095f31b6a98e475952ee9c991ad6e573",
+  "cue": [
+   0.0028,
+   0.0,
+   0.003
+  ],
+  "used": true
+ },
+ {
+  "num": 637,
+  "key": "c2",
+  "sha": "fb29acc6bec53043aa8e3b27e06af334d152e71663d0dd435a57379cce38c4ee",
+  "cue": [
+   0.0016,
+   0.0004,
+   0.0683
+  ],
+  "used": true
+ },
+ {
+  "num": 623,
+  "key": "c2",
+  "sha": "f2e9399b6677e35260e7b8695bcd30fd5f0d2a4829df74e33f098a461dd6fdfe",
+  "cue": [
+   0.0026,
+   0.0001,
+   0.0103
+  ],
+  "used": true
+ },
+ {
+  "num": 621,
+  "key": "c2",
+  "sha": "79a887c5661e6dd3eb42e4fe4dd2f4922ab08f400c4799eefacd3d8cfc9bb5af",
+  "cue": [
+   0.0255,
+   0.0,
+   0.0207
+  ],
+  "used": true
+ },
+ {
+  "num": 618,
+  "key": "c2",
+  "sha": "2ecf71ec6730b885025bce38de2f8e6d927da3296703f8c57a56c5e170a59993",
+  "cue": [
+   0.0051,
+   0.0017,
+   0.0038
+  ],
+  "used": true
+ },
+ {
+  "num": 603,
+  "key": "c2",
+  "sha": "b812000b198d6e1554c44f685d59bdd5266b6d94451c20507df615a30efcdda5",
+  "cue": [
+   0.001,
+   0.1167,
+   0.0193
+  ],
+  "used": true
+ },
+ {
+  "num": 441,
+  "key": "c2",
+  "sha": "ac34ea3925d1c918fae921b0eb99b3202c4dd36c355af5e76a07e5a310767a37",
+  "cue": [
+   0.021,
+   0.0,
+   0.0358
+  ],
+  "used": true
+ },
+ {
+  "num": 428,
+  "key": "c2",
+  "sha": "83f347e34c48943a039fbab6ad399cbf99cc7612aed0afbbd3d074b4e7d58b66",
+  "cue": [
+   0.0013,
+   0.2485,
+   0.0248
+  ],
+  "used": true
+ },
+ {
+  "num": 324,
+  "key": "c2",
+  "sha": "64dc6b175a62e42bad7f6dbae68d40ceb33a53420ee80017d6f1f888333edb33",
+  "cue": [
+   0.0036,
+   0.0,
+   0.002
+  ],
+  "used": true
+ },
+ {
+  "num": 308,
+  "key": "c2",
+  "sha": "6a7d8404861fc42bec6290847b67ae84c07420eeda652cd4e78fc43b91af0fc4",
+  "cue": [
+   0.006,
+   0.0001,
+   0.0149
+  ],
+  "used": true
+ },
+ {
+  "num": 237,
+  "key": "c2",
+  "sha": "0c45df10a93b128b22417dc8ea48773b75399e5ba9cd8ead795176c3f0a3443c",
+  "cue": [
+   0.0009,
+   0.0019,
+   0.0246
+  ],
+  "used": true
+ },
+ {
+  "num": 1193,
+  "key": "c3",
+  "sha": "4e993f5b3e3f39f9048ea84a3cab34c2c2b1a8aeeaf51c7abb6f93b03111b6ef",
+  "cue": [
+   0.0002,
+   0.0003,
+   0.1553
+  ],
+  "used": true
+ },
+ {
+  "num": 1190,
+  "key": "c3",
+  "sha": "cbe8fe0a0a1df54007f443c42da51f42fc23336971854a5aec76a177ba08a42a",
+  "cue": [
+   0.0013,
+   0.0042,
+   0.0169
+  ],
+  "used": true
+ },
+ {
+  "num": 1165,
+  "key": "c3",
+  "sha": "0abd70dc9aa1a380fd81cf7b2b3f16c16985bde8a6eab74c9a85620a3ade3ef4",
+  "cue": [
+   0.0025,
+   0.0001,
+   0.0037
+  ],
+  "used": true
+ },
+ {
+  "num": 1160,
+  "key": "c3",
+  "sha": "b6a5a6c15594f097357d158b7a8de10f4ebcfa480bf8775b575385589e0e9df2",
+  "cue": [
+   0.0003,
+   0.0083,
+   0.0093
+  ],
+  "used": true
+ },
+ {
+  "num": 1129,
+  "key": "c3",
+  "sha": "80153ade1367e0148eec0641712c98ff1c0be83e83072928bb335f721a3d5def",
+  "cue": [
+   0.0023,
+   0.0005,
+   0.1112
+  ],
+  "used": true
+ },
+ {
+  "num": 55,
+  "key": "c3",
+  "sha": "2005689bfb4e80fd5798e12c490bfc4c58b928262ae6ebab4f4da3e25b4d3604",
+  "cue": [
+   0.013,
+   0.0,
+   0.0128
+  ],
+  "used": true
+ },
+ {
+  "num": 1173,
+  "key": "c3",
+  "sha": "45ac467cf1bf25b395ad1d2b4136b8708899d5510635c643c0b209740cc07e66",
+  "cue": [
+   0.0001,
+   0.0042,
+   0.0114
+  ],
+  "used": false
+ },
+ {
+  "num": 674,
+  "key": "c3",
+  "sha": "61612990677d7c702957d964fe11f60d778856b884a39b5627d15fd0a0441297",
+  "cue": [
+   0.0049,
+   0.0006,
+   0.0479
+  ],
+  "used": true
+ },
+ {
+  "num": 227,
+  "key": "c3",
+  "sha": "9a8830f0be36d2191e8030c77b6de58e9d81366d80edeaf0e6789e0b5538f6c3",
+  "cue": [
+   0.0022,
+   0.0,
+   0.0233
+  ],
+  "used": true
+ },
+ {
+  "num": 33,
+  "key": "edge",
+  "sha": "7e77034a067a21c9ebfebfdb8cc983494e3d8c104145952d3eae4ad9f45c4c3b",
+  "cue": [
+   0.0123,
+   0.0002,
+   0.0333
+  ],
+  "used": true
+ },
+ {
+  "num": 42,
+  "key": "edge",
+  "sha": "6dfffc93aa5459843cd712ecaca1882976f8915df2a1b3937bc5126467af5eef",
+  "cue": [
+   0.0011,
+   0.0,
+   0.0151
+  ],
+  "used": true
+ },
+ {
+  "num": 61,
+  "key": "edge",
+  "sha": "4f95196fc9339aa306a9d1883a29e1268e9b22711e5ffa56208249a8888e2868",
+  "cue": [
+   0.007,
+   0.0004,
+   0.0084
+  ],
+  "used": true
+ },
+ {
+  "num": 608,
+  "key": "edge",
+  "sha": "c437109c43a10bbb8b29bb63bc006865f553864aa3af720a079bb6b60647a358",
+  "cue": [
+   0.0004,
+   0.0013,
+   0.0474
+  ],
+  "used": false
+ },
+ {
+  "num": 93,
+  "key": "jade",
+  "sha": "0b3328f4eb0ceb90826641cabc32d09fe2655154cea9f3028c844191c3e8cfab",
+  "cue": [
+   0.0004,
+   0.0001,
+   0.0075
+  ],
+  "used": true
+ },
+ {
+  "num": 28,
+  "key": "jade",
+  "sha": "057743e374bcd526cba12a6bec4b00fa16cc22f420f71b00433fed4648a4de44",
+  "cue": [
+   0.0007,
+   0.0357,
+   0.0241
+  ],
+  "used": true
+ },
+ {
+  "num": 21,
+  "key": "jade",
+  "sha": "943e1a7f2e86b63e7586f6601644c9fdf9cde2d6c9720e7229b192247cf3b074",
+  "cue": [
+   0.0016,
+   0.0004,
+   0.0092
+  ],
+  "used": true
+ },
+ {
+  "num": 82,
+  "key": "jade",
+  "sha": "034be11f197beb41a76c80b2e886b624db4d0df7db861f91e8096c736aef7004",
+  "cue": [
+   0.0002,
+   0.013,
+   0.0097
+  ],
+  "used": false
+ },
+ {
+  "num": 168,
+  "key": "form",
+  "sha": "ff2f0ea80f33d62cd72030b8fd328a1f040ff784ae5dc70965b4aa1ec07e4af6",
+  "cue": [
+   0.0003,
+   0.0063,
+   0.2431
+  ],
+  "used": true
+ },
+ {
+  "num": 257,
+  "key": "form",
+  "sha": "180bbca997b296e4056ac5a45d777633514e43710f454146d2a6f9d62b7b5e46",
+  "cue": [
+   0.0003,
+   0.0014,
+   0.0224
+  ],
+  "used": true
+ },
+ {
+  "num": 1007,
+  "key": "form",
+  "sha": "7dbcd372434f3e792905fa86d58ea61bf7c6ac2e9b13ae41457f79898ae4c11b",
+  "cue": [
+   0.0188,
+   0.0003,
+   0.0003
+  ],
+  "used": false
+ },
+ {
+  "num": 813,
+  "key": "form",
+  "sha": "c8677844a5ef107f6c551d61ee6ff173d1163f2531ce771653b8148e21abacef",
+  "cue": [
+   0.0005,
+   0.0006,
+   0.0563
+  ],
+  "used": true
+ },
+ {
+  "num": 328,
+  "key": "form",
+  "sha": "1b6757cc904cbd080d802069d9465572adeecf704a5bf8fdccebc8f0cdf272b5",
+  "cue": [
+   0.0099,
+   0.0,
+   0.0165
+  ],
+  "used": false
+ },
+ {
+  "num": 994,
+  "key": "form",
+  "sha": "c0d9812b9ae3b923b1a6fbed59f95c4c312728b3cb2a51baf5d6ccaf676ab28c",
+  "cue": [
+   0.0018,
+   0.0045,
+   0.0012
+  ],
+  "used": true
+ },
+ {
+  "num": 519,
+  "key": "form",
+  "sha": "8ef94740ed8f599139a04be141c9d1f7b14fb5147c4eeab598c6c5f40b96d324",
+  "cue": [
+   0.0004,
+   0.0002,
+   0.0147
+  ],
+  "used": true
+ },
+ {
+  "num": 1144,
+  "key": "form",
+  "sha": "0946ac480a6acab7b61ea61b7acdb1a3d04f40823ba0d40723720a80c805b0e1",
+  "cue": [
+   0.0004,
+   0.0203,
+   0.3368
+  ],
+  "used": false
+ },
+ {
+  "num": 681,
+  "key": "form",
+  "sha": "ead26f40239f9ef117830bd7ec4dcce25b2fd87cd1a2bb23eef60cc136c0a1fd",
+  "cue": [
+   0.0026,
+   0.0008,
+   0.1126
+  ],
+  "used": true
+ },
+ {
+  "num": 34,
+  "key": "refine",
+  "sha": "4085fbb89471a477d03ed8f4367803cda1ab7404f313a7804a4105fcd728c0c7",
+  "cue": [
+   0.0023,
+   0.0008,
+   0.0083
+  ],
+  "used": false
+ },
+ {
+  "num": 368,
+  "key": "refine",
+  "sha": "57b9262082c81771c50a02d8249874dd9776e0097315d7e77fe3dad7e4b0238d",
+  "cue": [
+   0.0012,
+   0.0159,
+   0.154
+  ],
+  "used": true
+ },
+ {
+  "num": 1144,
+  "key": "refine",
+  "sha": "be08047be3a3ccd54739c7969d77a58efbdce17a67322a982927d714329094ab",
+  "cue": [
+   0.0013,
+   0.0022,
+   0.0841
+  ],
+  "used": false
+ },
+ {
+  "num": 567,
+  "key": "refine",
+  "sha": "2e10cbdc93bbae52f5cee0b3992c74dec3b2e1f1f4a8cd52e8505755af5ca2bc",
+  "cue": [
+   0.0026,
+   0.0002,
+   0.031
+  ],
+  "used": true
+ },
+ {
+  "num": 245,
+  "key": "finalists",
+  "sha": "db4943f904416aa53db6e8521621c04a436445b2067ec9b4a1bf26e7c7705a4c",
+  "cue": [
+   0.0002,
+   0.0012,
+   0.0694
+  ],
+  "used": true
+ },
+ {
+  "num": 1217,
+  "key": "finalists",
+  "sha": "474e4f93e69b9a46722dca76348ecb1ca605d4f037390f726943a49468918839",
+  "cue": [
+   0.0029,
+   0.0045,
+   0.0333
+  ],
+  "used": true
+ },
+ {
+  "num": 1144,
+  "key": "finalists",
+  "sha": "2812379ea9e8c73e01b06922e8eebb6a28361676f0bee437d0f739f244da63bc",
+  "cue": [
+   0.0003,
+   0.0003,
+   0.3165
+  ],
+  "used": true
+ },
+ {
+  "num": 34,
+  "key": "finalists",
+  "sha": "f6ff5a3bdbb66a797c41b45b808308f524a3dd5cb1c1346f27698f0a4dea9191",
+  "cue": [
+   0.0012,
+   0.0428,
+   0.0619
+  ],
+  "used": true
+ },
+ {
+  "num": 52,
+  "key": "silkroad",
+  "sha": "a3f38a8e8218633983195dbc19e197561bf9d26570021ffdd95035dd36381082",
+  "cue": [
+   0.0117,
+   0.0,
+   0.0118
+  ],
+  "used": true
+ },
+ {
+  "num": 53,
+  "key": "silkroad",
+  "sha": "84f41c14d4e50a04a9c4bb751c072c98ae46537a8fcc8e29b4d7da7bf44b7849",
+  "cue": [
+   0.0006,
+   0.0001,
+   0.1109
+  ],
+  "used": true
+ },
+ {
+  "num": 58,
+  "key": "silkroad",
+  "sha": "98ddd951905dfe4bc201087c7cad52cf5c8f7d3c028fe42819f26b8ae1c1e7a0",
+  "cue": [
+   0.0033,
+   0.0004,
+   0.1808
+  ],
+  "used": true
+ },
+ {
+  "num": 585,
+  "key": "silkroad",
+  "sha": "9b2e488c07af88bb3fbc31cf1fd8b1562831fba1b90184b6a93ffeee1a7cb6bc",
+  "cue": [
+   0.0002,
+   0.0001,
+   0.0073
+  ],
+  "used": true
+ },
+ {
+  "num": 240,
+  "key": "guard",
+  "sha": "6bd00ff5835e332feeb43f226b3272dd2ccf5a26e93571bb231eeb76bfc20174",
+  "cue": [
+   0.0006,
+   0.0157,
+   0.0351
+  ],
+  "used": true
+ },
+ {
+  "num": 281,
+  "key": "guard",
+  "sha": "751475b2ae9cb2048b6f5c80b56797b7376f1e7594fcfeeab5cff35c95a1d234",
+  "cue": [
+   0.0023,
+   0.0,
+   0.0151
+  ],
+  "used": true
+ },
+ {
+  "num": 323,
+  "key": "guard",
+  "sha": "8c2e286beabec2eb5c846f7d44a234873615ab3219be90a2613296560844ad19",
+  "cue": [
+   0.0054,
+   0.0,
+   0.0277
+  ],
+  "used": true
+ },
+ {
+  "num": 357,
+  "key": "guard",
+  "sha": "c49bbae619d2f7073e57e8524d1cd8324c13f70cf4d48b5889c294e192e3ceae",
+  "cue": [
+   0.001,
+   0.0007,
+   0.0376
+  ],
+  "used": true
+ },
+ {
+  "num": 440,
+  "key": "station",
+  "sha": "c5bf45f5562501a939dada1b2434c080014b53d58ed1fe43eb36366a966adb20",
+  "cue": [
+   0.0096,
+   0.0,
+   0.0227
+  ],
+  "used": true
+ },
+ {
+  "num": 489,
+  "key": "station",
+  "sha": "1f4642d18a0cc22d5bce0121f60c33afaaf5ba6c307b3d5032d7ef683a6c353d",
+  "cue": [
+   0.0006,
+   0.0004,
+   0.0203
+  ],
+  "used": true
+ },
+ {
+  "num": 1004,
+  "key": "station",
+  "sha": "07000c50adce03e4a1cb77a14fc316106369dcee986740702e4cf5eaeafa0247",
+  "cue": [
+   0.0053,
+   0.0,
+   0.0027
+  ],
+  "used": true
+ },
+ {
+  "num": 1007,
+  "key": "station",
+  "sha": "7c1cd1d5d9390d24529973153dce0d1e1e8dd130c0286697936849f4efbaad91",
+  "cue": [
+   0.0144,
+   0.0002,
+   0.0009
+  ],
+  "used": true
+ },
+ {
+  "num": 1125,
+  "key": "council",
+  "sha": "32fb324aedc940b160ea9bd03df6489cf13829ff574e46816b5436c4b9594266",
+  "cue": [
+   0.0018,
+   0.0008,
+   0.0281
+  ],
+  "used": true
+ },
+ {
+  "num": 1140,
+  "key": "council",
+  "sha": "a3bfcde3b403981662140594bdd3214111a0aa33793d57a6796467a2a06a567a",
+  "cue": [
+   0.0198,
+   0.0014,
+   0.0705
+  ],
+  "used": true
+ },
+ {
+  "num": 1191,
+  "key": "council",
+  "sha": "d079c369bf7e2f6aa7bb9b1a29c872f9b3b4b17a61e329e10d71a60b2c6ea87d",
+  "cue": [
+   0.0004,
+   0.0044,
+   0.0162
+  ],
+  "used": true
+ },
+ {
+  "num": 123,
+  "key": "council",
+  "sha": "d214e161e992b82f45b7e74919cb2c5fe57dfd3382cccddb99e2274209a4852a",
+  "cue": [
+   0.0001,
+   0.0068,
+   0.0106
+  ],
+  "used": true
+ },
+ {
+  "num": 1173,
+  "key": "sunhao",
+  "sha": "1afada2926c9d407b952a1dd3f44937b78e8f565072a51b179166e3d5027205f",
+  "cue": [
+   0.0001,
+   0.0027,
+   0.0305
+  ],
+  "used": true
+ },
+ {
+  "num": 1100,
+  "key": "sunquan",
+  "sha": "f6609bb1ab41547c2e3f9db0080147bf926f3126422d716650152cd48c70f392",
+  "cue": [
+   0.0002,
+   0.003,
+   0.0317
+  ],
+  "used": true
+ }
+]
