@@ -1,0 +1,13 @@
+a01 outside level / excluded [(4, -11.5), (51, -15.5), (52, -10.9), (1116, -10.5)]
+a02 outside level / excluded [(83, -11.6)]
+a03 outside level / excluded [(1082, -11.7), (1059, -11.3), (1047, -10.3), (961, -10.5), (966, -11.0), (932, -12.7), (864, -11.0), (800, -10.3), (1095, -10.6), (1094, -11.7), (1092, -13.5), (1086, -12.9), (1084, -13.1)]
+a04 outside level / excluded []
+a05 outside level / excluded []
+a06 outside level / excluded [(811, -11.4), (797, -11.7), (792, -10.3)]
+a07 outside level / excluded [(4, 12.6), (5, 19.0), (38, 13.0), (39, 11.7), (54, 11.5), (55, 10.2), (51, 11.1), (52, 15.6)]
+a08 outside level / excluded [(83, -12.1)]
+a09 outside level / excluded []
+a10 outside level / excluded [(4, 0.6), (83, -10.5), (1084, -0.4)]
+a11 outside level / excluded []
+slots Counter({4: 49, 5: 38, 3: 37}) options Counter({(3, 5): 65, (4,): 46, (3, 4, 5): 13})
+new frames Counter({'a04': 25, 'a05': 23, 'a06': 21, 'a02': 14, 'a03': 12, 'a10': 10, 'a08': 5, 'a01': 5, 'a09': 5, 'a11': 4})

@@ -6,7 +6,9 @@ import cv2
 sys.modules["tensorflow"]=None  # Do not import optional training libraries during inference.
 import mediapipe as mp
 from mediapipe.tasks.python import vision
-b=Path('build/m517')
+import os
+revision=518 if os.getenv('TK2_PORTRAITS')=='518' else 517
+b=Path(f'build/m{revision}')
 opts=vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(b/'model.task')),num_faces=1,min_face_detection_confidence=.35,min_face_presence_confidence=.32,output_facial_transformation_matrixes=True)
 detector=vision.FaceLandmarker.create_from_options(opts)
 def detect(img,k):
@@ -22,7 +24,7 @@ def detect(img,k):
  eye=a[[33,263,133,362]].mean(axis=0)
  mid=(a[234]+a[454])*.5
  return [round(float(c),5) for c in [x,y,roll,*mid,*eye,*a[1],*a[152],*a[[33,263,13,61,291,10]].ravel()]]
-d=Path('docs/verification/map-517')
+d=Path(f'docs/verification/map-{revision}')
 base=[json.loads(s) for s in (d/'baseline.jsonl').read_text().splitlines()]
 def measure(path,row):
  img=cv2.imread(str(path))[:,:,::-1]

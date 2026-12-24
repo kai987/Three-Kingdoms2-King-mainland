@@ -4,8 +4,10 @@ from pathlib import Path
 from statistics import mean
 import json
 import hashlib
+import os
 
-docs = Path('docs/verification/map-517')
+revision = 518 if os.getenv('TK2_PORTRAITS') == '518' else 517
+docs = Path(f'docs/verification/map-{revision}')
 
 
 def rows(name):
@@ -34,9 +36,19 @@ def sha(path):
 
 
 def audit():
-    before, after, choices, base = map(rows, ['before', 'after', 'selection', 'baseline'])
+    after, choices, base = map(rows, ['after', 'selection', 'baseline'])
+    if revision == 518:
+        before, prior = map(rows, ['../map-517/after', '../map-517/selection'])
+        expected = {r['num'] for r in prior if r['zone'] >= 6} | {5}
+        assert len(expected) == 124 and prior[5]['name'] == '庞统'
+    else:
+        before = rows('before')
     plans = json.loads((docs / 'sheets.json').read_text())
-    assert len(plans) == len(json.loads((docs / 'prompts.json').read_text())) == 32
+    assert plans.keys() == json.loads((docs / 'prompts.json').read_text()).keys()
+    if revision == 518:
+        assert {j for p in plans.values() for j in p['ids']} == expected
+    else:
+        assert len(plans) == 32
     files = {}
     for key, plan in plans.items():
         meta = json.loads((docs / 'boundaries' / (key + '.json')).read_text())
@@ -53,7 +65,18 @@ def audit():
     for j, (src, dst, pick, old) in enumerate(zip(before, after, choices, base, strict=True)):
         assert j == src['num'] == dst['num'] == pick['num'] == old['num']
         assert pick['id'] == old['id'] + ('@royal' if j >= 1220 else '')
-        assert cell(src) == cell(old)
+        if revision == 518:
+            prev = prior[j]
+            assert pick['name'] == old['name'] == prev['name'] and pick['id'] == prev['id']
+            assert cell(src, old['flip']) == old['zone'] == prev['zone']
+            assert pick['zone'] < 6
+            if j in expected:
+                assert pick['key'] != 'old' and dst['sha'] != src['sha']
+                assert 3 <= pick['zone'] <= 5
+            else:
+                assert pick['key'] == 'old' and pick['frame'] == prev['frame']
+        else:
+            assert cell(src) == cell(old)
         assert cell(dst, pick['flip']) == pick['zone']
         chosen = src if pick['key'] == 'old' else files[pick['key'], j]
         assert dst['sha'] == chosen['sha'] == pick['sha'] == sha(Path('game' + old['path']))
@@ -74,9 +97,12 @@ def audit():
     assert min(browser['margin'], min(margins)) > 0
     regular = choices[:1220]
     distribution = hist(r['zone'] for r in regular)
-    assert distribution == [146, 49, 146, 244, 268, 244, 49, 25, 49]
+    if revision == 518:
+        assert distribution == [146, 49, 146, 281, 317, 281, 0, 0, 0]
+    else:
+        assert distribution == [146, 49, 146, 244, 268, 244, 49, 25, 49]
     print(json.dumps(dict(
-        before=hist(cell(r) for r in before[:1220]), after=distribution,
+        before=hist(cell(r, base[i].get('flip', False)) for i, r in enumerate(before[:1220])), after=distribution,
         royal=hist(r['zone'] for r in choices[1220:]), candidates=len(files),
         new=sum(r['key'] != 'old' for r in regular),
         reflected_old=sum(r['key'] == 'old' and r['flip'] for r in regular),

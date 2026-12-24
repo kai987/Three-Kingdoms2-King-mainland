@@ -1,6 +1,7 @@
 // Slice complete AI-painted sheets at measured tile boundaries; never warp a face.
 const sharp=require('sharp'),fs=require('fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const d='docs/verification/map-517/', b='build/m517/';
+const revision=process.env.TK2_PORTRAITS==='518'?518:517;
+const d='docs/verification/map-'+revision+'/', b='build/m'+revision+'/';
 const plan=JSON.parse(fs.readFileSync(d+'sheets.json'));
 const base=fs.readFileSync(d+'baseline.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const hash=buf=>crypto.createHash('sha256').update(buf).digest('hex');

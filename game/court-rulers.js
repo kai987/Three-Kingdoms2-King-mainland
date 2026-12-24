@@ -18,7 +18,7 @@ globalThis.CourtRulers=Object.freeze({
   "san14-candidate-0201": 408,
   "san14-candidate-0932": 408,
   "san14-candidate-0166": 408,
-  "san14-candidate-0628": 408,
+  "san14-candidate-0628": 410,
   "san14-candidate-0035": 408,
   "san14-candidate-0032": 408,
   "san14-candidate-0953": 408,
