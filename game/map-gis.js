@@ -18,6 +18,7 @@
   ['han',{x:937,y:517,zoom:24}],
   ['passes',{x:416,y:433,zoom:24}],
   ['campa',{x:395,y:737,zoom:24}],
+  ['zhuya',{x:997.1,y:901,zoom:24}],
   ['jiangxia',{x:1102.658,y:575,zoom:24}],
   ['donglai',{x:1303.51,y:370.41,zoom:24}],
   ['yiling',{x:945.7,y:580.31,zoom:24}],
@@ -126,18 +127,18 @@
   // survey geometry is fixed, but route order determines which shared lane
   // supplies the arrow, discovery class and tooltip. Never key by date alone.
   let lastKey,lastLayer,lastSymbols;
-  function scene({activeIds,seaRoutes,riverLines,discoveredIds}){
+  function scene({activeIds,centres,seaRoutes,riverLines,discoveredIds}){
    const routes=[...riverLines,...seaRoutes];
    const symbols=root.GameHarbours.symbols;
-   const key=JSON.stringify([[...activeIds],[...discoveredIds],
+   const key=JSON.stringify([[...activeIds],[...discoveredIds],centres?[...centres]:null,
     routes.map(r=>[r.id,r.from,r.to,r.canal,r.mode,!!r.one_way])]);
    if(key===lastKey&&symbols===lastSymbols)return lastLayer;
-   const layer=buildLayer(activeIds,routes,discoveredIds,symbols);
+   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres);
    lastKey=key;
    lastSymbols=symbols;
    return lastLayer=Object.freeze(layer);
   }
-  function buildLayer(activeIds,routes,discoveredIds,symbols){
+  function buildLayer(activeIds,routes,discoveredIds,symbols,centres){
    const land=[],spans=new Map(),landings=new Map(),piers=[],lanes=new Map(),used=new Set();
    for(const r of routes){
     if(!activeIds.has(r.from)||!activeIds.has(r.to))continue;
@@ -173,11 +174,22 @@
       `<use data-ferry-bank="${token}" href="#quay-ferry" transform="translate(${x} ${y}) scale(${dx<0?-.017:.017} .017)"/>`);
     }
    }
+   // Only the terminal dry pieces run under the walls. Reuse the inland
+   // point of the displayed tier, leaving the survey and journeys unchanged.
+   const approaches=new Map();
+   function approach(id){
+    if(!centres||approaches.has(id))return;
+    const p=centres.get(id),q=positions[id];
+    if(p&&q&&(p[0]!==q[0]||p[1]!==q[1]))approaches.set(id,line([q,p]));
+   }
    for(const {a,b,parts,pier} of roads){
     if(!activeIds.has(a)||!(pier.length?used.has(b):activeIds.has(b)))continue;
     for(const [wet,ps] of parts)if(wet)crossing(ps);else land.push(line(ps));
+    approach(a);
     if(pier.length)piers.push(line(pier));
+    else approach(b);
    }
+   land.push(...approaches.values());
    for(const [,span,links] of data.ferries){
     land.push(...links.map(line));crossing(span);
    }
@@ -185,7 +197,8 @@
    for(const k of used){
     const [bank,berth,modes]=data.ports[k],sea=modes.includes('sea')||modes.includes('explore'),kind=sea?'sea':'river';
     const id=k.split('@')[0],xy=positions[id],offset=e.sites[id]?.[3]?.normal||[0,0];
-    const distance=p=>Math.hypot(p[0]-xy[0]-offset[0],p[1]-xy[1]-offset[1]);
+    const centre=centres?.get(id)||[xy[0]+offset[0],xy[1]+offset[1]];
+    const distance=p=>Math.hypot(p[0]-centre[0],p[1]-centre[1]);
     const [x,y]=distance(bank)<6&&distance(berth)>distance(bank)?berth:bank;
     const scale=sea?.076:.051;
     icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#quay-'+kind+'" transform="translate('+x+' '+y+') scale('+(berth[0]>bank[0]?-scale:scale)+' '+scale+')"/>');

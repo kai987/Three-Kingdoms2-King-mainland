@@ -1496,6 +1496,8 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  transform-origin:var(--town-origin);
  transform:scale(var(--wall-fit,1))
 }
+/* Outpost walls already have their own local coordinate system. */
+#world-map[data-gis] .map-fort[data-tier=outpost] .fort-walls{transform-origin:0 0}
 #world-map[data-d22] [data-painted-town] .fort-standard{
  transform:translate(5px,-4px) scale(var(--flag-local,.48))
 }

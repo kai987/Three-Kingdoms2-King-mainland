@@ -33,7 +33,11 @@ const auto span=field<uint16_t>("build/m426/relief.raw");
 const auto slope=field<uint16_t>("build/m426/slope.raw");
 const auto shape=field<U8>("build/m426/form.raw");
 const auto sun=field<U8>("build/m426/shade.raw");
+#ifdef FOUR_SEASONS
+const auto shore=field<int16_t>("build/m506/shore.raw");
+#else
 const auto shore=field<int16_t>(out+"shore.raw");
+#endif
 const auto marsh=field<U8>(out+"marsh.raw");
 const auto islet=field<U8>(out+"islet.raw");
 constexpr int GW=W/8,GH=H/8;
@@ -44,7 +48,7 @@ const auto texture=field<float>(out+"texture.raw",GW*GH);
 const auto elevation=field<float>(out+"elevation.raw",GW*GH);
 const auto settlement=field<float>(out+"settlement.raw",GW*GH);
 constexpr int paints=22;
-const U8* art[paints];
+const U8* art[paints+3];
 struct RGB {
     float r,g,b;
     RGB operator*(float k)const{return {r*k,g*k,b*k};}
@@ -60,8 +64,14 @@ template<class T> inline T mix(T a,T b,float t){return a*(1-t)+b*t;}
 inline RGB join(RGB a,RGB b,float weight){
     if(weight<=0)return a;
     if(weight>=1)return b;
+#ifdef FOUR_SEASONS
+    // Carry the local colour under the finer silhouette at a transition.
+    float value=clamp(((a.r+a.g)-(b.r+b.g))*.00024f,-.07f,.07f);
+    float w=.36f*weight+.64f*ramp(.09f+value,.91f+value,weight);
+#else
     float value=((a.r+a.g)-(b.r+b.g))*.00058f;
     float w=ramp(.21f+value,.79f+value,weight);
+#endif
     return mix(a,b,w);
 }
 inline float rand2(int x,int y,unsigned seed=0){
@@ -103,7 +113,11 @@ struct Brush {
         drift=9*face+14*noise((y+262)/107,x/76)+5*noise(x/37,y/26);
         px=(x+dx+fold)/382;py=(y+dy+drift)/274;
         i=int(floorf(px));j=int(floorf(py));
+#ifdef FOUR_SEASONS
+        wx=ramp(.32,.68,px-i);wy=ramp(.32,.68,py-j);
+#else
         wx=ramp(.405,.595,px-i);wy=ramp(.405,.595,py-j);
+#endif
     }
     void floodplain(){
         // Offset the brush joins from the painted detail. Small variations
@@ -111,17 +125,22 @@ struct Brush {
         float seam=18*noise(x/27,y/19)+9*noise(y/11,x/7);
         px+=seam/382;py-=seam/274;
         i=int(floorf(px));j=int(floorf(py));
+#ifdef FOUR_SEASONS
+        wx=ramp(.32,.68,px-i);wy=ramp(.32,.68,py-j);
+#else
         wx=ramp(.38,.62,px-i);wy=ramp(.38,.62,py-j);
+#endif
     }
     RGB stroke(int id,int u,int v)const{
-        unsigned k=(id+1)*230671u;
+        // The blossom and frost plates share the meadow's placement.
+        unsigned k=((id>=paints?GLADE:id)+1)*230671u;
         float a=rand2(u,v,k),b=rand2(u,v,k+1),c=rand2(u,v,k+2),d=rand2(u,v,k+3);
         // A local affine frame per brush, then a continuous low frequency
         // deflection inside that frame. Keep waterways and crowns upright.
         float scale=.84f+.44f*c;
         float tilt=(d-.5f)*(id==WATER?.22f:.68f);
         float skew=(rand2(u,v,k+4)-.5f)*.38f;
-        bool low=id==PLAIN||id==RICE||id==GROVE||id==DELTA||id==CROP||id==GLADE||id==SAL;
+        bool low=id==PLAIN||id==RICE||id==GROVE||id==DELTA||id==CROP||id==GLADE||id==SAL||id>=paints;
         if(low){
             // The same shallow, wide view for all floodplains. Resolve smaller
             // parcels in depth without shearing tree trunks or rotating paddies.
@@ -197,11 +216,19 @@ float band(const float *src,int x,int y){
     auto p=src+int(j)*GW+int(i);
     return mix(mix(p[0],p[1],i-int(i)),mix(p[GW],p[GW+1],i-int(i)),j-int(j));
 }
+#ifdef FOUR_SEASONS
+#include "../map-506/canopy.h"
+#include "../map-506/seasons.h"
+#endif
 struct Region { int x,y,id; };
 // The Jiangxia and Ganges pilot river masks remain registered. There is
 // no second rectangular landscape over the continuous river/land painting.
 const Region pilots[]={{800,10,11}};
-inline RGB landscape(int x,int y,float *allocation=nullptr){
+inline RGB landscape(int x,int y,float *allocation=nullptr
+#ifdef FOUR_SEASONS
+    ,RGB *year=nullptr
+#endif
+){
     Sample g(x,y);
     float z=g.get(dem),dist=g.get(shore)*.25f;
     float pp=noise(x/201.f,y/137.f),v=noise(x/44.f,y/40.f);
@@ -216,6 +243,13 @@ inline RGB landscape(int x,int y,float *allocation=nullptr){
     float depth=dist+clamp(dist*.27f,-1.f,1.f)*.12f+1.15f*v+.80f*a+.57f*b;
     float height=band(elevation,x,y);
     float altitude=height+.16f*clamp(z-height,-110.f,110.f)+280*w;
+#ifdef FOUR_SEASONS
+    Canopy cover(x,y,lat,altitude,range,ridge,w);
+    float dry=cover.open;
+    float south=ramp(28,21,climate);
+    float desert=cover.sand*ramp(3060,1730,altitude)*ramp(290,82,range)
+                *ramp(.92f,-.08f,ridge+pp*.4f);
+#else
     float dry=max(ramp(38,44,climate)*ramp(123,112,lon+w*5),
                   ramp(35,38,climate)*ramp(106,98,lon+w*6));
     float south=ramp(28,21,climate);
@@ -224,17 +258,26 @@ inline RGB landscape(int x,int y,float *allocation=nullptr){
     // Open grasslands north of the dry continental basins and rocky
     // highlands should not inherit the orange sand of the basin floor.
     desert*=ramp(48,44.5f,climate)*ramp(290,82,range)*ramp(.92f,-.08f,ridge+pp*.4f);
+#endif
     float snowline=altitude+max(0.f,lat-31)*105+342*ridge-127*face+155*pp;
     float snow=ramp(4910,5510,snowline);
     RGB rgb{};
+#ifdef FOUR_SEASONS
+    constexpr float pool=0;
+#else
     float pool=ramp(0,182,g.get(marsh));
+#endif
     if(depth<.85f||pool>0){
         float rel=g.get(span),grade=g.get(slope),kind=g.get(shape);
         float flank=band(texture,x,y);
         float rough=flank+.13f*clamp(rel+.7f*grade-flank,-45.f,45.f)
                     +80*w+66*ridge+min(70.f,.28f*range);
         float rocky=ramp(147,364,rough);
+#ifdef FOUR_SEASONS
+        float alpine=cover.high;
+#else
         float alpine=ramp(3180,4160,altitude);
+#endif
         float till=ramp(27,31,climate)*ramp(91,102,lon+w*7);
         float wild=ramp(28,143,rough+max(0.f,altitude-520)*.087f+90*large)
                  +ramp(41,48,climate)*.63f;
@@ -244,7 +287,11 @@ inline RGB landscape(int x,int y,float *allocation=nullptr){
         float bare=max(dry,alpine);
         if(bare<1){
             float terrace=noise((x+y*.41f)/372,(y-x*.24f)/181);
+#ifdef FOUR_SEASONS
+            float humid=max(cover.rain,cover.deciduous)*ramp(1700,620,altitude);
+#else
             float humid=max(south,ramp(97,90,lon+5*w));
+#endif
             // Broad, level alluvium supports contiguous smallholdings.
             // Keep the measured slope and relief ahead of decorative noise.
             float nearest=band(settlement,x,y);
@@ -264,11 +311,18 @@ inline RGB landscape(int x,int y,float *allocation=nullptr){
                 if(allocation&&depth<-12&&landform>.85f&&wild<.15f&&bare<.05f&&pool==0)
                     *allocation=crops;
                 if(crops<1){
+#ifdef FOUR_SEASONS
+                    land=plain.pair(GLADE,SAL,cover.deciduous);
+                    float thicket=ramp(.04f,.43f,large*.53f-terrace+pp*.41f+v*.38f);
+                    thicket=max(thicket,max(cover.rain*.94f,cover.conifer));
+                    if(thicket>0)land=join(land,cover.stand(paint,unit(.5f+pp)),thicket);
+#else
                     float tropics=humid*ramp(37,26,climate);
                     land=plain.pair(GLADE,SAL,tropics);
                     // Shelter belts, not a uniform carpet of evergreen trees.
                     float thicket=ramp(.04f,.43f,large*.53f-terrace+pp*.41f+v*.38f);
                     if(thicket>0)land=join(land,paint.pair(WOOD,WILLOW,max(humid,till)),thicket*.84f);
+#endif
                 }
                 if(crops>0){
                     float ripeness=ramp(-.22f,.28f,terrace+.48f*pp+.22f*large);
@@ -290,7 +344,11 @@ inline RGB landscape(int x,int y,float *allocation=nullptr){
                 // the regional ridge and the local shaded face turn down.
                 float gully=ramp(.14f,-.69f,ridge+.42f*face+pp*.63f+v*.45f);
                 float exposed=rocky*(1-.77f*gully*ramp(1430,480,rough));
+#ifdef FOUR_SEASONS
+                if(exposed<1)crag=join(cover.stand(paint,scrub),crag,exposed);
+#else
                 if(exposed<1)crag=join(paint.pair(WOOD,WILLOW,scrub),crag,exposed);
+#endif
                 land=join(land,crag,unit(wild));
             }
         }
@@ -332,7 +390,11 @@ inline RGB landscape(int x,int y,float *allocation=nullptr){
             float outer=34+v*29+pp*31+a*12+b*7-rough*.025f;
             float green=ramp(max(outer,12.f),4,-depth)*ramp(0,7,-depth+2*a)
                         *soil*gap*ramp(488,105,rough)*(1-pool);
+#ifdef FOUR_SEASONS
+            if(green>0)rgb=join(rgb,cover.stand(paint,1)+tint,green*.91f);
+#else
             if(green>0)rgb=join(rgb,paint(WILLOW)+tint,green*.91f);
+#endif
         }
     }
     RGB ground=rgb;
@@ -382,6 +444,9 @@ inline RGB landscape(int x,int y,float *allocation=nullptr){
         }
     }
     if(pool>0)rgb=mix(rgb,ground*.94f+RGB{0,6,6},pool*(.83f+.12f*a));
+#ifdef FOUR_SEASONS
+    if(year)seasons(year,rgb,paint,cover,depth,lat,altitude,dry,range,snow,large,pp,v,a,grain);
+#else
     for(auto r:pilots){
         int l=x-r.x*16,t=y-r.y*16;
         int border=min(min(l,1535-l),min(t,1023-t));
@@ -390,9 +455,11 @@ inline RGB landscape(int x,int y,float *allocation=nullptr){
             rgb=mix(rgb,pixel(art[r.id],3*(t*1536+l)),f);
         }
     }
+#endif
     return rgb;
 }
 inline U8 channel(float v){return U8(clamp(v+.5f,0.f,255.f));}
+#ifndef FOUR_SEASONS
 void tile(int n){
     int i=n%12,j=n/12;
     vector<U8> bytes((TW+2)*(TH+2)*3);
@@ -428,3 +495,4 @@ int main(int argc,char** argv){
     });
     for(auto &t:threads)t.join();
 }
+#endif

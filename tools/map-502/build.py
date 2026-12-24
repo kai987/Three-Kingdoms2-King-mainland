@@ -235,14 +235,30 @@ def crossings(doc,graph):
     return dict(retired=unused,unmatched=new)
 
 
+def verified_graph():
+    """Only symbol placement metadata may differ from the 5.04 network."""
+    raw=game.read_bytes()
+    baseline=(survey/game.name).read_bytes()
+    def decode(source):
+        return json.loads(source.split(b'GameGISData=')[1].strip()[:-1])
+    if raw==baseline:
+        return '5.04',decode(raw)
+    assert raw==Path('build/m506/map-gis-data.js').read_bytes()
+    graph,ref=decode(raw),decode(baseline)
+    for k,e in graph['dates'].items():
+        for town,record in e['sites'].items():
+            ref['dates'][k]['sites'][town][3]=record[3]
+    assert ref==graph
+    return '5.06',graph
+
+
 def build():
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    assert game.read_bytes()==(survey/game.name).read_bytes()
-    graph=json.loads(game.read_text().split('GameGISData=')[1].strip()[:-1])
+    version,graph=verified_graph()
     factor,faces=banks()
-    info=dict(version='5.04',ratio=factor,water=digest(survey/'water.raw'),
+    info=dict(version=version,ratio=factor,water=digest(survey/'water.raw'),
               game=digest(game),overview=digest(Path('game/assets/map-426/world.webp')))
     hydro(info,faces)
     full=read(world/'world.json')

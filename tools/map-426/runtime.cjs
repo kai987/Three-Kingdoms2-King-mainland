@@ -41,7 +41,10 @@ assert.equal(voyages.size,324);
 console.log('30 openings including all possible works and discoveries. Directed land checks',legs,'water checks',journeys,'unique voyages',voyages.size);
 (async()=>{
  const dir='game/assets/map-426/';
- const dimensions={normal:[464,304],large:[576,432],giant:[672,496],outpost:[512,368],world:[5616,5400]};
+ const square=require('node:fs').readFileSync('game/map-gis-data.js','utf8').split('\n',1)[0].includes('map-506/centres.py');
+ const dimensions=square?{normal:[384,384],large:[480,480],giant:[576,576],outpost:[288,288]}:
+  {normal:[464,304],large:[576,432],giant:[672,496],outpost:[512,368]};
+ dimensions.world=[5616,5400];
  for(let x=0;x<12;x++)for(let y=0;y<12;y++)dimensions['eqc-'+x+'-'+y]=[2498,2402];
  for(const [name,expected]of Object.entries(dimensions)){
   const file=sharp(dir+name+'.webp'),m=await file.metadata();

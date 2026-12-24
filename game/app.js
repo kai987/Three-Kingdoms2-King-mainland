@@ -1697,6 +1697,7 @@ function renderMap(){
  const capitals=new Set(factions.map(f=>f.city));
  const markers=chart?.markers?.(active,cityPoint,cityProfiles);
  const markerPoint=markers?.point||cityPoint;
+ const centres=chart?.gis?new Map():null;
  const castles=active.map(c=>{
   const [ax,ay]=cityPoint(c),[x,y]=markerPoint(c);
   const owner=owners[c.id]||'neutral';
@@ -1710,24 +1711,26 @@ function renderMap(){
    ?`<path d="M${x-9},${y} L${x},${y-9} L${x+9},${y} L${x},${y+9} Z" fill="#102824" fill-opacity=".75" stroke="#fff" stroke-width="2" stroke-dasharray="4 2"/>`
    :castleSprite(factionCastleColors(owner),position,tier,globalThis.GameMapLandscape?.standard?.(factionsById.get(owner),date)||factionsById.get(owner)?.captain,outpost?[0,0]:[x,y]);
   const pigment=globalThis.GameMapLandscape?.pigment(owner,mapColor(owner));
-  const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(0.75)">${layers}</g>`:layers;
+  const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(${landscape?.outpostScale?.(!!centres)??.75})">${layers}</g>`:layers;
   const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}"${capitals.has(c.id)?' data-capital=""':''}>${seal}</g>`:seal;
-  const [left,top,w,h]=globalThis.GameMapLandscape?.frame(tier,x,y)??[x-20,y-11,40,30];
+  const [left,top,w,h]=globalThis.GameMapLandscape?.frame(tier,x,y,!!centres)??[x-20,y-11,40,30];
   const iconScale=globalThis.GameMapRegistration?.iconScale?.(c.id)??1;
   const [sx,sy,shoreScale]=chart?.gis?.inland(c.id,tier)||[0,0,1];
+  const cx=x+sx,cy=y+sy;
+  centres?.set(c.id,[cx,cy]);
   const poly=(markers||chart)?.hitPolygon?.(c.id,activeIds);
-  const offset=x===ax&&y===ay?'':` transform="translate(${x-ax} ${y-ay})"`;
+  const offset=cx===ax&&cy===ay?'':` transform="translate(${cx-ax} ${cy-ay})"`;
   const clip=poly?`<defs><clipPath id="hit-${c.id}"><polygon points="${poly}"/></clipPath></defs>`:'';
   const limit=poly?` clip-path="url(#hit-${c.id})"`:'';
-  const fit=iconScale===1?'':` transform="translate(${x+sx} ${y+sy}) scale(${iconScale}) translate(${-x} ${-y})"`;
+  const fit=iconScale===1&&!sx&&!sy?'':` transform="translate(${cx} ${cy}) scale(${iconScale}) translate(${-x} ${-y})"`;
   const wallFit=(landscape?.wallFit?.(tier,markers?.spacing?.get(c.id))??1)*shoreScale;
-  const pivot=pigment?` class="fort-pivot" transform-origin="${x} ${y}" data-fort-fit="${wallFit} ${landscape.flagScale?.(iconScale,true)??.48} ${landscape.flagScale?.(iconScale,false)??1} ${landscape.miniature(tier,markers?.spacing?.get(c.id))}"`:'';
+  const pivot=pigment?` class="fort-pivot" transform-origin="${x} ${y}" data-fort-fit="${wallFit} ${landscape.flagScale?.(iconScale,true)??.48} ${landscape.flagScale?.(iconScale,false)??1} ${landscape.miniature(tier,markers?.spacing?.get(c.id),!!centres)}"`:'';
   const actionable=mapAction?.targets.includes(c.id);
   const seat=chart?.seat?.(c.id);
   const alias=seat&&aliases?.[c.id]&&['danyang','yingchuan'].includes(c.id)?
    ' · '+locationText('戰役名','シナリオ名')+' '+seatName(c.id):'';
   const title=escapeHtml(mapCityName(c.id)+(seat?' · '+seat:'')+alias);
-  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-road-town="${ax} ${ay} ${x} ${y}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${alias?title:escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${title} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
+  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-road-town="${ax} ${ay} ${cx} ${cy}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${alias?title:escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${title} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
  }).join('');
  const registeredPath=(points,options)=>{
   const d=landMapPath(points,options);
@@ -1773,7 +1776,7 @@ function renderMap(){
   return part.mode==='sea'?`<path class="coastal-lane${discovered?' discovered-lane':''}" d="${d}" data-coastal-route="${r.from}-${r.to}" data-sea-route="${escapeHtml(r.id||r.from+'-'+r.to)}"${discovered?' data-discovered-route="'+escapeHtml(r.id||r.from+'-'+r.to)+'"':''}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
  const riverLines=preview?.river_routes||view.catalog.river_routes||[];
- const survey=chart?.gis?.scene({activeIds,seaRoutes,riverLines:riverLines.filter(roadAvailable),discoveredIds});
+ const survey=chart?.gis?.scene({activeIds,centres,seaRoutes,riverLines:riverLines.filter(roadAvailable),discoveredIds});
  const canalWater=globalThis.GameCanals?.layer(riverLines,date,smoothMapPath)||'';
  const navigableRivers=chart?.gis?'':riverLines.filter(r=>roadAvailable(r)&&activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>(r.draw||[]).map((part,index)=>{
   if(docks&&part.mode==='land'){

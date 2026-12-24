@@ -1,0 +1,43 @@
+5890 dated registrations, previous inland offsets 4513 city terminals 22986 unattached 0
+30 openings including all possible works and discoveries. Directed land checks 19756 water checks 16564 unique voyages 324
+Decoded 149 WebPs, 16 px/unit, 29952 x 28800 plus gutters, fort sizes and alpha OK
+116 liaoxi yuyang 4.625 2.500
+170 youbeiping liaoxi 4.625 2.500
+174 yuyang liucheng 5.235 4.161
+483 hanzhong jingzhao 4.533,5.145 dry
+All 30 calendars, other 565 roads, ferry links, shipping and 241 fixed road beds verified
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+Harbour overlays, dates, projections, relay and cache reuse verified
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+Map 3.2: stable reverse curves, fork and bridge anchors, one scan per layer, density and gate orientation passed
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+Owned shoreline, hole, detached island, neutral land, redraw and ownership change passed
+{
+  "visits": 4111,
+  "land": 3097432,
+  "guided": 2430572,
+  "before": 1785739,
+  "after": 2242912,
+  "changed": 3995
+}
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts
+46 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+..
+----------------------------------------------------------------------
+Ran 2 tests in 1.588s
+
+OK
+outpost 18 18 288 288 centred at 16 px/unit
+normal 24 24 384 384 centred at 16 px/unit
+large 30 30 480 480 centred at 16 px/unit
+giant 36 36 576 576 centred at 16 px/unit

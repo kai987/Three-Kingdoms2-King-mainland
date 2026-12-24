@@ -1,0 +1,19 @@
+762 unique approaches on land. Only artwork offsets/scales changed.
+Dates 30, unchanged seats 5890 road activations 13526 unpaired []
+Unchanged ports 145 voyages 324 paths 328 permanent wet 316
+Ziwu length 89.38097389323673 -> 80.9784070320765 Han crossings 2 -> 0
+569 roads, changed wet spans on 286 roads, 522 intervals, 3 ferries. All other centerlines fixed.
+32 source courses, 1952 design widths, max abs error 5.000000058430487e-08
+Counter({'event port': 12, 'event': 10, 'existing protected bank': 3, 'future entrance': 2})
+autumn
+144 tiles. 264 raw seams identical. Unique disjoint 128px blocks: 49248
+WebP bleed mean / worst edge MAE 2.697356060606061 4.6695
+spring
+144 tiles. 264 raw seams identical. Unique disjoint 128px blocks: 49248
+WebP bleed mean / worst edge MAE 2.6674257575757574 4.5224
+summer
+144 tiles. 264 raw seams identical. Unique disjoint 128px blocks: 49248
+WebP bleed mean / worst edge MAE 2.60234696969697 4.4241
+winter
+144 tiles. 264 raw seams identical. Unique disjoint 128px blocks: 49248
+WebP bleed mean / worst edge MAE 2.53431553030303 4.2519

@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import rasterio
 from shapely.geometry import shape
-from build import digest, game, old, wet, art, national, world, survey
+from build import verified_graph, digest, game, old, wet, art, national, world, survey
 
 out=Path(sys.argv[1])
 def load(p):
@@ -18,8 +18,8 @@ info=load(out/'survey.json')
 assert info['game']==digest(game) and info['water']==digest(survey/'water.raw')
 assert info['overview']==digest(Path('game/assets/map-426/world.webp'))
 assert info['ratio']==1.5
-assert game.read_bytes()==(survey/game.name).read_bytes()
-data=json.loads(game.read_text().split('GameGISData=')[1].strip()[:-1])
+version,data=verified_graph()
+assert version==info['version']
 d=load(out/'world.json')
 assert len(d['tiles'])==48
 grid=np.where(old==2,2,wet)

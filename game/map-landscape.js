@@ -53,6 +53,7 @@
  // One texture per tier, reused by the map, cover, ledger and legend.
  // A small gate behind its opaque centre keeps the marker legible while loading.
  const towns={normal:[29,19],large:[36,27],giant:[42,31],outpost:[32,23]};
+ const gisTowns={normal:[24,24],large:[30,30],giant:[36,36],outpost:[18,18]};
  const fortHash=root?.document?.currentScript?.getAttribute('data-forts');
  const fortSuffix=/^[a-f0-9]{64}$/i.test(fortHash||'')?'?v='+fortHash:'';
  const marineStamp=root?.document?.currentScript?.getAttribute('data-marine');
@@ -71,17 +72,17 @@
    <stop offset=".69" stop-color="#bfdae5" stop-opacity=".04"/>
    <stop offset="1" stop-color="#cee2ec" stop-opacity="0"/>
   </linearGradient>`;
- const paintings=Object.entries(towns).map(([key,[w,h]])=>{
-  const src=asset('fort-'+key+'.webp',fortSuffix);
+ const paintings=(gis=false)=>Object.entries(gis?gisTowns:towns).map(([key,[w,h]])=>{
+  const src=gis?asset('426/'+key+'.webp',gisSuffix):asset('fort-'+key+'.webp',fortSuffix);
   return `<g id="fort-${key}">
    <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
-   <image class="fort-art" x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
+   <image class="fort-art"${gis?' transform="rotate(5)"':''} x="${-w/2}" y="${(gis?0:1)-h/2}" width="${w}" height="${h}" href="${src}"/>
   </g>`;
  }).join('');
  // A lance, a red knot and a gold-edged field with trailing silk.
  // All three views reuse the same cloth. Only the commander's seal varies.
  const cloth='M5.7-25.5C11-27.4 15.5-23.4 21-24.7L20.3-9.3C14.8-8 11-12.1 5.7-10Z';
- const castles=`${earth}${paintings}
+ const standards=`
  <g id="castle-outline-pixels" shape-rendering="geometricPrecision" stroke="#361d10" stroke-linejoin="round">
   <path d="M5-4V-28" stroke-width="2.2"/><path d="M5-4V-28" stroke="#efbf69" stroke-width="1"/>
   <path d="M5-32.2L6.55-28.5 5-27 3.45-28.5Z" fill="#ffdf85" stroke-width=".7"/>
@@ -124,13 +125,16 @@
   const limit={normal:.87,large:.93,giant:.98}[tier];
   return limit?limit*Math.min(1,Math.max(.85,.55+.45*spacing)):1;
  }
- function miniature(tier,spacing=1){
+ function miniature(tier,spacing=1,gis=false){
+  if(gis&&tier==='outpost')return Math.min(.68,.8*spacing);
   return (tier==='giant'?.94:tier==='large'?.86:.8)*spacing;
  }
- function frame(key,x,y){
-  const [w,h]=key==='site'?[18,18]:towns[key];
-  const scale=key==='outpost'?.75:1;
-  return [x-w*scale/2-1,y+(key==='site'?0:scale)-h*scale/2-1,w*scale+2,h*scale+2];
+ // Keep a solitary garrison smaller than even the most crowded town.
+ function outpostScale(gis=false){return gis ? .5 : .75;}
+ function frame(key,x,y,gis=false){
+  const [w,h]=key==='site'?[18,18]:(gis?gisTowns:towns)[key];
+  const scale=key==='outpost'?outpostScale(gis):1;
+  return [x-w*scale/2-1,y+(gis||key==='site'?0:scale)-h*scale/2-1,w*scale+2,h*scale+2];
  }
 
  // Only observed effects are mapped. A risk, a past receipt and a future
@@ -688,8 +692,9 @@
  }
  // The painted plan is symmetric about its gate. Project both sides
  // together into a shallow southwest-facing view, keeping the pin fixed.
- const gisCastles=castles.replaceAll('class="fort-art"','class="fort-art" transform="rotate(5)"').replace(/map-fort-(normal|large|giant|outpost)\.webp(?:\?v=[a-f0-9]+)?/g,'map-426/$1.webp'+gisSuffix);
- const api={gisSuffix,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const castles=earth+paintings()+standards;
+ const gisCastles=earth+paintings(true)+standards;
+ const api={gisSuffix,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,outpostScale,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

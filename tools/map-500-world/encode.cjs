@@ -1,7 +1,7 @@
 // The game codec keeps the 4.26 tile names. The build stamps the whole atlas.
 'use strict';
 const fs=require('node:fs'), sharp=require('sharp'), assert=require('node:assert/strict');
-const b='build/m50w/', out=b+'tiles/';
+const b='build/m50w/';
 const raw={width:2498,height:2402,channels:3};
 const palette=['jiangling','mobei','ganges','water','crags','desert','fields','forest','snow','karst'];
 async function prepare(){
@@ -12,7 +12,8 @@ async function prepare(){
   fs.writeFileSync(b+i+'.rgb',data);
  }
 }
-async function encode(){
+async function encode(b="build/m50w/"){
+ const out=b+"tiles/";
  const panels=[];
  let n=0;
  sharp.concurrency(2);
@@ -29,4 +30,5 @@ async function encode(){
  await sharp({create:{width:5616,height:5400,channels:3,background:'#173837'}})
    .composite(panels).webp({quality:89,effort:4}).toFile(out+'world.webp');
 }
-(process.argv[2]==='prepare'?prepare():encode()).catch(e=>{console.error(e);process.exitCode=1});
+module.exports={encode};
+if(require.main===module)(process.argv[2]==='prepare'?prepare():encode()).catch(e=>{console.error(e);process.exitCode=1});
