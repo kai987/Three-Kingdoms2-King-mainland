@@ -360,8 +360,12 @@ test('pixel loading cover animates, plays the original title and waits for Start
   expect(opacity).toEqual([0,0.5,1]);
   await expect(cover.locator('.loading-cover-scenario')).toHaveText('184年・黃巾起義');
   await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(cover.locator('.history-slide')).toHaveCount(0);
-  await expect(cover.locator('.loading-cover-scenario')).toContainText('張角');
+  // Reducing motion cancels the transition, keeping the current painting and its caption.
+  await expect(cover).toHaveAttribute('data-motion','still');
+  await expect(cover.locator('.history-slide')).toHaveCount(1);
+  await expect(second).toHaveAttribute('src',/\/184-02\.webp$/);
+  await expect(second).toHaveCSS('animation-name','none');
+  await expect(cover.locator('.loading-cover-scenario')).toHaveText('184年・黃巾起義');
   await page.emulateMedia({reducedMotion:'no-preference'});
   await expect(cover.locator('.loading-cover-march')).toHaveCount(0);
   await page.screenshot({path:testInfo.outputPath('zhang-jiao.png')});
@@ -462,7 +466,7 @@ test('pixel loading cover animates, plays the original title and waits for Start
   await expect.poll(()=>page.evaluate(()=>window.GameMapTerrain?.controller?.active)).toBe(true);
   const actualGeography=await sourceMap.evaluate(mapSignature);
   const painted=actualGeography.terrain.map(row=>row.href);
-  expect(painted.filter(href=>/\/assets\/map-426\/world\.webp\?v=[a-f0-9]{64}$/.test(href))).toHaveLength(1);
+  expect(painted.filter(href=>/\/assets\/map-426\/expanded\.webp\?v=[a-f0-9]{64}$/.test(href))).toHaveLength(1);
   for(const tier of ['normal','large','giant','outpost']){
    expect(painted.filter(href=>new RegExp('/assets/map-426/'+tier+'[.]webp[?]v=[a-f0-9]{64}$').test(href))).toHaveLength(1);
   }
@@ -526,6 +530,10 @@ test('pixel loading cover animates, plays the original title and waits for Start
   await expect(cover).toBeVisible();await expect(cover).toHaveAttribute('data-phase','ready');
   await expect(start).toHaveText('ゲーム開始');await expect(start).toBeEnabled();
   await page.screenshot({path:testInfo.outputPath('loading-cover-ready-ja.png'),fullPage:false});
+  // Pin the classic 184 opening for the keyboard assertion. On a slow boot
+  // the captioned carousel can already be several chapters ahead.
+  await page.locator('#cover-switch').click();
+  await expect(cover).toHaveAttribute('data-cover','classic');
   await start.focus();await page.keyboard.press('Enter');await expect(cover).toBeHidden();
   await expect(page.locator('#scenario')).toHaveValue('mainland184-02');await expect(page.locator('#allocate')).toHaveCount(0);
   expect(await page.evaluate(async()=>{const response=await fetch('/api/state');const value=await response.json();return(value.view||value).game;})).toBeNull();
@@ -1025,7 +1033,8 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  // Check the new default first. The channel samples below use campaign projection coordinates.
  await expect(page.locator('#world-map #map-landscape')).toHaveAttribute('data-season','autumn');
  await expect(page.locator('#world-map #map-landscape > image')).toHaveCount(0);
- await expect(page.locator('#world-map > image').first()).toHaveAttribute('href',/map-426\/world[.]webp[?]v=[a-f0-9]{64}$/);
+ await expect(page.locator('#world-map')).toHaveAttribute('data-rim','510');
+ await expect(page.locator('#world-map > image').first()).toHaveAttribute('href',/map-426\/expanded[.]webp[?]v=[a-f0-9]{64}$/);
  const wash=page.locator('#map-realm-colour');
  await expect(wash).toHaveAttribute('aria-pressed','true');
  const tint=page.locator('#realm-areas .realm-tints');
@@ -1065,10 +1074,19 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  await expect(map.locator('#map-landscape > image')).toHaveCount(0);
  await expect(map.locator('.city-tablet').first()).toBeVisible();
  await expect(map.locator('.map-fort').first()).toBeVisible();
- const fortArt=await map.locator('image.fort-art').evaluateAll(nodes=>Promise.all(nodes.map(async node=>{
+ const allArt=await map.locator('image.fort-art').evaluateAll(nodes=>Promise.all(nodes.map(async node=>{
   const img=new Image();img.src=node.getAttribute('href');await img.decode();
   return {src:img.src,width:img.naturalWidth,filter:getComputedStyle(node).imageRendering};
  })));
+ const fortArt=allArt.filter(f=>!f.src.includes('/assets/regional/'));
+ const regional=allArt.filter(f=>f.src.includes('/assets/regional/'));
+ expect(regional.filter(f=>f.src.includes('/town-'))).toHaveLength(20);
+ expect(regional.filter(f=>f.src.includes('/port-'))).toHaveLength(7);
+ expect(new Set(regional.map(f=>f.src)).size).toBe(27);
+ for(const icon of regional){
+  expect(icon.width).toBeGreaterThanOrEqual(192);
+  expect(icon.filter).toBe('auto');
+ }
  expect(fortArt).toHaveLength(4);
  for(const fort of fortArt){
   expect(fort.src).toMatch(/\/assets\/map-fort-(normal|large|giant|outpost)\.webp\?v=[a-f0-9]{64}$/);
@@ -1141,14 +1159,15 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   if(!(fit>0&&fit<=1))throw Error('invalid wall scale '+hit.dataset.city);
   const dx=(outline.width-2*scale)*(1-fit)/2,dy=(outline.height-2*scale)*(1-fit)/2;
   const topShift=scale*(1-fit);
-  return [hit.dataset.city,hit.querySelector('.map-fort').dataset.tier,
+  return [hit.dataset.city,hit.querySelector('.map-fort').dataset.tier,image.getAttribute('href').startsWith('#town-'),
    hit.querySelector('.city-hit-area').getBBox().width,hit.querySelector('.city-outline').getBBox().width,
    [castle.left-outline.left-dx,castle.top-outline.top-dy+topShift,
     outline.right-castle.right-dx,outline.bottom-castle.bottom-dy-topShift].map(n=>n/scale)];
  }).filter(Boolean));
- for(const [id,tier,hit,width,gaps] of geometry){
+ for(const [id,tier,regional,hit,width,gaps] of geometry){
   expect(hit,id).toBe(42);
-  expect(width,id).toBe({giant:44,large:38,normal:31,outpost:26}[tier]);
+  const widths=regional?{giant:38,large:32,normal:26,outpost:15.5}:{giant:44,large:38,normal:31,outpost:26};
+  expect(width,id).toBe(widths[tier]);
   for(const gap of gaps)expect(Math.abs(gap-1),id).toBeLessThan(.1);
  }
  for(const[name,box]of [
@@ -1410,7 +1429,9 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  await expect(map).toHaveAttribute('data-gis','426');
  await expect(map.locator('use.road-line[href="#gis-roads"]')).toHaveCount(1);
  await expect(map.locator('#gis-roads')).toHaveAttribute('vector-effect','non-scaling-stroke');
- await expect(map.locator('use.road-line[href="#gis-roads"]')).toHaveCSS('stroke-width','1.25px');
+ // The larger northern/western extent falls below the small-ink threshold on a phone.
+ await expect(map).toHaveAttribute('data-ink',testInfo.project.use.hasTouch?'small':'normal');
+ await expect(map.locator('use.road-line[href="#gis-roads"]')).toHaveCSS('stroke-width',testInfo.project.use.hasTouch?'1px':'1.25px');
  await page.locator('#map-projection').click();
  const lines=await map.evaluate(svg=>['[data-road-tier=trunk]','[data-regional-road]','[data-access-road]','[data-road]'].map(group=>{
   const path=svg.querySelector(group+' .road-line');
@@ -1728,7 +1749,7 @@ test('Map 2.1 realm boundaries, capitals and visibility share the campaign camer
 
 test('Map 2.0 switches live topics without resetting the camera or changing saves',async({page},testInfo)=>{
  const terrain=[];
- page.on('response',response=>{if(response.url().includes('/assets/map-426/world.webp'))terrain.push(response.url());});
+ page.on('response',response=>{if(response.url().includes('/assets/map-426/expanded.webp'))terrain.push(response.url());});
  await openBeltEarthquake(page,'63996',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page),city=original.state.cities.wuwei;
@@ -3551,16 +3572,14 @@ test('a stale local API menu warns without restarting or changing its campaign',
 });
 
 async function expectPortraitVariant(page,image,personId,thumbnail=false){
- const variant=thumbnail?'thumb':'white',extension=thumbnail?'webp':'png';
- // Browser workers only receive the verified release. Check the shipped
- // person index and require the matching resource to decode at its real size.
- const side=await page.evaluate(id=>window.CourtRulers[id],personId);
+ const [side,native]=await page.evaluate(id=>[window.CourtRulers[id],window.OfficerPaintings[id]],personId);
  if(personId==='san14-candidate-0521')expect(side).toBe(881);
  if(personId==='san14-candidate-0952')expect(side).toBe(718);
- const relative=side?'assets/court/rulers/'+(thumbnail?'thumb/':'')+personId+'.webp':
-  'assets/portraits/'+variant+'/'+personId+'.'+extension;
+ const relative=(side?'assets/court/rulers/':'assets/officers/')+personId+'.webp';
  const path=new URL(relative,page.url()).pathname;
- const size=side?(thumbnail?[176,176]:[side,side]):(thumbnail?[128,160]:[512,640]);
+ const size=[side||native,side||native];
+ expect(size[0]).toBeGreaterThanOrEqual(160);
+ expect(await image.evaluate(node=>node.hasAttribute('data-face-crop'))).toBe(thumbnail);
  await image.scrollIntoViewIfNeeded();
  await expect.poll(()=>image.evaluate(node=>node.complete&&node.currentSrc
   ?[new URL(node.currentSrc).pathname,node.naturalWidth,node.naturalHeight]:null))
@@ -6050,7 +6069,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(seats).toHaveCount(142);
  await page.locator('input[name=faction][value=wei]').check();
  await toggle.check();
- await expect(seats).toHaveCount(196);
+ await expect(seats).toHaveCount(210);
  const search=page.locator('#faction-search');
  await search.fill('no_such_realm');
  await expect(page.locator('#begin')).toBeDisabled();
@@ -6063,19 +6082,19 @@ test('World campaign toggles districts, includes foreign routes and restores the
  expect(new URL(await ruler.getAttribute('src'),page.url()).pathname).toMatch(/\/assets\/court\/rulers\/world-buyeo-chief\.webp$/);
  await search.fill('鮮卑');
  await expect(page.locator('#begin')).toBeEnabled();
- await expect(page.locator('.faction-choice:visible')).toHaveCount(1);
+ await expect(page.locator('.faction-choice:visible')).toHaveCount(2);
+ await expect(page.locator('input[name=faction][value=realm_zhangbei]')).toBeVisible();
  await page.locator('input[name=faction][value=realm_danhan]').check();
  await expect(page.locator('[data-city="east_xianbei"].city-hit')).toHaveAttribute('data-owner','realm_danhan');
  await search.fill('');
  await page.locator('input[name=faction][value=wei]').check();
- // Same-tier sprites share dimensions before the shoreline fit. Test
- // each real transform as well as the normalised widths (including islands).
+ // Square GIS art encodes settlement tiers. The town scale is uniform across all sites.
  const {sizes,scales}=await seats.evaluateAll(nodes=>{
   const widths={},scales=new Set();
   const camera=nodes[0].ownerSVGElement.getScreenCTM().a;
   for(const node of nodes){
    const box=node.querySelector('.city-outline'),tier=node.querySelector('.map-fort')?.dataset.tier;
-   const k=GameMapRegistration.iconScale(node.dataset.city);
+   const k=GameMapRegistration.iconScale(tier);
    if(Math.abs(box.closest('.fort-pivot').parentNode.getScreenCTM().a/camera-k)>.0001)throw Error('fort scale '+node.dataset.city);
    const wall=node.querySelector('.fort-walls');
    if(wall){
@@ -6090,10 +6109,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
   const sizes=Object.fromEntries(Object.entries(widths).map(([k,v])=>[k,[...v].map(Number)]));
   return {sizes,scales:[...scales]};
  });
- expect(Math.max(...scales)).toBeLessThanOrEqual(.52);
- expect(Math.max(...scales)).toBeGreaterThan(.48);
- expect(Math.min(...scales)).toBeGreaterThan(0);
- expect(scales.length).toBeGreaterThan(1);
+ expect(scales).toEqual([.375]);
  for(const widths of Object.values(sizes))expect(Math.max(...widths)-Math.min(...widths)).toBeLessThan(.02);
  expect(sizes.giant[0]).toBeGreaterThan(sizes.large[0]);expect(sizes.large[0]).toBeGreaterThan(sizes.normal[0]);
  await expect(page.locator('#map-projection')).toBeHidden();
@@ -6102,7 +6118,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('[data-city="saro"].city-hit')).toHaveAttribute('data-owner','realm_saro');
  await expect(page.locator('[data-coastal-route="gaya-tsushima"]')).toHaveCount(1);
  await page.locator('#map-districts').click();
- await expect(page.locator('path[data-district]')).toHaveCount(196);
+ await expect(page.locator('path[data-district]')).toHaveCount(210);
  await page.locator('#city-jump').selectOption('shule');
  await expect(page.locator('#district-name')).toContainText('疏勒');
  await page.screenshot({path:testInfo.outputPath('shule.png')});
@@ -6113,9 +6129,11 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('input[name=faction][value=wei]')).toBeChecked();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- await expect(seats).toHaveCount(196);
+ await expect(seats).toHaveCount(210);
  const saved=await tacticalSave(page);
  expect(saved.state.cities.yamatai.owner).toBe('realm_yamatai');
+ expect(saved.state.cities.zhangbei.owner).toBe('realm_zhangbei');
+ expect(saved.state.cities.balkh.owner).toBe('realm_taxila');
  expect(saved.state.cities.anuradhapura.owner).toBe('realm_anuradhapura');
  expect(saved.state.cities.east_xianbei.owner).toBe(saved.state.cities.danhan.owner);
  await page.locator('#map-topics [data-topic=people]').click();
@@ -6130,7 +6148,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await page.locator('#load').click();
  await page.locator('#save-file').setInputFiles({name:'world.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});
  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
- await expect(seats).toHaveCount(196);
+ await expect(seats).toHaveCount(210);
  expect((await tacticalSave(page)).catalog_sha256).toBe(saved.catalog_sha256);
  await tacticalDismiss(page);
  await page.locator('#main-menu').click();

@@ -47,27 +47,29 @@ for(const file of files){
   let calls=0;
   const draw=list=>chart.markers(list,c=>{calls++;return chart.position(c)},scene.city_profiles);
   const frame=draw(active);
-  assert.equal(calls,active.length);
+  assert.equal(calls,0,'registered positions avoid a redundant density pass');
   T.select({...scene,year:scene.start_year+1,owners:{}});
   assert.equal(chart,GameMapRegistration);
   const subset=draw(active.slice(1));
-  assert.equal(calls,2*active.length-1);
+  assert.equal(calls,0);
   for(const c of active){
    const p=frame.point(c),id=c.id,k=chart.iconScale(id);
    if(c!==active[0])assert.equal(p,subset.point(c));
    assert(hitContains(...p,frame.hitPolygon(id,ids)),id+' centre lost to neighbour');
-   assert(k>0&&k<=.52);
+   assert.equal(k,.52);
    assert(Math.abs(k*A.flagScale(k,true)-.395)<1e-6);
    assert(Math.abs(k*A.flagScale(k,false)-.805)<1e-6);
    if(wide){
     eqc[id]=p;
     const fit=GameFortSites[id+':'+chart.position(c).join(',')];
-    assert.deepEqual([...p,k],fit);
+    assert.deepEqual(p,fit.slice(0,2));
+    assert(fit[2]>0&&fit[2]<=.52,'legacy survey scale still present');
    }else{
     const q=E.fromBase(p);
     assert(Math.hypot(q[0]-eqc[id][0],q[1]-eqc[id][1])<.005,id+' changes bank');
    }
   }
+  assert.equal(calls,0,'registered points should not need a fallback');
   assert.equal(reads,all.length+(wide?all.length:0),'site rescanned');
   if(wide&&chart.epoch===20810){
    assert(eqc.lean[1]>383&&eqc.badong[1]<566&&eqc.jiangxia[1]>584);

@@ -9,6 +9,7 @@ import test_remake_historical_campaigns as fixtures
 from remake import history_arc as arc, historical_campaigns as campaigns
 from remake.errors import GameError
 from remake.session import CampaignSession
+from remake.world_campaign import RIM
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT/'game/data/supplements/279-11.json'
@@ -114,7 +115,9 @@ class JinOpening(unittest.TestCase):
                 session = CampaignSession([CATALOG],record_journal=False)
                 session.command('new', dict(faction=side, full_world=True, seed=2026), 0)
                 game = session.game
-                self.assertEqual(len(game.state.cities), 213)
+                self.assertEqual(len(game.state.cities.keys() - RIM), 213)
+                self.assertEqual(len(RIM), 14)
+                self.assertTrue(RIM <= game.state.cities.keys())
                 self.assertFalse(arc.view(game,game.state))
                 game.command('observe_turn' if side=='observer' else 'end_turn', {}, game.revision)
                 saved = self.base.resume(game)

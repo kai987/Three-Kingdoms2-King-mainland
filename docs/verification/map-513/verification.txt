@@ -1,0 +1,48 @@
+node tools/map-513/deliver.cjs --check
+unique outputs 416 variants 5 detail min/median/max 1.619 3.586 9.329
+inspect [
+  [ 32, 16.56, 4.382 ],
+  [ 46, 15.49, 5.29 ],
+  [ 55, 19.01, 4.114 ],
+  [ 68, 16, 4.344 ],
+  [ 137, 16.9, 3.062 ]
+]
+gallery 208 unmatched 0
+node tools/map-513/check-build.cjs
+429 web assets match the assembled game and recorded covers
+portrait, opening and loading regression
+4 rulers, 5 sizes, 31 dated renders, 31 faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+208 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+30 openings 62 dated identities 6 imperial
+30 openings, 76 selectable + 1 scheduled + 45 world rulers. 122/122 identity matches, 244 unique decoded images, 610/610 view bindings, fallback OK.
+python3 -B -m unittest discover -s tests -p test_remake_web_build.py
+.................................
+----------------------------------------------------------------------
+Ran 33 tests in 30.398s
+
+OK
+node tools/map-513/live.cjs
+desktop gallery OK
+desktop 208-10 wei san14-candidate-0521.webp 881
+desktop 196-06 yuan_shu san14-candidate-0032.webp 408
+desktop 198-03 yuan_shu imperial/san14-candidate-0032.webp 1254
+desktop 219-07 shu san14-candidate-0952.webp 718
+desktop 221-07 shu imperial/san14-candidate-0952.webp 1254
+desktop 227-02 wu san14-candidate-0553.webp 718
+desktop 234-02 wu imperial/san14-candidate-0553.webp 1254
+desktop 235-01 wu imperial/san14-candidate-0553.webp 1254
+desktop 208 ordered cover entries
+desktop live [["imperial/thumb/san14-candidate-0952.webp",176],["imperial/san14-candidate-0952.webp",1254],["imperial/san14-candidate-0952.webp",1254]]
+mobile gallery OK
+mobile 208-10 wei san14-candidate-0521.webp 881
+mobile 196-06 yuan_shu san14-candidate-0032.webp 408
+mobile 198-03 yuan_shu imperial/san14-candidate-0032.webp 1254
+mobile 219-07 shu san14-candidate-0952.webp 718
+mobile 221-07 shu imperial/san14-candidate-0952.webp 1254
+mobile 227-02 wu san14-candidate-0553.webp 718
+mobile 234-02 wu imperial/san14-candidate-0553.webp 1254
+mobile 235-01 wu imperial/san14-candidate-0553.webp 1254
+mobile 208 ordered cover entries
+mobile live [["imperial/thumb/san14-candidate-0952.webp",176],["imperial/san14-candidate-0952.webp",1254],["imperial/san14-candidate-0952.webp",1254]]

@@ -857,7 +857,11 @@ class CoordinationTests(TestCase):
         city.grain = 1700
         rows = [dict(city=city.id, army=59, route_day=6, reserved=600),
                 dict(city=city.id, army=60, route_day=8, reserved=300)]
-        with patch.object(staging_supply, 'active', side_effect=lambda _state: iter(rows)):
+        def bookings(_state, *, city):
+            self.assertEqual(city, 'jiangxia')
+            return (row for row in rows if row['city'] == city)
+
+        with patch.object(staging_supply, 'active', side_effect=bookings):
             stock = staging_supply.available(state, city, army=59)
             self.assertEqual(stock, 1400)
             self.assertEqual(staging_supply.refill_budget(game, state, city, 59, 6, stock, {city.id: 700}),

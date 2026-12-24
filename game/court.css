@@ -12,13 +12,13 @@
 }
 @font-face{
  font-family:"Court Inscription";
- src:url("assets/court-inscription.woff") format("woff");
+ src:url("assets/court-inscription.woff?v=9f1c157d795fa564cc37d49a6313adef2de3a2900a1f390fa8b368c7523e394e") format("woff");
  font-display:swap
 }
 /* The companion file only supplies characters absent from the approved plates. */
 @font-face{
  font-family:"Court Inscription Text";
- src:url("assets/court-inscription-text.woff2") format("woff2");
+ src:url("assets/court-inscription-text.woff2?v=763c8faa630f3df14dde68fcd768b312be998dd9a7ad647abe0d4d243a5653f0") format("woff2");
  font-display:swap
 }
 @font-face{
@@ -135,7 +135,7 @@ body #notice.error:not(:empty){color:#871c14}
 #title-credits{--x:100%;--y:100%;--symbol:100%}
 
 #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
-#game-loading-cover #title-actions button:is(:hover,:focus-visible),
+#game-loading-cover #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]),
 body #inspector.setup-menu>.actions #begin,body #inspector #end-turn,body #inspector .city-command-tabs button[aria-selected=true]{
  background:var(--leaf);color:#201605;border:1px solid #e4bf72;outline:1px solid #5d3914;outline-offset:-4px;
  box-shadow:inset 0 0 8px #75431980,0 2px 7px #0004;text-shadow:0 1px #f7e2ac
@@ -162,7 +162,23 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
  padding:10px;min-width:0;min-height:0;gap:10px;scrollbar-color:#a98a52 #031e1c;scrollbar-width:thin;
 }
 .court-scroll{display:flex;flex-direction:column}
-.court-chapters{display:flex;flex-direction:column;position:relative;overflow:auto;gap:10px;padding:3px;scrollbar-width:thin;flex:1;min-height:0}
+.court-chapters{--heading-height:clamp(24px,1.725vw,34.5px);display:flex;flex-direction:column;position:relative;overflow:auto;gap:10px;padding:3px;scrollbar-width:thin;flex:1;min-height:0}
+/* Narrow layouts use an independently scrollable row for each group. */
+#inspector .court-volume{
+ display:var(--volume-display,contents);flex:none;position:relative;gap:10px;
+ overflow-x:auto;scrollbar-width:thin;padding:3px;scroll-padding-inline-start:40px
+}
+.court-volume-heading{
+ writing-mode:var(--volume-orientation,horizontal-tb);left:-3px;
+ display:flex;align-items:center;gap:.7em;color:#ffdf99;flex:none;
+ font:500 clamp(16px,1.15vw,23px)/1.5 var(--ui);letter-spacing:.14em;
+ position:sticky;top:-3px;z-index:2;background:#061d1a;
+}
+.court-volume-heading::before,.court-volume-heading::after{
+ content:"";height:1px;background:linear-gradient(90deg,transparent,#b99053);flex:1
+}
+.court-volume-heading::after{transform:rotate(180deg)}
+.court-chapters{scroll-padding-block-start:calc(var(--heading-height) + 10px)}
 #inspector button.court-chapter{
  height:max(85px,calc((100% - 40px)/5));flex:none;position:relative;display:grid;--scene:60%;grid-template-columns:var(--scene) 1fr;padding:0;
  overflow:hidden;white-space:normal;align-items:center;background:#061c1b;border:1px solid #96794d;border-radius:0;
@@ -180,8 +196,17 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
 .court-chapter i{background:linear-gradient(45deg,#783926,#aa7844)}
 .court-chapter>span{grid-column:2;position:relative;padding-right:5px;overflow-wrap:anywhere;text-wrap:balance}
 .court-chapter b{display:block;width:100%;font:600 1.05em var(--ui);color:#f9cf7f;border-bottom:1px solid #a38550;margin-bottom:5px;padding-bottom:3px}
-.court-scenes{display:flex;gap:6px;overflow:auto;scrollbar-width:thin}
-#inspector .court-scenes :is(#scenario-cover,.scenario-scene){display:block;flex:1;height:64px;min-width:68px;width:auto;margin:0;border:1px solid #a08652;position:relative;overflow:hidden;padding:0;background:#051c19}
+/* A large chapter can contain more than ten plates. Keep the caption legible
+   and give mouse users explicit controls as well as touch scrolling. */
+.court-plates{display:flex;align-items:stretch;gap:3px;min-width:0;flex:none}
+.court-scenes{display:flex;flex:1;min-width:0;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scroll-snap-type:x proximity}
+#inspector .court-plates button[data-plate-step]{
+ min-width:0;width:25px;flex:none;margin:0;padding:0;background:#0b2724;color:#ffdf9a;
+ font:26px/1 Georgia,serif;border:1px solid #947748
+}
+#inspector .court-plates button[data-plate-step]:disabled{opacity:.42}
+.court-plates:has(.court-scenes button:only-child) [data-plate-step]{display:none}
+#inspector .court-scenes :is(#scenario-cover,.scenario-scene){display:block;scroll-snap-align:start;flex:1 0 min(100%,clamp(96px,7vw,150px));height:64px;min-width:0;width:auto;margin:0;border:1px solid #a08652;position:relative;overflow:hidden;padding:0;background:#051c19}
 #inspector .court-scenes button img{
  display:block;position:absolute;inset:0 0 auto auto;width:144%;height:100%;
  object-fit:cover;object-position:right 35%
@@ -440,7 +465,7 @@ body #dialog .court-gallery button:hover{color:var(--pale);outline:2px solid #d1
 }
 #inspector .court-chapter img,#inspector .court-scenes img,#dialog .court-gallery img,
 #inspector .portrait-frame,#game-loading-cover button::before,#inspector .command-books::before{image-rendering:auto}
-#inspector :is(#setup-summary,.owner) .portrait-frame img[src*="/assets/court/rulers/"]{
+#inspector :is(#setup-summary,.owner) .portrait-frame :is(img[src*="/assets/court/rulers/"],img[src*="/assets/officers/"]){
  object-fit:cover;object-position:50% 25%
 }
 
@@ -449,7 +474,7 @@ body #inspector:has(.city-command-tabs) .inspector-heading button,body .mobile-i
  background:#102f2b;color:var(--ivory);border-color:var(--brass)
 }
 body[data-map-screen] #inspector.setup-menu .court-scroll{flex:none}
-body[data-map-screen] #inspector.setup-menu .court-chapters{height:98px;flex:none;flex-direction:row}
+body[data-map-screen] #inspector.setup-menu .court-chapters{flex:none;--volume-display:flex;--volume-orientation:vertical-rl}
 body[data-map-screen] #inspector button.court-chapter{width:204px;height:86px}
 body[data-map-screen] #inspector.setup-menu .setup-content{flex:none;overflow:visible}
 body[data-map-screen] #inspector.setup-menu .setup-fields{flex-wrap:wrap}
@@ -470,7 +495,9 @@ body[data-map-screen] #inspector.setup-menu{background:#041c1a}
  body #inspector .court-city{grid-template-columns:min(40%,145px) 1fr}
  body #inspector .court-orders button{font-size:16px}
  #inspector .court-scroll{flex:none}
- .court-chapters{flex:0 0 90px;flex-direction:row}
+ .court-chapters{flex:none;--volume-display:flex;--volume-orientation:vertical-rl}
+ #inspector.setup-menu button.court-chapter:has(small){--scene:51%}
+ #inspector.setup-menu .court-chapter b:has(small){font-size:14px;white-space:nowrap}
  #inspector button.court-chapter{width:207px;height:78px}
  #inspector.setup-menu button.court-chapter:lang(ja){
   --scene:49%;font-size:15px;
@@ -605,7 +632,7 @@ body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
 #world-map[data-districts] :is(#realm-areas,#realm-marks){display:none!important}
 #stage:has(#district-layer) #realm-areas :is(.realm-halo,.province-borders){display:none}
 #stage:has(#district-layer) #realm-areas .realm-case{stroke-width:1.65;stroke:#352216}
-#stage:has(#district-layer) #realm-areas :is(.realm-rim,.realm-frontier){stroke:#ffdf92;stroke-width:1;stroke-dasharray:none}
+#stage:has(#district-layer) #realm-areas .realm-rim{stroke:#ffdf92;stroke-width:1;stroke-dasharray:none}
 #stage:has(#district-layer):not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.23}
 #stage:has(#district-layer) .realm-title{font-family:var(--ui);fill:#ffecca;opacity:1;stroke-width:.11em}
 /* Only the opening map accepts taps on land. Leave routes, castle targets
@@ -661,8 +688,12 @@ html:lang(ja) .map-city-name{font-family:var(--ui)}
  background:url("assets/controls/finial.webp") center / 100% 100% no-repeat;
  mask-image:linear-gradient(90deg,transparent,#000 14% 82%,transparent)
 }
-#game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible)::before{
- filter:sepia(.9) brightness(.45)
+#game-loading-cover[data-cover=river] #title-actions button::before{
+ aspect-ratio:66/54;filter:none;
+ background:url("assets/controls/emblems-normal.svg") var(--symbol,0%) center/500% 100% no-repeat
+}
+#game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true])::before{
+ background-image:url("assets/controls/emblems-selected.svg");filter:none
 }
 #game-loading-cover[data-cover=river] #title-actions button:disabled{opacity:.56}
 
@@ -809,9 +840,7 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
   height:clamp(50px,8.88vh,100px);letter-spacing:.25em;padding-left:1.52em;
   font-size:clamp(22px,min(2.1vw,4.1vh),42px)
  }
- #game-loading-cover[data-cover=river] #title-actions button::before{left:8.46%;width:16.42%;aspect-ratio:66/54;filter:none;
-  background:url("assets/controls/emblems.webp") var(--symbol,0%) center/500% 100% no-repeat;
-  mask-image:radial-gradient(ellipse,#000 60%,transparent 78%)}
+ #game-loading-cover[data-cover=river] #title-actions button::before{left:8.46%;width:16.42%}
  #game-loading-cover[data-cover=river]::before{
   background:linear-gradient(90deg,#001311 0%,#011714f2 14%,#021715d9 24%,#031b1933 38%,transparent 52%),linear-gradient(0deg,#050e0fd9,transparent 18%)
  }
@@ -936,7 +965,7 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
  font-family:var(--ui)
 }
 #game-loading-cover[data-cover=river] #game-loading-start:lang(zh-Hant){
- font-weight:400;font-synthesis:none;-webkit-text-stroke:.014em currentColor
+ font-weight:400;font-synthesis:none
 }
 .court-seat{--symbol:0% 50%}
 .court-cities{--symbol:50% 50%}
@@ -1136,13 +1165,13 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   content:"";flex:none;margin-inline:-.17em;height:1.12em;width:1px;background:#ceae68
  }
  body #game-loading-cover[data-cover=river] #game-loading-start,
- body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible){
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]){
   --plate:url("assets/controls/main-selected.svg")
  }
  body #inspector.setup-menu>.actions #begin{--plate:url("assets/controls/start-selected.svg");--foil:none;--plate-ink:#100d05}
  body #inspector #city-command-footer #end-turn{--plate:url("assets/controls/turn-selected.svg")}
  body #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
- body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible),
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]),
  body #inspector.setup-menu>.actions #begin:not([hidden]),
  body #inspector #city-command-footer #end-turn:not([hidden]){
   border-image:none;border-color:transparent;border-radius:0;
@@ -1158,7 +1187,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   border-image:var(--plate) 36 42 / 18px 21px;
   background:var(--court-gilt)
  }
- body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible){
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]){
   border-width:0
  }
  body #game-loading-cover[data-cover=river] #game-loading-start::before{
@@ -1268,7 +1297,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   }
  }
  body:not([data-map-screen]) #inspector.setup-menu .court-chapter{
-  height:max(95px,calc((100% - 30px)/4));--scene:61%;
+  height:max(95px,calc((100% - var(--heading-height) - 40px)/4));--scene:61%;
   font-size:clamp(21px,min(1.72vw,3.1vh),32px);
   scroll-snap-align:start;
   & b:has(small){font-size:.84em}
@@ -1332,7 +1361,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & [data-faction=ma_teng]{fill:#703454}
  & .realm-halo{stroke:#39220d;stroke-width:3;opacity:.48}
  & .realm-case{stroke:#3a2d18;stroke-width:2.5}
- & :is(.realm-rim,.realm-frontier){stroke:#f8d793;stroke-width:1.3;stroke-dasharray:none;filter:none}
+ & .realm-rim{stroke:#f8d793;stroke-width:1.3;stroke-dasharray:none;filter:none}
  & .province-borders{stroke:#ffdf94;stroke-width:.85;opacity:.74}
 }
 #stage:has(#district-layer) #world-map:not([data-districts]) #realm-areas .realm-tints{
@@ -1344,8 +1373,8 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & #realm-areas .realm-tints [data-territory]{stroke:#ffdf99;stroke-opacity:.8}
  & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.46)}
  & :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.09}
- & .fort-pivot{transform:scale(.86)}
- & .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
+ &:not([data-gis]) .fort-pivot{transform:scale(.86)}
+ &:not([data-gis]) .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
  & .city-hit:not(:hover,:focus-visible,.selected) .map-fort:not([data-capital],[data-tier=giant],[data-tier=large]){
   opacity:.78;
   & .fort-standard{display:none}
@@ -1354,8 +1383,9 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .city-tablet{opacity:.87}
 }
 #world-map .fort-standard{transform:scale(var(--flag-wide,1))}
+/* The surveyed square artwork has one footprint across all camera ranges. */
+#world-map:is([data-range=local],[data-gis]) .fort-pivot{transform:scale(var(--miniature))}
 #world-map[data-range=local]{
- & .fort-pivot{transform:scale(var(--miniature))}
  & .fort-standard{transform:translate(5px,-3px) scale(var(--flag-local,.48))}
  & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}
  & .city-tablet .map-city-name{font-weight:500}
@@ -1408,7 +1438,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & #realm-areas .realm-tints [data-territory]{stroke-opacity:0}
  & #realm-areas .realm-tints .selected-realm{stroke-opacity:1}
  & #realm-areas :is(.realm-halo,.province-borders,.realm-case),& .realm-title{display:none}
- & #realm-areas :is(.realm-rim,.realm-frontier){opacity:.56;stroke-width:1.15}
+ & #realm-areas .realm-rim{opacity:.56;stroke-width:1.15}
  & #merchant-shipping{display:inline}
  & .river-lane{stroke:#cbe7d8;stroke-dasharray:2 7;stroke-width:1.25}
  & [data-river-bridge]>path:first-child{stroke:#472c18;stroke-width:1.18}
@@ -1476,6 +1506,8 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  transform-origin:var(--town-origin);
  transform:scale(var(--wall-fit,1))
 }
+/* Outpost walls already have their own local coordinate system. */
+#world-map[data-gis] .map-fort[data-tier=outpost] .fort-walls{transform-origin:0 0}
 #world-map[data-d22] [data-painted-town] .fort-standard{
  transform:translate(5px,-4px) scale(var(--flag-local,.48))
 }
@@ -1532,3 +1564,36 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #world-map[data-port-review] :is(#map-names,#realm-areas,#realm-marks,.fort-standard,.land-impacts){opacity:0;pointer-events:none}
 #delta-notes text{font-family:var(--ui);font-weight:600;stroke:none}
 #delta-notes>g>g{transform-box:fill-box;transform-origin:center;scale:var(--pin-size,1)}
+
+/* The brush at each road edge follows the same path and the same layer
+   switches as the travelled surface. No trace survives a hidden route. */
+#world-map .road-verge,#world-map [data-ferry-bank]{display:none}
+#stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-gis][data-range=local]:not([data-districts]) .road-verge{
+ display:inline;stroke:#c39b58;stroke-width:8;opacity:.21
+}
+#world-map[data-range=local] #harbours [data-ferry-bank]{display:inline}
+#stage[data-network=true] #world-map[data-layers-off~="land"] #harbours [data-ferry-bank]{display:none}
+#harbours,#merchant-shipping{image-rendering:auto}
+
+/* Survey points remain visible under the closer camera without covering play targets. */
+#map-rim .rim-label text{font-size:3.12px}
+#map-rim .rim-regions text{font-size:24px;font-weight:600}
+#world-map:not([data-range=atlas]) #map-rim .rim-regions,
+#world-map:not([data-range=local]) #map-rim .rim-label{display:none}
+#world-map[data-range=atlas] #map-rim [data-corridor]{opacity:.58}
+
+/* The chapter list stays interactive until the chosen map has painted. */
+#chapter-loading{
+ position:fixed;z-index:9000;inset:42% auto auto 50%;transform:translate(-50%,-50%);
+ display:flex;align-items:center;gap:.85em;padding:.78em 1.36em;pointer-events:none;
+ white-space:nowrap;color:#ffebba;background:#092520f5;border:1px solid #ffe3a1;
+ box-shadow:0 0 0 3px #574024,0 0 0 4px #c79a51,0 8px 28px #0009;
+ font:600 clamp(16px,2.3vw,23px)/1.4 var(--ui);letter-spacing:.07em;
+}
+#chapter-loading::before{
+ content:"";width:1.16em;height:1.16em;border-radius:50%;border:2px solid #ad844777;
+ border-top-color:#ffe4a0;border-bottom-color:#e0b565;animation:chapter-wind .82s linear infinite;
+}
+.court-chapter[data-loading]{outline:2px solid #ffe4a0;outline-offset:-3px}
+@keyframes chapter-wind{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#chapter-loading::before{animation:none}}

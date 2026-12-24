@@ -6,6 +6,21 @@
  const pathPattern=/^\/assets\/portraits\/(?:original|generated)\/[A-Za-z0-9_-]+\.png$/;
  const enhancedPathPattern=/^\/assets\/portraits\/enhanced\/[A-Za-z0-9_-]{1,128}\.png$/;
  const personPattern=/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/;
+ // Use the same dated national standards as the map. Neither ownership nor
+ // year alone establishes a reign. Cao Pi, Liu Shan, etc. keep their own art.
+ const reigns=new Map([
+  ['san14-candidate-0521',['wei','魏','historical_arc_wei']],
+  ['san14-candidate-0952',['shu','漢','historical_arc_han']],
+  ['san14-candidate-0553',['wu','吳','historical_arc_wu']],
+  ['san14-candidate-0032',['yuan_shu','仲',null]]
+ ]);
+ function imperial(faction,date,pending){
+  const rule=reigns.get(faction?.ruler_person_id);
+  if(!rule||rule[0]!==faction.id||!date||!faction.standard)return false;
+  const [mark,year,month]=faction.standard;
+  return mark===rule[1]&&date.year*12+date.month>=year*12+month&&
+   !(rule[2]&&pending?.has(rule[2]));
+ }
  const frontier=key=>({kind:'generated',fictional:true,original_id:null,
   path:'/assets/frontier/'+key+'.webp',width:224,height:224});
  const northern=new Map([
@@ -64,6 +79,16 @@
   const doc=options.document||root.document,i18n=options.i18n||root.GameI18n,fetcher=options.fetch||root.fetch?.bind(root);
   const timeout=Number.isFinite(options.timeoutMs)&&options.timeoutMs>0?options.timeoutMs:10000;
   const catalogMaps=new WeakMap(),failedPaths=new Set(),generated=new Map();let index=null,loading=null,status='idle',attached=false;
+  const crowned=new Set();
+  // Rebuild once per live render, including restores and same-turn decisions.
+  // The server removes the standard for a rejected accession. Setup previews
+  // are evaluated separately, never changing this set.
+  function registerReigns(catalog,date){
+   crowned.clear();
+   if(!date)return;
+   const pending=new Set((catalog?.history_choices||[]).map(choice=>choice.kind));
+   for(const row of catalog?.factions||[])if(imperial(row,date,pending))crowned.add(row.ruler_person_id);
+  }
   const locale=()=>i18n?.locale==='ja'?'ja':'zh-Hant';
   const text=(tc,ja)=>locale()==='ja'?ja:tc;
   const labelName=value=>i18n?.t?i18n.t(String(value??''),locale()):String(value??'');
@@ -90,29 +115,37 @@
    return typeof id==='string'?(generated.get(id)||index?.people[id]||
    (/^world-[a-z_]{2,24}-(?:chief|guard)$/.test(id)?frontier(id):
    id==='historical-cai-yang-runan'?caiYang:null)):null;}
-  // Bind artwork to a person, never a faction. Retain the old asset chain
-  // for partial downloads, old installations and non-ruler officers.
+  // One source per costume. Keep IDs stable across commanders changing sides.
+  // The crop is normalized to the square source, independent of the UI scale.
+  const closeUps={'san14-candidate-0521':.55,'san14-candidate-0952':.51,'san14-candidate-0553':.56};
+  const royalLeft={'san14-candidate-0521':190,'san14-candidate-0952':133,'san14-candidate-0553':102,'san14-candidate-0032':159};
   function entry(id){
-   const base=baseEntry(id),side=root.CourtRulers?.[id];
-   if(!Number.isInteger(side))return base;
-   const dir='/assets/court/rulers/';
-   return {...base,painting:{path:dir+id+'.webp',width:side,height:side},
-    head:{path:dir+'thumb/'+id+'.webp',width:176,height:176}};
+   const base=baseEntry(id),side=root.CourtRulers?.[id],size=root.OfficerPaintings?.[id];
+   const court=Number.isInteger(side),width=court?side:size;
+   if(!Number.isInteger(width))return base;
+   const dir=court?'/assets/court/rulers/':'/assets/officers/';
+   const ratio=court?(closeUps[id]||.76):.69;
+   const row={...base,painting:{path:dir+id+'.webp',width,height:width,crop:[(1-ratio)/2,.07,ratio]}};
+   if(reigns.has(id)&&court){
+    row.royal={path:dir+'imperial/'+id+'.webp',width:1254,height:1254,imperial:true,
+     crop:[royalLeft[id]/1254,0,935/1254]};
+   }
+   return row;
   }
-  function selectedAsset(row,size){
+  function selectedAsset(row,size,enthroned=false){
    if(row?.painting){
     const compact=size==='roster'||size==='library'||size==='battle';
-    const art=(compact?[row.head,row.painting]:[row.painting,row.head]).find(item=>!failedPaths.has(item.path));
-    if(art)return {...art,enhanced:true,painted:true};
+    const art=enthroned&&row.royal&&!failedPaths.has(row.royal.path)?row.royal:row.painting;
+    if(!failedPaths.has(art.path))return {...art,enhanced:true,painted:true,crop:compact?art.crop:null};
    }
    if(!row?.path)return null;
-   if((size==='roster'||size==='library')&&row.thumbnail&&!failedPaths.has(row.thumbnail.path))return{...row.thumbnail,enhanced:true};
-   const variant=[row.white,row.refined,row.enhanced].find(item=>item&&!failedPaths.has(item.path));
+   if(!row.painting&&(size==='roster'||size==='library')&&row.thumbnail&&!failedPaths.has(row.thumbnail.path))return{...row.thumbnail,enhanced:true};
+   const variant=[!row.painting&&row.white,row.refined,row.enhanced].find(item=>item&&!failedPaths.has(item.path));
    if(variant)return{...variant,enhanced:true};
    return failedPaths.has(row.path)?null:{path:row.path,width:row.width||index?.width||32,height:row.height||index?.height||40,enhanced:false};
   }
-  function asset(id){return selectedAsset(entry(id));}
-  const assetPaths=row=>[row.painting?.path,row.head?.path,row.path,row.enhanced?.path,row.refined?.path,row.white?.path,row.thumbnail?.path];
+  function asset(id,size){return selectedAsset(entry(id),size,crowned.has(id));}
+  const assetPaths=row=>[row.royal?.path,row.painting?.path,row.path,row.enhanced?.path,row.refined?.path,row.white?.path,row.thumbnail?.path];
   function failAsset(id,path){const row=entry(id);if(!row||typeof path!=='string'||!assetPaths(row).includes(path))return false;failedPaths.add(path);refresh();return true;}
   function civilAsset(key){
    return selectedAsset(civilEntry(key));
@@ -125,6 +158,8 @@
    return value?`<img data-civil-portrait="${escape(key)}" data-civil-name="${escape(rawName||'')}" class="${className}" src="${escape(root.GamePaths?.asset(value.path)||value.path)}" width="${value.width}" height="${value.height}" alt="${escape(name?name+'・'+title:title)}" loading="lazy" decoding="async">`:`<span class="${className} civil-staff-placeholder" role="img" aria-label="${escape(title)}">吏</span>`;
   }
   function description(row,asset=null){
+   if(asset?.imperial)return text('帝服繪像・非史實容貌','即位後の肖像・史実の容貌ではありません');
+   if(asset?.painted&&asset.path.startsWith('/assets/officers/'))return text('武將繪像・非史實容貌','武将肖像・史実の容貌ではありません');
    if(asset?.painted)return text('君主繪像・非史實容貌','君主肖像・史実の容貌ではありません');
    if(!row)return text(status==='idle'||status==='loading'?'肖像準備中':'肖像待補',status==='idle'||status==='loading'?'肖像を準備中':'肖像は未設定です');
    if(row.kind==='generic_placeholder')return text('共用武將占位肖像','共通の武将用仮肖像');
@@ -146,11 +181,15 @@
    if(enhanced)return row.kind==='nes_original'?text('原版像素肖像・明暗強化','原作のドット肖像・陰影強化'):text('新增繪製肖像・明暗強化・非史實容貌','新規制作の肖像・陰影強化・史実の容貌ではありません');
    return row.kind==='nes_original'?text('原版像素肖像','原作のドット肖像'):text('新增繪製肖像・非史實容貌','新規制作の肖像・史実の容貌ではありません');
   }
-  function contents(id,rawName,source,size){
-   const row=entry(id),asset=selectedAsset(row,size),available=!!asset,name=labelName(rawName),width=asset?.width||index?.width||32,height=asset?.height||index?.height||40;
+  function contents(id,rawName,source,size,enthroned){
+   const row=entry(id),asset=selectedAsset(row,size,enthroned),available=!!asset,name=labelName(rawName),width=asset?.width||index?.width||32,height=asset?.height||index?.height||40;
    const missing=row&&!available&&row.kind!=='generic_placeholder'?text('肖像載入失敗','肖像を読み込めませんでした'):description(row);
    const alt=available?`${name}${text('的肖像','の肖像')}`:`${name} · ${missing}`;
-   const image=available?`<img data-portrait-image src="${escape(imageUrl(asset.path))}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async" draggable="false">`:
+   // Only the nine calibrated crops have stylesheet rules. The local
+   // server forbids inline styles, including transforms in HTML strings.
+   const preset=asset?.crop&&(asset.imperial?'royal-'+royalLeft[id]:Math.round(asset.crop[2]*100));
+   const crop=preset?` data-face-crop="${preset}"`:'';
+   const image=available?`<img data-portrait-image${crop} src="${escape(imageUrl(asset.path))}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async" draggable="false">`:
     `<span class="portrait-placeholder" role="img" aria-label="${escape(alt)}"><span aria-hidden="true">？</span></span>`;
    // The frame is rebuilt on locale changes and image failures. Never stamp a placeholder.
    const stamp=available&&(size==='detail'||size==='duel')?name.replace(/\s+/gu,''):'';
@@ -158,16 +197,16 @@
     `<span aria-hidden="true" class="portrait-seal${Array.from(stamp).length>3?' long-name':''}"><span>${escape(stamp)}</span></span>`:'';
    return `<span class="portrait-frame">${image}${mark}</span>${source?`<span class="portrait-source" data-l10n-native="${locale()}">${escape(available?description(row,asset):missing)}</span>`:''}`;
   }
-  function html(id,name,{size='roster',source=false}={}){
+  function html(id,name,{size='roster',source=false,enthroned=crowned.has(id)}={}){
    if(!SIZES.has(size))size='roster';
    const safeId=typeof id==='string'&&personPattern.test(id)?id:'';
-   return `<span class="officer-portrait portrait-${size}" data-portrait-size="${size}" data-portrait-person="${escape(safeId)}" data-portrait-name="${escape(name)}" data-portrait-source="${source?'1':'0'}" data-l10n-native="${locale()}">${contents(safeId,name,source,size)}</span>`;
+   return `<span class="officer-portrait portrait-${size}" data-portrait-size="${size}" data-portrait-person="${escape(safeId)}" data-portrait-name="${escape(name)}" data-portrait-source="${source?'1':'0'}" ${enthroned?'data-portrait-imperial="1" ':''}data-l10n-native="${locale()}">${contents(safeId,name,source,size,enthroned)}</span>`;
   }
   function refresh(surface=doc){
    if(!surface?.querySelectorAll)return;
    for(const node of surface.querySelectorAll('[data-portrait-person]')){
     node.setAttribute('data-l10n-native',locale());
-    node.innerHTML=contents(node.dataset.portraitPerson,node.dataset.portraitName,node.dataset.portraitSource==='1',node.dataset.portraitSize);
+    node.innerHTML=contents(node.dataset.portraitPerson,node.dataset.portraitName,node.dataset.portraitSource==='1',node.dataset.portraitSize,node.dataset.portraitImperial==='1');
    }
   }
   function imageError(event){
@@ -186,7 +225,7 @@
    if(!image?.hasAttribute?.('data-portrait-image'))return;
    const frame=image.closest?.('[data-portrait-person]'),row=entry(frame?.dataset?.portraitPerson);
    if(!row)return;
-   const attempted=image.getAttribute?.('src')||selectedAsset(row,frame.dataset.portraitSize)?.path;
+   const attempted=image.getAttribute?.('src')||selectedAsset(row,frame.dataset.portraitSize,frame.dataset.portraitImperial==='1')?.path;
    const canonical=assetPaths(row).find(path=>typeof path==='string'&&(path===attempted||imageUrl(path)===attempted));
    if(!canonical)return;
    failAsset(frame.dataset.portraitPerson,canonical);
@@ -211,7 +250,7 @@
    })();
    return loading;
   }
-  return Object.freeze({load,html,personId,entry,asset,failAsset,civilEntry,civilAsset,civilHtml,registerGenerated,refresh,imageError,get status(){return status;}});
+  return Object.freeze({load,html,personId,entry,asset,failAsset,civilEntry,civilAsset,civilHtml,registerGenerated,imperial,registerReigns,refresh,imageError,get status(){return status;}});
  }
  if(typeof module==='object'&&module.exports)module.exports={create,validIndex,civilEntry};else root.GamePortraits=create();
 })(typeof window==='object'?window:globalThis);

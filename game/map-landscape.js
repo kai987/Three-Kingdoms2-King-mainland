@@ -53,6 +53,7 @@
  // One texture per tier, reused by the map, cover, ledger and legend.
  // A small gate behind its opaque centre keeps the marker legible while loading.
  const towns={normal:[29,19],large:[36,27],giant:[42,31],outpost:[32,23]};
+ const gisTowns={normal:[24,24],large:[30,30],giant:[36,36],outpost:[18,18]};
  const fortHash=root?.document?.currentScript?.getAttribute('data-forts');
  const fortSuffix=/^[a-f0-9]{64}$/i.test(fortHash||'')?'?v='+fortHash:'';
  const marineStamp=root?.document?.currentScript?.getAttribute('data-marine');
@@ -71,17 +72,17 @@
    <stop offset=".69" stop-color="#bfdae5" stop-opacity=".04"/>
    <stop offset="1" stop-color="#cee2ec" stop-opacity="0"/>
   </linearGradient>`;
- const paintings=Object.entries(towns).map(([key,[w,h]])=>{
-  const src=asset('fort-'+key+'.webp',fortSuffix);
+ const paintings=(gis=false)=>Object.entries(gis?gisTowns:towns).map(([key,[w,h]])=>{
+  const src=gis?asset('426/'+key+'.webp',gisSuffix):asset('fort-'+key+'.webp',fortSuffix);
   return `<g id="fort-${key}">
    <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
-   <image class="fort-art" x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
+   <image class="fort-art" x="${-w/2}" y="${(gis?0:1)-h/2}" width="${w}" height="${h}" href="${src}"/>
   </g>`;
  }).join('');
  // A lance, a red knot and a gold-edged field with trailing silk.
  // All three views reuse the same cloth. Only the commander's seal varies.
  const cloth='M5.7-25.5C11-27.4 15.5-23.4 21-24.7L20.3-9.3C14.8-8 11-12.1 5.7-10Z';
- const castles=`${earth}${paintings}
+ const standards=`
  <g id="castle-outline-pixels" shape-rendering="geometricPrecision" stroke="#361d10" stroke-linejoin="round">
   <path d="M5-4V-28" stroke-width="2.2"/><path d="M5-4V-28" stroke="#efbf69" stroke-width="1"/>
   <path d="M5-32.2L6.55-28.5 5-27 3.45-28.5Z" fill="#ffdf85" stroke-width=".7"/>
@@ -117,20 +118,20 @@
  function flagScale(scale,detail){
   return (detail?.395:.805)/scale;
  }
- // The original survey constrains the maximum footprint on both banks.
- // Apply extra clearance only to the new, fuller wall silhouettes. The
- // standard, pick area, label anchor and site transform stay unchanged.
- function wallFit(tier,spacing=1){
-  const limit={normal:.87,large:.93,giant:.98}[tier];
-  return limit?limit*Math.min(1,Math.max(.85,.55+.45*spacing)):1;
+ // Square GIS paintings already encode the relative town sizes. The
+ // rectangular legacy paintings need their original tier-specific margins.
+ function wallFit(tier,gis=false){
+  return gis?1:({normal:.87,large:.93,giant:.98}[tier]??1);
  }
- function miniature(tier,spacing=1){
-  return (tier==='giant'?.94:tier==='large'?.86:.8)*spacing;
+ function miniature(tier,gis=false){
+  if(gis&&tier!=='site')return .6;
+  return tier==='giant'?.94:tier==='large'?.86:.8;
  }
- function frame(key,x,y){
-  const [w,h]=key==='site'?[18,18]:towns[key];
-  const scale=key==='outpost'?.75:1;
-  return [x-w*scale/2-1,y+(key==='site'?0:scale)-h*scale/2-1,w*scale+2,h*scale+2];
+ function outpostScale(){return .75;}
+ function frame(key,x,y,gis=false){
+  const [w,h]=key==='site'?[18,18]:(gis?gisTowns:towns)[key];
+  const scale=key==='outpost'?outpostScale():1;
+  return [x-w*scale/2-1,y+(gis||key==='site'?0:scale)-h*scale/2-1,w*scale+2,h*scale+2];
  }
 
  // Only observed effects are mapped. A risk, a past receipt and a future
@@ -199,8 +200,23 @@
    ${marks.length?`<defs>${defs}<mask id="land-stencil" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><image width="${width}" height="${height}" href="${layer('land.png')}"/></mask></defs>
     <g mask="url(#land-stencil)" class="land-impacts">${marks.join('')}</g>`:''}</g>`;
  }
- // Merchant craft are scenery. Sample only active navigable reaches once per
- // map instance, beneath forts and outside all hit targets and unit layers.
+ // Widths in survey units. Do not stretch hulls to fit short reaches.
+ const vessels={
+  'merchant-river':['river-boat',3.6,262/384],
+  'guard-river':['river-guard',4.65,320/400],
+  'merchant-sea':['sea-junk',6,373/416],
+  'guard-sea':['sea-tower',7.8,394/448]
+ };
+ function craft(id){
+  const [file,,h]=vessels[id];
+  return `<g id="${id}">
+   <ellipse cy="-.035" rx=".395" ry=".047" fill="#0d383c" opacity=".58"/>
+   <path d="M-.67.025Q-.25.074.32.012M-.54-.006Q-.24.04-.05.016" fill="none" stroke="#d9efdf" stroke-width=".014" opacity=".79"/>
+   <image href="${marine(file+'.webp')}" x="-.5" y="${.032-h}" width="1" height="${h}"/>
+  </g>`;
+ }
+ // Scenic escorts and traders use permitted reaches only. They carry no
+ // ownership, combat values, click targets or simulated movements.
  function paintShipping(svg,layer){
   const used=new Set(),boats=[];
   for(const reach of svg.querySelectorAll('.river-lane,.coastal-lane')){
@@ -210,21 +226,16 @@
    const u=Math.floor(x/12),v=Math.floor(y/12);
    if(used.has(u+','+v))continue;
    for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++)used.add(i+','+j);
-   const sea=reach.classList.contains('coastal-lane');
-   const size=sea?(length>49?8.4:6.4):(length>49?5.2:4.3);
-   // Match the broadside to the local course. The mast stays vertical.
+   const mode=reach.classList.contains('coastal-lane')?'sea':'river';
+   // Stable by chart cell, so an unrelated canal opening or discovery
+   // cannot swap a merchant for a guard on the other side of the map.
+   const role=((u*37)^(v*41))%3===0?'guard':'merchant';
+   const key=role+'-'+mode,size=vessels[key][1];
    const lead=reach.getPointAtLength(length*.53+1);
-   const flip=(lead.x-x)*(lead.y-y)<0?-1:1;
-   const mode=sea?'sea':'river';
-   boats.push(`<use href="#merchant-${mode}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})"/>`);
+   const flip=lead.x<x?-1:1;
+   boats.push(`<use href="#${key}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})" data-vessel-role="${role}"/>`);
   }
-  const craft=(kind,file,y,h)=>`<g id="merchant-${kind}">
-    <ellipse cy="-.015" rx=".392" ry=".072" fill="#10333b" opacity=".65" transform="rotate(14)"/>
-    <path d="M-.73-.16Q-.28.064.33.105L.46.086M-.53-.038Q-.17.1.11.107M-.72-.105l.11.037" fill="none" stroke="#cbe7da" stroke-width=".018" opacity=".84"/>
-    <image href="${marine(file)}" x="-.5" y="${y}" width="1" height="${h}"/>
-   </g>`;
-  layer.innerHTML=`<defs>${craft('river','river-boat.webp',-.53,275/425)}
-   ${craft('sea','sea-junk.webp',-.82,427/457)}</defs>${boats.join('')}`;
+  layer.innerHTML='<defs>'+Object.keys(vessels).map(craft).join('')+'</defs>'+boats.join('');
  }
  // Resample by arc length, not by vertex count. The symmetric stencil
  // gives the same bend traversed in reverse. Endpoints and forks are fixed.
@@ -598,8 +609,9 @@
   const projection=svg.dataset.projection;
   const [w,h,count]=svg.dataset.gis?[156,150,12]:projection==='eqc'?[312,300,6]:[338,256,4];
   const {x,y,width,height}=svg.viewBox.baseVal;
-  const left=Math.max(0,Math.floor(x/w)),right=Math.min(count,Math.ceil((x+width)/w));
-  const top=Math.max(0,Math.floor(y/h)),bottom=Math.min(count,Math.ceil((y+height)/h));
+  const min=svg.dataset.rim?-2:0;
+  const left=Math.max(min,Math.floor(x/w)),right=Math.min(count,Math.ceil((x+width)/w));
+  const top=Math.max(min,Math.floor(y/h)),bottom=Math.min(count,Math.ceil((y+height)/h));
   const previous=tileWindows.get(layer);
   // Horizon and overlay updates remain live during a pan. A failed image
   // removes its node, so the next frame must reconcile the window again.
@@ -678,8 +690,10 @@
  }
  // The painted plan is symmetric about its gate. Project both sides
  // together into a shallow southwest-facing view, keeping the pin fixed.
- const gisCastles=castles.replaceAll('class="fort-art"','class="fort-art" transform="matrix(.97 .095 -.24 .96 0 0)"').replace(/map-fort-(normal|large|giant|outpost)\.webp(?:\?v=[a-f0-9]+)?/g,'map-426/$1.webp'+gisSuffix);
- const api={gisSuffix,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const localTowns=root?.RegionalArt?.townSymbols()||'';
+ const castles=earth+paintings()+localTowns+standards;
+ const gisCastles=earth+paintings(true)+localTowns+standards;
+ const api={gisSuffix,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,outpostScale,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

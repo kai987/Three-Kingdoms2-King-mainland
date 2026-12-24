@@ -149,9 +149,11 @@ def empty(game, state):
 
 def synchronize(game, state):
     """Keep actual construction across conquests, without doing work or draws."""
+    cities = _pool(state)['cities']
     for key, city in state.cities.items():
-        row = _pool(state)['cities'].setdefault(key, _new_city(city,preparedness=_rule(game,'initial_preparedness')))
-        row['owner'] = city.owner
+        if key not in cities:
+            cities[key] = _new_city(city, preparedness=_rule(game, 'initial_preparedness'))
+        cities[key]['owner'] = city.owner
 
 
 def learned_profile(state, ident, base):

@@ -1,0 +1,44 @@
+[WebServer] (node:69218) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:69219) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{ ink: [ 173, 40 ] }
+{
+  lang: 'zh-Hant',
+  mobile: false,
+  cards: 30,
+  first: [ 0.31699754359118915, 20, 0 ],
+  primary: [ 45.168, 0 ]
+}
+{
+  lang: 'ja',
+  mobile: false,
+  cards: 30,
+  first: [ 0.31699754359118915, 20, 0 ],
+  primary: [ 30.7648, 0 ]
+}
+{ mobile: false, notes: 32 }
+  ✓  1 [desktop-chromium] › docs/verification/court-plates/plates.spec.mjs:3:1 › scenario artwork, primary plate and campaign notes (10.0s)
+(node:69395) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  lang: 'zh-Hant',
+  mobile: true,
+  cards: 30,
+  first: [ 0.3178245335450576, 10.25, 0 ],
+  primary: [ 20, 0 ]
+}
+{
+  lang: 'ja',
+  mobile: true,
+  cards: 30,
+  first: [ 0.3589490674318508, 10.265625, 0 ],
+  primary: [ 20, 0 ]
+}
+{ mobile: true, notes: 32 }
+  ✓  2 [touch-chromium] › docs/verification/court-plates/plates.spec.mjs:3:1 › scenario artwork, primary plate and campaign notes (11.1s)
+
+  2 passed (22.8s)

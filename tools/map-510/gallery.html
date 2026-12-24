@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>史事画卷 · 三国</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1b1b;color:#f4e8c7;font:16px/1.6 "Songti SC",serif}
+header,main{width:min(1320px,93vw);margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #816a45}
+header b{font-size:22px;font-weight:500;letter-spacing:.15em}
+nav{display:flex;gap:14px}a{color:#f0cf8b;text-decoration:none}a:hover{color:#fff7df}
+select{margin-top:25px;padding:10px;color:#eee4cd;border:1px solid #5c725c;background:#16302c;width:100%;font:inherit}
+small{font:13px/2 system-ui;color:#9ebcb0}h1{font-size:clamp(22px,3vw,36px);font-weight:500;margin:18px 0 4px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin:24px 0}
+figure{margin:0}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid #b0925c}
+figcaption{padding:10px 0;display:flex;justify-content:space-between;gap:10px;font-size:17px}
+footer{border-top:1px solid #816a45;border-bottom:none}
+@media(max-width:480px){nav{gap:9px}header b{font-size:17px}small{font-size:12px}}
+</style>
+<header><b>史事画卷</b><nav><a href="#12">诛董卓</a><a href="#60">麦城</a><a href="./">地理图</a></nav></header>
+<main><select aria-label="选择史事组"></select>
+<h1></h1><small id="info"></small>
+<section></section>
+<footer><a id="prev">← 上一组</a><small>共 90 组史事</small><a id="next">下一组 →</a></footer></main>
+<script>
+const rows=/*GROUPS*/;
+const $=s=>document.querySelector(s);
+const base=location.protocol+'//'+location.hostname+':8976/Three-Kingdoms2-King-mainland/assets/loading/';
+for(const r of rows)$('select').add(new Option(r.group.padStart(2,'0')+'　'+r.chapter.slice(8,11)+' 年　'+r.topic,r.group));
+$('select').onchange=e=>location.hash=e.target.value;
+function show(){
+ const index=Math.max(0,rows.findIndex(r=>r.group===location.hash.slice(1))),r=rows[index];
+ $('select').value=r.group;
+ $('h1').textContent=r.topic;
+ $('#info').textContent='第 '+r.group+' 组　·　'+r.plates.length+' 幅　·　点击查看游戏大图';
+ $('section').replaceChildren(...r.plates.map(([title,preview,large])=>{
+  const a=document.createElement('a');
+  a.href=base+large;a.target='_blank';a.rel='noopener';
+  a.innerHTML='<figure><img><figcaption><span></span><small>3840 × 2160 ↗</small></figcaption></figure>';
+  a.querySelector('img').src=base+preview;a.querySelector('img').alt=title;
+  a.querySelector('span').textContent=title;
+  return a;
+ }));
+ $('#prev').href='#'+rows[(index+rows.length-1)%rows.length].group;
+ $('#next').href='#'+rows[(index+1)%rows.length].group;
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+</script>
+</html>

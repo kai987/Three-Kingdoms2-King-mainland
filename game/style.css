@@ -214,7 +214,7 @@ cursor:grab
 /* Smooth the continuous painting at fractional zoom. Keep castle sprites crisp. */
 #map-detail image,#map-estuaries,#merchant-shipping,#merchant-shipping image,.canal-water image,
 .fort-pivot,
-:is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image:is([href*="map-regions.webp"],[href*="map-wide.webp"],[href*="map-426/world.webp"]){image-rendering:auto}
+:is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image:is([href*="map-regions.webp"],[href*="map-wide.webp"],[href*="map-426/world.webp"],[href*="map-426/expanded.webp"]){image-rendering:auto}
 #world-map.dragging,#world-map.dragging .city-hit,#world-map.dragging .map-city-name{cursor:grabbing}
 .map-zoom-controls{grid-column:1;grid-row:1;display:flex;align-items:center;border:2px solid #000;background:var(--paper);font:14px/1.25 var(--ui)}
 .map-zoom-controls button{min-width:32px;min-height:32px;padding:0 6px;border:0;font-size:20px;line-height:1}
@@ -1589,10 +1589,9 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 .people-ramp{display:inline-block;width:60px;height:9px;vertical-align:middle;border-radius:2px}
 
 .realm-tints [data-faction=neutral]{fill-opacity:.07}
-.realm-case,.realm-frontier,.realm-rim,.realm-halo{
+.realm-case,.realm-rim,.realm-halo{
  fill:none;stroke:#473525;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round
 }
-.realm-frontier{stroke:#c9ffff;stroke-width:2;stroke-dasharray:1 4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1px #082038)}
 .realm-halo{stroke:#68eaff;stroke-width:6;opacity:.46;vector-effect:non-scaling-stroke}
 .realm-case{stroke:#102643;stroke-width:3.7;vector-effect:non-scaling-stroke}
 .realm-rim{stroke:#c8ffff;stroke-width:1.7;vector-effect:non-scaling-stroke}
@@ -1755,7 +1754,7 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
  stroke:#edc783;stroke-width:2.75;stroke-dasharray:1.36 .21
 }
 #map-landscape image,.loading-cover-world-map image[href*="/map-"]{image-rendering:auto}
-#world-map>image:not([href*="map-regions.webp"],[href*="map-wide.webp"],[href*="map-426/world.webp"])~#map-landscape{display:none}
+#world-map>image:not([href*="map-regions.webp"],[href*="map-wide.webp"],[href*="map-426/world.webp"],[href*="map-426/expanded.webp"])~#map-landscape{display:none}
 #stage[data-network=true] #map-landscape image{filter:none}
 #stage:is([data-topic=army],[data-topic=grain],[data-topic=people]) #map-landscape{opacity:.47}
 #stage:not([data-topic=disaster]) .land-impacts{opacity:.82}

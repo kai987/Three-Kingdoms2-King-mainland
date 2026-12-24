@@ -1,0 +1,14 @@
+108 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.701s
+
+OK

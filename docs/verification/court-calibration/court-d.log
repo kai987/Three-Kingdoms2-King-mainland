@@ -1,0 +1,25 @@
+[WebServer] (node:68432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:68433) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"#game-loading-start":["CourtInscription-Regular"]}
+{"#setup-summary .court-seat":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary .court-cities":["CourtInscription-Regular"],"#setup-summary [data-resource=troops]":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=grain]":["CourtInscription-Regular"],"#setup-summary [data-resource=gold]":["CourtInscription-Regular"],"#setup-summary [data-resource=reserve]":["CourtInscription-Regular"],"#setup-summary [data-resource=officers]":["CourtInscription-Regular"]}
+{"#setup-summary .court-seat":["CourtBrushJP-Regular"],"#setup-summary .court-cities":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=troops]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=grain]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=gold]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=reserve]":["CourtBrushJP-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=officers]":["CourtBrushJP-Regular","CourtInscription-Regular"]}
+{".court-stats dt":["CourtInscription-Regular"],".court-stats dd":["CourtInscriptionText-Regular","CourtInscription-Regular"],".court-stats div:nth-child(2) dd":["CourtInscription-Regular"],".city-brief p.small":["CourtInscription-Regular"],"#city-command-tab-town":["CourtInscription-Regular"],".resources dt":["CourtInscription-Regular"],".resources dd":["CourtInscription-Regular"],".command-books":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#date":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#utility-menu summary":["CourtInscription-Regular"]}
+{"#utility-menu #library":["CourtInscription-Regular"],"#language":["CourtInscription-Regular"]}
+{".journal-history .journal-date":["CourtInscription-Regular"],".journal-history .journal-text":["CourtReading-Regular","CourtInscription-Regular"]}
+{"#dialog h2":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#dialog button:not([hidden])":["CourtInscriptionText-Regular","CourtInscription-Regular"]}
+  ✓  1 [desktop-chromium] › docs/verification/court-d/type.spec.mjs:3:1 › D lettering on setup, city, utility menu and facility dialog (12.8s)
+(node:68459) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"#game-loading-start":["CourtInscription-Regular"]}
+{"#setup-summary .court-seat":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary .court-cities":["CourtInscription-Regular"],"#setup-summary [data-resource=troops]":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#setup-summary [data-resource=grain]":["CourtInscription-Regular"],"#setup-summary [data-resource=gold]":["CourtInscription-Regular"],"#setup-summary [data-resource=reserve]":["CourtInscription-Regular"],"#setup-summary [data-resource=officers]":["CourtInscription-Regular"]}
+{".court-stats dt":["CourtInscription-Regular"],".court-stats dd":["CourtInscriptionText-Regular","CourtInscription-Regular"],".court-stats div:nth-child(2) dd":["CourtInscription-Regular"],".city-brief p.small":["CourtInscription-Regular"],"#city-command-tab-town":["CourtInscription-Regular"],".resources dt":["CourtInscription-Regular"],".resources dd":["CourtInscription-Regular"],".command-books":["CourtInscriptionText-Regular","CourtInscription-Regular"]}
+{".journal-history .journal-date":["CourtInscription-Regular"],".journal-history .journal-text":["CourtReading-Regular","CourtInscription-Regular"]}
+{"#dialog h2":["CourtInscriptionText-Regular","CourtInscription-Regular"],"#dialog button:not([hidden])":["CourtInscriptionText-Regular","CourtInscription-Regular"]}
+  ✓  2 [touch-chromium] › docs/verification/court-d/type.spec.mjs:3:1 › D lettering on setup, city, utility menu and facility dialog (13.5s)
+
+  2 passed (28.6s)

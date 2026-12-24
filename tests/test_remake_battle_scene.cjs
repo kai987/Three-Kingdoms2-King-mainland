@@ -400,6 +400,23 @@ const watchdog=setTimeout(()=>{console.error('Battle scene playback did not reso
  for(const mutate of [r=>r.schema='unknown',r=>r.revision++,r=>r.scenes.push(...Array(193).fill(r.scenes[0])),r=>r.scenes[0].battle_id='another-battle',r=>r.scenes[0].kind='execute-command',r=>r.scenes[0].actor=true,r=>r.scenes[0].counter=1,r=>r.scenes[0].effect='invented',r=>r.scenes[0].before.units[0]=null,r=>r.scenes[0].before.units[0].troops=-1,r=>r.scenes[0].after.units[0].health=100,r=>r.scenes[0].after.units[0].energy=19,r=>r.scenes[0].after.units[1].id=r.scenes[0].after.units[0].id]){
   const malformed=clone(first.after.presentation);mutate(malformed);assert.equal(standalone.receiptScenes(malformed,bid,revision).length,0,'Malformed receipt must be ignored');
  }
+ // The canvas HUD must clip the same source once without stretching heads.
+ {
+  const env=environment(),path='/assets/officers/sample.webp';
+  const portraits={personId:()=>1,asset:(id,size)=>{
+   assert.equal(size,'battle');return {path,width:200,height:200,crop:[.15,.07,.7]};
+  }};
+  const scene=env.api.create({portraits});
+  scene.mount(env.host,first.after);await scene.load();
+  const faces=env.draws.filter(d=>d.src===path);
+  assert(faces.length>0);
+  for(const {args} of faces){
+   assert.deepEqual(args.slice(0,4).map(Math.round),[44,14,112,140]);
+   assert.deepEqual(args.slice(-2),[32,40]);
+  }
+  assert.equal(env.imageRequests.filter(url=>url===path).length,1);
+  scene.dispose();
+ }
  // Identity and shape failures must also be rejected before reaching drawing.
  for(const mutate of [r=>r.scenes[0].actor=987654321,r=>r.scenes[0].target=null,r=>delete r.scenes[0].success,r=>delete r.scenes[0].before.outcome,r=>r.scenes[0].after.units[0].id='clerk-000000',r=>r.scenes[0].after.units[0].side='defenders',r=>r.scenes[0].before.duel={actor:r.scenes[0].actor,target:r.scenes[0].actor,round:1}]){
   const malformed=clone(first.after.presentation);mutate(malformed);assert.equal(standalone.receiptScenes(malformed,bid,revision).length,0,'Unknown actors, missing fields and divergent snapshot identities must be ignored');

@@ -7,6 +7,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 import kai
+from calibrate import FACES, SOURCE, calibrate
 
 ASSETS = Path("game/assets")
 ALIASES = dict(zip("𫖮𫘧𫷷𬘭", "顗騄廞綝"))
@@ -20,31 +21,11 @@ def write(font, filename):
     print(filename, len(font.getBestCmap()), "characters")
 
 
-def balance_titles(source):
-    """Replace the heavier plate cuts with the companion face's regular hand."""
+def supplement(chars, source):
     kai.load_source(source)
-    path = ASSETS / "court-inscription.woff"
-    font = TTFont(path, recalcTimestamp=False)
-    cmap = font.getBestCmap()
-    for char in "開始戰役口中下旬":
-        name = cmap[ord(char)]
-        shape = kai.adapt(char, display=True)
-        # Preserve the opening plate's larger ink box beside 遊戲.
-        if char in "開始":
-            shape = kai.scale(shape, xfact=1.11, yfact=1.13, origin=(125, 100))
-        outline = kai.glyph(shape)
-        outline.recalcBounds(font["glyf"])
-        font["glyf"][name] = outline
-        advance, _ = font["hmtx"][name]
-        font["hmtx"][name] = (advance, outline.xMin)
-    font["head"].fontRevision = 1.3
-    font["name"].setName("Version 1.3", 5, 3, 1, 1033)
-    font.save(path)
-
-
-def extend(chars, source):
-    kai.load_source(source)
-    original = TTFont(ASSETS / "court-inscription.woff").getBestCmap()
+    original = TTFont(SOURCE / FACES[0]).getBestCmap()
+    # Preserve coverage even when a label temporarily disappears from the corpus.
+    chars = chars | set(TTFont(SOURCE / FACES[1]).getBestCmap())
     mapping = {}
     outlines = {".notdef": TTGlyphPen(None).glyph()}
     metrics = {".notdef": (1000, 0)}
@@ -83,7 +64,9 @@ def extend(chars, source):
         licenseDescription="Open Government Data License 1.0. https://data.gov.tw/dataset/5961",
         licenseInfoURL="https://data.gov.tw/en/license"))
     fb.setupPost()
-    write(fb.font, "court-inscription-text.woff2")
+    fb.font["head"].created = fb.font["head"].modified = 3850070400
+    fb.font.flavor = "woff2"
+    return fb.font
 
 
 def reading_subset(chars, source, family, filename, *, traditional=False):
@@ -125,7 +108,7 @@ if __name__ == "__main__":
     if len(sys.argv) != 4:
         sys.exit("Usage: menu.py chars.txt TW-Kai.ttf YujiSyuku-Regular.ttf")
     chars = set(map(ord, Path(sys.argv[1]).read_text().strip())) | {32}
-    balance_titles(sys.argv[2])
-    extend(chars, sys.argv[2])
+    calibrate(TTFont(SOURCE / FACES[0]), ASSETS / FACES[0])
+    calibrate(supplement(chars, sys.argv[2]), ASSETS / FACES[1])
     reading_subset(chars, sys.argv[3], "Court Brush JP", "court-brush-jp.woff2")
     reading_subset(chars, sys.argv[2], "Court Reading", "court-reading.woff2", traditional=True)

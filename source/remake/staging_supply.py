@@ -110,13 +110,18 @@ def route_key(quote):
     return tuple(quote['path'])
 
 
-def active(state, *, marches=None):
+def active(state, *, marches=None, owner=None, city=None):
     rows = state.extension.get(FIELD)
     if not rows:
         return
-    if marches is None:
-        marches = {row['id']: row for row in state.extension['travel']['marches']}
     for item in rows:
+        # Filter the booking, never a cached ownership or march snapshot.
+        if owner is not None and item['owner'] != owner:
+            continue
+        if city is not None and item['city'] != city:
+            continue
+        if marches is None:
+            marches = {row['id']: row for row in state.extension['travel']['marches']}
         row = marches.get(item['army'])
         if (row and row['owner'] == item['owner'] == state.cities[item['city']].owner
                 and row['status'] == 'outbound' and not row['supply']['retreat_requested']
@@ -127,7 +132,7 @@ def active(state, *, marches=None):
 
 
 def held(state, city, except_army=None):
-    return sum(row['reserved'] for row in active(state) if row['city'] == city and row['army'] != except_army)
+    return sum(row['reserved'] for row in active(state, city=city) if row['army'] != except_army)
 
 
 def exportable(state, city, budget):
@@ -145,11 +150,10 @@ def refill_budget(game, state, city, army, route_day, stock, meal_floors, *, nex
     from . import city_economy
 
     protected = all_held = 0
-    for row in active(state):
-        if row['city'] == city.id:
-            all_held += row['reserved']
-            if row['army'] == army and row['route_day'] == route_day:
-                protected += row['reserved']
+    for row in active(state, city=city.id):
+        all_held += row['reserved']
+        if row['army'] == army and row['route_day'] == route_day:
+            protected += row['reserved']
     if city.id not in meal_floors:
         absent = city_economy.absent_troops(game, state)
         stationed = sum(state.officers[ident].troops for ident in city.roster.officer_ids

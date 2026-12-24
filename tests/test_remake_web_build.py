@@ -134,6 +134,19 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         for key in ('zhang-jiao', 'changshe', 'guangzong', 'baima', 'longzhong', 'changban', 'xiaoyao', 'white-robes', 'yiling', 'eight-formations', 'wooden-ox', 'ganlu'):
             expected[f'{prefix}{key}.webp'] = (1672, 941)
             expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
+        # Freeze the legacy editions. Each remaining Map 5.03 record
+        # has its own preview and matching high-resolution file.
+        art = (ROOT / 'tools/map-508/scenes.txt').read_text(encoding='utf-8').splitlines()
+        self.assertEqual(len(art), 90)
+        for i, row in enumerate(art, 1):
+            if '|' in row:
+                expected[f'{prefix}record-{i:03}.webp'] = (1672, 941)
+                expected[f'{prefix}4k/record-{i:03}.webp'] = (3840, 2160)
+        self.assertEqual(len(expected), 208)
+        for i in range(101, 201):
+            expected[f'{prefix}record-{i:03}.webp'] = (1672, 941)
+            expected[f'{prefix}4k/record-{i:03}.webp'] = (3840, 2160)
+        self.assertEqual(len(expected), 408)
         self.assertEqual(SERVER.historical_cover_static_assets(),
                          {'/' + name: (name, 'image/webp') for name in expected})
         published = {name: source for name, source in WEB.static_allowlist().items() if name.startswith(prefix)}
@@ -159,10 +172,24 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 expected['/' + name] = (name, 'image/webp')
                 pixels = 176 if tier else people[key]
                 self.assertEqual(self.backdrop_size(WEB.safe_read(ROOT / 'game', name)), (pixels, pixels))
+        for identity in ('0521', '0952', '0553', '0032'):
+            key = 'san14-candidate-' + identity
+            self.assertIn(key, people)
+            for tier, pixels in (('', 1254), ('thumb/', 176)):
+                name = f'assets/court/rulers/imperial/{tier}{key}.webp'
+                expected['/' + name] = (name, 'image/webp')
+                raw = WEB.safe_read(ROOT / 'game', name)
+                self.assertEqual(self.backdrop_size(raw), (pixels, pixels))
+                self.assertNotEqual(raw, WEB.safe_read(ROOT / 'game', name.replace('imperial/', '')))
         self.assertEqual(SERVER.court_ruler_static_assets(), expected)
         published = WEB.static_allowlist()
         for url, (path, _) in expected.items():
-            self.assertEqual(published[url[1:]], path)
+            if '/thumb/' in url:
+                self.assertNotIn(url[1:], published)
+            else:
+                self.assertEqual(published[url[1:]], path)
+        self.assertFalse(any(path.startswith(('assets/portraits/thumb/', 'assets/portraits/white/'))
+                             for path in published))
 
     def test_four_opening_paintings_keep_original_and_offer_uhd(self):
         published = WEB.static_allowlist()

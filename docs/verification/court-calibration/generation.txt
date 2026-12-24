@@ -1,0 +1,20 @@
+court-inscription.woff 602 Counter({1: 598, 0.35: 2, 0.65: 1, -1: 1})
+uni6D88 offset x 0.65
+uni737B offset x 0.35
+uni90FD translation only
+uni9AD4 offset x 0.35
+court-inscription-text.woff2 3256 Counter({1: 3242, 0.65: 6, 0: 5, 0.35: 3})
+uni005F offset x 0
+uni513C offset x 0.65
+uni5DD6 offset x 0.35
+uni6FA7 offset x 0.65
+uni7634 offset x 0
+uni7CB5 offset x 0
+uni7F72 offset x 0.65
+uni89E3 offset x 0.65
+uni8F6C offset x 0.65
+uni8F78 offset x 0
+uni942E offset x 0.35
+uni9704 offset x 0.35
+uni982D offset x 0
+uni9B31 offset x 0.65

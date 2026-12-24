@@ -38,3 +38,19 @@
 body img[src*="/assets/frontier/"],body .dialogue-face img[src*="/assets/frontier/"],
 body .portrait-frame img[src*="/assets/frontier/"]{object-fit:cover;object-position:center;image-rendering:auto}
 body .portrait-frame img[src*="/assets/court/rulers/"]{object-fit:cover;object-position:center;image-rendering:auto}
+
+/* Draw the same square painting in all frames. A compact face is a
+   normalized viewport into it, clipped by the existing portrait frame. */
+body .portrait-frame img[src*="/assets/officers/"],
+body .portrait-frame img[data-face-crop]{object-fit:cover;object-position:center;image-rendering:auto}
+body .portrait-frame img[data-face-crop]{transform-origin:0 0}
+/* Match the normalized portrait crops used by the battle renderer. */
+body .portrait-frame img[data-face-crop="51"]{transform:scale(1.960784314) translate(-24.5%,-7%)}
+body .portrait-frame img[data-face-crop="55"]{transform:scale(1.818181818) translate(-22.5%,-7%)}
+body .portrait-frame img[data-face-crop="56"]{transform:scale(1.785714286) translate(-22%,-7%)}
+body .portrait-frame img[data-face-crop="69"]{transform:scale(1.449275362) translate(-15.5%,-7%)}
+body .portrait-frame img[data-face-crop="76"]{transform:scale(1.315789474) translate(-12%,-7%)}
+body .portrait-frame img[data-face-crop="royal-102"]{transform:scale(1.341176471) translate(-8.133971292%,0%)}
+body .portrait-frame img[data-face-crop="royal-133"]{transform:scale(1.341176471) translate(-10.60606061%,0%)}
+body .portrait-frame img[data-face-crop="royal-159"]{transform:scale(1.341176471) translate(-12.67942584%,0%)}
+body .portrait-frame img[data-face-crop="royal-190"]{transform:scale(1.341176471) translate(-15.15151515%,0%)}

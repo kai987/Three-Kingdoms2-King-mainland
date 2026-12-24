@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>山河圖志 · Map 5.0</title>
+<link rel="stylesheet" href="map.css">
+<header>
+ <div class="title"><svg viewBox="0 0 64 50" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 38 13 24 19 26 33 5 43 22 49 17 63 37M12 36 30 20 33 5M33 15 39 32 48 25 57 36M22 34 30 20 32 29M3 43Q28 37 59 43M16 47Q38 43 50 47"/><circle cx="15" cy="11" r="5" fill="#be593c" stroke="none"/></svg>山河圖志</div>
+ <span class="version">MAP 5.0</span><div class="era">建安十三年　赤壁之戰</div>
+ <button id="compare" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 4H3v16h7m4 0h7V4h-7M12 1v22"/></svg><span>對照舊圖</span></button>
+ <button id="full" title="全螢幕" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</header>
+<main>
+ <aside>
+  <h2>三地勘景</h2>
+  <nav>
+   <button data-region="jiangling"><span>江陵 · 江夏</span><small>江漢平原</small></button>
+   <button data-region="mobei"><span>漠北</span><small>山麓草原</small></button>
+   <button data-region="ganges"><span>恆河平原</span><small>恆河中游</small></button>
+  </nav>
+  <div class="layers">
+   <h2>圖層</h2>
+   <label><input id="towns" type="checkbox" checked>城港</label>
+   <label><input id="names" type="checkbox" checked>地名</label>
+   <label><input id="roads" type="checkbox" checked>道路</label>
+   <label><input id="lanes" type="checkbox">航道</label>
+  </div>
+  <div class="note"><strong id="caption"></strong><p id="note"></p></div>
+  <a id="save" download>儲存全幅圖　↓</a>
+ </aside>
+ <section>
+  <div id="field">
+   <canvas id="terrain" width="1536" height="1024" aria-label="可縮放地形圖"></canvas>
+   <div id="status" role="status">展卷中…</div><div id="pin" hidden></div>
+   <span id="prior" hidden>原版底圖　4.26</span>
+  </div>
+  <div class="bar">
+   <span id="where"></span><span id="pixels">1536 × 1024　·　16 px / 單位</span>
+   <button id="out" aria-label="縮小">−</button><output id="level">100%</output><button id="in" aria-label="放大">＋</button>
+   <button id="native">原寸</button><button id="reset">全幅</button>
+  </div>
+ </section>
+</main>
+<script src="map.js"></script>
+</html>

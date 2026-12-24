@@ -51,6 +51,8 @@ assert.equal(sample(1,3,3,1),sample(1,2,0,0));
 assert.ok(sample(1,1,1,1)>sample(1,3,3,1));
 assert.equal(build(sites,{...land,width:8}),null);
 assert.notEqual(build(sites.slice(1),land),geometry,'Founding or retiring a city invalidates geometry');
+assert.equal(build(sites,land),geometry,'Returning to a previous survey reuses its mesh');
+assert.notEqual(build([['a',0,0],...sites.slice(1)],land),geometry,'A moved seat must redraw the divide');
 const city=(id,owner,...officers)=>({id,owner,roster:{officer_ids:officers}});
 const game={player:'wu',cities:{a:city('a','wu'),b:city('b','wei'),c:city('c','wu',38),d:city('d','neutral')},
  extension:{leaders:{wu:38},travel:{marches:[]}}};
@@ -129,4 +131,38 @@ console.log('Map 2.1: land, water, seams, annexation, active domain, headquarter
  assert.equal(preview.districts(inputs).areas.has('c'),false);
  assert.equal(preview.districts({...inputs,world:{...land,width:8}}),null);
  console.log('Map 2.14: preview shared area, adjacent colours and site invalidation passed');
+}
+
+// Owned outer shores, enclaves and islands use the very same curves as fills.
+{
+ const mask=Uint8Array.from([1,1,1,0,1, 1,0,1,0,0, 1,1,1,0,0]);
+ const rings=R.trace({width:5,height:3,step:1,costs:mask},mask,1);
+ const edge=R.borders(rings.edges,['wu'],rings.outer);
+ assert.equal(edge.internal,'');
+ assert.equal(edge.frontier.split('M').length-1,3);
+ assert.equal(edge.frontier,rings.paths[0].replaceAll('Z',''));
+ assert.equal(R.borders([],['neutral'],rings.outer).frontier,'');
+ const shore=mesh.outer.map(e=>e.d).join('');
+ assert.equal(mesh.outer.length,3);
+ assert.deepEqual(R.borders(mesh.edges,['wu','neutral','wu'],mesh.outer),
+  {internal:'',frontier:mesh.edges[0].d+mesh.outer.filter(e=>e.a!==1).map(e=>e.d).join('')});
+ const nodes={};
+ function node(key){return {cloneNode:()=>node(key),replaceWith:other=>{nodes[key]=other}}}
+ for(const k of ['#realm-marks','#realm-areas'])nodes[k]=node(k);
+ const inputs={game,catalog,active:sites.map(([id,x,y])=>({id,x,y})),position:c=>[c.x,c.y],
+  stage:{dataset:{},querySelector:key=>nodes[key]},world:land,escape:String,owner:id=>game.cities[id].owner};
+ const render=revision=>{
+  realm.paint({...inputs,revision});
+  return nodes['#realm-areas'].innerHTML.match(/id="realm-border" d="([^"]*)"/)[1];
+ };
+ const shape=realm.districts(inputs);
+ assert.equal(render(3),shore);
+ const cached=nodes['#realm-areas'];
+ assert.equal(render(3),shore);
+ assert.equal(nodes['#realm-areas'],cached);
+ game.cities.b.owner='wei';
+ assert.equal(render(4),mesh.edges[0].d+shore);
+ assert.equal(realm.districts(inputs),shape);
+ assert.equal(scans,5);
+ console.log('Owned shoreline, hole, detached island, neutral land, redraw and ownership change passed');
 }

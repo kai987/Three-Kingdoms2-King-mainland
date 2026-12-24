@@ -4,8 +4,31 @@
 'use strict';
 (function(root){
  const data=root.GameGISData;
- const mode=new URLSearchParams(root.location?.search).get('map4');
+ const query=new URLSearchParams(root.location?.search);
+ const mode=query.get('map4');
  if(!data||mode&&mode!=='426')return;
+ // Optional entry cameras for the Map 5.0 landscapes.
+ // A subsequent pan, scenario selection or load uses the normal map camera.
+ const focus=new Map([
+  ...Object.entries(root.GameMapRim?.cameras||{}),
+  ['huai',{x:1101.8,y:529.8,zoom:24}],
+  ['runan',{x:1097.5,y:494.3,zoom:24}],
+  ['fengyi',{x:993,y:458,zoom:24}],
+  ['jiangling',{x:1066,y:586,zoom:24}],
+  ['mobei',{x:848,y:42,zoom:24}],
+  ['ganges',{x:353,y:719,zoom:24}],
+  ['steppe',{x:791,y:76,zoom:24}],
+  ['plain',{x:255,y:718,zoom:24}],
+  ['han',{x:937,y:517,zoom:24}],
+  ['passes',{x:416,y:433,zoom:24}],
+  ['campa',{x:395,y:737,zoom:24}],
+  ['zhuya',{x:997.1,y:901,zoom:24}],
+  ['jiangxia',{x:1102.658,y:575,zoom:24}],
+  ['donglai',{x:1303.51,y:370.41,zoom:24}],
+  ['yiling',{x:945.7,y:580.31,zoom:24}],
+  ['luan',{x:1213,y:305,zoom:24}],
+  ['ziwu',{x:932,y:497,zoom:24}]
+ ]).get(query.get('map5'))||(mode==='426'?{x:1044.815,y:588.003,zoom:18}:null);
  const line=points=>points.length?'M'+points.map(p=>p.join(' ')).join('L'):'';
  const reverse=points=>points.slice().reverse();
  const voyageIndex=new Map(data.voyages.map(v=>[v.id,v]));
@@ -29,6 +52,12 @@
    legacy.set(String(old),id);
    legacy.set(String(base.sourcePosition({id,position:old})),id);
   }
+  const rim=expanded&&root.GameRimDistricts;
+  if(rim)for(const [key,,x,y] of root.GameRimData.markers){
+   const id=rim.keys[key];
+   positions[id]=[x,y];
+   legacy.set(String([+(x+2000).toFixed(3),+y.toFixed(3)]),id);
+  }
   const layout=base.layout(positions);
   const add=(a,b,ps)=>{
    if(!arcs.has(a+':'+b)){
@@ -36,6 +65,21 @@
     arcs.set(b+':'+a,reverse(ps));
    }
   };
+  const trails=new Map();
+  if(rim)for(const [key,,ps] of root.GameRimData.routes){
+   const [a,b]=key.split('-').map(k=>rim.keys[k]);
+   add(a,b,ps);
+   // Reverse the very same quadratic controls, including the half segment
+   // at the terminal. March highlights must coincide with the painted road.
+   trails.set(ps,root.GameMapRim.smooth(ps));
+   const back=arcs.get(b+':'+a),[x,y]=back[0],[u,v]=back[1];
+   trails.set(back,'M'+x+' '+y+'L'+(x+u)/2+' '+(y+v)/2+
+    back.slice(1,-1).map(([p,q],i)=>{
+     const [s,t]=back[i+2],last=i===back.length-3;
+     return 'Q'+p+' '+q+' '+(last?s:(p+s)/2)+' '+(last?t:(q+t)/2);
+    }).join(''));
+  }
+  const trail=ps=>trails.get(ps)??line(ps);
   const roads=e.roads.map(i=>{
    const [a,b,parts,pier]=data.roads[i],points=parts.flatMap(p=>p[1]);
    if(pier.length){
@@ -71,7 +115,7 @@
    const v=voyageIndex.get(id);
    if(!v){
     const ps=arcs.get(from+':'+to);
-    return ps&&[{mode:'land',d:line(ps)}];
+    return ps&&[{mode:'land',d:trail(ps)}];
    }
    const [a,b]=v.stops.map(key=>ports.get(key));
    if(!a||!b)return;
@@ -102,25 +146,25 @@
    const start=legacy.get(a),end=legacy.get(b);
    const ps=arcs.get((start||resolve(a))+':'+(end||resolve(b)))||
     arcs.get(resolve(a)+':'+resolve(b))||arcs.get(start+':'+resolve(b))||arcs.get(resolve(a)+':'+end);
-   return ps?line(ps):base.path(d,to);
+   return ps?trail(ps):base.path(d,to);
   }
   // One immutable transport layer per registered opening/projection. The
   // survey geometry is fixed, but route order determines which shared lane
   // supplies the arrow, discovery class and tooltip. Never key by date alone.
   let lastKey,lastLayer,lastSymbols;
-  function scene({activeIds,seaRoutes,riverLines,discoveredIds}){
+  function scene({activeIds,centres,seaRoutes,riverLines,discoveredIds}){
    const routes=[...riverLines,...seaRoutes];
    const symbols=root.GameHarbours.symbols;
-   const key=JSON.stringify([[...activeIds],[...discoveredIds],
+   const key=JSON.stringify([[...activeIds],[...discoveredIds],centres?[...centres]:null,
     routes.map(r=>[r.id,r.from,r.to,r.canal,r.mode,!!r.one_way])]);
    if(key===lastKey&&symbols===lastSymbols)return lastLayer;
-   const layer=buildLayer(activeIds,routes,discoveredIds,symbols);
+   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres);
    lastKey=key;
    lastSymbols=symbols;
    return lastLayer=Object.freeze(layer);
   }
-  function buildLayer(activeIds,routes,discoveredIds,symbols){
-   const land=[],spans=new Map(),piers=[],lanes=new Map(),used=new Set();
+  function buildLayer(activeIds,routes,discoveredIds,symbols,centres){
+   const land=[],spans=new Map(),landings=new Map(),piers=[],lanes=new Map(),used=new Set();
    for(const r of routes){
     if(!activeIds.has(r.from)||!activeIds.has(r.to))continue;
     const v=voyageIndex.get(r.id)||voyageIndex.get('historical_canal_'+r.canal)||
@@ -138,37 +182,91 @@
    }
    function crossing(ps){
     const a=ps[0],b=ps.at(-1),key=[String(a),String(b)].sort().join(':');
-    const bridge=Math.hypot(a[0]-b[0],a[1]-b[1])<1.1;
-    spans.set(key,bridge?'<path data-short-crossing="" stroke="#957049" stroke-width=".76" d="'+line(ps)+'"/>':
-     '<path data-ferry="" stroke="#f0d49a" stroke-dasharray=".4 .58" stroke-width=".26" d="'+line(ps)+'"/>'+
-     [a,b].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r=".38" stroke="#624728" stroke-width=".13" fill="#e9c48d"/>').join(''));
+    if(spans.has(key))return;
+    const distance=Math.hypot(a[0]-b[0],a[1]-b[1]);
+    if(distance<1.1){
+     spans.set(key,'<path data-short-crossing="" stroke="#957049" stroke-width=".76" d="'+line(ps)+'"/>');
+     return;
+    }
+    spans.set(key,'<path data-ferry="" stroke="#f0d49a" stroke-dasharray=".4 .58" stroke-width=".26" d="'+line(ps)+'"/>');
+    // Keep the dashed water span at its exact GIS endpoints. Set the pier's
+    // timber deck just inside the land side, facing the opposite bank.
+    for(const [bank,other] of [[a,b],[b,a]]){
+     const dx=(bank[0]-other[0])/distance,dy=(bank[1]-other[1])/distance;
+     const x=bank[0]+dx*.48,y=bank[1]+dy*.48;
+     const token=bank.join(',');
+     if(!landings.has(token))landings.set(token,
+      `<use data-ferry-bank="${token}" href="#quay-ferry" transform="translate(${x} ${y}) scale(${dx<0?-.017:.017} .017)"/>`);
+    }
+   }
+   // Build the ink for the active layer once. Travellers still have the
+   // complete directed geometry of every route, including shared trunks.
+   const strokes=new Set();
+   function roadLine(ps){
+    let start=0,previous=ps[0].join(' ');
+    for(let i=1;i<ps.length;i++){
+     const next=ps[i].join(' ');
+     const token=previous<next?previous+'L'+next:next+'L'+previous;
+     if(previous===next||strokes.has(token)){
+      if(i-start>1)land.push(line(ps.slice(start,i)));
+      start=i;
+     }else strokes.add(token);
+     previous=next;
+    }
+    if(ps.length-start>1)land.push(line(ps.slice(start)));
+   }
+   // Only the terminal dry pieces run under the walls. Reuse the inland
+   // point of the displayed tier, leaving the survey and journeys unchanged.
+   const approaches=new Map();
+   function approach(id){
+    if(!centres||approaches.has(id))return;
+    const p=centres.get(id),q=positions[id];
+    if(p&&q&&(p[0]!==q[0]||p[1]!==q[1]))approaches.set(id,line([q,p]));
    }
    for(const {a,b,parts,pier} of roads){
     if(!activeIds.has(a)||!(pier.length?used.has(b):activeIds.has(b)))continue;
-    for(const [wet,ps] of parts)if(wet)crossing(ps);else land.push(line(ps));
+    for(const [wet,ps] of parts)if(wet)crossing(ps);else roadLine(ps);
+    approach(a);
     if(pier.length)piers.push(line(pier));
+    else approach(b);
    }
+   land.push(...approaches.values());
    for(const [,span,links] of data.ferries){
-    land.push(...links.map(line));crossing(span);
+    links.forEach(roadLine);crossing(span);
    }
    const icons=[];
    for(const k of used){
     const [bank,berth,modes]=data.ports[k],sea=modes.includes('sea')||modes.includes('explore'),kind=sea?'sea':'river';
     const id=k.split('@')[0],xy=positions[id],offset=e.sites[id]?.[3]?.normal||[0,0];
-    const distance=p=>Math.hypot(p[0]-xy[0]-offset[0],p[1]-xy[1]-offset[1]);
+    const centre=centres?.get(id)||[xy[0]+offset[0],xy[1]+offset[1]];
+    const distance=p=>Math.hypot(p[0]-centre[0],p[1]-centre[1]);
     const [x,y]=distance(bank)<6&&distance(berth)>distance(bank)?berth:bank;
-    const scale=Math.min(sea?.089:.064,Math.max(.032,distance(bank)*.006));
-    icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#quay-'+kind+'" transform="translate('+x+' '+y+') scale('+scale+')"/>');
+    const scale=sea ? .076 : .028,local=globalThis.RegionalArt?.port(k);
+    icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#'+(local?'port-'+local:'quay-'+kind)+'" transform="translate('+x+' '+y+') scale('+(berth[0]>bank[0]?-scale:scale)+' '+scale+')"/>');
    }
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+
-    '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
+    '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-verge" href="#gis-roads"/><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
     '<g fill="none" pointer-events="none">'+[...lanes.values()].join('')+'</g>';
    return {lines,spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
-    icons:'<g id="harbours" pointer-events="none">'+symbols+icons.join('')+'</g>'};
+    icons:'<g id="harbours" pointer-events="none">'+symbols+[...landings.values()].join('')+icons.join('')+'</g>'};
   }
-  const gis={scene,expanded,segments,journey,inland:(id,tier)=>e.sites[id]?.[3]?.[tier],focus:mode==='426'?{x:1044.815,y:588.003,zoom:18}:null,
+  // The old inland offsets put Ito and Fumi on top of Na. Adjust only
+  // these two normal fort paintings and their short dry approaches.
+  function inland(id,tier){
+   const site=e.sites[id];
+   if(site&&tier==='normal'){
+    const [x,y]=site[0];
+    if(id==='ito'&&x===1513.98&&y===493.8)return [0,4];
+    if(id==='fumi'&&x===1521.26&&y===492.9)return [4.5,4];
+   }
+   return site?.[3]?.[tier];
+  }
+  const gis={scene,expanded,segments,journey,inland,focus,
    channel:id=>data.works[id]?.[2].map(k=>line(data.paths[k][1])).join('')};
   return Object.freeze({...base,...layout,regional,epoch:date,gis,path,harbourRoad,
+   // All square paintings use the same projection scale. Keep the original
+   // diamond for an unbuilt site. Inland offsets are positions only.
+   iconScale:tier=>tier==='site'?layout.iconScale():.375,
    markers:(active,point,profiles)=>base.markers(active,point,profiles,{positions,hitPolygon:layout.hitPolygon}),
    position:c=>positions[c.id]??base.position(c),seat:id=>e.sites[id]?.[1]||'',
    point:p=>positions[legacy.get(String(p))]??base.point(p),
@@ -178,5 +276,5 @@
    }
   });
  }
- root.GameGIS={register,sample:mode==='426'?'mainland208-10':null};
+ root.GameGIS={register,sample:focus?'mainland208-10':null};
 })(globalThis);

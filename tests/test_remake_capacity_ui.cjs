@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.resolve(__dirname,'..'),source=fs.readFileSync(path.join(root,'game/app.js'),'utf8');
 const logisticsVersion=source.match(/^const usesLogisticsV2=.*;$/m)[0];
 const elements=new Map(),element=selector=>{
- if(selector==='#transfer-estimate'||selector==='#route-mode')return null;
+ if(selector==='#transfer-estimate'||selector==='#route-mode'||selector==='.court-scenes')return null;
  if(!elements.has(selector))elements.set(selector,{innerHTML:'',value:'',disabled:false,attributes:{},classList:{add(){},remove(){}},setAttribute(key,value){this.attributes[key]=String(value);},focus(){this.focused=true;},insertAdjacentHTML(){},querySelector(){return null;}});
  return elements.get(selector);
 };
@@ -195,6 +195,12 @@ async function weightedTransferChecks(){
  // The current server's complete scenario list is displayed directly.
  Object.assign(context,{gameAudio:{setScene(){}},setupPreview:null,busy:false,mapMode:'all',mapColor:()=> '#fff',renderMap(){},setObserverPlaying(){},isObserver:()=>context.view.game?.player==='observer',battleText:(tc,ja)=>context.GameI18n.locale==='ja'?ja:tc,document:{querySelector:selector=>selector==='meta[name="game-campaign-count"]'?{content:'29'}:null,querySelectorAll:()=>[],addEventListener(){}},GameI18n:{locale:'zh-Hant',traditional:String}});
  context.view.catalog.scenarios=Array.from({length:29},(_,i)=>({id:`mainland${184+i}-01`,title:`本篇${i+1}`,year:184+i,month:1,cities:115,capacity:99,serving:1,free:0,configured:1023,initial_owners:{home:'wei'},factions:[{id:'wei',city:'home',name:'曹操勢力',captain:'曹操'}],main_scenario:{group:i<23?'custom':'if',fictional:i>=23,summary:'目前本篇配置'}}));
+ // An early IF opening must stay below even the latest historical opening.
+ context.view.catalog.scenarios[24].year=181;
+ context.view.catalog.scenarios[24].month=11;
+ context.view.catalog.scenarios[26].year=181;
+ context.view.catalog.scenarios[26].month=2;
+ context.view.catalog.scenarios[2].year=196;
  context.view.catalog.scenario_id=context.view.catalog.scenarios[3].id;
  vm.runInContext(source.slice(source.indexOf("let campaignDifficulty="),source.indexOf("const $=")),context);
  vm.runInContext(source.slice(source.indexOf('function factionResources('),source.indexOf('function factionBase(')),context);
@@ -208,6 +214,12 @@ async function weightedTransferChecks(){
  const menu=element('#inspector').innerHTML;
  assert.equal((menu.match(/<option value="mainland/g)||[]).length,29);
  assert.equal((menu.match(/<optgroup /g)||[]).length,2);
+ const cards=Array.from(menu.matchAll(/data-chapter="([^"]+)"/g),m=>m[1]);
+ const dropdown=Array.from(menu.matchAll(/<option value="(mainland[^"]+)"/g),m=>m[1]);
+ assert.deepEqual(cards,dropdown);
+ assert.deepEqual(cards.slice(0,3),['mainland184-01','mainland185-01','mainland187-01']);
+ assert.deepEqual(cards.slice(22,26),['mainland206-01','mainland210-01','mainland208-01','mainland207-01']);
+ assert.equal((menu.match(/class="court-volume"/g)||[]).length,2);
  assert(menu.includes('<optgroup label="史实">'));assert(menu.includes('<optgroup label="假想">'));
  assert(menu.includes('mainland187-01" selected'));assert(menu.includes('每城99人'));
  assert(!menu.includes('旧存档'));assert(!menu.includes('旧版战役配置'));

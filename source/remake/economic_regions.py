@@ -42,9 +42,9 @@ CITY_REGION = {city: group for group, keys in _GROUPS.items() for city in keys.s
 def region(city_id):
     if city_id in CITY_REGION:
         return CITY_REGION[city_id]
-    from .world_sites import SITES
+    from .world_campaign import SITES
     if city_id in SITES:
         if SITES[city_id][-1]=='N':
-            return 'northwest' if city_id=='danhan' else 'liaodong'
+            return 'northwest' if city_id in ('danhan','khovd','orkhon','selenga','tuul','kerulen','zhangbei') else 'liaodong'
         return 'northwest' if SITES[city_id][-1]=='X' else 'overseas'
     return 'unassigned'

@@ -1,0 +1,27 @@
+desktop kushan [ -48, 466 ] [
+  'eqc--1-2',
+  'eqc-0-2',
+  'eqc--1-3',
+  'eqc-0-3',
+  'eqc--2-2',
+  'eqc--2-3'
+] []
+desktop bactria [ -125, 382 ] [ 'eqc--1-2', 'eqc--2-2' ] []
+desktop selenga [ 890.5, -29.4 ] [ 'eqc-5--1', 'eqc-6--1', 'eqc-5-0', 'eqc-6-0' ] []
+desktop baikal [ 956, -92 ] [] []
+desktop all [ 780, 750 ] [] []
+desktop jiangxia [ 1102.658, 575 ] [ 'eqc-6-3', 'eqc-7-3', 'eqc-6-4', 'eqc-7-4' ] []
+desktop westedge [ 0, 482 ] [ 'eqc--1-2', 'eqc-0-2', 'eqc--1-3', 'eqc-0-3' ] []
+desktop northwest [ -233.44638403990024, -256.25 ] [ 'eqc--2--2', 'eqc--1--2' ] []
+desktop northeast [ 1793.4463840399003, -256.25 ] [ 'eqc-10--2', 'eqc-11--2' ] []
+desktop southwest [ -233.44638403990024, 1756.25 ] [ 'eqc--2-11', 'eqc--1-11' ] []
+touch kushan [ -48, 466 ] [ 'eqc--1-2', 'eqc-0-2', 'eqc--1-3', 'eqc-0-3' ] []
+touch bactria [ -125, 382 ] [ 'eqc--2-2', 'eqc--1-2' ] []
+touch selenga [ 890.5, -29.4 ] [ 'eqc-5--1', 'eqc-6--1', 'eqc-5-0', 'eqc-6-0' ] []
+touch baikal [ 956, -92 ] [] []
+touch all [ 780, 750 ] [] []
+touch jiangxia [ 1102.658, 575 ] [ 'eqc-6-3', 'eqc-7-3', 'eqc-6-4', 'eqc-7-4' ] []
+touch westedge [ 0, 482 ] [ 'eqc--1-2', 'eqc-0-2', 'eqc--1-3', 'eqc-0-3' ] []
+touch northwest [ -222.46511627906978, -256.25 ] [ 'eqc--2--2', 'eqc--1--2' ] []
+touch northeast [ 1782.4651162790697, -256.25 ] [ 'eqc-10--2', 'eqc-11--2' ] []
+touch southwest [ -222.46511627906978, 1756.25 ] [ 'eqc--2-11', 'eqc--1-11' ] []

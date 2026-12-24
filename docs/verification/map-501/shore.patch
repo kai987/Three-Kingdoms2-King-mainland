@@ -1,0 +1,120 @@
+--- paint.cpp
++++ shore.cpp
+@@ -44,3 +44 @@
+-const auto texture=field<float>(out+"texture.raw",GW*GH);
+-const auto elevation=field<float>(out+"elevation.raw",GW*GH);
+-constexpr int paints=20;
++constexpr int paints=19;
+@@ -58,9 +55,0 @@
+-// Follow the existing ink contours when crossing between paintings.
+-// A conventional long dissolve doubles rock faces and fades tree crowns.
+-inline RGB join(RGB a,RGB b,float weight){
+-    if(weight<=0)return a;
+-    if(weight>=1)return b;
+-    float value=((a.r+a.g)-(b.r+b.g))*.00058f;
+-    float w=ramp(.21f+value,.79f+value,weight);
+-    return mix(a,b,w);
+-}
+@@ -93 +82 @@
+-enum Pigment {PLAIN,STEPPE,RICE,WATER,PEAK,SAND,CROP,WOOD,ICE,KARST,MEADOW=13,SPUR,DELTA,FAN,WILLOW,PLATEAU,GROVE};
++enum Pigment {PLAIN,STEPPE,RICE,WATER,PEAK,SAND,CROP,WOOD,ICE,KARST,MEADOW=13,SPUR,DELTA,FAN,WILLOW,PLATEAU};
+@@ -124,17 +112,0 @@
+-        if(id==ICE||id==PLATEAU){
+-            // Follow the mountain folds rather than stamping aligned peaks.
+-            xx+=fold*.84f+oy*(.42f*rand2(u,v,k+6)-.21f);
+-            yy+=drift*.75f+fold*.34f;
+-        }
+-        if(id==SPUR||id==PEAK||id==KARST){
+-            // Granite strata follow the large-scale ridge field. Vary the
+-            // apparent dip between spurs without flipping the sun direction.
+-            float dip=rand2(u,v,k+8)-.5f;
+-            xx+=fold*.62f+drift*.62f+oy*dip*.29f;
+-            yy+=drift*.55f-fold*.52f-ox*dip*.24f;
+-        }
+-        if(id==RICE||id==GROVE||id==DELTA||id==CROP){
+-            // Irregular fan-shaped irrigation parcels. Keep individual trees intact.
+-            xx+=drift*.71f+dy*.11f;
+-            yy+=fold*.54f+dx*.10f;
+-        }
+@@ -146 +118 @@
+-        return join(stroke(id,i,v),stroke(id,i+1,v),wx);
++        return mix(stroke(id,i,v),stroke(id,i+1,v),wx);
+@@ -151 +123 @@
+-        return join(row(id,j),row(id,j+1),wy);
++        return mix(row(id,j),row(id,j+1),wy);
+@@ -156 +128 @@
+-        return join((*this)(a),(*this)(b),w);
++        return mix((*this)(a),(*this)(b),w);
+@@ -193,2 +165 @@
+-    float height=band(elevation,x,y);
+-    float altitude=height+.16f*clamp(z-height,-110.f,110.f)+280*w;
++    float altitude=z+280*w;
+@@ -209,3 +180 @@
+-        float flank=band(texture,x,y);
+-        float rough=flank+.13f*clamp(rel+.7f*grade-flank,-45.f,45.f)
+-                    +80*w+66*ridge+min(70.f,.28f*range);
++        float rough=rel+.7f*grade+80*w+66*ridge+min(70.f,.28f*range);
+@@ -230,9 +199,3 @@
+-                float orchard=ramp(-.22f,.16f,pp+.5f*large-.33f*terrace);
+-                // Preserve the original grove in the pilot itself; nearby
+-                // lowland palms follow separate, winding parcels.
+-                float middle=ramp(94,86,lon+w*4)*ramp(20,25,climate);
+-                orchard=max(orchard,middle);
+-                land=paint(PLAIN);
+-                if(humid>0)land=join(land,paint.pair(RICE,GROVE,orchard),humid);
+-                if(farm>0)land=join(land,paint(CROP),farm);
+-                if(field>0)land=join(land,paint(DELTA),field);
++                land=paint.pair(PLAIN,RICE,humid);
++                if(farm>0)land=mix(land,paint(CROP),farm);
++                if(field>0)land=mix(land,paint(DELTA),field);
+@@ -245,6 +208,2 @@
+-                // Sheltered gullies interrupt the exposed rock wherever
+-                // the regional ridge and the local shaded face turn down.
+-                float gully=ramp(.14f,-.69f,ridge+.42f*face+pp*.63f+v*.45f);
+-                float exposed=rocky*(1-.77f*gully*ramp(1430,480,rough));
+-                if(exposed<1)crag=join(paint.pair(WOOD,WILLOW,scrub),crag,exposed);
+-                land=join(land,crag,unit(wild));
++                if(rocky<1)crag=mix(paint.pair(WOOD,WILLOW,scrub),crag,rocky);
++                land=mix(land,crag,unit(wild));
+@@ -255,3 +214 @@
+-            float knob=ramp(-.22f,.25f,large-pp*.72f+ridge*.3f+face*.24f);
+-            float saddle=ramp(-.07f,-.64f,ridge+.35f*face+.52f*v);
+-            high*=1-.55f*saddle;
++            float knob=ramp(-.16f,.19f,large-pp*.72f+ridge*.3f);
+@@ -259 +216 @@
+-            if(high>0)arid=join(arid,paint.pair(STEPPE,SPUR,knob),high);
++            if(high>0)arid=mix(arid,paint.pair(STEPPE,SPUR,knob),high);
+@@ -264 +221 @@
+-                arid=join(arid,paint.pair(FAN,SAND,dunes),sand*(1-.89f*high));
++                arid=mix(arid,paint.pair(FAN,SAND,dunes),sand*(1-.89f*high));
+@@ -268,2 +225,2 @@
+-            if(rock>0)arid=join(arid,paint(PLATEAU),rock);
+-            land=join(land,arid,bare);
++            if(rock>0)arid=mix(arid,paint(PLATEAU),rock);
++            land=mix(land,arid,bare);
+@@ -271,5 +228 @@
+-        if(snow>0){
+-            // Let exposed slopes show broken stone below a coherent cap.
+-            float cap=snow*ramp(-1.49f,-.12f,ridge+.6f*pp-.19f*face+.34f*v);
+-            land=join(land,paint(ICE),cap);
+-        }
++        if(snow>0)land=mix(land,paint(ICE),snow);
+@@ -290 +243 @@
+-            float outer=34+v*29+pp*31+a*12+b*7-rough*.025f;
++            float outer=44+v*39+pp*35+a*13+b*8-rough*.035f;
+@@ -292,2 +245,2 @@
+-                        *open*soil*gap*ramp(488,105,rough)*(1-pool);
+-            if(green>0)rgb=join(rgb,paint(WILLOW)+tint,green*.91f);
++                        *open*soil*gap*ramp(488,105,rough);
++            if(green>0)rgb=mix(rgb,paint(WILLOW)+tint,green*.92f);
+@@ -325,2 +278,2 @@
+-        float grass=unit(.42f+v*.82f-pp*.77f+a*.44f-.61f*dry-.6f*steep-snow);
+-        float edge=clamp(3.f+cliff*7+shelf*11+b*3+a*5+pp*7-grass*3,2.f,27.f);
++        float grass=unit(.55f+v*.7f-pp*.86f+a*.44f-.61f*dry-.6f*steep-snow);
++        float edge=clamp(3.f+cliff*7+shelf*9+b*3+a*5+pp*7-grass*5,2.f,27.f);
+@@ -341 +294 @@
+-            float mask=s((depth+edge+2)/4)*(.87f+grain*.21f)*(1-.32f*grass);
++            float mask=s((depth+edge+2)/4)*(.81f+grain*.21f)*(1-.42f*grass);
+@@ -355 +308 @@
+-            float shadow=ramp(13+6*a,0,depth)*grass*(.41f+top*.5f);
++            float shadow=ramp(13+6*a,0,depth)*grass*(.5f+top*.5f);

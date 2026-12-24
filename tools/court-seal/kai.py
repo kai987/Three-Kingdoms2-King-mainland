@@ -24,8 +24,8 @@ names = ["曹操", "劉備", "孫權", "關羽", "趙雲", "諸葛亮"]
 
 
 class Trace(BasePen):
-    def __init__(self):
-        super().__init__(gs)
+    def __init__(self, glyphset=None):
+        super().__init__(gs if glyphset is None else glyphset)
         self.rings = []
 
     def _moveTo(self, p):

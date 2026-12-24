@@ -123,7 +123,7 @@
   const asView=p=>wide?E.fromBase(p):p;
   const field=root.GameRoadField&&root.GameRoadFit?.survey('eqc');
   const wet=root.GameBridgeBanks&&root.GameBridgeFit?root.GameBridgeFit.banks('eqc'):()=>false;
-  const records=seats(date),cities={},regional={},sites={},scales={},pins=new Map(),drifts=new Map();
+  const records=seats(date),cities={},regional={},sites={},pins=new Map(),drifts=new Map();
   for(const [id,old] of Object.entries(atlas.cities)){
    const entry=records[id],point=E.fromBase(old);
    const target=entry?round(E.project(...entry.slice(-2))):point;
@@ -133,7 +133,6 @@
    cities[id]=wide?landed:laea;
    const fit=root.GameFortSites?.[id+':'+landed.join(',')];
    sites[id]=fit?local(fit.slice(0,2)):cities[id];
-   scales[id]=fit?.[2]??base.iconScale(id);
    const key=pair(asView(old));
    pins.set(key,cities[id]);
    drifts.set(key,dist(landed,point));
@@ -232,7 +231,6 @@
   // use these offsets. Build the spatial index once per opening/projection.
   const adjusted={positions:sites,hitPolygon:base.layout(sites).hitPolygon};
   const chart=Object.freeze({...base,hitPolygon:adjusted.hitPolygon,regional,
-   iconScale:id=>scales[id]??base.iconScale(id),
    markers:(active,point,profiles)=>base.markers(active,point,profiles,adjusted),
    epoch:date,seat(id){
     const entry=records[id];
@@ -253,13 +251,24 @@
   });
   return {chart:root.GameHarbours?.register(chart,wide)??chart,meta:{...meta,by_path}};
  }
+ // Dated GIS registrations retain the transport layer for repeated previews.
+ // The per-layer key still checks route order, active sites and discoveries.
+ const surveys=new Map();
  let current;
  function select(scenario,expanded=false){
   if(!E||!root.GameMapGeography||!root.GameMapGeoBridges)return;
   const date=opening(scenario);
   if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date&&(!current.chart.gis||current.chart.gis.expanded===expanded))return;
   E.select(E.active);
-  const chart=root.GameGIS?.register(root.GameMapRegistration,date,expanded);
+  const base=root.GameMapRegistration,key=date+':'+Number(expanded);
+  const saved=surveys.get(key);
+  const chart=saved&&saved.base===base&&saved.gis===root.GameGIS&&saved.rim===root.GameRimDistricts
+    ?saved.chart:root.GameGIS?.register(base,date,expanded);
+  if(chart){
+   surveys.delete(key);
+   if(surveys.size>=3)surveys.delete(surveys.keys().next().value);
+   surveys.set(key,{base,gis:root.GameGIS,rim:root.GameRimDistricts,chart});
+  }
   current=chart?{chart,meta:root.GameMapGeoBridges}:build(date,root.GameMapRegistration,root.GameMapGeoBridges);
   root.GameMapRegistration=current.chart;
   root.GameMapGeoBridges=current.meta;

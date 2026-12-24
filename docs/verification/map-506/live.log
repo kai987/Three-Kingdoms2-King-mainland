@@ -1,0 +1,21 @@
+desktop 195 max delta 0.00008950284166525409 without active road [] [
+  'zhuya',
+  'normal',
+  998.6,
+  904.4,
+  0.0000604091644840151,
+  true,
+  10.256974006794959
+]
+largest deltas []
+221-07 max outpost / min ordinary wall px [ 33.2811279296875, 36.117431640625 ]
+touch 195 max delta 0.00008950284160317727 without active road [] [
+  'zhuya',
+  'normal',
+  998.6,
+  904.4,
+  0.00006040916469776193,
+  true,
+  10.25697400679496
+]
+largest deltas []

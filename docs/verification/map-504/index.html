@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山河对照 · Map 5.04</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071b19;color:#f9ebc7;font:16px/1.55 "Songti SC","Noto Serif CJK SC",serif}
+main{width:min(calc(100% - 28px),1220px);margin:20px auto 50px}
+header,nav,footer,.info,.versions{display:flex;align-items:center;gap:.6rem 1.1rem;flex-wrap:wrap}
+header,footer,.info,.versions{justify-content:space-between}
+header{border-bottom:1px solid #957340;padding-bottom:12px}
+h1{font-size:clamp(24px,3vw,34px);margin:0;letter-spacing:.12em}
+small,footer,.info{font-family:system-ui,sans-serif;color:#c2cfc4;font-size:14px}
+nav{gap:6px;margin:14px 0}
+button,a{color:#f7dfa4;text-underline-offset:4px}
+button{cursor:pointer;font:inherit;border:1px solid #957340;padding:6px 16px;background:#0b2923}
+button[aria-pressed=true]{background:#e8ca87;color:#15221d}
+button:hover{border-color:#ffedb7}
+#scene{margin:6px 0 9px;position:relative;aspect-ratio:17/12;overflow:hidden;border:1px solid #b6975a;--where:36%}
+img{display:block;position:absolute;width:100%;height:100%}
+#old{clip-path:inset(0 calc(100% - var(--where)) 0 0)}
+#bar{position:absolute;height:100%;left:var(--where);width:2px;background:#ffe6ac;box-shadow:0 0 4px #34260e}
+#bar::after{position:absolute;top:46%;content:"◀　▶";background:#102621eb;border:1px solid #ffe3a1;white-space:nowrap;padding:.45rem;transform:translateX(-50%);font-size:12px;border-radius:2px}
+input{position:absolute;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#scene:focus-within{outline:2px solid #fdc56b}
+.versions{font-size:15px;color:#f1d196}
+#caption{margin:.5rem 0 0}
+#tiers{display:flex;align-items:end;margin:12px 0 22px;border-bottom:1px solid #957340}
+figure{flex:1;margin:0;text-align:center;min-width:0}
+figure img{position:static;margin:auto;max-width:100%;height:auto}
+figcaption{font-size:15px;padding-bottom:16px}
+@media(max-width:650px){nav{display:grid;grid-template-columns:repeat(3,1fr)}button{padding:6px 1px}.versions{font-size:13px}main{margin-top:10px}}
+</style>
+<main>
+<header><h1>山河对照</h1><small>建安十三年　·　赤壁之战　 /　2400%</small></header>
+<nav aria-label="实机位置"></nav>
+<div class="versions"><span>旧版 5.03</span><small>左右拖动分隔线</small><span>新版 5.04</span></div>
+<div id="scene">
+<img id="fresh" alt="新版实机地图"><img id="old" alt="旧版实机地图">
+<div id="bar"></div><input type="range" aria-label="旧版所占宽度" min="0" max="100" value="36">
+</div>
+<div class="info"><a id="older">查看旧版原图</a><a id="play">进入游戏</a><a id="newer">查看新版原图</a></div>
+<p id="caption" aria-live="polite"></p>
+<div id="tiers">
+<figure><img width="232" src="compare/normal.webp" alt="普通城的单层门楼和居民坊巷"><figcaption>普通城</figcaption></figure>
+<figure><img width="288" src="compare/large.webp" alt="大城的重檐门楼与内城"><figcaption>大城</figcaption></figure>
+<figure><img width="336" src="compare/giant.webp" alt="巨城的多重城阙和宫殿"><figcaption>巨城</figcaption></figure>
+</div>
+<footer>两版使用相同的镜头和剧本，已关闭势力色。城郭原画保留透明背景，实机中城门略朝左下。</footer>
+</main>
+<script>
+const areas={
+ jiangxia:['江夏北岸','沿平坦的河谷铺开横向田块。北面的林带顺山势向河边延伸，旧治所周围的路痕随对应剧本显示。'],
+ campa:['瞻波','城郊保留金色熟田，向北和向东逐渐过渡到草地、小片树林和河岸植被。'],
+ ziwu:['子午谷道','从汉中向东看，子午道沿汉水北岸进入石泉方向。南岸其余路线仍在。'],
+ luan:['右北平','濡水沿原河道逐段收窄，往辽西的过水段随两岸缩短。'],
+ plain:['恒河平原','远离城池的平原以林地和草地为主，河边和低地仍留有零星耕地。'],
+ jiangling:['江陵','两岸城池、港口和道路保留原位。城楼与角楼的轮廓在各档城池之间有所区别。']
+};
+const $=s=>document.querySelector(s);
+function select(key){
+ const [label,copy]=areas[key];
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.key===key));
+ for(const [image,link,v] of [['#old','#older','old'],['#fresh','#newer','new']]){
+  $(link).href=$(image).src='compare/'+key+'-'+v+'.jpg';
+  $(image).alt=label+(v==='old'?'旧版':'新版');
+ }
+ $('#caption').textContent=copy;
+ $('#play').href='http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/?map5='+key+'#red-fleet';
+}
+for(const [key,[label]] of Object.entries(areas)){
+ const b=document.createElement('button');
+ b.textContent=label;b.dataset.key=key;
+ b.onclick=()=>{select(key);history.replaceState(null,'','#'+key)};
+ $('nav').append(b);
+}
+$('input').oninput=e=>$('#scene').style.setProperty('--where',e.target.value+'%');
+select(Object.hasOwn(areas,location.hash.slice(1))?location.hash.slice(1):'jiangxia');
+</script>
+</html>

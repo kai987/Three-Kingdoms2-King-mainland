@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'source'), str(ROOT / 'tests')]
@@ -87,6 +88,53 @@ class FactionDomesticTests(unittest.TestCase):
         game.command('set_domestic', dict(faction='shu', civil=civil, military=military,
                                          policy=policy or {}), game.revision)
         return civil, military
+
+    def test_scoped_closing_pass_rereads_officer_eligibility_and_facilities(self):
+        from remake import facilities
+        game = self.game()
+        state = game.state
+        before = domestic.appointments(state, 'shu')['civil']
+        self.assertIsNotNone(before)
+        with patch.object(domestic, '_appoint', wraps=domestic._appoint) as appoint, \
+                patch.object(treasures, '_governor', wraps=treasures._governor) as govern:
+            for step in (1, 2):
+                domestic.synchronize(game, state, owners=('shu',))
+                treasures.synchronize(game, state, owners=('shu',))
+                self.assertEqual(appoint.call_count, step)
+                self.assertEqual(govern.call_count, step * sum(c.owner == 'shu' for c in state.cities.values()))
+                if step == 1:
+                    state.officers[before].health = 0
+            self.assertNotEqual(domestic.appointments(state, 'shu')['civil'], before)
+        scoped = deepcopy(state.extension)
+        domestic.synchronize(game, state)
+        treasures.synchronize(game, state)
+        self.assertEqual(state.extension, scoped)
+        with patch.object(facilities, '_new_city', wraps=facilities._new_city) as create:
+            facilities.synchronize(game, state)
+            self.assertEqual(create.call_count, 0)
+            del facilities._pool(state)['cities']['xiangyang']
+            facilities.synchronize(game, state)
+            self.assertEqual(create.call_count, 1)
+
+    def test_staging_only_checks_matching_routes_and_rechecks_same_turn(self):
+        from types import SimpleNamespace as NS
+        from remake import staging_supply as staging
+        march = dict(id='a', owner='shu', status='outbound', departure_turn=1, quote=dict(path=['road']),
+                     supply=dict(retreat_requested=False, route_days=1, clock_tick=2))
+        rows = [dict(city=city, army='a', owner='shu', turn=1, path=['road'], route_day=3,
+                     expires=5, reserved=amount) for city, amount in [('x', 10), ('y', 20)]]
+        state = NS(cities={key: NS(owner='shu') for key in 'xy'},
+                   extension={staging.FIELD: rows, 'travel': dict(marches=[march])})
+        with patch.object(staging, 'route_key', wraps=staging.route_key) as check:
+            self.assertEqual(staging.held(state, 'x'), 10)
+            self.assertEqual(check.call_count, 1)
+            march['supply']['retreat_requested'] = True
+            self.assertEqual(staging.held(state, 'x'), 0)
+            march['supply']['retreat_requested'] = False
+            state.cities['x'].owner = 'wei'
+            self.assertEqual(staging.held(state, 'x'), 0)
+            self.assertEqual(staging.held(state, 'y'), 20)
+            self.assertEqual(check.call_count, 2)
 
     def test_one_pair_from_two_rosters_controls_both_cities_and_view_is_pure(self):
         game = self.game()

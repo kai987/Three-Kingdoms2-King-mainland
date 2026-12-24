@@ -245,12 +245,39 @@ def playable_catalogs():
             for name in json.loads((HERE / 'data' / group / 'index.json').read_text(encoding='utf-8'))['catalogs']]
 
 
+def regional_art_static_assets():
+    """Publish only the named paintings and regional symbols used by this build."""
+    assets = {'/' + name: (name, 'text/javascript; charset=utf-8')
+              for name in ('officer-paintings.js', 'regional-art.js')}
+    registry = (HERE / 'officer-paintings.js').read_text(encoding='utf-8')
+    portraits = json.loads(registry.split('Object.freeze(', 1)[1].split(');', 1)[0])
+    names = []
+    for key, side in portraits.items():
+        if not re.fullmatch(r'[a-z0-9_-]{1,100}', key) or not isinstance(side, int) or side < 160:
+            raise ValueError('Invalid officer painting')
+        names.append(f'officers/{key}')
+    for kind, keys in (
+            ('town', 'bactria gandhara taxila mathura ganges oasis southern lanka steppe highland taiga '
+                     'yayoi fortress samhan pyu mekong cham islands upland woodland'),
+            ('port', 'yayoi samhan india lanka pyu mekong islands')):
+        names.extend(f'regional/{kind}-{k}' for k in keys.split())
+    for key in names:
+        path = f'assets/{key}.webp'
+        if (HERE / path).is_file() and not (HERE / path).is_symlink():
+            assets['/' + path] = (path, 'image/webp')
+    return assets
+
+
 def court_ruler_static_assets():
     """Publish only the named portraits from the generated client registry."""
     assets = {'/court-rulers.js': ('court-rulers.js', 'text/javascript; charset=utf-8')}
     registry = (HERE / 'court-rulers.js').read_text(encoding='utf-8')
     for key in re.findall(r'^  "((?:san14-candidate-[0-9]{4}|historical-[a-z-]+|world-[a-z_]+-chief))":', registry, re.M):
-        for tier in ('', 'thumb/'):
+        tiers = ('', 'thumb/')
+        if key in ('san14-candidate-0521', 'san14-candidate-0952',
+                   'san14-candidate-0553', 'san14-candidate-0032'):
+            tiers += ('imperial/', 'imperial/thumb/')
+        for tier in tiers:
             path = f'assets/court/rulers/{tier}{key}.webp'
             if (HERE / path).is_file() and not (HERE / path).is_symlink():
                 assets['/' + path] = (path, 'image/webp')
@@ -261,6 +288,9 @@ def historical_cover_static_assets():
     """Publish the catalog paintings and the curated historical scenes."""
     assets = {}
     keys = ['zhang-jiao', 'changshe', 'guangzong', 'baima', 'longzhong', 'changban', 'xiaoyao', 'white-robes', 'yiling', 'eight-formations', 'wooden-ox', 'ganlu']
+    # Keep both web entry points on the same explicit list as the carousel.
+    registry = (HERE / 'loading-cover.js').read_text(encoding='utf-8')
+    keys.extend(re.findall(r'^  \["mainland[0-9]{3}-[0-9]{2}(?:-[a-z]+)?","(record-[0-9]{3})",', registry, re.M))
     keys.extend(Path(name).stem for name in playable_catalogs()
                 if re.fullmatch(r'(?:campaigns|supplements)/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name))
     for key in keys:
@@ -430,7 +460,7 @@ def map_canal_static_assets():
 
 def map_detail_static_assets():
     from itertools import chain
-    charts = ('world', 'outpost', 'normal', 'large', 'giant', *(f'eqc-{x}-{y}' for x in range(12) for y in range(12)))
+    charts = ('world', 'expanded', 'outpost', 'normal', 'large', 'giant', *(f'eqc-{x}-{y}' for x in range(-2, 12) for y in range(-2, 12)))
     files = (f'assets/map-detail/{projection}-{x}-{y}.webp'
              for projection, count in [('eqc', 6), ('laea', 4)]
              for x in range(count) for y in range(count))
@@ -1040,6 +1070,9 @@ def main():
               '/map-d22-412-data.js': ('map-d22-412-data.js', 'text/javascript; charset=utf-8'),
               '/assets/map-d22-412.webp': ('assets/map-d22-412.webp', 'image/webp'),
               '/map-harbours.js': ('map-harbours.js', 'text/javascript; charset=utf-8'),
+              '/map-rim-districts.js': ('map-rim-districts.js', 'text/javascript; charset=utf-8'),
+              '/map-rim-data.js': ('map-rim-data.js', 'text/javascript; charset=utf-8'),
+              '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),
               '/map-gis-data.js': ('map-gis-data.js', 'text/javascript; charset=utf-8'),
               '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),
@@ -1084,6 +1117,8 @@ def main():
               '/assets/controls/tabs.svg': ('assets/controls/tabs.svg', 'image/svg+xml'),
               '/assets/controls/outer.svg': ('assets/controls/outer.svg', 'image/svg+xml'),
               '/assets/controls/emblems.webp': ('assets/controls/emblems.webp', 'image/webp'),
+              '/assets/controls/emblems-normal.svg': ('assets/controls/emblems-normal.svg', 'image/svg+xml'),
+              '/assets/controls/emblems-selected.svg': ('assets/controls/emblems-selected.svg', 'image/svg+xml'),
               '/assets/controls/finial.webp': ('assets/controls/finial.webp', 'image/webp'),
               '/assets/controls/gilt.webp': ('assets/controls/gilt.webp', 'image/webp'),
               '/assets/controls/standard.webp': ('assets/controls/standard.webp', 'image/webp'),
@@ -1165,6 +1200,11 @@ def main():
               '/assets/map-winter.webp': ('assets/map-winter.webp', 'image/webp'),
               '/assets/map-land.png': ('assets/map-land.png', 'image/png'),
               '/assets/map-river-boat.webp': ('assets/map-river-boat.webp', 'image/webp'),
+              '/assets/map-river-guard.webp': ('assets/map-river-guard.webp', 'image/webp'),
+              '/assets/map-sea-tower.webp': ('assets/map-sea-tower.webp', 'image/webp'),
+              '/assets/map-quay-sea.webp': ('assets/map-quay-sea.webp', 'image/webp'),
+              '/assets/map-quay-river.webp': ('assets/map-quay-river.webp', 'image/webp'),
+              '/assets/map-quay-ferry.webp': ('assets/map-quay-ferry.webp', 'image/webp'),
               '/assets/map-sea-junk.webp': ('assets/map-sea-junk.webp', 'image/webp'),
               '/assets/map-canal-ripples.webp': ('assets/map-canal-ripples.webp', 'image/webp'),
               '/assets/map-fort-normal.webp': ('assets/map-fort-normal.webp', 'image/webp'),
@@ -1185,6 +1225,7 @@ def main():
               '/assets/court-reading.woff2': ('assets/court-reading.woff2', 'font/woff2'),
               '/assets/court-miu.woff': ('assets/court-miu.woff', 'font/woff'),
               '/assets/unifont.woff': ('assets/unifont.woff', 'font/woff')}
+    static.update(regional_art_static_assets())
     static.update(portrait_static_assets())
     static.update(civil_portrait_static_assets())
     static.update(frontier_portrait_static_assets())

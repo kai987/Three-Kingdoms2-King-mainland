@@ -122,7 +122,7 @@ class WorldCampaign(TestCase):
                                 base.data['travel_rules']['geometry_sha256'])
             self.assertEqual(full.map_cities['yueban']['name'], '悅般國')
             self.assertEqual(set(s.game.state.cities)-set(base.data['active_cities']), set(world_campaign.SITES))
-            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 76)
+            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 92)
             self.assertTrue(result['catalog']['full_world'])
             with grain_units.using(s.game.state), s.game._strategy_routes():
                 ai = StrategicAI(s.game, s.game.state)
@@ -182,8 +182,8 @@ class WorldCampaign(TestCase):
         result = s.command('new',dict(faction='observer',seed=2026,full_world=True),0)
         pack = result['catalog']['world_pack']
         t = s.game.state
-        self.assertEqual(len(world_campaign.SITES),54)
-        self.assertEqual(len(world_campaign.REALMS),45)
+        self.assertEqual(len(world_campaign.SITES),68)
+        self.assertEqual(len(world_campaign.REALMS),48)
         for key,owner in world_campaign.OWNERS.items():
             self.assertEqual(t.cities[key].owner,owner)
             self.assertEqual(pack['initial_owners'][key],owner)
@@ -192,7 +192,7 @@ class WorldCampaign(TestCase):
             self.assertEqual(result['catalog']['faction_resources'][owner],pack['faction_resources'][owner])
         with grain_units.using(t),s.game._strategy_routes():
             ai = StrategicAI(s.game,t)
-            for owner in world_campaign.REALMS:
+            for owner in set(world_campaign.OWNERS.values()):
                 self.assertLessEqual(set(ai.attack_approaches(owner)),world_campaign.SITES.keys())
             self.assertIn('linyi',ai.attack_approaches('shi_xie'))
             self.assertIn('taxila',ai.attack_approaches('realm_wucha'))
@@ -342,7 +342,7 @@ class FrontierIdentities(TestCase):
                 self.assertEqual(legs[key]['bridge_days'],0)
                 self.assertEqual(leg['days']-legs[key]['days'],leg['bridge_days'])
         self.assertEqual(len({tuple(p['profile'][k] for k in ('martial_strength','intellect','virtue'))
-                              for p in new.data['people'] if p['person_id'].startswith('world-')}),108)
+                              for p in new.data['people'] if p['person_id'].startswith('world-')}),136)
 
     def test_kushan_seats_and_previous_direct_road(self):
         s = self.session()
@@ -352,7 +352,7 @@ class FrontierIdentities(TestCase):
         self.assertEqual(new.sha256, 'ccdf1225db139bd2b8298126ae2e3c307c98614a58f74816f9efa74000acda9f')
         latest = s.world_catalog(s.game.catalog)
         self.assertEqual(set(latest.data['active_cities']) - set(new.data['active_cities']),
-                         {'huangzhong', 'liangshao', 'zhangzhung'})
+                         {'huangzhong', 'liangshao', 'zhangzhung'} | world_campaign.RIM)
         for place in world_campaign.PLATEAU:
             self.assertTrue(latest.climate.cities[place]['snow_enabled'])
             self.assertEqual(latest.climate.cities[place]['elevation_class'], 'highland')
@@ -381,7 +381,8 @@ class FrontierIdentities(TestCase):
         # These regional state hashes come from V3.1.0.1 and the peninsula branch.
         cases = (
             (2, 'gaya', '73fbb885ec4f2627ff134c4b66d9f9aee0122454871757b4e575aa100f3426fb'),
-            (False, 'okjeo', '6050258ac6824b0e03f554a75e4035d6d824eebfec921386a1dbf033c2fb3923'),
+            (6, 'okjeo', '6050258ac6824b0e03f554a75e4035d6d824eebfec921386a1dbf033c2fb3923'),
+            (False, 'okjeo', 'b0a5fa07d3d659d1a3eeecd1cbd5a90146d9dddfadf73677b2801d0ac625ce70'),
             (4, 'okjeo', 'f3c2606c06996e1747e96b7421311a109b0540210cf48bf2b47e3e820f1c47d1'),
             (3, 'okjeo', '40966448b3d8d3a3ae37648ea32b4af937550e3577df29054127030d7b357b0d'),
         )
@@ -430,8 +431,8 @@ class FrontierIdentities(TestCase):
                 seen.add(index)
                 self.assertTrue((files/(record['portrait']+'.webp')).is_file())
             self.assertEqual(seen,{1,2,3,4,5})
-        self.assertEqual(len(names),235)
-        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),369)
+        self.assertEqual(len(names),250)
+        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),412)
         for key in world_campaign.SITES:
             for title in ('chief','guard'):
                 self.assertTrue((files/f'world-{key}-{title}.webp').is_file())
@@ -447,8 +448,11 @@ class FrontierIdentities(TestCase):
         with patch.object(civil_staff,'_effective_count',return_value=1):
             civil_staff._offer(s.game,state,city,row,'ordinary')
             person=row['candidate'].copy()
-            self.assertEqual(person['portrait'],'local-saro-2')
-            self.assertEqual(person['name'],'昔達')
+            # The 14 new offers advance the sequence. An older clerk ID
+            # must still resolve to exactly the previous saved portrait.
+            old=civil_staff._recruit_record(s.game,state,int(person['id'].split('-')[1])-14,'saro')
+            self.assertEqual((old['portrait'],old['name']),('local-saro-2','昔達'))
+            self.assertEqual((person['portrait'],person['name']),('local-saro-1','朴阿干'))
             row['candidate']['portrait']='local-saro-3'
             with self.assertRaisesRegex(ValueError,'identity'):
                 civil_staff.validate(s.game,state)

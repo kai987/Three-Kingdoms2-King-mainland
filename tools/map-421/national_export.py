@@ -41,7 +41,7 @@ def export(d,db):
     for k,c in d.get('channels',{}).items():
         for i,t in enumerate(c['parts']):
             feature('navigable',k+'-'+str(i+1),'LineString',t['p'],river=c['name'],base=t['base'],width=t['width'],
-                    scale=3,lanes=json.dumps(c['lanes']),refs=' '.join(c['refs']))
+                    scale=c.get('multiplier',3),lanes=json.dumps(c['lanes']),refs=' '.join(c['refs']))
     if 'fords' in d:
         feature('hydro_survey','hun','LineString',d['hun']['p'],river='浑河',flag='HN HR',method='valley')
         for k,f in d['fords'].items():

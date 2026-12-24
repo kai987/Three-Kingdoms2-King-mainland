@@ -1,14 +1,22 @@
 """Optional playable frontier. All economic values and paths are game estimates."""
 from copy import copy, deepcopy
 from functools import cached_property, lru_cache
+from dataclasses import replace
 from hashlib import sha256
 from math import asin, ceil, cos, radians, sin, sqrt
 import json
 
 from . import grain_units, plateau_march
-from .world_sites import SITES, ROUTES as ALL_ROUTES
+from .world_sites import SITES as ORIGINAL_SITES, ROUTES as ORIGINAL_ROUTES
+from . import rim_sites
 from .world_bridges import BRIDGE_DAYS
 
+# Never insert between the saved sites: role numbers are derived from order.
+SITES = {**ORIGINAL_SITES, **rim_sites.SITES}
+ALL_ROUTES = ORIGINAL_ROUTES + rim_sites.ROUTES
+BACTRIA = frozenset(('balkh', 'emshi', 'termez', 'dalverzin'))
+LATE_OPENING = 249  # scenario cut, not a claim about a precise conquest date
+RIM = frozenset(rim_sites.SITES)
 WEST = 'https://zh.wikisource.org/zh-hant/後漢書/卷88'
 WA = 'https://zh.wikisource.org/zh-hant/三國志/卷30'
 SOUTH = 'https://zh.wikisource.org/zh-hant/梁書/卷54'
@@ -17,8 +25,9 @@ PLATEAU = frozenset(('huangzhong','liangshao','zhangzhung'))
 GANGES = frozenset(('saketa','kausambi','pataliputra','campa'))
 ARCHIVED_ROUTES = [r for r in ALL_ROUTES if r[:2] == ['mathura','tamralipti']]
 ROUTES = [r for r in ALL_ROUTES if r not in ARCHIVED_ROUTES]
-GANGES_ROUTES = [r for r in ROUTES if not PLATEAU.intersection(r[:2])]
-OLD_ROUTES = [r for r in ALL_ROUTES if not (GANGES | PLATEAU).intersection(r[:2])]
+V6_ROUTES = [r for r in ORIGINAL_ROUTES if r not in ARCHIVED_ROUTES]
+GANGES_ROUTES = [r for r in V6_ROUTES if not PLATEAU.intersection(r[:2])]
+OLD_ROUTES = [r for r in ORIGINAL_ROUTES if not (GANGES | PLATEAU).intersection(r[:2])]
 SOURCES = {
     'huangzhong':'https://zh.wikisource.org/wiki/後漢書/卷87',
     'liangshao':'https://zh.wikisource.org/zh-hant/三國志/卷16',
@@ -49,10 +58,22 @@ EXTRA = PENINSULA | frozenset(k for k,v in SITES.items() if v[-1] in ('N','S','H
 PARENT = {**dict.fromkeys(GANGES,'taxila'),'oceo':'funan','ksetra':'pyu','halin':'pyu','east_xianbei':'danhan','mathura':'taxila'}
 POLITIES = {'pyu':'驃城邦','danhan':'鮮卑','taxila':'貴霜','madurai':'潘地亞',
             'anuradhapura':'獅子國','tamralipti':'耽摩栗底港','xiyu':'西域長史府'}
-OWNERS = {k:'realm_'+PARENT.get(k,k) for k in SITES}
-REALMS = frozenset(OWNERS.values())
+PARENT.update({**dict.fromkeys(BACTRIA - {'balkh'}, 'balkh'),
+               **dict.fromkeys(('purusa','nagara','kapisa','kabul'), 'taxila'),
+               'khovd':'selenga', 'orkhon':'selenga', 'tuul':'zhangbei', 'kerulen':'zhangbei'})
+POLITIES.update(zhangbei='代北鮮卑', selenga='北丁令', balkh='貴霜沙王國')
+SOURCES.update({key: WA if row[-1]=='N' else 'https://www.iranicaonline.org/articles/kushanshahs-01/'
+                for key,row in rim_sites.SITES.items()})
+CENTRES.update(('purusa','balkh','selenga','zhangbei'))
+HIGHLANDS = HIGHLANDS | {'kabul','kapisa','khovd'}
+OASES.update(BACTRIA | {'purusa','nagara'})
+LATE_OWNERS = {k:'realm_'+PARENT.get(k,k) for k in SITES}
+OWNERS = {**LATE_OWNERS, **dict.fromkeys(BACTRIA, 'realm_taxila')}
+REALMS = frozenset(LATE_OWNERS.values())
 # Stable game roles. Never silently reassign an existing historical person.
-ROLES = {key:1084+2*i for i,key in enumerate(SITES)}
+ROLES = {key:1084+2*i for i,key in enumerate(ORIGINAL_SITES)}
+# Reserve the entire classic table. The Runan story uses 1199 for Cai Yang.
+ROLES.update({key:1200+2*i for i,key in enumerate(rim_sites.SITES)})
 
 
 def protected(owner, destination):
@@ -71,18 +92,18 @@ def garrison(key):
     return (1850,950) if stock(key)['reserves']==800 else (740,460)
 
 
-def realm_preview(sites=SITES):
+def realm_preview(sites=SITES, owners=OWNERS):
     from .map_presentation import frontier_colors
     # Append new colours without reassigning older realm flags.
-    order = sorted(REALMS, key=lambda k:(k[6:] in PLATEAU,k))
+    order = sorted(REALMS, key=lambda k:(k[6:] in RIM,k[6:] in PLATEAU,k))
     colors = dict(frontier_colors(tuple(order)))
     factions, resources = [], {}
     for key,(name,*_) in sites.items():
-        owner = OWNERS[key]
-        if key not in PARENT:
+        owner = owners[key]
+        if owner == 'realm_'+key:
             title = POLITIES.get(key,name)
             factions.append(dict(id=owner, name=title, world_realm=True, color=colors[owner],
-                                 captain=name+'主', city=key,
+                                 captain=rim_sites.OFFICERS[key][0] if key in RIM else name+'主', city=key,
                                  standard=[title[0],0,1], initial_officers=0,
                                  ruler_person_id='world-'+key+'-chief'))
         totals=resources.setdefault(owner,dict(gold=0,grain=0,reserves=0,troops=0,cities=0))
@@ -93,7 +114,8 @@ def realm_preview(sites=SITES):
     counts={k:2*v['cities'] for k,v in resources.items()}
     for row in factions:
         row['initial_officers']=counts[row['id']]
-    return dict(factions=factions,faction_colors=colors,initial_owners=OWNERS.copy(),faction_resources=resources,
+    return dict(factions=factions,faction_colors={k:colors[k] for k in counts},
+                initial_owners={key:owners[key] for key in sites},faction_resources=resources,
                 faction_officers=counts)
 
 
@@ -112,10 +134,13 @@ def staff(data, key, classic=False):
     name=SITES[key][0]
     year=data['start_year']
     for i,amount in enumerate(garrison(key)):
-        chief=i==0 and key not in PARENT
+        owner=data['initial_owners'][key]
+        chief=i==0 and owner=='realm_'+key
         ident=ROLES[key]+i
         person='world-'+key+('-guard' if i else '-chief')
         label=name+('主' if chief else '守' if i==0 else '尉')
+        if key in RIM:
+            label=rim_sites.OFFICERS[key][i]
         data['people'].append(dict(person_id=person,name=label,runtime_id=ident,
             birth_year=year-30-i,service_year=year,death_year=year+45-i,
             chronology_basis='world_role_game_estimate',portrait_policy='generic_placeholder' if classic else 'generated',
@@ -125,7 +150,7 @@ def staff(data, key, classic=False):
         data['appearance_windows'][person]=[]
         data['equipment_initial'][person]=dict(weapon_id=0,armor_id=0,basis='world_role_game_estimate')
         if chief:
-            data['faction_rulers'][OWNERS[key]]=ident
+            data['faction_rulers'][owner]=ident
         if not i:
             data['initial_governors'][key]=dict(person_id=person,source=data['city_history'][key]['sources'][0])
 
@@ -172,7 +197,7 @@ def leg(a,b,kind,via,coordinates,positions,rules):
         water=0
         days=ceil(land/speed[kind])
     route_id=f'{a}:{b}:{mode}'
-    bridges=BRIDGE_DAYS.get(route_id,0)
+    bridges=BRIDGE_DAYS.get(route_id,rim_sites.CROSSINGS.get(route_id,0))
     return {'id':route_id,'from':a,'to':b,'mode':mode,'terrain':kind,
             'distance_km':round(land+water,1),'land_km':round(land,1),'sea_km':round(water,1),
             'days':max(1,days)+bridges,'draw':draw,'bridge_days':bridges,'transfer_days':2 if sea else 0}
@@ -193,25 +218,35 @@ def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
         coords[key]=[east,north]
         positions[key]=position(coords[key])
         cities.append(dict(id=key,name=name,position=positions[key],terrain=terrain(key),world_site=True))
+        if key in RIM:
+            cities[-1]['rim_kind']=rim_sites.KINDS[key]
     legs=[leg(a,b,t,via,coords,positions,data['travel_rules']) for a,b,t,via in routes]
     if altitude:
         for road in legs:
             plateau_march.configure(road,data['travel_rules']['speeds']['mountain'])
     # Register old polylines for resumed marches, never as new-game options.
     archived = [leg(a,b,t,via,coords,positions,data['travel_rules'])
-                for a,b,t,via in ARCHIVED_ROUTES] if routes is ROUTES else []
-    return dict(cities=cities,**realm_preview(sites),archived_roads=archived,regional_roads=[r for r in legs if r['mode']=='land'],
+                for a,b,t,via in ARCHIVED_ROUTES] if routes is ROUTES or routes is V6_ROUTES else []
+    dated = {}
+    if sites is SITES:
+        # All scenarios use one immutable road network. Share the two small
+        # political summaries between setup and new-game creation.
+        dated = dict(late_year=LATE_OPENING, late=realm_preview(sites,LATE_OWNERS))
+    return dict(cities=cities,**realm_preview(sites),**dated,archived_roads=archived,
+                regional_roads=[r for r in legs if r['mode']=='land'],
                 sea_routes=[r for r in legs if r['mode']=='sea'])
 
 
 def configure(data,pack,legacy=False):
     excluded = excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
+    if not legacy and data['start_year']>=pack['late_year']:
+        pack.update(pack['late'])
     if legacy:
         pack['cities']=[c for c in pack['cities'] if c['id'] in sites]
         for field in ('regional_roads','sea_routes'):
             pack[field]=[r for r in pack[field] if r['from'] not in excluded and r['to'] not in excluded]
-            if legacy in (3,4):
+            if legacy in (3,4,5,6):
                 continue
             for row in pack[field]:
                 row['days']-=row['bridge_days']
@@ -234,6 +269,15 @@ def configure(data,pack,legacy=False):
             detail=f'{name} · {seat}（{note}）。地望有異說，地圖採候選位置。地方據點可佔領，兵糧、人口與道路為遊戲推定。',
             detail_ja=f'{name} · {seat}（{note}）。比定地の一例。占領可能な在地拠点で、兵糧・人口・経路は推定値です。',
             neutral_label=name+'（中立）',sources=[source])
+        if key in RIM:
+            history=data['city_history'][key]
+            if group=='X':
+                raw=rim_sites.SURVEY[key]
+                history['sources'].insert(0,'https://pleiades.stoa.org/places/'+raw)
+            history['detail']+=(' 以季節營地代表活動區，曲線為遊戲分區。' if group=='N'
+                                else ' 249 年起的新劇本將大夏四城分列貴霜沙，確切年代與範圍未定。')
+            history['detail_ja']+=(' 季節営地と活動域を仮定。' if group=='N'
+                                   else ' 249年以降のシナリオでバクトリア四都市をクシャーンシャー領とした。')
         if key in PLATEAU:
             data['city_history'][key]['detail']+=(' 阿里古墓為文化區線索，象雄王都與年代未定。' if key=='zhangzhung'
                 else ' 羌部活動區按河谷推定，兩部的獨立建制為遊戲設計。')
@@ -248,6 +292,10 @@ def configure(data,pack,legacy=False):
         data['city_coordinates'][key]=[east,north]
         data['initial_owners'][key]='neutral'
         data['city_profiles'][key]=dict(tier='normal',label='普通城',basis='world_frontier_estimate')
+        if key in RIM and group=='N':
+            data['city_profiles'][key].update(label='季節營地',basis='pastoral_camp_estimate')
+        if key=='purusa':
+            data['city_profiles'][key].update(tier='large',label='大城')
         centre=key in CENTRES
         trade=key in PORTS or key in OASES
         data['initial_city_resources'][key]=dict(gold=400 if trade else 280,grain=1500 if centre else 950,
@@ -256,7 +304,7 @@ def configure(data,pack,legacy=False):
         data['initial_city_development'][key]=dict(land=120 if centre else 85,industry=110 if trade else 65,
             population=24000 if centre else 9600 if trade else 5400,governance=50)
         if legacy is not True:
-            data['initial_owners'][key]=OWNERS[key]
+            data['initial_owners'][key]=pack['initial_owners'][key]
             data['initial_city_resources'][key]=stock(key)
             staff(data,key,classic=legacy==2)
     for field,links in (('regional_roads','links'),('sea_routes','sea_links')):
@@ -271,25 +319,27 @@ def configure(data,pack,legacy=False):
 
 
 def excluded_sites(legacy):
+    if legacy in (5,6):
+        return RIM
     if legacy==4:
-        return PLATEAU
+        return PLATEAU | RIM
     if legacy==3:
-        return GANGES | PLATEAU
+        return GANGES | PLATEAU | RIM
     if legacy==2:
-        return PENINSULA | GANGES | PLATEAU
-    return EXTRA if legacy and legacy!=5 else ()
+        return PENINSULA | GANGES | PLATEAU | RIM
+    return EXTRA | RIM if legacy else ()
 
 
 @lru_cache(maxsize=128)
 def identity(base_hash,legacy=False):
     # Dict order and the original bridge schedule are part of each save ID.
-    version=1 if legacy is True else legacy or 6
-    if version==5:
-        legacy=False
+    version=1 if legacy is True else legacy or 7
     excluded=excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
     routes=ROUTES
-    if legacy:
+    if legacy in (5,6):
+        routes=V6_ROUTES
+    elif legacy:
         source=GANGES_ROUTES if legacy==4 else OLD_ROUTES
         routes=[r for r in source if not excluded.intersection(r[:2])]
     settings=[sites,routes]
@@ -300,6 +350,8 @@ def identity(base_hash,legacy=False):
         settings.append({k:v for k,v in BRIDGE_DAYS.items() if tuple(k.split(':')[:2]) in active})
     if version>=6:
         settings.extend([plateau_march.HEIGHTS,plateau_march.SPEED,plateau_march.THRESHOLDS])
+    if version>=7:
+        settings.extend([LATE_OPENING,LATE_OWNERS,rim_sites.OFFICERS,rim_sites.CROSSINGS,rim_sites.KINDS])
     rules=json.dumps(settings,separators=(',',':'))
     return sha256((f'world-{version}:'+base_hash+':'+rules).encode()).hexdigest()
 
@@ -311,18 +363,23 @@ def expand(base,pack,legacy=False):
         if isinstance(descriptor,cached_property):
             vars(catalog).pop(field,None)
     catalog.data=deepcopy(base.data)
-    if legacy==5:
-        pack=additions(base.data, altitude=False)
+    if legacy in (5,6):
+        pack=additions(base.data,V6_ROUTES,ORIGINAL_SITES,altitude=legacy==6)
     elif legacy:
         # Recreate the original officer counts as well as the route schedule.
         omitted=PLATEAU if legacy==4 else PLATEAU | GANGES
-        sites={k:v for k,v in SITES.items() if k not in omitted}
+        sites={k:v for k,v in ORIGINAL_SITES.items() if k not in omitted}
         pack=additions(base.data, GANGES_ROUTES if legacy==4 else OLD_ROUTES, sites)
     else:
         pack=deepcopy(pack)
-    configure(catalog.data,pack,False if legacy==5 else legacy)
-    if not legacy:
+    configure(catalog.data,pack,legacy)
+    if not legacy or legacy==6:
         catalog.data['plateau_march']=True
+    if not legacy:
+        # The original 1,200-slot table ends inside the new garrison IDs.
+        cap=max(catalog.rules.runtime_capacity,max(ROLES.values())+2)
+        catalog.data['rules']['runtime_capacity']=cap
+        catalog.rules=replace(catalog.rules,runtime_capacity=cap)
     catalog.index_people()
     catalog.sha256=identity(base.sha256,legacy)
     catalog.data['travel_rules']['geometry_sha256']=catalog.sha256
