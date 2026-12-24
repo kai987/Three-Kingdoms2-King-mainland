@@ -530,6 +530,10 @@ test('pixel loading cover animates, plays the original title and waits for Start
   await expect(cover).toBeVisible();await expect(cover).toHaveAttribute('data-phase','ready');
   await expect(start).toHaveText('ゲーム開始');await expect(start).toBeEnabled();
   await page.screenshot({path:testInfo.outputPath('loading-cover-ready-ja.png'),fullPage:false});
+  // Pin the classic 184 opening for the keyboard assertion. On a slow boot
+  // the captioned carousel can already be several chapters ahead.
+  await page.locator('#cover-switch').click();
+  await expect(cover).toHaveAttribute('data-cover','classic');
   await start.focus();await page.keyboard.press('Enter');await expect(cover).toBeHidden();
   await expect(page.locator('#scenario')).toHaveValue('mainland184-02');await expect(page.locator('#allocate')).toHaveCount(0);
   expect(await page.evaluate(async()=>{const response=await fetch('/api/state');const value=await response.json();return(value.view||value).game;})).toBeNull();
@@ -1070,10 +1074,19 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  await expect(map.locator('#map-landscape > image')).toHaveCount(0);
  await expect(map.locator('.city-tablet').first()).toBeVisible();
  await expect(map.locator('.map-fort').first()).toBeVisible();
- const fortArt=await map.locator('image.fort-art').evaluateAll(nodes=>Promise.all(nodes.map(async node=>{
+ const allArt=await map.locator('image.fort-art').evaluateAll(nodes=>Promise.all(nodes.map(async node=>{
   const img=new Image();img.src=node.getAttribute('href');await img.decode();
   return {src:img.src,width:img.naturalWidth,filter:getComputedStyle(node).imageRendering};
  })));
+ const fortArt=allArt.filter(f=>!f.src.includes('/assets/regional/'));
+ const regional=allArt.filter(f=>f.src.includes('/assets/regional/'));
+ expect(regional.filter(f=>f.src.includes('/town-'))).toHaveLength(20);
+ expect(regional.filter(f=>f.src.includes('/port-'))).toHaveLength(7);
+ expect(new Set(regional.map(f=>f.src)).size).toBe(27);
+ for(const icon of regional){
+  expect(icon.width).toBeGreaterThanOrEqual(192);
+  expect(icon.filter).toBe('auto');
+ }
  expect(fortArt).toHaveLength(4);
  for(const fort of fortArt){
   expect(fort.src).toMatch(/\/assets\/map-fort-(normal|large|giant|outpost)\.webp\?v=[a-f0-9]{64}$/);
@@ -1146,14 +1159,15 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   if(!(fit>0&&fit<=1))throw Error('invalid wall scale '+hit.dataset.city);
   const dx=(outline.width-2*scale)*(1-fit)/2,dy=(outline.height-2*scale)*(1-fit)/2;
   const topShift=scale*(1-fit);
-  return [hit.dataset.city,hit.querySelector('.map-fort').dataset.tier,
+  return [hit.dataset.city,hit.querySelector('.map-fort').dataset.tier,image.getAttribute('href').startsWith('#town-'),
    hit.querySelector('.city-hit-area').getBBox().width,hit.querySelector('.city-outline').getBBox().width,
    [castle.left-outline.left-dx,castle.top-outline.top-dy+topShift,
     outline.right-castle.right-dx,outline.bottom-castle.bottom-dy-topShift].map(n=>n/scale)];
  }).filter(Boolean));
- for(const [id,tier,hit,width,gaps] of geometry){
+ for(const [id,tier,regional,hit,width,gaps] of geometry){
   expect(hit,id).toBe(42);
-  expect(width,id).toBe({giant:44,large:38,normal:31,outpost:26}[tier]);
+  const widths=regional?{giant:38,large:32,normal:26,outpost:15.5}:{giant:44,large:38,normal:31,outpost:26};
+  expect(width,id).toBe(widths[tier]);
   for(const gap of gaps)expect(Math.abs(gap-1),id).toBeLessThan(.1);
  }
  for(const[name,box]of [

@@ -1826,7 +1826,9 @@ function renderMap(){
   const pigment=globalThis.GameMapLandscape?.pigment(owner,mapColor(owner));
   const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(${landscape?.outpostScale?.()??.75})">${layers}</g>`:layers;
   const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}"${capitals.has(c.id)?' data-capital=""':''}>${seal}</g>`:seal;
-  const [left,top,w,h]=globalThis.GameMapLandscape?.frame(tier,x,y,!!centres)??[x-20,y-11,40,30];
+  // Regional symbols retain their square artwork in the historical projection.
+  const square=!!centres||!!local;
+  const [left,top,w,h]=globalThis.GameMapLandscape?.frame(tier,x,y,square)??[x-20,y-11,40,30];
   const iconScale=chart?.iconScale?.(tier)??1;
   const [sx,sy]=chart?.gis?.inland(c.id,tier)||[0,0];
   const cx=x+sx,cy=y+sy;
@@ -1836,7 +1838,7 @@ function renderMap(){
   const clip=poly?`<defs><clipPath id="hit-${c.id}"><polygon points="${poly}"/></clipPath></defs>`:'';
   const limit=poly?` clip-path="url(#hit-${c.id})"`:'';
   const fit=iconScale===1&&!sx&&!sy?'':` transform="translate(${cx} ${cy}) scale(${iconScale}) translate(${-x} ${-y})"`;
-  const wallFit=landscape?.wallFit?.(tier,!!centres)??1;
+  const wallFit=landscape?.wallFit?.(tier,square)??1;
   const pivot=pigment?` class="fort-pivot" transform-origin="${x} ${y}" data-fort-fit="${wallFit} ${landscape.flagScale?.(iconScale,true)??.48} ${landscape.flagScale?.(iconScale,false)??1} ${landscape.miniature(tier,!!centres)}"`:'';
   const actionable=mapAction?.targets.includes(c.id);
   const seat=chart?.seat?.(c.id);
