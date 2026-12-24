@@ -25,7 +25,7 @@ try{
  }
  assert.deepEqual(scopes.knownScenarioIds(directory),known,'The gate must see every scenario tested in the browser');
  const full=scopes.loadBrowserScope({planPath:''});
- assert.equal(full.full,true);assert.equal(full.selectedCases.length,84);
+ assert.equal(full.full,true);assert.equal(full.selectedCases.length,86);
  for(const group of ['map','save','scenarios']){
   for(const scenario of ['mainland190-01','mainland208-10'])
    assert.equal(load(plan([group],[scenario])).selectedCases.filter(row=>row.id==='world-campaign').length,1);
@@ -74,13 +74,13 @@ try{
  assert(boot.selectedCases.every(row=>!battle.has(row.id)),'Boot and audio changes never pull unrelated battle acceptance');
  const soldierMedia=load(plan(['boot','battle','cloud']));
  const soldierIds=new Set(soldierMedia.selectedCases.map(row=>row.id));
- for(const id of [...expected,'battle-layout','battle-movement','soldier-orders','battle-siege']){
+ for(const id of [...expected,'battle-layout','battle-movement','soldier-orders','soldier-field-frames','soldier-castle-frames','battle-siege']){
   assert(soldierIds.has(id),'Soldier animation media retains real boot, field and castle coverage: '+id);
  }
  for(const id of [...scopes.OPENING_CASES,'person-encyclopedia','recruitment','ruler-succession-display']){
   assert(!soldierIds.has(id),'Soldier animation media excludes unrelated opening and people loops: '+id);
  }
- for(const id of ['soldier-orders','battle-siege']){
+ for(const id of ['soldier-orders','soldier-field-frames','soldier-castle-frames','battle-siege']){
   const row=full.selectedCases.find(row=>row.id===id);
   assert(soldierMedia.grep.test('desktop-chromium browser_ui.spec.mjs '+row.title));
   assert(soldierMedia.grep.test('touch-chromium browser_ui.spec.mjs '+row.title));

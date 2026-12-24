@@ -34,3 +34,25 @@ for file in game/*.js; do node --check "$file"; done
 for file in tests/test_remake_*.cjs; do node "$file"; done
 node "$D/browser.cjs"
 ```
+
+## 靜態網頁與 CI 複核
+
+以 08427b25 為修正前對照。第一個靜態網頁包在造船確認後被瀏覽器的命令清單拒絕，沒有提交任何變更。worker-first.txt 用同一個入口重現 400。補登 strategy 後，worker-final.txt 的 40 項涵蓋首次扣金、過期指令拒絕及壓縮存檔復原。static-browser.jsonl 是修正後在提交前建置的網頁包，兩種視口都經過真實 Worker 和確認對話框。另有 140 項命令書、AI、外交、人脈和史事回歸，見 expanded.txt。
+
+openings.py 依兩份劇本索引和封面人物逐一開局。openings.jsonl 每列為資料檔、勢力、該勢力都市數、可出航都市數、史事數、設立工坊的都市。30 個劇本均重讀兩次軍議並核對存檔不變，再設立工坊和讀回壓縮存檔。史實 24 個、假想 6 個均通過。
+
+首次 PR 驗證 51684921501 的戰役分片在收集階段停止，見 ci-first.txt。補登測試檔後，ci-inventory.txt 保存兩個後端各六個分片的清單，各自完整覆蓋 221 個模組，無重複。ci-checks.txt 記錄登記後的規則測試。touch-first.txt 是舊版合併用例在攻城階段耗盡 240 秒的記錄。編隊、野戰與攻城現在各開一個頁面，沿用原本時限、畫素、傷亡和亂數驗證。browser-scope-first.txt 和 browser-scope.txt 記錄用例數從 84 增加到 86 後的登記檢查。
+
+```sh
+PYTHONPATH=source python3 -B "$D/openings.py"
+PYTHONPATH=source:tests python3 -B -m unittest test_remake_browser_runtime test_remake_strategy
+PYTHONPATH=source:tests python3 -B -m unittest test_remake_ci_shards test_remake_ci_scope test_remake_ci_scoped_runner
+for backend in python rust; do
+  for n in 1 2 3 4 5 6; do
+    MARCH_CORE_BACKEND=$backend python3 -B tools/ci/run_campaign_tests.py --shard "$n" --shards 6 --list-only
+  done
+done
+python3 -B game/build_web.py --output build/web
+node "$D/browser.cjs" build/web
+tools/browser-tests/node_modules/.bin/playwright test -c tools/browser-tests/playwright.config.mjs --project=touch-chromium tests/browser_soldier_ui.spec.mjs --grep 'field soldier formations|renders four attack frames'
+```

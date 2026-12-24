@@ -1,0 +1,18 @@
+Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Test timeout of 240000ms exceeded
+
+      125 |  // real Worker RPCs may outlast a tight fixed-count loop of fake16ms ticks.
+      126 |  await expect.poll(async()=>{await page.clock.runFor(16);return page.evaluate(()=>battleScene.state().scene==='soldier_step');},
+    > 127 |   {timeout:30_000,intervals:[20,50,100]}).toBe(true);
+          |                                           ^
+      128 | }
+      129 | async function evidence(page,testInfo,name){
+      130 |  await page.screenshot({path:testInfo.outputPath(name+'.png'),fullPage:true});
+        at waitSoldierReplay (/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/browser_soldier_ui.spec.mjs:127:43)
+        at attackCycleEvidence (/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/browser_soldier_ui.spec.mjs:317:8)
+        at /Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/browser_soldier_ui.spec.mjs:479:74
