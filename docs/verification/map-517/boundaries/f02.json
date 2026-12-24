@@ -1,0 +1,213 @@
+{
+ "key": "f02",
+ "sha": "df9942c29aa9187043b6f5ebfa1fdeb9dcc66bea5bf29cd883132833898c5588",
+ "x": {
+  "edges": [
+   0,
+   250,
+   501,
+   752,
+   1003,
+   1254
+  ],
+  "strength": [
+   29,
+   35,
+   36,
+   29
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   251,
+   501,
+   752,
+   1003,
+   1254
+  ],
+  "strength": [
+   49,
+   54,
+   54,
+   59
+  ]
+ },
+ "tiles": [
+  {
+   "num": 127,
+   "id": "world-khovd-chief",
+   "side": 242,
+   "path": "build/m517/tiles/f02-127.webp",
+   "hash": "c9e4aa1526315374e216b704b5ff379493b9177c36ac5ba1e72a06268104d08d"
+  },
+  {
+   "num": 169,
+   "id": "world-emshi-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-169.webp",
+   "hash": "ef1404d6f4c6812b64e21e903d6b434e29cd1c460060c392aad5d8a9ab66afbe"
+  },
+  {
+   "num": 125,
+   "id": "world-east_xianbei-chief",
+   "side": 243,
+   "path": "build/m517/tiles/f02-125.webp",
+   "hash": "068be062a47bda29bc4fc3a10fef909d0647c583e0b20404c43ae2b71ef5053e"
+  },
+  {
+   "num": 175,
+   "id": "world-mathura-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-175.webp",
+   "hash": "bb947a69c865bb85109f57fa61a799d3978ab0af3599d71e8b657d758965d652"
+  },
+  {
+   "num": 162,
+   "id": "world-kabul-chief",
+   "side": 243,
+   "path": "build/m517/tiles/f02-162.webp",
+   "hash": "731ab04d200cc8e2bb8cde6fef63550423739be251773574b0c530ff0575a86c"
+  },
+  {
+   "num": 182,
+   "id": "world-campa-chief",
+   "side": 242,
+   "path": "build/m517/tiles/f02-182.webp",
+   "hash": "a987ccecadb18cfd88555c91b94b33287a1f9e96165b0238a82aca3779cc6503"
+  },
+  {
+   "num": 203,
+   "id": "world-yamatai-guard",
+   "side": 242,
+   "path": "build/m517/tiles/f02-203.webp",
+   "hash": "bbdbc8131d7e89892753ce56159c24620783e0a3034458edacd601ed0cc15050"
+  },
+  {
+   "num": 220,
+   "id": "san14-candidate-0587",
+   "side": 242,
+   "path": "build/m517/tiles/f02-220.webp",
+   "hash": "919eb96a0a7a6a0a5143ee0ed137c0e613ec055744dfa5c381b79c00e26a2234"
+  },
+  {
+   "num": 189,
+   "id": "world-oceo-guard",
+   "side": 242,
+   "path": "build/m517/tiles/f02-189.webp",
+   "hash": "ef7c4ce94c802e8f9ca4e7b52da58b3477d789072d6311fd1a5087f41642bdc7"
+  },
+  {
+   "num": 128,
+   "id": "world-khovd-guard",
+   "side": 242,
+   "path": "build/m517/tiles/f02-128.webp",
+   "hash": "1178d0194539c84538815da8a1d7a5d515c6ff6928906efb6d7c9e64bfef35a4"
+  },
+  {
+   "num": 163,
+   "id": "world-kabul-guard",
+   "side": 242,
+   "path": "build/m517/tiles/f02-163.webp",
+   "hash": "a850e5030e9e0a6be3e54112b529ea9ca08a5b04ca726e9971cc210fdd6ada49"
+  },
+  {
+   "num": 153,
+   "id": "world-xiyu-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-153.webp",
+   "hash": "4d179d3c597f2717d3ace6f1abdfc40f1a97eb118945cd81a8f9fc18f79d71c9"
+  },
+  {
+   "num": 152,
+   "id": "world-yanqi-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-152.webp",
+   "hash": "e38d6674e7a85fbea0f955aac3cabd1cd7fea2d72046e6605a73fbe65a121ea8"
+  },
+  {
+   "num": 208,
+   "id": "world-panpan-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-208.webp",
+   "hash": "4b14c22a9ba9ee65233ef80a4884f6e47462fc583ca75524becc026298cd98c6"
+  },
+  {
+   "num": 104,
+   "id": "world-baekje-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-104.webp",
+   "hash": "dfc756ebd415542325bc1d3f655bb88fc07f1b33ab04a871679ffda8082b6017"
+  },
+  {
+   "num": 140,
+   "id": "world-liangshao-guard",
+   "side": 242,
+   "path": "build/m517/tiles/f02-140.webp",
+   "hash": "b9ec2ffaceb37fd944ce744dee19c66d790918d78a1e05faabcb0206f00fbd42"
+  },
+  {
+   "num": 168,
+   "id": "world-emshi-chief",
+   "side": 243,
+   "path": "build/m517/tiles/f02-168.webp",
+   "hash": "38d4162b0c8ec28843f4cf646b886aff2b6371cafc19b7edb4b363f86207088f"
+  },
+  {
+   "num": 207,
+   "id": "world-dunxun-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-207.webp",
+   "hash": "33dd0826b57b3f5649aaf33830d1c96e0cf7ee69070f6ebde5b5d95106a39b6b"
+  },
+  {
+   "num": 101,
+   "id": "world-yilou-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-101.webp",
+   "hash": "c50f35fd631d74dd39bf468ac9ef0ed866b481723e5ad8fb26443f85ec83cf5f"
+  },
+  {
+   "num": 115,
+   "id": "historical-goguryeo-bak-wigeo",
+   "side": 243,
+   "path": "build/m517/tiles/f02-115.webp",
+   "hash": "b016a30b9fbeb7091fd9e10da96e16abff71b55e5c73f25cfedc2b40e5f23253"
+  },
+  {
+   "num": 228,
+   "id": "san14-candidate-0664",
+   "side": 242,
+   "path": "build/m517/tiles/f02-228.webp",
+   "hash": "b4456fbbd5705266a3c297ef3ac10f55a3b8b082149a19f12f69c575932d602e"
+  },
+  {
+   "num": 143,
+   "id": "world-wusun-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-143.webp",
+   "hash": "afd8ebcfa82a1aecc0f5a94f3eae1b33f8f2507c3def38da2c9d1d31809cf8f5"
+  },
+  {
+   "num": 181,
+   "id": "world-pataliputra-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-181.webp",
+   "hash": "7a5084d1686e664d69eb13375f22d7f21e451fb5d52d51a6b20bf4cd4f138090"
+  },
+  {
+   "num": 184,
+   "id": "world-tamralipti-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-184.webp",
+   "hash": "dde6b7319765047312574a839fb1258c815f1b1f5dcc2311c548256b6a91d1ec"
+  },
+  {
+   "num": 201,
+   "id": "world-na-guard",
+   "side": 243,
+   "path": "build/m517/tiles/f02-201.webp",
+   "hash": "53e334952ebd565335454ac4228c047b91db6076782e42e9a3c0def040f25e03"
+  }
+ ]
+}

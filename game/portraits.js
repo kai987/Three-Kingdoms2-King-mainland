@@ -119,16 +119,23 @@
   // The crop is normalized to the square source, independent of the UI scale.
   const closeUps={'san14-candidate-0521':.55,'san14-candidate-0952':.51,'san14-candidate-0553':.56};
   const royalLeft={'san14-candidate-0521':190,'san14-candidate-0952':133,'san14-candidate-0553':102,'san14-candidate-0032':159};
+  function framed(id,art){
+   const data=root.PortraitFraming?.[art.imperial?id+'@royal':id];
+   if(!data)return art;
+   // The same center and square span (in thousandths) drive both renderers.
+   const [x,y,s,mirror]=data;
+   return {...art,center:[x,y,s],mirror:!!mirror,crop:[(x-s/2)/1000,(y-s/2)/1000,s/1000]};
+  }
   function entry(id){
    const base=baseEntry(id),side=root.CourtRulers?.[id],size=root.OfficerPaintings?.[id];
    const court=Number.isInteger(side),width=court?side:size;
    if(!Number.isInteger(width))return base;
    const dir=court?'/assets/court/rulers/':'/assets/officers/';
    const ratio=court?(closeUps[id]||.76):.69;
-   const row={...base,painting:{path:dir+id+'.webp',width,height:width,crop:[(1-ratio)/2,.07,ratio]}};
+   const row={...base,painting:framed(id,{path:dir+id+'.webp',width,height:width,crop:[(1-ratio)/2,.07,ratio]})};
    if(reigns.has(id)&&court){
-    row.royal={path:dir+'imperial/'+id+'.webp',width:1254,height:1254,imperial:true,
-     crop:[royalLeft[id]/1254,0,935/1254]};
+    row.royal=framed(id,{path:dir+'imperial/'+id+'.webp',width:1254,height:1254,imperial:true,
+     crop:[royalLeft[id]/1254,0,935/1254]});
    }
    return row;
   }
@@ -185,10 +192,11 @@
    const row=entry(id),asset=selectedAsset(row,size,enthroned),available=!!asset,name=labelName(rawName),width=asset?.width||index?.width||32,height=asset?.height||index?.height||40;
    const missing=row&&!available&&row.kind!=='generic_placeholder'?text('肖像載入失敗','肖像を読み込めませんでした'):description(row);
    const alt=available?`${name}${text('的肖像','の肖像')}`:`${name} · ${missing}`;
-   // Only the nine calibrated crops have stylesheet rules. The local
-   // server forbids inline styles, including transforms in HTML strings.
-   const preset=asset?.crop&&(asset.imperial?'royal-'+royalLeft[id]:Math.round(asset.crop[2]*100));
-   const crop=preset?` data-face-crop="${preset}"`:'';
+   // Keep CSP-compatible attributes and the old presets for standalone registries.
+   const preset=asset?.crop&&(asset.center?'s'+asset.center[2]:asset.imperial?'royal-'+royalLeft[id]:Math.round(asset.crop[2]*100));
+   let crop=preset?` data-face-crop="${preset}"`:'';
+   if(preset&&asset.center)crop+=` data-face-x="${asset.center[0]}" data-face-y="${asset.center[1]}"`;
+   if(asset?.mirror)crop+=' data-face-mirror';
    const image=available?`<img data-portrait-image${crop} src="${escape(imageUrl(asset.path))}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async" draggable="false">`:
     `<span class="portrait-placeholder" role="img" aria-label="${escape(alt)}"><span aria-hidden="true">？</span></span>`;
    // The frame is rebuilt on locale changes and image failures. Never stamp a placeholder.

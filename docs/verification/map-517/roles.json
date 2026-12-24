@@ -1,0 +1,11018 @@
+[
+ {
+  "id": "san14-candidate-0147",
+  "name": "关羽",
+  "kind": "up",
+  "w": 97,
+  "i": 75,
+  "a": 96,
+  "t": 634
+ },
+ {
+  "id": "san14-candidate-0656",
+  "name": "张飞",
+  "kind": "up",
+  "w": 98,
+  "i": 33,
+  "a": 86,
+  "t": 282
+ },
+ {
+  "id": "san14-candidate-0596",
+  "name": "赵云",
+  "kind": "up",
+  "w": 96,
+  "i": 76,
+  "a": 91,
+  "t": 760
+ },
+ {
+  "id": "san14-candidate-0271",
+  "name": "黄忠",
+  "kind": "up",
+  "w": 93,
+  "i": 63,
+  "a": 87,
+  "t": 278
+ },
+ {
+  "id": "san14-candidate-0440",
+  "name": "诸葛亮",
+  "kind": "low",
+  "w": 38,
+  "i": 99,
+  "a": 93,
+  "t": 259
+ },
+ {
+  "id": "san14-candidate-0828",
+  "name": "庞统",
+  "kind": "low",
+  "w": 34,
+  "i": 97,
+  "a": 78,
+  "t": 451
+ },
+ {
+  "id": "san14-candidate-0344",
+  "name": "司马懿",
+  "kind": "front",
+  "w": 63,
+  "i": 96,
+  "a": 99,
+  "t": 90
+ },
+ {
+  "id": "san14-candidate-0095",
+  "name": "郭嘉",
+  "kind": "level",
+  "w": 15,
+  "i": 98,
+  "a": 62,
+  "t": 308
+ },
+ {
+  "id": "san14-candidate-0379",
+  "name": "周瑜",
+  "kind": "level",
+  "w": 71,
+  "i": 96,
+  "a": 97,
+  "t": 138
+ },
+ {
+  "id": "san14-candidate-0902",
+  "name": "陆逊",
+  "kind": "level",
+  "w": 69,
+  "i": 95,
+  "a": 96,
+  "t": 924
+ },
+ {
+  "id": "san14-candidate-0997",
+  "name": "鲁肃",
+  "kind": "front",
+  "w": 56,
+  "i": 92,
+  "a": 81,
+  "t": 552
+ },
+ {
+  "id": "san14-candidate-0988",
+  "name": "吕蒙",
+  "kind": "level",
+  "w": 81,
+  "i": 89,
+  "a": 92,
+  "t": 675
+ },
+ {
+  "id": "san14-candidate-0709",
+  "name": "典韦",
+  "kind": "up",
+  "w": 95,
+  "i": 35,
+  "a": 57,
+  "t": 535
+ },
+ {
+  "id": "san14-candidate-0215",
+  "name": "许褚",
+  "kind": "up",
+  "w": 96,
+  "i": 36,
+  "a": 66,
+  "t": 928
+ },
+ {
+  "id": "san14-candidate-0663",
+  "name": "张辽",
+  "kind": "up",
+  "w": 92,
+  "i": 78,
+  "a": 95,
+  "t": 503
+ },
+ {
+  "id": "san14-candidate-0442",
+  "name": "徐晃",
+  "kind": "level",
+  "w": 90,
+  "i": 74,
+  "a": 88,
+  "t": 915
+ },
+ {
+  "id": "san14-candidate-0565",
+  "name": "孙尚香",
+  "kind": "up",
+  "w": 80,
+  "i": 57,
+  "a": 67,
+  "t": 306
+ },
+ {
+  "id": "san14-candidate-0640",
+  "name": "貂蝉",
+  "kind": "front",
+  "w": 26,
+  "i": 81,
+  "a": 20,
+  "t": 424
+ },
+ {
+  "id": "san14-candidate-0584",
+  "name": "大乔",
+  "kind": "front",
+  "w": 12,
+  "i": 73,
+  "a": 18,
+  "t": 631
+ },
+ {
+  "id": "san14-candidate-0411",
+  "name": "小乔",
+  "kind": "front",
+  "w": 13,
+  "i": 74,
+  "a": 17,
+  "t": 952
+ },
+ {
+  "id": "san14-candidate-0383",
+  "name": "祝融",
+  "kind": "up",
+  "w": 85,
+  "i": 29,
+  "a": 74,
+  "t": 855
+ },
+ {
+  "id": "san14-candidate-0249",
+  "name": "黄月英",
+  "kind": "low",
+  "w": 28,
+  "i": 88,
+  "a": 37,
+  "t": 349
+ },
+ {
+  "id": "san14-candidate-0157",
+  "name": "关银屏",
+  "kind": "level",
+  "w": 72,
+  "i": 39,
+  "a": 71,
+  "t": 720
+ },
+ {
+  "id": "san14-candidate-0989",
+  "name": "吕玲绮",
+  "kind": "up",
+  "w": 74,
+  "i": 37,
+  "a": 69,
+  "t": 791
+ },
+ {
+  "id": "san14-candidate-0041",
+  "name": "王异",
+  "kind": "front",
+  "w": 51,
+  "i": 82,
+  "a": 72,
+  "t": 791
+ },
+ {
+  "id": "san14-candidate-0459",
+  "name": "甄氏",
+  "kind": "front",
+  "w": 7,
+  "i": 72,
+  "a": 15,
+  "t": 88
+ },
+ {
+  "id": "san14-candidate-0321",
+  "name": "蔡氏",
+  "kind": "front",
+  "w": 22,
+  "i": 70,
+  "a": 11,
+  "t": 822
+ },
+ {
+  "id": "san14-candidate-0630",
+  "name": "张春华",
+  "kind": "front",
+  "w": 28,
+  "i": 79,
+  "a": 40,
+  "t": 158
+ },
+ {
+  "id": "san14-candidate-0825",
+  "name": "鲍三娘",
+  "kind": "up",
+  "w": 75,
+  "i": 38,
+  "a": 68,
+  "t": 692
+ },
+ {
+  "id": "san14-candidate-0143",
+  "name": "花鬘",
+  "kind": "level",
+  "w": 70,
+  "i": 32,
+  "a": 63,
+  "t": 803
+ },
+ {
+  "id": "san14-candidate-0757",
+  "name": "马云𫘧",
+  "kind": "level",
+  "w": 73,
+  "i": 39,
+  "a": 70,
+  "t": 422
+ },
+ {
+  "id": "san14-candidate-0624",
+  "name": "赵氏贞",
+  "kind": "front",
+  "w": 80,
+  "i": 31,
+  "a": 75,
+  "t": 66
+ },
+ {
+  "id": "san14-candidate-0124",
+  "name": "夏侯惇",
+  "kind": "up",
+  "w": 90,
+  "i": 60,
+  "a": 89,
+  "t": 544
+ },
+ {
+  "id": "san14-candidate-0114",
+  "name": "夏侯渊",
+  "kind": "level",
+  "w": 91,
+  "i": 55,
+  "a": 92,
+  "t": 588
+ },
+ {
+  "id": "san14-candidate-0518",
+  "name": "曹仁",
+  "kind": "level",
+  "w": 87,
+  "i": 58,
+  "a": 90,
+  "t": 810
+ },
+ {
+  "id": "san14-candidate-0511",
+  "name": "曹洪",
+  "kind": "level",
+  "w": 81,
+  "i": 44,
+  "a": 79,
+  "t": 849
+ },
+ {
+  "id": "san14-candidate-0393",
+  "name": "荀彧",
+  "kind": "level",
+  "w": 14,
+  "i": 95,
+  "a": 54,
+  "t": 627
+ },
+ {
+  "id": "san14-candidate-0402",
+  "name": "荀攸",
+  "kind": "front",
+  "w": 26,
+  "i": 94,
+  "a": 73,
+  "t": 412
+ },
+ {
+  "id": "san14-candidate-0092",
+  "name": "贾诩",
+  "kind": "low",
+  "w": 48,
+  "i": 97,
+  "a": 86,
+  "t": 355
+ },
+ {
+  "id": "san14-candidate-0689",
+  "name": "程昱",
+  "kind": "low",
+  "w": 49,
+  "i": 90,
+  "a": 70,
+  "t": 870
+ },
+ {
+  "id": "san14-candidate-0446",
+  "name": "徐庶",
+  "kind": "level",
+  "w": 64,
+  "i": 93,
+  "a": 85,
+  "t": 111
+ },
+ {
+  "id": "san14-candidate-0203",
+  "name": "姜维",
+  "kind": "level",
+  "w": 89,
+  "i": 90,
+  "a": 91,
+  "t": 599
+ },
+ {
+  "id": "san14-candidate-0189",
+  "name": "魏延",
+  "kind": "up",
+  "w": 92,
+  "i": 69,
+  "a": 84,
+  "t": 73
+ },
+ {
+  "id": "san14-candidate-0766",
+  "name": "马岱",
+  "kind": "up",
+  "w": 85,
+  "i": 59,
+  "a": 78,
+  "t": 86
+ },
+ {
+  "id": "san14-candidate-0179",
+  "name": "甘宁",
+  "kind": "up",
+  "w": 94,
+  "i": 76,
+  "a": 87,
+  "t": 174
+ },
+ {
+  "id": "san14-candidate-0586",
+  "name": "太史慈",
+  "kind": "up",
+  "w": 93,
+  "i": 67,
+  "a": 86,
+  "t": 335
+ },
+ {
+  "id": "san14-candidate-0247",
+  "name": "黄盖",
+  "kind": "up",
+  "w": 83,
+  "i": 68,
+  "a": 80,
+  "t": 422
+ },
+ {
+  "id": "san14-candidate-0373",
+  "name": "周泰",
+  "kind": "up",
+  "w": 91,
+  "i": 48,
+  "a": 77,
+  "t": 977
+ },
+ {
+  "id": "san14-candidate-0720",
+  "name": "邓艾",
+  "kind": "level",
+  "w": 87,
+  "i": 89,
+  "a": 94,
+  "t": 307
+ },
+ {
+  "id": "san14-candidate-0406",
+  "name": "钟会",
+  "kind": "low",
+  "w": 51,
+  "i": 91,
+  "a": 83,
+  "t": 330
+ },
+ {
+  "id": "san14-candidate-0860",
+  "name": "羊祜",
+  "kind": "front",
+  "w": 64,
+  "i": 85,
+  "a": 90,
+  "t": 330
+ },
+ {
+  "id": "san14-candidate-0752",
+  "name": "杜预",
+  "kind": "low",
+  "w": 30,
+  "i": 85,
+  "a": 86,
+  "t": 59
+ },
+ {
+  "id": "san14-candidate-0346",
+  "name": "司马师",
+  "kind": "low",
+  "w": 64,
+  "i": 88,
+  "a": 79,
+  "t": 383
+ },
+ {
+  "id": "san14-candidate-0348",
+  "name": "司马昭",
+  "kind": "low",
+  "w": 57,
+  "i": 87,
+  "a": 76,
+  "t": 530
+ },
+ {
+  "id": "san14-candidate-0671",
+  "name": "陈宫",
+  "kind": "low",
+  "w": 55,
+  "i": 89,
+  "a": 79,
+  "t": 814
+ },
+ {
+  "id": "san14-candidate-0713",
+  "name": "田丰",
+  "kind": "low",
+  "w": 29,
+  "i": 93,
+  "a": 72,
+  "t": 656
+ },
+ {
+  "id": "san14-candidate-0186",
+  "name": "颜良",
+  "kind": "up",
+  "w": 93,
+  "i": 40,
+  "a": 86,
+  "t": 341
+ },
+ {
+  "id": "san14-candidate-0812",
+  "name": "文丑",
+  "kind": "up",
+  "w": 94,
+  "i": 25,
+  "a": 85,
+  "t": 338
+ },
+ {
+  "id": "san14-candidate-0254",
+  "name": "高顺",
+  "kind": "front",
+  "w": 86,
+  "i": 60,
+  "a": 88,
+  "t": 445
+ },
+ {
+  "id": "san14-candidate-0683",
+  "name": "陈登",
+  "kind": "low",
+  "w": 64,
+  "i": 81,
+  "a": 80,
+  "t": 700
+ },
+ {
+  "id": "san14-candidate-0830",
+  "name": "庞德",
+  "kind": "up",
+  "w": 94,
+  "i": 71,
+  "a": 81,
+  "t": 248
+ },
+ {
+  "id": "san14-candidate-0144",
+  "name": "华雄",
+  "kind": "up",
+  "w": 92,
+  "i": 58,
+  "a": 83,
+  "t": 37
+ },
+ {
+  "id": "san14-candidate-0016",
+  "name": "于禁",
+  "kind": "front",
+  "w": 77,
+  "i": 72,
+  "a": 84,
+  "t": 369
+ },
+ {
+  "id": "san14-candidate-0618",
+  "name": "张郃",
+  "kind": "level",
+  "w": 89,
+  "i": 69,
+  "a": 89,
+  "t": 961
+ },
+ {
+  "id": "san14-candidate-0050",
+  "name": "王元姬",
+  "kind": "low",
+  "w": 18,
+  "i": 80,
+  "a": 24,
+  "t": 891
+ },
+ {
+  "id": "san14-candidate-0101",
+  "name": "郭女王",
+  "kind": "low",
+  "w": 6,
+  "i": 70,
+  "a": 22,
+  "t": 15
+ },
+ {
+  "id": "san14-candidate-0120",
+  "name": "夏侯氏",
+  "kind": "level",
+  "w": 6,
+  "i": 52,
+  "a": 14,
+  "t": 203
+ },
+ {
+  "id": "san14-candidate-0128",
+  "name": "夏侯令女",
+  "kind": "low",
+  "w": 10,
+  "i": 71,
+  "a": 19,
+  "t": 773
+ },
+ {
+  "id": "san14-candidate-0129",
+  "name": "何氏",
+  "kind": "level",
+  "w": 34,
+  "i": 65,
+  "a": 32,
+  "t": 332
+ },
+ {
+  "id": "san14-candidate-0163",
+  "name": "甘氏",
+  "kind": "level",
+  "w": 5,
+  "i": 58,
+  "a": 27,
+  "t": 125
+ },
+ {
+  "id": "san14-candidate-0164",
+  "name": "环氏",
+  "kind": "front",
+  "w": 7,
+  "i": 65,
+  "a": 10,
+  "t": 930
+ },
+ {
+  "id": "san14-candidate-0234",
+  "name": "严氏",
+  "kind": "level",
+  "w": 20,
+  "i": 56,
+  "a": 16,
+  "t": 712
+ },
+ {
+  "id": "san14-candidate-0252",
+  "name": "侯氏",
+  "kind": "level",
+  "w": 22,
+  "i": 47,
+  "a": 23,
+  "t": 292
+ },
+ {
+  "id": "san14-candidate-0292",
+  "name": "吴国太",
+  "kind": "front",
+  "w": 21,
+  "i": 67,
+  "a": 30,
+  "t": 202
+ },
+ {
+  "id": "san14-candidate-0322",
+  "name": "崔氏",
+  "kind": "level",
+  "w": 25,
+  "i": 55,
+  "a": 8,
+  "t": 368
+ },
+ {
+  "id": "san14-candidate-0444",
+  "name": "徐氏",
+  "kind": "low",
+  "w": 16,
+  "i": 75,
+  "a": 48,
+  "t": 333
+ },
+ {
+  "id": "san14-candidate-0457",
+  "name": "辛宪英",
+  "kind": "low",
+  "w": 27,
+  "i": 84,
+  "a": 35,
+  "t": 537
+ },
+ {
+  "id": "san14-candidate-0471",
+  "name": "邹氏",
+  "kind": "front",
+  "w": 6,
+  "i": 54,
+  "a": 4,
+  "t": 864
+ },
+ {
+  "id": "san14-candidate-0502",
+  "name": "曹华",
+  "kind": "front",
+  "w": 2,
+  "i": 60,
+  "a": 31,
+  "t": 783
+ },
+ {
+  "id": "san14-candidate-0509",
+  "name": "曹宪",
+  "kind": "level",
+  "w": 5,
+  "i": 62,
+  "a": 29,
+  "t": 115
+ },
+ {
+  "id": "san14-candidate-0520",
+  "name": "曹节",
+  "kind": "front",
+  "w": 4,
+  "i": 68,
+  "a": 36,
+  "t": 288
+ },
+ {
+  "id": "san14-candidate-0558",
+  "name": "孙氏",
+  "kind": "front",
+  "w": 16,
+  "i": 60,
+  "a": 18,
+  "t": 702
+ },
+ {
+  "id": "san14-candidate-0580",
+  "name": "孙鲁育",
+  "kind": "level",
+  "w": 8,
+  "i": 58,
+  "a": 16,
+  "t": 628
+ },
+ {
+  "id": "san14-candidate-0582",
+  "name": "孙鲁班",
+  "kind": "level",
+  "w": 38,
+  "i": 74,
+  "a": 26,
+  "t": 62
+ },
+ {
+  "id": "san14-candidate-0622",
+  "name": "张氏",
+  "kind": "level",
+  "w": 60,
+  "i": 40,
+  "a": 18,
+  "t": 421
+ },
+ {
+  "id": "san14-candidate-0636",
+  "name": "张昌蒲",
+  "kind": "front",
+  "w": 20,
+  "i": 72,
+  "a": 16,
+  "t": 738
+ },
+ {
+  "id": "san14-candidate-0741",
+  "name": "董白",
+  "kind": "level",
+  "w": 2,
+  "i": 43,
+  "a": 5,
+  "t": 349
+ },
+ {
+  "id": "san14-candidate-0750",
+  "name": "杜氏",
+  "kind": "front",
+  "w": 3,
+  "i": 50,
+  "a": 16,
+  "t": 693
+ },
+ {
+  "id": "san14-candidate-0778",
+  "name": "樊氏",
+  "kind": "level",
+  "w": 17,
+  "i": 56,
+  "a": 18,
+  "t": 794
+ },
+ {
+  "id": "san14-candidate-0779",
+  "name": "潘氏",
+  "kind": "level",
+  "w": 42,
+  "i": 69,
+  "a": 25,
+  "t": 635
+ },
+ {
+  "id": "san14-candidate-0792",
+  "name": "糜氏",
+  "kind": "level",
+  "w": 9,
+  "i": 67,
+  "a": 22,
+  "t": 136
+ },
+ {
+  "id": "san14-candidate-0800",
+  "name": "冯氏",
+  "kind": "front",
+  "w": 1,
+  "i": 45,
+  "a": 3,
+  "t": 93
+ },
+ {
+  "id": "san14-candidate-0816",
+  "name": "卞氏",
+  "kind": "low",
+  "w": 24,
+  "i": 73,
+  "a": 35,
+  "t": 593
+ },
+ {
+  "id": "san14-candidate-0819",
+  "name": "赵娥",
+  "kind": "level",
+  "w": 74,
+  "i": 66,
+  "a": 44,
+  "t": 43
+ },
+ {
+  "id": "san14-candidate-0841",
+  "name": "步练师",
+  "kind": "front",
+  "w": 10,
+  "i": 64,
+  "a": 17,
+  "t": 881
+ },
+ {
+  "id": "san14-candidate-0858",
+  "name": "羊徽瑜",
+  "kind": "low",
+  "w": 14,
+  "i": 71,
+  "a": 20,
+  "t": 371
+ },
+ {
+  "id": "san14-candidate-0864",
+  "name": "杨氏",
+  "kind": "level",
+  "w": 24,
+  "i": 42,
+  "a": 30,
+  "t": 332
+ },
+ {
+  "id": "san14-candidate-0898",
+  "name": "陆郁生",
+  "kind": "front",
+  "w": 33,
+  "i": 61,
+  "a": 22,
+  "t": 411
+ },
+ {
+  "id": "san14-candidate-0906",
+  "name": "李氏",
+  "kind": "front",
+  "w": 12,
+  "i": 66,
+  "a": 15,
+  "t": 879
+ },
+ {
+  "id": "san14-candidate-0936",
+  "name": "刘氏",
+  "kind": "front",
+  "w": 17,
+  "i": 67,
+  "a": 18,
+  "t": 708
+ },
+ {
+  "id": "world-buyeo-guard",
+  "name": "夫餘尉",
+  "kind": "front",
+  "w": 62,
+  "i": 62,
+  "a": 62,
+  "t": 771
+ },
+ {
+  "id": "world-yilou-guard",
+  "name": "挹婁尉",
+  "kind": "front",
+  "w": 85,
+  "i": 77,
+  "a": 70,
+  "t": 369
+ },
+ {
+  "id": "world-okjeo-guard",
+  "name": "東沃沮尉",
+  "kind": "level",
+  "w": 66,
+  "i": 77,
+  "a": 65,
+  "t": 848
+ },
+ {
+  "id": "world-dongye-guard",
+  "name": "東濊尉",
+  "kind": "level",
+  "w": 85,
+  "i": 72,
+  "a": 63,
+  "t": 356
+ },
+ {
+  "id": "world-baekje-guard",
+  "name": "伯濟國尉",
+  "kind": "front",
+  "w": 72,
+  "i": 65,
+  "a": 69,
+  "t": 174
+ },
+ {
+  "id": "world-mokji-guard",
+  "name": "目支國尉",
+  "kind": "level",
+  "w": 62,
+  "i": 58,
+  "a": 64,
+  "t": 107
+ },
+ {
+  "id": "world-saro-guard",
+  "name": "斯盧國尉",
+  "kind": "front",
+  "w": 61,
+  "i": 78,
+  "a": 76,
+  "t": 331
+ },
+ {
+  "id": "world-gaya-guard",
+  "name": "狗邪韓國尉",
+  "kind": "up",
+  "w": 82,
+  "i": 58,
+  "a": 52,
+  "t": 736
+ },
+ {
+  "id": "historical-goguryeo-gyesu",
+  "name": "罽须",
+  "kind": "level",
+  "w": 78,
+  "i": 66,
+  "a": 60,
+  "t": 245
+ },
+ {
+  "id": "historical-goguryeo-ugeo",
+  "name": "优居",
+  "kind": "level",
+  "w": 68,
+  "i": 62,
+  "a": 60,
+  "t": 377
+ },
+ {
+  "id": "historical-goguryeo-yeonin",
+  "name": "然人",
+  "kind": "level",
+  "w": 55,
+  "i": 71,
+  "a": 60,
+  "t": 22
+ },
+ {
+  "id": "historical-goguryeo-annyu",
+  "name": "晏留",
+  "kind": "front",
+  "w": 43,
+  "i": 77,
+  "a": 60,
+  "t": 810
+ },
+ {
+  "id": "historical-goguryeo-eulpaso",
+  "name": "乙巴素",
+  "kind": "front",
+  "w": 45,
+  "i": 88,
+  "a": 60,
+  "t": 678
+ },
+ {
+  "id": "historical-goguryeo-goyuru",
+  "name": "高优娄",
+  "kind": "level",
+  "w": 47,
+  "i": 76,
+  "a": 60,
+  "t": 398
+ },
+ {
+  "id": "historical-goguryeo-myeongnim-eosu",
+  "name": "明临於漱",
+  "kind": "front",
+  "w": 64,
+  "i": 79,
+  "a": 60,
+  "t": 414
+ },
+ {
+  "id": "historical-goguryeo-bak-wigeo",
+  "name": "驳位居",
+  "kind": "front",
+  "w": 66,
+  "i": 58,
+  "a": 60,
+  "t": 855
+ },
+ {
+  "id": "historical-goguryeo-deungnae",
+  "name": "得来",
+  "kind": "level",
+  "w": 40,
+  "i": 79,
+  "a": 60,
+  "t": 434
+ },
+ {
+  "id": "historical-goguryeo-miru",
+  "name": "密友",
+  "kind": "level",
+  "w": 82,
+  "i": 65,
+  "a": 60,
+  "t": 70
+ },
+ {
+  "id": "historical-goguryeo-yu-okgu",
+  "name": "刘屋句",
+  "kind": "level",
+  "w": 75,
+  "i": 59,
+  "a": 60,
+  "t": 88
+ },
+ {
+  "id": "historical-goguryeo-nyuyu",
+  "name": "纽由",
+  "kind": "level",
+  "w": 76,
+  "i": 75,
+  "a": 60,
+  "t": 418
+ },
+ {
+  "id": "historical-goguryeo-dayu",
+  "name": "多优",
+  "kind": "level",
+  "w": 56,
+  "i": 64,
+  "a": 60,
+  "t": 415
+ },
+ {
+  "id": "historical-goguryeo-eumu",
+  "name": "阴友",
+  "kind": "front",
+  "w": 60,
+  "i": 78,
+  "a": 60,
+  "t": 594
+ },
+ {
+  "id": "historical-goguryeo-myeongnim-holdo",
+  "name": "明临笏睹",
+  "kind": "level",
+  "w": 56,
+  "i": 63,
+  "a": 60,
+  "t": 301
+ },
+ {
+  "id": "historical-goguryeo-queen-u",
+  "name": "于氏",
+  "kind": "level",
+  "w": 35,
+  "i": 77,
+  "a": 60,
+  "t": 988
+ },
+ {
+  "id": "world-danhan-guard",
+  "name": "彈汗山尉",
+  "kind": "front",
+  "w": 73,
+  "i": 66,
+  "a": 64,
+  "t": 753
+ },
+ {
+  "id": "world-east_xianbei-chief",
+  "name": "鮮卑東庭守",
+  "kind": "front",
+  "w": 75,
+  "i": 79,
+  "a": 54,
+  "t": 765
+ },
+ {
+  "id": "world-east_xianbei-guard",
+  "name": "鮮卑東庭尉",
+  "kind": "up",
+  "w": 84,
+  "i": 57,
+  "a": 59,
+  "t": 296
+ },
+ {
+  "id": "world-khovd-chief",
+  "name": "阿勒昆",
+  "kind": "front",
+  "w": 75,
+  "i": 84,
+  "a": 66,
+  "t": 726
+ },
+ {
+  "id": "world-khovd-guard",
+  "name": "呼德里",
+  "kind": "front",
+  "w": 63,
+  "i": 61,
+  "a": 74,
+  "t": 392
+ },
+ {
+  "id": "world-orkhon-chief",
+  "name": "莫賀勒",
+  "kind": "front",
+  "w": 79,
+  "i": 77,
+  "a": 73,
+  "t": 519
+ },
+ {
+  "id": "world-orkhon-guard",
+  "name": "烏蘭達",
+  "kind": "up",
+  "w": 82,
+  "i": 57,
+  "a": 50,
+  "t": 703
+ },
+ {
+  "id": "world-tuul-chief",
+  "name": "伊勒支",
+  "kind": "level",
+  "w": 55,
+  "i": 75,
+  "a": 73,
+  "t": 160
+ },
+ {
+  "id": "world-tuul-guard",
+  "name": "阿兀真",
+  "kind": "level",
+  "w": 80,
+  "i": 57,
+  "a": 72,
+  "t": 697
+ },
+ {
+  "id": "world-kerulen-chief",
+  "name": "莫延羽",
+  "kind": "level",
+  "w": 71,
+  "i": 76,
+  "a": 78,
+  "t": 328
+ },
+ {
+  "id": "world-kerulen-guard",
+  "name": "烏力達",
+  "kind": "front",
+  "w": 86,
+  "i": 66,
+  "a": 57,
+  "t": 195
+ },
+ {
+  "id": "world-selenga-chief",
+  "name": "呼延勒",
+  "kind": "level",
+  "w": 58,
+  "i": 62,
+  "a": 70,
+  "t": 476
+ },
+ {
+  "id": "world-selenga-guard",
+  "name": "赤兀林",
+  "kind": "front",
+  "w": 72,
+  "i": 64,
+  "a": 74,
+  "t": 832
+ },
+ {
+  "id": "world-zhangbei-chief",
+  "name": "屈突延",
+  "kind": "front",
+  "w": 79,
+  "i": 61,
+  "a": 50,
+  "t": 130
+ },
+ {
+  "id": "world-zhangbei-guard",
+  "name": "莫護跋勒",
+  "kind": "level",
+  "w": 76,
+  "i": 57,
+  "a": 55,
+  "t": 433
+ },
+ {
+  "id": "world-huangzhong-guard",
+  "name": "湟中羌尉",
+  "kind": "front",
+  "w": 78,
+  "i": 75,
+  "a": 76,
+  "t": 923
+ },
+ {
+  "id": "world-liangshao-guard",
+  "name": "梁燒羌尉",
+  "kind": "front",
+  "w": 68,
+  "i": 61,
+  "a": 54,
+  "t": 366
+ },
+ {
+  "id": "world-zhangzhung-guard",
+  "name": "象雄尉",
+  "kind": "level",
+  "w": 82,
+  "i": 66,
+  "a": 59,
+  "t": 247
+ },
+ {
+  "id": "world-yueban-guard",
+  "name": "悅般國尉",
+  "kind": "level",
+  "w": 80,
+  "i": 59,
+  "a": 59,
+  "t": 595
+ },
+ {
+  "id": "world-wusun-guard",
+  "name": "烏孫尉",
+  "kind": "front",
+  "w": 76,
+  "i": 66,
+  "a": 67,
+  "t": 255
+ },
+ {
+  "id": "historical-wuhuan-nanlou",
+  "name": "难楼",
+  "kind": "level",
+  "w": 72,
+  "i": 67,
+  "a": 60,
+  "t": 172
+ },
+ {
+  "id": "historical-wuhuan-supuyan",
+  "name": "苏仆延",
+  "kind": "level",
+  "w": 73,
+  "i": 65,
+  "a": 60,
+  "t": 308
+ },
+ {
+  "id": "historical-wuhuan-wuyan",
+  "name": "乌延",
+  "kind": "level",
+  "w": 75,
+  "i": 58,
+  "a": 60,
+  "t": 391
+ },
+ {
+  "id": "historical-wuhuan-sufuwan",
+  "name": "速附丸",
+  "kind": "level",
+  "w": 65,
+  "i": 53,
+  "a": 60,
+  "t": 962
+ },
+ {
+  "id": "san14-candidate-0141",
+  "name": "轲比能",
+  "kind": "front",
+  "w": 72,
+  "i": 51,
+  "a": 77,
+  "t": 621
+ },
+ {
+  "id": "world-cheshi-guard",
+  "name": "車師後部尉",
+  "kind": "front",
+  "w": 81,
+  "i": 60,
+  "a": 72,
+  "t": 402
+ },
+ {
+  "id": "world-shule-guard",
+  "name": "疏勒國尉",
+  "kind": "level",
+  "w": 83,
+  "i": 55,
+  "a": 55,
+  "t": 945
+ },
+ {
+  "id": "world-qiuci-guard",
+  "name": "龜茲國尉",
+  "kind": "level",
+  "w": 85,
+  "i": 73,
+  "a": 61,
+  "t": 272
+ },
+ {
+  "id": "world-yanqi-guard",
+  "name": "焉耆國尉",
+  "kind": "front",
+  "w": 77,
+  "i": 71,
+  "a": 74,
+  "t": 371
+ },
+ {
+  "id": "world-xiyu-guard",
+  "name": "西域長史府尉",
+  "kind": "front",
+  "w": 63,
+  "i": 57,
+  "a": 54,
+  "t": 186
+ },
+ {
+  "id": "world-yutian-guard",
+  "name": "于闐國尉",
+  "kind": "level",
+  "w": 80,
+  "i": 75,
+  "a": 50,
+  "t": 826
+ },
+ {
+  "id": "world-wucha-guard",
+  "name": "烏秅尉",
+  "kind": "level",
+  "w": 61,
+  "i": 69,
+  "a": 61,
+  "t": 755
+ },
+ {
+  "id": "world-shanshan-guard",
+  "name": "鄯善國尉",
+  "kind": "level",
+  "w": 67,
+  "i": 72,
+  "a": 50,
+  "t": 221
+ },
+ {
+  "id": "world-taxila-guard",
+  "name": "呾叉始羅尉",
+  "kind": "level",
+  "w": 76,
+  "i": 63,
+  "a": 51,
+  "t": 281
+ },
+ {
+  "id": "world-purusa-chief",
+  "name": "婆蘇密",
+  "kind": "level",
+  "w": 57,
+  "i": 62,
+  "a": 78,
+  "t": 64
+ },
+ {
+  "id": "world-purusa-guard",
+  "name": "犍陀羅那",
+  "kind": "level",
+  "w": 76,
+  "i": 79,
+  "a": 61,
+  "t": 572
+ },
+ {
+  "id": "world-nagara-chief",
+  "name": "提婆護",
+  "kind": "front",
+  "w": 63,
+  "i": 79,
+  "a": 53,
+  "t": 467
+ },
+ {
+  "id": "world-nagara-guard",
+  "name": "阿濕伐",
+  "kind": "level",
+  "w": 61,
+  "i": 78,
+  "a": 54,
+  "t": 464
+ },
+ {
+  "id": "world-kabul-chief",
+  "name": "烏波羅",
+  "kind": "front",
+  "w": 66,
+  "i": 69,
+  "a": 61,
+  "t": 730
+ },
+ {
+  "id": "world-kabul-guard",
+  "name": "弗羅迦",
+  "kind": "front",
+  "w": 79,
+  "i": 77,
+  "a": 59,
+  "t": 774
+ },
+ {
+  "id": "world-kapisa-chief",
+  "name": "彌多羅",
+  "kind": "front",
+  "w": 55,
+  "i": 65,
+  "a": 58,
+  "t": 441
+ },
+ {
+  "id": "world-kapisa-guard",
+  "name": "迦葉軍",
+  "kind": "level",
+  "w": 70,
+  "i": 71,
+  "a": 52,
+  "t": 617
+ },
+ {
+  "id": "world-balkh-chief",
+  "name": "阿爾達萬",
+  "kind": "front",
+  "w": 56,
+  "i": 70,
+  "a": 54,
+  "t": 321
+ },
+ {
+  "id": "world-balkh-guard",
+  "name": "密特羅",
+  "kind": "level",
+  "w": 63,
+  "i": 55,
+  "a": 69,
+  "t": 622
+ },
+ {
+  "id": "world-emshi-chief",
+  "name": "伐爾伽",
+  "kind": "front",
+  "w": 79,
+  "i": 72,
+  "a": 68,
+  "t": 805
+ },
+ {
+  "id": "world-emshi-guard",
+  "name": "阿沙迦",
+  "kind": "front",
+  "w": 62,
+  "i": 69,
+  "a": 76,
+  "t": 130
+ },
+ {
+  "id": "world-termez-chief",
+  "name": "薩摩達",
+  "kind": "front",
+  "w": 58,
+  "i": 80,
+  "a": 62,
+  "t": 890
+ },
+ {
+  "id": "world-termez-guard",
+  "name": "羅希多",
+  "kind": "level",
+  "w": 83,
+  "i": 75,
+  "a": 61,
+  "t": 97
+ },
+ {
+  "id": "world-dalverzin-chief",
+  "name": "毗羅護",
+  "kind": "level",
+  "w": 70,
+  "i": 69,
+  "a": 75,
+  "t": 756
+ },
+ {
+  "id": "world-dalverzin-guard",
+  "name": "伽羅沙",
+  "kind": "level",
+  "w": 82,
+  "i": 58,
+  "a": 70,
+  "t": 552
+ },
+ {
+  "id": "world-mathura-chief",
+  "name": "秣菟羅守",
+  "kind": "front",
+  "w": 62,
+  "i": 85,
+  "a": 51,
+  "t": 678
+ },
+ {
+  "id": "world-mathura-guard",
+  "name": "秣菟羅尉",
+  "kind": "front",
+  "w": 75,
+  "i": 78,
+  "a": 72,
+  "t": 546
+ },
+ {
+  "id": "world-saketa-chief",
+  "name": "娑枳多守",
+  "kind": "front",
+  "w": 79,
+  "i": 64,
+  "a": 78,
+  "t": 581
+ },
+ {
+  "id": "world-saketa-guard",
+  "name": "娑枳多尉",
+  "kind": "front",
+  "w": 81,
+  "i": 59,
+  "a": 71,
+  "t": 663
+ },
+ {
+  "id": "world-kausambi-chief",
+  "name": "憍賞彌守",
+  "kind": "level",
+  "w": 58,
+  "i": 70,
+  "a": 65,
+  "t": 976
+ },
+ {
+  "id": "world-kausambi-guard",
+  "name": "憍賞彌尉",
+  "kind": "level",
+  "w": 82,
+  "i": 76,
+  "a": 55,
+  "t": 142
+ },
+ {
+  "id": "world-pataliputra-chief",
+  "name": "華氏城守",
+  "kind": "level",
+  "w": 75,
+  "i": 78,
+  "a": 57,
+  "t": 72
+ },
+ {
+  "id": "world-pataliputra-guard",
+  "name": "華氏城尉",
+  "kind": "front",
+  "w": 83,
+  "i": 71,
+  "a": 80,
+  "t": 673
+ },
+ {
+  "id": "world-campa-chief",
+  "name": "瞻波守",
+  "kind": "front",
+  "w": 81,
+  "i": 84,
+  "a": 78,
+  "t": 969
+ },
+ {
+  "id": "world-campa-guard",
+  "name": "瞻波尉",
+  "kind": "level",
+  "w": 71,
+  "i": 78,
+  "a": 71,
+  "t": 716
+ },
+ {
+  "id": "world-tamralipti-guard",
+  "name": "耽摩栗底尉",
+  "kind": "front",
+  "w": 70,
+  "i": 58,
+  "a": 67,
+  "t": 798
+ },
+ {
+  "id": "world-madurai-guard",
+  "name": "馬杜賴尉",
+  "kind": "level",
+  "w": 77,
+  "i": 72,
+  "a": 71,
+  "t": 683
+ },
+ {
+  "id": "world-anuradhapura-guard",
+  "name": "阿努拉德普勒尉",
+  "kind": "level",
+  "w": 61,
+  "i": 57,
+  "a": 54,
+  "t": 482
+ },
+ {
+  "id": "world-funan-guard",
+  "name": "扶南尉",
+  "kind": "level",
+  "w": 80,
+  "i": 78,
+  "a": 61,
+  "t": 968
+ },
+ {
+  "id": "world-oceo-chief",
+  "name": "扶南港守",
+  "kind": "level",
+  "w": 73,
+  "i": 68,
+  "a": 71,
+  "t": 632
+ },
+ {
+  "id": "world-oceo-guard",
+  "name": "扶南港尉",
+  "kind": "front",
+  "w": 61,
+  "i": 61,
+  "a": 74,
+  "t": 143
+ },
+ {
+  "id": "world-linyi-guard",
+  "name": "林邑尉",
+  "kind": "level",
+  "w": 78,
+  "i": 56,
+  "a": 52,
+  "t": 842
+ },
+ {
+  "id": "world-shan-guard",
+  "name": "撣國尉",
+  "kind": "level",
+  "w": 76,
+  "i": 60,
+  "a": 58,
+  "t": 184
+ },
+ {
+  "id": "world-pyu-guard",
+  "name": "毗濕奴城尉",
+  "kind": "level",
+  "w": 81,
+  "i": 77,
+  "a": 69,
+  "t": 61
+ },
+ {
+  "id": "world-halin-chief",
+  "name": "哈林城守",
+  "kind": "front",
+  "w": 55,
+  "i": 83,
+  "a": 56,
+  "t": 922
+ },
+ {
+  "id": "world-halin-guard",
+  "name": "哈林城尉",
+  "kind": "front",
+  "w": 72,
+  "i": 65,
+  "a": 79,
+  "t": 782
+ },
+ {
+  "id": "world-ksetra-chief",
+  "name": "室利差呾羅守",
+  "kind": "front",
+  "w": 55,
+  "i": 77,
+  "a": 74,
+  "t": 585
+ },
+ {
+  "id": "world-ksetra-guard",
+  "name": "室利差呾羅尉",
+  "kind": "level",
+  "w": 70,
+  "i": 64,
+  "a": 51,
+  "t": 992
+ },
+ {
+  "id": "world-tsushima-guard",
+  "name": "對馬國尉",
+  "kind": "level",
+  "w": 77,
+  "i": 67,
+  "a": 50,
+  "t": 556
+ },
+ {
+  "id": "world-iki-guard",
+  "name": "一支國尉",
+  "kind": "level",
+  "w": 61,
+  "i": 75,
+  "a": 53,
+  "t": 802
+ },
+ {
+  "id": "world-matsura-guard",
+  "name": "末盧國尉",
+  "kind": "front",
+  "w": 80,
+  "i": 72,
+  "a": 79,
+  "t": 895
+ },
+ {
+  "id": "world-ito-guard",
+  "name": "伊都國尉",
+  "kind": "front",
+  "w": 79,
+  "i": 60,
+  "a": 73,
+  "t": 328
+ },
+ {
+  "id": "world-na-guard",
+  "name": "奴國尉",
+  "kind": "front",
+  "w": 79,
+  "i": 64,
+  "a": 59,
+  "t": 192
+ },
+ {
+  "id": "world-fumi-guard",
+  "name": "不彌國尉",
+  "kind": "level",
+  "w": 81,
+  "i": 57,
+  "a": 58,
+  "t": 918
+ },
+ {
+  "id": "world-yamatai-guard",
+  "name": "邪馬臺國尉",
+  "kind": "front",
+  "w": 66,
+  "i": 67,
+  "a": 79,
+  "t": 504
+ },
+ {
+  "id": "world-kuna-guard",
+  "name": "狗奴國尉",
+  "kind": "level",
+  "w": 66,
+  "i": 69,
+  "a": 52,
+  "t": 778
+ },
+ {
+  "id": "world-toma-guard",
+  "name": "投馬國尉",
+  "kind": "level",
+  "w": 76,
+  "i": 73,
+  "a": 56,
+  "t": 313
+ },
+ {
+  "id": "world-jinlin-guard",
+  "name": "金鄰尉",
+  "kind": "level",
+  "w": 66,
+  "i": 69,
+  "a": 70,
+  "t": 889
+ },
+ {
+  "id": "world-dunxun-guard",
+  "name": "頓遜尉",
+  "kind": "front",
+  "w": 67,
+  "i": 59,
+  "a": 62,
+  "t": 216
+ },
+ {
+  "id": "world-panpan-guard",
+  "name": "盤盤尉",
+  "kind": "front",
+  "w": 67,
+  "i": 60,
+  "a": 64,
+  "t": 126
+ },
+ {
+  "id": "world-langyaxiu-guard",
+  "name": "狼牙脩尉",
+  "kind": "level",
+  "w": 83,
+  "i": 55,
+  "a": 76,
+  "t": 771
+ },
+ {
+  "id": "world-yediao-guard",
+  "name": "葉調尉",
+  "kind": "level",
+  "w": 68,
+  "i": 57,
+  "a": 51,
+  "t": 922
+ },
+ {
+  "id": "world-sidiao-guard",
+  "name": "斯調尉",
+  "kind": "level",
+  "w": 67,
+  "i": 64,
+  "a": 66,
+  "t": 967
+ },
+ {
+  "id": "san14-candidate-0840",
+  "name": "步度根",
+  "kind": "level",
+  "w": 74,
+  "i": 45,
+  "a": 66,
+  "t": 403
+ },
+ {
+  "id": "san14-candidate-0023",
+  "name": "越吉",
+  "kind": "level",
+  "w": 82,
+  "i": 16,
+  "a": 68,
+  "t": 582
+ },
+ {
+  "id": "san14-candidate-0843",
+  "name": "迷当大王",
+  "kind": "level",
+  "w": 69,
+  "i": 31,
+  "a": 64,
+  "t": 460
+ },
+ {
+  "id": "san14-candidate-0708",
+  "name": "彻里吉",
+  "kind": "level",
+  "w": 63,
+  "i": 46,
+  "a": 65,
+  "t": 836
+ },
+ {
+  "id": "historical-beigong-boyu",
+  "name": "北宫伯玉",
+  "kind": "level",
+  "w": 75,
+  "i": 52,
+  "a": 60,
+  "t": 518
+ },
+ {
+  "id": "san14-candidate-0360",
+  "name": "沙摩柯",
+  "kind": "level",
+  "w": 84,
+  "i": 25,
+  "a": 64,
+  "t": 204
+ },
+ {
+  "id": "san14-candidate-0307",
+  "name": "兀突骨",
+  "kind": "up",
+  "w": 86,
+  "i": 1,
+  "a": 74,
+  "t": 776
+ },
+ {
+  "id": "san14-candidate-0837",
+  "name": "木鹿大王",
+  "kind": "level",
+  "w": 72,
+  "i": 39,
+  "a": 66,
+  "t": 578
+ },
+ {
+  "id": "san14-candidate-0587",
+  "name": "带来洞主",
+  "kind": "front",
+  "w": 53,
+  "i": 54,
+  "a": 51,
+  "t": 561
+ },
+ {
+  "id": "san14-candidate-0590",
+  "name": "朵思大王",
+  "kind": "level",
+  "w": 59,
+  "i": 70,
+  "a": 62,
+  "t": 275
+ },
+ {
+  "id": "san14-candidate-0850",
+  "name": "孟优",
+  "kind": "level",
+  "w": 68,
+  "i": 22,
+  "a": 50,
+  "t": 985
+ },
+ {
+  "id": "san14-candidate-0001",
+  "name": "阿会喃",
+  "kind": "level",
+  "w": 74,
+  "i": 26,
+  "a": 65,
+  "t": 475
+ },
+ {
+  "id": "san14-candidate-0821",
+  "name": "忙牙长",
+  "kind": "level",
+  "w": 79,
+  "i": 3,
+  "a": 45,
+  "t": 522
+ },
+ {
+  "id": "san14-candidate-0739",
+  "name": "董荼那",
+  "kind": "front",
+  "w": 73,
+  "i": 33,
+  "a": 68,
+  "t": 210
+ },
+ {
+  "id": "san14-candidate-0221",
+  "name": "金环三结",
+  "kind": "level",
+  "w": 76,
+  "i": 19,
+  "a": 64,
+  "t": 378
+ },
+ {
+  "id": "san14-candidate-0659",
+  "name": "张宝",
+  "kind": "front",
+  "w": 71,
+  "i": 81,
+  "a": 83,
+  "t": 229
+ },
+ {
+  "id": "san14-candidate-0664",
+  "name": "张梁",
+  "kind": "front",
+  "w": 80,
+  "i": 70,
+  "a": 78,
+  "t": 193
+ },
+ {
+  "id": "san14-candidate-0690",
+  "name": "程远志",
+  "kind": "level",
+  "w": 74,
+  "i": 18,
+  "a": 69,
+  "t": 302
+ },
+ {
+  "id": "san14-candidate-0746",
+  "name": "邓茂",
+  "kind": "up",
+  "w": 76,
+  "i": 29,
+  "a": 61,
+  "t": 4
+ },
+ {
+  "id": "san14-candidate-0149",
+  "name": "管亥",
+  "kind": "up",
+  "w": 80,
+  "i": 10,
+  "a": 70,
+  "t": 656
+ },
+ {
+  "id": "san14-candidate-0660",
+  "name": "张曼成",
+  "kind": "level",
+  "w": 81,
+  "i": 47,
+  "a": 74,
+  "t": 585
+ },
+ {
+  "id": "san14-candidate-0762",
+  "name": "波才",
+  "kind": "front",
+  "w": 74,
+  "i": 52,
+  "a": 72,
+  "t": 333
+ },
+ {
+  "id": "san14-candidate-0568",
+  "name": "孙仲",
+  "kind": "level",
+  "w": 71,
+  "i": 36,
+  "a": 64,
+  "t": 332
+ },
+ {
+  "id": "historical-cai-yang-runan",
+  "name": "蔡阳",
+  "kind": "front",
+  "w": 67,
+  "i": 83,
+  "a": 54,
+  "t": 807
+ },
+ {
+  "id": "historical-ma-yong-longxi",
+  "name": "马颙",
+  "kind": "level",
+  "w": 40,
+  "i": 70,
+  "a": 60,
+  "t": 796
+ },
+ {
+  "id": "san14-candidate-0785",
+  "name": "潘凤",
+  "kind": "level",
+  "w": 77,
+  "i": 4,
+  "a": 56,
+  "t": 120
+ },
+ {
+  "id": "san14-candidate-0066",
+  "name": "王双",
+  "kind": "level",
+  "w": 88,
+  "i": 19,
+  "a": 66,
+  "t": 240
+ },
+ {
+  "id": "san14-candidate-0835",
+  "name": "穆顺",
+  "kind": "up",
+  "w": 77,
+  "i": 11,
+  "a": 52,
+  "t": 769
+ },
+ {
+  "id": "san14-candidate-0301",
+  "name": "胡轸",
+  "kind": "level",
+  "w": 76,
+  "i": 12,
+  "a": 65,
+  "t": 909
+ },
+ {
+  "id": "san14-candidate-0229",
+  "name": "奚泥",
+  "kind": "front",
+  "w": 67,
+  "i": 3,
+  "a": 50,
+  "t": 726
+ },
+ {
+  "id": "san14-candidate-0097",
+  "name": "郭汜",
+  "kind": "level",
+  "w": 76,
+  "i": 13,
+  "a": 65,
+  "t": 537
+ },
+ {
+  "id": "san14-candidate-0088",
+  "name": "俄何烧戈",
+  "kind": "level",
+  "w": 75,
+  "i": 12,
+  "a": 62,
+  "t": 675
+ },
+ {
+  "id": "san14-candidate-0716",
+  "name": "土安",
+  "kind": "level",
+  "w": 63,
+  "i": 2,
+  "a": 52,
+  "t": 935
+ },
+ {
+  "id": "san14-candidate-0445",
+  "name": "徐质",
+  "kind": "level",
+  "w": 83,
+  "i": 24,
+  "a": 66,
+  "t": 867
+ },
+ {
+  "id": "san14-candidate-0210",
+  "name": "许仪",
+  "kind": "front",
+  "w": 74,
+  "i": 15,
+  "a": 51,
+  "t": 150
+ },
+ {
+  "id": "san14-candidate-0591",
+  "name": "谭雄",
+  "kind": "level",
+  "w": 73,
+  "i": 14,
+  "a": 58,
+  "t": 517
+ },
+ {
+  "id": "san14-candidate-0759",
+  "name": "马玩",
+  "kind": "level",
+  "w": 74,
+  "i": 16,
+  "a": 71,
+  "t": 196
+ },
+ {
+  "id": "san14-candidate-0606",
+  "name": "张闿",
+  "kind": "level",
+  "w": 66,
+  "i": 8,
+  "a": 35,
+  "t": 586
+ },
+ {
+  "id": "san14-candidate-0891",
+  "name": "李异",
+  "kind": "level",
+  "w": 77,
+  "i": 20,
+  "a": 59,
+  "t": 114
+ },
+ {
+  "id": "san14-candidate-0984",
+  "name": "吕翔",
+  "kind": "front",
+  "w": 69,
+  "i": 12,
+  "a": 55,
+  "t": 828
+ },
+ {
+  "id": "san14-candidate-0853",
+  "name": "俞涉",
+  "kind": "level",
+  "w": 79,
+  "i": 24,
+  "a": 62,
+  "t": 327
+ },
+ {
+  "id": "san14-candidate-0983",
+  "name": "吕旷",
+  "kind": "front",
+  "w": 68,
+  "i": 13,
+  "a": 56,
+  "t": 804
+ },
+ {
+  "id": "san14-candidate-0178",
+  "name": "韩德",
+  "kind": "level",
+  "w": 77,
+  "i": 24,
+  "a": 62,
+  "t": 675
+ },
+ {
+  "id": "san14-candidate-0999",
+  "name": "路招",
+  "kind": "level",
+  "w": 74,
+  "i": 21,
+  "a": 67,
+  "t": 430
+ },
+ {
+  "id": "san14-candidate-0002",
+  "name": "阿贵",
+  "kind": "level",
+  "w": 73,
+  "i": 20,
+  "a": 66,
+  "t": 475
+ },
+ {
+  "id": "san14-candidate-0324",
+  "name": "蔡中",
+  "kind": "front",
+  "w": 54,
+  "i": 2,
+  "a": 40,
+  "t": 339
+ },
+ {
+  "id": "san14-candidate-0207",
+  "name": "强端",
+  "kind": "up",
+  "w": 77,
+  "i": 26,
+  "a": 60,
+  "t": 704
+ },
+ {
+  "id": "san14-candidate-0798",
+  "name": "武安国",
+  "kind": "level",
+  "w": 83,
+  "i": 34,
+  "a": 68,
+  "t": 339
+ },
+ {
+  "id": "san14-candidate-0391",
+  "name": "朱褒",
+  "kind": "level",
+  "w": 73,
+  "i": 24,
+  "a": 66,
+  "t": 68
+ },
+ {
+  "id": "san14-candidate-0173",
+  "name": "韩忠",
+  "kind": "level",
+  "w": 67,
+  "i": 18,
+  "a": 64,
+  "t": 785
+ },
+ {
+  "id": "san14-candidate-0174",
+  "name": "韩忠",
+  "kind": "level",
+  "w": 67,
+  "i": 18,
+  "a": 64,
+  "t": 914
+ },
+ {
+  "id": "san14-candidate-0319",
+  "name": "蔡和",
+  "kind": "level",
+  "w": 50,
+  "i": 1,
+  "a": 39,
+  "t": 73
+ },
+ {
+  "id": "san14-candidate-0786",
+  "name": "潘临",
+  "kind": "up",
+  "w": 76,
+  "i": 28,
+  "a": 63,
+  "t": 299
+ },
+ {
+  "id": "san14-candidate-0576",
+  "name": "孙翊",
+  "kind": "up",
+  "w": 75,
+  "i": 27,
+  "a": 66,
+  "t": 914
+ },
+ {
+  "id": "san14-candidate-0193",
+  "name": "魏续",
+  "kind": "level",
+  "w": 78,
+  "i": 31,
+  "a": 67,
+  "t": 825
+ },
+ {
+  "id": "san14-candidate-0170",
+  "name": "韩综",
+  "kind": "up",
+  "w": 75,
+  "i": 28,
+  "a": 64,
+  "t": 434
+ },
+ {
+  "id": "san14-candidate-0151",
+  "name": "韩起",
+  "kind": "front",
+  "w": 72,
+  "i": 25,
+  "a": 55,
+  "t": 84
+ },
+ {
+  "id": "san14-candidate-0165",
+  "name": "管承",
+  "kind": "front",
+  "w": 71,
+  "i": 24,
+  "a": 63,
+  "t": 279
+ },
+ {
+  "id": "san14-candidate-0208",
+  "name": "龚都",
+  "kind": "front",
+  "w": 70,
+  "i": 23,
+  "a": 57,
+  "t": 159
+ },
+ {
+  "id": "san14-candidate-0239",
+  "name": "严白虎",
+  "kind": "front",
+  "w": 70,
+  "i": 23,
+  "a": 67,
+  "t": 273
+ },
+ {
+  "id": "san14-candidate-0603",
+  "name": "张横",
+  "kind": "level",
+  "w": 70,
+  "i": 23,
+  "a": 59,
+  "t": 407
+ },
+ {
+  "id": "san14-candidate-0081",
+  "name": "于夫罗",
+  "kind": "level",
+  "w": 68,
+  "i": 22,
+  "a": 71,
+  "t": 196
+ },
+ {
+  "id": "san14-candidate-0788",
+  "name": "卑衍",
+  "kind": "level",
+  "w": 66,
+  "i": 20,
+  "a": 61,
+  "t": 725
+ },
+ {
+  "id": "san14-candidate-0969",
+  "name": "梁兴",
+  "kind": "level",
+  "w": 65,
+  "i": 19,
+  "a": 61,
+  "t": 536
+ },
+ {
+  "id": "san14-candidate-0315",
+  "name": "吴兰",
+  "kind": "up",
+  "w": 80,
+  "i": 35,
+  "a": 67,
+  "t": 769
+ },
+ {
+  "id": "san14-candidate-0368",
+  "name": "周旨",
+  "kind": "up",
+  "w": 85,
+  "i": 41,
+  "a": 65,
+  "t": 440
+ },
+ {
+  "id": "san14-candidate-0620",
+  "name": "赵弘",
+  "kind": "level",
+  "w": 72,
+  "i": 28,
+  "a": 66,
+  "t": 446
+ },
+ {
+  "id": "san14-candidate-0686",
+  "name": "陈武",
+  "kind": "up",
+  "w": 86,
+  "i": 43,
+  "a": 74,
+  "t": 275
+ },
+ {
+  "id": "san14-candidate-0188",
+  "name": "魏越",
+  "kind": "level",
+  "w": 77,
+  "i": 34,
+  "a": 66,
+  "t": 621
+ },
+ {
+  "id": "san14-candidate-0782",
+  "name": "樊稠",
+  "kind": "level",
+  "w": 74,
+  "i": 31,
+  "a": 67,
+  "t": 784
+ },
+ {
+  "id": "san14-candidate-0371",
+  "name": "周仓",
+  "kind": "up",
+  "w": 84,
+  "i": 42,
+  "a": 66,
+  "t": 938
+ },
+ {
+  "id": "san14-candidate-0358",
+  "name": "谢旌",
+  "kind": "level",
+  "w": 76,
+  "i": 34,
+  "a": 65,
+  "t": 645
+ },
+ {
+  "id": "san14-candidate-0199",
+  "name": "牛辅",
+  "kind": "level",
+  "w": 60,
+  "i": 18,
+  "a": 41,
+  "t": 377
+ },
+ {
+  "id": "san14-candidate-0296",
+  "name": "胡车儿",
+  "kind": "up",
+  "w": 82,
+  "i": 41,
+  "a": 28,
+  "t": 275
+ },
+ {
+  "id": "san14-candidate-0415",
+  "name": "蒋舒",
+  "kind": "up",
+  "w": 76,
+  "i": 35,
+  "a": 55,
+  "t": 55
+ },
+ {
+  "id": "san14-candidate-0123",
+  "name": "夏侯德",
+  "kind": "front",
+  "w": 73,
+  "i": 32,
+  "a": 65,
+  "t": 84
+ },
+ {
+  "id": "san14-candidate-0810",
+  "name": "文钦",
+  "kind": "level",
+  "w": 83,
+  "i": 43,
+  "a": 74,
+  "t": 84
+ },
+ {
+  "id": "san14-candidate-0096",
+  "name": "鄂焕",
+  "kind": "level",
+  "w": 82,
+  "i": 42,
+  "a": 65,
+  "t": 435
+ },
+ {
+  "id": "san14-candidate-0507",
+  "name": "宋宪",
+  "kind": "up",
+  "w": 77,
+  "i": 37,
+  "a": 68,
+  "t": 164
+ },
+ {
+  "id": "san14-candidate-0680",
+  "name": "陈式",
+  "kind": "front",
+  "w": 70,
+  "i": 30,
+  "a": 73,
+  "t": 649
+ },
+ {
+  "id": "san14-candidate-0074",
+  "name": "王方",
+  "kind": "level",
+  "w": 68,
+  "i": 28,
+  "a": 63,
+  "t": 592
+ },
+ {
+  "id": "san14-candidate-0754",
+  "name": "裴元绍",
+  "kind": "front",
+  "w": 65,
+  "i": 25,
+  "a": 49,
+  "t": 246
+ },
+ {
+  "id": "san14-candidate-0658",
+  "name": "张苞",
+  "kind": "up",
+  "w": 87,
+  "i": 48,
+  "a": 75,
+  "t": 938
+ },
+ {
+  "id": "san14-candidate-0973",
+  "name": "凌操",
+  "kind": "level",
+  "w": 81,
+  "i": 42,
+  "a": 75,
+  "t": 405
+ },
+ {
+  "id": "san14-candidate-0228",
+  "name": "邢道荣",
+  "kind": "level",
+  "w": 80,
+  "i": 41,
+  "a": 60,
+  "t": 99
+ },
+ {
+  "id": "san14-candidate-0197",
+  "name": "牛金",
+  "kind": "level",
+  "w": 79,
+  "i": 40,
+  "a": 72,
+  "t": 690
+ },
+ {
+  "id": "san14-candidate-0416",
+  "name": "焦触",
+  "kind": "level",
+  "w": 72,
+  "i": 33,
+  "a": 65,
+  "t": 175
+ },
+ {
+  "id": "san14-candidate-0375",
+  "name": "周朝",
+  "kind": "level",
+  "w": 68,
+  "i": 29,
+  "a": 53,
+  "t": 884
+ },
+ {
+  "id": "san14-candidate-0395",
+  "name": "淳于琼",
+  "kind": "front",
+  "w": 67,
+  "i": 29,
+  "a": 74,
+  "t": 467
+ },
+ {
+  "id": "san14-candidate-0667",
+  "name": "陈横",
+  "kind": "level",
+  "w": 64,
+  "i": 26,
+  "a": 63,
+  "t": 715
+ },
+ {
+  "id": "san14-candidate-0216",
+  "name": "许定",
+  "kind": "front",
+  "w": 60,
+  "i": 22,
+  "a": 43,
+  "t": 450
+ },
+ {
+  "id": "san14-candidate-0094",
+  "name": "郭援",
+  "kind": "level",
+  "w": 73,
+  "i": 36,
+  "a": 66,
+  "t": 572
+ },
+ {
+  "id": "san14-candidate-0477",
+  "name": "成廉",
+  "kind": "level",
+  "w": 73,
+  "i": 36,
+  "a": 63,
+  "t": 19
+ },
+ {
+  "id": "san14-candidate-0447",
+  "name": "徐商",
+  "kind": "front",
+  "w": 69,
+  "i": 32,
+  "a": 61,
+  "t": 318
+ },
+ {
+  "id": "san14-candidate-0527",
+  "name": "曹豹",
+  "kind": "level",
+  "w": 69,
+  "i": 32,
+  "a": 55,
+  "t": 980
+ },
+ {
+  "id": "san14-candidate-0818",
+  "name": "方悦",
+  "kind": "level",
+  "w": 80,
+  "i": 44,
+  "a": 68,
+  "t": 948
+ },
+ {
+  "id": "san14-candidate-0508",
+  "name": "宋谦",
+  "kind": "up",
+  "w": 78,
+  "i": 42,
+  "a": 66,
+  "t": 913
+ },
+ {
+  "id": "san14-candidate-0017",
+  "name": "于诠",
+  "kind": "up",
+  "w": 76,
+  "i": 40,
+  "a": 65,
+  "t": 365
+ },
+ {
+  "id": "san14-candidate-0588",
+  "name": "戴陵",
+  "kind": "up",
+  "w": 75,
+  "i": 39,
+  "a": 68,
+  "t": 422
+ },
+ {
+  "id": "san14-candidate-0519",
+  "name": "曹性",
+  "kind": "front",
+  "w": 74,
+  "i": 38,
+  "a": 54,
+  "t": 750
+ },
+ {
+  "id": "san14-candidate-0369",
+  "name": "周邵",
+  "kind": "level",
+  "w": 71,
+  "i": 35,
+  "a": 65,
+  "t": 818
+ },
+ {
+  "id": "san14-candidate-0981",
+  "name": "吕建",
+  "kind": "level",
+  "w": 71,
+  "i": 35,
+  "a": 60,
+  "t": 128
+ },
+ {
+  "id": "san14-candidate-0482",
+  "name": "泄归泥",
+  "kind": "front",
+  "w": 69,
+  "i": 33,
+  "a": 63,
+  "t": 657
+ },
+ {
+  "id": "san14-candidate-0177",
+  "name": "管统",
+  "kind": "front",
+  "w": 68,
+  "i": 32,
+  "a": 64,
+  "t": 588
+ },
+ {
+  "id": "san14-candidate-0940",
+  "name": "刘丞",
+  "kind": "level",
+  "w": 66,
+  "i": 30,
+  "a": 45,
+  "t": 598
+ },
+ {
+  "id": "san14-candidate-0743",
+  "name": "董旻",
+  "kind": "level",
+  "w": 60,
+  "i": 24,
+  "a": 49,
+  "t": 646
+ },
+ {
+  "id": "san14-candidate-0067",
+  "name": "王忠",
+  "kind": "level",
+  "w": 57,
+  "i": 21,
+  "a": 44,
+  "t": 52
+ },
+ {
+  "id": "san14-candidate-0731",
+  "name": "董袭",
+  "kind": "level",
+  "w": 85,
+  "i": 50,
+  "a": 72,
+  "t": 774
+ },
+ {
+  "id": "san14-candidate-0959",
+  "name": "刘封",
+  "kind": "up",
+  "w": 79,
+  "i": 44,
+  "a": 75,
+  "t": 388
+ },
+ {
+  "id": "san14-candidate-0104",
+  "name": "乐𬘭",
+  "kind": "up",
+  "w": 75,
+  "i": 40,
+  "a": 72,
+  "t": 913
+ },
+ {
+  "id": "san14-candidate-0948",
+  "name": "刘胄",
+  "kind": "level",
+  "w": 73,
+  "i": 38,
+  "a": 64,
+  "t": 896
+ },
+ {
+  "id": "san14-candidate-0282",
+  "name": "黄乱",
+  "kind": "level",
+  "w": 71,
+  "i": 36,
+  "a": 60,
+  "t": 466
+ },
+ {
+  "id": "san14-candidate-0887",
+  "name": "雷薄",
+  "kind": "level",
+  "w": 71,
+  "i": 36,
+  "a": 63,
+  "t": 979
+ },
+ {
+  "id": "san14-candidate-0468",
+  "name": "秦朗",
+  "kind": "level",
+  "w": 70,
+  "i": 35,
+  "a": 58,
+  "t": 263
+ },
+ {
+  "id": "san14-candidate-0288",
+  "name": "谷利",
+  "kind": "front",
+  "w": 68,
+  "i": 33,
+  "a": 43,
+  "t": 9
+ },
+ {
+  "id": "san14-candidate-0895",
+  "name": "李堪",
+  "kind": "level",
+  "w": 68,
+  "i": 33,
+  "a": 58,
+  "t": 467
+ },
+ {
+  "id": "san14-candidate-0966",
+  "name": "吕威璜",
+  "kind": "level",
+  "w": 63,
+  "i": 28,
+  "a": 60,
+  "t": 82
+ },
+ {
+  "id": "san14-candidate-0162",
+  "name": "关索",
+  "kind": "up",
+  "w": 88,
+  "i": 54,
+  "a": 73,
+  "t": 119
+ },
+ {
+  "id": "san14-candidate-0862",
+  "name": "杨昂",
+  "kind": "level",
+  "w": 72,
+  "i": 38,
+  "a": 67,
+  "t": 125
+ },
+ {
+  "id": "san14-candidate-0894",
+  "name": "李乐",
+  "kind": "front",
+  "w": 70,
+  "i": 36,
+  "a": 57,
+  "t": 267
+ },
+ {
+  "id": "san14-candidate-0550",
+  "name": "孙歆",
+  "kind": "level",
+  "w": 69,
+  "i": 35,
+  "a": 66,
+  "t": 827
+ },
+ {
+  "id": "san14-candidate-0385",
+  "name": "朱赞",
+  "kind": "level",
+  "w": 68,
+  "i": 34,
+  "a": 63,
+  "t": 652
+ },
+ {
+  "id": "san14-candidate-0884",
+  "name": "雷绪",
+  "kind": "level",
+  "w": 68,
+  "i": 34,
+  "a": 65,
+  "t": 107
+ },
+ {
+  "id": "san14-candidate-0019",
+  "name": "于糜",
+  "kind": "level",
+  "w": 67,
+  "i": 33,
+  "a": 71,
+  "t": 632
+ },
+ {
+  "id": "san14-candidate-0931",
+  "name": "柳毅",
+  "kind": "level",
+  "w": 55,
+  "i": 21,
+  "a": 62,
+  "t": 235
+ },
+ {
+  "id": "san14-candidate-0256",
+  "name": "高升",
+  "kind": "front",
+  "w": 73,
+  "i": 40,
+  "a": 67,
+  "t": 162
+ },
+ {
+  "id": "san14-candidate-0693",
+  "name": "程银",
+  "kind": "level",
+  "w": 73,
+  "i": 40,
+  "a": 69,
+  "t": 683
+ },
+ {
+  "id": "san14-candidate-0470",
+  "name": "眭固",
+  "kind": "level",
+  "w": 71,
+  "i": 38,
+  "a": 63,
+  "t": 80
+ },
+ {
+  "id": "san14-candidate-0090",
+  "name": "何仪",
+  "kind": "level",
+  "w": 69,
+  "i": 36,
+  "a": 55,
+  "t": 782
+ },
+ {
+  "id": "san14-candidate-0922",
+  "name": "李蒙",
+  "kind": "level",
+  "w": 66,
+  "i": 33,
+  "a": 67,
+  "t": 382
+ },
+ {
+  "id": "san14-candidate-0678",
+  "name": "陈就",
+  "kind": "level",
+  "w": 65,
+  "i": 32,
+  "a": 58,
+  "t": 653
+ },
+ {
+  "id": "san14-candidate-0076",
+  "name": "王门",
+  "kind": "level",
+  "w": 63,
+  "i": 30,
+  "a": 64,
+  "t": 323
+ },
+ {
+  "id": "san14-candidate-0498",
+  "name": "千万",
+  "kind": "level",
+  "w": 61,
+  "i": 28,
+  "a": 67,
+  "t": 82
+ },
+ {
+  "id": "san14-candidate-0219",
+  "name": "纪灵",
+  "kind": "up",
+  "w": 83,
+  "i": 51,
+  "a": 78,
+  "t": 338
+ },
+ {
+  "id": "san14-candidate-0598",
+  "name": "张英",
+  "kind": "front",
+  "w": 72,
+  "i": 40,
+  "a": 75,
+  "t": 380
+ },
+ {
+  "id": "san14-candidate-0326",
+  "name": "崔勇",
+  "kind": "level",
+  "w": 63,
+  "i": 31,
+  "a": 51,
+  "t": 314
+ },
+ {
+  "id": "san14-candidate-0609",
+  "name": "张𫖮",
+  "kind": "level",
+  "w": 62,
+  "i": 30,
+  "a": 43,
+  "t": 356
+ },
+ {
+  "id": "san14-candidate-0758",
+  "name": "马延",
+  "kind": "front",
+  "w": 60,
+  "i": 28,
+  "a": 47,
+  "t": 600
+ },
+ {
+  "id": "san14-candidate-0974",
+  "name": "凌统",
+  "kind": "up",
+  "w": 89,
+  "i": 58,
+  "a": 77,
+  "t": 947
+ },
+ {
+  "id": "san14-candidate-0102",
+  "name": "乐进",
+  "kind": "up",
+  "w": 84,
+  "i": 53,
+  "a": 80,
+  "t": 259
+ },
+ {
+  "id": "san14-candidate-0412",
+  "name": "蒋钦",
+  "kind": "up",
+  "w": 84,
+  "i": 53,
+  "a": 78,
+  "t": 46
+ },
+ {
+  "id": "san14-candidate-0951",
+  "name": "刘磐",
+  "kind": "up",
+  "w": 78,
+  "i": 47,
+  "a": 68,
+  "t": 821
+ },
+ {
+  "id": "san14-candidate-0233",
+  "name": "严纲",
+  "kind": "level",
+  "w": 71,
+  "i": 40,
+  "a": 68,
+  "t": 674
+ },
+ {
+  "id": "san14-candidate-0474",
+  "name": "成宜",
+  "kind": "front",
+  "w": 71,
+  "i": 40,
+  "a": 73,
+  "t": 217
+ },
+ {
+  "id": "san14-candidate-0206",
+  "name": "桥蕤",
+  "kind": "level",
+  "w": 69,
+  "i": 38,
+  "a": 65,
+  "t": 464
+ },
+ {
+  "id": "san14-candidate-0009",
+  "name": "殷署",
+  "kind": "front",
+  "w": 68,
+  "i": 37,
+  "a": 70,
+  "t": 408
+ },
+ {
+  "id": "san14-candidate-0747",
+  "name": "邓龙",
+  "kind": "level",
+  "w": 67,
+  "i": 36,
+  "a": 54,
+  "t": 503
+ },
+ {
+  "id": "san14-candidate-0169",
+  "name": "韩暹",
+  "kind": "level",
+  "w": 66,
+  "i": 35,
+  "a": 69,
+  "t": 565
+ },
+ {
+  "id": "san14-candidate-0259",
+  "name": "侯选",
+  "kind": "level",
+  "w": 66,
+  "i": 35,
+  "a": 62,
+  "t": 169
+ },
+ {
+  "id": "san14-candidate-0880",
+  "name": "杨奉",
+  "kind": "level",
+  "w": 65,
+  "i": 34,
+  "a": 67,
+  "t": 130
+ },
+ {
+  "id": "san14-candidate-0240",
+  "name": "严舆",
+  "kind": "up",
+  "w": 78,
+  "i": 48,
+  "a": 62,
+  "t": 739
+ },
+ {
+  "id": "san14-candidate-0286",
+  "name": "吴匡",
+  "kind": "level",
+  "w": 75,
+  "i": 45,
+  "a": 64,
+  "t": 579
+ },
+ {
+  "id": "san14-candidate-0896",
+  "name": "李歆",
+  "kind": "level",
+  "w": 75,
+  "i": 45,
+  "a": 62,
+  "t": 30
+ },
+ {
+  "id": "san14-candidate-0834",
+  "name": "辅匡",
+  "kind": "level",
+  "w": 71,
+  "i": 41,
+  "a": 68,
+  "t": 661
+ },
+ {
+  "id": "san14-candidate-0065",
+  "name": "区星",
+  "kind": "front",
+  "w": 68,
+  "i": 38,
+  "a": 56,
+  "t": 267
+ },
+ {
+  "id": "san14-candidate-0362",
+  "name": "修允",
+  "kind": "level",
+  "w": 66,
+  "i": 36,
+  "a": 51,
+  "t": 653
+ },
+ {
+  "id": "san14-candidate-0473",
+  "name": "邹丹",
+  "kind": "level",
+  "w": 64,
+  "i": 34,
+  "a": 61,
+  "t": 593
+ },
+ {
+  "id": "san14-candidate-0400",
+  "name": "荀正",
+  "kind": "level",
+  "w": 63,
+  "i": 33,
+  "a": 57,
+  "t": 262
+ },
+ {
+  "id": "san14-candidate-0342",
+  "name": "史迹",
+  "kind": "level",
+  "w": 62,
+  "i": 32,
+  "a": 53,
+  "t": 316
+ },
+ {
+  "id": "san14-candidate-0795",
+  "name": "糜芳",
+  "kind": "level",
+  "w": 61,
+  "i": 31,
+  "a": 54,
+  "t": 190
+ },
+ {
+  "id": "san14-candidate-0543",
+  "name": "孙河",
+  "kind": "level",
+  "w": 74,
+  "i": 45,
+  "a": 71,
+  "t": 773
+ },
+ {
+  "id": "san14-candidate-0284",
+  "name": "伍延",
+  "kind": "level",
+  "w": 73,
+  "i": 44,
+  "a": 67,
+  "t": 602
+ },
+ {
+  "id": "san14-candidate-0616",
+  "name": "张虎",
+  "kind": "front",
+  "w": 73,
+  "i": 44,
+  "a": 74,
+  "t": 863
+ },
+ {
+  "id": "san14-candidate-0852",
+  "name": "尤突",
+  "kind": "front",
+  "w": 68,
+  "i": 39,
+  "a": 62,
+  "t": 381
+ },
+ {
+  "id": "san14-candidate-0137",
+  "name": "贺达",
+  "kind": "front",
+  "w": 67,
+  "i": 38,
+  "a": 66,
+  "t": 180
+ },
+ {
+  "id": "san14-candidate-0641",
+  "name": "张先",
+  "kind": "front",
+  "w": 67,
+  "i": 38,
+  "a": 56,
+  "t": 132
+ },
+ {
+  "id": "san14-candidate-0714",
+  "name": "典满",
+  "kind": "level",
+  "w": 67,
+  "i": 38,
+  "a": 50,
+  "t": 121
+ },
+ {
+  "id": "san14-candidate-0885",
+  "name": "雷叙",
+  "kind": "level",
+  "w": 63,
+  "i": 34,
+  "a": 60,
+  "t": 629
+ },
+ {
+  "id": "san14-candidate-0154",
+  "name": "毌丘秀",
+  "kind": "level",
+  "w": 62,
+  "i": 33,
+  "a": 58,
+  "t": 127
+ },
+ {
+  "id": "san14-candidate-0320",
+  "name": "蔡勋",
+  "kind": "front",
+  "w": 57,
+  "i": 28,
+  "a": 47,
+  "t": 291
+ },
+ {
+  "id": "san14-candidate-0809",
+  "name": "文鸯",
+  "kind": "up",
+  "w": 91,
+  "i": 63,
+  "a": 78,
+  "t": 227
+ },
+ {
+  "id": "san14-candidate-0191",
+  "name": "曲义",
+  "kind": "level",
+  "w": 78,
+  "i": 50,
+  "a": 82,
+  "t": 747
+ },
+ {
+  "id": "san14-candidate-0820",
+  "name": "庞会",
+  "kind": "up",
+  "w": 75,
+  "i": 47,
+  "a": 68,
+  "t": 523
+ },
+ {
+  "id": "san14-candidate-0018",
+  "name": "于毒",
+  "kind": "level",
+  "w": 72,
+  "i": 44,
+  "a": 58,
+  "t": 782
+ },
+ {
+  "id": "san14-candidate-0611",
+  "name": "张球",
+  "kind": "front",
+  "w": 72,
+  "i": 44,
+  "a": 69,
+  "t": 819
+ },
+ {
+  "id": "san14-candidate-0687",
+  "name": "陈兰",
+  "kind": "front",
+  "w": 69,
+  "i": 41,
+  "a": 66,
+  "t": 894
+ },
+ {
+  "id": "san14-candidate-0790",
+  "name": "费栈",
+  "kind": "level",
+  "w": 69,
+  "i": 41,
+  "a": 57,
+  "t": 67
+ },
+ {
+  "id": "san14-candidate-0330",
+  "name": "笮融",
+  "kind": "level",
+  "w": 68,
+  "i": 40,
+  "a": 61,
+  "t": 124
+ },
+ {
+  "id": "san14-candidate-0801",
+  "name": "冯习",
+  "kind": "front",
+  "w": 68,
+  "i": 40,
+  "a": 72,
+  "t": 783
+ },
+ {
+  "id": "san14-candidate-0933",
+  "name": "刘勋",
+  "kind": "level",
+  "w": 63,
+  "i": 35,
+  "a": 50,
+  "t": 103
+ },
+ {
+  "id": "san14-candidate-0456",
+  "name": "秦宜禄",
+  "kind": "level",
+  "w": 45,
+  "i": 17,
+  "a": 46,
+  "t": 245
+ },
+ {
+  "id": "san14-candidate-0601",
+  "name": "张燕",
+  "kind": "level",
+  "w": 81,
+  "i": 54,
+  "a": 80,
+  "t": 762
+ },
+ {
+  "id": "san14-candidate-0886",
+  "name": "雷铜",
+  "kind": "level",
+  "w": 78,
+  "i": 51,
+  "a": 69,
+  "t": 312
+ },
+ {
+  "id": "san14-candidate-0668",
+  "name": "陈应",
+  "kind": "level",
+  "w": 72,
+  "i": 45,
+  "a": 62,
+  "t": 230
+ },
+ {
+  "id": "san14-candidate-0725",
+  "name": "邓贤",
+  "kind": "level",
+  "w": 72,
+  "i": 45,
+  "a": 61,
+  "t": 166
+ },
+ {
+  "id": "san14-candidate-0811",
+  "name": "文虎",
+  "kind": "level",
+  "w": 72,
+  "i": 45,
+  "a": 66,
+  "t": 367
+ },
+ {
+  "id": "san14-candidate-0829",
+  "name": "鲍韬",
+  "kind": "front",
+  "w": 70,
+  "i": 43,
+  "a": 57,
+  "t": 114
+ },
+ {
+  "id": "san14-candidate-0970",
+  "name": "梁纲",
+  "kind": "front",
+  "w": 69,
+  "i": 42,
+  "a": 61,
+  "t": 24
+ },
+ {
+  "id": "san14-candidate-0572",
+  "name": "孙贲",
+  "kind": "level",
+  "w": 67,
+  "i": 40,
+  "a": 63,
+  "t": 743
+ },
+ {
+  "id": "san14-candidate-0920",
+  "name": "李封",
+  "kind": "level",
+  "w": 65,
+  "i": 38,
+  "a": 58,
+  "t": 604
+ },
+ {
+  "id": "san14-candidate-0176",
+  "name": "韩当",
+  "kind": "up",
+  "w": 85,
+  "i": 59,
+  "a": 76,
+  "t": 413
+ },
+ {
+  "id": "san14-candidate-0313",
+  "name": "胡奋",
+  "kind": "up",
+  "w": 76,
+  "i": 50,
+  "a": 71,
+  "t": 694
+ },
+ {
+  "id": "san14-candidate-0831",
+  "name": "鲍隆",
+  "kind": "up",
+  "w": 75,
+  "i": 49,
+  "a": 58,
+  "t": 793
+ },
+ {
+  "id": "san14-candidate-0760",
+  "name": "马休",
+  "kind": "level",
+  "w": 73,
+  "i": 47,
+  "a": 68,
+  "t": 694
+ },
+ {
+  "id": "san14-candidate-0808",
+  "name": "傅彤",
+  "kind": "front",
+  "w": 72,
+  "i": 46,
+  "a": 65,
+  "t": 249
+ },
+ {
+  "id": "san14-candidate-0409",
+  "name": "昌豨",
+  "kind": "level",
+  "w": 70,
+  "i": 44,
+  "a": 71,
+  "t": 455
+ },
+ {
+  "id": "san14-candidate-0595",
+  "name": "张允",
+  "kind": "front",
+  "w": 68,
+  "i": 42,
+  "a": 73,
+  "t": 81
+ },
+ {
+  "id": "san14-candidate-0614",
+  "name": "张勋",
+  "kind": "level",
+  "w": 67,
+  "i": 41,
+  "a": 72,
+  "t": 850
+ },
+ {
+  "id": "san14-candidate-0218",
+  "name": "妫览",
+  "kind": "level",
+  "w": 64,
+  "i": 38,
+  "a": 50,
+  "t": 32
+ },
+ {
+  "id": "san14-candidate-0497",
+  "name": "全端",
+  "kind": "level",
+  "w": 64,
+  "i": 38,
+  "a": 66,
+  "t": 506
+ },
+ {
+  "id": "san14-candidate-0589",
+  "name": "卓膺",
+  "kind": "front",
+  "w": 64,
+  "i": 38,
+  "a": 60,
+  "t": 579
+ },
+ {
+  "id": "san14-candidate-0876",
+  "name": "杨白",
+  "kind": "level",
+  "w": 45,
+  "i": 19,
+  "a": 44,
+  "t": 434
+ },
+ {
+  "id": "san14-candidate-0506",
+  "name": "曹训",
+  "kind": "level",
+  "w": 37,
+  "i": 11,
+  "a": 19,
+  "t": 767
+ },
+ {
+  "id": "historical-xiahou-bo",
+  "name": "夏侯博",
+  "kind": "level",
+  "w": 78,
+  "i": 53,
+  "a": 72,
+  "t": 417
+ },
+ {
+  "id": "san14-candidate-0489",
+  "name": "鲜于丹",
+  "kind": "front",
+  "w": 67,
+  "i": 42,
+  "a": 65,
+  "t": 48
+ },
+ {
+  "id": "san14-candidate-0799",
+  "name": "冯楷",
+  "kind": "level",
+  "w": 67,
+  "i": 42,
+  "a": 65,
+  "t": 628
+ },
+ {
+  "id": "san14-candidate-0108",
+  "name": "郝萌",
+  "kind": "front",
+  "w": 66,
+  "i": 41,
+  "a": 60,
+  "t": 435
+ },
+ {
+  "id": "san14-candidate-0086",
+  "name": "贾华",
+  "kind": "level",
+  "w": 65,
+  "i": 40,
+  "a": 50,
+  "t": 859
+ },
+ {
+  "id": "san14-candidate-0491",
+  "name": "全怿",
+  "kind": "front",
+  "w": 63,
+  "i": 38,
+  "a": 60,
+  "t": 678
+ },
+ {
+  "id": "san14-candidate-0783",
+  "name": "樊能",
+  "kind": "level",
+  "w": 61,
+  "i": 36,
+  "a": 69,
+  "t": 970
+ },
+ {
+  "id": "san14-candidate-0871",
+  "name": "杨祚",
+  "kind": "front",
+  "w": 61,
+  "i": 36,
+  "a": 53,
+  "t": 135
+ },
+ {
+  "id": "san14-candidate-0644",
+  "name": "张达",
+  "kind": "level",
+  "w": 56,
+  "i": 31,
+  "a": 43,
+  "t": 548
+ },
+ {
+  "id": "san14-candidate-0911",
+  "name": "李通",
+  "kind": "up",
+  "w": 81,
+  "i": 57,
+  "a": 73,
+  "t": 829
+ },
+ {
+  "id": "san14-candidate-0545",
+  "name": "孙观",
+  "kind": "level",
+  "w": 75,
+  "i": 51,
+  "a": 71,
+  "t": 687
+ },
+ {
+  "id": "san14-candidate-0919",
+  "name": "李丰",
+  "kind": "level",
+  "w": 74,
+  "i": 50,
+  "a": 69,
+  "t": 857
+ },
+ {
+  "id": "san14-candidate-0112",
+  "name": "夏侯威",
+  "kind": "level",
+  "w": 73,
+  "i": 49,
+  "a": 71,
+  "t": 413
+ },
+ {
+  "id": "san14-candidate-0651",
+  "name": "张南",
+  "kind": "level",
+  "w": 70,
+  "i": 46,
+  "a": 57,
+  "t": 704
+ },
+ {
+  "id": "san14-candidate-0652",
+  "name": "张南",
+  "kind": "level",
+  "w": 70,
+  "i": 46,
+  "a": 57,
+  "t": 284
+ },
+ {
+  "id": "san14-candidate-0127",
+  "name": "夏侯兰",
+  "kind": "front",
+  "w": 68,
+  "i": 44,
+  "a": 59,
+  "t": 36
+ },
+ {
+  "id": "san14-candidate-0246",
+  "name": "侯音",
+  "kind": "level",
+  "w": 67,
+  "i": 43,
+  "a": 69,
+  "t": 97
+ },
+ {
+  "id": "san14-candidate-0805",
+  "name": "傅士仁",
+  "kind": "level",
+  "w": 61,
+  "i": 37,
+  "a": 43,
+  "t": 488
+ },
+ {
+  "id": "san14-candidate-0161",
+  "name": "关兴",
+  "kind": "front",
+  "w": 86,
+  "i": 63,
+  "a": 76,
+  "t": 897
+ },
+ {
+  "id": "san14-candidate-0030",
+  "name": "阎行",
+  "kind": "front",
+  "w": 84,
+  "i": 61,
+  "a": 73,
+  "t": 687
+ },
+ {
+  "id": "san14-candidate-0261",
+  "name": "公孙越",
+  "kind": "front",
+  "w": 71,
+  "i": 48,
+  "a": 73,
+  "t": 765
+ },
+ {
+  "id": "san14-candidate-0488",
+  "name": "全祎",
+  "kind": "front",
+  "w": 68,
+  "i": 45,
+  "a": 61,
+  "t": 234
+ },
+ {
+  "id": "san14-candidate-0865",
+  "name": "杨丑",
+  "kind": "level",
+  "w": 65,
+  "i": 42,
+  "a": 52,
+  "t": 376
+ },
+ {
+  "id": "san14-candidate-0646",
+  "name": "张著",
+  "kind": "level",
+  "w": 58,
+  "i": 35,
+  "a": 51,
+  "t": 802
+ },
+ {
+  "id": "san14-candidate-0533",
+  "name": "曹霖",
+  "kind": "level",
+  "w": 51,
+  "i": 28,
+  "a": 44,
+  "t": 467
+ },
+ {
+  "id": "san14-candidate-0869",
+  "name": "杨任",
+  "kind": "level",
+  "w": 78,
+  "i": 56,
+  "a": 70,
+  "t": 779
+ },
+ {
+  "id": "historical-yuan-chen",
+  "name": "袁綝",
+  "kind": "front",
+  "w": 73,
+  "i": 51,
+  "a": 74,
+  "t": 660
+ },
+ {
+  "id": "san14-candidate-0566",
+  "name": "孙震",
+  "kind": "level",
+  "w": 70,
+  "i": 48,
+  "a": 67,
+  "t": 106
+ },
+ {
+  "id": "san14-candidate-0469",
+  "name": "眭元进",
+  "kind": "front",
+  "w": 67,
+  "i": 45,
+  "a": 53,
+  "t": 534
+ },
+ {
+  "id": "san14-candidate-0334",
+  "name": "士徽",
+  "kind": "level",
+  "w": 66,
+  "i": 44,
+  "a": 69,
+  "t": 485
+ },
+ {
+  "id": "san14-candidate-0380",
+  "name": "朱盖",
+  "kind": "level",
+  "w": 66,
+  "i": 44,
+  "a": 68,
+  "t": 361
+ },
+ {
+  "id": "san14-candidate-0493",
+  "name": "单经",
+  "kind": "front",
+  "w": 66,
+  "i": 44,
+  "a": 70,
+  "t": 141
+ },
+ {
+  "id": "san14-candidate-0070",
+  "name": "王惇",
+  "kind": "front",
+  "w": 65,
+  "i": 43,
+  "a": 60,
+  "t": 888
+ },
+ {
+  "id": "san14-candidate-0184",
+  "name": "韩猛",
+  "kind": "level",
+  "w": 65,
+  "i": 43,
+  "a": 55,
+  "t": 7
+ },
+ {
+  "id": "san14-candidate-0670",
+  "name": "陈纪",
+  "kind": "front",
+  "w": 65,
+  "i": 43,
+  "a": 58,
+  "t": 696
+ },
+ {
+  "id": "san14-candidate-0297",
+  "name": "伍习",
+  "kind": "level",
+  "w": 64,
+  "i": 42,
+  "a": 53,
+  "t": 929
+ },
+ {
+  "id": "san14-candidate-0599",
+  "name": "赵叡",
+  "kind": "level",
+  "w": 60,
+  "i": 38,
+  "a": 55,
+  "t": 550
+ },
+ {
+  "id": "san14-candidate-0275",
+  "name": "高蕃",
+  "kind": "level",
+  "w": 56,
+  "i": 34,
+  "a": 62,
+  "t": 259
+ },
+ {
+  "id": "san14-candidate-0298",
+  "name": "胡遵",
+  "kind": "front",
+  "w": 73,
+  "i": 52,
+  "a": 77,
+  "t": 966
+ },
+ {
+  "id": "san14-candidate-0958",
+  "name": "刘辟",
+  "kind": "level",
+  "w": 72,
+  "i": 51,
+  "a": 70,
+  "t": 850
+ },
+ {
+  "id": "san14-candidate-0730",
+  "name": "唐咨",
+  "kind": "front",
+  "w": 71,
+  "i": 50,
+  "a": 61,
+  "t": 852
+ },
+ {
+  "id": "historical-bi-sheng",
+  "name": "毕盛",
+  "kind": "level",
+  "w": 69,
+  "i": 48,
+  "a": 60,
+  "t": 965
+ },
+ {
+  "id": "san14-candidate-0014",
+  "name": "尹礼",
+  "kind": "level",
+  "w": 68,
+  "i": 47,
+  "a": 61,
+  "t": 8
+ },
+ {
+  "id": "san14-candidate-0612",
+  "name": "张举",
+  "kind": "front",
+  "w": 62,
+  "i": 41,
+  "a": 63,
+  "t": 627
+ },
+ {
+  "id": "san14-candidate-0813",
+  "name": "文则",
+  "kind": "level",
+  "w": 53,
+  "i": 32,
+  "a": 59,
+  "t": 655
+ },
+ {
+  "id": "san14-candidate-0764",
+  "name": "马遵",
+  "kind": "front",
+  "w": 52,
+  "i": 31,
+  "a": 38,
+  "t": 129
+ },
+ {
+  "id": "san14-candidate-0242",
+  "name": "句安",
+  "kind": "front",
+  "w": 68,
+  "i": 48,
+  "a": 65,
+  "t": 105
+ },
+ {
+  "id": "san14-candidate-0597",
+  "name": "张卫",
+  "kind": "front",
+  "w": 68,
+  "i": 48,
+  "a": 74,
+  "t": 453
+ },
+ {
+  "id": "san14-candidate-0338",
+  "name": "施朔",
+  "kind": "level",
+  "w": 65,
+  "i": 45,
+  "a": 38,
+  "t": 172
+ },
+ {
+  "id": "san14-candidate-0272",
+  "name": "高定",
+  "kind": "level",
+  "w": 63,
+  "i": 43,
+  "a": 55,
+  "t": 794
+ },
+ {
+  "id": "san14-candidate-0784",
+  "name": "范方",
+  "kind": "level",
+  "w": 58,
+  "i": 38,
+  "a": 54,
+  "t": 476
+ },
+ {
+  "id": "san14-candidate-0767",
+  "name": "马忠",
+  "kind": "level",
+  "w": 79,
+  "i": 60,
+  "a": 67,
+  "t": 445
+ },
+ {
+  "id": "san14-candidate-0152",
+  "name": "毌丘俭",
+  "kind": "front",
+  "w": 74,
+  "i": 55,
+  "a": 78,
+  "t": 754
+ },
+ {
+  "id": "san14-candidate-0190",
+  "name": "曲演",
+  "kind": "level",
+  "w": 69,
+  "i": 50,
+  "a": 68,
+  "t": 5
+ },
+ {
+  "id": "san14-candidate-0103",
+  "name": "郭石",
+  "kind": "front",
+  "w": 62,
+  "i": 43,
+  "a": 58,
+  "t": 240
+ },
+ {
+  "id": "san14-candidate-0573",
+  "name": "孙奋",
+  "kind": "front",
+  "w": 55,
+  "i": 36,
+  "a": 46,
+  "t": 834
+ },
+ {
+  "id": "historical-expansion-0017",
+  "name": "李球",
+  "kind": "level",
+  "w": 71,
+  "i": 53,
+  "a": 60,
+  "t": 335
+ },
+ {
+  "id": "san14-candidate-0133",
+  "name": "贾信",
+  "kind": "level",
+  "w": 69,
+  "i": 51,
+  "a": 68,
+  "t": 92
+ },
+ {
+  "id": "san14-candidate-0306",
+  "name": "呼厨泉",
+  "kind": "level",
+  "w": 66,
+  "i": 48,
+  "a": 65,
+  "t": 587
+ },
+ {
+  "id": "san14-candidate-0585",
+  "name": "太史享",
+  "kind": "front",
+  "w": 66,
+  "i": 48,
+  "a": 57,
+  "t": 945
+ },
+ {
+  "id": "san14-candidate-0926",
+  "name": "刘延",
+  "kind": "front",
+  "w": 63,
+  "i": 45,
+  "a": 67,
+  "t": 153
+ },
+ {
+  "id": "san14-candidate-0145",
+  "name": "关彝",
+  "kind": "level",
+  "w": 62,
+  "i": 44,
+  "a": 50,
+  "t": 542
+ },
+ {
+  "id": "san14-candidate-0728",
+  "name": "董衡",
+  "kind": "front",
+  "w": 59,
+  "i": 41,
+  "a": 60,
+  "t": 798
+ },
+ {
+  "id": "san14-candidate-0486",
+  "name": "薛兰",
+  "kind": "level",
+  "w": 58,
+  "i": 40,
+  "a": 60,
+  "t": 584
+ },
+ {
+  "id": "san14-candidate-0237",
+  "name": "严政",
+  "kind": "level",
+  "w": 56,
+  "i": 38,
+  "a": 50,
+  "t": 205
+ },
+ {
+  "id": "san14-candidate-0679",
+  "name": "陈修",
+  "kind": "front",
+  "w": 56,
+  "i": 38,
+  "a": 60,
+  "t": 327
+ },
+ {
+  "id": "san14-candidate-0737",
+  "name": "邓忠",
+  "kind": "front",
+  "w": 85,
+  "i": 68,
+  "a": 72,
+  "t": 153
+ },
+ {
+  "id": "san14-candidate-0339",
+  "name": "师纂",
+  "kind": "level",
+  "w": 71,
+  "i": 54,
+  "a": 61,
+  "t": 692
+ },
+ {
+  "id": "san14-candidate-0255",
+  "name": "高翔",
+  "kind": "level",
+  "w": 68,
+  "i": 51,
+  "a": 68,
+  "t": 272
+ },
+ {
+  "id": "san14-candidate-0376",
+  "name": "习珍",
+  "kind": "front",
+  "w": 68,
+  "i": 51,
+  "a": 64,
+  "t": 603
+ },
+ {
+  "id": "san14-candidate-0574",
+  "name": "孙辅",
+  "kind": "level",
+  "w": 65,
+  "i": 48,
+  "a": 67,
+  "t": 880
+ },
+ {
+  "id": "san14-candidate-0802",
+  "name": "傅婴",
+  "kind": "level",
+  "w": 58,
+  "i": 41,
+  "a": 46,
+  "t": 119
+ },
+ {
+  "id": "san14-candidate-0776",
+  "name": "范彊",
+  "kind": "level",
+  "w": 50,
+  "i": 33,
+  "a": 49,
+  "t": 167
+ },
+ {
+  "id": "san14-candidate-0814",
+  "name": "文聘",
+  "kind": "front",
+  "w": 82,
+  "i": 66,
+  "a": 83,
+  "t": 823
+ },
+ {
+  "id": "san14-candidate-0579",
+  "name": "孙礼",
+  "kind": "front",
+  "w": 81,
+  "i": 65,
+  "a": 77,
+  "t": 105
+ },
+ {
+  "id": "san14-candidate-0453",
+  "name": "沈莹",
+  "kind": "front",
+  "w": 77,
+  "i": 61,
+  "a": 70,
+  "t": 570
+ },
+ {
+  "id": "san14-candidate-0115",
+  "name": "夏侯恩",
+  "kind": "front",
+  "w": 66,
+  "i": 50,
+  "a": 61,
+  "t": 855
+ },
+ {
+  "id": "historical-tang-pu",
+  "name": "唐谱",
+  "kind": "level",
+  "w": 64,
+  "i": 48,
+  "a": 60,
+  "t": 133
+ },
+ {
+  "id": "san14-candidate-0541",
+  "name": "孙壹",
+  "kind": "level",
+  "w": 63,
+  "i": 47,
+  "a": 60,
+  "t": 803
+ },
+ {
+  "id": "historical-gongsun-xiu",
+  "name": "公孙修",
+  "kind": "level",
+  "w": 62,
+  "i": 46,
+  "a": 60,
+  "t": 664
+ },
+ {
+  "id": "san14-candidate-0340",
+  "name": "士祗",
+  "kind": "level",
+  "w": 58,
+  "i": 42,
+  "a": 63,
+  "t": 442
+ },
+ {
+  "id": "san14-candidate-0992",
+  "name": "冷苞",
+  "kind": "level",
+  "w": 82,
+  "i": 67,
+  "a": 71,
+  "t": 736
+ },
+ {
+  "id": "san14-candidate-0855",
+  "name": "雍闿",
+  "kind": "front",
+  "w": 75,
+  "i": 60,
+  "a": 76,
+  "t": 953
+ },
+ {
+  "id": "san14-candidate-0310",
+  "name": "吴班",
+  "kind": "front",
+  "w": 71,
+  "i": 56,
+  "a": 74,
+  "t": 310
+ },
+ {
+  "id": "san14-candidate-0333",
+  "name": "史涣",
+  "kind": "level",
+  "w": 71,
+  "i": 56,
+  "a": 72,
+  "t": 721
+ },
+ {
+  "id": "san14-candidate-0267",
+  "name": "公孙续",
+  "kind": "level",
+  "w": 68,
+  "i": 53,
+  "a": 63,
+  "t": 461
+ },
+ {
+  "id": "san14-candidate-0443",
+  "name": "徐琨",
+  "kind": "level",
+  "w": 68,
+  "i": 53,
+  "a": 66,
+  "t": 536
+ },
+ {
+  "id": "san14-candidate-0619",
+  "name": "赵广",
+  "kind": "front",
+  "w": 68,
+  "i": 53,
+  "a": 65,
+  "t": 153
+ },
+ {
+  "id": "san14-candidate-0329",
+  "name": "左奕",
+  "kind": "front",
+  "w": 66,
+  "i": 51,
+  "a": 61,
+  "t": 837
+ },
+ {
+  "id": "san14-candidate-0547",
+  "name": "孙冀",
+  "kind": "level",
+  "w": 66,
+  "i": 51,
+  "a": 60,
+  "t": 635
+ },
+ {
+  "id": "san14-candidate-0733",
+  "name": "陶濬",
+  "kind": "level",
+  "w": 66,
+  "i": 51,
+  "a": 67,
+  "t": 22
+ },
+ {
+  "id": "san14-candidate-0934",
+  "name": "刘贤",
+  "kind": "front",
+  "w": 66,
+  "i": 51,
+  "a": 54,
+  "t": 927
+ },
+ {
+  "id": "historical-qu-jing-cangwu",
+  "name": "区景",
+  "kind": "front",
+  "w": 63,
+  "i": 48,
+  "a": 60,
+  "t": 549
+ },
+ {
+  "id": "san14-candidate-0183",
+  "name": "关平",
+  "kind": "front",
+  "w": 82,
+  "i": 68,
+  "a": 77,
+  "t": 422
+ },
+ {
+  "id": "san14-candidate-0281",
+  "name": "高览",
+  "kind": "front",
+  "w": 82,
+  "i": 68,
+  "a": 76,
+  "t": 864
+ },
+ {
+  "id": "san14-candidate-0968",
+  "name": "廖化",
+  "kind": "front",
+  "w": 76,
+  "i": 62,
+  "a": 73,
+  "t": 131
+ },
+ {
+  "id": "san14-candidate-0480",
+  "name": "石苞",
+  "kind": "level",
+  "w": 71,
+  "i": 57,
+  "a": 69,
+  "t": 214
+ },
+ {
+  "id": "historical-li-wenhou",
+  "name": "李文侯",
+  "kind": "front",
+  "w": 70,
+  "i": 56,
+  "a": 60,
+  "t": 630
+ },
+ {
+  "id": "san14-candidate-0540",
+  "name": "孙异",
+  "kind": "level",
+  "w": 69,
+  "i": 55,
+  "a": 69,
+  "t": 65
+ },
+ {
+  "id": "san14-candidate-0153",
+  "name": "毌丘兴",
+  "kind": "front",
+  "w": 64,
+  "i": 50,
+  "a": 68,
+  "t": 192
+ },
+ {
+  "id": "san14-candidate-0874",
+  "name": "杨定",
+  "kind": "front",
+  "w": 60,
+  "i": 46,
+  "a": 62,
+  "t": 750
+ },
+ {
+  "id": "san14-candidate-0006",
+  "name": "尹楷",
+  "kind": "front",
+  "w": 56,
+  "i": 42,
+  "a": 54,
+  "t": 957
+ },
+ {
+  "id": "san14-candidate-0564",
+  "name": "孙松",
+  "kind": "front",
+  "w": 55,
+  "i": 41,
+  "a": 48,
+  "t": 708
+ },
+ {
+  "id": "san14-candidate-0487",
+  "name": "薛礼",
+  "kind": "front",
+  "w": 52,
+  "i": 38,
+  "a": 63,
+  "t": 189
+ },
+ {
+  "id": "san14-candidate-0806",
+  "name": "傅佥",
+  "kind": "front",
+  "w": 85,
+  "i": 72,
+  "a": 73,
+  "t": 886
+ },
+ {
+  "id": "san14-candidate-0231",
+  "name": "严颜",
+  "kind": "front",
+  "w": 82,
+  "i": 69,
+  "a": 79,
+  "t": 701
+ },
+ {
+  "id": "san14-candidate-0435",
+  "name": "诸葛尚",
+  "kind": "front",
+  "w": 75,
+  "i": 62,
+  "a": 64,
+  "t": 258
+ },
+ {
+  "id": "san14-candidate-0707",
+  "name": "丁封",
+  "kind": "front",
+  "w": 66,
+  "i": 53,
+  "a": 66,
+  "t": 522
+ },
+ {
+  "id": "san14-candidate-0308",
+  "name": "吴敦",
+  "kind": "front",
+  "w": 62,
+  "i": 49,
+  "a": 65,
+  "t": 261
+ },
+ {
+  "id": "historical-expansion-0021",
+  "name": "朱熊",
+  "kind": "front",
+  "w": 61,
+  "i": 48,
+  "a": 60,
+  "t": 561
+ },
+ {
+  "id": "san14-candidate-0408",
+  "name": "上官子修",
+  "kind": "front",
+  "w": 51,
+  "i": 38,
+  "a": 47,
+  "t": 687
+ },
+ {
+  "id": "san14-candidate-0226",
+  "name": "惠衢",
+  "kind": "level",
+  "w": 47,
+  "i": 34,
+  "a": 48,
+  "t": 533
+ },
+ {
+  "id": "san14-candidate-0581",
+  "name": "孙朗",
+  "kind": "front",
+  "w": 43,
+  "i": 30,
+  "a": 34,
+  "t": 990
+ },
+ {
+  "id": "san14-candidate-0434",
+  "name": "诸葛绪",
+  "kind": "level",
+  "w": 40,
+  "i": 27,
+  "a": 41,
+  "t": 880
+ },
+ {
+  "id": "san14-candidate-0935",
+  "name": "留赞",
+  "kind": "front",
+  "w": 77,
+  "i": 65,
+  "a": 75,
+  "t": 139
+ },
+ {
+  "id": "san14-candidate-0428",
+  "name": "徐荣",
+  "kind": "front",
+  "w": 74,
+  "i": 62,
+  "a": 81,
+  "t": 600
+ },
+ {
+  "id": "san14-candidate-0505",
+  "name": "曹休",
+  "kind": "front",
+  "w": 74,
+  "i": 62,
+  "a": 77,
+  "t": 480
+ },
+ {
+  "id": "san14-candidate-0260",
+  "name": "黄祖",
+  "kind": "front",
+  "w": 67,
+  "i": 55,
+  "a": 76,
+  "t": 92
+ },
+ {
+  "id": "san14-candidate-0916",
+  "name": "李辅",
+  "kind": "front",
+  "w": 64,
+  "i": 52,
+  "a": 61,
+  "t": 81
+ },
+ {
+  "id": "san14-candidate-0982",
+  "name": "吕公",
+  "kind": "front",
+  "w": 60,
+  "i": 48,
+  "a": 51,
+  "t": 123
+ },
+ {
+  "id": "historical-expansion-0019",
+  "name": "马承",
+  "kind": "level",
+  "w": 58,
+  "i": 46,
+  "a": 60,
+  "t": 521
+ },
+ {
+  "id": "san14-candidate-0454",
+  "name": "审荣",
+  "kind": "front",
+  "w": 57,
+  "i": 45,
+  "a": 50,
+  "t": 108
+ },
+ {
+  "id": "san14-candidate-0359",
+  "name": "车胄",
+  "kind": "level",
+  "w": 52,
+  "i": 40,
+  "a": 49,
+  "t": 488
+ },
+ {
+  "id": "san14-candidate-0142",
+  "name": "何苗",
+  "kind": "front",
+  "w": 46,
+  "i": 34,
+  "a": 35,
+  "t": 378
+ },
+ {
+  "id": "san14-candidate-0421",
+  "name": "蒋班",
+  "kind": "front",
+  "w": 73,
+  "i": 62,
+  "a": 65,
+  "t": 171
+ },
+ {
+  "id": "historical-expansion-0001",
+  "name": "鲜于银",
+  "kind": "level",
+  "w": 68,
+  "i": 57,
+  "a": 60,
+  "t": 847
+ },
+ {
+  "id": "san14-candidate-0289",
+  "name": "吴景",
+  "kind": "level",
+  "w": 65,
+  "i": 54,
+  "a": 68,
+  "t": 991
+ },
+ {
+  "id": "san14-candidate-0621",
+  "name": "赵昂",
+  "kind": "level",
+  "w": 63,
+  "i": 52,
+  "a": 61,
+  "t": 535
+ },
+ {
+  "id": "san14-candidate-0499",
+  "name": "曹安民",
+  "kind": "level",
+  "w": 61,
+  "i": 50,
+  "a": 60,
+  "t": 241
+ },
+ {
+  "id": "san14-candidate-0539",
+  "name": "苏由",
+  "kind": "front",
+  "w": 59,
+  "i": 48,
+  "a": 51,
+  "t": 741
+ },
+ {
+  "id": "historical-heng-yi-cangwu",
+  "name": "衡毅",
+  "kind": "level",
+  "w": 58,
+  "i": 47,
+  "a": 60,
+  "t": 515
+ },
+ {
+  "id": "san14-candidate-0363",
+  "name": "周胤",
+  "kind": "level",
+  "w": 56,
+  "i": 45,
+  "a": 50,
+  "t": 376
+ },
+ {
+  "id": "san14-candidate-0452",
+  "name": "岑威",
+  "kind": "level",
+  "w": 56,
+  "i": 45,
+  "a": 55,
+  "t": 932
+ },
+ {
+  "id": "san14-candidate-0202",
+  "name": "季雍",
+  "kind": "level",
+  "w": 52,
+  "i": 41,
+  "a": 63,
+  "t": 170
+ },
+ {
+  "id": "san14-candidate-0727",
+  "name": "董璜",
+  "kind": "front",
+  "w": 37,
+  "i": 26,
+  "a": 43,
+  "t": 687
+ },
+ {
+  "id": "san14-candidate-0781",
+  "name": "潘璋",
+  "kind": "front",
+  "w": 80,
+  "i": 70,
+  "a": 76,
+  "t": 978
+ },
+ {
+  "id": "san14-candidate-0463",
+  "name": "申耽",
+  "kind": "front",
+  "w": 62,
+  "i": 52,
+  "a": 56,
+  "t": 213
+ },
+ {
+  "id": "san14-candidate-0706",
+  "name": "丁奉",
+  "kind": "front",
+  "w": 80,
+  "i": 71,
+  "a": 81,
+  "t": 328
+ },
+ {
+  "id": "san14-candidate-0514",
+  "name": "曹纯",
+  "kind": "front",
+  "w": 71,
+  "i": 62,
+  "a": 76,
+  "t": 543
+ },
+ {
+  "id": "san14-candidate-0538",
+  "name": "祖茂",
+  "kind": "level",
+  "w": 71,
+  "i": 62,
+  "a": 70,
+  "t": 247
+ },
+ {
+  "id": "san14-candidate-0980",
+  "name": "吕虔",
+  "kind": "level",
+  "w": 70,
+  "i": 61,
+  "a": 57,
+  "t": 428
+ },
+ {
+  "id": "san14-candidate-0745",
+  "name": "邓方",
+  "kind": "level",
+  "w": 68,
+  "i": 59,
+  "a": 71,
+  "t": 748
+ },
+ {
+  "id": "san14-candidate-0372",
+  "name": "修则",
+  "kind": "level",
+  "w": 62,
+  "i": 53,
+  "a": 56,
+  "t": 133
+ },
+ {
+  "id": "san14-candidate-0954",
+  "name": "刘豹",
+  "kind": "front",
+  "w": 60,
+  "i": 51,
+  "a": 63,
+  "t": 708
+ },
+ {
+  "id": "san14-candidate-0156",
+  "name": "韩莒子",
+  "kind": "level",
+  "w": 59,
+  "i": 50,
+  "a": 51,
+  "t": 935
+ },
+ {
+  "id": "san14-candidate-0937",
+  "name": "刘循",
+  "kind": "level",
+  "w": 54,
+  "i": 45,
+  "a": 68,
+  "t": 173
+ },
+ {
+  "id": "san14-candidate-0602",
+  "name": "张琰",
+  "kind": "level",
+  "w": 39,
+  "i": 30,
+  "a": 51,
+  "t": 554
+ },
+ {
+  "id": "san14-candidate-0637",
+  "name": "张任",
+  "kind": "front",
+  "w": 84,
+  "i": 76,
+  "a": 85,
+  "t": 876
+ },
+ {
+  "id": "san14-candidate-0904",
+  "name": "李严",
+  "kind": "front",
+  "w": 84,
+  "i": 76,
+  "a": 83,
+  "t": 43
+ },
+ {
+  "id": "san14-candidate-0381",
+  "name": "朱桓",
+  "kind": "front",
+  "w": 82,
+  "i": 74,
+  "a": 84,
+  "t": 920
+ },
+ {
+  "id": "san14-candidate-0742",
+  "name": "唐彬",
+  "kind": "front",
+  "w": 74,
+  "i": 66,
+  "a": 68,
+  "t": 459
+ },
+ {
+  "id": "san14-candidate-0040",
+  "name": "王威",
+  "kind": "level",
+  "w": 70,
+  "i": 62,
+  "a": 60,
+  "t": 440
+ },
+ {
+  "id": "san14-candidate-0815",
+  "name": "卞喜",
+  "kind": "level",
+  "w": 70,
+  "i": 62,
+  "a": 56,
+  "t": 530
+ },
+ {
+  "id": "san14-candidate-0492",
+  "name": "全纪",
+  "kind": "level",
+  "w": 68,
+  "i": 60,
+  "a": 50,
+  "t": 193
+ },
+ {
+  "id": "san14-candidate-0098",
+  "name": "乐就",
+  "kind": "front",
+  "w": 66,
+  "i": 58,
+  "a": 53,
+  "t": 825
+ },
+ {
+  "id": "san14-candidate-0710",
+  "name": "田楷",
+  "kind": "front",
+  "w": 65,
+  "i": 57,
+  "a": 68,
+  "t": 978
+ },
+ {
+  "id": "san14-candidate-0546",
+  "name": "孙奂",
+  "kind": "level",
+  "w": 63,
+  "i": 55,
+  "a": 70,
+  "t": 521
+ },
+ {
+  "id": "san14-candidate-0299",
+  "name": "顾承",
+  "kind": "level",
+  "w": 62,
+  "i": 54,
+  "a": 64,
+  "t": 241
+ },
+ {
+  "id": "san14-candidate-0881",
+  "name": "杨锋",
+  "kind": "level",
+  "w": 60,
+  "i": 52,
+  "a": 54,
+  "t": 425
+ },
+ {
+  "id": "san14-candidate-0125",
+  "name": "夏侯霸",
+  "kind": "front",
+  "w": 84,
+  "i": 77,
+  "a": 79,
+  "t": 274
+ },
+ {
+  "id": "historical-xue-yong",
+  "name": "薛永",
+  "kind": "front",
+  "w": 75,
+  "i": 68,
+  "a": 76,
+  "t": 286
+ },
+ {
+  "id": "san14-candidate-0258",
+  "name": "侯成",
+  "kind": "front",
+  "w": 74,
+  "i": 67,
+  "a": 75,
+  "t": 702
+ },
+ {
+  "id": "san14-candidate-0684",
+  "name": "陈到",
+  "kind": "front",
+  "w": 72,
+  "i": 65,
+  "a": 76,
+  "t": 175
+ },
+ {
+  "id": "san14-candidate-0361",
+  "name": "朱异",
+  "kind": "level",
+  "w": 68,
+  "i": 61,
+  "a": 70,
+  "t": 985
+ },
+ {
+  "id": "san14-candidate-0859",
+  "name": "杨欣",
+  "kind": "level",
+  "w": 68,
+  "i": 61,
+  "a": 60,
+  "t": 235
+ },
+ {
+  "id": "san14-candidate-0908",
+  "name": "李肃",
+  "kind": "level",
+  "w": 67,
+  "i": 60,
+  "a": 47,
+  "t": 481
+ },
+ {
+  "id": "san14-candidate-0867",
+  "name": "杨秋",
+  "kind": "level",
+  "w": 66,
+  "i": 59,
+  "a": 67,
+  "t": 607
+ },
+ {
+  "id": "san14-candidate-0965",
+  "name": "留略",
+  "kind": "level",
+  "w": 66,
+  "i": 59,
+  "a": 71,
+  "t": 938
+ },
+ {
+  "id": "historical-sun-xiang",
+  "name": "孙香",
+  "kind": "front",
+  "w": 61,
+  "i": 54,
+  "a": 60,
+  "t": 171
+ },
+ {
+  "id": "historical-expansion-0022",
+  "name": "朱损",
+  "kind": "level",
+  "w": 57,
+  "i": 50,
+  "a": 60,
+  "t": 803
+ },
+ {
+  "id": "san14-candidate-0039",
+  "name": "袁燿",
+  "kind": "level",
+  "w": 48,
+  "i": 41,
+  "a": 41,
+  "t": 634
+ },
+ {
+  "id": "san14-candidate-0517",
+  "name": "曹真",
+  "kind": "front",
+  "w": 74,
+  "i": 68,
+  "a": 88,
+  "t": 299
+ },
+ {
+  "id": "san14-candidate-0923",
+  "name": "柳隐",
+  "kind": "front",
+  "w": 74,
+  "i": 68,
+  "a": 77,
+  "t": 15
+ },
+ {
+  "id": "san14-candidate-0232",
+  "name": "牵弘",
+  "kind": "level",
+  "w": 72,
+  "i": 66,
+  "a": 70,
+  "t": 515
+ },
+ {
+  "id": "san14-candidate-0928",
+  "name": "刘璝",
+  "kind": "front",
+  "w": 72,
+  "i": 66,
+  "a": 73,
+  "t": 0
+ },
+ {
+  "id": "san14-candidate-0283",
+  "name": "胡渊",
+  "kind": "front",
+  "w": 71,
+  "i": 65,
+  "a": 74,
+  "t": 207
+ },
+ {
+  "id": "san14-candidate-0675",
+  "name": "陈骞",
+  "kind": "level",
+  "w": 71,
+  "i": 65,
+  "a": 72,
+  "t": 905
+ },
+ {
+  "id": "san14-candidate-0403",
+  "name": "焦彝",
+  "kind": "level",
+  "w": 68,
+  "i": 62,
+  "a": 62,
+  "t": 565
+ },
+ {
+  "id": "san14-candidate-0046",
+  "name": "王颀",
+  "kind": "level",
+  "w": 67,
+  "i": 61,
+  "a": 69,
+  "t": 853
+ },
+ {
+  "id": "historical-sun-kang",
+  "name": "孙康",
+  "kind": "level",
+  "w": 65,
+  "i": 59,
+  "a": 60,
+  "t": 901
+ },
+ {
+  "id": "san14-candidate-0770",
+  "name": "马铁",
+  "kind": "level",
+  "w": 62,
+  "i": 56,
+  "a": 70,
+  "t": 611
+ },
+ {
+  "id": "san14-candidate-0026",
+  "name": "阎宇",
+  "kind": "level",
+  "w": 61,
+  "i": 55,
+  "a": 59,
+  "t": 707
+ },
+ {
+  "id": "historical-qian-bo-cangwu",
+  "name": "钱博",
+  "kind": "front",
+  "w": 55,
+  "i": 49,
+  "a": 60,
+  "t": 339
+ },
+ {
+  "id": "san14-candidate-0370",
+  "name": "周善",
+  "kind": "level",
+  "w": 50,
+  "i": 44,
+  "a": 46,
+  "t": 77
+ },
+ {
+  "id": "san14-candidate-0772",
+  "name": "马邈",
+  "kind": "level",
+  "w": 12,
+  "i": 6,
+  "a": 19,
+  "t": 589
+ },
+ {
+  "id": "san14-candidate-0562",
+  "name": "孙韶",
+  "kind": "front",
+  "w": 78,
+  "i": 73,
+  "a": 80,
+  "t": 982
+ },
+ {
+  "id": "san14-candidate-0276",
+  "name": "句扶",
+  "kind": "front",
+  "w": 72,
+  "i": 67,
+  "a": 74,
+  "t": 77
+ },
+ {
+  "id": "san14-candidate-0392",
+  "name": "朱灵",
+  "kind": "front",
+  "w": 72,
+  "i": 67,
+  "a": 72,
+  "t": 807
+ },
+ {
+  "id": "san14-candidate-0269",
+  "name": "公孙范",
+  "kind": "level",
+  "w": 68,
+  "i": 63,
+  "a": 72,
+  "t": 205
+ },
+ {
+  "id": "san14-candidate-0711",
+  "name": "田续",
+  "kind": "front",
+  "w": 60,
+  "i": 55,
+  "a": 47,
+  "t": 549
+ },
+ {
+  "id": "historical-zhao-chong",
+  "name": "赵宠",
+  "kind": "level",
+  "w": 56,
+  "i": 51,
+  "a": 60,
+  "t": 691
+ },
+ {
+  "id": "san14-candidate-0384",
+  "name": "朱光",
+  "kind": "level",
+  "w": 54,
+  "i": 49,
+  "a": 66,
+  "t": 121
+ },
+ {
+  "id": "san14-candidate-0522",
+  "name": "曹爽",
+  "kind": "front",
+  "w": 35,
+  "i": 30,
+  "a": 42,
+  "t": 258
+ },
+ {
+  "id": "san14-candidate-0449",
+  "name": "徐盛",
+  "kind": "front",
+  "w": 81,
+  "i": 77,
+  "a": 86,
+  "t": 324
+ },
+ {
+  "id": "san14-candidate-0052",
+  "name": "王浑",
+  "kind": "front",
+  "w": 76,
+  "i": 72,
+  "a": 78,
+  "t": 895
+ },
+ {
+  "id": "san14-candidate-0768",
+  "name": "马忠",
+  "kind": "front",
+  "w": 72,
+  "i": 68,
+  "a": 78,
+  "t": 477
+ },
+ {
+  "id": "san14-candidate-0490",
+  "name": "鲜于辅",
+  "kind": "front",
+  "w": 69,
+  "i": 65,
+  "a": 74,
+  "t": 971
+ },
+ {
+  "id": "san14-candidate-0649",
+  "name": "赵统",
+  "kind": "level",
+  "w": 65,
+  "i": 61,
+  "a": 68,
+  "t": 265
+ },
+ {
+  "id": "san14-candidate-0072",
+  "name": "王平",
+  "kind": "front",
+  "w": 79,
+  "i": 76,
+  "a": 83,
+  "t": 31
+ },
+ {
+  "id": "san14-candidate-0241",
+  "name": "吴懿",
+  "kind": "front",
+  "w": 72,
+  "i": 69,
+  "a": 82,
+  "t": 177
+ },
+ {
+  "id": "san14-candidate-0159",
+  "name": "韩浩",
+  "kind": "level",
+  "w": 71,
+  "i": 68,
+  "a": 69,
+  "t": 766
+ },
+ {
+  "id": "san14-candidate-0955",
+  "name": "刘敏",
+  "kind": "level",
+  "w": 70,
+  "i": 67,
+  "a": 69,
+  "t": 817
+ },
+ {
+  "id": "historical-expansion-0014",
+  "name": "王含",
+  "kind": "front",
+  "w": 65,
+  "i": 62,
+  "a": 60,
+  "t": 273
+ },
+ {
+  "id": "san14-candidate-0194",
+  "name": "魏邈",
+  "kind": "front",
+  "w": 62,
+  "i": 59,
+  "a": 57,
+  "t": 255
+ },
+ {
+  "id": "historical-mao-hui",
+  "name": "毛晖",
+  "kind": "front",
+  "w": 57,
+  "i": 54,
+  "a": 60,
+  "t": 504
+ },
+ {
+  "id": "san14-candidate-0643",
+  "name": "张泉",
+  "kind": "level",
+  "w": 46,
+  "i": 43,
+  "a": 48,
+  "t": 973
+ },
+ {
+  "id": "san14-candidate-0662",
+  "name": "张翼",
+  "kind": "front",
+  "w": 74,
+  "i": 72,
+  "a": 75,
+  "t": 412
+ },
+ {
+  "id": "san14-candidate-0985",
+  "name": "吕岱",
+  "kind": "front",
+  "w": 71,
+  "i": 69,
+  "a": 79,
+  "t": 264
+ },
+ {
+  "id": "san14-candidate-0957",
+  "name": "留平",
+  "kind": "level",
+  "w": 70,
+  "i": 68,
+  "a": 70,
+  "t": 694
+ },
+ {
+  "id": "san14-candidate-0476",
+  "name": "盛曼",
+  "kind": "level",
+  "w": 68,
+  "i": 66,
+  "a": 61,
+  "t": 553
+ },
+ {
+  "id": "san14-candidate-0629",
+  "name": "张遵",
+  "kind": "level",
+  "w": 68,
+  "i": 66,
+  "a": 63,
+  "t": 370
+ },
+ {
+  "id": "san14-candidate-0555",
+  "name": "孙皎",
+  "kind": "front",
+  "w": 67,
+  "i": 65,
+  "a": 77,
+  "t": 894
+ },
+ {
+  "id": "san14-candidate-0530",
+  "name": "曹髦",
+  "kind": "front",
+  "w": 61,
+  "i": 59,
+  "a": 54,
+  "t": 297
+ },
+ {
+  "id": "san14-candidate-0697",
+  "name": "程咨",
+  "kind": "level",
+  "w": 52,
+  "i": 50,
+  "a": 53,
+  "t": 895
+ },
+ {
+  "id": "san14-candidate-0549",
+  "name": "孙匡",
+  "kind": "level",
+  "w": 46,
+  "i": 44,
+  "a": 52,
+  "t": 817
+ },
+ {
+  "id": "san14-candidate-0033",
+  "name": "袁春卿",
+  "kind": "level",
+  "w": 45,
+  "i": 43,
+  "a": 60,
+  "t": 839
+ },
+ {
+  "id": "san14-candidate-0126",
+  "name": "夏侯楙",
+  "kind": "level",
+  "w": 7,
+  "i": 5,
+  "a": 20,
+  "t": 959
+ },
+ {
+  "id": "san14-candidate-0100",
+  "name": "郝昭",
+  "kind": "front",
+  "w": 79,
+  "i": 78,
+  "a": 87,
+  "t": 925
+ },
+ {
+  "id": "san14-candidate-0134",
+  "name": "贺齐",
+  "kind": "front",
+  "w": 73,
+  "i": 72,
+  "a": 82,
+  "t": 403
+ },
+ {
+  "id": "san14-candidate-0544",
+  "name": "孙桓",
+  "kind": "front",
+  "w": 73,
+  "i": 72,
+  "a": 81,
+  "t": 808
+ },
+ {
+  "id": "san14-candidate-0561",
+  "name": "孙峻",
+  "kind": "level",
+  "w": 69,
+  "i": 68,
+  "a": 64,
+  "t": 466
+ },
+ {
+  "id": "san14-candidate-0500",
+  "name": "曹宇",
+  "kind": "level",
+  "w": 43,
+  "i": 42,
+  "a": 50,
+  "t": 713
+ },
+ {
+  "id": "san14-candidate-0633",
+  "name": "张绍",
+  "kind": "level",
+  "w": 32,
+  "i": 31,
+  "a": 23,
+  "t": 74
+ },
+ {
+  "id": "san14-candidate-0732",
+  "name": "滕修",
+  "kind": "level",
+  "w": 32,
+  "i": 31,
+  "a": 44,
+  "t": 884
+ },
+ {
+  "id": "san14-candidate-0703",
+  "name": "程普",
+  "kind": "front",
+  "w": 79,
+  "i": 79,
+  "a": 85,
+  "t": 610
+ },
+ {
+  "id": "san14-candidate-0110",
+  "name": "霍弋",
+  "kind": "level",
+  "w": 69,
+  "i": 69,
+  "a": 72,
+  "t": 254
+ },
+ {
+  "id": "san14-candidate-0854",
+  "name": "杨怀",
+  "kind": "front",
+  "w": 68,
+  "i": 68,
+  "a": 64,
+  "t": 489
+ },
+ {
+  "id": "san14-candidate-0367",
+  "name": "周昂",
+  "kind": "front",
+  "w": 65,
+  "i": 65,
+  "a": 75,
+  "t": 413
+ },
+ {
+  "id": "historical-expansion-0023",
+  "name": "虞忠",
+  "kind": "level",
+  "w": 65,
+  "i": 65,
+  "a": 60,
+  "t": 658
+ },
+ {
+  "id": "san14-candidate-0455",
+  "name": "申仪",
+  "kind": "front",
+  "w": 59,
+  "i": 59,
+  "a": 55,
+  "t": 630
+ },
+ {
+  "id": "san14-candidate-0045",
+  "name": "王基",
+  "kind": "front",
+  "w": 75,
+  "i": 76,
+  "a": 79,
+  "t": 322
+ },
+ {
+  "id": "san14-candidate-0849",
+  "name": "孟达",
+  "kind": "front",
+  "w": 73,
+  "i": 74,
+  "a": 75,
+  "t": 427
+ },
+ {
+  "id": "san14-candidate-0496",
+  "name": "全琮",
+  "kind": "front",
+  "w": 72,
+  "i": 73,
+  "a": 78,
+  "t": 178
+ },
+ {
+  "id": "san14-candidate-0425",
+  "name": "钟离牧",
+  "kind": "front",
+  "w": 71,
+  "i": 72,
+  "a": 77,
+  "t": 559
+ },
+ {
+  "id": "san14-candidate-0575",
+  "name": "孙瑜",
+  "kind": "front",
+  "w": 67,
+  "i": 68,
+  "a": 78,
+  "t": 222
+ },
+ {
+  "id": "san14-candidate-0726",
+  "name": "陶璜",
+  "kind": "front",
+  "w": 67,
+  "i": 68,
+  "a": 80,
+  "t": 890
+ },
+ {
+  "id": "san14-candidate-0472",
+  "name": "邹靖",
+  "kind": "front",
+  "w": 65,
+  "i": 66,
+  "a": 72,
+  "t": 690
+ },
+ {
+  "id": "san14-candidate-0510",
+  "name": "曹昂",
+  "kind": "front",
+  "w": 65,
+  "i": 66,
+  "a": 74,
+  "t": 394
+ },
+ {
+  "id": "san14-candidate-0051",
+  "name": "王伉",
+  "kind": "front",
+  "w": 60,
+  "i": 61,
+  "a": 72,
+  "t": 876
+ },
+ {
+  "id": "san14-candidate-0175",
+  "name": "关统",
+  "kind": "front",
+  "w": 60,
+  "i": 61,
+  "a": 63,
+  "t": 144
+ },
+ {
+  "id": "san14-candidate-0571",
+  "name": "孙霸",
+  "kind": "level",
+  "w": 60,
+  "i": 61,
+  "a": 34,
+  "t": 457
+ },
+ {
+  "id": "san14-candidate-0410",
+  "name": "蒋义渠",
+  "kind": "level",
+  "w": 58,
+  "i": 59,
+  "a": 71,
+  "t": 562
+ },
+ {
+  "id": "san14-candidate-0056",
+  "name": "王子服",
+  "kind": "level",
+  "w": 57,
+  "i": 58,
+  "a": 54,
+  "t": 31
+ },
+ {
+  "id": "san14-candidate-0913",
+  "name": "李典",
+  "kind": "front",
+  "w": 77,
+  "i": 79,
+  "a": 77,
+  "t": 793
+ },
+ {
+  "id": "san14-candidate-0236",
+  "name": "牵招",
+  "kind": "front",
+  "w": 71,
+  "i": 73,
+  "a": 72,
+  "t": 174
+ },
+ {
+  "id": "san14-candidate-0438",
+  "name": "诸葛诞",
+  "kind": "front",
+  "w": 71,
+  "i": 73,
+  "a": 78,
+  "t": 378
+ },
+ {
+  "id": "san14-candidate-0389",
+  "name": "朱然",
+  "kind": "front",
+  "w": 69,
+  "i": 71,
+  "a": 79,
+  "t": 30
+ },
+ {
+  "id": "san14-candidate-0873",
+  "name": "杨肇",
+  "kind": "level",
+  "w": 65,
+  "i": 67,
+  "a": 66,
+  "t": 616
+ },
+ {
+  "id": "san14-candidate-0789",
+  "name": "费观",
+  "kind": "front",
+  "w": 64,
+  "i": 66,
+  "a": 73,
+  "t": 168
+ },
+ {
+  "id": "san14-candidate-0460",
+  "name": "任峻",
+  "kind": "front",
+  "w": 60,
+  "i": 62,
+  "a": 67,
+  "t": 75
+ },
+ {
+  "id": "san14-candidate-0560",
+  "name": "孙秀",
+  "kind": "front",
+  "w": 51,
+  "i": 53,
+  "a": 55,
+  "t": 738
+ },
+ {
+  "id": "san14-candidate-0131",
+  "name": "何植",
+  "kind": "level",
+  "w": 24,
+  "i": 26,
+  "a": 15,
+  "t": 163
+ },
+ {
+  "id": "san14-candidate-0613",
+  "name": "张嶷",
+  "kind": "front",
+  "w": 72,
+  "i": 75,
+  "a": 79,
+  "t": 38
+ },
+ {
+  "id": "san14-candidate-0753",
+  "name": "甯随",
+  "kind": "level",
+  "w": 69,
+  "i": 72,
+  "a": 67,
+  "t": 896
+ },
+ {
+  "id": "san14-candidate-0870",
+  "name": "杨济",
+  "kind": "level",
+  "w": 68,
+  "i": 71,
+  "a": 68,
+  "t": 7
+ },
+ {
+  "id": "san14-candidate-0436",
+  "name": "诸葛靓",
+  "kind": "level",
+  "w": 63,
+  "i": 66,
+  "a": 58,
+  "t": 959
+ },
+ {
+  "id": "san14-candidate-0537",
+  "name": "苏飞",
+  "kind": "level",
+  "w": 63,
+  "i": 66,
+  "a": 69,
+  "t": 119
+ },
+ {
+  "id": "san14-candidate-0309",
+  "name": "胡班",
+  "kind": "level",
+  "w": 55,
+  "i": 58,
+  "a": 55,
+  "t": 512
+ },
+ {
+  "id": "san14-candidate-0439",
+  "name": "诸葛融",
+  "kind": "level",
+  "w": 52,
+  "i": 55,
+  "a": 59,
+  "t": 671
+ },
+ {
+  "id": "san14-candidate-0111",
+  "name": "郭淮",
+  "kind": "front",
+  "w": 78,
+  "i": 82,
+  "a": 87,
+  "t": 595
+ },
+ {
+  "id": "san14-candidate-0122",
+  "name": "夏侯尚",
+  "kind": "front",
+  "w": 71,
+  "i": 75,
+  "a": 79,
+  "t": 911
+ },
+ {
+  "id": "san14-candidate-0890",
+  "name": "罗宪",
+  "kind": "front",
+  "w": 70,
+  "i": 74,
+  "a": 84,
+  "t": 793
+ },
+ {
+  "id": "san14-candidate-0316",
+  "name": "胡烈",
+  "kind": "front",
+  "w": 68,
+  "i": 72,
+  "a": 74,
+  "t": 991
+ },
+ {
+  "id": "san14-candidate-0274",
+  "name": "高沛",
+  "kind": "level",
+  "w": 65,
+  "i": 69,
+  "a": 66,
+  "t": 254
+ },
+ {
+  "id": "san14-candidate-0972",
+  "name": "梁绪",
+  "kind": "level",
+  "w": 62,
+  "i": 66,
+  "a": 56,
+  "t": 137
+ },
+ {
+  "id": "historical-xu-xi",
+  "name": "徐翕",
+  "kind": "level",
+  "w": 53,
+  "i": 57,
+  "a": 60,
+  "t": 40
+ },
+ {
+  "id": "san14-candidate-0060",
+  "name": "王濬",
+  "kind": "front",
+  "w": 73,
+  "i": 78,
+  "a": 81,
+  "t": 477
+ },
+ {
+  "id": "san14-candidate-0290",
+  "name": "吾彦",
+  "kind": "front",
+  "w": 72,
+  "i": 77,
+  "a": 74,
+  "t": 597
+ },
+ {
+  "id": "san14-candidate-0049",
+  "name": "王经",
+  "kind": "front",
+  "w": 63,
+  "i": 68,
+  "a": 65,
+  "t": 77
+ },
+ {
+  "id": "san14-candidate-0941",
+  "name": "刘谌",
+  "kind": "front",
+  "w": 62,
+  "i": 67,
+  "a": 60,
+  "t": 303
+ },
+ {
+  "id": "san14-candidate-0634",
+  "name": "张承",
+  "kind": "front",
+  "w": 69,
+  "i": 75,
+  "a": 75,
+  "t": 763
+ },
+ {
+  "id": "san14-candidate-0635",
+  "name": "张承",
+  "kind": "front",
+  "w": 69,
+  "i": 75,
+  "a": 75,
+  "t": 220
+ },
+ {
+  "id": "san14-candidate-0712",
+  "name": "田畴",
+  "kind": "front",
+  "w": 66,
+  "i": 72,
+  "a": 66,
+  "t": 942
+ },
+ {
+  "id": "san14-candidate-0592",
+  "name": "段煨",
+  "kind": "front",
+  "w": 48,
+  "i": 54,
+  "a": 55,
+  "t": 165
+ },
+ {
+  "id": "san14-candidate-0107",
+  "name": "郝普",
+  "kind": "level",
+  "w": 36,
+  "i": 42,
+  "a": 54,
+  "t": 941
+ },
+ {
+  "id": "san14-candidate-0099",
+  "name": "霍峻",
+  "kind": "front",
+  "w": 65,
+  "i": 72,
+  "a": 76,
+  "t": 785
+ },
+ {
+  "id": "san14-candidate-0077",
+  "name": "王凌",
+  "kind": "front",
+  "w": 64,
+  "i": 71,
+  "a": 74,
+  "t": 410
+ },
+ {
+  "id": "san14-candidate-0387",
+  "name": "朱俊",
+  "kind": "front",
+  "w": 63,
+  "i": 70,
+  "a": 84,
+  "t": 17
+ },
+ {
+  "id": "san14-candidate-0181",
+  "name": "韩范",
+  "kind": "front",
+  "w": 52,
+  "i": 59,
+  "a": 48,
+  "t": 312
+ },
+ {
+  "id": "san14-candidate-0312",
+  "name": "伍孚",
+  "kind": "level",
+  "w": 46,
+  "i": 53,
+  "a": 42,
+  "t": 19
+ },
+ {
+  "id": "san14-candidate-0331",
+  "name": "左灵",
+  "kind": "level",
+  "w": 42,
+  "i": 49,
+  "a": 47,
+  "t": 617
+ },
+ {
+  "id": "san14-candidate-0961",
+  "name": "刘瑁",
+  "kind": "level",
+  "w": 40,
+  "i": 47,
+  "a": 51,
+  "t": 124
+ },
+ {
+  "id": "san14-candidate-0909",
+  "name": "李胜",
+  "kind": "front",
+  "w": 22,
+  "i": 29,
+  "a": 13,
+  "t": 453
+ },
+ {
+  "id": "san14-candidate-0715",
+  "name": "田豫",
+  "kind": "front",
+  "w": 72,
+  "i": 80,
+  "a": 80,
+  "t": 801
+ },
+ {
+  "id": "san14-candidate-0796",
+  "name": "费耀",
+  "kind": "level",
+  "w": 65,
+  "i": 73,
+  "a": 70,
+  "t": 451
+ },
+ {
+  "id": "san14-candidate-0257",
+  "name": "黄崇",
+  "kind": "front",
+  "w": 64,
+  "i": 72,
+  "a": 68,
+  "t": 600
+ },
+ {
+  "id": "san14-candidate-0204",
+  "name": "巩志",
+  "kind": "level",
+  "w": 53,
+  "i": 61,
+  "a": 44,
+  "t": 691
+ },
+ {
+  "id": "san14-candidate-0244",
+  "name": "黄射",
+  "kind": "front",
+  "w": 47,
+  "i": 55,
+  "a": 54,
+  "t": 876
+ },
+ {
+  "id": "san14-candidate-0700",
+  "name": "郑胄",
+  "kind": "level",
+  "w": 44,
+  "i": 52,
+  "a": 58,
+  "t": 682
+ },
+ {
+  "id": "san14-candidate-0495",
+  "name": "全尚",
+  "kind": "level",
+  "w": 4,
+  "i": 12,
+  "a": 2,
+  "t": 479
+ },
+ {
+  "id": "san14-candidate-0325",
+  "name": "蔡瑁",
+  "kind": "front",
+  "w": 68,
+  "i": 77,
+  "a": 77,
+  "t": 650
+ },
+ {
+  "id": "san14-candidate-0979",
+  "name": "吕据",
+  "kind": "front",
+  "w": 62,
+  "i": 71,
+  "a": 73,
+  "t": 702
+ },
+ {
+  "id": "san14-candidate-0278",
+  "name": "皇甫闿",
+  "kind": "front",
+  "w": 55,
+  "i": 64,
+  "a": 65,
+  "t": 546
+ },
+ {
+  "id": "san14-candidate-0528",
+  "name": "曹彪",
+  "kind": "level",
+  "w": 49,
+  "i": 58,
+  "a": 55,
+  "t": 650
+ },
+ {
+  "id": "san14-candidate-0475",
+  "name": "成公英",
+  "kind": "front",
+  "w": 70,
+  "i": 80,
+  "a": 73,
+  "t": 600
+ },
+ {
+  "id": "san14-candidate-0773",
+  "name": "马隆",
+  "kind": "front",
+  "w": 68,
+  "i": 78,
+  "a": 84,
+  "t": 164
+ },
+ {
+  "id": "san14-candidate-0352",
+  "name": "司马攸",
+  "kind": "front",
+  "w": 65,
+  "i": 75,
+  "a": 69,
+  "t": 65
+ },
+ {
+  "id": "san14-candidate-0374",
+  "name": "州泰",
+  "kind": "level",
+  "w": 63,
+  "i": 73,
+  "a": 71,
+  "t": 679
+ },
+ {
+  "id": "san14-candidate-0615",
+  "name": "赵俨",
+  "kind": "level",
+  "w": 61,
+  "i": 71,
+  "a": 72,
+  "t": 253
+ },
+ {
+  "id": "san14-candidate-0155",
+  "name": "毌丘甸",
+  "kind": "level",
+  "w": 58,
+  "i": 68,
+  "a": 62,
+  "t": 88
+ },
+ {
+  "id": "san14-candidate-0734",
+  "name": "董承",
+  "kind": "level",
+  "w": 55,
+  "i": 65,
+  "a": 57,
+  "t": 446
+ },
+ {
+  "id": "historical-expansion-0015",
+  "name": "习隆",
+  "kind": "front",
+  "w": 54,
+  "i": 64,
+  "a": 60,
+  "t": 975
+ },
+ {
+  "id": "san14-candidate-0349",
+  "name": "司马伷",
+  "kind": "front",
+  "w": 52,
+  "i": 62,
+  "a": 63,
+  "t": 993
+ },
+ {
+  "id": "san14-candidate-0642",
+  "name": "张羡",
+  "kind": "level",
+  "w": 45,
+  "i": 55,
+  "a": 70,
+  "t": 803
+ },
+ {
+  "id": "san14-candidate-0140",
+  "name": "贾范",
+  "kind": "level",
+  "w": 62,
+  "i": 73,
+  "a": 60,
+  "t": 491
+ },
+ {
+  "id": "san14-candidate-0027",
+  "name": "阎温",
+  "kind": "front",
+  "w": 44,
+  "i": 55,
+  "a": 36,
+  "t": 771
+ },
+ {
+  "id": "san14-candidate-0279",
+  "name": "皇甫嵩",
+  "kind": "front",
+  "w": 61,
+  "i": 73,
+  "a": 90,
+  "t": 19
+ },
+ {
+  "id": "san14-candidate-0839",
+  "name": "步阐",
+  "kind": "front",
+  "w": 60,
+  "i": 72,
+  "a": 70,
+  "t": 606
+ },
+ {
+  "id": "san14-candidate-0069",
+  "name": "王韬",
+  "kind": "level",
+  "w": 58,
+  "i": 70,
+  "a": 47,
+  "t": 403
+ },
+ {
+  "id": "san14-candidate-0388",
+  "name": "朱绩",
+  "kind": "level",
+  "w": 57,
+  "i": 69,
+  "a": 71,
+  "t": 955
+ },
+ {
+  "id": "san14-candidate-0423",
+  "name": "聂友",
+  "kind": "level",
+  "w": 49,
+  "i": 61,
+  "a": 63,
+  "t": 934
+ },
+ {
+  "id": "san14-candidate-0417",
+  "name": "钟进",
+  "kind": "level",
+  "w": 26,
+  "i": 38,
+  "a": 56,
+  "t": 583
+ },
+ {
+  "id": "san14-candidate-0682",
+  "name": "陈泰",
+  "kind": "front",
+  "w": 73,
+  "i": 86,
+  "a": 84,
+  "t": 307
+ },
+ {
+  "id": "san14-candidate-0892",
+  "name": "李恢",
+  "kind": "front",
+  "w": 65,
+  "i": 78,
+  "a": 78,
+  "t": 779
+ },
+ {
+  "id": "san14-candidate-0478",
+  "name": "石鉴",
+  "kind": "level",
+  "w": 60,
+  "i": 73,
+  "a": 70,
+  "t": 331
+ },
+ {
+  "id": "san14-candidate-0897",
+  "name": "陆胤",
+  "kind": "front",
+  "w": 60,
+  "i": 73,
+  "a": 72,
+  "t": 744
+ },
+ {
+  "id": "san14-candidate-0031",
+  "name": "阎柔",
+  "kind": "front",
+  "w": 57,
+  "i": 70,
+  "a": 71,
+  "t": 187
+ },
+ {
+  "id": "san14-candidate-0198",
+  "name": "丘建",
+  "kind": "front",
+  "w": 52,
+  "i": 65,
+  "a": 40,
+  "t": 795
+ },
+ {
+  "id": "historical-sun-zong-liaodong",
+  "name": "孙综",
+  "kind": "front",
+  "w": 51,
+  "i": 64,
+  "a": 60,
+  "t": 615
+ },
+ {
+  "id": "historical-su-shu-liaodong",
+  "name": "宿舒",
+  "kind": "level",
+  "w": 49,
+  "i": 62,
+  "a": 60,
+  "t": 679
+ },
+ {
+  "id": "san14-candidate-0986",
+  "name": "吕范",
+  "kind": "front",
+  "w": 60,
+  "i": 74,
+  "a": 73,
+  "t": 418
+ },
+ {
+  "id": "san14-candidate-0121",
+  "name": "夏侯儒",
+  "kind": "front",
+  "w": 53,
+  "i": 67,
+  "a": 68,
+  "t": 9
+ },
+ {
+  "id": "san14-candidate-0534",
+  "name": "沮鹄",
+  "kind": "level",
+  "w": 52,
+  "i": 66,
+  "a": 55,
+  "t": 346
+ },
+ {
+  "id": "san14-candidate-0441",
+  "name": "徐璆",
+  "kind": "level",
+  "w": 48,
+  "i": 62,
+  "a": 68,
+  "t": 544
+ },
+ {
+  "id": "historical-wang-zan-xuantu",
+  "name": "王赞",
+  "kind": "level",
+  "w": 48,
+  "i": 62,
+  "a": 60,
+  "t": 865
+ },
+ {
+  "id": "san14-candidate-0010",
+  "name": "尹赏",
+  "kind": "level",
+  "w": 46,
+  "i": 60,
+  "a": 51,
+  "t": 85
+ },
+ {
+  "id": "san14-candidate-0071",
+  "name": "王必",
+  "kind": "level",
+  "w": 43,
+  "i": 57,
+  "a": 58,
+  "t": 823
+ },
+ {
+  "id": "san14-candidate-0068",
+  "name": "王昶",
+  "kind": "front",
+  "w": 64,
+  "i": 79,
+  "a": 74,
+  "t": 108
+ },
+ {
+  "id": "san14-candidate-0419",
+  "name": "向宠",
+  "kind": "front",
+  "w": 61,
+  "i": 76,
+  "a": 74,
+  "t": 231
+ },
+ {
+  "id": "san14-candidate-0691",
+  "name": "程畿",
+  "kind": "level",
+  "w": 60,
+  "i": 75,
+  "a": 68,
+  "t": 845
+ },
+ {
+  "id": "san14-candidate-0364",
+  "name": "周昕",
+  "kind": "level",
+  "w": 58,
+  "i": 73,
+  "a": 65,
+  "t": 590
+ },
+ {
+  "id": "san14-candidate-0382",
+  "name": "朱据",
+  "kind": "front",
+  "w": 57,
+  "i": 72,
+  "a": 75,
+  "t": 403
+ },
+ {
+  "id": "san14-candidate-0437",
+  "name": "诸葛瞻",
+  "kind": "front",
+  "w": 57,
+  "i": 72,
+  "a": 69,
+  "t": 606
+ },
+ {
+  "id": "san14-candidate-0317",
+  "name": "崔琰",
+  "kind": "front",
+  "w": 55,
+  "i": 70,
+  "a": 18,
+  "t": 87
+ },
+ {
+  "id": "san14-candidate-0138",
+  "name": "雅丹",
+  "kind": "front",
+  "w": 54,
+  "i": 69,
+  "a": 60,
+  "t": 69
+ },
+ {
+  "id": "san14-candidate-0354",
+  "name": "士武",
+  "kind": "front",
+  "w": 42,
+  "i": 57,
+  "a": 45,
+  "t": 72
+ },
+ {
+  "id": "san14-candidate-0494",
+  "name": "全柔",
+  "kind": "level",
+  "w": 40,
+  "i": 55,
+  "a": 43,
+  "t": 904
+ },
+ {
+  "id": "san14-candidate-0943",
+  "name": "刘璇",
+  "kind": "front",
+  "w": 21,
+  "i": 36,
+  "a": 8,
+  "t": 354
+ },
+ {
+  "id": "san14-candidate-0723",
+  "name": "董厥",
+  "kind": "level",
+  "w": 59,
+  "i": 75,
+  "a": 65,
+  "t": 835
+ },
+ {
+  "id": "san14-candidate-0889",
+  "name": "骆统",
+  "kind": "front",
+  "w": 57,
+  "i": 73,
+  "a": 76,
+  "t": 62
+ },
+ {
+  "id": "san14-candidate-0390",
+  "name": "朱治",
+  "kind": "front",
+  "w": 56,
+  "i": 72,
+  "a": 70,
+  "t": 359
+ },
+ {
+  "id": "san14-candidate-0461",
+  "name": "辛敞",
+  "kind": "level",
+  "w": 26,
+  "i": 42,
+  "a": 51,
+  "t": 460
+ },
+ {
+  "id": "san14-candidate-0899",
+  "name": "陆凯",
+  "kind": "level",
+  "w": 61,
+  "i": 78,
+  "a": 65,
+  "t": 488
+ },
+ {
+  "id": "san14-candidate-0336",
+  "name": "士匡",
+  "kind": "level",
+  "w": 45,
+  "i": 62,
+  "a": 58,
+  "t": 691
+ },
+ {
+  "id": "san14-candidate-0702",
+  "name": "丁斐",
+  "kind": "front",
+  "w": 40,
+  "i": 57,
+  "a": 52,
+  "t": 114
+ },
+ {
+  "id": "san14-candidate-0337",
+  "name": "士𫷷",
+  "kind": "level",
+  "w": 38,
+  "i": 55,
+  "a": 50,
+  "t": 179
+ },
+ {
+  "id": "san14-candidate-0851",
+  "name": "游楚",
+  "kind": "front",
+  "w": 36,
+  "i": 53,
+  "a": 61,
+  "t": 231
+ },
+ {
+  "id": "san14-candidate-0794",
+  "name": "毕轨",
+  "kind": "level",
+  "w": 25,
+  "i": 42,
+  "a": 38,
+  "t": 31
+ },
+ {
+  "id": "san14-candidate-0842",
+  "name": "满宠",
+  "kind": "front",
+  "w": 64,
+  "i": 82,
+  "a": 85,
+  "t": 602
+ },
+ {
+  "id": "san14-candidate-0054",
+  "name": "王嗣",
+  "kind": "front",
+  "w": 43,
+  "i": 61,
+  "a": 58,
+  "t": 854
+ },
+ {
+  "id": "san14-candidate-0882",
+  "name": "杨密",
+  "kind": "front",
+  "w": 33,
+  "i": 51,
+  "a": 45,
+  "t": 384
+ },
+ {
+  "id": "san14-candidate-1000",
+  "name": "卢植",
+  "kind": "front",
+  "w": 63,
+  "i": 82,
+  "a": 86,
+  "t": 734
+ },
+ {
+  "id": "san14-candidate-0751",
+  "name": "杜袭",
+  "kind": "front",
+  "w": 58,
+  "i": 77,
+  "a": 73,
+  "t": 431
+ },
+ {
+  "id": "san14-candidate-0536",
+  "name": "苏则",
+  "kind": "front",
+  "w": 52,
+  "i": 71,
+  "a": 73,
+  "t": 805
+ },
+ {
+  "id": "san14-candidate-0116",
+  "name": "夏侯和",
+  "kind": "front",
+  "w": 51,
+  "i": 70,
+  "a": 48,
+  "t": 153
+ },
+ {
+  "id": "san14-candidate-0917",
+  "name": "李丰",
+  "kind": "front",
+  "w": 48,
+  "i": 67,
+  "a": 55,
+  "t": 627
+ },
+ {
+  "id": "san14-candidate-0569",
+  "name": "孙𬘭",
+  "kind": "front",
+  "w": 46,
+  "i": 65,
+  "a": 28,
+  "t": 594
+ },
+ {
+  "id": "historical-expansion-0002",
+  "name": "齐周",
+  "kind": "level",
+  "w": 46,
+  "i": 65,
+  "a": 60,
+  "t": 707
+ },
+ {
+  "id": "san14-candidate-0765",
+  "name": "马谡",
+  "kind": "level",
+  "w": 67,
+  "i": 87,
+  "a": 64,
+  "t": 385
+ },
+ {
+  "id": "historical-expansion-0011",
+  "name": "卢钦",
+  "kind": "front",
+  "w": 59,
+  "i": 79,
+  "a": 60,
+  "t": 696
+ },
+ {
+  "id": "san14-candidate-0168",
+  "name": "关靖",
+  "kind": "front",
+  "w": 52,
+  "i": 72,
+  "a": 36,
+  "t": 831
+ },
+ {
+  "id": "san14-candidate-0567",
+  "name": "孙静",
+  "kind": "front",
+  "w": 52,
+  "i": 72,
+  "a": 66,
+  "t": 879
+ },
+ {
+  "id": "san14-candidate-0833",
+  "name": "步协",
+  "kind": "level",
+  "w": 49,
+  "i": 69,
+  "a": 71,
+  "t": 596
+ },
+ {
+  "id": "san14-candidate-0912",
+  "name": "李朝",
+  "kind": "front",
+  "w": 37,
+  "i": 57,
+  "a": 51,
+  "t": 920
+ },
+ {
+  "id": "san14-candidate-0623",
+  "name": "赵咨",
+  "kind": "front",
+  "w": 36,
+  "i": 56,
+  "a": 12,
+  "t": 426
+ },
+ {
+  "id": "san14-candidate-0386",
+  "name": "朱铄",
+  "kind": "front",
+  "w": 35,
+  "i": 55,
+  "a": 32,
+  "t": 777
+ },
+ {
+  "id": "san14-candidate-0583",
+  "name": "戴员",
+  "kind": "level",
+  "w": 32,
+  "i": 52,
+  "a": 35,
+  "t": 928
+ },
+ {
+  "id": "san14-candidate-0351",
+  "name": "司马望",
+  "kind": "level",
+  "w": 58,
+  "i": 79,
+  "a": 72,
+  "t": 235
+ },
+ {
+  "id": "san14-candidate-0650",
+  "name": "张特",
+  "kind": "level",
+  "w": 53,
+  "i": 74,
+  "a": 71,
+  "t": 178
+ },
+ {
+  "id": "san14-candidate-0998",
+  "name": "鲁淑",
+  "kind": "level",
+  "w": 53,
+  "i": 74,
+  "a": 70,
+  "t": 782
+ },
+ {
+  "id": "san14-candidate-0939",
+  "name": "刘劭",
+  "kind": "level",
+  "w": 52,
+  "i": 73,
+  "a": 68,
+  "t": 938
+ },
+ {
+  "id": "san14-candidate-0681",
+  "name": "陈震",
+  "kind": "front",
+  "w": 46,
+  "i": 67,
+  "a": 46,
+  "t": 261
+ },
+ {
+  "id": "san14-candidate-0448",
+  "name": "徐详",
+  "kind": "level",
+  "w": 42,
+  "i": 63,
+  "a": 54,
+  "t": 766
+ },
+ {
+  "id": "san14-candidate-0915",
+  "name": "李福",
+  "kind": "level",
+  "w": 41,
+  "i": 62,
+  "a": 64,
+  "t": 788
+ },
+ {
+  "id": "san14-candidate-0277",
+  "name": "耿武",
+  "kind": "level",
+  "w": 40,
+  "i": 61,
+  "a": 32,
+  "t": 593
+ },
+ {
+  "id": "san14-candidate-0844",
+  "name": "毛玠",
+  "kind": "level",
+  "w": 39,
+  "i": 60,
+  "a": 64,
+  "t": 145
+ },
+ {
+  "id": "san14-candidate-0205",
+  "name": "姜叙",
+  "kind": "front",
+  "w": 35,
+  "i": 56,
+  "a": 41,
+  "t": 591
+ },
+ {
+  "id": "san14-candidate-0967",
+  "name": "吕壹",
+  "kind": "level",
+  "w": 19,
+  "i": 40,
+  "a": 10,
+  "t": 170
+ },
+ {
+  "id": "san14-candidate-0265",
+  "name": "公孙晃",
+  "kind": "level",
+  "w": 42,
+  "i": 64,
+  "a": 52,
+  "t": 79
+ },
+ {
+  "id": "historical-yang-yi-liaodong",
+  "name": "阳仪",
+  "kind": "front",
+  "w": 42,
+  "i": 64,
+  "a": 60,
+  "t": 984
+ },
+ {
+  "id": "san14-candidate-0089",
+  "name": "贾逵",
+  "kind": "front",
+  "w": 61,
+  "i": 84,
+  "a": 76,
+  "t": 417
+ },
+ {
+  "id": "san14-candidate-0464",
+  "name": "审配",
+  "kind": "front",
+  "w": 60,
+  "i": 83,
+  "a": 82,
+  "t": 710
+ },
+ {
+  "id": "san14-candidate-0139",
+  "name": "何桢",
+  "kind": "level",
+  "w": 51,
+  "i": 74,
+  "a": 72,
+  "t": 460
+ },
+ {
+  "id": "san14-candidate-0003",
+  "name": "韦康",
+  "kind": "front",
+  "w": 37,
+  "i": 60,
+  "a": 64,
+  "t": 376
+ },
+ {
+  "id": "san14-candidate-0868",
+  "name": "杨松",
+  "kind": "level",
+  "w": 5,
+  "i": 28,
+  "a": 2,
+  "t": 296
+ },
+ {
+  "id": "san14-candidate-0900",
+  "name": "陆抗",
+  "kind": "front",
+  "w": 63,
+  "i": 87,
+  "a": 91,
+  "t": 975
+ },
+ {
+  "id": "san14-candidate-0303",
+  "name": "胡综",
+  "kind": "level",
+  "w": 53,
+  "i": 77,
+  "a": 69,
+  "t": 724
+ },
+ {
+  "id": "san14-candidate-0512",
+  "name": "臧洪",
+  "kind": "front",
+  "w": 49,
+  "i": 73,
+  "a": 68,
+  "t": 676
+ },
+ {
+  "id": "san14-candidate-0956",
+  "name": "刘馥",
+  "kind": "front",
+  "w": 49,
+  "i": 73,
+  "a": 64,
+  "t": 610
+ },
+ {
+  "id": "san14-candidate-0600",
+  "name": "张裔",
+  "kind": "level",
+  "w": 43,
+  "i": 67,
+  "a": 66,
+  "t": 148
+ },
+ {
+  "id": "san14-candidate-0021",
+  "name": "卫兹",
+  "kind": "level",
+  "w": 38,
+  "i": 62,
+  "a": 58,
+  "t": 662
+ },
+ {
+  "id": "san14-candidate-0222",
+  "name": "金尚",
+  "kind": "level",
+  "w": 36,
+  "i": 60,
+  "a": 47,
+  "t": 874
+ },
+ {
+  "id": "san14-candidate-0504",
+  "name": "曹羲",
+  "kind": "level",
+  "w": 26,
+  "i": 50,
+  "a": 30,
+  "t": 346
+ },
+ {
+  "id": "san14-candidate-0924",
+  "name": "刘永",
+  "kind": "front",
+  "w": 25,
+  "i": 49,
+  "a": 36,
+  "t": 759
+ },
+ {
+  "id": "san14-candidate-0665",
+  "name": "赵累",
+  "kind": "level",
+  "w": 43,
+  "i": 68,
+  "a": 67,
+  "t": 587
+ },
+ {
+  "id": "san14-candidate-0832",
+  "name": "庞林",
+  "kind": "level",
+  "w": 42,
+  "i": 67,
+  "a": 54,
+  "t": 448
+ },
+ {
+  "id": "historical-guo-xin-liaodong",
+  "name": "郭昕",
+  "kind": "level",
+  "w": 41,
+  "i": 66,
+  "a": 60,
+  "t": 464
+ },
+ {
+  "id": "san14-candidate-0220",
+  "name": "金祎",
+  "kind": "level",
+  "w": 38,
+  "i": 63,
+  "a": 18,
+  "t": 859
+ },
+ {
+  "id": "san14-candidate-0749",
+  "name": "杜琼",
+  "kind": "front",
+  "w": 38,
+  "i": 63,
+  "a": 50,
+  "t": 117
+ },
+ {
+  "id": "san14-candidate-0883",
+  "name": "赖恭",
+  "kind": "front",
+  "w": 35,
+  "i": 60,
+  "a": 53,
+  "t": 204
+ },
+ {
+  "id": "san14-candidate-0930",
+  "name": "刘基",
+  "kind": "front",
+  "w": 35,
+  "i": 60,
+  "a": 33,
+  "t": 77
+ },
+ {
+  "id": "san14-candidate-0025",
+  "name": "袁胤",
+  "kind": "front",
+  "w": 14,
+  "i": 39,
+  "a": 24,
+  "t": 132
+ },
+ {
+  "id": "san14-candidate-0011",
+  "name": "尹大目",
+  "kind": "front",
+  "w": 9,
+  "i": 34,
+  "a": 4,
+  "t": 891
+ },
+ {
+  "id": "san14-candidate-0250",
+  "name": "黄权",
+  "kind": "front",
+  "w": 59,
+  "i": 85,
+  "a": 76,
+  "t": 27
+ },
+ {
+  "id": "historical-expansion-0012",
+  "name": "羊琇",
+  "kind": "level",
+  "w": 53,
+  "i": 79,
+  "a": 60,
+  "t": 365
+ },
+ {
+  "id": "san14-candidate-0365",
+  "name": "周喁",
+  "kind": "front",
+  "w": 51,
+  "i": 77,
+  "a": 68,
+  "t": 123
+ },
+ {
+  "id": "historical-gongchou-cheng",
+  "name": "公仇称",
+  "kind": "level",
+  "w": 43,
+  "i": 69,
+  "a": 60,
+  "t": 428
+ },
+ {
+  "id": "san14-candidate-0200",
+  "name": "丘本",
+  "kind": "level",
+  "w": 41,
+  "i": 67,
+  "a": 50,
+  "t": 70
+ },
+ {
+  "id": "san14-candidate-0113",
+  "name": "夏侯荣",
+  "kind": "front",
+  "w": 40,
+  "i": 66,
+  "a": 43,
+  "t": 750
+ },
+ {
+  "id": "historical-liu-fu-liaodong",
+  "name": "柳甫",
+  "kind": "level",
+  "w": 40,
+  "i": 66,
+  "a": 60,
+  "t": 490
+ },
+ {
+  "id": "san14-candidate-0433",
+  "name": "诸葛均",
+  "kind": "front",
+  "w": 25,
+  "i": 51,
+  "a": 29,
+  "t": 57
+ },
+ {
+  "id": "san14-candidate-0729",
+  "name": "邓芝",
+  "kind": "front",
+  "w": 52,
+  "i": 79,
+  "a": 73,
+  "t": 967
+ },
+ {
+  "id": "historical-expansion-0024",
+  "name": "虞昺",
+  "kind": "front",
+  "w": 49,
+  "i": 76,
+  "a": 60,
+  "t": 960
+ },
+ {
+  "id": "san14-candidate-0062",
+  "name": "应劭",
+  "kind": "level",
+  "w": 46,
+  "i": 73,
+  "a": 68,
+  "t": 572
+ },
+ {
+  "id": "historical-wei-yan-liaodong",
+  "name": "卫演",
+  "kind": "front",
+  "w": 38,
+  "i": 65,
+  "a": 60,
+  "t": 195
+ },
+ {
+  "id": "san14-candidate-0817",
+  "name": "庞淯",
+  "kind": "front",
+  "w": 36,
+  "i": 63,
+  "a": 38,
+  "t": 783
+ },
+ {
+  "id": "san14-candidate-0294",
+  "name": "胡质",
+  "kind": "front",
+  "w": 46,
+  "i": 74,
+  "a": 73,
+  "t": 350
+ },
+ {
+  "id": "san14-candidate-0253",
+  "name": "高柔",
+  "kind": "front",
+  "w": 44,
+  "i": 72,
+  "a": 56,
+  "t": 854
+ },
+ {
+  "id": "historical-expansion-0016",
+  "name": "向充",
+  "kind": "front",
+  "w": 43,
+  "i": 71,
+  "a": 60,
+  "t": 87
+ },
+ {
+  "id": "san14-candidate-0450",
+  "name": "徐宣",
+  "kind": "level",
+  "w": 41,
+  "i": 69,
+  "a": 42,
+  "t": 958
+ },
+ {
+  "id": "san14-candidate-0302",
+  "name": "胡济",
+  "kind": "level",
+  "w": 40,
+  "i": 68,
+  "a": 58,
+  "t": 386
+ },
+ {
+  "id": "san14-candidate-0542",
+  "name": "孙和",
+  "kind": "level",
+  "w": 39,
+  "i": 67,
+  "a": 31,
+  "t": 848
+ },
+ {
+  "id": "san14-candidate-0991",
+  "name": "令狐愚",
+  "kind": "level",
+  "w": 38,
+  "i": 66,
+  "a": 24,
+  "t": 950
+ },
+ {
+  "id": "san14-candidate-0118",
+  "name": "夏侯献",
+  "kind": "level",
+  "w": 36,
+  "i": 64,
+  "a": 40,
+  "t": 533
+ },
+ {
+  "id": "historical-liu-yan-shu",
+  "name": "刘琰",
+  "kind": "front",
+  "w": 41,
+  "i": 70,
+  "a": 36,
+  "t": 291
+ },
+ {
+  "id": "historical-expansion-0013",
+  "name": "邓良",
+  "kind": "level",
+  "w": 39,
+  "i": 68,
+  "a": 60,
+  "t": 635
+ },
+ {
+  "id": "historical-liu-yuan-liaodong",
+  "name": "柳远",
+  "kind": "level",
+  "w": 39,
+  "i": 68,
+  "a": 60,
+  "t": 470
+ },
+ {
+  "id": "san14-candidate-0291",
+  "name": "吴纲",
+  "kind": "level",
+  "w": 36,
+  "i": 65,
+  "a": 48,
+  "t": 791
+ },
+ {
+  "id": "historical-gongsun-heng",
+  "name": "公孙珩",
+  "kind": "level",
+  "w": 36,
+  "i": 65,
+  "a": 60,
+  "t": 158
+ },
+ {
+  "id": "san14-candidate-0942",
+  "name": "刘靖",
+  "kind": "level",
+  "w": 35,
+  "i": 64,
+  "a": 60,
+  "t": 320
+ },
+ {
+  "id": "san14-candidate-0048",
+  "name": "王业",
+  "kind": "level",
+  "w": 6,
+  "i": 35,
+  "a": 32,
+  "t": 655
+ },
+ {
+  "id": "san14-candidate-0251",
+  "name": "黄皓",
+  "kind": "front",
+  "w": 1,
+  "i": 30,
+  "a": 1,
+  "t": 303
+ },
+ {
+  "id": "san14-candidate-0990",
+  "name": "纶直",
+  "kind": "front",
+  "w": 42,
+  "i": 72,
+  "a": 46,
+  "t": 450
+ },
+ {
+  "id": "san14-candidate-0717",
+  "name": "滕胤",
+  "kind": "level",
+  "w": 41,
+  "i": 71,
+  "a": 29,
+  "t": 145
+ },
+ {
+  "id": "historical-li-tong-jiaozhi",
+  "name": "李统",
+  "kind": "level",
+  "w": 40,
+  "i": 70,
+  "a": 60,
+  "t": 224
+ },
+ {
+  "id": "san14-candidate-0823",
+  "name": "庞羲",
+  "kind": "level",
+  "w": 38,
+  "i": 68,
+  "a": 60,
+  "t": 529
+ },
+ {
+  "id": "san14-candidate-0117",
+  "name": "夏侯惠",
+  "kind": "level",
+  "w": 44,
+  "i": 75,
+  "a": 50,
+  "t": 268
+ },
+ {
+  "id": "san14-candidate-0685",
+  "name": "陈表",
+  "kind": "low",
+  "w": 42,
+  "i": 73,
+  "a": 64,
+  "t": 737
+ },
+ {
+  "id": "san14-candidate-0513",
+  "name": "仓慈",
+  "kind": "front",
+  "w": 37,
+  "i": 68,
+  "a": 68,
+  "t": 642
+ },
+ {
+  "id": "san14-candidate-0863",
+  "name": "杨洪",
+  "kind": "level",
+  "w": 37,
+  "i": 68,
+  "a": 45,
+  "t": 401
+ },
+ {
+  "id": "san14-candidate-0332",
+  "name": "士壹",
+  "kind": "level",
+  "w": 36,
+  "i": 67,
+  "a": 48,
+  "t": 980
+ },
+ {
+  "id": "san14-candidate-0978",
+  "name": "吕乂",
+  "kind": "level",
+  "w": 32,
+  "i": 63,
+  "a": 53,
+  "t": 652
+ },
+ {
+  "id": "san14-candidate-0212",
+  "name": "许汜",
+  "kind": "level",
+  "w": 23,
+  "i": 54,
+  "a": 18,
+  "t": 389
+ },
+ {
+  "id": "san14-candidate-0105",
+  "name": "郭图",
+  "kind": "low",
+  "w": 50,
+  "i": 82,
+  "a": 56,
+  "t": 339
+ },
+ {
+  "id": "san14-candidate-0879",
+  "name": "杨阜",
+  "kind": "low",
+  "w": 50,
+  "i": 82,
+  "a": 67,
+  "t": 827
+ },
+ {
+  "id": "san14-candidate-0466",
+  "name": "辛评",
+  "kind": "front",
+  "w": 43,
+  "i": 75,
+  "a": 69,
+  "t": 150
+ },
+ {
+  "id": "san14-candidate-0797",
+  "name": "闵纯",
+  "kind": "level",
+  "w": 38,
+  "i": 70,
+  "a": 35,
+  "t": 20
+ },
+ {
+  "id": "san14-candidate-0355",
+  "name": "射援",
+  "kind": "front",
+  "w": 37,
+  "i": 69,
+  "a": 45,
+  "t": 797
+ },
+ {
+  "id": "san14-candidate-0357",
+  "name": "射坚",
+  "kind": "level",
+  "w": 34,
+  "i": 66,
+  "a": 28,
+  "t": 493
+ },
+ {
+  "id": "san14-candidate-0888",
+  "name": "来敏",
+  "kind": "front",
+  "w": 34,
+  "i": 66,
+  "a": 38,
+  "t": 432
+ },
+ {
+  "id": "san14-candidate-0669",
+  "name": "陈化",
+  "kind": "front",
+  "w": 28,
+  "i": 60,
+  "a": 18,
+  "t": 846
+ },
+ {
+  "id": "san14-candidate-0627",
+  "name": "张肃",
+  "kind": "front",
+  "w": 26,
+  "i": 58,
+  "a": 13,
+  "t": 318
+ },
+ {
+  "id": "san14-candidate-0857",
+  "name": "杨戏",
+  "kind": "front",
+  "w": 26,
+  "i": 58,
+  "a": 47,
+  "t": 303
+ },
+ {
+  "id": "san14-candidate-0964",
+  "name": "刘理",
+  "kind": "level",
+  "w": 21,
+  "i": 53,
+  "a": 24,
+  "t": 734
+ },
+ {
+  "id": "san14-candidate-0556",
+  "name": "孙弘",
+  "kind": "level",
+  "w": 12,
+  "i": 44,
+  "a": 3,
+  "t": 844
+ },
+ {
+  "id": "san14-candidate-0458",
+  "name": "岑昏",
+  "kind": "front",
+  "w": 1,
+  "i": 33,
+  "a": 1,
+  "t": 69
+ },
+ {
+  "id": "san14-candidate-0838",
+  "name": "步骘",
+  "kind": "front",
+  "w": 51,
+  "i": 84,
+  "a": 75,
+  "t": 310
+ },
+ {
+  "id": "san14-candidate-0971",
+  "name": "梁习",
+  "kind": "low",
+  "w": 40,
+  "i": 73,
+  "a": 71,
+  "t": 111
+ },
+ {
+  "id": "san14-candidate-0918",
+  "name": "李丰",
+  "kind": "level",
+  "w": 33,
+  "i": 66,
+  "a": 24,
+  "t": 410
+ },
+ {
+  "id": "san14-candidate-0532",
+  "name": "宗预",
+  "kind": "front",
+  "w": 32,
+  "i": 65,
+  "a": 56,
+  "t": 177
+ },
+ {
+  "id": "san14-candidate-0055",
+  "name": "王思",
+  "kind": "level",
+  "w": 30,
+  "i": 63,
+  "a": 26,
+  "t": 485
+ },
+ {
+  "id": "san14-candidate-0171",
+  "name": "阚泽",
+  "kind": "low",
+  "w": 49,
+  "i": 83,
+  "a": 43,
+  "t": 661
+ },
+ {
+  "id": "san14-candidate-0020",
+  "name": "卫瓘",
+  "kind": "level",
+  "w": 45,
+  "i": 79,
+  "a": 69,
+  "t": 712
+ },
+ {
+  "id": "san14-candidate-0524",
+  "name": "宋忠",
+  "kind": "level",
+  "w": 30,
+  "i": 64,
+  "a": 29,
+  "t": 107
+ },
+ {
+  "id": "san14-candidate-0698",
+  "name": "郑泉",
+  "kind": "front",
+  "w": 27,
+  "i": 61,
+  "a": 20,
+  "t": 291
+ },
+ {
+  "id": "san14-candidate-0356",
+  "name": "谢景",
+  "kind": "level",
+  "w": 23,
+  "i": 57,
+  "a": 15,
+  "t": 385
+ },
+ {
+  "id": "san14-candidate-0836",
+  "name": "濮阳兴",
+  "kind": "low",
+  "w": 35,
+  "i": 70,
+  "a": 37,
+  "t": 413
+ },
+ {
+  "id": "san14-candidate-0451",
+  "name": "徐邈",
+  "kind": "front",
+  "w": 32,
+  "i": 67,
+  "a": 55,
+  "t": 690
+ },
+ {
+  "id": "san14-candidate-0696",
+  "name": "郑浑",
+  "kind": "front",
+  "w": 32,
+  "i": 67,
+  "a": 68,
+  "t": 919
+ },
+ {
+  "id": "san14-candidate-0146",
+  "name": "韩胤",
+  "kind": "front",
+  "w": 29,
+  "i": 64,
+  "a": 26,
+  "t": 771
+ },
+ {
+  "id": "san14-candidate-0295",
+  "name": "吴质",
+  "kind": "level",
+  "w": 29,
+  "i": 64,
+  "a": 16,
+  "t": 583
+ },
+ {
+  "id": "san14-candidate-0791",
+  "name": "费诗",
+  "kind": "level",
+  "w": 28,
+  "i": 63,
+  "a": 14,
+  "t": 559
+ },
+ {
+  "id": "san14-candidate-0245",
+  "name": "耿纪",
+  "kind": "front",
+  "w": 25,
+  "i": 60,
+  "a": 36,
+  "t": 666
+ },
+ {
+  "id": "san14-candidate-0119",
+  "name": "夏侯玄",
+  "kind": "low",
+  "w": 39,
+  "i": 75,
+  "a": 54,
+  "t": 641
+ },
+ {
+  "id": "san14-candidate-0058",
+  "name": "王戎",
+  "kind": "low",
+  "w": 36,
+  "i": 72,
+  "a": 57,
+  "t": 17
+ },
+ {
+  "id": "san14-candidate-0479",
+  "name": "石韬",
+  "kind": "low",
+  "w": 34,
+  "i": 70,
+  "a": 40,
+  "t": 753
+ },
+ {
+  "id": "historical-liu-yi-yuzhang",
+  "name": "刘壹",
+  "kind": "front",
+  "w": 32,
+  "i": 68,
+  "a": 60,
+  "t": 537
+ },
+ {
+  "id": "san14-candidate-0872",
+  "name": "姚伷",
+  "kind": "front",
+  "w": 30,
+  "i": 66,
+  "a": 42,
+  "t": 614
+ },
+ {
+  "id": "san14-candidate-0977",
+  "name": "吕凯",
+  "kind": "front",
+  "w": 30,
+  "i": 66,
+  "a": 53,
+  "t": 525
+ },
+ {
+  "id": "san14-candidate-0648",
+  "name": "张悌",
+  "kind": "low",
+  "w": 43,
+  "i": 80,
+  "a": 68,
+  "t": 93
+ },
+ {
+  "id": "san14-candidate-0293",
+  "name": "吾粲",
+  "kind": "level",
+  "w": 41,
+  "i": 78,
+  "a": 68,
+  "t": 548
+ },
+ {
+  "id": "san14-candidate-0082",
+  "name": "温恢",
+  "kind": "low",
+  "w": 36,
+  "i": 73,
+  "a": 62,
+  "t": 285
+ },
+ {
+  "id": "san14-candidate-0243",
+  "name": "黄琬",
+  "kind": "low",
+  "w": 34,
+  "i": 71,
+  "a": 40,
+  "t": 819
+ },
+ {
+  "id": "san14-candidate-0594",
+  "name": "赵昱",
+  "kind": "front",
+  "w": 34,
+  "i": 71,
+  "a": 45,
+  "t": 90
+ },
+ {
+  "id": "san14-candidate-0185",
+  "name": "简雍",
+  "kind": "low",
+  "w": 33,
+  "i": 70,
+  "a": 22,
+  "t": 917
+ },
+ {
+  "id": "san14-candidate-0695",
+  "name": "丁固",
+  "kind": "level",
+  "w": 33,
+  "i": 70,
+  "a": 62,
+  "t": 80
+ },
+ {
+  "id": "san14-candidate-0008",
+  "name": "阴夔",
+  "kind": "front",
+  "w": 27,
+  "i": 64,
+  "a": 22,
+  "t": 93
+ },
+ {
+  "id": "san14-candidate-0043",
+  "name": "王楷",
+  "kind": "level",
+  "w": 20,
+  "i": 57,
+  "a": 24,
+  "t": 455
+ },
+ {
+  "id": "historical-expansion-0009",
+  "name": "杜恕",
+  "kind": "level",
+  "w": 42,
+  "i": 80,
+  "a": 60,
+  "t": 584
+ },
+ {
+  "id": "san14-candidate-0073",
+  "name": "王甫",
+  "kind": "low",
+  "w": 40,
+  "i": 78,
+  "a": 61,
+  "t": 989
+ },
+ {
+  "id": "san14-candidate-0914",
+  "name": "李孚",
+  "kind": "level",
+  "w": 36,
+  "i": 74,
+  "a": 31,
+  "t": 344
+ },
+ {
+  "id": "san14-candidate-0377",
+  "name": "习祯",
+  "kind": "level",
+  "w": 29,
+  "i": 67,
+  "a": 33,
+  "t": 947
+ },
+ {
+  "id": "san14-candidate-0007",
+  "name": "殷观",
+  "kind": "level",
+  "w": 25,
+  "i": 63,
+  "a": 24,
+  "t": 631
+ },
+ {
+  "id": "san14-candidate-0677",
+  "name": "陈寿",
+  "kind": "front",
+  "w": 22,
+  "i": 60,
+  "a": 12,
+  "t": 639
+ },
+ {
+  "id": "san14-candidate-0225",
+  "name": "虞翻",
+  "kind": "low",
+  "w": 47,
+  "i": 86,
+  "a": 43,
+  "t": 457
+ },
+ {
+  "id": "san14-candidate-0378",
+  "name": "周鲂",
+  "kind": "level",
+  "w": 41,
+  "i": 80,
+  "a": 56,
+  "t": 772
+ },
+ {
+  "id": "san14-candidate-0350",
+  "name": "司马孚",
+  "kind": "low",
+  "w": 37,
+  "i": 76,
+  "a": 71,
+  "t": 833
+ },
+ {
+  "id": "san14-candidate-0824",
+  "name": "鲍勋",
+  "kind": "front",
+  "w": 35,
+  "i": 74,
+  "a": 41,
+  "t": 892
+ },
+ {
+  "id": "san14-candidate-0719",
+  "name": "董和",
+  "kind": "level",
+  "w": 34,
+  "i": 73,
+  "a": 57,
+  "t": 488
+ },
+ {
+  "id": "san14-candidate-0905",
+  "name": "李衡",
+  "kind": "level",
+  "w": 24,
+  "i": 63,
+  "a": 30,
+  "t": 397
+ },
+ {
+  "id": "san14-candidate-0721",
+  "name": "邓义",
+  "kind": "level",
+  "w": 22,
+  "i": 61,
+  "a": 42,
+  "t": 649
+ },
+ {
+  "id": "historical-expansion-0005",
+  "name": "任恺",
+  "kind": "level",
+  "w": 38,
+  "i": 78,
+  "a": 60,
+  "t": 898
+ },
+ {
+  "id": "san14-candidate-0608",
+  "name": "张既",
+  "kind": "low",
+  "w": 35,
+  "i": 75,
+  "a": 74,
+  "t": 737
+ },
+ {
+  "id": "san14-candidate-0704",
+  "name": "程武",
+  "kind": "level",
+  "w": 35,
+  "i": 75,
+  "a": 54,
+  "t": 58
+ },
+ {
+  "id": "san14-candidate-0224",
+  "name": "虞汜",
+  "kind": "low",
+  "w": 34,
+  "i": 74,
+  "a": 61,
+  "t": 153
+ },
+ {
+  "id": "historical-expansion-0018",
+  "name": "卫继",
+  "kind": "low",
+  "w": 34,
+  "i": 74,
+  "a": 60,
+  "t": 261
+ },
+ {
+  "id": "san14-candidate-0846",
+  "name": "孟建",
+  "kind": "level",
+  "w": 31,
+  "i": 71,
+  "a": 52,
+  "t": 982
+ },
+ {
+  "id": "san14-candidate-0910",
+  "name": "李邵",
+  "kind": "level",
+  "w": 28,
+  "i": 68,
+  "a": 44,
+  "t": 766
+ },
+ {
+  "id": "san14-candidate-0676",
+  "name": "陈祗",
+  "kind": "front",
+  "w": 25,
+  "i": 65,
+  "a": 42,
+  "t": 477
+ },
+ {
+  "id": "san14-candidate-0305",
+  "name": "胡冲",
+  "kind": "level",
+  "w": 18,
+  "i": 58,
+  "a": 20,
+  "t": 644
+ },
+ {
+  "id": "san14-candidate-0639",
+  "name": "赵正",
+  "kind": "level",
+  "w": 17,
+  "i": 57,
+  "a": 13,
+  "t": 529
+ },
+ {
+  "id": "san14-candidate-0878",
+  "name": "杨敏",
+  "kind": "front",
+  "w": 8,
+  "i": 48,
+  "a": 11,
+  "t": 432
+ },
+ {
+  "id": "san14-candidate-0848",
+  "name": "孟宗",
+  "kind": "front",
+  "w": 28,
+  "i": 69,
+  "a": 47,
+  "t": 777
+ },
+ {
+  "id": "san14-candidate-0975",
+  "name": "凉茂",
+  "kind": "level",
+  "w": 26,
+  "i": 67,
+  "a": 43,
+  "t": 362
+ },
+ {
+  "id": "san14-candidate-0187",
+  "name": "桓邻",
+  "kind": "level",
+  "w": 23,
+  "i": 64,
+  "a": 34,
+  "t": 908
+ },
+ {
+  "id": "san14-candidate-0422",
+  "name": "蒋斌",
+  "kind": "front",
+  "w": 23,
+  "i": 64,
+  "a": 30,
+  "t": 537
+ },
+ {
+  "id": "san14-candidate-0593",
+  "name": "仲长统",
+  "kind": "front",
+  "w": 19,
+  "i": 60,
+  "a": 8,
+  "t": 975
+ },
+ {
+  "id": "san14-candidate-0738",
+  "name": "董朝",
+  "kind": "front",
+  "w": 13,
+  "i": 54,
+  "a": 16,
+  "t": 330
+ },
+ {
+  "id": "san14-candidate-0418",
+  "name": "蒋济",
+  "kind": "low",
+  "w": 43,
+  "i": 85,
+  "a": 50,
+  "t": 453
+ },
+ {
+  "id": "san14-candidate-0856",
+  "name": "杨仪",
+  "kind": "level",
+  "w": 40,
+  "i": 82,
+  "a": 68,
+  "t": 458
+ },
+ {
+  "id": "san14-candidate-0570",
+  "name": "孙登",
+  "kind": "front",
+  "w": 37,
+  "i": 79,
+  "a": 62,
+  "t": 812
+ },
+ {
+  "id": "san14-candidate-0748",
+  "name": "杜畿",
+  "kind": "front",
+  "w": 32,
+  "i": 74,
+  "a": 66,
+  "t": 828
+ },
+ {
+  "id": "san14-candidate-0426",
+  "name": "常林",
+  "kind": "level",
+  "w": 28,
+  "i": 70,
+  "a": 36,
+  "t": 574
+ },
+ {
+  "id": "san14-candidate-0626",
+  "name": "张缉",
+  "kind": "level",
+  "w": 27,
+  "i": 69,
+  "a": 38,
+  "t": 694
+ },
+ {
+  "id": "san14-candidate-0148",
+  "name": "桓阶",
+  "kind": "level",
+  "w": 25,
+  "i": 67,
+  "a": 10,
+  "t": 754
+ },
+ {
+  "id": "san14-candidate-0227",
+  "name": "嵇康",
+  "kind": "front",
+  "w": 25,
+  "i": 67,
+  "a": 21,
+  "t": 690
+ },
+ {
+  "id": "san14-candidate-0946",
+  "name": "刘琮",
+  "kind": "level",
+  "w": 22,
+  "i": 64,
+  "a": 22,
+  "t": 428
+ },
+ {
+  "id": "san14-candidate-0160",
+  "name": "韩珩",
+  "kind": "level",
+  "w": 18,
+  "i": 60,
+  "a": 26,
+  "t": 958
+ },
+ {
+  "id": "san14-candidate-0430",
+  "name": "诸葛恪",
+  "kind": "low",
+  "w": 47,
+  "i": 90,
+  "a": 72,
+  "t": 821
+ },
+ {
+  "id": "historical-zhu-ying-wu",
+  "name": "朱應",
+  "kind": "level",
+  "w": 32,
+  "i": 75,
+  "a": 60,
+  "t": 172
+ },
+ {
+  "id": "san14-candidate-0036",
+  "name": "阎象",
+  "kind": "low",
+  "w": 27,
+  "i": 70,
+  "a": 29,
+  "t": 523
+ },
+ {
+  "id": "san14-candidate-0927",
+  "name": "刘和",
+  "kind": "front",
+  "w": 16,
+  "i": 59,
+  "a": 21,
+  "t": 249
+ },
+ {
+  "id": "historical-expansion-0020",
+  "name": "贺邵",
+  "kind": "level",
+  "w": 36,
+  "i": 80,
+  "a": 60,
+  "t": 376
+ },
+ {
+  "id": "san14-candidate-0756",
+  "name": "裴潜",
+  "kind": "low",
+  "w": 30,
+  "i": 74,
+  "a": 63,
+  "t": 709
+ },
+ {
+  "id": "san14-candidate-0083",
+  "name": "何晏",
+  "kind": "low",
+  "w": 27,
+  "i": 71,
+  "a": 6,
+  "t": 339
+ },
+ {
+  "id": "san14-candidate-0328",
+  "name": "崔林",
+  "kind": "front",
+  "w": 22,
+  "i": 66,
+  "a": 32,
+  "t": 926
+ },
+ {
+  "id": "san14-candidate-0413",
+  "name": "蒋显",
+  "kind": "front",
+  "w": 16,
+  "i": 60,
+  "a": 8,
+  "t": 405
+ },
+ {
+  "id": "historical-expansion-0008",
+  "name": "山涛",
+  "kind": "low",
+  "w": 36,
+  "i": 81,
+  "a": 60,
+  "t": 333
+ },
+ {
+  "id": "san14-candidate-0552",
+  "name": "孙乾",
+  "kind": "front",
+  "w": 33,
+  "i": 78,
+  "a": 34,
+  "t": 604
+ },
+ {
+  "id": "san14-candidate-0196",
+  "name": "魏攸",
+  "kind": "level",
+  "w": 28,
+  "i": 73,
+  "a": 45,
+  "t": 220
+ },
+ {
+  "id": "san14-candidate-0763",
+  "name": "马日䃅",
+  "kind": "low",
+  "w": 25,
+  "i": 70,
+  "a": 43,
+  "t": 507
+ },
+ {
+  "id": "san14-candidate-0004",
+  "name": "韦昭",
+  "kind": "level",
+  "w": 20,
+  "i": 65,
+  "a": 16,
+  "t": 17
+ },
+ {
+  "id": "san14-candidate-0347",
+  "name": "司马芝",
+  "kind": "front",
+  "w": 16,
+  "i": 61,
+  "a": 18,
+  "t": 567
+ },
+ {
+  "id": "historical-kang-tai-wu",
+  "name": "康泰",
+  "kind": "low",
+  "w": 36,
+  "i": 82,
+  "a": 60,
+  "t": 439
+ },
+ {
+  "id": "san14-candidate-0803",
+  "name": "傅嘏",
+  "kind": "level",
+  "w": 35,
+  "i": 81,
+  "a": 44,
+  "t": 742
+ },
+ {
+  "id": "san14-candidate-0563",
+  "name": "孙邵",
+  "kind": "level",
+  "w": 33,
+  "i": 79,
+  "a": 17,
+  "t": 472
+ },
+ {
+  "id": "san14-candidate-0701",
+  "name": "郑度",
+  "kind": "front",
+  "w": 28,
+  "i": 74,
+  "a": 24,
+  "t": 156
+ },
+ {
+  "id": "san14-candidate-0093",
+  "name": "郭奕",
+  "kind": "low",
+  "w": 24,
+  "i": 70,
+  "a": 20,
+  "t": 973
+ },
+ {
+  "id": "san14-candidate-0657",
+  "name": "张布",
+  "kind": "low",
+  "w": 24,
+  "i": 70,
+  "a": 31,
+  "t": 585
+ },
+ {
+  "id": "san14-candidate-0304",
+  "name": "顾谭",
+  "kind": "front",
+  "w": 23,
+  "i": 69,
+  "a": 33,
+  "t": 552
+ },
+ {
+  "id": "san14-candidate-0995",
+  "name": "楼玄",
+  "kind": "front",
+  "w": 21,
+  "i": 67,
+  "a": 23,
+  "t": 547
+ },
+ {
+  "id": "san14-candidate-0485",
+  "name": "薛悌",
+  "kind": "front",
+  "w": 19,
+  "i": 65,
+  "a": 45,
+  "t": 445
+ },
+ {
+  "id": "san14-candidate-0481",
+  "name": "薛莹",
+  "kind": "level",
+  "w": 18,
+  "i": 64,
+  "a": 48,
+  "t": 80
+ },
+ {
+  "id": "san14-candidate-0075",
+  "name": "王谋",
+  "kind": "front",
+  "w": 16,
+  "i": 62,
+  "a": 28,
+  "t": 582
+ },
+ {
+  "id": "san14-candidate-0827",
+  "name": "法正",
+  "kind": "low",
+  "w": 47,
+  "i": 94,
+  "a": 82,
+  "t": 175
+ },
+ {
+  "id": "historical-expansion-0007",
+  "name": "傅玄",
+  "kind": "level",
+  "w": 35,
+  "i": 82,
+  "a": 60,
+  "t": 802
+ },
+ {
+  "id": "san14-candidate-0432",
+  "name": "诸葛瑾",
+  "kind": "low",
+  "w": 34,
+  "i": 81,
+  "a": 75,
+  "t": 477
+ },
+ {
+  "id": "san14-candidate-0610",
+  "name": "张休",
+  "kind": "level",
+  "w": 27,
+  "i": 74,
+  "a": 54,
+  "t": 538
+ },
+ {
+  "id": "san14-candidate-0777",
+  "name": "樊建",
+  "kind": "front",
+  "w": 24,
+  "i": 71,
+  "a": 43,
+  "t": 66
+ },
+ {
+  "id": "san14-candidate-0135",
+  "name": "何曾",
+  "kind": "low",
+  "w": 23,
+  "i": 70,
+  "a": 35,
+  "t": 289
+ },
+ {
+  "id": "san14-candidate-0775",
+  "name": "万彧",
+  "kind": "level",
+  "w": 23,
+  "i": 70,
+  "a": 21,
+  "t": 818
+ },
+ {
+  "id": "san14-candidate-0238",
+  "name": "阮籍",
+  "kind": "level",
+  "w": 22,
+  "i": 69,
+  "a": 18,
+  "t": 617
+ },
+ {
+  "id": "san14-candidate-0531",
+  "name": "曹熊",
+  "kind": "front",
+  "w": 5,
+  "i": 52,
+  "a": 7,
+  "t": 63
+ },
+ {
+  "id": "san14-candidate-0875",
+  "name": "羊衜",
+  "kind": "level",
+  "w": 31,
+  "i": 79,
+  "a": 65,
+  "t": 130
+ },
+ {
+  "id": "san14-candidate-0078",
+  "name": "王累",
+  "kind": "low",
+  "w": 30,
+  "i": 78,
+  "a": 28,
+  "t": 583
+ },
+ {
+  "id": "san14-candidate-0793",
+  "name": "糜竺",
+  "kind": "low",
+  "w": 29,
+  "i": 77,
+  "a": 33,
+  "t": 437
+ },
+ {
+  "id": "historical-expansion-0010",
+  "name": "华表",
+  "kind": "low",
+  "w": 27,
+  "i": 75,
+  "a": 60,
+  "t": 575
+ },
+ {
+  "id": "san14-candidate-0087",
+  "name": "华核",
+  "kind": "front",
+  "w": 23,
+  "i": 71,
+  "a": 19,
+  "t": 30
+ },
+ {
+  "id": "san14-candidate-0195",
+  "name": "魏讽",
+  "kind": "front",
+  "w": 23,
+  "i": 71,
+  "a": 52,
+  "t": 10
+ },
+ {
+  "id": "san14-candidate-0993",
+  "name": "卢毓",
+  "kind": "front",
+  "w": 23,
+  "i": 71,
+  "a": 30,
+  "t": 122
+ },
+ {
+  "id": "san14-candidate-0944",
+  "name": "刘先",
+  "kind": "front",
+  "w": 18,
+  "i": 66,
+  "a": 37,
+  "t": 198
+ },
+ {
+  "id": "san14-candidate-0394",
+  "name": "荀恽",
+  "kind": "level",
+  "w": 12,
+  "i": 60,
+  "a": 18,
+  "t": 91
+ },
+ {
+  "id": "san14-candidate-0699",
+  "name": "郑泰",
+  "kind": "low",
+  "w": 31,
+  "i": 80,
+  "a": 50,
+  "t": 599
+ },
+ {
+  "id": "san14-candidate-0057",
+  "name": "王修",
+  "kind": "level",
+  "w": 27,
+  "i": 76,
+  "a": 53,
+  "t": 52
+ },
+ {
+  "id": "san14-candidate-0672",
+  "name": "陈矫",
+  "kind": "low",
+  "w": 27,
+  "i": 76,
+  "a": 61,
+  "t": 137
+ },
+ {
+  "id": "san14-candidate-0061",
+  "name": "王祥",
+  "kind": "front",
+  "w": 19,
+  "i": 68,
+  "a": 24,
+  "t": 948
+ },
+ {
+  "id": "san14-candidate-0012",
+  "name": "隐蕃",
+  "kind": "level",
+  "w": 18,
+  "i": 67,
+  "a": 13,
+  "t": 586
+ },
+ {
+  "id": "san14-candidate-0366",
+  "name": "周群",
+  "kind": "front",
+  "w": 18,
+  "i": 67,
+  "a": 15,
+  "t": 432
+ },
+ {
+  "id": "san14-candidate-0780",
+  "name": "潘濬",
+  "kind": "front",
+  "w": 18,
+  "i": 67,
+  "a": 61,
+  "t": 918
+ },
+ {
+  "id": "san14-candidate-0462",
+  "name": "秦松",
+  "kind": "level",
+  "w": 17,
+  "i": 66,
+  "a": 15,
+  "t": 313
+ },
+ {
+  "id": "san14-candidate-0847",
+  "name": "孟光",
+  "kind": "level",
+  "w": 15,
+  "i": 64,
+  "a": 12,
+  "t": 425
+ },
+ {
+  "id": "san14-candidate-0429",
+  "name": "徐奕",
+  "kind": "level",
+  "w": 11,
+  "i": 60,
+  "a": 25,
+  "t": 926
+ },
+ {
+  "id": "san14-candidate-0405",
+  "name": "蒋琬",
+  "kind": "low",
+  "w": 34,
+  "i": 84,
+  "a": 78,
+  "t": 959
+ },
+ {
+  "id": "san14-candidate-0718",
+  "name": "董允",
+  "kind": "low",
+  "w": 28,
+  "i": 78,
+  "a": 47,
+  "t": 101
+ },
+ {
+  "id": "san14-candidate-0353",
+  "name": "司马朗",
+  "kind": "front",
+  "w": 21,
+  "i": 71,
+  "a": 20,
+  "t": 912
+ },
+ {
+  "id": "san14-candidate-0013",
+  "name": "尹默",
+  "kind": "level",
+  "w": 15,
+  "i": 65,
+  "a": 11,
+  "t": 539
+ },
+ {
+  "id": "historical-wang-jian-liaodong",
+  "name": "王建",
+  "kind": "front",
+  "w": 24,
+  "i": 75,
+  "a": 60,
+  "t": 636
+ },
+ {
+  "id": "historical-expansion-0003",
+  "name": "刘寔",
+  "kind": "level",
+  "w": 31,
+  "i": 83,
+  "a": 60,
+  "t": 194
+ },
+ {
+  "id": "san14-candidate-0273",
+  "name": "高堂隆",
+  "kind": "low",
+  "w": 24,
+  "i": 76,
+  "a": 35,
+  "t": 275
+ },
+ {
+  "id": "san14-candidate-0424",
+  "name": "锺繇",
+  "kind": "front",
+  "w": 24,
+  "i": 76,
+  "a": 70,
+  "t": 102
+ },
+ {
+  "id": "san14-candidate-0431",
+  "name": "诸葛乔",
+  "kind": "low",
+  "w": 23,
+  "i": 75,
+  "a": 58,
+  "t": 167
+ },
+ {
+  "id": "san14-candidate-0950",
+  "name": "刘巴",
+  "kind": "front",
+  "w": 22,
+  "i": 74,
+  "a": 13,
+  "t": 264
+ },
+ {
+  "id": "san14-candidate-0287",
+  "name": "国渊",
+  "kind": "front",
+  "w": 19,
+  "i": 71,
+  "a": 51,
+  "t": 636
+ },
+ {
+  "id": "san14-candidate-0877",
+  "name": "杨彪",
+  "kind": "front",
+  "w": 17,
+  "i": 69,
+  "a": 22,
+  "t": 870
+ },
+ {
+  "id": "san14-candidate-0064",
+  "name": "王沈",
+  "kind": "front",
+  "w": 14,
+  "i": 66,
+  "a": 18,
+  "t": 129
+ },
+ {
+  "id": "san14-candidate-0343",
+  "name": "士孙瑞",
+  "kind": "level",
+  "w": 13,
+  "i": 65,
+  "a": 24,
+  "t": 643
+ },
+ {
+  "id": "san14-candidate-0929",
+  "name": "刘琦",
+  "kind": "front",
+  "w": 10,
+  "i": 62,
+  "a": 51,
+  "t": 537
+ },
+ {
+  "id": "san14-candidate-0787",
+  "name": "费祎",
+  "kind": "low",
+  "w": 30,
+  "i": 83,
+  "a": 77,
+  "t": 857
+ },
+ {
+  "id": "historical-expansion-0004",
+  "name": "裴楷",
+  "kind": "low",
+  "w": 29,
+  "i": 82,
+  "a": 60,
+  "t": 369
+ },
+ {
+  "id": "san14-candidate-0399",
+  "name": "荀谌",
+  "kind": "front",
+  "w": 25,
+  "i": 78,
+  "a": 19,
+  "t": 246
+ },
+ {
+  "id": "san14-candidate-0063",
+  "name": "王商",
+  "kind": "low",
+  "w": 21,
+  "i": 74,
+  "a": 18,
+  "t": 317
+ },
+ {
+  "id": "san14-candidate-0483",
+  "name": "薛珝",
+  "kind": "front",
+  "w": 15,
+  "i": 68,
+  "a": 16,
+  "t": 522
+ },
+ {
+  "id": "san14-candidate-0465",
+  "name": "辛毘",
+  "kind": "low",
+  "w": 25,
+  "i": 79,
+  "a": 38,
+  "t": 491
+ },
+ {
+  "id": "san14-candidate-0005",
+  "name": "伊籍",
+  "kind": "front",
+  "w": 23,
+  "i": 77,
+  "a": 29,
+  "t": 118
+ },
+ {
+  "id": "san14-candidate-0722",
+  "name": "党均",
+  "kind": "low",
+  "w": 23,
+  "i": 77,
+  "a": 33,
+  "t": 453
+ },
+ {
+  "id": "san14-candidate-0976",
+  "name": "廖立",
+  "kind": "level",
+  "w": 15,
+  "i": 69,
+  "a": 22,
+  "t": 833
+ },
+ {
+  "id": "san14-candidate-0398",
+  "name": "荀粲",
+  "kind": "level",
+  "w": 14,
+  "i": 68,
+  "a": 16,
+  "t": 361
+ },
+ {
+  "id": "san14-candidate-0705",
+  "name": "程秉",
+  "kind": "front",
+  "w": 14,
+  "i": 68,
+  "a": 16,
+  "t": 363
+ },
+ {
+  "id": "san14-candidate-0044",
+  "name": "王观",
+  "kind": "front",
+  "w": 12,
+  "i": 66,
+  "a": 59,
+  "t": 967
+ },
+ {
+  "id": "san14-candidate-0645",
+  "name": "赵达",
+  "kind": "level",
+  "w": 12,
+  "i": 66,
+  "a": 19,
+  "t": 95
+ },
+ {
+  "id": "san14-candidate-0535",
+  "name": "沮授",
+  "kind": "front",
+  "w": 35,
+  "i": 90,
+  "a": 79,
+  "t": 110
+ },
+ {
+  "id": "san14-candidate-0085",
+  "name": "蒯良",
+  "kind": "front",
+  "w": 33,
+  "i": 88,
+  "a": 68,
+  "t": 504
+ },
+ {
+  "id": "san14-candidate-0084",
+  "name": "蒯越",
+  "kind": "low",
+  "w": 27,
+  "i": 82,
+  "a": 47,
+  "t": 483
+ },
+ {
+  "id": "san14-candidate-0022",
+  "name": "卫臻",
+  "kind": "low",
+  "w": 26,
+  "i": 81,
+  "a": 33,
+  "t": 555
+ },
+ {
+  "id": "san14-candidate-0059",
+  "name": "王肃",
+  "kind": "low",
+  "w": 21,
+  "i": 76,
+  "a": 35,
+  "t": 281
+ },
+ {
+  "id": "san14-candidate-0028",
+  "name": "袁涣",
+  "kind": "low",
+  "w": 17,
+  "i": 72,
+  "a": 30,
+  "t": 49
+ },
+ {
+  "id": "san14-candidate-0167",
+  "name": "韩嵩",
+  "kind": "front",
+  "w": 15,
+  "i": 70,
+  "a": 25,
+  "t": 246
+ },
+ {
+  "id": "san14-candidate-0300",
+  "name": "顾邵",
+  "kind": "front",
+  "w": 9,
+  "i": 64,
+  "a": 14,
+  "t": 99
+ },
+ {
+  "id": "san14-candidate-0605",
+  "name": "张华",
+  "kind": "low",
+  "w": 27,
+  "i": 83,
+  "a": 43,
+  "t": 149
+ },
+ {
+  "id": "san14-candidate-0038",
+  "name": "阎圃",
+  "kind": "front",
+  "w": 25,
+  "i": 81,
+  "a": 31,
+  "t": 762
+ },
+ {
+  "id": "san14-candidate-0420",
+  "name": "邵悌",
+  "kind": "level",
+  "w": 16,
+  "i": 72,
+  "a": 22,
+  "t": 488
+ },
+ {
+  "id": "san14-candidate-0427",
+  "name": "向朗",
+  "kind": "front",
+  "w": 16,
+  "i": 72,
+  "a": 28,
+  "t": 384
+ },
+ {
+  "id": "san14-candidate-0484",
+  "name": "薛综",
+  "kind": "low",
+  "w": 16,
+  "i": 72,
+  "a": 34,
+  "t": 545
+ },
+ {
+  "id": "san14-candidate-0136",
+  "name": "何宗",
+  "kind": "level",
+  "w": 9,
+  "i": 65,
+  "a": 8,
+  "t": 227
+ },
+ {
+  "id": "san14-candidate-0761",
+  "name": "马钧",
+  "kind": "level",
+  "w": 8,
+  "i": 64,
+  "a": 5,
+  "t": 271
+ },
+ {
+  "id": "san14-candidate-0150",
+  "name": "韩暨",
+  "kind": "front",
+  "w": 6,
+  "i": 62,
+  "a": 9,
+  "t": 975
+ },
+ {
+  "id": "san14-candidate-0109",
+  "name": "郭攸之",
+  "kind": "level",
+  "w": 9,
+  "i": 66,
+  "a": 13,
+  "t": 44
+ },
+ {
+  "id": "san14-candidate-0655",
+  "name": "张范",
+  "kind": "front",
+  "w": 7,
+  "i": 64,
+  "a": 10,
+  "t": 233
+ },
+ {
+  "id": "san14-candidate-0230",
+  "name": "郤正",
+  "kind": "level",
+  "w": 6,
+  "i": 63,
+  "a": 10,
+  "t": 167
+ },
+ {
+  "id": "san14-candidate-0130",
+  "name": "贾充",
+  "kind": "low",
+  "w": 31,
+  "i": 89,
+  "a": 54,
+  "t": 361
+ },
+ {
+  "id": "san14-candidate-0015",
+  "name": "殷礼",
+  "kind": "low",
+  "w": 14,
+  "i": 72,
+  "a": 25,
+  "t": 11
+ },
+ {
+  "id": "san14-candidate-0396",
+  "name": "荀𫖮",
+  "kind": "low",
+  "w": 12,
+  "i": 70,
+  "a": 16,
+  "t": 207
+ },
+ {
+  "id": "san14-candidate-0407",
+  "name": "蒋干",
+  "kind": "front",
+  "w": 7,
+  "i": 65,
+  "a": 9,
+  "t": 6
+ },
+ {
+  "id": "san14-candidate-0901",
+  "name": "陆绩",
+  "kind": "level",
+  "w": 7,
+  "i": 65,
+  "a": 15,
+  "t": 866
+ },
+ {
+  "id": "san14-candidate-0213",
+  "name": "许慈",
+  "kind": "front",
+  "w": 4,
+  "i": 62,
+  "a": 5,
+  "t": 765
+ },
+ {
+  "id": "san14-candidate-0516",
+  "name": "曹植",
+  "kind": "low",
+  "w": 22,
+  "i": 81,
+  "a": 20,
+  "t": 923
+ },
+ {
+  "id": "san14-candidate-0404",
+  "name": "钟毓",
+  "kind": "level",
+  "w": 12,
+  "i": 71,
+  "a": 32,
+  "t": 820
+ },
+ {
+  "id": "san14-candidate-0903",
+  "name": "陆瑁",
+  "kind": "low",
+  "w": 12,
+  "i": 71,
+  "a": 11,
+  "t": 651
+ },
+ {
+  "id": "san14-candidate-0604",
+  "name": "张温",
+  "kind": "level",
+  "w": 10,
+  "i": 69,
+  "a": 17,
+  "t": 26
+ },
+ {
+  "id": "san14-candidate-0807",
+  "name": "傅巽",
+  "kind": "level",
+  "w": 10,
+  "i": 69,
+  "a": 14,
+  "t": 389
+ },
+ {
+  "id": "san14-candidate-0921",
+  "name": "李密",
+  "kind": "level",
+  "w": 6,
+  "i": 65,
+  "a": 14,
+  "t": 346
+ },
+ {
+  "id": "san14-candidate-0962",
+  "name": "刘晔",
+  "kind": "level",
+  "w": 32,
+  "i": 92,
+  "a": 40,
+  "t": 818
+ },
+ {
+  "id": "san14-candidate-0735",
+  "name": "董昭",
+  "kind": "front",
+  "w": 25,
+  "i": 85,
+  "a": 24,
+  "t": 174
+ },
+ {
+  "id": "san14-candidate-0217",
+  "name": "许攸",
+  "kind": "low",
+  "w": 21,
+  "i": 81,
+  "a": 36,
+  "t": 949
+ },
+ {
+  "id": "san14-candidate-0804",
+  "name": "傅干",
+  "kind": "front",
+  "w": 17,
+  "i": 77,
+  "a": 36,
+  "t": 174
+ },
+ {
+  "id": "san14-candidate-0673",
+  "name": "陈群",
+  "kind": "low",
+  "w": 14,
+  "i": 74,
+  "a": 32,
+  "t": 503
+ },
+ {
+  "id": "san14-candidate-0578",
+  "name": "孙亮",
+  "kind": "level",
+  "w": 10,
+  "i": 70,
+  "a": 21,
+  "t": 556
+ },
+ {
+  "id": "san14-candidate-0079",
+  "name": "王连",
+  "kind": "level",
+  "w": 9,
+  "i": 69,
+  "a": 17,
+  "t": 902
+ },
+ {
+  "id": "san14-candidate-0774",
+  "name": "马良",
+  "kind": "front",
+  "w": 23,
+  "i": 84,
+  "a": 46,
+  "t": 592
+ },
+ {
+  "id": "san14-candidate-0397",
+  "name": "荀勗",
+  "kind": "level",
+  "w": 16,
+  "i": 77,
+  "a": 8,
+  "t": 226
+ },
+ {
+  "id": "san14-candidate-0861",
+  "name": "杨弘",
+  "kind": "front",
+  "w": 15,
+  "i": 76,
+  "a": 23,
+  "t": 618
+ },
+ {
+  "id": "san14-candidate-0755",
+  "name": "裴秀",
+  "kind": "front",
+  "w": 9,
+  "i": 70,
+  "a": 8,
+  "t": 252
+ },
+ {
+  "id": "san14-candidate-0401",
+  "name": "荀爽",
+  "kind": "front",
+  "w": 8,
+  "i": 69,
+  "a": 37,
+  "t": 256
+ },
+ {
+  "id": "san14-candidate-0042",
+  "name": "王允",
+  "kind": "front",
+  "w": 6,
+  "i": 67,
+  "a": 26,
+  "t": 164
+ },
+ {
+  "id": "san14-candidate-0692",
+  "name": "丁仪",
+  "kind": "level",
+  "w": 3,
+  "i": 64,
+  "a": 15,
+  "t": 535
+ },
+ {
+  "id": "san14-candidate-0314",
+  "name": "顾雍",
+  "kind": "front",
+  "w": 18,
+  "i": 80,
+  "a": 43,
+  "t": 522
+ },
+ {
+  "id": "san14-candidate-0577",
+  "name": "孙虑",
+  "kind": "front",
+  "w": 12,
+  "i": 74,
+  "a": 28,
+  "t": 678
+ },
+ {
+  "id": "san14-candidate-0323",
+  "name": "崔州平",
+  "kind": "front",
+  "w": 6,
+  "i": 68,
+  "a": 12,
+  "t": 657
+ },
+ {
+  "id": "san14-candidate-0214",
+  "name": "许靖",
+  "kind": "front",
+  "w": 5,
+  "i": 67,
+  "a": 3,
+  "t": 588
+ },
+ {
+  "id": "san14-candidate-0414",
+  "name": "谯周",
+  "kind": "level",
+  "w": 3,
+  "i": 65,
+  "a": 3,
+  "t": 488
+ },
+ {
+  "id": "san14-candidate-0822",
+  "name": "逢纪",
+  "kind": "low",
+  "w": 21,
+  "i": 84,
+  "a": 32,
+  "t": 815
+ },
+ {
+  "id": "san14-candidate-0467",
+  "name": "秦宓",
+  "kind": "low",
+  "w": 7,
+  "i": 70,
+  "a": 14,
+  "t": 963
+ },
+ {
+  "id": "san14-candidate-0311",
+  "name": "吴范",
+  "kind": "level",
+  "w": 6,
+  "i": 69,
+  "a": 9,
+  "t": 263
+ },
+ {
+  "id": "san14-candidate-0744",
+  "name": "董扶",
+  "kind": "level",
+  "w": 4,
+  "i": 67,
+  "a": 5,
+  "t": 185
+ },
+ {
+  "id": "san14-candidate-0172",
+  "name": "邯郸淳",
+  "kind": "level",
+  "w": 3,
+  "i": 66,
+  "a": 5,
+  "t": 289
+ },
+ {
+  "id": "san14-candidate-0617",
+  "name": "张纮",
+  "kind": "front",
+  "w": 22,
+  "i": 86,
+  "a": 24,
+  "t": 690
+ },
+ {
+  "id": "san14-candidate-0960",
+  "name": "刘放",
+  "kind": "level",
+  "w": 15,
+  "i": 80,
+  "a": 20,
+  "t": 586
+ },
+ {
+  "id": "san14-candidate-0318",
+  "name": "蔡琰",
+  "kind": "front",
+  "w": 11,
+  "i": 76,
+  "a": 12,
+  "t": 14
+ },
+ {
+  "id": "san14-candidate-0688",
+  "name": "陈琳",
+  "kind": "low",
+  "w": 9,
+  "i": 74,
+  "a": 9,
+  "t": 131
+ },
+ {
+  "id": "san14-candidate-0523",
+  "name": "曹冲",
+  "kind": "low",
+  "w": 14,
+  "i": 80,
+  "a": 21,
+  "t": 575
+ },
+ {
+  "id": "san14-candidate-0559",
+  "name": "孙资",
+  "kind": "level",
+  "w": 13,
+  "i": 79,
+  "a": 22,
+  "t": 880
+ },
+ {
+  "id": "san14-candidate-0907",
+  "name": "李儒",
+  "kind": "low",
+  "w": 26,
+  "i": 93,
+  "a": 61,
+  "t": 994
+ },
+ {
+  "id": "san14-candidate-0235",
+  "name": "严畯",
+  "kind": "front",
+  "w": 2,
+  "i": 70,
+  "a": 13,
+  "t": 570
+ },
+ {
+  "id": "san14-candidate-0180",
+  "name": "桓范",
+  "kind": "low",
+  "w": 11,
+  "i": 80,
+  "a": 20,
+  "t": 861
+ },
+ {
+  "id": "san14-candidate-0994",
+  "name": "娄圭",
+  "kind": "level",
+  "w": 13,
+  "i": 83,
+  "a": 52,
+  "t": 290
+ },
+ {
+  "id": "san14-candidate-0335",
+  "name": "是仪",
+  "kind": "level",
+  "w": 11,
+  "i": 81,
+  "a": 27,
+  "t": 946
+ },
+ {
+  "id": "san14-candidate-0327",
+  "name": "蔡邕",
+  "kind": "front",
+  "w": 12,
+  "i": 86,
+  "a": 22,
+  "t": 726
+ },
+ {
+  "id": "san14-candidate-0053",
+  "name": "王粲",
+  "kind": "low",
+  "w": 3,
+  "i": 79,
+  "a": 6,
+  "t": 11
+ },
+ {
+  "id": "san14-candidate-0674",
+  "name": "陈珪",
+  "kind": "low",
+  "w": 5,
+  "i": 82,
+  "a": 15,
+  "t": 285
+ },
+ {
+  "id": "san14-candidate-0192",
+  "name": "戏志才",
+  "kind": "level",
+  "w": 7,
+  "i": 85,
+  "a": 33,
+  "t": 2
+ },
+ {
+  "id": "san14-candidate-0866",
+  "name": "杨修",
+  "kind": "level",
+  "w": 4,
+  "i": 83,
+  "a": 10,
+  "t": 644
+ },
+ {
+  "id": "san14-candidate-0631",
+  "name": "张昭",
+  "kind": "front",
+  "w": 3,
+  "i": 84,
+  "a": 33,
+  "t": 898
+ },
+ {
+  "id": "san14-candidate-0632",
+  "name": "张松",
+  "kind": "level",
+  "w": 6,
+  "i": 88,
+  "a": 15,
+  "t": 152
+ },
+ {
+  "id": "san14-candidate-0521",
+  "name": "曹操",
+  "kind": "front",
+  "w": 72,
+  "i": 91,
+  "a": 98,
+  "t": 180
+ },
+ {
+  "id": "san14-candidate-0952",
+  "name": "刘备",
+  "kind": "front",
+  "w": 73,
+  "i": 74,
+  "a": 76,
+  "t": 320
+ },
+ {
+  "id": "san14-candidate-0553",
+  "name": "孙权",
+  "kind": "up",
+  "w": 67,
+  "i": 80,
+  "a": 76,
+  "t": 956
+ },
+ {
+  "id": "san14-candidate-0132",
+  "name": "何进",
+  "kind": "front",
+  "w": 39,
+  "i": 6,
+  "a": 40,
+  "t": 82
+ },
+ {
+  "id": "san14-candidate-0607",
+  "name": "张角",
+  "kind": "up",
+  "w": 25,
+  "i": 86,
+  "a": 89,
+  "t": 956
+ },
+ {
+  "id": "san14-candidate-0551",
+  "name": "孙坚",
+  "kind": "up",
+  "w": 90,
+  "i": 77,
+  "a": 94,
+  "t": 256
+ },
+ {
+  "id": "san14-candidate-0736",
+  "name": "董卓",
+  "kind": "up",
+  "w": 85,
+  "i": 69,
+  "a": 85,
+  "t": 920
+ },
+ {
+  "id": "san14-candidate-0266",
+  "name": "公孙瓒",
+  "kind": "up",
+  "w": 83,
+  "i": 71,
+  "a": 84,
+  "t": 841
+ },
+ {
+  "id": "san14-candidate-0771",
+  "name": "马腾",
+  "kind": "up",
+  "w": 80,
+  "i": 51,
+  "a": 82,
+  "t": 734
+ },
+ {
+  "id": "san14-candidate-0925",
+  "name": "刘焉",
+  "kind": "level",
+  "w": 38,
+  "i": 79,
+  "a": 54,
+  "t": 788
+ },
+ {
+  "id": "san14-candidate-0694",
+  "name": "丁原",
+  "kind": "front",
+  "w": 76,
+  "i": 37,
+  "a": 71,
+  "t": 94
+ },
+ {
+  "id": "san14-candidate-0341",
+  "name": "士燮",
+  "kind": "front",
+  "w": 31,
+  "i": 78,
+  "a": 53,
+  "t": 89
+ },
+ {
+  "id": "historical-song-jian",
+  "name": "宋建",
+  "kind": "front",
+  "w": 68,
+  "i": 62,
+  "a": 60,
+  "t": 941
+ },
+ {
+  "id": "historical-bian-zhang",
+  "name": "边章",
+  "kind": "level",
+  "w": 70,
+  "i": 75,
+  "a": 60,
+  "t": 544
+ },
+ {
+  "id": "historical-goguryeo-gogukcheon",
+  "name": "男武",
+  "kind": "level",
+  "w": 69,
+  "i": 78,
+  "a": 60,
+  "t": 500
+ },
+ {
+  "id": "san14-candidate-0201",
+  "name": "丘力居",
+  "kind": "level",
+  "w": 69,
+  "i": 56,
+  "a": 80,
+  "t": 328
+ },
+ {
+  "id": "san14-candidate-0932",
+  "name": "刘虞",
+  "kind": "front",
+  "w": 33,
+  "i": 69,
+  "a": 55,
+  "t": 931
+ },
+ {
+  "id": "san14-candidate-0166",
+  "name": "韩遂",
+  "kind": "level",
+  "w": 72,
+  "i": 77,
+  "a": 82,
+  "t": 840
+ },
+ {
+  "id": "san14-candidate-0628",
+  "name": "张纯",
+  "kind": "level",
+  "w": 77,
+  "i": 56,
+  "a": 71,
+  "t": 532
+ },
+ {
+  "id": "san14-candidate-0035",
+  "name": "袁绍",
+  "kind": "front",
+  "w": 69,
+  "i": 70,
+  "a": 81,
+  "t": 893
+ },
+ {
+  "id": "san14-candidate-0032",
+  "name": "袁术",
+  "kind": "front",
+  "w": 65,
+  "i": 68,
+  "a": 44,
+  "t": 962
+ },
+ {
+  "id": "san14-candidate-0953",
+  "name": "刘表",
+  "kind": "level",
+  "w": 31,
+  "i": 71,
+  "a": 48,
+  "t": 987
+ },
+ {
+  "id": "san14-candidate-0724",
+  "name": "陶谦",
+  "kind": "front",
+  "w": 33,
+  "i": 63,
+  "a": 51,
+  "t": 637
+ },
+ {
+  "id": "san14-candidate-0182",
+  "name": "韩馥",
+  "kind": "front",
+  "w": 3,
+  "i": 27,
+  "a": 18,
+  "t": 497
+ },
+ {
+  "id": "san14-candidate-0947",
+  "name": "刘岱",
+  "kind": "front",
+  "w": 65,
+  "i": 34,
+  "a": 53,
+  "t": 965
+ },
+ {
+  "id": "san14-candidate-0661",
+  "name": "张杨",
+  "kind": "front",
+  "w": 70,
+  "i": 67,
+  "a": 72,
+  "t": 474
+ },
+ {
+  "id": "san14-candidate-0280",
+  "name": "孔融",
+  "kind": "front",
+  "w": 5,
+  "i": 72,
+  "a": 30,
+  "t": 117
+ },
+ {
+  "id": "san14-candidate-0268",
+  "name": "公孙度",
+  "kind": "front",
+  "w": 71,
+  "i": 68,
+  "a": 67,
+  "t": 931
+ },
+ {
+  "id": "san14-candidate-0647",
+  "name": "张超",
+  "kind": "level",
+  "w": 56,
+  "i": 62,
+  "a": 65,
+  "t": 704
+ },
+ {
+  "id": "san14-candidate-0270",
+  "name": "孔伷",
+  "kind": "level",
+  "w": 16,
+  "i": 67,
+  "a": 26,
+  "t": 212
+ },
+ {
+  "id": "san14-candidate-0209",
+  "name": "桥瑁",
+  "kind": "front",
+  "w": 45,
+  "i": 69,
+  "a": 56,
+  "t": 91
+ },
+ {
+  "id": "san14-candidate-0047",
+  "name": "王匡",
+  "kind": "front",
+  "w": 57,
+  "i": 61,
+  "a": 65,
+  "t": 855
+ },
+ {
+  "id": "san14-candidate-0024",
+  "name": "袁遗",
+  "kind": "front",
+  "w": 39,
+  "i": 73,
+  "a": 57,
+  "t": 726
+ },
+ {
+  "id": "san14-candidate-0826",
+  "name": "鲍信",
+  "kind": "front",
+  "w": 67,
+  "i": 81,
+  "a": 77,
+  "t": 779
+ },
+ {
+  "id": "san14-candidate-0653",
+  "name": "张邈",
+  "kind": "front",
+  "w": 52,
+  "i": 70,
+  "a": 53,
+  "t": 447
+ },
+ {
+  "id": "san14-candidate-0938",
+  "name": "刘璋",
+  "kind": "front",
+  "w": 5,
+  "i": 9,
+  "a": 18,
+  "t": 937
+ },
+ {
+  "id": "san14-candidate-0987",
+  "name": "吕布",
+  "kind": "up",
+  "w": 99,
+  "i": 26,
+  "a": 95,
+  "t": 633
+ },
+ {
+  "id": "san14-candidate-0893",
+  "name": "李傕",
+  "kind": "front",
+  "w": 72,
+  "i": 23,
+  "a": 69,
+  "t": 517
+ },
+ {
+  "id": "san14-candidate-0963",
+  "name": "刘繇",
+  "kind": "front",
+  "w": 66,
+  "i": 47,
+  "a": 65,
+  "t": 878
+ },
+ {
+  "id": "san14-candidate-0666",
+  "name": "张鲁",
+  "kind": "front",
+  "w": 26,
+  "i": 73,
+  "a": 51,
+  "t": 666
+ },
+ {
+  "id": "san14-candidate-0080",
+  "name": "王朗",
+  "kind": "front",
+  "w": 35,
+  "i": 79,
+  "a": 47,
+  "t": 163
+ },
+ {
+  "id": "san14-candidate-0211",
+  "name": "许贡",
+  "kind": "front",
+  "w": 65,
+  "i": 63,
+  "a": 44,
+  "t": 102
+ },
+ {
+  "id": "san14-candidate-0638",
+  "name": "张济",
+  "kind": "front",
+  "w": 66,
+  "i": 55,
+  "a": 70,
+  "t": 302
+ },
+ {
+  "id": "san14-candidate-0740",
+  "name": "蹋顿",
+  "kind": "front",
+  "w": 81,
+  "i": 52,
+  "a": 82,
+  "t": 617
+ },
+ {
+  "id": "san14-candidate-0557",
+  "name": "孙策",
+  "kind": "level",
+  "w": 92,
+  "i": 69,
+  "a": 93,
+  "t": 693
+ },
+ {
+  "id": "san14-candidate-0091",
+  "name": "华歆",
+  "kind": "front",
+  "w": 33,
+  "i": 82,
+  "a": 25,
+  "t": 871
+ },
+ {
+  "id": "san14-candidate-0525",
+  "name": "臧霸",
+  "kind": "level",
+  "w": 75,
+  "i": 53,
+  "a": 76,
+  "t": 904
+ },
+ {
+  "id": "san14-candidate-0625",
+  "name": "张绣",
+  "kind": "front",
+  "w": 73,
+  "i": 62,
+  "a": 80,
+  "t": 194
+ },
+ {
+  "id": "historical-goguryeo-sansang",
+  "name": "延优",
+  "kind": "front",
+  "w": 67,
+  "i": 75,
+  "a": 60,
+  "t": 151
+ },
+ {
+  "id": "san14-candidate-0034",
+  "name": "袁尚",
+  "kind": "front",
+  "w": 72,
+  "i": 42,
+  "a": 63,
+  "t": 911
+ },
+ {
+  "id": "san14-candidate-0037",
+  "name": "袁谭",
+  "kind": "front",
+  "w": 69,
+  "i": 30,
+  "a": 60,
+  "t": 226
+ },
+ {
+  "id": "san14-candidate-0029",
+  "name": "袁熙",
+  "kind": "front",
+  "w": 51,
+  "i": 68,
+  "a": 66,
+  "t": 990
+ },
+ {
+  "id": "san14-candidate-0248",
+  "name": "高干",
+  "kind": "front",
+  "w": 59,
+  "i": 53,
+  "a": 74,
+  "t": 50
+ },
+ {
+  "id": "san14-candidate-0996",
+  "name": "楼班",
+  "kind": "front",
+  "w": 75,
+  "i": 39,
+  "a": 65,
+  "t": 242
+ },
+ {
+  "id": "san14-candidate-0264",
+  "name": "公孙康",
+  "kind": "level",
+  "w": 66,
+  "i": 65,
+  "a": 73,
+  "t": 872
+ },
+ {
+  "id": "san14-candidate-0285",
+  "name": "吴巨",
+  "kind": "front",
+  "w": 62,
+  "i": 26,
+  "a": 49,
+  "t": 445
+ },
+ {
+  "id": "san14-candidate-0769",
+  "name": "马超",
+  "kind": "up",
+  "w": 96,
+  "i": 44,
+  "a": 90,
+  "t": 231
+ },
+ {
+  "id": "san14-candidate-0158",
+  "name": "韩玄",
+  "kind": "front",
+  "w": 33,
+  "i": 7,
+  "a": 22,
+  "t": 875
+ },
+ {
+  "id": "san14-candidate-0223",
+  "name": "金旋",
+  "kind": "front",
+  "w": 68,
+  "i": 13,
+  "a": 52,
+  "t": 334
+ },
+ {
+  "id": "san14-candidate-0654",
+  "name": "赵范",
+  "kind": "front",
+  "w": 21,
+  "i": 32,
+  "a": 28,
+  "t": 93
+ },
+ {
+  "id": "san14-candidate-0949",
+  "name": "刘度",
+  "kind": "level",
+  "w": 23,
+  "i": 26,
+  "a": 25,
+  "t": 672
+ },
+ {
+  "id": "san14-candidate-0526",
+  "name": "曹丕",
+  "kind": "level",
+  "w": 71,
+  "i": 83,
+  "a": 70,
+  "t": 91
+ },
+ {
+  "id": "san14-candidate-0515",
+  "name": "曹彰",
+  "kind": "level",
+  "w": 90,
+  "i": 40,
+  "a": 83,
+  "t": 452
+ },
+ {
+  "id": "san14-candidate-0263",
+  "name": "公孙恭",
+  "kind": "front",
+  "w": 17,
+  "i": 69,
+  "a": 40,
+  "t": 703
+ },
+ {
+  "id": "san14-candidate-0945",
+  "name": "刘禅",
+  "kind": "level",
+  "w": 5,
+  "i": 9,
+  "a": 3,
+  "t": 762
+ },
+ {
+  "id": "san14-candidate-0845",
+  "name": "孟获",
+  "kind": "up",
+  "w": 87,
+  "i": 42,
+  "a": 80,
+  "t": 929
+ },
+ {
+  "id": "san14-candidate-0501",
+  "name": "曹叡",
+  "kind": "level",
+  "w": 52,
+  "i": 82,
+  "a": 75,
+  "t": 864
+ },
+ {
+  "id": "san14-candidate-0262",
+  "name": "公孙渊",
+  "kind": "front",
+  "w": 70,
+  "i": 60,
+  "a": 66,
+  "t": 554
+ },
+ {
+  "id": "historical-goguryeo-dongcheon",
+  "name": "忧位居",
+  "kind": "front",
+  "w": 78,
+  "i": 66,
+  "a": 60,
+  "t": 142
+ },
+ {
+  "id": "san14-candidate-0529",
+  "name": "曹芳",
+  "kind": "front",
+  "w": 8,
+  "i": 28,
+  "a": 5,
+  "t": 89
+ },
+ {
+  "id": "historical-goguryeo-jungcheon",
+  "name": "然弗",
+  "kind": "front",
+  "w": 67,
+  "i": 73,
+  "a": 60,
+  "t": 842
+ },
+ {
+  "id": "san14-candidate-0503",
+  "name": "曹奂",
+  "kind": "front",
+  "w": 18,
+  "i": 30,
+  "a": 15,
+  "t": 282
+ },
+ {
+  "id": "san14-candidate-0548",
+  "name": "孙休",
+  "kind": "front",
+  "w": 39,
+  "i": 78,
+  "a": 57,
+  "t": 983
+ },
+ {
+  "id": "historical-lu-xing",
+  "name": "吕兴",
+  "kind": "front",
+  "w": 54,
+  "i": 65,
+  "a": 60,
+  "t": 423
+ },
+ {
+  "id": "san14-candidate-0345",
+  "name": "司马炎",
+  "kind": "front",
+  "w": 59,
+  "i": 76,
+  "a": 69,
+  "t": 243
+ },
+ {
+  "id": "san14-candidate-0554",
+  "name": "孙皓",
+  "kind": "front",
+  "w": 28,
+  "i": 31,
+  "a": 13,
+  "t": 529
+ },
+ {
+  "id": "san14-candidate-0106",
+  "name": "郭马",
+  "kind": "front",
+  "w": 71,
+  "i": 47,
+  "a": 68,
+  "t": 51
+ },
+ {
+  "id": "world-yueban-chief",
+  "name": "悅般國主",
+  "kind": "front",
+  "w": 72,
+  "i": 66,
+  "a": 57,
+  "t": 893
+ },
+ {
+  "id": "world-wusun-chief",
+  "name": "烏孫主",
+  "kind": "level",
+  "w": 61,
+  "i": 74,
+  "a": 56,
+  "t": 144
+ },
+ {
+  "id": "world-cheshi-chief",
+  "name": "車師後部主",
+  "kind": "front",
+  "w": 64,
+  "i": 65,
+  "a": 61,
+  "t": 254
+ },
+ {
+  "id": "world-shule-chief",
+  "name": "疏勒國主",
+  "kind": "level",
+  "w": 59,
+  "i": 63,
+  "a": 70,
+  "t": 884
+ },
+ {
+  "id": "world-qiuci-chief",
+  "name": "龜茲國主",
+  "kind": "front",
+  "w": 57,
+  "i": 62,
+  "a": 50,
+  "t": 110
+ },
+ {
+  "id": "world-yanqi-chief",
+  "name": "焉耆國主",
+  "kind": "front",
+  "w": 67,
+  "i": 63,
+  "a": 69,
+  "t": 511
+ },
+ {
+  "id": "world-xiyu-chief",
+  "name": "西域長史府主",
+  "kind": "front",
+  "w": 73,
+  "i": 84,
+  "a": 66,
+  "t": 381
+ },
+ {
+  "id": "world-yutian-chief",
+  "name": "于闐國主",
+  "kind": "front",
+  "w": 61,
+  "i": 72,
+  "a": 60,
+  "t": 206
+ },
+ {
+  "id": "world-wucha-chief",
+  "name": "烏秅主",
+  "kind": "front",
+  "w": 61,
+  "i": 79,
+  "a": 75,
+  "t": 918
+ },
+ {
+  "id": "world-shanshan-chief",
+  "name": "鄯善國主",
+  "kind": "front",
+  "w": 78,
+  "i": 77,
+  "a": 69,
+  "t": 807
+ },
+ {
+  "id": "world-gaya-chief",
+  "name": "狗邪韓國主",
+  "kind": "front",
+  "w": 76,
+  "i": 61,
+  "a": 63,
+  "t": 211
+ },
+ {
+  "id": "world-tsushima-chief",
+  "name": "對馬國主",
+  "kind": "front",
+  "w": 77,
+  "i": 83,
+  "a": 68,
+  "t": 339
+ },
+ {
+  "id": "world-iki-chief",
+  "name": "一支國主",
+  "kind": "level",
+  "w": 59,
+  "i": 70,
+  "a": 58,
+  "t": 104
+ },
+ {
+  "id": "world-matsura-chief",
+  "name": "末盧國主",
+  "kind": "level",
+  "w": 69,
+  "i": 69,
+  "a": 66,
+  "t": 580
+ },
+ {
+  "id": "world-ito-chief",
+  "name": "伊都國主",
+  "kind": "front",
+  "w": 76,
+  "i": 82,
+  "a": 61,
+  "t": 321
+ },
+ {
+  "id": "world-na-chief",
+  "name": "奴國主",
+  "kind": "front",
+  "w": 62,
+  "i": 81,
+  "a": 64,
+  "t": 427
+ },
+ {
+  "id": "world-fumi-chief",
+  "name": "不彌國主",
+  "kind": "front",
+  "w": 64,
+  "i": 76,
+  "a": 75,
+  "t": 943
+ },
+ {
+  "id": "world-yamatai-chief",
+  "name": "邪馬臺國主",
+  "kind": "front",
+  "w": 55,
+  "i": 62,
+  "a": 53,
+  "t": 407
+ },
+ {
+  "id": "world-kuna-chief",
+  "name": "狗奴國主",
+  "kind": "level",
+  "w": 56,
+  "i": 72,
+  "a": 72,
+  "t": 456
+ },
+ {
+  "id": "world-toma-chief",
+  "name": "投馬國主",
+  "kind": "front",
+  "w": 60,
+  "i": 85,
+  "a": 54,
+  "t": 215
+ },
+ {
+  "id": "world-funan-chief",
+  "name": "扶南主",
+  "kind": "front",
+  "w": 76,
+  "i": 66,
+  "a": 57,
+  "t": 490
+ },
+ {
+  "id": "world-linyi-chief",
+  "name": "林邑主",
+  "kind": "level",
+  "w": 71,
+  "i": 84,
+  "a": 61,
+  "t": 712
+ },
+ {
+  "id": "world-shan-chief",
+  "name": "撣國主",
+  "kind": "front",
+  "w": 74,
+  "i": 62,
+  "a": 67,
+  "t": 291
+ },
+ {
+  "id": "world-pyu-chief",
+  "name": "毗濕奴城主",
+  "kind": "front",
+  "w": 66,
+  "i": 83,
+  "a": 79,
+  "t": 953
+ },
+ {
+  "id": "world-jinlin-chief",
+  "name": "金鄰主",
+  "kind": "front",
+  "w": 71,
+  "i": 61,
+  "a": 73,
+  "t": 69
+ },
+ {
+  "id": "world-dunxun-chief",
+  "name": "頓遜主",
+  "kind": "front",
+  "w": 79,
+  "i": 70,
+  "a": 65,
+  "t": 934
+ },
+ {
+  "id": "world-panpan-chief",
+  "name": "盤盤主",
+  "kind": "level",
+  "w": 72,
+  "i": 78,
+  "a": 62,
+  "t": 768
+ },
+ {
+  "id": "world-langyaxiu-chief",
+  "name": "狼牙脩主",
+  "kind": "front",
+  "w": 76,
+  "i": 65,
+  "a": 74,
+  "t": 1
+ },
+ {
+  "id": "world-yediao-chief",
+  "name": "葉調主",
+  "kind": "level",
+  "w": 63,
+  "i": 63,
+  "a": 65,
+  "t": 896
+ },
+ {
+  "id": "world-sidiao-chief",
+  "name": "斯調主",
+  "kind": "front",
+  "w": 65,
+  "i": 63,
+  "a": 57,
+  "t": 214
+ },
+ {
+  "id": "world-taxila-chief",
+  "name": "呾叉始羅主",
+  "kind": "front",
+  "w": 72,
+  "i": 68,
+  "a": 55,
+  "t": 210
+ },
+ {
+  "id": "world-tamralipti-chief",
+  "name": "耽摩栗底主",
+  "kind": "front",
+  "w": 81,
+  "i": 64,
+  "a": 53,
+  "t": 247
+ },
+ {
+  "id": "world-madurai-chief",
+  "name": "馬杜賴主",
+  "kind": "front",
+  "w": 68,
+  "i": 64,
+  "a": 50,
+  "t": 929
+ },
+ {
+  "id": "world-anuradhapura-chief",
+  "name": "阿努拉德普勒主",
+  "kind": "front",
+  "w": 56,
+  "i": 64,
+  "a": 62,
+  "t": 77
+ },
+ {
+  "id": "world-danhan-chief",
+  "name": "彈汗山主",
+  "kind": "level",
+  "w": 61,
+  "i": 81,
+  "a": 79,
+  "t": 432
+ },
+ {
+  "id": "world-buyeo-chief",
+  "name": "夫餘主",
+  "kind": "level",
+  "w": 74,
+  "i": 61,
+  "a": 58,
+  "t": 216
+ },
+ {
+  "id": "world-yilou-chief",
+  "name": "挹婁主",
+  "kind": "front",
+  "w": 57,
+  "i": 63,
+  "a": 50,
+  "t": 502
+ },
+ {
+  "id": "world-okjeo-chief",
+  "name": "東沃沮主",
+  "kind": "front",
+  "w": 56,
+  "i": 82,
+  "a": 75,
+  "t": 335
+ },
+ {
+  "id": "world-dongye-chief",
+  "name": "東濊主",
+  "kind": "front",
+  "w": 60,
+  "i": 80,
+  "a": 53,
+  "t": 673
+ },
+ {
+  "id": "world-baekje-chief",
+  "name": "伯濟國主",
+  "kind": "front",
+  "w": 74,
+  "i": 62,
+  "a": 51,
+  "t": 159
+ },
+ {
+  "id": "world-mokji-chief",
+  "name": "目支國主",
+  "kind": "level",
+  "w": 75,
+  "i": 61,
+  "a": 68,
+  "t": 404
+ },
+ {
+  "id": "world-saro-chief",
+  "name": "斯盧國主",
+  "kind": "front",
+  "w": 80,
+  "i": 79,
+  "a": 59,
+  "t": 233
+ },
+ {
+  "id": "world-huangzhong-chief",
+  "name": "湟中羌主",
+  "kind": "front",
+  "w": 67,
+  "i": 82,
+  "a": 79,
+  "t": 661
+ },
+ {
+  "id": "world-liangshao-chief",
+  "name": "梁燒羌主",
+  "kind": "level",
+  "w": 55,
+  "i": 64,
+  "a": 67,
+  "t": 476
+ },
+ {
+  "id": "world-zhangzhung-chief",
+  "name": "象雄主",
+  "kind": "front",
+  "w": 81,
+  "i": 80,
+  "a": 56,
+  "t": 613
+ },
+ {
+  "id": "san14-candidate-0521",
+  "name": "曹操",
+  "kind": "front",
+  "w": 72,
+  "i": 91,
+  "a": 98,
+  "t": 180
+ },
+ {
+  "id": "san14-candidate-0952",
+  "name": "刘备",
+  "kind": "front",
+  "w": 73,
+  "i": 74,
+  "a": 76,
+  "t": 320
+ },
+ {
+  "id": "san14-candidate-0553",
+  "name": "孙权",
+  "kind": "up",
+  "w": 67,
+  "i": 80,
+  "a": 76,
+  "t": 956
+ },
+ {
+  "id": "san14-candidate-0032",
+  "name": "袁术",
+  "kind": "front",
+  "w": 65,
+  "i": 68,
+  "a": 44,
+  "t": 962
+ }
+]

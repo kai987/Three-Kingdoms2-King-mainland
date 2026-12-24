@@ -401,16 +401,18 @@ const watchdog=setTimeout(()=>{console.error('Battle scene playback did not reso
   const malformed=clone(first.after.presentation);mutate(malformed);assert.equal(standalone.receiptScenes(malformed,bid,revision).length,0,'Malformed receipt must be ignored');
  }
  // The canvas HUD must clip the same source once without stretching heads.
- {
+ for(const mirror of [false,true]){
   const env=environment(),path='/assets/officers/sample.webp';
   const portraits={personId:()=>1,asset:(id,size)=>{
-   assert.equal(size,'battle');return {path,width:200,height:200,crop:[.15,.07,.7]};
+   assert.equal(size,'battle');return {path,width:200,height:200,crop:[.15,.07,.7],mirror};
   }};
   const scene=env.api.create({portraits});
   scene.mount(env.host,first.after);await scene.load();
   const faces=env.draws.filter(d=>d.src===path);
   assert(faces.length>0);
-  for(const {args} of faces){
+  for(const {args,matrix} of faces){
+   assert.equal(matrix[0]<0,mirror);
+   assert.equal(matrix[4],mirror?(2*args[4]+32)*Math.abs(matrix[0]):0);
    assert.deepEqual(args.slice(0,4).map(Math.round),[44,14,112,140]);
    assert.deepEqual(args.slice(-2),[32,40]);
   }

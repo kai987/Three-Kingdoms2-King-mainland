@@ -439,6 +439,7 @@
     // Same normalized viewport as CSS object-fit:cover in the 4:5 officer frame.
     const [left,top,span]=asset.crop,side=asset.width*span;
     ctx.save();ctx.imageSmoothingEnabled=true;
+    if(asset.mirror){ctx.translate(2*x+32,0);ctx.scale(-1,1);}
     ctx.drawImage(image,asset.width*left+side*.1,asset.height*top,side*.8,side,x,y,32,40);
     ctx.restore();
    }else if(image)blit(image,x,y,32,40);

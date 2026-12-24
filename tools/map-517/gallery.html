@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>武将绘像志 · Map 5.17</title>
+<link rel="stylesheet" href="/portraits.css">
+<style>
+*{box-sizing:border-box}
+body{background:#0e211f;color:#f7efd9;font:15px/1.6 system-ui,"PingFang SC",sans-serif;margin:0 auto;padding:24px;max-width:1200px}
+header{color:#eac387;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center;font-size:13px;border-top:2px solid #be9a52;padding-top:14px}
+a{color:inherit}h1,h2,strong{font-family:"Songti SC",serif}h1{font-size:32px;margin:6px 0}p{color:#bad0c2;margin:0 0 16px}
+button,input,select{background:#193731;color:inherit;border:1px solid #547268;font:inherit;border-radius:5px;padding:6px 12px;min-width:0}
+button,select{cursor:pointer}
+button:hover,button:focus,select:hover,input:focus{outline:1px solid #eac387}
+button[aria-pressed=true]{background:#edcd93;color:#162d29}
+button:disabled{opacity:.45;cursor:default}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+nav span{margin-left:auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+article{padding:13px;background:#193430;border:1px solid #455d51;border-radius:6px}
+strong{font-size:19px}
+article small{float:right;color:#edcd93;font-size:14px}
+section{display:flex;margin:12px auto;justify-content:center;align-items:center;gap:6px}
+figure{margin:0;flex:1;text-align:center;min-width:0}figcaption{color:#b3cabe;font-size:12px;margin-top:4px}
+body article .portrait-frame{width:76px;height:95px;border:1px solid #a78651}
+.full,.prior{width:100%;aspect-ratio:1;display:block;border-radius:3px}
+.full.flip{transform:scaleX(-1)}
+#count{font-size:13px;color:#eac387}
+#matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#matrix button{text-align:left;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:14px}
+#matrix b{font-weight:500;font-variant-numeric:tabular-nums}
+#matrix em{font-style:normal;opacity:.72}
+@media(max-width:630px){body{padding:12px}#matrix button{font-size:12px;padding:5px}nav span{margin:0}input{max-width:100%}}
+
+article{cursor:zoom-in}article:focus-visible{outline:2px solid #edcd93}
+dialog{color:inherit;background:#102925;border:1px solid #b49760;border-radius:8px;padding:16px;width:min(960px,96vw)}
+dialog::backdrop{background:#020b0ac9}dialog h2{margin:0}dialog button{float:right}
+dialog section{align-items:center;gap:12px}dialog .portrait-frame{width:min(19vw,224px);height:min(23.75vw,280px)}
+dialog figure:last-child{flex:.8}dialog figcaption{font-size:15px}
+@media(max-width:580px){dialog section{display:grid;grid-template-columns:1fr 1fr}dialog figure:last-child{grid-column:1/-1}dialog .portrait-frame{width:34vw;height:42.5vw}}
+</style>
+<header>三国 · MAP 5.17 <a href="http://127.0.0.1:8989/Three-Kingdoms2-King-mainland/?full=1#red-fleet">进入游戏 ↗</a></header>
+<h1>武将绘像志</h1>
+<p>按画面左右统计 1,220 人的常服。点选方向筛选，点图放大对照。帝服另列，左右与俯仰均以 10° 为界。</p>
+<div id="matrix"></div>
+<nav><input id="search" type="search" placeholder="查找姓名或编号" aria-label="查找姓名或编号"><select id="scope" aria-label="服饰"><option>常服</option><option>帝服</option><option>全部</option></select><button id="clear">全部方向</button><span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></nav>
+<main id="grid"></main><dialog id="detail" aria-labelledby="title"><form method="dialog"><button>关闭</button></form><h2 id="title"></h2><div id="zoom"></div></dialog>
+<script src="/court-rulers.js"></script><script src="/officer-paintings.js"></script><script src="/portraits.js"></script>
+<script>
+const $=s=>document.getElementById(s),names=['左上','正上','右上','向左','正面','向右','左下','正下','右下'];
+const faces=GamePortraits;
+let selected=-1,page=0,rows=[];
+const favorite='曹操 刘备 孙权 关羽 张飞 赵云 诸葛亮 庞统 吕布 马超 周瑜 司马懿 袁术 夏侯惇 贾诩 郭嘉'.split(' ');
+const order=r=>favorite.includes(r.name)?favorite.indexOf(r.name):r.num+100;
+function render(){
+ const pool=rows.filter(r=>$('scope').selectedIndex===2||Number(r.num>=1220)===$('scope').selectedIndex);
+ $('matrix').innerHTML=names.map((name,i)=>{
+  const n=pool.filter(r=>r.zone===i).length;
+  return '<button aria-pressed="'+(selected===i)+'"><span>'+name+'</span><b>'+n+' <em> · '+(100*n/pool.length).toFixed(1)+'%</em></b></button>';
+ }).join('');
+ Array.from($('matrix').children).forEach((button,i)=>button.onclick=()=>{selected=selected===i?-1:i;page=0;render()});
+ const term=$('search').value.trim().toLowerCase();
+ const found=pool.filter(r=>(selected<0||r.zone===selected)&&(r.name+r.id).toLowerCase().includes(term));
+ const pages=Math.ceil(found.length/20);
+ $('count').textContent=found.length+' 人　'+(pages?page+1:0)+' / '+pages;
+ $('prev').disabled=!page;$('next').disabled=page+1>=pages;
+ $('grid').innerHTML=found.slice(page*20,page*20+20).map(r=>{
+  const id=r.id.split('@')[0],royal=r.num>=1220;
+  const art=faces.entry(id)[royal?'royal':'painting'];
+  return '<article tabindex="0" role="button"><small>'+names[r.old]+' → '+names[r.zone]+'</small><strong>'+r.name+(royal?' · 帝服':'')+'</strong><section>'+
+  '<figure><img class="prior" src="/old'+art.path+'" alt="原画"><figcaption>原画</figcaption></figure>'+
+  '<figure><img class="full '+(art.mirror?'flip':'')+'" src="'+art.path+'" alt="现画"><figcaption>现画</figcaption></figure>'+
+  '<figure>'+faces.html(id,r.name,{size:'roster',enthroned:royal})+'<figcaption>实机头像</figcaption></figure></section></article>'
+ }).join('')||'<p>没有符合条件的武将</p>';
+}
+function enlarge(e){
+ const card=e.target.closest('article');if(!card)return;
+ $('title').textContent=card.querySelector('strong').textContent+'　'+card.querySelector('small').textContent;
+ $('zoom').replaceChildren(card.querySelector('section').cloneNode(true));
+ $('detail').showModal();
+}
+$('grid').onclick=enlarge;
+$('grid').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge(e)}};
+$('clear').onclick=()=>{page=0;selected=-1;$('search').value='';render()};
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+$('scope').onchange=$('search').oninput=()=>{page=0;render()};
+fetch('/people').then(r=>r.json()).then(data=>{rows=data.sort((a,b)=>order(a)-order(b));render()});
+</script></html>

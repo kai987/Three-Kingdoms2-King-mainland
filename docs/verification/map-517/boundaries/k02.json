@@ -1,0 +1,93 @@
+{
+ "key": "k02",
+ "sha": "68a2ff5a45e85d25b8883fd67da279e258e83451e5f021fdc782f0ce4a71930b",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   44,
+   38
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   35,
+   52
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1118,
+   "id": "san14-candidate-0032",
+   "side": 410,
+   "path": "build/m517/tiles/k02-1118.webp",
+   "hash": "3da7f45113d40cad5a70b0b8cffba4934b2fe39dae749f39c06fb3a7daede132"
+  },
+  {
+   "num": 1204,
+   "id": "world-sidiao-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k02-1204.webp",
+   "hash": "792e1c9390022ea079c1289af1c2da4f26963451d7735330d5791e072b391eaf"
+  },
+  {
+   "num": 1123,
+   "id": "san14-candidate-0661",
+   "side": 410,
+   "path": "build/m517/tiles/k02-1123.webp",
+   "hash": "6c8b240acad179a53e0c1f57c1c73f1101d700ea7789c18249243a888d6b8293"
+  },
+  {
+   "num": 1205,
+   "id": "world-taxila-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k02-1205.webp",
+   "hash": "166571e149ee4e69366647ba0ab8cc52168e5b21f43b73296f666afb991848f9"
+  },
+  {
+   "num": 1207,
+   "id": "world-madurai-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k02-1207.webp",
+   "hash": "40124b10507d516ab07b8a4bbd540373e99ee203480cd430137ef045529e1ed2"
+  },
+  {
+   "num": 1199,
+   "id": "world-jinlin-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k02-1199.webp",
+   "hash": "ab7d225b9dbdd2a9f0e11f065599d0add9f8cccf7d8125b8ec912e3db2ae86d4"
+  },
+  {
+   "num": 1195,
+   "id": "world-funan-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k02-1195.webp",
+   "hash": "6b267cf03206a2ae820024456a49b677ccf2405dd7d8f83424bb0bc49d2a111c"
+  },
+  {
+   "num": 1202,
+   "id": "world-langyaxiu-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k02-1202.webp",
+   "hash": "88bc8654ab4e33695b1f4b1f77e9696bc8502b1fb7c074f427fcee5c1848f99a"
+  },
+  {
+   "num": 1185,
+   "id": "world-gaya-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k02-1185.webp",
+   "hash": "061abfc98b5bdaa49b41be1c106de8a148a1f3061099b77836b955e054344d29"
+  }
+ ]
+}
