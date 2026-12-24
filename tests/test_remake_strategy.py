@@ -50,6 +50,23 @@ class Council(unittest.TestCase):
         self.order('build',captain=999,hull='tower')
         self.order('sail',mission='blockade',route='nanjun:jiangxia:river')
 
+    def test_one_way_water_and_shared_monthly_routes(self):
+        self.order('build',captain=999,hull='tower')
+        self.order('workshop')
+        state=self.game.state
+        before=self.game.export_save()
+        river=dict(strategy.lanes(self.game,state)['nanjun:jiangxia:river'],one_way=True)
+        with patch.object(self.game,'_known_routes',return_value=[river]):
+            self.assertNotIn('jiangxia',self.overview()['ports'])
+            with self.assertRaises(GameError):
+                self.order('sail',mission='blockade',route=river['id'])
+        self.assertEqual(before,self.game.export_save())
+        state.day=21
+        with patch.object(self.game,'_known_routes',wraps=self.game._known_routes) as roads:
+            strategy.settle(self.game,state)
+            self.assertEqual(roads.call_count,1)
+            self.assertEqual(self.pool['works']['jiangxia']['stock'],1)
+
     def test_port_and_revision(self):
         before=self.game.export_save()
         self.assertEqual(len(self.overview()['ports']['jiangxia']),6)
@@ -210,4 +227,60 @@ class Council(unittest.TestCase):
         self.assertEqual(command_books.remaining(self.game.state,'shu'),before-1)
         with self.assertRaises(GameError):
             self.order('recommend',actor=655,candidate=259)
+        self.resume()
+
+    def test_market_uses_current_graph_and_respects_revoked_access(self):
+        self.start('wei')
+        with patch.object(self.game,'_directional_neighbors',wraps=self.game._directional_neighbors) as graph:
+            with patch.object(route_network,'denied',return_value=frozenset()):
+                self.assertIn(['hejian',18],self.overview()['economy']['fanyang']['markets'])
+                self.assertEqual(graph.call_count,1)
+            ids={r['id'] for r in self.game._known_routes(self.game.state)
+                 if {r['from'],r['to']}=={'fanyang','hejian'}}
+            with patch.object(route_network,'denied',return_value=ids):
+                self.assertNotIn(['hejian',18],self.overview()['economy']['fanyang']['markets'])
+                self.assertEqual(graph.call_count,3)
+
+    def trade(self):
+        self.start('wei')
+        self.order('workshop','fanyang')
+        self.order('trade','fanyang',target='hejian')
+
+    def test_workshop_settles_month_once(self):
+        self.trade()
+        self.resume()
+        s=self.game.state
+        src,dst=s.cities['fanyang'],s.cities['hejian']
+        before=src.gold,dst.gold,src.grain
+        s.day=21
+        strategy.settle(self.game,s)
+        strategy.settle(self.game,s)
+        self.assertEqual((src.gold,dst.gold,src.grain),(before[0]+18,before[1]-18,before[2]-100))
+        self.assertEqual(self.pool['works']['fanyang']['stock'],0)
+        self.assertEqual([r['kind'] for r in self.pool['reports']],['sold','purchased_industry'])
+
+    def test_trade_blocked_and_no_duplicate_debit(self):
+        self.trade()
+        s=self.game.state
+        s.day=21
+        before=deepcopy(s.cities)
+        with patch.object(self.game,'_known_routes',return_value=[]) as graph:
+            strategy.settle(self.game,s)
+            self.assertEqual(graph.call_count,1)
+        self.assertEqual(self.pool['reports'][-1]['kind'],'closed')
+        self.assertEqual(before,s.cities)
+
+    def test_migration_conservation_and_rejection(self):
+        self.start('wei')
+        def population():
+            rows=self.game.state.extension['city_development']['cities']
+            return [rows[k]['population'] for k in ('fanyang','hejian')]
+        a,b=population()
+        self.order('migrate','fanyang',target='hejian',amount=500)
+        self.assertEqual(population(),[a-500,b+500])
+        save=self.game.export_save()
+        for target,n in [('jiangxia',100),('hejian',-100),('hejian',True)]:
+            with self.assertRaises(GameError):
+                self.order('migrate','fanyang',target=target,amount=n)
+        self.assertEqual(save,self.game.export_save())
         self.resume()

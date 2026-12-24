@@ -217,6 +217,35 @@
   }
  };
 
+ const goods={horses:['馬匹','馬'],iron:['鐵器','鉄器'],tools:['農具','農具'],timber:['木材','木材'],silk:['絲帛','絹'],tea:['茶葉','茶'],salt:['鹽','塩'],spice:['香料','香料']};
+ Object.assign(messages,{migrate:['遷入人口','移住者'],closed:['商路中斷，停產','通行止め・休業'],sold:['售貨收入','売上'],purchased_land:['農業提升','農業上昇'],purchased_industry:['產業提升','産業上昇']});
+ panels.market={
+  title:['商路','交易'],
+  render({game,id,t,city,catalog}){
+   const {product,markets}=catalog.council.economy[id];
+   const work=game.extension.strategy_council?.works?.[id],level=work?.level||0;
+   const local=markets.filter(([k])=>game.cities[k].owner===game.player);
+   const population=game.extension.city_development.cities[id].population;
+   const home=game.cities[id];
+   const upgrade=level<3?button('workshop',(level?t('擴建','増築'):t('設立','設立'))+' · '+150*(level+1)+t(' 金',' 金')):'';
+   const destination=work?.target?'<p>'+t('按月交貨','毎月納品')+' → '+escape(city(work.target))+'</p>'+button('close_trade',t('終止供貨','供給停止')):'';
+   return '<h3>'+escape(city(id))+' · '+t(...goods[product])+'</h3><div class="strategy-stats">'+
+    [[t('人口','人口'),population],[t('資金','資金'),home.gold],[t('工坊等級','工房等級'),level+'/3'],[t('貨存','在庫'),(work?.stock||0)+'/12']].map(
+     ([label,n])=>'<div><small>'+label+'</small><strong>'+n+'</strong></div>').join('')+'</div>'+
+    upgrade+'<p>'+t('月末每批用糧 100，收貨城保留 500 金，每批提高農業或產業 1。商路中斷則停產。','月末に一口につき糧100。購入側は金500を確保し、農業か産業が1上昇。通行止め時は休業。')+'</p>'+
+    destination+(markets.length?'<fieldset><legend>'+t('直達商路 · 同勢力或通商協定','直通交易・自勢力と通商相手')+'</legend>'+
+     select('market',markets.map(([k,price])=>[k,city(k)+' · '+price+t(' 金／批',' 金／口')]),work?.target)+
+     (level?button('trade',t('按月供貨','定期供給')):t('需先設立工坊','工房が必要'))+'</fieldset>':'<p>'+t('暫無通商路線','交易経路なし')+'</p>')+
+    (local.length?'<fieldset><legend>'+t('遷戶 · 每百人花費 10 金、100 糧','移住・百人につき金10、糧100')+'</legend>'+
+     select('move',local.map(([k])=>[k,city(k)]))+select('amount',[100,500,1000].map(n=>[n,n+t(' 人',' 人')]))+button('migrate',t('遷戶','移住'))+'</fieldset>':'');
+  },
+  order(ctx,action,host){
+   if(action==='trade')return {action,target:input(host,'market')};
+   if(action==='migrate')return {action,target:input(host,'move'),amount:+input(host,'amount')};
+   return {action};
+  }
+ };
+
  const military = root?.GameMapMilitary?.create();
  let serial = 0;
  async function open(api,id,tab='front') {

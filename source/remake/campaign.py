@@ -857,7 +857,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     occupation_budget.prune(candidate)
                     route_safety.reconcile(self,candidate)
                     if strategy.KEY in candidate.extension:
-                        from . import strategy_districts
+                        from . import strategy_districts, strategy_economy
+                        strategy_economy.synchronize(candidate,candidate.extension[strategy.KEY])
                         strategy_districts.synchronize(candidate, candidate.extension[strategy.KEY])
                 from .restore_routes import validating_load
                 with validating_load(self.catalog.data, candidate):
