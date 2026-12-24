@@ -87,8 +87,12 @@ def denied(game, state, owner, *, attacks=False, permitted=None):
     from .historical_campaigns import transit_owners
     data = game.catalog.data
     control = data.get('transit_control')
+    naval = frozenset()
+    if 'strategy_council' in state.extension:
+        from .strategy import closures
+        naval = closures(state, owner)
     if not control:
-        return frozenset()
+        return naval
     owners = {k: c.owner for k, c in state.cities.items()}
     if permitted is None:
         permitted = transit_owners(state, owner)
@@ -96,10 +100,10 @@ def denied(game, state, owner, *, attacks=False, permitted=None):
     phase = getattr(game, '_ai_routes', None)
     cache = phase[1] if phase is not None and phase[0] is data else None
     if cache is not None:
-        key = 'transit', owner, attacks, enemy, tuple(owners.items()), permitted
+        key = 'transit', owner, attacks, enemy, tuple(owners.items()), permitted, naval
         if key in cache:
             return cache[key]
-    closed = set()
+    closed = set(naval)
     for ident, (a, b, *via) in control.items():
         # A direct attack may enter only the target's own territory. For
         # ordinary movement even a friendly destination grants no exemption.

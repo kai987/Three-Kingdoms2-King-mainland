@@ -19,7 +19,7 @@ from . import seismic_field
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
-from . import history_arc
+from . import history_arc, strategy
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
 from . import civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
 from .campaign_expansion import ExpandedCampaign
@@ -620,6 +620,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 **({'weather': winter_weather.view(self, state)} if winter_weather.stage(state) else {}),
                                 'civil_staff': self._civil_staff_view(state),
                                 'payroll': payroll.rules(),
+                                'council': strategy.view(self, state),
                                 'diplomacy': diplomacy.view(self, state),
                                 'grain_recovery': (grain_relief.recovery_view(self, state, state.player)
                                                    if state and state.phase == 'city' and state.player in self.catalog.factions
@@ -785,6 +786,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                   ('siege_form','siege_orders','siege_step','siege_withdraw')},
                                'end_turn': self._end_turn, 'ai': self._ai, 'arrivals': self._arrivals,
                                'observe_turn': self._observe_turn,
+                               'strategy': lambda state,payload: strategy.execute(self,state,payload),
                                'diplomacy': lambda state, payload: diplomacy.execute(self, state, payload, state.player),
                                history_arc.COMMAND: lambda state,payload: history_arc.execute(self,state,payload),
                                three_visits.COMMAND: lambda state, payload: three_visits.execute(self, state, payload),
@@ -1148,6 +1150,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         """Commit one fixed ten-day turn and begin the next strategic phase."""
         from . import succession
 
+        strategy.settle(self, state)
         state.completed_ai_turns.append(state.turn)
         self._process_march_supply(state,through_turn=state.turn+1)
         state.day += 10

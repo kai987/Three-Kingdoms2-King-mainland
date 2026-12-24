@@ -1514,6 +1514,10 @@ class ExpandedCampaign:
         if 'lifespan' in x:
             if x['lifespan'] != 'none':raise ValueError('Invalid lifespan mode')
             fields.add('lifespan')
+        from . import strategy
+        if strategy.KEY in x:
+            fields.add(strategy.KEY)
+            strategy.validate(self, state)
         if not isinstance(x,dict) or set(x)!=fields:raise ValueError('expanded state fields')
         dated_events.validate_state(self,state)
         historical_campaigns.validate_state(self.catalog,state)

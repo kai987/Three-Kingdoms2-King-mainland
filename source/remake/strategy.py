@@ -1,0 +1,271 @@
+"""Optional council orders. Persistent data starts with the first accepted order."""
+from . import command_books, historical_campaigns, public_granary
+from .errors import GameError
+
+KEY = 'strategy_council'
+# build cost, fighting strength, grain capacity, upkeep, permitted water
+HULLS = {
+    'scout': (60, 3, 200, 12, 'river'),
+    'ram': (100, 6, 250, 20, 'river'),
+    'fighter': (145, 8, 400, 28, 'both'),
+    'tower': (220, 12, 500, 46, 'river'),
+    'barge': (95, 2, 2200, 16, 'both'),
+    'ocean': (180, 9, 1500, 32, 'sea'),
+}
+MISSIONS = ('escort', 'patrol', 'blockade')
+REPORTS = {'invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
+
+
+def check(condition):
+    if not condition:
+        raise GameError('操作参数无效。')
+
+
+def new_pool():
+    return dict(version=1, settled=0, fleets={}, reports=[])
+
+
+def report(state, pool, owner, city, kind, amount=0):
+    pool['reports'].append(dict(turn=state.turn, owner=owner, city=city, kind=kind, amount=amount))
+    del pool['reports'][:-60]
+
+
+def lanes(game, state):
+    return {r['id']: r for r in game._known_routes(state)
+            if r['mode'] in ('sea', 'river') and r['from'] in state.cities and r['to'] in state.cities}
+
+
+def other(route, home):
+    if route and home in (route['from'], route['to']):
+        return route['to'] if home == route['from'] else route['from']
+    return None
+
+
+def hostile(state, owner, enemy):
+    return enemy not in ('neutral', owner) and not historical_campaigns.attack_blocked(state, owner, enemy)
+
+
+def view(game, state):
+    if not state or state.phase != 'city' or state.player == 'observer':
+        return {}
+    ports = {}
+    for key, route in lanes(game, state).items():
+        for home in (route['from'], route['to']):
+            if state.cities[home].owner != state.player:
+                continue
+            target = other(route, home)
+            owner = state.cities[target].owner
+            ports.setdefault(home, []).append(dict(id=key, target=target, mode=route['mode'],
+                                                  hostile=hostile(state, state.player, owner)))
+    return dict(ports=ports, hulls=HULLS.copy())
+
+
+def check_keys(payload, *keys):
+    check(set(payload) == {'action', 'city', *keys})
+
+
+def fleet_order(game, state, home, pool, data):
+    action = data['action']
+    ships = pool['fleets']
+    f = ships.get(home.id)
+    if action == 'stand_down':
+        check_keys(data)
+        check(f and f['owner'] == home.owner)
+        if f['mission']:
+            f.update(blocked=False, mission='', route='', target='', enemy='', remaining=0)
+        else:
+            del ships[home.id]
+        return
+    routes = lanes(game, state)
+    if action == 'build':
+        check_keys(data, 'hull', 'captain')
+        ident, hull = data['captain'], data['hull']
+        check(not f and type(ident) is int and ident in home.roster.officer_ids
+              and ident not in game._march_ids(state) and state.officers[ident].alive
+              and isinstance(hull, str) and hull in HULLS)
+        cost, _, _, _, mode = HULLS[hull]
+        check(home.gold >= cost and any(other(r, home.id) and mode in (r['mode'], 'both') for r in routes.values()))
+        command_books.spend(state, home, 'strategy')
+        home.gold -= cost
+        ships[home.id] = dict(owner=home.owner, captain=ident, hull=hull, hp=100,
+                              blocked=False, mission='', route='', target='', enemy='', remaining=0)
+        return
+    check_keys(data, 'route', 'mission')
+    check(f and f['owner'] == home.owner and not f['mission'] and isinstance(data['route'], str))
+    route, task = routes.get(data['route']), data['mission']
+    target = other(route, home.id)
+    check(target and task in MISSIONS and HULLS[f['hull']][4] in ('both', route['mode']))
+    owner = state.cities[target].owner
+    check(task == 'patrol' or (task == 'escort' and owner == home.owner)
+          or (task == 'blockade' and hostile(state, home.owner, owner)))
+    check(f['captain'] in home.roster.officer_ids and f['captain'] not in game._march_ids(state))
+    command_books.spend(state, home, 'strategy')
+    f.update(route=route['id'], target=target, blocked=False, mission=task, enemy=owner,
+             remaining=max(1, (route['days'] + 9)//10))
+
+
+def execute(game, state, data):
+    home = game._owned_city(state, data.get('city'))
+    pool = state.extension.setdefault(KEY, new_pool())
+    action = data.get('action')
+    if action in ('build', 'sail', 'stand_down'):
+        return fleet_order(game, state, home, pool, data)
+    check(False)
+
+
+def fleet_strength(state, f):
+    captain = state.officers[f['captain']]
+    return HULLS[f['hull']][1] * f['hp']//100 + captain.profile.intellect//25
+
+
+def navy(game, state, pool):
+    ships = pool['fleets']
+    if not ships:
+        return
+    routes, absent = lanes(game, state), game._march_ids(state)
+    supporting = {(r['owner'], r['target']) for r in state.extension['travel']['marches']
+                  if r['kind']=='attack' and r['status']!='returning'}
+    ready = {}
+    for key, f in sorted(list(ships.items())):
+        city = state.cities[key]
+        f['blocked'] = False
+        if city.owner != f['owner'] or f['captain'] not in city.roster.officer_ids:
+            report(state, pool, f['owner'], key, 'invalid')
+            del ships[key]
+            continue
+        if not f['mission']:
+            continue
+        route = routes.get(f['route'])
+        target = state.cities[f['target']]
+        if (f['captain'] in absent or other(route, key) != target.id or f['enemy'] != target.owner
+                or (f['mission']=='blockade' and not hostile(state, city.owner, target.owner))):
+            f.update(blocked=False, mission='', route='', target='', enemy='', remaining=0)
+            report(state, pool, city.owner, key, 'returned')
+            continue
+        cost = HULLS[f['hull']][3]
+        if city.grain < cost:
+            report(state, pool, city.owner, key, 'unpaid')
+            continue
+        city.grain -= cost
+        f['remaining'] = max(0, f['remaining'] - 1)
+        if not f['remaining']:
+            ready[key] = f
+    # Resolve opposing fleets once per reach. Ports without ships can mobilise
+    # shore defences from their actual garrison. No campaign RNG is consumed.
+    fought = set()
+    for key, f in ready.items():
+        if f['mission'] != 'blockade' or key in fought:
+            continue
+        target = state.cities[f['target']]
+        guard = ready.get(target.id)
+        if guard and guard['route'] != f['route']:
+            guard = None
+        strength = fleet_strength(state, f) + 2*int((f['owner'], target.id) in supporting)
+        defence = (fleet_strength(state, guard) if guard else
+                   min(9, 2 + sum(state.officers[i].troops for i in target.roster.officer_ids if i not in absent)//1800))
+        won = strength > defence
+        f['hp'] -= 10 if won else 35
+        if guard:
+            guard['hp'] -= 35 if won else 10
+            fought.add(target.id)
+            report(state, pool, guard['owner'], target.id, 'defeat' if won else 'victory')
+        if won:
+            f['blocked'] = True
+            loss = min(target.grain//10, strength*35)
+            target.grain -= loss
+            report(state, pool, f['owner'], key, 'victory', loss)
+            report(state, pool, target.owner, target.id, 'blockade', loss)
+        else:
+            report(state, pool, f['owner'], key, 'defeat')
+        fought.add(key)
+    for key, f in ready.items():
+        city = state.cities[key]
+        if f['hp'] <= 0:
+            report(state, pool, f['owner'], key, 'sunk')
+            del ships[key]
+        elif f['mission']=='escort':
+            target = state.cities[f['target']]
+            amount = min(HULLS[f['hull']][2], city.grain//4, public_granary.room(game, state, target))
+            city.grain -= amount
+            target.grain += amount
+            report(state, pool, city.owner, key, 'sent', amount)
+            f.update(blocked=False, mission='', route='', target='', enemy='', remaining=0)
+        elif f['mission']=='patrol' and key not in fought:
+            report(state, pool, city.owner, key, 'patrol')
+
+
+def settle(game, state):
+    """One shared commit before the ten-day calendar advances, never on reads."""
+    pool = state.extension.get(KEY)
+    if not pool or pool['settled'] >= state.turn:
+        return
+    pool['settled'] = state.turn
+    navy(game, state, pool)
+
+
+def validate(game, state):
+    pool = state.extension[KEY]
+    def valid(test):
+        if not test:
+            raise ValueError('Invalid strategy council')
+    valid(isinstance(pool, dict) and set(pool) == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
+    valid(type(pool['settled']) is int and 0 <= pool['settled'] <= state.turn)
+    valid(isinstance(pool['reports'], list) and len(pool['reports']) <= 60)
+    for r in pool['reports']:
+        valid(isinstance(r, dict) and set(r)=={'turn','owner','city','kind','amount'}
+              and r['city'] in state.cities and r['owner'] in game.catalog.factions and r['kind'] in REPORTS
+              and type(r['amount']) is int and 0 <= r['amount'] <= 999999999
+              and type(r['turn']) is int and 1 <= r['turn'] <= state.turn)
+    valid(isinstance(pool['fleets'], dict))
+    for key, f in pool['fleets'].items():
+        valid(key in state.cities and isinstance(f,dict) and set(f)=={
+            'owner','captain','hull','hp','mission','route','target','enemy','remaining','blocked'})
+        valid(f['owner'] in game.catalog.factions and f['owner']!='neutral'
+              and type(f['captain']) is int and f['captain'] in state.officers and f['hull'] in HULLS
+              and type(f['hp']) is int and 1<=f['hp']<=100
+              and type(f['remaining']) is int and 0<=f['remaining']<=500)
+        valid(type(f['blocked']) is bool and (not f['blocked'] or f['mission']=='blockade'))
+        if f['mission']:
+            valid(f['mission'] in MISSIONS and f['target'] in state.cities and f['target']!=key
+                  and isinstance(f['route'],str) and f['enemy'] in game.catalog.factions
+                  and (f['mission']!='escort' or f['enemy']==f['owner']))
+        else:
+            valid(f['mission']==f['route']==f['target']==f['enemy']=='' and not f['remaining'])
+
+
+def closures(state, owner):
+    """Only the defeated port owner loses access, until recall or the next fight."""
+    return frozenset(f['route'] for key, f in state.extension[KEY]['fleets'].items()
+                     if f['blocked'] and f['enemy']==owner and state.cities[key].owner==f['owner']
+                     and state.cities[f['target']].owner==owner and hostile(state, f['owner'], owner))
+
+
+def plan(game, state):
+    """AI queue opening only. Defend a threatened harbour with one affordable ship."""
+    pool = state.extension.get(KEY)
+    if not pool:
+        return
+    ships = pool['fleets']
+    attacks = [f for f in ships.values() if f['mission']=='blockade']
+    if not attacks:
+        return
+    routes, busy = lanes(game, state), game._march_ids(state)
+    for attack in attacks:
+        city = state.cities[attack['target']]
+        route = routes.get(attack['route'])
+        opponent = other(route, city.id)
+        if (city.owner in (state.player, 'neutral') or city.owner!=attack['enemy'] or not opponent
+                or state.cities[opponent].owner!=attack['owner'] or not hostile(state,city.owner,attack['owner'])
+                or city.id in ships or city.gold < 350 or city.grain < 1000
+                or not command_books.can_spend(state,city.owner,2)):
+            continue
+        ids = [i for i in city.roster.officer_ids if type(i) is int and i not in busy and state.officers[i].alive]
+        if not ids:
+            continue
+        captain = max(ids, key=lambda i: state.officers[i].profile.intellect)
+        command_books.spend(state, city, 'strategy')
+        command_books.spend(state, city, 'strategy')
+        city.gold -= HULLS['fighter'][0]
+        ships[city.id] = dict(owner=city.owner, captain=captain, hull='fighter', hp=100,
+                             blocked=False, mission='patrol', route=route['id'], target=opponent,
+                             enemy=attack['owner'], remaining=1)

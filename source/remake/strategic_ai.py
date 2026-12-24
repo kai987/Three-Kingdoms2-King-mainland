@@ -1165,6 +1165,8 @@ def run(campaign, state, payload):
         raise GameError('当前不是待处理的电脑回合。')
     # Resuming an interrupted city queue must not repeat this turn's diplomacy.
     if not state.extension['ai_queue']:
+        from . import strategy
+        strategy.plan(campaign, state)
         historical_campaigns.dispatch_frontier_sorties(campaign, state)
         _open_ai_queue(campaign, state)
         if state.phase != 'ai':

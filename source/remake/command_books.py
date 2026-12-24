@@ -17,7 +17,7 @@ GROWTH_START = 4
 CAP_CITIES = 42
 MAXIMUM = 40
 CITY_DEPARTURES = 9
-COSTS = dict(recruit=1, recruit_officer=1, persuade_officer=1, staff_recruit=1,
+COSTS = dict(strategy=1, recruit=1, recruit_officer=1, persuade_officer=1, staff_recruit=1,
              hire_staff=1, depart=1, transfer=1, dispatch_transport=1, diplomacy=1,
              search_treasure=1, reward_officer=1, sell_treasure=1,
              develop_land=1, develop_industry=1, develop_population=1, organize_city=1,
