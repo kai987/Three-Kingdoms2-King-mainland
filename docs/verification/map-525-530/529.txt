@@ -1,0 +1,8 @@
+Base a66ea8f58b7b5fe947ca1ac30c52c59fdccaae0f
+d9c87dcd160e17fa2a1a4258cf5c40ec0118d734	refs/heads/main
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+.....................................................................
+----------------------------------------------------------------------
+Ran 69 tests in 51.613s
+
+OK

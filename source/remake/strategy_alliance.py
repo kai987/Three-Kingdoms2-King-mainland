@@ -4,14 +4,15 @@ from .errors import GameError
 from .strategy import check, check_keys, hostile, report
 
 
-def opportunities(game, state, routes):
+def opportunities(game, state, routes, graph=None):
     owner = state.player
     friends = {c.owner for c in state.cities.values()} - {owner,'neutral'}
     friends = {f for f in friends if historical_campaigns.allied(state,owner,f)
                and diplomacy.effective_relation(state,owner,f)>=50}
     if not friends:
         return {}
-    graph = game._directional_neighbors(routes,{})
+    if graph is None:
+        graph = game._directional_neighbors(routes,{})
     sources, partners, out = {}, {}, {}
     rivals = {c.owner for c in state.cities.values() if hostile(state,owner,c.owner)}
     for city in state.cities.values():

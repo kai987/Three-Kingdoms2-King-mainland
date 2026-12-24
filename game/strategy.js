@@ -156,6 +156,67 @@
   }
  };
 
+ Object.assign(messages,{hold:['固守完成，統治度提升','防衛完了・統治上昇'],restore:['復興完成，產業提升','復興完了・産業上昇'],failed:['後續任務中止','任務失敗']});
+ const phases={future:['尚未到期','未到来'],past:['已過期','期限切れ'],blocked:['條件未齊','条件不足'],ready:['可抉擇','選択可能'],other:['他勢力決定','他勢力が決定'],
+  record:['依循史勢','史実通り'],diverge:['已改寫','分岐済み'],active:['執行中','実行中'],complete:['已完成','達成'],failed:['已中止','中止']};
+ const month=n=>Math.floor(n/12)+'/'+(n%12+1);
+ panels.stories={
+  title:['史事','史事'],
+  render({catalog,game,id,t,name,city,faction}){
+   const rows=catalog.council.chapters;
+   if(!rows.length)return '<p>'+t('本劇本未啟用史實章節。','このシナリオは史実章節の対象外です。')+'</p>';
+   const lines=rows.map(r=>{
+    const task=game.extension.strategy_council?.tasks?.[r.kind];
+    const title=t(...r.title), detail=root.GameEvents?.story(r.kind);
+    const origin=r.seats[0][0];
+    const gate=(ok,value)=>'<li>'+(ok?'✓ ':'× ')+escape(value)+'</li>';
+    const pick=catalog.history_choices?.find(x=>x.kind===r.kind);
+    return '<details data-chapter="'+escape(r.kind)+'" '+(pick||r.follow?'open':'')+'><summary>'+
+     month(r.start)+' · '+escape(title)+' · '+t(...phases[r.phase])+'</summary>'+
+     (detail?'<p>'+escape(t(...(detail.intro??detail.text)))+'</p>':'')+
+     '<small>'+month(r.start)+' – '+month(r.start+r.span-1)+' · '+escape(r.source)+'</small><ul>'+
+     (r.parent||!r.prerequisite?gate(r.prerequisite,t('前置史事','前提')+' · '+(r.parent?t(...r.parent):t('既有史實戰役','先行戦役'))):'')+
+     r.seats.map(([k,f,ok])=>gate(ok,city(k)+' · '+faction(f))).join('')+
+     r.actors.map(([i,f,ok])=>gate(ok,(i==null?'—':name(i))+' · '+faction(f))).join('')+'</ul>'+
+     (pick?button('history',t('前往歷史抉擇','歴史の岐路へ')):'')+
+     (task?'<p>'+t(...phases[task.phase])+' · '+t('第','第')+(task.start+2)+t('旬結算','旬決算')+'</p>':'')+
+     (r.follow?origin===id?'<p>'+t('推演任務 · 費 50 金及一本命令書，連續三旬守城且糧不低於 500。','仮想任務・金50と命令書一枚。三旬守備し、糧500以上を維持。')+'</p>'+
+      button('hold',t('固守 · 統治度 +4','防衛・統治 +4'))+button('restore',t('復興 · 產業 +8','復興・産業 +8')):
+      '<p>'+t('可至此城承接推演任務','任務の受注都市')+' · '+escape(city(origin))+'</p>':'')+'</details>';
+   });
+   return '<p>'+t('按月份展開，勾叉為目前局勢。人物在途、停戰與壽命規則仍會影響抉擇。','月別の章節。印は現在の状況です。行軍・停戦・寿命も選択に影響します。')+'</p>'+
+    lines.join('');
+  },
+  order(ctx,key,host,el){
+   return {action:'follow',goal:key,chapter:el.closest('[data-chapter]').dataset.chapter};
+  }
+ };
+ panels.ties={
+  title:['人脈','人脈'],
+  render({catalog,game,id,t,name,city,faction}){
+   const metadata=catalog.officer_relations?.officers||{};
+   const related=game.cities[id].roster.officer_ids.filter(i=>metadata[i]&&!metadata[i].blocked);
+   const heirs=catalog.council.heirs;
+   const free=catalog.recruitable?.[id]||[];
+   const prisoners=catalog.diplomacy.targets.flatMap(row=>row.actions.return_captives?
+     row.captives.map(p=>[row.id+'|'+p.id,faction(row.id)+' · '+name(p.id)]):[]);
+   return '<h3>'+t('君主親信與姻親','君主の親族と腹心')+'</h3><ul>'+related.map(i=>
+    '<li>'+escape(name(i))+' · '+escape(t(metadata[i].reason.zh,metadata[i].reason.ja))+'</li>').join('')+'</ul>'+
+    (related.length?field(t('薦主','推薦者'),select('sponsor',related.map(i=>[i,name(i)])))+
+      (free.length?field(t('在野','在野'),select('candidate',free.map(i=>[i,name(i)])))+button('recommend',t('舉薦 · 成功率 +7，最高 95%','推挙・成功率 +7、上限95%')):'')+
+      (prisoners.length?field(t('被俘','捕虜'),select('prisoner',prisoners))+button('intercede',t('斡旋 · 判定 +5','仲介・判定 +5')):''):
+      '<p>'+t('此城暫無可舉薦的親信。','この都市に推薦可能な腹心はいません。')+'</p>')+
+    '<p>'+t('斡旋與舉薦均使用現有命令書、費用和在任條件。','仲介と推挙には通常の命令書・費用・任官条件が必要です。')+'</p>'+
+    '<h3>'+t('繼承親疏參考','継承の血縁順位')+'</h3><ul>'+heirs.map(([i,rank])=>'<li>'+escape(name(i))+' · '+t('親族順位 ','血縁順位 ')+(rank+1)+'</li>').join('')+'</ul>';
+  },
+  order(ctx,action,host){
+   const actor=+input(host,'sponsor');
+   if(action==='recommend')return {action,actor,candidate:+input(host,'candidate')};
+   const [captor,person]=input(host,'prisoner').split('|');
+   return {action,actor,captor,prisoner:+person};
+  }
+ };
+
  const military = root?.GameMapMilitary?.create();
  let serial = 0;
  async function open(api,id,tab='front') {
@@ -175,7 +236,7 @@
    const active=catalog.cities.filter(c=>game.cities[c.id]);
    const report=fronts(root.GameMapGrain.prepare({game,catalog,active}),army);
    const owned=game.cities[id].owner===game.player;
-   const ctx={...api,t,id,game,catalog,owned,report,front:report.get(id),options,button,escape};
+   const ctx={...api,t,id,game,catalog:{...catalog,council:army.council},owned,report,front:report.get(id),options,button,escape};
    function render(key) {
     if(!fresh())return;
     const pages=Object.keys(panels).filter(k=>owned||k==='front');
@@ -187,8 +248,9 @@
     host.querySelectorAll('[data-order]').forEach(el=>el.onclick=async()=>{
      if (!fresh()||!owned) return;
      const key=el.dataset.order;
+     if(key==='history'){dialog.close();api.history();return;}
      if(key==='supply'||key==='aid'){dialog.close();api[key](id);return;}
-     const payload=panels[tab].order?.(ctx,key,host);
+     const payload=panels[tab].order?.(ctx,key,host,el);
      if(!payload)return;
      dialog.close();
      const ok=await api.command('strategy',{city:id,...payload});

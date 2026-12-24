@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'source'))
-from remake import command_books, strategy, route_network
+from remake import command_books, strategy, route_network, military_map
 from remake.campaign import Campaign, Catalog, digest
 from remake.errors import GameError
 
@@ -27,6 +27,9 @@ class Council(unittest.TestCase):
     @property
     def pool(self):
         return self.game.state.extension[strategy.KEY]
+
+    def overview(self):
+        return military_map.snapshot(self.game,self.game.state,self.game.revision)['council']
 
     def order(self, action, city='jiangxia', **args):
         return self.game.command('strategy', dict(action=action,city=city,**args), self.game.revision)
@@ -49,7 +52,7 @@ class Council(unittest.TestCase):
 
     def test_port_and_revision(self):
         before=self.game.export_save()
-        self.assertEqual(len(self.initial['catalog']['council']['ports']['jiangxia']),6)
+        self.assertEqual(len(self.overview()['ports']['jiangxia']),6)
         with self.assertRaises(GameError):
             self.order('build',captain=999,hull='ocean')
         self.assertEqual(self.game.export_save(),before)
@@ -140,7 +143,7 @@ class Council(unittest.TestCase):
     def joint(self,turns=1):
         self.game=Campaign(Catalog(ROOT/'game/data/campaigns/207-09.json'))
         v=self.game.command('new',dict(faction='liu_biao',seed=2026),0)
-        self.assertIn(['nanyang','yiyang'],v['catalog']['council']['joint']['xiangyang'])
+        self.assertIn(['nanyang','yiyang'],self.overview()['joint']['xiangyang'])
         self.order('agree','xiangyang',actor=999,base='yiyang',target='nanyang',turns=turns,grant=100)
 
     def test_joint_arrivals_and_replay(self):
@@ -173,3 +176,38 @@ class Council(unittest.TestCase):
         advance(self.game,self.game.state,None)
         self.assertFalse(self.pool['pacts'])
         self.assertFalse(self.game.state.extension['travel']['marches'])
+
+    def test_history_preview_and_consequences(self):
+        self.game=Campaign(Catalog(ROOT/'game/data/campaigns/184-02.json'))
+        self.game.command('new',dict(faction='yellow_turban',seed=2026),0)
+        save=self.game.export_save()
+        with patch.object(self.game,'_known_routes',wraps=self.game._known_routes) as roads:
+            data=self.overview()
+            self.assertEqual(roads.call_count,1)
+        self.assertEqual(len(data['chapters']),58)
+        self.assertEqual(self.game.export_save(),save)
+        kind='historical_arc_scarves'
+        self.game.command('history_choice',dict(kind=kind,branch='diverge'),self.game.revision)
+        row=next(r for r in self.overview()['chapters'] if r['kind']==kind)
+        self.assertTrue(row['follow'])
+        self.order('follow','pingyuan',chapter=kind,goal='restore')
+        with self.assertRaises(GameError):
+            self.order('follow','pingyuan',chapter=kind,goal='hold')
+        clone=Campaign(self.game.catalog)
+        clone.load_save(self.game.export_save(),0)
+        state=clone.state
+        pool=state.extension[strategy.KEY]
+        before=state.extension['city_development']['cities']['pingyuan']['industry']
+        for n in (1,2,3,3):
+            state.turn=n
+            strategy.settle(clone,state)
+        self.assertEqual(pool['tasks'][kind]['phase'],'complete')
+        self.assertEqual(state.extension['city_development']['cities']['pingyuan']['industry'],before+8)
+
+    def test_sponsored_recruitment_uses_actual_book(self):
+        before=command_books.remaining(self.game.state,'shu')
+        self.order('recommend',actor=655,candidate=243)
+        self.assertEqual(command_books.remaining(self.game.state,'shu'),before-1)
+        with self.assertRaises(GameError):
+            self.order('recommend',actor=655,candidate=259)
+        self.resume()

@@ -230,7 +230,7 @@ class ExpandedCampaign:
         actor = self._personnel_actor(state, city, actor_id)
         self._attempt_recruitment(state, city, actor, target_id)
 
-    def _attempt_recruitment(self, state, city, actor, target_id):
+    def _attempt_recruitment(self, state, city, actor, target_id, *, sponsored=False):
         """Historical officers and hired clerks use the same personnel formula."""
         command_books.require(state, city.owner, 'recruit_officer')
         ident = parse_officer_ref(target_id,self.catalog.rules)
@@ -243,7 +243,7 @@ class ExpandedCampaign:
         from .domestic import can_attempt,record_attempt
         if not can_attempt(state,city.owner,ident):raise GameError('本势力本旬已尝试招募该武将。')
         candidate = state.officers[ident]
-        chance = max(15,min(95,35 + actor.profile.virtue//2 + actor.profile.intellect//5 - candidate.profile.virtue//5))
+        chance = max(15,min(95,35 + actor.profile.virtue//2 + actor.profile.intellect//5 - candidate.profile.virtue//5 + (7 if sponsored else 0)))
         success = state.rng.next()%100 < chance
         record_attempt(state,city.owner,ident,success)
         city.gold -= fee; command_books.spend(state, city, 'recruit_officer')

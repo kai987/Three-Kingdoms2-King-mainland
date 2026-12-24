@@ -3,6 +3,7 @@
 'use strict';
 (function(root){
  const ACTIONS=Object.freeze({
+  strategy:['軍議','軍議'],
   recruit:['徵募預備兵','予備兵の徴募'],allocate:['編兵','兵の編制'],
   recruit_officer:['登用武將','武将の登用'],persuade_officer:['勸誘武將','武将の勧誘'],
   staff_recruit:['招募地方文吏','地方文吏の採用'],hire_staff:['錄用地方文吏','地方文吏の採用'],

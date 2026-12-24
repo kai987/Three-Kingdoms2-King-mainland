@@ -588,7 +588,7 @@ def _attack_request_accepted(game, state, ally, target, score):
     return False
 
 
-def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=None):
+def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=None, intercede=False):
     action = payload.get('action')
     from . import friendly_trade
     if type(action) is not str:
@@ -662,7 +662,7 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
             raise GameError('同盟期限須介於1與72旬之間。')
         _pool(state)['treaties'][_pair(owner, target)] = state.turn + duration
     elif action == 'return_captives':
-        success, person = _return_prisoner(game, state, owner, target, envoy, own, score, payload)
+        success, person = _return_prisoner(game, state, owner, target, envoy, own, score + (5 if intercede else 0), payload)
     elif action == 'request_attack':
         attack_city = payload['attack_city']
         if attack_city not in option['attack_cities']:

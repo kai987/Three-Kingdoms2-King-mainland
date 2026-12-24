@@ -3312,7 +3312,7 @@ function renderCity(){
  if(view.catalog.civil_staff&&$('#civil-staff'))$('#civil-staff').onclick=()=>showCivilStaff(city.id);
  const strategyButton=$('#strategy-open');
  if(strategyButton)strategyButton.onclick=()=>GameStrategy.open({
-  dialog,dialogue:openDialog,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
+  dialog,dialogue:openDialog,history:showHistoryChoices,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
   city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id)),
   supply:id=>delegationInterface()?.open(id,'logistics'),aid:id=>diplomacyInterface()?.open({aidCity:id})
  },city.id);

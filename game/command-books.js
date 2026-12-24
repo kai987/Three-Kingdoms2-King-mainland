@@ -22,6 +22,7 @@
   return source?.schema===SCHEMA&&source.allocation_batch==='confirm-v1'&&source.costs?.allocate===1&&source.costs.allocation_close===0&&(!view?.game||!!row(view));
  }
  function cost(view,kind,options={}){
+  if(kind==='strategy'&&['district','disband','cancel','postpone','stand_down','close_trade'].includes(options.action))return 0;
   if(kind==='regional_market_order'){
    const amount=view?.catalog?.regional_market?.order_costs?.[options.action];return integer(amount)?amount:null;
   }

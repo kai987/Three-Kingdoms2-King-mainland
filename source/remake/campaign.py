@@ -620,7 +620,6 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 **({'weather': winter_weather.view(self, state)} if winter_weather.stage(state) else {}),
                                 'civil_staff': self._civil_staff_view(state),
                                 'payroll': payroll.rules(),
-                                'council': strategy.view(self, state),
                                 'diplomacy': diplomacy.view(self, state),
                                 'grain_recovery': (grain_relief.recovery_view(self, state, state.player)
                                                    if state and state.phase == 'city' and state.player in self.catalog.factions
