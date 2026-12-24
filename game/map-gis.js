@@ -7,12 +7,16 @@
  const query=new URLSearchParams(root.location?.search);
  const mode=query.get('map4');
  if(!data||mode&&mode!=='426')return;
- // Optional entry cameras for the three registered Map 5.0 landscapes.
+ // Optional entry cameras for the Map 5.0 landscapes.
  // A subsequent pan, scenario selection or load uses the normal map camera.
  const focus=new Map([
   ['jiangling',{x:1066,y:586,zoom:24}],
   ['mobei',{x:848,y:42,zoom:24}],
-  ['ganges',{x:353,y:719,zoom:24}]
+  ['ganges',{x:353,y:719,zoom:24}],
+  ['steppe',{x:791,y:76,zoom:24}],
+  ['plain',{x:255,y:718,zoom:24}],
+  ['han',{x:937,y:517,zoom:24}],
+  ['passes',{x:416,y:433,zoom:24}]
  ]).get(query.get('map5'))||(mode==='426'?{x:1044.815,y:588.003,zoom:18}:null);
  const line=points=>points.length?'M'+points.map(p=>p.join(' ')).join('L'):'';
  const reverse=points=>points.slice().reverse();

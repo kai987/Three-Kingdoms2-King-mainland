@@ -1,0 +1,22 @@
+--- paint.cpp
++++ bounded.cpp
+@@ -129,7 +128,0 @@
+-        if(id==SPUR||id==PEAK||id==KARST){
+-            // Granite strata follow the large-scale ridge field. Vary the
+-            // apparent dip between spurs without flipping the sun direction.
+-            float dip=rand2(u,v,k+8)-.5f;
+-            xx+=fold*.62f+drift*.62f+oy*dip*.29f;
+-            yy+=drift*.55f-fold*.52f-ox*dip*.24f;
+-        }
+@@ -245,5 +238 @@
+-                // Sheltered gullies interrupt the exposed rock wherever
+-                // the regional ridge and the local shaded face turn down.
+-                float gully=ramp(.14f,-.69f,ridge+.42f*face+pp*.63f+v*.45f);
+-                float exposed=rocky*(1-.77f*gully*ramp(1430,480,rough));
+-                if(exposed<1)crag=join(paint.pair(WOOD,WILLOW,scrub),crag,exposed);
++                if(rocky<1)crag=join(paint.pair(WOOD,WILLOW,scrub),crag,rocky);
+@@ -255,3 +244 @@
+-            float knob=ramp(-.22f,.25f,large-pp*.72f+ridge*.3f+face*.24f);
+-            float saddle=ramp(-.07f,-.64f,ridge+.35f*face+.52f*v);
+-            high*=1-.55f*saddle;
++            float knob=ramp(-.16f,.19f,large-pp*.72f+ridge*.3f);

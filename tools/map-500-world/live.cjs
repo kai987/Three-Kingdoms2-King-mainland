@@ -1,7 +1,7 @@
 'use strict';
 const {run,begin,frame,assert}=require('../../docs/verification/map-400/browser.cjs');
 const url='http://127.0.0.1:'+(process.env.PORT||8976)+'/Three-Kingdoms2-King-mainland/';
-const areas={jiangling:[1066,586],mobei:[848,42],ganges:[353,719]};
+const areas={jiangling:[1066,586],mobei:[848,42],ganges:[353,719],steppe:[791,76],plain:[255,718],han:[937,517],passes:[416,433]};
 async function visit(browser,mobile){
  const p=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
  const errors=[],device=mobile?'touch':'desktop';
@@ -35,7 +35,7 @@ async function visit(browser,mobile){
   const src=await p.locator('#world-map > image').first().getAttribute('href');
   assert.match(src,/map-426\/world\.webp\?v=[a-f0-9]{64}/);
   console.log('Default map',src);
-  for(const key of ['mobei','ganges']){
+  for(const key of ['mobei','ganges','steppe','plain','han','passes']){
    await open(key);
    const state=await shot('entry-'+key);
    assert.deepEqual(state.slice(0,2),areas[key]);

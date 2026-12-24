@@ -1,0 +1,6 @@
+Unexpanded national water 35334714
+Design surface 35857649 cells. Removed 1219319
+Restored fairway and pier cells 7506
+Wet corner cells for through navigation 1
+Original / final world wet cells 122668089 121453100
+Wet road intervals 524 -> 524
