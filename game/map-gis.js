@@ -16,7 +16,11 @@
   ['steppe',{x:791,y:76,zoom:24}],
   ['plain',{x:255,y:718,zoom:24}],
   ['han',{x:937,y:517,zoom:24}],
-  ['passes',{x:416,y:433,zoom:24}]
+  ['passes',{x:416,y:433,zoom:24}],
+  ['campa',{x:395,y:737,zoom:24}],
+  ['jiangxia',{x:1102.658,y:575,zoom:24}],
+  ['luan',{x:1213,y:305,zoom:24}],
+  ['ziwu',{x:932,y:497,zoom:24}]
  ]).get(query.get('map5'))||(mode==='426'?{x:1044.815,y:588.003,zoom:18}:null);
  const line=points=>points.length?'M'+points.map(p=>p.join(' ')).join('L'):'';
  const reverse=points=>points.slice().reverse();

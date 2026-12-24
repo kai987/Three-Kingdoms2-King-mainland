@@ -678,7 +678,7 @@
  }
  // The painted plan is symmetric about its gate. Project both sides
  // together into a shallow southwest-facing view, keeping the pin fixed.
- const gisCastles=castles.replaceAll('class="fort-art"','class="fort-art" transform="matrix(.97 .095 -.24 .96 0 0)"').replace(/map-fort-(normal|large|giant|outpost)\.webp(?:\?v=[a-f0-9]+)?/g,'map-426/$1.webp'+gisSuffix);
+ const gisCastles=castles.replaceAll('class="fort-art"','class="fort-art" transform="rotate(5)"').replace(/map-fort-(normal|large|giant|outpost)\.webp(?:\?v=[a-f0-9]+)?/g,'map-426/$1.webp'+gisSuffix);
  const api={gisSuffix,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;

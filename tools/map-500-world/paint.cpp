@@ -43,7 +43,8 @@ const auto exposure=field<float>(out+"light.raw",GW*GH);
 const auto mass=field<float>(out+"mass.raw",GW*GH);
 const auto texture=field<float>(out+"texture.raw",GW*GH);
 const auto elevation=field<float>(out+"elevation.raw",GW*GH);
-constexpr int paints=20;
+const auto settlement=field<float>(out+"settlement.raw",GW*GH);
+constexpr int paints=22;
 const U8* art[paints];
 struct RGB {
     float r,g,b;
@@ -90,7 +91,7 @@ inline RGB painted(int id,float x,float y){
 // Large non-periodic brush footprints. Distort the support separately from
 // the pigment so trees stay upright. Randomise the centre, skew and scale
 // of each source window. A feathered edge follows the small-scale relief.
-enum Pigment {PLAIN,STEPPE,RICE,WATER,PEAK,SAND,CROP,WOOD,ICE,KARST,MEADOW=13,SPUR,DELTA,FAN,WILLOW,PLATEAU,GROVE};
+enum Pigment {PLAIN,STEPPE,RICE,WATER,PEAK,SAND,CROP,WOOD,ICE,KARST,MEADOW=13,SPUR,DELTA,FAN,WILLOW,PLATEAU,GROVE,GLADE,SAL};
 struct Brush {
     float x,y,px,py,dx,dy,wx,wy,fold,drift;
     int i,j;
@@ -105,6 +106,14 @@ struct Brush {
         i=int(floorf(px));j=int(floorf(py));
         wx=ramp(.405,.595,px-i);wy=ramp(.405,.595,py-j);
     }
+    void floodplain(){
+        // Offset the brush joins from the painted detail. Small variations
+        // in the transition contour prevent a rectangular veil across fields.
+        float seam=18*noise(x/27,y/19)+9*noise(y/11,x/7);
+        px+=seam/382;py-=seam/274;
+        i=int(floorf(px));j=int(floorf(py));
+        wx=ramp(.38,.62,px-i);wy=ramp(.38,.62,py-j);
+    }
     RGB stroke(int id,int u,int v)const{
         unsigned k=(id+1)*230671u;
         float a=rand2(u,v,k),b=rand2(u,v,k+1),c=rand2(u,v,k+2),d=rand2(u,v,k+3);
@@ -113,14 +122,28 @@ struct Brush {
         float scale=.84f+.44f*c;
         float tilt=(d-.5f)*(id==WATER?.22f:.68f);
         float skew=(rand2(u,v,k+4)-.5f)*.38f;
+        bool low=id==PLAIN||id==RICE||id==GROVE||id==DELTA||id==CROP||id==GLADE||id==SAL;
+        if(low){
+            // The same shallow, wide view for all floodplains. Resolve smaller
+            // parcels in depth without shearing tree trunks or rotating paddies.
+            tilt*=.20f;skew*=.26f;
+            scale=1.f+.24f*c;
+        }
         float ox=x-u*382,oy=y-v*274;
         float cx=321+894*a,cy=249+526*b;
-        if(id==PLAIN){cx=567+621*a;cy=246+405*b;}
+        if(id==PLAIN){
+            cx=567+621*a;cy=246+405*b;
+            // Two pairs of adjacent field windows caught the same tree clumps
+            // in the lower Yangtze. Reframe one brush in each pair. Brush
+            // coordinates (not tile coordinates) keep their natural feather.
+            if(u==53&&v==33){id=CROP;cx=842;cy=500;}
+            if(u==52&&v==32){cx=634;cy=288;}
+        }
         if(id==STEPPE){cx=218+460*a;cy=251+381*b;}
         if(id==RICE){cx=343+777*a;cy=245+402*b;}
-        float bend=id==WATER?.36f:1.f;
+        float bend=id==WATER?.36f:low?.34f:1.f;
         float xx=cx+scale*ox+tilt*oy+dx*.13f+fold*bend;
-        float yy=cy+(.83f+.42f*rand2(u,v,k+5))*oy+(skew-.51f*tilt)*ox+dy*.11f+drift*bend;
+        float yy=cy+((low?1.14f:.83f)+(low?.25f:.42f)*rand2(u,v,k+5))*oy+(skew-.51f*tilt)*ox+dy*.11f+drift*bend;
         if(id==ICE||id==PLATEAU){
             // Follow the mountain folds rather than stamping aligned peaks.
             xx+=fold*.84f+oy*(.42f*rand2(u,v,k+6)-.21f);
@@ -135,8 +158,8 @@ struct Brush {
         }
         if(id==RICE||id==GROVE||id==DELTA||id==CROP){
             // Irregular fan-shaped irrigation parcels. Keep individual trees intact.
-            xx+=drift*.71f+dy*.11f;
-            yy+=fold*.54f+dx*.10f;
+            xx+=drift*.28f+dy*.06f;
+            yy+=fold*.14f+dx*.04f;
         }
         return painted(id,xx,yy);
     }
@@ -176,8 +199,10 @@ float band(const float *src,int x,int y){
     return mix(mix(p[0],p[1],i-int(i)),mix(p[GW],p[GW+1],i-int(i)),j-int(j));
 }
 struct Region { int x,y,id; };
-const Region pilots[]={{1018,554,10},{800,10,11},{305,687,12}};
-inline RGB landscape(int x,int y){
+// The Jiangxia and Ganges pilot river masks remain registered. There is
+// no second rectangular landscape over the continuous river/land painting.
+const Region pilots[]={{800,10,11}};
+inline RGB landscape(int x,int y,float *allocation=nullptr){
     Sample g(x,y);
     float z=g.get(dem),dist=g.get(shore)*.25f;
     float pp=noise(x/201.f,y/137.f),v=noise(x/44.f,y/40.f);
@@ -219,24 +244,44 @@ inline RGB landscape(int x,int y){
         RGB land{};
         float bare=max(dry,alpine);
         if(bare<1){
-            float farm=ramp(-.12,.18,w+.22f*till-.12f);
             float terrace=noise((x+y*.41f)/372,(y-x*.24f)/181);
             float humid=max(south,ramp(97,90,lon+5*w));
+            // Broad, level alluvium supports contiguous smallholdings.
+            // Keep the measured slope and relief ahead of decorative noise.
+            float nearest=band(settlement,x,y);
+            float level=ramp(76,21,flank)*ramp(190,55,height)*ramp(31,13,nearest+large*5);
+            wild*=1-.95f*level;
             if(wild<1){
-                // Alternating ripened and planted parcels on alluvial terraces.
-                // Leave broad open sections, moving the groves to their margins.
-                float floodplain=humid*ramp(154,37,rough)*ramp(380,80,altitude);
-                float field=floodplain*ramp(-.17f,.13f,terrace+.58f*pp+.28f*large);
-                float orchard=ramp(-.22f,.16f,pp+.5f*large-.33f*terrace);
-                // Preserve the original grove in the pilot itself; nearby
-                // lowland palms follow separate, winding parcels.
-                float middle=ramp(94,86,lon+w*4)*ramp(20,25,climate);
-                orchard=max(orchard,middle);
-                land=paint(PLAIN);
-                if(humid>0)land=join(land,paint.pair(RICE,GROVE,orchard),humid);
-                if(farm>0)land=join(land,paint(CROP),farm);
-                if(field>0)land=join(land,paint(DELTA),field);
-                land=land+RGB{27*terrace-6,4+9*terrace,-6*terrace}*humid;
+                Brush plain=paint;
+                plain.floodplain();
+                // Irregular field boundaries follow low ground and the
+                // river terraces, with woodland reaching toward the walls.
+                float reach=ramp(33.f,7.f,nearest+7*large+3*ridge);
+                float landform=ramp(175.f,48.f,rough)*ramp(1730.f,410.f,altitude);
+                float holding=reach*(.42f+.11f*landform+.06f*till)
+                             +.46f*terrace+.36f*pp+.21f*v+.08f*a+.195f;
+                float crops=mix(ramp(.12f,.78f,holding)*landform,
+                    ramp(-.34f,.18f,holding+.12f*pp),level);
+                if(allocation&&depth<-12&&landform>.85f&&wild<.15f&&bare<.05f&&pool==0)
+                    *allocation=crops;
+                if(crops<1){
+                    float tropics=humid*ramp(37,26,climate);
+                    land=plain.pair(GLADE,SAL,tropics);
+                    // Shelter belts, not a uniform carpet of evergreen trees.
+                    float thicket=ramp(.04f,.43f,large*.53f-terrace+pp*.41f+v*.38f);
+                    if(thicket>0)land=join(land,paint.pair(WOOD,WILLOW,max(humid,till)),thicket*.84f);
+                }
+                if(crops>0){
+                    float ripeness=ramp(-.22f,.28f,terrace+.48f*pp+.22f*large);
+                    RGB fields=plain.pair(PLAIN,CROP,ripeness*(1-.87f*level));
+                    if(humid>0){
+                        float delta=ramp(-.20f,.24f,pp+.52f*large-.42f*terrace);
+                        RGB rice=plain.pair(RICE,GROVE,delta);
+                        if(ripeness>0)rice=join(rice,plain(DELTA),ripeness*.72f);
+                        fields=join(fields,rice,humid);
+                    }
+                    land=join(land,fields,crops);
+                }
             }
             if(wild>0){
                 float limestone=ramp(32,25,climate)*ramp(96,103,lon+w*6);
@@ -383,6 +428,19 @@ void tile(int n){
 }
 int main(int argc,char** argv){
     for(int i=0;i<paints;i++)art[i]=field<U8>(out+to_string(i)+".rgb",1536*1024*3);
+    if(argc==2 && string(argv[1])=="measure"){
+        int n[3]={}; double sum[3]={};
+        for(int y=8;y<H*2;y+=16)for(int x=8;x<W*2;x+=16){
+            float f=-1;
+            landscape(x,y,&f);
+            if(f<0)continue;
+            float distance=band(settlement,x,y);
+            int bin=distance<=12?0:distance>=34?2:1;
+            n[bin]++;sum[bin]+=f;
+        }
+        for(int i=0;i<3;i++)printf("Band %d: %d open land samples, cultivation weight %.5f\n",i,n[i],sum[i]/n[i]);
+        return n[0]&&n[2]&&sum[0]/n[0]-sum[2]/n[2]>.30 ? 0:1;
+    }
     if(argc==2){ tile(atoi(argv[1]));return 0; }
     atomic<int> next{0};
     vector<thread> threads;

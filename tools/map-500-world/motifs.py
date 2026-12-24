@@ -101,7 +101,7 @@ for area in ["mobei","ganges","elsewhere","world"]:
     print(stage,area,areas[area],"highest",sorted([(counts[k],name(k))for k in ks],reverse=True)[:6])
 (out/(stage+".json")).write_text(json.dumps(areas,indent=2)+"\n")
 if stage=="after":
-    ref=json.loads((out/"before.json").read_text())
+    ref=json.loads(Path("docs/verification/map-501/before.json").read_text())
     for area,ratio in [("mobei",.75),("ganges",.75),("world",.8)]:
         assert areas[area]["ends"]<=ratio*ref[area]["ends"],area
     assert areas["world"]["gradient"]>=.9*ref["world"]["gradient"]

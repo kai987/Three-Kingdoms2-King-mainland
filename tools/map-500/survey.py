@@ -28,6 +28,20 @@ def write(file, obj):
     file.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
+def footprint(points, w):
+    edges = np.diff(points, axis=0)
+    normals = edges[:, ::-1] * [-1, 1] / np.linalg.norm(edges, axis=1)[:, None]
+    a, b = points[:-1], points[1:]
+    l = normals * w[:-1, None] / 2
+    r = normals * w[1:, None] / 2
+    quads = sh.polygons(np.stack([a - l, b - r, b + r, a + l], axis=1))
+    caps = sh.buffer(sh.points(points), w / 2, quad_segs=16)
+    polygon = sh.union_all(np.r_[quads, caps])
+    assert polygon.is_valid and polygon.covers(LineString(points))
+    geo = affine_transform(sh.set_precision(polygon, 1e-7), [1 / 26, 0, 0, -1 / 30, 72, 50])
+    return geo
+
+
 def catalogue():
     faces = []
     sections = []
@@ -36,7 +50,9 @@ def catalogue():
             continue
         p = np.asarray(item["p"]) * [26, -30] + [-1872, 1500]
         d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
-        base = np.array(item["profile"])
+        # The old size-3 template made the Luan as broad as the Gan. Locally
+        # recalibrate its visual class without changing the global 1.5 scale.
+        base = np.array([1.0,1.3,1.6] if item["id"]=="luan" else item["profile"])
         assert np.all(np.diff(base) > 0)
         # Split even a long source segment at the taper's midpoint.
         u = np.unique(np.r_[d, d[-1] * 0.5])
@@ -44,17 +60,10 @@ def catalogue():
         w = np.interp(u / d[-1], [0, 0.5, 1], base * 1.5)
         profiles[item["id"]] = dict(p=points.tolist(), width=w.tolist(), name=item["name"])
         # Build full 1.5x bank polygons as well as the three local rasters.
-        edges = np.diff(points, axis=0)
-        normals = edges[:, ::-1] * [-1, 1] / np.linalg.norm(edges, axis=1)[:, None]
-        a, b = points[:-1], points[1:]
-        l = normals * w[:-1, None] / 2
-        r = normals * w[1:, None] / 2
-        quads = sh.polygons(np.stack([a - l, b - r, b + r, a + l], axis=1))
-        caps = sh.buffer(sh.points(points), w / 2, quad_segs=16)
-        polygon = sh.union_all(np.r_[quads, caps])
-        assert polygon.is_valid and polygon.covers(LineString(points))
-        geo = affine_transform(sh.set_precision(polygon, 1e-7), [1 / 26, 0, 0, -1 / 30, 72, 50])
-        assert geo.is_valid and geo.covers(LineString(item["p"]))
+        geo = footprint(points,w)
+        assert geo.covers(LineString(item["p"]))
+        if item["id"]=="luan":
+            write(site/"luan-base.json",dict(profile=base.tolist(),geometry=sh.geometry.mapping(footprint(points,w/1.5))))
         faces.append(
             dict(
                 type="Feature",

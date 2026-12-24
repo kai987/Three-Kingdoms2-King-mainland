@@ -78,12 +78,20 @@ def check_graph():
             assert np.all(dry(p)==(not flag)),(ps[:2],flag)
     def points(parts):
         return LineString([v for _,p in parts for v in p])
+    from survey import north_bank
+    revised = north_bank(original())
     changed=spans=0
     for i,(a,b,parts,pier) in enumerate(data["roads"]):
         x,y,prev,dock = ref["roads"][i]
         assert (x,y,dock)==(a,b,pier)
         l0,l1 = points(prev),points(parts)
-        assert abs(l0.length-l1.length)<1e-6 and l0.hausdorff_distance(l1)<1e-6
+        if (a,b)==("hanzhong","jingzhao") and len(prev)==5:
+            assert parts==revised[2] and not any(f for f,_ in parts)
+            assert l1.is_simple and l1.length<l0.length
+            assert all(y<505 for x,y in l1.coords if 925<=x<=940)
+            print("Ziwu length",l0.length,"->",l1.length,"Han crossings 2 -> 0")
+        else:
+            assert abs(l0.length-l1.length)<1e-6 and l0.hausdorff_distance(l1)<1e-6
         check(parts)
         spans += sum(f for f,p in parts)
         changed+=int([ps for f,ps in parts if f]!=[ps for f,ps in prev if f])
@@ -92,7 +100,7 @@ def check_graph():
         parts = [(0,links[0][::-1]),(1,span),(0,links[1])]
         check(parts)
         assert points(parts).hausdorff_distance(LineString(links0[0][::-1]+span0+links0[1]))<1e-6
-    print("569 roads, changed wet spans on",changed,"roads,",spans,"intervals, 3 ferries. No displaced lines.")
+    print("569 roads, changed wet spans on",changed,"roads,",spans,"intervals, 3 ferries. All other centerlines fixed.")
     catalogue=read(site/"rivers.json")
     audit=list(csv.DictReader(open("build/m500/widths.tsv"),delimiter="\t"))
     assert len(catalogue)==32 and len(audit)==32*61
@@ -157,8 +165,12 @@ def tiles():
                 col, row = tx*2496-x*16, ty*2400-y*16
                 l,t,r,b = max(0,col),max(0,row),min(1536,col+2496),min(1024,row+2400)
                 region[t:b,l:r] = a[1+t-row:1+b-row,1+l-col:1+r-col]
-        assert np.array_equal(region[260:-260,260:-260],ref[260:-260,260:-260])
-        print(name,"registered interior matches pilot")
+        changed=np.any(region[260:-260,260:-260]!=ref[260:-260,260:-260],axis=2).mean()
+        if name=="mobei":
+            assert changed==0
+        else:
+            assert changed>.95, "original farm panel reappeared"
+        print(name,"pixels changed inside original panel",round(changed,5))
 if __name__=="__main__":
     check_graph()
     tiles()

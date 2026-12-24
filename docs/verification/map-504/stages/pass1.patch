@@ -1,0 +1,85 @@
+--- a/paint.cpp
++++ b/paint.cpp
+@@ -103,10 +103,6 @@
+         fold=13*ridge+14*noise((x+486)/89,(y-51)/73)+6*noise(y/28,x/32);
+         drift=9*face+14*noise((y+262)/107,x/76)+5*noise(x/37,y/26);
+         px=(x+dx+fold)/382;py=(y+dy+drift)/274;
+-        i=int(floorf(px));j=int(floorf(py));
+-        wx=ramp(.405,.595,px-i);wy=ramp(.405,.595,py-j);
+-    }
+-    void floodplain(){
+         // Offset the brush joins from the painted detail. Small variations
+         // in the transition contour prevent a rectangular veil across fields.
+         float seam=18*noise(x/27,y/19)+9*noise(y/11,x/7);
+@@ -131,14 +127,7 @@
+         }
+         float ox=x-u*382,oy=y-v*274;
+         float cx=321+894*a,cy=249+526*b;
+-        if(id==PLAIN){
+-            cx=567+621*a;cy=246+405*b;
+-            // Two pairs of adjacent field windows caught the same tree clumps
+-            // in the lower Yangtze. Reframe one brush in each pair. Brush
+-            // coordinates (not tile coordinates) keep their natural feather.
+-            if(u==53&&v==33){id=CROP;cx=842;cy=500;}
+-            if(u==52&&v==32){cx=634;cy=288;}
+-        }
++        if(id==PLAIN){cx=567+621*a;cy=246+405*b;}
+         if(id==STEPPE){cx=218+460*a;cy=251+381*b;}
+         if(id==RICE){cx=343+777*a;cy=245+402*b;}
+         float bend=id==WATER?.36f:low?.34f:1.f;
+@@ -246,38 +235,31 @@
+         if(bare<1){
+             float terrace=noise((x+y*.41f)/372,(y-x*.24f)/181);
+             float humid=max(south,ramp(97,90,lon+5*w));
+-            // Broad, level alluvium supports contiguous smallholdings.
+-            // Keep the measured slope and relief ahead of decorative noise.
+-            float nearest=band(settlement,x,y);
+-            float level=ramp(76,21,flank)*ramp(190,55,height)*ramp(31,13,nearest+large*5);
+-            wild*=1-.95f*level;
+             if(wild<1){
+-                Brush plain=paint;
+-                plain.floodplain();
++                float nearest=band(settlement,x,y);
+                 // Irregular field boundaries follow low ground and the
+                 // river terraces, with woodland reaching toward the walls.
+                 float reach=ramp(33.f,7.f,nearest+7*large+3*ridge);
+                 float landform=ramp(175.f,48.f,rough)*ramp(1730.f,410.f,altitude);
+                 float holding=reach*(.42f+.11f*landform+.06f*till)
+                              +.46f*terrace+.36f*pp+.21f*v+.08f*a+.195f;
+-                float crops=mix(ramp(.12f,.78f,holding)*landform,
+-                    ramp(-.34f,.18f,holding+.12f*pp),level);
++                float crops=ramp(.12f,.78f,holding)*landform;
+                 if(allocation&&depth<-12&&landform>.85f&&wild<.15f&&bare<.05f&&pool==0)
+                     *allocation=crops;
+                 if(crops<1){
+                     float tropics=humid*ramp(37,26,climate);
+-                    land=plain.pair(GLADE,SAL,tropics);
++                    land=paint.pair(GLADE,SAL,tropics);
+                     // Shelter belts, not a uniform carpet of evergreen trees.
+                     float thicket=ramp(.04f,.43f,large*.53f-terrace+pp*.41f+v*.38f);
+                     if(thicket>0)land=join(land,paint.pair(WOOD,WILLOW,max(humid,till)),thicket*.84f);
+                 }
+                 if(crops>0){
+                     float ripeness=ramp(-.22f,.28f,terrace+.48f*pp+.22f*large);
+-                    RGB fields=plain.pair(PLAIN,CROP,ripeness*(1-.87f*level));
++                    RGB fields=paint.pair(PLAIN,CROP,ripeness);
+                     if(humid>0){
+                         float delta=ramp(-.20f,.24f,pp+.52f*large-.42f*terrace);
+-                        RGB rice=plain.pair(RICE,GROVE,delta);
+-                        if(ripeness>0)rice=join(rice,plain(DELTA),ripeness*.72f);
++                        RGB rice=paint.pair(RICE,GROVE,delta);
++                        if(ripeness>0)rice=join(rice,paint(DELTA),ripeness*.72f);
+                         fields=join(fields,rice,humid);
+                     }
+                     land=join(land,fields,crops);
+@@ -434,8 +416,8 @@
+             float f=-1;
+             landscape(x,y,&f);
+             if(f<0)continue;
+-            float distance=band(settlement,x,y);
+-            int bin=distance<=12?0:distance>=34?2:1;
++            float km=band(settlement,x,y);
++            int bin=km<=12?0:km>=34?2:1;
+             n[bin]++;sum[bin]+=f;
+         }
+         for(int i=0;i<3;i++)printf("Band %d: %d open land samples, cultivation weight %.5f\n",i,n[i],sum[i]/n[i]);

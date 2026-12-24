@@ -1,7 +1,7 @@
 'use strict';
 const {run,begin,frame,assert}=require('../../docs/verification/map-400/browser.cjs');
 const url='http://127.0.0.1:'+(process.env.PORT||8976)+'/Three-Kingdoms2-King-mainland/';
-const areas={jiangling:[1066,586],mobei:[848,42],ganges:[353,719],steppe:[791,76],plain:[255,718],han:[937,517],passes:[416,433]};
+const areas={jiangling:[1066,586],mobei:[848,42],ganges:[353,719],steppe:[791,76],plain:[255,718],han:[937,517],passes:[416,433],campa:[395,737],jiangxia:[1102.658,575],luan:[1213,305],ziwu:[932,497]};
 async function visit(browser,mobile){
  const p=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
  const errors=[],device=mobile?'touch':'desktop';
@@ -27,7 +27,7 @@ async function visit(browser,mobile){
   await ready();
   const state=await p.evaluate(()=>[mapCamera.x,mapCamera.y,mapCamera.zoom,[...document.querySelectorAll('#world-map #map-detail image')].map(n=>n.dataset.tile)]);
   console.log(device,key,JSON.stringify(state));
-  await p.screenshot({path:'build/m50w/shots/'+device+'-'+key+'.jpg',type:'jpeg',quality:91});
+  await p.screenshot({path:(process.env.SHOTS||'build/m50w/shots')+'/'+device+'-'+key+'.jpg',type:'jpeg',quality:91});
   return state;
  }
  if(!mobile){
@@ -35,7 +35,7 @@ async function visit(browser,mobile){
   const src=await p.locator('#world-map > image').first().getAttribute('href');
   assert.match(src,/map-426\/world\.webp\?v=[a-f0-9]{64}/);
   console.log('Default map',src);
-  for(const key of ['mobei','ganges','steppe','plain','han','passes']){
+  for(const key of ['mobei','ganges','steppe','plain','han','passes','campa','jiangxia','luan','ziwu']){
    await open(key);
    const state=await shot('entry-'+key);
    assert.deepEqual(state.slice(0,2),areas[key]);

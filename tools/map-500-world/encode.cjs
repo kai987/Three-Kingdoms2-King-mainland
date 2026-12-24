@@ -5,8 +5,8 @@ const b='build/m50w/', out=b+'tiles/';
 const raw={width:2498,height:2402,channels:3};
 const palette=['jiangling','mobei','ganges','water','crags','desert','fields','forest','snow','karst'];
 async function prepare(){
- for(const [i,key] of [...palette,...palette.slice(0,3),'meadow','steppe','delta','bajada','willow','plateau','grove'].entries()){
-  const path=i>=14?'art/map-501/'+key+'.png':i>=10&&i<13?'build/m500/site/'+key+'.webp':'art/map-500'+(i<4?'':'-world')+'/'+key+'.png';
+ for(const [i,key] of [...palette,...palette.slice(0,3),'meadow','steppe','delta','bajada','willow','plateau','grove','glade','sal'].entries()){
+  const path=i>=20?'art/map-504/'+key+'.png':i>=14?'art/map-501/'+key+'.png':i>=10&&i<13?'build/m500/site/'+key+'.webp':'art/map-500'+(i<4?'':'-world')+'/'+key+'.png';
   const {data,info}=await sharp(path).removeAlpha().toColourspace('srgb').raw().toBuffer({resolveWithObject:true});
   assert.deepEqual([info.width,info.height,info.channels],[1536,1024,3],path);
   fs.writeFileSync(b+i+'.rgb',data);

@@ -1,0 +1,52 @@
+--- a/paint.cpp
++++ b/paint.cpp
+@@ -131,14 +131,7 @@
+         }
+         float ox=x-u*382,oy=y-v*274;
+         float cx=321+894*a,cy=249+526*b;
+-        if(id==PLAIN){
+-            cx=567+621*a;cy=246+405*b;
+-            // Two pairs of adjacent field windows caught the same tree clumps
+-            // in the lower Yangtze. Reframe one brush in each pair. Brush
+-            // coordinates (not tile coordinates) keep their natural feather.
+-            if(u==53&&v==33){id=CROP;cx=842;cy=500;}
+-            if(u==52&&v==32){cx=634;cy=288;}
+-        }
++        if(id==PLAIN){cx=567+621*a;cy=246+405*b;}
+         if(id==STEPPE){cx=218+460*a;cy=251+381*b;}
+         if(id==RICE){cx=343+777*a;cy=245+402*b;}
+         float bend=id==WATER?.36f:low?.34f:1.f;
+@@ -246,22 +239,17 @@
+         if(bare<1){
+             float terrace=noise((x+y*.41f)/372,(y-x*.24f)/181);
+             float humid=max(south,ramp(97,90,lon+5*w));
+-            // Broad, level alluvium supports contiguous smallholdings.
+-            // Keep the measured slope and relief ahead of decorative noise.
+-            float nearest=band(settlement,x,y);
+-            float level=ramp(76,21,flank)*ramp(190,55,height)*ramp(31,13,nearest+large*5);
+-            wild*=1-.95f*level;
+             if(wild<1){
+                 Brush plain=paint;
+                 plain.floodplain();
++                float nearest=band(settlement,x,y);
+                 // Irregular field boundaries follow low ground and the
+                 // river terraces, with woodland reaching toward the walls.
+                 float reach=ramp(33.f,7.f,nearest+7*large+3*ridge);
+                 float landform=ramp(175.f,48.f,rough)*ramp(1730.f,410.f,altitude);
+                 float holding=reach*(.42f+.11f*landform+.06f*till)
+                              +.46f*terrace+.36f*pp+.21f*v+.08f*a+.195f;
+-                float crops=mix(ramp(.12f,.78f,holding)*landform,
+-                    ramp(-.34f,.18f,holding+.12f*pp),level);
++                float crops=ramp(.12f,.78f,holding)*landform;
+                 if(allocation&&depth<-12&&landform>.85f&&wild<.15f&&bare<.05f&&pool==0)
+                     *allocation=crops;
+                 if(crops<1){
+@@ -273,7 +261,7 @@
+                 }
+                 if(crops>0){
+                     float ripeness=ramp(-.22f,.28f,terrace+.48f*pp+.22f*large);
+-                    RGB fields=plain.pair(PLAIN,CROP,ripeness*(1-.87f*level));
++                    RGB fields=plain.pair(PLAIN,CROP,ripeness);
+                     if(humid>0){
+                         float delta=ramp(-.20f,.24f,pp+.52f*large-.42f*terrace);
+                         RGB rice=plain.pair(RICE,GROVE,delta);

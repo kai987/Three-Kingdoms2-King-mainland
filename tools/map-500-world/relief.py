@@ -39,3 +39,13 @@ med = cv2.medianBlur(texture,3)
 bounded = med+np.clip(texture-med,-45,45)*.42
 blur(bounded,.88).astype("<f4").tofile(root/"texture.raw")
 blur(grid,.70).astype("<f4").tofile(root/"elevation.raw")
+
+# Distances in world units. Fixed to the 208 survey, never ownership, so a
+# siege or a projection switch cannot cause the countryside to change.
+from survey import original
+from scipy.spatial import cKDTree
+points = [v[0] for v in original()['dates']['20810']['sites'].values()]
+tree = cKDTree(points)
+ys,xs = np.indices(grid.shape)
+dist,_ = tree.query(np.stack((xs+.5,ys+.5),axis=-1))
+dist.astype('<f4').tofile(root/'settlement.raw')

@@ -36,11 +36,16 @@ async function inspect(browser,mobile){
  assert(narrow>0&&broad>narrow,[broad,narrow]);
  assert.match(await page.innerText('#guide'),/基准 1 倍/);
  await page.uncheck('#layer-baseline');
+ await page.selectOption('#item','luan');
+ assert.match(await record(),/濡水/);
+ assert.match(await record(),/1\.3 → 1\.95/);
+ assert.match(await record(),/1\.6 → 2\.4/);
+ await frame('luan');
  await page.selectOption('#item','hun');
  await page.click('#record a[href*="bank-hun"]');
  await page.waitForSelector('#quick423');
  assert.match(await record(),/下游.*×1\.5/);
- assert.match(await page.innerText('header small'),/5\.02/);
+ assert.match(await page.innerText('header small'),/5\.04/);
  await page.click('#quick423 [data-pick=baima]');
  await page.waitForFunction(()=>document.querySelector('#guide').textContent.includes('精查格网'));
  await page.check('#show-delta');

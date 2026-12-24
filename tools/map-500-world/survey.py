@@ -112,19 +112,55 @@ def split(points,wet):
             parts[-1][1].append(b)
     return parts
 
+def north_bank(data):
+    """Share the road to Yangxian. Beyond it, follow the dry shelf to Shiquan.
+
+    The former Huangjin gorge waypoint forced two Han crossings. Leave both
+    ends of the corridor and the actual ascent from the Chi valley intact.
+    """
+    through = next(r[2][0][1] for r in data["roads"] if r[:2]==["hanzhong","jingzhao"] and
+                   len(r[2])==1 and any(922<x<924 and y<500 for x,y in r[2][0][1]))
+    route = next(r for r in data["roads"] if r[:2]==["hanzhong","jingzhao"] and len(r[2])==5)
+    onward = route[2][-1][1][2:]
+    assert through[32]==[922.538674,499.203543] and onward[0]==[940.409767,504.03286]
+    # Cubic Beziers in world units. Tangents agree at each interior join.
+    link = [through[32]]
+    for c1,c2,end in [
+        ([923.68,498.68],[924.64,499.20],[925.49,499.88]),
+        ([926.34,500.56],[927.13,501.08],[928.39,501.01]),
+        ([929.65,500.94],[930.36,499.40],[932.32,499.05]),
+        ([934.28,498.70],[935.53,499.72],[936.45,501.12]),
+        ([937.37,502.52],[938.44,504.22],onward[0])]:
+        start = np.array(link[-1])
+        for t in np.arange(1,17)/16:
+            v = 1-t
+            link.append((v**3*start + 3*v*v*t*np.array(c1) + 3*v*t*t*np.array(c2)
+                         + t**3*np.array(end)).round(6).tolist())
+    route[2] = [[0,through[:32]+link+onward[1:]]]
+    return route
+
+
 def roads(data,wet):
     verge = np.zeros(shape,"u1")
     def track(parts):
         for flag,p in parts:
             if not flag:
                 mark(verge,p,1)
-    before = after = 0
-    for road in data["roads"]:
-        before += sum(flag for flag,_ in road[2])
+    revised = north_bank(data)
+    before = sum(f for r in original()["roads"] for f,_ in r[2])
+    after = 0
+    # Only invariant roads can clear the shared atlas. The SVG road-underlay
+    # already follows the active seat, opened canal and visible port in each era.
+    common = set.intersection(*(set(epoch["roads"]) for epoch in data["dates"].values()))
+    permanent = {i for i in common if not data["roads"][i][3]}
+    print("Fixed road beds",len(permanent),"scenario/port beds",len(data["roads"])-len(permanent))
+    for i,road in enumerate(data["roads"]):
         p = [v for _,part in road[2] for v in part]
         road[2] = split(p,wet)
         after += sum(flag for flag,_ in road[2])
-        track(road[2])
+        if i in permanent:
+            track(road[2])
+    assert len(revised[2])==1 and revised[2][0][0]==0
     # Move each ferry landing to the new bank along its original track.
     for ferry in data["ferries"]:
         _,span,links = ferry

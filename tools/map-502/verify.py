@@ -69,10 +69,15 @@ for r in water['items']:
         assert r==hist[k]
         continue
     oldrow=hist[k]
-    assert r['p']==oldrow['p'] and r['profile']==oldrow['profile']
+    assert r['p']==oldrow['p']
+    assert r['profile']==([1,1.3,1.6] if k=='luan' else oldrow['profile'])
     assert r['multiplier']==features[k]['scale']==table[k][0]==1.5
     assert table[k][1]==r['widths']==json.loads(features[k]['widths'])
-    assert r['faces']['1']==oldrow['faces']['1']
+    if k!='luan':
+        assert r['faces']['1']==oldrow['faces']['1']
+    else:
+        assert r['faces']['1']==faces[k,1]['coordinates']
+        assert faces[k,1]==load(art/'luan-base.json')['geometry']
     assert r['faces']['1.5']==design[k]['coordinates']
     assert design[k]==faces[k,1.5] and shape(design[k]).is_valid
     for v,b in zip(r['widths'],oldrow['widths'],strict=True):
@@ -99,7 +104,11 @@ for key,folder in [('national',national),('world',world)]:
     spans=events=0
     for i,road in enumerate(doc['roads']):
         base=prior['roads'][i]
-        assert road['p']==base['p']
+        if road['id']=='hanzhong:jingzhao:ziwu':
+            assert data['roads'][i][2]==[[0,road['p']]] and not road['cross']
+            assert road['km']<base['km'] and road['priorControls']==base['priorControls']
+        else:
+            assert road['p']==base['p']
         assert [c for c in road['cross'] if c.get('event')]==[c for c in base['cross'] if c.get('event')]
         actual=[c['track'] for c in road['cross'] if not c.get('event')]
         assert actual==[p for flag,p in data['roads'][i][2] if flag]

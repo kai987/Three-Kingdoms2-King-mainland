@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 export NODE_PATH="$PWD/build/m426/node_modules:$PWD/build/m325/node_modules${NODE_PATH:+:$NODE_PATH}"
 cmp build/m50w/map-gis-data.js game/map-gis-data.js
-for f in build/m50w/tiles/{eqc-*,world}.webp; do cmp "$f" "game/assets/map-426/${f##*/}"; done
+for f in build/m50w/tiles/{eqc-*,world,normal,large,giant}.webp; do cmp "$f" "game/assets/map-426/${f##*/}"; done
 node tools/map-426/runtime.cjs
 for suite in detail navigation render_cache chronology; do
     node "tests/test_remake_map_$suite.cjs"
