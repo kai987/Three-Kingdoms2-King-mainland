@@ -11,6 +11,7 @@
  // A subsequent pan, scenario selection or load uses the normal map camera.
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
+  ['huai',{x:1101.8,y:529.8,zoom:24}],
   ['runan',{x:1097.5,y:494.3,zoom:24}],
   ['fengyi',{x:993,y:458,zoom:24}],
   ['jiangling',{x:1066,y:586,zoom:24}],

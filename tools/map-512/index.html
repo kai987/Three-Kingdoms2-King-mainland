@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤壁与汉末群像 · 封面试绘</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#efd49f;--edge:#8e764a;--dim:#b8beb2}
+body{margin:0;color:#f8ebd2;background:radial-gradient(ellipse at top,#183330,#0a1919 65%);min-height:100vh;font:16px/1.6 'Songti SC','STSong',serif}
+header,main{width:min(94vw,1460px);margin:auto}
+header,.row,nav,.modes{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+header,.row{justify-content:space-between}
+header{padding:1rem 0;border-bottom:1px solid #a58a574d}
+header b{font-weight:500;letter-spacing:.16em}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+nav{column-gap:1.3rem;font-size:.92rem}
+button,a,input{touch-action:manipulation}
+button{font:inherit;line-height:1.5;padding:6px 14px;cursor:pointer;color:inherit;border:1px solid #87734f86;background:#142725}
+button:hover{border-color:var(--gold)}:focus-visible{outline:2px solid #ffe0aa;outline-offset:3px}
+button[aria-pressed=true]{background:#ecd29e;color:#1f221b;border-color:#ffe9bc}
+h1{font-weight:500;letter-spacing:.09em;margin:0;font-size:clamp(24px,2.1vw,36px)}
+#intro{margin:1.1rem 0 .9rem}
+#era{color:var(--gold);margin-right:1.2em;font:14px system-ui}
+#stage{max-width:min(100%,calc(64vh * 16 / 9));margin:auto;position:relative}
+#view{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a1515;box-shadow:0 0 0 1px var(--edge)}
+#view img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#view input{appearance:none;background:transparent;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+input::-webkit-slider-thumb{appearance:none;background:transparent;width:1px;height:1px}
+input::-moz-range-thumb{border:none;background:transparent;width:1px;height:1px}
+#rule{position:absolute;left:var(--split);top:0;bottom:0;width:1px;background:#ffe4b3;pointer-events:none;box-shadow:0 0 5px #000}
+#rule::before{content:'‹  ›';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;color:var(--gold);border:1px solid;background:#10201eed;text-align:center;font:22px/34px Georgia;white-space:pre}
+.tag{position:absolute;pointer-events:none;bottom:10px;padding:.23rem .75rem;background:#0b1516dc;color:#f9e7be;font-size:14px}
+#left{left:10px}#right{right:10px}
+#stage:fullscreen{background:#081212;max-width:none;display:grid;place-items:center}
+#stage:fullscreen #view{width:min(100vw,177.78vh)}
+#help{margin:1rem 0 .5rem}
+small,p{font:14px/1.75 system-ui;color:var(--dim)}
+#note{margin:0 0 1rem;max-width:76em}
+#panel{max-width:min(100%,calc(64vh * 16 / 9));margin:auto}
+#last{font-size:.92rem;padding:.8rem 0 2rem;border-top:1px solid #927c523d}
+@media(max-width:780px){header{gap:.25em}header b{font-size:14px}button{font-size:14px;padding:6px 9px}#intro{margin:.8rem 0 1rem}h1{font-size:22px}#view .tag{font-size:12px;bottom:5px}#note{font-size:13px}#help{margin-top:1.1rem}.row{row-gap:.65rem}nav{font-size:13px;gap:12px}}
+</style>
+<header><b>汉末群像　·　封面试绘</b><nav><a href="../map510/events.html#12">史事画卷</a><a href="../map510/">GIS 勘察图</a><a id="game" href="../map510/">淮河实机</a></nav></header>
+<main>
+<div class="row" id="intro"><h1><span id="era"></span><span id="title"></span></h1>
+<div class="modes" id="chapters" aria-label="选择封面"><button>诛董卓</button><button>赤壁</button><button>麦城</button></div></div>
+<div id="stage"><div id="view" style="--split:47%">
+<img id="study" alt="重绘版"><img id="old" alt="对照版">
+<span class="tag" id="left">原版</span><span class="tag" id="right">重绘版</span>
+<input aria-label="左右拖动对比图片" type="range" min="0" max="100" value="47" step=".1"><i id="rule"></i>
+</div></div>
+<div id="panel">
+<div id="help" class="row"><div class="modes" id="modes"><button>完整封面</button><button>人物近看</button><button>放大与重绘</button></div>
+<nav><button id="full">全屏</button><a id="original" target="_blank" rel="noopener">查看左图</a><a id="redraw" target="_blank" rel="noopener">查看右图</a></nav></div>
+<p id="note"></p>
+<div class="row" id="last"><small>拖动金线或用方向键比较。左右两端可看单张。</small><a href="../map510/cover-source.csv">原有 208 张封面来源表</a></div>
+</div></main>
+<script>
+const $=s=>document.querySelector(s);
+const scenes=[['record-012','192 年','吕布诛董卓'],['red-fleet','208 年','赤壁之战 · 周瑜督战'],['record-152','219 年','关羽败走麦城']];
+const modes=[
+ ['原版','分区重绘','-old.webp','-study.webp','两幅成图均为 3840 × 2160。右图以 1672 × 941 的全幅重绘为底，人物区域单独按 1672 × 941 重绘后拼入，外围放大。全幅未达到原生 4K。'],
+ ['原版局部','独立重绘','-old-detail.png','-detail.png','同一范围的 1672 × 941 局部。左侧取自旧版 4K 成图，右侧是这次独立绘制的人物原稿。可打开右图检查发丝、甲片和衣纹。'],
+ ['普通放大','独立重绘','-control.png','-detail.png','以同一张新画为基准，左侧将 728 × 410 的人物区域直接放大到 1672 × 941，右侧用这个构图单独重绘。请留意五官和纹样也可能略有改变。']];
+let current=0,mode=0,job=0;
+$('#game').href=location.protocol+'//'+location.hostname+':8976/Three-Kingdoms2-King-mainland/?map5=huai#red-fleet';
+const range=$('input');
+range.oninput=()=>$('#view').style.setProperty('--split',range.value+'%');
+function show(){
+ const [id,year,name]=scenes[current],r=modes[mode],serial=++job;
+ for(const [sel,state] of [['#chapters',current],['#modes',mode]])document.querySelectorAll(sel+' button').forEach((el,i)=>{
+  el.setAttribute('aria-pressed',String(i===state));
+  el.onclick=()=>{if(sel==='#chapters')current=i;else mode=i;show()};
+ });
+ $('#era').textContent=year;$('#title').textContent=name;
+ $('#note').textContent='正在读取画面…';
+ const old=new Image(),study=new Image();old.src=id+r[2];study.src=id+r[3];
+ Promise.all([old.decode(),study.decode()]).then(()=>{
+  if(job!==serial)return;
+  $('#old').src=$('#original').href=old.src;$('#study').src=$('#redraw').href=study.src;
+  $('#left').textContent=r[0];$('#right').textContent=r[1];$('#note').textContent=r[4];
+ }).catch(()=>{if(serial===job)$('#note').textContent='图片读取失败，请刷新页面。'});
+ history.replaceState(null,'','#'+id+'/'+mode);
+}
+$('#full').onclick=()=>$('#stage').requestFullscreen?.()||window.open($('#study').src);
+const [slug,view]=location.hash.slice(1).split('/');
+current=Math.max(0,scenes.findIndex(s=>s[0]===slug));mode=[1,2].includes(+view)?+view:0;show();
+</script></html>

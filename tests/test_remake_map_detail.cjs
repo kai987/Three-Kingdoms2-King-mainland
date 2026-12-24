@@ -21,9 +21,9 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
  const box={x:0,y:0,width:w,height:h};
  const svg={viewBox:{baseVal:box},dataset:{projection},
   querySelector:s=>s==='#map-detail'?layer:s==='#map-horizon'?air:ships,
-  querySelectorAll:()=>{reads++;return [24,24,79,130].map((x,i)=>({
-   classList:{contains:name=>i===2&&name==='coastal-lane'},
-   getTotalLength:()=>i===3?19:50,getPointAtLength:()=>({x,y:48})}))},
+  querySelectorAll:()=>{reads++;return [24,24,79,130,192,240].map((x,i)=>({
+   classList:{contains:name=>(i===2||i===5)&&name==='coastal-lane'},
+   getTotalLength:()=>i===3?19:50,getPointAtLength:s=>({x:i===5&&s>26.5?x-1:x,y:48})}))},
   ownerDocument:{createElementNS:()=>({dataset:{},setAttribute(k,v){this[k]=v},addEventListener(type,fn){this[type]=fn},remove(){this.parentNode=null;layer.children.splice(layer.children.indexOf(this),1);writes++}})}};
  for(let row=0;row<n;row++)for(let col=0;col<n;col++){
   box.x=col*w;box.y=row*h;
@@ -52,7 +52,11 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
  assert.match(ships.firstChild,/translate\(24 48\)/);
  assert.match(ships.firstChild,/href="#merchant-river" data-vessel="river" transform="translate\(24 48\)/);
  assert.match(ships.firstChild,/href="#merchant-sea" data-vessel="sea" transform="translate\(79 48\)/);
- assert.equal(ships.firstChild.match(/data-vessel=/g).length,2);
+ assert.deepEqual(Array.from(ships.firstChild.matchAll(/href="#([\w-]+)" data-vessel="\w+" transform="translate\(([^)]+)\) scale\(([^)]+)\)"/g),m=>m.slice(1)),[
+  ['merchant-river','24 48','3.6 3.6'],['merchant-sea','79 48','6 6'],
+  ['guard-river','192 48','4.65 4.65'],['guard-sea','240 48','-7.8 7.8']
+ ]);
+ assert.equal(ships.firstChild.match(/data-vessel=/g).length,4);
  const failed=layer.firstChild;
  failed.error();
  assert.match(failed.href,/\.webp\?retry=1$/);

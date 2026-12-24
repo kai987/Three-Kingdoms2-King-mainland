@@ -202,10 +202,10 @@
  }
  // Widths in survey units. Do not stretch hulls to fit short reaches.
  const vessels={
-  'merchant-river':['river-boat',4.8,262/384],
-  'guard-river':['river-guard',6.2,320/400],
-  'merchant-sea':['sea-junk',8,373/416],
-  'guard-sea':['sea-tower',10.4,394/448]
+  'merchant-river':['river-boat',3.6,262/384],
+  'guard-river':['river-guard',4.65,320/400],
+  'merchant-sea':['sea-junk',6,373/416],
+  'guard-sea':['sea-tower',7.8,394/448]
  };
  function craft(id){
   const [file,,h]=vessels[id];
