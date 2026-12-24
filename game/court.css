@@ -1574,3 +1574,8 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #world-map[data-range=local] #harbours [data-ferry-bank]{display:inline}
 #stage[data-network=true] #world-map[data-layers-off~="land"] #harbours [data-ferry-bank]{display:none}
 #harbours,#merchant-shipping{image-rendering:auto}
+
+/* Survey points remain visible under the closer camera without covering play targets. */
+#world-map:not([data-range=atlas]) #map-rim .rim-regions,
+#world-map:not([data-range=local]) #map-rim .rim-label{display:none}
+#world-map[data-range=atlas] #map-rim [data-corridor]{opacity:.58}

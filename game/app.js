@@ -26,6 +26,7 @@ document.addEventListener('game-language-change',()=>{
  if(!setupPreview&&view?.game&&$('#world-map')){
   refreshRoadMapLanguage(view.catalog.map_road_status||[]);
   globalThis.GameMapExtent?.language($('#stage'),GameI18n.locale);
+  globalThis.GameMapRim?.language($('#stage'),GameI18n.locale);
  }
  disasterMap?.refresh();
  mapTopics?.language(GameI18n.locale);
@@ -849,6 +850,10 @@ function titleActions(scenarios){
 const shortSceneTitles={
  'red-fleet':['周瑜督戰','周瑜の指揮'],'208-10':['黃蓋火攻','黄蓋の火攻め'],
  'record-040':['曹軍疫起','曹軍の疫病'],'record-043':['江陵攻防','江陵の攻防'],
+ 'record-012':['呂布誅董卓','呂布、董卓を討つ'],'record-197':['孟獲被擒','孟獲を捕らえる'],
+ 'record-152':['關羽敗走麥城','関羽の麦城敗走'],'white-robes':['呂蒙白衣渡江','呂蒙の白衣渡江'],
+ 'record-173':['王凌之謀','王凌の謀'],'record-174':['毌丘儉文欽起兵','毌丘倹と文欽の乱'],
+ 'record-175':['壽春之圍','寿春包囲'],'221-07':['劉備伐吳','劉備の呉征討'],
  'record-067':['孟獲獲釋','孟獲の解放'],'record-072':['吳船出海','呉船の出航']
 };
 function scrollOfYears(rows,selected){
@@ -931,7 +936,7 @@ function selectFaction(){
    const title=plateTitle(plate);
    const compact=shortSceneTitles[plate.key??base.id.slice('mainland'.length)];
    const label=compact?battleText(...compact):Array.isArray(plate.title)?battleText(...plate.title.map(text=>
-    text.replace(/^(?:[0-9–]+年[^・、]*|景初年間|建安年間|初平年間)[・、]/u,'').split(/[，、]/u)[0])):
+    text.replace(/^(?:[0-9–]+年[^・、]*|景初年間|建安年間|初平年間)[・、]/u,'').split('，')[0])):
     battleText('放大封面','表紙を拡大');
    const id=plate.key?`class="scenario-scene" data-art="${plate.key}"`:'id="scenario-cover"';
    return `<button type="button" ${id} title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">
@@ -1619,18 +1624,20 @@ function renderMap(){
  }
  // Both Map 3.0 projections have close-up tiles. Keep the camera limit
  // local to this view, including when the projection returns the catalog object.
- const world=extent?.world(campaignWorld)??campaignWorld;
- const maxZoom=24;
- const locationText=(zh,ja)=>GameI18n.locale==='ja'?ja:zh;
- const baseBackgroundHref=mapBackgroundHref(world.background);
- const cameraKey=[world.x,world.y||0,world.width,world.height,world.background].join(':')+(fullWorld?':full':'');
  const date={day:1,...(preview||game||view.catalog.scenarios.find(s=>s.id===view.catalog.scenario_id))};
  if(!preview&&view.catalog.canal_paid)date.canalPaid=view.catalog.canal_paid;
  const board=preview?.map_cities||view.catalog.cities;
  const opening=preview||view.catalog.scenarios?.find(s=>s.id===view.catalog.scenario_id)||
   {scenario_id:view.catalog.scenario_id,...date};
  globalThis.GameMapChronology?.select(opening,fullWorld);
- const backgroundHref=globalThis.GameMapRegistration?.gis?mapBackgroundHref('/assets/map-426/world.webp')+(globalThis.GameMapLandscape?.gisSuffix??''):
+ const rim=globalThis.GameMapRegistration?.gis&&globalThis.GameMapRim;
+ const baseWorld=extent?.world(campaignWorld)??campaignWorld;
+ const world=rim?{...baseWorld,...rim.bounds}:baseWorld;
+ const maxZoom=24;
+ const locationText=(zh,ja)=>GameI18n.locale==='ja'?ja:zh;
+ const baseBackgroundHref=mapBackgroundHref(world.background);
+ const cameraKey=[world.x,world.y||0,world.width,world.height,world.background].join(':')+(fullWorld?':full':'');
+ const backgroundHref=globalThis.GameMapRegistration?.gis?mapBackgroundHref(rim?'/assets/map-426/expanded.webp':'/assets/map-426/world.webp')+(globalThis.GameMapLandscape?.gisSuffix??''):
   extent?.active?extent.asset():globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
  const playable=new Set(preview?.active_cities||view.catalog.active_cities);
  const aliases=(preview||view.catalog).map_names;
@@ -1877,7 +1884,7 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" ${survey?'data-gis="426"':''} data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${survey?'':globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${chart?.delta?.ground()||''}${canalWater}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${survey?.lines||''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${survey?.icons||''}${docks?.icons()||''}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" ${rim?'data-rim="510"':''} ${survey?'data-gis="426"':''} data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${survey?'':globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${chart?.delta?.ground()||''}${canalWater}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${survey?.lines||''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${rim?.layer(locationText)||''}${survey?.icons||''}${docks?.icons()||''}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  ${landscape&&!mapAction?`<div class="season-tablet" data-season-month="${date.month}">${date.year}年 ${date.month}月 <b>${landscape.seasonName(date.month)}</b></div>`:''}
  ${!mapAction&&extent?extent.controls(locationText):''}
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
@@ -2073,6 +2080,7 @@ function renderMap(){
  $('#all-map').onclick=()=>mapNavigation.reset();
  extent?.bind($('#stage'),locationText,()=>renderMap(),
   (x,y)=>mapNavigation.focus(x,y,3),()=>mapNavigation.reset(),()=>busy||!!mapAction,date);
+ rim?.bind($('#stage'),locationText,(x,y,zoom)=>mapNavigation.focus(x,y,zoom));
  // The regional Lambert crop omits most of the frontier. Keep all seats
  // reachable on the complete EQC sheet for the life of a full campaign.
  $('#world-map').toggleAttribute('data-full-world',fullWorld);

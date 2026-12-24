@@ -1,0 +1,100 @@
+101|1|184-09|張角病逝|張角の病没|yellow_turban|arc-zhangjue
+102|3|186-11|韓遂奪取涼州兵權|韓遂が涼州の兵権を握る|bian_zhang|!Han Sui takes command. Lean weathered general in dark rawhide cloak claiming a bronze command tally from a military council of horsemen inside a wind-whipped frontier encampment. Saffron banners, pale desert dust blowing through the tent entrance.
+103|5|189-03|幽州平定張純之亂|幽州の張純の乱を平定|liu_yu|youzhou-pacification
+104|6|189-08b|十常侍之亂|十常侍の乱|han|arc-eunuchs
+105|6|189-08c|董卓入洛|董卓の入洛|dong_zhuo|arc-capital
+106|7|189-09b|漢獻帝即位|献帝の即位|han|!Investiture of Emperor Xian, a solemn small boy aged eight in full black Han court robes edged in red and a small ceremonial crown with bead strings. Wide vermilion palace interior, adult officials bowing before his distant, oversized throne on sunlit stone steps. A feeling of isolation.
+107|8|190-02|董卓遷都長安|董卓の長安遷都|dong_zhuo|dong-zhuo-relocation
+108|10|191-01|孫堅陽人破董軍|孫堅が陽人で董卓軍を破る|sun_jian|!Sun Jian the Tiger of Jiangdong in a scarlet turban and bronze lamellar charges with his cavalry through a breaking barricade towards a line of retreating black cavalry at Yangren. Dynamic low-angle view across a wintry plain.
+109|10|191-07|袁紹入主冀州|袁紹が冀州を得る|yuan_shao|!Han Fu formally yields Ji province to Yuan Shao. A charismatic handsome bearded lord in pale gold embroidered robe accepts a bound official seal from a resigned civil governor. Great timber gate of Ye in harvest sunshine, aristocratic retinues.
+110|11|191-12b|孫堅殞於峴山|孫堅、峴山に散る|sun_jian|!Fall of Sun Jian, tiger general of Jiangdong. A riderless warhorse rears as an armored commander in red headwrap falls into his guards' arms in a rocky wooded mountain ambush, arrows striking pine trunks, grim faces, storm light. No blood.
+111|12|192-06|李傕郭汜反攻長安|李傕と郭汜の長安反攻|dong_zhuo|arc-changan
+112|13|193-08|曹操初征徐州|曹操、初めて徐州を攻める|wei|!Cao Cao on a black stallion with short dark beard and crimson cloak ordering the vanguard east from a low ridge towards the walled cities of Xu province. Long ranks, dry autumn fields, glinting spearheads, amber afternoon light.
+113|14|194-06c|曹操回師兗州|曹操、兗州に引き返す|wei|yanzhou-counteroffensive
+114|15|194-08|關中與兗州大饑|関中と兗州の飢饉|wei|chronicle-famine
+115|16|195-06|孫策渡江|孫策の渡江|yuan_shu|!Youthful Sun Ce aged twenty, athletic clean-shaven Han general with a red scarf and light gilded lamellar, first to leap ashore from a transport boat at the Yangtze reeds. Small ships full of his warriors making landfall against brilliant late spring reflected sky.
+116|18|196-09|棗祗倡議屯田|棗祗が屯田を進言|wei|!Agrarian officer Zao Zhi speaks before Cao Cao. An earnest scholar in an unadorned slate robe lays an ear of ripe millet and a miniature plough on a low wooden table beside sealed documents in a military tent. Cao Cao with narrow beard listens intently.
+117|19|197-01c|曹昂讓馬遇難|曹昂が馬を譲り戦死|wei|!Night escape from Wan. Cao Ang, a loyal young adult officer on foot holding up the reins of his chestnut warhorse for his bearded father Cao Cao to mount. Burning tent rows reflected on the river behind them, arrows stuck in timber, tragedy and devotion.
+118|21|198-09|曹操東征呂布|曹操の呂布討伐|wei|xiapi-expedition
+119|23|199-06|劉備東行截袁術|劉備、袁術迎撃に東へ|shu|!Liu Bei, thoughtful slender long-eared warlord in ochre cloak and simple armor, leads his small expedition out of Xu to intercept Yuan Shu. Rear three-quarter view of men on horseback leaving a high eastern gate, morning mist, banners unfurling.
+120|23|199-11|劉備誅車冑|劉備が車冑を討つ|shu|!Governor Che Zhou is overthrown in Xu province. Alarmed official in a dark governor's hat dropping his tally as Liu Bei and his armored men enter a lantern-lit courtyard at night, sword drawn but lowered. Deep tension, no wounds.
+121|24|200-10a|許攸夜投曹營|許攸が曹操に投じる|wei|arc-xuyou
+122|24|200-08|官渡兩軍對峙|官渡の対陣|wei|guandu
+123|26|200-04a|孫策遇刺|孫策襲撃|wu|arc-sunce
+124|27|200-09|劉備初赴汝南|劉備、初めて汝南に赴く|shu|runan-first-mission
+125|27|201-02|劉備再赴汝南|劉備、再び汝南へ|shu|runan-second-mission
+126|28|202-05b|袁氏繼嗣之爭|袁家の後継争い|yuan_shao|!Succession dispute after Yuan Shao's death. Two rival young warlords in ivory mourning garb face one another across a bronze incense burner as nervous ministers form two groups in a lofty hall, mourning banners, hard afternoon light.
+127|29|202-09|曹操北攻黎陽|曹操の黎陽攻撃|wei|liyang-campaign
+128|30|205-01|南皮破袁譚|南皮で袁譚を破る|wei|!Battle of Nanpi in winter. Snow in the air, Cao Cao's victorious cavalry sweep past a fallen white standard before a battered grey rammed earth town gate. A defeated Yuan Tan in ornate pale armor turns his horse to flee, dismay on his face.
+129|31|207-05|北征烏桓|烏桓遠征|wei|wuhuan-expedition
+130|32|207-08c|徐庶薦諸葛亮|徐庶が諸葛亮を薦める|shu|!The traveling scholar Xu Shu in dusty dark blue robe points from a timber veranda to distant cloud-veiled green mountains as he recommends Zhuge Liang to a curious Liu Bei in warm brown silks. A single closed bamboo book on low table, crane and pines.
+131|34|208-08|劉表病逝|劉表の病没|liu_biao|!Last hours of Liu Biao in Xiangyang. An elderly white-bearded provincial governor fading on a brocade couch, his anxious household kneeling beside the bed, a bronze medicine bowl and gauze screens with bamboo shadows. Quiet mournful late summer.
+132|34|208-09b|曹軍長坂追擊|曹操軍の長坂追撃|wei|!The Changban pursuit. Sweeping wide view from among Cao Cao's elite tiger and leopard cavalry charging at speed across a dust-filled ford at dawn, black lamellar horsemen gripping long spears. In the distance a caravan on a winding valley road.
+133|36|208-09c|曹操進據江陵|曹操、江陵に入る|wei|!Cao Cao inspects captured fleets and arsenals at Jiangling. Dignified military lord with a neat black beard and dark wine silk cape stands on a warehouse balcony looking across a huge river harbor of moored wooden Han warships, hundreds of masts in silver mist.
+134|37|208-09b|張飛長坂斷後|張飛、長坂の殿軍|shu|!Zhang Fei stands guard at Changban bridge. Iconic ferocious broad-shouldered shouting black-bearded commander in black lamellar atop a dark horse, holding a single long snake spear straight across a broken timber bridge, a handful of riders in dust behind, enemy in distance.
+135|37|208-09b|關羽引舟接應|関羽の船団が劉備を救う|shu|!Guan Yu at the Han river, long black beard, jade headcloth and dark green robe, stands at the prow of his arriving relief fleet waving exhausted Liu Bei and his refugees aboard. Hand ropes and river mist, golden light on the sails.
+136|38|208-09d|魯肅會劉備|魯粛と劉備の会見|wu|!Lu Su in teal scholar robes visiting the weary Liu Bei in ochre, meeting face to face beside the ragged refugee camp after the Changban retreat. A courier's horse, a distant river, dusk and a narrow shaft of sunlight.
+137|38|208-10c|孫劉締盟|孫劉同盟の成立|wu|sun-liu-alliance
+138|41|208-12a|黃蓋詐降|黄蓋の偽装投降|wu|arc-huang
+139|48|212-02|劉備駐葭萌|劉備、葭萌に駐屯|shu|!Liu Bei establishing his new base at Jiameng pass. Bearded commander in russet cloak and dark armor stands at a high timber fort under construction greeting local elders. Winding turquoise river in steep forested mountain gorge, hazy morning.
+140|49|212-11|劉備與劉璋決裂|劉備と劉璋の決裂|shu|yizhou-campaign
+141|50|213-06|劉備圍雒城|劉備、雒城を囲む|shu|!Siege of Luo city in Sichuan. Huge timber mantlets and a heavy battering ram advancing across a moat under ranks of leather shields, looming battlements half shrouded in rain, dramatic low angle, bronze on emerald.
+142|50|214-05|劉璋獻成都|劉璋が成都を明け渡す|liu_zhang|!Peaceful capitulation of Chengdu. Liu Zhang a middle aged scholar in a grey silk cap and pale robe offers the governor's seal on a red lacquer tray to Liu Bei in golden-brown armor. Open gates, green mountains and quiet townspeople.
+143|51|213-05|曹操受封魏公|曹操が魏公となる|wei|!Cao Cao invested Duke of Wei. Stern middle aged ruler in sumptuous black-red ritual court dress kneels to receive a jade tablet from an imperial envoy on the dais at Ye. A bronze ritual tripodal vessel stands in the firelight.
+144|52|215-07b|曹操進漢中|曹操、漢中に入る|wei|!Cao Cao's army descends victorious into Hanzhong. A mounted lord with a close black beard beside a monumental wooden gate, sweeping panorama of the fertile Han river plain following the steep shadowy mountain pass, light bursting through mist.
+145|53|215-05|孫劉爭奪荊州|孫劉の荊州争奪|wu|!Crisis of Jing province in 215. Tense standoff between Wu marines disembarking into shallows and Shu defenders waiting amid reeds under green banners, two captains stare across a narrow stretch of glittering water, bright summer heat.
+146|55|216-05|曹操進位魏王|曹操が魏王に進む|wei|!Enthronement of Cao Cao as King of Wei. Older graying bearded king standing high on a huge open stone terrace, wearing a black court robe embroidered with gold, dark ceremonial headdress. A sea of bowing officials and crimson banners below.
+147|56|217-11|北方大疫|北方の疫病|wei|chronicle-jianan
+148|57|218-04|劉備進取漢中|劉備の漢中攻略|shu|hanzhong
+149|58|218-10|侯音據宛|侯音が宛で挙兵|wei|!Hou Yin leads the uprising in Wan. Defiant young garrison officer in leather lamellar holds his unsheathed sword aloft among torch-bearing townsmen as the gates are barred at night, fierce amber light and long shadows.
+150|58|219-05|曹操撤出漢中|曹操の漢中撤退|wei|!Retreat from Hanzhong. Aging Cao Cao with a grey-streaked beard looks back wearily from the saddle as his tired troops trudge along a precarious mountainside plank road with pack mules. Rain, distant blue mountain valleys at dusk.
+151|59|219-07b|關羽北攻襄樊|関羽、襄樊を攻める|shu|xiangfan
+152|60|219-12|關羽敗走麥城|関羽、麦城へ敗走|shu|@maicheng
+153|61|220-01|曹操病逝|曹操の病没|wei|!Last winter of Cao Cao in Luoyang. An old bearded strategist on his sickbed leaning on pillows, looking towards snow falling beyond the open lattice. A candle nearly extinguished, his dark military helmet set aside, subdued attendants.
+154|62|221-04|劉備成都稱帝|劉備、成都で即位|shu|arc-han
+155|64|223-05|諸葛亮輔政|諸葛亮の補政|shu|arc-regent
+156|68|226-05|曹丕駕崩|曹丕の崩御|wei|!Passing of Emperor Cao Pi. Solemn imperial mourning procession through the huge double gates of Luoyang palace, empty ritual carriage draped in white silk, ranks of courtiers in hemp robes and tall white streamers bending in a dawn breeze.
+157|68|226-08|孫權再攻江夏|孫権、江夏を攻める|wu|!Sun Quan attacks Jiangxia in 226. Mature square-jawed ruler with dark auburn whiskers and a crimson cloak stands under a canopy aboard a large wooden tower warship directing a naval blockade of a walled river fortress, foreground archers.
+158|69|228-01|隴右響應|隴右の呼応|shu|longyou-response
+159|69|228-02|街亭失守|街亭の敗戦|shu|arc-jieting
+160|69|228-03|馬謖獲罪|馬謖の処罰|shu|arc-masu
+161|70|229-03|武都陰平之役|武都と陰平の戦い|shu|arc-wuyin
+162|70|231-02|再出祁山|再び祁山に出る|shu|arc-qishan
+163|71|229-04|孫權武昌稱帝|孫権、武昌で即位|wu|arc-wu
+164|73|234-08b|諸葛亮病逝五丈原|諸葛亮、五丈原に没す|shu|arc-wuzhang
+165|73|234-09|魏延楊儀之爭|魏延と楊儀の対立|shu|arc-weiyan
+166|75|235-04|軻比能遇刺|軻比能の暗殺|wei|arc-kebineng
+167|76|238-07|司馬懿圍襄平|司馬懿の襄平包囲|wei|liaodong
+168|77|238-06|卑彌呼遣使|卑弥呼の遣使|wei|arc-himiko
+169|78|240-06|姜維出隴西|姜維の隴西出兵|shu|arc-jlongxi
+170|78|247-09|姜維出洮西|姜維の洮西出兵|shu|arc-jtao
+171|79|244-02|曹爽伐蜀|曹爽の蜀征討|wei|!Cao Shuang's expedition against Shu. Young noble Wei commander in expensive polished armor riding a white horse through a narrow treacherous northern mountain gorge. A seemingly endless blocked line of carts and oxen below, nervous quartermasters, ominous clouds.
+172|80|249-02|司馬氏掌政|司馬氏が実権を握る|wei|arc-sima
+173|80|251-04|淮南一叛，王凌之謀|淮南一叛、王凌の謀|wei|arc-wangling
+174|80|255-01|淮南二叛，毌丘儉文欽起兵|淮南二叛、毌丘倹と文欽の挙兵|wei|arc-guanqiu
+175|80|257-05|淮南三叛，壽春之圍|淮南三叛、寿春包囲|wei|arc-dan
+176|81|249-08|姜維築城麴山|姜維、麴山に築城|shu|arc-jniutou
+177|81|250-09|姜維出西平|姜維の西平出兵|shu|arc-jxiping
+178|81|253-04|姜維圍南安|姜維の南安包囲|shu|arc-jnanan
+179|81|254-06|姜維進狄道|姜維の狄道進軍|shu|arc-jdidao
+180|81|255-07|洮西大捷|洮西の大勝|shu|arc-jtaoxi
+181|81|256-08|段谷之敗|段谷の敗戦|shu|arc-jduan
+182|81|257-06|姜維出駱谷|姜維の駱谷出兵|shu|arc-jluo
+183|82|253-04|諸葛恪圍新城|諸葛恪、新城を包囲|wu|!Zhuge Ke at the siege of Hefei New City. Proud sharp-faced commander standing in profile beside a wooden siege catapult and a red canopy, a long earthen fortress in summer heat shimmer, tense men below.
+184|82|253-10|諸葛恪遇害|諸葛恪の暗殺|wu|!Downfall of Zhuge Ke. Frightened Wu minister in a high black official hat rises suddenly from a palace banquet as armored guards emerge from behind a scarlet silk screen, a bronze cup tipping, dramatic interior, before any violence.
+185|84|263-08|魏軍伐蜀|魏軍の蜀征討|wei|wei-invades-shu
+186|84|263-11|成都請降|成都の降伏|shu|arc-chengdu
+187|85|263-10|諸葛瞻戰死綿竹|諸葛瞻、綿竹で戦死|shu|!Last stand of Zhuge Zhan at Mianzhu. Noble young adult Shu general with abbreviated beard, battered jade cloak and bronze lamellar bracing with the last defenders beneath a torn banner, burning palisade, spears closing in through smoke. Tragic and heroic, no wounds.
+188|86|265-12|司馬炎受禪建晉|司馬炎が晋を建てる|wei|arc-jin
+189|87|272-08|步闡據西陵|歩闡が西陵に拠る|wu|!Bu Chan rebels at Xiling. Isolated gray face of Wu fortress governor on a watchtower overlooking a dark gorge of the Yangtze, his men lowering a red banner and sending a messenger out of a side gate. Storm winds, autumn forest.
+190|87|278-01|羊祜籌劃伐吳|羊祜が呉征討を献策|wei|!Yang Hu, aged cultured Jin general with a white beard in simple robes and blue mantle, discussing invasion strategy at a low table with miniature wooden ships and a river relief model in his Xiangyang study overlooking the misty Han river. Luminous window.
+191|88|279-11b|賈充節度諸軍|賈充が諸軍を指揮|wei|arc-jiahq
+192|89|280-02|王濬以筏排鐵錐|王濬、筏で鉄の杭を除く|wei|!Fleet of Jin descending through the Three Gorges. Dramatic close river view of huge disposable bamboo rafts studded with straw dummies snagging submerged iron spikes in white water before a line of wooden tower warships. Bronze-armored sailors watching from a ship rail.
+193|90|280-03|王濬入建業|王濬が建業に入る|wei|arc-jianye
+194|16|194-11|陶謙病逝|陶謙の病没|shu|!Passing of Tao Qian in Xu province. Elderly grey-bearded Han governor in white robe, reclining on his deathbed attended by two worried magistrates. Lacquered official seal on a low table. Pale red curtains part to reveal autumn rooftops at dawn.
+195|19|197-01|張繡反擊曹營|張繡が曹操の陣を急襲|wei|!Zhang Xiu rises against Cao Cao at Wan. Young bearded armored cavalry commander with a dark red cape lowers his spear as the attack signal, leading western cavalry through a half-open timber palisade to surprise the camp under a moonlit sky. Wide perspective from inside the gate.
+196|39|208-11c|程普領右部督|程普が右部督を務める|wu|!Cheng Pu takes joint command of the Wu fleet. Elderly rugged gray-whiskered veteran in bronze scale armor with a bright red neck scarf takes the command tally from a young official on a wooden flagship deck in a crisp river wind. Rows of disciplined marines await orders with oars upright.
+197|67|225-07b|南中傳說，孟獲被擒|南中の伝承、孟獲を捕らえる|shu|!The legendary capture of Meng Huo. A proud burly southern chieftain with dark curly hair and a broad hammered bronze collar, captured but defiant, flanked by two Shu spearmen in the shade of a forest camp, banners and steep tropical mountains beyond. Midday gold.
+198|47|211-09b|馬超疑韓遂|馬超、韓遂を疑う|ma_teng|!Ma Chao suspects Han Sui. A striking young armored general wearing a white horsehair crest angrily examines a visibly smudged silk dispatch at a low campaign table, while an older frontiersman in dark fur stands apart in distrust. Inside a lamplit tent, high emotional tension.
+199|59|219-07c|漢水暴漲|漢水の氾濫|shu|!Torrential rain in the Han river valley before the battle of Fan. View from the bank of an immense swollen river breaching its natural levee into farmland in a roaring torrent, willow trees bending, frightened boatmen on the riverbank. A distant walled city, high dark storm sky split by sunbeams. No battle yet.
+200|65|223-12|蜀吳復交|蜀呉の国交回復|wu|!Renewal of the alliance between Shu and Wu. Two dignified Han Chinese envoy delegations, one in red and one in teal, exchanging official documents with both hands in the ceremonial courtyard of a grand timber palace, incense and white birds in the sunrise. A joyful diplomatic occasion.

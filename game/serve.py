@@ -433,7 +433,7 @@ def map_canal_static_assets():
 
 def map_detail_static_assets():
     from itertools import chain
-    charts = ('world', 'outpost', 'normal', 'large', 'giant', *(f'eqc-{x}-{y}' for x in range(12) for y in range(12)))
+    charts = ('world', 'expanded', 'outpost', 'normal', 'large', 'giant', *(f'eqc-{x}-{y}' for x in range(-2, 12) for y in range(-2, 12)))
     files = (f'assets/map-detail/{projection}-{x}-{y}.webp'
              for projection, count in [('eqc', 6), ('laea', 4)]
              for x in range(count) for y in range(count))
@@ -1043,6 +1043,8 @@ def main():
               '/map-d22-412-data.js': ('map-d22-412-data.js', 'text/javascript; charset=utf-8'),
               '/assets/map-d22-412.webp': ('assets/map-d22-412.webp', 'image/webp'),
               '/map-harbours.js': ('map-harbours.js', 'text/javascript; charset=utf-8'),
+              '/map-rim-data.js': ('map-rim-data.js', 'text/javascript; charset=utf-8'),
+              '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),
               '/map-gis-data.js': ('map-gis-data.js', 'text/javascript; charset=utf-8'),
               '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),

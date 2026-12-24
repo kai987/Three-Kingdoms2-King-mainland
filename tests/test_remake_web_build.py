@@ -143,6 +143,10 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 expected[f'{prefix}record-{i:03}.webp'] = (1672, 941)
                 expected[f'{prefix}4k/record-{i:03}.webp'] = (3840, 2160)
         self.assertEqual(len(expected), 208)
+        for i in range(101, 201):
+            expected[f'{prefix}record-{i:03}.webp'] = (1672, 941)
+            expected[f'{prefix}4k/record-{i:03}.webp'] = (3840, 2160)
+        self.assertEqual(len(expected), 408)
         self.assertEqual(SERVER.historical_cover_static_assets(),
                          {'/' + name: (name, 'image/webp') for name in expected})
         published = {name: source for name, source in WEB.static_allowlist().items() if name.startswith(prefix)}

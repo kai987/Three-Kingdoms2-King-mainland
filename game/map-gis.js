@@ -10,6 +10,7 @@
  // Optional entry cameras for the Map 5.0 landscapes.
  // A subsequent pan, scenario selection or load uses the normal map camera.
  const focus=new Map([
+  ...Object.entries(root.GameMapRim?.cameras||{}),
   ['jiangling',{x:1066,y:586,zoom:24}],
   ['mobei',{x:848,y:42,zoom:24}],
   ['ganges',{x:353,y:719,zoom:24}],

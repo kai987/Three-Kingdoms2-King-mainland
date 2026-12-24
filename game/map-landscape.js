@@ -609,8 +609,9 @@
   const projection=svg.dataset.projection;
   const [w,h,count]=svg.dataset.gis?[156,150,12]:projection==='eqc'?[312,300,6]:[338,256,4];
   const {x,y,width,height}=svg.viewBox.baseVal;
-  const left=Math.max(0,Math.floor(x/w)),right=Math.min(count,Math.ceil((x+width)/w));
-  const top=Math.max(0,Math.floor(y/h)),bottom=Math.min(count,Math.ceil((y+height)/h));
+  const min=svg.dataset.rim?-2:0;
+  const left=Math.max(min,Math.floor(x/w)),right=Math.min(count,Math.ceil((x+width)/w));
+  const top=Math.max(min,Math.floor(y/h)),bottom=Math.min(count,Math.ceil((y+height)/h));
   const previous=tileWindows.get(layer);
   // Horizon and overlay updates remain live during a pan. A failed image
   // removes its node, so the next frame must reconcile the window again.

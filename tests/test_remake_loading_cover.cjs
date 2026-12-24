@@ -144,7 +144,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   assert.equal(art.large,'/nested/assets/loading/history/4k/'+name+'.webp');
   assert.equal(api.episodeArts({...row,main_scenario:{fictional:true}}).length,0);
  }
- assert.equal(api.episodeArts(early).length,5);
+ assert.equal(api.episodeArts(early).length,7);
  const fire=api.episodeArts({id:'mainland221-07'})[0];
  assert.equal(fire.when,'222-06');
  assert.deepEqual([...fire.title],['222年・夷陵，陸遜火燒連營','222年・夷陵の戦い、陸遜の火計']);
@@ -157,7 +157,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  api.setScenarios([late,imaginary,early,{id:'mainland207-09',title:'三顧茅廬'}]);f.changeMotion(false);assert.equal(pictures.length,0);
  tick(6000);assert.equal(pictures[0].src,'/nested/assets/loading/history/184-02.webp');
  pictures[0].onerror();tick(6000);
- for(const key of ['changshe','guangzong','record-003','record-004','winter-beacon']){
+ for(const key of ['changshe','record-101','guangzong','record-003','record-102','record-004','winter-beacon','record-130']){
   const skipped=pictures.pop();
   assert(skipped.src.endsWith('/'+key+'.webp'));
   if(key==='winter-beacon'){
@@ -176,7 +176,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中對');
  f.window.GameI18n={locale:'ja'};f.emit('game-language-change');
  assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中対');
- for(const key of ['record-033','record-034']){
+ for(const key of ['record-033','record-131','record-034','record-132']){
   tick(6000);const extra=pictures.pop();
   assert(extra.src.endsWith('/'+key+'.webp'));extra.onerror();
  }
@@ -215,11 +215,11 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  f.document.createElement=tag=>{const element=create(tag);if(tag==='img')frames.push(element);return element;};
  api.setScenarios(rows);f.changeMotion(false);
  assert.deepEqual(rows.map(r=>r.id),order,'No reordering of the actual scenario menu');
- const timeline=fs.readFileSync(path.join(__dirname,'../docs/verification/map-508/timeline.tsv'),'utf8')
+ const timeline=fs.readFileSync(path.join(__dirname,'../docs/verification/map-510/timeline.tsv'),'utf8')
   .trim().split('\n').slice(1).map(line=>line.split('\t'));
  const expected=timeline.slice(1).map(row=>row[1]);
- assert.equal(timeline.length,108);
- assert.equal(new Set(timeline.map(row=>row[1])).size,108);
+ assert.equal(timeline.length,208);
+ assert.equal(new Set(timeline.map(row=>row[1])).size,208);
  const sequence=api.gallery(rows);
  assert.deepEqual(Array.from(sequence,s=>s.large.split('/').at(-1)),timeline.map(r=>r[1]+'.webp'));
  for(const s of sequence)assert.match(s.large,/\/4k\//);
