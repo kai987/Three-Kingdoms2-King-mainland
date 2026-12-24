@@ -261,6 +261,9 @@ def historical_cover_static_assets():
     """Publish the catalog paintings and the curated historical scenes."""
     assets = {}
     keys = ['zhang-jiao', 'changshe', 'guangzong', 'baima', 'longzhong', 'changban', 'xiaoyao', 'white-robes', 'yiling', 'eight-formations', 'wooden-ox', 'ganlu']
+    # Keep both web entry points on the same explicit list as the carousel.
+    registry = (HERE / 'loading-cover.js').read_text(encoding='utf-8')
+    keys.extend(re.findall(r'^  \["mainland[0-9]{3}-[0-9]{2}(?:-[a-z]+)?","(record-[0-9]{3})",', registry, re.M))
     keys.extend(Path(name).stem for name in playable_catalogs()
                 if re.fullmatch(r'(?:campaigns|supplements)/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name))
     for key in keys:

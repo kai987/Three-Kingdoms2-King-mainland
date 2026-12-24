@@ -196,8 +196,17 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
 .court-chapter i{background:linear-gradient(45deg,#783926,#aa7844)}
 .court-chapter>span{grid-column:2;position:relative;padding-right:5px;overflow-wrap:anywhere;text-wrap:balance}
 .court-chapter b{display:block;width:100%;font:600 1.05em var(--ui);color:#f9cf7f;border-bottom:1px solid #a38550;margin-bottom:5px;padding-bottom:3px}
-.court-scenes{display:flex;gap:6px;overflow:auto;scrollbar-width:thin}
-#inspector .court-scenes :is(#scenario-cover,.scenario-scene){display:block;flex:1;height:64px;min-width:68px;width:auto;margin:0;border:1px solid #a08652;position:relative;overflow:hidden;padding:0;background:#051c19}
+/* A large chapter can contain more than ten plates. Keep the caption legible
+   and give mouse users explicit controls as well as touch scrolling. */
+.court-plates{display:flex;align-items:stretch;gap:3px;min-width:0;flex:none}
+.court-scenes{display:flex;flex:1;min-width:0;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scroll-snap-type:x proximity}
+#inspector .court-plates button[data-plate-step]{
+ min-width:0;width:25px;flex:none;margin:0;padding:0;background:#0b2724;color:#ffdf9a;
+ font:26px/1 Georgia,serif;border:1px solid #947748
+}
+#inspector .court-plates button[data-plate-step]:disabled{opacity:.42}
+.court-plates:has(.court-scenes button:only-child) [data-plate-step]{display:none}
+#inspector .court-scenes :is(#scenario-cover,.scenario-scene){display:block;scroll-snap-align:start;flex:1 0 min(100%,clamp(96px,7vw,150px));height:64px;min-width:0;width:auto;margin:0;border:1px solid #a08652;position:relative;overflow:hidden;padding:0;background:#051c19}
 #inspector .court-scenes button img{
  display:block;position:absolute;inset:0 0 auto auto;width:144%;height:100%;
  object-fit:cover;object-position:right 35%

@@ -144,7 +144,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   assert.equal(art.large,'/nested/assets/loading/history/4k/'+name+'.webp');
   assert.equal(api.episodeArts({...row,main_scenario:{fictional:true}}).length,0);
  }
- assert.equal(api.episodeArts(early).length,3);
+ assert.equal(api.episodeArts(early).length,5);
  const fire=api.episodeArts({id:'mainland221-07'})[0];
  assert.equal(fire.when,'222-06');
  assert.deepEqual([...fire.title],['222年・夷陵，陸遜火燒連營','222年・夷陵の戦い、陸遜の火計']);
@@ -157,7 +157,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  api.setScenarios([late,imaginary,early,{id:'mainland207-09',title:'三顧茅廬'}]);f.changeMotion(false);assert.equal(pictures.length,0);
  tick(6000);assert.equal(pictures[0].src,'/nested/assets/loading/history/184-02.webp');
  pictures[0].onerror();tick(6000);
- for(const key of ['changshe','guangzong','197-07','winter-beacon']){
+ for(const key of ['changshe','guangzong','record-003','record-004','winter-beacon']){
   const skipped=pictures.pop();
   assert(skipped.src.endsWith('/'+key+'.webp'));
   if(key==='winter-beacon'){
@@ -176,6 +176,10 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中對');
  f.window.GameI18n={locale:'ja'};f.emit('game-language-change');
  assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中対');
+ for(const key of ['record-033','record-034']){
+  tick(6000);const extra=pictures.pop();
+  assert(extra.src.endsWith('/'+key+'.webp'));extra.onerror();
+ }
  tick(6000);
  assert.equal(pictures[3].src,'/nested/assets/loading/history/211-07-tongguan.webp');
  f.changeMotion(true);pictures[3].onload();assert.equal(timers.size,1,'Reduced motion keeps a single six-second clock');
@@ -195,7 +199,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
 }
 
 // Shuffle the actual selectable catalog and simulate a missing image at every step.
-// Dates belong to the paintings, not necessarily to the openings they accompany.
+// Check that paintings stay inside their opening, regardless of depicted year.
 {
  const f=fixture({paths:true,prefix:'/nested/'}),api=f.window.GameLoadingCover;
  const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,'../game/data/',name),'utf8'));
@@ -211,12 +215,14 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  f.document.createElement=tag=>{const element=create(tag);if(tag==='img')frames.push(element);return element;};
  api.setScenarios(rows);f.changeMotion(false);
  assert.deepEqual(rows.map(r=>r.id),order,'No reordering of the actual scenario menu');
- const expected=[
-  '184-02','changshe','guangzong','188-06','190-01','191-10','194-06','spring-town','196-06','197-07','198-03','baima','200-01','201-05','202-06',
-  'winter-beacon','207-09','longzhong','river-dusk','changban','red-fleet','208-10','209-06','210-11','211-07-tongguan','212-06','212-12','xiaoyao','215-08','217-07',
-  '219-07','white-robes','221-07','yiling','225-07','227-02','eight-formations','wooden-ox','234-02',
-  '235-01','238-01','249-01','ganlu','263-05','279-11'
- ];
+ const timeline=fs.readFileSync(path.join(__dirname,'../docs/verification/map-508/timeline.tsv'),'utf8')
+  .trim().split('\n').slice(1).map(line=>line.split('\t'));
+ const expected=timeline.slice(1).map(row=>row[1]);
+ assert.equal(timeline.length,108);
+ assert.equal(new Set(timeline.map(row=>row[1])).size,108);
+ const sequence=api.gallery(rows);
+ assert.deepEqual(Array.from(sequence,s=>s.large.split('/').at(-1)),timeline.map(r=>r[1]+'.webp'));
+ for(const s of sequence)assert.match(s.large,/\/4k\//);
  for(const [i,key] of expected.entries()){
   assert.equal(queue.length,1);
   const {fn,ms}=queue.shift();
@@ -238,15 +244,6 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
 
  // Check the actual Start handler once per painting, including multiple
  // protagonists inside one gallery, against the playable opening rosters.
- const picks={
-  '184-02':'yellow_turban yellow_turban han yellow_turban',
-  '188-06':'han','190-01':'yuan_shao','191-10':'yuan_shao','194-06':'wei',
-  '196-06':'wei wei','197-07':'lubu','198-03':'lubu','200-01':'wei wei','201-05':'yuan_shao','202-06':'yuan_shang',
-  '207-09':'wei shu shu','208-10':'wei shu wu wu','209-06':'wei','210-11':'wu','211-07-tongguan':'ma_teng','212-06':'ma_teng',
-  '212-12':'shu','215-08':'wei wu','217-07':'shu','219-07':'shu wu',
-  '221-07':'shu wu','225-07':'shu','227-02':'shu shu','234-02':'shu shu',
-  '235-01':'shu','238-01':'wei','249-01':'wei wei','263-05':'wei','279-11':'wei'
- };
  const roster=['campaigns','supplements'].flatMap(group=>read(group+'/index.json').catalogs.map(read));
  // A chapter uses its opening lead, even when another general appears in
  // the adjacent painting. Verify against an independent dated roster.
@@ -260,7 +257,11 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   assert.equal(chapter.factions.find(r=>r.id===lead)?.captain,ruler,id);
  }
  assert.equal(api.scenarioLead('missing'),undefined);
- const choices=Object.entries(picks).flatMap(([key,ids])=>ids.split(' ').map(id=>['mainland'+key,id]));
+ // Each title chapter stays contiguous. A scene's own year cannot move it
+ // into another chapter, nor may an alternate split the historical sequence.
+ const byChapter=[...chapters].sort((a,b)=>Number(a[4])-Number(b[4])||a[0].localeCompare(b[0]));
+ assert.deepEqual(timeline.filter((r,i)=>!i||r[0]!==timeline[i-1][0]).map(r=>r[0]),byChapter.map(r=>r[0]));
+ const choices=timeline.map(([id,key,lead])=>[id,lead]);
  assert.equal(choices.length,expected.length+1);
  for(const [index,[scenario,faction]] of choices.entries()){
   assert(roster.find(r=>r.id===scenario).factions.some(r=>r.id===faction),scenario+' '+faction);

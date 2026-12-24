@@ -829,10 +829,7 @@ function titleActions(scenarios){
    <p>${battleText('歷史場景與選單插畫採用 AI 輔助創作。','歴史画・メニューの挿絵は AI を活用して制作しました。')}</p>
    <a href="https://github.com/kai987/Three-Kingdoms2-King-mainland" target="_blank" rel="noopener">${battleText('專案與貢獻者','プロジェクトと貢献者')} ↗</a></article>`,close);
  $('#title-gallery').onclick=()=>{
-  const scenes=scenarios.flatMap(row=>{
-   const opening=title.openingArt(row);
-   return opening?[{...opening,large:title.historicalArt(row,true)},...title.episodeArts(row)]:[];
-  }).sort((a,b)=>a.when.localeCompare(b.when));
+  const scenes=title.gallery(scenarios);
   const caption=s=>Array.isArray(s.title)?battlePlain(...s.title):GameI18n.t(s.title);
   const gallery=()=>{
    openDialog(battlePlain('歷史圖鑑','歴史絵巻'),`<div class="court-gallery">${scenes.map((s,i)=>
@@ -848,6 +845,12 @@ function titleActions(scenarios){
  };
 }
 
+// A place alone can identify two different paintings in the same chapter.
+const shortSceneTitles={
+ 'red-fleet':['周瑜督戰','周瑜の指揮'],'208-10':['黃蓋火攻','黄蓋の火攻め'],
+ 'record-040':['曹軍疫起','曹軍の疫病'],'record-043':['江陵攻防','江陵の攻防'],
+ 'record-067':['孟獲獲釋','孟獲の解放'],'record-072':['吳船出海','呉船の出航']
+};
 function scrollOfYears(rows,selected){
  return rows.map(row=>{
   const fictional=row.main_scenario?.fictional;
@@ -869,15 +872,15 @@ function selectFaction(){
  gameAudio.setScene('menu');
  const current=view.catalog.scenario_id;
  const scenarios=view.catalog.scenarios,pack=view.catalog.world_pack;
- // Keep the catalogue in its original order for the title carousel. Both
- // selectors share these two sorted lists for the lifetime of this menu.
+ // Sort copies only. The gallery and carousel follow this same chapter order.
  const fictional=row=>!!row.main_scenario?.fictional;
  const grouped=[
   {label:'史实',heading:battleText('歷史劇本','史実シナリオ'),rows:[]},
   {label:'假想',heading:battleText('假想劇本','仮想シナリオ'),rows:[]}
  ];
  for(const row of scenarios)grouped[Number(fictional(row))].rows.push(row);
- for(const {rows} of grouped)rows.sort((a,b)=>a.year-b.year||a.month-b.month||a.id.localeCompare(b.id));
+ for(const {rows} of grouped)rows.sort(globalThis.GameLoadingCover?.compareChapters??
+  ((a,b)=>a.year-b.year||a.month-b.month||a.id.localeCompare(b.id)));
  const [realCount,imaginaryCount]=grouped.map(g=>g.rows.length);
  titleActions(scenarios);
  let fullWorld=!!view.catalog.full_world;
@@ -922,21 +925,27 @@ function selectFaction(){
   const scenarioExtra=`${meta.story_note_i18n?.['zh-Hant']?`<p>${escapeHtml(meta.story_note_i18n['zh-Hant'])}</p>`:''}${meta.official_same_date_title?`<p>同年月官方剧本：${escapeHtml(meta.official_same_date_title['zh-Hant'])}。</p>`:''}${meta.scope_note?`<p>${escapeHtml(meta.scope_note)}</p>`:''}${chronology?`<details class="chronology-exceptions"><summary>人物年代例外</summary><p>以下个别年代修订仅适用于本剧本。游戏设定不等同史实。</p><ul>${chronology}</ul></details>`:''}`;
   const lifespanOptions=Object.entries(lifespanLabels).map(([id,labels])=>
    `<option value="${id}" data-l10n-native="${GameI18n.locale}" ${campaignLifespan===id?'selected':''}>${labels[GameI18n.locale==='ja'?1:0]}</option>`).join('');
-  const opening=globalThis.GameLoadingCover?.openingArt?.(base);
-  const art=opening?.url;
-  const episodes=globalThis.GameLoadingCover?.episodeArts?.(base)??[];
-  // The chapter already shows its year. Keep each thumbnail distinguishable at phone widths.
-  const shortCaption=text=>text.replace(/^[0-9–]+年[^・、]*[・、]/u,'').split(/[，、]/u)[0];
-  const banner=art?`<button type="button" id="scenario-cover">
-    <img alt="" decoding="async" src="${escapeHtml(art)}">
-    <span>${battleText('放大封面','表紙を拡大')} <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
-  </button>`:'';
+  const plates=globalThis.GameLoadingCover?.paintings?.(base)??[];
+  const plateTitle=plate=>Array.isArray(plate.title)?battlePlain(...plate.title):GameI18n.t(plate.title);
+  const plateCards=plates.map(plate=>{
+   const title=plateTitle(plate);
+   const compact=shortSceneTitles[plate.key??base.id.slice('mainland'.length)];
+   const label=compact?battleText(...compact):Array.isArray(plate.title)?battleText(...plate.title.map(text=>
+    text.replace(/^(?:[0-9–]+年[^・、]*|景初年間|建安年間|初平年間)[・、]/u,'').split(/[，、]/u)[0])):
+    battleText('放大封面','表紙を拡大');
+   const id=plate.key?`class="scenario-scene" data-art="${plate.key}"`:'id="scenario-cover"';
+   return `<button type="button" ${id} title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">
+    <img alt="" decoding="async" src="${escapeHtml(plate.url)}"><span>${label}</span></button>`;
+  }).join('');
+  const strip=plateCards?`<div class="court-plates">
+   <button type="button" data-plate-step="-1" aria-label="${battlePlain('上一幅','前の絵')}">‹</button>
+   <div class="court-scenes">${plateCards}</div>
+   <button type="button" data-plate-step="1" aria-label="${battlePlain('下一幅','次の絵')}">›</button>
+  </div>`:'';
   const content=`<section class="court-scroll">
   <label class="field setup-scenario" for="scenario">选择剧本<select id="scenario">${options}</select></label>
   <div class="court-chapters">${chaptersHTML}</div>
-  <div class="court-scenes">${banner}
-  ${episodes.map(episode=>`<button type="button" class="scenario-scene" data-art="${episode.key}" title="${escapeHtml(battlePlain(...episode.title))}"><img alt="" decoding="async" src="${escapeHtml(episode.url)}"><span>${battleText(...episode.title.map(shortCaption))}</span></button>`).join('')}
-  </div></section>
+  ${strip}</section>
   <div class="setup-fields"><label class="field" for="difficulty">游戏难度<select id="difficulty">${['easy','normal','hard'].map(id=>`<option value="${id}" ${campaignDifficulty===id?'selected':''}>${difficultyName(id)}</option>`).join('')}</select></label>
   <label class="field" for="lifespan">${battleText('武將壽命','武将の寿命')}<select id="lifespan" aria-describedby="lifespan-help">${lifespanOptions}</select></label>
   ${pack?`<label class="world-option"><input type="checkbox" id="full-world" ${fullWorld?'checked':''}>
@@ -999,8 +1008,30 @@ function selectFaction(){
     enlarged.onerror=()=>{enlarged.onerror=null;enlarged.src=small;link.hidden=true;};
    };
   }
-  if(art)bindPainting($('#scenario-cover'),Array.isArray(opening.title)?battlePlain(...opening.title):opening.title,art,GameLoadingCover.historicalArt(base,true));
-  for(const episode of episodes)bindPainting($(`[data-art="${episode.key}"]`),battlePlain(...episode.title),episode.url,episode.large);
+  for(const plate of plates){
+   const button=plate.key?$(`[data-art="${plate.key}"]`):$('#scenario-cover');
+   bindPainting(button,plateTitle(plate),plate.url,plate.large);
+  }
+  const stripNode=$('.court-scenes');
+  if(stripNode){
+   const steps=stripNode.parentElement.querySelectorAll('[data-plate-step]');
+   const updateSteps=()=>{
+    const end=stripNode.scrollWidth-stripNode.clientWidth;
+    steps[0].disabled=stripNode.scrollLeft<1;
+    steps[1].disabled=stripNode.scrollLeft>=end-1;
+   };
+   for(const button of steps)button.onclick=()=>{
+    const card=stripNode.firstElementChild;
+    const stride=card.nextElementSibling?card.nextElementSibling.offsetLeft-card.offsetLeft:card.offsetWidth;
+    stripNode.scrollBy({left:Number(button.dataset.plateStep)*stride});
+   };
+   stripNode.onscroll=updateSteps;
+   if(globalThis.ResizeObserver)new ResizeObserver((_,observer)=>{
+    if(!stripNode.isConnected)observer.disconnect();
+    else updateSteps();
+   }).observe(stripNode);
+   updateSteps();
+  }
   if(observerEntry)$('#setup-summary').insertAdjacentHTML('afterend',`<p id="observation-help" class="small">${battleText('觀戰可暫停接管勢力，下令後交還 AI。','一時停止して勢力を操作し、AIに戻せます。')}</p>`);
   const refreshPreview=(id=setupPreview.faction,focus=setupPreview.focus,reveal=false)=>{
    setPreviewFaction(id,focus,reveal);

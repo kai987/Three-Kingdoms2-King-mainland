@@ -134,6 +134,15 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         for key in ('zhang-jiao', 'changshe', 'guangzong', 'baima', 'longzhong', 'changban', 'xiaoyao', 'white-robes', 'yiling', 'eight-formations', 'wooden-ox', 'ganlu'):
             expected[f'{prefix}{key}.webp'] = (1672, 941)
             expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
+        # Freeze the legacy editions. Each remaining Map 5.03 record
+        # has its own preview and matching high-resolution file.
+        art = (ROOT / 'tools/map-508/scenes.txt').read_text(encoding='utf-8').splitlines()
+        self.assertEqual(len(art), 90)
+        for i, row in enumerate(art, 1):
+            if '|' in row:
+                expected[f'{prefix}record-{i:03}.webp'] = (1672, 941)
+                expected[f'{prefix}4k/record-{i:03}.webp'] = (3840, 2160)
+        self.assertEqual(len(expected), 208)
         self.assertEqual(SERVER.historical_cover_static_assets(),
                          {'/' + name: (name, 'image/webp') for name in expected})
         published = {name: source for name, source in WEB.static_allowlist().items() if name.startswith(prefix)}
