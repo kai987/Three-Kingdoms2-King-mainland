@@ -1283,6 +1283,11 @@ def run(campaign, state, payload):
         from .domestic import finish_faction_turn
         owners = (sorted({city.owner for city in state.cities.values()} - {state.player,'neutral'})
                   if ai.v21 else sorted(campaign.catalog.factions))
+        # The closing domestic phase has no battles, conquests or diplomacy.
+        # Reconcile the entire board on entry. Only the previous owner's final
+        # orders and the next owner's preparations can change appointments
+        # between passes. No roster or eligibility crosses an order boundary.
+        previous = None
         for owner in owners:
             if owner != state.player:
                 fronts = dict(defence_fronts.get(owner, {}))
@@ -1290,7 +1295,9 @@ def run(campaign, state, payload):
                     fronts[key] = max(fronts.get(key, 0), amount)
                 finish_faction_turn(campaign, state, owner,
                                     outlook=None if ai.coordinated_transport else ai.grain_outlook(owner),
-                                    priority_fronts=fronts)
+                                    priority_fronts=fronts,
+                                    settlement_owners=None if previous is None else (previous, owner))
+                previous = owner
                 if 'transport_infrastructure' in x or transport_infrastructure.is_observed():
                     transport_infrastructure.consider_ai(campaign,state,owner)
                 if ai.adaptive:

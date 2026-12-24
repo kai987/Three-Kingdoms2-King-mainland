@@ -1579,3 +1579,19 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #world-map:not([data-range=atlas]) #map-rim .rim-regions,
 #world-map:not([data-range=local]) #map-rim .rim-label{display:none}
 #world-map[data-range=atlas] #map-rim [data-corridor]{opacity:.58}
+
+/* The chapter list stays interactive until the chosen map has painted. */
+#chapter-loading{
+ position:fixed;z-index:9000;inset:42% auto auto 50%;transform:translate(-50%,-50%);
+ display:flex;align-items:center;gap:.85em;padding:.78em 1.36em;pointer-events:none;
+ white-space:nowrap;color:#ffebba;background:#092520f5;border:1px solid #ffe3a1;
+ box-shadow:0 0 0 3px #574024,0 0 0 4px #c79a51,0 8px 28px #0009;
+ font:600 clamp(16px,2.3vw,23px)/1.4 var(--ui);letter-spacing:.07em;
+}
+#chapter-loading::before{
+ content:"";width:1.16em;height:1.16em;border-radius:50%;border:2px solid #ad844777;
+ border-top-color:#ffe4a0;border-bottom-color:#e0b565;animation:chapter-wind .82s linear infinite;
+}
+.court-chapter[data-loading]{outline:2px solid #ffe4a0;outline-offset:-3px}
+@keyframes chapter-wind{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#chapter-loading::before{animation:none}}

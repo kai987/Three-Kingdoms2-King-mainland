@@ -113,9 +113,7 @@ class Protection:
         if self.state.extension.get(staging_supply.FIELD):
             if self.marches is None:
                 self.marches = {row['id']: row for row in self.state.extension['travel']['marches']}
-            for row in staging_supply.active(self.state, marches=self.marches):
-                if row['city'] != city.id:
-                    continue
+            for row in staging_supply.active(self.state, marches=self.marches, city=city.id):
                 if row['army'] == army and row['route_day'] == route_day:
                     own += row['reserved']
                 else:

@@ -869,7 +869,21 @@ function scrollOfYears(rows,selected){
  }).join('');
 }
 
+// Give the compositor one frame before parsing the next map. Only the
+// newest selection can commit. The list and the back button stay available.
+let chapterRequest=null;
+function cancelChapter(){
+ if(!chapterRequest)return;
+ const {frame,blocked,indicator,stage,choice}=chapterRequest;
+ chapterRequest=null;
+ cancelAnimationFrame(frame);
+ choice?.removeAttribute('data-loading');
+ stage.removeAttribute('aria-busy');
+ for(const node of blocked)node.inert=false;
+ indicator.remove();
+}
 function selectFaction(){
+ cancelChapter();
  clearDialogueFeedback();
  setObserverPlaying(false);
  if(typeof siegeUI!=='undefined')siegeUI?.stop();
@@ -901,6 +915,47 @@ function selectFaction(){
   // The Central Plains and middle Yangtze share the frame on the wide EQC map.
   if(frame)mapNavigation?.focus(...atlas.project(112,33.5),2.5);
  }
+ let previewError;
+ function clearPreviewError(){
+  if(previewError&&$('#notice').textContent===previewError)notice();
+  previewError=null;
+ }
+ function queueChapter(id,choice){
+  cancelChapter();
+  const option=scenarios.find(row=>row.id===id);
+  if(!option)return;
+  clearPreviewError();
+  const stage=$('#stage'),indicator=document.createElement('div');
+  const prior=setupPreview,seed=$('#seed').value;
+  const blocked=[stage,...document.querySelectorAll('#inspector .setup-content,#inspector .setup-fields,#inspector .actions,#inspector .court-plates')].filter(n=>!n.inert);
+  for(const node of blocked)node.inert=true;
+  indicator.id='chapter-loading';
+  indicator.setAttribute('role','status');
+  indicator.setAttribute('aria-live','polite');
+  indicator.setAttribute('data-l10n-native',GameI18n.locale);
+  indicator.textContent=battlePlain('載入劇本中','シナリオ読込中')+' · '+option.year+ '年';
+  stage.setAttribute('aria-busy','true');
+  choice?.setAttribute('data-loading','');
+  document.body.append(indicator);
+  const job=chapterRequest={blocked,stage,choice,indicator};
+  job.frame=requestAnimationFrame(()=>{
+   if(chapterRequest!==job)return;
+   job.frame=requestAnimationFrame(()=>{
+    if(chapterRequest!==job)return;
+    try{
+     if(prior!==setupPreview||!$('#scenario'))return;
+     chooseChapter(id,{seed,fromList:!!choice});
+     if(choice)choice.focus({preventScroll:true});
+    }catch(error){
+     console.error(error);
+     setupPreview=prior;
+     draw(prior.id,{seed,faction:prior.faction});
+     previewError=battlePlain('劇本載入失敗，請重試','シナリオを読み込めませんでした。再試行してください。');
+     notice(previewError,true);
+    }finally{cancelChapter();}
+   });
+  });
+ }
  const initial=scenarios.find(x=>x.id===current)||scenarios[0];
  $('#main-menu').disabled=true;$('#main-menu').setAttribute('aria-expanded','true');
  if($('#faction-diplomacy'))$('#faction-diplomacy').disabled=true;
@@ -916,10 +971,11 @@ function selectFaction(){
   const choice=byId.get(candidates.find(id=>byId.has(id)))||option.factions[0];
   const preferred=choice.id,focus=choice.city;
   setupPreview={...option,faction:preferred,focus,district:setupPreview?.district?focus:null};
-  const chaptersHTML=grouped.map(({heading,rows},i)=>rows.length?`<div class="court-volume" role="group" aria-labelledby="volume-${i}">
+  const retained=keep?.fromList&&$('#inspector .court-scroll');
+  const chaptersHTML=retained?'':grouped.map(({heading,rows},i)=>rows.length?`<div class="court-volume" role="group" aria-labelledby="volume-${i}">
     <div class="court-volume-heading" id="volume-${i}">${heading}</div>
     ${scrollOfYears(rows,scenario)}</div>`:'').join('');
-  const options=grouped.map(({label,rows})=>rows.length?`<optgroup label="${label}">${rows.map(x=>`<option value="${x.id}"${x.main_scenario?.group==='dlc'?' data-scenario-dlc="true"':''} ${x.id===scenario?'selected':''}>${escapeHtml(x.title)}${x.main_scenario?.group==='dlc'?' · DLC':''}</option>`).join('')}</optgroup>`:'').join('');
+  const options=retained?'':grouped.map(({label,rows})=>rows.length?`<optgroup label="${label}">${rows.map(x=>`<option value="${x.id}"${x.main_scenario?.group==='dlc'?' data-scenario-dlc="true"':''} ${x.id===scenario?'selected':''}>${escapeHtml(x.title)}${x.main_scenario?.group==='dlc'?' · DLC':''}</option>`).join('')}</optgroup>`:'').join('');
   const expectedCount=Number(document.querySelector('meta[name="game-campaign-count"]')?.content)||scenarios.length;
   const catalogSummary=`<p id="scenario-count" class="small" data-scenario-count="${scenarios.length}"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">共${scenarios.length}篇 · 史實${realCount}／假想${imaginaryCount}；DLC按年代排列。</span><span data-locale-only="ja" data-l10n-native="ja">全${scenarios.length}本 · 史実${realCount}／仮想${imaginaryCount}。DLCは年代順に表示します。</span></p>`;
   const catalogWarning=scenarios.length<expectedCount?`<aside id="scenario-version-warning" role="status"><p data-locale-only="zh-Hant" data-l10n-native="zh-Hant">目前服務仍載入舊版${scenarios.length}篇劇本，本頁版本應有${expectedCount}篇。請先儲存進度，再開啟線上最新版；重新整理無法更新這個舊服務。最新版請新開戰役，原戰役可留在此分頁繼續。</p><p data-locale-only="ja" data-l10n-native="ja">現在のサーバーには旧版${scenarios.length}本が読み込まれています。このページの版は${expectedCount}本です。進行状況を保存してからオンライン最新版を開いてください。この旧サーバーはページの再読み込みでは更新されません。最新版は新規戦役用です。進行中の戦役は元のタブで続けられます。</p><a data-update-game href="https://kai987.github.io/Three-Kingdoms2-King-mainland/" target="_blank" rel="noopener noreferrer"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">開啟線上最新版</span><span data-locale-only="ja" data-l10n-native="ja">オンライン最新版を開く</span></a></aside>`:'';
@@ -948,11 +1004,11 @@ function selectFaction(){
    <div class="court-scenes">${plateCards}</div>
    <button type="button" data-plate-step="1" aria-label="${battlePlain('下一幅','次の絵')}">›</button>
   </div>`:'';
-  const content=`<section class="court-scroll">
+  const scroll=retained?'':`<section class="court-scroll">
   <label class="field setup-scenario" for="scenario">选择剧本<select id="scenario">${options}</select></label>
   <div class="court-chapters">${chaptersHTML}</div>
-  ${strip}</section>
-  <div class="setup-fields"><label class="field" for="difficulty">游戏难度<select id="difficulty">${['easy','normal','hard'].map(id=>`<option value="${id}" ${campaignDifficulty===id?'selected':''}>${difficultyName(id)}</option>`).join('')}</select></label>
+  ${strip}</section>`;
+  const content=`${scroll}<div class="setup-fields"><label class="field" for="difficulty">游戏难度<select id="difficulty">${['easy','normal','hard'].map(id=>`<option value="${id}" ${campaignDifficulty===id?'selected':''}>${difficultyName(id)}</option>`).join('')}</select></label>
   <label class="field" for="lifespan">${battleText('武將壽命','武将の寿命')}<select id="lifespan" aria-describedby="lifespan-help">${lifespanOptions}</select></label>
   ${pack?`<label class="world-option"><input type="checkbox" id="full-world" ${fullWorld?'checked':''}>
   <span><strong>${battleText('全域戰役','全域戦役')}</strong>
@@ -980,11 +1036,25 @@ function selectFaction(){
   $('#inspector').classList.add('setup-menu');
   const observerEntry=view.catalog.observer_mode?`<button id="begin-observation" aria-describedby="observation-help">${battleText('開始觀戰','観戦を開始')}</button>`:'';
   $('#court-era').innerHTML=`<strong data-seal="${fictional(base)?'假想':'史傳'}">${battleText('選擇劇本','シナリオ選択')}</strong><span>${escapeHtml(base.title)}</span><button id="court-back">${battleText('返回','戻る')}</button>`;
-  $('#court-back').onclick=()=>globalThis.GameLoadingCover?.returnToTitle?.();
-  $('#inspector').innerHTML=`${content}<div class="actions">${view.game?`<button class="primary" id="cancel-setup">${view.game.phase==='finished'?'返回战役结果':'继续当前战役'}</button>`:''}<button class="${view.game?'':'primary'}" id="begin">${view.game?'开始新战役':'开始战役'}</button>${observerEntry}</div>`;
+  $('#court-back').onclick=()=>{cancelChapter();clearPreviewError();globalThis.GameLoadingCover?.returnToTitle?.();};
+  const markup=`${content}<div class="actions">${view.game?`<button class="primary" id="cancel-setup">${view.game.phase==='finished'?'返回战役结果':'继续当前战役'}</button>`:''}<button class="${view.game?'':'primary'}" id="begin">${view.game?'开始新战役':'开始战役'}</button>${observerEntry}</div>`;
+  if(retained){
+   // Preserve both scroll axes, focus and decoded thumbnails without a
+   // layout read. Only the selected scene and faction panel change.
+   const inspector=$('#inspector');
+   while(retained.nextSibling)retained.nextSibling.remove();
+   retained.querySelector('.court-plates')?.remove();
+   retained.insertAdjacentHTML('beforeend',strip);
+   inspector.insertAdjacentHTML('beforeend',markup);
+   $('#scenario').value=scenario;
+   for(const button of retained.querySelectorAll('[data-chapter]')){
+    const value=String(button.dataset.chapter===scenario);
+    if(button.getAttribute('aria-pressed')!==value)button.setAttribute('aria-pressed',value);
+   }
+  }else $('#inspector').innerHTML=markup;
   const chapters=$('.court-chapters');
   const active=chapters.querySelector('[aria-pressed=true]');
-  if(active){
+  if(active&&!retained){
    const list=active.offsetParent===chapters?chapters:active.parentElement;
    list.scrollLeft=active.offsetLeft-(list.clientWidth-active.offsetWidth)/2;
    list.scrollTop=active.offsetTop-(list.clientHeight-active.offsetHeight)/2;
@@ -992,14 +1062,10 @@ function selectFaction(){
   chapters.onclick=event=>{
    const choice=event.target.closest('[data-chapter]');
    if(!choice)return;
-   if(choice.dataset.chapter===scenario&&(!byId.has(lead)||setupPreview.faction===lead))return;
-   const scroll=chapters.scrollTop,left=chapters.scrollLeft;
-   const positions=Array.from(chapters.children,v=>v.scrollLeft);
-   chooseChapter(choice.dataset.chapter,{seed:$('#seed').value});
-   const next=$('.court-chapters');
-   next.scrollTo(left,scroll);
-   Array.from(next.children).forEach((v,i)=>{v.scrollLeft=positions[i];});
-   $('.court-chapter[aria-pressed=true]').focus({preventScroll:true});
+   if(choice.dataset.chapter===scenario&&(!byId.has(lead)||setupPreview.faction===lead)){
+    cancelChapter();$('#scenario').value=scenario;return;
+   }
+   queueChapter(choice.dataset.chapter,choice);
   };
   function bindPainting(preview,title,small,large){
    const picture=preview.querySelector('img');
@@ -1036,7 +1102,7 @@ function selectFaction(){
     if(!stripNode.isConnected)observer.disconnect();
     else updateSteps();
    }).observe(stripNode);
-   updateSteps();
+   if(!globalThis.ResizeObserver)updateSteps();
   }
   if(observerEntry)$('#setup-summary').insertAdjacentHTML('afterend',`<p id="observation-help" class="small">${battleText('觀戰可暫停接管勢力，下令後交還 AI。','一時停止して勢力を操作し、AIに戻せます。')}</p>`);
   const refreshPreview=(id=setupPreview.faction,focus=setupPreview.focus,reveal=false)=>{
@@ -1092,7 +1158,7 @@ function selectFaction(){
   });
   if($('#cancel-setup'))$('#cancel-setup').onclick=()=>{setupPreview=null;render();$('#main-menu').focus();};
   refreshPreview(preferred,focus,!!keep?.reveal);
-  $('#scenario').onchange=()=>chooseChapter($('#scenario').value);
+  $('#scenario').onchange=()=>queueChapter($('#scenario').value);
   if(keep)$('#seed').value=keep.seed;
   if($('#full-world'))$('#full-world').onchange=e=>{
    fullWorld=e.target.checked;
@@ -4742,6 +4808,7 @@ function renderObserver(){
  if(focused)document.getElementById(focused)?.focus({preventScroll:true});
 }
 function render(){
+ cancelChapter();
  try{
  if(!view)return;
  GamePortraits.registerGenerated?.(view.catalog.civil_staff);

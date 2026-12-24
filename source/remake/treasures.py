@@ -134,13 +134,17 @@ def empty(game, state):
         auto_turns={owner: 0 for owner in sorted(owners)})
 
 
-def synchronize(game, state):
+def synchronize(game, state, *, owners=None):
     """Reconcile actual owners and governors; never mint, spend, work or draw."""
     pool = _pool(state)
     away = game._march_ids(state) | _battle_ids(state)
+    cities = pool['cities']
     for key, city in state.cities.items():
-        row = pool['cities'].setdefault(key,
-            dict(owner=city.owner, treasure=0, governor=None, governor_mode='auto'))
+        if owners is not None and city.owner not in owners:
+            continue
+        if key not in cities:
+            cities[key] = dict(owner=city.owner, treasure=0, governor=None, governor_mode='auto')
+        row = cities[key]
         fixed = _fixed_governor(game, state, city, row, away)
         if row['owner'] != city.owner:
             row['owner'] = city.owner

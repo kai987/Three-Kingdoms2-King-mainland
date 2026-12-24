@@ -103,11 +103,11 @@ def _owned_ids(state, owner):
             for ident in city.roster.officer_ids}
 
 
-def _office_rosters(state):
+def _office_rosters(state, owners=None):
     rosters = {}
     ended = set(state.extension.get('ended_factions', []))
     for city in state.cities.values():
-        if city.owner not in ended and city.owner != 'neutral':
+        if city.owner not in ended and city.owner != 'neutral' and (owners is None or city.owner in owners):
             rosters.setdefault(city.owner, set()).update(city.roster.officer_ids)
     return rosters
 
@@ -179,12 +179,12 @@ def _refresh_faction_offices(game, state, owner):
     _appoint(state, owner, appointments(state, owner), _owned_ids(state, owner), _away_officers(game, state))
 
 
-def synchronize(game, state):
+def synchronize(game, state, *, owners=None):
     """Reconcile faction appointments and city ledgers without work or RNG."""
     pool = _pool(state)
-    residents, away = _office_rosters(state), _away_officers(game, state)
+    residents, away = _office_rosters(state, owners), _away_officers(game, state)
     for owner in game.catalog.factions:
-        if owner == 'neutral':
+        if owner == 'neutral' or (owners is not None and owner not in owners):
             continue
         if owner not in pool['factions']:
             pool['factions'][owner] = _new_faction()
@@ -862,11 +862,11 @@ def prioritize_grain(game, state, owner, outlook=None, *, economy_plan=None):
 
 
 def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_transport=False,
-                  priority_fronts=None):
+                  priority_fronts=None, settlement_owners=None):
     """Spend the faction's remaining orders under the shared policy, once per turn."""
     from . import faction_economy, grain_relief, logistics_strategy, military_budget
 
-    synchronize(game, state)
+    synchronize(game, state, owners=settlement_owners)
     if owner not in game.catalog.factions or owner == 'neutral' or owner in state.extension.get('ended_factions', []):
         return
     if owner != state.player:
@@ -969,7 +969,8 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
                     logistics.auto_dispatch_city(game,state,key,plans=plans,relief_planner=relief_planner)
 
 
-def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, priority_fronts=None):
+def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, priority_fronts=None,
+                        settlement_owners=None):
     """After manual commands and before the calendar advances, once per city."""
     from . import (faction_economy, grain_relief, logistics_strategy, military_budget,
                    strategic_granary, transport_coordination)
@@ -999,7 +1000,8 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
     food_priority = grain_relief.imminent_shortages(shortages)
     if automatic:
         run_automatic(game, state, owner, outlook=outlook, economy_plan=economy_plan,
-                      defer_transport=coordinated, priority_fronts=priority_fronts)
+                      defer_transport=coordinated, priority_fronts=priority_fronts,
+                      settlement_owners=settlement_owners)
         from . import facilities
         facilities.synchronize(game,state)
         if military_budget.enabled(state) and owner!=state.player:
@@ -1009,7 +1011,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
         facilities.auto_turn(game, state, owner, hold_grain=hold_grain, food_priority=food_priority,
                              allow_stockpiling=(owner == state.player or not grain_units.current_rations()))
         from . import treasures
-        treasures.synchronize(game,state)
+        treasures.synchronize(game, state, owners=settlement_owners)
         treasures.auto_turn(game, state, owner, food_priority=food_priority)
         if owner != state.player:
             from . import regional_market
@@ -1028,7 +1030,9 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
                                 state, owner, 'dispatch_transport'):
                             logistics.auto_dispatch_city(game, state, key, plans=economy_plan.budgets, non_grain=True)
                 regional_market.automatic_trade(game, state, owner, shortages)
-    synchronize(game, state)
+    # Between these two passes only this owner can hire, train, study or
+    # dispatch an escort. Re-read its roster and march eligibility after orders.
+    synchronize(game, state, owners=(owner,) if settlement_owners is not None else None)
     summary = dict(gold=0, grain=0, reserves=0, morale=0, cities=0, reason='turn')
     first_city = None
     relief_needed=False

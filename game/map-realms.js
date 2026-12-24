@@ -442,7 +442,10 @@
  }
 
  function geography(relief){
-  let grid,key,result,wide,expanded,extraKey,lookup;
+  // Keep only the three most recent immutable partitions. The cost raster,
+  // projection and district tables are static assets, unlike live ownership.
+  const meshes=new Map();
+  let grid,lookup,projection,chart,rim,admin;
   return (sites,world)=>{
    const extent=world.projection==='eqc'&&globalThis.GameMapExtent;
    grid??=unpack(relief);
@@ -453,34 +456,47 @@
    // must never reseed or change the original administrative partition.
    const districts=extent&&globalThis.GameWorldChart?.districts;
    const cut=districts?sites.findIndex(([id])=>districts[id]):-1;
-   const core=cut<0?sites:sites.slice(0,cut);
+   const coreSites=cut<0?sites:sites.slice(0,cut);
    const regional=globalThis.GameMapRegistration?.regional??globalThis.GameMapGeography?.cities;
-   const survey=extent?core.map(([id])=>[id,...regional[id]]):core;
+   const survey=extent?coreSites.map(([id])=>[id,...regional[id]]):coreSites;
+   if(projection!==globalThis.GameMapExtent||chart!==globalThis.GameWorldChart||rim!==globalThis.GameRimDistricts||
+      admin!==globalThis.GameMapAdministration){
+    meshes.clear();lookup=null;projection=globalThis.GameMapExtent;chart=globalThis.GameWorldChart;
+    rim=globalThis.GameRimDistricts;admin=globalThis.GameMapAdministration;
+   }
    const signature=JSON.stringify(survey);
-   if(signature!==key){
+   let entry=meshes.get(signature);
+   if(entry){
+    meshes.delete(signature);
+   }else{
     const zones=partition(grid,survey,surveyHints(grid,survey));
     if(grid.cellKm2)joinFragments(grid,zones,survey);
     const mesh=grid.cellKm2?districtTrace(grid,zones,survey.length):trace(grid,zones,survey.length);
-    const provinces=survey.map(([id])=>globalThis.GameMapAdministration?.provinces[id]);
-    result={...mesh,zones,grid,areas:landAreas(grid,zones,survey),provinces,
-     provincePath:provinceLines(mesh.edges,provinces)};
-    key=signature;
-    wide=expanded=null;
+    const provinces=survey.map(([id])=>admin?.provinces[id]);
+    entry={core:{...mesh,zones,grid,areas:landAreas(grid,zones,survey),provinces,
+     provincePath:provinceLines(mesh.edges,provinces)}};
+    if(meshes.size>=3)meshes.delete(meshes.keys().next().value);
    }
-   if(!extent)return result;
-   if(!wide){
+   meshes.set(signature,entry);
+   const {core}=entry;
+   if(!extent)return core;
+   if(cut>=0){
+    // Expanded districts trace their own outlines. Convert the base SVG
+    // paths only when the projected core itself is requested.
+    const extra=JSON.stringify(sites.slice(cut));
+    if(entry.extra!==extra){
+     lookup??=worldLookup(grid,extent);
+     entry.expanded=worldDistricts(sites,core,lookup,districts);
+     entry.extra=extra;
+    }
+    return entry.expanded;
+   }
+   if(!entry.wide){
     const project=edge=>({...edge,d:extent.convert(edge.d)});
-    wide={...result,survey,provincePath:extent.convert(result.provincePath),paths:result.paths.map(extent.convert),
-     edges:result.edges.map(project),outer:result.outer.map(project)};
+    entry.wide={...core,survey,provincePath:extent.convert(core.provincePath),paths:core.paths.map(extent.convert),
+     edges:core.edges.map(project),outer:core.outer.map(project)};
    }
-   if(cut<0)return wide;
-   const extra=sites.slice(cut).map(([id])=>id),ids=extra.join(':');
-   if(!expanded||ids!==extraKey){
-    lookup??=worldLookup(grid,extent);
-    expanded=worldDistricts(sites,result,lookup,districts);
-    extraKey=ids;
-   }
-   return expanded;
+   return entry.wide;
   };
  }
 

@@ -251,13 +251,24 @@
   });
   return {chart:root.GameHarbours?.register(chart,wide)??chart,meta:{...meta,by_path}};
  }
+ // Dated GIS registrations retain the transport layer for repeated previews.
+ // The per-layer key still checks route order, active sites and discoveries.
+ const surveys=new Map();
  let current;
  function select(scenario,expanded=false){
   if(!E||!root.GameMapGeography||!root.GameMapGeoBridges)return;
   const date=opening(scenario);
   if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date&&(!current.chart.gis||current.chart.gis.expanded===expanded))return;
   E.select(E.active);
-  const chart=root.GameGIS?.register(root.GameMapRegistration,date,expanded);
+  const base=root.GameMapRegistration,key=date+':'+Number(expanded);
+  const saved=surveys.get(key);
+  const chart=saved&&saved.base===base&&saved.gis===root.GameGIS&&saved.rim===root.GameRimDistricts
+    ?saved.chart:root.GameGIS?.register(base,date,expanded);
+  if(chart){
+   surveys.delete(key);
+   if(surveys.size>=3)surveys.delete(surveys.keys().next().value);
+   surveys.set(key,{base,gis:root.GameGIS,rim:root.GameRimDistricts,chart});
+  }
   current=chart?{chart,meta:root.GameMapGeoBridges}:build(date,root.GameMapRegistration,root.GameMapGeoBridges);
   root.GameMapRegistration=current.chart;
   root.GameMapGeoBridges=current.meta;

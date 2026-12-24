@@ -79,12 +79,11 @@ def pending(state, owner, *, granary=False, except_id=None, transshipment_tags=T
         else:
             book.reserve(item, city.grain)
 
-    for row in staging_supply.active(state):
-        if row['owner'] == owner:
-            item = Commitment(f"march:{row['army']}:{row['route_day']}", owner,
-                              row['city'], row['path'][-1], row['reserved'], 3,
-                              row['turn'], row['expires']//10+1)
-            hold(item, state.cities[row['city']])
+    for row in staging_supply.active(state, owner=owner):
+        item = Commitment(f"march:{row['army']}:{row['route_day']}", owner,
+                          row['city'], row['path'][-1], row['reserved'], 3,
+                          row['turn'], row['expires']//10+1)
+        hold(item, state.cities[row['city']])
     plan = state.extension['ai_strategy'].get(owner, {})
     for order in plan.get('orders', ()):
         source = state.cities.get(order['source'])

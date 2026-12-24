@@ -51,6 +51,8 @@ assert.equal(sample(1,3,3,1),sample(1,2,0,0));
 assert.ok(sample(1,1,1,1)>sample(1,3,3,1));
 assert.equal(build(sites,{...land,width:8}),null);
 assert.notEqual(build(sites.slice(1),land),geometry,'Founding or retiring a city invalidates geometry');
+assert.equal(build(sites,land),geometry,'Returning to a previous survey reuses its mesh');
+assert.notEqual(build([['a',0,0],...sites.slice(1)],land),geometry,'A moved seat must redraw the divide');
 const city=(id,owner,...officers)=>({id,owner,roster:{officer_ids:officers}});
 const game={player:'wu',cities:{a:city('a','wu'),b:city('b','wei'),c:city('c','wu',38),d:city('d','neutral')},
  extension:{leaders:{wu:38},travel:{marches:[]}}};
