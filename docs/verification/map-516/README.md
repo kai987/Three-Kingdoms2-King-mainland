@@ -74,3 +74,5 @@ treasures._governor 129919 59131
 本機曾斷線，重連後核對原分支。單獨重跑被中止的編譯、道路與計略測試。版面、地形、域外、道路、畫像腳本與新舊合計 101 個 JavaScript 測試檔均有通過記錄。後續以合併請求完整重跑為準。
 
 [第二次合併驗證](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51589593057)辨識出三處版本差異。依現行資料執行 `python3 -B game/build_locales.py`，補入德里、科布多和科布多河，離線重建測試通過。279 年全域開局分開驗證原 213 處與域外 14 處，吳、郭馬和觀戰都通過換旬與重讀。舊投影的域外城圖及外框採用方形幾何。實機測試逐項解碼原 4 張城圖、20 張域外城圖及 7 張港圖，並檢查命中區與邊距。另在日文鍵盤操作測試明確選取經典封面，避免慢速啟動令輪播指向不同年代。桌面版道路與城圖測試本機單獨重跑通過。
+
+[第三次驗證](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51593025793)檢出繁體詞表變動後的君主報告摘要已過期。執行 `python3 -B tools/scenario-history/ruler_audit.py --write`，比較結果僅 `locale_sha256` 一項改變。君主與部屬的 `--check` 都通過。以新提交完整重跑，前次尚在執行的樣本不列入通過數。
