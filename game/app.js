@@ -975,7 +975,9 @@ function selectFaction(){
   const preferred=choice.id,focus=choice.city;
   // Resolve reigns once per opening. A running game's rulers must not leak into a preview.
   const crowned=new Set();
-  for(const row of byId.values())if(GamePortraits.imperial?.(row,option))crowned.add(row.ruler_person_id);
+  if(typeof GamePortraits!=='undefined'){
+   for(const row of byId.values())if(GamePortraits.imperial?.(row,option))crowned.add(row.ruler_person_id);
+  }
   setupPreview={...option,crowned,faction:preferred,focus,district:setupPreview?.district?focus:null};
   const retained=keep?.fromList&&$('#inspector .court-scroll');
   const chaptersHTML=retained?'':grouped.map(({heading,rows},i)=>rows.length?`<div class="court-volume" role="group" aria-labelledby="volume-${i}">
