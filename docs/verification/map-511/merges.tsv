@@ -1,0 +1,347 @@
+road	part	method	old_points	points
+89	0	terrace fork	82	82
+54	2	Hongnong	70	64
+55	2	Jingzhao	28	27
+2	2	fork	42	43
+3	0	fork	57	55
+4	0	fork	27	29
+17	4	fork	84	82
+20	0	same ends	5	10
+24	0	same ends	79	77
+25	4	fork	51	51
+30	2	fork	40	41
+33	0	fork	335	161
+34	4	fork	33	35
+35	0	same ends	24	24
+35	4	same ends	9	10
+39	0	fork	48	51
+39	2	same ends	11	11
+42	0	fork	246	245
+43	0	fork	37	32
+47	0	fork	63	307
+55	0	same ends	25	26
+58	0	fork	22	22
+59	0	fork	50	52
+60	0	same ends	6	7
+60	2	fork	139	142
+61	0	fork	108	108
+62	0	fork	27	29
+66	0	fork	115	117
+68	0	fork	69	70
+70	0	fork	37	42
+70	2	same ends	52	60
+72	0	same ends	7	6
+73	0	same ends	7	6
+73	4	fork	52	51
+74	0	fork	143	136
+76	10	fork	35	41
+77	0	fork	13	13
+79	0	same ends	14	13
+80	0	same ends	69	65
+84	2	fork	13	16
+85	0	fork	65	68
+87	0	fork	54	51
+97	0	fork	144	148
+98	4	fork	50	43
+99	0	fork	182	31
+104	2	fork	29	29
+107	2	fork	21	24
+108	0	fork	119	118
+109	4	same ends	7	7
+112	2	fork	35	38
+112	4	same ends	18	15
+118	4	fork	78	75
+118	6	same ends	30	25
+119	0	fork	92	93
+119	2	same ends	4	4
+121	2	fork	73	77
+122	0	fork	47	55
+126	0	same ends	21	22
+126	2	same ends	10	11
+127	4	fork	15	13
+128	8	fork	29	32
+129	0	same ends	13	15
+129	2	same ends	26	25
+129	4	fork	10	14
+130	0	fork	33	44
+131	0	same ends	18	21
+131	2	fork	16	17
+131	4	fork	26	130
+132	2	fork	47	45
+132	4	same ends	12	13
+133	0	same ends	14	14
+133	2	same ends	27	32
+133	4	same ends	30	30
+134	0	fork	110	79
+137	0	fork	73	71
+138	0	fork	45	133
+140	2	fork	33	34
+141	0	fork	23	27
+142	0	fork	20	17
+144	0	fork	73	59
+145	0	same ends	47	48
+149	0	fork	64	63
+150	0	fork	22	21
+150	2	same ends	12	14
+152	0	fork	134	131
+154	0	fork	58	58
+157	0	fork	27	26
+157	2	fork	45	42
+157	6	same ends	7	7
+158	4	same ends	59	58
+160	2	fork	58	57
+160	8	same ends	21	20
+161	0	same ends	75	81
+161	2	fork	74	75
+161	4	same ends	9	9
+168	0	fork	118	122
+168	2	same ends	18	19
+169	0	fork	78	78
+169	2	fork	23	19
+170	0	fork	20	23
+170	2	same ends	12	12
+171	0	fork	70	69
+173	0	fork	77	75
+174	0	fork	94	109
+174	2	fork	109	93
+175	0	fork	302	88
+352	0	fork	13	14
+360	0	fork	52	38
+361	0	same ends	17	15
+361	2	fork	37	39
+365	0	fork	20	22
+366	0	fork	62	64
+375	0	same ends	6	5
+380	0	fork	9	9
+383	0	fork	23	24
+384	0	same ends	3	7
+384	2	fork	16	19
+385	0	same ends	13	12
+389	0	fork	8	7
+392	0	fork	120	122
+396	0	same ends	30	39
+396	4	fork	91	93
+403	0	fork	42	33
+404	0	fork	17	18
+405	0	same ends	12	18
+405	2	same ends	8	7
+416	0	fork	26	68
+417	0	fork	16	16
+424	0	fork	11	14
+430	0	fork	12	10
+435	0	fork	19	18
+438	0	fork	22	22
+440	0	fork	62	64
+482	0	fork	171	171
+483	0	fork	208	208
+495	0	fork	67	63
+496	0	fork	115	115
+512	0	fork	67	66
+519	0	same ends	8	9
+519	2	fork	324	326
+535	0	fork	66	62
+537	0	fork	93	93
+544	0	fork	12	12
+544	6	fork	12	12
+563	0	fork	19	20
+566	0	fork	22	23
+178	0	same ends	7	7
+178	2	fork	20	18
+178	4	fork	30	29
+179	0	fork	83	94
+180	0	fork	43	41
+180	2	same ends	8	9
+185	0	fork	96	95
+186	0	fork	100	73
+187	0	fork	218	215
+188	0	same ends	5	5
+188	2	fork	214	213
+189	0	fork	35	37
+190	0	same ends	5	5
+190	4	same ends	41	45
+191	0	same ends	5	5
+191	2	fork	192	190
+192	0	fork	297	96
+193	4	fork	196	179
+194	0	fork	69	66
+195	0	same ends	21	22
+196	0	same ends	10	11
+196	4	same ends	23	24
+197	0	fork	33	34
+198	0	fork	32	32
+199	0	fork	39	41
+200	0	same ends	24	25
+202	0	fork	35	33
+204	0	fork	35	33
+205	4	fork	21	23
+205	6	same ends	25	25
+205	8	same ends	10	14
+206	0	same ends	12	15
+207	0	fork	106	107
+445	0	fork	20	20
+208	4	fork	35	44
+208	6	same ends	18	15
+209	0	fork	42	45
+210	0	same ends	64	72
+210	2	fork	12	11
+446	0	fork	113	50
+212	0	same ends	47	52
+212	2	fork	70	69
+214	0	fork	29	30
+216	2	fork	106	103
+218	0	fork	16	14
+218	2	fork	46	81
+219	0	same ends	12	11
+219	2	fork	32	34
+221	0	fork	60	60
+222	2	fork	77	77
+224	0	fork	14	12
+224	4	same ends	37	36
+225	0	fork	36	40
+225	2	same ends	38	36
+226	0	same ends	9	10
+229	0	fork	77	76
+229	2	same ends	20	20
+230	0	same ends	13	13
+230	8	same ends	34	28
+230	10	fork	50	51
+230	14	same ends	37	36
+231	0	fork	76	68
+232	0	fork	88	90
+232	2	same ends	10	11
+447	0	fork	57	62
+448	0	fork	55	59
+449	0	fork	10	13
+451	0	fork	11	11
+452	0	fork	49	47
+453	0	fork	50	49
+233	0	fork	162	154
+235	0	fork	115	109
+236	0	same ends	50	52
+236	2	fork	106	108
+237	0	fork	23	26
+240	0	same ends	20	22
+241	0	same ends	10	10
+241	2	fork	45	49
+242	0	same ends	73	62
+242	2	fork	37	36
+245	0	fork	48	47
+245	2	fork	36	42
+247	0	same ends	48	47
+248	0	fork	26	26
+458	0	fork	13	13
+249	0	fork	193	66
+250	0	fork	62	61
+250	2	same ends	34	33
+250	6	same ends	15	15
+251	0	fork	12	11
+251	8	fork	68	71
+252	2	fork	111	113
+253	0	same ends	47	50
+253	2	fork	60	61
+254	0	fork	50	47
+257	0	fork	64	55
+258	0	fork	57	56
+259	0	fork	48	57
+260	2	fork	32	31
+261	0	fork	35	42
+262	0	fork	55	36
+459	0	same ends	33	31
+263	0	fork	18	18
+265	0	same ends	11	10
+267	0	fork	48	47
+268	2	fork	78	78
+269	0	fork	147	147
+270	0	fork	41	41
+271	0	fork	14	12
+272	0	fork	36	41
+272	2	same ends	40	41
+273	0	same ends	8	10
+274	0	fork	29	30
+275	0	fork	35	35
+277	0	fork	220	219
+278	0	fork	53	52
+278	2	same ends	33	34
+278	6	same ends	29	29
+280	4	same ends	20	20
+283	0	fork	27	27
+283	2	fork	22	22
+283	4	same ends	9	7
+284	2	fork	81	72
+285	2	fork	101	92
+285	4	same ends	10	11
+464	0	fork	15	18
+466	0	fork	21	21
+287	0	fork	82	85
+290	0	same ends	20	21
+291	4	fork	72	69
+294	0	fork	77	68
+294	4	fork	35	44
+294	6	same ends	18	15
+295	0	fork	31	34
+296	0	same ends	75	68
+296	2	same ends	13	11
+473	0	fork	22	24
+299	0	fork	101	102
+300	0	fork	45	45
+301	0	fork	60	68
+302	0	fork	93	91
+303	0	fork	66	65
+303	2	same ends	33	33
+303	6	same ends	15	15
+304	0	same ends	60	68
+304	4	fork	18	23
+304	6	same ends	25	25
+304	8	same ends	10	14
+474	0	fork	31	35
+306	0	fork	129	132
+307	0	fork	35	37
+309	0	fork	67	64
+310	2	same ends	5	5
+312	0	fork	32	33
+313	4	fork	15	16
+314	2	same ends	11	14
+315	0	fork	273	255
+316	0	fork	113	115
+317	0	fork	41	49
+476	0	fork	25	29
+477	0	same ends	15	13
+479	0	fork	15	16
+319	0	same ends	7	7
+319	4	fork	19	19
+320	0	fork	78	88
+321	0	fork	48	53
+321	2	same ends	7	9
+322	4	fork	13	17
+323	0	fork	66	65
+327	0	fork	88	89
+329	0	fork	30	30
+332	0	fork	92	94
+334	0	fork	101	102
+336	0	fork	13	13
+337	0	fork	14	16
+338	0	fork	31	135
+339	0	fork	53	58
+341	0	same ends	5	5
+341	2	fork	216	216
+341	4	same ends	34	33
+343	0	fork	51	53
+344	0	fork	33	36
+344	4	fork	148	147
+345	2	same ends	41	45
+346	0	fork	140	144
+347	0	fork	27	45
+562	2	interior	50	48
+531	0	interior	58	66
+538	6	interior	47	45
+59	0	interior	52	46
+212	0	interior	52	46
+341	2	interior	216	208
+221	0	interior	60	62
+452	0	interior	47	46
+87	0	interior	51	54
+499	0	terrace	148	174
+50	2	terrace	188	128
+375	4	terrace	39	29
+466	0	terrace	21	13
+562	2	terrace	48	53

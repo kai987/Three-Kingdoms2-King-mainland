@@ -11,6 +11,8 @@
  // A subsequent pan, scenario selection or load uses the normal map camera.
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
+  ['runan',{x:1097.5,y:494.3,zoom:24}],
+  ['fengyi',{x:993,y:458,zoom:24}],
   ['jiangling',{x:1066,y:586,zoom:24}],
   ['mobei',{x:848,y:42,zoom:24}],
   ['ganges',{x:353,y:719,zoom:24}],
@@ -175,6 +177,22 @@
       `<use data-ferry-bank="${token}" href="#quay-ferry" transform="translate(${x} ${y}) scale(${dx<0?-.017:.017} .017)"/>`);
     }
    }
+   // Build the ink for the active layer once. Travellers still have the
+   // complete directed geometry of every route, including shared trunks.
+   const strokes=new Set();
+   function roadLine(ps){
+    let start=0,previous=ps[0].join(' ');
+    for(let i=1;i<ps.length;i++){
+     const next=ps[i].join(' ');
+     const token=previous<next?previous+'L'+next:next+'L'+previous;
+     if(previous===next||strokes.has(token)){
+      if(i-start>1)land.push(line(ps.slice(start,i)));
+      start=i;
+     }else strokes.add(token);
+     previous=next;
+    }
+    if(ps.length-start>1)land.push(line(ps.slice(start)));
+   }
    // Only the terminal dry pieces run under the walls. Reuse the inland
    // point of the displayed tier, leaving the survey and journeys unchanged.
    const approaches=new Map();
@@ -185,14 +203,14 @@
    }
    for(const {a,b,parts,pier} of roads){
     if(!activeIds.has(a)||!(pier.length?used.has(b):activeIds.has(b)))continue;
-    for(const [wet,ps] of parts)if(wet)crossing(ps);else land.push(line(ps));
+    for(const [wet,ps] of parts)if(wet)crossing(ps);else roadLine(ps);
     approach(a);
     if(pier.length)piers.push(line(pier));
     else approach(b);
    }
    land.push(...approaches.values());
    for(const [,span,links] of data.ferries){
-    land.push(...links.map(line));crossing(span);
+    links.forEach(roadLine);crossing(span);
    }
    const icons=[];
    for(const k of used){
@@ -201,7 +219,7 @@
     const centre=centres?.get(id)||[xy[0]+offset[0],xy[1]+offset[1]];
     const distance=p=>Math.hypot(p[0]-centre[0],p[1]-centre[1]);
     const [x,y]=distance(bank)<6&&distance(berth)>distance(bank)?berth:bank;
-    const scale=sea?.076:.051;
+    const scale=sea ? .076 : .028;
     icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#quay-'+kind+'" transform="translate('+x+' '+y+') scale('+(berth[0]>bank[0]?-scale:scale)+' '+scale+')"/>');
    }
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+

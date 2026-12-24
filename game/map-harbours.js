@@ -93,7 +93,7 @@
   function icons(){
    return '<g id="harbours" pointer-events="none" aria-hidden="true">'+symbols()+[...entries.values()].map(({key,position,start,mode})=>{
     const [x,y]=position,sea=mode==='sea';
-    const width=sea?7.6:5.1;
+    const width=sea?7.6:2.8;
     const flip=start[0]<x?1:-1;
     return `<use data-port-kind="${mode}" data-landing="${key}" href="#quay-${mode}" transform="translate(${x} ${y}) scale(${width*flip/100} ${width/100})"/>`;
    }).join('')+'</g>';
