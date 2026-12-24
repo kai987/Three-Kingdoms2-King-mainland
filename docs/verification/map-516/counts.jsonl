@@ -1,0 +1,18 @@
+{"scenario": "208-10", "turn": 1, "version": "base", "calls": {"staging_supply.route_key": 16050, "domestic._appoint": 656, "facilities._new_city": 3550, "treasures._governor": 4286}}
+{"scenario": "208-10", "turn": 2, "version": "base", "calls": {"staging_supply.route_key": 7864, "domestic._appoint": 769, "facilities._new_city": 4544, "treasures._governor": 5388}}
+{"scenario": "208-10", "turn": 3, "version": "base", "calls": {"staging_supply.route_key": 6892, "treasures._governor": 4323, "domestic._appoint": 704, "facilities._new_city": 3692}}
+{"scenario": "190-01", "turn": 1, "version": "base", "calls": {"staging_supply.route_key": 4392, "domestic._appoint": 14674, "facilities._new_city": 23283, "treasures._governor": 20471}}
+{"scenario": "190-01", "turn": 2, "version": "base", "calls": {"staging_supply.route_key": 1029, "treasures._governor": 22749, "domestic._appoint": 13468, "facilities._new_city": 20497}}
+{"scenario": "190-01", "turn": 3, "version": "base", "calls": {"treasures._governor": 19471, "domestic._appoint": 12702, "facilities._new_city": 19104}}
+{"scenario": "235-01", "turn": 1, "version": "base", "calls": {"staging_supply.route_key": 5847, "domestic._appoint": 7392, "treasures._governor": 18745, "facilities._new_city": 19620}}
+{"scenario": "235-01", "turn": 2, "version": "base", "calls": {"staging_supply.route_key": 76623, "treasures._governor": 18454, "domestic._appoint": 6866, "facilities._new_city": 17658}}
+{"scenario": "235-01", "turn": 3, "version": "base", "calls": {"staging_supply.route_key": 114255, "treasures._governor": 16032, "domestic._appoint": 6345, "facilities._new_city": 15260}}
+{"scenario": "208-10", "turn": 1, "version": "new", "calls": {"staging_supply.route_key": 2163, "domestic._appoint": 221, "treasures._governor": 2460}}
+{"scenario": "208-10", "turn": 2, "version": "new", "calls": {"staging_supply.route_key": 1070, "domestic._appoint": 334, "treasures._governor": 3564}}
+{"scenario": "208-10", "turn": 3, "version": "new", "calls": {"staging_supply.route_key": 2010, "treasures._governor": 2490, "domestic._appoint": 269}}
+{"scenario": "190-01", "turn": 1, "version": "new", "calls": {"staging_supply.route_key": 77, "domestic._appoint": 3499, "treasures._governor": 8915}}
+{"scenario": "190-01", "turn": 2, "version": "new", "calls": {"treasures._governor": 10182, "staging_supply.route_key": 19, "domestic._appoint": 2591}}
+{"scenario": "190-01", "turn": 3, "version": "new", "calls": {"treasures._governor": 6965, "domestic._appoint": 2570}}
+{"scenario": "235-01", "turn": 1, "version": "new", "calls": {"staging_supply.route_key": 685, "domestic._appoint": 2241, "treasures._governor": 9826}}
+{"scenario": "235-01", "turn": 2, "version": "new", "calls": {"treasures._governor": 8617, "staging_supply.route_key": 8352, "domestic._appoint": 1816}}
+{"scenario": "235-01", "turn": 3, "version": "new", "calls": {"treasures._governor": 6112, "staging_supply.route_key": 6792, "domestic._appoint": 1396}}
