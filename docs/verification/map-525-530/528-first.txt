@@ -1,0 +1,19 @@
+Base 5d99acddf826da56681de1bf16a2bb2e548bd31e
+d9c87dcd160e17fa2a1a4258cf5c40ec0118d734	refs/heads/main
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+......F.........................................
+======================================================================
+FAIL: test_joint_arrivals_and_replay (test_remake_strategy.Council.test_joint_arrivals_and_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_strategy.py", line 150, in test_joint_arrivals_and_replay
+    self.assertEqual({r['source'] for r in marches},{'xiangyang','yiyang'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'yiyang'
+'xiangyang'
+
+----------------------------------------------------------------------
+Ran 48 tests in 29.211s
+
+FAILED (failures=1)

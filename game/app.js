@@ -590,7 +590,7 @@ async function command(kind,payload={}){
    if(kind==='observe_turn'&&view.game.year>previousView.game?.year)checkpoint='observer-year';
   }else if(kind==='new')checkpoint='new';
   else if(kind==='settle'||['result','finished'].includes(view.game?.phase))checkpoint='battle';
-  else if(kind==='battle_place'||kind==='history_choice'||kind==='three_visits'||kind==='southern_mission'||
+  else if(kind==='strategy'||kind==='battle_place'||kind==='history_choice'||kind==='three_visits'||kind==='southern_mission'||
    ['stage','worked','paused'].some(key=>view.catalog?.southern_mission?.[key]!==previousView.catalog?.southern_mission?.[key]))checkpoint='progress';
   else if(kind==='end_turn'||previousTurn!==view.game?.turn)checkpoint='turn';
   await scene?.play();
@@ -3280,7 +3280,7 @@ function renderCity(){
  ${commandBookHint()}${owned?allocationCompatibilityNotice():''}
  <div class="city-information-entry">
  ${view.catalog.disaster_advice?`<button type="button" id="disaster-advice" aria-controls="dialog">${battleText('民政官 · 救災提案','民政官・救災の提案')} <b>${view.catalog.disaster_advice.items.length}</b></button>`:''}
- <button id="city-information">${cityCommandText('都市情報','都市情報')}</button></div>
+ <div class="strategy-entry"><button type="button" id="strategy-open" aria-controls="dialog">軍議</button><button id="city-information">${cityCommandText('都市情報','都市情報')}</button></div></div>
  <div class="court-orders">${cityCommandTabs(city)}
  <button type="button" id="court-diplomacy" aria-controls="dialog" disabled>${cityCommandText('外交','外交')}</button>
  <button type="button" id="court-supply" aria-controls="dialog" ${owned&&view.catalog.domestic?'':'disabled'}>${cityCommandText('支援','支援')}</button>
@@ -3310,6 +3310,12 @@ function renderCity(){
  if($('#recruit-officer'))$('#recruit-officer').onclick=()=>beginMapAction('recruit',city);
  if($('#transfer'))$('#transfer').onclick=()=>transferCity(city);
  if(view.catalog.civil_staff&&$('#civil-staff'))$('#civil-staff').onclick=()=>showCivilStaff(city.id);
+ const strategyButton=$('#strategy-open');
+ if(strategyButton)strategyButton.onclick=()=>GameStrategy.open({
+  dialog,dialogue:openDialog,history:showHistoryChoices,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
+  city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id)),
+  supply:id=>delegationInterface()?.open(id,'logistics'),aid:id=>diplomacyInterface()?.open({aidCity:id})
+ },city.id);
  if($('#city-domestic'))$('#city-domestic').onclick=()=>delegationInterface()?.open(city.id,'domestic');
  const logistics=$('#city-logistics'),supply=$('#court-supply'),diplomacy=$('#court-diplomacy');
  if(logistics)logistics.onclick=()=>delegationInterface()?.open(city.id,'logistics');

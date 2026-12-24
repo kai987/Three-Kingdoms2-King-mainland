@@ -555,7 +555,7 @@ class TravelCampaign:
                     remaining=max(0, self.catalog.rules.battle_officers_per_side - committed))
 
     def _queue_march(self, state, source, target, ids, kind, mode='fastest', *, battle_grain=None,
-                     supply_detour=False, staging_budgets=None, march_stock=None, leading_offensive=False):
+                     supply_detour=False, staging_budgets=None, march_stock=None, leading_offensive=False, reserve_floor=0):
         from .world_campaign import protected
         if kind == 'attack' and source.owner != state.player and protected(source.owner,target.id):
             raise GameError('域外勢力不得主動進攻本土城池。')
@@ -603,7 +603,7 @@ class TravelCampaign:
                                     if experimental else None)['total_grain']
         else:
             grain = estimate(state, ids, quote, game=self, ordinary=True, stock=available)
-        if available < grain:
+        if available < grain or source.grain - grain < reserve_floor:
             raise GameError('行军粮食不足。')
         stops = []
         if staging_budgets is not None:

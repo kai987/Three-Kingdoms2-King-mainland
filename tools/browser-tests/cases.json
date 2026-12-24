@@ -862,6 +862,32 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "soldier-field-frames",
+      "title": "field combat renders four attack frames for both palettes with exact losses and RNG",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "soldier-castle-frames",
+      "title": "castle combat renders four attack frames for both palettes with exact losses and RNG",
+      "groups": [
+        "battle",
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "battlefield-conversion-occupation",
       "title": "successful battlefield conversion immediately enables an eleventh friendly officer and empty-castle occupation wins",
       "groups": [

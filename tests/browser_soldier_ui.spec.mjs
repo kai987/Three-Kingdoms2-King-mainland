@@ -300,10 +300,10 @@ async function busySoldierToolbarReplay(page,testInfo,value,expected){
 
 async function attackCycleEvidence(page,testInfo,kind='attack-cycles'){
  const value=fixture(kind);
- // Browser plugin not available in this session. This uses the repository's
- // pinned Playwright clock only for RAF presentation, never game state or RNG.
  // Install before a fresh boot because the renderer captures RAF at creation.
- if(kind==='attack-cycles')await opening(page);
+ // Each imported fixture has its own presentation clock and real Worker.
+ await page.clock.install();
+ await opening(page);
  await load(page,value.save,'controlled-'+value.mode+'-both-armies-four-frame-actions.json');
  const scene=page.locator('[data-battle-scene]');await expect(scene).toHaveAttribute('data-soldier-combat-assets','ready');
  const manifest=await page.evaluate(async()=>{const r=await fetch(GamePaths.asset('/assets/soldier-combat-actions-v1/index.json'));if(!r.ok)throw Error('Four-frame action manifest missing');return r.json();});
@@ -475,9 +475,19 @@ test('field soldier formations expose ten hundred-person teams and replay actual
   await page.clock.resume();expect((await animation(page,{withView:false})).save).toEqual(committed.save);
   await evidence(page,testInfo,'soldier-piece-counts-and-orders-'+language);proof.push({language,before_rng:initial.save.state.rng,after_rng:committed.save.state.rng,events:active.events});
  }
- proof.push({stage:'both-palettes-four-frame-melee-and-ranged',...await attackCycleEvidence(page,testInfo)});
- proof.push({stage:'castle-both-palettes-four-frame-melee-and-ranged',...await attackCycleEvidence(page,testInfo,'siege-cycles')});
  await attach(testInfo,'actual-soldier-orders-events-and-rng',proof);expect(pageErrors.get(page)).toEqual([]);
+});
+
+test('field combat renders four attack frames for both palettes with exact losses and RNG',async({page},testInfo)=>{
+ const proof=await attackCycleEvidence(page,testInfo);
+ await attach(testInfo,'both-palettes-four-frame-melee-and-ranged',proof);
+ expect(pageErrors.get(page)).toEqual([]);
+});
+
+test('castle combat renders four attack frames for both palettes with exact losses and RNG',async({page},testInfo)=>{
+ const proof=await attackCycleEvidence(page,testInfo,'siege-cycles');
+ await attach(testInfo,'castle-both-palettes-four-frame-melee-and-ranged',proof);
+ expect(pageErrors.get(page)).toEqual([]);
 });
 
 test('successful battlefield conversion immediately enables an eleventh friendly officer and empty-castle occupation wins',async({page},testInfo)=>{

@@ -1167,6 +1167,18 @@
         "save"
       ]
     },
+    "tests/test_remake_strategy.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "battle",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_strategy_lab.py": {
       "tier": "related",
       "groups": [

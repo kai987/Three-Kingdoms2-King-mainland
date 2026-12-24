@@ -21,6 +21,26 @@ class CommandBooks(unittest.TestCase):
     def cmd(self, kind, payload=None):
         return self.game.command(kind, payload or {}, self.game.revision)
 
+    def test_reset_scans_once_and_observes_new_ownership(self):
+        class Counted(dict):
+            scans = 0
+
+            def values(self):
+                self.scans += 1
+                return super().values()
+
+        state = self.game.state
+        state.cities = Counted(state.cities)
+        city = next(c for c in state.cities.values() if c.owner == 'shu')
+        for owner in ('shu', 'wei'):
+            city.owner = owner
+            state.cities.scans = 0
+            books.initialize(self.game, state)
+            self.assertEqual(state.cities.scans, 1)
+            by_owner = state.extension['command_books']['factions']
+            self.assertIn(city.id, by_owner[owner]['city_ids'])
+            self.assertEqual(city.id in by_owner['shu']['city_ids'], owner == 'shu')
+
     def test_original_table_is_exact_and_expanded_map_caps_at_42_cities(self):
         evidence = json.loads((ROOT / 'game/config/references/original-command-books-v1.json').read_text())
         original = evidence['original_table']['values']

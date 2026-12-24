@@ -148,6 +148,22 @@ class BrowserRuntimeTests(unittest.TestCase):
         self.assertEqual(openings.call_count, 1)
         self.assertEqual(list(runtime.session.catalogs), [self.identities[0]])
 
+    def test_council_worker_order_once_and_compact_roundtrip(self):
+        view = self.start()
+        order = dict(kind='strategy', revision=view['revision'],
+                     payload=dict(action='workshop', city='xiangyang'))
+        before = view['game']['cities']['xiangyang']['gold']
+        status, updated = self.request('/api/command', order)
+        self.assertEqual(status, 200, updated.get('error'))
+        self.assertEqual(updated['game']['cities']['xiangyang']['gold'], before-150)
+        self.assertEqual(updated['game']['extension']['strategy_council']['works']['xiangyang']['level'], 1)
+        saved = self.runtime.dispatch_json('/api/save')['body']
+        self.assertEqual(self.request('/api/command', order)[0], 409)
+        self.assertEqual(self.runtime.dispatch_json('/api/save')['body'], saved)
+        status, _ = self.request('/api/load', dict(save=json.loads(saved), revision=updated['revision']))
+        self.assertEqual(status, 200)
+        self.assertEqual(self.runtime.dispatch_json('/api/save')['body'], saved)
+
     def test_new_commands_and_save_bytes_match_local_campaign(self):
         local = CampaignSession([Path(self.paths[self.identities[0]])])
         local._opening_previews = deepcopy(self.previews)

@@ -19,7 +19,7 @@ from . import seismic_field
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
-from . import history_arc
+from . import history_arc, strategy
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
 from . import civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
 from .campaign_expansion import ExpandedCampaign
@@ -785,6 +785,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                   ('siege_form','siege_orders','siege_step','siege_withdraw')},
                                'end_turn': self._end_turn, 'ai': self._ai, 'arrivals': self._arrivals,
                                'observe_turn': self._observe_turn,
+                               'strategy': lambda state,payload: strategy.execute(self,state,payload),
                                'diplomacy': lambda state, payload: diplomacy.execute(self, state, payload, state.player),
                                history_arc.COMMAND: lambda state,payload: history_arc.execute(self,state,payload),
                                three_visits.COMMAND: lambda state, payload: three_visits.execute(self, state, payload),
@@ -855,6 +856,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     transshipment.synchronize(self,candidate,settle_demand=kind != 'new' and candidate.turn != self.state.turn)
                     occupation_budget.prune(candidate)
                     route_safety.reconcile(self,candidate)
+                    if strategy.KEY in candidate.extension:
+                        from . import strategy_districts, strategy_economy
+                        strategy_economy.synchronize(candidate,candidate.extension[strategy.KEY])
+                        strategy_districts.synchronize(candidate, candidate.extension[strategy.KEY])
                 from .restore_routes import validating_load
                 with validating_load(self.catalog.data, candidate):
                     self.validate(candidate)
@@ -1019,6 +1024,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             raise GameError('请先选择继承君主。')
         if state.phase != 'city':
             raise GameError('请先完成当前操作或战果结算。')
+        if strategy.KEY in state.extension:
+            from . import strategy_districts
+            strategy_districts.advance(self, state, state.extension[strategy.KEY], human=True)
         history_arc.finish(self,state)
         if state.phase == 'finished':
             return
@@ -1148,6 +1156,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         """Commit one fixed ten-day turn and begin the next strategic phase."""
         from . import succession
 
+        strategy.settle(self, state)
         state.completed_ai_turns.append(state.turn)
         self._process_march_supply(state,through_turn=state.turn+1)
         state.day += 10

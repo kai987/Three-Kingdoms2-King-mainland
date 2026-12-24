@@ -125,3 +125,20 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #dialog .history-actions button[data-path=diverge] { background:#743525; color:#fff3d7; }
 .history-actions small { display:block; padding-top:6px; font-size:14px; font-weight:400; color:inherit; }
 #dialog .history-actions button:not(:disabled):hover { filter:brightness(1.18); }
+
+.strategy-entry { display:flex; gap:6px; flex-wrap:wrap; }
+.strategy-entry button { flex:1 1 auto; }
+#strategy { width:min(700px,100%); min-width:0; overflow-wrap:anywhere; }
+#strategy nav, #strategy section, #strategy fieldset { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+#strategy nav { border-bottom:1px solid #b58a48; padding-block:6px 12px; }
+#strategy nav button[aria-pressed=true] { background:#f2d384; color:#211906; text-shadow:none; }
+#strategy section { padding-block:12px; }
+#strategy section > :is(p,ul,h3,fieldset,details,form) { width:100%; margin:0; }
+#strategy fieldset { min-width:0; border:1px solid #b58a48; padding:10px; }
+#strategy select, #strategy input { max-width:100%; min-width:0; }
+#strategy ul { padding:0; list-style:none; }
+#strategy li { padding:8px 0; border-bottom:1px solid #aa884955; }
+#strategy small { display:block; opacity:.84; }
+.strategy-stats { display:grid; width:100%; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; }
+.strategy-stats > div { padding:10px; background:#16342e; color:#ffe8af; border-left:3px solid #c49951; }
+.strategy-stats strong { display:block; font-size:1.35em; }

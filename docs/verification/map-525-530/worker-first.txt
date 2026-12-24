@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_council_worker_order_once_and_compact_roundtrip (test_remake_browser_runtime.BrowserRuntimeTests.test_council_worker_order_once_and_compact_roundtrip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/test_remake_browser_runtime.py", line 157, in test_council_worker_order_once_and_compact_roundtrip
+    self.assertEqual(status, 200, updated.get('error'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 400 != 200 : 操作参数无效。
+
+----------------------------------------------------------------------
+Ran 1 test in 3.350s
+
+FAILED (failures=1)

@@ -3,11 +3,11 @@ from . import city_economy, historical_campaigns, military_budget, observer, win
 from .march_preview import route_parts
 
 
-def incoming_neighbors(game, state):
+def incoming_neighbors(game, state, *, graph=None):
     """Collect each potential source once, including parallel and one-way routes."""
-    if 'travel' in state.extension and game.catalog.data.get('travel_hazards'):
+    if graph is None and 'travel' in state.extension and game.catalog.data.get('travel_hazards'):
         graph = game._directional_neighbors(game._known_routes(state), {})
-    else:
+    elif graph is None:
         graph = {}
         for a, b in game.catalog.data['links']:
             graph.setdefault(a, set()).add(b)
@@ -74,7 +74,10 @@ def _columns(state, curves):
 
 def snapshot(game, state, revision):
     absent = city_economy.absent_troops(game, state)
-    incoming = incoming_neighbors(game, state)
+    from . import strategy
+    routes = game._known_routes(state)
+    graph = game._directional_neighbors(routes,{})
+    incoming = incoming_neighbors(game, state, graph=graph)
     active = {key: military_budget.active_garrison(state, city, absent)
               for key, city in state.cities.items()}
     cities = {key: dict(active=active[key], reserves=city.reserves,
@@ -82,4 +85,5 @@ def snapshot(game, state, revision):
               for key, city in state.cities.items()}
     curves = {}
     columns = list(_columns(state, curves))
-    return dict(revision=revision, cities=cities, columns=columns, curves=curves)
+    return dict(revision=revision, cities=cities, columns=columns, curves=curves,
+                council=strategy.view(game,state,routes,graph))

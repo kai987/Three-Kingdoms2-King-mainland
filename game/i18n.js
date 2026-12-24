@@ -51,6 +51,16 @@ window.GameI18n=(()=>{
   }
  });
  const originals=new WeakMap(),attributeOriginals=new WeakMap(),missing=new Set(),cache=new Map(),scenarioResources=[];let scenarioSignature='';
+ // Dynamic reports and paths can keep generating unique strings. Evict a
+ // batch in insertion order so crossing the limit doesn't flush the whole UI.
+ const entryLimit=12000;
+ function makeRoom(entries){
+  if(entries.size<entryLimit)return;
+  const keys=entries.keys();
+  for(let i=0;i<entryLimit/4;i++)entries.delete(keys.next().value);
+ }
+ function remember(key,result){makeRoom(cache);cache.set(key,result);return result;}
+ function noteMissing(content){if(!missing.has(content)){makeRoom(missing);missing.add(content);}}
  const escapePattern=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  const protectedDisplayTokens=/(?:[a-z][a-z0-9+.-]*:\/\/|www\.)[^\s<>"'`]+|[A-Za-z_][A-Za-z0-9_.:-]*(?:[_/-][\p{L}\d_.:/?&=%#-]+)+/giu;
  function displaySegments(text,transform){
@@ -102,25 +112,31 @@ window.GameI18n=(()=>{
  function replaceWords(text){if(!wordPattern)return text;wordPattern.lastIndex=0;return text.replace(wordPattern,source=>words.get(source));}
  function t(value,language=locale){
   const text=String(value??''),key=language+'\0'+text;
-  if(cache.has(key))return cache.get(key);
+  const cached=cache.get(key);if(cached!==undefined)return cached;
   if(!text.trim())return text;
-  if(text.search(protectedDisplayTokens)!==-1){const result=displaySegments(text,part=>part?t(part,language):part);cache.set(key,result);return result;}
-  if(language==='zh-Hant'){const result=resourceText(traditional(text),language);cache.set(key,result);return result;}
+  if(text.search(protectedDisplayTokens)!==-1)return remember(key,displaySegments(text,part=>part?t(part,language):part));
+  if(language==='zh-Hant')return remember(key,resourceText(traditional(text),language));
   const content=text.trim();let result,matched=false;
   if(exact.has(content)){result=exact.get(content);matched=true;}
   else if(words.has(content)){result=words.get(content);matched=true;}
   else{
    result=content;
    for(const row of patterns){row.match.lastIndex=0;const found=row.match.exec(result);if(found){result=row.replacement.replace(/\$(\d+)/g,(_,number)=>{const capture=found[Number(number)]||'';return capture===content?replaceWords(capture):t(capture,'ja');});matched=true;break;}}
-   if(!matched&&wordPattern){let cursor=0,left='';wordPattern.lastIndex=0;result=result.replace(wordPattern,(source,offset)=>{left+=content.slice(cursor,offset);cursor=offset+source.length;matched=true;return words.get(source);});left+=content.slice(cursor);if(/[\u3400-\u9fff]{2}/u.test(left)&&!/[\u3040-\u30ff]/u.test(left))missing.add(content);}
+   if(!matched&&wordPattern){
+    let cursor=0,left='';wordPattern.lastIndex=0;
+    result=result.replace(wordPattern,(source,offset)=>{
+     left+=content.slice(cursor,offset);cursor=offset+source.length;matched=true;return words.get(source);
+    });
+    left+=content.slice(cursor);
+    if(matched&&/[\u3400-\u9fff]{2}/u.test(left)&&!/[\u3040-\u30ff]/u.test(left))noteMissing(content);
+   }
   }
-  if(!matched&&/[\u3400-\u9fff]/u.test(content)&&!/[\u3040-\u30ff]/u.test(content))missing.add(content);
+  if(!matched&&/[\u3400-\u9fff]/u.test(content)&&!/[\u3040-\u30ff]/u.test(content))noteMissing(content);
   result=text.slice(0,text.length-text.trimStart().length)+(result??content)+text.slice(text.trimEnd().length);
   // Quotes and unidentified proper nouns remain readable in the source script;
   // Japanese UI prose is supplied explicitly, never invented by character swaps.
   if(!matched&&!/[\u3040-\u30ff]/u.test(content))result=traditional(result);
-  result=resourceText(result,language);
-  if(cache.size>12000)cache.clear();cache.set(key,result);return result;
+  return remember(key,resourceText(result,language));
  }
  function originalLanguage(element){
   if(element.closest('[data-l10n-original],[data-locale-only="zh-Hant"]'))return 'zh-Hant';
@@ -142,18 +158,52 @@ window.GameI18n=(()=>{
  function element(node){
   if(!eligible(node))return;
   if(node.dataset.localeOnly)node.hidden=node.dataset.localeOnly!==locale;
-  let record=attributeOriginals.get(node);if(!record){record={};attributeOriginals.set(node,record);}
-  for(const key of attributes){const actual=node.getAttribute(key);if(actual===null)continue;const old=record[key],source=old&&actual===old.rendered?old.source:actual,rendered=renderedText(source,node);record[key]={source,rendered};if(actual!==rendered)node.setAttribute(key,rendered);}
+  let record=attributeOriginals.get(node);
+  for(const key of attributes){
+   const actual=node.getAttribute(key);if(actual===null)continue;
+   if(!record){record={};attributeOriginals.set(node,record);}
+   const old=record[key],source=old&&actual===old.rendered?old.source:actual,rendered=renderedText(source,node);
+   record[key]={source,rendered};if(actual!==rendered)node.setAttribute(key,rendered);
+  }
+ }
+ function localizeNode(node){
+  if(node.nodeType===Node.TEXT_NODE)textNode(node);
+  else if(node.nodeType===Node.ELEMENT_NODE)element(node);
  }
  function localize(root=document.documentElement){
-  if(root.nodeType===Node.TEXT_NODE){textNode(root);return;}
+  localizeNode(root);
   if(root.nodeType!==Node.ELEMENT_NODE)return;
-  element(root);const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
-  while(walker.nextNode()){const node=walker.currentNode;if(node.nodeType===Node.TEXT_NODE)textNode(node);else element(node);}
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+  while(walker.nextNode())localizeNode(walker.currentNode);
+ }
+ // Coalesce only this delivery. A reparented node inherits the language of
+ // its final parent. Attribute changes alone never cover descendant updates.
+ function localizeChanges(records){
+  if(records.length===1){
+   const row=records[0];
+   if(row.type==='childList'){for(const node of row.addedNodes)localize(node);}
+   else localizeNode(row.target);
+   return;
+  }
+  const added=new Set(),changed=new Set();
+  for(const row of records){
+   if(row.type==='childList'){for(const node of row.addedNodes)added.add(node);}
+   else changed.add(row.target);
+  }
+  function covered(node){
+   if(!added.size)return false;
+   for(let parent=node.parentElement;parent;parent=parent.parentElement)if(added.has(parent))return true;
+   return false;
+  }
+  for(const node of added)if(node.isConnected!==false&&!covered(node))localize(node);
+  for(const node of changed){
+   if(node.isConnected===false||added.has(node)||covered(node))continue;
+   localizeNode(node);
+  }
  }
  const observer=new MutationObserver(records=>{
   observer.disconnect();
-  try{for(const row of records){if(row.type==='childList')for(const node of row.addedNodes)localize(node);else if(row.type==='characterData')textNode(row.target);else element(row.target);}}
+  try{localizeChanges(records);}
   finally{watch();}
  });
  function watch(){observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});}

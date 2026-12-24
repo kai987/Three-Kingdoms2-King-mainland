@@ -1,0 +1,142 @@
+"""Player-authorized district orders, one book at most per district and turn."""
+from . import city_development, command_books, domestic, grain_units, logistics
+from .errors import GameError
+from .strategy import check, check_keys, hostile, report
+
+POLICIES = ('guard', 'supply', 'farm', 'industry', 'attack')
+
+
+def configure(game, state, home, pool, data):
+    districts = pool.setdefault('districts', {})
+    if data['action']=='disband':
+        check_keys(data)
+        check(home.id in districts and districts[home.id]['owner']==home.owner)
+        del districts[home.id]
+        return
+    check_keys(data, 'leader', 'members', 'policy', 'grain', 'reserve', 'objective')
+    row = dict(owner=home.owner, **{k:v for k,v in data.items() if k not in ('city','action')})
+    check(valid_row(state,home.id,row) and row['leader'] in home.roster.officer_ids
+          and row['leader'] not in game._march_ids(state))
+    check(all(state.cities[k].owner==home.owner for k in row['members']))
+    check(not any(set(d['members']).intersection(row['members']) for k,d in districts.items() if k!=home.id))
+    if row['policy']=='attack':
+        target = row['objective']
+        check(hostile(state, home.owner, state.cities[target].owner) and target in game._neighbors(home.id,state))
+    districts[home.id] = row
+
+
+def valid_row(state, seat, row):
+    return (seat in state.cities and isinstance(row,dict) and set(row)=={
+        'owner','leader','members','policy','grain','reserve','objective'}
+        and type(row['leader']) is int and row['leader'] in state.officers
+        and type(row['members']) is list and 1 <= len(row['members']) <= len(state.cities)
+        and all(isinstance(k,str) and k in state.cities for k in row['members'])
+        and seat in row['members'] and len(set(row['members']))==len(row['members'])
+        and row['policy'] in POLICIES and isinstance(row['owner'],str)
+        and type(row['grain']) is int and 0<=row['grain']<=999999
+        and type(row['reserve']) is int and 0<=row['reserve']<=99999
+        and (row['objective'] in state.cities if row['policy']=='attack' else row['objective']==''))
+
+
+def validate(game, state, pool, valid):
+    rows = pool.get('districts', {})
+    valid(isinstance(rows,dict))
+    taken = set()
+    for key,d in rows.items():
+        valid(valid_row(state,key,d) and d['owner'] in game.catalog.factions and d['owner']!='neutral'
+              and not taken.intersection(d['members']))
+        taken.update(d['members'])
+
+
+def synchronize(state, pool):
+    for seat,d in list(pool.get('districts',{}).items()):
+        if state.cities[seat].owner!=d['owner'] or d['leader'] not in state.cities[seat].roster.officer_ids:
+            report(state,pool,d['owner'],seat,'invalid')
+            del pool['districts'][seat]
+        else:
+            d['members'] = [k for k in d['members'] if state.cities[k].owner==d['owner']]
+
+
+def recruit(game, state, city):
+    r = game.catalog.data['rules']
+    grain = grain_units.amount(r['recruit_grain_per_100'])
+    check(city.gold >= r['recruit_gold_per_100'] and city.grain >= grain)
+    command_books.spend(state, city, 'recruit')
+    city.gold -= r['recruit_gold_per_100']
+    city.grain -= grain
+    domestic.add_reserves(game,state,city,r['recruit_per_action'],recruited=True)
+    return r['recruit_per_action']
+
+
+def send(game, state, source, target, absent, floor, surplus):
+    ids = logistics._eligible(game,state,source,absent=absent)
+    check(ids)
+    escort = min(ids, key=lambda i:state.officers[i].troops)
+    check(state.officers[escort].troops <= surplus)
+    amount = min(1500, floor-target.grain, (source.grain-floor)//2)
+    check(amount>0)
+    logistics.dispatch(game,state,dict(source=source.id,target=target.id,officers=[escort],
+                       cargo=dict(gold=0,grain=amount,reserves=0),route_mode='fastest'),source.owner,reserve_floor=floor)
+    return amount
+
+
+def advance(game, state, pool, *, human):
+    """Human before end-turn delegation, AI seats when the strategic queue opens."""
+    if not pool or not pool.get('districts'):
+        return
+    synchronize(state,pool)
+    for seat,d in sorted(pool['districts'].items()):
+        owner = d['owner']
+        if (owner==state.player)!=human or owner in state.extension['pending_succession']:
+            continue
+        try:
+            # Each previous order can change officer availability and stocks.
+            absent = game._march_ids(state)
+            check(d['leader'] not in absent and command_books.can_spend(state,owner))
+            cities = [state.cities[k] for k in d['members']]
+            base = state.cities[seat]
+            def strength(c):
+                return c.reserves + sum(state.officers[i].troops for i in c.roster.officer_ids if i not in absent)
+            policy = d['policy']
+            if policy=='guard':
+                city = min(cities,key=strength)
+                if strength(city)>=d['reserve']:
+                    continue
+                check(city.grain >= d['grain'] + grain_units.amount(game.catalog.data['rules']['recruit_grain_per_100']))
+                amount = recruit(game,state,city)
+            elif policy=='supply':
+                city = min(cities,key=lambda c:c.grain)
+                if city.grain>=d['grain']:
+                    continue
+                source = max(cities,key=lambda c:c.grain)
+                check(strength(source) >= d['reserve'])
+                amount = send(game,state,source,city,absent,d['grain'],strength(source)-d['reserve'])
+            elif policy=='attack':
+                city = state.cities[d['objective']]
+                if city.owner==owner:
+                    continue
+                check(base.grain>d['grain'] and
+                      hostile(state,owner,city.owner) and city.id in game._neighbors(seat,state))
+                ids = [i for i in base.roster.officer_ids if i not in absent and i!=d['leader']
+                       and state.officers[i].alive and state.officers[i].health and state.officers[i].troops]
+                check(ids)
+                actor = max(ids,key=lambda i:state.officers[i].troops)
+                check(strength(base)-state.officers[actor].troops >= d['reserve'])
+                game._personnel_actor(state,base,actor)
+                game._queue_march(state,base,city,[actor],'attack',reserve_floor=d['grain'])
+                amount = state.officers[actor].troops
+            else:
+                field = 'land' if policy=='farm' else 'industry'
+                metrics = state.extension['city_development']['cities']
+                city = min(cities,key=lambda c:metrics[c.id][field])
+                ids = [i for i in city.roster.officer_ids if type(i) is int and i not in absent
+                       and state.officers[i].alive and state.officers[i].health]
+                check(ids)
+                actor = max(ids,key=lambda i:state.officers[i].profile.intellect)
+                before = metrics[city.id][field]
+                city_development.execute(game,state,dict(city=city.id,actor=actor,kind='develop_'+field),
+                                         owner,batch_absent=absent)
+                amount = metrics[city.id][field]-before
+            report(state,pool,owner,city.id,policy,amount)
+        except GameError:
+            report(state,pool,owner,seat,'deferred')
