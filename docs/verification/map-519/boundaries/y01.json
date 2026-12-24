@@ -1,0 +1,93 @@
+{
+ "key": "y01",
+ "sha": "e917f722d0acd5cd3a43b0a6d241e68510b835f2af163456710cfc857da49189",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   34,
+   39
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   68,
+   64
+  ]
+ },
+ "tiles": [
+  {
+   "num": 494,
+   "id": "historical-gongsun-xiu",
+   "side": 410,
+   "path": "build/m519/tiles/y01-494.webp",
+   "hash": "6c2330f2da0048a28de5c65d6d297abe381af5306fdea19f1c90143725e51b13"
+  },
+  {
+   "num": 543,
+   "id": "san14-candidate-0499",
+   "side": 410,
+   "path": "build/m519/tiles/y01-543.webp",
+   "hash": "59051c8077ef65da14d8b2a00b45a0500ee97f12ab5f982b833a5a7d6fe7a8b5"
+  },
+  {
+   "num": 548,
+   "id": "san14-candidate-0202",
+   "side": 410,
+   "path": "build/m519/tiles/y01-548.webp",
+   "hash": "9537fa11d13583584151598e09ef860af2b3ab2690789e494e3c8d9796175870"
+  },
+  {
+   "num": 629,
+   "id": "san14-candidate-0549",
+   "side": 410,
+   "path": "build/m519/tiles/y01-629.webp",
+   "hash": "e136bd8a3bdff581cd8c94b43b9c8522020148ecfc96b7be593559fa36b8e62c"
+  },
+  {
+   "num": 737,
+   "id": "san14-candidate-0534",
+   "side": 410,
+   "path": "build/m519/tiles/y01-737.webp",
+   "hash": "93e50b2b73f65e314fce22c9b16bcfe9f7016c2c1a138acad00339cdec5df749"
+  },
+  {
+   "num": 823,
+   "id": "san14-candidate-0113",
+   "side": 410,
+   "path": "build/m519/tiles/y01-823.webp",
+   "hash": "0e881da3836b004b8ba5221f4ff3252fbfdbe89d1b5ba9a695f059972f141921"
+  },
+  {
+   "num": 941,
+   "id": "san14-candidate-0946",
+   "side": 410,
+   "path": "build/m519/tiles/y01-941.webp",
+   "hash": "c605af639e6e2ca8f72759c16ac2c6b894d034f8a6606f8477f1f1d4d9fb446b"
+  },
+  {
+   "num": 1071,
+   "id": "san14-candidate-0577",
+   "side": 410,
+   "path": "build/m519/tiles/y01-1071.webp",
+   "hash": "4217872ccb3a893aebf735455975151677fda00710276b882814085f6ffb2791"
+  },
+  {
+   "num": 86,
+   "id": "san14-candidate-0741",
+   "side": 410,
+   "path": "build/m519/tiles/y01-86.webp",
+   "hash": "fedd96999a45a0fb7672a15806599684a666c917557e19f34fbd9acea79fb4fe"
+  }
+ ]
+}

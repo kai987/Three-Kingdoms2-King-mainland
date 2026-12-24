@@ -1,0 +1,93 @@
+{
+ "key": "h01",
+ "sha": "c3dfd6230f0d30a860a927724cc0f1345373d20c0a1e77d303d41b4669663638",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   48,
+   42
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   58,
+   52
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1,
+   "id": "san14-candidate-0656",
+   "side": 410,
+   "path": "build/m519/tiles/h01-1.webp",
+   "hash": "65b3ce9f07f134581073e023a8ce6396557850f56c1889a175dd96d52c678b68"
+  },
+  {
+   "num": 13,
+   "id": "san14-candidate-0215",
+   "side": 410,
+   "path": "build/m519/tiles/h01-13.webp",
+   "hash": "c14ecb067493455fc5f8ff250d9aff4c14cd4d91a0259db986715a093d8f74b8"
+  },
+  {
+   "num": 32,
+   "id": "san14-candidate-0124",
+   "side": 410,
+   "path": "build/m519/tiles/h01-32.webp",
+   "hash": "0b73368073f965f39dfbe3997bfe01ed23af979cb6969a80671c815c42196e11"
+  },
+  {
+   "num": 35,
+   "id": "san14-candidate-0511",
+   "side": 410,
+   "path": "build/m519/tiles/h01-35.webp",
+   "hash": "ace2ba098023a9cf36d11f60b661dc4a3ebb6c424ea65532a3de56ab6d80aab6"
+  },
+  {
+   "num": 57,
+   "id": "san14-candidate-0812",
+   "side": 410,
+   "path": "build/m519/tiles/h01-57.webp",
+   "hash": "269ca57b1b417385d8aed460ee71ea053154a053d69de8af61300a360b22857f"
+  },
+  {
+   "num": 543,
+   "id": "san14-candidate-0499",
+   "side": 410,
+   "path": "build/m519/tiles/h01-543.webp",
+   "hash": "7681561d9007d87cfa0bdaa0a2463f2d432253a392f9e032c672aa923874ec2b"
+  },
+  {
+   "num": 548,
+   "id": "san14-candidate-0202",
+   "side": 410,
+   "path": "build/m519/tiles/h01-548.webp",
+   "hash": "b78919276cb7d3a333a624a7b55682b0a7ebbae5342560ad04c45d03e2eccff8"
+  },
+  {
+   "num": 78,
+   "id": "san14-candidate-0502",
+   "side": 410,
+   "path": "build/m519/tiles/h01-78.webp",
+   "hash": "13143c92a1d2b52a995886d852f39b4a97e479beb4fcb14d8fe7b32a01ce7dd0"
+  },
+  {
+   "num": 99,
+   "id": "san14-candidate-0936",
+   "side": 410,
+   "path": "build/m519/tiles/h01-99.webp",
+   "hash": "613f5696e7557469c5f9fdc5006d59fc199ed09f2e9a729b55d53bcb7540a94c"
+  }
+ ]
+}

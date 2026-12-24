@@ -52,7 +52,7 @@ const favorite='曹操 刘备 孙权 关羽 张飞 赵云 诸葛亮 庞统 吕�
 const order=r=>favorite.includes(r.name)?favorite.indexOf(r.name):r.num+100;
 function render(){
  const scope=$('scope').selectedIndex;
- const pool=rows.filter(r=>scope===3?r.changed:scope===2||Number(r.num>=1220)===scope);
+ const pool=rows.filter(r=>scope===4?r.women:scope===3?r.changed:scope===2||Number(r.num>=1220)===scope);
  $('matrix').innerHTML=names.slice(0,rows.some(r=>r.zone>=6)?9:6).map((name,i)=>{
   const n=pool.filter(r=>r.zone===i).length;
   return '<button aria-pressed="'+(selected===i)+'"><span>'+name+'</span><b>'+n+' <em> · '+(100*n/pool.length).toFixed(1)+'%</em></b></button>';
@@ -86,13 +86,20 @@ $('scope').onchange=()=>{selected=-1;page=0;render()};
 $('search').oninput=()=>{page=0;render()};
 fetch('/people').then(r=>r.json()).then(data=>{
  if(data.some(r=>r.changed)){
-  document.title='武将绘像志 · Map 5.18';
+  const rev=data[0].revision||518,version='5.'+(rev%100);
+  document.title='武将绘像志 · Map '+version;
   const header=document.querySelector('header');
-  header.firstChild.nodeValue='三国 · MAP 5.18 ';
-  header.querySelector('a').port=8991;
-  document.querySelector('p').textContent='本次重绘 124 人。左、中、右依次为旧画、新画和实机头像。点击放大，也可以切换到全部常服或帝服查看。';
+  header.firstChild.nodeValue='三国 · MAP '+version+' ';
+  header.querySelector('a').port=8989+2*(rev-517);
+  document.querySelector('p').textContent='本次重绘 '+data.filter(r=>r.changed).length+' 人。左、中、右依次为旧画、新画和实机头像。点击放大，也可以切换到全部常服或帝服查看。';
   $('scope').add(new Option('本次重绘','changed',true,true));
-  favorite.splice(0,favorite.length,...'诸葛亮 庞统 黄月英 蔡琰 贾诩 杜预 程昱 孙鲁班 钟会 司马师 司马昭 张纯'.split(' '));
+  if(rev===519){
+   favorite.splice(0,favorite.length,...'夏侯荣 刘琮 公孙修 孙虑 蔡琰 于氏 董白 徐氏 曹节 张飞 许褚 夏侯惇 严政 孟达 阿贵 周群 锺繇'.split(' '));
+   $('scope').add(new Option('女性人物','women'));
+   $('scope').setAttribute('aria-label','查看范围');
+   if(new URLSearchParams(location.search).get('scope')==='women')$('scope').value='women';
+  }
+  else favorite.splice(0,favorite.length,...'诸葛亮 庞统 黄月英 蔡琰 贾诩 杜预 程昱 孙鲁班 钟会 司马师 司马昭 张纯'.split(' '));
  }
  rows=data.sort((a,b)=>order(a)-order(b));render()
 });

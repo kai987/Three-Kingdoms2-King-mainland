@@ -1,8 +1,8 @@
 'use strict';
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const revision=process.env.TK2_PORTRAITS==='518'?518:517;
-const d='docs/verification/map-'+revision+'/',port=revision===518?8990:8988,host='http://127.0.0.1:'+(port+1)+'/Three-Kingdoms2-King-mainland/';
+const revision=[518,519].includes(Number(process.env.TK2_PORTRAITS))?Number(process.env.TK2_PORTRAITS):517;
+const d='docs/verification/map-'+revision+'/',port=8988+2*(revision-517),host='http://127.0.0.1:'+(port+1)+'/Three-Kingdoms2-King-mainland/';
 const poses=fs.readFileSync('build/m'+revision+'/after.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const rows=fs.readFileSync(d+'selection.jsonl','utf8').trim().split('\n').map(JSON.parse);
 (async()=>{
@@ -15,10 +15,10 @@ const rows=fs.readFileSync(d+'selection.jsonl','utf8').trim().split('\n').map(JS
   await page.goto('http://127.0.0.1:'+port+'/');
   await page.waitForSelector('#grid article img');
   await page.evaluate(()=>Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})));
-  if(revision===518){
+  if(revision>=518){
    assert.equal(await page.locator('#matrix button').count(),6);
-   assert.match(await page.locator('#count').innerText(),/^124 /);
-   assert.equal(await page.locator('article strong').first().innerText(),'诸葛亮');
+   assert.equal(parseInt(await page.locator('#count').innerText()),rows.filter(r=>r.key!=='old').length);
+   assert.equal(await page.locator('article strong').first().innerText(),revision===519?'夏侯荣':'诸葛亮');
   }
   await page.screenshot({path:d+'gallery.jpg',quality:90});
   await page.locator('#grid article').first().click();
@@ -28,8 +28,15 @@ const rows=fs.readFileSync(d+'selection.jsonl','utf8').trim().split('\n').map(JS
   assert.equal(await page.locator('article').count(),4);
   await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
   await page.screenshot({path:d+'royal.jpg',quality:88});
+  if(revision===519){
+   await page.locator('#scope').selectOption('women');
+   assert.equal(parseInt(await page.locator('#count').innerText()),55);
+   assert.equal(await page.locator('article strong').first().innerText(),'蔡琰');
+   await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
+   await page.screenshot({path:d+'women.jpg',quality:90});
+  }
   await page.locator('#scope').selectOption({index:0});
-  await page.locator('#search').fill('诸葛亮');
+  await page.locator('#search').fill(revision===519?'夏侯荣':'诸葛亮');
   await page.setViewportSize({width:390,height:844});
   await page.locator('#grid article').first().click();
   await page.locator('dialog[open]').waitFor();

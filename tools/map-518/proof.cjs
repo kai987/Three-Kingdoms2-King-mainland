@@ -3,7 +3,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {chromium} = require('../browser-tests/node_modules/playwright');
-const d = 'docs/verification/map-518/';
+const revision = process.env.TK2_PORTRAITS === '519' ? 519 : 518;
+const d = 'docs/verification/map-' + revision + '/';
 const records = name => fs.readFileSync(d + name + '.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const base = records('baseline');
 const changed = records('selection').filter(r => r.key !== 'old');
@@ -11,10 +12,11 @@ const changed = records('selection').filter(r => r.key !== 'old');
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({viewport:{width:1200,height:860}});
-    await page.goto('http://127.0.0.1:8990/');
+    await page.goto('http://127.0.0.1:' + (8990 + 2*(revision - 518)) + '/');
     await page.waitForSelector('#grid article');
     const shots = [], urls = [];
-    for (let n=0; n<7; n++) {
+    const pages = Math.ceil(changed.length/20);
+    for (let n=0; n<pages; n++) {
       const batch = await page.locator('#grid article').evaluateAll(async cards =>
         Promise.all(cards.map(async card => {
           const [old,art,face] = card.querySelectorAll('img');
@@ -27,7 +29,7 @@ const changed = records('selection').filter(r => r.key !== 'old');
         shots.push(row.html);
         urls.push(row.src);
       }
-      if (n<6) await page.locator('#next').click();
+      if (n+1<pages) await page.locator('#next').click();
     }
     assert.deepEqual(urls.sort(), changed.map(r=>base[r.num].path).sort());
     await page.evaluate(async shots=>{
@@ -38,7 +40,7 @@ const changed = records('selection').filter(r => r.key !== 'old');
       await Promise.all([...document.images].map(i=>i.decode()));
     }, shots);
     await page.locator('article').screenshot({path:d+'roster.jpg',quality:93});
-    console.log(shots.length+' changed portraits on seven pages match roster crops and before/after paths.');
+    console.log(shots.length+' changed portraits on '+pages+' pages match roster crops and before/after paths.');
   } finally {
     await browser.close();
   }

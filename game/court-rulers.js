@@ -111,7 +111,7 @@ globalThis.CourtRulers=Object.freeze({
   "world-tamralipti-chief": 410,
   "world-madurai-chief": 410,
   "world-anuradhapura-chief": 410,
-  "world-danhan-chief": 408,
+  "world-danhan-chief": 410,
   "world-buyeo-chief": 408,
   "world-yilou-chief": 408,
   "world-okjeo-chief": 408,

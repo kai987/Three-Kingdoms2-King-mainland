@@ -1,0 +1,93 @@
+{
+ "key": "c01",
+ "sha": "934b0699cdb676eacd7a1575f67cf15b9af69bebbbce24a97c83e357c2b18cb6",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   41,
+   50
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   55,
+   68
+  ]
+ },
+ "tiles": [
+  {
+   "num": 42,
+   "id": "san14-candidate-0189",
+   "side": 410,
+   "path": "build/m519/tiles/c01-42.webp",
+   "hash": "07616f9e407e3e77acd4b59bbc35fceec3ff1daf8a38e2aec1901779e611e4b9"
+  },
+  {
+   "num": 56,
+   "id": "san14-candidate-0186",
+   "side": 410,
+   "path": "build/m519/tiles/c01-56.webp",
+   "hash": "dac667e5ec154bc51cdae43e51d92d8ce195da95851c653f547b95ca4c8befbc"
+  },
+  {
+   "num": 1209,
+   "id": "world-danhan-chief",
+   "side": 410,
+   "path": "build/m519/tiles/c01-1209.webp",
+   "hash": "484a3a93b39ad91a7ea3415dbeae90ea6854a43326bbab2205d9261c6a5e457a"
+  },
+  {
+   "num": 1195,
+   "id": "world-funan-chief",
+   "side": 410,
+   "path": "build/m519/tiles/c01-1195.webp",
+   "hash": "62a2453320220d12a8bdef8e544b6972db797a7a6a2fc98b4230dd35b7912ce9"
+  },
+  {
+   "num": 168,
+   "id": "world-emshi-chief",
+   "side": 410,
+   "path": "build/m519/tiles/c01-168.webp",
+   "hash": "f251d843111947b5f9092694cd257bfe2defd80524d8e0d66a6d5c14d8fbdad0"
+  },
+  {
+   "num": 226,
+   "id": "san14-candidate-0221",
+   "side": 410,
+   "path": "build/m519/tiles/c01-226.webp",
+   "hash": "e61afcf0356633d6ec1f766c3e107a61e592cc694ed106fec444c7f349c17243"
+  },
+  {
+   "num": 219,
+   "id": "san14-candidate-0837",
+   "side": 410,
+   "path": "build/m519/tiles/c01-219.webp",
+   "hash": "87aeaedb5a14c5038da7f0c366d2c3c1a15dddef97f816cdfe66b4fb4b484374"
+  },
+  {
+   "num": 232,
+   "id": "san14-candidate-0660",
+   "side": 410,
+   "path": "build/m519/tiles/c01-232.webp",
+   "hash": "f02c4447aa4906fd0ffb67655d4865bb3d057394fcccd56e21496facf1173ab6"
+  },
+  {
+   "num": 19,
+   "id": "san14-candidate-0411",
+   "side": 410,
+   "path": "build/m519/tiles/c01-19.webp",
+   "hash": "58923f1e5caae0f3729557f8908f176c12be07ff183359ab1660575d9bbc1644"
+  }
+ ]
+}
