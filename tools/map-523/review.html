@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物志 · 晚年画像与冕冠查核</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10221f;color:#f0e7d3;font:15px/1.6 system-ui,sans-serif}
+h1,h2,summary,nav a{font-family:"Songti SC","Noto Serif SC",serif}h1,h2,p{margin:0}
+main{max-width:1330px;margin:0 auto;padding:32px 4vw 64px}
+header,.line,nav,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}header{gap:18px}
+small,summary,label,footer{color:#c1cfc3;font-size:13px}header small{letter-spacing:2px;color:#e6bd79}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:1px}
+a{color:#f1c986;text-underline-offset:4px}
+nav{border-block:1px solid #a9915f55;margin:22px 0 15px;gap:3px}
+nav a{text-decoration:none;padding:10px 12px;color:inherit;font-weight:bold;font-size:16px}
+nav a.active{background:#edce94;color:#152520}nav a:hover{box-shadow:inset 0 -2px #edce94}
+input,select,button{border:1px solid #aa986f80;border-radius:4px;padding:9px;background:#142b26;color:inherit;font:inherit;max-width:100%}
+input{width:168px}button,summary,select{cursor:pointer}
+#lead{color:#e6d9bc;margin-bottom:6px}#lead a{margin-right:10px}
+#grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));margin:22px 0}
+article{background:#1a322d;padding:16px;border-top:2px solid #a58955;max-width:600px}
+h2{font-size:24px}article p{margin:10px 0 5px}
+.pics{display:flex;gap:6px;margin:12px 0}.pics a{flex:1;min-width:0;text-decoration:none}
+img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#11221e}
+figcaption{text-align:center;background:#0d211d;color:#e0c48f;font-size:13px;padding:4px}
+details{margin-top:8px;font-size:13px;color:#cad9cd}
+#grid.crown{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.actions{display:flex;justify-content:center;gap:16px;align-items:center}
+[hidden]{display:none!important}footer{text-align:center;margin-top:22px}
+@media(max-width:580px){main{padding:20px 13px}nav a{padding:7px;font-size:15px}article{padding:12px}#grid{gap:15px}input{width:142px}}
+</style>
+<main>
+<header><div><small>三国人物志　/　MAP 5.23　·　只读</small><h1>晚年画像与冕冠查核</h1></div>
+<div class="tools"><label id="version">对照
+<select aria-label="对照版本" id="ver"><option>5.20</option><option>5.19</option><option>5.18</option><option>5.17</option><option>5.16</option></select></label>
+<input id="search" type="search" placeholder="搜索全部人物" aria-label="搜索全部人物"></div></header>
+<nav></nav><p id="lead"></p><small id="hint"></small>
+<section id="grid"></section><div class="actions" hidden><button id="back">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+<footer>点击画像可查看原文件。图中朝向沿用游戏设置。年龄栏为开局年减游戏设定生年，史书所载岁数另列。</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),grid=$('#grid'),search=$('#search');
+const titles={restore:'建议恢复',redraw:'另绘晚年',late:'分期再核',keep:'保留现稿',crown:'帝王冕冠',focus:'重点比图',all:'全部人物'};
+const tips={
+ restore:'晚期可直接采用 5.20 的八幅原稿。模拟后没有新增相似度达到 0.85 的组合，现有游戏未改动。',
+ redraw:'两版都偏年轻。建议单独表现人物晚年，保留原有冠服、脸型和自然神态。',
+ late:'这些人物跨越多个时期，或缺少确切生年。按具体剧本再定，不建议统一换老年像。',
+ keep:'现有形象已能表达年资，或高龄发生在最后一个开局之后。以下为代表人物。',
+ crown:'正式冕服的珠旒从冕板前后两端垂下，侧边充耳另计。前五幅优先校正，其余先确认礼服场合和画面遮挡。',
+ focus:'优先查核人物，含 5.22 改动的 180 人。入选不代表需要修改。',
+ all:'每人显示一幅基础画像，四套帝服另见「帝王冕冠」。'
+};
+let rows,order,audit,scope,page=0;
+const size=12;
+const link=(url,text)=>'<a target="_blank" rel="noopener" href="'+url+'">'+text+'</a>';
+function source(ref){
+ if(!ref||ref==='-')return '';
+ const path=ref==='华11'?'華陽國志/卷十一':ref.startsWith('晋')?'晉書/卷'+ref.slice(1):'三國志/卷'+ref;
+ return link('https://zh.wikisource.org/'+(ref==='华11'?'wiki/':'zh-hant/')+path,path.replace('/',' · '));
+}
+function picture(r,v){
+ const url='/'+v+'/'+r.n+'.webp',flip=r.flips[[516,517,518,519,520,522].indexOf(v)];
+ const label=v===522?'5.22　现稿':String(v).slice(0,1)+'.'+String(v).slice(1)+'　旧稿';
+ return link(url,'<img alt="'+r.name+' '+label+'" style="transform:scaleX('+(flip?-1:1)+')" src="'+url+'"><figcaption>'+label+'</figcaption>');
+}
+function card(r,royal){
+ const v=Number($('#ver').value.replace('.','')),last=r.opens.at(-1);
+ const caption=royal?(r.n>=1220||r.n===1173?'优先校正':'先核冠式'):last?last[0]+'年 · '+(last[2]==='野'?'在野':'仕官')+' · '+(last[1]??'年龄未定')+(last[1]!=null?' 岁':''):'无历史开局记录';
+ const sim=audit.nearest.find(q=>q.n===r.n);
+ const status=sim?'5.20 模拟最高相似度 '+sim.similarity.toFixed(3)+' · '+sim.other:!royal&&v===520&&r.same?'两版图源相同':'';
+ return '<article><div class="line"><h2>'+r.name+'</h2><small>'+caption+'</small></div>'+
+ '<div class="pics">'+(royal?'':picture(r,v))+picture(r,522)+'</div>'+
+ (r.note?'<p>'+r.note+'</p>':'')+'<div class="line"><small>'+source(r.ref)+'</small><small>'+status+'</small></div>'+
+ (!royal&&last?'<details><summary>历次开局 · '+r.opens.length+' 次</summary>'+r.opens.map(([y,a,t])=>y+' 年'+(t==='仕'?'仕官':'在野')+(a==null?'':' '+a+' 岁')).join('　')+'</details>':'')+'</article>';
+}
+function group(k){return k==='all'?rows.slice(0,1220):k==='focus'?rows.slice(0,1220).filter(r=>r.focus):order.map(i=>rows[i]).filter(r=>r.group===k)}
+function draw(){
+ const q=search.value.trim(),list=q?rows.filter(r=>r.name.includes(q)):group(scope),royal=scope==='crown'&&!q;
+ for(const a of document.querySelectorAll('nav a'))a.classList.toggle('active',!q&&a.hash==='#'+scope);
+ $('#version').hidden=royal;
+ $('#lead').textContent=q?'找到 '+list.length+' 幅画像':tips[scope];
+ $('#hint').innerHTML=royal?source('晋025')+'　'+link('https://www.wxmuseum.cn/Wap/News/Details/73912495-285d-400c-ac2b-97b72ac3219c','无锡博物院 · 充耳')+'　'+link('https://www.litphil.sinica.edu.tw/newsletter/93/95-106.pdf','中央研究院 · 图像考证'):'右上为最晚一次历史开局，年龄按游戏设定的年份差计算。史料链接只用于核对文字记载。';
+ grid.className=royal?'crown':'';
+ grid.innerHTML=list.slice(page*size,(page+1)*size).map(r=>card(r,royal)).join('');
+ $('.actions').hidden=list.length<=size;$('#back').disabled=!page;$('#next').disabled=(page+1)*size>=list.length;
+ $('#page').textContent=(page+1)+' / '+Math.ceil(list.length/size);
+}
+function tab(){scope=Object.hasOwn(titles,location.hash.slice(1))?location.hash.slice(1):'restore';page=0;search.value='';draw()}
+fetch('/data').then(r=>r.json()).then(data=>{
+ ({rows,order,audit}=data);
+ $('nav').innerHTML=Object.entries(titles).map(([k,t])=>'<a href="#'+k+'">'+t+' '+group(k).length+'</a>').join('');
+ $('nav').onclick=e=>{if(e.target.hash===location.hash)tab()};
+ window.onhashchange=tab;search.oninput=()=>{page=0;draw()};$('#ver').onchange=draw;
+ for(const [id,step] of [['#back',-1],['#next',1]])$(id).onclick=()=>{page+=step;draw();window.scrollTo(0,0)};
+ tab();
+}).catch(e=>{$('#lead').textContent='读取对照数据失败。'+e.message});
+</script>
+</html>
