@@ -99,8 +99,8 @@
    links.get(a).push({to:b,d});
   }
   function segment(a,b,start,end){
-   // Trace unowned coastlines like a shared outline, without drawing a
-   // political border there. Land beyond the frontier is already exterior.
+   // Water and open land share the same outside marker. Neither is a
+   // district, so a coastline must not become a neighbour or a province.
    a ||= exterior;
    b ||= exterior;
    if(a===b)return;
@@ -212,7 +212,13 @@
    for(const e of segments)follow(e);
    return {a,b,d};
   }
-  const shared=[...edges.values()].map(link).filter(e=>e.b<count);
+  // Reuse the exact fill curves, including detached islands and inner rings.
+  // The ownership filter runs later so annexation never retraces the grid.
+  const shared=[],outer=[];
+  for(const pair of edges.values()){
+   const edge=link(pair);
+   (edge.b<count?shared:outer).push(edge);
+  }
   const paths=sides.slice(1).map(links=>{
    let d='';
    while(links.size){
@@ -228,7 +234,7 @@
    }
    return d;
   });
-  return {paths,edges:shared};
+  return {paths,edges:shared,outer};
  }
 
  // Scale the artistic sheet by the same regional control bands as
@@ -424,8 +430,11 @@
     wide=expanded=null;
    }
    if(!extent)return result;
-   wide??={...result,survey,provincePath:extent.convert(result.provincePath),paths:result.paths.map(extent.convert),
-    edges:result.edges.map(edge=>({...edge,d:extent.convert(edge.d)}))};
+   if(!wide){
+    const project=edge=>({...edge,d:extent.convert(edge.d)});
+    wide={...result,survey,provincePath:extent.convert(result.provincePath),paths:result.paths.map(extent.convert),
+     edges:result.edges.map(project),outer:result.outer.map(project)};
+   }
    if(cut<0)return wide;
    const extra=sites.slice(cut).map(([id])=>id),ids=extra.join(':');
    if(!expanded||ids!==extraKey){
@@ -471,13 +480,14 @@
   }
   return targets;
  }
- function borders(edges,owners){
+ function borders(edges,owners,outer=[]){
   let frontier='',internal='';
   for(const {a,b,d} of edges){
    if(owners[a]===owners[b])continue;
    if(owners[a]==='neutral'||owners[b]==='neutral')frontier+=d;
    else internal+=d;
   }
+  for(const {a,d} of outer)if(owners[a]&&owners[a]!=='neutral')frontier+=d;
   return {frontier,internal};
  }
 
@@ -526,7 +536,7 @@
  const conflict='<circle r="10" fill="#982f20" stroke="#ffdd91" stroke-width="2"/><path d="M-5-5 5 5M5-5-5 5M-6 3-3 6M3 6 6 3" fill="none" stroke="white" stroke-width="2"/>';
 
  function paintAreas(group,mesh,sites,owners,colours,targets,escape){
-  const {frontier,internal}=borders(mesh.edges,owners);
+  const {frontier,internal}=borders(mesh.edges,owners,mesh.outer);
   const patches=[],hatching=[];
   mesh.paths.forEach((path,i)=>{
    const id=escape(sites[i][0]);
@@ -535,10 +545,9 @@
   });
   group.innerHTML=`<defs><pattern id="realm-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
     <rect width="5" height="12" fill="#ff4321" fill-opacity=".74"/><path d="M5 0V12" stroke="#ffdf9f" stroke-width="2"/>
-   </pattern><path id="realm-border" d="${internal}" vector-effect="non-scaling-stroke"/></defs>
+   </pattern><path id="realm-border" d="${internal}${frontier}" vector-effect="non-scaling-stroke"/></defs>
    <g class="realm-tints">${patches.join('')}</g>${hatching.join('')}
    <path class="province-borders" d="${mesh.provincePath}"/>
-   <path class="realm-frontier" d="${frontier}"/>
    <use class="realm-halo" href="#realm-border"/><use class="realm-case" href="#realm-border"/><use class="realm-rim" href="#realm-border"/>`;
  }
 
@@ -640,7 +649,7 @@
      <button type="button" data-only="seat" aria-pressed="false">${icon(crown)}${base} ${seats.size}</button>
      <button type="button" data-only="conflict" aria-pressed="false" ${targets.size?'':'disabled'}>${icon(conflict)}${battle} ${targets.size}</button></div>
     ${root?.GameMapLandscape?.legend(context.language==='ja')||''}
-    <p>${t('郡界按參考圖與地形推估，金線為概略州界。青白雙線分隔勢力，點線接中立地，斜紋標示可見的進攻目標。','郡界は参考図と地形から推定。金線は大まかな州界です。青白の二重線は勢力境界、点線は中立地との境、斜線は確認済みの攻撃目標です。')}</p>
+    <p>${t('勢力界線沿領地外緣、海岸與相鄰勢力描繪。郡界按地形推估，斜紋標示可見的進攻目標。','勢力境界は領土の外縁・海岸・隣接勢力との境を示します。郡界は地形から推定し、確認済みの攻撃目標は斜線で示します。')}</p>
    </div><div class="topic-rows realm-rows">${sections.join('')}</div>`;
   }
   function control(button,modal,context){

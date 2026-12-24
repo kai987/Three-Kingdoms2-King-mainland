@@ -1589,10 +1589,9 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 .people-ramp{display:inline-block;width:60px;height:9px;vertical-align:middle;border-radius:2px}
 
 .realm-tints [data-faction=neutral]{fill-opacity:.07}
-.realm-case,.realm-frontier,.realm-rim,.realm-halo{
+.realm-case,.realm-rim,.realm-halo{
  fill:none;stroke:#473525;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round
 }
-.realm-frontier{stroke:#c9ffff;stroke-width:2;stroke-dasharray:1 4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1px #082038)}
 .realm-halo{stroke:#68eaff;stroke-width:6;opacity:.46;vector-effect:non-scaling-stroke}
 .realm-case{stroke:#102643;stroke-width:3.7;vector-effect:non-scaling-stroke}
 .realm-rim{stroke:#c8ffff;stroke-width:1.7;vector-effect:non-scaling-stroke}

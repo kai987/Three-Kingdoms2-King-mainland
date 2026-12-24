@@ -1,0 +1,3352 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三国大策略 · 历史剧本与游戏事件对照</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e2c;--gold:#eac990;--paper:#faf7ef;--line:#ddd6c4;--dim:#5d6a61;--green:#185343;--serif:"Songti SC","Noto Serif CJK SC",STSong,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#176050;text-underline-offset:4px;text-decoration-color:#6d9985}a:hover{color:#963c23}
+header{background:var(--ink);color:var(--paper);border-bottom:3px double var(--gold)}
+header>div,main{width:min(1190px,94%);margin:auto}
+header>div{padding:28px 0;display:flex;gap:24px;align-items:center}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif)}
+h1{font-size:clamp(23px,3.6vw,36px);letter-spacing:.08em}
+header a{margin-left:auto;color:var(--gold);white-space:nowrap}
+header a:hover{color:white}
+header small{letter-spacing:.15em;color:var(--gold)}
+main{display:grid;grid-template-columns:222px 1fr;gap:4%}
+aside{position:sticky;top:0;max-height:100vh;overflow:auto;padding:22px 12px 15px 0;scrollbar-width:thin}
+nav a{display:flex;gap:15px;align-items:baseline;text-decoration:none;padding:5px 9px;border-left:2px solid transparent;color:var(--ink)}
+nav a b{font:13px Georgia,serif;color:var(--dim)}
+nav a:hover,nav a[aria-current]{background:#e9e8da;border-color:#a76735;color:#803c22}
+nav a[aria-current]{font-weight:bold}
+article{min-width:0;padding-bottom:32vh}
+#guide{padding:24px 0 16px;color:#4a5851}
+#guide p+p{margin-top:7px}
+#guide details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--green);padding:5px 0}
+section{scroll-margin-top:78px;border-top:2px solid var(--green);padding:18px 0 40px}
+.bar{position:sticky;top:0;background:var(--paper);padding:12px 0;display:flex;gap:9px;align-items:center;z-index:1}
+input,select,button{color:var(--ink);background:#fffdf8;border:1px solid #cbc4ad;border-radius:4px;padding:10px;font:inherit;line-height:1.35;min-width:0}
+input{flex:1}
+button{cursor:pointer;background:var(--green);color:white;border-color:var(--green)}
+#jump{display:none}
+#found{font-size:13px;color:var(--dim);white-space:nowrap}
+h2{font-size:26px}
+h2 a{color:var(--ink);text-decoration:none}
+h2 span{font:14px system-ui;color:var(--dim);margin-left:16px;display:inline-block}
+.opening{color:#305b50;margin:5px 0;font-size:14px}
+.note{border-left:3px solid #b57549;padding:7px 12px;background:#f3ecd9;margin-top:12px}
+.history{margin:13px 0 10px}
+.row,.rule{display:grid;grid-template-columns:135px minmax(0,1fr);padding:13px 0;gap:14px;border-top:1px solid var(--line);break-inside:avoid}
+.row small,.rule small{color:var(--dim);display:block;font-size:13px}
+h3{font-size:18px}
+.row p{margin:3px 0;color:#3b4842}
+.row a,.rule a{font-size:13px;margin-right:12px}
+.tag{font-size:13px;font-weight:bold;color:#226745;background:#dfebdc;padding:2px 7px;border-radius:3px;display:inline-block}
+[data-type=待补]{color:#903b20;background:#f3e1d5}
+[data-type=画面],[data-type=背景]{background:#e2e7e8;color:#345361}
+[data-type=部分]{background:#f5e9c9;color:#835b1c}
+.rules{border-top:1px solid #a9b8aa;padding:7px 14px;background:#f1f0e6}
+.rule{font-size:14px;padding:10px 0}
+.rule a{overflow-wrap:anywhere}
+.art{font-size:14px;color:var(--dim);margin:12px 0 0}
+#empty{padding-top:28px}
+[hidden]{display:none!important}
+@media(max-width:880px){
+ main{display:block}aside{display:none}#jump{display:block;max-width:100%;width:100%}
+ .bar{flex-wrap:wrap;gap:5px}.bar input{min-width:70px}input,select,button{font-size:14px;padding:8px}
+ section{scroll-margin-top:112px}#found{display:none}
+}
+@media(max-width:600px){
+ header>div{display:block;padding:18px 0}header a{display:inline-block;margin-top:8px;font-size:14px}
+ main,header>div{width:92%}
+ .row,.rule{display:block}.row small,.rule small{display:inline;margin-left:9px}
+ h2 span{display:block;margin-left:0}h3{margin-top:4px}
+ #guide{padding:14px 0 8px}
+}
+@media print{.bar,aside,header a{display:none}main{display:block}section{break-before:page}article{padding-bottom:0}header{background:none;color:black}header small{color:black}}
+</style>
+<header><div><div><small>三国大策略　／　184 — 280</small><h1>历史剧本与游戏事件对照</h1></div><a href="history-rules.csv" download>下载规则索引 CSV ↓</a></div></header>
+<main>
+<aside><nav aria-label="历史剧本目录"></nav></aside>
+<article>
+<div id="guide">
+<p><b>24 个历史剧本，90 组史事。</b> 从本剧本开局月列到下一个历史开局前，末段至西晋统一。分段只为查找，战役可以继续。跨期开端与前传另注，假想剧本不计入。</p>
+<p>「已有」指找到具体规则，「部分」指只实现其中一段。「画面」和「背景」分别指插画或开局局势。「待补」指在本次核查范围内未查到专属规则。普通交战、寿命和通用继承另计。</p>
+<details><summary>核查方法与范围</summary><div id="method"></div></details>
+</div>
+<div class="bar">
+<select id="jump" aria-label="跳到剧本"></select>
+<input type="search" id="query" placeholder="搜剧本、人物、史事或规则编号" aria-label="搜索">
+<select id="status" aria-label="筛选实现情况"><option value="">全部状态</option><option>已有</option><option>部分</option><option>画面</option><option>背景</option><option>待补</option></select>
+<button id="reset">重置</button><output id="found" aria-live="polite"></output>
+</div>
+<div id="list"></div><p id="empty" hidden>没有符合条件的记录。试试人名、年份或其他状态。</p>
+</article></main>
+<script>
+const report={
+ "scenarios": [
+  {
+   "id": "mainland184-02",
+   "year": 184,
+   "name": "黄巾之乱",
+   "start": 2209,
+   "art": [
+    "184年起事前・張角傳道",
+    "184年・長社，皇甫嵩火攻",
+    "184年・廣宗，張梁戰死",
+    "184年・黃巾起義"
+   ],
+   "seen": [],
+   "rows": [
+    [
+     "184",
+     "张角举事、广宗围城、张角病逝",
+     "已有",
+     "三项独立抉择。广宗围城接续黄巾举事，张角病逝另判定。",
+     [
+      "H71",
+      "T58"
+     ]
+    ],
+    [
+     "184",
+     "长社之战，皇甫嵩乘风纵火",
+     "画面",
+     "有长社火攻插画。不能把这场火攻和广宗围城算作同一事件。",
+     [
+      "H71"
+     ]
+    ],
+    [
+     "184–186",
+     "凉州起兵、韩遂夺权",
+     "已有",
+     "184 开局有地方起兵及夺权配置。边章的领袖身份、宋建起兵月及具体城位均有游戏设定。",
+     [
+      "T58"
+     ]
+    ],
+    [
+     "188 春",
+     "刘焉建议改刺史为州牧",
+     "待补",
+     "后续剧本呈现州牧割据的局面，未查到由这项奏议触发的制度变动。",
+     [
+      "T59"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_arc_scarves",
+     "type": "抉择",
+     "title": "黃巾舉事",
+     "since": 2209,
+     "until": 2211,
+     "date": "184年2月至4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L38",
+     "note": "",
+     "ref": "H71"
+    },
+    {
+     "key": "historical_arc_steppe",
+     "type": "抉择",
+     "title": "鮮卑諸部分立",
+     "since": 2210,
+     "until": 2221,
+     "date": "184年3月至185年2月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L72",
+     "note": "",
+     "ref": "S30"
+    },
+    {
+     "key": "historical_arc_guangzong",
+     "type": "抉择",
+     "title": "廣宗圍城",
+     "since": 2215,
+     "until": 2217,
+     "date": "184年8月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L39",
+     "note": "须先有「黃巾舉事」的史实分支。",
+     "ref": "H71"
+    },
+    {
+     "key": "historical_arc_zhangjue",
+     "type": "抉择",
+     "title": "張角病逝",
+     "since": 2217,
+     "until": 2218,
+     "date": "184年10月至11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L40",
+     "note": "",
+     "ref": "H71"
+    },
+    {
+     "key": "liangzhou-revolt-184-11",
+     "type": "地方",
+     "title": "凉州起兵",
+     "since": 2218,
+     "until": 2218,
+     "date": "184年11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/dated_events.py#L16",
+     "note": "184 开局专有配置，月份含玩法设定。",
+     "ref": ""
+    },
+    {
+     "key": "song-jian-rise-184-11",
+     "type": "地方",
+     "title": "宋建起事",
+     "since": 2218,
+     "until": 2218,
+     "date": "184年11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/dated_events.py#L16",
+     "note": "184 开局专有配置，月份含玩法设定。",
+     "ref": ""
+    },
+    {
+     "key": "han-sui-coup-186-12",
+     "type": "地方",
+     "title": "韩遂夺权",
+     "since": 2243,
+     "until": 2243,
+     "date": "186年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/dated_events.py#L20",
+     "note": "184 开局专有配置，月份含玩法设定。",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/184-02.json",
+   "end": 2260,
+   "period": "184年2月至188年5月"
+  },
+  {
+   "id": "mainland188-06",
+   "year": 188,
+   "name": "漢朝搖搖欲墜",
+   "start": 2261,
+   "art": [],
+   "seen": [
+    "劉虞出鎮幽州"
+   ],
+   "rows": [
+    [
+     "188–189",
+     "刘虞出镇幽州，处置张纯之乱",
+     "部分",
+     "有刘虞出镇和招抚背景，张纯败亡未单列。",
+     [
+      "T59"
+     ]
+    ],
+    [
+     "189",
+     "何进遇害、宦官之乱、董卓入洛",
+     "已有",
+     "三步抉择相接。前一步改走其他路线，下一步可能不会出现。",
+     [
+      "H69",
+      "T59"
+     ]
+    ],
+    [
+     "189",
+     "董卓废少帝、立献帝",
+     "待补",
+     "入洛与废立分开核对，未查到这次废立的独立抉择。",
+     [
+      "T59"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_youzhou_pacification",
+     "type": "战役",
+     "title": "劉虞出鎮幽州",
+     "since": 2261,
+     "until": 2267,
+     "date": "188年6月至12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L86",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_hejin",
+     "type": "抉择",
+     "title": "何進遇害",
+     "since": 2275,
+     "until": 2275,
+     "date": "189年8月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L41",
+     "note": "",
+     "ref": "H69"
+    },
+    {
+     "key": "historical_arc_eunuchs",
+     "type": "抉择",
+     "title": "十常侍之亂",
+     "since": 2275,
+     "until": 2276,
+     "date": "189年8月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L42",
+     "note": "须先有「何進遇害」的史实分支。",
+     "ref": "H69"
+    },
+    {
+     "key": "historical_arc_capital",
+     "type": "抉择",
+     "title": "董卓入洛",
+     "since": 2276,
+     "until": 2277,
+     "date": "189年9月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L43",
+     "note": "须先有「十常侍之亂」的史实分支。",
+     "ref": "S6"
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/188-06.json",
+   "end": 2279,
+   "period": "188年6月至189年12月"
+  },
+  {
+   "id": "mainland190-01",
+   "year": 190,
+   "name": "反董卓联盟",
+   "start": 2280,
+   "art": [],
+   "seen": [
+    "關東諸軍討董卓"
+   ],
+   "rows": [
+    [
+     "190",
+     "关东联军起兵、董卓迁都长安",
+     "已有",
+     "两个规则。迁都对应洛阳遭焚，并非联盟成立就立即迁都。",
+     [
+      "T59",
+      "S6"
+     ]
+    ],
+    [
+     "190",
+     "荥阳汴水之战，曹操败于徐荣",
+     "待补",
+     "可发生普通交战，未查到徐荣截击的具名阶段。",
+     [
+      "S1",
+      "T59"
+     ]
+    ],
+    [
+     "191",
+     "孙坚破董卓军、进洛阳，袁绍取得冀州",
+     "待补",
+     "没有查到收复洛阳或韩馥让冀州的独立阶段。",
+     [
+      "S46",
+      "S6",
+      "T60"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_dong_zhuo_coalition",
+     "type": "战役",
+     "title": "關東諸軍討董卓",
+     "since": 2280,
+     "until": 2291,
+     "date": "190年1月至12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L95",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_dong_zhuo_relocation",
+     "type": "战役",
+     "title": "董卓遷都長安",
+     "since": 2281,
+     "until": 2281,
+     "date": "190年2月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L12",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/190-01.json",
+   "end": 2300,
+   "period": "190年1月至191年9月"
+  },
+  {
+   "id": "mainland191-10",
+   "year": 191,
+   "name": "二袁的意图",
+   "start": 2301,
+   "art": [],
+   "seen": [
+    "孫堅進兵荊州"
+   ],
+   "rows": [
+    [
+     "191–192",
+     "孙坚攻刘表、战死襄阳一带",
+     "部分",
+     "有进兵荆州。战死纪年在史籍中有异，游戏用 191 年末作出兵窗口，不保证阵亡。",
+     [
+      "S46",
+      "T60"
+     ]
+    ],
+    [
+     "192",
+     "王允、吕布杀董卓，李傕郭汜反攻长安",
+     "已有",
+     "诛董与反攻是两项抉择，反攻取决于前项结果。",
+     [
+      "S6",
+      "T60"
+     ]
+    ],
+    [
+     "192–193",
+     "曹操收青州兵、首次攻徐州",
+     "待补",
+     "未查到青州军收编和首次东征的独立规则。",
+     [
+      "S1",
+      "T60"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_sun_jian_jingzhou",
+     "type": "战役",
+     "title": "孫堅進兵荊州",
+     "since": 2301,
+     "until": 2303,
+     "date": "191年10月至12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L115",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_lubu",
+     "type": "抉择",
+     "title": "王允與呂布誅董卓",
+     "since": 2307,
+     "until": 2307,
+     "date": "192年4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L44",
+     "note": "",
+     "ref": "S6"
+    },
+    {
+     "key": "historical_arc_changan",
+     "type": "抉择",
+     "title": "李傕郭汜反攻長安",
+     "since": 2309,
+     "until": 2310,
+     "date": "192年6月至7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L45",
+     "note": "须先有「王允與呂布誅董卓」的史实分支。",
+     "ref": "S6"
+    },
+    {
+     "key": "disaster_chronicle/sanfu",
+     "type": "灾害",
+     "title": "興平元年・三輔大旱",
+     "since": 2331,
+     "until": 2331,
+     "date": "194年4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_disasters.py#L27",
+     "note": "纪事起月，后续影响与持续时间另判。",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/191-10.json",
+   "end": 2332,
+   "period": "191年10月至194年5月"
+  },
+  {
+   "id": "mainland194-06",
+   "year": 194,
+   "name": "群雄割据",
+   "start": 2333,
+   "art": [],
+   "seen": [
+    "兗州之變・濮陽攻防"
+   ],
+   "rows": [
+    [
+     "194–195",
+     "张邈、陈宫迎吕布，曹操回师争兖州",
+     "部分",
+     "有兖州之变及濮阳攻防，未逐战编排收复兖州的全过程。",
+     [
+      "S1",
+      "T61"
+     ]
+    ],
+    [
+     "194",
+     "蝗灾、关中与兖州饥荒",
+     "已有",
+     "以灾害纪事处理。三辅春旱早于本剧本开局，六月蝗灾和七月饥荒另列。",
+     [
+      "T61",
+      "S1"
+     ]
+    ],
+    [
+     "194–195",
+     "陶谦死后刘备领徐州、孙策渡江",
+     "待补",
+     "后续版图与人物归属不能代替徐州交接、渡江的事件过程。",
+     [
+      "S32",
+      "S46",
+      "T61"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_yanzhou_counteroffensive",
+     "type": "战役",
+     "title": "兗州之變・濮陽攻防",
+     "since": 2333,
+     "until": 2337,
+     "date": "194年6月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L126",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "disaster_chronicle/swarm",
+     "type": "灾害",
+     "title": "興平元年・蝗群蔽野",
+     "since": 2333,
+     "until": 2333,
+     "date": "194年6月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_disasters.py#L28",
+     "note": "纪事起月，后续影响与持续时间另判。",
+     "ref": ""
+    },
+    {
+     "key": "disaster_chronicle/famine",
+     "type": "灾害",
+     "title": "興平元年・關中與兗州大饑",
+     "since": 2334,
+     "until": 2334,
+     "date": "194年7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_disasters.py#L29",
+     "note": "纪事起月，后续影响与持续时间另判。",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/194-06.json",
+   "end": 2356,
+   "period": "194年6月至196年5月"
+  },
+  {
+   "id": "mainland196-06",
+   "year": 196,
+   "name": "曹操得勢",
+   "start": 2357,
+   "art": [
+    "196年・曹操奉迎漢獻帝",
+    "196年・漢獻帝遷都許縣"
+   ],
+   "seen": [
+    "曹操商議奉迎天子"
+   ],
+   "rows": [
+    [
+     "196",
+     "曹操迎献帝、移驾许县",
+     "部分",
+     "奉迎有规则，迁许有画面。未查到迁许的第二项独立剧情。",
+     [
+      "S1",
+      "T62"
+     ]
+    ],
+    [
+     "196",
+     "枣祗等倡屯田，许下屯田",
+     "待补",
+     "通用农业和粮秣结算没有单列许下创办屯田。",
+     [
+      "S1",
+      "T62"
+     ]
+    ],
+    [
+     "197",
+     "宛城张绣复叛，曹昂、典韦战死",
+     "待补",
+     "未查到连锁奇袭和护卫战死的专门规则。",
+     [
+      "S1",
+      "T62"
+     ]
+    ],
+    [
+     "197",
+     "袁术称帝",
+     "待补",
+     "不将假想剧本或君主身份变化算作称帝事件。",
+     [
+      "T62"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_welcome_han_emperor",
+     "type": "战役",
+     "title": "曹操商議奉迎天子",
+     "since": 2357,
+     "until": 2360,
+     "date": "196年6月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L137",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/196-06.json",
+   "end": 2377,
+   "period": "196年6月至198年2月"
+  },
+  {
+   "id": "mainland198-03",
+   "year": 198,
+   "name": "呂布討伐戰",
+   "start": 2378,
+   "art": [
+    "198年・下邳，呂布被圍"
+   ],
+   "seen": [],
+   "rows": [
+    [
+     "198",
+     "曹操东征吕布、下邳围城",
+     "部分",
+     "有出征规则与围城画面，未发现水灌下邳和白门楼处决两项独立抉择。",
+     [
+      "S1",
+      "T62"
+     ]
+    ],
+    [
+     "199",
+     "公孙瓒易京败亡",
+     "待补",
+     "未查到易京陷落的独立事件。",
+     [
+      "S8",
+      "T63"
+     ]
+    ],
+    [
+     "199",
+     "刘备东行，杀车胄、重新据徐州",
+     "待补",
+     "未查到由截击袁术引出的徐州易主事件。",
+     [
+      "S32",
+      "T63"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_xiapi_expedition",
+     "type": "战役",
+     "title": "曹操東征呂布",
+     "since": 2384,
+     "until": 2387,
+     "date": "198年9月至12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L146",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/198-03.json",
+   "end": 2399,
+   "period": "198年3月至199年12月"
+  },
+  {
+   "id": "mainland200-01",
+   "year": 200,
+   "name": "官渡之战",
+   "start": 2400,
+   "art": [
+    "200年・白馬之戰，萬眾取首",
+    "200年・官渡之戰，夜襲烏巢"
+   ],
+   "seen": [],
+   "rows": [
+    [
+     "200",
+     "官渡对峙、许攸投曹、夜袭乌巢",
+     "已有",
+     "官渡开战是前置。许攸夜奔选依史推进，才可接夜袭乌巢。",
+     [
+      "S1",
+      "T63"
+     ]
+    ],
+    [
+     "200",
+     "白马之战，关羽斩颜良",
+     "画面",
+     "官渡规则用东郡代表白马方向。有画面，未查到斩颜良的独立结算。",
+     [
+      "S36",
+      "S1"
+     ]
+    ],
+    [
+     "200",
+     "孙策遇刺、孙权继领江东",
+     "已有",
+     "两项连续抉择，孙权继领取决于前项。",
+     [
+      "S46",
+      "S47"
+     ]
+    ],
+    [
+     "200–201",
+     "刘备两赴汝南、辗转依刘表",
+     "已有",
+     "官渡开局专属。含刘辟、龚都、曹仁、蔡阳及投奔刘表等分段，战果由实际出兵决定。",
+     [
+      "S32",
+      "T63",
+      "T64"
+     ]
+    ],
+    [
+     "202",
+     "袁绍病逝与继承争端",
+     "待补",
+     "一般死亡或继承不计入专属剧情。六月新剧本已经是争位局面。",
+     [
+      "S6",
+      "T64"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_guandu",
+     "type": "战役",
+     "title": "官渡開戰",
+     "since": 2401,
+     "until": 2409,
+     "date": "200年2月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L14",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_sunce",
+     "type": "抉择",
+     "title": "孫策遇刺",
+     "since": 2403,
+     "until": 2403,
+     "date": "200年4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L46",
+     "note": "",
+     "ref": "S46"
+    },
+    {
+     "key": "historical_arc_sunquan",
+     "type": "抉择",
+     "title": "孫權繼領江東",
+     "since": 2403,
+     "until": 2407,
+     "date": "200年4月至8月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L47",
+     "note": "须先有「孫策遇刺」的史实分支。",
+     "ref": "S47"
+    },
+    {
+     "key": "historical_runan_uprising",
+     "type": "汝南",
+     "title": "汝南起兵・劉辟響應袁紹",
+     "since": 2406,
+     "until": 2423,
+     "date": "200年7月起 · 分阶段",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/runan_campaign.py#L15",
+     "note": "官渡剧本专属。后续按派遣、接战与战果推进，非固定日。",
+     "ref": ""
+    },
+    {
+     "key": "historical_runan_first_mission",
+     "type": "汝南",
+     "title": "袁紹初遣劉備赴汝南",
+     "since": 2406,
+     "until": 2423,
+     "date": "200年7月起 · 分阶段",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/runan_campaign.py#L9",
+     "note": "官渡剧本专属。后续按派遣、接战与战果推进，非固定日。",
+     "ref": ""
+    },
+    {
+     "key": "historical_runan_liu_pi_joins",
+     "type": "汝南",
+     "title": "劉備與劉辟合兵",
+     "since": 2406,
+     "until": 2423,
+     "date": "200年7月起 · 分阶段",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/runan_campaign.py#L16",
+     "note": "官渡剧本专属。后续按派遣、接战与战果推进，非固定日。",
+     "ref": ""
+    },
+    {
+     "key": "historical_runan_cao_ren",
+     "type": "汝南",
+     "title": "曹仁擊退劉備",
+     "since": 2406,
+     "until": 2423,
+     "date": "200年7月起 · 分阶段",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/runan_campaign.py#L10",
+     "note": "官渡剧本专属。后续按派遣、接战与战果推进，非固定日。",
+     "ref": ""
+    },
+    {
+     "key": "historical_runan_second_mission",
+     "type": "汝南",
+     "title": "南聯荊州・袁紹再遣劉備",
+     "since": 2406,
+     "until": 2423,
+     "date": "200年7月起 · 分阶段",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/runan_campaign.py#L11",
+     "note": "官渡剧本专属。后续按派遣、接战与战果推进，非固定日。",
+     "ref": ""
+    },
+    {
+     "key": "historical_runan_gong_du_joins",
+     "type": "汝南",
+     "title": "劉備再至汝南・龔都合兵",
+     "since": 2406,
+     "until": 2423,
+     "date": "200年7月起 · 分阶段",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/runan_campaign.py#L17",
+     "note": "官渡剧本专属。后续按派遣、接战与战果推进，非固定日。",
+     "ref": ""
+    },
+    {
+     "key": "historical_runan_cai_yang_defeated",
+     "type": "汝南",
+     "title": "大破蔡陽",
+     "since": 2406,
+     "until": 2423,
+     "date": "200年7月起 · 分阶段",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/runan_campaign.py#L19",
+     "note": "官渡剧本专属。后续按派遣、接战与战果推进，非固定日。",
+     "ref": ""
+    },
+    {
+     "key": "historical_runan_cao_expedition",
+     "type": "汝南",
+     "title": "曹操親征汝南",
+     "since": 2406,
+     "until": 2423,
+     "date": "200年7月起 · 分阶段",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/runan_campaign.py#L20",
+     "note": "官渡剧本专属。后续按派遣、接战与战果推进，非固定日。",
+     "ref": ""
+    },
+    {
+     "key": "historical_runan_liu_biao_refuge",
+     "type": "汝南",
+     "title": "劉備棄汝南・南投劉表",
+     "since": 2406,
+     "until": 2423,
+     "date": "200年7月起 · 分阶段",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/runan_campaign.py#L21",
+     "note": "官渡剧本专属。后续按派遣、接战与战果推进，非固定日。",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_xuyou",
+     "type": "抉择",
+     "title": "許攸夜奔曹營",
+     "since": 2409,
+     "until": 2409,
+     "date": "200年10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L48",
+     "note": "须先有「官渡開戰」的记录。",
+     "ref": "S1"
+    },
+    {
+     "key": "historical_arc_wuchao",
+     "type": "抉择",
+     "title": "夜襲烏巢",
+     "since": 2409,
+     "until": 2410,
+     "date": "200年10月至11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L49",
+     "note": "须先有「許攸夜奔曹營」的史实分支。",
+     "ref": "S1"
+    },
+    {
+     "key": "historical_canal_sui",
+     "type": "运河",
+     "title": "睢陽渠動工",
+     "since": 2424,
+     "until": 2424,
+     "date": "202年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L35",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/200-01.json",
+   "end": 2428,
+   "period": "200年1月至202年5月"
+  },
+  {
+   "id": "mainland202-06",
+   "year": 202,
+   "name": "河北爭亂",
+   "start": 2429,
+   "art": [],
+   "seen": [],
+   "rows": [
+    [
+     "202–203",
+     "曹操北攻黎阳、袁谭袁尚相争",
+     "部分",
+     "有黎阳出兵，兄弟分裂与求援没有独立抉择。",
+     [
+      "S1",
+      "S6",
+      "T64"
+     ]
+    ],
+    [
+     "204–205",
+     "曹操围邺、南皮破袁谭",
+     "待补",
+     "有白沟等漕运工程，不等同于决水围邺或南皮决战。",
+     [
+      "S1",
+      "T64"
+     ]
+    ],
+    [
+     "206–207",
+     "开渠通运、北征乌桓、白狼山之战",
+     "部分",
+     "有运河和北征规则。白狼山在九月开局前，画面归到《三顾茅庐》，北征规则可延至九月。",
+     [
+      "S1",
+      "T65"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_liyang_campaign",
+     "type": "战役",
+     "title": "河北爭亂・曹操北攻黎陽",
+     "since": 2432,
+     "until": 2439,
+     "date": "202年9月至203年4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L156",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_bai",
+     "type": "运河",
+     "title": "白溝動工",
+     "since": 2448,
+     "until": 2448,
+     "date": "204年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L38",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_pinglu",
+     "type": "运河",
+     "title": "平虜渠動工",
+     "since": 2472,
+     "until": 2472,
+     "date": "206年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L41",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_quan",
+     "type": "运河",
+     "title": "泉州渠動工",
+     "since": 2472,
+     "until": 2472,
+     "date": "206年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L44",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_xin",
+     "type": "运河",
+     "title": "新河動工",
+     "since": 2476,
+     "until": 2476,
+     "date": "206年5月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L47",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_wuhuan_expedition",
+     "type": "战役",
+     "title": "曹操北征烏桓",
+     "since": 2488,
+     "until": 2492,
+     "date": "207年5月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L13",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/202-06.json",
+   "end": 2491,
+   "period": "202年6月至207年8月"
+  },
+  {
+   "id": "mainland207-09",
+   "year": 207,
+   "name": "三顾茅庐",
+   "start": 2492,
+   "art": [
+    "207年・白狼山，曹操北征烏桓",
+    "207年・隆中對",
+    "207年・三顧茅廬"
+   ],
+   "seen": [
+    "徐庶薦諸葛亮",
+    "曹操北征烏桓"
+   ],
+   "rows": [
+    [
+     "207–208",
+     "徐庶举荐、三顾茅庐、隆中对",
+     "已有",
+     "举荐、刘备三次登门与隆中对分别处理，不能直接把初访算作孔明出山。",
+     [
+      "S35",
+      "T65"
+     ]
+    ],
+    [
+     "208 春",
+     "孙权攻江夏、破黄祖",
+     "待补",
+     "未查到单列的江夏攻城与黄祖败亡。",
+     [
+      "S47",
+      "T65"
+     ]
+    ],
+    [
+     "208 夏秋",
+     "曹操南征、刘表病逝、刘琮降曹、长坂追击",
+     "背景",
+     "时间在这一段内。相关画面归《赤壁之战》，下节列出逐项对照。",
+     [
+      "S1",
+      "S32"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_wuhuan_expedition",
+     "type": "战役",
+     "title": "曹操北征烏桓",
+     "since": 2488,
+     "until": 2492,
+     "date": "207年5月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L13",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_three_visits",
+     "type": "战役",
+     "title": "徐庶薦諸葛亮",
+     "since": 2492,
+     "until": 2502,
+     "date": "207年9月至208年7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L167",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_three_visits_first",
+     "type": "三顾",
+     "title": "初訪隆中",
+     "since": 2492,
+     "until": 2502,
+     "date": "207年9月至208年7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/three_visits.py#L13",
+     "note": "徐庶举荐后由刘备方逐次登门，需满足人物和行动条件。",
+     "ref": ""
+    },
+    {
+     "key": "historical_three_visits_second",
+     "type": "三顾",
+     "title": "再訪隆中",
+     "since": 2492,
+     "until": 2502,
+     "date": "207年9月至208年7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/three_visits.py#L13",
+     "note": "徐庶举荐后由刘备方逐次登门，需满足人物和行动条件。",
+     "ref": ""
+    },
+    {
+     "key": "historical_longzhong",
+     "type": "三顾",
+     "title": "三顧茅廬・孔明出山",
+     "since": 2492,
+     "until": 2502,
+     "date": "207年9月至208年7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/three_visits.py#L14",
+     "note": "徐庶举荐后由刘备方逐次登门，需满足人物和行动条件。",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_longzhong",
+     "type": "抉择",
+     "title": "隆中對",
+     "since": 2492,
+     "until": 2502,
+     "date": "207年9月至208年7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L94",
+     "note": "须先有「徐庶薦諸葛亮」的记录。须完成第三访，且仍在第三访当月。",
+     "ref": "S35"
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/207-09.json",
+   "end": 2504,
+   "period": "207年9月至208年9月"
+  },
+  {
+   "id": "mainland208-10",
+   "year": 208,
+   "name": "赤壁之战",
+   "start": 2505,
+   "art": [
+    "208年・曹操南征荊州",
+    "208年・赤壁，周瑜督戰",
+    "208年・長坂，趙雲護主脫險",
+    "208年・赤壁，黃蓋火攻"
+   ],
+   "seen": [
+    "孫劉結盟"
+   ],
+   "rows": [
+    [
+     "前传 · 七月",
+     "曹操南征荆州",
+     "画面",
+     "曹操南征刘表。轮播有「曹操南征荊州」。十月开局时曹军已据南郡，十二月「曹軍南下」是向江夏推进的另一阶段。",
+     [
+      "S1",
+      "T65"
+     ]
+    ],
+    [
+     "前传 · 八至九月",
+     "刘表病逝、刘琮降曹、曹操进江陵",
+     "背景",
+     "开局兵力与归属体现结果。没有在此开局重演交接荆州的过程。",
+     [
+      "S1",
+      "S32"
+     ]
+    ],
+    [
+     "前传 · 九月",
+     "当阳长坂坡，赵云护主、张飞断后、关羽接应",
+     "画面",
+     "轮播画面是赵云护主。未查到独立追击、救主、据桥断后或汉津接应的事件链。",
+     [
+      "S32",
+      "S36",
+      "T65"
+     ]
+    ],
+    [
+     "208 秋冬",
+     "鲁肃会刘备、诸葛亮使吴、孙刘结盟",
+     "部分",
+     "十月首日记录孙刘结盟。鲁肃会见、诸葛亮出使、孙权廷议没有拆成三项抉择。",
+     [
+      "S32",
+      "S35",
+      "S54"
+     ]
+    ],
+    [
+     "208 冬",
+     "周瑜督战、程普同领吴军",
+     "部分",
+     "史载周瑜、程普为左右督。轮播有周瑜督战，周瑜也参与诈降和火攻的条件判定，未见单独任命或督战事件。",
+     [
+      "S47",
+      "S54"
+     ]
+    ],
+    [
+     "208 冬",
+     "曹军南下、军中疫病",
+     "已有",
+     "南下须先结盟，并查南郡、江夏、吴郡与领袖。军疫另判，指定沿江市镇作战前 3 天曹方有额外移动代价。",
+     [
+      "S1",
+      "S54"
+     ]
+    ],
+    [
+     "208 冬",
+     "黄盖诈降、火烧赤壁",
+     "已有",
+     "吴方选黄盖诈降的史实分支后，魏方才可接火攻。两项都查周瑜、黄盖、曹操和柴桑、南郡等条件，非必然胜负。",
+     [
+      "S54",
+      "S47"
+     ]
+    ],
+    [
+     "战后",
+     "曹操撤军、华容道泥泞",
+     "待补",
+     "退兵有史料依据。未查到华容撤军专属规则，也不将小说中关羽义释视为确定史实。",
+     [
+      "S1",
+      "T65"
+     ]
+    ],
+    [
+     "208–209",
+     "周瑜、程普攻南郡，与曹仁争江陵",
+     "待补",
+     "未查到战后江陵攻防的单独战役阶段。它与曹军十二月南下方向相反。",
+     [
+      "S54",
+      "T66"
+     ]
+    ],
+    [
+     "战后",
+     "刘备南征荆南四郡",
+     "背景",
+     "四郡太守在赤壁开局各自领地，未见四郡按史实自动归降。与曹操七月南征是两件事。",
+     [
+      "S32"
+     ]
+    ],
+    [
+     "战后",
+     "孙刘联姻",
+     "已有",
+     "游戏设在 209 年十二月，要求联盟及人物条件。史书只称孙权以妹嫁刘备，姓名和确月按游戏处理。",
+     [
+      "S32",
+      "S54"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_sun_liu_alliance",
+     "type": "战役",
+     "title": "孫劉結盟",
+     "since": 2505,
+     "until": 2507,
+     "date": "208年10月至12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L15",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_cao_southern_campaign",
+     "type": "战役",
+     "title": "曹軍南下",
+     "since": 2507,
+     "until": 2507,
+     "date": "208年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L16",
+     "note": "须有孙刘结盟记录，曹军以南郡为据点。实际行军仍受军令、兵粮与道路限制。",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_huang",
+     "type": "抉择",
+     "title": "黃蓋詐降",
+     "since": 2507,
+     "until": 2507,
+     "date": "208年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L50",
+     "note": "须先有「曹軍南下」的记录。吴据柴桑，曹据南郡。周瑜、黄盖在吴，曹操为曹方君主。",
+     "ref": "S54"
+    },
+    {
+     "key": "historical_arc_fire",
+     "type": "抉择",
+     "title": "火燒赤壁",
+     "since": 2507,
+     "until": 2508,
+     "date": "208年12月至209年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L51",
+     "note": "须先有「黃蓋詐降」的史实分支。吴据柴桑，曹据南郡。周瑜、黄盖在吴，曹操为曹方君主。魏方决定是否解除船阵。",
+     "ref": "S54"
+    },
+    {
+     "key": "disaster_chronicle/chibi",
+     "type": "灾害",
+     "title": "建安十三年・赤壁軍疫",
+     "since": 2507,
+     "until": 2507,
+     "date": "208年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_disasters.py#L30",
+     "note": "纪事起月，后续影响与持续时间另判。",
+     "ref": ""
+    },
+    {
+     "key": "historical_sun_liu_marriage",
+     "type": "战役",
+     "title": "劉備迎娶孫尚香",
+     "since": 2519,
+     "until": 2519,
+     "date": "209年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L17",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/208-10.json",
+   "end": 2537,
+   "period": "208年10月至211年6月"
+  },
+  {
+   "id": "mainland211-07-tongguan",
+   "year": 211,
+   "name": "潼關之戰",
+   "start": 2538,
+   "art": [],
+   "seen": [
+    "潼關開戰"
+   ],
+   "rows": [
+    [
+     "211",
+     "潼关之战，曹操西征关中联军",
+     "已有",
+     "有潼关开战。关中诸军的身份、领地和出兵方向均受当前局面限制。",
+     [
+      "S1",
+      "T66"
+     ]
+    ],
+    [
+     "211",
+     "曹操与韩遂交谈，离间马超、韩遂",
+     "待补",
+     "未查到由会谈或书信触发的联盟分裂事件。",
+     [
+      "S1",
+      "T66"
+     ]
+    ],
+    [
+     "211–212",
+     "刘璋邀刘备入蜀、刘备驻葭萌",
+     "背景",
+     "下个剧本从双方决裂阶段展开。入蜀受邀和攻取益州是两个阶段。",
+     [
+      "S32",
+      "T66"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_tongguan",
+     "type": "战役",
+     "title": "潼關開戰",
+     "since": 2538,
+     "until": 2540,
+     "date": "211年7月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L18",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/211-07-tongguan.json",
+   "end": 2554,
+   "period": "211年7月至212年11月"
+  },
+  {
+   "id": "mainland212-12",
+   "year": 212,
+   "name": "入蜀爭奪戰",
+   "start": 2555,
+   "art": [],
+   "seen": [
+    "涪城決裂・入蜀爭奪戰"
+   ],
+   "rows": [
+    [
+     "212–214",
+     "刘备与刘璋决裂、争夺益州",
+     "已有",
+     "以涪城决裂和入蜀争夺为战役规则。实际攻城和归属由战局决定。",
+     [
+      "S32",
+      "T66",
+      "T67"
+     ]
+    ],
+    [
+     "213–214",
+     "围雒城、庞统中流矢、成都降刘备",
+     "待补",
+     "未查到庞统中箭及刘璋出降的独立抉择。游戏另有 263 年成都请降，两者不同。",
+     [
+      "S37",
+      "S32",
+      "T67"
+     ]
+    ],
+    [
+     "213",
+     "曹孙濡须对峙、曹操受封魏公",
+     "待补",
+     "未查到这次濡须攻防或授魏公的独立历史事件。",
+     [
+      "S1",
+      "S47",
+      "T66"
+     ]
+    ],
+    [
+     "215 夏",
+     "曹操攻阳平关、进汉中",
+     "背景",
+     "早于八月合肥开局，和后来刘备争汉中的事件分开看。",
+     [
+      "S1",
+      "T67"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_yizhou_campaign",
+     "type": "战役",
+     "title": "涪城決裂・入蜀爭奪戰",
+     "since": 2555,
+     "until": 2572,
+     "date": "212年12月至214年5月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L183",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_li",
+     "type": "运河",
+     "title": "利漕渠動工",
+     "since": 2564,
+     "until": 2564,
+     "date": "213年9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L51",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/212-12.json",
+   "end": 2586,
+   "period": "212年12月至215年7月"
+  },
+  {
+   "id": "mainland215-08",
+   "year": 215,
+   "name": "合淝之戰",
+   "start": 2587,
+   "art": [
+    "215年・逍遙津，張遼突陣",
+    "215年・合肥撤軍，孫權躍津"
+   ],
+   "seen": [
+    "孫權北攻合淝"
+   ],
+   "rows": [
+    [
+     "215",
+     "孙刘争荆州、湘水划界",
+     "已有",
+     "有边界协议规则，检查双方分据诸郡的状态，首回合跳过。",
+     [
+      "S32",
+      "S47",
+      "T67"
+     ]
+    ],
+    [
+     "215",
+     "合肥之战，张辽突击、孙权撤军",
+     "部分",
+     "有孙权北攻及张辽守城迎战两层。突击和孙权跃津有画面，后者未单独结算。",
+     [
+      "S17",
+      "S47"
+     ]
+    ],
+    [
+     "215 冬至 216",
+     "张鲁降曹、曹操进魏王",
+     "待补",
+     "势力变化和爵位变化未查到两项专门规则。",
+     [
+      "S1",
+      "T67"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_xiang_river_boundary",
+     "type": "战役",
+     "title": "湘水劃界",
+     "since": 2587,
+     "until": 2589,
+     "date": "215年8月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L20",
+     "note": "排除首回合，查双方据有的六郡。",
+     "ref": ""
+    },
+    {
+     "key": "historical_hefei",
+     "type": "战役",
+     "title": "孫權北攻合淝",
+     "since": 2587,
+     "until": 2589,
+     "date": "215年8月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L21",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_hefei_defense",
+     "type": "接战",
+     "title": "張遼迎戰合淝",
+     "since": 2587,
+     "until": 2589,
+     "date": "215年8月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L120",
+     "note": "先有「孫權北攻合淝」，还要实际接战且指定人物参战。",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/215-08.json",
+   "end": 2609,
+   "period": "215年8月至217年6月"
+  },
+  {
+   "id": "mainland217-07",
+   "year": 217,
+   "name": "汉中争夺战",
+   "start": 2610,
+   "art": [
+    "219年・定軍山，黃忠出擊"
+   ],
+   "seen": [
+    "劉備籌備漢中戰事"
+   ],
+   "rows": [
+    [
+     "217",
+     "刘备部署汉中之役，北方疫病流行",
+     "已有",
+     "备战和北方大疫分别处理，疫区分批出现是游戏节奏。",
+     [
+      "S32",
+      "S1",
+      "T68"
+     ]
+    ],
+    [
+     "218–219",
+     "刘备争汉中、黄忠与夏侯渊交战",
+     "已有",
+     "汉中开战后，219 年一至五月在汉中实际交战，黄忠进攻且夏侯渊防守，才记定军山交锋。",
+     [
+      "S32",
+      "T68"
+     ]
+    ],
+    [
+     "218–219",
+     "侯音据宛、曹仁平叛，曹操退出汉中",
+     "待补",
+     "未查到侯音叛乱或撤离汉中的独立剧情。",
+     [
+      "S1",
+      "T68"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_hanzhong_preparation",
+     "type": "战役",
+     "title": "劉備籌備漢中戰事",
+     "since": 2610,
+     "until": 2615,
+     "date": "217年7月至12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L23",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "disaster_chronicle/jianan",
+     "type": "灾害",
+     "title": "建安二十二年・北方大疫",
+     "since": 2614,
+     "until": 2614,
+     "date": "217年11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_disasters.py#L31",
+     "note": "纪事起月，后续影响与持续时间另判。",
+     "ref": ""
+    },
+    {
+     "key": "historical_hanzhong",
+     "type": "战役",
+     "title": "漢中開戰",
+     "since": 2616,
+     "until": 2632,
+     "date": "218年1月至219年5月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L23",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_dingjun",
+     "type": "接战",
+     "title": "定軍山交鋒",
+     "since": 2628,
+     "until": 2632,
+     "date": "219年1月至5月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L121",
+     "note": "先有「漢中開戰」，还要实际接战且指定人物参战。",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/217-07.json",
+   "end": 2633,
+   "period": "217年7月至219年6月"
+  },
+  {
+   "id": "mainland219-07",
+   "year": 219,
+   "name": "关羽包围网",
+   "start": 2634,
+   "art": [
+    "219年・白衣渡江",
+    "219年・樊城，水淹七軍"
+   ],
+   "seen": [
+    "襄樊之戰・關羽北攻"
+   ],
+   "rows": [
+    [
+     "219",
+     "关羽北攻襄樊，汉水暴涨、水淹七军",
+     "已有",
+     "北攻为战役规则，水淹七军为抉择。史籍记洪水，不能据此认定关羽预先筑坝。",
+     [
+      "S36",
+      "T68"
+     ]
+    ],
+    [
+     "219",
+     "吕蒙白衣渡江、关羽败走麦城",
+     "已有",
+     "两个抉择相接，另有孙刘联盟解除逻辑。白衣渡江的游戏窗口和画面月份可不同。",
+     [
+      "S54",
+      "S36"
+     ]
+    ],
+    [
+     "219–220",
+     "刘备称汉中王、曹操病逝",
+     "待补",
+     "未查到称王或曹操临终托付专属事件。寿命、去世与继承另有通用系统。",
+     [
+      "S32",
+      "S1"
+     ]
+    ],
+    [
+     "220–221",
+     "曹丕代汉、刘备成都称帝",
+     "已有",
+     "两次改朝称帝都有独立抉择。不能由剧本年份推断称帝必然发生。",
+     [
+      "S2",
+      "S32",
+      "T69"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_xiangfan",
+     "type": "战役",
+     "title": "襄樊之戰・關羽北攻",
+     "since": 2634,
+     "until": 2637,
+     "date": "219年7月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L194",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_floodfan",
+     "type": "抉择",
+     "title": "水淹七軍",
+     "since": 2635,
+     "until": 2636,
+     "date": "219年8月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L78",
+     "note": "",
+     "ref": "S36"
+    },
+    {
+     "key": "historical_arc_white",
+     "type": "抉择",
+     "title": "呂蒙白衣渡江",
+     "since": 2637,
+     "until": 2638,
+     "date": "219年10月至11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L52",
+     "note": "",
+     "ref": "S54"
+    },
+    {
+     "key": "historical_sun_liu_alliance_ended",
+     "type": "外交",
+     "title": "孫劉盟約解除",
+     "since": 2637,
+     "until": 2669,
+     "date": "219年10月至222年6月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L530",
+     "note": "原盟约仍有效且满足荆州战线或夷陵开战等条件。",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_maicheng",
+     "type": "抉择",
+     "title": "關羽敗走麥城",
+     "since": 2639,
+     "until": 2639,
+     "date": "219年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L53",
+     "note": "须先有「呂蒙白衣渡江」的史实分支。",
+     "ref": "S54"
+    },
+    {
+     "key": "historical_arc_khan",
+     "type": "抉择",
+     "title": "軻比能崛起",
+     "since": 2640,
+     "until": 2663,
+     "date": "220年1月至221年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L74",
+     "note": "",
+     "ref": "S30"
+    },
+    {
+     "key": "historical_xiping_revolt",
+     "type": "战役",
+     "title": "西平麴演起事",
+     "since": 2641,
+     "until": 2644,
+     "date": "220年2月至5月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L47",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_wei",
+     "type": "抉择",
+     "title": "曹丕代漢",
+     "since": 2649,
+     "until": 2654,
+     "date": "220年10月至221年3月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L48",
+     "note": "",
+     "ref": "S2"
+    },
+    {
+     "key": "historical_canal_jia",
+     "type": "运河",
+     "title": "賈侯渠動工",
+     "since": 2654,
+     "until": 2654,
+     "date": "221年3月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L55",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_han",
+     "type": "抉择",
+     "title": "劉備成都稱帝",
+     "since": 2655,
+     "until": 2657,
+     "date": "221年4月至6月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L38",
+     "note": "",
+     "ref": "S32"
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/219-07.json",
+   "end": 2657,
+   "period": "219年7月至221年6月"
+  },
+  {
+   "id": "mainland221-07",
+   "year": 221,
+   "name": "夷陵前夕",
+   "start": 2658,
+   "art": [
+    "222年・夷陵，陸遜火燒連營"
+   ],
+   "seen": [
+    "夷陵開戰"
+   ],
+   "rows": [
+    [
+     "221–222",
+     "刘备伐吴、陆逊夷陵破蜀",
+     "部分",
+     "有夷陵开战和联盟处理，火烧连营有画面。没有查到像赤壁火攻那样独立的连营火攻抉择。",
+     [
+      "S58",
+      "S32",
+      "T69"
+     ]
+    ],
+    [
+     "223",
+     "永安托孤、诸葛亮辅政",
+     "已有",
+     "白帝托孤后才接诸葛亮辅政，两项均有独立规则。",
+     [
+      "S32",
+      "S35",
+      "T70"
+     ]
+    ],
+    [
+     "223–224",
+     "邓芝使吴，蜀吴恢复通好",
+     "待补",
+     "通用外交可缔盟，未查到邓芝出使单独触发的复盟。",
+     [
+      "S45",
+      "T70"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_sun_liu_alliance_ended",
+     "type": "外交",
+     "title": "孫劉盟約解除",
+     "since": 2637,
+     "until": 2669,
+     "date": "219年10月至222年6月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L530",
+     "note": "原盟约仍有效且满足荆州战线或夷陵开战等条件。",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_khan",
+     "type": "抉择",
+     "title": "軻比能崛起",
+     "since": 2640,
+     "until": 2663,
+     "date": "220年1月至221年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L74",
+     "note": "",
+     "ref": "S30"
+    },
+    {
+     "key": "historical_yiling",
+     "type": "战役",
+     "title": "夷陵開戰",
+     "since": 2658,
+     "until": 2669,
+     "date": "221年7月至222年6月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L19",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_baidi",
+     "type": "抉择",
+     "title": "白帝託孤",
+     "since": 2679,
+     "until": 2679,
+     "date": "223年4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L57",
+     "note": "",
+     "ref": "S32"
+    },
+    {
+     "key": "historical_arc_regent",
+     "type": "抉择",
+     "title": "諸葛亮輔政",
+     "since": 2680,
+     "until": 2685,
+     "date": "223年5月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L77",
+     "note": "须先有「白帝託孤」的史实分支。",
+     "ref": "S35"
+    },
+    {
+     "key": "historical_canal_taolu",
+     "type": "运河",
+     "title": "討虜渠動工",
+     "since": 2689,
+     "until": 2689,
+     "date": "224年2月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L59",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_nanzhong",
+     "type": "战役",
+     "title": "諸葛亮南征",
+     "since": 2702,
+     "until": 2708,
+     "date": "225年3月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L26",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/221-07.json",
+   "end": 2705,
+   "period": "221年7月至225年6月"
+  },
+  {
+   "id": "mainland225-07",
+   "year": 225,
+   "name": "征伐南蠻",
+   "start": 2706,
+   "art": [],
+   "seen": [
+    "諸葛亮南征"
+   ],
+   "rows": [
+    [
+     "225 春至秋",
+     "诸葛亮南征平南中",
+     "已有",
+     "春季开始的窗口延续至九月，七月开局仍可进入。",
+     [
+      "S35",
+      "T70"
+     ]
+    ],
+    [
+     "南征期间",
+     "孟获被擒复纵",
+     "待补",
+     "反复擒纵见裴注引《汉晋春秋》，与本传概述区分。未见七擒七纵的逐次擒纵玩法。",
+     [
+      "S35"
+     ]
+    ],
+    [
+     "226",
+     "曹丕去世、曹叡继位，孙权攻江夏",
+     "待补",
+     "一般继承、普通进攻均未单列为专属连锁剧情。",
+     [
+      "S2",
+      "S3",
+      "S47",
+      "T70"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_nanzhong",
+     "type": "战役",
+     "title": "諸葛亮南征",
+     "since": 2702,
+     "until": 2708,
+     "date": "225年3月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L26",
+     "note": "",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/225-07.json",
+   "end": 2724,
+   "period": "225年7月至227年1月"
+  },
+  {
+   "id": "mainland227-02",
+   "year": 227,
+   "name": "出师表",
+   "start": 2725,
+   "art": [
+    "227年・漢中演兵，推演八陣圖"
+   ],
+   "seen": [
+    "諸葛亮上出師表"
+   ],
+   "rows": [
+    [
+     "227–228",
+     "出师表、陇右响应、街亭失守、马谡获罪",
+     "已有",
+     "出师与响应属战役规则，街亭和治罪是两项抉择，后者依赖前者。",
+     [
+      "S35",
+      "T70",
+      "T71"
+     ]
+    ],
+    [
+     "228–231",
+     "陈仓、武都阴平、再出祁山",
+     "已有",
+     "三项北伐抉择。游戏按阶段编号，史料并未逐一采用相同编号。",
+     [
+      "S35",
+      "T71",
+      "T72"
+     ]
+    ],
+    [
+     "228–229",
+     "陆逊石亭破曹休，孙权武昌称帝",
+     "部分",
+     "称帝可触发，未查到周鲂诈降、石亭包围的同名战役链。",
+     [
+      "S58",
+      "S47",
+      "T71"
+     ]
+    ],
+    [
+     "230",
+     "卫温、诸葛直出海求夷洲、亶洲",
+     "待补",
+     "东吴遣使南海另有任务。不能把游戏中的吕宋航程当作这次航行的确证。",
+     [
+      "S47",
+      "T71"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_wu_funan",
+     "type": "旧档",
+     "title": "呂岱遣使南海",
+     "since": 2725,
+     "until": 2771,
+     "date": "227年2月至230年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L46",
+     "note": "保留验证旧纪事，新局在实际启航时记一条出使消息。",
+     "ref": ""
+    },
+    {
+     "key": "historical_memorial",
+     "type": "战役",
+     "title": "諸葛亮上出師表",
+     "since": 2725,
+     "until": 2735,
+     "date": "227年2月至12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L205",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_wu_southern_mission",
+     "type": "南海",
+     "title": "東吳遣使宣撫南海",
+     "since": 2725,
+     "until": 2771,
+     "date": "227年2月起 · 可启航",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L10",
+     "note": "游戏推演，不能当作使团逐站到访的史证。另兼容 244 年的旧安排。",
+     "ref": ""
+    },
+    {
+     "key": "luzon_landing",
+     "type": "南海",
+     "title": "朱應、康泰抵達呂宋",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L11",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "luzon_settlement_completed",
+     "type": "南海",
+     "title": "呂宋築城完成",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L12",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_linyi",
+     "type": "南海",
+     "title": "林邑通使",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_funan",
+     "type": "南海",
+     "title": "舟入扶南",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_jinlin",
+     "type": "南海",
+     "title": "金鄰問銀",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_dunxun",
+     "type": "南海",
+     "title": "頓遜的東西市舶",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_panpan",
+     "type": "南海",
+     "title": "盤盤灣泊舟",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_langyaxiu",
+     "type": "南海",
+     "title": "狼牙脩的香舟",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_sidiao",
+     "type": "南海",
+     "title": "斯調潮汐",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_yediao",
+     "type": "南海",
+     "title": "葉調遠帆",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_pyu",
+     "type": "南海",
+     "title": "驃城商道",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "southern_shan",
+     "type": "南海",
+     "title": "撣國問道",
+     "since": 2725,
+     "until": 2771,
+     "date": "随船期与行动",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/southern_mission.py#L15",
+     "note": "游戏推演，不能当作使团逐站到访的史证。",
+     "ref": ""
+    },
+    {
+     "key": "historical_longyou_response",
+     "type": "战役",
+     "title": "祁山北伐・隴右三郡響應",
+     "since": 2736,
+     "until": 2738,
+     "date": "228年1月至3月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L8",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_jieting",
+     "type": "抉择",
+     "title": "街亭失守",
+     "since": 2738,
+     "until": 2739,
+     "date": "228年3月至4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L58",
+     "note": "",
+     "ref": "S35"
+    },
+    {
+     "key": "historical_arc_masu",
+     "type": "抉择",
+     "title": "諸葛亮治馬謖之罪",
+     "since": 2740,
+     "until": 2742,
+     "date": "228年5月至7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L59",
+     "note": "须先有「街亭失守」的史实分支。",
+     "ref": "S35"
+    },
+    {
+     "key": "historical_arc_chencang",
+     "type": "抉择",
+     "title": "諸葛亮二伐・陳倉",
+     "since": 2747,
+     "until": 2747,
+     "date": "228年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L79",
+     "note": "",
+     "ref": "S35"
+    },
+    {
+     "key": "historical_arc_wuyin",
+     "type": "抉择",
+     "title": "諸葛亮三伐・武都陰平",
+     "since": 2750,
+     "until": 2752,
+     "date": "229年3月至5月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L80",
+     "note": "",
+     "ref": "S35"
+    },
+    {
+     "key": "historical_arc_wu",
+     "type": "抉择",
+     "title": "孫權武昌稱帝",
+     "since": 2751,
+     "until": 2753,
+     "date": "229年4月至6月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L46",
+     "note": "",
+     "ref": "S47"
+    },
+    {
+     "key": "historical_arc_qishan",
+     "type": "抉择",
+     "title": "諸葛亮四伐・再出祁山",
+     "since": 2773,
+     "until": 2777,
+     "date": "231年2月至6月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L81",
+     "note": "",
+     "ref": "S35"
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/227-02.json",
+   "end": 2808,
+   "period": "227年2月至234年1月"
+  },
+  {
+   "id": "mainland234-02",
+   "year": 234,
+   "name": "秋風五丈原",
+   "start": 2809,
+   "art": [
+    "231–234年・巧思，連弩與木牛流馬",
+    "234年・秋風五丈原"
+   ],
+   "seen": [
+    "諸葛亮進軍五丈原"
+   ],
+   "rows": [
+    [
+     "234",
+     "五丈原相持、诸葛亮病逝、魏延杨仪之争",
+     "已有",
+     "进军、病逝和魏杨冲突是不同阶段，冲突在病逝抉择之后。",
+     [
+      "S35",
+      "S40",
+      "T72"
+     ]
+    ],
+    [
+     "234",
+     "分兵屯田，与魏军久持",
+     "待补",
+     "木牛流马有画面，未见专门改变渭滨军粮供应的屯田事件。",
+     [
+      "S35"
+     ]
+    ],
+    [
+     "235–237",
+     "轲比能遇刺、公孙渊自立燕王",
+     "部分",
+     "轲比能遇刺有抉择。未见公孙渊称燕王的独立事件，辽东出兵另列。",
+     [
+      "S30",
+      "S8",
+      "T73"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_wuzhang",
+     "type": "战役",
+     "title": "諸葛亮進軍五丈原",
+     "since": 2809,
+     "until": 2815,
+     "date": "234年2月至8月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L223",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_wuzhang",
+     "type": "抉择",
+     "title": "諸葛亮病逝五丈原",
+     "since": 2815,
+     "until": 2815,
+     "date": "234年8月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L60",
+     "note": "",
+     "ref": "S35"
+    },
+    {
+     "key": "historical_arc_weiyan",
+     "type": "抉择",
+     "title": "魏延與楊儀之爭",
+     "since": 2816,
+     "until": 2817,
+     "date": "234年9月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L61",
+     "note": "须先有「諸葛亮病逝五丈原」的史实分支。",
+     "ref": "S40"
+    },
+    {
+     "key": "historical_arc_kebineng",
+     "type": "抉择",
+     "title": "軻比能遇刺",
+     "since": 2822,
+     "until": 2827,
+     "date": "235年3月至8月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L73",
+     "note": "",
+     "ref": "S30"
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/234-02.json",
+   "end": 2855,
+   "period": "234年2月至237年12月"
+  },
+  {
+   "id": "mainland238-01",
+   "year": 238,
+   "name": "征讨辽东",
+   "start": 2856,
+   "art": [],
+   "seen": [
+    "魏軍征討遼東"
+   ],
+   "rows": [
+    [
+     "238",
+     "司马懿征辽东、围襄平",
+     "部分",
+     "有征讨辽东战役规则，没有逐项写死围城水涨、公孙渊突围与败亡。",
+     [
+      "S3",
+      "S8",
+      "T74"
+     ]
+    ],
+    [
+     "魏景初年间",
+     "卑弥呼遣使、受封亲魏倭王",
+     "已有",
+     "游戏按 238 年分两项处理。来使纪年有不同说法，表内用游戏窗口，不认定唯一确年。",
+     [
+      "S30"
+     ]
+    ],
+    [
+     "240–248",
+     "姜维陇西、洮西行动，迎治无戴",
+     "已有",
+     "三次北伐抉择，后续八次列在正始之变时段。另有毌丘俭征高句丽等规则。",
+     [
+      "S26",
+      "S44",
+      "S30",
+      "T74",
+      "T75"
+     ]
+    ],
+    [
+     "244",
+     "曹爽伐蜀、兴势之役",
+     "待补",
+     "未查到王平据险拒敌及魏军退兵的专门事件。",
+     [
+      "S9",
+      "S43",
+      "T74"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_liaodong",
+     "type": "战役",
+     "title": "魏軍征討遼東",
+     "since": 2856,
+     "until": 2863,
+     "date": "238年1月至8月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_campaigns.py#L27",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_baima",
+     "type": "运河",
+     "title": "白馬渠動工",
+     "since": 2857,
+     "until": 2857,
+     "date": "238年2月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L63",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_lukou",
+     "type": "运河",
+     "title": "魯口渠動工",
+     "since": 2859,
+     "until": 2859,
+     "date": "238年4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L67",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_himiko",
+     "type": "抉择",
+     "title": "卑彌呼遣使帶方",
+     "since": 2861,
+     "until": 2873,
+     "date": "238年6月至239年6月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L71",
+     "note": "",
+     "ref": "S30"
+    },
+    {
+     "key": "historical_arc_seal",
+     "type": "抉择",
+     "title": "親魏倭王金印",
+     "since": 2867,
+     "until": 2880,
+     "date": "238年12月至240年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L75",
+     "note": "须先有「卑彌呼遣使帶方」的史实分支。",
+     "ref": "S30"
+    },
+    {
+     "key": "historical_arc_jlongxi",
+     "type": "抉择",
+     "title": "姜維北伐一・隴西",
+     "since": 2885,
+     "until": 2887,
+     "date": "240年6月至8月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L82",
+     "note": "",
+     "ref": "S26"
+    },
+    {
+     "key": "historical_canal_bian",
+     "type": "运河",
+     "title": "汴渠整修・廣漕渠動工",
+     "since": 2895,
+     "until": 2895,
+     "date": "241年4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L71",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_huaiyang",
+     "type": "运河",
+     "title": "廣淮陽渠動工",
+     "since": 2917,
+     "until": 2917,
+     "date": "243年2月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L75",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_baichi",
+     "type": "运河",
+     "title": "百尺渠動工",
+     "since": 2918,
+     "until": 2918,
+     "date": "243年3月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L79",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_goguryeo_expedition",
+     "type": "战役",
+     "title": "曹魏征高句麗",
+     "since": 2934,
+     "until": 2951,
+     "date": "244年7月至245年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L14",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_canal_pogang",
+     "type": "运河",
+     "title": "破崗瀆・句容中道動工",
+     "since": 2947,
+     "until": 2947,
+     "date": "245年8月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/canals.py#L83",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_jtao",
+     "type": "抉择",
+     "title": "姜維北伐二・洮西",
+     "since": 2972,
+     "until": 2974,
+     "date": "247年9月至11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L83",
+     "note": "",
+     "ref": "S26"
+    },
+    {
+     "key": "historical_jiuzhen_revolt",
+     "type": "战役",
+     "title": "趙嫗起兵，陸胤入交州",
+     "since": 2976,
+     "until": 2987,
+     "date": "248年1月至12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L50",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_jescort",
+     "type": "抉择",
+     "title": "姜維北伐三・迎治無戴",
+     "since": 2981,
+     "until": 2983,
+     "date": "248年6月至8月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L84",
+     "note": "",
+     "ref": "S26"
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/238-01.json",
+   "end": 2987,
+   "period": "238年1月至248年12月"
+  },
+  {
+   "id": "mainland249-01",
+   "year": 249,
+   "name": "正始之变",
+   "start": 2988,
+   "art": [
+    "260年・甘露之變"
+   ],
+   "seen": [
+    "高平陵之變"
+   ],
+   "rows": [
+    [
+     "249–257",
+     "高平陵政变、司马氏掌政、淮南三叛",
+     "已有",
+     "政变后有掌政抉择。王凌、毌丘俭文钦、诸葛诞各有一项，非同一次叛乱。",
+     [
+      "S9",
+      "S28",
+      "T75",
+      "T76",
+      "T77"
+     ]
+    ],
+    [
+     "249–262",
+     "姜维自麴山至侯和的军事行动",
+     "已有",
+     "含南安、狄道、洮西、段谷等八项抉择，前面三项见征讨辽东时段。",
+     [
+      "S28",
+      "S33",
+      "S44"
+     ]
+    ],
+    [
+     "252–253",
+     "东兴之战、诸葛恪围新城、被杀",
+     "待补",
+     "未查到东吴胜败和内部政变的独立连锁。",
+     [
+      "S48",
+      "T75",
+      "T76"
+     ]
+    ],
+    [
+     "260",
+     "甘露之变，曹髦讨司马昭",
+     "已有",
+     "有画面和剧情抉择，需满足魏廷人员与位置条件。",
+     [
+      "S4",
+      "T77"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_gaopingling",
+     "type": "战役",
+     "title": "高平陵之變",
+     "since": 2988,
+     "until": 2988,
+     "date": "249年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L234",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_sima",
+     "type": "抉择",
+     "title": "司馬氏掌政",
+     "since": 2989,
+     "until": 2994,
+     "date": "249年2月至7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L65",
+     "note": "须先有「高平陵之變」的记录。",
+     "ref": "S4"
+    },
+    {
+     "key": "historical_arc_jniutou",
+     "type": "抉择",
+     "title": "姜維北伐四・麴山",
+     "since": 2995,
+     "until": 2997,
+     "date": "249年8月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L85",
+     "note": "",
+     "ref": "S28"
+    },
+    {
+     "key": "historical_arc_jxiping",
+     "type": "抉择",
+     "title": "姜維北伐五・西平",
+     "since": 3008,
+     "until": 3010,
+     "date": "250年9月至11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L86",
+     "note": "",
+     "ref": "S33"
+    },
+    {
+     "key": "historical_arc_wangling",
+     "type": "抉择",
+     "title": "淮南一叛・王凌之謀",
+     "since": 3015,
+     "until": 3016,
+     "date": "251年4月至5月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L62",
+     "note": "",
+     "ref": "S28"
+    },
+    {
+     "key": "historical_arc_jnanan",
+     "type": "抉择",
+     "title": "姜維北伐六・南安",
+     "since": 3039,
+     "until": 3042,
+     "date": "253年4月至7月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L87",
+     "note": "",
+     "ref": "S33"
+    },
+    {
+     "key": "historical_arc_jdidao",
+     "type": "抉择",
+     "title": "姜維北伐七・狄道",
+     "since": 3053,
+     "until": 3056,
+     "date": "254年6月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L88",
+     "note": "",
+     "ref": "S33"
+    },
+    {
+     "key": "historical_arc_guanqiu",
+     "type": "抉择",
+     "title": "淮南二叛・毌丘儉文欽起兵",
+     "since": 3060,
+     "until": 3061,
+     "date": "255年1月至2月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L63",
+     "note": "",
+     "ref": "S28"
+    },
+    {
+     "key": "historical_arc_jtaoxi",
+     "type": "抉择",
+     "title": "姜維北伐八・洮西大捷",
+     "since": 3066,
+     "until": 3069,
+     "date": "255年7月至10月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L89",
+     "note": "",
+     "ref": "S44"
+    },
+    {
+     "key": "historical_arc_jduan",
+     "type": "抉择",
+     "title": "姜維北伐九・段谷",
+     "since": 3079,
+     "until": 3080,
+     "date": "256年8月至9月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L90",
+     "note": "",
+     "ref": "S44"
+    },
+    {
+     "key": "historical_arc_dan",
+     "type": "抉择",
+     "title": "淮南三叛・壽春之圍",
+     "since": 3088,
+     "until": 3096,
+     "date": "257年5月至258年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L64",
+     "note": "",
+     "ref": "S28"
+    },
+    {
+     "key": "historical_arc_jluo",
+     "type": "抉择",
+     "title": "姜維北伐十・駱谷",
+     "since": 3089,
+     "until": 3096,
+     "date": "257年6月至258年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L91",
+     "note": "",
+     "ref": "S44"
+    },
+    {
+     "key": "historical_arc_ganlu",
+     "type": "抉择",
+     "title": "甘露之變",
+     "since": 3124,
+     "until": 3124,
+     "date": "260年5月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L95",
+     "note": "",
+     "ref": "S4"
+    },
+    {
+     "key": "historical_arc_jhouhe",
+     "type": "抉择",
+     "title": "姜維北伐十一・侯和",
+     "since": 3153,
+     "until": 3154,
+     "date": "262年10月至11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L92",
+     "note": "",
+     "ref": "S44"
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/249-01.json",
+   "end": 3159,
+   "period": "249年1月至263年4月"
+  },
+  {
+   "id": "mainland263-05",
+   "year": 263,
+   "name": "蜀漢滅亡",
+   "start": 3160,
+   "art": [
+    "263年・鄧艾偷渡陰平"
+   ],
+   "seen": [
+    "魏軍奉詔伐蜀"
+   ],
+   "rows": [
+    [
+     "263",
+     "魏军伐蜀、邓艾偷渡阴平、成都请降",
+     "已有",
+     "出兵、偷渡和请降分开。投降另查敌军是否接近、己方有无未结行军等。",
+     [
+      "S28",
+      "S33",
+      "T78"
+     ]
+    ],
+    [
+     "263",
+     "姜维守剑阁、诸葛瞻战死绵竹",
+     "待补",
+     "未查到两场独立阻击阶段。不能用阴平和成都请降代表全部战斗。",
+     [
+      "S28",
+      "S35",
+      "T78"
+     ]
+    ],
+    [
+     "264–265",
+     "钟会之乱、司马炎建晋",
+     "已有",
+     "钟会之乱接成都请降，建晋另有抉择。纪年按传统年号对应年标示。",
+     [
+      "S28",
+      "T78",
+      "T79"
+     ]
+    ],
+    [
+     "272–278",
+     "步阐据西陵、陆抗围攻，羊祜筹划伐吴",
+     "待补",
+     "未查到西陵救援或羊祜备战专属规则。游戏中伐吴主链始于 279 年。",
+     [
+      "S58",
+      "T79",
+      "T80"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_wei_invades_shu",
+     "type": "战役",
+     "title": "魏軍奉詔伐蜀",
+     "since": 3160,
+     "until": 3166,
+     "date": "263年5月至11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_chapters.py#L251",
+     "note": "",
+     "ref": ""
+    },
+    {
+     "key": "historical_arc_yinping",
+     "type": "抉择",
+     "title": "鄧艾偷渡陰平",
+     "since": 3165,
+     "until": 3166,
+     "date": "263年10月至11月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L66",
+     "note": "须先有「魏軍奉詔伐蜀」的记录。",
+     "ref": "S28"
+    },
+    {
+     "key": "historical_arc_chengdu",
+     "type": "抉择",
+     "title": "成都請降",
+     "since": 3166,
+     "until": 3167,
+     "date": "263年11月至12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L67",
+     "note": "须先有「鄧艾偷渡陰平」的史实分支。",
+     "ref": "S33"
+    },
+    {
+     "key": "historical_arc_zhonghui",
+     "type": "抉择",
+     "title": "鍾會之亂",
+     "since": 3168,
+     "until": 3169,
+     "date": "264年1月至2月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L68",
+     "note": "须先有「成都請降」的史实分支。",
+     "ref": "S28"
+    },
+    {
+     "key": "historical_arc_jin",
+     "type": "抉择",
+     "title": "司馬炎受禪建晉",
+     "since": 3191,
+     "until": 3192,
+     "date": "265年12月至266年1月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L41",
+     "note": "",
+     "ref": "J3"
+    },
+    {
+     "key": "disaster_chronicle/luoyang",
+     "type": "灾害",
+     "title": "咸寧元年・洛陽大疫",
+     "since": 3311,
+     "until": 3311,
+     "date": "275年12月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/historical_disasters.py#L33",
+     "note": "纪事起月，后续影响与持续时间另判。",
+     "ref": ""
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/campaigns/263-05.json",
+   "end": 3357,
+   "period": "263年5月至279年10月"
+  },
+  {
+   "id": "mainland279-11",
+   "year": 279,
+   "name": "天下歸晉",
+   "start": 3358,
+   "art": [
+    "279年・晉軍伐吳"
+   ],
+   "seen": [],
+   "rows": [
+    [
+     "279 冬",
+     "晋军多路伐吴、贾充节度",
+     "已有",
+     "六路并进与贾充节度各有抉择。本剧本直接以晋吴对峙开局。",
+     [
+      "J3",
+      "T80"
+     ]
+    ],
+    [
+     "280",
+     "王濬破江中铁锁、铁锥",
+     "待补",
+     "未查到江防破障独立阶段，不能把一般水战当作破铁锁。",
+     [
+      "J42",
+      "T81"
+     ]
+    ],
+    [
+     "280",
+     "王濬入建业、孙皓降晋",
+     "已有",
+     "接六路并进并受贾充分支与实际战线限制。没有按指定月份强制结束玩家战役。",
+     [
+      "J42",
+      "S48",
+      "T81"
+     ]
+    ]
+   ],
+   "rules": [
+    {
+     "key": "historical_arc_fleet",
+     "type": "抉择",
+     "title": "晉滅吳之戰・六路並進",
+     "since": 3358,
+     "until": 3361,
+     "date": "279年11月至280年2月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L76",
+     "note": "",
+     "ref": "J3"
+    },
+    {
+     "key": "historical_arc_jiahq",
+     "type": "抉择",
+     "title": "賈充節度襄陽",
+     "since": 3358,
+     "until": 3361,
+     "date": "279年11月至280年2月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L93",
+     "note": "须先有「晉滅吳之戰・六路並進」的史实分支。",
+     "ref": "J40"
+    },
+    {
+     "key": "historical_arc_jianye",
+     "type": "抉择",
+     "title": "王濬入建業，晉滅吳",
+     "since": 3362,
+     "until": 3363,
+     "date": "280年3月至4月",
+     "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/source/remake/history_stories.py#L70",
+     "note": "须先有「晉滅吳之戰・六路並進」的史实分支。",
+     "ref": "J42"
+    }
+   ],
+   "file": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/game/data/supplements/279-11.json",
+   "end": 3371,
+   "period": "279年11月至280年12月"
+  }
+ ],
+ "refs": {
+  "H71": [
+   "後漢書 卷71",
+   "https://zh.wikisource.org/wiki/後漢書/卷71"
+  ],
+  "T58": [
+   "資治通鑑 卷58",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷058"
+  ],
+  "T59": [
+   "資治通鑑 卷59",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷059"
+  ],
+  "H69": [
+   "後漢書 卷69",
+   "https://zh.wikisource.org/wiki/後漢書/卷69"
+  ],
+  "S6": [
+   "三國志 卷6",
+   "https://zh.wikisource.org/wiki/三國志/卷06"
+  ],
+  "S1": [
+   "三國志 卷1",
+   "https://zh.wikisource.org/wiki/三國志/卷01"
+  ],
+  "S46": [
+   "三國志 卷46",
+   "https://zh.wikisource.org/wiki/三國志/卷46"
+  ],
+  "T60": [
+   "資治通鑑 卷60",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷060"
+  ],
+  "T61": [
+   "資治通鑑 卷61",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷061"
+  ],
+  "S32": [
+   "三國志 卷32",
+   "https://zh.wikisource.org/wiki/三國志/卷32"
+  ],
+  "T62": [
+   "資治通鑑 卷62",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷062"
+  ],
+  "S8": [
+   "三國志 卷8",
+   "https://zh.wikisource.org/wiki/三國志/卷08"
+  ],
+  "T63": [
+   "資治通鑑 卷63",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷063"
+  ],
+  "S36": [
+   "三國志 卷36",
+   "https://zh.wikisource.org/wiki/三國志/卷36"
+  ],
+  "S47": [
+   "三國志 卷47",
+   "https://zh.wikisource.org/wiki/三國志/卷47"
+  ],
+  "T64": [
+   "資治通鑑 卷64",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷064"
+  ],
+  "T65": [
+   "資治通鑑 卷65",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷065"
+  ],
+  "S35": [
+   "三國志 卷35",
+   "https://zh.wikisource.org/wiki/三國志/卷35"
+  ],
+  "S54": [
+   "三國志 卷54",
+   "https://zh.wikisource.org/wiki/三國志/卷54"
+  ],
+  "T66": [
+   "資治通鑑 卷66",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷066"
+  ],
+  "T67": [
+   "資治通鑑 卷67",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷067"
+  ],
+  "S37": [
+   "三國志 卷37",
+   "https://zh.wikisource.org/wiki/三國志/卷37"
+  ],
+  "S17": [
+   "三國志 卷17",
+   "https://zh.wikisource.org/wiki/三國志/卷17"
+  ],
+  "T68": [
+   "資治通鑑 卷68",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷068"
+  ],
+  "S2": [
+   "三國志 卷2",
+   "https://zh.wikisource.org/wiki/三國志/卷02"
+  ],
+  "T69": [
+   "資治通鑑 卷69",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷069"
+  ],
+  "S58": [
+   "三國志 卷58",
+   "https://zh.wikisource.org/wiki/三國志/卷58"
+  ],
+  "T70": [
+   "資治通鑑 卷70",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷070"
+  ],
+  "S45": [
+   "三國志 卷45",
+   "https://zh.wikisource.org/wiki/三國志/卷45"
+  ],
+  "S3": [
+   "三國志 卷3",
+   "https://zh.wikisource.org/wiki/三國志/卷03"
+  ],
+  "T71": [
+   "資治通鑑 卷71",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷071"
+  ],
+  "T72": [
+   "資治通鑑 卷72",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷072"
+  ],
+  "S40": [
+   "三國志 卷40",
+   "https://zh.wikisource.org/wiki/三國志/卷40"
+  ],
+  "S30": [
+   "三國志 卷30",
+   "https://zh.wikisource.org/wiki/三國志/卷30"
+  ],
+  "T73": [
+   "資治通鑑 卷73",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷073"
+  ],
+  "T74": [
+   "資治通鑑 卷74",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷074"
+  ],
+  "S26": [
+   "三國志 卷26",
+   "https://zh.wikisource.org/wiki/三國志/卷26"
+  ],
+  "S44": [
+   "三國志 卷44",
+   "https://zh.wikisource.org/wiki/三國志/卷44"
+  ],
+  "T75": [
+   "資治通鑑 卷75",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷075"
+  ],
+  "S9": [
+   "三國志 卷9",
+   "https://zh.wikisource.org/wiki/三國志/卷09"
+  ],
+  "S43": [
+   "三國志 卷43",
+   "https://zh.wikisource.org/wiki/三國志/卷43"
+  ],
+  "S28": [
+   "三國志 卷28",
+   "https://zh.wikisource.org/wiki/三國志/卷28"
+  ],
+  "T76": [
+   "資治通鑑 卷76",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷076"
+  ],
+  "T77": [
+   "資治通鑑 卷77",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷077"
+  ],
+  "S33": [
+   "三國志 卷33",
+   "https://zh.wikisource.org/wiki/三國志/卷33"
+  ],
+  "S48": [
+   "三國志 卷48",
+   "https://zh.wikisource.org/wiki/三國志/卷48"
+  ],
+  "S4": [
+   "三國志 卷4",
+   "https://zh.wikisource.org/wiki/三國志/卷04"
+  ],
+  "T78": [
+   "資治通鑑 卷78",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷078"
+  ],
+  "T79": [
+   "資治通鑑 卷79",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷079"
+  ],
+  "T80": [
+   "資治通鑑 卷80",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷080"
+  ],
+  "J3": [
+   "晉書 卷3",
+   "https://zh.wikisource.org/wiki/晉書/卷003"
+  ],
+  "J42": [
+   "晉書 卷42",
+   "https://zh.wikisource.org/wiki/晉書/卷042"
+  ],
+  "T81": [
+   "資治通鑑 卷81",
+   "https://zh.wikisource.org/wiki/資治通鑑/卷081"
+  ],
+  "J40": [
+   "晉書 卷40",
+   "https://zh.wikisource.org/wiki/晉書/卷040"
+  ]
+ },
+ "total": 133,
+ "base": "https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/970064da828e7c3bc420bb75e264bea35302add3/"
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(url,label)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+'</a>';
+const ref=k=>link(report.refs[k][1],report.refs[k][0]);
+const url=report.base+'source/remake/';
+$('#method').innerHTML='<p>首日记录来自逐个开局的观战测试，种子 2026、普通难度。仅统计开局当日已经写入的历史纪事，未操作待选项。其余按程序内的条件与月份列出，不保证在某次游戏全部出现。</p>'+
+ '<p>规则索引涵盖 '+report.total+' 个里程碑编号、6 条灾害纪事和 3 项地方起兵或夺权配置。含 58 个抉择、14 项运河工程、旧档和航行分段。多个编号可以描述同一史事。跨期窗口在相交时段重复展示，CSV 按编号去重。</p>'+
+ '<p>月份为游戏窗口。史书的纪年、画面排序月和玩法月份可能不同。史料链接指向各卷原文，抉择后附游戏标注的卷次。具体归属、君主、参战者、外交与前置选择仍以当前战局为准。此处精选军事、政治和外交史事，不含逐人出仕表和逐城建置年表。</p>'+
+ '<p>核对依据　'+[["events","事件注册"],["historical_campaigns","战役规则"],["history_arc","抉择条件"],["historical_disasters","灾害"]].map(([file,name])=>link(url+file+'.py',name)).join('　')+'　'+link(report.base+'game/loading-cover.js','轮播题签')+'</p>';
+const normalize=s=>s.toLowerCase().replace(/[\s·，、。-]/g,'');
+function show(){
+ const q=normalize($('#query').value),filter=$('#status').value;
+ let count=0,nav='',jump='<option value="">跳到剧本</option>',html='';
+ for(const s of report.scenarios){
+  const id=s.id.slice(8),all=normalize(s.name+s.period+s.id).includes(q);
+  const match=r=>all||normalize(r).includes(q);
+  const rows=s.rows.filter(([t,n,status,note])=>(!filter||filter===status)&&match(t+n+note));
+  const hits=s.rules.filter(r=>match(r.title+r.key+r.note+r.date));
+  const paintings=s.art.filter(a=>match(a));
+  if(!rows.length&&(filter||(!hits.length&&!paintings.length)))continue;
+  count+=rows.length;
+  nav+='<a href="#'+id+'"><b>'+id.slice(0,6).replace('-',' · ')+'</b>'+esc(s.name)+'</a>';
+  jump+='<option value="'+id+'">'+id.slice(0,6)+'　'+esc(s.name)+'</option>';
+  html+='<section id="'+id+'"><h2><a href="#'+id+'">'+esc(s.name)+'</a><span>'+s.period+'</span></h2>'+
+    '<p class="opening">'+link(s.file,'开局档案')+'　首日已记入　'+(s.seen.map(esc).join('、')||'暂无，后续规则和待选项另列')+'</p>';
+  if(s.year===208)html+='<p class="note"><b>十月开局，七月南征和九月长坂是前传。</b> 固定开局战线推进六旬，十二月出现曹军南下。吴方选择诈降时，魏方按规则接续火烧赤壁。改走放弃火计的分支时，未接续火攻。</p>';
+  html+='<div class="history">'+rows.map(([time,name,type,note,refs])=>'<div class="row"><div><span class="tag" data-type="'+type+'">'+(type==='待补'?'未见专属事件':type)+'</span><small>'+esc(time)+'</small></div><div><h3>'+esc(name)+'</h3><p>'+esc(note)+'</p>'+refs.map(ref).join(' ')+'</div></div>').join('')+'</div>';
+  const rules=hits.length?hits:s.rules;
+  html+='<details class="rules" '+(q&&!all&&hits.length?'open':'')+'><summary>'+((q&&!all&&hits.length)?'命中的规则':'本时段游戏规则')+' · '+rules.length+' 条</summary>'+
+   rules.map(r=>'<div class="rule"><div><b>'+r.type+'</b><small>'+esc(r.date)+'</small></div><div><b>'+esc(r.title)+'</b>　'+esc(r.note)+'<br>'+link(r.url,r.key)+(r.ref?ref(r.ref):'')+'</div></div>').join('')+'</details>';
+  if(s.art.length)html+='<p class="art">'+link(report.base+'game/loading-cover.js#L40','画面题签')+'　'+s.art.map(esc).join('　／　')+'</p>';
+  html+='</section>';
+ }
+ $('#list').innerHTML=html;
+ $('nav').innerHTML=nav;
+ $('#jump').innerHTML=jump;
+ $('#found').textContent=count+' 组史事';
+ $('#empty').hidden=!!nav;
+ active();
+}
+function active(){
+ const items=[...document.querySelectorAll('section')];
+ const current=items.filter(e=>e.getBoundingClientRect().top<145).at(-1)||items[0];
+ const old=$('nav [aria-current]');
+ if(!current||old?.hash==='#'+current.id)return;
+ old?.removeAttribute('aria-current');
+ const anchor=$('nav a[href="#'+current.id+'"]');
+ anchor.setAttribute('aria-current','true');
+ const side=$('aside');
+ if(anchor.offsetTop<side.scrollTop||anchor.offsetTop+anchor.offsetHeight>side.scrollTop+side.clientHeight)side.scrollTop=anchor.offsetTop-side.clientHeight/2;
+ $('#jump').value=current.id;
+}
+function search(){
+ history.replaceState(null,'',location.pathname+location.search);
+ show();$('.bar').scrollIntoView();active();
+}
+$('#reset').onclick=()=>{$('#query').value=$('#status').value='';search()};
+$('#status').onchange=$('#query').oninput=search;
+$('#jump').onchange=()=>{if($('#jump').value)location.hash=$('#jump').value};
+show();
+addEventListener('scroll',active,{passive:true});
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</html>

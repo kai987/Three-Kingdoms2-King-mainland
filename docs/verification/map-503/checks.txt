@@ -1,0 +1,41 @@
+[map_realms]
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+Owned shoreline, hole, detached island, neutral land, redraw and ownership change passed
+[map_boundaries]
+{
+  "visits": 4111,
+  "land": 3097432,
+  "guided": 2430572,
+  "before": 1785739,
+  "after": 2242912,
+  "changed": 3995
+}
+[map_topics]
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+[map_render_cache]
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+[events]
+events: 200 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+[world_chart]
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts
+[hist]
+..................................................................
+----------------------------------------------------------------------
+Ran 66 tests in 103.004s
+
+OK
+[live]
+desktop regional {"parts":141,"length":7997,"rim":true,"colour":"0.46","ref":"#realm-border","bounds":"646.1848635235732 135 787.6302729528536 720"}
+desktop full {"parts":298,"length":19053,"rim":true,"colour":"0.46","ref":"#realm-border","bounds":"-48.53784119106706 0 1969.0756823821341 1800"}
+desktop game {"parts":298,"length":19053,"rim":true,"colour":"0.14","ref":"#realm-border","bounds":"635.421282868147 193 919.1574342637059 600"}
+desktop plain {"parts":298,"length":19053,"rim":true,"colour":"0","ref":"#realm-border","bounds":"635.421282868147 193 919.1574342637059 600"}
+mobile regional {"parts":141,"length":7997,"rim":true,"colour":"0.46","ref":"#realm-border","bounds":"564.6775273376478 135 950.6449453247044 720"}
+mobile full {"parts":298,"length":19053,"rim":true,"colour":"0.46","ref":"#realm-border","bounds":"-252.30618165588044 0 2376.612363311761 1800"}
+mobile game {"parts":298,"length":19053,"rim":true,"colour":"0.14","ref":"#realm-border","bounds":"698.8979394480398 193 792.2041211039203 600"}
+mobile plain {"parts":298,"length":19053,"rim":true,"colour":"0","ref":"#realm-border","bounds":"698.8979394480398 193 792.2041211039203 600"}
+[report]
+desktop 24 openings, 90 comparisons, cited rows, deep link, search, filters, layout, last scenario passed
+mobile 24 openings, 90 comparisons, cited rows, deep link, search, filters, layout, last scenario passed
