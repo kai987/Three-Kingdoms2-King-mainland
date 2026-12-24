@@ -12,13 +12,13 @@
 }
 @font-face{
  font-family:"Court Inscription";
- src:url("assets/court-inscription.woff") format("woff");
+ src:url("assets/court-inscription.woff?v=1.4") format("woff");
  font-display:swap
 }
 /* The companion file only supplies characters absent from the approved plates. */
 @font-face{
  font-family:"Court Inscription Text";
- src:url("assets/court-inscription-text.woff2") format("woff2");
+ src:url("assets/court-inscription-text.woff2?v=1.4") format("woff2");
  font-display:swap
 }
 @font-face{
@@ -936,7 +936,7 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
  font-family:var(--ui)
 }
 #game-loading-cover[data-cover=river] #game-loading-start:lang(zh-Hant){
- font-weight:400;font-synthesis:none;-webkit-text-stroke:.014em currentColor
+ font-weight:400;font-synthesis:none
 }
 .court-seat{--symbol:0% 50%}
 .court-cities{--symbol:50% 50%}

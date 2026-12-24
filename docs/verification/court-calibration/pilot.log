@@ -1,0 +1,12 @@
+game/assets/court-inscription.woff 602 Counter({1: 598, 0.35: 2, 0.65: 1, -1: 1})
+game/assets/court-inscription-text.woff2 3254 Counter({1: 3240, 0.65: 6, 0: 5, 0.35: 3})
+Old font and corpus both have 3862 codes. Exact set assertion failed.
+Missing from font: 幟 暈
+Extra in font: 攀 ▾
+Stopped before aggregate statistics. Keep every original code and add missing codes from TW-Kai.
+Browser sample without data-l10n-literal: 3864 rendered, mixed run counts 806 + 3058.
+Splitting by face: the 603-code primary sample reported 600 + 3. Per-cell probe
+stopped at five changed primary codes (于 准 里 金 錢) on each viewport.
+Two overlapping test starts blocked on port 18917 before data collection.
+Final fixture marks the sample as literal and checks the inserted text unchanged.
+See verified.log for the independent CDP result by face. Game translator unchanged.
