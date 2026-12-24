@@ -465,7 +465,7 @@ body #dialog .court-gallery button:hover{color:var(--pale);outline:2px solid #d1
 }
 #inspector .court-chapter img,#inspector .court-scenes img,#dialog .court-gallery img,
 #inspector .portrait-frame,#game-loading-cover button::before,#inspector .command-books::before{image-rendering:auto}
-#inspector :is(#setup-summary,.owner) .portrait-frame img[src*="/assets/court/rulers/"]{
+#inspector :is(#setup-summary,.owner) .portrait-frame :is(img[src*="/assets/court/rulers/"],img[src*="/assets/officers/"]){
  object-fit:cover;object-position:50% 25%
 }
 

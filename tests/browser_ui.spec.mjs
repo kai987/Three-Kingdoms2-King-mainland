@@ -3551,16 +3551,14 @@ test('a stale local API menu warns without restarting or changing its campaign',
 });
 
 async function expectPortraitVariant(page,image,personId,thumbnail=false){
- const variant=thumbnail?'thumb':'white',extension=thumbnail?'webp':'png';
- // Browser workers only receive the verified release. Check the shipped
- // person index and require the matching resource to decode at its real size.
- const side=await page.evaluate(id=>window.CourtRulers[id],personId);
+ const [side,native]=await page.evaluate(id=>[window.CourtRulers[id],window.OfficerPaintings[id]],personId);
  if(personId==='san14-candidate-0521')expect(side).toBe(881);
  if(personId==='san14-candidate-0952')expect(side).toBe(718);
- const relative=side?'assets/court/rulers/'+(thumbnail?'thumb/':'')+personId+'.webp':
-  'assets/portraits/'+variant+'/'+personId+'.'+extension;
+ const relative=(side?'assets/court/rulers/':'assets/officers/')+personId+'.webp';
  const path=new URL(relative,page.url()).pathname;
- const size=side?(thumbnail?[176,176]:[side,side]):(thumbnail?[128,160]:[512,640]);
+ const size=[side||native,side||native];
+ expect(size[0]).toBeGreaterThanOrEqual(160);
+ expect(await image.evaluate(node=>node.hasAttribute('data-face-crop'))).toBe(thumbnail);
  await image.scrollIntoViewIfNeeded();
  await expect.poll(()=>image.evaluate(node=>node.complete&&node.currentSrc
   ?[new URL(node.currentSrc).pathname,node.naturalWidth,node.naturalHeight]:null))

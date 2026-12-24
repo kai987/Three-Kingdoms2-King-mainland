@@ -1,0 +1,11 @@
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+civil portraits: three128x160 variants, original hashes/geometry/ink/palette, fixedclerkIDs, allportraitsurfaces, snapshotfallback, locale/escaping and read-only state passed
+4 rulers, 5 sizes, 31 dated renders, 31 faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.
+30 campaigns, 1220 distinct officers, 5 views each, 4 enthroned variants, 27 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.
+battle scenes: 30 real current command receipts plus 6 explicit aggregate display-schema compatibility samples; all16effects, troop/team flags, strict schema/assets, read-only playback, revision/baseline lifecycle, skip/cancel/hidden/reduced-motion and RAF cleanup passed
+Harbour overlays, dates, projections, relay and cache reuse verified
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+Owned shoreline, hole, detached island, neutral land, redraw and ownership change passed
+World campaign: 37 coastal reaches, 152 directional routes, 196 districts

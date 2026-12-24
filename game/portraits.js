@@ -115,36 +115,37 @@
    return typeof id==='string'?(generated.get(id)||index?.people[id]||
    (/^world-[a-z_]{2,24}-(?:chief|guard)$/.test(id)?frontier(id):
    id==='historical-cai-yang-runan'?caiYang:null)):null;}
-  // Bind artwork to a person, never a faction. Retain the old asset chain
-  // for partial downloads, old installations and non-ruler officers.
+  // One source per costume. Keep IDs stable across commanders changing sides.
+  // The crop is normalized to the square source, independent of the UI scale.
+  const closeUps={'san14-candidate-0521':.55,'san14-candidate-0952':.51,'san14-candidate-0553':.56};
+  const royalLeft={'san14-candidate-0521':190,'san14-candidate-0952':133,'san14-candidate-0553':102,'san14-candidate-0032':159};
   function entry(id){
-   const base=baseEntry(id),side=root.CourtRulers?.[id];
-   if(!Number.isInteger(side))return base;
-   const dir='/assets/court/rulers/';
-   const row={...base,painting:{path:dir+id+'.webp',width:side,height:side},
-    head:{path:dir+'thumb/'+id+'.webp',width:176,height:176}};
-   if(reigns.has(id)){
-    row.royal={path:dir+'imperial/'+id+'.webp',width:1254,height:1254,imperial:true};
-    row.royalHead={path:dir+'imperial/thumb/'+id+'.webp',width:176,height:176,imperial:true};
+   const base=baseEntry(id),side=root.CourtRulers?.[id],size=root.OfficerPaintings?.[id];
+   const court=Number.isInteger(side),width=court?side:size;
+   if(!Number.isInteger(width))return base;
+   const dir=court?'/assets/court/rulers/':'/assets/officers/';
+   const ratio=court?(closeUps[id]||.76):.69;
+   const row={...base,painting:{path:dir+id+'.webp',width,height:width,crop:[(1-ratio)/2,.07,ratio]}};
+   if(reigns.has(id)&&court){
+    row.royal={path:dir+'imperial/'+id+'.webp',width:1254,height:1254,imperial:true,
+     crop:[royalLeft[id]/1254,0,935/1254]};
    }
    return row;
   }
   function selectedAsset(row,size,enthroned=false){
    if(row?.painting){
     const compact=size==='roster'||size==='library'||size==='battle';
-    const options=compact?[row.head,row.painting]:[row.painting,row.head];
-    if(enthroned&&row.royal)options.unshift(...(compact?[row.royalHead,row.royal]:[row.royal,row.royalHead]));
-    const art=options.find(item=>!failedPaths.has(item.path));
-    if(art)return {...art,enhanced:true,painted:true};
+    const art=enthroned&&row.royal&&!failedPaths.has(row.royal.path)?row.royal:row.painting;
+    if(!failedPaths.has(art.path))return {...art,enhanced:true,painted:true,crop:compact?art.crop:null};
    }
    if(!row?.path)return null;
-   if((size==='roster'||size==='library')&&row.thumbnail&&!failedPaths.has(row.thumbnail.path))return{...row.thumbnail,enhanced:true};
-   const variant=[row.white,row.refined,row.enhanced].find(item=>item&&!failedPaths.has(item.path));
+   if(!row.painting&&(size==='roster'||size==='library')&&row.thumbnail&&!failedPaths.has(row.thumbnail.path))return{...row.thumbnail,enhanced:true};
+   const variant=[!row.painting&&row.white,row.refined,row.enhanced].find(item=>item&&!failedPaths.has(item.path));
    if(variant)return{...variant,enhanced:true};
    return failedPaths.has(row.path)?null:{path:row.path,width:row.width||index?.width||32,height:row.height||index?.height||40,enhanced:false};
   }
-  function asset(id){return selectedAsset(entry(id),undefined,crowned.has(id));}
-  const assetPaths=row=>[row.royal?.path,row.royalHead?.path,row.painting?.path,row.head?.path,row.path,row.enhanced?.path,row.refined?.path,row.white?.path,row.thumbnail?.path];
+  function asset(id,size){return selectedAsset(entry(id),size,crowned.has(id));}
+  const assetPaths=row=>[row.royal?.path,row.painting?.path,row.path,row.enhanced?.path,row.refined?.path,row.white?.path,row.thumbnail?.path];
   function failAsset(id,path){const row=entry(id);if(!row||typeof path!=='string'||!assetPaths(row).includes(path))return false;failedPaths.add(path);refresh();return true;}
   function civilAsset(key){
    return selectedAsset(civilEntry(key));
@@ -158,6 +159,7 @@
   }
   function description(row,asset=null){
    if(asset?.imperial)return text('帝服繪像・非史實容貌','即位後の肖像・史実の容貌ではありません');
+   if(asset?.painted&&asset.path.startsWith('/assets/officers/'))return text('武將繪像・非史實容貌','武将肖像・史実の容貌ではありません');
    if(asset?.painted)return text('君主繪像・非史實容貌','君主肖像・史実の容貌ではありません');
    if(!row)return text(status==='idle'||status==='loading'?'肖像準備中':'肖像待補',status==='idle'||status==='loading'?'肖像を準備中':'肖像は未設定です');
    if(row.kind==='generic_placeholder')return text('共用武將占位肖像','共通の武将用仮肖像');
@@ -183,7 +185,9 @@
    const row=entry(id),asset=selectedAsset(row,size,enthroned),available=!!asset,name=labelName(rawName),width=asset?.width||index?.width||32,height=asset?.height||index?.height||40;
    const missing=row&&!available&&row.kind!=='generic_placeholder'?text('肖像載入失敗','肖像を読み込めませんでした'):description(row);
    const alt=available?`${name}${text('的肖像','の肖像')}`:`${name} · ${missing}`;
-   const image=available?`<img data-portrait-image src="${escape(imageUrl(asset.path))}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async" draggable="false">`:
+   const [left,top,span]=asset?.crop||[0,0,1];
+   const crop=asset?.crop?` data-face-crop style="transform:scale(${1/span}) translate(${-100*left}%,${-100*top}%)"`:'';
+   const image=available?`<img data-portrait-image${crop} src="${escape(imageUrl(asset.path))}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async" draggable="false">`:
     `<span class="portrait-placeholder" role="img" aria-label="${escape(alt)}"><span aria-hidden="true">？</span></span>`;
    // The frame is rebuilt on locale changes and image failures. Never stamp a placeholder.
    const stamp=available&&(size==='detail'||size==='duel')?name.replace(/\s+/gu,''):'';

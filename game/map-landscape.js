@@ -690,8 +690,9 @@
  }
  // The painted plan is symmetric about its gate. Project both sides
  // together into a shallow southwest-facing view, keeping the pin fixed.
- const castles=earth+paintings()+standards;
- const gisCastles=earth+paintings(true)+standards;
+ const localTowns=root.RegionalArt?.townSymbols()||'';
+ const castles=earth+paintings()+localTowns+standards;
+ const gisCastles=earth+paintings(true)+localTowns+standards;
  const api={gisSuffix,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,outpostScale,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;

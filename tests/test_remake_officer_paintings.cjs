@@ -1,0 +1,62 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const game=path.resolve(__dirname,'../game');
+require('../game/court-rulers.js');
+require('../game/officer-paintings.js');
+require('../game/regional-art.js');
+const {create}=require('../game/portraits.js');
+const index=require('../game/assets/portraits/index.json');
+const faces=create({fetch:async()=>({ok:true,json:async()=>index})});
+const roster=Object.keys(OfficerPaintings),rulers=Object.keys(CourtRulers);
+const ids=new Set([...roster,...rulers]);
+assert.deepEqual([roster.length,rulers.length,ids.size],[1098,122,1220]);
+const digests=new Set();
+function verify(file,expected){
+ const bytes=fs.readFileSync(game+file);
+ assert.equal(bytes.toString('ascii',8,12),'WEBP');
+ const hash=crypto.createHash('sha256').update(bytes).digest('hex');
+ assert(!digests.has(hash),file);digests.add(hash);
+ if(expected){
+  const start=bytes.toString('ascii',12,16)==='VP8X'?24:26;
+  const side=start===24?bytes.readUIntLE(24,3)+1:bytes.readUInt16LE(26);
+  const height=start===24?bytes.readUIntLE(27,3)+1:bytes.readUInt16LE(28);
+  assert(side>=160&&side===expected&&side===height,file+' '+side);
+ }
+}
+(async()=>{
+ let openings=0;
+ for(const folder of ['campaigns','supplements'])for(const key of fs.readdirSync(game+'/data/'+folder).filter(file=>file.endsWith('.json')&&file!=='index.json')){
+  const data=JSON.parse(fs.readFileSync(game+'/data/'+folder+'/'+key));openings++;
+  for(const {person_id:id} of data.people)assert(ids.has(id),key+' '+id);
+ }
+ assert.equal(openings,30);
+ for(const id of Object.keys(index.people))assert(ids.has(id),id);
+ assert(ids.has('historical-cai-yang-runan'));
+ assert.equal(roster.concat(rulers).filter(id=>id.startsWith('world-')).length,136);
+ for(const id of ids){
+  const asset=faces.asset(id);
+  verify(asset.path,asset.width);
+  for(const size of ['roster','library','battle','duel','detail']){
+   const markup=faces.html(id,id,{size});
+   assert(markup.includes('src="'+asset.path+'"'),id);
+   assert.equal(markup.includes('data-face-crop'),!['duel','detail'].includes(size));
+  }
+  const [x,y,width]=faces.entry(id).painting.crop;
+  assert(x>=0&&y>=0&&x+width<=1&&y+width<=1);
+ }
+ for(const key of ['0521','0952','0553','0032'])verify(faces.entry('san14-candidate-'+key).royal.path,1254);
+ for(const url of (RegionalArt.townSymbols()+RegionalArt.portSymbols()).matchAll(/href="(\/assets\/regional\/[^"]+)"/g))verify(url[1]);
+ assert.equal(digests.size,1224+27);
+ assert.equal(RegionalArt.town('luoyang'),undefined);
+ assert.equal(RegionalArt.port('jiangxia@156,0'),undefined);
+ assert.equal(RegionalArt.town('purusa'),'gandhara');
+ assert.equal(RegionalArt.town('selenga'),'taiga');
+ assert.equal(RegionalArt.port('matsura@12,99'),'yayoi');
+ const id='historical-xue-yong',source=faces.asset(id).path;
+ assert(await faces.load());
+ assert(faces.failAsset(id,source));
+ const backup=faces.html(id,'薛永');
+ assert(backup.includes('<img')&&!backup.includes('data-face-crop')&&!/\/(thumb|white)\//.test(backup));
+ assert(!faces.html('../bad','').includes('src='));
+ console.log(openings+' campaigns, '+ids.size+' distinct officers, 5 views each, 4 enthroned variants, 27 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.');
+})().catch(err=>{console.error(err);process.exitCode=1});

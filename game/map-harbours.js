@@ -95,7 +95,8 @@
     const [x,y]=position,sea=mode==='sea';
     const width=sea?7.6:2.8;
     const flip=start[0]<x?1:-1;
-    return `<use data-port-kind="${mode}" data-landing="${key}" href="#quay-${mode}" transform="translate(${x} ${y}) scale(${width*flip/100} ${width/100})"/>`;
+    const local=root.RegionalArt?.port(key);
+    return `<use data-port-kind="${mode}" data-landing="${key}" href="#${local?'port-'+local:'quay-'+mode}" transform="translate(${x} ${y}) scale(${width*flip/100} ${width/100})"/>`;
    }).join('')+'</g>';
   }
   return {approach,icons,entries};
@@ -110,7 +111,7 @@
    const url=root.GameMapLandscape?.marine(file)??'/assets/map-'+file;
    return `<g id="quay-${kind}"><image x="-50" y="${-h*.69}" width="100" height="${h}" href="${url}"/></g>`;
   };
-  return atlas='<defs>'+sprite('river',100*261/288)+sprite('sea',100*232/416)+sprite('ferry',100*186/192)+'</defs>';
+  return atlas='<defs>'+(root.RegionalArt?.portSymbols()||'')+sprite('river',100*261/288)+sprite('sea',100*232/416)+sprite('ferry',100*186/192)+'</defs>';
  }
  root.GameHarbours=Object.freeze({register,scene,get symbols(){return symbols();}});
 })(globalThis);

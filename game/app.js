@@ -404,8 +404,8 @@ function factionCastleColors(id){
   default:return ['#000',accent];
  }
 }
-function castleSprite([border,fill],position='',tier='normal',captain='',origin=null){
- const walls=tier==='camp'?globalThis.GameMapRim.camp(position):globalThis.GameMapLandscape&&tier!=='banner'?`<use class="fort-walls" href="#fort-${tier}"${position}/>`:'';
+function castleSprite([border,fill],position='',tier='normal',captain='',origin=null,local=null){
+ const walls=local?`<use class="fort-walls" href="#town-${local}-${tier}"${position}/>`:tier==='camp'?globalThis.GameMapRim.camp(position):globalThis.GameMapLandscape&&tier!=='banner'?`<use class="fort-walls" href="#fort-${tier}"${position}/>`:'';
  const banner=`<use class="castle-border" href="#castle-outline-pixels"${position} fill="${escapeHtml(border)}"/><use class="castle-fill" href="#castle-fill-pixels"${position} fill="${escapeHtml(fill)}"/>${globalThis.GameMapLandscape?.insignia?.(captain,position)||''}`;
  return origin&&walls?`${walls}<g class="fort-standard" transform-origin="${origin[0]} ${origin[1]}">${banner}</g>`:walls+banner;
 }
@@ -1753,9 +1753,10 @@ function renderMap(){
   const grade=rim?.isCamp(c.id)?locationText('季節營地','季節野営地'):
    globalThis.GameMapLandscape?.tierName(tier,GameI18n.locale==='ja')||type;
   const position=outpost?'':` x="${x}" y="${y}"`;
+  const local=globalThis.RegionalArt?.town(c.id);
   const layers=site
    ?`<path d="M${x-9},${y} L${x},${y-9} L${x+9},${y} L${x},${y+9} Z" fill="#102824" fill-opacity=".75" stroke="#fff" stroke-width="2" stroke-dasharray="4 2"/>`
-   :castleSprite(factionCastleColors(owner),position,rim?.isCamp(c.id)?'camp':tier,globalThis.GameMapLandscape?.standard?.(factionsById.get(owner),date)||factionsById.get(owner)?.captain,outpost?[0,0]:[x,y]);
+   :castleSprite(factionCastleColors(owner),position,!local&&rim?.isCamp(c.id)?'camp':tier,globalThis.GameMapLandscape?.standard?.(factionsById.get(owner),date)||factionsById.get(owner)?.captain,outpost?[0,0]:[x,y],local);
   const pigment=globalThis.GameMapLandscape?.pigment(owner,mapColor(owner));
   const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(${landscape?.outpostScale?.()??.75})">${layers}</g>`:layers;
   const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}"${capitals.has(c.id)?' data-capital=""':''}>${seal}</g>`:seal;

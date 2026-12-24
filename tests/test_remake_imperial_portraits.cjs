@@ -21,8 +21,9 @@ function set(date){
 function expect(person,royal){
  const at='/assets/court/rulers/'+(royal?'imperial/':'');
  for(const size of ['roster','library','battle','duel','detail']){
-  const dir=['duel','detail'].includes(size)?at:at+'thumb/';
-  assert(faces.html(person,'君主',{size}).includes('src="'+dir+person+'.webp"'),person+' '+size);
+  const markup=faces.html(person,'君主',{size});
+  assert(markup.includes('src="'+at+person+'.webp"'),person+' '+size);
+  assert.equal(markup.includes('data-face-crop'),!['duel','detail'].includes(size));
  }
  assert.equal(faces.asset(person).path,at+person+'.webp');
 }
@@ -60,8 +61,8 @@ faces.refresh();
 assert(frames[0].innerHTML.includes('/imperial/'));
 assert(!frames[1].innerHTML.includes('/imperial/'));
 assert(faces.failAsset(id,base+'imperial/'+id+'.webp'));
-assert(frames[0].innerHTML.includes('/imperial/thumb/'));
-assert(faces.failAsset(id,base+'imperial/thumb/'+id+'.webp'));
+assert(!frames[0].innerHTML.includes('/imperial/'));
+assert.equal(faces.failAsset(id,base+'imperial/thumb/'+id+'.webp'),false);
 assert(frames.every(el=>el.innerHTML.includes(base+id+'.webp')));
 assert.equal(scans,renders);
 console.log('4 rulers, 5 sizes, '+renders+' dated renders, '+scans+' faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.');

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武将绘像与域外城港 · Map 5.15</title>
+<link href="game/portraits.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{background:#0c201e;color:#f1e4c6;max-width:1510px;margin:auto;padding:28px 4vw 65px;font:16px/1.55 system-ui,sans-serif}h1,h2,b{font-family:STKaiti,KaiTi,serif;letter-spacing:.06em}
+h1{margin:0;font-size:clamp(24px,3.5vw,40px)}p{color:#cabd9c;margin:4px 0 18px}nav,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 0;border-block:1px solid #ae8f55}nav{position:sticky;top:0;background:#0c201ef7;z-index:5}
+button,input{font:inherit;color:inherit;background:#122f2b;padding:6px 14px;border:1px solid #ae8f55;border-radius:3px;cursor:pointer}
+button[aria-pressed=true]{background:#edcd87;color:#22180b}button:disabled{opacity:.4}input{width:min(100%,220px);cursor:text}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(219px,100%),1fr));gap:12px;margin:18px 0}
+article{border:1px solid #506251;background:#17342f;padding:12px;text-align:center;max-width:345px;border-radius:4px}
+section{display:flex;align-items:end;justify-content:center;gap:10px;height:152px;margin-bottom:8px}
+article .portrait-frame{border:1px solid #ba9856}
+article .portrait-detail .portrait-frame{width:140px;height:140px}
+article .portrait-roster .portrait-frame{width:54px;height:54px}
+b{font-size:19px}small{display:block;font-size:12px;color:#c8bc9a;word-break:break-all}
+section>img{width:145px;height:145px;object-fit:contain}article.port section{background:linear-gradient(145deg,#798457,#405e47 55%,#24575f 55%,#164150)}
+article.town section{background:radial-gradient(#7a8657,#395540)}
+#total{margin-left:auto;color:#d6c399}#total,footer{font-variant-numeric:tabular-nums}
+footer{justify-content:center}
+</style>
+<h1>武将绘像与域外城港</h1><p>Map 5.15　左侧为画像，右侧为游戏名册从同一张画像截取的头像。帝服可单独对照。</p>
+<nav><button id="people">武将</button><button id="reigns">帝服</button><button id="icons">城池与港口</button><input type="search" placeholder="姓名或人物编号" aria-label="筛选"><span id="total"></span></nav>
+<main></main><footer><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></footer>
+<script>globalThis.GamePaths={asset:path=>'game'+path}</script>
+<script src="game/court-rulers.js"></script><script src="game/officer-paintings.js"></script><script src="game/portraits.js"></script>
+<script>
+const rows=/*PERSONS*/,rulers=rows.filter(([id])=>/san14-candidate-(0032|0521|0952|0553)$/.test(id));
+const keys='bactria gandhara taxila mathura ganges oasis southern lanka steppe highland taiga yayoi fortress samhan pyu mekong cham islands upland woodland yayoi samhan india lanka pyu mekong islands'.split(' ');
+const art='大夏 犍陀罗 呾叉始罗 秣菟罗 恒河平原 西域绿洲 南印度 狮子国 草原营地 高原聚落 北方林地 弥生聚落 山城 三韩 骠国 湄公河 林邑 南洋群岛 山地寨落 东北林地 倭地津港 三韩海港 印度商港 狮子国港 骠国河港 扶南水埠 南洋栈桥'.split(' ').map((name,i)=>[(i<20?'town-':'port-')+keys[i],name]);
+const q=s=>document.querySelector(s),input=q('input'),size=40;
+let mode=location.hash==='#icons'?'icons':'people',page=0;
+function draw(){
+ const data=mode==='icons'?art:mode==='reigns'?rulers:rows;
+ const filtered=data.filter(row=>row.join(' ').toLowerCase().includes(input.value.trim().toLowerCase()));
+ const max=Math.max(1,Math.ceil(filtered.length/size));
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.id===mode);
+ q('#total').textContent=filtered.length+' 项';q('#page').textContent=(page+1)+' / '+max;
+ q('#prev').disabled=page===0;q('#next').disabled=page>=max-1;
+ q('main').innerHTML=filtered.slice(page*size,(page+1)*size).map(([id,name])=>{
+  const hero=enthroned=>['detail','roster'].map(size=>GamePortraits.html(id,name,{size,enthroned})).join('');
+  const icon=mode==='icons';
+  const image=icon?'<img alt="'+name+'" src="game/assets/regional/'+id+'.webp">':mode==='reigns'?hero(false)+'</section><section>'+hero(true):hero(false);
+  return '<article class="'+(icon?id.split('-')[0]:'hero')+'"><section>'+image+'</section><b>'+name+'</b><small>'+id+'</small></article>';
+ }).join('');
+}
+function reset(){page=0;draw();scrollTo(0,0)}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{mode=b.id;input.value='';history.replaceState(null,'','#'+mode);reset()};
+input.oninput=reset;q('#prev').onclick=()=>{page--;draw();scrollTo(0,0)};q('#next').onclick=()=>{page++;draw();scrollTo(0,0)};
+draw();
+</script></html>

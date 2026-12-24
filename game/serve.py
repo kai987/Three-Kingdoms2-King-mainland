@@ -245,6 +245,29 @@ def playable_catalogs():
             for name in json.loads((HERE / 'data' / group / 'index.json').read_text(encoding='utf-8'))['catalogs']]
 
 
+def regional_art_static_assets():
+    """Publish only the named paintings and regional symbols used by this build."""
+    assets = {'/' + name: (name, 'text/javascript; charset=utf-8')
+              for name in ('officer-paintings.js', 'regional-art.js')}
+    registry = (HERE / 'officer-paintings.js').read_text(encoding='utf-8')
+    portraits = json.loads(registry.split('Object.freeze(', 1)[1].split(');', 1)[0])
+    names = []
+    for key, side in portraits.items():
+        if not re.fullmatch(r'[a-z0-9_-]{1,100}', key) or not isinstance(side, int) or side < 160:
+            raise ValueError('Invalid officer painting')
+        names.append(f'officers/{key}')
+    for kind, keys in (
+            ('town', 'bactria gandhara taxila mathura ganges oasis southern lanka steppe highland taiga '
+                     'yayoi fortress samhan pyu mekong cham islands upland woodland'),
+            ('port', 'yayoi samhan india lanka pyu mekong islands')):
+        names.extend(f'regional/{kind}-{k}' for k in keys.split())
+    for key in names:
+        path = f'assets/{key}.webp'
+        if (HERE / path).is_file() and not (HERE / path).is_symlink():
+            assets['/' + path] = (path, 'image/webp')
+    return assets
+
+
 def court_ruler_static_assets():
     """Publish only the named portraits from the generated client registry."""
     assets = {'/court-rulers.js': ('court-rulers.js', 'text/javascript; charset=utf-8')}
@@ -1202,6 +1225,7 @@ def main():
               '/assets/court-reading.woff2': ('assets/court-reading.woff2', 'font/woff2'),
               '/assets/court-miu.woff': ('assets/court-miu.woff', 'font/woff'),
               '/assets/unifont.woff': ('assets/unifont.woff', 'font/woff')}
+    static.update(regional_art_static_assets())
     static.update(portrait_static_assets())
     static.update(civil_portrait_static_assets())
     static.update(frontier_portrait_static_assets())

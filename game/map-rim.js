@@ -61,7 +61,8 @@
  function layer(t,playable=false){
   const marks=data.markers.map(([id,type,x,y])=>{
    const title=t(...names[id]),w=title.length*3.18+3;
-   const icon=type==='pasture'?'<g transform="scale(.75)">'+tent+'</g>':type==='camp'?
+   const local=root.RegionalArt?.town(chart?.keys[id]);
+   const icon=local?'<use transform="scale(.225)" href="#town-'+local+'"/>':type==='pasture'?'<g transform="scale(.75)">'+tent+'</g>':type==='camp'?
     '<g transform="translate(-2 -1) scale(.65)">'+tent+'</g><g transform="translate(1 .5)">'+tent+'</g>':
     '<use transform="scale(.225)" href="#fort-'+type+'"/>';
    const labelY=id==='59885'||id==='961886'?6:-6;

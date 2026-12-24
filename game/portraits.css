@@ -38,3 +38,9 @@
 body img[src*="/assets/frontier/"],body .dialogue-face img[src*="/assets/frontier/"],
 body .portrait-frame img[src*="/assets/frontier/"]{object-fit:cover;object-position:center;image-rendering:auto}
 body .portrait-frame img[src*="/assets/court/rulers/"]{object-fit:cover;object-position:center;image-rendering:auto}
+
+/* Draw the same square painting in all frames. A compact face is a
+   normalized viewport into it, clipped by the existing portrait frame. */
+body .portrait-frame img[src*="/assets/officers/"],
+body .portrait-frame img[data-face-crop]{object-fit:cover;object-position:center;image-rendering:auto}
+body .portrait-frame img[data-face-crop]{transform-origin:0 0}

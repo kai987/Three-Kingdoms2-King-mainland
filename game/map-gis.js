@@ -241,8 +241,8 @@
     const centre=centres?.get(id)||[xy[0]+offset[0],xy[1]+offset[1]];
     const distance=p=>Math.hypot(p[0]-centre[0],p[1]-centre[1]);
     const [x,y]=distance(bank)<6&&distance(berth)>distance(bank)?berth:bank;
-    const scale=sea ? .076 : .028;
-    icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#quay-'+kind+'" transform="translate('+x+' '+y+') scale('+(berth[0]>bank[0]?-scale:scale)+' '+scale+')"/>');
+    const scale=sea ? .076 : .028,local=globalThis.RegionalArt?.port(k);
+    icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#'+(local?'port-'+local:'quay-'+kind)+'" transform="translate('+x+' '+y+') scale('+(berth[0]>bank[0]?-scale:scale)+' '+scale+')"/>');
    }
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+
     '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-verge" href="#gis-roads"/><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
