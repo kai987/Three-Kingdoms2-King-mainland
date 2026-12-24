@@ -1,0 +1,4 @@
+Apple clang version 21.0.0 (clang-2100.5.3.3)
+Python 3.13.16
+numpy cv2 shapely rasterio 2.2.2 4.13.0 2.1.2 1.4.3
+node sharp vips webp v23.7.0 0.35.6 8.18.8 1.6.0

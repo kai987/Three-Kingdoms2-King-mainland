@@ -1,0 +1,15 @@
+30 openings including all possible works and discoveries. Directed land checks 19756 water checks 16564 unique voyages 324
+Decoded 149 WebPs, 16 px/unit, 29952 x 28800 plus gutters, fort sizes and alpha OK
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

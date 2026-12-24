@@ -1,0 +1,164 @@
+build/m50w/shore.raw: OK
+build/m50w/water.raw: OK
+build/m50w/verge.raw: OK
+build/m50w/marsh.raw: OK
+build/m50w/islet.raw: OK
+build/m50w/raw/eqc-0-0.rgb: OK
+build/m50w/raw/eqc-1-0.rgb: OK
+build/m50w/raw/eqc-2-0.rgb: OK
+build/m50w/raw/eqc-3-0.rgb: OK
+build/m50w/raw/eqc-4-0.rgb: OK
+build/m50w/raw/eqc-5-0.rgb: OK
+build/m50w/raw/eqc-6-0.rgb: OK
+build/m50w/raw/eqc-7-0.rgb: OK
+build/m50w/raw/eqc-8-0.rgb: OK
+build/m50w/raw/eqc-9-0.rgb: OK
+build/m50w/raw/eqc-10-0.rgb: OK
+build/m50w/raw/eqc-11-0.rgb: OK
+build/m50w/raw/eqc-0-1.rgb: OK
+build/m50w/raw/eqc-1-1.rgb: OK
+build/m50w/raw/eqc-2-1.rgb: OK
+build/m50w/raw/eqc-3-1.rgb: OK
+build/m50w/raw/eqc-4-1.rgb: OK
+build/m50w/raw/eqc-5-1.rgb: OK
+build/m50w/raw/eqc-6-1.rgb: OK
+build/m50w/raw/eqc-7-1.rgb: OK
+build/m50w/raw/eqc-8-1.rgb: OK
+build/m50w/raw/eqc-9-1.rgb: OK
+build/m50w/raw/eqc-10-1.rgb: OK
+build/m50w/raw/eqc-11-1.rgb: OK
+build/m50w/raw/eqc-0-2.rgb: OK
+build/m50w/raw/eqc-1-2.rgb: OK
+build/m50w/raw/eqc-2-2.rgb: OK
+build/m50w/raw/eqc-3-2.rgb: OK
+build/m50w/raw/eqc-4-2.rgb: OK
+build/m50w/raw/eqc-5-2.rgb: OK
+build/m50w/raw/eqc-6-2.rgb: OK
+build/m50w/raw/eqc-7-2.rgb: OK
+build/m50w/raw/eqc-8-2.rgb: OK
+build/m50w/raw/eqc-9-2.rgb: OK
+build/m50w/raw/eqc-10-2.rgb: OK
+build/m50w/raw/eqc-11-2.rgb: OK
+build/m50w/raw/eqc-0-3.rgb: OK
+build/m50w/raw/eqc-1-3.rgb: OK
+build/m50w/raw/eqc-2-3.rgb: OK
+build/m50w/raw/eqc-3-3.rgb: OK
+build/m50w/raw/eqc-4-3.rgb: OK
+build/m50w/raw/eqc-5-3.rgb: OK
+build/m50w/raw/eqc-6-3.rgb: OK
+build/m50w/raw/eqc-7-3.rgb: OK
+build/m50w/raw/eqc-8-3.rgb: OK
+build/m50w/raw/eqc-9-3.rgb: OK
+build/m50w/raw/eqc-10-3.rgb: OK
+build/m50w/raw/eqc-11-3.rgb: OK
+build/m50w/raw/eqc-0-4.rgb: OK
+build/m50w/raw/eqc-1-4.rgb: OK
+build/m50w/raw/eqc-2-4.rgb: OK
+build/m50w/raw/eqc-3-4.rgb: OK
+build/m50w/raw/eqc-4-4.rgb: OK
+build/m50w/raw/eqc-5-4.rgb: OK
+build/m50w/raw/eqc-6-4.rgb: OK
+build/m50w/raw/eqc-7-4.rgb: OK
+build/m50w/raw/eqc-8-4.rgb: OK
+build/m50w/raw/eqc-9-4.rgb: OK
+build/m50w/raw/eqc-10-4.rgb: OK
+build/m50w/raw/eqc-11-4.rgb: OK
+build/m50w/raw/eqc-0-5.rgb: OK
+build/m50w/raw/eqc-1-5.rgb: OK
+build/m50w/raw/eqc-2-5.rgb: OK
+build/m50w/raw/eqc-3-5.rgb: OK
+build/m50w/raw/eqc-4-5.rgb: OK
+build/m50w/raw/eqc-5-5.rgb: OK
+build/m50w/raw/eqc-6-5.rgb: OK
+build/m50w/raw/eqc-7-5.rgb: OK
+build/m50w/raw/eqc-8-5.rgb: OK
+build/m50w/raw/eqc-9-5.rgb: OK
+build/m50w/raw/eqc-10-5.rgb: OK
+build/m50w/raw/eqc-11-5.rgb: OK
+build/m50w/raw/eqc-0-6.rgb: OK
+build/m50w/raw/eqc-1-6.rgb: OK
+build/m50w/raw/eqc-2-6.rgb: OK
+build/m50w/raw/eqc-3-6.rgb: OK
+build/m50w/raw/eqc-4-6.rgb: OK
+build/m50w/raw/eqc-5-6.rgb: OK
+build/m50w/raw/eqc-6-6.rgb: OK
+build/m50w/raw/eqc-7-6.rgb: OK
+build/m50w/raw/eqc-8-6.rgb: OK
+build/m50w/raw/eqc-9-6.rgb: OK
+build/m50w/raw/eqc-10-6.rgb: OK
+build/m50w/raw/eqc-11-6.rgb: OK
+build/m50w/raw/eqc-0-7.rgb: OK
+build/m50w/raw/eqc-1-7.rgb: OK
+build/m50w/raw/eqc-2-7.rgb: OK
+build/m50w/raw/eqc-3-7.rgb: OK
+build/m50w/raw/eqc-4-7.rgb: OK
+build/m50w/raw/eqc-5-7.rgb: OK
+build/m50w/raw/eqc-6-7.rgb: OK
+build/m50w/raw/eqc-7-7.rgb: OK
+build/m50w/raw/eqc-8-7.rgb: OK
+build/m50w/raw/eqc-9-7.rgb: OK
+build/m50w/raw/eqc-10-7.rgb: OK
+build/m50w/raw/eqc-11-7.rgb: OK
+build/m50w/raw/eqc-0-8.rgb: OK
+build/m50w/raw/eqc-1-8.rgb: OK
+build/m50w/raw/eqc-2-8.rgb: OK
+build/m50w/raw/eqc-3-8.rgb: OK
+build/m50w/raw/eqc-4-8.rgb: OK
+build/m50w/raw/eqc-5-8.rgb: OK
+build/m50w/raw/eqc-6-8.rgb: OK
+build/m50w/raw/eqc-7-8.rgb: OK
+build/m50w/raw/eqc-8-8.rgb: OK
+build/m50w/raw/eqc-9-8.rgb: OK
+build/m50w/raw/eqc-10-8.rgb: OK
+build/m50w/raw/eqc-11-8.rgb: OK
+build/m50w/raw/eqc-0-9.rgb: OK
+build/m50w/raw/eqc-1-9.rgb: OK
+build/m50w/raw/eqc-2-9.rgb: OK
+build/m50w/raw/eqc-3-9.rgb: OK
+build/m50w/raw/eqc-4-9.rgb: OK
+build/m50w/raw/eqc-5-9.rgb: OK
+build/m50w/raw/eqc-6-9.rgb: OK
+build/m50w/raw/eqc-7-9.rgb: OK
+build/m50w/raw/eqc-8-9.rgb: OK
+build/m50w/raw/eqc-9-9.rgb: OK
+build/m50w/raw/eqc-10-9.rgb: OK
+build/m50w/raw/eqc-11-9.rgb: OK
+build/m50w/raw/eqc-0-10.rgb: OK
+build/m50w/raw/eqc-1-10.rgb: OK
+build/m50w/raw/eqc-2-10.rgb: OK
+build/m50w/raw/eqc-3-10.rgb: OK
+build/m50w/raw/eqc-4-10.rgb: OK
+build/m50w/raw/eqc-5-10.rgb: OK
+build/m50w/raw/eqc-6-10.rgb: OK
+build/m50w/raw/eqc-7-10.rgb: OK
+build/m50w/raw/eqc-8-10.rgb: OK
+build/m50w/raw/eqc-9-10.rgb: OK
+build/m50w/raw/eqc-10-10.rgb: OK
+build/m50w/raw/eqc-11-10.rgb: OK
+build/m50w/raw/eqc-0-11.rgb: OK
+build/m50w/raw/eqc-1-11.rgb: OK
+build/m50w/raw/eqc-2-11.rgb: OK
+build/m50w/raw/eqc-3-11.rgb: OK
+build/m50w/raw/eqc-4-11.rgb: OK
+build/m50w/raw/eqc-5-11.rgb: OK
+build/m50w/raw/eqc-6-11.rgb: OK
+build/m50w/raw/eqc-7-11.rgb: OK
+build/m50w/raw/eqc-8-11.rgb: OK
+build/m50w/raw/eqc-9-11.rgb: OK
+build/m50w/raw/eqc-10-11.rgb: OK
+build/m50w/raw/eqc-11-11.rgb: OK
+30 openings including all possible works and discoveries. Directed land checks 19756 water checks 16564 unique voyages 324
+Decoded 149 WebPs, 16 px/unit, 29952 x 28800 plus gutters, fort sizes and alpha OK
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+Map 3.15 · 60 opening/projection pairs, 569 routes each
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

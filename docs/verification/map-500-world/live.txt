@@ -1,0 +1,23 @@
+Default map /Three-Kingdoms2-King-mainland/assets/map-426/world.webp?v=198ab91e6c78641446fc647abbc3dbc5c84f1afef518eabb8a63b135b1735734
+desktop entry-mobei [848,42,24,["eqc-5-0"]]
+desktop entry-ganges [353,719,24,["eqc-1-4","eqc-2-4","eqc-1-5","eqc-2-5"]]
+desktop entry-jiangling [1066,586,24,["eqc-6-3","eqc-7-3","eqc-6-4","eqc-7-4"]]
+desktop jiangling [1066,586,24,["eqc-6-3","eqc-7-3","eqc-6-4","eqc-7-4"]]
+desktop mobei [848,42,24,["eqc-5-0"]]
+desktop ganges [353,719,24,["eqc-1-4","eqc-2-4","eqc-1-5","eqc-2-5"]]
+desktop coast [1290,430,24,["eqc-7-2","eqc-8-2","eqc-7-3","eqc-8-3"]]
+desktop ridge [580,576,24,["eqc-3-3","eqc-4-3","eqc-3-4","eqc-4-4"]]
+desktop join [1092,600,24,["eqc-6-3","eqc-7-3","eqc-6-4","eqc-7-4"]]
+desktop pan centre 925.59375 448.609375
+desktop 196 cities, pan, zoom, Jiangling hit, identical state and registration
+desktop turn 11 errors []
+touch entry-jiangling [1066,586,24,["eqc-6-3","eqc-7-3","eqc-6-4","eqc-7-4"]]
+touch jiangling [1066,586,24,["eqc-6-3","eqc-7-3","eqc-6-4","eqc-7-4"]]
+touch mobei [848,42,24,["eqc-5-0"]]
+touch ganges [353,719,24,["eqc-1-4","eqc-2-4","eqc-1-5","eqc-2-5"]]
+touch coast [1290,430,24,["eqc-7-2","eqc-8-2","eqc-7-3","eqc-8-3"]]
+touch ridge [580,576,24,["eqc-3-3","eqc-4-3","eqc-3-4","eqc-4-4"]]
+touch join [1092,600,24,["eqc-6-3","eqc-7-3","eqc-6-4","eqc-7-4"]]
+touch pan centre 422 194.6640625
+touch 196 cities, pan, zoom, Jiangling hit, identical state and registration
+touch turn 11 errors []
