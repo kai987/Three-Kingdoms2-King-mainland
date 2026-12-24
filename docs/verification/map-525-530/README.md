@@ -56,3 +56,5 @@ python3 -B game/build_web.py --output build/web
 node "$D/browser.cjs" build/web
 tools/browser-tests/node_modules/.bin/playwright test -c tools/browser-tests/playwright.config.mjs --project=touch-chromium tests/browser_soldier_ui.spec.mjs --grep 'field soldier formations|renders four attack frames'
 ```
+
+修正 2388111e 的命令對話登記。第 51686247998 次驗證及本機重跑都查出網頁多了 strategy 命令、對話清單尚未宣告其回饋模式。見 dialogue-first.txt。軍議以自己的面板和紀要回饋，避免重複彈出對話。node-final.txt 為修正後全部 104 份前端檢查，static-final.jsonl 為重建後的桌面及觸控驗收。touch-final.txt 為拆分後三項實機模擬，均通過。ci-final.txt 額外加入 test_remake_ci_gate，108 項通過。日誌中的 observation 校驗失敗來自刻意竄改臨時樣本、確認驗收閘門拒收的測試。
