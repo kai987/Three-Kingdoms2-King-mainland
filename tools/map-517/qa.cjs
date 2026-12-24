@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const revision=[518,519].includes(Number(process.env.TK2_PORTRAITS))?Number(process.env.TK2_PORTRAITS):517;
+const revision=[518,519,520].includes(Number(process.env.TK2_PORTRAITS))?Number(process.env.TK2_PORTRAITS):517;
 const d='docs/verification/map-'+revision+'/',port=8988+2*(revision-517),host='http://127.0.0.1:'+(port+1)+'/Three-Kingdoms2-King-mainland/';
 const poses=fs.readFileSync('build/m'+revision+'/after.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const rows=fs.readFileSync(d+'selection.jsonl','utf8').trim().split('\n').map(JSON.parse);
@@ -18,7 +18,7 @@ const rows=fs.readFileSync(d+'selection.jsonl','utf8').trim().split('\n').map(JS
   if(revision>=518){
    assert.equal(await page.locator('#matrix button').count(),6);
    assert.equal(parseInt(await page.locator('#count').innerText()),rows.filter(r=>r.key!=='old').length);
-   assert.equal(await page.locator('article strong').first().innerText(),revision===519?'夏侯荣':'诸葛亮');
+   assert.equal(await page.locator('article strong').first().innerText(),revision===520?'黄月英':revision===519?'夏侯荣':'诸葛亮');
   }
   await page.screenshot({path:d+'gallery.jpg',quality:90});
   await page.locator('#grid article').first().click();
@@ -28,15 +28,31 @@ const rows=fs.readFileSync(d+'selection.jsonl','utf8').trim().split('\n').map(JS
   assert.equal(await page.locator('article').count(),4);
   await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
   await page.screenshot({path:d+'royal.jpg',quality:88});
-  if(revision===519){
+  if(revision>=519){
    await page.locator('#scope').selectOption('women');
    assert.equal(parseInt(await page.locator('#count').innerText()),55);
-   assert.equal(await page.locator('article strong').first().innerText(),'蔡琰');
+   assert.equal(await page.locator('article strong').first().innerText(),revision===520?'黄月英':'蔡琰');
    await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
    await page.screenshot({path:d+'women.jpg',quality:90});
+   if(revision===520){
+    await page.locator('#scope').selectOption('pairs');
+    assert.equal(parseInt(await page.locator('#count').innerText()),1475);
+    await page.locator('#next').click();
+    await page.locator('#search').fill('黄月英');
+    assert.deepEqual(await page.locator('article strong').allTextContents(),['黄月英','夏侯氏']);
+    await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
+    await page.screenshot({path:d+'pair.jpg',quality:90});
+    await page.locator('#clear').click();
+    for(const [view,names] of [['nearest',['马岱','张宝']],['womenNear',['甄氏','樊氏']]]){
+     await page.locator('#scope').selectOption(view);
+     assert.deepEqual(await page.locator('.match').first().locator('strong').allTextContents(),names);
+     await page.evaluate(()=>Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()})));
+     await page.screenshot({path:d+view+'.jpg',quality:90});
+    }
+   }
   }
   await page.locator('#scope').selectOption({index:0});
-  await page.locator('#search').fill(revision===519?'夏侯荣':'诸葛亮');
+  await page.locator('#search').fill(revision===520?'黄月英':revision===519?'夏侯荣':'诸葛亮');
   await page.setViewportSize({width:390,height:844});
   await page.locator('#grid article').first().click();
   await page.locator('dialog[open]').waitFor();

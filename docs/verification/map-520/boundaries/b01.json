@@ -1,0 +1,93 @@
+{
+ "key": "b01",
+ "sha": "dc3605c8f041154b5e24cf6efa016193097af9368d877e173b7899fc47e6d1d9",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   34,
+   34
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   58,
+   85
+  ]
+ },
+ "tiles": [
+  {
+   "num": 33,
+   "id": "san14-candidate-0114",
+   "side": 410,
+   "path": "build/m520/tiles/b01-33.webp",
+   "hash": "945951df9e7d8bac1535305e4fa415ad57d0d01c5da48911e49a5d1c43f718ed"
+  },
+  {
+   "num": 42,
+   "id": "san14-candidate-0189",
+   "side": 410,
+   "path": "build/m520/tiles/b01-42.webp",
+   "hash": "99b891d8e975721a9e1f1445cc6dc972d93b94f424069f18179221cbd44103a2"
+  },
+  {
+   "num": 1144,
+   "id": "san14-candidate-0525",
+   "side": 410,
+   "path": "build/m520/tiles/b01-1144.webp",
+   "hash": "f1f8f853824be2fddcd2372856b158736384217656a35552d295d7e4e71bc42a"
+  },
+  {
+   "num": 267,
+   "id": "san14-candidate-0170",
+   "side": 410,
+   "path": "build/m520/tiles/b01-267.webp",
+   "hash": "63d775434fdaa77f6867daff9e97c8dc281a0fbde1bec60c00195373f73326db"
+  },
+  {
+   "num": 440,
+   "id": "san14-candidate-0869",
+   "side": 410,
+   "path": "build/m520/tiles/b01-440.webp",
+   "hash": "e258ed97b7446e749ddc5cf6705f39312366f7446f9c102ed9c69e871fdf960a"
+  },
+  {
+   "num": 465,
+   "id": "san14-candidate-0784",
+   "side": 410,
+   "path": "build/m520/tiles/b01-465.webp",
+   "hash": "84e8989e2467fe72e004f2a933e08d1d9e68a02a115f7385875323afaadd27f7"
+  },
+  {
+   "num": 489,
+   "id": "san14-candidate-0579",
+   "side": 410,
+   "path": "build/m520/tiles/b01-489.webp",
+   "hash": "4f44aad4658fbf0cd2193b2abfb5cd9b6c64e1116d59bded2ed7cdbd85d2c9ee"
+  },
+  {
+   "num": 681,
+   "id": "san14-candidate-0060",
+   "side": 410,
+   "path": "build/m520/tiles/b01-681.webp",
+   "hash": "d8c1ba4c0cc99af40bf0d78f1cc4aabdbd5d66c9a3c02cf35e0418d0433ed72c"
+  },
+  {
+   "num": 600,
+   "id": "san14-candidate-0562",
+   "side": 410,
+   "path": "build/m520/tiles/b01-600.webp",
+   "hash": "5c86d9969066f312ecd914d64d2a80fe35ebf4775129d03f93bcf5bccdf33675"
+  }
+ ]
+}

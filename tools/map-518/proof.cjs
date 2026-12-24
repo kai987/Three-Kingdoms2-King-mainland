@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {chromium} = require('../browser-tests/node_modules/playwright');
-const revision = process.env.TK2_PORTRAITS === '519' ? 519 : 518;
+const revision = ['519','520'].includes(process.env.TK2_PORTRAITS) ? Number(process.env.TK2_PORTRAITS) : 518;
 const d = 'docs/verification/map-' + revision + '/';
 const records = name => fs.readFileSync(d + name + '.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const base = records('baseline');

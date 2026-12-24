@@ -1,12 +1,14 @@
 """Use aperture and smile blendshapes as visual review cues, not emotion labels."""
 import json,sys
 from pathlib import Path
+import os
+revision = 520 if os.getenv("TK2_PORTRAITS") == "520" else 519
 import cv2,numpy as np
 sys.modules['tensorflow']=None
 import mediapipe as mp
 from mediapipe.tasks.python import vision
-d=Path('docs/verification/map-519')
-b=Path('build/m519')
+d=Path(f'docs/verification/map-{revision}')
+b=Path(f'build/m{revision}')
 cv2.setNumThreads(1)
 opts=vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(b/'model.task')),num_faces=1,min_face_detection_confidence=.35,min_face_presence_confidence=.32,output_face_blendshapes=True)
 base=list(map(json.loads,(d/'baseline.jsonl').read_text().splitlines()))

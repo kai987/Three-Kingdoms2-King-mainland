@@ -1,6 +1,6 @@
 // Assemble a reference sheet for the art tool. No game file is written.
 const sharp=require('sharp'),fs=require('fs');
-const revision=[518,519].includes(Number(process.env.TK2_PORTRAITS))?Number(process.env.TK2_PORTRAITS):517;
+const revision=[518,519,520].includes(Number(process.env.TK2_PORTRAITS))?Number(process.env.TK2_PORTRAITS):517;
 const d='docs/verification/map-'+revision+'/', b='build/m'+revision+'/';
 const base=fs.readFileSync(d+'baseline.jsonl','utf8').trim().split('\n').map(JSON.parse);
 const plan=JSON.parse(fs.readFileSync(d+'sheets.json'));

@@ -1,0 +1,93 @@
+{
+ "key": "b02",
+ "sha": "9658847b72f4994342bf6cfd6ee5f513ffc784bb8034f47b07e58ac980f09f3e",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   44,
+   48
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   56,
+   49
+  ]
+ },
+ "tiles": [
+  {
+   "num": 240,
+   "id": "san14-candidate-0301",
+   "side": 410,
+   "path": "build/m520/tiles/b02-240.webp",
+   "hash": "6b44c061b7ef0eeff5f93b8ba0fc7d23a1bf02a7ac208c32a97b5a0efc773536"
+  },
+  {
+   "num": 353,
+   "id": "san14-candidate-0951",
+   "side": 410,
+   "path": "build/m520/tiles/b02-353.webp",
+   "hash": "6cf059db3cb085eddd053be9f8d1c7dd9ae3803537b05b8a76db90dfdac80f3a"
+  },
+  {
+   "num": 424,
+   "id": "san14-candidate-0911",
+   "side": 410,
+   "path": "build/m520/tiles/b02-424.webp",
+   "hash": "1b711bcb915a261ebf8b21ab8d495c7e07a7a277cb408b1cdaa74277cfa37e6b"
+  },
+  {
+   "num": 519,
+   "id": "san14-candidate-0806",
+   "side": 410,
+   "path": "build/m520/tiles/b02-519.webp",
+   "hash": "0c39b0e495a21013ff801311daa80440868e2472f62681a61cf83e5d8e2b539b"
+  },
+  {
+   "num": 710,
+   "id": "san14-candidate-0773",
+   "side": 410,
+   "path": "build/m520/tiles/b02-710.webp",
+   "hash": "3d1e60117d377ead43b75aef7198827717f33e66daa0965c147958054967ccbf"
+  },
+  {
+   "num": 781,
+   "id": "san14-candidate-0583",
+   "side": 410,
+   "path": "build/m520/tiles/b02-781.webp",
+   "hash": "a79e60d321287f426529f2ed6f06c72186e929d10c74f6ca2ec301286a46c4ec"
+  },
+  {
+   "num": 873,
+   "id": "san14-candidate-0918",
+   "side": 410,
+   "path": "build/m520/tiles/b02-873.webp",
+   "hash": "c07a7e40082a61f5a9bfaa92f919d8b764803ccb29889c30a2f31b25c51a4ba1"
+  },
+  {
+   "num": 927,
+   "id": "san14-candidate-0848",
+   "side": 410,
+   "path": "build/m520/tiles/b02-927.webp",
+   "hash": "5fe1ac9c82b352eea1e5126d8563681d75e9beec8845d268d6fe8230648a5b67"
+  },
+  {
+   "num": 933,
+   "id": "san14-candidate-0418",
+   "side": 410,
+   "path": "build/m520/tiles/b02-933.webp",
+   "hash": "e35451297d8f07238887230ad059162729e61ce5462e602efec18c5164ade2c6"
+  }
+ ]
+}

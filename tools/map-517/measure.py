@@ -7,7 +7,7 @@ sys.modules["tensorflow"]=None  # Do not import optional training libraries duri
 import mediapipe as mp
 from mediapipe.tasks.python import vision
 import os
-revision=int(os.environ['TK2_PORTRAITS']) if os.getenv('TK2_PORTRAITS') in {'518','519'} else 517
+revision=int(os.environ['TK2_PORTRAITS']) if os.getenv('TK2_PORTRAITS') in {'518','519','520'} else 517
 b=Path(f'build/m{revision}')
 opts=vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(b/'model.task')),num_faces=1,min_face_detection_confidence=.35,min_face_presence_confidence=.32,output_facial_transformation_matrixes=True)
 detector=vision.FaceLandmarker.create_from_options(opts)
@@ -60,7 +60,7 @@ try:
   for key in json.loads((d/'sheets.json').read_text()):
    path=b/'meta'/(key+'.json')
    dest=b/'measured'/(key+'.jsonl')
-   if revision==519 and (not path.exists() or dest.exists() and dest.stat().st_mtime>path.stat().st_mtime):continue
+   if revision>=519 and (not path.exists() or dest.exists() and dest.stat().st_mtime>path.stat().st_mtime):continue
    meta=json.loads(path.read_text())
    run(b/'measured'/(key+'.jsonl'),meta['tiles'])
  else:raise SystemExit('usage: measure.py [before|after]')

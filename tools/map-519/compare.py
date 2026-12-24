@@ -2,12 +2,14 @@
 import json
 import hashlib
 from pathlib import Path
+import os
+revision = 520 if os.getenv("TK2_PORTRAITS") == "520" else 519
 import sys
 import numpy as np
 import cv2
-b=Path('build/m519')
-d=Path('docs/verification/map-519')
-base=d.parent/'map-518'
+b=Path(f'build/m{revision}')
+d=Path(f'docs/verification/map-{revision}')
+base=d.parent/f'map-{revision-1}'
 def records(path):
     return list(map(json.loads,path.read_text().splitlines()))
 src=records(base/'baseline.jsonl')
@@ -17,6 +19,7 @@ cv2.setNumThreads(1)
 net=cv2.FaceRecognizerSF.create(str(model),'')
 def descriptor(path,row):
     assert hashlib.sha256(path.read_bytes()).hexdigest()==row['sha']
+    if not any(row['pose']):return np.zeros(128,dtype='float32')
     img=cv2.imread(str(path))
     coords=np.mean([v for v in row['pose'] if v],axis=0)
     # Approximate eye centres from the measured outer corners.
