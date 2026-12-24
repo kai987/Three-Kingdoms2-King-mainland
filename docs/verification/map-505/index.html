@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>津港与舟师 · Map 5.05</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b201e;color:#f2e7c4;font:16px/1.6 "Songti SC","Noto Serif SC",serif}main{max-width:1120px;margin:auto;padding:clamp(18px,4vw,54px) 5vw 42px}header,nav,.caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}nav{justify-content:flex-start;gap:18px}a{color:#e5c078;text-decoration:none;border-bottom:1px solid #816743}a:hover,a:focus{color:white}h1,h2{margin:0;font-weight:600;letter-spacing:.1em}h1{font-size:clamp(26px,4vw,44px)}h2{font-size:22px;margin:30px 0 12px}p{margin:6px 0 18px;color:#c1d1c4}small{color:#e5c078;font:13px/1.6 system-ui;letter-spacing:.12em}.chart{color:#193733;background:linear-gradient(117deg,#ede3c7,#fbf0d2);border-top:3px double #af8742;border-bottom:3px double #af8742;margin:24px 0;padding:24px 0 13px}.line{display:grid;grid-template-columns:repeat(4,1fr);align-items:end}.piers{grid-template-columns:repeat(3,1fr);padding:0 10%;margin-top:12px}figure{margin:0;min-width:0}.chart figure{text-align:center}.chart img{display:block;width:calc(var(--width)*9%);margin:0 auto 9px}.chart figcaption{border-top:1px solid #ba9b62;padding:6px 0;font-size:clamp(13px,1.5vw,17px);font-weight:600}.chart span{display:block;font:13px/1.5 system-ui;color:#675638}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair img,.wide img{display:block;width:100%;height:auto}.pair a,.wide a{border:1px solid #80653a;display:block}.pair figcaption,.wide figcaption{margin:6px 0 18px;color:#dbccaa}.wide+.pair{margin-top:12px}footer{border-top:1px solid #76613e;margin-top:28px;padding-top:18px} @media(max-width:680px){.pair{grid-template-columns:1fr;gap:0}.line:not(.piers){grid-template-columns:1fr 1fr;row-gap:8px}.piers{padding:0}.chart img{width:calc(var(--width)*7.5%)}.chart .piers img{width:calc(var(--width)*11.25%)}}
+</style>
+<main>
+<header><div><small>三国志 · 大陆战役　/　MAP 5.05</small><h1>津港与舟师</h1></div>
+<nav><a href="http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/?map5=jiangxia#red-fleet">江夏津渡</a>
+<a href="http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/?map5=yiling#red-fleet">内河水军</a>
+<a href="http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/?map5=donglai#red-fleet">东莱外海</a></nav></header>
+<section class="chart" aria-label="七种图标，按地图单位等比展示">
+<div class="line">
+<figure style="--width:4.8"><img alt="" src="../../../game/assets/map-river-boat.webp"><figcaption>内河货船<span>4.8</span></figcaption></figure>
+<figure style="--width:6.2"><img alt="" src="../../../game/assets/map-river-guard.webp"><figcaption>内河战船<span>6.2</span></figcaption></figure>
+<figure style="--width:8"><img alt="" src="../../../game/assets/map-sea-junk.webp"><figcaption>海上货船<span>8.0</span></figcaption></figure>
+<figure style="--width:10.4"><img alt="" src="../../../game/assets/map-sea-tower.webp"><figcaption>海上战船<span>10.4</span></figcaption></figure>
+</div>
+<div class="line piers">
+<figure style="--width:1.7"><img alt="" src="../../../game/assets/map-quay-ferry.webp"><figcaption>津口<span>1.7</span></figcaption></figure>
+<figure style="--width:5.1"><img alt="" src="../../../game/assets/map-quay-river.webp"><figcaption>内河港<span>5.1</span></figcaption></figure>
+<figure style="--width:7.6"><img alt="" src="../../../game/assets/map-quay-sea.webp"><figcaption>海港<span>7.6</span></figcaption></figure>
+</div></section>
+<p>数字是图标的宽度，单位与地图一致。战船用赤帆，货船用浅帆。同型船在短航段和长航段的尺寸一致。</p>
+<h2>江夏两岸</h2>
+<figure class="wide"><a href="shots/desktop-jiangxia.jpg"><img src="shots/desktop-jiangxia.jpg" alt="江夏附近的内河港、津口和两岸道路"></a><figcaption>虚线连接两岸津口，港楼位于进城道路的水边一端。点击截图可查看原图。</figcaption></figure>
+<div class="pair" id="coast"></div>
+<h2>剧本与封面</h2>
+<p>选择《锦马超飞翔》后预选马超。封面每六秒轮换一幅，开启减少动态效果时直接换画。</p>
+<div class="pair" id="cast"></div>
+<h2>菜单的两种状态</h2>
+<div class="pair" id="controls"></div>
+<footer><nav><a href="http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/#red-fleet">打开赤壁封面</a><a href="http://127.0.0.1:8976/Three-Kingdoms2-King-mainland/#if">打开假想剧本封面</a></nav></footer>
+</main>
+<script>
+for(const [group,items] of Object.entries({
+ coast:[['desktop-guard-river','长江 · 赤帆桨船'],['desktop-guard-sea','东莱 · 楼船与货船'],['desktop-luan','右北平 · 港口与两岸津口'],['touch-jiangxia','江夏 · 横屏触控模拟']],
+ cast:[['desktop-ma','212 年 · 马超'],['desktop-third','第三幅 · 志在千里']],
+ controls:[['desktop-normal','普通 · 金色竹简'],['desktop-hover','选中 · 深墨竹简'],['touch-normal','横屏 · 普通'],['touch-hover','横屏 · 选中']]
+})){
+ for(const [file,label] of items){
+  const figure=document.createElement('figure'),a=document.createElement('a'),img=new Image(),cap=document.createElement('figcaption');
+  a.href=img.src='shots/'+file+'.jpg';img.alt=cap.textContent=label;
+  a.append(img);figure.append(a,cap);document.getElementById(group).append(figure);
+ }
+}
+</script></html>

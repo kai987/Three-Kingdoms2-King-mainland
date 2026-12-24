@@ -151,3 +151,6 @@
 .history-slide.leaving{animation:history-return 1.5s linear both}
 @keyframes history-dissolve{from{opacity:0}to{opacity:1}}
 @keyframes history-return{to{opacity:0}}
+
+/* The slideshow still advances without a dissolve in reduced-motion mode. */
+#game-loading-cover[data-motion=still] .history-slide{animation:none}

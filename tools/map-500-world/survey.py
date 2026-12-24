@@ -149,8 +149,8 @@ def roads(data,wet):
     revised = north_bank(data)
     before = sum(f for r in original()["roads"] for f,_ in r[2])
     after = 0
-    # Only invariant roads can clear the shared atlas. The SVG road-underlay
-    # already follows the active seat, opened canal and visible port in each era.
+    # Keep the invariant survey mask for the 5.04 geometry regression only.
+    # 5.05 draws every road edge from the visible SVG centreline at runtime.
     common = set.intersection(*(set(epoch["roads"]) for epoch in data["dates"].values()))
     permanent = {i for i in common if not data["roads"][i][3]}
     print("Fixed road beds",len(permanent),"scenario/port beds",len(data["roads"])-len(permanent))

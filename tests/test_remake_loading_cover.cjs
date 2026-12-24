@@ -62,8 +62,8 @@ for(const language of ['zh-Hant','ja']){
  assert.match(classNode(fixture({hash:'#red-fleet',language,paths:true,dpr:1}),'cover-painting').src,/assets\/court\/red-cliffs\.webp$/);
  assert.match(classNode(linked,'loading-cover-scenario').textContent,/周瑜/);
  linked.window.GameLoadingCover.setScenarios([{id:'mainland208-10'}],(...pair)=>picks.push(pair));
- linked.window.setTimeout=()=>assert.fail('A pinned menu must not rotate');
- linked.control('begin');linked.mutate();linked.changeMotion(false);
+ let firstTick;linked.window.setTimeout=(fn,ms)=>{assert.equal(ms,6000);firstTick=fn;};
+ linked.control('begin');linked.mutate();linked.changeMotion(false);assert.equal(typeof firstTick,'function');
  painting.onerror();
  assert.match(painting.src,/assets\/loading\/red-fleet\.webp$/);
  linked.node('game-loading-start').onclick();
@@ -155,7 +155,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  assert.equal(api.historicalArt({id:'mainland../184-02'}),null);
  assert.equal(api.historicalArt(late,true),'/nested/assets/loading/history/4k/211-07-tongguan.webp');
  api.setScenarios([late,imaginary,early,{id:'mainland207-09',title:'三顧茅廬'}]);f.changeMotion(false);assert.equal(pictures.length,0);
- tick(4500);assert.equal(pictures[0].src,'/nested/assets/loading/history/184-02.webp');
+ tick(6000);assert.equal(pictures[0].src,'/nested/assets/loading/history/184-02.webp');
  pictures[0].onerror();tick(6000);
  for(const key of ['changshe','guangzong','197-07','winter-beacon']){
   const skipped=pictures.pop();
@@ -178,10 +178,19 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中対');
  tick(6000);
  assert.equal(pictures[3].src,'/nested/assets/loading/history/211-07-tongguan.webp');
- f.changeMotion(true);pictures[3].onload();assert.equal(timers.size,0,'Late artwork cannot resume a stopped carousel');
- f.changeMotion(false);tick(4500);
+ f.changeMotion(true);pictures[3].onload();assert.equal(timers.size,1,'Reduced motion keeps a single six-second clock');
+ assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中対');
+ f.changeMotion(false);tick(6000);
  f.node('cover-switch').onclick();pictures[4].onload();assert.equal(timers.size,0);
  f.node('cover-switch').onclick();assert.equal(timers.size,1);
+ // Do not let a stalled or background download overwrite a newer frame.
+ tick(6000);const slow=pictures.at(-1);
+ tick(6000);const fresh=pictures.at(-1);
+ assert.notEqual(slow.src,fresh.src);
+ fresh.onload();const displayed=classNode(f,'loading-cover-scenario').textContent;
+ slow.onload();assert.equal(classNode(f,'loading-cover-scenario').textContent,displayed);
+ f.document.hidden=true;f.emit('visibilitychange');assert.equal(timers.size,0);
+ f.document.hidden=false;f.emit('visibilitychange');assert.equal(timers.size,1);
  f.control('begin');f.mutate();f.node('game-loading-start').onclick();assert.equal(timers.size,0);
 }
 
@@ -211,7 +220,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  for(const [i,key] of expected.entries()){
   assert.equal(queue.length,1);
   const {fn,ms}=queue.shift();
-  assert.equal(ms,i?6000:4500);
+  assert.equal(ms,6000);
   fn();
   assert.equal(frames.length,i+1,'Only one preview requested at a time');
   const tiered=['river-dusk','spring-town','winter-beacon','red-fleet'].includes(key);

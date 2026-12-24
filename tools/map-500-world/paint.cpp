@@ -34,7 +34,6 @@ const auto slope=field<uint16_t>("build/m426/slope.raw");
 const auto shape=field<U8>("build/m426/form.raw");
 const auto sun=field<U8>("build/m426/shade.raw");
 const auto shore=field<int16_t>(out+"shore.raw");
-const auto verge=field<U8>(out+"verge.raw");
 const auto marsh=field<U8>(out+"marsh.raw");
 const auto islet=field<U8>(out+"islet.raw");
 constexpr int GW=W/8,GH=H/8;
@@ -325,35 +324,15 @@ inline RGB landscape(int x,int y,float *allocation=nullptr){
         // Compensate the loss of local contrast at transitions.
         land=land*1.044f+(-5.f);
         rgb=land+RGB{tint+13*w,tint+2*w,tint*.86f-7*w};
-        // Riparian belts expand in sheltered valleys. Steeper walls expose
-        // their outcrops; a road or landing always takes precedence over trees.
-        float edge=g.get(verge)*.25f;
+        // Only relief and the bank define riparian vegetation. Road beds,
+        // verges and surfaces share the visible scenario path in map-gis.js.
         float soil=unit(1-.81f*dry-alpine);
         float gap=unit(.62f+pp*.88f+v*.85f+a*.36f);
-        float open=ramp(6,17,edge+b*4);
         if(depth<0&&depth>-98&&soil>0){
             float outer=34+v*29+pp*31+a*12+b*7-rough*.025f;
             float green=ramp(max(outer,12.f),4,-depth)*ramp(0,7,-depth+2*a)
-                        *open*soil*gap*ramp(488,105,rough)*(1-pool);
+                        *soil*gap*ramp(488,105,rough)*(1-pool);
             if(green>0)rgb=join(rgb,paint(WILLOW)+tint,green*.91f);
-        }
-        if(edge<43&&depth<0){
-            // Clear the crown, then break the shoulder with low grass,
-            // shrubs, facets of scree and the cast shade of nearby trees.
-            float cover=unit(.5f+.8f*pp+.55f*v-.43f*a);
-            float hedge=open*ramp(39,13,edge-6*v-6*a)*soil*cover*
-                        ramp(0,14,-depth)*ramp(465,110,rough);
-            if(hedge>0)rgb=mix(rgb,paint(WILLOW)+tint,hedge*.75f);
-            float gravel=ramp(40,310,rough);
-            float width=13+v*6+a*4+b*4+pp*4+3*gravel;
-            float shoulder=ramp(max(7.f,width),2,edge);
-            float shadow=ramp(22,7,edge)*ramp(2,9,edge)*cover*soil;
-            rgb=rgb*(1-.18f*shadow);
-            RGB low=mix(RGB{147,137,69},RGB{186,151,90},bare);
-            low=mix(low,RGB{147,129,95},.7f*gravel)+tint+21*a+17*b+23*grain;
-            float sunlit=unit((land.g-72)/95);
-            low=low*(.79f+.23f*sunlit);
-            rgb=mix(rgb,low,shoulder*(.50f+.38f*(1-sunlit)));
         }
     }
     RGB ground=rgb;

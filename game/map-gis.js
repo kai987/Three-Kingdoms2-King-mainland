@@ -19,6 +19,8 @@
   ['passes',{x:416,y:433,zoom:24}],
   ['campa',{x:395,y:737,zoom:24}],
   ['jiangxia',{x:1102.658,y:575,zoom:24}],
+  ['donglai',{x:1303.51,y:370.41,zoom:24}],
+  ['yiling',{x:945.7,y:580.31,zoom:24}],
   ['luan',{x:1213,y:305,zoom:24}],
   ['ziwu',{x:932,y:497,zoom:24}]
  ]).get(query.get('map5'))||(mode==='426'?{x:1044.815,y:588.003,zoom:18}:null);
@@ -136,7 +138,7 @@
    return lastLayer=Object.freeze(layer);
   }
   function buildLayer(activeIds,routes,discoveredIds,symbols){
-   const land=[],spans=new Map(),piers=[],lanes=new Map(),used=new Set();
+   const land=[],spans=new Map(),landings=new Map(),piers=[],lanes=new Map(),used=new Set();
    for(const r of routes){
     if(!activeIds.has(r.from)||!activeIds.has(r.to))continue;
     const v=voyageIndex.get(r.id)||voyageIndex.get('historical_canal_'+r.canal)||
@@ -154,10 +156,22 @@
    }
    function crossing(ps){
     const a=ps[0],b=ps.at(-1),key=[String(a),String(b)].sort().join(':');
-    const bridge=Math.hypot(a[0]-b[0],a[1]-b[1])<1.1;
-    spans.set(key,bridge?'<path data-short-crossing="" stroke="#957049" stroke-width=".76" d="'+line(ps)+'"/>':
-     '<path data-ferry="" stroke="#f0d49a" stroke-dasharray=".4 .58" stroke-width=".26" d="'+line(ps)+'"/>'+
-     [a,b].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r=".38" stroke="#624728" stroke-width=".13" fill="#e9c48d"/>').join(''));
+    if(spans.has(key))return;
+    const distance=Math.hypot(a[0]-b[0],a[1]-b[1]);
+    if(distance<1.1){
+     spans.set(key,'<path data-short-crossing="" stroke="#957049" stroke-width=".76" d="'+line(ps)+'"/>');
+     return;
+    }
+    spans.set(key,'<path data-ferry="" stroke="#f0d49a" stroke-dasharray=".4 .58" stroke-width=".26" d="'+line(ps)+'"/>');
+    // Keep the dashed water span at its exact GIS endpoints. Set the pier's
+    // timber deck just inside the land side, facing the opposite bank.
+    for(const [bank,other] of [[a,b],[b,a]]){
+     const dx=(bank[0]-other[0])/distance,dy=(bank[1]-other[1])/distance;
+     const x=bank[0]+dx*.48,y=bank[1]+dy*.48;
+     const token=bank.join(',');
+     if(!landings.has(token))landings.set(token,
+      `<use data-ferry-bank="${token}" href="#quay-ferry" transform="translate(${x} ${y}) scale(${dx<0?-.017:.017} .017)"/>`);
+    }
    }
    for(const {a,b,parts,pier} of roads){
     if(!activeIds.has(a)||!(pier.length?used.has(b):activeIds.has(b)))continue;
@@ -173,14 +187,14 @@
     const id=k.split('@')[0],xy=positions[id],offset=e.sites[id]?.[3]?.normal||[0,0];
     const distance=p=>Math.hypot(p[0]-xy[0]-offset[0],p[1]-xy[1]-offset[1]);
     const [x,y]=distance(bank)<6&&distance(berth)>distance(bank)?berth:bank;
-    const scale=Math.min(sea?.089:.064,Math.max(.032,distance(bank)*.006));
-    icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#quay-'+kind+'" transform="translate('+x+' '+y+') scale('+scale+')"/>');
+    const scale=sea?.076:.051;
+    icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#quay-'+kind+'" transform="translate('+x+' '+y+') scale('+(berth[0]>bank[0]?-scale:scale)+' '+scale+')"/>');
    }
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+
-    '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
+    '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-verge" href="#gis-roads"/><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
     '<g fill="none" pointer-events="none">'+[...lanes.values()].join('')+'</g>';
    return {lines,spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
-    icons:'<g id="harbours" pointer-events="none">'+symbols+icons.join('')+'</g>'};
+    icons:'<g id="harbours" pointer-events="none">'+symbols+[...landings.values()].join('')+icons.join('')+'</g>'};
   }
   const gis={scene,expanded,segments,journey,inland:(id,tier)=>e.sites[id]?.[3]?.[tier],focus,
    channel:id=>data.works[id]?.[2].map(k=>line(data.paths[k][1])).join('')};

@@ -135,7 +135,7 @@ body #notice.error:not(:empty){color:#871c14}
 #title-credits{--x:100%;--y:100%;--symbol:100%}
 
 #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
-#game-loading-cover #title-actions button:is(:hover,:focus-visible),
+#game-loading-cover #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]),
 body #inspector.setup-menu>.actions #begin,body #inspector #end-turn,body #inspector .city-command-tabs button[aria-selected=true]{
  background:var(--leaf);color:#201605;border:1px solid #e4bf72;outline:1px solid #5d3914;outline-offset:-4px;
  box-shadow:inset 0 0 8px #75431980,0 2px 7px #0004;text-shadow:0 1px #f7e2ac
@@ -679,8 +679,12 @@ html:lang(ja) .map-city-name{font-family:var(--ui)}
  background:url("assets/controls/finial.webp") center / 100% 100% no-repeat;
  mask-image:linear-gradient(90deg,transparent,#000 14% 82%,transparent)
 }
-#game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible)::before{
- filter:sepia(.9) brightness(.45)
+#game-loading-cover[data-cover=river] #title-actions button::before{
+ aspect-ratio:66/54;filter:none;
+ background:url("assets/controls/emblems-normal.svg") var(--symbol,0%) center/500% 100% no-repeat
+}
+#game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true])::before{
+ background-image:url("assets/controls/emblems-selected.svg");filter:none
 }
 #game-loading-cover[data-cover=river] #title-actions button:disabled{opacity:.56}
 
@@ -827,9 +831,7 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
   height:clamp(50px,8.88vh,100px);letter-spacing:.25em;padding-left:1.52em;
   font-size:clamp(22px,min(2.1vw,4.1vh),42px)
  }
- #game-loading-cover[data-cover=river] #title-actions button::before{left:8.46%;width:16.42%;aspect-ratio:66/54;filter:none;
-  background:url("assets/controls/emblems.webp") var(--symbol,0%) center/500% 100% no-repeat;
-  mask-image:radial-gradient(ellipse,#000 60%,transparent 78%)}
+ #game-loading-cover[data-cover=river] #title-actions button::before{left:8.46%;width:16.42%}
  #game-loading-cover[data-cover=river]::before{
   background:linear-gradient(90deg,#001311 0%,#011714f2 14%,#021715d9 24%,#031b1933 38%,transparent 52%),linear-gradient(0deg,#050e0fd9,transparent 18%)
  }
@@ -1154,13 +1156,13 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   content:"";flex:none;margin-inline:-.17em;height:1.12em;width:1px;background:#ceae68
  }
  body #game-loading-cover[data-cover=river] #game-loading-start,
- body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible){
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]){
   --plate:url("assets/controls/main-selected.svg")
  }
  body #inspector.setup-menu>.actions #begin{--plate:url("assets/controls/start-selected.svg");--foil:none;--plate-ink:#100d05}
  body #inspector #city-command-footer #end-turn{--plate:url("assets/controls/turn-selected.svg")}
  body #game-loading-cover[data-cover=river] #game-loading-start:not([hidden]),
- body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible),
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]),
  body #inspector.setup-menu>.actions #begin:not([hidden]),
  body #inspector #city-command-footer #end-turn:not([hidden]){
   border-image:none;border-color:transparent;border-radius:0;
@@ -1176,7 +1178,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
   border-image:var(--plate) 36 42 / 18px 21px;
   background:var(--court-gilt)
  }
- body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible){
+ body #game-loading-cover[data-cover=river] #title-actions button:enabled:is(:hover,:focus-visible,:active,[aria-pressed=true]){
   border-width:0
  }
  body #game-loading-cover[data-cover=river] #game-loading-start::before{
@@ -1550,3 +1552,13 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #world-map[data-port-review] :is(#map-names,#realm-areas,#realm-marks,.fort-standard,.land-impacts){opacity:0;pointer-events:none}
 #delta-notes text{font-family:var(--ui);font-weight:600;stroke:none}
 #delta-notes>g>g{transform-box:fill-box;transform-origin:center;scale:var(--pin-size,1)}
+
+/* The brush at each road edge follows the same path and the same layer
+   switches as the travelled surface. No trace survives a hidden route. */
+#world-map .road-verge,#world-map [data-ferry-bank]{display:none}
+#stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-gis][data-range=local]:not([data-districts]) .road-verge{
+ display:inline;stroke:#c39b58;stroke-width:8;opacity:.21
+}
+#world-map[data-range=local] #harbours [data-ferry-bank]{display:inline}
+#stage[data-network=true] #world-map[data-layers-off~="land"] #harbours [data-ferry-bank]{display:none}
+#harbours,#merchant-shipping{image-rendering:auto}

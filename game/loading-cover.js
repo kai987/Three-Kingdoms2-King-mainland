@@ -119,56 +119,85 @@
  // identical, so loading it never resets or replays the current scene.
  const standard=paintings({id:'mainland184-02'}).sort(byDate);
  const alternateOnly=root.location?.hash==='#if';
- const initial=alternateOnly?Array.from(alternate.keys(),id=>paintings({id})[0]):standard;
  // A direct link to the illustrated Chibi menu uses the same opening and
  // faction mapping as its carousel entry. Leave normal chronology untouched.
  const pinned=root.location?.hash==='#red-fleet'
   ?paintings({id:'mainland208-10'}).find(row=>row.key==='red-fleet'):null;
- const first=pinned??initial[0];
+ // A deep link chooses the first painting, not a frozen cover.
+ const initial=alternateOnly?Array.from(alternate.keys(),id=>paintings({id})[0]):
+  pinned?[pinned,...standard]:standard;
+ const first=initial[0];
+ const alternateLead=id=>alternate.get(id)?.[2];
  let scenes=initial,currentScene=null,pendingImage,sceneTimer,chooseOpening;
  function setScenarios(rows,choose){
   chooseOpening=choose;
-  if(!alternateOnly&&scenes===initial&&rows.length)scenes=initial.concat(rows.filter(row=>row.id!=='mainland184-02').flatMap(paintings)).sort(byDate);
+  if(alternateOnly||scenes!==initial||!rows.length)return;
+  const timeline=standard.concat(rows.filter(row=>row.id!=='mainland184-02').flatMap(paintings)).sort(byDate);
+  const i=pinned?timeline.findIndex(row=>row.key===pinned.key):-1;
+  scenes=i<0?timeline:[pinned,...timeline.slice(i+1),...timeline.slice(0,i)];
+  if(pinned&&!currentScene&&!pendingImage)warm(scenes[1]);
+ }
+ const duration=6000;
+ function warm(row){
+  if(row&&root.Image&&!classic&&!dismissed&&!doc.hidden&&!root.navigator?.connection?.saveData){
+   const img=new root.Image();
+   img.fetchPriority='low';
+   loadPainting(img,row);
+  }
+ }
+ function schedule(index){
+  if(!cover||dismissed||classic||doc.hidden)return;
+  warm(scenes[index]);
+  sceneTimer=root.setTimeout?.(()=>advanceScene(index),duration);
+ }
+ function retire(node){
+  if(!node)return;
+  if(motion?.matches)node.remove();
+  else{
+   node.classList.add('leaving');
+   node.onanimationend=()=>node.remove();
+  }
  }
  function restartScenes(){
   root.clearTimeout?.(sceneTimer);
   pendingImage=null;currentScene=null;
   if(!cover)return;
   cover.querySelectorAll?.('.history-slide').forEach(node=>node.remove());
-  if(!pinned&&!dismissed&&!classic&&!motion?.matches&&!doc.hidden){
-   sceneTimer=root.setTimeout?.(()=>advanceScene(1),4500);
-  }
+  schedule(1);
   render();
  }
  function advanceScene(index){
+  if(dismissed||classic||doc.hidden)return;
+  // The clock runs independently of network latency. A late request must
+  // never replace a newer painting or change the selection behind Start.
+  pendingImage=null;
   const previous=cover.querySelector('.history-slide');
   if(index>=scenes.length){
-   currentScene=null;render();
-   if(previous){previous.classList.add('leaving');previous.onanimationend=()=>previous.remove();}
-   sceneTimer=root.setTimeout(()=>advanceScene(1),6000);
+   currentScene=null;render();retire(previous);schedule(1);
    return;
   }
   const row=scenes[index],node=element('img','cover-painting history-slide');
-  pendingImage=node;node.alt='';node.draggable=false;node.fetchPriority='low';
-  const next=()=>{sceneTimer=root.setTimeout(()=>advanceScene(index+1),6000);};
+  pendingImage=node;node.alt='';node.draggable=false;
   node.onload=()=>{
    if(node!==pendingImage)return;
-   node.onanimationend=()=>{previous?.remove();node.onanimationend=null;};
+   pendingImage=null;
+   if(motion?.matches)previous?.remove();
+   else node.onanimationend=()=>{previous?.remove();node.onanimationend=null;};
    cover.append(node);currentScene=row;render();
-   next();
   };
   node.onerror=()=>{
    if(node!==pendingImage)return;
    if(node.originalArt){node.src=node.originalArt;delete node.originalArt;}
-   else next();
+   else pendingImage=null;
   };
+  schedule(index+1);
   loadPainting(node,row);
  }
  function loadPainting(node,row){
   const width=Math.max(root.innerWidth||0,(root.innerHeight||0)*16/9)*(root.devicePixelRatio||1);
   const detailed=width>1800&&!root.navigator?.connection?.saveData;
   const url=row===pinned&&!detailed?asset('/assets/court/red-cliffs.webp'):
-   (row.refined||row===initial[0]||row.key==='baima'||alternate.has(row.scenario))&&detailed?row.large:row.refined||row.url;
+   (row.refined||row===standard[0]||row.key==='baima'||alternate.has(row.scenario))&&detailed?row.large:row.refined||row.url;
   if(url!==row.url)node.originalArt=row.url;
   node.src=url;
  }
@@ -242,8 +271,17 @@
  }
  function motionChanged(){
   if(!cover||dismissed)return;
+  // Changing motion preferences can cancel a crossfade without firing
+  // animationend. Keep only the painting that owns the current caption.
+  const slides=cover.querySelectorAll?.('.history-slide');
+  slides?.forEach((node,i)=>{
+   if(!currentScene||i!==slides.length-1)node.remove();
+   else node.onanimationend=null;
+  });
   cover.setAttribute('data-motion',motion?.matches||doc.hidden?'still':'animated');
-  restartScenes();
+  root.clearTimeout?.(sceneTimer);
+  pendingImage=null;
+  if(!doc.hidden)schedule(currentScene?scenes.indexOf(currentScene)+1:1);
  }
  function fitScene(){
   const width=stageNode?.clientWidth,height=stageNode?.clientHeight;
@@ -418,6 +456,6 @@
   if(pendingPanel){attachStatus(pendingPanel);pendingPanel=null;}
   prepareAudio();render();checkReady();
  }
- root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,openingArt,episodeArts,setScenarios,returnToTitle,dismiss,whenEntered:()=>entered});
+ root.GameLoadingCover=Object.freeze({update,attachStatus,historicalArt,openingArt,episodeArts,alternateLead,setScenarios,returnToTitle,dismiss,whenEntered:()=>entered});
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(window);

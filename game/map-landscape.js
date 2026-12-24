@@ -199,8 +199,23 @@
    ${marks.length?`<defs>${defs}<mask id="land-stencil" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><image width="${width}" height="${height}" href="${layer('land.png')}"/></mask></defs>
     <g mask="url(#land-stencil)" class="land-impacts">${marks.join('')}</g>`:''}</g>`;
  }
- // Merchant craft are scenery. Sample only active navigable reaches once per
- // map instance, beneath forts and outside all hit targets and unit layers.
+ // Widths in survey units. Do not stretch hulls to fit short reaches.
+ const vessels={
+  'merchant-river':['river-boat',4.8,262/384],
+  'guard-river':['river-guard',6.2,320/400],
+  'merchant-sea':['sea-junk',8,373/416],
+  'guard-sea':['sea-tower',10.4,394/448]
+ };
+ function craft(id){
+  const [file,,h]=vessels[id];
+  return `<g id="${id}">
+   <ellipse cy="-.035" rx=".395" ry=".047" fill="#0d383c" opacity=".58"/>
+   <path d="M-.67.025Q-.25.074.32.012M-.54-.006Q-.24.04-.05.016" fill="none" stroke="#d9efdf" stroke-width=".014" opacity=".79"/>
+   <image href="${marine(file+'.webp')}" x="-.5" y="${.032-h}" width="1" height="${h}"/>
+  </g>`;
+ }
+ // Scenic escorts and traders use permitted reaches only. They carry no
+ // ownership, combat values, click targets or simulated movements.
  function paintShipping(svg,layer){
   const used=new Set(),boats=[];
   for(const reach of svg.querySelectorAll('.river-lane,.coastal-lane')){
@@ -210,21 +225,16 @@
    const u=Math.floor(x/12),v=Math.floor(y/12);
    if(used.has(u+','+v))continue;
    for(let i=u-1;i<=u+1;i++)for(let j=v-1;j<=v+1;j++)used.add(i+','+j);
-   const sea=reach.classList.contains('coastal-lane');
-   const size=sea?(length>49?8.4:6.4):(length>49?5.2:4.3);
-   // Match the broadside to the local course. The mast stays vertical.
+   const mode=reach.classList.contains('coastal-lane')?'sea':'river';
+   // Stable by chart cell, so an unrelated canal opening or discovery
+   // cannot swap a merchant for a guard on the other side of the map.
+   const role=((u*37)^(v*41))%3===0?'guard':'merchant';
+   const key=role+'-'+mode,size=vessels[key][1];
    const lead=reach.getPointAtLength(length*.53+1);
-   const flip=(lead.x-x)*(lead.y-y)<0?-1:1;
-   const mode=sea?'sea':'river';
-   boats.push(`<use href="#merchant-${mode}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})"/>`);
+   const flip=lead.x<x?-1:1;
+   boats.push(`<use href="#${key}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})" data-vessel-role="${role}"/>`);
   }
-  const craft=(kind,file,y,h)=>`<g id="merchant-${kind}">
-    <ellipse cy="-.015" rx=".392" ry=".072" fill="#10333b" opacity=".65" transform="rotate(14)"/>
-    <path d="M-.73-.16Q-.28.064.33.105L.46.086M-.53-.038Q-.17.1.11.107M-.72-.105l.11.037" fill="none" stroke="#cbe7da" stroke-width=".018" opacity=".84"/>
-    <image href="${marine(file)}" x="-.5" y="${y}" width="1" height="${h}"/>
-   </g>`;
-  layer.innerHTML=`<defs>${craft('river','river-boat.webp',-.53,275/425)}
-   ${craft('sea','sea-junk.webp',-.82,427/457)}</defs>${boats.join('')}`;
+  layer.innerHTML='<defs>'+Object.keys(vessels).map(craft).join('')+'</defs>'+boats.join('');
  }
  // Resample by arc length, not by vertex count. The symmetric stencil
  // gives the same bend traversed in reverse. Endpoints and forks are fixed.
