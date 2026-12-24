@@ -64,10 +64,13 @@ def initialize(game, state, *, legacy=False):
     """Opening/turn reset only; one conservative import for current old saves."""
     schema = LEGACY_SCHEMA if legacy else SCHEMA
     factions = {}
+    by_owner = {}
+    for city in state.cities.values():
+        by_owner.setdefault(city.owner, []).append(city)
     for owner in sorted(game.catalog.factions):
         if owner == 'neutral':
             continue
-        holdings = [c for c in state.cities.values() if c.owner == owner]
+        holdings = by_owner.get(owner, ())
         city_ids = sorted(c.id for c in holdings)
         grant = _grant(state, city_ids, schema)
         used = min(grant, sum(c.action_used for c in holdings)) if legacy else 0
