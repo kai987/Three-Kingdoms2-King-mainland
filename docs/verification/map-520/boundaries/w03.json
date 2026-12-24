@@ -1,0 +1,93 @@
+{
+ "key": "w03",
+ "sha": "9731bd4862e7e78a8c9501aa216f73a24f41429d9808c04b34a4435528382861",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   43,
+   36
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   53,
+   48
+  ]
+ },
+ "tiles": [
+  {
+   "num": 87,
+   "id": "san14-candidate-0750",
+   "side": 410,
+   "path": "build/m520/tiles/w03-87.webp",
+   "hash": "411253fbf6872579355c998cf06dd528d05ca1a68ef212267ef624c57e83b3f5"
+  },
+  {
+   "num": 88,
+   "id": "san14-candidate-0778",
+   "side": 410,
+   "path": "build/m520/tiles/w03-88.webp",
+   "hash": "0e23117672d0cb7fec68143b5ede2a997cf8698be526b9f4279cbe0b3d32b351"
+  },
+  {
+   "num": 85,
+   "id": "san14-candidate-0636",
+   "side": 410,
+   "path": "build/m520/tiles/w03-85.webp",
+   "hash": "927b8575848fe62cee566917fbcb644f1ca9f2961f0524091b431dffad167851"
+  },
+  {
+   "num": 18,
+   "id": "san14-candidate-0584",
+   "side": 410,
+   "path": "build/m520/tiles/w03-18.webp",
+   "hash": "d6be5d120edacb8a0366254c9a78e31f0ce7b28c355838c1d39164e47b7c9428"
+  },
+  {
+   "num": 25,
+   "id": "san14-candidate-0459",
+   "side": 410,
+   "path": "build/m520/tiles/w03-25.webp",
+   "hash": "962ccf2a52465401a08588aee4bf07cc383d8f8a4eec4af32fd595c80ddedfba"
+  },
+  {
+   "num": 64,
+   "id": "san14-candidate-0050",
+   "side": 410,
+   "path": "build/m520/tiles/w03-64.webp",
+   "hash": "bae4653911502fadf30c5f685dbf5ef957c85f7253a89aee6bddd21e49e758a8"
+  },
+  {
+   "num": 82,
+   "id": "san14-candidate-0580",
+   "side": 410,
+   "path": "build/m520/tiles/w03-82.webp",
+   "hash": "a27c28c9704af47a1979d12721bf19caf006aa2ba2b6774fed85c665a78d9c17"
+  },
+  {
+   "num": 81,
+   "id": "san14-candidate-0558",
+   "side": 410,
+   "path": "build/m520/tiles/w03-81.webp",
+   "hash": "7736281947d50772c0be0b7378e5703bf78d385b7aa0cf4b780053a2c8458fca"
+  },
+  {
+   "num": 76,
+   "id": "san14-candidate-0457",
+   "side": 410,
+   "path": "build/m520/tiles/w03-76.webp",
+   "hash": "b53bf5bfc8f0f25c6e8e91be27eeb9b93694b1dee273c6ae468ce7600b621e3e"
+  }
+ ]
+}

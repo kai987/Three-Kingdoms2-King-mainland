@@ -1,0 +1,93 @@
+{
+ "key": "k03",
+ "sha": "72842e29aebdf7591c2bd5fdec54da72ac64dd2ef6e07d80dc1b7bf536c1d81d",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   34,
+   48
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   45,
+   73
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1206,
+   "id": "world-tamralipti-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k03-1206.webp",
+   "hash": "b393258deb6026ef99e52bc359df1b5a1ad5dc372c1cc8220469f560e5ba4744"
+  },
+  {
+   "num": 1101,
+   "id": "san14-candidate-0132",
+   "side": 410,
+   "path": "build/m517/tiles/k03-1101.webp",
+   "hash": "addb4a6db5e2a543369624047f1146038579797a73641c32995276bb50eefe8c"
+  },
+  {
+   "num": 1151,
+   "id": "san14-candidate-0996",
+   "side": 410,
+   "path": "build/m517/tiles/k03-1151.webp",
+   "hash": "50e10643c22026f5155508cfea8e695cb0cfd4010d808daea244624ee7b2724e"
+  },
+  {
+   "num": 1135,
+   "id": "san14-candidate-0893",
+   "side": 410,
+   "path": "build/m517/tiles/k03-1135.webp",
+   "hash": "a40c4fef211d4c6d1258b91a1077ffa5a02069a051c191bf66534548fb8186d1"
+  },
+  {
+   "num": 1187,
+   "id": "world-iki-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k03-1187.webp",
+   "hash": "b8ea300ca1de536cd71f545bb133565aac3c7873c542a550b3adb02130bf8f0e"
+  },
+  {
+   "num": 1112,
+   "id": "historical-goguryeo-gogukcheon",
+   "side": 410,
+   "path": "build/m517/tiles/k03-1112.webp",
+   "hash": "9dd89c8ad052e59af770d27b5f7dfdcf0fa4c99ab07d0188bd46bc8ca76a8b8b"
+  },
+  {
+   "num": 1162,
+   "id": "san14-candidate-0945",
+   "side": 410,
+   "path": "build/m517/tiles/k03-1162.webp",
+   "hash": "35df736f03a499b1adb4da2803f3f719ed8a8a3d62bfd18b014cba7fbccabee0"
+  },
+  {
+   "num": 1188,
+   "id": "world-matsura-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k03-1188.webp",
+   "hash": "c5be9dc9204a9a2f5e80ee3648ce534b3c6397fe9416ca824e8bcc4ed6412ef6"
+  },
+  {
+   "num": 1215,
+   "id": "world-mokji-chief",
+   "side": 410,
+   "path": "build/m517/tiles/k03-1215.webp",
+   "hash": "d37f36f7a4022e9180567d3842abd525fee5f735929c65fba7008e0edd2d4912"
+  }
+ ]
+}

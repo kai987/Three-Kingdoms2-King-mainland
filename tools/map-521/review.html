@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>武将画像复核 · Map 5.21</title><link rel="stylesheet" href="/portraits.css">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#0d201e;--paper:#f7efd9;--line:#456359;--gold:#ecca88;--dim:#b2c8bc;--song:"Songti SC","Noto Serif CJK SC",serif}
+body{margin:auto;max-width:1440px;padding:22px 4vw 40px;background:var(--ink);color:var(--paper);font:15px/1.6 system-ui,"PingFang SC",sans-serif}
+header{border-top:2px solid #a18954;display:flex;align-items:center;justify-content:space-between;padding-top:13px;color:var(--gold);letter-spacing:2px;font-size:13px}
+h1,h2,h3{font-family:var(--song);margin:0}h1{font-size:clamp(29px,3vw,40px);letter-spacing:2px;margin:6px 0}
+p{margin:0 0 14px;color:var(--dim)}b{color:var(--gold)}a{color:inherit}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:5px;background:#19332f;padding:6px 11px;cursor:pointer;min-width:0}
+input{cursor:text}button:disabled{opacity:.42;cursor:auto}
+button:hover:not(:disabled),select:hover,article:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav,.controls,footer{display:flex;gap:7px;flex-wrap:wrap;align-items:center}nav button[aria-pressed=true]{color:#182b21;background:var(--gold);border-color:var(--gold);font-weight:650}
+.controls{margin:14px 0}.spacer{flex:1}#pos,#pos2{font-size:13px;font-variant-numeric:tabular-nums;color:var(--gold)}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:14px}
+article,.pair{background:#15302c;border:1px solid #36534b;border-radius:8px;padding:15px;min-width:0}
+article{cursor:zoom-in;max-width:620px}
+h2,h3{font-size:21px;line-height:1.4}article h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+em{font:600 13px system-ui;color:var(--gold);margin-left:auto}
+.kept em{color:#b2c8bc}.redo em{color:#ffc394}
+.art{display:grid;grid-template-columns:1fr 1fr .68fr;gap:6px;align-items:end;margin:12px 0 10px}
+figure{margin:0;min-width:0;text-align:center;font-size:12px;color:var(--dim)}
+figure>img{width:100%;aspect-ratio:1;display:block;border-radius:3px}
+.rev{transform:scaleX(-1)}figcaption{padding-top:4px;font-variant-numeric:tabular-nums}
+.art .officer-portrait{width:100%;vertical-align:bottom}
+.art .portrait-frame{width:calc(100% - 2px);height:auto;aspect-ratio:4/5;border:1px solid #b39765}
+article p,.pair p{font-size:14px;margin:0;line-height:1.65;color:#e7e4d4}
+small{font-size:12px;color:#b7caba;display:block;margin-top:9px}
+footer{justify-content:center;margin-top:22px}
+dialog{width:min(1120px,95vw);background:#122b27;border:1px solid #b39765;border-radius:9px;color:inherit;padding:20px}
+dialog::backdrop{background:#020b0ad9}dialog form{float:right}dialog h2{margin-bottom:14px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr));gap:10px;clear:both;margin-bottom:14px}
+.timeline figure{max-width:400px}.timeline .portrait-frame{width:min(150px,33vw);height:auto;aspect-ratio:4/5;border:1px solid #b39765}
+#grid.dual{grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr))}
+.pair>section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair article{padding:8px;background:#1a3732}.pair article h3{font-size:17px}.pair>b{display:block;margin-bottom:8px}
+.pair .art{grid-template-columns:1fr .64fr;margin-bottom:0}
+#desc{font-size:14px;color:var(--gold);margin:10px 0}
+@media(max-width:650px){body{padding:14px 12px}header{letter-spacing:1px;font-size:12px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:13px;padding:7px 1px}input{flex:1;width:48%}.spacer{flex-basis:100%}dialog{padding:12px}.timeline{grid-template-columns:1fr 1fr}.timeline .portrait-frame{width:80%}.timeline .officer-portrait{width:100%}.pair{padding:10px}.pair>section{gap:6px}.pair .art{display:block}.pair .art figure:last-child{display:none}.pair article h3{font-size:16px}#pos{margin-right:auto}}
+</style></head><body>
+<header><span>三国　·　MAP 5.21</span><span><a download="Map521-武将复核.csv" href="/review.csv">下载完整名单</a></span></header>
+<h1>武将画像复核</h1><p id="summary">正在读取名册…</p>
+<nav id="tabs" aria-label="复核范围"></nav>
+<div class="controls"><input id="query" type="search" aria-label="搜索姓名" placeholder="搜索姓名或编号">
+<select id="reason" aria-label="筛选原因"><option value="">全部原因</option></select>
+<div class="spacer"></div><span id="pos"></span><button id="prev">上一页</button><button id="next">下一页</button></div>
+<p id="desc"></p><main id="grid"></main>
+<footer><button id="prev2">上一页</button><span id="pos2"></span><button id="next2">下一页</button></footer>
+<dialog id="zoom"><form method="dialog"><button>关闭</button></form><div id="large"></div></dialog>
+<script src="/court-rulers.js"></script><script src="/officer-paintings.js"></script><script src="/portraits.js"></script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const url=new URL(location.href);
+const views={art:'返工建议',women:'女性人物',helmet:'战盔',detail:'细化',compare:'相似组合',picks:'对照候选',all:'全名册'};
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let scope=Object.hasOwn(views,url.searchParams.get('scope'))?url.searchParams.get('scope'):'art';
+let page=0,data,ordered;
+const img=(r,v)=>'<figure><img src="'+(v===520?'':'/'+v)+r.path+'" class="'+(r.flips[v-516]?'rev':'')+'" alt="'+escape(r.name)+'"><figcaption>5.'+(v-500)+(v===520?' 现画':'')+'</figcaption></figure>';
+const face=r=>'<figure>'+GamePortraits.html(r.id.split('@')[0],r.name,{size:'roster',enthroned:r.n>=1220})+'<figcaption>实机头像</figcaption></figure>';
+function card(r,pair=false){
+ const previous=(r.stages.at(-1)||520)-1;
+ return '<article data-i="'+r.n+'" role="button" tabindex="0" class="'+(r.action==='保留'?'kept':r.action==='重绘'?'redo':'')+'"><h3>'+escape(r.name)+'<em>'+r.action+'</em></h3><div class="art">'+(pair?'':img(r,previous))+img(r,520)+face(r)+'</div>'+
+  (pair?'':'<p>'+escape(r.note)+'</p><small>'+[...r.tags,r.near.length?r.near.length+' 对达到筛选线':''].filter(Boolean).join('　·　')+'</small>')+'</article>';
+}
+function openCard(el){
+ if(!el)return;
+ const r=data.people[Number(el.dataset.i)],vs=[516,517,518,519,520];
+ $('large').innerHTML='<h2>'+escape(r.name)+'　<em>'+r.action+'</em></h2><p>'+escape(r.note)+'</p><section class="timeline">'+vs.map(v=>img(r,v)).join('')+face(r)+'</section><small>5.16 展示原始画面方向，后续版本依照游戏取景显示。头像取自 5.20 画像。源图边长 '+r.side+' 像素。</small>'+
+ (r.near.length?'<p>达到 0.85 的组合</p>'+r.near.map(([j,x])=>'<button data-j="'+j+'">'+escape(data.people[j].name)+'　'+x.toFixed(5)+'</button>').join(' '):'');
+ if(!$('zoom').open)$('zoom').showModal();
+ $('zoom').scrollTop=0;
+}
+function draw(){
+ const isPair=scope==='compare', size=isPair?10:12;
+ const q=$('query').value.trim().replaceAll('赵士贞','赵氏贞').toLowerCase();
+ const match=r=>!q||(r.name+r.id).toLowerCase().includes(q)||String(r.n)===q;
+ const mode={art:r=>['精修','重绘'].includes(r.action),women:r=>r.women,helmet:r=>r.tags.includes('复原战盔'),detail:r=>r.tags.includes('细化'),picks:r=>r.action==='对照候选',all:()=>true};
+ $('reason').hidden=isPair||scope==='helmet'||scope==='detail'||scope==='picks';
+ const why=$('reason').value;
+ const list=isPair?data.pairs.filter(([a,b])=>match(data.people[a])||match(data.people[b])):
+  ordered.filter(r=>mode[scope](r)&&match(r)&&(!why||r.action===why||r.tags.includes(why)));
+ const pages=Math.ceil(list.length/size);
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.scope===scope);
+ $('desc').textContent=({compare:'校正镜像标记后，按当前相似度降序排列。0.85 用于筛查，角度和遮挡也会影响分数。',picks:'这些人物与他人相似，先看小头像再决定是否改画。点开可查看对应人物。',women:'55 位女性中，9 位建议重绘，9 位建议精修。赵氏贞、祝融按要求保留。',helmet:'这四人原画里的战盔已被头巾、抹额或发髻替代。建议参考 5.19 恢复。',detail:'放大确认后建议补足五官、发丝或甲片层次的画像。'})[scope]||'左起为最近一次换画前的版本、现画和实机头像。点击可看五版原图。';
+ for(const s of ['','2']){
+  $('pos'+s).textContent=list.length+(isPair?' 对':' 幅')+'　'+(pages?page+1:0)+' / '+pages;
+  $('prev'+s).disabled=page===0;$('next'+s).disabled=page+1>=pages;
+ }
+ $('grid').classList.toggle('dual',isPair);
+ $('grid').innerHTML=list.slice(page*size,page*size+size).map(x=>isPair?
+ '<div class="pair"><b>'+x[2].toFixed(6)+'</b><section>'+card(data.people[x[0]],true)+card(data.people[x[1]],true)+'</section></div>':card(x)).join('')||'<p>本组没有匹配，请换到全名册或清空筛选。</p>';
+}
+$('grid').onclick=e=>openCard(e.target.closest('article'));
+$('grid').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();openCard(e.target.closest('article'))}};
+$('large').onclick=e=>{if(e.target.dataset.j)openCard({dataset:{i:e.target.dataset.j}})};
+$('tabs').onclick=e=>{
+ if(!e.target.dataset.scope)return;
+ scope=e.target.dataset.scope;url.searchParams.delete('reason');url.searchParams.set('scope',scope);history.replaceState(null,'',url);
+ $('reason').value='';$('query').value='';page=0;draw();
+};
+for(const s of ['','2'])for(const [key,step] of [['prev',-1],['next',1]])$(key+s).onclick=()=>{page+=step;draw();$('tabs').scrollIntoView()};
+$('query').oninput=()=>{page=0;if(data)draw()};
+$('reason').onchange=()=>{
+ if($('reason').value)url.searchParams.set('reason',$('reason').value);
+ else url.searchParams.delete('reason');
+ history.replaceState(null,'',url);
+ page=0;if(data)draw();
+};
+fetch('/review.json').then(r=>r.json()).then(info=>{
+ data=info;ordered=data.people.slice().sort((a,b)=>a.order-b.order);
+ const {actions:a}=data.stats;
+ $('summary').innerHTML='已核对 1,220 人和 4 套帝服。建议重绘 <b>'+a.重绘+'</b> 幅，局部精修 <b>'+a.精修+'</b> 幅。另列 '+a.对照候选+' 位相似度候选。游戏仍用 5.20 原图。';
+ $('tabs').innerHTML=Object.entries(views).map(([k,v])=>'<button data-scope="'+k+'">'+v+'</button>').join('');
+ for(const label of ['重绘','精修','年龄','肤质','气质','细化','神态','复原战盔','指定保留','保留'])$('reason').add(new Option(label,label));
+ if(['all','art','women'].includes(scope)&&url.searchParams.has('reason')){
+  $('reason').value=url.searchParams.get('reason');
+  if($('reason').selectedIndex<0)$('reason').selectedIndex=0;
+ }
+ draw();
+}).catch(e=>{console.error(e);$('summary').textContent='未能载入复核记录，请刷新页面。'});
+</script></body></html>

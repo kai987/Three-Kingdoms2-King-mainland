@@ -1,0 +1,12 @@
+{
+ "before": 32,
+ "after": 31,
+ "added": 0,
+ "maxOffset": 0.006133,
+ "minMargin": 0.141521,
+ "maxSimilarity": 0.845354,
+ "liuZong": 0.77804,
+ "matched": 46,
+ "unmatched": [],
+ "singlePass": []
+}

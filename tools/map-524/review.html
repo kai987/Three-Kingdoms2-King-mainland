@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物绘卷 · 壮年与晚年</title>
+<link rel="stylesheet" href="/portraits.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1b1d;color:#f6ead1;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1256px;padding:22px 26px;margin:auto}
+header,nav,.heading,figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.heading{justify-content:space-between}
+h1,h2{font-family:"Songti SC",serif;margin:0;letter-spacing:.08em}
+h1{font-size:30px}h2{font-size:23px}
+small,a,.hint,figcaption{color:#d7bf91}small{letter-spacing:.17em}
+a{text-decoration:none}a:hover{text-decoration:underline}
+nav{margin:14px 0 8px;gap:8px;padding:13px 0;border-block:1px solid #4b5243}
+button,select{font:inherit;color:inherit;background:#132c2d;border:1px solid #5b675a;padding:6px 14px;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:#e5c285}
+button[aria-pressed=true]{background:#e4bf7d;color:#1b221b;border-color:#e4bf7d}
+select{margin-left:auto;max-width:100%;text-overflow:ellipsis}
+.hint{margin:10px 0 16px;font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#grid.sun article{grid-column:1/-1}
+article{background:#12292a;padding:14px 16px;border-top:2px solid #b79b6d}
+.heading>span{font-size:14px;color:#dfc697}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+figure{margin:0;min-width:0}
+figure button{display:block;border:0;padding:0;width:100%;position:relative;cursor:zoom-in}
+figure button img{width:100%;aspect-ratio:1;display:block}
+.flip{transform:scaleX(-1)}
+figcaption{font-size:14px;justify-content:space-between;margin-top:7px;gap:3px}
+.on button{outline:2px solid #f0cc88;outline-offset:2px}
+.on figcaption{font-weight:700;color:#ffda98}
+article p{color:#c5cfbf;margin:8px 0 0;font-size:14px}
+.portrait-frame{border:1px solid #ad976a;width:48px;height:60px}
+dialog{max-width:96vw;max-height:96vh;background:#102324;color:inherit;border:1px solid #d6bb84;padding:12px}
+dialog img{display:block;max-height:79vh;max-width:85vw;margin-top:10px}
+dialog::backdrop{background:#030707df}
+@media(max-width:870px){#grid{grid-template-columns:1fr}main{padding:14px}nav{gap:6px}nav button{padding:5px 8px}select{width:100%}h1{font-size:26px}}
+@media(max-width:480px){article{padding:10px}.pair{gap:8px}.portrait-frame{width:36px;height:45px}figcaption{font-size:13px}header{gap:4px}}
+</style>
+<main>
+<header><div><small>三国 · MAP 5.24</small><h1>人物绘卷</h1></div><a href="http://127.0.0.1:9003/Three-Kingdoms2-King-mainland/?full=1#red-fleet">进入游戏 ↗</a></header>
+<nav aria-label="画像组"><button data-group="restore">旧稿恢复 8</button><button data-group="redraw">晚年新绘 5</button><button data-group="late">分期复核 27</button><button data-group="crown">帝王冕旒 5</button><button data-group="sun">孙权帝服</button><select aria-label="选择剧本年代" id="chapter"><option value="">选择剧本，比较启用年份</option></select></nav>
+<p class="hint"></p><section id="grid"></section>
+</main>
+<dialog><div class="heading"><strong></strong><button>关闭</button></div><img alt=""></dialog>
+<script src="/court-rulers.js"></script><script src="/officer-paintings.js"></script><script src="/portraits.js"></script>
+<script>
+const dialog=document.querySelector('dialog'),chapter=document.getElementById('chapter'),grid=document.getElementById('grid');
+dialog.querySelector('button').onclick=()=>dialog.close();
+Promise.all(['results','openings'].map(n=>fetch('/'+n+'.json').then(r=>r.json()))).then(([rows,openings])=>{
+ for(const c of openings)chapter.add(new Option(c.title,c.year));
+ const tabs=[...document.querySelectorAll('nav button')];
+ function draw(){
+  const group=tabs.find(t=>t.dataset.group===location.hash.slice(1))?.dataset.group||'restore';
+  for(const t of tabs)t.setAttribute('aria-pressed',t.dataset.group===group);
+  const crown=group==='crown',sun=group==='sun';
+  grid.classList.toggle('sun',sun);
+  chapter.hidden=crown||sun;
+  document.querySelector('.hint').textContent=sun?'左为壮年帝服，右为 242 年起的晚年帝服。两幅的前排十二串均已补齐，点图可放大。':crown?'左为改前，右为改后。点图查看前后两排珠旒。孙权另有晚年帝服，见分期复核。':'左为壮年，右为晚年。小头像取自同一幅画像。选剧本后金框仅按年份标示，不代表人物在该剧本登场或已经称帝。';
+  grid.replaceChildren();
+  for(const r of rows.filter(r=>sun?r.n===1222&&r.year:r.group===group)){
+   const royal=r.id.endsWith('@royal'),id=r.id.split('@')[0],card=document.createElement('article');
+   const source=crown?'前后旒':r.key==='520'?'原稿复用':'晚年新绘';
+   card.innerHTML='<div class="heading"><h2>'+r.name+'</h2><span>'+(r.year?r.year+' 年起 · ':'')+source+'</span></div><div class="pair"></div><p>'+r.reason+'</p>';
+   for(const next of [false,true]){
+    const label=crown?(next?'修正后':'修正前'):(next?'晚年':'壮年');
+    const fig=document.createElement('figure'),url=next?r.path:(crown?'/old':'')+r.original;
+    const flip=next?r.frame[3]:PortraitFraming[r.id][3];
+    const face=crown&&!next?'':GamePortraits.html(id,r.name,{size:'roster',enthroned:royal,year:next?r.year:r.year-1});
+    fig.innerHTML='<button><img class="'+(flip?'flip':'')+'" src="'+url+'" alt="'+r.name+' · '+label+'"></button><figcaption>'+label+face+'</figcaption>';
+    if(!sun&&!crown&&chapter.value&&next===(Number(chapter.value)>=r.year))fig.className='on';
+    fig.querySelector('button').onclick=()=>{
+     const img=fig.querySelector('img');dialog.querySelector('strong').textContent=img.alt;
+     dialog.querySelector('img').replaceWith(img.cloneNode());dialog.showModal();
+    };
+    card.querySelector('.pair').append(fig);
+   }
+   grid.append(card);
+  }
+ }
+ for(const t of tabs)t.onclick=()=>{location.hash=t.dataset.group};
+ chapter.onchange=window.onhashchange=draw;
+ draw();
+});
+</script></html>

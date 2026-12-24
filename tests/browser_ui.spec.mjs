@@ -3573,8 +3573,7 @@ test('a stale local API menu warns without restarting or changing its campaign',
 
 async function expectPortraitVariant(page,image,personId,thumbnail=false){
  const [side,native]=await page.evaluate(id=>[window.CourtRulers[id],window.OfficerPaintings[id]],personId);
- if(personId==='san14-candidate-0521')expect(side).toBe(881);
- if(personId==='san14-candidate-0952')expect(side).toBe(718);
+ if(personId==='san14-candidate-0521'||personId==='san14-candidate-0952')expect(side).toBe(619);
  const relative=(side?'assets/court/rulers/':'assets/officers/')+personId+'.webp';
  const path=new URL(relative,page.url()).pathname;
  const size=[side||native,side||native];

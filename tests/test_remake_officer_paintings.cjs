@@ -16,6 +16,21 @@ const crops=new Map([...css.matchAll(/img\[data-face-crop="([^"]+)"\]\{transform
 function checkCrop(markup,asset){
  assert.doesNotMatch(markup,/\sstyle=/,'The local game disallows inline styles');
  const preset=markup.match(/data-face-crop="([^"]+)"/)?.[1];
+ if(asset.center){
+  const [x,y,s]=asset.center;
+  assert.equal(preset,'s'+s);
+  assert(markup.includes('data-face-x="'+x+'" data-face-y="'+y+'"'));
+  assert.equal(markup.includes('data-face-mirror'),asset.mirror);
+  for(const [axis,v] of [['x',x],['y',y]]){
+   assert(css.includes('img[data-face-'+axis+'="'+v+'"]{--face-'+axis+':'+v/10+'%}'));
+  }
+  const rule=css.split('img[data-face-crop="s'+s+'"]{')[1]?.split('}')[0];
+  assert(rule&&rule.startsWith('--face-half:'+s/20+'%;--face-zoom:'));
+  const zoom=Number(rule.split(':').at(-1));
+  const cssCrop=[x/1000-.5/zoom,y/1000-.5/zoom,1/zoom];
+  asset.crop.forEach((value,i)=>assert(Math.abs(value-cssCrop[i])<1e-8));
+  return;
+ }
  assert(crops.has(preset),preset+' has no stylesheet crop');
  asset.crop.forEach((value,i)=>assert(Math.abs(value-crops.get(preset)[i])<1e-8,preset+' crop differs from battle'));
 }
@@ -42,19 +57,27 @@ function verify(file,expected){
  for(const id of Object.keys(index.people))assert(ids.has(id),id);
  assert(ids.has('historical-cai-yang-runan'));
  assert.equal(roster.concat(rulers).filter(id=>id.startsWith('world-')).length,136);
+ assert.equal(Object.keys(PortraitFraming).length,1224);
  for(const id of ids){
   const asset=faces.asset(id);
   verify(asset.path,asset.width);
   for(const size of ['roster','library','battle','duel','detail']){
    const markup=faces.html(id,id,{size});
-   if(size==='roster')checkCrop(markup,faces.entry(id).painting);
+   assert(asset.center);
+   assert.equal(markup.includes('data-face-mirror'),asset.mirror);
+   if(!['duel','detail'].includes(size))checkCrop(markup,faces.asset(id,size));
    assert(markup.includes('src="'+asset.path+'"'),id);
    assert.equal(markup.includes('data-face-crop'),!['duel','detail'].includes(size));
   }
   const [x,y,width]=faces.entry(id).painting.crop;
   assert(x>=0&&y>=0&&x+width<=1&&y+width<=1);
  }
- for(const key of ['0521','0952','0553','0032'])verify(faces.entry('san14-candidate-'+key).royal.path,1254);
+ for(const key of ['0521','0952','0553','0032']){
+  const id='san14-candidate-'+key,art=faces.entry(id).royal;
+  verify(art.path,1254);
+  assert(art.center);
+  checkCrop(faces.html(id,id,{size:'roster',enthroned:true}),art);
+ }
  for(const url of (RegionalArt.townSymbols()+RegionalArt.portSymbols()).matchAll(/href="(\/assets\/regional\/[^"]+)"/g))verify(url[1]);
  assert.equal(digests.size,1224+27);
  assert.equal(RegionalArt.town('luoyang'),undefined);

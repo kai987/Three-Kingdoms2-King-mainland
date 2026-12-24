@@ -1,0 +1,93 @@
+{
+ "key": "court",
+ "sha": "6027ea5ae568fb60b08f0f1dbb849e9620e97a9306c10d93286e5b20228d8e97",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   42,
+   37
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   53,
+   57
+  ]
+ },
+ "tiles": [
+  {
+   "num": 1087,
+   "id": "san14-candidate-0235",
+   "side": 410,
+   "path": "build/m524/tiles/court-1087.webp",
+   "hash": "64124c0f03209f4dd34946b2fd3133ff6aa111152dd94244542020a23df53b13"
+  },
+  {
+   "num": 1093,
+   "id": "san14-candidate-0674",
+   "side": 410,
+   "path": "build/m524/tiles/court-1093.webp",
+   "hash": "5dfb6101871184ef523c36a1c72be21b22df1c827d8cc30fe46176ce04b0b807"
+  },
+  {
+   "num": 1079,
+   "id": "san14-candidate-0172",
+   "side": 410,
+   "path": "build/m524/tiles/court-1079.webp",
+   "hash": "6c7c1830688c71d183cffac5136c1c54d718f65128bddcba79ef0bc975e56c73"
+  },
+  {
+   "num": 1023,
+   "id": "san14-candidate-0044",
+   "side": 410,
+   "path": "build/m524/tiles/court-1023.webp",
+   "hash": "3a5212a7c5e10fd8a8b08e6e974612df68a8c4f3760080a8be81f313e83f1765"
+  },
+  {
+   "num": 1085,
+   "id": "san14-candidate-0559",
+   "side": 410,
+   "path": "build/m524/tiles/court-1085.webp",
+   "hash": "9ac2755a4fc22c7eb410e824c973d43642c9f3eaaa4f2b493068500e9159938e"
+  },
+  {
+   "num": 1081,
+   "id": "san14-candidate-0960",
+   "side": 410,
+   "path": "build/m524/tiles/court-1081.webp",
+   "hash": "70ca332c968053688fa1a5061d3f8cddc621ec23948d6812731250fe8fc12ffa"
+  },
+  {
+   "num": 833,
+   "id": "historical-expansion-0016",
+   "side": 410,
+   "path": "build/m524/tiles/court-833.webp",
+   "hash": "3b8c743169d350c188147f0bedd1229c7a78c321b7773e9262e44e76a65cc203"
+  },
+  {
+   "num": 1028,
+   "id": "san14-candidate-0022",
+   "side": 410,
+   "path": "build/m524/tiles/court-1028.webp",
+   "hash": "5f4458f2bcfc8153d30d0548d9d9229093a5eb90cda0f3b8b387c48b02b1ec6a"
+  },
+  {
+   "num": 818,
+   "id": "san14-candidate-0250",
+   "side": 410,
+   "path": "build/m524/tiles/court-818.webp",
+   "hash": "10049967f7d8bfd17c72b7d7bf6c9085dd0db3002b52a8892922a365d9826e65"
+  }
+ ]
+}

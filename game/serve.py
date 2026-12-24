@@ -256,6 +256,16 @@ def regional_art_static_assets():
         if not re.fullmatch(r'[a-z0-9_-]{1,100}', key) or not isinstance(side, int) or side < 160:
             raise ValueError('Invalid officer painting')
         names.append(f'officers/{key}')
+    # Only ship dated variants listed alongside the officer framing data.
+    later = json.loads(registry.split('globalThis.PortraitLater=Object.freeze(', 1)[1].split(');', 1)[0])
+    for identity, frame in later.items():
+        if not re.fullmatch(r'[a-z0-9_-]{1,100}(?:@royal)?', identity) or len(frame) != 6:
+            raise ValueError('Invalid dated painting')
+        key, _, royal = identity.partition('@')
+        folder = 'officers' if key in portraits else 'court/rulers'
+        if royal:
+            folder += '/imperial'
+        names.append(f'{folder}/later/{key}')
     for kind, keys in (
             ('town', 'bactria gandhara taxila mathura ganges oasis southern lanka steppe highland taiga '
                      'yayoi fortress samhan pyu mekong cham islands upland woodland'),

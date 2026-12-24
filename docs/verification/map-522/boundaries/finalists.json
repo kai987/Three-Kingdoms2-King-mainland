@@ -1,0 +1,54 @@
+{
+ "key": "finalists",
+ "sha": "f5ad4b17062e0c65eaa58270f60dff86f13a120b1e7f73c951a3d5cad715a3f0",
+ "x": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   59
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   627,
+   1254
+  ],
+  "strength": [
+   81
+  ]
+ },
+ "tiles": [
+  {
+   "num": 245,
+   "id": "san14-candidate-0445",
+   "side": 619,
+   "path": "build/m522/tiles/finalists-245.webp",
+   "hash": "db4943f904416aa53db6e8521621c04a436445b2067ec9b4a1bf26e7c7705a4c"
+  },
+  {
+   "num": 1217,
+   "id": "world-huangzhong-chief",
+   "side": 619,
+   "path": "build/m522/tiles/finalists-1217.webp",
+   "hash": "474e4f93e69b9a46722dca76348ecb1ca605d4f037390f726943a49468918839"
+  },
+  {
+   "num": 1144,
+   "id": "san14-candidate-0525",
+   "side": 619,
+   "path": "build/m522/tiles/finalists-1144.webp",
+   "hash": "2812379ea9e8c73e01b06922e8eebb6a28361676f0bee437d0f739f244da63bc"
+  },
+  {
+   "num": 34,
+   "id": "san14-candidate-0518",
+   "side": 619,
+   "path": "build/m522/tiles/finalists-34.webp",
+   "hash": "f6ff5a3bdbb66a797c41b45b808308f524a3dd5cb1c1346f27698f0a4dea9191"
+  }
+ ]
+}

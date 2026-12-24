@@ -1,0 +1,146 @@
+{
+ "key": "p3",
+ "sha": "bcb5f4a797435f8f671a995a44bd7a99824a9134a27ef254d776e1d2e2a8c02e",
+ "x": {
+  "edges": [
+   0,
+   314,
+   627,
+   940,
+   1254
+  ],
+  "strength": [
+   30,
+   41,
+   27
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   313,
+   627,
+   941,
+   1254
+  ],
+  "strength": [
+   47,
+   50,
+   56
+  ]
+ },
+ "tiles": [
+  {
+   "num": 841,
+   "id": "historical-liu-yuan-liaodong",
+   "side": 305,
+   "path": "build/m522/tiles/p3-841.webp",
+   "hash": "9826c93ebca8f21357fcae641272b92b3e4e71397a067f9366f58f6aada55691"
+  },
+  {
+   "num": 875,
+   "id": "san14-candidate-0055",
+   "side": 305,
+   "path": "build/m522/tiles/p3-875.webp",
+   "hash": "595c7653b4d5986b8a1fd1104b746edc9dc60d49da6ee7995f08208ea1f9d5ff"
+  },
+  {
+   "num": 921,
+   "id": "san14-candidate-0846",
+   "side": 305,
+   "path": "build/m522/tiles/p3-921.webp",
+   "hash": "6a81cc0bcdd90a6d00cf69ee6c72a98848a3759c54735c212e72975d58d3711d"
+  },
+  {
+   "num": 1004,
+   "id": "san14-candidate-0424",
+   "side": 305,
+   "path": "build/m522/tiles/p3-1004.webp",
+   "hash": "4d67ae6fbe367f37de6417ecf0a4770d44d33235b2a4a007afbf0f29235463ab"
+  },
+  {
+   "num": 1040,
+   "id": "san14-candidate-0150",
+   "side": 306,
+   "path": "build/m522/tiles/p3-1040.webp",
+   "hash": "d3d8dba5918c953f39d8211f465e70c04c457830f792374bfe922ee0aa4af36d"
+  },
+  {
+   "num": 1057,
+   "id": "san14-candidate-0735",
+   "side": 305,
+   "path": "build/m522/tiles/p3-1057.webp",
+   "hash": "803afa4c3fdafd0d14d571afd01a727aeccd327ed0f213a481734d77e9c2fdfb"
+  },
+  {
+   "num": 1089,
+   "id": "san14-candidate-0994",
+   "side": 305,
+   "path": "build/m522/tiles/p3-1089.webp",
+   "hash": "f96a130a27dded7bff1f3d1ac474542f1b07972d4dc77a446483802fc6e25436"
+  },
+  {
+   "num": 1090,
+   "id": "san14-candidate-0335",
+   "side": 306,
+   "path": "build/m522/tiles/p3-1090.webp",
+   "hash": "b75cb7c01cf9e3052a229cde38377321c3b2214a8a44fd9cb1c0e569ac6b1882"
+  },
+  {
+   "num": 1125,
+   "id": "san14-candidate-0268",
+   "side": 306,
+   "path": "build/m522/tiles/p3-1125.webp",
+   "hash": "8707c5bb1cad32992b4bf4b157c388f74d55d546f281298ec2fe085ef92bebc1"
+  },
+  {
+   "num": 1140,
+   "id": "san14-candidate-0638",
+   "side": 305,
+   "path": "build/m522/tiles/p3-1140.webp",
+   "hash": "dc91bb9fa95d43b9be7c70ef311a8afcc5a48781d42a799ce084e3c39f4cacea"
+  },
+  {
+   "num": 52,
+   "id": "san14-candidate-0346",
+   "side": 305,
+   "path": "build/m522/tiles/p3-52.webp",
+   "hash": "6aedec7b84ba96153b8172a53dc06d2fbc1b1b2ca1cb1aaf55285322e929f7ef"
+  },
+  {
+   "num": 53,
+   "id": "san14-candidate-0348",
+   "side": 306,
+   "path": "build/m522/tiles/p3-53.webp",
+   "hash": "5e6fccde58abd3cf2f7570e1379c8e41950e17e3d2e4d9318c0362f2dad4d0dd"
+  },
+  {
+   "num": 58,
+   "id": "san14-candidate-0254",
+   "side": 305,
+   "path": "build/m522/tiles/p3-58.webp",
+   "hash": "40ed2ca0266490ca786d2d427202d49933cd4e777734569a533b25e7336bcab0"
+  },
+  {
+   "num": 176,
+   "id": "world-saketa-chief",
+   "side": 305,
+   "path": "build/m522/tiles/p3-176.webp",
+   "hash": "39922f1172f919c562a6a5238f757ab470ec2cbe265bef424cbfeeede8f25231"
+  },
+  {
+   "num": 309,
+   "id": "san14-candidate-0017",
+   "side": 305,
+   "path": "build/m522/tiles/p3-309.webp",
+   "hash": "ac6b14b19dddd4e0abd058c78f60e127ccbe586fd2aeef6a3b7017cdd6b8e7a7"
+  },
+  {
+   "num": 340,
+   "id": "san14-candidate-0090",
+   "side": 305,
+   "path": "build/m522/tiles/p3-340.webp",
+   "hash": "69e4ab33ef9a3b5fc59be21566fd04e123851b6e0b8fda460ea0b479697cfae7"
+  }
+ ]
+}

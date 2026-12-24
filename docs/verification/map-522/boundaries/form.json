@@ -1,0 +1,93 @@
+{
+ "key": "form",
+ "sha": "52b3953a4f928c400841d9364ed34fd54abfb0254da0426376a6072822e1bb9c",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   46,
+   40
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   54,
+   74
+  ]
+ },
+ "tiles": [
+  {
+   "num": 168,
+   "id": "world-emshi-chief",
+   "side": 410,
+   "path": "build/m522/tiles/form-168.webp",
+   "hash": "ff2f0ea80f33d62cd72030b8fd328a1f040ff784ae5dc70965b4aa1ec07e4af6"
+  },
+  {
+   "num": 257,
+   "id": "san14-candidate-0324",
+   "side": 410,
+   "path": "build/m522/tiles/form-257.webp",
+   "hash": "180bbca997b296e4056ac5a45d777633514e43710f454146d2a6f9d62b7b5e46"
+  },
+  {
+   "num": 1007,
+   "id": "san14-candidate-0287",
+   "side": 410,
+   "path": "build/m522/tiles/form-1007.webp",
+   "hash": "7dbcd372434f3e792905fa86d58ea61bf7c6ac2e9b13ae41457f79898ae4c11b"
+  },
+  {
+   "num": 813,
+   "id": "san14-candidate-0749",
+   "side": 410,
+   "path": "build/m522/tiles/form-813.webp",
+   "hash": "c8677844a5ef107f6c551d61ee6ff173d1163f2531ce771653b8148e21abacef"
+  },
+  {
+   "num": 328,
+   "id": "san14-candidate-0966",
+   "side": 410,
+   "path": "build/m522/tiles/form-328.webp",
+   "hash": "1b6757cc904cbd080d802069d9465572adeecf704a5bf8fdccebc8f0cdf272b5"
+  },
+  {
+   "num": 994,
+   "id": "san14-candidate-0462",
+   "side": 410,
+   "path": "build/m522/tiles/form-994.webp",
+   "hash": "c0d9812b9ae3b923b1a6fbed59f95c4c312728b3cb2a51baf5d6ccaf676ab28c"
+  },
+  {
+   "num": 519,
+   "id": "san14-candidate-0806",
+   "side": 410,
+   "path": "build/m522/tiles/form-519.webp",
+   "hash": "8ef94740ed8f599139a04be141c9d1f7b14fb5147c4eeab598c6c5f40b96d324"
+  },
+  {
+   "num": 1144,
+   "id": "san14-candidate-0525",
+   "side": 410,
+   "path": "build/m522/tiles/form-1144.webp",
+   "hash": "0946ac480a6acab7b61ea61b7acdb1a3d04f40823ba0d40723720a80c805b0e1"
+  },
+  {
+   "num": 681,
+   "id": "san14-candidate-0060",
+   "side": 410,
+   "path": "build/m522/tiles/form-681.webp",
+   "hash": "ead26f40239f9ef117830bd7ec4dcce25b2fd87cd1a2bb23eef60cc136c0a1fd"
+  }
+ ]
+}

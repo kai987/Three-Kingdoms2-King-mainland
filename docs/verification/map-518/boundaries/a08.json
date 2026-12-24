@@ -1,0 +1,93 @@
+{
+ "key": "a08",
+ "sha": "168e201a620e2f83f8ab9c9a0a3ef3773cc21b2fa19d55fd1474d0ba10741acd",
+ "x": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   43,
+   73
+  ]
+ },
+ "y": {
+  "edges": [
+   0,
+   418,
+   836,
+   1254
+  ],
+  "strength": [
+   72,
+   42
+  ]
+ },
+ "tiles": [
+  {
+   "num": 4,
+   "id": "san14-candidate-0440",
+   "side": 410,
+   "path": "build/m518/tiles/a08-4.webp",
+   "hash": "44a31e55855193d2ecc74ecb163be842b049bc66fa0c668b0ef4db17947b4103"
+  },
+  {
+   "num": 51,
+   "id": "san14-candidate-0752",
+   "side": 410,
+   "path": "build/m518/tiles/a08-51.webp",
+   "hash": "a2ce5629ccc0fc39221d893b938a5604bfe2774d408e66e76760ba5a5df33df4"
+  },
+  {
+   "num": 52,
+   "id": "san14-candidate-0346",
+   "side": 410,
+   "path": "build/m518/tiles/a08-52.webp",
+   "hash": "ebd5c177a001041aad8788a7d64dd940a76fa56ec0889ffe0cdda7341f19b6b9"
+  },
+  {
+   "num": 21,
+   "id": "san14-candidate-0249",
+   "side": 410,
+   "path": "build/m518/tiles/a08-21.webp",
+   "hash": "bd540f7d0ec173f82023888be3336030f1e2a0c261891cdf2254c618c1f44819"
+  },
+  {
+   "num": 1082,
+   "id": "san14-candidate-0318",
+   "side": 410,
+   "path": "build/m518/tiles/a08-1082.webp",
+   "hash": "1c1b46236cc0f348628175bd261334fe8a4fcc18dbc6c887bfb55182a094aa91"
+  },
+  {
+   "num": 83,
+   "id": "san14-candidate-0582",
+   "side": 410,
+   "path": "build/m518/tiles/a08-83.webp",
+   "hash": "9cd7f28e5b6253218ffd76ded9e967dfad69f8cc6c043edb9049f5959db410f4"
+  },
+  {
+   "num": 49,
+   "id": "san14-candidate-0406",
+   "side": 410,
+   "path": "build/m518/tiles/a08-49.webp",
+   "hash": "943b4caef75cc9b8ac89310b1bb3e00a1aaee79bc718eb4b643e7f9356ffc814"
+  },
+  {
+   "num": 53,
+   "id": "san14-candidate-0348",
+   "side": 410,
+   "path": "build/m518/tiles/a08-53.webp",
+   "hash": "cb36120b64af8d07fc662f14459e54c049e7413adea8fb07f10676a7828449b1"
+  },
+  {
+   "num": 1116,
+   "id": "san14-candidate-0628",
+   "side": 410,
+   "path": "build/m518/tiles/a08-1116.webp",
+   "hash": "98fca3ae7e9ccda9a437f6aaca4ad4583d6e736e56c69e66c0df2bae20c8b195"
+  }
+ ]
+}

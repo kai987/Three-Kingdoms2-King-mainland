@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>武将绘像志 · Map 5.17</title>
+<link rel="stylesheet" href="/portraits.css">
+<style>
+*{box-sizing:border-box}
+body{background:#0e211f;color:#f7efd9;font:15px/1.6 system-ui,"PingFang SC",sans-serif;margin:0 auto;padding:24px;max-width:1200px}
+header{color:#eac387;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center;font-size:13px;border-top:2px solid #be9a52;padding-top:14px}
+a{color:inherit}h1,h2,strong{font-family:"Songti SC",serif}h1{font-size:32px;margin:6px 0}p{color:#bad0c2;margin:0 0 16px}
+button,input,select{background:#193731;color:inherit;border:1px solid #547268;font:inherit;border-radius:5px;padding:6px 12px;min-width:0}
+button,select{cursor:pointer}
+button:hover,button:focus,select:hover,input:focus{outline:1px solid #eac387}
+button[aria-pressed=true]{background:#edcd93;color:#162d29}
+button:disabled{opacity:.45;cursor:default}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+nav span{margin-left:auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+article{padding:13px;background:#193430;border:1px solid #455d51;border-radius:6px}
+strong{font-size:19px}
+article small{float:right;color:#edcd93;font-size:14px}
+section{display:flex;margin:12px auto;justify-content:center;align-items:center;gap:6px}
+figure{margin:0;flex:1;text-align:center;min-width:0}figcaption{color:#b3cabe;font-size:12px;margin-top:4px}
+body article .portrait-frame{width:76px;height:95px;border:1px solid #a78651}
+.full,.prior{width:100%;aspect-ratio:1;display:block;border-radius:3px}
+.full.flip,.prior.flip{transform:scaleX(-1)}
+#count{font-size:13px;color:#eac387}
+#matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#matrix.note{display:block;color:#eac387}
+#matrix button{text-align:left;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:14px}
+#matrix b{font-weight:500;font-variant-numeric:tabular-nums}
+#matrix em{font-style:normal;opacity:.72}
+#grid.pairs{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.match{padding:10px;border:1px solid #547268;background:#112b28;border-radius:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.match b{grid-column:1/-1;color:#edcd93;font-variant-numeric:tabular-nums}
+.match article{padding:9px}
+.match small{display:none}
+.match .portrait-frame{width:min(76px,6vw);height:min(95px,7.5vw)}
+@media(max-width:610px){.match section{display:grid;grid-template-columns:1fr 1fr}.match figure:last-child{grid-column:1/-1}.match .portrait-frame{width:60px;height:75px}}
+@media(max-width:630px){body{padding:12px}#matrix button{font-size:12px;padding:5px}nav span{margin:0}input{max-width:100%}}
+
+article{cursor:zoom-in}article:focus-visible{outline:2px solid #edcd93}
+dialog{color:inherit;background:#102925;border:1px solid #b49760;border-radius:8px;padding:16px;width:min(960px,96vw)}
+dialog::backdrop{background:#020b0ac9}dialog h2{margin:0}dialog button{float:right}
+dialog section{align-items:center;gap:12px}dialog .portrait-frame{width:min(19vw,224px);height:min(23.75vw,280px)}
+dialog figure:last-child{flex:.8}dialog figcaption{font-size:15px}
+@media(max-width:580px){dialog section{display:grid;grid-template-columns:1fr 1fr}dialog figure:last-child{grid-column:1/-1}dialog .portrait-frame{width:34vw;height:42.5vw}}
+</style>
+<header>三国 · MAP 5.17 <a href="http://127.0.0.1:8989/Three-Kingdoms2-King-mainland/?full=1#red-fleet">进入游戏 ↗</a></header>
+<h1>武将绘像志</h1>
+<p>按画面左右统计 1,220 人的常服。点选方向筛选，点图放大对照。帝服另列，左右与俯仰均以 10° 为界。</p>
+<div id="matrix"></div>
+<nav><input id="search" type="search" placeholder="查找姓名或编号" aria-label="查找姓名或编号"><select id="scope" aria-label="服饰"><option>常服</option><option>帝服</option><option>全部</option></select><button id="clear">全部方向</button><span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></nav>
+<main id="grid"></main><dialog id="detail" aria-labelledby="title"><form method="dialog"><button>关闭</button></form><h2 id="title"></h2><div id="zoom"></div></dialog>
+<script src="/court-rulers.js"></script><script src="/officer-paintings.js"></script><script src="/portraits.js"></script>
+<script>
+const $=s=>document.getElementById(s),names=['左上','正上','右上','向左','正面','向右','左下','正下','右下'];
+const faces=GamePortraits;
+let selected=-1,page=0,rows=[];
+let comparisons={},byNumber;
+const favorite='曹操 刘备 孙权 关羽 张飞 赵云 诸葛亮 庞统 吕布 马超 周瑜 司马懿 袁术 夏侯惇 贾诩 郭嘉'.split(' ');
+const order=r=>favorite.includes(r.name)?favorite.indexOf(r.name):r.num+100;
+function render(){
+ const scope=$('scope').selectedIndex;
+ const view=$('scope').value;
+ const compare=Object.hasOwn(comparisons,view);
+ $('grid').classList.toggle('pairs',compare);
+ $('matrix').classList.toggle('note',compare);
+ $('clear').textContent=compare?'清空搜索':'全部方向';
+ if(compare){
+  const hint=view==='pairs'?'列出原画相似度达到 0.85 的组合，按原分数从高到低排列。':
+   '为'+(view==='womenNear'?'每位女性在女性人物中':'每幅现画在其他人物中')+'选出最相似的一幅，合并重复组合，按现分数从高到低排列。';
+  $('matrix').textContent=hint+'分数为修改前 → 修改后。可按姓名搜索。';
+  const term=$('search').value.trim().toLowerCase();
+  const found=comparisons[view].filter(([a,b])=>[byNumber[a],byNumber[b]].some(r=>(r.name+r.id).toLowerCase().includes(term)));
+  paginate(found.length,10,' 对');
+  $('grid').innerHTML=found.slice(page*10,page*10+10).map(([a,b,x,y])=>
+   '<div class="match"><b>'+x.toFixed(6)+' → '+y.toFixed(6)+'</b>'+card(byNumber[a])+card(byNumber[b])+'</div>'
+  ).join('')||'<p>没有符合条件的组合</p>';
+  return;
+ }
+ const pool=rows.filter(r=>scope===4?r.women:scope===3?r.changed:scope===2||Number(r.num>=1220)===scope);
+ $('matrix').innerHTML=names.slice(0,rows.some(r=>r.zone>=6)?9:6).map((name,i)=>{
+  const n=pool.filter(r=>r.zone===i).length;
+  return '<button aria-pressed="'+(selected===i)+'"><span>'+name+'</span><b>'+n+' <em> · '+(100*n/pool.length).toFixed(1)+'%</em></b></button>';
+ }).join('');
+ Array.from($('matrix').children).forEach((button,i)=>button.onclick=()=>{selected=selected===i?-1:i;page=0;render()});
+ const term=$('search').value.trim().toLowerCase();
+ const found=pool.filter(r=>(selected<0||r.zone===selected)&&(r.name+r.id).toLowerCase().includes(term));
+ paginate(found.length,20,' 人');
+ $('grid').innerHTML=found.slice(page*20,page*20+20).map(card).join('')||'<p>没有符合条件的武将</p>';
+}
+function paginate(total,size,unit){
+ const pages=Math.ceil(total/size);
+ $('count').textContent=total+unit+'　'+(pages?page+1:0)+' / '+pages;
+ $('prev').disabled=!page;$('next').disabled=page+1>=pages;
+}
+function card(r){
+  const id=r.id.split('@')[0],royal=r.num>=1220;
+  const art=faces.entry(id)[royal?'royal':'painting'];
+  return '<article tabindex="0" role="button"><small>'+names[r.old]+' → '+names[r.zone]+'</small><strong>'+r.name+(royal?' · 帝服':'')+'</strong><section>'+
+  '<figure><img class="prior '+(r.wasFlipped?'flip':'')+'" src="/old'+art.path+'" alt="原画"><figcaption>原画</figcaption></figure>'+
+  '<figure><img class="full '+(art.mirror?'flip':'')+'" src="'+art.path+'" alt="现画"><figcaption>现画</figcaption></figure>'+
+  '<figure>'+faces.html(id,r.name,{size:'roster',enthroned:royal})+'<figcaption>实机头像</figcaption></figure></section></article>'
+}
+function enlarge(e){
+ const card=e.target.closest('article');if(!card)return;
+ $('title').textContent=card.querySelector('strong').textContent+'　'+card.querySelector('small').textContent;
+ $('zoom').replaceChildren(card.querySelector('section').cloneNode(true));
+ $('detail').showModal();
+}
+$('grid').onclick=enlarge;
+$('grid').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge(e)}};
+$('clear').onclick=()=>{page=0;selected=-1;$('search').value='';render()};
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+$('scope').onchange=()=>{selected=-1;page=0;render()};
+$('search').oninput=()=>{page=0;render()};
+fetch('/people').then(r=>r.json()).then(async data=>{
+ if(data.some(r=>r.changed)){
+  const rev=data[0].revision||518,version='5.'+(rev%100);
+  document.title='武将绘像志 · Map '+version;
+  const header=document.querySelector('header');
+  header.firstChild.nodeValue='三国 · MAP '+version+' ';
+  header.querySelector('a').port=8989+2*(rev-517);
+  document.querySelector('p').textContent='本次重绘 '+data.filter(r=>r.changed).length+' 人。左、中、右依次为旧画、新画和实机头像。点击放大，也可以切换到全部常服或帝服查看。';
+  $('scope').add(new Option('本次重绘','changed',true,true));
+  if(rev>=519){
+   favorite.splice(0,favorite.length,...'夏侯荣 刘琮 公孙修 孙虑 蔡琰 于氏 董白 徐氏 曹节 张飞 许褚 夏侯惇 严政 孟达 阿贵 周群 锺繇'.split(' '));
+   $('scope').add(new Option('女性人物','women'));
+   $('scope').setAttribute('aria-label','查看范围');
+   if(rev===520){
+    favorite.splice(0,favorite.length,...'黄月英 夏侯氏 祝融 吕玲绮 大乔 甄氏 辛宪英 杜氏 赵娥 王异 王元姬 孙尚香 夏侯渊 魏延 袁绍 公孙度'.split(' '));
+    byNumber=data.slice();
+    comparisons=await fetch('/pairs.json').then(r=>r.json());
+    $('scope').add(new Option('原画相似度 ≥ 0.85','pairs'));
+    $('scope').add(new Option('现画最相似组合','nearest'));
+    $('scope').add(new Option('女性最相似组合','womenNear'));
+   }
+   const scope=new URLSearchParams(location.search).get('scope');
+   if(scope==='women'||Object.hasOwn(comparisons,scope))$('scope').value=scope;
+  }
+  else favorite.splice(0,favorite.length,...'诸葛亮 庞统 黄月英 蔡琰 贾诩 杜预 程昱 孙鲁班 钟会 司马师 司马昭 张纯'.split(' '));
+ }
+ rows=data.sort((a,b)=>order(a)-order(b));render()
+});
+</script></html>
