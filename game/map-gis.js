@@ -9,6 +9,9 @@
  if(!data||mode&&mode!=='426')return;
  // Optional entry cameras for the Map 5.0 landscapes.
  // A subsequent pan, scenario selection or load uses the normal map camera.
+ // The local game server reserves URL queries for authentication. A fragment
+ // selects the same read-only camera without sending a parameter to the server.
+ const landmark=query.get('map5')||root.location?.hash?.match(/^#map5=([a-z]+)$/)?.[1];
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
   ['xiapi',{x:1180,y:481,zoom:21}],
@@ -31,7 +34,7 @@
   ['yiling',{x:945.7,y:580.31,zoom:24}],
   ['luan',{x:1213,y:305,zoom:24}],
   ['ziwu',{x:932,y:497,zoom:24}]
- ]).get(query.get('map5'))||(mode==='426'?{x:1044.815,y:588.003,zoom:18}:null);
+ ]).get(landmark)||(mode==='426'?{x:1044.815,y:588.003,zoom:18}:null);
  const line=points=>points.length?'M'+points.map(p=>p.join(' ')).join('L'):'';
  const reverse=points=>points.slice().reverse();
  const voyageIndex=new Map(data.voyages.map(v=>[v.id,v]));

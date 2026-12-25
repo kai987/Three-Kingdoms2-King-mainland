@@ -4,10 +4,14 @@
  const data=root.GameRimData;
  if(!data)return;
  const cameras={
+  indus:{x:-19.5,y:666,zoom:4.8},gujarat:{x:-12,y:816,zoom:11},
+  punjab:{x:0,y:566,zoom:10},
   kushan:{x:-48,y:466,zoom:17},bactria:{x:-125,y:382,zoom:21},
   selenga:{x:890.5,y:-29.4,zoom:13},baikal:{x:956,y:-92,zoom:6}
  };
  const places={
+  indus:['印度河流域','インダス川流域'],gujarat:['古吉拉特 · 卡奇鹽沼','グジャラート・カッチ湿地'],
+  punjab:['旁遮普 · 五河','パンジャーブ・五河'],
   kushan:['貴霜 · 犍陀羅','クシャーナ・ガンダーラ'],bactria:['大夏 · 阿姆河','バクトリア・アム川'],
   selenga:['漠北 · 色楞格','漠北・セレンガ'],baikal:['貝加爾湖','バイカル湖']
  };
