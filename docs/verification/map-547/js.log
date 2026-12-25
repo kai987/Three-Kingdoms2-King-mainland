@@ -1,0 +1,29 @@
+i18n_runtime
+i18n runtime: 63 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed
+civil_staff
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+diplomacy_ui
+diplomacy UI: bilingual stage and alliance, eleven commands including trade and agreements, live eligibility and command-book guards passed
+facilities
+facilities UI: four accessible service tabs, isolated civic controls, fixed confirmation footer, source-derived costs and effects, command parity, numeric bounds, localized drafts, asset fallbacks, escaping and stale/async context guards passed
+library_status
+library entry: disjoint actual-roster counts, chronology/pending filters, planned-placement exclusion, locale refresh, and 3 real campaigns passed
+officer_choices
+officer choices: name/troops-first labels, full core-stat tie order before troops, virtue recruitment, stable IDs, battle overrides and pure browser/Node interface passed
+officer_controls
+officer controls: comparable attributes, deterministic purpose sort, numeric bounds, exact conservation and persistent allocation passed
+officer_selection
+officer selection: ten-member limit, checked uncheck, permanent blockers, destination shrink, latest-pick trimming, zero capacity, estimates and browser/Node interface passed
+equipment
+equipment UI: icon/name-only lists, accessible hover/touch/keyboard tooltip lifecycle, shared dialog portal, scroll dismissal, language and identity invalidation, viewport positioning, immutable engine projections and escaping passed
+tactic_boundaries
+tactic boundaries: 240 current-backend comparisons across all16 tactics, strategic terrain labels, shared AP, stun, troop minimum and existing ambush passed
+tactic_effects_ui
+tactic forecasts: original conversion threshold, carried-grain intervals, bilingual cost disclosure, invalid-data rejection, strict committed snapshots and pure reads passed
+chain forecasts: BFS target order, independent side ranges, mixed state clears and strict bilingual event snapshots passed
+Qimen: bilingual enemy forecasts, source pause, high count clears and strict cast/daily receipts passed
+general tactic forecasts: all14 real gates, original signed-byte5% edge, native/legacy source boundaries, range0..30, bilingual shared rules and read-only/no-random rendering passed
+placement_ui
+placement and biography UI: current TC/JP evidence, first-appearance dates/city, read-only biographies, safe sources, and historical caveats passed
+save_transfer
+save transfer: current number spelling, exact JSON payload, UTF-8 bounds and invalid-document rejection passed

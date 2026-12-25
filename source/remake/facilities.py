@@ -1071,7 +1071,8 @@ def validate(game, state):
         if ident not in state.officers or not _int(bonus,1,89):
             raise ValueError('Facilities study reference')
         base=_base_profile(game,state,ident)
-        # A generated officer can retain study earned before a base-stat upgrade.
-        if ((base.intellect>=80 and not is_generated_ref(ident))
+        # Retain study earned while the previous catalog allowed enrollment.
+        eligible_before = ('intellect' in base.reviewed and base.source_stats['intellect'] < 80)
+        if ((base.intellect>=80 and not is_generated_ref(ident) and not eligible_before)
                 or bonus>89-base.intellect or state.officers[ident].profile!=learned_profile(state,ident,base)):
             raise ValueError('Facilities learned profile')

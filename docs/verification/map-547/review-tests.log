@@ -1,0 +1,10 @@
+test_exact_votes_and_same_name (test_remake_ability_review.AbilityReviewTests.test_exact_votes_and_same_name) ... ok
+test_legacy_battle_reconciles_only_the_matching_martial_score (test_remake_ability_review.AbilityReviewTests.test_legacy_battle_reconciles_only_the_matching_martial_score) ... ok
+test_no_reapply_or_name_based_matches (test_remake_ability_review.AbilityReviewTests.test_no_reapply_or_name_based_matches) ... ok
+test_old_study_cap_public_load_and_no_repeat_on_read (test_remake_ability_review.AbilityReviewTests.test_old_study_cap_public_load_and_no_repeat_on_read) ... ok
+test_unchanged_opening_allocation (test_remake_ability_review.AbilityReviewTests.test_unchanged_opening_allocation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.372s
+
+OK

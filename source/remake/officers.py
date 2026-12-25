@@ -11,6 +11,8 @@ from functools import lru_cache
 import re
 from typing import Iterable, Mapping
 
+from .ability_review import ADJUSTMENTS
+
 OFFICER_TROOP_CAP = 10000
 BATTLE_OFFICERS_PER_SIDE = 10
 MAX_BATTLE_OFFICERS = 2 * BATTLE_OFFICERS_PER_SIDE
@@ -200,7 +202,7 @@ class OfficerProfile:
             integer(self.terrain_affinity, 0, 2, 'terrain affinity')
 
     @classmethod
-    def from_catalog(cls, record):
+    def from_catalog(cls, record, *, person_id=None):
         """Read the original five ratings without rewriting signed v1 catalogs.
 
         Resolve once, before any education bonuses. A learned profile may
@@ -219,12 +221,30 @@ class OfficerProfile:
                 values[field_name] = compatible_stat(raw[source])
                 if values[field_name] != record[field_name]:
                     basis[field_name] = 'SAN14.' + source
+        changes = {}
+        for stat, (original, reviewed) in ADJUSTMENTS.get(person_id, {}).items():
+            if raw.get(stat) != original:
+                continue
+            field_name = 'virtue' if stat == 'charisma' else stat
+            if field_name in ('intellect', 'martial_strength', 'virtue'):
+                if (values[field_name] != original
+                        or basis.get(field_name) != f'SAN14.{stat}; max99 compatibility scale'):
+                    continue
+                values[field_name] = reviewed
+                basis[field_name] = 'historical_review_547'
+            changes[stat] = reviewed
+        if changes:
+            basis['review_547'] = changes
         values['basis'] = basis
         return cls(**values)
 
     @property
+    def reviewed(self):
+        return self.basis.get('review_547', {})
+
+    @property
     def leadership(self):
-        return compatible_stat(self.source_stats.get('leadership'))
+        return compatible_stat(self.reviewed.get('leadership', self.source_stats.get('leadership')))
 
     @property
     def charisma(self):
@@ -233,7 +253,7 @@ class OfficerProfile:
     @property
     def politics(self):
         """Derive it from the existing immutable profile, keeping save bytes compatible."""
-        value = self.source_stats.get('politics')
+        value = self.reviewed.get('politics', self.source_stats.get('politics'))
         if value is not None:
             return compatible_stat(value)
         if self.intellect is None or self.virtue is None:

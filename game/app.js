@@ -4165,6 +4165,7 @@ function personPlacementEvidence(assignment){
 }
 function virtueDescription(p){
  const d=p.virtue_design;
+ if(p.review_547?.charisma)return sourceEvidence(`<p>德${p.virtue} · 採用本作校訂後的魅力值。</p>`,`徳${p.virtue}には本作で調整した魅力を使用します。`);
  if(d?.status==='san14_charisma')return sourceEvidence(`<p><strong>德${p.virtue} · 《三国志14》魅力转换</strong></p><p>有来源魅力数值者将魅力转为本作的德，原始能力值 100 保留。此为游戏属性对应，不是史实品德评分。</p>`,`徳${p.virtue}は『三国志14』の魅力から変換した値です。魅力100もそのまま反映します。ゲームの能力値の対応であり、史実の道徳評価ではありません。`);
  if(d?.status==='configured_default')return sourceEvidence(`<p><strong>德60 · 用户指定默认值</strong></p><p>没有可对应的《三国志14》魅力资料，采用指定默认60。此为本作补充设定，不是史实品德评分。</p>`,`対応する『三国志14』の魅力資料がないため、指定された初期値の徳60を使います。本作の補完設定であり、史実の道徳評価ではありません。`);
  return sourceEvidence('<p>德的来源资料尚未载入，请核对人物库配置。</p>','徳の出典情報を読み込めていません。人物データの設定を確認してください。');
@@ -4200,13 +4201,22 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
  }
  const a=p.era_assignment,experience=GameOfficerChoices.experience(runtime?.experience);
  const abilityKind=p.ability_source?.kind;
- const abilityNote={
+ const abilityNote=p.review_547
+  ?battleText('以《三國志14》轉錄值為基礎，依史傳校訂部分能力。','『三國志14』の転記値をもとに、史書に照らして一部の能力を調整しました。')
+  :{
   historical_authorial_game_design:'武知为参考生涯的本作设计值，并非《三国志14》原始能力。年代含游戏估计，详见来源。',
   san14_dlc_user_screenshot:battleText('五項能力取自《三國志14》196年6月 DLC 畫面。生卒年代含本作估計。','能力値は『三國志14』196年6月のDLC画面から転記。生没年には推定を含みます。')
  }[abilityKind]||(p.politics_source==='san14'
   ?battleText('能力值取自《三國志14》第三方轉錄，年代為遊戲設定。','能力は第三者による『三國志14』の転記値です。年代はゲーム上の設定です。')
   :battleText('缺少可核對的《三國志14》資料，沿用本作設定。','『三國志14』で照合できる資料がないため、本作の設定を使用しています。'));
  const sourceLinks=(p.ability_source?.source_urls||[]).filter(url=>typeof url==='string'&&url.startsWith('https://')).map(url=>`<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">查看人物史料</a>`).join(' · ');
+ let reviewLine='';
+ if(p.review_547){
+  const labels={leadership:['統率','統率'],martial_strength:['武力','武力'],intellect:['智力','知力'],politics:['政治','政治'],charisma:['魅力','魅力']};
+  const changes=Object.entries(p.review_547).map(([key,[from,to]])=>
+   battleText(...labels[key])+' '+Number(from)+' → '+Number(to));
+  reviewLine='<p class="ability-review">Map 5.47 · '+battleText('基礎能力校訂','基本能力の調整')+'　'+changes.join(' · ')+'</p>';
+ }
  let abilityEvidence='';
  if(abilityKind==='historical_authorial_game_design'){
   abilityEvidence=sourceEvidence(`<p>${escapeHtml(p.ability_source.notes||'事迹参考与本作能力设计。')}</p>${sourceLinks?`<p>${sourceLinks}</p>`:''}`,'能力は事績を参考にした独自設定です。年代の一部はゲーム用の推定です。採用根拠と出典は原資料で確認できます。');
@@ -4219,7 +4229,7 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
   abilityEvidence=`<p>${dates}</p>${sourceLinks?`<p>${sourceLinks}</p>`:''}`;
  }
  const pendingNote=p.alive==null?{pending_capacity:'本剧本所属势力的城内容量不足，本人尚未加入战局，不计入在籍人数。',scenario_excluded:'本剧本明确设为不登场，不会在后续月份自动加入。',pending_history:'本剧本的所属或驻城尚待考证，未自动加入战局。',pending_faction:'本剧本尚未接入所属势力，未自动加入战局。'}[a?.status]:null;
- openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}<p class="small">${p.politics_source==='estimated'?battleText('政治由知力與德值按 2 比 1 估算。','政治は知力と徳を 2 対 1 で加重した推定値です。'):battleText('五項基礎能力採用《三國志14》數值。','基本能力5項目は『三國志14』の値です。')}${battleText('影響農商開發、旬糧、親善、同盟、勸誘及策反。','農業・商業開発、旬ごとの兵糧、親善、同盟、勧誘と寝返りに影響します。')}</p>${p.study_gain?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">目前知 ${p.intellect}＝開局來源知 ${p.base_intellect}＋本局學問所成長 ${p.study_gain}；學習不會改寫人物來源資料。</p><p class="small" data-locale-only="ja" data-l10n-native="ja">現在の知 ${p.intellect}＝開始時の知 ${p.base_intellect}＋この戦役の学問所の成長 ${p.study_gain}。人物の出典データは書き換えません。</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a):''}${p.alive?`<p>当前战局：${escapeHtml(p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
+ openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${reviewLine}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}<p class="small">${p.review_547?battleText('政治','政治は'):p.politics_source==='estimated'?battleText('政治由知力與德值按 2 比 1 估算。','政治は知力と徳を 2 対 1 で加重した推定値です。'):battleText('五項基礎能力採用《三國志14》數值。','基本能力5項目は『三國志14』の値です。')}${battleText('影響農商開發、旬糧、親善、同盟、勸誘及策反。','農業・商業開発、旬ごとの兵糧、親善、同盟、勧誘と寝返りに影響します。')}</p>${p.study_gain?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">目前知 ${p.intellect}＝開局來源知 ${p.base_intellect}＋本局學問所成長 ${p.study_gain}；學習不會改寫人物來源資料。</p><p class="small" data-locale-only="ja" data-l10n-native="ja">現在の知 ${p.intellect}＝開始時の知 ${p.base_intellect}＋この戦役の学問所の成長 ${p.study_gain}。人物の出典データは書き換えません。</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a):''}${p.alive?`<p>当前战局：${escapeHtml(p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
  if(typeof GameDialogue!=='undefined'){
   const notes=['zh-Hant','ja'].map(language=>{
    const basis=GameDialogue.relation(view,id,language);

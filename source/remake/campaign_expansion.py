@@ -1437,6 +1437,11 @@ class ExpandedCampaign:
                     chronology_basis=row.get('chronology_basis'), chronology_design=row.get('chronology_design'),
                     virtue_design=row.get('virtue_design'), initialization=row.get('initialization'),
                     era_assignment=self.catalog.data.get('era_assignments', {}).get(person.person_id))
+                if profile.reviewed:
+                    templates[ident]['review_547'] = {
+                        key: [profile.source_stats[key], score] for key, score in profile.reviewed.items()}
+                    if 'politics' in profile.reviewed:
+                        templates[ident]['politics_source'] = 'review_547'
                 if 'regnal_title' in row:
                     templates[ident]['regnal_title'] = row['regnal_title']
             officer = state.officers.get(ident) if state else None
