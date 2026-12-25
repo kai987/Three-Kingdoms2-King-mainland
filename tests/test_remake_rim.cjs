@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{execFileSync}=require('node:child_process');
 const root=__dirname+'/../game/';
 for(const name of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','world-chart','land-chart',
- 'project-map','map-geo-bridges','map-extent','map-administration','map-rim-districts','map-rim-data','map-rim','map-gis-data','map-gis','map-chronology'])
+ 'map-river-curves','project-map','map-geo-bridges','map-extent','map-administration','map-rim-districts','map-rim-data','map-rim','map-gis-data','map-gis','map-chronology'])
  require(root+name+'.js');
 const pack=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',`
 import json,sys
@@ -22,7 +22,36 @@ const routes=pack.regional_roads.filter(r=>keys.includes(r.from)||keys.includes(
 assert.equal(routes.length,16);
 const at=(grid,x,y)=>Math.floor((y-(grid.oy||0))/2)*grid.width+Math.floor((x-(grid.ox||0))/2);
 const geometry={},old=R.create(GameMapRelief),neighbours=['danhan','east_xianbei','taxila'];
-let comparisons=0;
+// A campaign may hide the entire frontier or just a few saved-game
+// additions. Every displayed cell must still correspond to the atlas id.
+function checkSubset(full,atlas,active,mesh){
+ const index=new Map(full.map(({id},i)=>[id,i]));
+ const codes=new Uint16Array(full.length+1);
+ const colours=R.districtColours(atlas),visible=R.districtColours(mesh);
+ assert.equal(mesh.paths.length,active.length);
+ assert.equal(mesh.areas.size,active.length);
+ for(const [i,c] of active.entries()){
+  const j=index.get(c.id);
+  codes[j+1]=i+1;
+  assert.ok(mesh.paths[i]&&mesh.paths[i]===atlas.paths[j],c.id);
+  assert.equal(mesh.areas.get(c.id),atlas.areas.get(c.id),c.id);
+  assert.equal(visible[i],colours[j],c.id);
+  assert.equal(mesh.zones[at(mesh.grid,...GameMapRegistration.position(c))],i+1,c.id);
+ }
+ assert.equal(mesh.zones.length,atlas.zones.length);
+ for(let p=0;p<atlas.zones.length;p++){
+  if(mesh.zones[p]!==codes[atlas.zones[p]])assert.fail('wrong district at '+p);
+ }
+ const expected=[];
+ for(const {a,b,d} of [...atlas.edges,...atlas.outer]){
+  const u=codes[a+1],v=codes[b+1];
+  if(u&&v)expected.push([u-1,v-1,d]);
+  else if(u||v)expected.push([(u||v)-1,active.length,d]);
+ }
+ const actual=[...mesh.edges,...mesh.outer].map(({a,b,d})=>[a,b,d]);
+ assert.deepEqual(actual.sort(),expected.sort());
+}
+let comparisons=0,common=0;
 let count=0;
 for(const folder of ['campaigns','supplements']){
  const {catalogs}=require(root+'data/'+folder+'/index.json');
@@ -74,10 +103,42 @@ for(const folder of ['campaigns','supplements']){
   }
   if(!count)Object.assign(geometry,{paths,areas,routes:lines});
   else assert.deepEqual({paths,areas,routes:lines},geometry);
+  const core=active.slice(0,-pack.cities.length);
+  GameMapChronology.select(base,false);
+  const local={active:core,world,position:GameMapRegistration.position};
+  const mainland=realms.districts(local);
+  checkSubset(active,mesh,core,mainland);
+  assert.ok(mainland.grid===mesh.grid,'one atlas per opening');
+  assert.ok(realms.districts(context)===mesh&&realms.districts(local)===mainland);
+  common+=core.length;
+  if(file==='campaigns/208-10.json'){
+   const people=require(root+'map-people.js');
+   const game={cities:{dunhuang:{owner:'wei'}}};
+   const catalog={city_development:{cities:{dunhuang:{population:267440}}}};
+   for(const owner of ['wei','shu']){
+    game.cities.dunhuang.owner=owner;
+    const report=people.prepare({...local,game,catalog,realms});
+    assert.ok(report.mesh===mainland);
+    assert.equal(report.byId.get('dunhuang').owner,owner);
+    assert.equal(report.byId.get('dunhuang').density,2);
+   }
+   GameMapExtent.select(false);
+   GameMapChronology.select(base,false);
+   const projected=realms.districts({...local,world:base.world,position:GameMapRegistration.position});
+   assert.ok(projected.zones===mainland.zones&&projected.areas===mainland.areas);
+   assert.ok(projected.paths.every((d,i)=>d!==mainland.paths[i]&&!/NaN|Infinity/.test(d)));
+   GameMapExtent.select(true);
+   GameMapChronology.select(base,true);
+   const saved=active.filter(c=>!['wusun','kabul','tuul'].includes(c.id));
+   checkSubset(active,mesh,saved,realms.districts({...context,active:saved}));
+   const changed=realms.districts({...context,active:core.slice(1)});
+   assert.ok(changed.grid!==mesh.grid&&!changed.areas.has(core[0].id));
+   assert.ok(realms.districts(context)===mesh);
+  }
   count++;
  }
 }
 assert.equal(count,30);
 if(process.env.RIM_GIS)fs.writeFileSync(process.env.RIM_GIS,JSON.stringify(geometry)+'\n');
-console.log(comparisons,'legacy comparisons');
+console.log(comparisons,'legacy comparisons,',common,'shared mainland districts');
 console.log('30 openings, 420 territory pins, 960 directional march lines');
