@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山川與郡界 · 地理勘察 5.45</title>
+<style>
+:root{color-scheme:dark;--gold:#f2d28d;--muted:#a9c6bc;--line:#31534c}
+*{box-sizing:border-box}body{margin:0;color:#fff5dc;font:15px/1.65 system-ui,sans-serif;background:#112e2a}
+header,.bar,.pair,.legend,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding:15px 24px;border-bottom:1px solid #817048}
+h1,h2{font-family:"Songti TC","Noto Serif CJK TC",serif;line-height:1.3;margin:0;letter-spacing:.08em}
+h1{font-size:25px}h2{font-size:33px;margin:5px 0 16px}
+small,.muted{color:var(--muted);font:13px/1.65 system-ui}
+select,button{font:inherit;line-height:1.3;cursor:pointer;border:1px solid #567b71;background:#183c35;color:inherit;min-height:38px;border-radius:4px;padding:7px 13px}
+button:hover,select:hover{border-color:var(--gold)}
+a{color:var(--gold);text-underline-offset:4px}input{accent-color:var(--gold)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 326px;min-height:520px;height:calc(100dvh - 77px)}
+#viewer{position:relative;overflow:hidden;background:#204949}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.legend,.zoom,#coords{position:absolute;background:#092522e8;border:1px solid #b89f67a6;box-shadow:0 3px 16px #0003;border-radius:5px}
+.legend{left:18px;top:18px;padding:8px 14px;max-width:calc(100% - 36px);font-size:14px}
+.legend span:before{content:"";display:inline-block;width:23px;border-top:3px solid var(--gold);vertical-align:middle;margin:0 7px 3px 0}
+.legend .old:before{border-top:2px dashed #f6eeed}
+.legend .guess:before{border-top:3px dotted #8dfbea}
+.zoom{bottom:16px;right:16px;display:flex;padding:4px;gap:4px}
+#coords{left:16px;bottom:16px;padding:6px 12px;color:#d6e6da;font-size:13px}
+aside{padding:22px;overflow:auto;border-left:1px solid #817048}
+label{cursor:pointer}p{margin:.6em 0}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+strong,.eyebrow{color:var(--gold)}.eyebrow{font-weight:600;font-size:13px;letter-spacing:.1em}
+.pair{justify-content:space-between;align-items:flex-start}
+.pair b{font:24px Georgia,serif;display:block;color:#f8da99}
+#evidence a,footer a{font-size:14px}footer{gap:5px 13px}
+#cases{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}#cases button{font-size:13px;padding:4px 9px;min-height:32px}
+@media(max-width:800px){
+ header{padding:12px 14px;gap:8px}h1{font-size:21px}.bar{gap:6px}select{max-width:44vw;font-size:14px}
+ main{display:block;height:auto}#viewer{height:56dvh;min-height:320px}aside{border-left:0;border-top:1px solid #887249;padding:18px}
+ .legend{font-size:12px;left:9px;top:8px;gap:8px;max-width:calc(100% - 18px);padding:6px 8px}
+ #coords{display:none}.zoom{bottom:7px;right:7px}
+}
+</style>
+<header><h1>山川與郡界 <small>GIS　5.45</small></h1>
+<div class="bar"><select id="epoch" aria-label="開局年代"></select><select id="town" aria-label="城池"></select>
+<label><input type="checkbox" id="compare" checked> 原界對照</label><label><input type="checkbox" id="relief"> 高程水系</label></div></header>
+<main><div id="viewer">
+<canvas aria-label="分區勘察圖，點選城池或拖動地圖"></canvas>
+<div class="legend"><span>現界</span><span class="old">原界</span><span class="guess">北界推定</span></div>
+<div id="coords">讀取地形中…</div>
+<div class="zoom"><button id="fit">定位</button><button id="all">全圖</button><button id="less" aria-label="縮小">−</button><button id="more" aria-label="放大">＋</button></div></div>
+<aside><div id="title"></div><div id="scope"></div><hr>
+<div id="evidence"></div><hr><strong>本期縣址核對</strong><div id="cases"></div>
+<div class="muted">點選縣名可查看設郡前或撤郡後的歸屬。面積為遊戲陸地估算，水域不計。</div><hr>
+<footer><a href="world.gpkg">完整 GIS 資料</a><a href="frontier.tsv">域外 68 處</a><a href="domestic-after.tsv">本土城點</a><a href="counties.tsv">分郡核對</a></footer>
+</aside></main>
+<script>
+'use strict';
+const $=id=>document.querySelector(id),canvas=$('canvas'),ctx=canvas.getContext('2d');
+let data,opening,town,check,rows,w,h,scale,x,y,drag,frame;
+const relief=document.createElement('canvas');
+const image=new Image(),pt=([lon,lat])=>[(lon-72)*26,(50-lat)*30];
+const bounded=(v,a,b)=>Math.min(b,Math.max(a,v));
+const get=id=>opening.cities.find(o=>o.id===id);
+const coords=(x,y)=>[(72+x/26).toFixed(3)+'° E',(50-y/30).toFixed(3)+'° N'].join('　');
+const screen=(u,v)=>[(u-x)*scale+w/2,(v-y)*scale+h/2];
+function resize(){
+ const r=Math.min(devicePixelRatio,2);
+ w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*r;canvas.height=h*r;
+ ctx.setTransform(r,0,0,r,0,0);
+ if(town)fit();
+}
+function fit(){
+ const b=town.box;
+ x=(b[0]+b[2])/2;y=(b[1]+b[3])/2;
+ scale=Math.min(w/(b[2]-b[0]+22),h/(b[3]-b[1]+22))*.81;
+ if(check){
+  const p=pt(check.xy);
+  x=(x+p[0])/2;y=(y+p[1])/2;
+ }
+ paint();
+}
+function zoom(f,u=w/2,v=h/2){
+ const s=bounded(scale*f,Math.min(w/2184,h/2100),30);
+ x+=(u-w/2)*(1/scale-1/s);y+=(v-h/2)*(1/scale-1/s);scale=s;paint();
+}
+function paint(){
+ if(!frame)frame=requestAnimationFrame(draw);
+}
+function draw(){
+ frame=0;
+ const left=x-w/2/scale,top=y-h/2/scale;
+ ctx.fillStyle='#123d43';ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.scale(scale,scale);ctx.translate(-left,-top);
+ const base=$("#relief").checked?relief:image;
+ ctx.drawImage(base,-312,-300,2184,2100);
+ ctx.fillStyle='#041f23a0';ctx.fillRect(left,top,w/scale,h/scale);
+ ctx.save();ctx.clip(town.path,'evenodd');ctx.drawImage(base,-312,-300,2184,2100);ctx.restore();
+ const visible=rows.filter(c=>c.box[2]>left&&c.box[3]>top&&c.box[0]<left+w/scale&&c.box[1]<top+h/scale);
+ const outline=(path,color,width,dash=[])=>{
+  ctx.setLineDash(dash.map(n=>n/scale));ctx.lineJoin='round';ctx.lineWidth=width/scale;
+  ctx.strokeStyle=color;ctx.stroke(path);
+ };
+ for(const c of visible)outline(c.path,'#d2dfc986',1.15);
+ outline(town.path,'#15271c',5);outline(town.path,'#ffda85',3);
+ if(town.id==='yilou'){
+  ctx.save();ctx.beginPath();ctx.rect(1400,0,270,106);ctx.clip();
+  outline(town.path,'#153335',4);ctx.lineCap='round';outline(town.path,'#8dfbea',3,[2,5]);ctx.restore();
+ }
+ if($('#compare').checked&&town.old!==town.new){
+  outline(town.before,'#2e2426',3.8,[7,5]);outline(town.before,'#fff3ea',2,[7,5]);
+ }
+ ctx.restore();
+ const used=[];
+ function label(a,b,name,highlight=false,evidence=false){
+  const [u,v]=screen(a,b);
+  ctx.font=(highlight?'bold 16':'14')+'px system-ui';
+  const tw=ctx.measureText(name).width+16,th=highlight?31:27;
+  if(u<0||v<0||u>w||v>h)return;
+  const pos=[[10,-th/2],[-10-tw,-th/2],[-tw/2,10],[-tw/2,-10-th]];
+  for(const [dx,dy]of pos){
+   const l=u+dx,t=v+dy;
+   if(l<0||t<0||l+tw>w||t+th>h||used.some(([a,b,c,d])=>l<c+3&&l+tw>a-3&&t<d+3&&t+th>b-3))continue;
+   used.push([l,t,l+tw,t+th]);
+   ctx.fillStyle=highlight?'#ffdd97':evidence?'#9fe0d6':'#102b28e8';
+   ctx.beginPath();ctx.roundRect(l,t,tw,th,4);ctx.fill();
+   ctx.fillStyle=(highlight||evidence)?'#142c24':'#f7f0d7';ctx.textBaseline='middle';ctx.fillText(name,l+8,t+th/2);
+   break;
+  }
+  ctx.beginPath();ctx.arc(u,v,highlight?5:3.7,0,Math.PI*2);
+  ctx.fillStyle=evidence?'#92e7db':'#ffdf8b';ctx.fill();ctx.strokeStyle='#1a3028';ctx.lineWidth=2;ctx.stroke();
+ }
+ label(town.x,town.y,town.name,true);
+ if(town.id==='yilou'&&scale>1)label(...pt([131.845833,46.603611]),'鳳林遺址',false,true);
+ if(check)label(...pt(check.xy),check.seat,false,true);
+ for(const c of visible)if(c!==town&&scale>.65)label(c.x,c.y,c.name);
+ $('.old').hidden=!$('#compare').checked||town.old===town.new;
+ $('#coords').textContent=coords(x,y);
+}
+const fmt=n=>n.toLocaleString('en-US');
+function pick(id,anchor=null){
+ check=anchor;town=get(id)||get('yilou');$('#town').value=town.id;
+ const c=town,dom=c.ref!=null;
+ $('.guess').hidden=town.id!=='yilou';
+ $('.old').hidden=!$('#compare').checked||town.old===town.new;
+ history.replaceState(null,'','#'+opening.epoch+'/'+c.id);
+ $('#title').innerHTML='<div class="eyebrow">'+(dom?'郡國與治所':'域外聚落')+'　·　'+(c.old===c.new?'沿用原界':'調整邊界')+'</div><h2>'+c.name+'</h2>';
+ $('#scope').innerHTML='<div class="pair"><div><small>原面積 km²</small><b>'+fmt(c.was)+'</b></div><div><small>現面積 km²</small><b>'+fmt(c.area)+'</b></div></div>';
+ const link=(url,s)=>'<a href="'+url+'" target="_blank" rel="noopener">'+s+'</a>';
+ let msg='';
+ if(dom){
+  msg='<strong>史地參照　'+c.seat+'</strong><p>'+coords(...pt(c.ref))+'</p>';
+  if(c.id==='jiangxia'&&c.inside==='wuchang')msg+='<p>吳方郡治參照武昌，遊戲保留夏口軍事節點。</p>';
+  if(c.id==='zhuya'&&c.inside==='outside')msg+='<p>徐聞僑治在海峽北岸，遊戲據點仍在島上。</p>';
+  if(c.id==='xiping')msg+='<p>西都與湟水流域有依據。湟中羌、梁燒羌另設據點，與跨期西平參照範圍重疊。</p>';
+  if(check&&check.before===check.after)msg+='<p>居延為張掖居延屬國，與張掖郡分列。早期開局未單設據點，暫留原分區，不能據此推斷屬酒泉。</p>'+link('https://zh.wikisource.org/wiki/後漢書/卷113','《後漢書》卷113');
+  else if(check)msg+='<p>'+check.seat+'縣址　'+get(check.before).name+' → '+get(check.after).name+'</p>'+link('https://zh.wikisource.org/zh-hant/後漢書/卷'+check.volume,'《後漢書》卷'+check.volume);
+  msg+='<p class="muted">跨期底表中有分區的參照格，'+(+c.guide*100).toFixed(1)+'% 落入本區。此比例只用於篩查差異。</p><p>'+c.note+'</p>'+c.sources.slice(0,3).map((url,i)=>link(url,'史料 '+(i+1))).join('　');
+ }else{
+  msg='<strong>山脊及水系附近的邊緣格</strong><p>'+c.prior+'% → '+c.near+'%</p><p class="muted">以一格為鄰域。此值衡量地形貼合程度，無法證明古代疆界。</p>';
+  if(c.id==='yilou'||c.id==='okjeo'){
+   msg+='<p>挹婁在夫餘東北，濱海，南接北沃沮。遊戲用東沃沮節點代表南北聚落。青色點線為推定北界，史料未記其極。</p><p>208 年貢屬與直接統治有別。鳳林為考古參照，未定為當年都城。</p>'+
+    link('https://zh.wikisource.org/zh-hant/三國志/卷30','《三國志》卷三十')+'　'+link('https://www.fx361.com/page/2016/1229/19636422.shtml','鳳林發掘')+'　'+link('https://www.nopss.gov.cn/n1/2024/0628/c373410-40266537.html','七星河研究');
+  }else msg+='<p>按聚落位置、山脊、河谷與海岸推定遊戲分區。古代勢力的活動範圍可能互有重疊。</p>';
+ }
+ $('#evidence').innerHTML=msg;
+ $('#cases').replaceChildren();
+ for(const d of opening.changes){
+  const b=document.createElement('button');
+  b.textContent=d.seat+(d.before===d.after?' · 待考':'');
+  b.onclick=()=>pick(d.after,d);$('#cases').append(b);
+ }
+ if(!opening.changes.length)$('#cases').textContent='本期無需調整的分郡縣址。';
+ fit();
+}
+function select(epoch,id){
+ opening=data.openings.find(t=>t.epoch===+epoch)||data.openings.find(t=>t.epoch===20810);
+ $('#epoch').value=opening.epoch;
+ rows=opening.cities;
+ $('#town').replaceChildren(...rows.map(c=>new Option(c.name,c.id)));
+ for(const c of rows){
+  if(c.path)continue;
+  c.path=new Path2D(data.paths[c.new]);c.before=new Path2D(data.paths[c.old]);
+  const pts=data.paths[c.new].match(/-?[\d.]+/g).map(Number);
+  const xs=pts.filter((_,i)=>!(i%2)),ys=pts.filter((_,i)=>i%2);
+  c.box=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];
+ }
+ pick(id);
+}
+$('#epoch').onchange=e=>select(e.target.value,town.id);
+$('#town').onchange=e=>pick(e.target.value);
+$('#compare').onchange=paint;$('#relief').onchange=paint;
+$('#more').onclick=()=>zoom(1.4);$('#less').onclick=()=>zoom(1/1.4);
+$('#fit').onclick=fit;
+$('#all').onclick=()=>{x=780;y=750;scale=.95*Math.min(w/2184,h/2100);paint()};
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0012),e.offsetX,e.offsetY)};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y]};
+canvas.onpointermove=e=>{if(drag){x=drag[2]-(e.clientX-drag[0])/scale;y=drag[3]-(e.clientY-drag[1])/scale;paint()}};
+canvas.onpointercancel=()=>drag=null;
+canvas.onpointerup=e=>{
+ if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4){
+  const u=x+(e.offsetX-w/2)/scale,v=y+(e.offsetY-h/2)/scale;
+  ctx.save();ctx.resetTransform();const hit=rows.find(c=>ctx.isPointInPath(c.path,u,v,'evenodd'));ctx.restore();
+  if(hit)pick(hit.id);
+ }
+ drag=null;
+};
+image.src='expanded.webp';
+Promise.all([fetch('districts.json').then(r=>r.json()),image.decode(),fetch('terrain.rgba').then(r=>r.arrayBuffer())]).then(([values,,rgba])=>{
+ relief.width=1092;relief.height=1050;
+ relief.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba),1092,1050),0,0);
+ data=values;resize();window.addEventListener('resize',resize);
+ $('#epoch').replaceChildren(...data.openings.map(t=>new Option(Math.floor(t.epoch/100)+' 年 '+t.epoch%100+' 月',t.epoch)));
+ select(...location.hash.slice(1).split('/'));
+}).catch(e=>{$('#coords').textContent='載入失敗，請刷新頁面';console.error(e)});
+</script></html>

@@ -1,0 +1,142 @@
+before 30 openings, 6310 anchors, 4270 identical core paths, areas and colours
+references not held 11 Counter({('jiangxia', 'wuchang'): 8, ('zhuya', 'outside'): 3})
+below half 30 Counter({'xiping': 30})
+no comparable band []
+overlaps 2129697 2390013
+nanxiang ('xiangyang',) 12 27
+leling ('bohai', 'lean') 18 56
+guangping ('zhao',) 21 28
+leping ('changshan', 'taiyuan', 'zhao') 18 92
+shian ('linhe',) 29 15
+dongguan ('beihai', 'qi') 8 13
+ruyin ('jiujiang', 'qiao') 2 33
+cases 214 adjusted 108 remain Counter({'xihai': 5})
+[(18402, 231), (18806, 231), (19001, 231), (19110, 231), (19406, 231), (19606, 231), (19707, 231), (19803, 231), (20001, 218), (20105, 218), (20206, 218), (20709, 218), (20810, 191), (20906, 191), (21011, 191), (21107, 191), (21206, 191), (21212, 191), (21508, 43), (21707, 43), (21907, 43), (22107, 48), (22507, 15), (22702, 15), (23402, 15), (23501, 15), (23801, 15), (24901, 15), (26305, 48), (27911, 0)]
+restored narrow joins 0 ['oceo', 'dunxun', 'madurai', 'okjeo']
+unassigned land at joins 644
+shared cells buyeo 54
+shared cells okjeo 31
+yueban 悅般國 715 3703 1 47.6 3188 1 79.9
+wusun 烏孫 1268 8067 1 44.7 8127 1 73.6
+cheshi 車師後部 853 4611 1 25.6 5022 1 54.8
+shule 疏勒國 447 3251 1 53.5 3472 1 79.7
+qiuci 龜茲國 795 2841 1 43.8 2854 1 76.8
+yanqi 焉耆國 552 843 1 60.9 1019 1 97.4
+xiyu 西域長史府 919 5576 1 39.5 5255 1 72.3
+yutian 于闐國 506 2693 1 48.4 2361 1 71.5
+wucha 烏秅 76 631 1 69.7 619 1 82.7
+shanshan 鄯善國 632 8482 1 39.8 8958 1 65.0
+yamatai 邪馬臺國 8 107 2 75.8 113 2 81.8
+kuna 狗奴國 5 122 1 64.1 125 1 69.2
+toma 投馬國 19 127 3 51.2 134 3 64.3
+funan 扶南 144 1051 1 58.2 1115 1 69.1
+oceo 扶南港 111 470 2 46.3 383 2 54.5
+linyi 林邑 18 286 2 67.5 304 2 76.9
+shan 撣國 115 669 1 75.3 614 1 87.8
+pyu 毗濕奴城 61 401 1 63.4 412 1 66.7
+halin 哈林城 43 371 1 55.6 342 1 61.8
+ksetra 室利差呾羅 39 146 1 41.7 157 1 63.0
+jinlin 金鄰 35 335 1 65.1 326 1 74.2
+dunxun 頓遜 24 263 2 84.4 261 2 85.2
+panpan 盤盤 30 193 1 82.1 201 1 87.5
+langyaxiu 狼牙脩 20 199 1 84.3 183 1 93.5
+yediao 葉調 41 413 2 82.5 454 2 92.9
+taxila 呾叉始羅 388 1580 1 59.0 1442 1 85.3
+mathura 秣菟羅 1297 6655 1 41.4 5868 1 73.2
+tamralipti 耽摩栗底 302 1551 3 55.9 1841 3 72.2
+madurai 馬杜賴 80 911 3 81.4 905 3 87.9
+anuradhapura 阿努拉德普勒 7 745 6 89.4 742 6 90.2
+danhan 彈汗山 4 2097 1 31.7 2101 1 32.1
+east_xianbei 鮮卑東庭 46 3416 1 49.8 3428 1 51.4
+buyeo 夫餘 413 2911 1 37.4 2856 1 54.5
+yilou 挹婁 1546 2690 1 46.1 3854 1 80.2
+okjeo 東沃沮 225 851 1 75.4 1076 1 78.9
+dongye 東濊 15 455 2 79.8 470 2 80.0
+baekje 伯濟國 3 277 3 47.2 276 3 47.9
+mokji 目支國 39 563 8 85.3 570 8 88.5
+saro 斯盧國 46 416 1 83.7 384 1 96.5
+saketa 娑枳多 177 904 1 17.6 845 1 41.3
+kausambi 憍賞彌 316 1127 1 35.7 1129 1 62.9
+pataliputra 華氏城 177 1494 1 38.7 1611 1 54.9
+campa 瞻波 185 893 1 40.3 738 1 56.3
+huangzhong 湟中羌 26 850 1 62.4 876 1 67.0
+liangshao 梁燒羌 61 609 1 51.2 592 1 63.0
+zhangzhung 象雄 233 1998 1 69.0 1951 1 80.1
+changed 46 of 68 hits of edges [[3642 6972]
+ [5182 7262]] [0.52237522 0.71357753]
+layers 44 shapes 427 dated records 6310
+30 GIS grids round-trip, 0 missing cells, 0 double assignments
+54 7 155998
+{
+  "laea": [
+    105.277957,
+    25.616202,
+    1953.660104,
+    1003.64884,
+    838.092468
+  ],
+  "residual_px": [
+    6.52,
+    21.07,
+    5.73,
+    10.57,
+    12.61,
+    7.98,
+    24.81,
+    28.07,
+    6.25,
+    32.46,
+    49.75,
+    16.73,
+    8.83,
+    38.08,
+    42.61
+  ],
+  "rms_px": 25.1,
+  "seats": 160,
+  "supplemental": 23,
+  "corrected": [
+    "anding",
+    "yiyang",
+    "yingchuan",
+    "yunnan",
+    "bohai",
+    "tianshui",
+    "beihai",
+    "runan",
+    "lelang",
+    "daifang",
+    "wenshan",
+    "xinggu",
+    "luling",
+    "linhe",
+    "hepu",
+    "changshan",
+    "pingyuan",
+    "dongping",
+    "shangdang",
+    "zhuya",
+    "zhangye",
+    "dunhuang",
+    "julu",
+    "qinghe",
+    "linchuan",
+    "dangqu",
+    "changli",
+    "hengyang",
+    "xiangdong",
+    "leling"
+  ],
+  "unmatched": [],
+  "offshore": [],
+  "entries": 219
+}
+after 30 openings, 6310 anchors, 4270 identical core paths, areas and colours
+references not held 11 Counter({('jiangxia', 'wuchang'): 8, ('zhuya', 'outside'): 3})
+below half 30 Counter({'xiping': 30})
+no comparable band []
+overlaps 2129760 2388753
+525 unique curves, 6310 verified records
+[('敦煌', 133720, 133720), ('夫餘', 125139, 123960), ('挹婁', 107748, 160069), ('東沃沮', 40807, 49364)]
+5890 legacy comparisons, 4270 shared mainland districts
+30 openings, 420 territory pins, 960 directional march lines

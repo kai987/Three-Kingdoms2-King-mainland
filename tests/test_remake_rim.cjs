@@ -66,6 +66,23 @@ for(const folder of ['campaigns','supplements']){
   assert.equal(mesh.grid.width,1092);
   assert.equal(mesh.paths.length,active.length);
   assert([...mesh.areas.values()].every(a=>a>0));
+  // Check the actual dated ownership grid, independently of the SVG labels.
+  const owner=(lon,lat)=>active[mesh.zones[at(mesh.grid,...GameMapExtent.project(lon,lat))]-1]?.id;
+  const epoch=chart.epoch;
+  for(const [child,parent,lon,lat] of [
+   ['nanxiang','nanyang',111.52,32.88],['guangping','wei',114.72307,36.70103],
+   ['leling','pingyuan',117.58,37.52],['leping','shangdang',113.7,37.61],
+   ['shian','lingling',110.296,25.276],['dongguan','langya',118.60,35.93],
+   ['ruyin','runan',115.814,32.895]
+  ]){
+   assert.equal(owner(lon,lat),base.active_cities.includes(child)?child:parent,file+' '+child);
+  }
+  const yi=active.findIndex(c=>c.id==='yilou');
+  for(const neighbour of ['buyeo','okjeo']){
+   const j=active.findIndex(c=>c.id===neighbour);
+   assert.ok(mesh.edges.some(e=>(e.a===yi&&e.b===j)||(e.a===j&&e.b===yi)),epoch+' '+neighbour);
+  }
+  assert.equal(owner(131.845833,46.603611),'yilou','Fenglin archaeological reference');
   const previous=old.districts({...context,active:active.slice(0,-keys.length)});
   for(const [i,c] of active.slice(0,-keys.length).entries()){
    if(!neighbours.includes(c.id))assert.equal(mesh.areas.get(c.id),previous.areas.get(c.id),c.id);

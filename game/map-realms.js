@@ -131,6 +131,9 @@
   const point=v=>[x(v),y(v)],round=v=>Math.round(v*8)/8;
   function knots(nodes,rim){
    const result=[point(nodes[0])],last=nodes.length-1;
+   // Full-cell corner rounding can cut a coastal pin out of a tiny island.
+   // Retain the same cell area and shared path, with a much smaller inset.
+   const islet=grid.atlas&&last<=10&&nodes[0]===nodes[last];
    for(let i=1;i<last;i++){
     const v=nodes[i],[cx,cy]=point(v);
     if(rim){
@@ -161,7 +164,7 @@
       const near=coord(nodes[i-1])+coord(nodes[i+1]);
       const mean=radius===1?(near+2*c)/4:
        (coord(nodes[i-2])+4*near+6*c+coord(nodes[i+2]))/16;
-      const cap=step*3/8;
+      const cap=islet?step/16:step*3/8;
       return round(c+Math.max(-cap,Math.min(cap,mean-c)));
      };
      result.push([smooth(x,cx),smooth(y,cy)]);
@@ -381,7 +384,28 @@
   }
   return pixels;
  }
- function worldDistricts(sites,core,lookup,districts,coreCount){
+ // Apply a dated county join only while the parent still holds that county.
+ // Older saves may lack a donor or have already opened the separate seat.
+ function countyJoins(sites,zones,divisions){
+  const epoch=globalThis.GameMapRegistration.epoch;
+  const codes=new Map(sites.map(([id],i)=>[id,i+1]));
+  for(const [child,parent,dates,donors,runs] of divisions){
+   const code=codes.get(parent);
+   if(!code||codes.has(child)||!dates.includes(epoch))continue;
+   const from=donors.map(id=>codes.get(id));
+   if(from.includes(undefined))continue;
+   // Do not apply a partial correction to an unrecognised custom partition.
+   let valid=true;
+   for(let i=0;i<runs.length&&valid;i+=2){
+    for(let p=runs[i];p<runs[i+1];p++){
+     if(!from.includes(zones[p])){valid=false;break;}
+    }
+   }
+   if(valid)for(let i=0;i<runs.length;i+=2)zones.fill(code,runs[i],runs[i+1]);
+  }
+ }
+
+ function worldDistricts(sites,core,lookup,districts,coreCount,survey){
   const step=2;
   let width=936,height=900;
   let costs=new Uint8Array(lookup.length),zones=new Uint16Array(lookup.length);
@@ -400,7 +424,7 @@
   let grid={width,height,step,costs,atlas:true,exclusive:true};
   // Surface corrections must never turn an unassigned cell into district terrain.
   const {water=[],dry=[]}=globalThis.GameWorldChart;
-  for(const [runs,cost] of [[water,3],[dry,1]]){
+  for(const [runs,cost] of [[water,3],[dry,1],[survey?.wet??[],3]]){
    for(let j=0;j<runs.length;j+=2){
     for(let p=runs[j];p<runs[j+1];p++)if(costs[p])costs[p]=cost;
    }
@@ -408,6 +432,7 @@
   const atlas=globalThis.GameRimDistricts;
   const cut=atlas?sites.findIndex(([id])=>atlas.runs[id]):-1;
   joinFragments(grid,zones,cut<0?sites:sites.slice(0,cut),coreCount);
+  if(survey)countyJoins(sites,zones,survey.divisions);
   if(cut>=0){
    // Translate existing cells without resampling the mainland.
    const pad=old=>{
@@ -449,7 +474,10 @@
   joinFragments(grid,zones,survey);
   for(const id of Object.keys(chart.districts))sites.push([id,...records[id][0]]);
   if(rim)for(const id of Object.keys(rim.runs))sites.push([id,...extent.project(...rim.sites[id])]);
-  const mesh=worldDistricts(sites,{grid,zones},lookup,chart.districts,ids.length);
+  // Dated GIS contours belong to the display atlas. The undated route
+  // compiler continues to use the frozen road and coast survey.
+  const boundaries=globalThis.GameMapAdministration?.survey;
+  const mesh=worldDistricts(sites,{grid,zones},lookup,boundaries?.frontier??chart.districts,ids.length,boundaries);
   const index=new Map(sites.map(([id],i)=>[id,i]));
   return {mesh,index,sites};
  }
