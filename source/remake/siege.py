@@ -12,6 +12,9 @@ from . import battle_experience, battle_grid, presentation, equipment
 from .officers import OFFICER_TROOP_CAP
 
 SCHEMA = 'tk2-siege-v1'
+from contextvars import ContextVar
+
+delegated = ContextVar('delegated_battle',default=None)
 SIDES = ('attackers', 'defenders')
 KINDS = ('infantry', 'archer', 'cavalry', 'general')
 ORDERS = ('advance', 'retreat', 'wait', 'surround')
@@ -119,6 +122,7 @@ def _player_side(state):
 
 
 def player_engaged(state,row=None):
+    if delegated.get() is state:return False
     battle=state.battle
     if battle_grid.player_side(state,battle) is None:
         return False

@@ -498,7 +498,19 @@ _NEIGHBORS = tuple(
 )
 
 
-def _paths(state, battle, actor, budget=None, *, destination=None):
+def _blockers(battle):
+    # A view is read-only. Rebuild after every submitted move, death or conversion.
+    cells=bytearray(len(_CELLS))
+    positions=battle['extended']['tactical']['positions']
+    for side in SIDES:
+        for unit in battle[side]:
+            p=positions.get(str(unit['id']))
+            if p and _live(battle,unit):
+                cells[p['y']*COLUMNS+p['x']]=1
+    return cells
+
+
+def _paths(state, battle, actor, budget=None, *, destination=None, blockers=None):
     """Search one move to its first optimal arrival, or the entire reachable field."""
     side, unit = _unit(battle, actor)
     if unit is None:
@@ -506,11 +518,7 @@ def _paths(state, battle, actor, budget=None, *, destination=None):
     row = battle['extended']['tactical']
     start = row['positions'][str(unit['id'])]
     source = (start['x'], start['y'])
-    live = {str(other['id']) for side in SIDES for other in battle[side] if _live(battle, other)}
-    seen = bytearray(len(_CELLS))
-    for key, point in row['positions'].items():
-        if key in live:
-            seen[point['y']*COLUMNS + point['x']] = 1
+    seen = _blockers(battle) if blockers is None else blockers.copy()
     field = _field(battle)
     classes = field['classes']  # _library validates all terrain codes on load.
     costs = movement_costs(state, unit)
@@ -607,7 +615,7 @@ def view(game, state, battle):
     if not battle or 'tactical' not in battle['extended']:
         return None
     from .campaign_expansion import TACTICS
-    from .tactical_ai import tactic_reason
+    from .tactical_ai import tactic_reasons
     row = battle['extended']['tactical']
     own = player_side(state, battle) or 'defenders'
     foe = 'defenders' if own == 'attackers' else 'attackers'
@@ -618,6 +626,9 @@ def view(game, state, battle):
     automatic = battle_auto_deployment.view(game,state,battle)
     placing = bool(placement and placement['pending'])
     actors = {}
+    from . import battle_allegiance
+    capacity = battle_allegiance.receivers(state) if not placing else None
+    blockers = None
     for actor in battle[own]:
         if placing or not player_controls(state, battle, actor):
             reason = battle_placement.REASON if placing else ALLY_CONTROL_REASON
@@ -631,19 +642,19 @@ def view(game, state, battle):
         cells = []
         movement_reason=move_reason(battle,actor,own)
         if can_act and not movement_reason:
-            source, distances, _ = _paths(state, battle, actor, row['points'][own])
+            if blockers is None:
+                blockers=_blockers(battle)
+            source, distances, _ = _paths(state, battle, actor, row['points'][own],blockers=blockers)
             cells = [dict(x=x, y=y, cost=cost) for (x, y), cost in sorted(distances.items(),
                 key=lambda item: (item[0][1], item[0][0])) if (x, y) != source]
         attack_reasons = {str(target['id']): attack_reason(battle, actor, target, own) for target in battle[foe]}
         duel_reasons = {key: value or ('受擾亂部隊不能挑戰單挑。'
             if battle['extended']['support'][str(actor['id'])]['stunned'] else '')
             for key, value in attack_reasons.items()}
-        tactic_reasons = {str(tid): {str(target['id']): tactic_reason(state, battle, actor,
-            target, own, foe, terrain, tactic) for target in battle[foe]}
-            for tid, tactic in enumerate(TACTICS)}
+        reasons_by_tactic = tactic_reasons(state,battle,actor,own,foe,reason,capacity)
         from . import battle_services, tactic_effects
         previews={str(tid): {str(target['id']): tactic_effects.preview(state,battle,actor,target,own,foe,tid)
-                   for target in battle[foe] if not tactic_reasons[str(tid)][str(target['id'])]}
+                   for target in battle[foe] if not reasons_by_tactic[str(tid)][str(target['id'])]}
                   for tid in range(len(TACTICS)) if tid!=11}
         actors[str(actor['id'])] = dict(can_act=bool(can_act), reason=reason,
             move_reason=movement_reason,
@@ -652,8 +663,8 @@ def view(game, state, battle):
             attack_targets=[u['id'] for u in battle[foe] if not attack_reasons[str(u['id'])]],
             duel_targets=[u['id'] for u in battle[foe] if not duel_reasons[str(u['id'])]],
             tactic_targets={tid: [u['id'] for u in battle[foe] if not reasons[str(u['id'])]]
-                            for tid, reasons in tactic_reasons.items()},
-            attack_reasons=attack_reasons, duel_reasons=duel_reasons, tactic_reasons=tactic_reasons,
+                            for tid, reasons in reasons_by_tactic.items()},
+            attack_reasons=attack_reasons, duel_reasons=duel_reasons, tactic_reasons=reasons_by_tactic,
             tactic_previews=previews)
     return dict(schema=VIEW_SCHEMA, battle_id=battle['id'], round=battle['round'], map_id=row['map_id'],
         grid=dict(columns=COLUMNS, rows=ROWS, tile_size=TILE_SIZE), side=row['side'],

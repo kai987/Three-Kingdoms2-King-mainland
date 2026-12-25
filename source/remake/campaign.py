@@ -781,6 +781,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                'allocate': self._allocate, 'allocation_close':self._allocation_close,
                                'recruit': self._recruit, 'depart': self._depart,
                                'attack': self._attack, 'retreat': self._retreat, 'settle': self._settle,
+                               'battle_quick':lambda state,payload:battle_survey.delegate(self,state,payload),
                                'battle_move':self._battle_move, 'battle_wait':self._battle_wait,
                                'battle_place':self._battle_place,
                                'battle_facility':self._battle_facility,
@@ -823,7 +824,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if kind not in ('allocate', 'allocation_close'):
                         command_books.close_allocation(candidate, candidate.player)
                     if candidate.phase == 'battle' and kind in {
-                            'attack','retreat','battle_move','battle_wait','battle_facility','tactic',
+                            'attack','retreat','battle_quick','battle_move','battle_wait','battle_facility','tactic',
                             'duel_start','duel_action','siege_form','siege_orders','siege_step','siege_withdraw'}:
                         battle_supply.ensure(candidate,candidate.battle)
                     methods[kind](candidate, payload)

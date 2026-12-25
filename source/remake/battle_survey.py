@@ -129,3 +129,22 @@ def pressure(piece, target, units):
     if contacts:
         return 18 if rear else 10
     return 0
+
+
+def delegate(game,state,payload):
+    """Hand both sides to the same AI loop, stopping at the normal result screen."""
+    from . import battle_grid, battle_placement, siege
+    from .errors import GameError
+    battle=state.battle
+    if (not enabled(state) or state.phase!='battle' or not battle or payload!={'battle_id':battle['id']}
+            or battle_placement.pending(battle) or battle['extended'].get('siege') or battle['extended']['duel']
+            or battle_grid.player_side(state,battle)!=battle['extended']['tactical']['side']):
+        raise GameError('操作参数无效。')
+    token=siege.delegated.set(state)
+    previous=getattr(game,'_presentation_capture',None)
+    game._presentation_capture=None
+    try:
+        game._resolve_ai_battle(state,settle=False)
+    finally:
+        game._presentation_capture=previous
+        siege.delegated.reset(token)

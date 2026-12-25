@@ -9,6 +9,7 @@
  function current(view){const row=view?.game?.battle?.extended?.siege;return row?.schema==='tk2-siege-v1'?row:null;}
  function ownSide(view){return battleView()?.playerSide(view)??(view?.game?.battle?.attacker===view?.game?.player?'attackers':'defenders');}
  function create(options={}){
+  let draftAssault=null;
   let key='',draftFormation=0,draftOrders=null,draftPieces=null,selectedPiece=null,automatic=false,timer=null,requesting=false;
   const locale=()=>options.i18n?.locale==='ja'?'ja':'zh-Hant';
   const text=(tc,ja)=>locale()==='ja'?ja:tc;
@@ -17,7 +18,7 @@
   const view=()=>options.getView();
   function synchronize(){
    const value=view(),row=current(value),next=row?[value.catalog?.scenario_id,value.game.seed,value.game.battle.id,row.actor,row.target].join(':'):'';
-   if(next!==key){stop();key=next;draftFormation=0;draftOrders=null;draftPieces=null;selectedPiece=null;}
+   if(next!==key){stop();key=next;draftAssault=null;draftFormation=0;draftOrders=null;draftPieces=null;selectedPiece=null;}
    if(row&&!draftOrders)draftOrders={...row.orders?.[ownSide(value)]};
    if(row&&row.piece_orders&&!draftPieces)draftPieces={...row.piece_orders[ownSide(value)]};
    return row;
@@ -37,7 +38,7 @@
    if(row.stage==='formation'){stop();return;}
    if(!['orders','combat'].includes(row.stage))return stop();
    if(!await advance(true))return;
-   if(automatic&&current(view()))timer=setTimeout(tick,450);else stop();
+   if(automatic&&current(view()))timer=setTimeout(tick,450/(options.speed?.()||1));else stop();
   }
   async function advance(fromAutomatic=false){
    // A paused combat stage may have unsent edits. Apply the current four
@@ -46,7 +47,7 @@
    if(fromAutomatic&&!automatic)return true;
    return send('siege_step');
   }
-  function reset(){stop();key='';draftFormation=0;draftOrders=null;draftPieces=null;selectedPiece=null;}
+  function reset(){stop();key='';draftAssault=null;draftFormation=0;draftOrders=null;draftPieces=null;selectedPiece=null;}
   function state(){const row=synchronize();return {formation:draftFormation,orders:{...draftOrders},pieceOrders:draftPieces?{...draftPieces}:null,selectedPiece,automatic,stage:row?.stage??null};}
   const pieceName=unit=>kindName(unit.kind)+(unit.kind==='general'?'':Number(unit.id.slice(1)));
   const pieceLive=unit=>!unit.withdrawn&&(unit.kind==='general'?unit.health>1:unit.troops>0);
@@ -82,11 +83,13 @@
     (row.stage==='formation'?`<label class="field">${text('城戰方略','攻城方針')}<select id="assault-order">${(w.fort===side?
       [['hold','固守 · 箭樓掩護','守備 · 櫓から射撃'],['sally','出擊 · 開門較快，近戰增強','出撃 · 開門を早め白兵強化']]:
       [['ram','衝車 · 平地破門快','破城槌 · 平地向き'],['stone','投石器 · 跨越護城河','投石機 · 堀を越える'],['ladder','雲梯 · 開啟兩翼','雲梯 · 両翼を開く'],['parley','勸降 · 敵糧不足且我兵兩倍','降伏勧告 · 敵糧不足かつ兵力二倍']])
-      .map(([id,a,b])=>`<option value="${id}" ${[w.engine,w.defence].includes(id)?'selected':''}>${text(a,b)}</option>`).join('')}</select></label>`:''):'';
+      .map(([id,a,b])=>`<option value="${id}" ${(draftAssault?draftAssault===id:[w.engine,w.defence].includes(id))?'selected':''}>${text(a,b)}</option>`).join('')}</select></label>`:''):'';
    return heading+works+terrain+introduction+(row.stage==='formation'?`${locked?'<p>'+text('城內守方使用原版固定城防陣位。','城内側は原作の固定防衛配置を使います。')+'</p>':formation}<button type="button" class="primary" id="siege-form">${locked?text('確認守城陣','防衛配置を確認'):text('確定陣形','陣形を決定')}</button>`:`${draftPieces?`<details class="siege-group-orders"><summary>${text('按兵種統一下令','兵種ごとの一括命令')}</summary>${orders}</details>${pieces}`:orders}<div class="actions"><button type="button" id="siege-run" class="primary">${automatic?text('暫停改令','停止して命令を変更'):text('開始交戰','交戦を進める')}</button><button type="button" id="siege-step" ${automatic?'disabled':''}>${text('推進一巡','1巡進める')}</button></div>`)+`<p class="small">${text('本次接敵已使用2機動；布陣與逐隊命令不另耗命令書或機動力。','接敵時に機動力2を消費済みです。陣形と各隊への命令に追加の命令書・機動力は使いません。')}</p><button type="button" id="siege-withdraw">${text('退出本次交鋒','この交戦から退く')}</button><ul class="battle-log">${view().game.battle.log.slice(-6).map(line=>`<li>${escape(options.i18n?.t?.(line)||line)}</li>`).join('')}</ul>`;
   }
   function bind(host){
    synchronize();
+   const assault=host.querySelector('#assault-order');
+   if(assault)assault.onchange=()=>{draftAssault=assault.value;};
    for(const button of host.querySelectorAll('[data-siege-formation]'))button.onclick=()=>{draftFormation=Number(button.dataset.siegeFormation);options.refresh();};
    for(const input of host.querySelectorAll('[data-siege-order]'))input.onchange=()=>{const kind=input.dataset.siegeOrder;draftOrders[kind]=input.value;if(draftPieces){for(const unit of current(view()).units.filter(unit=>unit.side===ownSide(view())&&unit.kind===kind))draftPieces[unit.id]=input.value;for(const control of host.querySelectorAll('[data-siege-piece-order]'))if(Object.hasOwn(draftPieces,control.dataset.siegePieceOrder))control.value=draftPieces[control.dataset.siegePieceOrder];}};
    for(const input of host.querySelectorAll('[data-siege-piece-order]'))if(draftPieces&&Object.hasOwn(draftPieces,input.dataset.siegePieceOrder))input.onchange=()=>{draftPieces[input.dataset.siegePieceOrder]=input.value;selectedPiece=input.dataset.siegePieceOrder;};

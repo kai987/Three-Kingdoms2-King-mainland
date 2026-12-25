@@ -73,6 +73,14 @@ def check_keys(payload, *keys):
     check(set(payload) == {'action', 'city', *keys})
 
 
+def _new_fleet(state, owner, captain, hull):
+    ship = dict(owner=owner, captain=captain, hull=hull, hp=100, blocked=False,
+                mission='', route='', target='', enemy='', remaining=0)
+    if battle_survey.enabled(state):
+        ship.update(formation='line', order='volley')
+    return ship
+
+
 def fleet_order(game, state, home, pool, data):
     action = data['action']
     ships = pool['fleets']
@@ -103,10 +111,7 @@ def fleet_order(game, state, home, pool, data):
         check(home.gold >= cost and any(other(r, home.id) and mode in (r['mode'], 'both') for r in routes.values()))
         command_books.spend(state, home, 'strategy')
         home.gold -= cost
-        ships[home.id] = dict(owner=home.owner, captain=ident, hull=hull, hp=100,
-                              blocked=False, mission='', route='', target='', enemy='', remaining=0)
-        if modern:
-            ships[home.id].update(formation='line',order='volley')
+        ships[home.id] = _new_fleet(state, home.owner, ident, hull)
         return
     if modern and 'formation' in data:
         check_keys(data,'route','mission','order','formation')
@@ -327,6 +332,13 @@ def plan(game, state):
         command_books.spend(state, city, 'strategy')
         command_books.spend(state, city, 'strategy')
         city.gold -= HULLS['fighter'][0]
-        ships[city.id] = dict(owner=city.owner, captain=captain, hull='fighter', hp=100,
-                             blocked=False, mission='patrol', route=route['id'], target=opponent,
-                             enemy=attack['owner'], remaining=1)
+        guard = _new_fleet(state, city.owner, captain, 'fighter')
+        guard.update(mission='patrol', route=route['id'], target=opponent,
+                     enemy=attack['owner'], remaining=1)
+        if battle_survey.enabled(state):
+            weather = naval_battle.conditions(state, route, city.id, opponent)
+            if weather['wind'] > 0 and not weather['storm'] and attack['formation'] == 'linked':
+                guard['order'] = 'fire'
+            elif weather['flow'] > 0 or weather['wind'] < 0:
+                guard.update(formation='wedge', order='board')
+        ships[city.id] = guard

@@ -50,9 +50,10 @@ def advance(state,battle,row):
     enemy='attackers' if side=='defenders' else 'defenders'
     engine=w['engine']
     if engine=='parley':
+        from .tactical_ai import _ration_nutrition
         soldiers=lambda s:sum(u['troops'] for u in battle[s])
         if (side=='defenders' and soldiers(enemy)>=2*soldiers(side) and
-                battle_supply.available(state,battle,side)<=battle_supply.daily_units(battle,side)):
+                _ration_nutrition(state,battle,side)<=battle_supply.daily_units(battle,side)):
             w['gate']=0
             for piece in row['units']:
                 if piece['side']==side:

@@ -28,7 +28,7 @@ GET_PATHS = frozenset(('/api/state', '/api/city-preview', '/api/march-config',
 POST_PATHS = frozenset(('/api/command', '/api/load', '/api/transfer-preview', '/api/logistics-preview', '/api/regional-market-preview', '/api/strategic-granary-preview', '/api/infrastructure-preview'))
 COMMANDS = frozenset(('new', 'strategy', 'persuade_officer', 'recruit_officer', 'transfer',
                      'tactic', 'duel_start', 'duel_action', 'allocate', 'allocation_close', 'recruit',
-                     'depart', 'attack', 'battle_move', 'battle_place', 'battle_wait', 'battle_facility', 'battle_reinforce', 'retreat', 'settle', 'end_turn', 'ai',
+                     'depart', 'attack', 'battle_quick', 'battle_move', 'battle_place', 'battle_wait', 'battle_facility', 'battle_reinforce', 'retreat', 'settle', 'end_turn', 'ai',
                      'siege_form','siege_orders','siege_step','siege_withdraw','battle_decline_support',
                      'arrivals', 'observe_turn', 'observer_control', 'hire_staff', 'reject_staff', 'staff_recruit',
                      'choose_successor', 'history_choice', 'three_visits', 'southern_mission', 'set_domestic', 'set_logistics', 'diplomacy',

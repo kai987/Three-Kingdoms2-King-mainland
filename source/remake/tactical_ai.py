@@ -108,6 +108,33 @@ def tactic_reason(state, battle, actor, target, own, foe, terrain, tactic):
             or _effect_reason(state, battle, actor, target, own, terrain, tactic))
 
 
+def tactic_reasons(state,battle,actor,own,foe,action_reason,capacity):
+    # Preserve the precise rejection priority of tactic_reason, including
+    # persuasion before learnability. No target or AP quote escapes this view.
+    from . import battle_grid as grid
+    from .campaign_expansion import TACTICS
+    from . import battle_allegiance
+    result={str(i):{} for i in range(len(TACTICS))}
+    points=battle['extended']['tactical']['points'][own]
+    learned=maximum_tactic(state.officers[actor['id']])
+    for target in battle[foe]:
+        key=str(target['id'])
+        common=_caster_target_reason(state,battle,actor,target,own,foe)
+        distances=None if common or action_reason else grid._tactic_distances(battle,own,actor,target)
+        for i,tactic in enumerate(TACTICS):
+            reason=common
+            if not reason and tactic[2]=='surrender':
+                reason=battle_allegiance.reason(state,battle,target,own,actor=actor,capacity=capacity)
+            if not reason:
+                if i>learned:
+                    reason='此武將尚未習得這項計略。'
+                else:
+                    reason=(action_reason or grid._range_reason(i,points,distances)
+                            or grid.tactic_terrain_reason(battle,actor,target,i))
+            result[str(i)][key]=reason
+    return result
+
+
 def legal_tactics(state, battle, actor, target, own, foe, terrain, tactics):
     if _caster_target_reason(state, battle, actor, target, own, foe):
         return []

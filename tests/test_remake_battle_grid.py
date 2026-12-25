@@ -47,6 +47,39 @@ def position(battle, ident, x, y):
 
 
 class BattleGridTests(unittest.TestCase):
+    def test_tactic_preview_batches_only_one_read_and_matches_each_action(self):
+        from remake import battle_allegiance
+        game, state, battle = fixture(3, 4)
+        for points in (30, 0):
+            battle['extended']['tactical']['points']['attackers'] = points
+            with patch.object(tactical_ai, '_caster_target_reason', wraps=tactical_ai._caster_target_reason) as cast, \
+                    patch.object(grid, '_tactic_distances', wraps=grid._tactic_distances) as dist, \
+                    patch.object(grid, '_blockers', wraps=grid._blockers) as blocks, \
+                    patch.object(battle_allegiance, 'receivers', wraps=battle_allegiance.receivers) as capacity:
+                rows = grid.view(game, state, battle)['actors']
+                self.assertEqual((cast.call_count, dist.call_count, blocks.call_count, capacity.call_count),
+                                 (12, 12, int(points > 0), 1))
+            for actor in battle['attackers']:
+                for target in battle['defenders']:
+                    for tid, tactic in enumerate(TACTICS):
+                        expected = tactic_reason(state, battle, actor, target, 'attackers', 'defenders', 'water', tactic)
+                        self.assertEqual(rows[str(actor['id'])]['tactic_reasons'][str(tid)][str(target['id'])], expected)
+
+    def test_defection_capacity_is_fresh_for_the_next_action(self):
+        from remake import battle_allegiance
+        _, state, battle = fixture(1, 1)
+        for key, city in state.cities.items():
+            city.id = key
+            city.roster = SimpleNamespace(officer_ids=[], rules=SimpleNamespace(city_officer_capacity=1))
+        target = battle['defenders'][0]
+        ids = state.cities['test-source'].roster.officer_ids
+        for count in (0, 1, 0):
+            ids[:] = [1] * count
+            capacity = battle_allegiance.receivers(state)
+            actual = battle_allegiance.reason(state, battle, target, 'attackers')
+            self.assertEqual(actual, battle_allegiance.reason(state, battle, target, 'attackers', capacity=capacity))
+            self.assertEqual(bool(actual), bool(count))
+
     def test_native_candidates_read_one_cost_row_per_eligible_actor(self):
         _, state, battle = fixture(2, 1)
         result = [dict(out=[0], incoming=[0], attacks=[None], moves=[]) for _ in range(2)]

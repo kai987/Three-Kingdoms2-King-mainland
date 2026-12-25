@@ -285,9 +285,10 @@
    // replay. It never submits an order, modifies a receipt or enters a save.
    soldierLabelMode=soldierLabelMode==='kind'?'troops':'kind';draw();return true;
   }
+  let playbackRate=1;
   function html(){
    const lang=locale();
-   return `<div class="nes-battle" data-battle-scene data-l10n-native="${lang}"><div class="nes-battle-toolbar"><span data-battle-scene-title>${text('戰場','戦場')}</span><span data-battlefield-label></span><span data-battle-deployment-label hidden></span><button type="button" data-soldier-label-toggle aria-pressed="false" aria-keyshortcuts="V" hidden>${text('標註：兵種／隊號 [V]','表示：兵種／隊番号 [V]')}</button><button type="button" data-battle-skip hidden>${text('略過演出','演出をスキップ')}</button></div><div data-duel-loadouts hidden></div><div class="nes-battle-viewport"><canvas width="1024" height="960" data-battle-canvas tabindex="0" role="img" aria-label="${text('戰場：點選旗標選將、空格預覽移動；方向鍵調整落點，Enter確認移動','戦場：旗を選び、空きマスで移動先を確認。矢印キーで調整し、Enterで移動')}"></canvas></div><p class="nes-battle-status" data-battle-caption aria-live="polite"></p><p class="visually-hidden" data-battle-description></p></div>`;
+   return `<div class="nes-battle" data-battle-scene data-l10n-native="${lang}"><div class="nes-battle-toolbar"><span data-battle-scene-title>${text('戰場','戦場')}</span><span data-battlefield-label></span><span data-battle-deployment-label hidden></span><button type="button" data-soldier-label-toggle aria-pressed="false" aria-keyshortcuts="V" hidden>${text('標註：兵種／隊號 [V]','表示：兵種／隊番号 [V]')}</button><button type="button" data-battle-speed hidden></button><button type="button" data-battle-skip hidden>${text('略過演出','演出をスキップ')}</button></div><div data-duel-loadouts hidden></div><div class="nes-battle-viewport"><canvas width="1024" height="960" data-battle-canvas tabindex="0" role="img" aria-label="${text('戰場：點選旗標選將、空格預覽移動；方向鍵調整落點，Enter確認移動','戦場：旗を選び、空きマスで移動先を確認。矢印キーで調整し、Enterで移動')}"></canvas></div><p class="nes-battle-status" data-battle-caption aria-live="polite"></p><p class="visually-hidden" data-battle-description></p></div>`;
   }
   function fit(){
    const box=host?.querySelector?.('.nes-battle-viewport');if(!box||!canvas)return;
@@ -315,6 +316,13 @@
    if(canvas){canvas.onclick=clickMap;canvas.onkeydown=mapKeydown;}
    if(!sameSurface&&root.ResizeObserver&&host){resizeObserver=new root.ResizeObserver(fit);resizeObserver.observe(host.querySelector('.nes-battle-viewport')||host);}
    host?.querySelector?.('[data-battle-skip]')?.addEventListener('click',skip);
+   const speed=host?.querySelector?.('[data-battle-speed]');
+   if(speed){
+    speed.hidden=!tacticalView(view)?.survey;
+    const label=()=>{speed.textContent=text('演出','演出')+' '+playbackRate+'×';};
+    speed.onclick=()=>{playbackRate=playbackRate===4?1:playbackRate*2;label();};
+    label();
+   }
    const labels=host?.querySelector?.('[data-soldier-label-toggle]');if(labels)labels.onclick=toggleSoldierLabels;
    if(host)host.dataset.sceneAssets=assetStatus;
    fit();updateText();draw();void load();void loadMarkers();if(current?.game?.battle?.extended?.siege||queue.some(scene=>validSiege(scene)||validSoldierScene(scene))){void loadSiege();void loadCombatActions();}return !!ctx;
@@ -405,7 +413,7 @@
    for(const [size,colour] of [[11,'#8a7846'],[10,'#edd08a'],[9,'#508a85'],[8.4,'#20687c']]){
     for(let i=0;i<589;i++)if(tile(i)==='3'){
      const [x,y]=center(i);
-     g.beginPath();g.fillStyle=colour;g.roundRect(x-size,y-size,size*2,size*2,4);g.fill();
+     g.beginPath();g.fillStyle=colour;g.roundRect(x-size,y-size,size*2,size*2,size*.89);g.fill();
      for(const j of [i+1,i+31])if(tile(j)==='3'&&(j!==i+1||i%31!==30))path([[x,y],center(j)],colour,size*2);
     }
    }
@@ -430,14 +438,28 @@
      }
     }
    }
-   for(const [w,c] of [[5,'#695135'],[3.2,'#efcd8a']])for(const i of roads){
-    for(const j of [i+1,i+31,i+30,i+32]){
+   // Join adjacent half-segments at the same midpoint. Only bend two-way
+   // land cells, preserving junction centres and straight bridge spans.
+   const links=new Map();
+   for(const i of roads){
+    const [x,y]=center(i),ends=[];
+    for(const j of [i-32,i-31,i-30,i-1,i+1,i+30,i+31,i+32]){
      if(!roads.has(j)||Math.abs(j%31-i%31)>1)continue;
-     if((j===i+30||j===i+32)&&(roads.has(i+31)||roads.has(j-31)))continue;
-     path([center(i),center(j)],bridges.has(i)||bridges.has(j)?(w===5?'#473425':'#bc8045'):c,w);
+     const dy=Math.sign(j-i)*31;
+     if([30,32].includes(Math.abs(j-i))&&(roads.has(i+dy)||roads.has(j-dy)))continue;
+     const [u,v]=center(j);
+     ends.push([(x+u)/2,(y+v)/2]);
     }
+    links.set(i,ends);
    }
-   for(let i=0;i<589;i++){const [x,y]=center(i);g.strokeStyle='#27382232';g.lineWidth=.45;g.strokeRect(x-8,y-8,16,16);}
+   for(const [w,c] of [[4.5,'#746038'],[3,'#efcd8a']])for(const [i,ends] of links){
+    const p=center(i);
+    if(ends.length===2&&!bridges.has(i)){
+     g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(...ends[0]);
+     g.quadraticCurveTo(...p,...ends[1]);g.stroke();
+    }else for(const q of ends)path([p,q],bridges.has(i)?(w>4?'#473425':'#bc8045'):c,w);
+   }
+   for(let i=0;i<589;i++){const [x,y]=center(i);g.strokeStyle='#27382225';g.lineWidth=.33;g.strokeRect(x-8,y-8,16,16);}
    const name=translate(view.catalog.cities?.find(c=>c.id===view.game.battle.target)?.name||view.game.battle.target);
    landscape={field:{id:saved.map_id,width:FIELD_WIDTH,height:FIELD_HEIGHT,camps:[record.camp]},image:sheet,
     binding:{kind:'survey'},authoritative:true,label_tc:name+' · 山川地形',label_ja:name+' · 地形戦場',
@@ -464,8 +486,20 @@
    if(frame?.scene.kind==='move'){const point=movementStage(frame.scene,frame.progress);if(point)out.set(frame.scene.actor,point);}return out;
   }
   function paintReachable(){
-   const quote=tacticalView(view)?.actors?.[String(selection.actor)];
-   for(const p of tacticalView(view)?.placement?.pending?tacticalView(view).placement.cells:quote?.reachable||[])if(cell(p)){rectangle(p.x*16+1,p.y*16+1,14,14,'rgba(255,255,255,.18)');outline(p.x*16+1,p.y*16+1,14,14,'#a7e7ff');}
+   const board=tacticalView(view),quote=board?.actors?.[String(selection.actor)];
+   const cells=board?.placement?.pending?board.placement.cells:quote?.reachable||[];
+   if(board?.survey){
+    // One continuous highlight, with a bright edge only at the movement limit.
+    const reachable=new Set(cells.filter(cell).map(p=>32*p.y+p.x));
+    for(const key of reachable){
+     const x=key%32*16,y=Math.floor(key/32)*16,edge='#c5f1ff';
+     rectangle(x,y,16,16,'rgba(124,221,245,.18)');
+     if(!reachable.has(key-1))rectangle(x,y,1,16,edge);
+     if(!reachable.has(key+1))rectangle(x+15,y,1,16,edge);
+     if(!reachable.has(key-32))rectangle(x,y,16,1,edge);
+     if(!reachable.has(key+32))rectangle(x,y+15,16,1,edge);
+    }
+   }else for(const p of cells)if(cell(p)){rectangle(p.x*16+1,p.y*16+1,14,14,'rgba(255,255,255,.18)');outline(p.x*16+1,p.y*16+1,14,14,'#a7e7ff');}
    const cursor=selection.destination;if(cell(cursor)){outline(cursor.x*16,cursor.y*16,16,16,'#ffe149');outline(cursor.x*16+1,cursor.y*16+1,14,14,INK);}
   }
   function flag(u,p,selected,enemy,attackable,marker){
@@ -868,6 +902,7 @@
    host.dataset.soldierLabelMode=soldierLabelMode;
    const labels=host.querySelector('[data-soldier-label-toggle]');if(labels){labels.hidden=!soldierBoard();labels.textContent=soldierLabelHint();labels.setAttribute?.('aria-pressed',String(soldierLabelMode==='troops'));labels.title=text('切換兵種／隊號與目前人數（V）','兵種／隊番号と現在の人数を切り替え（V）');}
    const title=host.querySelector('[data-battle-scene-title]');if(title)title.textContent=duel?text('陣前單挑','一騎討ち'):soldiers?(fieldEncounter?text('原版野戰 · 排兵布陣','原作の野戦・陣形'):text('原版城戰 · 排兵布陣','原作の城内戦・陣形')):validSiege(frame?.scene)?text('攻城戰','攻城戦'):frame?.scene?.kind==='move'?text('部隊移動','部隊の移動'):frame?.scene?.kind==='attack'?text('部隊對陣','部隊同士の戦闘'):text('戰場','戦場');
+   if(title&&soldiers&&tacticalView(view)?.survey)title.textContent=fieldEncounter?text('野戰 · 排兵布陣','野戦・陣形'):text('攻城 · 排兵布陣','城内戦・陣形');
    const fieldLabel=host.querySelector('[data-battlefield-label]'),field=selectedField();
    if(fieldLabel){fieldLabel.textContent=field?(locale()==='ja'?field.label_ja:field.label_tc)||field.field.id:text('參考戰場','参考戦場');fieldLabel.title=field?(locale()==='ja'?field.description_ja:field.description_tc)||'':text('地圖素材載入後顯示對應城池戰場','地図素材の読み込み後に都市の戦場を表示');}
    host.dataset.battlefieldId=field?.field?.id||'';
@@ -954,7 +989,7 @@
    // background RAF that can leave the already committed command waiting.
    if(reduced()||doc?.hidden||!raf){if(!doc?.hidden){options.onSound?.(queue[0]);options.onSettled?.();}finish();return;}
    host?.querySelector?.('[data-battle-canvas]')?.scrollIntoView?.({block:'nearest',behavior:'instant'});
-   const scenes=queue.splice(0),timeScale=Math.min(1,16000/scenes.reduce((sum,scene)=>sum+duration(scene),0));playing=true;updateText();
+   const scenes=queue.splice(0),timeScale=Math.min(1,16000/scenes.reduce((sum,scene)=>sum+duration(scene),0))/(tacticalView(view)?.survey?playbackRate:1);playing=true;updateText();
    await new Promise(resolve=>{resolvePlay=resolve;let index=0,start=null,began=null;const tick=now=>{
     if(disposed||!playing||host?.isConnected===false||doc?.hidden){finish();return;}
     if(began===null)began=now;
@@ -981,7 +1016,7 @@
   }
   doc?.addEventListener?.('game-language-change',changeLanguage);doc?.addEventListener?.('visibilitychange',visibility);doc?.addEventListener?.('keydown',keydown);
   function dispose(){disposed=true;reset();doc?.removeEventListener?.('game-language-change',changeLanguage);doc?.removeEventListener?.('visibilitychange',visibility);doc?.removeEventListener?.('keydown',keydown);}
-  return {html,mount,observe,play,skip,reset,leave,load,dispose,chooseDuelAppearance,deferOutcome:cue=>{outcomeCue=cue;},get playing(){return playing;},state:()=>({playing,queued:queue.length,assetStatus,battleId:view?.game?.battle?.id??null,scene:frame?.scene?.kind??null,soldierLabelMode})};
+  return {html,mount,observe,play,skip,reset,leave,load,dispose,chooseDuelAppearance,deferOutcome:cue=>{outcomeCue=cue;},get speed(){return tacticalView(view)?.survey?playbackRate:1;},get playing(){return playing;},state:()=>({playing,queued:queue.length,assetStatus,battleId:view?.game?.battle?.id??null,scene:frame?.scene?.kind??null,soldierLabelMode})};
  }
  const api={WIDTH,HEIGHT,RESOLUTION_SCALE,create,tacticalView,unitPosition,receiptScenes,validSnapshot,validMovement,validSiege,validSoldiers,validSoldierScene,movementStage,snapshot,changes,duration,validAssetPath,validEnhancedAssetPath,validActionAtlas,validSoldierAtlas,validSoldierLibrary,validMarkerLibrary,validSoldierCombatLibrary,soldierCombatFrame,SOLDIER_COMBAT_PHASES,SOLDIER_ACTIONS,soldierActionPose,DUEL_ACTIONS,duelActionPose,duelMotion,familyName,markerLabels,troopMarkers,attackStage};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.GameBattleScene=api;

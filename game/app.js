@@ -42,7 +42,7 @@ const battleScene=typeof GameBattleScene==='undefined'?null:GameBattleScene.crea
 },onSettled:()=>gameAudio.setScene(view?.game?.battle?.extended?.duel?'duel':['battle','result'].includes(view?.game?.phase)?'battle':'strategy'),onOutcome:cue=>gameAudio.play(cue)});
 const battleView=typeof GameBattleView==='undefined'?null:GameBattleView.create({document,window});
 const tutorial=typeof GameTutorial==='undefined'?null:GameTutorial.create({document,i18n:GameI18n,getView:()=>view,getSelection:()=>selectedCity,isBusy:()=>busy});
-const siegeUI=typeof GameSiegeUI==='undefined'?null:GameSiegeUI.create({i18n:GameI18n,getView:()=>view,isBusy:()=>busy,command,name:id=>name(id),portrait:id=>portraitHtml(id,'battle'),refresh:()=>renderBattle()});
+const siegeUI=typeof GameSiegeUI==='undefined'?null:GameSiegeUI.create({i18n:GameI18n,getView:()=>view,speed:()=>battleScene?.speed||1,isBusy:()=>busy,command,name:id=>name(id),portrait:id=>portraitHtml(id,'battle'),refresh:()=>renderBattle()});
 document.addEventListener('visibilitychange',()=>{
  siegeUI?.stop();
  if(document.hidden){clearTimeout(observerTimer);observerTimer=null;}
@@ -906,7 +906,7 @@ function selectFaction(){
   ((a,b)=>a.year-b.year||a.month-b.month||a.id.localeCompare(b.id)));
  const [realCount,imaginaryCount]=grouped.map(g=>g.rows.length);
  titleActions(scenarios);
- let surveyBattles=typeof URLSearchParams==='function'&&new URLSearchParams(globalThis.location?.search).get('battle')==='536';
+ let surveyBattles=globalThis.location?.hash==='#battle=536';
  let fullWorld=!!view.catalog.full_world||(!view.game&&!!pack&&new URLSearchParams(globalThis.location?.search).get('full')==='1');
  // Keep the opening atlas intact. Frame the first explicit chapter choice
  // once, leaving manual zoom, full-world and resumed campaigns alone.
@@ -4598,6 +4598,19 @@ function battleExperienceHtml(report, {details = false} = {}){
   `実戦参加 ${number(report.participants)} 名、${number(report.total_troops)} 兵・総経験 ${number(report.experience)}`);
  return `<section class="battle-experience" data-battle-experience data-l10n-native="${escapeHtml(GameI18n.locale)}"><h3>${escapeHtml(tr('戰役經驗','戦闘経験'))}</h3><p>${escapeHtml(summary)}</p>${sides}${applied}</section>`;
 }
+function surveyReport(game,battle){
+ const all=[...battle.attackers,...battle.defenders];
+ const rows=['attackers','defenders'].map((side,index)=>{
+  const initial=all.filter(u=>(battle.extended.defections?.[u.id]?.original_side||(
+   battle.attackers.includes(u)?'attackers':'defenders'))===side);
+  const start=initial.reduce((n,u)=>n+u.start,0);
+  const left=initial.reduce((n,u)=>n+u.troops,0);
+  return battleText(`${index?'守':'攻'}方 · 參戰 ${start} · 損失 ${start-left} · 餘 ${left}`,
+   `${index?'守備':'攻撃'}側 · 参戦 ${start} · 損失 ${start-left} · 残兵 ${left}`);
+ });
+ const loot=(game.extension?.events?.items||[]).filter(e=>e.kind==='equipment_acquired'&&e.details?.battle_id===battle.id).length;
+ return `<div class="small" data-survey-report>${rows.join('<br>')}<br>${battleText(`戰日 ${battle.round} · 單挑繳獲 ${loot} 件`,`戦闘日数 ${battle.round} · 一騎討ちで獲得 ${loot} 点`)}</div>`;
+}
 function renderBattle(){
  disasterMap=null;
  if(mapNavigation){mapNavigation.destroy();mapNavigation=null;}
@@ -4632,13 +4645,17 @@ function renderBattle(){
  const destination=battleDestination?battleText(`落點 ${battleDestination.x+1},${battleDestination.y+1}${move?` · 消耗${move.cost}機動`:''}`,`移動先 ${battleDestination.x+1},${battleDestination.y+1}${move?` · 機動力${move.cost}を消費`:''}`):battleText('選擇亮格預覽落點與機動消耗。','明るいマスを選ぶと移動先と必要な機動力を確認できます。');
  const moveReason=battleActor()?.move_reason?escapeHtml(GameI18n.t(battleActor().move_reason)):battleDestination&&!move?battleText('此格目前不可達，請另選亮格。','このマスへは移動できません。明るいマスを選んでください。'):ready&&actor!==null&&!available(friendly.find(unit=>unit.id===actor))?battleText('本隊受占位或地形移動費限制，請先移動周圍友軍或結束本方行動。','占有マスや地形の移動費により、この部隊は行動できません。周囲の味方を先に動かすか、自軍の行動を終了してください。'):'';
  const ownTrap=b.extended?.field_ambushes?.[own];
+ const tile=battleDestination||position;
+ const terrainIndex=tile&&tile.y*31+tile.x;
+ const ground=board?.survey&&tile?(board.survey.crossings.includes(terrainIndex)?['橋梁','橋']:
+  [['林地','森林'],['旱地','荒地'],['平原','平地'],['水域','水域'],['山地','山地'],['城砦','城砦']][board.survey.tiles[terrainIndex]]):null;
  const ambushStatus=game.phase==='battle'&&ownTrap?`<p class="small" data-field-ambush-remaining="${ownTrap.remaining}">${battleText(`本方伏兵（${ownTrap.x+1},${ownTrap.y+1}）· 剩餘 ${ownTrap.remaining} 個戰日`,`自軍の伏兵（${ownTrap.x+1},${ownTrap.y+1}）・残り ${ownTrap.remaining} 戦闘日`)}</p>`:'';
  const ownPoints=board?.points?.[own]??'—',ownCap=board?.caps?.[own]??'—',foePoints=board?.points?.[foe]??'—',foeCap=board?.caps?.[foe]??'—';
- const movement=game.phase==='battle'?`<div class="battle-movement" data-battle-movement><p class="small" id="battle-move-preview" role="status" aria-live="polite" data-battle-move-x="${battleDestination?.x??''}" data-battle-move-y="${battleDestination?.y??''}" data-battle-move-cost="${move?.cost??''}">${destination}</p><div class="battle-move-controls">${[['left','←',-1,0],['up','↑',0,-1],['down','↓',0,1],['right','→',1,0]].map(([id,label,dx,dy])=>`<button type="button" data-battle-nav="${id}" data-dx="${dx}" data-dy="${dy}" aria-label="${battlePlain('調整落點：','移動先を調整：')+label}" ${!position||!ready?'disabled':''}>${label}</button>`).join('')}<button id="battle-move" class="primary" ${!ready||!move?'disabled':''}>${battleText('移動','移動')}</button><button id="battle-cancel-move" ${!battleDestination?'disabled':''}>${battleText('取消','取消')}</button></div><p class="small battle-move-reason" role="status">${moveReason}</p></div>`:'';
+ const movement=game.phase==='battle'?`<div class="battle-movement" data-battle-movement><p class="small" id="battle-move-preview" role="status" aria-live="polite" data-battle-move-x="${battleDestination?.x??''}" data-battle-move-y="${battleDestination?.y??''}" data-battle-move-cost="${move?.cost??''}">${ground?battleText(...ground)+' · ':''}${destination}</p><div class="battle-move-controls">${[['left','←',-1,0],['up','↑',0,-1],['down','↓',0,1],['right','→',1,0]].map(([id,label,dx,dy])=>`<button type="button" data-battle-nav="${id}" data-dx="${dx}" data-dy="${dy}" aria-label="${battlePlain('調整落點：','移動先を調整：')+label}" ${!position||!ready?'disabled':''}>${label}</button>`).join('')}<button id="battle-move" class="primary" ${!ready||!move?'disabled':''}>${battleText('移動','移動')}</button><button id="battle-cancel-move" ${!battleDestination?'disabled':''}>${battleText('取消','取消')}</button></div><p class="small battle-move-reason" role="status">${moveReason}</p></div>`:'';
  const labels={victory:own==='attackers'?(coalition?battleText('聯軍獲勝','連合軍の勝利'):'本方胜利'):'本方城池失守',defeat:own==='attackers'?'本方败退':'本方守城成功',retreat:'攻方退却'};
  const claim=coalition&&b.outcome==='victory'?battleClaimant(b):null;
  const captureNotice=claim?`<p data-coalition-captor="${escapeHtml(claim)}">${battleText(`城池由${GameI18n.t(faction(claim),'zh-Hant')}占領。`,`${GameI18n.t(faction(claim),'ja')}が都市を占領します。`)}</p>`:'';
- updateBattleControls(`<h2 class="battle-title">${game.phase==='result'?'战果':battleText('本方行動','自軍の行動')}</h2>${game.phase==='result'?`<p class="outcome">${labels[b.outcome]}</p>${captureNotice}${battleExperienceHtml(view.catalog.battle_experience,{details:true})}<p>接收战果后，兵员、名册与城池资源一起结算。</p>`:`<p class="phase-description">本方${friendly.length}人，对方${hostile.length}人。</p><p class="battle-ap" data-battle-ap="${ownPoints}" data-battle-ap-cap="${ownCap}">${battleText(`共用機動：本方 ${ownPoints}/${ownCap} · 對方 ${foePoints}/${foeCap}`,`共有機動力：自軍 ${ownPoints}/${ownCap}・敵軍 ${foePoints}/${foeCap}`)}</p><p class="battle-selection">${battleText('選擇','選択')}：${actor===null?'—':escapeHtml(name(actor))} → ${target===null?'—':escapeHtml(name(target))}</p>`}${ambushStatus}${movement}<ul class="battle-log">${journalRows(b.log.slice(-8))}</ul><div class="actions">${game.phase==='result'?'<button id="settle" class="primary">接收战果</button>':`<p class="small battle-action-reason" role="status">${!allowed?escapeHtml(GameI18n.t(battleActionReason('attack'))):battleText('已接觸敵軍，可普通攻擊。','敵に接触しており、通常攻撃できます。')}</p><button id="attack" class="primary" ${!allowed?'disabled':''}>${battleText(`攻擊 · ${board?.attack_cost??'—'}機動`,`攻撃・機動力${board?.attack_cost??'—'}`)}</button>${b.extended?`<div class="action-pair"><button id="tactic" ${!tacticsAllowed?'disabled':''}>${battleText('計略','計略')}</button><button id="duel" ${!duelAllowed?'disabled':''}>${battleText(`單挑 · ${board?.duel_cost??'—'}機動`,`一騎討ち・機動力${board?.duel_cost??'—'}`)}</button></div>`:''}<div class="action-pair"><button id="battle-wait" ${!board?.can_end?'disabled':''} title="${escapeHtml(battlePlain('結束整個本方的行動，隨後由敵方行動。','自軍全体の行動を終え、敵軍に手番を渡します。'))}">${battleText('結束本方行動','自軍の行動終了')}</button><button id="retreat">退却</button></div>`}</div>`);
+ updateBattleControls(`<h2 class="battle-title">${game.phase==='result'?'战果':battleText('本方行動','自軍の行動')}</h2>${game.phase==='result'?`<p class="outcome">${labels[b.outcome]}</p>${captureNotice}${board?.survey?surveyReport(game,b):''}${battleExperienceHtml(view.catalog.battle_experience,{details:true})}<p>接收战果后，兵员、名册与城池资源一起结算。</p>`:`<p class="phase-description">本方${friendly.length}人，对方${hostile.length}人。</p><p class="battle-ap" data-battle-ap="${ownPoints}" data-battle-ap-cap="${ownCap}">${battleText(`共用機動：本方 ${ownPoints}/${ownCap} · 對方 ${foePoints}/${foeCap}`,`共有機動力：自軍 ${ownPoints}/${ownCap}・敵軍 ${foePoints}/${foeCap}`)}</p><p class="battle-selection">${battleText('選擇','選択')}：${actor===null?'—':escapeHtml(name(actor))} → ${target===null?'—':escapeHtml(name(target))}</p>`}${ambushStatus}${movement}<ul class="battle-log">${journalRows(b.log.slice(-8))}</ul><div class="actions">${game.phase==='result'?'<button id="settle" class="primary">接收战果</button>':`<p class="small battle-action-reason" role="status">${!allowed?escapeHtml(GameI18n.t(battleActionReason('attack'))):battleText('已接觸敵軍，可普通攻擊。','敵に接触しており、通常攻撃できます。')}</p><button id="attack" class="primary" ${!allowed?'disabled':''}>${battleText(`攻擊 · ${board?.attack_cost??'—'}機動`,`攻撃・機動力${board?.attack_cost??'—'}`)}</button>${b.extended?`<div class="action-pair"><button id="tactic" ${!tacticsAllowed?'disabled':''}>${battleText('計略','計略')}</button><button id="duel" ${!duelAllowed?'disabled':''}>${battleText(`單挑 · ${board?.duel_cost??'—'}機動`,`一騎討ち・機動力${board?.duel_cost??'—'}`)}</button></div>`:''}<div class="action-pair"><button id="battle-wait" ${!board?.can_end?'disabled':''} title="${escapeHtml(battlePlain('結束整個本方的行動，隨後由敵方行動。','自軍全体の行動を終え、敵軍に手番を渡します。'))}">${battleText('結束本方行動','自軍の行動終了')}</button><button id="retreat">退却</button></div>${board?.survey?`<button type="button" id="battle-quick" ${board.can_end?'':'disabled'}>${battleText('委任本戰','戦闘を委任')}</button>`:''}`}</div>`);
  if(game.phase==='result')$('#settle').onclick=async()=>{
   let next=own==='defenders'||b.outcome==='victory'?b.target:b.source;
   if(coalition&&own==='attackers'){
@@ -4646,11 +4663,17 @@ function renderBattle(){
    const home=coalition.sources[String(ownUnit?.id)];
    if(home&&(b.outcome!=='victory'||claim!==game.player))next=home;
   }
+  const prisoners=new Set(Object.keys(game.extension?.diplomacy?.prisoners||{}));
   if(await command('settle',{battle_id:b.id})){
    const receipt=view.game.extension?.events?.items?.find(row=>row.kind==='battle_result'&&row.details.battle_id===b.id)?.details?.coalition;
    if(receipt?.captor===game.player)next=b.target;
    if(receipt?.ally===game.player&&receipt.returns.length)next=receipt.returns[0];
    selectedCity=next;render();
+   if(board?.survey){
+    const held=view.game.extension?.diplomacy?.prisoners||{};
+    const count=hostile.filter(u=>!prisoners.has(String(u.id))&&held[u.id]?.captor===game.player).length;
+    if(count)notice(battlePlain(`本戰俘獲 ${count} 人`,`捕虜 ${count} 人`));
+   }
   }
  };
  else{
@@ -4671,6 +4694,9 @@ function renderBattle(){
   if(reinforcement?.supporting)$('#retreat').hidden=true;
   document.querySelectorAll('[data-battle-nav]').forEach(button=>button.onclick=()=>navigateBattleCell(Number(button.dataset.dx),Number(button.dataset.dy)));
   $('#battle-move').onclick=confirmBattleMove;$('#battle-cancel-move').onclick=()=>{battleDestination=null;renderBattle();};
+  if($('#battle-quick'))$('#battle-quick').onclick=()=>{
+   if(!busy&&confirm(battlePlain('由軍師指揮至本戰結束？戰果仍需確認。','戦闘終了まで軍師に委ねますか？戦果は後で確認できます。')))command('battle_quick',{battle_id:b.id});
+  };
   $('#battle-wait').onclick=()=>{if(battleTactical()?.can_end)command('battle_wait',{battle_id:b.id});};
   if($('#tactic'))$('#tactic').onclick=()=>tactics(view.game.battle);
   if($('#duel'))$('#duel').onclick=()=>{if(!battleTargetAllowed('duel'))return notice(battleActionReason('duel'),true);openDialog('单挑挑战',`<p>${escapeHtml(officerChoiceText(actor))}<br>目标：${escapeHtml(officerChoiceText(target))}</p><p>${battleText(`挑戰消耗本方共用機動力${board.duel_cost}；對手可能拒絕。`,`挑戦には自軍共通の機動力${board.duel_cost}を使い、相手が拒否する場合があります。`)}</p>`,'<button data-cancel>取消</button><button id="confirm-duel" class="primary">确认挑战</button>');$('#confirm-duel').onclick=async()=>{if(!battleTargetAllowed('duel'))return notice(battleActionReason('duel'),true);if(await command('duel_start',{battle_id:b.id,actor,target}))dialog.close();};};

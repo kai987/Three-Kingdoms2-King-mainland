@@ -159,4 +159,50 @@ class Checks(unittest.TestCase):
         b['extended']['supply']['sides']['attackers'].update(remaining=0,credit_units=0)
         self.assertTrue(battle_doctrine.exhausted(s,b,'attackers'))
 
+
+    def test_536_delegate(self):
+        from remake.errors import GameError
+        g=fresh(True)
+        command=dict(battle_id=g.state.battle['id'])
+        before=g.export_save()
+        with self.assertRaises(GameError):g.command('battle_quick',command,g.revision)
+        self.assertEqual(g.export_save(),before)
+        g=fresh()
+        other=Campaign(g.catalog)
+        other.load_save(g.export_save(),0)
+        with patch.object(g,'_resolve_ai_battle',wraps=g._resolve_ai_battle) as run:
+            g.command('battle_quick',command,g.revision)
+            self.assertEqual(run.call_count,1)
+        self.assertEqual(g.state.phase,'result')
+        other.command('battle_quick',command,other.revision)
+        self.assertEqual(g.export_save(),other.export_save())
+        result=g.export_save()
+        restored=Campaign(g.catalog)
+        restored.load_save(result,0)
+        with self.assertRaises(GameError):g.command('battle_quick',command,g.revision)
+        self.assertEqual(g.export_save(),result)
+        for session in (g,restored):
+            session.command('settle',command,session.revision)
+            self.assertIsNone(session.state.battle)
+        self.assertEqual(g.export_save(),restored.export_save())
+
+
+    def test_536_persistent_assault(self):
+        from test_remake_battle_siege import castle_contact
+        from remake import siege
+        game=fresh()
+        b,a,t,_=castle_contact(game)
+        def action(kind,**args):
+            game.command(kind,dict(battle_id=b['id'],**args),game.revision)
+        action('attack',actor=a['id'],target=t['id'])
+        action('siege_form',formation=2,assault='stone')
+        action('siege_orders',orders={k:'advance' for k in siege.KINDS})
+        action('siege_step')
+        w=game.state.battle['extended']['siege']['works']
+        self.assertEqual(w['gate'],w['capacity']-3)
+        save=game.export_save()
+        other=Campaign(game.catalog)
+        other.load_save(save,0)
+        self.assertEqual(other.export_save(),save)
+
 if __name__=='__main__':unittest.main(verbosity=2)
