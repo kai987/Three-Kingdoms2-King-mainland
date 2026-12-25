@@ -505,6 +505,15 @@ class ExpandedCampaign:
 
     def _perform_battle_action(self,state,choice,own,foe,*,finish=False,counter=False):
         b=state.battle
+        if choice['kind']=='retreat':
+            from . import battle_doctrine
+            if not battle_doctrine.exhausted(state,b,own):return False
+            b['extended']['withdrawn']=own
+            battle_experience.voluntary_withdrawal(b)
+            b['outcome']='retreat'
+            state.phase='result'
+            b['log'].append('攻軍糧將盡，兵力懸殊，主將下令撤軍。')
+            return True
         if choice['kind']=='wait':
             self._end_tactical_side(state)
             return True

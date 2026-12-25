@@ -132,4 +132,31 @@ class Checks(unittest.TestCase):
         self.assertLess(f['hp'],100)
         Campaign(g.catalog).load_save(save,0)
 
+
+    def test_535_guard(self):
+        from remake import tactical_ai, battle_doctrine
+        from remake.campaign_expansion import TACTICS
+        g=fresh()
+        s=g.state
+        b=s.battle
+        a,t=b['attackers'][0],b['defenders'][0]
+        row=b['extended']['tactical']
+        row['side']='defenders'
+        row['positions'][str(a['id'])]=dict(x=12,y=9)
+        row['positions'][str(t['id'])]=dict(x=16,y=9)
+        before=deepcopy(b)
+        with patch.object(battle_doctrine.Picture,'rank',autospec=True,side_effect=battle_doctrine.Picture.rank) as rank:
+            action=tactical_ai.choose_action(s,b,'defenders','attackers','plain',TACTICS)
+            self.assertEqual(rank.call_count,1)
+        self.assertEqual(before,b)
+        self.assertTrue(action.get('rescue'))
+        self.assertEqual((action['x'],action['y']),(15,9))
+        row['positions'][str(t['id'])]=dict(x=15,y=9)
+        action=tactical_ai.choose_action(s,b,'defenders','attackers','plain',TACTICS)
+        self.assertNotEqual(action['kind'],'move')
+        b['round']=4
+        a['troops']=1
+        b['extended']['supply']['sides']['attackers'].update(remaining=0,credit_units=0)
+        self.assertTrue(battle_doctrine.exhausted(s,b,'attackers'))
+
 if __name__=='__main__':unittest.main(verbosity=2)

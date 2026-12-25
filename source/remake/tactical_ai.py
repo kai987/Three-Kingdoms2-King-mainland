@@ -484,6 +484,7 @@ def candidates(state, battle, own, foe, terrain, tactics, *, damage_percent=32,
 def choose_action(state, battle, own, foe, terrain, tactics, *, settings=None,
                   damage_percent=32, responding=False, used=None, game=None, allowed_actors=None):
     from .battle_placement import pending
+    from . import battle_doctrine
     if pending(battle):return None
     settings = settings or {}
     if _wins_by_waiting(state,battle,own,foe):
@@ -500,6 +501,10 @@ def choose_action(state, battle, own, foe, terrain, tactics, *, settings=None,
         capture = next((row for row in rows if row.get('capture')), None)
         service = next((row for row in rows if row['kind']=='facility'),None)
         if capture:return capture
+        if battle['extended']['tactical'].get('map_id','').startswith('gis-'):
+            if allowed_actors is None and battle_doctrine.exhausted(state,battle,own):
+                return dict(kind='retreat',actor=None,target=None,tactic=None,score=0)
+            if movement and movement.get('rescue'):return movement
         if service and service['score']>=max(ordinary['score'] if ordinary else 0,tactical['score'] if tactical else 0):
             return service
         threshold = settings.get('tactic_threshold_percent', 115) / 100
@@ -527,7 +532,10 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
     friends, enemies = _active(battle, own), _active(battle, foe)
     if not friends or not enemies:
         return []
-    rust = ai_core.enabled()
+    from .battle_doctrine import Picture
+    picture=Picture(state,battle,own,friends,enemies) if row.get('map_id','').startswith('gis-') else None
+    # The native candidate kernel has no survey-specific flank/guard goals.
+    rust = not picture and ai_core.enabled()
     if rust:
         averages, attacks, moves = _rust_candidates(state, battle, friends, enemies, own, damage_percent, game, allowed_actors)
     else:
@@ -594,6 +602,10 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
                     rows.append(dict(kind='move',actor=actor['id'],target=enemies[0]['id'],tactic=None,
                         x=x,y=y,cost=distances[(x,y)],score=max(1,site['score']-distances[destination]*.25),
                         service_goal=dict(kind=site['kind'],x=site['x'],y=site['y'])))
+        if (picture and picture.urgent and camp not in picture.friendly and camp in distances
+                and 0<distances[camp]<=row['points'][own]):
+            rows.append(dict(kind='move',actor=actor['id'],target=enemies[0]['id'],tactic=None,
+                             x=camp[0],y=camp[1],cost=distances[camp],score=90000,rescue=True))
         goals = []
         for target in enemies:
             point = row['positions'][str(target['id'])]
@@ -604,7 +616,13 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
                                   destination[1], destination[0], target, destination))
         if not goals:
             continue
-        distance, _, _, _, target, destination = min(goals, key=lambda item: item[:4])
+        if picture:
+            if any(item[0]==0 for item in goals):continue
+            def preference(item):
+                return (picture.goal(actor,item[4],item[5],item[0]),*item[:4])
+            distance, _, _, _, target, destination = min(goals,key=preference)
+        else:
+            distance, _, _, _, target, destination = min(goals, key=lambda item: item[:4])
         if distance == 0:
             continue
         path = [destination]
@@ -618,6 +636,7 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
         cost = distances[(x, y)]
         rows.append(dict(kind='move', actor=actor['id'], target=target['id'], tactic=None,
             x=x, y=y, cost=cost, score=attack(actor, target)*.4 + cost*.1))
+    if picture:picture.rank(rows)
     if not rows:
         return [dict(kind='wait', actor=None, target=None, tactic=None, score=0)]
     return sorted(rows, key=lambda choice: (-choice['score'], ref_sort_key(choice['actor']),
