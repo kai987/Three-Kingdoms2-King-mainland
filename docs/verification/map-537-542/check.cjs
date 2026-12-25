@@ -117,7 +117,37 @@ async function main(){
      }
     }
    }
-   return {backend:t.backend,builds:cache.builds,pixel:Array.from(pixel),fallback:fallback.backend};
+   const samples=[];
+   if(version>=542){
+    const E=GameBattleEncounter,cursor=E.cursor(),before=structuredClone(row),after=structuredClone(row);
+    const from={x:1,y:1},to={x:2,y:2};
+    after.events=[{kind:'move',actor:'a1',from,to},{kind:'melee',actor:'a1',from,to,target:'d1',loss:22}];
+    const source={before,after},value=JSON.stringify(source);
+    for(const [t,n] of [[.1,100],[.52,100],[.88,78],[.99,78],[.81,100],[.88,78]]){
+     const {row}=cursor.at(source,t,.65);
+     if(row.units.find(u=>u.id==='d1').troops!==n||JSON.stringify(source)!==value)throw Error('replay cursor');
+    }
+    cursor.reset();
+    // Paired build + draw vs reuse + draw. Sync the CPU readout at end of every group.
+    // Both sides use the same seed, 2D backend, backing size, destination and draw count.
+    const buffer=L.sheet(496,304,2),id='gis-'+danyang;
+    const build=()=>L.bake(id,board,art,2,false).image,plate=build();
+    function measure(reuse){
+     const start=performance.now();
+     for(let pass=0;pass<4;pass++){
+      buffer.drawImage(reuse?plate:build(),0,0,496,304);
+      buffer.getImageData(477,201,1,1);
+     }
+     return (performance.now()-start)/4;
+    }
+    measure(true);measure(false);
+    for(let i=0;i<3;i++){
+     const pair={};
+     for(const hit of i%2?[true,false]:[false,true])pair[hit?'reuseMs':'rebuildMs']=measure(hit);
+     samples.push(pair);
+    }
+   }
+   return {samples,backend:t.backend,builds:cache.builds,pixel:Array.from(pixel),fallback:fallback.backend};
   },{boards,danyang:atlas.dates['20810'].danyang,version});
   console.log(JSON.stringify(stats));
   await page.locator('canvas').first().screenshot({path:'build/m542/'+version+'.png'});

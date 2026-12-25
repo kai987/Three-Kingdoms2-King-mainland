@@ -17,9 +17,11 @@
    g.fillStyle=a>.69?'#4a382c':a>.36?'#ed3613':'#ffb11b';
    g.beginPath();g.ellipse(u+wind*h*.32,-h,2+3*a,4+a*4,.4*wind,0,7);g.fill();
   }
-  for(let j=0;j<8;j++){
+  for(let j=0;j<12;j++){
    const u=rnd()*18-9;g.globalAlpha=.73;
-   C.line(g,[u,0],[u+wind*3,-5-rnd()*5+2*Math.sin(t*.012+j)],'#fff492',1.8);
+   g.beginPath();g.moveTo(u-1.9,0);
+   g.quadraticCurveTo(u-2,-6,u+wind*5,-8-rnd()*7+Math.sin(t*.012+j)*3);
+   g.quadraticCurveTo(u+2,-4,u+1.3,0);g.fillStyle='#fff398';g.fill();
    C.line(g,[u,4+rnd()*6],[u+rnd()*7,5+rnd()*6],'#ff9c2d',.95);
   }
   g.restore();
@@ -30,13 +32,18 @@
   g.save();g.translate(x,v);
   L.shade(g,4,-1,w*.65,w*.15,.77);
   const dir=flip?1:-1;
+  // Broken foam lines drift away from the hull at different speeds.
+  const rnd=L.rng(k+1);
   for(const side of [1,-1]){
    for(let j=0;j<3;j++){
-    g.beginPath();g.moveTo(dir*w*.47,-h*.115);
-    g.quadraticCurveTo(0,side*(5+j)-4,-dir*(w*.67+j*3),side*(9+j)-3+roll);
-    g.strokeStyle=j?'#c1eadd66':'#e2fff4d0';g.lineWidth=.7;g.stroke();
+    for(let m=0;m<18;m++){
+     const f=(m/18+t*.00054+rnd()*.09)%1;
+     const u=dir*(.47-f*1.1)*w,v=-5+side*(1+j+8*f)+roll*f+rnd()*1.4;
+     C.line(g,[u,v],[u-dir*(.8+rnd()*3),v+side*rnd()*.7],j?'#b4eedc47':'#dffff596',.3+rnd()*.5);
+    }
    }
   }
+  g.setLineDash([]);
   if(letter)C.standard(g,-dir*w*.26,-h*.64,21,blue,letter,t*.006,flip);
   L.stamp(g,image,hulls[k],0,1,w,h,flip);
   if(fire)flames(g,0,-4,t,weather.wind,fire);
@@ -57,7 +64,7 @@
   }
   const fleet=[];
   const blue=C.faction({attacker:record.owner,defender:record.enemy},'attackers');
-  const hostile=record.dealt!==0;
+  const hostile=record.dealt!==0&&!record.draft;
   const lit=order==='fire'&&weather.wind>0&&!weather.storm;
   for(const left of [true,false]){
    if(!left&&!hostile)continue;
@@ -65,8 +72,10 @@
    const form=left?formation:'line',line=[];
    for(let i=-2;i<=2;i++){
     const v=Math.abs(i),offset=form==='wedge'?34-v*24:form==='linked'?0:i*7;
-    const y=(left?191:142)+i*(form==='linked'?25:34);
-    const x=(left?108+approach*71+offset:383-approach*65-offset)+push;
+    const y=(left?182:156)+i*(form==='linked'?25:34);
+    let x=(left?108+approach*71+offset:383-approach*65-offset)+push;
+    if(!left&&i<0)x=Math.min(x,i===-2?239:268);
+    if(left&&i>0)x=Math.max(x,i===2?198:152);
     const flagship=i===0;
     const k=flagship?(navy?0:3):navy?v===2?2:1:4;
     const letter=flagship?(left?leaders.attackers:leaders.defenders):'';
@@ -77,10 +86,10 @@
   }
   if(order==='fire'&&progress<.57)for(let i=0;i<2;i++){
    const p=Math.min(1,progress*1.84);
-   fleet.push({x:155+p*(lit?152:72)-i*28,y:160+i*48-p*8,k:5,flip:true,fire:weather.storm?.25:1});
+   fleet.push({x:198+p*(lit?109:60)-i*9,y:135+i*71-p*6,k:5,flip:true,fire:weather.storm?.25:1});
   }
   for(const p of fleet.sort((a,b)=>a.y-b.y))ship(g,art.fleet,p,t,weather);
-  if(!phase)for(let i=-2;i<=2;i++){
+  if(!phase&&!record.draft)for(let i=-2;i<=2;i++){
    E.flight(g,[139,179+i*18],[365,110+i*19],(stage*2+i*.08+1)%1,false);
   }
   if(weather.storm){
@@ -98,7 +107,7 @@
   const g=canvas.getContext('2d'),button=host.querySelector('[data-fleet-play]'),label=host.querySelector('[data-fleet-label]');
   let frame,art;
   const read=(key,fallback)=>host.querySelector('[name='+key+']')?.value||fallback;
-  const preview=()=>({owner,formation:read('formation',formation),order:read('order',order),weather:{wind:0,storm:0,flow:0}});
+  const preview=()=>({owner,draft:true,formation:read('formation',formation),order:read('order',order),weather:{wind:0,storm:0,flow:0}});
   function show(p,log){
    const record=log||preview(),{phase,delta}=paint(g,art,record,p);
    const name=[t('遠射','射撃'),t('接舷','接舷'),t('搶灘','上陸')][phase];

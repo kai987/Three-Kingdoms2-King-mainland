@@ -210,18 +210,19 @@
    row.promise=new Promise(resolve=>{
     if(!ImageType){row.status='unavailable';resolve(false);return;}
     const image=new ImageType();row.image=image;let timeout;
-    const finish=okay=>{if(row.status!=='loading')return;clearTimeout(timeout);row.status=okay?'ready':'unavailable';resolve(okay);if(!disposed&&host?.isConnected!==false)draw();};
+    const finish=okay=>{if(row.status!=='loading')return;clearTimeout(timeout);row.status=okay?'ready':'unavailable';resolve(okay);if(!disposed&&host?.isConnected!==false)invalidate();};
     image.onload=()=>finish(true);image.onerror=()=>finish(false);timeout=setTimeout(()=>finish(false),6000);image.src=root.GamePaths?.asset(path)||path;
    });return row;
   }
   function imageFor(path){if(!path)return null;const row=loadImage(path);return row.status==='ready'?row.image:null;}
-  async function readManifest(url,validate){
+  async function readManifest(url,validate,eager=true){
    let timer;const controller=typeof AbortController==='function'?new AbortController():null;
    try{
     const read=(async()=>{const response=await fetcher(url,controller?{signal:controller.signal}:{});if(!response.ok)throw Error('assets');return response.json();})();
     const data=await Promise.race([read,new Promise((_,reject)=>{timer=setTimeout(()=>{controller?.abort();reject(Error('timeout'));},6000);})]);
     const paths=validate(data);if(!paths)return null;
-    await Promise.all(paths.map(path=>loadImage(path).promise));return {data,paths};
+    if(eager)await Promise.all(paths.map(path=>loadImage(path).promise));
+    return {data,paths};
    }catch{return null;}finally{clearTimeout(timer);}
   }
   async function load(){
@@ -261,7 +262,7 @@
      if(data?.schema!=='tk2-original-siege-assets-v1'||!data.assets||Array.isArray(data.assets))return null;
      const paths=Object.entries(data.assets).filter(([key])=>key==='siege-background-4x'||key.startsWith('sprite-')||key.startsWith('effect-')).map(([,row])=>row.path);
      return paths.length>0&&paths.length<=64&&paths.every(path=>typeof path==='string'&&/^\/assets\/siege-original\/[a-z0-9_-]+\.png$/.test(path))?paths:null;
-    });siegeAssets=result?.data||null;draw();return !!siegeAssets;
+    },!encounter);siegeAssets=result?.data||null;draw();return !!siegeAssets;
    })();return siegePromise;
   }
   async function loadMarkers(){
@@ -285,9 +286,18 @@
    // replay. It never submits an order, modifies a receipt or enters a save.
    soldierLabelMode=soldierLabelMode==='kind'?'troops':'kind';draw();return true;
   }
-  const terrain=root.GameBattleLand?.create(draw),company=root.GameBattleCompanies?.create(draw);
-  const encounter=root.GameBattleEncounter?.create(draw);
-  const castle=root.GameBattleCastle?.create(draw);
+  // Asset bursts used to repaint once per individual bitmap. Coalesce them
+  // and let an active animation's next frame present everything already loaded.
+  let refresh=null;
+  function invalidate(){
+   if(!raf||!root.GameBattleLand)return draw();
+   if(playing||refresh!==null||disposed||!ctx)return;
+   refresh=raf(()=>{refresh=null;if(!playing)draw();});
+  }
+  const terrain=root.GameBattleLand?.create(invalidate),company=root.GameBattleCompanies?.create(invalidate);
+  const encounter=root.GameBattleEncounter?.create(invalidate);
+  const castle=root.GameBattleCastle?.create(invalidate);
+  const replay=root.GameBattleEncounter?.cursor();
   let closeArt=null;
   const wind=()=>reduced()?0:(frame?.progress||0)*Math.PI*4;
   let playbackRate=1,drag=null,dragged=false;
@@ -310,12 +320,12 @@
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,rect:canvas.getBoundingClientRect()};
    };
    canvas.onpointermove=e=>{
-    if(!drag||drag.id!==e.pointerId)return;
+    if(!drag||drag.id!==e.pointerId||playing)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!dragged&&Math.hypot(dx,dy)<4)return;
     dragged=true;drag.x=e.clientX;drag.y=e.clientY;
     lens.pan(dx*FIELD_WIDTH/drag.rect.width,dy*canvas.height/RESOLUTION_SCALE/drag.rect.height);
-    draw();
+    invalidate();
    };
    canvas.onpointercancel=canvas.onpointerup=()=>{drag=null;};
   }
@@ -359,7 +369,15 @@
    }
    const labels=host?.querySelector?.('[data-soldier-label-toggle]');if(labels)labels.onclick=toggleSoldierLabels;
    if(host)host.dataset.sceneAssets=assetStatus;
-   fit();updateText();draw();void load();void loadMarkers();if(current?.game?.battle?.extended?.siege||queue.some(scene=>validSiege(scene)||validSoldierScene(scene))){void loadSiege();void loadCombatActions();}return !!ctx;
+   fit();updateText();draw();void load();
+   if(encounter)void loadSiege();
+   else{
+    void loadMarkers();
+    if(current?.game?.battle?.extended?.siege||queue.some(scene=>validSiege(scene)||validSoldierScene(scene))){
+     void loadSiege();void loadCombatActions();
+    }
+   }
+   return !!ctx;
   }
   function observe(kind,payload,before,after){
    const nextKey=campaignKey(after),battle=after?.game?.battle||before?.game?.battle;
@@ -517,7 +535,7 @@
    if(!pinned&&!selected)return null;
    const field=selected?.field||{id:saved.map_id,width:FIELD_WIDTH,height:FIELD_HEIGHT,camps:[]};
    if(field.width!==FIELD_WIDTH||field.height!==FIELD_HEIGHT||!/^(?:original-[0-2][0-9]|gis-[0-9]{1,4})$/.test(field.id||''))return null;
-   if(terrain&&field.classes){
+   if(terrain&&field.classes?.length===19){
     const relief=terrain.get(field.id,root.GameBattleLand.survey(field));
     if(relief)return {...selected,field,relief,image:relief.image,authoritative:!!pinned};
    }
@@ -590,12 +608,12 @@
    const atlas=field?.relief&&company?.ready();
    if(atlas){
     const C=root.GameBattleCompanies,names=markerLabels(state.units,canonicalName,person);
-    const rows=[];
+    const rows=[],strength=new Map([...b.attackers,...b.defenders].map(u=>[u.id,u.martial]));
     for(const u of state.units){
      const p=points.get(u.id),m=markers.get(u.id);
      if(!p)continue;
      rows.push({...p,...m,ghost:!live(u),blue:C.faction(b,u.side),flip:u.side==='defenders',
-      kind:C.type(view.game.officers[u.id]?.profile,m.commander),letter:names.get(u.id),
+      kind:C.type(view.game.officers[u.id],m.commander,m.teams,siegeAssets?.tables?.ratios_B7AC,strength.get(u.id)),letter:names.get(u.id),
       selected:moving!==null?u.id===moving:u.id===selection.actor||u.id===selection.target,
       moving:moving===u.id,allowed:allowed.some(id=>String(id)===String(u.id))});
     }
@@ -882,6 +900,12 @@
   function paintSoldierStep(scene,progress){
    const source=scene.soldiers,events=source.after.events;
    if(progress>=1||!events.length)return paintSiegeBoard(source.after);
+   if(replay){
+    const {row,motion,index}=replay.at(source,progress,SOLDIER_CONTACT);
+    paintSiegeBoard(row,motion);
+    host.dataset.soldierAnimation=motion.event.kind;host.dataset.soldierAnimationActor=motion.event.actor;
+    host.dataset.soldierAnimationEvent=String(index);return;
+   }
    const row=clone(source.before),amount=progress*events.length,index=Math.min(events.length-1,Math.floor(amount));
    const apply=event=>{const actor=row.units.find(unit=>unit.id===event.actor),target=row.units.find(unit=>unit.id===event.target);if(['move','retreat','surround'].includes(event.kind)&&actor){actor.x=event.to.x;actor.y=event.to.y;if(event.kind==='retreat'&&event.from.x===event.to.x&&event.from.y===event.to.y)actor.withdrawn=source.after.units.find(unit=>unit.id===actor.id)?.withdrawn===true;}if(target&&event.loss){if(target.kind==='general')target.health=Math.max(1,target.health-event.loss);else{target.troops=Math.max(0,target.troops-event.loss);target.health=target.troops;}}};
    for(const event of events.slice(0,index))apply(event);
@@ -1038,7 +1062,9 @@
    host.dataset.battlefieldId=field?.field?.id||'';
    const lens=host.querySelector('[data-field-lens]');
    if(lens&&terrain){
-    lens.hidden=!field?.relief||!!soldiers||!!duel;
+    host.dataset.warfield=closeArt?'encounter':field?.relief&&company?.ready()?'companies':'';
+    if(closeArt&&title)title.textContent=fieldEncounter?text('野戰 · 排兵布陣','野戦・陣形'):text('攻城 · 排兵布陣','城内戦・陣形');
+    lens.hidden=!field?.relief||!!soldiers||!!duel||!!frame&&frame.scene.kind!=='move';
     host.dataset.relief=field?.relief?.backend||'';
     host.dataset.terrainBuilds=String(terrain.builds);
     host.dataset.zoom=String(terrain.lens.scale);
@@ -1061,7 +1087,7 @@
    const quote=tacticalView(view)?.actors?.[String(selection.actor)];host.dataset.battleReachableCount=String(quote?.reachable?.length??0);host.dataset.battleSelectedActor=String(selection.actor??'');
    const commanders=Object.fromEntries(['attackers','defenders'].map(side=>[side,view.game.battle[side][0]?.id]));
    host.dataset.battleMarkers=JSON.stringify(troopMarkers(snapshot(view)?.units||[],view.game.officers,view.catalog.officer_troop_types,commanders));
-   host.dataset.tacticalMarkerStyle=markerImage()?'original-native-atlas':'loading-fallback';
+   host.dataset.tacticalMarkerStyle=host.dataset.warfield==='companies'?'warfield':markerImage()?'original-native-atlas':'loading-fallback';
    host.dataset.battleFacilities=JSON.stringify(tacticalView(view)?.facilities||[]);
    host.dataset.soldierMode=soldiers?.mode||'';
    host.dataset.soldierCombatAssets=combatAssets?(combatRows().every(row=>!!soldierImage(row))?'ready':'partial'):combatPromise?'unavailable':'idle';
@@ -1087,7 +1113,7 @@
    // This also lets128×160 portraits and32px CJK text retain their actual detail.
    const current=snapshot(view),siege=view.game.battle.extended?.siege,moving=frame?.scene?.kind==='move',field=(!frame||moving)&&!current?.duel&&!siege?selectedField():null;
    const row=frame?(frame.scene.kind==='soldier_step'?frame.scene.soldiers.after:null):!current.duel?siege:null;
-   const art=encounter&&encounter.ready();
+   const art=encounter?.ready();
    closeArt=art&&row&&(row.mode==='field'||castle?.ready())?art:null;
    const width=field||closeArt?FIELD_WIDTH:WIDTH,height=closeArt?366:field?FIELD_HEIGHT+(field.relief?62:FIELD_HUD):HEIGHT;
    if(canvas.width!==width*RESOLUTION_SCALE||canvas.height!==height*RESOLUTION_SCALE){canvas.width=width*RESOLUTION_SCALE;canvas.height=height*RESOLUTION_SCALE;fit();}
@@ -1116,7 +1142,7 @@
    else if((event.key==='Enter'||tacticalView(view)?.placement?.pending&&event.key.toLowerCase()==='a')&&(!tacticalView(view)?.placement?.pending||!event.repeat)){event.preventDefault();options.onConfirmMove?.();}
    else if(event.key==='Escape'&&!tacticalView(view)?.placement?.pending){event.preventDefault();options.onCancelMove?.();}
   }
-  function finish(playOutcome=true){if(handle!==null)caf?.(handle);handle=null;const wasPlaying=playing;playing=false;frame=null;queue=[];animationPositions=null;updateText();draw();if(wasPlaying)options.onSettled?.();if(playOutcome&&outcomeCue)options.onOutcome?.(outcomeCue);outcomeCue=null;const resolve=resolvePlay;resolvePlay=null;resolve?.();}
+  function finish(playOutcome=true){replay?.reset();if(handle!==null)caf?.(handle);handle=null;const wasPlaying=playing;playing=false;frame=null;queue=[];animationPositions=null;updateText();draw();if(wasPlaying)options.onSettled?.();if(playOutcome&&outcomeCue)options.onOutcome?.(outcomeCue);outcomeCue=null;const resolve=resolvePlay;resolvePlay=null;resolve?.();}
   function skip(){finish();}
   async function play(){
    if(disposed){finish(false);return;}
@@ -1124,9 +1150,9 @@
    if(reduced()||doc?.hidden||!raf){if(!doc?.hidden){options.onSound?.(queue[0]);options.onSettled?.();}finish();return;}
    // A fast first attack must not finish before its original artwork arrives.
    if(queue.some(scene=>scene.kind!=='move')&&(assetStatus==='idle'||assetStatus==='loading')){await load();if(disposed||!queue.length||!ctx||host?.isConnected===false){finish(false);return;}}
-   if(queue.some(scene=>scene.kind==='soldier_step')){await Promise.all([loadSiege(),loadCombatActions()]);if(disposed||!queue.length||!ctx||host?.isConnected===false){finish(false);return;}}
+   if(queue.some(scene=>scene.kind==='soldier_step')&&(!encounter?.ready()||!castle?.ready())){await Promise.all([loadSiege(),loadCombatActions()]);if(disposed||!queue.length||!ctx||host?.isConnected===false){finish(false);return;}}
    if(queue.some(scene=>scene.kind.startsWith('duel'))&&duelArtworkNeedsLoad()){await preloadDuelArtwork();if(disposed||!queue.length||!ctx||host?.isConnected===false){finish(false);return;}}
-   if(queue.some(scene=>scene.kind!=='move'&&!scene.kind.startsWith('duel'))&&soldierArtworkNeedsLoad()){await preloadSoldierArtwork();if(disposed||!queue.length||!ctx||host?.isConnected===false){finish(false);return;}}
+   if(!encounter?.ready()&&queue.some(scene=>scene.kind!=='move'&&!scene.kind.startsWith('duel'))&&soldierArtworkNeedsLoad()){await preloadSoldierArtwork();if(disposed||!queue.length||!ctx||host?.isConnected===false){finish(false);return;}}
    // Loading may span a visibility or accessibility change. Do not start a
    // background RAF that can leave the already committed command waiting.
    if(reduced()||doc?.hidden||!raf){if(!doc?.hidden){options.onSound?.(queue[0]);options.onSettled?.();}finish();return;}
@@ -1144,7 +1170,14 @@
     handle=raf(tick);
    };frame={scene:scenes[0],progress:0};draw();handle=raf(tick);});
   }
-  function reset(){terrain?.reset();castle?.reset();closeArt=null;landscape=null;drag=null;dragged=false;soldierLabelMode='kind';finish(false);duelRendering.clear();duelLoadouts.clear();loadoutSignature='';observed=null;key='';view=null;selection={};resizeObserver?.disconnect();host=canvas=ctx=null;}
+  function reset(){
+   if(refresh!==null&&caf)caf(refresh);
+   // Detach before finish() so a closing scene cannot recreate its own cache.
+   refresh=null;resizeObserver?.disconnect();host=canvas=ctx=null;
+   finish(false);terrain?.reset();castle?.reset();
+   closeArt=landscape=drag=null;dragged=false;soldierLabelMode='kind';
+   duelRendering.clear();duelLoadouts.clear();loadoutSignature='';observed=null;key='';view=null;selection={};
+  }
   function leave(){if(host||playing||queue.length)reset();}
   function changeLanguage(){updateText();draw();}
   function visibility(){if(doc?.hidden&&playing)skip();}

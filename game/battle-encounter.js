@@ -78,6 +78,37 @@
   }
   g.restore();
  }
+ // Retain just the currently replayed event stream. Rewinding or changing
+ // the immutable receipt restarts from its before-state, never from live units.
+ function cursor(){
+  let source,row,byId,applied;
+  function at(next,progress,contact){
+   const events=next.after.events;
+   if(progress>=1||!events.length)return {row:next.after,motion:null};
+   const amount=progress*events.length,index=Math.floor(amount),event=events[index];
+   const fraction=amount-index;
+   const until=index+Number(fraction>=contact&&['melee','arrow'].includes(event.kind));
+   if(source!==next||until<applied){
+    source=next;applied=0;
+    row={...next.before,units:next.before.units.map(u=>({...u}))};
+    byId=new Map(row.units.map(u=>[u.id,u]));
+   }
+   while(applied<until){
+    const e=events[applied++],actor=byId.get(e.actor),target=byId.get(e.target);
+    if(actor&&['move','retreat','surround'].includes(e.kind)){
+     actor.x=e.to.x;actor.y=e.to.y;
+     if(e.kind==='retreat'&&e.from.x===e.to.x&&e.from.y===e.to.y)
+      actor.withdrawn=next.after.units.find(u=>u.id===actor.id)?.withdrawn===true;
+    }
+    if(target&&e.loss){
+     if(target.kind==='general')target.health=Math.max(1,target.health-e.loss);
+     else target.health=target.troops=Math.max(0,target.troops-e.loss);
+    }
+   }
+   return {row,motion:{event,progress:fraction},index};
+  }
+  return {at,reset(){source=row=byId=null;applied=0;}};
+ }
  function create(redraw){
   let pending,art;
   function ready(){
@@ -86,5 +117,5 @@
   }
   return {ready,paint};
  }
- root.GameBattleEncounter={create,paint,positions,project,flight,dust};
+ root.GameBattleEncounter={create,cursor,paint,positions,project,flight,dust};
 })(window);

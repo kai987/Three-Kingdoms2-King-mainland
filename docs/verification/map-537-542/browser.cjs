@@ -30,7 +30,7 @@ async function inspect(browser,touch){
    await click('#event-dialog '+(await get('#event-dialog [data-event-skip]').count()?'[data-event-skip]':'[data-event-next]'));
  }
  try{
-  await page.goto(url+'#battle=536');
+  await page.goto(url+'#battle=542');
   await get('#game-loading-start:enabled').waitFor({timeout:180000});
   await click('#game-loading-start');
   await get('#scenario').selectOption('mainland208-10');
@@ -57,16 +57,31 @@ async function inspect(browser,touch){
   await click('[data-battle-speed]');
   assert.match(await get('[data-battle-speed]').innerText(),/2×/);
   const canvas=get('[data-battle-canvas]');
-  await page.waitForFunction(()=>!!document.querySelector("[data-battle-scene]")?.dataset.relief);
+  await page.waitForFunction(()=>document.querySelector("[data-battle-scene]")?.dataset.warfield==='companies');
+  console.log('renderer',await scene.getAttribute('data-relief'));
+  assert.equal(await scene.getAttribute('data-terrain-builds'),'1');
   const size=await canvas.evaluate(c=>[c.width,c.height,Math.round(c.getBoundingClientRect().width)]);
   assert(size[2]>200);
   console.log('board',size);
   await canvas.screenshot({path:'build/m542/'+(touch?'touch':'desktop')+'.png'});
+  for(const scale of [1.8,3,1]){
+   await click('[data-field-lens]');
+   assert.equal(await scene.getAttribute('data-zoom'),String(scale));
+   if(scale===3){
+    await canvas.screenshot({path:'build/m542/zoom-'+(touch?'touch':'desktop')+'.png'});
+    const r=await canvas.boundingBox();
+    const x=r.x+r.width*.52,y=r.y+r.height*.4;
+    await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+40,y+21,{steps:4});await page.mouse.up();
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   }
+  }
+  assert.equal(await scene.getAttribute('data-terrain-builds'),'1');
+  console.log('zoom 1.8 3 pan 1, builds 1');
   await click('#battle-quick');await idle();
   await get('#settle').waitFor({state:'attached'});
   const report=await get('[data-survey-report]').innerText();
   console.log(report);
-  assert.match(report,/損失/);
+  assert.match(report,/4276.*388.*3888/);assert.match(report,/6726.*18.*6708/);
   await click('#settle');await idle();
   assert.equal(await get('#settle').count(),0);
   assert.deepEqual(errors,[]);

@@ -1,0 +1,10 @@
+page.evaluate: TypeError: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
+    at surveyField (http://127.0.0.1:8602/battle-scene.js:449:34)
+    at selectedField (http://127.0.0.1:8602/battle-scene.js:533:54)
+    at updateText (http://127.0.0.1:8602/battle-scene.js:1060:74)
+    at Object.mount (http://127.0.0.1:8602/battle-scene.js:372:10)
+    at eval (eval at evaluate (:370:30), <anonymous>:55:7)
+    at async <anonymous>:396:30
+    at /Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/docs/verification/map-537-542/integration.cjs:20:27 {
+  log: []
+}

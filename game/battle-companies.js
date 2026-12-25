@@ -6,8 +6,16 @@
                [3,507,451,360],[463,484,409,378],[873,462,462,424],[1336,456,437,428]];
  const models=['infantry','archer','cavalry','general'];
  const gold='#ffe39a',dark='#241c13',ink='#112d29';
- function type(profile,leader){
-  return leader?'general':profile?.martial_strength>=80?'cavalry':profile?.intellect>=80?'archer':'infantry';
+ // Mixed companies display their most numerous squad type using the
+ // existing deployment thresholds. The commander's marker remains mounted.
+ function type(officer,leader,count,ratios,martial){
+  if(leader)return 'general';
+  const tier=officer?.tier??[1000,2000,3500,5000,7500,10000,15000].filter(n=>officer?.experience>=n).length;
+  const strength=martial??officer?.profile?.martial_strength;
+  const index=8*Math.min(7,tier)+(strength>=80?0:strength>=50?2:4);
+  if(!ratios||!count||!ratios[index+1])return 'infantry';
+  const foot=Math.min(count,ratios[index]-1),horse=Math.max(0,count-ratios[index+1]+1),bow=count-foot-horse;
+  return horse>foot&&horse>bow?'cavalry':bow>foot?'archer':'infantry';
  }
  function faction(battle,side){
   const blue=battle.attacker==='wei'||battle.defender!=='wei'&&battle.attacker!=='wu'&&battle.defender==='wu';
@@ -52,13 +60,29 @@
    g.strokeStyle=c;g.lineWidth=w*s;g.stroke();
   }
  }
+ const silhouettes=new WeakMap();
+ function shadow(g,image,r,x,y,w,h,flip,phase,jump){
+  let all=silhouettes.get(image);
+  if(!all){all=new Map();silhouettes.set(image,all);}
+  if(!all.has(r)){
+   const layer=L.sheet(108,108,1);
+   layer.drawImage(image,...r,0,0,108,108);
+   layer.globalCompositeOperation='source-in';layer.fillStyle='#22190d';
+   layer.fillRect(0,0,108,108);all.set(r,layer.canvas);
+  }
+  g.save();g.translate(x+jump*.3,y);
+  g.globalAlpha*=.42-Math.min(.28,jump*.08);
+  g.transform(flip?-1:1,.04,-.48-.03*Math.sin(phase),-.22,0,0);
+  g.drawImage(all.get(r),-w/2,-h,w,h);g.restore();
+ }
  function model(g,image,{x,y,w=13,kind,blue,flip,selected,allowed,letter,phase=0,jump=0,ghost=false,flagSize=w}){
   const k=models.indexOf(kind),r=frames[(blue?4:0)+Math.max(0,k)],h=w*r[3]/r[2];
   g.save();g.imageSmoothingEnabled=true;
   if(ghost)g.globalAlpha=.45;
   L.shade(g,x+w*.16+jump*.5,y-w*.05,w*.76,w*.24,.85-jump/w);
+  shadow(g,image,r,x,y,w,h,flip,phase,jump);
   if(selected||allowed)halo(g,x,y-w*.04,w,selected);
-  if(letter)standard(g,x+(flip?.34:-.34)*w,y-1,flagSize,blue,letter,phase,flip);
+  if(letter)standard(g,x+(flip?.34:-.34)*w,y-Math.min(y-flagSize*1.12,w*.49),flagSize,blue,letter,phase,flip);
   L.stamp(g,image,r,x,y-jump,w,h,flip);
   if(ghost)line(g,[x-w*.38,y],[x+w*.36,y-h],gold,1);
   g.restore();
@@ -74,7 +98,7 @@
   const occupied=new Set(rows.map(p=>Math.round(p.x)+':'+Math.round(p.y)));
   for(const p of rows.sort((a,b)=>Number(b.ghost)-Number(a.ghost)||a.y-b.y)){
    const {x,y,commander,blue,ghost}=p,w=commander?14:13;
-   const room=y>20&&!occupied.has(x+':'+(y-16));
+   const room=y>21&&!occupied.has(x+':'+(y-16));
    const wave=phase+x*.2;
    model(g,image,{...p,w,y:y+5,letter:null,jump:p.moving?Math.abs(Math.sin(phase*2))*1.55:0});
    if(!ghost){
@@ -83,7 +107,7 @@
     g.fillStyle=color;g.fillRect(x-6,y+5.3,12,1.8);
     g.fillStyle=blue?'#86e2ff':'#ff9c58';g.fillRect(x-6,y+5.6,1.2*p.teams,1.12);
     const flip=x>476;
-    standard(g,x+(flip?5:-5),y+(room?-1:2),room?(commander?17:14):8.5,blue,p.letter,wave,flip);
+    standard(g,x+(flip?6:-6),y+(room?-2:1.5),room?(commander?17:14):8.3,blue,p.letter,wave,flip);
    }
   }
  }

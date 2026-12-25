@@ -906,7 +906,7 @@ function selectFaction(){
   ((a,b)=>a.year-b.year||a.month-b.month||a.id.localeCompare(b.id)));
  const [realCount,imaginaryCount]=grouped.map(g=>g.rows.length);
  titleActions(scenarios);
- let surveyBattles=globalThis.location?.hash==='#battle=536';
+ let surveyBattles=['#battle=536','#battle=542'].includes(globalThis.location?.hash);
  let fullWorld=!!view.catalog.full_world||(!view.game&&!!pack&&new URLSearchParams(globalThis.location?.search).get('full')==='1');
  // Keep the opening atlas intact. Frame the first explicit chapter choice
  // once, leaving manual zoom, full-world and resumed campaigns alone.

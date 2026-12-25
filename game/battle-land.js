@@ -4,13 +4,15 @@
  const W=496,H=304,S=4,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
  const center=i=>[i%31*16+8,Math.floor(i/31)*16+8];
  const rng=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- const files=new Map();
+ const files=new Map(),script=root?.document?.currentScript?.src;
  function asset(key){
   if(!files.has(key)){
    const im=new Image(),path='/assets/warfield/'+key+'.webp';
    files.set(key,new Promise(resolve=>{
-    im.onload=()=>resolve(im);im.onerror=()=>resolve(null);
-    im.src=root.GamePaths?.asset(path)||path;
+    const timer=root.setTimeout(()=>{files.delete(key);resolve(null);},12000);
+   im.onload=()=>{root.clearTimeout(timer);resolve(im);};
+   im.onerror=()=>{root.clearTimeout(timer);files.delete(key);resolve(null);};
+    im.src=root.GamePaths?.asset(path)||(script?new URL('.'+path,script).href:path);
    }));
   }
   return files.get(key);
@@ -204,7 +206,7 @@
    }else if(tile==='0'||tile==='4'||tile==='1'){
     const mountain=tile==='4',shore=neighbors(i).some(j=>tiles[j]==='3');
     const k=mountain?(random()<.42?3:4):tile==='1'?5:shore?1:random()<.6?0:2;
-    const size=(mountain?18:14)+random()*8;
+    const size=(mountain?15:13)+random()*(mountain?14:12);
     const px=x+random()*3-1.5,py=y+6+random()*3;
     shade(g,px+3,py-2,size*.8,6,.64);
     stamp(g,art.terrain,props[k],px,py,size,size*(mountain?.82+random()*.4:.62+random()*.26),random()>.5);
@@ -230,7 +232,7 @@
   }
   return {get,lens,get builds(){return builds;},reset(){last=null;active=false;lens.set(1,0,0);}};
  }
- const api={sheet,asset,load,stamp,shade,rng,center,neighbors,camera,create,bake,survey,roads,W,H};
+ const api={props,sheet,asset,load,stamp,shade,rng,center,neighbors,camera,create,bake,survey,roads,W,H};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameBattleLand=api;
 })(typeof window==='object'?window:null);
