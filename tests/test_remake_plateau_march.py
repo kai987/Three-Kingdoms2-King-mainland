@@ -52,13 +52,13 @@ class PlateauMarch(TestCase):
         rows = s.game.catalog.data['travel_routes']
         self.assertEqual({r['id'] for r in rows if 'plateau' in r}, set(high.HEIGHTS))
         self.assertEqual([(r['plateau']['normal'],r['days'],r['bridge_days']) for r in rows if 'plateau' in r],
-                         [(7,7,1),(16,19,0),(113,142,0),(64,144,1),(95,166,2)])
+                         [(5,6,1),(12,14,1),(83,101,1),(48,108,1),(65,117,1)])
         original = s.export_save()
         for _ in range(2):
             preview = s.preview_march('yutian','zhangzhung',str(s.revision))['options'][0]
             profile = preview['plateau'][0]
-            self.assertEqual((preview['days'],profile['peak'],profile['capacity']), (144,5694,45))
-            self.assertEqual(profile['estimates']['yutian'], dict(loss_bps=1047,sick=4))
+            self.assertEqual((preview['days'],profile['peak'],profile['capacity']), (108,6121,45))
+            self.assertEqual(profile['estimates']['yutian'], dict(loss_bps=866,sick=4))
             self.assertNotEqual(profile['estimates']['yutian'],profile['estimates']['zhangzhung'])
         self.assertEqual(original,s.export_save())
 
@@ -67,8 +67,8 @@ class PlateauMarch(TestCase):
         road = next(r for r in data['travel_routes'] if r['id']=='yutian:zhangzhung:land')
         fixed = deepcopy(road)
         leg = route_hazards._python_evaluate_leg(dict(data,_test_speed=200),road,'yutian','zhangzhung',10)
-        self.assertEqual(leg['days'],73)
-        self.assertEqual(leg['plateau']['estimates']['yutian'],high.estimate(road['id'],'yutian',73))
+        self.assertEqual(leg['days'],55)
+        self.assertEqual(leg['plateau']['estimates']['yutian'],high.estimate(road['id'],'yutian',55))
         self.assertEqual(road,fixed)
 
     def test_weather_work_units_have_one_checkpoint(self):
@@ -79,12 +79,12 @@ class PlateauMarch(TestCase):
             self.reload(s)
             book = march(s.game.state,actor)['supply']
             self.assertIn('winter',book)
-            self.assertEqual([(r['tick'],r['lost']) for r in book['altitude']],[(10,5)])
+            self.assertEqual([(r['tick'],r['lost']) for r in book['altitude']],[(10,6)])
 
     def test_ledger_once_per_crossing_reload_and_forgery(self):
         s = start()
         actor = depart(s)
-        for turn, troops, losses in [(2,1845,[5]),(3,1818,[5,27])]:
+        for turn, troops, losses in [(2,1844,[6]),(3,1800,[6,44])]:
             advance(s)
             t = s.game.state
             self.assertEqual((t.turn,t.officers[actor].troops),(turn,troops))
@@ -124,7 +124,7 @@ class PlateauMarch(TestCase):
         s.command('observer_control',dict(faction='observer'),s.revision)
         s.command('observe_turn',{},s.revision)
         self.reload(s)
-        self.assertEqual(s.game.state.officers[actor].troops,1845)
+        self.assertEqual(s.game.state.officers[actor].troops,1844)
 
     def test_battle_arrival_short_interval_and_recovery(self):
         s = start(world_campaign.OWNERS['huangzhong'])

@@ -640,7 +640,7 @@ function showHistoryChoices(){
  if(!rows.length||busy)return;
  const cards=rows.map(({kind,city,cost,can_record,reprieve},index)=>{
   const story=GameEvents.story(kind);
-  const path='/assets/event-scenes/'+kind.replaceAll('_','-')+'.webp';
+  const path=GameEvents.sceneAsset(story?.scene||kind.replaceAll('_','-'));
   const town=view.catalog.cities.find(c=>c.id===city);
   const place=escapeHtml(town?.name||city);
   const hint=can_record?'':battleText('人物不在任、壽命設定、運輸或戰線條件不符。','人物・寿命設定・輸送・戦線の条件を満たしていません。');

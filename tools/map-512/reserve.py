@@ -3,14 +3,21 @@ All bands cover the full extent, including the 5.10 north and west margins.
 Distances are offline terrain inputs. No icons or road ink go into the terrain.
 """
 from pathlib import Path
-import json
+import json, sys
 from sites import city_positions
 import numpy as np
 import cv2
+cv2.setNumThreads(1)
 z=Path('build/m512')
 def load(name,var):
     return json.loads(Path('game/map-'+name+'-data.js').read_text().split('globalThis.'+var+'=')[1].strip()[:-1])
 data=load('gis','GameGISData')
+# The shared terrain can reserve only permanent roads. Each dated network
+# adds its own soft verge at render time. Keep the original mode for 5.12.
+permanent='--permanent' in sys.argv
+if permanent:
+    fixed=set.intersection(*(set(e['roads']) for e in data['dates'].values()))
+    data['roads']=[r for i,r in enumerate(data['roads']) if i in fixed]
 rim=load('rim','GameRimData')
 H,W=16800,17472
 dx,dy=312,300
@@ -59,8 +66,7 @@ def rim_path(line):
 
 roads=np.ones((H,W),'u1')
 nodes=np.ones_like(roads)
-# The permanent vegetation layer accommodates all dates, but renders no
-# permanent road. Conditional works never burn a canal into the base shore.
+# Conditional works never burn a canal into the base shore.
 dry=0
 for a,b,parts,pier in data['roads']:
     for wet,pts in parts:
@@ -99,7 +105,7 @@ for span in [p for a,b,parts,pier in data['roads'] for w,p in parts if w]+[s for
     for p in (span[0],span[-1]):
         cv2.circle(nodes,xy(p),8,0,-1)
         quays.add(tuple(p))
-assert dry==1091
+if not permanent:assert dry==1091
 print('dated sites',count,'footprints',len(sites),'marginal sites',len(rim['markers']),'dry sections',dry,'ports',len(data['ports']),'crossing ends',len(quays))
 d=surface('corridors',roads)
 del roads

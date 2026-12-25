@@ -204,6 +204,7 @@ fn river(rules: &Value, route: &Value, mut leg: Value, source: &str, plain: f64)
         "Invalid river land distance",
         true,
     )?;
+    let land = land + num(route, "altitude_km", 0.0)?;
     let one = json!(1);
     let embark = integer(
         rules.get("river_embark_days").unwrap_or(&one),
@@ -295,7 +296,8 @@ fn evaluate_base(
         return Err("Invalid plain speed".into());
     }
     let distance = number(field(route, "distance_km")?, "Invalid route distance")?;
-    let base_days = (distance / plain).ceil().max(1.0);
+    let altitude = num(route, "altitude_km", 0.0)?;
+    let base_days = ((distance + altitude) / plain).ceil().max(1.0);
     leg["base_days"] = numeric(base_days, true)?;
     leg["hazard"] = Value::Null;
     match string(route, "mode")? {
@@ -386,7 +388,7 @@ fn evaluate_base(
             if speed <= 0.0 || !speed.is_finite() {
                 return Err("Invalid monsoon speed".into());
             }
-            let access_days = (num(route, "land_km", 0.0)? / plain).ceil();
+            let access_days = ((num(route, "land_km", 0.0)? + altitude) / plain).ceil();
             let water_days = (num(route, "sea_km", distance)? / speed).ceil();
             let embark = num(rules, "embark_days", 2.0)?;
             leg["days"] = numeric(

@@ -1686,7 +1686,7 @@ globalThis.PortraitFraming=Object.freeze({
  "san14-candidate-0498":[635,435,720,0],
  "san14-candidate-0499":[450,430,850,0],
  "san14-candidate-0500":[510,445,800,0],
- "san14-candidate-0501":[455,360,600,0],
+ "san14-candidate-0501":[455,405,548,0],
  "san14-candidate-0502":[595,475,800,1],
  "san14-candidate-0503":[540,370,620,1],
  "san14-candidate-0504":[420,475,830,0],

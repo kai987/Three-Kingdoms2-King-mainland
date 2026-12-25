@@ -2,7 +2,7 @@
 from copy import deepcopy
 from threading import RLock
 from .view_transport import encoding
-from . import world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from . import survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import city_names,map_names,presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -357,7 +357,8 @@ class CampaignSession:
                 if type(full) is not bool:
                     raise GameError('操作参数无效。')
                 base=self.catalogs[scenario]
-                candidate=Campaign(self.world_catalog(base) if full else base, record_journal=self.record_journal)
+                catalog=survey_march.apply(self.world_catalog(base) if full else base)
+                candidate=Campaign(catalog, record_journal=self.record_journal)
                 candidate.revision=self.revision
                 result=candidate.command(kind,payload,revision)
                 self.game=candidate
@@ -573,9 +574,13 @@ class CampaignSession:
                 verified_save_content(save)
                 raise GameError('存档所属战役不可用，进度未改变。')
             base=self.catalogs[scenario]
-            full=save.get('catalog_sha256')==world_campaign.identity(base.sha256)
+            digest=save.get('catalog_sha256')
+            world=world_campaign.identity(base.sha256)
+            full=digest in (world, survey_march.identity(world))
             catalog=self.world_catalog(base) if full else base
-            if not full and self._world_pack and save.get('catalog_sha256')!=base.sha256:
+            if digest==survey_march.identity(catalog.sha256):
+                catalog=survey_march.apply(catalog)
+            elif not full and self._world_pack and digest!=base.sha256:
                 for legacy in (6,5,4,3,2,True):
                     if save.get('catalog_sha256')==world_campaign.identity(base.sha256,legacy):
                         catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)

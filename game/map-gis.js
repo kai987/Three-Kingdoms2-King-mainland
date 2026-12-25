@@ -1,4 +1,4 @@
-/* The dated survey owns display geometry only. Availability and discovery
+/* The dated survey drives map lines and compiled march distances. Availability and discovery
  * still come from the current campaign. Rebuild the indexes on opening or
  * projection changes, never on a camera movement or an ownership change. */
 'use strict';
@@ -11,6 +11,9 @@
  // A subsequent pan, scenario selection or load uses the normal map camera.
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
+  ['xiapi',{x:1180,y:481,zoom:21}],
+  ['yiyang',{x:1111,y:531,zoom:24}],
+  ['yanjin',{x:1096,y:443,zoom:23}],
   ['huai',{x:1101.8,y:529.8,zoom:24}],
   ['runan',{x:1097.5,y:494.3,zoom:24}],
   ['fengyi',{x:993,y:458,zoom:24}],
@@ -115,7 +118,19 @@
    const v=voyageIndex.get(id);
    if(!v){
     const ps=arcs.get(from+':'+to);
-    return ps&&[{mode:'land',d:trail(ps)}];
+    if(ps)return [{mode:'land',d:trail(ps)}];
+    // A transit variant can cover a strict subset of a longer road.
+    const chain=e.routes[id.split('@')[0]];
+    if(!chain)return;
+    const a=chain.indexOf(from),b=chain.indexOf(to);
+    if(a<0||b<0||a===b)return;
+    const step=Math.sign(b-a),parts=[];
+    for(let j=a;j!==b;j+=step){
+     const segment=arcs.get(chain[j]+':'+chain[j+step]);
+     if(!segment)return;
+     parts.push(...segment);
+    }
+    return [{mode:'land',d:line(parts)}];
    }
    const [a,b]=v.stops.map(key=>ports.get(key));
    if(!a||!b)return;
@@ -181,7 +196,7 @@
     }
    }
    function crossing(ps){
-    const a=ps[0],b=ps.at(-1),key=[String(a),String(b)].sort().join(':');
+    const a=ps[0],b=ps.at(-1),key=[a,b].map(p=>p.map(v=>v.toFixed(5)).join(',')).sort().join(':');
     if(spans.has(key))return;
     const distance=Math.hypot(a[0]-b[0],a[1]-b[1]);
     if(distance<1.1){
