@@ -92,3 +92,40 @@ def plan(catalog,battle,grid,source):
         for unit,point in zip(battle[side],points):
             positions[str(unit['id'])]=point
     return dict(positions=positions,provenance=record)
+
+
+def attack_percent(kind, ground, formation, naval, ranged, opening, pressure):
+    """Game coefficients. Formation order is snake, wing, wedge, scale."""
+    bonus = 0
+    if kind=='cavalry':
+        bonus += (24 if opening else 8) if ground==2 else -23 if ground in (0,3,4) else 0
+    if kind=='archer' and ranged:
+        bonus += 15 if ground==4 else -8 if ground==0 else 0
+    if kind=='infantry' and ground in (0,4,5):
+        bonus += 15
+    if ground==3:
+        bonus += 22 if naval else -18
+    if ((formation==0 and ground in (0,4)) or (formation==1 and kind=='archer')
+            or (formation==2 and kind=='cavalry') or (formation==3 and kind=='infantry')):
+        bonus += 9
+    return max(55,min(155,100+bonus+pressure))
+
+
+def pressure(piece, target, units):
+    """Count live supporters at contact after the last movement or loss."""
+    dx,dy = piece['x']-target['x'],piece['y']-target['y']
+    contacts=0
+    rear=False
+    for ally in units:
+        if ally is piece or ally['side']!=piece['side'] or ally['withdrawn'] or (ally['health']<=1 if ally['kind']=='general' else not ally['troops']):
+            continue
+        x,y=ally['x']-target['x'],ally['y']-target['y']
+        if abs(x)+abs(y)!=1:
+            continue
+        contacts+=1
+        rear |= (x,y)==(-dx,-dy)
+    if contacts>=2:
+        return 24
+    if contacts:
+        return 18 if rear else 10
+    return 0

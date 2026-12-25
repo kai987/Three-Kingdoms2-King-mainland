@@ -41,7 +41,7 @@ WALLS = frozenset(((6,0),(11,0),(11,1),(6,2),(11,2),(6,3),(7,3),
 MIRRORED_WALLS = frozenset((15-x, y) for x, y in WALLS)
 FIELDS = {'schema','actor','target','fort','map_id','cell','stage','round',
           'formations','orders','units'}
-OPTIONAL_FIELDS = {'mode','piece_orders','events','attack_bases','squad_sizes'}
+OPTIONAL_FIELDS = {'ground','mode','piece_orders','events','attack_bases','squad_sizes'}
 PIECE_FIELDS = {'id','side','kind','x','y','troops','health','withdrawn'}
 EVENT_FIELDS = {'kind','actor','target','from','to','loss'}
 EVENT_KINDS = ('move','melee','arrow','retreat','surround')
@@ -165,6 +165,17 @@ def _deploy(game,state,row):
         row['squad_sizes']=squad_sizes
 
 
+def _ground(state,battle,row):
+    from . import battle_grid, troop_types
+    values={}
+    for side in SIDES:
+        unit=_main(battle,row,side)
+        officer=state.officers[unit['id']]
+        affinity=troop_types.effective_affinity(officer.person_id,officer.profile.terrain_affinity)
+        values[side]=[battle_grid.tile_class(battle,unit),affinity==2]
+    return values
+
+
 def begin(game,state,actor,target,context):
     battle=state.battle
     row=dict(schema=SCHEMA,actor=actor['id'],target=target['id'],**deepcopy(context),
@@ -175,6 +186,8 @@ def begin(game,state,actor,target,context):
         row['formations'][_player_side(state)]=None
     _deploy(game,state,row)
     row.update(mode=context.get('mode','siege'),piece_orders={side:{p['id']:row['orders'][side][p['kind']]for p in row['units']if p['side']==side}for side in SIDES},events=[],attack_bases=None)
+    if context['map_id'].startswith('gis-'):
+        row['ground']=_ground(state,battle,row)
     battle['extended']['siege']=row
     battle['log'].append('接觸城砦守軍，進入攻城戰；請先選擇陣形。'if _mode(row)=='siege'else'雙方部隊接觸，進入兵士戰；請先選擇陣形。')
     battle['log'][:]=battle['log'][-80:]
@@ -253,11 +266,11 @@ def _distance(first,second):
     return abs(first['x']-second['x'])+abs(first['y']-second['y'])
 
 
-def _ray_target(row,piece,enemies):
+def _ray_target(row,piece,enemies,reach=4):
     # Original baseline ray probes accept distances2..4. Castle class4/5
     # does not block these arrows; a nearer occupied cell does.
     for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
-        for distance in range(1,5):
+        for distance in range(1,reach+1):
             x,y=piece['x']+dx*distance,piece['y']+dy*distance
             found=next((p for p in row['units'] if _live(p)and p['x']==x and p['y']==y),None)
             if found:
@@ -346,6 +359,13 @@ def _hit(game,state,row,piece,target,*,ranged=False):
     support=battle['extended']['support'][str(victim['id'])]
     training=battle['extended']['support'][str(actor['id'])].get('morale',70)
     loss=loss*max(80,min(110,100+(training-70)//3))//100
+    if 'ground' in row:
+        from . import battle_survey
+        ground,naval=row['ground'][piece['side']]
+        pressure=0 if ranged else battle_survey.pressure(piece,target,row['units'])
+        rate=battle_survey.attack_percent(piece['kind'],ground,row['formations'][piece['side']],
+                                         naval,ranged,row['round']<=3,pressure)
+        loss=loss*rate//100
     if support['guard']:loss//=2;support['guard']-=1
     before=target['health']if target['kind']=='general'else target['troops']
     loss=min(before,loss)
@@ -450,7 +470,9 @@ def _step_turn(game,state,row):
                         continue
                     adjacent=[p for p in enemies if _distance(piece,p)==1]
                     target=next(iter(adjacent),None)
-                    if target is None and kind=='archer'and order=='advance':target=_ray_target(row,piece,enemies)
+                    if target is None and kind=='archer'and order=='advance':
+                        reach=5 if 'ground' in row and row['ground'][side][0]==4 else 4
+                        target=_ray_target(row,piece,enemies,reach)
                     if target is not None and order!='surround':
                         if kind=='general'and target['kind']=='general'and _duel(game,state,row):return
                         _hit(game,state,row,piece,target,ranged=kind=='archer'and _distance(piece,target)>1)
@@ -540,6 +562,11 @@ def validate(game,state,battle):
     context=(battle_grid.encounter_context if hasattr(battle_grid,'encounter_context')else battle_grid.siege_context)(battle,row['actor'],row['target'])
     if not context or any(context.get(k)!=row[k]for k in ('fort','map_id','cell'))or _mode(row)!=context.get('mode','siege'):
         raise ValueError('Invalid soldier encounter terrain')
+    if row['map_id'].startswith('gis-'):
+        if row.get('ground')!=_ground(state,battle,row):
+            raise ValueError('Invalid encounter terrain')
+    elif 'ground' in row:
+        raise ValueError('Unexpected encounter terrain')
     if _mode(row)not in ('field','siege'):raise ValueError('Invalid soldier encounter mode')
     duel=battle['extended']['duel']
     if duel is not None and(row['stage']!='combat'or {duel['actor'],duel['target']}!={row['actor'],row['target']}):raise ValueError('Invalid siege duel')

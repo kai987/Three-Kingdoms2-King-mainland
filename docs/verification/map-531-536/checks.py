@@ -60,4 +60,22 @@ class Checks(unittest.TestCase):
             self.assertEqual(other.export_save(),before)
             grid.validate(g,g.state,b)
 
+
+    def test_532_terrain(self):
+        from remake import siege
+        rate=survey.attack_percent
+        self.assertGreater(rate('cavalry',2,2,False,False,True,0),rate('cavalry',0,2,False,False,True,0))
+        self.assertGreater(rate('infantry',3,3,True,False,False,0),rate('infantry',3,3,False,False,False,0))
+        p=dict(side='attackers',kind='infantry',x=1,y=1,troops=50,withdrawn=False)
+        e=dict(p,side='defenders',x=6)
+        self.assertIsNone(siege._ray_target(dict(units=[p,e]),p,[e]))
+        self.assertIs(siege._ray_target(dict(units=[p,e]),p,[e],5),e)
+        e['x']=2
+        ally=dict(p,x=3)
+        self.assertEqual(survey.pressure(p,e,[p,e,ally]),18)
+        ally.update(x=2,y=0)
+        self.assertEqual(survey.pressure(p,e,[p,e,ally]),10)
+        ally['troops']=0
+        self.assertEqual(survey.pressure(p,e,[p,e,ally]),0)
+
 if __name__=='__main__':unittest.main(verbosity=2)
