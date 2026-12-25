@@ -135,3 +135,17 @@
 .nes-battle [data-field-lens]{font-variant-numeric:tabular-nums;white-space:nowrap}
 .battle-water{max-width:55rem;margin:auto;color:#edd8a3}
 .battle-water canvas{display:block;width:100%;height:auto;border:1px solid #b99b5e;margin-bottom:.6rem;image-rendering:auto}
+
+/* Keep a selected company's orders within reach of the board on touch screens. */
+.nes-battle [data-company-bar]{flex:none}
+.company-command,.company-command label,.company-plans>div{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.company-command{background:linear-gradient(90deg,#0b231f,#203f34,#0b231f);border-block:1px solid #ab8752;padding:3px;color:#ffe2a0;font-size:15px}
+.company-command :is(button,select),.company-plans button{min-height:44px;min-width:44px;font-size:14px;padding:4px 8px}
+.company-command select,.company-command button{background:#132b24;color:#ffe2a0;border:1px solid #ac9159}
+.company-command [data-company-step]{background:linear-gradient(105deg,#bd9958,#ffe9ad,#d5aa66);color:#271906}
+.company-plans{padding:8px 0;border-block:1px solid #ad8952;margin:6px 0;font-size:14px}
+.company-plans>div button{flex:1 1 auto}
+.company-plans p{margin:5px 0;line-height:1.45}
+.company-plans summary{cursor:pointer;padding-block:6px}
+.siege-piece-order[data-picked=true]{outline:2px solid #e5aa45;outline-offset:-2px;background:#bc882322}
+.nes-battle[data-warfield=encounter] canvas{image-rendering:auto}

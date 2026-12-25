@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+export MARCH_CORE_BACKEND=python PYTHONPATH=source:tests:tools/economy-balance
+node tests/test_remake_company_orders.cjs
+node tests/test_remake_loading_cover.cjs
+node tests/test_remake_browser_timings.cjs
+python3 -B -m unittest -v test_remake_company_orders test_remake_ci_scoped_runner.ScopedRunnerTests.test_real_194_current_source_opening_three_turns_and_cross_backend_saves test_remake_message_locales.MessageLocaleTests.test_all_runtime_game_errors_have_a_japanese_translation test_remake_save_transfer.SaveTransferTests.test_compact_header_round_trip_and_corrupt_body_are_atomic test_remake_army_ration_budget.ArmyRationBudget.test_opt_in_validation_and_old_format test_v3072_attribution.DomesticTransferEvidenceTests.test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry
+for device in desktop-chromium touch-chromium; do node tools/browser-tests/verify-shards.mjs "$device"; done
+python3 -B -m unittest -v test_remake_web_build

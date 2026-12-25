@@ -42,10 +42,12 @@ def walls(row,base):
     return base|{(x,y) for y in (1,4,5,6,9)}
 
 
-def advance(state,battle,row):
+def advance(state,battle,row,stunned=()):
+    """Resolve the gate once at round start. Return crews busy for this round."""
     w=row['works']
     if w['opened']:
-        return
+        return ()
+    crews=[]
     side=w['fort']
     enemy='attackers' if side=='defenders' else 'defenders'
     engine=w['engine']
@@ -66,8 +68,24 @@ def advance(state,battle,row):
         power={'ram':4-2*int(w['moat']), 'stone':3, 'ladder':2}[engine]
         if w['defence']=='sally':
             power+=1
+        boost={side:0,enemy:0}
+        for p in row['units']:
+            team=p['side']
+            if row.get('piece_orders',{}).get(team,{}).get(p['id'])!='engineer':continue
+            crews.append(p['id'])
+            if team not in stunned and p['troops'] and not p['withdrawn']:
+                boost[team]+=1
+        if crews:
+            power=max(1,power+boost[enemy]-boost[side])
+            battle['log'].append(f"助攻 {boost[enemy]} 隊 · 加固 {boost[side]} 隊 · 城門損失 {min(power,w['gate'])}。")
         w['gate']=max(0,w['gate']-power)
     if not w['gate']:
         w['opened']=True
+        # Crews spend this round on the gate, then rejoin the line.
+        if crews:
+            for orders in row['piece_orders'].values():
+                for ident,value in orders.items():
+                    if value=='engineer':orders[ident]='advance'
         battle['log'].append('雲梯登城，側翼已通。' if engine=='ladder' else '城門已開，部隊可進城交鋒。')
     battle['log'][:]=battle['log'][-80:]
+    return crews

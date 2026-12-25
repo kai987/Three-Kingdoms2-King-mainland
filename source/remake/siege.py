@@ -18,6 +18,7 @@ delegated = ContextVar('delegated_battle',default=None)
 SIDES = ('attackers', 'defenders')
 KINDS = ('infantry', 'archer', 'cavalry', 'general')
 ORDERS = ('advance', 'retreat', 'wait', 'surround')
+SPECIAL = {'infantry':'brace', 'archer':'volley', 'cavalry':'pursue'}
 MAX_ROUNDS = 200
 SQUAD_SLOTS = 10
 NATIVE_SQUAD_SIZE = 100
@@ -91,6 +92,23 @@ def _squad_size(row, side):
 
 def _order(row,piece):
     return row.get('piece_orders',{}).get(piece['side'],{}).get(piece['id'],row['orders'][piece['side']][piece['kind']])
+
+
+def _legal_order(row,kind,value,*,individual=False):
+    if type(value)is not str:return False
+    if value in ORDERS:return True
+    if 'ground' not in row or row['stage']=='formation':return False
+    if value=='engineer':
+        return (individual and kind!='general' and 'works' in row
+                and not row['works']['opened'] and row['works']['engine']!='parley')
+    return value==SPECIAL.get(kind)
+
+
+def _valid_pieces(row,side,orders):
+    own=[p for p in row['units'] if p['side']==side]
+    return (isinstance(orders,dict) and len(orders)==len(own)
+            and sum(v=='engineer' for v in orders.values())<=2
+            and all(_legal_order(row,p['kind'],orders.get(p['id']),individual=True) for p in own))
 
 
 def _event(row,kind,piece,target=None,*,start=None,loss=0):
@@ -237,18 +255,23 @@ def orders(game,state,payload):
     side=_player_side(state)
     value=payload.get('piece_orders')
     if value is not None:
-        ids={p['id']for p in row['units']if p['side']==side}
-        if (not isinstance(value,dict)or set(value)!=ids
-                or any(type(v)is not str or v not in ORDERS for v in value.values())):
+        if not _valid_pieces(row,side,value):
             raise GameError('請為本方每隊士兵與主將各選擇一項有效命令。')
-        row.setdefault('piece_orders',{s:{p['id']:row['orders'][s][p['kind']]for p in row['units']if p['side']==s}for s in SIDES})[side]=dict(value)
+        selected=dict(value)
     else:
         value=payload.get('orders')
         if (not isinstance(value,dict) or set(value)!=set(KINDS)
-                or any(type(v)is not str or v not in ORDERS for v in value.values())):
+                or any(not _legal_order(row,k,v) for k,v in value.items())):
             raise GameError('請為步、弓、騎、將各選擇一項有效命令。')
         row['orders'][side]=dict(value)
-        row.setdefault('piece_orders',{s:{p['id']:row['orders'][s][p['kind']]for p in row['units']if p['side']==s}for s in SIDES})[side]={p['id']:value[p['kind']]for p in row['units']if p['side']==side}
+        selected={p['id']:value[p['kind']] for p in row['units'] if p['side']==side}
+    # Only old engagements lack per-piece orders. Leave the opponent's
+    # existing overrides intact and avoid rebuilding both sides on each edit.
+    if 'piece_orders' not in row:
+        other=_opposite(side)
+        row['piece_orders']={other:{p['id']:row['orders'][other][p['kind']]
+                                    for p in row['units'] if p['side']==other}}
+    row['piece_orders'][side]=selected
     row['stage']='combat'
 
 
@@ -288,14 +311,30 @@ def _distance(first,second):
 def _ray_target(row,piece,enemies,reach=4):
     # Original baseline ray probes accept distances2..4. Castle class4/5
     # does not block these arrows; a nearer occupied cell does.
+    # Valid only for this shot. The next squad may move or kill a blocker.
+    occupied={(p['x'],p['y']):p for p in row['units'] if _live(p)}
     for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
         for distance in range(1,reach+1):
             x,y=piece['x']+dx*distance,piece['y']+dy*distance
-            found=next((p for p in row['units'] if _live(p)and p['x']==x and p['y']==y),None)
+            found=occupied.get((x,y))
             if found:
                 if found in enemies and distance>=2:return found
                 break
     return None
+
+
+def _pursuit(piece,enemies):
+    # Re-evaluate after each of the horse's two actions, including a kill.
+    return min(enemies,key=lambda p:(p['kind']!='archer',_distance(piece,p),p['health'],p['id']))
+
+
+def _stance_damage(row,piece,target,loss,ranged):
+    if _order(row,piece)=='volley' and ranged:
+        loss=loss*85//100
+    if _order(row,target)=='brace':
+        if ranged:return loss*120//100
+        if piece['kind']=='cavalry':return loss*60//100
+    return loss
 
 
 # Each 16-bit row occupies one contiguous lane of a 160-bit board.
@@ -389,6 +428,7 @@ def _hit(game,state,row,piece,target,*,ranged=False):
             if not w['opened'] and ranged:rate+=w['grade']*5
             if w['defence']=='sally' and not ranged:rate+=15
         loss=loss*rate//100
+        loss=_stance_damage(row,piece,target,loss,ranged)
     if support['guard']:loss//=2;support['guard']-=1
     before=target['health']if target['kind']=='general'else target['troops']
     loss=min(before,loss)
@@ -466,20 +506,22 @@ def _surround(state,row):
 def _step_turn(game,state,row):
     battle=state.battle
     row['events']=[]
-    if 'works' in row:
-        from . import battle_works
-        battle_works.advance(state,battle,row)
     initiating=_side(battle,row['actor']);side_order=(initiating,_opposite(initiating))
     stunned=set()
     for side in SIDES:
         unit=_main(battle,row,side);support=battle['extended']['support'][str(unit['id'])]
         if support['stunned']:support['stunned']-=1;stunned.add(side)
+    crews=()
+    if 'works' in row:
+        from . import battle_works
+        crews=battle_works.advance(state,battle,row,stunned)
     for kind in KINDS:
         by_side={side:[p for p in row['units']if p['side']==side and p['kind']==kind]for side in SIDES}
         for index in range(max(len(p)for p in by_side.values())):
             for side in side_order:
                 if side in stunned or index>=len(by_side[side]):continue
                 piece=by_side[side][index]
+                if piece['id'] in crews:continue
                 for _ in range(2 if kind in ('cavalry','general')else 1):
                     if not _live(piece):break
                     enemies=[p for p in row['units']if p['side']!=side and _live(p)]
@@ -495,20 +537,21 @@ def _step_turn(game,state,row):
                             _finish(game,state,row,'主將退出攻城戰，部隊返回戰術地圖。');return
                         continue
                     adjacent=[p for p in enemies if _distance(piece,p)==1]
-                    target=next(iter(adjacent),None)
-                    if target is None and kind=='archer'and order=='advance':
+                    target=_pursuit(piece,adjacent) if adjacent and order=='pursue' else next(iter(adjacent),None)
+                    if target is None and kind=='archer'and order in ('advance','volley'):
                         reach=5 if 'ground' in row and row['ground'][side][0]==4 else 4
+                        if order=='volley':reach+=1
                         if 'works' in row and row['works']['fort']==side and not row['works']['opened']:
                             reach+=1
                         target=_ray_target(row,piece,enemies,reach)
                     if target is not None and order!='surround':
                         if kind=='general'and target['kind']=='general'and _duel(game,state,row):return
                         _hit(game,state,row,piece,target,ranged=kind=='archer'and _distance(piece,target)>1)
-                    elif order!='wait':
+                    elif order not in ('wait','brace','volley'):
                         # Manual42: advance toward the enemy commander and
                         # attack troops met along the way. Chasing a closer
                         # wall archer can otherwise pin infantry on the wall.
-                        enemy=next((p for p in enemies if p['kind']=='general'),None)
+                        enemy=_pursuit(piece,enemies) if order=='pursue' else next((p for p in enemies if p['kind']=='general'),None)
                         if enemy is None:enemy=min(enemies,key=lambda p:(_distance(piece,p),p['id']))
                         start=dict(x=piece['x'],y=piece['y'])
                         if _move_toward(battle,row,piece,(enemy['x'],enemy['y'])):
@@ -607,7 +650,7 @@ def validate(game,state,battle):
     player=_player_side(state)
     if (row['stage']=='formation')!=(row['formations'][player]is None)and player_engaged(state,row):raise ValueError('Invalid siege formation stage')
     if any(value is None and(side!=player or row['stage']!='formation')for side,value in row['formations'].items()):raise ValueError('Invalid siege waiting formation')
-    if set(row['orders'])!=set(SIDES)or any(not isinstance(o,dict)or set(o)!=set(KINDS)or any(v not in ORDERS for v in o.values())for o in row['orders'].values()):raise ValueError('Invalid siege orders')
+    if set(row['orders'])!=set(SIDES)or any(not isinstance(o,dict)or set(o)!=set(KINDS)or any(not _legal_order(row,k,v) for k,v in o.items()) for o in row['orders'].values()):raise ValueError('Invalid siege orders')
     if not isinstance(row['units'],list)or not 4<=len(row['units'])<=22:raise ValueError('Invalid siege pieces')
     if 'squad_sizes' in row:
         sizes=row['squad_sizes']
@@ -615,7 +658,7 @@ def validate(game,state,battle):
                 or any(type(size)is not int or not NATIVE_SQUAD_SIZE<=size<=MAX_SQUAD_SIZE for size in sizes.values())
                 or max(sizes.values())==NATIVE_SQUAD_SIZE):
             raise ValueError('Invalid siege squad sizes')
-    seen=set();occupied=set()
+    seen=set();occupied=set();walls=_walls(battle,row)
     for p in row['units']:
         if (not isinstance(p,dict)or set(p)!=PIECE_FIELDS or p['side']not in SIDES or p['kind']not in KINDS
                 or not isinstance(p['id'],str)or p['id']in seen
@@ -626,7 +669,7 @@ def validate(game,state,battle):
         seen.add(p['id'])
         if _live(p):
             point=p['x'],p['y']
-            if point in occupied or point in _walls(battle,row):raise ValueError('Overlapping siege pieces')
+            if point in occupied or point in walls:raise ValueError('Overlapping siege pieces')
             occupied.add(point)
     for side in SIDES:
         pieces=[p for p in row['units']if p['side']==side];unit=_main(battle,row,side)
@@ -643,8 +686,7 @@ def validate(game,state,battle):
     if 'piece_orders'in row:
         value=row['piece_orders']
         if (not isinstance(value,dict)or set(value)!=set(SIDES)
-                or any(not isinstance(value[side],dict)or set(value[side])!={p['id']for p in row['units']if p['side']==side}
-                       or any(type(order)is not str or order not in ORDERS for order in value[side].values())for side in SIDES)):
+                or any(not _valid_pieces(row,side,value[side]) for side in SIDES)):
             raise ValueError('Invalid individual soldier orders')
     if row.get('attack_bases')is not None:
         value=row['attack_bases']

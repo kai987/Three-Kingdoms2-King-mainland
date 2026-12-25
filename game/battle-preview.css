@@ -12,7 +12,7 @@ nav{justify-content:center;margin-bottom:9px;gap:0}
 nav a,button{font:inherit;letter-spacing:.13em;text-align:center;cursor:pointer;color:#f3dcae;background:#0b2621;border:1px solid var(--line);padding:8px 16px}
 nav a{flex:1}
 nav a+a{border-left:0}
-nav a[aria-current],button:hover,nav a:hover{color:#291c0f;background:linear-gradient(105deg,#af833f,#ffe3a4 45%,#c69c55)}
+nav a[aria-current],button[aria-pressed=true],button:hover,nav a:hover{color:#291c0f;background:linear-gradient(105deg,#af833f,#ffe3a4 45%,#c69c55)}
 figure{position:relative;overflow:hidden;margin:0;box-shadow:0 6px 36px #0008;border:1px solid var(--line)}
 figure:after{content:"";position:absolute;inset:4px;pointer-events:none;border:1px solid #edcd8177}
 canvas{width:100%;height:auto;display:block}

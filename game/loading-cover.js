@@ -320,20 +320,47 @@
   const timeline=gallery(rows.some(row=>row.id==='mainland184-02')?rows:[{id:'mainland184-02'},...rows]);
   const i=pinned?timeline.findIndex(row=>row.key===pinned.key):-1;
   scenes=i<0?timeline:[pinned,...timeline.slice(i+1),...timeline.slice(0,i)];
-  if(pinned&&!currentScene&&!pendingImage)warm(scenes[1]);
+  groupStart=-1;
+  if(!currentScene&&!pendingImage&&firstReady)warm(sceneAt(1));
  }
- const duration=6000;
- function warm(row){
-  if(row&&root.Image&&!classic&&!dismissed&&!doc.hidden&&!root.navigator?.connection?.saveData){
-   const img=new root.Image();
-   img.fetchPriority='low';
-   loadPainting(img,row);
+ const duration=6000,groupSize=12,loadLimit=15000;
+ let groupStart=-1,group=[],preload=null,firstReady=false,clock=0;
+ // Group the ordered catalog, never the decoded bitmaps. One speculative
+ // image at a time also covers the boundary into the next group.
+ function sceneAt(index){
+  const start=Math.floor(index/groupSize)*groupSize;
+  if(start!==groupStart){
+   groupStart=start;
+   group=scenes.slice(start,start+groupSize);
   }
+  return group[index-start];
+ }
+ function warm(row){
+  if(preload?.row===row)return;
+  preload=null;
+  if(!row||!root.Image||classic||dismissed||doc.hidden||root.navigator?.connection?.saveData)return;
+  const img=new root.Image();
+  preload={row,img};
+  img.fetchPriority='low';img.decoding='async';
+  loadPainting(img,row);
+  img.decode?.().catch(()=>{}); // The live slide still has its original-art fallback.
+ }
+ function stopClock(){
+  clock++;
+  root.clearTimeout?.(sceneTimer);
+  pendingImage=preload=null;
  }
  function schedule(index){
-  if(!cover||dismissed||classic||doc.hidden)return;
-  warm(scenes[index]);
-  sceneTimer=root.setTimeout?.(()=>advanceScene(index),duration);
+  if(!cover||dismissed||classic||doc.hidden||!firstReady)return;
+  const token=++clock;
+  const begin=()=>{
+   if(token!==clock||doc.hidden||dismissed||classic)return;
+   sceneTimer=root.setTimeout?.(()=>{if(token===clock)advanceScene(index);},duration);
+   warm(sceneAt(index));
+  };
+  // Give the decoded image a paint opportunity before counting its six seconds.
+  if(root.requestAnimationFrame)root.requestAnimationFrame(()=>root.requestAnimationFrame(begin));
+  else begin();
  }
  function retire(node){
   if(!node)return;
@@ -344,8 +371,7 @@
   }
  }
  function restartScenes(){
-  root.clearTimeout?.(sceneTimer);
-  pendingImage=null;currentScene=null;
+  stopClock();currentScene=null;
   if(!cover)return;
   cover.querySelectorAll?.('.history-slide').forEach(node=>node.remove());
   schedule(1);
@@ -353,30 +379,44 @@
  }
  function advanceScene(index){
   if(dismissed||classic||doc.hidden)return;
-  // The clock runs independently of network latency. A late request must
-  // never replace a newer painting or change the selection behind Start.
-  pendingImage=null;
   const previous=cover.querySelector('.history-slide');
   if(index>=scenes.length){
    currentScene=null;render();retire(previous);schedule(1);
    return;
   }
-  const row=scenes[index],node=element('img','cover-painting history-slide');
-  pendingImage=node;node.alt='';node.draggable=false;
-  node.onload=()=>{
-   if(node!==pendingImage)return;
-   pendingImage=null;
+  const row=sceneAt(index),cached=preload?.row===row?preload.img:null;
+  preload=null;
+  const node=cached||element('img','cover-painting history-slide');
+  node.className='cover-painting history-slide';
+  pendingImage=node;node.alt='';node.draggable=false;node.decoding='async';
+  const valid=()=>node===pendingImage&&!dismissed&&!doc.hidden&&!classic;
+  function show(){
+   if(!valid())return;
+   root.clearTimeout?.(sceneTimer);pendingImage=null;
    if(motion?.matches)previous?.remove();
    else node.onanimationend=()=>{previous?.remove();node.onanimationend=null;};
    cover.append(node);currentScene=row;render();
+   schedule(index+1);
+  }
+  function skip(){
+   if(!valid())return;
+   root.clearTimeout?.(sceneTimer);pendingImage=null;
+   schedule(index+1);
+  }
+  node.onload=()=>{
+   if(!valid())return;
+   if(node.decode)node.decode().then(show,()=>{if(valid())node.onerror();});
+   else show();
   };
   node.onerror=()=>{
-   if(node!==pendingImage)return;
-   if(node.originalArt){node.src=node.originalArt;delete node.originalArt;}
-   else pendingImage=null;
+   if(!valid())return;
+   if(node.originalArt){const url=node.originalArt;delete node.originalArt;node.src=url;}
+   else skip();
   };
-  schedule(index+1);
-  loadPainting(node,row);
+  // A stalled request has its own timeout. It never uses up the next slide's dwell time.
+  if(root.clearTimeout)sceneTimer=root.setTimeout?.(skip,loadLimit);
+  if(!cached)loadPainting(node,row);
+  else if(node.complete){if(node.naturalWidth)node.onload();else node.onerror();}
  }
  function loadPainting(node,row){
   const width=Math.max(root.innerWidth||0,(root.innerHeight||0)*16/9)*(root.devicePixelRatio||1);
@@ -463,8 +503,7 @@
    else node.onanimationend=null;
   });
   cover.setAttribute('data-motion',motion?.matches||doc.hidden?'still':'animated');
-  root.clearTimeout?.(sceneTimer);
-  pendingImage=null;
+  stopClock();
   if(!doc.hidden)schedule(currentScene?scenes.indexOf(currentScene)+1:1);
  }
  function fitScene(){
@@ -617,7 +656,17 @@
   };
   switchArt.onclick=()=>changeArt(!classic);
   cover.setAttribute('data-cover','river');
+  painting.onload=()=>{
+   const begin=()=>{
+    if(firstReady)return;
+    firstReady=true;
+    if(!currentScene&&!pendingImage)schedule(1);
+   };
+   if(painting.decode)painting.decode().then(begin,begin);
+   else begin();
+  };
   cover.append(painting);loadPainting(painting,first);
+  firstReady=painting.complete!==false;
   const footer=element('footer','loading-cover-footer');message=element('p','loading-cover-message');message.setAttribute('role','status');message.setAttribute('aria-live','polite');slot=element('div','loading-cover-status-slot');
   startButton=element('button','loading-cover-start');startButton.id='game-loading-start';startButton.type='button';startButton.hidden=true;startButton.disabled=true;startButton.onclick=enterGame;
   const audioControls=element('div','loading-cover-audio');soundButton=element('button','loading-cover-sound');soundButton.id='game-loading-sound';soundButton.type='button';soundButton.onclick=toggleMusic;

@@ -36,7 +36,7 @@ const $=s=>document.querySelector(s), dialog=$('#dialog'),survivorPreviews=new W
 const shownRecruitOffers=new WeakSet();
 const gameAudio=GameAudio.page();
 const orderConfirmation=typeof GameOrderConfirmation==='undefined'||typeof GameCommandBooks==='undefined'?null:GameOrderConfirmation.create({document,books:GameCommandBooks,getView:()=>view,cityName:id=>cityName(id),i18n:GameI18n,onSound:cue=>gameAudio.play(cue)});
-const battleScene=typeof GameBattleScene==='undefined'?null:GameBattleScene.create({i18n:GameI18n,portraits:GamePortraits,name:id=>name(id),canInteract:()=>!busy&&!document.querySelector('dialog[open]'),onSelect:selectBattleUnit,onCell:selectBattleCell,onNavigate:navigateBattleCell,onConfirmMove:confirmBattleMove,onCancelMove:()=>{if(!busy){battleDestination=null;renderBattle();}},onSound:scene=>{
+const battleScene=typeof GameBattleScene==='undefined'?null:GameBattleScene.create({i18n:GameI18n,portraits:GamePortraits,name:id=>name(id),canInteract:()=>!busy&&!document.querySelector('dialog[open]'),onPiece:id=>siegeUI?.pick(id),onSelect:selectBattleUnit,onCell:selectBattleCell,onNavigate:navigateBattleCell,onConfirmMove:confirmBattleMove,onCancelMove:()=>{if(!busy){battleDestination=null;renderBattle();}},onSound:scene=>{
  gameAudio.setScene(scene.kind.startsWith('duel')?'duel':'battle');
  gameAudio.play(typeof GameBattleView==='undefined'?'attack':GameBattleView.sceneCue(scene));
 },onSettled:()=>gameAudio.setScene(view?.game?.battle?.extended?.duel?'duel':['battle','result'].includes(view?.game?.phase)?'battle':'strategy'),onOutcome:cue=>gameAudio.play(cue)});
@@ -906,7 +906,7 @@ function selectFaction(){
   ((a,b)=>a.year-b.year||a.month-b.month||a.id.localeCompare(b.id)));
  const [realCount,imaginaryCount]=grouped.map(g=>g.rows.length);
  titleActions(scenarios);
- let surveyBattles=['#battle=536','#battle=542'].includes(globalThis.location?.hash);
+ let surveyBattles=['#battle=536','#battle=542','#battle=543'].includes(globalThis.location?.hash);
  let fullWorld=!!view.catalog.full_world||(!view.game&&!!pack&&new URLSearchParams(globalThis.location?.search).get('full')==='1');
  // Keep the opening atlas intact. Frame the first explicit chapter choice
  // once, leaving manual zoom, full-world and resumed campaigns alone.
@@ -4557,10 +4557,14 @@ function updateBattleControls(html){
 function renderSiege(b){
  battleDestination=null;
  const row=b.extended.siege;
+ const draft=siegeUI?.state();
  const restoreBattleView=updateBattleStage('siege',`<div class="arena"><div class="arena-heading"><h2>${escapeHtml(cityName(b.target))} · ${row.mode==='field'?battleText('野戰','野戦'):battleText('城戰','城内戦')}</h2><span>${battleText('第'+row.round+'巡','第'+row.round+'巡')}</span></div><div class="battle-layout siege-layout">${battleScene?.html()||''}<details class="battle-army-menu siege-army-menu" open><summary>${battleText('交戰部隊 · 每隊人數','交戦部隊・各隊の兵数')}</summary><div class="siege-armies">${siegeUI?.armies()||''}</div></details></div></div>`);
- battleScene?.mount($('#stage [data-battle-scene]'),view,{actor:row.actor,target:row.target,siegeFormation:siegeUI?.state().formation,siegeSelectedPiece:siegeUI?.state().selectedPiece});
+ battleScene?.mount($('#stage [data-battle-scene]'),view,{actor:row.actor,target:row.target,siegeFormation:draft?.formation,siegeSelectedPiece:draft?.selectedPiece,siegeOrders:draft?.pieceOrders,siegeAssault:draft?.assault});
  updateBattleControls(siegeUI?.controls()||`<p>${battleText('城戰介面尚未載入，請先儲存進度。','城内戦の画面を読み込めません。進行状況を保存してください。')}</p>`);
- siegeUI?.bind($('#inspector'));GameI18n.apply();
+ siegeUI?.bind($('#inspector'));
+ const quick=$('#stage [data-company-bar]');
+ if(quick){quick.innerHTML=siegeUI?.quick()||'';siegeUI?.bindQuick(quick);}
+ GameI18n.apply();
  restoreBattleView();
 }
 function renderBattlePlacement(board){

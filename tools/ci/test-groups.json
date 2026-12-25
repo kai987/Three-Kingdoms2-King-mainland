@@ -354,6 +354,13 @@
         "scenarios"
       ]
     },
+    "tests/test_remake_company_orders.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
     "tests/test_remake_convoy_rescue.py": {
       "tier": "related",
       "groups": [
@@ -1038,6 +1045,15 @@
         "scenarios"
       ]
     },
+    "tests/test_remake_politics.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "economy",
+        "save",
+        "battle"
+      ]
+    },
     "tests/test_remake_portrait_static.py": {
       "tier": "global",
       "groups": [
@@ -1618,6 +1634,14 @@
         "people",
         "save",
         "scenarios"
+      ]
+    },
+    "tests/test_remake_survey_march.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "save"
       ]
     },
     "tests/test_remake_tactic_effects.py": {

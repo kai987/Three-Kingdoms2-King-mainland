@@ -569,7 +569,10 @@ class WebReleaseArtifact(unittest.TestCase):
             route_geometry='game/config/route-geometry.json'
             self.assertEqual(bundle.read(route_geometry), (ROOT/route_geometry).read_bytes(),
                              'The browser route preview uses the same audited curves as Python')
-            public_rules={'game/config/battlefield-city-bindings.json',
+            survey='game/config/battle-survey.json'
+            self.assertEqual(bundle.read(survey), (ROOT/survey).read_bytes(),
+                             'Native and browser battles must share the surveyed terrain')
+            public_rules={'game/config/battlefield-city-bindings.json', survey,
                           route_geometry,
                           'game/config/references/original-battle-tactics-v1.json',
                           'game/config/references/original-battle-deployment-v1.json',
