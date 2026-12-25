@@ -69,6 +69,29 @@ async function main(){
     C.tactical(g,im,rows,.4);
     console.log('eight models');
    }
+   let row,opts,art2;
+   if(version>=539){
+    art2=await L.load(['companies','valley']);
+    row={mode:'field',stage:'orders',round:3,units:[]};
+    opts={leaders:{attackers:'孫',defenders:'曹'},battle:{attacker:'wu',defender:'wei'},own:'attackers',selected:'a3'};
+    for(const side of ['attackers','defenders']){
+     for(let j=0;j<11;j++){
+      const x=[1,2,2,2,3,3,3,4,4,5,3][j],y=[5,1,2,3,4,5,6,7,8,9,9][j];
+      row.units.push({side,id:side[0]+j,x:side==='attackers'?x:15-x,y,kind:j?GameBattleCompanies.models[j%3]:'general',health:99,troops:100});
+     }
+    }
+    const E=GameBattleEncounter,raw=JSON.stringify(row);
+    for(const kind of ['move','surround','retreat','melee','arrow']){
+     const event={actor:'a7',target:'d3',kind,from:{x:4,y:7},to:{x:5,y:6},loss:5};
+     opts.motion={event,progress:.5};
+     const units=E.positions(row,opts);
+     if(units.some((u,i)=>i>0&&u.y<units[i-1].y))throw Error('depth order');
+     if(kind==='move'&&units.find(p=>p.id==='a7').x!==E.project(4.5,6.5)[0])throw Error('path');
+     E.paint(g,art2,row,opts);
+    }
+    if(JSON.stringify(row)!==raw)throw Error('mutated soldiers');
+    console.log('22 soldiers 5 event kinds unchanged');
+   }
    return {backend:t.backend,builds:cache.builds,pixel:Array.from(pixel),fallback:fallback.backend};
   },{boards,danyang:atlas.dates['20810'].danyang,version});
   console.log(JSON.stringify(stats));

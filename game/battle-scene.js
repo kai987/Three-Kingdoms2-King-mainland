@@ -286,6 +286,8 @@
    soldierLabelMode=soldierLabelMode==='kind'?'troops':'kind';draw();return true;
   }
   const terrain=root.GameBattleLand?.create(draw),company=root.GameBattleCompanies?.create(draw);
+  const encounter=root.GameBattleEncounter?.create(draw);
+  let closeArt=null;
   const wind=()=>reduced()?0:(frame?.progress||0)*Math.PI*4;
   let playbackRate=1,drag=null,dragged=false;
   function lensControls(){
@@ -737,7 +739,27 @@
   function paintEngagement(scene,progress){
    const stage=attackStage(progress,scene.skipped),state=(scene.kind==='attack'?stage.resolved:progress>=.55)?scene.after:scene.before;background('plain');
    const actor=state.units.find(u=>u.id===scene.actor)||state.units.find(u=>u.side===scene.own),target=state.units.find(u=>u.id===scene.target)||state.units.find(u=>u.side!==scene.own),actorLeft=scene.own==='attackers',tick=Math.floor(progress*12);
-   if(scene.kind==='attack'){
+   const art=encounter?.ready();
+   if(art){
+    ctx.save();ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(art.valley,0,0,256,160);
+    const C=root.GameBattleCompanies;
+    for(const u of [actor,target]){
+     if(!u||!u.troops)continue;
+     const flip=u.side==='defenders',blue=C.faction(view.game.battle,u.side);
+     const shift=scene.kind==='attack'?stage.shift:scene.kind==='retreat'&&u===actor?-progress*35:0;
+     for(let j=0;j<3;j++)for(let i=0;i<3;i++){
+      const general=i===0&&j===1;
+      const x=31+shift+26*i+Math.abs(1-j)*3;
+      C.model(ctx,art.companies,{x:flip?256-x:x,y:56+j*33,w:general?27:23,
+       kind:general?'general':C.models[2-i],blue,flip,phase:wind()+j,
+       jump:shift?Math.abs(Math.sin(wind()+i))*1.5:0,letter:general?Array.from(person(u.id))[0]:null,flagSize:39});
+     }
+    }
+    if(scene.kind!=='attack')effects(scene,progress,tick,actorLeft?198:58);
+    else if(stage.phase==='clash'&&!scene.skipped)root.GameBattleEncounter.dust(ctx,128,80,26,(progress*6)%1,true);
+    ctx.restore();
+   }else if(scene.kind==='attack'){
     attackArmy(actor,actorLeft?'left':'right',stage,scene,progress);attackArmy(target,actorLeft?'right':'left',stage,scene,progress);
     if(stage.phase==='clash')effects(scene,progress,stage.tick,actorLeft?140:116);
    }else{
@@ -781,9 +803,30 @@
    if(kind==='arrow'&&to&&from){if(to.x>from.x)ctx.scale(-1,1);else if(to.y!==from.y&&typeof ctx.rotate==='function')ctx.rotate(to.y>from.y?-Math.PI/2:Math.PI/2);}
    ctx.drawImage(image,-anchor[0]/4,-anchor[1]/4,width,height);ctx.restore();return true;
   }
+  function closeUp(row,motion,mirrored,own,preview){
+   const C=root.GameBattleCompanies,battle=view.game.battle,leaders={};
+   C.ribbon(ctx,304,496,62);
+   for(const [side,x]of [['attackers',0],['defenders',248]]){
+    const id=battle[side].some(unit=>unit.id===row.actor)?row.actor:row.target;
+    leaders[side]=Array.from(person(id))[0];
+    portrait(id,x+7,312);
+    C.text(ctx,person(id),x+47,318,12,'#ffe3ad','left',115);
+    const units=row.units.filter(u=>u.side===side&&!u.withdrawn);
+    const totals={general:0,cavalry:0,archer:0,infantry:0};
+    for(const u of units)totals[u.kind]+=u.kind==='general'?u.health:u.troops;
+    const names=[text('體','体'),'騎','弓',text('步','歩')];
+    Object.values(totals).forEach((n,i)=>C.text(ctx,names[i]+' '+n,x+47+i*48,337,9,'#efe9c7','left',47));
+   }
+   C.text(ctx,row.stage==='formation'?text('請選擇陣形','陣形を決めてください'):text('第'+row.round+'巡 · 逐隊指令','第'+row.round+'巡・各隊への命令'),248,356,9);
+   encounter.paint(ctx,closeArt,row,{battle,mirrored,motion,own,preview,leaders,ja:locale()==='ja',phase:wind(),
+    selected:selection.siegeSelectedPiece,mode:soldierLabelMode,contact:SOLDIER_CONTACT});
+  }
   function paintSiegeBoard(row,motion=null){
    const image=imageFor(siegeAssets?.assets?.['siege-background-4x']?.path);
    const mirrored=view.game.battle.attackers.some(unit=>unit.id===row.fort);
+   const own=ownSide(view),locked=view.game.battle[own].some(unit=>unit.id===row.fort);
+   const preview=row.stage==='formation'&&!locked&&bounded(selection.siegeFormation,3)?siegeAssets?.tables?.formations?.[selection.siegeFormation]:null;
+   if(closeArt){ctx.save();closeUp(row,motion,mirrored,own,preview);ctx.restore();return;}
    if(row.mode==='field')background('plain');else if(image)blit(image,0,0,256,160,mirrored);else rectangle(0,0,256,160,'#9ca8b0');
    if(row.works){
     const w=row.works,x=mirrored?144:96,front=mirrored?160:80;
@@ -799,8 +842,7 @@
     }
     if(w.opened&&w.engine==='ladder')for(const y of [48,112])for(let i=0;i<16;i+=4)rectangle(x+i,y,2,16,'#efc373');
    }
-   const own=ownSide(view),locked=view.game.battle[own].some(unit=>unit.id===row.fort);
-   const preview=row.stage==='formation'&&!locked&&bounded(selection.siegeFormation,3)?siegeAssets?.tables?.formations?.[selection.siegeFormation]:null;
+
    for(const unit of row.units||[]){
     if(unit.withdrawn||(unit.kind==='general'?unit.health<=0:unit.troops<=0))continue;
     const slot=Number(unit.id.slice(1)),px=preview?.x?.[slot],py=preview?.y?.[slot],showPreview=unit.side===own&&bounded(px,15)&&bounded(py,9);
@@ -1031,7 +1073,10 @@
    // Render directly into the4× backing store, retaining the original logical layout.
    // This also lets128×160 portraits and32px CJK text retain their actual detail.
    const current=snapshot(view),siege=view.game.battle.extended?.siege,moving=frame?.scene?.kind==='move',field=(!frame||moving)&&!current?.duel&&!siege?selectedField():null;
-   const width=field?FIELD_WIDTH:WIDTH,height=field?FIELD_HEIGHT+(field.relief?62:FIELD_HUD):HEIGHT;
+   const row=frame?(frame.scene.kind==='soldier_step'?frame.scene.soldiers.after:null):!current.duel?siege:null;
+   const art=encounter&&encounter.ready();
+   closeArt=art&&row?.mode==='field'?art:null;
+   const width=field||closeArt?FIELD_WIDTH:WIDTH,height=closeArt?366:field?FIELD_HEIGHT+(field.relief?62:FIELD_HUD):HEIGHT;
    if(canvas.width!==width*RESOLUTION_SCALE||canvas.height!==height*RESOLUTION_SCALE){canvas.width=width*RESOLUTION_SCALE;canvas.height=height*RESOLUTION_SCALE;fit();}
    host.dataset.battleSceneMode=moving?'movement':frame?(frame.scene.kind==='soldier_step'?(frame.scene.soldiers.after.mode==='field'?'field-combat':'siege-combat'):validSiege(frame.scene)?'siege':frame.scene.kind.startsWith('duel')?'duel':'engagement'):current?.duel?'duel':siege?(siege.mode==='field'?'field-':'siege-')+siege.stage:'tactical';
    duelRendering.clear();ctx.setTransform(RESOLUTION_SCALE,0,0,RESOLUTION_SCALE,0,0);ctx.imageSmoothingEnabled=false;rectangle(0,0,width,height,INK);

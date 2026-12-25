@@ -1,0 +1,22 @@
+d7c8d19114c67611552456e2a0400c4600452c1e
+e8b5a09c5504f7fd636eeb7de6cf55fbd1fb7b3c
+3922cd5a7a62f40682390a022bb4321ade300f71
+## codex/map-537-542
+?? docs/verification/map-537-542/539-base.txt
+?? game/assets/warfield/fleet.webp
+[{"conclusion":"success","databaseId":51701789289},{"conclusion":"success","databaseId":51690359626}]
+.github/workflows/remake.yml:  push:
+.github/workflows/remake.yml:    branches: [main]
+.github/workflows/remake.yml:  pull_request:
+.github/workflows/pages.yml:  workflow_run:
+.github/workflows/pages.yml:    branches: [main]
+.github/workflows/web-checks.yml:  workflow_call:
+|5.39|實際戰鬥回條的移動、兵士與動作重播，暫停、減少動態和跳過不追加命令。|
+{"backend":"webgl2","builds":1,"pixel":[125,118,18,255],"fallback":"canvas2d"}
+battle fit: full tactical/close-up aspects, fractional sizing,4x cap, wide roster, mobile collapse and idempotent observer passed
+siege UI: four native formations, fixed fortified layout, group drafts, keyboard/native-control guards, exact commands, bilingual text, escaped names and no speculative state/RNG writes passed
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+8c747b38b3c5299f2c9c93fbc9b3c24afbd0fbc0138710e3373ca9fd489416fb  AGENTS.md
+dec544a48b09c5c725f109f6470a74fbaf08506b91a5e9db8df558838ac3cf46  docs/testing.md
+a3b7e56cbd0a596cbcd6b8255399bcbe7cc627e7f143e0fa7dd28f6239cf0120  docs/verification/map-537-542/plan.md
