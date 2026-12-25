@@ -1165,6 +1165,8 @@ def main():
               '/battle-land.js': ('battle-land.js', 'text/javascript; charset=utf-8'),
               '/assets/warfield/ground.webp': ('assets/warfield/ground.webp', 'image/webp'),
               '/assets/warfield/terrain.webp': ('assets/warfield/terrain.webp', 'image/webp'),
+              '/battle-companies.js': ('battle-companies.js', 'text/javascript; charset=utf-8'),
+              '/assets/warfield/companies.webp': ('assets/warfield/companies.webp', 'image/webp'),
               '/battle-scene.js': ('battle-scene.js', 'text/javascript; charset=utf-8'),
               '/siege-ui.js': ('siege-ui.js', 'text/javascript; charset=utf-8'),
               '/battlefields.js': ('battlefields.js', 'text/javascript; charset=utf-8'),

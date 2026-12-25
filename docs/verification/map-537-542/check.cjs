@@ -61,6 +61,14 @@ async function main(){
    if(fallback.backend!=='canvas2d')throw Error('no fallback');
    const pixel=g.getImageData(9,9,1,1).data;
    if(!pixel[3]||!(pixel[0]+pixel[1]+pixel[2]))throw Error('empty target');
+   if(version>=538){
+    const C=GameBattleCompanies,im=await L.asset('companies');
+    for(const [x,y,w,h] of C.frames)if(x+w>im.width||y+h>im.height)throw Error('bad source');
+    const rows=C.frames.map((_,i)=>({x:200+36*(i%4),y:i<4?148:90,blue:i>=4,flip:i>=4,
+     letter:'孫周黃甘曹夏張許'[i],kind:C.models[i%4],commander:i%4===3,teams:i+2,selected:i===1}));
+    C.tactical(g,im,rows,.4);
+    console.log('eight models');
+   }
    return {backend:t.backend,builds:cache.builds,pixel:Array.from(pixel),fallback:fallback.backend};
   },{boards,danyang:atlas.dates['20810'].danyang,version});
   console.log(JSON.stringify(stats));
