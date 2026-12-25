@@ -127,3 +127,9 @@
 .battle-experience p{margin:6px 0}
 .battle-experience summary{cursor:pointer;padding-block:4px}
 .battle-experience ul{margin:3px 0 8px;padding-inline-start:1.35em}
+
+/* Filter the painted battlefield independently of the native pixel portraits. */
+.nes-battle:is([data-relief=webgl2],[data-relief=canvas2d]) canvas{image-rendering:auto}
+.nes-battle:not([data-zoom="1"])[data-relief]:not([data-relief=""]) canvas{cursor:grab}
+.nes-battle:not([data-zoom="1"])[data-relief]:not([data-relief=""]) canvas:active{cursor:grabbing}
+.nes-battle [data-field-lens]{font-variant-numeric:tabular-nums;white-space:nowrap}

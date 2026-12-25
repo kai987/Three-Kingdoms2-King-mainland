@@ -1,0 +1,71 @@
+'use strict';
+// Browser sandbox serves only shipped modules and art; no campaign state writes.
+const {chromium}=require(process.cwd()+'/tools/browser-tests/node_modules/playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const atlas=require('../../../game/config/battle-survey.json');
+const {camera,center,neighbors}=require('../../../game/battle-land.js');
+const version=Number(process.argv[2]||542);
+fs.mkdirSync('build/m542',{recursive:true});
+const lens=camera();
+let hits=0;
+for(const zoom of [1,1.8,3])for(let i=0;i<589;i++){
+ const [x,y]=center(i);
+ lens.set(zoom,x,y);
+ const [u,v]=lens.project(x,y);
+ assert(u>=0&&u<496&&v>=0&&v<304);
+ assert.deepEqual(lens.pick(u,v),{x:i%31,y:Math.floor(i/31)});
+ assert(neighbors(i).every(j=>Math.abs(j%31-i%31)+Math.abs(Math.floor(j/31)-Math.floor(i/31))===1));
+ hits++;
+}
+function plan(id){
+ const [key,roads]=atlas.boards[id],[climate,str]=atlas.tiles[key];
+ assert.equal(str.length,589);
+ const tiles=Array.from(str),crossings=[];
+ for(const i of roads){
+  assert(i>=0&&i<589);
+  if(tiles[i]==='3')crossings.push(i);
+  if(i!==294)tiles[i]='2';
+ }
+ return {climate,tiles:tiles.join(''),roads,crossings};
+}
+const boards=atlas.boards.map((_,i)=>plan(i));
+console.log('projected centres',hits,'valid layouts',boards.length);
+async function main(){
+ const browser=await chromium.launch({channel:'chromium',headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1280,height:900}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route('http://localhost/**',route=>{
+   const path=new URL(route.request().url()).pathname;
+   if(path==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0">'});
+   return /^\/(assets\/warfield\/[a-z]+\.webp|battle-[a-z]+\.js)$/.test(path)?route.fulfill({path:'game'+path}):route.abort();
+  });
+  await page.goto('http://localhost/');
+  for(const name of ['land','companies','encounter','castle','flotilla'])if(fs.existsSync('game/battle-'+name+'.js'))await page.addScriptTag({url:'/battle-'+name+'.js'});
+  const stats=await page.evaluate(async({boards,danyang,version})=>{
+   const L=GameBattleLand,art=await L.load(['ground','terrain']);
+   if(!art)throw Error('missing atlases');
+   const board=boards[danyang],t=L.bake('gis-'+danyang,board,art,2);
+   const g=L.sheet(496,304,2);
+   document.body.appendChild(g.canvas);
+   g.drawImage(t.image,0,0,496,304);
+   let redraw;
+   const ready=new Promise(resolve=>{redraw=resolve;});
+   const cache=L.create(redraw);cache.get('dan',board);await ready;
+   const first=cache.get('dan',board);
+   for(let i=0;i<50;i++)if(first!==cache.get('dan',board))throw Error('static re-build');
+   if(cache.builds!==1)throw Error('cache miss');
+   const fallback=L.bake('gis-'+danyang,board,art,1,false);
+   if(fallback.backend!=='canvas2d')throw Error('no fallback');
+   const pixel=g.getImageData(9,9,1,1).data;
+   if(!pixel[3]||!(pixel[0]+pixel[1]+pixel[2]))throw Error('empty target');
+   return {backend:t.backend,builds:cache.builds,pixel:Array.from(pixel),fallback:fallback.backend};
+  },{boards,danyang:atlas.dates['20810'].danyang,version});
+  console.log(JSON.stringify(stats));
+  await page.locator('canvas').first().screenshot({path:'build/m542/'+version+'.png'});
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});
