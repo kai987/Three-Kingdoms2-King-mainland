@@ -287,6 +287,7 @@
   }
   const terrain=root.GameBattleLand?.create(draw),company=root.GameBattleCompanies?.create(draw);
   const encounter=root.GameBattleEncounter?.create(draw);
+  const castle=root.GameBattleCastle?.create(draw);
   let closeArt=null;
   const wind=()=>reduced()?0:(frame?.progress||0)*Math.PI*4;
   let playbackRate=1,drag=null,dragged=false;
@@ -566,12 +567,14 @@
     else if(image)blit(image,0,0,FIELD_WIDTH,FIELD_HEIGHT);else{rectangle(0,0,FIELD_WIDTH,FIELD_HEIGHT,'#384a2a');for(let x=0;x<=31;x++)line(x*16,0,x*16,FIELD_HEIGHT,'#71815b');for(let y=0;y<=19;y++)line(0,y*16,FIELD_WIDTH,y*16,'#71815b');}
     for(const site of tacticalView(view)?.facilities||[]){
      if(!cell(site)||!['hospital','market','armory'].includes(site.kind))continue;
+     if(field.relief&&castle?.site(ctx,site.x*16+8,site.y*16+8,site.kind))continue;
      const icon=imageFor('/assets/original-ui/facility-'+site.kind+'-4x.png');
      if(icon)blit(icon,site.x*16,site.y*16,16,16);
     }
     // Position is extracted from the original map's class5 cell. The small
     // castle is this remake's UI marker; it is not an extracted NES overlay.
     for(const p of campSlots(field.field)){
+     if(field.relief&&castle?.site(ctx,p.x,p.y))continue;
      rectangle(p.x-7,p.y-6,14,13,INK);rectangle(p.x-5,p.y-4,10,9,PAPER);
      rectangle(p.x-6,p.y-7,3,5,PAPER);rectangle(p.x-1,p.y-8,3,6,PAPER);rectangle(p.x+4,p.y-7,3,5,PAPER);
      rectangle(p.x-1,p.y+1,3,5,INK);
@@ -818,7 +821,7 @@
     Object.values(totals).forEach((n,i)=>C.text(ctx,names[i]+' '+n,x+47+i*48,337,9,'#efe9c7','left',47));
    }
    C.text(ctx,row.stage==='formation'?text('請選擇陣形','陣形を決めてください'):text('第'+row.round+'巡 · 逐隊指令','第'+row.round+'巡・各隊への命令'),248,356,9);
-   encounter.paint(ctx,closeArt,row,{battle,mirrored,motion,own,preview,leaders,ja:locale()==='ja',phase:wind(),
+   encounter.paint(ctx,closeArt,row,{castle:castle?.castle,battle,mirrored,motion,own,preview,leaders,ja:locale()==='ja',phase:wind(),
     selected:selection.siegeSelectedPiece,mode:soldierLabelMode,contact:SOLDIER_CONTACT});
   }
   function paintSiegeBoard(row,motion=null){
@@ -892,6 +895,16 @@
    // Use the captured original castle ground, never a fabricated city wall.
    const state=progress<.55?scene.before:scene.after,fort=state.units.find(unit=>unit.id===scene.siege.fort);
    const image=imageFor(siegeAssets?.assets?.['siege-background-4x']?.path);
+   const art=encounter?.ready();
+   if(art&&castle?.ready()){
+    ctx.save();ctx.scale(256/496,160/304);ctx.imageSmoothingEnabled=true;
+    const b=view.game.battle,C=root.GameBattleCompanies;
+    castle.castle(ctx,{}, {mirrored:fort?.side==='attackers'},art);
+    for(const u of state.units.filter(u=>u.id===scene.actor||u.id===scene.target)){
+     C.model(ctx,art.companies,{x:u.side==='attackers'?96:401,y:175,kind:'general',w:42,flip:u.side==='defenders',blue:C.faction(b,u.side),letter:Array.from(person(u.id))[0],phase:wind(),flagSize:66});
+    }
+    ctx.restore();hud(state,scene);return;
+   }
    if(image)blit(image,0,0,256,160);else rectangle(0,0,256,160,'#9ca8b0');
    for(const unit of [scene.actor,scene.target].map(id=>state.units.find(u=>u.id===id)).filter(Boolean)){
     const side=unit.side,x=side==='attackers'?40:208;
@@ -1075,7 +1088,7 @@
    const current=snapshot(view),siege=view.game.battle.extended?.siege,moving=frame?.scene?.kind==='move',field=(!frame||moving)&&!current?.duel&&!siege?selectedField():null;
    const row=frame?(frame.scene.kind==='soldier_step'?frame.scene.soldiers.after:null):!current.duel?siege:null;
    const art=encounter&&encounter.ready();
-   closeArt=art&&row?.mode==='field'?art:null;
+   closeArt=art&&row&&(row.mode==='field'||castle?.ready())?art:null;
    const width=field||closeArt?FIELD_WIDTH:WIDTH,height=closeArt?366:field?FIELD_HEIGHT+(field.relief?62:FIELD_HUD):HEIGHT;
    if(canvas.width!==width*RESOLUTION_SCALE||canvas.height!==height*RESOLUTION_SCALE){canvas.width=width*RESOLUTION_SCALE;canvas.height=height*RESOLUTION_SCALE;fit();}
    host.dataset.battleSceneMode=moving?'movement':frame?(frame.scene.kind==='soldier_step'?(frame.scene.soldiers.after.mode==='field'?'field-combat':'siege-combat'):validSiege(frame.scene)?'siege':frame.scene.kind.startsWith('duel')?'duel':'engagement'):current?.duel?'duel':siege?(siege.mode==='field'?'field-':'siege-')+siege.stage:'tactical';
@@ -1131,7 +1144,7 @@
     handle=raf(tick);
    };frame={scene:scenes[0],progress:0};draw();handle=raf(tick);});
   }
-  function reset(){terrain?.reset();landscape=null;drag=null;dragged=false;soldierLabelMode='kind';finish(false);duelRendering.clear();duelLoadouts.clear();loadoutSignature='';observed=null;key='';view=null;selection={};resizeObserver?.disconnect();host=canvas=ctx=null;}
+  function reset(){terrain?.reset();castle?.reset();closeArt=null;landscape=null;drag=null;dragged=false;soldierLabelMode='kind';finish(false);duelRendering.clear();duelLoadouts.clear();loadoutSignature='';observed=null;key='';view=null;selection={};resizeObserver?.disconnect();host=canvas=ctx=null;}
   function leave(){if(host||playing||queue.length)reset();}
   function changeLanguage(){updateText();draw();}
   function visibility(){if(doc?.hidden&&playing)skip();}

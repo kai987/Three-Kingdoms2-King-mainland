@@ -39,7 +39,7 @@ async function main(){
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('http://localhost/**',route=>{
    const path=new URL(route.request().url()).pathname;
-   if(path==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><body style="margin:0">'});
+   if(path==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><body style="margin:0">'});
    return /^\/(assets\/warfield\/[a-z]+\.webp|battle-[a-z]+\.js)$/.test(path)?route.fulfill({path:'game'+path}):route.abort();
   });
   await page.goto('http://localhost/');
@@ -91,6 +91,20 @@ async function main(){
     }
     if(JSON.stringify(row)!==raw)throw Error('mutated soldiers');
     console.log('22 soldiers 5 event kinds unchanged');
+   }
+   if(version>=540){
+    const A=GameBattleCastle,layer=A.create(()=>{});
+    await L.asset('works');layer.ready();await Promise.resolve();
+    row.mode='siege';opts.castle=layer.castle;opts.motion=null;
+    for(const mirrored of [true,false])for(const engine of ['ram','ladder','parley','stone'])for(const opened of [true,false]){
+     row.works={moat:true,grade:3,opened,engine};opts.mirrored=mirrored;
+     const walls=A.walls(row.works,mirrored);
+     if(walls.length!==(opened?engine==='ladder'?16:18:23))throw Error('wall lanes');
+     if(walls.some(([x,y])=>x===(mirrored?9:6)&&y===5)===opened)throw Error('gate');
+     GameBattleEncounter.paint(g,art2,row,opts);
+     GameBattleEncounter.paint(g,art2,row,opts);
+    }
+    if(layer.builds!==16)throw Error('plate invalidation');
    }
    return {backend:t.backend,builds:cache.builds,pixel:Array.from(pixel),fallback:fallback.backend};
   },{boards,danyang:atlas.dates['20810'].danyang,version});
