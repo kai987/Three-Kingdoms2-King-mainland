@@ -133,3 +133,5 @@
 .nes-battle:not([data-zoom="1"])[data-relief]:not([data-relief=""]) canvas{cursor:grab}
 .nes-battle:not([data-zoom="1"])[data-relief]:not([data-relief=""]) canvas:active{cursor:grabbing}
 .nes-battle [data-field-lens]{font-variant-numeric:tabular-nums;white-space:nowrap}
+.battle-water{max-width:55rem;margin:auto;color:#edd8a3}
+.battle-water canvas{display:block;width:100%;height:auto;border:1px solid #b99b5e;margin-bottom:.6rem;image-rendering:auto}

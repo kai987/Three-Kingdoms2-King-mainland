@@ -106,6 +106,17 @@ async function main(){
     }
     if(layer.builds!==16)throw Error('plate invalidation');
    }
+   if(version>=541){
+    const art=await L.load(['river','fleet']),F=GameBattleFlotilla;
+    for(const formation of ['linked','line','wedge'])for(const order of ['land','volley','board','fire']){
+     const log={formation,order,weather:{wind:1,flow:-1,storm:order==='fire'?0:1},owner:'wu',enemy:'wei',stages:[2,1,-1]};
+     const src=JSON.stringify(log);
+     for(const p of [0,.34,.94,.49]){
+      const {phase,delta}=F.paint(g,art,log,p,{attackers:'周',defenders:'曹'});
+      if(phase!==Math.floor(p*3)||delta!==log.stages[phase]||JSON.stringify(log)!==src)throw Error('stage mapping');
+     }
+    }
+   }
    return {backend:t.backend,builds:cache.builds,pixel:Array.from(pixel),fallback:fallback.backend};
   },{boards,danyang:atlas.dates['20810'].danyang,version});
   console.log(JSON.stringify(stats));

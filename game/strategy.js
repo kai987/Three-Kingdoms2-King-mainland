@@ -57,7 +57,17 @@
    (w.flow>0?t(' · 順流',' · 下り'):w.flow<0?t(' · 逆流',' · 上り'):'')+
    (w.storm?t(' · 風雨',' · 荒天')+w.storm:'');
  }
+ function navalReports(game,id){
+  return (game.extension.strategy_council?.water_battles||[]).filter(r=>
+   r.source===id&&r.owner===game.player||r.target===id&&r.enemy===game.player).reverse();
+ }
  panels.navy={
+  bind({game,id,t},host){
+   if(!host.querySelector('[data-flotilla]'))return;
+   const fleet=game.extension.strategy_council?.fleets[id];
+   root.GameBattleFlotilla?.mount(host,{report:navalReports(game,id)[0],owner:game.player,
+    formation:fleet?.formation||'line',order:fleet?.order||'volley',t});
+  },
   title:['水軍','水軍'],
   render(ctx) {
    const {catalog,game,id,city,t,name}=ctx, home=game.cities[id], {hulls,ports}=catalog.council;
@@ -66,8 +76,11 @@
    let html='<h3>'+escape(city(id))+' · '+t('水寨','水軍基地')+'</h3>';
    const modern=game.extension.battle_rules_version===536;
    if(modern){
-    const logs=(game.extension.strategy_council?.water_battles||[]).filter(r=>
-     r.source===id&&r.owner===game.player||r.target===id&&r.enemy===game.player).reverse();
+    const logs=navalReports(game,id);
+    if(root?.GameBattleFlotilla&&(ready||logs.length)){
+     html+='<div class="battle-water"><canvas data-flotilla width="496" height="304" role="img" aria-label="'+t('船陣示意','船陣の見本')+'"></canvas>'+
+      '<button type="button" data-fleet-play disabled>'+(logs.length?t('重播最近水戰','直近の水戦を再生'):t('預演船陣','陣形を再生'))+'</button> <span data-fleet-label></span></div>';
+    }
     for(const r of logs.slice(0,3)){
      const first=r.source===id,loss=first?r.taken:r.dealt;
      html+='<p>#'+r.turn+' · '+escape(city(r.source))+' → '+escape(city(r.target))+
