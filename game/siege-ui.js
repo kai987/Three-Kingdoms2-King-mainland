@@ -58,6 +58,10 @@
    return `<section class="siege-army-summary"><h3>${escape(options.name(id))}</h3>${options.portrait?.(id)||''}<dl>${KINDS.map(kind=>`<div><dt>${kindName(kind)}</dt><dd>${kind==='general'?(pieces.find(p=>p.kind===kind)?.health??value.game.battle.extended.support[id]?.health??0):(pieces.filter(p=>p.kind===kind).reduce((sum,p)=>sum+p.troops,0))}</dd></div>`).join('')}</dl><ul class="siege-piece-counts">${pieces.map(unit=>`<li data-siege-piece-count="${escape(unit.id)}" class="${pieceLive(unit)?'':'routed'}"><span>${escape(pieceName(unit))}</span><span>${unit.kind==='general'?text('體','体')+unit.health:unit.troops+text('人','人')}${unit.withdrawn?' · '+text('已撤出','離脱'):''}</span></li>`).join('')}</ul></section>`;
   }
   function armies(){synchronize();return ['attackers','defenders'].map(side=>sideSummary(side)).join('');}
+  function formationOrder(){
+   const choice=root.document?.querySelector?.('#assault-order');
+   return {formation:draftFormation,...(choice?{assault:choice.value}:{})};
+  }
   function controls(){
    const row=synchronize();if(!row)return '';
    const side=ownSide(view()),locked=view().game.battle[side].some(unit=>unit.id===row.fort);
@@ -73,14 +77,20 @@
     ['林地 · 步兵有利，騎兵受限','沙地 · 缺少掩護','平原 · 騎兵前三巡衝鋒','水面 · '+(ground[1]?'水軍佔優':'涉水不利'),'高地 · 弓射五格，步兵有利','城砦 · 步兵守城有利'][ground[0]],
     ['森林 · 歩兵有利、騎兵不利','砂地 · 遮蔽物が少ない','平原 · 騎兵は最初の三巡に突撃','水域 · '+(ground[1]?'水軍有利':'渡河不利'),'高地 · 射程五、歩兵有利','城砦 · 歩兵有利'][ground[0]])+
     text('。長蛇利山林，雁行利弓，錐行利騎，魚鱗利步。夾擊可增傷。','。長蛇は山林、雁行は弓、錐行は騎、魚鱗は歩兵向き。挟撃で威力上昇。')+'</p>':'';
-   return heading+terrain+introduction+(row.stage==='formation'?`${locked?'<p>'+text('城內守方使用原版固定城防陣位。','城内側は原作の固定防衛配置を使います。')+'</p>':formation}<button type="button" class="primary" id="siege-form">${locked?text('確認守城陣','防衛配置を確認'):text('確定陣形','陣形を決定')}</button>`:`${draftPieces?`<details class="siege-group-orders"><summary>${text('按兵種統一下令','兵種ごとの一括命令')}</summary>${orders}</details>${pieces}`:orders}<div class="actions"><button type="button" id="siege-run" class="primary">${automatic?text('暫停改令','停止して命令を変更'):text('開始交戰','交戦を進める')}</button><button type="button" id="siege-step" ${automatic?'disabled':''}>${text('推進一巡','1巡進める')}</button></div>`)+`<p class="small">${text('本次接敵已使用2機動；布陣與逐隊命令不另耗命令書或機動力。','接敵時に機動力2を消費済みです。陣形と各隊への命令に追加の命令書・機動力は使いません。')}</p><button type="button" id="siege-withdraw">${text('退出本次交鋒','この交戦から退く')}</button><ul class="battle-log">${view().game.battle.log.slice(-6).map(line=>`<li>${escape(options.i18n?.t?.(line)||line)}</li>`).join('')}</ul>`;
+   const w=row.works;
+   const works=w?`<p class="small">${text('城門','城門')} ${w.gate}/${w.capacity} · ${text('角樓','櫓')} ${w.grade} ${w.moat?text(' · 護城河',' · 堀'):''}</p>`+
+    (row.stage==='formation'?`<label class="field">${text('城戰方略','攻城方針')}<select id="assault-order">${(w.fort===side?
+      [['hold','固守 · 箭樓掩護','守備 · 櫓から射撃'],['sally','出擊 · 開門較快，近戰增強','出撃 · 開門を早め白兵強化']]:
+      [['ram','衝車 · 平地破門快','破城槌 · 平地向き'],['stone','投石器 · 跨越護城河','投石機 · 堀を越える'],['ladder','雲梯 · 開啟兩翼','雲梯 · 両翼を開く'],['parley','勸降 · 敵糧不足且我兵兩倍','降伏勧告 · 敵糧不足かつ兵力二倍']])
+      .map(([id,a,b])=>`<option value="${id}" ${[w.engine,w.defence].includes(id)?'selected':''}>${text(a,b)}</option>`).join('')}</select></label>`:''):'';
+   return heading+works+terrain+introduction+(row.stage==='formation'?`${locked?'<p>'+text('城內守方使用原版固定城防陣位。','城内側は原作の固定防衛配置を使います。')+'</p>':formation}<button type="button" class="primary" id="siege-form">${locked?text('確認守城陣','防衛配置を確認'):text('確定陣形','陣形を決定')}</button>`:`${draftPieces?`<details class="siege-group-orders"><summary>${text('按兵種統一下令','兵種ごとの一括命令')}</summary>${orders}</details>${pieces}`:orders}<div class="actions"><button type="button" id="siege-run" class="primary">${automatic?text('暫停改令','停止して命令を変更'):text('開始交戰','交戦を進める')}</button><button type="button" id="siege-step" ${automatic?'disabled':''}>${text('推進一巡','1巡進める')}</button></div>`)+`<p class="small">${text('本次接敵已使用2機動；布陣與逐隊命令不另耗命令書或機動力。','接敵時に機動力2を消費済みです。陣形と各隊への命令に追加の命令書・機動力は使いません。')}</p><button type="button" id="siege-withdraw">${text('退出本次交鋒','この交戦から退く')}</button><ul class="battle-log">${view().game.battle.log.slice(-6).map(line=>`<li>${escape(options.i18n?.t?.(line)||line)}</li>`).join('')}</ul>`;
   }
   function bind(host){
    synchronize();
    for(const button of host.querySelectorAll('[data-siege-formation]'))button.onclick=()=>{draftFormation=Number(button.dataset.siegeFormation);options.refresh();};
    for(const input of host.querySelectorAll('[data-siege-order]'))input.onchange=()=>{const kind=input.dataset.siegeOrder;draftOrders[kind]=input.value;if(draftPieces){for(const unit of current(view()).units.filter(unit=>unit.side===ownSide(view())&&unit.kind===kind))draftPieces[unit.id]=input.value;for(const control of host.querySelectorAll('[data-siege-piece-order]'))if(Object.hasOwn(draftPieces,control.dataset.siegePieceOrder))control.value=draftPieces[control.dataset.siegePieceOrder];}};
    for(const input of host.querySelectorAll('[data-siege-piece-order]'))if(draftPieces&&Object.hasOwn(draftPieces,input.dataset.siegePieceOrder))input.onchange=()=>{draftPieces[input.dataset.siegePieceOrder]=input.value;selectedPiece=input.dataset.siegePieceOrder;};
-   const form=host.querySelector('#siege-form');if(form)form.onclick=()=>send('siege_form',{formation:draftFormation});
+   const form=host.querySelector('#siege-form');if(form)form.onclick=()=>send('siege_form',formationOrder());
    const run=host.querySelector('#siege-run');if(run)run.onclick=()=>{if(automatic){stop();options.refresh();}else{automatic=true;void tick();}};
    const step=host.querySelector('#siege-step');if(step)step.onclick=()=>advance();
    const withdraw=host.querySelector('#siege-withdraw');if(withdraw)withdraw.onclick=()=>{stop();void send('siege_withdraw');};
@@ -89,7 +99,7 @@
    const row=current(view());if(!row||options.isBusy?.()||requesting||event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey||root.document?.querySelector('dialog[open]')||event.target?.closest?.('input,select,textarea,[contenteditable],#utility-menu,nav'))return false;
    if(event.target?.closest?.('button,a,summary,[role="button"]')&&!event.target.closest('[data-siege-formation]'))return false;
    if(row.stage==='formation'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();draftFormation=(draftFormation+(event.key==='ArrowLeft'||event.key==='ArrowUp'?3:1))%4;options.refresh();return true;}
-   if(event.key==='Enter'&&row.stage==='formation'){event.preventDefault();void send('siege_form',{formation:draftFormation});return true;}
+   if(event.key==='Enter'&&row.stage==='formation'){event.preventDefault();void send('siege_form',formationOrder());return true;}
    if(event.key==='Escape'&&automatic){event.preventDefault();stop();options.refresh();return true;}
    return false;
   }

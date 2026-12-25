@@ -41,7 +41,7 @@ WALLS = frozenset(((6,0),(11,0),(11,1),(6,2),(11,2),(6,3),(7,3),
 MIRRORED_WALLS = frozenset((15-x, y) for x, y in WALLS)
 FIELDS = {'schema','actor','target','fort','map_id','cell','stage','round',
           'formations','orders','units'}
-OPTIONAL_FIELDS = {'ground','mode','piece_orders','events','attack_bases','squad_sizes'}
+OPTIONAL_FIELDS = {'works','ground','mode','piece_orders','events','attack_bases','squad_sizes'}
 PIECE_FIELDS = {'id','side','kind','x','y','troops','health','withdrawn'}
 EVENT_FIELDS = {'kind','actor','target','from','to','loss'}
 EVENT_KINDS = ('move','melee','arrow','retreat','surround')
@@ -130,7 +130,11 @@ def player_engaged(state,row=None):
 
 def _walls(battle, row):
     if _mode(row)=='field':return frozenset()
-    return WALLS if _side(battle,row['fort'])=='defenders' else MIRRORED_WALLS
+    base=WALLS if _side(battle,row['fort'])=='defenders' else MIRRORED_WALLS
+    if 'works' in row:
+        from . import battle_works
+        return battle_works.walls(row,base)
+    return base
 
 
 def _position(side, kind, slot, formation, fortified):
@@ -188,6 +192,9 @@ def begin(game,state,actor,target,context):
     row.update(mode=context.get('mode','siege'),piece_orders={side:{p['id']:row['orders'][side][p['kind']]for p in row['units']if p['side']==side}for side in SIDES},events=[],attack_bases=None)
     if context['map_id'].startswith('gis-'):
         row['ground']=_ground(state,battle,row)
+        if _mode(row)=='siege':
+            from . import battle_works
+            battle_works.initialize(game,state,battle,row)
     battle['extended']['siege']=row
     battle['log'].append('接觸城砦守軍，進入攻城戰；請先選擇陣形。'if _mode(row)=='siege'else'雙方部隊接觸，進入兵士戰；請先選擇陣形。')
     battle['log'][:]=battle['log'][-80:]
@@ -207,6 +214,14 @@ def form(game,state,payload):
     battle,row=_require(game,state,payload,('formation',))
     value=payload.get('formation')
     if type(value)is not int or not 0<=value<=3:raise GameError('請選擇四種陣形之一。')
+    if 'assault' in payload:
+        from . import battle_works
+        w=row.get('works')
+        if not w:raise GameError('操作参数无效。')
+        defending=w['fort']==_player_side(state)
+        if payload['assault'] not in (battle_works.DEFENCES if defending else battle_works.ASSAULTS):
+            raise GameError('操作参数无效。')
+        w['defence' if defending else 'engine']=payload['assault']
     row['formations'][_player_side(state)]=value
     _deploy(game,state,row);row['stage']='orders'
     battle['log'].append('陣形已確定，請分別下達步、弓、騎、將的命令。')
@@ -365,6 +380,10 @@ def _hit(game,state,row,piece,target,*,ranged=False):
         pressure=0 if ranged else battle_survey.pressure(piece,target,row['units'])
         rate=battle_survey.attack_percent(piece['kind'],ground,row['formations'][piece['side']],
                                          naval,ranged,row['round']<=3,pressure)
+        w=row.get('works')
+        if w and piece['side']==w['fort']:
+            if not w['opened'] and ranged:rate+=w['grade']*5
+            if w['defence']=='sally' and not ranged:rate+=15
         loss=loss*rate//100
     if support['guard']:loss//=2;support['guard']-=1
     before=target['health']if target['kind']=='general'else target['troops']
@@ -443,6 +462,9 @@ def _surround(state,row):
 def _step_turn(game,state,row):
     battle=state.battle
     row['events']=[]
+    if 'works' in row:
+        from . import battle_works
+        battle_works.advance(state,battle,row)
     initiating=_side(battle,row['actor']);side_order=(initiating,_opposite(initiating))
     stunned=set()
     for side in SIDES:
@@ -472,6 +494,8 @@ def _step_turn(game,state,row):
                     target=next(iter(adjacent),None)
                     if target is None and kind=='archer'and order=='advance':
                         reach=5 if 'ground' in row and row['ground'][side][0]==4 else 4
+                        if 'works' in row and row['works']['fort']==side and not row['works']['opened']:
+                            reach+=1
                         target=_ray_target(row,piece,enemies,reach)
                     if target is not None and order!='surround':
                         if kind=='general'and target['kind']=='general'and _duel(game,state,row):return
@@ -562,6 +586,11 @@ def validate(game,state,battle):
     context=(battle_grid.encounter_context if hasattr(battle_grid,'encounter_context')else battle_grid.siege_context)(battle,row['actor'],row['target'])
     if not context or any(context.get(k)!=row[k]for k in ('fort','map_id','cell'))or _mode(row)!=context.get('mode','siege'):
         raise ValueError('Invalid soldier encounter terrain')
+    if row['map_id'].startswith('gis-') and _mode(row)=='siege':
+        from . import battle_works
+        battle_works.validate(game,state,battle,row)
+    elif 'works' in row:
+        raise ValueError('Unexpected siege works')
     if row['map_id'].startswith('gis-'):
         if row.get('ground')!=_ground(state,battle,row):
             raise ValueError('Invalid encounter terrain')

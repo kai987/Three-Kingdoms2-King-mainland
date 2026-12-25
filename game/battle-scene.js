@@ -676,6 +676,20 @@
    const image=imageFor(siegeAssets?.assets?.['siege-background-4x']?.path);
    const mirrored=view.game.battle.attackers.some(unit=>unit.id===row.fort);
    if(row.mode==='field')background('plain');else if(image)blit(image,0,0,256,160,mirrored);else rectangle(0,0,256,160,'#9ca8b0');
+   if(row.works){
+    const w=row.works,x=mirrored?144:96,front=mirrored?160:80;
+    if(w.moat)rectangle(front,0,16,160,'#1d779eca');
+    for(const y of [1,4,5,6,9]){
+     rectangle(x,y*16,16,16,w.opened?'#c2a16d':'#673c24');
+     if(!w.opened)for(let i=1;i<16;i+=4)rectangle(x+i,y*16,2,16,'#ba884f');
+     if(w.moat)rectangle(front,y*16,16,16,'#b89561');
+    }
+    for(let i=0;i<w.grade;i++){
+     const y=[32,128,48][i];
+     rectangle(x,y,16,14,'#c39b68');rectangle(x-2,y,20,4,'#422816');rectangle(x+5,y+6,6,8,INK);
+    }
+    if(w.opened&&w.engine==='ladder')for(const y of [48,112])for(let i=0;i<16;i+=4)rectangle(x+i,y,2,16,'#efc373');
+   }
    const own=ownSide(view),locked=view.game.battle[own].some(unit=>unit.id===row.fort);
    const preview=row.stage==='formation'&&!locked&&bounded(selection.siegeFormation,3)?siegeAssets?.tables?.formations?.[selection.siegeFormation]:null;
    for(const unit of row.units||[]){

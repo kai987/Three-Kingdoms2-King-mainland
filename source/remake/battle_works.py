@@ -1,0 +1,72 @@
+"""Fort assaults use the encounter clock, existing grain and real wall damage."""
+from . import battle_supply, seismic_damage
+
+ASSAULTS=('ram','ladder','stone','parley')
+DEFENCES=('hold','sally')
+
+
+def initialize(game,state,battle,row):
+    city=battle['target']
+    profile=game.catalog.data.get('city_profiles',{}).get(city,{})
+    grade={'giant':3,'large':2}.get(profile.get('tier'),1)
+    if profile.get('kind')=='frontier_outpost':
+        grade=0
+    from . import battle_grid
+    sheet=battle_grid._field(battle)['survey']
+    moat=grade>0 and sheet['tiles'].count('3')>=60
+    capacity=max(2,6+grade*3-seismic_damage.wall_loss(state,city)//10)
+    fort='defenders' if any(u['id']==row['fort'] for u in battle['defenders']) else 'attackers'
+    row['works']=dict(grade=grade,moat=moat,capacity=capacity,gate=capacity,fort=fort,
+                      engine='stone' if moat else 'ram',defence='hold',opened=False)
+
+
+def validate(game,state,battle,row):
+    sample=dict(fort=row['fort'])
+    initialize(game,state,battle,sample)
+    default=sample['works']
+    w=row.get('works')
+    if (not isinstance(w,dict) or set(w)!=set(default) or
+            any(type(w[k]) is not type(v) for k,v in default.items()) or
+            any(w[k]!=default[k] for k in ('grade','moat','capacity','fort')) or
+            not 0<=w['gate']<=w['capacity'] or w['engine'] not in ASSAULTS or
+            w['defence'] not in DEFENCES or w['opened']!=(w['gate']==0)):
+        raise ValueError('Invalid siege works')
+
+
+def walls(row,base):
+    w=row['works']
+    x=6 if w['fort']=='defenders' else 9
+    if w['opened']:
+        # A ladder opens an additional lane above the gate.
+        return base-{(x,3),(x,7)} if w['engine']=='ladder' else base
+    return base|{(x,y) for y in (1,4,5,6,9)}
+
+
+def advance(state,battle,row):
+    w=row['works']
+    if w['opened']:
+        return
+    side=w['fort']
+    enemy='attackers' if side=='defenders' else 'defenders'
+    engine=w['engine']
+    if engine=='parley':
+        soldiers=lambda s:sum(u['troops'] for u in battle[s])
+        if (side=='defenders' and soldiers(enemy)>=2*soldiers(side) and
+                battle_supply.available(state,battle,side)<=battle_supply.daily_units(battle,side)):
+            w['gate']=0
+            for piece in row['units']:
+                if piece['side']==side:
+                    row['piece_orders'][side][piece['id']]='retreat'
+            battle['log'].append('守軍糧盡，接受勸降，開門退離本次交鋒。')
+        else:
+            battle['log'].append('守軍拒降，改用衝車。')
+            w['engine']='ram'
+    else:
+        power={'ram':4-2*int(w['moat']), 'stone':3, 'ladder':2}[engine]
+        if w['defence']=='sally':
+            power+=1
+        w['gate']=max(0,w['gate']-power)
+    if not w['gate']:
+        w['opened']=True
+        battle['log'].append('雲梯登城，側翼已通。' if engine=='ladder' else '城門已開，部隊可進城交鋒。')
+    battle['log'][:]=battle['log'][-80:]

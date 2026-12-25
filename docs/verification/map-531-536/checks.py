@@ -78,4 +78,28 @@ class Checks(unittest.TestCase):
         ally['troops']=0
         self.assertEqual(survey.pressure(p,e,[p,e,ally]),0)
 
+
+    def test_533_gates(self):
+        from remake import siege, battle_works
+        from test_remake_battle_siege import castle_contact
+        for engine in ('ram','stone','ladder','parley'):
+            g=fresh()
+            s=g.state
+            castle_contact(g)
+            b=s.battle
+            a,t=b['attackers'][0],b['defenders'][0]
+            context=grid.siege_context(b,a,t)
+            row=siege.begin(g,s,a,t,context)
+            siege.form(g,s,dict(battle_id=b['id'],formation=2,assault=engine))
+            siege.validate(g,s,b)
+            w=row['works']
+            self.assertIn((6,5),siege._walls(b,row))
+            previous=deepcopy(row)
+            grid.view(g,s,b)
+            self.assertEqual(previous,row)
+            for _ in range(10):battle_works.advance(s,b,row)
+            self.assertNotIn((6,5),siege._walls(b,row))
+            self.assertEqual((6,3) in siege._walls(b,row),engine!='ladder')
+            siege.validate(g,s,b)
+
 if __name__=='__main__':unittest.main(verbosity=2)
