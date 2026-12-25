@@ -681,6 +681,16 @@ class TestBench:
         for catalog in session.catalogs.values():
             catalog.test_rates = self.rates
             self._speed(catalog, 100)
+        # A running game can already hold a derived world or GIS catalog.
+        # Rebuild it from the lab's new base identity before taking a snapshot.
+        active = session.game.catalog
+        base = session.catalogs[active.data['id']]
+        if active is not base:
+            if active.data.get('full_world'):
+                base = session.world_catalog(base)
+            if active.data.get('travel_rules', {}).get('geometry_sha256') == active.sha256:
+                base = session.surveyed_catalog(base)
+            session.game.catalog = base
 
     def _speed(self, catalog, speed):
         # A saved itinerary must replay at its original speed. Lab files are

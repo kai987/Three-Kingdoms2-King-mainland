@@ -37,7 +37,9 @@ person.era_assignment={...a,membership_resolution:{basis:'reviewed_career_window
 const gameBefore=JSON.stringify(context.view);context.showPerson(person.id);
 assert(context.dialogContent.body.includes('person-placement-evidence'));assert(context.dialogContent.body.includes('data-appearance-status="future_free"'));
 assert(!context.dialogContent.body.includes('开局来源'));assert(!context.dialogContent.body.includes('superseded-generation-proof'));
-assert(context.dialogContent.body.includes('武知来自第三方SAN14数值转写'));assert(context.dialogContent.body.includes('德60'));
+assert(context.dialogContent.body.includes('缺少可核對的《三國志14》資料'));
+person.politics_source='san14';context.showPerson(person.id);
+assert(context.dialogContent.body.includes('能力值取自《三國志14》第三方轉錄'));delete person.politics_source;assert(context.dialogContent.body.includes('德60'));
 assert.equal(JSON.stringify(context.view),gameBefore,'Person details must not change current game/library state');
 context.GameI18n.locale='ja';context.showPerson(person.id);assert.equal(element('#library-search').value,'preserve search');assert.equal(JSON.stringify(context.view),gameBefore);
 async function checkBiographies(){

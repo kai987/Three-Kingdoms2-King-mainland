@@ -87,5 +87,26 @@ class SurveyMarchTests(TestCase):
             self.assertEqual(old, session.export_save(compact=True))
             self.assertEqual(join.call_count,1)
             session.load_save(new,session.revision)
-            self.assertEqual(join.call_count,2)
+            self.assertEqual(join.call_count,1)
             self.assertEqual(new,session.export_save(compact=True))
+
+    def test_survey_cache_is_bounded_and_invalidated_by_scenario_or_revision(self):
+        other = CATALOG.with_name('208-10.json')
+        session = CampaignSession([CATALOG, other],record_journal=False)
+        first,second = session.catalogs.values()
+        with patch.object(survey_march,'apply',wraps=survey_march.apply) as join:
+            original = session.surveyed_catalog(first)
+            self.assertIs(session.surveyed_catalog(first), original)
+            self.assertEqual(join.call_count,1)
+            world = session.surveyed_catalog(session.world_catalog(first))
+            self.assertNotEqual(world.sha256, original.sha256)
+            session.surveyed_catalog(second)
+            self.assertEqual(join.call_count,3)
+            rebuilt = session.surveyed_catalog(first)
+            self.assertIsNot(rebuilt,original)
+            self.assertEqual(rebuilt.sha256,original.sha256)
+            with patch.object(survey_march,'VERSION',survey_march.VERSION+'-probe'):
+                self.assertNotEqual(session.surveyed_catalog(first).sha256,original.sha256)
+            self.assertEqual(join.call_count,5)
+            self.assertIs(session.surveyed_catalog(session.world_catalog(first)),world)
+            self.assertEqual(len(session._surveyed),2)

@@ -143,6 +143,9 @@ class LogisticsTests(unittest.TestCase):
             game = Campaign(Catalog(path))
         game.command('new', dict(faction='observer', seed=2026), 0)
 
+        # The official earns grain in this turn as well as receiving the convoy.
+        harvest = domestic.view(game, game.state)['cities']['nanjun']['civil_turn']['grain']
+        self.assertEqual(harvest, 91)
         game.command('observe_turn', {}, game.revision)
         reports = game.state.extension['logistics']['reports']
         arrival, = [row for row in reports if row['kind'] == 'transport_arrived']
@@ -152,7 +155,7 @@ class LogisticsTests(unittest.TestCase):
         if stage:
             self.assertGreater(received, 0)
             self.assertLess(received, old_reserve)
-            self.assertEqual(received, arrival['details']['grain'])
+            self.assertEqual(received, arrival['details']['grain'] + harvest)
         else:
             self.assertGreaterEqual(received,old_reserve)
         self.assertFalse(game.state.settled_battles)

@@ -30,7 +30,10 @@ CLIMATE = dict(depth=8, cold=2, severity=0, snow_seen=True, snow_cover_run=4)
 M1_CATALOG = ('14bffc33be4a3e37e7b48a645b69567ac52a8c11026b817a3330d0c4d4bc7c7f'
               if os.environ.get('TK2_REFILL_ENGINE') else
               '65145851fa56201d8735217944698b16445dc9c8da433d0eafb41e8fa470335f')
-M1_STATE = '028f9555e6e392a9a79f6785cdeb9fe770abcb1281a032031463cfbecc7b526c'
+# The pinned baseline engine predates 5.46's civic yield, clerk ratings and 100-point profiles.
+M1_STATE = ('028f9555e6e392a9a79f6785cdeb9fe770abcb1281a032031463cfbecc7b526c'
+            if os.environ.get('TK2_REFILL_ENGINE') else
+            '6177569af386cf6310f89fcdda770ed29a944bf11121981ca782b5c55bdbc23d')
 CASE = 'controlled-node-refill-cold-affordability'
 
 

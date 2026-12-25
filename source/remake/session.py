@@ -131,6 +131,23 @@ class CampaignSession:
         data=self.game.catalog.data
         self._world_pack=(world_campaign.additions(data) if world_campaign.supports(data) else None)
         self._world_catalog=None
+        self._surveyed={}
+
+    def surveyed_catalog(self, base):
+        """Retain only the last immutable regional and world route graphs.
+
+        A changed opening, lab speed, world revision or survey version changes
+        the expected digest. Live weather, control, hazards and unit state are
+        never cached here. Legacy saves explicitly bypass this projection.
+        """
+        full=bool(base.data.get('full_world'))
+        cached=self._surveyed.get(full)
+        if cached is not None and cached.sha256==survey_march.identity(base.sha256):
+            return cached
+        catalog=survey_march.apply(base)
+        if catalog is not base:
+            self._surveyed[full]=catalog
+        return catalog
 
     def world_catalog(self, base):
         # Opening details, new game and reload share only immutable geography.
@@ -357,7 +374,7 @@ class CampaignSession:
                 if type(full) is not bool:
                     raise GameError('操作参数无效。')
                 base=self.catalogs[scenario]
-                catalog=survey_march.apply(self.world_catalog(base) if full else base)
+                catalog=self.surveyed_catalog(self.world_catalog(base) if full else base)
                 candidate=Campaign(catalog, record_journal=self.record_journal)
                 candidate.revision=self.revision
                 result=candidate.command(kind,payload,revision)
@@ -579,7 +596,7 @@ class CampaignSession:
             full=digest in (world, survey_march.identity(world))
             catalog=self.world_catalog(base) if full else base
             if digest==survey_march.identity(catalog.sha256):
-                catalog=survey_march.apply(catalog)
+                catalog=self.surveyed_catalog(catalog)
             elif not full and self._world_pack and digest!=base.sha256:
                 for legacy in (6,5,4,3,2,True):
                     if save.get('catalog_sha256')==world_campaign.identity(base.sha256,legacy):

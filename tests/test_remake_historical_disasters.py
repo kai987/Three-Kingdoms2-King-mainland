@@ -10,14 +10,14 @@ from remake import grain_market, public_granary, regional_hazards as weather
 from remake.campaign import digest
 from remake.historical_fronts import FRONTS
 from remake.errors import GameError
-from remake.session import CampaignSession
+from campaign_fixtures import CompiledRoadSession
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def campaign(name, seat='wei', version=9, **options):
     case = fixtures.Regional()
-    case.session = CampaignSession([ROOT/'game/data/campaigns'/(name+'.json')], record_journal=False)
+    case.session = CompiledRoadSession([ROOT/'game/data/campaigns'/(name+'.json')], record_journal=False)
     case.open(1, version, seat, **options)
     return case
 

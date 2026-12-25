@@ -42,6 +42,8 @@ const args=['--num-raster-threads=1'];
   await get('input[name=faction][value=wei]').check();
   await get('#begin').click();
   await page.waitForFunction(()=>!document.body.classList.contains('busy')&&!document.querySelector('.setup-menu'));
+  // The 208 Wei prologue waits for portraits before opening its modal.
+  await get('#event-dialog[open]').waitFor();
   for(let i=0;i<15&&await get('#event-dialog').isVisible();i++)
    await get('#event-dialog '+(await get('#event-dialog [data-event-skip]').count()?'[data-event-skip]':'[data-event-next]')).click();
   async function menu(sel){

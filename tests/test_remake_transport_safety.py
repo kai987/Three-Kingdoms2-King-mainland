@@ -154,6 +154,15 @@ class RoadSafetyTests(unittest.TestCase):
                              [r['turn'] for r in index[name]['legacy_commands']])
             self.assertLessEqual(delta.keys(), {'legacy_commands','legacy_action','expected_action','receipt_tick'})
             index[name].update(delta)
+        # 5.46 adds per-turn civil harvests and changes officer assignments.
+        # Keep the historical inputs. Pin the resulting state AND RNG per turn,
+        # action, turn, receiving city, safety decisions and arrival assertions.
+        current=json.loads((fixtures/'map-546.json').read_bytes())
+        self.assertEqual(set(index), set(current))
+        for name, rows in current.items():
+            for command, updated in zip(index[name]['legacy_commands'], rows, strict=True):
+                self.assertEqual((command['turn'], command['action']), (updated['turn'], updated['action']))
+            index[name]['legacy_commands']=rows
         open_queue = strategic_ai._open_ai_queue
 
         def open_archived_queue(game, state):
@@ -194,7 +203,7 @@ class RoadSafetyTests(unittest.TestCase):
                         doc=old.to_dict()
                         # In this replay the only new offer is at Guonei on turn 7.
                         # Check its four changed identity fields before comparing
-                        # the rest of the snapshot to the original, unmodified digest.
+                        # the rest of the snapshot to the corresponding turn digest.
                         if name == 'jiameng' and expected['turn'] in (7, 8):
                             doc = deepcopy(doc)
                             clerk = doc['extension']['civil_staff']['cities']['guonei']['candidate']

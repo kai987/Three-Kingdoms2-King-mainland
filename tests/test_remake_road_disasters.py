@@ -11,6 +11,7 @@ from remake import ai_core, civil_staff, march_core, road_disasters as rd, route
 from remake import seismic_belts as belts
 from remake.campaign import digest
 from remake.errors import GameError
+from campaign_fixtures import CompiledRoadSession
 from remake.session import CampaignSession
 from remake.view_transport import ViewTransport
 
@@ -18,7 +19,7 @@ from remake.view_transport import ViewTransport
 class DisasterFixture(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.session = CampaignSession([ROOT/'game/data/campaigns/190-01.json'], record_journal=False)
+        cls.session = CompiledRoadSession([ROOT/'game/data/campaigns/190-01.json'], record_journal=False)
 
     def open(self, seed=212740, version=1, faction='liu_yan', **options):
         s = self.session
@@ -44,6 +45,21 @@ class DisasterFixture(TestCase):
 
 
 class RoadDisasters(DisasterFixture):
+    def test_matching_closure_on_surveyed_roads_and_roundtrip(self):
+        session = CampaignSession([ROOT/'game/data/campaigns/190-01.json'], record_journal=False)
+        session.command('new', dict(faction='liu_yan', seed=212740, weather_rules_version=23,
+                                   **{rd.FIELD: 1}), 0)
+        save = session.export_save(compact=True)
+        for _ in range(2):
+            row, = [r for r in session.view()['catalog']['map_road_status']
+                    if r.get('reason') == 'earthquake']
+            self.assertEqual((row['turns'], row['reopens']), (3, [190, 2, 1]))
+            detour = row['alternative']
+            self.assertEqual(detour['path'], ['hanzhong', 'baxi', 'jiameng'])
+            self.assertEqual((detour['days'], detour['extra']), (27, 15))
+            self.assertEqual(session.export_save(compact=True), save)
+            session.load_save(save, session.revision)
+
     def test_no_land_scan_for_empty_roads_and_live_waterway_changes(self):
         self.open()
         state = self.session.game.state

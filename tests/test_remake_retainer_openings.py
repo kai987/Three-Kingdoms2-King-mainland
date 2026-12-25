@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / 'source'))
 sys.path.insert(0, str(ROOT / 'game'))
 from build_campaigns import load_sources
 from remake import runan_campaign
+from remake import survey_march
 from remake.campaign import Campaign, Catalog, canonical
 from remake.session import CampaignSession, faction_officer_counts
 from remake.starting_garrisons import mobilize_reserves
@@ -298,7 +299,7 @@ class RetainerOpeningTests(unittest.TestCase):
                 self.assertEqual(canonical(session.export_save()), saved)
                 self.assertEqual((game.state.rng.state, game.state.rng.draws), rng)
                 payload = session.export_save()
-                twin = Campaign(catalog)
+                twin = Campaign(survey_march.apply(catalog))
                 twin.load_save(payload, 0)
                 self.assertEqual(canonical(twin.export_save()), canonical(game.export_save()))
                 postings = {i: o.faction_id for i, o in twin.state.officers.items()}
