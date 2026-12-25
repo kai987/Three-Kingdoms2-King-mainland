@@ -325,6 +325,29 @@ class TransportTests(TestCase):
 
 
 class LabTests(TestCase):
+    def test_attach_to_started_survey_and_reopen_at_new_speed(self):
+        from remake.session import CampaignSession
+        session = CampaignSession([transport.ROOT / 'game/data/campaigns/208-10.json'])
+        payload = dict(faction='wei', seed=1, disaster_rules_version=18)
+        session.command('new', payload, 0)
+        before = session.game.catalog
+        lab = Bench(session)
+        current = session.game.catalog
+        self.assertIsNot(current, before)
+        self.assertIs(current.test_rates, lab.rates)
+        self.assertEqual(current.sha256, current.data['travel_rules']['geometry_sha256'])
+        self.assertEqual(lab.snapshot()['active_speed'], 100)
+        saved = session.export_save()
+        session.load_save(saved, session.revision)
+        self.assertIs(session.game.catalog, current)
+        lab.apply(dict(revision=session.revision, rates={**lab.rates, 'speed': 200}))
+        self.assertEqual(lab.snapshot()['active_speed'], 100)
+        lab.start(payload, lambda: session.command('new', payload, session.revision))
+        self.assertEqual(lab.snapshot()['active_speed'], 200)
+        self.assertNotEqual(session.game.catalog.sha256, current.sha256)
+        with self.assertRaises(GameError):
+            session.load_save(saved, session.revision)
+
     def test_speed_locked_save_and_real_departure(self):
         with using_backend('python'):
             case = campaign('208-10',version=18)

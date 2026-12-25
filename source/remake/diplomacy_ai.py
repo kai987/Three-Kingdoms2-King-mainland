@@ -13,7 +13,7 @@ GIFT_RESERVE = {'gold': 500, 'grain': 2000}
 
 def _envoy_key(state, city, envoy):
     officer = state.officers[envoy['id']]
-    return (-(envoy['intellect'] + envoy['virtue']), officer.troops, city, ref_sort_key(envoy['id']))
+    return (-(envoy['intellect'] + envoy['virtue'] + 2 * envoy.get('politics', 0)), officer.troops, city, ref_sort_key(envoy['id']))
 
 
 def _recent_orders(state, owner):
@@ -61,7 +61,7 @@ def _gift(state, cities, target_cities, current, desired, *, game=None, multipli
             if maximum < minimum:
                 continue
             gain = lambda amount: diplomacy.gift_gain(resource, amount, envoy['intellect'], envoy['virtue'],
-                state=state, multiplier=multiplier, hostile=current == 0)
+                state=state, multiplier=multiplier, hostile=current == 0, politics=envoy.get('politics', 0))
             _, unit = diplomacy.gift_limits(resource, state=state)
             unit *= multiplier
             achieved = min(desired, current + gain(maximum))

@@ -289,10 +289,10 @@ class ExpandedCampaign:
         command_books.require(state, city.owner, 'persuade_officer')
         fee=self.catalog.data['rules']['persuade_officer_gold']
         if city.gold<fee:raise GameError('劝降金钱不足。')
-        from .domestic import can_attempt,record_attempt
+        from .domestic import can_attempt, personnel_chance, record_attempt
         if not can_attempt(state,city.owner,ident):raise GameError('本势力本旬已尝试招募该武将。')
         target=state.officers[ident]
-        chance=max(5,min(75,50+(actor.profile.virtue-target.loyalty)//2+(actor.profile.intellect-target.profile.intellect)//4))
+        chance=personnel_chance(actor, target, 'persuade_officer')
         success=state.rng.next()%100<chance
         record_attempt(state,city.owner,ident,success)
         city.gold-=fee;command_books.spend(state, city, 'persuade_officer')
@@ -505,6 +505,15 @@ class ExpandedCampaign:
 
     def _perform_battle_action(self,state,choice,own,foe,*,finish=False,counter=False):
         b=state.battle
+        if choice['kind']=='retreat':
+            from . import battle_doctrine
+            if not battle_doctrine.exhausted(state,b,own):return False
+            b['extended']['withdrawn']=own
+            battle_experience.voluntary_withdrawal(b)
+            b['outcome']='retreat'
+            state.phase='result'
+            b['log'].append('攻軍糧將盡，兵力懸殊，主將下令撤軍。')
+            return True
         if choice['kind']=='wait':
             self._end_tactical_side(state)
             return True
@@ -1415,8 +1424,10 @@ class ExpandedCampaign:
             if ident not in templates:
                 templates[ident] = dict(id=ident, person_id=person.person_id, name=person.name,
                     birth=person.birth_year, service=person.service_year, death=person.death_year,
-                    missing=list(profile.missing), martial=profile.martial_strength, virtue=profile.virtue,
+                    missing=list(profile.missing), leadership=profile.leadership, martial=profile.martial_strength,
+                    virtue=profile.virtue, charisma=profile.charisma,
                     base_intellect=profile.intellect, health_max=profile.health_max,
+                    politics_source='san14' if profile.source_stats.get('politics') is not None else 'estimated',
                     affinity=troop_types.effective_affinity(person.person_id, profile.terrain_affinity),
                     affinity_source=troop_types.metadata(person.person_id, profile.terrain_affinity),
                     equipment=equipment.initial_view(self, person.person_id),
@@ -1432,6 +1443,7 @@ class ExpandedCampaign:
             intellect = officer.profile.intellect if officer else profile.intellect
             person = history_arc.definition(state,person)
             entry = dict(templates[ident], death=person.death_year,
+                politics=officer.profile.politics if officer else profile.politics,
                 year_state=(self._runtime_year_state(state, person) if officer and officer.alive
                             else year_state(person, date)).value,
                 faction=officer.faction_id if officer else None, alive=officer.alive if officer else None,
@@ -1476,7 +1488,7 @@ class ExpandedCampaign:
         fields.update({market_pricing.FIELD, market_pricing.STAGE, market_pricing.AUTOMATION, market_pricing.POOL} & x.keys())
         from . import army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, strategic_granary
         from . import transport_capacity, transport_coordination, transport_infrastructure, transshipment
-        fields.update({field_ambush.FIELD, army_ration_budget.FIELD, node_refill.FIELD, node_wait.FIELD, personnel_reservation.FIELD, grain_timing.FIELD, grain_timing.POOL, monsoon_cargo.FIELD, monsoon_followup.FIELD,
+        fields.update({'battle_rules_version', field_ambush.FIELD, army_ration_budget.FIELD, node_refill.FIELD, node_wait.FIELD, personnel_reservation.FIELD, grain_timing.FIELD, grain_timing.POOL, monsoon_cargo.FIELD, monsoon_followup.FIELD,
                        strategic_granary.FIELD, strategic_granary.POOL} & x.keys())
         fields.update({transport_capacity.FIELD, transport_capacity.POOL} & x.keys())
         fields.update({transshipment.FIELD, transshipment.POOL} & x.keys())

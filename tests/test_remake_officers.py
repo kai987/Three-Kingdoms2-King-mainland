@@ -173,7 +173,7 @@ class ChronologyTests(unittest.TestCase):
 class InitializationTests(unittest.TestCase):
     def test_direct_stat_mapping_preserves100_source(self):
         p = convert_profile(san14_stats={'martial_strength': 100, 'intellect': 85, 'charisma': 99})
-        self.assertEqual((p.martial_strength, p.intellect), (99, 85))
+        self.assertEqual((p.martial_strength, p.intellect), (100, 85))
         self.assertEqual(p.source_stats['martial_strength'], 100)
         self.assertEqual(p.virtue, 99)
         self.assertIsNone(p.health_max)
@@ -211,9 +211,9 @@ class InitializationTests(unittest.TestCase):
                       dimensions=dict(care=90, fairness=90, integrity=90, trust=90))
         profile = convert_profile(san14_stats={'charisma': 100}, legacy=dict(virtue=86),
                                   virtue_design=design)
-        self.assertEqual(profile.virtue, 99)
+        self.assertEqual(profile.virtue, 100)
         self.assertEqual(profile.source_stats['charisma'], 100)
-        self.assertEqual(profile.basis['virtue'], 'SAN14.charisma; max99 compatibility scale')
+        self.assertEqual(profile.basis['virtue'], 'SAN14.charisma')
         self.assertEqual(convert_profile(san14_stats={'charisma': 1},
                                         virtue_design=design).virtue, 1)
         self.assertEqual(convert_profile(legacy=dict(virtue=86),

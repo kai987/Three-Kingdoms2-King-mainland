@@ -201,24 +201,28 @@ class FactionDomesticTests(unittest.TestCase):
         initial = {key: (c.gold, c.grain) for key, c in state.cities.items()}
         paid = self.enterContext(record_garrison_charges())
         costs = {key: dict(gold=0, grain=0) for key in ('xiangyang', 'nanjun')}
+        harvest = dict.fromkeys(costs, 0)
         for _ in range(3):
+            preview = domestic.view(game, state)['cities']
             quotes = {key: domestic.training_preview(game, state, key) for key in costs}
             for key, quote in quotes.items():
                 costs[key]['gold'] += quote['gold']
                 costs[key]['grain'] += quote['grain']
+                harvest[key] += preview[key]['civil_turn']['grain']
             domestic.finish_faction_turn(game, state, 'shu', automatic=False)
             saved = game.export_save()
             domestic.finish_faction_turn(game, state, 'shu', automatic=False)
             self.assertEqual(game.export_save(), saved, 'One faction cannot train or earn twice in a旬')
             game._complete_turn(state)
         intellect = state.officers[civil].profile.intellect
-        self.assertEqual(intellect, 99)
+        self.assertEqual(intellect, 100)
         for key in costs:
             base = city_economy.monthly_income(game, key, state)
             for index, field in enumerate(('gold', 'grain')):
-                bonus = base[field] // 2
+                bonus = base[field] * 525 // 1000
                 self.assertEqual(getattr(state.cities[key], field),
-                                 initial[key][index] - costs[key][field] + base[field] + bonus - (paid[key] if field == 'grain' else 0))
+                                 initial[key][index] - costs[key][field] + base[field] + bonus
+                                 + (harvest[key] - paid[key] if field == 'grain' else 0))
             self.assertGreater(pool_row := state.extension['domestic']['cities'][key]['morale'], 70)
             self.assertLessEqual(pool_row, 100)
         for key in ('nanyang', 'jiangxia'):

@@ -78,7 +78,7 @@ def duel_adjustment(weapon_id, armor_id, martial):
     scale, not the original weapon hit-rate or rejection-sampling algorithm.
     """
     weapon, armor = item('weapon',weapon_id), item('armor',armor_id)
-    if type(martial) is not int or not 1 <= martial <= 99:
+    if type(martial) is not int or not 1 <= martial <= 100:
         raise ValueError('Invalid equipment wielder')
     weight_penalty = max(0,(weapon['weight']*8-martial+9)//10) if weapon_id else 0
     return dict(attack=max(-6,(weapon['power']-3)//3-weight_penalty),

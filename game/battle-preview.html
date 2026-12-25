@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>戰場演武 · Map 5.43</title>
+ <link rel="stylesheet" href="battle-preview.css">
+ <script src="battle-land.js" defer></script>
+ <script src="battle-companies.js" defer></script>
+ <script src="battle-encounter.js" defer></script>
+ <script src="battle-castle.js" defer></script>
+ <script src="battle-flotilla.js" defer></script>
+ <script src="battle-preview.js" defer></script>
+</head>
+<body>
+ <main>
+  <header><h1>戰場演武</h1><small>MAP 5.43</small><a href="./#battle=543">進入遊戲 ↗</a></header>
+  <nav aria-label="切換戰場">
+   <a href="#danyang">丹陽野戰</a><a href="#hanzhong">漢中攻城</a><a href="#chibi">赤壁水戰</a>
+  </nav>
+  <figure><canvas width="1984" height="1216" role="img" aria-label="戰場演武"></canvas></figure>
+  <footer>
+   <button type="button" id="play" disabled>重播演武</button>
+   <button type="button" id="toggle" disabled>切換標註</button>
+   <button type="button" id="range" aria-pressed="false" hidden>查看射界</button>
+   <span role="status">正在載入戰場…</span>
+  </footer>
+  <p>使用遊戲內的戰場繪製程式與示例隊伍。演武不讀寫存檔。</p>
+ </main>
+</body>
+</html>

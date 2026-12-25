@@ -17,7 +17,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'source'))
-from remake.campaign import Campaign
 from remake.session import CampaignSession
 
 REPORT = ROOT / 'docs/officer-stat-scenarios-v1.json'
@@ -310,8 +309,12 @@ def audit():
                       scenario_id + ': preview ruler role mismatch')
         check(rng_before == (state.rng.state, state.rng.draws), scenario_id + ': previews consumed RNG')
         check(canonical(session.export_save()) == saved_bytes, scenario_id + ': previews mutated the save')
-        twin = Campaign(catalog)
-        twin.load_save(saved, 0)
+        # A fresh game uses the dated survey overlay. Resolve that identity
+        # independently through the same loader used for imported saves.
+        restored = CampaignSession([path])
+        restored.load_save(saved, restored.revision)
+        twin = restored.game
+        check(twin.catalog.sha256 == game.catalog.sha256, scenario_id + ': route version changed')
         check(canonical(twin.export_save()) == saved_bytes, scenario_id + ': save roundtrip changed state')
         check(all((officer.health, officer.loyalty) == (twin.state.officers[ident].health, twin.state.officers[ident].loyalty)
                   for ident, officer in state.officers.items()), scenario_id + ': save roundtrip reset officer attributes')

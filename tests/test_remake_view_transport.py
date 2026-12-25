@@ -88,7 +88,7 @@ class ViewTransportTests(unittest.TestCase):
         p = self.transport.pack(value, 'a')
         self.assertIn('static_catalog', self.transport.pack(value, 'a', 'unknown'))
         changed = deepcopy(value)
-        changed['catalog']['library'][0].update(faction='shu', alive=True, year_state='retired', location='nanyang')
+        changed['catalog']['library'][0].update(faction='shu', alive=True, year_state='retired', location='nanyang', politics=87)
         self.assertEqual(hydrate(self.transport.pack(changed, 'a', p['catalog_token']), p['static_catalog']), changed)
         for key in ('b', 'c'):
             self.transport.pack(value, key)

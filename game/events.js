@@ -405,6 +405,66 @@
   drought:['乾旱開裂的田地','干ばつでひび割れた農地'],
   'city-harvest':['農人收割金黃稻穀並用牛車運往糧倉','農民が黄金色の稲を刈り、牛車で倉へ運ぶ様子']
  });
+ // The replay, history archive and opening gallery share one painting per event.
+ const sceneCovers=new Map([
+  ['historical-arc-zhangjue','record-101'],
+  ['historical-youzhou-pacification','record-103'],
+  ['historical-arc-eunuchs','record-104'],
+  ['historical-arc-capital','record-105'],
+  ['historical-dong-zhuo-relocation','record-107'],
+  ['historical-arc-changan','record-111'],
+  ['historical-yanzhou-counteroffensive','record-113'],
+  ['chronicle-famine','record-114'],
+  ['historical-xiapi-expedition','record-118'],
+  ['historical-arc-xuyou','record-121'],
+  ['guandu','record-122'],
+  ['historical-arc-sunce','record-123'],
+  ['historical-runan-first-mission','record-124'],
+  ['historical-runan-second-mission','record-125'],
+  ['historical-liyang-campaign','record-127'],
+  ['historical-wuhuan-expedition','record-129'],
+  ['historical-sun-liu-alliance','record-137'],
+  ['historical-arc-huang','record-138'],
+  ['historical-yizhou-campaign','record-140'],
+  ['chronicle-jianan','record-147'],
+  ['historical-hanzhong','record-148'],
+  ['historical-xiangfan','record-151'],
+  ['historical-arc-han','record-154'],
+  ['historical-arc-regent','record-155'],
+  ['historical-longyou-response','record-158'],
+  ['historical-arc-jieting','record-159'],
+  ['historical-arc-masu','record-160'],
+  ['historical-arc-wuyin','record-161'],
+  ['historical-arc-qishan','record-162'],
+  ['historical-arc-wu','record-163'],
+  ['historical-arc-wuzhang','record-164'],
+  ['historical-arc-weiyan','record-165'],
+  ['historical-arc-kebineng','record-166'],
+  ['historical-liaodong','record-167'],
+  ['historical-arc-himiko','record-168'],
+  ['historical-arc-jlongxi','record-169'],
+  ['historical-arc-jtao','record-170'],
+  ['historical-arc-sima','record-172'],
+  ['historical-arc-wangling','record-173'],
+  ['historical-arc-guanqiu','record-174'],
+  ['historical-arc-dan','record-175'],
+  ['historical-arc-jniutou','record-176'],
+  ['historical-arc-jxiping','record-177'],
+  ['historical-arc-jnanan','record-178'],
+  ['historical-arc-jdidao','record-179'],
+  ['historical-arc-jtaoxi','record-180'],
+  ['historical-arc-jduan','record-181'],
+  ['historical-arc-jluo','record-182'],
+  ['historical-wei-invades-shu','record-185'],
+  ['historical-arc-chengdu','record-186'],
+  ['historical-arc-jin','record-188'],
+  ['historical-arc-jiahq','record-191'],
+  ['historical-arc-jianye','record-193']
+ ]);
+ function sceneAsset(id){
+  const key=sceneCovers.get(id);
+  return key?'/assets/loading/history/'+key+'.webp':'/assets/event-scenes/'+id+'.webp';
+ }
  function sceneForEvent(row){
   if(!Object.hasOwn(KINDS,row?.kind))return undefined;
   if(Object.hasOwn(embassy,row.kind))return 'wu-southern-mission';
@@ -941,6 +1001,7 @@
      if(d.action==='passage')return text('雙方可互相借道 12 旬。','12旬の相互通行を認めました。');
      if(d.action==='commerce')return text('通商協定生效 12 旬。','12旬の通商協定が成立しました。');
      if(d.action==='renounce')return text('解盟後，各方對我方的信任下降。','同盟破棄で各勢力からの信頼が低下しました。');
+     if(d.action==='alliance'&&!d.success)return text(`${f}拒絕了${envoy}提出的${d.duration}旬同盟，雙方未締約。`,`${f}は${envoy}の提案した${d.duration}旬の同盟を拒否しました。`);
      if(d.action==='alliance')return text(`${envoy}與${f}締結${d.duration}旬同盟。同盟期間互不出征，可通過盟友領地調動。`,`${envoy}が${f}と${d.duration}旬の同盟を締結しました。同盟中は互いに攻撃せず、同盟領を経由して移動できます。`);
      if(d.action==='request_attack')return d.success
       ?text(`${f}接受${sender}的請求，將優先評估向${targetCity}出征。`,`${f}は${sender}の要請を受け、${targetCity}への出陣を優先して検討します。`)
@@ -1347,7 +1408,7 @@
    const backdropId=sceneForEvent(row);
    const [titleTc,titleJa]=row.kind==='regional_disaster'?HAZARDS[row.details.hazard]:row.kind==='disaster_chronicle'?CHRONICLE[row.details.episode].title:KINDS[row.kind];
    const [backdropTc,backdropJa]=SCENE_ALT[backdropId]||[titleTc+'場景',titleJa+'の場面'];
-   const path=`/assets/event-scenes/${backdropId}.webp`;
+   const path=sceneAsset(backdropId);
    const backdrop=`<img class="event-scene" data-event-scene="${escape(backdropId)}" src="${escape(root.GamePaths?.asset(path)||path)}" alt="${escape(text(backdropTc,backdropJa))}" decoding="async" draggable="false">`;
    const originalUI=options.originalUI||root.GameOriginalUI,sceneId={equipment_bought:'armory',grain_traded:'market',transport_departed:'sortie'}[row.kind];
    const scene=sceneId&&typeof originalUI?.scene==='function'?originalUI.scene(sceneId,{locale:locale(),className:'event-original-scene'}):'';
@@ -1596,6 +1657,6 @@
   });
  }
  const choices=Object.freeze(Object.fromEntries(Object.entries(CHAPTER_TEXT).filter(([,entry])=>entry.alternative)));
- if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent,choices};
- else root.GameEvents={create,choices,story:kind=>CHAPTER_TEXT[kind],chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
+ if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent,sceneAsset,choices};
+ else root.GameEvents={create,choices,sceneAsset,story:kind=>CHAPTER_TEXT[kind],chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
 })(typeof window==='object'?window:globalThis);

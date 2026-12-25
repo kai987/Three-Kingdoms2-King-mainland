@@ -160,7 +160,7 @@ def virtue_score(dimensions: Mapping[str, int]) -> int:
 def compatible_stat(value: int | None) -> int | None:
     if value is None:
         return None
-    return min(integer(value, 1, 100, 'SAN14 ability'), 99)
+    return integer(value, 1, 100, 'SAN14 ability')
 
 
 def experience_tier(experience: int) -> int:
@@ -171,7 +171,7 @@ def experience_tier(experience: int) -> int:
 
 def recruitment_loyalty(leader_virtue: int, previous_loyalty: int) -> int:
     """Original CF3F byte subtraction and10..90 clamp; no faction mutation."""
-    integer(leader_virtue, 1, 99, 'leader virtue')
+    integer(leader_virtue, 1, 100, 'leader virtue')
     integer(previous_loyalty, 0, 100, 'previous loyalty')
     return max(10, min(90, (70 + leader_virtue // 10 - previous_loyalty) & 255))
 
@@ -195,9 +195,50 @@ class OfficerProfile:
         for key in ('health_max', 'martial_strength', 'intellect', 'virtue'):
             value = getattr(self, key)
             if value is not None:
-                integer(value, 1, 99, key)
+                integer(value, 1, 99 if key == 'health_max' else 100, key)
         if self.terrain_affinity is not None:
             integer(self.terrain_affinity, 0, 2, 'terrain affinity')
+
+    @classmethod
+    def from_catalog(cls, record):
+        """Read the original five ratings without rewriting signed v1 catalogs.
+
+        Resolve once, before any education bonuses. A learned profile may
+        legitimately differ from the original source.
+        """
+        raw = record.get('source_stats', {})
+        if not raw:
+            return cls(**record)
+        values = dict(record)
+        basis = dict(record.get('basis', {}))
+        for field_name, source in (('martial_strength', 'martial_strength'),
+                                   ('intellect', 'intellect'), ('virtue', 'charisma')):
+            # Only v1 converted fields are capped. Preserve custom scenario
+            # overrides with their own stated basis.
+            if basis.get(field_name) == f'SAN14.{source}; max99 compatibility scale':
+                values[field_name] = compatible_stat(raw[source])
+                if values[field_name] != record[field_name]:
+                    basis[field_name] = 'SAN14.' + source
+        values['basis'] = basis
+        return cls(**values)
+
+    @property
+    def leadership(self):
+        return compatible_stat(self.source_stats.get('leadership'))
+
+    @property
+    def charisma(self):
+        return self.virtue
+
+    @property
+    def politics(self):
+        """Derive it from the existing immutable profile, keeping save bytes compatible."""
+        value = self.source_stats.get('politics')
+        if value is not None:
+            return compatible_stat(value)
+        if self.intellect is None or self.virtue is None:
+            return None
+        return (2 * self.intellect + self.virtue + 1) // 3
 
     @property
     def missing(self):
@@ -219,7 +260,7 @@ def convert_profile(*, san14_stats=None, legacy=None, health_max=None,
 
     def choose(key, san_key):
         if raw.get(san_key) is not None:
-            basis[key] = f'SAN14.{san_key}; max99 compatibility scale'
+            basis[key] = f'SAN14.{san_key}'
             return compatible_stat(raw[san_key])
         if old.get(key) is not None:
             basis[key] = 'verified_legacy_record'
@@ -232,7 +273,7 @@ def convert_profile(*, san14_stats=None, legacy=None, health_max=None,
     affinity = terrain_affinity if terrain_affinity is not None else old.get('terrain_affinity_code')
     virtue = compatible_stat(raw['charisma']) if raw.get('charisma') is not None else old.get('virtue')
     if raw.get('charisma') is not None:
-        basis['virtue'] = 'SAN14.charisma; max99 compatibility scale'
+        basis['virtue'] = 'SAN14.charisma'
     elif virtue is not None:
         basis['virtue'] = 'verified_legacy_record'
     elif virtue_design is not None and virtue_design.get('status') == 'configured_design':

@@ -235,6 +235,8 @@ def compile_atlas():
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if report['unmatched'] or report['offshore']:
         raise ValueError('Check registration and land proximity')
+    from gis_districts import compile_districts
+    admin['survey'] = compile_districts()
     return {'map-history-data.js': ('GameHistoricalPlaces', seats),
             'map-administration.js': ('GameMapAdministration', admin)}
 

@@ -1,0 +1,38 @@
+campaigns/184-02.json 198 restore ok
+campaigns/188-06.json 199 restore ok
+campaigns/190-01.json 199 restore ok
+campaigns/191-10.json 199 restore ok
+campaigns/194-06.json 201 restore ok
+campaigns/196-06.json 204 restore ok
+campaigns/197-07.json 205 restore ok
+campaigns/198-03.json 204 restore ok
+campaigns/200-01.json 206 restore ok
+campaigns/201-05.json 207 restore ok
+campaigns/202-06.json 206 restore ok
+campaigns/207-09.json 207 restore ok
+campaigns/208-10.json 210 restore ok
+Traceback (most recent call last):
+  File "./docs/verification/map-531-536/openings.py", line 34, in <module>
+    session.command('observe_turn',{},session.revision)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./source/remake/session.py", line 364, in command
+    else:result=self.game.command(kind,payload,revision)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "./source/remake/campaign.py", line 871, in command
+    self.validate(candidate)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "./source/remake/campaign.py", line 1369, in validate
+    self._validate_state(state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "./source/remake/campaign.py", line 1418, in _validate_state
+    self._validate_expansion(state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "./source/remake/campaign_expansion.py", line 1529, in _validate_expansion
+    strategy.validate(self, state)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "./source/remake/strategy.py", line 279, in validate
+    if modern:valid(f.get('order') in naval_battle.ORDERS and f.get('formation') in naval_battle.FORMATIONS)
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./source/remake/strategy.py", line 256, in valid
+    raise ValueError('Invalid strategy council')
+ValueError: Invalid strategy council

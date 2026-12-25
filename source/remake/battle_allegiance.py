@@ -25,12 +25,36 @@ def home(state, battle, side, *, actor=None):
         if len(city.roster.officer_ids) < city.roster.rules.city_officer_capacity), None)
 
 
-def reason(state, battle, target, side, *, actor=None):
+def receivers(state):
+    # One read-only preview. A move of a general, a new owner, capacity upgrade,
+    # capture or conversion must be visible on the very next query.
+    result = set()
+    for city in state.cities.values():
+        if not hasattr(city, 'roster'):
+            return None  # Isolated scoring fixtures omit strategic rosters.
+        if len(city.roster.officer_ids) < city.roster.rules.city_officer_capacity:
+            result.add(city.owner)
+    return result
+
+
+_UNQUOTED = object()
+
+
+def reason(state, battle, target, side, *, actor=None, capacity=_UNQUOTED):
     extension = getattr(state, 'extension', {})
     if target['id'] in extension.get('leaders', {}).values():
         return '君主不能被籠絡。'
-    # Isolated tactical scoring fixtures need not provide strategic rosters.
-    if all(hasattr(city, 'roster') for city in state.cities.values()) and home(state, battle, side, actor=actor) is None:
+    if capacity is _UNQUOTED:
+        # Orders always recheck the concrete destination against current rosters.
+        full = (all(hasattr(city, 'roster') for city in state.cities.values())
+                and home(state, battle, side, actor=actor) is None)
+    else:
+        owner = battle['attacker' if side == 'attackers' else 'defender']
+        if actor is not None and ('coalition' in battle['extended'] and side == 'attackers'
+                                  or battle_reinforcements.FIELD in battle['extended']):
+            owner = state.officers[actor['id']].faction_id
+        full = capacity is not None and owner not in capacity
+    if full:
         return '本方城池已滿員，無法接納歸降武將。'
     return ''
 

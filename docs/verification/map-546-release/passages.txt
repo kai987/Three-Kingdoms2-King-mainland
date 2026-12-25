@@ -1,0 +1,10 @@
+{
+  "output": "build/m546-release/check-bridges.json",
+  "legs": 653,
+  "bridges": 287
+}
+ game/config/route-passages.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": true}
+{"check": true, "output": {"path": "game/assets/map-western-range.png", "sha256": "a81b045168ed0c3a6229d80fb9a296fe3f6a3d15dd4846747d4f62869ea1fe23", "rgba_sha256": "0963f1cfa8341685859f0acea52209d782dd973a2ac14dffdf5ec706a5260244"}, "art_pixels": 63868, "applied_pixels": 62250, "protected_art_pixels": 1618, "protected_pixels": 558485, "island_pixels_changed": 32644, "surface_pixels_changed": 360272, "outside_art_pixels_unchanged": 952508}
+{"scenarios": 29, "fictional": 6, "historical": 23, "people": 1943, "rulers": 360, "corrections": 129, "chronology": 117, "check": true, "write": false}

@@ -40,7 +40,10 @@ class AutoAllocationTests(unittest.TestCase):
         self.assertEqual(view['cities']['xiangyang']['allocation_preview'], quote)
         self.assertEqual(view['factions']['shu']['allocation_preview'], dict(soldiers=20080, officers=3))
         self.assertEqual(game.export_save(), before, 'Preview must not mutate saves or RNG')
-        resources = {key: (c.gold, c.grain, c.action_used) for key, c in state.cities.items()}
+        # Allocation is free. The civil official independently earns the
+        # per-city grain quoted before this same faction settlement.
+        resources = {key: (c.gold, c.grain + (view['cities'][key]['civil_turn']['grain']
+                    if c.owner == 'shu' else 0), c.action_used) for key, c in state.cities.items()}
         actions, totals = deepcopy(state.extension['officer_actions']), deepcopy(state.soldiers)
         books = deepcopy(state.extension['command_books'])
         domestic.finish_faction_turn(game, state, 'shu', automatic=False)
@@ -164,6 +167,7 @@ class AutoAllocationTests(unittest.TestCase):
             reserve_target=1300, gold_floor=0, grain_floor=0)), game.revision)
         state = game.state
         quotes = {key: domestic.recruitment_preview(game, state, key) for key in ('xiangyang', 'nanjun')}
+        cities = domestic.view(game, state)['cities']
         before = {key: (state.cities[key].gold, state.cities[key].grain) for key in quotes}
         domestic.finish_faction_turn(game, state, 'shu')
         reports = state.extension['domestic']['reports']
@@ -172,7 +176,7 @@ class AutoAllocationTests(unittest.TestCase):
             recruit = next(r for r in reports if r['city'] == key and r['kind'] == 'recruit')
             allocation = next(r for r in reports if r['city'] == key and r['kind'] == 'allocation')
             self.assertLess(reports.index(recruit), reports.index(allocation))
-            self.assertEqual((city.gold, city.grain), (before[key][0] - quote['gold'], before[key][1] - quote['grain']))
+            self.assertEqual((city.gold, city.grain), (before[key][0] - quote['gold'], before[key][1] + cities[key]['civil_turn']['grain'] - quote['grain']))
         orders = state.extension['command_books']['factions']['shu']['orders']
         self.assertEqual([r['kind'] for r in orders], ['recruit', 'recruit'])
         self.assertEqual(command_books.remaining(state, 'shu'), 1)

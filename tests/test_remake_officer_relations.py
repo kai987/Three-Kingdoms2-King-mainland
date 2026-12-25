@@ -11,6 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'source'), str(ROOT / 'tests')]
 from remake import dated_events, domestic, officer_relations
+from remake import survey_march
 from remake.campaign import Campaign, Catalog, SeedRng
 from remake.session import CampaignSession
 from remake.strategic_ai import StrategicAI
@@ -350,7 +351,7 @@ class PublishedPolicyTests(unittest.TestCase):
                 saved = game.export_save()
                 with patch.object(SeedRng, 'next', side_effect=AssertionError('read drew RNG')):
                     game.view()
-                    clone = Campaign(catalog)
+                    clone = Campaign(survey_march.apply(catalog))
                     clone.load_save(saved, 0)
                     self.assertEqual(clone.export_save(), saved)
                 self.assertEqual(game.export_save(), saved)

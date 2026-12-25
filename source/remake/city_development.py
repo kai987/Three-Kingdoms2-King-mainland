@@ -396,6 +396,15 @@ def _gold_choices(intellect):
     return tuple(range(start, start+9, 2))
 
 
+def development_skill(profile, field):
+    politics = getattr(profile, 'politics', profile.intellect)
+    if field == 'land':
+        return (3 * politics + profile.intellect + 2) // 4
+    if field == 'industry':
+        return (politics + 3 * profile.intellect + 2) // 4
+    return profile.intellect
+
+
 def _effect(gold, intellect, roll, field, before, governor_bonus_percent=0):
     units = max(1, (gold*intellect//100)*roll//10)
     population = field == 'population'
@@ -433,11 +442,13 @@ def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, abs
     field = ACTIONS[kind]
     row = _row(game, state, city.id)
     officer = state.officers.get(actor)
-    intellect = _profile(game, state, actor).intellect if officer is not None else 0
+    profile = _profile(game, state, actor) if officer is not None else None
+    intellect = profile.intellect if profile else 0
+    skill = development_skill(profile, field) if profile else 0
     choices = _gold_choices(intellect)
     # The rounded bonus and the cap preserve the minimum/maximum corners.
-    gain_min = _effect(choices[0], intellect, 10, field, row[field], governor_bonus_percent)
-    gain_max = _effect(choices[-1], intellect, 17, field, row[field], governor_bonus_percent)
+    gain_min = _effect(choices[0], skill, 10, field, row[field], governor_bonus_percent)
+    gain_max = _effect(choices[-1], skill, 17, field, row[field], governor_bonus_percent)
     governance = row['governance']
     governance_min = min(100, governance + _governance_increase(field, gain_min)) - governance
     governance_max = min(100, governance + _governance_increase(field, gain_max)) - governance
@@ -447,7 +458,8 @@ def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, abs
               'at_capacity' if row[field] == LIMITS[field] and row['governance'] == 100 else
               'command_books' if not command_books.can_spend(state, owner) else
               'gold' if city.gold < choices[-1] else None)
-    return dict(kind=kind, development=field, actor=actor, intellect=intellect, governor_bonus_percent=governor_bonus_percent,
+    return dict(kind=kind, development=field, actor=actor, intellect=intellect, skill=skill,
+                politics=getattr(profile, 'politics', intellect), governor_bonus_percent=governor_bonus_percent,
                 gold_min=choices[0], gold_max=choices[-1], gain_min=gain_min, gain_max=gain_max,
                 governance_gain_min=governance_min, governance_gain_max=governance_max, eligible=reason is None, reason=reason)
 
@@ -482,7 +494,7 @@ def execute(game, state, payload, owner, *, batch_absent=None):
     row = state.extension['city_development']['cities'][city.id]
     field, actor = offer['development'], offer['actor']
     cost = _gold_choices(offer['intellect'])[state.rng.next()%5]
-    gain = _effect(cost, offer['intellect'], 10+state.rng.next()%8, field, row[field], offer['governor_bonus_percent'])
+    gain = _effect(cost, offer['skill'], 10+state.rng.next()%8, field, row[field], offer['governor_bonus_percent'])
     before, governance = row[field], row['governance']
     command_books.spend(state, city, payload['kind'])
     city.gold -= cost
@@ -652,13 +664,11 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
     for key, city in cities.items():
         if key in urgent or city.gold < floors.get(key,gold_floor) + _gold_choices(1)[-1]:
             continue
-        actors = [(_profile(game,state,ident).intellect,ident) for ident in city.roster.officer_ids
+        actors = [(_profile(game,state,ident),ident) for ident in city.roster.officer_ids
                   if _resident(game, state, city, ident, working=True, healthy=True, absent=absent)]
         if actors:
-            by_cost = {}
-            for intellect, ident in sorted(actors, key=lambda pair: (-pair[0],ref_sort_key(pair[1]))):
-                by_cost.setdefault(_gold_choices(intellect)[-1], ident)
-            developers[key] = tuple(by_cost.items())
+            # The most productive resident can differ for farms and trade.
+            developers[key] = tuple((_gold_choices(p.intellect)[-1], ident, p) for p, ident in actors)
 
     def rank(key, field):
         city, row = cities[key], rows[key]
@@ -684,15 +694,17 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
     upkeep = {}
     kinds = {field: kind for kind, field in ACTIONS.items()}
     for _ in range(command_books.remaining(state, owner)):
-        affordable = {key: next((ident for cost, ident in actors if cities[key].gold >= floors.get(key,gold_floor) + cost), None)
-                      for key, actors in developers.items()}
-        paid = min((rank(key, field) for key, actor in affordable.items()
-                    if actor is not None for field in fields(key)), default=None)
+        affordable = {key for key, actors in developers.items()
+                      if any(cities[key].gold >= floors.get(key,gold_floor) + cost for cost, _, _ in actors)}
+        paid = min((rank(key, field) for key in affordable for field in fields(key)), default=None)
         if paid:
             *_, key, field = paid
             # Development changes gold, books and the row, never marching or
             # fighting units. Each paid order still obtains its own live quote.
-            receipt = execute(game, state, dict(city=key, kind=kinds[field], actor=affordable[key]),
+            budget = cities[key].gold - floors.get(key, gold_floor)
+            actor = min(((-development_skill(p, field), ref_sort_key(ident), ident)
+                         for cost, ident, p in developers[key] if cost <= budget))[2]
+            receipt = execute(game, state, dict(city=key, kind=kinds[field], actor=actor),
                               owner, batch_absent=absent)
             totals[field] += receipt['gain']
             results.append(dict(city=key, **receipt))
@@ -735,7 +747,8 @@ def view(game, state):
         governor_bonus_percent = _governor_bonus_percent(game, state, city) if actors else 0
         quotes = {str(actor): {kind: _quote(game, state, city, actor, kind, state.player, governor_bonus_percent)
                               for kind in ACTIONS} for actor in actors}
-        best = min(actors, key=lambda ident: (-_profile(game, state, ident).intellect, ref_sort_key(ident))) if actors else None
+        best = {kind: min(actors, key=lambda ident: (-quotes[str(ident)][kind]['skill'], ref_sort_key(ident)))
+                for kind in ACTIONS} if actors else {}
         if winter_climate.enabled(state):
             income, climate_income = climate_production(game, key, state)
             production = dict(income=income, climate_production=climate_income)
@@ -745,7 +758,7 @@ def view(game, state):
             garrison_spirit=max(0, row.get('garrison_spirit', 100)-epidemic_effects.spirit_penalty(state,key,city.owner)),
             baseline=deepcopy(row['baseline']), cooldown=row['cooldown'], tax_rate=tax_rate(row['governance']),
             eligible_actors=actors, actor_quotes=quotes,
-            actions=deepcopy(quotes[str(best)]) if best is not None else {},
+            actions={kind: deepcopy(quotes[str(ident)][kind]) for kind, ident in best.items()},
             **production)
     return result
 

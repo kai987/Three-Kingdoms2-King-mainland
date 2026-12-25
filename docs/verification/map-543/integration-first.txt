@@ -1,0 +1,6 @@
+page.evaluate: Error: idle repaint 17
+    at eval (eval at evaluate (:370:30), <anonymous>:45:25)
+    at async <anonymous>:396:30
+    at docs/verification/map-537-542/integration.cjs:20:27 {
+  log: []
+}

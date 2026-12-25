@@ -16,8 +16,10 @@ class RimCampaign(TestCase):
         with patch.object(world,'expand',wraps=world.expand) as expanded:
             for i,(key,leader) in enumerate((('mainland200-01','realm_taxila'),('mainland249-01','realm_balkh'),
                                               ('mainland200-01','realm_taxila')),1):
-                c=s.world_catalog(s.catalogs[key])
+                raw=s.world_catalog(s.catalogs[key])
+                c=s.surveyed_catalog(raw)
                 s.command('new',dict(faction=leader,full_world=True,scenario=key,seed=207),s.revision)
+                self.assertIs(raw,s.world_catalog(s.catalogs[key]))
                 self.assertIs(c,s.game.catalog)
                 self.assertEqual(expanded.call_count,i)
                 self.assertEqual(s.game.state.cities['balkh'].owner,leader)

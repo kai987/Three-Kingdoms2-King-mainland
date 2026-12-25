@@ -68,7 +68,12 @@ class DelegationReplayTests(unittest.TestCase):
         rng = deepcopy(state.rng)
         full = Campaign.view(game)
         self.assertEqual(full['revision'], game.revision)
-        self.assertEqual(full['game'], game.to_dict())
+        expected = game.to_dict()
+        for ident, officer in state.officers.items():
+            profile = officer.profile
+            expected['officers'][str(ident)]['profile'].update(
+                leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
+        self.assertEqual(full['game'], expected)
         self.assertEqual(len(full['catalog']['library']), 1083)
         self.assertEqual(full['catalog']['command_books'], command_books.view(game, state))
         metadata = full['catalog']['officer_troop_types']['officers']

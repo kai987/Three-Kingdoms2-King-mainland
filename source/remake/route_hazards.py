@@ -109,6 +109,7 @@ def _river_leg(rules, route, leg, source, plain_speed):
         item.update(flow=flow, speed_km_per_day=_json_numbers(speed))
         quoted.append(item)
     land = _river_number(route.get('land_km', 0), 'Invalid river land distance', zero=True)
+    land += route.get('altitude_km', 0)
     embark = rules.get('river_embark_days', 1)
     if type(embark) is not int or embark < 0:
         raise ValueError('Invalid river embark days')
@@ -143,7 +144,7 @@ def _base_leg(data, route, source, target, departure_month):
     leg = _json_numbers(route)
     leg.update({'from': source, 'to': target})
     plain_speed = data['travel_rules']['speeds']['plain']
-    leg['base_days'] = max(1, ceil(route['distance_km'] / plain_speed))
+    leg['base_days'] = max(1, ceil((route['distance_km'] + route.get('altitude_km', 0)) / plain_speed))
     leg['hazard'] = None
     if route['mode'] == 'land':
         yinping = policy.get('yinping', {})
@@ -188,7 +189,7 @@ def _base_leg(data, route, source, target, departure_month):
     following = dot > 0
     speed = (plain_speed * monsoon.get('tailwind_speed_multiplier', 4) if following
              else plain_speed / monsoon.get('headwind_speed_divisor', 4))
-    access_days = ceil(route.get('land_km', 0) / plain_speed)
+    access_days = ceil((route.get('land_km', 0) + route.get('altitude_km', 0)) / plain_speed)
     water_days = ceil(route.get('sea_km', route['distance_km']) / speed)
     embark_days = data['travel_rules'].get('embark_days', 2)
     leg['days'] = max(1, access_days + water_days + embark_days)
@@ -248,7 +249,7 @@ def _python_evaluate_leg(data, route, source, target, departure_month):
                 leg['speed_km_per_day'] = _json_numbers(leg['speed_km_per_day']*speed/100)
         elif leg['mode'] == 'sea':
             rules = data['travel_rules']
-            access = ceil(leg.get('land_km',0)/rules['speeds']['plain'])
+            access = ceil((leg.get('land_km',0) + leg.get('altitude_km',0))/rules['speeds']['plain'])
             charge = access + rules.get('embark_days',2)
             if not leg['hazard']:
                 charge += fixed + route.get('inland_days', [0])[0]

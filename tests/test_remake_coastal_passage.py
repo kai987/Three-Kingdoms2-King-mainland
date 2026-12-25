@@ -8,12 +8,13 @@ from remake import canals, coastal_passage, diplomacy, linked_weather, refugees,
 from remake import events, road_disasters, seismic_belts, seismic_recovery, world_sites
 from remake.errors import GameError
 from remake.session import CampaignSession
+from campaign_fixtures import CompiledRoadSession
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def start(seat='observer', seed=228, year='208-10', world=True, version=19):
-    session = CampaignSession([ROOT/'game/data/campaigns'/(year+'.json')], record_journal=False)
+def start(seat='observer', seed=228, year='208-10', world=True, version=19, *, session_type=CampaignSession):
+    session = session_type([ROOT/'game/data/campaigns'/(year+'.json')], record_journal=False)
     session.command('new', dict(faction=seat, seed=seed, full_world=world, disaster_rules_version=version), 0)
     return session
 
@@ -221,7 +222,8 @@ class SeasonalWeather(TestCase):
 
 class CoastalTravel(TestCase):
     def test_real_orders_save_raid_rest_and_depart_again(self):
-        s = start()
+        # The day-19 coastal receipts were recorded on the compiled sea lanes.
+        s = start(session_type=CompiledRoadSession)
         s.command('observer_control',dict(faction='wu'),s.revision)
         state = s.game.state
         actor = next(i for i in state.cities['xindu'].roster.officer_ids if state.officers[i].troops)
@@ -247,7 +249,8 @@ class CoastalTravel(TestCase):
             s.game._validate_travel(copy)
 
     def test_convoy_call_does_not_create_trade_goods(self):
-        s = start()
+        # The day-19 coastal receipts were recorded on the compiled sea lanes.
+        s = start(session_type=CompiledRoadSession)
         s.command('observer_control',dict(faction='gongsun'),s.revision)
         s.command('set_logistics',dict(city='liaodong',policy={'allow_sea':True}),s.revision)
         s.command('dispatch_transport',dict(source='liaodong',target='daifang',officers=[173],

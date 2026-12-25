@@ -96,7 +96,7 @@ class CivilStaffTests(unittest.TestCase):
         self.assertEqual(candidate['id'], 'clerk-005001')
         self.assertTrue(60 <= candidate['profile']['virtue'] <= 70)
         self.assertTrue(10 <= candidate['profile']['martial_strength'] <= 35)
-        self.assertTrue(60 <= candidate['profile']['intellect'] <= 90)
+        self.assertTrue(60 <= candidate['profile']['intellect'] <= 85)
         self.assertIsNone(pool['cities']['one']['candidate'])
         self.assertIsNone(pool['cities']['capital']['candidate'])
         self.assertIsNone(pool['cities']['neutral']['candidate'])
@@ -114,8 +114,8 @@ class CivilStaffTests(unittest.TestCase):
         game, state = fixture()
         before = deepcopy(state)
         profiles = [staff._immutable_record(game, state, number)['profile']
-                    for number in range(1, 129)]
-        for field, high in (('intellect', 90), ('virtue', 70)):
+                    for number in range(1, 513)]
+        for field, high in (('intellect', 85), ('politics', 85), ('virtue', 70)):
             self.assertEqual({profile[field] for profile in profiles}, set(range(60, high + 1)))
         self.assertEqual(state, before)
 

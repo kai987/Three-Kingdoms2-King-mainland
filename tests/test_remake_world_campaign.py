@@ -113,6 +113,8 @@ class WorldCampaign(TestCase):
         preview['world_pack']['cities'][0]['name'] = 'changed'
         s.command('new', opts, 0)
         ordinary = s.export_save(compact=True)
+        regional = s.game.catalog
+        self.assertNotEqual(regional.sha256,base.sha256)
         with patch.object(world_campaign, 'expand', wraps=world_campaign.expand) as expand:
             s.preview_city(base.data['id'], 'shule')
             result = s.command('new', dict(opts, full_world=True), s.revision)
@@ -141,12 +143,15 @@ class WorldCampaign(TestCase):
             s.command('depart',dict(source='rinan',target='linyi',officers=[officer]),s.revision)
             expanded = s.export_save(compact=True)
             s.load_save(ordinary,s.revision)
-            self.assertIs(s.march_catalog(base.data['id']),base)
+            self.assertIs(s.catalogs[base.data['id']],base)
+            self.assertIs(s.march_catalog(base.data['id']),regional)
+            self.assertEqual(s.export_save(compact=True),ordinary)
             self.assertNotIn('linyi',s.game.state.cities)
             with self.assertRaises(GameError):
                 s.command('new',dict(opts,full_world='1'),s.revision)
             self.assertEqual(s.export_save(compact=True),ordinary)
             s.load_save(expanded,s.revision)
+            self.assertIs(s.game.catalog,full)
             self.assertEqual(s.export_save(compact=True),expanded)
             self.assertEqual(s.game.state.extension['travel']['marches'][0]['target'],'linyi')
             self.assertEqual(expand.call_count,1)

@@ -245,6 +245,36 @@ class CivilStaffCampaignTests(unittest.TestCase):
         self.assertIn(self.pool(restored)['people'][ident]['portrait'], civil_staff.LEGACY_PORTRAITS)
         self.assertIn(self.pool(restored)['cities']['runan']['candidate']['portrait'], civil_staff.LEGACY_PORTRAITS)
 
+    def test_previous_gendered_staff_and_candidate_migrate_once_with_study(self):
+        generate = civil_staff._immutable_record
+        with patch.object(civil_staff, '_immutable_record',
+                          side_effect=lambda *args: generate(*args, previous=True)):
+            game = Campaign(staff_catalog(free=False, extra=True))
+            game.command('new', dict(faction='shu', seed=2027), 0)
+            ident = self.hire(game)
+            base = game.state.officers[ident].profile
+            bonus = min(4, facilities.RULES['study_cap'] - base.intellect)
+            self.assertGreater(bonus, 0)
+            game.state.extension['facilities']['study'][ident] = bonus
+            game.state.officers[ident].profile = facilities.learned_profile(game.state, ident, base)
+            before = game.export_save()
+        other = Campaign(game.catalog)
+        other.load_save(before, 0)
+        after = other.export_save()
+        self.assertEqual(before['state']['rng'], after['state']['rng'])
+        self.assertEqual(self.pool(game)['rng'], self.pool(other)['rng'])
+        for person in (self.pool(other)['people'][ident], self.pool(other)['cities']['runan']['candidate']):
+            n = int(person['id'].split('-')[1])
+            self.assertEqual(person['profile'], generate(game, game.state, n)['profile'])
+            self.assertIn('gender', person)
+        base = self.pool(other)['people'][ident]['profile']
+        live = other.state.officers[ident].profile
+        self.assertEqual(live.intellect, base['intellect'] + bonus)
+        self.assertEqual(live.politics, base['politics'])
+        reloaded = Campaign(game.catalog)
+        reloaded.load_save(after, 0)
+        self.assertEqual(reloaded.export_save(), after)
+
     def test_load_upgrades_legacy_candidates_and_employees_without_replaying_rng(self):
         generate = civil_staff._immutable_record
         empty = civil_staff.empty
@@ -253,7 +283,7 @@ class CivilStaffCampaignTests(unittest.TestCase):
         def legacy(campaign, state, number):
             return generate(campaign, state, number, legacy=True)
 
-        for number, new_base in ((3, 69), (7, 88), (11, 90)):
+        for number in (3, 7, 11):
             with patch.object(civil_staff, '_immutable_record', side_effect=legacy), patch.object(
                     civil_staff, 'empty', side_effect=lambda campaign, state: dict(empty(campaign, state), next_id=number)):
                 game = self.new(free=False, extra=True)
@@ -268,6 +298,7 @@ class CivilStaffCampaignTests(unittest.TestCase):
                     game.validate(game.state)
                     saves.append((bonus, game.export_save()))
 
+            new_base = generate(game, game.state, number)['profile']['intellect']
             for bonus, save in saves:
                 with self.subTest(number=number, bonus=bonus):
                     restored = Campaign(game.catalog)
@@ -277,9 +308,9 @@ class CivilStaffCampaignTests(unittest.TestCase):
                                      (candidate, pool['cities']['runan']['candidate'])):
                         self.assertEqual({k: v for k, v in old.items() if k != 'profile'},
                                          {k: v for k, v in new.items() if k != 'profile'})
-                        self.assertTrue(60 <= new['profile']['intellect'] <= 90)
+                        self.assertTrue(60 <= new['profile']['intellect'] <= 85)
                         self.assertTrue(60 <= new['profile']['virtue'] <= 70)
-                        self.assertGreaterEqual(new['profile']['intellect'], old['profile']['intellect'])
+                        self.assertIn(new['profile']['politics'], range(60, 86))
                     upgraded = restored.export_save()
                     self.assertEqual(upgraded['state']['rng'], save['state']['rng'])
                     self.assertEqual(pool['rng'], save['state']['extension']['civil_staff']['rng'])
@@ -287,7 +318,6 @@ class CivilStaffCampaignTests(unittest.TestCase):
                     retained_bonus = max(0, min(bonus, cap - new_base))
                     self.assertEqual(restored.state.extension['facilities']['study'].get(ident, 0), retained_bonus)
                     self.assertEqual(restored.state.officers[ident].profile.intellect, new_base + retained_bonus)
-                    self.assertGreaterEqual(restored.state.officers[ident].profile.intellect, base.intellect + bonus)
                     round_trip = Campaign(game.catalog)
                     round_trip.load_save(upgraded, 0)
                     self.assertEqual(round_trip.export_save(), upgraded)
@@ -308,12 +338,14 @@ class CivilStaffCampaignTests(unittest.TestCase):
                             for e in game.state.extension['events']['items']))
         other = self.new()
         self.hire(other)
-        for mutation in ('virtue', 'historical_id', 'troops', 'rng', 'payroll', 'gender', 'portrait'):
+        for mutation in ('virtue', 'politics', 'historical_id', 'troops', 'rng', 'payroll', 'gender', 'portrait'):
             with self.subTest(mutation=mutation):
                 save = other.export_save()
                 pool = save['state']['extension']['civil_staff']
                 employee = next(iter(pool['people'].values()))
                 if mutation == 'virtue': employee['profile']['virtue'] = 99
+                elif mutation == 'politics':
+                    employee['profile']['politics'] = 61 if employee['profile']['politics'] == 60 else 60
                 elif mutation == 'historical_id': employee['id'] = str(next(iter(other.state.officers)))
                 elif mutation == 'troops': employee['troops'] = 1
                 elif mutation == 'rng': pool['rng']['draws'] = -1

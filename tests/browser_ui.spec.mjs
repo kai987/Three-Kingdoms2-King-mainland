@@ -1,6 +1,7 @@
 /* Shipped HTML + Worker + Pyodide in isolated Chromium contexts.
  * Campaign changes use visible controls, never injected game state.
  */
+import {useNativeAtlas,selectBattleCell as tacticalCell} from './browser_battle_canvas.mjs';
 import {test,expect} from '../tools/browser-tests/node_modules/@playwright/test/index.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
@@ -81,9 +82,11 @@ async function assertEventScene(page,modal,id){
  const scene=modal.locator(`img.event-scene[data-event-scene="${id}"]`);
  await expect(scene).toBeVisible();await expect(modal.locator('.event-map')).toHaveCount(0);
  await expect(modal.locator('.event-facility,.event-treasure,.event-original-icon')).toHaveCount(0);
- await expect.poll(()=>scene.evaluate(node=>node.complete&&node.naturalWidth===2172&&node.naturalHeight===724)).toBe(true);
+ const cover={'chronicle-famine':'114','chronicle-jianan':'147','historical-dong-zhuo-relocation':'107'}[id];
+ const size=cover?[1672,941]:[2172,724];
+ await expect.poll(()=>scene.evaluate(node=>node.complete?[node.naturalWidth,node.naturalHeight]:[])).toEqual(size);
  const actual=new URL(await scene.getAttribute('src'),page.url());
- const expected=new URL(`assets/event-scenes/${id}.webp`,page.url());
+ const expected=new URL(cover?`assets/loading/history/record-${cover}.webp`:`assets/event-scenes/${id}.webp`,page.url());
  expect(actual.origin).toBe(expected.origin);expect(actual.pathname).toBe(expected.pathname);
  return actual.pathname;
 }
@@ -145,10 +148,12 @@ async function tacticalRead(page,viewScope){
   if(!saveResponse.ok||!stateResponse.ok)throw Error('Tactical inspection failed');
   const value=await stateResponse.json(),view=value.view||value,save=await saveResponse.json();
   if(!stage)return {save,view};
+  if(stage==='development')return {save,view:{catalog:{city_development:view.catalog.city_development}}};
 
   // Keep the independent save intact and send the view fields used by each check.
   const board=view.catalog.battle_tactical;
   if(stage==='battle')return {save,view:{game:{battle:view.game.battle},catalog:{battle_tactical:board}}};
+  if(!board.placement)throw Error('Missing deployment for '+save.state.battle.source+' → '+save.state.battle.target);
   const {pending,confirmed,total}=board.placement;
   if(stage==='before')return {save,view:{catalog:{battle_tactical:{placement:{pending,confirmed,total}}}}};
 
@@ -163,7 +168,14 @@ async function tacticalRead(page,viewScope){
   }};
  },viewScope);
 }
-async function tacticalSave(page){return page.evaluate(async()=>{const response=await fetch('/api/save');if(!response.ok)throw Error('Tactical raw save inspection failed');return response.json();});}
+async function tacticalSave(page){
+ // Preserve all save fields without a separate browser protocol object per field.
+ return JSON.parse(await page.evaluate(async()=>{
+  const response=await fetch('/api/save');
+  if(!response.ok)throw Error('Tactical raw save inspection failed');
+  return response.text();
+ }));
+}
 async function tacticalDismiss(page){
  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  for(let i=0;i<20&&await page.locator('#event-dialog').isVisible();i++){const modal=page.locator('#event-dialog'),skip=modal.locator('[data-event-skip]');await(await skip.count()?skip:modal.locator('[data-event-next]')).click();}
@@ -241,15 +253,14 @@ async function tacticalSoldierExchange(page,{bothSides=false,anySide=false,testI
  await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-battle-scene-mode','tactical');
  return tacticalRead(page,'battle');
 }
-async function tacticalCell(page,point,touch=false){
- const canvas=page.locator('[data-battle-canvas]');await canvas.scrollIntoViewIfNeeded();const box=await canvas.boundingBox();expect(box).toBeTruthy();
- const position={x:(point.x*16+8)*box.width/496,y:(point.y*16+8)*box.height/384};
- if(touch)await canvas.tap({position});else await canvas.click({position});
-}
 async function tacticalOpening(page){
+ // Exercise the original Danyang map and missing-texture fallback. On
+ // surveyed roads the first engagement is Anding–Xinping, not Danyang.
+ await useNativeAtlas(page);
  await opening(page);await page.locator('#scenario').selectOption('mainland208-10');await page.locator('input[name=faction][value=wei]').check();
  const seed=page.locator('#seed');await seed.evaluate(node=>{for(let parent=node.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;});await seed.fill('2026');
- await page.locator('#begin').click();await waitIdle(page);await tacticalDismiss(page);
+ await loadLegacyCampaign(page,await page.evaluate(()=>newCampaignRules()),'wei',{compiledRoads:true});
+ await waitIdle(page);await tacticalDismiss(page);
  await page.locator('#city-jump').selectOption('jiujiang');await clickCityCommand(page,'depart');await page.locator('#city-jump').selectOption('danyang');
  await page.locator('#continue-map-departure').click();
  await expect(page.locator('#departure-target')).toHaveValue('danyang');const officers=page.locator('input[name=depart-officer]:enabled');expect(await officers.count()).toBeGreaterThanOrEqual(10);
@@ -1507,7 +1518,7 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  await dismissHistoryOpening(page);
  const sign=map.locator('[data-road-sign^="quake-"]');
  await expect(sign).toHaveCount(1);await expect(sign).toBeVisible();
- await expect(sign).toHaveAttribute('aria-label',/漢中.*葭萌.*地震.*3旬.*190年2月上旬.*40日.*\+24日/);
+ await expect(sign).toHaveAttribute('aria-label',/漢中.*葭萌.*地震.*3旬.*190年2月上旬.*27日.*\+15日/);
  await sign.press('Enter');
  const note=page.locator('#map-road-key .closed').filter({hasText:'地震'});
  await expect(note).toBeVisible();await note.click();
@@ -2921,16 +2932,16 @@ test('Jingzhou historical openings show Zhangling and playable Jingnan prefects'
  await expect(information).toHaveAttribute('data-information-mode','live');
  await expect(information).toBeVisible();
  const ruler=information.locator('.roster-table tbody tr').filter({hasText:'韓玄'});
- await expect(ruler).toHaveCount(1);await expect(ruler.locator('td').nth(5)).toHaveText('--');
+ await expect(ruler).toHaveCount(1);await expect(ruler.locator('[data-stat="loyalty"]')).toHaveText('--');
  await expect(information.locator('.roster-table tbody tr').filter({hasText:'黃忠'})).toHaveCount(1);
  await expect(information.locator('.roster-table tbody tr').filter({hasText:'魏延'})).toHaveCount(1);
  await page.locator('#dialog-language').selectOption('ja');
  await expect(page.locator('html')).toHaveAttribute('lang','ja');
- await expect(ruler.locator('td').nth(5)).toHaveText('--');
+ await expect(ruler.locator('[data-stat="loyalty"]')).toHaveText('--');
  await expect(page.locator('#dialog-title')).toContainText('長沙');
  await historyScreenshot(page,testInfo,'han-xuan-live-information-ja');
- await ruler.locator('td').nth(5).scrollIntoViewIfNeeded();
- await expect(ruler.locator('td').nth(5)).toBeInViewport();
+ await ruler.locator('[data-stat="loyalty"]').scrollIntoViewIfNeeded();
+ await expect(ruler.locator('[data-stat="loyalty"]')).toBeInViewport();
  await historyScreenshot(page,testInfo,'han-xuan-loyalty-ja');
  await closeDialog(page);
  expect(errors.get(page)).toEqual([]);
@@ -3389,7 +3400,7 @@ test('map march preview shows the downstream route and a usable detour against a
  const downstream=preview.locator('[data-march-option]').filter({hasText:/水路/});
  // This later opening labels the same Shuofang site by its county seat.
  await expect(downstream).toContainText(/金城.*朔方/);
- await expect(downstream).toContainText(/17\s*日/);
+ await expect(downstream).toContainText(/21\s*日/);
  await expect(downstream.locator('.map-march-path')).toBeInViewport({ratio:0.98});
  const availableLine=segments('available').locator('.map-march-line').first();
  await expect(availableLine).toBeVisible();
@@ -3416,7 +3427,7 @@ test('map march preview shows the downstream route and a usable detour against a
  await expect(preview.locator('[data-march-reason="one_way"]')).toContainText(/一方通行.*金城.*朔方/);
  const detour=preview.locator('[data-march-detour="transfer"]');
  await expect(detour).toContainText(/朔方.*安定.*金城/);
- await expect(detour).toContainText(/77\s*日/);
+ await expect(detour).toContainText(/65\s*日/);
  await expect(page.locator('#continue-map-departure:enabled')).toHaveCount(0);
  await expect(detour.locator('.map-march-path')).toBeInViewport({ratio:0.98});
  await expect(segments('available')).toHaveCount(0);
@@ -3685,8 +3696,8 @@ async function verifyOpeningBatch(page,testInfo,batchId){
   const info=page.locator(`.city-information[data-inspected-city="${representative.id}"]`);
   await expect(info).toHaveAttribute('data-information-mode','preview');
   const first=representative.officers[0],row=info.locator('.roster-table tbody tr').first();
-  await expect(row.locator('td').nth(5)).toHaveText(first.is_ruler?'--':String(first.loyalty));
-  await expect(row.locator('td').nth(7)).toHaveText(String(first.health));
+  await expect(row.locator('[data-stat="loyalty"]')).toHaveText(first.is_ruler?'--':String(first.loyalty));
+  await expect(row.locator('[data-stat="health"]')).toHaveText(String(first.health));
   await closeDialog(page);
   if(addedRuler){
    const[side,personId]=addedRuler;
@@ -3853,7 +3864,7 @@ test('officer encyclopedia distinguishes initial body, remake cap and contextual
   const summary=page.locator(`.person-initial-stats[data-initial-stat-source="${pid}"]:visible`);
   await expect(summary.locator('[data-initial-health]')).toHaveText(String(health));
   await expect(summary.locator('[data-source-loyalty]')).toHaveText(sourceLoyalty);
-  await expect(page.locator('.person-profile-summary')).toContainText(new RegExp(`德\\s*${virtue}`),{useInnerText:true});
+  await expect(page.locator('.person-profile-summary [data-rating="charisma"] dd')).toHaveText(String(virtue));
   await expect(summary).toContainText('不代表原版最大體力',{useInnerText:true});
   await expect(summary).toContainText('同勢力移動及讀檔不會重置',{useInnerText:true});
   const biography=page.locator(`#dialog [data-officer-biography="${pid}"]`);
@@ -4108,12 +4119,12 @@ test('manual treasure transport preserves cargo, rations and saved travel while 
  const firstLeg=quote.routes[0];
  expect(quote.path.slice(0,2)).toEqual(['shujun','guanghan']);
  expect(before.state.cities.guanghan.owner).toBe('shu');
- expect(firstLeg).toMatchObject({mode:'land',terrain:'plain',days:4});
+ expect(firstLeg).toMatchObject({mode:'land',terrain:'plain',days:2});
  const units=convoy.officers.reduce((sum,id)=>sum+before.state.officers[id].troops+100,0);
- // July 217, seed 2026: the published routes weigh 26.35 and 37.30 standard days.
- expect(quote.days).toBe(21);
- const outward=Math.ceil(units*2635000/(50*100000));
- const returning=Math.ceil(units*3730000/(50*100000));
+ // July 217, seed 2026: the published routes weigh 21.90 and 40.50 standard days.
+ expect(quote.days).toBe(18);
+ const outward=Math.ceil(units*2190000/(50*100000));
+ const returning=Math.ceil(units*4050000/(50*100000));
  const rations=Math.ceil((outward+returning)*110/100);
  expect(rations).toBe(expectedTransport.cost_grain);
  expect(convoy.journeys[0].supply).toMatchObject({loaded:rations,consumed:0,remaining:rations});
@@ -4449,6 +4460,7 @@ test('actual equipment appears in city intelligence and person details with serv
 });
 
 test('castle contact opens a siege page for attack and retaliation without replaying saved damage',async({page},testInfo)=>{
+ await useNativeAtlas(page);
  // Explicit legal contact fixture imported through the visible loader. The
  // real Worker owns formation, group orders, movement, casualties and saves.
  const fixture=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B',new URL('./browser_siege_fixture.py',import.meta.url).pathname],{encoding:'utf8',maxBuffer:4*1024*1024}));
@@ -5361,9 +5373,10 @@ test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a sa
 import json, sys
 sys.path.insert(0, 'source')
 from remake import diplomacy
-from remake.campaign import Campaign, Catalog
-game = Campaign(Catalog('game/data/campaigns/207-09.json'))
-game.load_save(json.load(sys.stdin), 0)
+from remake.session import CampaignSession
+session = CampaignSession(['game/data/campaigns/207-09.json'])
+session.load_save(json.load(sys.stdin), 0)
+game = session.game
 diplomacy._change_relation(game.state, 'shu', 'wei', 50)
 game.validate(game.state)
 print(json.dumps(game.export_save(compact=True), ensure_ascii=False))
@@ -5574,7 +5587,7 @@ test('original development commands keep pure quotes, real costs and portable sa
  await expect(page.locator('#end-turn')).toBeEnabled();await waitIdle(page);await dismissHistoryOpening(page);
  await page.locator('#city-jump').selectOption('shujun');
  await tacticalControl(page,'city-command-tab-city');await page.locator('#city-development').click();
- await expect(page.locator('#development-governor-bonus')).toContainText('+20%');
+ await expect(page.locator('#development-governor-bonus')).toContainText('+21%');
  await closeDialog(page);
  await clickCityCommand(page,'city-treasury');
  await page.locator('#treasury-governor').selectOption('439');
@@ -5582,19 +5595,19 @@ test('original development commands keep pure quotes, real costs and portable sa
  await expect(page.locator('[data-treasury-dialog]')).toBeVisible();
  await closeDialog(page);await tacticalDismiss(page);
  await tacticalControl(page,'city-command-tab-city');await page.locator('#city-development').click();
- const initial=await tacticalRead(page);
+ const initial=await tacticalRead(page,'development');
  const id=await page.locator('[data-development-dialog] [data-city-development]').getAttribute('data-city-development');
  expect(initial.view.catalog.city_development.cities[id].population).toBeGreaterThan(0);
  await expect(page.locator('[data-development-dialog] .development-stats dd').nth(2)).toContainText('/ 1999999');
  await expect(page.locator('#development-quote')).toContainText(/18.?26/);
- await expect(page.locator('#development-governor-bonus')).toHaveText('太守加成 +20%');
+ await expect(page.locator('#development-governor-bonus')).toHaveText('太守加成 +21%');
  await page.locator('#dialog-language').selectOption('ja');await expect(page.locator('#dialog-title')).toContainText('都市の開発');
- await expect(page.locator('#development-governor-bonus')).toHaveText('太守補正 +20%');
+ await expect(page.locator('#development-governor-bonus')).toHaveText('太守補正 +21%');
  expect(await tacticalSave(page)).toEqual(initial.save,'Language and quote inspection do not change saved data or RNG');
  await closeDialog(page);expect(await tacticalSave(page)).toEqual(initial.save,'Cancelling a development spends nothing');
  for(const [kind,field] of [['develop_land','land'],['develop_industry','industry'],['develop_population','population']]){
   await page.locator('#city-development').click();await page.locator('#development-kind').selectOption(kind);
-  const before=await tacticalRead(page),actor=await page.locator('#development-actor').inputValue(),offer=before.view.catalog.city_development.cities[id].actor_quotes[actor][kind];
+  const before=await tacticalRead(page,'development'),actor=await page.locator('#development-actor').inputValue(),offer=before.view.catalog.city_development.cities[id].actor_quotes[actor][kind];
   const gainRange=offer.gain_min===offer.gain_max?String(offer.gain_min):`${offer.gain_min}–${offer.gain_max}`;
   await expect(page.locator('#development-gain')).toHaveText(`補正後の上昇量 ${gainRange}${field==='population'?'人':''}`);
   if(field==='population')await page.locator('#dialog').screenshot({path:testInfo.outputPath('governor-population-preview.png')});

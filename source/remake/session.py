@@ -2,7 +2,7 @@
 from copy import deepcopy
 from threading import RLock
 from .view_transport import encoding
-from . import world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from . import survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import city_names,map_names,presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -131,6 +131,23 @@ class CampaignSession:
         data=self.game.catalog.data
         self._world_pack=(world_campaign.additions(data) if world_campaign.supports(data) else None)
         self._world_catalog=None
+        self._surveyed={}
+
+    def surveyed_catalog(self, base):
+        """Retain only the last immutable regional and world route graphs.
+
+        A changed opening, lab speed, world revision or survey version changes
+        the expected digest. Live weather, control, hazards and unit state are
+        never cached here. Legacy saves explicitly bypass this projection.
+        """
+        full=bool(base.data.get('full_world'))
+        cached=self._surveyed.get(full)
+        if cached is not None and cached.sha256==survey_march.identity(base.sha256):
+            return cached
+        catalog=survey_march.apply(base)
+        if catalog is not base:
+            self._surveyed[full]=catalog
+        return catalog
 
     def world_catalog(self, base):
         # Opening details, new game and reload share only immutable geography.
@@ -357,7 +374,8 @@ class CampaignSession:
                 if type(full) is not bool:
                     raise GameError('操作参数无效。')
                 base=self.catalogs[scenario]
-                candidate=Campaign(self.world_catalog(base) if full else base, record_journal=self.record_journal)
+                catalog=self.surveyed_catalog(self.world_catalog(base) if full else base)
+                candidate=Campaign(catalog, record_journal=self.record_journal)
                 candidate.revision=self.revision
                 result=candidate.command(kind,payload,revision)
                 self.game=candidate
@@ -389,7 +407,7 @@ class CampaignSession:
                 ident=c.ids[row['person_id']];profile=c.profiles[ident]
                 person=c.by_id[ident]
                 officers.append(dict(id=ident,person_id=row['person_id'],name=c.name(ident),martial_strength=profile.martial_strength,
-                                     intellect=profile.intellect,virtue=profile.virtue,troops=troops[row['person_id']],
+                                     leadership=profile.leadership,intellect=profile.intellect,politics=profile.politics,virtue=profile.virtue,troops=troops[row['person_id']],
                                      experience=0,tier=0,
                                      **opening_values(c,ident,
                                                          faction_id=d['initial_owners'][city],is_ruler=row.get('ruler',False)),
@@ -573,9 +591,13 @@ class CampaignSession:
                 verified_save_content(save)
                 raise GameError('存档所属战役不可用，进度未改变。')
             base=self.catalogs[scenario]
-            full=save.get('catalog_sha256')==world_campaign.identity(base.sha256)
+            digest=save.get('catalog_sha256')
+            world=world_campaign.identity(base.sha256)
+            full=digest in (world, survey_march.identity(world))
             catalog=self.world_catalog(base) if full else base
-            if not full and self._world_pack and save.get('catalog_sha256')!=base.sha256:
+            if digest==survey_march.identity(catalog.sha256):
+                catalog=self.surveyed_catalog(catalog)
+            elif not full and self._world_pack and digest!=base.sha256:
                 for legacy in (6,5,4,3,2,True):
                     if save.get('catalog_sha256')==world_campaign.identity(base.sha256,legacy):
                         catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)

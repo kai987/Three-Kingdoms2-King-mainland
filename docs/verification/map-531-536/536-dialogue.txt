@@ -1,0 +1,19 @@
+tests/test_remake_dialogue.cjs
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Every transport command is explicitly classified
++ actual - expected
+... Skipped lines
+
+  [
+    'ai',
+    'allocate',
+    'allocation_close',
+    'arrivals',
+...
+    'battle_place',
+-   'battle_quick',
+    'battle_reinforce',
+    'battle_wait',

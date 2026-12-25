@@ -172,7 +172,9 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  assert.equal(pictures[2].src,'/nested/assets/loading/history/longzhong.webp');
  const cover=f.node('game-loading-cover'),lookup=cover.querySelector.bind(cover);
  cover.querySelector=selector=>selector==='.history-slide'?null:lookup(selector);
+ assert.deepEqual([...timers.values()],[15000],'Only a stalled-load watchdog while the next painting is still loading');
  pictures[2].onload();
+ assert.deepEqual([...timers.values()],[6000],'A late image starts a new full six seconds after display');
  assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中對');
  f.window.GameI18n={locale:'ja'};f.emit('game-language-change');
  assert.equal(classNode(f,'loading-cover-scenario').textContent,'207年・隆中対');
@@ -189,7 +191,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  f.node('cover-switch').onclick();assert.equal(timers.size,1);
  // Do not let a stalled or background download overwrite a newer frame.
  tick(6000);const slow=pictures.at(-1);
- tick(6000);const fresh=pictures.at(-1);
+ tick(15000);tick(6000);const fresh=pictures.at(-1);
  assert.notEqual(slow.src,fresh.src);
  fresh.onload();const displayed=classNode(f,'loading-cover-scenario').textContent;
  slow.onload();assert.equal(classNode(f,'loading-cover-scenario').textContent,displayed);
@@ -210,7 +212,7 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  const order=rows.map(r=>r.id);
  const frames=[],queue=[];
  f.window.setTimeout=(fn,ms)=>{queue.push({fn,ms});return fn;};
- f.window.clearTimeout=()=>{};
+ f.window.clearTimeout=fn=>{const i=queue.findIndex(t=>t.fn===fn);if(i>=0)queue.splice(i,1);};
  const create=f.document.createElement;
  f.document.createElement=tag=>{const element=create(tag);if(tag==='img')frames.push(element);return element;};
  api.setScenarios(rows);f.changeMotion(false);

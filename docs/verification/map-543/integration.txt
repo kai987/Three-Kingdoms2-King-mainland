@@ -1,0 +1,16 @@
+browserType.launch: Timeout 120000ms exceeded.
+Call log:
+  [Chromium launch parameters and local temporary paths omitted]
+  - <launched> pid=19101
+  - [pid=19101] <gracefully close start>
+
+    at eval (<anonymous>:8:31)
+    at eval (<anonymous>:109:3)
+    at Object.<anonymous> (docs/verification/map-543/idle.cjs:7:28) {
+  log: [
+  [Chromium launch parameters and local temporary paths omitted]
+    '  - <launched> pid=19101',
+    '  - [pid=19101] <gracefully close start>'
+  ],
+  name: 'TimeoutError'
+}

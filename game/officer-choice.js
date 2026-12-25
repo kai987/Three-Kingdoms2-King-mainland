@@ -49,7 +49,7 @@
  // Returns plain text. The rendering caller escapes it when inserting HTML.
  function label(name,officer,{troops=officer?.troops,health=officer?.health,loyalty=false,isRuler=false}={}){
   const profile=officer?.profile;
-  return `${name} · ${display(troops)}兵 · 武${display(profile?.martial_strength)} · 知${display(profile?.intellect)} · 德${display(profile?.virtue)} · 体力${display(health)} · 经验${experience(officer?.experience)}${loyalty?` · 忠誠${loyaltyValue(officer,{isRuler})}`:''}`;
+  return `${name} · ${display(troops)}兵${profile?.leadership==null?'':' · 統'+display(profile.leadership)} · 武${display(profile?.martial_strength)} · 知${display(profile?.intellect)}${profile?.politics==null?'':' · 政'+display(profile.politics)} · 德${display(profile?.virtue)} · 体力${display(health)} · 经验${experience(officer?.experience)}${loyalty?` · 忠誠${loyaltyValue(officer,{isRuler})}`:''}`;
  }
  return Object.freeze({label,sort,experience,ref,isRuler,loyalty:loyaltyValue});
 });

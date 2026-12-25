@@ -27,7 +27,7 @@ from .travel import TravelCampaign, reading_marches
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
 from . import road_disasters
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
-from . import field_ambush, army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
+from . import battle_survey, field_ambush, army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
 from .city_economy import frontier_maintenance
 from .starting_garrisons import resolve as resolve_opening_garrisons
 from .difficulty import DIFFICULTIES, catalog_choices, get_settings
@@ -222,7 +222,7 @@ class Catalog:
             assert ident not in self.by_id and person.person_id not in self.definitions
             self.by_id[ident] = row
             self.definitions[person.person_id] = person
-            self.profiles[ident] = OfficerProfile(**row['profile'])
+            self.profiles[ident] = OfficerProfile.from_catalog(row['profile'])
             appearance_values(self.profiles[ident], row.get('initialization'))
         self.ids = {row['person_id']: ident for ident, row in self.by_id.items()}
         self.factions = {f['id']: f for f in self.data['factions']}
@@ -490,6 +490,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             candidates = self._free_candidates(state, city) if city.owner == state.player else []
             row['searchable_staff'] = available
             row['search_targets'] = [dict(id=i, name=self.person_name(state, i),
+                leadership=state.officers[i].profile.leadership,
+                politics=state.officers[i].profile.politics,
                 martial_strength=state.officers[i].profile.martial_strength,
                 intellect=state.officers[i].profile.intellect,
                 virtue=state.officers[i].profile.virtue,
@@ -597,6 +599,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 game_view = _wire_state(state)
             else:
                 game_view = self.to_dict()
+            if game_view is not None:
+                for key, officer in state.officers.items():
+                    profile = officer.profile
+                    game_view['officers'][str(key)]['profile'].update(
+                        leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
             return {'revision': self.revision, 'game': game_view,
                     'catalog': {'title': self.catalog.data['title'], 'factions': dated_events.visible_factions(self.catalog,state),
                                 'observer_mode': True,
@@ -681,6 +688,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
                     if public_granary.FIELD in payload:
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
+                    if battle_survey.RULE in payload:
+                        version=payload[battle_survey.RULE]
+                        if type(version) is not int or version!=battle_survey.VERSION:
+                            raise GameError('操作参数无效。')
+                        candidate.extension[battle_survey.RULE]=version
                     if field_ambush.FIELD in payload:
                         field_ambush.configure(candidate, payload[field_ambush.FIELD])
                     if logistics_strategy.FIELD in payload:
@@ -776,6 +788,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                'allocate': self._allocate, 'allocation_close':self._allocation_close,
                                'recruit': self._recruit, 'depart': self._depart,
                                'attack': self._attack, 'retreat': self._retreat, 'settle': self._settle,
+                               'battle_quick':lambda state,payload:battle_survey.delegate(self,state,payload),
                                'battle_move':self._battle_move, 'battle_wait':self._battle_wait,
                                'battle_place':self._battle_place,
                                'battle_facility':self._battle_facility,
@@ -818,7 +831,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if kind not in ('allocate', 'allocation_close'):
                         command_books.close_allocation(candidate, candidate.player)
                     if candidate.phase == 'battle' and kind in {
-                            'attack','retreat','battle_move','battle_wait','battle_facility','tactic',
+                            'attack','retreat','battle_quick','battle_move','battle_wait','battle_facility','tactic',
                             'duel_start','duel_action','siege_form','siege_orders','siege_step','siege_withdraw'}:
                         battle_supply.ensure(candidate,candidate.battle)
                     methods[kind](candidate, payload)
@@ -1295,12 +1308,24 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 extension.setdefault('events', empty_events())
                 raw['rng'] = SeedRng(**raw['rng'])
                 officers = {}
+                uncapped = {}
                 for key, row in raw['officers'].items():
                     ident = deserialize_officer_ref(key, self.catalog.rules)
                     expected = self.person_profile(SimpleNamespace(extension=extension), ident)
                     person_id = ident if is_generated_ref(ident) else self.catalog.by_id[ident]['person_id']
-                    if row['runtime_id'] != ident or row['person_id'] != person_id or row['profile'] != asdict(expected):
+                    if row['runtime_id'] != ident or row['person_id'] != person_id:
                         raise ValueError('officer identity/profile')
+                    if row['profile'] != asdict(expected):
+                        # Only an exact old catalog record (including any study)
+                        # can migrate. Validate the old governor before re-ranking.
+                        if is_generated_ref(ident):
+                            raise ValueError('officer identity/profile')
+                        base = OfficerProfile(**self.catalog.by_id[ident]['profile'])
+                        prior = facilities.learned_profile(SimpleNamespace(extension=extension), ident, base)
+                        if row['profile'] != asdict(prior):
+                            raise ValueError('officer identity/profile')
+                        uncapped[ident] = expected
+                        expected = prior
                     row['profile'] = expected
                     officers[ident] = RuntimeOfficer(**row)
                 raw['officers'] = officers
@@ -1335,6 +1360,17 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     tactical['side']=own
                     if own=='defenders':tactical['passed']['attackers']=True
                 civil_staff.migrate_profiles(self, candidate)
+                if uncapped:
+                    treasures.validate(self, candidate)
+                    for ident, profile in uncapped.items():
+                        candidate.officers[ident].profile = profile
+                    if candidate.battle:
+                        for side in ('attackers', 'defenders'):
+                            for unit in candidate.battle[side]:
+                                if (unit['id'] in uncapped and unit['martial'] == 99
+                                        and uncapped[unit['id']].martial_strength == 100):
+                                    unit['martial'] = 100
+                    treasures.synchronize(self, candidate)
                 from .restore_routes import validating_load
                 if candidate.battle:
                     from . import battle_experience
@@ -1382,6 +1418,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         node_refill.validate(state)
         node_wait.validate(state)
         monsoon_cargo.validate(state)
+        if battle_survey.RULE in state.extension and (not battle_survey.enabled(state)
+                or type(state.extension[battle_survey.RULE]) is not int):
+            raise ValueError('Invalid battle rules')
         field_ambush.validate_version(state)
         monsoon_followup.validate(state)
         grain_timing.validate(state)

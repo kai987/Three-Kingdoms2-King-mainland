@@ -85,6 +85,28 @@ class Council(unittest.TestCase):
         self.assertEqual(self.pool['settled'],1)
         self.resume()
 
+    def test_survey_patrol_counterorders_once_and_restore(self):
+        from remake import naval_battle
+        self.game.command('new', dict(seed=2026, faction='shu', battle_rules_version=536), self.game.revision)
+        self.fleet()
+        self.order('maneuver', formation='linked', order='volley')
+        state = self.game.state
+        strategy.plan(self.game, state)
+        guard = self.pool['fleets']['nanjun']
+        self.assertEqual(guard['mission'], 'patrol')
+        self.assertIn(guard['formation'], naval_battle.FORMATIONS)
+        self.assertIn(guard['order'], naval_battle.ORDERS)
+        self.pool['fleets']['jiangxia']['remaining'] = 1
+        with patch.object(naval_battle, 'resolve', wraps=naval_battle.resolve) as resolve:
+            strategy.settle(self.game, state)
+            report = deepcopy(self.pool['water_battles'])
+            self.assertEqual(len(report), 1)
+            self.assertGreater(report[0]['dealt'], 0)
+            self.resume()
+            strategy.settle(self.game, self.game.state)
+            self.assertEqual(resolve.call_count, 1)
+            self.assertEqual(self.pool['water_battles'], report)
+
     def test_blockade_and_recall(self):
         self.fleet()
         state=self.game.state

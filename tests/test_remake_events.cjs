@@ -1,7 +1,7 @@
 /* Event playback is presentation-only, deduplicated and modal-safe. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const {create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent}=require('../game/events.js');
+const {create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent,sceneAsset}=require('../game/events.js');
 const row=(id,kind='recruit_success',extra={})=>({id,kind,year:190,month:1,day:1,turn:1,person_ids:['person-a'],city_ids:['home'],factions:['shu'],details:{},audience:'player',...extra});
 const staffRow=(id,kind='staff_candidate',extra={})=>row(id,kind,{person_ids:[],audience:'world',details:{staff_id:'clerk-000001',name:'王安',portrait:'clerk-1',reason:'opening'},...extra});
 const supplyRow=(id,kind='march_resupplied',extra={})=>row(id,kind,{details:{unit_kind:'march',unit_id:7,
@@ -21,7 +21,7 @@ const view=(items,seed=2026)=>({revision:4,catalog,game:{seed,player:'shu',year:
 }
 function assertScene(html,id){
  assert(html.includes(`data-event-scene="${id}"`));
- assert(html.includes(`src="/assets/event-scenes/${id}.webp"`));
+ assert(html.includes(`src="${sceneAsset(id)}"`));
  assert.doesNotMatch(html,/event-map|event-facility|event-treasure|event-original-icon/);
 }
 class Target{

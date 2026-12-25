@@ -532,7 +532,10 @@ def buy(game, state, payload, owner):
 
 def _prevention_quote(game, city, row, officer):
     intellect = officer.profile.intellect
-    _,low,high=next(band for band in _rule(game,'prevention_cost_bands') if intellect<=band[0])
+    # The signed v1 cost table ends at 99. Its final band also prices
+    # intellect 100, with the actual ability used for the effect below.
+    bands = _rule(game, 'prevention_cost_bands')
+    _, low, high = next((band for band in bands if intellect <= band[0]), bands[-1])
     gain_min = ((low * intellect // 100) * _rule(game,'prevention_effect_min')) // 10
     gain_max = ((high * intellect // 100) * _rule(game,'prevention_effect_max')) // 10
     repair_min = min(row['damage'], max(1, gain_min // 2))

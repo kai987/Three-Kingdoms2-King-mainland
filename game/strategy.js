@@ -50,13 +50,46 @@
   return events.length?'<details open><summary>'+t('軍議紀要','軍議記録')+'</summary><ul>'+events.map(r=>
    '<li>#'+r.turn+' · '+escape(city(r.city))+' · '+escape(t(...messages[r.kind]))+(r.amount?' '+r.amount:'')+'</li>').join('')+'</ul></details>':'';
  }
+ const formations={line:['橫陣','横陣'],linked:['連環','連環'],wedge:['鋒矢','鋒矢']};
+ const navalOrders={volley:['遠射','斉射'],board:['接舷','接舷'],fire:['火船','火船'],land:['登陸','上陸']};
+ function weatherText(t,w){
+  return t(...[['逆風','向かい風'],['無風','無風'],['順風','追い風']][w.wind+1])+
+   (w.flow>0?t(' · 順流',' · 下り'):w.flow<0?t(' · 逆流',' · 上り'):'')+
+   (w.storm?t(' · 風雨',' · 荒天')+w.storm:'');
+ }
+ function navalReports(game,id){
+  return (game.extension.strategy_council?.water_battles||[]).filter(r=>
+   r.source===id&&r.owner===game.player||r.target===id&&r.enemy===game.player).reverse();
+ }
  panels.navy={
+  bind({game,id,t},host){
+   if(!host.querySelector('[data-flotilla]'))return;
+   const fleet=game.extension.strategy_council?.fleets[id];
+   root.GameBattleFlotilla?.mount(host,{report:navalReports(game,id)[0],owner:game.player,
+    formation:fleet?.formation||'line',order:fleet?.order||'volley',t});
+  },
   title:['水軍','水軍'],
   render(ctx) {
    const {catalog,game,id,city,t,name}=ctx, home=game.cities[id], {hulls,ports}=catalog.council;
    const fleet=game.extension.strategy_council?.fleets[id], routes=ports[id]||[];
    const ready=fleet?.owner===game.player;
    let html='<h3>'+escape(city(id))+' · '+t('水寨','水軍基地')+'</h3>';
+   const modern=game.extension.battle_rules_version===536;
+   if(modern){
+    const logs=navalReports(game,id);
+    if(root?.GameBattleFlotilla&&(ready||logs.length)){
+     html+='<div class="battle-water"><canvas data-flotilla width="496" height="304" role="img" aria-label="'+t('船陣示意','船陣の見本')+'"></canvas>'+
+      '<button type="button" data-fleet-play disabled>'+(logs.length?t('重播最近水戰','直近の水戦を再生'):t('預演船陣','陣形を再生'))+'</button> <span data-fleet-label></span></div>';
+    }
+    for(const r of logs.slice(0,3)){
+     const first=r.source===id,loss=first?r.taken:r.dealt;
+     html+='<p>#'+r.turn+' · '+escape(city(r.source))+' → '+escape(city(r.target))+
+      ' · '+(first===r.won?t('勝','勝利'):t('敗','敗北'))+' · '+weatherText(t,r.weather)+'<br>'+
+      t('攻方 ','攻撃側 ')+t(...formations[r.formation])+' · '+t(...navalOrders[r.order])+
+      ' · '+t('遠射／接舷／搶灘 ','射撃／接舷／上陸 ')+r.stages.join(' / ')+
+      ' · '+t('我方船損 ','自軍損害 ')+loss+'</p>';
+    }
+   }
    if(!ready) {
     if(!routes.length)return html+'<p>'+t('目前沒有可通航的水道。','現在、航行可能な水路はありません。')+'</p>';
     const choices=Object.entries(hulls).filter(([,h])=>routes.some(r=>h[4]==='both'||r.mode===h[4]));
@@ -68,12 +101,19 @@
    } else {
     const f=fleet,h=hulls[f.hull];
     html+='<p>'+t(...hullNames[f.hull])+' · '+escape(name(f.captain))+' · '+t('耐久 ','耐久 ')+f.hp+'/100 · '+t('每旬耗糧 ','毎旬消費 ')+h[3]+'</p>';
+    if(modern){
+     const select=(key,table)=>'<select name="'+key+'">'+Object.entries(table).map(([id,n])=>
+      '<option value="'+id+'" '+(f[key]===id?'selected':'')+'>'+t(...n)+'</option>').join('')+'</select>';
+     html+='<fieldset><legend>'+t('水戰部署','水戦配置')+'</legend>'+select('formation',formations)+select('order',navalOrders)+
+      '<p>'+t('橫陣利遠射，鋒矢利接舷。連環減損，慎防順風火船。陸軍同攻一城時可掩護登陸。','横陣は射撃、鋒矢は接舷向き。連環は被害を抑えるが火船に弱い。同じ城を攻める陸軍が上陸を支援。')+'</p>'+
+      (f.mission?button('maneuver',t('更換部署','配置変更')):'')+'</fieldset>';
+    }
     if(f.mission)html+='<p>'+t(...tasks[f.mission])+' → '+escape(city(f.target))+' · '+(f.blocked?t('已封鎖','封鎖中'):f.remaining+t(' 旬',' 旬'))+'</p>';
     else {
      const jobs=[];
      for(const r of routes)if(h[4]==='both'||h[4]===r.mode){
       for(const op of ['patrol',...(r.hostile?['blockade']:game.cities[r.target].owner===game.player?['escort']:[])]){
-       jobs.push([op+'|'+r.id,t(...tasks[op])+' · '+city(r.target)+' · '+(r.mode==='sea'?t('海','海'):t('河','川'))]);
+       jobs.push([op+'|'+r.id,t(...tasks[op])+' · '+city(r.target)+' · '+(r.mode==='sea'?t('海','海'):t('河','川'))+(r.weather?' · '+weatherText(t,r.weather):'')]);
       }
      }
      if(jobs.length)html+='<select name="job" aria-label="航路">'+options(jobs)+'</select>'+button('sail',t('出航 · 命令書 1','出航・命令書 1'));
@@ -85,8 +125,11 @@
   order(ctx,action,host){
    if(action==='build')return {action,captain:Number(host.querySelector('[name=captain]').value),hull:host.querySelector('[name=hull]').value};
    if(action==='stand_down')return root.confirm(ctx.t('確定撤回或解散船隊？','帰港または解散しますか？'))?{action}:null;
+   const options=host.querySelector('[name=formation]')?{formation:host.querySelector('[name=formation]').value,
+    order:host.querySelector('[name=order]').value}:{};
+   if(action==='maneuver')return {action,...options};
    const [mission,route]=host.querySelector('[name=job]').value.split('|');
-   return {action,mission,route};
+   return {action,mission,route,...options};
   }
  };
 

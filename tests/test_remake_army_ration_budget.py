@@ -16,6 +16,7 @@ from remake import starting_garrisons, winter_forecast, winter_travel, winter_we
 from remake.campaign import Catalog, digest
 from remake.errors import GameError
 from remake.session import CampaignSession
+from campaign_fixtures import CompiledRoadSession
 
 
 class ArmyRationBudget(TestCase):
@@ -300,8 +301,8 @@ class ReturnPreview(TestCase):
         # Red Cliffs moved part of the Poyang escort to the Yangtze front.
         # Xindu now faces Liaodong by sea. Its frontier allocation changes
         # both starting rosters. Keep identical convoy settings for both.
-        def convoy_quote():
-            carrying = CampaignSession([RETURN_CATALOG])
+        def convoy_quote(session):
+            carrying = session([RETURN_CATALOG])
             carrying.command('new', dict(faction='wu', seed=2026, weather_rules_version=23,
                 weather_forecast_version=231, army_ration_budget_rules_version=306,
                 transport_capacity_rules_version=303), carrying.revision)
@@ -310,8 +311,16 @@ class ReturnPreview(TestCase):
             return carrying.game.state.officers[170].troops, quote
 
         with patch.object(starting_garrisons, 'FRONTS', {}):
-            legacy = convoy_quote()
-        current = convoy_quote()
+            legacy = convoy_quote(CompiledRoadSession)
+            old_front_survey = convoy_quote(CampaignSession)
+        current = convoy_quote(CompiledRoadSession)
+        current_survey = convoy_quote(CampaignSession)
+        for (troops, convoy), strength, rations in (
+            (old_front_survey, 691, 455), (current_survey, 393, 307),
+        ):
+            self.assertEqual(troops, strength)
+            for lane in RETURN_LANES:
+                self.assertEqual(convoy[lane]['capacity']['rations'], rations)
         for (troops, convoy), strength, rations, reference in (
             (legacy, 691, 657, 'b50b46e7b32fc83cd6b5940301e2d0060872bc3cd952ea2d9b366f75505efd46'),
             (current, 393, 444, 'bc2db7ee6b11670d641eef6d695be06da088ef6ddc8d09c187ed987081621a50'),

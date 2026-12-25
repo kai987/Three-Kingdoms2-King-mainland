@@ -681,6 +681,16 @@ class TestBench:
         for catalog in session.catalogs.values():
             catalog.test_rates = self.rates
             self._speed(catalog, 100)
+        # A running game can already hold a derived world or GIS catalog.
+        # Rebuild it from the lab's new base identity before taking a snapshot.
+        active = session.game.catalog
+        base = session.catalogs[active.data['id']]
+        if active is not base:
+            if active.data.get('full_world'):
+                base = session.world_catalog(base)
+            if active.data.get('travel_rules', {}).get('geometry_sha256') == active.sha256:
+                base = session.surveyed_catalog(base)
+            session.game.catalog = base
 
     def _speed(self, catalog, speed):
         # A saved itinerary must replay at its original speed. Lab files are
@@ -1162,6 +1172,22 @@ def main():
               '/facilities.js': ('facilities.js', 'text/javascript; charset=utf-8'),
               '/city-development.js': ('city-development.js', 'text/javascript; charset=utf-8'),
               '/equipment.js': ('equipment.js', 'text/javascript; charset=utf-8'),
+              '/battle-preview.html': ('battle-preview.html', 'text/html; charset=utf-8'),
+              '/battle-preview.css': ('battle-preview.css', 'text/css; charset=utf-8'),
+              '/battle-preview.js': ('battle-preview.js', 'text/javascript; charset=utf-8'),
+              '/battle-land.js': ('battle-land.js', 'text/javascript; charset=utf-8'),
+              '/assets/warfield/ground.webp': ('assets/warfield/ground.webp', 'image/webp'),
+              '/assets/warfield/terrain.webp': ('assets/warfield/terrain.webp', 'image/webp'),
+              '/battle-companies.js': ('battle-companies.js', 'text/javascript; charset=utf-8'),
+              '/assets/warfield/companies.webp': ('assets/warfield/companies.webp', 'image/webp'),
+              '/battle-encounter.js': ('battle-encounter.js', 'text/javascript; charset=utf-8'),
+              '/assets/warfield/valley.webp': ('assets/warfield/valley.webp', 'image/webp'),
+              '/battle-castle.js': ('battle-castle.js', 'text/javascript; charset=utf-8'),
+              '/assets/warfield/works.webp': ('assets/warfield/works.webp', 'image/webp'),
+              '/battle-flotilla.js': ('battle-flotilla.js', 'text/javascript; charset=utf-8'),
+              '/assets/warfield/fleet.webp': ('assets/warfield/fleet.webp', 'image/webp'),
+              '/assets/warfield/river.webp': ('assets/warfield/river.webp', 'image/webp'),
+              '/assets/warfield/basin.webp': ('assets/warfield/basin.webp', 'image/webp'),
               '/battle-scene.js': ('battle-scene.js', 'text/javascript; charset=utf-8'),
               '/siege-ui.js': ('siege-ui.js', 'text/javascript; charset=utf-8'),
               '/battlefields.js': ('battlefields.js', 'text/javascript; charset=utf-8'),

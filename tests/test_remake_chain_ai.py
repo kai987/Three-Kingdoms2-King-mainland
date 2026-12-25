@@ -28,7 +28,7 @@ def water_group():
     return game,state,battle,field
 
 
-def defending_chain_battle():
+def defending_chain_battle(*, reinforced=True):
     """Disclosed current-catalog test handoff, not historical Wei membership.
 
     Move the actual learned strategist's fixture opening assignment to Wei;
@@ -39,6 +39,9 @@ def defending_chain_battle():
     data=deepcopy(controlled_catalog().data)
     for row in data['initial_officers']:
         if row['person_id']=='san14-candidate-0440':row['city']='nanyang'
+        # At intellect 100 the original small assault favors burning grain.
+        # Three full 200-person units make a water lock worth more than fire.
+        elif reinforced and row['city']=='xiangyang':row['troops']=200
     data['appearance_locations']['san14-candidate-0440']='nanyang'
     with tempfile.TemporaryDirectory()as directory:
         path=Path(directory)/'controlled-chain-ai.json'
@@ -178,6 +181,12 @@ class ChainAITests(unittest.TestCase):
         self.assertTrue(any(row['kind']=='tactic'and row['tactic']==10 for row in rows))
         self.assertLessEqual(paths.call_count,10)
         self.assertEqual((battle,vars(state.rng)),before)
+
+    def test_unreinforced_column_favors_burning_provisions_at_intellect_100(self):
+        game,caster=defending_chain_battle(reinforced=False)
+        self.assertEqual(game.state.officers[caster['id']].profile.intellect,100)
+        choice=ai.choose_action(game.state,game.state.battle,'defenders','attackers','plain',TACTICS,game=game)
+        self.assertEqual((choice['kind'],choice['tactic'],choice['actor']),('tactic',5,439))
 
     def test_public_wait_ai_casts_chain_with_one_success_and_each_water_duration_draw(self):
         game,caster=defending_chain_battle();state,battle=game.state,game.state.battle

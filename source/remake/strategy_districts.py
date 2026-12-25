@@ -132,7 +132,7 @@ def advance(game, state, pool, *, human):
                 ids = [i for i in city.roster.officer_ids if type(i) is int and i not in absent
                        and state.officers[i].alive and state.officers[i].health]
                 check(ids)
-                actor = max(ids,key=lambda i:state.officers[i].profile.intellect)
+                actor = max(ids,key=lambda i:city_development.development_skill(state.officers[i].profile,field))
                 before = metrics[city.id][field]
                 city_development.execute(game,state,dict(city=city.id,actor=actor,kind='develop_'+field),
                                          owner,batch_absent=absent)

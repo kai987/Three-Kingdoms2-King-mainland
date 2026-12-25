@@ -676,8 +676,8 @@ class CurrentDiplomacyTests(unittest.TestCase):
         def cost(own, rival):
             return diplomacy.gift_factor(state, 'shu', 'wei', 0, strengths={'shu':own, 'wei':rival})
         self.assertEqual([cost(1000, amount) for amount in (500, 1000, 1100, 2001, 3001)], [2, 2, 3, 4, 5])
-        self.assertEqual(diplomacy.gift_chance(state, 29, 61, 20), 40.5)
-        self.assertEqual(diplomacy.gift_chance(state, 30, 61, 20), 100)
+        self.assertEqual(diplomacy.gift_chance(state, 29, 61, 20, 60), 68)
+        self.assertEqual(diplomacy.gift_chance(state, 30, 61, 20, 60), 69)
         self.assertEqual(diplomacy.gift_factor(state, 'shu', 'wei', 29), 2)
         with grain_units.using(state):
             for resource, amount, gain in [('gold', 100, 5), ('grain', 1000, 5), ('treasure', 1, 9)]:
@@ -734,7 +734,7 @@ class CurrentDiplomacyTests(unittest.TestCase):
         events = [row for row in game.state.extension['events']['items'] if row['kind']=='diplomacy_result']
         self.assertEqual(len(events), 2)
         self.assertEqual([row['turn'] for row in events], sorted(r['arrival_turn'] for r in missions.values()))
-        gains = sum(base+(o.profile.virtue+o.profile.intellect)//60 for base,o in
+        gains = sum(base+(o.profile.virtue+o.profile.intellect)//60+o.profile.politics//40 for base,o in
                     [(6,profile['xiangyang']),(2,profile['jiangxia'])])
         self.assertEqual(diplomacy.relation(game.state, 'shu', 'wei'), 50+gains)
         self.assertEqual(treasures.count(game.state, capital.id), before+1)

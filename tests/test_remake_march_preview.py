@@ -33,7 +33,7 @@ def quote_details(row):
 class MarchPreviewTests(unittest.TestCase):
     def test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions(self):
         for faction, source, target, river_days in (
-            ('shu', 'qiao', 'xiapi', 13), ('lubu', 'xiapi', 'qiao', 24),
+            ('shu', 'qiao', 'xiapi', 17), ('lubu', 'xiapi', 'qiao', 30),
         ):
             with self.subTest(source=source, target=target):
                 session = opening('198-03', faction)
@@ -75,7 +75,7 @@ class MarchPreviewTests(unittest.TestCase):
         downstream = preview(early, 'jincheng', 'shuofang')
         self.assertEqual(downstream['status'], 'available')
         self.assertEqual([quote_details(row) for row in downstream['options']],
-            [dict(mode='river', days=17, modes=['river'],
+            [dict(mode='river', days=21, modes=['river'],
                   path=['jincheng', 'shuofang'], route_ids=['jincheng:shuofang:river'])])
         river_id = 'jincheng:shuofang:river'
         segments = downstream['options'][0]['segments']
@@ -96,7 +96,7 @@ class MarchPreviewTests(unittest.TestCase):
                          'The blocked route shows its permitted direction, even when inspecting upstream')
         self.assertEqual(upstream['detour']['kind'], 'transfer')
         self.assertEqual(upstream['detour']['path'], ['shuofang', 'anding', 'jincheng'])
-        self.assertEqual(upstream['detour']['days'], 77)
+        self.assertEqual(upstream['detour']['days'], 65)
         self.assertEqual(upstream['detour']['segments'], [
             dict(mode='land', d=GEOMETRY[route_id]['parts'][0]['d'], route_id=route_id,
                  one_way=False, **{'from': source, 'to': target})
@@ -110,13 +110,13 @@ class MarchPreviewTests(unittest.TestCase):
         self.assertEqual(result['status'], 'no_direct_route')
         self.assertEqual(result['options'], [])
         self.assertEqual(quote_details(result['detour']), dict(kind='staged_attack', via='shuofang',
-            path=['anding', 'shuofang', 'wuyuan'], modes=['land'], days=54))
+            path=['anding', 'shuofang', 'wuyuan'], modes=['land'], days=50))
         self.assertEqual([(row['from'], row['to']) for row in result['detour']['segments']],
                          [('anding', 'shuofang'), ('shuofang', 'wuyuan')])
         exploration = preview(session, 'bohai', 'liaodong')
         self.assertEqual(exploration['status'], 'available')
         self.assertEqual([(item['mode'], item['days']) for item in exploration['options']],
-                         [('sea', 81)])
+                         [('sea', 109)])
         self.assertEqual([row['mode'] for row in exploration['options'][0]['segments']],
                          ['land', 'river', 'river', 'sea', 'sea', 'sea', 'sea', 'river', 'river', 'land'])
 
@@ -143,7 +143,7 @@ class MarchPreviewTests(unittest.TestCase):
         self.assertEqual([(row['reason'], row['via']) for row in result['restrictions']],
                          [('requires_stop', ['julu'])])
         self.assertEqual(result['detour']['path'], ['anping', 'julu', 'zhao'])
-        self.assertEqual(result['detour']['days'], 10)
+        self.assertEqual(result['detour']['days'], 9)
         sections = GEOMETRY['anping:wei:land']['city_sections']
         self.assertEqual([row['d'] for row in result['detour']['segments']],
                          [section['parts'][0]['d'] for section in sections[:2]])
@@ -232,11 +232,11 @@ class MarchPreviewTests(unittest.TestCase):
         response = runtime.dispatch_json('/api/transfer-preview', 'POST', json.dumps(request))
         self.assertEqual(response['status'], 200)
         quote = json.loads(response['body'])
-        self.assertEqual((quote['primary']['days'], quote['primary']['path'][1]), (55, 'guanghan'))
+        self.assertEqual((quote['primary']['days'], quote['primary']['path'][1]), (57, 'guanghan'))
         detour = quote['detour']
         self.assertEqual((detour['days'], detour['path']),
-                         (69, ['shujun', 'qianwei', 'jiangyang', 'bajun', 'fuling', 'badong', 'nanjun']))
-        self.assertEqual(detour['segments'][0]['route_id'], 'shujun:qianwei:river')
+                         (66, ['shujun', 'qianwei', 'jiangyang', 'bajun', 'fuling', 'badong', 'nanjun']))
+        self.assertEqual(detour['segments'][0]['route_id'], 'qianwei:shujun:land')
         self.assertEqual((session.export_save(), session.journal), (before, journal))
         self.assertEqual(runtime.dispatch_json('/api/transfer-preview', 'POST',
             json.dumps(dict(request, revision=session.revision-1)))['status'], 409)
@@ -247,7 +247,18 @@ class MarchPreviewTests(unittest.TestCase):
 
         land = session.preview_transfer(dict(request, route_mode='land'))
         self.assertEqual(land['primary']['modes'], ['land'])
-        self.assertEqual((land['detour']['days'], land['detour']['modes']), (120, ['land']))
+        # The surveyed land-only primary already avoids Guanghan.
+        self.assertEqual(land['primary']['days'], 80)
+        self.assertNotIn('guanghan', land['primary']['path'])
+        self.assertIsNone(land['detour'])
+        saved_grain = state.cities['qianwei'].grain
+        state.cities['qianwei'].grain = 0
+        try:
+            reroute = session.preview_transfer(dict(request, route_mode='land'))['detour']
+            self.assertEqual(reroute['modes'], ['land'])
+            self.assertNotIn('qianwei', reroute['path'])
+        finally:
+            state.cities['qianwei'].grain = saved_grain
 
         source_grain = state.cities['shujun'].grain
         session.command('transfer', dict(data, supply_detour=True), session.revision)

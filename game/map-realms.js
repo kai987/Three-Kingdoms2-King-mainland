@@ -131,6 +131,9 @@
   const point=v=>[x(v),y(v)],round=v=>Math.round(v*8)/8;
   function knots(nodes,rim){
    const result=[point(nodes[0])],last=nodes.length-1;
+   // Full-cell corner rounding can cut a coastal pin out of a tiny island.
+   // Retain the same cell area and shared path, with a much smaller inset.
+   const islet=grid.atlas&&last<=10&&nodes[0]===nodes[last];
    for(let i=1;i<last;i++){
     const v=nodes[i],[cx,cy]=point(v);
     if(rim){
@@ -161,7 +164,7 @@
       const near=coord(nodes[i-1])+coord(nodes[i+1]);
       const mean=radius===1?(near+2*c)/4:
        (coord(nodes[i-2])+4*near+6*c+coord(nodes[i+2]))/16;
-      const cap=step*3/8;
+      const cap=islet?step/16:step*3/8;
       return round(c+Math.max(-cap,Math.min(cap,mean-c)));
      };
      result.push([smooth(x,cx),smooth(y,cy)]);
@@ -381,7 +384,28 @@
   }
   return pixels;
  }
- function worldDistricts(sites,core,lookup,districts){
+ // Apply a dated county join only while the parent still holds that county.
+ // Older saves may lack a donor or have already opened the separate seat.
+ function countyJoins(sites,zones,divisions){
+  const epoch=globalThis.GameMapRegistration.epoch;
+  const codes=new Map(sites.map(([id],i)=>[id,i+1]));
+  for(const [child,parent,dates,donors,runs] of divisions){
+   const code=codes.get(parent);
+   if(!code||codes.has(child)||!dates.includes(epoch))continue;
+   const from=donors.map(id=>codes.get(id));
+   if(from.includes(undefined))continue;
+   // Do not apply a partial correction to an unrecognised custom partition.
+   let valid=true;
+   for(let i=0;i<runs.length&&valid;i+=2){
+    for(let p=runs[i];p<runs[i+1];p++){
+     if(!from.includes(zones[p])){valid=false;break;}
+    }
+   }
+   if(valid)for(let i=0;i<runs.length;i+=2)zones.fill(code,runs[i],runs[i+1]);
+  }
+ }
+
+ function worldDistricts(sites,core,lookup,districts,coreCount,survey){
   const step=2;
   let width=936,height=900;
   let costs=new Uint8Array(lookup.length),zones=new Uint16Array(lookup.length);
@@ -398,20 +422,19 @@
    }
   });
   let grid={width,height,step,costs,atlas:true,exclusive:true};
-  // Correct the surface, not ownership. A legacy save can omit some of the
-  // frontier sites, so never turn an unassigned cell into district terrain.
+  // Surface corrections must never turn an unassigned cell into district terrain.
   const {water=[],dry=[]}=globalThis.GameWorldChart;
-  for(const [runs,cost] of [[water,3],[dry,1]]){
+  for(const [runs,cost] of [[water,3],[dry,1],[survey?.wet??[],3]]){
    for(let j=0;j<runs.length;j+=2){
     for(let p=runs[j];p<runs[j+1];p++)if(costs[p])costs[p]=cost;
    }
   }
   const atlas=globalThis.GameRimDistricts;
   const cut=atlas?sites.findIndex(([id])=>atlas.runs[id]):-1;
-  joinFragments(grid,zones,cut<0?sites:sites.slice(0,cut),core.areas.size);
+  joinFragments(grid,zones,cut<0?sites:sites.slice(0,cut),coreCount);
+  if(survey)countyJoins(sites,zones,survey.divisions);
   if(cut>=0){
-   // Retain the exact old cells. Only new-game districts use the wider
-   // origin. Saved 1–6 maps retain their original index and dimensions.
+   // Translate existing cells without resampling the mainland.
    const pad=old=>{
     const next=new old.constructor(1092*1050);
     for(let y=0;y<height;y++)next.set(old.subarray(y*width,(y+1)*width),(y+150)*1092+156);
@@ -441,43 +464,124 @@
   return {...mesh,areas,grid,zones,provinces,provincePath:provinceLines(mesh.edges,provinces)};
  }
 
+ // Build the dated atlas once, even for the mainland campaign. Use the
+ // same neighbouring districts when joining fragments and smoothing coasts.
+ function campaignAtlas(grid,lookup,extent,records,ids,chart,rim){
+  const regional=globalThis.GameMapGeography.cities;
+  const sites=ids.map(id=>[id,...(records[id]?.[0]??extent.fromBase(regional[id]))]);
+  const survey=sites.map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
+  const zones=partition(grid,survey,surveyHints(grid,survey));
+  joinFragments(grid,zones,survey);
+  for(const id of Object.keys(chart.districts))sites.push([id,...records[id][0]]);
+  if(rim)for(const id of Object.keys(rim.runs))sites.push([id,...extent.project(...rim.sites[id])]);
+  // Dated GIS contours belong to the display atlas. The undated route
+  // compiler continues to use the frozen road and coast survey.
+  const boundaries=globalThis.GameMapAdministration?.survey;
+  const mesh=worldDistricts(sites,{grid,zones},lookup,boundaries?.frontier??chart.districts,ids.length,boundaries);
+  const index=new Map(sites.map(([id],i)=>[id,i]));
+  return {mesh,index,sites};
+ }
+
+ // Expose only playable ids. A shared edge facing an omitted neighbour is
+ // now an outside border, with exactly the curve used by the full atlas.
+ function visibleDistricts({mesh,index},ids){
+  const order=ids.map(id=>index.get(id));
+  const codes=new Uint16Array(index.size+1);
+  order.forEach((n,i)=>{codes[n+1]=i+1;});
+  const edges=[],outer=[];
+  for(const {a,b,d} of mesh.edges){
+   const u=codes[a+1],v=codes[b+1];
+   if(u&&v)edges.push({a:u-1,b:v-1,d});
+   else if(u||v)outer.push({a:(u||v)-1,b:ids.length,d});
+  }
+  for(const {a,d} of mesh.outer)if(codes[a+1])outer.push({a:codes[a+1]-1,b:ids.length,d});
+  const zones=new Uint16Array(mesh.zones.length);
+  for(let p=0;p<zones.length;p++)zones[p]=codes[mesh.zones[p]];
+  const provinces=order.map(i=>mesh.provinces[i]);
+  const colours=districtColours(mesh);
+  return {grid:mesh.grid,zones,edges,outer,provinces,provincePath:provinceLines(edges,provinces),
+   paths:order.map(i=>mesh.paths[i]),areas:new Map(ids.map(id=>[id,mesh.areas.get(id)])),
+   colours:order.map(i=>colours[i])};
+ }
+
+ function projectedDistricts(mesh,survey,convert,projectAnchor){
+  const edge=e=>({...e,d:convert(e.d)});
+  return {...mesh,survey,projectAnchor,provincePath:convert(mesh.provincePath),paths:mesh.paths.map(convert),
+   edges:mesh.edges.map(edge),outer:mesh.outer.map(edge)};
+ }
+
+ function campaignView(entry,ids,extent,wide){
+  const same=sites=>sites?.length===ids.length&&ids.every((id,i)=>sites[i][0]===id);
+  // Switching to the complete atlas must not evict the mainland view.
+  if(wide&&same(entry.sites))return entry.mesh;
+  if(!same(entry.visible)){
+   entry.view=visibleDistricts(entry,ids);
+   entry.visible=ids.map(id=>entry.sites[entry.index.get(id)]);
+   entry.local=null;
+  }
+  if(wide)return entry.view;
+  // The regional camera changes coordinates only. Land area and label
+  // placement still use the atlas grid. Its curves use absolute M/L/Q.
+  if(!entry.local){
+   const local=xy=>extent.equalArea(...extent.inverse(xy)).map(n=>+n.toFixed(3));
+   const convert=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(_,x,y)=>local([+x,+y]).join(' '));
+   entry.local=projectedDistricts(entry.view,entry.visible,convert,local);
+  }
+  return entry.local;
+ }
+
  function geography(relief){
   // Keep only the three most recent immutable partitions. The cost raster,
   // projection and district tables are static assets, unlike live ownership.
   const meshes=new Map();
-  let grid,lookup,projection,chart,rim,admin;
+  function cached(key,build){
+   let entry=meshes.get(key);
+   if(entry)meshes.delete(key);
+   else{
+    entry=build();
+    if(meshes.size>=3)meshes.delete(meshes.keys().next().value);
+   }
+   meshes.set(key,entry);
+   return entry;
+  }
+  let grid,lookup,projection,chart,rim,admin,gis;
   return (sites,world)=>{
    const extent=world.projection==='eqc'&&globalThis.GameMapExtent;
    grid??=unpack(relief);
    if(!extent&&(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step))return null;
-   // Only changes to the ordered campaign sites invalidate the partition.
-   // The view can reshape its outlines but cannot add land to a district.
-   // Frontier seats are appended, outside the regional relief raster. They
-   // must never reseed or change the original administrative partition.
-   const districts=extent&&globalThis.GameWorldChart?.districts;
+   if(projection!==globalThis.GameMapExtent||chart!==globalThis.GameWorldChart||rim!==globalThis.GameRimDistricts||
+      admin!==globalThis.GameMapAdministration||gis!==globalThis.GameGISData){
+    meshes.clear();lookup=null;projection=globalThis.GameMapExtent;chart=globalThis.GameWorldChart;
+    rim=globalThis.GameRimDistricts;admin=globalThis.GameMapAdministration;gis=globalThis.GameGISData;
+   }
+   const epoch=globalThis.GameMapRegistration?.epoch;
+   const records=globalThis.GameGIS&&gis?.dates[epoch]?.sites;
+   // Survey coordinates are immutable within an opening. New mainland
+   // seats invalidate the partition. Visibility and ownership do not.
+   if(records&&chart?.districts){
+    const ids=sites.map(([id])=>id);
+    const core=ids.filter(id=>!chart.districts[id]&&!rim?.runs[id]);
+    const key=JSON.stringify([epoch,core]);
+    const entry=cached(key,()=>{
+     lookup??=worldLookup(grid,projection);
+     return campaignAtlas(grid,lookup,projection,records,core,chart,rim);
+    });
+    return campaignView(entry,ids,projection,extent);
+   }
+   // Standalone terrain tools and undated legacy maps have no GIS survey.
+   const districts=extent&&chart?.districts;
    const cut=districts?sites.findIndex(([id])=>districts[id]):-1;
    const coreSites=cut<0?sites:sites.slice(0,cut);
    const regional=globalThis.GameMapRegistration?.regional??globalThis.GameMapGeography?.cities;
    const survey=extent?coreSites.map(([id])=>[id,...regional[id]]):coreSites;
-   if(projection!==globalThis.GameMapExtent||chart!==globalThis.GameWorldChart||rim!==globalThis.GameRimDistricts||
-      admin!==globalThis.GameMapAdministration){
-    meshes.clear();lookup=null;projection=globalThis.GameMapExtent;chart=globalThis.GameWorldChart;
-    rim=globalThis.GameRimDistricts;admin=globalThis.GameMapAdministration;
-   }
-   const signature=JSON.stringify(survey);
-   let entry=meshes.get(signature);
-   if(entry){
-    meshes.delete(signature);
-   }else{
+   const entry=cached(JSON.stringify(survey),()=>{
     const zones=partition(grid,survey,surveyHints(grid,survey));
     if(grid.cellKm2)joinFragments(grid,zones,survey);
     const mesh=grid.cellKm2?districtTrace(grid,zones,survey.length):trace(grid,zones,survey.length);
     const provinces=survey.map(([id])=>admin?.provinces[id]);
-    entry={core:{...mesh,zones,grid,areas:landAreas(grid,zones,survey),provinces,
+    return {core:{...mesh,zones,grid,areas:landAreas(grid,zones,survey),provinces,
      provincePath:provinceLines(mesh.edges,provinces)}};
-    if(meshes.size>=3)meshes.delete(meshes.keys().next().value);
-   }
-   meshes.set(signature,entry);
+   });
    const {core}=entry;
    if(!extent)return core;
    if(cut>=0){
@@ -486,16 +590,12 @@
     const extra=JSON.stringify(sites.slice(cut));
     if(entry.extra!==extra){
      lookup??=worldLookup(grid,extent);
-     entry.expanded=worldDistricts(sites,core,lookup,districts);
+     entry.expanded=worldDistricts(sites,core,lookup,districts,cut);
      entry.extra=extra;
     }
     return entry.expanded;
    }
-   if(!entry.wide){
-    const project=edge=>({...edge,d:extent.convert(edge.d)});
-    entry.wide={...core,survey,provincePath:extent.convert(core.provincePath),paths:core.paths.map(extent.convert),
-     edges:core.edges.map(project),outer:core.outer.map(project)};
-   }
+   entry.wide??=projectedDistricts(core,survey,extent.convert,extent.fromBase);
    return entry.wide;
   };
  }
@@ -608,7 +708,8 @@
 
  // Use shared edges rather than ownership. Even two districts of one
  // faction need distinct tints. Start with the most constrained districts.
- function districtColours({paths,edges}){
+ function districtColours({paths,edges,colours:fixed}){
+  if(fixed)return fixed;
   const palette=['#ffae72','#59c6cc','#ed879b','#a1d184','#bba0ed','#f6d267','#80afea','#e093c4'];
   const neighbours=paths.map(()=>[]),colours=[];
   for(const {a,b} of edges){neighbours[a].push(b);neighbours[b].push(a);}
@@ -648,7 +749,7 @@
    if(mesh!==shape||domain!==ownership){
     anchors=titleSites(shape,shape.survey??sites,owners);
     if(shape.survey)anchors=anchors.map(a=>{
-     const [x,y]=globalThis.GameMapExtent.fromBase([a.x,a.y]);
+     const [x,y]=shape.projectAnchor([a.x,a.y]);
      return {...a,x,y};
     });
     domain=ownership;

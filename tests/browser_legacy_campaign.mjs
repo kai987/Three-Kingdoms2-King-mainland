@@ -3,7 +3,7 @@
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 
-export async function loadLegacyCampaign(page,changes={},seat=null){
+export async function loadLegacyCampaign(page,changes={},seat=null,{compiledRoads=false}={}){
  const scenario=await page.locator('#scenario').inputValue();
  const faction=seat??await page.locator('input[name=faction]:checked').inputValue();
  const rules={
@@ -23,6 +23,9 @@ export async function loadLegacyCampaign(page,changes={},seat=null){
 from pathlib import Path
 sys.path.insert(0,'source')
 from remake.session import CampaignSession
+if ${compiledRoads?'True':'False'}:
+    sys.path.insert(0,'tests')
+    from campaign_fixtures import CompiledRoadSession as CampaignSession
 payload=json.load(sys.stdin)
 path=Path('game/data/campaigns')/(payload['scenario'].removeprefix('mainland')+'.json')
 session=CampaignSession([path],record_journal=False)

@@ -8,9 +8,29 @@ from unittest.mock import patch
 
 from remake.campaign import Campaign, Catalog
 from remake import officer_relations, city_development, battle_supply, battle_grid, civil_staff, grain_units, capital_openings, city_economy
-from remake.officers import appearance_values
+from remake.officers import OfficerProfile, appearance_values
+from remake.session import CampaignSession
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class CompiledRoadSession(CampaignSession):
+    """Replay historical pre-survey itineraries with their compiled distances."""
+    def surveyed_catalog(self, base):
+        return base
+
+
+def compiled_abilities(catalog):
+    """Pin serialized input profiles for frozen pre-5.46 save digests."""
+    changed = set()
+    for ident, person in catalog.by_id.items():
+        original = OfficerProfile(**person['profile'])
+        if original != catalog.profiles[ident]:
+            changed.add(person['name'])
+            catalog.profiles[ident] = original
+    if not changed <= {'诸葛亮', '吕布'}:
+        raise AssertionError(f'Unexpected historical ability corrections: {changed}')
+    return changed
 
 
 @contextmanager

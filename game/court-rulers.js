@@ -66,7 +66,7 @@ globalThis.CourtRulers=Object.freeze({
   "san14-candidate-0263": 408,
   "san14-candidate-0945": 410,
   "san14-candidate-0845": 408,
-  "san14-candidate-0501": 408,
+  "san14-candidate-0501": 1254,
   "san14-candidate-0262": 410,
   "historical-goguryeo-dongcheon": 408,
   "san14-candidate-0529": 408,

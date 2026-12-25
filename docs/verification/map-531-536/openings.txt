@@ -1,0 +1,33 @@
+campaigns/184-02.json 198 restore ok
+campaigns/188-06.json 199 restore ok
+campaigns/190-01.json 199 restore ok
+campaigns/191-10.json 199 restore ok
+campaigns/194-06.json 201 restore ok
+campaigns/196-06.json 204 restore ok
+campaigns/197-07.json 205 restore ok
+campaigns/198-03.json 204 restore ok
+campaigns/200-01.json 206 restore ok
+campaigns/201-05.json 207 restore ok
+campaigns/202-06.json 206 restore ok
+campaigns/207-09.json 207 restore ok
+campaigns/208-10.json 210 restore ok
+turn 2 navy calls 1
+patrol wedge board
+campaigns/209-06.json 210 restore ok
+campaigns/210-11.json 210 restore ok
+campaigns/211-07-tongguan.json 210 restore ok
+campaigns/212-06.json 210 restore ok
+campaigns/212-12.json 210 restore ok
+campaigns/215-08.json 213 restore ok
+campaigns/217-07.json 213 restore ok
+campaigns/219-07.json 214 restore ok
+campaigns/221-07.json 217 restore ok
+campaigns/225-07.json 218 restore ok
+campaigns/227-02.json 218 restore ok
+campaigns/234-02.json 218 restore ok
+campaigns/235-01.json 218 restore ok
+campaigns/238-01.json 218 restore ok
+campaigns/249-01.json 219 restore ok
+campaigns/263-05.json 222 restore ok
+supplements/279-11.json 227 restore ok
+30 6310

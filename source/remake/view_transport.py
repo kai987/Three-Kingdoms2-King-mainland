@@ -18,7 +18,7 @@ STATIC_FIELDS = frozenset(('world_pack', 'full_world', 'title', 'links', 'calend
     'scenario_id', 'faction_colors', 'sea_routes', 'travel_hazards',
     'added_city_ids', 'regional_roads', 'river_routes', 'city_label_offsets', 'city_history', 'scenarios',
     'travel_rules', 'coastal_city_ids'))
-PERSON_STATE = frozenset(('year_state', 'faction', 'alive', 'location', 'intellect', 'study_gain', 'prisoner', 'retirement_reason'))
+PERSON_STATE = frozenset(('year_state', 'faction', 'alive', 'location', 'intellect', 'politics', 'study_gain', 'prisoner', 'retirement_reason'))
 
 
 _encoding = ContextVar('encoding_view_under_session_lock', default=False)

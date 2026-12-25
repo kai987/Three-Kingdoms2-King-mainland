@@ -3,6 +3,7 @@
  * loader. All gameplay mutations below use visible UI controls, never injected
  * campaign state or a replacement damage/RNG implementation.
  */
+import {useNativeAtlas,selectBattleCell as cell} from './browser_battle_canvas.mjs';
 import {test,expect} from '../tools/browser-tests/node_modules/@playwright/test/index.mjs';
 import {execFileSync} from 'node:child_process';
 import {writeFile} from 'node:fs/promises';
@@ -102,12 +103,6 @@ async function control(page,id){
 async function locale(page,value){
  const menu=page.locator('#utility-menu');if(await menu.getAttribute('open')===null)await menu.locator('summary').click();
  await page.locator('#language').selectOption(value);await menu.locator('summary').click();
-}
-async function cell(page,point,touch){
- const canvas=page.locator('[data-battle-canvas]');await canvas.scrollIntoViewIfNeeded();
- const box=await canvas.boundingBox();expect(box).toBeTruthy();
- const position={x:(point.x*16+8)*box.width/496,y:(point.y*16+8)*box.height/384};
- if(touch)await canvas.tap({position});else await canvas.click({position});
 }
 async function animation(page,{withView=true}={}){
  await expect.poll(()=>page.evaluate(()=>!document.body.classList.contains('busy')||!!document.querySelector('[data-battle-skip]:not([hidden])')),{timeout:90_000}).toBe(true);
@@ -299,6 +294,7 @@ async function busySoldierToolbarReplay(page,testInfo,value,expected){
 }
 
 async function attackCycleEvidence(page,testInfo,kind='attack-cycles'){
+ await useNativeAtlas(page);
  const value=fixture(kind);
  // Install before a fresh boot because the renderer captures RAF at creation.
  // Each imported fixture has its own presentation clock and real Worker.
@@ -393,6 +389,7 @@ async function attackCycleEvidence(page,testInfo,kind='attack-cycles'){
 }
 
 test('field soldier formations expose ten hundred-person teams and replay actual individual orders without extra damage',async({page},testInfo)=>{
+ await useNativeAtlas(page);
  const macro=fixture('field'),contact=fixture('contact'),touch=testInfo.project.name==='touch-chromium',proof=[];
  await page.clock.install();await opening(page);await load(page,macro.save);
  const scene=page.locator('[data-battle-scene]');await expect(scene).toHaveAttribute('data-battle-scene-mode','tactical');
@@ -792,6 +789,7 @@ test('manual deployment places sequentially in native zones with zero-cost check
  const [attacker,defender,last]=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B',new URL('./browser_manual_deployment_fixture.py',import.meta.url).pathname],{encoding:'utf8',maxBuffer:16*1024*1024,timeout:90_000})),proof=[];
  const domain=value=>{const state=structuredClone(value.state);delete state.battle.extended.placement;delete state.battle.extended.tactical.positions;return state;};
  await load(page,attacker.save,'real-arrival-attacker-placement.json');const before=await read(page);
+ await expect(page.locator('[data-battle-scene]')).toHaveAttribute('data-tactical-marker-style','warfield');
  await expect(page.locator('[data-placement-progress]')).toHaveAttribute('data-placement-progress','0');await expect(page.locator('[data-placement-total]')).toHaveAttribute('data-placement-total','3');
  await expect(page.locator('#attack')).toHaveCount(0);await expect(page.locator('#battle-wait')).toHaveCount(0);expect(before.view.catalog.battle_tactical.can_end).toBe(false);
  expect(Object.keys(before.save.state.battle.extended.tactical.positions).sort()).toEqual(attacker.position_ids);expect(Object.values(before.view.catalog.battle_tactical.actors).every(a=>!a.can_act)).toBe(true);

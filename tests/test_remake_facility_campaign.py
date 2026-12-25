@@ -248,7 +248,7 @@ class FacilityCampaignTests(unittest.TestCase):
 
     def test_generated_student_retains_base_identity_through_learning_and_save(self):
         catalog=staff_catalog()
-        for seed, can_study in ((2027, True), (2026, False)):
+        for seed in (2027, 2026):
             with self.subTest(seed=seed):
                 game=Campaign(catalog)
                 self.cmd(game,'new',faction='shu',seed=seed)
@@ -258,13 +258,10 @@ class FacilityCampaignTests(unittest.TestCase):
                 game.state.extension['facilities']['cities'][city]['town']=2
                 base=deepcopy(game.state.extension['civil_staff']['people'][ident]['profile'])
                 before=game.state.officers[ident].profile.intellect
-                if can_study:
-                    self.cmd(game,'study_officer',city=city,actor=ident,officer=ident)
-                    self.assertGreater(game.state.officers[ident].profile.intellect,before)
-                else:
-                    self.assertGreaterEqual(before,facilities.RULES['study_cap'])
-                    self.fails(game,'study_officer',city=city,actor=ident,officer=ident)
-                    self.assertEqual(game.state.officers[ident].profile.intellect,before)
+                self.assertIn(before, range(60, 80))
+                self.cmd(game,'study_officer',city=city,actor=ident,officer=ident)
+                self.assertGreater(game.state.officers[ident].profile.intellect,before)
+                self.assertEqual(game.state.officers[ident].profile.politics, base['politics'])
                 self.assertEqual(game.state.extension['civil_staff']['people'][ident]['profile'],base)
                 self.assertNotIn(ident,game.catalog.by_id)
                 restored=self.restore(game)

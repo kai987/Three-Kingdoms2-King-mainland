@@ -1,0 +1,6 @@
+projected centres 1767 valid layouts 335
+{"samples":[{"rebuildMs":106.42500001192093,"reuseMs":62.875},{"reuseMs":26.100000023841858,"rebuildMs":60.650000005960464},{"rebuildMs":53.80000001192093,"reuseMs":28.099999994039536}],"backend":"webgl2","builds":1,"pixel":[125,118,18,255],"fallback":"canvas2d"}
+battle fit: full tactical/close-up aspects, fractional sizing,4x cap, wide roster, mobile collapse and idempotent observer passed
+siege UI: four native formations, fixed fortified layout, group drafts, keyboard/native-control guards, exact commands, bilingual text, escaped names and no speculative state/RNG writes passed
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed

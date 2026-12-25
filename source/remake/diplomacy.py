@@ -301,7 +301,7 @@ def command_options(game, state, owner, *, hostile=None, council=None):
     travelling = game._march_ids(state)
     for city in own:
         envoys = [dict(id=o.runtime_id, name=game.person_name(state, o.runtime_id),
-                       intellect=o.profile.intellect, virtue=o.profile.virtue)
+                       intellect=o.profile.intellect, politics=o.profile.politics, virtue=o.profile.virtue)
                   for o in _envoys(state, city, travelling)]
         if envoys:
             limits = {key: min(limit, treasures.count(state, city.id) if key=='treasure' else getattr(city, key))
@@ -332,6 +332,13 @@ def command_options(game, state, owner, *, hostile=None, council=None):
     if modern(state) and owner == state.player:
         from . import diplomacy_envoys
         result.update(version=CURRENT, envoys=diplomacy_envoys.view(game, state, owner))
+        # Share forecasts across targets with equal relations. Avoid an officer × faction matrix.
+        scores = sorted({row['score'] for row in result['targets']})
+        for city in result['cities']:
+            for envoy in city['envoys']:
+                i, v, p = envoy['intellect'], envoy['virtue'], envoy['politics']
+                envoy['chances'] = {str(s): dict(goodwill=gift_chance(state, s, i, v, p),
+                                                alliance=alliance_chance(s, i, v, p)) for s in scores}
         strength = military_strengths(state) if any(row['score'] == 0 for row in result['targets']) else {}
         for target in result['targets']:
             score = target['score']
@@ -385,16 +392,24 @@ def gift_minimum(resource, multiplier, score, state):
     return gift_limits(resource, state=state)[1] * multiplier if modern(state) and score < 30 else 1
 
 
-def gift_chance(state, score, intellect, virtue):
-    return min(100, (intellect + virtue) / 2) if modern(state) and 0 < score < 30 else 100
+def alliance_chance(score, intellect, virtue, politics):
+    if score < NORMAL:
+        return 0
+    return min(100, 14 + (score - NORMAL) // 2 + (intellect + virtue + 2 * politics) // 5)
 
 
-def gift_gain(resource, amount, intellect, virtue, *, state=None, multiplier=1, hostile=False):
+def gift_chance(state, score, intellect, virtue, politics):
+    if not modern(state):
+        return 100
+    return min(100, 34 + score // 3 + (intellect + virtue + 2 * politics) // 8)
+
+
+def gift_gain(resource, amount, intellect, virtue, *, state=None, multiplier=1, hostile=False, politics=0):
     current = modern(state)
     blocks = amount // (gift_limits(resource, state=state)[1] * multiplier)
     weight = blocks * (3 if resource == 'treasure' else 1)
     unit = 2 if current and not hostile else 1
-    return min(50 if current else 25, unit * max(1, weight) + (intellect + virtue) // 60)
+    return min(50 if current else 25, unit * max(1, weight) + (intellect + virtue) // 60 + (politics // 40 if current else 0))
 
 
 def can_recover(score, intellect, virtue, *, state=None):
@@ -660,7 +675,13 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
         duration = payload['duration']
         if type(duration) is not int or not 1 <= duration <= MAX_TURNS:
             raise GameError('同盟期限須介於1與72旬之間。')
-        _pool(state)['treaties'][_pair(owner, target)] = state.turn + duration
+        if current:
+            profile = envoy.profile
+            chance = alliance_chance(score, profile.intellect, profile.virtue, profile.politics)
+            success = chance == 100 or state.rng.next() % 100 < chance
+        # Keep the proposed duration in the receipt even on refusal.
+        if success:
+            _pool(state)['treaties'][_pair(owner, target)] = state.turn + duration
     elif action == 'return_captives':
         success, person = _return_prisoner(game, state, owner, target, envoy, own, score + (5 if intercede else 0), payload)
     elif action == 'request_attack':

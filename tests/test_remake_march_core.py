@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, Catalog, canonical, digest
 from remake import civil_staff, diplomacy, domestic, historical_campaigns, starting_garrisons, treasures
 from remake.errors import GameError
+from campaign_fixtures import compiled_abilities
 from remake.march_core import CoreUnavailable, config_for, invoke, using_backend
 from remake.route_hazards import allocate_survivors, evaluate_leg, route_allowed
 from remake.travel import TravelCampaign
@@ -63,6 +64,12 @@ def campaign_fixture(case):
         path=Path(tmp)/'march-fixture.json'
         path.write_text(json.dumps(data,ensure_ascii=False))
         catalog=Catalog(path)
+    # This frozen 115-city corpus predates uncapped SAN14 stats. Use the
+    # signed profiles as written, including their original basis strings.
+    # The natural campaign and the migration tests use the current loader.
+    changed = compiled_abilities(catalog)
+    if changed != {'诸葛亮', '吕布'}:
+        raise AssertionError(f'Unexpected historical ability corrections: {changed}')
     game = HeadlessCampaign(catalog)
     # Pin the opening assumptions used to record these full-state hashes.
     # The natural campaign replay exercises the current opening rules.

@@ -1102,7 +1102,7 @@ class TravelCampaign:
                 state.phase = 'arrivals'
         state.phase = 'city'
 
-    def _resolve_ai_battle(self, state):
+    def _resolve_ai_battle(self, state, *, settle=True):
         """Both sides use real actions/effects, with a bounded number of turns."""
         from .campaign_expansion import TACTICS
         from .difficulty import get_settings
@@ -1129,7 +1129,7 @@ class TravelCampaign:
                 raise GameError('戰術AI沒有可執行的行動。')
         if state.phase=='battle':
             raise GameError('戰術AI超出三十日的合法行動上限。')
-        self._expanded_settle(state,{'battle_id':battle['id']})
+        if settle:self._expanded_settle(state,{'battle_id':battle['id']})
 
     def _travel_view(self, state):
         from .march_core import enabled, invoke, state_input

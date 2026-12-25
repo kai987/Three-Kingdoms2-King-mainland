@@ -1,0 +1,9 @@
+test_crews_on_both_sides_and_breach (test_remake_company_orders.CompanyTests.test_crews_on_both_sides_and_breach) ... ok
+test_legal_context_and_round_trip (test_remake_company_orders.CompanyTests.test_legal_context_and_round_trip) ... ok
+test_range_screen_pursuit_and_brace (test_remake_company_orders.CompanyTests.test_range_screen_pursuit_and_brace) ... ok
+test_unavailable_crews_do_not_work_and_stale_orders_fail (test_remake_company_orders.CompanyTests.test_unavailable_crews_do_not_work_and_stale_orders_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 159.855s
+
+OK

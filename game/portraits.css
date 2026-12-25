@@ -14,6 +14,18 @@
 .person-profile-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:16px;min-width:0}
 .person-profile-summary{min-width:0;flex:1}
 .person-profile-summary p:last-child{margin-bottom:0}
+.person-abilities{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 12px;padding:9px 0;
+ border-block:1px solid #94652e;background:#a5732114;text-align:center
+}
+.person-abilities>div+div{border-inline-start:1px solid #94652e63}
+.person-abilities dt{font-size:16px;line-height:1.4}
+.person-abilities dd{margin:2px 0 0;font-size:25px;line-height:1.25;color:#183d32;font-variant-numeric:tabular-nums}
+.person-abilities sup{font-size:14px}
+@media(max-width:600px){
+ .person-profile-head .person-profile-summary{flex-basis:min(100%,18rem)}
+ .person-abilities dd{font-size:21px}
+}
 .person-biography{border-top:1px solid currentColor;border-bottom:1px solid currentColor;padding:12px 0;margin-bottom:16px}
 .person-biography h3{margin:0 0 6px}
 .person-biography p{margin:0 0 6px}
@@ -175,6 +187,7 @@ img[data-face-crop="s480"]{--face-half:24%;--face-zoom:2.0833333333}
 img[data-face-crop="s510"]{--face-half:25.5%;--face-zoom:1.9607843137}
 img[data-face-crop="s530"]{--face-half:26.5%;--face-zoom:1.8867924528}
 img[data-face-crop="s540"]{--face-half:27%;--face-zoom:1.8518518519}
+img[data-face-crop="s548"]{--face-half:27.4%;--face-zoom:1.8248175182}
 img[data-face-crop="s550"]{--face-half:27.5%;--face-zoom:1.8181818182}
 img[data-face-crop="s560"]{--face-half:28%;--face-zoom:1.7857142857}
 img[data-face-crop="s570"]{--face-half:28.5%;--face-zoom:1.7543859649}

@@ -122,7 +122,7 @@ def leg_parts(leg, rules=None, *, locations=False):
     plain_speed = rules.get('speeds', {}).get('plain', 30)
     authored = leg.get('id', '').rsplit(':', 3)[-3:-1]
     reverse = authored == [leg.get('to'), leg.get('from')]
-    land = leg.get('land_access_days', ceil(leg.get('land_km', 0) / plain_speed))
+    land = leg.get('land_access_days', ceil((leg.get('land_km', 0) + leg.get('altitude_km', 0)) / plain_speed))
     land += leg.get('bridge_days', 0)
     embark = leg.get('embark_days', rules.get('embark_days', 2)) + leg.get('transfer_days', 0)
     if leg['mode'] == 'river':
