@@ -27,7 +27,7 @@ from .travel import TravelCampaign, reading_marches
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
 from . import road_disasters
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
-from . import field_ambush, army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
+from . import battle_survey, field_ambush, army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
 from .city_economy import frontier_maintenance
 from .starting_garrisons import resolve as resolve_opening_garrisons
 from .difficulty import DIFFICULTIES, catalog_choices, get_settings
@@ -681,6 +681,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
                     if public_granary.FIELD in payload:
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
+                    if battle_survey.RULE in payload:
+                        version=payload[battle_survey.RULE]
+                        if type(version) is not int or version!=battle_survey.VERSION:
+                            raise GameError('操作参数无效。')
+                        candidate.extension[battle_survey.RULE]=version
                     if field_ambush.FIELD in payload:
                         field_ambush.configure(candidate, payload[field_ambush.FIELD])
                     if logistics_strategy.FIELD in payload:
@@ -1382,6 +1387,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         node_refill.validate(state)
         node_wait.validate(state)
         monsoon_cargo.validate(state)
+        if battle_survey.RULE in state.extension and (not battle_survey.enabled(state)
+                or type(state.extension[battle_survey.RULE]) is not int):
+            raise ValueError('Invalid battle rules')
         field_ambush.validate_version(state)
         monsoon_followup.validate(state)
         grain_timing.validate(state)

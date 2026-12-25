@@ -109,6 +109,14 @@ def plan(catalog,battle,field,side,*,occupied=()):
     zone=battle_deployment.placement_zone(catalog,battle,field,side)
     allowed={(p['x'],p['y'])for p in zone['cells']}
     record=battle['extended']['deployment']
+    if record['policy']=='survey':
+        binding=family_for(battle['attacker' if side=='attackers' else 'defender'])
+        cells=[p for p in zone['defaults'] if (p['x'],p['y']) not in taken]
+        _require(len(cells)>=len(units),'Insufficient survey deployment cells')
+        order=[str(u['id']) for u in units]
+        return dict(binding=binding,order=order,positions=dict(zip(order,cells)),repairs=[],
+                    profile=binding['family']+(3 if side=='attackers' else 0),
+                    groups=[0]*len(order),intended=dict(zip(order,cells)))
     native=battle_deployment._library()[0][record['target_map']]['sides'][side]['zones'][record['attacker_zone' if side=='attackers' else 'defender_zone']]
     profiles,offsets=_library()
     binding=family_for(battle['attacker' if side=='attackers' else 'defender'])

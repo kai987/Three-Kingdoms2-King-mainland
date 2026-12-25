@@ -90,7 +90,7 @@
   const a=s.units.find(u=>u.id===s.duel.actor),t=s.units.find(u=>u.id===s.duel.target);return !!a&&!!t&&a.side!==t.side;
  }
  function validMovement(move){
-  if(!move||Array.isArray(move)||Object.keys(move).sort().join(',')!=='cost,map_id,path'||!bounded(move.cost,60)||move.cost<1||!/^original-[0-2][0-9]$/.test(move.map_id||'')||!Array.isArray(move.path)||move.path.length<2||move.path.length>61||move.cost<move.path.length-1)return false;
+  if(!move||Array.isArray(move)||Object.keys(move).sort().join(',')!=='cost,map_id,path'||!bounded(move.cost,60)||move.cost<1||!/^(?:original-[0-2][0-9]|gis-[0-9]{1,4})$/.test(move.map_id||'')||!Array.isArray(move.path)||move.path.length<2||move.path.length>61||move.cost<move.path.length-1)return false;
   const seen=new Set();
   return move.path.every((point,index)=>{
    if(!cell(point)||Object.keys(point).sort().join(',')!=='x,y')return false;
@@ -106,7 +106,7 @@
  }
  function validSiege(scene){
   const siege=scene?.siege;
-  return scene?.kind==='attack'&&scene.effect==='siege'&&!!siege&&!Array.isArray(siege)&&Object.keys(siege).sort().join(',')==='cell,fort,map_id'&&reference(siege.fort)&&[scene.actor,scene.target].includes(siege.fort)&&/^original-[0-2][0-9]$/.test(siege.map_id||'')&&cell(siege.cell)&&Object.keys(siege.cell).sort().join(',')==='x,y';
+  return scene?.kind==='attack'&&scene.effect==='siege'&&!!siege&&!Array.isArray(siege)&&Object.keys(siege).sort().join(',')==='cell,fort,map_id'&&reference(siege.fort)&&[scene.actor,scene.target].includes(siege.fort)&&/^(?:original-[0-2][0-9]|gis-[0-9]{1,4})$/.test(siege.map_id||'')&&cell(siege.cell)&&Object.keys(siege.cell).sort().join(',')==='x,y';
  }
  function validSoldiers(row){
   if(!row||row.schema!=='tk2-siege-v1'||!reference(row.actor)||!reference(row.target)||!['field','siege'].includes(row.mode||'siege')||!Array.isArray(row.units)||row.units.length>22||row.units.length<2||!Array.isArray(row.events??[])||(row.events??[]).length>44)return false;
@@ -366,12 +366,91 @@
    if(image){blit(image,0,0,256,160);return image;}
    rectangle(0,0,256,160,kind==='water'?'#1850db':'#fff0b0');return null;
   }
+  // Rasterise only the displayed GIS sheet, at the native 4x backing scale.
+  // No hit testing or movement cost is inferred from the painting.
+  let landscape;
+  function surveyField(saved,record){
+   const survey=record?.survey;
+   if(!survey||survey.tiles?.length!==589||!cell(record.camp))return null;
+   if(landscape?.field.id===saved.map_id)return landscape;
+   const sheet=doc.createElement('canvas'),s=4;
+   sheet.width=FIELD_WIDTH*s;sheet.height=FIELD_HEIGHT*s;
+   const g=sheet.getContext('2d');g.scale(s,s);
+   const [grass,light,wood,rock]=({
+    steppe:['#a5ac65','#d0c982','#44634a','#817464'],
+    dry:['#c8ab72','#e8cf90','#677346','#955f42'],
+    south:['#8da649','#c7cc69','#1e543b','#7a7963'],
+    central:['#a3b664','#d9d482','#285e40','#80745a']
+   })[survey.climate];
+   let seed=Number(saved.map_id.slice(4))+17;
+   const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+   function path(points,colour,w){
+    g.beginPath();g.moveTo(...points[0]);for(const p of points.slice(1))g.lineTo(...p);
+    if(w){g.strokeStyle=colour;g.lineWidth=w;g.stroke();}
+    else{g.fillStyle=colour;g.fill();}
+   }
+   const roads=new Set(survey.roads),bridges=new Set(survey.crossings);
+   const center=i=>[i%31*16+8,Math.floor(i/31)*16+8];
+   const tile=i=>bridges.has(i)?'3':survey.tiles[i];
+   g.fillStyle=grass;g.fillRect(0,0,FIELD_WIDTH,FIELD_HEIGHT);
+   g.lineCap='round';g.lineJoin='round';
+   for(let i=0;i<589;i++){
+    const [x,y]=center(i),t=tile(i);
+    g.fillStyle=t==='1'?'#c5a967':t==='4'?rock:t==='0'?wood:light;
+    g.globalAlpha=.18+rand()*.13;g.beginPath();g.ellipse(x,y,13,10,0,0,7);g.fill();g.globalAlpha=1;
+    for(let j=0;j<15;j++){
+     g.fillStyle=j%2?'#34451a30':'#fcf1ae62';g.fillRect(x+rand()*16-8,y+rand()*16-8,1+rand()*2,.6);
+    }
+   }
+   for(const [size,colour] of [[11,'#8a7846'],[10,'#edd08a'],[9,'#508a85'],[8.4,'#20687c']]){
+    for(let i=0;i<589;i++)if(tile(i)==='3'){
+     const [x,y]=center(i);
+     g.beginPath();g.fillStyle=colour;g.roundRect(x-size,y-size,size*2,size*2,4);g.fill();
+     for(const j of [i+1,i+31])if(tile(j)==='3'&&(j!==i+1||i%31!==30))path([[x,y],center(j)],colour,size*2);
+    }
+   }
+   for(let i=0;i<589;i++){
+    const [x,y]=center(i),t=tile(i);
+    if(t==='3')for(let j=0;j<4;j++){
+     const u=x+rand()*12-7,v=y+rand()*14-7;
+     path([[u,v],[u+2,v+.4],[u+4,v-.2]],j%2?'#79c7c6':'#3b989f',.55);
+    }
+    if(t==='4'){
+     const h=6+rand()*5;
+     path([[x-10,y+7],[x-3,y-h+3],[x+1,y-h],[x+11,y+7]],rock);
+     path([[x+1,y-h],[x+11,y+7],[x+2,y+5],[x-1,y-1]],'#493e39');
+     path([[x-9,y+6],[x+1,y-h],[x-2,y+1],[x-3,y-1]],'#ddbd84');
+     path([[x+4,y-3],[x+6,y+4],[x+9,y+6]],'#a69473');
+    }
+    if(t==='0')for(let j=0;j<7;j++){
+     const u=x+rand()*13-6,v=y+j*2-5;
+     g.fillStyle='#453d27';g.fillRect(u-.6,v-3,1,4);
+     for(const [dy,c] of [[0,wood],[-2,'#5a863e'],[-4,'#9fab43']]){
+      g.fillStyle=c;g.beginPath();g.ellipse(u+dy*.24,v+dy-2,4+dy*.42,3+dy*.36,0,0,7);g.fill();
+     }
+    }
+   }
+   for(const [w,c] of [[5,'#695135'],[3.2,'#efcd8a']])for(const i of roads){
+    for(const j of [i+1,i+31,i+30,i+32]){
+     if(!roads.has(j)||Math.abs(j%31-i%31)>1)continue;
+     if((j===i+30||j===i+32)&&(roads.has(i+31)||roads.has(j-31)))continue;
+     path([center(i),center(j)],bridges.has(i)||bridges.has(j)?(w===5?'#473425':'#bc8045'):c,w);
+    }
+   }
+   for(let i=0;i<589;i++){const [x,y]=center(i);g.strokeStyle='#27382232';g.lineWidth=.45;g.strokeRect(x-8,y-8,16,16);}
+   const name=translate(view.catalog.cities?.find(c=>c.id===view.game.battle.target)?.name||view.game.battle.target);
+   landscape={field:{id:saved.map_id,width:FIELD_WIDTH,height:FIELD_HEIGHT,camps:[record.camp]},image:sheet,
+    binding:{kind:'survey'},authoritative:true,label_tc:name+' · 山川地形',label_ja:name+' · 地形戦場',
+    description_tc:'依開局地理資料概化。深藍為水，褐色為橋。',description_ja:'開幕時の地形を簡略化。青は水域、茶は橋。'};
+   return landscape;
+  }
   function selectedField(){
-   const battle=view?.game?.battle,saved=battle?.extended?.tactical,pinned=saved?.schema==='tk2-battle-tactical-v1'&&/^original-[0-2][0-9]$/.test(saved.map_id||'');
+   const battle=view?.game?.battle,saved=battle?.extended?.tactical,pinned=saved?.schema==='tk2-battle-tactical-v1'&&/^(?:original-[0-2][0-9]|gis-[0-9]{1,4})$/.test(saved.map_id||'');
+   if(pinned&&saved.map_id.startsWith('gis-'))return surveyField(saved,tacticalView(view));
    const city=battlefields?.resolve?.(battle?.target),selected=pinned?(city?.field?.id===saved.map_id?city:battlefields?.resolveMap?.(saved.map_id)):city;
    if(!pinned&&!selected)return null;
    const field=selected?.field||{id:saved.map_id,width:FIELD_WIDTH,height:FIELD_HEIGHT,camps:[]};
-   if(field.width!==FIELD_WIDTH||field.height!==FIELD_HEIGHT||!/^original-[0-2][0-9]$/.test(field.id||''))return null;
+   if(field.width!==FIELD_WIDTH||field.height!==FIELD_HEIGHT||!/^(?:original-[0-2][0-9]|gis-[0-9]{1,4})$/.test(field.id||''))return null;
    const source=field.path?imageFor(field.path):null,image=source&&(source.naturalWidth||source.width)===FIELD_WIDTH&&(source.naturalHeight||source.height)===FIELD_HEIGHT?source:null;
    // A missing bitmap cannot change the authoritative logical board or positions.
    return {...selected,field,image,authoritative:!!pinned};
@@ -780,7 +859,7 @@
    host.dataset.battlefieldId=field?.field?.id||'';
    host.dataset.battlefieldSource=field?.binding?.kind||field?.binding?.type||'fallback';
    const deployment=view?.game?.battle?.extended?.deployment,approach=deployment?.arrival_city;
-   const hasDeployment=typeof approach==='string'&&['native_pair','regional_direction'].includes(deployment?.policy);
+   const hasDeployment=typeof approach==='string'&&['native_pair','regional_direction','survey'].includes(deployment?.policy);
    host.dataset.battleDeployment=hasDeployment?deployment.policy:'retained';
    host.dataset.battleApproachCity=hasDeployment?approach:'';
    const deploymentLabel=host.querySelector('[data-battle-deployment-label]');
@@ -790,7 +869,7 @@
     const named=view?.catalog?.city_history?.[approach]?definition?.name:view?.catalog?.map_presentation?.city_names?.[approach]?.displayName;
     const name=translate(named||definition?.name||approach||'');
     deploymentLabel.textContent=hasDeployment?text(`由${name}進軍`,`${name}側から進軍`):'';
-    deploymentLabel.title=hasDeployment?(deployment.policy==='native_pair'?text('使用相鄰原版模板配對的預設陣位；模板對應不代表原城身分已考定。','隣接する原作テンプレートの対になる初期陣位を使用。都市の対応付けは原作都市の同定を意味しません。'):text('依最後進軍方向選擇原版陣區，屬本作區域適配。','最後の進軍方向に応じて原作の配置区画を選択。本作の地域への適応です。')):'';
+    deploymentLabel.title=deployment?.policy==='survey'?text('按最後一段道路或來城方位布陣','最後の街道または進軍元の方角に沿って布陣'):hasDeployment?(deployment.policy==='native_pair'?text('使用相鄰原版模板配對的預設陣位；模板對應不代表原城身分已考定。','隣接する原作テンプレートの対になる初期陣位を使用。都市の対応付けは原作都市の同定を意味しません。'):text('依最後進軍方向選擇原版陣區，屬本作區域適配。','最後の進軍方向に応じて原作の配置区画を選択。本作の地域への適応です。')):'';
    }
    const quote=tacticalView(view)?.actors?.[String(selection.actor)];host.dataset.battleReachableCount=String(quote?.reachable?.length??0);host.dataset.battleSelectedActor=String(selection.actor??'');
    const commanders=Object.fromEntries(['attackers','defenders'].map(side=>[side,view.game.battle[side][0]?.id]));

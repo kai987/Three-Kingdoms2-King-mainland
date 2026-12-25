@@ -5,6 +5,7 @@ use an explicitly authorial direction choice, never a fabricated NESW code.
 The caller owns new-battle initialization; existing positions are not inputs to
 the metadata validator and this module never changes a battle or draws RNG.
 """
+from . import battle_survey
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -147,6 +148,8 @@ def plan(catalog, battle, field, *, arrival_city=None):
     of at most ten units each. It refuses to propose new positions for an
     already initialized tactical battle. Metadata validation is separate.
     """
+    if 'survey' in field:
+        return battle_survey.plan(catalog,battle,field,arrival_city)
     if battle['target'] not in _library()[1]:
         return None  # Keep the existing controlled-test anchor fallback intact.
     _require('tactical' not in battle.get('extended',{}),
@@ -181,6 +184,10 @@ def validate_provenance(catalog, battle, field, record):
     army or change its recorded approach. Old battles may simply omit this
     optional receipt; the caller must not create one while loading a save.
     """
+    if 'survey' in field:
+        _require(type(record) is dict and record == battle_survey.approach(catalog,battle,field,record.get('arrival_city')),
+                 'Survey deployment does not match approach')
+        return
     _require(type(record) is dict and set(record) == FIELDS
         and record['schema'] == SCHEMA and record['policy'] in POLICIES
         and type(record['attacker_zone']) is int and 0 <= record['attacker_zone'] <= 3
@@ -201,6 +208,8 @@ def placement_zone(catalog, battle, field, side):
     _require(side in SIDES,'Invalid manual deployment side')
     record = battle.get('extended',{}).get('deployment')
     validate_provenance(catalog,battle,field,record)
+    if 'survey' in field:
+        return battle_survey.zone(record,side)
     zone = _selection(catalog,battle,field,record['arrival_city'])[1][side]
     bounds = zone['bounds']
     xs = range(max(0,bounds['min_x']),min(COLUMNS,bounds['max_x_exclusive']))

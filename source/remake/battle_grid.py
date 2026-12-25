@@ -10,7 +10,7 @@ from heapq import heappop, heappush
 import json
 from pathlib import Path
 
-from . import troop_types, regional_hazards, historical_disasters
+from . import battle_survey, troop_types, regional_hazards, historical_disasters
 from .errors import GameError
 from .officers import MAX_BATTLE_PARTICIPANTS, OFFICER_TROOP_CAP
 
@@ -76,7 +76,8 @@ def field_id(city):
 
 
 def _field(battle):
-    return _library()[0][battle['extended']['tactical']['map_id']]
+    key = battle['extended']['tactical']['map_id']
+    return battle_survey.field(key) if key.startswith('gis-') else _library()[0][key]
 
 
 def _unit(battle, ident):
@@ -139,9 +140,13 @@ def initialize(game, state, battle, *, directional=False, arrival_city=None):
     """Assign both armies distinct real cells; initialization never draws RNG."""
     if 'tactical' in battle['extended']:
         return battle['extended']['tactical']
-    maps, _ = _library()
-    map_id = field_id(battle['target'])
-    field = maps[map_id]
+    if battle_survey.enabled(state):
+        map_id = battle_survey.identity(game.catalog,battle['target'])
+        field = battle_survey.field(map_id)
+        directional = True
+    else:
+        map_id = field_id(battle['target'])
+        field = _library()[0][map_id]
     camp_x, camp_y = field['camp']
     anchors = dict(defenders=(camp_x, camp_y),
         attackers=(2 if camp_x >= COLUMNS//2 else COLUMNS-3, max(2, min(ROWS-3, camp_y))))
@@ -190,7 +195,9 @@ def validate(game, state, battle):
         raise ValueError('Invalid battlefield conversion ledger')
     identities = {str(unit['id']) for side in SIDES for unit in battle[side]}
     if (not isinstance(row, dict) or set(row) != {'schema', 'map_id', 'positions', 'side', 'points', 'passed'}
-            or row['schema'] != SCHEMA or row['map_id'] != field_id(battle['target'])
+            or row['schema'] != SCHEMA or row['map_id'] != (battle_survey.identity(game.catalog,battle['target'])
+                if battle_survey.enabled(state) else field_id(battle['target']))
+            or battle_survey.enabled(state) and 'deployment' not in battle['extended']
             or row['side'] not in SIDES or not isinstance(row['positions'], dict)
             or (not battle_placement.pending(battle) and set(row['positions']) != identities)
             or set(row['positions'])-identities
@@ -653,6 +660,7 @@ def view(game, state, battle):
         camp=dict(zip(('x','y'),_field(battle)['camp'])), facilities=[dict(service) for service in _field(battle).get('services',())],
         maximum_troops=OFFICER_TROOP_CAP, deployment=deepcopy(battle['extended'].get('deployment')),placement=placement,
         auto_deployment=automatic,
+        **({'survey':deepcopy(_field(battle)['survey'])} if battle_survey.enabled(state) else {}),
         **({'player_side': own} if 'coalition' in battle['extended'] or 'reinforcements' in battle['extended'] else {}),
         points=deepcopy(row['points']), caps={side: point_cap(_troops(battle, side)) for side in SIDES},
         can_end=not placing and state.phase == 'battle' and row['side'] == own and not battle['extended']['duel'],

@@ -906,6 +906,7 @@ function selectFaction(){
   ((a,b)=>a.year-b.year||a.month-b.month||a.id.localeCompare(b.id)));
  const [realCount,imaginaryCount]=grouped.map(g=>g.rows.length);
  titleActions(scenarios);
+ let surveyBattles=typeof URLSearchParams==='function'&&new URLSearchParams(globalThis.location?.search).get('battle')==='536';
  let fullWorld=!!view.catalog.full_world||(!view.game&&!!pack&&new URLSearchParams(globalThis.location?.search).get('full')==='1');
  // Keep the opening atlas intact. Frame the first explicit chapter choice
  // once, leaving manual zoom, full-world and resumed campaigns alone.
@@ -1018,6 +1019,8 @@ function selectFaction(){
   ${strip}</section>`;
   const content=`${scroll}<div class="setup-fields"><label class="field" for="difficulty">游戏难度<select id="difficulty">${['easy','normal','hard'].map(id=>`<option value="${id}" ${campaignDifficulty===id?'selected':''}>${difficultyName(id)}</option>`).join('')}</select></label>
   <label class="field" for="lifespan">${battleText('武將壽命','武将の寿命')}<select id="lifespan" aria-describedby="lifespan-help">${lifespanOptions}</select></label>
+  <label class="world-option"><input type="checkbox" id="survey-battles" ${surveyBattles?'checked':''}>
+   <span><strong>${battleText('地形戰役','地形戦役')}</strong><small>${battleText('依各城山川與進軍方向布陣','各都市の地形と進軍方向に応じて布陣')}</small></span></label>
   ${pack?`<label class="world-option"><input type="checkbox" id="full-world" ${fullWorld?'checked':''}>
   <span><strong>${battleText('全域戰役','全域戦役')}</strong>
   <small>${battleText(`貴霜、漠北、西域、倭地、南海與南亞 · ${pack.cities.length} 座據點。域外勢力可互攻，電腦不主動攻入本土。`,`クシャーナ・漠北・西域・倭・南海・南アジアに ${pack.cities.length} 拠点。域外の勢力は互いに戦い、AIは本土に侵攻しません。`)}</small></span></label>`:''}
@@ -1168,6 +1171,7 @@ function selectFaction(){
   refreshPreview(preferred,focus,!!keep?.reveal);
   $('#scenario').onchange=()=>queueChapter($('#scenario').value);
   if(keep)$('#seed').value=keep.seed;
+  if($('#survey-battles'))$('#survey-battles').onchange=e=>{surveyBattles=e.target.checked;};
   if($('#full-world'))$('#full-world').onchange=e=>{
    fullWorld=e.target.checked;
    draw(scenario,{seed:$('#seed').value,faction:setupPreview.faction});
@@ -1183,7 +1187,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
