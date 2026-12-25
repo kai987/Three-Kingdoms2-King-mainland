@@ -94,8 +94,14 @@
   line(g,[0,y],[width,y],gold,1);
   line(g,[width/2,y+5],[width/2,y+height-5],'#cda06188',.6);
  }
- function tactical(g,image,rows,phase){
+ function tactical(g,image,rows,phase,lens){
   const occupied=new Set(rows.map(p=>Math.round(p.x)+':'+Math.round(p.y)));
+  // Keep neighbours outside the viewport in the flag-spacing calculation.
+  // Include a full halo around the tile for pole, cloth, shadow and selection.
+  if(lens?.scale>1){
+   const x=lens.x,y=lens.y,right=x+L.W/lens.scale,bottom=y+L.H/lens.scale;
+   rows=rows.filter(p=>p.x>=x-24&&p.x<=right+24&&p.y>=y-24&&p.y<=bottom+24);
+  }
   for(const p of rows.sort((a,b)=>Number(b.ghost)-Number(a.ghost)||a.y-b.y)){
    const {x,y,commander,blue,ghost}=p,w=commander?14:13;
    const room=y>21&&!occupied.has(x+':'+(y-16));

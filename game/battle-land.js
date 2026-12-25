@@ -10,8 +10,8 @@
    const im=new Image(),path='/assets/warfield/'+key+'.webp';
    files.set(key,new Promise(resolve=>{
     const timer=root.setTimeout(()=>{files.delete(key);resolve(null);},12000);
-   im.onload=()=>{root.clearTimeout(timer);resolve(im);};
-   im.onerror=()=>{root.clearTimeout(timer);files.delete(key);resolve(null);};
+    im.onload=()=>{root.clearTimeout(timer);resolve(im);};
+    im.onerror=()=>{root.clearTimeout(timer);files.delete(key);resolve(null);};
     im.src=root.GamePaths?.asset(path)||(script?new URL('.'+path,script).href:path);
    }));
   }
@@ -227,7 +227,11 @@
    }
    lens.set(1,0,0);
    const scale=root.innerWidth<600?3:S;
-   builds++;last={id,...bake(id,data,assets,scale)};
+   // Classic 31×19 class grids are immutable by map id. Flatten only when
+   // constructing the plate, never on a camera update or cache hit.
+   const board=data.classes?survey(data):data;
+   if(!board)return null;
+   builds++;last={id,...bake(id,board,assets,scale)};
    return last;
   }
   return {get,lens,get builds(){return builds;},reset(){last=null;active=false;lens.set(1,0,0);}};

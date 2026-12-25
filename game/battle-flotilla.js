@@ -26,6 +26,33 @@
   }
   g.restore();
  }
+ // Hull-dependent spray and river seeds are fixed. Keep the same stroke
+ // order and alpha blending, only recompute positions as the water moves.
+ const wakes=[];
+ function wake(k){
+  if(wakes[k])return wakes[k];
+  const rnd=L.rng(k+1),bands=[];
+  for(const side of [1,-1])for(let j=0;j<3;j++){
+   const points=[];
+   for(let m=0;m<18;m++)points.push({
+    offset:m/18,jitter:rnd()*.09,lift:rnd()*1.4,length:.8+rnd()*3,
+    slope:side*rnd()*.7,width:.3+rnd()*.5
+   });
+   bands.push({side,j,points});
+  }
+  return wakes[k]=bands;
+ }
+ function segment(g,x,y,u,v){
+  g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke();
+ }
+ let surface;
+ function waterParticles(){
+  if(surface)return surface;
+  const rnd=L.rng(1023);
+  const ripples=Array.from({length:128},()=>({x:rnd()*432,y:76+rnd()*181,len:rnd()*6}));
+  const rain=Array.from({length:300},()=>({x:rnd()*496,y:rnd()*304}));
+  return surface={ripples,rain};
+ }
  function ship(g,image,p,t,weather){
   const {x,y,k,flip,blue,letter,fire}=p,w=sizes[k],h=w*hulls[k][3]/hulls[k][2];
   const roll=Math.sin(t*.004+x*.3)*(1+weather.storm*.5),v=y+roll;
@@ -33,17 +60,15 @@
   L.shade(g,4,-1,w*.65,w*.15,.77);
   const dir=flip?1:-1;
   // Broken foam lines drift away from the hull at different speeds.
-  const rnd=L.rng(k+1);
-  for(const side of [1,-1]){
-   for(let j=0;j<3;j++){
-    for(let m=0;m<18;m++){
-     const f=(m/18+t*.00054+rnd()*.09)%1;
-     const u=dir*(.47-f*1.1)*w,v=-5+side*(1+j+8*f)+roll*f+rnd()*1.4;
-     C.line(g,[u,v],[u-dir*(.8+rnd()*3),v+side*rnd()*.7],j?'#b4eedc47':'#dffff596',.3+rnd()*.5);
-    }
+  for(const {side,j,points} of wake(k)){
+   g.strokeStyle=j?'#b4eedc47':'#dffff596';
+   for(const q of points){
+    const f=(q.offset+t*.00054+q.jitter)%1;
+    const u=dir*(.47-f*1.1)*w,v=-5+side*(1+j+8*f)+roll*f+q.lift;
+    g.lineWidth=q.width;
+    segment(g,u,v,u-dir*q.length,v+q.slope);
    }
   }
-  g.setLineDash([]);
   if(letter)C.standard(g,-dir*w*.26,-h*.64,21,blue,letter,t*.006,flip);
   L.stamp(g,image,hulls[k],0,1,w,h,flip);
   if(fire)flames(g,0,-4,t,weather.wind,fire);
@@ -57,10 +82,11 @@
   g.save();g.imageSmoothingEnabled=true;
   g.drawImage(art.river,0,0,496,304);
   const movement=weather.flow*t*.012;
-  const rnd=L.rng(1023);
-  for(let i=0;i<128;i++){
-   const x=(rnd()*432+movement+432)%432+32,y=76+rnd()*181;
-   C.line(g,[x,y],[x+rnd()*6,y+Math.cos(t*.002+i)*.61],'#bce7db6e',.4);
+  const {ripples,rain}=waterParticles();
+  g.strokeStyle='#bce7db6e';g.lineWidth=.4;
+  for(let i=0;i<ripples.length;i++){
+   const q=ripples[i],x=(q.x+movement+432)%432+32;
+   segment(g,x,q.y,x+q.len,q.y+Math.cos(t*.002+i)*.61);
   }
   const fleet=[];
   const blue=C.faction({attacker:record.owner,defender:record.enemy},'attackers');
@@ -94,9 +120,11 @@
   }
   if(weather.storm){
    g.fillStyle='#24384955';g.fillRect(0,0,496,304);
-   for(let i=0;i<100*weather.storm;i++){
-    const x=rnd()*496,y=(rnd()*304+t*.21)%304;
-    C.line(g,[x,y],[x+weather.wind*3,y+7],'#d8f5fb88',.37);
+   g.strokeStyle='#d8f5fb88';g.lineWidth=.37;
+   const count=Math.min(rain.length,100*weather.storm);
+   for(let i=0;i<count;i++){
+    const x=rain[i].x,y=(rain[i].y+t*.21)%304;
+    segment(g,x,y,x+weather.wind*3,y+7);
    }
   }
   g.restore();
@@ -105,13 +133,15 @@
  function mount(host,{report,owner,formation,order,t}){
   const canvas=host.querySelector('[data-flotilla]');if(!canvas)return;
   const g=canvas.getContext('2d'),button=host.querySelector('[data-fleet-play]'),label=host.querySelector('[data-fleet-label]');
+  const reduced=root.matchMedia('(prefers-reduced-motion: reduce)');
+  const phases=[t('遠射','射撃'),t('接舷','接舷'),t('搶灘','上陸')];
   let frame,art;
   const read=(key,fallback)=>host.querySelector('[name='+key+']')?.value||fallback;
   const preview=()=>({owner,draft:true,formation:read('formation',formation),order:read('order',order),weather:{wind:0,storm:0,flow:0}});
   function show(p,log){
    const record=log||preview(),{phase,delta}=paint(g,art,record,p);
-   const name=[t('遠射','射撃'),t('接舷','接舷'),t('搶灘','上陸')][phase];
-   label.textContent=log?'#'+log.turn+' · '+name+' '+(delta>0?'+':'')+delta:t('陣形示意','陣形見本');
+   const value=log?'#'+log.turn+' · '+phases[phase]+' '+(delta>0?'+':'')+delta:t('陣形示意','陣形見本');
+   if(label.textContent!==value)label.textContent=value;
   }
   function play(log){
    root.cancelAnimationFrame(frame);
@@ -119,7 +149,7 @@
    function tick(now){
     if(!canvas.isConnected||document.hidden||canvas.closest('dialog:not([open])'))return;
     if(start===null)start=now;
-    const p=root.matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-start)/5200);
+    const p=reduced.matches?1:Math.min(1,(now-start)/5200);
     show(p,log);
     if(p<1)frame=root.requestAnimationFrame(tick);
    }
