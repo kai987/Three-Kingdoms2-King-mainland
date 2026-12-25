@@ -3,8 +3,8 @@
 The literal witnesses were collected on 2026-11-06 from the pinned ROM
 26c8d921ff5c208191f136480bcd8d7e89c2e4ed40a0ac7b51482bcb52fe2b82.
 CI neither reads the ROM/Research Archive nor imports a CPU emulator. Original
-AI difficulty bonuses and one byte-domain100 probe remain explicitly distinct
-from the remake's shared human-bonus10, intellect0..99 contract.
+AI difficulty bonuses remain distinct from the shared human bonus of 10.
+The 100-point intelligence probe is now in the standard range.
 """
 from copy import deepcopy
 from pathlib import Path
@@ -23,7 +23,7 @@ from remake.campaign import SeedRng
 # original threshold (None means no sampling), migrated threshold.
 # These37 expectations are original CPU outputs, not production-generated
 # values. The two original AI-only bonuses intentionally map to fixed10 here;
-# the100-stat helper probe is outside the modern profile domain and is rejected.
+# the 100-stat helper probe uses the same threshold as the original.
 CPU_VECTORS = (
     ('equal_d0', 60, 60, 0, 0, 0, 10, 25, 25),
     ('equal_d1', 60, 60, 0, 0, 1, 10, 20, 20),
@@ -42,7 +42,7 @@ CPU_VECTORS = (
     ('signed128', 98, 0, 5, 0, 1, 10, 5, 5),
     ('signed129', 99, 0, 5, 0, 1, 10, 5, 5),
     ('signed133', 99, 0, 7, 0, 1, 10, 5, 5),
-    ('source_stat100', 100, 0, 7, 0, 1, 10, 5, None),
+    ('source_stat100', 100, 0, 7, 0, 1, 10, 5, 5),
     ('negative_table_final_sign_only', 99, 0, 7, 0, 4, 10, 95, 95),
     ('controller0_level1', 80, 60, 2, 0, 2, 10, 39, 39),
     ('controller0_level2', 80, 60, 2, 0, 2, 10, 39, 39),
@@ -99,7 +99,7 @@ class GeneralTacticGateTests(unittest.TestCase):
                         self.assertEqual(expected, source)
                     elif source_bonus != 10:
                         exceptions.append(name)
-        self.assertEqual(exceptions, ['source_stat100', 'original_AI_level1_shared_bonus',
+        self.assertEqual(exceptions, ['original_AI_level1_shared_bonus',
                                       'original_AI_level3_shared_bonus'])
 
     def test_final_signed_byte_boundary_is_not_an_ordinary_clamp95(self):
@@ -134,7 +134,7 @@ class GeneralTacticGateTests(unittest.TestCase):
 
     def test_every_scalar_is_strictly_bounded_even_on_an_out_of_range_target(self):
         valid = [60, 40, 2, 1, 1]
-        bounds = ((0, 99), (0, 99), (0, 7), (0, 7), (0, 255))
+        bounds = ((0, 100), (0, 100), (0, 7), (0, 7), (0, 255))
         for index, (low, high) in enumerate(bounds):
             for value in (low, high):
                 args = valid.copy(); args[index] = value

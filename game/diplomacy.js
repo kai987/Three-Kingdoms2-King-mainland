@@ -59,7 +59,7 @@
   const alliance=target=>!target.alliance?text('無','なし'):target.alliance.defensive?
    text('共同防禦同盟','共同防衛同盟'):target.alliance.historical?
    text('史實同盟','史実同盟'):text(`剩餘 ${target.alliance.turns} 旬`,`残り ${target.alliance.turns} 旬`);
-  const envoyLabel=envoy=>`${translate(envoy.name)} · 知 ${envoy.intellect} · ${text('德','徳')} ${envoy.virtue}`;
+  const envoyLabel=envoy=>`${translate(envoy.name)} · 知 ${envoy.intellect}${envoy.politics==null?'':' · 政 '+envoy.politics} · ${text('德','徳')} ${envoy.virtue}`;
   const native=value=>`<span data-l10n-native="${locale()}">${escape(value)}</span>`;
   const dealName=q=>text(q.direction==='buy'?'買入':'賣出',q.direction==='buy'?'購入':'売却')+' · '+text(...resources[q.resource]);
   const dealKey=q=>[q.direction,q.resource].join('-');
@@ -82,7 +82,7 @@
    const quote=markets.find(q=>q.partner_city===draft.market)||markets[0];
    draft.market=quote?.partner_city;
    const envoys=[...(city?.envoys||[])].sort((a,b)=>
-    (b.intellect+b.virtue)-(a.intellect+a.virtue)||b.virtue-a.virtue);
+    (b.intellect+b.virtue+2*(b.politics??0))-(a.intellect+a.virtue+2*(a.politics??0))||b.virtue-a.virtue);
    const envoy=find(envoys,draft.envoy)||envoys[0];
    const captives=target?.captives||[],prisoner=find(captives,draft.prisoner)||captives[0];
    const attackCities=target?.attack_cities||[];
@@ -213,6 +213,7 @@
    const relationsOpen=hadDialog&&dialog.querySelector('[data-diplomacy-relations]')?.open;
    const row=selection(),{current,draft,city,target,envoys,envoy}=row;
    const action=actions[draft.action],allowed=target?.actions?.[draft.action]===true;
+   const chance=allowed&&envoy?.chances?.[target?.score]?.[draft.action];
    const note=modern()&&draft.action==='alliance'
     ?text('外交感情須達普通。盟友互不攻擊，部隊可通過同盟領地。',
           '外交感情が普通以上で締結できます。同盟中は互いに攻撃せず、同盟領を通過できます。')
@@ -231,6 +232,7 @@
      ${field('diplomacy-envoy',text('使節武將','使者の武将'),envoy?.id,envoys.map(row=>[row.id,envoyLabel(row)]))}
     </div>
     ${extra(row)}
+    ${Number.isFinite(chance)?`<p data-negotiation-chance>${text('預計成功率','成功率の見込')} <strong>${chance}%</strong> · ${text('政治、知力、德與外交感情','政治・知力・徳と外交感情')}${draft.action==='goodwill'?text('，抵達時依關係、禮品與庫容結算。','。到着時の関係、贈り物と倉庫の空きに応じて判定。'):''}</p>`:''}
     <p class="small">${escape(note)}</p>
     ${!allowed&&target?`<p class="small" role="status">${unavailable()}</p>`:''}
     ${!envoy&&city?`<p class="small" role="status">${text('這座城池目前沒有可派出的使節。','この都市には派遣できる使者がいません。')}</p>`:''}

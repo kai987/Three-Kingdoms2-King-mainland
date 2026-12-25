@@ -390,7 +390,7 @@ class CampaignSession:
                 ident=c.ids[row['person_id']];profile=c.profiles[ident]
                 person=c.by_id[ident]
                 officers.append(dict(id=ident,person_id=row['person_id'],name=c.name(ident),martial_strength=profile.martial_strength,
-                                     intellect=profile.intellect,virtue=profile.virtue,troops=troops[row['person_id']],
+                                     leadership=profile.leadership,intellect=profile.intellect,politics=profile.politics,virtue=profile.virtue,troops=troops[row['person_id']],
                                      experience=0,tier=0,
                                      **opening_values(c,ident,
                                                          faction_id=d['initial_owners'][city],is_ruler=row.get('ruler',False)),

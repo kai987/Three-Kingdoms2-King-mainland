@@ -2327,13 +2327,13 @@ async function showCityInformation(id,{local=false}={}){
    const c=view.game.cities[id],def=view.catalog.cities.find(c=>c.id===id);
    data={title:view.catalog.title,year:view.game.year,month:view.game.month,day:view.game.day,capacity:capacity(),city:{...c,
     owner_name:faction(c.owner),governor:view.catalog.treasury?.cities?.[id]?.governor,terrain:def.terrain,profile:view.catalog.city_profiles[id],income:view.catalog.city_income[id],grain_balance:view.catalog.city_grain_balance?.[id],agriculture:view.catalog.city_agriculture?.[id],history:view.catalog.city_history?.[id],frontier_outpost:view.catalog.frontier_outposts?.[id],
-    officers:c.roster.officer_ids.map(i=>{const o=view.game.officers[i];return {id:i,name:name(i),martial_strength:o.profile.martial_strength,intellect:o.profile.intellect,virtue:o.profile.virtue,loyalty:o.loyalty,is_ruler:isRuler(i),health:o.health,troops:o.troops,experience:o.experience,equipment:view.catalog.equipment?.officers?.[String(i)]};})}};
+    officers:c.roster.officer_ids.map(i=>{const o=view.game.officers[i];return {id:i,name:name(i),leadership:o.profile.leadership,martial_strength:o.profile.martial_strength,intellect:o.profile.intellect,politics:o.profile.politics,virtue:o.profile.virtue,loyalty:o.loyalty,is_ruler:isRuler(i),health:o.health,troops:o.troops,experience:o.experience,equipment:view.catalog.equipment?.officers?.[String(i)]};})}};
   }
   if((!local&&!dialog.open)||generation!==dialogGeneration||preview!==setupPreview)return;
   const c=data.city,naming=view.catalog.map_presentation.city_names[id],history=c.history,troops=c.officers.reduce((n,o)=>n+o.troops,0);
   const administration=history?.administrative_names?.findLast(({from_date:[year,month]})=>
    year<data.year||year===data.year&&month<=data.month);
-  const rows=c.officers.map(o=>`<tr><td><button type="button" class="officer-identity person-detail city-information-officer" data-city-information-officer="${escapeHtml(o.id)}" aria-label="${escapeHtml(o.name)}">${portraitHtml(o.id,'roster',false,o.person_id,o.name)}<span>${escapeHtml(o.name)}</span></button>${typeof GameEquipment!=='undefined'?GameEquipment.render(o.equipment,{id:o.id,locale:GameI18n.locale,bilingual:true,compact:true}):''}</td><td>${o.troops}</td><td>${o.martial_strength}</td><td>${o.intellect}</td><td>${o.virtue}</td><td>${GameOfficerChoices.loyalty(o,{isRuler:o.is_ruler===true})}</td><td>${GameOfficerChoices.experience(o.experience)}</td><td>${o.health??'—'}</td></tr>`).join('');
+  const rows=c.officers.map(o=>`<tr><td><button type="button" class="officer-identity person-detail city-information-officer" data-city-information-officer="${escapeHtml(o.id)}" aria-label="${escapeHtml(o.name)}">${portraitHtml(o.id,'roster',false,o.person_id,o.name)}<span>${escapeHtml(o.name)}</span></button>${typeof GameEquipment!=='undefined'?GameEquipment.render(o.equipment,{id:o.id,locale:GameI18n.locale,bilingual:true,compact:true}):''}</td><td>${o.troops}</td><td>${o.leadership??'—'}</td><td>${o.martial_strength}</td><td>${o.intellect}</td><td>${o.politics??'—'}</td><td>${o.virtue}</td><td data-stat="loyalty">${GameOfficerChoices.loyalty(o,{isRuler:o.is_ruler===true})}</td><td>${GameOfficerChoices.experience(o.experience)}</td><td data-stat="health">${o.health??'—'}</td></tr>`).join('');
   const garrisonLabels={attested_yanmen_post_227:'史料任职',attested_expansion_post:'史料任职',reviewed_SAN14_source_city_to_board:'攻略驻城参考',retained_faction_ruler_seat:'君主营地'};
   const garrisons=history?.garrisons;
   let garrisonHistory='';
@@ -2374,7 +2374,7 @@ async function showCityInformation(id,{local=false}={}){
    ${c.agriculture&&typeof GameCityDevelopment!=='undefined'?GameCityDevelopment.agriculture(c.agriculture):''}
    <p class="city-information-strength">驻城 ${c.officers.length}/${data.capacity}人 · 武将带兵合计 ${troops}</p>
    ${!preview&&typeof GameCivilStaff!=='undefined'?GameCivilStaff.summary(view,id,{locale:GameI18n.locale,cityName,bilingual:true}):''}
-   <div class="roster-scroll"><table class="roster-table"><thead><tr><th>武将</th><th>兵</th><th>武</th><th>知</th><th>德</th><th>忠</th><th>经</th><th>体</th></tr></thead><tbody>${rows||'<tr><td colspan="8">暂无驻军</td></tr>'}</tbody></table></div>
+   <div class="roster-scroll"><table class="roster-table"><thead><tr><th>武将</th><th>兵</th><th>統</th><th>武</th><th>知</th><th title="政治">政</th><th>魅</th><th>忠</th><th>经</th><th>体</th></tr></thead><tbody>${rows||'<tr><td colspan="10">暂无驻军</td></tr>'}</tbody></table></div>
    </div>`;
   const rosterButton=officer=>dialog.querySelector(`[data-city-information-officer="${officer.id}"]`);
   const draw=()=>{
@@ -2997,7 +2997,7 @@ function openRegionalMarket(initialCity){
 // Keep every officer choice comparable without opening a separate profile.
 function officerAttributes(id){
  const o=view.game.officers[id],p=o.profile;
- return `武${p.martial_strength} · 知${p.intellect} · 德${p.virtue} · 经验${GameOfficerChoices.experience(o.experience)}`;
+ return `統${p.leadership??'—'} · 武${p.martial_strength} · 知${p.intellect} · 政${p.politics??'—'} · 德${p.virtue} · 经验${GameOfficerChoices.experience(o.experience)}`;
 }
 function hasCommandBook(kind){return typeof GameCommandBooks!=='undefined'&&GameCommandBooks.can(view,kind);}
 function commandBookHint(kind){return typeof GameCommandBooks!=='undefined'?GameCommandBooks.html(view,{kind,locale:GameI18n.locale}):'';}
@@ -3057,7 +3057,7 @@ function bindNumberInput(input,refresh=()=>{}){
  const update=commit=>{clampNumberInput(input,commit);refresh();};
  input.oninput=()=>update(false);input.onchange=()=>update(true);input.onblur=()=>update(true);
 }
-function rosterRows(city){return city.roster.officer_ids.map(id=>{const o=view.game.officers[id],loyalty=GameOfficerChoices.loyalty(o,{isRuler:isRuler(id)});return `<tr title="体${o.health}，德${o.profile.virtue}，忠${loyalty}，经验${GameOfficerChoices.experience(o.experience)}"><td><span class="officer-identity">${portraitHtml(id)}<span>${escapeHtml(name(id))}${marching().has(id)?'（在途）':''}</span></span>${typeof GameEquipment!=='undefined'?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true,compact:true}):''}</td><td>${o.troops}</td><td>${o.profile.martial_strength}</td><td>${o.profile.intellect}</td><td>${o.profile.virtue}</td><td>${loyalty}</td><td>${GameOfficerChoices.experience(o.experience)}</td><td>${o.health}</td></tr>`;}).join('');}
+function rosterRows(city){return city.roster.officer_ids.map(id=>{const o=view.game.officers[id],loyalty=GameOfficerChoices.loyalty(o,{isRuler:isRuler(id)});return `<tr title="体${o.health}，政${o.profile.politics??'—'}，德${o.profile.virtue}，忠${loyalty}，经验${GameOfficerChoices.experience(o.experience)}"><td><span class="officer-identity">${portraitHtml(id)}<span>${escapeHtml(name(id))}${marching().has(id)?'（在途）':''}</span></span>${typeof GameEquipment!=='undefined'?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true,compact:true}):''}</td><td>${o.troops}</td><td>${o.profile.martial_strength}</td><td>${o.profile.intellect}</td><td>${o.profile.virtue}</td><td>${loyalty}</td><td>${GameOfficerChoices.experience(o.experience)}</td><td>${o.health}</td></tr>`;}).join('');}
 const cityCommandGroups=new Map(),cityCommandOrder=['city','army','warehouse','town'];
 function disasterAdviceDetails(item){
  const t=battleText;
@@ -4051,9 +4051,11 @@ const libraryColumns=[
  ['birth','生年','生年','ascending'],
  ['service','出仕年','仕官年','ascending'],
  ['death','卒年','没年','ascending'],
+ ['leadership','統','統','descending'],
  ['martial','武','武','descending'],
  ['intellect','知','知','descending'],
- ['virtue','德','徳','descending'],
+ ['politics','政','政','descending'],
+ ['virtue','魅','魅','descending'],
  ['experience','經','経','descending'],
  ['status','狀態','状態','ascending']
 ];
@@ -4087,7 +4089,7 @@ function showLibrary({search='',filter='all',page=0,focus=null,scroll=0,tableScr
   ?battleText('＊為本作退場年。', '＊は本作での退場年です。'):'';
  const defaultVirtue=view.catalog.library.some(p=>p.virtue_design?.status==='configured_default')
   ?battleText(' † 為缺少魅力資料時採用的預設德值。',' † は魅力の資料がない場合に使う既定の徳の値です。'):'';
- openDialog(`${total}人武将库`,`<p>${intro}</p>${libraryEntrySummary(view.catalog.library,view.game)}<div class="library-tools"><input id="library-search" aria-label="检索武将" placeholder="姓名、别名或人物编号"><select id="library-filter" aria-label="人物筛选"><option value="all">全部${total}人</option>${libraryEntryOptions(isObserver()?null:view.game?.player)}</select></div><div id="library-results" class="library-table-scroll" tabindex="0" role="region" aria-label="武将库"><table class="library-table"><thead><tr>${headings}</tr></thead><tbody></tbody></table></div>${chronology||defaultVirtue?`<p class="small">${chronology}${defaultVirtue}</p>`:''}<div class="library-tools"><button id="library-prev">上一页</button><span id="library-count" aria-live="polite"></span><button id="library-next">下一页</button></div>`,`<button data-cancel>返回战役</button>${view.game&&view.catalog.civil_staff&&!setupPreview?'<button id="library-staff">地方文吏名册</button>':''}`);
+ openDialog(`${total}人武将库`,`<p>${intro}</p><p class="small">${battleText('統、武、知、政、魅依次為統率、武力、智力、政治、魅力（德）。* 表示估算，— 表示缺資料。','統・武・知・政・魅は統率・武力・知力・政治・魅力（徳）です。* は推定値、— は資料なしです。')}</p>${libraryEntrySummary(view.catalog.library,view.game)}<div class="library-tools"><input id="library-search" aria-label="检索武将" placeholder="姓名、别名或人物编号"><select id="library-filter" aria-label="人物筛选"><option value="all">全部${total}人</option>${libraryEntryOptions(isObserver()?null:view.game?.player)}</select></div><div id="library-results" class="library-table-scroll" tabindex="0" role="region" aria-label="武将库"><table class="library-table"><thead><tr>${headings}</tr></thead><tbody></tbody></table></div>${chronology||defaultVirtue?`<p class="small">${chronology}${defaultVirtue}</p>`:''}<div class="library-tools"><button id="library-prev">上一页</button><span id="library-count" aria-live="polite"></span><button id="library-next">下一页</button></div>`,`<button data-cancel>返回战役</button>${view.game&&view.catalog.civil_staff&&!setupPreview?'<button id="library-staff">地方文吏名册</button>':''}`);
  if($('#library-staff'))$('#library-staff').onclick=()=>staffInterface()?.openRegistry();
  const searchInput=$('#library-search'),filterInput=$('#library-filter'),results=$('#library-results');
  const body=results.querySelector('tbody'),sortButtons=results.querySelectorAll('[data-library-sort]');
@@ -4103,7 +4105,7 @@ function showLibrary({search='',filter='all',page=0,focus=null,scroll=0,tableScr
    if(button.dataset.librarySort===order?.column)button.parentElement.setAttribute('aria-sort',order.direction);
    else button.parentElement.removeAttribute('aria-sort');
   }
-  body.innerHTML=sorted.slice(page*12,(page+1)*12).map(p=>`<tr><td><span class="officer-identity">${portraitHtml(p.id,'library',false,p.person_id,p.name)}<button type="button" class="person-detail" data-person="${p.id}">${escapeHtml(p.name)}</button></span></td><td>${p.birth??'—'}</td><td>${p.service??'—'}</td><td>${p.death??'—'}${p.chronology_design?.historical_death_year===null?'＊':''}</td><td>${p.martial??'—'}</td><td>${p.intellect??'—'}</td><td>${p.virtue??'—'}${p.virtue_design?.status==='configured_default'?'†':''}</td><td>${GameOfficerChoices.experience(view.game?.officers?.[p.id]?.experience)}</td><td>${escapeHtml(personStatus(p)||'—')}</td></tr>`).join('');
+  body.innerHTML=sorted.slice(page*12,(page+1)*12).map(p=>`<tr><td><span class="officer-identity">${portraitHtml(p.id,'library',false,p.person_id,p.name)}<button type="button" class="person-detail" data-person="${p.id}">${escapeHtml(p.name)}</button></span></td><td>${p.birth??'—'}</td><td>${p.service??'—'}</td><td>${p.death??'—'}${p.chronology_design?.historical_death_year===null?'＊':''}</td><td>${p.leadership??'—'}</td><td>${p.martial??'—'}</td><td>${p.intellect??'—'}</td><td title="${p.politics_source==='estimated'?battleText('本作估算','本作の推定値'):'政治'}">${p.politics??'—'}${p.politics_source==='estimated'?'*':''}</td><td>${p.virtue??'—'}${p.virtue_design?.status==='configured_default'?'†':''}</td><td>${GameOfficerChoices.experience(view.game?.officers?.[p.id]?.experience)}</td><td>${escapeHtml(personStatus(p)||'—')}</td></tr>`).join('');
   body.querySelectorAll('[data-person]').forEach(el=>el.onclick=()=>{
    const selection={search:searchInput.value,filter:filterInput.value,page,focus:el.dataset.person,scroll:dialog.scrollTop,tableScroll:results.scrollLeft,order};
    showPerson(Number(el.dataset.person),{back:()=>showLibrary(selection)});
@@ -4163,7 +4165,7 @@ function personPlacementEvidence(assignment){
 }
 function virtueDescription(p){
  const d=p.virtue_design;
- if(d?.status==='san14_charisma')return sourceEvidence(`<p><strong>德${p.virtue} · 《三国志14》魅力转换</strong></p><p>有来源魅力数值者将魅力转为本作的德，100按本作属性上限转为99。此为游戏属性对应，不是史实品德评分。</p>`,`徳${p.virtue}は『三国志14』の魅力から変換した値です。魅力100は本作の能力上限に合わせて99とします。ゲームの能力値の対応であり、史実の道徳評価ではありません。`);
+ if(d?.status==='san14_charisma')return sourceEvidence(`<p><strong>德${p.virtue} · 《三国志14》魅力转换</strong></p><p>有来源魅力数值者将魅力转为本作的德，原始能力值 100 保留。此为游戏属性对应，不是史实品德评分。</p>`,`徳${p.virtue}は『三国志14』の魅力から変換した値です。魅力100もそのまま反映します。ゲームの能力値の対応であり、史実の道徳評価ではありません。`);
  if(d?.status==='configured_default')return sourceEvidence(`<p><strong>德60 · 用户指定默认值</strong></p><p>没有可对应的《三国志14》魅力资料，采用指定默认60。此为本作补充设定，不是史实品德评分。</p>`,`対応する『三国志14』の魅力資料がないため、指定された初期値の徳60を使います。本作の補完設定であり、史実の道徳評価ではありません。`);
  return sourceEvidence('<p>德的来源资料尚未载入，请核对人物库配置。</p>','徳の出典情報を読み込めていません。人物データの設定を確認してください。');
 }
@@ -4187,8 +4189,8 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
  const current=view.game?Object.values(view.game.cities).find(c=>c.roster.officer_ids.includes(id))?.id:null;
  if(!p){
   if(!runtime)return;
-  const {martial_strength:martial,intellect,virtue}=runtime.profile;
-  const nameLabel=name(id),identity={name:nameLabel,person_id:runtime.person_id,martial,intellect,virtue};
+  const {martial_strength:martial,intellect,politics,virtue}=runtime.profile;
+  const nameLabel=name(id),identity={name:nameLabel,person_id:runtime.person_id,martial,intellect,politics,virtue,leadership:runtime.profile.leadership,politics_source:'generated'};
   openPersonDialog(`${nameLabel} · 人物配置`,personProfileHead(id,identity,'live',runtime)+
    (typeof GameEquipment!=='undefined'?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):'')+
    personRosterStats(runtime,isRuler(id))+
@@ -4200,8 +4202,10 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
  const abilityKind=p.ability_source?.kind;
  const abilityNote={
   historical_authorial_game_design:'武知为参考生涯的本作设计值，并非《三国志14》原始能力。年代含游戏估计，详见来源。',
-  san14_dlc_user_screenshot:'武、知、德来自《三国志14》196年6月DLC的武力、智力、魅力。生卒年代含本作估计。'
- }[abilityKind]||'武知来自第三方SAN14数值转写，年代为来源游戏设定。';
+  san14_dlc_user_screenshot:battleText('五項能力取自《三國志14》196年6月 DLC 畫面。生卒年代含本作估計。','能力値は『三國志14』196年6月のDLC画面から転記。生没年には推定を含みます。')
+ }[abilityKind]||(p.politics_source==='san14'
+  ?battleText('能力值取自《三國志14》第三方轉錄，年代為遊戲設定。','能力は第三者による『三國志14』の転記値です。年代はゲーム上の設定です。')
+  :battleText('缺少可核對的《三國志14》資料，沿用本作設定。','『三國志14』で照合できる資料がないため、本作の設定を使用しています。'));
  const sourceLinks=(p.ability_source?.source_urls||[]).filter(url=>typeof url==='string'&&url.startsWith('https://')).map(url=>`<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">查看人物史料</a>`).join(' · ');
  let abilityEvidence='';
  if(abilityKind==='historical_authorial_game_design'){
@@ -4215,7 +4219,7 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
   abilityEvidence=`<p>${dates}</p>${sourceLinks?`<p>${sourceLinks}</p>`:''}`;
  }
  const pendingNote=p.alive==null?{pending_capacity:'本剧本所属势力的城内容量不足，本人尚未加入战局，不计入在籍人数。',scenario_excluded:'本剧本明确设为不登场，不会在后续月份自动加入。',pending_history:'本剧本的所属或驻城尚待考证，未自动加入战局。',pending_faction:'本剧本尚未接入所属势力，未自动加入战局。'}[a?.status]:null;
- openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}${p.study_gain?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">目前知 ${p.intellect}＝開局來源知 ${p.base_intellect}＋本局學問所成長 ${p.study_gain}；學習不會改寫人物來源資料。</p><p class="small" data-locale-only="ja" data-l10n-native="ja">現在の知 ${p.intellect}＝開始時の知 ${p.base_intellect}＋この戦役の学問所の成長 ${p.study_gain}。人物の出典データは書き換えません。</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a):''}${p.alive?`<p>当前战局：${escapeHtml(p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
+ openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}<p class="small">${p.politics_source==='estimated'?battleText('政治由知力與德值按 2 比 1 估算。','政治は知力と徳を 2 対 1 で加重した推定値です。'):battleText('五項基礎能力採用《三國志14》數值。','基本能力5項目は『三國志14』の値です。')}${battleText('影響農商開發、旬糧、親善、同盟、勸誘及策反。','農業・商業開発、旬ごとの兵糧、親善、同盟、勧誘と寝返りに影響します。')}</p>${p.study_gain?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">目前知 ${p.intellect}＝開局來源知 ${p.base_intellect}＋本局學問所成長 ${p.study_gain}；學習不會改寫人物來源資料。</p><p class="small" data-locale-only="ja" data-l10n-native="ja">現在の知 ${p.intellect}＝開始時の知 ${p.base_intellect}＋この戦役の学問所の成長 ${p.study_gain}。人物の出典データは書き換えません。</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a):''}${p.alive?`<p>当前战局：${escapeHtml(p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
  if(typeof GameDialogue!=='undefined'){
   const notes=['zh-Hant','ja'].map(language=>{
    const basis=GameDialogue.relation(view,id,language);
@@ -4272,7 +4276,20 @@ async function loadOfficerBiography(section){
 }
 function personProfileHead(id,p,mode,record){
  const experience=GameOfficerChoices.experience(record?.experience);
- return `<div class="person-profile-head" tabindex="-1" data-officer-profile="${escapeHtml(id)}" data-officer-profile-mode="${mode}">${portraitHtml(id,'detail',true,p.person_id,p.name)}<div class="person-profile-summary">${record?`<p>${battleText('兵力','兵力')} <strong data-officer-profile-troops>${escapeHtml(record.troops)}</strong></p>`:''}<p>武 ${p.martial??'待填'} / 知 ${p.intellect??'待填'} / 德 ${p.virtue??'待考'} / <span>经</span> ${experience}。</p>${mode==='live'?personPayroll(record):''}</div></div>${officerBiographySection(p.person_id)}`;
+ const abilities=[
+  ['leadership','統率',p.leadership],['martial','武力',p.martial],
+  ['intellect',battleText('智力','知力'),p.intellect],['politics','政治',p.politics],['charisma','魅力',p.virtue]
+ ];
+ const ratings=abilities.map(([key,title,value])=>{
+  const estimated=key==='politics'&&p.politics_source==='estimated';
+  return `<div data-rating="${key}"><dt>${title}</dt><dd>${escapeHtml(value??'—')}${estimated?'<sup>*</sup>':''}</dd></div>`;
+ }).join('');
+ const troops=record?`兵力 <strong data-officer-profile-troops>${escapeHtml(record.troops)}</strong> · `:'';
+ const note=p.politics_source==='estimated'?battleText('* 政治為本作估算。','* 政治は本作の推定値です。'):'';
+ return `<div class="person-profile-head" tabindex="-1" data-officer-profile="${escapeHtml(id)}" data-officer-profile-mode="${mode}">${portraitHtml(id,'detail',true,p.person_id,p.name)}<div class="person-profile-summary">
+  <dl class="person-abilities">${ratings}</dl>
+  <p>${troops}<span>经</span> ${experience} ${note}</p>${mode==='live'?personPayroll(record):''}
+ </div></div>${officerBiographySection(p.person_id)}`;
 }
 function personRosterStats(record,ruler,opening=false){
  const health=escapeHtml(record.health??'—'),loyalty=escapeHtml(GameOfficerChoices.loyalty(record,{isRuler:ruler}));

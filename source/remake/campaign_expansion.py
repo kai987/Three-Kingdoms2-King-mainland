@@ -289,10 +289,10 @@ class ExpandedCampaign:
         command_books.require(state, city.owner, 'persuade_officer')
         fee=self.catalog.data['rules']['persuade_officer_gold']
         if city.gold<fee:raise GameError('劝降金钱不足。')
-        from .domestic import can_attempt,record_attempt
+        from .domestic import can_attempt, personnel_chance, record_attempt
         if not can_attempt(state,city.owner,ident):raise GameError('本势力本旬已尝试招募该武将。')
         target=state.officers[ident]
-        chance=max(5,min(75,50+(actor.profile.virtue-target.loyalty)//2+(actor.profile.intellect-target.profile.intellect)//4))
+        chance=personnel_chance(actor, target, 'persuade_officer')
         success=state.rng.next()%100<chance
         record_attempt(state,city.owner,ident,success)
         city.gold-=fee;command_books.spend(state, city, 'persuade_officer')
@@ -1424,8 +1424,10 @@ class ExpandedCampaign:
             if ident not in templates:
                 templates[ident] = dict(id=ident, person_id=person.person_id, name=person.name,
                     birth=person.birth_year, service=person.service_year, death=person.death_year,
-                    missing=list(profile.missing), martial=profile.martial_strength, virtue=profile.virtue,
+                    missing=list(profile.missing), leadership=profile.leadership, martial=profile.martial_strength,
+                    virtue=profile.virtue, charisma=profile.charisma,
                     base_intellect=profile.intellect, health_max=profile.health_max,
+                    politics_source='san14' if profile.source_stats.get('politics') is not None else 'estimated',
                     affinity=troop_types.effective_affinity(person.person_id, profile.terrain_affinity),
                     affinity_source=troop_types.metadata(person.person_id, profile.terrain_affinity),
                     equipment=equipment.initial_view(self, person.person_id),
@@ -1441,6 +1443,7 @@ class ExpandedCampaign:
             intellect = officer.profile.intellect if officer else profile.intellect
             person = history_arc.definition(state,person)
             entry = dict(templates[ident], death=person.death_year,
+                politics=officer.profile.politics if officer else profile.politics,
                 year_state=(self._runtime_year_state(state, person) if officer and officer.alive
                             else year_state(person, date)).value,
                 faction=officer.faction_id if officer else None, alive=officer.alive if officer else None,

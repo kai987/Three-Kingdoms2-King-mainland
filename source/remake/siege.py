@@ -53,7 +53,7 @@ MAX_EVENTS = 44
 
 def attack_base(martial, roll):
     """Original physical15 C991; RNG source is the campaign's shared stream."""
-    if type(martial)is not int or not 1<=martial<=99 or type(roll)is not int or not 0<=roll<9:
+    if type(martial)is not int or not 1<=martial<=100 or type(roll)is not int or not 0<=roll<9:
         raise ValueError('Invalid soldier attack seed')
     coefficient=45 if martial<65 else 50 if martial<80 else 55 if martial<87 else 60 if martial<92 else 65 if martial<97 else 70
     return max(1,martial*coefficient//100+9-roll)
@@ -67,7 +67,7 @@ def soldier_damage(base, troops, kind, target_kind, weapon=0, armor=0, ranged=Fa
     slot's count band, then cavalry or general defence. Equipment affects the
     general slot only; it does not increase every soldier's damage.
     """
-    if (type(base)is not int or not 1<=base<=78 or type(troops)is not int or not 0<=troops<=100
+    if (type(base)is not int or not 1<=base<=79 or type(troops)is not int or not 0<=troops<=100
             or kind not in KINDS or target_kind not in KINDS
             or type(weapon)is not int or not 0<=weapon<=255 or type(armor)is not int or not 0<=armor<=255
             or type(ranged)is not bool):raise ValueError('Invalid soldier damage inputs')
@@ -648,7 +648,7 @@ def validate(game,state,battle):
             raise ValueError('Invalid individual soldier orders')
     if row.get('attack_bases')is not None:
         value=row['attack_bases']
-        if not isinstance(value,dict)or set(value)!=set(SIDES)or any(type(v)is not int or not 1<=v<=78 for v in value.values()):
+        if not isinstance(value,dict)or set(value)!=set(SIDES)or any(type(v)is not int or not 1<=v<=79 for v in value.values()):
             raise ValueError('Invalid soldier attack bases')
     events=row.get('events',[])
     if not isinstance(events,list)or len(events)>MAX_EVENTS:raise ValueError('Invalid soldier animation receipt')

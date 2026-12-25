@@ -201,11 +201,11 @@ class GeneralTacticCampaignTests(unittest.TestCase):
         self.assertEqual(game.state.rng,loaded.state.rng)
 
     def test_conversion_is_independent_and_loyal71_still_costs_ap_without_rng(self):
-        for loyalty,sample,success,draws in ((70,40,True,1),(70,41,False,1),(71,0,False,0)):
+        for loyalty,sample,success,draws in ((70,46,True,1),(70,47,False,1),(71,0,False,0)):
             game,actor,target,own,foe=prepared(8)
             game.state.officers[target['id']].loyalty=loyalty
             self.assertEqual(game.state.officers[CASTER].profile.virtue,93)
-            self.assertEqual(tactic_effects.preview(game.state,game.state.battle,actor,target,own,foe,8)['success_percent'],41 if loyalty==70 else 0)
+            self.assertEqual(tactic_effects.preview(game.state,game.state.battle,actor,target,own,foe,8)['success_percent'],41 + 6 if loyalty==70 else 0)
             game.state.rng=SeedRng(seed_for(sample))
             command(game,'tactic',battle_id=game.state.battle['id'],actor=CASTER,target=target['id'],tactic=8)
             self.assertEqual(game.state.rng.draws,draws)

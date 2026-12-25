@@ -25,10 +25,10 @@ def conversion_threshold(intellect, virtue, actor_tier, loyalty, target_tier):
     """Original B72B, for bounded remake profiles and level indices0..7.
 
     Loyalty>=71 fails before sampling, after the caller has paid its AP. The
-    original's byte-carry corner cases cannot arise in this0..99 stat domain.
+    original's byte-carry corner cases cannot arise in this 0..100 stat domain.
     """
     for value, label in ((intellect, 'intellect'), (virtue, 'virtue')):
-        _integer(value, 0, 99, label)
+        _integer(value, 0, 100, label)
     _integer(loyalty, 0, 100, 'loyalty')  # Current rulers may carry the internal100 sentinel.
     _integer(actor_tier, 0, 7, 'actor tier')
     _integer(target_tier, 0, 7, 'target tier')
@@ -41,7 +41,7 @@ def conversion_threshold(intellect, virtue, actor_tier, loyalty, target_tier):
 def fire_arrow_requested(grain, intellect, roll):
     """B251..B2C6: two separately floored terms, before saturation."""
     _integer(grain, 0, LIMIT, 'army grain')
-    _integer(intellect, 0, 99, 'intellect')
+    _integer(intellect, 0, 100, 'intellect')
     _integer(roll, 0, 4, 'fire-arrow roll')
     return grain*(10+roll)//100+grain_units.amount(intellect//5)
 
@@ -52,8 +52,10 @@ def _tier(officer):
 
 
 def conversion_chance(actor, target):
-    return conversion_threshold(actor.profile.intellect, actor.profile.virtue,
-                                _tier(actor), target.loyalty, _tier(target))
+    chance = conversion_threshold(actor.profile.intellect, actor.profile.virtue,
+                                  _tier(actor), target.loyalty, _tier(target))
+    # A loyal opponent remains immune. Do not change the native threshold table.
+    return min(99, chance + getattr(actor.profile, 'politics', 0) // 15) if chance else 0
 
 
 def general_threshold(intellect,target_intellect,actor_tier,target_tier,distance):
@@ -64,8 +66,8 @@ def general_threshold(intellect,target_intellect,actor_tier,target_tier,distance
     is possible at distance>=6. Original AI difficulty bonuses5/10/20 are a
     controller-specific difference deliberately excluded from this shared rule.
     """
-    _integer(intellect,0,99,'intellect')
-    _integer(target_intellect,0,99,'target intellect')
+    _integer(intellect,0,100,'intellect')
+    _integer(target_intellect,0,100,'target intellect')
     _integer(actor_tier,0,7,'actor tier')
     _integer(target_tier,0,7,'target tier')
     _integer(distance,0,255,'distance')

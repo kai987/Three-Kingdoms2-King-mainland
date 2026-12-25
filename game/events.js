@@ -1001,6 +1001,7 @@
      if(d.action==='passage')return text('雙方可互相借道 12 旬。','12旬の相互通行を認めました。');
      if(d.action==='commerce')return text('通商協定生效 12 旬。','12旬の通商協定が成立しました。');
      if(d.action==='renounce')return text('解盟後，各方對我方的信任下降。','同盟破棄で各勢力からの信頼が低下しました。');
+     if(d.action==='alliance'&&!d.success)return text(`${f}拒絕了${envoy}提出的${d.duration}旬同盟，雙方未締約。`,`${f}は${envoy}の提案した${d.duration}旬の同盟を拒否しました。`);
      if(d.action==='alliance')return text(`${envoy}與${f}締結${d.duration}旬同盟。同盟期間互不出征，可通過盟友領地調動。`,`${envoy}が${f}と${d.duration}旬の同盟を締結しました。同盟中は互いに攻撃せず、同盟領を経由して移動できます。`);
      if(d.action==='request_attack')return d.success
       ?text(`${f}接受${sender}的請求，將優先評估向${targetCity}出征。`,`${f}は${sender}の要請を受け、${targetCity}への出陣を優先して検討します。`)

@@ -2921,16 +2921,16 @@ test('Jingzhou historical openings show Zhangling and playable Jingnan prefects'
  await expect(information).toHaveAttribute('data-information-mode','live');
  await expect(information).toBeVisible();
  const ruler=information.locator('.roster-table tbody tr').filter({hasText:'韓玄'});
- await expect(ruler).toHaveCount(1);await expect(ruler.locator('td').nth(5)).toHaveText('--');
+ await expect(ruler).toHaveCount(1);await expect(ruler.locator('[data-stat="loyalty"]')).toHaveText('--');
  await expect(information.locator('.roster-table tbody tr').filter({hasText:'黃忠'})).toHaveCount(1);
  await expect(information.locator('.roster-table tbody tr').filter({hasText:'魏延'})).toHaveCount(1);
  await page.locator('#dialog-language').selectOption('ja');
  await expect(page.locator('html')).toHaveAttribute('lang','ja');
- await expect(ruler.locator('td').nth(5)).toHaveText('--');
+ await expect(ruler.locator('[data-stat="loyalty"]')).toHaveText('--');
  await expect(page.locator('#dialog-title')).toContainText('長沙');
  await historyScreenshot(page,testInfo,'han-xuan-live-information-ja');
- await ruler.locator('td').nth(5).scrollIntoViewIfNeeded();
- await expect(ruler.locator('td').nth(5)).toBeInViewport();
+ await ruler.locator('[data-stat="loyalty"]').scrollIntoViewIfNeeded();
+ await expect(ruler.locator('[data-stat="loyalty"]')).toBeInViewport();
  await historyScreenshot(page,testInfo,'han-xuan-loyalty-ja');
  await closeDialog(page);
  expect(errors.get(page)).toEqual([]);
@@ -3685,8 +3685,8 @@ async function verifyOpeningBatch(page,testInfo,batchId){
   const info=page.locator(`.city-information[data-inspected-city="${representative.id}"]`);
   await expect(info).toHaveAttribute('data-information-mode','preview');
   const first=representative.officers[0],row=info.locator('.roster-table tbody tr').first();
-  await expect(row.locator('td').nth(5)).toHaveText(first.is_ruler?'--':String(first.loyalty));
-  await expect(row.locator('td').nth(7)).toHaveText(String(first.health));
+  await expect(row.locator('[data-stat="loyalty"]')).toHaveText(first.is_ruler?'--':String(first.loyalty));
+  await expect(row.locator('[data-stat="health"]')).toHaveText(String(first.health));
   await closeDialog(page);
   if(addedRuler){
    const[side,personId]=addedRuler;
@@ -3853,7 +3853,7 @@ test('officer encyclopedia distinguishes initial body, remake cap and contextual
   const summary=page.locator(`.person-initial-stats[data-initial-stat-source="${pid}"]:visible`);
   await expect(summary.locator('[data-initial-health]')).toHaveText(String(health));
   await expect(summary.locator('[data-source-loyalty]')).toHaveText(sourceLoyalty);
-  await expect(page.locator('.person-profile-summary')).toContainText(new RegExp(`德\\s*${virtue}`),{useInnerText:true});
+  await expect(page.locator('.person-profile-summary [data-rating="charisma"] dd')).toHaveText(String(virtue));
   await expect(summary).toContainText('不代表原版最大體力',{useInnerText:true});
   await expect(summary).toContainText('同勢力移動及讀檔不會重置',{useInnerText:true});
   const biography=page.locator(`#dialog [data-officer-biography="${pid}"]`);

@@ -835,6 +835,11 @@ font:inherit
 .library-tools select{
 font-size:16px
 }
+body #dialog:has(#library-results){width:min(980px,calc(100% - 32px))}
+.library-table .officer-identity .person-detail{white-space:nowrap;padding:3px 8px}
+.library-table td:not(:first-child):not(:last-child),
+.library-table th:not(:first-child):not(:last-child){text-align:center}
+.library-table td:last-child{min-width:5.5em}
 .library-table-scroll{
 overflow-x:auto;
 max-width:100%
@@ -865,7 +870,7 @@ text-align:center
 .library-sort-indicator::before{content:"↕";color:var(--muted,#63534c)}
 .library-table th[aria-sort="ascending"] .library-sort-indicator::before{content:"↑";color:currentColor}
 .library-table th[aria-sort="descending"] .library-sort-indicator::before{content:"↓";color:currentColor}
-.library-table td:nth-child(n+2):nth-child(-n+8){white-space:nowrap}
+.library-table td:not(:last-child){white-space:nowrap}
 .library-entry-summary details p{margin:.5em 0}
 .library-table th,.library-table td{
 text-align:left;

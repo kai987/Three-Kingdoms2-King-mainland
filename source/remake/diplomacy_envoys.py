@@ -246,13 +246,13 @@ def settle(game, state, *, advance=False):
         minimum = diplomacy.gift_minimum(resource, factor, score, state)
         cities = sorted(diplomacy._holdings(state, target), key=lambda city: (city.id != court, city.id))
         envoy = state.officers[row['envoy']].profile
-        chance = diplomacy.gift_chance(state, score, envoy.intellect, envoy.virtue)
+        chance = diplomacy.gift_chance(state, score, envoy.intellect, envoy.virtue, envoy.politics)
         success = (amount >= minimum and sum(_space(state, city, resource, game=game) for city in cities) >= amount
                    and (chance == 100 or chance > 0 and state.rng.next() % 200 < 2 * chance))
         if success:
             _deposit(state, cities, resource, amount, game=game)
             gain = diplomacy.gift_gain(resource, amount, envoy.intellect, envoy.virtue,
-                                        state=state, multiplier=factor, hostile=score == 0)
+                                        state=state, multiplier=factor, hostile=score == 0, politics=envoy.politics)
             score = diplomacy._change_relation(state, owner, target,
                                                gain + score - diplomacy.relation(state, owner, target))
         _finish(game, state, key, row, success=success, score=score)

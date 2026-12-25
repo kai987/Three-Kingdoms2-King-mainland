@@ -48,9 +48,11 @@ class NativeSoldierArithmeticTests(unittest.TestCase):
         self.assertGreater(siege.soldier_damage(45,100,'general','infantry',20),siege.soldier_damage(45,100,'general','infantry',0))
 
     def test_invalid_original_formula_inputs_rejected(self):
-        for martial,roll in [(0,0),(100,0),(True,0),(50,-1),(50,9),(50,True)]:
+        self.assertEqual(siege.attack_base(100,0),79)
+        self.assertEqual(siege.soldier_damage(79,100,'infantry','infantry'),79)
+        for martial,roll in [(0,0),(101,0),(True,0),(50,-1),(50,9),(50,True)]:
             with self.assertRaises(ValueError):siege.attack_base(martial,roll)
-        for kwargs in [dict(troops=101),dict(troops=-1),dict(troops=True),dict(base=0),dict(base=79),dict(kind='ship'),dict(ranged=1)]:
+        for kwargs in [dict(troops=101),dict(troops=-1),dict(troops=True),dict(base=0),dict(base=80),dict(kind='ship'),dict(ranged=1)]:
             value=dict(base=45,troops=100,kind='infantry',target_kind='infantry');value.update(kwargs)
             with self.assertRaises(ValueError):siege.soldier_damage(**value)
 

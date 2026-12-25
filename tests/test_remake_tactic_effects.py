@@ -78,6 +78,7 @@ class TacticFormulaTests(unittest.TestCase):
             ((0, 0, 0), 0),
             ((0, 99, 4), 19),  # Requested loss; the separate ledger clamps to0.
             ((1, 0, 4), 0),
+            ((1, 100, 0), 20),
             ((1, 99, 0), 19),  # Requested loss can exceed the actual one grain.
             ((11, 9, 4), 2),   #1.54 and1.8 floor separately to1+1, not3.
             ((199, 14, 3), 27),#25.87 and2.8 floor to25+2, not28.
@@ -103,7 +104,7 @@ class TacticFormulaTests(unittest.TestCase):
                 with grain_units.using({'extension': {}}):
                     self.assertEqual(tactic_effects.fire_arrow_requested(*inputs), expected)
                 self.assertEqual(tactic_effects.fire_arrow_requested(*inputs), expected + 9 * (inputs[1] // 5))
-        for args in ((True, 99, 0), (-1, 99, 0), (1, 100, 0), (1, 99, 5), (1, 99, -1), (1, 99, 0.0)):
+        for args in ((True, 99, 0), (-1, 99, 0), (1, 101, 0), (1, 99, 5), (1, 99, -1), (1, 99, 0.0)):
             with self.assertRaises(ValueError):
                 tactic_effects.fire_arrow_requested(*args)
         for args in ((True, 99, 0, 30, 0), (99, 99, 8, 30, 0), (99, 99, 0, 101, 0)):

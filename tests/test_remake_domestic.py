@@ -91,14 +91,20 @@ class DomesticTests(unittest.TestCase):
         city = game.state.cities['xiangyang']
         start = city.gold, city.grain
         paid = self.enterContext(record_garrison_charges())
+        harvest = 0
         for _ in range(3):
+            harvest += domestic.view(game, game.state)['cities']['xiangyang']['civil_turn']['grain']
             domestic.finish_faction_turn(game, game.state, 'shu', automatic=False)
             snapshot = game.export_save()
             domestic.finish_faction_turn(game, game.state, 'shu', automatic=False)
             self.assertEqual(game.export_save(), snapshot)
             game._complete_turn(game.state)
-        self.assertEqual(intellect, 99)
-        self.assertEqual((city.gold, city.grain), (start[0] + 150, start[1] + 11_523 - paid['xiangyang']))
+        self.assertEqual(intellect, 100)
+        # The second duty raises land from 380 to 381 and monthly production
+        # from 7,682 to 7,692. Civil service pays an additional 52.5% at month end.
+        self.assertEqual(harvest, 245 + 245 + 246)
+        self.assertEqual(game.state.extension['city_development']['cities'][city.id]['land'], 381)
+        self.assertEqual((city.gold, city.grain), (start[0] + 152, start[1] + harvest + 7692 + 4038 - paid['xiangyang']))
         snapshot = game.export_save()
         domestic.month_rollover(game, game.state)
         self.assertEqual(game.export_save(), snapshot)
@@ -110,10 +116,11 @@ class DomesticTests(unittest.TestCase):
         game = self.game()
         civil, military = self.appoint(game)
         state = game.state
+        self.assertEqual(domestic.view(game, state)['rules']['max_income_bonus_percent'], 52.5)
         # Monthly bonus uses the posted grain of 7,682 and floors once.
         for intellect, gold, grain in ((30, 2, 195), (58, 4, 377), (59, 5, 384), (60, 5, 384),
                                       (61, 6, 460), (75, 20, 1536), (94, 39, 2995), (95, 40, 3072),
-                                      (96, 42, 3264), (97, 45, 3456), (98, 47, 3648), (99, 50, 3841)):
+                                      (96, 42, 3264), (97, 45, 3456), (98, 47, 3648), (99, 50, 3841), (100, 52, 4033)):
             with self.subTest(intellect=intellect):
                 officer = state.officers[civil]
                 officer.profile = replace(officer.profile, intellect=intellect)
@@ -126,6 +133,7 @@ class DomesticTests(unittest.TestCase):
         city = state.cities['xiangyang']
         start = city.gold, city.grain
         paid = self.enterContext(record_garrison_charges())
+        harvest = domestic.view(game, state)['cities']['xiangyang']['civil_turn']['grain']
         domestic.finish_faction_turn(game, state, 'shu', automatic=False)
         game._complete_turn(state)
         saved = game.export_save()
@@ -136,17 +144,18 @@ class DomesticTests(unittest.TestCase):
         game.command('set_domestic', dict(faction='shu', civil=civil, military=military), game.revision)
         state = game.state
         state.extension['officer_actions'][str(civil)] = state.turn
+        harvest += domestic.view(game, state)['cities']['xiangyang']['civil_turn']['grain']
         domestic.finish_faction_turn(game, state, 'shu', automatic=False)
         game._complete_turn(state)
         game._complete_turn(state)
 
-        # One full duty at 20%, one half duty at 50%, and one missed duty.
+        # One full duty at 20%, one half duty at 52.5%, and one missed duty.
         city = state.cities['xiangyang']
-        self.assertEqual((city.gold, city.grain), (start[0] + 115, start[1] + 8834 - paid['xiangyang']))
+        self.assertEqual((city.gold, city.grain), (start[0] + 115, start[1] + harvest + 7692 + 1185 - paid['xiangyang']))
         self.assertNotIn('income_rate_units', state.extension['domestic']['cities'][city.id])
 
     def test_midmonth_old_save_keeps_earned_income_then_uses_new_rate(self):
-        for older_rate, gold, grain in ((40, 146, 11_266), (50, 150, 11_523)):
+        for older_rate, gold, grain in ((40, 148, 7692 + 3717), (50, 151, 7692 + 3974)):
             with self.subTest(older_rate=older_rate):
                 game = self.game()
                 self.appoint(game)
@@ -154,6 +163,8 @@ class DomesticTests(unittest.TestCase):
                 domestic.finish_faction_turn(game, state, 'shu', automatic=False)
                 for row in state.extension['domestic']['cities'].values():
                     row.pop('income_rate_units', None)
+                    # Reconstruct one full duty under the old 99-point cap.
+                    row['income_points'] = min(row['income_points'], 198)
                     if older_rate == 50 and row['income_points']:
                         row['income_extra_units'] = 20 * row['income_points']
                 game._complete_turn(state)
@@ -166,10 +177,12 @@ class DomesticTests(unittest.TestCase):
                 city = state.cities['xiangyang']
                 start = city.gold, city.grain
                 paid = self.enterContext(record_garrison_charges())
+                harvest = 0
                 for _ in range(2):
+                    harvest += domestic.view(loaded, state)['cities']['xiangyang']['civil_turn']['grain']
                     domestic.finish_faction_turn(loaded, state, 'shu', automatic=False)
                     loaded._complete_turn(state)
-                self.assertEqual((city.gold, city.grain), (start[0] + gold, start[1] + grain - paid['xiangyang']))
+                self.assertEqual((city.gold, city.grain), (start[0] + gold, start[1] + harvest + grain - paid['xiangyang']))
 
     def test_recruiting_costs_reserve_target_morale_and_training_are_bounded(self):
         game = self.game()
@@ -208,7 +221,7 @@ class DomesticTests(unittest.TestCase):
         officer = game.state.officers[military]
         for strength, gold in ((1, 20), (49, 18), (50, 18), (51, 17), (65, 14),
                                (79, 11), (80, 10), (90, 7), (94, 6), (95, 5),
-                               (96, 4), (97, 3), (98, 1), (99, 0)):
+                               (96, 4), (97, 3), (98, 1), (99, 0), (100, 0)):
             with self.subTest(strength=strength):
                 officer.profile = replace(officer.profile, martial_strength=strength)
                 self.assertEqual(domestic.recruitment_preview(game, game.state, city.id),
@@ -270,8 +283,11 @@ class DomesticTests(unittest.TestCase):
         city = game.state.cities['xiangyang']
         before = city.gold, city.grain, city.reserves, game.state.rng.draws
         troops_before = sum(game.state.officers[i].troops for i in city.roster.officer_ids)
+        harvest = domestic.view(game, game.state)['cities']['xiangyang']['civil_turn']['grain']
         domestic.finish_faction_turn(game, game.state, 'shu')
-        self.assertEqual((city.gold, city.grain), before[:2])
+        # The civil officer subsequently spends orders on the other city.
+        self.assertEqual(harvest, 245)
+        self.assertEqual((city.gold, city.grain), (before[0], before[1] + harvest // 2))
         self.assertEqual(city.reserves + sum(game.state.officers[i].troops for i in city.roster.officer_ids),
                          before[2] + troops_before, 'Free passive allocation cannot duplicate a used city action')
         self.assertFalse(any(r['city'] == city.id and r['kind'] in {'recruit', 'personnel'}
@@ -345,7 +361,7 @@ class DomesticTests(unittest.TestCase):
             altered = deepcopy(saved)
             row = altered['state']['extension']['domestic']['cities']['xiangyang']
             if change == 'morale': row['morale'] = 101
-            elif change == 'income': row['income_points'] = 595
+            elif change == 'income': row['income_points'] = 601
             elif change == 'income_extra':
                 row.pop('income_rate_units')
                 row['income_extra_units'] = 20 * row['income_points'] + 1

@@ -138,7 +138,7 @@ def synchronize(game, state):
 def combat_stats(officer):
     weapon,armor=item('weapon',officer.weapon_id),item('armor',officer.armor_id)
     martial=officer.profile.martial_strength
-    if type(martial) is not int or not 1<=martial<=99:
+    if type(martial) is not int or not 1<=martial<=100:
         raise ValueError('Equipment martial bound')
     total=weapon['weight']+armor['weight']
     burden=max(0,total-martial//10)

@@ -1,0 +1,33 @@
+184-02 {'matched': 1004, 'live': 287, 'additional': 79, 'world': 136}
+188-06 {'matched': 1004, 'live': 339, 'additional': 79, 'world': 136}
+190-01 {'matched': 1004, 'live': 384, 'additional': 79, 'world': 136}
+191-10 {'matched': 1004, 'live': 394, 'additional': 79, 'world': 136}
+194-06 {'matched': 1004, 'live': 409, 'additional': 79, 'world': 136}
+196-06 {'matched': 1004, 'live': 432, 'additional': 79, 'world': 136}
+197-07 {'matched': 1004, 'live': 440, 'additional': 79, 'world': 136}
+198-03 {'matched': 1004, 'live': 435, 'additional': 79, 'world': 136}
+200-01 {'matched': 1004, 'live': 421, 'additional': 79, 'event': 1, 'world': 136}
+201-05 {'matched': 1004, 'live': 417, 'additional': 79, 'world': 136}
+202-06 {'matched': 1004, 'live': 423, 'additional': 79, 'world': 136}
+207-09 {'matched': 1004, 'live': 433, 'additional': 79, 'world': 136}
+208-10 {'matched': 1004, 'live': 435, 'additional': 79, 'world': 136}
+209-06 {'matched': 1004, 'live': 428, 'additional': 79, 'world': 136}
+210-11 {'matched': 1004, 'live': 433, 'additional': 79, 'world': 136}
+211-07-tongguan {'matched': 1004, 'live': 427, 'additional': 79, 'world': 136}
+212-06 {'matched': 1004, 'live': 418, 'additional': 79, 'world': 136}
+212-12 {'matched': 1004, 'live': 411, 'additional': 79, 'world': 136}
+215-08 {'matched': 1004, 'live': 416, 'additional': 79, 'world': 136}
+217-07 {'matched': 1004, 'live': 420, 'additional': 79, 'world': 136}
+219-07 {'matched': 1004, 'live': 429, 'additional': 79, 'world': 136}
+221-07 {'matched': 1004, 'live': 407, 'additional': 79, 'world': 136}
+225-07 {'matched': 1004, 'live': 392, 'additional': 79, 'world': 136}
+227-02 {'matched': 1004, 'live': 364, 'additional': 79, 'world': 136}
+234-02 {'matched': 1004, 'live': 313, 'additional': 79, 'world': 136}
+235-01 {'matched': 1004, 'live': 311, 'additional': 79, 'world': 136}
+238-01 {'matched': 1004, 'live': 296, 'additional': 79, 'world': 136}
+249-01 {'matched': 1004, 'live': 268, 'additional': 79, 'world': 136}
+263-05 {'matched': 1004, 'live': 170, 'additional': 79, 'world': 136}
+279-11 {'matched': 1004, 'live': 50, 'additional': 79, 'world': 136}
+30 openings, 30120 five-stat rows per mode, live records 11202
+Without a verified SAN14 row {'additional': 79, 'world': 136, 'event': 1}
+4096 clerks, 60..85 x 60..85, distinct pairs 674 same score 143

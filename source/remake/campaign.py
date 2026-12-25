@@ -222,7 +222,7 @@ class Catalog:
             assert ident not in self.by_id and person.person_id not in self.definitions
             self.by_id[ident] = row
             self.definitions[person.person_id] = person
-            self.profiles[ident] = OfficerProfile(**row['profile'])
+            self.profiles[ident] = OfficerProfile.from_catalog(row['profile'])
             appearance_values(self.profiles[ident], row.get('initialization'))
         self.ids = {row['person_id']: ident for ident, row in self.by_id.items()}
         self.factions = {f['id']: f for f in self.data['factions']}
@@ -490,6 +490,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             candidates = self._free_candidates(state, city) if city.owner == state.player else []
             row['searchable_staff'] = available
             row['search_targets'] = [dict(id=i, name=self.person_name(state, i),
+                leadership=state.officers[i].profile.leadership,
+                politics=state.officers[i].profile.politics,
                 martial_strength=state.officers[i].profile.martial_strength,
                 intellect=state.officers[i].profile.intellect,
                 virtue=state.officers[i].profile.virtue,
@@ -597,6 +599,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 game_view = _wire_state(state)
             else:
                 game_view = self.to_dict()
+            if game_view is not None:
+                for key, officer in state.officers.items():
+                    profile = officer.profile
+                    game_view['officers'][str(key)]['profile'].update(
+                        leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
             return {'revision': self.revision, 'game': game_view,
                     'catalog': {'title': self.catalog.data['title'], 'factions': dated_events.visible_factions(self.catalog,state),
                                 'observer_mode': True,
@@ -1301,12 +1308,24 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 extension.setdefault('events', empty_events())
                 raw['rng'] = SeedRng(**raw['rng'])
                 officers = {}
+                uncapped = {}
                 for key, row in raw['officers'].items():
                     ident = deserialize_officer_ref(key, self.catalog.rules)
                     expected = self.person_profile(SimpleNamespace(extension=extension), ident)
                     person_id = ident if is_generated_ref(ident) else self.catalog.by_id[ident]['person_id']
-                    if row['runtime_id'] != ident or row['person_id'] != person_id or row['profile'] != asdict(expected):
+                    if row['runtime_id'] != ident or row['person_id'] != person_id:
                         raise ValueError('officer identity/profile')
+                    if row['profile'] != asdict(expected):
+                        # Only an exact old catalog record (including any study)
+                        # can migrate. Validate the old governor before re-ranking.
+                        if is_generated_ref(ident):
+                            raise ValueError('officer identity/profile')
+                        base = OfficerProfile(**self.catalog.by_id[ident]['profile'])
+                        prior = facilities.learned_profile(SimpleNamespace(extension=extension), ident, base)
+                        if row['profile'] != asdict(prior):
+                            raise ValueError('officer identity/profile')
+                        uncapped[ident] = expected
+                        expected = prior
                     row['profile'] = expected
                     officers[ident] = RuntimeOfficer(**row)
                 raw['officers'] = officers
@@ -1341,6 +1360,17 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     tactical['side']=own
                     if own=='defenders':tactical['passed']['attackers']=True
                 civil_staff.migrate_profiles(self, candidate)
+                if uncapped:
+                    treasures.validate(self, candidate)
+                    for ident, profile in uncapped.items():
+                        candidate.officers[ident].profile = profile
+                    if candidate.battle:
+                        for side in ('attackers', 'defenders'):
+                            for unit in candidate.battle[side]:
+                                if (unit['id'] in uncapped and unit['martial'] == 99
+                                        and uncapped[unit['id']].martial_strength == 100):
+                                    unit['martial'] = 100
+                    treasures.synchronize(self, candidate)
                 from .restore_routes import validating_load
                 if candidate.battle:
                     from . import battle_experience

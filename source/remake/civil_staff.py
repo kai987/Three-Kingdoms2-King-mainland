@@ -152,12 +152,12 @@ def initialize(campaign, state):
     synchronize(campaign, state, opening=True)
 
 
-def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=False):
+def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=False, previous=False):
     """Independent per-ID source; validation can verify generated attributes."""
     names = getattr(campaign.catalog, 'historical_names', None)
     if names is None:
         names = frozenset(row['name'] for row in campaign.catalog.by_id.values())
-    record = _identity_template(state.seed, number, frozenset(names), legacy, legacy_portrait)
+    record = _identity_template(state.seed, number, frozenset(names), legacy, legacy_portrait, previous)
     return dict(record, profile=record['profile'].copy())
 
 
@@ -175,7 +175,7 @@ def _recruit_record(campaign, state, number, origin):
 
 
 @lru_cache(maxsize=4096)
-def _identity_template(seed, number, names, legacy, legacy_portrait):
+def _identity_template(seed, number, names, legacy, legacy_portrait, previous=False):
     random = _seed(f'{SCHEMA}:person:{seed}:{number}')
 
     def draw():
@@ -194,14 +194,16 @@ def _identity_template(seed, number, names, legacy, legacy_portrait):
     specialty = SPECIALTIES[draw() % len(SPECIALTIES)]
     martial_strength = 10 + draw() % 26
     intellect_roll = draw()
-    intellect = 40 + intellect_roll % 26
-    virtue = 60
-    if not legacy:
-        # The same identity's new base must never lower its old intellect.
-        intellect = max(intellect, 60 + intellect_roll % 31)
-        virtue += draw() % 11
+    # Keep the old identity/virtue stream. Only the private per-person generator
+    # advances for politics, never the recruitment or campaign random streams.
     profile = dict(health_max=health, martial_strength=martial_strength,
-                   intellect=intellect, virtue=virtue)
+                   intellect=60 + intellect_roll % 26, virtue=60 if legacy else 60 + draw() % 11)
+    if legacy:
+        profile['intellect'] = 40 + intellect_roll % 26
+    elif previous:
+        profile['intellect'] = max(40 + intellect_roll % 26, 60 + intellect_roll % 31)
+    else:
+        profile['politics'] = 60 + draw() % 26
     person = dict(id=f'clerk-{number:06d}', name=name, specialty=specialty, profile=profile)
     if legacy or legacy_portrait:
         person['portrait'] = LEGACY_PORTRAITS[portrait_roll % len(LEGACY_PORTRAITS)]
@@ -225,11 +227,12 @@ def definition(person):
 
 
 def officer_profile(person):
-    profile = person['profile']
+    profile = person['profile'].copy()
+    rolled = {'politics': profile.pop('politics')} if 'politics' in profile else {}
     affinity = _seed(f'{SCHEMA}:affinity:{person["id"]}:{person["name"]}') % 3
     return OfficerProfile(**profile, terrain_affinity=affinity,
-        source_stats={}, basis={key: 'fixed_generated_profile; not_historical'
-        for key in ('health_max', 'martial_strength', 'intellect', 'virtue', 'terrain_affinity')})
+        source_stats=rolled, basis={key: 'fixed_generated_profile; not_historical'
+        for key in (*profile, 'terrain_affinity', *rolled)})
 
 
 def runtime_view(state, person):
@@ -239,7 +242,7 @@ def runtime_view(state, person):
         chronology = definition(person)
         result.update(profile=dict(health_max=officer.profile.health_max,
             martial_strength=officer.profile.martial_strength,
-            intellect=officer.profile.intellect, virtue=officer.profile.virtue,
+            intellect=officer.profile.intellect, virtue=officer.profile.virtue, politics=officer.profile.politics,
             terrain_affinity=officer.profile.terrain_affinity), health=officer.health,
             troops=officer.troops, experience=officer.experience, loyalty=officer.loyalty,
             alive=officer.alive, faction_id=officer.faction_id,
@@ -247,7 +250,8 @@ def runtime_view(state, person):
             chronology=dict(birth_year=chronology.birth_year,
                 service_year=chronology.service_year, death_year=chronology.death_year))
     else:
-        result.update(loyalty=None, alive=True, faction_id=None)
+        result.update(loyalty=None, alive=True, faction_id=None,
+                      profile=dict(person['profile'], politics=officer_profile(person).politics))
     return result
 
 
@@ -673,9 +677,15 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
             expected = _immutable_record(campaign, state, number, legacy_portrait=True)
         if ('gender' in person) != ('gender' in expected):
             raise ValueError('Civil staff gender field')
-        if any(person.get(key) != value for key, value in expected.items()):
-            if 'gender' in person or not allow_legacy_profiles or any(person.get(key) != value for key, value in
-                    _immutable_record(campaign, state, number, legacy=True).items()):
+        if any(person.get(k) != v for k, v in expected.items() if k != 'profile'):
+            raise ValueError('Civil staff generated identity/profile')
+        if person['profile'] != expected['profile']:
+            # Localisation and both portrait generations share the same numeric
+            # stream. Accept only a complete, reproducible historical profile.
+            if not allow_legacy_profiles or (
+                    person['profile'] != _immutable_record(campaign, state, number, previous=True)['profile']
+                    and ('gender' in person or person['profile'] !=
+                         _immutable_record(campaign, state, number, legacy=True)['profile'])):
                 raise ValueError('Civil staff generated identity/profile')
             migrations.append((person, expected['profile']))
         if (not _int(person['health'], 0, person['profile']['health_max'])
