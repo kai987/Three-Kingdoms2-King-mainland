@@ -1,5 +1,5 @@
 """Optional council orders. Persistent data starts with the first accepted order."""
-from . import command_books, historical_campaigns, public_granary
+from . import naval_battle, battle_survey, command_books, historical_campaigns, public_granary
 from .errors import GameError
 
 KEY = 'strategy_council'
@@ -61,7 +61,9 @@ def view(game, state, routes, graph):
                 continue
             owner = state.cities[target].owner
             ports.setdefault(home, []).append(dict(id=key, target=target, mode=route['mode'],
-                                                  hostile=hostile(state, state.player, owner)))
+                                                  hostile=hostile(state, state.player, owner),
+                                                  **({'weather':naval_battle.conditions(state,route,home,target)}
+                                                     if battle_survey.enabled(state) else {})))
     return dict(ports=ports, hulls={k:list(v) for k,v in HULLS.items()},
                 joint=strategy_alliance.opportunities(game,state,routes,graph),
                 economy=strategy_economy.view(game,state,routes,graph), **strategy_history.overview(game,state))
@@ -75,6 +77,13 @@ def fleet_order(game, state, home, pool, data):
     action = data['action']
     ships = pool['fleets']
     f = ships.get(home.id)
+    modern=battle_survey.enabled(state)
+    if action=='maneuver':
+        check_keys(data,'order','formation')
+        check(modern and f and f['owner']==home.owner and f['mission']
+              and data['order'] in naval_battle.ORDERS and data['formation'] in naval_battle.FORMATIONS)
+        f.update(order=data['order'],formation=data['formation'])
+        return
     if action == 'stand_down':
         check_keys(data)
         check(f and f['owner'] == home.owner)
@@ -96,8 +105,14 @@ def fleet_order(game, state, home, pool, data):
         home.gold -= cost
         ships[home.id] = dict(owner=home.owner, captain=ident, hull=hull, hp=100,
                               blocked=False, mission='', route='', target='', enemy='', remaining=0)
+        if modern:
+            ships[home.id].update(formation='line',order='volley')
         return
-    check_keys(data, 'route', 'mission')
+    if modern and 'formation' in data:
+        check_keys(data,'route','mission','order','formation')
+        check(data['order'] in naval_battle.ORDERS and data['formation'] in naval_battle.FORMATIONS)
+    else:
+        check_keys(data, 'route', 'mission')
     check(f and f['owner'] == home.owner and not f['mission'] and isinstance(data['route'], str))
     route, task = routes.get(data['route']), data['mission']
     target = other(route, home.id)
@@ -107,6 +122,8 @@ def fleet_order(game, state, home, pool, data):
           or (task == 'blockade' and hostile(state, home.owner, owner)))
     check(f['captain'] in home.roster.officer_ids and f['captain'] not in game._march_ids(state))
     command_books.spend(state, home, 'strategy')
+    if modern:
+        f.update(formation=data.get('formation','line'),order=data.get('order','volley'))
     f.update(route=route['id'], target=target, blocked=False, mission=task, enemy=owner,
              remaining=max(1, (route['days'] + 9)//10))
 
@@ -127,7 +144,7 @@ def execute(game, state, data):
     if action in ('district','disband'):
         from . import strategy_districts
         return strategy_districts.configure(game,state,home,pool,data)
-    if action in ('build', 'sail', 'stand_down'):
+    if action in ('build', 'sail', 'stand_down','maneuver'):
         return fleet_order(game, state, home, pool, data)
     check(False)
 
@@ -182,10 +199,14 @@ def navy(game, state, pool, routes=None):
         strength = fleet_strength(state, f) + 2*int((f['owner'], target.id) in supporting)
         defence = (fleet_strength(state, guard) if guard else
                    min(9, 2 + sum(state.officers[i].troops for i in target.roster.officer_ids if i not in absent)//1800))
-        won = strength > defence
-        f['hp'] -= 10 if won else 35
+        if battle_survey.enabled(state):
+            won=naval_battle.resolve(state,pool,routes[f['route']],key,f,guard,strength,defence,
+                                     (f['owner'],target.id) in supporting)
+        else:
+            won = strength > defence
+            f['hp'] -= 10 if won else 35
+            if guard:guard['hp'] -= 35 if won else 10
         if guard:
-            guard['hp'] -= 35 if won else 10
             fought.add(target.id)
             report(state, pool, guard['owner'], target.id, 'defeat' if won else 'victory')
         if won:
@@ -233,7 +254,10 @@ def validate(game, state):
     def valid(test):
         if not test:
             raise ValueError('Invalid strategy council')
-    valid(isinstance(pool, dict) and set(pool)-{'districts','pacts','tasks','works'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
+    modern=battle_survey.enabled(state)
+    valid(isinstance(pool,dict))
+    if modern:naval_battle.validate(game,state,pool,valid)
+    valid(isinstance(pool, dict) and set(pool)-({'water_battles'} if modern else set())-{'districts','pacts','tasks','works'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
     valid(type(pool['settled']) is int and 0 <= pool['settled'] <= state.turn)
     valid(isinstance(pool['reports'], list) and len(pool['reports']) <= 60)
     for r in pool['reports']:
@@ -251,7 +275,9 @@ def validate(game, state):
     strategy_economy.validate(game,state,pool,valid)
     valid(isinstance(pool['fleets'], dict))
     for key, f in pool['fleets'].items():
-        valid(key in state.cities and isinstance(f,dict) and set(f)=={
+        valid(key in state.cities and isinstance(f,dict))
+        if modern:valid(f.get('order') in naval_battle.ORDERS and f.get('formation') in naval_battle.FORMATIONS)
+        valid(set(f)-(naval_battle.FIELDS if modern else set())=={
             'owner','captain','hull','hp','mission','route','target','enemy','remaining','blocked'})
         valid(f['owner'] in game.catalog.factions and f['owner']!='neutral'
               and type(f['captain']) is int and f['captain'] in state.officers and f['hull'] in HULLS

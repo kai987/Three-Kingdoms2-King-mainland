@@ -102,4 +102,34 @@ class Checks(unittest.TestCase):
             self.assertEqual((6,3) in siege._walls(b,row),engine!='ladder')
             siege.validate(g,s,b)
 
+
+    def test_534_naval(self):
+        from remake import strategy, naval_battle as navy
+        g=Campaign(Catalog('game/data/campaigns/208-10.json'))
+        g.command('new',dict(seed=2026,faction='shu',battle_rules_version=536),0)
+        def order(action,**kw):
+            g.command('strategy',dict(city='jiangxia',action=action,**kw),g.revision)
+        order('build',captain=999,hull='tower')
+        order('sail',route='nanjun:jiangxia:river',mission='blockade',formation='line',order='volley')
+        order('maneuver',formation='wedge',order='fire')
+        s=g.state
+        pool=s.extension[strategy.KEY]
+        f=pool['fleets']['jiangxia']
+        f['remaining']=1
+        weather=dict(wind=1,flow=-1,storm=0)
+        enemy=dict(formation='linked')
+        a=navy.exchange(f,enemy,weather)
+        self.assertGreater(a[0],navy.exchange(f,enemy,dict(weather,storm=2))[0])
+        self.assertGreater(navy.exchange(dict(f,order='land'),enemy,weather,support=True)[2],a[2])
+        with patch.object(navy,'resolve',wraps=navy.resolve) as calls:
+            strategy.settle(g,s)
+            save=g.export_save()
+            strategy.settle(g,s)
+            self.assertEqual(calls.call_count,1)
+            self.assertEqual(save,g.export_save())
+        self.assertEqual(len(pool['water_battles']),1)
+        self.assertEqual(pool['water_battles'][0]['weather']['flow'],-1)
+        self.assertLess(f['hp'],100)
+        Campaign(g.catalog).load_save(save,0)
+
 if __name__=='__main__':unittest.main(verbosity=2)
