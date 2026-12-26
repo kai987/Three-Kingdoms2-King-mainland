@@ -506,7 +506,8 @@ class WebBuildBoundaries(unittest.TestCase):
         roster = json.loads((ROOT / 'game/config/campaigns/people.json').read_text())
         self.assertIn(asset_path, WEB.static_allowlist())
         self.assertEqual(biographies['schema'], 'tk2-officer-biographies-v1')
-        self.assertEqual(set(biographies['people']), set(roster['people']))
+        han_court = {'historical-han-ling', 'historical-han-shao', 'historical-han-xian'}
+        self.assertEqual(set(biographies['people']), set(roster['people']) | han_court)
         for person_id, profile in biographies['people'].items():
             with self.subTest(person_id=person_id):
                 kind = profile['kind']

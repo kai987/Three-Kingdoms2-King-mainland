@@ -622,8 +622,13 @@ class CampaignSession:
             world=world_campaign.identity(base.sha256)
             def previous(key):
                 return digest==survey_march.identity(key, previous=True)
-            if base.data.get('youzhou_opening') and digest not in (
-                    base.sha256, world, survey_march.identity(base.sha256), survey_march.identity(world)):
+            def matches_opening():
+                return (digest in (base.sha256, world, survey_march.identity(base.sha256),
+                                   survey_march.identity(world)) or previous(base.sha256) or previous(world))
+            if base.data.get('han_court') and not matches_opening():
+                base = Catalog(base.path, playable=True, previous_han=True)
+                world = world_campaign.identity(base.sha256)
+            if base.data.get('youzhou_opening') and not matches_opening():
                 base = Catalog(base.path)
                 world = world_campaign.identity(base.sha256)
             full=digest in (world, survey_march.identity(world)) or previous(world)

@@ -14,7 +14,7 @@ from .errors import GameError
 from . import command_books, diplomacy, diplomacy_ai, historical_campaigns, officer_relations
 from .officers import integer, recruitment_loyalty, ref_sort_key
 from . import civil_staff, defensive_coalitions
-from . import grain_relief, grain_units
+from . import grain_relief, grain_units, han_court
 from . import army_ration_budget, node_refill
 from .march_supply import (denominator, OFFICER_UNITS, estimate as march_grain, next_supply_days,
                            quoted_weight, ration_units, required_grain, travel_rules)
@@ -189,6 +189,10 @@ class StrategicAI:
         need = max(self.settings['min_guard_troops'],
                    danger * self.settings['guard_ratio_percent'] // 100) if danger else 0
         guards, kept = set(), 0
+        emperor = han_court.reserved_ruler(self.state, city.owner)
+        if emperor in available:
+            guards.add(emperor)
+            kept = self.state.officers[emperor].troops
         present = sorted((i for i in available if self.state.officers[i].troops > 0),
                          key=lambda i: (self.state.officers[i].troops, ref_sort_key(i)))
         if transfer and 'domestic' in self.state.extension:

@@ -555,6 +555,9 @@ def transition(campaign, before, after, kind, payload):
         if kind == three_visits.COMMAND and officer.person_id == three_visits.ZHUGE_LIANG:
             continue  # The Longzhong scene records its own enlistment.
         if previous is None:
+            if (officer.faction_id == 'han' and campaign.catalog.data.get('han_court')
+                    and ident == after.extension['leaders']['han']):
+                continue  # Accession is reported once, by the succession event below.
             if is_generated_ref(ident):
                 continue  # Hiring already emitted the independent staff snapshot.
             city = after.extension['free_locations'].get(str(ident))

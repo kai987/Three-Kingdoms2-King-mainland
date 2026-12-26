@@ -68,7 +68,7 @@ def mobilize_reserves(catalog, *, frontier=None):
         frontier = frontier_cities(data)
     garrisons = defaultdict(list)
     for row in data['initial_officers']:
-        if row['person_id'] in data.get('steppe_posts', ()):
+        if row.get('court_only') or row['person_id'] in data.get('steppe_posts', ()):
             continue
         garrisons[row['city']].append(row['person_id'])
 
@@ -192,7 +192,7 @@ def _apply_reference_totals(catalog, troops):
         person, city = row['person_id'], row['city']
         # Mainland totals exclude pre-mobilized frontier troops even when
         # the opening assigns their command to the Han, Wei or Jin court.
-        if person in data.get('steppe_posts', ()) or (data.get('full_world') and catalog.map_cities[city].get('world_site')):
+        if row.get('court_only') or person in data.get('steppe_posts', ()) or (data.get('full_world') and catalog.map_cities[city].get('world_site')):
             continue
         rosters[data['initial_owners'][city]].append(person)
         posts[person] = city
@@ -226,7 +226,7 @@ def resolve(catalog):
         if city not in resources or not (capital := capital_openings.opening(data, city)):
             continue
         resources[city].update({field: capital[field] for field in resources[city].keys() & capital.keys()})
-        roster = [row['person_id'] for row in data['initial_officers'] if row['city'] == city]
+        roster = [row['person_id'] for row in data['initial_officers'] if row['city'] == city and not row.get('court_only')]
         garrison = [troops[person] for person in roster]
         total = sum(garrison)
         target = total * capital['troop_percent'] // 100

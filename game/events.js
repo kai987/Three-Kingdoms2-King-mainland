@@ -1201,7 +1201,14 @@
     case 'recruit_failure':return text(`${p}此次未接受登用。尋訪費用已按規則結算。`,`${p}は今回の登用を断りました。訪問費用は規則どおり精算されています。`);
     case 'defection':return text(`${p}的所屬已變更，現歸${f}。`,`${p}の所属が変わり、現在は${f}に仕えています。`);
     case 'officer_death':return text(`${p}離世。兵員與主將繼任依當前戰局結算。`,`${p}が死去しました。兵力と君主の継承は現在の戦況に従い処理されます。`);
-    case 'succession':return text(`${p}接任${f}主將，勢力繼續行動。`,`${p}が${f}の君主を継承し、勢力の活動を続けます。`);
+    case 'succession':
+     if(row.factions[0]==='han'){
+      if(row.person_ids[0]==='historical-han-shao'&&d.previous==='historical-han-ling')
+       return text('漢靈帝劉宏崩，皇子劉辯即位，是為少帝。','霊帝劉宏が崩御し、皇子の劉弁が即位しました。後漢の少帝です。');
+      if(row.person_ids[0]==='historical-han-xian'&&d.previous==='historical-han-shao')
+       return text('少帝劉辯退位，陳留王劉協即位，是為獻帝。','少帝劉弁が退位し、陳留王劉協が即位しました。後漢の献帝です。');
+     }
+     return text(`${p}接任${f}主將，勢力繼續行動。`,`${p}が${f}の君主を継承し、勢力の活動を続けます。`);
     case 'faction_ended':return text(`${f}失去繼續作戰的條件，退出戰役。`,`${f}は戦いを続けられなくなり、戦役から退場しました。`);
     case 'faction_founded':{const faction=/(?:勢力|势力)$/.test(f)?f:f+'勢力',cities=n.cities.join(text('、','・'))||c;return text(`${p}在${cities}起兵，成立${faction}。從${n.cities.length>1?'上述城池':'該城'}原有預備兵編入${d.reserves}兵，按武優先分配，每人至多1000兵；沒有額外產生兵員或錢糧。`,`${p}が${cities}で挙兵し、${faction}が成立しました。都市の既存の予備兵から${d.reserves}を編成し、武の高い順に1人最大1000兵を配分しました。兵員・資金・兵糧を新たに発生させる処理はありません。`);}
     case 'faction_founding_skipped':{const cities=n.cities.join(text('、','・'))||c;return text(`${n.people[0]||f}原定於${cities}起兵；${d.reason==='city_occupied'?'城池已易主':'起兵領袖已被登用、離世或不在本地待訪'}，本次未成立。保留現有的人事與城池歸屬，此起兵判定不會重複。`,`${n.people[0]||f}は${cities}で挙兵する予定でしたが、${d.reason==='city_occupied'?'都市が既に他勢力の支配下にある':'挙兵の指導者が登用済み・死去・現地不在のいずれかである'}ため成立しませんでした。現在の人事と都市の所属を維持し、この挙兵判定は繰り返しません。`);}

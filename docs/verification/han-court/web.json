@@ -1,0 +1,17 @@
+{
+  "previews": 30,
+  "han": [
+    "mainland184-02",
+    "mainland188-06"
+  ],
+  "assets": {
+    "officer-paintings.js": "bb40b99661f840a4531d5dda06ac894acf9aaca0b4608b6bcf443b3ee770f691",
+    "assets/officer-biographies.json": "5974353659f7f481a647e59ea59837a3ead772daa0e7d8792cca1f9afcefb5a3",
+    "events.js": "1ff2709ac6872a1a34b5be3cddb6a0a0199c0bbfb748fb05cae975098d0ceb83",
+    "locales/messages-ja.json": "b35ba7668771b50483b5fa3aa548581dc378e4a536bfe1c7360a4cb6412eeb2b",
+    "assets/officers/historical-han-ling.webp": "26fb2bd666837d9a2f83b0e72bda56e589d9f5fccff2358c0c7f13b79e0cce46",
+    "assets/officers/historical-han-shao.webp": "169990d0f3e2391c53e06cca987d941f0036703cae0e62a42e3061475e505c94",
+    "assets/officers/historical-han-xian.webp": "871460272054e5fe4a164c27890a64bacf1d09dd1cbd977f2146d246baf82b21",
+    "assets/officers/later/historical-han-xian.webp": "d0b68932a79522584ef0cc7c66534a754c72ad63bdb7c6a1041c5ff88f19d0c5"
+  }
+}

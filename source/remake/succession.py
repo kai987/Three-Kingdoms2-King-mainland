@@ -250,6 +250,10 @@ def _family_rows():
         for row in policy[group]:
             if row['kind'] in _BLOOD_KINDS:
                 yield row['kind'], row['ruler_id'], row['person_id']
+    from . import han_court
+    yield 'parent_child', han_court.LING, han_court.SHAO
+    yield 'parent_child', han_court.LING, han_court.XIAN
+    yield 'sibling', han_court.SHAO, han_court.XIAN
     for kind, first, second in _ADDITIONAL_FAMILY:
         yield kind, _person(first), _person(second)
 

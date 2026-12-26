@@ -7,7 +7,7 @@ from collections import Counter
 from copy import copy, deepcopy
 from contextvars import ContextVar
 
-from . import seismic_field
+from . import han_court, seismic_field
 from . import public_granary, route_network
 from . import grain_units
 from .errors import GameError
@@ -587,7 +587,8 @@ def _eligible(game, state, source, *, absent=None, automatic=None, compound_acto
     busy = game._march_ids(state) if absent is None else absent
     from .domestic import officers_reserved_for_duty
     assigned = officers_reserved_for_duty(state, source.owner)
-    ids = [i for i in source.roster.officer_ids if i not in busy and i not in assigned
+    emperor = han_court.reserved_ruler(state, source.owner)
+    ids = [i for i in source.roster.officer_ids if i != emperor and i not in busy and i not in assigned
             and state.officers[i].alive and state.officers[i].faction_id == source.owner
             and state.officers[i].health > 0
             and _pool(state)['receipts'].get(str(i), 0) <= state.turn]

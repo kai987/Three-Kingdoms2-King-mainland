@@ -19,7 +19,16 @@ function set(year,imperial=false){
  if(year&&imperial)renders++;
 }
 assert.equal(dated.length,41);
-assert.equal(Object.keys(PortraitLater).length,41);
+assert.equal(Object.keys(PortraitLater).length,dated.length+1);
+assert.deepEqual(PortraitLater['historical-han-xian'],[200,622,535,405,770,0]);
+for(const year of [189,199,200,201,189]){
+ set(year);
+ for(const size of sizes){
+  const path='/assets/officers/'+(year>=200?'later/':'')+'historical-han-xian.webp';
+  assert.equal(faces.asset('historical-han-xian',size).path,path);
+  assert(fs.existsSync(__dirname+'/../game'+path));
+ }
+}
 assert.equal(regular.length,40);
 assert.equal(rows.filter(r=>!r.year).length,5);
 const seen=new Set();
@@ -108,4 +117,4 @@ for(const [bad,expected] of [[late.path,late.original],[late.original,plain.path
  assert.equal(faces.asset(sun).path,expected);
 }
 assert.equal(scans,renders);
-console.log(openings+' opening dates, 41 cutovers, 5 views, '+scans+' scans for '+renders+' dated faction registrations. Previews, refresh, loads, succession and missing paths passed.');
+console.log(openings+' opening dates, 42 cutovers, 5 views, '+scans+' scans for '+renders+' dated faction registrations. Previews, refresh, loads, succession and missing paths passed.');

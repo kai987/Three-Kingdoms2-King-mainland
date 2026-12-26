@@ -168,7 +168,9 @@ def _eligible(game, state, s, choices):
         if not officer or not officer.alive or officer.faction_id != side:
             return False
         if ruler and x['leaders'][side] != ident:
-            return False
+            # In the revised Han openings He Jin serves the emperor.
+            if s.key != 'hejin' or not game.catalog.data.get('han_court'):
+                return False
     return True
 
 

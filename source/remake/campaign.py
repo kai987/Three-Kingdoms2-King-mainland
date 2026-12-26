@@ -190,7 +190,7 @@ def _before_map_221(data):
 
 
 class Catalog:
-    def __init__(self, path: Path, *, playable=False):
+    def __init__(self, path: Path, *, playable=False, previous_han=False):
         self.path = Path(path)
         raw = self.path.read_bytes()
         self.sha256 = hashlib.sha256(raw).hexdigest()
@@ -209,6 +209,9 @@ class Catalog:
         youzhou.annotate(self.data)
         if playable:
             self.sha256 = youzhou.opening(self.data, self.sha256)
+            if not previous_han:
+                from . import han_court
+                self.sha256 = han_court.opening(self.data, self.sha256)
         runan_campaign.configure_catalog(self.data)
         from . import canals
         canals.configure(self.data)
