@@ -901,8 +901,11 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  await page.locator('#scenario').selectOption('mainland217-07');
  await expect(lifespan).toHaveValue('none');
  await page.locator('#scenario').selectOption('mainland184-02');
+ await expect(page.locator('#chapter-loading')).toHaveCount(0);
+ // Freeze the clock before observation starts. A busy renderer may take
+ // longer than one second between the two browser protocol messages.
  await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});
- await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
+ await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'));
  await page.locator('#begin-observation').press('Enter');
  const speed=page.locator('#observer-speed'),status=page.locator('#observer-status');
  const toggle=page.locator('#observer-toggle'),step=page.locator('#observer-step');
@@ -4199,11 +4202,16 @@ test('facility visits, trade, study, equipment, prevention and town development 
  await page.locator('#city-command-tab-town').scrollIntoViewIfNeeded();
  await page.locator('#city-command-tab-town').click();
  await historyScreenshot(page,testInfo,'original-command-groups',{fullPage:false});
- const read=()=>page.evaluate(async()=>{
-  const saved=await fetch('/api/save'),shown=await fetch('/api/state');
-  if(!saved.ok||!shown.ok)throw new Error('Read-only facility view failed');
-  const value=await shown.json();return {save:await saved.json(),facilities:(value.view||value).catalog.facilities};
- });
+ const read=async()=>{
+  const save=await tacticalSave(page);
+  const cities=await page.evaluate(async()=>{
+   const shown=await fetch('/api/state');
+   if(!shown.ok)throw new Error('Read-only facility view failed');
+   const value=await shown.json(),rows=(value.view||value).catalog.facilities.cities;
+   return JSON.stringify(Object.fromEntries(Object.entries(rows).filter(([,row])=>row.owner==='shu'&&row.can_act)));
+  });
+  return {save,facilities:{cities:JSON.parse(cities)}};
+ };
  const chooseCity=(snapshot,predicate)=>Object.entries(snapshot.facilities.cities).find(([id,row])=>row.owner==='shu'&&row.can_act&&predicate(row,snapshot.save.state.cities[id]));
  const open=async id=>{await page.locator('#city-jump').selectOption(id);await clickCityCommand(page,'city-facilities');await expect(page.locator(`[data-facilities-dialog][data-facilities-city="${id}"]`)).toBeVisible();};
  const events=async(label,kind)=>{
@@ -4686,7 +4694,7 @@ test('faction command books can all be spent in one city and survive save reload
  await opening(page);await page.locator('#scenario').selectOption('mainland217-07');await page.locator('input[name=faction][value=shu]').check();
  await page.locator('#begin').click();await waitIdle(page);await dismissHistoryOpening(page);
  const dismiss=async()=>{await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));const modal=page.locator('#event-dialog');if(await modal.isVisible()){const skip=modal.locator('[data-event-skip]');await(await skip.count()?skip:modal.locator('[data-event-next]')).click();await expect(modal).toBeHidden();}};
- const read=()=>page.evaluate(async()=>{const response=await fetch('/api/save');if(!response.ok)throw Error('Command-book save inspection failed');return response.json();});
+ const read=()=>tacticalSave(page);
  const budget=save=>save.state.extension.command_books.factions.shu;
  const counter=page.locator('#inspector [data-command-books]');
  await page.locator('#city-jump').selectOption('shujun');
@@ -4748,7 +4756,7 @@ test('command-book confirmations and one paid city allocation flow preserve canc
  // These cases exercise a 26-book campaign end to end, including a real save reload.
  test.setTimeout(360_000);
  await opening(page);await page.locator('#scenario').selectOption('mainland217-07');await page.locator('input[name=faction][value=shu]').check();await page.locator('#begin').click();await waitIdle(page);await tacticalDismiss(page);await page.locator('#city-jump').selectOption('shujun');
- const read=()=>page.evaluate(async()=>{const response=await fetch('/api/save');if(!response.ok)throw Error('Save inspection failed');return response.json();});
+ const read=()=>tacticalSave(page);
  const budget=save=>save.state.extension.command_books.factions.shu,active=save=>budget(save).allocation?.active??null;
  const modal=page.locator('#order-confirm-dialog'),initial=await read(),allocations=[];
  const closeFlow=async()=>{
@@ -4799,7 +4807,7 @@ test('command-book confirmations and one paid city allocation flow preserve canc
  expect(await revision()).toBe(beforeRevision+1,'The entire three-officer batch is one atomic command');await expect(page.locator('#confirm-allocation')).toBeDisabled();
  allocations.push({source:'three-local-drafts-final-atomic-confirmation',batch,revision_before:beforeRevision,revision_after:await revision(),books_before:budget(beforeNew).used,books_after:budget(current).used,reserves_before:beforeNew.state.cities.shujun.reserves,reserves_after:current.state.cities.shujun.reserves,unpaid_navigation_checksum:beforeNew.checksum,next_preserved_save_and_revision:true,cancel_confirmation_preserved_all_drafts:true,closing_unpaid_draft_preserved_save_and_revision:true});
  for(const ident of ids)current=await distribute(ident,'standalone-continuation');expect(budget(current).used).toBe(2);await historyScreenshot(page,testInfo,'allocation-three-officers-one-book');await closeFlow();
- const remaining=budget(await read()).remaining??(budget(await read()).total-budget(await read()).used);
+ const ledger=budget(await read()),remaining=ledger.remaining??(ledger.total-ledger.used);
  for(let i=0;i<remaining;i++){
   await clickCityCommand(page,'recruit');await page.locator('#confirm-recruit').click();await accept('recruit');await expect(page.locator('#allocation-officer')).toBeVisible();
   if(i+1<remaining)await closeFlow();
