@@ -11,7 +11,7 @@ def catalogs():
         for filename in json.loads((root / group / 'index.json').read_text())['catalogs']:
             yield root / filename
 
-def collect(path, mode):
+def collect(path, mode, contract='civil'):
     session = CampaignSession([path], record_journal=False)
     game = session.game
     game.catalog = session.world_catalog(game.catalog)
@@ -29,7 +29,10 @@ def collect(path, mode):
                           if state.officers[i].health and state.officers[i].alive]
                 if people:
                     officer = max(people, key=lambda o: (o.profile.politics, o.profile.intellect))
-                    kind = 'water' if agriculture.natural(game.catalog, city.id) < 960 else 'civil'
+                    kind = 'water' if agriculture.natural(game.catalog, city.id) < 960 else contract
+                    if kind in agriculture.CIVIL and (not agriculture.civil_teams(state, city, 1)
+                            or agriculture.reformed(game, state, city.owner)):
+                        continue
                     agriculture.appoint(state, city, kind, officer.runtime_id)
     for key, city in sorted(state.cities.items()):
         if city.owner == 'neutral':
@@ -44,4 +47,5 @@ def collect(path, mode):
 if __name__ == '__main__':
     print('date', 'city', 'owner', 'gold', 'grain', 'troops', *[f'm{i+1}' for i in range(12)], sep='\t')
     for path in catalogs():
-        collect(path, int(sys.argv[1]) if len(sys.argv)>1 else 0)
+        collect(path, int(sys.argv[1]) if len(sys.argv)>1 else 0,
+                sys.argv[2] if len(sys.argv)>2 else 'civil')

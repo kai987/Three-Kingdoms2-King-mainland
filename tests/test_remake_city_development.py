@@ -771,6 +771,7 @@ class AgriculturalRegionTests(unittest.TestCase):
             with self.assertRaises(GameError):
                 session.command(kind, dict(order, farm=project), session.revision)
             self.assertEqual(original, session.export_save(compact=True))
+        last_rate = 0
         for level in (1, 2, 3):
             prior = session.game.state
             gold = prior.cities[key].gold
@@ -782,8 +783,14 @@ class AgriculturalRegionTests(unittest.TestCase):
             info = view['catalog']['city_agriculture'][key]['farming']
             self.assertEqual(view['catalog']['city_agriculture']['yingchuan']['farming']['policy'], '許下屯田')
             self.assertEqual(info['level'], level)
-            self.assertEqual(info['office'], '典農中郎將' if level == 3 else '典農校尉')
+            self.assertEqual(info['office'], ('典農都尉','典農校尉','典農中郎將')[level-1])
+            split = info['split']
+            self.assertEqual(split['harvest']*6//10, split['public'])
+            self.assertEqual(split['harvest'], split['public']+split['retained'])
+            self.assertEqual(view['catalog']['city_income'][key]['grain'], split['ordinary']+split['public'])
             self.assertGreater(info['total'], info['natural'])
+            self.assertGreaterEqual(info['total'], last_rate)
+            last_rate = info['total']
             self.assertLessEqual(info['total'], info['natural'] * 108//100)
             self.assertEqual(ag.factor(session.game, state, key), info['total'])
         saved = session.export_save(compact=True)
@@ -802,6 +809,55 @@ class AgriculturalRegionTests(unittest.TestCase):
         self.assertEqual(ag.factor(game, state, key), ag.natural(game.catalog, key))
         self.assertNotIn(key, state.extension[ag.FIELD]['projects'])
 
+    def test_oxen_shares_after_losses_and_wei_reform(self):
+        from remake import agriculture as ag, city_economy
+        game = Campaign(Catalog(self.path), record_journal=False)
+        state = game._new('wei', 2026)
+        key = 'henan'
+        city = state.cities[key]
+        state.year, state.month = 263, 12
+        ag.configure(game, state, ag.HISTORY)
+        alone = city_economy.monthly_income(game, key, state)
+        self.assertEqual(ag.divide(200, 211, 6), dict(ordinary=200, harvest=11, public=6, retained=5))
+        for share in (5,6):
+            for percent in (0, 49, 75, 100, 110):
+                income = dict(grain=291, _farm=(202,share))
+                split = {}
+                regular = city_economy._credit_harvest(income, percent, split)
+                base = 202*percent//100
+                gross = 291*percent//100-base
+                self.assertEqual(regular, 202+89*share//10)
+                self.assertEqual(income, {'grain':base+gross*share//10})
+                self.assertEqual(split['retained']+income['grain'], 291*percent//100)
+        with patch.object(game, '_ai_routes', (game.catalog.data, {}), create=True):
+            for kind, share in [('civil', 6), ('civil_private', 5)]:
+                ag.relinquish(state, key)
+                ag.appoint(state, city, kind, None)
+                split = {}
+                income = city_economy.monthly_income(game, key, state, split=split)
+                self.assertEqual(income['grain'], alone['grain'] + split['harvest']*share//10)
+                self.assertEqual(ag.details(game,state,key)['tenths'], share)
+                self.assertEqual(income, city_economy.monthly_income(game, key, state))
+            self.assertNotIn('_farm', income)
+            self.assertEqual(ag.rates(game, state, key, (264,1)).gross, ag.natural(game.catalog, key))
+        ag.appoint(state, state.cities['yingchuan'], 'military', None)
+        ag.appoint(state, state.cities['wei'], 'water', None)
+        ag.appoint(state, state.cities['wujun'], 'civil', None)
+        census = deepcopy(state.extension['city_development']['cities'])
+        state.year, state.month = 264, 1
+        with patch.object(game, '_note', wraps=game._note) as note:
+            ag.promote(game, state)
+            ag.promote(game, state)
+            note.assert_called_once()
+        self.assertEqual(census, state.extension['city_development']['cities'])
+        self.assertNotIn('civil', ag.options(game, state, city))
+        self.assertNotIn('civil_private', ag.options(game, state, city))
+        self.assertIn('military', ag.options(game, state, city))
+        self.assertEqual(set(state.extension[ag.FIELD]['projects']), {'wei','wujun','yingchuan'})
+        self.assertNotIn('yingchuan', state.extension[ag.FIELD]['policies'])
+        self.assertEqual(ag.details(game, state, 'yingchuan')['office'], '軍屯主將')
+        ag.validate(game,state)
+
     def test_same_turn_farm_forecasts_and_monthly_credits(self):
         from remake import agriculture as ag, city_economy, public_granary
         session = CampaignSession([self.path], record_journal=False)
@@ -810,7 +866,7 @@ class AgriculturalRegionTests(unittest.TestCase):
         state = game.state
         city = state.cities[key]
         with patch.object(game, '_ai_routes', (game.catalog.data, {}), create=True), \
-                patch.object(ag, 'factor', wraps=ag.factor) as factor, \
+                patch.object(ag, 'rates', wraps=ag.rates) as factor, \
                 patch.object(city_economy, '_monthly_base_income', wraps=city_economy._monthly_base_income) as base:
             first = city_economy.monthly_income(game, key, state)
             self.assertEqual(first, city_economy.monthly_income(game, key, state))
@@ -863,6 +919,18 @@ class AgriculturalRegionTests(unittest.TestCase):
         game = Campaign(Catalog(self.path.parent/'249-01.json'), record_journal=False)
         state = game._new('wei', 2026)
         ag.configure(game, state, ag.HISTORY)
+        session = CampaignSession([self.path.parent/'249-01.json'], record_journal=False)
+        world = session.game
+        world.catalog = session.world_catalog(world.catalog)
+        late = world._new('wei', 2026)
+        ag.configure(world, late, ag.HISTORY)
+        site = late.cities['xiyu']
+        self.assertEqual(ag.example(world, late, site), 'loulan')
+        self.assertEqual(ag.factor(world, late, site.id), ag.natural(world.catalog, site.id))
+        with patch.dict(world.catalog.data, xiyu_station='liuzhong'):
+            self.assertIsNone(ag.example(world, late, site))
+        site.owner = 'neutral'
+        self.assertIsNone(ag.example(world, late, site))
         for place, example in [('wujun', 'piling'), ('hanzhong', 'wei_river'), ('hefei', 'huai'),
                                ('wudu', None), ('fufeng', None)]:
             detail = ag.details(game, state, place)

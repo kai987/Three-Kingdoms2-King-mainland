@@ -15,7 +15,7 @@ nice -n 17 python3 tools/map-567/observations.py
 for test in facilities development_supply_ui map_grain view_cache; do
  nice -n 17 node "tests/test_remake_$test.cjs"
 done
-nice -n 17 python3 -m unittest test_remake_city_development.AgriculturalRegionTests \
+nice -n 17 python3 -m unittest test_remake_city_development.AgriculturalRegionTests test_remake_node_refill_affordability \
  test_remake_ability_review.HistoricalLearningTests test_remake_facilities.FacilityTests
 for stage in "$@"; do
  case "$stage" in
@@ -30,7 +30,9 @@ for stage in "$@"; do
     nice -n 17 python3 tools/map-567/openings.py "$mode" > "$scratch/$name.tsv"
     cmp "$dir/$name.tsv" "$scratch/$name.tsv"
     mode=$((mode+1))
-   done;;
+   done
+   nice -n 17 python3 tools/map-567/openings.py 2 civil_private > "$scratch/private.tsv"
+   cmp "$dir/private.tsv" "$scratch/private.tsv";;
   observe)
    nice -n 17 python3 tools/map-567/observe.py > "$scratch/observations.tsv"
    nice -n 17 python3 tools/map-567/observations.py "$scratch/observations.tsv";;

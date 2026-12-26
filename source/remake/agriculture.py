@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from contextvars import ContextVar
 from functools import wraps
+from typing import NamedTuple
 
 from . import canals
 from .agro_data import BASE, EDITIONS
@@ -10,7 +11,9 @@ from .errors import GameError
 FIELD = 'agriculture'
 GIS, FARMS, HISTORY, AUTO = range(1, 5)
 ARMY = ('military', 'front')
-PROJECTS = ('civil', 'water', *ARMY)
+CIVIL = {'civil': 6, 'civil_private': 5}
+PROJECTS = (*CIVIL, 'water', *ARMY)
+REFORM = (264, 1)  # The chronicle identifies the year, not the month.
 MIN_GARRISON = 500
 FULL_CREW = 1200
 _DUTY = ContextVar('farming_duty', default=None)
@@ -35,13 +38,36 @@ def mode(state):
     return state.extension.get(FIELD, {}).get('mode', 0)
 
 
+def reformed(game, state, owner, date=None):
+    return (owner == 'wei' and mode(state) >= HISTORY
+            and (date or (state.year, state.month)) >= REFORM
+            and game.catalog.data['main_scenario']['group'] != 'if')
+
+
+def civil_teams(state, city, level):
+    # Existing residents, not new population or a second draft of soldiers.
+    population = state.extension['city_development']['cities'][city.id]['population']
+    return min(10 * level, population // 2500)
+
+
 def promote(game, state, *, opening=False):
     """Initialize the opening once, then recognize the exact month before its income."""
     if mode(state) < HISTORY or game.catalog.data['main_scenario']['group'] == 'if':
         return
     policies = state.extension[FIELD]['policies']
     date = state.year, state.month
+    if date == REFORM and not opening:
+        projects = state.extension[FIELD]['projects']
+        civilian = [key for key, row in projects.items()
+                    if row['owner'] == 'wei' and row['kind'] in CIVIL]
+        affected = policies.pop('yingchuan', None)
+        for key in civilian:
+            del projects[key]
+        if civilian or affected:
+            game._note(state, '罷屯田官，民屯歸郡縣。軍屯照舊。')
     for key, (when, owner, title) in POLICIES.items():
+        if key == 'yingchuan' and date >= REFORM:
+            continue
         if when > date or not opening and when != date or key in policies:
             continue
         city = state.cities.get(key)
@@ -81,6 +107,7 @@ def validate(game, state):
     for key, owner in pool['policies'].items():
         if (key not in POLICIES or pool['mode'] < HISTORY or key not in state.cities
                 or game.catalog.data['main_scenario']['group'] == 'if'
+                or key == 'yingchuan' and (state.year, state.month) >= REFORM
                 or (state.year, state.month) < POLICIES[key][0]
                 or owner != POLICIES[key][1] or state.cities[key].owner != owner):
             raise ValueError('Agriculture promotion')
@@ -91,6 +118,7 @@ def validate(game, state):
                 or row.get('months') and row['kind'] not in ARMY
                 or row['owner'] != state.cities[key].owner or row['owner'] == 'neutral'
                 or row['kind'] not in PROJECTS or type(row['level']) is not int
+                or row['kind'] in CIVIL and reformed(game, state, row['owner'])
                 or not 1 <= row['level'] <= 3 or row['officer'] is not None and
                 (type(row['officer']) not in (int, str) or not active_officer(state, state.cities[key], row))):
             raise ValueError('Agricultural project')
@@ -169,7 +197,8 @@ def rotation(game, state, city, stationed=None):
 def options(game, state, city, duty=None):
     if mode(state) < FARMS or city.owner == 'neutral':
         return ()
-    kinds = ['civil', 'water']
+    kinds = list(CIVIL) if not reformed(game, state, city.owner) and civil_teams(state, city, 1) else []
+    kinds.append('water')
     if (duty or rotation(game, state, city))['garrison'] >= MIN_GARRISON:
         kinds.append('military')
         if frontier(game, state, city):
@@ -181,7 +210,8 @@ def appoint(state, city, kind, officer):
     """One project per city. Switching the use of the fields restarts at level 1."""
     projects = state.extension[FIELD]['projects']
     prior = projects.get(city.id)
-    same = prior and prior['owner'] == city.owner and prior['kind'] == kind
+    same = (prior and prior['owner'] == city.owner
+            and (prior['kind'] == kind or prior['kind'] in CIVIL and kind in CIVIL))
     level = min(3, prior['level'] + 1) if same else 1
     record = dict(owner=city.owner, kind=kind, level=level, officer=officer)
     if kind in ARMY and prior and prior['kind'] in ARMY and prior['owner'] == city.owner:
@@ -206,7 +236,7 @@ def bonus(game, state, city, project, base, duty=None):
     kind = project['kind']
     if kind == 'front' and not frontier(game, state, city):
         return 0
-    if kind == 'civil':
+    if kind in CIVIL:
         population = state.extension['city_development']['cities'][city.id]['population']
         suitability = min(16, population//4000)
     elif kind == 'water':
@@ -214,8 +244,16 @@ def bonus(game, state, city, project, base, duty=None):
     else:
         suitability = 20 if kind == 'front' else 12
     person = active_officer(state, city, project)
-    management = (person.profile.politics + person.profile.intellect)//20 if person else 0
+    management = 0
+    if person:
+        from .battle_command import rating
+        manage = rating(person) if kind in ARMY else person.profile.intellect
+        management = (person.profile.politics + manage)//20
     amount = 10 * project['level'] + suitability + management
+    if kind in CIVIL:
+        teams = civil_teams(state, city, project['level'])
+        # A larger site adds capacity. Never dilute the yield of staffed plots.
+        return teams + (suitability + management) * min(teams, 10) // 10
     if kind in ARMY:
         duty = duty or rotation(game, state, city)
         limit = FULL_CREW // 4 if duty['alarm'] else FULL_CREW
@@ -240,20 +278,40 @@ def settle_service(game, state):
                 row['garrison_spirit'] = row.get('garrison_spirit', 100) - 1
 
 
-def _combined(pool, city, base, extra):
-    if pool['policies'].get(city.id) == city.owner:
-        extra += 20
-    return base + base * min(extra, 80)//1000
+class Rates(NamedTuple):
+    normal: int  # Geography and policy, not subject to the oxen contract.
+    gross: int   # All harvested grain including the project.
+    tenths: int  # Treasury fraction of the increment only.
+
+    @property
+    def net(self):
+        return self.normal + (self.gross - self.normal) * self.tenths // 10
 
 
-def factor(game, state, key):
+def rates(game, state, key, date=None, duty=None):
     base = natural(game.catalog, key)
     pool = state.extension[FIELD]
     if pool['mode'] < FARMS or key not in state.cities:
-        return base
+        return Rates(base, base, 10)
     city = state.cities[key]
-    extra = bonus(game, state, city, pool['projects'].get(key), base)
-    return _combined(pool, city, base, extra)
+    project = pool['projects'].get(key)
+    closed = reformed(game, state, city.owner, date)
+    policy = 20 if pool['policies'].get(key) == city.owner and not (closed and key == 'yingchuan') else 0
+    normal = base + base * policy // 1000
+    if not project or project['owner'] != city.owner or closed and project['kind'] in CIVIL:
+        return Rates(normal, normal, 10)
+    extra = bonus(game, state, city, project, base, duty)
+    return Rates(normal, base + base * min(extra+policy, 80)//1000, CIVIL.get(project['kind'], 10))
+
+
+def factor(game, state, key):
+    return rates(game, state, key).net
+
+
+def divide(normal, gross, tenths):
+    """Divide whole units. The farmer keeps any indivisible remainder."""
+    public = (gross-normal)*tenths//10
+    return dict(ordinary=normal, harvest=gross-normal, public=public, retained=gross-normal-public)
 
 
 # Local reading notes, not claims of a permanent garrison, ownership or a
@@ -269,6 +327,9 @@ EXAMPLES = {
 def example(game, state, city):
     if mode(state) < HISTORY or game.catalog.data['main_scenario']['group'] == 'if':
         return None
+    # The opening determines the station. A Liuzhong start does not move on its own.
+    if city.id == 'xiyu' and game.catalog.data.get('xiyu_station') == 'haitou' and city.owner == 'wei':
+        return 'loulan'
     for label, (when, owner, local) in EXAMPLES.items():
         if city.id in local and city.owner == owner and (state.year, state.month) >= when:
             return label
@@ -285,9 +346,11 @@ def details(game, state, key, stationed=None):
     military = row and row['kind'] in ARMY
     own = city.owner == state.player
     duty = rotation(game, state, city, stationed) if own or military else None
-    extra = bonus(game, state, city, row, base, duty)
-    output = dict(natural=base, total=_combined(pool, city, base, extra),
+    terms = rates(game, state, key, duty=duty)
+    output = dict(natural=base, total=terms.net,
                   choices=list(options(game, state, city, duty)) if own else [])
+    if reformed(game, state, city.owner):
+        output['reformed'] = True
     if story := example(game, state, city):
         output['example'] = story
     if duty and own:
@@ -296,12 +359,14 @@ def details(game, state, key, stationed=None):
         output['policy'] = POLICIES[key][2]
     if row and city.owner == row['owner']:
         officer = active_officer(state, city, row)
-        title = '勸農官'
-        if city.owner == 'wei' and (196, 10) <= (state.year, state.month) < (264, 1):
-            title = '典農中郎將' if row['level'] == 3 else '典農校尉'
+        title = '軍屯主將' if military else '勸農官'
+        if row['kind'] in CIVIL:
+            output.update(teams=civil_teams(state, city, row['level']), tenths=terms.tenths)
+            if city.owner == 'wei' and (196, 10) <= (state.year, state.month) < REFORM:
+                title = ('典農都尉', '典農校尉', '典農中郎將')[row['level'] - 1]
         output.update(kind=row['kind'], level=row['level'], office=title,
                       officer=game.person_name(state, row['officer']) if officer else None,
-                      active=bool(extra))
+                      active=terms.gross > terms.normal)
     return output
 
 
@@ -319,4 +384,4 @@ def recommend(game, state, city, shortage):
         return 'water'
     if rested and 'military' in available and row['population'] < 40000:
         return 'military'
-    return 'civil'
+    return 'civil' if 'civil' in available else None

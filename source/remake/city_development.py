@@ -761,11 +761,14 @@ def view(game, state):
                               for kind in ACTIONS} for actor in actors}
         best = {kind: min(actors, key=lambda ident: (-quotes[str(ident)][kind]['skill'], ref_sort_key(ident)))
                 for kind in ACTIONS} if actors else {}
+        split = {} if agriculture.FIELD in state.extension else None
         if winter_climate.enabled(state):
-            income, climate_income = climate_production(game, key, state)
+            income, climate_income = climate_production(game, key, state, split=split)
             production = dict(income=income, climate_production=climate_income)
         else:
-            production = dict(income=monthly_income(game, key, state))
+            production = dict(income=monthly_income(game, key, state, split=split))
+        if split:
+            production['farm_output'] = split
         result['cities'][key] = dict(owner=city.owner, **{field: row[field] for field in LIMITS},
             garrison_spirit=max(0, row.get('garrison_spirit', 100)-epidemic_effects.spirit_penalty(state,key,city.owner)),
             baseline=deepcopy(row['baseline']), cooldown=row['cooldown'], tax_rate=tax_rate(row['governance']),

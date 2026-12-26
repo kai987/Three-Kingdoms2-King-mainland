@@ -20,12 +20,17 @@ def read(path):
 
 original = read(base/'observations.tsv')
 before = read(base/'before-duty.tsv')
+soldiers = read(base/'before-share-observations.tsv')
 for k, previous in before.items():
     if k[1] == 3:
-        assert all(original[k][f] == n for f,n in previous.items() if f != 'ms'), k
+        assert all(soldiers[k][f] == n for f,n in previous.items() if f != 'ms'), k
 for metric in ('grain','owners','cities','draws','troops','reserves','projects'):
-    delta = [original[d,4,3][metric]-before[d,4,3][metric] for d in dates]
+    delta = [soldiers[d,4,3][metric]-before[d,4,3][metric] for d in dates]
     print('revised military', metric, min(delta), max(delta), 'unchanged', delta.count(0))
+for m in (3, 4):
+    for metric in ('grain','owners','cities','draws','troops','reserves','projects'):
+        delta = [original[d,m,3][metric]-soldiers[d,m,3][metric] for d in dates]
+        print('revised shares', m, metric, min(delta), max(delta), 'unchanged', delta.count(0))
 if sys.argv[1:]:
     repeat = read(Path(sys.argv[1]))
     for key, row in original.items():

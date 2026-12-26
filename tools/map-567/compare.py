@@ -13,8 +13,15 @@ def read(name):
     return result
 
 out = Path(sys.argv[1]) if len(sys.argv)>1 else root
-names = ['control', 'natural', 'fields', 'policies']
+names = ['control', 'natural', 'fields', 'private', 'policies']
 values = [read(n) for n in names]
+for stage in ('fields','policies'):
+    prior = read('before-share-'+stage)
+    current = values[names.index(stage)]
+    assert prior.keys() == current.keys()
+    print('compared before sharing', stage, 'unmatched', len(prior.keys() ^ current.keys()))
+    assert all(current[row] <= prior[row] for row in current)
+assert all(values[3][row] <= values[2][row] for row in values[2])
 groups = defaultdict(lambda:[0]*len(names))
 for name, data in zip(names, values):
     unmatched = data.keys() ^ values[0].keys()

@@ -118,7 +118,7 @@ def production_basis(game, state, city_id, row, town=None, *, farming=None):
     facility = state.extension.get('facilities', {}).get('cities', {}).get(city_id, {})
     town = town_level(game, state, city_id) if town is None else town
     if farming is None:
-        farming = agriculture.factor(game, state, city_id) if agriculture.FIELD in state.extension else 1000
+        farming = agriculture.rates(game, state, city_id) if agriculture.FIELD in state.extension else 1000
     return (town, facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
             base['land'], base['industry'], base['population'], base['governance'],
             economy_rules.version(state), grain_units.scale(), grain_units.current_rations(),
@@ -131,7 +131,7 @@ def _normal_income(game, city_id, state, date, town):
     # are applied by the caller for the specific forecast month.
     phase = getattr(game, '_ai_routes', None)
     row = state.extension.get('city_development', {}).get('cities', {}).get(city_id)
-    farming = agriculture.factor(game, state, city_id) if agriculture.FIELD in state.extension else 1000
+    farming = agriculture.rates(game, state, city_id, date) if agriculture.FIELD in state.extension else 1000
     cache = phase[1] if phase and phase[0] is game.catalog.data and row is not None else None
     if cache is not None:
         from . import canals, seismic_belts
@@ -147,26 +147,46 @@ def _normal_income(game, city_id, state, date, town):
         income = city_development.adjust_income(game, state, city_id, income, town=town, date=date)
     income = _test_income(game, scale_monthly_grain(facilities.adjusted_income(state, city_id, income)))
     if farming != 1000:
-        income['grain'] = (income['grain'] * farming + 500) // 1000
+        if farming.gross != farming.normal:
+            income['_farm'] = ((income['grain'] * farming.normal + 500) // 1000, farming.tenths)
+        income['grain'] = (income['grain'] * farming.gross + 500) // 1000
     if cache is not None:
         cache[key] = income.copy()
     return income
 
 
-def monthly_income(game, city_id, state, *, date=None, town=None):
+def _credit_harvest(income, percent, split):
+    """Close the private quote after local losses. No private fields escape the cache."""
+    regular = income['grain']
+    adjusted = regular * percent // 100
+    terms = income.pop('_farm', None)
+    if terms is not None:
+        ordinary, tenths = terms
+        parts = agriculture.divide(ordinary*percent//100, adjusted, tenths)
+        if split is not None:
+            split.update(parts)
+        regular = ordinary + (regular-ordinary)*tenths//10
+        adjusted -= parts['retained']
+    income['grain'] = adjusted
+    return regular
+
+
+def monthly_income(game, city_id, state, *, date=None, town=None, split=None):
     if winter_climate.enabled(state):
-        return climate_production(game, city_id, state, date=date, town=town)[0]
+        return climate_production(game, city_id, state, date=date, town=town, split=split)[0]
     date = date or (state.year, state.month)
     income = _normal_income(game, city_id, state, date, town)
     loss, commerce = regional_hazards.production_losses(state, city_id, date)
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
-    if loss:
+    if '_farm' in income:
+        _credit_harvest(income, 100-loss, split)
+    elif loss:
         income['grain'] = income['grain'] * (100-loss) // 100
     return income
 
 
-def climate_production(game, city_id, state, *, date=None, town=None):
+def climate_production(game, city_id, state, *, date=None, town=None, split=None):
     """Regular income and its climate breakdown at the same ledger date."""
     date = date or (state.year, state.month)
     income = _normal_income(game, city_id, state, date, town)
@@ -177,10 +197,8 @@ def climate_production(game, city_id, state, *, date=None, town=None):
         income['gold'] = income['gold'] * (100-commerce) // 100
     if loss:
         factor = min(factor, 100-loss)
-    regular = income['grain']
-    grain = regular * factor // 100
-    income['grain'] = grain
-    return income, dict(region=region, regular=regular, adjusted=grain, factor=factor)
+    regular = _credit_harvest(income, factor, split)
+    return income, dict(region=region, regular=regular, adjusted=income['grain'], factor=factor)
 
 
 def _frontier_sponsor(data, city_id, rule, owners, routes, outposts):
