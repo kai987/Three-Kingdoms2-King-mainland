@@ -20,7 +20,7 @@ class IslandTests(TestCase):
         self.assertNotIn('zhouhu',base.map_cities)
         self.assertEqual(world.identity('x',7),'b686746f4224df2fc6764e2ce8193a20bd040a55050a1a21dcc3b9863cd0240c')
         old=world.expand(base,s._world_pack,legacy=7)
-        new=s.world_catalog(base)
+        new=world.expand(base,s._world_pack,legacy=8)
         self.assertEqual(old.data['cities'],new.data['cities'][:-1])
         self.assertEqual(old.data['travel_routes'],new.data['travel_routes'][:-1])
         self.assertEqual(old.rules.runtime_capacity,1228)

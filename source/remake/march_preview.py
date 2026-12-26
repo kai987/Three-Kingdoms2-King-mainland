@@ -15,8 +15,8 @@ def _route_geometry():
 
 
 @lru_cache(maxsize=1)
-def _world_geometry():
-    """Compile the optional map once. A save still chooses its own active legs."""
+def _world_positions():
+    """Gateway registration is shared by every opening and save edition."""
     from . import world_campaign as world
     base = _route_geometry()
     positions = {key: world.position(row[3:5]) for key, row in world.SITES.items()}
@@ -30,11 +30,21 @@ def _world_geometry():
                 if positions.setdefault(key, point) != point:
                     raise ValueError('Conflicting world gateway positions')
 
-    result = dict(base)
-    for a, b, kind, via in world.ALL_ROUTES:
+    return positions
+
+
+@lru_cache(maxsize=3)
+def _world_geometry(station=None):
+    """Compile once per station. Reuse the rest of the original road graph."""
+    from . import world_campaign as world
+    positions = _world_positions()
+    if station:
+        positions = dict(positions, xiyu=world.position(world.xiyu.STATIONS[station][1:]))
+    result = dict(_world_geometry(None) if station else _route_geometry())
+    for a, b, kind, via in (world.XIYU_ROUTES if station else world.ALL_ROUTES):
         mode = 'sea' if kind == 'sea' else 'land'
         key = f'{a}:{b}:{mode}'
-        if key in result:
+        if key in result and not station:
             raise ValueError('Duplicate world route')
         parts = []
         for row in world.route_draw(a, b, kind, via, positions):
@@ -45,8 +55,8 @@ def _world_geometry():
     return result
 
 
-def _shape(key):
-    return _route_geometry().get(key) or _world_geometry().get(key)
+def _shape(key, station=None):
+    return _route_geometry().get(key) or _world_geometry(station).get(key)
 
 
 def _closure_at(route, date):
@@ -113,7 +123,8 @@ def _interruption(state, route):
                               for part in _shape(route['id'])['parts'] if part['mode'] == route['mode']])
     if not road_disasters.active(state):
         return None
-    index = road_disasters.road_index(True)
+    station = route.get('xiyu_station')
+    index = road_disasters.road_index(True, station) if station else road_disasters.road_index(True)
     rows = [r for r in road_disasters.active(state) if route['id'] in index.routes[r['piece']]]
     if not rows:
         return None
@@ -178,7 +189,7 @@ def map_road_status(catalog, state, *, game=None, quotes=None):
 def route_parts(route, source, target):
     """Return original SVG curves and the direction along the compiled road."""
     parent = route.get('parent_route')
-    geometry = _shape(parent or route['id'])
+    geometry = _shape(parent or route['id'], route.get('xiyu_station'))
     if geometry is None:
         return [], True
     if parent:

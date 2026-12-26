@@ -9,7 +9,7 @@ const index=require('../game/assets/portraits/index.json');
 const faces=create({fetch:async()=>({ok:true,json:async()=>index})});
 const roster=Object.keys(OfficerPaintings),rulers=Object.keys(CourtRulers);
 const ids=new Set([...roster,...rulers]);
-assert.deepEqual([roster.length,rulers.length,ids.size],[1098,122,1220]);
+assert.deepEqual([roster.length,rulers.length,ids.size],[1106,122,1228]);
 const css=fs.readFileSync(path.join(game,'portraits.css'),'utf8');
 const crops=new Map([...css.matchAll(/img\[data-face-crop="([^"]+)"\]\{transform:scale\(([\d.]+)\) translate\(([-\d.]+)%,([-\d.]+)%\)\}/g)]
  .map(([,key,scale,x,y])=>[key,[-x/100,-y/100,1/scale]]));
@@ -56,8 +56,8 @@ function verify(file,expected){
  assert.equal(openings,30);
  for(const id of Object.keys(index.people))assert(ids.has(id),id);
  assert(ids.has('historical-cai-yang-runan'));
- assert.equal(roster.concat(rulers).filter(id=>id.startsWith('world-')).length,136);
- assert.equal(Object.keys(PortraitFraming).length,1224);
+ assert.equal(roster.concat(rulers).filter(id=>id.startsWith('world-')).length,144);
+ assert.equal(Object.keys(PortraitFraming).length,1232);
  for(const id of ids){
   const asset=faces.asset(id);
   verify(asset.path,asset.width);
@@ -74,12 +74,24 @@ function verify(file,expected){
  }
  for(const key of ['0521','0952','0553','0032']){
   const id='san14-candidate-'+key,art=faces.entry(id).royal;
-  verify(art.path,1254);
+  verify(art.path,key==='0553'?887:1254);
   assert(art.center);
   checkCrop(faces.html(id,id,{size:'roster',enthroned:true}),art);
  }
  for(const url of (RegionalArt.townSymbols()+RegionalArt.portSymbols()).matchAll(/href="(\/assets\/regional\/[^"]+)"/g))verify(url[1]);
- assert.equal(digests.size,1224+27);
+ assert.equal(digests.size,1232+27+6);
+ for(const site of ['xihe','shangjun']){
+  assert.equal(RegionalArt.town(site),undefined);
+  assert.equal(RegionalArt.town(site,site),'xiongnu');
+  for(const tier of ['normal','large','giant','outpost']){
+   const symbol='town-xiongnu-'+tier;
+   assert.equal(RegionalArt.townSymbols().split('id="'+symbol+'"').length,2);
+  }
+  for(const mode of ['river','sea']){
+   assert.equal(RegionalArt.port(site+'@1,2',mode,site),'xiongnu-'+mode);
+   assert.equal(RegionalArt.port(site+'@1,2',mode),undefined);
+  }
+ }
  assert.equal(RegionalArt.town('luoyang'),undefined);
  assert.equal(RegionalArt.port('jiangxia@156,0'),undefined);
  assert.equal(RegionalArt.town('purusa'),'gandhara');
@@ -91,5 +103,5 @@ function verify(file,expected){
  const backup=faces.html(id,'薛永');
  assert(backup.includes('portrait-placeholder')&&!backup.includes('<img')&&!/\/(thumb|white)\//.test(backup));
  assert(!faces.html('../bad','').includes('src='));
- console.log(openings+' campaigns, '+ids.size+' distinct officers, 5 views each, 4 enthroned variants, 27 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.');
+ console.log(openings+' campaigns, '+ids.size+' distinct officers, 5 views each, 4 enthroned variants, 33 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.');
 })().catch(err=>{console.error(err);process.exitCode=1});

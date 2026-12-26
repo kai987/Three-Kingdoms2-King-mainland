@@ -58,6 +58,29 @@ class SurveyMarchTests(TestCase):
         self.assertEqual([q['days'] for q in quotes], [17,30])
         self.assertEqual(quotes[0]['distance_km'],quotes[1]['distance_km'])
 
+    def test_guangxin_channel_and_pre_correction_saves(self):
+        key = survey_march.PEARL
+        points = self.gis['paths']['611,793:737,796'][1]
+        self.assertEqual(round(distance(points), 1), 235.6)
+        apply = survey_march.apply
+        for full in [False, True]:
+            session = CampaignSession([CATALOG], record_journal=False)
+            args = dict(faction='wei', full_world=full, seed=564)
+            with patch.object(survey_march, 'apply', side_effect=lambda c: apply(c, previous=True)):
+                session.command('new', args, 0)
+                old = session.export_save(compact=True)
+            session = CampaignSession([CATALOG], record_journal=False)
+            with patch.object(survey_march, 'price', wraps=survey_march.price) as price:
+                session.command('new', args, 0)
+                new = session.export_save(compact=True)
+                self.assertNotEqual(new['catalog_sha256'], old['catalog_sha256'])
+                for count, save, km in [(1,new,270.3), (2,old,425.1), (2,old,425.1), (3,new,270.3)]:
+                    session.load_save(save, session.revision)
+                    self.assertEqual(save, session.export_save(compact=True))
+                    self.assertEqual(find(session.game.catalog.data, key)['distance_km'], km)
+                    self.assertEqual(bool(session.view()['catalog'].get('prior_guangxin')), save is old)
+                    self.assertEqual(sum(c.args[0]['id']==key for c in price.call_args_list), count)
+
     def test_height_changes_time_not_map_distance(self):
         leg=find(self.data,'anding:shuofang:land')
         shorter=find(self.data,'xiping:wuwei:land')

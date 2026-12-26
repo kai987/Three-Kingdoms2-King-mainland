@@ -1585,7 +1585,13 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 
 /* Map 2.1. Land below the road network, small insignia above the castles. */
 #stage:not([data-topic=realm][data-realms=on]) :is(#realm-areas,#realm-marks){display:none}
+.islet-caption{display:none}
+#world-map[data-range=local] .islet-caption{display:inline;font:700 1.85px var(--ui);fill:#ffedc1;stroke:#292114;stroke-width:.38px;paint-order:stroke;stroke-linejoin:round}
 .realm-tints{opacity:.46}
+.coast-rim{stroke:#15211f;stroke-width:.85;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.realm-tints .coast-rim{stroke:#ffdd9a;stroke-opacity:.55}
+#district-layer .coast-rim{stroke:#24241ee0;stroke-width:1.1}
+#people-areas .coast-rim{stroke-opacity:.68}
 .realm-tints [data-territory],#people-areas [data-people-district]{
  stroke:#15211f;stroke-width:.85;vector-effect:non-scaling-stroke;stroke-linejoin:round
 }
@@ -2040,3 +2046,12 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
  #dialog .dialog-actions button{min-height:44px;padding-inline:10px}
  #inspector .resources{font-size:14px}
 }
+
+/* One-way lanes keep their screen weight and leave the berths clear. */
+.sailing-direction path{transform:scale(var(--sailing-scale,1));fill:#ffedb0;stroke:#143c45;stroke-width:1.15;stroke-linejoin:round}
+#world-map:not([data-range=local]) [data-arrow-range=local],
+#world-map[data-range=atlas] [data-arrow-range=near],
+[data-ice-state="3"]+.sailing-direction,
+#stage:not([data-network=true]) #world-map:is([data-districts],[data-d22=full]) .sailing-direction,
+#stage[data-network=true] [data-layers-off~="river"] .river-lane+.sailing-direction,
+#stage[data-network=true] [data-layers-off~="sea"] .coastal-lane+.sailing-direction{display:none}

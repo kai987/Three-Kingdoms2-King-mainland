@@ -18,18 +18,19 @@ EXISTING = dict(longzhong='historical_three_visits',
                 xuyou='historical_guandu', huang='historical_cao_southern_campaign',
                 sima='historical_gaopingling', yinping='historical_wei_invades_shu')
 # Date, ownership and actual duty outrank the historical script.
-DEATH = {'zhangjue':607, 'hejin':132, 'lubu':736, 'changan':42, 'sunce':557, 'baidi':952,
+DEATH = {'southrevolt':'world-xiongnu-chief', 'zhangjue':607, 'hejin':132, 'lubu':736, 'changan':42, 'sunce':557, 'baidi':952,
          'masu':765, 'wuzhang':440, 'weiyan':189, 'maicheng':147, 'zhonghui':406, 'ganlu':530}
-HEIRS = {'sunce':553, 'baidi':945, 'lubu':42, 'changan':893, 'ganlu':348}
-SURRENDER = {'chengdu','jianye'}
+HEIRS = {'southrevolt':81, 'sunce':553, 'baidi':945, 'lubu':42, 'changan':893, 'ganlu':348}
+SURRENDER = {'chengdu','jianye','southcourt'}
+SOUTH = {'southrevolt','southescort','southcourt'}
 RAIDS = dict(guangzong=20, wuchao=40, fire=35, white=20, jieting=25,
              wangling=10, guanqiu=15, dan=25, yinping=20, floodfan=30,
              chencang=15, wuyin=8, qishan=16, jlongxi=6, jtao=8, jescort=7,
              jniutou=12, jxiping=10, jnanan=15, jdidao=8, jtaoxi=10, jduan=16,
              jluo=12, jhouhe=12)
-CONFLICTS = set(RAIDS) | SURRENDER | {'fleet','jiahq','xuyou','huang','maicheng'}
+CONFLICTS = set(RAIDS) | (SURRENDER - {'southcourt'}) | {'fleet','jiahq','xuyou','huang','maicheng'}
 # Political alternatives still carry a cost but do not remove a person or city.
-SPIRIT = dict(scarves=10, sunquan=8, wei=10, han=10, wu=10, jin=10, regent=8,
+SPIRIT = dict(southescort=8, scarves=10, sunquan=8, wei=10, han=10, wu=10, jin=10, regent=8,
               sima=6, ganlu=-10, khan=10, seal=5, fleet=8, huang=5, himiko=4, steppe=-8,
               capital=-10, eunuchs=-10, kebineng=-10, floodfan=-20, chencang=-4, wuyin=10, qishan=-3,
               jlongxi=-2, jtao=4, jescort=3, jniutou=-8, jxiping=-3, jnanan=-5,
@@ -59,6 +60,8 @@ def definition(state, person):
 
 
 def pid(number):
+    if isinstance(number,str):
+        return number
     return f'san14-candidate-{number:04}'
 
 
@@ -82,6 +85,19 @@ def longzhong_city(state, turn):
     return None
 
 
+def opening_story(story, catalog):
+    # Victory City belongs to the Satavahanas in early starts. The event
+    # must not swap its ruler or assume a dynasty that never spawned.
+    if story.key in SOUTH and 'south_xiongnu' in catalog.factions:
+        seat = catalog.factions['south_xiongnu']['city']
+        return story._replace(seats=((seat,'south_xiongnu'), *story.seats[1:]))
+    if story.key=='pallava':
+        owner = catalog.data['initial_owners'].get('vijayapuri')
+        if owner:
+            return story._replace(seats=(('vijayapuri',owner),))
+    return story
+
+
 def _due(game, state):
     if (state is None or state.phase != 'city'
             or (game.catalog.data.get('main_scenario') or {}).get('group') == 'if'):
@@ -99,6 +115,8 @@ def _due(game, state):
             seat = longzhong_city(state, state.turn)
             return tuple(s._replace(seats=((seat, 'shu'),)) if s is plan else s
                          for s in due if s is not plan or seat)
+        if any(s.key=='pallava' or s.key in SOUTH for s in due):
+            return tuple(opening_story(s,game.catalog) for s in due)
     return due
 
 
@@ -188,6 +206,11 @@ def _options(game, state, s):
                 or any(state.officers[i].faction_id==owner for i in game._march_ids(state)
                        if i in state.officers)):
             return None
+        if key == 'southcourt':
+            # A court visit cannot hand the AI's later conquests to Cao Cao.
+            if sum(c.owner == owner for c in state.cities.values()) != 1:
+                return None
+            return (city,None)
         approaches = ('guanghan','jiameng','hanzhong','yinping') if key=='chengdu' else (
             'wujun','lujiang','wuchang','nanjun','chaisang')
         if not any(c in state.cities and state.cities[c].owner=='wei' for c in approaches):
@@ -335,7 +358,7 @@ def validate(catalog,state,receipts):
     if choices.keys() != active or any(v not in ('record','diverge') for v in choices.values()):
         raise ValueError('History choice ledger mismatch')
     for k in active:
-        s, turn = STORIES[k], receipts[k]
+        s, turn = opening_story(STORIES[k],catalog), receipts[k]
         if s.key == 'longzhong' and not longzhong_city(state, turn):
             raise ValueError('Longzhong requires a completed third visit')
         stamp = catalog.data['start_year']*12 + catalog.data['start_month']-1 + (turn-1)//3
@@ -355,6 +378,8 @@ def valid_details(s,d):
     if d['branch']=='diverge':
         return (-COST <= d['gold'] <= 0 and d['grain']==d['relation']==d['troops']==0
                 and 0<=d['morale']<=4)
+    if s.key in ('xiyu','pallava'):
+        return all(d[k] == 0 for k in FIELDS - {'branch'})
     if s.key == 'longzhong':
         return 0 <= d['relation'] <= 10 and d['gold'] == d['grain'] == d['troops'] == d['morale'] == 0
     if s.key == 'ganlu' and not SPIRIT['ganlu'] <= d['morale'] <= 0:

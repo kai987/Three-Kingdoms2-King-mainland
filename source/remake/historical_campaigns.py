@@ -850,9 +850,14 @@ def validate_event(catalog, state, row):
     kind = row['kind']
     turn = state.extension.get(RECEIPTS, {}).get(kind)
     factions = EVENT_FACTIONS[kind]
+    if kind == history_arc.kind('pallava'):
+        factions = (catalog.data['initial_owners'].get('vijayapuri'),)
     cities = row['city_ids']
     if kind == history_arc.kind('longzhong'):
         cities_ok = type(turn) is int and cities == [history_arc.longzhong_city(state, turn)]
+    elif kind in history_arc.STORIES and history_arc.STORIES[kind].key in history_arc.SOUTH:
+        story = history_arc.opening_story(history_arc.STORIES[kind],catalog)
+        cities_ok = cities == [city for city,_ in story.seats]
     elif kind == ALLIANCE_ENDED:
         cities_ok = (len(cities) == 2 and cities[0] != cities[1]
                      and all(city in side for city, side in zip(cities, JINGZHOU_FRONT)))

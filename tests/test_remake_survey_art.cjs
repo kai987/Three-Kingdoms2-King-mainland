@@ -16,7 +16,9 @@ const assets=path.join(root,'game/assets/loading/history');
 const checks=new Set();
 for(const [key,w,h,input,display,large] of audit('map-544')){
  if(key==='rui'){
-  assert.equal(hash(path.join(root,'game/assets/court/rulers/san14-candidate-0501.webp')),display);
+  const rui=require('../docs/verification/map-564/portraits.json').find(p=>p.id==='san14-candidate-0501');
+  assert.equal(rui.material,'coral');
+  assert.equal(hash(path.join(root,'game',rui.path)),rui.sha);
   continue;
  }
  assert(expected.delete(key)&&gallery.includes(key),key);

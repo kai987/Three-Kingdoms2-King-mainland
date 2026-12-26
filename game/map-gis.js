@@ -36,6 +36,9 @@
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
   ['typhoon',{x:1105,y:894,zoom:4.3}],
+  ['yilou',{x:1529,y:221,zoom:22}],
+  ['shanyin',{x:1259,y:591,zoom:23}],
+  ['dunxun',{x:695,y:1184,zoom:22}],
   ['border',{x:775,y:867,zoom:19}],
   ['zhouhu',{x:1421.5,y:496.5,zoom:12}],
   ['xiapi',{x:1180,y:481,zoom:21}],
@@ -80,8 +83,37 @@
    if(!byPair.has(key+':'+type))byPair.set(key+':'+type,v);
   }
  }
- function register(base,date,expanded){
-  const e=data.dates[date],extent=root.GameMapExtent;
+ // Use the local tangent along the wet centreline. The last vertex often
+ // turns sharply towards a pier and is a poor guide to sailing direction.
+ function directionMarks(points){
+  const lengths=[0];
+  for(let i=1;i<points.length;i++){
+   const [x,y]=points[i-1],[a,b]=points[i];
+   lengths.push(lengths[i-1]+Math.hypot(a-x,b-y));
+  }
+  const total=lengths.at(-1);
+  if(total<4)return '';
+  const count=2*Math.floor(total/40)+1;
+  let j=1,html='';
+  function sample(distance){
+   while(j<lengths.length-1&&lengths[j]<distance)j++;
+   const t=(distance-lengths[j-1])/(lengths[j]-lengths[j-1]);
+   return points[j-1].map((x,i)=>x+t*(points[j][i]-x));
+  }
+  for(let i=0;i<count;i++){
+   const mid=total*(i+.5)/count,span=Math.min(1.5,total/(4*count));
+   const [a,b]=sample(mid-span),[x,y]=sample(mid),[u,v]=sample(mid+span);
+   const angle=Math.atan2(v-b,u-a)*180/Math.PI;
+   const density=i===(count-1)/2?'all':i%2?'near':'local';
+   html+='<g data-arrow-range="'+density+'" transform="translate('+x.toFixed(3)+' '+y.toFixed(3)+') rotate('+angle.toFixed(2)+')">'+
+    '<path d="M-7 -1.5H0V-5L8 0L0 5V1.5H-7Z"/></g>';
+  }
+  return '<g class="sailing-direction" aria-hidden="true">'+html+'</g>';
+ }
+ function register(base,date,expanded,legacyStation=false,priorGuangxin=false){
+  // Never change the current chart while drawing an older priced itinerary.
+  const paths=priorGuangxin?{...data.paths,...data.priorGuangxin}:data.paths;
+  const e=(legacyStation&&root.GameSurveyView?.priorEdition?.(date))||data.dates[date],extent=root.GameMapExtent;
   if(!extent.active||!e)return;
   const positions={},regional={...root.GameMapGeography.cities},legacy=new Map(),arcs=new Map(),ports=new Map();
   for(const [id,[xy,,old]] of Object.entries(e.sites)){
@@ -133,11 +165,11 @@
    const segments=chain.slice(1).map((b,i)=>arcs.get(chain[i]+':'+b));
    if(segments.every(Boolean))add(chain[0],chain.at(-1),segments.flat());
   }
-  for(const [key,[,points]] of Object.entries(data.paths)){
+  for(const [key,[,points]] of Object.entries(paths)){
    const [a,b,...rest]=key.split(':');
    if(!rest.length)add(a,b,points);
   }
-  const track=v=>v.parts.flatMap(([key,rev])=>rev?reverse(data.paths[key][1]):data.paths[key][1]);
+  const track=v=>v.parts.flatMap(([key,rev])=>rev?reverse(paths[key][1]):paths[key][1]);
   for(const v of data.voyages){
    const [a,b]=v.stops.map(k=>k.split('@')[1]);
    add(a,b,track(v));
@@ -202,19 +234,22 @@
   // survey geometry is fixed, but route order determines which shared lane
   // supplies the arrow, discovery class and tooltip. Never key by date alone.
   let lastKey,lastLayer,lastSymbols;
-  function scene({activeIds,centres,seaRoutes,riverLines,discoveredIds}){
+  function scene({activeIds,centres,seaRoutes,riverLines,discoveredIds,camp}){
    const routes=[...riverLines,...seaRoutes];
    const symbols=root.GameHarbours.symbols;
-   const key=JSON.stringify([[...activeIds],[...discoveredIds],centres?[...centres]:null,
+   const key=JSON.stringify([camp,[...activeIds],[...discoveredIds],centres?[...centres]:null,
     routes.map(r=>[r.id,r.from,r.to,r.canal,r.mode,!!r.one_way])]);
    if(key===lastKey&&symbols===lastSymbols)return lastLayer;
-   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres);
+   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp);
    lastKey=key;
    lastSymbols=symbols;
    return lastLayer=Object.freeze(layer);
   }
-  function buildLayer(activeIds,routes,discoveredIds,symbols,centres){
+  function buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp){
    const land=[],spans=new Map(),landings=new Map(),piers=[],lanes=new Map(),used=new Set();
+   const seen=new Set();
+   // Regular services own a common trunk before optional exploration lines.
+   const pending=new Map();
    for(const r of routes){
     if(!activeIds.has(r.from)||!activeIds.has(r.to))continue;
     const v=voyageIndex.get(r.id)||voyageIndex.get('historical_canal_'+r.canal)||
@@ -222,17 +257,24 @@
     if(!v)continue;
     for(const k of v.stops)used.add(k);
     for(const [key,rev] of v.parts){
-     if(lanes.has(key))continue;
-     const [kind,ps]=data.paths[key];
+     const reverseCourse=r.from===v.to?!rev:!!rev;
+     const shared=pending.get(key);
+     if(!shared)pending.set(key,{r,v,rev:reverseCourse,directed:!!r.one_way});
+     else if(!r.one_way||shared.rev!==reverseCourse)shared.directed=false;
+    }
+   }
+   const ordered=[...pending].sort(([a],[b])=>Number(paths[a][0]==='explore')-Number(paths[b][0]==='explore'));
+   for(const [key,{r,v,rev,directed}] of ordered){
+     const [kind,ps]=paths[key];
      const found=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
-     const parts=root.GameSurveyView?.reaches(root.GameMapSurvey,key,kind,ps,rev)??[[kind,rev?reverse(ps):ps]];
-     lanes.set(key,parts.map(([medium,points],i)=>{
+     const parts=root.GameSurveyView?.visibleReaches(seen,key,kind,ps,rev)??[[kind,rev?reverse(ps):ps]];
+     lanes.set(key,parts.map(([medium,points])=>{
       const sea=medium==='sea'||medium==='explore';
       const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
       return '<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
-       (found?' data-discovered-route="'+v.id+'"':'')+(r.one_way&&i===parts.length-1?' marker-end="url(#oneway-river-arrow)"':'')+' d="'+line(points)+'"/>';
+       (found?' data-discovered-route="'+v.id+'"':'')+' d="'+line(points)+'"/>'+
+       (directed?directionMarks(points):'');
      }).join(''));
-    }
    }
    function crossing(ps){
     const a=ps[0],b=ps.at(-1),key=[a,b].map(p=>p.map(v=>v.toFixed(5)).join(',')).sort().join(':');
@@ -292,7 +334,10 @@
    for(const k of used){
     const [bank,berth,modes]=data.ports[k],sea=modes.includes('sea')||modes.includes('explore'),kind=sea?'sea':'river';
     const [x,y]=landing(k);
-    const scale=root.GameHarbours.portScale??.028,local=globalThis.RegionalArt?.port(k);
+    const scale=root.GameHarbours.portScale??.028,local=globalThis.RegionalArt?.port(k,kind,camp);
+    const island=root.GameCoasts?.islets[k];
+    if(island)icons.push(`<path data-islet="${k}" d="${line(island)}Z" fill="#76873e" stroke="#ecc993" stroke-width=".12"/>`);
+    if(island)icons.push(`<text class="islet-caption" x="${x}" y="${y+3.1}" text-anchor="middle">島港</text>`);
     icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#'+(local?'port-'+local:'quay-'+kind)+'" transform="translate('+x+' '+y+') scale('+(berth[0]>bank[0]?-scale:scale)+' '+scale+')"/>');
    }
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+
@@ -312,8 +357,8 @@
    }
    return site?.[3]?.[tier];
   }
-  const gis={scene,expanded,segments,journey,inland,focus,
-   channel:id=>data.works[id]?.[2].map(k=>line(data.paths[k][1])).join('')};
+  const gis={scene,expanded,legacyStation,priorGuangxin,segments,journey,inland,focus,
+   channel:id=>data.works[id]?.[2].map(k=>line(paths[k][1])).join('')};
   return Object.freeze({...base,...layout,regional,epoch:date,gis,path,harbourRoad,
    // All square paintings use the same projection scale. Keep the original
    // diamond for an unbuilt site. Inland offsets are positions only.

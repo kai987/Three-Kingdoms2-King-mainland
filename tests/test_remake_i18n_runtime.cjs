@@ -85,6 +85,7 @@ vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'game/i
   ['217年7月中旬　各势力本旬行动完成，进入下一旬战略阶段；每旬固定10天。','217年7月中旬　各勢力の今旬の行動が終了し、次の旬の戦略段階に入ります。1旬は10日です。'],
   ['武 40 / 知 70 / 德 60。武知为参考生涯的本作设计值，并非《三国志14》原始能力。年代含游戏估计，详见来源。','武 40 / 知 70 / 徳 60。武力・知力は事績を参考にした本作独自の設定値で、『三国志14』の原能力値ではありません。年代にはゲーム用の推定を含みます。根拠は出典を参照してください。'],
  ];
+ cases.push(['蜀汉','蜀漢'],['孙吴','孫呉'],['孫吳','孫呉'],['孙呉','孫呉'],['蜀汉・孙吴','蜀漢・孫呉']);
  for(const[source,expected]of cases){const translated=i18n.t(source,'ja');assert.equal(translated,expected,source);assert.equal(i18n.t(translated,'ja'),expected,'Japanese translation must be idempotent: '+source);}
  for(const row of rows){const once=i18n.t(row.title,'ja');assert.equal(i18n.t(once,'ja'),once,row.title);assert(!once.includes('の戦いの戦い'),row.title);}
  assert.equal(i18n.t('关羽','zh-Hant'),'關羽');

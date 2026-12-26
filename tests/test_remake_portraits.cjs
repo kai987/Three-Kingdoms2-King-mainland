@@ -101,7 +101,8 @@ const source=fs.readFileSync(require('node:path').join(__dirname,'../game/app.js
  assert.equal(shipped.people['historical-wang-jian-liaodong'].kind,'nes_original');
  assert.equal(shipped.people['historical-wang-jian-liaodong'].original_id,11);
  // Include the former placeholder and frontier overrides in the migration.
- for(const pid of [...Object.keys(shipped.people),'world-zhouhu-chief','world-zhouhu-guard']){
+ const india=['ujjain','paithan','vijayapuri'].flatMap(k=>['chief','guard'].map(job=>'world-'+k+'-'+job));
+ for(const pid of [...Object.keys(shipped.people),'world-zhouhu-chief','world-zhouhu-guard',...india]){
   const art=released.asset(pid);
   assert(art&&/^\/assets\/(officers|court\/rulers|frontier)\//.test(art.path),pid);
   assert(fs.existsSync(__dirname+'/../game'+art.path),pid);
@@ -131,5 +132,5 @@ const source=fs.readFileSync(require('node:path').join(__dirname,'../game/app.js
  const redrawnJapanese=released.html(additions[0],'宋建',{size:'detail',source:true});
  assert(redrawnJapanese.includes('史実の容貌ではありません'));assert(!redrawnJapanese.includes('白背景'));
  assert(!released.failAsset(additions[0],shipped.people[additions[0]].white.path));
- console.log('Modern paintings: 1083 archive identities + Zhouhu, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed');
+ console.log('Modern paintings: 1083 archive identities + Zhouhu and six South Asian paintings, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed');
 })().catch(error=>{console.error(error);process.exitCode=1});

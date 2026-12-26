@@ -1211,6 +1211,26 @@
         "save"
       ]
     },
+    "tests/test_remake_india.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_xiyu.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_strategy.py": {
       "tier": "related",
       "groups": [

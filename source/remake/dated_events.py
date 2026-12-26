@@ -118,7 +118,8 @@ def visible_factions(catalog, state=None):
                 # faction identity, colors, ownership and save data stay fixed.
                 if not row.get('world_realm') and leader!=catalog.data['faction_rulers'].get(row['id']):
                     row['name']=name
-            row['display_name']=row['captain'] if '势力' in row['name'] or '勢力' in row['name'] else row['name']
+            generic = not row.get('world_realm') and ('势力' in row['name'] or '勢力' in row['name'])
+            row['display_name']=row['captain'] if generic else row['name']
         rows.append(row)
     return rows
 

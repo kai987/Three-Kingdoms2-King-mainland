@@ -91,6 +91,8 @@ def process_ruler_death(game, state):
 # Each pair is a rostered nominee, and the earliest month they can be admitted
 # directly from a free roster in a city the faction still holds, if documented.
 _SUCCESSORS = {
+    ('south_xiongnu', 'world-xiongnu-chief'): ((81, None),),
+    ('south_xiongnu', _person(81)): ((306, None),),
     ('wei', _person(526)): ((501, (226, 5)), (533, None)),  # Cao Pi → Cao Rui, Cao Lin
     ('wei', _person(501)): ((529, (239, 1)),),  # Cao Rui → adopted son Cao Fang
     ('wei', _person(529)): ((530, (254, 10)),),  # Cao Fang → Cao Mao

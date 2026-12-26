@@ -190,6 +190,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          # Rules and parity use the complete engine, without the art and GIS archives.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source/
+            /game/config/
+            /game/assets/map-presentation.json
+            /game/assets/battlefields/index.json
+            /crates/march-core
+            /game/build_march_core.py
+            /game/march-worker.js
+            /game/march-abi.js
+            /game/wasm
+            /game/data/campaigns/217-07.json
+            /tests/test_remake_march_core.py
+            /tests/campaign_fixtures.py
+            /tests/fixtures/march-catalog-before-266-expansion.json.gz
+            /tests/march_wasm_parity.cjs
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'
@@ -306,6 +323,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          # Rules and parity use the complete engine, without the art and GIS archives.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source/
+            /game/config/
+            /game/assets/map-presentation.json
+            /game/assets/battlefields/index.json
+            /tools/campaign-soak
+            /game/data/campaigns
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'
@@ -338,6 +364,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          # Rules and parity use the complete engine, without the art and GIS archives.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source/
+            /game/config/
+            /game/assets/map-presentation.json
+            /game/assets/battlefields/index.json
+            /tools/campaign-soak
+            /game/data/campaigns
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'

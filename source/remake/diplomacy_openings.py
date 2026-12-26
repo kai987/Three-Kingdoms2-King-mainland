@@ -72,22 +72,98 @@ LATE_COALITION = frozenset(('mainland227-02', 'mainland234-02', 'mainland238-01'
 LATE_RELATIONS = (('shu', 'wu', FRIENDLY), ('wei', 'shu', ENEMY), ('wei', 'wu', ENEMY))
 
 
+def frontier(date, modern=True, historical=True):
+    """Sparse opening evidence. Only the period and polity IDs are static.
+
+    See docs/verification/map-565/diplomacy.md for the sources, date cuts
+    and estimated proxies. No city scan, permanent treaty or per-turn reset.
+    """
+    year = date // 100
+    if not modern:
+        yield from (
+            ('realm_yamatai', 'realm_kuna', DANGEROUS),
+            ('realm_ito', 'realm_yamatai', FRIENDLY),
+            ('realm_dunxun', 'realm_funan', 65),
+            ('realm_okjeo', 'goguryeo', 45),
+            ('realm_buyeo', 'realm_yilou', DANGEROUS if year >= 224 else DISCORD),
+        )
+        return
+    # Sanguozhi 30. Trade does not imply common command of the islands.
+    yield 'realm_yamatai','realm_kuna',DANGEROUS
+    yield 'realm_yamatai','realm_ito',FRIENDLY
+    for island in ('na','fumi','matsura','tsushima','iki'):
+        yield 'realm_yamatai','realm_'+island,65
+    for near,far in (('tsushima','iki'),('tsushima','gaya'),('iki','matsura'),
+                     ('gaya','saro'),('gaya','dongye'),('gaya','yamatai'),
+                     ('zhouhu','mokji'),('zhouhu','baekje')):
+        yield 'realm_'+near,'realm_'+far,60
+    yield 'realm_okjeo','goguryeo',40
+    yield 'realm_dongye','goguryeo',45
+    # Liang shu 54 and western Deccan inscriptions.
+    yield 'realm_dunxun','realm_funan',75
+    if year < 225:
+        yield 'realm_ujjain','realm_paithan',35
+    if not historical:
+        return
+    yield 'realm_buyeo','realm_yilou',DANGEROUS if year >= 224 else DISCORD
+    if 190 <= year < 239:
+        yield 'realm_buyeo','gongsun',75
+        yield 'goguryeo','gongsun',20 if year>=204 else 40
+    if 220 <= year < 265:
+        yield 'realm_buyeo','wei',75 if year>=245 else 65
+    # 238-01 already supplies the 36-turn Liaodong pact, with its own score.
+    if 23801 < date < 24201:
+        yield 'goguryeo','wei',65
+    if 242 <= year < 255:
+        yield 'goguryeo','wei',15 if year<=246 else 35
+    if 23812 <= date < 26501:
+        yield 'realm_yamatai','wei',80 if year<=249 else 65
+    if 246 <= year < 265:
+        yield 'realm_dongye','wei',65
+    # Only use the named court. 'wei' represents Jin in 279.
+    if 22202 <= date < 26501:
+        for state in ('shanshan','qiuci','yutian'):
+            yield 'realm_'+state,'wei',70 if year<240 else 60
+    if 229 <= year < 249:
+        yield 'realm_taxila','wei',70
+    if 227 <= year < 280:
+        yield 'realm_funan','wu',72
+        yield 'realm_linyi','wu',60
+    if 247 <= year < 264:
+        yield 'realm_liangshao','shu',60
+        yield 'realm_liangshao','wei',40
+    if 220 <= year < 235:
+        yield 'realm_danhan','realm_zhangbei',30 if year<233 else 60
+        yield 'realm_zhangbei','wei',70 if year<233 else 35
+        yield 'realm_danhan','wei',70 if year<224 else 35
+    # Han service, Neihuang, Pingyang, then the post-206 accommodation.
+    if date < 18803:
+        yield 'south_xiongnu','han',85
+        yield 'south_xiongnu','yellow_turban',20
+    elif year < 195:
+        if 190 <= year <= 191:
+            yield 'south_xiongnu','yuan_shao',60
+        if year >= 192:
+            yield 'south_xiongnu','wei',20
+            yield 'south_xiongnu','yuan_shao',35
+    elif year == 202:
+        yield 'south_xiongnu','gao_gan',70
+        yield 'south_xiongnu','wei',30
+    elif 206 <= year < 217:
+        yield 'south_xiongnu','wei',65
+
+
 def apply(catalog, state, pool, pair_key):
     scenario = catalog.data['id']
     present = {city.owner for city in state.cities.values()} - {'neutral'}
     defined = set(catalog.factions) - {'neutral'}
     relations = list(RELATIONS.get(scenario, ()))
-    # Regional ties are gameplay estimates, not claims of formal alliances.
-    # Sanguozhi 30 (Wa, Yilou, Okjeo) and Liang shu 54 (Dunsun).
-    for a, b, score in (
-        ('realm_yamatai', 'realm_kuna', DANGEROUS),
-        ('realm_ito', 'realm_yamatai', FRIENDLY),
-        ('realm_dunxun', 'realm_funan', 65),
-        ('realm_okjeo', 'goguryeo', 45),
-        ('realm_buyeo', 'realm_yilou', DANGEROUS if state.year >= 224 else DISCORD),
-    ):
-        if {a, b} <= present:
-            pool['relations'].setdefault(pair_key(a, b), score)
+    if catalog.data.get('full_world'):
+        modern = catalog.data.get('frontier_diplomacy') == 1
+        historical = catalog.data.get('main_scenario',{}).get('group') != 'if'
+        for a, b, score in frontier(state.year*100+state.month, modern, historical):
+            if a in present and b in present:
+                pool['relations'].setdefault(pair_key(a, b), score)
     treaties = list(TREATIES.get(scenario, ()))
     if scenario in COALITIONS:
         members, opponent = COALITIONS[scenario]

@@ -9,10 +9,17 @@ from remake.history_arc import STORIES, SURRENDER, DEATH, RAIDS, SPIRIT, EXPEDIT
 
 
 def entry(s):
+    if s.key=='pallava':
+        return dict(counts=[1,0,1],front=False,title=s.title,text=s.context,alternative=s.alternative,
+                    effect=('收錄南方見聞，城池歸屬不變','南方の報せを記録する。都市の所属は変わらない'),
+                    sources=[['Pallavas','https://doi.org/10.1002/9781119399919.eahaa00499']])
     book = {'S':'三國志','H':'後漢書','J':'晉書'}[s.source[0]]
     chapter = book+'/卷'+s.source[1:].zfill(2)
     sides = list(dict.fromkeys(owner for _,owner in s.seats))
     action = {
+        'southrevolt':('羌渠身亡，於夫羅統領在外部眾','羌渠が死亡し、於夫羅が出征部隊を率いる'),
+        'southescort':('騎兵護送天子','騎兵が天子を護衛'),
+        'xiyu':('遣使撫勞西域三國 · 城池歸屬不變','西域三国に返使を送る · 都市の所属は変わらない'),
         'ganlu':('曹髦遇弒，司馬昭暫掌魏政 · 六月若條件允許則迎立曹奐',
                  '曹髦が弑され、司馬昭が一時国政を担う · 六月に条件が整えば曹奐を擁立'),
         'longzhong':('採納隆中對 · 孫權仍主政時，對吳外交 +10（至上限）',
@@ -51,6 +58,10 @@ def entry(s):
         delta=10 if key in ('himiko','seal') else -8
         effect=tuple(t+f' · 外交 {delta:+d}' for t in effect)
     sources = [chapter]
+    if key == 'southescort':
+        sources.append('資治通鑑/卷061')
+    if key == 'southcourt':
+        sources.append('晉書/卷101')
     if key == 'ganlu':
         sources.extend(('晉書/卷002', '資治通鑑/卷077', '世說新語/賢媛'))
     row = dict(counts=[len(sides),len(s.cast),len(s.seats)],front=False,title=s.title,
@@ -60,6 +71,11 @@ def entry(s):
         row['intro'] = (
             '「司馬昭之心，路人所知也。」曹髦決意親討司馬昭。王經苦諫，王沈、王業卻已出宮告密。宮中僅有數百人可用，還要拔劍登輦，親自出宮嗎？',
             '「司馬昭の心は道行く者さえ知っている」。曹髦は自ら司馬昭を討つと決めた。王経は諫めたが、王沈と王業はすでに宮中を抜け出し密告した。手勢はわずか数百人。それでも剣を抜き、輦に乗って出撃するか。')
+    if key == 'xiyu':
+        row['intro'] = (
+            '鄯善、龜茲、于闐的使者越過流沙，帶著方物來到洛陽。西域久未通使，今可遣使回訪，重開往來。陛下意下如何？',
+            '鄯善・亀茲・于闐の使節が砂漠を越え、貢物を携えて洛陽に参りました。西域との往来は久しく途絶えております。今こそ返使をお送りになってはいかがでしょうか。')
+        row['sources'].append(['後漢書/卷88', 'https://zh.wikisource.org/zh-hant/後漢書/卷88'])
     return row
 
 

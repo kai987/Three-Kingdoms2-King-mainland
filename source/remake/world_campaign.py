@@ -8,14 +8,16 @@ import json
 
 from . import grain_units, plateau_march
 from .world_sites import SITES as ORIGINAL_SITES, ROUTES as ORIGINAL_ROUTES
-from . import rim_sites, zhouhu
+from . import southern_xiongnu, india, rim_sites, xiyu, zhouhu
 from .world_bridges import BRIDGE_DAYS
 
 # Never insert between the saved sites: role numbers are derived from order.
 V7_SITES = {**ORIGINAL_SITES, **rim_sites.SITES}
-SITES = {**V7_SITES, 'zhouhu': zhouhu.SITE}
+V9_SITES = {**V7_SITES, 'zhouhu': zhouhu.SITE}
+SITES = {**V9_SITES, **india.SITES}
 V7_ALL_ROUTES = ORIGINAL_ROUTES + rim_sites.ROUTES
-ALL_ROUTES = V7_ALL_ROUTES + [zhouhu.ROUTE]
+ALL_ROUTES = V7_ALL_ROUTES + [zhouhu.ROUTE] + india.ROUTES
+XIYU_ROUTES = tuple(row for row in ALL_ROUTES if 'xiyu' in row[:2])
 BACTRIA = frozenset(('balkh', 'emshi', 'termez', 'dalverzin'))
 LATE_OPENING = 249  # scenario cut, not a claim about a precise conquest date
 RIM = frozenset(rim_sites.SITES)
@@ -27,7 +29,8 @@ PLATEAU = frozenset(('huangzhong','liangshao','zhangzhung'))
 GANGES = frozenset(('saketa','kausambi','pataliputra','campa'))
 ARCHIVED_ROUTES = [r for r in ALL_ROUTES if r[:2] == ['mathura','tamralipti']]
 V7_ROUTES = [r for r in V7_ALL_ROUTES if r not in ARCHIVED_ROUTES]
-ROUTES = V7_ROUTES + [zhouhu.ROUTE]
+V9_ROUTES = V7_ROUTES + [zhouhu.ROUTE]
+ROUTES = V9_ROUTES + india.ROUTES
 V6_ROUTES = [r for r in ORIGINAL_ROUTES if r not in ARCHIVED_ROUTES]
 GANGES_ROUTES = [r for r in V6_ROUTES if not PLATEAU.intersection(r[:2])]
 OLD_ROUTES = [r for r in ORIGINAL_ROUTES if not (GANGES | PLATEAU).intersection(r[:2])]
@@ -70,14 +73,24 @@ SOURCES.update({key: WA if row[-1]=='N' else 'https://www.iranicaonline.org/arti
 CENTRES.update(('purusa','balkh','selenga','zhangbei'))
 HIGHLANDS = HIGHLANDS | {'kabul','kapisa','khovd'}
 OASES.update(BACTRIA | {'purusa','nagara'})
+# Approximate opening cut, never a forced conquest in an ongoing campaign.
+ANDHRA_OPENING = 225
+POLITIES.update(ujjain='西薩特拉普', paithan='百乘', vijayapuri='案達羅甘蔗王朝')
+CENTRES.update(india.SITES)
+SOURCES.update(ujjain='https://www.britishmuseum.org/collection/term/AUTH240989',
+               paithan='https://gazetteers.maharashtra.gov.in/en/ancient-bay/',
+               vijayapuri='https://doi.org/10.1002/9781119399919.eahaa00511')
 LATE_OWNERS = {k:'realm_'+PARENT.get(k,k) for k in SITES}
-OWNERS = {**LATE_OWNERS, **dict.fromkeys(BACTRIA, 'realm_taxila')}
+MIDDLE_OWNERS = {**LATE_OWNERS, **dict.fromkeys(BACTRIA, 'realm_taxila')}
+OWNERS = {**MIDDLE_OWNERS, 'vijayapuri':'realm_paithan'}
 REALMS = frozenset(LATE_OWNERS.values())
 # Stable game roles. Never silently reassign an existing historical person.
 ROLES = {key:1084+2*i for i,key in enumerate(ORIGINAL_SITES)}
 # Reserve the entire classic table. The Runan story uses 1199 for Cai Yang.
 ROLES.update({key:1200+2*i for i,key in enumerate(rim_sites.SITES)})
 ROLES['zhouhu'] = max(ROLES.values())+2
+for key in india.SITES:
+    ROLES[key] = max(ROLES.values())+2
 
 
 def protected(owner, destination):
@@ -99,13 +112,15 @@ def garrison(key):
 def realm_preview(sites=SITES, owners=OWNERS):
     from .map_presentation import frontier_colors
     # Append new colours without reassigning older realm flags.
-    order = sorted(REALMS, key=lambda k:(k=='realm_zhouhu',k[6:] in RIM,k[6:] in PLATEAU,k))
+    order = sorted(REALMS, key=lambda k:(k[6:] in india.SITES,k=='realm_zhouhu',k[6:] in RIM,k[6:] in PLATEAU,k))
     colors = dict(frontier_colors(tuple(order)))
     factions, resources = [], {}
     for key,(name,*_) in sites.items():
         owner = owners[key]
         if owner == 'realm_'+key:
             title = POLITIES.get(key,name)
+            if key=='paithan' and owners['vijayapuri']!=owner:
+                title = '派坦地方勢力'
             factions.append(dict(id=owner, name=title, world_realm=True, color=colors[owner],
                                  captain=rim_sites.OFFICERS[key][0] if key in RIM else name+'主', city=key,
                                  standard=[title[0],0,1], initial_officers=0,
@@ -143,6 +158,8 @@ def staff(data, key, classic=False):
         ident=ROLES[key]+i
         person='world-'+key+('-guard' if i else '-chief')
         label=name+('主' if chief else '守' if i==0 else '尉')
+        if key=='xiyu' and 'xiyu_station' in data:
+            label=('西域長史','西域戍尉')[i]
         if key in RIM:
             label=rim_sites.OFFICERS[key][i]
         data['people'].append(dict(person_id=person,name=label,runtime_id=ident,
@@ -214,6 +231,66 @@ def supports(data):
     return GATEWAYS.issubset(data.get('active_cities', ())) and 'travel_rules' in data
 
 
+def xiyu_opening(data):
+    """Use the opening court, never the live date or the lord controlling Dunhuang."""
+    date=data['start_year']*100+data['start_month']
+    early=date<xiyu.CUT
+    # The 279 opening retains the original wei slot for Sima Yan's Jin court.
+    court='han' if early else 'wei'
+    owner=court if court in data['faction_rulers'] else 'realm_xiyu'
+    return ('liuzhong' if early else 'haitou'),owner
+
+
+def station_history(era):
+    if era=='liuzhong':
+        zh='柳中城（今新疆鄯善縣魯克沁一帶）。東漢班勇為西域長史，屯柳中。漢末實控未詳，無漢廷的劇本以留守軍代表。'
+        ja='柳中城（現在の新疆シャンシャン県ルクチン付近）。後漢の西域長史班勇が駐屯。漢末の実効支配は不明で、漢廷のないシナリオでは守備隊が駐屯します。'
+    else:
+        zh='海頭城（劇本名）。魏晉長史府駐地取今新疆若羌縣羅布泊西北岸的樓蘭故城（LA），扼西域南道與中道。考古所稱海頭古城（LK）另在西南。'
+        ja='海頭城（シナリオ上の名称）。魏晋の長史府は南道と中道を扼するロプノール北西岸の楼蘭故城（LA）に置きました。考古学でいう海頭古城（LK）はその南西の別の遺跡です。'
+    return dict(detail='西域長史府 · '+zh+'《三國志》載黃初三年二月鄯善、龜茲、于闐遣使奉獻。劇本以此月劃分治所，遷治確月未詳。朝貢諸國各自立治。駐軍及道路為推定。',
+                detail_ja='西域長史府 · '+ja+'『三国志』に黄初三年二月、鄯善・亀茲・于闐が使節を派遣したとあります。移転の正確な時期は不明で、この月をシナリオの区切りとしました。朝貢諸国は別勢力です。駐兵と道筋は推定です。',
+                neutral_label='西域長史府（中立）',
+                sources=[WEST,'https://zh.wikisource.org/zh-hant/三國志/卷02',
+                         'https://www1.ihp.sinica.edu.tw/storage/w2_file/4664FgNcByp.pdf',
+                         'https://zh.wikipedia.org/wiki/西域长史府',
+                         'https://www.thepaper.cn/newsDetail_forward_10488439'])
+
+
+def station_pack(era, legs, rules):
+    # Only four roads differ. Compile each variant once per immutable world pack.
+    from . import survey_march
+    seat,east,north=xiyu.STATIONS[era]
+    point=position([east,north])
+    roads={}
+    for key,profile in xiyu.MEASURED[era].items():
+        row=roads[key]=deepcopy(legs[key])
+        row['xiyu_station']=era
+        survey_march.price(row,*profile,rules)
+        row['draw'][0]['points'][0 if row['from']=='xiyu' else -1]=point
+    return dict(seat=seat,position=point,roads=roads,speed=rules['speeds']['desert'],history=station_history(era))
+
+
+def apply_station(data,pack,sites):
+    era,owner=xiyu_opening(data)
+    data['xiyu_station']=era
+    station=pack['stations'][era]
+    seat,east,north=xiyu.STATIONS[era]
+    sites['xiyu']=['西域長史府',seat,'西域駐地',east,north,'X']
+    next(row for row in pack['cities'] if row['id']=='xiyu')['position']=station['position']
+    # A lab opening may carry a different speed table than the shared preview.
+    if data['travel_rules']['speeds']['desert']!=station['speed']:
+        from . import survey_march
+        for key,row in station['roads'].items():
+            survey_march.price(row,*xiyu.MEASURED[era][key],data['travel_rules'])
+    pack['regional_roads']=[station['roads'].get(r['id'],r) for r in pack['regional_roads']]
+    pack['initial_owners']['xiyu']=owner
+    if owner!='realm_xiyu':
+        pack['factions']=[f for f in pack['factions'] if f['id']!='realm_xiyu']
+    else:
+        next(f for f in pack['factions'] if f['id']==owner)['captain']='西域長史'
+
+
 def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
     coords=dict(data['city_coordinates'])
     positions={city['id']:city['position'] for city in data['cities']}
@@ -228,14 +305,21 @@ def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
     if altitude:
         for road in legs:
             plateau_march.configure(road,data['travel_rules']['speeds']['mountain'])
+            if road['id'] in india.MEASURED:
+                from .survey_march import price
+                price(road,*india.MEASURED[road['id']],data['travel_rules'])
     # Register old polylines for resumed marches, never as new-game options.
     archived = [leg(a,b,t,via,coords,positions,data['travel_rules'])
-                for a,b,t,via in ARCHIVED_ROUTES] if routes is ROUTES or routes is V7_ROUTES or routes is V6_ROUTES else []
+                for a,b,t,via in ARCHIVED_ROUTES] if routes is ROUTES or routes is V9_ROUTES or routes is V7_ROUTES or routes is V6_ROUTES else []
     dated = {}
-    if sites is SITES or sites is V7_SITES:
-        # All scenarios use one immutable road network. Share the two small
-        # political summaries between setup and new-game creation.
+    if sites is SITES or sites is V9_SITES or sites is V7_SITES:
+        # Reuse the common political summaries and short station variants.
         dated = dict(late_year=LATE_OPENING, late=realm_preview(sites,LATE_OWNERS))
+    if sites is SITES:
+        dated.update(middle_year=ANDHRA_OPENING, middle=realm_preview(sites,MIDDLE_OWNERS))
+    if sites is SITES or sites is V9_SITES:
+        approaches={r['id']:r for r in legs if 'xiyu' in (r['from'],r['to'])}
+        dated['stations']={key:station_pack(key,approaches,data['travel_rules']) for key in xiyu.STATIONS}
     return dict(cities=cities,**realm_preview(sites),**dated,archived_roads=archived,
                 regional_roads=[r for r in legs if r['mode']=='land'],
                 sea_routes=[r for r in legs if r['mode']=='sea'])
@@ -244,9 +328,13 @@ def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
 def configure(data,pack,legacy=False):
     excluded = excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
-    if legacy in (False,7) and data['start_year']>=pack['late_year']:
+    if legacy in (False,7,8,9) and data['start_year']>=pack['late_year']:
         pack.update(pack['late'])
-    if legacy and legacy!=7:
+    elif not legacy and data['start_year']>=pack['middle_year']:
+        pack.update(pack['middle'])
+    if not legacy or legacy==9:
+        apply_station(data,pack,sites)
+    if legacy and legacy not in (7,8,9):
         pack['cities']=[c for c in pack['cities'] if c['id'] in sites]
         for field in ('regional_roads','sea_routes'):
             pack[field]=[r for r in pack[field] if r['from'] not in excluded and r['to'] not in excluded]
@@ -273,6 +361,12 @@ def configure(data,pack,legacy=False):
             detail=f'{name} · {seat}（{note}）。地望有異說，地圖採候選位置。地方據點可佔領，兵糧、人口與道路為遊戲推定。',
             detail_ja=f'{name} · {seat}（{note}）。比定地の一例。占領可能な在地拠点で、兵糧・人口・経路は推定値です。',
             neutral_label=name+'（中立）',sources=[source])
+        if key=='xiyu' and (not legacy or legacy==9):
+            data['city_history'][key]=pack['stations'][data['xiyu_station']]['history']
+        if key in ('paithan','vijayapuri'):
+            history = data['city_history'][key]
+            history['detail']+=' 225 年起的劇本以勝利城代表案達羅甘蔗王朝，西部派坦改列地方勢力。分期、界線均為推定。'
+            history['detail_ja']+=' 225年以降のシナリオでは勝利城をイクシュヴァーク朝、西のパイタンを地方勢力とする。年代・境界は推定。'
         if key == 'zhouhu':
             history=data['city_history'][key]
             history['detail']+=' 《三國志》記州胡乘船往來韓中。濟州島為候選地，港址、航路與獨立勢力均為推定。'
@@ -328,9 +422,12 @@ def configure(data,pack,legacy=False):
 
 
 def excluded_sites(legacy):
-    if legacy == 7:
-        return frozenset({'zhouhu'})
-    return _older_exclusions(legacy) | {'zhouhu'} if legacy else frozenset()
+    if not legacy or legacy==10:
+        return frozenset()
+    added = frozenset(india.SITES)
+    if legacy in (8,9):
+        return added
+    return added | {'zhouhu'} | (_older_exclusions(legacy) if legacy!=7 else set())
 
 
 def _older_exclusions(legacy):
@@ -347,16 +444,27 @@ def _older_exclusions(legacy):
 
 @lru_cache(maxsize=128)
 def identity(base_hash,legacy=False):
+    version=1 if legacy is True else legacy or 11
+    digest=sha256(f'world-{version}:{base_hash}:'.encode())
+    digest.update(_world_settings(version))
+    return digest.hexdigest()
+
+
+@lru_cache(maxsize=11)
+def _world_settings(version):
+    # Immutable per revision. All chapters share the serialized geography.
     # Dict order and the original bridge schedule are part of each save ID.
-    version=1 if legacy is True else legacy or 8
+    legacy=True if version==1 else False if version==11 else version
     excluded=excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
     routes=ROUTES
-    if legacy==7:
+    if legacy in (8,9):
+        routes=V9_ROUTES
+    elif legacy==7:
         routes=V7_ROUTES
     elif legacy in (5,6):
         routes=V6_ROUTES
-    elif legacy:
+    elif legacy and legacy!=10:
         source=GANGES_ROUTES if legacy==4 else OLD_ROUTES
         routes=[r for r in source if not excluded.intersection(r[:2])]
     settings=[sites,routes]
@@ -371,8 +479,13 @@ def identity(base_hash,legacy=False):
         settings.extend([LATE_OPENING,{k:LATE_OWNERS[k] for k in sites},rim_sites.OFFICERS,rim_sites.CROSSINGS,rim_sites.KINDS])
     if version>=8:
         settings.append(zhouhu.MEASURED)
-    rules=json.dumps(settings,separators=(',',':'))
-    return sha256((f'world-{version}:'+base_hash+':'+rules).encode()).hexdigest()
+    if version>=9:
+        settings.extend([xiyu.CUT,xiyu.STATIONS,xiyu.MEASURED])
+    if version>=10:
+        settings.extend([ANDHRA_OPENING,MIDDLE_OWNERS,india.MEASURED,india.NORMALS])
+    if version>=11:
+        settings.append(southern_xiongnu.PEOPLE)
+    return json.dumps(settings,separators=(',',':')).encode()
 
 
 def expand(base,pack,legacy=False):
@@ -382,23 +495,29 @@ def expand(base,pack,legacy=False):
         if isinstance(descriptor,cached_property):
             vars(catalog).pop(field,None)
     catalog.data=deepcopy(base.data)
-    if legacy==7:
+    if legacy in (8,9):
+        pack=additions(base.data,V9_ROUTES,V9_SITES)
+    elif legacy==7:
         pack=additions(base.data,V7_ROUTES,V7_SITES)
     elif legacy in (5,6):
         pack=additions(base.data,V6_ROUTES,ORIGINAL_SITES,altitude=legacy==6)
-    elif legacy:
+    elif legacy and legacy!=10:
         # Recreate the original officer counts as well as the route schedule.
         omitted=PLATEAU if legacy==4 else PLATEAU | GANGES
         sites={k:v for k,v in ORIGINAL_SITES.items() if k not in omitted}
         pack=additions(base.data, GANGES_ROUTES if legacy==4 else OLD_ROUTES, sites)
     else:
         pack=deepcopy(pack)
-    configure(catalog.data,pack,legacy)
-    if legacy in (False,6,7):
+    configure(catalog.data,pack,False if legacy==10 else legacy)
+    if not legacy:
+        southern_xiongnu.configure(catalog.data)
+    if legacy in (False,6,7,8,9,10):
         catalog.data['plateau_march']=True
-    if legacy in (False,7):
+    if legacy in (False,7,8,9,10):
         # The original 1,200-slot table ends inside the new garrison IDs.
-        cap=max(catalog.rules.runtime_capacity,max(ROLES[k] for k in (V7_SITES if legacy else SITES))+2)
+        cap=max(catalog.rules.runtime_capacity,max(ROLES[k] for k in (V7_SITES if legacy==7 else V9_SITES if legacy in (8,9) else SITES))+2)
+        if not legacy:
+            cap=max(cap,max(v[0] for v in southern_xiongnu.PEOPLE.values())+1)
         catalog.data['rules']['runtime_capacity']=cap
         catalog.rules=replace(catalog.rules,runtime_capacity=cap)
     catalog.index_people()

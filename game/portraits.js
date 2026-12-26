@@ -6,6 +6,7 @@
  const personPattern=/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/;
  // Use the same dated national standards as the map. Neither ownership nor
  // year alone establishes a reign. Cao Pi, Liu Shan, etc. keep their own art.
+ const ceremonial=new Set(['0345','0501','0526','0529','0530','0554','0578','0945'].map(n=>'san14-candidate-'+n));
  const reigns=new Map([
   ['san14-candidate-0521',['wei','魏','historical_arc_wei']],
   ['san14-candidate-0952',['shu','漢','historical_arc_han']],
@@ -97,7 +98,8 @@
    const row={kind:'painting',painting:framed(id,{path:dir+id+'.webp',width,height:width,crop:[(1-ratio)/2,.07,ratio]})};
    row.later=later(id,row.painting);
    if(reigns.has(id)&&court){
-    row.royal=framed(id,{path:dir+'imperial/'+id+'.webp',width:1254,height:1254,imperial:true,
+    const width=id==='san14-candidate-0553'?887:1254;
+    row.royal=framed(id,{path:dir+'imperial/'+id+'.webp',width,height:width,imperial:true,
      crop:[royalLeft[id]/1254,0,935/1254]});
     row.laterRoyal=later(id,row.royal);
    }
@@ -155,6 +157,7 @@
    const preset=asset?.crop&&(asset.center?'s'+asset.center[2]:asset.imperial?'royal-'+royalLeft[id]:Math.round(asset.crop[2]*100));
    let crop=preset?` data-face-crop="${preset}"`:'';
    if(preset&&asset.center)crop+=` data-face-x="${asset.center[0]}" data-face-y="${asset.center[1]}"`;
+   if(!preset&&(asset?.imperial||ceremonial.has(id)))crop+=' data-mian';
    if(asset?.mirror)crop+=' data-face-mirror';
    const image=available?`<img data-portrait-image${crop} src="${escape(displayedPath(asset.path))}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async" draggable="false">`:
     `<span class="portrait-placeholder" role="img" aria-label="${escape(alt)}"></span>`;

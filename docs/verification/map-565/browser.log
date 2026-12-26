@@ -1,0 +1,5 @@
+184 西河 1032.657 378.037 西河，南匈奴 /assets/officers/world-xiongnu-chief.webp
+.setup-ruler-portrait + * strong 蜀漢 [{"familyName":"Court Miu","postScriptName":"CourtMiu-Regular","isCustomFont":true,"glyphCount":2},{"familyName":"Court Brush JP","postScriptName":"CourtBrushJP-Regular","isCustomFont":true,"glyphCount":2}]
+selected 蜀漢 [ 'ja', '孫呉', '蜀漢' ]
+[data-realm-title="shu"] 蜀漢 [{"familyName":"Court Brush JP","postScriptName":"CourtBrushJP-Regular","isCustomFont":true,"glyphCount":2}]
+[data-realm-title="wu"] 孫呉 [{"familyName":"Court Brush JP","postScriptName":"CourtBrushJP-Regular","isCustomFont":true,"glyphCount":2}]

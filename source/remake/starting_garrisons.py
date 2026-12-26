@@ -30,6 +30,9 @@ _CAMPAIGN_STRENGTH_BONUS = {
 def frontier_cities(data):
     active = set(data['active_cities'])
     owners = data['initial_owners']
+    # The seasonal camp is not a new mainland mobilization front.
+    if data.get('steppe_posts'):
+        owners = {k:'neutral' if v=='south_xiongnu' else v for k,v in owners.items()}
     year, month = data['start_year'], data['start_month']
     frontier = set()
     for route in effective(data.get('travel_routes', ()), active, year, month):
@@ -65,6 +68,8 @@ def mobilize_reserves(catalog, *, frontier=None):
         frontier = frontier_cities(data)
     garrisons = defaultdict(list)
     for row in data['initial_officers']:
+        if row['person_id'] in data.get('steppe_posts', ()):
+            continue
         garrisons[row['city']].append(row['person_id'])
 
     def command_score(pid):
@@ -185,6 +190,10 @@ def _apply_reference_totals(catalog, troops):
     posts = {}
     for row in data['initial_officers']:
         person, city = row['person_id'], row['city']
+        # Mainland totals exclude pre-mobilized frontier troops even when
+        # the opening assigns their command to the Han, Wei or Jin court.
+        if person in data.get('steppe_posts', ()) or (data.get('full_world') and catalog.map_cities[city].get('world_site')):
+            continue
         rosters[data['initial_owners'][city]].append(person)
         posts[person] = city
     for faction, target in targets.items():
@@ -209,7 +218,7 @@ def resolve(catalog):
     for row in data['initial_officers']:
         city, person = row['city'], row['person_id']
         owner = data['initial_owners'][city]
-        if owner == 'neutral' or (data.get('full_world') and catalog.map_cities[city].get('world_site')):
+        if owner == 'neutral' or person in data.get('steppe_posts', ()) or (data.get('full_world') and catalog.map_cities[city].get('world_site')):
             continue
         increase = (20 if city in frontier else 12) + bonus.get(owner, 0)
         troops[person] = min(OFFICER_TROOP_CAP, troops[person] * (100 + increase) // 100)

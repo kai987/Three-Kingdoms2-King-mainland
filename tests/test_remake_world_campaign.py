@@ -30,7 +30,8 @@ class WorldRoadDisasters(TestCase):
         for mapping, expanded in zip(base, index):
             for key, value in mapping.items():
                 self.assertEqual(expanded[key], value, key)
-        routes = pack['regional_roads'] + pack['sea_routes']
+        dated=pack['stations']['liuzhong']['roads']
+        routes = [dated.get(r['id'],r) for r in pack['regional_roads']] + pack['sea_routes']
         self.assertEqual(len(routes), len(world_campaign.ROUTES))
         for leg in routes:
             with self.subTest(route=leg['id']):
@@ -124,7 +125,7 @@ class WorldCampaign(TestCase):
                                 base.data['travel_rules']['geometry_sha256'])
             self.assertEqual(full.map_cities['yueban']['name'], '悅般國')
             self.assertEqual(set(s.game.state.cities)-set(base.data['active_cities']), set(world_campaign.SITES))
-            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 93)
+            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 97)
             self.assertTrue(result['catalog']['full_world'])
             with grain_units.using(s.game.state), s.game._strategy_routes():
                 ai = StrategicAI(s.game, s.game.state)
@@ -188,8 +189,8 @@ class WorldCampaign(TestCase):
         pack = result['catalog']['world_pack']
         t = s.game.state
         self.assertEqual(len(world_campaign.V7_SITES),68)
-        self.assertEqual(len(world_campaign.SITES),69)
-        self.assertEqual(len(world_campaign.REALMS),49)
+        self.assertEqual(len(world_campaign.SITES),72)
+        self.assertEqual(len(world_campaign.REALMS),52)
         for key,owner in world_campaign.OWNERS.items():
             self.assertEqual(t.cities[key].owner,owner)
             self.assertEqual(pack['initial_owners'][key],owner)
@@ -340,7 +341,8 @@ class FrontierIdentities(TestCase):
         self.assertEqual(old.sha256,'4cdd997a511f6fabd9decdb67cb5e3972bdff326a97ef6c2aebb97a93d94a9bc')
         self.assertEqual(len(old.data['active_cities']),184)
         self.assertNotIn('saro',old.data['active_cities'])
-        new=s.world_catalog(s.game.catalog)
+        # V8 was the last edition with identical stations and road lengths.
+        new=world_campaign.expand(s.game.catalog,s._world_pack,legacy=8)
         legs={r['id']:r for r in old.data['travel_routes']}
         for leg in new.data['travel_routes']:
             key=leg['id']
@@ -358,7 +360,7 @@ class FrontierIdentities(TestCase):
         self.assertEqual(new.sha256, 'ccdf1225db139bd2b8298126ae2e3c307c98614a58f74816f9efa74000acda9f')
         latest = s.world_catalog(s.game.catalog)
         self.assertEqual(set(latest.data['active_cities']) - set(new.data['active_cities']),
-                         {'huangzhong', 'liangshao', 'zhangzhung', 'zhouhu'} | world_campaign.RIM)
+                         {'huangzhong', 'liangshao', 'zhangzhung', 'zhouhu'} | world_campaign.RIM | world_campaign.india.SITES.keys())
         for place in world_campaign.PLATEAU:
             self.assertTrue(latest.climate.cities[place]['snow_enabled'])
             self.assertEqual(latest.climate.cities[place]['elevation_class'], 'highland')
@@ -388,7 +390,8 @@ class FrontierIdentities(TestCase):
         cases = (
             (2, 'gaya', '73fbb885ec4f2627ff134c4b66d9f9aee0122454871757b4e575aa100f3426fb'),
             (6, 'okjeo', '6050258ac6824b0e03f554a75e4035d6d824eebfec921386a1dbf033c2fb3923'),
-            (False, 'okjeo', 'b0a5fa07d3d659d1a3eeecd1cbd5a90146d9dddfadf73677b2801d0ac625ce70'),
+            (False, 'okjeo', '98dee51184ecdc4bb86aafd8d126e0e913d215e873fa189d2ea9a07d63d6708a'),
+            (9, 'okjeo', 'b0a5fa07d3d659d1a3eeecd1cbd5a90146d9dddfadf73677b2801d0ac625ce70'),
             (4, 'okjeo', 'f3c2606c06996e1747e96b7421311a109b0540210cf48bf2b47e3e820f1c47d1'),
             (3, 'okjeo', '40966448b3d8d3a3ae37648ea32b4af937550e3577df29054127030d7b357b0d'),
         )
@@ -421,7 +424,7 @@ class FrontierIdentities(TestCase):
         from remake import civil_staff, local_staff
         s=self.session()
         s.command('new',dict(faction='realm_saro',full_world=True,seed=228),0)
-        self.assertEqual(set(local_staff.NAMES),{owner[6:] for owner in world_campaign.REALMS}|{'wuhuan','goguryeo'})
+        self.assertEqual(set(local_staff.NAMES),{local_staff.locale(k) for k in world_campaign.SITES}|{'wuhuan','goguryeo','xiongnu'})
         state=s.game.state
         names=set()
         files=ROOT/'game/assets/frontier'
@@ -438,10 +441,11 @@ class FrontierIdentities(TestCase):
                 self.assertTrue((files/(record['portrait']+'.webp')).is_file())
             self.assertEqual(seen,{1,2,3,4,5})
         self.assertEqual(len(names),255)
-        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),412)
+        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),417)
         for key in world_campaign.SITES:
             for title in ('chief','guard'):
-                self.assertTrue((files/f'world-{key}-{title}.webp').is_file())
+                folder=files.parent/'officers' if key in world_campaign.india.SITES else files
+                self.assertTrue((folder/f'world-{key}-{title}.webp').is_file())
 
     def test_offer_hire_and_restore_identity(self):
         from remake import civil_staff
@@ -471,3 +475,123 @@ class FrontierIdentities(TestCase):
         hired=s.game.state.extension['civil_staff']['people'][person['id']]
         self.assertEqual(hired['portrait'],person['portrait'])
         self.assertEqual(s.export_save(compact=True),save)
+
+
+class SouthernCourt(TestCase):
+    def chapter(self, date):
+        return CampaignSession([ROOT/'game/data/campaigns'/(date+'.json')], record_journal=False)
+
+    def test_changing_a_returned_preview_does_not_edit_the_next_opening(self):
+        s=self.chapter('184-02')
+        preview=s._scenario_previews()[0]['steppe']
+        preview['posts']['world-xiongnu-chief'][1]=0
+        preview['note'].clear()
+        next_preview=s._scenario_previews()[0]['steppe']
+        self.assertEqual(next_preview['posts']['world-xiongnu-chief'],['xihe',1200])
+        self.assertEqual(len(next_preview['note']),2)
+
+    def test_council_previews_the_opening_camp_before_the_court_visit(self):
+        from remake import strategy_history
+        for date,seat in [('184-02','xihe'),('208-10','shangjun'),('227-02',None)]:
+            s=self.chapter(date)
+            s.command('new',dict(faction='south_xiongnu' if seat else 'wei',seed=2026,full_world=True),0)
+            saved=s.export_save(compact=True)
+            chapters=strategy_history.overview(s.game,s.game.state)['chapters']
+            rows={r['kind']:r['seats'][0] for r in chapters if r['kind'].startswith('historical_arc_south')}
+            expected={f'historical_arc_{key}':[seat,'south_xiongnu',True]
+                      for key in ('southrevolt','southescort','southcourt')} if seat else {}
+            self.assertEqual(rows,expected)
+            self.assertEqual(s.export_save(compact=True),saved)
+
+    def test_camp_clerks_keep_their_identity_when_control_changes(self):
+        from remake import civil_staff, local_staff
+        s=self.chapter('208-10')
+        s.command('new',dict(faction='south_xiongnu',seed=2026,full_world=True),0)
+        t=s.game.state
+        self.assertIsNone(local_staff.locale('shangjun'))
+        self.assertEqual(s.game.catalog.data['steppe_camp'],'shangjun')
+        portraits=set()
+        for n in range(1,51):
+            person=civil_staff._recruit_record(s.game,t,n,'shangjun')
+            self.assertEqual(person['profile'],civil_staff._immutable_record(s.game,t,n)['profile'])
+            self.assertIn(person['name'],local_staff.NAMES['xiongnu'])
+            self.assertTrue((ROOT/'game/assets/frontier'/(person['portrait']+'.webp')).exists())
+            portraits.add(person['portrait'])
+        self.assertEqual(portraits,{'local-xiongnu-'+str(i) for i in range(1,6)})
+        t.cities['shangjun'].owner='wei'
+        self.assertEqual(civil_staff._recruit_record(s.game,t,n,'shangjun'),person)
+
+    def test_geometry_encoded_once_per_revision_across_chapters(self):
+        world_campaign._world_settings.cache_clear()
+        for base in ('chapter-one','chapter-two'):
+            self.assertNotEqual(world_campaign.identity(base),world_campaign.identity(base,10))
+        self.assertEqual(world_campaign._world_settings.cache_info().misses,2)
+        self.assertEqual(world_campaign._world_settings.cache_info().hits,2)
+
+    def test_prior_world_identity_and_opening_diplomacy_survive_reload(self):
+        from remake.campaign import Campaign
+        from remake import diplomacy
+        s = self.chapter('190-01')
+        self.assertEqual(world_campaign.identity('x',10),
+                         '77ce2a13e19153f93590f94bee5eddfce82ed3af30357b6ef792d5d1434d5044')
+        old = Campaign(world_campaign.expand(s.game.catalog,s._world_pack,legacy=10),record_journal=False)
+        old.command('new',dict(seed=2026,faction='observer'),0)
+        save = old.export_save(compact=True)
+        s.load_save(save,0)
+        self.assertNotIn('south_xiongnu',s.game.catalog.factions)
+        self.assertEqual(s.export_save(compact=True),save)
+        self.assertEqual(diplomacy.relation(s.game.state,'realm_funan','realm_dunxun'),65)
+
+    def test_seat_choice_both_branches_once_and_save(self):
+        from remake import history_arc as arc
+        from remake.southern_xiongnu import FACTION
+        # Move just the decision window to the first turn. Retain the full opening,
+        # command books, logistics and save validators. Test true dates separately.
+        for date,key,stamp,seat in [('184-02','southrevolt',18803,'xihe'),
+                                    ('194-06','southescort',19511,'shangjun'),
+                                    ('215-08','southcourt',21607,'shangjun')]:
+            real = arc.STORIES[arc.kind(key)]
+            self.assertEqual(real.start, stamp//100*12 + stamp%100-1)
+            for branch in ('diverge','record','observer'):
+                with self.subTest(key=key,branch=branch):
+                    s = self.chapter(date)
+                    observer = branch=='observer'
+                    s.command('new',dict(faction='observer' if observer else FACTION,seed=2026,full_world=True),0)
+                    game,t = s.game,s.game.state
+                    start = t.year*12+t.month-1
+                    story = real._replace(start=start)
+                    with patch.dict(arc.STORIES,{story.kind:story}),patch.dict(arc.BY_MONTH,{start:(story,)}):
+                        if not observer:
+                            self.assertEqual(arc.view(game,t)[0]['city'],seat)
+                            arc.execute(game,t,dict(kind=story.kind,branch=branch))
+                        arc.finish(game,t)
+                        arc.finish(game,t)
+                        self.assertEqual(arc.decisions(t)[story.kind],'record' if observer else branch)
+                        self.assertEqual(sum(r['kind']==story.kind for r in t.extension['events']['items']),1)
+                        if branch=='diverge':
+                            self.assertEqual(t.cities[seat].owner,FACTION)
+                        elif key=='southcourt':
+                            self.assertEqual(t.cities[seat].owner,'wei')
+                            self.assertIsNone(t.extension['leaders'][FACTION])
+                        elif key=='southrevolt':
+                            self.assertEqual(t.extension['leaders'][FACTION],game.catalog.ids[arc.pid(81)])
+                        save=s.export_save(compact=True)
+                        s.load_save(save,s.revision)
+                        self.assertEqual(s.export_save(compact=True),save)
+
+    def test_dated_contacts_once_neutral_unknowns_and_no_automatic_treaty(self):
+        from remake import diplomacy, diplomacy_openings
+        s = self.chapter('249-01')
+        with patch.object(diplomacy_openings,'apply',wraps=diplomacy_openings.apply) as seed:
+            s.command('new',dict(seed=2026,faction='wei',full_world=True),0)
+            t = s.game.state
+            for a,b,score in [('wei','realm_yamatai',80),('realm_buyeo','realm_yilou',20),
+                              ('wu','realm_funan',72),('shu','realm_liangshao',60),
+                              ('wei','realm_anuradhapura',50)]:
+                self.assertEqual(diplomacy.relation(t,a,b),score)
+                self.assertNotIn(diplomacy._pair(a,b),t.extension['diplomacy']['treaties'])
+            diplomacy._change_relation(t,'wei','realm_yamatai',-4)
+            self.assertEqual(diplomacy.relation(t,'wei','realm_yamatai'),76)
+            s.load_save(s.export_save(compact=True),s.revision)
+            self.assertEqual(diplomacy.relation(s.game.state,'wei','realm_yamatai'),76)
+            self.assertEqual(seed.call_count,1)

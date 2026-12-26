@@ -32,6 +32,65 @@ class HistoryChoices(unittest.TestCase):
         self.assertEqual(game.revision, revision)
         return game
 
+    def _envoys(self, side='wei', month=2, group=None):
+        return self.base.opening('221-07', side, start_year=222, start_month=month, group=group)
+
+    def test_xiyu_choices_once_and_no_transfer(self):
+        kind = arc.kind('xiyu')
+        for branch in ('record', 'diverge'):
+            game = self._envoys()
+            owners = {k:c.owner for k,c in game.state.cities.items()}
+            gold = game.state.cities['henan'].gold
+            morale = domestic.morale(game.state, 'henan')
+            before = game.export_save()
+            for _ in range(2):
+                choice, = arc.view(game, game.state)
+                self.assertEqual((choice['kind'], choice['city'], choice['can_record']), (kind, 'henan', True))
+            self.assertEqual(before, game.export_save())
+            game = self.choose(game, 'xiyu', branch)
+            arc.finish(game, game.state)
+            self.assertEqual(arc.view(game, game.state), [])
+            self.assertEqual(owners, {k:c.owner for k,c in game.state.cities.items()})
+            event, = self.base.events(game, kind)
+            self.assertEqual(event['person_ids'], [arc.pid(526)])
+            self.assertEqual(event['details'], dict(branch=branch, grain=0, relation=0, troops=0,
+                gold=0 if branch=='record' else -min(50,gold),
+                morale=0 if branch=='record' else min(4,100-morale)))
+            self.assertFalse(arc.valid_details(arc.STORIES[kind], dict(event['details'], relation=1)))
+
+    def test_xiyu_current_month_ruler_and_seat(self):
+        kind = arc.kind('xiyu')
+        for month, group in ((1,None), (3,None), (2,'if')):
+            game = self._envoys(month=month, group=group)
+            self.assertNotIn(kind, [r['kind'] for r in arc.view(game, game.state)])
+        game = self._envoys()
+        for changed in (patch.dict(game.state.extension['leaders'], {'wei':-1}),
+                        patch.object(game.state.cities['henan'], 'owner', 'wu')):
+            with changed:
+                self.assertFalse(arc.view(game, game.state))
+                with self.assertRaises(GameError):
+                    game.command(arc.COMMAND, dict(kind=kind,branch='record'), game.revision)
+            self.assertTrue(arc.view(game, game.state))
+
+    def test_xiyu_player_skip_other_side_and_observer(self):
+        kind = arc.kind('xiyu')
+        for side in ('wei', 'shu', observer.SEAT):
+            game = self._envoys(side)
+            if side == 'wei':
+                with patch.object(strategic_ai, '_open_ai_queue'):
+                    for _ in range(2):
+                        self.base.advance(game)
+                        self.base.arrivals(game)
+                        self.assertFalse(self.base.events(game, kind))
+            else:
+                self.assertFalse(arc.view(game, game.state))
+            game.command('observe_turn' if side==observer.SEAT else 'end_turn', {}, game.revision)
+            game = self.base.resume(game)
+            arc.finish(game, game.state)
+            event, = self.base.events(game, kind)
+            self.assertEqual(event['details']['branch'], 'record')
+            self.assertEqual(event['day'], 21 if side=='wei' else 1)
+
     def _ganlu_court(self, faction='wei'):
         # Reuse the late Wei roster after its reviewed debut dates are applied.
         # Rewind the test court only. The full 249 opening is covered by replay.py.

@@ -80,6 +80,7 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'historical-arc-white',
                    'historical-arc-maicheng',
                    'historical-arc-wei',
+                   'historical-arc-xiyu',
                    'historical-arc-han',
                    'historical-arc-wu',
                    'historical-arc-baidi',
@@ -99,6 +100,9 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'historical-arc-himiko',
                    'historical-arc-steppe',
                    'historical-arc-kebineng',
+                   'historical-arc-southrevolt',
+                   'historical-arc-southescort',
+                   'historical-arc-southcourt',
                    'historical-arc-khan',
                    'historical-arc-seal',
                    'historical-arc-fleet',
@@ -120,6 +124,7 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'historical-arc-jhouhe',
                    'historical-arc-jiahq',
                    'historical-arc-longzhong',
+                   'historical-arc-pallava',
                    'historical-arc-ganlu',
                    # END history-arc
                    'historical-wu-funan', 'historical-jiuzhen-revolt', 'historical-xiping-revolt', 'canal-north', 'canal-south', 'canal-grain',
@@ -267,6 +272,8 @@ def regional_art_static_assets():
             folder += '/imperial'
         names.append(f'{folder}/later/{key}')
     for kind, keys in (
+            ('town', 'xiongnu-outpost xiongnu-normal xiongnu-large xiongnu-giant'),
+            ('port', 'xiongnu-river xiongnu-sea'),
             ('town', 'bactria gandhara taxila mathura ganges oasis southern lanka steppe highland taiga '
                      'yayoi fortress samhan pyu mekong cham islands upland woodland'),
             ('port', 'yayoi samhan india lanka pyu mekong islands')):
@@ -1113,9 +1120,12 @@ def main():
               '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
               '/map-ice-surfaces.js': ('map-ice-surfaces.js', 'text/javascript; charset=utf-8'),
               '/map-survey.js': ('map-survey.js', 'text/javascript; charset=utf-8'),
+              '/map-india.js': ('map-india.js', 'text/javascript; charset=utf-8'),
+              '/map-xiyu.js': ('map-xiyu.js', 'text/javascript; charset=utf-8'),
               '/map-zhouhu.js': ('map-zhouhu.js', 'text/javascript; charset=utf-8'),
               '/map-storms.js': ('map-storms.js', 'text/javascript; charset=utf-8'),
               '/map-border-curves.js': ('map-border-curves.js', 'text/javascript; charset=utf-8'),
+              '/map-coasts.js': ('map-coasts.js', 'text/javascript; charset=utf-8'),
               '/map-survey-view.js': ('map-survey-view.js', 'text/javascript; charset=utf-8'),
               '/map-ice.js': ('map-ice.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),

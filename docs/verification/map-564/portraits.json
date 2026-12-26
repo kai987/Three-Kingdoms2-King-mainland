@@ -1,0 +1,171 @@
+[
+ {
+  "id": "san14-candidate-0526",
+  "path": "/assets/court/rulers/san14-candidate-0526.webp",
+  "material": "jade",
+  "side": 1254,
+  "frame": [
+   465,
+   380,
+   540,
+   0
+  ],
+  "sha": "dd3ab5d98ec70ca956b832bc527da4502d8d358ec672e1a5ff99a9ba0c2b274f"
+ },
+ {
+  "id": "san14-candidate-0945",
+  "path": "/assets/court/rulers/san14-candidate-0945.webp",
+  "material": "jade",
+  "side": 1254,
+  "frame": [
+   465,
+   450,
+   580,
+   0
+  ],
+  "sha": "79d6387cdd0757c7c6a5100f8757910c8054f18f9f2bf78eef562e8a69465e66"
+ },
+ {
+  "id": "san14-candidate-0501",
+  "path": "/assets/court/rulers/san14-candidate-0501.webp",
+  "material": "coral",
+  "side": 1254,
+  "frame": [
+   470,
+   420,
+   560,
+   0
+  ],
+  "sha": "493e8e5f45a539f670911f2d968e0c3b35d7a9e396f83749d03891ecd1f0044b"
+ },
+ {
+  "id": "san14-candidate-0345",
+  "path": "/assets/court/rulers/san14-candidate-0345.webp",
+  "material": "coral",
+  "side": 627,
+  "frame": [
+   480,
+   460,
+   580,
+   0
+  ],
+  "sha": "cda26f2ff3f346349a7e1869939fea0eff9711a2aa9ee5f149de15b282ea0dc9"
+ },
+ {
+  "id": "san14-candidate-0529",
+  "path": "/assets/court/rulers/san14-candidate-0529.webp",
+  "material": "coral",
+  "side": 627,
+  "frame": [
+   555,
+   450,
+   560,
+   1
+  ],
+  "sha": "a8637f8e46fe225f6eddd16800dfa8ecb76d3008cc703054c9fb0d6fd4780a92"
+ },
+ {
+  "id": "san14-candidate-0530",
+  "path": "/assets/officers/san14-candidate-0530.webp",
+  "material": "coral",
+  "side": 627,
+  "frame": [
+   460,
+   490,
+   580,
+   0
+  ],
+  "sha": "7c506f9ccc3615c150788b2f1a548b0c7f264a9a470488b77f4b1bb41dd6bd98"
+ },
+ {
+  "id": "san14-candidate-0578",
+  "path": "/assets/officers/san14-candidate-0578.webp",
+  "material": "jade",
+  "side": 627,
+  "frame": [
+   445,
+   490,
+   580,
+   0
+  ],
+  "sha": "4959ac84bd0fd3c60e57e612dc93dfe482f482f6fc3a466548c5363658730479"
+ },
+ {
+  "id": "san14-candidate-0554",
+  "path": "/assets/court/rulers/san14-candidate-0554.webp",
+  "material": "jade",
+  "side": 1254,
+  "frame": [
+   535,
+   340,
+   540,
+   0
+  ],
+  "sha": "bcd31e80a2b5414f587c28f858cd4c1229a87eb2f352a42f1fac4f915553d5c4"
+ },
+ {
+  "id": "san14-candidate-0952@royal",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0952.webp",
+  "material": "jade",
+  "side": 1254,
+  "frame": [
+   530,
+   335,
+   480,
+   1
+  ],
+  "sha": "53aa8227ed31283447475b71358fc5915c2d2d03611d66a75ee106cad4c926c0"
+ },
+ {
+  "id": "san14-candidate-0032@royal",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0032.webp",
+  "material": "jade",
+  "side": 1254,
+  "frame": [
+   515,
+   325,
+   480,
+   0
+  ],
+  "sha": "8d014718004e2c00bf23190c3eb2e467590201dbef09c6e16ed7a38e156bd1b3"
+ },
+ {
+  "id": "san14-candidate-0521@royal",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0521.webp",
+  "material": "jade",
+  "side": 1254,
+  "frame": [
+   545,
+   350,
+   480,
+   1
+  ],
+  "sha": "450f1bae77955a264f49e1e226b47e476f50ed13e1f0b7f0c08cf823d27531e0"
+ },
+ {
+  "id": "san14-candidate-0553@royal",
+  "path": "/assets/court/rulers/imperial/san14-candidate-0553.webp",
+  "material": "jade",
+  "side": 887,
+  "frame": [
+   510,
+   355,
+   480,
+   0
+  ],
+  "sha": "3167c9e8b8807c28e2dd5c5a00977b51745a0af4fda1a776a7bd716b43767da4"
+ },
+ {
+  "id": "san14-candidate-0553@royal",
+  "path": "/assets/court/rulers/imperial/later/san14-candidate-0553.webp",
+  "material": "jade",
+  "side": 887,
+  "frame": [
+   505,
+   355,
+   480,
+   0
+  ],
+  "sha": "c6d45a80c15ce816d1550e69ce5f6d0d6dcddb40431c768118afd1d96bfed957"
+ }
+]

@@ -1,0 +1,12 @@
+cao-pi san14-candidate-0526.webp 318 310 1254 50% 0% true
+liu-shan san14-candidate-0945.webp 318 310 1254 50% 0% true
+cao-rui san14-candidate-0501.webp 318 310 1254 50% 0% true
+directions 1
+navigation [
+  'jincheng:shuofang:river',
+  11,
+  'inline',
+  'matrix(0.10723, 0, 0, 0.10723, 0, 0)'
+]
+visible arrow width, closure and restoration 11.609333038330078 true inline
+mobile san14-candidate-0945.webp 297 205 1254 50% 0% true

@@ -64,7 +64,7 @@ console.log('Harbour overlays, dates, projections, relay and cache reuse verifie
 
 // Check every surveyed opening, including conditional canals
 // and discoveries, with and without the registered city centres.
-for(const name of ['map-gis-data','map-survey','map-zhouhu','map-survey-view','regional-art','map-gis'])require('../game/'+name+'.js');
+for(const name of ['map-gis-data','map-survey','map-india','map-zhouhu','map-xiyu','map-survey-view','regional-art','map-gis'])require('../game/'+name+'.js');
 GameMapExtent.select(true);
 const contract=require('../gis/map-contract.json');
 assert.equal(contract.portWidth,2.8);
@@ -100,6 +100,15 @@ for(const [date,edition] of Object.entries(GameGISData.dates)){
  const opts={activeIds,riverLines:[],seaRoutes:routes,discoveredIds:new Set()};
  const frame=chart.gis.scene(opts);
  assert.equal(frame,chart.gis.scene(opts));
+ if(!surveyedOpenings){
+  // Exercise a camp at an existing harbour without adding a fictitious route.
+  const camp=routes.flatMap(v=>v.stops)[0].split('@')[0];
+  const local=chart.gis.scene({...opts,camp});
+  assert.match(local.icons,/href="#port-xiongnu-(river|sea)"/);
+  assert.equal(local,chart.gis.scene({...opts,camp}));
+  assert.equal(chart.gis.scene(opts).icons,frame.icons);
+  assert(!frame.icons.includes('#port-xiongnu-'));
+ }
  const seen=new Set();
  for(const [,id,x,y,w,h] of frame.icons.matchAll(/<use data-landing="([^"]+)"[^>]*translate\(([-.\d]+) ([-.\d]+)\) scale\(([-.\d]+) ([.\d]+)\)/g)){
   assert(!seen.has(id)&&frame.hasLanding(id));

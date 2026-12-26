@@ -1098,9 +1098,14 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  })));
  const fortArt=allArt.filter(f=>!f.src.includes('/assets/regional/'));
  const regional=allArt.filter(f=>f.src.includes('/assets/regional/'));
- expect(regional.filter(f=>f.src.includes('/town-'))).toHaveLength(20);
- expect(regional.filter(f=>f.src.includes('/port-'))).toHaveLength(7);
- expect(new Set(regional.map(f=>f.src)).size).toBe(27);
+ expect(regional.filter(f=>f.src.includes('/town-'))).toHaveLength(24);
+ expect(regional.filter(f=>f.src.includes('/port-'))).toHaveLength(9);
+ expect(new Set(regional.map(f=>f.src)).size).toBe(33);
+ const localNames=regional.map(f=>new URL(f.src).pathname.split('/').at(-1));
+ for(const asset of ['town-xiongnu-outpost','town-xiongnu-normal','town-xiongnu-large',
+                     'town-xiongnu-giant','port-xiongnu-river','port-xiongnu-sea']){
+  expect(localNames).toContain(asset+'.webp');
+ }
  for(const icon of regional){
   expect(icon.width).toBeGreaterThanOrEqual(192);
   expect(icon.filter).toBe('auto');
@@ -5124,10 +5129,11 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?201:updates.length);
+ expect(result).toHaveLength(fullInventory?206:updates.length);
  if(fullInventory){
-  expect(result.filter(([path])=>path.includes('/historical-arc-'))).toHaveLength(58);
-  const scenes=['historical-arc-ganlu','historical-arc-longzhong','earthquake','road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
+  expect(result.filter(([path])=>path.includes('/historical-arc-'))).toHaveLength(63);
+  const scenes=['historical-arc-xiyu','historical-arc-pallava','historical-arc-southcourt',
+   'historical-arc-southescort','historical-arc-southrevolt','historical-arc-ganlu','historical-arc-longzhong','earthquake','road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-first-mission','historical-runan-cao-ren','historical-runan-second-mission',
    'historical-runan-gong-du-joins','historical-runan-cai-yang-defeated',
    'historical-runan-cao-expedition','historical-runan-liu-biao-refuge','historical-xiang-river-boundary'];
@@ -6126,7 +6132,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(seats).toHaveCount(142);
  await page.locator('input[name=faction][value=wei]').check();
  await toggle.check();
- await expect(seats).toHaveCount(211);
+ await expect(seats).toHaveCount(214);
  const search=page.locator('#faction-search');
  await search.fill('no_such_realm');
  await expect(page.locator('#begin')).toBeDisabled();
@@ -6172,10 +6178,12 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('#map-projection')).toBeHidden();
  await expectSurveyRoad(page,'20810','dunhuang','xiyu');
  await expectSurveyRoad(page,'20810','saro','gaya');
+ for(const [a,b] of [['mathura','ujjain'],['ujjain','paithan'],['paithan','vijayapuri'],['vijayapuri','madurai']])
+  await expectSurveyRoad(page,'20810',a,b);
  await expect(page.locator('[data-city="saro"].city-hit')).toHaveAttribute('data-owner','realm_saro');
  await expect(page.locator('[data-coastal-route="gaya-tsushima"]')).toHaveCount(1);
  await page.locator('#map-districts').click();
- await expect(page.locator('path[data-district]')).toHaveCount(211);
+ await expect(page.locator('path[data-district]')).toHaveCount(214);
  await expect(page.locator('path[data-district="zhouhu"]')).toHaveCount(1);
  await expect(page.locator('path[data-district="xinggu"]')).toHaveAttribute('d',/C/);
  await expect(page.locator('path[data-district-hit="xinggu"]')).toHaveAttribute('d',/^M[^C]+Z$/);
@@ -6189,11 +6197,14 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('input[name=faction][value=wei]')).toBeChecked();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- await expect(seats).toHaveCount(211);
+ await expect(seats).toHaveCount(214);
  const saved=await tacticalSave(page);
  expect(saved.state.cities.yamatai.owner).toBe('realm_yamatai');
  expect(saved.state.cities.zhangbei.owner).toBe('realm_zhangbei');
  expect(saved.state.cities.balkh.owner).toBe('realm_taxila');
+ expect(saved.state.cities.ujjain.owner).toBe('realm_ujjain');
+ expect(saved.state.cities.paithan.owner).toBe('realm_paithan');
+ expect(saved.state.cities.vijayapuri.owner).toBe('realm_paithan');
  expect(saved.state.cities.anuradhapura.owner).toBe('realm_anuradhapura');
  expect(saved.state.cities.east_xianbei.owner).toBe(saved.state.cities.danhan.owner);
  await page.locator('#map-topics [data-topic=people]').click();
@@ -6208,7 +6219,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await page.locator('#load').click();
  await page.locator('#save-file').setInputFiles({name:'world.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});
  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
- await expect(seats).toHaveCount(211);
+ await expect(seats).toHaveCount(214);
  expect((await tacticalSave(page)).catalog_sha256).toBe(saved.catalog_sha256);
  await tacticalDismiss(page);
  await page.locator('#main-menu').click();

@@ -182,7 +182,8 @@
   const epoch=root.GameMapRegistration?.epoch;
   const dated=epoch&&root.GameMapChronology?.seats(epoch);
   const records=root.GameHistoricalPlaces.map((r,i)=>{
-   const entry=r.region==='C'&&dated?.[r.id];
+   const station=r.id==='xiyu'&&epoch&&!root.GameMapRegistration?.gis?.legacyStation&&root.GameSurveyView?.station?.(epoch);
+   const entry=station?[station.site[1]+'～',...station.ll]:r.region==='C'&&dated?.[r.id];
    if(entry){
     const [seat,lon,lat]=entry;
     r={...r,seat:seat.replace('～',''),source:seat.endsWith('～')?'H?':'H',

@@ -25,6 +25,7 @@
   historical_arc_white:{"counts":[2,2,2],"front":false,"title":["呂蒙白衣渡江","呂蒙の白衣渡江"],"text":["呂蒙讓精兵扮作商旅收取沿江哨所，直抵南郡。","呂蒙は精兵を商人に扮させて川沿いの見張りを押さえ、南郡に迫った。"],"alternative":["查驗商舟，加固江防","商船を検め川岸を警備"],"effect":["本城損失現糧 20% · 士氣 -6 · 外交 -8","対象都市の兵糧を 20% 失う · 士気 -6 · 外交 -8"],"sources":[["三國志/卷54","https://zh.wikisource.org/zh-hant/三國志/卷54"]]},
   historical_arc_maicheng:{"counts":[2,2,2],"front":false,"title":["關羽敗走麥城","関羽、麦城へ退く"],"text":["江陵失守，關羽退往麥城，突圍時在臨沮一帶被俘。","江陵を失った関羽は麦城へ退き、脱出の際に臨沮付近で捕らえられた。"],"alternative":["開山路，接應關羽","間道を開き関羽を救援"],"effect":["關羽身亡，所部歸入預備兵 · 士氣 -6 · 外交 -8","関羽が死亡し配下は予備兵に移る · 士気 -6 · 外交 -8"],"sources":[["三國志/卷54","https://zh.wikisource.org/zh-hant/三國志/卷54"]]},
   historical_arc_wei:{"counts":[1,1,1],"front":false,"title":["曹丕代漢","曹丕の受禅"],"text":["漢獻帝禪位，曹丕於繁陽受禪，改元黃初。","献帝から帝位を譲られた曹丕は繁陽で即位し、黄初と改元した。"],"alternative":["暫奉漢室，撥錢安民","漢室を奉じ民を慰撫"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷02","https://zh.wikisource.org/zh-hant/三國志/卷02"]]},
+  historical_arc_xiyu:{"counts":[1,1,1],"front":false,"title":["西域通使與長史府復置","西域との通交と長史府の再置"],"text":["黃初三年二月，鄯善、龜茲、于闐遣使奉獻，曹丕遣使撫勞。本作以此為西域長史府復置、由柳中移治海頭的分期，遷治確月未詳。","黄初三年二月、鄯善・亀茲・于闐の使節が貢物を献じ、曹丕は返使を送った。本作ではこの通交を西域長史府の再置と柳中から海頭への移転の節目とする。移転の正確な時期は不明。"],"alternative":["暫緩遣使，先整修河西驛路","返使を見送り、河西の駅路を整える"],"effect":["遣使撫勞西域三國 · 城池歸屬不變","西域三国に返使を送る · 都市の所属は変わらない"],"sources":[["三國志/卷02","https://zh.wikisource.org/zh-hant/三國志/卷02"],["後漢書/卷88","https://zh.wikisource.org/zh-hant/後漢書/卷88"]],"intro":["鄯善、龜茲、于闐的使者越過流沙，帶著方物來到洛陽。西域久未通使，今可遣使回訪，重開往來。陛下意下如何？","鄯善・亀茲・于闐の使節が砂漠を越え、貢物を携えて洛陽に参りました。西域との往来は久しく途絶えております。今こそ返使をお送りになってはいかがでしょうか。"]},
   historical_arc_han:{"counts":[1,2,1],"front":false,"title":["劉備成都稱帝","劉備、成都で即位"],"text":["劉備在成都即皇帝位，延續漢號，改元章武。","成都で即位した劉備は漢の国号を継ぎ、章武と改元した。"],"alternative":["緩議尊號，先安巴蜀","即位を延期し巴蜀を安定"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"]]},
   historical_arc_wu:{"counts":[1,1,1],"front":false,"title":["孫權武昌稱帝","孫権、武昌で即位"],"text":["孫權在武昌即皇帝位，改元黃龍，後遷都建業。","武昌で即位した孫権は黄龍と改元し、のちに建業へ遷都した。"],"alternative":["暫守王號，整頓水軍","王号を保ち水軍を整備"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷47","https://zh.wikisource.org/zh-hant/三國志/卷47"]]},
   historical_arc_baidi:{"counts":[1,3,2],"front":false,"title":["白帝託孤","白帝城の遺託"],"text":["劉備病篤於永安，託孤諸葛亮，以李嚴為副。","永安で病に伏した劉備は諸葛亮に後事を託し、李厳を副とした。"],"alternative":["延醫留駕，暫緩託孤","療養を優先し委任を延期"],"effect":["劉備病逝，劉禪繼位 · 士氣 -6","劉備が死去し劉禅が継ぐ · 士気 -6"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"]]},
@@ -44,6 +45,9 @@
   historical_arc_himiko:{"counts":[2,0,2],"front":false,"title":["卑彌呼遣使帶方","卑弥呼、帯方に遣使"],"text":["倭女王遣難升米等至帶方求朝貢。景初二年與三年有異說，本作留出兩年窗口。","倭の女王は難升米らを帯方に派遣した。景初二年と三年の異説を踏まえ両年に機会を設けた。"],"alternative":["改派商船，暫不朝貢","商船だけを送り朝貢を延期"],"effect":["依史勢推進 · 士氣 +4 · 外交 +10","史実に沿って進める · 士気 +4 · 外交 +10"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
   historical_arc_steppe:{"counts":[1,0,2],"front":false,"title":["鮮卑諸部分立","鮮卑諸部の分立"],"text":["檀石槐死後各部漸分，步度根、軻比能等先後崛起。開局以分部調兵表現離心。","檀石槐の死後、諸部が分立し歩度根や軻比能らが台頭した。兵の分散で表現する。"],"alternative":["會盟諸部，共守牧地","諸部を結び牧地を共同防衛"],"effect":["分調三分之一預備兵至東部 · 士氣 -8","予備兵の三分の一を東部に移す · 士気 -8"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
   historical_arc_kebineng:{"counts":[2,0,2],"front":false,"title":["軻比能遇刺","軻比能暗殺"],"text":["幽州刺史王雄遣韓龍刺殺軻比能，鮮卑諸部再度分散。","幽州刺史王雄が韓龍を送り軻比能を暗殺させると、鮮卑の諸部は再び分かれた。"],"alternative":["搜查來客，加強王帳守備","来客を調べ本営を警備"],"effect":["部眾離散，軍心受挫 · 士氣 -10 · 外交 -8","諸部が離散し士気が下がる · 士気 -10 · 外交 -8"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
+  historical_arc_southrevolt:{"counts":[1,2,1],"front":false,"title":["南庭兵變","南庭の兵変"],"text":["徵騎不止，部眾殺羌渠，另立單于。於夫羅在外領兵，不得歸庭，後來往河東。","度重なる徴兵に反発した部衆が羌渠を殺し、別の単于を立てた。出征中の於夫羅は帰還できず、のち河東に移った。"],"alternative":["召集諸部，保護羌渠","諸部を集め羌渠を守る"],"effect":["羌渠身亡，於夫羅統領在外部眾 · 士氣 -6","羌渠が死亡し、於夫羅が出征部隊を率いる · 士気 -6"],"sources":[["後漢書/卷89","https://zh.wikisource.org/zh-hant/後漢書/卷89"]]},
+  historical_arc_southescort:{"counts":[1,1,1],"front":false,"title":["去卑護駕","去卑、献帝を護衛"],"text":["獻帝東歸，李傕、郭汜追擊。右賢王去卑與白波諸將率軍前來，為天子開路。","東へ戻る献帝を李傕と郭汜が追った。右賢王の去卑が白波の諸将とともに駆けつけ、道を切り開いた。"],"alternative":["留騎護營","騎兵を陣営に残す"],"effect":["騎兵護送天子 · 士氣 +8","騎兵が天子を護衛 · 士気 +8"],"sources":[["後漢書/卷09","https://zh.wikisource.org/zh-hant/後漢書/卷09"],["資治通鑑/卷061","https://zh.wikisource.org/zh-hant/資治通鑑/卷061"]]},
+  historical_arc_southcourt:{"counts":[2,3,2],"front":false,"title":["單于留鄴，去卑監國","単于は鄴に留まり、去卑が監国に"],"text":["呼廚泉入朝，曹操留單于於鄴，由去卑監國。五部分置的年份未詳，本局以部眾編入魏軍表示。","呼厨泉は鄴に留められ、去卑が監国となった。五部の編成年は明らかでないため、魏軍への編入で表す。"],"alternative":["辭謝召見，保留部眾","拝謁を辞退し独立を保つ"],"effect":["全勢力歸降，交出所有城池與軍隊，本方戰役結束","全都市と軍勢を引き渡して降伏し、自勢力の戦役を終了"],"sources":[["三國志/卷01","https://zh.wikisource.org/zh-hant/三國志/卷01"],["晉書/卷101","https://zh.wikisource.org/zh-hant/晉書/卷101"]]},
   historical_arc_khan:{"counts":[1,0,2],"front":false,"title":["軻比能崛起","軻比能の台頭"],"text":["軻比能以勇健、賞罰公平得眾。此處取魏初聯絡諸部為推演時點。","軻比能は勇気と公平な賞罰で人望を得た。魏初に諸部を結ぶ場面として描く。"],"alternative":["各部自治，賞賜牧民","各部の自治を認め牧民を慰労"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
   historical_arc_seal:{"counts":[2,0,2],"front":false,"title":["親魏倭王金印","親魏倭王の金印"],"text":["魏授卑彌呼親魏倭王，賜金印紫綬。詔命與渡海送達有時間差。","魏は卑弥呼に親魏倭王の称号と金印紫綬を授けた。詔と印の到着には時差があった。"],"alternative":["只許互市，暫緩冊封","交易のみ許し冊封を延期"],"effect":["依史勢推進 · 士氣 +5 · 外交 +10","史実に沿って進める · 士気 +5 · 外交 +10"],"sources":[["三國志/卷30","https://zh.wikisource.org/zh-hant/三國志/卷30"]]},
   historical_arc_fleet:{"counts":[2,3,2],"front":false,"title":["晉滅吳之戰・六路並進","晋の呉征討・六軍の進撃"],"text":["司馬炎承羊祜伐吳之議，發二十餘萬。司馬伷出涂中，王渾出江西，王戎出武昌，胡奮出夏口，杜預出江陵，王濬、唐彬浮江東下。","羊祜の策を受け司馬炎は二十余万を動員。司馬伷は涂中、王渾は江西、王戎は武昌、胡奮は夏口、杜預は江陵へ。王濬と唐彬は長江を下る。"],"alternative":["按兵修船，暫緩東征","船を修理し東征を見送る"],"effect":["優先進軍吳境，勝負由實戰決定 · 士氣 +8 · 外交 -8","呉への進撃を優先、勝敗は戦闘次第 · 士気 +8 · 外交 -8"],"sources":[["晉書/卷003","https://zh.wikisource.org/zh-hant/晉書/卷003"]]},
@@ -65,6 +69,7 @@
   historical_arc_jhouhe:{"counts":[2,1,2],"front":false,"title":["姜維北伐十一・侯和","姜維北伐十一・侯和"],"text":["姜維出侯和，為鄧艾所破，退往沓中。此後魏軍轉入攻蜀。","侯和に出た姜維は鄧艾に敗れ沓中に退いた。やがて魏は蜀への侵攻に転じる。"],"alternative":["撤回漢中，防魏南下","漢中に戻り魏の南下に備える"],"effect":["漢中出征耗糧 12%，優先攻向目標郡，勝負由實戰決定 · 士氣 -10 · 外交 -8","漢中の兵糧を 12% 消費し目標郡を優先、勝敗は戦闘次第 · 士気 -10 · 外交 -8"],"sources":[["三國志/卷44","https://zh.wikisource.org/zh-hant/三國志/卷44"]]},
   historical_arc_jiahq:{"counts":[2,3,2],"front":false,"title":["賈充節度襄陽","賈充、襄陽で諸軍を統べる"],"text":["賈充任大都督，楊濟副之，南屯襄陽，統籌諸軍。水軍順江而下，陸軍分道策應。","大都督賈充は副将楊済と襄陽に駐屯し諸軍を統べた。水軍が長江を下り、陸軍が各道から支える。"],"alternative":["各軍自守，暫緩合擊","各軍を守備に回し連携を見送る"],"effect":["維持各路進軍優先 · 士氣 +6 · 外交 -8","諸軍の進撃を引き続き優先 · 士気 +6 · 外交 -8"],"sources":[["晉書/卷040","https://zh.wikisource.org/zh-hant/晉書/卷040"]]},
   historical_arc_longzhong:{"counts":[1,2,1],"front":false,"title":["隆中對","隆中対"],"text":["諸葛亮勸劉備避曹操之鋒，結好孫權。跨有荊、益，據險自守，西和諸戎，南撫夷越，內修政理。待天下有變，荊州軍向宛、洛，益州軍出秦川。","諸葛亮は曹操との正面衝突を避け、孫権と結ぶよう劉備に説いた。荊州と益州の険を守り、西と南の諸族と和し、内政を整える。時が来れば荊州から宛・洛陽へ、益州から秦川へ進む。"],"alternative":["暫緩結援，先犒賞守軍","提携を急がず、守備兵をねぎらう"],"effect":["採納隆中對 · 孫權仍主政時，對吳外交 +10（至上限）","隆中対を採用 · 孫権が君主なら対呉感情 +10（上限まで）"],"sources":[["三國志/卷35","https://zh.wikisource.org/zh-hant/三國志/卷35"]]},
+  historical_arc_pallava:{"counts":[1,0,1],"front":false,"title":["建志城傳來帕拉瓦的消息","カーンチーから届いたパッラヴァ家の報せ"],"text":["勝利城的商旅帶來南方消息，建志城的帕拉瓦家族正嶄露頭角。早期銅版銘文記有施地之事。興起年代未定，約三百年為遊戲推定。","勝利城に南方の商人が来た。カーンチーでパッラヴァ家が台頭しつつあるという。初期の銅板銘文には土地の寄進が記される。興起の年代は定かでなく、三百年頃と仮定した。"],"alternative":["派人沿商道查訪","街道に人を遣わし確かめる"],"effect":["收錄南方見聞，城池歸屬不變","南方の報せを記録する。都市の所属は変わらない"],"sources":[["Pallavas","https://doi.org/10.1002/9781119399919.eahaa00499"]]},
   historical_arc_ganlu:{"counts":[1,3,1],"front":false,"title":["甘露之變","甘露の変"],"text":["甘露五年五月，曹髦召王沈、王經、王業密議討司馬昭。王經苦諫，沈、業奔告昭。曹髦拔劍登輦，率數百人出宮，喝退東止車門的司馬伷。南闕下，賈充攔駕，成濟持戈刺死車上的天子。王經母子遇害，成濟被夷三族，賈充獲免。六月曹奐即位，朝政仍歸司馬昭。","甘露五年五月、曹髦は王沈・王経・王業に司馬昭討伐を打ち明けた。王経は諫め、王沈と王業は密告した。曹髦は剣を抜いて輦に乗り、数百人を率いて東止車門で司馬伷を退けた。南闕で賈充が行く手を阻み、成済が戈で車上の帝を刺し殺した。王経母子は処刑され、成済は三族を滅ぼされたが、賈充は処罰を免れた。六月に曹奐が即位し、司馬昭が実権を握り続けた。"],"alternative":["聽王經之諫，暫緩討昭","王経の諫言を聞き、挙兵を見送る"],"effect":["曹髦遇弒，司馬昭暫掌魏政 · 六月若條件允許則迎立曹奐 · 士氣 -10","曹髦が弑され、司馬昭が一時国政を担う · 六月に条件が整えば曹奐を擁立 · 士気 -10"],"sources":[["三國志/卷04","https://zh.wikisource.org/zh-hant/三國志/卷04"],["晉書/卷002","https://zh.wikisource.org/zh-hant/晉書/卷002"],["資治通鑑/卷077","https://zh.wikisource.org/zh-hant/資治通鑑/卷077"],["世說新語/賢媛","https://zh.wikisource.org/zh-hant/世說新語/賢媛"]],"intro":["「司馬昭之心，路人所知也。」曹髦決意親討司馬昭。王經苦諫，王沈、王業卻已出宮告密。宮中僅有數百人可用，還要拔劍登輦，親自出宮嗎？","「司馬昭の心は道行く者さえ知っている」。曹髦は自ら司馬昭を討つと決めた。王経は諫めたが、王沈と王業はすでに宮中を抜け出し密告した。手勢はわずか数百人。それでも剣を抜き、輦に乗って出撃するか。"]},
  // END history-arc
   historical_wu_funan:{
@@ -374,6 +379,11 @@
   officer_death:'memorial'
  });
  const SCENE_ALT=Object.freeze({
+  'historical-arc-southrevolt':['於夫羅在馬上回望南庭的煙火。','馬上から南庭の煙を振り返る於夫羅。'],
+  'historical-arc-southescort':['去卑率騎護送天子。','天子の車を守る去卑と騎兵。'],
+  'historical-arc-southcourt':['呼廚泉在鄴拜見曹操。','鄴で曹操に拝謁する呼厨泉。'],
+  'historical-arc-pallava':['建志城的庭院裡，帕拉瓦君長接過銅版。','カーンチーの館で銅板を受け取るパッラヴァ家の長。'],
+  'historical-arc-xiyu':['關城外，魏使迎接帶著方物與駝隊的西域使團。','関城の外で、魏の使者が貢物と駱駝の隊列を伴う西域の使節を迎える。'],
   'canal-north':['河北工役開渠築岸','河北で堤を築く人々'],
   'canal-grain':['修渠後運送軍糧的船隊','改修された水路を進む兵糧船'],
   'canal-south':['江東山間的渠堰與作士','江東の丘陵で堰を築く作士'],
@@ -664,6 +674,17 @@
     d.gold<=0&&d.gold>=-50&&d.grain<=0&&d.troops>=0&&d.troops<=99999&&Math.abs(d.morale)<=100&&
     d.relation>=-8&&d.relation<=10&&(d.branch==='record'?d.gold===0:
      d.grain===0&&d.troops===0&&d.relation===0&&d.morale>=0&&d.morale<=4);
+  }
+  if(row.kind==='historical_arc_pallava'){
+   const d=row.details;
+   validDetails=validDetails&&row.year===300&&['realm_paithan','realm_vijayapuri'].includes(row.factions[0])&&
+    row.city_ids[0]==='vijayapuri'&&(d.branch==='diverge'||(d.grain===0&&d.troops===0&&d.relation===0&&d.morale===0));
+  }
+  if(row.kind==='historical_arc_xiyu'){
+   const d=row.details;
+   validDetails=validDetails&&row.year===222&&row.month===2&&row.factions[0]==='wei'&&
+    row.city_ids[0]==='henan'&&row.person_ids[0]==='san14-candidate-0526'&&
+    (d.branch==='diverge'||(d.grain===0&&d.troops===0&&d.relation===0&&d.morale===0));
   }
   if(row.kind==='historical_dong_zhuo_relocation')validDetails=validDongZhuoRelocation(row,grainScale);
   if(RUNAN_JOINS.has(row.kind)){

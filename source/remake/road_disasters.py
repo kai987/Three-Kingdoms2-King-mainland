@@ -54,8 +54,8 @@ class RoadIndex(NamedTuple):
     weights: dict
 
 
-@lru_cache(maxsize=2)
-def road_index(full_world=False):
+@lru_cache(maxsize=4)
+def road_index(full_world=False, station=None):
     """Compile canonical authored strokes once, including access and reversed pieces.
 
     A physical identity comes from the first stable route/part/piece slot, not
@@ -64,7 +64,18 @@ def road_index(full_world=False):
     """
     from .march_preview import _route_geometry, _world_geometry
     base = _route_geometry()
-    geometry = _world_geometry() if full_world else base
+    geometry = _world_geometry(station) if full_world else base
+    if station:
+        # A different garrison changes only four single-piece curves. Keep
+        # section IDs, closure membership and every shared road unchanged.
+        original = road_index(True)
+        curves, weights = original.curves.copy(), original.weights.copy()
+        from .xiyu import MEASURED
+        for key in MEASURED[station]:
+            piece, = original.sections[key]
+            path = curves[piece] = geometry[key]['parts'][0]['d']
+            weights[piece] = chord(path)
+        return original._replace(curves=curves, weights=weights)
     ids, forward = {}, {}
 
     def pieces(parts):
@@ -94,16 +105,21 @@ def road_index(full_world=False):
             reverse[key].add(route)
     if len(set(ids.values())) != len(ids):
         raise ValueError('Road piece ID collision')
-    weights = {}
-    for path, piece in ids.items():
-        values = [float(x) for x in re.findall(r'-?[0-9]+(?:[.][0-9]+)?', path)]
-        weights[piece] = max(1, hypot(values[0]-values[-2], values[1]-values[-1]))
+    weights = {piece: chord(path) for path,piece in ids.items()}
     return RoadIndex({value: key for key, value in ids.items()}, forward,
                      {key: frozenset(values) for key, values in reverse.items()}, weights)
 
 
+def chord(path):
+    values = [float(x) for x in re.findall(r'-?[0-9]+(?:[.][0-9]+)?', path)]
+    return max(1, hypot(values[0]-values[-2], values[1]-values[-1]))
+
+
 def catalog_index(catalog):
-    return road_index(True) if catalog.data.get('full_world') else road_index()
+    if not catalog.data.get('full_world'):
+        return road_index()
+    station = catalog.data.get('xiyu_station')
+    return road_index(True, station) if station else road_index(True)
 
 
 def active(state):

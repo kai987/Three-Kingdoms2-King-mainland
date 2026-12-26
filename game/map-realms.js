@@ -451,6 +451,16 @@
     }
    });
    for(let j=0;j<atlas.wet.length;j+=2)costs.fill(3,atlas.wet[j],atlas.wet[j+1]);
+   // Additional regions use the same padded grid on custom dates too.
+   sites.forEach(([id],i)=>{
+    const runs=id==='zhouhu'?globalThis.GameZhouhu?.runs:globalThis.GameIndia?.shapes[id]?.[2];
+    if(!runs)return;
+    rim.add(i+1);
+    for(const [start,end] of runs){
+     zones.fill(i+1,start,end);
+     if(id==='zhouhu')costs.fill(1,start,end);
+    }
+   });
    grid={...grid,width,height,costs,ox:-312,oy:-300,rim};
   }
   const totals=new Float64Array(sites.length);
@@ -477,9 +487,17 @@
    const provinces=sites.map(([id])=>globalThis.GameMapAdministration?.provinces[id]??id);
    return {mesh:{...shared,provinces,provincePath:provinceLines(shared.edges,provinces)},index,sites};
   }
-  const survey=sites.slice(0,ids.length).map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
+  // Custom rosters may have no published mosaic. Never seed an offshore
+  // island in the mainland relief. Preserve the original district codes.
+  const mainland=sites.slice(0,ids.length).filter(([id])=>id!=='zhouhu'&&!globalThis.GameIndia?.sites[id]);
+  const survey=mainland
+   .map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
   const zones=partition(grid,survey,surveyHints(grid,survey));
   joinFragments(grid,zones,survey);
+  if(mainland.length!==ids.length){
+   const codes=[0,...mainland.map(([id])=>index.get(id)+1)];
+   for(let p=0;p<zones.length;p++)zones[p]=codes[zones[p]];
+  }
   // Dated GIS contours belong to the display atlas. The undated route
   // compiler continues to use the frozen road and coast survey.
   const boundaries=globalThis.GameMapAdministration?.survey;
@@ -499,12 +517,13 @@
    if(u&&v)edges.push({a:u-1,b:v-1,d});
    else if(u||v)outer.push({a:(u||v)-1,b:ids.length,d});
   }
-  for(const {a,d} of mesh.outer)if(codes[a+1])outer.push({a:codes[a+1]-1,b:ids.length,d});
+  for(const edge of mesh.outer)if(codes[edge.a+1])outer.push({...edge,a:codes[edge.a+1]-1,b:ids.length});
   const zones=new Uint16Array(mesh.zones.length);
   for(let p=0;p<zones.length;p++)zones[p]=codes[mesh.zones[p]];
   const provinces=order.map(i=>mesh.provinces[i]);
   const colours=districtColours(mesh);
   return {grid:mesh.grid,zones,edges,outer,provinces,provincePath:provinceLines(edges,provinces),
+   details:mesh.details&&order.map(i=>mesh.details[i]),
    hitPaths:mesh.hitPaths&&order.map(i=>mesh.hitPaths[i]),
    paths:order.map(i=>mesh.paths[i]),areas:new Map(ids.map(id=>[id,mesh.areas.get(id)])),
    colours:order.map(i=>colours[i])};
@@ -513,6 +532,7 @@
  function projectedDistricts(mesh,survey,convert,projectAnchor){
   const edge=e=>({...e,d:convert(e.d)});
   return {...mesh,survey,projectAnchor,provincePath:convert(mesh.provincePath),paths:mesh.paths.map(convert),
+   details:mesh.details?.map(p=>p&&convert(p)),
    hitPaths:mesh.hitPaths?.map(convert),edges:mesh.edges.map(edge),outer:mesh.outer.map(edge)};
  }
 
@@ -550,17 +570,17 @@
    meshes.set(key,entry);
    return entry;
   }
-  let grid,lookup,projection,chart,rim,admin,gis,atlas,curves;
+  let grid,lookup,projection,chart,rim,admin,gis,atlas,curves,coasts;
   return (sites,world)=>{
    const extent=world.projection==='eqc'&&globalThis.GameMapExtent;
    grid??=unpack(relief);
    if(!extent&&(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step))return null;
    if(projection!==globalThis.GameMapExtent||chart!==globalThis.GameWorldChart||rim!==globalThis.GameRimDistricts||
       admin!==globalThis.GameMapAdministration||gis!==globalThis.GameGISData||atlas!==globalThis.GameMapSurvey||
-      curves!==globalThis.GameBorderCurves){
+      curves!==globalThis.GameBorderCurves||coasts!==globalThis.GameCoasts){
     meshes.clear();lookup=null;projection=globalThis.GameMapExtent;chart=globalThis.GameWorldChart;
     rim=globalThis.GameRimDistricts;admin=globalThis.GameMapAdministration;gis=globalThis.GameGISData;atlas=globalThis.GameMapSurvey;
-    curves=globalThis.GameBorderCurves;
+    curves=globalThis.GameBorderCurves;coasts=globalThis.GameCoasts;
    }
    const epoch=globalThis.GameMapRegistration?.epoch;
    const records=globalThis.GameGIS&&gis?.dates[epoch]?.sites;
@@ -574,9 +594,23 @@
     const custom=registered?null:coreIds(ids);
     const key=registered?epoch:JSON.stringify([epoch,custom]);
     const entry=cached(key,()=>{
-     const core=custom??coreIds(Object.keys(edition));
+     // A founding can change the roster mid-campaign (e.g. Ruyin in
+     // 222). Reuse the first matching survey for the districts alone.
+     // Keep the opening's pins, headquarters and roads. Resolve once per
+     // roster, not per redraw or change of owner.
+     let date=epoch,core=custom??coreIds(Object.keys(edition));
+     if(custom&&atlas){
+      const live=new Set(custom);
+      for(const id of ['zhouhu',...Object.keys(globalThis.GameIndia?.sites??{})])if(edition?.[id]!=null)live.add(id);
+      for(const [stamp,row] of Object.entries(atlas.dates)){
+       if(+stamp<=epoch)continue;
+       const keys=coreIds(Object.keys(row));
+       if(keys.length!==live.size||!keys.every(id=>live.has(id)))continue;
+       date=+stamp;core=keys;break;
+      }
+     }
      const legacyLookup=()=>lookup??=worldLookup(grid,projection);
-     return campaignAtlas(grid,legacyLookup,projection,records,core,chart,rim,atlas,epoch);
+     return campaignAtlas(grid,legacyLookup,projection,records,core,chart,rim,atlas,date);
     });
     return campaignView(entry,ids,projection,extent);
    }
@@ -657,57 +691,174 @@
   return {frontier,internal};
  }
 
- // Largest clear square on owned land. Reserve the seals and the common
- // label positions. Two grid sweeps regardless of the number of factions.
- function titleSites({grid,zones},sites,owners){
-  const {width:w,height:h,step}=grid,groups=new Map(),lookup=[null];
-  sites.forEach(([,x,y],i)=>{
-   const owner=owners[i];
-   if(owner==='neutral'){lookup.push(null);return;}
-   if(!groups.has(owner))groups.set(owner,{owner,i,count:0,x:0,y:0});
-   const g=groups.get(owner);g.count++;g.x+=x;g.y+=y;lookup.push(g);
+ // Label each connected holding separately. Ownership includes inland water,
+ // but the centre of the text must be dry. A wide rectangle can fit between
+ // county seats even where the old square-clearance test failed.
+ function titleSites({grid,zones,areas},sites,owners,names=[],seats=null){
+  const {width:w,height:h,step,ox=0,oy=0}=grid;
+  const byOwner=new Map(),code=new Uint16Array(sites.length+1);
+  sites.forEach((_,i)=>{
+   const side=owners[i];
+   if(!side||side==='neutral')return;
+   if(!byOwner.has(side))byOwner.set(side,byOwner.size+1);
+   code[i+1]=byOwner.get(side);
   });
-  const dist=new Uint16Array(zones.length).fill(0xffff);
-  for(const [,u,v] of sites){
-   const x=u-(grid.ox||0),y=v-(grid.oy||0);
-   const a=Math.max(0,Math.floor((x-19)/step)),b=Math.min(w,Math.ceil((x+19)/step));
-   for(let j=Math.max(0,Math.floor((y-36)/step));j<Math.min(h,Math.ceil((y+20)/step));j++)
-    dist.fill(0,j*w+a,j*w+b);
+  if(!byOwner.size)return [];
+  const region=new Int32Array(zones.length),queue=new Int32Array(zones.length);
+  const groups=[null],blocked=new Uint8Array(zones.length);
+  // Distribute each surveyed district's land area across its dry title bins.
+  // A large, sparsely settled district must not count as just one city.
+  const mass=new Float64Array(code.length);
+  for(let p=0;p<zones.length;p++){
+   const zone=zones[p];
+   region[p]=-code[zone];
+   if(zone&&grid.costs[p]!==3)mass[zone]++;
   }
-  for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p++){
-   const g=lookup[zones[p]];
-   if(!g||g.count<2||!x||!y||x===w-1||y===h-1||
-      g!==lookup[zones[p-1]]||g!==lookup[zones[p+1]]||
-      g!==lookup[zones[p-w]]||g!==lookup[zones[p+w]])dist[p]=0;
-   else dist[p]=Math.min(dist[p],1+Math.min(dist[p-1],dist[p-w-1],dist[p-w],dist[p-w+1]));
+  for(let i=1;i<mass.length;i++)if(mass[i])mass[i]=(areas?.get(sites[i-1][0])||mass[i]*step*step*12)/mass[i];
+  function visit(k,side,n){
+   if(region[k]===side){region[k]=groups.length;queue[n++]=k;}
+   return n;
   }
-  const anchors=[];
-  for(let y=h-2;y>0;y--)for(let x=w-2,p=y*w+x;x>0;x--,p--){
-   if(!dist[p])continue;
-   const r=dist[p]=Math.min(dist[p],1+Math.min(dist[p+1],dist[p+w-1],dist[p+w],dist[p+w+1]));
-   if(r*step<16||grid.costs[p]===3)continue;
-   const g=lookup[zones[p]],cx=(x+.5)*step+(grid.ox||0),cy=(y+.5)*step+(grid.oy||0);
-   const score=Math.min(54,r*step)-.11*Math.hypot(cx-g.x/g.count,cy-g.y/g.count);
-   if(!g.best||g.best.score<score)g.best={i:g.i,x:cx,y:cy,r:r*step,score};
+  // A district can span multiple land masses. Allocate its surveyed area
+  // to each connected part before choosing the centre and local font size.
+  for(let p=0;p<region.length;p++){
+   const side=region[p];
+   if(side<0){
+    const i=zones[p]-1;
+    let n=visit(p,side,0),sx=0,sy=0,total=0;
+    for(let j=0;j<n;j++){
+     const k=queue[j],col=k%w;
+     if(grid.costs[k]!==3){
+      const weight=mass[zones[k]];
+      sx+=weight*(col+.5);sy+=weight*(Math.floor(k/w)+.5);total+=weight;
+     }
+     if(col)n=visit(k-1,side,n);
+     if(col+1<w)n=visit(k+1,side,n);
+     if(k>=w)n=visit(k-w,side,n);
+     if(k+w<region.length)n=visit(k+w,side,n);
+    }
+    groups.push({i,count:0,area:Math.round(total*1000)/1000,cols:Math.max(2,[...(names[i]||'')].length),
+     x:total?sx/total:0,y:total?sy/total:0,cells:n});
+   }
   }
-  for(const g of groups.values())if(g.best)anchors.push(g.best);
-  return anchors;
+  for(const [i,[,u,v]] of sites.entries()){
+   const x=(u-ox)/step,y=(v-oy)/step,p=Math.floor(y)*w+Math.floor(x);
+   const g=groups[region[p]];
+   if(g&&code[i+1]===code[g.i+1]){
+    g.count++;
+    // Prefer a clear title, but do not lose the only fitting rectangle
+    // on a small island. A connected part has at most one headquarters.
+    if(seats?.get(owners[i])===sites[i][0])g.capital={x,y};
+   }
+   // At the overview scale even large realms use miniature forts. Reserving
+   // close-up flag sizes here displaced whole titles into the hinterland.
+   const small=g&&g.cells*step*step<5800;
+   const [left,right,up,down]=grid.ox==null?[9,11,15,8]:small?[3,4,6,3]:[2,2,4,2];
+   const a=Math.max(0,Math.floor(x-left/step)),b=Math.min(w,Math.ceil(x+right/step));
+   for(let row=Math.max(0,Math.floor(y-up/step));row<Math.min(h,Math.ceil(y+down/step));row++)
+    blocked.fill(1,row*w+a,row*w+b);
+  }
+  for(let i=1;i<groups.length;i++){
+   const g=groups[i];
+   if(!g.area)continue;
+   g.target=Math.floor(Math.min(50,8+Math.sqrt(g.area)*.032));
+  }
+  // Project the land centroid onto the range of legal text centres.
+  // A full-size fit at the centroid always wins. Let the font shrink a
+  // little before pushing it away, but keep a legible minimum in tight areas.
+  function consider(g,left,right,top,bottom,size,vertical){
+   const penalty=1.3*(g.target-size)+6*Math.max(0,.72*g.target-size)+(vertical?5:0);
+   if(g.best&&penalty>=g.best.score)return;
+   const half=size/(2*step),dx=half*(vertical?1.17:g.cols*1.09),dy=half*(vertical?g.cols*1.09:1.17);
+   let cx=Math.max(left+dx,Math.min(g.x,right-dx));
+   let cy=Math.max(top+dy,Math.min(g.y,bottom-dy));
+   if(grid.costs[Math.floor(cy)*w+Math.floor(cx)]===3){
+    // For a river under the centre, check the immediately adjacent dry
+    // bins before accepting the centre of a more distant clear rectangle.
+    const x=Math.floor(cx),y=Math.floor(cy);
+    cx=(left+right)/2;cy=(top+bottom)/2;
+    let closest=grid.costs[Math.floor(cy)*w+Math.floor(cx)]===3?Infinity:(cx-g.x)**2+(cy-g.y)**2;
+    for(let b=y-1;b<=y+1;b++)for(let a=x-1;a<=x+1;a++){
+     if(a+.5<left+dx||a+.5>right-dx||b+.5<top+dy||b+.5>bottom-dy||grid.costs[b*w+a]===3)continue;
+     const d=(a+.5-g.x)**2+(b+.5-g.y)**2;
+     if(d<closest){closest=d;cx=a+.5;cy=b+.5;}
+    }
+    if(!Number.isFinite(closest))return;
+   }
+   const distance=step*Math.hypot(cx-g.x,cy-g.y);
+   const cap=g.capital;
+   const crowded=cap&&cx+dx>cap.x-19/step&&cx-dx<cap.x+10/step&&
+    cy+dy>cap.y-19/step&&cy-dy<cap.y+6/step;
+   const score=distance+penalty+(crowded?26:0);
+   if(!g.best||score<g.best.score)g.best={i:g.i,x:ox+cx*step,y:oy+cy*step,
+    size,area:g.area,score,vertical};
+  }
+  // Enumerate maximal clear rectangles in linear time with a monotone stack.
+  const heights=new Int32Array(w),stack=new Int32Array(w);
+  for(let y=0;y<h;y++){
+   let n=0,start=0;
+   for(let x=0;x<=w;x++){
+    const p=y*w+x,id=x===w?0:region[p],g=groups[id];
+    const height=g&&!blocked[p]?1+(y&&region[p-w]===id?heights[x]:0):0;
+    const change=x>0&&region[p-1]!==id;
+    while(n&&(change||heights[stack[n-1]]>=height)){
+     const top=stack[--n],rows=heights[top],lo=n?stack[n-1]+1:start;
+     const group=groups[region[y*w+top]];
+     if(group.best?.score===0)continue;
+     const width=x-lo,chars=group.cols*1.09;
+     const horizontal=Math.min(width/chars,rows/1.17)*step;
+     if(horizontal>=8)consider(group,lo,x,y+1-rows,y+1,Math.min(group.target,Math.floor(horizontal)),false);
+     if(grid.ox!=null&&horizontal<8&&rows>width){
+      const upright=Math.min(rows/chars,width/1.17)*step;
+      if(upright>=8)consider(group,lo,x,y+1-rows,y+1,Math.min(group.target,Math.floor(upright)),true);
+     }
+    }
+    if(change)start=x;
+    if(x<w){
+     heights[x]=height;
+     if(height)stack[n++]=x;
+     else start=x+1;
+    }
+   }
+  }
+  return groups.slice(1).filter(g=>g.area&&g.best&&(g.count>=2||grid.ox!=null)).map(g=>g.best);
  }
-
  const colour=(owner,catalog)=> {
   const value=catalog.faction_colors?.[owner]||catalog.map_presentation?.colors?.[owner];
   if(root?.GameMapLandscape)return root.GameMapLandscape.pigment(owner,value);
   return owner==='neutral'?'#888d82':/^#[0-9a-f]{6}$/i.test(value)?value:'#ab9883';
  };
- const crown='<path d="M-10-5 -5-1 0-8 5-1 10-5 8 5H-8Z M-8 8H8" fill="#ffda69" stroke="#26160a" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/>';
+ // Shared by the map and the 20px legend. No per-city SVG paint servers.
+ const crown=`<g stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#bd711f" stroke="#251409" stroke-width="2.3" d="M-8 8L-9 1-10.7-5.4-6.6-3.5-5.2-7.3-2.8-7.9 0-10.7 2.8-7.9 5.2-7.3 6.6-3.5 10.7-5.4 9 1 8 8Q0 10-8 8Z"/>
+  <path fill="#f4c363" d="M-8 7Q0 6 8 7V8Q0 9.6-8 8Z"/>
+  <path fill="#672216" stroke="#ffe49a" stroke-width="1.3" d="M-6.6 1-5-6.5Q0-9.3 5-6.5L6.6 1Z"/>
+  <path fill="#f4b73f" d="M-10.8-5.4Q-4.8-4.1-2 1L-8.5 2ZM10.8-5.4Q4.8-4.1 2 1L8.5 2ZM-2.2-7.8 0-10.4 2.2-7.8 1.2.3H-1.2Z"/>
+  <path fill="#a95816" d="M0-10.4 2.2-7.8 1.2.3H0ZM-10-4.5-3 .6-7 1ZM10-4.5 3 .6 7 1Z"/>
+  <path fill="none" stroke="#fff2bb" stroke-width="1.3" d="M-10-5Q-5-3.4-3 .5M10-5Q5-3.4 3 .5M0-9.3V-4"/>
+  <path fill="#ffe294" stroke="#532609" stroke-width="1" d="M-9 1Q0-2 9 1L8.3 8Q0 6 -8.3 8Z"/>
+  <path fill="#b66a21" d="M-8.2 7Q0 5.2 8.2 7V8Q0 6-8.2 8Z"/>
+  <path fill="#fff2bb" d="M-8.5 1.2Q0-1.5 8.5 1.2L8.3 2Q0 .2-8.3 2Z"/>
+  <path fill="#9b2919" d="M-7.3 2.3Q0 .4 7.3 2.3L7 5.6Q0 4-7 5.6Z"/>
+  <path fill="#ffe49a" d="M-6.6 4-5.6 3-4.6 4-5.6 5ZM6.6 4 5.6 3 4.6 4 5.6 5Z"/>
+  <path fill="#116459" stroke="#ffdf86" stroke-width="1.6" d="M0-1 3.5 3 0 7-3.5 3Z"/>
+  <path fill="#38a08a" d="M0 .4 2.4 3 0 5.6Z"/>
+  <path fill="#c6fff1" d="M0 .4 1.4 2.2-1.6 3Z"/>
+ </g>`;
  const conflict='<circle r="10" fill="#982f20" stroke="#ffdd91" stroke-width="2"/><path d="M-5-5 5 5M5-5-5 5M-6 3-3 6M3 6 6 3" fill="none" stroke="white" stroke-width="2"/>';
 
+ // Keep the complete survey and hit rings. Only unshared minor shore
+ // fragments have a separate fill without the broad ornamental keyline.
+ function outlines(mesh,owners){
+  return borders(mesh.edges,owners,mesh.outer.filter(e=>!e.subtle));
+ }
  function paintAreas(group,mesh,sites,owners,colours,targets,escape,opening){
-  const {frontier,internal}=borders(mesh.edges,owners,mesh.outer);
+  const {frontier,internal}=outlines(mesh,owners);
   const patches=[],hatching=[],hits=[];
   mesh.paths.forEach((path,i)=>{
-   const id=escape(sites[i][0]);
-   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"/>`);
+   const id=escape(sites[i][0]),ink=mesh.details?.[i];
+   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"${ink!=null?' style="stroke:none"':''}/>`);
+   if(ink)patches.push(`<path d="${ink}" class="coast-rim" pointer-events="none"/>`);
    if(opening&&mesh.hitPaths)hits.push(`<path data-realm-hit="${id}" fill="transparent" d="${mesh.hitPaths[i]}"/>`);
    if(targets.has(sites[i][0]))hatching.push(`<path data-disputed="${id}" fill="url(#realm-stripes)" d="${path}"/>`);
   });
@@ -738,14 +889,14 @@
 
  function create(relief){
   const geometry=geography(relief);
-  let last,layer,marks,mesh,signature,domain,anchors,enabled=true;
+  let last,layer,marks,mesh,signature,domain,anchors,titleBoxes=[],enabled=true;
   function status({game,catalog,revision}){
    if(last?.game!==game||last?.catalog!==catalog||last?.revision!==revision){
     last={game,catalog,revision,seats:headquarters(game,catalog),targets:contested(game)};
    }
    return last;
   }
-  function reset(){last=layer=marks=mesh=signature=domain=anchors=null;enabled=true;}
+  function reset(){titleBoxes=[];last=layer=marks=mesh=signature=domain=anchors=null;enabled=true;}
   function paint(context){
    const {stage,game,catalog,world,active,position,escape}=context;
    const host=stage.querySelector('#realm-areas'),pins=stage.querySelector('#realm-marks');
@@ -758,25 +909,29 @@
    if(!shape)return;
    const owners=sites.map(([id])=>context.opening?(context.opening[id]||'neutral'):game.cities[id].owner);
    const colours=owners.map(owner=>colour(owner,catalog));
-   const ownership=JSON.stringify(owners);
+   const labels=sites.map(([id],i)=>owners[i]==='neutral'?'':context.owner(id));
+   const ownership=JSON.stringify([owners,labels,[...seats]]);
    if(mesh!==shape||domain!==ownership){
-    anchors=titleSites(shape,shape.survey??sites,owners);
+    anchors=titleSites(shape,shape.survey??sites,owners,labels,seats);
     if(shape.survey)anchors=anchors.map(a=>{
      const [x,y]=shape.projectAnchor([a.x,a.y]);
      return {...a,x,y};
     });
+    titleBoxes=anchors.map(({i,x,y,size,vertical})=>{
+     const breadth=size*.75,length=([...labels[i]].length+.15)*size*.69;
+     return {position:[x,y],radius:vertical?length:breadth,halfWidth:vertical?breadth:length};
+    });
     domain=ownership;
    }
-   const names=anchors.map(({i})=>context.owner(sites[i][0]));
-   const key=JSON.stringify([ownership,colours,names,[...seats],[...targets],!!context.opening]);
+   const names=anchors.map(({i})=>labels[i]);
+   const key=JSON.stringify([ownership,colours,names,[...targets],!!context.opening]);
    if(mesh!==shape||key!==signature){
     // Build detached once. A date/focus-only scene replacement can reattach
     // the groups without parsing every border or projecting any grid cells.
     layer=host.cloneNode(false);marks=pins.cloneNode(false);
-    const titles=anchors.map(({i,x,y,r},j)=>{
-     const label=names[j],size=Math.min(42,Math.floor((r-1)*1.78/Math.max(2,[...label].length)));
-     if(size<14)return '';
-     return `<text class="realm-title" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" color="${colours[i]}">${escape(label)}</text>`;
+    const titles=anchors.map(({i,x,y,size,area,vertical},j)=>{
+     const label=names[j];
+     return `<text class="realm-title"${vertical?' writing-mode="vertical-rl" text-orientation="upright"':''} data-realm-area="${area}" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" color="${colours[i]}">${escape(label)}</text>`;
     }).join('');
     paintAreas(layer,shape,sites,owners,colours,targets,escape,context.opening);
     marks.innerHTML=titles+sites.map(([id,x,y],i)=>{
@@ -840,9 +995,9 @@
    return geometry(active.map(c=>[c.id,...position(c)]),world);
   }
   function areas(context){return districts(context)?.areas;}
-  return {status,paint,reset,list,control,areas,districts};
+  return {status,paint,reset,list,control,areas,districts,titleBoxes:()=>titleBoxes};
  }
- const api={unpack,seed,partition,trace,surveyHints,provinceLines,geography,titleSites,headquarters,contested,borders,districtColours,create};
+ const api={unpack,seed,partition,trace,surveyHints,provinceLines,geography,titleSites,headquarters,contested,borders,outlines,districtColours,create};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapRealms=api;
 })(typeof window==='object'?window:null);

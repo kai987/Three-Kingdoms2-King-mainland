@@ -1,0 +1,10 @@
+docs/verification/map-554/water.tif: OK
+game/map-survey.js: OK
+game/map-border-curves.js: OK
+game/map-zhouhu.js: OK
+game/map-gis-data.js: OK
+game/map-ice-surfaces.js: OK
+source/remake/survey_march_data.py: OK
+source/remake/world_sites.py: OK
+source/remake/world_campaign.py: OK
+tools/map-559/check.sh: line 24: build_web.py: command not found

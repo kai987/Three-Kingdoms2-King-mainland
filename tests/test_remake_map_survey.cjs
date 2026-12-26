@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../game');
 for(const name of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','world-chart','land-chart',
  'map-river-curves','project-map','map-geo-bridges','map-extent','map-administration','map-rim-districts','map-rim-data','map-rim',
- 'map-gis-data','map-survey','map-zhouhu','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
+ 'map-gis-data','map-survey','map-india','map-zhouhu','map-xiyu','map-coasts','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
 const R=require('../game/map-realms.js'),realms=R.create(GameMapRelief),atlas=GameMapSurvey;
 const pack=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',[
  'import json,sys',"sys.path.insert(0,'source')",'from remake.world_campaign import additions',
@@ -94,7 +94,12 @@ function check(mesh,ids,owners,epoch){
   const {head,body}=drawings[a-1][0].ink;
   (left==='neutral'||right==='neutral'?frontier:internal).push(head+body);
  }
+ const visible=R.outlines(mesh,owners);
+ assert(mesh.edges.every(e=>!e.subtle));
+ assert.equal(visible.frontier,mesh.outer.filter(e=>!e.subtle&&owners[e.a]!=='neutral').reduce((s,e)=>s+e.d,
+  R.borders(mesh.edges,owners).frontier));
  const seen=R.borders(mesh.edges,owners,mesh.outer);
+ assert.equal(seen.internal,visible.internal);
  assert.deepEqual(seen.internal.split('M').slice(1).sort(),internal.sort(),String(epoch));
  assert.deepEqual(seen.frontier.split('M').slice(1).sort(),frontier.sort(),String(epoch));
 }
@@ -111,8 +116,20 @@ for(const folder of ['campaigns','supplements']){
   }
   const local=read(core,false),mesh=read(full,true),epoch=GameMapRegistration.epoch;
   assert.equal(local.grid,mesh.grid,'reuse one atlas per opening');
-  const outside=base.start_year>=pack.late_year?pack.late:pack;
+  const outside=base.start_year>=pack.late_year?pack.late:base.start_year>=pack.middle_year?pack.middle:pack;
   const ids=full.map(c=>c.id),owners=ids.map(id=>base.initial_owners[id]??outside.initial_owners[id]??'neutral');
+  const era=epoch<22202?'liuzhong':'haitou',site=GameXiyu[era].site;
+  owners[ids.indexOf('xiyu')]=epoch>=22202?'wei':epoch<=18806?'han':'realm_xiyu';
+  assert.equal(GameMapRegistration.seat('xiyu'),site[1]);
+  assert.deepEqual(GameMapRegistration.point(site[2]),site[0]);
+  assert.deepEqual(GameMapRegistration.position({id:'xiyu'}),site[0]);
+  for(const [a,b,rows] of [...GameXiyu[era].roads,...GameIndia.roads]){
+   const line=rows.flatMap(r=>r[1]);
+   const route=a+':'+b+':land';
+   const journey=(from,to)=>GameMapRegistration.gis.journey(route,from,to)[0].d;
+   assert.equal(journey(a,b),'M'+line.map(p=>p.join(' ')).join('L'));
+   assert.equal(journey(b,a),'M'+line.reverse().map(p=>p.join(' ')).join('L'));
+  }
   const {paths,areas,grid,zones}=mesh;
   assert.equal(ids.length,Object.keys(atlas.dates[epoch]).length);
   const raw=GameSurveyView.districts(atlas,epoch,ids,null);
@@ -132,6 +149,23 @@ for(const folder of ['campaigns','supplements']){
     assert.equal(local.areas.get(c.id),areas.get(c.id),c.id);
    }
   }
+  const places=full.map(c=>[c.id,...GameMapRegistration.position(c)]);
+  const titles=R.titleSites(mesh,places,owners);
+  for(const {i,x,y,size,area} of titles){
+   const p=Math.floor((y-grid.oy)/grid.step)*grid.width+Math.floor((x-grid.ox)/grid.step);
+   assert.equal(owners[zones[p]-1],owners[i]);
+   assert.notEqual(owners[i],'neutral');
+   assert.notEqual(grid.costs[p],3);
+   assert(size>=8&&size<=50&&area>0);
+  }
+  if(epoch===20810&&folder==='campaigns'){
+   const by=id=>titles.filter(t=>owners[t.i]===id);
+   assert.equal(by('wei').length,1);
+   assert.equal(by('realm_taxila').length,1);
+   assert(by('wei')[0].size>by('wu')[0].size);
+   assert(['yilou','kuaiji','wujun'].every(id=>mesh.details[ids.indexOf(id)]));
+   assert.equal(R.titleSites(mesh,places,owners.map(()=>'neutral')).length,0);
+  }
   check(local,ids.slice(0,core.length),owners,epoch);
   check(mesh,ids,owners,epoch);
   if(epoch===18402){
@@ -143,6 +177,33 @@ for(const folder of ['campaigns','supplements']){
    owners[ids.indexOf('henan')]=owner;
    check(mesh,ids,owners,epoch);
    changes++;
+  }
+  if(epoch===22107){
+   // A live 221 game founds Ruyin before the February 222 embassy.
+   const founded=id=>base.cities.find(c=>c.id===id);
+   const grown=full.concat(founded('ruyin')),after=read(grown,true);
+   const current=grown.map(c=>c.id);
+   const expected=GameSurveyView.districts(atlas,22507,current);
+   assert.deepEqual(after.paths,expected.paths);
+   assert.deepEqual(after.zones,expected.zones);
+   assert.equal(read(grown,true),after);
+   assert.deepEqual(read(core.concat(founded('ruyin')),false).paths,after.paths.slice(0,core.length).concat(after.paths.at(-1)));
+   assert.equal(GameMapRegistration.epoch,22107);
+   assert.equal(GameMapRegistration.seat('xiyu'),'柳中城');
+   assert.deepEqual(read(full,true).paths,paths);
+   // No standard edition yet has Changli alone. Keep Jeju offshore in
+   // that intermediate roster and preserve the following city's zone.
+   const interim=grown.concat(founded('changli')),fallback=read(interim,true);
+   const island=ids.indexOf('zhouhu');
+   for(const [start,end] of GameZhouhu.runs)
+    assert(fallback.zones.subarray(start,end).every(code=>code===island+1));
+   assert(fallback.areas.get('changli')>0&&fallback.areas.get('ruyin')>0);
+  }
+  if(epoch===20810||epoch===24901){
+   GameMapChronology.select(base,true,true);
+   assert.deepEqual(GameMapRegistration.position({id:'xiyu'}),[465.92,285.6]);
+   GameMapChronology.select(base,true);
+   assert.deepEqual(GameMapRegistration.position({id:'xiyu'}),site[0]);
   }
   count++;seats+=ids.length;
  }
