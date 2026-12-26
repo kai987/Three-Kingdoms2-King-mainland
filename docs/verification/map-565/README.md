@@ -19,3 +19,7 @@
 在倉庫根目錄按專案測試環境安裝 Python、Node、tools/browser-tests 的 Playwright 和 Chromium。執行 `bash tools/map-565/check.sh`。腳本驗證[輸入雜湊](inputs.sha256)，重建開局表並逐位元組比對，依序執行介面、規則及瀏覽器檢查。截圖在 build/m565，截圖壓縮結果可能因平台不同。輸入表涵蓋 30 局，未配對 0 局。完整 CI 與部署結果以該提交的 Actions 記錄為準。
 
 四份新繪原稿為 [營地](camps.png)、[人物](portraits.png)、[文吏](clerks.png)、[史事](events.png)。在可載入 sharp 0.35.6 的環境執行 `node tools/map-565/art.cjs` 可重新輸出。營地與港口保留透明通道，武將裁為 768 方圖，文吏裁為 224 方圖。事件從 1024 × 341 的畫格放大至 2172 × 724。以 `shasum -a 256 -c docs/verification/map-565/SHA256SUMS` 核對本次變更檔案。
+
+## 回歸補正
+
+[首次檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51963881903)在 native-rules 缺少行軍 Worker 引入的 march-abi.js，連帶阻斷長期重播。補齊檢出後，在獨立目錄只複製該工作的 sparse-checkout 清單，取消外部 PYTHONPATH，再執行 `node tests/march_wasm_parity.cjs`。29,045 個向量一致。按重播工作的清單執行 `python3 -B tools/campaign-soak/run.py --backends python --seeds 3 --turns 1 --output build/soak.json`，三個劇本均可啟動。全長跨年對照仍由 CI 執行。

@@ -200,6 +200,7 @@ jobs:
             /crates/march-core
             /game/build_march_core.py
             /game/march-worker.js
+            /game/march-abi.js
             /game/wasm
             /game/data/campaigns/217-07.json
             /tests/test_remake_march_core.py
