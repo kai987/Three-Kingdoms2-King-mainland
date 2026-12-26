@@ -19,3 +19,7 @@
 - 舊等積投影對西界城點有未登記端點，改由全域座標命名空間解碼。保留前版季風摘要，另測擴展後新增氣候區的摘要。
 - 花剌子模主將原抽值與舊犍陀羅守將三項相同。僅新增角色使用獨立固定種子，驗證各開局能力組合。新增五份文吏邀約排在原有邀約之後。
 - 選單長名斷行及語言切換遺留舊題名已修正。康居、粟特和大宛建築初稿的屋面辨識度不足，重繪後採用當前原稿。未推定可航河道，備用港圖未綁定實際港址。中亞城界、軍政職位和往來強度都是遊戲推定。
+
+## 路網來源復核
+
+[首輪完整 CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51979696730) 在編譯劇本時報告 map-realms.js 的登記摘要未更新。已在工具環境使用 Playwright 重新運行 `node game/build_route_geometry.cjs --output build/m566/geometry.json` 和 `node game/build_map_bridges.cjs --passages`。前者與 game/config/route-geometry.json 逐位元組一致，後者與 5.65 的 653 組渡河記錄和 283 組控制記錄完全相同，只有 map-realms.js 的 SHA-256 更新。劇本來源核驗及 9 項行程計時測試均通過。驗收腳本補入前述來源核驗，以便提交前發現失配。

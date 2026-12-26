@@ -14,6 +14,8 @@ if [[ ${1:-} == --rebuild ]]; then
   shasum -a 256 -c "$d/inputs.sha256" >"$b/rebuilt.log"
 fi
 python3 -B game/build_history_arc.py --check
+nice -n 17 python3 -B game/build_campaigns.py --check
+nice -n 17 python3 -B -m unittest test_remake_route_timing
 nice -n 17 python3 tools/map-566/check.py >"$b/openings.tsv"
 cmp "$b/openings.tsv" "$d/openings.tsv"
 for name in officer_paintings portraits events dialogue i18n_runtime civil_staff world_chart road_paths rim map_harbours map_sailing map_survey; do
