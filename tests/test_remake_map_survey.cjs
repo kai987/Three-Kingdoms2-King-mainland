@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../game');
 for(const name of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','world-chart','land-chart',
  'map-river-curves','project-map','map-geo-bridges','map-extent','map-administration','map-rim-districts','map-rim-data','map-rim',
- 'map-gis-data','map-survey','map-zhouhu','map-xiyu','map-coasts','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
+ 'map-gis-data','map-survey','map-india','map-zhouhu','map-xiyu','map-coasts','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
 const R=require('../game/map-realms.js'),realms=R.create(GameMapRelief),atlas=GameMapSurvey;
 const pack=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',[
  'import json,sys',"sys.path.insert(0,'source')",'from remake.world_campaign import additions',
@@ -116,14 +116,14 @@ for(const folder of ['campaigns','supplements']){
   }
   const local=read(core,false),mesh=read(full,true),epoch=GameMapRegistration.epoch;
   assert.equal(local.grid,mesh.grid,'reuse one atlas per opening');
-  const outside=base.start_year>=pack.late_year?pack.late:pack;
+  const outside=base.start_year>=pack.late_year?pack.late:base.start_year>=pack.middle_year?pack.middle:pack;
   const ids=full.map(c=>c.id),owners=ids.map(id=>base.initial_owners[id]??outside.initial_owners[id]??'neutral');
   const era=epoch<22202?'liuzhong':'haitou',site=GameXiyu[era].site;
   owners[ids.indexOf('xiyu')]=epoch>=22202?'wei':epoch<=18806?'han':'realm_xiyu';
   assert.equal(GameMapRegistration.seat('xiyu'),site[1]);
   assert.deepEqual(GameMapRegistration.point(site[2]),site[0]);
   assert.deepEqual(GameMapRegistration.position({id:'xiyu'}),site[0]);
-  for(const [a,b,rows] of GameXiyu[era].roads){
+  for(const [a,b,rows] of [...GameXiyu[era].roads,...GameIndia.roads]){
    const line=rows.flatMap(r=>r[1]);
    const route=a+':'+b+':land';
    const journey=(from,to)=>GameMapRegistration.gis.journey(route,from,to)[0].d;
@@ -161,7 +161,7 @@ for(const folder of ['campaigns','supplements']){
   if(epoch===20810&&folder==='campaigns'){
    const by=id=>titles.filter(t=>owners[t.i]===id);
    assert.equal(by('wei').length,1);
-   assert.equal(by('realm_taxila').length,2);
+   assert.equal(by('realm_taxila').length,1);
    assert(by('wei')[0].size>by('wu')[0].size);
    assert(['yilou','kuaiji','wujun'].every(id=>mesh.details[ids.indexOf(id)]));
    assert.equal(R.titleSites(mesh,places,owners.map(()=>'neutral')).length,0);

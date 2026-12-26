@@ -790,6 +790,7 @@ function newCampaignRules(fullWorld=false){
 
 function expandedPreview(base,pack){
  if(pack.late&&base.year>=pack.late_year)pack={...pack,...pack.late};
+ else if(pack.middle&&base.year>=pack.middle_year)pack={...pack,...pack.middle};
  const station=pack.stations?.[base.xiyu_station];
  const rows=station?pack.cities.map(c=>c.id==='xiyu'?{...c,position:station.position}:c):pack.cities;
  const ids=rows.map(c=>c.id);
@@ -1242,7 +1243,7 @@ function previewRulerPortrait(preview,chosen){
 function factionDisplayName(row){
  // Live rows come from the current leader; opening previews retain their own
  // dated ruler. Never infer a person or change ownership from a display name.
- return row?.display_name||(row&&/[势勢]力/.test(row.name||'')?row.captain||row.name:row?.name||'');
+ return row?.display_name||(row&&!row.world_realm&&/[势勢]力/.test(row.name||'')?row.captain||row.name:row?.name||'');
 }
 function setPreviewFaction(id,focus=null,reveal=false){
  const preview=setupPreview,chosen=preview?.factions.find(f=>f.id===id);

@@ -2,9 +2,9 @@
 from typing import NamedTuple
 
 from .world_normals import NORMALS as MAIN_NORMALS
-from . import zhouhu
+from . import india, zhouhu
 
-NORMALS = dict(MAIN_NORMALS, zhouhu=zhouhu.NORMALS)
+NORMALS = dict(MAIN_NORMALS, zhouhu=zhouhu.NORMALS, **india.NORMALS)
 
 # Shared weather fronts are independent of political ownership. Precompute
 # once per immutable climate edition, never per candidate, city view or turn.
@@ -25,6 +25,7 @@ _BASINS = {
     'indus': 'purusa taxila',
     'yamuna': 'mathura saketa kausambi',
     'ganges': 'pataliputra campa tamralipti',
+    'deccan': 'ujjain paithan vijayapuri',
     'lanka': 'madurai anuradhapura',
     'irrawaddy': 'pyu halin shan ksetra',
     'mekong': 'funan oceo jinlin',

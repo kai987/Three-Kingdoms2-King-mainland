@@ -451,15 +451,16 @@
     }
    });
    for(let j=0;j<atlas.wet.length;j+=2)costs.fill(3,atlas.wet[j],atlas.wet[j+1]);
-   // The island was added after the continental relief was frozen.
-   // Its surveyed cells use the padded world grid, even on custom dates.
-   const island=sites.findIndex(([id])=>id==='zhouhu');
-   if(island>=0&&globalThis.GameZhouhu){
-    rim.add(island+1);
-    for(const [start,end] of globalThis.GameZhouhu.runs){
-     zones.fill(island+1,start,end);costs.fill(1,start,end);
+   // Additional regions use the same padded grid on custom dates too.
+   sites.forEach(([id],i)=>{
+    const runs=id==='zhouhu'?globalThis.GameZhouhu?.runs:globalThis.GameIndia?.shapes[id]?.[2];
+    if(!runs)return;
+    rim.add(i+1);
+    for(const [start,end] of runs){
+     zones.fill(i+1,start,end);
+     if(id==='zhouhu')costs.fill(1,start,end);
     }
-   }
+   });
    grid={...grid,width,height,costs,ox:-312,oy:-300,rim};
   }
   const totals=new Float64Array(sites.length);
@@ -488,12 +489,15 @@
   }
   // Custom rosters may have no published mosaic. Never seed an offshore
   // island in the mainland relief. Preserve the original district codes.
-  const island=ids.indexOf('zhouhu');
-  const survey=sites.slice(0,ids.length).filter((_,i)=>i!==island)
+  const mainland=sites.slice(0,ids.length).filter(([id])=>id!=='zhouhu'&&!globalThis.GameIndia?.sites[id]);
+  const survey=mainland
    .map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
   const zones=partition(grid,survey,surveyHints(grid,survey));
   joinFragments(grid,zones,survey);
-  if(island>=0)for(let p=0;p<zones.length;p++)if(zones[p]>island)zones[p]++;
+  if(mainland.length!==ids.length){
+   const codes=[0,...mainland.map(([id])=>index.get(id)+1)];
+   for(let p=0;p<zones.length;p++)zones[p]=codes[zones[p]];
+  }
   // Dated GIS contours belong to the display atlas. The undated route
   // compiler continues to use the frozen road and coast survey.
   const boundaries=globalThis.GameMapAdministration?.survey;
@@ -597,7 +601,7 @@
      let date=epoch,core=custom??coreIds(Object.keys(edition));
      if(custom&&atlas){
       const live=new Set(custom);
-      if(edition?.zhouhu!=null)live.add('zhouhu');
+      for(const id of ['zhouhu',...Object.keys(globalThis.GameIndia?.sites??{})])if(edition?.[id]!=null)live.add(id);
       for(const [stamp,row] of Object.entries(atlas.dates)){
        if(+stamp<=epoch)continue;
        const keys=coreIds(Object.keys(row));
@@ -690,7 +694,7 @@
  // Label each connected holding separately. Ownership includes inland water,
  // but the centre of the text must be dry. A wide rectangle can fit between
  // county seats even where the old square-clearance test failed.
- function titleSites({grid,zones,areas},sites,owners,names=[]){
+ function titleSites({grid,zones,areas},sites,owners,names=[],seats=null){
   const {width:w,height:h,step,ox=0,oy=0}=grid;
   const byOwner=new Map(),code=new Uint16Array(sites.length+1);
   sites.forEach((_,i)=>{
@@ -710,16 +714,17 @@
    region[p]=-code[zone];
    if(zone&&grid.costs[p]!==3)mass[zone]++;
   }
-  for(let i=1;i<mass.length;i++)if(mass[i])mass[i]=(areas?.get(sites[i-1][0])||mass[i])/mass[i];
+  for(let i=1;i<mass.length;i++)if(mass[i])mass[i]=(areas?.get(sites[i-1][0])||mass[i]*step*step*12)/mass[i];
   function visit(k,side,n){
    if(region[k]===side){region[k]=groups.length;queue[n++]=k;}
    return n;
   }
-  // Seed only components containing a settlement, never a stray island.
-  for(const [i,[id,u,v]] of sites.entries()){
-   const x=(u-ox)/step,y=(v-oy)/step,p=Math.floor(y)*w+Math.floor(x);
+  // A district can span multiple land masses. Allocate its surveyed area
+  // to each connected part before choosing the centre and local font size.
+  for(let p=0;p<region.length;p++){
    const side=region[p];
-   if(side<0&&-side===code[i+1]){
+   if(side<0){
+    const i=zones[p]-1;
     let n=visit(p,side,0),sx=0,sy=0,total=0;
     for(let j=0;j<n;j++){
      const k=queue[j],col=k%w;
@@ -732,11 +737,19 @@
      if(k>=w)n=visit(k-w,side,n);
      if(k+w<region.length)n=visit(k+w,side,n);
     }
-    groups.push({i,count:0,area:0,cols:Math.max(2,[...(names[i]||'')].length),
-     x:total?sx/total:x,y:total?sy/total:y,cells:n});
+    groups.push({i,count:0,area:Math.round(total*1000)/1000,cols:Math.max(2,[...(names[i]||'')].length),
+     x:total?sx/total:0,y:total?sy/total:0,cells:n});
    }
+  }
+  for(const [i,[,u,v]] of sites.entries()){
+   const x=(u-ox)/step,y=(v-oy)/step,p=Math.floor(y)*w+Math.floor(x);
    const g=groups[region[p]];
-   if(g&&code[i+1]===code[g.i+1]){g.count++;g.area+=areas?.get(id)||0;}
+   if(g&&code[i+1]===code[g.i+1]){
+    g.count++;
+    // Prefer a clear title, but do not lose the only fitting rectangle
+    // on a small island. A connected part has at most one headquarters.
+    if(seats?.get(owners[i])===sites[i][0])g.capital={x,y};
+   }
    // At the overview scale even large realms use miniature forts. Reserving
    // close-up flag sizes here displaced whole titles into the hinterland.
    const small=g&&g.cells*step*step<5800;
@@ -747,7 +760,7 @@
   }
   for(let i=1;i<groups.length;i++){
    const g=groups[i];
-   g.area||=g.cells*step*step*12;
+   if(!g.area)continue;
    g.target=Math.floor(Math.min(50,8+Math.sqrt(g.area)*.032));
   }
   // Project the land centroid onto the range of legal text centres.
@@ -773,7 +786,10 @@
     if(!Number.isFinite(closest))return;
    }
    const distance=step*Math.hypot(cx-g.x,cy-g.y);
-   const score=distance+penalty;
+   const cap=g.capital;
+   const crowded=cap&&cx+dx>cap.x-19/step&&cx-dx<cap.x+10/step&&
+    cy+dy>cap.y-19/step&&cy-dy<cap.y+6/step;
+   const score=distance+penalty+(crowded?26:0);
    if(!g.best||score<g.best.score)g.best={i:g.i,x:ox+cx*step,y:oy+cy*step,
     size,area:g.area,score,vertical};
   }
@@ -805,8 +821,7 @@
     }
    }
   }
-  return groups.slice(1).filter(g=>g.best&&(g.count>=2||
-   grid.ox!=null&&g.cells*step*step>=220)).map(g=>g.best);
+  return groups.slice(1).filter(g=>g.area&&g.best&&(g.count>=2||grid.ox!=null)).map(g=>g.best);
  }
  const colour=(owner,catalog)=> {
   const value=catalog.faction_colors?.[owner]||catalog.map_presentation?.colors?.[owner];
@@ -895,9 +910,9 @@
    const owners=sites.map(([id])=>context.opening?(context.opening[id]||'neutral'):game.cities[id].owner);
    const colours=owners.map(owner=>colour(owner,catalog));
    const labels=sites.map(([id],i)=>owners[i]==='neutral'?'':context.owner(id));
-   const ownership=JSON.stringify([owners,labels]);
+   const ownership=JSON.stringify([owners,labels,[...seats]]);
    if(mesh!==shape||domain!==ownership){
-    anchors=titleSites(shape,shape.survey??sites,owners,labels);
+    anchors=titleSites(shape,shape.survey??sites,owners,labels,seats);
     if(shape.survey)anchors=anchors.map(a=>{
      const [x,y]=shape.projectAnchor([a.x,a.y]);
      return {...a,x,y};
@@ -909,7 +924,7 @@
     domain=ownership;
    }
    const names=anchors.map(({i})=>labels[i]);
-   const key=JSON.stringify([ownership,colours,names,[...seats],[...targets],!!context.opening]);
+   const key=JSON.stringify([ownership,colours,names,[...targets],!!context.opening]);
    if(mesh!==shape||key!==signature){
     // Build detached once. A date/focus-only scene replacement can reattach
     // the groups without parsing every border or projecting any grid cells.

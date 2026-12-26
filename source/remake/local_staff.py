@@ -64,6 +64,8 @@ NAMES = {key: tuple(names.split()) for key,names in NAMES.items()}
 
 def locale(city_id):
     # Stay local after conquest, promotion, and transfer of an employee.
+    if city_id in ('ujjain','paithan','vijayapuri'):
+        return 'taxila' if city_id=='ujjain' else 'madurai'
     if city_id in SITES:
         return PARENT.get(city_id,city_id)
     return {'liucheng':'wuhuan','guonei':'goguryeo'}.get(city_id)

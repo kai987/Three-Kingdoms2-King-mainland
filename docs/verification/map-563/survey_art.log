@@ -1,0 +1,2 @@
++ nice -n 15 node tests/test_remake_survey_art.cjs
+54 distinct repainted covers, both sizes, 53 event references and Cao Rui verified

@@ -19,7 +19,21 @@
    atlas.dates[epoch].zhouhu=shape;
   }
  }
+ function registerIndia(data,atlas,india){
+  if(!india||!data||!atlas||atlas.dates['20810'].ujjain!=null)return;
+  if(atlas.arcs.length!==india.base)throw new Error('Incompatible South Asia survey');
+  atlas.arcs.push(...india.arcs);
+  if(root.GameBorderCurves)Object.assign(root.GameBorderCurves,india.curves);
+  const shapes=Object.entries(india.shapes).map(([id,shape])=>[id,atlas.shapes.push(shape)-1]);
+  const roads=india.roads.map(road=>data.roads.push(road)-1);
+  for(const [epoch,entry] of Object.entries(data.dates)){
+   for(const [id,index] of shapes)atlas.dates[epoch][id]=index;
+   Object.assign(entry.sites,india.sites);
+   entry.roads.push(...roads);
+  }
+ }
  registerIsland(root.GameGISData,root.GameMapSurvey,root.GameZhouhu);
+ registerIndia(root.GameGISData,root.GameMapSurvey,root.GameIndia);
 
  // Opening-specific pins and road indexes. Retain the former station only
  // for saved games, including a reload in the same month as a new game.

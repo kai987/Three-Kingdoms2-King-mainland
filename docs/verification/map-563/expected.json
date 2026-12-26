@@ -1,0 +1,1830 @@
+{
+  "18402": {
+    "id": "mainland184-02",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "18806": {
+    "id": "mainland188-06",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "19001": {
+    "id": "mainland190-01",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "19110": {
+    "id": "mainland191-10",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "19406": {
+    "id": "mainland194-06",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "19606": {
+    "id": "mainland196-06",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "19707": {
+    "id": "mainland197-07",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "19803": {
+    "id": "mainland198-03",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "20001": {
+    "id": "mainland200-01",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "20105": {
+    "id": "mainland201-05",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "20206": {
+    "id": "mainland202-06",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "20709": {
+    "id": "mainland207-09",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "20810": {
+    "id": "mainland208-10",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "20906": {
+    "id": "mainland209-06",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "21011": {
+    "id": "mainland210-11",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "21107": {
+    "id": "mainland211-07-tongguan",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "21206": {
+    "id": "mainland212-06",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "21212": {
+    "id": "mainland212-12",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "21508": {
+    "id": "mainland215-08",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "21707": {
+    "id": "mainland217-07",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "21907": {
+    "id": "mainland219-07",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "22107": {
+    "id": "mainland221-07",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_paithan"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "百乘",
+        4,
+        {
+          "gold": 1360,
+          "grain": 84000,
+          "reserves": 1600,
+          "cities": 2,
+          "troops": 5600
+        }
+      ]
+    }
+  },
+  "22507": {
+    "id": "mainland225-07",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_vijayapuri"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "派坦地方勢力",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_vijayapuri": [
+        "案達羅甘蔗王朝",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ]
+    }
+  },
+  "22702": {
+    "id": "mainland227-02",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_vijayapuri"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "派坦地方勢力",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_vijayapuri": [
+        "案達羅甘蔗王朝",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ]
+    }
+  },
+  "23402": {
+    "id": "mainland234-02",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_vijayapuri"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "派坦地方勢力",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_vijayapuri": [
+        "案達羅甘蔗王朝",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ]
+    }
+  },
+  "23501": {
+    "id": "mainland235-01",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_vijayapuri"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "派坦地方勢力",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_vijayapuri": [
+        "案達羅甘蔗王朝",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ]
+    }
+  },
+  "23801": {
+    "id": "mainland238-01",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_vijayapuri"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "派坦地方勢力",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_vijayapuri": [
+        "案達羅甘蔗王朝",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ]
+    }
+  },
+  "24901": {
+    "id": "mainland249-01",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_vijayapuri"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "派坦地方勢力",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_vijayapuri": [
+        "案達羅甘蔗王朝",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ]
+    }
+  },
+  "26305": {
+    "id": "mainland263-05",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_vijayapuri"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "派坦地方勢力",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_vijayapuri": [
+        "案達羅甘蔗王朝",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ]
+    }
+  },
+  "27911": {
+    "id": "mainland279-11",
+    "owners": {
+      "ujjain": "realm_ujjain",
+      "paithan": "realm_paithan",
+      "vijayapuri": "realm_vijayapuri"
+    },
+    "routes": {
+      "mathura:ujjain:land": [
+        531.9,
+        20,
+        2,
+        514
+      ],
+      "ujjain:paithan:land": [
+        434.2,
+        17,
+        2,
+        757
+      ],
+      "paithan:vijayapuri:land": [
+        549.7,
+        23,
+        4,
+        626
+      ],
+      "vijayapuri:madurai:land": [
+        787.3,
+        32,
+        5,
+        956
+      ]
+    },
+    "forces": {
+      "realm_ujjain": [
+        "西薩特拉普",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_paithan": [
+        "派坦地方勢力",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ],
+      "realm_vijayapuri": [
+        "案達羅甘蔗王朝",
+        2,
+        {
+          "gold": 680,
+          "grain": 42000,
+          "reserves": 800,
+          "cities": 1,
+          "troops": 2800
+        }
+      ]
+    }
+  }
+}

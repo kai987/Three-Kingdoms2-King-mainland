@@ -85,7 +85,7 @@ class WesternRegions(TestCase):
             s=CampaignSession([DATA/(date+'.json')],record_journal=False)
             base=s.game.catalog
             old=world.expand(base,s._world_pack,legacy=8)
-            new=s.world_catalog(base)
+            new=world.expand(base,s._world_pack,legacy=9)
             self.assertEqual([r for r in old.data['cities'] if r['id']!='xiyu'],
                              [r for r in new.data['cities'] if r['id']!='xiyu'])
             self.assertEqual(old.opening_garrisons,new.opening_garrisons)

@@ -6126,7 +6126,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(seats).toHaveCount(142);
  await page.locator('input[name=faction][value=wei]').check();
  await toggle.check();
- await expect(seats).toHaveCount(211);
+ await expect(seats).toHaveCount(214);
  const search=page.locator('#faction-search');
  await search.fill('no_such_realm');
  await expect(page.locator('#begin')).toBeDisabled();
@@ -6172,10 +6172,12 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('#map-projection')).toBeHidden();
  await expectSurveyRoad(page,'20810','dunhuang','xiyu');
  await expectSurveyRoad(page,'20810','saro','gaya');
+ for(const [a,b] of [['mathura','ujjain'],['ujjain','paithan'],['paithan','vijayapuri'],['vijayapuri','madurai']])
+  await expectSurveyRoad(page,'20810',a,b);
  await expect(page.locator('[data-city="saro"].city-hit')).toHaveAttribute('data-owner','realm_saro');
  await expect(page.locator('[data-coastal-route="gaya-tsushima"]')).toHaveCount(1);
  await page.locator('#map-districts').click();
- await expect(page.locator('path[data-district]')).toHaveCount(211);
+ await expect(page.locator('path[data-district]')).toHaveCount(214);
  await expect(page.locator('path[data-district="zhouhu"]')).toHaveCount(1);
  await expect(page.locator('path[data-district="xinggu"]')).toHaveAttribute('d',/C/);
  await expect(page.locator('path[data-district-hit="xinggu"]')).toHaveAttribute('d',/^M[^C]+Z$/);
@@ -6189,11 +6191,14 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expect(page.locator('input[name=faction][value=wei]')).toBeChecked();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- await expect(seats).toHaveCount(211);
+ await expect(seats).toHaveCount(214);
  const saved=await tacticalSave(page);
  expect(saved.state.cities.yamatai.owner).toBe('realm_yamatai');
  expect(saved.state.cities.zhangbei.owner).toBe('realm_zhangbei');
  expect(saved.state.cities.balkh.owner).toBe('realm_taxila');
+ expect(saved.state.cities.ujjain.owner).toBe('realm_ujjain');
+ expect(saved.state.cities.paithan.owner).toBe('realm_paithan');
+ expect(saved.state.cities.vijayapuri.owner).toBe('realm_paithan');
  expect(saved.state.cities.anuradhapura.owner).toBe('realm_anuradhapura');
  expect(saved.state.cities.east_xianbei.owner).toBe(saved.state.cities.danhan.owner);
  await page.locator('#map-topics [data-topic=people]').click();
@@ -6208,7 +6213,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await page.locator('#load').click();
  await page.locator('#save-file').setInputFiles({name:'world.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});
  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
- await expect(seats).toHaveCount(211);
+ await expect(seats).toHaveCount(214);
  expect((await tacticalSave(page)).catalog_sha256).toBe(saved.catalog_sha256);
  await tacticalDismiss(page);
  await page.locator('#main-menu').click();

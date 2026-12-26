@@ -43,3 +43,20 @@ sites[0]=['A',ox+149,oy+95];
 const [[a,b]]=locate();
 assert(Math.hypot(a-150,b-96)>8&&Math.hypot(a-150,b-96)<35);
 console.log('Centred labels: symmetric land, unequal areas, changed owner, lake, enclave and crowded centre passed');
+// One district with a detached, uninhabited second region and an islet
+// too small to fit two glyphs. Use dry area independently on either side.
+zones.fill(1);
+for(let y=0;y<height;y++){
+ zones.fill(0,y*width+95,y*width+102);
+ zones.fill(0,y*width+138,(y+1)*width);
+}
+zones.fill(1,144,147);
+sites[0]=['A',ox+31,oy+51];
+mesh.areas.set('A',210000);
+const parts=R.titleSites(mesh,sites,['one','neutral'],['百乘','']);
+assert.equal(parts.length,2);
+assert(parts.every(t=>t.i===0));
+assert(parts[0].size>parts[1].size&&parts[0].area>parts[1].area);
+assert(Math.abs(parts[0].x-ox-95)<.01&&Math.abs(parts[1].x-ox-240)<.01);
+assert(Math.abs((parts[0].area+parts[1].area)/210000-1)<.001);
+console.log('Detached districts: separate centroids, dry areas and sizes, no tiny island spill passed');

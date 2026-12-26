@@ -4,9 +4,9 @@
  const settlement={
   bactria:'balkh emshi termez dalverzin kabul kapisa',
   gandhara:'purusa nagara',taxila:'taxila',
-  mathura:'mathura saketa kausambi',ganges:'pataliputra campa tamralipti',
+  mathura:'mathura saketa kausambi ujjain',ganges:'pataliputra campa tamralipti',
   oasis:'cheshi shule qiuci yanqi xiyu yutian wucha shanshan',
-  southern:'madurai',lanka:'anuradhapura',
+  southern:'madurai paithan vijayapuri',lanka:'anuradhapura',
   steppe:'yueban wusun danhan east_xianbei khovd orkhon tuul kerulen zhangbei',
   highland:'huangzhong liangshao zhangzhung',taiga:'selenga',
   yayoi:'tsushima iki matsura ito na fumi yamatai kuna toma',

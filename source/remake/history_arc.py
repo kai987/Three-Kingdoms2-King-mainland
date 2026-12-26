@@ -82,6 +82,16 @@ def longzhong_city(state, turn):
     return None
 
 
+def opening_story(story, catalog):
+    # Victory City belongs to the Satavahanas in early starts. The event
+    # must not swap its ruler or assume a dynasty that never spawned.
+    if story.key=='pallava':
+        owner = catalog.data['initial_owners'].get('vijayapuri')
+        if owner:
+            return story._replace(seats=(('vijayapuri',owner),))
+    return story
+
+
 def _due(game, state):
     if (state is None or state.phase != 'city'
             or (game.catalog.data.get('main_scenario') or {}).get('group') == 'if'):
@@ -99,6 +109,8 @@ def _due(game, state):
             seat = longzhong_city(state, state.turn)
             return tuple(s._replace(seats=((seat, 'shu'),)) if s is plan else s
                          for s in due if s is not plan or seat)
+        if any(s.key=='pallava' for s in due):
+            return tuple(opening_story(s,game.catalog) for s in due)
     return due
 
 
@@ -335,7 +347,7 @@ def validate(catalog,state,receipts):
     if choices.keys() != active or any(v not in ('record','diverge') for v in choices.values()):
         raise ValueError('History choice ledger mismatch')
     for k in active:
-        s, turn = STORIES[k], receipts[k]
+        s, turn = opening_story(STORIES[k],catalog), receipts[k]
         if s.key == 'longzhong' and not longzhong_city(state, turn):
             raise ValueError('Longzhong requires a completed third visit')
         stamp = catalog.data['start_year']*12 + catalog.data['start_month']-1 + (turn-1)//3
@@ -355,7 +367,7 @@ def valid_details(s,d):
     if d['branch']=='diverge':
         return (-COST <= d['gold'] <= 0 and d['grain']==d['relation']==d['troops']==0
                 and 0<=d['morale']<=4)
-    if s.key == 'xiyu':
+    if s.key in ('xiyu','pallava'):
         return all(d[k] == 0 for k in FIELDS - {'branch'})
     if s.key == 'longzhong':
         return 0 <= d['relation'] <= 10 and d['gold'] == d['grain'] == d['troops'] == d['morale'] == 0

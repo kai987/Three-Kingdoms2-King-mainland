@@ -9,6 +9,10 @@ from remake.history_arc import STORIES, SURRENDER, DEATH, RAIDS, SPIRIT, EXPEDIT
 
 
 def entry(s):
+    if s.key=='pallava':
+        return dict(counts=[1,0,1],front=False,title=s.title,text=s.context,alternative=s.alternative,
+                    effect=('收錄南方見聞，城池歸屬不變','南方の報せを記録する。都市の所属は変わらない'),
+                    sources=[['Pallavas','https://doi.org/10.1002/9781119399919.eahaa00499']])
     book = {'S':'三國志','H':'後漢書','J':'晉書'}[s.source[0]]
     chapter = book+'/卷'+s.source[1:].zfill(2)
     sides = list(dict.fromkeys(owner for _,owner in s.seats))

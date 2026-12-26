@@ -126,8 +126,20 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assertScene(ui.modal.innerHTML,'historical-arc-xiyu');
   ui.events.dispose();
  }
+ for(const locale of ['zh-Hant','ja'])for(const side of ['realm_paithan','realm_vijayapuri']){
+  const event=row(1,'historical_arc_pallava',{year:300,month:1,day:1,audience:'world',factions:[side],
+   city_ids:['vijayapuri'],person_ids:[],details:{branch:'record',gold:0,grain:0,relation:0,morale:0,troops:0}});
+  assert(validEvent(event));
+  for(const change of [{year:299},{city_ids:['paithan']},{factions:['wei']}])assert(!validEvent({...event,...change}));
+  const ui=fixture([event]);
+  ui.i18n.locale=locale;
+  ui.events.observe(view([event]),{newGame:true});ui.drain();
+  assert(ui.modal.innerHTML.includes(locale==='ja'?'パッラヴァ':'帕拉瓦'));
+  assertScene(ui.modal.innerHTML,'historical-arc-pallava');
+  ui.events.dispose();
+ }
  const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,188);
+ assert.equal(sceneIds.length,189);
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
  for(const [kind,w] of workEntries){
@@ -175,7 +187,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,202,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,203,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');

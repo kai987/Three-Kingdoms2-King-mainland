@@ -602,9 +602,9 @@ class CampaignSession:
             if digest==survey_march.identity(catalog.sha256):
                 catalog=self.surveyed_catalog(catalog)
             elif not full and self._world_pack and digest!=base.sha256:
-                for legacy in (8,7,6,5,4,3,2,True):
+                for legacy in (9,8,7,6,5,4,3,2,True):
                     original=world_campaign.identity(base.sha256,legacy)
-                    if digest==original or (legacy in (7,8) and digest==survey_march.identity(original)):
+                    if digest==original or (legacy in (7,8,9) and digest==survey_march.identity(original)):
                         catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)
                         if digest!=original:
                             catalog=self.surveyed_catalog(catalog)

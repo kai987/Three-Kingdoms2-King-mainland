@@ -850,6 +850,8 @@ def validate_event(catalog, state, row):
     kind = row['kind']
     turn = state.extension.get(RECEIPTS, {}).get(kind)
     factions = EVENT_FACTIONS[kind]
+    if kind == history_arc.kind('pallava'):
+        factions = (catalog.data['initial_owners'].get('vijayapuri'),)
     cities = row['city_ids']
     if kind == history_arc.kind('longzhong'):
         cities_ok = type(turn) is int and cities == [history_arc.longzhong_city(state, turn)]

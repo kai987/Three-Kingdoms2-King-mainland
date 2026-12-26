@@ -18,6 +18,10 @@ def overview(game,state):
     due = {s.kind:s for s in arc._due(game,state)}
     tasks = state.extension.get('strategy_council',{}).get('tasks',{})
     for story in sorted(STORIES.values(),key=lambda s:s.start):
+        if story.key=='pallava':
+            if 'vijayapuri' not in state.cities:
+                continue
+            story = arc.opening_story(story,game.catalog)
         s = due.get(story.kind,story)
         parent = arc.PARENTS.get(s.key)
         parents_ok = arc._parent_ok(s,receipts,choices,game.catalog)
@@ -64,7 +68,7 @@ def order(game,state,home,pool,data):
     check_keys(data,'chapter','goal')
     kind, goal = data['chapter'],data['goal']
     check(isinstance(kind,str) and kind in STORIES and goal in ('hold','restore'))
-    story = STORIES[kind]
+    story = arc.opening_story(STORIES[kind],game.catalog)
     tasks = pool.setdefault('tasks',{})
     check(kind not in tasks and story.seats[0]==(home.id,home.owner)
           and arc.decisions(state).get(kind)=='diverge'
@@ -79,7 +83,7 @@ def advance(game,state,pool):
     for kind,task in tasks.items():
         if task['phase']!='active':
             continue
-        key, owner = STORIES[kind].seats[0]
+        key, owner = arc.opening_story(STORIES[kind],game.catalog).seats[0]
         city = state.cities[key]
         field = 'governance' if task['goal']=='hold' else 'industry'
         row = state.extension['city_development']['cities'][key]
