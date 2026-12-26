@@ -714,7 +714,7 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
                          for cost, ident, p in developers[key] if cost <= budget))[2]
             order = dict(city=key, kind=kinds[field], actor=actor)
             if field == 'land' and agriculture.FIELD in state.extension:
-                project = agriculture.recommend(game, state, cities[key], key in shortages)
+                project = agriculture.recommend(game, state, cities[key], key in shortages, actor)
                 if project:
                     order['farm'] = project
             receipt = execute(game, state, order, owner, batch_absent=absent)

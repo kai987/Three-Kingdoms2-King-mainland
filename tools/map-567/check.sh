@@ -12,6 +12,7 @@ cmp "$dir/rules.json" "$scratch/rules.json"
 nice -n 17 python3 tools/map-567/compare.py "$scratch"
 for name in openings factions; do cmp "$dir/$name.tsv" "$scratch/$name.tsv"; done
 nice -n 17 python3 tools/map-567/observations.py
+nice -n 17 python3 tools/map-567/cattle.py
 for test in facilities development_supply_ui map_grain view_cache; do
  nice -n 17 node "tests/test_remake_$test.cjs"
 done
@@ -32,10 +33,15 @@ for stage in "$@"; do
     mode=$((mode+1))
    done
    nice -n 17 python3 tools/map-567/openings.py 2 civil_private > "$scratch/private.tsv"
-   cmp "$dir/private.tsv" "$scratch/private.tsv";;
+   cmp "$dir/private.tsv" "$scratch/private.tsv"
+   nice -n 17 python3 tools/map-567/openings.py 5 > "$scratch/limited.tsv"
+   cmp "$dir/limited.tsv" "$scratch/limited.tsv";;
   observe)
    nice -n 17 python3 tools/map-567/observe.py > "$scratch/observations.tsv"
-   nice -n 17 python3 tools/map-567/observations.py "$scratch/observations.tsv";;
+   nice -n 17 python3 tools/map-567/observations.py "$scratch/observations.tsv"
+   nice -n 17 python3 tools/map-567/replay_teams.py
+   nice -n 17 python3 tools/map-567/observe.py --oxen > "$scratch/oxen.tsv"
+   nice -n 17 python3 tools/map-567/cattle.py "$scratch/oxen.tsv";;
   *) echo "unknown stage: $stage" >&2; exit 2;;
  esac
 done

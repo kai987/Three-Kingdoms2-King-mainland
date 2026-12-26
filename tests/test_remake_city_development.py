@@ -809,6 +809,60 @@ class AgriculturalRegionTests(unittest.TestCase):
         self.assertEqual(ag.factor(game, state, key), ag.natural(game.catalog, key))
         self.assertNotIn(key, state.extension[ag.FIELD]['projects'])
 
+    def test_draft_oxen_capacity_and_delivery_invalidation(self):
+        from remake import agriculture as ag, city_economy
+        game = Campaign(Catalog(self.path), record_journal=False)
+        state = game._new('wei', 2026)
+        ag.configure(game, state, ag.OXEN)
+        source, target, third = (state.cities[k] for k in ('hedong','henan','yingchuan'))
+        for city in (source,target,third):
+            city.owner = 'wei'
+        row = state.extension['city_development']['cities'][target.id]
+        row['population'] = 50000
+        def leg(a,b):
+            return dict(mode='land', **{'from':a.id,'to':b.id})
+        road = leg(source,target)
+        branch = leg(source,third)
+        # Use duplicate routes so a source can never be allocated twice to one recipient.
+        with patch.dict(game.catalog.data, travel_routes=[road,dict(road),branch]), \
+             patch.object(ag, '_district_shares', wraps=ag._district_shares) as allocate, \
+             patch.object(game, '_ai_routes', (game.catalog.data, {}), create=True):
+            game.catalog.__dict__.pop('farm_border_routes', None)
+            with ag.reading_duty(game, state):
+                self.assertEqual(ag.oxen(game, state, source)['local'], 18)
+                for c in (target,third,target):
+                    supply = ag.oxen(game, state, c)
+                    self.assertEqual(supply['incoming'], {'hedong':5})
+                    self.assertEqual(supply['total'], 13)
+                allocate.assert_called_once()
+            self.assertEqual(ag.recommend(game,state,target,False), 'civil')
+            ag.appoint(state,target,'civil',None)
+            self.assertEqual(ag.details(game,state,target.id)['teams'],10)
+            high = city_economy.monthly_income(game,target.id,state)['grain']
+            source.owner = 'shu'
+            low = city_economy.monthly_income(game,target.id,state)['grain']
+            self.assertLess(low,high)
+            self.assertEqual(ag.details(game,state,target.id)['teams'],8)
+            self.assertEqual(ag.recommend(game,state,target,False), 'civil_private')
+            ag.appoint(state,target,'civil_private',None)
+            self.assertEqual(ag.details(game,state,target.id)['teams'],20)
+            private = ag.factor(game,state,target.id)
+            source.owner = 'wei'
+            self.assertEqual(ag.factor(game,state,target.id),private)
+            branch['availability'] = {'from':[222,2]}
+            self.assertEqual(ag.oxen(game,state,target)['total'],18)
+            self.assertEqual(ag.oxen(game,state,third)['total'],8)
+            state.year,state.month = 222,2
+            self.assertEqual(ag.oxen(game,state,target)['total'],13)
+            source.owner = 'neutral'
+            self.assertEqual(ag.oxen(game,state,target)['total'],8)
+            ag.appoint(state,target,'military',None)
+            duty = ag.factor(game,state,target.id)
+            source.owner = 'wei'
+            self.assertEqual(ag.factor(game,state,target.id),duty)
+            state.extension[ag.FIELD]['mode'] = ag.AUTO
+            self.assertNotIn('oxen',ag.details(game,state,target.id))
+
     def test_oxen_shares_after_losses_and_wei_reform(self):
         from remake import agriculture as ag, city_economy
         game = Campaign(Catalog(self.path), record_journal=False)

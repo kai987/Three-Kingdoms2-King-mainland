@@ -10,9 +10,9 @@ from remake.session import CampaignSession
 rules = json.loads(Path('docs/verification/map-567/rules.json').read_text())
 
 
-def observe(path):
+def observe(path, modes=(3,4)):
     session = CampaignSession([path],record_journal=False)
-    for mode in (3,4):
+    for mode in modes:
         session.command('new',dict(rules, faction='observer',seed=2026,full_world=True,agriculture=mode),session.revision)
         game = session.game
         month = game.state.month
@@ -27,12 +27,19 @@ def observe(path):
             spirits = state.extension['city_development']['cities']
             assert state.turn == turn+1 and state.month==(month if turn<3 else month%12+1)
             assert min(c.grain for c in cities) >= 0
+            extra = ()
+            if mode == 5:
+                from remake import agriculture as ag
+                public = {k:r for k,r in projects.items() if r['kind']=='civil'}
+                extra = (len(public),sum(r['kind']=='civil_private' for r in projects.values()),
+                         sum(ag.civil_teams(state,state.cities[k],r['level']) -
+                             ag.staffed(game,state,state.cities[k],r) for k,r in public.items()))
             print(path.stem,mode,turn,len(cities),len(set(c.owner for c in cities)),len(projects),
                   sum(c.grain for c in cities),sum(c.grain == 0 for c in cities),sum(c.reserves for c in cities),
                   sum(o.troops for o in state.officers.values() if o.alive),
                   len(state.extension['logistics']['convoys']),state.rng.draws,elapsed,
                   len(military),sum(projects[k]['kind']=='front' for k in military),
-                  sum(spirits[k].get('garrison_spirit',100) for k in military),sep='\t',flush=True)
+                  sum(spirits[k].get('garrison_spirit',100) for k in military),*extra,sep='\t',flush=True)
         saved = session.export_save(compact=True)
         session.load_save(saved,session.revision)
         assert session.export_save(compact=True) == saved
@@ -40,8 +47,10 @@ def observe(path):
 
 
 if __name__ == '__main__':
+    cattle = '--oxen' in sys.argv
+    args = [s for s in sys.argv[1:] if s != '--oxen']
     print('date','mode','turn','cities','owners','projects','grain','empty','reserves','troops',
-          'convoys','draws','ms','military','front','military_spirit',sep='\t',flush=True)
+          'convoys','draws','ms','military','front','military_spirit',*(['official','private','unfilled'] if cattle else []),sep='\t',flush=True)
     for path in catalogs():
-        if not sys.argv[1:] or path.stem in sys.argv[1:]:
-            observe(path)
+        if not args or path.stem in args:
+            observe(path,(5,) if cattle else (3,4))

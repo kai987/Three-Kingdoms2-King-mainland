@@ -9,4 +9,4 @@ for i in {1..50}; do
  if curl -fsS -o /dev/null http://127.0.0.1:8677/ 2>/dev/null; then break; fi
  sleep 1
 done
-nice -n 17 node tools/map-567/browser.cjs
+nice -n 17 node tools/map-567/browser.cjs "$@"

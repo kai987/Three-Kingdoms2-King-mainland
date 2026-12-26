@@ -22,7 +22,7 @@ def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None
                 reserved_officers.update(order['officers'])
     groups, excluded = defaultdict(list), {}
     automatic = transport_capacity.automation(state, owner)
-    auto_farms = agriculture.mode(state) == agriculture.AUTO
+    auto_farms = agriculture.mode(state) >= agriculture.AUTO
     for key, budget in plan.budgets.items():
         if sources is not None and key not in sources:
             continue

@@ -9,7 +9,16 @@ from .agro_data import BASE, EDITIONS
 from .errors import GameError
 
 FIELD = 'agriculture'
-GIS, FARMS, HISTORY, AUTO = range(1, 5)
+GIS, FARMS, HISTORY, AUTO, OXEN = range(1, 6)
+# Capacity in teams, never a historical census of animals. Regional analogues
+# are distinct from sites where husbandry or acquisition is explicitly attested.
+OX_DISTRICTS = {
+    'jincheng': 'jincheng', 'hedong': 'hedong', 'jianning': 'nanzhong', 'zhouhu': 'zhouhu',
+    **dict.fromkeys('longxi wuwei zhangye jiuquan shuofang wuyuan yunzhong yanmen dai shanggu liaoxi'.split(), 'north'),
+    **dict.fromkeys('yunnan yongchang yuexi zangke shujun'.split(), 'southwest'),
+    **dict.fromkeys('jiaozhi jiuzhen hepu cangwu nanhai lingling guiyang changsha danyang lujiang wujun'.split(), 'south'),
+}
+LOCAL_TEAMS, REGIONAL_TEAMS = 8, 10
 ARMY = ('military', 'front')
 CIVIL = {'civil': 6, 'civil_private': 5}
 PROJECTS = (*CIVIL, 'water', *ARMY)
@@ -28,7 +37,7 @@ POLICIES = {
 
 
 def configure(game, state, mode):
-    if type(mode) is not int or not GIS <= mode <= AUTO:
+    if type(mode) is not int or not GIS <= mode <= OXEN:
         raise GameError('農政設定無效。')
     state.extension[FIELD] = dict(mode=mode, projects={}, policies={})
     promote(game, state, opening=True)
@@ -101,7 +110,7 @@ def vacate_departures(game, state):
 def validate(game, state):
     pool = state.extension[FIELD]
     if (not isinstance(pool, dict) or set(pool) != {'mode', 'projects', 'policies'}
-            or type(pool['mode']) is not int or not GIS <= pool['mode'] <= AUTO
+            or type(pool['mode']) is not int or not GIS <= pool['mode'] <= OXEN
             or not isinstance(pool['projects'], dict) or not isinstance(pool['policies'], dict)):
         raise ValueError('Agriculture version')
     for key, owner in pool['policies'].items():
@@ -130,8 +139,7 @@ def natural(catalog, key):
     return EDITIONS.get(edition, {}).get(key, BASE.get(key, 1000))
 
 
-def frontier(game, state, city):
-    from .diplomacy import allied
+def land_neighbors(game, state, city):
     from .route_network import available
     for key, route, leg in game.catalog.farm_border_routes.get(city.id, ()):
         if not available(route, state.year, state.month):
@@ -139,10 +147,53 @@ def frontier(game, state, city):
         if leg is not route and any(stop in state.cities for stop in leg['via']):
             continue
         other = state.cities.get(key)
-        if (other and other.owner not in (city.owner, 'neutral')
-                and not allied(state, city.owner, other.owner)):
-            return True
-    return False
+        if other:
+            yield other
+
+
+def frontier(game, state, city):
+    from .diplomacy import allied
+    return any(other.owner not in (city.owner, 'neutral') and not allied(state, city.owner, other.owner)
+               for other in land_neighbors(game, state, city))
+
+
+def _district_shares(game, state, source):
+    # Separate reserve from local capacity. Multiple roads to one destination
+    # never multiply its share. Leave the indivisible remainder unassigned.
+    neighbors = {c.id for c in land_neighbors(game, state, source)
+                 if c.owner == source.owner and c.id != source.id}
+    share = REGIONAL_TEAMS // len(neighbors) if neighbors else 0
+    return dict.fromkeys(neighbors, share)
+
+
+def oxen(game, state, city):
+    # Memoized in a read batch only. Ownership, calendar and city activation
+    # can all change before the next order. There is no durable herd snapshot.
+    batch = _DUTY.get()
+    memo = batch[2] if batch and batch[0] is game and batch[1] is state else {}
+    key = ('capacity', city.id)
+    if key not in memo:
+        district = OX_DISTRICTS.get(city.id)
+        local = LOCAL_TEAMS + (REGIONAL_TEAMS if district else 0)
+        incoming = {}
+        if city.owner != 'neutral':
+            for other in land_neighbors(game, state, city):
+                if other.owner != city.owner or other.id not in OX_DISTRICTS:
+                    continue
+                origin = ('outbound', other.id)
+                if origin not in memo:
+                    memo[origin] = _district_shares(game, state, other)
+                if share := memo[origin].get(city.id):
+                    incoming[other.id] = share
+        memo[key] = dict(district=district, local=local, incoming=incoming, total=local+sum(incoming.values()))
+    return memo[key]
+
+
+def staffed(game, state, city, project):
+    count = civil_teams(state, city, project['level'])
+    if mode(state) == OXEN and project['kind'] == 'civil':
+        count = min(count, oxen(game, state, city)['total'])
+    return count
 
 
 @contextmanager
@@ -251,7 +302,7 @@ def bonus(game, state, city, project, base, duty=None):
         management = (person.profile.politics + manage)//20
     amount = 10 * project['level'] + suitability + management
     if kind in CIVIL:
-        teams = civil_teams(state, city, project['level'])
+        teams = staffed(game, state, city, project)
         # A larger site adds capacity. Never dilute the yield of staffed plots.
         return teams + (suitability + management) * min(teams, 10) // 10
     if kind in ARMY:
@@ -351,6 +402,14 @@ def details(game, state, key, stationed=None):
                   choices=list(options(game, state, city, duty)) if own else [])
     if reformed(game, state, city.owner):
         output['reformed'] = True
+    if pool['mode'] == OXEN and 'reformed' not in output and city.owner != 'neutral':
+        supply = oxen(game, state, city)
+        level = min(3, row['level']+1) if row and row['kind'] in CIVIL else 1
+        target = civil_teams(state, city, level)
+        output['oxen'] = dict(district=supply['district'], local=supply['local'], total=supply['total'],
+                              sources=[[game.catalog.map_cities[k]['name'], n]
+                                       for k,n in sorted(supply['incoming'].items())],
+                              public=min(target, supply['total']), private=target)
     if story := example(game, state, city):
         output['example'] = story
     if duty and own:
@@ -361,7 +420,7 @@ def details(game, state, key, stationed=None):
         officer = active_officer(state, city, row)
         title = '軍屯主將' if military else '勸農官'
         if row['kind'] in CIVIL:
-            output.update(teams=civil_teams(state, city, row['level']), tenths=terms.tenths)
+            output.update(teams=staffed(game, state, city, row), tenths=terms.tenths)
             if city.owner == 'wei' and (196, 10) <= (state.year, state.month) < REFORM:
                 title = ('典農都尉', '典農校尉', '典農中郎將')[row['level'] - 1]
         output.update(kind=row['kind'], level=row['level'], office=title,
@@ -370,9 +429,9 @@ def details(game, state, key, stationed=None):
     return output
 
 
-def recommend(game, state, city, shortage):
+def recommend(game, state, city, shortage, actor=None):
     """Called only after a paid land order has cleared the relief and payroll checks."""
-    if mode(state) != AUTO:
+    if mode(state) < AUTO:
         return None
     duty = rotation(game, state, city)
     available = options(game, state, city, duty)
@@ -384,4 +443,15 @@ def recommend(game, state, city, shortage):
         return 'water'
     if rested and 'military' in available and row['population'] < 40000:
         return 'military'
-    return 'civil' if 'civil' in available else None
+    if 'civil' not in available:
+        return None
+    if mode(state) == OXEN:
+        prior = state.extension[FIELD]['projects'].get(city.id)
+        level = min(3, prior['level']+1) if prior and prior['kind'] in CIVIL else 1
+        base = natural(game.catalog, city.id)
+        def take(kind):
+            trial = dict(kind=kind, level=level, officer=actor, owner=city.owner)
+            return bonus(game, state, city, trial, base) * CIVIL[kind]
+        if take('civil_private') > take('civil'):
+            return 'civil_private'
+    return 'civil'

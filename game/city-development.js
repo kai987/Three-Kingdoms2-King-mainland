@@ -18,6 +18,23 @@
  const farmNames={civil:['民屯・官牛','民屯・官牛'],civil_private:['民屯・私牛','民屯・私牛'],military:['軍屯','軍屯'],water:['興修水利','灌漑整備'],front:['前線屯田','前線屯田']};
  const civil=k=>k==='civil'||k==='civil_private';
  const farmJapanese={'軍屯主將':'軍屯主将','勸農官':'勧農官','典農中郎將':'典農中郎将','廣淮陽渠':'広淮陽渠','黃沙勸農':'黄沙の勧農'};
+ const cattleRegions={
+  jincheng:['金城 · 蘇則招撫羌胡，獲牛羊賑濟貧老。','金城 · 蘇則は羌・胡を招き、牛や羊を得て困窮者や老人を救いました。'],
+  hedong:['河東 · 杜畿勸民畜養母牛。','河東 · 杜畿は民に雌牛の飼育を勧めました。'],
+  nanzhong:['南中 · 李恢在南中徵集耕牛、戰馬以供軍需。','南中 · 李恢は南中で耕牛や軍馬を徴発し、軍需に充てました。'],
+  zhouhu:['州胡 · 《三國志》記州胡人喜養牛豬。','州胡 · 『三国志』によると州胡では牛や豚を好んで飼いました。'],
+  north:['西北與北邊牧區（推定）','西北・北辺の牧畜地（推定）'],
+  southwest:['巴蜀與西南山地（推定）','巴蜀・西南の山地（推定）'],
+  south:['江淮、江南與嶺南農區（推定）','江淮・江南・嶺南の農耕地（推定）']
+ };
+ function oxen(o,locale){
+  if(!o)return '';
+  const t=(a,b)=>choose(locale,a,b),region=cattleRegions[o.district];
+  const neighbors=o.sources.map(([name,n])=>esc(name)+' '+n).join('、');
+  return '<p class="small" data-cattle>'+t('官牛可供','官牛の供給力')+' '+o.total+t(' 屯（本地 ',' 屯（地元 ')+o.local+
+   (neighbors?' · '+t('鄰城調入 ','隣接都市から ')+neighbors:'')+'）'+
+   (region?'<br>'+t(...region):'')+'</p>';
+ }
  const serviceHistory={
   loulan:['魏晉時，樓蘭的西域長史掌屯田與戍守。屯兵引水灌田，種植粟、糜與大麥。','魏晋の時代、楼蘭の西域長史は屯田と守備を担いました。屯兵は水を引いて畑を灌漑し、粟や黍、大麦を育てました。'],
   huai:['鄧艾建議在淮北、淮南分屯五萬人，常留四萬人耕守，修渠兼顧灌溉和漕運。','鄧艾は淮北と淮南に計五万人を置き、常時四万人で耕作と守備に当たるよう提案しました。水路は灌漑と輸送を兼ねました。'],
@@ -64,7 +81,7 @@
     field('預備兵月耗糧','予備兵の月間消費',number(detail.reserve_grain),'reserve')+
     field('應付金糧月俸','月俸の金・兵糧',number(detail.wage_gold)+' / '+number(detail.wage_grain),'payroll')+
     field('月淨糧（含月俸）','兵糧月間収支（俸給込み）',signed(detail.net_grain),'net')+
-    '</dl>'+(f?.reformed?`<p class="small">${choose(locale,'已罷屯田官，民屯歸郡縣。軍屯照舊。','屯田官を廃止し、民屯を郡県の管理に戻しました。軍屯は存続します。')}</p>`:'')+
+    '</dl>'+oxen(f?.oxen,locale)+(f?.reformed?`<p class="small">${choose(locale,'已罷屯田官，民屯歸郡縣。軍屯照舊。','屯田官を廃止し、民屯を郡県の管理に戻しました。軍屯は存続します。')}</p>`:'')+
     (serviceHistory[f?.example]?`<p class="small" data-farm-history>${choose(locale,'軍屯史例','軍屯の史例')}　${choose(locale,...serviceHistory[f.example])}</p>`:'')+'</details>';
   };
   return ['zh-Hant','ja'].map(render).join('');
@@ -92,6 +109,10 @@
    const tenure=f?.kind?` · ${text(...farmNames[f.kind])} ${f.level}/3 · ${esc(locale()==='ja'?farmJapanese[f.office]||f.office:f.office)} ${esc(f.officer||text('待委任','空席'))}`:'';
    const current=f?`<p class="small" id="development-tenure">${text('自然糧產','自然収量')} ${f.natural/10}% → ${text('含農政','農政込み')} ${f.total/10}%${tenure}</p>`:'';
    const share=f?.split&&civil(f.kind)?`<p class="small" id="development-share">${f.teams}屯 · ${f.teams*50}人　${text('月增產','月間増収')} ${f.split.harvest} · ${text('官倉','官倉')} ${f.split.public} · ${text('屯戶留糧','屯田民の取り分')} ${f.split.retained}</p>`:'';
+   const o=f?.oxen;
+   const cattle=o&&options.includes('civil')?oxen(o,locale())+
+    '<p class="small" id="development-cattle">'+text('下次開墾可編','次の開墾で編成可能')+'　'+
+    text('官牛','官牛')+' '+o.public+' 屯 · '+text('私牛','私牛')+' '+o.private+' 屯</p>':'';
    const d=f?.duty;
    const service=d?`<p class="small" id="development-duty" ${['military','front'].includes(token.farm||f.kind)?'':'hidden'}>
     ${text('留城現役','在城の現役兵')} ${d.garrison} · ${text('耕守','耕作と守備')} ${d.workers} · ${d.alarm?text('應戰','迎撃'):text('輪休','交代休養')} ${d.relief}<br>
@@ -99,7 +120,7 @@
    const farms=options.length?`<label class="field">${text('屯田委任','屯田の任命')}<select id="development-farm">
     <option value="">${text('只開墾，不變更屯田','開墾のみ・屯田は変更なし')}</option>
     ${options.map(k=>`<option value="${k}" ${token.farm===k?'selected':''}>${text(...farmNames[k])}${civil(k)?text(k==='civil'?'（官六民四）':'（官民各半）',k==='civil'?'（官6・民4）':'（官民折半）'):''} · ${k===f.kind||civil(k)&&civil(f.kind)?Math.min(3,f.level+1):1}/3</option>`).join('')}</select></label>
-    ${service}<p class="small">${text('執行武將兼管農事。同類升級，轉種從一級開始。民屯利人口，水利助薄地。軍屯須留城現役 500，前線另須鄰敵。','実行武将が農事を担当します。同種は昇級、変更は一段階から。民屯は人口の多い地、灌漑は痩せ地に有効です。軍屯は在城の現役兵500以上、前線は敵との隣接も必要です。')}</p>`:'';
+    ${cattle}${service}<p class="small">${text('執行武將兼管農事。同類升級，轉種從一級開始。民屯利人口，水利助薄地。軍屯須留城現役 500，前線另須鄰敵。','実行武将が農事を担当します。同種は昇級、変更は一段階から。民屯は人口の多い地、灌漑は痩せ地に有効です。軍屯は在城の現役兵500以上、前線は敵との隣接も必要です。')}</p>`:'';
    openDialog(text('城池開發','都市の開発')+' · '+i18n.t(cityName(token.city)),`<div data-development-dialog>${summary(v,token.city,locale())}<label class="field">${text('執行武將（按開發能力排序）','実行武将（開発能力順）')}<select id="development-actor">${available.map(id=>`<option value="${esc(id)}" ${String(id)===String(token.actor)?'selected':''}>${esc(i18n.t(name(id)))} · ${esc(root.GameFacilities?.attributes(v,id,locale())||'')}</option>`).join('')||`<option value="">${text('無可用武將','行動できる武将がいません')}</option>`}</select></label><label class="field">${text('開發項目','開発項目')}<select id="development-kind">${Object.entries(kinds).map(([k,labels])=>`<option value="${k}" ${k===token.kind?'selected':''}>${choose(locale(),...labels)}</option>`).join('')}</select></label>${current}${share}${farms}<p id="development-quote" role="status">${q?.skill!=null?text('開發能力','開発能力')+' '+q.skill+' · ':''}${text('資金','資金')} ${range(q?.gold_min,q?.gold_max)} · <span id="development-governor-bonus">${text('太守加成','太守補正')} ${governorBonus}</span> · <span id="development-gain">${text('加成後增幅','補正後の上昇量')} ${range(q?.gain_min,q?.gain_max)}${q?.development==='population'?'人':''}</span> · ${text('統治度','統治度')} +${range(q?.governance_gain_min,q?.governance_gain_max)}</p>${root.GameCommandBooks?.html(v,{kind:token.kind,locale:locale()})||''}<p class="small" id="development-boundary">${!q?text('目前無可執行的武將。','現在、実行できる武将がいません。'):!q.eligible?text('已達上限或目前無法開發。','上限に達しているか、現在は開発できません。'):cash<q.gold_max?text('請備妥費用範圍的最高資金。','費用範囲の最大額を用意してください。'):''}</p><details><summary>${text('規則與來源','規則と出典')}</summary><p class="small">${text('農業以政治 75%、知力 25% 計算，商業以知力 75%、政治 25% 計算。人口與費用仍依知力。太守知力加成計入實際增幅。人口以百人為單位。確認後抽取費用與增幅。各城初值、每月收入與旬制為本作適配。統治低於50有經濟損失風險，與防災分開計算。','農業は政治75%・知力25%、商業は知力75%・政治25%。人口と費用は知力に基づきます。実際の上昇量には太守の知による補正が加わります。人口は100人単位です。確認後に費用と上昇量を抽選します。各都市の初期値・月収・旬制は本作の調整です。統治50未満では防災とは別に経済損失の危険があります。')}</p></details></div>`,`<button data-cancel>${text('返回','戻る')}</button><button id="development-confirm" class="primary" ${ready?'':'disabled'}>${text('確認開發','開発を実行')}</button>`);
    query('#development-actor').onchange=e=>{if(pending)return;token.actor=root.GameFacilities?.ref(e.target.value)??e.target.value;token.picked=true;render();};
    if(options.length)query('#development-farm').onchange=e=>{

@@ -8,17 +8,21 @@ base = Path('docs/verification/map-567')
 dates = {row['date'] for row in csv.DictReader((base/'openings.tsv').open(),delimiter='\t')}
 
 
-def read(path):
+def read(path, modes=(3,4)):
     with path.open() as stream:
         rows = list(csv.DictReader(stream, delimiter='\t'))
     samples = {(r.pop('date'),int(r.pop('mode')),int(r.pop('turn'))):
                {key:int(value) for key,value in r.items()} for r in rows}
-    expected = {(d,m,t) for d in dates for m in (3,4) for t in (1,2,3)}
-    assert len(rows) == len(samples) == 180 and samples.keys() == expected, expected ^ samples.keys()
+    expected = {(d,m,t) for d in dates for m in modes for t in (1,2,3)}
+    assert len(rows) == len(samples) == 3*len(dates)*len(modes) and samples.keys() == expected, expected ^ samples.keys()
     return samples
 
 
 original = read(base/'observations.tsv')
+saved = read(base/'before-replay-observations.tsv')
+edits = [(k,metric,row[metric]-saved[k][metric]) for k,row in original.items()
+         for metric in row if metric!='ms' and row[metric]!=saved[k][metric]]
+assert sorted(edits)==[((d,4,3),'grain',2) for d in ('225-07','249-01')], edits
 before = read(base/'before-duty.tsv')
 soldiers = read(base/'before-share-observations.tsv')
 for k, previous in before.items():
