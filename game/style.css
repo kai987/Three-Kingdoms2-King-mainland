@@ -753,7 +753,7 @@ flex-wrap:wrap
 .civil-staff-summary p{margin-bottom:6px}
 .civil-staff-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--ink);margin-bottom:12px}
 .civil-staff-card p{margin-bottom:4px;overflow-wrap:anywhere}
-.civil-staff-portrait{width:64px;height:80px;object-fit:contain;image-rendering:pixelated;align-self:start;background:#000}
+.civil-staff-portrait{width:64px;height:80px;object-fit:cover;image-rendering:auto;align-self:start;background:#000}
 .civil-staff-placeholder{display:grid;place-items:center;border:2px solid var(--ink);font-size:36px}
 .civil-staff-kind{display:inline-block;border:1px solid var(--ink);font-size:13px;padding:0 4px}
 .civil-staff-search{border-top:2px solid var(--ink);margin-top:14px;padding-top:8px}
@@ -1170,8 +1170,10 @@ stroke-dasharray:7 3
 
 /* Every land surface uses the same ink and casing. Widths are in screen
    pixels, stepped with the fitted camera scale, including mobile overview. */
+/* Ordinary waterways and their legend share one ink at every camera scale. */
+:root{--water-lane:#61999e}
 #world-map{--road-bed:2.65;--road-ink:1.25;--lane:1.3}
-#world-map[data-ink=small]{--road-bed:1.95;--road-ink:1;--lane:1.05}
+#world-map[data-ink=small]{--road-bed:1.95;--road-ink:1;--lane:1.25}
 #world-map[data-ink=near]{--road-bed:4.9;--road-ink:2.3;--lane:1.7}
 #world-map[data-ink=close]{--road-bed:7.4;--road-ink:3.6;--lane:2.2}
 #map-land-geometry,.road-underlay,.road-line,.river-lane,.coastal-lane,.map-condition path{
@@ -1195,8 +1197,8 @@ stroke-dasharray:7 3
 .map-key{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .map-key::before{content:"";width:24px;border-top:2px solid #5b3014}
 .map-key.trunk::before{border-top:4px solid #813b0e}
-.map-key.river::before{border-top:3px dotted #244587}
-.map-key.sea::before{border-top:3px dashed #244587}
+.map-key.river::before{border-top:3px dotted var(--water-lane)}
+.map-key.sea::before{border-top:3px dashed var(--water-lane)}
 #map-road-key button{min-height:30px;font:inherit;padding:3px 6px;border:1px solid currentColor}
 #map-road-key button.hazard{color:#6d3907;background:#ffeab5}
 #map-road-key button.epicentre{color:#54190a;background:#ffd884}
@@ -1206,7 +1208,9 @@ stroke-dasharray:7 3
 .city-information{display:grid;gap:12px}
 .city-information p{margin:0}
 .city-information .roster-scroll{max-height:260px;flex:none}
-.coastal-lane{stroke:#ffeb92;stroke-width:var(--lane,2.4);stroke-dasharray:6 5}
+.coastal-lane,.river-lane{stroke:var(--water-lane);stroke-width:var(--lane,1.3)}
+.coastal-lane{stroke-dasharray:6 5}
+.river-lane{stroke-dasharray:1.2 3.4}
 .travel-estimate{border:2px solid #000;padding:10px;font-size:16px;line-height:1.55}
 .route-risks{border-left:4px solid #000;padding:0 0 0 10px;margin:12px 0;font-size:15px;line-height:1.55}
 .route-risks p{margin:6px 0}
@@ -1287,8 +1291,6 @@ dialog:has([data-domestic-dialog]) .dialog-actions{position:sticky;bottom:-24px;
 [data-autosave-recovery]{display:grid;gap:12px;margin-top:20px;padding-top:16px;border-top:2px solid var(--line)}
 [data-autosave-recover]{white-space:normal;text-align:left;overflow-wrap:anywhere}
 
-.river-lane{stroke:#e0fcff;stroke-width:var(--lane,1.2);stroke-dasharray:1.2 3.4}
-
 #scenario-count{margin:8px 0;line-height:1.5}
 #scenario-version-warning{padding:10px 12px;margin:8px 0 12px;border:2px solid currentColor;line-height:1.5;background:#ffe8b8}
 #scenario-version-warning p{font-size:13px;margin:0 0 8px}
@@ -1325,9 +1327,12 @@ dialog:has([data-domestic-dialog]) .dialog-actions{position:sticky;bottom:-24px;
 .map-weather-snow{stroke:#173b58;stroke-width:2;fill:#f1f8fd}
 .map-weather-snow[data-snow-level="2"]{fill:#89cdeb}
 .map-weather-snow[data-snow-level="3"]{fill:#4999cc}
-.river-lane[data-ice-state="1"]{stroke:#e5faff;stroke-dasharray:2 6}
-.river-lane[data-ice-state="2"]{stroke:#92c5e6;stroke-dasharray:5 3;stroke-width:4}
-.river-lane[data-ice-state="3"]{stroke:#22597c;stroke-dasharray:none;stroke-width:6}
+/* Ice controls ink. The dash pattern remains a river/sea cue even in winter. */
+#world-map :is(.river-lane,.coastal-lane)[data-ice-state="1"]{stroke:#e5faff}
+#world-map :is(.river-lane,.coastal-lane)[data-ice-state="2"]{stroke:#92c5e6;stroke-width:3.2}
+#world-map :is(.river-lane,.coastal-lane)[data-ice-state="3"]{stroke:#315876;stroke-width:3}
+#world-map .river-lane[data-ice-state]{stroke-dasharray:1.2 5.6}
+#world-map .coastal-lane[data-ice-state]{stroke-dasharray:7 6}
 .city-weather{border-block-start:1px solid currentColor;margin-block:.6rem;padding-block-start:.35rem}
 
 .granary-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end}
@@ -1539,7 +1544,6 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
  stroke:#0f201f;stroke-width:.24em;fill:#ffedc1
 }
 #stage[data-topic=grain] [data-road-tier=trunk] .road-underlay{stroke:#ffe49c;stroke-width:calc(var(--road-bed) + 1)}
-#stage[data-topic=grain] :is(.river-lane,.coastal-lane){stroke:#b5f5ff}
 @container (max-width:632px){
  #map-topics{grid-template-columns:repeat(5,minmax(0,1fr)) 68px}
  #map-topics button{font-size:14px;gap:4px;padding:3px;min-height:40px}
@@ -1759,13 +1763,14 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
  stroke:#edc783;stroke-width:2.75;stroke-dasharray:1.36 .21
 }
 #map-landscape image,.loading-cover-world-map image[href*="/map-"]{image-rendering:auto}
-#world-map>image:not([href*="map-regions.webp"],[href*="map-wide.webp"],[href*="map-426/world.webp"],[href*="map-426/expanded.webp"])~#map-landscape{display:none}
+/* Local hazard marks share map coordinates across all seasonal basemaps.
+   Layer visibility belongs to the disaster controls, not the tile filename. */
 #stage[data-network=true] #map-landscape image{filter:none}
 #stage:is([data-topic=army],[data-topic=grain],[data-topic=people]) #map-landscape{opacity:.47}
 #stage:not([data-topic=disaster]) .land-impacts{opacity:.82}
 #stage[data-topic=realm]:not([data-network=true]) .road-line{stroke:#805735}
-#stage[data-topic=realm][data-realms=on]:not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.36}
-#stage[data-topic=people]:not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.22}
+#stage[data-topic=realm][data-realms=on]:not([data-network=true]) :is(.road-underlay,.road-line,[id=bridge-layer]){opacity:.36}
+#stage[data-topic=people]:not([data-network=true]) :is(.road-underlay,.road-line,[id=bridge-layer]){opacity:.22}
 .city-tablet path{fill:#111e1c;fill-opacity:.94;stroke:#e2bf78;stroke-width:.9;stroke-linejoin:round;pointer-events:none}
 .city-tablet .map-city-name{
  font-family:var(--ui);
@@ -1812,7 +1817,8 @@ body[data-map-screen] #map-topics button[aria-pressed=true]{
  fill:none;stroke:#fff5b6;stroke-width:2.3;pointer-events:none;
  filter:drop-shadow(0 0 2px #361603) drop-shadow(0 0 1px #361603)
 }
-#world-map.dragging [data-district]{cursor:grabbing}
+#district-layer [data-district-hit]{cursor:pointer}
+#world-map.dragging :is([data-district],[data-district-hit]){cursor:grabbing}
 .district-seat{fill:#1d2a27;stroke:#fff2c4;stroke-width:1.6}
 .city-hit:is(:hover,:focus-visible) .district-seat{fill:#fff6ad;stroke:#1a221c;stroke-width:3;r:7px}
 #district-bar{

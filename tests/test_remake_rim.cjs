@@ -7,9 +7,11 @@ for(const name of ['map-relief','map-corridors','map-registration','map-geograph
 const pack=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',`
 import json,sys
 sys.path.insert(0,'source')
-from remake.world_campaign import additions
+# This fixture exercises the pre-survey terrain fallback of version 7.
+# Current editions including Jeju are checked by test_remake_map_survey.
+from remake.world_campaign import additions, V7_ROUTES, V7_SITES
 with open('game/data/campaigns/208-10.json') as f:
-    print(json.dumps(additions(json.load(f))))
+    print(json.dumps(additions(json.load(f), V7_ROUTES, V7_SITES)))
 `],{cwd:root+'..'}));
 GameMapExtent.select(true);
 GameMapRim.prepare(pack);

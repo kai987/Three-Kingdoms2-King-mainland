@@ -248,7 +248,7 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
         parts=rules.plan(quote,travel_rules(game))
     dynamic=supply.get('winter')
     if dynamic is not None and weather_parts is None:
-        weather_parts=winter_travel.plan(game,quote)
+        weather_parts=winter_travel.plan(game,quote,state)
     divisor=book_denominator(supply)
     from . import logistics_strategy, staging_supply, transport_coordination, transport_emergency, winter_transport
     emergency = unit_kind=='convoy' and transport_emergency.stage(state)
@@ -570,7 +570,7 @@ def process_march_supply(game,state,through_turn=None):
             return None
         key=id(journey)
         if key not in weather_plans:
-            weather_plans[key]=winter_travel.plan(game,journey['quote'])
+            weather_plans[key]=winter_travel.plan(game,journey['quote'],state)
         return weather_plans[key]
     protect_nodes = node_refill.supported(state)
     for tick in range(min(clocks)+1,target+1):
@@ -625,7 +625,7 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
         if (not isinstance(dynamic,dict) or set(dynamic)!={'work','blocked'}
                 or type(dynamic['work']) is not int or not 0<=dynamic['work']<=quote['days']*winter_travel.QUANTA
                 or dynamic['blocked'] is not None and (not isinstance(dynamic['blocked'],str)
-                    or game is not None and dynamic['blocked'] not in game.catalog.climate.frozen_reaches)):
+                    or game is not None and dynamic['blocked'] not in game.catalog.climate.winter_waters)):
             raise ValueError('Winter route position')
     road_fields={'road_checks','road_start'}&supply.keys()
     if allow_road and weighted:

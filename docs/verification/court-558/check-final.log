@@ -1,0 +1,33 @@
+portraits
+Modern paintings: 1083 archive identities + Zhouhu, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed
+civil_portraits
+Civil portraits: archival hashes, 3 legacy keys, 10 new portraits and 11 dialogue roles, failure, locale and snapshot checks passed
+officer_paintings
+30 campaigns, 1220 distinct officers, 5 views each, 4 enthroned variants, 27 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.
+imperial_portraits
+4 rulers, 5 sizes, 31 dated renders, 31 faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.
+portrait_eras
+841 roster appearances, 143 later portraits.
+30 opening dates, 41 cutovers, 5 views, 35 scans for 35 dated faction registrations. Previews, refresh, loads, succession and missing paths passed.
+civil_staff
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+delegation_ui
+delegation UI: mixed refs, fictional portraits, loyalty, faction-wide offices, authoritative reserve allocation totals/ordered details/reports, zero and inactive previews, bilingual drafts, bounded budgets, task ordering, support payloads, phase/action guards and read-only review passed
+dialogue
+dialogue: all 200 events, 69 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+events
+events: 200 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+command_books
+command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed
+map_harbours
+Harbour overlays, dates, projections, relay and cache reuse verified
+30 epochs 146 registered ports 3947 appearances at 2.8 units
+map_canal_art
+canal survey, stages and one route scan verified 14 works, 2 projections, 144 renders
+map_survey
+openings 30 seats 6340 owner changes 60 sections 329 strokes 351
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 4.883s
+
+OK

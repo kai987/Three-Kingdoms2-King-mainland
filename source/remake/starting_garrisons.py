@@ -69,7 +69,14 @@ def mobilize_reserves(catalog, *, frontier=None):
 
     def command_score(pid):
         profile = catalog.profiles[catalog.ids[pid]]
-        return max(profile.martial_strength, profile.intellect * 9 // 10)
+        # Mobilization is part of the scenario's original troop allocation.
+        # A balance edit must not redistribute it or change reserve rounding.
+        martial, intellect = profile.martial_strength, profile.intellect
+        if 'martial_strength' in profile.reviewed:
+            martial = profile.source_stats['martial_strength']
+        if 'intellect' in profile.reviewed:
+            intellect = profile.source_stats['intellect']
+        return max(martial, intellect * 9 // 10)
 
     for city, roster in garrisons.items():
         if data.get('full_world') and catalog.map_cities[city].get('world_site'):

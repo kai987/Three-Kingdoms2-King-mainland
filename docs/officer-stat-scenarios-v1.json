@@ -3,10 +3,14 @@
   "policy_id": "campaign-officer-stats-v1",
   "seed": 2026,
   "scenario_count": 29,
-  "methodology": "Fresh normal-difficulty game in every catalog. Expected health/loyalty are independently derived from the pinned cnblogs reference, explicit faction context and a separate exact-person dated relationship-policy oracle with exception precedence and non-stacking floors; virtue is checked against retained SAN14 numerical facts. Every city preview is compared with runtime state without RNG/save mutation, then the complete save is loaded into a fresh same-version campaign.",
+  "methodology": "Fresh normal-difficulty game in every catalog. Expected health/loyalty are independently derived from the pinned cnblogs reference, explicit faction context and a separate exact-person dated relationship-policy oracle with exception precedence and non-stacking floors; virtue is checked against retained SAN14 facts at import and the 13 reviewed charisma changes in play. Every city preview is compared with runtime state without RNG/save mutation, then the complete save is loaded into a fresh same-version campaign.",
   "scope": "Opening verification only, not historical certification of existing placements or a migration of older saves. Changed-person lists contain initial health/loyalty changes only; full virtue changes are in officer-stat-changes-v1.json.",
   "references": {
     "people": "game/config/campaigns/people.json",
+    "virtue_reviews": [
+      "docs/verification/map-547/review.tsv",
+      "docs/verification/map-547-b/values.tsv"
+    ],
     "cnblogs": "game/config/references/cnblogs-officer-stats.json",
     "cnblogs_archive_sha256": "6dff28ec4bb74776de6cb6e232388e7210982e8e1761adff45a73adccc2933b0",
     "cnblogs_factual_records_sha256": "0c7fd397a20a41f8a1672666d9103eed2bea3e66362e2e199b63bb0bdf12236a",
@@ -207,7 +211,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "ce94beaa7def80f871bf62d7ba899ba43df95e31b965f2da1783b1088120ac41",
+      "opening_save_sha256": "1c6a94d8f9b627a255c6a687f29932b0b9266fa71f30682812a812f205e713ac",
       "changed_people": [
         {
           "person_id": "san14-candidate-0016",
@@ -1455,7 +1459,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "9699dadf44e793ec9c00acc6ffecb5121b22f69b19e9b76757f70f1f74b19a98",
+      "opening_save_sha256": "ac138bfac78c5ac443b1af8e9252f9af056ef38e2840c0157322bd4d1b8cec1e",
       "changed_people": [
         {
           "person_id": "san14-candidate-0016",
@@ -3057,7 +3061,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "6f85b7499b0dcb7ccee0c9ede4236d49bb4b52bee13b3891c0d3c562588ab7d5",
+      "opening_save_sha256": "f2df5f66a1cf22bcf63f75898048f6f26414d3b7dfd6101c81265e9a3df7c74b",
       "changed_people": [
         {
           "person_id": "san14-candidate-0006",
@@ -5187,7 +5191,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "00a6556861d4ff3d45216be660d431c05cce4fd7c62f4e2e3e965a3b38196398",
+      "opening_save_sha256": "1aaa4aba9802ba556c7f8efbcbc83991d7764d996a207fce952ae76ca5df4fb3",
       "changed_people": [
         {
           "person_id": "san14-candidate-0006",
@@ -7388,7 +7392,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "daa6946942f3afbba13f10ce61de1ecceccdafe0f461f76499eeac27c4d5b345",
+      "opening_save_sha256": "6d6ec89934c549f47f07818285b638660b77cd64380cba9b00d1342d3c362d25",
       "changed_people": [
         {
           "person_id": "san14-candidate-0006",
@@ -9702,7 +9706,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "a7353f9f71770aeb16d14a8cfdb35748b2fdec983fb81b3d43cd6e3ae1feded9",
+      "opening_save_sha256": "ab8438e380f18ddb04f73352cab76b60ed72f2d7d8e60cd6fe1eb3e7b8d41b06",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -12216,7 +12220,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "369120686eb971782693917cc430118a263635209a39822f011e8c6a7b31d1d5",
+      "opening_save_sha256": "eac18c238fb85951733cc77fdb92e3eed143509febf3b92e810a4a821d65321d",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -14777,7 +14781,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "d11b0a699ec46cdd030fe12db14860954f9e86cc0ae4806296c5155b5e392a6a",
+      "opening_save_sha256": "d1ea6efe19804a110068636ad4d054ecee6ff26ce2a3835fbfcdfc7c872e8fec",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -17416,7 +17420,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "89e5ecef7a69e185ac6a8637aa5ce9c51c94d72de7932a7066af2eda3e62042d",
+      "opening_save_sha256": "60825d35d909bb6feb756a8520f8dee0a044d01f4caaba3ae61bdffd5a75923b",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -20005,7 +20009,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "0fe7e979d68c6e7023c5ea1b21264d6fc560f584bdf28528a0e712c34a678ad6",
+      "opening_save_sha256": "d352d89dea92538bace2fa9189f5c1392f1500b152385f7c64d1dd0418ea6f52",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -22644,7 +22648,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "29020c93c4d978c3283f182c500406c521472396aa57ce59b3561c15e6907370",
+      "opening_save_sha256": "f49fdeb2389d2ab8b3aecd786ec05e614e5f6a7844ab9f4904d9f0f77bbf602d",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -25230,7 +25234,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "822df1786ef88142d7a962490d1a3196838725aba974b7a1072e9917e5f6a1a5",
+      "opening_save_sha256": "acbafc1cdebaac1d3544c7eec3c9d2f92072315399928e1403870e93d50fdbe5",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -27918,7 +27922,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "2c0bf266ac77a583b04a4437093e7667c8480f79e6d12431168b7b56eef46e33",
+      "opening_save_sha256": "3123ea9316168cfd6bdac84c4976e4fb5e25bd6edcaacb6307a445c88a399055",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -30390,7 +30394,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "f1278b79a4976688eb09389cd665270ff64222745376bf6ed698658089caeac0",
+      "opening_save_sha256": "5ff4639cd3c208e72e0964426ca1c12af872484ca5394aadce0a118e74c465fa",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -32913,7 +32917,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "fa975f1bab8686c1b10f43d3abb2a52ebdb7c80663d20f29ee68c8443e19d8c7",
+      "opening_save_sha256": "0fcabf11f98cc223a17aa6641272f76bd7fe1a885212a3be5a80fa7e42c57901",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -35518,7 +35522,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "59651e41dc05f97679a7527db9d937f86a3ff41fa33c86dc3fb16ad4d2064ea6",
+      "opening_save_sha256": "05122e783b10f5404e28aafeb34eadd69bbd88d96ad82eea80ddf71409c1ba33",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -38004,7 +38008,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "3f026b0f86615515563abea4453b318a8d5e28fd53956fe6cd6e836154adfd3e",
+      "opening_save_sha256": "eb042700feb403cbee2bbd5db3f9c7cee540f712ec8df546d2c663fc7af51d65",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -40464,7 +40468,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "a525c4394766624c947d08c8cf10f93a43aea9a3b2459b274000eefc32af57dd",
+      "opening_save_sha256": "3c111aaef1dd66f5d2b78457baaea881c37cb7c82b7a6c549599c832745759e8",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -42883,7 +42887,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "519973f9686f38cd013f076e9c691d3fa1a9d2a4f26af64ba6f6730c91cb9d92",
+      "opening_save_sha256": "1af7c628dd214bc3d1733329aadb68bd81e0238b9feea7c07a262bd38844d69c",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -45256,7 +45260,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "b3f0a32c4d67477c3075116872fd352d0626baef81b547a2522a5c83a0d9ea57",
+      "opening_save_sha256": "f6d9df4a56a14a32f6510c48f088327899ae01fd44f6976173029566e94bbe18",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -47548,7 +47552,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "e9fc6f5b8c16967c509a16a6ec77e55494c2451216d7ae59477a591c3cec4c94",
+      "opening_save_sha256": "7eecd83bd9b7bcdbb3cba687d43ad73219fd335a382d7196a28ff150df7b7c5e",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -49852,7 +49856,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "87eb1c6554e2e963a1caf3e5c6a003765b84dcfbc8135c26284a243bac1a61e8",
+      "opening_save_sha256": "59a0058c50eaf108d77b7a23359c5c4c76204a6b5cdcfc7133e92871ab8d65e3",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -51736,7 +51740,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "d251bf8aee4bb8d6d95d218021853fb25a5cd8b3e0a8a455f8e2d01a9da5d08f",
+      "opening_save_sha256": "61c24f88fbf248eca0cea3b1986136e87f46328edbbfa1a983e587b39c5a355b",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -53337,7 +53341,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "17a85d84a6b56fe872564736e2ed9ea239e105fc58de52d9377381df205846b3",
+      "opening_save_sha256": "b12fb22d4604e393c49c2d9bc7b487564ee677d42f190cf5aae556e492ee73ea",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -54782,7 +54786,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "48e8d4f88a503d27182a6b50e8a9e3e8bbcf0df3e5433ce25f381dab56d7c9c8",
+      "opening_save_sha256": "ca07440daa64d53f7456f7d067a14eb4de1b3a81e9fdba05d90fd45069e04041",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -55821,7 +55825,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "eb7205db587d0eace19b88b6d7b1d8279177e569d90c5a1e87b36de6e320c469",
+      "opening_save_sha256": "7f66fdd1cd4a9a00ddfede338615bd3671f50c72704a5d473d7df9d669375d37",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -56914,7 +56918,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "e718fd8478212e8308f17277de26c938d9f1a844d4634d26dbfb939e2ec5b618",
+      "opening_save_sha256": "4516756dac81703773a0fca4578815fe4bf5d178980a8a57c16eaa83bc9cab3c",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -57893,7 +57897,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "37fb811d0b4323ccd5a09fceffb268ff71fdffab3eda2092cec412f31999e327",
+      "opening_save_sha256": "bfcac440925cd5340a476d6a46916ca2f33aa4721ed7b505a0e4f0c8c4b0fa1d",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -58575,7 +58579,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "de1554f2f87acea7b1a06f481454084bc9728d6d6f92be12bb218b901e0ceaec",
+      "opening_save_sha256": "049b1d0e482a2626d63e32bb567d8f3287cd39fdc0025298ad6f843c4e6522f6",
       "changed_people": [
         {
           "person_id": "san14-candidate-0348",

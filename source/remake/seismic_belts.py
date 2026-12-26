@@ -27,16 +27,22 @@ DYNAMIC_EPIDEMIC_VERSION = 16
 EPIDEMIC_IMPACT_VERSION = 17
 SEASONAL_VERSION = 18
 COASTAL_VERSION = 19
-IMPACT_VERSIONS = (EPIDEMIC_IMPACT_VERSION, SEASONAL_VERSION, COASTAL_VERSION)
+CLIMATE_VERSION = 20
+COASTAL_VERSIONS = (COASTAL_VERSION, CLIMATE_VERSION)
+IMPACT_VERSIONS = (EPIDEMIC_IMPACT_VERSION, SEASONAL_VERSION, *COASTAL_VERSIONS)
 DYNAMIC_EPIDEMIC_VERSIONS = (DYNAMIC_EPIDEMIC_VERSION, *IMPACT_VERSIONS)
 
 
 def seasonal(state):
-    return getattr(state, 'extension', {}).get('road_disasters', {}).get('version') in (SEASONAL_VERSION, COASTAL_VERSION)
+    return getattr(state, 'extension', {}).get('road_disasters', {}).get('version') in (SEASONAL_VERSION, *COASTAL_VERSIONS)
 
 
 def coastal(state):
-    return getattr(state, 'extension', {}).get('road_disasters', {}).get('version') == COASTAL_VERSION
+    return getattr(state, 'extension', {}).get('road_disasters', {}).get('version') in COASTAL_VERSIONS
+
+
+def local_climate(state):
+    return state.extension.get('road_disasters', {}).get('version') == CLIMATE_VERSION and 'yamatai' in state.cities
 
 
 def population_step(state):

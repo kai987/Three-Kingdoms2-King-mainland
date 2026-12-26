@@ -20,7 +20,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, Catalog, canonical, digest
-from remake import civil_staff, diplomacy, domestic, historical_campaigns, starting_garrisons, treasures
+from remake import civil_staff, diplomacy, domestic, historical_campaigns, officers, starting_garrisons, treasures
 from remake.errors import GameError
 from campaign_fixtures import compiled_abilities
 from remake.march_core import CoreUnavailable, config_for, invoke, using_backend
@@ -63,7 +63,10 @@ def campaign_fixture(case):
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/'march-fixture.json'
         path.write_text(json.dumps(data,ensure_ascii=False))
-        catalog=Catalog(path)
+        # This signed input predates both review groups. Keep the uncapping
+        # check below active, and restore current policy before any commands.
+        with patch.object(officers, 'ADJUSTMENTS', {}):
+            catalog=Catalog(path)
     # This frozen 115-city corpus predates uncapped SAN14 stats. Use the
     # signed profiles as written, including their original basis strings.
     # The natural campaign and the migration tests use the current loader.
@@ -104,6 +107,7 @@ def historical_payroll(campaign, state):
 
 @patch.object(civil_staff, 'settle_payroll', historical_payroll)
 @patch.object(domestic, 'rebalance_changed_garrisons', lambda *_: None, create=True)
+@patch.object(treasures, 'SCHEMA', treasures.PREVIOUS_SCHEMA)
 @patch.object(treasures, '_governor', partial(treasures._governor, legacy=True))
 @pre_civil_staff_profile()
 @pre_city_development_opening()

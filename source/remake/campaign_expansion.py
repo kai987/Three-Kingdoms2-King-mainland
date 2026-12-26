@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from dataclasses import replace
 from .errors import GameError
 from . import grain_units, historical_campaigns, history_arc, observer, southern_mission, three_visits
-from . import battle_experience, field_ambush
+from . import ability_review, battle_command, battle_experience, field_ambush
 from . import presentation, equipment, command_books, battle_grid, siege, battle_allegiance, battle_services, officer_relations, battle_supply, battle_conditions, battle_placement, battle_auto_deployment
 from . import battle_reinforcements, route_hazards
 from .officers import (YearState, experience_tier, initialize_officer, integer,
@@ -883,9 +883,10 @@ class ExpandedCampaign:
         else:
             victims=(battle_grid.affected_units(b,target,tid,foe) if 'tactical' in b['extended'] else
                 ([target]+[u for u in enemies if u is not target])[:3 if effect=='area' else 2 if effect=='crossbow' else 20 if effect in {'flood','inferno'} else 1])
+            burst = battle_command.burst(p)
             for u in victims:
                 before_troops, injured = u['troops'], False
-                loss=min(u['troops'],max(1,p.intellect*(1 if effect=='trap' else 2)+(state.rng.next()%31)))
+                loss=min(u['troops'],max(1,burst + (state.rng.next()%31)))
                 if effect=='trap':loss=0
                 u['troops']-=loss
                 if effect in {'trap','rock'}:
@@ -1437,6 +1438,13 @@ class ExpandedCampaign:
                     chronology_basis=row.get('chronology_basis'), chronology_design=row.get('chronology_design'),
                     virtue_design=row.get('virtue_design'), initialization=row.get('initialization'),
                     era_assignment=self.catalog.data.get('era_assignments', {}).get(person.person_id))
+                if profile.reviewed:
+                    if person.person_id in ability_review.GROUP_B:
+                        templates[ident]['review_version'] = '5.50'
+                    templates[ident]['review_547'] = {
+                        key: [profile.source_stats[key], score] for key, score in profile.reviewed.items()}
+                    if 'politics' in profile.reviewed:
+                        templates[ident]['politics_source'] = 'review_547'
                 if 'regnal_title' in row:
                     templates[ident]['regnal_title'] = row['regnal_title']
             officer = state.officers.get(ident) if state else None

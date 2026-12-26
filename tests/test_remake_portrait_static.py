@@ -47,6 +47,10 @@ class PortraitStaticTests(unittest.TestCase):
             (base / 'index.json').write_text(json.dumps(dict(schema='tk2-portraits-v1', people={'person-1': row})))
             self.assertNotIn(url, serve.portrait_static_assets(here))
 
+    def test_archived_approved_thumbnails(self):
+        # Archival verification belongs to CI, never the playable package.
+        thumbs.build(ROOT/'game', check=True)
+
     def test_thumbnail_release_check_requires_the_approved_source_and_exact_webp(self):
         person_id = 'historical-beigong-boyu'
         portrait_dir = ROOT / 'game/assets/portraits'

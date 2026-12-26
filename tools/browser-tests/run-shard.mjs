@@ -17,5 +17,10 @@ if(!bin.cases.length){
 }
 const root=fileURLToPath(new URL('../../',import.meta.url)),cli=fileURLToPath(new URL('./node_modules/@playwright/test/cli.js',import.meta.url));
 const args=[cli,'test','--config','tools/browser-tests/playwright.config.mjs','--project',project,'--fully-parallel','--grep',shards.grep(bin.cases),...(extra.length?['--list','--reporter','json']:[])];
+// Two simultaneous full-map command sequences compete for the renderer and
+// video encoder. Keep their entire bin on one worker, with the same cases,
+// trace settings and time limits. Other full bins keep their normal parallelism.
+const longFlows=new Set(['facilities','command-books','order-confirmation-allocation']);
+if(bin.cases.some(row=>longFlows.has(row.id)))args.push('--workers','1');
 const result=spawnSync(process.execPath,args,{cwd:root,env:{...process.env,BROWSER_PROJECT:project,BROWSER_SHARD:String(index)},stdio:'inherit'});
 if(result.error)throw result.error;process.exit(result.status??1);

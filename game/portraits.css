@@ -1,7 +1,7 @@
-/* Native 32×40 pixels use integer scales and the existing NES ink/paper frame. */
+/* Existing 4:5 frames crop a single full-colour painting. */
 .officer-portrait{display:inline-flex;flex-direction:column;align-items:center;gap:6px;flex:none;vertical-align:middle;max-width:100%}
 .portrait-frame{display:block;box-sizing:content-box;width:32px;height:40px;border:2px solid #000;background:#000;overflow:hidden;flex:none}
-.portrait-frame img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+.portrait-frame img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:auto}
 .portrait-placeholder{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font:24px/1 var(--ui);background:var(--paper);color:#000}
 .portrait-source{display:block;max-width:200px;font-size:13px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
 .portrait-detail .portrait-frame{width:128px;height:160px}
@@ -47,7 +47,8 @@
 }
 
 /* Keep the original 4:5 slots. Trim only the sides of square frontier art. */
-body img[src*="/assets/frontier/"],body .dialogue-face img[src*="/assets/frontier/"],
+body img[src*="/assets/court/people/"],body .dialogue-face img[src*="/assets/court/people/"],
+body .portrait-frame img[src*="/assets/court/people/"],body img[src*="/assets/frontier/"],body .dialogue-face img[src*="/assets/frontier/"],
 body .portrait-frame img[src*="/assets/frontier/"]{object-fit:cover;object-position:center;image-rendering:auto}
 body .portrait-frame img[src*="/assets/court/rulers/"]{object-fit:cover;object-position:center;image-rendering:auto}
 
@@ -228,3 +229,7 @@ img[data-face-crop="s910"]{--face-half:45.5%;--face-zoom:1.0989010989}
 img[data-face-crop="s920"]{--face-half:46%;--face-zoom:1.0869565217}
 img[data-face-crop="s930"]{--face-half:46.5%;--face-zoom:1.0752688172}
 img[data-face-crop="s940"]{--face-half:47%;--face-zoom:1.0638297872}
+
+body .portrait-frame .portrait-placeholder,body .civil-staff-placeholder{
+ background:#18322d url("assets/court/attributes.webp") 100% 100%/300% 300% no-repeat
+}

@@ -3,6 +3,12 @@
 (function(root){
  const seasons=['spring','summer','autumn','winter'];
  const season=month=>Math.floor(((month+9)%12)/3);
+ // The overview and its tile window must use the same edition. Legacy
+ // callers without a date still resolve the original autumn pack.
+ function gisDirectory(month){
+  const key=seasons[season(Number(month))];
+  return !month||!key||key==='autumn'?'':key+'/';
+ }
  const version=root?.document?.currentScript?.getAttribute('data-seasons');
  const suffix=/^[a-f0-9]{64}$/i.test(version||'')?'?v='+version:'';
  const gisVersion=root?.document?.currentScript?.getAttribute('data-gis');
@@ -166,8 +172,9 @@
     kind=causes[kind]||kind;
     if((ink[kind]||similar[kind])&&value>0)effects.set(kind,Math.max(effects.get(kind)||0,Math.min(3,value)));
    };
-   const depth=snow?.depth||0,severity=snow?.severity||0;
-   if(depth||severity)add('snow',Math.max(severity,Math.min(3,1+2*depth/(snow.depth_limit||30))));
+   const local=weather?.local_climate?.[id];
+   const depth=local?0:snow?.depth||0,severity=local?local.snow:snow?.severity||0;
+   if(depth||severity)add('snow',Math.max(severity,Math.min(3,1+2*depth/(snow?.depth_limit||30))));
    if(row){
     for(const [kind,n] of Object.entries(row.regional?.hits||{}))add(kind,n);
     for(const cause of row.now?.causes||[])add(cause,row.now.degree||2);
@@ -220,6 +227,7 @@
  function paintShipping(svg,layer){
   const used=new Set(),boats=[];
   for(const reach of svg.querySelectorAll('.river-lane,.coastal-lane')){
+   if(reach.dataset?.iceState==='3')continue;
    const length=reach.getTotalLength();
    if(length<24)continue;
    const {x,y}=reach.getPointAtLength(length*.53);
@@ -233,7 +241,7 @@
    const key=role+'-'+mode,size=vessels[key][1];
    const lead=reach.getPointAtLength(length*.53+1);
    const flip=lead.x<x?-1:1;
-   boats.push(`<use href="#${key}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})" data-vessel-role="${role}"/>`);
+   boats.push(`<use href="#${key}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})" data-vessel-role="${role}" data-shipping-section="${reach.dataset?.waterSection||reach.dataset?.riverReach||''}"/>`);
   }
   layer.innerHTML='<defs>'+Object.keys(vessels).map(craft).join('')+'</defs>'+boats.join('');
  }
@@ -595,10 +603,10 @@
    const transform=depth ? `translate(${x} ${y}) scale(${width} ${height*.35*depth})` : 'scale(0)';
    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
   }
-  // Narrow phones can reach the camera limit before five CSS pixels per
-  // map unit. Keep the full-resolution layer reachable at maximum zoom.
-  const atLimit=svg.dataset.gis&&Number(svg.dataset.zoom)>=24;
-  if(!atLimit&&scale<(svg.dataset.gis?5:3.5)){
+  // Match the displayed percent even on narrow screens. Wide screens may
+  // already need native tiles at a lower zoom to avoid magnifying the overview.
+  const highZoom=svg.dataset.gis&&Math.round(Number(svg.dataset.zoom)*100)>=1200;
+  if(!highZoom&&scale<(svg.dataset.gis?5:3.5)){
    networks.get(svg)?.detail?.(scale);
    tileWindows.delete(layer);
    if(layer.firstChild)layer.replaceChildren();
@@ -612,10 +620,12 @@
   const min=svg.dataset.rim?-2:0;
   const left=Math.max(min,Math.floor(x/w)),right=Math.min(count,Math.ceil((x+width)/w));
   const top=Math.max(min,Math.floor(y/h)),bottom=Math.min(count,Math.ceil((y+height)/h));
+  const directory=svg.dataset.gis?gisDirectory(svg.dataset.mapMonth):'';
   const previous=tileWindows.get(layer);
+  if(previous&&previous.directory!==directory)layer.replaceChildren();
   // Horizon and overlay updates remain live during a pan. A failed image
   // removes its node, so the next frame must reconcile the window again.
-  if(previous&&previous.projection===projection&&previous.count===count&&
+  if(previous&&previous.directory===directory&&previous.projection===projection&&previous.count===count&&
      previous.left===left&&previous.top===top&&previous.right===right&&previous.bottom===bottom&&
      layer.children.length===previous.size){
    networks.get(svg)?.detail?.(scale);
@@ -637,7 +647,7 @@
    for(const [attr,value] of Object.entries({x:u-pad,y:v-pad,width:w+2*pad,height:h+2*pad}))image.setAttribute(attr,value);
    // The overview stays underneath until decoding finishes. Retry a
    // transient miss once, only while this tile belongs to the live view.
-   const url=svg.dataset.gis?asset('426/'+key+'.webp',gisSuffix):asset('detail/'+key+'.webp',detailSuffix);
+   const url=svg.dataset.gis?asset('426/'+directory+key+'.webp',gisSuffix):asset('detail/'+key+'.webp',detailSuffix);
    image.addEventListener('error',()=>{
     if(image.parentNode!==layer)return;
     image.addEventListener('error',()=>image.remove(),{once:true});
@@ -647,7 +657,7 @@
    image.setAttribute('href',url);
    layer.append(image);
   }
-  tileWindows.set(layer,{projection,count,left,right,top,bottom,size:layer.children.length});
+  tileWindows.set(layer,{directory,projection,count,left,right,top,bottom,size:layer.children.length});
   networks.get(svg)?.detail?.(scale);
  }
  // A display preference shared by the chooser and the campaign. It must
@@ -693,7 +703,7 @@
  const localTowns=root?.RegionalArt?.townSymbols()||'';
  const castles=earth+paintings()+localTowns+standards;
  const gisCastles=earth+paintings(true)+localTowns+standards;
- const api={gisSuffix,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,outpostScale,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={paintShipping,gisSuffix,gisDirectory,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,outpostScale,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

@@ -1,0 +1,39 @@
+......F..F...F
+======================================================================
+FAIL: test_actual_infantry_field_siege_and_personal_contact (test_remake_battle_command.BattleCommandTests.test_actual_infantry_field_siege_and_personal_contact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_battle_command.py", line 64, in test_actual_infantry_field_siege_and_personal_contact
+    self.assertEqual(before - enemy['troops'], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 63 != 50
+
+======================================================================
+FAIL: test_forecast_batch_fresh_ratings_and_native_parity (test_remake_battle_command.BattleCommandTests.test_forecast_batch_fresh_ratings_and_native_parity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_battle_command.py", line 150, in test_forecast_batch_fresh_ratings_and_native_parity
+    self.assertLess(scores[0], scores[1])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -58.238095238095234 not less than -58.238095238095234
+
+======================================================================
+FAIL: test_training_two_caps_payment_once_and_recruitment (test_remake_battle_command.BattleCommandTests.test_training_two_caps_payment_once_and_recruitment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_battle_command.py", line 192, in test_training_two_caps_payment_once_and_recruitment
+    self.assertEqual(quotes, [(2,2),(5,5),(6,6)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(5, 5), (5, 5), (5, 5)] != [(2, 2), (5, 5), (6, 6)]
+
+First differing element 0:
+(5, 5)
+(2, 2)
+
+- [(5, 5), (5, 5), (5, 5)]
++ [(2, 2), (5, 5), (6, 6)]
+
+----------------------------------------------------------------------
+Ran 14 tests in 8.046s
+
+FAILED (failures=3)

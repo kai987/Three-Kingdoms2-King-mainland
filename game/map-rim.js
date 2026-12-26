@@ -4,10 +4,14 @@
  const data=root.GameRimData;
  if(!data)return;
  const cameras={
+  indus:{x:-19.5,y:666,zoom:4.8},gujarat:{x:-12,y:816,zoom:11},
+  punjab:{x:0,y:566,zoom:10},
   kushan:{x:-48,y:466,zoom:17},bactria:{x:-125,y:382,zoom:21},
   selenga:{x:890.5,y:-29.4,zoom:13},baikal:{x:956,y:-92,zoom:6}
  };
  const places={
+  indus:['印度河流域','インダス川流域'],gujarat:['古吉拉特 · 卡奇鹽沼','グジャラート・カッチ湿地'],
+  punjab:['旁遮普 · 五河','パンジャーブ・五河'],
   kushan:['貴霜 · 犍陀羅','クシャーナ・ガンダーラ'],bactria:['大夏 · 阿姆河','バクトリア・アム川'],
   selenga:['漠北 · 色楞格','漠北・セレンガ'],baikal:['貝加爾湖','バイカル湖']
  };
@@ -50,6 +54,10 @@
   const {cities,anchors}=root.GameMapGeography;
   const project=root.GameMapExtent.equalArea;
   for(const [id,ll] of Object.entries(chart.sites))cities[id]=project(...ll);
+  // New offshore sites have a dated EQC seat but no legacy equal-area pin.
+  for(const {id,position:[x,y]} of pack.cities||[]){
+   if(!cities[id]&&x>=2000)cities[id]=project(...root.GameMapExtent.inverse([x-2000,y]));
+  }
   // Western longitudes are to the left of the original 2000 namespace.
   for(const row of pack.regional_roads)if(chart.sites[row.from]||chart.sites[row.to]){
    for(const {points} of row.draw)for(const [x,y] of points)if(x<2000){

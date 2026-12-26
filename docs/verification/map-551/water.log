@@ -1,0 +1,13 @@
+41067217 Ganges 8.76 candidate
+41284417 excluded by survey rectangle
+41386179 unnamed 18.6 outside match
+41386700 unnamed 17.69 outside match
+41392598 Mekong 15.91 outside match
+ganges {'originalWet': 0.160301, 'baseWet': 0.160301, 'wet': 0.152564, 'profiles': [], 'cities': 2, 'ports': 0, 'roads': 4, 'lanes': 0, 'addedForLanes': 0, 'overlapTown': 0}
+ganges {'originalWet': 0.160301, 'baseWet': 0.160301, 'wet': 0.155815, 'profiles': [], 'cities': 2, 'ports': 0, 'roads': 4, 'lanes': 0, 'addedForLanes': 0, 'overlapTown': 0}
+ganges {'originalWet': 0.160301, 'baseWet': 0.160301, 'wet': 0.15262, 'profiles': [], 'cities': 2, 'ports': 0, 'roads': 4, 'lanes': 0, 'addedForLanes': 0, 'overlapTown': 0}
+ganges {'originalWet': 0.160301, 'baseWet': 0.160301, 'wet': 0.156054, 'profiles': [], 'cities': 2, 'ports': 0, 'roads': 4, 'lanes': 0, 'addedForLanes': 0, 'overlapTown': 0}
+0 [('4.26', True), ('5.0', False), ('5.48', False), ('对照实验', True)]
+1 [('4.26', False), ('5.48', False)]
+2 [('4.26', False), ('5.48', False)]
+3 [('4.26', False), ('5.48', False)]

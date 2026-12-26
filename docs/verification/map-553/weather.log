@@ -1,0 +1,5 @@
+kabul 3 90 7 9
+pataliputra 7 127 1 11
+yediao 1 126 8 15
+orkhon 7 37 1 14
+71 sites, 23 basins, 1800 intervals, normal/risk checks passed {'snow': 2076, 'frost': 2148, 'cold': 2369, 'drought': 724, 'flood': 2263, 'hail': 361, 'dust': 548, 'typhoon': 562}

@@ -181,14 +181,15 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 raw = WEB.safe_read(ROOT / 'game', name)
                 self.assertEqual(self.backdrop_size(raw), (pixels, pixels))
                 self.assertNotEqual(raw, WEB.safe_read(ROOT / 'game', name.replace('imperial/', '')))
-        self.assertEqual(SERVER.court_ruler_static_assets(), expected)
+        self.assertEqual(SERVER.court_ruler_static_assets(),
+                         {k:v for k,v in expected.items() if '/thumb/' not in k})
         published = WEB.static_allowlist()
         for url, (path, _) in expected.items():
             if '/thumb/' in url:
                 self.assertNotIn(url[1:], published)
             else:
                 self.assertEqual(published[url[1:]], path)
-        self.assertFalse(any(path.startswith(('assets/portraits/thumb/', 'assets/portraits/white/'))
+        self.assertFalse(any(path.startswith(('assets/portraits/', 'assets/civil-staff/'))
                              for path in published))
 
     def test_four_opening_paintings_keep_original_and_offer_uhd(self):
@@ -412,7 +413,9 @@ class WebBuildBoundaries(unittest.TestCase):
     def test_gis_cache_key_tracks_world_tiles_and_forts(self):
         tag = b'  <script src="/map-landscape.js" defer></script>'
         assets = {key: b'test' for key in (*WEB.SEASON_MAPS, 'map-landscape.js')}
-        keys = ['assets/map-426/' + name + '.webp' for name in ('world', 'eqc-0-0', 'normal')]
+        keys = ['assets/map-426/' + name + '.webp' for name in
+                ('world', 'eqc-0-0', 'normal', 'winter/eqc--2--2', 'spring/expanded', 'summer/world')]
+        self.assertTrue(set(keys) <= WEB.static_allowlist().keys())
         assets.update(dict.fromkeys(keys, b'v1'))
         first = WEB.rewrite_html(tag, assets)
         self.assertRegex(first, rb'data-gis="[a-f0-9]{64}"')

@@ -1,5 +1,5 @@
 """Reach engagements. One committed encounter per pair and ten-day turn."""
-from . import regional_hazards
+from . import battle_command, regional_hazards
 
 FORMATIONS=('line','linked','wedge')
 ORDERS=('volley','board','fire','land')
@@ -50,7 +50,7 @@ def resolve(state,pool,route,key,f,guard,strength,defence,support):
     a=exchange(f,guard,weather,support=support)
     b=exchange(guard,f,reverse) if guard else [1,0,2]
     delta=[x-y for x,y in zip(a,b)]
-    won=strength+sum(delta)>defence
+    won = battle_command.wins_at_sea(state, f, guard, strength, defence, sum(delta))
     def damage(ship,enemy,lost,wind):
         hit=27 if lost else 8
         if ship['formation']=='linked':

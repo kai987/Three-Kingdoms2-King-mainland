@@ -38,7 +38,9 @@ def board(g):
 
 class CompanyTests(TestCase):
     def test_crews_on_both_sides_and_breach(self):
-        for mode,amount in [('siege',5),('defence',1)]:
+        # Xiahou Dun holds the home fort with leadership 89. Five points
+        # of engine work / 1.234 consume four gate HP and carry 0.052.
+        for mode,amount in [('siege',4),('defence',1)]:
             game=fresh(mode)
             orders=dict(a0='wait',a1='engineer',a2='engineer')
             initial=board(game)['works']['gate']
@@ -49,6 +51,7 @@ class CompanyTests(TestCase):
                 self.assertEqual(work.call_count,1)
                 row=board(game)
                 self.assertEqual(row['works']['gate'],initial-amount)
+                self.assertEqual(row['works'].get('wear',0),52 if mode=='siege' else 0)
                 self.assertFalse(any(e['actor'] in ('a1','a2') for e in row['events']))
                 if mode=='siege':
                     for _ in range(2):
@@ -71,11 +74,18 @@ class CompanyTests(TestCase):
         game.state.battle['extended']['support'][str(row['actor'])]['stunned']=1
         send(game,'siege_step')
         row=board(game)
-        self.assertEqual(row['works']['capacity']-row['works']['gate'],3)
+        self.assertEqual(row['works']['capacity']-row['works']['gate'],2)
+        self.assertEqual(row['works']['wear'],431)
+        saved = game.export_save()
+        resumed = Campaign(game.catalog)
+        resumed.load_save(saved,0)
+        self.assertEqual(resumed.export_save(),saved)
+        game = resumed
         self.assertEqual(game.state.battle['extended']['support'][str(row['actor'])]['stunned'],0)
         send(game,'siege_orders',piece_orders=orders)
         send(game,'siege_step')
-        self.assertEqual(board(game)['works']['gate'],4)
+        self.assertEqual(board(game)['works']['gate'],6)
+        self.assertEqual(board(game)['works']['wear'],483)
 
     def test_legal_context_and_round_trip(self):
         game=fresh('field')

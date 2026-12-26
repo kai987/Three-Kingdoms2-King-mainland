@@ -1,0 +1,9 @@
+剧本-模式	势力	2026	2027	2028	同向
+191-10-regional	liu_dai	0→4	0	0	否
+191-10-regional	ma_teng	5→0	0	5→0	否
+191-10-regional	tao_qian	0→5	0→5	0	否
+191-10-world	ma_teng	0→5	0	0	否
+191-10-world	yuan_shao	11→17	17→10	7→8	否
+197-07-world	realm_zhangbei	5→0	0	0	否
+197-07-world	zhang_yang	0→5	2	2	否
+198-03-regional	zhang_yang	0→3	0	3	否

@@ -1,14 +1,14 @@
 """Persistent castle soldier encounters with recovered native deployment data.
 
 Original tables and soldier arithmetic are bounded declarative Python; this
-module neither loads a ROM nor runs recovered machine code. Training and guard
+module neither loads a ROM nor runs recovered machine code. Training, leadership and guard
 remain documented remake adjustments after the original contact calculation.
 Formation/order edits and movement previews consume no RNG.
 """
 from functools import lru_cache
 from copy import deepcopy
 from .errors import GameError
-from . import battle_experience, battle_grid, presentation, equipment
+from . import battle_command, battle_experience, battle_grid, presentation, equipment
 from .officers import OFFICER_TROOP_CAP
 
 SCHEMA = 'tk2-siege-v1'
@@ -398,7 +398,12 @@ def _move_toward(battle, row, piece, goal, *, retreat=False):
     raise AssertionError('Reachable layer has no adjacent first step')
 
 
-def _hit(game,state,row,piece,target,*,ranged=False):
+def contact_panels(state, battle, row):
+    return battle_command.panels(state, battle, [_main(battle, row, s) for s in SIDES],
+                                 fort=row.get('fort'))
+
+
+def _hit(game,state,row,piece,target,*,ranged=False,panels=None):
     battle=state.battle;actor=_main(battle,row,piece['side']);victim=_main(battle,row,target['side'])
     previous_troops = victim['troops']
     if row.get('attack_bases')is None:
@@ -409,14 +414,21 @@ def _hit(game,state,row,piece,target,*,ranged=False):
     size=_squad_size(row,piece['side'])
     count=(piece['health'] if piece['kind']=='general'
            else (piece['troops']*NATIVE_SQUAD_SIZE+size-1)//size)
-    loss=soldier_damage(row['attack_bases'][piece['side']],count,piece['kind'],target['kind'],weapon,armor,ranged)
+    base = row['attack_bases'][piece['side']]
+    if piece['kind'] != 'general' and target['kind'] != 'general':
+        # Keep the two original shared rolls, including mid-contact saves.
+        # The general still fights personally with the original martial base.
+        roll = max(0, min(8, attack_base(actor['martial'], 0) - base))
+        base = attack_base(battle_command.REGULAR, roll)
+    loss=soldier_damage(base,count,piece['kind'],target['kind'],weapon,armor,ranged)
     if piece['kind']!='general' and target['kind']!='general':
         loss=loss*size//NATIVE_SQUAD_SIZE
     # The city training rule predates this soldier reconstruction. Preserve it
     # explicitly after original arithmetic; it is not a native coefficient.
     support=battle['extended']['support'][str(victim['id'])]
     training=battle['extended']['support'][str(actor['id'])].get('morale',70)
-    loss=loss*max(80,min(110,100+(training-70)//3))//100
+    spirit = battle['extended']['support'][str(actor['id'])].get('garrison_spirit', 100)
+    loss = loss * max(80, min(110, 100 + (training-70)//3)) * spirit // 10000
     if 'ground' in row:
         from . import battle_survey
         ground,naval=row['ground'][piece['side']]
@@ -429,6 +441,10 @@ def _hit(game,state,row,piece,target,*,ranged=False):
             if w['defence']=='sally' and not ranged:rate+=15
         loss=loss*rate//100
         loss=_stance_damage(row,piece,target,loss,ranged)
+    if target['kind'] != 'general':
+        if panels is None:
+            panels = contact_panels(state, battle, row)
+        loss = battle_command.losses(loss, (panels[actor['id']], panels[victim['id']]))
     if support['guard']:loss//=2;support['guard']-=1
     before=target['health']if target['kind']=='general'else target['troops']
     loss=min(before,loss)
@@ -515,6 +531,7 @@ def _step_turn(game,state,row):
     if 'works' in row:
         from . import battle_works
         crews=battle_works.advance(state,battle,row,stunned)
+    panels = contact_panels(state, battle, row)
     for kind in KINDS:
         by_side={side:[p for p in row['units']if p['side']==side and p['kind']==kind]for side in SIDES}
         for index in range(max(len(p)for p in by_side.values())):
@@ -546,7 +563,7 @@ def _step_turn(game,state,row):
                         target=_ray_target(row,piece,enemies,reach)
                     if target is not None and order!='surround':
                         if kind=='general'and target['kind']=='general'and _duel(game,state,row):return
-                        _hit(game,state,row,piece,target,ranged=kind=='archer'and _distance(piece,target)>1)
+                        _hit(game,state,row,piece,target,panels=panels,ranged=kind=='archer'and _distance(piece,target)>1)
                     elif order not in ('wait','brace','volley'):
                         # Manual42: advance toward the enemy commander and
                         # attack troops met along the way. Chasing a closer

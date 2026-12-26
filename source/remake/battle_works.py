@@ -1,5 +1,5 @@
 """Fort assaults use the encounter clock, existing grain and real wall damage."""
-from . import battle_supply, seismic_damage
+from . import battle_command, battle_supply, seismic_damage
 
 ASSAULTS=('ram','ladder','stone','parley')
 DEFENCES=('hold','sally')
@@ -25,7 +25,9 @@ def validate(game,state,battle,row):
     initialize(game,state,battle,sample)
     default=sample['works']
     w=row.get('works')
-    if (not isinstance(w,dict) or set(w)!=set(default) or
+    if (not isinstance(w,dict) or set(w)-{'wear'}!=set(default) or
+            type(w.get('wear', 0)) is not int or not 0 <= w.get('wear', 0) < 1000 or
+            (w.get('wear', 0) and (w['opened'] or w['fort'] != 'defenders')) or
             any(type(w[k]) is not type(v) for k,v in default.items()) or
             any(w[k]!=default[k] for k in ('grade','moat','capacity','fort')) or
             not 0<=w['gate']<=w['capacity'] or w['engine'] not in ASSAULTS or
@@ -77,9 +79,17 @@ def advance(state,battle,row,stunned=()):
                 boost[team]+=1
         if crews:
             power=max(1,power+boost[enemy]-boost[side])
+        if side == 'defenders':
+            # Accumulate sub-point wear. Even a one-point engineer attack
+            # eventually opens a reinforced gate. Siege-engine force is unchanged.
+            resist = battle_command.resistance(state, battle['target'])
+            wear = w.get('wear', 0) + (power * 1000000 + resist // 2) // resist
+            power, w['wear'] = divmod(wear, 1000)
+        if crews:
             battle['log'].append(f"助攻 {boost[enemy]} 隊 · 加固 {boost[side]} 隊 · 城門損失 {min(power,w['gate'])}。")
         w['gate']=max(0,w['gate']-power)
     if not w['gate']:
+        w.pop('wear', None)
         w['opened']=True
         # Crews spend this round on the gate, then rejoin the line.
         if crews:

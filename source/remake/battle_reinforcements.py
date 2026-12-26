@@ -166,7 +166,7 @@ def _march_days(game,state,leg):
 
 def _profile(game,state,leg):
     quote=game._quote([leg['from'],leg['to']],[leg])
-    parts=winter_travel.plan(game,quote)
+    parts=winter_travel.plan(game,quote,state)
     region=game.catalog.climate.cities[leg['to']]['climate_region_id']
     position=0
     meals=[]
@@ -188,7 +188,7 @@ def _route_provisions(game,state,leg):
     if winter_weather.stage(state)>=2:
         outgoing=sum(weight for _,weight in _profile(game,state,leg)['meals'])
         quote=game._quote([leg['from'],leg['to']],[leg])
-        back=winter_travel.return_weight(state,winter_travel.reverse_parts(winter_travel.plan(game,quote)),
+        back=winter_travel.return_weight(state,winter_travel.reverse_parts(winter_travel.plan(game,quote,state)),
             game.catalog.climate.cities[leg['from']]['climate_region_id'])
     return dict(outbound=outgoing,returning=back,
                 denominator=march_supply.denominator()*logistics_rules.RATION_SCALE,
@@ -454,11 +454,11 @@ def advance_returns(game, state):
         del state.extension[RETURNS]
 
 
-def _return_parts(game,row):
+def _return_parts(game,row,state):
     raw=game.catalog.climate.routes[row['route']]
     leg=evaluate_leg(game.catalog.data,raw,row['source'],row['target'],row['rations']['month'])
     quote=game._quote([row['source'],row['target']],[leg])
-    return winter_travel.reverse_parts(winter_travel.plan(game,quote),row['winter']['limit'])
+    return winter_travel.reverse_parts(winter_travel.plan(game,quote,state),row['winter']['limit'])
 
 
 def advance_returns_day(game,state,tick):
@@ -467,7 +467,7 @@ def advance_returns_day(game,state,tick):
         if winter is None or winter['work']>=winter['limit']:
             continue
         region=game.catalog.climate.cities[row['source']]['climate_region_id']
-        today=winter_travel.day(state,_return_parts(game,row),winter['work'],rest_region=region,on_leg=True)
+        today=winter_travel.day(state,_return_parts(game,row,state),winter['work'],rest_region=region,on_leg=True)
         winter['work']+=today.moved
         winter['weights'].append([today.moved,today.ration])
         winter['blocked']=today.blocked
@@ -662,7 +662,7 @@ def validate_returns(game, state):
                             or type(entry[1]) is not int or not logistics_rules.RATION_SCALE<=entry[1]<=winter_travel.MAX_RATION_WEIGHT
                             for entry in winter['weights'])
                         or winter['work']!=sum(entry[0] for entry in winter['weights'])
-                        or winter['blocked'] is not None and winter['blocked'] not in game.catalog.climate.frozen_reaches
+                        or winter['blocked'] is not None and winter['blocked'] not in game.catalog.climate.winter_waters
                         or row['remaining']!=logistics_rules.ceil_div(winter['limit']-winter['work'],winter_travel.QUANTA)
                         or not route_allowed(game.catalog.data,raw,row['target'],row['source'])):
                     raise ValueError('Winter reinforcement return progress')

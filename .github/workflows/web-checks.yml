@@ -590,6 +590,8 @@ jobs:
             /tools/browser-tests/
             /tools/ci/
             /source/
+            /docs/verification/map-547/review.tsv
+            /docs/verification/map-547-b/values.tsv
             /game/config/
             /game/data/
             /game/assets/map-presentation.json
@@ -803,6 +805,8 @@ jobs:
             /tools/browser-tests/
             /tools/ci/
             /source/
+            /docs/verification/map-547/review.tsv
+            /docs/verification/map-547-b/values.tsv
             /game/config/
             /game/data/
             /game/assets/map-presentation.json

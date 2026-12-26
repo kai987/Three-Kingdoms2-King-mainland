@@ -206,7 +206,7 @@ class CampaignSession:
             if historical_disasters.ledger(state) is not None:
                 result['catalog']['map_chronicle'] = historical_disasters.view(state)
             if regional_hazards.pool(state):
-                result['catalog']['map_regional'] = regional_hazards.view(state)
+                result['catalog']['map_regional'] = regional_hazards.view(state,self.game)
             if seismic_field.enabled(state):
                 result['catalog']['map_field'] = seismic_field.view(self.game, state)
             if state.extension.get(road_disasters.POOL, {}).get('version') in road_disasters.BELT_VERSIONS:
@@ -598,9 +598,12 @@ class CampaignSession:
             if digest==survey_march.identity(catalog.sha256):
                 catalog=self.surveyed_catalog(catalog)
             elif not full and self._world_pack and digest!=base.sha256:
-                for legacy in (6,5,4,3,2,True):
-                    if save.get('catalog_sha256')==world_campaign.identity(base.sha256,legacy):
+                for legacy in (7,6,5,4,3,2,True):
+                    original=world_campaign.identity(base.sha256,legacy)
+                    if digest==original or (legacy==7 and digest==survey_march.identity(original)):
                         catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)
+                        if digest!=original:
+                            catalog=self.surveyed_catalog(catalog)
                         break
             candidate=Campaign(catalog, record_journal=self.record_journal)
             candidate.revision=self.revision

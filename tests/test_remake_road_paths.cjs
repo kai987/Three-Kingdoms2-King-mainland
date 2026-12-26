@@ -44,7 +44,7 @@ const part=(points,mode='land',skip=false)=>({points,mode,skip}),draws={
  region:{from:'a',to:'b',draw:[part([[11,11],[50,50]],'land',true),part([[50,50],[91,91]])]}
 };
 function renderCalls(start,end,extra){
- const calls=[],ctx={preview:null,chart:null,docks:null,hazardous:true,activeIds:new Set(['a','b']),date:{year:217,month:7},
+ const calls=[],ctx={preview:null,chart:null,survey:null,docks:null,hazardous:true,activeIds:new Set(['a','b']),date:{year:217,month:7},
   view:{catalog:{world:{},map_presentation:{expansion_connections:[],added_land_roads:[]},sea_routes:[],regional_roads:[]}},
   firstAccess:p=>!p.skip,escapeHtml:String,smoothMapPath:()=> 'SEA',
   landMapPath:(points,options)=>{calls.push({points,options});return 'LAND';},...extra};

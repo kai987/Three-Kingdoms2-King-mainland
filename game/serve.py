@@ -283,10 +283,10 @@ def court_ruler_static_assets():
     assets = {'/court-rulers.js': ('court-rulers.js', 'text/javascript; charset=utf-8')}
     registry = (HERE / 'court-rulers.js').read_text(encoding='utf-8')
     for key in re.findall(r'^  "((?:san14-candidate-[0-9]{4}|historical-[a-z-]+|world-[a-z_]+-chief))":', registry, re.M):
-        tiers = ('', 'thumb/')
+        tiers = ('',)
         if key in ('san14-candidate-0521', 'san14-candidate-0952',
                    'san14-candidate-0553', 'san14-candidate-0032'):
-            tiers += ('imperial/', 'imperial/thumb/')
+            tiers += ('imperial/',)
         for tier in tiers:
             path = f'assets/court/rulers/{tier}{key}.webp'
             if (HERE / path).is_file() and not (HERE / path).is_symlink():
@@ -474,7 +474,11 @@ def map_detail_static_assets():
     files = (f'assets/map-detail/{projection}-{x}-{y}.webp'
              for projection, count in [('eqc', 6), ('laea', 4)]
              for x in range(count) for y in range(count))
-    files = chain(files, (f'assets/map-426/{key}.webp' for key in charts))
+    # Keep fall at its original URLs. Only background art has seasonal editions.
+    seasonal = ('world', 'expanded', *(key for key in charts if key.startswith('eqc-')))
+    files = chain(files, (f'assets/map-426/{key}.webp' for key in charts),
+                  (f'assets/map-426/{season}/{key}.webp'
+                   for season in ('spring', 'summer', 'winter') for key in seasonal))
     return {'/' + name: (name, 'image/webp') for name in files}
 
 
@@ -542,6 +546,20 @@ class GameHTTPServer(ThreadingHTTPServer):
         super().server_close()
 
 
+def painted_portrait_static_assets():
+    """Identical allowlist for local play and the published campaign."""
+    static = {'/portraits.js': ('portraits.js', 'text/javascript; charset=utf-8'),
+              '/portraits.css': ('portraits.css', 'text/css; charset=utf-8'),
+              '/assets/court/attributes.webp': ('assets/court/attributes.webp', 'image/webp')}
+    keys = [f'clerk-{n:02}' for n in range(1, 11)]
+    keys.extend('clerk messenger merchant doctor teacher recruit soldier steward attendant ruler'.split())
+    for key in keys:
+        path = f'assets/court/people/{key}.webp'
+        static['/' + path] = (path, 'image/webp')
+    return static
+
+
+# Only used by the offline provenance checks for the archived pixel artwork.
 def portrait_static_assets(here=HERE):
     """Register exact presentation URLs, never a browsable asset directory.
 
@@ -609,7 +627,7 @@ def frontier_portrait_static_assets(here=HERE):
     result = {}
     for target in sorted(folder.glob('*.webp')):
         if (target.is_symlink() or not target.is_file() or not re.fullmatch(
-                r'(?:local-[a-z_]{2,24}-[1-5]|world-[a-z_]{2,24}-(?:chief|guard)|north-(?:goguryeo|wuhuan)-[a-z-]{3,20})\.webp', target.name)):
+                r'(?:local-[a-z_]{2,24}-[1-5]|world-zhouhu-(?:chief|guard))\.webp', target.name)):
             continue
         path = target.relative_to(root).as_posix()
         result['/'+path] = (path, 'image/webp')
@@ -662,7 +680,7 @@ def static_file_bytes(here, name):
         target.resolve().relative_to(root)
     except ValueError:
         raise FileNotFoundError(name) from None
-    for directory in ('assets/portraits', 'assets/battle-original', 'assets/battle-enhanced', 'assets/civil-staff', 'assets/original-ui', 'assets/equipment-icons'):
+    for directory in ('assets/court/people', 'assets/portraits', 'assets/battle-original', 'assets/battle-enhanced', 'assets/civil-staff', 'assets/original-ui', 'assets/equipment-icons'):
         if name.startswith(directory + '/') and (target.is_symlink() or target.parent.is_symlink() or
                                                   (root / directory).is_symlink() or
                                                   (root / 'assets').is_symlink()):
@@ -1093,6 +1111,13 @@ def main():
               '/map-rim-districts.js': ('map-rim-districts.js', 'text/javascript; charset=utf-8'),
               '/map-rim-data.js': ('map-rim-data.js', 'text/javascript; charset=utf-8'),
               '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
+              '/map-ice-surfaces.js': ('map-ice-surfaces.js', 'text/javascript; charset=utf-8'),
+              '/map-survey.js': ('map-survey.js', 'text/javascript; charset=utf-8'),
+              '/map-zhouhu.js': ('map-zhouhu.js', 'text/javascript; charset=utf-8'),
+              '/map-storms.js': ('map-storms.js', 'text/javascript; charset=utf-8'),
+              '/map-border-curves.js': ('map-border-curves.js', 'text/javascript; charset=utf-8'),
+              '/map-survey-view.js': ('map-survey-view.js', 'text/javascript; charset=utf-8'),
+              '/map-ice.js': ('map-ice.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),
               '/map-gis-data.js': ('map-gis-data.js', 'text/javascript; charset=utf-8'),
               '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),
@@ -1197,9 +1222,6 @@ def main():
               '/battle-scene.css': ('battle-scene.css', 'text/css; charset=utf-8'),
               '/duel-appearance.js': ('duel-appearance.js', 'text/javascript; charset=utf-8'),
               '/config/duel-appearances.json': ('config/duel-appearances.json', 'application/json; charset=utf-8'),
-              '/assets/civil-staff/clerk-1.png': ('assets/civil-staff/clerk-1.png', 'image/png'),
-              '/assets/civil-staff/clerk-2.png': ('assets/civil-staff/clerk-2.png', 'image/png'),
-              '/assets/civil-staff/clerk-3.png': ('assets/civil-staff/clerk-3.png', 'image/png'),
               '/route-options.js': ('route-options.js', 'text/javascript; charset=utf-8'),
               '/assets/audio/index.json': ('assets/audio/index.json', 'application/json; charset=utf-8'),
               '/assets/audio/effects.json': ('assets/audio/effects.json', 'application/json; charset=utf-8'),
@@ -1258,13 +1280,18 @@ def main():
               '/assets/court-kai.woff': ('assets/court-kai.woff', 'font/woff'),
               '/assets/court-inscription.woff': ('assets/court-inscription.woff', 'font/woff'),
               '/assets/court-inscription-text.woff2': ('assets/court-inscription-text.woff2', 'font/woff2'),
+              '/assets/storm-bands.webp': ('assets/storm-bands.webp', 'image/webp'),
+              '/assets/storm-cirrus.webp': ('assets/storm-cirrus.webp', 'image/webp'),
+              '/assets/shipporimincho-600.woff2': ('assets/shipporimincho-600.woff2', 'font/woff2'),
+              '/assets/notoserifjp-500.woff2': ('assets/notoserifjp-500.woff2', 'font/woff2'),
+              '/assets/shipporimincho-OFL.txt': ('assets/shipporimincho-OFL.txt', 'text/plain; charset=utf-8'),
+              '/assets/notoserifjp-OFL.txt': ('assets/notoserifjp-OFL.txt', 'text/plain; charset=utf-8'),
               '/assets/court-brush-jp.woff2': ('assets/court-brush-jp.woff2', 'font/woff2'),
               '/assets/court-reading.woff2': ('assets/court-reading.woff2', 'font/woff2'),
               '/assets/court-miu.woff': ('assets/court-miu.woff', 'font/woff'),
               '/assets/unifont.woff': ('assets/unifont.woff', 'font/woff')}
     static.update(regional_art_static_assets())
-    static.update(portrait_static_assets())
-    static.update(civil_portrait_static_assets())
+    static.update(painted_portrait_static_assets())
     static.update(frontier_portrait_static_assets())
     static.update(audio_effect_static_assets())
     static.update(original_ui_static_assets())

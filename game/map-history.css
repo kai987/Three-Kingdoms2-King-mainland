@@ -78,10 +78,13 @@
 #canal-book h2,#canal-book h3{margin:0;color:#ffe1a1;font-size:22px;letter-spacing:.05em}
 #canal-book button{font:inherit;cursor:pointer;background:none;color:inherit;border:none}
 #canal-book header button{margin-left:auto;padding:4px 12px;border:1px solid #a58a52;border-radius:4px}
-.canal-pages{display:grid;grid-template-columns:205px 1fr;min-height:0}
+.canal-pages{display:grid;grid-template-columns:215px minmax(0,1fr);min-height:0}
 #canal-book nav,#canal-book article{overflow:auto;overscroll-behavior:contain}
 #canal-book nav{display:flex;flex-direction:column;gap:1px;background:#0e211e;padding:6px}
-#canal-book nav button{text-align:left;padding:8px 16px;white-space:nowrap;line-height:1.5;border-radius:3px}
+#canal-book nav button[data-work]{
+ display:block;flex:none;height:auto;min-height:max-content;white-space:normal;overflow-wrap:anywhere;
+ text-align:left;padding:10px 16px;line-height:1.45;border-radius:3px
+}
 #canal-book small{display:block;font:12px/1.6 var(--ui);color:#c7b990}
 #canal-book button:hover{background:#29483d}
 #canal-book [aria-current=true]{background:#ecd097;color:#302614;font-weight:700}
@@ -102,7 +105,8 @@
  #canal-book h2{font-size:18px}
  #canal-book section{padding:14px}
  .canal-pages{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);min-width:0}
- #canal-book nav{flex-direction:row}
+ #canal-book nav{flex-direction:row;align-items:stretch}
+ #canal-book nav button[data-work]{white-space:nowrap;padding:8px 12px}
 }
 
 .embassy-lines path{

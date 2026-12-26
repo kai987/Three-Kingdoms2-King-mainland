@@ -1,0 +1,99 @@
+/* The survey stores each interface once in 1/32 world units. Signed arc
+ * references orient both adjacent fills. Never fit a faction outline separately. */
+'use strict';
+(function(root){
+ // One additive edition for the survey and runtime. Older campaigns still
+ // filter by their own active cities, routes and owners.
+ function registerIsland(data,atlas,island){
+  if(!island||!data||!atlas||data.ports[island.port])return;
+  const {site,port,pier,access,path,trip,arc,area,runs}=island;
+  const ring=atlas.arcs.push(arc);
+  const shape=atlas.shapes.push([[[ring]],area,runs])-1;
+  const road=data.roads.push(access)-1;
+  data.ports[port]=pier;
+  data.paths[trip.id]=path;
+  data.voyages.push(trip);
+  for(const [epoch,entry] of Object.entries(data.dates)){
+   entry.sites.zhouhu=[...site,{...entry.sites.gaya[3],normal:[0,0,.62]}];
+   entry.roads.push(road);
+   atlas.dates[epoch].zhouhu=shape;
+  }
+ }
+ registerIsland(root.GameGISData,root.GameMapSurvey,root.GameZhouhu);
+
+ // The signed survey arc is the unit of reuse. Keep the original polyline
+ // for input. Only its visible stroke and the two adjoining fills use cubics.
+ const pathsByArc=new WeakMap();
+ function arcPaths(coords,controls){
+  const known=pathsByArc.get(coords);
+  if(known&&known.controls===controls)return known;
+  function pair(v,i,scale){return v[i]/scale+' '+v[i+1]/scale;}
+  const line=[];
+  for(let i=0;i<coords.length;i+=2)line.push(pair(coords,i,32));
+  const knots=[];
+  if(controls&&controls.length%6===2&&pair(controls,0,64)===line[0]&&
+     pair(controls,controls.length-2,64)===line.at(-1)){
+   for(let i=0;i<controls.length;i+=2)knots.push(pair(controls,i,64));
+  }
+  function side(){
+   const hit='L'+line.slice(1).join('L');
+   return {start:'M'+line[0],hit,draw:knots.length?'C'+knots.slice(1).join(' '):hit};
+  }
+  const forward=side();
+  line.reverse();knots.reverse();
+  const entry={controls,forward,backward:side()};
+  pathsByArc.set(coords,entry);
+  return entry;
+ }
+
+ function districts(data,epoch,ids,curves=data===root.GameMapSurvey?root.GameBorderCurves:null){
+  const edition=data.dates[epoch];
+  if(!edition||ids.length!==Object.keys(edition).length||!ids.every(id=>edition[id]!=null))return null;
+  const areas=new Map(),paths=[],hitPaths=[],edges=[],outer=[],sides=new Map();
+  const grid={ox:-312,oy:-300,width:1092,height:1050,step:2};
+  const zones=new Uint16Array(grid.width*grid.height);
+  grid.costs=new Uint8Array(zones.length).fill(1);
+  for(const [a,b] of data.wet)grid.costs.fill(3,a,b);
+  ids.forEach((id,i)=>{
+   const [rings,area,runs]=data.shapes[edition[id]];
+   let path='',hit='';
+   for(const ring of rings){
+    for(const [j,ref] of ring.entries()){
+     const key=Math.abs(ref);
+     let arc=sides.get(key);
+     if(!arc){
+      arc={a:i,b:ids.length,paths:arcPaths(data.arcs[key-1],curves?.[key])};
+      sides.set(key,arc);
+     }else arc.b=i;
+     const side=ref<0?arc.paths.backward:arc.paths.forward;
+     if(!j){path+=side.start;hit+=side.start;}
+     path+=side.draw;hit+=side.hit;
+    }
+    path+='Z';hit+='Z';
+   }
+   paths.push(path);hitPaths.push(hit);
+   areas.set(id,area);
+   for(const [a,b] of runs)zones.fill(i+1,a,b);
+  });
+  for(const {a,b,paths:{forward}} of sides.values()){
+   (b===ids.length?outer:edges).push({a,b,d:forward.start+forward.draw});
+  }
+  return {areas,grid,zones,paths,edges,outer,hitPaths:curves?hitPaths:undefined};
+ }
+
+ // Split only the visible stroke. Route access, ice and voyage length are
+ // indexed by the unchanged section id, regardless of travel direction.
+ function reaches(data,key,mode,points,rev=false){
+  const cut=data?.mouths[key];
+  let parts;
+  if(!cut)parts=[[mode,points]];
+  else if(cut.length===1)parts=[['river',points]];
+  else{
+   const [end,i,x,y]=cut,gate=[x,y];
+   parts=[[end?mode:'river',[...points.slice(0,i),gate]],
+          [end?'river':mode,[gate,...points.slice(i)]]];
+  }
+  return rev?parts.reverse().map(([kind,p])=>[kind,p.slice().reverse()]):parts;
+ }
+ root.GameSurveyView={districts,reaches};
+})(globalThis);

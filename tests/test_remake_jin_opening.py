@@ -115,7 +115,8 @@ class JinOpening(unittest.TestCase):
                 session = CampaignSession([CATALOG],record_journal=False)
                 session.command('new', dict(faction=side, full_world=True, seed=2026), 0)
                 game = session.game
-                self.assertEqual(len(game.state.cities.keys() - RIM), 213)
+                self.assertEqual(len(game.state.cities.keys() - RIM - {'zhouhu'}), 213)
+                self.assertEqual(game.state.cities['zhouhu'].owner, 'realm_zhouhu')
                 self.assertEqual(len(RIM), 14)
                 self.assertTrue(RIM <= game.state.cities.keys())
                 self.assertFalse(arc.view(game,game.state))

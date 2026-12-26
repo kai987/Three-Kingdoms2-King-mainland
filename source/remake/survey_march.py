@@ -7,7 +7,7 @@ from copy import copy
 from hashlib import sha256
 from math import ceil
 
-from . import plateau_march
+from . import plateau_march, zhouhu
 from .survey_march_data import BASE, DATED, VERSION
 
 
@@ -79,9 +79,12 @@ def apply(base):
         key = original['id']
         if key in updated:
             return updated[key]
-        if key not in BASE:
+        if key == 'gaya:zhouhu:sea':
+            access, water = zhouhu.MEASURED
+        elif key in BASE:
+            access, water = dated.get(key, BASE[key])
+        else:
             return original
-        access, water = dated.get(key, BASE[key])
         road = original.copy()
         updated[key] = road
         if 'transit_variants' in road:

@@ -9,6 +9,7 @@ no server, player session, campaign source or save file is modified.
 from __future__ import annotations
 
 import argparse
+import csv
 from collections import Counter
 import hashlib
 import json
@@ -107,6 +108,26 @@ def relationship_expectation(policy, ruler_id, person_id, year, baseline):
         kind=item['kind'], blocked=False, floor=item['floor'])
 
 
+def reviewed_virtues(abilities):
+    """Cross-check the accepted decisions independently of the runtime table."""
+    changes = {}
+    for group, name in (('A', 'map-547/review.tsv'), ('B', 'map-547-b/values.tsv')):
+        with (ROOT / 'docs/verification' / name).open(encoding='utf-8', newline='') as source:
+            rows = csv.reader(source, delimiter='\t')
+            next(rows)
+            for row in rows:
+                if not row[0].startswith(group):
+                    continue
+                pid = row[1]
+                old, new = (int(row[i].split()[4]) for i in (3, 5))
+                if old != new:
+                    check(pid not in changes and old == abilities[pid]['charisma'] and 1 <= new <= 99,
+                          'Review did not match retained charisma: ' + pid)
+                    changes[pid] = new
+    check(len(changes) == 13, 'Unexpected charisma review coverage')
+    return changes
+
+
 def audit():
     index_path = ROOT / 'game/data/campaigns/index.json'
     index = read(index_path)
@@ -127,6 +148,7 @@ def audit():
           and not (original_abilities.keys() & dlc_abilities.keys()),
           'Unexpected SAN14 base or supplemental DLC coverage')
     abilities = original_abilities | dlc_abilities
+    virtues = reviewed_virtues(abilities)
     check(len(index['catalogs']) == 29, 'Expected 29 current scenarios')
     check(len(people) == 1083 and len(sources) == 224
           and set(abilities) <= set(people) and set(sources) <= set(people),
@@ -267,7 +289,8 @@ def audit():
             check(officer.faction_id == faction, scenario_id + ': officer ownership changed: ' + pid)
             check(officer.health == expected_health and officer.loyalty == expected_loyalty,
                   scenario_id + ': independent runtime health/loyalty mismatch: ' + pid)
-            check(officer.profile.virtue == (min(99, abilities[pid]['charisma']) if pid in abilities else 60),
+            base_virtue = min(99, abilities[pid]['charisma']) if pid in abilities else 60
+            check(officer.profile.virtue == virtues.get(pid, base_virtue),
                   scenario_id + ': runtime virtue mismatch: ' + pid)
             if row is None:
                 check(state.extension['free_locations'][str(ident)] == city,
@@ -353,11 +376,12 @@ def audit():
         methodology='Fresh normal-difficulty game in every catalog. Expected health/loyalty are independently '
                     'derived from the pinned cnblogs reference, explicit faction context and a separate exact-person '
                     'dated relationship-policy oracle with exception precedence and non-stacking floors; virtue is checked '
-                    'against retained SAN14 numerical facts. Every city preview is compared with runtime state '
+                    'against retained SAN14 facts at import and the 13 reviewed charisma changes in play. Every city preview is compared with runtime state '
                     'without RNG/save mutation, then the complete save is loaded into a fresh same-version campaign.',
         scope='Opening verification only, not historical certification of existing placements or a migration of older saves. '
               'Changed-person lists contain initial health/loyalty changes only; full virtue changes are in officer-stat-changes-v1.json.',
         references=dict(people='game/config/campaigns/people.json',
+            virtue_reviews=['docs/verification/map-547/review.tsv', 'docs/verification/map-547-b/values.tsv'],
             cnblogs='game/config/references/cnblogs-officer-stats.json',
             cnblogs_archive_sha256=reference['source']['archive_sha256'],
             cnblogs_factual_records_sha256=reference['source']['factual_records_sha256'],

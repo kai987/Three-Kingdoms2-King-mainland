@@ -47,7 +47,7 @@ async function consumeEvents(page,base,label,scenes){
    await expect(portraits).toHaveCount(new Set(records.flatMap(row=>row.person_ids)).size);
    await expect.poll(()=>portraits.evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>0))).toBe(true);
    const source=await portraits.evaluateAll(images=>images.map(image=>image.getAttribute('src')));
-   assert(source.every(url=>url.includes('/assets/portraits/')),'Use the real portrait manifest and assets');
+   assert(source.every(url=>/\/assets\/(?:court\/rulers|officers|frontier)\//.test(url)),'Use the real portrait manifest and assets');
    const bounds=await modal.boundingBox(),viewport=page.viewportSize();
    assert(bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<=viewport.width+1&&bounds.y+bounds.height<=viewport.height+1,'Event dialog stays inside the viewport');
    const file=label+'-'+record.kind+'-'+record.id;

@@ -15,7 +15,7 @@ import re
 from threading import RLock
 from types import SimpleNamespace
 
-from . import seismic_field
+from . import battle_command, seismic_field
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
@@ -222,7 +222,7 @@ class Catalog:
             assert ident not in self.by_id and person.person_id not in self.definitions
             self.by_id[ident] = row
             self.definitions[person.person_id] = person
-            self.profiles[ident] = OfficerProfile.from_catalog(row['profile'])
+            self.profiles[ident] = OfficerProfile.from_catalog(row['profile'], person_id=person.person_id)
             appearance_values(self.profiles[ident], row.get('initialization'))
         self.ids = {row['person_id']: ident for ident, row in self.by_id.items()}
         self.factions = {f['id']: f for f in self.data['factions']}
@@ -1017,11 +1017,14 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         if 'altitude' in state.extension.get('travel',{}):
             from .plateau_march import impairment
             effective = effective*(100-impairment(state,attacker['id']))//100
-        base = effective * (attacker['martial'] + 40) * self.catalog.data['rules']['battle_damage_percent'] * spread
-        amount=max(1,base//((defender['martial']+80)*10000))
+        base = effective * 3 * self.catalog.data['rules']['battle_damage_percent'] * spread
+        amount = max(1, base // 40000)
         support=(state.battle or {}).get('extended',{}).get('support',{}).get(str(attacker['id']),{})
         factor=max(80,min(110,100+(support.get('morale',70)-70)//3))
-        return min(defender['troops'],max(1,amount*factor*support.get('garrison_spirit',100)//10000))
+        trained = max(1, amount * factor * support.get('garrison_spirit', 100) // 10000)
+        panels = battle_command.panels(state, state.battle, (attacker, defender))
+        command = panels[attacker['id']], panels[defender['id']]
+        return min(defender['troops'], max(1, battle_command.losses(trained, command)))
 
     def _attack(self, state, payload):
         return self._expanded_attack(state, payload)
@@ -1286,6 +1289,43 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise ValueError('Unexpected frontier price in predecessor')
                     snapshots[key] = [markets[key]['stock'], markets[key]['monthly_supply']]
 
+    def _restore_profile(self, state, ident, saved, upgrades):
+        """Accept only a current profile or an exact predecessor with its own study."""
+        if not is_generated_ref(ident):
+            base = self.catalog.profiles[ident]
+            if base.reviewed and 'review_547' not in saved['basis']:
+                raw = self.catalog.by_id[ident]['profile']
+                prior = OfficerProfile.from_catalog(raw)
+                learned = facilities.learned_profile(state, ident, prior)
+                if saved != asdict(learned):
+                    # Some reviewed officers also predate the removal of the
+                    # 99-point cap. Accept only that exact signed profile.
+                    prior = OfficerProfile(**raw)
+                    learned = facilities.learned_profile(state, ident, prior)
+                    if saved != asdict(learned):
+                        raise ValueError('officer identity/profile')
+                # Validate against the old base before clipping earned points.
+                study = state.extension.get('facilities', {}).get('study', {})
+                key = str(ident)
+                if key in study:
+                    cap = facilities.RULES['study_cap']
+                    if prior.intellect >= 80 or type(study[key]) is not int or not 1 <= study[key] <= cap-prior.intellect:
+                        raise ValueError('prior study')
+                    study[key] = min(study[key], cap-base.intellect)
+                upgrades[ident] = self.person_profile(state, ident)
+                return learned
+        expected = self.person_profile(state, ident)
+        if saved == asdict(expected):
+            return expected
+        if is_generated_ref(ident) or self.catalog.profiles[ident].reviewed:
+            raise ValueError('officer identity/profile')
+        # v1's 99-point cap predates the independent ability review.
+        prior = facilities.learned_profile(state, ident, OfficerProfile(**self.catalog.by_id[ident]['profile']))
+        if saved != asdict(prior):
+            raise ValueError('officer identity/profile')
+        upgrades[ident] = expected
+        return prior
+
     def load_save(self, payload, revision):
         with self.lock:
             if type(revision) is not int or revision != self.revision:
@@ -1308,25 +1348,14 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 extension.setdefault('events', empty_events())
                 raw['rng'] = SeedRng(**raw['rng'])
                 officers = {}
-                uncapped = {}
+                upgrades = {}
+                profile_state = SimpleNamespace(extension=extension)
                 for key, row in raw['officers'].items():
                     ident = deserialize_officer_ref(key, self.catalog.rules)
-                    expected = self.person_profile(SimpleNamespace(extension=extension), ident)
                     person_id = ident if is_generated_ref(ident) else self.catalog.by_id[ident]['person_id']
                     if row['runtime_id'] != ident or row['person_id'] != person_id:
                         raise ValueError('officer identity/profile')
-                    if row['profile'] != asdict(expected):
-                        # Only an exact old catalog record (including any study)
-                        # can migrate. Validate the old governor before re-ranking.
-                        if is_generated_ref(ident):
-                            raise ValueError('officer identity/profile')
-                        base = OfficerProfile(**self.catalog.by_id[ident]['profile'])
-                        prior = facilities.learned_profile(SimpleNamespace(extension=extension), ident, base)
-                        if row['profile'] != asdict(prior):
-                            raise ValueError('officer identity/profile')
-                        uncapped[ident] = expected
-                        expected = prior
-                    row['profile'] = expected
+                    row['profile'] = self._restore_profile(profile_state, ident, row['profile'], upgrades)
                     officers[ident] = RuntimeOfficer(**row)
                 raw['officers'] = officers
                 cities = {}
@@ -1359,29 +1388,33 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     own,_=self._player_sides(candidate)
                     tactical['side']=own
                     if own=='defenders':tactical['passed']['attackers']=True
-                civil_staff.migrate_profiles(self, candidate)
-                if uncapped:
-                    treasures.validate(self, candidate)
-                    for ident, profile in uncapped.items():
-                        candidate.officers[ident].profile = profile
+                legacy_appointments = domestic.migrate_appointments(candidate)
+                reappointed = treasures.migrate_treasury(self, candidate, legacy=legacy_appointments)
+                if upgrades:
+                    if not reappointed:
+                        treasures.validate(self, candidate)
                     if candidate.battle:
                         for side in ('attackers', 'defenders'):
                             for unit in candidate.battle[side]:
-                                if (unit['id'] in uncapped and unit['martial'] == 99
-                                        and uncapped[unit['id']].martial_strength == 100):
-                                    unit['martial'] = 100
+                                ident = unit['id']
+                                if ident in upgrades:
+                                    if unit['martial'] != candidate.officers[ident].profile.martial_strength:
+                                        raise ValueError('prior battle martial')
+                                    unit['martial'] = upgrades[ident].martial_strength
+                    for ident, profile in upgrades.items():
+                        candidate.officers[ident].profile = profile
                     treasures.synchronize(self, candidate)
+                civil_staff.migrate_profiles(self, candidate)
                 from .restore_routes import validating_load
                 if candidate.battle:
                     from . import battle_experience
                     battle_experience.validate_load(candidate.battle)
                 with validating_load(self.catalog.data, candidate):
-                    legacy_appointments = domestic.migrate_appointments(candidate)
-                    if legacy_appointments:
+                    if legacy_appointments and not reappointed:
                         treasures.migrate_auto_governors(self, candidate)
                     self.validate(candidate)
                     road_disasters.validate_loaded(self, candidate)
-                    if legacy_appointments:
+                    if legacy_appointments or upgrades:
                         domestic.synchronize(self, candidate)
                         domestic.validate(self, candidate)
                 from .battle_experience_v1 import validate_reports

@@ -77,9 +77,33 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
   detail(svg,4.7);
   assert.equal(layer.children.length,1);
   assert.match(layer.firstChild.href,/map-426\/eqc-0-0.webp/);
-  svg.dataset.zoom='12';
+  for(const [folder,months] of [['winter/',[12,1,2]],['spring/',[3,4,5]],['summer/',[6,7,8]],['',[9,10,11]]]){
+   const previous=layer.firstChild;
+   let first;
+   for(const month of months){
+    svg.dataset.mapMonth=String(month);
+    detail(svg,4.7);
+    assert.equal(layer.children.length,1);
+    assert.equal(layer.firstChild.href,'/assets/map-426/'+folder+'eqc-0-0.webp');
+    assert.notEqual(layer.firstChild,previous);
+    if(first)assert.equal(layer.firstChild,first);
+    first=layer.firstChild;
+   }
+  }
+  const native=layer.firstChild;
+  assert.equal(require('../gis/map-contract.json').nativeTilePercent,1200);
+  for(const zoom of ['12','11.9999']){
+   svg.dataset.zoom=zoom;
+   detail(svg,2.35);
+   assert.equal(layer.firstChild,native,'1200% retains the decoded native tile');
+  }
+  svg.dataset.zoom='11.99';
   detail(svg,2.35);
   assert.equal(layer.children.length,0);
+  svg.dataset.zoom='12';
+  detail(svg,2.35);
+  assert.equal(layer.children.length,1);
+  assert.equal(layer.firstChild.href,native.href);
  }
  console.log(projection,n*n,'verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed');
 }

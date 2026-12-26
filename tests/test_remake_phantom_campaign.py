@@ -397,7 +397,10 @@ class PhantomCampaignTests(unittest.TestCase):
         game, actor, target, own, foe = prepared()
         b = game.state.battle
         arrange_tactic(game, 7, actor, target)
-        victim = next(u for u in b[foe] if u['id'] != target and u['troops'] <= 180)
+        # A surviving secondary unit keeps its condition. Test the actual
+        # rout boundary on the weakest non-target in the formation.
+        victim = min((u for u in b[foe] if u['id'] != target and u['troops'] > 0),
+                     key=lambda u: u['troops'])
         ident = victim['id']
         conditions.apply(b, ident, own)
         cast(game, actor, target, tid=7)

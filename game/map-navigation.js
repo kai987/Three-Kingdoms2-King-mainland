@@ -88,8 +88,9 @@
    if(e.pointerType!=='touch'&&e.button!==0)return;
    // Mobile browsers can retarget a tap to a nearby nameplate. Preserve
    // the district below the fingertip, but commit only after gesture checks.
-   touchedDistrict=e.pointerType==='touch'&&svg.hasAttribute?.('data-districts')?
-    svg.ownerDocument.elementFromPoint(e.clientX,e.clientY)?.dataset.district:null;
+   const pick=e.pointerType==='touch'&&svg.hasAttribute?.('data-districts')?
+    svg.ownerDocument.elementFromPoint(e.clientX,e.clientY)?.dataset:null;
+   touchedDistrict=pick?.districtHit||pick?.district;
    if(!pointers.size){gestured=false;suppressUntil=0;}
    const current={x:e.clientX,y:e.clientY};pointers.set(e.pointerId,{origin:current,current,last:current,dragging:false});
    if(pointers.size>=2){startPinch();e.preventDefault();}

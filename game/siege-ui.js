@@ -61,7 +61,13 @@
    const pieces=(row.units||[]).filter(unit=>unit.side===side);
    // Participating identities come from the two authoritative army lists.
    const id=value.game.battle[side].some(u=>u.id===row.actor)?row.actor:row.target;
-   return `<section class="siege-army-summary"><h3>${escape(options.name(id))}</h3>${options.portrait?.(id)||''}<dl>${KINDS.map(kind=>`<div><dt>${kindName(kind)}</dt><dd>${kind==='general'?(pieces.find(p=>p.kind===kind)?.health??value.game.battle.extended.support[id]?.health??0):(pieces.filter(p=>p.kind===kind).reduce((sum,p)=>sum+p.troops,0))}</dd></div>`).join('')}</dl><ul class="siege-piece-counts">${pieces.map(unit=>`<li data-siege-piece-count="${escape(unit.id)}" class="${pieceLive(unit)?'':'routed'}"><span>${escape(pieceName(unit))}</span><span>${unit.kind==='general'?text('體','体')+unit.health:unit.troops+text('人','人')}${unit.withdrawn?' · '+text('已撤出','離脱'):''}</span></li>`).join('')}</ul></section>`;
+   const panel=value.catalog?.battle_tactical?.command_panels?.[id];
+   const percent=n=>Number.isInteger(n)?(n/10)+'%':'—';
+   const post=panel?.governor!=null
+    ?`<br>太守 ${escape(options.name(panel.governor))} · ${text('反擊','反撃')} ${percent(panel.counter)}${row.works?'<br>城門耐久 '+percent(panel.resistance):''}`:'';
+   const command=panel
+    ?`<small class="siege-command">統率 ${escape(panel.leadership)} · ${row.fort!=null&&row.fort!==id?'攻城':text('攻軍','対部隊')} / ${text('防禦','防御')} ${percent(panel.power)}${post}</small>`:'';
+   return `<section class="siege-army-summary"><h3>${escape(options.name(id))}${command}</h3>${options.portrait?.(id)||''}<dl>${KINDS.map(kind=>`<div><dt>${kindName(kind)}</dt><dd>${kind==='general'?(pieces.find(p=>p.kind===kind)?.health??value.game.battle.extended.support[id]?.health??0):(pieces.filter(p=>p.kind===kind).reduce((sum,p)=>sum+p.troops,0))}</dd></div>`).join('')}</dl><ul class="siege-piece-counts">${pieces.map(unit=>`<li data-siege-piece-count="${escape(unit.id)}" class="${pieceLive(unit)?'':'routed'}"><span>${escape(pieceName(unit))}</span><span>${unit.kind==='general'?text('體','体')+unit.health:unit.troops+text('人','人')}${unit.withdrawn?' · '+text('已撤出','離脱'):''}</span></li>`).join('')}</ul></section>`;
   }
   function armies(){synchronize();return ['attackers','defenders'].map(side=>sideSummary(side)).join('');}
   function formationOrder(){

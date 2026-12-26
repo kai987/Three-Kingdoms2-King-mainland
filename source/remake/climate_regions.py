@@ -143,5 +143,16 @@ class ClimateMap:
         return result
 
     @cached_property
+    def winter_waters(self):
+        # Keep the exact old catalog for campaigns saved before coastal ice.
+        from .ice_routes import EXTRA
+        result = self.frozen_reaches.copy()
+        for ident, (region, strength) in EXTRA.items():
+            result[ident] = dict(river_id=ident.split(':')[0], climate_region_id=region,
+                freeze_region_id=region, freeze_sensitivity=strength,
+                mapping='coastal' if ident.startswith('coast:') else 'selected_reach')
+        return result
+
+    @cached_property
     def frozen_reaches(self):
         return {identity: row for identity, row in self.reaches.items() if row['freeze_sensitivity']}

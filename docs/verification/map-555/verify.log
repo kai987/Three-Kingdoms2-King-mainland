@@ -1,0 +1,8 @@
+Packaged scripts, stylesheet and load order OK. Python modules checked 187
+Files 6198 content SHA-256 1a4eb94c2451827cb497bd31bc6a245d962c99782b46d291f32d1b6f5aaa963c
+Openings 30 reloads 60 directions 2340
+CI inventory 228 files, 6 shards (listing only)
+control.log Ran 4 tests FAILED (failures=21, errors=1)
+units.log Ran 195 tests FAILED (failures=21, errors=1)
+Historical failures shared with dc897f77 22
+Paired checkpoints identical 44 dd680522033ca30bedb1f9a81c81c1617f0356596fad9f24e5ea31768d2b674f

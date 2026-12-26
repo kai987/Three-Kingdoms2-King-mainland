@@ -494,7 +494,14 @@ class LogisticsTests(unittest.TestCase):
             target_gold=0,target_grain=0,target_reserves=0,target_officers=1)),game.revision)
         proposed,reason=logistics.preview(game,game.state,'xiangyang')
         self.assertIsNone(proposed);self.assertEqual(reason,'no_surplus')
-        self.assertTrue(logistics.auto_dispatch_city(game,game.state,'xiangyang'))
+        post = game.state.extension['treasury']['cities']['xiangyang']
+        self.assertEqual(post['governor'],146)
+        with patch.object(treasures,'_governor',wraps=treasures._governor) as choose:
+            self.assertTrue(logistics.auto_dispatch_city(game,game.state,'xiangyang'))
+            self.assertEqual(choose.call_count,1)
+            self.assertEqual(post['governor'],439)
+            self.assertFalse(logistics.auto_dispatch_city(game,game.state,'xiangyang'))
+            self.assertEqual(choose.call_count,1)
         self.assertFalse(game.state.extension['logistics']['convoys'])
         rows=game.state.extension['travel']['marches']
         self.assertEqual(len(rows),1);self.assertEqual(rows[0]['kind'],'transfer')

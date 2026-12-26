@@ -1,0 +1,9 @@
+waterway	sample	east_accepted	east_all	east_median	west_accepted	west_all	west_median	lower_accepted	lower_all	lower_median
+Indus	prior	33	33	4.1	51	51	1.4	342	342	1.4
+Indus	5.48	33	33	4.1	51	51	3.825	312	342	5.513
+Chenab	prior	40	40	3.525	33	33	0.625
+Chenab	5.48	40	40	2.163	33	33	3.0
+Sutlej	prior	34	34	3.25	27	27	0.625
+Sutlej	5.48	34	34	2.725	27	27	2.875
+Ravi	prior	25	25	2.7	8	8	0.4
+Ravi	5.48	25	25	1.75	8	8	4.35

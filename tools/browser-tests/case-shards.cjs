@@ -6,8 +6,8 @@ const {OPENING_CASES}=require('./scope.cjs');
 const PROJECTS=Object.freeze(['desktop-chromium','touch-chromium']),COUNT=4;
 const countFor=selection=>selection.full?COUNT:3;
 const BASELINE=JSON.parse(fs.readFileSync(path.join(__dirname,'case-durations.json'),'utf8'));
-// Full CI runs two workers per job. Scoped checks and the independent
-// three-shard pilot retain their original cost model.
+// Full bins use measured full-suite costs, including bins where long command
+// sequences run serially. Scoped checks and the pilot keep their original model.
 const FULL_BASELINE=JSON.parse(fs.readFileSync(path.join(__dirname,'full-case-durations.json'),'utf8'));
 const baselineFor=count=>count===COUNT?FULL_BASELINE:BASELINE;
 function validateBaseline(value){
