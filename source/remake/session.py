@@ -304,6 +304,8 @@ class CampaignSession:
             result['catalog'][field]=self.game.catalog.data.get(field,[] if field in ('added_city_ids','regional_roads','river_routes') else {})
         result['catalog']['world_pack']=self._world_pack if encoding() else _copy_geography(self._world_pack)
         result['catalog']['full_world']=bool(self.game.catalog.data.get('full_world'))
+        if result['catalog']['full_world']:
+            result['catalog']['xiyu_station']=self.game.catalog.data.get('xiyu_station','legacy')
         result['catalog']['scenarios']=self._scenario_previews()
         return result
 
@@ -346,6 +348,8 @@ class CampaignSession:
                                                        for f in visible_factions(c)]} for c in self.catalogs.values()]
             for row in self._opening_previews:
                 data=self.catalogs[row['id']].data
+                if self._world_pack:
+                    row['xiyu_station'],row['xiyu_owner']=world_campaign.xiyu_opening(data)
                 row['map_names']=map_names(data,row['year'],row['month'],row['city_names'],row['city_profiles'])
         # As for world_pack, the locked serializer only reads these static
         # summaries. No references escape an encoded reply.
@@ -598,9 +602,9 @@ class CampaignSession:
             if digest==survey_march.identity(catalog.sha256):
                 catalog=self.surveyed_catalog(catalog)
             elif not full and self._world_pack and digest!=base.sha256:
-                for legacy in (7,6,5,4,3,2,True):
+                for legacy in (8,7,6,5,4,3,2,True):
                     original=world_campaign.identity(base.sha256,legacy)
-                    if digest==original or (legacy==7 and digest==survey_march.identity(original)):
+                    if digest==original or (legacy in (7,8) and digest==survey_march.identity(original)):
                         catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)
                         if digest!=original:
                             catalog=self.surveyed_catalog(catalog)

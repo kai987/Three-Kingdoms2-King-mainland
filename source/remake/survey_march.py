@@ -59,6 +59,34 @@ def sea(leg, rows, rules):
     return days
 
 
+def price(road, access, water, rules):
+    """Price one private route from its compiled survey, including altitude."""
+    land = round(sum(s[0] for s in access), 1)
+    extra = round(sum(s[2] for s in access), 3)
+    road.update(land_km=land, sea_km=0, altitude_km=extra, peak_m=max(s[3] for s in access),
+                bridge_days=sum(s[4] for s in access))
+    metrics = [metric('land', row) for row in access]
+    if water:
+        river_boat = road['mode'] == 'river'
+        open_water = any(section[0] == 'sea' for section in water)
+        metrics[1:1] = [metric('river' if river_boat else kind if open_water else 'sea', row)
+                        for kind, *row in water]
+        days = ceil((land+extra)/rules['speeds']['plain'])
+        days += (river if river_boat else sea)(road, water, rules)
+    else:
+        speed = rules['speeds'][road['terrain']]
+        days = max(1, ceil((land+extra)/speed))
+    road['timing_geometry'] = dict(schema='tk2-route-timing-v1', parts=metrics)
+    road['transfer_days'] = sum(a['mode'] != b['mode'] for a, b in zip(metrics, metrics[1:]))
+    road['distance_km'] = round(land + road['sea_km'] + road.get('river_km', 0), 1)
+    road['days'] = days + road['bridge_days'] + road['transfer_days']
+    if 'plateau' in road:
+        road['plateau'] = dict(road['plateau'], peak=road['peak_m'],
+            normal=ceil(land/speed)+road['bridge_days'],
+            estimates={a: plateau_march.estimate(road['id'], a, road['days'])
+                       for a in (road['from'], road['to'])})
+
+
 def apply(base):
     data = base.data
     if not data['id'].startswith('mainland') or len(data.get('travel_routes', ())) < 400:
@@ -79,6 +107,9 @@ def apply(base):
         key = original['id']
         if key in updated:
             return updated[key]
+        if 'xiyu_station' in original:
+            # Already priced on the dated station path. Never join the V8 line.
+            return original
         if key == 'gaya:zhouhu:sea':
             access, water = zhouhu.MEASURED
         elif key in BASE:
@@ -89,30 +120,7 @@ def apply(base):
         updated[key] = road
         if 'transit_variants' in road:
             road['transit_variants'] = [measure(v) for v in original['transit_variants']]
-        land = round(sum(s[0] for s in access), 1)
-        extra = round(sum(s[2] for s in access), 3)
-        road.update(land_km=land, sea_km=0, altitude_km=extra, peak_m=max(s[3] for s in access),
-                    bridge_days=sum(s[4] for s in access))
-        metrics = [metric('land', row) for row in access]
-        if water:
-            river_boat = road['mode'] == 'river'
-            open_water = any(section[0] == 'sea' for section in water)
-            metrics[1:1] = [metric('river' if river_boat else kind if open_water else 'sea', row)
-                            for kind, *row in water]
-            days = ceil((land+extra)/rules['speeds']['plain'])
-            days += (river if river_boat else sea)(road, water, rules)
-        else:
-            speed = rules['speeds'][road['terrain']]
-            days = max(1, ceil((land+extra)/speed))
-        road['timing_geometry'] = dict(schema='tk2-route-timing-v1', parts=metrics)
-        road['transfer_days'] = sum(a['mode'] != b['mode'] for a, b in zip(metrics, metrics[1:]))
-        road['distance_km'] = round(land + road['sea_km'] + road.get('river_km', 0), 1)
-        road['days'] = days + road['bridge_days'] + road['transfer_days']
-        if 'plateau' in road:
-            road['plateau'] = dict(original['plateau'], peak=road['peak_m'],
-                normal=ceil(land/speed)+road['bridge_days'],
-                estimates={a: plateau_march.estimate(key, a, road['days'])
-                           for a in (road['from'], road['to'])})
+        price(road, access, water, rules)
         return road
 
     for group in ('travel_routes', 'exploration_routes', 'sea_routes', 'river_routes'):

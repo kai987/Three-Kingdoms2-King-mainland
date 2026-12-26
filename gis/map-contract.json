@@ -12,6 +12,7 @@
     "sectionLengthTolerance": 0.001,
     "openings": 30,
     "extension": "docs/verification/map-557/zhouhu.geojson",
+    "datedStations": "docs/verification/map-561/stations.geojson",
     "seats": 6340,
     "sections": 329,
     "strokes": 351,

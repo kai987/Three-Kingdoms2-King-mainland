@@ -21,6 +21,32 @@
  }
  registerIsland(root.GameGISData,root.GameMapSurvey,root.GameZhouhu);
 
+ // Opening-specific pins and road indexes. Retain the former station only
+ // for saved games, including a reload in the same month as a new game.
+ const prior=new Map();
+ function station(epoch){
+  const table=root.GameXiyu;
+  return table&&(epoch<table.cut?table.liuzhong:table.haitou);
+ }
+ function registerStations(data){
+  if(!data||!root.GameXiyu)return;
+  const variants=new Map();
+  for(const [epoch,entry] of Object.entries(data.dates)){
+   const record=station(epoch);
+   if(!variants.has(record)){
+    variants.set(record,new Map(record.roads.map(row=>[row[0]+':'+row[1],data.roads.push(row)-1])));
+   }
+   const ids=variants.get(record);
+   prior.set(+epoch,entry);
+   const roads=entry.roads.map(i=>{
+    const [a,b]=data.roads[i];
+    return ids.get(a+':'+b)??i;
+   });
+   data.dates[epoch]={...entry,roads,sites:{...entry.sites,xiyu:record.site}};
+  }
+ }
+ registerStations(root.GameGISData);
+
  // The signed survey arc is the unit of reuse. Keep the original polyline
  // for input. Only its visible stroke and the two adjoining fills use cubics.
  const pathsByArc=new WeakMap();
@@ -123,5 +149,5 @@
   }
   return result;
  }
- root.GameSurveyView={districts,reaches,visibleReaches};
+ root.GameSurveyView={station,priorEdition:epoch=>prior.get(+epoch),districts,reaches,visibleReaches};
 })(globalThis);

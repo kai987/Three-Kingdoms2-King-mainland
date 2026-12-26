@@ -185,6 +185,10 @@ def _apply_reference_totals(catalog, troops):
     posts = {}
     for row in data['initial_officers']:
         person, city = row['person_id'], row['city']
+        # Mainland totals exclude pre-mobilized frontier troops even when
+        # the opening assigns their command to the Han, Wei or Jin court.
+        if data.get('full_world') and catalog.map_cities[city].get('world_site'):
+            continue
         rosters[data['initial_owners'][city]].append(person)
         posts[person] = city
     for faction, target in targets.items():

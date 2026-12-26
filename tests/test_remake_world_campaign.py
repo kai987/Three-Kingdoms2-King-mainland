@@ -30,7 +30,8 @@ class WorldRoadDisasters(TestCase):
         for mapping, expanded in zip(base, index):
             for key, value in mapping.items():
                 self.assertEqual(expanded[key], value, key)
-        routes = pack['regional_roads'] + pack['sea_routes']
+        dated=pack['stations']['liuzhong']['roads']
+        routes = [dated.get(r['id'],r) for r in pack['regional_roads']] + pack['sea_routes']
         self.assertEqual(len(routes), len(world_campaign.ROUTES))
         for leg in routes:
             with self.subTest(route=leg['id']):
@@ -340,7 +341,8 @@ class FrontierIdentities(TestCase):
         self.assertEqual(old.sha256,'4cdd997a511f6fabd9decdb67cb5e3972bdff326a97ef6c2aebb97a93d94a9bc')
         self.assertEqual(len(old.data['active_cities']),184)
         self.assertNotIn('saro',old.data['active_cities'])
-        new=s.world_catalog(s.game.catalog)
+        # V8 was the last edition with identical stations and road lengths.
+        new=world_campaign.expand(s.game.catalog,s._world_pack,legacy=8)
         legs={r['id']:r for r in old.data['travel_routes']}
         for leg in new.data['travel_routes']:
             key=leg['id']

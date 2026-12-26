@@ -64,7 +64,7 @@ console.log('Harbour overlays, dates, projections, relay and cache reuse verifie
 
 // Check every surveyed opening, including conditional canals
 // and discoveries, with and without the registered city centres.
-for(const name of ['map-gis-data','map-survey','map-zhouhu','map-survey-view','regional-art','map-gis'])require('../game/'+name+'.js');
+for(const name of ['map-gis-data','map-survey','map-zhouhu','map-xiyu','map-survey-view','regional-art','map-gis'])require('../game/'+name+'.js');
 GameMapExtent.select(true);
 const contract=require('../gis/map-contract.json');
 assert.equal(contract.portWidth,2.8);

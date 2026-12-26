@@ -8,7 +8,7 @@ import json
 
 from . import grain_units, plateau_march
 from .world_sites import SITES as ORIGINAL_SITES, ROUTES as ORIGINAL_ROUTES
-from . import rim_sites, zhouhu
+from . import rim_sites, xiyu, zhouhu
 from .world_bridges import BRIDGE_DAYS
 
 # Never insert between the saved sites: role numbers are derived from order.
@@ -16,6 +16,7 @@ V7_SITES = {**ORIGINAL_SITES, **rim_sites.SITES}
 SITES = {**V7_SITES, 'zhouhu': zhouhu.SITE}
 V7_ALL_ROUTES = ORIGINAL_ROUTES + rim_sites.ROUTES
 ALL_ROUTES = V7_ALL_ROUTES + [zhouhu.ROUTE]
+XIYU_ROUTES = tuple(row for row in ALL_ROUTES if 'xiyu' in row[:2])
 BACTRIA = frozenset(('balkh', 'emshi', 'termez', 'dalverzin'))
 LATE_OPENING = 249  # scenario cut, not a claim about a precise conquest date
 RIM = frozenset(rim_sites.SITES)
@@ -143,6 +144,8 @@ def staff(data, key, classic=False):
         ident=ROLES[key]+i
         person='world-'+key+('-guard' if i else '-chief')
         label=name+('主' if chief else '守' if i==0 else '尉')
+        if key=='xiyu' and 'xiyu_station' in data:
+            label=('西域長史','西域戍尉')[i]
         if key in RIM:
             label=rim_sites.OFFICERS[key][i]
         data['people'].append(dict(person_id=person,name=label,runtime_id=ident,
@@ -214,6 +217,66 @@ def supports(data):
     return GATEWAYS.issubset(data.get('active_cities', ())) and 'travel_rules' in data
 
 
+def xiyu_opening(data):
+    """Use the opening court, never the live date or the lord controlling Dunhuang."""
+    date=data['start_year']*100+data['start_month']
+    early=date<xiyu.CUT
+    # The 279 opening retains the original wei slot for Sima Yan's Jin court.
+    court='han' if early else 'wei'
+    owner=court if court in data['faction_rulers'] else 'realm_xiyu'
+    return ('liuzhong' if early else 'haitou'),owner
+
+
+def station_history(era):
+    if era=='liuzhong':
+        zh='柳中城（今新疆鄯善縣魯克沁一帶）。東漢班勇為西域長史，屯柳中。漢末實控未詳，無漢廷的劇本以留守軍代表。'
+        ja='柳中城（現在の新疆シャンシャン県ルクチン付近）。後漢の西域長史班勇が駐屯。漢末の実効支配は不明で、漢廷のないシナリオでは守備隊が駐屯します。'
+    else:
+        zh='海頭城（劇本名）。魏晉長史府駐地取今新疆若羌縣羅布泊西北岸的樓蘭故城（LA），扼西域南道與中道。考古所稱海頭古城（LK）另在西南。'
+        ja='海頭城（シナリオ上の名称）。魏晋の長史府は南道と中道を扼するロプノール北西岸の楼蘭故城（LA）に置きました。考古学でいう海頭古城（LK）はその南西の別の遺跡です。'
+    return dict(detail='西域長史府 · '+zh+'《三國志》載黃初三年二月鄯善、龜茲、于闐遣使奉獻。劇本以此月劃分治所，遷治確月未詳。朝貢諸國各自立治。駐軍及道路為推定。',
+                detail_ja='西域長史府 · '+ja+'『三国志』に黄初三年二月、鄯善・亀茲・于闐が使節を派遣したとあります。移転の正確な時期は不明で、この月をシナリオの区切りとしました。朝貢諸国は別勢力です。駐兵と道筋は推定です。',
+                neutral_label='西域長史府（中立）',
+                sources=[WEST,'https://zh.wikisource.org/zh-hant/三國志/卷02',
+                         'https://www1.ihp.sinica.edu.tw/storage/w2_file/4664FgNcByp.pdf',
+                         'https://zh.wikipedia.org/wiki/西域长史府',
+                         'https://www.thepaper.cn/newsDetail_forward_10488439'])
+
+
+def station_pack(era, legs, rules):
+    # Only four roads differ. Compile each variant once per immutable world pack.
+    from . import survey_march
+    seat,east,north=xiyu.STATIONS[era]
+    point=position([east,north])
+    roads={}
+    for key,profile in xiyu.MEASURED[era].items():
+        row=roads[key]=deepcopy(legs[key])
+        row['xiyu_station']=era
+        survey_march.price(row,*profile,rules)
+        row['draw'][0]['points'][0 if row['from']=='xiyu' else -1]=point
+    return dict(seat=seat,position=point,roads=roads,speed=rules['speeds']['desert'],history=station_history(era))
+
+
+def apply_station(data,pack,sites):
+    era,owner=xiyu_opening(data)
+    data['xiyu_station']=era
+    station=pack['stations'][era]
+    seat,east,north=xiyu.STATIONS[era]
+    sites['xiyu']=['西域長史府',seat,'西域駐地',east,north,'X']
+    next(row for row in pack['cities'] if row['id']=='xiyu')['position']=station['position']
+    # A lab opening may carry a different speed table than the shared preview.
+    if data['travel_rules']['speeds']['desert']!=station['speed']:
+        from . import survey_march
+        for key,row in station['roads'].items():
+            survey_march.price(row,*xiyu.MEASURED[era][key],data['travel_rules'])
+    pack['regional_roads']=[station['roads'].get(r['id'],r) for r in pack['regional_roads']]
+    pack['initial_owners']['xiyu']=owner
+    if owner!='realm_xiyu':
+        pack['factions']=[f for f in pack['factions'] if f['id']!='realm_xiyu']
+    else:
+        next(f for f in pack['factions'] if f['id']==owner)['captain']='西域長史'
+
+
 def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
     coords=dict(data['city_coordinates'])
     positions={city['id']:city['position'] for city in data['cities']}
@@ -233,9 +296,11 @@ def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
                 for a,b,t,via in ARCHIVED_ROUTES] if routes is ROUTES or routes is V7_ROUTES or routes is V6_ROUTES else []
     dated = {}
     if sites is SITES or sites is V7_SITES:
-        # All scenarios use one immutable road network. Share the two small
-        # political summaries between setup and new-game creation.
+        # Reuse the common political summaries and short station variants.
         dated = dict(late_year=LATE_OPENING, late=realm_preview(sites,LATE_OWNERS))
+    if sites is SITES:
+        approaches={r['id']:r for r in legs if 'xiyu' in (r['from'],r['to'])}
+        dated['stations']={key:station_pack(key,approaches,data['travel_rules']) for key in xiyu.STATIONS}
     return dict(cities=cities,**realm_preview(sites),**dated,archived_roads=archived,
                 regional_roads=[r for r in legs if r['mode']=='land'],
                 sea_routes=[r for r in legs if r['mode']=='sea'])
@@ -244,9 +309,11 @@ def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
 def configure(data,pack,legacy=False):
     excluded = excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
-    if legacy in (False,7) and data['start_year']>=pack['late_year']:
+    if legacy in (False,7,8) and data['start_year']>=pack['late_year']:
         pack.update(pack['late'])
-    if legacy and legacy!=7:
+    if not legacy:
+        apply_station(data,pack,sites)
+    if legacy and legacy not in (7,8):
         pack['cities']=[c for c in pack['cities'] if c['id'] in sites]
         for field in ('regional_roads','sea_routes'):
             pack[field]=[r for r in pack[field] if r['from'] not in excluded and r['to'] not in excluded]
@@ -273,6 +340,8 @@ def configure(data,pack,legacy=False):
             detail=f'{name} · {seat}（{note}）。地望有異說，地圖採候選位置。地方據點可佔領，兵糧、人口與道路為遊戲推定。',
             detail_ja=f'{name} · {seat}（{note}）。比定地の一例。占領可能な在地拠点で、兵糧・人口・経路は推定値です。',
             neutral_label=name+'（中立）',sources=[source])
+        if key=='xiyu' and not legacy:
+            data['city_history'][key]=pack['stations'][data['xiyu_station']]['history']
         if key == 'zhouhu':
             history=data['city_history'][key]
             history['detail']+=' 《三國志》記州胡乘船往來韓中。濟州島為候選地，港址、航路與獨立勢力均為推定。'
@@ -328,6 +397,8 @@ def configure(data,pack,legacy=False):
 
 
 def excluded_sites(legacy):
+    if legacy==8:
+        return frozenset()
     if legacy == 7:
         return frozenset({'zhouhu'})
     return _older_exclusions(legacy) | {'zhouhu'} if legacy else frozenset()
@@ -348,7 +419,7 @@ def _older_exclusions(legacy):
 @lru_cache(maxsize=128)
 def identity(base_hash,legacy=False):
     # Dict order and the original bridge schedule are part of each save ID.
-    version=1 if legacy is True else legacy or 8
+    version=1 if legacy is True else legacy or 9
     excluded=excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
     routes=ROUTES
@@ -356,7 +427,7 @@ def identity(base_hash,legacy=False):
         routes=V7_ROUTES
     elif legacy in (5,6):
         routes=V6_ROUTES
-    elif legacy:
+    elif legacy and legacy!=8:
         source=GANGES_ROUTES if legacy==4 else OLD_ROUTES
         routes=[r for r in source if not excluded.intersection(r[:2])]
     settings=[sites,routes]
@@ -371,6 +442,8 @@ def identity(base_hash,legacy=False):
         settings.extend([LATE_OPENING,{k:LATE_OWNERS[k] for k in sites},rim_sites.OFFICERS,rim_sites.CROSSINGS,rim_sites.KINDS])
     if version>=8:
         settings.append(zhouhu.MEASURED)
+    if version>=9:
+        settings.extend([xiyu.CUT,xiyu.STATIONS,xiyu.MEASURED])
     rules=json.dumps(settings,separators=(',',':'))
     return sha256((f'world-{version}:'+base_hash+':'+rules).encode()).hexdigest()
 
@@ -386,7 +459,7 @@ def expand(base,pack,legacy=False):
         pack=additions(base.data,V7_ROUTES,V7_SITES)
     elif legacy in (5,6):
         pack=additions(base.data,V6_ROUTES,ORIGINAL_SITES,altitude=legacy==6)
-    elif legacy:
+    elif legacy and legacy!=8:
         # Recreate the original officer counts as well as the route schedule.
         omitted=PLATEAU if legacy==4 else PLATEAU | GANGES
         sites={k:v for k,v in ORIGINAL_SITES.items() if k not in omitted}
@@ -394,11 +467,11 @@ def expand(base,pack,legacy=False):
     else:
         pack=deepcopy(pack)
     configure(catalog.data,pack,legacy)
-    if legacy in (False,6,7):
+    if legacy in (False,6,7,8):
         catalog.data['plateau_march']=True
-    if legacy in (False,7):
+    if legacy in (False,7,8):
         # The original 1,200-slot table ends inside the new garrison IDs.
-        cap=max(catalog.rules.runtime_capacity,max(ROLES[k] for k in (V7_SITES if legacy else SITES))+2)
+        cap=max(catalog.rules.runtime_capacity,max(ROLES[k] for k in (V7_SITES if legacy==7 else SITES))+2)
         catalog.data['rules']['runtime_capacity']=cap
         catalog.rules=replace(catalog.rules,runtime_capacity=cap)
     catalog.index_people()

@@ -83,8 +83,8 @@
    if(!byPair.has(key+':'+type))byPair.set(key+':'+type,v);
   }
  }
- function register(base,date,expanded){
-  const e=data.dates[date],extent=root.GameMapExtent;
+ function register(base,date,expanded,legacyStation=false){
+  const e=(legacyStation&&root.GameSurveyView?.priorEdition?.(date))||data.dates[date],extent=root.GameMapExtent;
   if(!extent.active||!e)return;
   const positions={},regional={...root.GameMapGeography.cities},legacy=new Map(),arcs=new Map(),ports=new Map();
   for(const [id,[xy,,old]] of Object.entries(e.sites)){
@@ -324,7 +324,7 @@
    }
    return site?.[3]?.[tier];
   }
-  const gis={scene,expanded,segments,journey,inland,focus,
+  const gis={scene,expanded,legacyStation,segments,journey,inland,focus,
    channel:id=>data.works[id]?.[2].map(k=>line(data.paths[k][1])).join('')};
   return Object.freeze({...base,...layout,regional,epoch:date,gis,path,harbourRoad,
    // All square paintings use the same projection scale. Keep the original

@@ -1113,6 +1113,7 @@ def main():
               '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
               '/map-ice-surfaces.js': ('map-ice-surfaces.js', 'text/javascript; charset=utf-8'),
               '/map-survey.js': ('map-survey.js', 'text/javascript; charset=utf-8'),
+              '/map-xiyu.js': ('map-xiyu.js', 'text/javascript; charset=utf-8'),
               '/map-zhouhu.js': ('map-zhouhu.js', 'text/javascript; charset=utf-8'),
               '/map-storms.js': ('map-storms.js', 'text/javascript; charset=utf-8'),
               '/map-border-curves.js': ('map-border-curves.js', 'text/javascript; charset=utf-8'),

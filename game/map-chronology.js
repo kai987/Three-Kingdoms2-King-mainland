@@ -255,15 +255,15 @@
  // The per-layer key still checks route order, active sites and discoveries.
  const surveys=new Map();
  let current;
- function select(scenario,expanded=false){
+ function select(scenario,expanded=false,legacyStation=false){
   if(!E||!root.GameMapGeography||!root.GameMapGeoBridges)return;
   const date=opening(scenario);
-  if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date&&(!current.chart.gis||current.chart.gis.expanded===expanded))return;
+  if(current?.chart===root.GameMapRegistration&&current.chart.epoch===date&&(!current.chart.gis||(current.chart.gis.expanded===expanded&&!!current.chart.gis.legacyStation===legacyStation)))return;
   E.select(E.active);
-  const base=root.GameMapRegistration,key=date+':'+Number(expanded);
+  const base=root.GameMapRegistration,key=date+':'+Number(expanded)+':'+Number(legacyStation);
   const saved=surveys.get(key);
   const chart=saved&&saved.base===base&&saved.gis===root.GameGIS&&saved.rim===root.GameRimDistricts
-    ?saved.chart:root.GameGIS?.register(base,date,expanded);
+    ?saved.chart:root.GameGIS?.register(base,date,expanded,legacyStation);
   if(chart){
    surveys.delete(key);
    if(surveys.size>=3)surveys.delete(surveys.keys().next().value);

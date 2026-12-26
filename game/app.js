@@ -790,10 +790,13 @@ function newCampaignRules(fullWorld=false){
 
 function expandedPreview(base,pack){
  if(pack.late&&base.year>=pack.late_year)pack={...pack,...pack.late};
- const rows=pack.cities,ids=rows.map(c=>c.id);
+ const station=pack.stations?.[base.xiyu_station];
+ const rows=station?pack.cities.map(c=>c.id==='xiyu'?{...c,position:station.position}:c):pack.cities;
+ const ids=rows.map(c=>c.id);
+ const roads=station?pack.regional_roads.map(r=>station.roads[r.id]??r):pack.regional_roads;
  const add=(field,values)=>[...(base[field]||[]),...values];
  const extend=(field,value)=>({...base[field],...Object.fromEntries(rows.map(c=>[c.id,value(c)]))});
- return {...base,full_world:true,cities:base.cities+rows.length,
+ const option={...base,full_world:true,cities:base.cities+rows.length,
   map_cities:add('map_cities',rows),active_cities:add('active_cities',ids),added_city_ids:add('added_city_ids',ids),
   factions:add('factions',pack.factions),faction_resources:{...base.faction_resources,...pack.faction_resources},
   faction_colors:{...base.faction_colors,...pack.faction_colors},
@@ -801,7 +804,24 @@ function expandedPreview(base,pack){
   serving:base.serving+rows.length*2,configured:base.configured+rows.length*2,
   initial_owners:{...base.initial_owners,...pack.initial_owners},city_names:extend('city_names',c=>c.name),
   city_profiles:extend('city_profiles',c=>({tier:c.rim_kind==='large'?'large':'normal'})),
-  regional_roads:add('regional_roads',pack.regional_roads),sea_routes:add('sea_routes',pack.sea_routes)};
+  regional_roads:add('regional_roads',roads),sea_routes:add('sea_routes',pack.sea_routes)};
+ if(station){
+  const owner=base.xiyu_owner,former=pack.initial_owners.xiyu;
+  option.city_history={...base.city_history,xiyu:station.history};
+  if(owner===former){
+   option.factions=option.factions.map(f=>f.id===former?{...f,captain:'西域長史'}:f);
+  }else{
+   // Transfer the two existing garrison officers and the one city's stocks.
+   // The immutable pack is shared by all chapters, including earlier openings.
+   option.initial_owners.xiyu=owner;
+   option.factions=option.factions.filter(f=>f.id!==former);
+   const totals=option.faction_resources[owner]={...base.faction_resources[owner]};
+   for(const [key,value] of Object.entries(pack.faction_resources[former]))totals[key]+=value;
+   option.faction_officers[owner]+=pack.faction_officers[former];
+   for(const table of [option.faction_colors,option.faction_resources,option.faction_officers])delete table[former];
+  }
+ }
+ return option;
 }
 
 // Title actions share the campaign's save, audio and language controls.
@@ -1721,7 +1741,7 @@ function renderMap(){
  const board=preview?.map_cities||view.catalog.cities;
  const opening=preview||view.catalog.scenarios?.find(s=>s.id===view.catalog.scenario_id)||
   {scenario_id:view.catalog.scenario_id,...date};
- globalThis.GameMapChronology?.select(opening,fullWorld);
+ globalThis.GameMapChronology?.select(opening,fullWorld,!preview&&fullWorld&&view.catalog.xiyu_station==='legacy');
  const rim=globalThis.GameMapRegistration?.gis&&globalThis.GameMapRim;
  const baseWorld=extent?.world(campaignWorld)??campaignWorld;
  const world=rim?{...baseWorld,...rim.bounds}:baseWorld;

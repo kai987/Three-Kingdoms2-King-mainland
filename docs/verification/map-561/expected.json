@@ -1,0 +1,1082 @@
+{
+  "18402": {
+    "id": "mainland184-02",
+    "seat": "柳中城",
+    "owner": "han",
+    "court": "何进",
+    "resources": {
+      "gold": 18040,
+      "grain": 630610,
+      "reserves": 13693,
+      "cities": 15,
+      "troops": 125200
+    },
+    "count": 51,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "18806": {
+    "id": "mainland188-06",
+    "seat": "柳中城",
+    "owner": "han",
+    "court": "何进",
+    "resources": {
+      "gold": 16105,
+      "grain": 574620,
+      "reserves": 13516,
+      "cities": 11,
+      "troops": 177200
+    },
+    "count": 51,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "19001": {
+    "id": "mainland190-01",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "19110": {
+    "id": "mainland191-10",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "19406": {
+    "id": "mainland194-06",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "19606": {
+    "id": "mainland196-06",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "19707": {
+    "id": "mainland197-07",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "19803": {
+    "id": "mainland198-03",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "20001": {
+    "id": "mainland200-01",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "20105": {
+    "id": "mainland201-05",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "20206": {
+    "id": "mainland202-06",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "20709": {
+    "id": "mainland207-09",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "20810": {
+    "id": "mainland208-10",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "20906": {
+    "id": "mainland209-06",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "21011": {
+    "id": "mainland210-11",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "21107": {
+    "id": "mainland211-07-tongguan",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "21206": {
+    "id": "mainland212-06",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "21212": {
+    "id": "mainland212-12",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "21508": {
+    "id": "mainland215-08",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "21707": {
+    "id": "mainland217-07",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "21907": {
+    "id": "mainland219-07",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "22107": {
+    "id": "mainland221-07",
+    "seat": "柳中城",
+    "owner": "realm_xiyu",
+    "court": "西域長史府",
+    "resources": {
+      "gold": 680,
+      "grain": 28000,
+      "reserves": 450,
+      "cities": 1,
+      "troops": 1200
+    },
+    "count": 2,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        570.8,
+        31
+      ],
+      "xiyu:shanshan:land": [
+        465.7,
+        24
+      ],
+      "xiyu:yanqi:land": [
+        331.4,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        160.1,
+        9
+      ]
+    },
+    "position": [
+      2461.552,
+      217.703
+    ]
+  },
+  "22507": {
+    "id": "mainland225-07",
+    "seat": "海頭城",
+    "owner": "wei",
+    "court": "曹魏",
+    "resources": {
+      "gold": 112078,
+      "grain": 3994740,
+      "reserves": 106801,
+      "cities": 86,
+      "troops": 263200
+    },
+    "count": 129,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        416.0,
+        23
+      ],
+      "xiyu:shanshan:land": [
+        223.9,
+        12
+      ],
+      "xiyu:yanqi:land": [
+        341.3,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        398.1,
+        21
+      ]
+    },
+    "position": [
+      2465.832,
+      284.501
+    ]
+  },
+  "22702": {
+    "id": "mainland227-02",
+    "seat": "海頭城",
+    "owner": "wei",
+    "court": "曹魏",
+    "resources": {
+      "gold": 112810,
+      "grain": 3976740,
+      "reserves": 107407,
+      "cities": 86,
+      "troops": 269200
+    },
+    "count": 152,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        416.0,
+        23
+      ],
+      "xiyu:shanshan:land": [
+        223.9,
+        12
+      ],
+      "xiyu:yanqi:land": [
+        341.3,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        398.1,
+        21
+      ]
+    },
+    "position": [
+      2465.832,
+      284.501
+    ]
+  },
+  "23402": {
+    "id": "mainland234-02",
+    "seat": "海頭城",
+    "owner": "wei",
+    "court": "曹魏",
+    "resources": {
+      "gold": 111650,
+      "grain": 3946370,
+      "reserves": 104587,
+      "cities": 84,
+      "troops": 287200
+    },
+    "count": 132,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        416.0,
+        23
+      ],
+      "xiyu:shanshan:land": [
+        223.9,
+        12
+      ],
+      "xiyu:yanqi:land": [
+        341.3,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        398.1,
+        21
+      ]
+    },
+    "position": [
+      2465.832,
+      284.501
+    ]
+  },
+  "23501": {
+    "id": "mainland235-01",
+    "seat": "海頭城",
+    "owner": "wei",
+    "court": "曹魏",
+    "resources": {
+      "gold": 109917,
+      "grain": 3932930,
+      "reserves": 103791,
+      "cities": 85,
+      "troops": 280200
+    },
+    "count": 131,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        416.0,
+        23
+      ],
+      "xiyu:shanshan:land": [
+        223.9,
+        12
+      ],
+      "xiyu:yanqi:land": [
+        341.3,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        398.1,
+        21
+      ]
+    },
+    "position": [
+      2465.832,
+      284.501
+    ]
+  },
+  "23801": {
+    "id": "mainland238-01",
+    "seat": "海頭城",
+    "owner": "wei",
+    "court": "曹魏",
+    "resources": {
+      "gold": 113870,
+      "grain": 4046680,
+      "reserves": 108543,
+      "cities": 85,
+      "troops": 304200
+    },
+    "count": 125,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        416.0,
+        23
+      ],
+      "xiyu:shanshan:land": [
+        223.9,
+        12
+      ],
+      "xiyu:yanqi:land": [
+        341.3,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        398.1,
+        21
+      ]
+    },
+    "position": [
+      2465.832,
+      284.501
+    ]
+  },
+  "24901": {
+    "id": "mainland249-01",
+    "seat": "海頭城",
+    "owner": "wei",
+    "court": "曹魏",
+    "resources": {
+      "gold": 125000,
+      "grain": 4352100,
+      "reserves": 116314,
+      "cities": 90,
+      "troops": 283200
+    },
+    "count": 115,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        416.0,
+        23
+      ],
+      "xiyu:shanshan:land": [
+        223.9,
+        12
+      ],
+      "xiyu:yanqi:land": [
+        341.3,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        398.1,
+        21
+      ]
+    },
+    "position": [
+      2465.832,
+      284.501
+    ]
+  },
+  "26305": {
+    "id": "mainland263-05",
+    "seat": "海頭城",
+    "owner": "wei",
+    "court": "曹魏",
+    "resources": {
+      "gold": 118122,
+      "grain": 4058120,
+      "reserves": 110214,
+      "cities": 88,
+      "troops": 345200
+    },
+    "count": 75,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        416.0,
+        23
+      ],
+      "xiyu:shanshan:land": [
+        223.9,
+        12
+      ],
+      "xiyu:yanqi:land": [
+        341.3,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        398.1,
+        21
+      ]
+    },
+    "position": [
+      2465.832,
+      284.501
+    ]
+  },
+  "27911": {
+    "id": "mainland279-11",
+    "seat": "海頭城",
+    "owner": "wei",
+    "court": "西晉",
+    "resources": {
+      "gold": 159885,
+      "grain": 6315430,
+      "reserves": 157527,
+      "cities": 115,
+      "troops": 283200
+    },
+    "count": 41,
+    "routes": {
+      "dunhuang:xiyu:land": [
+        416.0,
+        23
+      ],
+      "xiyu:shanshan:land": [
+        223.9,
+        12
+      ],
+      "xiyu:yanqi:land": [
+        341.3,
+        18
+      ],
+      "xiyu:cheshi:land": [
+        398.1,
+        21
+      ]
+    },
+    "position": [
+      2465.832,
+      284.501
+    ]
+  }
+}
