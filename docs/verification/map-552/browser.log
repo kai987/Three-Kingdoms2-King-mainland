@@ -1,0 +1,43 @@
+188-06 record-106 preview and UHD decoded
+100% small atlas 0.358 0
+{
+  zoom: 1,
+  label: '100%',
+  viewport: [ 1350, 752 ],
+  view: [ 3769.94677734375, 2100 ],
+  scale: 0.3580952410556816,
+  range: 'atlas',
+  ink: 'small',
+  tiles: 0,
+  river: [ 82, 'rgb(97, 153, 158)|1|1|1.25px|1.2px, 3.4px|inline' ],
+  sea: [ 77, 'rgb(97, 153, 158)|1|1|1.25px|6px, 5px|inline' ]
+}
+125% normal atlas 0.448 0
+156% normal atlas 0.560 0
+195% normal atlas 0.699 0
+244% normal atlas 0.874 0
+305% near atlas 1.093 0
+381% near atlas 1.366 0
+477% close regional 1.708 0
+596% close regional 2.134 0
+745% close local 2.668 0
+931% close local 3.335 0
+1164% close local 4.169 0
+1455% close local 5.211 4
+1819% close local 6.514 4
+2274% close local 8.142 4
+2400% close local 8.594 4
+region 300% close 2200%
+390px viewport [
+  [ '100%', '0.179', 0 ],
+  [ '300%', '0.536', 0 ],
+  [ '1200%', '2.143', 0 ],
+  [ '2400%', '4.286', 4 ]
+]
+in campaign [
+  [ '100%', '0.279', 0 ],
+  [ '300%', '0.837', 0 ],
+  [ '1200%', '3.347', 0 ],
+  [ '2400%', '6.694', 4 ]
+]
+4 topics, 3 ice states, separate river and sea switches OK

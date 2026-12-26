@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>献帝即位 · 航道与日文字样</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071c1b;color:#ffedcb;font:17px/1.65 system-ui,sans-serif}
+main{max-width:1080px;padding:25px 22px 60px;margin:auto}
+h1,h2{font-family:"Songti SC",serif;letter-spacing:.07em;line-height:1.28}
+h1{font-size:clamp(25px,4vw,38px);margin:.6em 0}
+h2{font-size:clamp(22px,3vw,29px);margin:1.35em 0 .4em}
+nav{display:flex;gap:22px;align-items:center;border-bottom:1px solid #7c6948;padding:5px 0 14px;font-size:15px;flex-wrap:wrap}
+nav span{margin-right:auto;font:17px Georgia,serif;color:#ddbc7e;letter-spacing:.06em}
+a{color:#ead1a0;text-underline-offset:4px}p,figcaption{color:#c5d2c8;margin:.5em 0 1em}
+img{width:100%;display:block;height:auto}
+figure{margin:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figcaption{font-size:15px;text-align:center}
+details{margin:.5em 0}summary{cursor:pointer;color:#efcf98;margin-bottom:12px}
+fieldset{padding:0;border:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
+button{cursor:pointer;border:1px solid #958053;padding:6px 14px;background:transparent;color:#f4daa5;font:inherit;font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{background:#ecd39c;color:#0d2422}
+#map{margin-top:14px;aspect-ratio:1350/880}
+#type img{border:1px solid #82714f}
+@media(max-width:540px){main{padding:15px 12px}body{font-size:15px}nav{gap:12px}button{padding:5px 10px}.pair{gap:6px}}
+</style>
+<main>
+<nav><span>MAP 5.52</span><a href="#court">冕旒</a><a href="#lanes">航道</a><a href="#type">日文字样</a></nav>
+<section id="court">
+<h1>献帝の即位</h1>
+<p>189 年，洛阳。前后两排珠旒分悬于冕板两端，前排垂至鼻尖附近。下图截取两版 4K 封面的同一位置。</p>
+<div class="pair">
+<figure><img src="crown-reference.png" alt="原图的前排珠串藏在头后"><figcaption>修正前</figcaption></figure>
+<figure><img src="detail.png" alt="修正后前排垂在面前，后排在脑后"><figcaption>修正后</figcaption></figure>
+</div>
+<details><summary>查看日文版剧本画廊全景</summary><img loading="lazy" src="court.jpg" alt="日文版 189 年献帝即位全景"></details>
+</section>
+<section id="lanes">
+<h2>浙东海岸的航道</h2>
+<p>赤壁剧本，全域地图。内河用短点线，海上用长虚线。切换倍率比较同一处海岸，点击图片查看原尺寸。</p>
+<fieldset aria-label="选择倍率">
+<button data-image="coast-3" aria-pressed="false">300%</button>
+<button data-image="coast-6" aria-pressed="false">600%</button>
+<button data-image="coast" aria-pressed="true">1300%</button>
+<button data-image="coast-24" aria-pressed="false">2400%</button>
+</fieldset>
+<a id="original" href="coast.jpg"><img id="map" src="coast.jpg" alt="浙东海岸 1300%"></a>
+<p>此窗口的地图可视区为 1350 × 752 CSS 像素。100% 容纳全图，300% 为区域视角，约 1396% 开始载入高清切片，2400% 为上限。窗口越大，越早切换高清层。</p>
+</section>
+<section id="type">
+<h2>日文字样对照</h2>
+<p>四组均使用相同字号和间距。第一组为游戏现用字库。建议保留它的城名与按钮，剧本标题用第三组，战报正文用第四组。</p>
+<a href="type.png"><img loading="lazy" src="type.png" alt="Yuji Syuku、Yuji Boku、Shippori Mincho、Noto Serif JP 的标题、按钮和正文对照"></a>
+</section>
+</main>
+<script>
+for(const button of document.querySelectorAll('button')) button.onclick=()=>{
+ for(const item of document.querySelectorAll('button'))item.setAttribute('aria-pressed',String(item===button));
+ const map=document.querySelector('#map');
+ map.src=document.querySelector('#original').href=button.dataset.image+'.jpg';
+ map.alt='浙东海岸 '+button.textContent;
+};
+</script>
+</html>

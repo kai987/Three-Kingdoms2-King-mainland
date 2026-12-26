@@ -633,7 +633,7 @@ body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
 #stage:has(#district-layer) #realm-areas :is(.realm-halo,.province-borders){display:none}
 #stage:has(#district-layer) #realm-areas .realm-case{stroke-width:1.65;stroke:#352216}
 #stage:has(#district-layer) #realm-areas .realm-rim{stroke:#ffdf92;stroke-width:1;stroke-dasharray:none}
-#stage:has(#district-layer):not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.23}
+#stage:has(#district-layer):not([data-network=true]) :is(.road-underlay,.road-line,[id=bridge-layer]){opacity:.23}
 #stage:has(#district-layer) .realm-title{font-family:var(--ui);fill:#ffecca;opacity:1;stroke-width:.11em}
 /* Only the opening map accepts taps on land. Leave routes, castle targets
    and the campaign's separate thematic overlays in their own layers. */
@@ -1372,7 +1372,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 #stage:has(#district-layer):not([data-network=true]) #world-map[data-range=atlas]:not([data-districts]){
  & #realm-areas .realm-tints [data-territory]{stroke:#ffdf99;stroke-opacity:.8}
  & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.46)}
- & :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[id=bridge-layer]){opacity:.09}
+ & :is(.road-underlay,.road-line,[id=bridge-layer]){opacity:.09}
  &:not([data-gis]) .fort-pivot{transform:scale(.86)}
  &:not([data-gis]) .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
  & .city-hit:not(:hover,:focus-visible,.selected) .map-fort:not([data-capital],[data-tier=giant],[data-tier=large]){
@@ -1441,7 +1441,6 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & #realm-areas .realm-rim{stroke:#badcd5;stroke-dasharray:5 4;opacity:.58;stroke-width:1.15}
  &[data-no-realm-colour] #realm-areas .realm-rim{display:none}
  & #merchant-shipping{display:inline}
- & .river-lane{stroke:#cbe7d8;stroke-dasharray:2 7;stroke-width:1.25}
  & [data-river-bridge]>path:first-child{stroke:#472c18;stroke-width:1.18}
  & [data-river-bridge]>path:last-child{stroke:#c6a16b;stroke-width:.82;stroke-dasharray:.3 .06}
  & .wharf-stem{opacity:0}
@@ -1452,7 +1451,6 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3;opacity:.86}
  & [data-road-tier=trunk] .road-underlay{stroke:#785631;stroke-width:5.8;opacity:.36}
  & [data-road-tier=trunk] .road-line{stroke:url(#road-earth) #dfbc86;stroke-width:3.8;opacity:.9}
- & :is(.river-lane,.coastal-lane){opacity:.12}
  &:has(.city-tablet[data-focused]) .city-hit.selected:not(.action-target,.march-preview-target,:hover,:focus-visible) .city-outline{stroke:none}
  & .city-tablet[data-focused] path{stroke:#ffdf8e;stroke-width:2.5;fill:#134239}
  & .city-tablet[data-focused] text{fill:#ffdfa2}
