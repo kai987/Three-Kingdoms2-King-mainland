@@ -113,14 +113,16 @@ def opening_monthly_income(game, city_id, *, development=None, facility=None):
     return _test_income(game, scale_monthly_grain(facilities.income_after_damage(income, facility['damage'])))
 
 
-def production_basis(game, state, city_id, row, town=None):
+def production_basis(game, state, city_id, row, town=None, *, farming=None):
     base = row['baseline']
     facility = state.extension.get('facilities', {}).get('cities', {}).get(city_id, {})
     town = town_level(game, state, city_id) if town is None else town
+    if farming is None:
+        farming = agriculture.factor(game, state, city_id) if agriculture.FIELD in state.extension else 1000
     return (town, facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
             base['land'], base['industry'], base['population'], base['governance'],
             economy_rules.version(state), grain_units.scale(), grain_units.current_rations(),
-            agriculture.factor(game, state, city_id) if agriculture.FIELD in state.extension else 1000)
+            farming)
 
 
 def _normal_income(game, city_id, state, date, town):
@@ -129,12 +131,13 @@ def _normal_income(game, city_id, state, date, town):
     # are applied by the caller for the specific forecast month.
     phase = getattr(game, '_ai_routes', None)
     row = state.extension.get('city_development', {}).get('cities', {}).get(city_id)
+    farming = agriculture.factor(game, state, city_id) if agriculture.FIELD in state.extension else 1000
     cache = phase[1] if phase and phase[0] is game.catalog.data and row is not None else None
     if cache is not None:
         from . import canals, seismic_belts
         workers = canals.workers(city_id, date) if seismic_belts.seasonal(state) else 0
         key = ('income', city_id, workers, tier_at(game.catalog.data, city_id, *date),
-               production_basis(game, state, city_id, row, town))
+               production_basis(game, state, city_id, row, town, farming=farming))
         if key in cache:
             return cache[key].copy()
     from . import city_development, facilities
@@ -143,8 +146,8 @@ def _normal_income(game, city_id, state, date, town):
     if city_id in state.cities:
         income = city_development.adjust_income(game, state, city_id, income, town=town, date=date)
     income = _test_income(game, scale_monthly_grain(facilities.adjusted_income(state, city_id, income)))
-    if agriculture.FIELD in state.extension:
-        income['grain'] = (income['grain'] * agriculture.factor(game, state, city_id) + 500) // 1000
+    if farming != 1000:
+        income['grain'] = (income['grain'] * farming + 500) // 1000
     if cache is not None:
         cache[key] = income.copy()
     return income

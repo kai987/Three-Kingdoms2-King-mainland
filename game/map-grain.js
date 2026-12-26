@@ -53,7 +53,7 @@
    // total_crop already includes carry and the dated event on compound saves.
    const crop=local?.total_crop??Math.max(local?.crop||0,dated.get(id)||0);
    const capacity=catalog.facilities?.cities?.[id]?.granary?.capacity;
-   rows.push({id,site,owner,stock,production,net,days,fixed,risk,capacity,
+   rows.push({id,site,owner,stock,production,net,days,fixed,risk,capacity,...(a?.farming?{farming:a.farming}:{}),
     crop,carry:local?.carry||0,inbound:inbound.get(id)||0});
   }
   return {rows,owners,teams,sites,destinations};
@@ -96,6 +96,15 @@
   if(report.teams.length)stage.querySelector('#grain-key').insertAdjacentHTML('beforeend',
    `<span class="haul-key">${language==='ja'?'輸送':'運輸'} ${teams.length}　<span data-leg="out">→</span> ${language==='ja'?'往路':'去程'}　<span data-leg="back">⇠</span> ${language==='ja'?'帰路':'返程'}　<span data-leg="held">Ⅱ</span> ${language==='ja'?'待機・通行止':'等待／斷路'}</span>`);
  }
+ // Tiny field strips on the grain layer. One strip per project level.
+ function fields(f,month){
+  if(!f?.kind&&!f?.policy)return '';
+  const color=f.kind&&!f.active?'#938879':f.kind==='water'?'#80cfcb':
+    month>=8&&month<=10?'#efbb54':month>=11||month<=2?'#b69868':'#a3cd68';
+  const strips=Array.from({length:f.level||1},(_,i)=>
+   `<path transform="translate(${4*i} ${2*i})" d="M-19 -14l8 -4 4 2-8 4Z" fill="${color}" stroke="#443227" stroke-width=".7"/>`).join('');
+  return `<g pointer-events="none" data-farm="${f.kind||'policy'}">${strips}${f.policy?'<circle cx="-20" cy="-17" r="2" fill="#ffd775" stroke="#56371b"/>':''}</g>`;
+ }
  function paint(context,report,metric,settings){
   const {stage,position,escape,language}=context;
   const layer=stage.querySelector('#grain-marks');
@@ -120,6 +129,7 @@
    const origin=signed?(value<0?-width:0):-15;
    const warning=r.risk==='urgent'?'M-18 10 -24 20 -12 20Z':r.risk==='low'?'M-22 15 -17 10 -12 15 -17 20Z':'';
    return `<g transform="translate(${x} ${y})" data-grain-city="${escape(r.id)}" data-supply="${r.risk}">
+    ${fields(r.farming,context.game?.month)}
     ${bar?`<rect class="grain-track" x="-16" y="12" width="32" height="6" rx="2"/><rect class="grain-fill"${signed?` data-balance="${value<0?'minus':'plus'}"`:''} x="${origin}" y="13" width="${width}" height="4" rx="1"/>`:''}
     ${bar&&signed?'<path stroke="#fff6da" d="M0 11V19"/>':''}
     ${warning?`<path class="grain-warn" d="${warning}"/>`:''}

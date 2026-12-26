@@ -1,0 +1,39 @@
+"""Verify the raw paired turn records. Wall time is descriptive only."""
+import csv
+import statistics
+import sys
+from pathlib import Path
+
+base = Path('docs/verification/map-567')
+dates = {row['date'] for row in csv.DictReader((base/'openings.tsv').open(),delimiter='\t')}
+
+
+def read(path):
+    with path.open() as stream:
+        rows = list(csv.DictReader(stream, delimiter='\t'))
+    samples = {(r.pop('date'),int(r.pop('mode')),int(r.pop('turn'))):
+               {key:int(value) for key,value in r.items()} for r in rows}
+    expected = {(d,m,t) for d in dates for m in (3,4) for t in (1,2,3)}
+    assert len(rows) == len(samples) == 180 and samples.keys() == expected, expected ^ samples.keys()
+    return samples
+
+
+original = read(base/'observations.tsv')
+if sys.argv[1:]:
+    repeat = read(Path(sys.argv[1]))
+    for key, row in original.items():
+        assert all(n == repeat[key][k] for k,n in row.items() if k != 'ms'), key
+
+for m in (3,4):
+    all_rows = [v for (d,mode,t),v in original.items() if mode == m]
+    ends = [original[d,m,3] for d in dates]
+    print(m, 'median ms', statistics.median(r['ms'] for r in all_rows),
+          'peak convoys', max(r['convoys'] for r in all_rows), 'peak empty',max(r['empty'] for r in all_rows),
+          'end projects',sum(r['projects'] for r in ends), 'with projects',sum(r['projects']>0 for r in ends))
+for metric in ('grain','owners','cities','draws','troops','reserves'):
+    pairs = [(original[d,3,3][metric],original[d,4,3][metric]) for d in dates]
+    delta = [b-a for a,b in pairs]
+    print(metric, min(delta),max(delta), 'matched values',delta.count(0))
+    if metric == 'grain':
+        relative = [(b-a)*100/a for a,b in pairs]
+        print('grain change %', min(relative),max(relative))

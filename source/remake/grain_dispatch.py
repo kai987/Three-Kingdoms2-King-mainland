@@ -1,7 +1,7 @@
 """Faction relief. Quotes are planning data and every load uses logistics.dispatch."""
 from collections import Counter, defaultdict
 
-from . import city_economy, command_books, domestic, facilities, faction_economy
+from . import agriculture, city_economy, command_books, domestic, facilities, faction_economy
 from . import historical_campaigns, logistics, logistics_strategy, strategic_granary, transport_capacity, winter_travel
 from .errors import GameError
 from .officers import ref_sort_key
@@ -22,6 +22,7 @@ def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None
                 reserved_officers.update(order['officers'])
     groups, excluded = defaultdict(list), {}
     automatic = transport_capacity.automation(state, owner)
+    auto_farms = agriculture.mode(state) == agriculture.AUTO
     for key, budget in plan.budgets.items():
         if sources is not None and key not in sources:
             continue
@@ -29,6 +30,9 @@ def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None
         policy = (context.policy(state, city, automatic=automatic) if context else
                   transport_capacity.ai_policy(state,owner,pool['cities'][key]['policy'],automatic=automatic))
         minimum = max(policy['reserve_grain'], budget['minimum_export_floor'])
+        # Do not commit the last emergency reserve from a low-yield farm to exports.
+        if auto_farms and agriculture.factor(game, state, key) < 960:
+            minimum = max(minimum, budget['safety_reserve'])
         if budget['threatened'] or coordinated and (not reserve or budget['front']):
             minimum = max(minimum, budget['safety_reserve'])
         blocker = context.blocker(state, city) if context else transport_capacity.dispatch_blocker(state, city, active)

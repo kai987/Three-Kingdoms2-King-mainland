@@ -911,7 +911,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
 
     def _development_command(self, kind):
         def execute(state,payload):
-            if set(payload) != {'city','actor'}:
+            if set(payload) - {'farm'} != {'city','actor'}:
                 raise GameError('開發參數無效。')
             self._owned_city(state,payload.get('city'),action=True)
             return city_development.execute(self,state,{**payload,'kind':kind},state.player)
@@ -1136,6 +1136,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             scholarship.refresh(self, state)
             state.calendar_cursor = state.year
             self._note(state, f'新年更新人物库，记录{count}项年代事件；未自动招募或复活人物。')
+        agriculture.vacate_departures(self, state)
+        agriculture.promote(self, state)
         regular_incomes = {}
         seats = public_granary.headquarters(self, state)
         new_climate = winter_climate.enabled(state)

@@ -1,0 +1,39 @@
+#!/bin/bash
+# Run from the root. The replay creates only temporary working files.
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="source:tests" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+dir=docs/verification/map-567
+mkdir -p build/m567
+scratch=$(mktemp -d build/m567/recheck.XXXXXX)
+trap 'rm -rf "$scratch"' EXIT
+nice -n 17 shasum -a 256 -c "$dir/inputs.sha256"
+nice -n 17 node tools/map-567/rules.cjs > "$scratch/rules.json"
+cmp "$dir/rules.json" "$scratch/rules.json"
+nice -n 17 python3 tools/map-567/compare.py "$scratch"
+for name in openings factions; do cmp "$dir/$name.tsv" "$scratch/$name.tsv"; done
+nice -n 17 python3 tools/map-567/observations.py
+for test in facilities development_supply_ui map_grain view_cache; do
+ nice -n 17 node "tests/test_remake_$test.cjs"
+done
+nice -n 17 python3 -m unittest test_remake_city_development.AgriculturalRegionTests \
+ test_remake_ability_review.HistoricalLearningTests test_remake_facilities.FacilityTests
+for stage in "$@"; do
+ case "$stage" in
+  terrain)
+   nice -n 17 shasum -a 256 -c "$dir/terrain.sha256"
+   (source tools/map-502/env.sh; nice -n 17 python3 tools/map-567/terrain.py "$scratch")
+   cmp "$dir/districts.tsv" "$scratch/districts.tsv"
+   cmp source/remake/agro_data.py "$scratch/agro_data.py";;
+  openings)
+   mode=0
+   for name in control natural fields policies; do
+    nice -n 17 python3 tools/map-567/openings.py "$mode" > "$scratch/$name.tsv"
+    cmp "$dir/$name.tsv" "$scratch/$name.tsv"
+    mode=$((mode+1))
+   done;;
+  observe)
+   nice -n 17 python3 tools/map-567/observe.py > "$scratch/observations.tsv"
+   nice -n 17 python3 tools/map-567/observations.py "$scratch/observations.tsv";;
+  *) echo "unknown stage: $stage" >&2; exit 2;;
+ esac
+done

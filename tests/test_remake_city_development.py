@@ -726,10 +726,6 @@ class DevelopmentCampaignTests(unittest.TestCase):
             self.assertGreater(examples['184-02', 'shujun'][field], examples['184-02', 'wenshan'][field])
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class AgriculturalRegionTests(unittest.TestCase):
     path = ROOT/'game/data/campaigns/208-10.json'
 
@@ -761,3 +757,130 @@ class AgriculturalRegionTests(unittest.TestCase):
             with self.assertRaises(GameError):
                 session.command('new',dict(payload,agriculture=bad),session.revision)
             self.assertEqual(saved,session.export_save(compact=True))
+
+    def test_paid_fields_revalidate_and_preserve_tenure(self):
+        from remake import agriculture as ag
+        session = CampaignSession([self.path], record_journal=False)
+        view = session.command('new', dict(faction='wei', seed=2026, agriculture=3), 0)
+        key = 'henan'
+        city = view['catalog']['city_development']['cities'][key]
+        ident = city['eligible_actors'][0]
+        order = dict(city=key, actor=ident, farm='civil')
+        original = session.export_save(compact=True)
+        for kind, project in [('develop_industry','civil'), ('develop_land','bad'), ('develop_land',None)]:
+            with self.assertRaises(GameError):
+                session.command(kind, dict(order, farm=project), session.revision)
+            self.assertEqual(original, session.export_save(compact=True))
+        for level in (1, 2, 3):
+            prior = session.game.state
+            gold = prior.cities[key].gold
+            draws = prior.rng.draws
+            view = session.command('develop_land', order, session.revision)
+            state = session.game.state
+            self.assertEqual(state.rng.draws, draws + 2)
+            self.assertLess(state.cities[key].gold, gold)
+            info = view['catalog']['city_agriculture'][key]['farming']
+            self.assertEqual(view['catalog']['city_agriculture']['yingchuan']['farming']['policy'], '許下屯田')
+            self.assertEqual(info['level'], level)
+            self.assertEqual(info['office'], '典農中郎將' if level == 3 else '典農校尉')
+            self.assertGreater(info['total'], info['natural'])
+            self.assertLessEqual(info['total'], info['natural'] * 108//100)
+            self.assertEqual(ag.factor(session.game, state, key), info['total'])
+        saved = session.export_save(compact=True)
+        session.load_save(saved, session.revision)
+        self.assertEqual(saved, session.export_save(compact=True))
+        game, state = session.game, session.game.state
+        ag.appoint(state, state.cities[key], 'water', ident)
+        self.assertEqual(ag.details(game, state, key)['level'], 1)
+        ag.appoint(state, state.cities['hanzhong'], 'civil', None)
+        with patch.object(game, '_march_ids', return_value={ident}) as absent:
+            ag.vacate_departures(game, state)
+            absent.assert_called_once_with(state)
+        self.assertIsNone(ag.details(game, state, key)['officer'])
+        state.cities[key].owner = 'wu'
+        development.synchronize(game, state)
+        self.assertEqual(ag.factor(game, state, key), ag.natural(game.catalog, key))
+        self.assertNotIn(key, state.extension[ag.FIELD]['projects'])
+
+    def test_same_turn_farm_forecasts_and_monthly_credits(self):
+        from remake import agriculture as ag, city_economy, public_granary
+        session = CampaignSession([self.path], record_journal=False)
+        session.command('new', dict(faction='observer', seed=2026, agriculture=3, public_granary_version=1), 0)
+        game, key = session.game, 'henan'
+        state = game.state
+        city = state.cities[key]
+        with patch.object(game, '_ai_routes', (game.catalog.data, {}), create=True), \
+                patch.object(ag, 'factor', wraps=ag.factor) as factor, \
+                patch.object(city_economy, '_monthly_base_income', wraps=city_economy._monthly_base_income) as base:
+            first = city_economy.monthly_income(game, key, state)
+            self.assertEqual(first, city_economy.monthly_income(game, key, state))
+            ag.appoint(state, city, 'civil', city.roster.officer_ids[0])
+            second = city_economy.monthly_income(game, key, state)
+            self.assertGreater(second['grain'], first['grain'])
+            self.assertEqual(base.call_count, 2)
+            self.assertEqual(factor.call_count, 3)
+        from remake import grain_market
+        # The existing autumn harvest and domestic bonus have separate deposits
+        # after restocking. Compare regular receipts when their ledger closes.
+        original = grain_market.restock
+        def check_month(game, state, incomes):
+            expected = {c.id for c in state.cities.values() if c.owner != 'neutral'}
+            self.assertEqual(set(incomes), expected)
+            self.assertCountEqual([(c.args[2].id, c.args[3]) for c in pay.call_args_list],
+                                  [(key, row['grain']) for key, row in incomes.items()])
+            return original(game, state, incomes)
+        with patch.object(public_granary, 'credit_crop', wraps=public_granary.credit_crop) as pay, \
+                patch.object(grain_market, 'restock', side_effect=check_month) as restock:
+            for i in range(3):
+                game.command('observe_turn', {}, game.revision)
+                if i < 2:
+                    pay.assert_not_called()
+            restock.assert_called_once()
+
+    def test_farm_calendar_shortages_and_reserve(self):
+        from remake import agriculture as ag, grain_dispatch
+        game = Campaign(Catalog(self.path), record_journal=False)
+        state = game._new('wei', 2026)
+        key = 'yingchuan'
+        city = state.cities[key]
+        state.year, state.month = 196, 9
+        ag.configure(game, state, ag.AUTO)
+        self.assertFalse(state.extension[ag.FIELD]['policies'])
+        state.month = 10
+        with patch.object(game, '_note', wraps=game._note) as note:
+            ag.promote(game, state)
+            ag.promote(game, state)
+            note.assert_called_once()
+        self.assertEqual(state.extension[ag.FIELD]['policies'], {key:'wei'})
+        city.reserves = 499
+        self.assertNotIn('military', ag.options(game, state, city))
+        city.reserves += 1
+        with patch.object(ag, 'frontier', return_value=True):
+            self.assertEqual(ag.recommend(game, state, city, True), 'front')
+            ag.appoint(state, city, 'front', None)
+            self.assertTrue(ag.details(game, state, key)['active'])
+        with patch.object(ag, 'frontier', return_value=False):
+            self.assertFalse(ag.details(game, state, key)['active'])
+        budget = dict(minimum_export_floor=100, reserved_grain=0, safety_reserve=500,
+                      front=False, threatened=False)
+        plan = SimpleNamespace(owner='wei', budgets={key:budget})
+        context = SimpleNamespace(activity={}, absent_troops=set(), posts={}, assigned=set(),
+            policy=lambda *a, **kw: dict(enabled=True, reserve_grain=50, max_grain=5000, max_officers=1,
+                                       allow_sea=True, allow_special=False),
+            blocker=lambda *a: None, lightest=lambda *a, **kw: 1)
+        def donors():
+            return grain_dispatch._donors(game, state, plan, coordinated=True, reserve=True, context=context)
+        city.grain = 500
+        with patch.object(ag, 'factor', return_value=959) as factor:
+            self.assertEqual(donors()[1], {key:'source_minimum_reserve'})
+            factor.assert_called_once_with(game, state, key)
+            city.grain += 1
+            self.assertEqual(donors()[0][True,False][0][3], 500)
+            state.extension[ag.FIELD]['mode'] = ag.HISTORY
+            self.assertEqual(donors()[0][True,False][0][3], 100)
+            self.assertIsNone(ag.recommend(game, state, city, True))
+            self.assertEqual(factor.call_count, 2)
+
+
+if __name__ == '__main__':
+    unittest.main()

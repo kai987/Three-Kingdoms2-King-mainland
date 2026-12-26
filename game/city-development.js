@@ -15,12 +15,15 @@
    [choose(locale,'人口','人口'),c.population,populationLimit],[choose(locale,'統治度','統治度'),c.governance,100]
   ].map(([k,v,cap])=>`<div><dt>${k}</dt><dd>${esc(v)}<small> / ${cap}</small></dd></div>`).join('')}</dl>`;
  }
+ const farmNames={civil:['民屯','民屯'],military:['軍屯','軍屯'],water:['興修水利','灌漑整備'],front:['前線屯田','前線屯田']};
+ const farmJapanese={'勸農官':'勧農官','典農中郎將':'典農中郎将','廣淮陽渠':'広淮陽渠','黃沙勸農':'黄沙の勧農'};
  function agriculture(detail){
   const number=value=>esc(value),signed=value=>number(value>0?'+'.concat(value):value);
   const rate=value=>number(value)+'%',times=value=>number(value.toFixed(3))+'×';
   const render=locale=>{
    const field=(tc,ja,value,key)=>'<div><dt>'+choose(locale,tc,ja)+'</dt><dd data-agriculture-'+key+'>'+value+'</dd></div>';
    const stage=['前期','中期','後期'][detail.land_stage-1];
+   const f=detail.farming,local=label=>esc(locale==='ja'?farmJapanese[label]||label:label);
    return '<details data-locale-only="'+locale+'" data-l10n-native="'+locale+'" data-city-agriculture><summary>'+choose(locale,'農業與月收支明細','農業と月間収支の内訳')+'</summary><dl class="development-stats">'+
     field('居民人口','住民人口',number(detail.population),'population')+
     field('町等級','町の段階',number(detail.town),'town')+
@@ -34,6 +37,9 @@
     field('災害損傷','災害損傷',number(detail.damage)+'/50','damage')+
     (detail.farming?field('自然糧產','自然収量',rate(detail.farming.natural/10),'natural')+
      field('含農政倍率','農政込みの倍率',rate(detail.farming.total/10),'farming'):'')+
+    (f?.kind?field('屯田','屯田',choose(locale,...farmNames[f.kind])+' '+f.level+'/3'+(f.active?'':choose(locale,'（暫停）','（休止）')),'farm')+
+     field(local(f.office),local(f.office),esc(f.officer||choose(locale,'待委任','空席')),'office'):'')+
+    (f?.policy?field('史實推廣','史実の奨励策',local(f.policy)+' +2%','policy'):'')+
     field('常規月產糧','月間の通常収穫',number(detail.regular_grain),'production')+
     field('民政官累計加成','民政官の累積補正','+'+number(detail.civil_bonus),'civil-bonus')+
     field('居民月耗糧','住民の月間消費',number(detail.civilian_grain)+' ('+rate(detail.resident_rate_percent)+')','civilian')+
@@ -62,13 +68,23 @@
    const q=quote(v,token.city,token.actor,token.kind),cash=v.game.cities[token.city].gold;
    const governorBonus=Number.isInteger(q?.governor_bonus_percent)?'+'+q.governor_bonus_percent+'%':'—';
    const ready=!pending&&!isBusy()&&!isPreview()&&v.game.phase==='city'&&q?.eligible===true&&cash>=q.gold_max&&root.GameCommandBooks?.can(v,token.kind)===true;
-   openDialog(text('城池開發','都市の開発')+' · '+i18n.t(cityName(token.city)),`<div data-development-dialog>${summary(v,token.city,locale())}<label class="field">${text('執行武將（按開發能力排序）','実行武将（開発能力順）')}<select id="development-actor">${available.map(id=>`<option value="${esc(id)}" ${String(id)===String(token.actor)?'selected':''}>${esc(i18n.t(name(id)))} · ${esc(root.GameFacilities?.attributes(v,id,locale())||'')}</option>`).join('')||`<option value="">${text('無可用武將','行動できる武将がいません')}</option>`}</select></label><label class="field">${text('開發項目','開発項目')}<select id="development-kind">${Object.entries(kinds).map(([k,labels])=>`<option value="${k}" ${k===token.kind?'selected':''}>${choose(locale(),...labels)}</option>`).join('')}</select></label><p id="development-quote" role="status">${q?.skill!=null?text('開發能力','開発能力')+' '+q.skill+' · ':''}${text('資金','資金')} ${range(q?.gold_min,q?.gold_max)} · <span id="development-governor-bonus">${text('太守加成','太守補正')} ${governorBonus}</span> · <span id="development-gain">${text('加成後增幅','補正後の上昇量')} ${range(q?.gain_min,q?.gain_max)}${q?.development==='population'?'人':''}</span> · ${text('統治度','統治度')} +${range(q?.governance_gain_min,q?.governance_gain_max)}</p>${root.GameCommandBooks?.html(v,{kind:token.kind,locale:locale()})||''}<p class="small" id="development-boundary">${!q?text('目前無可執行的武將。','現在、実行できる武将がいません。'):!q.eligible?text('已達上限或目前無法開發。','上限に達しているか、現在は開発できません。'):cash<q.gold_max?text('請備妥費用範圍的最高資金。','費用範囲の最大額を用意してください。'):''}</p><details><summary>${text('規則與來源','規則と出典')}</summary><p class="small">${text('農業以政治 75%、知力 25% 計算，商業以知力 75%、政治 25% 計算。人口與費用仍依知力。太守知力加成計入實際增幅。人口以百人為單位。確認後抽取費用與增幅。各城初值、每月收入與旬制為本作適配。統治低於50有經濟損失風險，與防災分開計算。','農業は政治75%・知力25%、商業は知力75%・政治25%。人口と費用は知力に基づきます。実際の上昇量には太守の知による補正が加わります。人口は100人単位です。確認後に費用と上昇量を抽選します。各都市の初期値・月収・旬制は本作の調整です。統治50未満では防災とは別に経済損失の危険があります。')}</p></details></div>`,`<button data-cancel>${text('返回','戻る')}</button><button id="development-confirm" class="primary" ${ready?'':'disabled'}>${text('確認開發','開発を実行')}</button>`);
+   const f=v.catalog.city_agriculture?.[token.city]?.farming;
+   const options=token.kind==='develop_land'&&f?.choices?.length?f.choices:[];
+   if(!options.includes(token.farm))token.farm='';
+   const tenure=f?.kind?` · ${text(...farmNames[f.kind])} ${f.level}/3 · ${esc(locale()==='ja'?farmJapanese[f.office]||f.office:f.office)} ${esc(f.officer||text('待委任','空席'))}`:'';
+   const current=f?`<p class="small" id="development-tenure">${text('自然糧產','自然収量')} ${f.natural/10}% → ${text('含農政','農政込み')} ${f.total/10}%${tenure}</p>`:'';
+   const farms=options.length?`<label class="field">${text('屯田委任','屯田の任命')}<select id="development-farm">
+    <option value="">${text('只開墾，不變更屯田','開墾のみ・屯田は変更なし')}</option>
+    ${options.map(k=>`<option value="${k}" ${token.farm===k?'selected':''}>${text(...farmNames[k])} · ${k===f.kind?Math.min(3,f.level+1):1}/3</option>`).join('')}</select></label>
+    <p class="small">${text('執行武將兼管農事，離任後須重新委任。同類升級，改種從一級開始。民屯利人口，水利助薄地。軍屯須預備兵 500，前線另須鄰敵。','実行武将が農事を担当します。離任後は再任が必要です。同種は昇級、変更は一段階から。人口の多い地は民屯、痩せ地は灌漑が有利です。軍屯は予備兵500以上、前線は隣接する敵が必要です。')}</p>`:'';
+   openDialog(text('城池開發','都市の開発')+' · '+i18n.t(cityName(token.city)),`<div data-development-dialog>${summary(v,token.city,locale())}<label class="field">${text('執行武將（按開發能力排序）','実行武将（開発能力順）')}<select id="development-actor">${available.map(id=>`<option value="${esc(id)}" ${String(id)===String(token.actor)?'selected':''}>${esc(i18n.t(name(id)))} · ${esc(root.GameFacilities?.attributes(v,id,locale())||'')}</option>`).join('')||`<option value="">${text('無可用武將','行動できる武将がいません')}</option>`}</select></label><label class="field">${text('開發項目','開発項目')}<select id="development-kind">${Object.entries(kinds).map(([k,labels])=>`<option value="${k}" ${k===token.kind?'selected':''}>${choose(locale(),...labels)}</option>`).join('')}</select></label>${current}${farms}<p id="development-quote" role="status">${q?.skill!=null?text('開發能力','開発能力')+' '+q.skill+' · ':''}${text('資金','資金')} ${range(q?.gold_min,q?.gold_max)} · <span id="development-governor-bonus">${text('太守加成','太守補正')} ${governorBonus}</span> · <span id="development-gain">${text('加成後增幅','補正後の上昇量')} ${range(q?.gain_min,q?.gain_max)}${q?.development==='population'?'人':''}</span> · ${text('統治度','統治度')} +${range(q?.governance_gain_min,q?.governance_gain_max)}</p>${root.GameCommandBooks?.html(v,{kind:token.kind,locale:locale()})||''}<p class="small" id="development-boundary">${!q?text('目前無可執行的武將。','現在、実行できる武将がいません。'):!q.eligible?text('已達上限或目前無法開發。','上限に達しているか、現在は開発できません。'):cash<q.gold_max?text('請備妥費用範圍的最高資金。','費用範囲の最大額を用意してください。'):''}</p><details><summary>${text('規則與來源','規則と出典')}</summary><p class="small">${text('農業以政治 75%、知力 25% 計算，商業以知力 75%、政治 25% 計算。人口與費用仍依知力。太守知力加成計入實際增幅。人口以百人為單位。確認後抽取費用與增幅。各城初值、每月收入與旬制為本作適配。統治低於50有經濟損失風險，與防災分開計算。','農業は政治75%・知力25%、商業は知力75%・政治25%。人口と費用は知力に基づきます。実際の上昇量には太守の知による補正が加わります。人口は100人単位です。確認後に費用と上昇量を抽選します。各都市の初期値・月収・旬制は本作の調整です。統治50未満では防災とは別に経済損失の危険があります。')}</p></details></div>`,`<button data-cancel>${text('返回','戻る')}</button><button id="development-confirm" class="primary" ${ready?'':'disabled'}>${text('確認開發','開発を実行')}</button>`);
    query('#development-actor').onchange=e=>{if(pending)return;token.actor=root.GameFacilities?.ref(e.target.value)??e.target.value;token.picked=true;render();};
+   if(options.length)query('#development-farm').onchange=e=>{if(!pending)token.farm=e.target.value;};
    query('#development-kind').onchange=e=>{if(pending)return;token.kind=e.target.value;if(!token.picked)token.actor=null;render();};
    query('#development-confirm').onclick=async()=>{
     if(!valid(token)||!readyNow(token))return;
     pending=true;query('#development-confirm').disabled=true;
-    try{await command(token.kind,{city:token.city,actor:token.actor});}
+    try{await command(token.kind,{city:token.city,actor:token.actor,...(token.farm?{farm:token.farm}:{})});}
     finally{pending=false;if(valid(token))render();}
    };
    i18n.apply();

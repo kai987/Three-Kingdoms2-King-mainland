@@ -12,7 +12,8 @@ def read(name):
     assert len(result) == len(rows) and len({k[0] for k in result}) == 30
     return result
 
-names = ['control', 'natural', *sys.argv[1:]]
+out = Path(sys.argv[1]) if len(sys.argv)>1 else root
+names = ['control', 'natural', 'fields', 'policies']
 values = [read(n) for n in names]
 groups = defaultdict(lambda:[0]*len(names))
 for name, data in zip(names, values):
@@ -25,7 +26,7 @@ for row in values[0]:
         for i, data in enumerate(values):
             groups[date,group][i] += data[row]
 for whole in (True,False):
-    with (root/('openings.tsv' if whole else 'factions.tsv')).open('w') as f:
+    with (out/('openings.tsv' if whole else 'factions.tsv')).open('w') as f:
         print('date','faction',*names,*[n+'_delta_percent' for n in names[1:]],sep='\t',file=f)
         results = []
         for (date,owner), data in sorted(groups.items()):

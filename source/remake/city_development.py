@@ -8,7 +8,7 @@ the extension, debit stocks, or advance the campaign random generator.
 from copy import deepcopy
 from hashlib import sha256
 
-from . import capital_openings, command_books, commandery_population, grain_units, large_city_population
+from . import agriculture, capital_openings, command_books, commandery_population, grain_units, large_city_population
 from . import ordinary_population_north, ordinary_population_southeast
 from . import ordinary_population_southwest, ordinary_population_west
 from . import economy_rules, winter_climate, epidemic_effects, epidemics, seismic_belts
@@ -306,9 +306,12 @@ def synchronize(game, state, *, foundings=()):
         row = pool['cities'][key]
         if row['owner'] != city.owner:
             row.pop('garrison_spirit', None)
+            agriculture.relinquish(state, key)
         row['owner'] = city.owner
     for key in set(pool['cities'])-set(state.cities):
         del pool['cities'][key]
+        agriculture.relinquish(state, key)
+    agriculture.vacate_departures(game, state)
     for owner in game.catalog.factions:
         if owner != 'neutral':
             pool['auto_turns'].setdefault(owner, 0)
@@ -479,13 +482,16 @@ def quote(game, state, city_id, actor, kind, owner=None, *, absent=None):
 
 def execute(game, state, payload, owner, *, batch_absent=None):
     """One accepted operation consumes one shared order and two seeded draws."""
-    if not isinstance(payload, dict) or set(payload) != {'city', 'actor', 'kind'}:
+    if not isinstance(payload, dict) or set(payload)-{'farm'} != {'city', 'actor', 'kind'}:
         raise GameError('都市開發參數無效。')
     offer = quote(game, state, payload['city'], payload['actor'], payload['kind'], owner, absent=batch_absent)
     if not offer['eligible']:
         raise GameError({'disabled': '本戰役未啟用都市開發。', 'at_capacity': '開發與統治度已達上限。',
                          'gold': '本城資金不足，請備妥報價上限。', 'command_books': '本勢力命令書不足。'}
                         .get(offer['reason'], '請選擇本城健康、在場且可任職的執行武將。'))
+    if 'farm' in payload and (offer['development'] != 'land' or payload['farm'] not in
+                              agriculture.options(game, state, state.cities[payload['city']])):
+        raise GameError('本城不符合屯田條件。')
     # Eligibility precedes every write/draw; Campaign commands execute on copies.
     # Only auto_turn supplies a roster snapshot after synchronizing ownership.
     if batch_absent is None:
@@ -501,6 +507,8 @@ def execute(game, state, payload, owner, *, batch_absent=None):
     row[field] += gain
     row['governance'] = min(100, governance + _governance_increase(field, gain))
     state.extension['officer_actions'][str(actor)] = state.turn
+    if 'farm' in payload:
+        agriculture.appoint(state, city, payload['farm'], actor)
     details = dict(actor=state.officers[actor].person_id, development=field, gold=cost,
                    before=before, after=row[field], gain=gain,
                    governance_before=governance, governance_after=row['governance'])
@@ -704,8 +712,12 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
             budget = cities[key].gold - floors.get(key, gold_floor)
             actor = min(((-development_skill(p, field), ref_sort_key(ident), ident)
                          for cost, ident, p in developers[key] if cost <= budget))[2]
-            receipt = execute(game, state, dict(city=key, kind=kinds[field], actor=actor),
-                              owner, batch_absent=absent)
+            order = dict(city=key, kind=kinds[field], actor=actor)
+            if field == 'land' and agriculture.FIELD in state.extension:
+                project = agriculture.recommend(game, state, cities[key], key in shortages)
+                if project:
+                    order['farm'] = project
+            receipt = execute(game, state, order, owner, batch_absent=absent)
             totals[field] += receipt['gain']
             results.append(dict(city=key, **receipt))
             continue

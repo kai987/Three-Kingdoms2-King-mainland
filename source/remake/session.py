@@ -2,7 +2,7 @@
 from copy import deepcopy
 from threading import RLock
 from .view_transport import encoding
-from . import southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from . import agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import city_names,map_names,presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -241,8 +241,7 @@ class CampaignSession:
                 active_bill = garrison_grain_cost(self.game.catalog.data, key, year, month, stationed.get(key, 0), 0)
                 facility = result['catalog']['facilities']['cities'][key]
                 details[key] = _agricultural_balance(factors, balance, bonus, active_bill, wage, facility)
-                if 'agriculture' in state.extension:
-                    from . import agriculture
+                if agriculture.FIELD in state.extension:
                     details[key]['farming'] = agriculture.details(self.game, state, key)
                 if town < 3 and city.owner == state.player:
                     next_town = town + 1

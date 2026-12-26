@@ -19,6 +19,18 @@ def collect(path, mode):
     if mode:
         from remake import agriculture
         agriculture.configure(game, state, mode)
+        # An explicit counterfactual, not recorded player orders. Hold the
+        # portfolio identical between 2 and 3. Do not spend money or move troops.
+        if mode >= 2:
+            for city in state.cities.values():
+                if city.owner == 'neutral':
+                    continue
+                people = [state.officers[i] for i in city.roster.officer_ids
+                          if state.officers[i].health and state.officers[i].alive]
+                if people:
+                    officer = max(people, key=lambda o: (o.profile.politics, o.profile.intellect))
+                    kind = 'water' if agriculture.natural(game.catalog, city.id) < 960 else 'civil'
+                    agriculture.appoint(state, city, kind, officer.runtime_id)
     for key, city in sorted(state.cities.items()):
         if city.owner == 'neutral':
             continue
