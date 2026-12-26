@@ -2,7 +2,7 @@
 Season windows, masks, damage and thresholds are campaign parameters.
 """
 from hashlib import sha256
-from . import seismic_belts, winter_climate, winter_weather, historical_disasters, linked_weather, epidemic_effects, epidemics
+from . import seismic_belts, winter_climate, winter_weather, historical_disasters, linked_weather, epidemic_effects, epidemics, world_climate
 
 VERSION = seismic_belts.REGIONAL_VERSION
 NAMES = dict(dust='沙塵暴', typhoon='颱風', locust='蝗災', cold='寒潮',
@@ -143,6 +143,8 @@ def events(catalog, state, data, date, turn, active):
                 strike(city, 'typhoon', strength-1)
 
     regional = seismic_belts.world_enabled(state)
+    local = seismic_belts.local_climate(state)
+    fronts, snowing, dust = {}, set(), []
     if regional:
         # Independent tracks. An entire basin shares the draw, not its neighbours.
         tracks = (
@@ -152,12 +154,14 @@ def events(catalog, state, data, date, turn, active):
             ('lanka', 'madurai anuradhapura', {5:1,10:2,11:3,12:2}),
             ('champa', 'linyi', {8:2,9:4,10:6,11:4}),
         )
+        if local:
+            tracks += world_climate.CYCLONES
         for basin, coast, months in tracks:
             if month in months and draw('cyclone', basin) < months[month]:
                 strength = 1+draw('cyclone-level', basin, limit=3)
                 for city in coast.split():
                     strike(city, 'typhoon', strength)
-        if month in (3,4,5) and draw('steppe-dust') < 12:
+        if not local and month in (3,4,5) and draw('steppe-dust') < 12:
             for city in ('danhan','east_xianbei','cheshi','shule','yutian','qiuci','shanshan','xiyu'):
                 if draw('dust-cell', city) < 45:
                     strike(city, 'dust', 1+draw('dust-level',city,limit=3))
@@ -167,6 +171,10 @@ def events(catalog, state, data, date, turn, active):
     for city in sorted(active):
         site = catalog.climate.cities[city]
         region = site['climate_region_id']
+        if local and city in world_climate.MONTHS:
+            if world_climate.exposure(city, month, fronts, draw, strike, previous.get(city,{}), data['links'], snowing):
+                dust.append(city)
+            continue
         if regional and city in linked_weather.TROPICS:
             continue
         north = region in NORTH
@@ -195,7 +203,13 @@ def events(catalog, state, data, date, turn, active):
         if month in season and draw('hail',city,limit=1000) < (24 if high else 10 if north else 5):
             strike(city,'hail',1+draw('hail-level',city,limit=3))
     if linked:
-        causes = linked_weather.water(catalog, data, date, turn, active, hits, draw, regional=regional)
+        causes = linked_weather.water(catalog, data, date, turn, active, hits, draw, regional=regional,
+                                      local=local, snowing=snowing)
+        if dust:
+            wet = set(data['habitat'].get(str(turn),{}).get('wet',()))
+            for city in dust:
+                if city not in wet and city not in snowing and draw('dust-cell',city) < 45:
+                    strike(city,'dust',1+draw('dust-level',city,limit=3))
         for city, cause in causes.items():
             data['links'].setdefault(city, []).append(cause)
         _land_events(data, month, turn, active, draw, strike, linked)

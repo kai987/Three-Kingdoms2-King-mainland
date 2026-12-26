@@ -3,7 +3,7 @@
 Rates are game parameters, not measured probabilities for ancient China.
 Only rainfall classes and outcomes are retained, never random generator state.
 """
-from . import seismic_belts
+from . import seismic_belts, world_climate
 
 WATER = ('flood', 'drought')
 RATES = {
@@ -61,7 +61,7 @@ TROPICS = frozenset(
     'tamralipti madurai anuradhapura pyu halin shan ksetra funan oceo jinlin dunxun linyi panpan langyaxiu sidiao yediao'.split())
 
 
-def water(catalog, data, date, turn, active, hits, draw, *, regional=False):
+def water(catalog, data, date, turn, active, hits, draw, *, regional=False, local=False, snowing=()):
     """Classify precipitation, then apply runoff or persistent soil deficit."""
     if not catalog.data.get('facility_rules', {}).get('disasters_enabled', True):
         return {}
@@ -88,7 +88,11 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False):
         site = catalog.climate.cities[city]
         region = site['climate_region_id']
         profile = CLIMATE.get(city) if regional else None
-        if profile:
+        normal = world_climate.MONTHS.get(city) if local else None
+        if normal:
+            normal = normal[month-1]
+            region = 'basin-' + world_climate.BASIN[city]
+        elif profile:
             region = 'monsoon-' + (peninsula if profile[0] == 'okjeo' else profile[0])
         if region not in zones:
             # Neighbours share a wet/dry tendency but not the same rainfall.
@@ -100,6 +104,7 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False):
         now = hits.get(city, {})
         storm = previous.get('typhoon', 0)
         melt = (previous.get('snow', 0) if month in (2, 3, 4, 5)
+                and (not normal or normal.mean > 0)
                 and not ('cold' in now or 'snow' in now) else 0)
         rain = draw('precipitation', city, limit=1000)
         # Wet weather breaks a sequence of dry intervals. No drought under
@@ -107,7 +112,12 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False):
         wet = rain < 100 + 35*band or 'typhoon' in now or 'snow' in now or storm or melt
         dry_limit = (195 + 55*(region in DRY) - 45*(region in SOUTH)
                      + 40*(4 <= month <= 9) + 35*(2-band))
-        if profile:
+        if normal:
+            if city in snowing:
+                record.setdefault('snowing', []).append(city)
+            wet = bool(rain < normal.wet + 24*(band-2) or 'typhoon' in now or storm or melt or city in snowing)
+            dry_limit = normal.deficit + 25*(2-band)
+        elif profile:
             _, months, flood, deficit = profile
             rainy = month in months
             wet = wet or (rainy and rain < 260 + 40*band)
@@ -119,7 +129,11 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False):
         base = RAIN[month-1] + band + (4 if region in SOUTH else 0)
         if region in DRY and month not in (6, 7, 8):
             base = max(1, base//2)
-        if profile:
+        if normal:
+            base = max(0, normal.flood + band - 2)
+            if normal.mean <= 0:
+                base = 0
+        elif profile:
             base = (flood if rainy else 2) + band
         elif river and low:
             base *= 2
@@ -128,14 +142,14 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False):
         storm_rain = (0, 260, 500, 730)[storm]
         threshold = base + saturated + thaw + storm_rain
         if (city in allowed['flood'] and city not in paid['flood'] and rain < threshold
-                and 'snow' not in now):
+                and 'snow' not in now and city not in snowing):
             level = 1 + int(rain*2 < threshold) + int(rain*5 < threshold)
             hits.setdefault(city, {})['flood'] = level
             record.setdefault('flood', []).append(city)
             if rain >= base:
                 links[city] = ('saturation' if rain < base+saturated else
                                'thaw' if rain < base+saturated+thaw else 'typhoon')
-        elif (dry and city in deficits and city in allowed['drought']
+        elif (dry and (not normal or normal.mean > 0) and city in deficits and city in allowed['drought']
               and city not in paid['drought']):
             level = 1 + int(rain >= 900) + int(rain >= 970)
             hits.setdefault(city, {})['drought'] = level

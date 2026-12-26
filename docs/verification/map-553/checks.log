@@ -1,0 +1,15 @@
+eqc 36 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+laea 16 verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed
+canal stages 14
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map motion: burst, world position, settle, command, fallback and disposal passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+.............................................................................................
+----------------------------------------------------------------------
+Ran 93 tests in 84.504s
+
+OK

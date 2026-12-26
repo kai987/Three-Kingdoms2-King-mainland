@@ -77,6 +77,19 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
   detail(svg,4.7);
   assert.equal(layer.children.length,1);
   assert.match(layer.firstChild.href,/map-426\/eqc-0-0.webp/);
+  for(const [folder,months] of [['winter/',[12,1,2]],['spring/',[3,4,5]],['summer/',[6,7,8]],['',[9,10,11]]]){
+   const previous=layer.firstChild;
+   let first;
+   for(const month of months){
+    svg.dataset.mapMonth=String(month);
+    detail(svg,4.7);
+    assert.equal(layer.children.length,1);
+    assert.equal(layer.firstChild.href,'/assets/map-426/'+folder+'eqc-0-0.webp');
+    assert.notEqual(layer.firstChild,previous);
+    if(first)assert.equal(layer.firstChild,first);
+    first=layer.firstChild;
+   }
+  }
   svg.dataset.zoom='12';
   detail(svg,2.35);
   assert.equal(layer.children.length,0);

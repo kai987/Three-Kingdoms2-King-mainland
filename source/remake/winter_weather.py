@@ -4,7 +4,7 @@ from contextvars import ContextVar
 from functools import lru_cache
 from hashlib import sha256
 
-from . import winter_agriculture, winter_climate
+from . import winter_agriculture, winter_climate, seismic_belts, world_climate
 from .climate_regions import REGIONS, WINTER_MONTHS
 from .winter_climate import DURATION, LEGACY_DEPTH as MAX_DEPTH, MELT, SNOWFALL
 
@@ -415,7 +415,10 @@ def view(game, state):
             visible['agriculture']['risk_multiplier']=winter_agriculture.planning_multiplier(
                 state,key,(visible['agriculture']['year'],6))
         return visible
-    return dict(stage=pool['stage'], tick=pool['tick'], as_of=date_at(game.catalog.data, pool['tick']),
+    local = {}
+    if seismic_belts.local_climate(state):
+        local['local_climate'] = world_climate.summaries(state, state.extension['road_disasters']['regional'])
+    return dict(**local, stage=pool['stage'], tick=pool['tick'], as_of=date_at(game.catalog.data, pool['tick']),
         work_per_day=winter_travel.QUANTA, reaches=game.catalog.climate.frozen_reaches, marches=armies,convoys=cargo,
         seasonal=seasonal,
         cities=({key: ({**row, 'agriculture_region_id': winter_climate.CITY_AGRICULTURE[key]}

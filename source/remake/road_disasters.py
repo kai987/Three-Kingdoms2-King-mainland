@@ -218,7 +218,7 @@ def _impacts(game, state, version):
         return _draw(game, state), []
     slot = (state.month-1)*3+(state.day-1)//10
     hits = belts.shocks_at(state.seed, state.year, slot, state.turn, version,
-                           version == belts.COASTAL_VERSION and 'yamatai' in state.cities)
+                           version in belts.COASTAL_VERSIONS and 'yamatai' in state.cities)
     if not hits:
         return [], []
     lines = _lines(game, state) if any(belts.radii(q.magnitude, q.depth)[0] for q in hits) else {}
@@ -274,7 +274,7 @@ def configure(game, state, version):
         raise GameError('道路災害規則版本無效。')
     if version:
         state.extension[POOL] = dict(version=version, settled_turn=0, closures=[])
-        if version == belts.COASTAL_VERSION:
+        if version in belts.COASTAL_VERSIONS:
             state.extension[POOL]['canal_paid'] = {}
         if version in RECOVERY_VERSIONS:
             state.extension[POOL][recovery.FIELD] = {}
@@ -298,7 +298,7 @@ def settle(game, state, monthly_losses=()):
         return
     if pool['settled_turn'] != state.turn-1:
         raise ValueError('Road disaster clock')
-    if pool['version'] == belts.COASTAL_VERSION:
+    if pool['version'] in belts.COASTAL_VERSIONS:
         canals.settle(game, state, pool['canal_paid'])
     linked = pool['version'] in belts.LINKED_VERSIONS
     if linked:
@@ -355,7 +355,7 @@ def validate(game, state):
         return
     pool = state.extension[POOL]
     fields = {'version', 'settled_turn', 'closures'}
-    if type(pool) is dict and pool.get('version') == belts.COASTAL_VERSION:
+    if type(pool) is dict and pool.get('version') in belts.COASTAL_VERSIONS:
         fields.add('canal_paid')
         canals.validate(state, pool.get('canal_paid'))
     if type(pool) is dict and pool.get('version') in RECOVERY_VERSIONS:

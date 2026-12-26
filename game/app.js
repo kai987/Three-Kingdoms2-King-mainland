@@ -770,9 +770,9 @@ function openRoadSafety(){
 
 // Shared by new player and observer campaigns only. Imported campaigns
 // keep their recorded versions, including rules that were originally off.
-function newCampaignRules(){
+function newCampaignRules(fullWorld=false){
  return {
-  public_granary_version:1,disaster_rules_version:19,
+  public_granary_version:1,disaster_rules_version:fullWorld?20:19,
   weather_rules_version:23,weather_forecast_version:231,weather_options:{exceptional_cold_wave:true},
   ai_logistics_strategy_version:212,army_ration_budget_rules_version:306,
   node_refill_rules_version:3062,node_wait_rules_version:307,
@@ -1187,7 +1187,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
@@ -1719,7 +1719,10 @@ function renderMap(){
  const locationText=(zh,ja)=>GameI18n.locale==='ja'?ja:zh;
  const baseBackgroundHref=mapBackgroundHref(world.background);
  const cameraKey=[world.x,world.y||0,world.width,world.height,world.background].join(':')+(fullWorld?':full':'');
- const backgroundHref=globalThis.GameMapRegistration?.gis?mapBackgroundHref(rim?'/assets/map-426/expanded.webp':'/assets/map-426/world.webp')+(globalThis.GameMapLandscape?.gisSuffix??''):
+ const landscape=globalThis.GameMapLandscape;
+ const gisDirectory=landscape?.gisDirectory?.(date.month)||'';
+ const backgroundHref=globalThis.GameMapRegistration?.gis?
+  mapBackgroundHref('/assets/map-426/'+gisDirectory+(rim?'expanded.webp':'world.webp'))+(landscape?.gisSuffix??''):
   extent?.active?extent.asset():globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
  const playable=new Set(preview?.active_cities||view.catalog.active_cities);
  const aliases=(preview||view.catalog).map_names;
@@ -1745,7 +1748,6 @@ function renderMap(){
  };
  const added=preview?.added_city_ids||view.catalog.added_city_ids||[],activeIds=new Set(active.map(c=>c.id));
  const reports=!preview&&game&&globalThis.GameMapDisasters?GameMapDisasters.project(game,view.catalog,activeIds):null;
- const landscape=globalThis.GameMapLandscape;
  const environment=landscape?.project(active,cityPoint,preview?null:view.catalog.weather,reports)||[];
  const cityProfiles=preview?.city_profiles||view.catalog.city_profiles||{};
  const focused=preview?.focus||selectedCity,selected=board.find(c=>c.id===focused);
@@ -1970,7 +1972,7 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" ${rim?'data-rim="510"':''} ${survey?'data-gis="426"':''} data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${survey?'':globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${chart?.delta?.ground()||''}${canalWater}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${survey?.lines||''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${rim?.layer(locationText,activeIds.has('purusa'))||''}${survey?.icons||''}${docks?.icons()||''}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-map-month="${date.month}" ${rim?'data-rim="510"':''} ${survey?'data-gis="426"':''} data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${survey?'':globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${chart?.delta?.ground()||''}${canalWater}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${survey?.lines||''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${rim?.layer(locationText,activeIds.has('purusa'))||''}${survey?.icons||''}${docks?.icons()||''}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  ${landscape&&!mapAction?`<div class="season-tablet" data-season-month="${date.month}">${date.year}年 ${date.month}月 <b>${landscape.seasonName(date.month)}</b></div>`:''}
  ${!mapAction&&extent?extent.controls(locationText):''}
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
@@ -2240,9 +2242,18 @@ function updateMapWeather(environment){
  button.onclick=()=>{weatherLayerVisible=!weatherLayerVisible;paint();};
  paint();
 }
+function cityClimateHtml(local,month){
+ const phase={wet:['雨季','雨季'],dry:['乾季','乾季'],normal:['平季','平常期'],freeze:['嚴冬','厳冬期']}[local.phase];
+ const moisture={wet:['濕潤','湿潤'],dry:['乾燥','乾燥'],normal:['平常','平常']}[local.moisture];
+ const status=local.snow?WINTER_SNOW_NAMES[local.snow]:moisture;
+ return `<div data-local-climate><p>${battleText(...phase)} · ${battleText('本旬','今旬')} ${battleText(...status)}</p>
+  <p>${battleText(`${month}月氣候常年值`,`${month}月の平年値`)} · ${local.mean} °C · ${local.rain} mm</p>
+  <p>${battleText('每旬降雪機率','1旬あたりの降雪確率')} ${local.snow_chance}%</p></div>`;
+}
 function cityWeatherHtml(id){
  const weather=view.catalog.weather,region=weather?.cities[id]?.climate_region_id,row=weather?.regions[region];
  if(!row)return '';
+ const local=weather.local_climate?.[id];
  const [tc,ja]=WINTER_REGION_NAMES[region],names=WINTER_SNOW_NAMES[row.severity],date=weather.as_of;
  const grouped=new Map(),seasonal=weather.seasonal?.[id],limit=row.depth_limit??30;
  const snowCover=row.snow_cover_run;
@@ -2261,15 +2272,20 @@ function cityWeatherHtml(id){
    if(ice)grouped.set(part.reach_id,ice);
   }
  }
- return `<div class="small city-weather" data-city-weather><p>${battleText(
-  `${tc} · ${names[0]} · 積雪指數 ${row.depth}/${limit} · 寒冷 ${row.cold}/3・${date[1]}月${date[2]}日觀測`,
-  `${ja}・${names[1]}・積雪指数 ${row.depth}/${limit}・寒さ ${row.cold}/3・${date[1]}月${date[2]}日観測`)}</p>
+ const climate=local?cityClimateHtml(local,date[1]):'';
+ const [readingTC,readingJA]=local?['道路區域觀測','街道の広域観測']:[tc,ja];
+ return `<div class="small city-weather" data-city-weather>${climate}
+  ${local?`<details><summary>${battleText('沿線積雪與通行預報','街道の積雪と通行予報')}</summary>`:''}
+  <p>${battleText(
+  `${readingTC} · ${names[0]} · 積雪指數 ${row.depth}/${limit} · 寒冷 ${row.cold}/3・${date[1]}月${date[2]}日觀測`,
+  `${readingJA}・${names[1]}・積雪指数 ${row.depth}/${limit}・寒さ ${row.cold}/3・${date[1]}月${date[2]}日観測`)}</p>
   <p>${battleText(`道路 ${WINTER_SNOW_NAMES[['clear','light_snow','heavy_snow','blizzard'].indexOf(row.road)][0]} · 本月每旬降雪機率 ${row.season_chance}%`,
    `道路 ${WINTER_SNOW_NAMES[['clear','light_snow','heavy_snow','blizzard'].indexOf(row.road)][1]}・今月の降雪確率は1旬あたり ${row.season_chance}%`)}</p>
   ${snowCover!==undefined?`<p>${battleText(`連續積雪 ${snowCover} 日`,`積雪継続 ${snowCover} 日`)}</p>`:''}
   ${row.snowpack_risk!==undefined?`<p data-snowpack-outlook>${battleText(
    `10 日後預估道路雪況風險 ${Math.round(row.snowpack_risk/100)}%`,
    `10日後の道路の積雪・降雪リスク予測 ${Math.round(row.snowpack_risk/100)}%`)}</p>`:''}
+  ${local?'</details>':''}
   ${agriculture&&production?`<details data-agricultural-climate><summary>${battleText(
    `${agriculture.year} 年農業氣候`,`${agriculture.year} 年の農業気候`)}</summary>
    ${cropRegion!==region?`<p>${battleText('農業氣候區','農業気候区')} ${battleText(...WINTER_REGION_NAMES[cropRegion])}</p>`:''}

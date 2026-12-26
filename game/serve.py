@@ -474,7 +474,11 @@ def map_detail_static_assets():
     files = (f'assets/map-detail/{projection}-{x}-{y}.webp'
              for projection, count in [('eqc', 6), ('laea', 4)]
              for x in range(count) for y in range(count))
-    files = chain(files, (f'assets/map-426/{key}.webp' for key in charts))
+    # Keep fall at its original URLs. Only background art has seasonal editions.
+    seasonal = ('world', 'expanded', *(key for key in charts if key.startswith('eqc-')))
+    files = chain(files, (f'assets/map-426/{key}.webp' for key in charts),
+                  (f'assets/map-426/{season}/{key}.webp'
+                   for season in ('spring', 'summer', 'winter') for key in seasonal))
     return {'/' + name: (name, 'image/webp') for name in files}
 
 
