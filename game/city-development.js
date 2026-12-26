@@ -49,8 +49,27 @@
   const t=(a,b)=>choose(locale,a,b),region=cattleRegions[o.district];
   const neighbors=o.sources.map(([name,n])=>esc(name)+' '+n).join('、');
   return '<p class="small" data-cattle>'+t('官牛可供','官牛の供給力')+' '+o.total+t(' 屯（本地 ',' 屯（地元 ')+o.local+
+   (o.purchased?' · '+t('購得 ','購入分 ')+o.purchased:'')+
    (neighbors?' · '+t('鄰城調入 ','隣接都市から ')+neighbors:'')+'）'+
    (region?'<br>'+t(...region):'')+'</p>';
+ }
+ function market(o,view,locale,translate){
+  if(!o?.shortage)return '';
+  const t=(a,b)=>choose(locale,a,b);
+  const need=t('缺官牛 ','官牛の不足 ')+o.shortage+t(' 屯',' 屯分');
+  if(!o.offers?.length)return '<p class="small">'+need+t(' · 暫無可通商的產牛地，可選私牛。',' · 取引可能な産地がありません。私牛も選べます。')+'</p>';
+  const options=o.offers.map((b,i)=>{
+   const realm=view.catalog.factions?.find(f=>f.id===b.seller);
+   const name=realm?.display_name||realm?.name||b.seller;
+   const terms=b.terms==='commerce'?t('通商約','通商協定'):b.terms==='friendly'?t('友好','友好'):t('一般','通常');
+   return '<option value="'+i+'">'+esc(translate(name))+' · '+esc(translate(b.name))+'　'+terms+' · '+b.hops+
+     t(' 段路',' 区間')+' · '+b.unit+t(' 金／屯',' 金／屯')+t(' · 餘 ',' · 残り ')+b.stock+'</option>';
+  }).join('');
+  return '<details id="cattle-market"><summary>'+t('向他勢力購牛','他勢力から耕牛を購入')+' · '+need+
+   '</summary><label class="field">'+t('賣方與產地','売り手と産地')+'<select id="cattle-source">'+options+
+   '</select></label><label class="field">'+t('購買數量與合計','購入量と合計')+'<select id="cattle-amount"></select></label>'+
+   '<button type="button" id="cattle-buy">'+t('購買耕牛 · 命令書 1 張','耕牛を購入 · 命令書 1 枚')+'</button>'+
+   '<span id="cattle-cost" class="small" role="status"></span></details>';
  }
  const serviceHistory={
   loulan:['魏晉時，樓蘭的西域長史掌屯田與戍守。屯兵引水灌田，種植粟、糜與大麥。','魏晋の時代、楼蘭の西域長史は屯田と守備を担いました。屯兵は水を引いて畑を灌漑し、粟や黍、大麦を育てました。'],
@@ -98,6 +117,7 @@
     field('預備兵月耗糧','予備兵の月間消費',number(detail.reserve_grain),'reserve')+
     field('應付金糧月俸','月俸の金・兵糧',number(detail.wage_gold)+' / '+number(detail.wage_grain),'payroll')+
     field('月淨糧（含月俸）','兵糧月間収支（俸給込み）',signed(detail.net_grain),'net')+
+    (f?.cattle_stock!=null?field('本年可售牛力','今年の売却枠',number(f.cattle_stock)+' 屯','cattle-stock'):'')+
     '</dl>'+oxen(f?.oxen,locale)+(f?.reformed?`<p class="small">${choose(locale,'已罷屯田官，民屯歸郡縣。軍屯照舊。','屯田官を廃止し、民屯を郡県の管理に戻しました。軍屯は存続します。')}</p>`:'')+
     (serviceHistory[f?.example]?`<p class="small" data-farm-history>${choose(locale,'軍屯史例','軍屯の史例')}　${choose(locale,...serviceHistory[f.example])}</p>`:'')+'</details>';
   };
@@ -137,7 +157,7 @@
    const farms=options.length?`<label class="field">${text('屯田委任','屯田の任命')}<select id="development-farm">
     <option value="">${text('只開墾，不變更屯田','開墾のみ・屯田は変更なし')}</option>
     ${options.map(k=>`<option value="${k}" ${token.farm===k?'selected':''}>${text(...farmNames[k])}${civil(k)?text(k==='civil'?'（官六民四）':'（官民各半）',k==='civil'?'（官6・民4）':'（官民折半）'):''} · ${k===f.kind||civil(k)&&civil(f.kind)?Math.min(3,f.level+1):1}/3</option>`).join('')}</select></label>
-    ${cattle}${service}<p class="small">${text('執行武將兼管農事。同類升級，轉種從一級開始。水利助薄地。軍屯須留城現役 500，前線另須鄰敵。','実行武将が農事を担当します。同種は昇級、変更は一段階から。灌漑は痩せ地に有効です。軍屯は在城の現役兵500以上、前線は敵との隣接も必要です。')}</p>`:'';
+    ${cattle}${market(o,v,locale(),v=>i18n.t(v))}${service}<p class="small">${text('執行武將兼管農事。同類升級，轉種從一級開始。水利助薄地。軍屯須留城現役 500，前線另須鄰敵。','実行武将が農事を担当します。同種は昇級、変更は一段階から。灌漑は痩せ地に有効です。軍屯は在城の現役兵500以上、前線は敵との隣接も必要です。')}</p>`:'';
    openDialog(text('城池開發','都市の開発')+' · '+i18n.t(cityName(token.city)),`<div data-development-dialog>${summary(v,token.city,locale())}<label class="field">${text('執行武將（按開發能力排序）','実行武将（開発能力順）')}<select id="development-actor">${available.map(id=>`<option value="${esc(id)}" ${String(id)===String(token.actor)?'selected':''}>${esc(i18n.t(name(id)))} · ${esc(root.GameFacilities?.attributes(v,id,locale())||'')}</option>`).join('')||`<option value="">${text('無可用武將','行動できる武将がいません')}</option>`}</select></label><label class="field">${text('開發項目','開発項目')}<select id="development-kind">${Object.entries(kinds).map(([k,labels])=>`<option value="${k}" ${k===token.kind?'selected':''}>${choose(locale(),...labels)}</option>`).join('')}</select></label>${current}${share}${farms}<p id="development-quote" role="status">${q?.skill!=null?text('開發能力','開発能力')+' '+q.skill+' · ':''}${text('資金','資金')} ${range(q?.gold_min,q?.gold_max)} · <span id="development-governor-bonus">${text('太守加成','太守補正')} ${governorBonus}</span> · <span id="development-gain">${text('加成後增幅','補正後の上昇量')} ${range(q?.gain_min,q?.gain_max)}${q?.development==='population'?'人':''}</span> · ${text('統治度','統治度')} +${range(q?.governance_gain_min,q?.governance_gain_max)}</p>${root.GameCommandBooks?.html(v,{kind:token.kind,locale:locale()})||''}<p class="small" id="development-boundary">${!q?text('目前無可執行的武將。','現在、実行できる武将がいません。'):!q.eligible?text('已達上限或目前無法開發。','上限に達しているか、現在は開発できません。'):cash<q.gold_max?text('請備妥費用範圍的最高資金。','費用範囲の最大額を用意してください。'):''}</p><details><summary>${text('規則與來源','規則と出典')}</summary><p class="small">${text('農業以政治 75%、知力 25% 計算，商業以知力 75%、政治 25% 計算。人口與費用仍依知力。太守知力加成計入實際增幅。人口以百人為單位。確認後抽取費用與增幅。各城初值、每月收入與旬制為本作適配。統治低於50有經濟損失風險，與防災分開計算。','農業は政治75%・知力25%、商業は知力75%・政治25%。人口と費用は知力に基づきます。実際の上昇量には太守の知による補正が加わります。人口は100人単位です。確認後に費用と上昇量を抽選します。各都市の初期値・月収・旬制は本作の調整です。統治50未満では防災とは別に経済損失の危険があります。')}</p></details></div>`,`<button data-cancel>${text('返回','戻る')}</button><button id="development-confirm" class="primary" ${ready?'':'disabled'}>${text('確認開發','開発を実行')}</button>`);
    query('#development-actor').onchange=e=>{if(pending)return;token.actor=root.GameFacilities?.ref(e.target.value)??e.target.value;token.picked=true;render();};
    if(options.length)query('#development-farm').onchange=e=>{
@@ -145,6 +165,31 @@
     token.farm=e.target.value;
     if(d)query('#development-duty').hidden=!['military','front'].includes(token.farm||f.kind);
    };
+   if(options.length&&o?.offers?.length){
+    const source=query('#cattle-source'),amount=query('#cattle-amount'),buy=query('#cattle-buy');
+    const chosen=()=>o.offers[Number(source.value)];
+    function update(){
+     const cost=Number(amount.value)*chosen().unit;
+     const books=root.GameCommandBooks?.can(v,'strategy');
+     query('#cattle-cost').textContent='　'+text('現金 ','所持金 ')+cash+
+      (cost>cash?text(' · 資金不足',' · 資金不足'):!books?text(' · 命令書不足',' · 命令書不足'):'');
+     buy.disabled=pending||cost>cash||!books;
+    }
+    source.onchange=()=>{
+     const b=chosen();
+     amount.innerHTML=Array.from({length:b.limit},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' 屯 · '+(i+1)*b.unit+' 金</option>').join('');
+     amount.value=String(Math.min(b.limit,Math.max(1,Math.floor(cash/b.unit))));
+     update();
+    };
+    source.onchange();amount.onchange=update;
+    buy.onclick=async()=>{
+     if(!valid(token)||getView().revision!==v.revision||pending||isBusy()||isPreview()||buy.disabled)return;
+     const {source,seller,unit}=chosen();
+     pending=true;buy.disabled=true;
+     try{await command('strategy',{action:'buy_oxen',city:token.city,source,seller,unit,amount:Number(amount.value)});}
+     finally{pending=false;if(valid(token))render();}
+    };
+   }
    query('#development-kind').onchange=e=>{if(pending)return;token.kind=e.target.value;if(!token.picked)token.actor=null;render();};
    query('#development-confirm').onclick=async()=>{
     if(!valid(token)||!readyNow(token))return;

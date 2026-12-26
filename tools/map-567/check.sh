@@ -13,11 +13,12 @@ nice -n 17 python3 tools/map-567/compare.py "$scratch"
 for name in openings factions; do cmp "$dir/$name.tsv" "$scratch/$name.tsv"; done
 nice -n 17 python3 tools/map-567/observations.py
 nice -n 17 python3 tools/map-567/cattle.py
-for test in facilities development_supply_ui map_grain view_cache; do
+for test in facilities development_supply_ui map_grain view_cache events order_confirm; do
  nice -n 17 node "tests/test_remake_$test.cjs"
 done
 nice -n 17 python3 -m unittest test_remake_city_development.AgriculturalRegionTests test_remake_node_refill_affordability \
- test_remake_ability_review.HistoricalLearningTests test_remake_facilities.FacilityTests
+ test_remake_ability_review.HistoricalLearningTests test_remake_facilities.FacilityTests \
+ test_remake_march_save_compat.MarchReferenceBaselineTests test_remake_march_save_compat.HistoricalOpeningInputTests
 for stage in "$@"; do
  case "$stage" in
   terrain)

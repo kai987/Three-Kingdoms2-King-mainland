@@ -116,6 +116,7 @@
    `<span data-balance="minus">${ja?'← 赤字':'← 虧糧'}</span><span data-balance="plus">${ja?'黒字 →':'盈糧 →'}</span>`:
    '<span data-supply="safe">90日以上</span>';
   key.innerHTML=`<strong>${metrics[metric][ja?1:0]}</strong>${scaleKey}<span data-supply="urgent">${ja?'30日未満':'不足30日'}</span><span data-supply="low">30–89日</span>`;
+  if(report.rows.some(r=>r.farming?.cattle_stock!=null))key.innerHTML+='<span>牛 · '+(ja?'耕牛の産地':'產牛地')+'</span>';
   drawRoutes(context,report,settings);
   const scale=metric==='days'?360:Math.max(1,...report.rows.map(r=>Math.abs(r[metric]||0)));
   const signed=metric==='net';
@@ -123,13 +124,17 @@
   layer.innerHTML=report.rows.map(r=>{
    const value=r[metric];
    const bar=Number.isFinite(value)&&(r.owner!=='neutral'||metric==='stock');
-   if(!bar&&!r.crop)return '';
+   const stock=r.farming?.cattle_stock;
+   if(!bar&&!r.crop&&stock==null)return '';
    const [x,y]=position(r.site);
    const width=value?Math.max(1,Math.min(1,Math.abs(value)/scale)*(signed?15:30)):0;
    const origin=signed?(value<0?-width:0):-15;
    const warning=r.risk==='urgent'?'M-18 10 -24 20 -12 20Z':r.risk==='low'?'M-22 15 -17 10 -12 15 -17 20Z':'';
    return `<g transform="translate(${x} ${y})" data-grain-city="${escape(r.id)}" data-supply="${r.risk}">
     ${fields(r.farming,context.game?.month)}
+    ${stock!=null?`<g pointer-events="none" data-cattle-stock="${stock}" transform="translate(23 -18)">
+     <circle r="9" fill="${stock?'#533519':'#514d46'}" stroke="#e7c16c" stroke-width="1"/>
+     <text x="0" y="4" fill="#fff1bf" style="font-size:12px;text-anchor:middle;font-weight:bold">牛</text></g>`:''}
     ${bar?`<rect class="grain-track" x="-16" y="12" width="32" height="6" rx="2"/><rect class="grain-fill"${signed?` data-balance="${value<0?'minus':'plus'}"`:''} x="${origin}" y="13" width="${width}" height="4" rx="1"/>`:''}
     ${bar&&signed?'<path stroke="#fff6da" d="M0 11V19"/>':''}
     ${warning?`<path class="grain-warn" d="${warning}"/>`:''}

@@ -773,6 +773,7 @@
  }
  function validFacilityEvent(row,grainScale){
   const d=row.details,k=row.kind,fields={town_developed:['actor','from_town','to_town','gold'],officer_treated:['actor','target','gold','before','after'],officer_studied:['actor','target','gold','before','after','bonus'],grain_traded:['actor','direction','batches','grain','gold','rate'],equipment_bought:['actor','target','slot','item','previous','gold'],prevention_improved:['actor','gold','gain','repair','preparedness_before','preparedness_after','damage_before','damage_after'],city_disaster:['disaster','gold','grain','reserves','rate','preparedness_before','preparedness_after','damage_before','damage_after']}[k];
+  if(k==='officer_studied'&&Object.hasOwn(d,'tier'))fields.push('tier');
   if(k==='town_developed'&&Object.hasOwn(d,'grain'))fields.push('grain');
   if(k==='grain_traded'&&['battle_id','side','destination'].some(key=>Object.hasOwn(d,key)))fields.push('battle_id','side','destination');
   if(k==='grain_traded'&&Object.hasOwn(d,'emergency'))fields.push('emergency');
@@ -781,6 +782,12 @@
   if(row.audience!=='player'||row.city_ids.length!==1||!row.city_ids[0]||row.factions.length!==1||!row.factions[0]||people.some(id=>typeof id!=='string'||!id)||Object.keys(d).sort().join(',')!==fields.sort().join(',')||JSON.stringify(row.person_ids)!==JSON.stringify(people)||!num('gold',0,100000000))return false;
   if(k==='town_developed')return num('from_town',1,2)&&d.to_town===d.from_town+1&&d.gold>0&&
    (!Object.hasOwn(d,'grain')||d.gold===500*d.from_town&&d.grain===2000*d.from_town);
+  if(k==='officer_studied'&&Object.hasOwn(d,'tier')){
+   if(!num('tier',0,7)||!num('before',1,84)||!num('after',2,85)||!num('bonus',1,84))return false;
+   const [base,low,high]=d.before<=30?[90,2,3]:d.before<=60?[60,3,4]:[30,2,3];
+   return d.gold===base+10*d.tier&&d.bonus>=d.after-d.before&&
+    d.after>=Math.min(85,d.before+low)&&d.after<=Math.min(85,d.before+high);
+  }
   if(k==='officer_treated'||k==='officer_studied')return num('before',k==='officer_treated'?0:1,k==='officer_treated'?99:79)&&num('after',1,k==='officer_treated'?99:89)&&d.after>d.before&&d.gold>0&&(k==='officer_treated'||num('bonus',1,88)&&d.after-d.before>=5&&d.after-d.before<=12);
   if(k==='grain_traded'){
    const batch=100*grainScale;

@@ -9,6 +9,20 @@ const supplyRow=(id,kind='march_resupplied',extra={})=>row(id,kind,{details:{uni
  reason:kind==='march_resupplied'?'city':'shortage'},...extra});
 const catalog={scenario_id:'mainland190-01',title:'190年',library:[{id:0,person_id:'person-a',name:'劉備'},{id:1,person_id:'person-b',name:'曹操'}],names:{0:'劉備',1:'曹操'},factions:[{id:'shu',name:'劉備勢力',city:'home'},{id:'wei',name:'曹操勢力',city:'enemy'}],cities:[{id:'home',name:'成都',position:[120,300]},{id:'enemy',name:'長安',position:[600,300]}],world:{x:0,y:0,width:1352,height:1024,background:'/assets/map-navigation.png'},map_presentation:{road_center_corrections:{backgrounds:{'/assets/map-navigation.png':'/assets/map-road-centers.png'}},castle_fill_pixels:[[0,0]],castle_outline_pixels:[[4,4]]},tactics:[{name:'火計'}]};
 const view=(items,seed=2026)=>({revision:4,catalog,game:{seed,player:'shu',year:190,month:1,day:1,turn:1,rng:{state:2026,draws:0},officers:{0:{person_id:'person-a'}},extension:{events:{next_id:(items.at(-1)?.id||0)+1,items}}}});
+// Historical study receipts retain the old validation path. New receipts
+// must match the experience tier, tuition and capped 33% increment.
+{
+ const study=changes=>row(1,'officer_studied',{details:{actor:'person-a',target:'person-a',
+  gold:100,before:84,after:85,bonus:1,tier:7,...changes}});
+ for(const changes of [{},{before:30,after:33,bonus:3,gold:160},{before:31,after:35,bonus:4,gold:130},
+                       {before:60,after:63,bonus:3,gold:130},{before:61,after:63,bonus:2,gold:100}]){
+  const item=study(changes);
+  assert.deepEqual(eventRows(view([item])),[item]);
+ }
+ for(const changes of [{gold:30},{tier:8,gold:110},{after:86},{before:85},{bonus:0},{before:79,bonus:6}]){
+  assert.deepEqual(eventRows(view([study(changes)])),[]);
+ }
+}
 // Individual epidemic deaths can leave an uneven population. Ordinary
 // development still increases that balance in hundreds, even under v17.
 {

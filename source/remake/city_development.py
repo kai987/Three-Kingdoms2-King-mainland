@@ -702,6 +702,8 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
     upkeep = {}
     kinds = {field: kind for kind, field in ACTIONS.items()}
     for _ in range(command_books.remaining(state, owner)):
+        if not command_books.can_spend(state, owner):
+            break
         affordable = {key for key, actors in developers.items()
                       if any(cities[key].gold >= floors.get(key,gold_floor) + cost for cost, _, _ in actors)}
         paid = min((rank(key, field) for key in affordable for field in fields(key)), default=None)
@@ -710,11 +712,15 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
             # Development changes gold, books and the row, never marching or
             # fighting units. Each paid order still obtains its own live quote.
             budget = cities[key].gold - floors.get(key, gold_floor)
-            actor = min(((-development_skill(p, field), ref_sort_key(ident), ident)
-                         for cost, ident, p in developers[key] if cost <= budget))[2]
+            _, _, actor, fee = min((-development_skill(p, field), ref_sort_key(ident), ident, cost)
+                                   for cost, ident, p in developers[key] if cost <= budget)
             order = dict(city=key, kind=kinds[field], actor=actor)
             if field == 'land' and agriculture.FIELD in state.extension:
                 project = agriculture.recommend(game, state, cities[key], key in shortages, actor)
+                if project in agriculture.CIVIL and agriculture.mode(state) == agriculture.OXEN:
+                    from . import cattle_market
+                    if cattle_market.procure(game, state, cities[key], budget - fee):
+                        project = 'civil'
                 if project:
                     order['farm'] = project
             receipt = execute(game, state, order, owner, batch_absent=absent)

@@ -20,7 +20,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, Catalog, canonical, digest
-from remake import civil_staff, diplomacy, domestic, historical_campaigns, officers, starting_garrisons, treasures
+from remake import civil_staff, diplomacy, domestic, facilities, scholarship, historical_campaigns, officers, starting_garrisons, treasures
 from remake.errors import GameError
 from campaign_fixtures import compiled_abilities
 from remake.march_core import CoreUnavailable, config_for, invoke, using_backend
@@ -77,6 +77,7 @@ def campaign_fixture(case):
     # Pin the opening assumptions used to record these full-state hashes.
     # The natural campaign replay exercises the current opening rules.
     with (pre_relationship_opening(),
+          patch.object(facilities, "SCHEMA", scholarship.LEGACY),
           patch.object(catalog, 'opening_garrisons', starting_garrisons.authored(catalog)),
           patch.object(diplomacy, 'initialize', partial(diplomacy.initialize, legacy=True))):
         game.command('new', dict(faction=side, seed=2026), 0)

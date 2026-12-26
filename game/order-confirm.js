@@ -36,6 +36,11 @@
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='strategy'&&payload.action==='buy_oxen'){
+   const place=options.cityName?.(payload.source)||payload.source;
+   action=choose(locale,'購買耕牛','耕牛の購入')+' · '+(options.translate?.(place,locale)||place)+
+    ' · '+payload.amount+' 屯 · '+payload.unit*payload.amount+' 金';
+  }
   if(kind==='epidemic_response'){
    action=payload.action==='care'?choose(locale,'設醫救治','医療救護'):choose(locale,'封城防疫','都市隔離');
    action+=' · '+view.catalog.map_epidemics.prices[payload.action]+' 金';

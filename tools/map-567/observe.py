@@ -33,7 +33,10 @@ def observe(path, modes=(3,4)):
                 public = {k:r for k,r in projects.items() if r['kind']=='civil'}
                 extra = (len(public),sum(r['kind']=='civil_private' for r in projects.values()),
                          sum(ag.civil_teams(state,state.cities[k],r['level']) -
-                             ag.staffed(game,state,state.cities[k],r) for k,r in public.items()))
+                             ag.staffed(game,state,state.cities[k],r) for k,r in public.items()),
+                         sum(state.extension['agriculture'].get('market',{}).get('bought',{}).values()),
+                         sum(state.extension['agriculture'].get('market',{}).get('sold',{}).values()),
+                         sum(c.gold for c in cities))
             print(path.stem,mode,turn,len(cities),len(set(c.owner for c in cities)),len(projects),
                   sum(c.grain for c in cities),sum(c.grain == 0 for c in cities),sum(c.reserves for c in cities),
                   sum(o.troops for o in state.officers.values() if o.alive),
@@ -50,7 +53,7 @@ if __name__ == '__main__':
     cattle = '--oxen' in sys.argv
     args = [s for s in sys.argv[1:] if s != '--oxen']
     print('date','mode','turn','cities','owners','projects','grain','empty','reserves','troops',
-          'convoys','draws','ms','military','front','military_spirit',*(['official','private','unfilled'] if cattle else []),sep='\t',flush=True)
+          'convoys','draws','ms','military','front','military_spirit',*(['official','private','unfilled','bought','sold','gold'] if cattle else []),sep='\t',flush=True)
     for path in catalogs():
         if not args or path.stem in args:
             observe(path,(5,) if cattle else (3,4))

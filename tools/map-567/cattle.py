@@ -18,7 +18,10 @@ def sample(path, mode):
 prior = sample(root/'observations.tsv',4)
 cattle = sample(root/'oxen.tsv',5)
 earlier = sample(root/'before-regions-oxen.tsv',5)
-assert cattle.keys()==prior.keys()==earlier.keys()
+before = sample(root/'before-trade-oxen.tsv',5)
+assert cattle.keys()==prior.keys()==earlier.keys()==before.keys()
+for k,row in cattle.items():
+    assert row['bought'] == row['sold'] >= 0 and row['gold'] >= 0, k
 if sys.argv[1:]:
     replay = sample(Path(sys.argv[1]),5)
     assert replay.keys()==cattle.keys()
@@ -36,6 +39,10 @@ for k in ends:
 for field in ('grain','owners','cities','draws','troops','reserves','projects','military','front'):
     change = [cattle[k][field]-earlier[k][field] for k in ends]
     print('regional', field, min(change),max(change), 'unchanged',change.count(0))
+for k in ends:
+    assert abs(cattle[k]['grain']-before[k]['grain'])*100 <= before[k]['grain'], k
+changed = [k for k,row in before.items() if any(row[f]!=cattle[k][f] for f in row if f!='ms')]
+print('trade changed rows',len(changed),'bought',sum(cattle[k]['bought'] for k in ends))
 print('official/private/unfilled',*(sum(cattle[k][f] for k in ends) for f in ('official','private','unfilled')))
 print('median ms',statistics.median(r['ms'] for r in cattle.values()),
       'peak empty',max(r['empty'] for r in cattle.values()),'peak convoys',max(r['convoys'] for r in cattle.values()))

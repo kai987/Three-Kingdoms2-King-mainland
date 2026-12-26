@@ -859,7 +859,7 @@ class AgriculturalRegionTests(unittest.TestCase):
         row = state.extension['city_development']['cities'][target.id]
         row['population'] = 50000
         def leg(a,b):
-            return dict(mode='land', **{'from':a.id,'to':b.id})
+            return dict(id=a.id+'-'+b.id, mode='land', **{'from':a.id,'to':b.id})
         road = leg(source,target)
         branch = leg(source,third)
         # Use duplicate routes so a source can never be allocated twice to one recipient.
@@ -901,6 +901,136 @@ class AgriculturalRegionTests(unittest.TestCase):
             self.assertEqual(ag.factor(game,state,target.id),duty)
             state.extension[ag.FIELD]['mode'] = ag.AUTO
             self.assertNotIn('oxen',ag.details(game,state,target.id))
+
+    def cattle_opening(self):
+        rules = json.loads((ROOT/'docs/verification/map-567/rules.json').read_text())
+        session = CampaignSession([self.path], record_journal=False)
+        view = session.command('new', dict(rules, seed=2026, faction='shu', full_world=True, agriculture=5), 0)
+        offers = view['catalog']['city_agriculture']['jiangxia']['farming']['oxen']['offers']
+        self.assertEqual([(q['source'], q['unit']) for q in offers], [('lujiang', 15), ('changsha', 18)])
+        return session
+
+    def test_cattle_two_sales_per_turn_persist_and_only_export_quota_resets(self):
+        from remake import agriculture as ag, cattle_market as market, diplomacy
+        session = self.cattle_opening()
+        order = dict(city='jiangxia', action='buy_oxen', source='changsha', seller='han_xuan', amount=1, unit=18)
+
+        def balances():
+            state = session.game.state
+            return (state.cities['jiangxia'].gold, state.cities['changsha'].gold,
+                    command_books.remaining(state, 'shu'), market.remaining(state, 'changsha'),
+                    diplomacy.relation(state, 'shu', 'han_xuan'), state.rng.draws)
+
+        cash, paid, books, quota, score, rng = balances()
+        for n in (1, 2):
+            for bad in (dict(amount=True), dict(amount=0), dict(amount=3), dict(unit=12), dict(seller='wu')):
+                old = balances()
+                with self.assertRaises(GameError):
+                    session.command('strategy', dict(order, **bad), session.revision)
+                self.assertEqual(balances(), old)
+            v = session.command('strategy', order, session.revision)
+            ox = v['catalog']['city_agriculture']['jiangxia']['farming']['oxen']
+            self.assertEqual((ox['purchased'], ox['public'], ox.get('shortage', 0)), (n, 8+n, 2-n))
+            saved = session.export_save(compact=True)
+            session.load_save(saved, session.revision)
+            self.assertEqual(session.export_save(compact=True), saved)
+            self.assertEqual(balances(), (cash-18*n, paid+18*n, books-n, quota-n, score+1, rng))
+        with self.assertRaises(GameError):
+            session.command('strategy', order, session.revision)
+        game, state = session.game, session.game.state
+        ledger = state.extension[ag.FIELD]['market']
+        with patch.dict(ledger['sold'], changsha=5), self.assertRaises(ValueError):
+            ag.validate(game, state)
+        state.year += 1
+        for _ in range(2):
+            ag.promote(game, state)
+        self.assertEqual(ledger, dict(year=state.year, bought={'jiangxia': 2}, sold={}))
+        self.assertEqual(market.remaining(state, 'changsha'), 4)
+
+    def test_cattle_live_terms_paths_and_batch_reads(self):
+        from remake import agriculture as ag, cattle_market as market, diplomacy, route_network, strategy
+        game = self.cattle_opening().game
+        state = game.state
+        buyer = state.cities['jiangxia']
+        pair = diplomacy._pair('shu', 'han_xuan')
+        pool = diplomacy._pool(state)
+        def prices():
+            return {bid['source']:bid['unit'] for bid in market.offers(game, state, buyer)}
+        with patch.object(market, '_network', wraps=market._network) as scan, ag.reading_duty(game, state):
+            self.assertEqual(prices()['changsha'], 18)
+            with patch.dict(pool['relations'], {pair:0}):
+                self.assertNotIn('changsha', prices())
+            with patch.dict(pool.setdefault('commerce', {}), {pair:state.turn+4}):
+                self.assertEqual(prices()['changsha'], 12)
+            with patch.object(buyer, 'gold', 17), self.assertRaises(GameError):
+                market.execute(game, state, buyer, dict(city=buyer.id, action='buy_oxen', source='changsha',
+                                                        seller='han_xuan', amount=1, unit=18))
+            self.assertNotIn('market', state.extension[ag.FIELD])
+            scan.assert_called_once()
+        with patch.object(diplomacy, 'active_conflicts', return_value=(set(), {('han_xuan','shu')})):
+            self.assertNotIn('changsha', prices())
+        with patch.object(game, '_known_routes', return_value=[]):
+            self.assertFalse(prices())
+        def leg(a, b, mode):
+            return {'from':a, 'to':b, 'mode':mode, 'one_way':True, 'id':a+b}
+        road = leg('changsha', buyer.id, 'sea')
+        with patch.object(game, '_known_routes', return_value=[road]):
+            self.assertEqual(prices(), {'changsha':18})
+            with patch.object(route_network, 'denied', return_value={road['id']}):
+                self.assertFalse(prices())
+            with patch.object(strategy, 'blocked_ports', return_value=[('changsha',road['id'])]):
+                self.assertFalse(prices())
+        with patch.object(game, '_known_routes', return_value=[leg(buyer.id, 'changsha', 'river')]):
+            self.assertFalse(prices())
+        via = state.cities['henan']
+        chain = [leg('changsha', via.id, 'river'), leg(via.id, buyer.id, 'land')]
+        with patch.object(game, '_known_routes', return_value=chain):
+            self.assertFalse(prices())
+            with patch.object(via, 'owner', buyer.owner):
+                self.assertEqual(prices(), {'changsha':20})
+        with patch.object(buyer, 'owner', 'neutral'):
+            self.assertFalse(prices())
+        self.assertFalse(market.offers(game, state, state.cities['yamatai']))
+
+    def test_cattle_ai_reserves_and_reads_fresh_quantity(self):
+        from remake import agriculture as ag, cattle_market as market
+        game = self.cattle_opening().game
+        state = game.state
+        state.player = 'wu'
+        buyer = state.cities['jiangxia']
+        books = command_books.remaining(state, buyer.owner)
+        with patch.object(market, '_network', wraps=market._network) as scan, ag.reading_duty(game, state):
+            self.assertFalse(market.procure(game, state, buyer, 35))  # cheaper source belongs to player
+            with patch.object(command_books, 'remaining', return_value=1):
+                self.assertFalse(market.procure(game, state, buyer, 36))
+            self.assertTrue(market.procure(game, state, buyer, 36))
+            self.assertFalse(market.procure(game, state, buyer, 36))
+            self.assertEqual(market.demand(game,state,buyer), 0)
+            scan.assert_called_once()
+        self.assertEqual(command_books.remaining(state, buyer.owner), books-1)
+        self.assertEqual(market.remaining(state, 'changsha'), 2)
+        self.assertEqual(market.remaining(state, 'lujiang'), 4)
+
+    def test_cattle_paid_ai_farm_and_reentry(self):
+        from remake import agriculture as ag, cattle_market as market
+        game = self.cattle_opening().game
+        state = game.state
+        state.player, state.phase = 'wu', 'ai'
+        key = 'jiangxia'
+        buyer = state.cities[key]
+        # Concentrate demand in one low-development town with two orders left.
+        state.extension['city_development']['cities'][key].update(population=52000, land=50)
+        command_books.spend(state, buyer, 'strategy')
+        initial = buyer.gold
+        with patch.object(market, 'settle', wraps=market.settle) as sale:
+            paid = development.auto_turn(game, state, 'shu', checked_unrest=True)
+            self.assertEqual(development.auto_turn(game, state, 'shu', checked_unrest=True), [])
+            sale.assert_called_once()
+        self.assertEqual(len(paid), 1)
+        self.assertEqual(initial-buyer.gold, 36 + paid[0]['gold'])
+        self.assertEqual(command_books.remaining(state, 'shu'), 0)
+        self.assertEqual(state.extension[ag.FIELD]['projects'][key]['kind'], 'civil')
+        self.assertEqual(ag.details(game,state,key)['teams'], 10)
 
     def test_oxen_shares_after_losses_and_wei_reform(self):
         from remake import agriculture as ag, city_economy

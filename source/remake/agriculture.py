@@ -88,6 +88,9 @@ def private_teams(state, city, level):
 
 def promote(game, state, *, opening=False):
     """Initialize the opening once, then recognize the exact month before its income."""
+    market = state.extension.get(FIELD, {}).get('market')
+    if market and market['year'] < state.year:
+        market.update(year=state.year, sold={})
     if mode(state) < HISTORY or game.catalog.data['main_scenario']['group'] == 'if':
         return
     policies = state.extension[FIELD]['policies']
@@ -136,10 +139,13 @@ def vacate_departures(game, state):
 
 def validate(game, state):
     pool = state.extension[FIELD]
-    if (not isinstance(pool, dict) or set(pool) != {'mode', 'projects', 'policies'}
+    if (not isinstance(pool, dict) or set(pool) - {'market'} != {'mode', 'projects', 'policies'}
             or type(pool['mode']) is not int or not GIS <= pool['mode'] <= OXEN
             or not isinstance(pool['projects'], dict) or not isinstance(pool['policies'], dict)):
         raise ValueError('Agriculture version')
+    if 'market' in pool:
+        from . import cattle_market
+        cattle_market.validate(state, pool['market'])
     for key, owner in pool['policies'].items():
         if (key not in POLICIES or pool['mode'] < HISTORY or key not in state.cities
                 or game.catalog.data['main_scenario']['group'] == 'if'
@@ -193,11 +199,15 @@ def _district_shares(game, state, source):
     return dict.fromkeys(neighbors, share)
 
 
+def batch_cache(game, state):
+    scope = _DUTY.get()
+    return scope[2] if scope and scope[0] is game and scope[1] is state else {}
+
+
 def oxen(game, state, city):
     # Memoized in a read batch only. Ownership, calendar and city activation
     # can all change before the next order. There is no durable herd snapshot.
-    batch = _DUTY.get()
-    memo = batch[2] if batch and batch[0] is game and batch[1] is state else {}
+    memo = batch_cache(game, state)
     key = ('capacity', city.id)
     if key not in memo:
         district = OX_DISTRICTS.get(city.id)
@@ -218,7 +228,9 @@ def oxen(game, state, city):
                     incoming[other.id] = share
         memo[key] = dict(district=district or OX_NOTES.get(city.id), local=local,
                          incoming=incoming, total=local+sum(incoming.values()))
-    return memo[key]
+    # Purchases can occur within an AI batch, so only cache the physical network.
+    extra = state.extension[FIELD].get('market', {}).get('bought', {}).get(city.id, 0)
+    return dict(memo[key], purchased=extra, total=memo[key]['total']+extra)
 
 
 def staffed(game, state, city, project):
@@ -255,8 +267,7 @@ def duty_scope(func):
 def rotation(game, state, city, stationed=None):
     """Use the ration ledger's active troops. Neither reliefs nor reserves are extra troops."""
     from . import city_economy
-    scope = _DUTY.get()
-    memo = scope[2] if scope and scope[0] is game and scope[1] is state else {}
+    memo = batch_cache(game, state)
     if stationed is None:
         if 'absent' not in memo:
             memo['absent'] = city_economy.absent_troops(game, state)
@@ -433,14 +444,23 @@ def details(game, state, key, stationed=None):
                   choices=list(options(game, state, city, duty)) if own else [])
     if reformed(game, state, city.owner):
         output['reformed'] = True
+    if pool['mode'] == OXEN and key in OX_DISTRICTS:
+        from . import cattle_market
+        output['cattle_stock'] = cattle_market.remaining(state, key) if city.owner!='neutral' else 0
     if pool['mode'] == OXEN and 'reformed' not in output and city.owner != 'neutral':
         supply = oxen(game, state, city)
         level = min(3, row['level']+1) if row and row['kind'] in CIVIL else 1
         target = civil_teams(state, city, level)
         output['oxen'] = dict(district=supply['district'], local=supply['local'], total=supply['total'],
+                              purchased=supply['purchased'],
                               sources=[[game.catalog.map_cities[k]['name'], n]
                                        for k,n in sorted(supply['incoming'].items())],
                               public=min(target, supply['total']), private=private_teams(state, city, level))
+        if own and target > supply['total']:
+            from . import cattle_market
+            output['oxen']['shortage'] = target-supply['total']
+            output['oxen']['offers'] = [dict(b, name=game.catalog.map_cities[b['source']]['name'])
+                                        for b in cattle_market.offers(game,state,city)]
     if story := example(game, state, city):
         output['example'] = story
     if duty and own:

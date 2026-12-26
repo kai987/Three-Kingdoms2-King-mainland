@@ -135,6 +135,9 @@ def fleet_order(game, state, home, pool, data):
 
 def execute(game, state, data):
     home = game._owned_city(state, data.get('city'))
+    if data.get('action') == 'buy_oxen':
+        from . import cattle_market
+        return cattle_market.execute(game,state,home,data)
     pool = state.extension.setdefault(KEY, new_pool())
     action = data.get('action')
     if action in ('workshop','trade','close_trade','migrate'):
@@ -297,11 +300,18 @@ def validate(game, state):
             valid(f['mission']==f['route']==f['target']==f['enemy']=='' and not f['remaining'])
 
 
+def blocked_ports(state, owner=None):
+    for key, f in state.extension.get(KEY, {}).get('fleets', {}).items():
+        if not f['blocked'] or owner is not None and f['enemy'] != owner:
+            continue
+        if (state.cities[key].owner == f['owner'] and state.cities[f['target']].owner == f['enemy']
+                and hostile(state, f['owner'], f['enemy'])):
+            yield f['target'], f['route']
+
+
 def closures(state, owner):
     """Only the defeated port owner loses access, until recall or the next fight."""
-    return frozenset(f['route'] for key, f in state.extension[KEY]['fleets'].items()
-                     if f['blocked'] and f['enemy']==owner and state.cities[key].owner==f['owner']
-                     and state.cities[f['target']].owner==owner and hostile(state, f['owner'], owner))
+    return frozenset(route for _, route in blocked_ports(state, owner))
 
 
 def plan(game, state):

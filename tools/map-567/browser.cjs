@@ -4,12 +4,12 @@ const {chromium}=require('../browser-tests/node_modules/playwright');
 const dir='docs/verification/map-567/';
 (async()=>{
  const browser=await chromium.launch({channel:'chromium',headless:true,args:['--num-raster-threads=1']});
- const page=await browser.newPage({viewport:{width:1360,height:process.argv.includes('oxen')?1160:1024},reducedMotion:'reduce',locale:'ja-JP'});
+ const page=await browser.newPage({viewport:{width:1360,height:process.argv.includes('trade')?1260:process.argv.includes('oxen')?1160:1024},reducedMotion:'reduce',locale:'ja-JP'});
  const el=q=>page.locator(q), errors=[];
  page.on('pageerror',e=>{errors.push(e.message);console.error(e.stack);});
  page.on('response',r=>{if(r.status()>=400)errors.push([r.url(),r.status()]);});
  try{
-  const wa=process.argv.includes('wa');
+  const wa=process.argv.includes('wa'),trade=process.argv.includes('trade');
   assert.ok((await page.goto('http://127.0.0.1:8677/#map5=border')).ok());
   await el('#game-loading-start:enabled').click({timeout:90000});
   await el('#world-map[data-full-world]').waitFor({timeout:30000});
@@ -18,22 +18,58 @@ const dir='docs/verification/map-567/';
   await page.waitForFunction(()=>GameMapRegistration.epoch===20810&&!busy);
   await el('#language').selectOption('ja',{force:true});
   await page.waitForFunction(()=>document.documentElement.lang==='ja'&&!busy);
-  if(wa&&!(await el('#full-world').isChecked()))await el('#full-world').evaluate(c=>c.click());
-  const player=wa?'realm_yamatai':'wei';
+  if((wa||trade)&&!(await el('#full-world').isChecked()))await el('#full-world').evaluate(c=>c.click());
+  const player=wa?'realm_yamatai':trade?'shu':'wei';
   await page.waitForFunction(id=>setupPreview?.factions.some(f=>f.id===id),player);
   await page.evaluate(id=>setPreviewFaction(id),player);
   assert.equal(await el('#farm-mode').inputValue(),'0');
-  const cattle=wa||process.argv.includes('oxen');
+  const cattle=wa||trade||process.argv.includes('oxen');
   await el('#farm-mode').selectOption(cattle?'5':'3',{force:true});
   await el('#begin').click();
-  await page.waitForFunction(id=>!busy&&!setupPreview&&view.game?.player===id,wa?'realm_yamatai':'wei');
+  await page.waitForFunction(id=>!busy&&!setupPreview&&view.game?.player===id,player);
   async function closeEvents(){
    for(let i=0;i<20&&await el('#event-dialog').isVisible();i++){
     const skip=el('#event-dialog [data-event-skip]');
     await(await skip.count()?skip:el('#event-dialog [data-event-next]')).click();
    }
   }
+  if(trade)await el("#event-dialog").waitFor();
   await closeEvents();
+  if(trade){
+   await el('#city-jump').selectOption('jiangxia');
+   await el('#map-topics [data-topic=grain]').click();
+   assert.equal(await el('[data-grain-city=changsha] [data-cattle-stock]').count(),1);
+   await page.evaluate(()=>cityDevelopmentInterface().open('jiangxia'));
+   await el('#development-farm').selectOption('civil');
+   await el('#cattle-market summary').click();
+   const snapshot=()=>page.evaluate(()=>{
+    const {cities}=view.game,f=view.catalog.city_agriculture.jiangxia.farming;
+    return {oxen:f.oxen,gold:cities.jiangxia.gold,seller:cities.changsha.gold,
+      stock:view.catalog.city_agriculture.changsha.farming.cattle_stock,
+      books:view.catalog.command_books.factions.shu.remaining};
+   });
+   const before=await snapshot();
+   assert.equal(before.oxen.shortage,2);
+   const index=before.oxen.offers.findIndex(b=>b.source==='changsha');
+   assert(index>=0);
+   const price=before.oxen.offers[index].unit*2;
+   await el('#cattle-source').selectOption(String(index));
+   await el('#cattle-amount').selectOption('2');
+   await page.evaluate(()=>document.fonts.ready);
+   await page.screenshot({path:dir+'trade.jpg',quality:90});
+   await el('#cattle-buy').click();
+   await el('#order-confirm-accept').click();
+   await page.waitForFunction(()=>!busy&&view.catalog.city_agriculture.jiangxia.farming.oxen.purchased===2);
+   const after=await snapshot();
+   assert.equal(before.gold-after.gold,price);
+   assert.equal(after.seller-before.seller,price);
+   assert.equal(before.books-after.books,1);
+   assert.equal(before.stock-after.stock,2);
+   assert.equal(after.oxen.public,10);
+   assert.deepEqual(errors,[]);
+   console.log('verified cattle purchase',before,after);
+   return;
+  }
   if(wa){
    await el('#city-jump').selectOption('yamatai');
    await page.evaluate(()=>cityDevelopmentInterface().open('yamatai'));
