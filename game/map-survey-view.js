@@ -19,21 +19,22 @@
    atlas.dates[epoch].zhouhu=shape;
   }
  }
- function registerIndia(data,atlas,india){
-  if(!india||!data||!atlas||atlas.dates['20810'].ujjain!=null)return;
-  if(atlas.arcs.length!==india.base)throw new Error('Incompatible South Asia survey');
-  atlas.arcs.push(...india.arcs);
-  if(root.GameBorderCurves)Object.assign(root.GameBorderCurves,india.curves);
-  const shapes=Object.entries(india.shapes).map(([id,shape])=>[id,atlas.shapes.push(shape)-1]);
-  const roads=india.roads.map(road=>data.roads.push(road)-1);
+ function registerRegion(data,atlas,region,anchor){
+  if(!region||!data||!atlas||atlas.dates['20810'][anchor]!=null)return;
+  if(atlas.arcs.length!==region.base)throw new Error('Incompatible regional survey: '+anchor);
+  atlas.arcs.push(...region.arcs);
+  if(root.GameBorderCurves)Object.assign(root.GameBorderCurves,region.curves);
+  const shapes=Object.entries(region.shapes).map(([id,shape])=>[id,atlas.shapes.push(shape)-1]);
+  const roads=region.roads.map(road=>data.roads.push(road)-1);
   for(const [epoch,entry] of Object.entries(data.dates)){
    for(const [id,index] of shapes)atlas.dates[epoch][id]=index;
-   Object.assign(entry.sites,india.sites);
+   Object.assign(entry.sites,region.sites);
    entry.roads.push(...roads);
   }
  }
  registerIsland(root.GameGISData,root.GameMapSurvey,root.GameZhouhu);
- registerIndia(root.GameGISData,root.GameMapSurvey,root.GameIndia);
+ registerRegion(root.GameGISData,root.GameMapSurvey,root.GameIndia,'ujjain');
+ registerRegion(root.GameGISData,root.GameMapSurvey,root.GameSilkRoad,'merv');
 
  // Opening-specific pins and road indexes. Retain the former station only
  // for saved games, including a reload in the same month as a new game.

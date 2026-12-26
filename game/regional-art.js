@@ -20,6 +20,13 @@
  };
  const bind=groups=>new Map(Object.entries(groups).flatMap(([key,sites])=>sites.split(' ').map(id=>[id,key])));
  const towns=bind(settlement),ports=bind(landing);
+ const silk=['arsacid','sasan','kangju','sogd','dayuan','khwarazm'];
+ const distinct=['xiongnu',...silk];
+ function culture(id,camp,court){
+  if(camp&&id===camp)return 'xiongnu';
+  if(id==='merv')return court==='sasan'?'sasan':'arsacid';
+  return silk.includes(id)?id:null;
+ }
  const tiers=['outpost','normal','large','giant'];
  const symbol=(key,prefix,w,h,y,graded=true)=>{
   const file='/assets/regional/'+prefix+'-'+key+'.webp';
@@ -28,13 +35,14 @@
   return grades+'<g id="'+prefix+'-'+key+'"><image class="fort-art" width="'+w+'" height="'+h+'" x="'+(-w/2)+'" y="'+y+'" href="'+(root.GamePaths?.asset(file)||file)+'"/></g>';
  };
  root.RegionalArt=Object.freeze({
-  town:(id,camp)=>camp&&id===camp?'xiongnu':towns.get(id),
-  port:(key,mode,camp)=>{
+  town:(id,camp,court)=>culture(id,camp,court)??towns.get(id),
+  port:(key,mode,camp,court)=>{
    const id=key.split('@')[0];
-   return camp&&id===camp?'xiongnu-'+(mode==='river'?'river':'sea'):ports.get(id);
+   const local=culture(id,camp,court);
+   return local?local+'-'+(mode==='river'?'river':'sea'):ports.get(id);
   },
   townSymbols:()=>Object.keys(settlement).map(k=>symbol(k,'town',24,24,-12)).join('')+
-   tiers.map((tier,i)=>{const size=18+i*6;return symbol('xiongnu-'+tier,'town',size,size,-size/2,false);}).join(''),
-  portSymbols:()=>[...Object.keys(landing),'xiongnu-sea','xiongnu-river'].map(k=>symbol(k,'port',100,100,-69)).join('')
+   distinct.flatMap(k=>tiers.map((tier,i)=>{const size=18+i*6;return symbol(k+'-'+tier,'town',size,size,-size/2,false);})).join(''),
+  portSymbols:()=>[...Object.keys(landing),...distinct.flatMap(k=>[k+'-sea',k+'-river'])].map(k=>symbol(k,'port',100,100,-69)).join('')
  });
 })(globalThis);

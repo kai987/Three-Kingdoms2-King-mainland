@@ -125,7 +125,7 @@ class WorldCampaign(TestCase):
                                 base.data['travel_rules']['geometry_sha256'])
             self.assertEqual(full.map_cities['yueban']['name'], '悅般國')
             self.assertEqual(set(s.game.state.cities)-set(base.data['active_cities']), set(world_campaign.SITES))
-            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 97)
+            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 104)
             self.assertTrue(result['catalog']['full_world'])
             with grain_units.using(s.game.state), s.game._strategy_routes():
                 ai = StrategicAI(s.game, s.game.state)
@@ -189,8 +189,8 @@ class WorldCampaign(TestCase):
         pack = result['catalog']['world_pack']
         t = s.game.state
         self.assertEqual(len(world_campaign.V7_SITES),68)
-        self.assertEqual(len(world_campaign.SITES),72)
-        self.assertEqual(len(world_campaign.REALMS),52)
+        self.assertEqual(len(world_campaign.SITES),77)
+        self.assertEqual(len(world_campaign.REALMS),58)
         for key,owner in world_campaign.OWNERS.items():
             self.assertEqual(t.cities[key].owner,owner)
             self.assertEqual(pack['initial_owners'][key],owner)
@@ -360,7 +360,7 @@ class FrontierIdentities(TestCase):
         self.assertEqual(new.sha256, 'ccdf1225db139bd2b8298126ae2e3c307c98614a58f74816f9efa74000acda9f')
         latest = s.world_catalog(s.game.catalog)
         self.assertEqual(set(latest.data['active_cities']) - set(new.data['active_cities']),
-                         {'huangzhong', 'liangshao', 'zhangzhung', 'zhouhu'} | world_campaign.RIM | world_campaign.india.SITES.keys())
+                         {'huangzhong', 'liangshao', 'zhangzhung', 'zhouhu'} | world_campaign.RIM | world_campaign.india.SITES.keys() | world_campaign.silk_road.SITES.keys())
         for place in world_campaign.PLATEAU:
             self.assertTrue(latest.climate.cities[place]['snow_enabled'])
             self.assertEqual(latest.climate.cities[place]['elevation_class'], 'highland')
@@ -390,7 +390,8 @@ class FrontierIdentities(TestCase):
         cases = (
             (2, 'gaya', '73fbb885ec4f2627ff134c4b66d9f9aee0122454871757b4e575aa100f3426fb'),
             (6, 'okjeo', '6050258ac6824b0e03f554a75e4035d6d824eebfec921386a1dbf033c2fb3923'),
-            (False, 'okjeo', '98dee51184ecdc4bb86aafd8d126e0e913d215e873fa189d2ea9a07d63d6708a'),
+            (False, 'okjeo', 'eae331bbbf24c25faa73f6bf4cc7855d5fe6df45a6db44fa10bd83de4ce25b41'),
+            (11, 'okjeo', '98dee51184ecdc4bb86aafd8d126e0e913d215e873fa189d2ea9a07d63d6708a'),
             (9, 'okjeo', 'b0a5fa07d3d659d1a3eeecd1cbd5a90146d9dddfadf73677b2801d0ac625ce70'),
             (4, 'okjeo', 'f3c2606c06996e1747e96b7421311a109b0540210cf48bf2b47e3e820f1c47d1'),
             (3, 'okjeo', '40966448b3d8d3a3ae37648ea32b4af937550e3577df29054127030d7b357b0d'),
@@ -424,7 +425,7 @@ class FrontierIdentities(TestCase):
         from remake import civil_staff, local_staff
         s=self.session()
         s.command('new',dict(faction='realm_saro',full_world=True,seed=228),0)
-        self.assertEqual(set(local_staff.NAMES),{local_staff.locale(k) for k in world_campaign.SITES}|{'wuhuan','goguryeo','xiongnu'})
+        self.assertEqual(set(local_staff.NAMES),{local_staff.locale(k) for k in world_campaign.SITES}|{'wuhuan','goguryeo','xiongnu','sasan'})
         state=s.game.state
         names=set()
         files=ROOT/'game/assets/frontier'
@@ -440,11 +441,11 @@ class FrontierIdentities(TestCase):
                 seen.add(index)
                 self.assertTrue((files/(record['portrait']+'.webp')).is_file())
             self.assertEqual(seen,{1,2,3,4,5})
-        self.assertEqual(len(names),255)
-        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),417)
-        for key in world_campaign.SITES:
+        self.assertEqual(len(names),280)
+        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),447)
+        for key in [*world_campaign.V11_SITES,*world_campaign.silk_courts.COURTS]:
             for title in ('chief','guard'):
-                folder=files.parent/'officers' if key in world_campaign.india.SITES else files
+                folder=files.parent/'officers' if key in world_campaign.india.SITES or key in world_campaign.silk_courts.COURTS else files
                 self.assertTrue((folder/f'world-{key}-{title}.webp').is_file())
 
     def test_offer_hire_and_restore_identity(self):
@@ -458,11 +459,13 @@ class FrontierIdentities(TestCase):
         with patch.object(civil_staff,'_effective_count',return_value=1):
             civil_staff._offer(s.game,state,city,row,'ordinary')
             person=row['candidate'].copy()
-            # The 14 new offers advance the sequence. An older clerk ID
+            # The 14 rim and five oasis offers advance the sequence. An older ID
             # must still resolve to exactly the previous saved portrait.
-            old=civil_staff._recruit_record(s.game,state,int(person['id'].split('-')[1])-14,'saro')
+            old=civil_staff._recruit_record(s.game,state,int(person['id'].split('-')[1])-19,'saro')
             self.assertEqual((old['portrait'],old['name']),('local-saro-2','昔達'))
-            self.assertEqual((person['portrait'],person['name']),('local-saro-1','朴阿干'))
+            previous=civil_staff._recruit_record(s.game,state,int(person['id'].split('-')[1])-5,'saro')
+            self.assertEqual((previous['portrait'],previous['name']),('local-saro-1','朴阿干'))
+            self.assertEqual((person['portrait'],person['name']),('local-saro-2','昔達'))
             row['candidate']['portrait']='local-saro-3'
             with self.assertRaisesRegex(ValueError,'identity'):
                 civil_staff.validate(s.game,state)
@@ -595,3 +598,66 @@ class SouthernCourt(TestCase):
             s.load_save(s.export_save(compact=True),s.revision)
             self.assertEqual(diplomacy.relation(s.game.state,'wei','realm_yamatai'),76)
             self.assertEqual(seed.call_count,1)
+
+
+class SilkRoadOpenings(TestCase):
+    def test_seats_emissaries_and_local_staff(self):
+        from remake import civil_staff, diplomacy, diplomacy_openings, silk_road
+        for date,court,contacts in (
+                ('208-10','arsacid',{'realm_taxila':55,'realm_sogd':60}),
+                ('225-07','sasan',{'realm_taxila':30,'realm_sogd':55}),
+                ('249-01','sasan',{'realm_balkh':85,'realm_taxila':40,'realm_sogd':55})):
+            with self.subTest(date=date):
+                path=next((ROOT/'game/data').glob('*/'+date+'.json'))
+                s=CampaignSession([path], record_journal=False)
+                realm='realm_'+court
+                with patch.object(diplomacy_openings,'apply',wraps=diplomacy_openings.apply) as initialize, \
+                     patch.object(civil_staff,'_offer',wraps=civil_staff._offer) as offer:
+                    s.command('new',dict(faction=realm,full_world=True,seed=566),0)
+                    game=s.game
+                    t=game.state
+                    self.assertEqual(set(game.catalog.factions)&{'realm_arsacid','realm_sasan'},{realm})
+                    self.assertEqual(t.cities['merv'].owner,realm)
+                    for other,score in contacts.items():
+                        self.assertEqual(diplomacy.relation(t,realm,other),score)
+                    self.assertEqual(diplomacy.relation(t,'realm_dayuan','wei'),50)
+                    self.assertEqual(diplomacy.relation(t,'realm_kangju','realm_sogd'),70)
+                    self.assertEqual(diplomacy.relation(t,realm,'wu'),50)
+                    self.assertEqual(diplomacy._change_relation(t,realm,'realm_sogd',-3),contacts['realm_sogd']-3)
+                    civil_staff.synchronize(game,t,opening=True)
+                    s.view()
+                    self.assertCountEqual([c.args[2].id for c in offer.call_args_list
+                                           if c.args[2].id in silk_road.SITES],silk_road.SITES)
+                    candidate=t.extension['civil_staff']['cities']['merv']['candidate']
+                    self.assertTrue(candidate['portrait'].startswith('local-'+court+'-'))
+                    guard=t.cities['merv'].roster.officer_ids[1]
+                    s.command('hire_staff',dict(city='merv',candidate=candidate['id']),s.revision)
+                    s.command('depart',dict(source='merv',target='sogd',officers=[guard]),s.revision)
+                    save=s.export_save(compact=True)
+                    s.load_save(save,s.revision)
+                    self.assertEqual(initialize.call_count,1)
+                    self.assertEqual(save,s.export_save(compact=True))
+                    restored=s.game.state
+                    self.assertEqual(diplomacy.relation(restored,realm,'realm_sogd'),contacts['realm_sogd']-3)
+                    self.assertEqual(restored.extension['civil_staff']['people'][candidate['id']]['portrait'],
+                                     candidate['portrait'])
+
+    def test_legacy_world_and_jin_embassy(self):
+        from remake import diplomacy, survey_march
+        from remake.campaign import Campaign
+        self.assertEqual(world_campaign.identity('x',11),
+                         '4ec2fe0eb1ea870854411e47dd1f3a24aa6e45c39c9edc3baaaab008394141b3')
+        s=CampaignSession([ROOT/'game/data/supplements/279-11.json'],record_journal=False)
+        base=s.game.catalog
+        s.command('new',dict(faction='realm_kangju',full_world=True,seed=566),0)
+        self.assertEqual(diplomacy.relation(s.game.state,'realm_kangju','wei'),70)
+        self.assertEqual(diplomacy.relation(s.game.state,'realm_dayuan','wei'),50)
+        old=world_campaign.expand(base,s._world_pack,legacy=11)
+        for catalog in (old,survey_march.apply(old)):
+            game=Campaign(catalog,record_journal=False)
+            game.command('new',dict(faction='realm_balkh',seed=565),0)
+            save=game.export_save(compact=True)
+            s.load_save(save,s.revision)
+            self.assertEqual(save,s.export_save(compact=True))
+            self.assertEqual(len(s.game.state.cities),231)
+            self.assertFalse(s.game.state.cities.keys() & world_campaign.silk_road.SITES.keys())

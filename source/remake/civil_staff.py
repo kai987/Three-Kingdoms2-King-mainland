@@ -9,12 +9,14 @@ from hashlib import sha256
 import re
 
 from .errors import GameError
-from . import rim_sites, local_staff, command_books, historical_campaigns, payroll, view_transport
+from . import rim_sites, silk_road, local_staff, command_books, historical_campaigns, payroll, view_transport
 from .officers import (OfficerProfile, PersonDefinition, initialize_officer,
                        is_generated_ref, year_state, YearState)
 
 
 SCHEMA = 'tk2-civil-staff-v1'
+# Membership is fixed for this catalog version. No per-candidate roster scan.
+ADMIN_SEATS = frozenset((*rim_sites.SITES, *silk_road.SITES))
 RULES = dict(hire_gold=60, monthly_salary=payroll.CLERK_GOLD, monthly_salary_grain=payroll.CLERK_GRAIN,
              candidate_months=3,
              cooldown_months=3, shortage_months=2, ordinary_target=2,
@@ -72,7 +74,7 @@ def _draw(pool):
 
 
 def target(campaign, city_id):
-    if city_id in rim_sites.SITES:
+    if city_id in ADMIN_SEATS:
         return 3  # two garrison officers and a local administrator
     tier = campaign.catalog.data.get('city_profiles', {}).get(city_id, {}).get('tier')
     return RULES['large_target'] if tier in {'large', 'giant'} else RULES['ordinary_target']
@@ -161,10 +163,15 @@ def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=
     return dict(record, profile=record['profile'].copy())
 
 
+def _culture(campaign, origin):
+    data = campaign.catalog.data
+    return local_staff.locale(origin, data.get('steppe_camp'), data.get('silk_court'))
+
+
 def _recruit_record(campaign, state, number, origin):
     """Localize modern portraits without altering the archived identity source."""
     person = _immutable_record(campaign, state, number)
-    culture = local_staff.locale(origin, campaign.catalog.data.get('steppe_camp')) if origin else None
+    culture = _culture(campaign, origin) if origin else None
     if culture and 'gender' in person:
         index = _seed(f'{SCHEMA}:local:{state.seed}:{number}:{origin}') % 5
         if origin in rim_sites.SITES:
@@ -459,7 +466,7 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
                 or city_count(state, key) >= limit
                 or city_occupancy(state, city) >= campaign.catalog.rules.city_officer_capacity):
             continue
-        if opening and key in rim_sites.SITES:
+        if opening and key in ADMIN_SEATS:
             rim_offers.append(key)
             continue
         if opening and count == 0:
@@ -481,7 +488,7 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
             row['misses'] += 1
     # Once per opening, after ordinary vacancies. Preserve earlier clerk IDs
     # and keep each locale's offers consecutive so its names don't repeat.
-    for key in sorted(rim_offers, key=lambda k: (local_staff.locale(k), k)):
+    for key in sorted(rim_offers, key=lambda k: (k in silk_road.SITES, _culture(campaign,k), k)):
         _offer(campaign, state, state.cities[key], pool['cities'][key], 'opening')
 
 
@@ -669,7 +676,7 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
         # Older saves have no origin and retain their exact previous identity.
         origin=person.get('origin')
         if 'origin' in person and (not isinstance(origin,str) or origin not in state.cities
-                                   or not local_staff.locale(origin, campaign.catalog.data.get('steppe_camp'))
+                                   or not _culture(campaign, origin)
                                    or 'gender' not in person
                                    or not employee and origin!=city_id):
             raise ValueError('Civil staff origin')

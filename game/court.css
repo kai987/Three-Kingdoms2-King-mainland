@@ -1651,3 +1651,9 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #inspector #setup-summary .portrait-frame img[data-mian]{
  --face-y:0%;max-width:145cqh;margin-inline:auto
 }
+
+/* Leave room for both the banner and seal beside longer translated names. */
+#inspector .setup-summary-copy:has([data-world-title]){container-type:inline-size}
+#inspector .setup-summary-copy strong[data-world-title]{
+ font-size:clamp(17px,10cqi,42px);letter-spacing:.04em;gap:.32em;text-wrap:balance
+}

@@ -234,18 +234,18 @@
   // survey geometry is fixed, but route order determines which shared lane
   // supplies the arrow, discovery class and tooltip. Never key by date alone.
   let lastKey,lastLayer,lastSymbols;
-  function scene({activeIds,centres,seaRoutes,riverLines,discoveredIds,camp}){
+  function scene({activeIds,centres,seaRoutes,riverLines,discoveredIds,camp,court}){
    const routes=[...riverLines,...seaRoutes];
    const symbols=root.GameHarbours.symbols;
-   const key=JSON.stringify([camp,[...activeIds],[...discoveredIds],centres?[...centres]:null,
+   const key=JSON.stringify([camp,court,[...activeIds],[...discoveredIds],centres?[...centres]:null,
     routes.map(r=>[r.id,r.from,r.to,r.canal,r.mode,!!r.one_way])]);
    if(key===lastKey&&symbols===lastSymbols)return lastLayer;
-   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp);
+   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp,court);
    lastKey=key;
    lastSymbols=symbols;
    return lastLayer=Object.freeze(layer);
   }
-  function buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp){
+  function buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp,court){
    const land=[],spans=new Map(),landings=new Map(),piers=[],lanes=new Map(),used=new Set();
    const seen=new Set();
    // Regular services own a common trunk before optional exploration lines.
@@ -334,7 +334,7 @@
    for(const k of used){
     const [bank,berth,modes]=data.ports[k],sea=modes.includes('sea')||modes.includes('explore'),kind=sea?'sea':'river';
     const [x,y]=landing(k);
-    const scale=root.GameHarbours.portScale??.028,local=globalThis.RegionalArt?.port(k,kind,camp);
+    const scale=root.GameHarbours.portScale??.028,local=globalThis.RegionalArt?.port(k,kind,camp,court);
     const island=root.GameCoasts?.islets[k];
     if(island)icons.push(`<path data-islet="${k}" d="${line(island)}Z" fill="#76873e" stroke="#ecc993" stroke-width=".12"/>`);
     if(island)icons.push(`<text class="islet-caption" x="${x}" y="${y+3.1}" text-anchor="middle">島港</text>`);

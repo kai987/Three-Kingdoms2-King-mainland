@@ -88,6 +88,24 @@ def frontier(date, modern=True, historical=True):
             ('realm_buyeo', 'realm_yilou', DANGEROUS if year >= 224 else DISCORD),
         )
         return
+    # Inferred caravan contacts. No treaties or automatic changes on later turns.
+    # See docs/verification/map-566 for the distinction from recorded missions.
+    yield 'realm_kangju','realm_sogd',70
+    yield 'realm_kangju','realm_dayuan',60
+    yield 'realm_sogd','realm_khwarazm',60
+    yield 'realm_dayuan','realm_shule',55
+    yield 'realm_sogd','realm_balkh' if year>=249 else 'realm_taxila',60
+    if year < 224:
+        yield 'realm_arsacid','realm_sogd',60
+        yield 'realm_arsacid','realm_taxila',55
+    else:
+        yield 'realm_sasan','realm_taxila',30 if year<249 else 40
+        yield 'realm_sasan','realm_balkh',85
+        yield 'realm_sasan','realm_sogd',55
+    if historical and 275 <= year < 280:
+        # Jin shu 97: Kangju's horses during Taishi. Dayuan's investiture
+        # in 285 is later than the last playable opening.
+        yield 'realm_kangju','wei',70
     # Sanguozhi 30. Trade does not imply common command of the islands.
     yield 'realm_yamatai','realm_kuna',DANGEROUS
     yield 'realm_yamatai','realm_ito',FRIENDLY

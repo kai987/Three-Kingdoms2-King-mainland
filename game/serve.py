@@ -271,9 +271,10 @@ def regional_art_static_assets():
         if royal:
             folder += '/imperial'
         names.append(f'{folder}/later/{key}')
+    for culture in ('xiongnu', 'arsacid', 'sasan', 'kangju', 'sogd', 'dayuan', 'khwarazm'):
+        names.extend(f'regional/town-{culture}-{tier}' for tier in ('outpost','normal','large','giant'))
+        names.extend(f'regional/port-{culture}-{kind}' for kind in ('river','sea'))
     for kind, keys in (
-            ('town', 'xiongnu-outpost xiongnu-normal xiongnu-large xiongnu-giant'),
-            ('port', 'xiongnu-river xiongnu-sea'),
             ('town', 'bactria gandhara taxila mathura ganges oasis southern lanka steppe highland taiga '
                      'yayoi fortress samhan pyu mekong cham islands upland woodland'),
             ('port', 'yayoi samhan india lanka pyu mekong islands')):
@@ -1120,6 +1121,7 @@ def main():
               '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
               '/map-ice-surfaces.js': ('map-ice-surfaces.js', 'text/javascript; charset=utf-8'),
               '/map-survey.js': ('map-survey.js', 'text/javascript; charset=utf-8'),
+              '/map-silk-road.js': ('map-silk-road.js', 'text/javascript; charset=utf-8'),
               '/map-india.js': ('map-india.js', 'text/javascript; charset=utf-8'),
               '/map-xiyu.js': ('map-xiyu.js', 'text/javascript; charset=utf-8'),
               '/map-zhouhu.js': ('map-zhouhu.js', 'text/javascript; charset=utf-8'),

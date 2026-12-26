@@ -54,12 +54,14 @@
   const {cities,anchors}=root.GameMapGeography;
   const project=root.GameMapExtent.equalArea;
   for(const [id,ll] of Object.entries(chart.sites))cities[id]=project(...ll);
-  // New offshore sites have a dated EQC seat but no legacy equal-area pin.
+  // World pack positions always encode EQC with a 2000 offset. Newly
+  // registered towns west of 72 E have negative EQC abscissae.
   for(const {id,position:[x,y]} of pack.cities||[]){
-   if(!cities[id]&&x>=2000)cities[id]=project(...root.GameMapExtent.inverse([x-2000,y]));
+   if(!cities[id])cities[id]=project(...root.GameMapExtent.inverse([x-2000,y]));
   }
   // Western longitudes are to the left of the original 2000 namespace.
-  for(const row of pack.regional_roads)if(chart.sites[row.from]||chart.sites[row.to]){
+  const western=id=>chart.sites[id]||root.GameSilkRoad?.sites[id];
+  for(const row of pack.regional_roads)if(western(row.from)||western(row.to)){
    for(const {points} of row.draw)for(const [x,y] of points)if(x<2000){
     anchors[x+' '+y]=project(72+(x-2000)/26,50-y/30);
    }

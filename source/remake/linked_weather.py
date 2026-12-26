@@ -55,6 +55,9 @@ _PROFILES = (
     ('sidiao yediao', (11,12,1,2,3), 30, 185),
     ('okjeo dongye baekje mokji saro gaya zhouhu tsushima iki matsura ito na fumi yamatai kuna toma', (6,7,8,9), 24, 175),
     ('danhan east_xianbei buyeo yilou', (6,7,8), 17, 210),
+    ('kangju dayuan', (3,4,5), 9, 315),
+    ('sogd merv', (2,3,4), 7, 355),
+    ('khwarazm', (3,4), 3, 360),
     ('wusun yueban cheshi shule qiuci yanqi xiyu yutian wucha shanshan', (4,5,6,7), 6, 345),
 )
 CLIMATE = {key: (keys.split()[0], months, flood, dry) for keys, months, flood, dry in _PROFILES for key in keys.split()}

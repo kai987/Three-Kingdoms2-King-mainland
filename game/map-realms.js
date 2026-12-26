@@ -453,7 +453,7 @@
    for(let j=0;j<atlas.wet.length;j+=2)costs.fill(3,atlas.wet[j],atlas.wet[j+1]);
    // Additional regions use the same padded grid on custom dates too.
    sites.forEach(([id],i)=>{
-    const runs=id==='zhouhu'?globalThis.GameZhouhu?.runs:globalThis.GameIndia?.shapes[id]?.[2];
+    const runs=id==='zhouhu'?globalThis.GameZhouhu?.runs:globalThis.GameIndia?.shapes[id]?.[2]??globalThis.GameSilkRoad?.shapes[id]?.[2];
     if(!runs)return;
     rim.add(i+1);
     for(const [start,end] of runs){
@@ -489,7 +489,7 @@
   }
   // Custom rosters may have no published mosaic. Never seed an offshore
   // island in the mainland relief. Preserve the original district codes.
-  const mainland=sites.slice(0,ids.length).filter(([id])=>id!=='zhouhu'&&!globalThis.GameIndia?.sites[id]);
+  const mainland=sites.slice(0,ids.length).filter(([id])=>id!=='zhouhu'&&!globalThis.GameIndia?.sites[id]&&!globalThis.GameSilkRoad?.sites[id]);
   const survey=mainland
    .map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
   const zones=partition(grid,survey,surveyHints(grid,survey));
@@ -601,7 +601,7 @@
      let date=epoch,core=custom??coreIds(Object.keys(edition));
      if(custom&&atlas){
       const live=new Set(custom);
-      for(const id of ['zhouhu',...Object.keys(globalThis.GameIndia?.sites??{})])if(edition?.[id]!=null)live.add(id);
+      for(const id of ['zhouhu',...Object.keys(globalThis.GameIndia?.sites??{}),...Object.keys(globalThis.GameSilkRoad?.sites??{})])if(edition?.[id]!=null)live.add(id);
       for(const [stamp,row] of Object.entries(atlas.dates)){
        if(+stamp<=epoch)continue;
        const keys=coreIds(Object.keys(row));

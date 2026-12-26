@@ -309,6 +309,8 @@ class CampaignSession:
         if result['catalog']['full_world']:
             if 'steppe_camp' in self.game.catalog.data:
                 result['catalog']['steppe_camp']=self.game.catalog.data['steppe_camp']
+            if 'silk_court' in self.game.catalog.data:
+                result['catalog']['silk_court']=self.game.catalog.data['silk_court']
             result['catalog']['xiyu_station']=self.game.catalog.data.get('xiyu_station','legacy')
         result['catalog']['scenarios']=self._scenario_previews()
         return result
@@ -609,9 +611,9 @@ class CampaignSession:
             if digest==survey_march.identity(catalog.sha256) or previous(catalog.sha256):
                 catalog=self.surveyed_catalog(catalog, previous(catalog.sha256))
             elif not full and self._world_pack and digest!=base.sha256:
-                for legacy in (10,9,8,7,6,5,4,3,2,True):
+                for legacy in (11,10,9,8,7,6,5,4,3,2,True):
                     original=world_campaign.identity(base.sha256,legacy)
-                    if digest==original or (legacy in (7,8,9,10) and (digest==survey_march.identity(original) or previous(original))):
+                    if digest==original or (legacy in (7,8,9,10,11) and (digest==survey_march.identity(original) or previous(original))):
                         catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)
                         if digest!=original:
                             catalog=self.surveyed_catalog(catalog, previous(original))
