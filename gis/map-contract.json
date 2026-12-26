@@ -1,0 +1,7 @@
+{
+  "evidence": "docs/verification/map-554",
+  "areas": ["patna", "mekong", "irrawaddy", "bengal"],
+  "ports": 145,
+  "portWidth": 2.8,
+  "shoreTolerance": 0.125
+}

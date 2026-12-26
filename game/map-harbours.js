@@ -5,6 +5,8 @@
  const baseline=root.GameHarbourData;
  if(!baseline)return;
  const pair=p=>p.join(' ');
+ // Every port symbol uses a 100-unit view width, including regional art.
+ const portScale=.028;
  // Project once per dated chart. Reverse voyages reuse the exact vertices.
  // No rendered visibility or ownership is stored in this cache.
  function register(base,wide){
@@ -92,11 +94,10 @@
   }
   function icons(){
    return '<g id="harbours" pointer-events="none" aria-hidden="true">'+symbols()+[...entries.values()].map(({key,position,start,mode})=>{
-    const [x,y]=position,sea=mode==='sea';
-    const width=sea?7.6:2.8;
+    const [x,y]=position;
     const flip=start[0]<x?1:-1;
     const local=root.RegionalArt?.port(key);
-    return `<use data-port-kind="${mode}" data-landing="${key}" href="#${local?'port-'+local:'quay-'+mode}" transform="translate(${x} ${y}) scale(${width*flip/100} ${width/100})"/>`;
+    return `<use data-port-kind="${mode}" data-landing="${key}" href="#${local?'port-'+local:'quay-'+mode}" transform="translate(${x} ${y}) scale(${portScale*flip} ${portScale})"/>`;
    }).join('')+'</g>';
   }
   return {approach,icons,entries};
@@ -113,5 +114,5 @@
   };
   return atlas='<defs>'+(root.RegionalArt?.portSymbols()||'')+sprite('river',100*261/288)+sprite('sea',100*232/416)+sprite('ferry',100*186/192)+'</defs>';
  }
- root.GameHarbours=Object.freeze({register,scene,get symbols(){return symbols();}});
+ root.GameHarbours=Object.freeze({register,scene,portScale,get symbols(){return symbols();}});
 })(globalThis);
