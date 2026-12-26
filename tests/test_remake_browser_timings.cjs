@@ -12,9 +12,22 @@ for(const project of weighted.PROJECTS){
  assert(first.every(bin=>bin.cases.filter(row=>scopes.OPENING_CASES.includes(row.id)).length<=1),'The two full opening batches must run on different shards');
  const serial=first.filter(bin=>bin.workers===1);
  assert.equal(serial.length,1);
- assert.equal(first.filter(bin=>bin.workers===2).length,3);
+ assert.equal(first.filter(bin=>bin.workers===2).length,4);
  const restricted=['facilities','command-books','order-confirmation-allocation'];
  for(const id of restricted)assert(serial[0].cases.some(row=>row.id===id),id+' requires an isolated worker');
+ const long=['ai-deployment','battle-siege','liu-bei-three-visits'];
+ const assignments=long.map(id=>first.find(bin=>bin.cases.some(row=>row.id===id)));
+ assert(assignments.every(bin=>bin.workers===2),'Variable long cases need parallel bins');
+ assert.equal(new Set(assignments).size,long.length,'Variable long cases must use distinct runners');
+ const weights=weighted.baselineFor(weighted.COUNT).projects[project];
+ for(const bin of first){
+  const expected=bin.cases.reduce((sum,row)=>{
+   const measured=Object.hasOwn(weights,row.id);
+   const ms=measured?weights[row.id]:weighted.baselineFor(weighted.COUNT).default_duration_ms;
+   return sum+(bin.workers===1&&measured&&!restricted.includes(row.id)?Math.round(ms*0.8):ms);
+  },0);
+  assert.equal(bin.estimated_ms,expected,'Apply contention adjustment only to measured ordinary cases running alone');
+ }
  const loads=first.map(bin=>bin.estimated_ms/bin.workers);
  assert(Math.max(...loads)-Math.min(...loads)<60000,'Full-suite estimates should balance per worker');
  const regular=weighted.partition(selection.selectedCases.filter(row=>!restricted.includes(row.id)),project);
@@ -32,11 +45,11 @@ const newBin=weighted.partition([fresh],'desktop-chromium')[0];assert.deepEqual(
 assert.equal(weighted.partition([{id:'constructor',title:'A valid registry ID that is also an inherited property'}],'desktop-chromium')[0].estimated_ms,120000);
 for(const mutate of [b=>b.projects={x:{}},b=>b.default_duration_ms=0,b=>b.projects['desktop-chromium']['bad/key']=30,b=>b.projects['touch-chromium']['new-id']=-1]){const bad=clone(weighted.BASELINE);mutate(bad);assert.throws(()=>weighted.validateBaseline(bad));}
 for(const costs of [null,[],{'unknown-device':[1000,1280]},{'touch-chromium':[1000]},{'touch-chromium':[1000,0]},{'touch-chromium':[1000,1280.5]},{'touch-chromium':[1000,2001]}]){const bad=clone(weighted.BASELINE);bad.shard_cost_multipliers=costs;assert.throws(()=>weighted.validateBaseline(bad));}
-const unequal=clone(weighted.BASELINE);unequal.shard_cost_multipliers={'touch-chromium':[1000,1000,1000,2000]};
-const equalCases=Array.from({length:14},(_,i)=>({id:`timed-case-${i}`,title:`Synthetic independent acceptance case ${i}`}));
+const unequal=clone(weighted.BASELINE);unequal.shard_cost_multipliers={'touch-chromium':[1000,1000,1000,1000,2000]};
+const equalCases=Array.from({length:18},(_,i)=>({id:`timed-case-${i}`,title:`Synthetic independent acceptance case ${i}`}));
 unequal.projects['touch-chromium']=Object.fromEntries(equalCases.map(row=>[row.id,10000]));
 const balanced=weighted.partition(equalCases,'touch-chromium',{baseline:unequal});
-assert.deepEqual(balanced.map(bin=>bin.cases.length),[4,4,4,2],'A twice-as-slow runner needs less work, not half the reference cost');
+assert.deepEqual(balanced.map(bin=>bin.cases.length),[4,4,4,4,2],'A twice-as-slow runner needs less work, not half the reference cost');
 assert(balanced.every(bin=>bin.estimated_ms===40000));
 assert.deepEqual(balanced.flatMap(bin=>bin.cases.map(row=>row.id)).sort(),equalCases.map(row=>row.id).sort());
 assert.throws(()=>weighted.partition(equalCases,'touch-chromium',{baseline:unequal,count:2}),'Measured slot costs cannot silently spread to unmeasured slots');
@@ -47,7 +60,11 @@ function samples(selected=selection){return weighted.PROJECTS.flatMap(project=>w
 const sample=samples(),result=reports.aggregate(sample,selection,head);assert.equal(result.summary.executions,selection.selectedCases.length*2);assert.equal(result.suggested.source.automatically_applied,false);assert(reports.markdown(result.summary).includes('checkout'));
 for(const report of sample)for(const row of report.cases)assert.equal(result.suggested.projects[report.project][row.id],Math.round(row.duration_ms*1000/weighted.costMultiplier(weighted.BASELINE,report.project,report.shard)),'Suggested case weights must undo the assigned runner cost instead of compounding it');
 for(const mutate of [r=>r.pop(),r=>r[1]=r[0],r=>r[0].commit='b'.repeat(40),r=>r[0].cases.pop(),r=>r[0].cases.push(r[0].cases[0]),r=>r[0].cases[0].duration_ms=11,r=>r[0].cases[0].attempts[0].status='skipped',r=>r[0].status='failed']){const bad=clone(sample);mutate(bad);assert.throws(()=>reports.aggregate(bad,selection,head));}
-assert.equal(sample.length,8);
+assert.equal(sample.length,10);
+for(const project of weighted.PROJECTS){
+ const incomplete=sample.filter(r=>r.project!==project||r.shard!==5);
+ assert.throws(()=>reports.aggregate(incomplete,selection,head),'A missing fifth full shard must fail coverage');
+}
 const scoped={...selection,full:false};
 assert.equal(samples(scoped).length,6);
 assert.equal(reports.aggregate(samples(scoped),scoped,head).summary.executions,selection.selectedCases.length*2);

@@ -59,6 +59,38 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertEqual([len(group) for group in runner.partition_files(files, durations=times)],
                          [20, 20, 20, 20, 12, 8])
 
+    def test_checkout_inputs_follow_web_and_http_tests_when_weights_change(self):
+        files = runner.discover_files()
+        required = {ROOT / 'tests/test_remake_http_server.py', ROOT / 'tests/test_remake_web_build.py'}
+        self.assertTrue(required.issubset(files))
+        for promote in (False, True):
+            with self.subTest(promote=promote):
+                timings = {backend: runner.load_durations(backend) for backend in runner.BACKENDS}
+                if promote:
+                    for costs in timings.values():
+                        for path in required:
+                            costs[path] = 1 + max(costs.values())
+                with patch.object(runner, 'load_durations', side_effect=timings.__getitem__):
+                    lean = runner.lean_rule_shards()
+                expected = []
+                for backend, costs in timings.items():
+                    for index, group in enumerate(runner.partition_files(files, durations=costs), 1):
+                        if required.isdisjoint(group):
+                            expected.append(f'{backend}-{index}')
+                self.assertCountEqual(lean, expected)
+
+    def test_rule_checkout_patterns_only_exclude_bulk_media(self):
+        workflow = (ROOT / '.github/workflows/web-checks.yml').read_text()
+        rules = workflow.split('  campaign-rules:\n', 1)[1].split('  campaign-soak-replay:\n', 1)[0]
+        self.assertIn('contains(fromJSON(needs.scope.outputs.lean_rule_shards', rules)
+        self.assertIn("format('{0}-{1}', matrix.backend, matrix.shard)", rules)
+        self.assertIn("&& env.RULE_PATHS || ''", rules)
+        patterns = rules.split('RULE_PATHS: |', 1)[1].split('    steps:', 1)[0].split()
+        self.assertEqual(patterns[0], '/*')
+        for item in patterns[1:]:
+            self.assertRegex(item, r'^!/(?:game/assets/(?:map-426|loading/history)/|'
+                                   r'docs/verification/\*\*/\*\.(?:png|jpg|webp|gpkg))$')
+
     def test_partition_contract_rejects_changed_count_duplicates_and_empty_shards(self):
         complete = runner.discover_files()
         for count in (1, 3, 4, 5, 7):
@@ -103,15 +135,15 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertCountEqual(entries[:10], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 6)])
         self.assertCountEqual(entries[:8], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 5)])
         replay = workflow.split('  campaign-soak-replay:\n', 1)[1].split('  campaign-soak:\n', 1)[0]
-        self.assertIn('      max-parallel: 7\n', rules)
-        self.assertIn("      max-parallel: ${{ needs.scope.outputs.independent == 'true' && 8 || 3 }}\n", replay)
+        self.assertIn('      max-parallel: 6\n', rules)
+        self.assertIn("      max-parallel: ${{ needs.scope.outputs.independent == 'true' && 8 || 2 }}\n", replay)
         self.assertIn("github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/ci-spot-independent' && !inputs.force_full && !inputs.publish", workflow)
         self.assertIn('if [ "$INDEPENDENT" = true ] && [ "$ALLOWED" != true ]; then exit 1; fi', workflow)
         self.assertIn("    if: always() && needs.scope.outputs.independent != 'true'", workflow.split('  gate:\n', 1)[1])
         self.assertIn("needs.scope.outputs.independent != 'true'", rules)
         self.assertEqual(entries[7], ('python', '4'))
         self.assertIn('--workers 2', rules)
-        self.assertIn("fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4]' || '[1,2,3]')", workflow)
+        self.assertIn("fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4,5]' || '[1,2,3]')", workflow)
         self.assertIn('--shards 6', rules)
         self.assertIn('timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}', rules)
 

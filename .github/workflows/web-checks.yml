@@ -39,6 +39,7 @@ jobs:
       web: ${{ steps.plan.outputs.web }}
       native: ${{ steps.plan.outputs.native }}
       rules: ${{ steps.plan.outputs.rules }}
+      lean_rule_shards: ${{ steps.checkouts.outputs.lean_rule_shards }}
       soak: ${{ steps.plan.outputs.soak }}
       resupply: ${{ steps.plan.outputs.resupply }}
       publish: ${{ steps.plan.outputs.publish }}
@@ -123,6 +124,13 @@ jobs:
             test_remake_save_transfer.SaveTransferTests.test_compact_header_round_trip_and_corrupt_body_are_atomic \
             test_remake_army_ration_budget.ArmyRationBudget.test_opt_in_validation_and_old_format \
             test_v3072_attribution.DomesticTransferEvidenceTests.test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry
+      - name: Resolve checkout inputs from the current campaign partition
+        id: checkouts
+        if: steps.plan.outputs.rules == 'true' && steps.plan.outputs.reuse != 'true' && steps.mode.outputs.independent != 'true'
+        env:
+          PYTHONPATH: tools/ci
+        run: |
+          python -B -c 'import json, run_campaign_tests as ci; print("lean_rule_shards=" + json.dumps(ci.lean_rule_shards()))' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: test-plan-${{ github.sha }}
@@ -245,8 +253,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}
     strategy:
-      # Leave room for eight browsers, three replays, source checks and WASM.
-      max-parallel: 7
+      # Leave room for ten browsers, two replays, source checks and WASM.
+      max-parallel: 6
       fail-fast: false
       matrix:
         # Queue the four long shards per backend before their two smaller jobs.
@@ -265,10 +273,24 @@ jobs:
           - {backend: python, shard: 6}
     env:
       MARCH_CORE_BACKEND: ${{ matrix.backend }}
+      # Static export and HTTP tests keep a complete checkout. Never omit
+      # test modules, registry inputs, gameplay data or verification tables.
+      RULE_PATHS: |
+        /*
+        !/game/assets/map-426/
+        !/game/assets/loading/history/
+        !/docs/verification/**/*.png
+        !/docs/verification/**/*.jpg
+        !/docs/verification/**/*.webp
+        !/docs/verification/**/*.gpkg
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: >-
+            ${{ contains(fromJSON(needs.scope.outputs.lean_rule_shards || '[]'),
+                         format('{0}-{1}', matrix.backend, matrix.shard)) && env.RULE_PATHS || '' }}
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'
@@ -307,7 +329,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       # Full runs reserve browser slots. The smaller experiment can fit all eight fragments.
-      max-parallel: ${{ needs.scope.outputs.independent == 'true' && 8 || 3 }}
+      max-parallel: ${{ needs.scope.outputs.independent == 'true' && 8 || 2 }}
       fail-fast: false
       matrix:
         include:
@@ -522,6 +544,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source/
+            /game/
+            /art/map-400-forts/
+            /art/map-western-range-*/
+            /tools/ci/
+            /tools/web-runtime/
+            /tests/browser_engine_smoke.mjs
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'
@@ -611,7 +642,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [desktop-chromium, touch-chromium]
-        shard: ${{ fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4]' || '[1,2,3]') }}
+        shard: ${{ fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4,5]' || '[1,2,3]') }}
     env:
       TK2_TEST_PLAN: build/ci/test-plan.json
     steps:
@@ -686,6 +717,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/browser-tools/
+            /tools/browser-tests/
+            /source/
+            /tests/
+            /game/
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'
