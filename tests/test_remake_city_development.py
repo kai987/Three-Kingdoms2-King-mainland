@@ -837,6 +837,91 @@ class AgriculturalRegionTests(unittest.TestCase):
                     pay.assert_not_called()
             restock.assert_called_once()
 
+    def test_land_border_farm_excludes_sea_only_enemies(self):
+        from remake import agriculture as ag
+        session = CampaignSession([self.path.parent/'249-01.json'], record_journal=False)
+        view = session.command('new', dict(faction='wei', seed=2026, agriculture=4), 0)
+        game, state = session.game, session.game.state
+        self.assertIn('wujun', game.catalog.granary_neighbors['liaodong'])
+        self.assertNotIn('front', ag.options(game, state, state.cities['liaodong']))
+        key = 'jiujiang'
+        self.assertEqual(ag.recommend(game, state, state.cities[key], True), 'front')
+        city = view['catalog']['city_development']['cities'][key]
+        actor = city['eligible_actors'][0]
+        result = session.command('develop_land', dict(city=key, actor=actor, farm='front'), session.revision)
+        farm = result['catalog']['city_agriculture'][key]['farming']
+        self.assertTrue(farm['active'])
+        self.assertEqual(farm['kind'], 'front')
+        state = game.state
+        for other, _, _ in game.catalog.farm_border_routes[key]:
+            if other in state.cities:
+                state.cities[other].owner = 'wei'
+        self.assertFalse(ag.details(game, state, key)['active'])
+
+    def test_regional_examples_do_not_add_production_or_change_control(self):
+        from remake import agriculture as ag
+        game = Campaign(Catalog(self.path.parent/'249-01.json'), record_journal=False)
+        state = game._new('wei', 2026)
+        ag.configure(game, state, ag.HISTORY)
+        for place, example in [('wujun', 'piling'), ('hanzhong', 'wei_river'), ('hefei', 'huai'),
+                               ('wudu', None), ('fufeng', None)]:
+            detail = ag.details(game, state, place)
+            self.assertEqual(detail.get('example'), example)
+            # The earlier Yellow Sands promotion is independent of the example.
+            baseline = detail['natural']
+            self.assertEqual(detail['total'], baseline * 102//100 if place == 'hanzhong' else baseline)
+            self.assertEqual(ag.factor(game, state, place), detail['total'])
+        state.year, state.month = 262, 12
+        self.assertEqual(ag.example(game, state, state.cities['wudu']), 'tazhong')
+        self.assertEqual(state.cities['fufeng'].owner, 'wei')
+        state.extension[ag.FIELD]['mode'] = ag.FARMS
+        self.assertIsNone(ag.example(game, state, state.cities['wudu']))
+
+    def test_military_rotations_exclude_active_campaigns_and_count_duty_months(self):
+        from remake import agriculture as ag, city_economy
+        game = Campaign(Catalog(self.path), record_journal=False)
+        state = game._new('wei', 2026)
+        ag.configure(game, state, ag.FARMS)
+        city = state.cities['henan']
+        actor, second = city.roster.officer_ids[:2]
+        city.reserves = 8000
+        for ident in city.roster.officer_ids:
+            state.officers[ident].troops = {actor:1000, second:500}.get(ident, 0)
+        ag.appoint(state, city, 'military', None)
+        row = state.extension[ag.FIELD]['projects'][city.id]
+        base = ag.natural(game.catalog, city.id)
+        rng = deepcopy(state.rng)
+        with patch.object(city_economy, 'absent_troops', wraps=city_economy.absent_troops) as absent:
+            with ag.reading_duty(game, state):
+                self.assertEqual(ag.rotation(game, state, city),
+                                 dict(garrison=1500, alarm=False, workers=1200, relief=300))
+                self.assertEqual(ag.bonus(game, state, city, row, base), 22)
+                ag.rotation(game, state, state.cities['wei'])
+            absent.assert_called_once()
+        marches = state.extension['travel']['marches']
+        marches.append(dict(kind='attack', owner='wu', target=city.id, officers=[]))
+        self.assertEqual(ag.rotation(game, state, city),
+                         dict(garrison=1500, alarm=True, workers=300, relief=1200))
+        self.assertEqual(ag.bonus(game, state, city, row, base), 5)
+        marches.clear()
+        marches.append(dict(kind='attack', owner='wei', target='wujun', officers=[actor]))
+        self.assertEqual(ag.rotation(game, state, city)['workers'], 400)
+        state.battle = dict(target=city.id, defenders=[dict(id=second)], attackers=[], extended={})
+        self.assertEqual(ag.factor(game, state, city.id), base)
+        state.battle = None
+        marches.clear()
+        development_row = state.extension['city_development']['cities'][city.id]
+        for month in range(1, 34):
+            state.year, state.month = 209 + month//12, 1 + month%12
+            ag.settle_service(game, state)
+            self.assertEqual(development_row.get('garrison_spirit', 100), max(90, 100-month//3))
+            self.assertEqual(row['months'], month%3)
+        self.assertEqual(rng, state.rng)
+        self.assertEqual((state.officers[actor].troops, city.reserves), (1000, 8000))
+        row['months'] = 4
+        with self.assertRaises(ValueError):
+            ag.validate(game, state)
+
     def test_farm_calendar_shortages_and_reserve(self):
         from remake import agriculture as ag, grain_dispatch
         game = Campaign(Catalog(self.path), record_journal=False)
@@ -852,9 +937,15 @@ class AgriculturalRegionTests(unittest.TestCase):
             ag.promote(game, state)
             note.assert_called_once()
         self.assertEqual(state.extension[ag.FIELD]['policies'], {key:'wei'})
-        city.reserves = 499
+        key = 'henan'
+        city = state.cities[key]
+        city.reserves = 5000
+        officer = city.roster.officer_ids[0]
+        for ident in city.roster.officer_ids:
+            state.officers[ident].troops = 499 if ident == officer else 0
         self.assertNotIn('military', ag.options(game, state, city))
-        city.reserves += 1
+        city.reserves = 0
+        state.officers[officer].troops = 1500
         with patch.object(ag, 'frontier', return_value=True):
             self.assertEqual(ag.recommend(game, state, city, True), 'front')
             ag.appoint(state, city, 'front', None)

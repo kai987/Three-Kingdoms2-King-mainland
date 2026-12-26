@@ -47,3 +47,17 @@ const ui=development.create({getView:()=>view,cityName:()=> '成都',dialog,i18n
  ui.dispose();assert(!listeners.has('game-language-change'));
  console.log('development and battle supply UI: segmented quotes, clamp/max, pure reads, bilingual stats, escaped labels, actor quotes, stale and pending guards passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+{
+ const grain={land_stage:1,population_multiplier:1,land_multiplier:1,
+  farming:{natural:1015,total:1042,kind:'military',level:1,active:true,office:'典農校尉',
+   officer:'<馬騰>',example:'piling',duty:{garrison:1500,workers:1200,relief:300,alarm:false}}};
+ const display=development.agriculture(grain);
+ assert.match(display,/data-agriculture-workers>1200/);
+ assert.match(display,/data-agriculture-relief>300/);
+ assert.match(display,/陳表與吳郡都尉顧承/);
+ assert.match(display,/新都都尉の陳表/);
+ assert.ok(!display.includes('<馬騰>'));
+ grain.farming.duty={garrison:1500,workers:300,relief:1200,alarm:true};
+ assert.match(development.agriculture(grain),/迎撃<\/dt><dd data-agriculture-relief>1200/);
+}

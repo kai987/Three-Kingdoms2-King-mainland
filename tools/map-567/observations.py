@@ -19,6 +19,13 @@ def read(path):
 
 
 original = read(base/'observations.tsv')
+before = read(base/'before-duty.tsv')
+for k, previous in before.items():
+    if k[1] == 3:
+        assert all(original[k][f] == n for f,n in previous.items() if f != 'ms'), k
+for metric in ('grain','owners','cities','draws','troops','reserves','projects'):
+    delta = [original[d,4,3][metric]-before[d,4,3][metric] for d in dates]
+    print('revised military', metric, min(delta), max(delta), 'unchanged', delta.count(0))
 if sys.argv[1:]:
     repeat = read(Path(sys.argv[1]))
     for key, row in original.items():
@@ -27,6 +34,7 @@ if sys.argv[1:]:
 for m in (3,4):
     all_rows = [v for (d,mode,t),v in original.items() if mode == m]
     ends = [original[d,m,3] for d in dates]
+    print('military, front, total spirit', *[sum(r[k] for r in ends) for k in ('military','front','military_spirit')])
     print(m, 'median ms', statistics.median(r['ms'] for r in all_rows),
           'peak convoys', max(r['convoys'] for r in all_rows), 'peak empty',max(r['empty'] for r in all_rows),
           'end projects',sum(r['projects'] for r in ends), 'with projects',sum(r['projects']>0 for r in ends))

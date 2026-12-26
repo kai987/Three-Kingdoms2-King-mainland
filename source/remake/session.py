@@ -174,7 +174,7 @@ class CampaignSession:
 
     def _decorate_view(self, result):
         from .travel import reading_marches
-        with grain_units.using(self.game.state), reading_marches(self.game, self.game.state):
+        with grain_units.using(self.game.state), reading_marches(self.game, self.game.state), agriculture.reading_duty(self.game, self.game.state):
             return self._campaign_view(result)
 
     def _campaign_view(self, result):
@@ -242,7 +242,7 @@ class CampaignSession:
                 facility = result['catalog']['facilities']['cities'][key]
                 details[key] = _agricultural_balance(factors, balance, bonus, active_bill, wage, facility)
                 if agriculture.FIELD in state.extension:
-                    details[key]['farming'] = agriculture.details(self.game, state, key)
+                    details[key]['farming'] = agriculture.details(self.game, state, key, stationed.get(key, 0))
                 if town < 3 and city.owner == state.player:
                     next_town = town + 1
                     revised = monthly_income(self.game, key, state, town=next_town)

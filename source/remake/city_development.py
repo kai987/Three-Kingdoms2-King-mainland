@@ -311,7 +311,6 @@ def synchronize(game, state, *, foundings=()):
     for key in set(pool['cities'])-set(state.cities):
         del pool['cities'][key]
         agriculture.relinquish(state, key)
-    agriculture.vacate_departures(game, state)
     for owner in game.catalog.factions:
         if owner != 'neutral':
             pool['auto_turns'].setdefault(owner, 0)
@@ -631,6 +630,7 @@ def stabilize(game, state, owner):
         return result
 
 
+@agriculture.duty_scope
 def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unrest=False):
     """Use each remaining order on the best affordable city improvement."""
     from .facilities import _battle_ids, _ready, _resident

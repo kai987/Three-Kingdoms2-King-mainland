@@ -1,11 +1,19 @@
 """Optional agricultural production. The only payout is city_economy._normal_income."""
+from contextlib import contextmanager
+from contextvars import ContextVar
+from functools import wraps
+
 from . import canals
 from .agro_data import BASE, EDITIONS
 from .errors import GameError
 
 FIELD = 'agriculture'
 GIS, FARMS, HISTORY, AUTO = range(1, 5)
-PROJECTS = ('civil', 'military', 'water', 'front')
+ARMY = ('military', 'front')
+PROJECTS = ('civil', 'water', *ARMY)
+MIN_GARRISON = 500
+FULL_CREW = 1200
+_DUTY = ContextVar('farming_duty', default=None)
 # The last two waterways use the same completion month as the navigable map.
 # These are localized gameplay estimates, not grants of territory or free stocks.
 POLICIES = {
@@ -78,7 +86,9 @@ def validate(game, state):
             raise ValueError('Agriculture promotion')
     for key, row in pool['projects'].items():
         if (pool['mode'] < FARMS or key not in state.cities or not isinstance(row, dict)
-                or set(row) != {'owner', 'kind', 'level', 'officer'}
+                or set(row) - {'months'} != {'owner', 'kind', 'level', 'officer'}
+                or type(row.get('months', 0)) is not int or not 0 <= row.get('months', 0) <= 2
+                or row.get('months') and row['kind'] not in ARMY
                 or row['owner'] != state.cities[key].owner or row['owner'] == 'neutral'
                 or row['kind'] not in PROJECTS or type(row['level']) is not int
                 or not 1 <= row['level'] <= 3 or row['officer'] is not None and
@@ -94,7 +104,12 @@ def natural(catalog, key):
 
 def frontier(game, state, city):
     from .diplomacy import allied
-    for key in game.catalog.granary_neighbors.get(city.id, ()):
+    from .route_network import available
+    for key, route, leg in game.catalog.farm_border_routes.get(city.id, ()):
+        if not available(route, state.year, state.month):
+            continue
+        if leg is not route and any(stop in state.cities for stop in leg['via']):
+            continue
         other = state.cities.get(key)
         if (other and other.owner not in (city.owner, 'neutral')
                 and not allied(state, city.owner, other.owner)):
@@ -102,11 +117,60 @@ def frontier(game, state, city):
     return False
 
 
-def options(game, state, city):
+@contextmanager
+def reading_duty(game, state):
+    """Read-only snapshot of absences and threats. Discard before a troop move."""
+    prior = _DUTY.get()
+    if (FIELD not in getattr(state, 'extension', {}) or mode(state) < FARMS
+            or prior is not None and prior[0] is game and prior[1] is state):
+        yield
+        return
+    token = _DUTY.set((game, state, {}))
+    try:
+        yield
+    finally:
+        _DUTY.reset(token)
+
+
+def duty_scope(func):
+    @wraps(func)
+    def scoped(game, state, *args, **kwargs):
+        if FIELD not in getattr(state, 'extension', {}):
+            return func(game, state, *args, **kwargs)
+        with reading_duty(game, state):
+            return func(game, state, *args, **kwargs)
+    return scoped
+
+
+def rotation(game, state, city, stationed=None):
+    """Use the ration ledger's active troops. Neither reliefs nor reserves are extra troops."""
+    from . import city_economy
+    scope = _DUTY.get()
+    memo = scope[2] if scope and scope[0] is game and scope[1] is state else {}
+    if stationed is None:
+        if 'absent' not in memo:
+            memo['absent'] = city_economy.absent_troops(game, state)
+        stationed = city_economy.stationed_troops(
+            game, state, memo['absent'], cities={city.id:city}).get(city.id, 0)
+    if 'targets' not in memo:
+        targets = {r['target'] for r in state.extension.get('travel', {}).get('marches', ())
+                   if r['kind'] == 'attack' and r['target'] in state.cities
+                   and state.cities[r['target']].owner != r['owner']}
+        if state.battle:
+            targets.add(state.battle['target'])
+        memo['targets'] = targets
+    alarm = city.id in memo['targets']
+    # Deng Ai's 40,000 out of 50,000 is the peacetime reference. Reversing
+    # the ratio in an emergency is a game rule. Never debit the combat roster.
+    workers = stationed * (1 if alarm else 4) // 5 if stationed >= MIN_GARRISON else 0
+    return dict(garrison=stationed, alarm=alarm, workers=workers, relief=stationed-workers)
+
+
+def options(game, state, city, duty=None):
     if mode(state) < FARMS or city.owner == 'neutral':
         return ()
     kinds = ['civil', 'water']
-    if city.reserves >= 500:
+    if (duty or rotation(game, state, city))['garrison'] >= MIN_GARRISON:
         kinds.append('military')
         if frontier(game, state, city):
             kinds.append('front')
@@ -119,7 +183,10 @@ def appoint(state, city, kind, officer):
     prior = projects.get(city.id)
     same = prior and prior['owner'] == city.owner and prior['kind'] == kind
     level = min(3, prior['level'] + 1) if same else 1
-    projects[city.id] = dict(owner=city.owner, kind=kind, level=level, officer=officer)
+    record = dict(owner=city.owner, kind=kind, level=level, officer=officer)
+    if kind in ARMY and prior and prior['kind'] in ARMY and prior['owner'] == city.owner:
+        record['months'] = prior.get('months', 0)
+    projects[city.id] = record
 
 
 def active_officer(state, city, project):
@@ -132,13 +199,11 @@ def active_officer(state, city, project):
     return None
 
 
-def bonus(game, state, city, project, base):
+def bonus(game, state, city, project, base, duty=None):
     """Per mille of GIS production. Irrigation has diminishing returns in fertile zones."""
     if not project or project['owner'] != city.owner:
         return 0
     kind = project['kind']
-    if kind in ('military', 'front') and city.reserves < 500:
-        return 0
     if kind == 'front' and not frontier(game, state, city):
         return 0
     if kind == 'civil':
@@ -150,7 +215,35 @@ def bonus(game, state, city, project, base):
         suitability = 20 if kind == 'front' else 12
     person = active_officer(state, city, project)
     management = (person.profile.politics + person.profile.intellect)//20 if person else 0
-    return 10 * project['level'] + suitability + management
+    amount = 10 * project['level'] + suitability + management
+    if kind in ARMY:
+        duty = duty or rotation(game, state, city)
+        limit = FULL_CREW // 4 if duty['alarm'] else FULL_CREW
+        return amount * min(duty['workers'], limit) // FULL_CREW
+    return amount
+
+
+def settle_service(game, state):
+    # Close one duty month at the regular income boundary before training.
+    for key, project in state.extension.get(FIELD, {}).get('projects', {}).items():
+        if project['kind'] not in ARMY:
+            continue
+        city = state.cities[key]
+        if not bonus(game, state, city, project, natural(game.catalog, key)):
+            project['months'] = 0
+            continue
+        months = project.get('months', 0) + 1
+        project['months'] = months % 3
+        if months == 3:
+            row = state.extension['city_development']['cities'][key]
+            if row.get('garrison_spirit', 100) > 90:
+                row['garrison_spirit'] = row.get('garrison_spirit', 100) - 1
+
+
+def _combined(pool, city, base, extra):
+    if pool['policies'].get(city.id) == city.owner:
+        extra += 20
+    return base + base * min(extra, 80)//1000
 
 
 def factor(game, state, key):
@@ -160,21 +253,47 @@ def factor(game, state, key):
         return base
     city = state.cities[key]
     extra = bonus(game, state, city, pool['projects'].get(key), base)
-    if pool['policies'].get(key) == city.owner:
-        extra += 20
-    return base + base * min(extra, 80)//1000
+    return _combined(pool, city, base, extra)
 
 
-def details(game, state, key):
+# Local reading notes, not claims of a permanent garrison, ownership or a
+# second income bonus. The dates are display thresholds for historical games.
+EXAMPLES = {
+    'huai': ((241, 4), 'wei', ('ruyin', 'hefei', 'qiao', 'jiujiang')),
+    'wei_river': ((234, 4), 'shu', ('hanzhong',)),
+    'tazhong': ((262, 12), 'shu', ('wudu',)),
+    'piling': ((239, 1), 'wu', ('wujun', 'xindu')),
+}
+
+
+def example(game, state, city):
+    if mode(state) < HISTORY or game.catalog.data['main_scenario']['group'] == 'if':
+        return None
+    for label, (when, owner, local) in EXAMPLES.items():
+        if city.id in local and city.owner == owner and (state.year, state.month) >= when:
+            return label
+    return None
+
+
+def details(game, state, key, stationed=None):
     pool = state.extension[FIELD]
     city = state.cities[key]
-    output = dict(natural=natural(game.catalog, key), total=factor(game, state, key))
+    base = natural(game.catalog, key)
     if pool['mode'] < FARMS:
-        return output
-    output['choices'] = list(options(game, state, city)) if city.owner == state.player else []
+        return dict(natural=base, total=base)
+    row = pool['projects'].get(key)
+    military = row and row['kind'] in ARMY
+    own = city.owner == state.player
+    duty = rotation(game, state, city, stationed) if own or military else None
+    extra = bonus(game, state, city, row, base, duty)
+    output = dict(natural=base, total=_combined(pool, city, base, extra),
+                  choices=list(options(game, state, city, duty)) if own else [])
+    if story := example(game, state, city):
+        output['example'] = story
+    if duty and own:
+        output['duty'] = dict(duty, months=row.get('months', 0) if military else 0)
     if pool['policies'].get(key) == city.owner:
         output['policy'] = POLICIES[key][2]
-    row = pool['projects'].get(key)
     if row and city.owner == row['owner']:
         officer = active_officer(state, city, row)
         title = '勸農官'
@@ -182,7 +301,7 @@ def details(game, state, key):
             title = '典農中郎將' if row['level'] == 3 else '典農校尉'
         output.update(kind=row['kind'], level=row['level'], office=title,
                       officer=game.person_name(state, row['officer']) if officer else None,
-                      active=bool(bonus(game, state, city, row, output['natural'])))
+                      active=bool(extra))
     return output
 
 
@@ -190,11 +309,14 @@ def recommend(game, state, city, shortage):
     """Called only after a paid land order has cleared the relief and payroll checks."""
     if mode(state) != AUTO:
         return None
-    available = options(game, state, city)
-    if 'front' in available and shortage:
+    duty = rotation(game, state, city)
+    available = options(game, state, city, duty)
+    row = state.extension['city_development']['cities'][city.id]
+    rested = not duty['alarm'] and duty['workers'] >= FULL_CREW and row.get('garrison_spirit', 100) >= 95
+    if rested and 'front' in available and shortage:
         return 'front'
     if natural(game.catalog, city.id) < 960:
         return 'water'
-    if 'military' in available and state.extension['city_development']['cities'][city.id]['population'] < 40000:
+    if rested and 'military' in available and row['population'] < 40000:
         return 'military'
     return 'civil'

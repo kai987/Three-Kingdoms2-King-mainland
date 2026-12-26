@@ -51,7 +51,16 @@ const dir='docs/verification/map-567/';
   assert.match(await el('#development-tenure').innerText(),/典農校尉/);
   await el('#development-confirm').scrollIntoViewIfNeeded();
   await page.screenshot({path:dir+'farm.jpg',quality:90});
-  console.log('paid land order',before,after);
+  await el('#development-farm').selectOption('military');
+  assert.match(await el('#development-duty').innerText(), /現役兵/);
+  await page.screenshot({path:dir+'duty.jpg',quality:90});
+  await el('#development-confirm').click();
+  await el('#order-confirm-accept').click();
+  await page.waitForFunction(()=>!busy&&view.catalog.city_agriculture.henan.farming.kind==='military');
+  const army=await read();
+  assert.equal(army.duty.workers+army.duty.relief,army.duty.garrison);
+  assert.equal(army.duty.workers,Math.floor(army.duty.garrison*4/5));
+  console.log('paid orders',before,after,army);
   assert.deepEqual(errors,[]);
  }catch(e){
   await page.screenshot({path:'build/m567/debug.jpg',quality:75});console.log(errors.slice(0,3));throw e;

@@ -231,6 +231,7 @@ class Catalog:
     def index_geography(self):
         self.map_cities = {c['id']: c for c in self.data['cities']}
         self.links = {frozenset(e) for e in self.data['links']}
+        self.__dict__.pop('farm_border_routes', None)
         self.granary_neighbors = {}
         for source, target in self.data['links']:
             self.granary_neighbors.setdefault(source, set()).add(target)
@@ -242,6 +243,19 @@ class Catalog:
         expected_people = self.data['officer_count']
         integer(expected_people, 1, self.rules.runtime_capacity, 'catalog officer count')
         assert len(self.definitions) == expected_people and len(self.map_cities) == expected
+
+    @cached_property
+    def farm_border_routes(self):
+        # Use physical land sections, never a connection across the open sea.
+        roads = {}
+        for route in self.data.get('travel_routes', ()):
+            if route['mode'] != 'land':
+                continue
+            for leg in route.get('transit_variants') or (route,):
+                a, b = leg['from'], leg['to']
+                roads.setdefault(a, []).append((b, route, leg))
+                roads.setdefault(b, []).append((a, route, leg))
+        return roads
 
     @cached_property
     def historical_names(self):
@@ -586,7 +600,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         return value
 
     def view(self):
-        with self.lock, grain_units.using(self.state), reading_marches(self, self.state):
+        with self.lock, grain_units.using(self.state), reading_marches(self, self.state), agriculture.reading_duty(self, self.state):
             from . import dated_events
             from . import battle_experience, troop_types
             state = self.state
@@ -861,6 +875,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         payroll.finish_turn(self, candidate)
                     else:
                         payroll.prune(self, candidate)
+                    # A clerk can stop working at payroll, after ownership reconciliation.
+                    agriculture.vacate_departures(self, candidate)
                     facilities.synchronize(self,candidate)
                     public_granary.reconcile(self, candidate)
                     equipment.synchronize(self,candidate)
@@ -1105,6 +1121,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 parent_name = self.catalog.map_cities[parent]['name']
                 self._note(state,f'{current_names[key]}建置，承接{parent_name}当时归属与部分资源；未新增兵员或强制转属。')
 
+    @agriculture.duty_scope
     def _monthly_calendar(self, state, harvest=None):
         """Monthly income, healing and dated events run only at month rollover."""
         r = self.catalog.data['rules']
@@ -1157,6 +1174,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 else:
                     city.grain += income['grain']
                 domestic.add_reserves(self, state, city, income['reserves'], recruited=True)
+        if agriculture.FIELD in state.extension:
+            agriculture.settle_service(self, state)
         grain_market.restock(self, state, regular_incomes)
         frontier_maintenance(self, state)
         existing = set(state.officers)

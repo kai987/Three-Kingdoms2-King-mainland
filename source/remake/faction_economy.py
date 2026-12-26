@@ -2,7 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from . import public_granary
+from . import agriculture, public_granary
 from . import ai_core, city_economy, domestic, facilities, historical_campaigns
 from . import logistics, logistics_rules, logistics_strategy, military_budget, winter_agriculture, winter_climate
 
@@ -467,6 +467,7 @@ class _PlanInputs:
                 market['stock'] if market else None, tuple(self.snapshots.get(key, ())))
 
 
+@agriculture.duty_scope
 def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=HORIZON,
          granary=False, except_order=None, coordinated=False, forecast_memo=None, budget_memo=None, roster_memo=None,
          economy_memo=None, report=None):
