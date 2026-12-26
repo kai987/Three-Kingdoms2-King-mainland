@@ -1,5 +1,7 @@
 /* Preview city choices select the scenario owner, without writing a campaign. */
 'use strict';
+require('../game/officer-paintings.js');
+require('../game/court-rulers.js');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync(require.resolve('../game/app.js'),'utf8');
 const summary={innerHTML:'',get textContent(){return this.innerHTML.replace(/<[^>]*>/g,'');}},list={scrollTop:40,getBoundingClientRect:()=>({top:100,bottom:300})};
@@ -95,7 +97,8 @@ context.setupPreview=later;context.setPreviewFaction('wei');
 assert(summary.innerHTML.includes('data-portrait-person="san14-candidate-0004"'));assert(summary.innerHTML.includes('data-portrait-name="曹芳"'));
 assert(!summary.innerHTML.includes('data-portrait-person="san14-candidate-0002"'),'A faction key cannot reuse its earlier ruler');
 i18n.locale='ja';languageHandlers.forEach(handler=>handler());
-assert(summary.innerHTML.includes('data-l10n-native="ja"'));assert(summary.innerHTML.includes('曹芳の肖像を準備中')||summary.innerHTML.includes('曹芳 · 肖像を準備中'));
+assert(summary.innerHTML.includes('data-l10n-native="ja"'));assert(summary.innerHTML.includes('alt="曹芳の肖像"'));
+assert(summary.innerHTML.includes('/assets/officers/san14-candidate-0004.webp'));
 assert.deepEqual(checked(),['wei']);assert.equal(context.setupPreview.focus,'capital','Language refresh retains selection and focus');
 delete later.factions[1].ruler_person_id;later.faction_rulers={wei:7};context.setPreviewFaction('wei');
 assert(summary.innerHTML.includes('data-portrait-person="san14-candidate-0004"'),'An explicit scenario runtime ID resolves through the catalog person-ID map');

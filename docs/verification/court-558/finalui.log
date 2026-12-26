@@ -1,0 +1,37 @@
+wharves [
+  [ 'wharf-fuling', 3.6, 'fill' ],
+  [ 'wharf-badong', 3.6, 'fill' ],
+  [ 'wharf-wei', 3.6, 'fill' ],
+  [ 'wharf-dongjun', 3.6, 'fill' ],
+  [ 'wharf-cangwu', 3.6, 'fill' ],
+  [ 'wharf-nanhai', 3.6, 'fill' ]
+]
+1920-ja open {"anchored":true,"icons":4,"gap":["2.88px","2.88px","2.88px","2.88px"],"spill":0,"over":0,"date":-3}
+1920-ja spent {"anchored":true,"icons":4,"gap":["2.88px","2.88px","2.88px","2.88px"],"spill":0,"over":0,"date":-3}
+canals 1920-ja 14 []
+1500-zh-Hant open {"anchored":true,"icons":4,"gap":["2.25px","2.25px","2.25px","2.25px"],"spill":0,"over":0,"date":-3}
+1500-zh-Hant spent {"anchored":true,"icons":4,"gap":["2.25px","2.25px","2.25px","2.25px"],"spill":0,"over":0,"date":-3}
+canals 1500-zh-Hant 14 []
+1536-ja open {"anchored":true,"icons":4,"gap":["2.304px","2.304px","2.304px","2.304px"],"spill":0,"over":0,"date":-3}
+1536-ja spent {"anchored":true,"icons":4,"gap":["2.304px","2.304px","2.304px","2.304px"],"spill":0,"over":0,"date":-3}
+canals 1536-ja 14 []
+1280-ja open {"anchored":false,"icons":4,"gap":["2px","2px","2px","2px"],"spill":0,"over":286,"date":-265}
+1280-ja spent {"anchored":false,"icons":4,"gap":["2px","2px","2px","2px"],"spill":0,"over":310,"date":-265}
+canals 1280-ja 14 []
+390-ja open {"anchored":false,"icons":4,"gap":["2px","2px","2px","2px"],"spill":0,"over":933,"date":-908}
+390-ja spent {"anchored":false,"icons":4,"gap":["2px","2px","2px","2px"],"spill":0,"over":956,"date":-908}
+canals 390-ja 14 []
+390-zh-Hant open {"anchored":false,"icons":4,"gap":["2px","2px","2px","2px"],"spill":0,"over":926,"date":-901}
+390-zh-Hant spent {"anchored":false,"icons":4,"gap":["2px","2px","2px","2px"],"spill":0,"over":950,"date":-901}
+canals 390-zh-Hant 14 []
+[
+  [
+    '',
+    'url("http://127.0.0.1:18937/Three-Kingdoms2-King-mainland/assets/court/people/clerk.webp")'
+  ],
+  [
+    '',
+    'url("http://127.0.0.1:18937/Three-Kingdoms2-King-mainland/assets/court/people/messenger.webp")'
+  ]
+]
+archive requests [] errors []

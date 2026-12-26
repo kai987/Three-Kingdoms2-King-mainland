@@ -1311,7 +1311,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
    indexBox(icons,[x,y-33*k,x+26*k,y-4*k]);
   }
  }
- // The wharf layer is above the grain labels and keeps its full hit target.
+ // Wharf targets stay centred on the shoreline symbols, above grain labels.
  for(const {position:[x,y],radius:r=9} of wharves)indexBox(icons,[x-r,y-r,x+r,y+r]);
  const top=world.y||0;
  const plans=cities.flatMap((city,index)=>{
@@ -1952,9 +1952,9 @@ function renderMap(){
  const infrastructure=wharves.map(n=>{
   const [x,y]=n.position,label=escapeHtml(battlePlain(n.name_tc,n.name_ja));
   const [a,b]=n.berth??n.position;
-  if(n.harbour&&(survey?.hasLanding?.(n.harbour)||docks?.entries.has(n.harbour)))return `<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" class="harbour-action" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y})"><title>${label}</title><rect x="-4" y="-4" width="8" height="8" fill="transparent"/><circle cy="-.45" r="4.2" fill="none"/></g>`;
+  if(n.harbour&&(survey?.hasLanding?.(n.harbour)||docks?.entries.has(n.harbour)))return `<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" class="harbour-action" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y})"><title>${label}</title><circle r="1.8" fill="transparent" pointer-events="fill"/></g>`;
   const stem=x===a&&y===b?'':`<g class="wharf-stem" pointer-events="none" stroke="#2d2114" stroke-width="1.1"><path d="M${a} ${b}L${x} ${y}"/><circle cx="${a}" cy="${b}" r="1.7" fill="#ffe890"/></g>`;
-  return stem+`<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y}) scale(.75)"><title>${label}</title><rect x="-12" y="-12" width="24" height="24" fill="transparent"/><path d="M0-8L8 0L0 8L-8 0Z"/><path d="M-4 0H4"/></g>`;
+  return stem+`<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y}) scale(.18)"><title>${label}</title><circle r="10" fill="transparent" pointer-events="fill"/><path pointer-events="none" d="M0-8L8 0L0 8L-8 0Z"/><path pointer-events="none" d="M-4 0H4"/></g>`;
  }).join('');
  const bridges=survey?.spans??mapBridgeLayer([roads,expansionRoads,regionalRoads,navigableSeas,navigableRivers],bridgePaths,
   fullWorld?[...regionalRoutes,...seaRoutes.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to))]:[]);

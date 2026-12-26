@@ -18,8 +18,8 @@
   if(!['civil-staff-portrait','event-staff-face'].includes(className))className='civil-staff-portrait';
   const title=choose(locale,'架空文吏・共用肖像','架空の文吏・共通肖像');
   if(root.GamePortraits?.civilHtml)return root.GamePortraits.civilHtml(record?.portrait,record?.name||'',{className,locale});
-  const row=civilEntry?.(record?.portrait),asset=row?.enhanced||row;
-  return asset?`<img data-civil-portrait="${record.portrait}" class="${className}" src="${escape(root.GamePaths?.asset(asset.path)||asset.path)}" width="${asset.width}" height="${asset.height}" alt="${title}" loading="lazy" decoding="async">`:`<span class="${className} civil-staff-placeholder" role="img" aria-label="${title}">吏</span>`;
+  const asset=civilEntry?.(record?.portrait);
+  return asset?`<img data-civil-portrait="${record.portrait}" class="${className}" src="${escape(root.GamePaths?.asset(asset.path)||asset.path)}" width="${asset.width}" height="${asset.height}" alt="${title}" loading="lazy" decoding="async">`:`<span class="${className} civil-staff-placeholder" role="img" aria-label="${title}"></span>`;
  }
  function stat(value){return Number.isInteger(value)&&value>=0?value:'—';}
  function attributes(record,locale='zh-Hant',isRuler=record?.is_ruler===true){

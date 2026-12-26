@@ -43,6 +43,8 @@
  /* Three horizontal swatches with a small inset to keep neighbouring colours out. */
  --court-rim:url("assets/court/frame.svg");
  --court-icons:url("assets/court/resources.webp");
+ --court-attributes:url("assets/court/attributes.webp");
+ --ledger-icon-gap:clamp(2px,.15vw,3px);
  --materials:url("assets/ui20/surfaces.webp");
  --lacquer:#05211f var(--materials) center top / 100% 307% no-repeat;
  --jade-panel:linear-gradient(#06181544,#021b18bf),#041d1a var(--materials) left top / auto 307% no-repeat;
@@ -281,8 +283,8 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
  padding:6px 1px;font:400 clamp(13px,1vw,18px)/1.25 var(--ui);color:#d6b781
 }
 #inspector .setup-summary-copy small{order:4;grid-column:1/-1;color:#ded0b2;font-size:12px;text-align:center}
-.court-seat::before,.court-cities::before,.setup-summary-copy :is([data-resource=grain],[data-resource=troops])::before{
- content:"";width:1.46em;height:1.42em;background:var(--court-icons) var(--symbol) / 300% 300% no-repeat;
+.court-seat::before,.court-cities::before,.setup-summary-copy [data-resource]::before{
+ content:"";width:1.46em;height:1.42em;background:var(--stat-sheet,var(--court-icons)) var(--symbol) / 300% 300% no-repeat;
  filter:saturate(.72) brightness(1.18)
 }
 @media(min-width:1001px) and (min-height:541px){
@@ -375,7 +377,7 @@ body #inspector .court-city{display:grid;grid-template-columns:minmax(0,40%) min
 .court-stats dt{white-space:nowrap;color:var(--pale)}
 #inspector .court-city~.resources{background:#031b19;color:var(--ivory);border-inline:0;justify-content:space-around;font-family:var(--ui)}
 #inspector .court-city~.command-books{color:var(--ivory);background:#143734;border:1px solid #86734e;margin:0}
-#inspector .court-city~.command-books::before{content:"";display:inline-block;vertical-align:middle;width:28px;height:24px;background:var(--court-icons) 100% 0/300% 300%;margin-right:8px}
+#inspector .court-city~.command-books::before{content:"";display:inline-block;vertical-align:middle;flex:none;width:1.44em;height:1.44em;background:var(--court-icons) 100% 0/300% 300%;margin-right:var(--ledger-icon-gap)}
 #inspector .city-information-entry #disaster-advice{background:#622619;color:#ffedbd;border:1px solid #be854a}
 body #inspector .court-orders button{
  display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;
@@ -919,19 +921,27 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
    position:fixed;position-anchor:--court-account;top:calc(anchor(bottom) - 40px);z-index:2;
    height:38px;display:flex;align-items:center;justify-content:space-around;
    padding:0 4px;border:0;border-top:1px solid #b4925591;background:none;gap:5px;
-   font-size:clamp(16px,1.03vw,20px);font-variant-numeric:tabular-nums
+   font-size:clamp(14px,1vw,18px);font-variant-numeric:tabular-nums
   }
   body:not([data-map-screen]) #inspector>.court-city~.resources{
    left:anchor(left);width:calc(anchor-size(width)*.66);flex-wrap:nowrap
   }
   body:not([data-map-screen]) #inspector>.court-city~.command-books{
-   right:anchor(right);width:calc(anchor-size(width)*.34);border-left:1px solid #b4925591
+   right:anchor(right);width:calc(anchor-size(width)*.34);border-left:1px solid #b4925591;
+   justify-content:center;gap:0;white-space:nowrap
   }
-  #inspector>.court-city~.resources .resource-pair{flex:0 1 auto;gap:0 6px;align-items:center;min-width:0;flex-wrap:wrap;justify-content:center}
+  #inspector>.court-city~.resources .resource-pair{flex:0 1 auto;gap:0 .24em;align-items:center;min-width:0;flex-wrap:nowrap;justify-content:center}
   #inspector>.court-city~.resources :is(dt,dd){font-size:inherit}
   #inspector>.court-city~.resources dt{color:#f0ce87}
   #inspector>.court-city~.resources dd{font-size:1.1em}
-  #inspector>.court-city~.command-books::before{margin:0}
+  /* A spent ledger needs its own full-width line below the balances. */
+  body:not([data-map-screen]):has(#inspector>.court-city~[data-command-books-remaining="0"]) .topbar-heading{padding-bottom:65px}
+  body:not([data-map-screen]) #inspector:has(>[data-command-books-remaining="0"])>.court-city~:is(.resources,.command-books){
+   top:calc(anchor(bottom) - 62px)
+  }
+  #inspector>.court-city~.command-books .command-ended{
+   position:absolute;top:100%;right:0;width:294%;text-align:center;font:14px/21px var(--ui);color:#ffdda5
+  }
  }
 }
 @media(min-width:1001px) and (min-height:801px){
@@ -991,10 +1001,35 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
 .setup-summary-copy [data-resource=grain]{--symbol:50% 0%}
 #inspector .court-city~.resources dt::before{
  content:"";display:inline-block;vertical-align:middle;width:1.44em;height:1.44em;
- margin-right:.15em;background:var(--court-icons) 0 0 / 300% 300% no-repeat
+ margin-right:var(--ledger-icon-gap);background:var(--court-icons) 0 0 / 300% 300% no-repeat
 }
 #inspector .court-city~.resources div:nth-child(2) dt::before{background-position:50% 0}
-#inspector .court-city~.resources div:nth-child(3) dt::before{background-position:100% 50%}
+#inspector .court-city~.resources div:nth-child(3) dt::before,
+.setup-summary-copy [data-resource=reserve]{--stat-sheet:var(--court-attributes);--symbol:0% 0%}
+#inspector .court-city~.resources div:nth-child(3) dt::before{background-image:var(--stat-sheet)}
+.setup-summary-copy [data-resource=gold]{--symbol:0% 0%}
+.setup-summary-copy [data-resource=officers]{--stat-sheet:var(--court-attributes);--symbol:100% 100%}
+#inspector .setup-summary-copy :is([data-resource=reserve],[data-resource=gold],[data-resource=officers]){
+ align-items:center;column-gap:.13em
+}
+#inspector .setup-summary-copy :is([data-resource=reserve],[data-resource=gold],[data-resource=officers])::before{
+ width:1.12em;height:1.12em
+}
+.court-stats div:nth-child(1){--symbol:50% 0%}
+.court-stats div:nth-child(2){--symbol:100% 0%}
+.court-stats div:nth-child(3){--symbol:100% 50%;--stat-sheet:var(--court-icons)}
+#inspector .court-city .court-stats div:first-child dt{display:flex;align-items:center}
+.person-abilities [data-rating=leadership]{--symbol:0% 50%}
+.person-abilities [data-rating=martial]{--symbol:50% 50%}
+.person-abilities [data-rating=intellect]{--symbol:100% 50%}
+.person-abilities [data-rating=politics]{--symbol:0% 100%}
+.person-abilities [data-rating=charisma]{--symbol:50% 100%}
+.court-stats dt::before,.person-abilities dt::before{
+ content:"";display:inline-block;vertical-align:middle;width:1.2em;height:1.2em;margin-right:.2em;
+ background:var(--stat-sheet,var(--court-attributes)) var(--symbol) / 300% 300% no-repeat
+}
+.person-abilities dt::before{display:block;margin:0 auto .15em}
+
 #inspector .court-orders :is(.command-icon,button:not([role=tab])::before){
  filter:saturate(.53) drop-shadow(1px 2px 2px #000b)
 }
@@ -1003,12 +1038,6 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
 #inspector .court-orders #court-supply::before{
  background-size:272.34% 200%;background-position:47.33% 100%;
  clip-path:polygon(10% 0,100% 0,100% 100%,0 100%,0 57%,10% 47%)
-}
-@media(min-width:1500px) and (min-height:820px){
- body:not([data-map-screen]) #inspector .court-city~.resources dt::before{display:none}
-}
-@media(min-width:1640px) and (min-height:820px){
- body:not([data-map-screen]) #inspector .court-city~.resources div:not(:last-child) dt::before{display:inline-block}
 }
 /* Secondary menus use lacquer for actions and paper for readable forms.
    Leave artwork, portrait selectors and battlefield cells unpainted. */
@@ -1407,8 +1436,6 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .fort-standard{transform:translate(5px,-3px) scale(var(--flag-local,.48))}
  & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}
  & .city-tablet .map-city-name{font-weight:500}
- & [data-map-wharf]>path{transform:scale(.31)}
- & [data-map-wharf]:is(:focus-visible,:hover)>path{transform:scale(.49)}
  & [data-headquarters]{transform-box:fill-box;transform-origin:center;scale:.42}
 }
 /* The wash is independent of the realm overlay. Zero opacity preserves

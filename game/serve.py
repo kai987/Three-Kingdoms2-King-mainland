@@ -283,10 +283,10 @@ def court_ruler_static_assets():
     assets = {'/court-rulers.js': ('court-rulers.js', 'text/javascript; charset=utf-8')}
     registry = (HERE / 'court-rulers.js').read_text(encoding='utf-8')
     for key in re.findall(r'^  "((?:san14-candidate-[0-9]{4}|historical-[a-z-]+|world-[a-z_]+-chief))":', registry, re.M):
-        tiers = ('', 'thumb/')
+        tiers = ('',)
         if key in ('san14-candidate-0521', 'san14-candidate-0952',
                    'san14-candidate-0553', 'san14-candidate-0032'):
-            tiers += ('imperial/', 'imperial/thumb/')
+            tiers += ('imperial/',)
         for tier in tiers:
             path = f'assets/court/rulers/{tier}{key}.webp'
             if (HERE / path).is_file() and not (HERE / path).is_symlink():
@@ -546,6 +546,20 @@ class GameHTTPServer(ThreadingHTTPServer):
         super().server_close()
 
 
+def painted_portrait_static_assets():
+    """Identical allowlist for local play and the published campaign."""
+    static = {'/portraits.js': ('portraits.js', 'text/javascript; charset=utf-8'),
+              '/portraits.css': ('portraits.css', 'text/css; charset=utf-8'),
+              '/assets/court/attributes.webp': ('assets/court/attributes.webp', 'image/webp')}
+    keys = [f'clerk-{n:02}' for n in range(1, 11)]
+    keys.extend('clerk messenger merchant doctor teacher recruit soldier steward attendant ruler'.split())
+    for key in keys:
+        path = f'assets/court/people/{key}.webp'
+        static['/' + path] = (path, 'image/webp')
+    return static
+
+
+# Only used by the offline provenance checks for the archived pixel artwork.
 def portrait_static_assets(here=HERE):
     """Register exact presentation URLs, never a browsable asset directory.
 
@@ -613,7 +627,7 @@ def frontier_portrait_static_assets(here=HERE):
     result = {}
     for target in sorted(folder.glob('*.webp')):
         if (target.is_symlink() or not target.is_file() or not re.fullmatch(
-                r'(?:local-[a-z_]{2,24}-[1-5]|world-[a-z_]{2,24}-(?:chief|guard)|north-(?:goguryeo|wuhuan)-[a-z-]{3,20})\.webp', target.name)):
+                r'(?:local-[a-z_]{2,24}-[1-5]|world-zhouhu-(?:chief|guard))\.webp', target.name)):
             continue
         path = target.relative_to(root).as_posix()
         result['/'+path] = (path, 'image/webp')
@@ -666,7 +680,7 @@ def static_file_bytes(here, name):
         target.resolve().relative_to(root)
     except ValueError:
         raise FileNotFoundError(name) from None
-    for directory in ('assets/portraits', 'assets/battle-original', 'assets/battle-enhanced', 'assets/civil-staff', 'assets/original-ui', 'assets/equipment-icons'):
+    for directory in ('assets/court/people', 'assets/portraits', 'assets/battle-original', 'assets/battle-enhanced', 'assets/civil-staff', 'assets/original-ui', 'assets/equipment-icons'):
         if name.startswith(directory + '/') and (target.is_symlink() or target.parent.is_symlink() or
                                                   (root / directory).is_symlink() or
                                                   (root / 'assets').is_symlink()):
@@ -1208,9 +1222,6 @@ def main():
               '/battle-scene.css': ('battle-scene.css', 'text/css; charset=utf-8'),
               '/duel-appearance.js': ('duel-appearance.js', 'text/javascript; charset=utf-8'),
               '/config/duel-appearances.json': ('config/duel-appearances.json', 'application/json; charset=utf-8'),
-              '/assets/civil-staff/clerk-1.png': ('assets/civil-staff/clerk-1.png', 'image/png'),
-              '/assets/civil-staff/clerk-2.png': ('assets/civil-staff/clerk-2.png', 'image/png'),
-              '/assets/civil-staff/clerk-3.png': ('assets/civil-staff/clerk-3.png', 'image/png'),
               '/route-options.js': ('route-options.js', 'text/javascript; charset=utf-8'),
               '/assets/audio/index.json': ('assets/audio/index.json', 'application/json; charset=utf-8'),
               '/assets/audio/effects.json': ('assets/audio/effects.json', 'application/json; charset=utf-8'),
@@ -1280,8 +1291,7 @@ def main():
               '/assets/court-miu.woff': ('assets/court-miu.woff', 'font/woff'),
               '/assets/unifont.woff': ('assets/unifont.woff', 'font/woff')}
     static.update(regional_art_static_assets())
-    static.update(portrait_static_assets())
-    static.update(civil_portrait_static_assets())
+    static.update(painted_portrait_static_assets())
     static.update(frontier_portrait_static_assets())
     static.update(audio_effect_static_assets())
     static.update(original_ui_static_assets())

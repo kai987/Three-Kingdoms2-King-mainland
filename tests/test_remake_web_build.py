@@ -181,14 +181,15 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 raw = WEB.safe_read(ROOT / 'game', name)
                 self.assertEqual(self.backdrop_size(raw), (pixels, pixels))
                 self.assertNotEqual(raw, WEB.safe_read(ROOT / 'game', name.replace('imperial/', '')))
-        self.assertEqual(SERVER.court_ruler_static_assets(), expected)
+        self.assertEqual(SERVER.court_ruler_static_assets(),
+                         {k:v for k,v in expected.items() if '/thumb/' not in k})
         published = WEB.static_allowlist()
         for url, (path, _) in expected.items():
             if '/thumb/' in url:
                 self.assertNotIn(url[1:], published)
             else:
                 self.assertEqual(published[url[1:]], path)
-        self.assertFalse(any(path.startswith(('assets/portraits/thumb/', 'assets/portraits/white/'))
+        self.assertFalse(any(path.startswith(('assets/portraits/', 'assets/civil-staff/'))
                              for path in published))
 
     def test_four_opening_paintings_keep_original_and_offer_uhd(self):

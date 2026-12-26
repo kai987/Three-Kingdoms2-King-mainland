@@ -89,7 +89,7 @@ function verify(file,expected){
  assert(await faces.load());
  assert(faces.failAsset(id,source));
  const backup=faces.html(id,'薛永');
- assert(backup.includes('<img')&&!backup.includes('data-face-crop')&&!/\/(thumb|white)\//.test(backup));
+ assert(backup.includes('portrait-placeholder')&&!backup.includes('<img')&&!/\/(thumb|white)\//.test(backup));
  assert(!faces.html('../bad','').includes('src='));
  console.log(openings+' campaigns, '+ids.size+' distinct officers, 5 views each, 4 enthroned variants, 27 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.');
 })().catch(err=>{console.error(err);process.exitCode=1});

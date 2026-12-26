@@ -12,7 +12,7 @@
    const civil=staff[id]||Object.values(staff).find(row=>row.id===id);
    const personId=runtime?.person_id||entry?.person_id||civil?.id||(typeof id==='string'&&/^clerk-\d{6,12}$/.test(id)?id:null);
    const rawName=snapshot?.name||view.catalog?.names?.[String(id)]||entry?.name||civil?.name||(runtime&&view.catalog?.names?.[String(Object.entries(officers).find(([,o])=>o===runtime)?.[0])]);
-   return personId&&rawName?{role:fallback,personId,name:tr(rawName),...(snapshot?.portrait?{portrait:snapshot.portrait}:{})}:role(fallback);
+   return personId&&rawName?{role:fallback,personId,name:tr(rawName),...((snapshot?.portrait||civil?.portrait)?{portrait:snapshot?.portrait||civil.portrait}:{})}:role(fallback);
   }
   function role(key){return {role:key,name:pick(language,...(ROLES[key]||ROLES.officer))};}
   const city=id=>tr(view.catalog?.cities?.find(row=>row.id===id)?.name||pick(language,'此城','この都市'));
@@ -449,7 +449,10 @@
  function html(lines,{language='zh-Hant',portraits=root.GamePortraits,compact=false}={}){
   if(!Array.isArray(lines)||!lines.length)return '';
   return `<div class="dialogue-exchange${compact?' dialogue-compact':''}" data-dialogue-exchange data-l10n-native="${language==='ja'?'ja':'zh-Hant'}">${lines.map(line=>{
-   const face=line.portrait&&portraits?.civilHtml?portraits.civilHtml(line.portrait,line.name):line.personId&&portraits?.html?portraits.html(line.personId,line.name,{size:'battle'}):`<span class="dialogue-role" aria-hidden="true">${escape(line.name?.slice(0,1)||'吏')}</span>`;
+   const role=Object.hasOwn(ROLES,line.role)?line.role:'officer';
+   const face=line.portrait&&portraits?.civilHtml?portraits.civilHtml(line.portrait,line.name,{locale:language}):
+    line.personId&&portraits?.html?portraits.html(line.personId,line.name,{size:'battle'}):
+    `<span class="dialogue-role" data-dialogue-role="${role}" aria-hidden="true"></span>`;
    return `<div class="dialogue-turn"${line.personId?` data-dialogue-person="${escape(line.personId)}"`:''}><div class="dialogue-face">${face}</div><div class="dialogue-words"><p class="dialogue-speaker">${escape(line.name)}</p><p>${escape(line.text)}</p></div></div>`;
   }).join('')}</div>`;
  }

@@ -31,14 +31,24 @@
  .event-actions{gap:8px}
 }
 
-/* Spoken exchanges and factual receipts share the existing pixel portraits. */
+/* Spoken exchanges and factual receipts share the current paintings. */
 .dialogue-exchange{display:grid;gap:12px;margin:0 0 16px}
 .dialogue-turn{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:12px}
 .dialogue-face{width:48px;min-width:0}
 .dialogue-face .portrait-frame{display:block;width:48px!important;height:60px!important}
 .dialogue-face .portrait-frame img{width:100%;height:100%;object-fit:contain}
-.dialogue-face .civil-staff-portrait{display:block;width:48px;height:60px;object-fit:contain;image-rendering:pixelated}
-.dialogue-role{display:grid;place-items:center;width:48px;height:60px;border:2px solid #000;background:var(--paper);font-size:24px;box-sizing:border-box}
+.dialogue-face .civil-staff-portrait{display:block;width:48px;height:60px;object-fit:cover;image-rendering:auto}
+.dialogue-role{display:block;width:48px;height:60px;box-sizing:border-box;border:1px solid #b89554;
+ background:#122421 var(--role-face,url("assets/court/people/soldier.webp")) center/cover no-repeat}
+[data-dialogue-role=clerk]{--role-face:url("assets/court/people/clerk.webp")}
+[data-dialogue-role=messenger]{--role-face:url("assets/court/people/messenger.webp")}
+[data-dialogue-role=merchant]{--role-face:url("assets/court/people/merchant.webp")}
+[data-dialogue-role=doctor]{--role-face:url("assets/court/people/doctor.webp")}
+[data-dialogue-role=teacher]{--role-face:url("assets/court/people/teacher.webp")}
+[data-dialogue-role=recruit]{--role-face:url("assets/court/people/recruit.webp")}
+[data-dialogue-role=steward]{--role-face:url("assets/court/people/steward.webp")}
+[data-dialogue-role=attendant]{--role-face:url("assets/court/people/attendant.webp")}
+[data-dialogue-role=ruler]{--role-face:url("assets/court/people/ruler.webp")}
 .dialogue-words{border:2px solid #000;background:var(--paper);padding:8px 12px;min-height:60px;box-sizing:border-box;overflow-wrap:anywhere}
 .dialogue-words p{margin:0!important;font-size:18px;line-height:1.55}
 .dialogue-words .dialogue-speaker{font-size:14px;font-weight:700;margin-bottom:3px!important}
@@ -115,14 +125,14 @@ dialog .command-dialogue{margin:16px 0}
 .event-person[hidden],.event-people:not(:has(.event-person:not([hidden]))){display:none}
 .event-person{display:flex;flex-direction:column;align-items:center;margin:0;gap:4px;min-width:0}
 .event-person figcaption{max-width:9em;overflow-wrap:anywhere;color:var(--scene-gold);text-align:center;font-size:15px}
-.event-staff-face{display:block;image-rendering:pixelated;object-fit:contain}
+.event-staff-face{display:block;image-rendering:auto;object-fit:cover}
 .event-person .portrait-duel .portrait-frame,.event-staff-face{width:52px;height:65px}
 .event-art-caption{font-size:14px;color:var(--scene-gold);margin:6px 0 0;line-height:1.4}
 .event-archive{margin-top:8px;font-size:14px}
 .event-archive summary{cursor:pointer;width:fit-content;padding:6px 0;color:var(--scene-gold)}
 .event-archive .event-art-original{display:grid;justify-items:center;min-width:0;border:0}
 .event-original-stage{display:flex;align-items:center;justify-content:center;min-width:0}
-.event-original-scene{display:block;width:auto;max-width:100%;height:auto;object-fit:contain;image-rendering:pixelated}
+.event-original-scene{display:block;width:auto;max-width:100%;height:auto;object-fit:cover;image-rendering:auto}
 .event-overlay .event-history{border-color:var(--scene-rule);margin-top:10px;padding-top:10px}
 .event-overlay .event-history h3,.event-overlay a{color:var(--scene-gold)}
 .event-overlay .event-harvest-cities{max-height:none;overflow:visible}
@@ -130,7 +140,7 @@ dialog .command-dialogue{margin:16px 0}
 .event-overlay .dialogue-words{background:transparent;border:0;padding:0}
 .event-overlay .dialogue-words p{font-size:19px}
 .event-overlay .dialogue-words .dialogue-speaker{color:var(--scene-gold);font-size:17px}
-.event-overlay .dialogue-role{color:var(--scene-ink);text-shadow:none;background:#f6dfad}
+
 .event-overlay .event-description .event-facts{font-size:clamp(18px,1.55vw,22px);border:0;padding:0;line-height:1.6}
 .event-overlay .event-description .dialogue-exchange+.event-facts{
  border-top:1px solid #92774e;padding-top:8px;color:#edddc3;font-size:16px

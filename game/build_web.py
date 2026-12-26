@@ -187,24 +187,16 @@ def static_allowlist():
     spec = importlib.util.spec_from_file_location('tk2_static_allowlist', source)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    for helper in ('portrait_static_assets', 'civil_portrait_static_assets', 'frontier_portrait_static_assets',
+    for helper in ('painted_portrait_static_assets', 'frontier_portrait_static_assets',
                    'audio_effect_static_assets', 'original_ui_static_assets', 'equipment_icon_static_assets',
                    'event_scene_static_assets', 'historical_cover_static_assets', 'court_ruler_static_assets',
                    'regional_art_static_assets',
                    'battle_static_assets', 'battlefield_static_assets', 'siege_static_assets', 'battle_marker_static_assets',
                    'soldier_combat_static_assets', 'map_detail_static_assets', 'map_canal_static_assets', 'enhanced_battle_static_assets'):
         assets.update(getattr(module, helper)())
-    # Keep the legacy archive locally. Compact portraits share their source
-    # with the full view. Refined/enhanced/base images remain offline fallbacks.
-    covered = {Path(url).stem for url in assets
-               if url.startswith(('/assets/officers/', '/assets/court/rulers/'))
-               and '/thumb/' not in url and '/imperial/' not in url}
-    for url in tuple(assets):
-        if url.startswith(('/assets/portraits/white/', '/assets/portraits/thumb/',
-                           '/assets/court/rulers/thumb/', '/assets/court/rulers/imperial/thumb/')):
-            if Path(url).stem not in covered:
-                raise ValueError(f'Missing full painting for {url}')
-            del assets[url]
+    # The game uses one full painting per identity, including compact crops.
+    if any(url.startswith(('/assets/portraits/', '/assets/civil-staff/')) for url in assets):
+        raise ValueError('Archived portraits must not ship')
     for name in EXTRA_ASSETS:
         assets['/' + name] = (name, 'text/javascript; charset=utf-8')
     return {('index.html' if url == '/' else url.lstrip('/')): name
@@ -413,8 +405,6 @@ def build(output):
         subprocess.run([sys.executable, '-B', str(HERE / 'build_terrain_art.py'), '--check'],
                        cwd=ROOT, check=True, stdout=subprocess.PIPE)
         subprocess.run([sys.executable, '-B', str(HERE / 'build_map_relief.py'), '--check'],
-                       cwd=ROOT, check=True, stdout=subprocess.PIPE)
-        subprocess.run([sys.executable, '-B', str(HERE / 'build_portrait_thumbnails.py'), '--check'],
                        cwd=ROOT, check=True, stdout=subprocess.PIPE)
         assets = {}
         for name, source in static_allowlist().items():

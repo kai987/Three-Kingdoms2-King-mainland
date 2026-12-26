@@ -61,7 +61,8 @@
   const variant=language=>{
    const note=text(language,'全勢力共用，可集中投入同一城；每旬開始重置，不累積剩餘命令書。','勢力全体で共有し、同じ都市へ集中して使えます。毎旬の開始時に更新し、余りは持ち越しません。');
    const ended=value?.remaining===0&&amount!==0?text(language,' · 本旬已用完；可查看資料或設定免費方針。',' · 今旬は使い切りました。閲覧・無料の方針設定は可能です。'):'';
-   return '<span data-locale-only="'+language+'" data-l10n-native="'+language+'" title="'+escape(note)+'"'+(locale===language?'':' hidden')+'>'+escape(summary(view,{...options,locale:language})+ended)+'</span>';
+   return '<span data-locale-only="'+language+'" data-l10n-native="'+language+'" title="'+escape(note)+'"'+(locale===language?'':' hidden')+'>'+escape(summary(view,{...options,locale:language}))+
+    (ended?'<span class="command-ended">'+escape(ended)+'</span>':'')+'</span>';
   };
   return '<p class="command-books small" data-command-books data-command-books-remaining="'+(value?.remaining??'')+'" data-command-books-total="'+(value?.total??'')+'"'+(amount===null?'':' data-command-book-cost="'+amount+'"')+' role="status">'+variant('zh-Hant')+variant('ja')+'</p>';
  }
