@@ -142,3 +142,10 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 .strategy-stats { display:grid; width:100%; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; }
 .strategy-stats > div { padding:10px; background:#16342e; color:#ffe8af; border-left:3px solid #c49951; }
 .strategy-stats strong { display:block; font-size:1.35em; }
+
+#strategy .family-arrange { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr)); }
+#strategy .family-arrange label:not([hidden]) { display:grid; gap:.35em; }
+#strategy :is([data-family-preview],[data-family-hint]) { grid-column:1/-1; }
+#strategy [data-family-preview] { display:flex; flex-wrap:wrap; gap:1em; }
+#strategy .family-child { display:flex; align-items:center; gap:.7em; padding:.45em 0; overflow-wrap:anywhere; }
+#strategy .family-child .civil-staff-portrait { width:4.4em; height:4.4em; flex:none; object-fit:cover; }

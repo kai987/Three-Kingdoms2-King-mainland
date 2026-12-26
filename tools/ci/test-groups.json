@@ -1231,6 +1231,16 @@
         "save"
       ]
     },
+    "tests/test_remake_households.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_strategy.py": {
       "tier": "related",
       "groups": [

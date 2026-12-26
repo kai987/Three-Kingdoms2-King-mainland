@@ -140,6 +140,114 @@
    '<option value="'+escape(value)+'" '+(value===selected?'selected':'')+'>'+escape(label)+'</option>').join('')+'</select>';
  const number=(key,value,max)=>'<input type="number" name="'+key+'" min="0" max="'+max+'" value="'+value+'">';
  const input=(host,key)=>host.querySelector('[name="'+key+'"]').value;
+ panels.delegate={
+  title:['委任','委任'],
+  render({game,t,name}){
+   const post=game.extension.domestic.factions[game.player],policy=post.policy;
+   const mode=game.extension.strategy_council?.development?.[game.player]?.mode||'off';
+   const role=id=>id==null?t('空缺','空席'):escape(name(id));
+   const toggle=(key,label,on)=>'<label><input type="checkbox" name="'+key+'" '+(on?'checked':'')+'> '+label+'</label>';
+   return '<h3>'+t('全勢力委任','勢力全体の委任')+'</h3><p>'+t('民政官','民政官')+'　'+role(post.civil)+'　'+t('軍備官','軍備官')+'　'+role(post.military)+'</p>'+
+    '<fieldset>'+toggle('automatic',t('自動選任兩官','両担当官を自動選任'),!post.manual_offices?.length)+
+    toggle('personnel',t('登用及補充文吏','登用・文吏の補充'),policy.auto_recruit)+
+    toggle('military',t('募兵及訓練','募兵・訓練'),policy.training_enabled&&policy.recruit_enabled)+
+    field(t('城池開發','都市開発'),select('development',[['off',t('手動','手動')],['balanced',t('農商均衡','農商均衡')],
+     ['land',t('開墾','開墾')],['industry',t('興業','産業振興')]],mode))+'</fieldset>'+
+    '<p>'+t('一鍵委任會自動選任兩官，開啟登用、募兵、訓練及農商均衡。原有軍團另行管理。','一括委任で両担当官を自動選任し、登用・募兵・訓練と農商均衡を有効にします。既存の軍団は別に管理します。')+'</p>'+
+    '<p>'+t('每旬全勢力至多追加一次城池開發，消耗一本命令書，留金下限','都市開発は毎旬、勢力全体で追加一件まで。命令書一枚を使い、資金の下限は')+' '+policy.gold_floor+
+    t('。不會代為出征、聯姻或使用寶物。','。出陣・婚姻・宝物の使用は委任しません。')+'</p>'+
+    button('all',t('一鍵委任','一括委任'))+button('custom',t('套用勾選','選択を適用'))+button('stop',t('停止上述自動工作','上記の自動処理を停止'));
+  },
+  order({t},key,host){
+   const all=key==='all', custom=key==='custom';
+   const flag=name=>all||custom&&host.querySelector('[name='+name+']').checked;
+   if(all&&!root.confirm(t('自動選任兩官並開啟全勢力委任？','両担当官を自動選任し、勢力全体に委任しますか？')))return;
+   return {action:'delegate',automatic:flag('automatic'),personnel:flag('personnel'),military:flag('military'),
+     development:all?'balanced':custom?input(host,'development'):'off'};
+  }
+ };
+ const birthAreas={plain:'中原',jiangdong:'江東',shu:'巴蜀',south:'嶺南',steppe:'草原',northeast:'東北',
+  wa:'倭',islands:'海島',tarim:'西域',sogd:'粟特',persia:'波斯',central:'中亞',gandhara:'犍陀羅',india:'天竺',funan:'扶南',pyu:'驃'};
+ function familyRows(ctx,book){
+  const {t,name,game}=ctx;
+  const yearMonth=m=>Math.floor(m/12)+'年'+(m%12+1)+'月';
+  return book.families.map(row=>{
+   const [a,b]=row.parents;
+   return '<details open><summary>'+escape(name(a))+'　×　'+escape(name(b))+' · '+yearMonth(row.start)+
+    (row.widowed?t(' · 喪偶',' · 死別'):'')+' · '+t('子女','子')+' '+row.children.length+'/4</summary>'+
+    row.children.map(k=>{
+     const portrait=root.GamePortraits?.civilHtml(k.portrait,k.name)||'';
+     const source=Object.entries(k.origin).sort((a,b)=>b[1]-a[1]).map(([key,n])=>birthAreas[key]+' '+(Math.round(n*1000/1024)/10)+'%').join(' · ');
+     const status=!k.alive?t('已故','死去'):k.serving?t('已登場','登場済み'):k.age<18?t('未成年 · 成人像','未成年・成人時の姿'):t('等待空位','空席待ち');
+     return '<div class="family-child">'+portrait+'<div><strong>'+escape(k.name)+'</strong> · '+(k.female?'女':'男')+' · '+k.age+t('歲','歳')+' · '+status+
+      '<br>'+yearMonth(k.birth)+t(' 生',' 生まれ')+' · '+escape(source)+'<br>'+
+      ['統','武','知','政','魅'].map((label,i)=>label+' '+k.stats[i]).join('　')+'</div></div>';
+    }).join('')+'</details>';
+  }).join('');
+ }
+ function ownMatches(ctx){
+  return ctx.catalog.council.families.candidates.filter(p=>p.owner===ctx.game.player&&p.city===ctx.id);
+ }
+ function partnerChoices(ctx,person,kind){
+  return ctx.catalog.council.families.candidates.filter(p=>p.female!==person.female&&
+   (p.owner===ctx.game.player)===(kind==='internal')&&!p.kin.some(x=>person.kin.includes(x)));
+ }
+ function describePerson(ctx,p){
+  return ctx.name(p.key)+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
+   (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city);
+ }
+ panels.family={
+  title:['家族','家族'],
+  render(ctx){
+   const {catalog,t,city,id}=ctx,book=catalog.council.families;
+   if(!book)return '<h3>'+t('家族試行','家族の試行')+'</h3><p>'+t('本局開啟後可配婚、聯姻及招親。新推薦的文吏按現役人數調整男女比例，原有人物不變。','この戦役で縁組・外交婚・配偶者探しを有効にします。新しい文吏の男女比は現役人数に応じて変動します。')+'</p>'+button('family_enable',t('本局啟用','この戦役で有効にする'));
+   const own=ownMatches(ctx);
+   return '<h3>'+escape(city(id))+t(' · 安排婚姻','・縁組')+'</h3>'+
+    '<p>'+t('年滿18歲，在城且無配偶。排除已知近親。婚後不必同城或共同出征。','18歳以上、在城の独身者が対象です。判明している近親は除きます。結婚後は同じ都市への滞在や共闘は不要です。')+'</p>'+
+    (own.length?'<fieldset class="family-arrange">'+field(t('本城武將','この都市の武将'),select('first',own.map(p=>[p.key,describePerson(ctx,p)])))+
+     field(t('方式','方法'),select('method',[['internal',t('本勢力配婚 · 40 金','勢力内の縁組・40 金')],['treaty',t('外交聯姻 · 100 金','外交婚・100 金')],['seek',t('隨機招親 · 120 金','配偶者探し・120 金')]],ctx.diplomatic?'treaty':'internal'))+
+     '<label data-partners>'+t('對象','相手')+' <select name="second"></select></label><div data-family-hint></div>'+
+     '<div data-family-preview></div>'+button('marry',t('確認婚配 · 命令書 1','縁組を決定・命令書 1'))+'</fieldset>':
+     '<p>'+t('本城沒有合適的未婚武將，請改選其他都市。','この都市に対象者がいません。他の都市を選んでください。')+'</p>')+
+    '<p>'+t('現時新文吏女性機率','新規文吏の女性確率')+' '+book.rate+'% · '+t('子女隨父姓，18歲登場。','子は父の姓を継ぎ、18歳で登場。')+'</p>'+
+    '<h3>'+t('家譜 · 出生五維與家系來源','家系図・生来の能力と出自')+'</h3>'+
+    (familyRows(ctx,book)||'<p>'+t('尚無婚姻紀錄。','婚姻の記録はありません。')+'</p>');
+  },
+  bind(ctx,host){
+   const first=host.querySelector('[name=first]');
+   if(!first)return;
+   const {t,game,catalog,name}=ctx;
+   const second=host.querySelector('[name=second]'),method=host.querySelector('[name=method]');
+   const lookup=value=>catalog.council.families.candidates.find(p=>String(p.key)===value);
+   function preview(){
+    const pair=[lookup(first.value),lookup(second.value)].filter(Boolean);
+    host.querySelector('[data-family-preview]').innerHTML=pair.map(p=>{
+     const o=game.officers[p.key],s=o.profile;
+     const picture=root.GamePortraits?.html(o.person_id,name(p.key))||'';
+     return '<div class="family-child">'+picture+'<div>'+escape(name(p.key))+'<br>統 '+(s.leadership??50)+'　武 '+s.martial_strength+'　知 '+s.intellect+'　政 '+s.politics+'　魅 '+s.virtue+'</div></div>';
+    }).join('');
+   }
+   function refresh(){
+    const seek=method.value==='seek',external=method.value==='treaty';
+    const list=seek?[]:partnerChoices(ctx,lookup(first.value),method.value);
+    second.innerHTML=options(list.map(p=>[p.key,describePerson(ctx,p)]));
+    host.querySelector('[data-partners]').hidden=seek||!list.length;
+    host.querySelector('[data-order=marry]').disabled=!seek&&!list.length;
+    host.querySelector('[data-family-hint]').textContent=seek?t('招募本地配偶入仕，佔一個名額並領薪。','地元の配偶者が仕官し、定員一名分と俸給が必要です。'):
+     !list.length?t('無合適人選，可更換方式或本城武將。','相手がいません。方法か武将を変えてください。'):
+     external?t('友好或同盟，關係提升 5。雙方各留原勢力，子女成年後加入我方。','友好・同盟勢力が対象。関係が5上がり、双方は現所属のまま、子は成人後に自勢力に仕えます。'):'';
+    preview();
+   }
+   first.onchange=method.onchange=refresh;second.onchange=preview;refresh();
+  },
+  order(ctx,key,host){
+   if(key==='family_enable')return root.confirm(ctx.t('確定在本局開啟家族試行？本局持續生效。','この戦役で家族の試行を有効にしますか？戦役終了まで有効です。'))?{action:key}:null;
+   const find=field=>ctx.catalog.council.families.candidates.find(p=>String(p.key)===input(host,field));
+   const a=find('first'),b=input(host,'method')==='seek'?null:find('second');
+   if(!a||b===undefined)return;
+   return {action:'marry',first:a.key,second:b?.key??null};
+  }
+ };
  panels.district={
   title:['軍團','軍団'],
   render({id,game,t,name,city,catalog,front,report}) {

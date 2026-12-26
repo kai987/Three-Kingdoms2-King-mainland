@@ -5,7 +5,7 @@ let cloudSave=null,cloudSaveUI=null;
 let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDevelopmentUI=null,diplomacyUI=null;
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
-let farmMode=0;
+let farmMode=0, familyMode=false;
 let weatherLayerVisible=false,disasterMap=null;
 const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
@@ -43,7 +43,7 @@ const difficultyName=id=>({easy:'初級',normal:'中級',hard:'上級'}[id]||'�
 const $=s=>document.querySelector(s), dialog=$('#dialog'),survivorPreviews=new WeakMap();
 const shownRecruitOffers=new WeakSet();
 const gameAudio=GameAudio.page();
-const orderConfirmation=typeof GameOrderConfirmation==='undefined'||typeof GameCommandBooks==='undefined'?null:GameOrderConfirmation.create({document,books:GameCommandBooks,getView:()=>view,cityName:id=>cityName(id),i18n:GameI18n,onSound:cue=>gameAudio.play(cue)});
+const orderConfirmation=typeof GameOrderConfirmation==='undefined'||typeof GameCommandBooks==='undefined'?null:GameOrderConfirmation.create({document,books:GameCommandBooks,getView:()=>view,cityName:id=>cityName(id),personName:id=>name(id),i18n:GameI18n,onSound:cue=>gameAudio.play(cue)});
 const battleScene=typeof GameBattleScene==='undefined'?null:GameBattleScene.create({i18n:GameI18n,portraits:GamePortraits,name:id=>name(id),canInteract:()=>!busy&&!document.querySelector('dialog[open]'),onPiece:id=>siegeUI?.pick(id),onSelect:selectBattleUnit,onCell:selectBattleCell,onNavigate:navigateBattleCell,onConfirmMove:confirmBattleMove,onCancelMove:()=>{if(!busy){battleDestination=null;renderBattle();}},onSound:scene=>{
  gameAudio.setScene(scene.kind.startsWith('duel')?'duel':'battle');
  gameAudio.play(typeof GameBattleView==='undefined'?'attack':GameBattleView.sceneCue(scene));
@@ -1089,6 +1089,10 @@ function selectFaction(){
   <p id="setup-summary" class="small" aria-live="polite"></p>
   <details class="setup-options"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">進階設定與劇本資料</span><span data-locale-only="ja" data-l10n-native="ja">詳細設定・シナリオ資料</span></summary>${catalogSummary}<p id="lifespan-help" class="small">${battleText('選「無」時，武將不會因年齡自然死亡。','「なし」では、武将は加齢による自然死を迎えません。')}</p><details class="difficulty-notes"><summary>游戏难度</summary><p class="small" id="difficulty-help">简单：较少进攻，使用普通攻击；普通：长期目标、双路协同；困难：更积极进攻、三路协同与完整计略评估。各档沿用相同的资源与战斗规则。</p></details>
   ${option.main_scenario?`<details class="scenario-notes"><summary>剧本资料与配置范围</summary>${scenarioKind}<p>${escapeHtml(option.main_scenario.summary)}</p>${scenarioExtra}<p>本作${option.cities}城改编，现有${option.configured}份完整属性。${option.main_scenario.virtue_default_policy?'部分德值按用户指定暂设60，人物库可查评分来源。':''}新年代的部分归属为前后快照推定，未确认者不自动入场。</p>${option.main_scenario.city_chronology_note?`<p class="small">${escapeHtml(option.main_scenario.city_chronology_note)}</p>`:''}${scenarioSource}</details>`:scenarioKind}
+  <label class="field" for="family-mode">${battleText('家族試行','家族の試行')}<select id="family-mode">
+   <option value="off">${battlePlain('關閉','オフ')}</option>
+   <option value="on" ${familyMode?'selected':''}>${battlePlain('婚配、生育與動態文吏','婚姻・子育て・文吏の男女比')}</option>
+  </select></label>
   <label class="field" for="farm-mode">${battleText('農政試行','農政の試行')}<select id="farm-mode">
    ${[['原有糧產','従来の収穫'],['GIS 自然糧產','GIS 自然収量'],['自然糧產＋屯田','自然収量＋屯田'],
      ['屯田＋史實推廣','屯田＋史実の奨励策'],['史實推廣＋電腦經營','史実の奨励策＋自動経営'],['電腦經營＋官牛供應','自動経営＋官牛の供給']].map(([zh,ja],n)=>
@@ -1230,6 +1234,7 @@ function selectFaction(){
    $('#full-world').focus();
   };
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
+  $('#family-mode').onchange=event=>{familyMode=event.target.value==='on';};
   $('#farm-mode').onchange=event=>{farmMode=Number(event.target.value);};
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
   bindNumberInput($('#seed'));
@@ -1240,7 +1245,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(farmMode?{agriculture:farmMode}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:farmMode}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
@@ -2545,8 +2550,15 @@ function bindCityGrainWarning(container){
  const button=container.querySelector('[data-city-grain-aid]');
  if(button)button.onclick=()=>diplomacyInterface()?.open({aidCity:button.dataset.cityGrainAid});
 }
+function openCouncilAt(cityId,tab,diplomatic=false){
+ return GameStrategy.open({diplomatic,
+  dialog,dialogue:openDialog,history:showHistoryChoices,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
+  city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id)),
+  supply:id=>delegationInterface()?.open(id,'logistics'),aid:id=>diplomacyInterface()?.open({aidCity:id})
+ },cityId,tab);
+}
 function diplomacyInterface(){
- if(!diplomacyUI&&typeof GameDiplomacy!=='undefined')diplomacyUI=GameDiplomacy.create({getView:()=>view,cityPoint,cityName,factionName:faction,openDialog,command,dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
+ if(!diplomacyUI&&typeof GameDiplomacy!=='undefined')diplomacyUI=GameDiplomacy.create({openMarriage:id=>openCouncilAt(id,'family',true),getView:()=>view,cityPoint,cityName,factionName:faction,openDialog,command,dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
  return diplomacyUI;
 }
 function refreshDiplomacyButton(){
@@ -3402,11 +3414,7 @@ function renderCity(){
  if($('#transfer'))$('#transfer').onclick=()=>transferCity(city);
  if(view.catalog.civil_staff&&$('#civil-staff'))$('#civil-staff').onclick=()=>showCivilStaff(city.id);
  const strategyButton=$('#strategy-open');
- if(strategyButton)strategyButton.onclick=()=>GameStrategy.open({
-  dialog,dialogue:openDialog,history:showHistoryChoices,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
-  city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id)),
-  supply:id=>delegationInterface()?.open(id,'logistics'),aid:id=>diplomacyInterface()?.open({aidCity:id})
- },city.id);
+ if(strategyButton)strategyButton.onclick=()=>openCouncilAt(city.id);
  if($('#city-domestic'))$('#city-domestic').onclick=()=>delegationInterface()?.open(city.id,'domestic');
  const logistics=$('#city-logistics'),supply=$('#court-supply'),diplomacy=$('#court-diplomacy');
  if(logistics)logistics.onclick=()=>delegationInterface()?.open(city.id,'logistics');

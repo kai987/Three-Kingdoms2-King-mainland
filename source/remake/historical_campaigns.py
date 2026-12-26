@@ -269,6 +269,10 @@ def _marriage_transfer(game, state):
                    if city.owner == 'shu' and leader in city.roster.officer_ids), None)
     if source is None or target is None or game._city_occupancy(state, target) >= game.catalog.rules.city_officer_capacity:
         return ()
+    if 'households' in state.extension:
+        from . import households
+        if not households.historical(game,state,leader,ident,target.id,source.id):
+            return ()
     transfer_officers(source.roster, target.roster, [ident])
     officer.faction_id = 'shu'
     return source.id, target.id

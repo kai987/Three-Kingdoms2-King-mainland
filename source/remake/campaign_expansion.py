@@ -1481,6 +1481,10 @@ class ExpandedCampaign:
         x=state.extension
         fields={'free_locations','officer_actions','leaders','ended_factions','ai_queue','ai_cursor','ai_attacks','ai_reports','outcome','travel','difficulty','ai_strategy','events','civil_staff','pending_succession','domestic','logistics','treasury','facilities','equipment','command_books'}
         from . import road_disasters, public_granary
+        if 'households' in x:
+            from . import households
+            fields.add(households.FIELD)
+            households.validate(self,state)
         if 'observer_control' in x:
             fields.add('observer_control')
             observer.validate_control(self.catalog,state)

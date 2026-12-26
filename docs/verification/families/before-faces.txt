@@ -1,0 +1,4 @@
+scored 64 max 0.896 kin-29.webp kin-31.webp
+kin-18.webp kin-22.webp 0.8838791847229004
+kin-22.webp kin-26.webp 0.8815599083900452
+kin-29.webp kin-31.webp 0.8959934711456299

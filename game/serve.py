@@ -635,7 +635,7 @@ def frontier_portrait_static_assets(here=HERE):
     result = {}
     for target in sorted(folder.glob('*.webp')):
         if (target.is_symlink() or not target.is_file() or not re.fullmatch(
-                r'(?:local-[a-z_]{2,24}-[1-5]|world-zhouhu-(?:chief|guard))\.webp', target.name)):
+                r'(?:kin-(?:0[1-9]|[1-8][0-9]|9[0-6])|local-[a-z_]{2,24}-[1-5]|world-zhouhu-(?:chief|guard))\.webp', target.name)):
             continue
         path = target.relative_to(root).as_posix()
         result['/'+path] = (path, 'image/webp')

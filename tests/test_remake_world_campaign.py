@@ -442,7 +442,12 @@ class FrontierIdentities(TestCase):
                 self.assertTrue((files/(record['portrait']+'.webp')).is_file())
             self.assertEqual(seen,{1,2,3,4,5})
         self.assertEqual(len(names),280)
-        self.assertEqual(len({sha256(p.read_bytes()).digest() for p in files.glob('*.webp')}),447)
+        original = {sha256(p.read_bytes()).digest() for p in files.glob('*.webp')
+                    if not p.name.startswith('kin-')}
+        families = {sha256(p.read_bytes()).digest() for p in files.glob('kin-*.webp')}
+        self.assertEqual(len(original),447)
+        self.assertEqual(len(families),96)
+        self.assertTrue(original.isdisjoint(families))
         for key in [*world_campaign.V11_SITES,*world_campaign.silk_courts.COURTS]:
             for title in ('chief','guard'):
                 folder=files.parent/'officers' if key in world_campaign.india.SITES or key in world_campaign.silk_courts.COURTS else files

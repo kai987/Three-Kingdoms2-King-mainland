@@ -1,0 +1,16 @@
+observe_turn 1 city
+observe_turn 2 city
+observe_turn 3 city
+True 1 {'version': 1, 'month': 2506, 'couples': [{'parents': [439, 248], 'start': 2505, 'kind': 'internal', 'owner': 'shu', 'home': 'jiangxia', 'origin': {'jiangdong': 1024}}], 'children': {}}
+end_turn 1 city
+ai 1 ai
+arrivals 2 arrivals
+end_turn 2 city
+ai 2 ai
+arrivals 3 arrivals
+end_turn 3 city
+ai 3 ai
+False 1 {'version': 1, 'month': 2506, 'couples': [{'parents': [439, 248], 'start': 2505, 'kind': 'internal', 'owner': 'shu', 'home': 'jiangxia', 'origin': {'jiangdong': 1024}}], 'children': {}}
+(95, 50) 816
+(95, 95) 1000
+(50, 50) 0

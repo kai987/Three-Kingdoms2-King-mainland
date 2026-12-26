@@ -240,8 +240,11 @@
     ${feedback?`<p class="small" role="status">${escape(feedback)}</p>`:''}
    </section>`;
    const total=row.quote?`<output id="trade-total" data-l10n-native="${locale()}" for="diplomacy-lots" aria-live="polite">${escape(tradeSummary(row.quote,Number(draft.lots)))}</output>`:'';
-   openDialog('外交',body,`${total}<button type="button" data-cancel>${native(text('關閉','閉じる'))}</button><button type="button" id="diplomacy-submit" class="primary" ${usable(row)?'':'disabled'}>${native(text(...action.name))}</button>`);
+   const wedding=options.openMarriage&&city&&!isPreview()?'<button type="button" id="diplomacy-marriage">'+native(text('外交聯姻','外交婚'))+'</button>':'';
+   openDialog('外交',body,`${total}${wedding}<button type="button" data-cancel>${native(text('關閉','閉じる'))}</button><button type="button" id="diplomacy-submit" class="primary" ${usable(row)?'':'disabled'}>${native(text(...action.name))}</button>`);
    if(!showing())return;
+   const marriage=query('diplomacy-marriage');
+   if(marriage)marriage.onclick=()=>{if(!isBusy()&&!isPreview()){dialog.close();options.openMarriage(city.id);}};
    const relationsElement=dialog.querySelector('[data-diplomacy-relations]');
    if(relationsElement)relationsElement.open=!!relationsOpen;
    for(const [id,key] of [['target','target'],['action','action'],['city','city'],['envoy','envoy'],['resource','resource'],['prisoner','prisoner'],['attack-city','attack_city'],['aid-city','aid_city'],['market','market'],['deal','deal']]){

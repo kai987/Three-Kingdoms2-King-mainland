@@ -64,7 +64,9 @@ def view(game, state, routes, graph):
                                                   hostile=hostile(state, state.player, owner),
                                                   **({'weather':naval_battle.conditions(state,route,home,target)}
                                                      if battle_survey.enabled(state) else {})))
-    return dict(ports=ports, hulls={k:list(v) for k,v in HULLS.items()},
+    from . import households
+    return dict(**({'families': households.view(game,state)} if households.FIELD in state.extension else {}),
+                ports=ports, hulls={k:list(v) for k,v in HULLS.items()},
                 joint=strategy_alliance.opportunities(game,state,routes,graph),
                 economy=strategy_economy.view(game,state,routes,graph), **strategy_history.overview(game,state))
 
@@ -135,6 +137,12 @@ def fleet_order(game, state, home, pool, data):
 
 def execute(game, state, data):
     home = game._owned_city(state, data.get('city'))
+    if data.get('action') in ('family_enable','marry'):
+        from . import households
+        return households.order(game,state,home,data)
+    if data.get('action') == 'delegate':
+        from . import strategy_districts
+        return strategy_districts.delegate(game,state,home,data)
     if data.get('action') == 'buy_oxen':
         from . import cattle_market
         return cattle_market.execute(game,state,home,data)
@@ -265,7 +273,7 @@ def validate(game, state):
     modern=battle_survey.enabled(state)
     valid(isinstance(pool,dict))
     if modern:naval_battle.validate(game,state,pool,valid)
-    valid(isinstance(pool, dict) and set(pool)-({'water_battles'} if modern else set())-{'districts','pacts','tasks','works'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
+    valid(isinstance(pool, dict) and set(pool)-({'water_battles'} if modern else set())-{'districts','pacts','tasks','works','development'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
     valid(type(pool['settled']) is int and 0 <= pool['settled'] <= state.turn)
     valid(isinstance(pool['reports'], list) and len(pool['reports']) <= 60)
     for r in pool['reports']:

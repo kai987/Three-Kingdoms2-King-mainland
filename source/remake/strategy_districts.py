@@ -39,6 +39,12 @@ def valid_row(state, seat, row):
 
 
 def validate(game, state, pool, valid):
+    jobs = pool.get('development',{})
+    valid(isinstance(jobs,dict))
+    for owner, job in jobs.items():
+        valid(owner in state.extension['domestic']['factions'] and isinstance(job,dict)
+              and set(job)=={'mode','last'} and job['mode'] in ('balanced','land','industry')
+              and type(job['last']) is int and 0 <= job['last'] <= state.turn)
     rows = pool.get('districts', {})
     valid(isinstance(rows,dict))
     taken = set()
@@ -82,9 +88,12 @@ def send(game, state, source, target, absent, floor, surplus):
 
 def advance(game, state, pool, *, human):
     """Human before end-turn delegation, AI seats when the strategic queue opens."""
-    if not pool or not pool.get('districts'):
+    if not pool or not (pool.get('districts') or pool.get('development')):
         return
     synchronize(state,pool)
+    develop(game,state,pool,human)
+    if not pool.get('districts'):
+        return
     for seat,d in sorted(pool['districts'].items()):
         owner = d['owner']
         if (owner==state.player)!=human or owner in state.extension['pending_succession']:
@@ -140,3 +149,64 @@ def advance(game, state, pool, *, human):
             report(state,pool,owner,city.id,policy,amount)
         except GameError:
             report(state,pool,owner,seat,'deferred')
+
+
+def delegate(game, state, home, data):
+    """One transaction. Separate the three switches from personal appointments."""
+    from . import strategy
+    check_keys(data, 'personnel','military','development','automatic')
+    check(all(type(data[k]) is bool for k in ('personnel','military','automatic'))
+          and data['development'] in ('off','balanced','land','industry')
+          and 'city_development' in state.extension)
+    owner = home.owner
+    post = dict(faction=owner, policy=dict(auto_recruit=data['personnel'],
+                recruit_enabled=data['military'], training_enabled=data['military']))
+    if data['automatic']:
+        post.update(civil='auto', military='auto')
+    domestic.set_policy(game,state,post,owner)
+    pool = state.extension.setdefault(strategy.KEY, strategy.new_pool())
+    jobs = pool.setdefault('development',{})
+    if data['development']=='off':
+        jobs.pop(owner,None)
+    else:
+        jobs[owner] = dict(mode=data['development'], last=jobs.get(owner,{}).get('last',0))
+
+
+def develop(game, state, pool, human):
+    """At most one paid project per delegated realm at each strategy opening."""
+    jobs = pool.get('development')
+    if not jobs:
+        return
+    covered = {k for district in pool.get('districts',{}).values() for k in district['members']}
+    metrics = state.extension['city_development']['cities']
+    absent = game._march_ids(state)
+    owned = {}
+    for city in state.cities.values():
+        if city.owner in jobs and city.id not in covered:
+            owned.setdefault(city.owner,[]).append(city)
+    for owner,job in sorted(jobs.items()):
+        if ((owner == state.player) != human or owner in state.extension['pending_succession']
+                or job['last'] >= state.turn):
+            continue
+        job['last'] = state.turn
+        post = domestic.appointments(state,owner)
+        if not command_books.can_spend(state,owner) or not domestic._working(state,owner,post['civil']):
+            continue
+        if post['civil'] in absent:
+            continue
+        fields = ('land','industry') if job['mode']=='balanced' else (job['mode'],)
+        order = sorted((metrics[c.id][field],c.id,field) for c in owned.get(owner,()) for field in fields)
+        for _,key,field in order:
+            city = state.cities[key]
+            ids = [i for i in city.roster.officer_ids if i not in absent and domestic._working(state,owner,i)]
+            if not ids:
+                continue
+            actor = max(ids,key=lambda i:city_development.development_skill(state.officers[i].profile,field))
+            kind = 'develop_'+field
+            quote = city_development.quote(game,state,key,actor,kind,owner,absent=absent)
+            if not quote['eligible'] or city.gold - quote['gold_max'] < post['policy']['gold_floor']:
+                continue
+            before = metrics[key][field]
+            city_development.execute(game,state,dict(city=key,actor=actor,kind=kind),owner,batch_absent=absent)
+            report(state,pool,owner,key,'farm' if field=='land' else 'industry',metrics[key][field]-before)
+            break

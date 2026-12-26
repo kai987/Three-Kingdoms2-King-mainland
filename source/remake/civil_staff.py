@@ -9,6 +9,7 @@ from hashlib import sha256
 import re
 
 from .errors import GameError
+from . import family_portraits
 from . import rim_sites, silk_road, local_staff, command_books, historical_campaigns, payroll, view_transport
 from .officers import (OfficerProfile, PersonDefinition, initialize_officer,
                        is_generated_ref, year_state, YearState)
@@ -28,7 +29,7 @@ PORTRAIT_POOLS = {
     'male': tuple(f'clerk-{number:02d}' for number in range(1, 8)),
     'female': tuple(f'clerk-{number:02d}' for number in range(8, 11)),
 }
-PORTRAITS = (LEGACY_PORTRAITS + PORTRAIT_POOLS['male'] + PORTRAIT_POOLS['female']
+PORTRAITS = (family_portraits.KEYS + LEGACY_PORTRAITS + PORTRAIT_POOLS['male'] + PORTRAIT_POOLS['female']
              + tuple(f'local-{key}-{i}' for key in local_staff.NAMES for i in range(1,6)))
 _ID = re.compile(r'clerk-([0-9]{6,12})\Z')
 _CITY_FIELDS = {'owner', 'owner_since_tick', 'shortage_since_month',
@@ -228,6 +229,9 @@ def definition(person):
     value = _seed(f'{SCHEMA}:life:{person["id"]}:{person["name"]}')
     service = person['offered_month'] // 12
     birth = max(1, service - 20 - value % 16)
+    if 'birth_month' in person:
+        birth = person['birth_month'] // 12
+        service = birth + 18
     death = min(400, birth + 60 + (value >> 8) % 16)
     return PersonDefinition(person['id'], person['name'], birth, service, death,
                             'fictional_generated_life; not_historical')
@@ -235,7 +239,7 @@ def definition(person):
 
 def officer_profile(person):
     profile = person['profile'].copy()
-    rolled = {'politics': profile.pop('politics')} if 'politics' in profile else {}
+    rolled = {k:profile.pop(k) for k in ('politics','leadership') if k in profile}
     affinity = _seed(f'{SCHEMA}:affinity:{person["id"]}:{person["name"]}') % 3
     return OfficerProfile(**profile, terrain_affinity=affinity,
         source_stats=rolled, basis={key: 'fixed_generated_profile; not_historical'
@@ -256,6 +260,8 @@ def runtime_view(state, person):
             weapon_id=officer.weapon_id, armor_id=officer.armor_id,
             chronology=dict(birth_year=chronology.birth_year,
                 service_year=chronology.service_year, death_year=chronology.death_year))
+        if 'birth_month' in person:
+            result['profile']['leadership'] = officer.profile.leadership
     else:
         result.update(loyalty=None, alive=True, faction_id=None,
                       profile=dict(person['profile'], politics=officer_profile(person).politics))
@@ -303,12 +309,20 @@ def _emit(campaign, state, kind, city, *, person=None, factions=None, **details)
                          details=details, audience='world')
 
 
-def _offer(campaign, state, city, row, reason):
+def _offer(campaign, state, city, row, reason, rates=None):
     pool = state.extension['civil_staff']
     number = pool['next_id']
     if number > 1000000:
         return
-    person = _recruit_record(campaign, state, number, city.id)
+    if 'households' in state.extension:
+        from . import households
+        if rates is None:
+            rates = []
+        if not rates:
+            rates.append(households.female_rate(state))
+        person = households.recruit(campaign, state, number, city.id, rates[0])
+    else:
+        person = _recruit_record(campaign, state, number, city.id)
     pool['next_id'] += 1
     m = month_index(state)
     person.update(health=person['profile']['health_max'], troops=0, experience=0,
@@ -453,6 +467,7 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
         return
     if not opening and state.day != 1:
         return
+    rates = []
     rim_offers = []
     for key, city in sorted(state.cities.items()):
         row = pool['cities'][key]
@@ -470,26 +485,26 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
             rim_offers.append(key)
             continue
         if opening and count == 0:
-            _offer(campaign, state, city, row, 'opening')
+            _offer(campaign, state, city, row, 'opening', rates)
             continue
         if count == 0:
             if tick - max(row['owner_since_tick'], row['zero_since_tick']) >= 3:
-                _offer(campaign, state, city, row, 'empty_city')
+                _offer(campaign, state, city, row, 'empty_city', rates)
             continue
         if row['shortage_since_month'] is None or m - row['shortage_since_month'] < RULES['shortage_months']:
             continue
         # The ordinary observation window first gives existing historical
         # candidates time to be recruited. There is no permanent global block.
         if row['misses'] >= RULES['guaranteed_after_misses']:
-            _offer(campaign, state, city, row, 'guaranteed')
+            _offer(campaign, state, city, row, 'guaranteed', rates)
         elif _draw(pool) % 100 < (RULES['single_probability'] if count == 1 else RULES['large_probability']):
-            _offer(campaign, state, city, row, 'ordinary')
+            _offer(campaign, state, city, row, 'ordinary', rates)
         else:
             row['misses'] += 1
     # Once per opening, after ordinary vacancies. Preserve earlier clerk IDs
     # and keep each locale's offers consecutive so its names don't repeat.
     for key in sorted(rim_offers, key=lambda k: (k in silk_road.SITES, _culture(campaign,k), k)):
-        _offer(campaign, state, state.cities[key], pool['cities'][key], 'opening')
+        _offer(campaign, state, state.cities[key], pool['cities'][key], 'opening', rates)
 
 
 def _blocked_reason(campaign, state, city, owner):
@@ -665,7 +680,7 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
 
     def record(person, employee=False, city_id=None):
         fields = _EMPLOYEE_FIELDS if employee else _RECORD_FIELDS
-        if not isinstance(person, dict) or set(person) - {'gender','origin'} != fields:
+        if not isinstance(person, dict) or set(person) - {'gender','origin','female_rate','birth_month'} != fields:
             raise ValueError('Civil staff person fields')
         match = _ID.fullmatch(person['id']) if isinstance(person['id'], str) else None
         if match is None or person['id'] in seen:
@@ -677,11 +692,23 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
         # Older saves have no origin and retain their exact previous identity.
         origin=person.get('origin')
         if 'origin' in person and (not isinstance(origin,str) or origin not in state.cities
-                                   or not _culture(campaign, origin)
+                                   or 'female_rate' not in person and not _culture(campaign, origin)
                                    or 'gender' not in person
                                    or not employee and origin!=city_id):
             raise ValueError('Civil staff origin')
-        expected = _recruit_record(campaign, state, number, origin)
+        if 'birth_month' in person:
+            from . import households
+            if (not employee or origin or 'female_rate' in person or
+                    person['id'] not in state.extension.get('households',{}).get('children',{})):
+                raise ValueError('Invalid household reference')
+            expected = households._child_record(campaign,state,person['id'])
+        elif 'female_rate' in person:
+            from . import households
+            if 'households' not in state.extension or not origin or not _int(person['female_rate'],0,100):
+                raise ValueError('Invalid household candidate')
+            expected = households.recruit(campaign,state,number,origin,person['female_rate'])
+        else:
+            expected = _recruit_record(campaign, state, number, origin)
         if 'gender' not in person and 'gender' in expected:
             expected = _immutable_record(campaign, state, number, legacy_portrait=True)
         if ('gender' in person) != ('gender' in expected):
@@ -691,7 +718,7 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
         if person['profile'] != expected['profile']:
             # Localisation and both portrait generations share the same numeric
             # stream. Accept only a complete, reproducible historical profile.
-            if not allow_legacy_profiles or (
+            if 'birth_month' in person or 'female_rate' in person or not allow_legacy_profiles or (
                     person['profile'] != _immutable_record(campaign, state, number, previous=True)['profile']
                     and ('gender' in person or person['profile'] !=
                          _immutable_record(campaign, state, number, legacy=True)['profile'])):

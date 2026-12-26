@@ -701,6 +701,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise GameError('操作参数无效。')
                     candidate = self._new(payload.get('faction'), payload.get('seed'),
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+                    if 'households' in payload:
+                        from . import households
+                        if payload['households'] is not True:
+                            raise GameError('操作参数无效。')
+                        households.configure(self,candidate)
                     if agriculture.FIELD in payload:
                         agriculture.configure(self, candidate, payload[agriculture.FIELD])
                     if public_granary.FIELD in payload:
@@ -1231,6 +1236,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             dated_events.process(self,state)
             succession.process_ruler_death(self, state)
             succession_depositions.process(self, state)
+            if 'households' in state.extension:
+                from . import households
+                households.settle(self,state)
         if diplomacy.modern(state):
             from . import diplomacy_envoys
             diplomacy_envoys.settle(self, state, advance=True)

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "docs/verification/families/openings.py", line 14, in <module>
+    owner = next(k for k in ['shu','wu','wei',*data['initial_owners'].values()]
+                                               ~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'initial_owners'
