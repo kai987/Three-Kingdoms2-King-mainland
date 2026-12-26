@@ -58,12 +58,14 @@
   const closed=grades.filter(([,r])=>r.state===3).map(([k])=>k).join('|');
   painted.set(group,{signature,closed});
   if(!signature&&!prior)return;
-  const active=new Set(),fields=[];
+  const active=new Set(),fields=[],drawn=new Set();
   for(const lane of svg.querySelectorAll('[data-water-section],[data-river-reach]')){
    const [key,shape]=surfaces[lane.dataset.waterSection]||[lane.dataset.riverReach,null];
    const grade=weather.ice[key]?.state;
    if(!grade){delete lane.dataset.iceState;continue;}
    lane.dataset.iceState=String(grade);
+   if(shape&&drawn.has(lane.dataset.waterSection))continue;
+   if(shape)drawn.add(lane.dataset.waterSection);
    active.add(grade);
    const style=shape?'fill-rule="evenodd" fill="url(#water-ice-'+grade+')"':
     'fill="none" stroke="url(#water-ice-'+grade+')" stroke-width="1.8" stroke-linecap="round"';

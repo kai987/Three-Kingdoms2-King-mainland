@@ -3,5 +3,17 @@
   "areas": ["patna", "mekong", "irrawaddy", "bengal"],
   "ports": 145,
   "portWidth": 2.8,
-  "shoreTolerance": 0.125
+  "shoreTolerance": 0.125,
+  "survey": {
+    "evidence": "docs/verification/map-556",
+    "package": "survey.gpkg",
+    "gates": "tools/map-556/mouths.json",
+    "sectionLengthTolerance": 0.001,
+    "openings": 30,
+    "seats": 6310,
+    "sections": 328,
+    "strokes": 350,
+    "maxLuoyangAxisRatio": 0.5,
+    "views": ["luoyang", "liaokou", "peninsula"]
+  }
 }

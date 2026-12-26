@@ -1435,11 +1435,12 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & [data-road-tier=trunk] .road-line{stroke:#dbb87f;stroke-width:2.8;opacity:.9}
 }
 #stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=local]:not([data-districts]){
- & #realm-areas .realm-tints [data-territory]{stroke-opacity:0}
+ & #realm-areas .realm-tints [data-territory]{stroke-opacity:.48}
  & #realm-areas .realm-tints .selected-realm{stroke-opacity:1}
- & #realm-areas :is(.realm-halo,.province-borders,.realm-case),& .realm-title{display:none}
- & #realm-areas .realm-rim{stroke:#badcd5;stroke-dasharray:5 4;opacity:.58;stroke-width:1.15}
- &[data-no-realm-colour] #realm-areas .realm-rim{display:none}
+ & #realm-areas :is(.realm-halo,.province-borders),& .realm-title{display:none}
+ & #realm-areas .realm-case{stroke:#3a2818;stroke-width:2.8;opacity:.86}
+ & #realm-areas .realm-rim{stroke:#ffe1a0;stroke-dasharray:none;opacity:.94;stroke-width:1.3}
+ &[data-no-realm-colour] #realm-areas :is(.realm-rim,.realm-case){display:none}
  & #merchant-shipping{display:inline}
  & [data-river-bridge]>path:first-child{stroke:#472c18;stroke-width:1.18}
  & [data-river-bridge]>path:last-child{stroke:#c6a16b;stroke-width:.82;stroke-dasharray:.3 .06}

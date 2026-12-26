@@ -1098,6 +1098,8 @@ def main():
               '/map-rim-data.js': ('map-rim-data.js', 'text/javascript; charset=utf-8'),
               '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
               '/map-ice-surfaces.js': ('map-ice-surfaces.js', 'text/javascript; charset=utf-8'),
+              '/map-survey.js': ('map-survey.js', 'text/javascript; charset=utf-8'),
+              '/map-survey-view.js': ('map-survey-view.js', 'text/javascript; charset=utf-8'),
               '/map-ice.js': ('map-ice.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),
               '/map-gis-data.js': ('map-gis-data.js', 'text/javascript; charset=utf-8'),

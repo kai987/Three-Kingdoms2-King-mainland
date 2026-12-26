@@ -45,6 +45,9 @@
   ['mobei',{x:848,y:42,zoom:24}],
   ['ganges',{x:353,y:719,zoom:24}],
   ['liaobay',{x:1301,y:283,zoom:22}],
+  ['liaokou',{x:1316,y:261,zoom:23}],
+  ['luoyang',{x:1050,y:470,zoom:19}],
+  ['peninsula',{x:1281,y:379,zoom:16}],
   ['patna',{x:344.5,y:730,zoom:24}],
   ['bengal',{x:440,y:839,zoom:11}],
   ['irrawaddy',{x:613,y:1015,zoom:14}],
@@ -217,11 +220,15 @@
     for(const k of v.stops)used.add(k);
     for(const [key,rev] of v.parts){
      if(lanes.has(key))continue;
-     const [kind,ps]=data.paths[key],sea=kind==='sea'||kind==='explore';
+     const [kind,ps]=data.paths[key];
      const found=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
-     const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
-     lanes.set(key,'<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
-      (found?' data-discovered-route="'+v.id+'"':'')+(r.one_way?' marker-end="url(#oneway-river-arrow)"':'')+' d="'+line(rev?reverse(ps):ps)+'"/>');
+     const parts=root.GameSurveyView?.reaches(root.GameMapSurvey,key,kind,ps,rev)??[[kind,rev?reverse(ps):ps]];
+     lanes.set(key,parts.map(([medium,points],i)=>{
+      const sea=medium==='sea'||medium==='explore';
+      const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
+      return '<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
+       (found?' data-discovered-route="'+v.id+'"':'')+(r.one_way&&i===parts.length-1?' marker-end="url(#oneway-river-arrow)"':'')+' d="'+line(points)+'"/>';
+     }).join(''));
     }
    }
    function crossing(ps){
@@ -317,5 +324,5 @@
    }
   });
  }
- root.GameGIS={register,sample:landmark==='liaobay'?'mainland184-02':focus?'mainland208-10':null};
+ root.GameGIS={register,sample:['liaobay','liaokou','luoyang','peninsula'].includes(landmark)?'mainland184-02':focus?'mainland208-10':null};
 })(globalThis);

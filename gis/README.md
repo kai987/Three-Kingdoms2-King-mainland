@@ -12,6 +12,8 @@
 
 ## 已封存的資料
 
+目前的[分期區界與河海口門](../docs/verification/map-556/README.md)由 5.54 水面和底庫衍生。按開局年月連接 `district_index` 與 `district_shapes` 的 `version`。航線依 `lane_media.section` 和 `part` 還原順序，`media` 是所在水面，`access` 是原通行類型。切換勢力只改擁有者，勿反寫城界或原始地理。
+
 - 4.10 的 D2-2 區域有 29 幅 [Copernicus GLO-30](https://copernicus-dem-30m.s3.amazonaws.com/readme.html) 地表模型。[原始說明](../docs/verification/map-410/README.md)記載的海上缺幅照原狀保留。
 - 4.26 和 5.07 共 2,856 幅 [Terrarium](https://registry.opendata.aws/terrain-tiles/) 瓦片，保留原始層級 8 與 6。全域概覽取資料範圍東經 60 至 144 度、南緯 10 度至北緯 60 度。這些來源的取樣解析度與遊戲繪製時的每單位 16 像素分開記錄。
 - 兩種比例尺的 [Natural Earth](https://www.naturalearthdata.com/downloads/) 陸地、湖泊、水系共 6 包。[HydroRIVERS 1.0](https://www.hydrosheds.org/products/hydrorivers) 亞洲、西伯利亞、歐洲、大洋洲 4 包。[GRWL](https://zenodo.org/records/1297434) 現代河寬與 [RESOLVE 2017](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017) 生態區各 1 包。來源說明見 [4.22](../docs/verification/map-422/README.md) 和 [5.48](../docs/verification/map-548/README.md)。

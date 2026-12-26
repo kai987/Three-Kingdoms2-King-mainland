@@ -466,19 +466,24 @@
 
  // Build the dated atlas once, even for the mainland campaign. Use the
  // same neighbouring districts when joining fragments and smoothing coasts.
- function campaignAtlas(grid,lookup,extent,records,ids,chart,rim){
+ function campaignAtlas(grid,lookup,extent,records,ids,chart,rim,atlas,epoch){
   const regional=globalThis.GameMapGeography.cities;
   const sites=ids.map(id=>[id,...(records[id]?.[0]??extent.fromBase(regional[id]))]);
-  const survey=sites.map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
-  const zones=partition(grid,survey,surveyHints(grid,survey));
-  joinFragments(grid,zones,survey);
   for(const id of Object.keys(chart.districts))sites.push([id,...records[id][0]]);
   if(rim)for(const id of Object.keys(rim.runs))sites.push([id,...extent.project(...rim.sites[id])]);
+  const index=new Map(sites.map(([id],i)=>[id,i]));
+  const shared=atlas&&globalThis.GameSurveyView?.districts(atlas,epoch,[...index.keys()]);
+  if(shared){
+   const provinces=sites.map(([id])=>globalThis.GameMapAdministration?.provinces[id]??id);
+   return {mesh:{...shared,provinces,provincePath:provinceLines(shared.edges,provinces)},index,sites};
+  }
+  const survey=sites.slice(0,ids.length).map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
+  const zones=partition(grid,survey,surveyHints(grid,survey));
+  joinFragments(grid,zones,survey);
   // Dated GIS contours belong to the display atlas. The undated route
   // compiler continues to use the frozen road and coast survey.
   const boundaries=globalThis.GameMapAdministration?.survey;
-  const mesh=worldDistricts(sites,{grid,zones},lookup,boundaries?.frontier??chart.districts,ids.length,boundaries);
-  const index=new Map(sites.map(([id],i)=>[id,i]));
+  const mesh=worldDistricts(sites,{grid,zones},lookup(),boundaries?.frontier??chart.districts,ids.length,boundaries);
   return {mesh,index,sites};
  }
 
@@ -544,27 +549,31 @@
    meshes.set(key,entry);
    return entry;
   }
-  let grid,lookup,projection,chart,rim,admin,gis;
+  let grid,lookup,projection,chart,rim,admin,gis,atlas;
   return (sites,world)=>{
    const extent=world.projection==='eqc'&&globalThis.GameMapExtent;
    grid??=unpack(relief);
    if(!extent&&(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step))return null;
    if(projection!==globalThis.GameMapExtent||chart!==globalThis.GameWorldChart||rim!==globalThis.GameRimDistricts||
-      admin!==globalThis.GameMapAdministration||gis!==globalThis.GameGISData){
+      admin!==globalThis.GameMapAdministration||gis!==globalThis.GameGISData||atlas!==globalThis.GameMapSurvey){
     meshes.clear();lookup=null;projection=globalThis.GameMapExtent;chart=globalThis.GameWorldChart;
-    rim=globalThis.GameRimDistricts;admin=globalThis.GameMapAdministration;gis=globalThis.GameGISData;
+    rim=globalThis.GameRimDistricts;admin=globalThis.GameMapAdministration;gis=globalThis.GameGISData;atlas=globalThis.GameMapSurvey;
    }
    const epoch=globalThis.GameMapRegistration?.epoch;
    const records=globalThis.GameGIS&&gis?.dates[epoch]?.sites;
-   // Survey coordinates are immutable within an opening. New mainland
-   // seats invalidate the partition. Visibility and ownership do not.
+   // A visible subset still uses the complete dated mosaic. Only unknown
+   // seats (custom catalogs) require a new terrain partition.
    if(records&&chart?.districts){
     const ids=sites.map(([id])=>id);
-    const core=ids.filter(id=>!chart.districts[id]&&!rim?.runs[id]);
-    const key=JSON.stringify([epoch,core]);
+    const edition=atlas?.dates[epoch];
+    const registered=edition&&ids.every(id=>Object.hasOwn(edition,id));
+    const coreIds=keys=>keys.filter(id=>!chart.districts[id]&&!rim?.runs[id]);
+    const custom=registered?null:coreIds(ids);
+    const key=registered?epoch:JSON.stringify([epoch,custom]);
     const entry=cached(key,()=>{
-     lookup??=worldLookup(grid,projection);
-     return campaignAtlas(grid,lookup,projection,records,core,chart,rim);
+     const core=custom??coreIds(Object.keys(edition));
+     const legacyLookup=()=>lookup??=worldLookup(grid,projection);
+     return campaignAtlas(grid,legacyLookup,projection,records,core,chart,rim,atlas,epoch);
     });
     return campaignView(entry,ids,projection,extent);
    }
