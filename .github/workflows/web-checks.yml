@@ -253,8 +253,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}
     strategy:
-      # Leave room for eight browsers, three replays, source checks and WASM.
-      max-parallel: 7
+      # Leave room for ten browsers, two replays, source checks and WASM.
+      max-parallel: 6
       fail-fast: false
       matrix:
         # Queue the four long shards per backend before their two smaller jobs.
@@ -329,7 +329,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       # Full runs reserve browser slots. The smaller experiment can fit all eight fragments.
-      max-parallel: ${{ needs.scope.outputs.independent == 'true' && 8 || 3 }}
+      max-parallel: ${{ needs.scope.outputs.independent == 'true' && 8 || 2 }}
       fail-fast: false
       matrix:
         include:
@@ -642,7 +642,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [desktop-chromium, touch-chromium]
-        shard: ${{ fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4]' || '[1,2,3]') }}
+        shard: ${{ fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4,5]' || '[1,2,3]') }}
     env:
       TK2_TEST_PLAN: build/ci/test-plan.json
     steps:

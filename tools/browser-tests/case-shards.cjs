@@ -3,7 +3,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {OPENING_CASES}=require('./scope.cjs');
-const PROJECTS=Object.freeze(['desktop-chromium','touch-chromium']),COUNT=4;
+const PROJECTS=Object.freeze(['desktop-chromium','touch-chromium']),COUNT=5;
 const countFor=selection=>selection.full?COUNT:3;
 // These full-map command sequences must run alone on their runner.
 const serialCases=new Set(['facilities','command-books','order-confirmation-allocation']);

@@ -207,13 +207,13 @@ TK2_TEST_PLAN=build/ci/full-plan.json node tools/browser-tests/node_modules/@pla
   --config tools/browser-tests/playwright.config.mjs --list
 ```
 
-完整模式使用Python／Rust各6分片、6組跨年種子、Rust格式／lint／原生／WASM差分，以及全部現有素材與瀏覽器驗收。全量桌面／觸控各拆4分片，局部各3分片。啟動前驗證各裝置的用例並集無缺漏、無重複。瀏覽器依[全量計時](../tools/browser-tests/full-case-durations.json)或[局部計時](../tools/browser-tests/case-durations.json)中經審查的各用例實測時間，全量先把 facilities、command-books 與 order-confirmation-allocation 集中到每裝置同一個單程序分片，其他三片各用兩個程序，分開 AI 佈陣、攻城、三顧茅廬。其餘用例依預估耗時由長至短，按加入後的分片總耗時除以程序數選片。局部與本機各用一個程序。缺少歷史的新用例使用明列的120秒預估，仍保留在覆蓋中；極小範圍的空分片會明列零用例，不虛構執行。可在GitHub Actions的`Web campaign checks`手動選`force_full`；每天日本時間03:00另跑一次完整回歸，定期／手動驗證不取消main推送的發布CI，也不自動發布網站。
+完整模式使用Python／Rust各6分片、6組跨年種子、Rust格式／lint／原生／WASM差分，以及全部現有素材與瀏覽器驗收。全量桌面／觸控各拆5分片，局部各3分片。啟動前驗證各裝置的用例並集無缺漏、無重複。瀏覽器依[全量計時](../tools/browser-tests/full-case-durations.json)或[局部計時](../tools/browser-tests/case-durations.json)中經審查的各用例實測時間，全量先把 facilities、command-books 與 order-confirmation-allocation 集中到每裝置同一個單程序分片，其他四片各用兩個程序，分開 AI 佈陣、攻城、三顧茅廬。其餘用例依預估耗時由長至短，按加入後的分片總耗時除以程序數選片。局部與本機各用一個程序。缺少歷史的新用例使用明列的120秒預估，仍保留在覆蓋中；極小範圍的空分片會明列零用例，不虛構執行。可在GitHub Actions的`Web campaign checks`手動選`force_full`；每天日本時間03:00另跑一次完整回歸，定期／手動驗證不取消main推送的發布CI，也不自動發布網站。
 
-[`verify-shards.mjs`](../tools/browser-tests/verify-shards.mjs)以真正的固定版Playwright執行`--list`，核對時間分配後的每片與完整所選用例。CI使用[`run-shard.mjs`](../tools/browser-tests/run-shard.mjs)執行相同分片，不能再同時套用Playwright的`--shard`二次篩選。每片的`tk2-browser-case-timings-v1`報告記錄用例ID、裝置、每次重試狀態與時間，不包含遊戲存檔或私人輸入。最終閘門在所有必要工作成功後，檢查全量八份或局部六份報告都屬於目前commit、每個所選用例每裝置恰好一次，產生可讀摘要與`suggested-case-durations.json`。更新候選只保存在產物，不會自動改選擇器或時間基準；維護者審查後才更新倉庫基準。上述時間是用例累計，不等同安裝、下載與上傳在內的runner總時間。
+[`verify-shards.mjs`](../tools/browser-tests/verify-shards.mjs)以真正的固定版Playwright執行`--list`，核對時間分配後的每片與完整所選用例。CI使用[`run-shard.mjs`](../tools/browser-tests/run-shard.mjs)執行相同分片，不能再同時套用Playwright的`--shard`二次篩選。每片的`tk2-browser-case-timings-v1`報告記錄用例ID、裝置、每次重試狀態與時間，不包含遊戲存檔或私人輸入。最終閘門在所有必要工作成功後，檢查全量十份或局部六份報告都屬於目前commit、每個所選用例每裝置恰好一次，產生可讀摘要與`suggested-case-durations.json`。更新候選只保存在產物，不會自動改選擇器或時間基準；維護者審查後才更新倉庫基準。上述時間是用例累計，不等同安裝、下載與上傳在內的runner總時間。
 
 全量戰役依當次 Python 和 Rust 分片決定檢出範圍。包含網頁建置或 HTTP 伺服器測試的分片保留完整檢出，其他片只省略大型圖資及驗收圖檔。網頁建置與補給介面各自保留完整 game 目錄，素材驗收仍檢出全庫。見[CI 1.1 量測計畫](verification/ci-11/plan.md)。
 
-全量戰役矩陣最多同時啟動7片，跨年回放最多3片，為8個瀏覽器分片預留容量。見[排隊量測](verification/turn-speed-226/queue/plan.md)。每片用 `--workers 2` 按後端的模組耗時再分成兩個獨立行程，同一個測試模組的初始化、所有測試及清理都在同一行程執行。任一行程錯誤、計時紀錄遺漏或交疊皆會失敗。未指定時本機仍循序執行。回放比較耗時時每片取最慢行程，避免把兩個行程同時執行的部分加兩次。見[校準輸入和比較方式](verification/ci-full-226/)。
+全量戰役矩陣最多同時啟動6片，跨年回放最多2片，為10個瀏覽器分片預留容量。見[先前排隊量測](verification/turn-speed-226/queue/plan.md)。每片用 `--workers 2` 按後端的模組耗時再分成兩個獨立行程，同一個測試模組的初始化、所有測試及清理都在同一行程執行。任一行程錯誤、計時紀錄遺漏或交疊皆會失敗。未指定時本機仍循序執行。回放比較耗時時每片取最慢行程，避免把兩個行程同時執行的部分加兩次。見[校準輸入和比較方式](verification/ci-full-226/)。
 
 ## CI發布門檻
 
