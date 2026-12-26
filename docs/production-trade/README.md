@@ -1,6 +1,6 @@
 # 城池生產、互市與商隊運輸設計案
 
-依據 [Map 5.67](../verification/map-567/README.md) 的 [f15212fd](https://github.com/kai987/Three-Kingdoms2-King-mainland/commit/f15212fd4f23ad7cac6bbe4e4f2215805873498f) 與[通過的完整驗證](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51996146984)。本案只供評審。以下「現行」指這個開發版本。所有建議數值均待試玩，沒有改變遊戲或存檔。
+依據 [Map 5.67](../verification/map-567/README.md) 的 [f15212fd](https://github.com/kai987/Three-Kingdoms2-King-mainland/commit/f15212fd4f23ad7cac6bbe4e4f2215805873498f) 與[通過的完整驗證](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51996146984)。以下「現行」指設計時的開發版本。第一、二階段已提供[五職、官牛運單和邊境互市試行](../verification/production-trade/README.md)，以實作說明為準。後續階段仍屬設計。
 
 **先讓已經買得到的牛走完商路。** 同樣缺兩屯牛力，有的城該就近買，有的城該用私牛先耕、有了官牛再換約。待交貨、退貨與改道都能核帳，再將同一流程用於戰馬、船械和地方貨物。[赤壁劇本的八條路線與復算方法](routes-208.md)可供比較。
 

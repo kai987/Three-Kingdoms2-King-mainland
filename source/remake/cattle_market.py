@@ -74,13 +74,22 @@ def demand(game, state, city):
         return 0
     project = state.extension[ag.FIELD]['projects'].get(city.id)
     level = min(3,project['level']+1) if project and project['kind'] in ag.CIVIL else 1
-    return max(0, ag.civil_teams(state,city,level)-ag.oxen(game,state,city)['total'])
+    need = ag.civil_teams(state,city,level)-ag.oxen(game,state,city)['total']
+    if 'freight' in state.extension[ag.FIELD]:
+        from . import cattle_freight as cf
+        bought = state.extension[ag.FIELD].get('market',{}).get('bought',{}).get(city.id,0)
+        need = min(need,cf.MAX_STOCK-bought)-cf.pending(state,city.id)
+    return max(0,need)
 
 
 def offers(game, state, city, *, automatic=False):
     shortage = demand(game,state,city)
     if not shortage or 'travel' not in state.extension:
         return []
+    if 'freight' in state.extension[ag.FIELD]:
+        from . import cattle_routes
+        with ag.reading_duty(game,state):
+            return cattle_routes.offers(game,state,city,shortage,automatic)
     batch = ag.batch_cache(game,state)
     key = ('cattle network',city.owner)
     if key not in batch:
@@ -122,6 +131,9 @@ def settle(game,state,city,quote,amount):
 
 
 def execute(game, state, city, data):
+    if 'freight' in state.extension.get(ag.FIELD,{}):
+        from . import cattle_freight
+        return cattle_freight.execute(game,state,city,data)
     if (set(data) != {'action','city','source','seller','amount','unit'} or type(data['amount']) is not int
             or type(data['unit']) is not int or not isinstance(data['source'],str)
             or not isinstance(data['seller'],str)):
@@ -139,6 +151,14 @@ def procure(game,state,city,budget):
         return False
     need = demand(game,state,city)
     if need and need <= YEARLY:
+        if 'freight' in state.extension[ag.FIELD]:
+            from . import cattle_freight
+            for bid in offers(game,state,city,automatic=True):
+                if bid['total'] <= min(city.gold,budget):
+                    cattle_freight.dispatch(game,state,city,bid)
+                    break
+            # In transit is never usable for this turn's cultivation.
+            return False
         for bid in offers(game,state,city,automatic=True):
             if bid['limit'] >= need and need*bid['unit'] <= budget:
                 settle(game,state,city,bid,need)

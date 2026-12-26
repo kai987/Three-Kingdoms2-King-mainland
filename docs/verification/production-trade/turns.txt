@@ -1,0 +1,12 @@
+jiangxia False 2 0 3 1 0 10 travel
+jiangxia False 3 0 6 1 0 20 travel
+jiangxia False 4 0 6 1 0 20 battle
+jiangxia True 2 0 3 1 0 10 travel
+jiangxia True 3 0 6 1 0 20 travel
+jiangxia True 4 0 6 1 0 20 battle
+liaodong False 2 0 4 1 0 10 travel
+liaodong False 3 2 8 0 1 - delivered
+liaodong False 4 2 8 0 1 - delivered
+liaodong True 2 0 4 1 0 10 travel
+liaodong True 3 2 8 0 1 - delivered
+liaodong True 4 2 8 0 1 - delivered

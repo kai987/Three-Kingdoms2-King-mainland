@@ -1,5 +1,5 @@
 """Player-authorized district orders, one book at most per district and turn."""
-from . import city_development, command_books, domestic, grain_units, logistics
+from . import specialists, city_development, command_books, domestic, grain_units, logistics
 from .errors import GameError
 from .strategy import check, check_keys, hostile, report
 
@@ -190,11 +190,11 @@ def develop(game, state, pool, human):
             continue
         job['last'] = state.turn
         post = domestic.appointments(state,owner)
-        if not command_books.can_spend(state,owner) or not domestic._working(state,owner,post['civil']):
-            continue
-        if post['civil'] in absent:
+        if not command_books.can_spend(state,owner):
             continue
         fields = ('land','industry') if job['mode']=='balanced' else (job['mode'],)
+        workers = domestic._available(state,owner,domestic._owned_ids(state,owner),absent)
+        fields = [f for f in fields if specialists.assigned(post,'farm' if f=='land' else 'trade',workers) is not None]
         order = sorted((metrics[c.id][field],c.id,field) for c in owned.get(owner,()) for field in fields)
         for _,key,field in order:
             city = state.cities[key]

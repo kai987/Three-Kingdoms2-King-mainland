@@ -46,7 +46,12 @@
   if(kind==='strategy'&&payload.action==='buy_oxen'){
    const place=options.cityName?.(payload.source)||payload.source;
    action=choose(locale,'購買耕牛','耕牛の購入')+' · '+(options.translate?.(place,locale)||place)+
-    ' · '+payload.amount+' 屯 · '+payload.unit*payload.amount+' 金';
+    ' · '+payload.amount+' 屯 · '+(payload.unit*payload.amount+(payload.fee||0))+' 金';
+   if(payload.days)action+=' · '+choose(locale,'含運費 ','運賃込み ')+payload.fee+' 金 · '+payload.days+' 日';
+  }
+  if(kind==='strategy'&&payload.action==='open_market'){
+   action=choose(locale,'開市 · 雙方各 60 金、命令書一張','互市の開設・双方各60金と命令書一枚')+
+    ' · '+(options.cityName?.(payload.source)||payload.source);
   }
   if(kind==='epidemic_response'){
    action=payload.action==='care'?choose(locale,'設醫救治','医療救護'):choose(locale,'封城防疫','都市隔離');

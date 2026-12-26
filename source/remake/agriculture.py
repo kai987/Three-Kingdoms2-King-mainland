@@ -139,13 +139,16 @@ def vacate_departures(game, state):
 
 def validate(game, state):
     pool = state.extension[FIELD]
-    if (not isinstance(pool, dict) or set(pool) - {'market'} != {'mode', 'projects', 'policies'}
+    if (not isinstance(pool, dict) or set(pool) - {'market','freight'} != {'mode', 'projects', 'policies'}
             or type(pool['mode']) is not int or not GIS <= pool['mode'] <= OXEN
             or not isinstance(pool['projects'], dict) or not isinstance(pool['policies'], dict)):
         raise ValueError('Agriculture version')
     if 'market' in pool:
         from . import cattle_market
         cattle_market.validate(state, pool['market'])
+    if 'freight' in pool:
+        from . import cattle_freight
+        cattle_freight.validate(game,state,pool['freight'])
     for key, owner in pool['policies'].items():
         if (key not in POLICIES or pool['mode'] < HISTORY or key not in state.cities
                 or game.catalog.data['main_scenario']['group'] == 'if'
@@ -456,9 +459,15 @@ def details(game, state, key, stationed=None):
                               sources=[[game.catalog.map_cities[k]['name'], n]
                                        for k,n in sorted(supply['incoming'].items())],
                               public=min(target, supply['total']), private=private_teams(state, city, level))
+        if own and 'freight' in pool:
+            from . import cattle_freight
+            output['oxen']['pending'] = cattle_freight.pending(state,key)
         if own and target > supply['total']:
             from . import cattle_market
-            output['oxen']['shortage'] = target-supply['total']
+            output['oxen']['shortage'] = cattle_market.demand(game,state,city)
+            if 'freight' in pool and output['oxen']['shortage']:
+                from . import cattle_routes
+                output['oxen']['excluded'] = cattle_routes.excluded(game,state,city)
             output['oxen']['offers'] = [dict(b, name=game.catalog.map_cities[b['source']]['name'])
                                         for b in cattle_market.offers(game,state,city)]
     if story := example(game, state, city):

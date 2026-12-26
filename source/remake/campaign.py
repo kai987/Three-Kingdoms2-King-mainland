@@ -708,6 +708,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         households.configure(self,candidate)
                     if agriculture.FIELD in payload:
                         agriculture.configure(self, candidate, payload[agriculture.FIELD])
+                    if 'cattle_freight' in payload:
+                        from . import cattle_freight
+                        if payload[cattle_freight.FLAG] is not True:
+                            raise GameError('操作参数无效。')
+                        cattle_freight.enable(candidate)
                     if public_granary.FIELD in payload:
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
                     if battle_survey.RULE in payload:
@@ -1203,6 +1208,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         from . import succession
 
         strategy.settle(self, state)
+        if 'freight' in state.extension.get(agriculture.FIELD,{}):
+            from . import cattle_freight
+            cattle_freight.settle(self,state)
         state.completed_ai_turns.append(state.turn)
         self._process_march_supply(state,through_turn=state.turn+1)
         state.day += 10

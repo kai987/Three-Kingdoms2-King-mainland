@@ -140,6 +140,113 @@
    '<option value="'+escape(value)+'" '+(value===selected?'selected':'')+'>'+escape(label)+'</option>').join('')+'</select>';
  const number=(key,value,max)=>'<input type="number" name="'+key+'" min="0" max="'+max+'" value="'+value+'">';
  const input=(host,key)=>host.querySelector('[name="'+key+'"]').value;
+ const jobs={
+  farm:['農政官','農政官','政75　知25'],trade:['商運官','商運官','知60　政25　魅15'],
+  people:['人事官','人事官','魅60　知25　政15'],recruit:['募兵官','募兵官','武70　魅30'],train:['練兵官','練兵官','統60　武40']
+ };
+ panels.specialists={
+  title:['五職','五職'],
+  render({game,catalog,name,t}){
+   const data=catalog.council.specialists;if(!data)return '';
+   const post=game.extension.domestic.factions[game.player];
+   const person=k=>k==null?t('空缺','空席'):name(k);
+   return '<h3>'+t('兩官分職','担当官の分担')+'</h3><p>'+t('民政官','民政官')+'　'+escape(person(post.civil))+
+    '　'+t('軍備官','軍備官')+'　'+escape(person(post.military))+'</p><p>'+
+    t('未指派或專員離城時由主管兼任。先固定手選者，再由上至下推薦，一人一職。分數只作選人之用。','未指定・不在時は主管が兼任。手動の人選を優先し、上から順に一人一職で推薦します。点数は推薦だけに使います。')+'</p>'+
+    '<div data-office-list>'+Object.entries(jobs).map(([job,[zh,ja,weight]],idx)=>{
+     const selected=data.appointments[job],chief=idx<3?post.civil:post.military;
+     const candidates=data.scores[job].filter(([id])=>id!==post.civil&&id!==post.military);
+     const list=[['',t('主管兼任','主管兼任')+' · '+person(chief)],['auto',t('按序推薦','順に推薦')],...candidates.map(([id,score])=>[id,person(id)+' · '+(score/100).toFixed(2)])];
+     if(selected!=null&&!candidates.some(([k])=>k===selected))list.push([selected,person(selected)+t(' · 暫離','・不在')]);
+     return '<div class="office-row" data-job="'+job+'"><div><b>'+t(zh,ja)+'</b>　'+escape(person(data.current[job]))+'<small>'+weight+'</small></div>'+
+       field(t('任命','任命'),select(job,list,selected??''))+'<button type="button" data-up aria-label="'+t(zh,ja)+t('優先','を優先')+'">↑</button></div>';
+    }).join('')+'</div><p data-suggestion></p>'+button('recommend',t('推薦五職','五職を推薦'))+
+    button('save',t('確認分職','任命する'))+button('clear',t('恢復主管兼任','主管兼任に戻す'));
+  },
+  bind(ctx,host){
+   const data=ctx.catalog.council.specialists;
+   if(!data)return;
+   const post=ctx.game.extension.domestic.factions[ctx.game.player];
+   const rows=()=>Array.from(host.querySelectorAll('[data-job]'));
+   function refresh(){
+    const taken=new Set([post.civil,post.military].map(String)),suggest=[];
+    let duplicate=false;
+    for(const row of rows()){
+     const key=input(host,row.dataset.job);
+     if(key&&key!=='auto'){
+      if(taken.has(key))duplicate=true;
+      taken.add(key);
+     }
+    }
+    for(const row of rows()){
+     const j=row.dataset.job;
+     row.querySelector('[data-up]').disabled=!row.previousElementSibling;
+     if(input(host,j)!=='auto')continue;
+     const best=data.scores[j].find(([id])=>!taken.has(String(id)));
+     if(best)taken.add(String(best[0]));
+     suggest.push(ctx.t(...jobs[j].slice(0,2))+' · '+(best?ctx.name(best[0]):ctx.t('主管兼任','主管兼任')));
+    }
+    host.querySelector('[data-suggestion]').textContent=duplicate?ctx.t('同一專員只能接替一職。','同一人物は一職だけ担当できます。'):suggest.join('　');
+    host.querySelector('[data-order=save]').disabled=duplicate;
+   }
+   for(const row of rows()){
+    row.querySelector('select').onchange=refresh;
+    row.querySelector('[data-up]').onclick=()=>{row.previousElementSibling?.before(row);refresh()};
+   }
+   host.querySelector('[data-order=recommend]').onclick=()=>{
+    for(const r of rows())if(!r.querySelector('select').value)r.querySelector('select').value='auto';
+    refresh();
+   };
+   refresh();
+  },
+  order({catalog},key,host){
+   const priority=Array.from(host.querySelectorAll('[data-job]'),r=>r.dataset.job);
+   const chosen={};
+   for(const j of priority){
+    const value=input(host,j);
+    chosen[j]=key==='clear'||!value?null:value==='auto'?value:catalog.council.specialists.scores[j].find(([k])=>String(k)===value)?.[0]??catalog.council.specialists.appointments[j];
+   }
+   return {action:'specialists',jobs:chosen,priority};
+  }
+ };
+ const delays={
+  ownership:['收貨城易主','受取都市の陥落'],relations:['交戰或斷交','戦争・外交'],storm:['颱風','台風'],
+  closed:['封路或冰封','通行止め・凍結'],passage:['未獲通行許可','通行不許可'],blockade:['封港','港の封鎖'],battle:['交戰','戦闘']
+ };
+ panels.freight={
+  title:['互市','互市'],
+  render({catalog,game,city,id,t}){
+   const f=catalog.council.freight;
+   if(!f)return '<p>'+t('開局「農政試行」選擇官牛供應或商隊運輸。','開始時の農政設定で官牛の供給か商隊輸送を選んでください。')+'</p>';
+   if(!f.enabled)return '<p>'+t('本局仍為即時購牛。切換後新訂單按實際路線計費，到貨才可用。','現在は即時購入です。変更後の注文は経路に応じた運賃が必要で、到着後に使えます。')+'</p>'+button('enable_freight',t('本局啟用商隊運輸','商隊輸送を有効にする'));
+   const markets=f.markets[id]||[],place=k=>escape(city(k));
+   const receipt=r=>'#'+r.id+'　'+place(r.source)+' → '+place(r.target)+'　'+r.amount+t(' 屯',' 屯分');
+   return '<h3>'+place(id)+t(' · 邊境互市','・国境の互市')+'</h3><p>'+
+    t('雙方每方 60 金、命令書一張。經此陸界出貨省 1 金及 1 日。請在收貨城「城池開發」購牛。','双方が各60金と命令書一枚を負担。出荷時の通関が1金・1日減ります。受取都市の「都市の開発」で購入してください。')+'</p>'+
+    (markets.map((m,i)=>'<p>'+place(id)+' ⇄ '+place(m.source)+'　'+(m.open?t('已開市','開設済み'):button('market'+i,t('開設互市','互市を開設')))+'</p>').join('')||t('沒有同時接壤、通路且可通商的鄰城。','接境・通行・外交の条件を満たす都市がありません。'))+
+    '<h3>'+t('官牛運單','官牛の輸送')+'</h3>'+(f.contracts.map(r=>{
+     const next=r.legs[r.step],status=r.reason?t(...delays[r.reason])+' · '+t('待命','待機')+' '+r.wait+t(' 旬',' 旬'):
+      (r.returning?t('返程','帰還中'):t('在途','輸送中'))+' · '+t('尚需約 ','残り約 ')+Math.ceil((r.days-r.elapsed)/10)+t(' 旬',' 旬');
+     const atOrigin=r.returning&&r.node===r.source;
+     const progress=atOrigin?t('已回到產地，待結算','産地に帰着・決済待ち'):
+       status+'　'+place(r.node)+' → '+place(next.city)+' · '+r.elapsed+'/'+r.days+t(' 日',' 日');
+     return '<p>'+receipt(r)+'<br>'+progress+'<br>'+
+       t('貨款託管 ','代金預託 ')+r.unit*r.amount+t(' 金 · 已付運費 ',' 金・支払済運賃 ')+r.paid+'/'+r.fee+' 金'+
+       (r.wait>=2&&!r.returning&&r.buyer===game.player?button('return_cattle',t('折返','引き返す')).replace('data-order','data-ref="'+r.id+'" data-order')+
+        button('extend_cattle',t('延約','延長')).replace('data-order','data-ref="'+r.id+'" data-order'):'')+'</p>';
+    }).join('')||t('沒有在途運單。','輸送中の注文はありません。'))+
+    (f.held?'<p>'+t('保留款，金庫有餘額時入帳 ','預り金・空きができ次第入金 ')+f.held+' 金</p>':'')+
+    '<h3>'+t('近期結清','決済履歴')+'</h3>'+f.history.slice().reverse().map(r=>'<p>'+receipt(r)+' · '+(r.status==='received'?t('已交貨','受取済み'):t('退回','返送'))+' · '+t('運費 ','運賃 ')+r.paid+' 金</p>').join('');
+  },
+  order({catalog,id,t},key,host,el){
+   if(key==='enable_freight')return root.confirm(t('確定在本局持續啟用商隊運輸？','この戦役で商隊輸送を有効にしますか？'))?{action:key}:null;
+   if(key.startsWith('market')){
+    const {source,seller,route}=catalog.council.freight.markets[id][Number(key.slice(6))];
+    return {action:'open_market',source,seller,route};
+   }
+   return {action:key,contract:Number(el.dataset.ref)};
+  }
+ };
  panels.delegate={
   title:['委任','委任'],
   render({game,t,name}){

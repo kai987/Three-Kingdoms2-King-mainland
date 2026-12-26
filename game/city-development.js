@@ -51,13 +51,28 @@
   return '<p class="small" data-cattle>'+t('官牛可供','官牛の供給力')+' '+o.total+t(' 屯（本地 ',' 屯（地元 ')+o.local+
    (o.purchased?' · '+t('購得 ','購入分 ')+o.purchased:'')+
    (neighbors?' · '+t('鄰城調入 ','隣接都市から ')+neighbors:'')+'）'+
+   (o.pending?'<br>'+t('在途 ','輸送中 ')+o.pending+t(' 屯 · 抵達後才計入官牛',' 屯分・到着後に加算'):'')+
    (region?'<br>'+t(...region):'')+'</p>';
  }
  function market(o,view,locale,translate){
   if(!o?.shortage)return '';
   const t=(a,b)=>choose(locale,a,b);
   const need=t('缺官牛 ','官牛の不足 ')+o.shortage+t(' 屯',' 屯分');
-  if(!o.offers?.length)return '<p class="small">'+need+t(' · 暫無可通商的產牛地，可選私牛。',' · 取引可能な産地がありません。私牛も選べます。')+'</p>';
+  const labels={land:t('陸路','陸路'),river:t('內河','河川'),sea:t('海路','海路'),
+   passage:t('未獲通行許可','通行不許可'),storm:t('颱風','台風'),battle:t('交戰','戦闘'),blockade:t('封港','封鎖')};
+  const closed=o.excluded?.length?'<details id="cattle-excluded"><summary>'+t('停用的直達商路','通行できない直行路')+
+   '</summary>'+o.excluded.map(e=>'<p>'+esc(translate(e.name))+' · '+labels[e.mode]+' · '+
+    e.via.map(k=>esc(translate(k))).join('、')+labels[e.reason]+'</p>').join('')+'</details>':'';
+  if(!o.offers?.length)return closed+'<p class="small">'+need+t(' · 暫無可通商的產牛地，可選私牛。',' · 取引可能な産地がありません。私牛も選べます。')+'</p>';
+  if(o.pending!=null){
+   const amounts=[...new Set(o.offers.map(b=>b.amount))].sort((a,b)=>b-a);
+   return '<details id="cattle-market"><summary>'+t('商隊購牛','商隊で購入')+' · '+need+'</summary>'+
+    '<label class="field">'+t('購買數量','購入量')+'<select id="cattle-amount">'+amounts.map(n=>'<option value="'+n+'">'+n+' 屯</option>').join('')+'</select></label>'+
+    '<label class="field">'+t('排序','並べ替え')+'<select id="cattle-sort"><option value="cheap">'+t('最低到岸價','総額が安い順')+'</option><option value="fast">'+t('最早到貨','到着が早い順')+'</option></select></label>'+
+    '<label class="field">'+t('產地及運期','産地と日数')+'<select id="cattle-source"></select></label>'+
+    '<div id="cattle-route"></div><p id="cattle-cost" role="status"></p>'+
+    '<button type="button" id="cattle-buy">'+t('確認發運 · 命令書 1 張','輸送を発注・命令書 1 枚')+'</button></details>'+closed;
+  }
   const options=o.offers.map((b,i)=>{
    const realm=view.catalog.factions?.find(f=>f.id===b.seller);
    const name=realm?.display_name||realm?.name||b.seller;
@@ -167,26 +182,49 @@
    };
    if(options.length&&o?.offers?.length){
     const source=query('#cattle-source'),amount=query('#cattle-amount'),buy=query('#cattle-buy');
-    const chosen=()=>o.offers[Number(source.value)];
+    const chosen=()=>o.offers[Number(source.value)],sort=query('#cattle-sort');
+    if(sort){
+     const refresh=()=>{
+      const rows=o.offers.map((b,i)=>[b,i]).filter(([b])=>b.amount===Number(amount.value));
+      if(sort.value==='fast')rows.sort(([a],[b])=>a.days-b.days||a.total-b.total);
+      source.innerHTML=rows.map(([b,i])=>'<option value="'+i+'">'+esc(i18n.t(b.name))+' · '+b.total+' 金 · '+b.days+' 日 · '+b.turns+' 旬</option>').join('');
+      update();
+     };
+     sort.onchange=amount.onchange=refresh;source.onchange=update;
+     refresh();
+    }
     function update(){
-     const cost=Number(amount.value)*chosen().unit;
+     const b=chosen(),cost=b.total??(Number(amount.value)*b.unit);
+     if(sort){
+      const mode={land:text('陸','陸'),river:text('內河','河川'),sea:text('海','海')};
+      const realm=v.catalog.factions?.find(f=>f.id===b.seller);
+      const terms=b.terms==='commerce'?text('通商約','通商協定'):b.terms==='friendly'?text('友好','友好'):text('一般','通常');
+      query('#cattle-route').textContent=i18n.t(realm?.display_name||realm?.name||b.seller)+' · '+terms+' · '+b.unit+text(' 金／屯 · 可售 ',' 金／屯分・販売可能 ')+b.stock+text(' 屯　',' 屯分　')+i18n.t(b.name)+
+       b.legs.map(e=>' → '+i18n.t(cityName(e.city))+'（'+mode[e.mode]+' '+e.until+' 日）').join('')+
+       (b.market?text(' · 互市減免',' · 互市割引'):'')+
+       text('　貨款 ','　代金 ')+b.unit*b.amount+text(' 金 ＋ 運費 ',' 金 ＋ 運賃 ')+b.fee+' 金 ＝ '+cost+' 金'+
+       text('。預計第','。到着予定は第')+b.turns+text('旬末，遇阻順延。運單見軍議 → 互市。','旬末。通行止めで延期。軍議の互市で確認できます。');
+     }
      const books=root.GameCommandBooks?.can(v,'strategy');
      query('#cattle-cost').textContent='　'+text('現金 ','所持金 ')+cash+
       (cost>cash?text(' · 資金不足',' · 資金不足'):!books?text(' · 命令書不足',' · 命令書不足'):'');
      buy.disabled=pending||cost>cash||!books;
     }
-    source.onchange=()=>{
+    if(!sort){
+     source.onchange=()=>{
      const b=chosen();
      amount.innerHTML=Array.from({length:b.limit},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' 屯 · '+(i+1)*b.unit+' 金</option>').join('');
      amount.value=String(Math.min(b.limit,Math.max(1,Math.floor(cash/b.unit))));
      update();
     };
     source.onchange();amount.onchange=update;
+    }
     buy.onclick=async()=>{
      if(!valid(token)||getView().revision!==v.revision||pending||isBusy()||isPreview()||buy.disabled)return;
      const {source,seller,unit}=chosen();
      pending=true;buy.disabled=true;
-     try{await command('strategy',{action:'buy_oxen',city:token.city,source,seller,unit,amount:Number(amount.value)});}
+     try{await command('strategy',{action:'buy_oxen',city:token.city,source,seller,unit,amount:Number(amount.value),
+       ...(sort?{fee:chosen().fee,days:chosen().days,path:chosen().legs.map(e=>e.route)}:{})});}
      finally{pending=false;if(valid(token))render();}
     };
    }

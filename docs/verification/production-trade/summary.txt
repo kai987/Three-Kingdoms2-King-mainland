@@ -1,0 +1,7 @@
+complete 60 turns 3 paired_steps 180
+maximum_abs_percent_gold_grain_soldiers 0.0 0.0 0.0
+max_extra_empty_city_turn_percentage_points 0
+end_year_sold_teams_control_trial 0 0
+review 0
+median ms 952.0 947.5 delta_percent -0.473 pass
+p95 ms 1684 1715 delta_percent 1.841 pass

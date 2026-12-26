@@ -64,8 +64,9 @@ def view(game, state, routes, graph):
                                                   hostile=hostile(state, state.player, owner),
                                                   **({'weather':naval_battle.conditions(state,route,home,target)}
                                                      if battle_survey.enabled(state) else {})))
-    from . import households
-    return dict(**({'families': households.view(game,state)} if households.FIELD in state.extension else {}),
+    from . import households, specialists, cattle_freight
+    freight = cattle_freight.view(game,state)
+    return dict(specialists=specialists.view(game,state),freight=freight,**({'families': households.view(game,state)} if households.FIELD in state.extension else {}),
                 ports=ports, hulls={k:list(v) for k,v in HULLS.items()},
                 joint=strategy_alliance.opportunities(game,state,routes,graph),
                 economy=strategy_economy.view(game,state,routes,graph), **strategy_history.overview(game,state))
@@ -140,9 +141,22 @@ def execute(game, state, data):
     if data.get('action') in ('family_enable','marry'):
         from . import households
         return households.order(game,state,home,data)
+    if data.get('action') == 'specialists':
+        from . import specialists
+        return specialists.order(game,state,home,data)
     if data.get('action') == 'delegate':
         from . import strategy_districts
         return strategy_districts.delegate(game,state,home,data)
+    if data.get('action') == 'open_market':
+        from . import cattle_freight
+        return cattle_freight.open_market(game,state,home,data)
+    if data.get('action') in ('return_cattle','extend_cattle'):
+        from . import cattle_freight
+        return cattle_freight.respond(game,state,home,data)
+    if data.get('action') == 'enable_freight':
+        from . import cattle_freight
+        check_keys(data)
+        return cattle_freight.enable(state)
     if data.get('action') == 'buy_oxen':
         from . import cattle_market
         return cattle_market.execute(game,state,home,data)
