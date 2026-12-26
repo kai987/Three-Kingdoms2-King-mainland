@@ -481,6 +481,28 @@ class SouthernCourt(TestCase):
     def chapter(self, date):
         return CampaignSession([ROOT/'game/data/campaigns'/(date+'.json')], record_journal=False)
 
+    def test_changing_a_returned_preview_does_not_edit_the_next_opening(self):
+        s=self.chapter('184-02')
+        preview=s._scenario_previews()[0]['steppe']
+        preview['posts']['world-xiongnu-chief'][1]=0
+        preview['note'].clear()
+        next_preview=s._scenario_previews()[0]['steppe']
+        self.assertEqual(next_preview['posts']['world-xiongnu-chief'],['xihe',1200])
+        self.assertEqual(len(next_preview['note']),2)
+
+    def test_council_previews_the_opening_camp_before_the_court_visit(self):
+        from remake import strategy_history
+        for date,seat in [('184-02','xihe'),('208-10','shangjun'),('227-02',None)]:
+            s=self.chapter(date)
+            s.command('new',dict(faction='south_xiongnu' if seat else 'wei',seed=2026,full_world=True),0)
+            saved=s.export_save(compact=True)
+            chapters=strategy_history.overview(s.game,s.game.state)['chapters']
+            rows={r['kind']:r['seats'][0] for r in chapters if r['kind'].startswith('historical_arc_south')}
+            expected={f'historical_arc_{key}':[seat,'south_xiongnu',True]
+                      for key in ('southrevolt','southescort','southcourt')} if seat else {}
+            self.assertEqual(rows,expected)
+            self.assertEqual(s.export_save(compact=True),saved)
+
     def test_camp_clerks_keep_their_identity_when_control_changes(self):
         from remake import civil_staff, local_staff
         s=self.chapter('208-10')

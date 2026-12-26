@@ -223,7 +223,11 @@ class Council(unittest.TestCase):
         with patch.object(self.game,'_known_routes',wraps=self.game._known_routes) as roads:
             data=self.overview()
             self.assertEqual(roads.call_count,1)
-        self.assertEqual(len(data['chapters']),58)
+        chapters={item['kind'] for item in data['chapters']}
+        self.assertEqual(len(data['chapters']),59)
+        self.assertIn('historical_arc_xiyu', chapters)
+        self.assertTrue(chapters.isdisjoint({'historical_arc_'+key for key in
+                                          ('southrevolt','southescort','southcourt','pallava')}))
         self.assertEqual(self.game.export_save(),save)
         kind='historical_arc_scarves'
         self.game.command('history_choice',dict(kind=kind,branch='diverge'),self.game.revision)

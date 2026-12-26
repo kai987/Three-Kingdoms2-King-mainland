@@ -18,11 +18,12 @@ def overview(game,state):
     due = {s.kind:s for s in arc._due(game,state)}
     tasks = state.extension.get('strategy_council',{}).get('tasks',{})
     for story in sorted(STORIES.values(),key=lambda s:s.start):
-        if story.key=='pallava':
-            if 'vijayapuri' not in state.cities:
-                continue
-            story = arc.opening_story(story,game.catalog)
-        s = due.get(story.kind,story)
+        if story.key == 'pallava' and 'vijayapuri' not in state.cities:
+            continue
+        if story.key in arc.SOUTH and 'south_xiongnu' not in game.catalog.factions:
+            continue
+        # Preview the same dated seat used by the event, even before it is due.
+        s = due.get(story.kind) or arc.opening_story(story, game.catalog)
         parent = arc.PARENTS.get(s.key)
         parents_ok = arc._parent_ok(s,receipts,choices,game.catalog)
         phase = choices.get(s.kind)

@@ -33,7 +33,7 @@ def opening(data):
         if not city or (chief != QIANGQU and chief not in free):
             return None
         group = [chief, QUBEI] + [p for p in (YUFULUO, HUCHUQUAN, LIUBAO) if p in free and p != chief]
-        posts = {p: (city, n) for p,n in zip(group,(1200,650,550,400))}
+        posts = {p: [city, n] for p,n in zip(group,(1200,650,550,400))}
         captain = {QIANGQU:'羌渠', YUFULUO:'於夫羅', HUCHUQUAN:'呼廚泉'}[chief]
         faction = dict(id=FACTION, name='南匈奴', captain=captain, city=city, world_realm=True,
                        standard=['匈',0,1], color='#963d69', initial_officers=len(group), ruler_person_id=chief)
@@ -45,15 +45,15 @@ def opening(data):
         faction, stocks = None, None
         posts = {}
         if date < 22901:
-            posts[QUBEI] = ('taiyuan',0)
+            posts[QUBEI] = ['taiyuan',0]
         if HUCHUQUAN in free and owners.get('wei') == 'wei':
-            posts[HUCHUQUAN] = ('wei',0)
+            posts[HUCHUQUAN] = ['wei',0]
         if LIUBAO in free:
-            posts[LIUBAO] = ('taiyuan',0)
+            posts[LIUBAO] = ['taiyuan',0]
         if not posts:
             return None
     return dict(faction=faction, stocks=stocks, posts=posts, added=len(PEOPLE.keys() & posts.keys()),
-                note=CAMP if faction else FIVE)
+                note=list(CAMP if faction else FIVE))
 
 
 def configure(data):

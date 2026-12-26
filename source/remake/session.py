@@ -360,7 +360,7 @@ class CampaignSession:
         # summaries. No references escape an encoded reply.
         if encoding():
             return self._opening_previews
-        return [dict(row,
+        return [dict(row, **({'steppe': deepcopy(row['steppe'])} if 'steppe' in row else {}),
             map_names=dict(row['map_names']),
             initial_owners=dict(row['initial_owners']),
             active_cities=list(row['active_cities']),

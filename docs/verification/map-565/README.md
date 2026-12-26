@@ -25,3 +25,9 @@
 [首次檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51963881903)在 native-rules 缺少行軍 Worker 引入的 march-abi.js，連帶阻斷長期重播。補齊檢出後，在獨立目錄只複製該工作的 sparse-checkout 清單，取消外部 PYTHONPATH，再執行 `node tests/march_wasm_parity.cjs`。29,045 個向量一致。按重播工作的清單執行 `python3 -B tools/campaign-soak/run.py --backends python --seeds 3 --turns 1 --output build/soak.json`，三個劇本均可啟動。全長跨年對照仍由 CI 執行。
 
 行軍接入修正後，原生規則檢查通過。另執行 `python3 tools/officer-placement/audit_campaign_stats.py` 及 `python3 tools/scenario-history/ruler_audit.py --write` 刷新存檔及日文文案的驗證摘要。兩份報告只變動 29 筆 opening_save_sha256 與 1 筆 japanese_sha256。該兩份舊版報告的統計範圍為 29 個基本及擴展劇本，另含補充劇本的全域表仍為 30 個開局。
+
+[第一輪完整規則與瀏覽器檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51964792577)查出南庭預覽的資料型別、軍議章節和原有固定數量的測試未符合新內容。南庭的派駐表與說明改為 JSON 陣列，非序列化呼叫傳回副本。軍議與實際史事共用營地位置，無南匈奴的開局不顯示專屬章節。
+
+- Python 和 Rust 分別以 `MARCH_CORE_BACKEND` 選擇，執行 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_rim test_remake_coastal_passage test_remake_jin_opening test_remake_island_weather`，各 27 項通過。200 年核對去卑在冊，249 年核對不在冊。279 年同時保留原有 213 地核對，另核對 14 處邊地、州胡與 3 處印度據點，共 231 處。
+- `test_remake_strategy.Council.test_history_preview_and_consequences` 和 `test_remake_world_campaign.SouthernCourt` 核對預覽、存檔、史實與分歧。另用 `test_remake_web_build.WebReleaseArtifact.test_python_paths_and_previews` 比對網頁打包前後 30 個開局的全部欄位。
+- 實際建置網站後，Playwright 執行 `published event backdrops decode`，桌面、觸控各驗證 206 幅事件圖，含 63 幅歷史分歧圖。逐圖解碼，尺寸均為 2172 × 724。
