@@ -10,7 +10,7 @@ from heapq import heappop, heappush
 import json
 from pathlib import Path
 
-from . import battle_survey, troop_types, regional_hazards, historical_disasters
+from . import battle_command, battle_survey, troop_types, regional_hazards, historical_disasters
 from .errors import GameError
 from .officers import MAX_BATTLE_PARTICIPANTS, OFFICER_TROOP_CAP
 
@@ -666,7 +666,21 @@ def view(game, state, battle):
                             for tid, reasons in reasons_by_tactic.items()},
             attack_reasons=attack_reasons, duel_reasons=duel_reasons, tactic_reasons=reasons_by_tactic,
             tactic_previews=previews)
+    encounter = battle['extended'].get('siege')
+    command = {}
+    if encounter:
+        from .siege import contact_panels
+        for ident, panel in contact_panels(state, battle, encounter).items():
+            command[str(ident)] = dict(leadership=panel.leadership, power=panel.power, counter=panel.counter)
+            if encounter['fort'] == ident and any(u['id'] == ident for u in battle['defenders']):
+                command[str(ident)].update(governor=battle_command.governor(state, battle['target']),
+                                           resistance=2 * panel.counter - battle_command.BASE)
+    else:
+        units = battle['attackers'] + battle['defenders']
+        command = {str(i): dict(leadership=p.leadership, power=p.power)
+                   for i, p in battle_command.panels(state, battle, units).items()}
     return dict(schema=VIEW_SCHEMA, battle_id=battle['id'], round=battle['round'], map_id=row['map_id'],
+        command_panels=command,
         grid=dict(columns=COLUMNS, rows=ROWS, tile_size=TILE_SIZE), side=row['side'],
         camp=dict(zip(('x','y'),_field(battle)['camp'])), facilities=[dict(service) for service in _field(battle).get('services',())],
         maximum_troops=OFFICER_TROOP_CAP, deployment=deepcopy(battle['extended'].get('deployment')),placement=placement,

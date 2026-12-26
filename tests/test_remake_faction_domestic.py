@@ -262,19 +262,19 @@ class FactionDomesticTests(unittest.TestCase):
         civil = domestic.appointments(state, 'shu')['civil']
         military = domestic.appointments(state, 'shu')['military']
         self.assertEqual((civil, military), (439, 146))
-        self.assertEqual(state.extension['treasury']['cities']['xiangyang']['governor'], civil)
+        self.assertEqual(state.extension['treasury']['cities']['xiangyang']['governor'], military)
         game.command('transfer', dict(source='xiangyang', target='nanjun', officers=[civil, military],
                                      route_mode='land'), game.revision)
         state = game.state
         self.assertEqual(domestic.appointments(state, 'shu')['civil'], 999)
         self.assertEqual(domestic.appointments(state, 'shu')['military'], 255)
-        self.assertEqual(state.extension['treasury']['cities']['xiangyang']['governor'], 999)
+        self.assertEqual(state.extension['treasury']['cities']['xiangyang']['governor'], 951)
         game._complete_turn(state)
         game.command('arrivals', {}, game.revision)
         state = game.state
         self.assertEqual(domestic.appointments(state, 'shu')['civil'], civil)
         self.assertEqual(domestic.appointments(state, 'shu')['military'], military)
-        self.assertEqual(state.extension['treasury']['cities']['nanjun']['governor'], civil)
+        self.assertEqual(state.extension['treasury']['cities']['nanjun']['governor'], military)
         self.assertEqual(state.rng.draws, 0)
 
     def test_restore_former_rules_preserves_player_choices_and_recalculates_automatic_posts(self):
@@ -291,7 +291,7 @@ class FactionDomesticTests(unittest.TestCase):
         restored.load_save(old, 0)
         post = domestic.appointments(restored.state, 'shu')
         self.assertEqual((post['civil'], post['military'], post['manual_offices']), (999, 146, ['civil']))
-        self.assertEqual(restored.state.extension['treasury']['cities']['xiangyang']['governor'], 439)
+        self.assertEqual(restored.state.extension['treasury']['cities']['xiangyang']['governor'], 146)
         saved = restored.export_save()
         for key in ('rng', 'soldiers', 'cities', 'officers'):
             self.assertEqual(saved['state'][key], state[key], key)

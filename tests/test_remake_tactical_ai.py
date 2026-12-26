@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'source'))
+from remake.battle_command import Panel
 from remake.campaign import Campaign, SeedRng
 from remake.campaign_expansion import TACTICS
 from remake.difficulty import get_settings
@@ -97,7 +98,9 @@ class TacticalAiTests(unittest.TestCase):
                         with patch.object(SeedRng,'next',return_value=spread):
                             amount=game._damage(state,a,t)
                         actual.append(max(1,amount//2) if guard else amount)
-                    self.assertEqual(expected_attack(b,a,t,game.catalog.data['rules']['battle_damage_percent']),sum(actual)/21)
+                    # The controlled matchup is Guan Yu (96) vs Xiahou Dun (89).
+                    self.assertEqual(expected_attack(b,a,t,game.catalog.data['rules']['battle_damage_percent'],
+                                                     command=(Panel(96), Panel(89))),sum(actual)/21)
 
     def test_every_tactic_is_a_legal_scored_candidate_on_its_terrain(self):
         found=set()

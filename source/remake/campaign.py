@@ -15,7 +15,7 @@ import re
 from threading import RLock
 from types import SimpleNamespace
 
-from . import seismic_field
+from . import battle_command, seismic_field
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
@@ -1017,11 +1017,14 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         if 'altitude' in state.extension.get('travel',{}):
             from .plateau_march import impairment
             effective = effective*(100-impairment(state,attacker['id']))//100
-        base = effective * (attacker['martial'] + 40) * self.catalog.data['rules']['battle_damage_percent'] * spread
-        amount=max(1,base//((defender['martial']+80)*10000))
+        base = effective * 3 * self.catalog.data['rules']['battle_damage_percent'] * spread
+        amount = max(1, base // 40000)
         support=(state.battle or {}).get('extended',{}).get('support',{}).get(str(attacker['id']),{})
         factor=max(80,min(110,100+(support.get('morale',70)-70)//3))
-        return min(defender['troops'],max(1,amount*factor*support.get('garrison_spirit',100)//10000))
+        trained = max(1, amount * factor * support.get('garrison_spirit', 100) // 10000)
+        panels = battle_command.panels(state, state.battle, (attacker, defender))
+        command = panels[attacker['id']], panels[defender['id']]
+        return min(defender['troops'], max(1, battle_command.losses(trained, command)))
 
     def _attack(self, state, payload):
         return self._expanded_attack(state, payload)
@@ -1379,8 +1382,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     own,_=self._player_sides(candidate)
                     tactical['side']=own
                     if own=='defenders':tactical['passed']['attackers']=True
+                legacy_appointments = domestic.migrate_appointments(candidate)
+                reappointed = treasures.migrate_treasury(self, candidate, legacy=legacy_appointments)
                 if upgrades:
-                    treasures.validate(self, candidate)
+                    if not reappointed:
+                        treasures.validate(self, candidate)
                     if candidate.battle:
                         for side in ('attackers', 'defenders'):
                             for unit in candidate.battle[side]:
@@ -1398,8 +1404,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     from . import battle_experience
                     battle_experience.validate_load(candidate.battle)
                 with validating_load(self.catalog.data, candidate):
-                    legacy_appointments = domestic.migrate_appointments(candidate)
-                    if legacy_appointments:
+                    if legacy_appointments and not reappointed:
                         treasures.migrate_auto_governors(self, candidate)
                     self.validate(candidate)
                     road_disasters.validate_loaded(self, candidate)

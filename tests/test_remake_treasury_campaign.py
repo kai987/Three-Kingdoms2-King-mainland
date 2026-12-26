@@ -84,7 +84,7 @@ class TreasuryCampaignTests(unittest.TestCase):
     def test_reward_command_changes_only_paid_gold_loyalty_actions_and_receipt(self):
         game = self.game()
         city = game.state.cities['xiangyang']
-        target = 146
+        target = 439  # Keep the recipient distinct from the new automatic governor (146).
         game.state.officers[target].loyalty = 20
         before = game.to_dict()
         governor = game.state.extension['treasury']['cities'][city.id]['governor']
@@ -342,11 +342,11 @@ class TreasuryCampaignTests(unittest.TestCase):
         game._reconcile_factions(game.state)
         pending = game.state.extension['pending_succession']['shu']
         self.assertEqual(game.state.extension['treasury']['cities'][city.id]['governor_mode'], 'auto')
-        self.assertEqual(game.state.extension['treasury']['cities'][city.id]['governor'], 439)
+        self.assertEqual(game.state.extension['treasury']['cities'][city.id]['governor'], 146)
         self.fails(game, 'reward_officer', city=city.id, officer=146, kind='gold', amount=1)
         choice = pending['candidates'][-1]
         self.cmd(game, 'choose_successor', officer=choice)
-        self.assertEqual(game.state.extension['treasury']['cities'][city.id]['governor'], 439)
+        self.assertEqual(game.state.extension['treasury']['cities'][city.id]['governor'], 146)
         self.assertEqual(game.state.officers[choice].loyalty, 100)
         self.fails(game, 'reward_officer', city=city.id, officer=choice, kind='gold', amount=1)
         game.validate(game.state)

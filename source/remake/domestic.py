@@ -12,7 +12,7 @@ from . import public_granary
 from . import grain_units
 from .city_economy import absent_troops, monthly_income as _income
 from .errors import GameError
-from . import command_books
+from . import battle_command, command_books
 from .officers import OFFICER_TROOP_CAP, parse_officer_ref
 
 SCHEMA = 'tk2-domestic-v2'
@@ -305,7 +305,9 @@ def unit_morale(game, state, ident):
     return morale(state, city.id) if city is not None else 70
 
 
-def on_departure(game, state, ids, city_id):
+def on_departure(game, state, ids, city_id, *, absent=None):
+    from . import treasures
+    treasures.on_departure(game, state, ids, city_id, absent=absent)
     if 'domestic' not in state.extension:
         return
     values = _pool(state)['unit_morale']
@@ -476,7 +478,9 @@ def training_preview(game, state, city_id, *, eligible=None):
     city, row = state.cities[city_id], _pool(state)['cities'][city_id]
     post = appointments(state, city.owner)
     ident = post.get('military')
-    if (ident is None or row['morale'] >= 100 or
+    development = state.extension.get('city_development', {}).get('cities', {}).get(city_id, {})
+    spirit = development.get('garrison_spirit', 100)
+    if (ident is None or (row['morale'] >= 100 and spirit >= 100) or
             not (ident in eligible if eligible is not None else _present(game, state, city, ident))):
         return dict(gain=0, gold=0, grain=0)
     soldiers = _garrison_troops(game, state, city)
@@ -486,8 +490,12 @@ def training_preview(game, state, city_id, *, eligible=None):
     grain = grain_units.amount(units * 2)
     if city.gold - post['policy']['gold_floor'] < units or city.grain - post['policy']['grain_floor'] < grain:
         return dict(gain=0, gold=0, grain=0)
-    gain = min(100 - row['morale'], 2 + state.officers[ident].profile.martial_strength // 25)
-    return dict(gain=gain, gold=units, grain=grain)
+    trainer = state.officers[ident]
+    pace = 2 + (3 * battle_command.rating(trainer) + 2 * trainer.profile.martial_strength) // 125
+    quote = dict(gain=min(100 - row['morale'], pace), gold=units, grain=grain)
+    if spirit < 100:
+        quote['spirit_gain'] = min(100 - spirit, pace)
+    return quote
 
 
 def _allocation_priority(officer):
@@ -1127,10 +1135,12 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
             allocate_garrison(game, state, key, max_added=cap, held=held, eligible=workers)
         if key not in hold_grain and policy['training_enabled']:
             quote = training_preview(game, state, key, eligible=workers)
-            if quote['gain'] and (not strategic or quote['grain'] <= strategic_granary.available(state,city)):
+            if (quote['gain'] or quote.get('spirit_gain')) and (not strategic or quote['grain'] <= strategic_granary.available(state,city)):
                 city.gold -= quote['gold']
                 city.grain -= quote['grain']
                 row['morale'] += quote['gain']
+                if 'spirit_gain' in quote:
+                    state.extension['city_development']['cities'][key]['garrison_spirit'] += quote['spirit_gain']
                 _report(state, city, 'training', **quote, morale=row['morale'])
                 if city.owner == state.player:
                     first_city = first_city or key
@@ -1185,7 +1195,7 @@ def view(game, state):
         if post:
             for field in ('monthly_bonus_preview', 'civil_turn', 'recruit_preview', 'training_preview'):
                 for resource, amount in row[field].items():
-                    post[field][resource] += amount
+                    post[field][resource] = post[field].get(resource, 0) + amount
             for field in ('soldiers', 'officers'):
                 post['allocation_preview'][field] += row['allocation_preview'][field]
     return result
@@ -1266,6 +1276,10 @@ def validate(game, state):
             training={'gain', 'gold', 'grain', 'morale'}, policy={'civil', 'military'},
             personnel={'id', 'method', 'actor', 'chance', 'success', 'gold'},
             hire_staff={'staff_id', 'gold'}, allocation={'soldiers', 'officers'})[row['kind']]
+        if row['kind'] == 'training' and 'spirit_gain' in details:
+            fields.add('spirit_gain')
+            if not _integer(details['spirit_gain'], 1, 6):
+                raise ValueError('Domestic report spirit')
         if set(details) != fields:
             raise ValueError('Domestic report details')
         for field in fields & {'gold', 'grain', 'soldiers'}:
@@ -1277,7 +1291,7 @@ def validate(game, state):
         if row['kind'] == 'personnel' and (details['method'] not in {'recruit_officer', 'persuade_officer'}
                 or not _integer(details['chance'], 0, 95) or type(details['success']) is not bool):
             raise ValueError('Domestic report attempt')
-        if row['kind'] == 'training' and (not _integer(details['gain'], 1, 6)
+        if row['kind'] == 'training' and (not _integer(details['gain'], 0 if 'spirit_gain' in details else 1, 6)
                 or not _integer(details['morale'], details['gain'], 100)):
             raise ValueError('Domestic report morale')
         if row['kind'] == 'allocation' and (not _integer(details['soldiers'], 1, OFFICER_TROOP_CAP * game.catalog.rules.city_officer_capacity)

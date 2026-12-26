@@ -568,7 +568,8 @@ class TravelCampaign:
         if (kind == 'attack' and not (leading_offensive and state.phase == 'ai' and source.owner != state.player)
                 and not command_books.can_depart(state, source.id)):
             raise GameError('本城本旬的9支出陣名額已用完。')
-        if not ids or len(ids) != len(set(ids)) or any(i in self._march_ids(state) for i in ids):
+        absent = self._march_ids(state)
+        if not ids or len(ids) != len(set(ids)) or any(i in absent for i in ids):
             raise GameError('请选择尚未出发且不重复的武将。')
         if kind == 'attack':
             ids = list(select_deployment(source.roster, ids, state.officers))
@@ -632,7 +633,7 @@ class TravelCampaign:
         staging_supply.reserve(state,row,stops)
         if 'domestic' in state.extension:
             from .domestic import on_departure
-            on_departure(self,state,ids,source.id)
+            on_departure(self,state,ids,source.id,absent=absent)
         self._note(state, f'{len(ids)}将从{self.catalog.map_cities[source.id]["name"]}出发，'
                    f'至{self.catalog.map_cities[target.id]["name"]}约{quote["distance_km"]}公里、'
                    f'{winter_travel.quote_days(self,state,quote)}日，'

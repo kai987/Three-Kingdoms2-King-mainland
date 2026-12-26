@@ -1,5 +1,5 @@
 """Optional council orders. Persistent data starts with the first accepted order."""
-from . import naval_battle, battle_survey, command_books, historical_campaigns, public_granary
+from . import battle_command, naval_battle, battle_survey, command_books, historical_campaigns, public_granary
 from .errors import GameError
 
 KEY = 'strategy_council'
@@ -208,7 +208,7 @@ def navy(game, state, pool, routes=None):
             won=naval_battle.resolve(state,pool,routes[f['route']],key,f,guard,strength,defence,
                                      (f['owner'],target.id) in supporting)
         else:
-            won = strength > defence
+            won = battle_command.wins_at_sea(state, f, guard, strength, defence)
             f['hp'] -= 10 if won else 35
             if guard:guard['hp'] -= 35 if won else 10
         if guard:

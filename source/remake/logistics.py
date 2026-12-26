@@ -1128,7 +1128,8 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
         if (order and ids==[order['actor']] and order['status']=='purchased' and order['created']==state.turn
                 and (order['owner'],order['source'],order['target'])==(owner,source.id,target.id)):
             compound_actor=order['actor']
-    eligible = set(_eligible(game,state,source,compound_actor=compound_actor,
+    absent = game._march_ids(state)
+    eligible = set(_eligible(game,state,source,absent=absent,compound_actor=compound_actor,
                              capacity_checks=transshipment_quote is not None))
     if (not isinstance(ids, list) or not ids or len(ids) > 99
             or any(type(i) not in (int, str) for i in ids) or len(ids) != len(set(ids))
@@ -1260,7 +1261,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
     source.grain -= grain
     state.extension['officer_actions'].update({str(i): state.turn for i in ids})
     from . import domestic
-    domestic.on_departure(game, state, ids, source.id)
+    domestic.on_departure(game, state, ids, source.id, absent=absent)
     row = dict(id=pool['next_id'], owner=owner, source=source.id, target=target.id,
         original_target=target.id, officers=list(ids), original_officers=list(ids), cargo=deepcopy(cargo),
         initial_cargo=deepcopy(cargo), morale=domestic.morale(state, source.id), status='outbound',

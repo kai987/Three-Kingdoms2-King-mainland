@@ -16,6 +16,15 @@
         "mainland194-06"
       ]
     },
+    "tests/test_remake_ability_review.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "scenarios",
+        "battle",
+        "save"
+      ]
+    },
     "tests/test_remake_aftershocks.py": {
       "tier": "related",
       "groups": [
@@ -104,6 +113,15 @@
       "tier": "global",
       "groups": [
         "battle"
+      ]
+    },
+    "tests/test_remake_battle_command.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "people",
+        "save"
       ]
     },
     "tests/test_remake_battle_deployment_reference.py": {

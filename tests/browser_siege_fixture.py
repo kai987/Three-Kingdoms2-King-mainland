@@ -17,9 +17,10 @@ from remake.campaign import Campaign, Catalog
 from remake import battle_grid
 
 
-def fixture():
+def fixture(*, survey=False):
     game = Campaign(Catalog(ROOT / 'game/data/campaigns/208-10.json'))
-    game.command('new', dict(faction='wei', seed=2026), game.revision)
+    options = {'battle_rules_version': 536} if survey else {}
+    game.command('new', dict(faction='wei', seed=2026, **options), game.revision)
     state = game.state
     source, target = state.cities['jiujiang'], state.cities['danyang']
     ids = sorted(source.roster.officer_ids,
@@ -52,4 +53,4 @@ def fixture():
 
 
 if __name__ == '__main__':
-    print(json.dumps(fixture(), ensure_ascii=False, separators=(',', ':')))
+    print(json.dumps(fixture(survey='--survey' in sys.argv), ensure_ascii=False, separators=(',', ':')))

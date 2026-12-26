@@ -12,6 +12,8 @@ const MAX_BATTLE_OFFICERS: usize = 40;
 struct Unit {
     troops: i64,
     martial: i64,
+    leadership: Option<i64>,
+    counter: Option<i64>,
     morale: i64,
     spirit: i64,
     guarded: bool,
@@ -47,13 +49,19 @@ struct Request {
 }
 
 fn damage(a: &Unit, troops: i64, b: &Unit, percent: i64) -> f64 {
-    let base = troops * (a.martial + 40) * percent;
-    let denominator = (b.martial + 80) * 10000;
+    // campaign._damage and battle_command: fixed regular band, per-mille
+    // attack/defence and a separate garrison counter, with one rounding.
+    let base = troops * 3 * percent;
+    let denominator = 40000;
     let factor = (100 + (a.morale - 70).div_euclid(3)).clamp(80, 110);
+    let power = |u: &Unit| 1000 + 6 * (u.leadership.unwrap_or(50) - 50);
+    let attack = power(a) * a.counter.unwrap_or(1000);
+    let defence = power(b) * 1000;
     let mut sum = 0;
     for spread in 90..=110 {
         let hit = (base * spread / denominator).max(1);
-        let hit = (hit * factor * a.spirit / 10000).clamp(1, b.troops);
+        let trained = (hit * factor * a.spirit / 10000).max(1);
+        let hit = ((trained * attack + defence / 2) / defence).clamp(1, b.troops);
         sum += if b.guarded { (hit / 2).max(1) } else { hit };
     }
     sum as f64 / 21.
@@ -178,6 +186,8 @@ pub(crate) fn candidates(request: &Value) -> Result<Value> {
         || units.clone().any(|u| {
             !(1..=10000).contains(&u.troops)
                 || !(0..=255).contains(&u.martial)
+                || u.leadership.is_some_and(|v| !(1..=100).contains(&v))
+                || u.counter.is_some_and(|v| !(853..=1150).contains(&v))
                 || !(0..=100).contains(&u.morale)
                 || !(0..=100).contains(&u.spirit)
         })

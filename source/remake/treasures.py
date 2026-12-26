@@ -6,11 +6,12 @@ commands change assets or sample RNG. Views, governors and quotes are pure.
 from copy import deepcopy
 
 from .errors import GameError
-from . import command_books
+from . import battle_command, command_books
 from .officers import parse_officer_ref, ref_sort_key
 from .city_economy import tier_at
 
-SCHEMA = 'tk2-treasury-v1'
+PREVIOUS_SCHEMA = 'tk2-treasury-v1'
+SCHEMA = 'tk2-treasury-v2'
 LIMIT = 100000000
 RULES = dict(city_cap=99, search_gold=20, sell_gold_per_treasure=100,
              reward_gold_max=100, reward_gold_divisor=3000,
@@ -67,11 +68,22 @@ def _fixed_governor(game, state, city, row, away):
     return ident if _present(game, state, city, ident, away=away) else None
 
 
-def _governor(game, state, city, row=None, *, away=None, legacy=False):
+def _posted_away(state, city, away):
+    # Only the besieged city's own residents can retain office while defending.
+    # Keep the full absence set for rewards, work and every other city.
+    battle = getattr(state, 'battle', None)
+    if battle and battle.get('target') == city.id:
+        return away.difference(u['id'] for u in battle['defenders'])
+    return away
+
+
+def _governor(game, state, city, row=None, *, away=None, legacy=False, previous=False):
     if city.owner == 'neutral':
         return None
     if away is None:
         away = game._march_ids(state) | _battle_ids(state)
+    if not (legacy or previous):
+        away = _posted_away(state, city, away)
     fixed = _fixed_governor(game, state, city, row, away)
     if fixed is not None:
         return fixed
@@ -90,8 +102,10 @@ def _governor(game, state, city, row=None, *, away=None, legacy=False):
             if ident == state.extension.get('leaders', {}).get(city.owner):
                 return ident
             rank = p.virtue, p.intellect, person.health
-        else:
+        elif previous:
             rank = p.intellect, p.virtue, person.health
+        else:
+            rank = battle_command.rating(person), p.intellect, p.virtue, person.health
         if score is None or rank > score or (rank == score and ref_sort_key(ident) < ref_sort_key(best)):
             best, score = ident, rank
     return best
@@ -145,12 +159,25 @@ def synchronize(game, state, *, owners=None):
         if key not in cities:
             cities[key] = dict(owner=city.owner, treasure=0, governor=None, governor_mode='auto')
         row = cities[key]
-        fixed = _fixed_governor(game, state, city, row, away)
+        fixed = _fixed_governor(game, state, city, row, _posted_away(state, city, away))
         if row['owner'] != city.owner:
             row['owner'] = city.owner
         if fixed is None:
             row.update(governor=_governor(game, state, city, away=away), governor_mode='auto')
             row.pop(_OPENING_ROSTER, None)
+
+
+def on_departure(game, state, ids, city_id, *, absent=None):
+    """Refresh only a departing incumbent, before the next same-turn action."""
+    post = state.extension.get('treasury', {}).get('cities', {}).get(city_id)
+    if not post or post['governor'] not in ids:
+        return
+    city = state.cities[city_id]
+    # A convoy may still be committing its manifest. Include the new party
+    # explicitly and never mutate the caller's pre-departure absence set.
+    away = (game._march_ids(state) if absent is None else absent) | set(ids) | _battle_ids(state)
+    post.update(governor=_governor(game, state, city, away=away), governor_mode='auto')
+    post.pop(_OPENING_ROSTER, None)
 
 
 def migrate_auto_governors(game, state):
@@ -545,10 +572,20 @@ def view(game, state):
     return result
 
 
-def validate(game, state):
+def migrate_treasury(game, state, *, legacy=False):
+    pool = _pool(state)
+    if pool.get('schema') != PREVIOUS_SCHEMA:
+        return False
+    validate(game, state, previous=True, legacy=legacy)
+    pool['schema'] = SCHEMA
+    synchronize(game, state)
+    return True
+
+
+def validate(game, state, *, previous=False, legacy=False):
     pool = _pool(state)
     owners = set(game.catalog.factions) - {'neutral'}
-    if not isinstance(pool, dict) or set(pool) != _FIELDS or pool['schema'] != SCHEMA:
+    if not isinstance(pool, dict) or set(pool) != _FIELDS or pool['schema'] != (PREVIOUS_SCHEMA if previous else SCHEMA):
         raise ValueError('Treasury schema')
     if not isinstance(pool['cities'], dict) or set(pool['cities']) != set(state.cities):
         raise ValueError('Treasury city domain')
@@ -575,9 +612,10 @@ def validate(game, state):
         if row['governor'] is not None:
             parse_officer_ref(row['governor'], game.catalog.rules)
         if mode == 'auto':
-            if row['governor'] != _governor(game, state, city, away=away):
+            if (row['governor'] != _governor(game, state, city, away=away, previous=previous)
+                    and not (legacy and row['governor'] == _governor(game, state, city, away=away, legacy=True))):
                 raise ValueError('Treasury governor availability')
-        elif _fixed_governor(game, state, city, row, away) is None:
+        elif _fixed_governor(game, state, city, row, away if previous else _posted_away(state, city, away)) is None:
             raise ValueError('Treasury appointed governor')
         if mode == 'historical':
             post = game.catalog.data.get('initial_governors', {}).get(key)

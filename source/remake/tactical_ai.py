@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from .officers import ref_sort_key, experience_tier
-from . import ai_core
+from . import ai_core, battle_command
 
 
 @lru_cache(maxsize=1)
@@ -149,23 +149,25 @@ def legal_tactics(state, battle, actor, target, own, foe, terrain, tactics):
             if not _effect_reason(state, battle, actor, target, own, terrain, tactic)]
 
 
-def expected_attack(battle, actor, target, damage_percent=32):
+def expected_attack(battle, actor, target, damage_percent=32, *, command=battle_command.NEUTRAL_PAIR):
     """Average all 21 ordinary damage spreads without consuming a random draw."""
-    denominator = (target['martial'] + 80) * 10000
-    base = actor['troops'] * (actor['martial'] + 40) * damage_percent
+    # Both regular forces use the reference 80 band, (80+40)/(80+80).
+    denominator = 40000
+    base = actor['troops'] * 3 * damage_percent
     guarded = _support(battle, target)['guard'] > 0
     values = [max(1, base * spread // denominator)
               for spread in range(90, 111)]
     morale = _support(battle, actor).get('morale',70)
     factor = max(80,min(110,100+(morale-70)//3))
     spirit = _support(battle, actor).get('garrison_spirit', 100)
-    values = [min(target['troops'],max(1,value*factor*spirit//10000)) for value in values]
+    values = [min(target['troops'], max(1, battle_command.losses(max(1, value*factor*spirit//10000), command)))
+              for value in values]
     if guarded:
         values = [max(1, value // 2) for value in values]
     return sum(values) / len(values)
 
 
-def expected_contact_exchange(battle, actor, target, damage_percent=32):
+def expected_contact_exchange(battle, actor, target, damage_percent=32, *, command=battle_command.NEUTRAL_PAIR):
     """Score the encounter and its surviving reply, without sampling either.
 
     AI evaluation uses mean outgoing loss, then conservatively rounds the
@@ -174,12 +176,12 @@ def expected_contact_exchange(battle, actor, target, damage_percent=32):
     """
     if _support(battle, actor)['stunned']:
         return 0, 0
-    outgoing = expected_attack(battle, actor, target, damage_percent)
+    outgoing = expected_attack(battle, actor, target, damage_percent, command=command)
     remaining = target['troops'] - int(outgoing)
     if remaining <= 0 or _support(battle, target)['stunned']:
         return outgoing, 0
     replying = dict(target, troops=remaining)
-    return outgoing, expected_attack(battle, replying, actor, damage_percent)
+    return outgoing, expected_attack(battle, replying, actor, damage_percent, command=command[::-1])
 
 
 def _chance(state, actor, target, effect, battle=None):
@@ -377,9 +379,10 @@ def _tactic_value(state, battle, actor, target, own, foe, terrain, tactic, attac
         victims = ordered if modern else ordered[:3 if effect == 'area' else 2 if effect == 'crossbow'
                           else 20 if effect in {'flood', 'inferno'} else 1]
         value = 0
+        burst = battle_command.burst(profile)
         for unit in victims:
             damage = 0 if effect == 'trap' else sum(
-                min(unit['troops'], max(1, profile.intellect * 2 + spread))
+                min(unit['troops'], max(1, burst + spread))
                 for spread in range(31)) / 31
             if effect in {'trap', 'rock'}:
                 health, injury = _support(battle, unit)['health'], max(1, profile.intellect // 4)
@@ -410,10 +413,13 @@ def _rust_candidates(state, battle, friends, enemies, own, damage_percent, game,
                      camp=camp[1] * grid.COLUMNS + camp[0] if own == 'attackers' else None, points=points,
                      contact=points >= grid.ATTACK_COST and not battle['extended'].get('siege'))
 
+    panels = battle_command.panels(state, battle, friends + enemies, grid=grid if board else None)
+
     def unit(person, friend):
         ident = person['id']
         support = _support(battle, person)
         value = dict(troops=person['troops'], martial=person['martial'], morale=support.get('morale', 70),
+                     leadership=panels[ident].leadership, counter=panels[ident].counter,
                      spirit=support.get('garrison_spirit', 100), guarded=bool(support['guard']),
                      stunned=bool(support['stunned']))
         if board:
@@ -469,7 +475,9 @@ def candidates(state, battle, own, foe, terrain, tactics, *, damage_percent=32,
     if rust:
         averages, attacks, _ = _rust_candidates(state, battle, friends, enemies, own, damage_percent, None, None)
     else:
-        averages={(a['id'],t['id']):expected_attack(battle,a,t,damage_percent)
+        panels = battle_command.panels(state, battle, friends + enemies)
+        averages={(a['id'],t['id']):expected_attack(battle,a,t,damage_percent,
+                    command=(panels[a['id']], panels[t['id']]))
                   for first,second in ((friends,enemies),(enemies,friends)) for a in first for t in second}
     attack=lambda a,t:averages[(a['id'],t['id'])]
     rows = []
@@ -567,13 +575,15 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
         averages, attacks, moves = _rust_candidates(state, battle, friends, enemies, own, damage_percent, game, allowed_actors)
     else:
         averages = {}
+        panels = battle_command.panels(state, battle, friends + enemies, grid=grid)
 
     def attack(a, t):
         # Only movement and some tactics need these estimates. Discard them
         # before either unit can move, lose troops or gain a guard.
         pair = a['id'], t['id']
         if not rust and pair not in averages:
-            averages[pair] = expected_attack(battle, a, t, damage_percent)
+            bonus = panels[a['id']], panels[t['id']]
+            averages[pair] = expected_attack(battle, a, t, damage_percent, command=bonus)
         return averages[pair]
 
     rows = []
@@ -590,7 +600,10 @@ def _grid_candidates(state, battle, own, foe, terrain, tactics, *, damage_percen
                 if pair in attacks:
                     rows.append(dict(kind='attack', actor=actor['id'], target=target['id'], tactic=None, score=attacks[pair]))
             elif not grid.attack_reason(battle, actor, target, own):
-                damage, reply = expected_contact_exchange(battle, actor, target, damage_percent)
+                bonus = panels[actor['id']], panels[target['id']]
+                damage, reply = expected_contact_exchange(battle, actor, target, damage_percent, command=bonus)
+                if damage:
+                    averages[actor['id'],target['id']] = damage
                 rows.append(dict(kind='attack', actor=actor['id'], target=target['id'],
                     tactic=None, score=(_loss_value(target, damage)-_loss_value(actor, reply)
                                        if damage else 0)))
