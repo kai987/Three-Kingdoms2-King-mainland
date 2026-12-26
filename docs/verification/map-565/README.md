@@ -23,3 +23,5 @@
 ## 回歸補正
 
 [首次檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51963881903)在 native-rules 缺少行軍 Worker 引入的 march-abi.js，連帶阻斷長期重播。補齊檢出後，在獨立目錄只複製該工作的 sparse-checkout 清單，取消外部 PYTHONPATH，再執行 `node tests/march_wasm_parity.cjs`。29,045 個向量一致。按重播工作的清單執行 `python3 -B tools/campaign-soak/run.py --backends python --seeds 3 --turns 1 --output build/soak.json`，三個劇本均可啟動。全長跨年對照仍由 CI 執行。
+
+行軍接入修正後，原生規則檢查通過。另執行 `python3 tools/officer-placement/audit_campaign_stats.py` 及 `python3 tools/scenario-history/ruler_audit.py --write` 刷新存檔及日文文案的驗證摘要。兩份報告只變動 29 筆 opening_save_sha256 與 1 筆 japanese_sha256。該兩份舊版報告的統計範圍為 29 個基本及擴展劇本，另含補充劇本的全域表仍為 30 個開局。
