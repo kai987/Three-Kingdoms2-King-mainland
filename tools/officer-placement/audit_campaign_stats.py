@@ -27,6 +27,14 @@ CANONICAL_FIELDS = ('person_id', 'runtime_id', 'name', 'birth_year', 'service_ye
 # The campaign applies these historical dates after reading the compiled source.
 RUNTIME_SERVICE_YEARS = {'san14-candidate-0570': (223, 221),
                          'san14-candidate-0578': (253, 252)}
+# Dated additions never enter the unchanged 1,083-person compiled library.
+# Check the three reserved IDs independently of the engine's court table.
+LING = 'historical-han-ling'
+COURT = {
+    LING: (1196, '刘宏', 156, 168, 189, 48),
+    'historical-han-shao': (1197, '刘辩', 173, 189, 190, 52),
+    'historical-han-xian': (1198, '刘协', 181, 189, 234, 72),
+}
 
 
 def read(path):
@@ -175,8 +183,18 @@ def audit():
         guandu = scenario_id == 'mainland200-01'
         cai_yang = 'historical-cai-yang-runan'
         supplements = {cai_yang} if guandu else set()
+        early_han = scenario_id in ('mainland184-02', 'mainland188-06')
+        if early_han:
+            supplements.update(COURT)
         check(set(catalog.definitions) == set(people) | supplements,
               scenario_id + ': unexpected runtime person set')
+        if early_han:
+            for pid, expected in COURT.items():
+                person = catalog.by_id[catalog.ids[pid]]
+                identity = tuple(person[k] for k in ('runtime_id', 'name', 'birth_year', 'service_year', 'death_year'))
+                check((*identity, person['profile']['virtue']) == expected
+                      and person['profile']['health_max'] == 80 and data['appearance_windows'][pid] == [],
+                      scenario_id + ': unexpected imperial identity or free recruitment window: ' + pid)
         if guandu:
             definition = catalog.definitions[cai_yang]
             expected_window = dict(start=[200, 7], end=[201, 9], city='yingchuan', faction='wei', resolve_death_year=True)
@@ -252,6 +270,11 @@ def audit():
         starts = {row['person_id']: row for row in data['initial_officers']}
         expected_free = expected_free_people(catalog)
         actual_people = {officer.person_id for officer in state.officers.values()}
+        if early_han:
+            check(actual_people.intersection(COURT) == {LING} and starts[LING]['city'] == 'henan'
+                  and starts[LING]['ruler'] and data['initial_owners']['henan'] == 'han'
+                  and data['faction_rulers']['han'] == state.extension['leaders']['han'] == COURT[LING][0],
+                  scenario_id + ': unexpected imperial opening')
         check(not (set(starts) & set(expected_free)), scenario_id + ': serving/free collision')
         check(actual_people == set(starts) | set(expected_free), scenario_id + ': opening population changed')
         counts = Counter()
@@ -264,7 +287,15 @@ def audit():
             check(city.roster.officer_ids == expected_rosters[city_id], scenario_id + ': opening roster changed')
             check(len(city.roster.officer_ids) <= 99, scenario_id + ': city over capacity')
         for ident, officer in sorted(state.officers.items()):
-            pid, person = officer.person_id, people[officer.person_id]
+            pid = officer.person_id
+            if pid == LING:
+                expected_id, name, _, _, _, base_virtue = COURT[pid]
+                prior_health = 80
+            else:
+                person = people[pid]
+                expected_id, name = person['runtime_id'], person['name']
+                prior_health = person['pre_campaign_stat_policy_v1']['profile']['health_max']
+                base_virtue = min(99, abilities[pid]['charisma']) if pid in abilities else 60
             row, source = starts.get(pid), sources.get(pid)
             ruler = bool(row and row.get('ruler'))
             role = 'ruler' if ruler else 'serving' if row else 'free'
@@ -282,14 +313,12 @@ def audit():
                 counts['relationship_matches'] += relationship is not None
                 counts['relationship_exceptions'] += bool(relationship and relationship['blocked'])
                 counts['relationship_loyalty_increased'] += expected_loyalty > baseline
-            prior_health = person['pre_campaign_stat_policy_v1']['profile']['health_max']
             prior_loyalty = 100 if ruler else 80 if row else 0
-            check((officer.runtime_id, ident) == (person['runtime_id'], person['runtime_id']),
+            check(officer.runtime_id == ident == expected_id,
                   scenario_id + ': runtime person ID changed: ' + pid)
             check(officer.faction_id == faction, scenario_id + ': officer ownership changed: ' + pid)
             check(officer.health == expected_health and officer.loyalty == expected_loyalty,
                   scenario_id + ': independent runtime health/loyalty mismatch: ' + pid)
-            base_virtue = min(99, abilities[pid]['charisma']) if pid in abilities else 60
             check(officer.profile.virtue == virtues.get(pid, base_virtue),
                   scenario_id + ': runtime virtue mismatch: ' + pid)
             if row is None:
@@ -302,7 +331,7 @@ def audit():
             counts['health_cap_increased'] += officer.profile.health_max > prior_health
             counts['ordinary_loyalty_changed'] += role == 'serving' and officer.loyalty != 80
             if officer.health != prior_health or officer.loyalty != prior_loyalty:
-                changed = dict(person_id=pid, runtime_id=ident, name=person['name'], role=role,
+                changed = dict(person_id=pid, runtime_id=ident, name=name, role=role,
                     city=city, faction=faction, source_row_id=source['source_row_id'] if source else None,
                     previous_initial_health=prior_health, initial_health=officer.health,
                     previous_health_max=prior_health, health_max=officer.profile.health_max,
@@ -376,7 +405,9 @@ def audit():
         methodology='Fresh normal-difficulty game in every catalog. Expected health/loyalty are independently '
                     'derived from the pinned cnblogs reference, explicit faction context and a separate exact-person '
                     'dated relationship-policy oracle with exception precedence and non-stacking floors; virtue is checked '
-                    'against retained SAN14 facts at import and the 13 reviewed charisma changes in play. Every city preview is compared with runtime state '
+                    'against retained SAN14 facts at import and the 13 reviewed charisma changes in play. '
+                    'The two early Han openings independently check the three supplemental imperial identities, '
+                    'their recruitment exclusions and the reigning emperor. Every city preview is compared with runtime state '
                     'without RNG/save mutation, then the complete save is loaded into a fresh same-version campaign.',
         scope='Opening verification only, not historical certification of existing placements or a migration of older saves. '
               'Changed-person lists contain initial health/loyalty changes only; full virtue changes are in officer-stat-changes-v1.json.',

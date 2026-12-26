@@ -284,6 +284,7 @@ class RetainerOpeningTests(unittest.TestCase):
 
     def test_actual_previews_and_signed_saves_preserve_rosters_rng_and_reconciliation(self):
         for chapter, faction, city in (
+            ('184-02', 'shu', 'fanyang'),
             ('190-01', 'zhang_miao', 'chenliu'), ('188-06', 'sun_jian', 'changsha'),
             ('198-03', 'zang_ba', 'donghai'), ('207-09', 'wu_ju', 'cangwu'),
             ('238-01', 'gongsun', 'liaodong'), ('263-05', 'lu_xing', 'jiaozhi'),
@@ -291,7 +292,7 @@ class RetainerOpeningTests(unittest.TestCase):
             with self.subTest(chapter=chapter):
                 session = CampaignSession([self.paths[chapter]])
                 session.command('new', dict(scenario='mainland' + chapter, faction=faction, seed=20261027), 0)
-                game, catalog = session.game, self.catalogs[chapter]
+                game = session.game
                 saved, rng = canonical(session.export_save()), (game.state.rng.state, game.state.rng.draws)
                 preview = session.preview_city('mainland' + chapter, city)['city']
                 self.assertEqual([row['id'] for row in preview['officers']], game.state.cities[city].roster.officer_ids)
@@ -299,8 +300,13 @@ class RetainerOpeningTests(unittest.TestCase):
                 self.assertEqual(canonical(session.export_save()), saved)
                 self.assertEqual((game.state.rng.state, game.state.rng.draws), rng)
                 payload = session.export_save()
-                twin = Campaign(survey_march.apply(catalog))
+                # Rebuild the dated opening independently. self.catalogs keeps
+                # the original files for the legacy placement checks above.
+                twin = Campaign(survey_march.apply(Catalog(self.paths[chapter], playable=True)))
                 twin.load_save(payload, 0)
+                if chapter in ('184-02', '188-06'):
+                    leader = twin.state.extension['leaders']['han']
+                    self.assertEqual(twin.state.officers[leader].person_id, 'historical-han-ling')
                 self.assertEqual(canonical(twin.export_save()), canonical(game.export_save()))
                 postings = {i: o.faction_id for i, o in twin.state.officers.items()}
                 twin._spawn_eligible(twin.state)

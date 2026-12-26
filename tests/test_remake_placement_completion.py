@@ -87,8 +87,11 @@ class PlacementCompletionTests(unittest.TestCase):
         self.assertEqual(self.index['default'], 'mainland217-07')
         portrait_people = self.portrait_index['people']
         stable = self.catalogs[217, 7]
-        shared_board = ('cities', 'links', 'travel_routes',
+        shared_board = ('links', 'travel_routes',
                         'travel_hazards', 'sea_routes', 'exploration_routes', 'world')
+        # Only the administrative name of the Ji seat varies with the opening.
+        yan_names = [((1, 1), '廣陽郡'), ((221, 1), '燕國'),
+                     ((222, 3), '燕郡'), ((232, 2), '燕國')]
         for date, catalog in self.catalogs.items():
             data = catalog.data
             with self.subTest(date=date):
@@ -100,6 +103,10 @@ class PlacementCompletionTests(unittest.TestCase):
                 runan_person = 'historical-cai-yang-runan'
                 supplement = {runan_person: 1199} if date == (200, 1) else {}
                 self.assertEqual(len(data['people']), 1083 + len(supplement))
+                name = next(label for start, label in reversed(yan_names) if start <= date[:2])
+                expected = [dict(city, name=name) if city['id'] == 'yan' else city
+                            for city in stable.data['cities']]
+                self.assertEqual(data['cities'], expected, 'cities')
                 for key in shared_board:
                     self.assertEqual(data[key], stable.data[key], key)
                 foundings = dict(stable.data['city_foundings'])

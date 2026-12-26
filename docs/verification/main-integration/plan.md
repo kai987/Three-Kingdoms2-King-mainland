@@ -10,3 +10,22 @@
 在整合版根目錄執行 `shasum -a 256 -c docs/verification/main-integration/SHA256SUMS`，再執行 `bash docs/verification/main-integration/check.sh`。需有上述對照提交的 Git 物件。腳本從存檔物件還原對照程式，共用未改動的劇本輸入，核對 `before.json`、`after.json` 與每一份重存結果。六份完全配對，沒有中止。原版兩份各從兩次建目錄減為一次，幽州版各一次，漢廷版各零次。
 
 瀏覽器驗收另對照可玩劇本與不可變的舊版檔案。184 年漢廷 15 城、54 名在任將領，核對廣陽歸屬、劉備起兵、劉宏即位後的開局身分、觀戰首旬連續兩個章節及第四旬的鄒靖章節。種子 2026 在魏郡由 931 登用審配，初始體力 66、上限 80、登用後忠誠 74。初次試驗仍用舊開局的單一章節與忠誠 77，兩項不符，保留全部核對項目，依新君主與幽州劇本分開驗收。
+
+## 合併候選的構建核對
+
+[首輪遠端檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160860412591) 在 `game/build_campaigns.py --check` 停於 `game/map-realms.js` 的來源摘要。以 `28f0af5d42aeedb773cec1df9fcb92247520fc0b` 為對照，安裝倉庫指定的 Playwright 套件及 Chrome 後執行 `bash docs/verification/main-integration/routes.sh`。兩個原編譯器輸出到臨時目錄，幾何檔逐位元組相同，渡河 653 組與通行控制 283 組全部配對、零改變。登記檔只變更上述顯示程式的來源摘要。未修改地理基準和行軍資料。
+
+進一步按工作流復查，發現舊人物稽核未列帝系增補、君主報告仍用舊詞表摘要，立繪測試仍以增補前的人數驗收。補齊劉宏、劉辯的三個裁切樣式，逐一驗證三帝的畫像路徑與尺寸。以以下命令復查。
+
+```sh
+python3 -B game/build_campaigns.py --check
+python3 -B tools/officer-placement/audit_campaign_stats.py --check
+python3 -B tools/scenario-history/ruler_audit.py --check
+python3 -B tools/scenario-history/retainer_audit.py --check
+node tests/test_remake_officer_paintings.cjs
+bash tools/map-545/check.sh
+```
+
+29 份主劇本的 4,111 次城市預覽、9,175 名在任人次與 2,644 名在野人次均通過核對。與對照相比，除重存摘要外只有 184、188 兩份的人物統計變更。君主歸屬報告僅中日詞表摘要更新。含補充劇本共 30 個開局的 1,243 名立繪人物各檢查五種用途。
+
+[規則分組的對照](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160860913783)另有八個開局以 217 年城名比對，無法識別廣陽郡的沿革。依年月獨立核對薊城的名稱，保留所有城點、地形、路網及其他名稱的完整比較。家臣存檔試驗原以未套用漢廷的目錄載入 188 年新檔，被版本校驗正確拒絕。重建相應可玩版本後，同時核對 184 年涿郡劉備與 188 年長沙孫堅的預覽、漢帝、歸屬、亂數及重存。執行 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_retainer_openings test_remake_placement_completion test_remake_songjian_luxing test_remake_dlc_campaigns test_remake_ci_scoped_runner` 共 51 項均通過。

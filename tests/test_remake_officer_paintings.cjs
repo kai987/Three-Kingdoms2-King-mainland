@@ -9,7 +9,12 @@ const index=require('../game/assets/portraits/index.json');
 const faces=create({fetch:async()=>({ok:true,json:async()=>index})});
 const roster=Object.keys(OfficerPaintings),rulers=Object.keys(CourtRulers);
 const ids=new Set([...roster,...rulers]);
-assert.deepEqual([roster.length,rulers.length,ids.size],[1118,122,1240]);
+assert.deepEqual([roster.length,rulers.length,ids.size],[1121,122,1243]);
+for(const name of ['ling','shao','xian']){
+ const id='historical-han-'+name;
+ assert.equal(OfficerPaintings[id],622);
+ assert.equal(faces.asset(id).path,'/assets/officers/'+id+'.webp');
+}
 const css=fs.readFileSync(path.join(game,'portraits.css'),'utf8');
 const crops=new Map([...css.matchAll(/img\[data-face-crop="([^"]+)"\]\{transform:scale\(([\d.]+)\) translate\(([-\d.]+)%,([-\d.]+)%\)\}/g)]
  .map(([,key,scale,x,y])=>[key,[-x/100,-y/100,1/scale]]));
@@ -57,7 +62,7 @@ function verify(file,expected){
  for(const id of Object.keys(index.people))assert(ids.has(id),id);
  assert(ids.has('historical-cai-yang-runan'));
  assert.equal(roster.concat(rulers).filter(id=>id.startsWith('world-')).length,156);
- assert.equal(Object.keys(PortraitFraming).length,1244);
+ assert.equal(Object.keys(PortraitFraming).length,ids.size+4);
  for(const id of ids){
   const asset=faces.asset(id);
   verify(asset.path,asset.width);
@@ -79,7 +84,7 @@ function verify(file,expected){
   checkCrop(faces.html(id,id,{size:'roster',enthroned:true}),art);
  }
  for(const url of (RegionalArt.townSymbols()+RegionalArt.portSymbols()).matchAll(/href="(\/assets\/regional\/[^"]+)"/g))verify(url[1]);
- assert.equal(digests.size,1244+27+6*7);
+ assert.equal(digests.size,ids.size+4+27+6*7);
  for(const key of ['arsacid','sasan','kangju','sogd','dayuan','khwarazm']){
   const seat=['arsacid','sasan'].includes(key)?'merv':key;
   assert.equal(RegionalArt.town(seat,null,key),key);
