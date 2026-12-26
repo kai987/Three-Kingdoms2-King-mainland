@@ -48,7 +48,10 @@ function renderCalls(start,end,extra){
   view:{catalog:{world:{},map_presentation:{expansion_connections:[],added_land_roads:[]},sea_routes:[],regional_roads:[]}},
   firstAccess:p=>!p.skip,escapeHtml:String,smoothMapPath:()=> 'SEA',
   landMapPath:(points,options)=>{calls.push({points,options});return 'LAND';},...extra};
- const at=source.indexOf(start),until=source.indexOf(end,at);assert(at>=0&&until>at);
+ // The scenario selector also declares roads. Only inspect the map renderer.
+ const renderer=source.indexOf('function renderMap(');
+ const at=source.indexOf(start,renderer),until=source.indexOf(end,at);
+ assert(renderer>=0&&at>=renderer&&until>at);
  vm.createContext(ctx);
  vm.runInContext(source.slice(source.indexOf(' const ink=new Set(),bridgePaths='),source.indexOf(' const cityRoadBed=')),ctx);
  vm.runInContext(source.slice(source.indexOf(' const registeredPath='),source.indexOf(' const extras=preview?.road_additions')),ctx);
@@ -106,7 +109,7 @@ assert(!source.includes('<image href="${world.background}"'));
 // Existing owned castles need their outline above roads just as new castles
 // do. Relying on the background outline lets dynamic center-bound paths
 // paint across their black edge. Both masks keep the same native geometry.
-const castleContext={chart:null,rim:null,landscape:null,factionsById:new Map(),active:[{id:'old',position:[100,200]},{id:'empty',position:[300,400]},{id:'outpost',position:[500,600]}],
+const castleContext={chart:null,rim:null,camp:null,landscape:null,factionsById:new Map(),active:[{id:'old',position:[100,200]},{id:'empty',position:[300,400]},{id:'outpost',position:[500,600]}],
  owners:{old:'shu',empty:'neutral'},cityPoint:c=>c.position,mapColor:id=>id==='neutral'?'#ffffff':'#0088ff',
  cityProfiles:{outpost:{kind:'frontier_outpost'}},cityTypeLabel:()=> '邊塞據點',
  focused:null,preview:null,mapAction:null,mapCityName:id=>id,ownerName:id=>id,escapeHtml:String};
