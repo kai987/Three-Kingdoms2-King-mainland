@@ -809,6 +809,45 @@ class AgriculturalRegionTests(unittest.TestCase):
         self.assertEqual(ag.factor(game, state, key), ag.natural(game.catalog, key))
         self.assertNotIn(key, state.extension[ag.FIELD]['projects'])
 
+    def test_regional_husbandry_and_animal_traction_are_distinct(self):
+        from remake import agriculture as ag
+        session = CampaignSession([self.path], record_journal=False)
+        view = session.command('new', dict(faction='realm_yamatai', full_world=True,
+                                          seed=2026, agriculture=ag.OXEN), 0)
+        game, state = session.game, session.game.state
+        key = 'yamatai'
+        actor = view['catalog']['city_development']['cities'][key]['eligible_actors'][0]
+        original = session.export_save(compact=True)
+        for kind in ag.CIVIL:
+            with self.assertRaisesRegex(GameError, '屯田'):
+                session.command('develop_land', dict(city=key,actor=actor,farm=kind),session.revision)
+            self.assertEqual(original,session.export_save(compact=True))
+        with ag.reading_duty(game,state):
+            for district in 'tsushima iki matsura ito na fumi yamatai kuna toma mokji baekje'.split():
+                city = state.cities[district]
+                self.assertEqual(ag.oxen(game,state,city)['total'],0)
+                self.assertEqual(ag.private_teams(state,city,1),0)
+                self.assertFalse(set(ag.options(game,state,city)) & ag.CIVIL.keys())
+                self.assertIn('water',ag.options(game,state,city))
+            for district in 'zhouhu buyeo danhan east_xianbei kangju dayuan khwarazm taxila paithan'.split():
+                city = state.cities[district]
+                self.assertEqual(ag.oxen(game,state,city)['local'],18)
+            for district in 'dongye yilou saro gaya shule shanshan'.split():
+                self.assertEqual(ag.oxen(game,state,state.cities[district])['local'],8)
+            self.assertEqual(ag.oxen(game,state,state.cities['okjeo'])['local'],4)
+            self.assertFalse(ag.oxen(game,state,state.cities['zhouhu'])['incoming'])
+        session.command('develop_land',dict(city=key,actor=actor),session.revision)
+        saved = session.export_save(compact=True)
+        self.assertNotEqual(saved,original)
+        session.load_save(saved,session.revision)
+        self.assertEqual(session.export_save(compact=True),saved)
+        state = game.state
+        site = state.cities[key]
+        site.owner = 'wei'
+        self.assertEqual(ag.oxen(game,state,site)['total'],0)
+        state.extension[ag.FIELD]['mode'] = ag.AUTO
+        self.assertIn('civil',ag.options(game,state,site))
+
     def test_draft_oxen_capacity_and_delivery_invalidation(self):
         from remake import agriculture as ag, city_economy
         game = Campaign(Catalog(self.path), record_journal=False)

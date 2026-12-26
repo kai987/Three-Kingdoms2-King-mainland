@@ -30,7 +30,7 @@ def collect(path, mode, contract='civil'):
                 if people:
                     officer = max(people, key=lambda o: (o.profile.politics, o.profile.intellect))
                     kind = 'water' if agriculture.natural(game.catalog, city.id) < 960 else contract
-                    if kind in agriculture.CIVIL and (not agriculture.civil_teams(state, city, 1)
+                    if kind in agriculture.CIVIL and (not agriculture.private_teams(state, city, 1)
                             or agriculture.reformed(game, state, city.owner)):
                         continue
                     agriculture.appoint(state, city, kind, officer.runtime_id)

@@ -17,6 +17,20 @@ OX_DISTRICTS = {
     **dict.fromkeys('longxi wuwei zhangye jiuquan shuofang wuyuan yunzhong yanmen dai shanggu liaoxi'.split(), 'north'),
     **dict.fromkeys('yunnan yongchang yuexi zangke shujun'.split(), 'southwest'),
     **dict.fromkeys('jiaozhi jiuzhen hepu cangwu nanhai lingling guiyang changsha danyang lujiang wujun'.split(), 'south'),
+    'buyeo': 'buyeo', 'danhan': 'xianbei', 'east_xianbei': 'xianbei', 'wudu': 'di',
+    **dict.fromkeys('zhangbei khovd orkhon tuul kerulen selenga yueban wusun liucheng'.split(), 'steppe'),
+    **dict.fromkeys('kangju dayuan khwarazm sogd balkh emshi termez dalverzin'.split(), 'central'),
+    **dict.fromkeys('taxila purusa mathura saketa kausambi pataliputra campa tamralipti ujjain paithan vijayapuri'.split(), 'zebu'),
+}
+# Notes about presence, use and scarcity do not turn a locality into an exporter.
+OX_NOTES = {
+    'yilou': 'yilou', 'dongye': 'dongye', 'okjeo': 'okjeo', 'shule': 'shule',
+    'saro': 'han', 'gaya': 'han', 'mokji': 'mahan', 'baekje': 'mahan',
+    **dict.fromkeys('tsushima iki matsura ito na fumi yamatai kuna toma'.split(), 'wa'),
+    **dict.fromkeys('shanshan yutian wucha dunhuang'.split(), 'kunlun'),
+    **dict.fromkeys('cheshi qiuci yanqi xiyu'.split(), 'oasis'),
+    **dict.fromkeys('huangzhong liangshao zhangzhung'.split(), 'highland'),
+    'shan': 'southwest_border',
 }
 LOCAL_TEAMS, REGIONAL_TEAMS = 8, 10
 ARMY = ('military', 'front')
@@ -57,6 +71,19 @@ def civil_teams(state, city, level):
     # Existing residents, not new population or a second draft of soldiers.
     population = state.extension['city_development']['cities'][city.id]['population']
     return min(10 * level, population // 2500)
+
+
+def uses_oxen(key):
+    return OX_NOTES.get(key) not in ('wa', 'mahan')
+
+
+def private_teams(state, city, level):
+    count = civil_teams(state, city, level)
+    if mode(state) != OXEN:
+        return count
+    if not uses_oxen(city.id):
+        return 0
+    return min(count, 4) if city.id == 'okjeo' else count
 
 
 def promote(game, state, *, opening=False):
@@ -161,7 +188,7 @@ def _district_shares(game, state, source):
     # Separate reserve from local capacity. Multiple roads to one destination
     # never multiply its share. Leave the indivisible remainder unassigned.
     neighbors = {c.id for c in land_neighbors(game, state, source)
-                 if c.owner == source.owner and c.id != source.id}
+                 if c.owner == source.owner and c.id != source.id and uses_oxen(c.id)}
     share = REGIONAL_TEAMS // len(neighbors) if neighbors else 0
     return dict.fromkeys(neighbors, share)
 
@@ -175,8 +202,12 @@ def oxen(game, state, city):
     if key not in memo:
         district = OX_DISTRICTS.get(city.id)
         local = LOCAL_TEAMS + (REGIONAL_TEAMS if district else 0)
+        if not uses_oxen(city.id):
+            local = 0
+        elif city.id == 'okjeo':
+            local = 4
         incoming = {}
-        if city.owner != 'neutral':
+        if local and city.owner != 'neutral':
             for other in land_neighbors(game, state, city):
                 if other.owner != city.owner or other.id not in OX_DISTRICTS:
                     continue
@@ -185,15 +216,15 @@ def oxen(game, state, city):
                     memo[origin] = _district_shares(game, state, other)
                 if share := memo[origin].get(city.id):
                     incoming[other.id] = share
-        memo[key] = dict(district=district, local=local, incoming=incoming, total=local+sum(incoming.values()))
+        memo[key] = dict(district=district or OX_NOTES.get(city.id), local=local,
+                         incoming=incoming, total=local+sum(incoming.values()))
     return memo[key]
 
 
 def staffed(game, state, city, project):
-    count = civil_teams(state, city, project['level'])
     if mode(state) == OXEN and project['kind'] == 'civil':
-        count = min(count, oxen(game, state, city)['total'])
-    return count
+        return min(civil_teams(state, city, project['level']), oxen(game, state, city)['total'])
+    return private_teams(state, city, project['level'])
 
 
 @contextmanager
@@ -248,7 +279,7 @@ def rotation(game, state, city, stationed=None):
 def options(game, state, city, duty=None):
     if mode(state) < FARMS or city.owner == 'neutral':
         return ()
-    kinds = list(CIVIL) if not reformed(game, state, city.owner) and civil_teams(state, city, 1) else []
+    kinds = list(CIVIL) if not reformed(game, state, city.owner) and private_teams(state, city, 1) else []
     kinds.append('water')
     if (duty or rotation(game, state, city))['garrison'] >= MIN_GARRISON:
         kinds.append('military')
@@ -409,7 +440,7 @@ def details(game, state, key, stationed=None):
         output['oxen'] = dict(district=supply['district'], local=supply['local'], total=supply['total'],
                               sources=[[game.catalog.map_cities[k]['name'], n]
                                        for k,n in sorted(supply['incoming'].items())],
-                              public=min(target, supply['total']), private=target)
+                              public=min(target, supply['total']), private=private_teams(state, city, level))
     if story := example(game, state, city):
         output['example'] = story
     if duty and own:

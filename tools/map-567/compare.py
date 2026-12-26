@@ -24,6 +24,11 @@ for stage in ('fields','policies'):
 assert all(values[3][row] <= values[2][row] for row in values[2])
 assert all(values[5][row] <= values[4][row] for row in values[4])
 print('cities affected by draft capacity',sum(values[5][row] != values[4][row] for row in values[4]))
+baseline = read('before-regions-limited')
+assert baseline.keys()==values[-1].keys()
+affected = [values[-1][row]-n for row,n in baseline.items()]
+print('regional supply changes (gain/equal/loss)',sum(n>0 for n in affected),
+      affected.count(0),sum(n<0 for n in affected))
 groups = defaultdict(lambda:[0]*len(names))
 for name, data in zip(names, values):
     unmatched = data.keys() ^ values[0].keys()

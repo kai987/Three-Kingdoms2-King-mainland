@@ -17,7 +17,8 @@ def sample(path, mode):
 
 prior = sample(root/'observations.tsv',4)
 cattle = sample(root/'oxen.tsv',5)
-assert cattle.keys()==prior.keys()
+earlier = sample(root/'before-regions-oxen.tsv',5)
+assert cattle.keys()==prior.keys()==earlier.keys()
 if sys.argv[1:]:
     replay = sample(Path(sys.argv[1]),5)
     assert replay.keys()==cattle.keys()
@@ -30,6 +31,11 @@ for field in ('grain','owners','cities','draws','troops','reserves','projects','
     print('capacity', field, min(change),max(change), 'unchanged',change.count(0))
 for k in ends:
     assert abs(cattle[k]['grain']-prior[k]['grain'])*100 <= prior[k]['grain'],k
+for k in ends:
+    assert abs(cattle[k]['grain']-earlier[k]['grain'])*100 <= earlier[k]['grain'], k
+for field in ('grain','owners','cities','draws','troops','reserves','projects','military','front'):
+    change = [cattle[k][field]-earlier[k][field] for k in ends]
+    print('regional', field, min(change),max(change), 'unchanged',change.count(0))
 print('official/private/unfilled',*(sum(cattle[k][f] for k in ends) for f in ('official','private','unfilled')))
 print('median ms',statistics.median(r['ms'] for r in cattle.values()),
       'peak empty',max(r['empty'] for r in cattle.values()),'peak convoys',max(r['convoys'] for r in cattle.values()))

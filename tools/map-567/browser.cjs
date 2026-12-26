@@ -9,7 +9,8 @@ const dir='docs/verification/map-567/';
  page.on('pageerror',e=>{errors.push(e.message);console.error(e.stack);});
  page.on('response',r=>{if(r.status()>=400)errors.push([r.url(),r.status()]);});
  try{
-  await page.goto('http://127.0.0.1:8677/#map5=border');
+  const wa=process.argv.includes('wa');
+  assert.ok((await page.goto('http://127.0.0.1:8677/#map5=border')).ok());
   await el('#game-loading-start:enabled').click({timeout:90000});
   await el('#world-map[data-full-world]').waitFor({timeout:30000});
   const id=await page.evaluate(()=>view.catalog.scenarios.find(s=>s.year===208&&s.month===10).id);
@@ -17,12 +18,15 @@ const dir='docs/verification/map-567/';
   await page.waitForFunction(()=>GameMapRegistration.epoch===20810&&!busy);
   await el('#language').selectOption('ja',{force:true});
   await page.waitForFunction(()=>document.documentElement.lang==='ja'&&!busy);
-  await page.evaluate(()=>setPreviewFaction('wei'));
+  if(wa&&!(await el('#full-world').isChecked()))await el('#full-world').evaluate(c=>c.click());
+  const player=wa?'realm_yamatai':'wei';
+  await page.waitForFunction(id=>setupPreview?.factions.some(f=>f.id===id),player);
+  await page.evaluate(id=>setPreviewFaction(id),player);
   assert.equal(await el('#farm-mode').inputValue(),'0');
-  const cattle=process.argv.includes('oxen');
+  const cattle=wa||process.argv.includes('oxen');
   await el('#farm-mode').selectOption(cattle?'5':'3',{force:true});
   await el('#begin').click();
-  await page.waitForFunction(()=>!busy&&!setupPreview&&view.game?.cities?.henan?.owner==='wei');
+  await page.waitForFunction(id=>!busy&&!setupPreview&&view.game?.player===id,wa?'realm_yamatai':'wei');
   async function closeEvents(){
    for(let i=0;i<20&&await el('#event-dialog').isVisible();i++){
     const skip=el('#event-dialog [data-event-skip]');
@@ -30,6 +34,19 @@ const dir='docs/verification/map-567/';
    }
   }
   await closeEvents();
+  if(wa){
+   await el('#city-jump').selectOption('yamatai');
+   await page.evaluate(()=>cityDevelopmentInterface().open('yamatai'));
+   await el('#development-farm').waitFor();
+   assert.equal(await el('#development-farm option[value^=civil]').count(),0);
+   assert.equal(await el('#development-farm option[value=water]').count(),1);
+   assert.match(await el('[data-development-dialog] [data-cattle]').innerText(),/通常の開墾/);
+   await page.evaluate(()=>document.fonts.ready);
+   await page.screenshot({path:dir+'wa.jpg',quality:90});
+   assert.deepEqual(errors,[]);
+   console.log('Wa farming verified');
+   return;
+  }
   const read=()=>page.evaluate(()=>view.catalog.city_agriculture.henan.farming);
   assert.equal(await page.evaluate(()=>view.catalog.city_agriculture.yingchuan.farming.policy),'許下屯田');
   const before=await read();
