@@ -5151,10 +5151,11 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?206:updates.length);
+ expect(result).toHaveLength(fullInventory?210:updates.length);
  if(fullInventory){
-  expect(result.filter(([path])=>path.includes('/historical-arc-'))).toHaveLength(63);
+  expect(result.filter(([path])=>path.includes('/historical-arc-'))).toHaveLength(67);
   const scenes=['historical-arc-xiyu','historical-arc-pallava','historical-arc-southcourt',
+   'historical-arc-zhuo','historical-arc-zoujing','historical-arc-guangyang','historical-arc-zhoumu',
    'historical-arc-southescort','historical-arc-southrevolt','historical-arc-ganlu','historical-arc-longzhong','earthquake','road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-first-mission','historical-runan-cao-ren','historical-runan-second-mission',
    'historical-runan-gong-du-joins','historical-runan-cai-yang-defeated',

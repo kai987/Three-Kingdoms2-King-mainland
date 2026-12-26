@@ -33,3 +33,5 @@ bash tools/map-545/check.sh
 [屬性規則檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160860913794)發現兩個漢廷開局缺少明示的初始化規則。將三帝原本使用的預設體力 80、通常忠誠 80、無外部忠誠來源寫入人物資料，在位君主仍取 100。以 `c994c48e5519eca414f498a334bf3c4f11eb5099` 的 `after.json` 隔離讀檔優化，再用 `current.json` 驗證本次補正。先核對新增三筆資料的身分與全欄位，還原舊版空值後比對視圖。六份的存檔、狀態與隨機數完全相符，僅兩份漢廷視圖的三筆人物資料有上述變化。
 
 [桌面版](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160861218738)與[觸控版](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160861218671)原先一律預期薊城簡稱「燕」。以 `dated Xiaopei Qiao` 案例按 217、219、221 年依次核對「廣陽」「廣陽」「燕」，保留城市選單、地圖無障礙名稱、譙與沛的沿革及城級檢查。兩種裝置復驗通過。
+
+[事件圖清單檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160861218711)仍只預期 206 張。新增列名核對涿郡、鄒靖、廣陽與州牧四張圖。執行 `published event backdrops`，桌面與觸控各實際解碼 210 張（含 67 張歷史篇章），皆為 2172 × 724。
