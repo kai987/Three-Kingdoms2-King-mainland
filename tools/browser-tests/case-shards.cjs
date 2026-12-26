@@ -5,6 +5,9 @@ const fs=require('node:fs'),path=require('node:path');
 const {OPENING_CASES}=require('./scope.cjs');
 const PROJECTS=Object.freeze(['desktop-chromium','touch-chromium']),COUNT=4;
 const countFor=selection=>selection.full?COUNT:3;
+// These full-map command sequences must run alone on their runner.
+const serialCases=new Set(['facilities','command-books','order-confirmation-allocation']);
+const requiresSerial=row=>serialCases.has(row.id);
 const BASELINE=JSON.parse(fs.readFileSync(path.join(__dirname,'case-durations.json'),'utf8'));
 // Full bins use measured full-suite costs, including bins where long command
 // sequences run serially. Scoped checks and the pilot keep their original model.
@@ -32,16 +35,25 @@ function partition(cases,project,{count=COUNT,baseline=baselineFor(count)}={}){
  if(baseline.shard_cost_multipliers?.[project]&&count!==COUNT)throw Error('Measured browser shard costs require the reviewed shard count');
  if(!Array.isArray(cases)||!cases.length||new Set(cases.map(r=>r.id)).size!==cases.length)throw Error('A shard requires unique selected cases');
  const weights=baseline.projects[project],measured=id=>Object.prototype.hasOwnProperty.call(weights,id),duration=row=>measured(row.id)?weights[row.id]:baseline.default_duration_ms;
- const bins=Array.from({length:count},(_,i)=>({index:i+1,estimated_ms:0,cases:[],unmeasured:[]}));
+ const full=count===COUNT;
+ const bins=Array.from({length:count},(_,i)=>({index:i+1,workers:full?2:1,estimated_ms:0,cases:[],unmeasured:[]}));
  const cost=(row,bin)=>Math.round(duration(row)*costMultiplier(baseline,project,bin.index)/1000);
- for(const row of [...cases].sort((a,b)=>duration(b)-duration(a)||(a.id<b.id?-1:a.id>b.id?1:0))){
+ // Reserve the serial work first. Otherwise one late placement can halve the
+ // capacity of a bin that was already filled assuming two workers.
+ const serial=full&&cases.some(requiresSerial)?bins.at(-1):null;
+ if(serial)serial.workers=1;
+ const orderByDuration=(a,b)=>duration(b)-duration(a)||(a.id<b.id?-1:a.id>b.id?1:0);
+ const ordered=[...cases].sort(orderByDuration);
+ const schedule=serial?[...ordered.filter(requiresSerial),...ordered.filter(row=>!requiresSerial(row))]:ordered;
+ for(const row of schedule){
   if(!/^[a-z][a-z0-9-]+$/.test(row.id)||typeof row.title!=='string'||!row.title)throw Error('Invalid selected browser case');
-  // Compare projected completion, allowing a measured slower runner to take
-  // less work. Equal multipliers retain the original desktop membership.
-  // Run the two scenario-opening batches independently when there are two or more bins.
+  // Keep the two opening batches independent. Estimated case totals remain
+  // comparable with timing reports, only placement uses worker capacity.
   const candidates=count>1&&OPENING_CASES.includes(row.id)
    ?bins.filter(bin=>!bin.cases.some(test=>OPENING_CASES.includes(test.id))):bins;
-  const next=[...candidates].sort((a,b)=>(a.estimated_ms+cost(row,a))-(b.estimated_ms+cost(row,b))||a.index-b.index)[0];
+  const finish=bin=>(bin.estimated_ms+cost(row,bin))/bin.workers;
+  const next=serial&&requiresSerial(row)?serial:
+   [...candidates].sort((a,b)=>finish(a)-finish(b)||a.index-b.index)[0];
   next.cases.push(row);next.estimated_ms+=cost(row,next);if(!measured(row.id))next.unmeasured.push(row.id);
  }
  // Keep discovery/replay order stable inside each bin; scheduling weights do
