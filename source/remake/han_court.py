@@ -44,6 +44,8 @@ def opening(data, digest):
             regnal_title={'zh-Hans': _TITLES[pid][0], 'zh-Hant': title, 'ja': _TITLES[pid][1]},
             birth_year=birth, service_year=service, death_year=death,
             chronology_basis='《後漢書》靈帝紀、獻帝紀。出仕年採即位年。',
+            initialization=dict(schema='tk2-officer-initialization-v1', health=80,
+                                default_loyalty=80, source_loyalty=None),
             profile=dict(health_max=80, martial_strength=force, intellect=intellect, virtue=charisma,
                          terrain_affinity=0, source_stats=stats),
             ability_source=dict(kind='historical_authorial_game_design', source_urls=[source],

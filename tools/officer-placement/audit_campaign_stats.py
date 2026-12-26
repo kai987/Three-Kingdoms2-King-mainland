@@ -195,6 +195,9 @@ def audit():
                 check((*identity, person['profile']['virtue']) == expected
                       and person['profile']['health_max'] == 80 and data['appearance_windows'][pid] == [],
                       scenario_id + ': unexpected imperial identity or free recruitment window: ' + pid)
+                check(person['initialization'] == dict(schema='tk2-officer-initialization-v1', health=80,
+                                                       default_loyalty=80, source_loyalty=None),
+                      scenario_id + ': unexpected imperial initialization: ' + pid)
         if guandu:
             definition = catalog.definitions[cai_yang]
             expected_window = dict(start=[200, 7], end=[201, 9], city='yingchuan', faction='wei', resolve_death_year=True)

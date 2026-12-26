@@ -3244,14 +3244,14 @@ test('Han Sui and the December 212 Shu opening remain playable with reviewed fro
 
 test('dated Xiaopei Qiao names and city scales appear in real scenario information',async({page},testInfo)=>{
  await opening(page);
- for(const[scenario,mapName,scale]of[
-  ['mainland217-07','沛','普通城'],
-  ['mainland219-07','譙','普通城'],
-  ['mainland221-07','譙','大城'],
+ for(const[scenario,mapName,scale,jiName]of[
+  ['mainland217-07','沛','普通城','廣陽'],
+  ['mainland219-07','譙','普通城','廣陽'],
+  ['mainland221-07','譙','大城','燕'],
  ]){
   await page.locator('#scenario').selectOption(scenario);
   await expect(page.locator('#city-jump option[value=qiao]')).toContainText(mapName+' ·');
-  for(const [id,label] of [['yan','燕'],['lu','魯']]){
+  for(const [id,label] of [['yan',jiName],['lu','魯']]){
    await expect(page.locator('#city-jump option[value='+id+']')).toContainText(label+' ·');
    await expect(page.locator('.city-hit[data-city='+id+']')).toHaveAttribute('aria-label',new RegExp('^'+label+'，'));
   }

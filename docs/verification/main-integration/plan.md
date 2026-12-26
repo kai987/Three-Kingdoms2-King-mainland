@@ -29,3 +29,7 @@ bash tools/map-545/check.sh
 29 份主劇本的 4,111 次城市預覽、9,175 名在任人次與 2,644 名在野人次均通過核對。與對照相比，除重存摘要外只有 184、188 兩份的人物統計變更。君主歸屬報告僅中日詞表摘要更新。含補充劇本共 30 個開局的 1,243 名立繪人物各檢查五種用途。
 
 [規則分組的對照](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160860913783)另有八個開局以 217 年城名比對，無法識別廣陽郡的沿革。依年月獨立核對薊城的名稱，保留所有城點、地形、路網及其他名稱的完整比較。家臣存檔試驗原以未套用漢廷的目錄載入 188 年新檔，被版本校驗正確拒絕。重建相應可玩版本後，同時核對 184 年涿郡劉備與 188 年長沙孫堅的預覽、漢帝、歸屬、亂數及重存。執行 `PYTHONPATH=source:tests python3 -B -m unittest test_remake_retainer_openings test_remake_placement_completion test_remake_songjian_luxing test_remake_dlc_campaigns test_remake_ci_scoped_runner` 共 51 項均通過。
+
+[屬性規則檢查](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160860913794)發現兩個漢廷開局缺少明示的初始化規則。將三帝原本使用的預設體力 80、通常忠誠 80、無外部忠誠來源寫入人物資料，在位君主仍取 100。以 `c994c48e5519eca414f498a334bf3c4f11eb5099` 的 `after.json` 隔離讀檔優化，再用 `current.json` 驗證本次補正。先核對新增三筆資料的身分與全欄位，還原舊版空值後比對視圖。六份的存檔、狀態與隨機數完全相符，僅兩份漢廷視圖的三筆人物資料有上述變化。
+
+[桌面版](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160861218738)與[觸控版](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52025731074/job/160861218671)原先一律預期薊城簡稱「燕」。以 `dated Xiaopei Qiao` 案例按 217、219、221 年依次核對「廣陽」「廣陽」「燕」，保留城市選單、地圖無障礙名稱、譙與沛的沿革及城級檢查。兩種裝置復驗通過。
