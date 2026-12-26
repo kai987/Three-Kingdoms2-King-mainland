@@ -36,6 +36,7 @@
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
   ['typhoon',{x:1105,y:894,zoom:4.3}],
+  ['border',{x:775,y:867,zoom:19}],
   ['zhouhu',{x:1421.5,y:496.5,zoom:12}],
   ['xiapi',{x:1180,y:481,zoom:21}],
   ['yiyang',{x:1111,y:531,zoom:24}],

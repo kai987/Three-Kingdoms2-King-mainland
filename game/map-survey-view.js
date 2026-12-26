@@ -21,34 +21,64 @@
  }
  registerIsland(root.GameGISData,root.GameMapSurvey,root.GameZhouhu);
 
- function districts(data,epoch,ids){
+ // The signed survey arc is the unit of reuse. Keep the original polyline
+ // for input. Only its visible stroke and the two adjoining fills use cubics.
+ const pathsByArc=new WeakMap();
+ function arcPaths(coords,controls){
+  const known=pathsByArc.get(coords);
+  if(known&&known.controls===controls)return known;
+  function pair(v,i,scale){return v[i]/scale+' '+v[i+1]/scale;}
+  const line=[];
+  for(let i=0;i<coords.length;i+=2)line.push(pair(coords,i,32));
+  const knots=[];
+  if(controls&&controls.length%6===2&&pair(controls,0,64)===line[0]&&
+     pair(controls,controls.length-2,64)===line.at(-1)){
+   for(let i=0;i<controls.length;i+=2)knots.push(pair(controls,i,64));
+  }
+  function side(){
+   const hit='L'+line.slice(1).join('L');
+   return {start:'M'+line[0],hit,draw:knots.length?'C'+knots.slice(1).join(' '):hit};
+  }
+  const forward=side();
+  line.reverse();knots.reverse();
+  const entry={controls,forward,backward:side()};
+  pathsByArc.set(coords,entry);
+  return entry;
+ }
+
+ function districts(data,epoch,ids,curves=data===root.GameMapSurvey?root.GameBorderCurves:null){
   const edition=data.dates[epoch];
   if(!edition||ids.length!==Object.keys(edition).length||!ids.every(id=>edition[id]!=null))return null;
-  const areas=new Map(),paths=[],edges=[],outer=[],sides=new Map();
+  const areas=new Map(),paths=[],hitPaths=[],edges=[],outer=[],sides=new Map();
   const grid={ox:-312,oy:-300,width:1092,height:1050,step:2};
   const zones=new Uint16Array(grid.width*grid.height);
   grid.costs=new Uint8Array(zones.length).fill(1);
   for(const [a,b] of data.wet)grid.costs.fill(3,a,b);
-  function chain(ref,owner,first){
-   const id=Math.abs(ref);
-   let arc=sides.get(id);
-   if(!arc){
-    const coords=data.arcs[id-1],points=[];
-    for(let i=0;i<coords.length;i+=2)points.push(coords[i]/32+' '+coords[i+1]/32);
-    arc={a:owner,b:ids.length,d:'M'+points.join('L'),points};
-    sides.set(id,arc);
-   }else arc.b=owner;
-   const ordered=ref<0?arc.points.slice().reverse():arc.points;
-   return first?'M'+ordered.join('L'):'L'+ordered.slice(1).join('L');
-  }
   ids.forEach((id,i)=>{
    const [rings,area,runs]=data.shapes[edition[id]];
-   paths.push(rings.map(r=>r.map((ref,j)=>chain(ref,i,j===0)).join('')+'Z').join(''));
+   let path='',hit='';
+   for(const ring of rings){
+    for(const [j,ref] of ring.entries()){
+     const key=Math.abs(ref);
+     let arc=sides.get(key);
+     if(!arc){
+      arc={a:i,b:ids.length,paths:arcPaths(data.arcs[key-1],curves?.[key])};
+      sides.set(key,arc);
+     }else arc.b=i;
+     const side=ref<0?arc.paths.backward:arc.paths.forward;
+     if(!j){path+=side.start;hit+=side.start;}
+     path+=side.draw;hit+=side.hit;
+    }
+    path+='Z';hit+='Z';
+   }
+   paths.push(path);hitPaths.push(hit);
    areas.set(id,area);
    for(const [a,b] of runs)zones.fill(i+1,a,b);
   });
-  for(const {a,b,d} of sides.values())(b===ids.length?outer:edges).push({a,b,d});
-  return {areas,grid,zones,paths,edges,outer};
+  for(const {a,b,paths:{forward}} of sides.values()){
+   (b===ids.length?outer:edges).push({a,b,d:forward.start+forward.draw});
+  }
+  return {areas,grid,zones,paths,edges,outer,hitPaths:curves?hitPaths:undefined};
  }
 
  // Split only the visible stroke. Route access, ice and voyage length are

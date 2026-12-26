@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../game');
 for(const name of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','world-chart','land-chart',
  'map-river-curves','project-map','map-geo-bridges','map-extent','map-administration','map-rim-districts','map-rim-data','map-rim',
- 'map-gis-data','map-survey','map-zhouhu','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
+ 'map-gis-data','map-survey','map-zhouhu','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
 const R=require('../game/map-realms.js'),realms=R.create(GameMapRelief),atlas=GameMapSurvey;
 const pack=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',[
  'import json,sys',"sys.path.insert(0,'source')",'from remake.world_campaign import additions',
@@ -46,6 +46,33 @@ for(const g of gates){
  for(const key of g.whole||[])assert.deepEqual(atlas.mouths[key],[0]);
  if(g.cut)assert.equal(atlas.mouths[g.cut][0],g.riverEnd);
 }
+// Reconstruct both orientations from the compiled controls independently.
+// Hit geometry is always the original GIS sequence, including small islands.
+const drawings=atlas.arcs.map((line,i)=>{
+ const ctrl=GameBorderCurves[i+1];
+ if(ctrl){
+  assert.equal(ctrl.length%6,2);
+  assert.deepEqual(ctrl.slice(0,2),line.slice(0,2).map(v=>2*v));
+  assert.deepEqual(ctrl.slice(-2),line.slice(-2).map(v=>2*v));
+ }
+ function path(a,scale,reverse){
+  const pts=[];
+  for(let j=0;j<a.length;j+=2)pts.push(a[j]/scale+' '+a[j+1]/scale);
+  if(reverse)pts.reverse();
+  const head=pts.shift();
+  const body=scale===64?'C'+pts.join(' '):'L'+pts.join('L');
+  return {head,body};
+ }
+ return [false,true].map(reverse=>({
+  ink:ctrl?path(ctrl,64,reverse):path(line,32,reverse),hit:path(line,32,reverse)
+ }));
+});
+function expected(rings,kind){
+ return rings.map(r=>r.map((ref,j)=>{
+  const {head,body}=drawings[Math.abs(ref)-1][+(ref<0)][kind];
+  return (j?'':'M'+head)+body;
+ }).join('')+'Z').join('');
+}
 // Build the expected perimeter directly from GIS ring membership, independent
 // of runtime adjacency, path order or the number of faces in a district.
 function check(mesh,ids,owners,epoch){
@@ -64,9 +91,8 @@ function check(mesh,ids,owners,epoch){
   assert(pair.length===1||pair.length===2&&pair[0][1]===-pair[1][1]);
   const left=pair[0][0],right=pair[1]?.[0]??'neutral';
   if(left===right)continue;
-  const points=[],arc=atlas.arcs[a-1];
-  for(let i=0;i<arc.length;i+=2)points.push(arc[i]/32+' '+arc[i+1]/32);
-  (left==='neutral'||right==='neutral'?frontier:internal).push(points.join('L'));
+  const {head,body}=drawings[a-1][0].ink;
+  (left==='neutral'||right==='neutral'?frontier:internal).push(head+body);
  }
  const seen=R.borders(mesh.edges,owners,mesh.outer);
  assert.deepEqual(seen.internal.split('M').slice(1).sort(),internal.sort(),String(epoch));
@@ -89,7 +115,16 @@ for(const folder of ['campaigns','supplements']){
   const ids=full.map(c=>c.id),owners=ids.map(id=>base.initial_owners[id]??outside.initial_owners[id]??'neutral');
   const {paths,areas,grid,zones}=mesh;
   assert.equal(ids.length,Object.keys(atlas.dates[epoch]).length);
+  const raw=GameSurveyView.districts(atlas,epoch,ids,null);
+  assert.deepEqual(raw.zones,zones);
+  assert.deepEqual(raw.grid,grid);
+  assert.deepEqual(raw.areas,areas);
+  assert.deepEqual(raw.paths,mesh.hitPaths);
+  assert.deepEqual(local.hitPaths,mesh.hitPaths.slice(0,core.length));
   for(const [i,c] of full.entries()){
+   const [rings]=atlas.shapes[atlas.dates[epoch][c.id]];
+   assert.equal(mesh.hitPaths[i],expected(rings,'hit'),c.id);
+   assert.equal(paths[i],expected(rings,'ink'),c.id);
    const [x,y]=GameMapRegistration.position(c);
    assert.equal(zones[Math.floor((y-grid.oy)/2)*grid.width+Math.floor((x-grid.ox)/2)],i+1,c.id);
    if(i<core.length){

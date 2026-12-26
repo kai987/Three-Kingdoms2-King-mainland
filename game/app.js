@@ -1626,16 +1626,18 @@ function bindDistrictPreview(preview,active,world){
  // group, reading ownership from this opening, never from the active save.
  const playable=new Set(preview.factions.map(f=>f.id));
  for(const group of [$('#realm-areas'),$('#realm-marks')]){
-  for(const node of group.querySelectorAll('[data-territory],[data-realm-title]')){
-   const owner=node.dataset.faction||node.dataset.realmTitle;
-   node.classList.toggle('selectable-realm',playable.has(owner));
-   node.classList.toggle('selected-realm',owner===preview.faction);
+  const separateHits=group.querySelector('[data-realm-hit]');
+  for(const node of group.querySelectorAll('[data-territory],[data-realm-title],[data-realm-hit]')){
+   const {faction,realmTitle,realmHit,territory}=node.dataset;
+   const owner=realmHit?preview.initial_owners[realmHit]:faction||realmTitle;
+   node.classList.toggle('selectable-realm',playable.has(owner)&&!(territory&&separateHits));
+   node.classList.toggle('selected-realm',!realmHit&&owner===preview.faction);
   }
   group.onclick=e=>{
    if(busy||preview.district||mapNavigation.shouldSuppressClick(e))return;
    const row=e.target.closest('.selectable-realm')?.dataset;
    if(!row)return;
-   const id=row.territory;
+   const id=row.realmHit||row.territory;
    if(setPreviewFaction(id?preview.initial_owners[id]:row.realmTitle,id,true))renderMap();
   };
  }
@@ -1645,9 +1647,13 @@ function bindDistrictPreview(preview,active,world){
   const mesh=mapRealms.districts({active,world,position:cityPoint});
   if(!mesh)return false;
   const colours=GameMapRealms.districtColours(mesh);
+  // The transparent original rings preserve picks even on a softened step.
+  const hits=mesh.hitPaths?.map((d,i)=>
+   `<path data-district-hit="${escapeHtml(active[i].id)}" fill="transparent" d="${d}"/>`
+  ).join('')||'';
   layer.innerHTML=active.map(({id},i)=>
-   `<path data-district="${escapeHtml(id)}" data-area="${mesh.areas.get(id)}" fill="${colours[i]}" d="${mesh.paths[i]}"/>`
-  ).join('')+`<path class="province-borders" d="${mesh.provincePath}"/><path class="district-outline"/>`;
+   `<path data-district="${escapeHtml(id)}" data-area="${mesh.areas.get(id)}" fill="${colours[i]}" d="${mesh.paths[i]}"${hits?' pointer-events="none"':''}/>`
+  ).join('')+hits+`<path class="province-borders" d="${mesh.provincePath}"/><path class="district-outline"/>`;
   return true;
  }
  function display(id){
@@ -1682,12 +1688,13 @@ function bindDistrictPreview(preview,active,world){
  }
  button.onclick=()=>{if(!busy)toggle(!preview.district);};
  layer.onclick=e=>{
-  if(!busy&&e.target.dataset.district&&!mapNavigation.shouldSuppressClick(e))select(e.target.dataset.district);
+  const id=e.target.dataset.districtHit||e.target.dataset.district;
+  if(!busy&&id&&!mapNavigation.shouldSuppressClick(e))select(id);
  };
  svg.onpointerover=e=>{
   if(!preview.district||e.pointerType!=='mouse'||e.buttons)return;
-  const row=e.target.closest('[data-district],[data-city],[data-city-label]')?.dataset;
-  display(row?.district||row?.city||row?.cityLabel||preview.district);
+  const row=e.target.closest('[data-district-hit],[data-district],[data-city],[data-city-label]')?.dataset;
+  display(row?.districtHit||row?.district||row?.city||row?.cityLabel||preview.district);
  };
  svg.onpointerleave=()=>{if(preview.district)display(preview.district);};
  if(preview.district)toggle(true);

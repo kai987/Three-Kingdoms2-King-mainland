@@ -505,6 +505,7 @@
   const provinces=order.map(i=>mesh.provinces[i]);
   const colours=districtColours(mesh);
   return {grid:mesh.grid,zones,edges,outer,provinces,provincePath:provinceLines(edges,provinces),
+   hitPaths:mesh.hitPaths&&order.map(i=>mesh.hitPaths[i]),
    paths:order.map(i=>mesh.paths[i]),areas:new Map(ids.map(id=>[id,mesh.areas.get(id)])),
    colours:order.map(i=>colours[i])};
  }
@@ -512,7 +513,7 @@
  function projectedDistricts(mesh,survey,convert,projectAnchor){
   const edge=e=>({...e,d:convert(e.d)});
   return {...mesh,survey,projectAnchor,provincePath:convert(mesh.provincePath),paths:mesh.paths.map(convert),
-   edges:mesh.edges.map(edge),outer:mesh.outer.map(edge)};
+   hitPaths:mesh.hitPaths?.map(convert),edges:mesh.edges.map(edge),outer:mesh.outer.map(edge)};
  }
 
  function campaignView(entry,ids,extent,wide){
@@ -526,7 +527,7 @@
   }
   if(wide)return entry.view;
   // The regional camera changes coordinates only. Land area and label
-  // placement still use the atlas grid. Its curves use absolute M/L/Q.
+  // placement still use the atlas grid. Its curves use absolute M/L/Q/C.
   if(!entry.local){
    const local=xy=>extent.equalArea(...extent.inverse(xy)).map(n=>+n.toFixed(3));
    const convert=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(_,x,y)=>local([+x,+y]).join(' '));
@@ -549,15 +550,17 @@
    meshes.set(key,entry);
    return entry;
   }
-  let grid,lookup,projection,chart,rim,admin,gis,atlas;
+  let grid,lookup,projection,chart,rim,admin,gis,atlas,curves;
   return (sites,world)=>{
    const extent=world.projection==='eqc'&&globalThis.GameMapExtent;
    grid??=unpack(relief);
    if(!extent&&(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step))return null;
    if(projection!==globalThis.GameMapExtent||chart!==globalThis.GameWorldChart||rim!==globalThis.GameRimDistricts||
-      admin!==globalThis.GameMapAdministration||gis!==globalThis.GameGISData||atlas!==globalThis.GameMapSurvey){
+      admin!==globalThis.GameMapAdministration||gis!==globalThis.GameGISData||atlas!==globalThis.GameMapSurvey||
+      curves!==globalThis.GameBorderCurves){
     meshes.clear();lookup=null;projection=globalThis.GameMapExtent;chart=globalThis.GameWorldChart;
     rim=globalThis.GameRimDistricts;admin=globalThis.GameMapAdministration;gis=globalThis.GameGISData;atlas=globalThis.GameMapSurvey;
+    curves=globalThis.GameBorderCurves;
    }
    const epoch=globalThis.GameMapRegistration?.epoch;
    const records=globalThis.GameGIS&&gis?.dates[epoch]?.sites;
@@ -699,18 +702,19 @@
  const crown='<path d="M-10-5 -5-1 0-8 5-1 10-5 8 5H-8Z M-8 8H8" fill="#ffda69" stroke="#26160a" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/>';
  const conflict='<circle r="10" fill="#982f20" stroke="#ffdd91" stroke-width="2"/><path d="M-5-5 5 5M5-5-5 5M-6 3-3 6M3 6 6 3" fill="none" stroke="white" stroke-width="2"/>';
 
- function paintAreas(group,mesh,sites,owners,colours,targets,escape){
+ function paintAreas(group,mesh,sites,owners,colours,targets,escape,opening){
   const {frontier,internal}=borders(mesh.edges,owners,mesh.outer);
-  const patches=[],hatching=[];
+  const patches=[],hatching=[],hits=[];
   mesh.paths.forEach((path,i)=>{
    const id=escape(sites[i][0]);
    patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"/>`);
+   if(opening&&mesh.hitPaths)hits.push(`<path data-realm-hit="${id}" fill="transparent" d="${mesh.hitPaths[i]}"/>`);
    if(targets.has(sites[i][0]))hatching.push(`<path data-disputed="${id}" fill="url(#realm-stripes)" d="${path}"/>`);
   });
   group.innerHTML=`<defs><pattern id="realm-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
     <rect width="5" height="12" fill="#ff4321" fill-opacity=".74"/><path d="M5 0V12" stroke="#ffdf9f" stroke-width="2"/>
    </pattern><path id="realm-border" d="${internal}${frontier}" vector-effect="non-scaling-stroke"/></defs>
-   <g class="realm-tints">${patches.join('')}</g>${hatching.join('')}
+   <g class="realm-tints">${patches.join('')}</g>${hatching.join('')}${hits.join('')}
    <path class="province-borders" d="${mesh.provincePath}"/>
    <use class="realm-halo" href="#realm-border"/><use class="realm-case" href="#realm-border"/><use class="realm-rim" href="#realm-border"/>`;
  }
@@ -764,7 +768,7 @@
     domain=ownership;
    }
    const names=anchors.map(({i})=>context.owner(sites[i][0]));
-   const key=JSON.stringify([ownership,colours,names,[...seats],[...targets]]);
+   const key=JSON.stringify([ownership,colours,names,[...seats],[...targets],!!context.opening]);
    if(mesh!==shape||key!==signature){
     // Build detached once. A date/focus-only scene replacement can reattach
     // the groups without parsing every border or projecting any grid cells.
@@ -774,7 +778,7 @@
      if(size<14)return '';
      return `<text class="realm-title" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" color="${colours[i]}">${escape(label)}</text>`;
     }).join('');
-    paintAreas(layer,shape,sites,owners,colours,targets,escape);
+    paintAreas(layer,shape,sites,owners,colours,targets,escape,context.opening);
     marks.innerHTML=titles+sites.map(([id,x,y],i)=>{
      const base=seats.get(owners[i])===id;
      return (base?`<g data-headquarters="${escape(id)}" transform="translate(${x-11} ${y-11}) scale(.6)">${crown}</g>`:'')+

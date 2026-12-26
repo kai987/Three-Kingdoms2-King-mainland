@@ -65,6 +65,9 @@ svg.fire('pointerdown',touch(5,350,250));win.fire('pointerup',touch(5,350,250));
 svg.fire('click',touch(5,346,254));assert.deepEqual(districts,['changsha']);
 svg.fire('pointerdown',touch(6,350,250));win.fire('pointermove',touch(6,400,250));win.fire('pointerup',touch(6,400,250));
 svg.fire('click',touch(6,400,250));assert.deepEqual(districts,['changsha'],'Pan must not select');
+svg.ownerDocument.elementFromPoint=()=>({dataset:{districtHit:'xinggu'}});
+svg.fire('pointerdown',touch(7,350,250));win.fire('pointerup',touch(7,350,250));
+svg.fire('click',touch(7,346,254));assert.deepEqual(districts,['changsha','xinggu']);
 nav.zoomBy(1e6);near(nav.snapshot().zoom,4);nav.zoomBy(1e-6);near(nav.snapshot().zoom,1);const final=changes;nav.destroy();svg.fire('wheel',{deltaY:-100});win.fire('pointermove',{clientX:600});assert.equal(changes,final);assert(!svg.captured.size);
 console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed');
 

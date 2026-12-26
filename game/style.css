@@ -1816,7 +1816,8 @@ body[data-map-screen] #map-topics button[aria-pressed=true]{
  fill:none;stroke:#fff5b6;stroke-width:2.3;pointer-events:none;
  filter:drop-shadow(0 0 2px #361603) drop-shadow(0 0 1px #361603)
 }
-#world-map.dragging [data-district]{cursor:grabbing}
+#district-layer [data-district-hit]{cursor:pointer}
+#world-map.dragging :is([data-district],[data-district-hit]){cursor:grabbing}
 .district-seat{fill:#1d2a27;stroke:#fff2c4;stroke-width:1.6}
 .city-hit:is(:hover,:focus-visible) .district-seat{fill:#fff6ad;stroke:#1a221c;stroke-width:3;r:7px}
 #district-bar{
