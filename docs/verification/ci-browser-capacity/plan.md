@@ -1,0 +1,7 @@
+# Full browser CI scheduling
+
+Control is main 7c16af675cbe7f04db845306281ae90be04c71ff. [Run 51970041580](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51970041580) verified the same source tree through PR 155. Its eight Chromium shards and latest successful full control took 31m39s end to end. The two projects each selected 86 tests. Other runs with different source trees are diagnostic only.
+
+Change only the full browser assignment. Keep four jobs per device, reserve one single-worker job for the three resource-intensive cases, and fill remaining space by projected time per worker. Preserve independent local, scoped and sample settings, both opening batches, case order within each job, pinned tooling, trace settings, all timeouts, zero retries and the final coverage gate. Keep the reviewed weights fixed.
+
+Run the complete Web campaign checks manually on the development branch. Require every applicable check to pass and identical case IDs and titles exactly once per device. Compare the longest browser test step, workflow creation to completion, total browser job seconds and final campaign completion. Target at least 10% less time on the slowest browser step and the complete workflow, without increasing total browser job seconds. Report failures and retries separately. This is a single hosted comparison with variable queue and machine speeds, not a statistical speed guarantee.
