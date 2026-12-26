@@ -7,7 +7,7 @@ DISCORD = 40
 DANGEROUS = 20
 ENEMY = 0
 
-HAN = ('han', 'ding_yuan', 'liu_yan', 'wu', 'gongsun_zan', 'dong_zhuo', 'ma_teng', 'shi_xie')
+HAN = ('han', 'ding_yuan', 'liu_yan', 'shu', 'wu', 'gongsun_zan', 'dong_zhuo', 'ma_teng', 'shi_xie')
 ANTI_DONG = (
     'yuan_shao', 'wei', 'shu', 'sun_jian', 'gongsun_zan', 'ma_teng', 'liu_biao',
     'yuan_shu', 'han_fu', 'kong_zhou', 'liu_dai', 'wang_kuang', 'qiao_mao',

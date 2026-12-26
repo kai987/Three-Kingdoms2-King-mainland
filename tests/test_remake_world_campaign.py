@@ -446,7 +446,7 @@ class FrontierIdentities(TestCase):
                     if not p.name.startswith('kin-')}
         families = {sha256(p.read_bytes()).digest() for p in files.glob('kin-*.webp')}
         self.assertEqual(len(original),447)
-        self.assertEqual(len(families),96)
+        self.assertEqual(len(families),360)
         self.assertTrue(original.isdisjoint(families))
         for key in [*world_campaign.V11_SITES,*world_campaign.silk_courts.COURTS]:
             for title in ('chief','guard'):

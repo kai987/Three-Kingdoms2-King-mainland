@@ -2402,6 +2402,12 @@ function cityMonsoonShipments(id){
   ${monsoonRangeText(row.interval)}${row.credit_cap==null?'':` · ${battleText('在途計入上限','輸送中の算入上限')} ${row.credit_cap.toLocaleString(GameI18n.locale)}`}${row.received===null?'':` · ${battleText('實際入倉','実際の入庫量')} ${row.received}`}</p>`).join('');
 }
 
+// In the volunteer opening the engine assigns a field commander automatically.
+// Distinguish that role from the historical office of commandery administrator.
+function localCommandLabel(id,year,history,owner){
+ return year===184&&owner===history?.opening?.owner&&history?.opening?.basis==='youzhou_184'?
+  (id==='fanyang'?battleText('義將','義将'):battleText('守將','守将')):battleText('太守','太守');
+}
 async function showCityInformation(id,{local=false}={}){
  const preview=setupPreview,title=cityName(id)+' · 城池资料',close='<button data-cancel autofocus>关闭资料</button>';
  // Live inspection already has the roster. Open once and let the active
@@ -2441,7 +2447,7 @@ async function showCityInformation(id,{local=false}={}){
    ${developmentStats}
    ${GameI18n.t(cityName(id))!==GameI18n.t(seatName(id))?`<p class="small" data-city-alias>${cityCommandText('城址別稱','別称')} ${escapeHtml(seatName(id))}</p>`:''}
    ${administration?`<p class="small" data-city-administration>${cityCommandText(`建置 ${administration.zh}`,`行政区分 ${administration.ja}`)}</p>`:''}
-   ${governor?`<p data-city-governor="${escapeHtml(String(governor.id))}">${battleText('太守','太守')} <span>${escapeHtml(governor.name)}</span></p>`:''}
+   ${governor?`<p data-city-governor="${escapeHtml(String(governor.id))}">${localCommandLabel(id,data.year,history,c.owner)} <span>${escapeHtml(governor.name)}</span></p>`:''}
    ${history?.summary_i18n?`<div class="city-island-status" data-island-status="${id}"><p data-locale-only="zh-Hant" data-l10n-native="zh-Hant">${escapeHtml(history.summary_i18n['zh-Hant'])}</p><p data-locale-only="ja" data-l10n-native="ja">${escapeHtml(history.summary_i18n.ja)}</p></div>`:''}
    ${naming?.detail?`<p class="small">${escapeHtml(naming.detail)}</p>`:''}
    ${history?`<details class="scenario-notes city-history"><summary>年代与开局归属依据</summary>${sourceEvidence(`<p>${escapeHtml(history.detail)}</p>${openingNote}${historySources}`,history.detail_ja||'都市の年代・開始時所属について、史料の記録と本作の配置設定を区別しています。詳細な根拠と資料の精度は原資料で確認できます。')}<p>驻将按攻略参考、君主营地和同势力防务调配安排；史料任职会单独注明，不代表所有驻将均为史实郡守。</p>${garrisonHistory}</details>`:''}
@@ -3337,7 +3343,7 @@ function cityPortraitStats(city){
  const population=t.city_development?.cities?.[city.id]?.population??view.game.extension?.city_development?.cities?.[city.id]?.population;
  const troops=city.roster.officer_ids.reduce((n,i)=>n+(view.game.officers[i]?.troops||0),0);
  const items=[
-  [battleText('太守','太守'),governor!=null&&view.game.officers[governor]?escapeHtml(name(governor)):'—'],
+  [localCommandLabel(city.id,view.game.year,t.city_history?.[city.id],city.owner),governor!=null&&view.game.officers[governor]?escapeHtml(name(governor)):'—'],
   [battleText('人口','人口'),population?.toLocaleString('en-US')??'—'],
   [battleText('駐軍','駐屯兵'),troops.toLocaleString('en-US')]
  ];

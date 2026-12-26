@@ -64,6 +64,10 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'treasure-found', 'treasure-search-failed', 'treasure-sold', 'wedding', 'wu-southern-mission',
                    # BEGIN history-arc
                    'historical-arc-scarves',
+                   'historical-arc-zhuo',
+                   'historical-arc-zoujing',
+                   'historical-arc-guangyang',
+                   'historical-arc-zhoumu',
                    'historical-arc-guangzong',
                    'historical-arc-zhangjue',
                    'historical-arc-hejin',
@@ -635,7 +639,7 @@ def frontier_portrait_static_assets(here=HERE):
     result = {}
     for target in sorted(folder.glob('*.webp')):
         if (target.is_symlink() or not target.is_file() or not re.fullmatch(
-                r'(?:kin-(?:0[1-9]|[1-8][0-9]|9[0-6])|local-[a-z_]{2,24}-[1-5]|world-zhouhu-(?:chief|guard))\.webp', target.name)):
+                r'(?:kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)|local-[a-z_]{2,24}-[1-5]|world-zhouhu-(?:chief|guard))\.webp', target.name)):
             continue
         path = target.relative_to(root).as_posix()
         result['/'+path] = (path, 'image/webp')

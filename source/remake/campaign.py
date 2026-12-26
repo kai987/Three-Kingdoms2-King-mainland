@@ -190,7 +190,7 @@ def _before_map_221(data):
 
 
 class Catalog:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, playable=False):
         self.path = Path(path)
         raw = self.path.read_bytes()
         self.sha256 = hashlib.sha256(raw).hexdigest()
@@ -205,6 +205,10 @@ class Catalog:
         self.appearance_year_corrections = san14_appearance_reference.apply(self.data)
         self.appearance_year_corrections.update(succession.apply_appearance_corrections(self.data))
         san14_opening_posts.apply(self.data)
+        from . import youzhou
+        youzhou.annotate(self.data)
+        if playable:
+            self.sha256 = youzhou.opening(self.data, self.sha256)
         runan_campaign.configure_catalog(self.data)
         from . import canals
         canals.configure(self.data)

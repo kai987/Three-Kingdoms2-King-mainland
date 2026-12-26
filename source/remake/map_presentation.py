@@ -11,6 +11,17 @@ def presentation():
     return json.loads(path.read_text())
 
 
+@lru_cache(maxsize=1)
+def campaign_presentation():
+    # The approved GIS input is also used by timing geometry checks.
+    # Only the play view replaces its undated Wei-period annotation.
+    base = presentation()
+    names = base['city_names']
+    yan = dict(names['yan'], polity='东汉至西晋', role='幽州治所，建置沿革见城池资料',
+               source='https://zh.wikisource.org/zh-hant/後漢書/卷113#幽州')
+    return dict(base, city_names=dict(names, yan=yan))
+
+
 def city_names(catalog,year,month=1):
     overrides=presentation()['city_names']
     names={}
@@ -36,6 +47,14 @@ _DATED_DISTRICTS = frozenset((
 ))
 
 
+def administrative_name(data, site, year, month):
+    history = data.get('city_history', {}).get(site['id'], {})
+    for row in reversed(history.get('administrative_names', ())):
+        if tuple(row['from_date']) <= (year, month):
+            return row['zh']
+    return site['name']
+
+
 def map_names(data, year, month, names, profiles):
     """Sparse aliases. Dated seats remain available to events and city details."""
     aliases = {}
@@ -49,6 +68,10 @@ def map_names(data, year, month, names, profiles):
         key = site['id']
         if key in district_until and opening < district_until[key]:
             aliases[key] = site['name']
+            continue
+        if key == 'yan':
+            label = administrative_name(data, site, year, month)
+            aliases[key] = label[:-1] if len(label) > 2 else label
             continue
         profile = profiles.get(key, {})
         if profile.get('kind') != 'frontier_outpost' and profile.get('tier') in ('large', 'giant'):

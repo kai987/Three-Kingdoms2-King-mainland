@@ -162,6 +162,75 @@ class Households(unittest.TestCase):
         self.assertGreater(len(candidates),1)
         self.assertEqual({r['female_rate'] for r in candidates},{70})
 
+    def test_every_three_and_four_style_pair_and_same_style_regional_fallbacks(self):
+        from itertools import combinations
+        for n, minimum, maximum in [(3,217,256), (4,257,286)]:
+            used=set()
+            for styles in combinations(art._PALETTE,n):
+                areas=[art.REGIONS[art._STYLES.index(s)] for s in styles]
+                parents=[{a:512,b:512} for a,b in (areas[:2],areas[-2:])]
+                weights=art.merge(*parents)
+                self.assertEqual(len(weights),n)
+                self.assertEqual(sum(weights.values()),1024)
+                for gender in ['male','female']:
+                    face=art.descendant(weights,gender,1,set())
+                    self.assertEqual(face,art.descendant(art.merge(*parents[::-1]),gender,1,set()))
+                    self.assertNotIn(face,used)
+                    self.assertNotEqual(face,art.descendant(weights,gender,1,{face}))
+                    self.assertNotEqual(face,art.descendant(weights,gender,1,set(),1))
+                    used.add(face)
+            self.assertEqual(used,set(art.KEYS[minimum-1:maximum]))
+        # Different places that share the Han costume style still receive
+        # separate three- and four-origin portraits.
+        for areas in [('plain','shu','jiangdong','south'), ('steppe','plain','shu','tarim')]:
+            faces=[art.descendant(dict(zip(areas,w)),'female',1,set())
+                   for w in ((512,512),(512,256,256),(256,256,256,256))]
+            self.assertEqual(len(set(faces)),3)
+            self.assertTrue(all(face in art.KEYS[96:] for face in faces))
+        many={k:64 for k in art.REGIONS}
+        self.assertIn(art.descendant(many,'male',0,set()),art.KEYS[256:286])
+
+    def test_two_origin_direction_and_variation(self):
+        from itertools import combinations
+        for a,b in combinations(art._PALETTE,2):
+            first,second=(art.REGIONS[art._STYLES.index(k)] for k in (a,b))
+            for gender in ['male','female']:
+                def face(n,roll=0,sibling=0):
+                    return art.descendant({first:n,second:1024-n},gender,roll,set(),sibling)
+                self.assertEqual(len({face(512),face(512,1),face(768),face(256),face(896),face(128)}),6)
+                self.assertNotEqual(face(512),face(512,0,1))
+                self.assertNotEqual(face(768),face(768,0,1))
+                self.assertEqual(face(512,0),face(512,1,1))
+
+    def test_newborn_and_legacy_art_survive_enlistment_and_restore(self):
+        for version in (1,2):
+            self.start('wei')
+            state=self.order(city='wei',first=520,second=815)
+            family=state.extension[h.FIELD]
+            family['month']-=1
+            couple=family['couples'][0]
+            couple['start']-=225
+            couple['origin']=dict(plain=256,steppe=256,india=256,persia=256)
+            with patch.object(h,'_age',return_value=30), patch.object(staff,'_seed',return_value=1):
+                h.settle(self.game,state)
+            key,child=next(iter(family['children'].items()))
+            self.assertEqual(child['art_version'],2)
+            child['birth']-=216
+            if version==1:
+                del child['art_version']
+            record=h._child_record(self.game,state,key)
+            self.assertIn(record['portrait'],art.KEYS[:96] if version==1 else art.KEYS[256:286])
+            family['month']-=1
+            h.settle(self.game,state)
+            self.assertIn(key,state.officers)
+            self.order("delegate",city="wei",automatic=True,military=True,personnel=True,development="balanced")
+            restored=self.restore()
+            self.assertEqual(h._child_record(self.game,restored,key),record)
+            self.assertEqual(restored.extension['civil_staff']['people'][key]['portrait'],record['portrait'])
+            restored.extension[h.FIELD]['children'][key]['art_version']=True
+            with self.assertRaises(ValueError):
+                h.validate(self.game,restored)
+
     def test_new_faces_gender_and_stats(self):
         state = self.start()
         self.assertEqual(70,h.female_rate(state))

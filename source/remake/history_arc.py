@@ -1,7 +1,7 @@
 """Conditional chapters. The city command and the two end-turn paths share resolve()."""
 from dataclasses import replace
 
-from . import dated_events, domestic, officer_relations
+from . import dated_events, domestic, officer_relations, youzhou
 from .errors import GameError
 from .history_stories import STORIES, BY_MONTH
 from .officers import transfer_officers
@@ -10,7 +10,7 @@ COMMAND = 'history_choice'
 RECEIPTS = 'historical_campaigns'
 FIELDS = {'branch', 'gold', 'grain', 'morale', 'relation', 'troops'}
 # Parent must have taken the historical branch, even after log rotation.
-PARENTS = dict(guangzong='scarves', eunuchs='hejin', capital='eunuchs', changan='lubu',
+PARENTS = dict(zoujing='zhuo', guangzong='scarves', eunuchs='hejin', capital='eunuchs', changan='lubu',
                sunquan='sunce', wuchao='xuyou', fire='huang', maicheng='white',
                masu='jieting', weiyan='wuzhang', regent='baidi', chengdu='yinping',
                zhonghui='chengdu', seal='himiko', jianye='fleet', jiahq='fleet')
@@ -30,7 +30,8 @@ RAIDS = dict(guangzong=20, wuchao=40, fire=35, white=20, jieting=25,
              jluo=12, jhouhe=12)
 CONFLICTS = set(RAIDS) | (SURRENDER - {'southcourt'}) | {'fleet','jiahq','xuyou','huang','maicheng'}
 # Political alternatives still carry a cost but do not remove a person or city.
-SPIRIT = dict(southescort=8, scarves=10, sunquan=8, wei=10, han=10, wu=10, jin=10, regent=8,
+SPIRIT = dict(zhuo=6, guangyang=-6,
+              southescort=8, scarves=10, sunquan=8, wei=10, han=10, wu=10, jin=10, regent=8,
               sima=6, ganlu=-10, khan=10, seal=5, fleet=8, huang=5, himiko=4, steppe=-8,
               capital=-10, eunuchs=-10, kebineng=-10, floodfan=-20, chencang=-4, wuyin=10, qishan=-3,
               jlongxi=-2, jtao=4, jescort=3, jniutou=-8, jxiping=-3, jnanan=-5,
@@ -43,6 +44,7 @@ CAMPAIGN_TARGETS = {story.kind: tuple(city for city, _ in story.seats[1:])
 CAMPAIGN_TARGETS['historical_arc_floodfan'] = ('xiangyang',)
 CAMPAIGN_TARGETS['historical_arc_fleet'] = ('danyang','lujiang','wuchang','jiangxia',
                                             'nanjun','jianping','yidu')
+FRIENDLY = frozenset(('seal','himiko','zoujing'))
 COST = 50
 REPRIEVES = 'history_reprieves'
 
@@ -121,6 +123,8 @@ def _due(game, state):
 
 
 def _parent_ok(s, receipts, choices, catalog):
+    if s.key in youzhou.CHAPTERS and not catalog.data.get('youzhou_opening'):
+        return False
     parent = PARENTS.get(s.key)
     if parent and choices.get(kind(parent)) != 'record':
         return False
@@ -152,6 +156,10 @@ def _eligible(game, state, s, choices):
     from .historical_campaigns import attack_blocked
     if len(sides) == 2 and s.key in CONFLICTS and attack_blocked(state, *sides):
         return False
+    if s.key == 'zoujing':
+        from . import diplomacy
+        if diplomacy.relation(state, *sides) < 50:
+            return False
     if s.key == 'ganlu' and x['leaders']['wei'] not in state.cities['henan'].roster.officer_ids:
         return False
     for person, side, ruler in s.cast:
@@ -328,7 +336,7 @@ def _resolve(game,state,s,options):
         domestic.add_reserves(game,state,east,split,morale_value=before[2])
         actual['troops'] = split
     if options and len(sides)==2 and diplomacy.KEY in x and key not in SURRENDER:
-        delta = 10 if key in ('seal','himiko') else -8
+        delta = 10 if key in FRIENDLY else -8
         old = diplomacy.relation(state,*sides)
         actual['relation'] = diplomacy._change_relation(state,*sides,delta)-old
     unit = x.get('domestic',{}).get('cities',{}).get(city.id)
@@ -378,7 +386,12 @@ def valid_details(s,d):
     if d['branch']=='diverge':
         return (-COST <= d['gold'] <= 0 and d['grain']==d['relation']==d['troops']==0
                 and 0<=d['morale']<=4)
-    if s.key in ('xiyu','pallava'):
+    if s.key in ('zhuo', 'guangyang'):
+        low, high = sorted((0, SPIRIT[s.key]))
+        return low <= d['morale'] <= high and all(d[k] == 0 for k in FIELDS - {'branch','morale'})
+    if s.key == 'zoujing':
+        return 0 <= d['relation'] <= 10 and all(d[k] == 0 for k in FIELDS - {'branch','relation'})
+    if s.key in ('xiyu','pallava','zhoumu'):
         return all(d[k] == 0 for k in FIELDS - {'branch'})
     if s.key == 'longzhong':
         return 0 <= d['relation'] <= 10 and d['gold'] == d['grain'] == d['troops'] == d['morale'] == 0
@@ -387,7 +400,7 @@ def valid_details(s,d):
     if len(set(side for _,side in s.seats)) == 1 or s.key in SURRENDER:
         if d['relation'] != 0:
             return False
-    elif s.key in ('himiko','seal'):
+    elif s.key in FRIENDLY:
         if not 0 <= d['relation'] <= 10:
             return False
     elif not -8 <= d['relation'] <= 0:

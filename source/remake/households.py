@@ -256,7 +256,12 @@ def _child_record(game, state, key):
     given = GIVEN[gender]
     name = surname + staff._FIRST[roll//2 % len(staff._FIRST)] + given[roll//127 % len(given)]
     faces = {state.extension['civil_staff']['people'].get(p,{}).get('portrait') for p in (father,mother)}
-    portrait = art.descendant(child['origin'],gender,roll//131,faces,child['sibling'])
+    edition = child.get('art_version', 1)
+    face_roll = roll // 131
+    if edition >= 2 and len(child['origin']) == 2:
+        # Same starting offset within the family, then rotate by sibling.
+        face_roll = staff._seed(f'kin:{state.seed}:{father}:{mother}')
+    portrait = art.descendant(child['origin'], gender, face_roll, faces, child['sibling'], edition=edition)
     profile = abilities(seed,child['stats'])
     profile['health_max'] = 65 + roll//29 % 26
     return dict(id=key, name=name, gender=gender, portrait=portrait, profile=profile,
@@ -323,7 +328,7 @@ def settle(game, state):
         key = f"clerk-{people['next_id']:06d}"
         people['next_id'] += 1
         gender_roll = staff._seed(_child_seed(state,key,a,b,now)) % 2
-        children[key] = dict(pair=i, birth=now, sibling=siblings[i,gender_roll], origin=couple['origin'].copy(),
+        children[key] = dict(pair=i, birth=now, art_version=art.EDITION, sibling=siblings[i,gender_roll], origin=couple['origin'].copy(),
                              stats=[_stats(state.officers[k]) for k in (a,b)])
         if couple['owner'] == state.player:
             person = _child_record(game,state,key)
@@ -367,7 +372,8 @@ def validate(game, state):
     for key,child in sorted(pool['children'].items(),key=lambda r:(len(r[0]),r[0])):
         valid(isinstance(key,str) and staff._ID.fullmatch(key) and
               key == f"clerk-{int(key[6:]):06d}" and 1 <= int(key[6:]) < state.extension['civil_staff']['next_id']
-              and isinstance(child,dict) and set(child)=={'pair','birth','origin','stats','sibling'}
+              and isinstance(child,dict) and set(child)-{'art_version'}=={'pair','birth','origin','stats','sibling'}
+              and ('art_version' not in child or staff._int(child['art_version'],2,art.EDITION))
               and staff._int(child['pair'],0,len(pool['couples'])-1)
               and staff._int(child['birth'],0,now))
         i = child['pair']

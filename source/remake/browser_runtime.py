@@ -114,7 +114,7 @@ class BrowserRuntime:
         cache = self.session.catalogs
         if scenario not in cache:
             try:
-                catalog = Catalog(self.catalog_paths[scenario])
+                catalog = Catalog(self.catalog_paths[scenario], playable=True)
                 if catalog.data['id'] != scenario:
                     raise ValueError('Catalog identity mismatch')
             except (OSError, ValueError, KeyError, TypeError, AssertionError):

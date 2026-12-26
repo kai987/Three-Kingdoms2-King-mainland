@@ -224,6 +224,10 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  assert.equal(timeline.length,208);
  assert.equal(new Set(timeline.map(row=>row[1])).size,208);
  timeline.splice(timeline.findIndex(row=>row[1]==='yiling'),0,['mainland221-07','record-201','wei','201','history']);
+ // The 188 petition now starts at court. Keep the archived Map 5.10 timeline intact.
+ const petition=timeline.find(row=>row[1]==='record-004');
+ assert.deepEqual(petition.slice(0,3),['mainland184-02','record-004','liu_yan']);
+ petition[2]='han';
  const expected=timeline.slice(1).map(row=>row[1]);
  const sequence=api.gallery(rows);
  assert.deepEqual(Array.from(sequence,s=>s.large.split('/').at(-1)),timeline.map(r=>r[1]+'.webp'));

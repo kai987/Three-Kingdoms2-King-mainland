@@ -152,8 +152,30 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assertScene(ui.modal.innerHTML,'historical-arc-pallava');
   ui.events.dispose();
  }
+ for(const [key,year,month,sides,cities,people,morale,relation] of [
+  ['zhuo',184,2,['shu'],['fanyang'],[952,147,656,185],6,0],
+  ['zoujing',184,3,['shu','han'],['fanyang','yan'],[952,472],0,10],
+  ['guangyang',184,4,['han'],['yan'],[],-6,0],
+  ['zhoumu',188,3,['han'],['henan'],[925,932],0,0]
+ ])for(const locale of ['zh-Hant','ja'])for(const branch of ['record','diverge']){
+  const historic=branch==='record';
+  const event=row(1,'historical_arc_'+key,{year,month,day:1,audience:'world',factions:sides,
+   city_ids:cities,person_ids:people.map(n=>'san14-candidate-'+String(n).padStart(4,'0')),
+   details:{branch,gold:historic?0:-50,grain:0,relation:historic?relation:0,morale:historic?morale:4,troops:0}});
+  assert(validEvent(event),key);
+  for(const change of [{month:month+1},{year:190},{city_ids:['jingzhao']},{factions:['wei']},
+                        {person_ids:['san14-candidate-0521']},{details:{...event.details,troops:1}}]){
+   assert(!validEvent({...event,...change}),key);
+  }
+  const ui=fixture([event],{dialogue:require('../game/dialogue.js')});
+  ui.i18n.locale=locale;
+  ui.events.observe(view([event]),{newGame:true});ui.drain();
+  assertScene(ui.modal.innerHTML,'historical-arc-'+key);
+  assert(ui.modal.innerHTML.includes(key==='guangyang'?(locale==='ja'?'広陽':'廣陽'):key==='zhoumu'?'州牧':'涿'));
+  ui.events.dispose();
+ }
  const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,192);
+ assert.equal(sceneIds.length,196);
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
  for(const [kind,w] of workEntries){
@@ -201,7 +223,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,206,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,210,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');

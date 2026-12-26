@@ -29,8 +29,9 @@ PORTRAIT_POOLS = {
     'male': tuple(f'clerk-{number:02d}' for number in range(1, 8)),
     'female': tuple(f'clerk-{number:02d}' for number in range(8, 11)),
 }
-PORTRAITS = (family_portraits.KEYS + LEGACY_PORTRAITS + PORTRAIT_POOLS['male'] + PORTRAIT_POOLS['female']
-             + tuple(f'local-{key}-{i}' for key in local_staff.NAMES for i in range(1,6)))
+PORTRAITS = (family_portraits.KEYS[:96] + LEGACY_PORTRAITS + PORTRAIT_POOLS['male'] + PORTRAIT_POOLS['female']
+             + tuple(f'local-{key}-{i}' for key in local_staff.NAMES for i in range(1,6))
+             + family_portraits.KEYS[96:])
 _ID = re.compile(r'clerk-([0-9]{6,12})\Z')
 _CITY_FIELDS = {'owner', 'owner_since_tick', 'shortage_since_month',
                 'zero_since_tick', 'last_checked_month', 'misses',

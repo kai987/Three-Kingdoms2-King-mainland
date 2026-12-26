@@ -4,7 +4,7 @@ from threading import RLock
 from .view_transport import encoding
 from . import agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
-from .map_presentation import city_names,map_names,presentation,faction_colors
+from .map_presentation import administrative_name,city_names,map_names,campaign_presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
                            monthly_income, opening_monthly_income, profile_at, profiles_at, stationed_troops, town_level)
 from .officer_relations import opening_values
@@ -97,6 +97,8 @@ def preview_city_history(catalog):
     for city, history in catalog.data.get('city_history', {}).items():
         hints = {key: history[key] for key in ('neutral_label', 'summary_i18n', 'detail_ja', 'chronology')
                  if key in history}
+        if city == 'yan' and 'administrative_names' in history:
+            hints['administrative_names'] = history['administrative_names']
         basis = history.get('opening', {}).get('basis')
         if basis:
             hints['opening'] = {'basis': basis}
@@ -108,7 +110,7 @@ def preview_city_history(catalog):
 class CampaignSession:
     def __init__(self, paths, *, initial_scenario=None, record_journal=True):
         self.record_journal = record_journal
-        catalogs=[Catalog(path) for path in paths]
+        catalogs=[Catalog(path, playable=True) for path in paths]
         if not catalogs:
             raise ValueError('Current campaign catalogs are required')
         self.catalogs={c.data['id']:c for c in catalogs}
@@ -183,9 +185,10 @@ class CampaignSession:
         year=date.year if self.game.state else date['start_year']
         month=date.month if self.game.state else date['start_month']
         names=city_names(self.game.catalog,year,month)
-        result['catalog']['cities']=[dict(c,name=names[c['id']],administrative_name=c['name'])
+        result['catalog']['cities']=[dict(c,name=names[c['id']],administrative_name=administrative_name(self.game.catalog.data,c,year,month)
+                                          if c['id']=='yan' else c['name'])
                                      for c in result['catalog']['cities']]
-        result['catalog']['map_presentation']=presentation()
+        result['catalog']['map_presentation']=campaign_presentation()
         profiles=profiles_at(self.game.catalog.data,year,month)
         result['catalog']['city_profiles']=profiles
         result['catalog']['map_names']=map_names(self.game.catalog.data,year,month,names,profiles)
@@ -619,6 +622,10 @@ class CampaignSession:
             world=world_campaign.identity(base.sha256)
             def previous(key):
                 return digest==survey_march.identity(key, previous=True)
+            if base.data.get('youzhou_opening') and digest not in (
+                    base.sha256, world, survey_march.identity(base.sha256), survey_march.identity(world)):
+                base = Catalog(base.path)
+                world = world_campaign.identity(base.sha256)
             full=digest in (world, survey_march.identity(world)) or previous(world)
             catalog=self.world_catalog(base) if full else base
             if digest==survey_march.identity(catalog.sha256) or previous(catalog.sha256):

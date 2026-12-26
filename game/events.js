@@ -9,6 +9,10 @@
   ...canals?.chapters,
  // BEGIN history-arc
   historical_arc_scarves:{"counts":[2,2,2],"front":false,"title":["黃巾舉事","黄巾の蜂起"],"text":["張角以太平道聯絡各地，事洩後各方提前起兵。","張角は太平道の信徒を各地で組織し、発覚を機に一斉に挙兵した。"],"alternative":["分散部眾，避開廣宗決戰","兵を分けて広宗の決戦を避ける"],"effect":["依史勢推進 · 士氣 +10 · 外交 -8","史実に沿って進める · 士気 +10 · 外交 -8"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
+  historical_arc_zhuo:{"counts":[1,4,1],"front":false,"title":["涿郡募義","涿郡の義勇兵"],"text":["張世平、蘇雙販馬至涿，資助劉備聚眾。關羽、張飛早年追隨，簡雍與劉備少相識。二月同聚為劇本推定。","馬商の張世平と蘇双が涿で劉備の挙兵を援助した。早くから従った関羽・張飛と旧友の簡雍が2月にそろうのは本作の設定。"],"alternative":["留守鄉里，暫緩應募","郷里を守り、出陣を見送る"],"effect":["聚眾扶漢 · 士氣 +6","義勇兵を募る · 士気 +6"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"],["三國志/卷36","https://zh.wikisource.org/zh-hant/三國志/卷36"],["三國志/卷38","https://zh.wikisource.org/zh-hant/三國志/卷38"]],"opening":{"year":184,"month":2,"sides":["shu"],"cities":["fanyang"],"people":["san14-candidate-0952","san14-candidate-0147","san14-candidate-0656","san14-candidate-0185"],"morale":6,"relation":0}},
+  historical_arc_zoujing:{"counts":[2,2,2],"front":false,"title":["從鄒靖討黃巾","鄒靖に従い黄巾を討つ"],"text":["劉備率部眾隨校尉鄒靖討黃巾。三月會師為推定，行軍與勝負由本局決定。","劉備は配下を率い、校尉の鄒靖に従って黄巾を討った。3月の合流は推定で、進軍と勝敗は本作の戦況による。"],"alternative":["固守涿縣，不赴軍前","涿県にとどまり、援軍を見送る"],"effect":["應校尉之召 · 外交 +10","校尉の招きに応じる · 外交 +10"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"]],"opening":{"year":184,"month":3,"sides":["shu","han"],"cities":["fanyang","yan"],"people":["san14-candidate-0952","san14-candidate-0472"],"morale":0,"relation":10}},
+  historical_arc_guangyang:{"counts":[1,0,1],"front":false,"title":["廣陽黃巾起事","広陽黄巾の蜂起"],"text":["中平元年四月，廣陽黃巾殺幽州刺史郭勳與太守劉衞。史書未言張角據薊，城防仍由守軍掌握。","中平元年4月、広陽の黄巾勢が幽州刺史の郭勲と太守の劉衛を殺害した。張角の薊占領は史料に見えず、守備兵は引き続き城を守る。"],"alternative":["先護官署，疏散吏民","先に官衙を守り、住民を避難させる"],"effect":["州郡長官遇害 · 士氣 -6","刺史と太守を失う · 士気 -6"],"sources":[["後漢書/卷8","https://zh.wikisource.org/zh-hant/後漢書/卷8"]],"opening":{"year":184,"month":4,"sides":["han"],"cities":["yan"],"people":[],"morale":-6,"relation":0}},
+  historical_arc_zhoumu:{"counts":[1,2,1],"front":false,"title":["改置州牧","州牧の設置"],"text":["劉焉建議重用州牧。中平五年，朝廷以劉焉牧益州、劉虞牧幽州。本作以三月議政為節點，任命不直接改動城主。","劉焉は州牧の権限強化を進言した。中平5年、朝廷は劉焉を益州牧、劉虞を幽州牧に任じた。本作は3月の評議を描き、都市の所属は変えない。"],"alternative":["暫留刺史舊制","当面は刺史の制度を保つ"],"effect":["採納州牧之議","州牧の設置を認める"],"sources":[["後漢書/卷75","https://zh.wikisource.org/zh-hant/後漢書/卷75"],["後漢書/卷8","https://zh.wikisource.org/zh-hant/後漢書/卷8"]],"opening":{"year":188,"month":3,"sides":["han"],"cities":["henan"],"people":["san14-candidate-0925","san14-candidate-0932"],"morale":0,"relation":0}},
   historical_arc_guangzong:{"counts":[2,2,2],"front":false,"title":["廣宗圍城","広宗包囲"],"text":["漢軍圍攻廣宗。皇甫嵩後來趁守軍鬆懈，在夜間進兵。","漢軍は広宗を包囲し、皇甫嵩は守備の隙を突いて夜襲した。"],"alternative":["轉移糧秣，守住營寨","兵糧を移して陣を固める"],"effect":["本城損失現糧 20% · 士氣 -6 · 外交 -8","対象都市の兵糧を 20% 失う · 士気 -6 · 外交 -8"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
   historical_arc_zhangjue:{"counts":[1,1,1],"front":false,"title":["張角病逝","張角の病没"],"text":["漢軍攻破廣宗時，張角已病逝，張梁戰死。確切病逝月份未詳。","広宗陥落時には張角はすでに病没し、張梁は戦死した。病没月は不明。"],"alternative":["延醫，暫緩交權","医師を招き代替わりを延期"],"effect":["張角身亡，所部歸入預備兵 · 士氣 -6","張角が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
   historical_arc_hejin:{"counts":[1,1,1],"front":false,"title":["何進遇害","何進の暗殺"],"text":["何進謀誅宦官，入宮後遭張讓等人伏殺。","宦官を排除しようとした何進は宮中で張譲らに殺された。"],"alternative":["拒絕單獨入宮","単身での参内を拒む"],"effect":["何進身亡，所部歸入預備兵 · 士氣 -6","何進が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["後漢書/卷69","https://zh.wikisource.org/zh-hant/後漢書/卷69"]]},
@@ -383,6 +387,10 @@
   'historical-arc-southescort':['去卑率騎護送天子。','天子の車を守る去卑と騎兵。'],
   'historical-arc-southcourt':['呼廚泉在鄴拜見曹操。','鄴で曹操に拝謁する呼厨泉。'],
   'historical-arc-pallava':['建志城的庭院裡，帕拉瓦君長接過銅版。','カーンチーの館で銅板を受け取るパッラヴァ家の長。'],
+  'historical-arc-zhuo':['涿縣道旁，劉備向資助義軍的馬商致謝。','涿県の道端で、馬商の援助に礼を述べる劉備。'],
+  'historical-arc-zoujing':['劉備率義軍隨鄒靖出征。','義勇兵を率いて鄒靖に従う劉備。'],
+  'historical-arc-guangyang':['廣陽黃巾在薊城官署外舉旗。','薊の官衙の前で旗を掲げる広陽の黄巾勢。'],
+  'historical-arc-zhoumu':['劉焉向朝廷進呈設州牧之議。','州牧の設置を朝廷に進言する劉焉。'],
   'historical-arc-xiyu':['關城外，魏使迎接帶著方物與駝隊的西域使團。','関城の外で、魏の使者が貢物と駱駝の隊列を伴う西域の使節を迎える。'],
   'canal-north':['河北工役開渠築岸','河北で堤を築く人々'],
   'canal-grain':['修渠後運送軍糧的船隊','改修された水路を進む兵糧船'],
@@ -417,6 +425,7 @@
  });
  // The replay, history archive and opening gallery share one painting per event.
  const sceneCovers=new Map([
+  ['historical-arc-zhoumu','record-004'],
   ['historical-arc-zhangjue','record-101'],
   ['historical-youzhou-pacification','record-103'],
   ['historical-arc-eunuchs','record-104'],
@@ -679,6 +688,14 @@
    const d=row.details;
    validDetails=validDetails&&row.year===300&&['realm_paithan','realm_vijayapuri'].includes(row.factions[0])&&
     row.city_ids[0]==='vijayapuri'&&(d.branch==='diverge'||(d.grain===0&&d.troops===0&&d.relation===0&&d.morale===0));
+  }
+  const opening=CHAPTER_TEXT[row.kind]?.opening;
+  if(opening){
+   const match=(list,expected)=>Array.isArray(list)&&list.length===expected.length&&list.every((v,i)=>v===expected[i]);
+   const d=row.details,within=(value,limit)=>value>=Math.min(0,limit)&&value<=Math.max(0,limit);
+   validDetails=validDetails&&row.year===opening.year&&row.month===opening.month&&
+    match(row.city_ids,opening.cities)&&match(row.person_ids,opening.people)&&match(row.factions,opening.sides)&&
+    !d.grain&&!d.troops&&(d.branch==='diverge'||within(d.relation,opening.relation)&&within(d.morale,opening.morale));
   }
   if(row.kind==='historical_arc_xiyu'){
    const d=row.details;
