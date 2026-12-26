@@ -15,6 +15,10 @@ for(const project of weighted.PROJECTS){
  assert.equal(first.filter(bin=>bin.workers===2).length,3);
  const restricted=['facilities','command-books','order-confirmation-allocation'];
  for(const id of restricted)assert(serial[0].cases.some(row=>row.id===id),id+' requires an isolated worker');
+ const long=['ai-deployment','battle-siege','liu-bei-three-visits'];
+ const assignments=long.map(id=>first.find(bin=>bin.cases.some(row=>row.id===id)));
+ assert(assignments.every(bin=>bin.workers===2),'Variable long cases need parallel bins');
+ assert.equal(new Set(assignments).size,long.length,'Variable long cases must use distinct runners');
  const loads=first.map(bin=>bin.estimated_ms/bin.workers);
  assert(Math.max(...loads)-Math.min(...loads)<60000,'Full-suite estimates should balance per worker');
  const regular=weighted.partition(selection.selectedCases.filter(row=>!restricted.includes(row.id)),project);

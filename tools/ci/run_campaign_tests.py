@@ -119,6 +119,19 @@ def partition_files(files, shards=SHARD_COUNT, *, durations=None):
     return partition_modules(files, shards, durations=durations, weights=(5, 5, 5, 5, 3, 2))
 
 
+# These modules build or serve the actual web asset inventory. Decide from
+# the same partition used at execution so a timing update can move them.
+FULL_CHECKOUT = frozenset({'tests/test_remake_web_build.py', 'tests/test_remake_http_server.py'})
+
+
+def lean_rule_shards():
+    registry, _ = load_registry()
+    files = [ROOT / name for name in registry['modules']]
+    return [f'{backend}-{index}' for backend in BACKENDS
+            for index, group in enumerate(partition_files(files, durations=load_durations(backend)), 1)
+            if FULL_CHECKOUT.isdisjoint(path.relative_to(ROOT).as_posix() for path in group)]
+
+
 class TimedModule(unittest.TestSuite):
     def __init__(self, tests, path, timings):
         super().__init__([tests])

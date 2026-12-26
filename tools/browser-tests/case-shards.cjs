@@ -8,6 +8,9 @@ const countFor=selection=>selection.full?COUNT:3;
 // These full-map command sequences must run alone on their runner.
 const serialCases=new Set(['facilities','command-books','order-confirmation-allocation']);
 const requiresSerial=row=>serialCases.has(row.id);
+// A few long, variable scenarios dominated both slow parallel jobs. Spread
+// them across distinct two-worker jobs before filling by expected duration.
+const longCases=new Set(['ai-deployment','liu-bei-three-visits','battle-siege']);
 const BASELINE=JSON.parse(fs.readFileSync(path.join(__dirname,'case-durations.json'),'utf8'));
 // Full bins use measured full-suite costs, including bins where long command
 // sequences run serially. Scoped checks and the pilot keep their original model.
@@ -49,7 +52,9 @@ function partition(cases,project,{count=COUNT,baseline=baselineFor(count)}={}){
   if(!/^[a-z][a-z0-9-]+$/.test(row.id)||typeof row.title!=='string'||!row.title)throw Error('Invalid selected browser case');
   // Keep the two opening batches independent. Estimated case totals remain
   // comparable with timing reports, only placement uses worker capacity.
-  const candidates=count>1&&OPENING_CASES.includes(row.id)
+  const candidates=full&&longCases.has(row.id)
+   ?bins.filter(bin=>bin.workers===2&&!bin.cases.some(test=>longCases.has(test.id)))
+   :count>1&&OPENING_CASES.includes(row.id)
    ?bins.filter(bin=>!bin.cases.some(test=>OPENING_CASES.includes(test.id))):bins;
   const finish=bin=>(bin.estimated_ms+cost(row,bin))/bin.workers;
   const next=serial&&requiresSerial(row)?serial:
