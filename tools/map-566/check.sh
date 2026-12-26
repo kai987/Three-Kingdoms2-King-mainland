@@ -15,10 +15,12 @@ if [[ ${1:-} == --rebuild ]]; then
 fi
 python3 -B game/build_history_arc.py --check
 nice -n 17 python3 -B game/build_campaigns.py --check
+nice -n 17 python3 -B tools/scenario-history/ruler_audit.py --check
+nice -n 17 python3 -B tools/scenario-history/retainer_audit.py --check
 nice -n 17 python3 -B -m unittest test_remake_route_timing
 nice -n 17 python3 tools/map-566/check.py >"$b/openings.tsv"
 cmp "$b/openings.tsv" "$d/openings.tsv"
-for name in officer_paintings portraits events dialogue i18n_runtime civil_staff world_chart road_paths rim map_harbours map_sailing map_survey; do
+for name in officer_paintings portraits preview_factions events dialogue i18n_runtime civil_staff world_chart road_paths rim map_harbours map_sailing map_survey; do
  nice -n 17 node "tests/test_remake_$name.cjs"
 done
 nice -n 17 python3 -B -m unittest test_remake_world_campaign test_remake_india test_remake_world_climate test_remake_jin_opening \

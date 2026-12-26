@@ -21,7 +21,7 @@ const context={districts:null,refreshDialogueFeedback(){},refreshPersonnelDialog
  escapeHtml:value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
  mapCamera:{x:350,y:250,zoom:3},board:cityElements.map((row,index)=>({id:row.dataset.city,position:[100+index*20,200]})),
  cityName:id=>id==='capital'?'許縣':'城'+id,
- $:selector=>selector==='#setup-summary'?summary:cityElements.find(row=>selector===`[data-city="${row.dataset.city}"]`),
+ $:selector=>selector==='#setup-summary'?summary:selector==='#world-map'?{}:cityElements.find(row=>selector===`[data-city="${row.dataset.city}"]`),
  document:{querySelectorAll:selector=>selector==='input[name=faction]'?radios:cityElements,addEventListener:(type,handler)=>{if(type==='game-language-change')languageHandlers.push(handler);}},localAutosave:null,
  renderMap(){renders++;},renderCity(){cityRenders++;},showCityInformation:id=>information.push(id),finishMapAction(){throw Error('Preview cannot execute a map command');},
  cityPoint:city=>city.position,mapNavigation:{focus:(...args)=>cameraCalls.push(args),shouldSuppressClick:()=>suppressed},gameAudio:{play:id=>sounds.push(id)}
@@ -32,7 +32,9 @@ vm.runInContext(source.slice(source.indexOf('function factionResources('),source
 vm.runInContext(source.match(/^function battleText\(.*$/m)[0],context);
 vm.runInContext(source.slice(source.indexOf('function mapCityName('),source.indexOf('const mapColor=')),context);
 vm.runInContext(source.slice(source.indexOf('function previewRulerPortrait('),source.indexOf('function renderMap(')),context);
-vm.runInContext(source.match(/^document\.addEventListener\('game-language-change',.*$/m)[0],context);
+const previewLanguage=source.match(/^document\.addEventListener\('game-language-change',\(\)=>\{\s*localAutosave\?\.refresh\(\);[\s\S]*?^\}\);/m);
+assert(previewLanguage,'Use the complete preview language-change handler');
+vm.runInContext(previewLanguage[0],context);
 const mapStart=source.indexOf('function renderMap('),chooseStart=source.indexOf(' const choose=(id,inspect=false)=>{',mapStart),chooseEnd=source.indexOf(' const navigationControls=',chooseStart);
 assert(chooseStart>=0&&chooseEnd>chooseStart,'Use the real map city-choice handler');
 vm.runInContext(source.slice(chooseStart,chooseEnd)+'\nglobalThis.choosePreviewCity=choose;',context);
@@ -96,7 +98,9 @@ later.factions=factions.map(f=>f.id==='wei'?{...f,name:'曹魏',captain:'曹芳'
 context.setupPreview=later;context.setPreviewFaction('wei');
 assert(summary.innerHTML.includes('data-portrait-person="san14-candidate-0004"'));assert(summary.innerHTML.includes('data-portrait-name="曹芳"'));
 assert(!summary.innerHTML.includes('data-portrait-person="san14-candidate-0002"'),'A faction key cannot reuse its earlier ruler');
+const rendersBeforeLanguage=renders;
 i18n.locale='ja';languageHandlers.forEach(handler=>handler());
+assert.equal(renders,rendersBeforeLanguage+1,'Reposition translated titles once on the visible preview map');
 assert(summary.innerHTML.includes('data-l10n-native="ja"'));assert(summary.innerHTML.includes('alt="曹芳の肖像"'));
 assert(summary.innerHTML.includes('/assets/officers/san14-candidate-0004.webp'));
 assert.deepEqual(checked(),['wei']);assert.equal(context.setupPreview.focus,'capital','Language refresh retains selection and focus');

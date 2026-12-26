@@ -23,3 +23,9 @@
 ## 路網來源復核
 
 [首輪完整 CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51979696730) 在編譯劇本時報告 map-realms.js 的登記摘要未更新。已在工具環境使用 Playwright 重新運行 `node game/build_route_geometry.cjs --output build/m566/geometry.json` 和 `node game/build_map_bridges.cjs --passages`。前者與 game/config/route-geometry.json 逐位元組一致，後者與 5.65 的 653 組渡河記錄和 283 組控制記錄完全相同，只有 map-realms.js 的 SHA-256 更新。劇本來源核驗及 9 項行程計時測試均通過。驗收腳本補入前述來源核驗，以便提交前發現失配。
+
+## 歸屬報告復核
+
+[第二輪完整 CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51980355912) 在君主歸屬報告比對時發現日文詞表摘要過期。分別用 `python3 tools/scenario-history/ruler_audit.py --write --report-dir build/m566/audits` 和同目錄的 `retainer_audit.py` 重建兩份報告。逐項比對，只有君主報告的 `japanese_sha256` 隨 `game/locales/messages-ja.json` 更新。君主與家臣歸屬及兩份 Markdown 均未變動。已將兩項唯讀檢查加入本版驗收流程。
+
+本機依工作流逐一執行 115 組 Node 檢查，最初 114 組通過。勢力預覽測試以單行截取語言切換事件，處理器換行後只取到開頭。改為載入完整的預覽處理器，另驗證選擇日文後地圖只重新排版一次，原有勢力、焦點、人物與劇本選擇斷言均保留。重跑該組通過。重新生成城點、呈現及語言檔後，`game/data`、`game/assets`、`game/locales` 相對本版提交均無差異。
