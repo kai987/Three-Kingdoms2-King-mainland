@@ -11,7 +11,7 @@ from hashlib import sha256
 from . import agriculture, capital_openings, command_books, commandery_population, grain_units, large_city_population
 from . import ordinary_population_north, ordinary_population_southeast
 from . import ordinary_population_southwest, ordinary_population_west
-from . import economy_rules, winter_climate, epidemic_effects, epidemics, seismic_belts
+from . import disaster_costs, economy_rules, winter_climate, epidemic_effects, epidemics, seismic_belts
 from .city_economy import climate_production, monthly_income, opening_development, tier_at, town_level
 from .errors import GameError
 from .officers import ref_sort_key
@@ -439,7 +439,11 @@ def _governor_bonus_percent(game, state, city, *, absent=None):
     return 5 if intellect >= 60 else 0
 
 
-def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, absent=None):
+def _restoring(state, row):
+    return disaster_costs.enabled(state) and row['land'] < row['baseline']['land']
+
+
+def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, absent=None, cost_cache=None):
     from .facilities import _ready, _resident
     field = ACTIONS[kind]
     row = _row(game, state, city.id)
@@ -454,6 +458,10 @@ def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, abs
     governance = row['governance']
     governance_min = min(100, governance + _governance_increase(field, gain_min)) - governance
     governance_max = min(100, governance + _governance_increase(field, gain_max)) - governance
+    price = None
+    if field == 'land' and profile and _restoring(state, row):
+        price = disaster_costs.basis(disaster_costs.district(game, state, city.id, cost_cache), profile)
+        choices = tuple(disaster_costs.fee(base, price['factor']) for base in disaster_costs.RESTORATION)
     reason = ('disabled' if not _rules(game)['enabled'] else
               'city_unavailable' if city.owner != owner or not _ready(state, owner) else
               'actor_unavailable' if not _resident(game, state, city, actor, working=True, healthy=True, absent=absent) else
@@ -462,6 +470,7 @@ def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, abs
               'gold' if city.gold < choices[-1] else None)
     return dict(kind=kind, development=field, actor=actor, intellect=intellect, skill=skill,
                 politics=getattr(profile, 'politics', intellect), governor_bonus_percent=governor_bonus_percent,
+                **({'cost_basis': price} if price else {}),
                 gold_min=choices[0], gold_max=choices[-1], gain_min=gain_min, gain_max=gain_max,
                 governance_gain_min=governance_min, governance_gain_max=governance_max, eligible=reason is None, reason=reason)
 
@@ -498,8 +507,11 @@ def execute(game, state, payload, owner, *, batch_absent=None):
     city = state.cities[payload['city']]
     row = state.extension['city_development']['cities'][city.id]
     field, actor = offer['development'], offer['actor']
-    cost = _gold_choices(offer['intellect'])[state.rng.next()%5]
-    gain = _effect(cost, offer['skill'], 10+state.rng.next()%8, field, row[field], offer['governor_bonus_percent'])
+    index = state.rng.next() % 5
+    work = _gold_choices(offer['intellect'])[index]
+    price = offer.get('cost_basis')
+    cost = disaster_costs.fee(disaster_costs.RESTORATION[index], price['factor']) if price else work
+    gain = _effect(work, offer['skill'], 10+state.rng.next()%8, field, row[field], offer['governor_bonus_percent'])
     before, governance = row[field], row['governance']
     command_books.spend(state, city, payload['kind'])
     city.gold -= cost
@@ -513,6 +525,8 @@ def execute(game, state, payload, owner, *, batch_absent=None):
                    governance_before=governance, governance_after=row['governance'])
     if field != 'population':
         details['gain_scale'] = DEVELOPMENT_SCALE
+    if price:
+        details['cost_factor'] = price['factor']
     game._emit_event(state, 'city_developed', city_ids=[city.id], factions=[owner],
                      person_ids=[state.officers[actor].person_id], details=details)
     return details
@@ -668,6 +682,7 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
             blocked = camps.get(key, {}).get('waiting') or epidemics.active(state, key)
             population_caps[key] = 0 if blocked else economy_rules.TOWN_AGRICULTURE[town].population_cap
     developers = {}
+    minimum = {}
     absent = game._march_ids(state) | _battle_ids(state)
     for key, city in cities.items():
         if key in urgent or city.gold < floors.get(key,gold_floor) + _gold_choices(1)[-1]:
@@ -677,6 +692,22 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
         if actors:
             # The most productive resident can differ for farms and trade.
             developers[key] = tuple((_gold_choices(p.intellect)[-1], ident, p) for p, ident in actors)
+            minimum[key] = min(cost for cost, _, _ in developers[key])
+
+    # Only a paid/unpaid change to population or land can change these
+    # restoration prices within this loop. Gold and floors stay live.
+    restoration = {}
+
+    def price_list(key, field):
+        if field != 'land' or not _restoring(state, rows[key]):
+            return minimum[key], developers[key]
+        if key not in restoration:
+            scope = disaster_costs.district(game, state, key)
+            candidates = tuple(
+                (disaster_costs.fee(disaster_costs.RESTORATION[-1], disaster_costs.basis(scope, p)['factor']), ident, p)
+                for _, ident, p in developers[key])
+            restoration[key] = min(cost for cost, _, _ in candidates), candidates
+        return restoration[key]
 
     def rank(key, field):
         city, row = cities[key], rows[key]
@@ -704,16 +735,15 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
     for _ in range(command_books.remaining(state, owner)):
         if not command_books.can_spend(state, owner):
             break
-        affordable = {key for key, actors in developers.items()
-                      if any(cities[key].gold >= floors.get(key,gold_floor) + cost for cost, _, _ in actors)}
-        paid = min((rank(key, field) for key in affordable for field in fields(key)), default=None)
+        paid = min((rank(key, field) for key in developers for field in fields(key)
+                    if cities[key].gold >= floors.get(key, gold_floor) + price_list(key, field)[0]), default=None)
         if paid:
             *_, key, field = paid
             # Development changes gold, books and the row, never marching or
             # fighting units. Each paid order still obtains its own live quote.
             budget = cities[key].gold - floors.get(key, gold_floor)
             _, _, actor, fee = min((-development_skill(p, field), ref_sort_key(ident), ident, cost)
-                                   for cost, ident, p in developers[key] if cost <= budget)
+                                   for cost, ident, p in price_list(key, field)[1] if cost <= budget)
             order = dict(city=key, kind=kinds[field], actor=actor)
             if field == 'land' and agriculture.FIELD in state.extension:
                 project = agriculture.recommend(game, state, cities[key], key in shortages, actor)
@@ -724,6 +754,8 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
                 if project:
                     order['farm'] = project
             receipt = execute(game, state, order, owner, batch_absent=absent)
+            if field in ('population', 'land'):
+                restoration.pop(key, None)
             totals[field] += receipt['gain']
             results.append(dict(city=key, **receipt))
             continue
@@ -735,11 +767,14 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
             _, key = min(candidates)
             field = 'governance'
         else:
-            unpaid = min((rank(key, field) for key in rows for field in fields(key)), default=None)
+            unpaid = min((rank(key, field) for key in rows for field in fields(key)
+                          if field != 'land' or not _restoring(state, rows[key])), default=None)
             if unpaid is None:
                 break
             *_, key, field = unpaid
         receipt = _organize(state, cities[key], rows[key], field)
+        if field in ('population', 'land'):
+            restoration.pop(key, None)
         gain = receipt['gain']
         if field in totals:
             totals[field] += gain
@@ -752,7 +787,9 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
     return results
 
 
-def view(game, state):
+def view(game, state, *, cost_cache=None):
+    if cost_cache is None:
+        cost_cache = {}
     result = dict(schema=SCHEMA, enabled=_rules(game)['enabled'], limits=dict(LIMITS), cities={})
     if state is None:
         return result
@@ -763,7 +800,8 @@ def view(game, state):
         actors = sorted((ident for ident in city.roster.officer_ids
                          if interactive and _resident(game, state, city, ident, working=True, healthy=True)), key=ref_sort_key)
         governor_bonus_percent = _governor_bonus_percent(game, state, city) if actors else 0
-        quotes = {str(actor): {kind: _quote(game, state, city, actor, kind, state.player, governor_bonus_percent)
+        quotes = {str(actor): {kind: _quote(game, state, city, actor, kind, state.player, governor_bonus_percent,
+                                            cost_cache=cost_cache)
                               for kind in ACTIONS} for actor in actors}
         best = {kind: min(actors, key=lambda ident: (-quotes[str(ident)][kind]['skill'], ref_sort_key(ident)))
                 for kind in ACTIONS} if actors else {}

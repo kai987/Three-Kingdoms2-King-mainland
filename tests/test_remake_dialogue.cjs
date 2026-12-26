@@ -27,6 +27,11 @@ try{
    assert.deepEqual(dialogue.event(event,base,language,i18n),lines,'Projection is repeatable');
    const html=dialogue.html(lines,{language,portraits:null});assert(html.includes('data-dialogue-exchange'));assert(!html.includes('undefined'));
   }
+  const relief={...base,catalog:{...base.catalog,facilities:{cities:{home:{recovery:{grain:268,relief_quotes:{}}}}}},
+    game:{...base.game,cities:{home:{gold:914}}}};
+  const settled={...after,game:{...after.game,cities:{home:{gold:872}}}};
+  const response=dialogue.command('relieve_city',{city:'home',actor:1},relief,settled,{language,i18n});
+  assert.match(response[1].text,/42.*268/);
   for(const [kind,mode]of Object.entries(dialogue.COMMANDS)){
    const lines=dialogue.command(kind,payload,base,after,{language,i18n});
    assert.equal(lines.length,mode==='inline'?2:0,kind);

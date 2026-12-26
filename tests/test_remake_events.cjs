@@ -23,6 +23,16 @@ const view=(items,seed=2026)=>({revision:4,catalog,game:{seed,player:'shu',year:
   assert.deepEqual(eventRows(view([study(changes)])),[]);
  }
 }
+// Restoration and prevention keep their original effect limits even above 100 gold.
+for(const r of [
+ row(1,'city_developed',{details:{actor:'person-a',development:'land',gold:136,cost_factor:40000,
+  before:310,after:313,gain:3,gain_scale:10,governance_before:65,governance_after:66}}),
+ row(1,'prevention_improved',{details:{actor:'person-a',gold:112,cost_factor:40000,
+  gain:12,repair:4,preparedness_before:60,preparedness_after:72,damage_before:4,damage_after:0}})]){
+ assert.deepEqual(eventRows(view([r])),[r]);
+ for(const change of [{gold:r.details.gold+1},{cost_factor:1},{cost_factor:61801},{development:'industry'}])
+  assert.deepEqual(eventRows(view([{...r,details:{...r.details,...change}}])),[]);
+}
 // Individual epidemic deaths can leave an uneven population. Ordinary
 // development still increases that balance in hundreds, even under v17.
 {

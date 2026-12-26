@@ -780,7 +780,7 @@ function openRoadSafety(){
 // keep their recorded versions, including rules that were originally off.
 function newCampaignRules(fullWorld=false){
  return {
-  public_granary_version:1,disaster_rules_version:fullWorld?20:19,
+  public_granary_version:1,disaster_rules_version:fullWorld?20:19,disaster_cost_version:1,
   weather_rules_version:23,weather_forecast_version:231,weather_options:{exceptional_cold_wave:true,coastal_ice:true},
   ai_logistics_strategy_version:212,army_ration_budget_rules_version:306,
   node_refill_rules_version:3062,node_wait_rules_version:307,
@@ -3203,7 +3203,7 @@ function showDisasterAdvice(){
   const actor=item.payload.actor;
   return `<li data-advice-kind="${item.kind}" data-advice-city="${escapeHtml(item.city)}">
    <div><strong>${escapeHtml(cityName(item.city))} · ${title}</strong><p>${reason}</p>
-   <small>${actor!=null?`${t('執行','担当')} ${escapeHtml(name(actor))} · `:''}${expense}</small></div>
+   <small>${actor!=null?`${t('執行','担当')} ${escapeHtml(name(actor))} · `:''}${expense}</small>${item.cost_basis?GameFacilities.disasterCost(item.cost_basis,GameI18n.locale):''}</div>
    <button type="button" data-adopt="${index}">${t(`採納 · ${item.books} 張命令書`,`採用・命令書 ${item.books} 枚`)}</button>
   </li>`;
  }).join('');

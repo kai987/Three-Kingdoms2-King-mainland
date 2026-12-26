@@ -788,9 +788,14 @@
   return row.kind==='faction_founded'?d.reason==='formed'&&d.reserves<=1000*row.person_ids.length:
    ['city_occupied','leader_unavailable'].includes(d.reason)&&d.reserves===0;
  }
+ function validDisasterFee(d,bases){
+  return Number.isSafeInteger(d.cost_factor)&&d.cost_factor>=8000&&d.cost_factor<=61800&&
+   bases.some(base=>Math.floor((base*d.cost_factor+5000)/10000)===d.gold);
+ }
  function validFacilityEvent(row,grainScale){
   const d=row.details,k=row.kind,fields={town_developed:['actor','from_town','to_town','gold'],officer_treated:['actor','target','gold','before','after'],officer_studied:['actor','target','gold','before','after','bonus'],grain_traded:['actor','direction','batches','grain','gold','rate'],equipment_bought:['actor','target','slot','item','previous','gold'],prevention_improved:['actor','gold','gain','repair','preparedness_before','preparedness_after','damage_before','damage_after'],city_disaster:['disaster','gold','grain','reserves','rate','preparedness_before','preparedness_after','damage_before','damage_after']}[k];
   if(k==='officer_studied'&&Object.hasOwn(d,'tier'))fields.push('tier');
+  if(k==='prevention_improved'&&Object.hasOwn(d,'cost_factor'))fields.push('cost_factor');
   if(k==='town_developed'&&Object.hasOwn(d,'grain'))fields.push('grain');
   if(k==='grain_traded'&&['battle_id','side','destination'].some(key=>Object.hasOwn(d,key)))fields.push('battle_id','side','destination');
   if(k==='grain_traded'&&Object.hasOwn(d,'emergency'))fields.push('emergency');
@@ -816,13 +821,14 @@
   }
   if(k==='equipment_bought')return ['weapon','armor'].includes(d.slot)&&num('item',0,d.slot==='weapon'?28:7)&&num('previous',0,d.slot==='weapon'?28:7)&&d.item!==d.previous&&d.gold>0;
   if(!['preparedness_before','preparedness_after'].every(key=>num(key,0,99))||!['damage_before','damage_after'].every(key=>num(key,0,50)))return false;
-  if(k==='prevention_improved')return num('gain',0,99)&&num('repair',0,50)&&num('gold',1,100)&&d.preparedness_after-d.preparedness_before===d.gain&&d.damage_before-d.damage_after===d.repair;
+  if(k==='prevention_improved')return num('gain',0,99)&&num('repair',0,50)&&(Object.hasOwn(d,'cost_factor')?validDisasterFee(d,[25,26,27,28]):num('gold',1,100))&&d.preparedness_after-d.preparedness_before===d.gain&&d.damage_before-d.damage_after===d.repair;
   return ['flood','drought'].includes(d.disaster)&&num('rate',0,100)&&num('grain',0,100000000)&&num('reserves',0,100000000)&&d.preparedness_after<=d.preparedness_before&&d.damage_after>=d.damage_before&&(d.disaster==='drought'?d.gold===0:d.reserves===0)&&(d.preparedness_before!==99||!['gold','grain','reserves','rate'].some(key=>d[key]));
  }
  function validCityDevelopmentEvent(row,individual=false){
   const d=row.details,developed=row.kind==='city_developed',fields=developed?['actor','development','gold','before','after','gain','governance_before','governance_after']:['governance','category','gold_loss','grain_loss','population_loss','land_loss','industry_loss'];
   const scaled=developed&&Object.hasOwn(d,'gain_scale');
   if(scaled)fields.push('gain_scale');
+  if(scaled&&Object.hasOwn(d,'cost_factor'))fields.push('cost_factor');
   const num=(key,min,max)=>Number.isSafeInteger(d[key])&&d[key]>=min&&d[key]<=max;
   if(row.audience!=='player'||row.city_ids.length!==1||!row.city_ids[0]||row.factions.length!==1||!row.factions[0]||Object.keys(d).sort().join(',')!==fields.sort().join(','))return false;
   if(developed){
@@ -830,7 +836,7 @@
    const validGrowth=['before','after','gain'].every(key=>num(key,0,cap))&&d.after-d.before===d.gain
     &&(!scaled||(!population&&d.gain_scale===10&&d.gain<=5))
     &&(!population||((individual||['before','after'].every(key=>[0,cap%unit].includes(d[key]%unit)))&&(d.gain%unit===0||d.after===cap)));
-   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&num('gold',10,26)&&d.gold%2===0&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.governance_after>d.governance_before);
+   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&(Object.hasOwn(d,'cost_factor')?d.development==='land'&&validDisasterFee(d,[26,28,30,32,34]):num('gold',10,26)&&d.gold%2===0)&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.governance_after>d.governance_before);
   }
   const categories={population:['population_loss'],resources:['gold_loss','grain_loss'],development:['land_loss','industry_loss']};
   if(row.person_ids.length||!num('governance',0,49)||typeof d.category!=='string'||!Object.hasOwn(categories,d.category))return false;

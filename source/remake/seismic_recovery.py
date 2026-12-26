@@ -120,7 +120,7 @@ def _free_grain(state, city):
 
 def quote(state, city):
     """Plan from live stock. Normal command validation still runs at commit."""
-    from . import seismic_damage
+    from . import disaster_costs, seismic_damage
     site = sites(state).get(city.id, {})
     waiting = site.get('waiting', 0)
     damage = site.get('damage', 0)
@@ -134,7 +134,9 @@ def quote(state, city):
                  places=places, grain=grain, penalty=_penalty(damage),
                  after_penalty=_penalty(max(0, damage-points)), next_repair=next_repair)
     if seismic_belts.coastal(state):
-        offer.update(relief_gold=(grain+99)//100, batch=batch(state, city.id))
+        offer['batch'] = batch(state, city.id)
+        if not disaster_costs.enabled(state):
+            offer['relief_gold'] = (grain+99)//100
     if impact := seismic_damage.sites(state).get(city.id):
         offer.update(wall=100-wall, wall_after=100-max(0, wall-rate*points),
                      spirit=seismic_damage.spirit_penalty(wall), dead=impact['dead'],
@@ -144,7 +146,7 @@ def quote(state, city):
 
 def overview(state, cities):
     """Transpose completed moves once per view, never once per candidate."""
-    from . import command_books, seismic_damage, strategic_granary
+    from . import command_books, disaster_costs, seismic_damage, strategic_granary
     impacts = seismic_damage.sites(state)
     ledger = sites(state)
     if not ledger and not impacts:
@@ -164,9 +166,16 @@ def overview(state, cities):
                 offer['flight'] = deepcopy(site['flight'])
             offer['can_rebuild'] = bool(row['can_act'] and offer['repair'] and city.gold >= offer['gold']
                                         and command_books.can_spend(state, city.owner, 'rebuild_city'))
-            offer['can_relieve'] = bool(row['can_act'] and offer['grain']
-                                        and city.gold >= offer.get('relief_gold', 0)
-                                        and command_books.can_spend(state, city.owner, 'relieve_city'))
+            ready = bool(row['can_act'] and offer['grain']
+                         and command_books.can_spend(state, city.owner, 'relieve_city'))
+            if disaster_costs.enabled(state):
+                quotes = offer['relief_quotes'] = {}
+                for actor, prevention in row['prevention_quotes'].items():
+                    gold = disaster_costs.relief(offer['grain'], prevention['cost_basis'])
+                    quotes[actor] = dict(gold=gold, can_relieve=ready and city.gold >= gold)
+                offer['can_relieve'] = any(q['can_relieve'] for q in quotes.values())
+            else:
+                offer['can_relieve'] = ready and city.gold >= offer.get('relief_gold', 0)
             row[FIELD] = offer
 
 

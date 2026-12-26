@@ -4,6 +4,15 @@
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const choose=(locale,tc,ja)=>locale==='ja'?ja:tc;
  const warnings={lake:['堰塞湖阻航','土砂ダムで運休'],port:['海嘯封港','津波で港閉鎖'],slope:['山坡鬆動','斜面不安定'],embers:['餘火','残り火'],water:['水源受損','水源被害']};
+ function disasterCost(b,locale){
+  if(!b)return '';
+  const ja=locale==='ja',tier={normal:ja?'通常都市':'普通城',large:ja?'大都市':'大城',giant:ja?'巨大都市':'巨城'}[b.tier];
+  const area=b.district_cells?`${b.affected_cells}/${b.district_cells} ${ja?'マス':'格'} (${b.coverage}%)`:'—';
+  const city=`${tier} · 人口 ${b.population}`;
+  const context=ja?`被害段階 ${b.level}/3 · 推定被災面積 ${area}`:`災級 ${b.level}/3 · 估算受災面積 ${area}`;
+  const official=ja?`行政能力 ${b.skill}（政治75%・知力25%） · 費用補正 ${b.rate}%`:`治理能力 ${b.skill}（政治75%、知力25%） · 官員費率 ${b.rate}%`;
+  return '<p class="small disaster-cost">'+escape(city+' · '+context)+'<br>'+escape(official)+'</p>';
+ }
  function aftermath(r,locale,detail=false){
   if(r?.wall===undefined)return '';
   const text=(a,b)=>choose(locale,a,b);
@@ -104,6 +113,10 @@
   const ownedOffers=()=>{const person=root.GameEquipment?.row?.(getView(),active.equipmentOfficer);return (person?.owned||[]).filter(item=>item.slot===active.slot&&item.item!==person?.[active.slot]?.id);};
   const ownedAllowed=()=>ownedOffers().some(item=>same(item.item,active.ownedItem))&&(row()?.equipment_targets||[]).some(id=>same(id,active.equipmentOfficer));
   const preventionQuote=()=>row()?.prevention_quotes?.[String(active.actor)];
+  function reliefQuote(){
+   const r=row()?.recovery;
+   return r?.relief_quotes?r.relief_quotes[String(active.actor)]:{gold:r?.relief_gold??0,can_relieve:r?.can_relieve};
+  }
   function boundary(){
    if(!matches(active)||isPreview())return text('目前無法操作這座城池。','現在、この都市では操作できません。');
    if(getView()?.game?.phase!=='city')return text('請在戰略階段操作。','戦略段階で操作してください。');
@@ -115,7 +128,7 @@
    if(!showing())return;
    const source=row(),ready=canAct(),set=(id,disabled)=>{if(!id)return;const el=query('#'+id);if(el)el.disabled=disabled;};
    set('facility-rebuild',!ready||!source?.recovery?.can_rebuild);
-   set('facility-relieve',!ready||!source?.recovery?.can_relieve);
+   set('facility-relieve',!ready||!reliefQuote()?.can_relieve||!affordable(reliefQuote()?.gold));
    set('facility-granary',!ready||!source?.granary?.can_expand);
    set('facility-develop',!ready||!townUpgradeReady(source?.develop));
    const patient=targetQuote('patients',active.patient),student=targetQuote('students',active.student),equipment=equipmentQuote(),prevent=preventionQuote(),trade=source?.trade?.[active.direction];
@@ -214,7 +227,7 @@
       if(!r?.repair)reason=text('震損已修復。','震災による被害は復旧済みです。');
       else if(!affordable(gold))reason=text('重建金不足。','復興資金が不足しています。');
      }else{
-      id='facility-relieve';caption=text('開倉賑濟','救済を確定');grain=r?.grain;gold=r?.relief_gold??0;
+      id='facility-relieve';caption=text('開倉賑濟','救済を確定');grain=r?.grain;gold=reliefQuote()?.gold;
       if(!r?.waiting)reason=text('本城已無待安置災民。','受け入れ待ちの住民はいません。');
       else if(!r.places)reason=text('本城人口已達上限。','人口に空きがありません。');
       else if(!affordable(gold))reason=text('安置金不足。','救済資金が不足しています。');
@@ -229,7 +242,7 @@
      if(gold==null)reason=text('已無可擴建空間。','これ以上は増築できません。');
      else if(!affordable(gold))reason=text('金錢不足。','資金不足です。');
     }
-    else if(active.civicAction==='prevention'){id='facility-prevent';caption=text('確認防災整備','防災整備を確定');gold=range(prevent?.gold_min,prevent?.gold_max);if(!prevent?.can_prevent)reason=text('防災已到上限且無待修復損傷，或執行者不符合條件。','防災が上限で復旧対象がないか、実行武将が条件を満たしていません。');else if(!affordable(prevent.gold_max))reason=text(`金錢不足；需保留最高費用金${prevent.gold_max}。`,`資金不足です。最大費用${prevent.gold_max}が必要です。`);}
+    else if(active.civicAction==='prevention'){id='facility-prevent';caption=text('確認防災整備','防災整備を確定');gold=range(prevent?.gold_min,prevent?.gold_max);if(prevent&&!affordable(prevent.gold_max))reason=text(`金錢不足，請備妥 ${prevent.gold_max} 金。`,`資金不足です。最大費用${prevent.gold_max}が必要です。`);else if(!prevent?.can_prevent)reason=text('防災已到上限且無待修復損傷，或執行者不符合條件。','防災が上限で復旧対象がないか、実行武将が条件を満たしていません。');}
     else{
      const upgrade=source.develop;
      id='facility-develop';caption=text('確認設施等級','施設等級を確定');
@@ -316,9 +329,10 @@
      <button type="button" id="recovery-select-relieve" aria-pressed="${!rebuild}">${text('就地安置','現地救済')}<small>${text('本次安置','受け入れ')} ${amount(r.grain)} ${text('人','人')}</small></button>
      <button type="button" id="recovery-select-rebuild" aria-pressed="${rebuild}">${r.wall===undefined?text('重建民居','家屋の復旧'):text('重建民居與城牆','家屋・城壁の復旧')}<small>${text('震損','震災被害')} ${amount(r.damage)} → ${amount(Math.max(0,r.damage-r.repair))}</small></button>
     </div>
+    ${!rebuild&&r.relief_quotes?disasterCost(preventionQuote()?.cost_basis,locale()):''}
     ${g&&r.penalty?`<p>${text('官倉容量','官倉容量')} −${amount(r.penalty)}% · ${text('重建後','復興後')} ${r.after_penalty?`−${amount(r.after_penalty)}%`:text('恢復全額','全容量に回復')}</p>`:''}
     ${r.next_repair?`<p class="small">${text('距自行修復 1 點還有','自然復旧 1 点まであと')} ${amount(r.next_repair)} ${text('旬','旬')}</p>`:''}
-    <p class="small">${rebuild&&r.wall!==undefined?text('每點 40 金，民居修復 1 點、城牆恢復 5 點耐久，每次最多 3 點。','資金 40 ごとに家屋 1 点、城壁耐久 5 点を回復します。1 回につき最大 3 点です。'):rebuild?text('每點花費 40 金，每次最多修復 3 點，同時恢復生產。','被害 1 点につき資金 40。1 回で最大 3 点まで修復し、生産も回復します。'):r.batch?text(`每人 1 糧，每滿或不足百人收 1 金。本次上限 ${r.batch} 人，不動用預留糧。`,`1 人につき兵糧 1、100 人ごとに資金 1（端数切り上げ）。上限 ${r.batch} 人。予約済みの兵糧は使いません。`):text('每人耗糧 1，以百人為單位，每次最多 500 人，不動用預留糧。','1 人につき兵糧 1。100 人単位で最大 500 人まで。予約済みの兵糧は使いません。')}</p>
+    <p class="small">${rebuild&&r.wall!==undefined?text('每點 40 金，民居修復 1 點、城牆恢復 5 點耐久，每次最多 3 點。','資金 40 ごとに家屋 1 点、城壁耐久 5 点を回復します。1 回につき最大 3 点です。'):rebuild?text('每點花費 40 金，每次最多修復 3 點，同時恢復生產。','被害 1 点につき資金 40。1 回で最大 3 点まで修復し、生産も回復します。'):r.relief_quotes?text(`每人 1 糧，本次上限 ${r.batch} 人。安置費按實際人數計算，預留糧不動用。`,`1人につき兵糧1、上限${r.batch}人。費用は実際の受け入れ人数で計算し、予約済みの兵糧は使いません。`):r.batch?text(`每人 1 糧，每滿或不足百人收 1 金。本次上限 ${r.batch} 人，不動用預留糧。`,`1 人につき兵糧 1、100 人ごとに資金 1（端数切り上げ）。上限 ${r.batch} 人。予約済みの兵糧は使いません。`):text('每人耗糧 1，以百人為單位，每次最多 500 人，不動用預留糧。','1 人につき兵糧 1。100 人単位で最大 500 人まで。予約済みの兵糧は使いません。')}</p>
     ${message?`<p class="small">${message}</p>`:''}
    </section>`;
   }
@@ -327,7 +341,7 @@
    const tabs=[['development',text('設施等級','施設の整備')],['prevention',text('防災與修復','防災・復旧')],['policy',text('自動方針','自動方針')]];
    if(source.granary)tabs.splice(1,0,['granary',text('糧倉','穀倉')]);
    if(source.recovery)tabs.unshift(['recovery',text('賑災重建','救済・復興')]);
-   let content=active.civicAction==='policy'?policyBody():active.civicAction==='prevention'?`<fieldset><legend>${text('防災與災後修復','防災と被災後の復旧')}</legend><p class="small" id="facility-prevention-preview"></p><p class="small">${text('防災值最多99、損傷最低0。費用與效果會在確認後，依顯示的參考範圍決定。','防災は99まで、損傷は0までです。費用と効果は、表示した参考範囲から確定時に決まります。')}</p></fieldset>`:`<fieldset><legend>${text('設施等級','施設の整備')}</legend><p>${develop&&develop.from_town===develop.to_town?text('已達最高城町等級3。醫館、市場、學問所與武器屋均已開放。','施設の整備段階は上限の3です。医館・市場・学問所・武器屋を利用できます。'):develop?text(`發展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。町等級2開放學問所與武器屋，最高級提供進階商品。`,`発展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。段階2で学問所・武器屋が開き、最高段階では上級商品が並びます。`):text('目前無法發展。','現在は発展できません。')}</p>${townAgriculture(develop?.agriculture)}</fieldset>`;
+   let content=active.civicAction==='policy'?policyBody():active.civicAction==='prevention'?`<fieldset><legend>${text('防災與災後修復','防災と被災後の復旧')}</legend><p class="small" id="facility-prevention-preview"></p>${disasterCost(preventionQuote()?.cost_basis,locale())}<p class="small">${text('防災值最多99、損傷最低0。費用與效果會在確認後，依顯示的參考範圍決定。','防災は99まで、損傷は0までです。費用と効果は、表示した参考範囲から確定時に決まります。')}</p></fieldset>`:`<fieldset><legend>${text('設施等級','施設の整備')}</legend><p>${develop&&develop.from_town===develop.to_town?text('已達最高城町等級3。醫館、市場、學問所與武器屋均已開放。','施設の整備段階は上限の3です。医館・市場・学問所・武器屋を利用できます。'):develop?text(`發展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。町等級2開放學問所與武器屋，最高級提供進階商品。`,`発展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。段階2で学問所・武器屋が開き、最高段階では上級商品が並びます。`):text('目前無法發展。','現在は発展できません。')}</p>${townAgriculture(develop?.agriculture)}</fieldset>`;
    if(active.civicAction==='recovery'&&source.recovery)content=recoveryBody(source.recovery,source.granary);
    if(active.civicAction==='granary'&&source.granary)content=granaryBody(source.granary);
    return `<nav class="facility-civic-tabs" aria-label="${text('城政指令','都市の指令')}">${tabs.map(([id,title])=>`<button type="button" id="facility-civic-${id}" data-facility-civic="${id}" aria-pressed="${active.civicAction===id}">${title}</button>`).join('')}</nav>${content}`;
@@ -352,7 +366,7 @@
    for(const mode of ['relieve','rebuild']){
     const id='recovery-select-'+mode,chooseMode=query('#'+id),confirm=query('#facility-'+mode);
     if(chooseMode)chooseMode.onclick=()=>{if(!pending){active.recoveryAction=mode;rerender(id);}};
-    if(confirm)confirm.onclick=()=>submit(mode+'_city',()=>({city:active.city,actor:ref(active.actor)}),()=>row()?.recovery?.['can_'+mode]);
+    if(confirm)confirm.onclick=()=>submit(mode+'_city',()=>({city:active.city,actor:ref(active.actor)}),()=>mode==='relieve'?reliefQuote()?.can_relieve&&affordable(reliefQuote().gold):row()?.recovery?.can_rebuild);
    }
    if(query('#facility-granary'))query('#facility-granary').onclick=()=>submit('expand_granary',()=>({city:active.city,actor:ref(active.actor)}),()=>row()?.granary?.can_expand);
    if(query('#facility-develop'))query('#facility-develop').onclick=()=>submit('develop_town',()=>({city:active.city,actor:ref(active.actor)}),()=>townUpgradeReady(row()?.develop));
@@ -397,7 +411,7 @@
   doc?.addEventListener?.('game-language-change',refresh);
   return {open,refresh,dispose(){disposed=true;active=null;doc?.removeEventListener?.('game-language-change',refresh);}};
  }
- const api=Object.freeze({create,data,city,summary,attributes,sortActors,sortEquipment,normalizePolicy,bounded,ref,range,marketConstraint,marketBand});
+ const api=Object.freeze({create,data,city,summary,disasterCost,attributes,sortActors,sortEquipment,normalizePolicy,bounded,ref,range,marketConstraint,marketBand});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  if(root)root.GameFacilities=api;
 })(typeof window!=='undefined'?window:globalThis);

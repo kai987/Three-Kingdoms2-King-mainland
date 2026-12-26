@@ -436,6 +436,15 @@
         "save"
       ]
     },
+    "tests/test_remake_disaster_costs.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_disaster_response.py": {
       "tier": "related",
       "groups": [
@@ -1835,6 +1844,14 @@
       "tier": "related",
       "groups": [
         "event-scenes"
+      ]
+    },
+    "tests/test_remake_youzhou.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "map",
+        "save"
       ]
     },
     "tests/test_remake_yangtze_headwaters.py": {

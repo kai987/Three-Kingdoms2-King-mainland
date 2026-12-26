@@ -25,7 +25,7 @@ from . import civil_staff, domestic, logistics, presentation, treasures, facilit
 from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign, reading_marches
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
-from . import road_disasters
+from . import disaster_costs, road_disasters
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
 from . import battle_survey, field_ambush, army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
 from .city_economy import frontier_maintenance
@@ -608,6 +608,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             from . import dated_events
             from . import battle_experience, troop_types
             state = self.state
+            cost_cache = {}
             travel = self._travel_view(state)
             expanded = self._expanded_catalog_view(state)
             available = sum(row['year_state'] == YearState.AVAILABLE.value for row in expanded['library']) if state else None
@@ -658,7 +659,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 **({'route_safety':route_safety.view(self,state,state.player)}
                                    if state and route_safety.can_review(state) else {}),
                                 'treasury':treasures.view(self,state),
-                                'facilities':facilities.view(self,state),
+                                'facilities':facilities.view(self, state, cost_cache=cost_cache),
                                 **({'strategic_granary':granary_planning.view(self,state)}
                                    if strategic_granary.enabled(state) and state.player != observer.SEAT else {}),
                                 **({'transport_coordination':transport_coordination.view(state)}
@@ -669,7 +670,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                    if transshipment.enabled(state) and state.player != observer.SEAT else {}),
                                 **({'regional_market':regional_market.view(self,state)}
                                    if state and market_pricing.stage(state) else {}),
-                                'city_development':city_development.view(self,state),
+                                'city_development':city_development.view(self, state, cost_cache=cost_cache),
                                 'battle_supply':battle_supply.view(state,state.battle) if state and state.battle else None,
                                 'battle_supply_rules':battle_supply.rules(),
                                 'equipment':equipment.view(self,state),
@@ -749,6 +750,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     # Seasonal disasters consume the selected winter calendar.
                     if road_disasters.FIELD in payload:
                         road_disasters.configure(self, candidate, payload[road_disasters.FIELD])
+                    if disaster_costs.FIELD in payload:
+                        if not disaster_costs.valid(candidate, payload[disaster_costs.FIELD]):
+                            raise GameError('操作参数无效。')
+                        candidate.extension['facilities'][disaster_costs.FIELD] = disaster_costs.VERSION
                     if winter_climate.FORECAST_FIELD in payload:
                         requested = payload[winter_climate.FORECAST_FIELD]
                         if (type(requested) is not int or requested != winter_climate.FORECAST_VERSION

@@ -4,7 +4,7 @@ A player view reuses its city quotes. The AI builds one snapshot immediately
 before opening its city queue and commits at most one order per affected city.
 Nothing here advances the disaster clock or persists a second order ledger.
 """
-from . import (city_development, city_economy, command_books, facilities, epidemics,
+from . import (city_development, city_economy, command_books, disaster_costs, facilities, epidemics,
                historical_disasters, public_granary, regional_hazards,
                seismic_belts, seismic_damage, seismic_recovery, strategic_granary)
 from .officers import ref_sort_key
@@ -40,8 +40,14 @@ def _personnel(game, state, city, absent, facility):
             game, state, city, i, working=True, healthy=True, unused=True, absent=absent)]
         patients = [i for i in residents if state.officers[i].health < state.officers[i].profile.health_max]
     officers = state.officers
-    actor = min(actors, key=lambda i: (-officers[i].profile.intellect,
-                                      -officers[i].profile.virtue, ref_sort_key(i)), default=None)
+    scaled = disaster_costs.enabled(state)
+
+    def priority(ident):
+        profile = officers[ident].profile
+        skill = city_development.development_skill(profile, 'land') if scaled else profile.intellect
+        return -skill, -profile.intellect, -profile.virtue, ref_sort_key(ident)
+
+    actor = min(actors, key=priority, default=None)
     patient = min(patients, key=lambda i: (officers[i].health, ref_sort_key(i)), default=None)
     return actor, patient
 
@@ -57,7 +63,10 @@ def _city_orders(game, state, city, monthly, absent, seats, catalog):
     recovery = {}
     if key in seismic_recovery.sites(state):
         recovery = facility['recovery'] if facility else seismic_recovery.quote(state, city)
-    crop = regional_hazards.crop_percent(state, key, (state.year, state.month))
+    cost_cache = {}
+    price = (facility['prevention_quotes'][str(actor)].get('cost_basis') if facility else
+             disaster_costs.basis(disaster_costs.district(game, state, key, cost_cache), state.officers[actor].profile))
+    crop = price['crop'] if price else regional_hazards.crop_percent(state, key, (state.year, state.month))
     timers = seismic_damage.sites(state).get(key, {}).get('timers', {})
     waiting = recovery.get('waiting', 0)
     free = strategic_granary.available(state, city)
@@ -73,6 +82,8 @@ def _city_orders(game, state, city, monthly, absent, seats, catalog):
     base = dict(city=key, actor=actor)
 
     def offer(kind, priority, *, payload=base, **details):
+        if price and kind in ('relieve_city', 'improve_prevention', 'develop_land'):
+            details['cost_basis'] = price
         return dict(kind=kind, city=key, payload=payload, books=command_books.cost(kind),
                     priority=priority, **details)
 
@@ -96,6 +107,8 @@ def _city_orders(game, state, city, monthly, absent, seats, catalog):
                         grain=count*batch, gold=count*trade['rate'], free=free, target=target, crop=crop)
     grain = recovery.get('grain', 0)
     fee = recovery.get('relief_gold', 0)
+    if grain and price:
+        fee = (recovery['relief_quotes'][str(actor)]['gold'] if facility else disaster_costs.relief(grain, price))
     if grain and city.gold >= fee and free-grain >= monthly + extra_rations(grain):
         yield offer('relieve_city', 100 if 'water' in timers else 90, grain=grain, waiting=waiting, **({'gold': fee} if fee else {}))
     # Weather alone can reduce the harvest without injuring anyone.
@@ -114,7 +127,7 @@ def _city_orders(game, state, city, monthly, absent, seats, catalog):
                     wall=recovery.get('wall', 100), wall_after=recovery.get('wall_after', 100))
     if row['damage']:
         prevention = (facility['prevention_quotes'][str(actor)] if facility else
-                      facilities._prevention_quote(game, city, row, state.officers[actor]))
+                      facilities._prevention_quote(game, city, row, state.officers[actor], price))
         if prevention['can_prevent']:
             yield offer('improve_prevention', 60, damage=row['damage'],
                         gold_min=prevention['gold_min'], gold=prevention['gold_max'],
@@ -134,7 +147,8 @@ def _city_orders(game, state, city, monthly, absent, seats, catalog):
         else:
             if bonus is None:
                 bonus = city_development._governor_bonus_percent(game, state, city, absent=absent)
-            quote = city_development._quote(game, state, city, actor, kind, city.owner, bonus, absent=absent)
+            quote = city_development._quote(game, state, city, actor, kind, city.owner, bonus, absent=absent,
+                                             cost_cache=cost_cache)
         if quote['eligible'] and quote['gain_max']:
             if field == 'population' and free < monthly + extra_rations(quote['gain_max']):
                 continue

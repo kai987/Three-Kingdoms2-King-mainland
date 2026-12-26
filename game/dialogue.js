@@ -430,6 +430,10 @@
   }
   if(kind==='relieve_city'||kind==='rebuild_city'){
    const change=before?.catalog?.facilities?.cities?.[payload.city]?.recovery;
+   if(kind==='relieve_city'&&change?.grain&&change.relief_quotes){
+    const paid=before.game?.cities?.[payload.city]?.gold-after?.game?.cities?.[payload.city]?.gold;
+    if(Number.isSafeInteger(paid)&&paid>0)return reply(c.t(`已支出 ${paid} 金、發糧 ${change.grain}，在本城安置 ${change.grain} 人。`,`資金 ${paid} と兵糧 ${change.grain} を使い、${change.grain} 人を市内で受け入れました。`));
+   }
    if(kind==='relieve_city'&&change?.grain)return reply(c.t(`已發糧 ${change.grain}，在本城安置 ${change.grain} 人。`,`兵糧 ${change.grain} を支給し、${change.grain} 人を市内で受け入れました。`));
    if(kind==='rebuild_city'&&change?.repair)return reply(c.t(`已修復 ${change.repair} 點震損。`,`震災による被害を ${change.repair} 回復しました。`));
    return reply(c.t('已核對重建和安置記錄。','復興と受け入れの記録を確認しました。'));
