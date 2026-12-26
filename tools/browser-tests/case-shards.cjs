@@ -40,11 +40,16 @@ function partition(cases,project,{count=COUNT,baseline=baselineFor(count)}={}){
  const weights=baseline.projects[project],measured=id=>Object.prototype.hasOwnProperty.call(weights,id),duration=row=>measured(row.id)?weights[row.id]:baseline.default_duration_ms;
  const full=count===COUNT;
  const bins=Array.from({length:count},(_,i)=>({index:i+1,workers:full?2:1,estimated_ms:0,cases:[],unmeasured:[]}));
- const cost=(row,bin)=>Math.round(duration(row)*costMultiplier(baseline,project,bin.index)/1000);
  // Reserve the serial work first. Otherwise one late placement can halve the
  // capacity of a bin that was already filled assuming two workers.
  const serial=full&&cases.some(requiresSerial)?bins.at(-1):null;
  if(serial)serial.workers=1;
+ // Ordinary scenarios sharing a renderer took 1.27–1.31x as long as when
+ // running alone. Keep the full cost for serial-only and unmeasured cases.
+ const cost=(row,bin)=>{
+  const ms=duration(row)*costMultiplier(baseline,project,bin.index)/1000;
+  return Math.round(bin===serial&&measured(row.id)&&!requiresSerial(row)?ms*0.8:ms);
+ };
  const orderByDuration=(a,b)=>duration(b)-duration(a)||(a.id<b.id?-1:a.id>b.id?1:0);
  const ordered=[...cases].sort(orderByDuration);
  const schedule=serial?[...ordered.filter(requiresSerial),...ordered.filter(row=>!requiresSerial(row))]:ordered;

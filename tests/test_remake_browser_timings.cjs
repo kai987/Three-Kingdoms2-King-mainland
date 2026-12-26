@@ -19,6 +19,15 @@ for(const project of weighted.PROJECTS){
  const assignments=long.map(id=>first.find(bin=>bin.cases.some(row=>row.id===id)));
  assert(assignments.every(bin=>bin.workers===2),'Variable long cases need parallel bins');
  assert.equal(new Set(assignments).size,long.length,'Variable long cases must use distinct runners');
+ const weights=weighted.baselineFor(weighted.COUNT).projects[project];
+ for(const bin of first){
+  const expected=bin.cases.reduce((sum,row)=>{
+   const measured=Object.hasOwn(weights,row.id);
+   const ms=measured?weights[row.id]:weighted.baselineFor(weighted.COUNT).default_duration_ms;
+   return sum+(bin.workers===1&&measured&&!restricted.includes(row.id)?Math.round(ms*0.8):ms);
+  },0);
+  assert.equal(bin.estimated_ms,expected,'Apply contention adjustment only to measured ordinary cases running alone');
+ }
  const loads=first.map(bin=>bin.estimated_ms/bin.workers);
  assert(Math.max(...loads)-Math.min(...loads)<60000,'Full-suite estimates should balance per worker');
  const regular=weighted.partition(selection.selectedCases.filter(row=>!restricted.includes(row.id)),project);
