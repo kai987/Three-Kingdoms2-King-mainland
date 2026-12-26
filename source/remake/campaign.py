@@ -1294,10 +1294,16 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         if not is_generated_ref(ident):
             base = self.catalog.profiles[ident]
             if base.reviewed and 'review_547' not in saved['basis']:
-                prior = OfficerProfile.from_catalog(self.catalog.by_id[ident]['profile'])
+                raw = self.catalog.by_id[ident]['profile']
+                prior = OfficerProfile.from_catalog(raw)
                 learned = facilities.learned_profile(state, ident, prior)
                 if saved != asdict(learned):
-                    raise ValueError('officer identity/profile')
+                    # Some reviewed officers also predate the removal of the
+                    # 99-point cap. Accept only that exact signed profile.
+                    prior = OfficerProfile(**raw)
+                    learned = facilities.learned_profile(state, ident, prior)
+                    if saved != asdict(learned):
+                        raise ValueError('officer identity/profile')
                 # Validate against the old base before clipping earned points.
                 study = state.extension.get('facilities', {}).get('study', {})
                 key = str(ident)

@@ -528,6 +528,7 @@ def battle_day(game, state, battle):
             or battle['round'] not in (1,2) or battle['extended'].get('siege')):
         return
     from . import seismic_damage
+    from . import battle_experience_v1
     records = state.extension['road_disasters']['field']['battles']
     day, key = battle['round'], battle['target']
     if any(r['battle'] == battle['id'] and r['day'] == day for r in records):
@@ -554,6 +555,10 @@ def battle_day(game, state, battle):
             loss = min(max(0,unit['troops']-1), (unit['troops']*rate+99)//100)
             lost += loss
             unit['troops'] -= loss
+            # Keep the replay strength in sync without crediting an enemy kill.
+            if loss:
+                battle_experience_v1.record(battle, 'loss', target=unit['id'],
+                                            amount=loss, cause='seismic')
         report[side] = lost
     records.append(report)
     label = ('餘震' if after else '地震') + f'烈度 {degree}' if degree >= 6 else ''

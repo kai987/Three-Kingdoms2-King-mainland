@@ -18,7 +18,10 @@ from remake.errors import GameError
 
 def adjust(person, lead, martial=None):
     profile = person.profile
-    person.profile = replace(profile, source_stats=dict(profile.source_stats, leadership=lead),
+    # Use a synthetic, unreviewed leadership value for the independent spread.
+    basis = dict(profile.basis)
+    basis['review_547'] = {k:v for k,v in profile.reviewed.items() if k != 'leadership'}
+    person.profile = replace(profile, basis=basis, source_stats=dict(profile.source_stats, leadership=lead),
                              martial_strength=martial or profile.martial_strength)
 
 
@@ -76,7 +79,7 @@ class BattleCommandTests(unittest.TestCase):
         row = b['extended']['siege']
         before = game.export_save()
         first = game.view()['catalog']['battle_tactical']['command_panels']
-        self.assertEqual(first['146'], dict(leadership=96,power=1276,counter=1000))
+        self.assertEqual(first['146'], dict(leadership=94,power=1264,counter=1000))
         self.assertEqual(first['123'], dict(leadership=89,power=1234,counter=1117,
                                             governor=123,resistance=1234))
         self.assertEqual(game.export_save(),before)

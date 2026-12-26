@@ -1,7 +1,7 @@
-"""Map 5.47 group A. Only exact reviewed source values are eligible.
+"""Map 5.47 group A and Map 5.50 group B. Only exact reviewed source values are eligible.
 
 The signed catalogs and their SAN14 transcriptions remain unchanged. Never
-match display names or runtime slots. Review IDs and votes live in review.tsv.
+match display names or runtime slots. See map-547/review.tsv and map-547-b/values.tsv.
 """
 
 # Each pair is (transcribed value, accepted review value).
@@ -43,3 +43,43 @@ ADJUSTMENTS = {
     'san14-candidate-0980': {'politics': (72, 80)},  # 吕虔
     'san14-candidate-0236': {'politics': (75, 83)},  # 牵招
 }
+
+# Group B final decisions, including the later B01 vote. B11/B27 unchanged.
+GROUP_B = {
+    'san14-candidate-0945': {'intellect': (9, 38), 'politics': (4, 50)},  # 刘禅
+    'san14-candidate-0987': {'leadership': (95, 90)},  # 吕布
+    'san14-candidate-0765': {'leadership': (64, 58)},  # 马谡
+    'san14-candidate-0428': {'leadership': (81, 85)},  # 徐荣
+    'san14-candidate-0191': {'intellect': (50, 60)},  # 曲义
+    'san14-candidate-0254': {'intellect': (60, 69)},  # 高顺
+    'san14-candidate-0132': {'intellect': (6, 24)},  # 何进
+    'san14-candidate-0938': {'intellect': (9, 18)},  # 刘璋
+    'san14-candidate-0530': {'intellect': (59, 64)},  # 曹髦
+    'san14-candidate-0041': {'leadership': (72, 76)},  # 王异
+    'san14-candidate-0318': {'intellect': (76, 79)},  # 蔡琰
+    'san14-candidate-0761': {'intellect': (64, 74)},  # 马钧
+    'san14-candidate-0950': {'politics': (81, 85)},  # 刘巴
+    'san14-candidate-0706': {'intellect': (71, 76)},  # 丁奉
+    'san14-candidate-0060': {'leadership': (81, 87)},  # 王濬
+    'san14-candidate-0752': {'politics': (80, 86)},  # 杜预
+    'san14-candidate-0773': {'intellect': (78, 81)},  # 马隆
+    'san14-candidate-0290': {'leadership': (74, 80)},  # 吾彦
+    'san14-candidate-0726': {'charisma': (80, 84)},  # 陶璜
+    'san14-candidate-0890': {'leadership': (84, 87)},  # 罗宪
+    'san14-candidate-0634': {'politics': (70, 73)},  # 张承
+    'san14-candidate-0715': {'intellect': (80, 84)},  # 田豫
+    'san14-candidate-0147': {'leadership': (96, 94)},  # 关羽
+    'san14-candidate-0186': {'leadership': (86, 83)},  # 颜良
+    'san14-candidate-0781': {'politics': (28, 36)},  # 潘璋
+    'san14-candidate-0407': {'charisma': (47, 56)},  # 蒋干
+    'san14-candidate-0592': {'politics': (73, 78)},  # 段煨
+    'san14-candidate-0545': {'martial_strength': (75, 80)},  # 孙观
+    'san14-candidate-0683': {'charisma': (64, 74)},  # 陈登
+    'san14-candidate-0091': {'charisma': (14, 48)},  # 华歆
+    'san14-candidate-0152': {'politics': (56, 62)},  # 毌丘俭
+    'san14-candidate-0742': {'politics': (53, 66)},  # 唐彬
+    'san14-candidate-0851': {'intellect': (53, 62)},  # 游楚
+    'san14-candidate-0756': {'intellect': (74, 79)},  # 裴潜
+}
+
+ADJUSTMENTS.update(GROUP_B)

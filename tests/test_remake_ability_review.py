@@ -2,11 +2,12 @@
 import csv
 from copy import deepcopy
 from pathlib import Path
+from types import SimpleNamespace as NS
 from unittest import TestCase
 from unittest.mock import patch
 
 from remake import facilities, tactical_ai, treasures
-from remake.ability_review import ADJUSTMENTS
+from remake.ability_review import ADJUSTMENTS, GROUP_B
 from remake.campaign import Campaign, Catalog, digest, resolve_opening_garrisons
 from remake.errors import GameError
 from remake.officers import OfficerProfile
@@ -29,15 +30,22 @@ class AbilityReviewTests(TestCase):
         with (ROOT/'docs/verification/map-547/review.tsv').open() as f:
             rows = list(csv.DictReader(f, delimiter='\t'))
         self.assertEqual(len(rows), 72)
-        self.assertEqual(set(ADJUSTMENTS), {r['id'] for r in rows if r['group'][0]=='A'})
-        self.assertEqual(sum(map(len, ADJUSTMENTS.values())), 43)
+        with (ROOT/'docs/verification/map-547-b/values.tsv').open() as f:
+            final = {r['人物ID']: tuple(int(r[k]) for k in '统武智政魅')
+                     for r in csv.DictReader(f, delimiter='\t')}
+        # The approved follow-up for Liu Shan supersedes the frozen B01 vote.
+        final['san14-candidate-0945'] = (3, 5, 38, 50, 68)
+        self.assertEqual(set(final), {r['id'] for r in rows if r['group'].startswith('B')})
+        self.assertEqual(set(GROUP_B), set(final) - {'san14-candidate-0457', 'san14-candidate-0126'})
+        self.assertEqual(set(ADJUSTMENTS), {r['id'] for r in rows if r['group'] not in ('B11', 'B27')})
+        self.assertEqual(sum(map(len, ADJUSTMENTS.values())), 43 + 35)
         for row in rows:
             i = self.catalog.ids[row['id']]
             source = OfficerProfile.from_catalog(self.catalog.by_id[i]['profile'])
             current = self.catalog.profiles[i]
             self.assertEqual(scores(source), tuple(map(int, row['original'].split())))
-            field = 'reviewed' if row['group'][0]=='A' else 'original'
-            self.assertEqual(scores(current), tuple(map(int, row[field].split())), row['id'])
+            expected = final.get(row['id'], tuple(map(int, row['reviewed'].split())))
+            self.assertEqual(scores(current), expected, row['id'])
             self.assertEqual(source.source_stats, current.source_stats)
         for key, value in [('0767', False), ('0768', True)]:
             i = self.catalog.ids['san14-candidate-'+key]
@@ -51,6 +59,53 @@ class AbilityReviewTests(TestCase):
         self.assertEqual(OfficerProfile.from_catalog(raw, person_id='other').reviewed, {})
         self.assertEqual(self.catalog.by_id[617]['profile']['intellect'], 69)
         self.assertEqual(self.catalog.profiles[617].intellect, 80)
+
+    def test_b01_study_updates_current_tactics_without_reapplying_base(self):
+        pid = 'san14-candidate-0945'
+        i = self.catalog.ids[pid]
+        base = self.catalog.profiles[i]
+        self.assertEqual(scores(base), (3, 5, 38, 50, 68))
+        state = NS(extension={'facilities': {'study': {}}})
+        person = NS(person_id=pid, runtime_id=i, profile=base)
+        self.assertEqual(tactical_ai.maximum_tactic(person), 1)
+        q = facilities._study_quote(NS(catalog=self.catalog), state, person)
+        self.assertEqual((q['gold'], q['after_min'], q['after_max']), (20, 46, 50))
+        state.extension['facilities']['study'][str(i)] = 8
+        person.profile = facilities.learned_profile(state, i, base)
+        self.assertEqual(tactical_ai.maximum_tactic(person), 3)
+        self.assertEqual(scores(person.profile), (3, 5, 46, 50, 68))
+        self.assertIs(self.catalog.profiles[i], base)
+        self.assertEqual(base.intellect, 38)
+
+    def test_group_b_previous_study_and_capped_v1_martial(self):
+        for case, number, bonus, result in (
+                ('campaigns/194-06', '0987', 0, (90, 100, 26, 13, 36)),
+                ('supplements/279-11', '0773', 10, (84, 68, 89, 64, 66))):
+            path = ROOT / 'game/data' / (case + '.json')
+            pid = 'san14-candidate-' + number
+            with patch.dict(ADJUSTMENTS):
+                del ADJUSTMENTS[pid]
+                catalog = Catalog(path)
+            i = catalog.ids[pid]
+            if not bonus:
+                catalog.profiles[i] = OfficerProfile(**catalog.by_id[i]['profile'])
+                self.assertEqual(catalog.profiles[i].martial_strength, 99)
+            game = Campaign(catalog, record_journal=False)
+            game.command('new', dict(faction='observer', seed=2026), 0)
+            if bonus:
+                game.state.extension['facilities']['study'][str(i)] = bonus
+                game.state.officers[i].profile = game.person_profile(game.state, i)
+                treasures.synchronize(game, game.state)
+            saved = game.export_save()
+            target = Campaign(Catalog(path), record_journal=False)
+            target.load_save(saved, 0)
+            self.assertEqual(scores(target.state.officers[i].profile), result)
+            self.assertEqual(target.state.rng, game.state.rng)
+            if bonus:
+                self.assertEqual(target.state.extension['facilities']['study'][str(i)], 8)
+            migrated = target.export_save()
+            target.load_save(migrated, target.revision)
+            self.assertEqual(target.export_save(), migrated)
 
     def test_unchanged_opening_allocation(self):
         with patch.dict(ADJUSTMENTS, {}, clear=True):

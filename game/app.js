@@ -4215,7 +4215,8 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
   const labels={leadership:['統率','統率'],martial_strength:['武力','武力'],intellect:['智力','知力'],politics:['政治','政治'],charisma:['魅力','魅力']};
   const changes=Object.entries(p.review_547).map(([key,[from,to]])=>
    battleText(...labels[key])+' '+Number(from)+' → '+Number(to));
-  reviewLine='<p class="ability-review">Map 5.47 · '+battleText('基礎能力校訂','基本能力の調整')+'　'+changes.join(' · ')+'</p>';
+  const version=p.review_version==='5.50'?'5.50':'5.47';
+  reviewLine='<p class="ability-review">Map '+version+' · '+battleText('基礎能力校訂','基本能力の調整')+'　'+changes.join(' · ')+'</p>';
  }
  let abilityEvidence='';
  if(abilityKind==='historical_authorial_game_design'){

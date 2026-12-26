@@ -554,7 +554,7 @@ class FieldDamage(DisasterFixture):
             self.check_fire_and_collapse((2_083, 330))
 
     def check_fire_and_collapse(self, defenders):
-        from remake import seismic_field as field
+        from remake import battle_experience_v1 as xp, seismic_field as field
         self.open(24670,7,'ma_teng',public_granary_version=1)
         g = self.session.game
         t = g.state
@@ -572,6 +572,15 @@ class FieldDamage(DisasterFixture):
             hit = reports[-1]
             self.assertEqual((hit['attackers'],hit['defenders']),losses)
             self.assertEqual((hit['fire'],hit['collapse'],hit['aftershock']),(day==1,day==1,day==2))
+            journal = t.battle['extended'][xp.FIELD]
+            daily = [e for e in journal['events'] if e['day'] == day and e.get('cause') == 'seismic']
+            self.assertEqual(len(daily), len({e['target'] for e in daily}))
+            self.assertTrue(all(e['kind'] == 'loss' and 'actor' not in e for e in daily))
+            replay = xp.Replay(journal)
+            for side, expected in zip(xp.SIDES, losses, strict=True):
+                self.assertEqual(sum(e['amount'] for e in daily if e['target_before'][0] == side), expected)
+                for unit in t.battle[side]:
+                    self.assertEqual(xp._count(replay.columns[unit['id']].troops), unit['troops'])
             g.validate(t)
         self.reload(True)
         self.order('retreat',battle_id='battle-1')

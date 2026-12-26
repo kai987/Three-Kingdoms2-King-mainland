@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from dataclasses import replace
 from .errors import GameError
 from . import grain_units, historical_campaigns, history_arc, observer, southern_mission, three_visits
-from . import battle_command, battle_experience, field_ambush
+from . import ability_review, battle_command, battle_experience, field_ambush
 from . import presentation, equipment, command_books, battle_grid, siege, battle_allegiance, battle_services, officer_relations, battle_supply, battle_conditions, battle_placement, battle_auto_deployment
 from . import battle_reinforcements, route_hazards
 from .officers import (YearState, experience_tier, initialize_officer, integer,
@@ -1439,6 +1439,8 @@ class ExpandedCampaign:
                     virtue_design=row.get('virtue_design'), initialization=row.get('initialization'),
                     era_assignment=self.catalog.data.get('era_assignments', {}).get(person.person_id))
                 if profile.reviewed:
+                    if person.person_id in ability_review.GROUP_B:
+                        templates[ident]['review_version'] = '5.50'
                     templates[ident]['review_547'] = {
                         key: [profile.source_stats[key], score] for key, score in profile.reviewed.items()}
                     if 'politics' in profile.reviewed:
