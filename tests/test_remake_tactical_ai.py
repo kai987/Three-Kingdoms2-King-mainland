@@ -87,6 +87,8 @@ class TacticalAiTests(unittest.TestCase):
     def test_morale_prediction_matches_actual_all_damage_spreads(self):
         game=kernel_battle(three_enemies=False)
         state=game.state;b,a,t,_,_=actors(game)
+        # The reviewed matchup is Guan Yu (94) vs Xiahou Dun (89).
+        self.assertEqual([state.officers[u['id']].profile.leadership for u in (a,t)], [94,89])
         for troops in (1,25,999):
             t['troops']=troops
             for morale in (0,50,70,100):
@@ -98,9 +100,8 @@ class TacticalAiTests(unittest.TestCase):
                         with patch.object(SeedRng,'next',return_value=spread):
                             amount=game._damage(state,a,t)
                         actual.append(max(1,amount//2) if guard else amount)
-                    # The controlled matchup is Guan Yu (96) vs Xiahou Dun (89).
                     self.assertEqual(expected_attack(b,a,t,game.catalog.data['rules']['battle_damage_percent'],
-                                                     command=(Panel(96), Panel(89))),sum(actual)/21)
+                                                     command=(Panel(94), Panel(89))),sum(actual)/21)
 
     def test_every_tactic_is_a_legal_scored_candidate_on_its_terrain(self):
         found=set()

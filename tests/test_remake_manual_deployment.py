@@ -39,7 +39,7 @@ class ManualDeploymentTests(unittest.TestCase):
         for unit in units:
             battle['extended']['support'][str(unit['id'])]=dict(health=80,energy=18,stunned=0,guard=0,morale=70)
         state=SimpleNamespace(player='a' if side=='attackers' else 'd',phase='battle',rng=12345,
-            officers={unit['id']:SimpleNamespace(health=80) for unit in units})
+            officers={unit['id']:SimpleNamespace(health=80, profile=SimpleNamespace(leadership=50)) for unit in units})
         grid.initialize(game,state,battle,directional=True)
         return game,state,battle
 
@@ -176,6 +176,7 @@ class ManualDeploymentTests(unittest.TestCase):
         with (patch.object(grid,'_paths',side_effect=AssertionError('No future position paths')),
               patch.object(grid,'tactic_terrain_reason',side_effect=AssertionError('No future target'))):
             projected=grid.view(game,state,battle)
+        self.assertEqual(projected["command_panels"], {str(i): dict(leadership=50, power=1000) for i in state.officers})
         self.assertEqual(battle,before)
         self.assertFalse(projected['can_end'])
         self.assertEqual(projected['placement'],placement.view(game,state,battle))

@@ -8,3 +8,11 @@
 - 首輪回歸發現舊預覽測試等待已移除的像素索引，舊道路測試缺少 survey，舊委任測試混淆訓練及士氣。分別改用當期繪像、顯式非勘察圖環境及兩個不同指標驗證。補登州胡天氣測試。原開局查核只看抄錄魅力，現於匯入時照驗原值，實機另按 A、B 兩組決議檢查 13 名變更者。[稽核](audit.log) 為 29 個主目錄劇本，未計補充篇。
 - 重跑 `NODE_PATH=$PWD/tools/browser-tests/node_modules node game/build_map_bridges.cjs --passages`，對照封存提交，653 項 crossings 及 283 項 control 完全相同，只有 map-realms.js 的來源指紋更新。無新路線或地理變動。
 - 具備專案瀏覽器依賴時從根目錄執行 `bash tools/court-558/verify.sh`。基準輸入可用 `git show e75e9d89:路徑` 逐檔計算 SHA-256。從根目錄執行 `shasum -a 256 -c docs/verification/court-558/SHA256SUMS` 核對檔案。
+
+## 合併前的跨版本回歸
+
+第一次 PR 檢查 [51932728622](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51932728622) 在多組規則、瀏覽器驗收失敗。另有一個長局工作仍在 checkout。重新提交後從頭驗證。保留原有檢查、超時與分組。
+
+- 5.57 的州胡另驗歸屬與氣候。279 年原有 213 城和 14 個擴圖城市的條件保留。按 94 與 89 兩個已核准統率檢查關羽、夏侯惇的攻防預測。部署、高原、轉陣營和潰退分別核對指揮面板、真實守軍、太守與非主目標。郭汜在 192 年五月可能變節，分開驗證仍效忠時的長安事件與轉投他方時的拒絕。
+- 115 城行軍舊檔以原有能力與太守格式復算，完整存檔與 RNG 仍須符合原摘要。寒區補給保留 5.46 狀態獨立復算，再測現行四組。運輸安全直接對照 [5.55 既存逐旬紀錄](../map-555/after.tsv)，四組 12 個狀態與亂數紀錄逐一相同，未配對 0。保留所有舊版來源與到貨、改道、金額斷言。
+- 從根目錄執行 `MARCH_CORE_BACKEND=python PYTHONPATH=source:tests python3 -B -m unittest -v $(cat docs/verification/court-558/cases.txt)`，[本機 26 項結果](ci-paired.log)。安裝專案瀏覽器依賴並建置 build/web 後，使用 tools/browser-tests/playwright.config.mjs，單一 worker 依 [四個測試名稱](ci-browser.log) 驗證。裝備用例保留完整存檔比對，經瀏覽器傳送 JSON 字串並只傳本次所需的視圖資料。換季地圖的災情標記改由圖層開關控制。

@@ -3,15 +3,31 @@ from dataclasses import asdict
 import unittest
 from unittest.mock import patch
 
-from node_refill_affordability_fixture import (FAR, RELAY, SOURCE, TARGET, advance, arm, opening, preview, primary,
+from node_refill_affordability_fixture import (FAR, RELAY, SOURCE, STATE_546, TARGET, advance, arm, opening, preview, primary,
                                                provisioned, record_boundary, route, run_action, session_for, signature,
                                                source_ids, supply_numbers, transfer)
 from remake import (army_ration_budget, city_economy, grain_units, historical_campaigns, logistics_strategy,
                     march_supply, node_refill, staging_supply, winter_travel)
 from remake.strategic_ai import StrategicAI
+from remake import officers, treasures
+from remake.campaign import digest
 
 
 class NodeRefillAffordability(unittest.TestCase):
+    def test_previous_cold_opening_preserves_the_original_digest(self):
+        # Replay the 5.46 rules only for this old input. The actual four
+        # combinations below use the current ratings and treasury.
+        governor = treasures._governor
+
+        def prior_governor(*args, **kwargs):
+            kwargs['previous'] = True
+            return governor(*args, **kwargs)
+
+        with (patch.object(officers, 'ADJUSTMENTS', {}),
+              patch.object(treasures, 'SCHEMA', treasures.PREVIOUS_SCHEMA),
+              patch.object(treasures, '_governor', prior_governor)):
+            self.assertEqual(digest(opening().to_dict()), STATE_546)
+
     def test_formal_preview_and_actual_cold_node_four_combinations(self):
         data = primary(expect=(True,False,True,False))
         arm_with_node = data['arms'][1]

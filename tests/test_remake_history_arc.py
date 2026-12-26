@@ -325,11 +325,17 @@ class HistoryChoices(unittest.TestCase):
             restored = fixtures.Headless(game.catalog)
             restored.load_save(save, 0)
             self.assertEqual(restored.export_save(compact=True), save)
+            # Keep Guo Si with the court until the June decision. A monthly
+            # defection otherwise legitimately cancels the historical branch.
+            restored.state.officers[restored.catalog.ids[arc.pid(97)]].loyalty = 100
             for _ in range(6):
                 self.base.advance(restored)
                 self.base.arrivals(restored)
                 self.base.finish_pending_battles(restored)
             if branch == 'record':
+                guo = restored.state.officers[restored.catalog.ids[arc.pid(97)]]
+                with patch.object(guo, 'faction_id', 'zhang_yang'):
+                    self.assertFalse(arc.view(restored, restored.state))
                 restored = self.choose(restored, 'changan')
                 self.assertEqual(restored.state.extension['leaders']['dong_zhuo'],
                                  game.catalog.ids[arc.pid(893)])

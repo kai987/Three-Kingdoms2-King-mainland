@@ -139,7 +139,7 @@ class PlateauMarch(TestCase):
         healthy = deepcopy(t)
         del healthy.extension['travel']['altitude']
         attacker = dict(id=actor,troops=10000,martial=95)
-        target = dict(troops=10000,martial=60)
+        target = dict(id=t.battle['defenders'][0]['id'],troops=10000,martial=60)
         self.assertLess(s.game._damage(t,attacker,target),s.game._damage(healthy,attacker,target))
         t.battle['round'] = 11
         self.assertEqual(high.impairment(t,actor),0)

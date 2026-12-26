@@ -193,7 +193,7 @@ class SeasonalWeather(TestCase):
                 self.assertEqual(s.export_save(), original)
 
     def test_dry_intervals_and_opposite_monsoon_seasons(self):
-        self.assertEqual(world_sites.SITES.keys(),linked_weather.CLIMATE.keys())
+        self.assertEqual(world_sites.SITES.keys() | {'zhouhu'}, linked_weather.CLIMATE.keys())
         s = start()
         t = s.game.state
         cities={'tamralipti','mathura','madurai','anuradhapura'}

@@ -320,6 +320,10 @@ class FieldAmbushTests(unittest.TestCase):
         d = soldier(b, "defenders", DEFENDER)
         battle_allegiance.convert(g, g.state, b, a, d, "attackers", "defenders")
         self.assertEqual(set(b["extended"][field_ambush.SLOTS]), {"attackers"})
+        # convert() is called below Campaign.command's reconciliation step.
+        # A defending governor may have left the city's roster in this action.
+        treasures.synchronize(g, g.state)
+        self.assertNotEqual(g.state.extension['treasury']['cities'][b['target']]['governor'], d['id'])
         self.assertEqual(clone(g).to_dict(), g.to_dict())
 
     def test_invalid_slots_and_disabled_legacy(self):

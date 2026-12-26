@@ -1,6 +1,7 @@
 """Road relief assertions against real 208-10 roads and the saved engine."""
 from contextlib import ExitStack
 from copy import deepcopy
+import csv
 import gzip
 from hashlib import sha256
 import json
@@ -154,14 +155,25 @@ class RoadSafetyTests(unittest.TestCase):
                              [r['turn'] for r in index[name]['legacy_commands']])
             self.assertLessEqual(delta.keys(), {'legacy_commands','legacy_action','expected_action','receipt_tick'})
             index[name].update(delta)
-        # 5.46 adds per-turn civil harvests and changes officer assignments.
-        # Keep the historical inputs. Pin the resulting state AND RNG per turn,
-        # action, turn, receiving city, safety decisions and arrival assertions.
-        current=json.loads((fixtures/'map-546.json').read_bytes())
+        # The independently archived 5.55 run includes reviewed abilities,
+        # new governor appointments, and the unmodified regional clerk.
+        previous=json.loads((fixtures/'map-546.json').read_bytes())
+        evidence=ROOT/'docs/verification/map-555/after.tsv'
+        self.assertEqual(sha256(evidence.read_bytes()).hexdigest(),
+                         'dd680522033ca30bedb1f9a81c81c1617f0356596fad9f24e5ea31768d2b674f')
+        current={}
+        with evidence.open(encoding='utf-8', newline='') as source:
+            for row in csv.DictReader(source, delimiter='\t'):
+                if row['family']=='safety':
+                    current.setdefault(row['case'],[]).append(dict(
+                        turn=int(row['turn']),action=row['checkpoint'],state=row['digest'],
+                        rng=dict(state=int(row['rng_state']), draws=int(row['draws']))))
+        self.assertEqual(set(index), set(previous))
         self.assertEqual(set(index), set(current))
         for name, rows in current.items():
-            for command, updated in zip(index[name]['legacy_commands'], rows, strict=True):
-                self.assertEqual((command['turn'], command['action']), (updated['turn'], updated['action']))
+            for old in (index[name]['legacy_commands'], previous[name]):
+                self.assertEqual([(r['turn'],r['action']) for r in old],
+                                 [(r['turn'],r['action']) for r in rows])
             index[name]['legacy_commands']=rows
         open_queue = strategic_ai._open_ai_queue
 
@@ -201,16 +213,11 @@ class RoadSafetyTests(unittest.TestCase):
                     for expected in case['legacy_commands']:
                         old.command('observe_turn',{},old.revision)
                         doc=old.to_dict()
-                        # In this replay the only new offer is at Guonei on turn 7.
-                        # Check its four changed identity fields before comparing
-                        # the rest of the snapshot to the corresponding turn digest.
+                        # Still check the Guonei offer without rewriting the saved state.
                         if name == 'jiameng' and expected['turn'] in (7, 8):
-                            doc = deepcopy(doc)
                             clerk = doc['extension']['civil_staff']['cities']['guonei']['candidate']
                             self.assertEqual((clerk['origin'], clerk['name'], clerk['gender'], clerk['portrait']),
                                              ('guonei', '優羅', 'female', 'local-goguryeo-5'))
-                            del clerk['origin']
-                            clerk.update(name='唐伯章', gender='male', portrait='clerk-07')
                         self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
                                              state=digest(doc),rng=doc['rng']),expected)
                 legacy=next(d for d in legacy_decisions if d['unit_id']==case['id'] and d['tick']==case['tick'])

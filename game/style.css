@@ -1763,7 +1763,8 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
  stroke:#edc783;stroke-width:2.75;stroke-dasharray:1.36 .21
 }
 #map-landscape image,.loading-cover-world-map image[href*="/map-"]{image-rendering:auto}
-#world-map>image:not([href*="map-regions.webp"],[href*="map-wide.webp"],[href*="map-426/world.webp"],[href*="map-426/expanded.webp"])~#map-landscape{display:none}
+/* Local hazard marks share map coordinates across all seasonal basemaps.
+   Layer visibility belongs to the disaster controls, not the tile filename. */
 #stage[data-network=true] #map-landscape image{filter:none}
 #stage:is([data-topic=army],[data-topic=grain],[data-topic=people]) #map-landscape{opacity:.47}
 #stage:not([data-topic=disaster]) .land-impacts{opacity:.82}

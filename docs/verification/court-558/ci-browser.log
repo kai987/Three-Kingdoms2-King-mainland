@@ -1,0 +1,6 @@
+build/m559/recheck-ui.log:  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:334:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (37.4s)
+build/m559/recheck-ui.log:  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:1765:1 › Map 2.0 switches live topics without resetting the camera or changing saves (15.2s)
+build/m559/recheck-ui.log:  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1888:1 › Map 1.3 distinguishes intensity, active fire, warnings and history across turns (17.3s)
+build/m559/recheck-ui.log:  3 passed (1.2m)
+build/m559/equipment-new.log:  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:4391:1 › actual equipment appears in city intelligence and person details with server weight previews, exclusive initial gear and saved replacements (33.2s)
+build/m559/equipment-new.log:  1 passed (34.5s)

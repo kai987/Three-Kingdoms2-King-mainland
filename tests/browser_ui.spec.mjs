@@ -477,7 +477,11 @@ test('pixel loading cover animates, plays the original title and waits for Start
   await expect.poll(()=>page.evaluate(()=>window.GameMapTerrain?.controller?.active)).toBe(true);
   const actualGeography=await sourceMap.evaluate(mapSignature);
   const painted=actualGeography.terrain.map(row=>row.href);
-  expect(painted.filter(href=>/\/assets\/map-426\/expanded\.webp\?v=[a-f0-9]{64}$/.test(href))).toHaveLength(1);
+  const month=Number(await sourceMap.getAttribute('data-map-month'));
+  expect(month).toBeGreaterThanOrEqual(1);expect(month).toBeLessThanOrEqual(12);
+  const season=month===12||month<=2?'winter/':month<=5?'spring/':month<=8?'summer/':'';
+  const overview=new RegExp('/assets/map-426/'+season+'expanded[.]webp[?]v=[a-f0-9]{64}$');
+  expect(painted.filter(href=>overview.test(href))).toHaveLength(1);
   for(const tier of ['normal','large','giant','outpost']){
    expect(painted.filter(href=>new RegExp('/assets/map-426/'+tier+'[.]webp[?]v=[a-f0-9]{64}$').test(href))).toHaveLength(1);
   }
@@ -1760,7 +1764,7 @@ test('Map 2.1 realm boundaries, capitals and visibility share the campaign camer
 
 test('Map 2.0 switches live topics without resetting the camera or changing saves',async({page},testInfo)=>{
  const terrain=[];
- page.on('response',response=>{if(response.url().includes('/assets/map-426/expanded.webp'))terrain.push(response.url());});
+ page.on('response',response=>{if(response.url().includes('/assets/map-426/winter/expanded.webp'))terrain.push(response.url());});
  await openBeltEarthquake(page,'63996',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page),city=original.state.cities.wuwei;
@@ -3630,6 +3634,22 @@ print(json.dumps({scenario:reference(scenario) for scenario in sys.argv[1:]}))
 async function verifyOpeningBatch(page,testInfo,batchId){
  test.setTimeout(600_000);
  const people=JSON.parse(await readFile(new URL('../game/config/campaigns/people.json',import.meta.url),'utf8')).people;
+ // Verify the retained source scores independently from the decisions applied
+ // in previews and live saves. No runtime-derived expectations.
+ const reviewed=new Map();
+ for(const [group,file] of [['A','map-547/review.tsv'],['B','map-547-b/values.tsv']]){
+  const source=await readFile(new URL('../docs/verification/'+file,import.meta.url),'utf8');
+  for(const line of source.split(/\r?\n/)){
+   const [key,id,,original,,decision]=line.split('\t');
+   if(!key.startsWith(group))continue;
+   const charisma=row=>Number(row.trim().split(/\s+/)[4]);
+   if(charisma(original)===charisma(decision))continue;
+   assert.equal(people[id].profile.virtue,charisma(original),id);
+   assert.ok(!reviewed.has(id)&&Number.isInteger(charisma(decision)),id);
+   reviewed.set(id,charisma(decision));
+  }
+ }
+ assert.equal(reviewed.size,13);
  const known=[['san14-candidate-0952',78,99],['san14-candidate-0521',82,96],
   ['san14-candidate-0656',99,44],['san14-candidate-0147',97,94]];
  for(const[pid,health,virtue]of known){
@@ -3664,20 +3684,20 @@ async function verifyOpeningBatch(page,testInfo,batchId){
   const cities=await page.locator('#city-jump option').evaluateAll(rows=>rows.map(row=>row.value));
   // Read-only previews are served by the shipped Worker. They neither create a
   // campaign nor consume RNG; new campaigns below use only visible controls.
-  const previews=await page.evaluate(async({scenario,cities})=>{
+  const previews=JSON.parse(await page.evaluate(async({scenario,cities})=>{
    const values=[];
    for(const city of cities){
     const response=await fetch('/api/city-preview?'+new URLSearchParams({scenario,city}));
     if(!response.ok)throw new Error(`Opening preview failed: ${scenario}/${city}`);
     values.push((await response.json()).city);
    }
-   return values;
-  },{scenario,cities});
+   return JSON.stringify(values);
+  },{scenario,cities}));
   for(const city of previews)for(const officer of city.officers){
    const person=people[officer.person_id];
    assert.equal(officer.health,person.initialization.health,`${scenario}/${officer.person_id} preview health`);
    assert.equal(officer.loyalty,loyalty(person,city.owner,officer.is_ruler,catalog,officer.person_id),`${scenario}/${officer.person_id} preview loyalty`);
-   assert.equal(officer.virtue,person.profile.virtue,`${scenario}/${officer.person_id} preview virtue`);
+   assert.equal(officer.virtue,reviewed.get(officer.person_id)??person.profile.virtue,`${scenario}/${officer.person_id} preview virtue`);
   }
   const addedRuler={
    'mainland188-06':['song_jian','historical-song-jian','longxi'],
@@ -3793,7 +3813,7 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    assert.equal(officer.health,person.initialization.health,`${scenario}/${officer.person_id} live health`);
    assert.ok(officer.profile.health_max>=officer.health,`${scenario}/${officer.person_id} live health cap`);
    assert.equal(officer.loyalty,loyalty(person,officer.faction_id,leaders.has(ident),catalog,officer.person_id),`${scenario}/${officer.person_id} live loyalty`);
-   assert.equal(officer.profile.virtue,person.profile.virtue,`${scenario}/${officer.person_id} live virtue`);
+   assert.equal(officer.profile.virtue,reviewed.get(officer.person_id)??person.profile.virtue,`${scenario}/${officer.person_id} live virtue`);
    if(officer.faction_id)checkedServing++;else checkedFree++;
   }
   for(const city of previews)for(const officer of city.officers){
@@ -3823,7 +3843,7 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    await page.locator('#dialog-language').selectOption('ja');
    await expect(portrait).toBeVisible();await historyScreenshot(page,testInfo,'238-new-retainer-original-wang-jian-ja');
    await closeDialog(page);
-   const current=await page.evaluate(async()=>await(await fetch('/api/save')).json());
+   const current=await tacticalSave(page);
    expect(current).toEqual(saved);
   }
   await page.locator('#main-menu').click();
@@ -4403,7 +4423,20 @@ test('actual equipment appears in city intelligence and person details with serv
  await backToCity(previewInfo,openingOfficer.id);
  await closeDialog(page);
  await page.locator('#begin').click();await expect(page.locator('#city-facilities')).toBeEnabled({timeout:90_000});await waitIdle(page);await dismissHistoryOpening(page);
- const read=()=>page.evaluate(async()=>{const a=await fetch('/api/save'),b=await fetch('/api/state');if(!a.ok||!b.ok)throw new Error('Equipment read-only state failed');const value=await b.json();return {save:await a.json(),view:value.view||value};});
+ // Keep complete save comparisons, but avoid serializing the entire city
+ // and officer graph as individual browser-protocol objects on every read.
+ const read=async(id=null)=>{
+  const save=await tacticalSave(page);
+  const data=await page.evaluate(async id=>{
+   const response=await fetch('/api/state');
+   if(!response.ok)throw new Error('Equipment read-only state failed');
+   const value=await response.json(),{equipment,library,facilities}=(value.view||value).catalog;
+   if(id!==null)return JSON.stringify({equipment:{officers:{[id]:equipment.officers[id]}}});
+   return JSON.stringify({equipment,library:library.map(({id,person_id})=>({id,person_id})),
+    facilities:{cities:Object.fromEntries(Object.entries(facilities.cities).filter(([,row])=>row.owner==='shu'))}});
+  },id);
+  return {save,view:{catalog:JSON.parse(data)}};
+ };
  const signed=value=>value>0?'+'+value:String(value),initial=await read();const liu=initial.view.catalog.library.find(person=>person.person_id==='san14-candidate-0952');expect(liu).toBeTruthy();
  const current=initial.view.catalog.equipment.officers[String(liu.id)];expect(current.scope).toBe('current');expect(current.weapon.name_tc).toContain('雙股劍');expect(initial.save.state.officers[liu.id].weapon_id).toBe(current.weapon.id);
  const home=Object.values(initial.save.state.cities).find(city=>city.roster.officer_ids.includes(liu.id));expect(home).toBeTruthy();
@@ -4424,7 +4457,7 @@ test('actual equipment appears in city intelligence and person details with serv
  await expect(comparison.locator('[data-equipment-compare=total_weight]')).toContainText(`${selection.quote.before.total_weight} → ${selection.quote.after.total_weight}`);await expect(comparison.locator('[data-equipment-compare=initiative_base]')).toContainText(`${selection.quote.before.initiative_base} → ${selection.quote.after.initiative_base}`);await expect(comparison.locator('[data-equipment-compare=retreat_chance]')).toContainText(`${selection.quote.before.retreat_chance} → ${selection.quote.after.retreat_chance}%`);
  await page.locator('[data-equipment-guide] > summary').click();const guide=page.locator('[data-equipment-guide]');await expect(guide.locator('[data-special-equipment]')).toHaveCount(initial.view.catalog.equipment.special.length);await expect(guide).toContainText('取得條件');
  await page.locator('#dialog-language').selectOption('ja');await expect(guide).toHaveAttribute('open','');await expect(guide).toContainText('入手条件');await expect(page.locator('#facility-equipment-officer')).toHaveValue(String(selection.ident));await expect(page.locator('#facility-equipment-item')).toHaveValue(String(selection.item.id));await expect(page.locator('[data-equipment-comparison]')).toContainText('一騎討ちの攻撃');await historyScreenshot(page,testInfo,'equipment-shop-weight-comparison-ja',{fullPage:false});
- expect(await tacticalSave(page)).toEqual(initial.save,'Shop quotes, unlock conditions and language remain read-only');await page.locator('#facility-equipment-buy').click();await waitIdle(page);let after=await read();
+ expect(await tacticalSave(page)).toEqual(initial.save,'Shop quotes, unlock conditions and language remain read-only');await page.locator('#facility-equipment-buy').click();await waitIdle(page);let after=await read(selection.ident);
  expect(after.save.state.officers[selection.ident].weapon_id).toBe(selection.item.id);expect(after.save.state.officers[selection.ident].profile).toEqual(initial.save.state.officers[selection.ident].profile);expect(after.save.state.cities[selection.city].gold).toBe(initial.save.state.cities[selection.city].gold-selection.item.price);expect(after.save.state.rng).toEqual(initial.save.state.rng);
  expect(after.view.catalog.equipment.officers[String(selection.ident)].attack_bonus).toBe(selection.quote.after.attack_bonus);await expect(page.locator('#facility-equipment-buy')).toBeDisabled();await closeDialog(page);
  const events=page.locator('#event-dialog');await expect(events).toBeVisible();await assertOriginalEventArt(page,events,'equipment_bought');const skip=events.locator('[data-event-skip]');await(await skip.count()?skip:events.locator('[data-event-next]')).click();await expect(events).not.toBeVisible();
@@ -4453,9 +4486,9 @@ test('actual equipment appears in city intelligence and person details with serv
  await backToCity(chooserInfo,originalOfficer.id);
  await closeDialog(page);
  await page.locator('#cancel-setup').click();
- expect((await read()).save).toEqual(after.save,'Opening and live officer details never rewrite a running campaign');
+ expect(await tacticalSave(page)).toEqual(after.save,'Opening and live officer details never rewrite a running campaign');
 
- const download=page.waitForEvent('download');await page.locator('#save').click();const raw=await readFile(await(await download).path(),'utf8');await page.reload();await enterScenarioMenu(page);await page.locator('#load').click();await page.locator('#load-local').click();await waitIdle(page);const restored=await read();expect(restored.save).toEqual(expandedDownload(raw));expect(restored.view.catalog.equipment.officers[String(selection.ident)].weapon.id).toBe(selection.item.id);
+ const download=page.waitForEvent('download');await page.locator('#save').click();const raw=await readFile(await(await download).path(),'utf8');await page.reload();await enterScenarioMenu(page);await page.locator('#load').click();await page.locator('#load-local').click();await waitIdle(page);const restored=await read(selection.ident);expect(restored.save).toEqual(expandedDownload(raw));expect(restored.view.catalog.equipment.officers[String(selection.ident)].weapon.id).toBe(selection.item.id);
  expect(restored.view.catalog.equipment.officers[String(selection.ident)].attack_bonus).toBe(selection.quote.after.attack_bonus);expect(errors.get(page)).toEqual([]);
 });
 
