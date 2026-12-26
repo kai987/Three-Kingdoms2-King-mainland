@@ -305,11 +305,11 @@ def grain_balance(production, upkeep, owner, population=0, *, town=1, state=None
                 net=production - upkeep - civilian)
 
 
-def absent_troops(game, state):
+def absent_troops(game, state, *, marching=None):
     from .domestic import _marching
 
     from .diplomacy_envoys import busy as diplomatic_envoys
-    absent = _marching(game, state) - diplomatic_envoys(state)
+    absent = (_marching(game, state) if marching is None else marching) - diplomatic_envoys(state)
     if visit := state.extension.get('runan_yuan_audience'):
         absent.discard(visit['officer'])  # Only Liu Bei visits the court; his soldiers remain in garrison.
     if state.battle:

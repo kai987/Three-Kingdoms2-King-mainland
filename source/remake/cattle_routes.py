@@ -30,6 +30,7 @@ class Network(NamedTuple):
     transit: set
     conflicts: set
     refusals: dict
+    profile: str = "cattle"
 
 
 @lru_cache(maxsize=8192)
@@ -66,6 +67,7 @@ def network(game,state,buyer):
         ports = {route for _,route in blocked_ports(state)}
         hits = regional_hazards.current(state)
         routes,closed = [],{}
+        memo['route_data'] = {}
         for r in game._known_routes(state):
             a,b = r['from'],r['to']
             if a not in state.cities or b not in state.cities:
@@ -75,6 +77,7 @@ def network(game,state,buyer):
             if reason:
                 closed[r['id']] = reason
                 continue
+            memo['route_data'][r['id']] = r
             for x,y in ((a,b),(b,a)):
                 if route_hazards._python_route_allowed(game.catalog.data,r,x,y):
                     routes.append(leg(game,r,x,y))
@@ -154,7 +157,7 @@ def search(game,state,target,graph):
     nondominated downstream tails before pricing that first edge.
     """
     memo = ag.batch_cache(game,state)
-    key = ('tails',graph.buyer,target)
+    key = ('tails',graph.buyer,graph.profile,target)
     if key in memo:
         return memo[key]
     pending = [(F(0),F(0),0,target,())]

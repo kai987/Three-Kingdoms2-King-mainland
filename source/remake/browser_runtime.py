@@ -24,7 +24,7 @@ MAX_BODY_BYTES = 2 * 1024 * 1024
 MAX_CATALOGS = 2
 IDENTIFIER = re.compile(r'[a-z0-9][a-z0-9_-]{0,79}')
 GET_PATHS = frozenset(('/api/state', '/api/city-preview', '/api/march-config',
-                       '/api/march-status', '/api/march-preview', '/api/map-military', '/api/save'))
+                       '/api/march-status', '/api/march-preview', '/api/map-military', '/api/industry', '/api/save'))
 POST_PATHS = frozenset(('/api/command', '/api/load', '/api/transfer-preview', '/api/logistics-preview', '/api/regional-market-preview', '/api/strategic-granary-preview', '/api/infrastructure-preview'))
 COMMANDS = frozenset(('new', 'strategy', 'persuade_officer', 'recruit_officer', 'transfer',
                      'tactic', 'duel_start', 'duel_action', 'allocate', 'allocation_close', 'recruit',
@@ -164,6 +164,8 @@ class BrowserRuntime:
                 args = self._query(url, ('scenario',))
                 self._catalog(args['scenario'])
                 return config_for(self.session.march_catalog(args['scenario']).data)
+            if url.path == '/api/industry':
+                return self.session.industry_quote(**self._query(url, ('city','good','count','revision','direction')))
             if url.path == '/api/map-military':
                 return self.session.military_map(**self._query(url, ('revision',)))
             if url.path == '/api/march-preview':

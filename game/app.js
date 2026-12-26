@@ -1095,7 +1095,9 @@ function selectFaction(){
   </select></label>
   <label class="field" for="farm-mode">${battleText('農政試行','農政の試行')}<select id="farm-mode">
    ${[['原有糧產','従来の収穫'],['GIS 自然糧產','GIS 自然収量'],['自然糧產＋屯田','自然収量＋屯田'],
-     ['屯田＋史實推廣','屯田＋史実の奨励策'],['史實推廣＋電腦經營','史実の奨励策＋自動経営'],['電腦經營＋官牛供應','自動経営＋官牛の供給'],['官牛商隊運輸與互市','官牛の商隊輸送と互市']].map(([zh,ja],n)=>
+     ['屯田＋史實推廣','屯田＋史実の奨励策'],['史實推廣＋電腦經營','史実の奨励策＋自動経営'],['電腦經營＋官牛供應','自動経営＋官牛の供給'],['官牛商隊運輸與互市','官牛の商隊輸送と互市'],
+     ['③ 牧場與軍馬','③ 牧場と軍馬'],['④ 地域生產與工坊','④ 地域生産と工房'],['⑤ 造船場與船隊','⑤ 造船場と船隊'],
+     ['⑥ 實物易貨與幣制','⑥ 物々交換と貨幣政策'],['⑦ 全部啟用 · 經營與護送','⑦ 全機能・経営と護送']].map(([zh,ja],n)=>
     `<option value="${n}" data-l10n-native="${GameI18n.locale}" ${farmMode===n?'selected':''}>${battlePlain(zh,ja)}</option>`).join('')}
   </select></label>
   <p class="small">${battleText('試行僅用於新局。自然糧產依城區地形、熱量、降水與河流決定。史實劇本選史實壽命時，部分武將會逐年成長。','試行は新規開始時のみ選べます。地形・気温・降水・河川で収穫が変化します。史実シナリオで寿命を史実にすると一部の武将が年代に応じて成長します。')}</p>
@@ -1245,7 +1247,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode===6?{cattle_freight:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:farmMode-4}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);

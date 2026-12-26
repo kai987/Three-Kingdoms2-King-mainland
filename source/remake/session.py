@@ -467,6 +467,14 @@ class CampaignSession:
         if int(revision) != self.revision:
             raise GameError('进度已更新，请重新选择操作。', 409)
 
+    def industry_quote(self, city, good, count, revision, direction='buy'):
+        from .merchandise import inquiry
+        with self.lock:
+            self._check_map_revision(revision)
+            if self.game.state is None or self.game.state.phase!='city' or count not in ('1','2','3'):
+                raise GameError('查詢參數無效。')
+            return dict(revision=self.revision,offers=inquiry(self.game,self.game.state,city,good,int(count),direction))
+
     def military_map(self, revision):
         """Read a single committed campaign revision only on the military tab."""
         from .military_map import snapshot

@@ -45,11 +45,15 @@ def choices(state, workers):
     return scores
 
 
-def view(game, state):
+def view(game, state, *, marching=None):
     from . import domestic as d
     owner = state.player
     post = d.appointments(state,owner)
-    workers = available(game,state,owner)
+    if marching is None:
+        workers = available(game,state,owner)
+    else:
+        away = marching | {u['id'] for side in ('attackers','defenders') for u in (state.battle or {}).get(side,())}
+        workers = d._available(state,owner,d._owned_ids(state,owner),away)
     return dict(scores=choices(state,workers),current={j:assigned(post,j,workers) for j in WEIGHTS},
                 appointments=post.get('specialists',{}).copy())
 

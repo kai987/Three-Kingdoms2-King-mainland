@@ -713,6 +713,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         if payload[cattle_freight.FLAG] is not True:
                             raise GameError('操作参数无效。')
                         cattle_freight.enable(candidate)
+                    if 'industry' in payload:
+                        from . import industry
+                        industry.enable(self,candidate,payload['industry'])
                     if public_granary.FIELD in payload:
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
                     if battle_survey.RULE in payload:
@@ -902,6 +905,13 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         from . import strategy_districts, strategy_economy
                         strategy_economy.synchronize(candidate,candidate.extension[strategy.KEY])
                         strategy_districts.synchronize(candidate, candidate.extension[strategy.KEY])
+                        if 'industry' in candidate.extension[strategy.KEY]:
+                            from . import industry
+                            council = candidate.extension[strategy.KEY]
+                            industry.synchronize(candidate,council)
+                            if council['industry']['stage']>=6 and kind!='new' and candidate.month!=self.state.month:
+                                from . import merchandise
+                                merchandise.policies(self,candidate,council['industry'])
                 from .restore_routes import validating_load
                 with validating_load(self.catalog.data, candidate):
                     self.validate(candidate)
@@ -1577,7 +1587,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 raise ValueError('unassigned officer ownership/troops')
         current_soldiers = (sum(c.reserves for c in state.cities.values())
             +sum(o.troops for o in state.officers.values())+logistics.in_transit_reserves(state)
-            +southern_mission.in_transit_troops(state))
+            +southern_mission.in_transit_troops(state)
+            +sum(f.get('crew',0) for f in state.extension.get('strategy_council',{}).get('fleets',{}).values()))
         if current_soldiers + state.soldiers['lost'] != state.soldiers['initial'] + state.soldiers['recruited']:
             raise ValueError('soldier conservation')
         for values in (state.settled_battles, state.completed_ai_turns, state.year_events):

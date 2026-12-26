@@ -36,6 +36,15 @@
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='strategy'&&payload.action==='industry'){
+   const q=payload.bid;
+   if(q){
+    const cost=q.cash+q.fee+(payload.escort?5:0)-(payload.aid?Math.min(10,Math.floor(q.fee/3)):0);
+    action=choose(locale,'商隊 · ','商隊・')+q.amount+choose(locale,' 批 · ',' 組・')+
+      (payload.op==='sell'?choose(locale,'收取 ','受取 ')+q.cash:choose(locale,'實付 ','支払 ')+cost)+' 金'+
+      (q.units?' ＋ '+q.units+choose(locale,' 批實物',' 組の現物'):'')+' · '+q.days+' 日';
+   }else action=choose(locale,'生產與軍需','生産と軍需');
+  }
   if(kind==='strategy'&&payload.action==='marry'){
    const person=ref=>options.translate?.(options.personName?.(ref)??String(ref),locale)??String(ref);
    const seek=payload.second===null;

@@ -159,3 +159,10 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
  #strategy .office-row { grid-template-columns:1fr auto; }
  #strategy .office-row label { grid-column:1/-1; grid-row:2; }
 }
+#strategy .commerce-quote [data-terms]{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}
+#strategy .commerce-policy label{display:flex;align-items:center;justify-content:space-between;gap:.35em}
+#strategy .commerce-policy input{max-width:6em}
+#strategy .commerce-policy summary{cursor:pointer;margin-block:.6em;font-weight:700}
+#strategy fieldset{min-width:0}
+#strategy select{max-width:100%}
+#strategy [data-escort] input{width:auto}

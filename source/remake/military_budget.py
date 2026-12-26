@@ -33,6 +33,9 @@ def faction_active_troops(state):
         if officer.alive and officer.faction_id is not None:
             totals[officer.faction_id] += deployed.get(ident, officer.troops)
     totals[southern_mission.OWNER] += southern_mission.in_transit_troops(state)
+    for f in state.extension.get('strategy_council',{}).get('fleets',{}).values():
+        if f.get('crew'):
+            totals[f['owner']] += f['crew']
     return totals
 
 

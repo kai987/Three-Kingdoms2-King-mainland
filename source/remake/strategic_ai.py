@@ -1283,6 +1283,10 @@ def run(campaign, state, payload):
             if command_books.remaining(state, city.owner) == remaining:
                 break
     x['ai_queue'] = [];x['ai_cursor'] = 0;x['ai_attacks'] = 0
+    council=x.get('strategy_council',{})
+    if council.get('industry',{}).get('stage',0)>=7:
+        from . import industry_ai
+        industry_ai.plan(campaign,state,council)
     if 'domestic' in x:
         from . import transport_infrastructure
         from .domestic import finish_faction_turn

@@ -1231,6 +1231,17 @@
         "save"
       ]
     },
+    "tests/test_remake_industry.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_production_trade.py": {
       "tier": "related",
       "groups": [

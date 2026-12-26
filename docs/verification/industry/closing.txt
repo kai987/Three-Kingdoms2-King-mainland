@@ -1,0 +1,317 @@
+complete 60 turns 3 paired_steps 180
+maximum_abs_percent_gold_grain_soldiers 1.1013017205960458 0.31261660197035984 2.3603589769067823
+max_extra_empty_city_turn_percentage_points 0
+end_year_sold_teams_control_trial 0 0
+review 304
+184-02 2026 3 realm_anuradhapura gold 372 279
+184-02 2026 3 realm_dayuan grain 35686 28797
+184-02 2026 3 realm_dayuan soldiers 20 3744
+184-02 2026 3 realm_iki soldiers 1040 1210
+184-02 2026 3 realm_ito gold 206 119
+184-02 2026 3 realm_kuna soldiers 66 1927
+184-02 2026 3 realm_na gold 308 394
+184-02 2026 3 realm_pyu gold 2090 1491
+184-02 2026 3 realm_pyu grain 92301 67180
+184-02 2026 3 realm_qiuci soldiers 4080 2670
+184-02 2026 3 realm_shan gold 369 966
+184-02 2026 3 realm_shan grain 24403 49865
+184-02 2026 3 realm_shan soldiers 818 2167
+184-02 2026 3 realm_shanshan gold 424 337
+184-02 2026 3 realm_shule soldiers 5591 724
+184-02 2026 3 realm_sogd soldiers 4990 20
+184-02 2026 3 realm_tamralipti gold 303 402
+184-02 2026 3 realm_taxila soldiers 30058 35028
+184-02 2026 3 realm_toma soldiers 3991 2130
+184-02 2026 3 realm_tsushima gold 285 446
+184-02 2026 3 realm_ujjain gold 114 166
+184-02 2026 3 realm_yanqi soldiers 1209 1669
+184-02 2026 3 realm_yueban gold 1193 691
+184-02 2026 3 realm_yueban soldiers 1893 1380
+184-02 2026 3 wuhuan soldiers 2323 661
+190-01 3 3 realm_funan grain 87423 59461
+190-01 3 3 realm_funan soldiers 5301 4270
+190-01 3 3 realm_jinlin ownership
+190-01 3 3 realm_xiyu gold 699 899
+190-01 3 3 realm_yanqi gold 737 537
+190-01 2026 3 gongsun_zan soldiers 13755 23572
+190-01 2026 3 han_sui ownership
+190-01 2026 3 ma_teng gold 3530 2643
+190-01 2026 3 ma_teng grain 91803 68813
+190-01 2026 3 ma_teng soldiers 11923 9541
+190-01 2026 3 realm_funan gold 1386 1629
+190-01 2026 3 realm_funan grain 58867 80026
+190-01 2026 3 realm_jinlin ownership
+190-01 2026 3 realm_wusun ownership
+190-01 2026 3 realm_yueban gold 244 1262
+190-01 2026 3 realm_yueban grain 25105 72795
+190-01 2026 3 realm_yueban soldiers 470 1906
+190-01 2026 3 song_jian soldiers 6783 4851
+190-01 2026 3 wuhuan soldiers 21969 11969
+191-10 3 3 gongsun_zan soldiers 16745 26745
+191-10 3 3 realm_danhan soldiers 3620 820
+191-10 3 3 realm_shule soldiers 828 4978
+191-10 3 3 realm_xiyu gold 699 899
+191-10 3 3 realm_yanqi gold 767 567
+191-10 3 3 wuhuan soldiers 20197 12997
+191-10 2026 3 han_sui ownership
+191-10 2026 3 ma_teng gold 2677 3379
+191-10 2026 3 ma_teng grain 67994 98827
+191-10 2026 3 ma_teng soldiers 9688 16965
+191-10 2026 3 realm_funan gold 1740 1390
+191-10 2026 3 song_jian soldiers 6560 4733
+191-10 2026 3 wei soldiers 38254 48169
+191-10 2026 3 yuan_shao soldiers 41638 31723
+194-06 3 3 gongsun grain 36497 45497
+194-06 3 3 zhang_yang grain 22453 31453
+194-06 2026 3 ma_teng grain 120389 98851
+194-06 2026 3 song_jian gold 945 1279
+194-06 2026 3 song_jian grain 27334 50277
+194-06 2026 3 song_jian soldiers 509 1023
+194-06 2026 3 zhang_ji soldiers 1409 2459
+196-06 2026 3 gongsun grain 37334 46334
+196-06 2026 3 lubu gold 1416 2335
+196-06 2026 3 lubu grain 52695 85705
+196-06 2026 3 lubu soldiers 6246 9610
+196-06 2026 3 ma_teng grain 101221 122398
+196-06 2026 3 ma_teng soldiers 14308 16945
+196-06 2026 3 realm_danhan soldiers 3620 2670
+196-06 2026 3 realm_huangzhong gold 673 557
+196-06 2026 3 realm_huangzhong grain 53728 26469
+196-06 2026 3 realm_liangshao ownership
+196-06 2026 3 song_jian gold 1259 914
+196-06 2026 3 song_jian grain 43029 20862
+196-06 2026 3 song_jian soldiers 1453 509
+196-06 2026 3 yuan_shu soldiers 34410 27310
+196-06 2026 3 zhang_ji soldiers 11894 1106
+197-07 3 3 realm_kangju soldiers 10179 4280
+197-07 3 3 realm_na gold 393 472
+197-07 3 3 realm_panpan gold 670 368
+197-07 3 3 realm_shule ownership
+197-07 3 3 realm_toma soldiers 1210 4368
+197-07 3 3 realm_tsushima soldiers 1670 1210
+197-07 3 3 realm_wusun gold 522 436
+197-07 3 3 realm_yamatai soldiers 4767 1919
+197-07 3 3 realm_yutian gold 1426 881
+197-07 3 3 realm_yutian grain 70569 38929
+197-07 3 3 realm_yutian soldiers 3167 820
+197-07 3 3 realm_zhouhu gold 574 481
+197-07 3 3 realm_zhouhu soldiers 1210 1670
+197-07 2026 3 realm_huangzhong gold 612 512
+197-07 2026 3 realm_jinlin grain 32897 18897
+197-07 2026 3 realm_panpan grain 47485 61485
+197-07 2026 3 realm_shule soldiers 5915 1672
+197-07 2026 3 realm_wusun ownership
+197-07 2026 3 realm_yueban gold 244 914
+197-07 2026 3 realm_yueban grain 25133 54643
+197-07 2026 3 realm_yueban soldiers 470 1928
+197-07 2026 3 realm_yutian gold 679 129
+197-07 2026 3 zhang_xiu grain 51643 59749
+197-07 2026 3 zhang_xiu soldiers 11845 6947
+200-01 2026 3 realm_saro grain 27935 20935
+201-05 3 3 realm_arsacid gold 479 579
+201-05 3 3 realm_funan grain 59531 87490
+201-05 3 3 realm_funan soldiers 3850 4946
+201-05 3 3 realm_jinlin ownership
+201-05 3 3 realm_shan soldiers 1398 1695
+201-05 3 3 realm_yueban soldiers 1893 2880
+202-06 3 3 realm_xiyu grain 20989 27989
+202-06 3 3 realm_yanqi grain 26973 19973
+202-06 2026 3 realm_jinlin grain 24256 17813
+202-06 2026 3 south_xiongnu grain 42837 35264
+207-09 3 3 realm_mokji grain 29332 23332
+207-09 3 3 realm_saro grain 20533 26533
+207-09 3 3 realm_yutian soldiers 4462 3060
+207-09 3 3 song_jian soldiers 4249 2842
+207-09 2026 3 realm_funan grain 87799 59790
+207-09 2026 3 realm_funan soldiers 5423 4270
+207-09 2026 3 realm_jinlin ownership
+207-09 2026 3 song_jian soldiers 6382 4263
+208-10 2026 3 jin_xuan gold 627 327
+208-10 2026 3 liu_du gold 702 1002
+208-10 2026 3 realm_baekje soldiers 508 729
+208-10 2026 3 realm_gaya soldiers 400 3790
+208-10 2026 3 realm_huangzhong gold 949 109
+208-10 2026 3 realm_huangzhong grain 55344 26489
+208-10 2026 3 realm_huangzhong soldiers 1913 470
+208-10 2026 3 realm_jinlin grain 17813 24813
+208-10 2026 3 realm_liangshao ownership
+208-10 2026 3 realm_shule ownership
+208-10 2026 3 realm_tsushima soldiers 5864 2474
+208-10 2026 3 realm_wucha gold 243 459
+208-10 2026 3 realm_wucha soldiers 2176 3119
+208-10 2026 3 realm_wusun ownership
+208-10 2026 3 realm_yanqi gold 222 141
+208-10 2026 3 realm_yueban gold 694 1261
+208-10 2026 3 realm_yueban grain 25133 55853
+208-10 2026 3 realm_yueban soldiers 470 1903
+208-10 2026 3 realm_yutian gold 997 681
+208-10 2026 3 realm_yutian grain 80733 38545
+208-10 2026 3 realm_yutian soldiers 2689 819
+208-10 2026 3 realm_zhangzhung gold 122 212
+209-06 3 3 realm_dongye grain 27904 56165
+209-06 3 3 realm_dongye soldiers 1209 1417
+209-06 3 3 realm_mokji ownership
+209-06 3 3 song_jian soldiers 5023 2646
+209-06 3 3 zhang_lu soldiers 16429 12254
+209-06 2026 3 realm_mokji grain 38497 29497
+209-06 2026 3 realm_saro grain 20752 29752
+209-06 2026 3 shu gold 2418 1573
+209-06 2026 3 zhang_lu gold 1027 3231
+209-06 2026 3 zhang_lu grain 30743 110634
+212-06 2026 3 realm_baekje gold 457 980
+212-06 2026 3 realm_baekje grain 26813 61240
+212-06 2026 3 realm_baekje soldiers 1979 2426
+212-06 2026 3 realm_saro gold 1204 131
+212-06 2026 3 realm_saro grain 61182 26381
+212-06 2026 3 realm_saro soldiers 1177 470
+212-06 2026 3 song_jian soldiers 4375 3018
+212-12 3 3 realm_arsacid soldiers 5178 4020
+212-12 3 3 realm_fumi gold 464 534
+212-12 3 3 realm_fumi soldiers 1782 2114
+212-12 3 3 realm_funan gold 1921 1531
+212-12 3 3 realm_funan grain 79478 59781
+212-12 3 3 realm_jinlin ownership
+212-12 3 3 realm_shule soldiers 1834 2653
+212-12 3 3 realm_toma soldiers 470 4178
+212-12 3 3 realm_tsushima gold 399 536
+212-12 3 3 realm_wucha gold 243 459
+212-12 3 3 realm_wucha soldiers 2176 3119
+212-12 3 3 realm_yamatai soldiers 4540 820
+212-12 3 3 realm_yanqi gold 492 582
+212-12 3 3 realm_yanqi soldiers 2620 1670
+212-12 3 3 realm_yueban gold 695 1332
+212-12 3 3 realm_yueban soldiers 1825 2377
+212-12 2026 3 realm_fumi soldiers 1210 5010
+212-12 2026 3 realm_iki soldiers 300 2870
+212-12 2026 3 realm_ito gold 114 289
+212-12 2026 3 realm_ito soldiers 470 2130
+212-12 2026 3 realm_matsura gold 136 216
+212-12 2026 3 realm_na gold 133 153
+212-12 2026 3 realm_na soldiers 5480 20
+212-12 2026 3 realm_qiuci soldiers 2670 3620
+212-12 2026 3 realm_shule ownership
+212-12 2026 3 realm_sogd soldiers 3970 20
+212-12 2026 3 realm_tsushima soldiers 3571 1001
+212-12 2026 3 realm_ujjain gold 198 123
+212-12 2026 3 realm_xiyu soldiers 2120 1670
+212-12 2026 3 realm_yanqi gold 423 333
+212-12 2026 3 realm_yanqi soldiers 1679 2129
+212-12 2026 3 realm_yutian gold 414 895
+212-12 2026 3 realm_yutian grain 36481 71565
+212-12 2026 3 realm_yutian soldiers 20 1959
+212-12 2026 3 realm_zhangbei soldiers 5289 4339
+217-07 3 3 realm_dongye soldiers 486 1327
+217-07 3 3 realm_funan soldiers 2277 3017
+217-07 3 3 realm_gaya soldiers 1670 3790
+217-07 3 3 realm_ito soldiers 2781 2130
+217-07 3 3 realm_na soldiers 19 670
+217-07 3 3 realm_panpan soldiers 6734 2419
+217-07 3 3 realm_pyu soldiers 6303 10075
+217-07 3 3 realm_qiuci soldiers 4080 820
+217-07 3 3 realm_shan gold 216 130
+217-07 3 3 realm_sogd soldiers 20 370
+217-07 3 3 realm_xiyu soldiers 1210 2870
+217-07 3 3 realm_yanqi gold 401 317
+217-07 3 3 realm_yanqi soldiers 2130 3730
+217-07 3 3 realm_zhouhu soldiers 3330 1210
+217-07 2026 3 realm_madurai soldiers 2654 1870
+217-07 2026 3 realm_panpan grain 34500 28142
+217-07 2026 3 realm_panpan soldiers 1949 1068
+217-07 2026 3 realm_pyu gold 2078 1460
+217-07 2026 3 realm_pyu grain 91875 66185
+217-07 2026 3 realm_qiuci soldiers 820 3620
+217-07 2026 3 realm_shan gold 371 987
+217-07 2026 3 realm_shan grain 24403 50538
+217-07 2026 3 realm_shan soldiers 818 2289
+217-07 2026 3 realm_shule ownership
+217-07 2026 3 realm_sidiao soldiers 1210 974
+217-07 2026 3 realm_tamralipti gold 476 299
+217-07 2026 3 realm_tsushima gold 252 386
+217-07 2026 3 realm_wusun ownership
+217-07 2026 3 realm_yanqi soldiers 5390 2590
+217-07 2026 3 realm_yediao gold 392 472
+217-07 2026 3 realm_yueban gold 1177 694
+217-07 2026 3 realm_yueban grain 64853 25133
+217-07 2026 3 realm_yueban soldiers 1924 470
+217-07 2026 3 realm_yutian gold 679 1239
+217-07 2026 3 realm_yutian grain 38883 70319
+217-07 2026 3 realm_yutian soldiers 20 1890
+219-07 3 3 realm_anuradhapura soldiers 2670 3620
+219-07 3 3 realm_funan gold 1360 1116
+219-07 3 3 realm_funan grain 81670 60274
+219-07 3 3 realm_iki soldiers 300 3330
+219-07 3 3 realm_ito soldiers 2130 2663
+219-07 3 3 realm_jinlin ownership
+219-07 3 3 realm_liangshao soldiers 704 474
+219-07 3 3 realm_matsura soldiers 2203 1670
+219-07 3 3 realm_panpan soldiers 3369 2419
+219-07 3 3 realm_sogd soldiers 20 370
+219-07 3 3 realm_tsushima soldiers 4031 1001
+219-07 3 3 realm_ujjain gold 195 120
+219-07 3 3 realm_zhangzhung soldiers 4110 1010
+219-07 2026 3 realm_funan gold 1380 1139
+219-07 2026 3 realm_funan grain 96447 61648
+219-07 2026 3 realm_gaya soldiers 2870 1140
+219-07 2026 3 realm_jinlin ownership
+219-07 2026 3 realm_kuna soldiers 204 2172
+219-07 2026 3 realm_langyaxiu soldiers 2050 4795
+219-07 2026 3 realm_mokji grain 29394 22404
+219-07 2026 3 realm_panpan grain 27353 34353
+219-07 2026 3 realm_saro grain 20295 27265
+219-07 2026 3 realm_shanshan soldiers 5080 1670
+219-07 2026 3 realm_sidiao gold 391 315
+219-07 2026 3 realm_sidiao soldiers 2995 234
+219-07 2026 3 realm_sogd soldiers 20 5730
+219-07 2026 3 realm_taxila soldiers 37559 31849
+219-07 2026 3 realm_toma soldiers 3178 1210
+219-07 2026 3 realm_wucha gold 277 359
+219-07 2026 3 realm_wusun ownership
+219-07 2026 3 realm_xiyu gold 250 169
+219-07 2026 3 realm_yanqi gold 318 225
+219-07 2026 3 realm_yanqi soldiers 2590 6000
+219-07 2026 3 realm_yueban grain 25133 46753
+219-07 2026 3 realm_yueban soldiers 470 1281
+219-07 2026 3 realm_zhangzhung gold 217 293
+219-07 2026 3 realm_zhouhu soldiers 470 2200
+221-07 3 3 realm_funan grain 84963 62311
+221-07 3 3 realm_funan soldiers 3649 2584
+221-07 3 3 realm_jinlin ownership
+221-07 3 3 realm_langyaxiu soldiers 1670 4240
+221-07 3 3 realm_madurai soldiers 7635 820
+221-07 3 3 realm_na soldiers 1670 4070
+221-07 3 3 realm_paithan soldiers 5620 12435
+221-07 3 3 realm_panpan soldiers 4539 1969
+221-07 3 3 realm_qiuci soldiers 2670 3620
+221-07 3 3 realm_saro gold 669 789
+221-07 3 3 realm_saro grain 37143 42729
+221-07 3 3 realm_saro soldiers 979 1396
+221-07 3 3 realm_toma gold 385 448
+221-07 3 3 realm_toma soldiers 2870 998
+221-07 3 3 realm_yanqi soldiers 2620 1670
+225-07 3 3 realm_fumi gold 710 395
+225-07 3 3 realm_fumi grain 53834 26123
+225-07 3 3 realm_jinlin grain 17823 24823
+225-07 3 3 realm_kangju soldiers 11388 4539
+225-07 3 3 realm_na ownership
+225-07 3 3 realm_qiuci soldiers 820 6020
+225-07 3 3 realm_shule ownership
+225-07 3 3 realm_toma soldiers 3321 4983
+225-07 3 3 realm_vijayapuri gold 136 228
+225-07 3 3 realm_wusun ownership
+225-07 3 3 realm_yamatai soldiers 5415 1974
+225-07 3 3 realm_yanqi gold 400 545
+225-07 3 3 realm_yanqi soldiers 5670 971
+225-07 3 3 realm_yueban gold 244 1091
+225-07 3 3 realm_yueban grain 25133 64698
+225-07 3 3 realm_yueban soldiers 470 708
+225-07 3 3 realm_yutian gold 1421 881
+225-07 3 3 realm_yutian grain 70534 38934
+225-07 3 3 realm_yutian soldiers 2690 820
+median ms 916.5 942.5 delta_percent 2.837 pass
+p95 ms 1569 1603 delta_percent 2.167 pass
+raw_records 360
+unpaired_steps []
+review_by_metric {'gold': 80, 'grain': 60, 'soldiers': 139, 'ownership': 25}
+pairs_to_review 28
+trial_unique_orders 0 domestic 0 settled 0 returned 0 in_transit 0
+trial_production_capital 21774 positive_runs 57
