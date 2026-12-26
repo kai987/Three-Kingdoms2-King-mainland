@@ -1,7 +1,8 @@
 {
   "evidence": "docs/verification/map-554",
   "areas": ["patna", "mekong", "irrawaddy", "bengal"],
-  "ports": 145,
+  "ports": 146,
+  "nativeTilePercent": 1200,
   "portWidth": 2.8,
   "shoreTolerance": 0.125,
   "survey": {
@@ -10,9 +11,10 @@
     "gates": "tools/map-556/mouths.json",
     "sectionLengthTolerance": 0.001,
     "openings": 30,
-    "seats": 6310,
-    "sections": 328,
-    "strokes": 350,
+    "extension": "docs/verification/map-557/zhouhu.geojson",
+    "seats": 6340,
+    "sections": 329,
+    "strokes": 351,
     "maxLuoyangAxisRatio": 0.5,
     "views": ["luoyang", "liaokou", "peninsula"]
   }

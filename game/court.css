@@ -652,9 +652,27 @@ body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
  #inspector.setup-menu>.actions #cancel-setup{font-size:clamp(13px,.93vw,17px);text-wrap:balance}
 }
 /* Japanese kana and kanji use local brush forms. Both locales share the D figures. */
+@font-face{
+ font-family:"Shippori Mincho";font-weight:600;font-display:swap;
+ src:url("assets/shipporimincho-600.woff2") format("woff2")
+}
+@font-face{
+ font-family:"Noto Serif JP";font-weight:500;font-display:swap;
+ src:url("assets/notoserifjp-500.woff2") format("woff2")
+}
 html:lang(ja){
- --prose:var(--ui);
+ --prose:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+ --subtitle:"Shippori Mincho",var(--prose);
  --ui:"Court Brush JP",var(--inscription),"Hiragino Mincho ProN","Yu Mincho",serif;
+}
+html:lang(ja) :is(.event-description .event-facts,.event-copy .dialogue-words p:not(.dialogue-speaker),
+ .journal-text,.rules-body p,.rules-body li,.scenario-notes p,.scenario-notes li,
+ .difficulty-notes p,.seed-settings p,.library-entry-summary p,#journal .dialogue-turn>span,
+ #dialog td:not(:has(button)),#inspector .hint){
+ font-family:var(--prose);font-weight:500;font-synthesis:none
+}
+html:lang(ja) :is(.event-copy .dialogue-words .dialogue-speaker,.event-heading .event-location,#dialog h3,#inspector h3,.rules-body h4,.scenario-notes h4,th,.court-chapter small){
+ font-family:var(--subtitle);font-weight:600;font-synthesis:none
 }
 html:lang(ja) .map-city-name{font-family:var(--ui)}
 .court-chapter b small{font-size:.62em;letter-spacing:.03em;color:#ffe6ad;padding:1px 3px;border:1px solid #b87346;background:#6d2e18;vertical-align:middle}

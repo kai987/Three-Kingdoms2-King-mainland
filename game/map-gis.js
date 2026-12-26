@@ -35,6 +35,8 @@
  const landmark=query.get('map5')||root.location?.hash?.match(/^#map5=([a-z]+)$/)?.[1];
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
+  ['typhoon',{x:1105,y:894,zoom:4.3}],
+  ['zhouhu',{x:1421.5,y:496.5,zoom:12}],
   ['xiapi',{x:1180,y:481,zoom:21}],
   ['yiyang',{x:1111,y:531,zoom:24}],
   ['yanjin',{x:1096,y:443,zoom:23}],
@@ -295,7 +297,7 @@
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+
     '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-verge" href="#gis-roads"/><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
     '<g fill="none" pointer-events="none">'+[...lanes.values()].join('')+'</g>';
-   return {lines,hasLanding:key=>used.has(key),spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
+   return {lines,labelObstacles:Array.from(used,k=>({position:landing(k),radius:2.7})),hasLanding:key=>used.has(key),spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
     icons:'<g id="harbours" pointer-events="none">'+symbols+[...landings.values()].join('')+icons.join('')+'</g>'};
   }
   // The old inland offsets put Ito and Fumi on top of Na. Adjust only
@@ -324,5 +326,6 @@
    }
   });
  }
- root.GameGIS={register,sample:['liaobay','liaokou','luoyang','peninsula'].includes(landmark)?'mainland184-02':focus?'mainland208-10':null};
+ root.GameGIS={register,sampleSeed:landmark==='typhoon'?156:null,
+  sample:landmark==='typhoon'?'mainland188-06':['liaobay','liaokou','luoyang','peninsula'].includes(landmark)?'mainland184-02':focus?'mainland208-10':null};
 })(globalThis);

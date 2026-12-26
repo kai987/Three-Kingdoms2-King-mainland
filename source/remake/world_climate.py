@@ -1,13 +1,16 @@
 """Full-world climate, ten-day clock. Normals inform exposure, not historical event dates."""
 from typing import NamedTuple
 
-from .world_normals import NORMALS
+from .world_normals import NORMALS as MAIN_NORMALS
+from . import zhouhu
+
+NORMALS = dict(MAIN_NORMALS, zhouhu=zhouhu.NORMALS)
 
 # Shared weather fronts are independent of political ownership. Precompute
 # once per immutable climate edition, never per candidate, city view or turn.
 _BASINS = {
     'amur': 'buyeo yilou east_xianbei',
-    'korea': 'baekje mokji saro gaya dongye okjeo',
+    'korea': 'baekje mokji saro gaya dongye okjeo zhouhu',
     'kyushu': 'matsura ito na fumi iki tsushima',
     'seto': 'toma yamatai kuna',
     'selenga': 'selenga orkhon tuul kerulen',
@@ -72,7 +75,7 @@ MONTHS = {key: _year(*values) for key, values in NORMALS.items()}
 # Additional cyclone corridors and dust source areas. Frequencies are game
 # weights. Keep the v19 Bengal, Kyushu, Kinki, Lanka and Champa tracks.
 CYCLONES = (
-    ('korea', 'gaya saro mokji baekje dongye', {7:1,8:4,9:3}),
+    ('korea', 'gaya saro mokji baekje dongye zhouhu', {7:1,8:4,9:3}),
     ('gulf', 'oceo funan panpan langyaxiu', {10:1,11:2,12:1}),
 )
 DUST = {

@@ -10,12 +10,12 @@
   steppe:'yueban wusun danhan east_xianbei khovd orkhon tuul kerulen zhangbei',
   highland:'huangzhong liangshao zhangzhung',taiga:'selenga',
   yayoi:'tsushima iki matsura ito na fumi yamatai kuna toma',
-  fortress:'buyeo baekje guonei',samhan:'okjeo dongye mokji saro gaya',
+  fortress:'buyeo baekje guonei',samhan:'okjeo dongye mokji saro gaya zhouhu',
   pyu:'pyu halin ksetra',mekong:'funan oceo',cham:'linyi',
   islands:'luzon yizhou yediao sidiao jinlin dunxun panpan langyaxiu',upland:'shan',woodland:'yilou'
  };
  const landing={
-  yayoi:settlement.yayoi,samhan:'gaya',india:'tamralipti madurai',lanka:'anuradhapura',
+  yayoi:settlement.yayoi,samhan:'gaya zhouhu',india:'tamralipti madurai',lanka:'anuradhapura',
   pyu:'ksetra',mekong:'oceo linyi dunxun',islands:'luzon yizhou panpan langyaxiu yediao sidiao'
  };
  const bind=groups=>new Map(Object.entries(groups).flatMap(([key,sites])=>sites.split(' ').map(id=>[id,key])));

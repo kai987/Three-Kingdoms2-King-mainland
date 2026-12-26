@@ -64,7 +64,7 @@ console.log('Harbour overlays, dates, projections, relay and cache reuse verifie
 
 // Check every surveyed opening, including conditional canals
 // and discoveries, with and without the registered city centres.
-for(const name of ['map-gis-data','regional-art','map-gis'])require('../game/'+name+'.js');
+for(const name of ['map-gis-data','map-survey','map-zhouhu','map-survey-view','regional-art','map-gis'])require('../game/'+name+'.js');
 GameMapExtent.select(true);
 const contract=require('../gis/map-contract.json');
 assert.equal(contract.portWidth,2.8);
@@ -76,6 +76,15 @@ const anchors=new Map(require('node:fs').readFileSync(require('node:path').join(
  assert.equal(+fields[10],contract.portWidth);
  return [fields[0],fields.slice(6,8).map(Number)];
 }));
+assert.equal(anchors.size,145);
+const island=JSON.parse(require('node:fs').readFileSync(require('node:path').join(
+ __dirname,'..',contract.survey.extension),'utf8'));
+const [lon,lat]=island.features.find(f=>f.properties.name==='州胡港').geometry.coordinates;
+const pier=[Math.round((lon-72)*26*16)/16,Math.round((50-lat)*30*16)/16];
+const {port,access}=GameZhouhu;
+assert.deepEqual(pier,access[2][0][1].at(-1));
+assert(Math.hypot(...pier.map((p,i)=>p-access[3][1][i]))<=contract.shoreTolerance);
+anchors.set(port,pier);
 assert.equal(anchors.size,contract.ports);
 assert.equal(GameHarbours.portScale,.028);
 for(const [,w,h] of icons.matchAll(/data-landing="[^"]+".*?scale\(([-.\d]+) ([.\d]+)\)/g)){

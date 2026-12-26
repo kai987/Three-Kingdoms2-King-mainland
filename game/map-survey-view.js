@@ -2,6 +2,25 @@
  * references orient both adjacent fills. Never fit a faction outline separately. */
 'use strict';
 (function(root){
+ // One additive edition for the survey and runtime. Older campaigns still
+ // filter by their own active cities, routes and owners.
+ function registerIsland(data,atlas,island){
+  if(!island||!data||!atlas||data.ports[island.port])return;
+  const {site,port,pier,access,path,trip,arc,area,runs}=island;
+  const ring=atlas.arcs.push(arc);
+  const shape=atlas.shapes.push([[[ring]],area,runs])-1;
+  const road=data.roads.push(access)-1;
+  data.ports[port]=pier;
+  data.paths[trip.id]=path;
+  data.voyages.push(trip);
+  for(const [epoch,entry] of Object.entries(data.dates)){
+   entry.sites.zhouhu=[...site,{...entry.sites.gaya[3],normal:[0,0,.62]}];
+   entry.roads.push(road);
+   atlas.dates[epoch].zhouhu=shape;
+  }
+ }
+ registerIsland(root.GameGISData,root.GameMapSurvey,root.GameZhouhu);
+
  function districts(data,epoch,ids){
   const edition=data.dates[epoch];
   if(!edition||ids.length!==Object.keys(edition).length||!ids.every(id=>edition[id]!=null))return null;

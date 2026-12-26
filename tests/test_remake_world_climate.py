@@ -22,7 +22,7 @@ class WorldWeather(TestCase):
     def test_observations(self):
         profiles = world_climate.MONTHS
         self.assertEqual(set(profiles), world_sites.SITES.keys() | rim_sites.SITES.keys() |
-                         {'zhuya','yizhou','luzon'})
+                         {'zhuya','yizhou','luzon','zhouhu'})
         self.assertEqual(set(profiles), set(world_climate.BASIN))
         for city, year in profiles.items():
             self.assertEqual(len(year),12)

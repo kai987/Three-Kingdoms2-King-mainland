@@ -2,7 +2,7 @@
 Season windows, masks, damage and thresholds are campaign parameters.
 """
 from hashlib import sha256
-from . import seismic_belts, winter_climate, winter_weather, historical_disasters, linked_weather, epidemic_effects, epidemics, world_climate
+from . import cyclones, seismic_belts, winter_climate, winter_weather, historical_disasters, linked_weather, epidemic_effects, epidemics, world_climate
 
 VERSION = seismic_belts.REGIONAL_VERSION
 NAMES = dict(dust='沙塵暴', typhoon='颱風', locust='蝗災', cold='寒潮',
@@ -54,15 +54,6 @@ DUST = (
     'dunhuang jiuquan zhangye wuwei jincheng xihai xijun'.split(),
     'beidi anding fengyi fufeng jingzhao hongnong xinping hedong'.split(),
     'shuofang shangjun dingxiang wuyuan yunzhong yan yuyang hejian zhongshan julu wei zhao qinghe pingyuan bohai anping dongjun henei chenliu leling guangping fanyang'.split(),
-)
-# One selected passage per storm. The inland fringe always weakens.
-TRACKS = (
-    ('luzon yizhou', 'jianan kuaiji'),
-    ('luzon zhuya hepu jiaozhi jiuzhen rinan', 'yulin cangwu'),
-    ('zhuya nanhai gaoliang hepu', 'cangwu shixing yulin'),
-    ('yizhou jianan linhai kuaiji wujun', 'wuxing xindu danyang'),
-    ('wujun guangling donghai langya', 'xiapi danyang jiujiang'),
-    ('donglai beihai liaodong lelang daifang', 'qi xuantu liaoxi'),
 )
 # Reed beds, floodplains and river margins, independent of the owner.
 HABITAT = frozenset(('fengyi fufeng jingzhao hedong henan henei chenliu yingchuan jiyin '
@@ -132,35 +123,14 @@ def events(catalog, state, data, date, turn, active):
         # In legacy campaigns this insertion order is part of the saved turn log.
         _land_events(data, month, turn, active, draw, strike, linked)
     previous = data['history'][-1]['hits'] if linked and data['history'] else {}
-    if draw('storm') < {5:3,6:8,7:19,8:26,9:23,10:13,11:4}.get(month,0):
-        choices = (0,1,1,2,2,3,3,4,5) if 7 <= month <= 9 else (0,0,1,1,2,3)
-        coast, inland = TRACKS[choices[draw('track',limit=len(choices))]]
-        strength = 1+draw('storm-level',limit=3)
-        for city in coast.split():
-            strike(city, 'typhoon', strength)
-        if strength > 1:
-            for city in inland.split():
-                strike(city, 'typhoon', strength-1)
+    for _, _, targets in cyclones.passages(state,roll,turn,month,active):
+        for city, level in targets.items():
+            strike(city, 'typhoon', level)
 
     regional = seismic_belts.world_enabled(state)
     local = seismic_belts.local_climate(state)
     fronts, snowing, dust = {}, set(), []
     if regional:
-        # Independent tracks. An entire basin shares the draw, not its neighbours.
-        tracks = (
-            ('kyushu', 'matsura ito na fumi iki tsushima', {6:1,7:3,8:6,9:6,10:2}),
-            ('kinki', 'toma yamatai kuna', {7:2,8:4,9:5,10:2}),
-            ('bengal', 'tamralipti ksetra', {4:1,5:3,10:4,11:4}),
-            ('lanka', 'madurai anuradhapura', {5:1,10:2,11:3,12:2}),
-            ('champa', 'linyi', {8:2,9:4,10:6,11:4}),
-        )
-        if local:
-            tracks += world_climate.CYCLONES
-        for basin, coast, months in tracks:
-            if month in months and draw('cyclone', basin) < months[month]:
-                strength = 1+draw('cyclone-level', basin, limit=3)
-                for city in coast.split():
-                    strike(city, 'typhoon', strength)
         if not local and month in (3,4,5) and draw('steppe-dust') < 12:
             for city in ('danhan','east_xianbei','cheshi','shule','yutian','qiuci','shanshan','xiyu'):
                 if draw('dust-cell', city) < 45:
@@ -337,6 +307,7 @@ def advance(game, state, monthly_losses):
         if row['city'] in WATER_SITES:
             water.setdefault(row['disaster'], []).append(row['city'])
     step(game.catalog,state,data,(state.year,state.month,state.day),state.turn,set(state.cities),water)
+    cyclones.prepare(game, state, data['history'], roll)
     hits = data['history'][-1]['hits']
     paid = []
     linked = linked_weather.enabled(state)
@@ -417,7 +388,7 @@ def penalty(hits, day):
     return max((RULES[k][n-1][2] for k,n in hits.items() if day <= RULES[k][n-1][1]), default=0)
 
 
-def view(state):
+def view(state, game=None):
     from .road_disasters import date_at
     data = pool(state)
     winter = winter_weather.stage(state) >= 2
@@ -452,6 +423,8 @@ def view(state):
             cities[key]['total_crop'] = crop_percent(state,key,(state.year,state.month))
     report = dict(cities=cities, winter=winter, past=[
         dict(date=date_at(state, r['turn']), hits=r['hits']) for r in data['history'][:-1] if r['hits']])
+    if game is not None:
+        report['storms'] = cyclones.view(game, state)
     if 'links' in data:
         report['linked'] = True
     if combined:
@@ -540,3 +513,4 @@ def validate_loaded(game, state, items):
                     raise ValueError('Regional bulletin replay')
     if recorded or data != replay:
         raise ValueError('Regional disaster replay')
+    cyclones.prepare(game, state, data['history'], roll)

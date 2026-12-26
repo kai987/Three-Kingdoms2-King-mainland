@@ -90,9 +90,20 @@ for(const [projection,n,w,h] of [['eqc',6,312,300],['laea',4,338,256]]){
     first=layer.firstChild;
    }
   }
-  svg.dataset.zoom='12';
+  const native=layer.firstChild;
+  assert.equal(require('../gis/map-contract.json').nativeTilePercent,1200);
+  for(const zoom of ['12','11.9999']){
+   svg.dataset.zoom=zoom;
+   detail(svg,2.35);
+   assert.equal(layer.firstChild,native,'1200% retains the decoded native tile');
+  }
+  svg.dataset.zoom='11.99';
   detail(svg,2.35);
   assert.equal(layer.children.length,0);
+  svg.dataset.zoom='12';
+  detail(svg,2.35);
+  assert.equal(layer.children.length,1);
+  assert.equal(layer.firstChild.href,native.href);
  }
  console.log(projection,n*n,'verified tiles, one shipping pass, no repeated writes, four-way seam and zoom-out passed');
 }

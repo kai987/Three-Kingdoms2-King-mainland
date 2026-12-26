@@ -603,10 +603,10 @@
    const transform=depth ? `translate(${x} ${y}) scale(${width} ${height*.35*depth})` : 'scale(0)';
    if(horizon.getAttribute('transform')!==transform)horizon.setAttribute('transform',transform);
   }
-  // Narrow phones can reach the camera limit before five CSS pixels per
-  // map unit. Keep the full-resolution layer reachable at maximum zoom.
-  const atLimit=svg.dataset.gis&&Number(svg.dataset.zoom)>=24;
-  if(!atLimit&&scale<(svg.dataset.gis?5:3.5)){
+  // Match the displayed percent even on narrow screens. Wide screens may
+  // already need native tiles at a lower zoom to avoid magnifying the overview.
+  const highZoom=svg.dataset.gis&&Math.round(Number(svg.dataset.zoom)*100)>=1200;
+  if(!highZoom&&scale<(svg.dataset.gis?5:3.5)){
    networks.get(svg)?.detail?.(scale);
    tileWindows.delete(layer);
    if(layer.firstChild)layer.replaceChildren();
