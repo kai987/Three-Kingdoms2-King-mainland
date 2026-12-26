@@ -209,6 +209,7 @@ class Catalog:
         youzhou.annotate(self.data)
         if playable:
             self.sha256 = youzhou.opening(self.data, self.sha256)
+            self.pre_han_sha256 = self.sha256
             if not previous_han:
                 from . import han_court
                 self.sha256 = han_court.opening(self.data, self.sha256)

@@ -16,6 +16,21 @@ from campaign_fixtures import controlled_catalog, arrange_contact
 class SessionPreviewCacheTests(unittest.TestCase):
     paths=[ROOT/'game/data/campaigns'/f'{date}.json' for date in ('184-02','190-01','263-05','217-07')]
 
+    def test_han_save_opens_only_the_matching_catalog(self):
+        session = CampaignSession(self.paths[:1], record_journal=False)
+        catalog = session_module.Catalog
+        for flags, ruler, builds in [({}, 131, 1), (dict(playable=True, previous_han=True), 131, 1),
+                                     (dict(playable=True), 1196, 0)]:
+            with self.subTest(opening=flags):
+                old = Campaign(catalog(self.paths[0], **flags), record_journal=False)
+                old.command('new', dict(faction='han', seed=18402), 0)
+                saved = old.export_save()
+                with patch.object(session_module, 'Catalog', wraps=catalog) as create:
+                    session.load_save(saved, session.revision)
+                self.assertEqual(create.call_count, builds)
+                self.assertEqual(session.game.state.extension['leaders']['han'], ruler)
+                self.assertEqual(session.export_save(), saved)
+
     def test_repeated_current_views_and_save_roundtrip_keep_exact_state(self):
         session=CampaignSession(self.paths)
         baseline=digest(session.view())

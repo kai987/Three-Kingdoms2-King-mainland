@@ -610,6 +610,54 @@ class CampaignSession:
                         funded=infrastructure.books_available(state,state.player))
             return offer
 
+    def _save_catalog(self, base, digest):
+        """Match immutable opening and route IDs before rebuilding any earlier roster."""
+        def routes(key):
+            if digest == key:
+                return 'plain'
+            if digest == survey_march.identity(key):
+                return 'survey'
+            if digest == survey_march.identity(key, previous=True):
+                return 'previous'
+            return None
+
+        def match(key):
+            local = routes(key)
+            if local:
+                return local, False
+            return routes(world_campaign.identity(key)), True
+
+        variant, full = match(base.sha256)
+        if not variant and (base.data.get('han_court') or base.data.get('youzhou_opening')):
+            # Only 184 has a distinct intermediate opening. Compare its IDs
+            # without parsing the entire officer library and map a second time.
+            if base.data.get('han_court') and base.data.get('youzhou_opening'):
+                variant, full = match(base.pre_han_sha256)
+            if variant:
+                base = Catalog(base.path, playable=True, previous_han=True)
+            else:
+                base = Catalog(base.path)
+                variant, full = match(base.sha256)
+
+        if variant:
+            catalog = self.world_catalog(base) if full else base
+        elif self._world_pack:
+            for legacy in (12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, True):
+                original = world_campaign.identity(base.sha256, legacy)
+                if legacy < 7 and digest != original:
+                    continue  # No surveyed routes in these worlds.
+                variant = routes(original)
+                if variant:
+                    catalog = world_campaign.expand(base, self._world_pack, legacy=legacy)
+                    break
+            else:
+                return base  # Campaign.load_save checks historical file hashes.
+        else:
+            return base
+        if variant == 'plain':
+            return catalog
+        return self.surveyed_catalog(catalog, previous=variant == 'previous')
+
     def load_save(self, save, revision):
         with self.lock:
             if type(revision) is not int or revision!=self.revision:raise GameError('进度已更新。',409)
@@ -617,32 +665,7 @@ class CampaignSession:
             if not isinstance(scenario, str) or scenario not in self.catalogs:
                 verified_save_content(save)
                 raise GameError('存档所属战役不可用，进度未改变。')
-            base=self.catalogs[scenario]
-            digest=save.get('catalog_sha256')
-            world=world_campaign.identity(base.sha256)
-            def previous(key):
-                return digest==survey_march.identity(key, previous=True)
-            def matches_opening():
-                return (digest in (base.sha256, world, survey_march.identity(base.sha256),
-                                   survey_march.identity(world)) or previous(base.sha256) or previous(world))
-            if base.data.get('han_court') and not matches_opening():
-                base = Catalog(base.path, playable=True, previous_han=True)
-                world = world_campaign.identity(base.sha256)
-            if base.data.get('youzhou_opening') and not matches_opening():
-                base = Catalog(base.path)
-                world = world_campaign.identity(base.sha256)
-            full=digest in (world, survey_march.identity(world)) or previous(world)
-            catalog=self.world_catalog(base) if full else base
-            if digest==survey_march.identity(catalog.sha256) or previous(catalog.sha256):
-                catalog=self.surveyed_catalog(catalog, previous(catalog.sha256))
-            elif not full and self._world_pack and digest!=base.sha256:
-                for legacy in (12,11,10,9,8,7,6,5,4,3,2,True):
-                    original=world_campaign.identity(base.sha256,legacy)
-                    if digest==original or (legacy in (7,8,9,10,11,12) and (digest==survey_march.identity(original) or previous(original))):
-                        catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)
-                        if digest!=original:
-                            catalog=self.surveyed_catalog(catalog, previous(original))
-                        break
+            catalog = self._save_catalog(self.catalogs[scenario], save.get('catalog_sha256'))
             candidate=Campaign(catalog, record_journal=self.record_journal)
             candidate.revision=self.revision
             result=candidate.load_save(save,revision)

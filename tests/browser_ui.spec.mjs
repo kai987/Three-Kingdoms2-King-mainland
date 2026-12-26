@@ -869,16 +869,16 @@ test('city intelligence shows the development figures and uses the map name for 
 
 test('observer speed changes cadence without resuming a pause and city counts follow ownership',async({page})=>{
  await opening(page);
- // This resource fixture belongs to He Jin, irrespective of the title painting.
+ // This resource fixture belongs to Liu Hong, irrespective of the title painting.
  await page.locator('#scenario').selectOption('mainland184-02');
  await page.locator('input[name=faction][value=han]').check();
- const hanResources=/金\s*17,?360\s*·\s*糧\s*602,?610\s*·\s*兵士\s*124,?000\s*·\s*預備兵\s*13,?243\s*·\s*現役\s*49/;
+ const hanResources=/金\s*18,?560\s*·\s*糧\s*644,?360\s*·\s*兵士\s*124,?000\s*·\s*預備兵\s*13,?807\s*·\s*現役\s*54/;
  const openingResources=page.locator('.faction-choice [data-faction-resources="han"]');
  const openingSummary=page.locator('#setup-summary');
  const openingHan=page.locator('.faction-choice:has(input[value="han"])');
- await expect(openingResources.locator(':scope > span').first()).toHaveText('都市 14');
+ await expect(openingResources.locator(':scope > span').first()).toHaveText('都市 15');
  await expect(openingHan.locator('.faction-choice-heading .faction-choice-cities')).toHaveCount(0);
- await expect(openingResources).toHaveText(new RegExp('^\\s*都市\\s*14\\s*·\\s*'+hanResources.source));
+ await expect(openingResources).toHaveText(new RegExp('^\\s*都市\\s*15\\s*·\\s*'+hanResources.source));
  const layout=await openingHan.evaluate(row=>{
   const heading=row.querySelector('.faction-choice-heading').getBoundingClientRect();
   const resources=row.querySelector('.faction-choice-resources').getBoundingClientRect();
@@ -889,7 +889,7 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  expect(Math.abs(layout.cityIndent)).toBeLessThanOrEqual(1);
  for(const resources of [openingResources,openingSummary]){
   if(resources===openingResources)await expect(resources).toContainText(hanResources);
-  else for(const [key,value] of Object.entries({gold:'17,360',grain:'602,610',troops:'124,000',reserve:'13,243',officers:'49人'})){
+  else for(const [key,value] of Object.entries({gold:'18,560',grain:'644,360',troops:'124,000',reserve:'13,807',officers:'54人'})){
    await expect(resources.locator('[data-resource="'+key+'"] b')).toHaveText(value);
   }
   await expect(resources).not.toContainText('文吏');
@@ -951,12 +951,12 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  const headers=ledger.getByRole('columnheader');
  await expect(headers).toHaveText(['勢力','都市','本據','同盟','現役','兵士','預備兵','金','糧'],{useInnerText:true});
  const han=ledger.locator('tr[data-faction-resources="han"]');
- await expect(han.locator('[data-faction-allies]')).toHaveText('丁原、董卓、公孫瓚、劉焉、馬騰、士燮、孫堅');
+ await expect(han.locator('[data-faction-allies]')).toHaveText('丁原、董卓、公孫瓚、馬騰、士燮、劉備、孫堅');
  await expect(ledger.locator('[data-faction-allies="yellow_turban"]')).toHaveText('—');
- await expect(han.locator('[data-faction-officers]')).toHaveText('49');
+ await expect(han.locator('[data-faction-officers]')).toHaveText('54');
  await expect(han.locator('th + td')).toHaveAttribute('data-faction-cities','han');
  await expect(han.locator('[data-faction-troops]')).toHaveText(/^124,?000$/);
- await expect(han.locator('[data-faction-troops] + td')).toHaveText(/^13,?243$/);
+ await expect(han.locator('[data-faction-troops] + td')).toHaveText(/^13,?807$/);
  const checkLedgerColumns=async()=>{
   const columns=await headers.evaluateAll(nodes=>nodes.map(node=>({
    width:node.getBoundingClientRect().width,padding:getComputedStyle(node).paddingInline
@@ -993,12 +993,17 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  const speedControl=await speed.elementHandle();
  await speed.selectOption('slow');
  await expectNextAfter(3600,openingTurn);
- // The Yellow Turban chapter pauses autoplay until it is acknowledged.
- await page.clock.runFor(16);
- const chapter=page.locator('#event-dialog [data-event-kind="historical_arc_scarves"]');
- await expect(chapter).toBeVisible();
- await chapter.locator('[data-event-next]').press('Enter');
- await expect(page.locator('#event-dialog')).toBeHidden();
+ // Each scheduled chapter must pause autoplay until it is acknowledged.
+ const acknowledgeChapters=async(...keys)=>{
+  await page.clock.runFor(16);
+  for(const key of keys){
+   const chapter=page.locator('#event-dialog [data-event-kind="historical_arc_'+key+'"]');
+   await expect(chapter).toBeVisible();
+   await chapter.locator('[data-event-next]').press('Enter');
+  }
+  await expect(page.locator('#event-dialog')).toBeHidden();
+ };
+ await acknowledgeChapters('scarves','zhuo');
  await readCityCounts(await tacticalSave(page));
  expect(await speed.evaluate((node,original)=>node===original,speedControl)).toBe(true);
  await speedControl.dispose();
@@ -1030,6 +1035,7 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  expect(await turn()).toBe(openingTurn+3);
  await toggle.press('Enter');
  await expectNextAfter(1800,openingTurn+3);
+ await acknowledgeChapters('zoujing');
  await toggle.press('Enter');
  await expect(status).toHaveAttribute('data-observer-state','paused');
  const resumed=await tacticalSave(page);
@@ -3624,7 +3630,7 @@ def reference(scenario):
     path = Path('game/data/campaigns') / name
     if not path.exists():
         path = Path('game/data/supplements') / name
-    catalog = Catalog(path)
+    catalog = Catalog(path, playable=True)
     if catalog.data['id'] != scenario:
         raise ValueError(scenario)
     resources, troops=catalog.opening_garrisons
@@ -3642,6 +3648,10 @@ print(json.dumps({scenario:reference(scenario) for scenario in sys.argv[1:]}))
 async function verifyOpeningBatch(page,testInfo,batchId){
  test.setTimeout(600_000);
  const people=JSON.parse(await readFile(new URL('../game/config/campaigns/people.json',import.meta.url),'utf8')).people;
+ // The published campaign files remain the pre-Youzhou save baseline.
+ // Check ownership and the ruler against the dated scenario inputs independently of the Worker.
+ const youzhou=JSON.parse(await readFile(new URL('../game/config/campaigns/youzhou-openings.json',import.meta.url),'utf8')).scenarios['mainland184-02'];
+ people['historical-han-ling']={initialization:{health:80},profile:{virtue:48}};
  // Verify the retained source scores independently from the decisions applied
  // in previews and live saves. No runtime-derived expectations.
  const reviewed=new Map();
@@ -3683,6 +3693,16 @@ async function verifyOpeningBatch(page,testInfo,batchId){
  for(const scenario of scenarios){
   const catalog=JSON.parse(await readFile(new URL('../'+references[scenario].path,import.meta.url),'utf8'));
   expect(catalog.id).toBe(scenario);
+  if(scenario==='mainland184-02'){
+   Object.assign(catalog.initial_owners,youzhou.initial_owners);
+   delete catalog.faction_rulers.liu_yan;
+   catalog.faction_rulers.shu=catalog.people.find(row=>row.person_id===youzhou.ruler).runtime_id;
+  }
+  const earlyHan=scenario==='mainland184-02'||scenario==='mainland188-06';
+  if(earlyHan){
+   catalog.people.push({person_id:'historical-han-ling',runtime_id:1196});
+   catalog.faction_rulers.han=1196;
+  }
   const openingReference=references[scenario];
   const byCity=Map.groupBy(openingReference.initial_officers,officer=>officer.city);
   const servingPeople=openingReference.initial_officers.map(row=>row.person_id).sort();
@@ -3757,6 +3777,8 @@ async function verifyOpeningBatch(page,testInfo,batchId){
   const saved=expandedDownload(await readFile(await(await download).path(),'utf8'));
   expect(saved.scenario).toBe(scenario);
   if(addedRuler)expect(saved.state.player).toBe(addedRuler[0]);
+  if(earlyHan)expect(saved.state.extension.leaders.han).toBe(1196);
+  if(scenario==='mainland184-02')expect(saved.state.extension.leaders.shu).toBe(catalog.faction_rulers.shu);
   expect([saved.state.year,saved.state.month,saved.state.day]).toEqual([catalog.start_year,catalog.start_month,1]);
   await expect(page.locator('#map-date')).toHaveAttribute('datetime',`${String(catalog.start_year).padStart(4,'0')}-${String(catalog.start_month).padStart(2,'0')}-01`);
   expect(Object.keys(saved.state.cities).sort()).toEqual([...catalog.active_cities].sort());
@@ -3970,7 +3992,7 @@ test('successful recruitment preserves source initial body and applies dynamic p
   await expect(events).not.toBeVisible();
  }
  const recruited=await exportSave();
- expect(recruited.state.officers[target]).toMatchObject({health:66,loyalty:77,faction_id:'han'});
+ expect(recruited.state.officers[target]).toMatchObject({health:66,loyalty:74,faction_id:'han'});
  expect(recruited.state.cities.wei.roster.officer_ids.map(String)).toContain(target);
  expect(recruited.state.officers[target].profile.health_max).toBe(80);
  await page.locator('#utility-menu summary').click();await page.locator('#library').click();
@@ -3980,11 +4002,11 @@ test('successful recruitment preserves source initial body and applies dynamic p
  await expect(info.locator('[data-initial-health]')).toHaveText('66');
  await expect(info.locator('[data-health-maximum]')).toHaveText('80');
  await expect(info.locator('[data-current-health]')).toHaveText('66');
- await expect(info.locator('[data-current-loyalty]')).toHaveText('77');
+ await expect(info.locator('[data-current-loyalty]')).toHaveText('74');
  await historyScreenshot(page,testInfo,'shenpei-recruited-body66-cap80-tc');
  await page.locator('#dialog-language').selectOption('ja');
  await expect(info.locator('[data-current-health]')).toHaveText('66');
- await expect(info.locator('[data-current-loyalty]')).toHaveText('77');
+ await expect(info.locator('[data-current-loyalty]')).toHaveText('74');
  await historyScreenshot(page,testInfo,'shenpei-recruited-body66-cap80-ja');
  await closeDialog(page);
  expect(errors.get(page)).toEqual([]);
