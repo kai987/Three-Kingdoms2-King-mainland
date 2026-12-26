@@ -1,0 +1,38 @@
+{
+  "workflow_seconds": [
+    1899,
+    1576,
+    -17.01
+  ],
+  "slowest_browser_step_seconds": [
+    1470,
+    1176,
+    -20.0
+  ],
+  "browser_job_seconds": [
+    8623,
+    8058,
+    -6.55
+  ],
+  "all_job_seconds": [
+    17448,
+    16581,
+    -4.97
+  ],
+  "campaign_done_seconds": [
+    1159,
+    1179,
+    1.73
+  ],
+  "browser_done_seconds": [
+    1875,
+    1556,
+    -17.01
+  ],
+  "serial_cases": [
+    86,
+    23,
+    -73.26
+  ],
+  "meets_target": true
+}
