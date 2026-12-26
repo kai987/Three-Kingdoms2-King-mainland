@@ -11,7 +11,22 @@ from . import plateau_march, zhouhu
 from .survey_march_data import BASE, DATED, VERSION
 
 
-def identity(original):
+# Keep the previous survey immutable for replay. Only one river price
+# changes. The adjacent bridge removes one DEM sample on the Yulin road.
+# Both measurements are independently reproduced in tools/map-564/check.py.
+PEARL = 'cangwu:nanhai:river'
+PEARL_WATER = [['river', 235.5539, 60.8713, 0, 0, 1, 52.0952]]
+GUANGXIN = {PEARL: (BASE[PEARL][0], PEARL_WATER)}
+for _key in ('cangwu:yulin:land', 'gaoliang:yulin:land', 'gaoliang:yulin:land@0-2',
+             'gaoliang:yulin:land@1-2'):
+    _access, _water = BASE[_key]
+    _bridge = _access[-1]
+    GUANGXIN[_key] = ([*_access[:-1], [*_bridge[:3], 189, *_bridge[4:]]], _water)
+
+
+def identity(original, previous=False):
+    if not previous:
+        return sha256(('survey-2:' + VERSION + ':guangxin-1:' + original).encode()).hexdigest()
     return sha256(('survey-1:' + VERSION + ':' + original).encode()).hexdigest()
 
 
@@ -87,7 +102,7 @@ def price(road, access, water, rules):
                        for a in (road['from'], road['to'])})
 
 
-def apply(base):
+def apply(base, previous=False):
     data = base.data
     if not data['id'].startswith('mainland') or len(data.get('travel_routes', ())) < 400:
         return base
@@ -96,8 +111,10 @@ def apply(base):
     for name in ('disaster_land_routes', 'marked_land_routes', 'infrastructure_routes',
                  'coastal_survey', 'seismic_waterways'):
         catalog.__dict__.pop(name, None)
-    catalog.sha256 = identity(base.sha256)
+    catalog.sha256 = identity(base.sha256, previous)
     catalog.data = data.copy()
+    if previous:
+        catalog.data['prior_guangxin'] = True
     rules = catalog.data['travel_rules'] = dict(data['travel_rules'],
         geometry_sha256=catalog.sha256, distance_policy='Dated GIS polyline lengths. Land speed by elevation.')
     dated = DATED.get(str(data['start_year']*100 + data['start_month']), {})
@@ -112,6 +129,8 @@ def apply(base):
             return original
         if key == 'gaya:zhouhu:sea':
             access, water = zhouhu.MEASURED
+        elif not previous and key in GUANGXIN:
+            access, water = GUANGXIN[key]
         elif key in BASE:
             access, water = dated.get(key, BASE[key])
         else:

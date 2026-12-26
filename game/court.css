@@ -1558,8 +1558,8 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  transform:translate(5px,-4px) scale(var(--flag-local,.48))
 }
 #world-map[data-d22=full]>:is(image,#map-detail,#roadside-detail,#map-estuaries,.canal-water,#map-horizon){display:none!important}
-#stage:not([data-network=true]) #world-map[data-d22=full] :is(#merchant-shipping,#harbours,.road-line,.road-underlay,#bridge-layer,.river-lane:not([data-ice-state]),.coastal-lane){display:none!important}
-#stage:not([data-network=true]) #world-map[data-d22=edge] :is(#merchant-shipping,#harbours,.road-line,.road-underlay,#bridge-layer,.river-lane:not([data-ice-state]),.coastal-lane){
+#stage:not([data-network=true]) #world-map[data-d22=full] :is(#merchant-shipping,#harbours,.road-line,.road-underlay,#bridge-layer,.river-lane:not([data-ice-state]),.coastal-lane,.sailing-direction){display:none!important}
+#stage:not([data-network=true]) #world-map[data-d22=edge] :is(#merchant-shipping,#harbours,.road-line,.road-underlay,#bridge-layer,.river-lane:not([data-ice-state]),.coastal-lane,.sailing-direction){
  clip-path:url(#map-surround)
 }
 #stage:not([data-network=true]):is([data-topic=realm],:has(#district-layer)) #world-map[data-map-art]:not([data-districts]) :is(#realm-areas,#realm-marks,#map-names,.fort-standard,.land-impacts){
@@ -1643,3 +1643,11 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 .court-chapter[data-loading]{outline:2px solid #ffe4a0;outline-offset:-3px}
 @keyframes chapter-wind{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){#chapter-loading::before{animation:none}}
+
+
+/* Keep ceremonial boards, both rows of beads and the chin in the preview.
+   Compact portraits retain their independent face coordinates. */
+#inspector #setup-summary .portrait-frame:has(img[data-mian]){container-type:size;background:#0a211f}
+#inspector #setup-summary .portrait-frame img[data-mian]{
+ --face-y:0%;max-width:145cqh;margin-inline:auto
+}

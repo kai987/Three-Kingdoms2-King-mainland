@@ -6,8 +6,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {createHash}=require('node:crypto');
 const {areas,evidence}=require('../gis/map-contract.json');
 const project=path.resolve(__dirname,'..');
-function table(name){
- return fs.readFileSync(path.join(project,evidence,name+'.tsv'),'utf8').trim().split('\n').slice(1).map(r=>r.split('\t'));
+function table(name,folder=evidence){
+ return fs.readFileSync(path.join(project,folder,name+'.tsv'),'utf8').trim().split('\n').slice(1).map(r=>r.split('\t'));
 }
 const seasons=['spring','summer','autumn','winter'];
 const views=['detail','expanded','world'];
@@ -26,7 +26,15 @@ for(const [area,season,view,,,joined] of table('water-checks')){
 assert.equal(baseline.size+surveyed.size,0);
 assert.equal(expected.size,0,[...expected].join(', '));
 const installed=new Map(seasons.map(s=>[s,new Set()]));
-for(const [season,panel,,sha,,size] of table('assets')){
+const changed=table('assets','docs/verification/map-564');
+assert.equal(changed.length,12);
+const previous=table('assets');
+for(const [season,panel,old] of changed){
+ assert(seasons.includes(season)&&['world','expanded','eqc-6-5'].includes(panel));
+ const match=previous.find(r=>r[0]===season&&r[1]===panel);
+ if(panel!=='eqc-6-5')assert.equal(match[3],old);
+}
+for(const [season,panel,,sha,,size] of [...previous.filter(r=>!['world','expanded'].includes(r[1])),...changed]){
  const group=installed.get(season);
  assert(group&&!group.has(panel),season+'/'+panel);
  const file=path.join(project,'game/assets/map-426',season==='autumn'?'':season,panel+'.webp');

@@ -83,7 +83,36 @@
    if(!byPair.has(key+':'+type))byPair.set(key+':'+type,v);
   }
  }
- function register(base,date,expanded,legacyStation=false){
+ // Use the local tangent along the wet centreline. The last vertex often
+ // turns sharply towards a pier and is a poor guide to sailing direction.
+ function directionMarks(points){
+  const lengths=[0];
+  for(let i=1;i<points.length;i++){
+   const [x,y]=points[i-1],[a,b]=points[i];
+   lengths.push(lengths[i-1]+Math.hypot(a-x,b-y));
+  }
+  const total=lengths.at(-1);
+  if(total<4)return '';
+  const count=2*Math.floor(total/40)+1;
+  let j=1,html='';
+  function sample(distance){
+   while(j<lengths.length-1&&lengths[j]<distance)j++;
+   const t=(distance-lengths[j-1])/(lengths[j]-lengths[j-1]);
+   return points[j-1].map((x,i)=>x+t*(points[j][i]-x));
+  }
+  for(let i=0;i<count;i++){
+   const mid=total*(i+.5)/count,span=Math.min(1.5,total/(4*count));
+   const [a,b]=sample(mid-span),[x,y]=sample(mid),[u,v]=sample(mid+span);
+   const angle=Math.atan2(v-b,u-a)*180/Math.PI;
+   const density=i===(count-1)/2?'all':i%2?'near':'local';
+   html+='<g data-arrow-range="'+density+'" transform="translate('+x.toFixed(3)+' '+y.toFixed(3)+') rotate('+angle.toFixed(2)+')">'+
+    '<path d="M-7 -1.5H0V-5L8 0L0 5V1.5H-7Z"/></g>';
+  }
+  return '<g class="sailing-direction" aria-hidden="true">'+html+'</g>';
+ }
+ function register(base,date,expanded,legacyStation=false,priorGuangxin=false){
+  // Never change the current chart while drawing an older priced itinerary.
+  const paths=priorGuangxin?{...data.paths,...data.priorGuangxin}:data.paths;
   const e=(legacyStation&&root.GameSurveyView?.priorEdition?.(date))||data.dates[date],extent=root.GameMapExtent;
   if(!extent.active||!e)return;
   const positions={},regional={...root.GameMapGeography.cities},legacy=new Map(),arcs=new Map(),ports=new Map();
@@ -136,11 +165,11 @@
    const segments=chain.slice(1).map((b,i)=>arcs.get(chain[i]+':'+b));
    if(segments.every(Boolean))add(chain[0],chain.at(-1),segments.flat());
   }
-  for(const [key,[,points]] of Object.entries(data.paths)){
+  for(const [key,[,points]] of Object.entries(paths)){
    const [a,b,...rest]=key.split(':');
    if(!rest.length)add(a,b,points);
   }
-  const track=v=>v.parts.flatMap(([key,rev])=>rev?reverse(data.paths[key][1]):data.paths[key][1]);
+  const track=v=>v.parts.flatMap(([key,rev])=>rev?reverse(paths[key][1]):paths[key][1]);
   for(const v of data.voyages){
    const [a,b]=v.stops.map(k=>k.split('@')[1]);
    add(a,b,track(v));
@@ -228,19 +257,23 @@
     if(!v)continue;
     for(const k of v.stops)used.add(k);
     for(const [key,rev] of v.parts){
-     if(!pending.has(key))pending.set(key,{r,v,rev});
+     const reverseCourse=r.from===v.to?!rev:!!rev;
+     const shared=pending.get(key);
+     if(!shared)pending.set(key,{r,v,rev:reverseCourse,directed:!!r.one_way});
+     else if(!r.one_way||shared.rev!==reverseCourse)shared.directed=false;
     }
    }
-   const ordered=[...pending].sort(([a],[b])=>Number(data.paths[a][0]==='explore')-Number(data.paths[b][0]==='explore'));
-   for(const [key,{r,v,rev}] of ordered){
-     const [kind,ps]=data.paths[key];
+   const ordered=[...pending].sort(([a],[b])=>Number(paths[a][0]==='explore')-Number(paths[b][0]==='explore'));
+   for(const [key,{r,v,rev,directed}] of ordered){
+     const [kind,ps]=paths[key];
      const found=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
      const parts=root.GameSurveyView?.visibleReaches(seen,key,kind,ps,rev)??[[kind,rev?reverse(ps):ps]];
-     lanes.set(key,parts.map(([medium,points],i)=>{
+     lanes.set(key,parts.map(([medium,points])=>{
       const sea=medium==='sea'||medium==='explore';
       const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
       return '<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
-       (found?' data-discovered-route="'+v.id+'"':'')+(r.one_way&&i===parts.length-1?' marker-end="url(#oneway-river-arrow)"':'')+' d="'+line(points)+'"/>';
+       (found?' data-discovered-route="'+v.id+'"':'')+' d="'+line(points)+'"/>'+
+       (directed?directionMarks(points):'');
      }).join(''));
    }
    function crossing(ps){
@@ -324,8 +357,8 @@
    }
    return site?.[3]?.[tier];
   }
-  const gis={scene,expanded,legacyStation,segments,journey,inland,focus,
-   channel:id=>data.works[id]?.[2].map(k=>line(data.paths[k][1])).join('')};
+  const gis={scene,expanded,legacyStation,priorGuangxin,segments,journey,inland,focus,
+   channel:id=>data.works[id]?.[2].map(k=>line(paths[k][1])).join('')};
   return Object.freeze({...base,...layout,regional,epoch:date,gis,path,harbourRoad,
    // All square paintings use the same projection scale. Keep the original
    // diamond for an unbuilt site. Inland offsets are positions only.

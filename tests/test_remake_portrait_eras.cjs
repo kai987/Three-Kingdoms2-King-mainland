@@ -3,7 +3,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require(
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
 const {create}=require('../game/portraits.js');
-const rows=require('../docs/verification/map-524/results.json');
+const revised=require('../docs/verification/map-564/portraits.json');
+const rows=require('../docs/verification/map-524/results.json').map(row=>{
+ const replacement=revised.find(p=>p.path===row.path);
+ return replacement?{...row,...replacement}:row;
+});
 const dated=rows.filter(row=>row.year),regular=dated.filter(row=>row.n<1220);
 const sizes=['roster','library','battle','duel','detail'];
 const wu={id:'wu',standard:['吳',229,4],ruler_person_id:'san14-candidate-0553'};

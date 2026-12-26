@@ -175,7 +175,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         for identity in ('0521', '0952', '0553', '0032'):
             key = 'san14-candidate-' + identity
             self.assertIn(key, people)
-            for tier, pixels in (('', 1254), ('thumb/', 176)):
+            for tier, pixels in (('', 887 if identity == '0553' else 1254), ('thumb/', 176)):
                 name = f'assets/court/rulers/imperial/{tier}{key}.webp'
                 expected['/' + name] = (name, 'image/webp')
                 raw = WEB.safe_read(ROOT / 'game', name)

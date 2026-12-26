@@ -2046,3 +2046,12 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
  #dialog .dialog-actions button{min-height:44px;padding-inline:10px}
  #inspector .resources{font-size:14px}
 }
+
+/* One-way lanes keep their screen weight and leave the berths clear. */
+.sailing-direction path{transform:scale(var(--sailing-scale,1));fill:#ffedb0;stroke:#143c45;stroke-width:1.15;stroke-linejoin:round}
+#world-map:not([data-range=local]) [data-arrow-range=local],
+#world-map[data-range=atlas] [data-arrow-range=near],
+[data-ice-state="3"]+.sailing-direction,
+#stage:not([data-network=true]) #world-map:is([data-districts],[data-d22=full]) .sailing-direction,
+#stage[data-network=true] [data-layers-off~="river"] .river-lane+.sailing-direction,
+#stage[data-network=true] [data-layers-off~="sea"] .coastal-lane+.sailing-direction{display:none}
