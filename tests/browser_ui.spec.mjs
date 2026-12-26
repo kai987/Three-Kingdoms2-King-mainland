@@ -1098,9 +1098,14 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  })));
  const fortArt=allArt.filter(f=>!f.src.includes('/assets/regional/'));
  const regional=allArt.filter(f=>f.src.includes('/assets/regional/'));
- expect(regional.filter(f=>f.src.includes('/town-'))).toHaveLength(20);
- expect(regional.filter(f=>f.src.includes('/port-'))).toHaveLength(7);
- expect(new Set(regional.map(f=>f.src)).size).toBe(27);
+ expect(regional.filter(f=>f.src.includes('/town-'))).toHaveLength(24);
+ expect(regional.filter(f=>f.src.includes('/port-'))).toHaveLength(9);
+ expect(new Set(regional.map(f=>f.src)).size).toBe(33);
+ const localNames=regional.map(f=>new URL(f.src).pathname.split('/').at(-1));
+ for(const asset of ['town-xiongnu-outpost','town-xiongnu-normal','town-xiongnu-large',
+                     'town-xiongnu-giant','port-xiongnu-river','port-xiongnu-sea']){
+  expect(localNames).toContain(asset+'.webp');
+ }
  for(const icon of regional){
   expect(icon.width).toBeGreaterThanOrEqual(192);
   expect(icon.filter).toBe('auto');
