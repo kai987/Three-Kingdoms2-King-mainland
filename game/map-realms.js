@@ -523,7 +523,6 @@
   const provinces=order.map(i=>mesh.provinces[i]);
   const colours=districtColours(mesh);
   return {grid:mesh.grid,zones,edges,outer,provinces,provincePath:provinceLines(edges,provinces),
-   details:mesh.details&&order.map(i=>mesh.details[i]),
    hitPaths:mesh.hitPaths&&order.map(i=>mesh.hitPaths[i]),
    paths:order.map(i=>mesh.paths[i]),areas:new Map(ids.map(id=>[id,mesh.areas.get(id)])),
    colours:order.map(i=>colours[i])};
@@ -532,7 +531,6 @@
  function projectedDistricts(mesh,survey,convert,projectAnchor){
   const edge=e=>({...e,d:convert(e.d)});
   return {...mesh,survey,projectAnchor,provincePath:convert(mesh.provincePath),paths:mesh.paths.map(convert),
-   details:mesh.details?.map(p=>p&&convert(p)),
    hitPaths:mesh.hitPaths?.map(convert),edges:mesh.edges.map(edge),outer:mesh.outer.map(edge)};
  }
 
@@ -847,18 +845,15 @@
  </g>`;
  const conflict='<circle r="10" fill="#982f20" stroke="#ffdd91" stroke-width="2"/><path d="M-5-5 5 5M5-5-5 5M-6 3-3 6M3 6 6 3" fill="none" stroke="white" stroke-width="2"/>';
 
- // Keep the complete survey and hit rings. Only unshared minor shore
- // fragments have a separate fill without the broad ornamental keyline.
  function outlines(mesh,owners){
-  return borders(mesh.edges,owners,mesh.outer.filter(e=>!e.subtle));
+  return borders(mesh.edges,owners,mesh.outer);
  }
  function paintAreas(group,mesh,sites,owners,colours,targets,escape,opening){
   const {frontier,internal}=outlines(mesh,owners);
   const patches=[],hatching=[],hits=[];
   mesh.paths.forEach((path,i)=>{
-   const id=escape(sites[i][0]),ink=mesh.details?.[i];
-   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"${ink!=null?' style="stroke:none"':''}/>`);
-   if(ink)patches.push(`<path d="${ink}" class="coast-rim" pointer-events="none"/>`);
+   const id=escape(sites[i][0]);
+   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"/>`);
    if(opening&&mesh.hitPaths)hits.push(`<path data-realm-hit="${id}" fill="transparent" d="${mesh.hitPaths[i]}"/>`);
    if(targets.has(sites[i][0]))hatching.push(`<path data-disputed="${id}" fill="url(#realm-stripes)" d="${path}"/>`);
   });

@@ -50,6 +50,48 @@ class IslandTests(TestCase):
         s.load_save(save,s.revision)
         self.assertEqual(save,s.export_save(compact=True))
 
+    def test_mahan_coast_legacy_saves_and_new_voyage(self):
+        s=CampaignSession([DATA/'208-10.json'],record_journal=False)
+        base=s.game.catalog
+        key='mokji:zhouhu:sea'
+        self.assertEqual(world.identity('a',12),'93f42e6a02a93d7e7d42a4aa184b2a2395e790d665d46abefce8cd1c1c3e383c')
+        old=world.expand(base,s._world_pack,legacy=12)
+        for catalog in (old,s.surveyed_catalog(old)):
+            prior=Campaign(catalog,record_journal=False)
+            prior.command('new',dict(faction='realm_mokji',seed=70),0)
+            save=prior.export_save(compact=True)
+            s.load_save(save,s.revision)
+            self.assertNotIn(key,[r['id'] for r in s.game.catalog.data['travel_routes']])
+            self.assertEqual(save,s.export_save(compact=True))
+        s.command('new',dict(faction='realm_mokji',full_world=True,seed=70),s.revision)
+        data=s.game.catalog.data
+        service=json.loads((ROOT/'game/map-shores.js').read_text().split('GameShores=')[1].strip()[:-1])['service']
+        road=service['access'][2][0][1]
+        shore,berth,_=service['pier']
+        self.assertEqual(road[-1],shore)
+        self.assertEqual(service['path'][1][0],berth)
+        self.assertEqual(shore[1]-berth[1],-.125)
+        leg=find(data,key)
+        self.assertEqual([p['mode'] for p in leg['timing_geometry']['parts']],['land','sea','land'])
+        self.assertEqual(leg['sea_km'],round(distance(service['path'][1]),1))
+        self.assertEqual(leg['distance_km'],407.9)
+        self.assertEqual(road_disasters.endpoints(key),('mokji','zhouhu'))
+        self.assertEqual(old.data['initial_city_resources'],data['initial_city_resources'])
+        self.assertIn('mokji',data['travel_hazards']['coastal_cities'])
+        self.assertNotIn('mokji',old.data['travel_hazards']['coastal_cities'])
+        from remake import cattle_routes
+        older=Campaign(old,record_journal=False)
+        for city,other in (('mokji','gaya'),('gaya','mokji')):
+            r=find(data,'mokji:gaya:land')
+            edge=cattle_routes.leg(s.game,r,city,other)
+            self.assertTrue(cattle_routes.shared(s.game,edge))
+            self.assertFalse(cattle_routes.shared(older,edge))
+        for city,other in (('mokji','zhouhu'),('zhouhu','mokji')):
+            graph=cattle_routes.network(s.game,s.game.state,'realm_'+city)
+            edge=graph.edges[city,key]
+            self.assertEqual(edge.target,other)
+            self.assertFalse(cattle_routes.shared(s.game,edge))
+
     def test_storm_clock_and_reload(self):
         s=CampaignSession([DATA/'188-06.json'],record_journal=False)
         with patch.object(hazards,'advance',wraps=hazards.advance) as paid:

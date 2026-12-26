@@ -17,8 +17,10 @@
     "southAsia": "docs/verification/map-563/india.geojson",
     "silkRoad": "docs/verification/map-566/silk-road.geojson",
     "seats": 6580,
-    "sections": 329,
-    "strokes": 351,
+    "shoreInterfaces": "docs/verification/shore/interfaces.json",
+    "mahan": "docs/verification/shore/passage.geojson",
+    "sections": 330,
+    "strokes": 352,
     "maxLuoyangAxisRatio": 0.5,
     "views": ["luoyang", "liaokou", "peninsula"]
   }

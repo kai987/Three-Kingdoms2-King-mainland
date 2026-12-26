@@ -141,8 +141,11 @@ def terms(state,buyer,seller,graph):
 
 def shared(game,edge):
     data = game.catalog.data
-    return edge.mode=='land' and market_borders.adjacent(
-        data['start_year']*100+data['start_month'],edge.source,edge.target)
+    if edge.mode!='land':
+        return False
+    pair=tuple(sorted((edge.source,edge.target)))
+    return pair in data.get('additional_market_borders',()) or market_borders.adjacent(
+        data['start_year']*100+data['start_month'],*pair)
 
 
 def privileged(state,edge):

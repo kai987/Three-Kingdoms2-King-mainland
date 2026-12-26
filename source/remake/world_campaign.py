@@ -8,10 +8,10 @@ import json
 
 from . import grain_units, plateau_march
 from .world_sites import SITES as ORIGINAL_SITES, ROUTES as ORIGINAL_ROUTES
-from . import southern_xiongnu, silk_courts, silk_road, india, rim_sites, xiyu, zhouhu
+from . import southern_xiongnu, silk_courts, silk_road, india, rim_sites, xiyu, zhouhu, mahan
 from .world_bridges import BRIDGE_DAYS
 
-WORLD_VERSION = 12
+WORLD_VERSION = 13
 
 # Never insert between the saved sites: role numbers are derived from order.
 V7_SITES = {**ORIGINAL_SITES, **rim_sites.SITES}
@@ -19,7 +19,7 @@ V9_SITES = {**V7_SITES, 'zhouhu': zhouhu.SITE}
 V11_SITES = {**V9_SITES, **india.SITES}
 SITES = {**V11_SITES, **silk_road.SITES}
 V7_ALL_ROUTES = ORIGINAL_ROUTES + rim_sites.ROUTES
-ALL_ROUTES = V7_ALL_ROUTES + [zhouhu.ROUTE] + india.ROUTES + silk_road.ROUTES
+ALL_ROUTES = V7_ALL_ROUTES + [zhouhu.ROUTE] + india.ROUTES + silk_road.ROUTES + [mahan.ROUTE]
 XIYU_ROUTES = tuple(row for row in ALL_ROUTES if 'xiyu' in row[:2])
 BACTRIA = frozenset(('balkh', 'emshi', 'termez', 'dalverzin'))
 LATE_OPENING = 249  # scenario cut, not a claim about a precise conquest date
@@ -34,7 +34,8 @@ ARCHIVED_ROUTES = [r for r in ALL_ROUTES if r[:2] == ['mathura','tamralipti']]
 V7_ROUTES = [r for r in V7_ALL_ROUTES if r not in ARCHIVED_ROUTES]
 V9_ROUTES = V7_ROUTES + [zhouhu.ROUTE]
 V11_ROUTES = V9_ROUTES + india.ROUTES
-ROUTES = V11_ROUTES + silk_road.ROUTES
+V12_ROUTES = V11_ROUTES + silk_road.ROUTES
+ROUTES = V12_ROUTES + [mahan.ROUTE]
 V6_ROUTES = [r for r in ORIGINAL_ROUTES if r not in ARCHIVED_ROUTES]
 GANGES_ROUTES = [r for r in V6_ROUTES if not PLATEAU.intersection(r[:2])]
 OLD_ROUTES = [r for r in ORIGINAL_ROUTES if not (GANGES | PLATEAU).intersection(r[:2])]
@@ -56,7 +57,9 @@ SOURCES = {
     'oceo': 'https://whc.unesco.org/en/tentativelists/6572/',
     'funan': 'https://whc.unesco.org/en/tentativelists/6455/',
 }
+# Opening commerce tiers are fixed independently of additional anchorages.
 PORTS = frozenset(k for a,b,t,_ in ROUTES if t == 'sea' for k in (a,b))
+OPENING_PORTS = frozenset(k for a,b,t,_ in V12_ROUTES if t == 'sea' for k in (a,b))
 OASES = {'qiuci','shule','yutian','yanqi','cheshi','shanshan'}
 HIGHLANDS = PLATEAU | {'wucha','wusun','shan','tsushima','gaya'}
 CENTRES = {'qiuci','shule','yutian','yamatai','funan','linyi','pyu'}
@@ -110,7 +113,7 @@ def protected(owner, destination):
 
 def stock(key):
     center = key in CENTRES or key in ('taxila','mathura','madurai','anuradhapura','danhan','buyeo')
-    trade = key in PORTS or key in OASES
+    trade = key in OPENING_PORTS or key in OASES
     return dict(gold=850 if trade else 680,grain=4200 if center else 2800,
                 reserves=800 if center else 450)
 
@@ -328,11 +331,13 @@ def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
         for road in legs:
             plateau_march.configure(road,data['travel_rules']['speeds']['mountain'])
             measurement=india.MEASURED.get(road['id']) or silk_road.MEASURED.get(road['id'])
+            if road['id']=='mokji:zhouhu:sea':
+                measurement=mahan.MEASURED
             if measurement:
                 from .survey_march import price
                 price(road,*measurement,data['travel_rules'])
     # Register old polylines for resumed marches, never as new-game options.
-    keep_archive=any(routes is prior for prior in (ROUTES,V11_ROUTES,V9_ROUTES,V7_ROUTES,V6_ROUTES))
+    keep_archive=any(routes is prior for prior in (ROUTES,V12_ROUTES,V11_ROUTES,V9_ROUTES,V7_ROUTES,V6_ROUTES))
     archived = [leg(a,b,t,via,coords,positions,data['travel_rules'])
                 for a,b,t,via in ARCHIVED_ROUTES] if keep_archive else []
     dated = {}
@@ -359,10 +364,13 @@ def configure(data,pack,legacy=False):
         pack.update(pack['late'])
     elif version>=10 and data['start_year']>=pack['middle_year']:
         pack.update(pack['middle'])
-    elif not legacy and data['start_year']>=pack['transition_year']:
+    elif version>=12 and data['start_year']>=pack['transition_year']:
         pack.update(pack['transition'])
-    if not legacy:
+    if version>=12:
         data['silk_court']=pack['initial_owners']['merv'][6:]
+    if version>=13:
+        # tools/shore/markets.py checks this sole additional pair in all openings.
+        data['additional_market_borders']=mahan.MARKETS
     if version>=9:
         apply_station(data,pack,sites)
     if version<7:
@@ -400,10 +408,19 @@ def configure(data,pack,legacy=False):
             history = data['city_history'][key]
             history['detail']+=' 225 年起的劇本以勝利城代表案達羅甘蔗王朝，西部派坦改列地方勢力。分期、界線均為推定。'
             history['detail_ja']+=' 225年以降のシナリオでは勝利城をイクシュヴァーク朝、西のパイタンを地方勢力とする。年代・境界は推定。'
+        if version>=13 and key in ('mokji','zhouhu'):
+            history=data['city_history'][key]
+            history['detail']+=' 《三國志·魏書·東夷傳》載州胡與韓通市。馬韓西南海岸由目支代表，港址、島間航線與三韓分界為推定。'
+            history['detail_ja']+=' 『三国志』魏書東夷伝は州胡と韓の交易を伝える。馬韓西南岸を目支が代表し、港・島伝いの航路と三韓の境界は推定。'
+            history['sources'].append('https://zh.wikisource.org/wiki/三國志/卷30')
         if key == 'zhouhu':
             history=data['city_history'][key]
-            history['detail']+=' 《三國志》記州胡乘船往來韓中。濟州島為候選地，港址、航路與獨立勢力均為推定。'
-            history['detail_ja']+=' 『三国志』に韓との交易の記録がある。済州島への比定、港、航路と独立勢力の設定は推定。'
+            if version>=13:
+                history['detail']+=' 濟州島比定及州胡獨立勢力為推定。'
+                history['detail_ja']+=' 済州島への比定と独立勢力の設定は推定。'
+            else:
+                history['detail']+=' 《三國志》記州胡乘船往來韓中。濟州島為候選地，港址、航路與獨立勢力均為推定。'
+                history['detail_ja']+=' 『三国志』に韓との交易の記録がある。済州島への比定、港、航路と独立勢力の設定は推定。'
             history['sources'].append('https://encykorea.aks.ac.kr/Article/E0058815')
         if key in RIM:
             history=data['city_history'][key]
@@ -433,7 +450,7 @@ def configure(data,pack,legacy=False):
         if key=='purusa':
             data['city_profiles'][key].update(tier='large',label='大城')
         centre=key in CENTRES
-        trade=key in PORTS or key in OASES
+        trade=key in OPENING_PORTS or key in OASES
         data['initial_city_resources'][key]=dict(gold=400 if trade else 280,grain=1500 if centre else 950,
                                                  reserves=600 if centre else 300)
         data['city_income'][key]=dict(gold=26 if trade else 16,grain=65 if centre else 45,reserves=20)
@@ -455,7 +472,7 @@ def configure(data,pack,legacy=False):
 
 
 def excluded_sites(legacy):
-    if not legacy:
+    if not legacy or legacy==12:
         return frozenset()
     added = frozenset(silk_road.SITES)
     if legacy in (10,11):
@@ -494,7 +511,9 @@ def _world_settings(version):
     excluded=excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
     routes=ROUTES
-    if legacy in (10,11):
+    if legacy==12:
+        routes=V12_ROUTES
+    elif legacy in (10,11):
         routes=V11_ROUTES
     elif legacy in (8,9):
         routes=V9_ROUTES
@@ -525,6 +544,8 @@ def _world_settings(version):
         settings.append(southern_xiongnu.PEOPLE)
     if version>=12:
         settings.extend([silk_courts.SUCCESSION,silk_courts.COURTS,silk_road.MEASURED,silk_road.NORMALS])
+    if version>=13:
+        settings.extend([mahan.MEASURED,mahan.MARKETS])
     return json.dumps(settings,separators=(',',':')).encode()
 
 
@@ -535,7 +556,9 @@ def expand(base,pack,legacy=False):
         if isinstance(descriptor,cached_property):
             vars(catalog).pop(field,None)
     catalog.data=deepcopy(base.data)
-    if legacy in (10,11):
+    if legacy==12:
+        pack=additions(base.data,V12_ROUTES,SITES)
+    elif legacy in (10,11):
         pack=additions(base.data,V11_ROUTES,V11_SITES)
     elif legacy in (8,9):
         pack=additions(base.data,V9_ROUTES,V9_SITES)

@@ -1712,9 +1712,7 @@ function bindDistrictPreview(preview,active,world){
    `<path data-district-hit="${escapeHtml(active[i].id)}" fill="transparent" d="${d}"/>`
   ).join('')||'';
   layer.innerHTML=active.map(({id},i)=>{
-   const ink=mesh.details?.[i];
-   return `<path data-district="${escapeHtml(id)}" data-area="${mesh.areas.get(id)}" fill="${colours[i]}" d="${mesh.paths[i]}"${ink!=null?' style="stroke:none"':''}${hits?' pointer-events="none"':''}/>`+
-    (ink?`<path pointer-events="none" class="coast-rim" d="${ink}"/>`:'');
+   return `<path data-district="${escapeHtml(id)}" data-area="${mesh.areas.get(id)}" fill="${colours[i]}" d="${mesh.paths[i]}"${hits?' pointer-events="none"':''}/>`;
   }).join('')+hits+`<path class="province-borders" d="${mesh.provincePath}"/><path class="district-outline"/>`;
   return true;
  }
@@ -1726,8 +1724,7 @@ function bindDistrictPreview(preview,active,world){
   current=path;
   const d=path.getAttribute('d'),box=path.getBBox();
   path.classList.add('inspected');
-  const next=path.nextElementSibling;
-  layer.lastElementChild.setAttribute('d',next?.classList.contains('coast-rim')?next.getAttribute('d'):d);
+  layer.lastElementChild.setAttribute('d',d);
   shape.setAttribute('viewBox',[box.x,box.y,box.width,box.height].join(' '));
   shape.firstElementChild.setAttribute('d',d);
   const province=globalThis.GameMapAdministration?.provinces[id];

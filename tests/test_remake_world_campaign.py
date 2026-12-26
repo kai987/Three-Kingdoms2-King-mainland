@@ -125,7 +125,7 @@ class WorldCampaign(TestCase):
                                 base.data['travel_rules']['geometry_sha256'])
             self.assertEqual(full.map_cities['yueban']['name'], '悅般國')
             self.assertEqual(set(s.game.state.cities)-set(base.data['active_cities']), set(world_campaign.SITES))
-            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 104)
+            self.assertEqual(len(full.data['travel_routes'])-len(base.data['travel_routes']), 105)
             self.assertTrue(result['catalog']['full_world'])
             with grain_units.using(s.game.state), s.game._strategy_routes():
                 ai = StrategicAI(s.game, s.game.state)

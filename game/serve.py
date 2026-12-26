@@ -1132,6 +1132,7 @@ def main():
               '/map-storms.js': ('map-storms.js', 'text/javascript; charset=utf-8'),
               '/map-border-curves.js': ('map-border-curves.js', 'text/javascript; charset=utf-8'),
               '/map-coasts.js': ('map-coasts.js', 'text/javascript; charset=utf-8'),
+              '/map-shores.js': ('map-shores.js', 'text/javascript; charset=utf-8'),
               '/map-survey-view.js': ('map-survey-view.js', 'text/javascript; charset=utf-8'),
               '/map-ice.js': ('map-ice.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),

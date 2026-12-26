@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../game');
 for(const name of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','world-chart','land-chart',
  'map-river-curves','project-map','map-geo-bridges','map-extent','map-administration','map-rim-districts','map-rim-data','map-rim',
- 'map-gis-data','map-survey','map-india','map-silk-road','map-zhouhu','map-xiyu','map-coasts','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
+ 'map-gis-data','map-survey','map-india','map-silk-road','map-zhouhu','map-xiyu','map-coasts','map-shores','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
 const R=require('../game/map-realms.js'),realms=R.create(GameMapRelief),atlas=GameMapSurvey;
 const pack=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',[
  'import json,sys',"sys.path.insert(0,'source')",'from remake.world_campaign import additions',
@@ -96,7 +96,7 @@ function check(mesh,ids,owners,epoch){
  }
  const visible=R.outlines(mesh,owners);
  assert(mesh.edges.every(e=>!e.subtle));
- assert.equal(visible.frontier,mesh.outer.filter(e=>!e.subtle&&owners[e.a]!=='neutral').reduce((s,e)=>s+e.d,
+ assert.equal(visible.frontier,mesh.outer.filter(e=>owners[e.a]!=='neutral').reduce((s,e)=>s+e.d,
   R.borders(mesh.edges,owners).frontier));
  const seen=R.borders(mesh.edges,owners,mesh.outer);
  assert.equal(seen.internal,visible.internal);
@@ -129,6 +129,13 @@ for(const folder of ['campaigns','supplements']){
    const journey=(from,to)=>GameMapRegistration.gis.journey(route,from,to)[0].d;
    assert.equal(journey(a,b),'M'+line.map(p=>p.join(' ')).join('L'));
    assert.equal(journey(b,a),'M'+line.reverse().map(p=>p.join(' ')).join('L'));
+  }
+  const {trip,path:seaPath}=GameShores.service;
+  for(const [from,to] of [[trip.from,trip.to],[trip.to,trip.from]]){
+   const parts=GameMapRegistration.gis.journey(trip.id,from,to);
+   assert.deepEqual(parts.map(p=>p.mode),['land','sea','land']);
+   const course=from===trip.from?seaPath[1]:seaPath[1].slice().reverse();
+   assert.equal(parts[1].d,'M'+course.map(p=>p.join(' ')).join('L'));
   }
   const {paths,areas,grid,zones}=mesh;
   assert.equal(ids.length,Object.keys(atlas.dates[epoch]).length);
@@ -163,7 +170,8 @@ for(const folder of ['campaigns','supplements']){
    assert.equal(by('wei').length,1);
    assert.equal(by('realm_taxila').length,1);
    assert(by('wei')[0].size>by('wu')[0].size);
-   assert(['yilou','kuaiji','wujun'].every(id=>mesh.details[ids.indexOf(id)]));
+   assert(mesh.outer.every(e=>!e.subtle));
+   assert.equal(atlas.shapes[atlas.dates[epoch].mokji][0].length,10);
    assert.equal(R.titleSites(mesh,places,owners.map(()=>'neutral')).length,0);
   }
   check(local,ids.slice(0,core.length),owners,epoch);

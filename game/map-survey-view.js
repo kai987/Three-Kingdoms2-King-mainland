@@ -36,6 +36,43 @@
  registerRegion(root.GameGISData,root.GameMapSurvey,root.GameIndia,'ujjain');
  registerRegion(root.GameGISData,root.GameMapSurvey,root.GameSilkRoad,'merv');
 
+ // The coastal edition addresses original arc ids and local additions. Append
+ // after optional regions so a regional atlas never changes another's offset.
+ function registerShores(data,atlas,edition,coast){
+  if(!data||!atlas||!edition||atlas.shoreEdition===edition)return;
+  const {base,arcs,shapes,service}=edition;
+  const offset=atlas.arcs.length-base;
+  const id=n=>n>base?n+offset:n;
+  for(const [key,points] of Object.entries(arcs)){
+   const k=id(+key);
+   atlas.arcs[k-1]=points;
+   // Never reuse a prior spline, even if its two endpoints are unchanged.
+   if(root.GameBorderCurves)delete root.GameBorderCurves[k];
+  }
+  for(const [index,[rings,area,runs]] of Object.entries(shapes)){
+   atlas.shapes[index]=[rings.map(r=>r.map(n=>Math.sign(n)*id(Math.abs(n)))),area,runs];
+  }
+  atlas.shoreEdition=edition;
+  const {port,pier,access,path,trip,shared}=service;
+  if(!data.ports[trip.stops[1]]||data.ports[port])return;
+  data.ports[port]=pier;
+  data.paths[trip.id]=path;
+  data.voyages.push(trip);
+  const index=data.roads.push(access)-1;
+  for(const row of Object.values(data.dates))row.roads.push(index);
+  // Both services use the last approach. Preserve a complete independent
+  // voyage when either route is hidden, including in pre-v13 saves.
+  const other=coast?.refs['gaya:zhouhu:sea'];
+  if(other){
+   const last=coast.lanes[other.at(-1)-1];
+   const trunk=coast.lanes.push(last.slice(-shared));
+   coast.lanes[other.at(-1)-1]=last.slice(0,1-shared);
+   other.push(trunk);
+   coast.refs[trip.id]=[coast.lanes.push(path[1].slice(0,1-shared)),trunk];
+  }
+ }
+ registerShores(root.GameGISData,root.GameMapSurvey,root.GameShores,root.GameCoasts);
+
  // Opening-specific pins and road indexes. Retain the former station only
  // for saved games, including a reload in the same month as a new game.
  const prior=new Map();
@@ -90,7 +127,6 @@
  function districts(data,epoch,ids,curves=data===root.GameMapSurvey?root.GameBorderCurves:null){
   const edition=data.dates[epoch];
   if(!edition||ids.length!==Object.keys(edition).length||!ids.every(id=>edition[id]!=null))return null;
-  const quiet=new Set(data===root.GameMapSurvey?root.GameCoasts?.quiet:[]),details=[];
   const areas=new Map(),paths=[],hitPaths=[],edges=[],outer=[],sides=new Map();
   const grid={ox:-312,oy:-300,width:1092,height:1050,step:2};
   const zones=new Uint16Array(grid.width*grid.height);
@@ -99,34 +135,28 @@
   ids.forEach((id,i)=>{
    const [rings,area,runs]=data.shapes[edition[id]];
    let path='',hit='';
-   let ink='',partial=false;
    for(const ring of rings){
-    let move=true;
     for(const [j,ref] of ring.entries()){
      const key=Math.abs(ref);
      let arc=sides.get(key);
      if(!arc){
       arc={a:i,b:ids.length,paths:arcPaths(data.arcs[key-1],curves?.[key])};
-      if(quiet.has(key))arc.subtle=true;
       sides.set(key,arc);
      }else arc.b=i;
      const side=ref<0?arc.paths.backward:arc.paths.forward;
      if(!j){path+=side.start;hit+=side.start;}
      path+=side.draw;hit+=side.hit;
-     if(arc.subtle){move=true;partial=true;}
-     else{if(move)ink+=side.start;ink+=side.draw;move=false;}
     }
     path+='Z';hit+='Z';
    }
-   details.push(partial?ink:null);
    paths.push(path);hitPaths.push(hit);
    areas.set(id,area);
    for(const [a,b] of runs)zones.fill(i+1,a,b);
   });
-  for(const {a,b,subtle,paths:{forward}} of sides.values()){
-   (b===ids.length?outer:edges).push({a,b,subtle,d:forward.start+forward.draw});
+  for(const {a,b,paths:{forward}} of sides.values()){
+   (b===ids.length?outer:edges).push({a,b,d:forward.start+forward.draw});
   }
-  return {areas,grid,zones,paths,details,edges,outer,hitPaths:curves?hitPaths:undefined};
+  return {areas,grid,zones,paths,edges,outer,hitPaths:curves?hitPaths:undefined};
  }
 
  // Split only the visible stroke. Route access, ice and voyage length are
