@@ -227,6 +227,7 @@
  function paintShipping(svg,layer){
   const used=new Set(),boats=[];
   for(const reach of svg.querySelectorAll('.river-lane,.coastal-lane')){
+   if(reach.dataset?.iceState==='3')continue;
    const length=reach.getTotalLength();
    if(length<24)continue;
    const {x,y}=reach.getPointAtLength(length*.53);
@@ -240,7 +241,7 @@
    const key=role+'-'+mode,size=vessels[key][1];
    const lead=reach.getPointAtLength(length*.53+1);
    const flip=lead.x<x?-1:1;
-   boats.push(`<use href="#${key}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})" data-vessel-role="${role}"/>`);
+   boats.push(`<use href="#${key}" data-vessel="${mode}" transform="translate(${x} ${y}) scale(${size*flip} ${size})" data-vessel-role="${role}" data-shipping-section="${reach.dataset?.waterSection||reach.dataset?.riverReach||''}"/>`);
   }
   layer.innerHTML='<defs>'+Object.keys(vessels).map(craft).join('')+'</defs>'+boats.join('');
  }
@@ -702,7 +703,7 @@
  const localTowns=root?.RegionalArt?.townSymbols()||'';
  const castles=earth+paintings()+localTowns+standards;
  const gisCastles=earth+paintings(true)+localTowns+standards;
- const api={gisSuffix,gisDirectory,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,outpostScale,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={paintShipping,gisSuffix,gisDirectory,gisCastles,estuaries,marine,prepareRoads,bindColour,detail,season,pigment,project,paint,castles,banner,standard,insignia,flagScale,wallFit,miniature,outpostScale,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

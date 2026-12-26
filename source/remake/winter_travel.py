@@ -10,7 +10,7 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import NamedTuple
 
-from . import climate_regions, logistics_rules as rules, winter_weather as weather
+from . import climate_regions, ice_routes, logistics_rules as rules, winter_weather as weather
 
 QUANTA = 644 * rules.DAY_TICKS
 SPEED_UNIT = 644
@@ -46,14 +46,66 @@ def _on_land(mode, ticks, runs):
         previous = end
 
 
-def _parts_for_leg(game, leg):
+def _surveyed_water(parts, bands):
+    # Cross the existing climate runs with the surveyed coastal intervals.
+    # Keep every old work boundary and ration region in calm weather.
+    if not bands:
+        return parts
+    total = sum(p.work for p in parts)
+    length = sum(m for _, m in bands)
+    start = covered = 0
+    points = []
+    for reach, units in bands:
+        covered += units
+        points.append((reach, total * covered // length))
+    out = []
+    i = 0
+    for p in parts:
+        stop = start + p.work
+        while start < stop:
+            key, edge = points[i]
+            end = min(edge, stop)
+            if end > start:
+                out.append(Part(p.mode, end - start, p.region, key))
+            if edge <= stop:
+                i += 1
+            start = end
+    return out
+
+
+def _parts_for_leg(game, leg, state=None):
     climate = game.catalog.climate
     source, target = leg['from'], leg['to']
     ruleset = game.catalog.data['travel_rules']
     key = (leg['id'], source, target, leg['days'], leg.get('water_days'), leg.get('embark_days'))
+    coast = ice_routes.SEA.get(leg['id'])
+    if coast:
+        campaign = state if state is not None else getattr(game, 'state', None)
+        pool = getattr(campaign, 'extension', {}).get(weather.POOL, {})
+        if not pool.get('options', {}).get('coastal_ice'):
+            coast = None
+    if coast:
+        key += ('coastal', tuple(map(tuple,leg.get('inland_stages',()))))
     if key not in climate.parts:
         stages = rules.leg_parts(leg, ruleset, locations=True)
         first_water = next((place for mode, _, place in stages if mode.startswith('river_')), None)
+        bands = {}
+        if coast:
+            origin, leading, sailing, trailing = coast
+            if source != origin:
+                leading, sailing, trailing = (band[::-1] for band in (trailing, sailing, leading))
+            # A scenario may charge an approach as sailing instead of
+            # budgeting separate river days. Never discard its ice exposure.
+            locations = {place for _, _, place in stages}
+            if 'outlet' not in locations:
+                sailing = leading + sailing
+            if 'inlet' not in locations:
+                sailing = sailing + trailing
+            bands = dict(outlet=leading, sea=sailing, inlet=trailing)
+            for mode, _, place in stages:
+                if mode.startswith('river_') or mode == 'sea':
+                    first_water = bands[place][0][0] if bands[place] else None
+                    break
         parts = []
         for mode, ticks, location in stages:
             if location == 'road':
@@ -61,14 +113,15 @@ def _parts_for_leg(game, leg):
             elif mode.startswith('river_'):
                 row = climate.reaches.get(location)
                 region = row['climate_region_id'] if row else climate.cities[source]['climate_region_id']
-                parts.append(Part(mode, ticks*SPEED_UNIT, region, location))
+                water = [Part(mode, ticks*SPEED_UNIT, region, location)]
+                parts.extend(_surveyed_water(water, bands.get(location)))
             elif mode == 'sea':
                 # Land and snow speed are excluded at sea. The geographic bands
                 # are only used for exposure to cold and snowfall.
                 split = climate.land(leg['id'], source, target, 'sea')
                 if all(point in climate_regions.ISLANDS for point in (source, target)):
                     split = (('tropical_islands', climate_regions.SAMPLES),)
-                parts.extend(_on_land(mode, ticks, split))
+                parts.extend(_surveyed_water(tuple(_on_land(mode, ticks, split)), bands.get('sea')))
             else:
                 node = target if location == 'trailing' else source
                 parts.append(Part(mode, ticks*SPEED_UNIT,
@@ -78,8 +131,8 @@ def _parts_for_leg(game, leg):
     return climate.parts[key]
 
 
-def plan(game, quote):
-    return tuple(part for leg in quote.get('routes', ()) for part in _parts_for_leg(game, leg))
+def plan(game, quote, state=None):
+    return tuple(part for leg in quote.get('routes', ()) for part in _parts_for_leg(game, leg, state))
 
 
 def reverse_parts(parts,limit=None):
@@ -112,7 +165,7 @@ def medium(state, part):
 
 @lru_cache(maxsize=256)
 def _medium(mode, snow, road, ice_status, weather_cargo):
-    if mode.startswith('river_') or mode == 'embark':
+    if mode.startswith('river_') or mode in ('sea', 'embark'):
         speed = (weather.SPEED_PERCENT[ice_status]*SPEED_UNIT//100 if mode != 'embark'
                  else 0 if ice_status == 3 else SPEED_UNIT)
     elif mode in ('plain','mountain','desert'):
@@ -287,7 +340,7 @@ def forecast(game, state, quote, *, position=0, stop=None):
 
 def _forecast_uncached(game, state, quote, *, position=0, stop=None):
     """Today’s published road and ice conditions held for an estimate."""
-    segments = tuple(_segments(plan(game, quote), position, stop))
+    segments = tuple(_segments(plan(game, quote, state), position, stop))
     if not segments:
         return 0, 0, 0, None
     # The rounded day ends at the route's next real stopping point.
@@ -323,7 +376,7 @@ def _checkpoint_cost(game, state, quote, position, stop):
             continue
         if stop is not None and beginning>=stop:
             break
-        parts=_parts_for_leg(game,leg)
+        parts=_parts_for_leg(game, leg, state)
         segments=_clipped_parts(parts,max(0,position-beginning),None if stop is None else stop-beginning)
         waiting=wait_rate(state,game.catalog.climate.cities[leg['to']]['climate_region_id'])
         duration,rations,_,blocked=_forecast(tuple(work for _,work in segments),
@@ -353,7 +406,7 @@ def seasonal_forecast(game,state,quote,*,start_in=0,position=0,pressure=False):
     elapsed=start_in*QUANTA
     delay=extra=0
     risks=set()
-    for part,work in _segments(plan(game,quote),position):
+    for part,work in _segments(plan(game, quote, state),position):
         month=((state.month-1)+(state.day-1+elapsed//QUANTA)//30)%12+1
         if part.mode in ('plain','mountain','desert'):
             if new_climate:
@@ -370,7 +423,7 @@ def seasonal_forecast(game,state,quote,*,start_in=0,position=0,pressure=False):
                 delay += work*(duration-100)*exposure
                 extra += work*(duration*rate-100*clear)*exposure
         if part.reach in pool['ice'] and pool['stage']>=4:
-            reach=game.catalog.climate.frozen_reaches[part.reach]
+            reach=weather.waters(game,pool)[part.reach]
             typical=winter_climate.cold_normal(state, reach['freeze_region_id'], month)
             ice=pool['ice'][part.reach]
             trend=max(weather.BASE_ICE[typical],weather.BASE_ICE[pool['regions'][reach['freeze_region_id']]['cold']]
@@ -390,12 +443,12 @@ def leg_time(game, state, leg):
 def time_rank(game, state, leg):
     # These are normal-work units multiplied by the exact reciprocal speed.
     # Distinct segments must not each add a whole rounding day in the search.
-    parts=_parts_for_leg(game,leg)
+    parts=_parts_for_leg(game, leg, state)
     return sum(p.work*(300*SPEED_UNIT//medium(state,p)[0]) for p in parts)
 
 
 def leg_forecast(game, state, leg):
-    parts = _parts_for_leg(game, leg)
+    parts = _parts_for_leg(game, leg, state)
     rates = tuple(medium(state, part) for part in parts)
     if all(row[0] == SPEED_UNIT and row[1] == rules.MARCH_SUPPLY_PERCENT[p.mode]*rules.DAY_TICKS
            for p,row in zip(parts,rates)):
@@ -437,12 +490,13 @@ def route_risk(game,state,quote,days):
         return forecasts[key]
     pool=state.extension[weather.POOL]
     result=set()
-    for part in plan(game,quote):
+    for part in plan(game, quote, state):
         if part.reach not in pool['ice']:
             continue
         row=pool['ice'][part.reach]
-        reach=game.catalog.climate.frozen_reaches[part.reach]
+        reach=weather.waters(game,pool)[part.reach]
         cold=pool['regions'][reach['freeze_region_id']]['cold']
+        cold=weather.ice_cold(part.reach, state.month, cold)
         rise=max(0,weather.BASE_ICE[cold])*reach['freeze_sensitivity']
         if row['state']==3 or (row['state']>=1 and row['index']+rise*min(days,10)>=6_000):
             result.add(part.reach)
@@ -472,7 +526,7 @@ def horizon_weight(game,state,quote,days,*,position,stop):
     time=Fraction(days)
     weight=0
     region=game.catalog.climate.cities[quote['path'][-1]]['climate_region_id']
-    for part,amount in _segments(plan(game,quote),position,stop):
+    for part,amount in _segments(plan(game, quote, state),position,stop):
         speed,rate,_,_=medium(state,part)
         duration=min(time,Fraction(amount,speed*rules.DAY_TICKS)) if speed else time
         weight+=duration*rate
@@ -493,7 +547,7 @@ def checkpoint_horizon_weight(game,state,quote,days,*,position,stop):
             continue
         if beginning>=stop or days<=0:
             break
-        segments=tuple(_segments(_parts_for_leg(game,leg),max(0,position-beginning),stop-beginning))
+        segments=tuple(_segments(_parts_for_leg(game, leg, state),max(0,position-beginning),stop-beginning))
         rates=tuple(medium(state,part) for part,_ in segments)
         arrival=game.catalog.climate.cities[leg['to']]['climate_region_id']
         through,rations,_,frozen=_forecast(tuple(work for _,work in segments),rates,wait_rate(state,arrival))
@@ -532,8 +586,7 @@ def closed_at_node(state, quote, position):
     for leg in quote['routes']:
         if beginning==position:
             ice=state.extension[weather.POOL]['ice']
-            return next((r['reach_id'] for r in leg.get('river_segments',())
-                         if ice.get(r['reach_id'],{}).get('state')==3),None)
+            return next((k for k in weather.water_keys(leg) if ice.get(k,{}).get('state')==3),None)
         beginning+=leg['days']*QUANTA
     return None
 
@@ -547,7 +600,7 @@ def preview(game, state, quote, *, units=0, cargo=0, back=None):
     from .grain_units import denominator
     divisor = denominator()*rules.RATION_SCALE
     charged=lambda weight:rules.ceil_div(units*weight,divisor)
-    parts=plan(game,quote)
+    parts=plan(game, quote, state)
     pool=state.extension[weather.POOL]
     result=dict(normal_days=quote['days'], days=days, extra_days=None if days is None else days-quote['days'],
                 base_grain=charged(quote['days']*rules.RATION_SCALE),
@@ -629,7 +682,7 @@ def cargo_weights(game, state, quote, position):
             offset = position // QUANTA
             rates = rules._daily_cargo_weights(tuple(map(tuple, parts)), offset, quote['days'] - offset)
         else:
-            segments = tuple(_segments(plan(game, quote), position))
+            segments = tuple(_segments(plan(game, quote, state), position))
             rates = _cargo_rates(tuple(n for _, n in segments), tuple(medium(state, p) for p, _ in segments))
         if forecast is not None:
             forecast[key] = calm, rates
@@ -643,7 +696,7 @@ def checkpoint_cargo(game,state,quote,grain,*,position=0,remainder=0):
         start,end = end,end+leg['days']*QUANTA
         if end<=position:
             continue
-        parts = _parts_for_leg(game,leg)
+        parts = _parts_for_leg(game, leg, state)
         segments = tuple(_segments(parts,max(0,position-start)))
         rates = _cargo_rates(tuple(work for _,work in segments),tuple(medium(state,part) for part,_ in segments))
         if rates is None:
@@ -653,7 +706,7 @@ def checkpoint_cargo(game,state,quote,grain,*,position=0,remainder=0):
 
 
 def leg_cargo(game,state,leg,grain,remainder):
-    parts=_parts_for_leg(game,leg)
+    parts=_parts_for_leg(game, leg, state)
     rates=_cargo_rates(tuple(p.work for p in parts),tuple(medium(state,p) for p in parts))
     return _apply_cargo(grain,remainder,rates)
 

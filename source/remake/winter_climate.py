@@ -78,7 +78,7 @@ def options(state):
 
 
 def normalize(raw):
-    if not isinstance(raw, dict) or set(raw) - DEFAULTS.keys() or any(type(value) is not bool for value in raw.values()):
+    if not isinstance(raw, dict) or set(raw) - DEFAULTS.keys() - {'coastal_ice'} or any(type(value) is not bool for value in raw.values()):
         raise ValueError('Winter climate options')
     return DEFAULTS | raw
 

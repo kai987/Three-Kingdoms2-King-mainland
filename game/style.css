@@ -1327,9 +1327,9 @@ dialog:has([data-domestic-dialog]) .dialog-actions{position:sticky;bottom:-24px;
 .map-weather-snow{stroke:#173b58;stroke-width:2;fill:#f1f8fd}
 .map-weather-snow[data-snow-level="2"]{fill:#89cdeb}
 .map-weather-snow[data-snow-level="3"]{fill:#4999cc}
-.river-lane[data-ice-state="1"]{stroke:#e5faff;stroke-dasharray:2 6}
-.river-lane[data-ice-state="2"]{stroke:#92c5e6;stroke-dasharray:5 3;stroke-width:4}
-.river-lane[data-ice-state="3"]{stroke:#22597c;stroke-dasharray:none;stroke-width:6}
+#world-map :is(.river-lane,.coastal-lane)[data-ice-state="1"]{stroke:#e5faff;stroke-dasharray:2 6}
+#world-map :is(.river-lane,.coastal-lane)[data-ice-state="2"]{stroke:#92c5e6;stroke-dasharray:5 3;stroke-width:4}
+#world-map :is(.river-lane,.coastal-lane)[data-ice-state="3"]{stroke:#315876;stroke-dasharray:2 5;stroke-width:3}
 .city-weather{border-block-start:1px solid currentColor;margin-block:.6rem;padding-block-start:.35rem}
 
 .granary-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end}

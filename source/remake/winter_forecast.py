@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from typing import NamedTuple
 
 from . import logistics_rules as rules, winter_climate as climate, winter_travel as travel
-from . import winter_weather as weather
+from . import ice_routes, winter_weather as weather
 from .winter_forecast_normals import RIVER_NORMALS, ROAD_NORMALS
 
 FIELD = climate.FORECAST_FIELD
@@ -47,6 +47,23 @@ def _published(flags):
     return SimpleNamespace(extension={weather.POOL:{'options':dict(flags)}})
 
 
+@lru_cache(maxsize=128)
+def _water_calendar(flags, key):
+    # Beyond the visible horizon use the middle of each ten-day period
+    # under published average cold. Never read future campaign draws.
+    region, strength = ice_routes.EXTRA[key]
+    public = _published(flags)
+    calendar = [0]*36
+    index = status = 0
+    for month in (11,12,1,2,3,4,5):
+        level = weather.ice_cold(key, month, climate.cold_normal(public,region,month))
+        for day in range(30):
+            index,status = weather.ice_step(index,status,level,strength)
+            if day%10 == 4:
+                calendar[(month-1)*3+day//10] = status
+    return tuple(calendar)
+
+
 @lru_cache(maxsize=6_144)
 def _normal_rows(flags,mode,region,reach,slot):
     options = dict(flags)
@@ -60,7 +77,9 @@ def _normal_rows(flags,mode,region,reach,slot):
         counts = [0,0,0,0]
         for snow,_,weight in ROAD_NORMALS[rare][region][slot][0]:
             counts[snow]+=weight
-        return tuple((snow,0,weight) for snow,weight in enumerate(counts) if weight)
+        ice = (_water_calendar(flags,reach)[slot] if options.get('coastal_ice')
+               and reach in ice_routes.EXTRA else 0)
+        return tuple((snow,ice,weight) for snow,weight in enumerate(counts) if weight)
     exposed = climate.seasonal_exposure(_published(flags),region,slot//3+1)
     clear = SHARES-sum(row[-1] for row in exposed)
     return ((0,0,clear),)+tuple((snow,road if mode in LAND else 0,w) for snow,road,w in exposed)
@@ -115,13 +134,13 @@ def _depth_profile(flags,region,ordinal,depth,cold):
 
 
 @lru_cache(maxsize=4_096)
-def _ice_profile(flags,region,ordinal,index,status,sensitivity,cold):
+def _ice_profile(flags,region,ordinal,index,status,sensitivity,cold,reach=""):
     public = _published(flags)
     states = [status]
     for ahead in range(1,VISIBLE_DAYS):
         month = (ordinal+ahead)%360//30+1
         level = cold if ahead<3 else climate.cold_normal(public,region,month)
-        index,status = weather.ice_step(index,status,level,sensitivity)
+        index,status = weather.ice_step(index,status,weather.ice_cold(reach,month,level),sensitivity)
         states.append(status)
     return tuple(states)
 
@@ -234,12 +253,12 @@ def _project(legs,ordinal,start,flags,visible,ice,conservative,*,meals=None):
 def _route(legs,ordinal,start,options,marks,ice_marks,conservative):
     seen = {region:(_depth_profile(options,region,ordinal,depth,cold),snow)
             for region,depth,snow,cold in marks}
-    ice = {reach:_ice_profile(options,region,ordinal,index,status,sensitivity,cold)
+    ice = {reach:_ice_profile(options,region,ordinal,index,status,sensitivity,cold,reach)
            for reach,region,index,status,sensitivity,cold in ice_marks}
     return _project(legs,ordinal,start,options,seen,ice,conservative)
 
 
-def _legs(game,quote,position,stop):
+def _legs(game,quote,position,stop,state=None):
     legs=[]
     end=0
     for leg in quote['routes']:
@@ -248,7 +267,7 @@ def _legs(game,quote,position,stop):
             continue
         if stop is not None and stop<=start:
             break
-        parts=travel._parts_for_leg(game,leg)
+        parts=travel._parts_for_leg(game,leg,state)
         sections=travel._clipped_parts(parts,max(0,position-start),None if stop is None else stop-start)
         if sections:
             legs.append((sections,game.catalog.climate.cities[leg['to']]['climate_region_id']))
@@ -259,7 +278,7 @@ def _legs(game,quote,position,stop):
 def _profile(legs, ordinal, start, options, marks, ice_marks):
     seen = {region: (_depth_profile(options, region, ordinal, depth, cold), snow)
             for region, depth, snow, cold in marks}
-    ice = {reach: _ice_profile(options, region, ordinal, index, status, sensitivity, cold)
+    ice = {reach: _ice_profile(options, region, ordinal, index, status, sensitivity, cold, reach)
            for reach, region, index, status, sensitivity, cold in ice_marks}
     meals = []
     result = _project(legs, ordinal, start, options, seen, ice, True, meals=meals)
@@ -274,13 +293,13 @@ def _projection_inputs(game, state, quote, position, stop):
     if cache is not None and key in cache:
         return cache[key]
     pool = state.extension[weather.POOL]
-    legs = _legs(game, quote, position, stop)
+    legs = _legs(game, quote, position, stop, state)
     parts = {part for sections, _ in legs for part, _ in sections}
     marks = tuple((region, cell['depth'], cell['severity'], cell['cold'])
                   for region in sorted({p.region for p in parts}) for cell in (pool['regions'][region],))
     ice_marks = []
     for reach_id in sorted({p.reach for p in parts if p.reach in pool['ice']}):
-        reach = game.catalog.climate.reaches[reach_id]
+        reach = weather.waters(game, pool)[reach_id]
         cell = pool['ice'][reach_id]
         region = reach['freeze_region_id']
         ice_marks.append((reach_id, region, cell['index'], cell['state'], reach['freeze_sensitivity'],
@@ -377,6 +396,7 @@ class ClearPrices:
         if weather.movement(state):
             raise ValueError('An active weather observation requires the full forecast')
         self.game = game
+        self.state = state
         self.pool = state.extension[weather.POOL]
         self.flags = tuple(sorted(self.pool['options'].items()))
         self.ordinal = weather.ordinal((state.year, state.month, state.day)) % 360
@@ -390,11 +410,11 @@ class ClearPrices:
             slots = _clear_slots(self.flags, self.ordinal//10, mode, region, reach)
             end = slots*10 - self.ordinal%10
             if end > 0 and reach in self.pool['ice']:
-                spec = self.game.catalog.climate.reaches[reach]
+                spec = weather.waters(self.game, self.pool)[reach]
                 zone = spec['freeze_region_id']
                 water = self.pool['ice'][reach]
                 grades = _ice_profile(self.flags, zone, self.ordinal, water['index'], water['state'],
-                                      spec['freeze_sensitivity'], self.pool['regions'][zone]['cold'])
+                                      spec['freeze_sensitivity'], self.pool['regions'][zone]['cold'],reach)
                 for day, grade in enumerate(grades):
                     if grade:
                         end = min(end, day)
@@ -403,7 +423,7 @@ class ClearPrices:
         return self.limits[key]
 
     def _leg(self, leg):
-        parts = travel._parts_for_leg(self.game, leg)
+        parts = travel._parts_for_leg(self.game, leg, self.state)
         end = MAX_DAYS
         for part in parts:
             end = min(end, self._limit(part.mode, part.region, part.reach))

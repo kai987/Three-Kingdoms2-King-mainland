@@ -4,7 +4,7 @@ from contextvars import ContextVar
 from functools import lru_cache
 from hashlib import sha256
 
-from . import winter_agriculture, winter_climate, seismic_belts, world_climate
+from . import ice_routes, winter_agriculture, winter_climate, seismic_belts, world_climate
 from .climate_regions import REGIONS, WINTER_MONTHS
 from .winter_climate import DURATION, LEGACY_DEPTH as MAX_DEPTH, MELT, SNOWFALL
 
@@ -55,6 +55,36 @@ def corrected(state, flag):
     return bool(state.extension.get(POOL, {}).get('adjustments', 0) & flag)
 
 
+def waters(game, pool):
+    if pool.get('options', {}).get('coastal_ice'):
+        return game.catalog.climate.winter_waters
+    return game.catalog.climate.frozen_reaches
+
+
+def ice_cold(key, month, cold):
+    # Saline, exposed coastal water has a shorter growth season than rivers.
+    if key.startswith('coast:') and month not in (12, 1, 2):
+        return 0
+    return cold
+
+
+def initial_ice(state, pool, specs):
+    # Reconstruct pre-opening cold from public normals, without advancing
+    # the campaign, drawing random numbers or settling any agricultural day.
+    months = (11, 12, 1, 2, 3, 4)
+    history = months[:months.index(state.month)] if state.month in months else ()
+    for key,row in pool['regions'].items():
+        row['cold'] = winter_climate.cold_normal(state, key, state.month)
+    for key, spec in specs.items():
+        index = status = 0
+        for month in history:
+            normal = winter_climate.cold_normal(state, spec['freeze_region_id'], month)
+            level = ice_cold(key, month, normal)
+            for _ in range(30):
+                index, status = ice_step(index, status, level, spec['freeze_sensitivity'])
+        pool['ice'][key] = dict(index=index, state=status, changed=0)
+
+
 def initialize(game, state, requested=None, *, options=None):
     if requested is not None and (type(requested) is not int or requested not in (0, VERSION, CORRECTED, winter_climate.VERSION)):
         raise ValueError('Winter weather rules version')
@@ -74,6 +104,8 @@ def initialize(game, state, requested=None, *, options=None):
             pool['adjustments'] = adjustments
         if climate:
             pool.update(options=winter_climate.normalize({} if options is None else options), agriculture=None)
+            if pool['options'].get('coastal_ice'):
+                initial_ice(state, pool, waters(game, pool))
             for row in pool['regions'].values():
                 row.update(snow_cover_run=0, fallback_winter=0)
     else:
@@ -270,9 +302,10 @@ def advance(game, state, tick):
             for region, row in ledger['regions'].items():
                 obs('agriculture_year', dict(year=year, region=region, complete=ledger['complete_start'], **row))
     if pool['stage'] >= 4:
-        for key, reach in game.catalog.climate.frozen_reaches.items():
+        for key, reach in waters(game, pool).items():
             row = pool['ice'][key]
             cold = pool['regions'][reach['freeze_region_id']]['cold']
+            cold = ice_cold(key, month, cold)
             index, status = ice_step(row['index'], row['state'], cold, reach['freeze_sensitivity'])
             previous = row['state']
             if previous != status:
@@ -310,11 +343,21 @@ def road_weather(region):
     return max(region['severity'], 2 if region['depth'] >= 5 else int(region['depth'] > 0))
 
 
+# Static reverse lookup. Shared approaches of long voyages use the same ice
+# as the local ferrying leg, even if the itinerary itself is labelled sea.
+SEA_KEYS = {name: tuple(dict.fromkeys(k for band in spec[1:] for k, _ in band if k))
+            for name, spec in ice_routes.SEA.items()}
+
+
+def water_keys(raw):
+    return SEA_KEYS.get(raw.get('id')) or tuple(s['reach_id'] for s in raw.get('river_segments', ()))
+
+
 def blocked(state, raw):
     if stage(state) < 4:
         return False
     ice = state.extension[POOL]['ice']
-    return any(ice.get(reach['reach_id'], {}).get('state') == 3 for reach in raw.get('river_segments', ()))
+    return any(ice.get(key, {}).get('state') == 3 for key in water_keys(raw))
 
 
 _quoted_movement = ContextVar('quoted_weather_movement', default=None)
@@ -406,6 +449,8 @@ def view(game, state):
     def regional_view(key,row):
         visible={**row,'weather':NAMES[row['severity']],'road':NAMES[road_weather(row)],
                  'season_chance':winter_climate.snow_probability(state,key,state.month)}
+        if pool.get('options', {}).get('coastal_ice'):
+            visible['road_time_percent'] = TIME_PERCENT[road_weather(row)]
         if 'options' in pool:
             visible.update(depth_limit=winter_climate.snow_depth_limit(state,key),
                            agriculture=winter_agriculture.summary(state,key))
@@ -419,7 +464,7 @@ def view(game, state):
     if seismic_belts.local_climate(state):
         local['local_climate'] = world_climate.summaries(state, state.extension['road_disasters']['regional'])
     return dict(**local, stage=pool['stage'], tick=pool['tick'], as_of=date_at(game.catalog.data, pool['tick']),
-        work_per_day=winter_travel.QUANTA, reaches=game.catalog.climate.frozen_reaches, marches=armies,convoys=cargo,
+        work_per_day=winter_travel.QUANTA, reaches=waters(game,pool), marches=armies,convoys=cargo,
         seasonal=seasonal,
         cities=({key: ({**row, 'agriculture_region_id': winter_climate.CITY_AGRICULTURE[key]}
                        if key in winter_climate.CITY_AGRICULTURE else row)
@@ -451,7 +496,8 @@ def validate(game, state):
             or pool['seed'] != seed_for(state.seed) or type(pool['tick']) is not int
             or pool['tick'] != (state.turn-1)*10 or not isinstance(pool['regions'], dict)
             or set(pool['regions']) != REGIONS.keys() or not isinstance(pool['ice'], dict)
-            or set(pool['ice']) != game.catalog.climate.frozen_reaches.keys()):
+            or climate and not isinstance(pool['options'], dict)
+            or set(pool['ice']) != waters(game,pool).keys()):
         raise ValueError('Winter weather state')
     tick = pool['tick']
     regional_fields = {'severity','began','ends','depth','cold','winter','snow_seen'}

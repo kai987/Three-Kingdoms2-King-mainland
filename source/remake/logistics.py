@@ -633,8 +633,8 @@ def escort_defence(game, state, source, ids, *, allocation=None, threatened=None
 def safe_capacity_route(game, state, quote):
     if transport_capacity.enabled(state) and not winter_travel.ice_free_window(game, state):
         ice = state.extension.get(winter_weather.POOL, {}).get('ice', {})
-        return not any(ice.get(part['reach_id'], {}).get('state') == 3
-                       for leg in quote['routes'] for part in leg.get('river_segments', ()))
+        return not any(ice.get(key, {}).get('state') == 3
+                       for leg in quote['routes'] for key in winter_weather.water_keys(leg))
     return True
 
 

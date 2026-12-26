@@ -44,6 +44,7 @@
   ['jiangling',{x:1066,y:586,zoom:24}],
   ['mobei',{x:848,y:42,zoom:24}],
   ['ganges',{x:353,y:719,zoom:24}],
+  ['liaobay',{x:1301,y:283,zoom:22}],
   ['patna',{x:344.5,y:730,zoom:24}],
   ['bengal',{x:440,y:839,zoom:11}],
   ['irrawaddy',{x:613,y:1015,zoom:14}],
@@ -219,7 +220,7 @@
      const [kind,ps]=data.paths[key],sea=kind==='sea'||kind==='explore';
      const found=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
      const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
-     lanes.set(key,'<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" '+attr+
+     lanes.set(key,'<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
       (found?' data-discovered-route="'+v.id+'"':'')+(r.one_way?' marker-end="url(#oneway-river-arrow)"':'')+' d="'+line(rev?reverse(ps):ps)+'"/>');
     }
    }
@@ -316,5 +317,5 @@
    }
   });
  }
- root.GameGIS={register,sample:focus?'mainland208-10':null};
+ root.GameGIS={register,sample:landmark==='liaobay'?'mainland184-02':focus?'mainland208-10':null};
 })(globalThis);

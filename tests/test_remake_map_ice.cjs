@@ -1,0 +1,38 @@
+'use strict';
+const assert=require('node:assert/strict');
+require('../game/map-gis-data.js');
+require('../game/map-ice-surfaces.js');
+require('../game/map-ice.js');
+const {paintShipping}=require('../game/map-landscape.js');
+const traces=Object.entries(GameIceSurfaces);
+const lanes=traces.map(([name,[reach,shape]],i)=>{
+ assert(GameGISData.paths[name]);
+ if(reach!=='canal:xin')assert.match(shape,/^M[\d .LZM]+Z$/);
+ return {dataset:{waterSection:name},classList:{contains:()=>reach.startsWith('coast:')},
+  getAttribute:()=> 'M0 0L20 10',getTotalLength:()=>45,getPointAtLength:n=>({x:50*i+n,y:60})};
+});
+const ships={firstChild:true};
+let writes=0;
+const iceField={set innerHTML(html){this.data=html;writes++;}};
+const svg={querySelectorAll:()=>lanes,querySelector:s=>s==='#map-ice-field'?iceField:ships};
+globalThis.GameMapLandscape={paintShipping};
+const ice=Object.fromEntries(traces.map(([, [name]])=>[name,{state:3}]));
+assert.equal(traces.length,34);
+assert(GameMapIce.coastal.get('liaoxi').has('coast:liao'));
+assert(!GameMapIce.coastal.get('nanhai').size);
+GameMapIce.draw(svg,{ice});
+assert.equal(writes,1);
+assert.equal((iceField.data.match(/data-ice-reach=/g)||[]).length,traces.length);
+assert(!ships.innerHTML.includes('data-vessel='));
+GameMapIce.draw(svg,{ice});
+assert.equal(writes,1);
+ice['coast:liao'].state=2;
+GameMapIce.draw(svg,{ice});
+assert.equal(writes,2);
+assert(ships.innerHTML.includes('data-shipping-section="sea425:1057,141:north"'));
+assert(!ships.innerHTML.includes('data-shipping-section="1175,82:1198,83"'));
+GameMapIce.draw(svg,{ice:{}});
+assert.equal(iceField.data,'');
+assert(lanes.every(l=>!l.dataset.iceState));
+assert.equal((ships.innerHTML.match(/data-vessel=/g)||[]).length,traces.length);
+console.log('Ice surfaces, ships, shared geography, redraw count and thaw verified',traces.length);

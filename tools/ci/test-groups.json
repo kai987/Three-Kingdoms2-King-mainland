@@ -1510,6 +1510,26 @@
         "save"
       ]
     },
+    "tests/test_remake_coastal_ice.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_world_climate.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
     "tests/test_remake_winter_weather.py": {
       "tier": "related",
       "groups": [

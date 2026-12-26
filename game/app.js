@@ -773,7 +773,7 @@ function openRoadSafety(){
 function newCampaignRules(fullWorld=false){
  return {
   public_granary_version:1,disaster_rules_version:fullWorld?20:19,
-  weather_rules_version:23,weather_forecast_version:231,weather_options:{exceptional_cold_wave:true},
+  weather_rules_version:23,weather_forecast_version:231,weather_options:{exceptional_cold_wave:true,coastal_ice:true},
   ai_logistics_strategy_version:212,army_ration_budget_rules_version:306,
   node_refill_rules_version:3062,node_wait_rules_version:307,
   route_safety_rules_version:3053,route_safety_mode:'full',transport_emergency_rules_version:222,
@@ -1972,7 +1972,7 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-map-month="${date.month}" ${rim?'data-rim="510"':''} ${survey?'data-gis="426"':''} data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${survey?'':globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${chart?.delta?.ground()||''}${canalWater}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${survey?.lines||''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${rim?.layer(locationText,activeIds.has('purusa'))||''}${castles}${survey?.icons||''}${docks?.icons()||''}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-map-month="${date.month}" ${rim?'data-rim="510"':''} ${survey?'data-gis="426"':''} data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${survey?'':globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${chart?.delta?.ground()||''}${canalWater}${!preview&&view.catalog.weather?'<g id="map-ice-field" aria-hidden="true" pointer-events="none"></g>':''}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${survey?.lines||''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${rim?.layer(locationText,activeIds.has('purusa'))||''}${castles}${survey?.icons||''}${docks?.icons()||''}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  ${landscape&&!mapAction?`<div class="season-tablet" data-season-month="${date.month}">${date.year}年 ${date.month}月 <b>${landscape.seasonName(date.month)}</b></div>`:''}
  ${!mapAction&&extent?extent.controls(locationText):''}
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
@@ -1988,7 +1988,7 @@ function renderMap(){
   <span class="map-key sea">${battleText('海路','海路')}</span>${epicentres.notes}${roadLayers.notes}
  </div>
  ${!preview&&view.catalog.weather?`<div class="map-weather-control"><button id="map-weather" type="button" aria-pressed="false">${battleText('天氣','天候')}</button></div>`:''}
- ${!preview&&view.catalog.weather?`<div id="map-weather-key" hidden>${battleText('高山雪線為季節示意，圓點表示實際降雪及積雪 · 水路由淺至深為浮冰、部分封凍、完全冰封','山の雪線は季節の目安。実際の降雪・積雪は円で表示。水路は淡い順に流氷、一部結氷、全面結氷。')}</div>`:''}
+ ${!preview&&view.catalog.weather?`<div id="map-weather-key" hidden>${battleText('圓點表示降雪和積雪。冰區航速　浮冰 75% · 部分封凍 50% · 冰封停航','丸印は降雪と積雪。氷域の航速　流氷 75%・一部結氷 50%・全面結氷は運休')}</div>`:''}
  <div class="map-zoom-controls" role="group" aria-label="${zoomLabel}"><button id="map-zoom-out" aria-label="缩小地图" title="缩小地图">−</button><output id="map-zoom" aria-label="${zoomLabel}">100%</output><button id="map-zoom-in" aria-label="放大地图" title="放大地图">＋</button></div>
  <p id="map-gesture-help" class="visually-hidden">${locationText('拖曳地圖，用滾輪或雙指縮放至 24 倍。點選近景放大至選定城池。','ドラッグで移動、ホイールまたはピンチで最大24倍に拡大。近景で選択した都市を拡大。')}</p>
  <div class="map-bottom-bar">${toolbar}<time id="map-date" data-season="${landscape?.seasonName(date.month)||''}" datetime="${GameCalendar.iso(date)}" aria-label="${GameCalendar.text(date)}">${date.year}年<span>${date.month}月${GameCalendar.period(date.day)}</span></time></div>
@@ -2234,11 +2234,8 @@ function updateMapWeather(environment){
    const level=Math.max(severity,depth>=5?2:1);
    return `<circle cx="${x+15}" cy="${y-11}" r="${5+level}" class="map-weather-snow" data-snow-level="${level}"/>`;
   }).join(''):'';
-  for(const path of $('#world-map').querySelectorAll('[data-river-reach]')){
-   const ice=weatherLayerVisible?weather.ice[path.dataset.riverReach]?.state:0;
-   if(ice)path.dataset.iceState=String(ice);else delete path.dataset.iceState;
-  }
  };
+ globalThis.GameMapIce?.draw($('#world-map'),weather);
  button.onclick=()=>{weatherLayerVisible=!weatherLayerVisible;paint();};
  paint();
 }
@@ -2272,6 +2269,9 @@ function cityWeatherHtml(id){
    if(ice)grouped.set(part.reach_id,ice);
   }
  }
+ for(const key of globalThis.GameMapIce?.coastal.get(id)||[]){
+  if(weather.ice[key])grouped.set(key,weather.ice[key]);
+ }
  const climate=local?cityClimateHtml(local,date[1]):'';
  const [readingTC,readingJA]=local?['道路區域觀測','街道の広域観測']:[tc,ja];
  return `<div class="small city-weather" data-city-weather>${climate}
@@ -2281,6 +2281,7 @@ function cityWeatherHtml(id){
   `${readingJA}・${names[1]}・積雪指数 ${row.depth}/${limit}・寒さ ${row.cold}/3・${date[1]}月${date[2]}日観測`)}</p>
   <p>${battleText(`道路 ${WINTER_SNOW_NAMES[['clear','light_snow','heavy_snow','blizzard'].indexOf(row.road)][0]} · 本月每旬降雪機率 ${row.season_chance}%`,
    `道路 ${WINTER_SNOW_NAMES[['clear','light_snow','heavy_snow','blizzard'].indexOf(row.road)][1]}・今月の降雪確率は1旬あたり ${row.season_chance}%`)}</p>
+  ${row.road_time_percent?`<p data-road-time>${battleText(`本區陸路行軍與運輸用時為平日的 ${row.road_time_percent}%`,`この地域の陸路の行軍・輸送時間は平常の ${row.road_time_percent}%`)}</p>`:''}
   ${snowCover!==undefined?`<p>${battleText(`連續積雪 ${snowCover} 日`,`積雪継続 ${snowCover} 日`)}</p>`:''}
   ${row.snowpack_risk!==undefined?`<p data-snowpack-outlook>${battleText(
    `10 日後預估道路雪況風險 ${Math.round(row.snowpack_risk/100)}%`,
@@ -2302,8 +2303,8 @@ function cityWeatherHtml(id){
     `通常の月間生産 ${production.regular.toLocaleString()}・気候補正後 ${production.adjusted.toLocaleString()}`)}</p>
   </details>`:''}
   ${[...grouped].map(([reach,ice])=>`<p data-city-river-ice="${escapeHtml(reach)}">${battleText(
-   `${WINTER_ICE_NAMES[ice.state][0]} · 河段航速 ${ice.speed_percent}%`,
-   `${WINTER_ICE_NAMES[ice.state][1]}・区間の航速 ${ice.speed_percent}%`)}</p>`).join('')}
+   `${WINTER_ICE_NAMES[ice.state][0]} · ${reach.startsWith('coast:')?'近海':'河段'}航速 ${ice.speed_percent}%`,
+   `${WINTER_ICE_NAMES[ice.state][1]}・${reach.startsWith('coast:')?'沿岸':'区間'}の航速 ${ice.speed_percent}%`)}</p>`).join('')}
   ${seasonal?`<p data-city-winter-logistics>${battleText(
    `未來九旬 · 平時缺口 ${seasonal.baseline} · 冬季缺口 ${seasonal.winter} · ${seasonal.extra?`需額外備糧 ${seasonal.extra}`:'現有供應可覆蓋冬季增量'}`,
    `今後9旬・平時の不足 ${seasonal.baseline}・冬季の不足 ${seasonal.winter}・${seasonal.extra?`追加備蓄 ${seasonal.extra} が必要`:'冬季の追加分は確保済み'}`)}</p>

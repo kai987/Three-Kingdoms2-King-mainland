@@ -125,7 +125,7 @@ class TravelCampaign:
             routes + [row for row in self.catalog.data.get('exploration_routes', []) if row['id'] in discovered],
             state.cities, year, state.month, blocked=blocked)
         if frozen:
-            active=[r for r in active if not any(p['reach_id'] in frozen for p in r.get('river_segments',()))]
+            active = [r for r in active if r['mode']=='land' or frozen.isdisjoint(winter_weather.water_keys(r))]
         if cache is not None:
             cache[key] = active
         return active

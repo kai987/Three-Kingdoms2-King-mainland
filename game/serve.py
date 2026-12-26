@@ -1097,6 +1097,8 @@ def main():
               '/map-rim-districts.js': ('map-rim-districts.js', 'text/javascript; charset=utf-8'),
               '/map-rim-data.js': ('map-rim-data.js', 'text/javascript; charset=utf-8'),
               '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
+              '/map-ice-surfaces.js': ('map-ice-surfaces.js', 'text/javascript; charset=utf-8'),
+              '/map-ice.js': ('map-ice.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),
               '/map-gis-data.js': ('map-gis-data.js', 'text/javascript; charset=utf-8'),
               '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),
