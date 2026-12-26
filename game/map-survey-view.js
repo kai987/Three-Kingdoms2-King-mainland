@@ -102,9 +102,23 @@
  // The signed survey arc is the unit of reuse. Keep the original polyline
  // for input. Only its visible stroke and the two adjoining fills use cubics.
  const pathsByArc=new WeakMap();
- function arcPaths(coords,controls){
+ // Vertex intervals use the original direction, independent of which city
+ // was visited first. Keep the closed path intact for fills and picking.
+ function splitInk(line,runs){
+  let cursor=0,land='';
+  const water=[];
+  const part=(i,j)=>'M'+line.slice(i,j+1).join('L');
+  for(const [first,last,keys] of runs){
+   if(cursor<first)land+=part(cursor,first);
+   water.push({keys,d:part(first,last)});
+   cursor=last;
+  }
+  if(cursor<line.length-1)land+=part(cursor,line.length-1);
+  return {land,water};
+ }
+ function arcPaths(coords,controls,runs){
   const known=pathsByArc.get(coords);
-  if(known&&known.controls===controls)return known;
+  if(known&&known.controls===controls&&known.runs===runs)return known;
   function pair(v,i,scale){return v[i]/scale+' '+v[i+1]/scale;}
   const line=[];
   for(let i=0;i<coords.length;i+=2)line.push(pair(coords,i,32));
@@ -117,9 +131,9 @@
    const hit='L'+line.slice(1).join('L');
    return {start:'M'+line[0],hit,draw:knots.length?'C'+knots.slice(1).join(' '):hit};
   }
-  const forward=side();
+  const forward=side(),ink=runs?splitInk(line,runs):null;
   line.reverse();knots.reverse();
-  const entry={controls,forward,backward:side()};
+  const entry={controls,runs,ink,forward,backward:side()};
   pathsByArc.set(coords,entry);
   return entry;
  }
@@ -140,7 +154,7 @@
      const key=Math.abs(ref);
      let arc=sides.get(key);
      if(!arc){
-      arc={a:i,b:ids.length,paths:arcPaths(data.arcs[key-1],curves?.[key])};
+      arc={a:i,b:ids.length,paths:arcPaths(data.arcs[key-1],curves?.[key],data.shoreEdition?.riverStrokes?.[key])};
       sides.set(key,arc);
      }else arc.b=i;
      const side=ref<0?arc.paths.backward:arc.paths.forward;
@@ -153,8 +167,8 @@
    areas.set(id,area);
    for(const [a,b] of runs)zones.fill(i+1,a,b);
   });
-  for(const {a,b,paths:{forward}} of sides.values()){
-   (b===ids.length?outer:edges).push({a,b,d:forward.start+forward.draw});
+  for(const {a,b,paths:{forward,ink}} of sides.values()){
+   (b===ids.length?outer:edges).push({a,b,d:forward.start+forward.draw,ink});
   }
   return {areas,grid,zones,paths,edges,outer,hitPaths:curves?hitPaths:undefined};
  }

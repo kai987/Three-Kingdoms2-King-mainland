@@ -642,7 +642,7 @@ body[data-map-screen] #inspector.setup-menu #court-choose{display:none}
 #world-map:has(#district-layer):not([data-districts]){
  & .selectable-realm{pointer-events:visiblePainted;cursor:pointer}
  &.dragging .selectable-realm{cursor:grabbing}
- & #realm-areas .realm-tints .selected-realm{
+ & #realm-areas .realm-tints :is(.selected-realm,.selected-realm+.realm-bank){
   stroke:#ffeb96;stroke-opacity:1;stroke-width:2.4;filter:brightness(1.45) saturate(1.3)
  }
  & #realm-marks .realm-title.selected-realm{
@@ -886,7 +886,7 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
  #stage:has(#district-layer) #world-map:not([data-districts]) .realm-title{
   stroke:#21190e;stroke-width:.08em;transform-box:fill-box;transform-origin:center;transform:scale(1.3)
  }
- #stage:has(#district-layer):not([data-network=true]) #world-map:not([data-districts]) .realm-tints [data-territory]{stroke-opacity:.28}
+ #stage:has(#district-layer):not([data-network=true]) #world-map:not([data-districts]) .realm-tints :is([data-territory],.realm-bank){stroke-opacity:.28}
 }
 @media(min-width:1440px) and (min-height:900px){
  body:not([data-map-screen]) #inspector.setup-menu .setup-content{padding:4px 8px 9px}
@@ -1413,11 +1413,11 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 }
 #stage:has(#district-layer) #world-map:not([data-districts]) #realm-areas .realm-tints{
  opacity:.46;filter:saturate(.82);
- & [data-territory]{stroke:#ffdd9a;stroke-opacity:.55}
- & .selected-realm{filter:none;stroke:#ffe199;stroke-opacity:.9;stroke-width:1.15}
+ & :is([data-territory],.realm-bank){stroke:#ffdd9a;stroke-opacity:.55}
+ & :is(.selected-realm,.selected-realm+.realm-bank){filter:none;stroke:#ffe199;stroke-opacity:.9;stroke-width:1.15}
 }
 #stage:has(#district-layer):not([data-network=true]) #world-map[data-range=atlas]:not([data-districts]){
- & #realm-areas .realm-tints [data-territory]{stroke:#ffdf99;stroke-opacity:.8}
+ & #realm-areas .realm-tints :is([data-territory],.realm-bank){stroke:#ffdf99;stroke-opacity:.8}
  & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.21)}
  & :is(.road-underlay,.road-line,[id=bridge-layer]){opacity:.09}
  &:not([data-gis]) .fort-pivot{transform:scale(.86)}
@@ -1481,12 +1481,12 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & [data-road-tier=trunk] .road-line{stroke:#dbb87f;stroke-width:2.8;opacity:.9}
 }
 #stage:is([data-topic=realm],:has(#district-layer)):not([data-network=true]) #world-map[data-range=local]:not([data-districts]){
- & #realm-areas .realm-tints [data-territory]{stroke-opacity:.48}
- & #realm-areas .realm-tints .selected-realm{stroke-opacity:1}
+ & #realm-areas .realm-tints :is([data-territory],.realm-bank){stroke-opacity:.48}
+ & #realm-areas .realm-tints :is(.selected-realm,.selected-realm+.realm-bank){stroke-opacity:1}
  & #realm-areas :is(.realm-halo,.province-borders),& .realm-title{display:none}
  & #realm-areas .realm-case{stroke:#3a2818;stroke-width:2.8;opacity:.86}
  & #realm-areas .realm-rim{stroke:#ffe1a0;stroke-dasharray:none;opacity:.94;stroke-width:1.3}
- &[data-no-realm-colour] #realm-areas :is(.realm-rim,.realm-case){display:none}
+ &[data-no-realm-colour] #realm-areas :is(.realm-rim,.realm-case,.realm-river){display:none}
  & #merchant-shipping{display:inline}
  & [data-river-bridge]>path:first-child{stroke:#472c18;stroke-width:1.18}
  & [data-river-bridge]>path:last-child{stroke:#c6a16b;stroke-width:.82;stroke-dasharray:.3 .06}

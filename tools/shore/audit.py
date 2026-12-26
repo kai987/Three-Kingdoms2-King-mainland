@@ -9,6 +9,7 @@ from zipfile import ZipFile
 import numpy as np
 from shapely import LineString, Point
 from shapely.ops import substring
+from ink import river_strokes
 from terrain import read, OUT
 
 
@@ -38,6 +39,7 @@ def bundle(target):
 def audit():
     atlas, data, edition = map(read,('survey','gis-data','shores'))
     service = edition.pop('service')
+    assert edition.pop('riverStrokes')==river_strokes(edition)
     assert edition==json.loads((OUT/'interfaces.json').read_text())
     assert service==json.loads((OUT/'passage.json').read_text())
     assert edition['base']==len(atlas['arcs'])

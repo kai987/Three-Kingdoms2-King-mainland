@@ -41,21 +41,27 @@ const colours=['#c78356','#9c8734','#896abb','#62a952','#689dd2','#b67694'];
 function draw(){
  const epoch=$('epoch').value,row=ShoreOwners[epoch],ids=Object.keys(row),owners=Object.values(row);
  const mesh=GameSurveyView.districts(GameMapSurvey,epoch,ids,$('raw').checked?null:GameBorderCurves);
- const {frontier,internal}=GameMapRealms.outlines(mesh,owners);
- const palette=new Map([...new Set(owners)].map((id,i)=>[id,colours[i%colours.length]]));
- const contents=mesh.paths.map((d,i)=>{
-  const fill=$('realm').checked&&owners[i]!=='neutral'?palette.get(owners[i]):'none';
-  return '<path fill="'+fill+'" fill-rule="evenodd" fill-opacity=".30" stroke="'+($('districts').checked?'#f0d4a088':'none')+'" d="'+d+'"><title>'+ids[i]+' · '+owners[i]+'</title></path>';
- });
- if($('realm').checked)contents.push('<path fill="none" stroke="#211c18" stroke-width="4" d="'+internal+frontier+'"/><path fill="none" stroke="#ffda85" stroke-width="2.2" d="'+internal+frontier+'"/>');
+ const active=new Set(),lanes=[];
  if($('route').checked){
   const seen=new Set();
   for(const [k,[kind,points,unlock]] of Object.entries(data.paths)){
    if(unlock||kind==='explore')continue;
    for(const [mode,ps] of GameSurveyView.visibleReaches(seen,k,kind,points)){
-    contents.push('<path d="'+path(ps)+'" fill="none" stroke="#81efff" stroke-width="1.8" stroke-dasharray="'+(mode==='river'?'1 5':'7 7')+'"/>');
+    if(mode==='river')active.add(k);
+    lanes.push('<path d="'+path(ps)+'" fill="none" stroke="#81efff" stroke-width="1.8" stroke-dasharray="'+(mode==='river'?'1.2 3.4':'7 7')+'"/>');
    }
   }
+ }
+ const {solid,river,cities}=GameMapRealms.realmStrokes(mesh,owners,active);
+ const palette=new Map([...new Set(owners)].map((id,i)=>[id,colours[i%colours.length]]));
+ const contents=mesh.paths.map((d,i)=>{
+  const fill=$('realm').checked&&owners[i]!=='neutral'?palette.get(owners[i]):'none';
+  const outline=$('districts').checked?'<path fill="none" stroke="#f0d4a088" d="'+(cities.get(i)??d)+'"/>':'';
+  return '<path fill="'+fill+'" fill-rule="evenodd" fill-opacity=".30" d="'+d+'"><title>'+ids[i]+' · '+owners[i]+'</title></path>'+outline;
+ });
+ if($('realm').checked)contents.push('<path fill="none" stroke="#211c18" stroke-width="4" d="'+solid+'"/><path fill="none" stroke="#ffda85" stroke-width="2.2" d="'+solid+'"/><path fill="none" stroke="#ffda85" stroke-width="1.8" stroke-dasharray="1.2 3.4" d="'+river+'"/>');
+ if($('route').checked){
+  contents.push(...lanes);
   for(const port of [GameShores.service,GameZhouhu]){
    const [x,y]=port.pier[0];
    contents.push('<path stroke="#ffdf97" stroke-width="2" fill="none" d="'+path(port.access[2][0][1])+'"/><circle r=".45" cx="'+x+'" cy="'+y+'" fill="#fff1c3"/>');
