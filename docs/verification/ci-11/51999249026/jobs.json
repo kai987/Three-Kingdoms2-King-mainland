@@ -1,0 +1,996 @@
+{
+  "id": 51999249026,
+  "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51999249026",
+  "event": "workflow_dispatch",
+  "head_sha": "958ce13814ebdbb0733b359eb0db2cf58b2aaf0b",
+  "run_attempt": 1,
+  "created_at": "2026-12-26T19:46:09Z",
+  "updated_at": "2026-12-26T20:16:07Z",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 160775333412,
+      "name": "verify / scope",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:46:11Z",
+      "started_at": "2026-12-26T19:46:17Z",
+      "completed_at": "2026-12-26T19:46:33Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:46:19Z",
+          "completed_at": "2026-12-26T19:46:22Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775473286,
+      "name": "verify / resupply-ui",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:46:33Z",
+      "started_at": "2026-12-26T19:47:12Z",
+      "completed_at": "2026-12-26T19:51:49Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:47:13Z",
+          "completed_at": "2026-12-26T19:50:03Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775473313,
+      "name": "verify / web-build",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:46:33Z",
+      "started_at": "2026-12-26T19:47:19Z",
+      "completed_at": "2026-12-26T19:51:24Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:47:20Z",
+          "completed_at": "2026-12-26T19:49:39Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775473354,
+      "name": "verify / native-rules",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:46:33Z",
+      "started_at": "2026-12-26T19:46:43Z",
+      "completed_at": "2026-12-26T19:47:57Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:46:46Z",
+          "completed_at": "2026-12-26T19:46:51Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775473359,
+      "name": "verify / source-and-browser",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:46:33Z",
+      "started_at": "2026-12-26T19:46:52Z",
+      "completed_at": "2026-12-26T19:55:26Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:46:55Z",
+          "completed_at": "2026-12-26T19:49:03Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775475172,
+      "name": "verify / docs-check",
+      "conclusion": "skipped",
+      "created_at": "2026-12-26T19:46:34Z",
+      "started_at": "2026-12-26T19:46:34Z",
+      "completed_at": "2026-12-26T19:46:33Z",
+      "steps": []
+    },
+    {
+      "id": 160775475341,
+      "name": "verify / offline-evidence",
+      "conclusion": "skipped",
+      "created_at": "2026-12-26T19:46:34Z",
+      "started_at": "2026-12-26T19:46:34Z",
+      "completed_at": "2026-12-26T19:46:33Z",
+      "steps": []
+    },
+    {
+      "id": 160775991890,
+      "name": "verify / campaign-soak-replay (early, 2026, both)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:48:04Z",
+      "completed_at": "2026-12-26T19:51:13Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:48:05Z",
+          "completed_at": "2026-12-26T19:48:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:48:10Z",
+          "completed_at": "2026-12-26T19:48:10Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991891,
+      "name": "verify / campaign-soak-replay (early, 3, both)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:48:07Z",
+      "completed_at": "2026-12-26T19:50:28Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:48:09Z",
+          "completed_at": "2026-12-26T19:48:13Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:48:14Z",
+          "completed_at": "2026-12-26T19:48:14Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991913,
+      "name": "verify / campaign-soak-replay (middle, 2026, python)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:50:56Z",
+      "completed_at": "2026-12-26T19:54:01Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:50:59Z",
+          "completed_at": "2026-12-26T19:51:04Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:04Z",
+          "completed_at": "2026-12-26T19:51:05Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991931,
+      "name": "verify / campaign-soak-replay (middle, 3, rust)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:50:35Z",
+      "completed_at": "2026-12-26T19:54:20Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:50:37Z",
+          "completed_at": "2026-12-26T19:51:06Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:07Z",
+          "completed_at": "2026-12-26T19:51:08Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991932,
+      "name": "verify / campaign-soak-replay (late, 3, both)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:54:26Z",
+      "completed_at": "2026-12-26T19:56:55Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:54:29Z",
+          "completed_at": "2026-12-26T19:54:34Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:54:34Z",
+          "completed_at": "2026-12-26T19:54:35Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991940,
+      "name": "verify / campaign-rules (rust, 5)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:56:13Z",
+      "completed_at": "2026-12-26T20:02:56Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:56:14Z",
+          "completed_at": "2026-12-26T19:57:45Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:57:49Z",
+          "completed_at": "2026-12-26T19:57:49Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 5/6",
+          "started_at": "2026-12-26T19:57:50Z",
+          "completed_at": "2026-12-26T20:02:54Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991944,
+      "name": "verify / campaign-rules (python, 1)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:48:17Z",
+      "completed_at": "2026-12-26T19:57:12Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:48:19Z",
+          "completed_at": "2026-12-26T19:49:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:49:32Z",
+          "completed_at": "2026-12-26T19:49:33Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 1/6",
+          "started_at": "2026-12-26T19:49:33Z",
+          "completed_at": "2026-12-26T19:57:09Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991946,
+      "name": "verify / campaign-soak-replay (late, 2026, both)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:54:26Z",
+      "completed_at": "2026-12-26T19:55:30Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:54:27Z",
+          "completed_at": "2026-12-26T19:54:31Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:54:31Z",
+          "completed_at": "2026-12-26T19:54:32Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991951,
+      "name": "verify / campaign-soak-replay (middle, 3, python)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:48:04Z",
+      "completed_at": "2026-12-26T19:50:50Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:48:06Z",
+          "completed_at": "2026-12-26T19:48:10Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:48:10Z",
+          "completed_at": "2026-12-26T19:48:11Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991961,
+      "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:51:30Z",
+      "completed_at": "2026-12-26T19:54:06Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:51:32Z",
+          "completed_at": "2026-12-26T19:51:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:37Z",
+          "completed_at": "2026-12-26T19:51:39Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991969,
+      "name": "verify / campaign-rules (python, 6)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:58:26Z",
+      "completed_at": "2026-12-26T20:02:16Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:58:28Z",
+          "completed_at": "2026-12-26T19:59:39Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:59:42Z",
+          "completed_at": "2026-12-26T19:59:43Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 6/6",
+          "started_at": "2026-12-26T19:59:43Z",
+          "completed_at": "2026-12-26T20:02:13Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991979,
+      "name": "verify / campaign-rules (rust, 4)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:49:59Z",
+      "completed_at": "2026-12-26T19:58:20Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:50:02Z",
+          "completed_at": "2026-12-26T19:50:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:50:28Z",
+          "completed_at": "2026-12-26T19:50:29Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 4/6",
+          "started_at": "2026-12-26T19:50:29Z",
+          "completed_at": "2026-12-26T19:58:18Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991990,
+      "name": "verify / campaign-rules (rust, 3)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:50:22Z",
+      "completed_at": "2026-12-26T20:00:37Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:50:24Z",
+          "completed_at": "2026-12-26T19:51:40Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:44Z",
+          "completed_at": "2026-12-26T19:51:44Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 3/6",
+          "started_at": "2026-12-26T19:51:44Z",
+          "completed_at": "2026-12-26T20:00:34Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775991991,
+      "name": "verify / campaign-rules (python, 5)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:57:18Z",
+      "completed_at": "2026-12-26T20:02:23Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:57:19Z",
+          "completed_at": "2026-12-26T19:58:41Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:58:43Z",
+          "completed_at": "2026-12-26T19:58:44Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 5/6",
+          "started_at": "2026-12-26T19:58:44Z",
+          "completed_at": "2026-12-26T20:02:19Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775992000,
+      "name": "verify / campaign-rules (rust, 6)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:58:02Z",
+      "completed_at": "2026-12-26T20:03:58Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:58:04Z",
+          "completed_at": "2026-12-26T20:00:15Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T20:00:20Z",
+          "completed_at": "2026-12-26T20:00:21Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 6/6",
+          "started_at": "2026-12-26T20:00:21Z",
+          "completed_at": "2026-12-26T20:03:54Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775992008,
+      "name": "verify / campaign-rules (python, 4)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:56:12Z",
+      "completed_at": "2026-12-26T20:03:42Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:56:14Z",
+          "completed_at": "2026-12-26T19:57:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:57:51Z",
+          "completed_at": "2026-12-26T19:57:52Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 4/6",
+          "started_at": "2026-12-26T19:57:52Z",
+          "completed_at": "2026-12-26T20:03:40Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775992014,
+      "name": "verify / campaign-rules (python, 3)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:48:45Z",
+      "completed_at": "2026-12-26T19:56:07Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:48:48Z",
+          "completed_at": "2026-12-26T19:50:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:50:25Z",
+          "completed_at": "2026-12-26T19:50:26Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 3/6",
+          "started_at": "2026-12-26T19:50:26Z",
+          "completed_at": "2026-12-26T19:56:02Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775992021,
+      "name": "verify / campaign-rules (python, 2)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:50:12Z",
+      "completed_at": "2026-12-26T19:56:07Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:50:14Z",
+          "completed_at": "2026-12-26T19:50:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:50:55Z",
+          "completed_at": "2026-12-26T19:50:57Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with python marching, shard 2/6",
+          "started_at": "2026-12-26T19:50:57Z",
+          "completed_at": "2026-12-26T19:56:02Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775992022,
+      "name": "verify / campaign-rules (rust, 1)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:48:11Z",
+      "completed_at": "2026-12-26T20:01:07Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:48:13Z",
+          "completed_at": "2026-12-26T19:49:22Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:49:25Z",
+          "completed_at": "2026-12-26T19:49:25Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 1/6",
+          "started_at": "2026-12-26T19:49:25Z",
+          "completed_at": "2026-12-26T20:01:04Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775992032,
+      "name": "verify / campaign-rules (rust, 2)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:49:46Z",
+      "completed_at": "2026-12-26T19:57:57Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:49:49Z",
+          "completed_at": "2026-12-26T19:51:16Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:23Z",
+          "completed_at": "2026-12-26T19:51:25Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Campaign behavior with rust marching, shard 2/6",
+          "started_at": "2026-12-26T19:51:25Z",
+          "completed_at": "2026-12-26T19:57:51Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160775993981,
+      "name": "verify / sample-rules",
+      "conclusion": "skipped",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:47:57Z",
+      "completed_at": "2026-12-26T19:47:57Z",
+      "steps": []
+    },
+    {
+      "id": 160775994236,
+      "name": "verify / scoped-tests",
+      "conclusion": "skipped",
+      "created_at": "2026-12-26T19:47:57Z",
+      "started_at": "2026-12-26T19:47:57Z",
+      "completed_at": "2026-12-26T19:47:57Z",
+      "steps": []
+    },
+    {
+      "id": 160777281122,
+      "name": "verify / wasm-parity",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:51:29Z",
+      "completed_at": "2026-12-26T19:55:17Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:51:31Z",
+          "completed_at": "2026-12-26T19:51:33Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:35Z",
+          "completed_at": "2026-12-26T19:52:22Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160777281207,
+      "name": "verify / browser-ui (touch-chromium, 1)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:51:44Z",
+      "completed_at": "2026-12-26T20:07:59Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:51:48Z",
+          "completed_at": "2026-12-26T19:51:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:52:08Z",
+          "completed_at": "2026-12-26T19:52:09Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:52:09Z",
+          "completed_at": "2026-12-26T19:54:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2026-12-26T19:54:54Z",
+          "completed_at": "2026-12-26T20:07:44Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160777281234,
+      "name": "verify / browser-ui (touch-chromium, 3)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:51:31Z",
+      "completed_at": "2026-12-26T20:12:54Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:51:33Z",
+          "completed_at": "2026-12-26T19:51:38Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:47Z",
+          "completed_at": "2026-12-26T19:51:48Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:48Z",
+          "completed_at": "2026-12-26T19:53:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2026-12-26T19:53:39Z",
+          "completed_at": "2026-12-26T20:12:37Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160777281235,
+      "name": "verify / browser-ui (desktop-chromium, 1)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:54:08Z",
+      "completed_at": "2026-12-26T20:15:48Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:54:10Z",
+          "completed_at": "2026-12-26T19:54:16Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:54:23Z",
+          "completed_at": "2026-12-26T19:54:24Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:54:24Z",
+          "completed_at": "2026-12-26T19:55:51Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2026-12-26T19:55:54Z",
+          "completed_at": "2026-12-26T20:15:39Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160777281258,
+      "name": "verify / browser-ui (touch-chromium, 4)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:51:34Z",
+      "completed_at": "2026-12-26T20:05:51Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:51:36Z",
+          "completed_at": "2026-12-26T19:51:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:54Z",
+          "completed_at": "2026-12-26T19:51:55Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:55Z",
+          "completed_at": "2026-12-26T19:54:54Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2026-12-26T19:54:57Z",
+          "completed_at": "2026-12-26T20:05:42Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160777281260,
+      "name": "verify / browser-ui (desktop-chromium, 4)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:52:16Z",
+      "completed_at": "2026-12-26T20:03:50Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:52:19Z",
+          "completed_at": "2026-12-26T19:52:25Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:52:36Z",
+          "completed_at": "2026-12-26T19:52:37Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:52:37Z",
+          "completed_at": "2026-12-26T19:54:42Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2026-12-26T19:54:45Z",
+          "completed_at": "2026-12-26T20:03:42Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160777281264,
+      "name": "verify / browser-ui (desktop-chromium, 3)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:51:38Z",
+      "completed_at": "2026-12-26T20:08:20Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:51:41Z",
+          "completed_at": "2026-12-26T19:51:46Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:51:59Z",
+          "completed_at": "2026-12-26T19:52:00Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:52:00Z",
+          "completed_at": "2026-12-26T19:54:53Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2026-12-26T19:54:55Z",
+          "completed_at": "2026-12-26T20:08:11Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160777281291,
+      "name": "verify / browser-ui (desktop-chromium, 2)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:52:09Z",
+      "completed_at": "2026-12-26T20:07:47Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:52:12Z",
+          "completed_at": "2026-12-26T19:52:17Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:52:31Z",
+          "completed_at": "2026-12-26T19:52:33Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:52:33Z",
+          "completed_at": "2026-12-26T19:55:12Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2026-12-26T19:55:15Z",
+          "completed_at": "2026-12-26T20:07:39Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160777281327,
+      "name": "verify / browser-ui (touch-chromium, 2)",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:52:21Z",
+      "completed_at": "2026-12-26T20:05:25Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:52:23Z",
+          "completed_at": "2026-12-26T19:52:28Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:52:35Z",
+          "completed_at": "2026-12-26T19:52:35Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:52:35Z",
+          "completed_at": "2026-12-26T19:53:32Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Show the selected scope and execute actual browser controls",
+          "started_at": "2026-12-26T19:53:33Z",
+          "completed_at": "2026-12-26T20:05:15Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160777282732,
+      "name": "verify / sample-ui",
+      "conclusion": "skipped",
+      "created_at": "2026-12-26T19:51:24Z",
+      "started_at": "2026-12-26T19:51:24Z",
+      "completed_at": "2026-12-26T19:51:24Z",
+      "steps": []
+    },
+    {
+      "id": 160779309676,
+      "name": "verify / campaign-soak",
+      "conclusion": "success",
+      "created_at": "2026-12-26T19:56:55Z",
+      "started_at": "2026-12-26T19:56:59Z",
+      "completed_at": "2026-12-26T19:57:09Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T19:57:01Z",
+          "completed_at": "2026-12-26T19:57:05Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T19:57:05Z",
+          "completed_at": "2026-12-26T19:57:06Z",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 160779401855,
+      "name": "verify / sample-report",
+      "conclusion": "skipped",
+      "created_at": "2026-12-26T19:57:10Z",
+      "started_at": "2026-12-26T19:57:10Z",
+      "completed_at": "2026-12-26T19:57:09Z",
+      "steps": []
+    },
+    {
+      "id": 160786581541,
+      "name": "verify / gate",
+      "conclusion": "success",
+      "created_at": "2026-12-26T20:15:48Z",
+      "started_at": "2026-12-26T20:15:55Z",
+      "completed_at": "2026-12-26T20:16:07Z",
+      "steps": [
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "started_at": "2026-12-26T20:15:57Z",
+          "completed_at": "2026-12-26T20:15:58Z",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "started_at": "2026-12-26T20:15:58Z",
+          "completed_at": "2026-12-26T20:15:59Z",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "workflow_seconds": [
+    1477,
+    1255,
+    -15.03
+  ],
+  "all_runner_seconds": [
+    16231,
+    15985,
+    -1.52
+  ],
+  "browser_runner_seconds": [
+    7371,
+    8234,
+    11.71
+  ],
+  "campaign_runner_seconds": [
+    6193,
+    5046,
+    -18.52
+  ],
+  "checkout_seconds": [
+    1675,
+    1093,
+    -34.75
+  ],
+  "campaign_checkout_seconds": [
+    1136,
+    738,
+    -35.04
+  ],
+  "browser_step_max_seconds": [
+    940,
+    948,
+    0.85
+  ],
+  "last_campaign_finish_seconds": [
+    1148,
+    1081,
+    -5.84
+  ],
+  "last_browser_finish_seconds": [
+    1436,
+    1237,
+    -13.86
+  ],
+  "browser_max_queue_seconds": [
+    52,
+    88,
+    69.23
+  ],
+  "tests_per_backend": {
+    "python": [
+      2661,
+      2663
+    ],
+    "rust": [
+      2661,
+      2663
+    ]
+  },
+  "both_lower": true,
+  "within_23_minutes": true
+}

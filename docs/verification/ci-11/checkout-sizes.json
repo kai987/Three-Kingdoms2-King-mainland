@@ -1,0 +1,43 @@
+{
+  "full": {
+    "files": 16839,
+    "bytes": 3980190390
+  },
+  "campaign-rules": {
+    "files": 15044,
+    "bytes": 1880173508,
+    "patterns": [
+      "/*",
+      "!/game/assets/map-426/",
+      "!/game/assets/loading/history/",
+      "!/docs/verification/**/*.png",
+      "!/docs/verification/**/*.jpg",
+      "!/docs/verification/**/*.webp",
+      "!/docs/verification/**/*.gpkg"
+    ]
+  },
+  "web-build": {
+    "files": 9029,
+    "bytes": 2863753159,
+    "patterns": [
+      "/source/",
+      "/game/",
+      "/art/map-400-forts/",
+      "/art/map-western-range-*/",
+      "/tools/ci/",
+      "/tools/web-runtime/",
+      "/tests/browser_engine_smoke.mjs"
+    ]
+  },
+  "resupply-ui": {
+    "files": 9404,
+    "bytes": 2834796133,
+    "patterns": [
+      "/.github/actions/browser-tools/",
+      "/tools/browser-tests/",
+      "/source/",
+      "/tests/",
+      "/game/"
+    ]
+  }
+}

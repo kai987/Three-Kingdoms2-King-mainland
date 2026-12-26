@@ -1,0 +1,44 @@
+{
+  "attempts": [
+    {
+      "run_id": 51999249026,
+      "sha": "958ce13814ebdbb0733b359eb0db2cf58b2aaf0b",
+      "result": "success",
+      "wall_seconds": 1798,
+      "all_job_seconds": 15943,
+      "successful_jobs": 36,
+      "unsuccessful": []
+    },
+    {
+      "run_id": 52003120258,
+      "sha": "c5395439ac04331eca6316b24b7e136c3e004f84",
+      "result": "success",
+      "wall_seconds": 1813,
+      "all_job_seconds": 16278,
+      "successful_jobs": 36,
+      "unsuccessful": []
+    },
+    {
+      "run_id": 52006980817,
+      "sha": "abd236204cec4eaca9eaef3703a5064c20e54a48",
+      "result": "cancelled",
+      "wall_seconds": 1935,
+      "all_job_seconds": 17650,
+      "successful_jobs": 36,
+      "unsuccessful": [
+        "verify / campaign-rules (rust, 1)",
+        "verify / gate"
+      ]
+    },
+    {
+      "run_id": 52012035859,
+      "sha": "abd236204cec4eaca9eaef3703a5064c20e54a48",
+      "result": "success",
+      "wall_seconds": 1255,
+      "all_job_seconds": 15985,
+      "successful_jobs": 38,
+      "unsuccessful": []
+    }
+  ],
+  "total_runner_seconds": 65856
+}
