@@ -1,0 +1,22 @@
+2 221 7 11 city realm_xiyu
+3 221 7 21 city realm_xiyu
+4 221 8 1 city realm_xiyu
+5 221 8 11 city realm_xiyu
+6 221 8 21 city realm_xiyu
+7 221 9 1 city realm_xiyu
+8 221 9 11 city realm_xiyu
+9 221 9 21 city realm_xiyu
+10 221 10 1 city realm_xiyu
+11 221 10 11 city realm_xiyu
+12 221 10 21 city realm_xiyu
+13 221 11 1 city realm_xiyu
+14 221 11 11 city realm_xiyu
+15 221 11 21 city realm_taxila
+16 221 12 1 city realm_taxila
+17 221 12 11 city realm_taxila
+18 221 12 21 city realm_taxila
+19 222 1 1 city realm_taxila
+20 222 1 11 city realm_taxila
+21 222 1 21 city realm_taxila
+22 222 2 1 city realm_taxila
+{"audience": "world", "city_ids": ["henan"], "day": 1, "details": {"branch": "record", "gold": 0, "grain": 0, "morale": 0, "relation": 0, "troops": 0}, "factions": ["wei"], "id": 1302, "kind": "historical_arc_xiyu", "month": 2, "person_ids": ["san14-candidate-0526"], "turn": 22, "year": 222}

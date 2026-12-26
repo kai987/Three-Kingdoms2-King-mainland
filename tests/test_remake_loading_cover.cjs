@@ -145,7 +145,9 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
   assert.equal(api.episodeArts({...row,main_scenario:{fictional:true}}).length,0);
  }
  assert.equal(api.episodeArts(early).length,7);
- const fire=api.episodeArts({id:'mainland221-07'})[0];
+ const [envoys,fire]=api.episodeArts({id:'mainland221-07'});
+ assert.deepEqual([envoys.key,envoys.when,envoys.faction],['record-201','222-02','wei']);
+ assert.deepEqual([...envoys.title],['222年・西域通使與長史府復置','222年・西域との通交と長史府の再置']);
  assert.equal(fire.when,'222-06');
  assert.deepEqual([...fire.title],['222年・夷陵，陸遜火燒連營','222年・夷陵の戦い、陸遜の火計']);
  const imaginary={id:'mainland197-07',main_scenario:{fictional:true}};
@@ -219,9 +221,10 @@ const blocked=fixture({storageThrows:true,paths:true,prefix:'/nested/'});assert.
  assert.deepEqual(rows.map(r=>r.id),order,'No reordering of the actual scenario menu');
  const timeline=fs.readFileSync(path.join(__dirname,'../docs/verification/map-510/timeline.tsv'),'utf8')
   .trim().split('\n').slice(1).map(line=>line.split('\t'));
- const expected=timeline.slice(1).map(row=>row[1]);
  assert.equal(timeline.length,208);
  assert.equal(new Set(timeline.map(row=>row[1])).size,208);
+ timeline.splice(timeline.findIndex(row=>row[1]==='yiling'),0,['mainland221-07','record-201','wei','201','history']);
+ const expected=timeline.slice(1).map(row=>row[1]);
  const sequence=api.gallery(rows);
  assert.deepEqual(Array.from(sequence,s=>s.large.split('/').at(-1)),timeline.map(r=>r[1]+'.webp'));
  for(const s of sequence)assert.match(s.large,/\/4k\//);

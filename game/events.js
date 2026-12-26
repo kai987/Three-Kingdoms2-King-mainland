@@ -25,6 +25,7 @@
   historical_arc_white:{"counts":[2,2,2],"front":false,"title":["呂蒙白衣渡江","呂蒙の白衣渡江"],"text":["呂蒙讓精兵扮作商旅收取沿江哨所，直抵南郡。","呂蒙は精兵を商人に扮させて川沿いの見張りを押さえ、南郡に迫った。"],"alternative":["查驗商舟，加固江防","商船を検め川岸を警備"],"effect":["本城損失現糧 20% · 士氣 -6 · 外交 -8","対象都市の兵糧を 20% 失う · 士気 -6 · 外交 -8"],"sources":[["三國志/卷54","https://zh.wikisource.org/zh-hant/三國志/卷54"]]},
   historical_arc_maicheng:{"counts":[2,2,2],"front":false,"title":["關羽敗走麥城","関羽、麦城へ退く"],"text":["江陵失守，關羽退往麥城，突圍時在臨沮一帶被俘。","江陵を失った関羽は麦城へ退き、脱出の際に臨沮付近で捕らえられた。"],"alternative":["開山路，接應關羽","間道を開き関羽を救援"],"effect":["關羽身亡，所部歸入預備兵 · 士氣 -6 · 外交 -8","関羽が死亡し配下は予備兵に移る · 士気 -6 · 外交 -8"],"sources":[["三國志/卷54","https://zh.wikisource.org/zh-hant/三國志/卷54"]]},
   historical_arc_wei:{"counts":[1,1,1],"front":false,"title":["曹丕代漢","曹丕の受禅"],"text":["漢獻帝禪位，曹丕於繁陽受禪，改元黃初。","献帝から帝位を譲られた曹丕は繁陽で即位し、黄初と改元した。"],"alternative":["暫奉漢室，撥錢安民","漢室を奉じ民を慰撫"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷02","https://zh.wikisource.org/zh-hant/三國志/卷02"]]},
+  historical_arc_xiyu:{"counts":[1,1,1],"front":false,"title":["西域通使與長史府復置","西域との通交と長史府の再置"],"text":["黃初三年二月，鄯善、龜茲、于闐遣使奉獻，曹丕遣使撫勞。本作以此為西域長史府復置、由柳中移治海頭的分期，遷治確月未詳。","黄初三年二月、鄯善・亀茲・于闐の使節が貢物を献じ、曹丕は返使を送った。本作ではこの通交を西域長史府の再置と柳中から海頭への移転の節目とする。移転の正確な時期は不明。"],"alternative":["暫緩遣使，先整修河西驛路","返使を見送り、河西の駅路を整える"],"effect":["遣使撫勞西域三國 · 城池歸屬不變","西域三国に返使を送る · 都市の所属は変わらない"],"sources":[["三國志/卷02","https://zh.wikisource.org/zh-hant/三國志/卷02"],["後漢書/卷88","https://zh.wikisource.org/zh-hant/後漢書/卷88"]],"intro":["鄯善、龜茲、于闐的使者越過流沙，帶著方物來到洛陽。西域久未通使，今可遣使回訪，重開往來。陛下意下如何？","鄯善・亀茲・于闐の使節が砂漠を越え、貢物を携えて洛陽に参りました。西域との往来は久しく途絶えております。今こそ返使をお送りになってはいかがでしょうか。"]},
   historical_arc_han:{"counts":[1,2,1],"front":false,"title":["劉備成都稱帝","劉備、成都で即位"],"text":["劉備在成都即皇帝位，延續漢號，改元章武。","成都で即位した劉備は漢の国号を継ぎ、章武と改元した。"],"alternative":["緩議尊號，先安巴蜀","即位を延期し巴蜀を安定"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"]]},
   historical_arc_wu:{"counts":[1,1,1],"front":false,"title":["孫權武昌稱帝","孫権、武昌で即位"],"text":["孫權在武昌即皇帝位，改元黃龍，後遷都建業。","武昌で即位した孫権は黄龍と改元し、のちに建業へ遷都した。"],"alternative":["暫守王號，整頓水軍","王号を保ち水軍を整備"],"effect":["依史勢推進 · 士氣 +10","史実に沿って進める · 士気 +10"],"sources":[["三國志/卷47","https://zh.wikisource.org/zh-hant/三國志/卷47"]]},
   historical_arc_baidi:{"counts":[1,3,2],"front":false,"title":["白帝託孤","白帝城の遺託"],"text":["劉備病篤於永安，託孤諸葛亮，以李嚴為副。","永安で病に伏した劉備は諸葛亮に後事を託し、李厳を副とした。"],"alternative":["延醫留駕，暫緩託孤","療養を優先し委任を延期"],"effect":["劉備病逝，劉禪繼位 · 士氣 -6","劉備が死去し劉禅が継ぐ · 士気 -6"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"]]},
@@ -374,6 +375,7 @@
   officer_death:'memorial'
  });
  const SCENE_ALT=Object.freeze({
+  'historical-arc-xiyu':['關城外，魏使迎接帶著方物與駝隊的西域使團。','関城の外で、魏の使者が貢物と駱駝の隊列を伴う西域の使節を迎える。'],
   'canal-north':['河北工役開渠築岸','河北で堤を築く人々'],
   'canal-grain':['修渠後運送軍糧的船隊','改修された水路を進む兵糧船'],
   'canal-south':['江東山間的渠堰與作士','江東の丘陵で堰を築く作士'],
@@ -664,6 +666,12 @@
     d.gold<=0&&d.gold>=-50&&d.grain<=0&&d.troops>=0&&d.troops<=99999&&Math.abs(d.morale)<=100&&
     d.relation>=-8&&d.relation<=10&&(d.branch==='record'?d.gold===0:
      d.grain===0&&d.troops===0&&d.relation===0&&d.morale>=0&&d.morale<=4);
+  }
+  if(row.kind==='historical_arc_xiyu'){
+   const d=row.details;
+   validDetails=validDetails&&row.year===222&&row.month===2&&row.factions[0]==='wei'&&
+    row.city_ids[0]==='henan'&&row.person_ids[0]==='san14-candidate-0526'&&
+    (d.branch==='diverge'||(d.grain===0&&d.troops===0&&d.relation===0&&d.morale===0));
   }
   if(row.kind==='historical_dong_zhuo_relocation')validDetails=validDongZhuoRelocation(row,grainScale);
   if(RUNAN_JOINS.has(row.kind)){

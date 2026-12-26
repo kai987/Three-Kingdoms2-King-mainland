@@ -143,10 +143,10 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 expected[f'{prefix}record-{i:03}.webp'] = (1672, 941)
                 expected[f'{prefix}4k/record-{i:03}.webp'] = (3840, 2160)
         self.assertEqual(len(expected), 208)
-        for i in range(101, 201):
+        for i in range(101, 202):
             expected[f'{prefix}record-{i:03}.webp'] = (1672, 941)
             expected[f'{prefix}4k/record-{i:03}.webp'] = (3840, 2160)
-        self.assertEqual(len(expected), 408)
+        self.assertEqual(len(expected), 410)
         self.assertEqual(SERVER.historical_cover_static_assets(),
                          {'/' + name: (name, 'image/webp') for name in expected})
         published = {name: source for name, source in WEB.static_allowlist().items() if name.startswith(prefix)}
@@ -217,7 +217,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         self.assertEqual(static, {'/' + name: (name, 'image/webp') for name in expected})
         self.assertEqual({str(file.relative_to(ROOT / 'game'))
                           for file in (ROOT / 'game' / prefix).glob('*.webp')}, expected)
-        self.assertEqual(len(expected), 201)
+        self.assertEqual(len(expected), 202)
         for scene in ('first-mission', 'cao-ren', 'second-mission'):
             self.assertIn(f'{prefix}historical-runan-{scene}.webp', expected)
         hashes = {}

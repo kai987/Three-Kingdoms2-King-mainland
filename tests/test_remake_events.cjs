@@ -107,8 +107,27 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
    ui.events.dispose();
   }
  }
+ for(const locale of ['zh-Hant','ja'])for(const branch of ['record','diverge']){
+  const historic=branch==='record';
+  const event=row(1,'historical_arc_xiyu',{year:222,month:2,day:11,audience:'world',factions:['wei'],
+   city_ids:['henan'],person_ids:['san14-candidate-0526'],
+   details:{branch,gold:historic?0:-50,grain:0,relation:0,morale:historic?0:4,troops:0}});
+  assert(validEvent(event));
+  for(const invalid of [{month:3},{year:221},{factions:['shu']},{person_ids:['san14-candidate-0521']},
+                        {city_ids:['xiyu']},{details:{...event.details,relation:1}}])assert(!validEvent({...event,...invalid}));
+  const ui=fixture([event]);
+  ui.i18n.locale=locale;
+  ui.events.observe(view([event]),{newGame:true});ui.drain();
+  const terms=locale==='ja'?['海頭','亀茲',historic?'西域三国に返使':'駅路を整える']:['海頭','龜茲',historic?'遣使撫勞西域三國':'河西驛路'];
+  for(const term of [...terms,'三國志/卷02','後漢書/卷88'])assert(ui.modal.innerHTML.includes(term),term);
+  assertScene(ui.modal.innerHTML,'historical-arc-xiyu');
+  ui.modal.querySelector('[data-event-next]').onclick();ui.drain();
+  assert(ui.events.history());ui.drain();selectHistory(ui.modal,1);
+  assertScene(ui.modal.innerHTML,'historical-arc-xiyu');
+  ui.events.dispose();
+ }
  const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,187);
+ assert.equal(sceneIds.length,188);
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
  for(const [kind,w] of workEntries){
@@ -156,7 +175,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,201,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,202,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');

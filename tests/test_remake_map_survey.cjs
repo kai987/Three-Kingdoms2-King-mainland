@@ -178,6 +178,27 @@ for(const folder of ['campaigns','supplements']){
    check(mesh,ids,owners,epoch);
    changes++;
   }
+  if(epoch===22107){
+   // A live 221 game founds Ruyin before the February 222 embassy.
+   const founded=id=>base.cities.find(c=>c.id===id);
+   const grown=full.concat(founded('ruyin')),after=read(grown,true);
+   const current=grown.map(c=>c.id);
+   const expected=GameSurveyView.districts(atlas,22507,current);
+   assert.deepEqual(after.paths,expected.paths);
+   assert.deepEqual(after.zones,expected.zones);
+   assert.equal(read(grown,true),after);
+   assert.deepEqual(read(core.concat(founded('ruyin')),false).paths,after.paths.slice(0,core.length).concat(after.paths.at(-1)));
+   assert.equal(GameMapRegistration.epoch,22107);
+   assert.equal(GameMapRegistration.seat('xiyu'),'柳中城');
+   assert.deepEqual(read(full,true).paths,paths);
+   // No standard edition yet has Changli alone. Keep Jeju offshore in
+   // that intermediate roster and preserve the following city's zone.
+   const interim=grown.concat(founded('changli')),fallback=read(interim,true);
+   const island=ids.indexOf('zhouhu');
+   for(const [start,end] of GameZhouhu.runs)
+    assert(fallback.zones.subarray(start,end).every(code=>code===island+1));
+   assert(fallback.areas.get('changli')>0&&fallback.areas.get('ruyin')>0);
+  }
   if(epoch===20810||epoch===24901){
    GameMapChronology.select(base,true,true);
    assert.deepEqual(GameMapRegistration.position({id:'xiyu'}),[465.92,285.6]);

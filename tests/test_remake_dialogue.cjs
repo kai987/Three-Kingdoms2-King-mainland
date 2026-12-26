@@ -63,7 +63,7 @@ try{
   assert.equal(lines[1].name,'孫尚香');
  }
  const chapterView=clone(base);
- for(const [person_id,name] of [['xu-shu','徐庶'],['zhuge-liang','諸葛亮'],['cao-ren','曹仁'],['sima-yi','司馬懿'],['cao-shuang','曹爽'],['cao-fang','曹芳'],['cao-mao','曹髦']])
+ for(const [person_id,name] of [['xu-shu','徐庶'],['zhuge-liang','諸葛亮'],['cao-ren','曹仁'],['sima-yi','司馬懿'],['cao-shuang','曹爽'],['cao-fang','曹芳'],['cao-mao','曹髦'],['san14-candidate-0526','曹丕']])
   chapterView.catalog.library.push({person_id,name});
  const chapterSpeakers=[
   ['historical_three_visits',['liu-bei','xu-shu','zhuge-liang'],['xu-shu','liu-bei']],
@@ -79,6 +79,10 @@ try{
   assert.deepEqual(exchange.map(line=>line.personId),expected,kind+' uses the chapter participants in speaking order');
  }
  for(const language of ['zh-Hant','ja']){
+  const envoys=branch=>dialogue.event(row('historical_arc_xiyu',1,{person_ids:['san14-candidate-0526'],details:{branch}}),chapterView,language,i18n);
+  assert.deepEqual(envoys('record').map(line=>line.personId),[undefined,'san14-candidate-0526']);
+  assert.match(envoys('record')[1].text,/三[國国]/);
+  assert.match(envoys('diverge')[1].text,/河西/);
   const lines=branch=>dialogue.event(row('historical_arc_ganlu',1,{person_ids:['cao-mao','sima-zhao','jia-chong'],details:{branch}}),chapterView,language,i18n);
   assert.deepEqual(lines('record').map(line=>line.personId),[undefined,undefined],'Only messengers speak after the assassination');
   assert.match(lines('record')[1].text,/成[濟済]/);

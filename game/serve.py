@@ -80,6 +80,7 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'historical-arc-white',
                    'historical-arc-maicheng',
                    'historical-arc-wei',
+                   'historical-arc-xiyu',
                    'historical-arc-han',
                    'historical-arc-wu',
                    'historical-arc-baidi',

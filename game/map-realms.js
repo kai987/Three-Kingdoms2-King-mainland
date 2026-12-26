@@ -451,6 +451,15 @@
     }
    });
    for(let j=0;j<atlas.wet.length;j+=2)costs.fill(3,atlas.wet[j],atlas.wet[j+1]);
+   // The island was added after the continental relief was frozen.
+   // Its surveyed cells use the padded world grid, even on custom dates.
+   const island=sites.findIndex(([id])=>id==='zhouhu');
+   if(island>=0&&globalThis.GameZhouhu){
+    rim.add(island+1);
+    for(const [start,end] of globalThis.GameZhouhu.runs){
+     zones.fill(island+1,start,end);costs.fill(1,start,end);
+    }
+   }
    grid={...grid,width,height,costs,ox:-312,oy:-300,rim};
   }
   const totals=new Float64Array(sites.length);
@@ -477,9 +486,14 @@
    const provinces=sites.map(([id])=>globalThis.GameMapAdministration?.provinces[id]??id);
    return {mesh:{...shared,provinces,provincePath:provinceLines(shared.edges,provinces)},index,sites};
   }
-  const survey=sites.slice(0,ids.length).map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
+  // Custom rosters may have no published mosaic. Never seed an offshore
+  // island in the mainland relief. Preserve the original district codes.
+  const island=ids.indexOf('zhouhu');
+  const survey=sites.slice(0,ids.length).filter((_,i)=>i!==island)
+   .map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
   const zones=partition(grid,survey,surveyHints(grid,survey));
   joinFragments(grid,zones,survey);
+  if(island>=0)for(let p=0;p<zones.length;p++)if(zones[p]>island)zones[p]++;
   // Dated GIS contours belong to the display atlas. The undated route
   // compiler continues to use the frozen road and coast survey.
   const boundaries=globalThis.GameMapAdministration?.survey;
@@ -576,9 +590,23 @@
     const custom=registered?null:coreIds(ids);
     const key=registered?epoch:JSON.stringify([epoch,custom]);
     const entry=cached(key,()=>{
-     const core=custom??coreIds(Object.keys(edition));
+     // A founding can change the roster mid-campaign (e.g. Ruyin in
+     // 222). Reuse the first matching survey for the districts alone.
+     // Keep the opening's pins, headquarters and roads. Resolve once per
+     // roster, not per redraw or change of owner.
+     let date=epoch,core=custom??coreIds(Object.keys(edition));
+     if(custom&&atlas){
+      const live=new Set(custom);
+      if(edition?.zhouhu!=null)live.add('zhouhu');
+      for(const [stamp,row] of Object.entries(atlas.dates)){
+       if(+stamp<=epoch)continue;
+       const keys=coreIds(Object.keys(row));
+       if(keys.length!==live.size||!keys.every(id=>live.has(id)))continue;
+       date=+stamp;core=keys;break;
+      }
+     }
      const legacyLookup=()=>lookup??=worldLookup(grid,projection);
-     return campaignAtlas(grid,legacyLookup,projection,records,core,chart,rim,atlas,epoch);
+     return campaignAtlas(grid,legacyLookup,projection,records,core,chart,rim,atlas,date);
     });
     return campaignView(entry,ids,projection,extent);
    }
@@ -785,7 +813,23 @@
   if(root?.GameMapLandscape)return root.GameMapLandscape.pigment(owner,value);
   return owner==='neutral'?'#888d82':/^#[0-9a-f]{6}$/i.test(value)?value:'#ab9883';
  };
- const crown='<path d="M-10-5 -5-1 0-8 5-1 10-5 8 5H-8Z M-8 8H8" fill="#ffda69" stroke="#26160a" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/>';
+ // Shared by the map and the 20px legend. No per-city SVG paint servers.
+ const crown=`<g stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#bd711f" stroke="#251409" stroke-width="2.3" d="M-8 8L-9 1-10.7-5.4-6.6-3.5-5.2-7.3-2.8-7.9 0-10.7 2.8-7.9 5.2-7.3 6.6-3.5 10.7-5.4 9 1 8 8Q0 10-8 8Z"/>
+  <path fill="#f4c363" d="M-8 7Q0 6 8 7V8Q0 9.6-8 8Z"/>
+  <path fill="#672216" stroke="#ffe49a" stroke-width="1.3" d="M-6.6 1-5-6.5Q0-9.3 5-6.5L6.6 1Z"/>
+  <path fill="#f4b73f" d="M-10.8-5.4Q-4.8-4.1-2 1L-8.5 2ZM10.8-5.4Q4.8-4.1 2 1L8.5 2ZM-2.2-7.8 0-10.4 2.2-7.8 1.2.3H-1.2Z"/>
+  <path fill="#a95816" d="M0-10.4 2.2-7.8 1.2.3H0ZM-10-4.5-3 .6-7 1ZM10-4.5 3 .6 7 1Z"/>
+  <path fill="none" stroke="#fff2bb" stroke-width="1.3" d="M-10-5Q-5-3.4-3 .5M10-5Q5-3.4 3 .5M0-9.3V-4"/>
+  <path fill="#ffe294" stroke="#532609" stroke-width="1" d="M-9 1Q0-2 9 1L8.3 8Q0 6 -8.3 8Z"/>
+  <path fill="#b66a21" d="M-8.2 7Q0 5.2 8.2 7V8Q0 6-8.2 8Z"/>
+  <path fill="#fff2bb" d="M-8.5 1.2Q0-1.5 8.5 1.2L8.3 2Q0 .2-8.3 2Z"/>
+  <path fill="#9b2919" d="M-7.3 2.3Q0 .4 7.3 2.3L7 5.6Q0 4-7 5.6Z"/>
+  <path fill="#ffe49a" d="M-6.6 4-5.6 3-4.6 4-5.6 5ZM6.6 4 5.6 3 4.6 4 5.6 5Z"/>
+  <path fill="#116459" stroke="#ffdf86" stroke-width="1.6" d="M0-1 3.5 3 0 7-3.5 3Z"/>
+  <path fill="#38a08a" d="M0 .4 2.4 3 0 5.6Z"/>
+  <path fill="#c6fff1" d="M0 .4 1.4 2.2-1.6 3Z"/>
+ </g>`;
  const conflict='<circle r="10" fill="#982f20" stroke="#ffdd91" stroke-width="2"/><path d="M-5-5 5 5M5-5-5 5M-6 3-3 6M3 6 6 3" fill="none" stroke="white" stroke-width="2"/>';
 
  // Keep the complete survey and hit rings. Only unshared minor shore

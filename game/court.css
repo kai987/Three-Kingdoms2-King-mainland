@@ -1437,7 +1437,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .city-tablet path{fill:#061f1c;stroke:#efce87;stroke-width:1.8;vector-effect:non-scaling-stroke}
  & .city-tablet .map-city-name{font-weight:500}
  /* Scale the glyph around its own origin. The parent carries the map coordinates. */
- & [data-headquarters] > path{transform:scale(.42)}
+ & [data-headquarters] > g{transform:scale(.42)}
 }
 /* The wash is independent of the realm overlay. Zero opacity preserves
    painted SVG hit targets when choosing a faction on the bare landscape. */

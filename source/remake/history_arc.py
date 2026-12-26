@@ -355,6 +355,8 @@ def valid_details(s,d):
     if d['branch']=='diverge':
         return (-COST <= d['gold'] <= 0 and d['grain']==d['relation']==d['troops']==0
                 and 0<=d['morale']<=4)
+    if s.key == 'xiyu':
+        return all(d[k] == 0 for k in FIELDS - {'branch'})
     if s.key == 'longzhong':
         return 0 <= d['relation'] <= 10 and d['gold'] == d['grain'] == d['troops'] == d['morale'] == 0
     if s.key == 'ganlu' and not SPIRIT['ganlu'] <= d['morale'] <= 0:
