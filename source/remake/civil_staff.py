@@ -164,7 +164,7 @@ def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=
 def _recruit_record(campaign, state, number, origin):
     """Localize modern portraits without altering the archived identity source."""
     person = _immutable_record(campaign, state, number)
-    culture = local_staff.locale(origin) if origin else None
+    culture = local_staff.locale(origin, campaign.catalog.data.get('steppe_camp')) if origin else None
     if culture and 'gender' in person:
         index = _seed(f'{SCHEMA}:local:{state.seed}:{number}:{origin}') % 5
         if origin in rim_sites.SITES:
@@ -669,7 +669,8 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
         # Older saves have no origin and retain their exact previous identity.
         origin=person.get('origin')
         if 'origin' in person and (not isinstance(origin,str) or origin not in state.cities
-                                   or not local_staff.locale(origin) or 'gender' not in person
+                                   or not local_staff.locale(origin, campaign.catalog.data.get('steppe_camp'))
+                                   or 'gender' not in person
                                    or not employee and origin!=city_id):
             raise ValueError('Civil staff origin')
         expected = _recruit_record(campaign, state, number, origin)

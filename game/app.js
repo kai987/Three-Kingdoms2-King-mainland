@@ -822,6 +822,22 @@ function expandedPreview(base,pack){
    for(const table of [option.faction_colors,option.faction_resources,option.faction_officers])delete table[former];
   }
  }
+ if(base.steppe){
+  const {faction,stocks,posts,added,note}=base.steppe,count=Object.keys(posts).length;
+  const city=faction?.city||'taiyuan';
+  option.city_history={...option.city_history,[city]:{...option.city_history[city],detail:note[0],detail_ja:note[1]}};
+  option.configured+=added;
+  option.serving+=count;
+  option.free-=count-added;
+  if(faction){
+   option.steppe_camp=faction.city;
+   option.factions.push(faction);
+   option.faction_colors[faction.id]=faction.color;
+   option.initial_owners[city]=faction.id;
+   option.faction_resources[faction.id]=stocks;
+   option.faction_officers[faction.id]=count;
+  }else option.faction_officers.wei+=count;
+ }
  return option;
 }
 
@@ -1729,6 +1745,7 @@ function renderMap(){
  const game=view.game,preview=setupPreview,owners=preview?.initial_owners||Object.fromEntries(Object.values(game?.cities||{}).map(c=>[c.id,c.owner]));
  const campaignWorld=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
  const fullWorld=!!(preview||view.catalog).full_world;
+ const camp=(preview||view.catalog).steppe_camp;
  const extent=globalThis.GameMapExtent;
  if(fullWorld){
   if(extent&&!extent.active)extent.select(true);
@@ -1862,10 +1879,10 @@ function renderMap(){
   const type=outpost?cityTypeLabel(cityProfiles[c.id]):'';
   const site=c.settlement_site&&owner==='neutral';
   const tier=site?'site':globalThis.GameMapLandscape?.tier(cityProfiles[c.id]);
-  const grade=rim?.isCamp(c.id)?locationText('季節營地','季節野営地'):
+  const grade=camp===c.id?locationText('南匈奴營地','南匈奴の野営地'):rim?.isCamp(c.id)?locationText('季節營地','季節野営地'):
    globalThis.GameMapLandscape?.tierName(tier,GameI18n.locale==='ja')||type;
   const position=outpost?'':` x="${x}" y="${y}"`;
-  const local=globalThis.RegionalArt?.town(c.id);
+  const local=globalThis.RegionalArt?.town(c.id,camp);
   const layers=site
    ?`<path d="M${x-9},${y} L${x},${y-9} L${x+9},${y} L${x},${y+9} Z" fill="#102824" fill-opacity=".75" stroke="#fff" stroke-width="2" stroke-dasharray="4 2"/>`
    :castleSprite(factionCastleColors(owner),position,!local&&rim?.isCamp(c.id)?'camp':tier,globalThis.GameMapLandscape?.standard?.(factionsById.get(owner),date)||factionsById.get(owner)?.captain,outpost?[0,0]:[x,y],local);
@@ -1905,7 +1922,7 @@ function renderMap(){
   const oneway=hazardous&&r.from==='yinping'&&r.to==='shujun';
   return `<g data-road="${r.from}-${r.to}"${oneway?' data-oneway="yinping-shujun"':''}><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"${oneway?' marker-end="url(#oneway-road-arrow)"':''}/></g>`;
  }).join('');
- const docks=!chart?.gis&&chart?.harbourRoad?globalThis.GameHarbours.scene(chart,paintRoad):null;
+ const docks=!chart?.gis&&chart?.harbourRoad?globalThis.GameHarbours.scene(chart,paintRoad,camp):null;
  const drawnAccess=new Set(),drawnRiverReaches=new Set();
  const firstAccess=part=>{if(part.mode!=='land')return true;const key=mapAccessKey(part.points);if(drawnAccess.has(key))return false;drawnAccess.add(key);return true;};
  const expansionRoads=chart?.gis?'':preview?.world||!preview&&view.catalog.world?view.catalog.map_presentation.expansion_connections.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>r.draw.map((part,index)=>{if(hazardous&&(part.mode==='sea'||docks&&r.draw.some(p=>p.mode==='sea')||!firstAccess(part)))return '';const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';return part.mode==='sea'?`<path class="coastal-lane" d="${d}" data-coastal-route="${r.from}-${r.to}"/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;})).join(''):'';
@@ -1937,7 +1954,7 @@ function renderMap(){
   return part.mode==='sea'?`<path class="coastal-lane${discovered?' discovered-lane':''}" d="${d}" data-coastal-route="${r.from}-${r.to}" data-sea-route="${escapeHtml(r.id||r.from+'-'+r.to)}"${discovered?' data-discovered-route="'+escapeHtml(r.id||r.from+'-'+r.to)+'"':''}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
  const riverLines=preview?.river_routes||view.catalog.river_routes||[];
- const survey=chart?.gis?.scene({activeIds,centres,seaRoutes,riverLines:riverLines.filter(roadAvailable),discoveredIds});
+ const survey=chart?.gis?.scene({activeIds,centres,camp,seaRoutes,riverLines:riverLines.filter(roadAvailable),discoveredIds});
  const canalWater=globalThis.GameCanals?.layer(riverLines,date,smoothMapPath)||'';
  const navigableRivers=chart?.gis?'':riverLines.filter(r=>roadAvailable(r)&&activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>(r.draw||[]).map((part,index)=>{
   if(docks&&part.mode==='land'){

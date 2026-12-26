@@ -34,3 +34,7 @@
 同類圖示統一可見尺寸、墨線粗細、金色高光和透明邊距，選中與一般狀態分別出圖，避免黑底、遮字和光暈。地圖圖標、錨點及命中範圍另見[地圖規則](map-development.md)。維持毛筆題字，內文沿用 Shippori Mincho 和 Noto Serif JP。
 
 保留原稿、來源與使用權說明、編碼腳本、輸出清單、SHA-256 和實機截圖。原稿與審稿圖放驗收目錄，不加入遊戲預載。以單一工作程序檢查圖檔尺寸、解碼、靜態白名單及載入錯誤。涉及封面時執行 `tests/test_remake_loading_cover.cjs`，事件執行 `tests/test_remake_events.cjs`、`tests/test_remake_dialogue.cjs`，人物執行 `tests/test_remake_portraits.cjs` 並複查年代、帝王和部署檔案。
+
+## 新增勢力
+
+新增或拆分勢力時，逐項完成[新增勢力交付清單](new-faction.md)，包括專屬城池與港口圖標、武將立繪與頭像、地方文吏姓名與隨機肖像、逐期外交及存檔相容性。

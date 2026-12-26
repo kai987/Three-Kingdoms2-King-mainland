@@ -100,6 +100,9 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'historical-arc-himiko',
                    'historical-arc-steppe',
                    'historical-arc-kebineng',
+                   'historical-arc-southrevolt',
+                   'historical-arc-southescort',
+                   'historical-arc-southcourt',
                    'historical-arc-khan',
                    'historical-arc-seal',
                    'historical-arc-fleet',
@@ -269,6 +272,8 @@ def regional_art_static_assets():
             folder += '/imperial'
         names.append(f'{folder}/later/{key}')
     for kind, keys in (
+            ('town', 'xiongnu-outpost xiongnu-normal xiongnu-large xiongnu-giant'),
+            ('port', 'xiongnu-river xiongnu-sea'),
             ('town', 'bactria gandhara taxila mathura ganges oasis southern lanka steppe highland taiga '
                      'yayoi fortress samhan pyu mekong cham islands upland woodland'),
             ('port', 'yayoi samhan india lanka pyu mekong islands')):

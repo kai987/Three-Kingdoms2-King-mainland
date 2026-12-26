@@ -2,7 +2,7 @@
 from copy import deepcopy
 from threading import RLock
 from .view_transport import encoding
-from . import survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from . import southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import city_names,map_names,presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -307,6 +307,8 @@ class CampaignSession:
         if self.game.catalog.data.get('prior_guangxin'):
             result['catalog']['prior_guangxin']=True
         if result['catalog']['full_world']:
+            if 'steppe_camp' in self.game.catalog.data:
+                result['catalog']['steppe_camp']=self.game.catalog.data['steppe_camp']
             result['catalog']['xiyu_station']=self.game.catalog.data.get('xiyu_station','legacy')
         result['catalog']['scenarios']=self._scenario_previews()
         return result
@@ -351,6 +353,7 @@ class CampaignSession:
             for row in self._opening_previews:
                 data=self.catalogs[row['id']].data
                 if self._world_pack:
+                    row['steppe']=southern_xiongnu.opening(data)
                     row['xiyu_station'],row['xiyu_owner']=world_campaign.xiyu_opening(data)
                 row['map_names']=map_names(data,row['year'],row['month'],row['city_names'],row['city_profiles'])
         # As for world_pack, the locked serializer only reads these static
@@ -606,9 +609,9 @@ class CampaignSession:
             if digest==survey_march.identity(catalog.sha256) or previous(catalog.sha256):
                 catalog=self.surveyed_catalog(catalog, previous(catalog.sha256))
             elif not full and self._world_pack and digest!=base.sha256:
-                for legacy in (9,8,7,6,5,4,3,2,True):
+                for legacy in (10,9,8,7,6,5,4,3,2,True):
                     original=world_campaign.identity(base.sha256,legacy)
-                    if digest==original or (legacy in (7,8,9) and (digest==survey_march.identity(original) or previous(original))):
+                    if digest==original or (legacy in (7,8,9,10) and (digest==survey_march.identity(original) or previous(original))):
                         catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)
                         if digest!=original:
                             catalog=self.surveyed_catalog(catalog, previous(original))

@@ -7,6 +7,7 @@ from .world_campaign import PARENT, SITES
 
 # Each row pairs the three male and two female paintings for one locale.
 NAMES = {
+    'xiongnu': '呼延達 須卜勒 丘林穆 蘭若枝 伊連珠',
     'selenga': '烏延羅 達木林 郁久延 呼蘭珠 雅洛',
     'zhangbei': '素勒真 何莫支 莫達延 阿蘭朵 朵羅',
     'balkh': '阿爾沙 密多利 那沙伽 婆羅蜜 蘇莉迦',
@@ -62,8 +63,10 @@ NAMES = {
 NAMES = {key: tuple(names.split()) for key,names in NAMES.items()}
 
 
-def locale(city_id):
+def locale(city_id, camp=None):
     # Stay local after conquest, promotion, and transfer of an employee.
+    if camp and city_id == camp:
+        return 'xiongnu'
     if city_id in ('ujjain','paithan','vijayapuri'):
         return 'taxila' if city_id=='ujjain' else 'madurai'
     if city_id in SITES:

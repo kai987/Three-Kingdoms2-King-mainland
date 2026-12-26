@@ -8,7 +8,7 @@ import json
 
 from . import grain_units, plateau_march
 from .world_sites import SITES as ORIGINAL_SITES, ROUTES as ORIGINAL_ROUTES
-from . import india, rim_sites, xiyu, zhouhu
+from . import southern_xiongnu, india, rim_sites, xiyu, zhouhu
 from .world_bridges import BRIDGE_DAYS
 
 # Never insert between the saved sites: role numbers are derived from order.
@@ -422,7 +422,7 @@ def configure(data,pack,legacy=False):
 
 
 def excluded_sites(legacy):
-    if not legacy:
+    if not legacy or legacy==10:
         return frozenset()
     added = frozenset(india.SITES)
     if legacy in (8,9):
@@ -444,8 +444,17 @@ def _older_exclusions(legacy):
 
 @lru_cache(maxsize=128)
 def identity(base_hash,legacy=False):
+    version=1 if legacy is True else legacy or 11
+    digest=sha256(f'world-{version}:{base_hash}:'.encode())
+    digest.update(_world_settings(version))
+    return digest.hexdigest()
+
+
+@lru_cache(maxsize=11)
+def _world_settings(version):
+    # Immutable per revision. All chapters share the serialized geography.
     # Dict order and the original bridge schedule are part of each save ID.
-    version=1 if legacy is True else legacy or 10
+    legacy=True if version==1 else False if version==11 else version
     excluded=excluded_sites(legacy)
     sites={k:v for k,v in SITES.items() if k not in excluded}
     routes=ROUTES
@@ -455,7 +464,7 @@ def identity(base_hash,legacy=False):
         routes=V7_ROUTES
     elif legacy in (5,6):
         routes=V6_ROUTES
-    elif legacy:
+    elif legacy and legacy!=10:
         source=GANGES_ROUTES if legacy==4 else OLD_ROUTES
         routes=[r for r in source if not excluded.intersection(r[:2])]
     settings=[sites,routes]
@@ -474,8 +483,9 @@ def identity(base_hash,legacy=False):
         settings.extend([xiyu.CUT,xiyu.STATIONS,xiyu.MEASURED])
     if version>=10:
         settings.extend([ANDHRA_OPENING,MIDDLE_OWNERS,india.MEASURED,india.NORMALS])
-    rules=json.dumps(settings,separators=(',',':'))
-    return sha256((f'world-{version}:'+base_hash+':'+rules).encode()).hexdigest()
+    if version>=11:
+        settings.append(southern_xiongnu.PEOPLE)
+    return json.dumps(settings,separators=(',',':')).encode()
 
 
 def expand(base,pack,legacy=False):
@@ -491,19 +501,23 @@ def expand(base,pack,legacy=False):
         pack=additions(base.data,V7_ROUTES,V7_SITES)
     elif legacy in (5,6):
         pack=additions(base.data,V6_ROUTES,ORIGINAL_SITES,altitude=legacy==6)
-    elif legacy:
+    elif legacy and legacy!=10:
         # Recreate the original officer counts as well as the route schedule.
         omitted=PLATEAU if legacy==4 else PLATEAU | GANGES
         sites={k:v for k,v in ORIGINAL_SITES.items() if k not in omitted}
         pack=additions(base.data, GANGES_ROUTES if legacy==4 else OLD_ROUTES, sites)
     else:
         pack=deepcopy(pack)
-    configure(catalog.data,pack,legacy)
-    if legacy in (False,6,7,8,9):
+    configure(catalog.data,pack,False if legacy==10 else legacy)
+    if not legacy:
+        southern_xiongnu.configure(catalog.data)
+    if legacy in (False,6,7,8,9,10):
         catalog.data['plateau_march']=True
-    if legacy in (False,7,8,9):
+    if legacy in (False,7,8,9,10):
         # The original 1,200-slot table ends inside the new garrison IDs.
-        cap=max(catalog.rules.runtime_capacity,max(ROLES[k] for k in (V7_SITES if legacy==7 else V9_SITES if legacy else SITES))+2)
+        cap=max(catalog.rules.runtime_capacity,max(ROLES[k] for k in (V7_SITES if legacy==7 else V9_SITES if legacy in (8,9) else SITES))+2)
+        if not legacy:
+            cap=max(cap,max(v[0] for v in southern_xiongnu.PEOPLE.values())+1)
         catalog.data['rules']['runtime_capacity']=cap
         catalog.rules=replace(catalog.rules,runtime_capacity=cap)
     catalog.index_people()

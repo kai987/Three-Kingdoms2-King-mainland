@@ -23,11 +23,16 @@ class Story(NamedTuple):
         return 'historical_arc_' + self.key
 
 
+def _participant(token):
+    label = token.lstrip('*')
+    return f'san14-candidate-{int(label):04}' if label.isdecimal() else label
+
+
 def _parse(line):
     key, date, span, seats, people, source, *copy = line.split('|')
     year, month = divmod(int(date), 100)
     owners = tuple(tuple(pair.split('@')) for pair in seats.split())
-    cast = tuple((f'san14-candidate-{int(n.strip("*")):04}', owners[i][1], n.startswith('*'))
+    cast = tuple((_participant(n), owners[i][1], n.startswith('*'))
                  for i, group in enumerate(people.split('/')) for n in group.split())
     assert len(copy) == 6 and 1 <= month <= 12
     return Story(key, year*12+month-1, int(span), owners, cast, source,
@@ -72,6 +77,9 @@ jianye|28003|2|danyang@wu shujun@wei|*554/60|J042|王濬入建業，晉滅吳|�
 himiko|23806|13|yamatai@realm_yamatai daifang@wei||S30|卑彌呼遣使帶方|卑弥呼、帯方に遣使|倭女王遣難升米等至帶方求朝貢。景初二年與三年有異說，本作留出兩年窗口。|倭の女王は難升米らを帯方に派遣した。景初二年と三年の異説を踏まえ両年に機会を設けた。|改派商船，暫不朝貢|商船だけを送り朝貢を延期
 steppe|18403|12|danhan@realm_danhan east_xianbei@realm_danhan||S30|鮮卑諸部分立|鮮卑諸部の分立|檀石槐死後各部漸分，步度根、軻比能等先後崛起。開局以分部調兵表現離心。|檀石槐の死後、諸部が分立し歩度根や軻比能らが台頭した。兵の分散で表現する。|會盟諸部，共守牧地|諸部を結び牧地を共同防衛
 kebineng|23503|6|danhan@realm_danhan yan@wei||S30|軻比能遇刺|軻比能暗殺|幽州刺史王雄遣韓龍刺殺軻比能，鮮卑諸部再度分散。|幽州刺史王雄が韓龍を送り軻比能を暗殺させると、鮮卑の諸部は再び分かれた。|搜查來客，加強王帳守備|来客を調べ本営を警備
+southrevolt|18803|1|xihe@south_xiongnu|*world-xiongnu-chief 81|H89|南庭兵變|南庭の兵変|徵騎不止，部眾殺羌渠，另立單于。於夫羅在外領兵，不得歸庭，後來往河東。|度重なる徴兵に反発した部衆が羌渠を殺し、別の単于を立てた。出征中の於夫羅は帰還できず、のち河東に移った。|召集諸部，保護羌渠|諸部を集め羌渠を守る
+southescort|19511|2|xihe@south_xiongnu|world-xiongnu-guard|H09|去卑護駕|去卑、献帝を護衛|獻帝東歸，李傕、郭汜追擊。右賢王去卑與白波諸將率軍前來，為天子開路。|東へ戻る献帝を李傕と郭汜が追った。右賢王の去卑が白波の諸将とともに駆けつけ、道を切り開いた。|留騎護營|騎兵を陣営に残す
+southcourt|21607|1|xihe@south_xiongnu wei@wei|*306 world-xiongnu-guard/*521|S01|單于留鄴，去卑監國|単于は鄴に留まり、去卑が監国に|呼廚泉入朝，曹操留單于於鄴，由去卑監國。五部分置的年份未詳，本局以部眾編入魏軍表示。|呼厨泉は鄴に留められ、去卑が監国となった。五部の編成年は明らかでないため、魏軍への編入で表す。|辭謝召見，保留部眾|拝謁を辞退し独立を保つ
 khan|22001|24|danhan@realm_danhan east_xianbei@realm_danhan||S30|軻比能崛起|軻比能の台頭|軻比能以勇健、賞罰公平得眾。此處取魏初聯絡諸部為推演時點。|軻比能は勇気と公平な賞罰で人望を得た。魏初に諸部を結ぶ場面として描く。|各部自治，賞賜牧民|各部の自治を認め牧民を慰労
 seal|23812|14|daifang@wei yamatai@realm_yamatai||S30|親魏倭王金印|親魏倭王の金印|魏授卑彌呼親魏倭王，賜金印紫綬。詔命與渡海送達有時間差。|魏は卑弥呼に親魏倭王の称号と金印紫綬を授けた。詔と印の到着には時差があった。|只許互市，暫緩冊封|交易のみ許し冊封を延期
 fleet|27911|4|shujun@wei danyang@wu|60 752/*554|J003|晉滅吳之戰・六路並進|晋の呉征討・六軍の進撃|司馬炎承羊祜伐吳之議，發二十餘萬。司馬伷出涂中，王渾出江西，王戎出武昌，胡奮出夏口，杜預出江陵，王濬、唐彬浮江東下。|羊祜の策を受け司馬炎は二十余万を動員。司馬伷は涂中、王渾は江西、王戎は武昌、胡奮は夏口、杜預は江陵へ。王濬と唐彬は長江を下る。|按兵修船，暫緩東征|船を修理し東征を見送る

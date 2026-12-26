@@ -17,6 +17,8 @@ def entry(s):
     chapter = book+'/卷'+s.source[1:].zfill(2)
     sides = list(dict.fromkeys(owner for _,owner in s.seats))
     action = {
+        'southrevolt':('羌渠身亡，於夫羅統領在外部眾','羌渠が死亡し、於夫羅が出征部隊を率いる'),
+        'southescort':('騎兵護送天子','騎兵が天子を護衛'),
         'xiyu':('遣使撫勞西域三國 · 城池歸屬不變','西域三国に返使を送る · 都市の所属は変わらない'),
         'ganlu':('曹髦遇弒，司馬昭暫掌魏政 · 六月若條件允許則迎立曹奐',
                  '曹髦が弑され、司馬昭が一時国政を担う · 六月に条件が整えば曹奐を擁立'),
@@ -56,6 +58,10 @@ def entry(s):
         delta=10 if key in ('himiko','seal') else -8
         effect=tuple(t+f' · 外交 {delta:+d}' for t in effect)
     sources = [chapter]
+    if key == 'southescort':
+        sources.append('資治通鑑/卷061')
+    if key == 'southcourt':
+        sources.append('晉書/卷101')
     if key == 'ganlu':
         sources.extend(('晉書/卷002', '資治通鑑/卷077', '世說新語/賢媛'))
     row = dict(counts=[len(sides),len(s.cast),len(s.seats)],front=False,title=s.title,
