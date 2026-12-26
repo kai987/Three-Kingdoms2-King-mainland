@@ -32,7 +32,7 @@ TREASURY_DETAILS = {
 FACILITY_DETAILS = {
     'town_developed': {'actor','from_town','to_town','gold','grain'},
     'officer_treated': {'actor','target','gold','before','after'},
-    'officer_studied': {'actor','target','gold','before','after','bonus'},
+    'officer_studied': {'actor','target','gold','before','after','bonus','tier'},
     'grain_traded': {'actor','direction','batches','grain','gold','rate','battle_id','side','destination','emergency','market_city'},
     'equipment_bought': {'actor','target','slot','item','previous','gold'},
     'prevention_improved': {'actor','gold','gain','repair','preparedness_before',
@@ -169,6 +169,8 @@ def _validate_facility_event(row, cities):
     fields = FACILITY_DETAILS[kind]
     if kind == 'town_developed' and 'grain' not in d:
         fields = fields - {'grain'}
+    if kind == 'officer_studied' and 'tier' not in d:
+        fields = fields - {'tier'}
     if kind == 'grain_traded':
         if not set(d) & BATTLE_TRADE_DETAILS:
             fields = fields - BATTLE_TRADE_DETAILS
@@ -190,6 +192,16 @@ def _validate_facility_event(row, cities):
             from .facilities import TOWN_UPGRADE_COSTS
             gold, grain = TOWN_UPGRADE_COSTS[d['from_town']]
             valid = d['gold'] == gold and number('grain', grain, grain)
+    elif kind == 'officer_studied' and 'tier' in d:
+        from . import scholarship
+        valid = (number('tier', 0, 7) and number('before', 1, scholarship.CAP-1)
+                 and number('after', 2, scholarship.CAP) and number('bonus', 1, scholarship.CAP-1))
+        if valid:
+            _, tuition, low, high = scholarship.band(d['before'])
+            valid = (d['gold'] == tuition + scholarship.STEP*d['tier']
+                     and d['bonus'] >= d['after'] - d['before']
+                     and min(scholarship.CAP, d['before']+scholarship.gain(low)) <= d['after']
+                     <= min(scholarship.CAP, d['before']+scholarship.gain(high)))
     elif kind in ('officer_treated','officer_studied'):
         valid=(number('before',0 if kind=='officer_treated' else 1,99 if kind=='officer_treated' else 79)
             and number('after',1,99 if kind=='officer_treated' else 89)

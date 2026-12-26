@@ -13,7 +13,9 @@ from . import capital_openings, command_books, economy_rules, grain_market, grai
 from .officers import parse_officer_ref, deserialize_officer_ref, ref_sort_key, is_generated_ref
 from .city_economy import tier_at
 
-SCHEMA = 'tk2-facilities-v1'
+from . import scholarship
+
+SCHEMA = scholarship.CURRENT
 AI_DEVELOPMENT_FIELD = 'ai_development_version'
 AI_DEVELOPMENT_VERSION = 2
 LIMIT = 100000000
@@ -162,7 +164,7 @@ def learned_profile(state, ident, base):
         return base
     basis=deepcopy(base.basis)
     basis['intellect']='source_initial_plus_campaign_school_learning'
-    return replace(base, intellect=base.intellect + bonus,
+    return replace(base, intellect=min(100, base.intellect + bonus),
         basis=basis, source_stats=deepcopy(base.source_stats))
 
 
@@ -170,7 +172,7 @@ def _base_profile(game, state, ident):
     if is_generated_ref(ident):
         from .civil_staff import officer_profile
         return officer_profile(state.extension['civil_staff']['people'][ident])
-    return game.catalog.profiles[ident]
+    return scholarship.base(game.catalog, state, ident)
 
 
 def _battle_ids(state):
@@ -337,15 +339,8 @@ def treat(game, state, payload, owner):
 
 
 def _study_quote(game, state, officer):
-    intellect = officer.profile.intellect
-    band = next((row for row in _rule(game,'study_bands') if intellect<=row[0]),None)
-    if band is None:
-        return None
-    _,gold,low,high=band
     bonus = _pool(state)['study'].get(str(officer.runtime_id), 0)
-    return dict(id=officer.runtime_id, before=intellect, gain_min=low, gain_max=high,
-        after_min=min(_rule(game,'study_cap'), intellect + low),
-        after_max=min(_rule(game,'study_cap'), intellect + high), gold=gold, bonus=bonus)
+    return scholarship.quote(officer, bonus)
 
 
 def study(game, state, payload, owner):
@@ -358,14 +353,15 @@ def study(game, state, payload, owner):
         raise GameError('這名武將的知已達學問所修學上限。')
     if city.gold < quote['gold']:
         raise GameError('本城金錢不足，操作未執行。')
-    after = min(_rule(game,'study_cap'), quote['before'] + quote['gain_min'] + state.rng.next() % (
-        quote['gain_max'] - quote['gain_min'] + 1))
+    _, _, low, high = scholarship.band(quote['before'])
+    roll = low + state.rng.next() % (high - low + 1)
+    after = min(scholarship.CAP, quote['before'] + scholarship.gain(roll))
     _charge(state, city, actor, quote['gold'], target, kind='study_officer')
     bonus = quote['bonus'] + after - quote['before']
     _pool(state)['study'][str(target)] = bonus
     officer.profile = learned_profile(state,target,_base_profile(game,state,target))
     details = dict(actor=state.officers[actor].person_id, target=officer.person_id,
-        gold=quote['gold'], before=quote['before'], after=after, bonus=bonus)
+        gold=quote['gold'], before=quote['before'], after=after, bonus=bonus, tier=quote['tier'])
     _emit(game, state, 'officer_studied', city, [actor, target], details)
     return details
 
@@ -950,7 +946,13 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
 
 
 def view(game, state):
-    result = dict(schema=SCHEMA, rules=deepcopy(RULES), cities={}, factions={},
+    rules = deepcopy(RULES)
+    if state is not None:
+        rules.update(deepcopy(game.catalog.data.get('facility_rules',{})))
+    rules.update(study_cap=scholarship.CAP, study_step=scholarship.STEP,
+                 study_bands=[[limit, fee, scholarship.gain(low), scholarship.gain(high)]
+                              for limit, fee, low, high in scholarship.BANDS])
+    result = dict(schema=SCHEMA, rules=rules, cities={}, factions={},
         equipment_catalog={slot:deepcopy(list(rows)) for slot,rows in
             (('weapon',_equipment().WEAPONS),('armor',_equipment().ARMORS))})
     if state is None:
@@ -960,7 +962,6 @@ def view(game, state):
     seats = public_granary.headquarters(game, state)
     if public_granary.enabled(state):
         result['headquarters'] = seats
-    result['rules'].update(deepcopy(game.catalog.data.get('facility_rules',{})))
     result['factions'] = {owner: dict(policy=deepcopy(policy)) for owner,policy in pool['factions'].items()}
     for key, city in state.cities.items():
         row = pool['cities'][key]
@@ -1027,7 +1028,7 @@ def view(game, state):
 def validate(game, state):
     _validate_rules(game)
     pool = _pool(state)
-    if not isinstance(pool,dict) or set(pool)-{'harvest', AI_DEVELOPMENT_FIELD}!=_FIELDS or pool['schema']!=SCHEMA:
+    if not isinstance(pool,dict) or set(pool)-{'harvest', AI_DEVELOPMENT_FIELD}!=_FIELDS or pool['schema'] not in (SCHEMA, scholarship.LEGACY):
         raise ValueError('Facilities schema')
     if AI_DEVELOPMENT_FIELD in pool:
         ai_version = pool[AI_DEVELOPMENT_FIELD]
@@ -1071,8 +1072,11 @@ def validate(game, state):
         if ident not in state.officers or not _int(bonus,1,89):
             raise ValueError('Facilities study reference')
         base=_base_profile(game,state,ident)
-        # Retain study earned while the previous catalog allowed enrollment.
-        eligible_before = ('intellect' in base.reviewed and base.source_stats['intellect'] < 80)
-        if ((base.intellect>=80 and not is_generated_ref(ident) and not eligible_before)
-                or bonus>89-base.intellect or state.officers[ident].profile!=learned_profile(state,ident,base)):
+        # Validate against the earliest attainable base, not today's career stage.
+        # v1 may already contain scores above 85; these cannot enroll again.
+        track = () if is_generated_ref(ident) else scholarship.path(game.catalog, state, ident)
+        start = game.catalog.data['start_year']
+        floor = scholarship.rating(track, start) if track else base.intellect
+        cap = RULES['study_cap'] if pool['schema'] == scholarship.LEGACY else scholarship.CAP
+        if bonus > cap-floor or state.officers[ident].profile != learned_profile(state, ident, base):
             raise ValueError('Facilities learned profile')

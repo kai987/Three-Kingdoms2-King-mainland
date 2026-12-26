@@ -153,10 +153,11 @@ class FacilityTests(unittest.TestCase):
         self.assertGreater(state.officers[clerk].health,60)
 
     def test_school_all_three_knowledge_bands_have_exact_cost_and_one_draw(self):
-        for ident,cost,low,high in ((2,30,5,9),(3,20,8,12),(4,10,6,10)):
+        for ident,cost,low,high in ((2,90,5,9),(3,60,8,12),(4,30,6,10),(5,30,6,10)):
             with self.subTest(officer=ident):
                 game,state=fixture();before=state.officers[ident].profile.intellect
-                expected=deepcopy(state.rng);after=min(89,before+low+expected.next()%(high-low+1))
+                expected=deepcopy(state.rng);roll=low+expected.next()%(high-low+1)
+                after=min(85,before+(roll*33+50)//100)
                 receipt=facilities.study(game,state,dict(city='capital',actor=1,officer=ident),'one')
                 self.assertEqual((receipt['gold'],receipt['after']),(cost,after))
                 self.assertEqual(state.rng,expected)
@@ -172,13 +173,39 @@ class FacilityTests(unittest.TestCase):
                 self.assertNotIn('test_only',original.basis)
                 facilities.validate(game,state)
         game,state=fixture()
-        self.fails(game,state,facilities.study,dict(city='capital',actor=1,officer=5))
-        for _ in range(20):
+        self.fails(game,state,facilities.study,dict(city='capital',actor=1,officer=1))
+        state.cities['capital'].gold=4000
+        for _ in range(40):
             self.reset(game,state)
-            if state.officers[2].profile.intellect>=80:break
+            if state.officers[2].profile.intellect>=85:break
             facilities.study(game,state,dict(city='capital',actor=1,officer=2),'one')
-        self.assertLessEqual(state.officers[2].profile.intellect,89)
-        self.assertGreaterEqual(state.officers[2].profile.intellect,80)
+        self.assertEqual(state.officers[2].profile.intellect,85)
+        self.reset(game,state)
+        self.fails(game,state,facilities.study,dict(city='capital',actor=1,officer=2))
+        facilities.validate(game,state)
+
+    def test_tuition_all_tiers_and_rolls_include_84_without_overshoot(self):
+        from remake import scholarship
+        self.assertEqual([scholarship.gain(x) for x in range(5,13)], [2,2,2,3,3,3,4,4])
+        game,state=fixture()
+        person=state.officers[5]
+        for tier, xp in enumerate((0,1000,2000,3500,5000,7500,10000,15000)):
+            person.experience=xp
+            for score,base in ((30,90),(31,60),(60,60),(61,30),(79,30),(80,30),(84,30)):
+                person.profile=replace(person.profile,intellect=score)
+                q=facilities._study_quote(game,state,person)
+                self.assertEqual(q['gold'],base+10*tier)
+                self.assertLessEqual(q['after_max'],85)
+                if score==84:
+                    self.assertEqual((q['gain_min'],q['gain_max']),(1,1))
+        game.catalog.profiles[5]=person.profile
+        state.cities['capital'].gold=99
+        payload=dict(city='capital',actor=1,officer=5)
+        self.fails(game,state,facilities.study,payload)
+        state.cities['capital'].gold=100
+        facilities.study(game,state,payload,'one')
+        self.assertEqual((person.profile.intellect,state.cities['capital'].gold),(85,0))
+        self.assertIsNone(facilities._study_quote(game,state,person))
         facilities.validate(game,state)
 
     def test_generated_learning_uses_independent_base_profile(self):

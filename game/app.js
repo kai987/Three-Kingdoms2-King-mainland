@@ -5,6 +5,7 @@ let cloudSave=null,cloudSaveUI=null;
 let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDevelopmentUI=null,diplomacyUI=null;
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
+let farmMode=0;
 let weatherLayerVisible=false,disasterMap=null;
 const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
@@ -1088,6 +1089,11 @@ function selectFaction(){
   <p id="setup-summary" class="small" aria-live="polite"></p>
   <details class="setup-options"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">進階設定與劇本資料</span><span data-locale-only="ja" data-l10n-native="ja">詳細設定・シナリオ資料</span></summary>${catalogSummary}<p id="lifespan-help" class="small">${battleText('選「無」時，武將不會因年齡自然死亡。','「なし」では、武将は加齢による自然死を迎えません。')}</p><details class="difficulty-notes"><summary>游戏难度</summary><p class="small" id="difficulty-help">简单：较少进攻，使用普通攻击；普通：长期目标、双路协同；困难：更积极进攻、三路协同与完整计略评估。各档沿用相同的资源与战斗规则。</p></details>
   ${option.main_scenario?`<details class="scenario-notes"><summary>剧本资料与配置范围</summary>${scenarioKind}<p>${escapeHtml(option.main_scenario.summary)}</p>${scenarioExtra}<p>本作${option.cities}城改编，现有${option.configured}份完整属性。${option.main_scenario.virtue_default_policy?'部分德值按用户指定暂设60，人物库可查评分来源。':''}新年代的部分归属为前后快照推定，未确认者不自动入场。</p>${option.main_scenario.city_chronology_note?`<p class="small">${escapeHtml(option.main_scenario.city_chronology_note)}</p>`:''}${scenarioSource}</details>`:scenarioKind}
+  <label class="field" for="farm-mode">${battleText('農政試行','農政の試行')}<select id="farm-mode">
+   ${[['原有糧產','従来の収穫'],['GIS 自然糧產','GIS 自然収量']].map(([zh,ja],n)=>
+    `<option value="${n}" data-l10n-native="${GameI18n.locale}" ${farmMode===n?'selected':''}>${battlePlain(zh,ja)}</option>`).join('')}
+  </select></label>
+  <p class="small">${battleText('試行僅用於新局。自然糧產依城區地形、熱量、降水與河流決定。史實劇本選史實壽命時，部分武將會逐年成長。','試行は新規開始時のみ選べます。地形・気温・降水・河川で収穫が変化します。史実シナリオで寿命を史実にすると一部の武将が年代に応じて成長します。')}</p>
   <details class="seed-settings"><summary>随机种子</summary><label class="seed-label" for="seed">随机种子<input id="seed" type="number" min="1" max="4294967295" step="1" value="2026" aria-describedby="seed-help"></label><p id="seed-help" class="small">控制招募、战斗等随机判定；相同种子与操作可重现战局。</p></details></details></div>`;
   $('#inspector').classList.add('setup-menu');
   const observerEntry=view.catalog.observer_mode?`<button id="begin-observation" aria-describedby="observation-help">${battleText('開始觀戰','観戦を開始')}</button>`:'';
@@ -1223,6 +1229,7 @@ function selectFaction(){
    $('#full-world').focus();
   };
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
+  $('#farm-mode').onchange=event=>{farmMode=Number(event.target.value);};
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
   bindNumberInput($('#seed'));
   const start=async f=>{
@@ -1232,7 +1239,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(farmMode?{agriculture:farmMode}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
@@ -4309,7 +4316,10 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
   abilityEvidence=`<p>${dates}</p>${sourceLinks?`<p>${sourceLinks}</p>`:''}`;
  }
  const pendingNote=p.alive==null?{pending_capacity:'本剧本所属势力的城内容量不足，本人尚未加入战局，不计入在籍人数。',scenario_excluded:'本剧本明确设为不登场，不会在后续月份自动加入。',pending_history:'本剧本的所属或驻城尚待考证，未自动加入战局。',pending_faction:'本剧本尚未接入所属势力，未自动加入战局。'}[a?.status]:null;
- openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${reviewLine}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}<p class="small">${p.review_547?battleText('政治','政治は'):p.politics_source==='estimated'?battleText('政治由知力與德值按 2 比 1 估算。','政治は知力と徳を 2 対 1 で加重した推定値です。'):battleText('五項基礎能力採用《三國志14》數值。','基本能力5項目は『三國志14』の値です。')}${battleText('影響農商開發、旬糧、親善、同盟、勸誘及策反。','農業・商業開発、旬ごとの兵糧、親善、同盟、勧誘と寝返りに影響します。')}</p>${p.study_gain?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">目前知 ${p.intellect}＝開局來源知 ${p.base_intellect}＋本局學問所成長 ${p.study_gain}；學習不會改寫人物來源資料。</p><p class="small" data-locale-only="ja" data-l10n-native="ja">現在の知 ${p.intellect}＝開始時の知 ${p.base_intellect}＋この戦役の学問所の成長 ${p.study_gain}。人物の出典データは書き換えません。</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a):''}${p.alive?`<p>当前战局：${escapeHtml(p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
+ openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${reviewLine}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}<p class="small">${p.review_547?battleText('政治','政治は'):p.politics_source==='estimated'?battleText('政治由知力與德值按 2 比 1 估算。','政治は知力と徳を 2 対 1 で加重した推定値です。'):battleText('五項基礎能力採用《三國志14》數值。','基本能力5項目は『三國志14』の値です。')}${battleText('影響農商開發、旬糧、親善、同盟、勸誘及策反。','農業・商業開発、旬ごとの兵糧、親善、同盟、勧誘と寝返りに影響します。')}</p>${p.career||p.study_gain?`<p class="small" data-career>${battleText(
+  `本年基礎知 ${p.career?.base??p.base_intellect} · 修學 ＋${p.study_gain||0} · 目前知 ${p.intellect}`,
+  `本年の基礎知 ${p.career?.base??p.base_intellect}・修学 ＋${p.study_gain||0}・現在の知 ${p.intellect}`)}
+  ${p.career?.next_year?battleText(`下次成長 ${p.career.next_year} 年 · 成熟值 ${p.career.final}`,`次の成長は${p.career.next_year}年・最終基礎値 ${p.career.final}`):''}</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a):''}${p.alive?`<p>当前战局：${escapeHtml(p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
  if(typeof GameDialogue!=='undefined'){
   const notes=['zh-Hant','ja'].map(language=>{
    const basis=GameDialogue.relation(view,id,language);

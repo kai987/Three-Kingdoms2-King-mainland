@@ -6,7 +6,7 @@ and rear-city frontier maintenance settles at the month rollover.
 from copy import deepcopy
 from heapq import heappop, heappush
 
-from . import economy_rules, grain_units, winter_agriculture, winter_climate, regional_hazards
+from . import agriculture, economy_rules, grain_units, winter_agriculture, winter_climate, regional_hazards
 from .route_hazards import route_allowed
 from .route_network import effective
 
@@ -119,7 +119,8 @@ def production_basis(game, state, city_id, row, town=None):
     town = town_level(game, state, city_id) if town is None else town
     return (town, facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
             base['land'], base['industry'], base['population'], base['governance'],
-            economy_rules.version(state), grain_units.scale(), grain_units.current_rations())
+            economy_rules.version(state), grain_units.scale(), grain_units.current_rations(),
+            agriculture.factor(game, state, city_id) if agriculture.FIELD in state.extension else 1000)
 
 
 def _normal_income(game, city_id, state, date, town):
@@ -142,6 +143,8 @@ def _normal_income(game, city_id, state, date, town):
     if city_id in state.cities:
         income = city_development.adjust_income(game, state, city_id, income, town=town, date=date)
     income = _test_income(game, scale_monthly_grain(facilities.adjusted_income(state, city_id, income)))
+    if agriculture.FIELD in state.extension:
+        income['grain'] = (income['grain'] * agriculture.factor(game, state, city_id) + 500) // 1000
     if cache is not None:
         cache[key] = income.copy()
     return income

@@ -32,6 +32,8 @@
     field('土地開發倍率','土地の収穫倍率',times(detail.land_multiplier),'land-multiplier')+
     field('稅率','税率',rate(detail.tax_rate),'tax')+
     field('災害損傷','災害損傷',number(detail.damage)+'/50','damage')+
+    (detail.farming?field('自然糧產','自然収量',rate(detail.farming.natural/10),'natural')+
+     field('含農政倍率','農政込みの倍率',rate(detail.farming.total/10),'farming'):'')+
     field('常規月產糧','月間の通常収穫',number(detail.regular_grain),'production')+
     field('民政官累計加成','民政官の累積補正','+'+number(detail.civil_bonus),'civil-bonus')+
     field('居民月耗糧','住民の月間消費',number(detail.civilian_grain)+' ('+rate(detail.resident_rate_percent)+')','civilian')+

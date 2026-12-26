@@ -19,7 +19,7 @@ from . import battle_command, seismic_field
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
-from . import history_arc, strategy
+from . import history_arc, strategy, scholarship, agriculture
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
 from . import civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
 from .campaign_expansion import ExpandedCampaign
@@ -417,7 +417,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         return civil_staff.definition(state.extension['civil_staff']['people'][ident]) if is_generated_ref(ident) else history_arc.definition(state,self.catalog.definitions[self.catalog.by_id[ident]['person_id']])
 
     def person_profile(self, state, ident):
-        base = civil_staff.officer_profile(state.extension['civil_staff']['people'][ident]) if is_generated_ref(ident) else self.catalog.profiles[ident]
+        base = facilities._base_profile(self, state, ident)
         return facilities.learned_profile(state,ident,base)
 
     def all_person_definitions(self, state):
@@ -559,6 +559,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         for owner, policy in state.extension['treasury']['factions'].items():
             policy['enabled'] = owner != faction
         state.extension['facilities'] = facilities.empty(self,state)
+        scholarship.refresh(self, state, opening=True)
         state.extension['city_development'] = city_development.empty(self,state)
         grain_market.initialize(self, state)
         market_pricing.initialize(state)
@@ -686,6 +687,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise GameError('操作参数无效。')
                     candidate = self._new(payload.get('faction'), payload.get('seed'),
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+                    if agriculture.FIELD in payload:
+                        agriculture.configure(self, candidate, payload[agriculture.FIELD])
                     if public_granary.FIELD in payload:
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
                     if battle_survey.RULE in payload:
@@ -1130,6 +1133,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         self._note(state, f'{name}此前已死亡，本年仅完成年代核对。')
                     else:
                         self._note(state, f'{name}到达寿命边界，释放兵员{released}归原城。')
+            scholarship.refresh(self, state)
             state.calendar_cursor = state.year
             self._note(state, f'新年更新人物库，记录{count}项年代事件；未自动招募或复活人物。')
         regular_incomes = {}
@@ -1349,7 +1353,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 raw['rng'] = SeedRng(**raw['rng'])
                 officers = {}
                 upgrades = {}
-                profile_state = SimpleNamespace(extension=extension)
+                profile_state = SimpleNamespace(extension=extension, year=raw['year'])
                 for key, row in raw['officers'].items():
                     ident = deserialize_officer_ref(key, self.catalog.rules)
                     person_id = ident if is_generated_ref(ident) else self.catalog.by_id[ident]['person_id']

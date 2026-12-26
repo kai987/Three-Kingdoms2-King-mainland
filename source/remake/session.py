@@ -241,6 +241,9 @@ class CampaignSession:
                 active_bill = garrison_grain_cost(self.game.catalog.data, key, year, month, stationed.get(key, 0), 0)
                 facility = result['catalog']['facilities']['cities'][key]
                 details[key] = _agricultural_balance(factors, balance, bonus, active_bill, wage, facility)
+                if 'agriculture' in state.extension:
+                    from . import agriculture
+                    details[key]['farming'] = agriculture.details(self.game, state, key)
                 if town < 3 and city.owner == state.player:
                     next_town = town + 1
                     revised = monthly_income(self.game, key, state, town=next_town)

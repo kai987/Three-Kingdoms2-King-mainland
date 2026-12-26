@@ -172,7 +172,14 @@
    }
    if(active.service==='school'){
     const quote=targetQuote('students',active.student);
-    return `<fieldset><legend>${text('學問所求學','学問所で学ぶ')}</legend>${select('facility-student',text('求學武將','学ぶ武将'),active.student,[...(source.students||[])].sort((a,b)=>b.before-a.before||stable(a.id,b.id)).map(p=>[p.id,officerLabel(p.id)]))}<p class="small" id="facility-study-preview">${quote?text(`花費金${shown(quote.gold)}；知 ${shown(quote.before)} → ${range(quote.after_min,quote.after_max)}（增加${range(quote.gain_min,quote.gain_max)}）。知80以上不能再求學。`,`資金${shown(quote.gold)}を使い、知${shown(quote.before)} → ${range(quote.after_min,quote.after_max)}（+${range(quote.gain_min,quote.gain_max)}）。知80以上は学べません。`):text('本城沒有可求學的武將。','この都市に学べる武将はいません。')}</p></fieldset>`;
+    const cost=quote?.tier===undefined?'':text(`經驗等級 ${shown(quote.tier)} · 基本費 ${shown(quote.tuition)} ＋ ${shown(quote.gold-quote.tuition)}`,
+     `経験段階 ${shown(quote.tier)}・基本料 ${shown(quote.tuition)} ＋ ${shown(quote.gold-quote.tuition)}`);
+    const change=quote?text(`花費金${shown(quote.gold)} · 知 ${shown(quote.before)} → ${range(quote.after_min,quote.after_max)}`,
+     `資金${shown(quote.gold)}・知 ${shown(quote.before)} → ${range(quote.after_min,quote.after_max)}`):
+     text('本城沒有可求學的武將。','この都市に学べる武将はいません。');
+    return `<fieldset><legend>${text('學問所求學','学問所で学ぶ')}</legend>${select('facility-student',text('求學武將','学ぶ武将'),active.student,[...(source.students||[])].sort((a,b)=>b.before-a.before||stable(a.id,b.id)).map(p=>[p.id,officerLabel(p.id)]))}
+     <p class="small" id="facility-study-preview">${change}${cost?`<br>${cost}`:''}</p>
+     <p class="small">${text('知未滿 85 可報名，修學最高至 85。經驗每升一級多收 10 金。','知が85未満の武将が対象です。修学の上限は85で、経験が1段階上がるごとに資金10が加算されます。')}</p></fieldset>`;
    }
    if(active.service==='market'){
     const regional=row()?.market?.price&&options.openRegional?`<p class="small" id="facility-market-price-basis"></p><button type="button" id="facility-regional-market">${text('區域市場與調糧','地域市場・兵糧輸送')}</button>`:'';

@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from dataclasses import replace
 from .errors import GameError
 from . import grain_units, historical_campaigns, history_arc, observer, southern_mission, three_visits
-from . import ability_review, battle_command, battle_experience, field_ambush
+from . import ability_review, battle_command, battle_experience, field_ambush, scholarship
 from . import presentation, equipment, command_books, battle_grid, siege, battle_allegiance, battle_services, officer_relations, battle_supply, battle_conditions, battle_placement, battle_auto_deployment
 from . import battle_reinforcements, route_hazards
 from .officers import (YearState, experience_tier, initialize_officer, integer,
@@ -137,7 +137,7 @@ class ExpandedCampaign:
                 city = home.id
             if city not in state.cities:
                 continue
-            state.officers[ident] = initialize_officer(person, ident, self.catalog.profiles[ident],
+            state.officers[ident] = initialize_officer(person, ident, scholarship.base(self.catalog, state, ident),
                 **appearance_values(self.catalog.profiles[ident], row.get('initialization'), faction_id=faction),
                 faction_id=faction,
                 year=state.year, rules=self.catalog.rules, resolve_death_year=resolve_death_year)
@@ -1457,7 +1457,15 @@ class ExpandedCampaign:
                 faction=officer.faction_id if officer else None, alive=officer.alive if officer else None,
                 location=(state.extension['free_locations'].get(str(ident)) if state else
                           self.catalog.data['appearance_locations'].get(person.person_id)),
-                intellect=intellect, study_gain=intellect - profile.intellect if officer else 0)
+                intellect=intellect, study_gain=state.extension['facilities']['study'].get(str(ident), 0) if officer else 0)
+            if state and person.person_id in scholarship.PATHS:
+                track = scholarship.path(self.catalog, state, ident)
+                if track:
+                    stage = scholarship.rating(track, date)
+                    entry['career'] = dict(base=stage, final=track[-1][1],
+                        next_year=next((yr for yr, _ in track if yr > date), None))
+                    if officer is None:
+                        entry['intellect'] = stage
             if runan_refuge and person.person_id == runan_campaign.GONG_DU:
                 entry['retirement_reason'] = 'whereabouts_unknown'
             if str(ident) in prisoners:
@@ -1476,6 +1484,10 @@ class ExpandedCampaign:
         if 'observer_control' in x:
             fields.add('observer_control')
             observer.validate_control(self.catalog,state)
+        from . import agriculture
+        if agriculture.FIELD in x:
+            fields.add(agriculture.FIELD)
+            agriculture.validate(self, state)
         if public_granary.POOL in x:fields.add(public_granary.POOL)
         if road_disasters.POOL in x:fields.add(road_disasters.POOL)
         if 'city_development' in x:fields.add('city_development')

@@ -728,3 +728,36 @@ class DevelopmentCampaignTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AgriculturalRegionTests(unittest.TestCase):
+    path = ROOT/'game/data/campaigns/208-10.json'
+
+    def test_geographic_factor_hits_only_production_and_roundtrips(self):
+        from remake import agriculture
+        from remake.city_economy import monthly_income
+        session = CampaignSession([self.path], record_journal=False)
+        payload = dict(faction='wei', seed=2026, full_world=True)
+        base = session.command('new',payload,0)
+        old = session.game.state
+        baseline = {key:monthly_income(session.game, key, old) for key in old.cities}
+        view = session.command('new',dict(payload,agriculture=1),session.revision)
+        state = session.game.state
+        self.assertEqual(old.rng, state.rng)
+        self.assertEqual(old.cities, state.cities)
+        self.assertGreater(agriculture.natural(session.game.catalog, 'wujun'),
+                           agriculture.natural(session.game.catalog, 'dunhuang'))
+        for key, expected in baseline.items():
+            self.assertIn(key, agriculture.BASE)
+            factor = view['catalog']['city_agriculture'][key]['farming']['natural']
+            self.assertTrue(850 <= factor <= 1150)
+            self.assertEqual(monthly_income(session.game, key, state),
+                             dict(expected,grain=(expected['grain']*factor+500)//1000))
+            self.assertNotIn('farming',base['catalog']['city_agriculture'][key])
+        saved = session.export_save(compact=True)
+        session.load_save(saved, session.revision)
+        self.assertEqual(saved,session.export_save(compact=True))
+        for bad in (-1, 99, True, '1'):
+            with self.assertRaises(GameError):
+                session.command('new',dict(payload,agriculture=bad),session.revision)
+            self.assertEqual(saved,session.export_save(compact=True))

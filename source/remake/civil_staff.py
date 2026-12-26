@@ -636,7 +636,8 @@ def migrate_profiles(campaign, state):
         if officer is None:
             continue
         if ident in study:
-            remaining = facilities.RULES['study_cap'] - profile['intellect']
+            ceiling = facilities.RULES['study_cap'] if state.extension['facilities']['schema'] == facilities.scholarship.LEGACY else facilities.scholarship.CAP
+            remaining = ceiling - profile['intellect']
             if remaining > 0:
                 study[ident] = min(study[ident], remaining)
             else:

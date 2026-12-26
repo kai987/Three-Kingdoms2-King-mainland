@@ -66,10 +66,10 @@ class AbilityReviewTests(TestCase):
         base = self.catalog.profiles[i]
         self.assertEqual(scores(base), (3, 5, 38, 50, 68))
         state = NS(extension={'facilities': {'study': {}}})
-        person = NS(person_id=pid, runtime_id=i, profile=base)
+        person = NS(person_id=pid, runtime_id=i, profile=base, experience=0)
         self.assertEqual(tactical_ai.maximum_tactic(person), 1)
         q = facilities._study_quote(NS(catalog=self.catalog), state, person)
-        self.assertEqual((q['gold'], q['after_min'], q['after_max']), (20, 46, 50))
+        self.assertEqual((q['gold'], q['after_min'], q['after_max']), (60, 41, 42))
         state.extension['facilities']['study'][str(i)] = 8
         person.profile = facilities.learned_profile(state, i, base)
         self.assertEqual(tactical_ai.maximum_tactic(person), 3)
@@ -93,6 +93,7 @@ class AbilityReviewTests(TestCase):
             game = Campaign(catalog, record_journal=False)
             game.command('new', dict(faction='observer', seed=2026), 0)
             if bonus:
+                game.state.extension['facilities']['schema'] = 'tk2-facilities-v1'
                 game.state.extension['facilities']['study'][str(i)] = bonus
                 game.state.officers[i].profile = game.person_profile(game.state, i)
                 treasures.synchronize(game, game.state)
@@ -117,7 +118,7 @@ class AbilityReviewTests(TestCase):
             resolve.assert_called_once_with(catalog)
 
     def test_legacy_battle_reconciles_only_the_matching_martial_score(self):
-        with patch.dict(ADJUSTMENTS, {}, clear=True):
+        with patch.dict(ADJUSTMENTS, {}, clear=True), patch.object(facilities, 'SCHEMA', 'tk2-facilities-v1'):
             game = Campaign(Catalog(self.path), record_journal=False)
             game.state = state = game._new('wei', 2026)
             game._start_expanded_battle(state, state.cities['runan'], state.cities['lujiang'], [101])
@@ -137,7 +138,7 @@ class AbilityReviewTests(TestCase):
         self.assertEqual(target.state.battle, expected)
 
     def test_old_study_cap_public_load_and_no_repeat_on_read(self):
-        with patch.dict(ADJUSTMENTS, {}, clear=True):
+        with patch.dict(ADJUSTMENTS, {}, clear=True), patch.object(facilities, 'SCHEMA', 'tk2-facilities-v1'):
             game = Campaign(Catalog(self.path), record_journal=False)
             game.command('new', dict(faction='wei', seed=2026), 0)
             for ident, bonus in ((617, 17), (655, 9)):
@@ -177,3 +178,57 @@ class AbilityReviewTests(TestCase):
             with self.assertRaises(GameError):
                 target.load_save(data, 0)
             self.assertIsNone(target.state)
+
+
+class HistoricalLearningTests(TestCase):
+    def test_career_and_school_have_separate_saved_bases(self):
+        from remake import scholarship
+        catalog = Catalog(ROOT/'game/data/campaigns/208-10.json')
+        game = Campaign(catalog, record_journal=False)
+        game.state = state = game._new('wei', 2026)
+        pids = tuple(scholarship.PATHS)
+        ids = [catalog.ids[p] for p in pids]
+        values = lambda s: [s.officers[i].profile.intellect for i in ids]
+        self.assertEqual(values(state), [46, 76, 48])
+        unaged = game._new('wei', 2026, lifespan='none')
+        self.assertEqual(values(unaged), [55, 89, 53])
+        self.assertEqual(state.rng, unaged.rng)
+        ident = ids[1]
+        state.extension['facilities']['study'][str(ident)] = 3
+        state.officers[ident].profile = game.person_profile(state, ident)
+        treasures.synchronize(game, state)
+        saved = game.export_save()
+        restored = Campaign(catalog, record_journal=False)
+        restored.load_save(saved, 0)
+        self.assertEqual(restored.export_save(), saved)
+        entry = next(row for row in restored.view()['catalog']['library'] if row['id'] == ident)
+        self.assertEqual((entry['study_gain'], entry['career']['base'], entry['intellect']), (3, 76, 79))
+        before = deepcopy(state.rng)
+        state.year = 210
+        scholarship.refresh(game, state)
+        self.assertEqual(values(state), [46, 87, 53])
+        self.assertIsNone(facilities._study_quote(game, state, state.officers[ident]))
+        scholarship.refresh(game, state)
+        self.assertEqual(values(state), [46, 87, 53])
+        state.year = 219
+        scholarship.refresh(game, state)
+        self.assertEqual(values(state), [55, 92, 53])
+        self.assertEqual(state.rng, before)
+        self.assertEqual(catalog.profiles[ident].intellect, 89)
+
+    def test_annual_cursor_updates_once_and_skips_fantasy(self):
+        from remake import scholarship
+        c = Catalog(ROOT/'game/data/campaigns/208-10.json')
+        game = Campaign(c, record_journal=False)
+        s = game._new('observer', 2026)
+        ident = c.ids['san14-candidate-0988']
+        self.assertEqual(s.officers[ident].profile.intellect, 76)
+        with patch.object(scholarship, 'refresh', wraps=scholarship.refresh) as update:
+            s.year, s.month = 210, 1
+            game._monthly_calendar(s)
+            self.assertEqual(s.officers[ident].profile.intellect, 84)
+            s.month = 2
+            game._monthly_calendar(s)
+            self.assertEqual(update.call_count, 1)
+        with patch.dict(c.data['main_scenario'], group='if'):
+            self.assertFalse(scholarship.enabled(c, s))
