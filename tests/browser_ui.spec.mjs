@@ -3681,7 +3681,12 @@ async function verifyOpeningBatch(page,testInfo,batchId){
   const freePeople=openingReference.initial_free_officers.map(row=>row.person_id).sort();
   expectedServing+=servingPeople.length;expectedFree+=freePeople.length;
   await page.locator('#scenario').selectOption(scenario);
+  // Changing a chapter stages its map across two animation frames. The old
+  // jump list remains in the DOM (inert) until the preview is committed.
+  await expect(page.locator('#chapter-loading')).toHaveCount(0);
+  await expect(page.locator('#scenario')).toHaveValue(scenario);
   const cities=await page.locator('#city-jump option').evaluateAll(rows=>rows.map(row=>row.value));
+  assert.deepEqual([...cities].sort(),[...catalog.active_cities].sort(),scenario+' preview coverage');
   // Read-only previews are served by the shipped Worker. They neither create a
   // campaign nor consume RNG; new campaigns below use only visible controls.
   const previews=JSON.parse(await page.evaluate(async({scenario,cities})=>{
@@ -3822,8 +3827,7 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    assert.equal(live.loyalty,officer.loyalty,`${scenario}/${officer.person_id} preview-live loyalty`);
   }
   if(scenario==='mainland238-01'){
-   // New retainers must be commandable people, with their bound white
-   // portrait in the actual detail dialog, not merely reference-file rows.
+   // Check the new retainers' painted portraits in the actual detail dialog.
    const roster=saved.state.cities.liaodong.roster.officer_ids;
    expect(roster).toHaveLength(12);
    expect(Object.values(saved.state.officers).filter(row=>row.faction_id==='gongsun')).toHaveLength(15);

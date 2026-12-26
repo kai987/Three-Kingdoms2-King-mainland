@@ -4,3 +4,6 @@ build/m559/recheck-ui.log:  ✓  3 [touch-chromium] › tests/browser_ui.spec.mj
 build/m559/recheck-ui.log:  3 passed (1.2m)
 build/m559/equipment-new.log:  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:4391:1 › actual equipment appears in city intelligence and person details with server weight previews, exclusive initial gear and saved replacements (33.2s)
 build/m559/equipment-new.log:  1 passed (34.5s)
+build/m559/openings2.log:  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:3863:1 › first batch of real Worker openings keeps preview and live initial stats aligned (1.1m)
+build/m559/openings2.log:  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:3867:1 › second batch of real Worker openings keeps preview and live initial stats aligned (59.8s)
+build/m559/openings2.log:  2 passed (2.1m)

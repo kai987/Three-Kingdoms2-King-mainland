@@ -15,4 +15,5 @@
 
 - 5.57 的州胡另驗歸屬與氣候。279 年原有 213 城和 14 個擴圖城市的條件保留。按 94 與 89 兩個已核准統率檢查關羽、夏侯惇的攻防預測。部署、高原、轉陣營和潰退分別核對指揮面板、真實守軍、太守與非主目標。郭汜在 192 年五月可能變節，分開驗證仍效忠時的長安事件與轉投他方時的拒絕。
 - 115 城行軍舊檔以原有能力與太守格式復算，完整存檔與 RNG 仍須符合原摘要。寒區補給保留 5.46 狀態獨立復算，再測現行四組。運輸安全直接對照 [5.55 既存逐旬紀錄](../map-555/after.tsv)，四組 12 個狀態與亂數紀錄逐一相同，未配對 0。保留所有舊版來源與到貨、改道、金額斷言。
-- 從根目錄執行 `MARCH_CORE_BACKEND=python PYTHONPATH=source:tests python3 -B -m unittest -v $(cat docs/verification/court-558/cases.txt)`，[本機 26 項結果](ci-paired.log)。安裝專案瀏覽器依賴並建置 build/web 後，使用 tools/browser-tests/playwright.config.mjs，單一 worker 依 [四個測試名稱](ci-browser.log) 驗證。裝備用例保留完整存檔比對，經瀏覽器傳送 JSON 字串並只傳本次所需的視圖資料。換季地圖的災情標記改由圖層開關控制。
+- 從根目錄執行 `MARCH_CORE_BACKEND=python PYTHONPATH=source:tests python3 -B -m unittest -v $(cat docs/verification/court-558/cases.txt)`，[本機 26 項結果](ci-paired.log)。安裝專案瀏覽器依賴並建置 build/web 後，使用 tools/browser-tests/playwright.config.mjs，單一 worker 依 [六個測試名稱](ci-browser.log) 驗證。裝備用例保留完整存檔比對，經瀏覽器傳送 JSON 字串並只傳本次所需的視圖資料。換季地圖的災情標記改由圖層開關控制。
+- 另在兩組實機開局檢查發現讀取上一個劇本的城池，首輪兩組的兵力合計偏低。現須等待劇本載入指示結束，同時驗證目標劇本及全部城池 ID，才進行預覽及存檔驗證。兩組皆通過。
