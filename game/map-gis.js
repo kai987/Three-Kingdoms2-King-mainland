@@ -36,6 +36,9 @@
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
   ['typhoon',{x:1105,y:894,zoom:4.3}],
+  ['yilou',{x:1529,y:221,zoom:22}],
+  ['shanyin',{x:1259,y:591,zoom:23}],
+  ['dunxun',{x:695,y:1184,zoom:22}],
   ['border',{x:775,y:867,zoom:19}],
   ['zhouhu',{x:1421.5,y:496.5,zoom:12}],
   ['xiapi',{x:1180,y:481,zoom:21}],
@@ -215,6 +218,9 @@
   }
   function buildLayer(activeIds,routes,discoveredIds,symbols,centres){
    const land=[],spans=new Map(),landings=new Map(),piers=[],lanes=new Map(),used=new Set();
+   const seen=new Set();
+   // Regular services own a common trunk before optional exploration lines.
+   const pending=new Map();
    for(const r of routes){
     if(!activeIds.has(r.from)||!activeIds.has(r.to))continue;
     const v=voyageIndex.get(r.id)||voyageIndex.get('historical_canal_'+r.canal)||
@@ -222,17 +228,20 @@
     if(!v)continue;
     for(const k of v.stops)used.add(k);
     for(const [key,rev] of v.parts){
-     if(lanes.has(key))continue;
+     if(!pending.has(key))pending.set(key,{r,v,rev});
+    }
+   }
+   const ordered=[...pending].sort(([a],[b])=>Number(data.paths[a][0]==='explore')-Number(data.paths[b][0]==='explore'));
+   for(const [key,{r,v,rev}] of ordered){
      const [kind,ps]=data.paths[key];
      const found=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
-     const parts=root.GameSurveyView?.reaches(root.GameMapSurvey,key,kind,ps,rev)??[[kind,rev?reverse(ps):ps]];
+     const parts=root.GameSurveyView?.visibleReaches(seen,key,kind,ps,rev)??[[kind,rev?reverse(ps):ps]];
      lanes.set(key,parts.map(([medium,points],i)=>{
       const sea=medium==='sea'||medium==='explore';
       const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
       return '<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
        (found?' data-discovered-route="'+v.id+'"':'')+(r.one_way&&i===parts.length-1?' marker-end="url(#oneway-river-arrow)"':'')+' d="'+line(points)+'"/>';
      }).join(''));
-    }
    }
    function crossing(ps){
     const a=ps[0],b=ps.at(-1),key=[a,b].map(p=>p.map(v=>v.toFixed(5)).join(',')).sort().join(':');
@@ -293,6 +302,9 @@
     const [bank,berth,modes]=data.ports[k],sea=modes.includes('sea')||modes.includes('explore'),kind=sea?'sea':'river';
     const [x,y]=landing(k);
     const scale=root.GameHarbours.portScale??.028,local=globalThis.RegionalArt?.port(k);
+    const island=root.GameCoasts?.islets[k];
+    if(island)icons.push(`<path data-islet="${k}" d="${line(island)}Z" fill="#76873e" stroke="#ecc993" stroke-width=".12"/>`);
+    if(island)icons.push(`<text class="islet-caption" x="${x}" y="${y+3.1}" text-anchor="middle">島港</text>`);
     icons.push('<use data-landing="'+k+'" data-port-kind="'+kind+'" href="#'+(local?'port-'+local:'quay-'+kind)+'" transform="translate('+x+' '+y+') scale('+(berth[0]>bank[0]?-scale:scale)+' '+scale+')"/>');
    }
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+

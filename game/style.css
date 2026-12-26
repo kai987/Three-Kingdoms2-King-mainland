@@ -1585,7 +1585,13 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 
 /* Map 2.1. Land below the road network, small insignia above the castles. */
 #stage:not([data-topic=realm][data-realms=on]) :is(#realm-areas,#realm-marks){display:none}
+.islet-caption{display:none}
+#world-map[data-range=local] .islet-caption{display:inline;font:700 1.85px var(--ui);fill:#ffedc1;stroke:#292114;stroke-width:.38px;paint-order:stroke;stroke-linejoin:round}
 .realm-tints{opacity:.46}
+.coast-rim{stroke:#15211f;stroke-width:.85;fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.realm-tints .coast-rim{stroke:#ffdd9a;stroke-opacity:.55}
+#district-layer .coast-rim{stroke:#24241ee0;stroke-width:1.1}
+#people-areas .coast-rim{stroke-opacity:.68}
 .realm-tints [data-territory],#people-areas [data-people-district]{
  stroke:#15211f;stroke-width:.85;vector-effect:non-scaling-stroke;stroke-linejoin:round
 }

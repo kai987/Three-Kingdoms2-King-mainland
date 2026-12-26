@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../game');
 for(const name of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','world-chart','land-chart',
  'map-river-curves','project-map','map-geo-bridges','map-extent','map-administration','map-rim-districts','map-rim-data','map-rim',
- 'map-gis-data','map-survey','map-zhouhu','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
+ 'map-gis-data','map-survey','map-zhouhu','map-coasts','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
 const R=require('../game/map-realms.js'),realms=R.create(GameMapRelief),atlas=GameMapSurvey;
 const pack=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',[
  'import json,sys',"sys.path.insert(0,'source')",'from remake.world_campaign import additions',
@@ -94,7 +94,12 @@ function check(mesh,ids,owners,epoch){
   const {head,body}=drawings[a-1][0].ink;
   (left==='neutral'||right==='neutral'?frontier:internal).push(head+body);
  }
+ const visible=R.outlines(mesh,owners);
+ assert(mesh.edges.every(e=>!e.subtle));
+ assert.equal(visible.frontier,mesh.outer.filter(e=>!e.subtle&&owners[e.a]!=='neutral').reduce((s,e)=>s+e.d,
+  R.borders(mesh.edges,owners).frontier));
  const seen=R.borders(mesh.edges,owners,mesh.outer);
+ assert.equal(seen.internal,visible.internal);
  assert.deepEqual(seen.internal.split('M').slice(1).sort(),internal.sort(),String(epoch));
  assert.deepEqual(seen.frontier.split('M').slice(1).sort(),frontier.sort(),String(epoch));
 }
@@ -131,6 +136,23 @@ for(const folder of ['campaigns','supplements']){
     assert.equal(local.paths[i],paths[i],c.id);
     assert.equal(local.areas.get(c.id),areas.get(c.id),c.id);
    }
+  }
+  const places=full.map(c=>[c.id,...GameMapRegistration.position(c)]);
+  const titles=R.titleSites(mesh,places,owners);
+  for(const {i,x,y,size,area} of titles){
+   const p=Math.floor((y-grid.oy)/grid.step)*grid.width+Math.floor((x-grid.ox)/grid.step);
+   assert.equal(owners[zones[p]-1],owners[i]);
+   assert.notEqual(owners[i],'neutral');
+   assert.notEqual(grid.costs[p],3);
+   assert(size>=8&&size<=50&&area>0);
+  }
+  if(epoch===20810&&folder==='campaigns'){
+   const by=id=>titles.filter(t=>owners[t.i]===id);
+   assert.equal(by('wei').length,1);
+   assert.equal(by('realm_taxila').length,2);
+   assert(by('wei')[0].size>by('wu')[0].size);
+   assert(['yilou','kuaiji','wujun'].every(id=>mesh.details[ids.indexOf(id)]));
+   assert.equal(R.titleSites(mesh,places,owners.map(()=>'neutral')).length,0);
   }
   check(local,ids.slice(0,core.length),owners,epoch);
   check(mesh,ids,owners,epoch);

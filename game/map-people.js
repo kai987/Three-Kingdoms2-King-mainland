@@ -76,7 +76,9 @@
     const value=row[metric];
     if(!selected.has(row.id)||!Number.isFinite(value))return '';
     const level=Math.round((ramp.length-1)*Math.sqrt(value/scale));
-    return `<path data-people-district="${escape(row.id)}" data-area="${row.area}" fill="${ramp[level]}" d="${paths[i]}"/>`;
+    const ink=report.mesh.details?.[i];
+    return `<path data-people-district="${escape(row.id)}" data-area="${row.area}" fill="${ramp[level]}" d="${paths[i]}"${ink!=null?' style="stroke:none"':''}/>`+
+     (ink?`<path class="coast-rim" d="${ink}" pointer-events="none"/>`:'');
    }).join('')+(visible.length===report.rows.length?`<path class="province-borders" d="${provincePath}"/>`:'');
   }
   stage.querySelector('#people-key').innerHTML=`<strong>${metrics[metric][+ja]} · ${visible.length}${ja?'都市':'城'}</strong>

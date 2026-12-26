@@ -1312,7 +1312,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   }
  }
  // Wharf targets stay centred on the shoreline symbols, above grain labels.
- for(const {position:[x,y],radius:r=9} of wharves)indexBox(icons,[x-r,y-r,x+r,y+r]);
+ for(const {position:[x,y],radius:r=9,halfWidth:u=r} of wharves)indexBox(icons,[x-u,y-r,x+u,y+r]);
  const top=world.y||0;
  const plans=cities.flatMap((city,index)=>{
   if(!visible(city))return [];
@@ -1651,9 +1651,11 @@ function bindDistrictPreview(preview,active,world){
   const hits=mesh.hitPaths?.map((d,i)=>
    `<path data-district-hit="${escapeHtml(active[i].id)}" fill="transparent" d="${d}"/>`
   ).join('')||'';
-  layer.innerHTML=active.map(({id},i)=>
-   `<path data-district="${escapeHtml(id)}" data-area="${mesh.areas.get(id)}" fill="${colours[i]}" d="${mesh.paths[i]}"${hits?' pointer-events="none"':''}/>`
-  ).join('')+hits+`<path class="province-borders" d="${mesh.provincePath}"/><path class="district-outline"/>`;
+  layer.innerHTML=active.map(({id},i)=>{
+   const ink=mesh.details?.[i];
+   return `<path data-district="${escapeHtml(id)}" data-area="${mesh.areas.get(id)}" fill="${colours[i]}" d="${mesh.paths[i]}"${ink!=null?' style="stroke:none"':''}${hits?' pointer-events="none"':''}/>`+
+    (ink?`<path pointer-events="none" class="coast-rim" d="${ink}"/>`:'');
+  }).join('')+hits+`<path class="province-borders" d="${mesh.provincePath}"/><path class="district-outline"/>`;
   return true;
  }
  function display(id){
@@ -1664,7 +1666,8 @@ function bindDistrictPreview(preview,active,world){
   current=path;
   const d=path.getAttribute('d'),box=path.getBBox();
   path.classList.add('inspected');
-  layer.lastElementChild.setAttribute('d',d);
+  const next=path.nextElementSibling;
+  layer.lastElementChild.setAttribute('d',next?.classList.contains('coast-rim')?next.getAttribute('d'):d);
   shape.setAttribute('viewBox',[box.x,box.y,box.width,box.height].join(' '));
   shape.firstElementChild.setAttribute('d',d);
   const province=globalThis.GameMapAdministration?.provinces[id];
@@ -2020,6 +2023,7 @@ function renderMap(){
   stage:$('#stage'),opening:owners,catalog:preview,active,world,position:cityPoint,escape:escapeHtml,
   owner:id=>GameI18n.t(ownerName(owners[id],id))
  });
+ if(canInspect&&mapRealms.titleBoxes?.().length)nameKey=null;
  mapRenderCache?.remember($('#world-map'),sceneKey);
  }
  // Refresh handlers even when the SVG is retained: commands replace the game
@@ -2106,7 +2110,8 @@ function renderMap(){
     const names=$('#map-names');
     names.setAttribute('font-size',settings.size);
     names.innerHTML=namePlan.markup(settings,showTopics?topicName:mapCityName,showTopics&&mapTopics.hasValues,
-     settings.detail?labelQuays:showTopics&&['grain','people'].includes($('#stage').dataset.topic)?wharves:[]);
+     settings.detail?labelQuays:showTopics&&['grain','people'].includes($('#stage').dataset.topic)?wharves:
+     cityLabels==='major'&&$('#stage').dataset.realms==='on'?mapRealms?.titleBoxes?.()||[]:[]);
     names.querySelectorAll('[data-city-label]').forEach(mapTopics?.bindTarget||bindMapTarget);
     nameKey=settings.key;
    }

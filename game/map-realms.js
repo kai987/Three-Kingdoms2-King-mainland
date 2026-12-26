@@ -499,12 +499,13 @@
    if(u&&v)edges.push({a:u-1,b:v-1,d});
    else if(u||v)outer.push({a:(u||v)-1,b:ids.length,d});
   }
-  for(const {a,d} of mesh.outer)if(codes[a+1])outer.push({a:codes[a+1]-1,b:ids.length,d});
+  for(const edge of mesh.outer)if(codes[edge.a+1])outer.push({...edge,a:codes[edge.a+1]-1,b:ids.length});
   const zones=new Uint16Array(mesh.zones.length);
   for(let p=0;p<zones.length;p++)zones[p]=codes[mesh.zones[p]];
   const provinces=order.map(i=>mesh.provinces[i]);
   const colours=districtColours(mesh);
   return {grid:mesh.grid,zones,edges,outer,provinces,provincePath:provinceLines(edges,provinces),
+   details:mesh.details&&order.map(i=>mesh.details[i]),
    hitPaths:mesh.hitPaths&&order.map(i=>mesh.hitPaths[i]),
    paths:order.map(i=>mesh.paths[i]),areas:new Map(ids.map(id=>[id,mesh.areas.get(id)])),
    colours:order.map(i=>colours[i])};
@@ -513,6 +514,7 @@
  function projectedDistricts(mesh,survey,convert,projectAnchor){
   const edge=e=>({...e,d:convert(e.d)});
   return {...mesh,survey,projectAnchor,provincePath:convert(mesh.provincePath),paths:mesh.paths.map(convert),
+   details:mesh.details?.map(p=>p&&convert(p)),
    hitPaths:mesh.hitPaths?.map(convert),edges:mesh.edges.map(edge),outer:mesh.outer.map(edge)};
  }
 
@@ -550,17 +552,17 @@
    meshes.set(key,entry);
    return entry;
   }
-  let grid,lookup,projection,chart,rim,admin,gis,atlas,curves;
+  let grid,lookup,projection,chart,rim,admin,gis,atlas,curves,coasts;
   return (sites,world)=>{
    const extent=world.projection==='eqc'&&globalThis.GameMapExtent;
    grid??=unpack(relief);
    if(!extent&&(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step))return null;
    if(projection!==globalThis.GameMapExtent||chart!==globalThis.GameWorldChart||rim!==globalThis.GameRimDistricts||
       admin!==globalThis.GameMapAdministration||gis!==globalThis.GameGISData||atlas!==globalThis.GameMapSurvey||
-      curves!==globalThis.GameBorderCurves){
+      curves!==globalThis.GameBorderCurves||coasts!==globalThis.GameCoasts){
     meshes.clear();lookup=null;projection=globalThis.GameMapExtent;chart=globalThis.GameWorldChart;
     rim=globalThis.GameRimDistricts;admin=globalThis.GameMapAdministration;gis=globalThis.GameGISData;atlas=globalThis.GameMapSurvey;
-    curves=globalThis.GameBorderCurves;
+    curves=globalThis.GameBorderCurves;coasts=globalThis.GameCoasts;
    }
    const epoch=globalThis.GameMapRegistration?.epoch;
    const records=globalThis.GameGIS&&gis?.dates[epoch]?.sites;
@@ -657,43 +659,88 @@
   return {frontier,internal};
  }
 
- // Largest clear square on owned land. Reserve the seals and the common
- // label positions. Two grid sweeps regardless of the number of factions.
- function titleSites({grid,zones},sites,owners){
-  const {width:w,height:h,step}=grid,groups=new Map(),lookup=[null];
-  sites.forEach(([,x,y],i)=>{
-   const owner=owners[i];
-   if(owner==='neutral'){lookup.push(null);return;}
-   if(!groups.has(owner))groups.set(owner,{owner,i,count:0,x:0,y:0});
-   const g=groups.get(owner);g.count++;g.x+=x;g.y+=y;lookup.push(g);
+ // Label each connected holding separately. Ownership includes inland water,
+ // but the centre of the text must be dry. A wide rectangle can fit between
+ // county seats even where the old square-clearance test failed.
+ function titleSites({grid,zones,areas},sites,owners,names=[]){
+  const {width:w,height:h,step,ox=0,oy=0}=grid;
+  const byOwner=new Map(),code=new Uint16Array(sites.length+1);
+  sites.forEach((_,i)=>{
+   const side=owners[i];
+   if(!side||side==='neutral')return;
+   if(!byOwner.has(side))byOwner.set(side,byOwner.size+1);
+   code[i+1]=byOwner.get(side);
   });
-  const dist=new Uint16Array(zones.length).fill(0xffff);
-  for(const [,u,v] of sites){
-   const x=u-(grid.ox||0),y=v-(grid.oy||0);
-   const a=Math.max(0,Math.floor((x-19)/step)),b=Math.min(w,Math.ceil((x+19)/step));
-   for(let j=Math.max(0,Math.floor((y-36)/step));j<Math.min(h,Math.ceil((y+20)/step));j++)
-    dist.fill(0,j*w+a,j*w+b);
+  if(!byOwner.size)return [];
+  const region=new Int32Array(zones.length),queue=new Int32Array(zones.length);
+  const groups=[null],blocked=new Uint8Array(zones.length);
+  for(let p=0;p<zones.length;p++)region[p]=-code[zones[p]];
+  function visit(k,side,n){
+   if(region[k]===side){region[k]=groups.length;queue[n++]=k;}
+   return n;
   }
-  for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p++){
-   const g=lookup[zones[p]];
-   if(!g||g.count<2||!x||!y||x===w-1||y===h-1||
-      g!==lookup[zones[p-1]]||g!==lookup[zones[p+1]]||
-      g!==lookup[zones[p-w]]||g!==lookup[zones[p+w]])dist[p]=0;
-   else dist[p]=Math.min(dist[p],1+Math.min(dist[p-1],dist[p-w-1],dist[p-w],dist[p-w+1]));
+  // Seed only components containing a settlement, never a stray island.
+  for(const [i,[id,u,v]] of sites.entries()){
+   const x=(u-ox)/step,y=(v-oy)/step,p=Math.floor(y)*w+Math.floor(x);
+   const side=region[p];
+   if(side<0&&-side===code[i+1]){
+    let n=visit(p,side,0),sx=0,sy=0;
+    for(let j=0;j<n;j++){
+     const k=queue[j],col=k%w;
+     sx+=col;sy+=Math.floor(k/w);
+     if(col)n=visit(k-1,side,n);
+     if(col+1<w)n=visit(k+1,side,n);
+     if(k>=w)n=visit(k-w,side,n);
+     if(k+w<region.length)n=visit(k+w,side,n);
+    }
+    groups.push({i,count:0,area:0,cols:Math.max(2,[...(names[i]||'')].length),
+     x:sx/n+.5,y:sy/n+.5,cells:n});
+   }
+   const g=groups[region[p]];
+   if(g&&code[i+1]===code[g.i+1]){g.count++;g.area+=areas?.get(id)||0;}
+   // On the atlas a small holding only needs room for the miniature fort.
+   // Keep the larger inset where a full title can clear the flag as well.
+   const compact=grid.ox!=null&&g&&g.cells*step*step<5800;
+   const a=Math.max(0,Math.floor(x-(compact?3:9)/step)),b=Math.min(w,Math.ceil(x+(compact?4:11)/step));
+   for(let row=Math.max(0,Math.floor(y-(compact?6:15)/step));row<Math.min(h,Math.ceil(y+(compact?3:8)/step));row++)
+    blocked.fill(1,row*w+a,row*w+b);
   }
-  const anchors=[];
-  for(let y=h-2;y>0;y--)for(let x=w-2,p=y*w+x;x>0;x--,p--){
-   if(!dist[p])continue;
-   const r=dist[p]=Math.min(dist[p],1+Math.min(dist[p+1],dist[p+w-1],dist[p+w],dist[p+w+1]));
-   if(r*step<16||grid.costs[p]===3)continue;
-   const g=lookup[zones[p]],cx=(x+.5)*step+(grid.ox||0),cy=(y+.5)*step+(grid.oy||0);
-   const score=Math.min(54,r*step)-.11*Math.hypot(cx-g.x/g.count,cy-g.y/g.count);
-   if(!g.best||g.best.score<score)g.best={i:g.i,x:cx,y:cy,r:r*step,score};
+  // Enumerate maximal clear rectangles in linear time with a monotone stack.
+  const heights=new Int32Array(w),stack=new Int32Array(w);
+  for(let y=0;y<h;y++){
+   let n=0,start=0;
+   for(let x=0;x<=w;x++){
+    const p=y*w+x,id=x===w?0:region[p],g=groups[id];
+    const height=g&&!blocked[p]?1+(y&&region[p-w]===id?heights[x]:0):0;
+    const change=x>0&&region[p-1]!==id;
+    while(n&&(change||heights[stack[n-1]]>=height)){
+     const top=stack[--n],rows=heights[top],lo=n?stack[n-1]+1:start;
+     const group=groups[region[y*w+top]];
+     const cx=Math.floor((lo+x)/2),cy=y-Math.floor(rows/2);
+     if(grid.costs[cy*w+cx]===3)continue;
+     const width=x-lo,chars=group.cols*1.09;
+     const horizontal=Math.min(width/chars,rows/1.17)*step;
+     const vertical=grid.ox!=null&&horizontal<8;
+     const fit=vertical?Math.min(rows/chars,width/1.17)*step:horizontal;
+     if(fit<8)continue;
+     const area=group.area||group.cells*step*step*12;
+     const target=Math.min(50,8+Math.sqrt(area)*.032);
+     const size=Math.floor(Math.min(target,fit));
+     const score=size-(vertical?5:0)+.08*Math.min(70,fit)-.035*step*Math.hypot(cx-group.x,cy-group.y);
+     if(!group.best||score>group.best.score)group.best={i:group.i,
+      x:ox+(cx+.5)*step,y:oy+(cy+.5)*step,size,area,score,vertical};
+    }
+    if(change)start=x;
+    if(x<w){
+     heights[x]=height;
+     if(height)stack[n++]=x;
+     else start=x+1;
+    }
+   }
   }
-  for(const g of groups.values())if(g.best)anchors.push(g.best);
-  return anchors;
+  return groups.slice(1).filter(g=>g.best&&(g.count>=2||
+   grid.ox!=null&&g.cells*step*step>=220)).map(g=>g.best);
  }
-
  const colour=(owner,catalog)=> {
   const value=catalog.faction_colors?.[owner]||catalog.map_presentation?.colors?.[owner];
   if(root?.GameMapLandscape)return root.GameMapLandscape.pigment(owner,value);
@@ -702,12 +749,18 @@
  const crown='<path d="M-10-5 -5-1 0-8 5-1 10-5 8 5H-8Z M-8 8H8" fill="#ffda69" stroke="#26160a" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/>';
  const conflict='<circle r="10" fill="#982f20" stroke="#ffdd91" stroke-width="2"/><path d="M-5-5 5 5M5-5-5 5M-6 3-3 6M3 6 6 3" fill="none" stroke="white" stroke-width="2"/>';
 
+ // Keep the complete survey and hit rings. Only unshared minor shore
+ // fragments have a separate fill without the broad ornamental keyline.
+ function outlines(mesh,owners){
+  return borders(mesh.edges,owners,mesh.outer.filter(e=>!e.subtle));
+ }
  function paintAreas(group,mesh,sites,owners,colours,targets,escape,opening){
-  const {frontier,internal}=borders(mesh.edges,owners,mesh.outer);
+  const {frontier,internal}=outlines(mesh,owners);
   const patches=[],hatching=[],hits=[];
   mesh.paths.forEach((path,i)=>{
-   const id=escape(sites[i][0]);
-   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"/>`);
+   const id=escape(sites[i][0]),ink=mesh.details?.[i];
+   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"${ink!=null?' style="stroke:none"':''}/>`);
+   if(ink)patches.push(`<path d="${ink}" class="coast-rim" pointer-events="none"/>`);
    if(opening&&mesh.hitPaths)hits.push(`<path data-realm-hit="${id}" fill="transparent" d="${mesh.hitPaths[i]}"/>`);
    if(targets.has(sites[i][0]))hatching.push(`<path data-disputed="${id}" fill="url(#realm-stripes)" d="${path}"/>`);
   });
@@ -738,14 +791,14 @@
 
  function create(relief){
   const geometry=geography(relief);
-  let last,layer,marks,mesh,signature,domain,anchors,enabled=true;
+  let last,layer,marks,mesh,signature,domain,anchors,titleBoxes=[],enabled=true;
   function status({game,catalog,revision}){
    if(last?.game!==game||last?.catalog!==catalog||last?.revision!==revision){
     last={game,catalog,revision,seats:headquarters(game,catalog),targets:contested(game)};
    }
    return last;
   }
-  function reset(){last=layer=marks=mesh=signature=domain=anchors=null;enabled=true;}
+  function reset(){titleBoxes=[];last=layer=marks=mesh=signature=domain=anchors=null;enabled=true;}
   function paint(context){
    const {stage,game,catalog,world,active,position,escape}=context;
    const host=stage.querySelector('#realm-areas'),pins=stage.querySelector('#realm-marks');
@@ -758,25 +811,29 @@
    if(!shape)return;
    const owners=sites.map(([id])=>context.opening?(context.opening[id]||'neutral'):game.cities[id].owner);
    const colours=owners.map(owner=>colour(owner,catalog));
-   const ownership=JSON.stringify(owners);
+   const labels=sites.map(([id],i)=>owners[i]==='neutral'?'':context.owner(id));
+   const ownership=JSON.stringify([owners,labels]);
    if(mesh!==shape||domain!==ownership){
-    anchors=titleSites(shape,shape.survey??sites,owners);
+    anchors=titleSites(shape,shape.survey??sites,owners,labels);
     if(shape.survey)anchors=anchors.map(a=>{
      const [x,y]=shape.projectAnchor([a.x,a.y]);
      return {...a,x,y};
     });
+    titleBoxes=anchors.map(({i,x,y,size,vertical})=>{
+     const breadth=size*.75,length=([...labels[i]].length+.15)*size*.69;
+     return {position:[x,y],radius:vertical?length:breadth,halfWidth:vertical?breadth:length};
+    });
     domain=ownership;
    }
-   const names=anchors.map(({i})=>context.owner(sites[i][0]));
+   const names=anchors.map(({i})=>labels[i]);
    const key=JSON.stringify([ownership,colours,names,[...seats],[...targets],!!context.opening]);
    if(mesh!==shape||key!==signature){
     // Build detached once. A date/focus-only scene replacement can reattach
     // the groups without parsing every border or projecting any grid cells.
     layer=host.cloneNode(false);marks=pins.cloneNode(false);
-    const titles=anchors.map(({i,x,y,r},j)=>{
-     const label=names[j],size=Math.min(42,Math.floor((r-1)*1.78/Math.max(2,[...label].length)));
-     if(size<14)return '';
-     return `<text class="realm-title" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" color="${colours[i]}">${escape(label)}</text>`;
+    const titles=anchors.map(({i,x,y,size,area,vertical},j)=>{
+     const label=names[j];
+     return `<text class="realm-title"${vertical?' writing-mode="vertical-rl" text-orientation="upright"':''} data-realm-area="${area}" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" color="${colours[i]}">${escape(label)}</text>`;
     }).join('');
     paintAreas(layer,shape,sites,owners,colours,targets,escape,context.opening);
     marks.innerHTML=titles+sites.map(([id,x,y],i)=>{
@@ -840,9 +897,9 @@
    return geometry(active.map(c=>[c.id,...position(c)]),world);
   }
   function areas(context){return districts(context)?.areas;}
-  return {status,paint,reset,list,control,areas,districts};
+  return {status,paint,reset,list,control,areas,districts,titleBoxes:()=>titleBoxes};
  }
- const api={unpack,seed,partition,trace,surveyHints,provinceLines,geography,titleSites,headquarters,contested,borders,districtColours,create};
+ const api={unpack,seed,partition,trace,surveyHints,provinceLines,geography,titleSites,headquarters,contested,borders,outlines,districtColours,create};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapRealms=api;
 })(typeof window==='object'?window:null);

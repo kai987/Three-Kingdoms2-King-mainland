@@ -1418,7 +1418,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
 }
 #stage:has(#district-layer):not([data-network=true]) #world-map[data-range=atlas]:not([data-districts]){
  & #realm-areas .realm-tints [data-territory]{stroke:#ffdf99;stroke-opacity:.8}
- & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.46)}
+ & .realm-title{fill:#ffedc1;stroke-width:.075em;transform-box:fill-box;transform-origin:center;transform:scale(1.21)}
  & :is(.road-underlay,.road-line,[id=bridge-layer]){opacity:.09}
  &:not([data-gis]) .fort-pivot{transform:scale(.86)}
  &:not([data-gis]) .fort-pivot:has(.map-fort:is([data-tier=normal],[data-tier=outpost])){transform:scale(.56)}
