@@ -674,7 +674,15 @@
   if(!byOwner.size)return [];
   const region=new Int32Array(zones.length),queue=new Int32Array(zones.length);
   const groups=[null],blocked=new Uint8Array(zones.length);
-  for(let p=0;p<zones.length;p++)region[p]=-code[zones[p]];
+  // Distribute each surveyed district's land area across its dry title bins.
+  // A large, sparsely settled district must not count as just one city.
+  const mass=new Float64Array(code.length);
+  for(let p=0;p<zones.length;p++){
+   const zone=zones[p];
+   region[p]=-code[zone];
+   if(zone&&grid.costs[p]!==3)mass[zone]++;
+  }
+  for(let i=1;i<mass.length;i++)if(mass[i])mass[i]=(areas?.get(sites[i-1][0])||mass[i])/mass[i];
   function visit(k,side,n){
    if(region[k]===side){region[k]=groups.length;queue[n++]=k;}
    return n;
@@ -684,26 +692,62 @@
    const x=(u-ox)/step,y=(v-oy)/step,p=Math.floor(y)*w+Math.floor(x);
    const side=region[p];
    if(side<0&&-side===code[i+1]){
-    let n=visit(p,side,0),sx=0,sy=0;
+    let n=visit(p,side,0),sx=0,sy=0,total=0;
     for(let j=0;j<n;j++){
      const k=queue[j],col=k%w;
-     sx+=col;sy+=Math.floor(k/w);
+     if(grid.costs[k]!==3){
+      const weight=mass[zones[k]];
+      sx+=weight*(col+.5);sy+=weight*(Math.floor(k/w)+.5);total+=weight;
+     }
      if(col)n=visit(k-1,side,n);
      if(col+1<w)n=visit(k+1,side,n);
      if(k>=w)n=visit(k-w,side,n);
      if(k+w<region.length)n=visit(k+w,side,n);
     }
     groups.push({i,count:0,area:0,cols:Math.max(2,[...(names[i]||'')].length),
-     x:sx/n+.5,y:sy/n+.5,cells:n});
+     x:total?sx/total:x,y:total?sy/total:y,cells:n});
    }
    const g=groups[region[p]];
    if(g&&code[i+1]===code[g.i+1]){g.count++;g.area+=areas?.get(id)||0;}
-   // On the atlas a small holding only needs room for the miniature fort.
-   // Keep the larger inset where a full title can clear the flag as well.
-   const compact=grid.ox!=null&&g&&g.cells*step*step<5800;
-   const a=Math.max(0,Math.floor(x-(compact?3:9)/step)),b=Math.min(w,Math.ceil(x+(compact?4:11)/step));
-   for(let row=Math.max(0,Math.floor(y-(compact?6:15)/step));row<Math.min(h,Math.ceil(y+(compact?3:8)/step));row++)
+   // At the overview scale even large realms use miniature forts. Reserving
+   // close-up flag sizes here displaced whole titles into the hinterland.
+   const small=g&&g.cells*step*step<5800;
+   const [left,right,up,down]=grid.ox==null?[9,11,15,8]:small?[3,4,6,3]:[2,2,4,2];
+   const a=Math.max(0,Math.floor(x-left/step)),b=Math.min(w,Math.ceil(x+right/step));
+   for(let row=Math.max(0,Math.floor(y-up/step));row<Math.min(h,Math.ceil(y+down/step));row++)
     blocked.fill(1,row*w+a,row*w+b);
+  }
+  for(let i=1;i<groups.length;i++){
+   const g=groups[i];
+   g.area||=g.cells*step*step*12;
+   g.target=Math.floor(Math.min(50,8+Math.sqrt(g.area)*.032));
+  }
+  // Project the land centroid onto the range of legal text centres.
+  // A full-size fit at the centroid always wins. Let the font shrink a
+  // little before pushing it away, but keep a legible minimum in tight areas.
+  function consider(g,left,right,top,bottom,size,vertical){
+   const penalty=1.3*(g.target-size)+6*Math.max(0,.72*g.target-size)+(vertical?5:0);
+   if(g.best&&penalty>=g.best.score)return;
+   const half=size/(2*step),dx=half*(vertical?1.17:g.cols*1.09),dy=half*(vertical?g.cols*1.09:1.17);
+   let cx=Math.max(left+dx,Math.min(g.x,right-dx));
+   let cy=Math.max(top+dy,Math.min(g.y,bottom-dy));
+   if(grid.costs[Math.floor(cy)*w+Math.floor(cx)]===3){
+    // For a river under the centre, check the immediately adjacent dry
+    // bins before accepting the centre of a more distant clear rectangle.
+    const x=Math.floor(cx),y=Math.floor(cy);
+    cx=(left+right)/2;cy=(top+bottom)/2;
+    let closest=grid.costs[Math.floor(cy)*w+Math.floor(cx)]===3?Infinity:(cx-g.x)**2+(cy-g.y)**2;
+    for(let b=y-1;b<=y+1;b++)for(let a=x-1;a<=x+1;a++){
+     if(a+.5<left+dx||a+.5>right-dx||b+.5<top+dy||b+.5>bottom-dy||grid.costs[b*w+a]===3)continue;
+     const d=(a+.5-g.x)**2+(b+.5-g.y)**2;
+     if(d<closest){closest=d;cx=a+.5;cy=b+.5;}
+    }
+    if(!Number.isFinite(closest))return;
+   }
+   const distance=step*Math.hypot(cx-g.x,cy-g.y);
+   const score=distance+penalty;
+   if(!g.best||score<g.best.score)g.best={i:g.i,x:ox+cx*step,y:oy+cy*step,
+    size,area:g.area,score,vertical};
   }
   // Enumerate maximal clear rectangles in linear time with a monotone stack.
   const heights=new Int32Array(w),stack=new Int32Array(w);
@@ -716,19 +760,14 @@
     while(n&&(change||heights[stack[n-1]]>=height)){
      const top=stack[--n],rows=heights[top],lo=n?stack[n-1]+1:start;
      const group=groups[region[y*w+top]];
-     const cx=Math.floor((lo+x)/2),cy=y-Math.floor(rows/2);
-     if(grid.costs[cy*w+cx]===3)continue;
+     if(group.best?.score===0)continue;
      const width=x-lo,chars=group.cols*1.09;
      const horizontal=Math.min(width/chars,rows/1.17)*step;
-     const vertical=grid.ox!=null&&horizontal<8;
-     const fit=vertical?Math.min(rows/chars,width/1.17)*step:horizontal;
-     if(fit<8)continue;
-     const area=group.area||group.cells*step*step*12;
-     const target=Math.min(50,8+Math.sqrt(area)*.032);
-     const size=Math.floor(Math.min(target,fit));
-     const score=size-(vertical?5:0)+.08*Math.min(70,fit)-.035*step*Math.hypot(cx-group.x,cy-group.y);
-     if(!group.best||score>group.best.score)group.best={i:group.i,
-      x:ox+(cx+.5)*step,y:oy+(cy+.5)*step,size,area,score,vertical};
+     if(horizontal>=8)consider(group,lo,x,y+1-rows,y+1,Math.min(group.target,Math.floor(horizontal)),false);
+     if(grid.ox!=null&&horizontal<8&&rows>width){
+      const upright=Math.min(rows/chars,width/1.17)*step;
+      if(upright>=8)consider(group,lo,x,y+1-rows,y+1,Math.min(group.target,Math.floor(upright)),true);
+     }
     }
     if(change)start=x;
     if(x<w){
