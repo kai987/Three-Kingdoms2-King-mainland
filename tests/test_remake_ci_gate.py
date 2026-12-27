@@ -102,6 +102,8 @@ class ScopeGateTests(unittest.TestCase):
         self.assertIn('            /tools/ci/\n', replay)  # gate.py and its local imports
         smoke = 'node tests/browser_engine_smoke.mjs build/web'
         self.assertIn("if: needs.scope.outputs.reuse == 'true'\n        run: " + smoke, build)
+        self.assertIn('verify-shards.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"', browser)
+        self.assertIn('run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"', browser)
         for job in (replay, browser):
             self.assertIn('needs: [scope, web-build]', job)
             self.assertIn("if: needs.scope.outputs.web == 'true' && needs.scope.outputs.reuse != 'true'", job)

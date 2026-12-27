@@ -17,6 +17,21 @@ from remake.tactical_ai import choose_action
 from remake.campaign_expansion import TACTICS
 
 
+class ControlledFixtureTests(unittest.TestCase):
+    def test_input_reuse_never_shares_campaign_state_or_masks_changes(self):
+        from campaign_fixtures import _controlled_input
+        _controlled_input.cache_clear()
+        self.addCleanup(_controlled_input.cache_clear)
+        first = controlled_catalog()
+        first.data['initial_resources']['gold'] = -1
+        second = controlled_catalog()
+        self.assertEqual(first.sha256, second.sha256)
+        self.assertEqual(second.data['initial_resources']['gold'], 1200)
+        self.assertEqual(_controlled_input.cache_info().hits, 1)
+        with self.assertRaises(ValueError):
+            _controlled_input(b'invalid updated campaign')
+
+
 class CampaignTests(unittest.TestCase):
     def setUp(self):
         self.game = Campaign(controlled_catalog())

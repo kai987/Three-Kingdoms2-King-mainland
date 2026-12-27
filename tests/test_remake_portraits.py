@@ -671,6 +671,27 @@ def filtered_png(filter_kind):
 
 
 class PortraitIntegrityTests(unittest.TestCase):
+    def test_visible_bounds_match_pixel_scan_including_alpha_and_matte_thresholds(self):
+        import random
+        rng = random.Random(130)
+        for matte in ('alpha', 'white', 'black'):
+            for width, height in ((1, 1), (5, 7), (16, 9)):
+                for i in range(48):
+                    pixels = bytearray(width * height * 4)
+                    for _ in range(i):
+                        offset = rng.randrange(width * height) * 4
+                        pixels[offset:offset+4] = bytes(rng.choices((0, 32, 33, 127, 128, 224, 225, 255), k=4))
+                    expected = [width, height, 0, 0]
+                    for index in range(width * height):
+                        color = pixels[4 * index:4 * index + 4]
+                        if color[3] >= 128 and (matte == 'alpha' or
+                                (min(color[:3]) < 225 if matte == 'white' else max(color[:3]) > 32)):
+                            y, x = divmod(index, width)
+                            expected = [min(expected[0], x), min(expected[1], y),
+                                        max(expected[2], x + 1), max(expected[3], y + 1)]
+                    self.assertEqual(builder.visible_bounds(bytes(pixels), width, height, matte), expected)
+
+
     def test_white_redraw_ledger_has_known_people_and_valid_hash_records(self):
         ledger = read('tools/portraits/white-individual-redraws.json')
         people = read('game/config/campaigns/people.json')['people']

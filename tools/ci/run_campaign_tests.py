@@ -119,9 +119,10 @@ def partition_files(files, shards=SHARD_COUNT, *, durations=None):
     return partition_modules(files, shards, durations=durations, weights=(5, 5, 5, 5, 3, 2))
 
 
-# These modules build or serve the actual web asset inventory. Decide from
+# Build, serve or validate the complete image inventory. Decide from
 # the same partition used at execution so a timing update can move them.
-FULL_CHECKOUT = frozenset({'tests/test_remake_web_build.py', 'tests/test_remake_http_server.py'})
+FULL_CHECKOUT = frozenset({'tests/test_remake_web_build.py', 'tests/test_remake_http_server.py',
+                           'tests/test_remake_portraits.py'})
 
 
 def lean_rule_shards():

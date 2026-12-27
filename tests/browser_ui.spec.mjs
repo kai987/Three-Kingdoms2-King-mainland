@@ -1,6 +1,7 @@
 /* Shipped HTML + Worker + Pyodide in isolated Chromium contexts.
  * Campaign changes use visible controls, never injected game state.
  */
+import {readSave as tacticalSave,decodeSnapshot} from './browser_snapshot.mjs';
 import {useNativeAtlas,selectBattleCell as tacticalCell} from './browser_battle_canvas.mjs';
 import {test,expect} from '../tools/browser-tests/node_modules/@playwright/test/index.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -143,17 +144,21 @@ async function setTroops(page,value){
  await expect(page.locator('#dialog')).toBeVisible();
 }
 async function tacticalRead(page,viewScope){
- return page.evaluate(async stage=>{
+ return decodeSnapshot(await page.evaluate(async stage=>{
   const [saveResponse,stateResponse]=await Promise.all([fetch('/api/save'),fetch('/api/state')]);
   if(!saveResponse.ok||!stateResponse.ok)throw Error('Tactical inspection failed');
-  const value=await stateResponse.json(),view=value.view||value,save=await saveResponse.json();
-  if(!stage)return {save,view};
+  const save=await saveResponse.text();
+  if(!stage)return {save,rawState:await stateResponse.text()};
+  const value=await stateResponse.json(),view=value.view||value;
   if(stage==='development')return {save,view:{catalog:{city_development:view.catalog.city_development}}};
 
   // Keep the independent save intact and send the view fields used by each check.
   const board=view.catalog.battle_tactical;
   if(stage==='battle')return {save,view:{game:{battle:view.game.battle},catalog:{battle_tactical:board}}};
-  if(!board.placement)throw Error('Missing deployment for '+save.state.battle.source+' → '+save.state.battle.target);
+  if(!board.placement){
+   const {source,target}=JSON.parse(save).state.battle;
+   throw Error('Missing deployment for '+source+' → '+target);
+  }
   const {pending,confirmed,total}=board.placement;
   if(stage==='before')return {save,view:{catalog:{battle_tactical:{placement:{pending,confirmed,total}}}}};
 
@@ -166,15 +171,7 @@ async function tacticalRead(page,viewScope){
    game:{player,battle:{attacker,attackers:roster(attackers),defenders:roster(defenders),extended:{tactical:{schema,positions}}}},
    catalog:{battle_tactical:{schema:board.schema,grid:board.grid,points:board.points,actors,placement:{pending}}},
   }};
- },viewScope);
-}
-async function tacticalSave(page){
- // Preserve all save fields without a separate browser protocol object per field.
- return JSON.parse(await page.evaluate(async()=>{
-  const response=await fetch('/api/save');
-  if(!response.ok)throw Error('Tactical raw save inspection failed');
-  return response.text();
- }));
+ },viewScope));
 }
 async function tacticalDismiss(page){
  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -4019,9 +4016,7 @@ test('treasury drafts, governor rewards, treasure sale and search use real saved
  await page.locator('#begin').click();
  await expect(page.locator('#city-treasury')).toBeEnabled({timeout:90_000});
  await waitIdle(page);await dismissHistoryOpening(page);
- const save=()=>page.evaluate(async()=>{
-  const response=await fetch('/api/save');if(!response.ok)throw new Error('Read-only treasury save failed');return response.json();
- });
+ const save=()=>tacticalSave(page);
  const currentTreasury=()=>page.evaluate(async()=>{
   const response=await fetch('/api/state'),value=await response.json();return (value.view||value).catalog.treasury;
  });
@@ -4148,7 +4143,7 @@ test('manual treasure transport preserves cargo, rations and saved travel while 
  await opening(page);await page.locator('#scenario').selectOption('mainland217-07');
  await page.locator('input[name=faction][value=shu]').check();await page.locator('#begin').click();
  await expect(page.locator('#city-logistics')).toBeEnabled({timeout:90_000});await waitIdle(page);await dismissHistoryOpening(page);
- const state=()=>page.evaluate(async()=>{const r=await fetch('/api/save');if(!r.ok)throw new Error('Read-only convoy save failed');return r.json();});
+ const state=()=>tacticalSave(page);
  const source='shujun',target='bajun';await page.locator('#city-jump').selectOption(source);
  const before=await state();expect(before.state.extension.treasury.cities[source].treasure).toBe(6);expect(before.state.extension.treasury.cities[target].treasure).toBe(4);
  expect(before.state.extension.logistics.cities[source].policy.enabled).toBe(false);
@@ -4354,7 +4349,7 @@ test('a natural August drought shows bilingual illustrated losses and preserves 
  await loadLegacyCampaign(page);
  await expect(page.locator('#city-facilities')).toBeEnabled({timeout:90_000});await waitIdle(page);
  await expect(page.locator('#event-dialog')).toBeHidden();
- const read=()=>page.evaluate(async()=>{const a=await fetch('/api/save'),b=await fetch('/api/state');if(!a.ok||!b.ok)throw new Error('Read-only disaster state failed');const result=await b.json(),view=result.view||result;return {save:await a.json(),income:view.catalog.city_income};});
+ const read=async()=>decodeSnapshot(await page.evaluate(async()=>{const a=await fetch('/api/save'),b=await fetch('/api/state');if(!a.ok||!b.ok)throw new Error('Read-only disaster state failed');const result=await b.json(),view=result.view||result;return {save:await a.text(),income:view.catalog.city_income};}));
  const original=await read();expect(original.save.state.month).toBe(7);expect(original.save.state.player).toBe('wei');
  const catalog=JSON.parse(await readFile(new URL('../game/data/campaigns/217-07.json',import.meta.url),'utf8'));
  const dismiss=async()=>{const modal=page.locator('#event-dialog');if(await modal.isVisible()){const skip=modal.locator('[data-event-skip]');await (await skip.count()?skip:modal.locator('[data-event-next]')).click();await expect(modal).not.toBeVisible();}};
@@ -4584,7 +4579,7 @@ test('city-specific battlefield keeps both armies visible and supports real batt
  test.setTimeout(300_000);
  // Natural 208 campaign, shipped Worker and public commands only. Independent
  // controlled-input acceptance also exercises Wuling and Chengdu locally.
- const read=()=>page.evaluate(async()=>{const r=await fetch('/api/save');if(!r.ok)throw Error('Battle save inspection failed');return r.json();});
+ const read=()=>tacticalSave(page);
  const dismiss=async()=>{
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   for(let count=0;count<20&&await page.locator('#event-dialog').isVisible();count++){
@@ -5526,7 +5521,7 @@ test('dialogue exchanges and dated family loyalty remain bilingual without repla
  await page.locator('#scenario').selectOption('mainland217-07');
  await page.locator('input[name=faction][value=wei]').check();
  await page.locator('#begin').click();await waitIdle(page);
- const read=()=>page.evaluate(async()=>await(await fetch('/api/save')).json());
+ const read=()=>tacticalSave(page);
  const original=await read(),event=page.locator('#event-dialog');
  // Wei receives its own weather bulletin before the ruler's opening speech.
  await expect(event.locator('[data-event-kind="regional_disaster"]')).toBeVisible();
@@ -5613,7 +5608,7 @@ test.describe('first-session assistance',()=>{
   // The catalog adds opening ownership and garrison data to this bundle.
   expect(boot.encoding).toBe('gzip');expect(boot.bytes).toBeLessThan(3*1024*1024+32*1024);
   await expect(page.locator('#scenario')).toHaveValue('mainland184-02');await page.locator('input[name=faction][value=han]').check();await page.locator('#begin').click();await waitIdle(page);await tacticalDismiss(page);
-  const raw=()=>page.evaluate(async()=>{const r=await fetch('/api/save');return r.json();});
+  const raw=()=>tacticalSave(page);
   const before=await raw();await expect(page.locator('#tutorial-start')).toBeVisible();
   const invitation=page.locator('#tutorial-start');
   const assertInvitationTarget=async()=>{
