@@ -370,7 +370,7 @@ def _relocate_court(state, cities, *, game=None):
     loot_grain = min(grain_units.amount(_RELOCATION_LOOT['grain']), public_granary.room(game, state, target))
     treasury = state.extension['treasury']
     loot_treasure = min(_RELOCATION_LOOT['treasure'],
-                        treasures.RULES['city_cap'] - treasures.count(state, target.id),
+                        treasures.CITY_CAP - treasures.count(state, target.id),
                         treasures.LIMIT - treasury['ledger']['found'])
     target_stock = dict(gold=target.gold + loot_gold, grain=target.grain + loot_grain, reserves=target.reserves,
                         population=target_development['population'])

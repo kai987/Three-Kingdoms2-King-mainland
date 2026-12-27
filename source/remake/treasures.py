@@ -13,7 +13,10 @@ from .city_economy import tier_at
 PREVIOUS_SCHEMA = 'tk2-treasury-v1'
 SCHEMA = 'tk2-treasury-v2'
 LIMIT = 100000000
-RULES = dict(city_cap=100, search_gold=20, sell_gold_per_treasure=100,
+# RULES is also the serialized v1 campaign template. Changing the old field
+# would change the catalog identity of every existing save.
+CITY_CAP = 100
+RULES = dict(city_cap=99, search_gold=20, sell_gold_per_treasure=100,
              reward_gold_max=100, reward_gold_divisor=3000,
              reward_treasure_base=5, reward_treasure_virtue_divisor=20,
              loyalty_cap=100)
@@ -201,12 +204,12 @@ city_count = count
 
 
 def credit(state, city_id, amount, *, reason='transfer'):
-    if not _int(amount, 0, 100) or reason not in {'transfer', 'found', 'initial'}:
+    if not _int(amount, 0, CITY_CAP) or reason not in {'transfer', 'found', 'initial'}:
         raise GameError('寶數變動無效。')
     if amount == 0:
         return 0
     pool = _pool(state)
-    if city_id not in pool['cities'] or count(state, city_id) + amount > 100:
+    if city_id not in pool['cities'] or count(state, city_id) + amount > CITY_CAP:
         raise GameError('本城寶數已達上限，請等待庫存空間。')
     counter = 'found' if reason == 'found' else 'initial' if reason == 'initial' else None
     if counter and pool['ledger'][counter] + amount > LIMIT:
@@ -221,7 +224,7 @@ add = credit
 
 
 def debit(state, city_id, amount, *, reason='transfer'):
-    if not _int(amount, 0, 100) or reason not in {'transfer', 'spent', 'sold', 'lost'}:
+    if not _int(amount, 0, CITY_CAP) or reason not in {'transfer', 'spent', 'sold', 'lost'}:
         raise GameError('寶數變動無效。')
     if amount == 0:
         return 0
@@ -251,7 +254,7 @@ def inherit_city(state, city_id, parent_id):
     if city_id == parent_id or city_id not in _pool(state)['cities']:
         raise GameError('新城寶庫尚未初始化。')
     amount = count(state, parent_id) // 4
-    if count(state, city_id) + amount > 100:
+    if count(state, city_id) + amount > CITY_CAP:
         raise GameError('本城寶數已達上限，請等待庫存空間。')
     debit(state, parent_id, amount)
     credit(state, city_id, amount)
@@ -304,7 +307,7 @@ def search(game, state, payload, owner):
     _payload(payload, {'city', 'actor'}, {'city', 'actor'})
     city = _city(game, state, payload['city'], owner, action=True, kind='search_treasure')
     actor = _actor(game, state, city, payload['actor'])
-    if count(state, city.id) >= 100:
+    if count(state, city.id) >= CITY_CAP:
         raise GameError('本城寶數已達上限，搜尋未執行。')
     if city.gold < RULES['search_gold']:
         raise GameError('搜尋寶所需金錢不足。')
@@ -375,7 +378,7 @@ def sell(game, state, payload, owner):
     city = _city(game, state, payload['city'], owner, action=True, kind='sell_treasure')
     actor = _actor(game, state, city, payload['actor'])
     amount = payload['amount']
-    if not _int(amount, 1, 100) or amount > count(state, city.id):
+    if not _int(amount, 1, CITY_CAP) or amount > count(state, city.id):
         raise GameError('賣寶數量必須為1至本城持有數量。')
     gold = amount * RULES['sell_gold_per_treasure']
     if city.gold + gold > LIMIT:
@@ -412,7 +415,7 @@ def _validate_policy(policy):
     if type(policy['enabled']) is not bool or policy['prefer'] not in ('gold', 'treasure'):
         raise ValueError('Treasury policy preferences')
     for key, low, high in (('target_loyalty', 1, 100), ('gold_budget', 0, 1000000),
-                            ('gold_floor', 0, LIMIT), ('treasure_floor', 0, 100)):
+                            ('gold_floor', 0, LIMIT), ('treasure_floor', 0, CITY_CAP)):
         if not _int(policy[key], low, high):
             raise ValueError('Treasury policy limits')
 
@@ -520,7 +523,7 @@ def ai_idle_turn(game, state, owner, *, food_priority=()):
 
 
 def view(game, state):
-    result = dict(schema=SCHEMA, rules=dict(RULES), cities={}, factions={}, ledger={})
+    result = dict(schema=SCHEMA, rules=dict(RULES, city_cap=CITY_CAP), cities={}, factions={}, ledger={})
     if state is None:
         return result
     pool = _pool(state)
@@ -565,7 +568,7 @@ def view(game, state):
         result['cities'][key] = dict(owner=city.owner, treasure=amount, governor=governor,
             governor_mode=saved['governor_mode'], governor_candidates=candidates, eligible_actors=actors,
             can_manage=_ready(state, city.owner), search_fee=RULES['search_gold'], search_chances=chances,
-            can_search=ready and command_books.can_spend(state,city.owner,'search_treasure') and bool(actors) and city.gold >= RULES['search_gold'] and amount < 100,
+            can_search=ready and command_books.can_spend(state,city.owner,'search_treasure') and bool(actors) and city.gold >= RULES['search_gold'] and amount < CITY_CAP,
             can_sell=ready and command_books.can_spend(state,city.owner,'sell_treasure') and bool(actors) and maximum > 0, sell_max=maximum,
             can_reward=ready and command_books.can_spend(state,city.owner,'reward_officer') and actor_ready and bool(targets) and bool(gold_max or amount),
             reward_targets=targets)
@@ -607,7 +610,7 @@ def validate(game, state, *, previous=False, legacy=False):
         mode = row.get('governor_mode') if isinstance(row, dict) else None
         fields = _CITY_FIELDS | {_OPENING_ROSTER} if mode == 'historical' else _CITY_FIELDS
         if (mode not in ('auto', 'manual', 'historical') or set(row) != fields or row['owner'] != city.owner
-                or not _int(row['treasure'], 0, 100)):
+                or not _int(row['treasure'], 0, CITY_CAP)):
             raise ValueError('Treasury city fields')
         if row['governor'] is not None:
             parse_officer_ref(row['governor'], game.catalog.rules)
@@ -623,7 +626,7 @@ def validate(game, state, *, previous=False, legacy=False):
                 raise ValueError('Treasury historical governor')
     cargo_amounts = [convoy.get('cargo', {}).get('treasure', 0)
         for convoy in state.extension.get('logistics', {}).get('convoys', [])]
-    if any(not _int(amount, 0, 100) for amount in cargo_amounts):
+    if any(not _int(amount, 0, CITY_CAP) for amount in cargo_amounts):
         raise ValueError('Treasury convoy assets')
     from .diplomacy_envoys import treasure_cargo
     cargo = sum(cargo_amounts) + treasure_cargo(state)

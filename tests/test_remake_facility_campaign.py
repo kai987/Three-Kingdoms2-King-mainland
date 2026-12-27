@@ -317,11 +317,13 @@ class FacilityCampaignTests(unittest.TestCase):
         self.assertEqual(game.export_save(),committed)
         self.restore(game)
 
-    def test_repair_restores_later_month_production_and_preparedness_99_prevents_losses(self):
+    def test_repair_restores_later_month_production_and_preparedness_100_prevents_losses(self):
+        self.assertEqual(facilities._disaster_band(99)[0],20)
+        self.assertEqual(facilities._disaster_band(100)[0],0)
         game=self.new(month=4,disasters=True)
         game.catalog.data['facility_rules'].update(flood_plain_chance=100,flood_mountain_chance=100)
         row=game.state.extension['facilities']['cities']['xiangyang']
-        row.update(preparedness=99,damage=50)
+        row.update(preparedness=100,damage=50)
         self.advance(game,3)
         disaster=[e for e in game.state.extension['events']['items'] if e['kind']=='city_disaster'][-1]['details']
         self.assertEqual((disaster['gold'],disaster['grain'],disaster['reserves']),(0,0,0))
@@ -332,7 +334,7 @@ class FacilityCampaignTests(unittest.TestCase):
         self.assertGreater(income_after['gold'],income_before['gold'])
         self.assertGreater(income_after['grain'],income_before['grain'])
         self.advance(game,2)
-        row=game.state.extension['facilities']['cities']['xiangyang'];row['preparedness']=99
+        row=game.state.extension['facilities']['cities']['xiangyang'];row['preparedness']=100
         before=deepcopy(game.state.cities['xiangyang'])
         wages = _monthly_wages(game.state, before)
         expected=monthly_income(game,'xiangyang',game.state,date=(game.state.year,6))
@@ -373,7 +375,7 @@ class FacilityCampaignTests(unittest.TestCase):
         game = self.new(month=8, disasters=True)
         game.catalog.data['facility_rules']['drought_chance'] = 100
         state = game.state
-        state.extension['facilities']['cities']['xiangyang']['preparedness'] = 99
+        state.extension['facilities']['cities']['xiangyang']['preparedness'] = 100
         self.advance(game, 3)
         self.assertEqual((state.month, state.day), (9, 1))
         disaster, = [r for r in state.extension['events']['items'] if r['kind'] == 'city_disaster']

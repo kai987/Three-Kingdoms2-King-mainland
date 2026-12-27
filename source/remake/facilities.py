@@ -21,7 +21,10 @@ AI_DEVELOPMENT_VERSION = 2
 LIMIT = 100000000
 TOWN_UPGRADE_COSTS = {1: (500, 2_000), 2: (1_000, 4_000)}
 # Keep the old development fee field for compatibility with existing catalogues.
-RULES = dict(town_cap=3, preparedness_cap=100, damage_cap=50,
+# The v1 catalog stores the historical field. Resolve it to the live
+# limit on reads, as with the separate scholarship rules below.
+PREPAREDNESS_CAP = 100
+RULES = dict(town_cap=3, preparedness_cap=99, damage_cap=50,
     initial_preparedness=40, development_per_level_gold=100, medical_gold=50,
     medical_heal_min=35, medical_heal_max=45, study_cap=89,
     study_bands=[[30,30,5,9],[60,20,8,12],[79,10,6,10]],
@@ -59,6 +62,8 @@ def _pool(state):
 
 def _rule(game, key):
     value = game.catalog.data.get('facility_rules', {}).get(key, RULES[key])
+    if key == 'preparedness_cap':
+        return PREPAREDNESS_CAP
     return grain_units.amount(value) if key == 'trade_batch_grain' else value
 
 
@@ -68,7 +73,7 @@ def _validate_rules(game):
         raise ValueError('Facilities rule fields')
     rules=dict(RULES,**override)
     if rules['preparedness_cap']==99:
-        rules['preparedness_cap']=100
+        rules['preparedness_cap']=PREPAREDNESS_CAP
     if type(rules['disasters_enabled']) is not bool:
         raise ValueError('Facilities disaster switch')
     for key,low,high in (('initial_preparedness',0,100),('development_per_level_gold',1,LIMIT),
@@ -79,7 +84,7 @@ def _validate_rules(game):
             ('drought_chance',0,100),('disaster_base_rate',0,100)):
         if not _int(rules[key],low,high):
             raise ValueError('Facilities numeric rule')
-    for key,value in (('town_cap',3),('preparedness_cap',100),('damage_cap',50),('study_cap',89),
+    for key,value in (('town_cap',3),('preparedness_cap',PREPAREDNESS_CAP),('damage_cap',50),('study_cap',89),
             ('trade_batch_grain',100),('trade_max_batches',1000)):
         if type(rules[key]) is not int or rules[key]!=value:
             raise ValueError('Facilities fixed rule boundary')
@@ -971,7 +976,7 @@ def view(game, state, *, cost_cache=None):
     rules = deepcopy(RULES)
     if state is not None:
         rules.update(deepcopy(game.catalog.data.get('facility_rules',{})))
-    rules.update(preparedness_cap=100, study_cap=scholarship.CAP, study_step=scholarship.STEP,
+    rules.update(preparedness_cap=PREPAREDNESS_CAP, study_cap=scholarship.CAP, study_step=scholarship.STEP,
                  study_bands=[[limit, fee, scholarship.gain(low), scholarship.gain(high)]
                               for limit, fee, low, high in scholarship.BANDS])
     result = dict(schema=SCHEMA, rules=rules, cities={}, factions={},

@@ -23,7 +23,7 @@ def _reachable(graph, state, origin, permitted):
 def _wallet(game, state, city, seats):
     stock = strategic_granary.available(state, city) if strategic_granary.enabled(state) else city.grain
     count = treasures.count(state, city.id)
-    room = treasures.RULES['city_cap'] - count if city.id in state.extension.get('treasury', {}).get('cities', {}) else 0
+    room = treasures.CITY_CAP - count if city.id in state.extension.get('treasury', {}).get('cities', {}) else 0
     return dict(gold=city.gold, grain=stock, treasure=count, gold_room=facilities.LIMIT-city.gold,
                 grain_room=public_granary.room(game, state, city, seats), treasure_room=room)
 
