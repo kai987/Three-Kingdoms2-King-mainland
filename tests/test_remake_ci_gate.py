@@ -79,13 +79,14 @@ class ScopeGateTests(unittest.TestCase):
                 verify_study.verify(gate.STUDIES['chibi'], archive, archive)
 
     def test_required_failure_cancel_skip_and_missing_result_all_fail(self):
-        value = plan()
-        for name in ('browser-ui', 'wasm-parity'):
+        for name in ('browser-ui', 'wasm-parity', 'resupply-ui'):
+            value = plan('full') if name == 'resupply-ui' else plan()
             for result in ('failure', 'cancelled', 'skipped', None):
                 needs = outcomes(value)
                 needs[name]['result'] = result
                 with self.subTest(name=name, result=result), self.assertRaises(ValueError):
                     gate.verify_jobs(value, needs)
+        value = plan()
         for mutation in ('missing', 'extra', 'scope'):
             needs = outcomes(value)
             if mutation == 'missing': del needs['browser-ui']
@@ -108,6 +109,11 @@ class ScopeGateTests(unittest.TestCase):
         self.assertLess(browser.index('compileall -q --invalidation-mode checked-hash source/remake'),
                         browser.index('run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"'))
         self.assertIn('run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"', browser)
+        supply = workflow.split('  resupply-ui:\n', 1)[1].split('  gate:\n', 1)[0]
+        self.assertIn('needs: [scope, wasm-parity]', supply)
+        self.assertIn("always() && !cancelled() && needs.scope.result == 'success' &&", supply)
+        self.assertIn("needs.scope.outputs.resupply == 'true' && needs.scope.outputs.reuse != 'true'", supply)
+        self.assertNotIn('needs.wasm-parity.result', supply)
         for job in (replay, browser):
             self.assertIn('needs: [scope, web-build]', job)
             self.assertIn("if: needs.scope.outputs.web == 'true' && needs.scope.outputs.reuse != 'true'", job)

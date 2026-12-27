@@ -722,8 +722,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   resupply-ui:
-    needs: scope
-    if: needs.scope.outputs.resupply == 'true' && needs.scope.outputs.reuse != 'true'
+    # Leave a runner for the last browser shard during the initial fan-out.
+    # A skipped or failed replay must not suppress an independently required test.
+    needs: [scope, wasm-parity]
+    if: >-
+      always() && !cancelled() && needs.scope.result == 'success' &&
+      needs.scope.outputs.resupply == 'true' && needs.scope.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

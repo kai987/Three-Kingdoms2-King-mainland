@@ -3721,6 +3721,8 @@ async function verifyOpeningBatch(page,testInfo,batchId){
   await page.locator('#scenario').selectOption(scenario);
   // Changing a chapter stages its map across two animation frames. The old
   // jump list remains in the DOM (inert) until the preview is committed.
+  const committed=await page.waitForFunction(()=>!document.querySelector('#chapter-loading'),null,{timeout:30_000});
+  await committed.dispose();
   await expect(page.locator('#chapter-loading')).toHaveCount(0);
   await expect(page.locator('#scenario')).toHaveValue(scenario);
   const cities=await page.locator('#city-jump option').evaluateAll(rows=>rows.map(row=>row.value));
@@ -3748,10 +3750,21 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    'mainland263-05':['lu_xing','historical-lu-xing','jiaozhi'],
    'mainland238-01':['gongsun','san14-candidate-0262','liaodong']
   }[scenario];
-  for(const faction of catalog.factions.filter(row=>!row.available_from&&/[势勢]力/.test(row.name))){
-   const label=page.locator(`.faction-choice:has(input[value="${faction.id}"]) .faction-choice-name`);
-   const captain=await page.evaluate(name=>GameI18n.t(name),faction.captain);
-   await expect(label).toHaveText(captain);
+  // Read all translations on the same committed preview. Keep the exact
+  // per-faction selector and Playwright's retrying check for changing text.
+  const names=catalog.factions.filter(row=>!row.available_from&&/[势勢]力/.test(row.name))
+   .map(row=>({selector:`.faction-choice:has(input[value="${row.id}"]) .faction-choice-name`,captain:row.captain}));
+  if(names.length){
+   const labels=page.locator(names.map(row=>row.selector).join(', '));
+   await expect(labels).toHaveCount(names.length);
+   const translated=await labels.evaluateAll((nodes,rows)=>nodes.map(node=>{
+    const index=rows.findIndex(row=>node.matches(row.selector));
+    if(index<0)throw Error('Unexpected faction label');
+    return {index,text:GameI18n.t(rows[index].captain)};
+   }),names);
+   // Each selector must map to exactly one label, regardless of visual order.
+   assert.deepEqual(translated.map(row=>row.index).sort((a,b)=>a-b),names.map((_,i)=>i),scenario);
+   await expect(labels).toHaveText(translated.map(row=>row.text));
   }
   const representative=previews.find(city=>city.id===addedRuler?.[2])||previews.find(city=>city.officers.length);
   expect(representative).toBeTruthy();
