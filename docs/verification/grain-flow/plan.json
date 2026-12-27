@@ -1,0 +1,11 @@
+{
+ "control":"8cc7f2e60151949d1e2e176e93de58deec83d7f5",
+ "input":"docs/verification/reserves/plan.json",
+ "seeds":[18402,20810,26305],
+ "stage":5,"turns":180,
+ "focus":["26305/194-06","18402/215-08","20810/219-07","26305/202-06"],
+ "arms":["households","markets","final"],
+ "scope":"29 official campaigns plus 279-11 supplement. Carry forward original and fiscal-reserves raw inputs. Replay four controls to locate winter gaps. Isolate changes cumulatively for these cases, then run all 90 final comparisons. Include all stops, no substitutions.",
+ "targets":{"absoluteMedianGrainVsOriginalPct":5,"winterHungryPct":0.157,"maxSmallLossIncreasePoints":2,"maxUnfunded":0,"maxUnpaidIncreasePer100":2,"maxShortageDueToWages":0,"smallSalesAndTransferRequired":true},
+ "strict":"Both prior references. All dated frames matched. Retain world 5%, paired realm 15%, no single-sided realms, 2-point shortage, arrears and small loss limits as in tax-long. Default off unless all checks pass."
+}

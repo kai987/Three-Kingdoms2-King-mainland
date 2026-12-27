@@ -975,6 +975,27 @@
     '<p>'+t('本月預留繁育 ','今月の飼育分 ')+a.retained+t(' 份','食')+(a.outbreak?' · '+t('牲畜疫','家畜疫')+' Lv.'+a.outbreak:'')+'</p>'+
     '<p>'+t('肉魚分旬供應。實產含留養，開發與人手影響漁獲。累計折耗 ','肉と魚は旬ごとに配給。生産には飼育分を含みます。漁獲は開発と人員に依存。累計損耗 ')+r.waste+'</p></fieldset>';
    let content='<h3>'+escape(city(id))+' · '+t('糧肉魚','糧・肉・魚')+'</h3>'+ledger;
+   const flow=game.extension.taxation?.cities?.[id]?.flow;
+   if(flow){
+    const local=prod(ctx),market=game.extension.grain_market[id];
+    const transit=local.orders.filter(o=>o.cargo[0].good==='grain'&&(o.source===id||o.target===id));
+    const line=(key,value)=>'<tr><th>'+key+'</th><td>'+value+'</td></tr>';
+    content+='<fieldset data-grain-flow><legend>'+t('糧市與冬賑','穀物市と冬の救済')+'</legend>'+
+     '<table class="food-flow"><tbody>'+
+     line(t('市存／容量','市の在庫／容量'),fmt(market.stock)+'／'+fmt(market.capacity))+
+     line(t('上旬民購／官購','前旬の民間購入／官買い'),fmt(flow.private)+'／'+fmt(flow.procured))+
+     line(t('上旬官付／賒購','前旬の支払い／掛け買い'),flow.cost+'／'+flow.borrowed+' 金')+
+     line(t('本月還款／尚欠','今月の返済／残債'),flow.repaid+'／'+flow.due+' 金')+
+     line(t('本月民間加工','今月の民間加工'),fmt(flow.processed))+
+     line(t('本月官倉售糧','今月の官倉売却'),fmt(flow.sold)+' · '+flow.earned+' 金')+
+     line(t('本月發運／訂入','今月の発送／発注'),fmt(flow.sent)+'／'+fmt(flow.ordered))+
+     line(t('本月訂糧運費與護送','今月の運賃と護衛費'),flow.freight+' 金')+'</tbody></table>'+
+     '<p class="small">'+t('冬季缺糧可向市集賒購，最高按一個月供應量折價。先留俸與工程款，再還欠款。','冬の不足時は市の月間供給額を上限に掛け買い。俸給と工事費を残して返済します。')+'</p>'+
+     '<p>'+t('本城經營委任','この都市の経営委任')+' · '+(local.towns[id].auto?t('已啟用','有効'):t('關閉','無効'))+'</p>'+
+     '<p class="small">'+t('委任後可售一年儲備以上的餘糧。九月至二月安排商隊，接收地以到貨為準。','委任すると一年分を超えた余剰米を売却。9月から2月に輸送を手配し、到着時に入庫します。')+'</p>'+
+     transit.map(o=>'<p>#'+o.id+' '+escape(city(o.source))+' → '+escape(city(o.target))+' · '+fmt(o.cargo[0].amount*100)+' · '+
+      (o.returning?t('退回中','返送中'):o.wait?t('受阻','足止め'):t('在途','輸送中'))+'</p>').join('')+'</fieldset>';
+   }
    if(f.stage>=2){
     const stockLines=r.lots.slice().sort((x,y)=>x.expires-y.expires).map(q=>'<p>'+name(q.method)+name(q.kind)+'　'+q.n+t(' 份 · 尚餘 ','食・残り ')+(q.expires-game.turn)+t(' 旬',' 旬')+'</p>').join('');
     content+='<fieldset><legend>'+t('保鮮與食鹽','加工と塩')+' · '+name(r.method)+'</legend><p>'+

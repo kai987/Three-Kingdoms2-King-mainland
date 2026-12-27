@@ -1,0 +1,35 @@
+{
+ "records": [
+  {
+   "city": "henei",
+   "jobs": [
+    {
+     "deposit": 108,
+     "full": 108,
+     "grain": -6,
+     "left": 9,
+     "required": 530,
+     "site": "guxing",
+     "staffed": true,
+     "workers": 600
+    }
+   ],
+   "owner": "wei",
+   "shift": {
+    "arrears": 0,
+    "covered": 0,
+    "days": 0,
+    "demand": 600,
+    "hired": 0,
+    "limit": 0,
+    "short": 600,
+    "transport": 0,
+    "turn": 99,
+    "wages": 0,
+    "works": 0
+   },
+   "turn": 99
+  }
+ ],
+ "save": "0bec1f53737f57bc1171b533cd54d8abeb31b8ff4150813cd4a91abb825ce1b6"
+}

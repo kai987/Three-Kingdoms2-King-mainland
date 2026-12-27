@@ -22,6 +22,8 @@
 
 「⑰再改」為每項工程另存雇金，交通相通的同勢力城池可協助發俸。超過一年軍民用糧的部分可例行抵付金俸，最高 15%。只供新局選用。[五年驗收與限制](docs/verification/reserves/README.md) · [逐旬對照](docs/verification/reserves/index.html) · [兩年餘糧試算與臨賀停工追查](docs/verification/abundance/README.md)
 
+「⑱ 餘糧交易與冬賑」讓民戶從本地糧市補糧。委任經營後，城池保留一年口糧再賣餘糧，秋冬可由境內調撥或向小勢力購糧。新局試行，預設關閉。[玩法與帳目](docs/verification/grain-flow/rules.md) · [五年觀戰結果](docs/verification/grain-flow/README.md) · [逐旬查看糧食去向](docs/verification/grain-flow/index.html)
+
 「⑰改」先為本城留三個月官俸，再核算工程全期工料。缺金時可用餘糧折俸。電腦例行減負不耗令，一兩城勢力首年可拒絕勸降。預設關閉。[三種子五年驗收](docs/verification/fiscal/README.md) · [逐旬對照](docs/verification/fiscal/index.html)
 
 ## 礦冶與鹽業試行

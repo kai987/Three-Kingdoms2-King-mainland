@@ -93,7 +93,7 @@ def pay_city(state, city, previous, shortfalls):
     stipend = (state.extension['taxation']['cities'][city.id]['stipend']
                if 'fiscal_balance' in state.extension else {})
     credit = stipend.get('gold', 0)
-    if state.extension.get('fiscal_balance') == 2:
+    if state.extension.get('fiscal_balance') in (2, 3):
         bill = state.extension['taxation']['cities'][city.id].get('settlement', {})
         credit += bill.get('covered', 0)
         available['gold'] -= bill.get('issued', 0)

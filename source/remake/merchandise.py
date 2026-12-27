@@ -339,12 +339,12 @@ def remove(p,source,g,n):
         change(p['towns'][source.id],g,-n)
 
 
-def dispatch(state,p,bid,escort=False,aid='',*,sale=False):
+def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None):
     seller,buyer = (state.cities[bid[k]] for k in ('source','target'))
     require(type(escort) is bool and (not escort or p['stage']>=7))
     row = p['towns'][buyer.id]
     if p['stage'] >= 8:
-        batch = workforce.index(state, p)
+        batch = routine_batch or workforce.index(state, p)
         for leg in bid['cargo']:
             workforce.require(state, p, leg['from'], workforce.shipment(leg['amount']), batch)
     surcharge = 5 if escort else 0
@@ -355,7 +355,11 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False):
     discount = min(bid['fee']//3,10) if aid else 0
     due = bid['cash']+bid['fee']-discount+surcharge
     require(buyer.gold>=due,'到岸資金不足。')
-    command_books.spend(state,seller if sale else buyer,'strategy')
+    if routine_batch is None:
+        command_books.spend(state,seller if sale else buyer,'strategy')
+    else:
+        require(state.extension.get('fiscal_balance')==3 and bid['good']=='grain'
+                and not sale and escort and not aid and len(bid['cargo'])==1)
     buyer.gold-=due
     p['carrier']+=surcharge
     cargo = []

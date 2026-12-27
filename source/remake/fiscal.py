@@ -18,15 +18,17 @@ for _site, (*_, _epochs) in mining.SITES.items():
 
 
 def enabled(state, phase=1):
-    return state.extension.get(FIELD) in (1, 2) and FEATURES >= phase
+    return state.extension.get(FIELD) in (1, 2, 3) and FEATURES >= phase
 
 
 def revised(state, phase=1):
-    return state.extension.get(FIELD) == 2 and RESERVE_PHASE >= phase
+    return state.extension.get(FIELD) in (2, 3) and RESERVE_PHASE >= phase
 
 
 def compatible(state, version):
-    return type(version) is int and version in (1, 2) and state.extension.get('taxation', {}).get('stage') == 5
+    return type(version) is int and version in (1, 2, 3) and (
+        state.extension.get('taxation', {}).get('stage') == 5
+        and (version!=3 or 'grain_market' in state.extension))
 
 
 def enable(state, version):
@@ -35,6 +37,9 @@ def enable(state, version):
     state.extension[FIELD] = version
     for row in state.extension['taxation']['cities'].values():
         initialize_receipt(state, row)
+        if version==3:
+            from . import grain_flow
+            row['flow'] = grain_flow.receipt(state)
 
 
 def initialize_receipt(state, row):

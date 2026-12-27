@@ -438,6 +438,9 @@ def settle_payroll(campaign, state):
         state.extension[payroll.FIELD] = dict(last_turn=state.turn - 1, shortfalls=shortfalls)
     if first_city is not None:
         _emit(campaign, state, 'staff_salary', first_city, **summary)
+    if state.extension.get(fiscal.FIELD)==3:
+        from . import grain_flow
+        grain_flow.balance(campaign,state)
 
 
 def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):

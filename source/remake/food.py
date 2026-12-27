@@ -197,6 +197,9 @@ def begin_meals(game,state):
     if pool['last']>=state.turn:
         raise ValueError('Food payment already committed')
     pool['last'] = state.turn
+    if state.extension.get('fiscal_balance')==3:
+        for account in state.extension['taxation']['cities'].values():
+            account['flow'].update(private=0,procured=0,cost=0,borrowed=0)
     for r in pool['cities'].values():
         expire(r,state.turn+1)
     return workforce.index(state,industry.pool(state)) if pool['stage']>=3 else None

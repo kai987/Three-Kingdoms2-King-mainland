@@ -54,6 +54,9 @@ def register(state, city):
     if 'fiscal_balance' in state.extension:
         from . import fiscal
         fiscal.initialize_receipt(state, row)
+        if state.extension[fiscal.FIELD]==3:
+            from . import grain_flow
+            row['flow'] = grain_flow.receipt(state,old)
     accounts[city.id] = row
     return row
 
@@ -371,6 +374,9 @@ def validate(game,state):
         fields.add('stipend')
         if fiscal.revised(state, 2):
             fields.add('settlement')
+        if state.extension[fiscal.FIELD]==3:
+            from . import grain_flow
+            fields.add('flow')
     for key,r in data['cities'].items():
         check(type(r) is dict and set(r)==fields and r['owner']==state.cities[key].owner
               and policy_valid(r['policy'],data['stage']) and nat(r['raised'],0,now)
@@ -380,6 +386,8 @@ def validate(game,state):
             service.validate(state,key,r,data['stage'],check,now)
             if fiscal.FIELD in state.extension:
                 fiscal.check_stipend(r,check)
+                if 'flow' in fields:
+                    check(grain_flow.valid(state,r['flow']))
                 if fiscal.revised(state, 2):
                     bill = r['settlement']
                     check(type(bill) is dict and set(bill)=={'paid','covered','issued'}

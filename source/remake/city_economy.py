@@ -357,6 +357,9 @@ def settle_turn_grain(game, state):
     if feeding:
         from . import food
         batch = food.begin_meals(game,state)
+    circulating = state.extension.get('fiscal_balance')==3
+    if circulating:
+        from . import grain_flow
     installment = {11: 1, 21: 2, 1: 3}[state.day]
     for key, city in state.cities.items():
         if city.owner == 'neutral':
@@ -373,7 +376,10 @@ def settle_turn_grain(game, state):
         missing = due - paid
         if missing and 'taxation' in state.extension:
             from . import taxation
-            missing -= taxation.help_residents(state,city,missing,turn_rations(residents,installment),required-missing)
+            aid = taxation.help_residents(state,city,missing,turn_rations(residents,installment),required-missing)
+            missing -= aid
+            if circulating and missing:
+                missing -= grain_flow.cover(game,state,city,missing,turn_rations(residents,installment)-aid)
         if observed:
             resident_due = turn_rations(residents, installment)
             logistics_strategy.observe('city_meal_settled', state, owner=city.owner, city=key,

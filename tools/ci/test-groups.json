@@ -666,6 +666,17 @@
         "save"
       ]
     },
+    "tests/test_remake_grain_flow.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_grain_market.py": {
       "tier": "related",
       "groups": [

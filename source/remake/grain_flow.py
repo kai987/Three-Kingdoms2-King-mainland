@@ -1,0 +1,192 @@
+"""Local household use, finite emergency purchases and seasonal grain orders."""
+from collections import Counter
+
+from . import (agriculture, cattle_routes, city_economy, facilities, fiscal, grain_market,
+               industry, merchandise, payroll, public_granary, strategic_granary, workforce)
+
+# Lowered only in independent observation processes to isolate cumulative changes.
+PHASE = 3
+WINTER = (12, 1, 2)
+PREPARE = (9, 10, 11)
+CREDIT_MONTHS = 1
+UNIT = 100  # One existing merchandise batch.
+FIELDS = ('private', 'procured', 'cost', 'borrowed', 'processed', 'sold', 'earned',
+          'repaid', 'sent', 'ordered', 'freight', 'due', 'fraction', 'month')
+
+
+def enabled(state):
+    return state.extension.get(fiscal.FIELD) == 3
+
+
+def receipt(state, old=None):
+    row = dict.fromkeys(FIELDS, 0)
+    row['month'] = state.year*12+state.month
+    if old:
+        # Local merchants retain their receivable on a change of ruler.
+        row['due'] = old.get('flow', {}).get('due', 0)
+    return row
+
+
+def valid(state, row):
+    return (type(row) is dict and row.keys() == set(FIELDS)
+            and all(type(n) is int and n >= 0 for n in row.values())
+            and row['month'] == state.year*12+state.month
+            and row['sold'] <= row['processed'] and row['fraction'] < 1000
+            and row['borrowed'] <= row['due']+row['repaid']
+            and row['sent'] in (0,100,200,300) and row['ordered'] in (0,100,200,300))
+
+
+def cover(game, state, city, missing, civilian):
+    """After private relief, before starvation. Deduct only what this meal needs."""
+    account = state.extension['taxation']['cities'][city.id]
+    row = account['flow']
+    stock = grain_market.row(state,city.id)
+    private = min(missing,civilian,stock['stock'])
+    if private:
+        grain_market.transfer(state,city.id,'buy',private,channel='household')
+    public = min(missing-private,stock['stock'])
+    if public:
+        town = city_economy.town_level(game,state,city.id)
+        price = facilities.market_rate(game,town,'buy',state.month,state=state,city=city.id)
+        batch = facilities._rule(game,'trade_batch_grain')
+        cash = max(0,city.gold-fiscal.floors(state,city)[0])
+        credit = 0
+        if state.month in WINTER:
+            limit = (CREDIT_MONTHS*stock['monthly_supply']*price+batch-1)//batch
+            credit = max(0,limit-row['due'])
+        public = min(public,(cash+credit)*batch//price)
+        if public:
+            cost = (public*price+batch-1)//batch
+            advance = max(0,cost-cash)
+            grain_market.transfer(state,city.id,'buy',public,gold=cost,rate=price,channel='grain_relief')
+            city.gold -= cost-advance
+            row['due'] += advance
+            row['borrowed'] += advance
+            row['cost'] += cost-advance
+    row['private'] += private
+    row['procured'] += public
+    meal = state.extension['food']['cities'][city.id]['meal']
+    meal['missing'] -= private+public
+    meal['grain'] += private+public
+    return private+public
+
+
+def retail(game,state,city,account,small,available):
+    """Milling and brewing draw on finite private stock. Replace at most actual sales."""
+    row = account['flow']
+    market = grain_market.row(state,city.id)
+    mouths = account['last'].get('mouths',0)
+    demand = min(mouths//(6 if small else 10),max(0,market['stock']-market['monthly_supply']))
+    if demand:
+        grain_market.transfer(state,city.id,'buy',demand,channel='processing')
+        row['processed'] = demand
+    qty = min(available,demand)
+    if qty:
+        town = city_economy.town_level(game,state,city.id)
+        rate = facilities.market_rate(game,town,'sell',state.month,state=state,city=city.id)
+        batch = facilities._rule(game,'trade_batch_grain')
+        income,fraction = divmod(qty*rate+row['fraction'],batch)
+        grain_market.transfer(state,city.id,'sell',qty,gold=income,rate=rate,channel='local_surplus')
+        city.grain -= qty
+        city.gold += income
+        row.update(sold=qty,earned=income,fraction=fraction)
+    return available-qty
+
+
+def automatic(state,city,p):
+    return city.owner != state.player or p['towns'][city.id]['auto']
+
+
+def balance(game,state):
+    """Once per new month after payroll. Rebuild only for the new treasury snapshot."""
+    p = industry.pool(state)
+    accounts = state.extension['taxation']['cities']
+    counts = Counter(c.owner for c in state.cities.values() if c.owner!='neutral')
+    season = state.month in PREPARE + WINTER
+    month = state.year*12+state.month
+    sellers, buyers = {}, {}
+    with strategic_granary.quote_commitments(state):
+        for key,city in state.cities.items():
+            account = accounts[key]
+            row = account['flow']
+            if row['month'] >= month:
+                continue
+            row.update(month=month,processed=0,sold=0,earned=0,repaid=0,sent=0,ordered=0,freight=0)
+            if city.owner=='neutral':
+                continue
+            due = payroll.monthly_due(state,city)
+            gold,work = fiscal.commitments(state,city)
+            cash = max(0,city.gold-gold-fiscal.MONTHS*due['gold'])
+            paid = min(cash,row['due'])
+            city.gold -= paid
+            row['due'] -= paid
+            row['repaid'] = paid
+            cash -= paid
+            meal = state.extension['food']['cities'][key]['meal']
+            monthly = 3*meal.get('need',0)+due['grain']
+            delegated = automatic(state,city,p)
+            small = counts[city.owner]<=2
+            available = 0
+            free = strategic_granary.available(state,city)-work
+            if (delegated and not (row['due'] or account['debt'] or meal.get('missing') or
+                    account['hungry'] or account['history'] and account['history'][-1]['hungry'])):
+                available = max(0,free-500-12*monthly)
+            available = retail(game,state,city,account,small,available if PHASE>=2 else 0)
+            if not delegated or not season or PHASE<2:
+                continue
+            if available>=UNIT:
+                sellers[key] = min(3,available//UNIT)
+            elif cash>0 and not row['due']:
+                gap = (3 if state.month in PREPARE else 2)*monthly-max(0,free)
+                if gap>=UNIT:
+                    buyers[key] = (gap,monthly,cash)
+    if sellers and buyers:
+        dispatch(game,state,p,counts,sellers,buyers)
+
+
+def dispatch(game,state,p,counts,sellers,buyers):
+    """One offer per city on each side. Use the dated freight network and actual orders."""
+    holds = industry.incoming(p)
+    seats = public_granary.headquarters(game,state)
+    pending = {k for (k,g),n in holds.items() if g=='grain' and n}
+    pending.update(r['target'] for r in state.extension.get('logistics',{}).get('convoys',())
+                   if r['status']=='outbound' and not r['delivery_done'] and r['cargo']['grain'])
+    batch = workforce.index(state,p)
+    accounts = state.extension['taxation']['cities']
+    booked = set()
+    # Cache graph and per-target searches only across disjoint bookings.
+    with agriculture.reading_duty(game,state):
+        for key in sorted(buyers,key=lambda k:(-buyers[k][0]/max(1,buyers[k][1]),k)):
+            b = state.cities[key]
+            if key in pending or b.owner in booked:
+                continue
+            gap,_,cash = buyers[key]
+            slots = min(gap,public_granary.room(game,state,b,seats))//UNIT
+            if not slots:
+                continue
+            net = merchandise.graph(game,state,b.owner,'grain')
+            origins = cattle_routes.search(game,state,key,net)
+            choices = []
+            for source in origins.keys() & sellers.keys():
+                a = state.cities[source]
+                if source in pending or (a.owner==b.owner and PHASE<3):
+                    continue
+                if a.owner!=b.owner and counts[a.owner]>2:
+                    continue
+                amount = min(slots,sellers[source],merchandise.quota(p,a,b.owner,'grain'))
+                if not amount:
+                    continue
+                bids = merchandise.quotes(game,state,p,b,a,'grain',amount,holds,barter=False,batch=batch)
+                for bid in bids:
+                    cost = bid['cash']+bid['fee']+5
+                    if bid['days']<=60 and cost<=cash:
+                        choices.append(((a.owner!=b.owner,bid['days'],cost,-amount,source),bid))
+            if not choices:
+                continue
+            bid = min(choices,key=lambda pair:pair[0])[1]
+            source = bid['source']
+            merchandise.dispatch(state,p,bid,escort=True,routine_batch=batch)
+            pending.update((key,source))
+            booked.add(b.owner)
+            accounts[source]['flow']['sent'] = UNIT*bid['amount']
+            accounts[key]['flow'].update(ordered=UNIT*bid['amount'],freight=bid['fee']+5)
