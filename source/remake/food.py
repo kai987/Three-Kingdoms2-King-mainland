@@ -98,6 +98,11 @@ def start_month(game,state):
             r.update(pending=[0,0],meal={},harvest={})
     pool['month'] = stamp
     p = industry.pool(state)
+    if pool['stage']>=3 and state.cities.keys()!=p['towns'].keys():
+        # Dated foundings occur after industry.tick but before the first
+        # harvest. Register the new districts before locking their labor.
+        from .strategy import KEY
+        industry.synchronize(state,state.extension[KEY])
     return regions.hazards(state), workforce.index(state,p) if pool['stage']>=3 else None
 
 

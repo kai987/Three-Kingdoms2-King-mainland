@@ -707,6 +707,10 @@ def validate(campaign, state):
             if isinstance(value, dict):
                 # Only aftershock loss rows carry two additional integer fields.
                 limit = 12 if depth == 2 and row['kind'] == 'earthquake' and 'aftershock' in row['details'] else 10
+                # Land development may include both the field gain and price factor.
+                # The receipt validator below checks their exact schema and range.
+                if depth == 0 and row['kind'] == 'city_developed':
+                    limit = len(DETAILS['city_developed'])
                 if len(value) > limit:
                     return False
                 if depth == 1 and row['kind'] == 'earthquake' and value is row['details'].get('origin'):
