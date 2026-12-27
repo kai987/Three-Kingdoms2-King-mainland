@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'source'))
-from remake import command_books, industry as ind, industry_ai, merchandise, mining, strategy
+from remake import command_books, industry as ind, industry_ai, merchandise, mining, strategy, workforce, shipyards
 from remake.errors import GameError
 from remake.session import CampaignSession
 
@@ -44,15 +44,31 @@ class Mines(unittest.TestCase):
         self.ss.command('strategy', dict(city=self.c.id, action='industry', op=op, **data), self.ss.revision)
         self.refresh()
 
+    def labor(self, city='henan'):
+        return workforce.allocate(self.s, self.p, city, workforce.index(self.s, self.p))
+
+    def progress(self, shifts):
+        for _ in range(shifts):
+            mining.progress(self.s, self.p, {'henan': self.labor()})
+
     def test_controls_save_and_bad_orders(self):
         self.assertFalse(self.town['stock'].get('iron'))
         start = self.c.gold
         books = command_books.remaining(self.s, self.s.player)
         self.order('develop_site', site='tie')
         self.order('pause_site', site='tie')
+        self.assertEqual(self.labor()['jobs'].get('builders', 0), 0)
         self.order('resume_site', site='tie')
+        self.assertEqual(self.mine['left'], 12)
+        with self.assertRaises(GameError):
+            self.order('develop_site', site='tie')
+        self.progress(12)
         self.order('develop_site', site='tie')
-        self.assertEqual((self.mine['level'], self.c.gold), (2, start-180))
+        self.assertEqual((self.mine['level'], self.mine['left']), (1, 6))
+        mining.extract(self.s, self.p)
+        self.assertFalse(self.mine['extracted'])
+        self.progress(6)
+        self.assertEqual((self.mine['level'], self.c.gold), (2, start-720))
         self.assertEqual(command_books.remaining(self.s, self.s.player), books-2)
         saved = self.ss.export_save(compact=True)
         for op, arg in [('develop_site', dict(site='tie')), ('pause_site', dict(site='zhaoyuan')),
@@ -78,6 +94,7 @@ class Mines(unittest.TestCase):
 
     def test_calendar_player_observer_and_depletion(self):
         self.order('develop_site', site='tie')
+        self.progress(12)
         for player in ('han', 'observer'):
             s = deepcopy(self.s)
             s.player = player
@@ -156,6 +173,7 @@ class Mines(unittest.TestCase):
 
     def test_smelting_consumes_once_then_feeds_tools(self):
         self.order('develop_site', site='tie')
+        self.progress(12)
         mining.extract(self.s, self.p)
         self.order('upgrade')
         self.order('appoint', actor=self.c.roster.officer_ids[0])
@@ -194,9 +212,16 @@ class Mines(unittest.TestCase):
         ind.change(buyer, 'sea_salt', 1)
         def bids():
             return merchandise.inquiry(self.g, self.s, dst, 'copper_ore', 2)
+        pop = self.s.extension['city_development']['cities'][src]
+        before = pop['population']
+        pop['population'] = 2590  # 240 miners, 19 free. This shipment needs 20.
+        self.assertFalse(any(b['source']==src for b in bids()))
+        pop['population'] = before
         bid = next(b for b in bids() if b['source']==src and b['payment']=='sea_salt')
         merchandise.dispatch(self.s, self.p, bid, escort=True)
         self.assertFalse(any(b['source']==src for b in bids()))
+        self.assertEqual(self.labor(src)['jobs']['carriers'], 20)
+        self.assertEqual(self.labor(dst)['jobs']['carriers'], 15)
         self.assertEqual(ind.stock(buyer, 'copper_ore') + ind.stock(seller, 'sea_salt'), 0)
         saved = self.ss.export_save(compact=True)
         self.ss.load_save(saved, self.ss.revision)
@@ -207,6 +232,8 @@ class Mines(unittest.TestCase):
             if not self.p['orders']:
                 break
         self.assertFalse(self.p['orders'])
+        for key in (src, dst):
+            self.assertEqual(self.labor(key)['jobs']['carriers'], 0)
         self.assertEqual(ind.stock(self.p['towns'][dst], 'copper_ore'), 2)
         self.assertEqual(ind.stock(self.p['towns'][src], 'sea_salt'), 1)
 
@@ -238,6 +265,117 @@ class Mines(unittest.TestCase):
         self.s.extension[occupation_budget.FIELD] = record
         with self.assertRaises(ValueError):
             occupation_budget.validate(self.g, self.s)
+
+    def test_project_clock_no_early_output_and_one_scan(self):
+        self.order('develop_site', site='tie')
+        paid = self.ss.export_save(compact=True)
+        self.ss.load_save(paid, self.ss.revision)
+        self.assertEqual(self.ss.export_save(compact=True), paid)
+        self.refresh()
+        grain = self.c.grain
+        council = self.s.extension[strategy.KEY]
+        for i in range(15):
+            self.s.day = (1, 11, 21)[i % 3]
+            with patch.object(workforce, 'index', wraps=workforce.index) as scan:
+                for _ in range(2):
+                    strategy.settle(self.g, self.s)
+                    ind.tick(self.g, self.s, council, None)
+                self.assertEqual(scan.call_count, 1)
+            self.assertEqual(self.mine.get('left', 0), max(11-i, 0))
+            self.assertEqual(self.mine['extracted'], int(i == 14))
+            self.assertEqual(self.mine['level'], int(i >= 11))
+            self.s.turn += 1
+        self.assertEqual(grain-self.c.grain, 12*30+10)
+        self.assertEqual(self.labor()['jobs']['miners'], 120)
+
+    def test_loss_of_people_grain_and_owner_suspend_without_recharging(self):
+        self.order('develop_site', site='tie')
+        self.progress(1)
+        city = self.s.extension['city_development']['cities']['henan']
+        gold = self.c.gold
+        city['population'] = 5900
+        self.progress(1)
+        r = self.labor()
+        self.assertEqual((r['shortage'], r['jobs']['standby'], r['free']), (10, 590, 0))
+        self.assertFalse(r['sites']['tie'])
+        city['population'] = 6000
+        self.c.grain = 529
+        self.progress(1)
+        self.assertEqual((self.mine['left'],self.c.grain), (11,529))
+        self.c.owner = 'neutral'
+        ind.synchronize(self.s, self.s.extension[strategy.KEY])
+        self.c.owner = 'han'
+        ind.synchronize(self.s, self.s.extension[strategy.KEY])
+        self.c.grain = 530
+        self.progress(1)
+        self.assertEqual(self.mine['left'], 11)
+        mining.operate(self.s,self.p,self.c,'tie','resume_site')
+        self.progress(1)
+        self.assertEqual((self.mine['left'], self.c.gold, self.c.grain), (10,gold,500))
+
+    def test_same_shift_competition_and_census(self):
+        city = self.s.extension['city_development']['cities']['henan']
+        city['population'] = 6400
+        self.order('develop_site', site='tie')
+        self.assertEqual(self.labor()['free'], 40)
+        saved = self.ss.export_save(compact=True)
+        with self.assertRaises(GameError):
+            self.order('develop_site', site='mianchi')
+        self.assertEqual(saved, self.ss.export_save(compact=True))
+        self.order('pause_site', site='tie')
+        self.order('develop_site', site='mianchi')
+        with self.assertRaises(GameError):
+            self.order('resume_site', site='tie')
+        self.assertEqual(self.labor()['jobs']['builders'], 600)
+        with patch.object(workforce, 'index', wraps=workforce.index) as scan:
+            view = ind.view(self.g,self.s,self.s.extension[strategy.KEY],{})
+            self.assertEqual(scan.call_count, 1)
+        self.assertEqual(view['cities']['henan']['labor'], self.labor())
+        self.assertEqual(self.s.extension['city_development']['cities']['henan']['population'], 6400)
+
+    def test_sailors_drovers_and_regional_haulage_release(self):
+        council = self.s.extension[strategy.KEY]
+        ind.change(self.town,'scout',1)
+        actor = self.c.roster.officer_ids[0]
+        start, reserves = self.labor()['free'], self.c.reserves
+        shipyards.commission(self.s,council,self.p,self.c,'scout',actor,set())
+        self.assertEqual(self.c.reserves, reserves-20)
+        self.assertEqual(self.labor()['jobs']['sailors'], 20)
+        self.s.extension['agriculture']['freight']['contracts'].append(dict(source='henan',amount=5))
+        self.s.extension['logistics']['convoys'].append(dict(source='henan',regional={'id':1},
+                initial_cargo=dict(grain=500,gold=50,reserves=1000)))
+        self.s.extension['agriculture']['projects']['henan'] = dict(owner='han',kind='civil',level=1)
+        row = self.labor()
+        self.assertEqual(row['jobs']['porters'], 16)
+        self.assertEqual(row['jobs']['drovers'], 14)
+        self.assertEqual(row['jobs']['farmers'], 500)
+        self.assertEqual(start-row['free'], 550)
+        self.assertEqual(row['population'], sum(row['jobs'].values())+row['other']+row['free'])
+        self.s.extension['agriculture']['projects']['henan']['kind'] = 'military'
+        self.s.extension['logistics']['convoys'].clear()
+        self.s.extension['agriculture']['freight']['contracts'].clear()
+        shipyards.execute(self.g,self.s,council,self.p,self.c,
+                          dict(action='industry',city='henan',op='ship',task='store',fleet=next(iter(council['fleets']))))
+        self.assertEqual((self.labor()['free'],self.c.reserves), (start,reserves))
+
+    def test_startup_and_naval_minima_do_not_spend_on_failure(self):
+        for gold, grain in [(579, 530), (580, 529)]:
+            self.c.gold, self.c.grain = gold, grain
+            saved = self.ss.export_save(compact=True)
+            with self.assertRaises(GameError):
+                self.order('develop_site', site='tie')
+            self.assertEqual(saved, self.ss.export_save(compact=True))
+            self.refresh()
+        self.c.gold, self.c.grain = 580, 530
+        self.s.extension['city_development']['cities']['henan']['population'] = 6190
+        self.order('develop_site', site='tie')
+        self.assertEqual(self.labor()['free'], 19)
+        ind.change(self.town, 'scout', 1)
+        saved = self.ss.export_save(compact=True)
+        with self.assertRaisesRegex(GameError, '人力'):
+            shipyards.commission(self.s, self.s.extension[strategy.KEY], self.p, self.c,
+                                 'scout', self.c.roster.officer_ids[0], set())
+        self.assertEqual(saved, self.ss.export_save(compact=True))
 
     def test_delegated_selective_operation(self):
         self.town['auto'] = True

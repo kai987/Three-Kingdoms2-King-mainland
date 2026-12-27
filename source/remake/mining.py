@@ -23,8 +23,38 @@ RECIPES = {
     'bronze': (2, 30, 9, dict(copper=1, tin=1), 0),
 }
 BARTER = SALTS + ('bullion', 'silver', 'copper', 'bronze', 'lead', 'tin')
-BUILD = (60, 120)
+# Scenario assumptions, not dated claims of individual archaeological closures.
+# Mature Han industrial districts affected by the wars require rehabilitation.
+RUINED = frozenset("tie guxing wan pingyang jiang dongpingling ying linzi dongmou "
+                   "zheng qiwest mianchi daling zhuo pei lujiang jinxiang".split())
+OLD = frozenset("bonan zhuti shuangbai yangshan qiongdu tanglang yuyuan bengu lvgao "
+                "linqiong wuyang nanan dianchi buwei huiwu tonglushan".split())
+# Setup gold, ten-day shifts, people per shift.
+ENGINEERING = dict(ruined=(480, 12, 600), old=(320, 9, 400), prospect=(240, 6, 300),
+                   salt=(120, 3, 150), expand=(240, 6, 300), salt_expand=(150, 3, 180))
+MAX_LEVEL = 2
 GRAIN = 10
+
+
+def scheme(key, level):
+    if SITES[key][2] in SALTS:
+        return 'salt_expand' if level else 'salt'
+    if level:
+        return 'expand'
+    return 'ruined' if key in RUINED else 'old' if key in OLD else 'prospect'
+
+
+def project(key, level):
+    gold, turns, people = ENGINEERING[scheme(key, level)]
+    return dict(kind=scheme(key, level), gold=gold, turns=turns, workers=people, grain=(people + 19)//20)
+
+
+def shift(key, row):
+    if row.get('left'):
+        return 'builders', project(key, row['level'])['workers']
+    if SITES[key][2] in SALTS:
+        return 'salt', 80 * row['level']
+    return 'miners', 120 * row['level']
 
 
 @lru_cache(maxsize=64)
@@ -59,31 +89,62 @@ def validate(state, p, valid):
         for key in keys:
             r = rows[key]
             cap = SITES[key][6]
-            valid(isinstance(r, dict) and r.keys() == {'city', 'level', 'running', 'extracted'}
-                  and r['city'] == city and natural(r['level'], 0, len(BUILD))
+            valid(isinstance(r, dict) and r.keys() - {'left'} == {'city', 'level', 'running', 'extracted'}
+                  and r['city'] == city and natural(r['level'], 0, MAX_LEVEL)
                   and natural(r['extracted'], 0, cap or 10**9) and type(r['running']) is bool
-                  and (r['level'] or not (r['running'] or r['extracted']))
+                  and ('left' not in r or r['level'] < MAX_LEVEL
+                       and natural(r['left'], 1, project(key, r['level'])['turns'])
+                       and (not cap or r['extracted'] < cap))
+                  and (r['level'] or (not r['extracted'] and (not r['running'] or 'left' in r)))
                   and (not r['running'] or (not cap or r['extracted'] < cap)
                        and state.cities[city].owner != 'neutral'))
 
 
-def operate(state, p, city, key, op):
+def operate(state, p, city, key, op, batch=None):
     from .industry import pay, require
+    from . import workforce
     require(p['stage'] >= 8 and isinstance(key, str) and key in p['mining'])
     row = p['mining'][key]
     cap = SITES[key][6]
     require(city.id == row['city'] and (not cap or row['extracted'] < cap))
     if op == 'develop_site':
-        require(row['level'] < len(BUILD))
-        pay(state, city, p['towns'][city.id], BUILD[row['level']])
-        row['level'] += 1
-        row['running'] = True
+        require(row['level'] < MAX_LEVEL and 'left' not in row)
+        spec = project(key, row['level'])
+        freed = shift(key, row)[1] if row['running'] else 0
+        workforce.require(state, p, city.id, spec['workers'] - freed, batch)
+        require(city.grain >= 500 + spec['grain'] and city.gold >= 100 + spec['gold'],
+                '工程須保留百金、五百糧及首旬工糧。')
+        pay(state, city, p['towns'][city.id], spec['gold'])
+        row.update(left=spec['turns'], running=True)
     else:
-        require(row['level'] and op == ('pause_site' if row['running'] else 'resume_site'))
+        require((row['level'] or 'left' in row) and op == ('pause_site' if row['running'] else 'resume_site'))
+        if not row['running']:
+            workforce.require(state, p, city.id, shift(key, row)[1], batch)
         row['running'] = not row['running']
 
 
-def production(state, p, hosts, holds):
+def progress(state, p, labor):
+    """Advance after this turn's harvest. Newly completed sites start next turn."""
+    from .industry import pay
+    for city_id, record in labor.items():
+        city = state.cities[city_id]
+        if city.owner == 'neutral':
+            continue
+        for key, staffed in record['sites'].items():
+            row = p['mining'][key]
+            if not staffed or 'left' not in row:
+                continue
+            grain = project(key, row['level'])['grain']
+            if city.grain < 500 + grain:
+                continue
+            pay(state, city, p['towns'][city_id], 0, grain, book=False)
+            row['left'] -= 1
+            if not row['left']:
+                row.pop('left')
+                row['level'] += 1
+
+
+def production(state, p, hosts, holds, labor):
     """Plan from live warehouse room and the same city budget as settlement.
     Use stable site order even after a serializer has sorted the save keys.
     """
@@ -96,7 +157,7 @@ def production(state, p, hosts, holds):
         gold, grain = max(0, city.gold - 100), max(0, city.grain - 500)
         for key in keys:
             row = p['mining'][key]
-            if not row['running']:
+            if 'left' in row or not labor[city_id]['sites'].get(key):
                 continue
             good, cap = SITES[key][2], SITES[key][6]
             if good not in space:
@@ -110,11 +171,15 @@ def production(state, p, hosts, holds):
                 yield key, n
 
 
-def extract(state, p):
+def extract(state, p, labor=None):
     """Called only from the once-per-turn industry tick on day 21."""
     from .industry import change, count, incoming, note, pay
     hosts = districts(frozenset(state.cities))
-    for key, n in production(state, p, hosts, incoming(p)):
+    if labor is None:
+        from . import workforce
+        batch = workforce.index(state, p)
+        labor = {k: workforce.allocate(state, p, k, batch) for k in hosts}
+    for key, n in production(state, p, hosts, incoming(p), labor):
         row = p['mining'][key]
         city = state.cities[row['city']]
         town = p['towns'][city.id]
@@ -139,10 +204,13 @@ def view(state):
             zh, ja, kind, lon, lat, pin, cap, evidence, ref, _ = SITES[key]
             row = rows.get(key, {})
             level = row.get('level', 0)
+            plan = project(key, level) if level < MAX_LEVEL else None
             result.append(dict(id=key, city=city, name=[zh, ja], kind=kind, lon=lon, lat=lat,
                                pin=list(pin), capacity=cap, evidence=evidence, source=ref,
                                remaining=cap-row.get('extracted', 0) if cap else None,
                                level=level, running=row.get('running', False),
-                               next=BUILD[level] if level < len(BUILD) else None,
+                               next=plan['gold'] if plan and not row.get('left') else None,
+                               project=plan, left=row.get('left', 0),
+                               staff=shift(key, dict(level=max(1, level)))[1],
                                cost=COST[kind], grain=GRAIN))
     return result

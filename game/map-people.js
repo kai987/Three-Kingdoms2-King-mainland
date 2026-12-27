@@ -120,6 +120,8 @@
   const body=rows.map(r=>{
    const d=r.disease;
    const lines=[`${t('常住','居住者')} ${number(r.population)} · ${t('陸地約','陸地約')} ${number(r.area)} km² · ${t('待安置','未定住')} ${number(r.waiting)}`];
+   const labor=catalog.city_labor?.[r.id];
+   if(labor)lines.push((root?.GameStrategy??require('./strategy.js')).laborText(labor,t));
    for(const m of r.flows){
     const label=m.status==='transit'?t('在途','移動中'):t('本旬抵達','今旬到着');
     lines.push(`<span data-flow="${m.status}">${label} · ${escape(city(m.origin))} → ${escape(city(m.target))} · ${number(m.people)}</span>`);

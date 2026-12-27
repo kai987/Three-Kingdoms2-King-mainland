@@ -3,7 +3,7 @@ from functools import lru_cache
 from math import ceil
 
 from . import (agriculture, cattle_freight, command_books, domestic,
-               economic_regions, mining, strategy, strategy_economy)
+               economic_regions, mining, workforce, strategy, strategy_economy)
 from .errors import GameError
 
 FIELD = 'industry'
@@ -255,7 +255,7 @@ def blueprint(game,state,p,city,r,good,absent):
                 ready=staffed and allowed and r['level']>=level)
 
 
-def crafting(game,state,p,city,r,op,good,absent,holds=None):
+def crafting(game,state,p,city,r,op,good,absent,holds=None,batch=None):
     require(good in RECIPES)
     plan = blueprint(game,state,p,city,r,good,absent)
     require(plan['ready'],'須有合格監造、工坊等級與對應年代。')
@@ -267,6 +267,8 @@ def crafting(game,state,p,city,r,op,good,absent,holds=None):
     require(plan['known'] and room(p,city.id,good,holds)>0)
     require(sum(w['good'] in RECIPES for w in r['works'])<r['level'])
     require(all(stock(r,g)>=n for g,n in plan['items'].items()),'原料不足。')
+    if p['stage'] >= 8:
+        workforce.require(state, p, city.id, workforce.workshop(good)[1], batch)
     pay(state,city,r,plan['cost'])
     for g,n in plan['items'].items():
         change(r,g,-n)
@@ -431,10 +433,18 @@ def tick(game,state,council,routes):
     p['last']=state.turn
     synchronize(state,council)
     absent = game._march_ids(state)
+    # Lock one allocation for this whole shift. Completed work cannot free a
+    # second shift of the same residents before the next ten-day boundary.
+    batch = workforce.index(state, p)
+    labor = {}
     for k,r in p['towns'].items():
         c = state.cities[k]
+        if batch and (r['works'] or k in batch.hosts):
+            labor[k] = workforce.allocate(state, p, k, batch)
         if c.owner!='neutral':
-            for w in list(r['works']):
+            for i,w in enumerate(list(r['works'])):
+                if batch and not labor[k]['works'][i]:
+                    continue
                 if w['good'] in RECIPES and (not master(state,c,r,absent) or
                         w['good'] in TECH and w['good'] not in p['knowledge'].get(c.owner,[])):
                     continue
@@ -448,8 +458,10 @@ def tick(game,state,council,routes):
                     note(state,p,c.owner,k,'complete',w['good'],1)
         if state.day==21:
             r['used'].clear()
-    if p['stage']>=8 and state.day==21:
-        mining.extract(state,p)
+    if batch:
+        if state.day == 21:
+            mining.extract(state, p, labor)
+        mining.progress(state, p, labor)
     merchandise.advance(game,state,p)
 
 
@@ -477,7 +489,13 @@ def view(game,state,council,ports,*,marching=None):
                 officers=[i for i in c.roster.officer_ids if i not in absent and domestic._working(state,c.owner,i)])
         if p['stage']>=8:
             hosts = {k:ids for k,ids in mining.districts(frozenset(state.cities)).items() if k in result}
-            forecast = dict(mining.production(state,p,hosts,holds))
+            batch = workforce.index(state, p)
+            labor = {k: workforce.allocate(state, p, k, batch) for k in result}
+            for k, record in labor.items():
+                result[k]['labor'] = record
+                for good, plan in result[k]['plans'].items():
+                    plan['workers'] = workforce.workshop(good)[1]
+            forecast = dict(mining.production(state, p, hosts, holds, labor))
             for k,ids in hosts.items():
                 result[k]['extraction'] = {i:forecast.get(i,0) for i in ids}
         prices = PRICE if p['stage']>=8 else {g:v for g,v in PRICE.items() if g not in mining.PRICE}

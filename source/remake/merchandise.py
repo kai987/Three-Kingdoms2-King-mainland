@@ -5,7 +5,7 @@ from functools import lru_cache
 from math import ceil
 
 from . import (agriculture as ag, cattle_freight, cattle_routes as roads, command_books,
-               dynamic_diplomacy, industry as ind, mining, strategy)
+               dynamic_diplomacy, industry as ind, mining, workforce, strategy)
 from .industry import require, natural, stock, change, note, PRICE
 
 PAYMENT = ('grain','silk','brocade','salt','iron','timber','spice') + mining.BARTER
@@ -185,11 +185,15 @@ def harbour_capacity(game,state):
     return memo['harbours']
 
 
-def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True):
+def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
     if not natural(n,1,3) or good not in ind.goods(p) or buyer.id==seller.id:
         return []
     if seller.owner=='neutral' or buyer.owner=='neutral':
         return []
+    if p['stage'] >= 8:
+        batch = batch or workforce.index(state, p)
+        if workforce.free(state, p, seller.id, batch) < workforce.shipment(n):
+            return []
     if good in strategy.HULLS:
         occupied,stationed = harbour_capacity(game,state)
         slots = max(1,p['towns'][buyer.id]['yard'])
@@ -229,6 +233,9 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True):
             back = paths(game,state,seller.owner,buyer.id,seller.id,g,limit,back=True)
             if back:
                 payments.append((g,limit,worth,consignment(back[0],g,limit)))
+    if batch and len(payments) > 1:
+        people = workforce.free(state, p, buyer.id, batch)
+        payments = [item for item in payments if not item[1] or workforce.shipment(item[1]) <= people]
     result = []
     for path in out:
         main = consignment(path,good,n)
@@ -275,6 +282,7 @@ def buyers(game,state,p,seller,good,n,holds,target=None):
     if available(p,seller,good)<n:
         return
     net = roads.network(game,state,seller.owner)
+    batch = workforce.index(state, p)
     adjacent = sorted({e.target for e in net.edges.values() if e.source==seller.id})
     for key in adjacent:
         buyer = state.cities[key]
@@ -282,7 +290,7 @@ def buyers(game,state,p,seller,good,n,holds,target=None):
             continue
         if buyer.gold<500 or available(p,buyer,good)+holds.get((key,good),0)+n> (1 if good in strategy.HULLS else 3):
             continue
-        for bid in quotes(game,state,p,buyer,seller,good,n,holds,barter=False):
+        for bid in quotes(game,state,p,buyer,seller,good,n,holds,barter=False,batch=batch):
             if buyer.gold>=500+bid['cash']+bid['fee']:
                 yield bid
 
@@ -297,8 +305,9 @@ def inquiry(game,state,city_id,good,n,direction='buy'):
     with ag.reading_duty(game,state):
         if direction=='sell':
             return list(buyers(game,state,p,c,good,n,holds))
+        batch = workforce.index(state, p)
         for seller in suppliers(state,p)[good]:
-            bids.extend(quotes(game,state,p,c,seller,good,n,holds))
+            bids.extend(quotes(game,state,p,c,seller,good,n,holds,batch=batch))
     return sorted(bids,key=lambda v:(v['cash']+v['fee'],v['days'],v['source']))
 
 
@@ -314,6 +323,10 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False):
     seller,buyer = (state.cities[bid[k]] for k in ('source','target'))
     require(type(escort) is bool and (not escort or p['stage']>=7))
     row = p['towns'][buyer.id]
+    if p['stage'] >= 8:
+        batch = workforce.index(state, p)
+        for leg in bid['cargo']:
+            workforce.require(state, p, leg['from'], workforce.shipment(leg['amount']), batch)
     surcharge = 5 if escort else 0
     if aid:
         require(aid in ind.MACHINES and stock(row,aid)>0 and

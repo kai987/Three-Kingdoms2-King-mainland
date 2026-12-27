@@ -133,7 +133,10 @@
  }
  function caption(m,ja,enabled){
   const reserve=m.remaining==null?(ja?'再生可':'可再生'):(ja?'残':'餘')+m.remaining+'/'+m.capacity;
-  const status=!enabled?'':m.remaining===0?(ja?'枯渇':'枯竭'):m.running?(ja?'操業中':'開工中'):
+  const status=!enabled?'':m.remaining===0?(ja?'枯渇':'枯竭'):m.left?
+    (m.running?(ja?'工事中':'施工中'):(ja?'休止':'停工'))+' · '+m.left*10+' 日':
+    m.running?(ja?'操業中':'開工中'):m.project?.kind==='ruined'?(ja?'荒廃鉱山（推定）':'荒廢舊礦（推定）'):
+    m.project?.kind==='old'?(ja?'休廃鉱山（推定）':'舊礦待修（推定）'):
     m.level?(ja?'休止':'停工'):(ja?'未開発':'未開發');
   return [text(m.kind,ja),reserve,status,evidence[m.evidence][+ja]].filter(Boolean).join(' · ');
  }
@@ -153,12 +156,12 @@
     m.kind==='sea_salt'?'<path stroke="#cdfbff" fill="none" d="M-10-3q3-4 6 0t6 0t6 0M-10-6q3-4 6 0t6 0t6 0"/>':
     '<ellipse cx="-2" cy="-3" rx="8" ry="4" fill="#88c0ef" stroke="#f6efca"/>')+
    '<path d="M-3 5 3-4 9 5 3 7Z" fill="#fff9df"/><path d="M3-4 9 5 3 7Z" fill="#b4c8cd"/>';
-  const status=m.remaining===0?'empty':m.running?'on':'idle';
+  const status=m.remaining===0?'empty':m.left&&m.running?'building':m.running?'on':'idle';
   return '<g data-mine="'+escape(m.id)+'" data-host="'+escape(m.city)+'" data-status="'+status+'" transform="translate('+x+' '+y+')">'+
    '<title>'+escape(m.name[+ja]+' · '+caption(m,ja,enabled))+'</title><g class="mine-symbol">'+
    '<path class="mine-focus" fill="none" stroke="#ffe699" stroke-width="2" d="M-14-7v-6h6m16 0h6v6m0 13v6H8m-16 0h-6V6"/>'+
    '<ellipse cy="6" rx="11" ry="4" fill="#271b12" opacity=".68"/>'+drawing+
-   (m.running?'<path fill="#8ff49a" d="M5-8 9-12 13-8 9-4Z"/>':'')+'</g></g>';
+   (m.running?'<path fill="'+(m.left?'#ffba53':'#8ff49a')+'" d="M5-8 9-12 13-8 9-4Z"/>':'')+'</g></g>';
  }
  function paint({stage,position,escape,language,world,locate},report,{values,routes,pins,detail},topic,filter){
   const layer=stage.querySelector('#commerce-areas');
@@ -177,7 +180,7 @@
   const maximum=scale?Math.max(1,...values.values()):1,minimum=scale&&values.size?Math.min(...values.values()):0;
   const ramp=['#387ab9','#29b4bb','#7fcd97','#ffce6b','#ef8053'];
   const legend=scale?(filter==='stock'?'':ja?'金 / 千糧　':'金／千糧　')+(ja?'青→橙':'藍→橙'):
-   detail?pins.length+(ja?'か所':'處')+(report.stage>=8?(ja?'　◆ 操業中':'　◆ 開工中'):''):
+   detail?pins.length+(ja?'か所':'處')+(report.stage>=8?(ja?'　橙 工事 · 緑 操業':'　橙 施工 · 綠 開工'):''):
    filter==='transit'||filter==='supply'?(ja?'橙 発・緑 着・紫 両方':'橙 發 · 綠 收 · 紫 雙向'):'';
   if(key)key.innerHTML='<strong>'+text(filter,ja)+' · '+values.size+(ja?'都市':'城')+'</strong>'+legend;
   layer.innerHTML=Array.from(values,([id,value])=>{
@@ -205,7 +208,7 @@
    `<option value="${k}" ${filter===k?'selected':''}>${label(k)}</option>`).join('');
   const factory=report.stage>=4?t('本局採用實物生產。','この戦役は現物生産です。'):
    t('地域原料與工藝需開啟「④ 地域生產與工坊」。','地域の原料と技術は「④ 地域生産と工房」で有効になります。');
-  const notes=resource?(detail?(report.stage>=8?t('在軍議「生產」經營。綠菱表示開工。','軍議の「生産」で管理。緑の菱は操業中。'):
+  const notes=resource?(detail?(report.stage>=8?t('在軍議「生產」經營。橙菱施工，綠菱開工。','軍議の「生産」で管理。橙は工事中、緑は操業中。'):
    t('產地預覽。啟用「⑧ 礦冶與鹽業」後可開採。','産地の下見。「⑧ 鉱冶と製塩」で操業可能。'))+
    t('儲量為遊戲批次。座標為參考點，推定地不代表當時已開採。','埋蔵量はゲーム内の単位。座標は目安で、推定地の当時の操業は未確認です。'):
    factory+t('選「礦場與鹽場」可逐處定位。馬產按每季批次上限，藤甲限假想劇本。',

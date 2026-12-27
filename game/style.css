@@ -2092,3 +2092,7 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
  #map-topic-list .commerce-body [data-deposit] :is(b,span){display:block;text-align:left;max-width:none}
  #map-topic-list .commerce-body [data-deposit]::after{display:none}
 }
+
+#strategy .labor-roll p{font-variant-numeric:tabular-nums;line-height:1.7;margin:.2em 0}
+#strategy .labor-roll small{display:block;color:#594122;line-height:1.55}
+#strategy [data-worksite] button{margin:.12em .28em;vertical-align:middle}

@@ -1,0 +1,20 @@
+將消耗1張命令書，在「洛陽」執行「復礦 · 鞏縣鐵生溝 · 資金480 · 600 人 · 120 日 · 每旬 糧30」。是否確定？ {
+  population: 203100,
+  other: 182790,
+  limit: 20310,
+  jobs: { sailors: 0, porters: 0, drovers: 0, carriers: 0 },
+  free: 20310,
+  shortage: 0,
+  works: [],
+  sites: {}
+} {
+  population: 203100,
+  other: 182790,
+  limit: 20310,
+  jobs: { sailors: 0, porters: 0, drovers: 0, carriers: 0, builders: 600 },
+  free: 19710,
+  shortage: 0,
+  works: [],
+  sites: { tie: true }
+}
+184-02 Han, 1536x930 and 440x820, reopen / pause / resume / population and JA passed

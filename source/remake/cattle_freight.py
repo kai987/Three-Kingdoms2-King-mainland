@@ -47,6 +47,10 @@ def open_market(game,state,city,data):
 
 
 def dispatch(game,state,city,bid):
+    from . import industry, workforce
+    p = industry.pool(state)
+    if p:
+        workforce.require(state, p, bid['source'], workforce.drovers(bid['amount']))
     if city.gold<bid['total']:
         raise GameError(cm.STALE)
     command_books.spend(state,city,'strategy')

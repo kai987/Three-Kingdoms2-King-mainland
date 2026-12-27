@@ -3,7 +3,7 @@ from collections import defaultdict
 from math import ceil
 
 from . import (battle_command, battle_survey, command_books, industry as ind,
-               naval_battle, public_granary, strategy as st)
+               naval_battle, public_granary, workforce, strategy as st)
 from .industry import require, natural, change, stock, note
 
 TIERS = dict(scout=1,barge=1,ram=2,fighter=2,tower=3,ocean=3)
@@ -62,9 +62,10 @@ def plans(state,p,key,waters,holds):
     return result
 
 
-def construct(state,p,city,hull,plan):
+def construct(state,p,city,hull,plan,batch=None):
     require(plan and plan['eligible'],'船場等級、工位或港庫不足。')
     r = p['towns'][city.id]
+    workforce.require(state, p, city.id, workforce.workshop(hull)[1], batch)
     ind.pay(state,city,r,plan['price'])
     for g,n in plan['inputs'].items():
         change(r,g,-n)
@@ -77,11 +78,12 @@ def captain(state,city,ships,key,absent):
             all(f['captain']!=key for f in ships.values()),'主將須在城且未兼領其他船隊。')
 
 
-def commission(state,council,p,city,hull,actor,absent):
+def commission(state,council,p,city,hull,actor,absent,batch=None):
     r = p['towns'][city.id]
     ships = council['fleets']
     require(len(berthed(council,city.id))<max(1,r['yard']) and stock(r,hull)>0 and city.reserves>=CREW,
             '需要待編船、空泊位及預備兵 20。')
+    workforce.require(state, p, city.id, CREW, batch)
     captain(state,city,ships,actor,absent)
     command_books.spend(state,city,'strategy')
     city.reserves-=CREW
@@ -138,6 +140,7 @@ def execute(game,state,council,p,city,data):
         fields('fleet','actor')
         captain(state,city,ships,data['actor'],game._march_ids(state))
         require(city.reserves>=CREW-f['crew'])
+        workforce.require(state, p, key, CREW-f['crew'])
         command_books.spend(state,city,'strategy')
         city.reserves-=CREW-f['crew']
         f.update(captain=data['actor'],crew=CREW)
@@ -146,6 +149,7 @@ def execute(game,state,council,p,city,data):
         route = routes.get(data['route']) if type(data['route']) is str else None
         dest = st.other(route,key)
         mission = data['mission']
+        require(p['stage'] < 8 or f['crew'] == CREW, '請先任命主將並補足水手。')
         require(dest and mission in (*st.MISSIONS,'rebase') and not f['sealed']
                 and st.HULLS[hull][4] in ('both',route['mode']) and f['captain'] is not None and
                 f['captain'] not in game._march_ids(state))

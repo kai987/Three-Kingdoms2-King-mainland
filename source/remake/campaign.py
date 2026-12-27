@@ -15,7 +15,7 @@ import re
 from threading import RLock
 from types import SimpleNamespace
 
-from . import battle_command, mining, seismic_field
+from . import battle_command, mining, seismic_field, workforce
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
@@ -650,6 +650,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 'cities': list(self.catalog.map_cities.values()),
                                 'local_products': self.catalog.local_products,
                                 'mineral_sites': mining.view(state),
+                                'city_labor': workforce.view(state),
                                 'active_cities': self.catalog.active_city_ids(
                                     state.year if state else self.catalog.data['start_year'],
                                     state.month if state else self.catalog.data['start_month']),

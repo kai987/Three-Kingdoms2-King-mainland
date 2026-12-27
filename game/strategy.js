@@ -530,24 +530,55 @@
   const stage=+input(host,'stage');
   return root.confirm(t('本局將持續啟用至第','この戦役で段階を解放 ')+stage+t('階段。實物工坊取代舊月約。','。旧契約は終了します。'))?operate('enable',{stage}):null;
  }
+ const jobNames={
+  miners:['礦工','鉱夫'],salt:['鹽工','製塩工'],builders:['開礦工役','開発工'],
+  sailors:['水軍','水軍'],porters:['運輸民夫','輸送夫'],drovers:['趕牛人','牛追い'],carriers:['商隊','商隊'],
+  farmers:['民屯','民屯'],irrigation:['水利','治水'],smelters:['冶工','製錬工'],artisans:['工匠','職人'],shipwrights:['船工','船大工'],
+  standby:['待工','待機']
+ };
+ const laborNumber=n=>n.toLocaleString('en-US');
+ function laborText(r,t){
+  const n=laborNumber;
+  const lines=[t('一般住民 ','一般住民 ')+n(r.other)];
+  for(const [job,name] of Object.entries(jobNames)){
+   if(r.jobs[job])lines.push(t(...name)+' '+n(r.jobs[job]));
+  }
+  lines.push(t('可調 ','余力 ')+n(r.free));
+  return lines.join(' · ')+(r.shortage?t('　缺工 ','　不足 ')+n(r.shortage):'');
+ }
+ function laborPanel(r,t){
+  if(!r)return '';
+  return '<fieldset class="labor-roll"><legend>'+t('本城人力簿','都市の人員')+
+   '　'+t('常住 ','居住者 ')+laborNumber(r.population)+t(' 人',' 人')+'</legend>'+
+   '<p>'+laborText(r,t)+'</p><small>'+t('常住人口一成可調用。水手由預備兵轉任，護軍與軍屯另列軍籍。缺工時生產順延。',
+    '居住者の一割を動員。水兵は予備兵から配属し、護衛兵と軍屯は軍籍で管理。人手が足りなければ生産を延期。')+'</small></fieldset>';
+ }
+ const conditions={ruined:['荒廢舊礦','荒廃鉱山'],old:['舊礦待修','休廃鉱山'],prospect:['待勘開礦','新規開発'],
+  salt:['待建鹽場','塩場新設'],expand:['礦場擴建','鉱山増築'],salt_expand:['鹽場擴建','塩場増築']};
  function miningPanel(ctx){
-  const {t,id,catalog}=ctx,sites=catalog.mineral_sites?.filter(m=>m.city===id);
+  const {t,id,catalog,game}=ctx,sites=catalog.mineral_sites?.filter(m=>m.city===id);
   if(!sites?.length)return '<p>'+t('本地無礦場或鹽場，可在貨市購入原礦冶煉。','鉱山や塩場はありません。市場で鉱石を仕入れて製錬できます。')+'</p>';
+  const v=catalog.council.industry.cities[id];
   return '<fieldset class="mine-works"><legend>'+t('礦場與鹽場','鉱山・塩場')+'</legend>'+sites.map(m=>{
-   const remaining=m.remaining===null?t('海水可續用','海水は再生'):t('剩餘 ','残り ')+m.remaining+' / '+m.capacity;
-   const status=m.remaining===0?t('枯竭','枯渇'):!m.level?t('未開發','未開発'):m.running?t('開工中','操業中'):t('停工','休止');
-   const forecast=catalog.council.industry.cities[id].extraction[m.id];
-   const output=m.running?t('按現庫預計 ','現在庫での見込 ')+forecast+' / '+m.level:
-    t('每月上限 ','月産上限 ')+(m.level||1);
-   const upgrade=m.next&&m.remaining!==0?linkedButton('develop_site',
-    (m.level?t('擴建','増築'):t('開設','開設'))+' · '+m.next+' 金',m.id):'';
-   const toggle=m.level&&m.remaining!==0?linkedButton(m.running?'pause_site':'resume_site',
+   const plan=m.project,building=!!m.left,empty=m.remaining===0;
+   const reserve=m.remaining===null?t('海水可續用','海水は再生'):t('剩餘 ','残り ')+m.remaining+' / '+m.capacity;
+   const blocked=m.running&&!v.labor.sites[m.id];
+   const status=empty?t('枯竭','枯渇'):!m.level&&!building?t(...conditions[plan.kind]):
+    !m.running?t('停工','休止'):blocked?t('人手不足','人員不足'):
+    building?(game.cities[id].grain<500+plan.grain?t('工糧不足','兵糧不足'):t('施工中','工事中')):t('開工中','操業中');
+   const info=building?t('尚需 ','残り ')+m.left*10+t(' 日',' 日')+' · '+plan.workers+t(' 人 · 每旬 ',' 人・毎旬 ')+plan.grain+t(' 糧',' 兵糧'):
+    empty?'':t('採收 ','採取 ')+m.staff+t(' 人 · ',' 人・')+
+     (m.running?t('預計 ','見込 ')+v.extraction[m.id]+' / '+m.level:t('月產上限 ','月産上限 ')+(m.level||1))+
+     t(' 批 · 每批 ',' 組・各 ')+m.cost+' 金 '+m.grain+t(' 糧',' 兵糧');
+   const upgrade=m.next&&!empty?'<br>'+plan.workers+t(' 人 · ',' 人・')+plan.turns*10+t(' 日 · 每旬 ',' 日・毎旬 ')+
+    plan.grain+t(' 糧　',' 兵糧　')+linkedButton('develop_site',
+      (m.level?t('擴建','増築'):['old','ruined'].includes(plan.kind)?t('復礦','再開発'):t('開設','開設'))+' · '+m.next+' 金',m.id):'';
+   const toggle=(m.level||building)&&!empty?linkedButton(m.running?'pause_site':'resume_site',
     m.running?t('停工','休止'):t('復工','再開'),m.id):'';
-   return '<div><strong>'+escape(t(...m.name))+' · '+label(t,m.kind)+'</strong>　'+status+
-    '　'+remaining+'<br>'+output+t(' 批 · 每批 ',' 組・各 ')+m.cost+' 金 '+m.grain+
-    t(' 糧',' 兵糧')+'　'+upgrade+toggle+'</div>';
-  }).join('')+'<p>'+t('開設、擴建各需一張命令書。每月廿一日採收，保留 100 金、500 糧。滿倉或資糧不足時順延。鹽場直接出鹽，礦石須在工坊冶煉。',
-   '開設・増築に各命令書1枚。毎月21日に採取し、金100・兵糧500を確保。満庫・資金や兵糧不足なら延期。塩は直接入庫し、鉱石は工房で製錬。')+'</p></fieldset>';
+   return '<div data-worksite="'+escape(m.id)+'"><strong>'+escape(t(...m.name))+' · '+label(t,m.kind)+'</strong>　'+status+
+    '　'+reserve+'<br>'+info+toggle+upgrade+'</div>';
+  }).join('')+'<p>'+t('每項工程用一張命令書。施工期間停產，停工保留進度。完工後逢每月廿一日採收，保留 100 金、500 糧。礦況與工期為推定。',
+   '工事ごとに命令書1枚。工事中は生産停止。中断しても進捗を保持。完成後は毎月21日に採取し、金100・兵糧500を確保。鉱況と工期は推定。')+'</p></fieldset>';
  }
  function workshop(ctx){
   const {t,id,catalog,name}=ctx,p=prod(ctx),r=p.towns[id],v=catalog.council.industry.cities[id];
@@ -571,7 +602,7 @@
    const r=p.towns[id],v=catalog.council.industry.cities[id];
    const ready=['horses','tools','shield','bow','catapult','vine'].filter(k=>r.stock[k]);
    return '<h3>'+escape(city(id))+' · '+t('城庫','倉庫')+'　'+game.cities[id].gold+' 金</h3>'+
-    officeSummary(t,r)+
+    officeSummary(t,r)+laborPanel(v.labor,t)+
     (ready.length?'<fieldset><legend>'+t('一批軍馬補 50 騎。農具立即開墾，軍械進入待用庫。','軍馬は50騎分。農具は開墾、武具は配備。')+'</legend>'+
      select('issue',ready.map(k=>[k,label(t,k)]))+button('issue',t('領用一批','1組使用'))+'</fieldset>':'')+
     (v.rank?'<fieldset><legend>'+t('牧場','牧場')+' · '+label(t,v.pony?'pack':'horses')+'</legend>'+
@@ -593,6 +624,7 @@
    const refresh=()=>{
     const a=catalog.council.industry.cities[id].plans[menu.value];
     host.querySelector('[data-recipe]').textContent=listGoods(t,a.items)+' · '+a.cost+' 金 · '+a.days+t(' 日',' 日')+
+      (a.workers?' · '+a.workers+t(' 人',' 人'):'')+
       (a.local?t(' · 熟練 −20%','・熟練 −20%'):'')+
       (!a.allowed?' · '+a.year+t(' 年解鎖',' 年以降'):!a.staffed?t(' · 需監造',' · 要監督'):!a.ready?t(' · 等級不足','・等級不足'):!a.known?t(' · 尚未研製','・未研究'):'');
     host.querySelector('[data-order=research]').hidden=a.known;
@@ -626,6 +658,8 @@
    const crew=v.officers.filter(k=>typeof k==='number'&&!busy.has(k)).map(k=>[k,name(k)]);
    const ready=Object.keys(v.ships).filter(k=>r.stock[k]);
    return '<h3>'+escape(city(id))+' · '+t('造船場','造船場')+' '+r.yard+'/3 · '+t('船隊','船隊')+' '+current.length+'/'+Math.max(1,r.yard)+'</h3>'+
+    (v.labor?'<p>'+t('可調人力 ','余力 ')+v.labor.free+t(' 人 · 水軍 ',' 人・水軍 ')+v.labor.jobs.sailors+
+      t(' 人 · 每項造船需 120 人',' 人・建造ごとに120人必要')+'</p>':'')+
     (v.shipwright?'<p>'+t('熟練船工 · 工期減 20%','熟練船大工・工期20%短縮')+'</p>':'')+officeSummary(t,r)+
     (lanes.length?'<fieldset><legend>'+t('含料建造 · 自備材料抵價','資材込み・手持ち分を割引')+'</legend>'+
     (r.yard<3?button('yard',t('擴建船場','造船場増築')+' · '+150*(r.yard+1)+' 金'):'')+
@@ -644,7 +678,7 @@
       (f.mission?'<p>'+(f.mission==='rebase'?t('調防','回航'):t(...tasks[f.mission]))+' → '+escape(city(f.target))+' · '+f.remaining+t(' 旬',' 旬')+'</p>'+
         btn('return',t('撤回','帰港'))+(f.order?select('maneuver'+index,Object.entries(navalOrders).map(([k,v])=>[k,t(...v)]),f.order)+
         select('form'+index,Object.entries(formations).map(([k,v])=>[k,t(...v)]),f.formation)+btn('tactics',t('變陣','陣形変更')):''):
-       (choices.length&&f.captain!=null&&!f.sealed?select('lane'+index,choices)+btn('sail',t('出航','出航')):'')+
+       (choices.length&&f.captain!=null&&!f.sealed&&(!v.labor||f.crew)?select('lane'+index,choices)+btn('sail',t('出航','出航')):'')+
        (crew.length?btn('captain',t('換將／配員','交代・配員')):'')+(f.hp<100?btn('repair',t('修理','修理')+' · '+Math.ceil((100-f.hp)*c.hulls[f.hull][0]/200)+' 金'):'')+
        btn('seal',f.sealed?t('啟封','復帰'):t('封存 · 每月 1 金','保管・毎月1金'))+
        (f.hp===100?btn('store',t('卸編入庫供出售','編成解除・売却用入庫')):'')+btn('scrap',t('拆解','解体')))+'</fieldset>';
@@ -846,7 +880,7 @@
    if(fresh())host.textContent=t('軍情讀取失敗，請重試。','軍情の取得に失敗しました。')+' '+error.message;
   }
  }
- const api={fronts,open,panels,goods,items};
+ const api={fronts,open,panels,goods,items,laborText};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

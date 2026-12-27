@@ -40,8 +40,11 @@
    const q=payload.bid;
    const site=payload.op==='develop_site'&&view.catalog?.mineral_sites?.find(m=>m.id===payload.site&&m.city===id);
    if(site){
-    action=(site.level?choose(locale,'擴建','増築'):choose(locale,'開設','開設'))+' · '+
-      site.name[locale==='ja'?1:0]+' · '+site.next+' 金';
+    const plan=site.project;
+    action=(site.level?choose(locale,'擴建','増築'):['ruined','old'].includes(plan?.kind)?
+     choose(locale,'復礦','再開発'):choose(locale,'開設','開設'))+' · '+
+      site.name[locale==='ja'?1:0]+' · '+site.next+' 金'+(plan?' · '+plan.workers+' 人 · '+plan.turns*10+' 日 · '+
+       choose(locale,'每旬 ','毎旬 ')+plan.grain+choose(locale,' 糧',' 兵糧'):'');
    }else if(q){
     const cost=q.cash+q.fee+(payload.escort?5:0)-(payload.aid?Math.min(10,Math.floor(q.fee/3)):0);
     action=choose(locale,'商隊 · ','商隊・')+q.amount+choose(locale,' 批 · ',' 組・')+
