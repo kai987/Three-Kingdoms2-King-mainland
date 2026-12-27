@@ -201,6 +201,16 @@ class VerifiedCandidateTests(unittest.TestCase):
     def archive_digest(self):
         return hashlib.sha256(self.archive.read_bytes()).hexdigest()
 
+    def test_candidate_upload_uses_storage_and_preserves_exact_artifact_verification(self):
+        workflow = (ROOT / '.github/workflows/web-checks.yml').read_text()
+        job = workflow.split('  web-build:\n', 1)[1].split('  wasm-parity:\n', 1)[0]
+        upload = job.split('        id: candidate\n', 1)[1]
+        self.assertIn('          compression-level: 0\n', upload)
+        self.assertIn('          path: build/web\n', upload)
+        self.assertIn('          include-hidden-files: true\n', upload)
+        self.assertIn('          if-no-files-found: error\n', upload)
+        self.assertIn('steps.candidate.outputs.artifact-digest', job)
+
     def test_exact_archive_is_verified_by_pages_after_gate_validation(self):
         record = verified_web.validate_record(self.record, **self.context)
         metadata = dict(id=22, name=f'candidate-web-{HEAD}', workflow_run={'id': 12},

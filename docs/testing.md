@@ -211,6 +211,8 @@ TK2_TEST_PLAN=build/ci/full-plan.json node tools/browser-tests/node_modules/@pla
 
 [`verify-shards.mjs`](../tools/browser-tests/verify-shards.mjs)以真正的固定版Playwright執行`--list`，核對時間分配後的每片與完整所選用例。CI使用[`run-shard.mjs`](../tools/browser-tests/run-shard.mjs)執行相同分片，不能再同時套用Playwright的`--shard`二次篩選。每片的`tk2-browser-case-timings-v1`報告記錄用例ID、裝置、每次重試狀態與時間，不包含遊戲存檔或私人輸入。最終閘門在所有必要工作成功後，檢查全量十份或局部六份報告都屬於目前commit、每個所選用例每裝置恰好一次，產生可讀摘要與`suggested-case-durations.json`。更新候選只保存在產物，不會自動改選擇器或時間基準；維護者審查後才更新倉庫基準。上述時間是用例累計，不等同安裝、下載與上傳在內的runner總時間。
 
+[CI 1.2](verification/ci-12/plan.md) 在分片啟動前以既有驗證器核對路線與通道來源。網頁候選 ZIP 以儲存模式傳送，保留完整檔案、封存摘要與逐檔驗證。戰役模組按後端實測耗時中位數分配。校準工具預設每裝置五片，舊資料可指定 `--browser-shards 3` 或 `4`。跨版本套用 `fit --latest-inventory` 時按時間從舊至新提供完整紀錄，只納入最新清單中的模組，未出現的樣本不計作零。
+
 全量戰役依當次 Python 和 Rust 分片決定檢出範圍。包含網頁建置或 HTTP 伺服器測試的分片保留完整檢出，其他片只省略大型圖資及驗收圖檔。網頁建置與補給介面各自保留完整 game 目錄，素材驗收仍檢出全庫。見[CI 1.1 量測計畫](verification/ci-11/plan.md)。
 
 全量戰役矩陣最多同時啟動6片，跨年回放最多2片，為10個瀏覽器分片預留容量。見[先前排隊量測](verification/turn-speed-226/queue/plan.md)。每片用 `--workers 2` 按後端的模組耗時再分成兩個獨立行程，同一個測試模組的初始化、所有測試及清理都在同一行程執行。任一行程錯誤、計時紀錄遺漏或交疊皆會失敗。未指定時本機仍循序執行。回放比較耗時時每片取最慢行程，避免把兩個行程同時執行的部分加兩次。見[校準輸入和比較方式](verification/ci-full-226/)。

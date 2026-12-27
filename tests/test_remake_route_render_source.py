@@ -41,6 +41,11 @@ class RouteRenderSourceTests(unittest.TestCase):
         self.validate()
         validate_geometry_sources(ROOT, self.sources)
 
+    def test_current_passage_sources_match(self):
+        passages = json.loads((ROOT / 'game/config/route-passages.json').read_text())
+        self.assertIn('game/map-realms.js', passages['sources'])
+        validate_geometry_sources(ROOT, passages['sources'])
+
     def test_unrelated_prefix_suffix_and_background_url_changes_are_accepted(self):
         changed = b'// A new display-only handler.\n' + self.app + b'\n// Another menu.\n'
         self.assertNotEqual(sha256(changed).hexdigest(), self.original_pin)

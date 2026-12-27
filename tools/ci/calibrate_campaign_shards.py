@@ -15,7 +15,7 @@ workflow_time = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(workflow_time)
 
 
-def collect(directory, output, browser_shards=4):
+def collect(directory, output, browser_shards=5):
     run = json.loads((directory / "run.json").read_bytes())
     jobs = [j for p in json.loads((directory / "jobs.json").read_bytes()) for j in p["jobs"]]
     summary = workflow_time.summarize(run, jobs, (ROOT / ".github/workflows/web-checks.yml").read_text(), run["head_sha"])
@@ -53,17 +53,21 @@ def module_times(data, backend):
     return {path: ms for row in data["campaign"][backend] for path, ms in row["module_ms"].items()}
 
 
-def baseline(samples):
+def baseline(samples, *, latest_inventory=False):
     ids = [r["run_id"] for r in samples]
     backends = {}
     for backend in runner.BACKENDS:
         times = [module_times(r, backend) for r in samples]
-        if any(t.keys() != times[0].keys() for t in times):
+        if not latest_inventory and any(t.keys() != times[0].keys() for t in times):
             raise ValueError("Calibration inventory changed")
-        backends[backend] = {path: round(median(t[path] for t in times)) for path in sorted(times[0])}
+        # A new module contributes only measured samples. Never impute its
+        # duration from a removed module or from the scheduling fallback.
+        backends[backend] = {path: round(median(t[path] for t in times if path in t))
+                             for path in sorted(times[-1])}
+    basis = ("Per-backend median across successful runs containing each module in the most recent inventory."
+             if latest_inventory else "Median of the passing module_ms measurements for each backend.")
     return dict(schema="tk2-campaign-module-durations-v1",
-                source=dict(run_ids=ids, basis="Median of the passing module_ms measurements for each backend."),
-                backends=backends)
+                source=dict(run_ids=ids, basis=basis), backends=backends)
 
 
 def model(data, estimates, weights, runner_reference=None):
@@ -132,9 +136,11 @@ if __name__ == "__main__":
     collect_cmd = sub.add_parser("collect")
     collect_cmd.add_argument("directory", type=Path)
     collect_cmd.add_argument("output", type=Path)
-    collect_cmd.add_argument("--browser-shards", choices=(3, 4), type=int, default=4,
-                             help="Use 3 only for archived three-shard full runs.")
+    collect_cmd.add_argument("--browser-shards", choices=(3, 4, 5), type=int, default=5,
+                             help="Use 3 or 4 for archived runs with fewer browser shards per device.")
     fit = sub.add_parser("fit")
+    fit.add_argument("--latest-inventory", action="store_true",
+                     help="Fit only the last input's inventory. Supply receipts oldest first.")
     fit.add_argument("receipts", type=Path, nargs="+")
     compare = sub.add_parser("assess")
     compare.add_argument("receipts", type=Path, nargs="+", help="Three training runs, then holdout and optional candidate runs")
@@ -146,4 +152,5 @@ if __name__ == "__main__":
         old = json.loads(subprocess.check_output(["git","show",args.baseline+":tools/ci/campaign-durations.json"], cwd=ROOT))
         print(json.dumps(assess([read(p) for p in args.receipts], old), indent=2))
     else:
-        print(json.dumps(baseline([read(p) for p in args.receipts]), indent=2))
+        estimates = baseline([read(p) for p in args.receipts], latest_inventory=args.latest_inventory)
+        print(json.dumps(estimates, indent=2))
