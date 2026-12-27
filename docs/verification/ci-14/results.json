@@ -1,0 +1,240 @@
+{
+  "runs": [
+    {
+      "arm": "A",
+      "commit": "ce068a0f79d800900a68f63affdd0d2e4fa94d4a",
+      "tree": "7a78d93a6f5d0db395d305b3f835260f8ccd990d",
+      "run": "52143548920",
+      "seconds": {
+        "elapsed": 1176.0,
+        "runner": 14383.0,
+        "browser": 7243.0,
+        "campaign": 4682.0,
+        "browser_steps": 6226.0,
+        "campaign_steps": 4096.0,
+        "checkouts": 763.0,
+        "downloads": 892.0,
+        "browser_finish": 1031.0,
+        "campaign_finish": 1133.0
+      },
+      "tests": {
+        "python": 2748,
+        "rust": 2748
+      }
+    },
+    {
+      "arm": "B",
+      "commit": "9cf9ca29548139d4a7bb55f7ea3b8bbcb4674fd5",
+      "tree": "bebafa6f1a1703360c95e4e9bf6d949c01a4dcb6",
+      "run": "52146076593",
+      "seconds": {
+        "elapsed": 1123.0,
+        "runner": 14179.0,
+        "browser": 7255.0,
+        "campaign": 4683.0,
+        "browser_steps": 6410.0,
+        "campaign_steps": 4107.0,
+        "checkouts": 705.0,
+        "downloads": 642.0,
+        "browser_finish": 1106.0,
+        "campaign_finish": 946.0
+      },
+      "tests": {
+        "python": 2749,
+        "rust": 2749
+      }
+    },
+    {
+      "arm": "B",
+      "commit": "9cf9ca29548139d4a7bb55f7ea3b8bbcb4674fd5",
+      "tree": "bebafa6f1a1703360c95e4e9bf6d949c01a4dcb6",
+      "run": "52148414448",
+      "seconds": {
+        "elapsed": 1076.0,
+        "runner": 14186.0,
+        "browser": 7427.0,
+        "campaign": 4573.0,
+        "browser_steps": 6745.0,
+        "campaign_steps": 3973.0,
+        "checkouts": 697.0,
+        "downloads": 486.0,
+        "browser_finish": 1054.0,
+        "campaign_finish": 903.0
+      },
+      "tests": {
+        "python": 2749,
+        "rust": 2749
+      }
+    },
+    {
+      "arm": "A",
+      "commit": "ce068a0f79d800900a68f63affdd0d2e4fa94d4a",
+      "tree": "7a78d93a6f5d0db395d305b3f835260f8ccd990d",
+      "run": "52150734803",
+      "seconds": {
+        "elapsed": 1163.0,
+        "runner": 15731.0,
+        "browser": 7747.0,
+        "campaign": 5403.0,
+        "browser_steps": 6853.0,
+        "campaign_steps": 4792.0,
+        "checkouts": 727.0,
+        "downloads": 736.0,
+        "browser_finish": 1140.0,
+        "campaign_finish": 1087.0
+      },
+      "tests": {
+        "python": 2748,
+        "rust": 2748
+      }
+    },
+    {
+      "arm": "A",
+      "commit": "ce068a0f79d800900a68f63affdd0d2e4fa94d4a",
+      "tree": "7a78d93a6f5d0db395d305b3f835260f8ccd990d",
+      "run": "52153155635",
+      "seconds": {
+        "elapsed": 1192.0,
+        "runner": 14892.0,
+        "browser": 7359.0,
+        "campaign": 5072.0,
+        "browser_steps": 6276.0,
+        "campaign_steps": 4470.0,
+        "checkouts": 695.0,
+        "downloads": 857.0,
+        "browser_finish": 1169.0,
+        "campaign_finish": 1015.0
+      },
+      "tests": {
+        "python": 2748,
+        "rust": 2748
+      }
+    },
+    {
+      "arm": "B",
+      "commit": "9cf9ca29548139d4a7bb55f7ea3b8bbcb4674fd5",
+      "tree": "bebafa6f1a1703360c95e4e9bf6d949c01a4dcb6",
+      "run": "52155593233",
+      "seconds": {
+        "elapsed": 1163.0,
+        "runner": 13791.0,
+        "browser": 6436.0,
+        "campaign": 5078.0,
+        "browser_steps": 5735.0,
+        "campaign_steps": 4402.0,
+        "checkouts": 784.0,
+        "downloads": 520.0,
+        "browser_finish": 984.0,
+        "campaign_finish": 1146.0
+      },
+      "tests": {
+        "python": 2749,
+        "rust": 2749
+      }
+    }
+  ],
+  "medians": {
+    "elapsed": {
+      "control": 1176.0,
+      "candidate": 1123.0,
+      "change_pct": -4.51,
+      "paired_seconds": [
+        -53.0,
+        -87.0,
+        -29.0
+      ]
+    },
+    "runner": {
+      "control": 14892.0,
+      "candidate": 14179.0,
+      "change_pct": -4.79,
+      "paired_seconds": [
+        -204.0,
+        -1545.0,
+        -1101.0
+      ]
+    },
+    "browser": {
+      "control": 7359.0,
+      "candidate": 7255.0,
+      "change_pct": -1.41,
+      "paired_seconds": [
+        12.0,
+        -320.0,
+        -923.0
+      ]
+    },
+    "campaign": {
+      "control": 5072.0,
+      "candidate": 4683.0,
+      "change_pct": -7.67,
+      "paired_seconds": [
+        1.0,
+        -830.0,
+        6.0
+      ]
+    },
+    "browser_steps": {
+      "control": 6276.0,
+      "candidate": 6410.0,
+      "change_pct": 2.14,
+      "paired_seconds": [
+        184.0,
+        -108.0,
+        -541.0
+      ]
+    },
+    "campaign_steps": {
+      "control": 4470.0,
+      "candidate": 4107.0,
+      "change_pct": -8.12,
+      "paired_seconds": [
+        11.0,
+        -819.0,
+        -68.0
+      ]
+    },
+    "checkouts": {
+      "control": 727.0,
+      "candidate": 705.0,
+      "change_pct": -3.03,
+      "paired_seconds": [
+        -58.0,
+        -30.0,
+        89.0
+      ]
+    },
+    "downloads": {
+      "control": 857.0,
+      "candidate": 520.0,
+      "change_pct": -39.32,
+      "paired_seconds": [
+        -250.0,
+        -250.0,
+        -337.0
+      ]
+    },
+    "browser_finish": {
+      "control": 1140.0,
+      "candidate": 1054.0,
+      "change_pct": -7.54,
+      "paired_seconds": [
+        75.0,
+        -86.0,
+        -185.0
+      ]
+    },
+    "campaign_finish": {
+      "control": 1087.0,
+      "candidate": 946.0,
+      "change_pct": -12.97,
+      "paired_seconds": [
+        -187.0,
+        -184.0,
+        131.0
+      ]
+    }
+  },
+  "paired_coverage": true,
+  "passes": false
+}

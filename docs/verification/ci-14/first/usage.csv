@@ -1,0 +1,7 @@
+group,arm,run,sha,outcome,executed_jobs,runner_seconds,url
+series,A,52128580774,ce068a0f79d800900a68f63affdd0d2e4fa94d4a,success,38,14604,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52128580774
+series,B,52130963717,46032da5409aa892493daf89c82c33b7f8fafeb7,success,38,13986,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52130963717
+series,B,52133365915,46032da5409aa892493daf89c82c33b7f8fafeb7,success,38,13761,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52133365915
+series,A,52136096323,ce068a0f79d800900a68f63affdd0d2e4fa94d4a,success,38,14282,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52136096323
+series,A,52138531971,ce068a0f79d800900a68f63affdd0d2e4fa94d4a,success,38,15032,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52138531971
+series,B,52140967422,46032da5409aa892493daf89c82c33b7f8fafeb7,success,38,14479,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52140967422

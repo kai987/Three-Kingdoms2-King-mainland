@@ -1,0 +1,19 @@
+✔ tests/test_remake_browser_scope.cjs (581.998875ms)
+✔ browser save inspection reads new bytes every time and preserves the full JSON (15.673333ms)
+✔ tests/test_remake_browser_timings.cjs (390.767125ms)
+{"project":"desktop-chromium","selected":86,"shards":[{"index":1,"count":20,"estimated_ms":1181920,"unmeasured":[]},{"index":2,"count":21,"estimated_ms":1196673,"unmeasured":[]},{"index":3,"count":21,"estimated_ms":1195950,"unmeasured":[]},{"index":4,"count":21,"estimated_ms":1197773,"unmeasured":[]},{"index":5,"count":3,"estimated_ms":596891,"unmeasured":[]}],"discovered":86,"coverage":"every selected case exactly once"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":1,"count":20,"estimated_ms":1181920,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":2,"count":21,"estimated_ms":1196673,"unmeasured":[]}],"discovered":21,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":3,"count":21,"estimated_ms":1195950,"unmeasured":[]}],"discovered":21,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":4,"count":21,"estimated_ms":1197773,"unmeasured":[]}],"discovered":21,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":5,"count":3,"estimated_ms":596891,"unmeasured":[]}],"discovered":3,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":1,"count":20,"estimated_ms":1350125,"unmeasured":[]},{"index":2,"count":20,"estimated_ms":1348095,"unmeasured":[]},{"index":3,"count":20,"estimated_ms":1344376,"unmeasured":[]},{"index":4,"count":20,"estimated_ms":1350831,"unmeasured":[]},{"index":5,"count":6,"estimated_ms":669960,"unmeasured":[]}],"discovered":86,"coverage":"every selected case exactly once"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":1,"count":20,"estimated_ms":1350125,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":2,"count":20,"estimated_ms":1348095,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":3,"count":20,"estimated_ms":1344376,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":4,"count":20,"estimated_ms":1350831,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":5,"count":6,"estimated_ms":669960,"unmeasured":[]}],"discovered":6,"coverage":"assigned shard only"}
+Ran 113 tests in 82.103s
+OK
+Ran 113 tests in 90.579s
+OK

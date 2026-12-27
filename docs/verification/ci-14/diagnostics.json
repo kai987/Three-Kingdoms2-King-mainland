@@ -1,0 +1,138 @@
+{
+  "first": {
+    "rows": [
+      {
+        "run": "52128580774",
+        "arm": "A",
+        "max_browser_queue_s": 13.0,
+        "last_before_gate": "verify / browser-ui (desktop-chromium, 1)",
+        "last_start_s": 109.0,
+        "last_finish_s": 1068.0,
+        "campaign_worker_difference_s": 336.234
+      },
+      {
+        "run": "52130963717",
+        "arm": "B",
+        "max_browser_queue_s": 47.0,
+        "last_before_gate": "verify / browser-ui (desktop-chromium, 2)",
+        "last_start_s": 170.0,
+        "last_finish_s": 1149.0,
+        "campaign_worker_difference_s": 5.404
+      },
+      {
+        "run": "52133365915",
+        "arm": "B",
+        "max_browser_queue_s": 348.0,
+        "last_before_gate": "verify / browser-ui (touch-chromium, 1)",
+        "last_start_s": 466.0,
+        "last_finish_s": 1252.0,
+        "campaign_worker_difference_s": 5.018
+      },
+      {
+        "run": "52136096323",
+        "arm": "A",
+        "max_browser_queue_s": 58.0,
+        "last_before_gate": "verify / browser-ui (desktop-chromium, 3)",
+        "last_start_s": 144.0,
+        "last_finish_s": 1141.0,
+        "campaign_worker_difference_s": 333.077
+      },
+      {
+        "run": "52138531971",
+        "arm": "A",
+        "max_browser_queue_s": 78.0,
+        "last_before_gate": "verify / browser-ui (touch-chromium, 4)",
+        "last_start_s": 211.0,
+        "last_finish_s": 1165.0,
+        "campaign_worker_difference_s": 327.956
+      },
+      {
+        "run": "52140967422",
+        "arm": "B",
+        "max_browser_queue_s": 21.0,
+        "last_before_gate": "verify / browser-ui (touch-chromium, 1)",
+        "last_start_s": 205.0,
+        "last_finish_s": 1111.0,
+        "campaign_worker_difference_s": 3.856
+      }
+    ],
+    "medians": {
+      "A": {
+        "max_browser_queue_s": 58.0,
+        "campaign_worker_difference_s": 333.077
+      },
+      "B": {
+        "max_browser_queue_s": 47.0,
+        "campaign_worker_difference_s": 5.018
+      }
+    }
+  },
+  "revised": {
+    "rows": [
+      {
+        "run": "52143548920",
+        "arm": "A",
+        "max_browser_queue_s": 102.0,
+        "last_before_gate": "verify / campaign-soak",
+        "last_start_s": 1142.0,
+        "last_finish_s": 1154.0,
+        "campaign_worker_difference_s": 378.083
+      },
+      {
+        "run": "52146076593",
+        "arm": "B",
+        "max_browser_queue_s": 20.0,
+        "last_before_gate": "verify / browser-ui (desktop-chromium, 2)",
+        "last_start_s": 140.0,
+        "last_finish_s": 1106.0,
+        "campaign_worker_difference_s": 3.764
+      },
+      {
+        "run": "52148414448",
+        "arm": "B",
+        "max_browser_queue_s": 17.0,
+        "last_before_gate": "verify / browser-ui (touch-chromium, 4)",
+        "last_start_s": 125.0,
+        "last_finish_s": 1054.0,
+        "campaign_worker_difference_s": 8.54
+      },
+      {
+        "run": "52150734803",
+        "arm": "A",
+        "max_browser_queue_s": 56.0,
+        "last_before_gate": "verify / browser-ui (desktop-chromium, 3)",
+        "last_start_s": 151.0,
+        "last_finish_s": 1140.0,
+        "campaign_worker_difference_s": 384.689
+      },
+      {
+        "run": "52153155635",
+        "arm": "A",
+        "max_browser_queue_s": 70.0,
+        "last_before_gate": "verify / browser-ui (touch-chromium, 1)",
+        "last_start_s": 131.0,
+        "last_finish_s": 1169.0,
+        "campaign_worker_difference_s": 312.07
+      },
+      {
+        "run": "52155593233",
+        "arm": "B",
+        "max_browser_queue_s": 14.0,
+        "last_before_gate": "verify / campaign-rules (rust, 5)",
+        "last_start_s": 721.0,
+        "last_finish_s": 1146.0,
+        "campaign_worker_difference_s": 6.436
+      }
+    ],
+    "medians": {
+      "A": {
+        "max_browser_queue_s": 70.0,
+        "campaign_worker_difference_s": 378.083
+      },
+      "B": {
+        "max_browser_queue_s": 17.0,
+        "campaign_worker_difference_s": 6.436
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+Ran 12 tests in 55.284s
+OK
+Ran 9 tests in 97.140s
+OK
+Ran 12 tests in 48.555s
+OK
+Ran 11 tests in 19.565s
+OK
+Ran 13 tests in 37.352s
+OK
+Ran 10 tests in 14.049s
+OK
+Ran 13 tests in 8.224s
+OK
+Ran 9 tests in 10.649s
+OK
+Ran 8 tests in 8.697s
+OK
+Ran 9 tests in 4.870s
+OK
+Ran 15 tests in 23.274s
+OK
+Ran 9 tests in 6.145s
+OK
+Ran 13 tests in 1.708s
+OK
+Ran 18 tests in 5.679s
+OK
+Ran 6 tests in 0.727s
+OK
+Ran 7 tests in 0.076s
+OK
+Ran 5 tests in 3.006s
+OK
+Campaign shard 6/6: 17 files, 179 cases, 2 workers
