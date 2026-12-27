@@ -126,7 +126,7 @@
     field('町產糧加成','町の収穫補正','+'+rate(detail.town_bonus_percent),'town-bonus')+
     (land?'':field('土地與開墾階段','土地・開墾段階',number(detail.land)+' · '+stage,'land-stage')+
     field('土地開發倍率','土地の収穫倍率',times(detail.land_multiplier),'land-multiplier'))+
-    field('稅率','税率',rate(detail.tax_rate),'tax')+
+    (detail.taxation?field('徵收能力','徴収力',rate(detail.tax_rate),'tax'):field('稅率','税率',rate(detail.tax_rate),'tax'))+
     field('災害損傷','災害損傷',number(detail.damage)+'/50','damage')+
     (detail.farming?field('自然糧產','自然収量',rate(detail.farming.natural/10),'natural')+
      field('含農政倍率','農政込みの倍率',rate(detail.farming.total/10),'farming'):'')+
@@ -148,6 +148,7 @@
     field('現役兵月耗糧','現役兵の月間消費',number(detail.active_grain),'active')+
     field('預備兵月耗糧','予備兵の月間消費',number(detail.reserve_grain),'reserve')+
     field('應付金糧月俸','月俸の金・兵糧',number(detail.wage_gold)+' / '+number(detail.wage_grain),'payroll')+
+    (detail.tax_movement?field('借還民糧','民との貸借',signed(detail.tax_movement),'tax-balance'):'')+
     field('月淨糧（含月俸）','兵糧月間収支（俸給込み）',signed(detail.net_grain),'net')+
     (f?.cattle_stock!=null?field('本年可售牛力','今年の売却枠',number(f.cattle_stock)+' 屯','cattle-stock'):'')+
     '</dl>'+oxen(f?.oxen,locale)+(f?.reformed?`<p class="small">${choose(locale,'已罷屯田官，民屯歸郡縣。軍屯照舊。','屯田官を廃止し、民屯を郡県の管理に戻しました。軍屯は存続します。')}</p>`:'')+

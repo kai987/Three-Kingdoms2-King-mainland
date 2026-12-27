@@ -40,6 +40,12 @@
    const grazing=view.catalog?.city_development?.cities?.[id]?.grazing;
    if(grazing)action=grazing===100?choose(locale,'開闢牧地','牧草地の整備'):choose(locale,'開發農牧地','農牧地の整備');
   }
+  if(kind==='strategy'&&payload.action==='levy'){
+   const p=payload.policy,area={city:['本城','この都市'],district:['所屬軍團','所属軍団'],realm:['全勢力領地','全領地']}[payload.scope];
+   action=choose(locale,...area)+' · '+choose(locale,'田租 ','田租 ')+p.land+'% · '+choose(locale,'戶調 ','戸調 ')+p.household+'%'+
+    (p.cloth?choose(locale,' · 納帛上限 ',' · 絹納上限 ')+p.cloth:'')+(p.relief?choose(locale,' · 遇災蠲免',' · 災害減免'):'');
+  }
+  if(kind==='strategy'&&payload.action==='accept_tax_debt')action=choose(locale,'承接欠民糧','借糧を引き受ける');
   if(kind==='strategy'&&payload.action==='industry'){
    const q=payload.bid;
    const site=payload.op==='develop_site'&&view.catalog?.mineral_sites?.find(m=>m.id===payload.site&&m.city===id);

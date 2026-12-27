@@ -538,7 +538,7 @@
   miners:['礦工','鉱夫'],salt:['鹽工','製塩工'],builders:['開礦工役','開発工'],
   sailors:['水軍','水軍'],porters:['運輸民夫','輸送夫'],drovers:['趕牛人','牛追い'],carriers:['商隊','商隊'],
   farmers:['民屯','民屯'],irrigation:['水利','治水'],smelters:['冶工','製錬工'],artisans:['工匠','職人'],shipwrights:['船工','船大工'],
-  fishers:['漁戶','漁民'],herders:['牧戶','牧畜'],curers:['加工戶','加工'],standby:['待工','待機']
+  weavers:['織戶','織工'],fishers:['漁戶','漁民'],herders:['牧戶','牧畜'],curers:['加工戶','加工'],standby:['待工','待機']
  };
  const laborNumber=n=>n.toLocaleString('en-US');
  function laborText(r,t){
@@ -608,6 +608,93 @@
     '<p data-recipe></p>'+button('research',t('研製 · 80 金','研究・80金'))+button('craft',t('開工','製造'))+
     (v.plans.iron?.coal?'<div data-coal hidden><p data-coal-price></p>'+button('coal_iron',t('石炭冶鐵','石炭で製鉄'))+'</div>':'')+'</fieldset>';
  }
+ panels.taxation={
+  title:['賦役','賦役'],
+  render({game,catalog,id,t,city,faction}){
+   const pool=game.extension.taxation,row=pool.cities[id],p=row.policy,extra=pool.stage===2;
+   const labor=catalog.city_labor[id],farm=catalog.city_agriculture[id];
+   const q=catalog.city_development.cities[id].assessment,d=row.debt,last=row.last;
+   const district=Object.values(game.extension.strategy_council.districts||{}).find(v=>v.members.includes(id));
+   const scopes=[['city',t('本城','この都市')]];
+   if(district)scopes.push(['district',t('所屬軍團','所属軍団')+' × '+district.members.length]);
+   scopes.push(['realm',t('全勢力領地','全領地')]);
+   const rate=(name,title,war)=>field(title,select(name,(war?[0,75,100,125]:[0,75,100]).map(n=>
+    [n,({0:t('蠲免','免除'),75:t('輕徵','軽減'),100:t('常額','通常'),125:t('戰時','戦時')})[n]+' '+n+'%']),p[name]));
+   const line=(title,read)=>'<tr><th>'+title+'</th><td>'+read(q)+'</td><td>'+(last.month?read(last):'—')+'</td></tr>';
+   const money=x=>x.cash+' 金'+(x.silk?' ＋ '+x.silk+t(' 帛',' 絹'):'');
+   return '<h3>'+escape(city(id))+' · '+t('賦役簿','賦役台帳')+'　'+(q.front?t('前線','前線'):t('腹地','後方'))+
+    ' · '+t('災情 ','災害 ')+q.level+'/3</h3>'+
+    '<p>'+t('人口 ','人口 ')+labor.population+' · '+t('可用人力 ','余剰人員 ')+labor.free+' · '+t('實耕 ','実耕 ')+q.area+' km²</p>'+
+    '<p>'+t('駐軍月糧 ','守備隊の月糧 ')+(farm.active_grain+farm.reserve_grain)+' · '+t('月俸（金／糧）','月俸（金／兵糧）')+
+    farm.wage_gold+' / '+farm.wage_grain+' · '+t('月淨糧 ','月間収支 ')+farm.net_grain+
+    (farm.net_grain<0?button('supply',t('調糧','輸送')):'')+'</p>'+
+    (extra?'<p>'+t('民廩 ','民間の備蓄 ')+row.reserve+'　'+t('本月濟民 ','今月の救済 ')+row.aid+'　'+t('欠民糧 ','借糧残高 ')+
+     (d.principal?d.principal-d.paid:0)+(d.principal?' · '+t('原借方 ','借入元の勢力 ')+escape(faction(d.issuer)):'')+(d.principal?(d.accepted?(pool.month-d.issued>=3?t(' · 逾期',' · 延滞'):
+     ' · '+t('已還 ','返済済み ')+d.paid+'/'+d.principal):button('accept_tax_debt',t('承接舊債','旧債を引き受ける'))):'')+'</p>':'')+
+    '<table class="food-flow" data-taxation><thead><tr><th>'+t('項目','内訳')+'</th><th>'+t('現況試算','現状試算')+'</th><th>'+t('上次決算','前回決算')+'</th></tr></thead><tbody>'+
+    line(t('田租／戶調','田租／戸調'),x=>x.land+'% / '+x.household+'%')+
+    line(t('民食／屯田官得','民食／屯田官収'),x=>x.mouths+' / '+x.estate)+
+    line(t('入倉基準','入庫基準'),x=>x.base)+line(t('可調田租','調整対象'),x=>x.quota)+line(t('減免留民','減免分'),x=>x.rebate)+
+    (extra?line(t('借入／償還','借入／返済'),x=>x.loan+' / '+x.paid):'')+
+    line(t('官倉淨入','入庫差引'),x=>x.accepted-x.paid)+line(t('戶調常額','戸調基準'),x=>x.house)+
+    line(t('應調／市稅','戸調／市税'),x=>x.due+' / '+x.tax)+line(t('合計實收','受取合計'),money)+'</tbody></table>'+
+    '<p class="small">'+t('按已發布政令及當前收成試算。扣除民食與屯田官得後，僅調整實耕定額。','発布済みの令と現状の収穫で試算。民の食糧と屯田の官収分を除き、実耕分だけを調整します。')+'</p>'+
+    '<fieldset data-levy><legend>'+t('下月政令','来月の政令')+'</legend>'+field(t('範圍','範囲'),select('scope',scopes,'city'))+
+    rate('land',t('田租','田租'),extra)+rate('household',t('戶調','戸調'),true)+
+    (extra?field(t('以帛抵金','絹で代納'),select('cloth',[[0,t('不折納','なし')],[1,t('至多一批','最大1組')],[2,t('至多兩批','最大2組')]],p.cloth))+
+     field(t('遇災蠲免','災害減免'),select('relief',[[0,t('關','なし')],[1,t('自動','自動')]],Number(p.relief))):'')+
+    '<output class="small" aria-live="polite"></output>'+button('levy',t('發布政令 · 一令','発布・命令書1枚'))+'</fieldset>'+
+    '<p class="small">'+t('每三個月只能上調一次，每次一檔。戰時限無欠糧的前線，最長三個月。','引き上げは3か月に1度、1段階まで。戦時の増徴は借糧のない前線で最長3か月。')+
+    (row.war?t('　戰時剩餘 ','　戦時残り ')+row.war+t(' 月','か月'):'')+'</p>'+
+    (extra?'<p class="small">'+t('戰時田租超額向民廩借，至多借半，次月起分三月還。災情二級輕租，三級免租減調。產帛地每批需織戶 50 人、抵 30 金。','戦時の田租超過分は民間備蓄の半分まで借り、翌月から3か月で返済。災害2で軽減、3で田租免除・戸調軽減。絹産地では織工50人で1組、30金を代納。')+'</p>':'');
+  },
+  bind(ctx,host){
+   const {game,id,catalog,t,city}=ctx,pool=game.extension.taxation,form=host.querySelector('[data-levy]');
+   const keys=Object.keys(pool.cities).filter(k=>pool.cities[k].owner===game.player);
+   const district=Object.values(game.extension.strategy_council.districts||{}).find(v=>v.members.includes(id));
+   const publish=form.querySelector('[data-order=levy]'),notice=form.querySelector('output');
+   const steps=[0,75,100,125];
+   function update(){
+    const {scope,policy:p}=panels.taxation.order(ctx,'levy',form);
+    const members=scope==='realm'?keys:scope==='district'?district.members:[id];
+    let grain=0,cash=0,silk=0,loan=0,paid=0,rebate=0,changes=0;
+    function block(reason){notice.textContent=reason;publish.disabled=true;}
+    for(const k of members){
+     const row=pool.cities[k],old=row.policy;
+     const {assessment:q,levy_choices:choices}=catalog.city_development.cities[k];
+     if(Object.keys(p).some(field=>old[field]!==p[field])){
+      changes++;
+      if(Math.max(p.land,p.household)===125&&(!q.front||row.debt.principal))
+       return block(city(k)+t(' · 僅無欠糧的前線可加徵',' · 借糧のない前線だけが増徴できます'));
+      for(const name of ['land','household']){
+       const up=steps.indexOf(p[name])-steps.indexOf(old[name]);
+       if(up>1||(up>0&&pool.month-row.raised<3))
+        return block(city(k)+t(' · 每三個月只能上調一檔',' · 引き上げは3か月に1段階までです'));
+      }
+     }
+     const [rentCap,houseCap]=choices.limits[Number(p.relief)];
+     const [net,kept,borrow,repay]=choices.land[Math.min(rentCap,p.land)];
+     const due=choices.household[Math.min(houseCap,p.household)];
+     const batches=Math.min(p.cloth,choices.capacity,Math.floor(due/choices.price));
+     grain+=net;rebate+=kept;loan+=borrow;paid+=repay;
+     cash+=due+q.tax-batches*choices.price;silk+=batches;
+    }
+    if(!changes)return block(t('政令未變。調整選項可免費試算。','変更なし。設定を変えると無料で試算できます。'));
+    publish.disabled=false;
+    notice.textContent=t('試算 ','試算 ')+members.length+t(' 城 · 實收 ',' 都市・受取 ')+cash+t(' 金',' 金')+
+     (silk?' ＋ '+silk+t(' 帛',' 絹'):'')+t(' · 官倉淨入 ',' · 入庫差引 ')+grain+
+     t(' · 留民 ',' · 減免 ')+rebate+(loan?t(' · 借入 ',' · 借入 ')+loan:'')+(paid?t(' · 償還 ',' · 返済 ')+paid:'');
+   }
+   form.onchange=update;
+   update();
+  },
+  order({game},key,host){
+   if(key==='accept_tax_debt')return {action:key};
+   const extra=game.extension.taxation.stage===2;
+   return {action:key,scope:input(host,'scope'),policy:{land:+input(host,'land'),household:+input(host,'household'),
+    cloth:extra?+input(host,'cloth'):0,relief:extra&&input(host,'relief')==='1'}};
+  }
+ };
  panels.revenue={
   title:['民市','市'],
   render({game,catalog,id,city,t}){
@@ -617,7 +704,7 @@
    const earned=m.mine+m.salt+m.craft+m.rural+m.transport;
    const line=(key,n)=>'<tr><th>'+key+'</th><td>'+n+' 金</td></tr>';
    return '<h3>'+escape(city(id))+' · '+t('本月常規收入預估','今月の通常収入見込')+'　'+c.income.gold+' 金</h3>'+
-    '<p>'+t('戶稅 ','世帯税 ')+r.households+' ＋ '+t('市稅 ','市税 ')+r.tax+' 金　'+t('市稅上限 ','市税上限 ')+r.ceiling+' 金</p>'+
+    '<p>'+(c.assessment?t('戶調實收 ','戸調金納 ')+(c.assessment.cash-r.tax):t('戶稅 ','世帯税 ')+r.households)+' ＋ '+t('市稅 ','市税 ')+r.tax+' 金　'+t('市稅上限 ','市税上限 ')+r.ceiling+' 金</p>'+
     '<table class="food-flow" data-revenue>'+line(t('礦場','鉱山'),m.mine)+line(t('鹽場','製塩所'),m.salt)+
     line(t('工坊、冶煉與造船','工房・精錬・造船'),m.craft)+line(t('特產採集與馬匹出欄','特産品・馬の出荷'),m.rural)+
     line(t('對外商隊交割','対外交易の受渡し'),m.transport)+'</table>'+
@@ -984,6 +1071,7 @@
     if(!fresh())return;
     const stage=prod(ctx)?.stage||0;
     const pages=Object.keys(panels).filter(k=>(owned||k==='front')&&
+      (k!=='taxation'||ctx.catalog.city_development?.cities?.[id]?.assessment)&&
       (k!=='revenue'||ctx.catalog.city_development?.cities?.[id]?.revenue)&&(k!=='food'||ctx.catalog.city_food?.[id])&&(k!=='industry'||ctx.catalog.council.freight?.enabled)&&(k!=='exchange'||stage>=3)&&(k!=='market'||stage<4));
     tab=pages.includes(key)?key:'front';
     host.dataset.l10nNative=root.GameI18n.locale;

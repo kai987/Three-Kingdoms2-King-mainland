@@ -2103,6 +2103,8 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
 #strategy .labor-roll p{font-variant-numeric:tabular-nums;line-height:1.7;margin:.2em 0}
 #strategy .labor-roll small{display:block;color:#594122;line-height:1.55}
 #strategy [data-worksite] button{margin:.12em .28em;vertical-align:middle}
+#strategy [data-levy] output{display:block;width:100%;line-height:1.55;padding:.42em 0;font-weight:700;color:#643708}
+#strategy [data-levy] label{display:inline-block;margin:.15em .5em .15em 0}
 .food-flow{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .food-flow :is(th,td){padding:.42em .32em;text-align:right;border-bottom:1px solid #b69b5b66}
 .food-flow th:first-child{text-align:left}

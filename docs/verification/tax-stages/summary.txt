@@ -1,0 +1,6 @@
+1 starts 60 differences []
+1 turns 24 differences []
+1 matching owned city records 9620
+2 starts 60 differences []
+2 turns 24 differences []
+2 matching owned city records 9620

@@ -1494,6 +1494,10 @@ class ExpandedCampaign:
             from . import city_revenue
             fields.add(city_revenue.FIELD)
             city_revenue.validate(state)
+        if 'taxation' in x:
+            from . import taxation
+            fields.add(taxation.FIELD)
+            taxation.validate(self,state)
         if 'food' in x:
             from . import food
             fields.add(food.FIELD)

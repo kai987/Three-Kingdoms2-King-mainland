@@ -101,6 +101,11 @@ def allocate(state, p, key, batch):
         from .food import staffing
         for role,need in staffing(supply['cities'][key],jobs['sailors']).items():
             assign(role,need,deployed=True)
+    if 'taxation' in state.extension:
+        from . import taxation
+        needed = taxation.weave_jobs(state,key,capacity)
+        if needed:
+            assign('weavers',needed)
     return dict(population=population, other=population-limit, limit=limit,
                 jobs=dict(jobs), free=capacity, shortage=missing, works=staffed, sites=sites)
 

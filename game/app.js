@@ -1108,7 +1108,8 @@ function selectFaction(){
      ['⑥ 實物易貨與幣制','⑥ 物々交換と貨幣政策'],['⑦ 經營與護送','⑦ 経営と護送'],['⑧ 礦冶與鹽業','⑧ 鉱冶と製塩'],
      ['⑨ 糧肉魚與災損（含農牧面積）','⑨ 糧・肉・魚と災害（農牧地含む）'],
      ['⑩ 食品加工、牲畜與商隊','⑩ 食品加工・家畜と商隊'],['⑪ 漁場、水軍與遠征供給','⑪ 漁場・水軍と遠征補給'],
-     ['⑫ 民市與實際產銷計稅','⑫ 市場と生産・交易に応じた税収']].map(([zh,ja],n)=>
+     ['⑫ 民市與實際產銷計稅','⑫ 市場と生産・交易に応じた税収'],
+     ['⑬ 賦役簿・田租與戶調','⑬ 賦役台帳・田租と戸調'],['⑭ 民廩・納帛與借糧','⑭ 民の穀倉・絹納と借糧']].map(([zh,ja],n)=>
     `<option value="${n}" data-l10n-native="${GameI18n.locale}" ${farmMode===n?'selected':''}>${battlePlain(zh,ja)}</option>`).join('')}
   </select></label>
   <p class="small">${battleText('試行僅用於新局。自然糧產依城區地形、熱量、降水與河流決定。史實劇本選史實壽命時，部分武將會逐年成長。','試行は新規開始時のみ選べます。地形・気温・降水・河川で収穫が変化します。史実シナリオで寿命を史実にすると一部の武将が年代に応じて成長します。')}</p>
@@ -1265,7 +1266,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode===16?{city_revenue:1}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:farmMode-16}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);

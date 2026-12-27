@@ -371,6 +371,9 @@ def settle_turn_grain(game, state):
             strategic_granary.spending(state,city,paid,'civilian_and_garrison')
         city.grain -= paid
         missing = due - paid
+        if missing and 'taxation' in state.extension:
+            from . import taxation
+            missing -= taxation.help_residents(state,city,missing,turn_rations(residents,installment),required-missing)
         if observed:
             resident_due = turn_rations(residents, installment)
             logistics_strategy.observe('city_meal_settled', state, owner=city.owner, city=key,

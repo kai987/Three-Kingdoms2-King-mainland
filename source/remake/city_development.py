@@ -302,6 +302,7 @@ def synchronize(game, state, *, foundings=()):
         state.extension['city_development'] = empty(game, state, schema=PREVIOUS_SCHEMA, foundings=foundings)
     pool = state.extension['city_development']
     accounts = state.extension.get('city_revenue', {}).get('cities')
+    taxes = state.extension.get('taxation', {}).get('cities')
     for key, city in state.cities.items():
         if key not in pool['cities']:
             pool['cities'][key] = _new_city(game, state, city, pool['schema'], founded=key in foundings)
@@ -310,6 +311,9 @@ def synchronize(game, state, *, foundings=()):
             from . import city_revenue
             row['industry'] = 0
             city_revenue.register(state, key)
+        if taxes is not None and (key not in taxes or taxes[key]['owner'] != city.owner):
+            from . import taxation
+            taxation.register(state,city)
         if state.extension.get('farmland') and 'cropland' not in row:
             farmland.initialize(game,key,row)
         if row['owner'] != city.owner:
@@ -321,6 +325,8 @@ def synchronize(game, state, *, foundings=()):
         agriculture.relinquish(state, key)
         if accounts is not None:
             accounts.pop(key, None)
+        if taxes is not None:
+            taxes.pop(key,None)
     for owner in game.catalog.factions:
         if owner != 'neutral':
             pool['auto_turns'].setdefault(owner, 0)

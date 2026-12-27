@@ -1270,6 +1270,17 @@
         "save"
       ]
     },
+    "tests/test_remake_tax_stages.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_food.py": {
       "tier": "related",
       "groups": [

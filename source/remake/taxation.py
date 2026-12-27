@@ -1,0 +1,333 @@
+"""Opt-in rent and household levies. The ordinary receipt already includes Q.
+
+Only the campaign month boundary posts tax receipts. The meal phase can release
+private stores only for an actual resident shortfall. Neither path mints crops.
+"""
+from . import (agriculture, city_development, city_economy, city_revenue,
+               command_books, disaster_costs, farmland, industry, public_granary,
+               regional_hazards, strategic_granary, strategy)
+from .errors import GameError
+
+FIELD = 'taxation'
+RATES = (0, 75, 100, 125)
+NORMAL = dict(land=100, household=100, cloth=0, relief=False)
+WEAVERS = 50
+SILK = industry.PRICE['silk']
+period = city_revenue.period
+
+
+def compatible(state):
+    return (city_revenue.FIELD in state.extension and
+            state.extension.get('food', {}).get('stage') == 3 and public_granary.enabled(state))
+
+
+def enable(state, stage):
+    if not industry.natural(stage, 1, 2) or not compatible(state):
+        raise GameError('賦役需要民市、糧肉魚及官倉。')
+    state.extension[FIELD] = dict(stage=stage, month=period(state), cities={})
+    for city in state.cities.values():
+        register(state, city)
+
+
+def register(state, city):
+    accounts = state.extension[FIELD]['cities']
+    old = accounts.get(city.id)
+    if old and old['owner'] == city.owner:
+        return old
+    # A local claim survives conquest. Incoming rulers decide whether to
+    # resume repayments. The previous ruler's levy order is never inherited.
+    debt = old['debt'] if old else {}
+    if debt:
+        debt['accepted'] = debt['issuer'] == city.owner
+    row = dict(owner=city.owner, policy=NORMAL.copy(), raised=0, war=0, reserve=old['reserve'] if old else 0,
+               debt=debt, last={}, aid=0, closed=state.extension[FIELD]['month'])
+    accounts[city.id] = row
+    return row
+
+
+def fronts(state):
+    result = set()
+    for m in state.extension.get('travel', {}).get('marches', ()):
+        if m['kind']=='attack':
+            result.update((m['source'],m['target']))
+    if state.battle:
+        result.add(state.battle['target'])
+    return result
+
+
+def frontline(game, state, city, fighting):
+    return city.id in fighting or agriculture.frontier(game, state, city)
+
+
+def policy_valid(p, stage):
+    return (type(p) is dict and p.keys()==NORMAL.keys() and type(p['relief']) is bool and
+            all(type(p[k]) is int and p[k] in RATES for k in ('land','household')) and
+            industry.natural(p['cloth'],0,2) and
+            (stage==2 or not (p['relief'] or p['cloth'] or p['land']==125)))
+
+
+def order(game, state, city, data):
+    pool = state.extension.get(FIELD)
+    if not pool:
+        raise GameError('本局尚未啟用賦役。')
+    rows = pool['cities']
+    if data['action']=='accept_tax_debt':
+        strategy.check_keys(data)
+        debt = rows[city.id]['debt']
+        strategy.check(debt and not debt['accepted'])
+        command_books.spend(state,city,'strategy')
+        debt['accepted'] = True
+        return
+    strategy.check_keys(data,'scope','policy')
+    p = data['policy']
+    strategy.check(policy_valid(p,pool['stage']))
+    scope = data['scope']
+    if scope=='realm':
+        keys = [k for k,c in state.cities.items() if c.owner==city.owner]
+    elif scope=='district':
+        groups = state.extension[strategy.KEY].get('districts',{}).values()
+        keys = next((d['members'] for d in groups if d['owner']==city.owner and city.id in d['members']),[])
+    else:
+        strategy.check(scope=='city')
+        keys = [city.id]
+    strategy.check(keys and all(state.cities[k].owner==city.owner for k in keys))
+    changed = [k for k in keys if rows[k]['policy']!=p]
+    if not changed:
+        raise GameError('賦役政令未變。')
+    wartime = max(p['land'],p['household'])==125
+    fighting = fronts(state) if wartime else set()
+    increases = set()
+    for key in changed:
+        row = rows[key]
+        if wartime and (row['debt'] or not frontline(game,state,state.cities[key],fighting)):
+            raise GameError('戰時加徵限無欠糧的前線城池，請按城調整。')
+        for field in ('land','household'):
+            steps = RATES.index(p[field])-RATES.index(row['policy'][field])
+            if steps>1 or (steps>0 and period(state)-row['raised']<3):
+                raise GameError('三個月內只能上調一次，每次一檔。')
+            if steps>0:
+                increases.add(key)
+    # Validate the entire district before touching a book or any one city.
+    command_books.spend(state,city,'strategy')
+    for key in changed:
+        row = rows[key]
+        row['policy'] = p.copy()
+        if key in increases:
+            row['raised'] = period(state)
+        row['war'] = (row['war'] or 3) if wartime else 0
+
+
+def weave_jobs(state, key, free):
+    policy = state.extension[FIELD]['cities'][key]['policy']
+    if not policy['cloth'] or not policy['household'] or 'silk' not in industry.region(key)[1]:
+        return 0
+    return min(policy['cloth'],free//WEAVERS)*WEAVERS
+
+
+def terms(incoming, area, mouths, estate, rate, reserve, room):
+    """B: apply the difference once, after seasonal yields, farm shares and storage."""
+    quota = min(area,max(0,incoming-mouths-estate))
+    bill = quota*rate//100
+    rebate = max(0,quota-bill)
+    requested = max(0,bill-quota)
+    loan = min(requested,reserve//2,max(0,room-incoming))
+    return quota, rebate, requested, loan
+
+
+def repayment(debt, month, safe):
+    if not debt or not debt['accepted']:
+        return 0
+    age = max(0,month-debt['issued'])
+    due = debt['principal'] if age>=3 else (debt['principal']//3)*age
+    return min(max(0,due-debt['paid']),max(0,safe))
+
+
+def batch(game, state, seats=None, *, posting=False):
+    """Discard this index on any new action, ownership change or calendar step."""
+    pool = state.extension[FIELD]
+    if posting and pool['month']+1!=period(state):
+        raise ValueError('Tax period already posted or skipped')
+    rows = pool['cities']
+    forecast = not posting and pool['stage']==2
+    holds = industry.incoming(industry.pool(state)) if forecast or any(r['policy']['cloth'] for r in rows.values()) else {}
+    # Book all prior claims before crediting any city's crop. Never repay from
+    # strategic reserves or grain pledged to a convoy or marching force.
+    borrowers = [k for k,r in rows.items() if r['debt'] and r['debt']['accepted']]
+    with strategic_granary.quote_commitments(state):
+        free = {k:strategic_granary.available(state,state.cities[k]) for k in borrowers}
+    garrisons = city_economy.garrison_grain(game,state) if posting and borrowers else {}
+    return dict(seats=seats if seats is not None else public_granary.headquarters(game,state),
+                free=free, fighting=fronts(state), holds=holds, garrisons=garrisons,
+                month=pool['month']+1, hazards=regional_hazards.current(state))
+
+
+def quote(game,state,city,index,grain,revenue,estate,staff,*,area=None,garrison=None,draft=None,free_workers=0):
+    key = city.id
+    pool = state.extension[FIELD]
+    row = pool['cities'][key]
+    policy = row['policy']
+    development = state.extension['city_development']['cities'][key]
+    town = city_economy.town_level(game,state,key)
+    population = development['population']
+    if area is None:
+        workers,_ = city_development.field_workers(game,state,key,population,town)
+        area,_ = farmland._worked(farmland.district(game,key),development['cropland'],workers)
+    mouths = city_economy.civilian_grain(population,town,state=state)
+    room = public_granary.room(game,state,city,index['seats'])
+    incoming = min(room,grain)
+    danger = disaster_costs.district(game,state,key) if pool['stage']==2 else None
+    level = danger['level'] if danger else max(index['hazards'].get(key,{}).values(),default=0)
+    front = frontline(game,state,city,index['fighting'])
+    if garrison is None:
+        garrison = index['garrisons'].get(key,0)
+    safe = index['free'].get(key,0)-mouths-garrison
+    silk_room = industry.room(industry.pool(state),key,'silk',index['holds']) if staff or draft is not None else 0
+    top_land,top_house = limits(row,front,level,policy['relief'])
+    land,household = min(policy['land'],top_land),min(policy['household'],top_house)
+    leg = rent(row,index['month'],incoming,area,mouths,estate,land,room,safe)
+    due = revenue['households']*household//100
+    if draft is not None:
+        # Four cheap arithmetic alternatives, reusing one physical assessment.
+        # Relief caps the selected rates; it cannot increase either rate.
+        available = staff + free_workers
+        capacity = min(2,available//WEAVERS,silk_room) if 'silk' in industry.region(key)[1] else 0
+        draft.update(limits=[limits(row,front,level,auto) for auto in (False,True)],
+                     price=SILK,capacity=capacity,land={},household={})
+        for rate in RATES:
+            alt = leg if rate==land else rent(row,index['month'],incoming,area,mouths,estate,rate,room,safe)
+            draft['land'][str(rate)] = [alt['accepted']-alt['paid'],alt['rebate'],alt['loan'],alt['paid']]
+            draft['household'][str(rate)] = revenue['households']*rate//100
+    silk = min(policy['cloth'],staff//WEAVERS,due//SILK,silk_room)
+    return dict(month=index['month'],level=level,front=front,land=land,household=household,
+                area=area,mouths=mouths,estate=estate,base=incoming,opening=row['reserve'],
+                room=room,house=revenue['households'],tax=revenue['tax'],due=due,
+                silk=silk,cash=due-silk*SILK+revenue['tax'],**leg)
+
+
+def limits(row,front,level,relief):
+    if relief and level>=2:
+        return (75,100) if level==2 else (0,75)
+    maximum = 125 if front and level<3 and not row['debt'] else 100
+    return maximum,maximum
+
+
+def rent(row,month,incoming,area,mouths,estate,land,room,safe):
+    quota,rebate,request,loan = terms(incoming,area,mouths,estate,land,row['reserve'],room)
+    amount = incoming-rebate+loan
+    paid = repayment(row['debt'],month,safe+amount)
+    return dict(quota=quota,rebate=rebate,request=request,loan=loan,paid=paid,accepted=amount)
+
+
+def post(game,state,city,index,income,revenue,split,staff):
+    """Called once per owned city after food separation, before granting the regular income."""
+    pool = state.extension[FIELD]
+    row = register(state,city)
+    if row['closed'] != pool['month'] or index['month']!=period(state) or pool['month']+1!=period(state):
+        raise ValueError('Duplicate city tax receipt')
+    q = quote(game,state,city,index,income['grain'],revenue,split.get('public',0),staff)
+    row.update(closed=index['month'],last=q,aid=0)
+    if q['silk']:
+        industry.change(industry.pool(state)['towns'][city.id],'silk',q['silk'])
+    if pool['stage']==2:
+        row['reserve'] += q['rebate']+q['paid']-q['loan']
+    if q['loan']:
+        row['debt'] = dict(issued=index['month'],issuer=city.owner,principal=q['loan'],paid=0,accepted=True)
+    elif q['paid']:
+        debt = row['debt']
+        debt['paid'] += q['paid']
+        if debt['paid']==debt['principal']:
+            row['debt'] = {}
+    if row['war']:
+        row['war'] -= 1
+        if not row['war'] or not q['front'] or q['loan']:
+            row['war'] = 0
+            for k in ('household','land'):
+                row['policy'][k] = min(100,row['policy'][k])
+    # Gross yields drive the original overflow ledger. Only the ordinary
+    # receipt (net of rebates, excluding borrowed stocks) can earn bonuses.
+    public_granary.credit_crop(game,state,city,income['grain']+q['loan'],index['seats'])
+    city.grain -= q['rebate']+q['paid']
+    return dict(income,grain=income['grain']-q['rebate'],gold=q['cash'])
+
+
+def close(state,index):
+    pool = state.extension[FIELD]
+    if pool['month']+1!=index['month'] or index['month']!=period(state):
+        raise ValueError('Invalid tax month')
+    for key,row in pool['cities'].items():
+        if state.cities[key].owner=='neutral':
+            row['closed'] = index['month']
+        if row['closed']!=index['month']:
+            raise ValueError('Missing city tax receipt')
+    pool['month'] = index['month']
+
+
+def help_residents(state,city,missing,residents,served):
+    """After food.serve, before losses. Troops cannot draw on private stocks."""
+    row = state.extension[FIELD]['cities'][city.id]
+    aid = min(row['reserve'],missing,max(0,residents-served))
+    if aid:
+        row['reserve'] -= aid
+        row['aid'] += aid
+        meal = state.extension['food']['cities'][city.id]['meal']
+        meal['grain'] += aid
+        meal['missing'] -= aid
+    return aid
+
+
+def preview(game,state,city,index,entry,menu,factors,upkeep,labor):
+    """Reuse the caller's food, labor and town reports; no settlement or stock reservation."""
+    draft = {} if city.owner==state.player else None
+    q = quote(game,state,city,index,menu['grain'],entry['revenue'],
+              entry.get('farm_output',{}).get('public',0),menu.get('weavers',0),
+              area=factors['fields']['crop_worked'],garrison=upkeep,draft=draft,
+              free_workers=labor.get('free',0))
+    if draft is not None:
+        entry['levy_choices'] = draft
+    entry['assessment'] = q
+    entry['income']['gold'] = q['cash']
+    entry['income']['grain'] -= q['rebate']
+    return q
+
+
+def validate(game,state):
+    def check(ok):
+        if not ok:
+            raise ValueError('Invalid city tax ledger')
+
+    nat = industry.natural
+    data = state.extension[FIELD]
+    now = period(state)
+    check(type(data) is dict and set(data)=={'stage','month','cities'} and compatible(state)
+          and nat(data['stage'],1,2) and nat(data['month'],now,now)
+          and type(data['cities']) is dict and data['cities'].keys()==state.cities.keys())
+    fields = set('owner policy raised war reserve debt last aid closed'.split())
+    receipt = set('month level front land household area mouths estate base opening room quota rebate request loan paid accepted house tax due silk cash'.split())
+    for key,r in data['cities'].items():
+        check(type(r) is dict and set(r)==fields and r['owner']==state.cities[key].owner
+              and policy_valid(r['policy'],data['stage']) and nat(r['raised'],0,now)
+              and nat(r['closed'],now,now) and nat(r['war'],0,3) and nat(r['reserve']) and nat(r['aid'])
+              and bool(r['war'])==(max(r['policy']['land'],r['policy']['household'])==125))
+        d,q = r['debt'],r['last']
+        check(type(d) is dict and type(q) is dict and not (r['war'] and d))
+        if data['stage']==1:
+            check(not (d or r['reserve'] or r['aid']))
+        if d:
+            check(set(d)=={'issuer','issued','principal','paid','accepted'}
+                  and type(d['issuer']) is str and d['issuer'] in game.catalog.factions
+                  and nat(d['issued'],1,now) and nat(d['principal'],1)
+                  and nat(d['paid'],0,d['principal']-1) and type(d['accepted']) is bool)
+        if q:
+            check(set(q)==receipt and type(q['front']) is bool and all(nat(v) for k,v in q.items() if k!='front')
+                  and q['month']==now and q['level']<=3 and q['land'] in RATES and q['household'] in RATES
+                  and q['due']==q['house']*q['household']//100 and q['silk']<=2 and q['due']>=q['silk']*SILK
+                  and q['cash']==q['due']+q['tax']-q['silk']*SILK
+                  and q['base']<=q['room']
+                  and (q['quota'],q['rebate'],q['request'],q['loan'])==
+                      terms(q['base'],q['area'],q['mouths'],q['estate'],q['land'],q['opening'],q['room'])
+                  and q['accepted']==q['base']-q['rebate']+q['loan']
+                  and (not q['loan'] or (q['front'] and q['level']<3 and not q['paid']))
+                  and (data['stage']==1 or
+                       r['reserve']+r['aid']==q['opening']+q['rebate']+q['paid']-q['loan'])
+                  and (not q['loan'] or (d and d['issued']==now and d['principal']==q['loan']))
+                  and (data['stage']==2 or not (q['silk'] or q['request'] or q['paid'] or q['opening'])))

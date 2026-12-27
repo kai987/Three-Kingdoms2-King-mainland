@@ -849,6 +849,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if 'food' in payload:
                         from . import food
                         food.enable(self,candidate,payload['food'])
+                    if 'taxation' in payload:
+                        from . import taxation
+                        taxation.enable(candidate,payload['taxation'])
                     if campaign_id is not None:
                         candidate.extension['campaign_id'] = campaign_id
                 elif kind == 'observer_control' and self.state is not None:
@@ -1237,23 +1240,34 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         seats = public_granary.headquarters(self, state)
         new_climate = winter_climate.enabled(state)
         trace_production = new_climate and winter_weather.observing()
+        assessment = None
+        if 'taxation' in state.extension:
+            from . import taxation
+            assessment = taxation.batch(self,state,seats,posting=True)
         for city in state.cities.values():
             if city.owner != 'neutral':
+                reports = dict(split={},revenue={}) if assessment else {}
                 if trace_production:
-                    income, production = city_economy.climate_production(self, city.id, state)
+                    income, production = city_economy.climate_production(self, city.id, state, **reports)
                     winter_weather.report('agricultural_income', year=state.year, month=state.month, turn=state.turn,
                                           city=city.id, owner=city.owner, **production)
                 else:
-                    income = city_economy.monthly_income(self, city.id, state)
+                    income = city_economy.monthly_income(self, city.id, state, **reports)
                 if food_batch:
                     income = food.credit(self,state,city,income,food_batch)
+                if assessment:
+                    income = taxation.post(self,state,city,assessment,income,reports['revenue'],
+                                           reports['split'],income.pop('weavers',0))
                 regular_incomes[city.id] = income
                 city.gold += income['gold']
-                if public_granary.enabled(state):
-                    public_granary.credit_crop(self, state, city, income['grain'], seats)
-                else:
-                    city.grain += income['grain']
+                if not assessment:
+                    if public_granary.enabled(state):
+                        public_granary.credit_crop(self, state, city, income['grain'], seats)
+                    else:
+                        city.grain += income['grain']
                 domestic.add_reserves(self, state, city, income['reserves'], recruited=True)
+        if assessment:
+            taxation.close(state,assessment)
         if agriculture.FIELD in state.extension:
             agriculture.settle_service(self, state)
         if 'city_revenue' in state.extension:

@@ -130,6 +130,8 @@ def credit(game,state,city,income,batch):
     report['retained'] = HEAD*births
     r.update(harvest=report,pending=[stock+house-HEAD*births,river+sea])
     # All existing warehouses, contracts and grain bonuses see only cereals.
+    if labor and labor['jobs'].get('weavers'):
+        return dict(income,grain=grain,weavers=labor['jobs']['weavers'])
     return dict(income,grain=grain)
 
 
@@ -267,6 +269,8 @@ def report(game,state,income,labor):
         info.update(grain=grain,meat=stock+house,fish=river+sea,retained=births*HEAD,
                     held=[sum(q['n'] for q in row['lots'] if q['kind']==k) for k in KINDS],
                     salt=sum(industry.stock(industry.pool(state)['towns'][key],k) for k in SALTS))
+        if hands and hands['jobs'].get('weavers'):
+            info['weavers'] = hands['jobs']['weavers']
         out[key] = info
     return out
 

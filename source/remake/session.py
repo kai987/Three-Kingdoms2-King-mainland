@@ -239,26 +239,40 @@ class CampaignSession:
                 food_rows = food.report(self.game,state,income,result['catalog']['city_labor'])
                 result['catalog']['city_food'] = food_rows
                 result['catalog']['food_origins'] = food_regions.origins(self.game)
+            tax_index = None
+            if 'taxation' in state.extension:
+                from . import taxation
+                tax_index = taxation.batch(self.game,state)
             balances, details = {}, {}
             for key, city in state.cities.items():
                 town = town_level(self.game, state, key)
                 menu = food_rows.get(key)
-                harvest = dict(income[key],grain=menu['grain']) if menu else income[key]
+                factors = city_development.agriculture_details(self.game, state, key, town)
+                withheld = 0
+                movement = 0
+                if menu and tax_index:
+                    q = taxation.preview(self.game,state,city,tax_index,development[key],menu,factors,
+                                         upkeep[key],result['catalog']['city_labor'].get(key,{}))
+                    withheld = q['rebate']
+                    movement = q['loan']-q['paid']
+                harvest = dict(income[key],grain=menu['grain']-withheld) if menu else income[key]
                 bonus = domestic.earned_grain(state, key, harvest) if city.owner != 'neutral' else 0
                 population = development[key]['population']
                 production = sum(menu['output'])-menu['retained'] if menu else income[key]['grain']
-                balance = grain_balance(production + bonus, upkeep[key], city.owner,
+                balance = grain_balance(production + bonus - withheld, upkeep[key], city.owner,
                                         population, town=town, state=state)
+                balance['net'] += movement
                 balances[key] = balance
                 if menu:
                     menu.update(need=balance['upkeep']+balance['civilian'],net=balance['net'])
-                factors = city_development.agriculture_details(self.game, state, key, town)
                 if factors is None:
                     continue
                 wage = payroll.monthly_due(state, city) if city.owner != 'neutral' else dict(gold=0, grain=0)
                 active_bill = garrison_grain_cost(self.game.catalog.data, key, year, month, stationed.get(key, 0), 0)
                 facility = result['catalog']['facilities']['cities'][key]
                 details[key] = _agricultural_balance(factors, balance, bonus, active_bill, wage, facility)
+                if tax_index:
+                    details[key].update(taxation=True, tax_movement=movement)
                 if 'fields' in factors:
                     from .farmland import support
                     capacity = support(balance['production'],town)
