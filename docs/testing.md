@@ -209,7 +209,7 @@ TK2_TEST_PLAN=build/ci/full-plan.json node tools/browser-tests/node_modules/@pla
 
 完整模式使用Python／Rust各6分片、6組跨年種子、Rust格式／lint／原生／WASM差分，以及全部現有素材與瀏覽器驗收。全量桌面／觸控各拆5分片，局部各3分片。啟動前驗證各裝置的用例並集無缺漏、無重複。瀏覽器依[全量計時](../tools/browser-tests/full-case-durations.json)或[局部計時](../tools/browser-tests/case-durations.json)中經審查的各用例實測時間，全量先把 facilities、command-books 與 order-confirmation-allocation 集中到每裝置同一個單程序分片，其他四片各用兩個程序，分開 AI 佈陣、攻城、三顧茅廬。其餘用例依預估耗時由長至短，按加入後的分片總耗時除以程序數選片。局部與本機各用一個程序。缺少歷史的新用例使用明列的120秒預估，仍保留在覆蓋中；極小範圍的空分片會明列零用例，不虛構執行。可在GitHub Actions的`Web campaign checks`手動選`force_full`；每天日本時間03:00另跑一次完整回歸，定期／手動驗證不取消main推送的發布CI，也不自動發布網站。
 
-[`verify-shards.mjs`](../tools/browser-tests/verify-shards.mjs)以真正的固定版Playwright執行`--list`，核對時間分配後的每片與完整所選用例。CI使用[`run-shard.mjs`](../tools/browser-tests/run-shard.mjs)執行相同分片，不能再同時套用Playwright的`--shard`二次篩選。每片的`tk2-browser-case-timings-v1`報告記錄用例ID、裝置、每次重試狀態與時間，不包含遊戲存檔或私人輸入。最終閘門在所有必要工作成功後，檢查全量十份或局部六份報告都屬於目前commit、每個所選用例每裝置恰好一次，產生可讀摘要與`suggested-case-durations.json`。更新候選只保存在產物，不會自動改選擇器或時間基準；維護者審查後才更新倉庫基準。上述時間是用例累計，不等同安裝、下載與上傳在內的runner總時間。
+[`verify-shards.mjs`](../tools/browser-tests/verify-shards.mjs)以真正的固定版Playwright執行`--list`。本機省略分片編號時核對全裝置分片。CI 各工作先核對分配清單的聯集，再只探索自身分片，最終閘門另核對全部實際執行紀錄。CI使用[`run-shard.mjs`](../tools/browser-tests/run-shard.mjs)執行相同分片，不能再同時套用Playwright的`--shard`二次篩選。每片的`tk2-browser-case-timings-v1`報告記錄用例ID、裝置、每次重試狀態與時間，不包含遊戲存檔或私人輸入。最終閘門在所有必要工作成功後，檢查全量十份或局部六份報告都屬於目前commit、每個所選用例每裝置恰好一次，產生可讀摘要與`suggested-case-durations.json`。更新候選只保存在產物，不會自動改選擇器或時間基準；維護者審查後才更新倉庫基準。上述時間是用例累計，不等同安裝、下載與上傳在內的runner總時間。
 
 [CI 1.2](verification/ci-12/plan.md) 在分片啟動前以既有驗證器核對路線與通道來源。網頁候選 ZIP 以儲存模式傳送，保留完整檔案、封存摘要與逐檔驗證。戰役模組按後端實測耗時中位數分配。校準工具預設每裝置五片，舊資料可指定 `--browser-shards 3` 或 `4`。跨版本套用 `fit --latest-inventory` 時按時間從舊至新提供完整紀錄，只納入最新清單中的模組，未出現的樣本不計作零。
 

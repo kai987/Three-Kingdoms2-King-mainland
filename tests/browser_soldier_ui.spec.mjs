@@ -3,6 +3,7 @@
  * loader. All gameplay mutations below use visible UI controls, never injected
  * campaign state or a replacement damage/RNG implementation.
  */
+import {readSave as save,decodeSnapshot} from './browser_snapshot.mjs';
 import {useNativeAtlas,selectBattleCell as cell} from './browser_battle_canvas.mjs';
 import {test,expect} from '../tools/browser-tests/node_modules/@playwright/test/index.mjs';
 import {execFileSync} from 'node:child_process';
@@ -27,13 +28,14 @@ async function opening(page){
  await expect(page.locator('#world-map .city-hit')).not.toHaveCount(0);
 }
 async function idle(page){await expect(page.locator('body')).not.toHaveClass(/\bbusy\b/);}
-async function save(page){return page.evaluate(async()=>{const r=await fetch('/api/save');if(!r.ok)throw Error('Actual soldier save could not be inspected');return r.json();});}
 async function read(page,withView=true,{openingTroopSources,facilityActor,tacticId}={}){
  if(!withView)return {save:await save(page)};
- return page.evaluate(async({sourceKinds,facilityActor,tacticId})=>{
+ return decodeSnapshot(await page.evaluate(async({sourceKinds,facilityActor,tacticId})=>{
   const [a,b]=await Promise.all([fetch('/api/save'),fetch('/api/state')]);
   if(!a.ok||!b.ok)throw Error('Actual soldier state could not be inspected');
-  const state=await b.json(),save=await a.json(),view=state.view||state;
+  const save=await a.text();
+  if(!sourceKinds&&facilityActor===undefined&&tacticId===undefined)return {save,rawState:await b.text()};
+  const state=await b.json(),view=state.view||state;
   if(facilityActor!==undefined){
    const id=String(facilityActor),facility=view.catalog.battle_tactical.actors[id].facility;
    return {save,view:{catalog:{battle_tactical:{actors:{[id]:{facility}}}}}};
@@ -42,7 +44,6 @@ async function read(page,withView=true,{openingTroopSources,facilityActor,tactic
    const cost=view.catalog.battle_tactical.tactic_costs[tacticId];
    return {save,view:{catalog:{battle_tactical:{tactic_costs:{[tacticId]:cost}}}}};
   }
-  if(!sourceKinds)return {save,view};
 
   const host=document.querySelector('[data-battle-scene]'),selected=host.dataset.battleSelectedActor;
   const {officer_troop_types:types,battle_tactical:tactical,library}=view.catalog;
@@ -57,7 +58,7 @@ async function read(page,withView=true,{openingTroopSources,facilityActor,tactic
    battle_tactical:{actors:{[selected]:{attack_targets:tactical.actors[selected].attack_targets}}},
    library:examples,
   }}};
- },{sourceKinds:openingTroopSources,facilityActor,tacticId});
+ },{sourceKinds:openingTroopSources,facilityActor,tacticId}));
 }
 async function load(page,value,name='controlled-soldier-boundary.json'){
  await page.locator('#load').click();await page.locator('#save-file').setInputFiles({name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});

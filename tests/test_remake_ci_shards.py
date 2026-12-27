@@ -77,7 +77,8 @@ class CampaignCiShardTests(unittest.TestCase):
 
     def test_checkout_inputs_follow_web_and_http_tests_when_weights_change(self):
         files = runner.discover_files()
-        required = {ROOT / 'tests/test_remake_http_server.py', ROOT / 'tests/test_remake_web_build.py'}
+        required = {ROOT / 'tests/test_remake_http_server.py', ROOT / 'tests/test_remake_web_build.py',
+                    ROOT / 'tests/test_remake_portraits.py', ROOT / 'tests/test_remake_portrait_static.py'}
         self.assertTrue(required.issubset(files))
         for promote in (False, True):
             with self.subTest(promote=promote):
@@ -103,8 +104,9 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertIn("&& env.RULE_PATHS || ''", rules)
         patterns = rules.split('RULE_PATHS: |', 1)[1].split('    steps:', 1)[0].split()
         self.assertEqual(patterns[0], '/*')
+        self.assertIn('!/game/assets/portraits/white/', patterns)
         for item in patterns[1:]:
-            self.assertRegex(item, r'^!/(?:game/assets/(?:map-426|loading/history)/|'
+            self.assertRegex(item, r'^!/(?:game/assets/(?:map-426|loading/history|portraits/white)/|'
                                    r'docs/verification/\*\*/\*\.(?:png|jpg|webp|gpkg))$')
 
     def test_partition_contract_rejects_changed_count_duplicates_and_empty_shards(self):

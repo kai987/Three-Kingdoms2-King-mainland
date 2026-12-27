@@ -573,6 +573,32 @@ def retainer_binding(person_id, binding, cache):
     return person, raw, dimensions, box
 
 
+_OPAQUE = bytes(value >= 128 for value in range(256))
+_NONWHITE = bytes(value < 225 for value in range(256))
+_NONBLACK = bytes(value > 32 for value in range(256))
+
+
+def visible_bounds(pixels, width, height, matte):
+    """Half-open RGBA bounds. One 0/1 byte per pixel keeps channel tests independent."""
+    visible = pixels[3::4].translate(_OPAQUE)
+    if matte != 'alpha':
+        table = _NONWHITE if matte == 'white' else _NONBLACK
+        # Any color channel below 225 (white matte) or above 32 (dark matte).
+        foreground = 0
+        for channel in range(3):
+            foreground |= int.from_bytes(pixels[channel::4].translate(table), 'little')
+        visible = (foreground & int.from_bytes(visible, 'little')).to_bytes(width * height, 'little')
+    left, top, right, bottom = width, height, 0, 0
+    for y in range(height):
+        start = y * width
+        first = visible.find(b'\x01', start, start + width)
+        if first >= 0:
+            left, top = min(left, first - start), min(top, y)
+            right = max(right, visible.rfind(b'\x01', start, start + width) - start + 1)
+            bottom = y + 1
+    return [left, top, right, bottom]
+
+
 def validate_retainer_redrawn(person_id, row, source, pixels, cache=None):
     """Validate direct authored detail independently of the immutable HD-v2 study."""
     cache = {} if cache is None else cache
@@ -613,24 +639,21 @@ def validate_retainer_redrawn(person_id, row, source, pixels, cache=None):
         raise ValueError('Retainer source crop needs a pinned hash')
     crop_raw = retainer_retained(crop_path, crop_hash, directory=directory, cache=cache)
     width, height = box[2] - box[0], box[3] - box[1]
+    # Individual portraits can use the entire authored PNG as the retained
+    # crop. Validate both bindings above, but only decode identical bytes once.
     crop_pixels = png_pixels(crop_raw, (width, height))[1]
     if width < 96 or height < 128 or sha(crop_pixels) != proof.get('retained_source_crop_rgba_sha256'):
         raise ValueError('Retainer source crop has insufficient or changed pixels')
-    authored_key = ('decoded-source', proof['original_source_path'])
-    if authored_key not in cache:
-        cache[authored_key] = png_pixels(authored, tuple(dimensions))[1]
-    full = cache[authored_key]
-    expected_crop = b''.join(full[(y * dimensions[0] + box[0]) * 4:(y * dimensions[0] + box[2]) * 4]
-                             for y in range(box[1], box[3]))
-    if crop_pixels != expected_crop:
-        raise ValueError('Retainer source crop does not preserve its authored original')
-    visible = [width, height, 0, 0]
-    for y in range(height):
-        for x in range(width):
-            color = crop_pixels[(y * width + x) * 4:(y * width + x) * 4 + 4]
-            if color[3] >= 128 and (matte == 'alpha' or
-                                    (min(color[:3]) < 225 if matte == 'white' else max(color[:3]) > 32)):
-                visible = [min(visible[0], x), min(visible[1], y), max(visible[2], x + 1), max(visible[3], y + 1)]
+    if crop_raw != authored or (width, height) != tuple(dimensions) or box[0] or box[1]:
+        authored_key = ('decoded-source', proof['original_source_path'])
+        if authored_key not in cache:
+            cache[authored_key] = png_pixels(authored, tuple(dimensions))[1]
+        full = cache[authored_key]
+        expected_crop = b''.join(full[(y * dimensions[0] + box[0]) * 4:(y * dimensions[0] + box[2]) * 4]
+                                 for y in range(box[1], box[3]))
+        if crop_pixels != expected_crop:
+            raise ValueError('Retainer source crop does not preserve its authored original')
+    visible = visible_bounds(crop_pixels, width, height, matte)
     if (visible[0] <= 0 or visible[1] <= 0 or visible[2] >= width or visible[3] >= height
             or visible[2] - visible[0] < 60 or visible[3] - visible[1] < 96
             or proof.get('source_visible_box') != [box[0] + visible[0], box[1] + visible[1],

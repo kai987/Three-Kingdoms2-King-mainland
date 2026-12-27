@@ -276,12 +276,13 @@ jobs:
           - {backend: python, shard: 6}
     env:
       MARCH_CORE_BACKEND: ${{ matrix.backend }}
-      # Static export and HTTP tests keep a complete checkout. Never omit
+      # Export, HTTP and portrait manifest tests keep a complete checkout. Never omit
       # test modules, registry inputs, gameplay data or verification tables.
       RULE_PATHS: |
         /*
         !/game/assets/map-426/
         !/game/assets/loading/history/
+        !/game/assets/portraits/white/
         !/docs/verification/**/*.png
         !/docs/verification/**/*.jpg
         !/docs/verification/**/*.webp
@@ -691,7 +692,7 @@ jobs:
           BROWSER_SHARD: ${{ matrix.shard }}
         run: |
           node tools/browser-tests/scope.cjs --plan "$TK2_TEST_PLAN"
-          node tools/browser-tests/verify-shards.mjs "$BROWSER_PROJECT"
+          node tools/browser-tests/verify-shards.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"
           node tools/browser-tests/run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"
       - name: Retain bounded per-case timing data
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
