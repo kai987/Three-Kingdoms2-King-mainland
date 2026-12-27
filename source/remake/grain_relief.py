@@ -46,6 +46,9 @@ def forecasts(game, state, owner, *, turns=WARNING_TURNS):
             if arrival > 0:
                 shipments[row['target']][arrival] += (logistics.inbound_grain(game,row,state) if weighted else row['cargo']['grain'])
 
+    if 'grain_delivery' in state.extension:
+        from . import grain_delivery
+        grain_delivery.forecast(game, state, owner, shipments)
     current_date = (state.year, state.month)
     result = {}
     seats = public_granary.headquarters(game, state)

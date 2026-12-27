@@ -25,13 +25,30 @@
    const days=supply?.winter?supply.winter.work/catalog.weather?.work_per_day:supply?.route_days??supply?.elapsed_days;
    const position=quote&&root?.GameMarchSupply?.position(quote,days);
    const path=quote?.path?.length?quote.path:[source,target];
-   const grain=!returning&&!delivered&&!team.target_march&&cargo.grain>0?cargo.grain:0;
+   const eligible=!game.extension?.grain_delivery||game.cities[target]?.owner===team.owner;
+   const grain=eligible&&!returning&&!delivered&&!team.target_march&&cargo.grain>0?cargo.grain:0;
    destinations.set(target,(destinations.get(target)||0)+1);
    if(grain)inbound.set(target,(inbound.get(target)||0)+grain);
    teams.push({id:team.id,owner:team.owner,source,target,path,cargo,grain,returning,delivered,held,
     march:team.target_march,position,eta:safety?.expected,shortfall:safety?.shortfall||0,
     block:incident?.block,delay:incident?.delay||0});
    if(team.owner)owners.add(team.owner);
+  }
+  const trade=new Map();
+  if(game.extension?.grain_delivery){
+   for(const o of game.extension.strategy_council?.industry?.orders||[]){
+    if(o.returning)continue;
+    o.cargo.forEach((a,i)=>{
+     const owner=i?o.seller:o.buyer;
+     if(a.good!=='grain'||(game.player!=='observer'&&game.player!==owner)||game.cities[a.to]?.owner!==owner)return;
+     const n=a.amount*100,row=trade.get(a.to)||{commercial:0,held:0,consignments:[]};
+     row.consignments.push({number:o.id,from:a.from,amount:n,waiting:!!o.reason});
+     row.commercial+=n;
+     if(o.reason)row.held+=n;
+     trade.set(a.to,row);
+     inbound.set(a.to,(inbound.get(a.to)||0)+n);
+    });
+   }
   }
   for(const event of catalog.map_chronicle||[]){
    if(event.active&&event.crop)for(const id of Object.keys(event.cities))dated.set(id,event.crop);
@@ -54,7 +71,7 @@
    const crop=local?.total_crop??Math.max(local?.crop||0,dated.get(id)||0);
    const capacity=catalog.facilities?.cities?.[id]?.granary?.capacity;
    rows.push({id,site,owner,stock,production,net,days,fixed,risk,capacity,...(a?.farming?{farming:a.farming}:{}),
-    crop,carry:local?.carry||0,inbound:inbound.get(id)||0});
+    crop,carry:local?.carry||0,inbound:inbound.get(id)||0,...trade.get(id)});
   }
   return {rows,owners,teams,sites,destinations};
  }
@@ -175,6 +192,8 @@
    const count=report.destinations.get(r.id);
    if(count)notes.push(t('前往此城 ','この都市へ ')+count+t(' 隊（含返程）',' 隊（帰路含む）'));
    if(r.inbound)notes.push(t('在途','輸送中')+' '+fmt(r.inbound));
+   if(r.commercial)notes.push(t('其中商隊','うち商隊')+' '+fmt(r.commercial));
+   if(r.held)notes.push(t('商隊待運','商隊待機')+' '+fmt(r.held));
    return notes.length?`<small class="grain-notes">${notes.join(' · ')}</small>`:'';
   };
   function row(r){

@@ -515,6 +515,10 @@ def view(game,state,council,ports,*,marching=None):
         from .shipyards import plans
         result = {}
         available = goods(p)
+        ledger = None
+        if 'grain_delivery' in state.extension:
+            from . import grain_delivery
+            ledger = grain_delivery.snapshot(game, state, p)
         for k,r in p['towns'].items():
             c = state.cities[k]
             if c.owner!=state.player:
@@ -527,6 +531,8 @@ def view(game,state,council,ports,*,marching=None):
                 plans={g:blueprint(game,state,p,c,r,g,absent) for g in RECIPES
                        if p['stage']>=8 or g not in mining.RECIPES},
                 officers=[i for i in c.roster.officer_ids if i not in absent and domestic._working(state,c.owner,i)])
+            if ledger:
+                result[k]['grainLedger'] = ledger(c)
         if p['stage']>=8:
             hosts = {k:ids for k,ids in mining.districts(frozenset(state.cities)).items() if k in result}
             batch = workforce.index(state, p)
@@ -582,14 +588,17 @@ def validate(game,state,council,valid):
     if p['orders']:
         data=game.catalog.data
         edges={e['id']:e for e in route_network.variants(data['travel_routes']+data.get('exploration_routes',[]))}
+    delivery = 'grain_delivery' in state.extension
+    extra = {'freightGrant'} if delivery else set()
     for r in p['orders']:
-        valid(isinstance(r,dict) and set(r)=={'id','start','buyer','seller','source','target','cash',
+        valid(isinstance(r,dict) and set(r)==extra | {'id','start','buyer','seller','source','target','cash',
               'cargo','escort','wait','reason','returning'} and natural(r['id'],1,p['next']-1)
               and r['id'] not in ids and natural(r['start'],1,state.turn) and natural(r['cash'],0,1000)
               and all(r[k] in game.catalog.factions for k in ('buyer','seller'))
               and r['target']!=r['source'] and all(r[k] in state.cities for k in ('source','target'))
               and type(r['escort']) is bool and type(r['returning']) is bool and natural(r['wait'])
-              and r['reason'] in ('','closed','ownership','relations','guard','passage','blockade','battle','storm')
+              and (r['reason'] in ('','closed','ownership','relations','guard','passage','blockade','battle','storm')
+                   or delivery and r['reason']=='warehouse' and not r['returning'])
               and isinstance(r['cargo'],list) and 1<=len(r['cargo'])<=1+int(p['stage']>=6))
         ids.add(r['id'])
         if len(r['cargo'])>1:
@@ -622,8 +631,15 @@ def validate(game,state,council,valid):
                 prev,days=step['city'],step['until']
             end=a if r['returning'] else b
             valid(days==item['days'] and (prev==end or not days and r['returning']))
+            if delivery and index == 0:
+                grant = r['freightGrant']
+                valid(natural(grant, 0, item['fee']+5) and (not grant or
+                      (r['buyer']==r['seller'] and r['escort'] and item['good']=='grain' and not r['cash'])))
             if item['step']==len(item['legs']):
                 valid(item['node']==end and item['elapsed']==days)
+        if r['reason']=='warehouse':
+            valid(any(a['good']=='grain' for a in r['cargo'])
+                  and all(a['step']==len(a['legs']) for a in r['cargo']))
     holds=incoming(p)
     for k,r in p['towns'].items():
         valid(isinstance(r,dict) and r.keys()==TOWN_FIELDS and r['owner']==state.cities[k].owner

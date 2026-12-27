@@ -166,3 +166,17 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #strategy fieldset{min-width:0}
 #strategy select{max-width:100%}
 #strategy [data-escort] input{width:auto}
+
+/* Keep the unit and the amount readable in narrow council panels. */
+#strategy .commerce-quote > label:not([hidden],[data-escort]) { flex:1 1 9em; display:grid; gap:.25em; min-width:0; }
+#strategy .commerce-quote :is([data-bids],[data-balance]) { flex-basis:100%; min-width:0; margin:0; }
+#strategy .commerce-quote [data-bids]:empty { display:none; }
+#strategy .commerce-quote select { width:100%; }
+#strategy .food-flow td { word-break:normal; overflow-wrap:normal; }
+@media(max-width:420px) {
+ #strategy .food-flow :is(th,td) { padding:.4em .15em; font-size:max(13px,.88em); }
+}
+#strategy .grain-amount { display:flex; justify-content:space-between; gap:.4em; padding:.18em 0; border-bottom:1px solid #b69b5b55; }
+#strategy .grain-amount b { color:#643708; white-space:nowrap; font-variant-numeric:tabular-nums; }
+#strategy [data-balance]:has(.grain-amount) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); column-gap:1em; }
+#strategy [data-balance] small { grid-column:1/-1; padding-top:.4em; }

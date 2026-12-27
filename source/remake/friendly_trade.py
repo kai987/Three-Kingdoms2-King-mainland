@@ -1,5 +1,5 @@
-"""Spot purchases between treasuries at normal relations or better. Quotes never survive a command."""
-from . import (command_books, diplomacy, diplomacy_envoys, dynamic_diplomacy,
+"""Friendly trade. Only the stage 21 grain contract survives as physical cargo."""
+from . import (agriculture, grain_delivery, command_books, diplomacy, diplomacy_envoys, dynamic_diplomacy,
                facilities, grain_market, grain_relief, historical_campaigns,
                public_granary, strategic_granary, treasures)
 from .errors import GameError
@@ -40,6 +40,13 @@ def _prices(game, state, city):
 
 
 def offers(game, state, owner, origins, targets, *, roads=None, hostile=None):
+    if grain_delivery.FIELD in state.extension:
+        with agriculture.reading_duty(game,state), strategic_granary.quote_commitments(state):
+            return _offers(game,state,owner,origins,targets,roads=roads,hostile=hostile)
+    return _offers(game,state,owner,origins,targets,roads=roads,hostile=hostile)
+
+
+def _offers(game, state, owner, origins, targets, *, roads=None, hostile=None):
     """Read-only. Share routes, stock and headquarters only inside this snapshot."""
     if not origins or not targets:
         return {}
@@ -80,6 +87,15 @@ def offers(game, state, owner, origins, targets, *, roads=None, hostile=None):
     seats = public_granary.headquarters(game, state)
     wallets = {key: _wallet(game, state, state.cities[key], seats) for key in origins}
     batch = facilities._rule(game, 'trade_batch_grain')
+    stage = state.extension.get(grain_delivery.FIELD,0)
+    if stage:
+        from . import industry
+        pool = industry.pool(state)
+        balances = grain_delivery.snapshot(game,state,pool)
+        for key, wallet in wallets.items():
+            wallet['grain_room'] = balances(state.cities[key])['room']
+        if stage==2:
+            holds, labor = grain_delivery.trade_batch(game,state,pool)
     results = {}
     for partner in friends:
         if partner not in frontier or (owner, partner) in hostile or (partner, owner) in hostile:
@@ -105,6 +121,10 @@ def offers(game, state, owner, origins, targets, *, roads=None, hostile=None):
             # The AI replenishes at most two months of food or three treasures.
             need = needs.get(market.id)
             missing = 2 * need.monthly - market.grain if need else 0
+            if stage:
+                booked = balances(market)
+                missing -= booked['incoming']
+                there['grain_room'] = booked['room']
             there['grain_room'] = min(there['grain_room'], max(0, missing))
             there['treasure_room'] = min(there['treasure_room'], max(0, 3 - treasures.count(state, market.id)))
             if need and need.zero_in is not None:
@@ -119,6 +139,12 @@ def offers(game, state, owner, origins, targets, *, roads=None, hostile=None):
                         continue
                     buyer, seller = (here, there) if direction == 'buy' else (there, here)
                     for resource, rate in rates.items():
+                        if stage==2 and resource=='grain':
+                            routed = grain_delivery.counter(game,state,pool,state.cities[key],market,
+                                direction,there['grain'],there['grain_room'],holds,labor)
+                            if routed:
+                                rows.append(routed)
+                            continue
                         size = batch if resource == 'grain' else 1
                         limit = min(MAX_LOTS[resource], buyer['gold']//rate, seller['gold_room']//rate,
                                     seller[resource]//size, buyer[resource+'_room']//size)
@@ -135,6 +161,10 @@ def settle(game, state, city, target, payload):
     if (type(lots) is not int or lots <= 0 or type(payload['rate']) is not int
             or any(type(payload[key]) is not str for key in ('direction', 'resource', 'partner_city'))):
         raise GameError('交易數量或報價無效。')
+    if state.extension.get(grain_delivery.FIELD)==2 and payload['resource']=='grain':
+        if payload['partner_city'] not in state.cities:
+            raise GameError('交易城池無效。')
+        return grain_delivery.contract(game,state,city,target,payload)
     rows = offers(game, state, city.owner, [city.id], [target]).get(target, ())
     quote = next((row for row in rows if all(payload[k] == row[k] for k in FIELDS - {'batches'})), None)
     if not quote or lots > quote['maximum']:
@@ -165,9 +195,11 @@ def emergency_purchase(ai, owner, shortages):
             or owner in state.extension['pending_succession']
             or any(row['kind'] == 'diplomacy' for row in state.extension['command_books']['factions'][owner]['orders'])):
         return False
+    routed = state.extension.get(grain_delivery.FIELD)==2
+    deadlines = (0, 1, 2, 3) if routed else (0, 1)
     urgent = [key for key, forecast in shortages.items()
-              if forecast.zero_in in (0, 1) and state.cities[key].gold > CASH_FLOOR
-              and grain_market.available(state, key, 'buy') == 0]
+              if forecast.zero_in in deadlines and state.cities[key].gold > CASH_FLOOR
+              and (routed and forecast.zero_in>1 or grain_market.available(state, key, 'buy') == 0)]
     if not urgent:
         return False
     travelling = game._march_ids(state)
@@ -181,14 +213,27 @@ def emergency_purchase(ai, owner, shortages):
             key, rate, size = row['city'], row['rate'], row['size']
             forecast = shortages[key]
             need = getattr(forecast, 'first_missing', None)
-            if need is None:
-                need = sum(gap for turn, gap in forecast.gaps if turn == 1)
+            if routed or need is None:
+                # first_missing describes today's meal only. For early dispatch
+                # buy against the first projected gap, after committed cargo.
+                deadline = max(1, forecast.zero_in) if routed else 1
+                need = sum(gap for turn, gap in forecast.gaps if turn == deadline)
             lots = min(row['maximum'], (state.cities[key].gold-CASH_FLOOR)//rate, (need+size-1)//size)
+            if routed:
+                while lots > 0:
+                    quote = row['shipping'][lots-1]
+                    if (quote['turns'] <= max(1, deadline-1)
+                            and rate*lots+quote['fee'] <= state.cities[key].gold-CASH_FLOOR):
+                        break
+                    lots -= 1
             if lots > 0:
                 order = dict(action='trade', city=key, target=target, envoy=envoys[key],
                              resource='grain', direction='buy', partner_city=row['partner_city'],
                              rate=rate, batches=lots)
-                choices.append(((max(0, need-lots*size), rate, -need, key, target, row['partner_city']), order))
+                if routed:
+                    order['shipping'] = quote
+                cost = rate*lots+quote['fee'] if routed else rate
+                choices.append(((max(0, need-lots*size), cost, -need, key, target, row['partner_city']), order))
     if not choices:
         return False
     order = min(choices, key=lambda item: item[0])[1]

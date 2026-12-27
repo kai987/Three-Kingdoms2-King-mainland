@@ -65,7 +65,8 @@
   const dealKey=q=>[q.direction,q.resource].join('-');
   function tradeSummary(q,lots){
    const amount=q.size*lots,price=q.rate*lots;
-   return `${translate(cityName(q.partner_city))} · ${dealName(q)} ${amount.toLocaleString(locale())} ／ ${price.toLocaleString(locale())} 金`;
+   const freight=q.shipping?root.GameOrderConfirmation.freightText(q,lots,locale()):'';
+   return `${translate(cityName(q.partner_city))} · ${dealName(q)} ${amount.toLocaleString(locale())} ／ ${price.toLocaleString(locale())} 金${freight}`;
   }
   function selection(){
    const current=data(),draft=active.draft;
@@ -78,7 +79,7 @@
    const deals=new Map(offers.map(q=>[dealKey(q),dealName(q)]));
    if(!deals.has(draft.deal))draft.deal=deals.keys().next().value;
    const markets=offers.filter(q=>dealKey(q)===draft.deal).sort((a,b)=>
-    (a.direction==='buy'?a.rate-b.rate:b.rate-a.rate)||b.maximum-a.maximum);
+    (a.direction==='buy'?a.rate+(a.shipping?.[0].fee||0)-b.rate-(b.shipping?.[0].fee||0):b.rate-a.rate)||b.maximum-a.maximum);
    const quote=markets.find(q=>q.partner_city===draft.market)||markets[0];
    draft.market=quote?.partner_city;
    const envoys=[...(city?.envoys||[])].sort((a,b)=>
@@ -107,7 +108,7 @@
     case 'trade':{
      const q=row.quote,batches=Number(draft.lots);
      if(!q||!Number.isSafeInteger(batches)||batches<1||batches>q.maximum)return null;
-     return {...commandData,resource:q.resource,direction:q.direction,partner_city:q.partner_city,rate:q.rate,batches};
+     return {...commandData,resource:q.resource,direction:q.direction,partner_city:q.partner_city,rate:q.rate,batches,...(q.shipping?{shipping:q.shipping[batches-1]}:{})};
     }
     case 'commerce':case 'truce':case 'passage':case 'renounce':return commandData;
     case 'alliance':return {...commandData,duration:bounded(draft.duration,current.max_turns,1)};
@@ -217,8 +218,10 @@
    const note=modern()&&draft.action==='alliance'
     ?text('外交感情須達普通。盟友互不攻擊，部隊可通過同盟領地。',
           '外交感情が普通以上で締結できます。同盟中は互いに攻撃せず、同盟領を通過できます。')
+    :draft.action==='trade'&&getView()?.game?.extension?.grain_delivery===2?
+     text('糧食由買方預付貨款與運費，抵達後賣方收款。寶物即時交割。','兵糧は買い手が代金と運賃を前払いし、到着後に売り手が代金を受け取ります。宝は即時決済です。')
     :text(...action.note);
-   const feedback=active.receipt?text('成交　','成立　')+tradeSummary(active.receipt,active.receipt.batches):active.result==='sent'?text('使節已出發，抵達後結算親善。','使者を派遣しました。到着後に親善を処理します。'):
+   const feedback=active.receipt?(active.receipt.shipping?text('已發運　','発送済み　'):text('成交　','成立　'))+tradeSummary(active.receipt,active.receipt.batches):active.result==='sent'?text('使節已出發，抵達後結算親善。','使者を派遣しました。到着後に親善を処理します。'):
     active.result==='done'?text('外交指令已執行。詳情請查看戰報。','外交指令を実行しました。詳しい結果は報告を確認してください。'):
     active.result==='blocked'?text('外交指令未執行。','外交指令は実行されませんでした。'):'';
    const body=`<section data-diplomacy-dialog data-l10n-native="${locale()}">

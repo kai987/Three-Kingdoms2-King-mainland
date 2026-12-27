@@ -492,6 +492,11 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     candidate = granary and strategic_granary.candidate(state)
     winter_reserves=winter_strategy.planned_reserves(game,state,owner)
     shipments, due = defaultdict(lambda: defaultdict(int)), defaultdict(int)
+    if 'grain_delivery' in state.extension:
+        from . import grain_delivery
+        grain_delivery.forecast(game, state, owner, shipments)
+        for key, timeline in shipments.items():
+            due[key] += sum(timeline.values())
     uncertain = defaultdict(lambda: defaultdict(int)) if granary or coordinated else None
     conditional, convoy_rows = defaultdict(lambda: defaultdict(int)), defaultdict(list)
     book = pending(state, owner, granary=granary, except_id=except_order)

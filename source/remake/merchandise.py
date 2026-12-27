@@ -5,7 +5,7 @@ from functools import lru_cache
 from math import ceil
 
 from . import (agriculture as ag, cattle_freight, cattle_routes as roads, command_books,
-               dynamic_diplomacy, industry as ind, mining, workforce, strategy)
+               dynamic_diplomacy, grain_delivery, industry as ind, mining, public_granary, workforce, strategy)
 from .industry import require, natural, stock, change, note, PRICE
 
 PAYMENT = ('grain','silk','brocade','salt','iron','timber','spice') + mining.BARTER
@@ -214,7 +214,11 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
         slots = max(1,p['towns'][buyer.id]['yard'])
         if n!=1 or occupied.get(buyer.id,0)>=slots:
             return []
-    if available(p,seller,good)<n or space(p,buyer,good,holds)<n:
+    ledger = grain_delivery.snapshot(game,state,p) if grain_delivery.FIELD in state.extension else None
+    if ledger and good == 'grain':
+        if ledger(seller)['lots'] < n or ledger(buyer)['room'] < n * grain_delivery.SIZE:
+            return []
+    elif available(p,seller,good)<n or space(p,buyer,good,holds)<n:
         return []
     net = roads.network(game,state,buyer.owner)
     local = buyer.owner==seller.owner
@@ -248,6 +252,8 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
                 continue
             worth = rate(p,seller,g)
             limit = min(value*n//worth,quota(p,buyer,seller.owner,g),space(p,seller,g,holds),3)
+            if ledger and g=='grain' and limit:
+                limit = min(limit, ledger(buyer)['lots'], ledger(seller)['room']//grain_delivery.SIZE)
             if not limit:
                 continue
             back = paths(game,state,seller.owner,buyer.id,seller.id,g,limit,back=True)
@@ -267,6 +273,9 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
             result.append(dict(source=seller.id,buyer=buyer.owner,seller=seller.owner,target=buyer.id,
                 good=good,unit=value,amount=n,payment=token,units=units,cash=amount,
                 days=days,fee=fee,cargo=cargo))
+            if ledger:
+                result[-1]['turns'] = grain_delivery.remaining_turns(
+                    game, state, cargo, buyer.owner, seller.owner, True)
     return result
 
 
@@ -339,12 +348,13 @@ def remove(p,source,g,n):
         change(p['towns'][source.id],g,-n)
 
 
-def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,freight_grant=0):
+def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,freight_grant=0,
+             diplomatic_batch=None):
     seller,buyer = (state.cities[bid[k]] for k in ('source','target'))
     require(type(escort) is bool and (not escort or p['stage']>=7))
     row = p['towns'][buyer.id]
     if p['stage'] >= 8:
-        batch = routine_batch or workforce.index(state, p)
+        batch = diplomatic_batch or routine_batch or workforce.index(state, p)
         for leg in bid['cargo']:
             workforce.require(state, p, leg['from'], workforce.shipment(leg['amount']), batch)
     surcharge = 5 if escort else 0
@@ -359,7 +369,11 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,fre
                 and seller.owner == buyer.owner and type(freight_grant) is int
                 and 0 < freight_grant <= due <= bid['fee'] + surcharge and seller.gold >= freight_grant)
     require(buyer.gold>=due-freight_grant,'到岸資金不足。')
-    if routine_batch is None:
+    if diplomatic_batch is not None:
+        # diplomacy.execute owns the single book and the envoy action.
+        require(state.extension.get(grain_delivery.FIELD)==2 and bid['good']=='grain'
+                and routine_batch is None and not (aid or escort or freight_grant) and len(bid['cargo'])==1)
+    elif routine_batch is None:
         command_books.spend(state,seller if sale else buyer,'strategy')
     else:
         require(state.extension.get('fiscal_balance') in (3, 4) and bid['good']=='grain'
@@ -380,6 +394,8 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,fre
     order = dict(id=p['next'],start=state.turn,buyer=buyer.owner,seller=seller.owner,source=seller.id,
                  target=buyer.id,cash=bid['cash'],cargo=cargo,escort=escort,wait=0,reason='',returning=False)
     p['next']+=1
+    if grain_delivery.FIELD in state.extension:
+        order['freightGrant'] = freight_grant
     p['orders'].append(order)
     note(state,p,buyer.owner,buyer.id,'shipped',bid['good'],bid['amount'])
 
@@ -471,13 +487,17 @@ def patrolled(game,state,owner,route):
     return (owner,route) in memo['patrols']
 
 
-def put(state,p,owner,key,g,n):
+def put(state,p,owner,key,g,n,*,room=None):
     city = state.cities[key]
     if city.owner!=owner:
         name = owner+'|'+key+'|'+g
         ind.count(p,'unclaimed',name,n)
     elif g=='grain':
-        added = min(n,(100000000-city.grain)//100)
+        if grain_delivery.FIELD in state.extension:
+            require(room is not None)
+            added = min(n,room(city)//grain_delivery.SIZE)
+        else:
+            added = min(n,(100000000-city.grain)//100)
         city.grain+=100*added
         if n>added:
             ind.count(p,'unclaimed',owner+'|'+key+'|grain',n-added)
@@ -485,16 +505,21 @@ def put(state,p,owner,key,g,n):
         change(p['towns'][key],g,n)
 
 
-def finish(state,p,r):
+def finish(state,p,r,*,room=None):
     back = r['returning']
     cash = r['cash']
     for i,item in enumerate(r['cargo']):
         recipient = r['buyer'] if (i==0)!=back else r['seller']
-        put(state,p,recipient,item['from' if back else 'to'],item['good'],item['amount'])
+        put(state,p,recipient,item['from' if back else 'to'],item['good'],item['amount'],room=room)
         if back:
             cash+=item['fee']-item['paid']
     if back:
-        cattle_freight._credit(state,r['buyer'],r['target'],cash)
+        # The receiving city funds the nonrefundable escort first. Return
+        # unspent mileage to the contributing treasury up to its actual share.
+        share = min(cash, r.get('freightGrant', 0))
+        if share:
+            cattle_freight._credit(state,r['seller'],r['source'],share)
+        cattle_freight._credit(state,r['buyer'],r['target'],cash-share)
     elif r['seller']!=r['buyer']:
         cattle_freight._credit(state,r['seller'],r['source'],cash)
         if 'city_revenue' in state.extension:
@@ -514,6 +539,13 @@ def finish(state,p,r):
 
 
 def advance(game,state,p):
+    # This runs inside industry.tick's once-per-turn guard. Resolve in order,
+    # reading physical room again after each successful unload.
+    room = None
+    if grain_delivery.FIELD in state.extension and (p['unclaimed'] or p['orders']):
+        seats = public_granary.headquarters(game,state)
+        def room(city):
+            return public_granary.room(game,state,city,seats)
     if p['unclaimed']:
         holds=ind.incoming(p)
         for name,count in list(p['unclaimed'].items()):
@@ -521,9 +553,10 @@ def advance(game,state,p):
             city=state.cities[key]
             if city.owner!=owner:
                 continue
-            n=min(count,space(p,city,g,holds))
+            slots = room(city)//grain_delivery.SIZE if room and g=='grain' else space(p,city,g,holds)
+            n=min(count,slots)
             if n>0:
-                put(state,p,owner,key,g,n)
+                put(state,p,owner,key,g,n,room=room)
                 p['unclaimed'][name]-=n
                 if not p['unclaimed'][name]:
                     del p['unclaimed'][name]
@@ -542,16 +575,26 @@ def advance(game,state,p):
                 for i,item in enumerate(r['cargo']):
                     stop = move(game,state,p,r,i,item)
                     reason = reason or stop
+            arrived = not reason and all(a['step']==len(a['legs']) for a in r['cargo'])
+            if room and arrived and not r['returning']:
+                # Atomic barter. Do not credit either side or pay the supplier
+                # until both halves can be received. Returns use unclaimed.
+                if any(a['good']=='grain' and room(state.cities[a['to']])<a['amount']*grain_delivery.SIZE
+                       for a in r['cargo']):
+                    reason='warehouse'
             if reason:
                 r.update(wait=r['wait']+1,reason=reason)
                 if r['wait']>=2 and not r['returning'] and r['buyer']!=state.player:
                     turn_back(game,state,r)
             else:
                 r.update(wait=0,reason='')
-                if all(a['step']==len(a['legs']) for a in r['cargo']):
+                if arrived:
                     done.append(r)
+                    if room:
+                        finish(state,p,r,room=room)
     if done:
-        for r in done:
-            finish(state,p,r)
+        if not room:
+            for r in done:
+                finish(state,p,r)
         ids = {r['id'] for r in done}
         p['orders'] = [r for r in p['orders'] if r['id'] not in ids]

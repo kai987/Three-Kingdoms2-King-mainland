@@ -32,9 +32,15 @@
     const when = halted ? t('受阻或待命','通行止め・待機') : team ? team.eta?.join('/') || t('抵達日未定','到着未定') : t('約 ','約 ')+days+t(' 行軍日',' 行軍日');
     return '<li><b>'+escape(what)+'</b> · '+escape(when)+'<small>'+escape(path)+'</small></li>';
    });
+   for(const shipment of front.consignments||[]){
+    const state=shipment.waiting?t('待運','待機'):t('在途','輸送中');
+    rows.push('<li><b>'+t('商隊','商隊')+' #'+shipment.number+' · '+shipment.amount+
+     t(' 糧',' 兵糧')+'</b> · '+state+'<small>'+escape(city(shipment.from))+' → '+escape(city(front.id))+'</small></li>');
+   }
    const border = m.rivals.map(id=>city(id)+' '+faction(report.get(id)?.owner)).join('、');
    return '<div class="strategy-stats">'+stat(t('駐軍','駐屯兵'),m.active)+stat(t('現糧','備蓄'),front.stock)+
-    stat(t('可撐日數','備蓄日数'),front.days)+stat(t('在途糧','輸送中'),front.inbound)+'</div>'+
+    stat(t('可撐日數','備蓄日数'),front.days)+stat(t('在途糧','輸送中'),front.inbound)+
+    (front.commercial?stat(t('其中商隊','うち商隊'),front.commercial)+stat(t('商隊待運','商隊待機'),front.held):'')+'</div>'+
     (border?'<p>'+t('鄰境威脅','隣接脅威')+' · '+escape(border)+'</p>':'')+
     '<p>'+t('現糧不含在途糧。僅列已知軍情，行軍日不含等候。','備蓄は輸送中の糧を除く。既知の軍情のみ。行軍日は待機を除く。')+'</p>'+
     (front.crop?'<p>'+t('減產','減収')+' '+escape(front.crop)+'%</p>':'')+
@@ -936,7 +942,7 @@
  function ledgerOrders(ctx){
   const {game,t,city}=ctx,p=prod(ctx);
   const mine=o=>[o.buyer,o.seller].includes(game.player);
-  const reasons={...delays,ownership:['發貨或收貨城易主','発送都市・受取都市の陥落'],guard:['待集結護送','護送待ち']};
+  const reasons={...delays,warehouse:['倉滿，等待卸糧','満倉のため荷下ろし待ち'],ownership:['發貨或收貨城易主','発送都市・受取都市の陥落'],guard:['待集結護送','護送待ち']};
   const line=o=>escape(city(o.source))+' → '+escape(city(o.target));
   const held=Object.entries(p.unclaimed).filter(([k])=>k.startsWith(game.player+'|')).map(([k,n])=>{
    const [,home,g]=k.split('|');
@@ -1011,7 +1017,7 @@
     content+='<fieldset><legend>'+t('保鮮與食鹽','加工と塩')+' · '+name(r.method)+'</legend><p>'+
      t('每旬處理上限 200 份。乾製留六成，存 3 旬。鹽漬留八成，存 9 旬，每百份耗鹽 1 批。','毎旬200食まで。干物は6割・3旬、塩蔵は8割・9旬、原料100食ごとに塩1組。')+
      '</p><p>'+t('庫鹽 ','塩の在庫 ')+a.salt+t('　累耗 ','　累計消費 ')+r.salt+'</p>'+
-     select('foodMethod',['none','dry','brine'].map(k=>[k,name(k)]),r.method)+button('food_method',t('設定工藝','加工法を指定'))+
+     field(t('加工方式','加工法'),select('foodMethod',['none','dry','brine'].map(k=>[k,name(k)]),r.method))+button('food_method',t('設定工藝','加工法を指定'))+
      (prod(ctx).towns[id].auto&&f.stage===3?'<p>'+t('現由經營委任管理，手動前請在生產頁解除。','経営委任中。手動設定の前に生産で解除してください。')+'</p>':'')+
      '<details><summary>'+t('逐批效期','保存期限')+'</summary>'+(stockLines||'—')+'</details></fieldset>'+
      '<fieldset><legend>'+t('肉畜存欄','飼育頭数')+'</legend><p>'+t('存欄 ','総数 ')+r.herd+t('　種畜 ','　種畜 ')+r.protected+
@@ -1049,20 +1055,20 @@
    const aid=['pack','woodox','horsecart'].filter(g=>r.stock[g]);
    return '<h3>'+escape(city(id))+' · '+t('實物商路','現物取引')+'　'+label(t,p.policy[game.player]||'gold')+'</h3>'+
     officeSummary(t,r)+'<p>'+t('出售限有需求的鄰城。','売却先は需要のある隣接都市。')+(p.stage>=7?t('護送可免聯運集結延誤。','護送で乗継経路の出発待ちを省略。'):'')+'</p><fieldset class="commerce-quote"><legend>'+t('選貨與比價','品目・見積')+'</legend>'+
-    select('direction',[['buy',t('採購／調撥','購入・移送')],['sell',t('向外出售','他勢力へ売却')]])+
-    select('good',game.extension.food?.stage>=2?opts.concat(foodGoods.map(k=>[k,label(t,k)])):opts)+select('qty',[1,2,3].map(n=>[n,n+t(' 批',' 組')]))+
-    select('sort',[['cheap',t('最低到岸價','総額順')],['fast',t('最早到貨','到着順')]])+
+    field(t('交易方向','取引方向'),select('direction',[['buy',t('採購／調撥','購入・移送')],['sell',t('向外出售','他勢力へ売却')]]))+
+    field(t('貨物','品目'),select('good',game.extension.food?.stage>=2?opts.concat(foodGoods.map(k=>[k,label(t,k)])):opts))+field(t('數量','数量'),select('qty',[1,2,3].map(n=>[n,n+t(' 批',' 組')])))+
+    field(t('排序','並び順'),select('sort',[['cheap',t('最低到岸價','総額順')],['fast',t('最早到貨','到着順')]]))+
     '<p data-balance></p><button type="button" data-inquire>'+t('查詢商路','見積を取得')+'</button><div data-bids></div>'+
     (p.stage>=7?'<label data-escort><input type="checkbox" name="escort">'+t('護送 · 5 金，聯運免等候一旬','護送・5金、複数区間の待機1旬を省略')+'</label>':'')+
-    (aid.length?select('aid',[['',t('不用器具','器具なし')],...aid.map(k=>[k,label(t,k)+t(' · 陸運費減三分之一，最多 10 金','・陸路運賃を最大10金軽減')])]):'')+
+    (aid.length?field(t('器具','輸送用具'),select('aid',[['',t('不用器具','器具なし')],...aid.map(k=>[k,label(t,k)+t(' · 陸運費減三分之一，最多 10 金','・陸路運賃を最大10金軽減')])])):'')+
     button('shipOrder',t('確認訂單','発注確定'))+'</fieldset>'+
     '<details class="commerce-policy"><summary>'+t('自留與出口限制','留保・輸出制限')+'</summary>'+
     '<p>'+t('上限為 0 即禁售。船體須先修復、卸編入庫。','上限0で禁輸。船は修理・編成解除後に売却。')+'</p>'+
-    select('product',opts)+field(t('最低自留','留保数'),number('reserve',0,12))+field(t('每月外售上限','月間上限'),number('limit',0,12))+
+    field(t('出口貨物','輸出品'),select('product',opts))+field(t('最低自留','留保数'),number('reserve',0,12))+field(t('每月外售上限','月間上限'),number('limit',0,12))+
     field(t('每批最低估算毛利','最低見込み粗利'),number('profit',0,200))+
-    select('partner',[['',t('所有可通商勢力','交易可能な全勢力')],...regions.map(k=>[k,ctx.faction(k)])])+button('policy',t('設定出口','輸出設定'))+'</details>'+
-    ledgerOrders(ctx)+(local.length?'<details><summary>'+t('遷戶','移住')+'</summary>'+select('move',local.map(([k])=>[k,city(k)]))+
-    select('amount',[100,500,1000].map(n=>[n,n+t(' 人',' 人')]))+button('migrate',t('遷戶','移住'))+'</details>':'');
+    field(t('交易對象','取引先'),select('partner',[['',t('所有可通商勢力','交易可能な全勢力')],...regions.map(k=>[k,ctx.faction(k)])]))+button('policy',t('設定出口','輸出設定'))+'</details>'+
+    ledgerOrders(ctx)+(local.length?'<details><summary>'+t('遷戶','移住')+'</summary>'+field(t('遷入城','移住先'),select('move',local.map(([k])=>[k,city(k)])))+
+    field(t('遷戶人數','移住人数'),select('amount',[100,500,1000].map(n=>[n,n+t(' 人',' 人')])))+button('migrate',t('遷戶','移住'))+'</details>':'');
   },
   bind(ctx,host){
    const {t,id,game,catalog,city}=ctx,p=prod(ctx),r=p.towns[id],v=catalog.council.industry.cities[id];
@@ -1071,6 +1077,8 @@
    const inquiry=host.querySelector('[data-inquire]');
    let requestId=0;
    function balance(){
+    if(get('escort'))get('escort').checked=false;
+    if(get('aid'))get('aid').value='';
     ++requestId;host.chosen=null;submit.disabled=true;inquiry.disabled=false;list.textContent='';
     const g=value('good'),sell=value('direction')==='sell';
     if(foodGoods.includes(g)){
@@ -1078,14 +1086,30 @@
      const n=g==='livestock'?Math.floor((f.herd-f.protected)/5):Math.floor(f.lots.filter(q=>q.method!=='fresh'&&q.kind===(g==='dried_meat'?'meat':'fish')).reduce((a,q)=>a+q.n,0)/50);
      host.querySelector('[data-balance]').textContent=t('現有 ','在庫 ')+n+t(' 批 · 僅報到貨時仍有效的貨物。斷路三旬或易主會失貨，退貨款，運費不退。','組・到着時に有効な品のみ。3旬の遮断・陥落で喪失、代金のみ返却。');
      if(get('escort'))get('escort').parentElement.hidden=true;
-     if(get('aid'))get('aid').hidden=true;
+     if(get('aid'))get('aid').parentElement.hidden=true;
      return;
     }
-    const pending=p.orders.flatMap(o=>o.cargo).filter(a=>a.to===id&&a.good===g).reduce((n,a)=>n+a.amount,0);
-    host.querySelector('[data-balance]').textContent=t('現有 ','在庫 ')+(g==='grain'?Math.floor(game.cities[id].grain/100):(r.stock[g]||0))+
-      t(' · 自留 ',' · 留保 ')+v.policy[g].reserve+t(' · 在途 ',' · 輸送中 ')+pending+t(' · 本月可外售額 ',' · 今月の輸出枠 ')+Math.max(0,v.policy[g].limit-(r.used[g]||0));
+    if(g==='grain'&&v.grainLedger){
+     const l=v.grainLedger,fmt=n=>n.toLocaleString('en-US');
+     const quota=Math.max(0,v.policy[g].limit-(r.used[g]||0));
+     const rows=[
+      [t('實存／倉容','在庫／容量'),fmt(game.cities[id].grain)+'／'+fmt(l.capacity)],
+      [t('可動用','使用可'),fmt(l.free)],[t('戰略封存','戦略備蓄'),fmt(l.strategic)],
+      [t('已承諾','引当済'),fmt(l.committed)],[t('在途','輸送中'),fmt(l.incoming)],
+      [t('其中商隊待運','うち商隊待機'),fmt(l.held)],[t('退回待領','返送受取待ち'),fmt(l.waiting)],
+      [t('可再收','受取余力'),fmt(l.room)],[t('可調撥批數','移送可能数'),fmt(l.lots)],
+      [t('自留／剩餘出口批額','留保／残り輸出枠'),v.policy[g].reserve+'／'+quota]
+     ];
+     host.querySelector('[data-balance]').innerHTML=rows.map(([k,n])=>
+      '<span class="grain-amount"><span>'+k+'</span><b>'+n+'</b></span>').join('')+
+      '<small>'+t('每批含糧 100。待運計入在途，抵達才入倉。','1組は兵糧100。待機中も輸送中に含み、到着時に入庫します。')+'</small>';
+    }else{
+     const pending=p.orders.filter(o=>!o.returning).flatMap(o=>o.cargo).filter(a=>a.to===id&&a.good===g).reduce((n,a)=>n+a.amount,0);
+     host.querySelector('[data-balance]').textContent=t('現有 ','在庫 ')+(g==='grain'?Math.floor(game.cities[id].grain/100):(r.stock[g]||0))+
+       t(' · 自留 ',' · 留保 ')+v.policy[g].reserve+t(' · 在途 ',' · 輸送中 ')+pending+t(' · 本月可外售額 ',' · 今月の輸出枠 ')+Math.max(0,v.policy[g].limit-(r.used[g]||0));
+    }
     if(get('escort'))get('escort').parentElement.hidden=true;
-    if(get('aid'))get('aid').hidden=sell;
+    if(get('aid'))get('aid').parentElement.hidden=sell;
    }
    function limits(){
     const row=v.policy[value('product')];
@@ -1109,10 +1133,10 @@
      }
      if(!bids.length){list.textContent=t('暫無報價。售貨限鄰城有需求者。請核對庫存、自留與禁售、外交、通行和港口。','見積なし。売却先は需要のある隣接都市のみ。在庫・禁輸・外交・経路・港を確認してください。');return}
      const cost=b=>b.fee+b.unit*b.amount;
-     if(value('sort')==='fast')bids.sort((a,b)=>a.days-b.days||cost(a)-cost(b));
+     if(value('sort')==='fast')bids.sort((a,b)=>(a.turns??Math.ceil(a.days/10))-(b.turns??Math.ceil(b.days/10))||a.days-b.days||cost(a)-cost(b));
      else bids.sort((a,b)=>cost(a)-cost(b)||a.days-b.days);
-     list.innerHTML=select('bid',bids.map((b,i)=>[i,city(sell?b.target:b.source)+' · '+(b.payment?label(t,b.payment)+' × '+b.units+' ＋ ':'')+
-      (sell?b.cash:b.cash+b.fee)+' 金 · '+b.days+t(' 日',' 日')]))+'<p data-terms></p>';
+     list.innerHTML=field(t('報價','見積'),select('bid',bids.map((b,i)=>[i,city(sell?b.target:b.source)+' · '+(b.payment?label(t,b.payment)+' × '+b.units+' ＋ ':'')+
+      (sell?b.cash:b.cash+b.fee)+' 金 · '+b.days+t(' 日',' 日')])))+'<p data-terms></p>';
      const update=()=>{
       if(token!==requestId)return;
       const b=bids[+value('bid')];
@@ -1125,10 +1149,12 @@
       const pay=b.payment?label(t,b.payment)+' × '+b.units+' ＋ ':'';
       const lines=b.cargo.map(a=>label(t,a.good)+' × '+a.amount+'　'+city(a.from)+a.legs.map(e=>' → '+city(e.city)+
        ' ('+t(...{land:['陸','陸'],river:['河','河'],sea:['海','海']}[e.mode])+' '+e.until+t('日','日')+')').join('')+(a.market?t(' · 互市',' · 互市'):''));
-      const turns=Math.max(...b.cargo.map(a=>Math.ceil(a.days/10)+(!perishable&&p.stage>=7&&!escort&&a.legs.length>1?1:0)));
+      const turns=!escort&&b.turns?b.turns:Math.max(...b.cargo.map(a=>Math.ceil(a.days/10)+(!perishable&&p.stage>=7&&!escort&&a.legs.length>1?1:0)));
       if(b.source==='jinlin'&&b.payment==='silver'){
        lines.push(t('金鄰稱銀 · 銀錠 ','金隣の秤量銀・銀塊 ')+b.units+t(' 批，折合 ',' 組、換算 ')+(b.unit*b.amount-b.cash)+' 金');
       }
+      if(b.turns&&b.good==='grain'&&!sell&&!b.payment)
+       lines.push(root.GameOrderConfirmation.landedPrice(bill,b.amount,root.GameI18n.locale));
       lines.push(t('預計交割 · 約 ','引渡見込・約 ')+turns+t(' 旬',' 旬'));
       const blocked=aid&&!b.cargo[0].legs.some(e=>e.mode==='land');
       list.querySelector('[data-terms]').textContent=lines.join('\n')+'\n'+(sell?t('售貨收入 ','受取額 ')+b.cash+' 金':
@@ -1176,6 +1202,7 @@
    const report=fronts(root.GameMapGrain.prepare({game,catalog,active}),army);
    const owned=game.cities[id].owner===game.player;
    const ctx={...api,t,id,game,catalog:{...catalog,council:army.council},owned,report,front:report.get(id),options,button,escape};
+   const quoteDraft=new Map();
    function render(key) {
     if(!fresh())return;
     const stage=prod(ctx)?.stage||0;
@@ -1186,7 +1213,17 @@
     host.dataset.l10nNative=root.GameI18n.locale;
     host.innerHTML='<nav>'+pages.map(k=>'<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+t(...panels[k].title)+'</button>').join('')+
      '</nav><section>'+panels[tab].render(ctx)+ledger(ctx)+'</section>';
-    host.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>render(el.dataset.tab));
+    // Preserve intent within this dialog, never reuse an old quote or an escort charge.
+    const choices='.commerce-quote select:not([name=bid]):not([name=aid])';
+    if(tab==='exchange')host.querySelectorAll(choices).forEach(x=>{
+     if(quoteDraft.has(x.name))x.value=quoteDraft.get(x.name);
+    });
+    host.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{
+     if(el.dataset.tab===tab)return;
+     if(tab==='exchange')host.querySelectorAll(choices).forEach(x=>quoteDraft.set(x.name,x.value));
+     render(el.dataset.tab);
+     host.querySelector('[data-tab="'+tab+'"]')?.focus({preventScroll:true});
+    });
     host.querySelectorAll('[data-order]').forEach(el=>el.onclick=async()=>{
      if (!fresh()||!owned) return;
      const key=el.dataset.order;

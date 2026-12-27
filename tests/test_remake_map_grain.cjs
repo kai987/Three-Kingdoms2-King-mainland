@@ -119,3 +119,22 @@ console.log('Map 2.3: days, bills, neutral and missing cities, crop carry, convo
  grain.paint({stage,game,escape:String,position:()=>[10,10]},report,'stock',{});
  assert.doesNotMatch(layer.innerHTML,/data-farm/);
 }
+
+// The same grain can be the purchased commodity or the consideration for a swap.
+{
+ const leg={to:'c0',good:'grain',amount:1},shipment={seller:'wu',buyer:'wei',cargo:[leg]};
+ const team={owner:'wei',target:'c0',cargo:{grain:100}};
+ const incoming=(orders,convoys=[],player='wei',arm=1)=>grain.prepare({
+   active:[{id:'c0'}],catalog:{logistics:{convoys}},
+   game:{player,cities,extension:{grain_delivery:arm,strategy_council:{industry:{orders}}}}
+ }).rows[0];
+ assert.equal(incoming([shipment]).inbound,100);
+ assert.equal(incoming([shipment],[team]).inbound,200);
+ assert.equal(incoming([shipment],[team],'wei',0).inbound,100);
+ assert.equal(incoming([shipment],[],'wu').inbound,0);
+ assert.equal(incoming([shipment],[],'observer').inbound,100);
+ assert.equal(incoming([{...shipment,returning:true}]).inbound,0);
+ assert.equal(incoming([{...shipment,buyer:'wu'}]).inbound,0);
+ const barter=incoming([{buyer:'wu',seller:'wei',cargo:[{good:'tools'},leg],reason:'warehouse'}]);
+ assert.deepEqual([barter.inbound,barter.commercial,barter.held],[100,100,100]);
+}

@@ -76,3 +76,19 @@ function fixture(){
  h.ui.dispose();assert.equal(h.listeners.size,0);
  console.log('command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+{
+ const h=fixture(),shipping={fee:31,days:179,turns:19,route:['road']};
+ const offer={resource:'grain',city:'chengdu',partner_city:'shan',direction:'buy',rate:10,
+  size:100,maximum:1,shipping:[shipping]};
+ h.view.catalog.command_books.costs.diplomacy=1;
+ h.view.catalog.diplomacy={targets:[{id:'realm_shan',trade:[offer]}]};
+ const order={...offer,shipping,action:'trade',target:'realm_shan',batches:1};
+ for(const locale of ['zh-Hant','ja']){
+  const text=confirmation.quote(h.view,'diplomacy',order,{books,locale}).action;
+  assert.match(text,/100.*10 金.*31 金.*41 金.*179.*19/);
+  for(const change of [{fee:0},{turns:1},{route:['changed']}]){
+   assert.throws(()=>confirmation.quote(h.view,'diplomacy',{...order,shipping:{...shipping,...change}},{books,locale}));
+  }
+ }
+}

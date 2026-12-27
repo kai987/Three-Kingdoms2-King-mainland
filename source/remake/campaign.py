@@ -855,6 +855,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if 'fiscal_balance' in payload:
                         from . import fiscal
                         fiscal.enable(candidate,payload[fiscal.FIELD])
+                    if 'grain_delivery' in payload:
+                        from . import grain_delivery
+                        grain_delivery.configure(candidate, payload[grain_delivery.FIELD])
                     if campaign_id is not None:
                         candidate.extension['campaign_id'] = campaign_id
                 elif kind == 'observer_control' and self.state is not None:

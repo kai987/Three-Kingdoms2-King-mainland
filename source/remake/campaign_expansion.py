@@ -1503,6 +1503,11 @@ class ExpandedCampaign:
             fields.add(fiscal.FIELD)
             if not fiscal.compatible(state, x[fiscal.FIELD]):
                 raise ValueError('Invalid fiscal balance rules')
+        if 'grain_delivery' in x:
+            from . import grain_delivery
+            fields.add(grain_delivery.FIELD)
+            if not grain_delivery.compatible(state, x[grain_delivery.FIELD]):
+                raise ValueError('Invalid grain delivery rules')
         if 'food' in x:
             from . import food
             fields.add(food.FIELD)

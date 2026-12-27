@@ -20,6 +20,19 @@
  });
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const choose=(locale,tc,ja)=>locale==='ja'?ja:tc;
+ function landedPrice(gold,lots,locale){
+  const value=(gold/lots).toLocaleString('en-US',{maximumFractionDigits:2});
+  return choose(locale,'每百糧到岸價 ','兵糧100あたりの着値 ')+value+' 金';
+ }
+ function freightText(q,lots,locale){
+  const leg=q.shipping?.[lots-1],price=q.rate*lots;
+  if(!leg)return '';
+  const text=(zh,ja)=>choose(locale,zh,ja);
+  return ' · '+text('買方運費 ','買い手の運賃 ')+leg.fee+' 金'+
+   (q.direction==='buy'?' · 合計 '+(price+leg.fee)+' 金'+
+    (lots>1?' · '+landedPrice(price+leg.fee,lots,locale):''):'')+
+   ' · '+leg.days+text(' 日，預計 ',' 日、約 ')+leg.turns+text(' 旬到貨交割',' 旬で引渡し');
+ }
  function quote(view,kind,payload={},options={}){
   const amount=options.books?.cost(view,kind,payload);
   if(amount===null||amount===undefined){
@@ -72,6 +85,7 @@
     action=choose(locale,'商隊 · ','商隊・')+q.amount+choose(locale,' 批 · ',' 組・')+
       ((payload.op==='sell'||payload.direction==='sell')?choose(locale,'收取 ','受取 ')+q.cash:choose(locale,'實付 ','支払 ')+cost)+' 金'+
       (q.units?' ＋ '+q.units+choose(locale,' 批實物',' 組の現物'):'')+' · '+q.days+' 日';
+    if(q.turns)action+=' · '+(payload.escort?Math.ceil(q.days/10):q.turns)+choose(locale,' 旬到貨交割',' 旬で引渡し');
    }else action=choose(locale,'生產與軍需','生産と軍需');
   }
   if(kind==='strategy'&&payload.action==='marry'){
@@ -103,10 +117,14 @@
    const quote=partner?.trade?.find(q=>q.city===id&&q.partner_city===payload.partner_city&&
     q.resource===payload.resource&&q.direction===payload.direction&&q.rate===payload.rate);
    if(!quote||!Number.isSafeInteger(payload.batches)||payload.batches<1||payload.batches>quote.maximum)throw Error(choose(locale,'報價已變更，請重新確認。','提示価格が変わりました。再度確認してください。'));
+   const leg=quote.shipping?.[payload.batches-1];
+   if(leg&&(!payload.shipping||['fee','turns','days'].some(k=>leg[k]!==payload.shipping[k])||
+      JSON.stringify(leg.route)!==JSON.stringify(payload.shipping.route)))
+    throw Error(choose(locale,'運費或路線已變更，請重新查價。','運賃か経路が変わりました。再度見積もってください。'));
    const market=options.cityName?.(quote.partner_city)||quote.partner_city;
    const side=quote.direction==='buy'?choose(locale,'買入','購入'):choose(locale,'賣出','売却');
    const item=quote.resource==='grain'?'兵糧':choose(locale,'寶物','宝');
-   action=`${options.translate?.(market,locale)||market} · ${side}${item} ${quote.size*payload.batches} ／ ${quote.rate*payload.batches} 金`;
+   action=`${options.translate?.(market,locale)||market} · ${side}${item} ${quote.size*payload.batches} ／ ${quote.rate*payload.batches} 金`+freightText(quote,payload.batches,locale);
   }
   if(kind==='allocate'&&Array.isArray(payload.allocations)){
    allocation_count=payload.allocations.length;
@@ -158,7 +176,7 @@
   }
   return{ask,cancel:()=>finish(false),get pending(){return!!pending;},dispose(){finish(false);disposed=true;dialog?.removeEventListener('cancel',cancel);dialog?.removeEventListener('close',closed);doc?.removeEventListener('visibilitychange',hidden);}};
  }
- const api=Object.freeze({ACTIONS,quote,create});
+ const api=Object.freeze({ACTIONS,quote,create,freightText,landedPrice});
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameOrderConfirmation=api;
 })(typeof window==='object'?window:globalThis);

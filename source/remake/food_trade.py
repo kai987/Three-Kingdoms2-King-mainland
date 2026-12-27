@@ -31,8 +31,14 @@ def offers(game,state,key,good,count,direction,*,automatic=False):
     # One directed search per receiving city, reused for every matching source.
     available_hands = {}
     with agriculture.reading_duty(game,state):
+        adjacent = None
+        if sale and 'grain_delivery' in state.extension:
+            net = roads.network(game, state, home.owner)
+            adjacent = {e.target for e in net.edges.values() if e.source == key}
         for dest,other in state.cities.items():
             if key==dest or other.owner=='neutral':
+                continue
+            if adjacent is not None and (other.owner == home.owner or dest not in adjacent):
                 continue
             a,b = (home,other) if sale else (other,home)
             r = pool['cities'][a.id]

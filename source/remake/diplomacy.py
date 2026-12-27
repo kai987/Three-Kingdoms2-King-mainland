@@ -619,6 +619,8 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
     if type(action) is not str:
         raise GameError('外交指令參數無效。')
     fields = friendly_trade.FIELDS if action == 'trade' else PARAMETERS.get(action)
+    if action=='trade' and payload.get('resource')=='grain' and state.extension.get('grain_delivery')==2:
+        fields = fields | {'shipping'}
     if fields is None or set(payload) != {'action','city','envoy','target'} | fields:
         raise GameError('外交指令參數無效。')
     city_id, target = payload['city'], payload['target']
