@@ -164,7 +164,7 @@ class Mines(unittest.TestCase):
         with patch.object(ind, 'incoming', wraps=ind.incoming) as scan:
             mining.extract(self.s, self.p)
             self.assertEqual(scan.call_count, 1)
-        self.assertEqual(sum(sum(t['produced'].values()) for t in self.p['towns'].values()), 58)
+        self.assertEqual(sum(sum(t['produced'].values()) for t in self.p['towns'].values()), 63)
         self.assertEqual({g for t in self.p['towns'].values() for g in t['produced']}, mining.COST.keys())
         for item in mining.view(self.s):
             self.assertEqual(item['remaining'], None if item['kind']=='sea_salt' else item['capacity']-1)
@@ -236,6 +236,78 @@ class Mines(unittest.TestCase):
             self.assertEqual(self.labor(key)['jobs']['carriers'], 0)
         self.assertEqual(ind.stock(self.p['towns'][dst], 'copper_ore'), 2)
         self.assertEqual(ind.stock(self.p['towns'][src], 'sea_salt'), 1)
+
+    def test_southern_survey_only_upgrades_a_complete_old_manifest(self):
+        self.assertEqual({k: self.p['mining'][k]['city'] for k in mining.SOUTH_SEAS},
+                         dict(kwai='jinlin', bongmieu='linyi', romchek='funan',
+                              knongay='funan', bangrin='dunxun'))
+        self.mine.update(level=1, extracted=4, running=True)
+        original = deepcopy(self.p)
+        for k in mining.SOUTH_SEAS:
+            del self.p['mining'][k]
+        mining.migrate_south_seas(self.s)
+        self.assertEqual(self.p, original)
+        self.p['mining']['kwai'].update(level=1, extracted=3)
+        del self.p['mining']['knongay']
+        mining.migrate_south_seas(self.s)
+        self.assertNotIn('knongay', self.p['mining'])
+        self.assertEqual(self.p['mining']['kwai']['extracted'], 3)
+        with self.assertRaises(ValueError):
+            strategy.validate(self.g, self.s)
+
+    def test_funan_marginal_tin_requires_manual_order(self):
+        city = self.s.cities['funan']
+        city.gold, city.grain = 2000, 10000
+        self.p['mining']['romchek'].update(level=1)
+        batch = workforce.index(self.s, self.p)
+        self.assertFalse(industry_ai.commission_mine(self.s, self.p, city, batch, 600, 100))
+        self.assertEqual(city.gold, 2000)
+        mining.operate(self.s, self.p, city, 'knongay', 'develop_site')
+        self.assertEqual((city.gold, self.labor(city.id)['jobs']['builders']), (1760, 300))
+        self.assertEqual(self.p['mining']['knongay']['left'], 6)
+
+    def test_jinlin_weighed_silver_is_delivered_not_cash(self):
+        self.ss = launch('208-10', 'realm_funan')
+        self.refresh()
+        src, dst = 'jinlin', 'funan'
+        ind.change(self.p['towns'][dst], 'silver', 1)
+        def bids():
+            return [b for b in merchandise.inquiry(self.g, self.s, dst, 'spice', 2)
+                    if b['source']==src and b['payment']=='silver']
+        self.assertEqual(merchandise.accepted(self.p, self.s.cities[src]).count('silver'), 1)
+        bid = bids()[0]
+        self.assertEqual((bid['cash'], bid['units'], bid['unit']), (18, 1, 29))
+        self.assertEqual([(v['from'],v['to'],v['good']) for v in bid['cargo']],
+                         [(src,dst,'spice'), (dst,src,'silver')])
+        merchandise.dispatch(self.s, self.p, bid, escort=True)
+        self.assertEqual(bids(), [])
+        self.assertEqual(ind.stock(self.p['towns'][src], 'silver'), 0)
+        saved = self.ss.export_save(compact=True)
+        self.ss.load_save(saved, self.ss.revision)
+        self.refresh()
+        for _ in range(18):
+            strategy.settle(self.g, self.s)
+            strategy.settle(self.g, self.s)
+            self.s.turn += 1
+            if not self.p['orders']:
+                break
+        self.assertFalse(self.p['orders'])
+        self.assertEqual(ind.stock(self.p['towns'][src], 'silver'), 1)
+        self.assertEqual(ind.stock(self.p['towns'][dst], 'spice'), 5)
+
+    def test_southern_ore_uses_real_water_legs_and_spice_return(self):
+        self.ss = launch('208-10', 'shi_xie')
+        self.refresh()
+        self.p['mining']['bongmieu'].update(level=2, running=True)
+        mining.extract(self.s, self.p)
+        bids = merchandise.inquiry(self.g, self.s, 'jiaozhi', 'gold_ore', 2)
+        cargo = next(b['cargo'][0] for b in bids if b['source']=='linyi')
+        self.assertIn('sea', {leg['mode'] for leg in cargo['legs']})
+        self.assertGreater(cargo['days'], 10)
+        merchant = self.s.cities['jiaozhi']
+        self.assertIn('spice', merchandise.accepted(self.p, merchant))
+        self.assertNotIn('spice', merchandise.accepted(dict(self.p, stage=7), merchant))
+        self.assertNotIn('spice', merchandise.accepted(self.p, self.s.cities['henan']))
 
     def test_opt_in_and_legacy_iron(self):
         self.ss = launch(stage=7, world=False)

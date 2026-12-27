@@ -11,6 +11,11 @@ def commission_mine(state, p, city, batch, free, floor):
         if row['running'] or row['level'] or 'left' in row:
             continue
         plan = mining.project(site, 0)
+        # A marginal occurrence may be worth working under blockade. Do not
+        # spend the automatic budget when even selling the full seam falls short.
+        _, _, kind, _, _, _, capacity, *_ = mining.SITES[site]
+        if capacity and capacity * (mining.PRICE[kind] - mining.COST[kind]) < plan['gold']:
+            continue
         # A capital project has a higher ceiling than monthly purchases.
         if (plan['workers'] <= free and plan['gold'] <= min(city.gold//3, city.gold-floor)
                 and city.grain >= 2500 + plan['grain'] * plan['turns']):

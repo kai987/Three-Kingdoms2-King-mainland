@@ -1486,6 +1486,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         candidate.officers[ident].profile = profile
                     treasures.synchronize(self, candidate)
                 civil_staff.migrate_profiles(self, candidate)
+                mining.migrate_south_seas(candidate)
                 from .restore_routes import validating_load
                 if candidate.battle:
                     from . import battle_experience

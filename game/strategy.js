@@ -804,6 +804,9 @@
       const lines=b.cargo.map(a=>label(t,a.good)+' × '+a.amount+'　'+city(a.from)+a.legs.map(e=>' → '+city(e.city)+
        ' ('+t(...{land:['陸','陸'],river:['河','河'],sea:['海','海']}[e.mode])+' '+e.until+t('日','日')+')').join('')+(a.market?t(' · 互市',' · 互市'):''));
       const turns=Math.max(...b.cargo.map(a=>Math.ceil(a.days/10)+(p.stage>=7&&!escort&&a.legs.length>1?1:0)));
+      if(b.source==='jinlin'&&b.payment==='silver'){
+       lines.push(t('金鄰稱銀 · 銀錠 ','金隣の秤量銀・銀塊 ')+b.units+t(' 批，折合 ',' 組、換算 ')+(b.unit*b.amount-b.cash)+' 金');
+      }
       lines.push(t('預計交割 · 約 ','引渡見込・約 ')+turns+t(' 旬',' 旬'));
       const blocked=aid&&!b.cargo[0].legs.some(e=>e.mode==='land');
       list.querySelector('[data-terms]').textContent=lines.join('\n')+'\n'+(sell?t('售貨收入 ','受取額 ')+b.cash+' 金':

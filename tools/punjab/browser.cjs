@@ -37,7 +37,7 @@ require('node:fs').mkdirSync(out,{recursive:true});
   const rev=await page.evaluate(()=>view.revision);
   const select=$('#resource-filter'),list=$('#commerce-filter');
   const panel=$('#map-topic-list');
-  const districts={all:207,minerals:44,ores:35,salts:12,herds:75,materials:182,crafts:98,
+  const districts={all:207,minerals:48,ores:39,salts:12,herds:75,materials:182,crafts:98,
    sea_salt:6,well_salt:3,rock_salt:2,lake_salt:1,iron_ore:21,horses:46,oxen:63,shipwright:15,brocade:3};
   const check=async k=>{
    assert.equal(await select.inputValue(),k);
@@ -59,6 +59,24 @@ require('node:fs').mkdirSync(out,{recursive:true});
   }
   await $('#topic-index').click();
   assert.equal(await list.inputValue(),'brocade');
+  for(const [kind,count,sites] of [
+   ['silver_ore',7,{kwai:'jinlin'}], ['gold_ore',7,{bongmieu:'linyi',romchek:'funan'}],
+   ['tin_ore',3,{knongay:'funan',bangrin:'dunxun'}]
+  ]){
+   await list.selectOption(kind);
+   assert.equal(await select.inputValue(),kind);
+   assert.equal(await panel.locator('[data-deposit]').count(),count);
+   for(const [site,city] of Object.entries(sites)){
+    const row=panel.locator('[data-deposit="'+site+'"]');
+    assert.equal(await row.getAttribute('data-locate'),city);
+    await row.click();
+    assert.equal(await $('#city-jump').inputValue(),city);
+    assert.equal(await $('#mineral-marks [data-mine="'+site+'"][data-selected]').count(),1);
+    await $('#topic-index').click();
+   }
+   console.log(kind,count,Object.keys(sites).join(' '));
+  }
+  await shot('tin');
   await list.selectOption('salts');
   assert.equal(await panel.locator('[data-deposit]').count(),13);
   await page.keyboard.press('Escape');
@@ -71,6 +89,10 @@ require('node:fs').mkdirSync(out,{recursive:true});
   await $('#map-fullscreen').click();
   await focus(1080,564,2.1);
   await shot('salt');
+  await select.selectOption('ores');
+  await focus(819,1106,4);
+  await shot('south');
+  await select.selectOption('salts');
   await tab('realm');
   await focus(75,551,26);
   const crossings=await page.evaluate(()=>Array.from(document.querySelectorAll('path[data-ferry]')).filter(p=>{

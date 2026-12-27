@@ -1,3 +1,6 @@
 id,zh,ja,kind,lon,lat,capacity,evidence,source
 zawar,扎瓦爾,ザワール,silver_ore,73.71,24.35,120,site,ZW
 yandu,鹽瀆,塩瀆,sea_salt,120.17,33.39,0,region,YD
+songtoh,宋托,ソントー,silver_ore,99.055,14.58,96,geology,JL
+phnomchi,磅同金山,コンポントム・プノンチー,gold_ore,105.65,12.9,72,geology,FK
+takua,達瓜巴,タクアパー,tin_ore,98.35,8.86,96,geology,DX

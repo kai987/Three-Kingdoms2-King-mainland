@@ -1,0 +1,1 @@
+{"output": "build/south-seas/site", "files": 4852, "bytes": 2014224792, "commit": "819382a69b8717f74ed2893c0cdb7a4976e35f46", "content_sha256": "9f7bfc200f66eb8c24b3336cef1cc6e2268bdbf32d69f91ddd31e684461d58b8"}

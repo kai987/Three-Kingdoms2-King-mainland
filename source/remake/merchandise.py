@@ -44,9 +44,22 @@ def policies(game,state,p):
         p['policy'][owner]=mode
 
 
+# Ports accepting aromatics in exchange for other goods. This does not
+# create inventory, waive access checks or remove the return journey.
+SOUTHERN_PORTS = frozenset(('jiaozhi','hepu','nanhai','linyi','funan','oceo','jinlin','dunxun'))
+
+
 def accepted(p,seller):
     base = customary(p,seller)
-    return base + mining.BARTER if p['stage']>=8 else base
+    if p['stage'] < 8:
+        return base
+    if seller.id in SOUTHERN_PORTS and 'spice' not in base:
+        base += ('spice',)
+    payments = base + mining.BARTER
+    if seller.id == 'jinlin':
+        # Show weighed silver first among otherwise equivalent swaps.
+        return ('silver',) + tuple(g for g in payments if g != 'silver')
+    return payments
 
 
 def customary(p,seller):

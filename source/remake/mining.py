@@ -70,6 +70,28 @@ def districts(roster):
     return {city: tuple(ids) for city, ids in by_city.items()}
 
 
+# Only the preceding full-world manifest can acquire unworked sites on load.
+# A partial current manifest must still fail normal validation.
+SOUTH_SEAS = frozenset(('kwai', 'bongmieu', 'romchek', 'knongay', 'bangrin'))
+
+
+def migrate_south_seas(state):
+    from .industry import pool
+    p = pool(state)
+    if not isinstance(p, dict) or p.get('stage') != 8:
+        return
+    rows = p.get('mining')
+    if not isinstance(rows, dict) or rows.keys() != SITES.keys() - SOUTH_SEAS:
+        return
+    hosts = districts(frozenset(state.cities))
+    if {k for keys in hosts.values() for k in keys} != SITES.keys():
+        return
+    for city, keys in hosts.items():
+        for key in keys:
+            if key in SOUTH_SEAS:
+                rows[key] = dict(city=city, level=0, extracted=0, running=False)
+
+
 def reconcile(state, p):
     for city, keys in districts(frozenset(state.cities)).items():
         for key in keys:

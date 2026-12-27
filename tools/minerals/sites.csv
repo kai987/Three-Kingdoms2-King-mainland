@@ -57,3 +57,8 @@ zhuo,涿郡,涿郡,iron_ore,115.96,39.46,240,region,H
 pei,沛,沛,iron_ore,116.89,34.73,180,region,H
 lujiang,廬江皖,廬江皖,iron_ore,116.57,30.63,216,region,H
 zhangwu,章武,章武,sea_salt,117.35,38.36,0,region,H
+kwai,金鄰桂河谷,金隣・クウェー川流域,silver_ore,99.53,14.03,96,region,JL
+bongmieu,林邑廣南,林邑・クアンナム,gold_ore,108.4108,15.4075,72,geology,LY
+romchek,湄公河東岸砂金,メコン東岸の砂金,gold_ore,106.1833,11.90,60,geology,FK
+knongay,豆蔻山東麓貧錫,カルダモン山東麓の低品位錫,tin_ore,104.1167,11.55,12,geology,FK
+bangrin,克拉地峽拉廊,クラ地峡・ラノーン,tin_ore,98.6665,9.9172,96,geology,DX
