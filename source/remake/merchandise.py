@@ -488,6 +488,9 @@ def finish(state,p,r):
         cattle_freight._credit(state,r['buyer'],r['target'],cash)
     elif r['seller']!=r['buyer']:
         cattle_freight._credit(state,r['seller'],r['source'],cash)
+        if 'city_revenue' in state.extension:
+            from . import city_revenue
+            city_revenue.delivered(state,r,cash,sum(leg['paid'] for leg in r['cargo']))
         dynamic_diplomacy.record_trade(state,r['buyer'],r['seller'])
     first = r['cargo'][0]
     token = r['cargo'][1] if len(r['cargo'])>1 else None

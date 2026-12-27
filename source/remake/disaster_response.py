@@ -137,7 +137,7 @@ def _city_orders(game, state, city, monthly, absent, seats, catalog):
     if free < monthly:
         return
     bonus = None
-    for kind, field in city_development.ACTIONS.items():
+    for kind, field in city_development.actions(state).items():
         if field == 'population' and (waiting or free < target):
             continue
         if district[field] >= district['baseline'][field]:

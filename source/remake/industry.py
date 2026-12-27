@@ -237,6 +237,9 @@ def ranch(state,city,p,r,op,n,holds=None):
     r['mature']-=n
     change(r,good,n)
     count(r,'produced',good,n)
+    if 'city_revenue' in state.extension:
+        from . import city_revenue
+        city_revenue.produced(state,city.id,good,n)
 
 
 def master(state,city,r,absent):
@@ -347,6 +350,9 @@ def gather(state,city,p,r,good,holds=None):
     pay(state,city,r,ceil(COST[good]*85/100))
     change(r,good,1)
     count(r,'produced',good,1)
+    if 'city_revenue' in state.extension:
+        from . import city_revenue
+        city_revenue.produced(state,city.id,good)
 
 
 def order(game,state,city,council,data):
@@ -363,6 +369,13 @@ def order(game,state,city,council,data):
     require(isinstance(good,str) or good is None)
     def fields(*names):
         strategy.check_keys(data,'op',*names)
+    if op=='city_market':
+        from . import city_revenue
+        fields('good','price')
+        require(city_revenue.FIELD in state.extension and natural(data['price'],1) and
+                data['price']==city_revenue.PRICES.get(good))
+        city_revenue.sell(state,city,good)
+        return
     if op.startswith('food_'):
         from . import food_trade
         return food_trade.order(game,state,city,data)
@@ -466,6 +479,9 @@ def tick(game,state,council,routes):
                     for g,n in w['inputs'].items():
                         count(r,'consumed',g,n)
                     count(r,'produced',w['good'],1)
+                    if 'city_revenue' in state.extension:
+                        from . import city_revenue
+                        city_revenue.produced(state,k,w['good'])
                     r['works'].remove(w)
                     note(state,p,c.owner,k,'complete',w['good'],1)
         if state.day==21:

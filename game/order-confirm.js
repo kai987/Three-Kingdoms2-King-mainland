@@ -49,6 +49,8 @@
      choose(locale,'復礦','再開発'):choose(locale,'開設','開設'))+' · '+
       site.name[locale==='ja'?1:0]+' · '+site.next+' 金'+(plan?' · '+plan.workers+' 人 · '+plan.turns*10+' 日 · '+
        choose(locale,'每旬 ','毎旬 ')+plan.grain+choose(locale,' 糧',' 兵糧'):'');
+   }else if(payload.op==='city_market'){
+    action=choose(locale,'民市出售一批 · 收取 ','市で1組販売・受取 ')+payload.price+' 金';
    }else if(payload.op==='food_landing'){
     const level=view.game.extension.food.cities[id].level;
     action=choose(locale,'擴建漁場','漁場拡張')+' · '+(level+1)*120+' 金 · 20 人';

@@ -171,14 +171,17 @@ def _credit_harvest(income, percent, split):
     return regular
 
 
-def monthly_income(game, city_id, state, *, date=None, town=None, split=None):
+def monthly_income(game, city_id, state, *, date=None, town=None, split=None, revenue=None):
     if winter_climate.enabled(state):
-        return climate_production(game, city_id, state, date=date, town=town, split=split)[0]
+        return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
     date = date or (state.year, state.month)
     income = _normal_income(game, city_id, state, date, town)
     loss, commerce = regional_hazards.production_losses(state, city_id, date)
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
+    if 'city_revenue' in state.extension:
+        from . import city_revenue
+        income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
     if '_farm' in income:
         _credit_harvest(income, 100-loss, split)
     elif loss:
@@ -186,7 +189,7 @@ def monthly_income(game, city_id, state, *, date=None, town=None, split=None):
     return income
 
 
-def climate_production(game, city_id, state, *, date=None, town=None, split=None):
+def climate_production(game, city_id, state, *, date=None, town=None, split=None, revenue=None):
     """Regular income and its climate breakdown at the same ledger date."""
     date = date or (state.year, state.month)
     income = _normal_income(game, city_id, state, date, town)
@@ -195,6 +198,9 @@ def climate_production(game, city_id, state, *, date=None, town=None, split=None
     loss, commerce = regional_hazards.production_losses(state, city_id, date)
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
+    if 'city_revenue' in state.extension:
+        from . import city_revenue
+        income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
     if loss:
         factor = min(factor, 100-loss)
     regular = _credit_harvest(income, factor, split)

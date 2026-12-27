@@ -107,7 +107,15 @@ def advance(game, state, pool, *, human):
             def strength(c):
                 return c.reserves + sum(state.officers[i].troops for i in c.roster.officer_ids if i not in absent)
             policy = d['policy']
-            if policy=='guard':
+            if policy=='industry' and 'city_revenue' in state.extension:
+                from . import city_revenue
+                for city in sorted(cities,key=lambda c:(c.gold,c.id)):
+                    amount = city_revenue.surplus(state,city)
+                    if amount:
+                        break
+                else:
+                    raise GameError('暫無可售餘貨。')
+            elif policy=='guard':
                 city = min(cities,key=strength)
                 if strength(city)>=d['reserve']:
                     continue
@@ -195,6 +203,18 @@ def develop(game, state, pool, human):
         fields = ('land','industry') if job['mode']=='balanced' else (job['mode'],)
         workers = domestic._available(state,owner,domestic._owned_ids(state,owner),absent)
         fields = [f for f in fields if specialists.assigned(post,'farm' if f=='land' else 'trade',workers) is not None]
+        if 'city_revenue' in state.extension and 'industry' in fields:
+            from . import city_revenue
+            fields.remove('industry')
+            sold = False
+            for city in sorted(owned.get(owner,()),key=lambda c:(c.gold,c.id)):
+                amount = city_revenue.surplus(state,city)
+                if amount:
+                    report(state,pool,owner,city.id,'industry',amount)
+                    sold = True
+                    break
+            if sold:
+                continue
         order = sorted((metrics[c.id][field],c.id,field) for c in owned.get(owner,()) for field in fields)
         for _,key,field in order:
             city = state.cities[key]

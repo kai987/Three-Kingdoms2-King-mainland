@@ -97,6 +97,9 @@ def close(state,pool,o,result):
         if a.owner!=b.owner:
             from . import dynamic_diplomacy
             a.gold += o['cash']
+            if 'city_revenue' in state.extension:
+                from . import city_revenue
+                city_revenue.delivered(state,o,o['cash'],o['fee'])
             dynamic_diplomacy.record_trade(state,b.owner,a.owner)
     else:
         # Escrow goes back to a surviving buyer's city. Spent freight is sunk.

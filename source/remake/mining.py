@@ -275,6 +275,9 @@ def extract(state, p, labor=None):
         for good, n in lots.items():
             change(town, good, n)
             count(town, 'produced', good, n)
+            if 'city_revenue' in state.extension:
+                from . import city_revenue
+                city_revenue.produced(state,city.id,good,n)
             note(state, p, city.owner, city.id, 'extract', good, n)
         row['extracted'] += total
         if cap and row['extracted'] == cap:

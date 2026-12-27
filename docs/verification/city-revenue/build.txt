@@ -1,0 +1,1 @@
+{"output": "build/city-revenue/site", "files": 4852, "bytes": 2014453386, "commit": "dbcf492dc61156f5778d654a86d68591132c6c2c", "content_sha256": "20bd1dee2650c29c86c13942c3c38a724d9224c0c9cca91780cab7fa4bc83b90"}

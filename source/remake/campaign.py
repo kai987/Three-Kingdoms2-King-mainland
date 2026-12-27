@@ -757,6 +757,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if 'industry' in payload:
                         from . import industry
                         industry.enable(self,candidate,payload['industry'])
+                    if 'city_revenue' in payload:
+                        from . import city_revenue
+                        city_revenue.enable(candidate,payload['city_revenue'])
                     if public_granary.FIELD in payload:
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
                     if battle_survey.RULE in payload:
@@ -1253,6 +1256,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 domestic.add_reserves(self, state, city, income['reserves'], recruited=True)
         if agriculture.FIELD in state.extension:
             agriculture.settle_service(self, state)
+        if 'city_revenue' in state.extension:
+            from . import city_revenue
+            city_revenue.close(state,regular_incomes)
         grain_market.restock(self, state, regular_incomes)
         frontier_maintenance(self, state)
         existing = set(state.officers)

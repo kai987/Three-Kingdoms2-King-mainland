@@ -80,6 +80,10 @@ def plan(game,state,council):
             rank=ind.region(key)[0]
             horse='pack' if key in ind.PONY else 'horses'
             free = workforce.free(state, p, key, labor) if labor else float('inf')
+            if 'city_revenue' in state.extension:
+                from . import city_revenue
+                if city_revenue.surplus(state,city):
+                    continue
             if labor and commission_mine(state, p, city, labor, free, gold_floor + wage['gold']):
                 continue
             if rank and r['mature'] and r['raised']<rank and ind.room(p,key,horse,indexed)>0:
@@ -167,7 +171,9 @@ def plan(game,state,council):
                         indexed=ind.incoming(p)
                         requested=set(indexed)
                         continue
-            if not r['level'] and budget>=150 and city.gold>=gold_floor+500 and metrics[key]['industry']>=200:
+            if not r['level'] and budget>=150 and city.gold>=gold_floor+500 and (
+                    free>=workforce.workshop('tools')[1] if 'city_revenue' in state.extension
+                    else metrics[key]['industry']>=200):
                 ind.pay(state,city,r,150)
                 r['level']=1
             elif ports[key] and not r['yard'] and budget>=150 and city.gold>=gold_floor+500:

@@ -1490,6 +1490,10 @@ class ExpandedCampaign:
             fields.add('observer_control')
             observer.validate_control(self.catalog,state)
         from . import agriculture
+        if 'city_revenue' in x:
+            from . import city_revenue
+            fields.add(city_revenue.FIELD)
+            city_revenue.validate(state)
         if 'food' in x:
             from . import food
             fields.add(food.FIELD)

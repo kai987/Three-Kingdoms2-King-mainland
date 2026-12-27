@@ -301,10 +301,15 @@ def synchronize(game, state, *, foundings=()):
     if 'city_development' not in state.extension:
         state.extension['city_development'] = empty(game, state, schema=PREVIOUS_SCHEMA, foundings=foundings)
     pool = state.extension['city_development']
+    accounts = state.extension.get('city_revenue', {}).get('cities')
     for key, city in state.cities.items():
         if key not in pool['cities']:
             pool['cities'][key] = _new_city(game, state, city, pool['schema'], founded=key in foundings)
         row = pool['cities'][key]
+        if accounts is not None and (key not in accounts or accounts[key]['owner'] != city.owner):
+            from . import city_revenue
+            row['industry'] = 0
+            city_revenue.register(state, key)
         if state.extension.get('farmland') and 'cropland' not in row:
             farmland.initialize(game,key,row)
         if row['owner'] != city.owner:
@@ -314,6 +319,8 @@ def synchronize(game, state, *, foundings=()):
     for key in set(pool['cities'])-set(state.cities):
         del pool['cities'][key]
         agriculture.relinquish(state, key)
+        if accounts is not None:
+            accounts.pop(key, None)
     for owner in game.catalog.factions:
         if owner != 'neutral':
             pool['auto_turns'].setdefault(owner, 0)
@@ -366,6 +373,14 @@ def adjust_income(game, state, city_id, income, *, opening=None, town=None, date
     row, baseline = _income_rows(game, state, city_id, opening)
     for resource, field in (('gold', 'industry'), ('grain', 'land')):
         if resource not in result:
+            continue
+        if resource == 'gold' and state and 'city_revenue' in state.extension:
+            # Preserve the scenario's capacity at opening, independent of both
+            # legacy industry values. A city without a mine can still pay wages.
+            heads = row['population']//POPULATION_UNIT
+            reference = max(1, baseline['population']//POPULATION_UNIT)
+            result['gold'] = (result['gold'] * heads * tax_rate(row['governance']) //
+                              (reference * tax_rate(baseline['governance'])))
             continue
         if resource == 'grain' and economy_rules.version(state) == economy_rules.CURRENT:
             town = town_level(game, state, city_id) if town is None else town
@@ -460,6 +475,8 @@ def _restoring(state, row):
 def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, absent=None, cost_cache=None):
     from .facilities import _ready, _resident
     field = ACTIONS[kind]
+    if field == 'industry' and 'city_revenue' in state.extension:
+        raise GameError('本局以實際產銷計稅，請前往軍議經營生產或貨市。')
     row = _row(game, state, city.id)
     officer = state.officers.get(actor)
     profile = _profile(game, state, actor) if officer is not None else None
@@ -700,7 +717,7 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
         return [first]
     cities = {key: city for key, city in state.cities.items() if city.owner == owner}
     rows = {key: pool['cities'][key] for key in cities}
-    totals = {field: sum(row[field] for row in rows.values()) for field in ACTIONS.values()}
+    totals = {field: sum(row[field] for row in rows.values()) for field in actions(state).values()}
     baselines = {field: max(1, sum(row['baseline'][field] for row in rows.values())) for field in totals}
     shortages = shortages or {}
     urgent = imminent_shortages(shortages)
@@ -827,6 +844,12 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
     return results
 
 
+def actions(state):
+    if 'city_revenue' in state.extension:
+        return {k:v for k,v in ACTIONS.items() if v!='industry'}
+    return ACTIONS
+
+
 def view(game, state, *, cost_cache=None):
     if cost_cache is None:
         cost_cache = {}
@@ -834,6 +857,9 @@ def view(game, state, *, cost_cache=None):
     if state is None:
         return result
     from .facilities import _resident
+    active = actions(state)
+    if 'city_revenue' in state.extension:
+        result['limits'].pop('industry')
     for key, city in state.cities.items():
         row = _row(game, state, key)
         interactive = city.owner == state.player and state.phase == 'city'
@@ -842,18 +868,21 @@ def view(game, state, *, cost_cache=None):
         governor_bonus_percent = _governor_bonus_percent(game, state, city) if actors else 0
         quotes = {str(actor): {kind: _quote(game, state, city, actor, kind, state.player, governor_bonus_percent,
                                             cost_cache=cost_cache)
-                              for kind in ACTIONS} for actor in actors}
+                              for kind in active} for actor in actors}
         best = {kind: min(actors, key=lambda ident: (-quotes[str(ident)][kind]['skill'], ref_sort_key(ident)))
-                for kind in ACTIONS} if actors else {}
+                for kind in active} if actors else {}
         split = {} if agriculture.FIELD in state.extension else None
+        revenue = {} if 'city_revenue' in state.extension else None
         if winter_climate.enabled(state):
-            income, climate_income = climate_production(game, key, state, split=split)
+            income, climate_income = climate_production(game, key, state, split=split, revenue=revenue)
             production = dict(income=income, climate_production=climate_income)
         else:
-            production = dict(income=monthly_income(game, key, state, split=split))
+            production = dict(income=monthly_income(game, key, state, split=split, revenue=revenue))
+        if revenue is not None:
+            production['revenue'] = revenue
         if split:
             production['farm_output'] = split
-        result['cities'][key] = dict(owner=city.owner, **{field: row[field] for field in LIMITS},
+        result['cities'][key] = dict(owner=city.owner, **{field: row[field] for field in result['limits']},
             **(dict(cropland=row['cropland'], land_cap=farmland.limit(game,key), grazing=farmland.GRAZING.get(key,0)) if 'cropland' in row else {}),
             garrison_spirit=max(0, row.get('garrison_spirit', 100)-epidemic_effects.spirit_penalty(state,key,city.owner)),
             baseline=deepcopy(row['baseline']), cooldown=row['cooldown'], tax_rate=tax_rate(row['governance']),
