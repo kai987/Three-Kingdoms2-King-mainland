@@ -28,6 +28,22 @@ class CampaignCiShardTests(unittest.TestCase):
                          'compatibility')
         self.assertEqual(registry['modules']['tests/test_remake_march_core.py']['tier'], 'related')
 
+    def test_calibration_inventory_changes_require_explicit_opt_in(self):
+        with patch.object(sys, 'path', [str(RUNNER.parent), *sys.path]):
+            import calibrate_campaign_shards as calibration
+
+        def sample(number, times):
+            return dict(run_id=number, campaign={
+                name: [dict(module_ms=times)] for name in runner.BACKENDS})
+        inputs = [sample(1, {'retired': 99, 'stable': 20}),
+                  sample(2, {'stable': 16, 'new': 14}),
+                  sample(3, {'stable': 24, 'new': 10, 'latest': 2})]
+        with self.assertRaisesRegex(ValueError, 'inventory changed'):
+            calibration.baseline(inputs)
+        result = calibration.baseline(inputs, latest_inventory=True)
+        for backend in runner.BACKENDS:
+            self.assertEqual(result['backends'][backend], {'stable': 20, 'new': 12, 'latest': 2})
+
     def test_six_shards_cover_every_file_exactly_once(self):
         complete = runner.discover_files()
         self.assertTrue(complete)
