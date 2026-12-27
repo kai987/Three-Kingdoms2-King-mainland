@@ -506,18 +506,22 @@
 
  // Regional production, stores and the exchange share a committed city view.
  const items={...goods,...hullNames,horses:['軍馬 50 匹','軍馬50頭'],pack:['馱馬','駄馬'],iron:['鐵材','鉄材'],
+  gold_ore:['金礦砂','金鉱石'],silver_ore:['銀礦砂','銀鉱石'],iron_ore:['鐵礦石','鉄鉱石'],
+  copper_ore:['銅礦石','銅鉱石'],tin_ore:['錫礦石','錫鉱石'],lead_ore:['鉛礦石','鉛鉱石'],
+  bullion:['金錠','金塊'],silver:['銀錠','銀塊'],copper:['銅材','銅材'],bronze:['青銅','青銅'],tin:['錫材','錫材'],lead:['鉛材','鉛材'],
+  sea_salt:['海鹽','海塩'],well_salt:['井鹽','井塩'],rock_salt:['岩鹽','岩塩'],lake_salt:['池鹽','湖塩'],
   rope:['繩索','綱'],hide:['皮革','皮革'],rattan:['藤材','籐材'],brocade:['蜀錦','蜀錦'],
   tools:['農具','農具'],shield:['甲盾','甲盾'],bow:['連弩','連弩'],catapult:['霹靂車','発石車'],
   woodox:['木牛','木牛'],horsecart:['流馬','流馬'],vine:['藤甲','籐甲'],grain:['糧 100','兵糧100']};
  const modes={gold:['以金計價','金で換算'],grain_silk:['魏 · 罷錢用穀帛','魏・穀帛決済'],wuzhu:['魏 · 復五銖','魏・五銖銭再開'],
   hundred:['蜀 · 直百錢','蜀・直百銭'],five_hundred:['吳 · 大泉五百','呉・大泉五百'],thousand:['吳 · 大泉當千','呉・大泉当千'],repeal:['吳 · 罷大錢','呉・大銭廃止']};
- const stages={3:['牧場與軍馬','牧場と軍馬'],4:['地域工坊','地域の工房'],5:['船場與編隊','造船場と船隊'],6:['雙向易貨','物々交換'],7:['委任經營與護送','経営委任と護送']};
- const news={currency:['幣制','貨幣政策'],complete:['完工','完成'],deploy:['出戰領用','戦闘消費'],shipped:['發運','発送'],received:['交割','受渡'],returned:['折返','返送'],rebase:['調防抵港','回航完了']};
+ const stages={3:['牧場與軍馬','牧場と軍馬'],4:['地域工坊','地域の工房'],5:['船場與編隊','造船場と船隊'],6:['雙向易貨','物々交換'],7:['委任經營與護送','経営委任と護送'],8:['礦冶與鹽業','鉱冶と製塩']};
+ const news={extract:['採收','採取'],currency:['幣制','貨幣政策'],complete:['完工','完成'],deploy:['出戰領用','戦闘消費'],shipped:['發運','発送'],received:['交割','受渡'],returned:['折返','返送'],rebase:['調防抵港','回航完了']};
  const prod=ctx=>ctx.game?.extension?.strategy_council?.industry;
  const label=(t,g)=>t(...(items[g]||modes[g]||[g,g]));
  const listGoods=(t,table)=>Object.entries(table).filter(([,n])=>n).map(([g,n])=>label(t,g)+' × '+n).join('　')||'—';
  const operate=(op,extras={})=>({action:'industry',op,...extras});
- const stageSelector=(t,stage)=>stage>=7?'':'<fieldset><legend>'+t('進階試行','追加ルール')+'</legend>'+
+ const stageSelector=(t,stage)=>stage>=8?'':'<fieldset><legend>'+t('進階試行','追加ルール')+'</legend>'+
    select('stage',Object.entries(stages).filter(([k])=>+k>stage).map(([k,v])=>[k,k+' · '+t(...v)]))+
    button('enable',t('啟用至此階段','ここまで有効化'))+'</fieldset>';
  const officeSummary=(t,r)=>'<p>'+t('現貨','在庫')+'　'+listGoods(t,r.stock)+'<br>'+t('軍中待用','配備済み')+'　'+listGoods(t,r.arms)+'</p>'+
@@ -526,12 +530,32 @@
   const stage=+input(host,'stage');
   return root.confirm(t('本局將持續啟用至第','この戦役で段階を解放 ')+stage+t('階段。實物工坊取代舊月約。','。旧契約は終了します。'))?operate('enable',{stage}):null;
  }
+ function miningPanel(ctx){
+  const {t,id,catalog}=ctx,sites=catalog.mineral_sites?.filter(m=>m.city===id);
+  if(!sites?.length)return '<p>'+t('本地無礦場或鹽場，可在貨市購入原礦冶煉。','鉱山や塩場はありません。市場で鉱石を仕入れて製錬できます。')+'</p>';
+  return '<fieldset class="mine-works"><legend>'+t('礦場與鹽場','鉱山・塩場')+'</legend>'+sites.map(m=>{
+   const remaining=m.remaining===null?t('海水可續用','海水は再生'):t('剩餘 ','残り ')+m.remaining+' / '+m.capacity;
+   const status=m.remaining===0?t('枯竭','枯渇'):!m.level?t('未開發','未開発'):m.running?t('開工中','操業中'):t('停工','休止');
+   const forecast=catalog.council.industry.cities[id].extraction[m.id];
+   const output=m.running?t('按現庫預計 ','現在庫での見込 ')+forecast+' / '+m.level:
+    t('每月上限 ','月産上限 ')+(m.level||1);
+   const upgrade=m.next&&m.remaining!==0?linkedButton('develop_site',
+    (m.level?t('擴建','増築'):t('開設','開設'))+' · '+m.next+' 金',m.id):'';
+   const toggle=m.level&&m.remaining!==0?linkedButton(m.running?'pause_site':'resume_site',
+    m.running?t('停工','休止'):t('復工','再開'),m.id):'';
+   return '<div><strong>'+escape(t(...m.name))+' · '+label(t,m.kind)+'</strong>　'+status+
+    '　'+remaining+'<br>'+output+t(' 批 · 每批 ',' 組・各 ')+m.cost+' 金 '+m.grain+
+    t(' 糧',' 兵糧')+'　'+upgrade+toggle+'</div>';
+  }).join('')+'<p>'+t('開設、擴建各需一張命令書。每月廿一日採收，保留 100 金、500 糧。滿倉或資糧不足時順延。鹽場直接出鹽，礦石須在工坊冶煉。',
+   '開設・増築に各命令書1枚。毎月21日に採取し、金100・兵糧500を確保。満庫・資金や兵糧不足なら延期。塩は直接入庫し、鉱石は工房で製錬。')+'</p></fieldset>';
+ }
  function workshop(ctx){
   const {t,id,catalog,name}=ctx,p=prod(ctx),r=p.towns[id],v=catalog.council.industry.cities[id];
   const candidates=v.officers.map(i=>[i,name(i)]);
-  return '<fieldset><legend>'+t('原料採辦 · 產地減 15%','地元調達・15%引き')+'</legend>'+
+  return (p.stage>=8?miningPanel(ctx):'')+
+    (Object.keys(v.local).length?'<fieldset><legend>'+t('原料採辦 · 產地減 15%','地元調達・15%引き')+'</legend>'+
     select('gather',Object.entries(v.local).map(([g,c])=>[g,label(t,g)+' · '+c+' 金']))+button('gather',t('採辦 1 批','1組調達'))+
-    '</fieldset><fieldset><legend>'+t('工坊','工房')+' '+r.level+'/3　'+(r.master==null?t('監造空缺','監督なし'):escape(name(r.master)))+'</legend>'+
+    '</fieldset>':'')+'<fieldset><legend>'+(p.stage>=8?t('工坊與冶煉','工房・製錬'):t('工坊','工房'))+' '+r.level+'/3　'+(r.master==null?t('監造空缺','監督なし'):escape(name(r.master)))+'</legend>'+
     (r.level<3?button('upgrade',t('升級','増築')+' · '+(r.level+1)*150+' 金'):'')+
     (candidates.length?select('actor',candidates,r.master)+button('appoint',t('任命監造','監督任命')):'')+
     '<p>'+t('需有在城監造。工期已計熟練地區減免。','在城の監督が必要です。工期は熟練補正込み。')+'</p>'+
@@ -578,8 +602,9 @@
    };
    menu.onchange=refresh;refresh();
   },
-  order(ctx,key,host){
+  order(ctx,key,host,el){
    if(key==='enable')return stageOrder(ctx.t,host);
+   if(key.endsWith('_site'))return operate(key,{site:el.dataset.ref});
    if(key==='auto')return operate(key,{allow:!prod(ctx).towns[ctx.id].auto});
    if(key==='appoint')return operate(key,{actor:ctx.catalog.council.industry.cities[ctx.id].officers.find(k=>String(k)===input(host,'actor'))});
    if(key==='issue')return operate(key,{good:input(host,'issue'),amount:1});
@@ -674,7 +699,8 @@
  const physicalMarket={
   render(ctx){
    const {t,game,catalog,id,city}=ctx,p=prod(ctx),data=catalog.council.industry,r=p.towns[id],v=data.cities[id];
-   const opts=data.goods.filter(g=>g!=='vine'||v.plans.vine.allowed).map(g=>[g,label(t,g)]);
+   const opts=data.goods.filter(g=>g!=='vine'||v.plans.vine.allowed).map(g=>[g,
+    g==='salt'&&p.stage>=8?t('舊庫鹽','旧在庫の塩'):label(t,g)]);
    const local=catalog.council.economy[id].markets.filter(([k])=>game.cities[k].owner===game.player);
    const regions=[...new Set(Object.values(game.cities).map(c=>c.owner))].filter(x=>x!=='neutral'&&x!==game.player);
    const aid=['pack','woodox','horsecart'].filter(g=>r.stock[g]);

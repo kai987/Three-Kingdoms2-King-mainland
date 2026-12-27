@@ -31,7 +31,10 @@ def validate(game,state):
     for key, value in rows.items():
         if (not isinstance(value,list) or len(value)!=2 or key not in state.cities
                 or not isinstance(value[0],str) or value[0] not in game.catalog.factions
-                or value[0]!=state.cities[key].owner or value[0]==state.player
+                or value[0]!=state.cities[key].owner
+                # An observer can take over a just-captured mine city. The
+                # AI record must survive the round trip without another tick.
+                or (value[0]==state.player and value[0] not in state.extension.get('observer_control', ()))
                 or type(value[1]) is not int or not 1<=value[1]<=state.turn):
             raise ValueError('Occupation record')
 

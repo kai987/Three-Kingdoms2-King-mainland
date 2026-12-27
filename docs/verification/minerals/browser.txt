@@ -1,0 +1,12 @@
+live [ '0.46', 'saturate(0.82)', 'color' ] [
+  '漢', '漢', '漢',
+  '漢', '漢', '漢',
+  '漢', '漢', '漢'
+]
+58 sites, 10 filters, city jump, development, suspension, restart, JA and trade passed.
+live [ '0.46', 'saturate(0.82)', 'color' ] [
+  '漢', '漢', '漢',
+  '漢', '漢', '漢',
+  '漢', '漢'
+]
+47 regional sites in EQC and LAEA passed.

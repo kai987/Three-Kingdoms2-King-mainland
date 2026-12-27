@@ -1,0 +1,60 @@
+184-02 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+184-02 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+188-06 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+188-06 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+190-01 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+190-01 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+191-10 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+191-10 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+194-06 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+194-06 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+196-06 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+196-06 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+197-07 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+197-07 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+198-03 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+198-03 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+200-01 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+200-01 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+201-05 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+201-05 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+202-06 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+202-06 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+207-09 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+207-09 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+208-10 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+208-10 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+209-06 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+209-06 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+210-11 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+210-11 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+211-07-tongguan core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+211-07-tongguan world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+212-06 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+212-06 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+212-12 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+212-12 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+215-08 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+215-08 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+217-07 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+217-07 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+219-07 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+219-07 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+221-07 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+221-07 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+225-07 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+225-07 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+227-02 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+227-02 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+234-02 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+234-02 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+235-01 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+235-01 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+238-01 core 47 34 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+238-01 world 58 44 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+249-01 core 47 35 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+249-01 world 58 45 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+263-05 core 47 35 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+263-05 world 58 45 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}
+279-11 core 47 35 {"copper_ore": 6, "gold_ore": 3, "iron_ore": 22, "lake_salt": 1, "lead_ore": 1, "sea_salt": 5, "silver_ore": 4, "tin_ore": 1, "well_salt": 4}
+279-11 world 58 45 {"copper_ore": 8, "gold_ore": 5, "iron_ore": 24, "lake_salt": 1, "lead_ore": 1, "rock_salt": 2, "sea_salt": 6, "silver_ore": 6, "tin_ore": 1, "well_salt": 4}

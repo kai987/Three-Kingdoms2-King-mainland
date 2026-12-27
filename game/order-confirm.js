@@ -38,7 +38,11 @@
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
   if(kind==='strategy'&&payload.action==='industry'){
    const q=payload.bid;
-   if(q){
+   const site=payload.op==='develop_site'&&view.catalog?.mineral_sites?.find(m=>m.id===payload.site&&m.city===id);
+   if(site){
+    action=(site.level?choose(locale,'擴建','増築'):choose(locale,'開設','開設'))+' · '+
+      site.name[locale==='ja'?1:0]+' · '+site.next+' 金';
+   }else if(q){
     const cost=q.cash+q.fee+(payload.escort?5:0)-(payload.aid?Math.min(10,Math.floor(q.fee/3)):0);
     action=choose(locale,'商隊 · ','商隊・')+q.amount+choose(locale,' 批 · ',' 組・')+
       (payload.op==='sell'?choose(locale,'收取 ','受取 ')+q.cash:choose(locale,'實付 ','支払 ')+cost)+' 金'+

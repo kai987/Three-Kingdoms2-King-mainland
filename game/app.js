@@ -1097,7 +1097,7 @@ function selectFaction(){
    ${[['原有糧產','従来の収穫'],['GIS 自然糧產','GIS 自然収量'],['自然糧產＋屯田','自然収量＋屯田'],
      ['屯田＋史實推廣','屯田＋史実の奨励策'],['史實推廣＋電腦經營','史実の奨励策＋自動経営'],['電腦經營＋官牛供應','自動経営＋官牛の供給'],['官牛商隊運輸與互市','官牛の商隊輸送と互市'],
      ['③ 牧場與軍馬','③ 牧場と軍馬'],['④ 地域生產與工坊','④ 地域生産と工房'],['⑤ 造船場與船隊','⑤ 造船場と船隊'],
-     ['⑥ 實物易貨與幣制','⑥ 物々交換と貨幣政策'],['⑦ 全部啟用 · 經營與護送','⑦ 全機能・経営と護送']].map(([zh,ja],n)=>
+     ['⑥ 實物易貨與幣制','⑥ 物々交換と貨幣政策'],['⑦ 經營與護送','⑦ 経営と護送'],['⑧ 礦冶與鹽業','⑧ 鉱冶と製塩']].map(([zh,ja],n)=>
     `<option value="${n}" data-l10n-native="${GameI18n.locale}" ${farmMode===n?'selected':''}>${battlePlain(zh,ja)}</option>`).join('')}
   </select></label>
   <p class="small">${battleText('試行僅用於新局。自然糧產依城區地形、熱量、降水與河流決定。史實劇本選史實壽命時，部分武將會逐年成長。','試行は新規開始時のみ選べます。地形・気温・降水・河川で収穫が変化します。史実シナリオで寿命を史実にすると一部の武将が年代に応じて成長します。')}</p>
@@ -2042,7 +2042,7 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-map-month="${date.month}" ${rim?'data-rim="510"':''} ${survey?'data-gis="426"':''} data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 3H4V1L10 5L4 9V7H0Z" fill="#ffedb0" stroke="#123c46" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${survey?'':globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${chart?.delta?.ground()||''}${canalWater}${!preview&&view.catalog.weather?'<g id="map-ice-field" aria-hidden="true" pointer-events="none"></g>':''}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${topicLayer('commerce-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-storms" aria-hidden="true" pointer-events="none"></g><g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${survey?.lines||''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${rim?.layer(locationText,activeIds.has('purusa'))||''}${castles}${survey?.icons||''}${docks?.icons()||''}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-map-month="${date.month}" ${rim?'data-rim="510"':''} ${survey?'data-gis="426"':''} data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 3H4V1L10 5L4 9V7H0Z" fill="#ffedb0" stroke="#123c46" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><g id="map-detail" pointer-events="none" aria-hidden="true"></g>${survey?'':globalThis.GameMapLandscape?.estuaries?.(world.projection)||''}${chart?.delta?.ground()||''}${canalWater}${!preview&&view.catalog.weather?'<g id="map-ice-field" aria-hidden="true" pointer-events="none"></g>':''}<rect id="map-horizon" width="1" height="1" fill="url(#ridge-air)" pointer-events="none" aria-hidden="true" transform="scale(0)"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${topicLayer('people-areas')}${topicLayer('commerce-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-storms" aria-hidden="true" pointer-events="none"></g><g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${survey?.lines||''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${missionChart&&world.projection==='eqc'?missionChart.voyageLines(extent.project,destination,false,itinerary):''}<g id="bridge-layer" pointer-events="none"><g class="bridge-register">${bridges}</g></g><g id="merchant-shipping" aria-hidden="true"></g>${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${rim?.layer(locationText,activeIds.has('purusa'))||''}${castles}${survey?.icons||''}${docks?.icons()||''}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}${topicLayer('mineral-marks')}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  ${landscape&&!mapAction?`<div class="season-tablet" data-season-month="${date.month}">${date.year}年 ${date.month}月 <b>${landscape.seasonName(date.month)}</b></div>`:''}
  ${!mapAction&&extent?extent.controls(locationText):''}
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
@@ -2088,7 +2088,7 @@ function renderMap(){
  // Refresh handlers even when the SVG is retained: commands replace the game
  // snapshot, so city clicks must read the current phase, owners and board.
  const districts=canInspect?bindDistrictPreview(preview,active,world):null;
- const choose=(id,inspect=false)=>{
+ const choose=(id,inspect=false,focusPoint=null)=>{
   if(busy)return;
   if(districts&&preview.district){
    // A location jump in district mode inspects area without changing sides.
@@ -2112,7 +2112,7 @@ function renderMap(){
     if(game.extension?.pending_succession?.[game.player])renderSuccession();else renderCity();
    }
   }
-  if(!inspect){const city=board.find(c=>c.id===id);if(city)mapNavigation.focus(...cityPoint(city),mapCamera?.zoom||1);}
+  if(!inspect){const city=board.find(c=>c.id===id);if(city)mapNavigation.focus(...(focusPoint||cityPoint(city)),mapCamera?.zoom||1);}
   // At close range the realm sheet uses a dense, focus-independent
   // layout. Only change selection here. Recompute sparse/metric labels
   // normally, and invalidate reuse for the next game-driven render.
@@ -2144,6 +2144,7 @@ function renderMap(){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
    $('#world-map').dataset.ink=ink;
+   $('#world-map').style?.setProperty('--mine-scale',Math.min(1.4,1/scale));
    $('#world-map').style?.setProperty('--sailing-scale',Math.min(.95,1/scale));
    landscape?.prepareRoads?.($('#world-map'));
    $('#world-map').style?.setProperty('--bridge-width',Math.max(.85,5.4/scale)+'px');
@@ -2213,11 +2214,17 @@ function renderMap(){
    bindTarget:bindMapTarget,redraw:reuseMap?null:()=>{if(lastScale)navigationControls(lastScale,true);},
    standard:id=>globalThis.GameMapLandscape?.standard?.(factionsById.get(id),date),
    translate:value=>GameI18n.t(value),owner:id=>GameI18n.t(ownerName(owners[id],id)),
-   locate:id=>{
+   locate:(id,deposit,event)=>{
+    if(deposit&&(mapAction||event&&mapNavigation.shouldSuppressClick(event)))return;
     if(busy||!activeIds.has(id))return;
     const destination=board.find(c=>c.id===id);
-    mapNavigation.focus(...cityPoint(destination),Math.max(3,mapCamera.zoom));
-    choose(id);$(`[data-city="${id}"]`)?.focus({preventScroll:true});
+    const mine=deposit&&view.catalog.mineral_sites?.find(m=>m.id===deposit&&m.city===id);
+    const point=mine?GameMapCommerce.point(mine,world):cityPoint(destination);
+    mapNavigation.focus(...point,Math.max(mine?8:3,mapCamera.zoom));
+    choose(id,false,point);
+    $('#mineral-marks [data-selected]')?.removeAttribute('data-selected');
+    if(mine)$(`#mineral-marks [data-mine="${mine.id}"]`)?.setAttribute('data-selected','');
+    $(`[data-city="${id}"]`)?.focus({preventScroll:true});
    }
   });
  }

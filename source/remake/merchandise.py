@@ -5,12 +5,12 @@ from functools import lru_cache
 from math import ceil
 
 from . import (agriculture as ag, cattle_freight, cattle_routes as roads, command_books,
-               dynamic_diplomacy, industry as ind, strategy)
+               dynamic_diplomacy, industry as ind, mining, strategy)
 from .industry import require, natural, stock, change, note, PRICE
 
-PAYMENT = ('grain','silk','brocade','salt','iron','timber','spice')
+PAYMENT = ('grain','silk','brocade','salt','iron','timber','spice') + mining.BARTER
 LIGHT = {'silk','brocade','tea','spice','rope','rattan','hide'}
-HEAVY = {'timber','iron','tools','grain','catapult','woodox','horsecart'}
+HEAVY = {'timber','iron','tools','grain','catapult','woodox','horsecart'} | set(mining.COST) | {'copper','bronze','lead','tin'}
 POLICIES = ('gold','grain_silk','wuzhu','hundred','five_hundred','thousand','repeal')
 
 
@@ -45,6 +45,11 @@ def policies(game,state,p):
 
 
 def accepted(p,seller):
+    base = customary(p,seller)
+    return base + mining.BARTER if p['stage']>=8 else base
+
+
+def customary(p,seller):
     mode = p['policy'].get(seller.owner,'gold')
     if mode=='grain_silk':
         return ('grain','silk','brocade','iron')
@@ -207,7 +212,7 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True):
             return []
     value = price(p,seller,buyer,good,terms[0])
     minimum = ind.policy(p['towns'][seller.id],good)['profit']
-    if not local and (minimum and value-estimate(good)<minimum or seller.gold+value*n>100000000):
+    if not local and (minimum and value-estimate(good,p['stage'])<minimum or seller.gold+value*n>100000000):
         return []
     out = paths(game,state,buyer.owner,seller.id,buyer.id,good,n)
     if not out:
@@ -238,13 +243,17 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True):
     return result
 
 
-def estimate(good):
+def estimate(good,stage=7):
+    if stage>=8 and good in mining.COST:
+        return mining.COST[good]
+    if good in mining.RECIPES and stage<8:
+        return ceil(ind.COST[good]*85/100) if good in ind.COST else 0
     if good in strategy.HULLS:
         return strategy.HULLS[good][0]
-    if good in ind.COST:
+    if good in ind.COST and good not in mining.RECIPES:
         return ceil(ind.COST[good]*85/100)
     if good in ind.RECIPES:
-        return ind.RECIPES[good][2]+sum(estimate(g)*n for g,n in ind.RECIPES[good][3].items())
+        return ind.RECIPES[good][2]+sum(estimate(g,stage)*n for g,n in ind.RECIPES[good][3].items())
     return {'horses':36,'pack':24,'grain':0}.get(good,0)
 
 

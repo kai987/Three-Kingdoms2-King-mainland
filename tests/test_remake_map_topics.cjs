@@ -133,3 +133,23 @@ console.log('Map 2.0: columns, single scans, convoy ownership, duplicate suppres
  assert.equal(panel.label('c','丙'),'丙');
  console.log('Commerce: shared district cache, market access, horse classes, mixed freight, ownership, revisions and observer passed');
 }
+
+{
+ const commerce=require('../game/map-commerce.js');
+ const local={raw:['iron','timber'],crafts:[],product:'iron'};
+ const sites=['gold_ore','iron_ore','well_salt'].map((kind,i)=>({kind,id:'id'+i,city:'a',
+  pin:[10+i,20],name:['礦','鉱'],remaining:10,capacity:20,level:1,running:true,evidence:'region'}));
+ const context={active:[{id:'a'}],game:{player:'han',cities:{a:{owner:'han'}},
+  extension:{strategy_council:{industry:{stage:8}}}},catalog:{local_products:{a:local},
+  mineral_sites:[...sites,{id:'outer',city:'b',kind:'sea_salt'}]}};
+ const input=JSON.stringify(context),report=commerce.prepare(context);
+ const filter=k=>commerce.project(report,'resources',k,false);
+ assert.deepEqual(report.rows.get('a').local.raw,['timber']);
+ assert.equal(filter('minerals').values.size,1);
+ assert.deepEqual(filter('minerals').pins,sites);
+ assert.deepEqual(filter('gold_ore').pins,[sites[0]]);
+ assert.deepEqual(filter('rock_salt').pins,[]);
+ assert.equal(commerce.project(report,'trade','stock',true).pins.length,0);
+ assert.equal(JSON.stringify(context),input);
+ console.log('Mineral sites: three separate pins, one district, no hidden hosts or virtual iron');
+}

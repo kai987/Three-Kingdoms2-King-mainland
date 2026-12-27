@@ -273,7 +273,7 @@
      return;
     }
     modal.close();
-    if(button.dataset.locate)locate(button.dataset.locate);
+    if(button.dataset.locate)locate(button.dataset.locate,button.dataset.deposit);
    };
    modal.showModal();
    modal.scrollTop=0;

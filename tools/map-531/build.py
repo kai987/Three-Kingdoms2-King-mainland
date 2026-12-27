@@ -37,15 +37,19 @@ for key,row in data['locations'].items():
     tiles[key]=[climate,''.join(map(str,grid.flat))]
 # Intern identical road sets and tiles across dates.
 atlas={}; indices={}; boards=[]
-for epoch,sites in data['openings'].items():
-    atlas[epoch]={}
-    for city,(key,roads,entries) in sites.items():
-        item=[key,roads,entries]
-        ident=json.dumps(item,sort_keys=True)
-        if ident not in indices:
-            indices[ident]=len(boards)
-            boards.append(item)
-        atlas[epoch][city]=indices[ident]
+# Append new boards only after all the old IDs have been assigned.
+for extra in (False, True):
+    for epoch,sites in data['openings'].items():
+        atlas.setdefault(epoch,{})
+        for city,(key,roads,entries) in sites.items():
+            if (city in data['extra']) != extra:
+                continue
+            item=[key,roads,entries]
+            ident=json.dumps(item,sort_keys=True)
+            if ident not in indices:
+                indices[ident]=len(boards)
+                boards.append(item)
+            atlas[epoch][city]=indices[ident]
 output=json.dumps(dict(tiles=tiles,boards=boards,dates=atlas),separators=(',',':'))+'\n'
 dest=Path('game/config/battle-survey.json')
 if '--check' in sys.argv:assert dest.read_text()==output

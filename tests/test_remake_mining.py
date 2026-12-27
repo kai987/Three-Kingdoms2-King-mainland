@@ -1,0 +1,255 @@
+"""Mine rights, stock conservation, monthly guards, crafting and two-sided freight."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'source'))
+from remake import command_books, industry as ind, industry_ai, merchandise, mining, strategy
+from remake.errors import GameError
+from remake.session import CampaignSession
+
+
+def launch(opening='184-02', faction='han', stage=8, world=True):
+    ss = CampaignSession([ROOT/f'game/data/campaigns/{opening}.json'], record_journal=False)
+    rules = json.loads((ROOT/'docs/verification/map-567/rules.json').read_text())
+    ss.command('new', dict(rules, full_world=world, faction=faction, agriculture=5,
+                           cattle_freight=True, industry=stage, seed=18402), 0)
+    return ss
+
+
+class Mines(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.session = launch()
+        cls.original = cls.session.export_save(compact=True)
+
+    def setUp(self):
+        self.ss = self.session
+        self.ss.load_save(self.original, self.ss.revision)
+        self.refresh()
+
+    def refresh(self):
+        self.g = self.ss.game
+        self.s = self.g.state
+        self.c = self.s.cities['henan']
+        self.p = ind.pool(self.s)
+        self.town = self.p['towns']['henan']
+        self.mine = self.p.get('mining', {}).get('tie')
+
+    def order(self, op, **data):
+        self.ss.command('strategy', dict(city=self.c.id, action='industry', op=op, **data), self.ss.revision)
+        self.refresh()
+
+    def test_controls_save_and_bad_orders(self):
+        self.assertFalse(self.town['stock'].get('iron'))
+        start = self.c.gold
+        books = command_books.remaining(self.s, self.s.player)
+        self.order('develop_site', site='tie')
+        self.order('pause_site', site='tie')
+        self.order('resume_site', site='tie')
+        self.order('develop_site', site='tie')
+        self.assertEqual((self.mine['level'], self.c.gold), (2, start-180))
+        self.assertEqual(command_books.remaining(self.s, self.s.player), books-2)
+        saved = self.ss.export_save(compact=True)
+        for op, arg in [('develop_site', dict(site='tie')), ('pause_site', dict(site='zhaoyuan')),
+                        ('develop_site', dict(site='khewra')), ('gather', dict(good='iron')),
+                        ('resume_site', dict(site='tie')), ('develop_site', dict(site=[]))]:
+            with self.assertRaises(GameError):
+                self.order(op, **arg)
+            self.assertEqual(self.ss.export_save(compact=True), saved)
+        self.ss.load_save(saved, self.ss.revision)
+        self.assertEqual(self.ss.export_save(compact=True), saved)
+
+    def test_save_rejects_spoofing(self):
+        for changes in [dict(city='donglai'), dict(level=True), dict(running=True),
+                        dict(level=3), dict(level=1, extracted=-1), dict(level=2, extracted=289),
+                        dict(level=1, extracted=288, running=True), dict(extra=True)]:
+            copy = deepcopy(self.s)
+            ind.pool(copy)['mining']['tie'].update(changes)
+            with self.assertRaises(ValueError):
+                strategy.validate(self.g, copy)
+        del self.p['mining']['tie']
+        with self.assertRaises(ValueError):
+            strategy.validate(self.g, self.s)
+
+    def test_calendar_player_observer_and_depletion(self):
+        self.order('develop_site', site='tie')
+        for player in ('han', 'observer'):
+            s = deepcopy(self.s)
+            s.player = player
+            p = ind.pool(s)
+            m = p['mining']['tie']
+            m.update(level=2, extracted=287)
+            c = s.cities['henan']
+            gold, grain = c.gold, c.grain
+            with patch.object(mining, 'extract', wraps=mining.extract) as settle, \
+                 patch.object(ind, 'incoming', wraps=ind.incoming) as scan:
+                for s.day in (1, 11, 21):
+                    strategy.settle(self.g, s)
+                    strategy.settle(self.g, s)
+                    ind.tick(self.g, s, s.extension[strategy.KEY], None)
+                    self.assertEqual(settle.call_count, int(s.day == 21))
+                    s.turn += 1
+                self.assertEqual(scan.call_count, 1)
+            self.assertFalse(m['running'])
+            self.assertEqual((m['extracted'], c.gold, c.grain), (288, gold-4, grain-10))
+            self.assertEqual(p['towns']['henan']['produced'], {'iron_ore': 1})
+            with self.assertRaises(GameError):
+                mining.operate(s, p, c, 'tie', 'resume_site')
+
+    def test_forecast_and_reordered_save_compete_for_last_slot(self):
+        self.mine.update(level=2, running=True)
+        self.p['mining']['mianchi'].update(level=1, running=True)
+        ind.change(self.town, 'iron_ore', 11)
+        self.p['mining'] = dict(reversed(list(self.p['mining'].items())))
+        with patch.object(ind, 'incoming', wraps=ind.incoming) as scan:
+            council = self.s.extension[strategy.KEY]
+            forecast = ind.view(self.g, self.s, council, {})['cities']['henan']['extraction']
+            self.assertEqual(scan.call_count, 1)
+        self.assertEqual(forecast, {'tie':1, 'mianchi':0})
+        mining.extract(self.s, self.p)
+        self.assertEqual((self.mine['extracted'], self.p['mining']['mianchi']['extracted']), (1, 0))
+        self.assertEqual(ind.stock(self.town, 'iron_ore'), 12)
+
+    def test_full_incoming_floor_pause_and_conquest(self):
+        self.mine.update(level=2, running=True)
+        self.c.gold, self.c.grain = 500, 1000
+        ind.change(self.town, 'iron_ore', 11)
+        self.p['orders'] = [dict(cargo=[dict(good='iron_ore', amount=1, **{'from':'pei','to':'henan'})])]
+        mining.extract(self.s, self.p)
+        self.p['orders'].clear()
+        self.c.gold = 103
+        mining.extract(self.s, self.p)
+        self.c.gold, self.c.grain = 500, 509
+        mining.extract(self.s, self.p)
+        self.assertEqual(self.mine['extracted'], 0)
+        self.c.grain = 1000
+        mining.extract(self.s, self.p)
+        self.assertEqual((self.c.gold, self.c.grain, self.mine['extracted']), (496, 990, 1))
+        self.c.owner = 'neutral'
+        ind.synchronize(self.s, self.s.extension[strategy.KEY])
+        self.assertFalse(self.mine['running'])
+        ind.change(self.town, 'iron_ore', -12)
+        self.c.owner = 'han'
+        ind.synchronize(self.s, self.s.extension[strategy.KEY])
+        mining.extract(self.s, self.p)
+        self.assertEqual(self.mine['extracted'], 1)
+
+    def test_all_products_at_real_hosts_and_salt(self):
+        for m in self.p['mining'].values():
+            c = self.s.cities[m['city']]
+            c.owner, c.gold, c.grain = 'han', 500, 1000
+            m.update(level=1, running=True)
+        with patch.object(ind, 'incoming', wraps=ind.incoming) as scan:
+            mining.extract(self.s, self.p)
+            self.assertEqual(scan.call_count, 1)
+        self.assertEqual(sum(sum(t['produced'].values()) for t in self.p['towns'].values()), 58)
+        self.assertEqual({g for t in self.p['towns'].values() for g in t['produced']}, mining.COST.keys())
+        for item in mining.view(self.s):
+            self.assertEqual(item['remaining'], None if item['kind']=='sea_salt' else item['capacity']-1)
+            self.assertIn(item['kind'], ind.goods(self.p))
+        self.assertEqual(merchandise.profile('iron_ore'), 'heavy')
+
+    def test_smelting_consumes_once_then_feeds_tools(self):
+        self.order('develop_site', site='tie')
+        mining.extract(self.s, self.p)
+        self.order('upgrade')
+        self.order('appoint', actor=self.c.roster.officer_ids[0])
+        self.order('craft', good='iron')
+        self.assertEqual(ind.stock(self.town, 'iron_ore'), 0)
+        self.assertEqual(ind.stock(self.town, 'iron'), 0)
+        saved = self.ss.export_save(compact=True)
+        self.ss.load_save(saved, self.ss.revision)
+        self.refresh()
+        supervisor = self.town['master']
+        self.town['master'] = None
+        def step():
+            strategy.settle(self.g, self.s)
+            self.s.turn += 1
+        step()
+        self.assertEqual(self.town['works'][0]['left'], 20)
+        self.town['master'] = supervisor
+        step()
+        step()
+        self.assertEqual(ind.stock(self.town, 'iron'), 1)
+        ind.change(self.town, 'timber', 1)
+        ind.crafting(self.g, self.s, self.p, self.c, self.town, 'craft', 'tools', set())
+        step()
+        step()
+        self.assertEqual(self.town['consumed'], dict(iron_ore=1, iron=1, timber=1))
+        self.assertEqual(ind.stock(self.town, 'tools'), 1)
+
+    def test_real_trade_swap_delivery_and_fresh_stock(self):
+        self.ss = launch('208-10', 'shu')
+        self.refresh()
+        src, dst = 'wuchang', 'jiangxia'
+        self.assertEqual(self.p['mining']['tonglushan']['city'], src)
+        self.p['mining']['tonglushan'].update(level=2, running=True)
+        mining.extract(self.s, self.p)
+        seller, buyer = self.p['towns'][src], self.p['towns'][dst]
+        ind.change(buyer, 'sea_salt', 1)
+        def bids():
+            return merchandise.inquiry(self.g, self.s, dst, 'copper_ore', 2)
+        bid = next(b for b in bids() if b['source']==src and b['payment']=='sea_salt')
+        merchandise.dispatch(self.s, self.p, bid, escort=True)
+        self.assertFalse(any(b['source']==src for b in bids()))
+        self.assertEqual(ind.stock(buyer, 'copper_ore') + ind.stock(seller, 'sea_salt'), 0)
+        saved = self.ss.export_save(compact=True)
+        self.ss.load_save(saved, self.ss.revision)
+        self.refresh()
+        for _ in range(18):
+            strategy.settle(self.g, self.s)
+            self.s.turn += 1
+            if not self.p['orders']:
+                break
+        self.assertFalse(self.p['orders'])
+        self.assertEqual(ind.stock(self.p['towns'][dst], 'copper_ore'), 2)
+        self.assertEqual(ind.stock(self.p['towns'][src], 'sea_salt'), 1)
+
+    def test_opt_in_and_legacy_iron(self):
+        self.ss = launch(stage=7, world=False)
+        self.refresh()
+        self.assertFalse(self.mine)
+        self.assertNotIn('gold_ore', ind.goods(self.p))
+        self.assertEqual(ind.stock(self.town, 'iron'), 3)
+        self.assertFalse(ind.blueprint(self.g,self.s,self.p,self.c,self.town,'iron',set())['allowed'])
+        self.order('enable', stage=8)
+        self.assertEqual(ind.stock(self.town, 'iron'), 3)
+        self.assertNotIn('khewra', self.p['mining'])
+        self.assertEqual(len(self.p['mining']), 47)
+        self.assertNotIn('iron', ind.materials(8,'henan'))
+        self.assertNotIn('salt', ind.materials(8,'shujun'))
+
+    def test_observer_takes_over_recently_captured_mine_city(self):
+        from remake import occupation_budget
+        ss = launch(faction='observer')
+        s = ss.game.state
+        occupation_budget.captured(s, s.cities['henan'])
+        record = deepcopy(s.extension[occupation_budget.FIELD])
+        before = deepcopy(ind.pool(s))
+        for owner in ('han', 'observer'):
+            ss.command('observer_control', dict(faction=owner), ss.revision)
+            self.assertEqual(ss.game.state.extension[occupation_budget.FIELD], record)
+            self.assertEqual(ind.pool(ss.game.state), before)
+        self.s.extension[occupation_budget.FIELD] = record
+        with self.assertRaises(ValueError):
+            occupation_budget.validate(self.g, self.s)
+
+    def test_delegated_selective_operation(self):
+        self.town['auto'] = True
+        self.s.day = 21
+        with patch.object(mining, 'operate', wraps=mining.operate) as op:
+            industry_ai.plan(self.g, self.s, self.s.extension[strategy.KEY])
+            first = op.call_count
+            industry_ai.plan(self.g, self.s, self.s.extension[strategy.KEY])
+            self.assertEqual(op.call_count, first)
+        self.assertTrue(self.mine['running'])
+        self.assertFalse(self.p['mining']['mianchi']['running'])
+
+
+if __name__ == '__main__':
+    unittest.main()

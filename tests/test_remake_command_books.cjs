@@ -86,3 +86,9 @@ dialogContext.queueAllocationClose({city:'first',flow:'replacement'});dialogCont
 view.catalog.command_books.turn=4;view.game.turn=4;attach(view,3);assert.equal(api.row(view).remaining,3);
 exhaust(view);assert.equal(api.row(view).used,3);
 console.log('command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed');
+
+const working=JSON.parse(snapshot);
+working.catalog.command_books.costs.strategy=1;
+for(const [op,cost] of [['develop_site',1],['pause_site',0],['resume_site',0]]){
+ assert.equal(api.cost(working,'strategy',{action:'industry',op}),cost);
+}

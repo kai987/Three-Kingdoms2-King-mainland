@@ -1,6 +1,6 @@
 """Conservative monthly procurement. No extra books, income or free deliveries."""
 from collections import defaultdict
-from . import (agriculture, command_books, domestic, industry as ind, merchandise as trade,
+from . import (agriculture, command_books, domestic, industry as ind, merchandise as trade, mining,
                payroll, shipyards)
 from .industry import stock
 
@@ -35,6 +35,7 @@ def plan(game,state,council):
             if not edge.get('one_way'):
                 ports[b].add(edge['mode'])
     indexed=ind.incoming(p)
+    mines=mining.districts(frozenset(state.cities)) if p['stage']>=8 else {}
     requested=set(indexed)
     occupied=set()
     busy=set()
@@ -60,6 +61,10 @@ def plan(game,state,council):
             r=p['towns'][key]
             rank=ind.region(key)[0]
             horse='pack' if key in ind.PONY else 'horses'
+            unopened=next((i for i in mines.get(key,()) if not p['mining'][i]['level']),None)
+            if unopened and budget>=mining.BUILD[0]:
+                mining.operate(state,p,city,unopened,'develop_site')
+                continue
             if rank and r['mature'] and r['raised']<rank and ind.room(p,key,horse,indexed)>0:
                 n=min(budget//36,rank-r['raised'],r['mature'],ind.room(p,key,horse,indexed))
                 ind.ranch(state,city,p,r,'raise',n,indexed)
@@ -105,6 +110,14 @@ def plan(game,state,council):
                 if actor is not None:
                     if ind.master(state,city,r,absent):
                         actor=r['master']
+                    if p['stage']>=8:
+                        product=next((g for g,(level,_,cost,inputs,_) in mining.RECIPES.items()
+                            if level<=r['level'] and cost<=budget and ind.room(p,key,g,indexed)>0
+                            and all(stock(r,m)>=n for m,n in inputs.items())),None)
+                        if product:
+                            r['master']=actor
+                            ind.crafting(game,state,p,city,r,'craft',product,absent,indexed)
+                            continue
                     missing=next((g for g in ('iron','timber') if not stock(r,g)),None)
                     if not missing and ind.room(p,key,'tools',indexed)>0:
                         r['master']=actor
@@ -112,7 +125,7 @@ def plan(game,state,council):
                         continue
                     if missing:
                         need=missing
-                        if need in ind.region(key)[1] and ind.room(p,key,need,indexed)>0:
+                        if need in ind.materials(p['stage'],key) and ind.room(p,key,need,indexed)>0:
                             ind.gather(state,city,p,r,need,indexed)
                             continue
             if not stock(r,need) and (key,need) not in requested:

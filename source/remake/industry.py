@@ -3,7 +3,7 @@ from functools import lru_cache
 from math import ceil
 
 from . import (agriculture, cattle_freight, command_books, domestic,
-               economic_regions, strategy, strategy_economy)
+               economic_regions, mining, strategy, strategy_economy)
 from .errors import GameError
 
 FIELD = 'industry'
@@ -12,6 +12,7 @@ LIMIT = 12
 PRICE = dict(horses=60, pack=32, iron=21, timber=17, rope=14, silk=30, salt=20,
              hide=18, tea=22, spice=29, rattan=17, tools=12, brocade=35, shield=49,
              bow=72, catapult=108, woodox=81, horsecart=95, vine=55, grain=10)
+PRICE.update(mining.PRICE)
 PRICE.update({k:v[0]*6//5 for k,v in strategy.HULLS.items()})
 RANCH = set('wuwei zhangye jiuquan jincheng longxi tianshui anding dunhuang shuofang '
             'wuyuan yunzhong yanmen dingxiang shanggu yuyang dai liaoxi youbeiping '
@@ -35,6 +36,7 @@ RECIPES = {
     'horsecart': (3,50,19,dict(timber=2,iron=1),234),
     'vine': (2,40,15,dict(rattan=2,hide=1),0),
 }
+RECIPES.update(mining.RECIPES)
 TECH = {'catapult','bow','woodox','horsecart','vine'}
 COST = dict(iron=10,timber=8,silk=16,salt=9,hide=8,rattan=8,spice=14,tea=11)
 
@@ -86,6 +88,11 @@ def region(key):
     return rank,tuple(sorted(raw)),tuple(sorted(crafts)),area in ('jiangdong','jingxiang')
 
 
+def materials(stage,key):
+    raw = region(key)[1]
+    return raw if stage<8 else tuple(g for g in raw if g not in ('iron','salt'))
+
+
 def quarter(state):
     return state.year*4+(state.month-1)//3
 
@@ -105,18 +112,18 @@ def change(row,good,n):
 
 def initial(state,city,stage):
     key = city.id
-    rank,raw,_,_ = region(key)
+    rank = region(key)[0]
     row = dict(owner=city.owner,level=0,master=None,stock={},arms={},exports={},used={},
                mature=rank,brood=[],season=quarter(state),raised=0,works=[],yard=0,
                auto=False,spent=0,produced={},consumed={})
     if stage>=4:
-        for good in raw:
+        for good in materials(stage,key):
             change(row,good,min(3,LIMIT-stock(row,good)))
     return row
 
 
 def enable(game,state,stage):
-    require(natural(stage,3,7) and cattle_freight.book(state) is not None,
+    require(natural(stage,3,8) and cattle_freight.book(state) is not None,
             '請先啟用官牛商隊運輸。')
     council = state.extension.setdefault(strategy.KEY,strategy.new_pool())
     p = council.get(FIELD)
@@ -129,9 +136,11 @@ def enable(game,state,stage):
     p['stage'] = prior
     synchronize(state,council)
     p['stage'] = stage
+    if stage>=8:
+        p['mining'] = {}
     if prior<4<=stage:
         for key,r in p['towns'].items():
-            for good in region(key)[1]:
+            for good in materials(stage,key):
                 change(r,good,min(3,LIMIT-stock(r,good)))
         for key,old in council.pop('works',{}).items():
             r = p['towns'][key]
@@ -152,6 +161,8 @@ def enable(game,state,stage):
 
 def synchronize(state,council):
     p = council[FIELD]
+    if p['stage']>=8:
+        mining.reconcile(state,p)
     for k,c in state.cities.items():
         row = p['towns'].get(k)
         if not row:
@@ -237,7 +248,7 @@ def blueprint(game,state,p,city,r,good,absent):
     level,days,cost,items,year = RECIPES[good]
     local = good in region(city.id)[2]
     known = good not in TECH or good in p['knowledge'].get(city.owner,[])
-    allowed = (state.year>=year and (good!='vine' or game.catalog.data['main_scenario']['group']=='if'))
+    allowed = ((good not in mining.RECIPES or p['stage']>=8) and state.year>=year and (good!='vine' or game.catalog.data['main_scenario']['group']=='if'))
     staffed = master(state,city,r,absent)
     return dict(level=level,days=days*4//5 if local else days,cost=cost,items=items,year=year,
                 local=local,known=known,allowed=allowed,staffed=staffed,
@@ -326,7 +337,7 @@ def equipped_damage(state,actor,victim,piece,target,loss):
 
 
 def gather(state,city,p,r,good,holds=None):
-    require(good in region(city.id)[1] and room(p,city.id,good,holds)>0)
+    require(good in materials(p['stage'],city.id) and room(p,city.id,good,holds)>0)
     pay(state,city,r,ceil(COST[good]*85/100))
     change(r,good,1)
     count(r,'produced',good,1)
@@ -352,6 +363,9 @@ def order(game,state,city,council,data):
     elif op=='issue':
         fields('good','amount')
         issue(state,city,p,r,good,n)
+    elif op in ('develop_site','pause_site','resume_site'):
+        fields('site')
+        mining.operate(state,p,city,data['site'],op)
     elif op=='policy':
         fields('good','reserve','limit','profit','partner')
         require(good in goods(p) and all(natural(data[k],0,LIMIT) for k in ('reserve','limit'))
@@ -393,9 +407,15 @@ def order(game,state,city,council,data):
 
 
 def goods(p):
-    if p['stage']==3:
+    return _goods(p['stage'])
+
+
+@lru_cache(maxsize=6)
+def _goods(stage):
+    if stage==3:
         return ('horses','pack')
-    return tuple(g for g in PRICE if (p['stage']>=5 or g not in strategy.HULLS))
+    return tuple(g for g in PRICE if (stage>=5 or g not in strategy.HULLS)
+                 and (stage>=8 or g not in mining.PRICE))
 
 
 def policy(r,good):
@@ -428,6 +448,8 @@ def tick(game,state,council,routes):
                     note(state,p,c.owner,k,'complete',w['good'],1)
         if state.day==21:
             r['used'].clear()
+    if p['stage']>=8 and state.day==21:
+        mining.extract(state,p)
     merchandise.advance(game,state,p)
 
 
@@ -440,28 +462,41 @@ def view(game,state,council,ports,*,marching=None):
         holds = incoming(p)
         from .shipyards import plans
         result = {}
+        available = goods(p)
         for k,r in p['towns'].items():
             c = state.cities[k]
             if c.owner!=state.player:
                 continue
-            rank,raw,crafts,port = region(k)
+            rank,_,_,port = region(k)
+            raw = materials(p['stage'],k)
             result[k] = dict(ships=plans(state,p,k,{v['mode'] for v in ports.get(k,())},holds),rank=rank,local={g:ceil(COST[g]*85/100) for g in raw},
                 shipwright=port,pony=k in PONY,
-                free={g:room(p,k,g,holds) for g in goods(p)},policy={g:policy(r,g) for g in goods(p)},
-                plans={g:blueprint(game,state,p,c,r,g,absent) for g in RECIPES},
+                free={g:room(p,k,g,holds) for g in available},policy={g:policy(r,g) for g in available},
+                plans={g:blueprint(game,state,p,c,r,g,absent) for g in RECIPES
+                       if p['stage']>=8 or g not in mining.RECIPES},
                 officers=[i for i in c.roster.officer_ids if i not in absent and domestic._working(state,c.owner,i)])
-        return dict(cities=result,goods=list(goods(p)),prices=PRICE)
+        if p['stage']>=8:
+            hosts = {k:ids for k,ids in mining.districts(frozenset(state.cities)).items() if k in result}
+            forecast = dict(mining.production(state,p,hosts,holds))
+            for k,ids in hosts.items():
+                result[k]['extraction'] = {i:forecast.get(i,0) for i in ids}
+        prices = PRICE if p['stage']>=8 else {g:v for g,v in PRICE.items() if g not in mining.PRICE}
+        return dict(cities=result,goods=list(available),prices=prices)
 
 
 def validate(game,state,council,valid):
     from . import merchandise, shipyards, route_network, route_hazards
     p=council[FIELD]
     valid(isinstance(p,dict) and set(p)=={'stage','towns','knowledge','orders','next','last','archive',
-          'carrier','unclaimed','combat','notes','policy','serial','planned','losses'})
-    valid(natural(p['stage'],3,7) and cattle_freight.book(state) is not None
+          'carrier','unclaimed','combat','notes','policy','serial','planned','losses'} |
+          ({'mining'} if p.get('stage')==8 else set()))
+    valid(natural(p['stage'],3,8) and cattle_freight.book(state) is not None
           and all(natural(p[k],1) for k in ('next','serial')) and natural(p['carrier'])
           and natural(p['last'],state.turn-1,state.turn-1) and natural(p['planned'],0,state.turn)
           and isinstance(p['towns'],dict) and p['towns'].keys()==state.cities.keys())
+    if p['stage']>=8:
+        mining.validate(state,p,valid)
+    allowed = PRICE.keys() if p['stage']>=8 else PRICE.keys()-mining.PRICE.keys()
     valid(isinstance(p['policy'],dict) and all(k in game.catalog.factions and v in merchandise.POLICIES
           for k,v in p['policy'].items()) and isinstance(p['knowledge'],dict))
     for owner,values in p['knowledge'].items():
@@ -537,13 +572,13 @@ def validate(game,state,council,valid):
               and type(r['auto']) is bool and (r['master'] is None or r['master'] in state.officers))
         for table,maxval in (('stock',LIMIT),('arms',LIMIT),('used',LIMIT),('produced',10**9),('consumed',10**9)):
             values=r[table]
-            valid(isinstance(values,dict) and values.keys()<=(ARMS if table=='arms' else PRICE.keys())
+            valid(isinstance(values,dict) and values.keys()<=(ARMS if table=='arms' else allowed)
                   and all(natural(n,0,maxval) for n in values.values()))
         valid(isinstance(r['brood'],list) and all(natural(q,0,quarter(state)+4) and natural(n,1,region(k)[0])
               for q,n in r['brood']) and sum(n for q,n in r['brood'])<=region(k)[0]*4)
         valid(isinstance(r['exports'],dict))
         for g,obj in r['exports'].items():
-            valid(g in PRICE and isinstance(obj,dict) and set(obj)=={'limit','reserve','profit','partner'}
+            valid(g in allowed and isinstance(obj,dict) and set(obj)=={'limit','reserve','profit','partner'}
                   and natural(obj['limit'],0,LIMIT) and natural(obj['reserve'],0,LIMIT) and natural(obj['profit'],0,200)
                   and (obj['partner']=='' or obj['partner'] in game.catalog.factions))
         valid(isinstance(r['works'],list) and len(r['works'])<=r['level']+2)
@@ -552,7 +587,8 @@ def validate(game,state,council,valid):
                   and w['good'] in RECIPES.keys()|strategy.HULLS.keys() and isinstance(w['inputs'],dict)
                   and all(g in PRICE and natural(n,1,3) for g,n in w['inputs'].items()))
             if w['good'] in RECIPES:
-                valid(p['stage']>=4 and r['level']>=RECIPES[w['good']][0]
+                valid(p['stage']>=4 and (p['stage']>=8 or w['good'] not in mining.RECIPES)
+                      and r['level']>=RECIPES[w['good']][0]
                       and w['inputs']==RECIPES[w['good']][3] and w['left']<=RECIPES[w['good']][1])
             else:
                 valid(p['stage']>=5 and max(1,r['yard'])>=shipyards.TIERS[w['good']]

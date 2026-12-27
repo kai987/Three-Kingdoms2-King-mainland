@@ -4,7 +4,10 @@
 (function(root){
  const strategy=()=>root?root.GameStrategy:require('./strategy.js');
  const special={oxen:['耕牛','耕牛'],horses:['馬產','馬産'],shipwright:['造船','造船']};
- const resources={all:['全部產地','全産地'],workshop:['原有工坊特產','従来の工房特産'],minerals:['鐵材與鹽','鉄材と塩'],iron:null,salt:null,
+ const deposits={gold_ore:'#ffd351',silver_ore:'#e3edff',copper_ore:'#fa9052',iron_ore:'#86afca',tin_ore:'#9ed2b0',lead_ore:'#ad95cc',
+  sea_salt:'#68d8db',well_salt:'#ffeabc',lake_salt:'#88c0ef',rock_salt:'#ffbda9'};
+ const evidence={site:['遺址附近','遺跡周辺'],region:['區域推定','地域推定'],geology:['地質推定','地質推定']};
+ const resources={all:['全部產地','全産地'],workshop:['原有工坊特產','従来の工房特産'],minerals:['礦場與鹽場','鉱山・塩場'],...Object.fromEntries(Object.keys(deposits).map(k=>[k,null])),iron:null,salt:null,
   horses:null,oxen:null,silk:null,timber:null,hide:null,rattan:null,tea:null,spice:null,
   shipwright:null,brocade:null,bow:null,catapult:null,woodox:null,horsecart:null,shield:null,tools:null,vine:null};
  const trade={buy:['糧食買價','兵糧の買値'],sell:['糧食賣價','兵糧の売値'],stock:['市場存糧','市場の在庫'],
@@ -22,9 +25,12 @@
   const mine=(...owners)=>observer||owners.includes(game.player);
   for(const site of active){
    const id=site.id,owner=game.cities[id]?.owner,local=catalog.local_products?.[id];
-   const goods=local?[...local.raw,...local.crafts,...Object.keys(special).filter(key=>local[key])]:[];
-   rows.set(id,{site,goods,local,path:mesh?.paths[rows.size],market:mine(owner)?market?.cities[id]:null});
+   const traits=industry?.stage>=8&&local?{...local,raw:local.raw.filter(k=>k!=='iron'&&k!=='salt')}:local;
+   const goods=traits?[...traits.raw,...traits.crafts,...Object.keys(special).filter(key=>traits[key])]:[];
+   rows.set(id,{site,goods,local:traits,mines:[],path:mesh?.paths[rows.size],market:mine(owner)?market?.cities[id]:null});
   }
+  const mines=catalog.mineral_sites?.filter(m=>rows.has(m.city));
+  for(const m of mines||[])rows.get(m.city).mines.push(m);
   function shipment(from,to,good,amount,path,held=false,back=false){
    if(!rows.has(from)||!rows.has(to))return;
    traffic.push({from,to,good,amount,path,held,back});
@@ -67,13 +73,24 @@
       game.cities[from].owner===work.owner&&game.cities[to].owner===work.buyer)
     contracts.push({from,to,product:rows.get(from).local?.product});
   }
-  return {rows,traffic,borders,contracts,stage:industry?.stage||0};
+  return {rows,mines,traffic,borders,contracts,stage:industry?.stage||0};
  }
 
  function project(report,topic,filter,ja){
   const values=new Map(),routes=[];
   const links={border:report.borders,transit:report.traffic,supply:report.contracts};
-  if(topic==='trade'&&links[filter]){
+  const grouped=report.stage>=8&&['iron','salt'].includes(filter);
+  const detail=topic==='resources'&&!!report.mines&&(filter==='minerals'||filter in deposits||grouped);
+  const pins=topic!=='resources'||!report.mines?[]:report.mines.filter(m=>
+    filter==='minerals'||filter==='all'||filter===m.kind||grouped&&(filter==='iron'?m.kind==='iron_ore':m.kind.endsWith('_salt')));
+  if(detail){
+   for(const m of pins){
+    const row=report.rows.get(m.city);
+    if(values.has(m.city))continue;
+    const kinds=filter==='minerals'?[...new Set(row.mines.map(v=>v.kind))]:[m.kind];
+    values.set(m.city,kinds.map(k=>text(k,ja).slice(0,1)).join('·'));
+   }
+  }else if(topic==='trade'&&links[filter]){
    for(const route of links[filter]){
     routes.push(route);
     for(const key of new Set([route.from,route.to]))values.set(key,(values.get(key)||0)+1);
@@ -83,7 +100,10 @@
     if(Number.isFinite(market?.[filter]))values.set(id,market[filter]);
    }else if(local){
     if(filter==='workshop')values.set(id,strategy().goods[local.product][+ja]);
-    else if(filter==='all')values.set(id,production(local,ja,true));
+    else if(filter==='all'){
+     const kinds=report.rows.get(id).mines.map(m=>text(m.kind,ja)[0]);
+     values.set(id,[production(local,ja,true),...new Set(kinds)].filter(Boolean).join('·'));
+    }
     else if(filter==='minerals'){
      const raw=local.raw.filter(k=>k==='iron'||k==='salt');
      if(raw.length)values.set(id,raw.map(k=>text(k,ja)).join(''));
@@ -91,7 +111,7 @@
     else if(goods.includes(filter))values.set(id,text(filter,ja));
    }
   }
-  return {values,routes};
+  return {values,routes,detail,pins};
  }
 
  function horse(local,ja){
@@ -106,16 +126,58 @@
  }
  const palette={iron:'#449dd7',salt:'#f8ce69',horses:'#d48256',timber:'#7db156',spice:'#c282cd',
   tea:'#3cad83',silk:'#e37c9a',hide:'#c1976a',rattan:'#a5be5b',tools:'#889fc8'};
- function paint({stage,position,escape,language},report,{values,routes},topic,filter){
+ // Fixed geographic anchor. The icon changes size on screen, never the catchment.
+ function point(m,world){
+  const e=globalThis.GameMapExtent;
+  return world?.projection==='eqc'?m.pin:e.equalArea(...e.inverse(m.pin));
+ }
+ function caption(m,ja,enabled){
+  const reserve=m.remaining==null?(ja?'再生可':'可再生'):(ja?'残':'餘')+m.remaining+'/'+m.capacity;
+  const status=!enabled?'':m.remaining===0?(ja?'枯渇':'枯竭'):m.running?(ja?'操業中':'開工中'):
+    m.level?(ja?'休止':'停工'):(ja?'未開発':'未開發');
+  return [text(m.kind,ja),reserve,status,evidence[m.evidence][+ja]].filter(Boolean).join(' · ');
+ }
+ function mark(m,world,ja,enabled,escape){
+  const [x,y]=point(m,world),c=deposits[m.kind];
+  const rock=m.kind==='rock_salt',pit=rock||m.kind.endsWith('_ore');
+  const drawing=pit?
+   '<path fill="#887361" d="M-12 6-9-3-5-6-3-10 4-9 8-3 12 6Z"/>'+
+   '<path fill="#c2aa83" d="M-12 6-9-3-4-5-2-9 0-6-5 4Z"/>'+
+   '<path fill="#201916" d="M-5 6-4-3Q0-7 4-3L5 6Z"/>'+
+   '<path stroke="#edbc77" stroke-width="1.7" d="M-5 6-4-4H4L5 6M-6-4H6"/>'+
+   '<path fill="'+c+'" d="M-10 7-7 3-4 4-1 1 3 3 7 2 10 6 2 9Z"/>'+
+   '<path stroke="#fff7cd" d="M-6 5-4 5-1 2 2 3M5 4 7 3"/>':
+   '<path fill="'+c+'" d="M-12 4-3-2 11 1 12 5 3 10-11 7Z"/>'+
+   '<path fill="none" stroke="#956439" d="M-7 1 7 7M1-1-8 7M7 0-2 9"/>'+
+   (m.kind==='well_salt'?'<path fill="none" stroke="#633b21" stroke-width="3" d="M-8 4-3-9 2 4M-9-6H6V0"/><path stroke="#ffd69a" d="M-8 3-3-9 2 3M-9-6H6"/>':
+    m.kind==='sea_salt'?'<path stroke="#cdfbff" fill="none" d="M-10-3q3-4 6 0t6 0t6 0M-10-6q3-4 6 0t6 0t6 0"/>':
+    '<ellipse cx="-2" cy="-3" rx="8" ry="4" fill="#88c0ef" stroke="#f6efca"/>')+
+   '<path d="M-3 5 3-4 9 5 3 7Z" fill="#fff9df"/><path d="M3-4 9 5 3 7Z" fill="#b4c8cd"/>';
+  const status=m.remaining===0?'empty':m.running?'on':'idle';
+  return '<g data-mine="'+escape(m.id)+'" data-host="'+escape(m.city)+'" data-status="'+status+'" transform="translate('+x+' '+y+')">'+
+   '<title>'+escape(m.name[+ja]+' · '+caption(m,ja,enabled))+'</title><g class="mine-symbol">'+
+   '<path class="mine-focus" fill="none" stroke="#ffe699" stroke-width="2" d="M-14-7v-6h6m16 0h6v6m0 13v6H8m-16 0h-6V6"/>'+
+   '<ellipse cy="6" rx="11" ry="4" fill="#271b12" opacity=".68"/>'+drawing+
+   (m.running?'<path fill="#8ff49a" d="M5-8 9-12 13-8 9-4Z"/>':'')+'</g></g>';
+ }
+ function paint({stage,position,escape,language,world,locate},report,{values,routes,pins,detail},topic,filter){
   const layer=stage.querySelector('#commerce-areas');
   if(!layer||!position)return;
   const ja=language==='ja',key=stage.querySelector('#commerce-key');
+  const symbols=stage.querySelector('#mineral-marks');
+  if(symbols){
+   symbols.innerHTML=pins.map(m=>mark(m,world,ja,report.stage>=8,escape)).join('');
+   symbols.onclick=e=>{
+    const row=e.target.closest('[data-mine]');
+    if(row)locate(row.dataset.host,row.dataset.mine,e);
+   };
+  }
   const outbound=new Set(routes.map(r=>r.from)),inbound=new Set(routes.map(r=>r.to));
   const scale=['buy','sell','stock'].includes(filter);
   const maximum=scale?Math.max(1,...values.values()):1,minimum=scale&&values.size?Math.min(...values.values()):0;
   const ramp=['#387ab9','#29b4bb','#7fcd97','#ffce6b','#ef8053'];
   const legend=scale?(filter==='stock'?'':ja?'金 / 千糧　':'金／千糧　')+(ja?'青→橙':'藍→橙'):
-   filter==='minerals'?(ja?'青 鉄材・黄 塩':'藍 鐵材 · 黃 鹽'):
+   detail?pins.length+(ja?'か所':'處')+(report.stage>=8?(ja?'　◆ 操業中':'　◆ 開工中'):''):
    filter==='transit'||filter==='supply'?(ja?'橙 発・緑 着・紫 両方':'橙 發 · 綠 收 · 紫 雙向'):'';
   if(key)key.innerHTML='<strong>'+text(filter,ja)+' · '+values.size+(ja?'都市':'城')+'</strong>'+legend;
   layer.innerHTML=Array.from(values,([id,value])=>{
@@ -126,8 +188,8 @@
     let primary=filter;
     if(filter==='workshop')primary=local.product;
     if(filter==='all')primary=local.horses?'horses':local.raw.includes('salt')?'salt':local.raw[0];
-    if(filter==='minerals')primary=local.raw.includes('iron')?'iron':'salt';
-    fill=palette[primary]||'#44bcb1';
+    if(detail)primary=filter in deposits?filter:report.rows.get(id).mines[0]?.kind;
+    fill=deposits[primary]||palette[primary]||'#44bcb1';
    }else if(scale)fill=ramp[maximum===minimum?2:Math.round(4*(value-minimum)/(maximum-minimum))];
    else if(filter!=='border'&&outbound.has(id))fill=inbound.has(id)?'#c69adf':'#ff9956';
    return `<path data-commerce-city="${escape(id)}" fill="${fill}" d="${path}"/>`;
@@ -137,18 +199,28 @@
  function list(context,report,projection,topic,filter,city,t){
   const {escape,language}=context,ja=language==='ja',resource=topic==='resources';
   const label=k=>text(k,ja),name=id=>escape(city(id));
-  const {values,routes}=projection;
-  const options=Object.keys(resource?resources:trade).map(k=>
+  const {values,routes,detail,pins}=projection;
+  const options=Object.keys(resource?resources:trade).filter(k=>
+   report.stage<8||!['iron','salt'].includes(k)).map(k=>
    `<option value="${k}" ${filter===k?'selected':''}>${label(k)}</option>`).join('');
   const factory=report.stage>=4?t('本局採用實物生產。','この戦役は現物生産です。'):
    t('地域原料與工藝需開啟「④ 地域生產與工坊」。','地域の原料と技術は「④ 地域生産と工房」で有効になります。');
-  const notes=resource?factory+t('產地表示潛力，馬產按每季批次上限。鐵材與鹽按城計，無獨立礦點。藤甲限假想劇本。',
-   '産地は生産適性、馬産は季節ごとの上限。鉄材・塩は都市単位で独立した鉱山はありません。籐甲は仮想シナリオ限定です。'):
+  const notes=resource?(detail?(report.stage>=8?t('在軍議「生產」經營。綠菱表示開工。','軍議の「生産」で管理。緑の菱は操業中。'):
+   t('產地預覽。啟用「⑧ 礦冶與鹽業」後可開採。','産地の下見。「⑧ 鉱冶と製塩」で操業可能。'))+
+   t('儲量為遊戲批次。座標為參考點，推定地不代表當時已開採。','埋蔵量はゲーム内の単位。座標は目安で、推定地の当時の操業は未確認です。'):
+   factory+t('選「礦場與鹽場」可逐處定位。馬產按每季批次上限，藤甲限假想劇本。',
+   '「鉱山・塩場」で各地点を表示。馬産は季節ごとの上限。籐甲は仮想シナリオ限定です。')):
    t('顯示可查市場，每千糧買價／賣價（金）。在途按貨批計，互市只列已開設者。',
     '閲覧できる市場の兵糧千あたりの買値／売値（金）。輸送は貨物ごとに集計。互市は開設済みのみ。');
   const locate=(id,title,detail)=>`<button type="button" data-locate="${escape(id)}"><b>${title}</b><span>${detail}</span></button>`;
   let lines='';
-  if(['transit','border','supply'].includes(filter)){
+  if(detail){
+   for(const m of pins){
+    const tag='<i style="background:'+deposits[m.kind]+'"></i>';
+    const body=caption(m,ja,report.stage>=8)+'<small>'+name(m.city)+'　'+m.lon+'°E '+m.lat+'°N</small>';
+    lines+=locate(m.city,tag+escape(m.name[+ja]),body).replace('data-locate=', 'data-deposit="'+escape(m.id)+'" data-locate=');
+   }
+  }else if(['transit','border','supply'].includes(filter)){
    for(const r of routes){
     const title=(r.path?.length?r.path:[r.from,r.to]).map(name).join(filter==='border'?' ⇄ ':' → ');
     const good=r.good==='grain'?t('糧','兵糧'):r.good?escape(label(r.good)):'';
@@ -158,15 +230,16 @@
   }else for(const id of values.keys()){
    const {local,market}=report.rows.get(id);
    const detail=filter==='workshop'?values.get(id):resource?production(local,ja)+
+    report.rows.get(id).mines.map(m=>'　'+label(m.kind)).join('')+
     (local.crafts.length?t('　擅長 ','　得意 ')+local.crafts.map(label).join('、'):''):
     number(market.buy)+' / '+number(market.sell)+'　'+label('stock')+' '+number(market.stock);
    lines+=locate(id,name(id),detail);
   }
   return `<div class="commerce-body"><label>${t('地圖顯示','地図表示')} <select id="commerce-filter">${options}</select>
-   <strong>${values.size} ${t('城','都市')}</strong></label><p>${notes}</p>
+   <strong>${detail?pins.length+' '+t('處','か所'):values.size+' '+t('城','都市')}</strong></label><p>${notes}</p>
    <div class="topic-rows">${lines||'<p>'+t('目前沒有可顯示的紀錄。','該当する記録はありません。')+'</p>'}</div></div>`;
  }
- const api={prepare,project,paint,list};
+ const api={prepare,project,paint,list,point};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapCommerce=api;
 })(typeof window==='object'?window:null);
