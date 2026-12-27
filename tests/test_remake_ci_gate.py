@@ -103,6 +103,10 @@ class ScopeGateTests(unittest.TestCase):
         smoke = 'node tests/browser_engine_smoke.mjs build/web'
         self.assertIn("if: needs.scope.outputs.reuse == 'true'\n        run: " + smoke, build)
         self.assertIn('verify-shards.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"', browser)
+        self.assertIn('mktemp -d "$RUNNER_TEMP/fixture-pyc.', browser)
+        self.assertIn('export PYTHONPYCACHEPREFIX', browser)
+        self.assertLess(browser.index('compileall -q --invalidation-mode checked-hash source/remake'),
+                        browser.index('run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"'))
         self.assertIn('run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"', browser)
         for job in (replay, browser):
             self.assertIn('needs: [scope, web-build]', job)

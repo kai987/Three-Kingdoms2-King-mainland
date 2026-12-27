@@ -3,6 +3,7 @@
  * loader. All gameplay mutations below use visible UI controls, never injected
  * campaign state or a replacement damage/RNG implementation.
  */
+import {waitIdle as idle,waitForEnabled} from './browser_readiness.mjs';
 import {readSave as save,decodeSnapshot} from './browser_snapshot.mjs';
 import {useNativeAtlas,selectBattleCell as cell} from './browser_battle_canvas.mjs';
 import {test,expect} from '../tools/browser-tests/node_modules/@playwright/test/index.mjs';
@@ -23,11 +24,10 @@ test.beforeEach(async({page})=>{
 });
 async function opening(page){
  await page.goto('./');await expect(page).toHaveTitle(/三國|三国/);
- await expect(page.locator('#begin')).toBeEnabled({timeout:180_000});
+ await waitForEnabled(page,'#begin',180_000);
  await page.locator('#game-loading-start').click();await expect(page.locator('#game-loading-cover')).toBeHidden();
  await expect(page.locator('#world-map .city-hit')).not.toHaveCount(0);
 }
-async function idle(page){await expect(page.locator('body')).not.toHaveClass(/\bbusy\b/);}
 async function read(page,withView=true,{openingTroopSources,facilityActor,tacticId}={}){
  if(!withView)return {save:await save(page)};
  return decodeSnapshot(await page.evaluate(async({sourceKinds,facilityActor,tacticId})=>{
@@ -106,7 +106,9 @@ async function locale(page,value){
  await page.locator('#language').selectOption(value);await menu.locator('summary').click();
 }
 async function animation(page,{withView=true}={}){
- await expect.poll(()=>page.evaluate(()=>!document.body.classList.contains('busy')||!!document.querySelector('[data-battle-skip]:not([hidden])')),{timeout:90_000}).toBe(true);
+ const ready=await page.waitForFunction(()=>!document.body.classList.contains('busy')||
+  !!document.querySelector('[data-battle-skip]:not([hidden])'),null,{timeout:90_000});
+ await ready.dispose();
  const committed=await save(page),skip=page.locator('[data-battle-skip]');
  if(await skip.isVisible()){
   try{await skip.click({timeout:1000});}catch(error){if(await skip.isVisible())throw error;}
