@@ -1,0 +1,7 @@
+  ✓  1 [desktop-chromium] › tests/browser_soldier_ui.spec.mjs:603:1 › arrival-based deployment uses paired native zones and preserves old battle positions across language and save loads (34.5s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:4577:1 › city-specific battlefield keeps both armies visible and supports real battle controls (1.1m)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:4644:1 › authoritative tactical movement, shared points and contact attacks persist with a missing battlefield image (1.4m)
+  ✓  4 [touch-chromium] › tests/browser_soldier_ui.spec.mjs:603:1 › arrival-based deployment uses paired native zones and preserves old battle positions across language and save loads (35.4s)
+  ✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:4577:1 › city-specific battlefield keeps both armies visible and supports real battle controls (1.2m)
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:4644:1 › authoritative tactical movement, shared points and contact attacks persist with a missing battlefield image (1.5m)
+  6 passed (6.5m)

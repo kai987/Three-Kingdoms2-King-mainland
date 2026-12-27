@@ -1,0 +1,5 @@
+Ran 227 tests in 212.246s
+OK
+Ran 311 tests in 227.970s
+OK
+Campaign shard 2/6: 48 files, 538 cases, 2 workers

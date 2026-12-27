@@ -1,0 +1,6 @@
+https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52068537128/job/160998341773
+2026-12-27T06:39:59.9439391Z ERROR: test_archived_approved_thumbnails (test_remake_portrait_static.PortraitStaticTests.test_archived_approved_thumbnails)
+2026-12-27T06:39:59.9449297Z FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/game/assets/portraits/white/historical-beigong-boyu.png'
+2026-12-27T06:39:59.9450729Z ERROR: test_thumbnail_release_check_requires_the_approved_source_and_exact_webp (test_remake_portrait_static.PortraitStaticTests.test_thumbnail_release_check_requires_the_approved_source_and_exact_webp)
+2026-12-27T06:39:59.9456705Z FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/game/assets/portraits/white/historical-beigong-boyu.png'
+2026-12-27T06:39:59.9457961Z FAILED (errors=2)

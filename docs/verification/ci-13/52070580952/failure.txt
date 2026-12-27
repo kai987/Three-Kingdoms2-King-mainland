@@ -1,0 +1,4 @@
+https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52070580952/job/161004868171
+2026-12-27T07:00:28.9265308Z   ✘  14 [desktop-chromium] › tests/browser_ui.spec.mjs:4534:1 › castle contact opens a siege page for attack and retaliation without replaying saved damage (4.3m)
+2026-12-27T07:03:49.7145269Z     Test timeout of 240000ms exceeded.
+2026-12-27T07:03:49.7157530Z   1 failed

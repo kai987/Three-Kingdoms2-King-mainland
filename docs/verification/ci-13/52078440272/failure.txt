@@ -1,0 +1,4 @@
+https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52078440272/job/161030521572
+2026-12-27T08:14:36.5910122Z   ✘  13 [touch-chromium] › tests/browser_ui.spec.mjs:2772:1 › city size labels and the report adapt to available space while retaining map controls (1.6m)
+2026-12-27T08:19:22.5422834Z     Error: Timeout 30000ms exceeded while waiting on the predicate
+2026-12-27T08:19:22.5426190Z     > 2834 |   await expect.poll(async()=>(await geometry()).docked).toBe(false);
