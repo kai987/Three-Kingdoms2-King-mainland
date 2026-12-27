@@ -20,7 +20,7 @@
 
 ⑮加入徭役、雇工與城邑修繕。⑯追蹤近三月負擔、失籍和復籍。⑰加入魏、蜀、吳的地方賦役政令與電腦施政。新檔預設關閉。可查看[五年全劇本對照](docs/verification/tax-long/README.md)及[逐旬曲線](docs/verification/tax-long/index.html)。
 
-「⑰再改」為每項工程另存雇金，交通相通的同勢力城池可協助發俸。超過一年軍民用糧的部分可例行抵付金俸，最高 15%。只供新局選用。[五年驗收與限制](docs/verification/reserves/README.md) · [逐旬對照](docs/verification/reserves/index.html)
+「⑰再改」為每項工程另存雇金，交通相通的同勢力城池可協助發俸。超過一年軍民用糧的部分可例行抵付金俸，最高 15%。只供新局選用。[五年驗收與限制](docs/verification/reserves/README.md) · [逐旬對照](docs/verification/reserves/index.html) · [兩年餘糧試算與臨賀停工追查](docs/verification/abundance/README.md)
 
 「⑰改」先為本城留三個月官俸，再核算工程全期工料。缺金時可用餘糧折俸。電腦例行減負不耗令，一兩城勢力首年可拒絕勸降。預設關閉。[三種子五年驗收](docs/verification/fiscal/README.md) · [逐旬對照](docs/verification/fiscal/index.html)
 

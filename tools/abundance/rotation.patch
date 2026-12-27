@@ -1,0 +1,11 @@
+--- a/source/remake/fiscal.py
++++ b/source/remake/fiscal.py
+@@ -237,6 +237,8 @@
+             if rotate:
+                 annual = max(0, free - ROTATION_MONTHS * monthly)
+                 allowance = min(due['gold'] * ROTATION_PERCENT // 100, annual * rate // batch)
++                abundant = max(0, free - 24 * monthly)
++                allowance = max(allowance, min(due['gold'] // 5, abundant * rate // batch))
+                 if allowance > credit:
+                     extra = allowance - credit
+                     row['settlement']['issued'] = extra

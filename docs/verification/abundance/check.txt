@@ -1,0 +1,6 @@
+test_extra_spending_only_above_two_years (__main__.Capacity.test_extra_spending_only_above_two_years) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.998s
+
+OK
