@@ -1294,6 +1294,21 @@ function factionDisplayName(row){
  // dated ruler. Never infer a person or change ownership from a display name.
  return row?.display_name||(row&&!row.world_realm&&/[势勢]力/.test(row.name||'')?row.captain||row.name:row?.name||'');
 }
+// A polity title belongs to the map. The biography, choice of ruler and
+// event records retain the actual person's name and the full formal title.
+function mapFactionName(row){
+ const polity=row?.world_realm||row?.id==='goguryeo'||row?.id==='wuhuan';
+ const name=(polity&&row.name)||factionDisplayName(row);
+ return name?.replace(/帝?[國国]$/u,'')||name;
+}
+function mapAuthority(catalog,id,owner){
+ const realms=globalThis.GameMapRealms;
+ const kind=realms?.authority?.(catalog,id,owner);
+ if(!kind)return '';
+ if(kind==='tribe'&&owner.startsWith('realm_'))
+  return GameI18n.locale==='ja'?'域外政権':'域外政權';
+ return realms.authorities[kind][GameI18n.locale==='ja'?1:0];
+}
 function setPreviewFaction(id,focus=null,reveal=false){
  const preview=setupPreview,chosen=preview?.factions.find(f=>f.id===id);
  if(!chosen)return false;
@@ -1309,7 +1324,8 @@ function setPreviewFaction(id,focus=null,reveal=false){
  const location=`<span class="court-seat">${battleText('根據地','本拠')}`+
   `<span data-setup-faction-base="${escapeHtml(chosen.city)}">${escapeHtml(mapCityName(chosen.city))}</span></span>
   <span class="court-cities">${battleText('城池','都市')}<b>${count}</b></span>`;
- const note=battleText('地圖已預覽本劇本歸屬，開始後才建立新戰役。','開始時の所属を表示中です。確定すると新しく開始します。');
+ const kind=mapAuthority(preview,chosen.city,chosen.id);
+ const note=(kind?escapeHtml(kind)+' · ':'')+battleText('地圖已預覽本劇本歸屬，開始後才建立新戰役。','開始時の所属を表示中です。確定すると新しく開始します。');
  $('#setup-summary').innerHTML=`${previewRulerPortrait(preview,chosen)}<span class="setup-summary-copy">
   <strong${chosen.world_realm?' data-world-title':''}>${flag}${escapeHtml(factionDisplayName(chosen))}</strong>${location}<span class="court-resources">${setupResourceSummary(chosen.id,preview)}</span><small>${note}</small></span>`;
  const banner=$('#setup-summary').querySelector?.('.court-banner');
@@ -1823,7 +1839,11 @@ function renderMap(){
    return history?.neutral_label||(history?.opening?.basis==='unmapped_local_han_administration'?'地方汉郡（中立）':'无主');
   }
   const row=factionsById.get(id);
-  return (id==='goguryeo'&&row?.captain)||factionDisplayName(row)||'守备军';
+  return mapFactionName(row)||'守备军';
+ };
+ const ownerDetail=(owner,id)=>{
+  const name=ownerName(owner,id),kind=mapAuthority(preview||view.catalog,id,owner);
+  return kind?name+' · '+kind:name;
  };
  const added=preview?.added_city_ids||view.catalog.added_city_ids||[],activeIds=new Set(active.map(c=>c.id));
  const reports=!preview&&game&&globalThis.GameMapDisasters?GameMapDisasters.project(game,view.catalog,activeIds):null;
@@ -1845,7 +1865,7 @@ function renderMap(){
   scenario:preview?.id||view.catalog.scenario_id,preview:!!preview,focused,previewFaction:preview?.faction,
   mode:mapMode,fullWorld,labels:cityLabels,locale:GameI18n.locale,date:[date.year,date.month,date.day],world,backgroundHref,
   positions:board.map(c=>[c.id,cityPoint(c)]),
-  cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),preview?cityName(c.id):c.name||c.id,ownerName(owners[c.id],c.id),mapColor(owners[c.id]||'neutral'),!!c.settlement_site,cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
+  cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),preview?cityName(c.id):c.name||c.id,ownerDetail(owners[c.id],c.id),mapColor(owners[c.id]||'neutral'),!!c.settlement_site,cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
   added,capitals:factions.map(f=>[f.city,f.captain,f.standard]),player:game?.player,presentation:view.catalog.map_presentation,
   offsets:preview?.city_label_offsets||view.catalog.city_label_offsets||{},
   roads:preview?.road_additions||view.catalog.road_additions,
@@ -1908,6 +1928,7 @@ function renderMap(){
   const outpost=cityProfiles[c.id]?.kind==='frontier_outpost';
   const type=outpost?cityTypeLabel(cityProfiles[c.id]):'';
   const site=c.settlement_site&&owner==='neutral';
+  const managed=owner==='neutral'&&!!mapAuthority(preview||view.catalog,c.id,owner);
   const tier=site?'site':globalThis.GameMapLandscape?.tier(cityProfiles[c.id]);
   const grade=camp===c.id?locationText('南匈奴營地','南匈奴の野営地'):rim?.isCamp(c.id)?locationText('季節營地','季節野営地'):
    globalThis.GameMapLandscape?.tierName(tier,GameI18n.locale==='ja')||type;
@@ -1938,7 +1959,7 @@ function renderMap(){
   const alias=seat&&aliases?.[c.id]&&['danyang','yingchuan'].includes(c.id)?
    ' · '+locationText('戰役名','シナリオ名')+' '+seatName(c.id):'';
   const title=escapeHtml(mapCityName(c.id)+(seat?' · '+seat:'')+alias);
-  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-road-town="${ax} ${ay} ${cx} ${cy}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${alias?title:escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${title} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
+  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'&&!managed?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-road-town="${ax} ${ay} ${cx} ${cy}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${alias?title:escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerDetail(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${title} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerDetail(owner,c.id))}</title><g${fit}><g${pivot}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g></g>${preview?`<circle class="district-seat" cx="${ax}" cy="${ay}" r="4"/>`:''}${clip}<g${limit}><rect class="city-hit-area" x="${ax-21}" y="${ay-21}" width="42" height="42" fill="transparent"${offset}/></g></g>`;
  }).join('');
  const registeredPath=(points,options)=>{
   const d=landMapPath(points,options);
@@ -2041,7 +2062,7 @@ function renderMap(){
   <div id="map-matches"></div>
  </dialog>`;
  const zoomLabel=locationText('地圖縮放比例（1–24 倍）','地図の倍率（1～24倍）');
- const toolbar=`<div class="map-toolbar" role="group" aria-label="地图视角"><button id="region" class="${mapMode==='region'?'selected':''}" aria-pressed="${mapMode==='region'}">本城</button><button type="button" id="map-closeup" title="${locationText('放大至選定城池','選択した都市を拡大')}">近景</button><button id="all-map" class="${mapMode==='all'?'selected':''}" aria-pressed="${mapMode==='all'}">全图</button><label class="city-jump"><select id="city-jump" aria-label="选择城池" ${busy?'disabled':''}>${active.map(c=>`<option value="${c.id}" ${c.id===focused?'selected':''} ${mapAction?.kind==='recruit'&&!mapAction.targets.includes(c.id)?'disabled':''}>${escapeHtml(mapCityName(c.id))} · ${escapeHtml(ownerName(owners[c.id],c.id))}</option>`).join('')}</select></label>
+ const toolbar=`<div class="map-toolbar" role="group" aria-label="地图视角"><button id="region" class="${mapMode==='region'?'selected':''}" aria-pressed="${mapMode==='region'}">本城</button><button type="button" id="map-closeup" title="${locationText('放大至選定城池','選択した都市を拡大')}">近景</button><button id="all-map" class="${mapMode==='all'?'selected':''}" aria-pressed="${mapMode==='all'}">全图</button><label class="city-jump"><select id="city-jump" aria-label="选择城池" ${busy?'disabled':''}>${active.map(c=>`<option value="${c.id}" ${c.id===focused?'selected':''} ${mapAction?.kind==='recruit'&&!mapAction.targets.includes(c.id)?'disabled':''}>${escapeHtml(mapCityName(c.id))} · ${escapeHtml(ownerDetail(owners[c.id],c.id))}</option>`).join('')}</select></label>
  <button type="button" id="map-find" title="${searchName}" aria-label="${searchName}" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="8" r="5.5"/><path d="M12 12L18 18"/></svg></button><button id="map-labels" data-label-mode="${cityLabels}" aria-label="切换城名显示" title="城名：${labelName}"><span class="map-labels-full">城名：${labelName}</span><span class="map-labels-compact">${{major:'名：主',giant:'名：巨',large:'名：大',all:'名：全',none:'名：隐'}[cityLabels]}</span></button>
  <button type="button" id="map-fullscreen" title="${fullscreenName}" aria-label="${fullscreenName}">
   <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/></svg>
@@ -2220,7 +2241,7 @@ function renderMap(){
    officerName:id=>GameI18n.t(name(id)),respond:payload=>command('epidemic_response',payload),
    network:updateRoadNetwork,escape:escapeHtml,busy:()=>busy,realms:mapRealms,world,position:cityPoint,
    // A late military read must never replace the view of a newer command.
-   request:path=>request(path,undefined,{refreshOnConflict:false}),faction:id=>GameI18n.t(faction(id)),
+   request:path=>request(path,undefined,{refreshOnConflict:false}),faction:id=>GameI18n.t(mapFactionName(factionsById.get(id))||faction(id)),
    bindTarget:bindMapTarget,redraw:reuseMap?null:()=>{if(lastScale)navigationControls(lastScale,true);},
    standard:id=>globalThis.GameMapLandscape?.standard?.(factionsById.get(id),date),
    translate:value=>GameI18n.t(value),owner:id=>GameI18n.t(ownerName(owners[id],id)),
@@ -2445,6 +2466,7 @@ async function showCityInformation(id,{local=false}={}){
   }
   if((!local&&!dialog.open)||generation!==dialogGeneration||preview!==setupPreview)return;
   const c=data.city,naming=view.catalog.map_presentation.city_names[id],history=c.history,troops=c.officers.reduce((n,o)=>n+o.troops,0);
+  const authorityLabel=mapAuthority(preview||view.catalog,id,c.owner);
   const administration=history?.administrative_names?.findLast(({from_date:[year,month]})=>
    year<data.year||year===data.year&&month<=data.month);
   const rows=c.officers.map(o=>`<tr><td><button type="button" class="officer-identity person-detail city-information-officer" data-city-information-officer="${escapeHtml(o.id)}" aria-label="${escapeHtml(o.name)}">${portraitHtml(o.id,'roster',false,o.person_id,o.name)}<span>${escapeHtml(o.name)}</span></button>${typeof GameEquipment!=='undefined'?GameEquipment.render(o.equipment,{id:o.id,locale:GameI18n.locale,bilingual:true,compact:true}):''}</td><td>${o.troops}</td><td>${o.leadership??'—'}</td><td>${o.martial_strength}</td><td>${o.intellect}</td><td>${o.politics??'—'}</td><td>${o.virtue}</td><td data-stat="loyalty">${GameOfficerChoices.loyalty(o,{isRuler:o.is_ruler===true})}</td><td>${GameOfficerChoices.experience(o.experience)}</td><td data-stat="health">${o.health??'—'}</td></tr>`).join('');
@@ -2460,7 +2482,7 @@ async function showCityInformation(id,{local=false}={}){
   const developmentStats=typeof GameCityDevelopment==='undefined'?'':GameCityDevelopment.summary(development,id);
   const body=`<div class="city-information" data-inspected-city="${id}" data-information-mode="${preview?'preview':'live'}">
    <p class="small">${preview?'剧本开局预览':'当前战役'} · ${GameCalendar.text({...data,day:data.day??1})}</p>
-   <p class="city-information-owner">归属：${escapeHtml(c.owner==='neutral'&&history?.neutral_label?history.neutral_label:c.owner_name)}</p>
+   <p class="city-information-owner">归属：${escapeHtml(c.owner==='neutral'&&history?.neutral_label?history.neutral_label:c.owner_name)}${authorityLabel?' · '+escapeHtml(authorityLabel):''}</p>
    ${developmentStats}
    ${GameI18n.t(cityName(id))!==GameI18n.t(seatName(id))?`<p class="small" data-city-alias>${cityCommandText('城址別稱','別称')} ${escapeHtml(seatName(id))}</p>`:''}
    ${administration?`<p class="small" data-city-administration>${cityCommandText(`建置 ${administration.zh}`,`行政区分 ${administration.ja}`)}</p>`:''}
@@ -2481,7 +2503,7 @@ async function showCityInformation(id,{local=false}={}){
    ${preview&&c.facilities?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">開局町等級 ${c.facilities.town}/3 · 防災 ${c.facilities.preparedness}/100${c.facilities.damage?` · 災損 ${c.facilities.damage}/50`:''} · ${c.facilities.services.map(service=>({hospital:'醫館',market:'市場',school:'學問所',armory:'武器屋'}[service])).join('、')}</p><p class="small" data-locale-only="ja" data-l10n-native="ja">開始時の町 ${c.facilities.town}/3・防災 ${c.facilities.preparedness}/100${c.facilities.damage?`・被害 ${c.facilities.damage}/50`:''}・${c.facilities.services.map(service=>({hospital:'医館',market:'市場',school:'学問所',armory:'武器屋'}[service])).join('・')}</p>`:''}
    ${preview?`<p class="small"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">寶 ${c.treasure??0}/100</span><span data-locale-only="ja" data-l10n-native="ja">宝 ${c.treasure??0}/100</span></p>`:typeof GameTreasury!=='undefined'?GameTreasury.summary(view,id):''}
    <dl class="resources"><div class="resource-pair"><dt>資金</dt><dd>${c.gold}</dd></div><div class="resource-pair"><dt>兵糧</dt><dd>${c.grain}</dd></div><div class="resource-pair"><dt>預備兵</dt><dd>${c.reserves}</dd></div></dl>
-   ${c.income?`<p class="small">${c.owner==='neutral'?'无主城暂无月收入':`每月金${c.income.gold} / 粮${c.income.grain} / 预备兵${c.income.reserves}`}</p>`:''}
+   ${c.income?`<p class="small">${c.owner==='neutral'?(authorityLabel?cityCommandText('本地自理，未向勢力繳納。','現地管理のため勢力への納入なし。'):'无主城暂无月收入'):`每月金${c.income.gold} / 粮${c.income.grain} / 预备兵${c.income.reserves}`}</p>`:''}
    ${preview?'':cityWeatherHtml(id)+cityGrainWarning(id)}
    ${preview?'':grainRecoveryNotice(id)}
    ${c.grain_balance?`<dl class="resources city-grain-balance" data-city-grain-balance><div class="resource-pair"><dt>${cityCommandText('月產糧','月間兵糧収入')}</dt><dd data-grain-production>${c.grain_balance.production}</dd></div><div class="resource-pair"><dt>${cityCommandText('駐軍耗糧','駐屯軍の兵糧消費')}</dt><dd data-grain-upkeep>${c.grain_balance.upkeep}</dd></div><div class="resource-pair"><dt>${cityCommandText('居民月耗糧','住民の月間消費')}</dt><dd data-civilian-grain>${c.grain_balance.civilian}</dd></div><div class="resource-pair"><dt>${cityCommandText('駐軍士氣','駐屯軍の士気')}</dt><dd>${c.city_development?.garrison_spirit??100}</dd></div><div class="resource-pair"><dt>${cityCommandText('兵糧淨收支','兵糧の収支')}</dt><dd data-grain-net>${c.grain_balance.net>0?'+':''}${c.grain_balance.net}</dd></div></dl><p class="small">${cityCommandText(`1 點兵糧相當於 ${(preview?data.grain_people_per_day:view.catalog.grain_people_per_day)??1000} 名士兵的單日基本口糧。`,`兵糧1は兵 ${(preview?data.grain_people_per_day:view.catalog.grain_people_per_day)??1000} 人の1日分の基本配給です。`)}</p>`:''}
@@ -3123,7 +3145,10 @@ function officerAttributes(id){
 function hasCommandBook(kind){return typeof GameCommandBooks!=='undefined'&&GameCommandBooks.can(view,kind);}
 function commandBookHint(kind){return typeof GameCommandBooks!=='undefined'?GameCommandBooks.html(view,{kind,locale:GameI18n.locale}):'';}
 function commandBookReason(kind){return typeof GameCommandBooks!=='undefined'?GameCommandBooks.reason(view,kind,GameI18n.locale):'命令書資料尚未就緒。';}
-function factionIdentityHtml(owner){
+function factionIdentityHtml(owner,city){
+ if(owner==='neutral'&&city&&view.catalog.city_history?.[city]?.authority_184?.owner===owner)
+  return escapeHtml(view.catalog.city_history[city].neutral_label);
+
  const row=view.catalog.factions?.find(f=>f.id===owner);
  const face=row?.ruler_person_id&&typeof GamePortraits!=='undefined'?GamePortraits.html(row.ruler_person_id,row.captain||'',{size:'detail'}):'';
  const label=faction(owner);
@@ -3394,7 +3419,7 @@ function renderCity(){
   town:owned?view.catalog.facilities?`<button id="city-facilities">${cityCommandText('進入城內設施','町の施設へ')}</button>`:`<p class="small">${cityCommandText('本城的設施資料尚未提供。','この都市の施設情報は未登録です。')}</p>`:unavailable
  };
  $('#inspector').innerHTML=`<div class="inspector-heading"><h2>${escapeHtml(cityName(city.id))}</h2></div>
- <div class="court-city"><div class="owner">${factionIdentityHtml(city.owner)}</div><div class="city-brief">${cityPortraitStats(city)}
+ <div class="court-city"><div class="owner">${factionIdentityHtml(city.owner,city.id)}</div><div class="city-brief">${cityPortraitStats(city)}
  <p class="small city-command-overview">${escapeHtml(cityTypeLabel(scale))}${Number.isFinite(training)?` · ${cityCommandText('訓練度','練度')} ${training}/100`:''}</p>
  <p class="small" data-city-occupancy="${cityOccupancy(city)}" data-city-capacity="${capacity()}">驻城 ${cityOccupancy(city)}/${capacity()}；每方出战上限10人。</p></div></div>
  ${outpost?frontierOutpostNote(outpost,city.owner):''}
@@ -3414,7 +3439,7 @@ function renderCity(){
  <details class="city-background"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">城池背景與收入</span><span data-locale-only="ja" data-l10n-native="ja">都市の背景・収入</span></summary>
  ${city.owner!=='neutral'?`<p class="small faction-total">${escapeHtml(faction(city.owner))}合计：${resourceSummary(city.owner,null)}</p>`:''}
  ${naming?.detail?`<p class="small city-name-detail">${escapeHtml(naming.detail)}</p>`:''}
- <p class="small city-scale">${scale&&income?`${escapeHtml(cityTypeLabel(scale))} · ${city.owner==='neutral'?'无主城暂无月收入':`每月金${income.gold} / 粮${income.grain} / 预备兵${income.reserves}`}`:'本城资源资料待载入。'}</p>
+ <p class="small city-scale">${scale&&income?`${escapeHtml(cityTypeLabel(scale))} · ${city.owner==='neutral'?(view.catalog.city_history?.[city.id]?.authority_184?.owner==='neutral'?cityCommandText('本地自理，未向勢力繳納。','現地管理のため勢力への納入なし。'):'无主城暂无月收入'):`每月金${income.gold} / 粮${income.grain} / 预备兵${income.reserves}`}`:'本城资源资料待载入。'}</p>
  ${cityEconomyNote(scale)}</details><div class="city-command-footer actions" id="city-command-footer">${owned?'':'<button id="home">返回本城</button>'}<button id="end-turn">${cityCommandText('下一旬','次の旬へ')}</button></div>`;
  if(game.extension?.observer_control?.includes(game.player)){
   $('#inspector').insertAdjacentHTML('afterbegin',`<div class="observer-return"><strong>${escapeHtml(faction(game.player))}</strong>

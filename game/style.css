@@ -1636,6 +1636,9 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 #map-topic-list .realm-options button{
  flex:auto;gap:4px;min-height:42px;font-size:14px;border:1px solid #789385
 }
+#map-topic-list .authority-filters{flex-wrap:wrap;margin-top:7px}
+#map-topic-list .authority-filters button{flex:1 1 7em;white-space:nowrap}
+#map-topic-list .realm-rows [hidden]{display:none!important}
 #map-topic-list .realm-options p{padding:10px 2px}
 #map-topic-list .realm-options [aria-pressed=true]{color:#211807;background:#efcf92;border-color:#ffe7b7}
 #map-topic-list .realm-options button:disabled{opacity:.6}

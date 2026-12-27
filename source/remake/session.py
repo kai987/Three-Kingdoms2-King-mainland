@@ -95,7 +95,7 @@ def preview_city_history(catalog):
     """Keep map hints and island summaries. The city endpoint serves full evidence."""
     result = {}
     for city, history in catalog.data.get('city_history', {}).items():
-        hints = {key: history[key] for key in ('neutral_label', 'summary_i18n', 'detail_ja', 'chronology')
+        hints = {key: history[key] for key in ('neutral_label', 'summary_i18n', 'detail_ja', 'chronology', 'authority_184')
                  if key in history}
         if city == 'yan' and 'administrative_names' in history:
             hints['administrative_names'] = history['administrative_names']
@@ -644,6 +644,10 @@ class CampaignSession:
             return routes(world_campaign.identity(key), full=True), True
 
         variant, full = match(base.sha256)
+        if not variant and base.data.get('han_authorities'):
+            variant, full = match(base.pre_authorities_sha256)
+            if variant:
+                base = Catalog(base.path, playable=True, previous_authorities=True)
         if not variant and (base.data.get('han_court') or base.data.get('youzhou_opening')):
             # Only 184 has a distinct intermediate opening. Compare its IDs
             # without parsing the entire officer library and map a second time.

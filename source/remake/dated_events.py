@@ -117,7 +117,8 @@ def visible_factions(catalog, state=None):
                 # A real succession changes only this live display row;
                 # faction identity, colors, ownership and save data stay fixed.
                 court = row['id'] == 'han' and catalog.data.get('han_court')
-                if not court and not row.get('world_realm') and leader!=catalog.data['faction_rulers'].get(row['id']):
+                polity = row.get('world_realm') or row['id'] in ('goguryeo', 'wuhuan')
+                if not court and not polity and leader!=catalog.data['faction_rulers'].get(row['id']):
                     row['name']=name
             generic = not row.get('world_realm') and ('势力' in row['name'] or '勢力' in row['name'])
             row['display_name']=row['captain'] if generic else row['name']

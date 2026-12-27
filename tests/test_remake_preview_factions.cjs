@@ -32,10 +32,16 @@ vm.runInContext(source.slice(source.indexOf('function factionResources('),source
 vm.runInContext(source.match(/^function battleText\(.*$/m)[0],context);
 vm.runInContext(source.slice(source.indexOf('function mapCityName('),source.indexOf('const mapColor=')),context);
 vm.runInContext(source.slice(source.indexOf('function previewRulerPortrait('),source.indexOf('function renderMap(')),context);
+for(const [id,name,title] of [['goguryeo','高句麗','高句麗'],['wuhuan','烏桓','烏桓'],
+ ['realm_mokji','目支國','目支'],['realm_arsacid','安息帝国','安息']]){
+ const polity={id,name,world_realm:id.startsWith('realm_'),captain:'某君主',display_name:'某君主'};
+ assert.equal(context.mapFactionName(polity),title);
+ assert.equal(polity.name,name);
+}
 const previewLanguage=source.match(/^document\.addEventListener\('game-language-change',\(\)=>\{\s*localAutosave\?\.refresh\(\);[\s\S]*?^\}\);/m);
 assert(previewLanguage,'Use the complete preview language-change handler');
 vm.runInContext(previewLanguage[0],context);
-const mapStart=source.indexOf('function renderMap('),chooseStart=source.indexOf(' const choose=(id,inspect=false)=>{',mapStart),chooseEnd=source.indexOf(' const navigationControls=',chooseStart);
+const mapStart=source.indexOf('function renderMap('),chooseStart=source.indexOf(' const choose=(id,inspect=false,focusPoint=null)=>{',mapStart),chooseEnd=source.indexOf(' const navigationControls=',chooseStart);
 assert(chooseStart>=0&&chooseEnd>chooseStart,'Use the real map city-choice handler');
 vm.runInContext(source.slice(chooseStart,chooseEnd)+'\nglobalThis.choosePreviewCity=choose;',context);
 const bindingStart=source.indexOf(" document.querySelectorAll('[data-city],[data-city-label]')",chooseEnd),bindingEnd=source.indexOf('\n}',bindingStart);

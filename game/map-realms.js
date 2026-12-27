@@ -823,7 +823,32 @@
   }
   return groups.slice(1).filter(g=>g.area&&g.best&&(g.count>=2||grid.ox!=null)).map(g=>g.best);
  }
+ // A province is a cartographic grouping of autonomous seats. It can
+ // never issue orders, acquire a headquarters, or enter faction diplomacy.
+ const authorities={
+  court:['朝廷直轄','朝廷直轄'],official:['地方漢官','地方の漢官'],
+  volunteer:['地方義軍','地方義勇軍'],yellow:['黃巾占領區','黄巾占領地'],
+  tribe:['獨立部族','独立部族']
+ };
+ function authority(catalog,id,owner){
+  const history=catalog?.city_history;
+  const seat=history?.[id]?.authority_184;
+  if(seat&&seat.owner===owner)return seat.kind;
+  if(history?.henan?.authority_184){
+   if(id==='xiyu'&&owner==='han')return 'official';
+   if(owner==='south_xiongnu'||owner?.startsWith('realm_'))return 'tribe';
+  }
+  return '';
+ }
+ function districtOwner(catalog,id,owner){
+  const seat=catalog?.city_history?.[id]?.authority_184;
+  return owner==='neutral'&&seat?.owner===owner&&seat.region?'district:'+seat.region:owner;
+ }
+ const prefectureTints={'幽州':'#618eab','冀州':'#729b8a','青州':'#59928e','徐州':'#799e81',
+  '兗州':'#819f90','豫州':'#718dab','并州':'#768fa0','涼州':'#6e9a97','荊州':'#528783',
+  '揚州':'#699989','益州':'#6484a1','交趾':'#719e96','朱崖':'#b38063','夷洲':'#b38063'};
  const colour=(owner,catalog)=> {
+  if(owner?.startsWith('district:'))return prefectureTints[owner.slice(9)]||'#769389';
   const value=catalog.faction_colors?.[owner]||catalog.map_presentation?.colors?.[owner];
   if(root?.GameMapLandscape)return root.GameMapLandscape.pigment(owner,value);
   return owner==='neutral'?'#888d82':/^#[0-9a-f]{6}$/i.test(value)?value:'#ab9883';
@@ -950,7 +975,8 @@
    const sites=active.map(c=>[c.id,...position(c)]);
    const shape=geometry(sites,world);
    if(!shape)return;
-   const owners=sites.map(([id])=>context.opening?(context.opening[id]||'neutral'):game.cities[id].owner);
+   const owners=sites.map(([id])=>districtOwner(catalog,id,
+    context.opening?(context.opening[id]||'neutral'):game.cities[id].owner));
    const colours=owners.map(owner=>colour(owner,catalog));
    const labels=sites.map(([id],i)=>owners[i]==='neutral'?'':context.owner(id));
    const ownership=JSON.stringify([owners,labels,[...seats]]);
@@ -993,9 +1019,14 @@
 
   function list(context,city,t){
    const {game,catalog,active,owner,escape}=context;
-   const {seats,targets}=status(context),groups=new Map();
+   const {seats,targets}=status(context),groups=new Map(),kinds=new Map(),counts=new Map();
    for(const {id} of active){
-    const key=game.cities[id].owner;
+    const side=game.cities[id].owner,key=districtOwner(catalog,id,side);
+    const kind=authority(catalog,id,side);
+    if(kind){
+     kinds.set(id,kind);
+     counts.set(kind,(counts.get(kind)||0)+1);
+    }
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(id);
    }
@@ -1006,18 +1037,24 @@
     const neutral=key==='neutral',name=neutral?t('中立與空城','中立・空白地'):owner(ids[0]);
     const rows=ids.map(id=>{
      const hq=seats.get(key)===id,attack=targets.has(id);
-     const tags=[hq?base:'',attack?battle:'',neutral?owner(id):''].filter(Boolean).join(' · ');
-     return `<button type="button" data-locate="${escape(id)}"${hq?' data-seat':''}${attack?' data-conflict':''}><span>${escape(city(id))}</span><b>${escape(tags)}</b></button>`;
+     const kind=kinds.get(id);
+     const category=kind==='tribe'&&key.startsWith('realm_')
+      ?t('域外政權','域外政権'):kind?t(...authorities[kind]):'';
+     const tags=[hq?base:'',attack?battle:'',neutral?owner(id):'',category].filter(Boolean).join(' · ');
+     return `<button type="button" data-locate="${escape(id)}"${kind?` data-authority="${kind}"`:''}${hq?' data-seat':''}${attack?' data-conflict':''}><span>${escape(city(id))}</span><b>${escape(tags)}</b></button>`;
     });
     const hue=colour(key,catalog);
-    const flag=root?.GameMapLandscape?.banner(hue,neutral?'':context.standard?.(key)||name)||`<i style="background:${hue}"></i>`;
+    const flag=root?.GameMapLandscape?.banner(hue,neutral?'':key.startsWith('district:')?(kinds.get(ids[0])==='official'?'漢':''):context.standard?.(key)||name)||`<i style="background:${hue}"></i>`;
     return `<section><h3>${flag}${escape(name)} · ${ids.length}</h3>${rows.join('')}</section>`;
    });
+   const filters=counts.size?`<div class="authority-filters">${Object.entries(authorities).map(([kind,pair])=>
+    `<button type="button" data-kind="${kind}" aria-pressed="false">${t(...pair)} ${counts.get(kind)||0}</button>`).join('')}</div>
+    <p>${t('按開局管治分類。地方漢官分州標示，各郡錢糧獨立。獨立部族含域外政權。','開始時の統治区分。地方の漢官は州ごとに表示し、各郡の財政は独立。独立部族には域外政権も含みます。')}</p>`:'';
    return `<div class="realm-options">
     <div><button type="button" data-realm-toggle aria-pressed="${enabled}">${t('疆域著色','領域表示')}</button>
      <button type="button" data-only="seat" aria-pressed="false">${icon(crown)}${base} ${seats.size}</button>
      <button type="button" data-only="conflict" aria-pressed="false" ${targets.size?'':'disabled'}>${icon(conflict)}${battle} ${targets.size}</button></div>
-    ${root?.GameMapLandscape?.legend(context.language==='ja')||''}
+    ${filters}${root?.GameMapLandscape?.legend(context.language==='ja')||''}
     <p>${t('勢力界線沿領地外緣、海岸與相鄰勢力描繪。郡界按地形推估，斜紋標示可見的進攻目標。','勢力境界は領土の外縁・海岸・隣接勢力との境を示します。郡界は地形から推定し、確認済みの攻撃目標は斜線で示します。')}</p>
    </div><div class="topic-rows realm-rows">${sections.join('')}</div>`;
   }
@@ -1027,10 +1064,15 @@
     button.setAttribute('aria-pressed',String(enabled));paint(context);
     return true;
    }
-   const filter=button.dataset.only;
-   if(!filter)return false;
+   const filter=button.dataset.only,kind=button.dataset.kind;
+   if(!filter&&!kind)return false;
    const rows=modal.querySelector('.realm-rows');
-   rows.dataset.only=rows.dataset.only===filter?'':filter;
+   const selected=kind&&rows.dataset.kind!==kind?kind:'';
+   rows.dataset.kind=selected;
+   for(const btn of modal.querySelectorAll('button[data-kind]'))btn.setAttribute('aria-pressed',String(btn.dataset.kind===selected));
+   for(const row of rows.querySelectorAll('button[data-locate]'))row.hidden=!!selected&&row.dataset.authority!==selected;
+   for(const group of rows.querySelectorAll('section'))group.hidden=!!selected&&!group.querySelector('button:not([hidden])');
+   rows.dataset.only=!filter||rows.dataset.only===filter?'':filter;
    for(const btn of modal.querySelectorAll('button[data-only]'))btn.setAttribute('aria-pressed',String(btn.dataset.only===rows.dataset.only));
    modal.scrollTop=0;
    return true;
@@ -1042,7 +1084,7 @@
   function areas(context){return districts(context)?.areas;}
   return {status,paint,reset,list,control,areas,districts,titleBoxes:()=>titleBoxes};
  }
- const api={unpack,seed,partition,trace,surveyHints,provinceLines,geography,titleSites,headquarters,contested,borders,outlines,realmStrokes,districtColours,create};
+ const api={authority,authorities,districtOwner,unpack,seed,partition,trace,surveyHints,provinceLines,geography,titleSites,headquarters,contested,borders,outlines,realmStrokes,districtColours,create};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapRealms=api;
 })(typeof window==='object'?window:null);
