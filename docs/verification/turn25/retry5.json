@@ -1,0 +1,44 @@
+{
+  "t01": {
+    "n": 1,
+    "ids": [
+      "game/assets/court/rulers/san14-candidate-0526.webp"
+    ],
+    "ref": "m01"
+  },
+  "t02": {
+    "n": 1,
+    "ids": [
+      "game/assets/court/rulers/san14-candidate-0529.webp"
+    ],
+    "ref": "m02"
+  },
+  "t03": {
+    "n": 1,
+    "ids": [
+      "game/assets/court/rulers/imperial/san14-candidate-0032.webp"
+    ],
+    "ref": "m03"
+  },
+  "t04": {
+    "n": 1,
+    "ids": [
+      "game/assets/officers/san14-candidate-0578.webp"
+    ],
+    "ref": "r01"
+  },
+  "t05": {
+    "n": 1,
+    "ids": [
+      "game/assets/court/rulers/san14-candidate-0945.webp"
+    ],
+    "ref": "r02"
+  },
+  "t06": {
+    "n": 1,
+    "ids": [
+      "game/assets/court/rulers/imperial/san14-candidate-0521.webp"
+    ],
+    "ref": "r03"
+  }
+}

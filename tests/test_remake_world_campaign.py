@@ -448,7 +448,10 @@ class FrontierIdentities(TestCase):
         original = {sha256(p.read_bytes()).digest() for p in files.glob('*.webp')
                     if p.stem in old_keys or not p.name.startswith(('local-', 'kin-'))}
         families = {sha256(p.read_bytes()).digest() for p in files.glob('kin-*.webp')}
-        self.assertEqual(len(original),447)
+        # The old Zhouhu and Dongye second slots now have distinct commissioned portraits.
+        self.assertNotEqual((files/'local-zhouhu-2.webp').read_bytes(),
+                            (files/'local-dongye-2.webp').read_bytes())
+        self.assertEqual(len(original),448)
         self.assertEqual(len(families),360)
         self.assertTrue(original.isdisjoint(families))
         for key in [*world_campaign.V11_SITES,*world_campaign.silk_courts.COURTS]:
@@ -461,7 +464,7 @@ class FrontierIdentities(TestCase):
         from hashlib import sha256
         from remake import civil_staff, local_staff, family_portraits as art
         import json
-        folder = ROOT/'docs/verification/frontier-clerks'
+        folder = ROOT/'docs/verification/turn25'
         roster = json.loads((folder/'officers.json').read_text())
         poses = Counter(v[0] for v in roster.values())
         paintings = json.loads((folder/'selected.json').read_text())
@@ -491,7 +494,7 @@ class FrontierIdentities(TestCase):
                     hashes.add(sha)
                     seen.add(face)
                     self.assertEqual(w,info[5])
-                    self.assertLessEqual(abs(info[2]),36)
+                    self.assertLessEqual(abs(info[2]),25)
                     self.assertIn(info[1],range(6))
                     self.assertTrue(-10 < info[3] <= 16)
                     counts[info[1]] += w

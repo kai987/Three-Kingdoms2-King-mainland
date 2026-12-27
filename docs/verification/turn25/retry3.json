@@ -1,0 +1,17 @@
+{
+  "z15": {
+    "n": 2,
+    "ids": [
+      "game/assets/officers/san14-candidate-0243.webp",
+      "game/assets/officers/world-mokji-guard.webp",
+      "game/assets/officers/world-orkhon-chief.webp",
+      "game/assets/officers/world-tuul-chief.webp"
+    ]
+  },
+  "z16": {
+    "n": 1,
+    "ids": [
+      "game/assets/frontier/local-yanqi-1.webp"
+    ]
+  }
+}

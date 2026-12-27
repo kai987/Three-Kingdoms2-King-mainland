@@ -86,4 +86,5 @@ async function pack(){
  fs.writeFileSync(dir+'portraits.json',JSON.stringify(data,null,1)+'\n');
  await sharp({create:{width:1080,height:1080,channels:3,background:'#102522'}}).composite(chips).jpeg({quality:92}).toFile(dir+'audit.jpg');
 }
-pack().catch(e=>{console.error(e);process.exitCode=1});
+module.exports={ornaments};
+if(require.main===module) pack().catch(e=>{console.error(e);process.exitCode=1});

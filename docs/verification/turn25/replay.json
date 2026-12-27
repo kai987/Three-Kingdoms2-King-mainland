@@ -1,0 +1,212 @@
+[
+  {
+    "scenario": "184-02",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "188-06",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "190-01",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "191-10",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "194-06",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "196-06",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "197-07",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "198-03",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "200-01",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "201-05",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "202-06",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "207-09",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "208-10",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "209-06",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "210-11",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "211-07-tongguan",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "212-06",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "212-12",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "215-08",
+    "groups": 60,
+    "pairs": 160,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "217-07",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "219-07",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "221-07",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "225-07",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "227-02",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "234-02",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "235-01",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "238-01",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "249-01",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "263-05",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  },
+  {
+    "scenario": "279-11",
+    "groups": 59,
+    "pairs": 158,
+    "additional_draws": 0,
+    "compact_reload": true
+  }
+]

@@ -39,6 +39,25 @@ function checkCrop(markup,asset){
  assert(crops.has(preset),preset+' has no stylesheet crop');
  asset.crop.forEach((value,i)=>assert(Math.abs(value-crops.get(preset)[i])<1e-8,preset+' crop differs from battle'));
 }
+// Tie the offline two-axis audit to the exact bytes shipped, including old save keys.
+const original=require('../docs/verification/turn25/before.json');
+const measured=require('../docs/verification/turn25/after.json');
+const accepted=(yaw,pitch)=>Number.isFinite(yaw)&&Number.isFinite(pitch)&&Math.abs(yaw)<=25&&pitch>-10&&pitch<=16;
+assert.equal(Object.keys(original).length,2609);
+assert.deepEqual(Object.keys(measured).sort(),Object.keys(original).sort());
+for(const folder of new Set(Object.keys(measured).map(file=>path.posix.dirname(file)))){
+ for(const name of fs.readdirSync(path.resolve(__dirname,'..',folder))){
+  if(name.endsWith('.webp'))assert(measured[folder+'/'+name],name+' missing from portrait audit');
+ }
+}
+for(const [file,[group,yaw,pitch,hash,side,flip]] of Object.entries(measured)){
+ const [prior,oldYaw,oldPitch,prevHash,oldSide,oldFlip]=original[file];
+ assert.deepEqual([group,side,flip],[prior,oldSide,oldFlip],file);
+ assert(accepted(yaw,pitch),file);
+ assert.equal(hash===prevHash,accepted(oldYaw,oldPitch),file);
+ const bytes=fs.readFileSync(path.resolve(__dirname,'..',file));
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),hash,file);
+}
 const digests=new Set();
 function verify(file,expected){
  const bytes=fs.readFileSync(game+file);

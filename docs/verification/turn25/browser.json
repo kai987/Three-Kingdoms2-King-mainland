@@ -1,0 +1,34 @@
+{
+  "version": "156.0.8078.4",
+  "screens": [
+    {
+      "locale": "zh-Hant",
+      "mode": "large",
+      "count": 48,
+      "file": "four.jpg"
+    },
+    {
+      "locale": "ja",
+      "mode": "large",
+      "count": 163,
+      "file": "wide.jpg"
+    },
+    {
+      "locale": "zh-Hant",
+      "mode": "card",
+      "count": 732,
+      "file": "cards.jpg"
+    },
+    {
+      "locale": "ja",
+      "mode": "event",
+      "count": 732
+    },
+    {
+      "locale": "ja",
+      "mode": "family",
+      "count": 732
+    }
+  ],
+  "failures": []
+}

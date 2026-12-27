@@ -4,9 +4,10 @@ require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
 const {create}=require('../game/portraits.js');
 const revised=require('../docs/verification/map-564/portraits.json');
+const framing=new Map(require('../docs/verification/turn25/frames.json').map(r=>[r.path,r]));
 const rows=require('../docs/verification/map-524/results.json').map(row=>{
  const replacement=revised.find(p=>p.path===row.path);
- return replacement?{...row,...replacement}:row;
+ return {...row,...replacement,...framing.get(row.path)};
 });
 const dated=rows.filter(row=>row.year),regular=dated.filter(row=>row.n<1220);
 const sizes=['roster','library','battle','duel','detail'];

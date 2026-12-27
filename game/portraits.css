@@ -243,3 +243,6 @@ img[data-face-crop="s940"]{--face-half:47%;--face-zoom:1.0638297872}
 body .portrait-frame .portrait-placeholder,body .civil-staff-placeholder{
  background:#18322d url("assets/court/attributes.webp") 100% 100%/300% 300% no-repeat
 }
+
+/* Reframed portraits, horizontal limit 25 degrees */
+img[data-face-crop="s490"]{--face-half:24.5%;--face-zoom:2.0408163265}
