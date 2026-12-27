@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const folder=path.resolve(process.argv[2]);
-const report=JSON.parse(fs.readFileSync(path.join(folder,'14-17.json'),'utf8'));
+const report=JSON.parse(fs.readFileSync(path.join(folder,'report','14-17.json'),'utf8'));
 (async()=>{
  const browser=await chromium.launch({channel:'chromium',headless:true});
  try{
