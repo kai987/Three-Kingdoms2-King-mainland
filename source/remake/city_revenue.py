@@ -1,5 +1,5 @@
 """City receipts. Output creates taxable local work once, stock is never income."""
-from . import command_books, industry, mining, strategy
+from . import operations, command_books, industry, mining, strategy
 from .errors import GameError
 
 FIELD = 'city_revenue'
@@ -144,7 +144,7 @@ def fund_shortfall(state, city, gap):
     # A single monthly sale, subject to the same limited local demand, posted
     # prices and export reserves as the ordinary city market.
     town = industry.pool(state)['towns'][city.id]
-    if gap <= 0 or (city.owner == state.player and not town['auto']):
+    if gap <= 0 or not operations.allowed(state,city,'payroll'):
         return 0
     offers = choices(state, city)
     slots = capacity(state, city.id) - state.extension[FIELD]['cities'][city.id]['used']
@@ -154,6 +154,7 @@ def fund_shortfall(state, city, gap):
         count = min(slots, town['stock'].get(good, 0) - protected)
         for _ in range(count):
             income += _post_sale(state, city, good, offers[good])
+            operations.record_sale(state,city,'payroll',good)
             slots -= 1
             if not slots or income >= gap:
                 return income
@@ -161,10 +162,15 @@ def fund_shortfall(state, city, gap):
 
 
 def surplus(state, city):
+    if not operations.allowed(state,city,'market'):
+        return 0
     offers = choices(state,city,automated=True)
     if not offers:
         return 0
-    return sell(state,city,max(offers,key=offers.get))
+    good = max(offers,key=offers.get)
+    price = sell(state,city,good)
+    operations.record_sale(state,city,'market',good)
+    return price
 
 
 def details(state, key, base, tax):

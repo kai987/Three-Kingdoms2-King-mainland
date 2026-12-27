@@ -1,5 +1,5 @@
 """Optional council orders. Persistent data starts with the first accepted order."""
-from . import battle_command, naval_battle, battle_survey, command_books, historical_campaigns, public_granary
+from . import operations, battle_command, naval_battle, battle_survey, command_books, historical_campaigns, public_granary
 from .errors import GameError
 
 KEY = 'strategy_council'
@@ -13,7 +13,7 @@ HULLS = {
     'ocean': (180, 9, 1500, 32, 'sea'),
 }
 MISSIONS = ('escort', 'patrol', 'blockade')
-REPORTS = {'closed','sold','purchased_land','purchased_industry','migrate','hold','restore','failed','delayed','ally_sent','joint','lapsed','guard','supply','farm','industry','attack','deferred','invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
+REPORTS = {'loaded','quay','lost_cargo','unloaded','waiting','closed','sold','purchased_land','purchased_industry','migrate','hold','restore','failed','delayed','ally_sent','joint','lapsed','guard','supply','farm','industry','attack','deferred','invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
 
 
 def check(condition):
@@ -62,6 +62,7 @@ def view(game, state, routes, graph, *, marching=None):
             owner = state.cities[target].owner
             ports.setdefault(home, []).append(dict(id=key, target=target, mode=route['mode'],
                                                   hostile=hostile(state, state.player, owner),
+                                                  **({'turns':max(1,(route['days']+9)//10)} if operations.stage(state) else {}),
                                                   **({'weather':naval_battle.conditions(state,route,home,target)}
                                                      if battle_survey.enabled(state) else {})))
     from . import households, specialists, cattle_freight, industry
@@ -81,6 +82,8 @@ def _new_fleet(state, owner, captain, hull):
                 mission='', route='', target='', enemy='', remaining=0)
     if battle_survey.enabled(state):
         ship.update(formation='line', order='volley')
+    if operations.stage(state):
+        ship.update(cargo=0, provisions=0, paid_turn=0)
     return ship
 
 
@@ -147,6 +150,9 @@ def execute(game, state, data):
     if data.get('action') == 'specialists':
         from . import specialists
         return specialists.order(game,state,home,data)
+    if data.get('action') == 'authority':
+        check_keys(data, 'scope', 'rights')
+        return operations.set_rights(state, home, data['scope'], data['rights'])
     if data.get('action') == 'delegate':
         from . import strategy_districts
         return strategy_districts.delegate(game,state,home,data)
@@ -195,7 +201,7 @@ def fleet_strength(state, f):
 
 def navy(game, state, pool, routes=None):
     ships = pool['fleets']
-    if not ships:
+    if not ships and not state.extension.get(operations.FIELD, {}).get('quay'):
         return
     if pool.get('industry',{}).get('stage',0)>=5:
         from . import shipyards

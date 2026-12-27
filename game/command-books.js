@@ -26,7 +26,7 @@
   if(kind==='strategy'&&options.action==='industry'&&(
     ['enable','policy','auto','appoint','recall','extend','pause_site','resume_site','food_method'].includes(options.op)||
     options.op==='ship'&&['return','store','scrap','seal','tactics'].includes(options.task)))return 0;
-  if(kind==='strategy'&&['specialists','enable_freight','extend_cattle','return_cattle','delegate','family_enable','district','disband','cancel','postpone','stand_down','close_trade'].includes(options.action))return 0;
+  if(kind==='strategy'&&['specialists','enable_freight','extend_cattle','return_cattle','authority','delegate','family_enable','district','disband','cancel','postpone','stand_down','close_trade'].includes(options.action))return 0;
   if(kind==='regional_market_order'){
    const amount=view?.catalog?.regional_market?.order_costs?.[options.action];return integer(amount)?amount:null;
   }

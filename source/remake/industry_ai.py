@@ -1,6 +1,6 @@
 """Conservative monthly procurement. No extra books, income or free deliveries."""
 from collections import defaultdict
-from . import (agriculture, command_books, domestic, fiscal, industry as ind, merchandise as trade, mining,
+from . import (operations, agriculture, command_books, domestic, fiscal, industry as ind, merchandise as trade, mining,
                payroll, shipyards, workforce)
 from .industry import stock
 
@@ -40,7 +40,7 @@ def plan(game,state,council):
     candidates=defaultdict(list)
     for k,r in p['towns'].items():
         c=state.cities[k]
-        if c.owner=='neutral' or c.owner==state.player and not r['auto']:
+        if c.owner=='neutral' or not operations.allowed(state,c,'production'):
             continue
         if c.gold>=650 and c.grain>=2500:
             candidates[c.owner].append(k)
@@ -125,10 +125,10 @@ def plan(game,state,council):
                 if plan['eligible'] and plan['price']<=budget and free>=workforce.workshop('fighter')[1]:
                     shipyards.construct(state,p,city,'fighter',plan,labor)
                     continue
-            if ports[key] and key not in occupied:
+            if ports[key] and key not in occupied and (owner!=state.player or operations.stage(state)<24):
                 choice='barge'
                 if stock(r,choice) and city.reserves>=120:
-                    captain=next((i for i in city.roster.officer_ids if type(i) is int and i not in busy
+                    captain=next((i for i in city.roster.officer_ids if operations.command_id(state,i) and i not in busy
                                   and i not in absent and domestic._working(state,owner,i)),None)
                     if captain is not None and free>=shipyards.CREW:
                         shipyards.commission(state,council,p,city,choice,captain,absent,labor)
@@ -170,7 +170,8 @@ def plan(game,state,council):
                 for src in sorted(links[key]):
                     s=state.cities[src]
                     source=p['towns'][src]
-                    if not stock(source,need) or (s.owner==state.player and need not in source['exports']):
+                    if (not stock(source,need) or (s.owner==state.player and need not in source['exports'])
+                            or operations.stage(state)>=24 and not operations.allowed(state,s,'production')):
                         continue
                     options.extend(trade.quotes(game,state,p,city,s,need,1,indexed,barter=False,batch=labor))
                 if options:

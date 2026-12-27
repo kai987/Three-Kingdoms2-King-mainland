@@ -67,7 +67,14 @@
   if(kind==='strategy'&&payload.action==='industry'){
    const q=payload.bid;
    const site=payload.op==='develop_site'&&view.catalog?.mineral_sites?.find(m=>m.id===payload.site&&m.city===id);
-   if(site){
+   if(payload.task==='sail'&&payload.mission==='escort'&&payload.amount!=null&&payload.shipment){
+    // The council is read on demand and is absent from the general map view.
+    const {target,provisions:use}=payload.shipment;
+    const port=options.cityName?.(target)||target;
+    action=choose(locale,'裝運 ','積荷 ')+payload.amount+choose(locale,' 糧至 ',' → ')+
+      (options.translate?.(port,locale)||port)+choose(locale,' · 船糧 ',' ・船員糧 ')+use+
+      choose(locale,' · 共扣 ',' ・合計 ')+(use+payload.amount);
+   }else if(site){
     const plan=site.project;
     action=(site.level?choose(locale,'擴建','増築'):['ruined','old'].includes(plan?.kind)?
      choose(locale,'復礦','再開発'):choose(locale,'開設','開設'))+' · '+

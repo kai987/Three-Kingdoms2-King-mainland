@@ -1,5 +1,5 @@
 """Assignments replace one duty at a time. Scores never enter production."""
-from . import battle_command
+from . import battle_command, operations
 from .errors import GameError
 from .officers import is_generated_ref
 
@@ -30,6 +30,12 @@ def available(game, state, owner):
     return d._available(state,owner,d._owned_ids(state,owner),d._away_officers(game,state))
 
 
+def military_candidate(state, key):
+    if operations.stage(state)>=23:
+        return operations.command_id(state,key)
+    return not is_generated_ref(key) or 'birth_month' in state.extension['civil_staff']['people'][key]
+
+
 def choices(state, workers):
     from . import domestic as d
     scores = {role:[] for role in WEIGHTS}
@@ -37,8 +43,9 @@ def choices(state, workers):
         officer = state.officers[key]
         p = officer.profile
         stats = (p.politics,p.intellect,p.virtue,p.martial_strength,battle_command.rating(officer))
+        military = military_candidate(state,key)
         for job, weights in WEIGHTS.items():
-            if job in CIVIL or not is_generated_ref(key) or 'birth_month' in state.extension['civil_staff']['people'][key]:
+            if job in CIVIL or military:
                 scores[job].append([key,sum(w*x for w,x in zip(weights,stats))])
     for rows in scores.values():
         rows.sort(key=lambda p:-p[1])
@@ -98,8 +105,7 @@ def check_post(state,post,owner,roster,away):
     if valid:
         for job,key in jobs.items():
             if (type(key) not in (int,str) or key in seen or not d._retained(state,owner,key,roster,away)
-                    or job not in CIVIL and is_generated_ref(key) and
-                    'birth_month' not in state.extension['civil_staff']['people'][key]):
+                    or job not in CIVIL and not military_candidate(state,key)):
                 valid = False
                 break
             seen.add(key)

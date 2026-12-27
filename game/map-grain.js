@@ -36,6 +36,15 @@
   }
   const trade=new Map();
   if(game.extension?.grain_delivery){
+   for(const f of Object.values(game.extension.strategy_council?.fleets||{})){
+    if(!f.cargo||f.mission!=='escort'||(game.player!=='observer'&&game.player!==f.owner)||
+       game.cities[f.base]?.owner!==f.owner||game.cities[f.target]?.owner!==f.owner)continue;
+    const row=trade.get(f.target)||{commercial:0,held:0,consignments:[]};
+    row.naval=(row.naval||0)+f.cargo;
+    if(!f.remaining)row.docked=(row.docked||0)+f.cargo;
+    trade.set(f.target,row);
+    inbound.set(f.target,(inbound.get(f.target)||0)+f.cargo);
+   }
    for(const o of game.extension.strategy_council?.industry?.orders||[]){
     if(o.returning)continue;
     o.cargo.forEach((a,i)=>{
@@ -192,6 +201,8 @@
    const count=report.destinations.get(r.id);
    if(count)notes.push(t('前往此城 ','この都市へ ')+count+t(' 隊（含返程）',' 隊（帰路含む）'));
    if(r.inbound)notes.push(t('在途','輸送中')+' '+fmt(r.inbound));
+   if(r.naval)notes.push(t('其中水軍','うち水軍')+' '+fmt(r.naval));
+   if(r.docked)notes.push(t('待卸','荷下ろし待ち')+' '+fmt(r.docked));
    if(r.commercial)notes.push(t('其中商隊','うち商隊')+' '+fmt(r.commercial));
    if(r.held)notes.push(t('商隊待運','商隊待機')+' '+fmt(r.held));
    return notes.length?`<small class="grain-notes">${notes.join(' · ')}</small>`:'';

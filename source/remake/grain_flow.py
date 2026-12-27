@@ -1,7 +1,7 @@
 """Local household use, finite emergency purchases and seasonal grain orders."""
 from collections import Counter
 
-from . import (agriculture, cattle_routes, city_economy, facilities, fiscal, grain_market,
+from . import (operations, agriculture, cattle_routes, city_economy, facilities, fiscal, grain_market,
                grain_security, industry, merchandise, payroll, public_granary, strategic_granary, workforce)
 
 # Lowered only in independent observation processes to isolate cumulative changes.
@@ -100,7 +100,7 @@ def retail(game,state,city,account,small,available):
 
 
 def automatic(state,city,p):
-    return city.owner != state.player or p['towns'][city.id]['auto']
+    return operations.allowed(state,city,'grain')
 
 
 def balance(game,state):

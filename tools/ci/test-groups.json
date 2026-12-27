@@ -1082,6 +1082,17 @@
         "people"
       ]
     },
+    "tests/test_remake_operations.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_original_stats.py": {
       "tier": "full",
       "groups": [

@@ -32,6 +32,13 @@ def cargo(state, pool):
                 yield key, SIZE * leg['amount'], order
 
 
+def escorts(state):
+    for f in state.extension.get('strategy_council', {}).get('fleets', {}).values():
+        if (f.get('cargo') and f['mission']=='escort' and
+                f['owner']==state.cities[f['base']].owner==state.cities[f['target']].owner):
+            yield f['target'], f['cargo'], f['remaining']
+
+
 def snapshot(game, state, pool):
     """Index incoming consignments, troops' commitments and seats once per read.
 
@@ -51,6 +58,11 @@ def snapshot(game, state, pool):
         if (team['status'] != 'returning' and not team['delivery_done'] and not team['target_march']
                 and key in state.cities and team['owner'] == state.cities[key].owner):
             incoming[key] += team['cargo']['grain']
+    for key, amount, eta in escorts(state):
+        incoming[key] += amount
+        if not eta:
+            held[key] += amount
+    waiting.update(state.extension.get('operational_rules', {}).get('quay', {}))
     for name, count in pool['unclaimed'].items():
         owner, key, kind = name.split('|')
         if kind == 'grain' and state.cities[key].owner == owner:
@@ -101,6 +113,9 @@ def forecast(game, state, owner, shipments):
             eta = remaining_turns(game, state, order['cargo'], order['buyer'], order['seller'],
                                   not order['escort'] and state.turn == order['start'])
             arrivals[state.cities[key].owner].append((key, eta, amount))
+        for key, amount, eta in escorts(state):
+            if eta:
+                arrivals[state.cities[key].owner].append((key, eta, amount))
         memo['delivery_dates'] = arrivals
     for key, eta, amount in memo['delivery_dates'].get(owner, ()):
         shipments[key][eta] += amount

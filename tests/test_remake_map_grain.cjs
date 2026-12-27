@@ -138,3 +138,17 @@ console.log('Map 2.3: days, bills, neutral and missing cities, crop carry, convo
  const barter=incoming([{buyer:'wu',seller:'wei',cargo:[{good:'tools'},leg],reason:'warehouse'}]);
  assert.deepEqual([barter.inbound,barter.commercial,barter.held],[100,100,100]);
 }
+
+// Cargo is inbound once. Crew provisions never become a receiving city's stock.
+{
+ const ship={owner:'wei',base:'port',target:'c0',mission:'escort',cargo:137,provisions:32,remaining:2};
+ const receive=(owner='wei',player='wei')=>grain.prepare({active:[{id:'c0'}],catalog:{},
+  game:{player,cities:{...cities,port:{owner}},extension:{grain_delivery:2,strategy_council:{
+   fleets:{a:ship,b:{...ship,cargo:20,remaining:0},c:{...ship,mission:'patrol'}},
+   industry:{orders:[{id:1,buyer:'wei',cargo:[{to:'c0',good:'grain',amount:1}]}]}
+  }}}}).rows[0];
+ const row=receive();
+ assert.deepEqual([row.inbound,row.naval,row.docked,row.commercial],[257,157,20,100]);
+ assert.equal(receive('wu').inbound,100);
+ assert.equal(receive('wei','wu').inbound,0);
+}

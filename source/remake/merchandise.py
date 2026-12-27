@@ -482,8 +482,16 @@ def move(game,state,p,r,i,item):
 def patrolled(game,state,owner,route):
     memo = ag.batch_cache(game,state)
     if 'patrols' not in memo:
+        from . import operations, shipyards
+        physical = operations.stage(state)
+        absent = game._march_ids(state) if physical else ()
+        def active(f):
+            return (f['paid_turn']==state.turn and f['crew']==shipyards.CREW and not f['sealed']
+                    and f['hp']>0 and f['captain'] not in absent and f['owner']==state.cities[f['base']].owner
+                    and state.cities[f['target']].owner==f['enemy']
+                    and operations.fit(state,state.cities[f['base']],f['captain']))
         memo['patrols'] = {(f['owner'],f['route']) for f in state.extension[strategy.KEY]['fleets'].values()
-                           if f['mission']=='patrol' and not f['remaining']}
+                           if f['mission']=='patrol' and not f['remaining'] and (not physical or active(f))}
     return (owner,route) in memo['patrols']
 
 

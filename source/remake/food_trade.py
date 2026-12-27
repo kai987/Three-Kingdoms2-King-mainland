@@ -1,5 +1,5 @@
 """Perishable cargo uses the commercial road network and an absolute use-by turn."""
-from . import agriculture, cattle_routes as roads, command_books, food, industry, merchandise, workforce
+from . import operations, agriculture, cattle_routes as roads, command_books, food, industry, merchandise, workforce
 from .industry import require, natural
 
 GOODS = {'dried_meat':'meat','dried_fish':'fish','livestock':'live'}
@@ -42,7 +42,8 @@ def offers(game,state,key,good,count,direction,*,automatic=False):
                 continue
             a,b = (home,other) if sale else (other,home)
             r = pool['cities'][a.id]
-            if a.owner!=b.owner and a.owner==state.player and not sale and not p['towns'][a.id]['auto']:
+            if (not sale and (a.owner!=b.owner or automatic and operations.stage(state)>=24)
+                    and not operations.allowed(state,a,'food')):
                 continue
             n = SIZE*count
             if available(r,good,state.turn+1)<n:
@@ -208,7 +209,7 @@ def manage(game,state):
     arrivals = {o['target'] for o in pool['orders']}
     candidates = {}
     for key,c in state.cities.items():
-        if c.owner=='neutral' or c.owner==state.player and not p['towns'][key]['auto']:
+        if c.owner=='neutral' or not operations.allowed(state,c,'food'):
             continue
         row = pool['cities'][key]
         need = row['meal'].get('need',0)
@@ -230,5 +231,6 @@ def manage(game,state):
             if bids:
                 dispatch(state,min(bids,key=lambda b:(b['days'],b['cash']+b['fee'])),city)
                 batch = workforce.index(state,p)
-        elif command_books.remaining(state,owner)>=3 and workforce.free(state,p,key,batch)>=20:
+        elif (command_books.remaining(state,owner)>=3 and workforce.free(state,p,key,batch)>=20
+              and operations.allowed(state,city,'development')):
             develop(state,city,pool['cities'][key])

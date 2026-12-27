@@ -40,6 +40,7 @@
    const border = m.rivals.map(id=>city(id)+' '+faction(report.get(id)?.owner)).join('、');
    return '<div class="strategy-stats">'+stat(t('駐軍','駐屯兵'),m.active)+stat(t('現糧','備蓄'),front.stock)+
     stat(t('可撐日數','備蓄日数'),front.days)+stat(t('在途糧','輸送中'),front.inbound)+
+    (front.naval?stat(t('其中水軍','うち水軍'),front.naval)+stat(t('待卸','荷下ろし待ち'),front.docked||0):'')+
     (front.commercial?stat(t('其中商隊','うち商隊'),front.commercial)+stat(t('商隊待運','商隊待機'),front.held):'')+'</div>'+
     (border?'<p>'+t('鄰境威脅','隣接脅威')+' · '+escape(border)+'</p>':'')+
     '<p>'+t('現糧不含在途糧。僅列已知軍情，行軍日不含等候。','備蓄は輸送中の糧を除く。既知の軍情のみ。行軍日は待機を除く。')+'</p>'+
@@ -142,6 +143,8 @@
  };
 
  const policies={guard:['補足守備','守備補充'],supply:['調糧','輸送'],farm:['墾田','開墾'],industry:['興業','産業振興'],attack:['出征','出陣']};
+ Object.assign(messages,{loaded:['護糧裝船','積込'],unloaded:['撤回入庫','帰港入庫'],quay:['返港暫存','港で保管'],
+  waiting:['待卸貨糧','荷下ろし待ち'],lost_cargo:['船糧損失','積荷損失']});
  Object.assign(messages,policies,{deferred:['條件不足，暫緩','条件不足で延期']});
  const field=(label,input)=>'<label>'+label+' '+input+'</label>';
  const select=(key,items,selected)=>'<select name="'+key+'">'+items.map(([value,label])=>
@@ -255,14 +258,79 @@
    return {action:key,contract:Number(el.dataset.ref)};
   }
  };
+ const permissions={
+  production:['工坊與採購','工房・調達'],food:['食品加工與買賣','食品加工・売買'],grain:['餘糧與備荒','余剰糧・備蓄'],
+  payroll:['欠俸售貨','俸給不足時の売却'],market:['民市售餘貨','余剰品の売却'],development:['開墾與開發','開墾・開発'],
+  personnel:['登用','登用'],recruit:['募兵','募兵'],training:['訓練','訓練']
+ };
+ const scopes={realm:['勢力預設','勢力の既定'],district:['軍團授權','軍団の設定'],city:['本城例外','都市の例外']};
+ const authority=ctx=>ctx.catalog?.council?.industry?.cities?.[ctx.id]?.delegation;
+ function delegation(ctx,d,role,policy,mode){
+  if(!d)return '';
+  const {game,id,t,city}=ctx,c=game.cities[id];
+  const choices=Object.entries(scopes).filter(([k])=>k!=='district'||d.seat).map(([k,v])=>[k,t(...v)]);
+  const owner=k=>['city','district','realm'].find(scope=>Object.hasOwn(d[scope],k))||'realm';
+  const status=k=>{
+   if(!d.rights[k])return t('禁止','禁止');
+   const absent=t('缺任職者','担当不在'),stop=t('未下令','指示なし');
+   if(k==='recruit'&&d.policy==='guard')return d.books?t('軍團守備','軍団守備'):t('無命令書','命令書なし');
+   if(['personnel','recruit','training'].includes(k)){
+    const active=k==='personnel'?policy.auto_recruit||policy.auto_persuade:policy[k+'_enabled'];
+    if(!active)return stop;
+    if(d.roles[({personnel:'people',recruit:'recruit',training:'train'})[k]]==null)return absent;
+   }
+   if(k==='market'||k==='development'){
+    const market=k==='market';
+    const on=d.seat?d.policy===(market?'industry':'farm'):['balanced',market?'industry':'land'].includes(mode);
+    if(!on&&!(market&&d.rights.production))return stop;
+    if(!d.seat&&!d.rights.production&&d.roles[market?'trade':'farm']==null)return absent;
+   }
+   if(k==='market'||k==='payroll'){
+    const keep=k==='market'?4:1;
+    if(!Object.values(d.goods).some(([n,r,p])=>p&&n>Math.max(r,keep)))return t('無餘貨或市額','余剰・需要なし');
+    if(k==='payroll')return t('欠俸時','不足時');
+   }
+   if(k==='production'){
+    if(c.gold<d.productionGold)return t('差額 ','不足 ')+(d.productionGold-c.gold)+' 金';
+    if(c.grain<d.productionGrain)return t('差糧 ','兵糧不足 ')+(d.productionGrain-c.grain);
+    if(game.day!==21)return t('月末擇城','月末に選定');
+   }
+   if(['development','recruit','training'].includes(k)){
+    const short=d.gold-c.gold;
+    if(short>0)return t('留金差 ','確保額まで ')+short;
+    if(d.grain>c.grain)return t('留糧差 ','確保糧まで ')+(d.grain-c.grain);
+   }
+   if(!d.books&&!['food','training','grain'].includes(k))return t('無命令書','命令書なし');
+   return t('可安排','許可');
+  };
+  const sales=['market','payroll'].flatMap(k=>Object.entries(d.sold[k]||{}).map(([g,n])=>
+   t(...permissions[k])+' · '+label(t,g)+' × '+n+'　+'+n*d.prices[g]+' 金'));
+  return '<h3>'+escape(city(id))+' · '+t('生效中的委任','有効な委任')+'</h3><p>'+
+   t('留金 ','確保金 ')+d.gold+t(' · 留糧 ',' ・確保糧 ')+d.grain+t(' · 命令書餘 ',' ・残り命令書 ')+d.books+
+   (d.seat?t(' · 都督 ',' ・都督 ')+role(d.leader)+'（'+escape(city(d.seat))+'）':'')+'</p><p>'+
+   Object.entries(d.roles).map(([k,i])=>'<span class="office-pair">'+t(...jobs[k])+' '+role(i)+'</span>').join(' ')+
+   ' <span class="office-pair">'+t('監造 ','監督 ')+role(d.master)+'</span></p>'+
+   '<fieldset data-authority><legend>'+t('勢力 → 軍團 → 城池，後者優先','勢力 → 軍団 → 都市、後者を優先')+'</legend>'+
+   field(t('調整範圍','設定対象'),select('scope',choices,'city'))+
+   button('authority',t('儲存此層權限','この設定を保存'))+
+   '<div class="rights-grid">'+Object.entries(permissions).map(([k,v])=>
+    '<label><span>'+t(...v)+'</span><select name="permit-'+k+'"></select><small>'+t(...scopes[owner(k)])+' · '+status(k)+'</small></label>').join('')+
+   '</div>'+
+   '<small>'+t('權限仍受原有方針、人力及預算限制。軍令、宣戰、婚姻及軍械出口另行授權。','方針・人員・予算の制約は残ります。軍令・宣戦・婚姻・兵器輸出は別に許可します。')+'</small></fieldset>'+
+   '<p>'+t('本月代售','今月の代理販売')+'　'+(sales.join('　')||t('無','なし'))+'</p>'+
+   '<details class="commerce-policy"><summary>'+t('民市每種留四批，欠俸時留一批，指定自留較高者優先','通常4組、俸給不足時1組を確保。個別指定が多ければそちらを優先')+'</summary>'+
+   Object.entries(d.goods).map(([g,[n,r,p]])=>'<p>'+label(t,g)+' × '+n+t(' · 可售 ',' ・売却可 ')+(p?Math.max(0,n-Math.max(r,4)):0)+
+     t(' · 欠俸可售 ',' ・不足時 ')+(p?Math.max(0,n-Math.max(r,1)):0)+'</p>').join('')+'</details>';
+ }
  panels.delegate={
   title:['委任','委任'],
-  render({game,t,name}){
+  render(ctx){
+   const {game,t,name}=ctx,d=authority(ctx);
    const post=game.extension.domestic.factions[game.player],policy=post.policy;
    const mode=game.extension.strategy_council?.development?.[game.player]?.mode||'off';
    const role=id=>id==null?t('空缺','空席'):escape(name(id));
    const toggle=(key,label,on)=>'<label><input type="checkbox" name="'+key+'" '+(on?'checked':'')+'> '+label+'</label>';
-   return '<h3>'+t('全勢力委任','勢力全体の委任')+'</h3><p>'+t('民政官','民政官')+'　'+role(post.civil)+'　'+t('軍備官','軍備官')+'　'+role(post.military)+'</p>'+
+   return delegation(ctx,d,role,policy,mode)+'<h3>'+t('全勢力委任','勢力全体の委任')+'</h3><p>'+t('民政官','民政官')+'　'+role(post.civil)+'　'+t('軍備官','軍備官')+'　'+role(post.military)+'</p>'+
     '<fieldset>'+toggle('automatic',t('自動選任兩官','両担当官を自動選任'),!post.manual_offices?.length)+
     toggle('personnel',t('登用及補充文吏','登用・文吏の補充'),policy.auto_recruit)+
     toggle('military',t('募兵及訓練','募兵・訓練'),policy.training_enabled&&policy.recruit_enabled)+
@@ -272,13 +340,42 @@
     (game.extension.city_revenue?'<p>'+t('農商均衡優先在民市出售餘貨，每種貨至少自留四批，無餘貨時改開墾。','農商均衡は市での販売を優先し、各品を最低4組残します。余剰品がなければ開墾します。')+'</p>':'')+
     '<p>'+t('每旬全勢力至多追加一次城池開發，消耗一本命令書，留金下限','都市開発は毎旬、勢力全体で追加一件まで。命令書一枚を使い、資金の下限は')+' '+policy.gold_floor+
     t('。不會代為出征、聯姻或使用寶物。','。出陣・婚姻・宝物の使用は委任しません。')+'</p>'+
+    (d?'<p>'+t('一鍵委任也開啟四項經營。停止只重設勢力預設，保留軍團與城池例外。套用勾選只改主管與方針。','一括委任は経営4項目も有効にします。停止は勢力の既定だけを戻し、軍団・都市の例外は残ります。選択の適用は担当官と方針のみです。')+'</p>':'')+
     button('all',t('一鍵委任','一括委任'))+button('custom',t('套用勾選','選択を適用'))+button('stop',t('停止上述自動工作','上記の自動処理を停止'));
   },
-  order({t},key,host){
+  bind(ctx,host){
+   const d=authority(ctx);
+   if(!d)return;
+   const scope=host.querySelector('[name=scope]'),t=ctx.t;
+   const drafts={};
+   let previous=null;
+   scope.onchange=()=>{
+    if(previous)drafts[previous]=Object.fromEntries(Object.keys(permissions).map(k=>[k,input(host,'permit-'+k)]));
+    previous=scope.value;
+    for(const k of Object.keys(permissions)){
+     const el=host.querySelector('[name=permit-'+k+']');
+     const fallback=scope.value==='realm'?t('預設','既定')+(d.defaults[k]?t('允許','許可'):t('禁止','禁止')):t('沿用上層','継承');
+     el.innerHTML=options([['',fallback],['yes',t('允許','許可')],['no',t('禁止','禁止')]]);
+     const value=d[scope.value][k];
+     el.value=drafts[scope.value]?.[k]??(value==null?'':value?'yes':'no');
+    }
+   };
+   scope.onchange();
+  },
+  order(ctx,key,host){
+   const {t}=ctx;
+   if(key==='authority'){
+    const rights={};
+    for(const k of Object.keys(permissions)){
+     const v=input(host,'permit-'+k);
+     if(v)rights[k]=v==='yes';
+    }
+    return {action:key,scope:input(host,'scope'),rights};
+   }
    const all=key==='all', custom=key==='custom';
    const flag=name=>all||custom&&host.querySelector('[name='+name+']').checked;
    if(all&&!root.confirm(t('自動選任兩官並開啟全勢力委任？','両担当官を自動選任し、勢力全体に委任しますか？')))return;
-   return {action:'delegate',automatic:flag('automatic'),personnel:flag('personnel'),military:flag('military'),
+   return {action:'delegate',...(authority(ctx)&&!custom?{economy:all}:{}),automatic:flag('automatic'),personnel:flag('personnel'),military:flag('military'),
      development:all?'balanced':custom?input(host,'development'):'off'};
   }
  };
@@ -372,12 +469,13 @@
    const cities=Object.values(game.cities).filter(c=>c.owner===game.player);
    const seat=occupied.get(id);
    if(seat&&seat!==id)return '<p>'+t('隸屬軍團，請至治所調整','所属軍団の本拠で変更')+' · '+escape(city(seat))+'</p>';
-   const actors=game.cities[id].roster.officer_ids.filter(Number.isInteger).map(i=>[i,name(i)]);
+   const list=catalog?.council?.industry?.cities?.[id]?.commanders;
+   const actors=(list??game.cities[id].roster.officer_ids.filter(Number.isInteger)).map(i=>[i,name(i)]);
    const goals=front.military.rivals.map(k=>[k,city(k)]);
    const kinds=Object.entries(policies).filter(([k])=>k!=='attack'||goals.length).map(([k,v])=>[k,k==='industry'&&game.extension.city_revenue?t('民市售餘貨','市で余剰品を販売'):t(...v)]);
    return '<h3>'+escape(city(id))+' · '+t('軍團本營','軍団本拠')+'</h3>'+
     '<p>'+t('每旬最多使用一本命令書。守備優先補最低守軍，調糧由高至低，出征從本營發兵。','毎旬命令書一枚まで。守備兵の少ない都市を補充し、備蓄の多い都市から輸送。本拠から出陣。')+'</p>'+
-    field(t('都督','都督'),select('leader',actors,d?.leader))+field(t('授權','委任'),select('policy',kinds,d?.policy))+
+    (list?commandHint(t):'')+field(t('都督','都督'),select('leader',actors,d?.leader))+field(t('授權','委任'),select('policy',kinds,d?.policy))+
     field(t('留糧','確保糧'),number('grain',d?.grain??5000,999999))+field(t('守備底線','守備兵下限'),number('reserve',d?.reserve??500,99999))+
     (goals.length?field(t('出征目標','攻略目標'),select('objective',goals,d?.objective)):'')+
     '<fieldset><legend>'+t('轄區','管轄')+'</legend>'+cities.map(c=>'<label><input type="checkbox" name="member" value="'+escape(c.id)+'" '+
@@ -389,7 +487,7 @@
   order(ctx,action,host){
    if(action==='disband')return {action};
    const policy=input(host,'policy');
-   return {action,policy,leader:+input(host,'leader'),grain:+input(host,'grain'),reserve:+input(host,'reserve'),
+   return {action,policy,leader:commandRef(input(host,'leader')),grain:+input(host,'grain'),reserve:+input(host,'reserve'),
      objective:policy==='attack'?input(host,'objective'):'',members:[...host.querySelectorAll('[name=member]:checked')].map(el=>el.value)};
   }
  };
@@ -828,7 +926,8 @@
      button('raise',t('出欄 · 每批 36 金 50 糧','出荷・各36金 50糧'))+button('breed',t('繁養 · 每批 6 金 20 糧','育成・各6金 20糧'))+'</fieldset>':
      '<p>'+t('本地無軍馬牧場，請在貨市調撥或採購。','軍馬の産地ではありません。市場で調達できます。')+'</p>')+
     (p.stage>=4?workshop(ctx):'')+
-    (p.stage>=7?button('auto',r.auto?t('停止本城經營委任','経営委任を解除'):t('委任本城經營','経営を委任'))+
+    (p.stage>=7?button('auto',(v.delegation?.rights.production??r.auto)?t('停止本城經營委任','経営委任を解除'):t('委任本城經營','経営を委任'))+
+     (v.delegation?'<p>'+t('同步設定本城工坊、食品、糧運、欠俸四項例外。逐項調整請至委任。','工房・食品・兵糧・俸給の都市例外を一括指定します。個別設定は委任で変更できます。')+'</p>':'')+
      '<p>'+t('每月末按餘金、兵糧和命令書擇城辦一項。','月末に資金・兵糧・命令書の余裕を見て一件実施。')+'</p>':'')+
     stageSelector(t,p.stage)+'<details><summary>'+t('生產與交易記錄','生産と取引の記録')+'</summary>'+
      p.notes.slice().reverse().map(e=>'<p>#'+e.turn+'　'+escape(city(e.city))+' · '+t(...news[e.code])+'　'+label(t,e.good)+(e.n?' × '+e.n:'')+'</p>').join('')+'</details>';
@@ -864,7 +963,7 @@
   order(ctx,key,host,el){
    if(key==='enable')return stageOrder(ctx.t,host);
    if(key.endsWith('_site'))return operate(key,{site:el.dataset.ref});
-   if(key==='auto')return operate(key,{allow:!prod(ctx).towns[ctx.id].auto});
+   if(key==='auto')return operate(key,{allow:!(authority(ctx)?.rights.production??prod(ctx).towns[ctx.id].auto)});
    if(key==='appoint')return operate(key,{actor:ctx.catalog.council.industry.cities[ctx.id].officers.find(k=>String(k)===input(host,'actor'))});
    if(key==='issue')return operate(key,{good:input(host,'issue'),amount:1});
    if(key==='raise'||key==='breed')return operate(key,{amount:+input(host,'amount')});
@@ -876,6 +975,40 @@
  };
  const linkedButton=(op,caption,ref)=>button(op,caption).replace('data-order','data-ref="'+escape(ref)+'" data-order');
  const oldNavy=panels.navy;
+ const commandRef=s=>/^\d+$/.test(s)?Number(s):s;
+ const commandHint=t=>'<p>'+t('可任在城、健康且服役中的武將，含年滿十八歲並已入仕的子女。文吏限文職。','在城し健在で勤務中の武将が対象です。18歳以上で仕官した子を含みます。文吏は文官のみです。')+'</p>';
+ function cargoControls(ctx,host){
+  const {game,id,catalog,t}=ctx,c=catalog.council;
+  if(!game.extension.operational_rules)return;
+  const towns=c.industry.cities;
+  Object.entries(game.extension.strategy_council.fleets).filter(([,f])=>f.base===id).forEach(([ref,f],idx)=>{
+   const menu=host.querySelector('[name=lane'+idx+']');
+   if(!menu)return;
+   const amount=host.querySelector('[name=cargo'+idx+']'),hint=host.querySelector('[data-load="'+idx+'"]');
+   const button=host.querySelector('[data-order=sail][data-ref="'+ref+'"]');
+   function quote(reset){
+    const [mode,route]=menu.value.split('|'),lane=c.ports[id].find(e=>e.id===route);
+    const [, ,capacity,cost]=c.hulls[f.hull],free=towns[id].grainLedger.free;
+    amount.parentElement.hidden=mode!=='escort';
+    button.disabled=false;
+    if(mode!=='escort'){
+     hint.textContent=lane.turns+t(' 旬 · 每旬需糧 ',' 旬・毎旬必要な兵糧 ')+cost+
+      (free<cost?t(' · 可用糧不足，無法執勤',' ・兵糧不足で任務停止'):'');
+     return;
+    }
+    const upkeep=cost*lane.turns,room=towns[lane.target].grainLedger.room;
+    const max=Math.max(0,Math.min(capacity,free-upkeep,room));
+    amount.max=max;amount.min=1;
+    if(reset)amount.value=max;
+    const n=+amount.value;
+    button.disabled=!Number.isSafeInteger(n)||n<1||n>max;
+    hint.textContent=lane.turns+t(' 旬 · 船糧 ',' 旬・船員糧 ')+upkeep+t(' · 可裝 ',' ・積載可能 ')+max+
+     t(' · 對岸空位 ',' ・到着地の空き ')+room+(button.disabled?t(' · 無法裝載',' ・積込不可'):
+      t(' · 離港扣糧 ',' ・出航時の消費 ')+(upkeep+n));
+   }
+   menu.onchange=()=>quote(true);amount.oninput=()=>quote(false);quote(true);
+  });
+ }
  const newNavy={
   title:oldNavy.title,
   render(ctx){
@@ -883,19 +1016,21 @@
    const lanes=c.ports[id]||[],ships=game.extension.strategy_council.fleets;
    const current=Object.entries(ships).filter(([,f])=>f.base===id);
    const busy=new Set(Object.values(ships).map(f=>f.captain));
-   const crew=v.officers.filter(k=>typeof k==='number'&&!busy.has(k)).map(k=>[k,name(k)]);
+   const crew=(v.commanders??v.officers.filter(Number.isInteger)).filter(k=>!busy.has(k)).map(k=>[k,name(k)]);
    const ready=Object.keys(v.ships).filter(k=>r.stock[k]);
    return '<h3>'+escape(city(id))+' · '+t('造船場','造船場')+' '+r.yard+'/3 · '+t('船隊','船隊')+' '+current.length+'/'+Math.max(1,r.yard)+'</h3>'+
     (v.labor?'<p>'+t('可調人力 ','余力 ')+v.labor.free+t(' 人 · 水軍 ',' 人・水軍 ')+v.labor.jobs.sailors+
       t(' 人 · 每項造船需 120 人',' 人・建造ごとに120人必要')+'</p>':'')+
+    (v.commanders?commandHint(t):'')+
+    (game.extension.operational_rules?'<p>'+t('可動糧 ','使用可能 ')+v.grainLedger.free+t(' · 返港待入庫 ',' ・帰港後の入庫待ち ')+(game.extension.operational_rules.quay[id]||0)+'</p>':'')+
     (v.shipwright?'<p>'+t('熟練船工 · 工期減 20%','熟練船大工・工期20%短縮')+'</p>':'')+officeSummary(t,r)+
     (lanes.length?'<fieldset><legend>'+t('含料建造 · 自備材料抵價','資材込み・手持ち分を割引')+'</legend>'+
     (r.yard<3?button('yard',t('擴建船場','造船場増築')+' · '+150*(r.yard+1)+' 金'):'')+
-    select('hull',Object.entries(v.ships).map(([g,x])=>[g,label(t,g)+' · '+x.tier+t(' 級　',' 級　')+x.price+' 金 · '+x.days+t(' 日',' 日')]))+
+    field(t('船型','船種'),select('hull',Object.entries(v.ships).map(([g,x])=>[g,label(t,g)+' · '+x.tier+t(' 級　',' 級　')+x.price+' 金 · '+x.days+t(' 日',' 日')])))+
     '<p data-hull></p>'+button('build',t('建造','建造'))+'<p>'+t('外購請至貨市，船體抵港並配員後才可出航。','市場で購入できます。入港・配員後に出航。')+'</p></fieldset>':
     '<p>'+t('目前沒有可用航道。','現在は航路がありません。')+'</p>')+
     '<fieldset><legend>'+t('配員 · 需預備兵 20','配員・予備兵20が必要')+'</legend>'+
-    (crew.length?select('commander',crew)+(ready.length?select('available',ready.map(g=>[g,label(t,g)]))+button('commission',t('增編船隊','船隊編成')):''):
+    (crew.length?field(t('主將','主将'),select('commander',crew))+(ready.length?field(t('待編船','配備待ち'),select('available',ready.map(g=>[g,label(t,g)])))+button('commission',t('增編船隊','船隊編成')):''):
     t('無可用主將','主将なし'))+'</fieldset>'+
     current.map(([ref,f],index)=>{
      const choices=lanes.filter(e=>['both',e.mode].includes(c.hulls[f.hull][4])).flatMap(e=>
@@ -904,15 +1039,21 @@
      const btn=(k,l)=>linkedButton(k,l,ref);
      return '<fieldset><legend>'+(index+1)+' · '+label(t,f.hull)+' · '+f.hp+'% · '+(f.captain==null?t('待編','待機'):escape(name(f.captain)))+'</legend>'+
       (f.mission?'<p>'+(f.mission==='rebase'?t('調防','回航'):t(...tasks[f.mission]))+' → '+escape(city(f.target))+' · '+f.remaining+t(' 旬',' 旬')+'</p>'+
+        (f.cargo?'<p>'+t('實載 ','積荷 ')+f.cargo+t(' · 餘船糧 ',' ・残りの船員糧 ')+f.provisions+
+          (!f.remaining?t(' · 倉滿待卸',' ・満倉のため待機中'):'')+'</p>':'')+
+        (f.mission==='patrol'&&f.paid_turn!=null?'<p>'+(!f.paid_turn?t('尚未給糧，無巡邏保護','給糧前・哨戒効果なし'):
+          t('最近給糧旬 ','直近の給糧ターン ')+f.paid_turn+(f.remaining?t(' · 航行中',' ・航行中'):t(' · 每旬給糧後生效',' ・毎旬の給糧後に有効')))+'</p>':'')+
         btn('return',t('撤回','帰港'))+(f.order?select('maneuver'+index,Object.entries(navalOrders).map(([k,v])=>[k,t(...v)]),f.order)+
         select('form'+index,Object.entries(formations).map(([k,v])=>[k,t(...v)]),f.formation)+btn('tactics',t('變陣','陣形変更')):''):
-       (choices.length&&f.captain!=null&&!f.sealed&&(!v.labor||f.crew)?select('lane'+index,choices)+btn('sail',t('出航','出航')):'')+
+       (choices.length&&f.captain!=null&&!f.sealed&&(!v.labor||f.crew)?field(t('航線','航路'),select('lane'+index,choices))+
+         (f.cargo!=null?field(t('貨糧','積荷'),number('cargo'+index,0,0))+'<p data-load="'+index+'"></p>':'')+btn('sail',t('出航','出航')):'')+
        (crew.length?btn('captain',t('換將／配員','交代・配員')):'')+(f.hp<100?btn('repair',t('修理','修理')+' · '+Math.ceil((100-f.hp)*c.hulls[f.hull][0]/200)+' 金'):'')+
        btn('seal',f.sealed?t('啟封','復帰'):t('封存 · 每月 1 金','保管・毎月1金'))+
        (f.hp===100?btn('store',t('卸編入庫供出售','編成解除・売却用入庫')):'')+btn('scrap',t('拆解','解体')))+'</fieldset>';
     }).join('');
   },
   bind(ctx,host){
+   cargoControls(ctx,host);
    const menu=host.querySelector('[name=hull]');
    if(!menu)return;
    const refresh=()=>{
@@ -927,9 +1068,15 @@
    const idx=Object.keys(ctx.game.extension.strategy_council.fleets).filter(k=>ctx.game.extension.strategy_council.fleets[k].base===ctx.id).indexOf(fleet);
    const data={task,...(fleet?{fleet}:{})};
    if(task==='build')data.hull=input(host,'hull');
-   if(task==='commission'||task==='captain')data.actor=+input(host,'commander');
+   if(task==='commission'||task==='captain')data.actor=commandRef(input(host,'commander'));
    if(task==='commission')data.hull=input(host,'available');
    if(task==='sail')[data.mission,data.route]=input(host,'lane'+idx).split('|');
+   if(data.mission==='escort'&&ctx.game.extension.operational_rules){
+    const c=ctx.catalog.council,ship=ctx.game.extension.strategy_council.fleets[fleet];
+    const lane=c.ports[ctx.id].find(e=>e.id===data.route);
+    data.amount=+input(host,'cargo'+idx);
+    data.shipment={target:lane.target,provisions:lane.turns*c.hulls[ship.hull][3]};
+   }
    if(task==='tactics'){data.order=input(host,'maneuver'+idx);data.formation=input(host,'form'+idx)}
    if(task==='scrap'&&!root.confirm(ctx.t('拆解後船體消失，確定拆解？','解体すると船体を失います。解体しますか？')))return null;
    return operate('ship',data);
@@ -1005,7 +1152,7 @@
      line(t('本月發運／訂入','今月の発送／発注'),fmt(flow.sent)+'／'+fmt(flow.ordered))+
      line(t('本月訂糧運費與護送','今月の運賃と護衛費'),flow.freight+' 金')+'</tbody></table>'+
      '<p class="small">'+t('冬季缺糧可向市集賒購，最高按一個月供應量折價。先留俸與工程款，再還欠款。','冬の不足時は市の月間供給額を上限に掛け買い。俸給と工事費を残して返済します。')+'</p>'+
-     '<p>'+t('本城經營委任','この都市の経営委任')+' · '+(local.towns[id].auto?t('已啟用','有効'):t('關閉','無効'))+'</p>'+
+     '<p>'+(authority(ctx)?t('餘糧經營委任','余剰糧の委任'):t('本城經營委任','この都市の経営委任'))+' · '+((authority(ctx)?.rights.grain??local.towns[id].auto)?t('已啟用','有効'):t('關閉','無効'))+'</p>'+
      '<p class="small">'+(flow.debtAid!==undefined?
       t('委任後可出售超過一年儲備的餘糧，並以民市售貨補俸。七月至二月提前調運，缺運費時可由境內供糧城補足。到貨後入倉。','委任すると一年分を超える余剰米を売り、市での売上を俸給に充てます。7月から2月に早めに手配し、自勢力の発送元が不足運賃を負担できます。到着時に入庫します。'):
       t('委任後可售一年儲備以上的餘糧。九月至二月安排商隊，接收地以到貨為準。','委任すると一年分を超えた余剰米を売却。9月から2月に輸送を手配し、到着時に入庫します。'))+'</p>'+
@@ -1018,7 +1165,8 @@
      t('每旬處理上限 200 份。乾製留六成，存 3 旬。鹽漬留八成，存 9 旬，每百份耗鹽 1 批。','毎旬200食まで。干物は6割・3旬、塩蔵は8割・9旬、原料100食ごとに塩1組。')+
      '</p><p>'+t('庫鹽 ','塩の在庫 ')+a.salt+t('　累耗 ','　累計消費 ')+r.salt+'</p>'+
      field(t('加工方式','加工法'),select('foodMethod',['none','dry','brine'].map(k=>[k,name(k)]),r.method))+button('food_method',t('設定工藝','加工法を指定'))+
-     (prod(ctx).towns[id].auto&&f.stage===3?'<p>'+t('現由經營委任管理，手動前請在生產頁解除。','経営委任中。手動設定の前に生産で解除してください。')+'</p>':'')+
+     (authority(ctx)?'<p>'+t('食品加工與買賣','食品加工・売買')+' · '+(authority(ctx).rights.food?t('已委任','委任中'):t('手動','手動'))+'</p>':'')+
+     ((authority(ctx)?.rights.food??prod(ctx).towns[id].auto)&&f.stage===3?'<p>'+t('現由經營委任管理，手動前請在生產頁解除。','経営委任中。手動設定の前に生産で解除してください。')+'</p>':'')+
      '<details><summary>'+t('逐批效期','保存期限')+'</summary>'+(stockLines||'—')+'</details></fieldset>'+
      '<fieldset><legend>'+t('肉畜存欄','飼育頭数')+'</legend><p>'+t('存欄 ','総数 ')+r.herd+t('　種畜 ','　種畜 ')+r.protected+
      t('　可出欄 ','　出荷可 ')+(r.herd-r.protected)+t('　累計繁育 ','　累計繁殖 ')+r.births+t('　損失 ','　損失 ')+r.deaths+'</p>'+

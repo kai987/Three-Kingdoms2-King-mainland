@@ -2,7 +2,7 @@
 from functools import lru_cache
 from math import ceil
 
-from . import (agriculture, cattle_freight, command_books, domestic,
+from . import (operations, agriculture, cattle_freight, command_books, domestic,
                economic_regions, mining, workforce, strategy, strategy_economy)
 from .errors import GameError
 
@@ -172,6 +172,10 @@ def synchronize(state,council):
             row['mature']+=sum(n for q,n in row['brood'] if q<=row['season'])
             row['brood']=[a for a in row['brood'] if a[0]>row['season']]
         if row['owner']!=c.owner:
+            if 'operational_rules' in state.extension:
+                lost = state.extension['operational_rules']['quay'].pop(k, 0)
+                if lost:
+                    strategy.report(state,council,row['owner'],k,'lost_cargo',lost)
             row.update(owner=c.owner,master=None,exports={},auto=False)
         if row['master'] not in c.roster.officer_ids:
             row['master'] = None
@@ -397,7 +401,11 @@ def order(game,state,city,council,data):
     elif op=='auto':
         fields('allow')
         require(p['stage']>=7 and type(data['allow']) is bool)
-        r['auto'] = data['allow']
+        if operations.stage(state)>=24:
+            local = operations.layers(state, city)[2]
+            operations.set_rights(state,city,'city',local | dict.fromkeys(operations.ECONOMY,data['allow']))
+        else:
+            r['auto'] = data['allow']
     elif op in ('buy','recall','extend','sell'):
         from . import merchandise
         merchandise.execute(game,state,p,city,data)
@@ -519,6 +527,8 @@ def view(game,state,council,ports,*,marching=None):
         if 'grain_delivery' in state.extension:
             from . import grain_delivery
             ledger = grain_delivery.snapshot(game, state, p)
+        if operations.stage(state)>=24:
+            workers = domestic._available(state,state.player,domestic._owned_ids(state,state.player),absent)
         for k,r in p['towns'].items():
             c = state.cities[k]
             if c.owner!=state.player:
@@ -533,6 +543,10 @@ def view(game,state,council,ports,*,marching=None):
                 officers=[i for i in c.roster.officer_ids if i not in absent and domestic._working(state,c.owner,i)])
             if ledger:
                 result[k]['grainLedger'] = ledger(c)
+            if operations.stage(state)>=23:
+                result[k]['commanders'] = [i for i in result[k]['officers'] if operations.command_id(state,i)]
+            if operations.stage(state)>=24:
+                result[k]['delegation'] = operations.preview(state,c,result[k]['officers'],workers,ledger(c))
         if p['stage']>=8:
             hosts = {k:ids for k,ids in mining.districts(frozenset(state.cities)).items() if k in result}
             batch = workforce.index(state, p)

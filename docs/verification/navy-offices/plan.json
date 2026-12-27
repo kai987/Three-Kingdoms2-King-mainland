@@ -1,0 +1,12 @@
+{
+ "base":"5408ac55d6e011938014356d7dad652e0808a8ad",
+ "main":"ce068a0f79d800900a68f63affdd0d2e4fa94d4a",
+ "new":"operational_rules",
+ "control":"21 grain_delivery=2, fiscal_balance=4, taxation=5. New stages are cumulative and opt-in.",
+ "rules":"docs/verification/map-567/rules.json","options":"docs/verification/tax-long/plan.json",
+ "scope":["22 dispatch cargo once, paid patrol and physical arrival or return","23 commissioned adult children, command and appointment eligibility","24 realm, district and local economic permissions and accounting"],
+ "stages":[21,22,23,24],"cases":[["184-02",18402],["208-10",20810],["234-02",18402]],"turns":6,
+ "probes":"208-10 Wei, real birth with accelerated calendar. 234-02 Shu river and delegation, synthetic fleet/stock and forced exceptional conditions.",
+ "thresholds":{"unmatched":0,"reload_errors":0,"created_grain":0,"double_actions":0,"unpaid_patrol":0,"unauthorized_sales":0,"ordinary_clerks_in_command":0,"browser_errors":0},
+ "browser":["zh-Hant","ja"],"admission":"Technical only. No default change, deployment, geography, or long-run balance admission."
+}

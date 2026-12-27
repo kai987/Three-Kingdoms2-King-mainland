@@ -1,5 +1,5 @@
 """One public crop credit per month, three fresh deliveries and one shared meal per turn."""
-from . import (city_economy, food_regions as regions, industry,
+from . import (operations, city_economy, food_regions as regions, industry,
                mining, workforce)
 from .industry import require, natural
 
@@ -217,7 +217,7 @@ def serve(state,city,required,part,batch):
         row['pending'] = [0,0]
     for kind,n in zip(KINDS,fresh):
         add(row,kind,n,'fresh',now+1)
-    if pool['stage']>=3 and (city.owner!=state.player or town['auto']):
+    if pool['stage']>=3 and operations.allowed(state,city,'food'):
         row['method'] = ('brine' if any(industry.stock(town,k) for k in SALTS) else 'dry')
     # Dilute the customary cereal share in grazing country. Never process
     # food the residents need before the next harvest.
