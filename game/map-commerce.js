@@ -4,19 +4,23 @@
 (function(root){
  const strategy=()=>root?root.GameStrategy:require('./strategy.js');
  const special={oxen:['耕牛','耕牛'],horses:['馬產','馬産'],shipwright:['造船','造船']};
- const deposits={gold_ore:'#ffd351',silver_ore:'#e3edff',copper_ore:'#fa9052',iron_ore:'#86afca',tin_ore:'#9ed2b0',lead_ore:'#ad95cc',
+ const deposits={coal:'#546178',fire_well:'#ff893b',gold_ore:'#ffd351',silver_ore:'#e3edff',copper_ore:'#fa9052',iron_ore:'#86afca',tin_ore:'#9ed2b0',lead_ore:'#ad95cc',
   sea_salt:'#68d8db',well_salt:'#ffeabc',lake_salt:'#88c0ef',rock_salt:'#ffbda9'};
  const evidence={site:['遺址附近','遺跡周辺'],region:['區域推定','地域推定'],geology:['地質推定','地質推定']};
- const resources={all:['全部產地','全産地'],workshop:['原有工坊特產','従来の工房特産'],minerals:['礦場與鹽場','鉱山・塩場'],
+ const resources={fuels:['燃料','燃料'],fire_well:['火井','火井'],all:['全部產地','全産地'],workshop:['原有工坊特產','従来の工房特産'],minerals:['礦場與鹽場','鉱山・塩場'],
   ores:['金屬礦產','金属鉱物'],salts:['鹽場','製塩地'],herds:['畜產','畜産'],materials:['地方原料','地域の原料'],crafts:['工藝與造船','工芸・造船']};
  const categories={
   ores:Object.keys(deposits).filter(k=>k.endsWith('_ore')),
   salts:Object.keys(deposits).filter(k=>k.endsWith('_salt')),
+  fuels:['coal','fire_well'],
   herds:['horses','oxen'],materials:['silk','timber','hide','rattan','tea','spice','iron','salt'],
   crafts:['shipwright','brocade','bow','catapult','woodox','horsecart','shield','tools','vine']
  };
  const trade={buy:['糧食買價','兵糧の買値'],sell:['糧食賣價','兵糧の売値'],stock:['市場存糧','市場の在庫'],
   transit:['在途貨物','輸送中の貨物'],supply:['工坊月供','工房の定期供給'],border:['邊境互市','国境の互市']};
+ // One pin per working. Secondary ore and local gas use the same entrance.
+ const products=m=>m.associated?[m.kind,m.associated]:m.id==='huojing'?[m.kind,'fire_well']:[m.kind];
+ const shade=(m,filter)=>filter==='fuels'&&m.id==='huojing'?'fire_well':products(m).includes(filter)?filter:m.kind;
  const number=n=>Number.isFinite(n)?n.toLocaleString('en-US'):'—';
  const text=(key,ja)=>(resources[key]||trade[key]||special[key]||strategy().items[key]||[key,key])[+ja];
  function options(report,topic,filter,ja){
@@ -96,14 +100,16 @@
   const links={border:report.borders,transit:report.traffic,supply:report.contracts};
   const grouped=report.stage>=8&&['iron','salt'].includes(filter);
   const group=categories[filter];
-  const detail=topic==='resources'&&!!report.mines&&(filter==='minerals'||filter in deposits||grouped||filter==='ores'||filter==='salts');
+  const detail=topic==='resources'&&!!report.mines&&(filter==='minerals'||filter in deposits||grouped||filter==='ores'||filter==='salts'||filter==='fuels');
   const pins=topic!=='resources'||!report.mines?[]:report.mines.filter(m=>
-    filter==='minerals'||filter==='all'||filter===m.kind||group?.includes(m.kind)||grouped&&(filter==='iron'?m.kind==='iron_ore':m.kind.endsWith('_salt')));
+    filter==='minerals'||filter==='all'||products(m).some(k=>filter===k||group?.includes(k))||grouped&&(filter==='iron'?m.kind==='iron_ore':m.kind.endsWith('_salt')));
   const matched=new Map();
   if(detail){
    for(const m of pins){
     if(!matched.has(m.city))matched.set(m.city,new Set());
-    matched.get(m.city).add(m.kind);
+    for(const kind of products(m)){
+     if(filter==='minerals'||filter===kind||group?.includes(kind)||grouped&&kind===m.kind)matched.get(m.city).add(kind);
+    }
    }
    for(const [city,kinds] of matched)values.set(city,[...kinds].map(k=>text(k,ja).slice(0,1)).join('·'));
   }else if(topic==='trade'&&links[filter]){
@@ -117,7 +123,7 @@
    }else if(local){
     if(filter==='workshop')values.set(id,strategy().goods[local.product][+ja]);
     else if(filter==='all'){
-     const kinds=report.rows.get(id).mines.map(m=>text(m.kind,ja)[0]);
+     const kinds=report.rows.get(id).mines.flatMap(m=>products(m).map(k=>text(k,ja)[0]));
      values.set(id,[production(local,ja,true),...new Set(kinds)].filter(Boolean).join('·'));
     }
     else if(filter==='minerals'){
@@ -159,11 +165,11 @@
     m.running?(ja?'操業中':'開工中'):m.project?.kind==='ruined'?(ja?'荒廃鉱山（推定）':'荒廢舊礦（推定）'):
     m.project?.kind==='old'?(ja?'休廃鉱山（推定）':'舊礦待修（推定）'):
     m.level?(ja?'休止':'停工'):(ja?'未開発':'未開發');
-  return [text(m.kind,ja),reserve,status,evidence[m.evidence][+ja]].filter(Boolean).join(' · ');
+  return [products(m).map(k=>text(k,ja)).join('・'),reserve,status,evidence[m.evidence][+ja]].filter(Boolean).join(' · ');
  }
- function mark(m,world,ja,enabled,escape){
-  const [x,y]=point(m,world),c=deposits[m.kind];
-  const rock=m.kind==='rock_salt',pit=rock||m.kind.endsWith('_ore');
+ function mark(m,world,ja,enabled,escape,filter){
+  const [x,y]=point(m,world),c=deposits[shade(m,filter)];
+  const rock=m.kind==='rock_salt',pit=rock||m.kind==='coal'||m.kind.endsWith('_ore');
   const drawing=pit?
    '<path fill="#887361" d="M-12 6-9-3-5-6-3-10 4-9 8-3 12 6Z"/>'+
    '<path fill="#c2aa83" d="M-12 6-9-3-4-5-2-9 0-6-5 4Z"/>'+
@@ -182,6 +188,7 @@
    '<title>'+escape(m.name[+ja]+' · '+caption(m,ja,enabled))+'</title><g class="mine-symbol">'+
    '<path class="mine-focus" fill="none" stroke="#ffe699" stroke-width="2" d="M-14-7v-6h6m16 0h6v6m0 13v6H8m-16 0h-6V6"/>'+
    '<ellipse cy="6" rx="11" ry="4" fill="#271b12" opacity=".68"/>'+drawing+
+   (m.id==='huojing'?'<path fill="#f5752c" stroke="#743613" d="M6 2Q1 0 5-5L6-11Q13-4 10 0Z"/><path fill="#ffdf73" d="M6 0L7-6 9-1Z"/>':'')+
    (m.running?'<path fill="'+(m.left?'#ffba53':'#8ff49a')+'" d="M5-8 9-12 13-8 9-4Z"/>':'')+'</g></g>';
  }
  function paint({stage,position,escape,language,world,locate},report,{values,routes,pins,detail,matched},topic,filter){
@@ -190,7 +197,7 @@
   const ja=language==='ja',key=stage.querySelector('#commerce-key');
   const symbols=stage.querySelector('#mineral-marks');
   if(symbols){
-   symbols.innerHTML=pins.map(m=>mark(m,world,ja,report.stage>=8,escape)).join('');
+   symbols.innerHTML=pins.map(m=>mark(m,world,ja,report.stage>=8,escape,filter)).join('');
    symbols.onclick=e=>{
     const row=e.target.closest('[data-mine]');
     if(row)locate(row.dataset.host,row.dataset.mine,e);
@@ -242,7 +249,7 @@
   let lines='';
   if(detail){
    for(const m of pins){
-    const tag='<i style="background:'+deposits[m.kind]+'"></i>';
+    const tag='<i style="background:'+deposits[shade(m,filter)]+'"></i>';
     const body=caption(m,ja,report.stage>=8)+'<small>'+name(m.city)+'　'+m.lon+'°E '+m.lat+'°N</small>';
     lines+=locate(m.city,tag+escape(m.name[+ja]),body).replace('data-locate=', 'data-deposit="'+escape(m.id)+'" data-locate=');
    }

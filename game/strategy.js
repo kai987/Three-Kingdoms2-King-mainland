@@ -506,7 +506,7 @@
 
  // Regional production, stores and the exchange share a committed city view.
  const items={...goods,...hullNames,horses:['軍馬 50 匹','軍馬50頭'],pack:['馱馬','駄馬'],iron:['鐵材','鉄材'],
-  gold_ore:['金礦砂','金鉱石'],silver_ore:['銀礦砂','銀鉱石'],iron_ore:['鐵礦石','鉄鉱石'],
+  coal:['石炭','石炭'],gold_ore:['金礦砂','金鉱石'],silver_ore:['銀礦砂','銀鉱石'],iron_ore:['鐵礦石','鉄鉱石'],
   copper_ore:['銅礦石','銅鉱石'],tin_ore:['錫礦石','錫鉱石'],lead_ore:['鉛礦石','鉛鉱石'],
   bullion:['金錠','金塊'],silver:['銀錠','銀塊'],copper:['銅材','銅材'],bronze:['青銅','青銅'],tin:['錫材','錫材'],lead:['鉛材','鉛材'],
   sea_salt:['海鹽','海塩'],well_salt:['井鹽','井塩'],rock_salt:['岩鹽','岩塩'],lake_salt:['池鹽','湖塩'],
@@ -570,13 +570,23 @@
     empty?'':t('採收 ','採取 ')+m.staff+t(' 人 · ',' 人・')+
      (m.running?t('預計 ','見込 ')+v.extraction[m.id]+' / '+m.level:t('月產上限 ','月産上限 ')+(m.level||1))+
      t(' 批 · 每批 ',' 組・各 ')+m.cost+' 金 '+m.grain+t(' 糧',' 兵糧');
+   const notes=[];
+   if(!empty&&m.associated)notes.push(t('每三批中一批為','3組ごとに1組は')+label(t,m.associated)+
+    t('，共用儲量。下批','。埋蔵量は共通。次は')+label(t,m.next_good));
+   if(m.official)notes.push(t('東官司鹽，官營減費。','東官の塩務官により製塩費を軽減。'));
+   if(m.id==='huojing')notes.push(t('引井火煮鹽，省薪費。井火限當地使用。','井戸の火で製塩し、薪代を節約。現地専用。'));
+   if(m.kind==='coal')notes.push(t('可運往工坊代薪冶鐵。','工房へ運んで製鉄の燃料に使えます。'));
+   if(m.placer)notes.push(t('淘洗砂礦，五月至八月水漲時每批加 6 金','砂鉱の水洗い。5～8月は増水で1組あたり金6を加算')+
+    (m.high_water?t('（已計入）','（計上済み）'):''));
+   if(m.id==='zhuti'||m.id==='hanjia')notes.push(t('開採費超過原礦參考價。','採掘費が鉱石の参考価格を上回ります。'));
+   if(m.running&&m.associated&&v.lots?.[m.id])notes.push(t('預計入庫 ','入庫見込 ')+listGoods(t,v.lots[m.id]));
    const upgrade=m.next&&!empty?'<br>'+plan.workers+t(' 人 · ',' 人・')+plan.turns*10+t(' 日 · 每旬 ',' 日・毎旬 ')+
     plan.grain+t(' 糧　',' 兵糧　')+linkedButton('develop_site',
       (m.level?t('擴建','増築'):['old','ruined'].includes(plan.kind)?t('復礦','再開発'):t('開設','開設'))+' · '+m.next+' 金',m.id):'';
    const toggle=(m.level||building)&&!empty?linkedButton(m.running?'pause_site':'resume_site',
     m.running?t('停工','休止'):t('復工','再開'),m.id):'';
    return '<div data-worksite="'+escape(m.id)+'"><strong>'+escape(t(...m.name))+' · '+label(t,m.kind)+'</strong>　'+status+
-    '　'+reserve+'<br>'+info+toggle+upgrade+'</div>';
+    '　'+reserve+'<br>'+info+(notes.length?'<br>'+notes.join(' · '):'')+toggle+upgrade+'</div>';
   }).join('')+'<p>'+t('每項工程用一張命令書。施工期間停產，停工保留進度。完工後逢每月廿一日採收，保留 100 金、500 糧。礦況與工期為推定。',
    '工事ごとに命令書1枚。工事中は生産停止。中断しても進捗を保持。完成後は毎月21日に採取し、金100・兵糧500を確保。鉱況と工期は推定。')+'</p></fieldset>';
  }
@@ -591,7 +601,8 @@
     (candidates.length?select('actor',candidates,r.master)+button('appoint',t('任命監造','監督任命')):'')+
     '<p>'+t('需有在城監造。工期已計熟練地區減免。','在城の監督が必要です。工期は熟練補正込み。')+'</p>'+
     select('plan',Object.entries(v.plans).filter(([g,a])=>g!=='vine'||a.allowed).map(([g,a])=>[g,label(t,g)+' · '+a.level+t(' 級',' 級')]))+
-    '<p data-recipe></p>'+button('research',t('研製 · 80 金','研究・80金'))+button('craft',t('開工','製造'))+'</fieldset>';
+    '<p data-recipe></p>'+button('research',t('研製 · 80 金','研究・80金'))+button('craft',t('開工','製造'))+
+    (v.plans.iron?.coal?'<div data-coal hidden><p data-coal-price></p>'+button('coal_iron',t('石炭冶鐵','石炭で製鉄'))+'</div>':'')+'</fieldset>';
  }
  panels.industry={
   title:['生產','生産'],
@@ -629,8 +640,19 @@
       (!a.allowed?' · '+a.year+t(' 年解鎖',' 年以降'):!a.staffed?t(' · 需監造',' · 要監督'):!a.ready?t(' · 等級不足','・等級不足'):!a.known?t(' · 尚未研製','・未研究'):'');
     host.querySelector('[data-order=research]').hidden=a.known;
     host.querySelector('[data-order=research]').disabled=!a.ready;
-    host.querySelector('[data-order=craft]').disabled=!a.known||!a.ready||r.works.filter(w=>!(w.good in hullNames)).length>=r.level||
-        Object.entries(a.items).some(([k,n])=>(r.stock[k]||0)<n);
+    const blocked=!a.known||!a.ready||r.works.filter(w=>!(w.good in hullNames)).length>=r.level;
+    const missing=items=>Object.entries(items).some(([k,n])=>(r.stock[k]||0)<n);
+    host.querySelector('[data-order=craft]').disabled=blocked||missing(a.items);
+    const fuel=host.querySelector('[data-coal]');
+    if(fuel){
+     fuel.hidden=!a.coal;
+     if(a.coal){
+      const q=a.coal;
+      fuel.querySelector('[data-coal-price]').textContent=listGoods(t,q.items)+' · '+q.cost+' 金 · '+q.days+t(' 日',' 日')+
+       ' · '+a.workers+t(' 人',' 人');
+      fuel.querySelector('button').disabled=blocked||missing(q.items);
+     }
+    }
    };
    menu.onchange=refresh;refresh();
   },
@@ -641,6 +663,7 @@
    if(key==='appoint')return operate(key,{actor:ctx.catalog.council.industry.cities[ctx.id].officers.find(k=>String(k)===input(host,'actor'))});
    if(key==='issue')return operate(key,{good:input(host,'issue'),amount:1});
    if(key==='raise'||key==='breed')return operate(key,{amount:+input(host,'amount')});
+   if(key==='coal_iron')return operate('craft',{good:'iron',fuel:'coal'});
    if(key==='craft'||key==='research')return operate(key,{good:input(host,'plan')});
    if(key==='gather')return operate(key,{good:input(host,'gather')});
    return operate(key);

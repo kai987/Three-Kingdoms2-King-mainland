@@ -13,8 +13,7 @@ def commission_mine(state, p, city, batch, free, floor):
         plan = mining.project(site, 0)
         # A marginal occurrence may be worth working under blockade. Do not
         # spend the automatic budget when even selling the full seam falls short.
-        _, _, kind, _, _, _, capacity, *_ = mining.SITES[site]
-        if capacity and capacity * (mining.PRICE[kind] - mining.COST[kind]) < plan['gold']:
+        if not mining.pays_back(site, plan['gold']):
             continue
         # A capital project has a higher ceiling than monthly purchases.
         if (plan['workers'] <= free and plan['gold'] <= min(city.gold//3, city.gold-floor)
@@ -136,7 +135,8 @@ def plan(game,state,council):
                             and all(stock(r,m)>=n for m,n in inputs.items())),None)
                         if product:
                             r['master']=actor
-                            ind.crafting(game,state,p,city,r,'craft',product,absent,indexed,labor)
+                            ind.crafting(game,state,p,city,r,'craft',product,absent,indexed,labor,
+                                         coal=product=='iron' and stock(r,'coal')>0)
                             continue
                     missing=next((g for g in ('iron','timber') if not stock(r,g)),None)
                     if not missing and free>=workforce.workshop('tools')[1] and ind.room(p,key,'tools',indexed)>0:

@@ -1,0 +1,31 @@
+test_all_products_at_real_hosts_and_salt (test_remake_mining.Mines.test_all_products_at_real_hosts_and_salt) ... ok
+test_associated_plan_exact_lots_one_shift (test_remake_mining.Mines.test_associated_plan_exact_lots_one_shift) ... ok
+test_calendar_player_observer_and_depletion (test_remake_mining.Mines.test_calendar_player_observer_and_depletion) ... ok
+test_coal_firing_explicit_inputs_and_single_completion (test_remake_mining.Mines.test_coal_firing_explicit_inputs_and_single_completion) ... ok
+test_controls_save_and_bad_orders (test_remake_mining.Mines.test_controls_save_and_bad_orders) ... ok
+test_delegated_selective_operation (test_remake_mining.Mines.test_delegated_selective_operation) ... ok
+test_energy_workings_salt_policy_and_manual_placer_costs (test_remake_mining.Mines.test_energy_workings_salt_policy_and_manual_placer_costs) ... ok
+test_forecast_and_reordered_save_compete_for_last_slot (test_remake_mining.Mines.test_forecast_and_reordered_save_compete_for_last_slot) ... ok
+test_full_incoming_floor_pause_and_conquest (test_remake_mining.Mines.test_full_incoming_floor_pause_and_conquest) ... ok
+test_funan_marginal_tin_requires_manual_order (test_remake_mining.Mines.test_funan_marginal_tin_requires_manual_order) ... ok
+test_jinlin_weighed_silver_is_delivered_not_cash (test_remake_mining.Mines.test_jinlin_weighed_silver_is_delivered_not_cash) ... ok
+test_loss_of_people_grain_and_owner_suspend_without_recharging (test_remake_mining.Mines.test_loss_of_people_grain_and_owner_suspend_without_recharging) ... ok
+test_new_workings_complete_manifest_and_damage (test_remake_mining.Mines.test_new_workings_complete_manifest_and_damage) ... ok
+test_observer_takes_over_recently_captured_mine_city (test_remake_mining.Mines.test_observer_takes_over_recently_captured_mine_city) ... ok
+test_opt_in_and_legacy_iron (test_remake_mining.Mines.test_opt_in_and_legacy_iron) ... ok
+test_project_clock_no_early_output_and_one_scan (test_remake_mining.Mines.test_project_clock_no_early_output_and_one_scan) ... ok
+test_real_trade_swap_delivery_and_fresh_stock (test_remake_mining.Mines.test_real_trade_swap_delivery_and_fresh_stock) ... ok
+test_sailors_drovers_and_regional_haulage_release (test_remake_mining.Mines.test_sailors_drovers_and_regional_haulage_release) ... ok
+test_same_shift_competition_and_census (test_remake_mining.Mines.test_same_shift_competition_and_census) ... ok
+test_save_rejects_spoofing (test_remake_mining.Mines.test_save_rejects_spoofing) ... ok
+test_shared_reserve_conquest_and_full_associated_bin (test_remake_mining.Mines.test_shared_reserve_conquest_and_full_associated_bin) ... ok
+test_smelting_consumes_once_then_feeds_tools (test_remake_mining.Mines.test_smelting_consumes_once_then_feeds_tools) ... ok
+test_southern_ore_uses_real_water_legs_and_spice_return (test_remake_mining.Mines.test_southern_ore_uses_real_water_legs_and_spice_return) ... ok
+test_southern_survey_only_upgrades_a_complete_old_manifest (test_remake_mining.Mines.test_southern_survey_only_upgrades_a_complete_old_manifest) ... ok
+test_startup_and_naval_minima_do_not_spend_on_failure (test_remake_mining.Mines.test_startup_and_naval_minima_do_not_spend_on_failure) ... ok
+test_wuan_coal_to_wei_warehouse (test_remake_mining.Mines.test_wuan_coal_to_wei_warehouse) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 35.176s
+
+OK

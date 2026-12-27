@@ -6,13 +6,14 @@ from .mineral_sites import SITES
 # Batches, days and gold are scenario parameters. Saltworks sell finished salt;
 # evaporation, boiling or crushing is included in their monthly operating cost.
 SALTS = ('sea_salt', 'well_salt', 'rock_salt', 'lake_salt')
-COST = dict(gold_ore=14, silver_ore=10, copper_ore=6, iron_ore=4, tin_ore=7, lead_ore=5,
+COST = dict(coal=3, gold_ore=14, silver_ore=10, copper_ore=6, iron_ore=4, tin_ore=7, lead_ore=5,
             sea_salt=7, well_salt=10, rock_salt=8, lake_salt=6)
-PRICE = dict(gold_ore=36, silver_ore=26, copper_ore=14, iron_ore=10, tin_ore=16, lead_ore=12,
+PRICE = dict(coal=9, gold_ore=36, silver_ore=26, copper_ore=14, iron_ore=10, tin_ore=16, lead_ore=12,
              sea_salt=18, well_salt=23, rock_salt=21, lake_salt=17, bullion=54, silver=40,
              copper=26, tin=29, lead=23, bronze=72)
 # Same supervisor, workshop slots, reserved output and clock as other crafts.
-# Fuel is included in the price of firing the furnace.
+# Ordinary fuel is included. The optional coal charge replaces it for iron only.
+COAL_IRON = dict(days=10, cost=1, items=dict(iron_ore=1, coal=1))
 RECIPES = {
     'iron': (1, 20, 5, dict(iron_ore=1), 0),
     'copper': (1, 20, 6, dict(copper_ore=1), 0),
@@ -26,14 +27,61 @@ BARTER = SALTS + ('bullion', 'silver', 'copper', 'bronze', 'lead', 'tin')
 # Scenario assumptions, not dated claims of individual archaeological closures.
 # Mature Han industrial districts affected by the wars require rehabilitation.
 RUINED = frozenset("tie guxing wan pingyang jiang dongpingling ying linzi dongmou "
-                   "zheng qiwest mianchi daling zhuo pei lujiang jinxiang".split())
+                   "zheng qiwest mianchi daling zhuo pei lujiang jinxiang handan liguo".split())
 OLD = frozenset("bonan zhuti shuangbai yangshan qiongdu tanglang yuyuan bengu lvgao "
-                "linqiong wuyang nanan dianchi buwei huiwu tonglushan".split())
+                "linqiong wuyang nanan dianchi buwei huiwu tonglushan shishi hanjia chan jiameng poyang pujiang".split())
 # Setup gold, ten-day shifts, people per shift.
 ENGINEERING = dict(ruined=(480, 12, 600), old=(320, 9, 400), prospect=(240, 6, 300),
                    salt=(120, 3, 150), expand=(240, 6, 300), salt_expand=(150, 3, 180))
 MAX_LEVEL = 2
 GRAIN = 10
+
+
+# One shared reserve and one shift. The third lot replaces the primary
+# output, even if a different owner worked the preceding two lots.
+ASSOCIATED = dict(guiyang='lead_ore', yangshan='lead_ore', lvgao='silver_ore',
+                  bengu='copper_ore', chan='silver_ore', jiameng='gold_ore')
+PLACERS = frozenset(('hanjia', 'chan', 'jiameng', 'lishui', 'hanshui', 'bonan'))
+# Costs belong to the working, including the sorting of associated ore.
+SITE_COST = dict(hanjia=38, zhuti=28, huojing=6)
+
+
+def wu_salt(state, city):
+    return state.year >= 265 and state.cities[city].owner == 'wu'
+
+
+def unit_cost(key, month, *, official=False):
+    if key == 'nantou' and official:
+        return 5
+    cost = SITE_COST.get(key, COST[SITES[key][2]])
+    return cost + (6 if key in PLACERS and 5 <= month <= 8 else 0)
+
+
+@lru_cache(maxsize=1024)
+def reference_costs(keys, high_water, official):
+    """Local replacement costs for a configured export floor, not lot history."""
+    prices = {}
+    for key in keys:
+        cost = unit_cost(key, 6 if high_water else 1, official=official)
+        for good in {SITES[key][2], ASSOCIATED.get(key)} - {None}:
+            prices[good] = max(prices.get(good, 0), cost)
+    return prices
+
+
+def product(key, extracted):
+    if key in ASSOCIATED and extracted % 3 == 2:
+        return ASSOCIATED[key]
+    return SITES[key][2]
+
+
+def pays_back(key, setup):
+    """Optimistic test for automatic construction, ignoring labor and freight."""
+    kind, cap = SITES[key][2], SITES[key][6]
+    if not cap:
+        return True
+    second = cap // 3 if key in ASSOCIATED else 0
+    value = (cap-second)*PRICE[kind] + second*PRICE[ASSOCIATED.get(key, kind)]
+    return value - cap*unit_cost(key, 1) >= setup
 
 
 def scheme(key, level):
@@ -70,26 +118,33 @@ def districts(roster):
     return {city: tuple(ids) for city, ids in by_city.items()}
 
 
-# Only the preceding full-world manifest can acquire unworked sites on load.
-# A partial current manifest must still fail normal validation.
+# Migrate complete historical manifests only. A new save missing an arbitrary
+# working must still fail validation. Never reset the progress of an old site.
 SOUTH_SEAS = frozenset(('kwai', 'bongmieu', 'romchek', 'knongay', 'bangrin'))
+HAN_BELTS = frozenset("shishi linhe chen gannan hanjia chan jiameng lishui poyang lingyang "
+                       "hanshui wuan gongcoal yiyang kuchacoal kuchairon handan liguo pujiang "
+                       "tieshan shazhong yanguan hailing quanzhou pingguo".split())
 
 
-def migrate_south_seas(state):
+def migrate_sites(state):
     from .industry import pool
     p = pool(state)
     if not isinstance(p, dict) or p.get('stage') != 8:
         return
     rows = p.get('mining')
-    if not isinstance(rows, dict) or rows.keys() != SITES.keys() - SOUTH_SEAS:
+    if not isinstance(rows, dict):
         return
     hosts = districts(frozenset(state.cities))
-    if {k for keys in hosts.values() for k in keys} != SITES.keys():
+    expected = {k for keys in hosts.values() for k in keys}
+    previous = expected - HAN_BELTS
+    if rows.keys() != previous and rows.keys() != previous - SOUTH_SEAS:
         return
-    for city, keys in hosts.items():
-        for key in keys:
-            if key in SOUTH_SEAS:
-                rows[key] = dict(city=city, level=0, extracted=0, running=False)
+    # The compact serializer preserves insertion order. Use the same city
+    # grouping as new games and carry every existing entry through unchanged.
+    p['mining'] = {
+        key: rows[key] if key in rows else dict(city=city, level=0, extracted=0, running=False)
+        for city, keys in hosts.items() for key in keys
+    }
 
 
 def reconcile(state, p):
@@ -181,16 +236,25 @@ def production(state, p, hosts, holds, labor):
             row = p['mining'][key]
             if 'left' in row or not labor[city_id]['sites'].get(key):
                 continue
-            good, cap = SITES[key][2], SITES[key][6]
-            if good not in space:
-                space[good] = room(p, city_id, good, holds)
-            n = min(row['level'], cap - row['extracted'] if cap else row['level'],
-                    space[good], gold // COST[good], grain // GRAIN)
-            if n > 0:
-                space[good] -= n
-                gold -= COST[good] * n
-                grain -= GRAIN * n
-                yield key, n
+            cap = SITES[key][6]
+            cost = unit_cost(key, state.month, official=wu_salt(state, city_id))
+            lots = {}
+            for offset in range(row['level']):
+                used = row['extracted'] + offset
+                if (cap and used >= cap) or gold < cost or grain < GRAIN:
+                    break
+                good = product(key, used)
+                if good not in space:
+                    space[good] = room(p, city_id, good, holds)
+                # Never skip over an unsold seam to get the next one.
+                if space[good] <= 0:
+                    break
+                space[good] -= 1
+                gold -= cost
+                grain -= GRAIN
+                lots[good] = lots.get(good, 0) + 1
+            if lots:
+                yield key, lots, cost
 
 
 def extract(state, p, labor=None):
@@ -201,18 +265,20 @@ def extract(state, p, labor=None):
         from . import workforce
         batch = workforce.index(state, p)
         labor = {k: workforce.allocate(state, p, k, batch) for k in hosts}
-    for key, n in production(state, p, hosts, incoming(p), labor):
+    for key, lots, cost in production(state, p, hosts, incoming(p), labor):
         row = p['mining'][key]
         city = state.cities[row['city']]
         town = p['towns'][city.id]
-        good, cap = SITES[key][2], SITES[key][6]
-        pay(state, city, town, n * COST[good], n * GRAIN, book=False)
-        change(town, good, n)
-        count(town, 'produced', good, n)
-        row['extracted'] += n
+        cap = SITES[key][6]
+        total = sum(lots.values())
+        pay(state, city, town, total * cost, total * GRAIN, book=False)
+        for good, n in lots.items():
+            change(town, good, n)
+            count(town, 'produced', good, n)
+            note(state, p, city.owner, city.id, 'extract', good, n)
+        row['extracted'] += total
         if cap and row['extracted'] == cap:
             row['running'] = False
-        note(state, p, city.owner, city.id, 'extract', good, n)
 
 
 def view(state):
@@ -234,5 +300,9 @@ def view(state):
                                next=plan['gold'] if plan and not row.get('left') else None,
                                project=plan, left=row.get('left', 0),
                                staff=shift(key, dict(level=max(1, level)))[1],
-                               cost=COST[kind], grain=GRAIN))
+                               cost=unit_cost(key, state.month, official=wu_salt(state, city)), grain=GRAIN,
+                               official=key == 'nantou' and wu_salt(state, city),
+                               associated=ASSOCIATED.get(key), placer=key in PLACERS,
+                               next_good=product(key, row.get('extracted', 0)),
+                               high_water=key in PLACERS and 5 <= state.month <= 8))
     return result

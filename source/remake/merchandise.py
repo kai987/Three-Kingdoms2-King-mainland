@@ -229,8 +229,13 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
             return []
     value = price(p,seller,buyer,good,terms[0])
     minimum = ind.policy(p['towns'][seller.id],good)['profit']
-    if not local and (minimum and value-estimate(good,p['stage'])<minimum or seller.gold+value*n>100000000):
+    if not local and seller.gold+value*n>100000000:
         return []
+    if not local and minimum:
+        costs = mining.reference_costs(batch.hosts.get(seller.id, ()), 5 <= state.month <= 8,
+                                       mining.wu_salt(state, seller.id)) if batch else {}
+        if value-estimate(good,p['stage'],costs)<minimum:
+            return []
     out = paths(game,state,buyer.owner,seller.id,buyer.id,good,n)
     if not out:
         return []
@@ -263,9 +268,9 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
     return result
 
 
-def estimate(good,stage=7):
+def estimate(good,stage=7,costs=None):
     if stage>=8 and good in mining.COST:
-        return mining.COST[good]
+        return (costs or {}).get(good, mining.COST[good])
     if good in mining.RECIPES and stage<8:
         return ceil(ind.COST[good]*85/100) if good in ind.COST else 0
     if good in strategy.HULLS:
@@ -273,7 +278,7 @@ def estimate(good,stage=7):
     if good in ind.COST and good not in mining.RECIPES:
         return ceil(ind.COST[good]*85/100)
     if good in ind.RECIPES:
-        return ind.RECIPES[good][2]+sum(estimate(g,stage)*n for g,n in ind.RECIPES[good][3].items())
+        return ind.RECIPES[good][2]+sum(estimate(g,stage,costs)*n for g,n in ind.RECIPES[good][3].items())
     return {'horses':36,'pack':24,'grain':0}.get(good,0)
 
 

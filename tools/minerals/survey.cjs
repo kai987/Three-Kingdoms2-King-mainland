@@ -31,6 +31,9 @@ function contains(shape,x,y){
  }
  return inside;
 }
+// The strategic grid alone leaves these two entrances over fine river pixels.
+// Frozen dry cell centres from map-554, rechecked in both projections.
+const banks={lishui:[776.6875,701.1875],yiyang:[1044.0625,466.4375]};
 let count=0;
 for(const [date,edition] of Object.entries(atlas.dates)){
  const ids=Object.keys(edition);
@@ -51,6 +54,11 @@ for(const [date,edition] of Object.entries(atlas.dates)){
     const y=Math.max(oy+b*step+.25,Math.min(oy+(b+1)*step-.25,v));
     const d=Math.hypot(x-u,y-v);
     if(d<best&&d<=3){s.pin=[x,y];best=d;}
+   }
+   if(banks[s.id]){
+    s.pin=banks[s.id];
+    const [x,y]=s.pin,j=Math.floor((y-oy)/step)*width+Math.floor((x-ox)/step);
+    assert.ok(Math.hypot(x-u,y-v)<=3&&costs[j]===1&&zones[j]&&(!own||own===zones[j]));
    }
    if(!s.pin)s.pin=s.xy;
    s.delta=+Math.hypot(s.pin[0]-u,s.pin[1]-v).toFixed(3);
@@ -80,7 +88,7 @@ if(unmatched){
  for(const site of sites)assert(site.hosts.every(([,host])=>!host||host==='wet'),site.id);
 }else{
  assert.equal(missing,0);
- assert.equal(count,63*30);
+ assert.equal(count,88*30);
  for(const site of sites)for(const [stamp,edition] of Object.entries(atlas.dates)){
   const current=site.hosts.findLast(([date])=>date<=Number(stamp))[1];
   assert.equal(site.hosts.findLast(([,city])=>Object.hasOwn(edition,city))[1],current);

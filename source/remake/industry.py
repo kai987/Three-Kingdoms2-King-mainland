@@ -255,9 +255,12 @@ def blueprint(game,state,p,city,r,good,absent):
                 ready=staffed and allowed and r['level']>=level)
 
 
-def crafting(game,state,p,city,r,op,good,absent,holds=None,batch=None):
+def crafting(game,state,p,city,r,op,good,absent,holds=None,batch=None,*,coal=False):
     require(good in RECIPES)
     plan = blueprint(game,state,p,city,r,good,absent)
+    if coal:
+        require(op=='craft' and good=='iron' and p['stage']>=8)
+        plan.update(mining.COAL_IRON)
     require(plan['ready'],'須有合格監造、工坊等級與對應年代。')
     if op=='research':
         require(not plan['known'])
@@ -402,8 +405,13 @@ def order(game,state,city,council,data):
                     and k not in game._march_ids(state) and domestic._working(state,city.owner,k))
             r['master']=k
         elif op in ('craft','research'):
-            fields('good')
-            crafting(game,state,p,city,r,op,good,game._march_ids(state))
+            coal = 'fuel' in data
+            if coal:
+                fields('good','fuel')
+                require(data['fuel']=='coal')
+            else:
+                fields('good')
+            crafting(game,state,p,city,r,op,good,game._march_ids(state),coal=coal)
         else:
             require(False)
 
@@ -495,9 +503,11 @@ def view(game,state,council,ports,*,marching=None):
                 result[k]['labor'] = record
                 for good, plan in result[k]['plans'].items():
                     plan['workers'] = workforce.workshop(good)[1]
-            forecast = dict(mining.production(state, p, hosts, holds, labor))
+                result[k]['plans']['iron']['coal'] = mining.COAL_IRON
+            forecast = {i:lots for i,lots,_ in mining.production(state, p, hosts, holds, labor)}
             for k,ids in hosts.items():
-                result[k]['extraction'] = {i:forecast.get(i,0) for i in ids}
+                result[k]['extraction'] = {i:sum(forecast.get(i,{}).values()) for i in ids}
+                result[k]['lots'] = {i:forecast[i] for i in ids if i in forecast}
         prices = PRICE if p['stage']>=8 else {g:v for g,v in PRICE.items() if g not in mining.PRICE}
         return dict(cities=result,goods=list(available),prices=prices)
 
@@ -605,9 +615,11 @@ def validate(game,state,council,valid):
                   and w['good'] in RECIPES.keys()|strategy.HULLS.keys() and isinstance(w['inputs'],dict)
                   and all(g in PRICE and natural(n,1,3) for g,n in w['inputs'].items()))
             if w['good'] in RECIPES:
+                level,days,_,items,_ = RECIPES[w['good']]
+                if w['good']=='iron' and 'coal' in w['inputs']:
+                    items,days = mining.COAL_IRON['items'],mining.COAL_IRON['days']
                 valid(p['stage']>=4 and (p['stage']>=8 or w['good'] not in mining.RECIPES)
-                      and r['level']>=RECIPES[w['good']][0]
-                      and w['inputs']==RECIPES[w['good']][3] and w['left']<=RECIPES[w['good']][1])
+                      and r['level']>=level and w['inputs']==items and w['left']<=days)
             else:
                 valid(p['stage']>=5 and max(1,r['yard'])>=shipyards.TIERS[w['good']]
                       and w['left']<=shipyards.DAYS[w['good']])

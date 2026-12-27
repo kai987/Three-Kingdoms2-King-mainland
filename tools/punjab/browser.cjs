@@ -37,15 +37,16 @@ require('node:fs').mkdirSync(out,{recursive:true});
   const rev=await page.evaluate(()=>view.revision);
   const select=$('#resource-filter'),list=$('#commerce-filter');
   const panel=$('#map-topic-list');
-  const districts={all:207,minerals:48,ores:39,salts:12,herds:75,materials:182,crafts:98,
-   sea_salt:6,well_salt:3,rock_salt:2,lake_salt:1,iron_ore:21,horses:46,oxen:63,shipwright:15,brocade:3};
+  const districts={all:207,minerals:59,ores:47,salts:15,fuels:4,fire_well:1,coal:3,lead_ore:2,herds:75,materials:182,crafts:98,
+   sea_salt:9,well_salt:3,rock_salt:2,lake_salt:1,iron_ore:24,horses:46,oxen:63,shipwright:15,brocade:3};
   const check=async k=>{
    assert.equal(await select.inputValue(),k);
    const n=await $('#commerce-areas path').count();
    const marks=await $('#mineral-marks [data-mine]').count();
    const actual=await page.evaluate(()=>Array.from(document.querySelectorAll('#mineral-marks [data-mine]'),el=>el.dataset.mine));
    const expected=await page.evaluate(key=>view.catalog.mineral_sites.filter(m=>
-    ['minerals','all'].includes(key)||key===m.kind||key==='ores'&&m.kind.endsWith('_ore')||
+    ['minerals','all'].includes(key)||key===m.kind||key===m.associated||
+    key==='fuels'&&(m.kind==='coal'||m.id==='huojing')||key==='fire_well'&&m.id==='huojing'||key==='ores'&&m.kind.endsWith('_ore')||
     key==='salts'&&m.kind.endsWith('_salt')).map(m=>m.id),k);
    assert.deepEqual(actual,expected);
    console.log(k,n,marks);
@@ -60,8 +61,11 @@ require('node:fs').mkdirSync(out,{recursive:true});
   await $('#topic-index').click();
   assert.equal(await list.inputValue(),'brocade');
   for(const [kind,count,sites] of [
-   ['silver_ore',7,{kwai:'jinlin'}], ['gold_ore',7,{bongmieu:'linyi',romchek:'funan'}],
-   ['tin_ore',3,{knongay:'funan',bangrin:'dunxun'}]
+   ['silver_ore',10,{kwai:'jinlin',chan:'fuxian'}],
+   ['gold_ore',14,{bongmieu:'linyi',romchek:'funan',hanjia:'hanjia',jiameng:'jiameng'}],
+   ['lead_ore',3,{guiyang:'guiyang',yangshan:'xinggu'}],
+   ['coal',4,{wuan:'zhao',kuchacoal:'qiuci'}],['fire_well',1,{huojing:'shujun'}],
+   ['tin_ore',7,{shishi:'xinggu',linhe:'linhe',chen:'guiyang',gannan:'luling',knongay:'funan',bangrin:'dunxun'}]
   ]){
    await list.selectOption(kind);
    assert.equal(await select.inputValue(),kind);
@@ -78,7 +82,7 @@ require('node:fs').mkdirSync(out,{recursive:true});
   }
   await shot('tin');
   await list.selectOption('salts');
-  assert.equal(await panel.locator('[data-deposit]').count(),13);
+  assert.equal(await panel.locator('[data-deposit]').count(),18);
   await page.keyboard.press('Escape');
   await check('salts');
   const focus=async(x,y,z)=>{
@@ -87,6 +91,10 @@ require('node:fs').mkdirSync(out,{recursive:true});
    await page.waitForFunction(()=>[...document.querySelectorAll('#map-detail image')].every(i=>i.dataset.ready),null,{timeout:24000});
   };
   await $('#map-fullscreen').click();
+  await select.selectOption('fuels');
+  await focus(1080,424,5);
+  await shot('fuel');
+  await select.selectOption('salts');
   await focus(1080,564,2.1);
   await shot('salt');
   await select.selectOption('ores');
@@ -118,6 +126,18 @@ require('node:fs').mkdirSync(out,{recursive:true});
   await tab('trade');
   await tab('resources');
   await check('ores');
+  await page.setViewportSize({width:1536,height:930});
+  await page.evaluate(()=>openCouncilAt('henan','industry'));
+  await $('#strategy [name=plan]').selectOption('iron');
+  assert(await $('#strategy [data-coal]').isVisible());
+  assert(await $('#strategy [data-order=coal_iron]').isDisabled());
+  assert.match(await $('#strategy [data-coal-price]').textContent(),/石炭.*資金1.*10 日.*100 人/);
+  assert.match(await $('#strategy [data-worksite=gongcoal]').textContent(),/石炭/);
+  await $('#strategy [data-coal]').scrollIntoViewIfNeeded();
+  await shot('iron');
+  await $('#strategy [name=plan]').selectOption('silver');
+  assert(await $('#strategy [data-coal]').isHidden());
+  console.log('coal working, iron fuel option and stock lock passed');
   assert.equal(await page.evaluate(()=>view.revision),rev);
   assert.deepEqual(errors,[]);
   console.log('no revision change, page exceptions or overflow');

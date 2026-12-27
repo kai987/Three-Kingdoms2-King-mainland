@@ -51,6 +51,161 @@ class Mines(unittest.TestCase):
         for _ in range(shifts):
             mining.progress(self.s, self.p, {'henan': self.labor()})
 
+    def test_new_workings_complete_manifest_and_damage(self):
+        self.mine.update(level=1, running=True, extracted=13)
+        original = deepcopy(self.p)
+        for k in mining.HAN_BELTS:
+            del self.p['mining'][k]
+        mining.migrate_sites(self.s)
+        self.assertEqual(self.p, original)
+        self.p['mining']['shishi'].update(level=2, extracted=5)
+        del self.p['mining']['gannan']
+        mining.migrate_sites(self.s)
+        self.assertNotIn('gannan', self.p['mining'])
+        self.assertEqual(self.p['mining']['shishi']['extracted'], 5)
+        with self.assertRaises(ValueError):
+            strategy.validate(self.g, self.s)
+
+    def test_shared_reserve_conquest_and_full_associated_bin(self):
+        k = 'guiyang'
+        row = self.p['mining'][k]
+        city = self.s.cities[row['city']]
+        city.owner, city.gold, city.grain = 'han', 1000, 2000
+        council = self.s.extension[strategy.KEY]
+        ind.synchronize(self.s, council)
+        town = self.p['towns'][city.id]
+        row.update(level=2, running=True, extracted=94)
+        ind.change(town, 'lead_ore', 12)
+        self.assertEqual(self.labor(city.id)['jobs']['miners'], 240)
+        with patch.object(ind, 'incoming', wraps=ind.incoming) as scan:
+            plan = ind.view(self.g, self.s, council, {})['cities'][city.id]
+            self.assertEqual(plan['lots'][k], {'silver_ore':1})
+            self.assertEqual(scan.call_count, 1)
+        mining.extract(self.s, self.p)
+        self.assertEqual((row['extracted'], city.gold, city.grain), (95, 990, 1990))
+        mining.extract(self.s, self.p)
+        self.assertEqual((row['extracted'], city.gold, city.grain), (95, 990, 1990))
+        city.owner = 'yellow_turban'
+        ind.synchronize(self.s, council)
+        self.assertFalse(row['running'])
+        ind.change(town, 'lead_ore', -1)
+        mining.operate(self.s, self.p, city, k, 'resume_site')
+        mining.extract(self.s, self.p)
+        self.assertEqual((row['extracted'], city.gold, city.grain), (96, 980, 1980))
+        self.assertEqual((ind.stock(town, 'silver_ore'), ind.stock(town, 'lead_ore')), (1, 12))
+        self.assertFalse(row['running'])
+        self.assertEqual(self.labor(city.id)['jobs'].get('miners', 0), 0)
+
+    def test_associated_plan_exact_lots_one_shift(self):
+        for key, secondary in mining.ASSOCIATED.items():
+            site = self.p['mining'][key]
+            c = self.s.cities[site['city']]
+            c.owner, c.gold, c.grain = 'han', 2000, 5000
+            self.p['towns'][c.id]['owner'] = c.owner
+            site.update(level=2, extracted=1, running=True)
+        with patch.object(ind, 'incoming', wraps=ind.incoming) as scan:
+            plan = ind.view(self.g,self.s,self.s.extension[strategy.KEY],{})['cities']
+            self.assertEqual(scan.call_count,1)
+        for key, secondary in mining.ASSOCIATED.items():
+            site = self.p['mining'][key]
+            self.assertEqual(plan[site['city']]['lots'][key], {mining.SITES[key][2]:1,secondary:1})
+        self.s.day=21
+        with patch.object(mining, 'production', wraps=mining.production) as calls:
+            for _ in range(2):
+                strategy.settle(self.g, self.s)
+            self.assertEqual(calls.call_count,1)
+        for key in mining.ASSOCIATED:
+            self.assertEqual(self.p['mining'][key]['extracted'], 3, key)
+
+    def test_energy_workings_salt_policy_and_manual_placer_costs(self):
+        def run(key, owner, year, month, cost):
+            self.s.year, self.s.month = year, month
+            r = self.p['mining'][key]
+            c = self.s.cities[r['city']]
+            c.owner,c.gold,c.grain = owner, 1500, 2000
+            r.update(level=1, running=True)
+            v = next(m for m in mining.view(self.s) if m['id']==key)
+            self.assertEqual(v['cost'], cost)
+            self.assertEqual(v['official'],key=='nantou' and year>=265 and owner=='wu')
+            mining.extract(self.s,self.p)
+            self.assertEqual((c.gold,c.grain),(1500-cost,1990))
+            r['running']=False
+        run('huojing','shu',225,4,6)
+        self.assertNotIn('fire_well',ind.goods(self.p))
+        self.assertEqual(ind.stock(self.p['towns']['shujun'],'well_salt'),1)
+        run('nantou','wu',264,12,7)
+        run('nantou','wu',265,1,5)
+        run('nantou','wei',265,1,7)
+        run('hanjia','shu',225,4,38)
+        run('hanjia','shu',225,5,44)
+        run('hanjia','shu',225,8,44)
+        run('hanjia','shu',225,9,38)
+        run('zhuti','shu',225,8,28)
+        for k in ('hanjia','zhuti','knongay'):
+            self.assertFalse(mining.pays_back(k,mining.project(k,0)['gold']))
+        self.assertTrue(mining.pays_back('wuan',mining.project('wuan',0)['gold']))
+        costs=mining.reference_costs(('hanjia',),True,False)
+        self.assertEqual(merchandise.estimate('bullion',8,costs),54)
+
+    def test_coal_firing_explicit_inputs_and_single_completion(self):
+        self.order('upgrade')
+        self.order('appoint', actor=self.c.roster.officer_ids[0])
+        ind.change(self.town,'iron_ore',2)
+        before=self.ss.export_save(compact=True)
+        for fields in (dict(good='iron',fuel='coal'),dict(good='copper',fuel='coal'),
+                       dict(good='iron',fuel='fire_well')):
+            with self.assertRaises(GameError):
+                self.order('craft',**fields)
+            self.assertEqual(before,self.ss.export_save(compact=True))
+        ind.change(self.town,'coal',1)
+        gold=self.c.gold
+        self.order('craft', good='iron', fuel='coal')
+        self.assertEqual(self.c.gold,gold-1)
+        self.assertEqual(self.town['works'],[dict(good='iron',left=10,inputs=dict(iron_ore=1,coal=1))])
+        self.assertEqual(self.labor()['jobs']['smelters'],100)
+        self.assertEqual(ind.stock(self.town,'coal'),0)
+        self.assertEqual(ind.stock(self.town,'iron'),0)
+        copy=deepcopy(self.s)
+        ind.pool(copy)['towns']['henan']['works'][0]['inputs']['coal']=2
+        with self.assertRaises(ValueError):
+            strategy.validate(self.g,copy)
+        self.ss.load_save(self.ss.export_save(compact=True),self.ss.revision)
+        self.refresh()
+        for _ in range(2):
+            strategy.settle(self.g,self.s)
+        self.assertEqual(self.town['consumed'],dict(iron_ore=1,coal=1))
+        self.assertEqual(ind.stock(self.town,'iron'),1)
+        self.assertEqual(self.labor()['jobs'].get('smelters', 0), 0)
+
+    def test_wuan_coal_to_wei_warehouse(self):
+        self.ss=launch('208-10','wei')
+        self.refresh()
+        self.assertEqual(merchandise.profile('coal'),'heavy')
+        self.p['mining']['wuan'].update(level=1,running=True)
+        mining.extract(self.s,self.p)
+        self.p['mining']['wuan']['running']=False
+        def bids():
+            return [b for b in merchandise.inquiry(self.g,self.s,'wei','coal',1) if b['source']=='zhao']
+        bid=bids()[0]
+        self.assertGreater(bid['days'],0)
+        self.assertGreater(bid['fee'],0)
+        merchandise.dispatch(self.s,self.p,bid,escort=True)
+        self.assertFalse(bids())
+        self.assertEqual(self.labor('zhao')['jobs']['carriers'],15)
+        self.assertEqual(ind.stock(self.p['towns']['wei'],'coal'),0)
+        self.ss.load_save(self.ss.export_save(compact=True),self.ss.revision)
+        self.refresh()
+        for _ in range(18):
+            strategy.settle(self.g,self.s)
+            strategy.settle(self.g,self.s)
+            self.s.turn+=1
+            if not self.p['orders']:
+                break
+        self.assertFalse(self.p['orders'])
+        self.assertEqual(ind.stock(self.p['towns']['wei'],'coal'),1)
+        self.assertEqual(ind.stock(self.p['towns']['zhao'],'coal'),0)
+        self.assertEqual(self.labor('zhao')['jobs']['carriers'],0)
+
     def test_controls_save_and_bad_orders(self):
         self.assertFalse(self.town['stock'].get('iron'))
         start = self.c.gold
@@ -127,7 +282,7 @@ class Mines(unittest.TestCase):
             council = self.s.extension[strategy.KEY]
             forecast = ind.view(self.g, self.s, council, {})['cities']['henan']['extraction']
             self.assertEqual(scan.call_count, 1)
-        self.assertEqual(forecast, {'tie':1, 'mianchi':0})
+        self.assertEqual(forecast, {'tie':1, 'mianchi':0, 'gongcoal':0, 'yiyang':0})
         mining.extract(self.s, self.p)
         self.assertEqual((self.mine['extracted'], self.p['mining']['mianchi']['extracted']), (1, 0))
         self.assertEqual(ind.stock(self.town, 'iron_ore'), 12)
@@ -164,7 +319,7 @@ class Mines(unittest.TestCase):
         with patch.object(ind, 'incoming', wraps=ind.incoming) as scan:
             mining.extract(self.s, self.p)
             self.assertEqual(scan.call_count, 1)
-        self.assertEqual(sum(sum(t['produced'].values()) for t in self.p['towns'].values()), 63)
+        self.assertEqual(sum(sum(t['produced'].values()) for t in self.p['towns'].values()), 88)
         self.assertEqual({g for t in self.p['towns'].values() for g in t['produced']}, mining.COST.keys())
         for item in mining.view(self.s):
             self.assertEqual(item['remaining'], None if item['kind']=='sea_salt' else item['capacity']-1)
@@ -243,13 +398,13 @@ class Mines(unittest.TestCase):
                               knongay='funan', bangrin='dunxun'))
         self.mine.update(level=1, extracted=4, running=True)
         original = deepcopy(self.p)
-        for k in mining.SOUTH_SEAS:
+        for k in mining.SOUTH_SEAS | mining.HAN_BELTS:
             del self.p['mining'][k]
-        mining.migrate_south_seas(self.s)
+        mining.migrate_sites(self.s)
         self.assertEqual(self.p, original)
         self.p['mining']['kwai'].update(level=1, extracted=3)
         del self.p['mining']['knongay']
-        mining.migrate_south_seas(self.s)
+        mining.migrate_sites(self.s)
         self.assertNotIn('knongay', self.p['mining'])
         self.assertEqual(self.p['mining']['kwai']['extracted'], 3)
         with self.assertRaises(ValueError):
@@ -319,7 +474,7 @@ class Mines(unittest.TestCase):
         self.order('enable', stage=8)
         self.assertEqual(ind.stock(self.town, 'iron'), 3)
         self.assertNotIn('khewra', self.p['mining'])
-        self.assertEqual(len(self.p['mining']), 47)
+        self.assertEqual(len(self.p['mining']), 70)
         self.assertNotIn('iron', ind.materials(8,'henan'))
         self.assertNotIn('salt', ind.materials(8,'shujun'))
 
