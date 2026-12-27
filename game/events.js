@@ -1,7 +1,7 @@
 /* Read-only event playback. Acknowledgements never become campaign commands. */
 'use strict';
 (function(root){
- const CITY_POPULATION_LIMIT=1999999;
+ const CITY_POPULATION_LIMIT=Number.MAX_SAFE_INTEGER;
  const RELOCATION_LOOT_LIMITS={gold:50000,grain:100000,treasure:99};
  const civilEntry=(typeof module==='object'&&module.exports?require('./portraits.js'):root.GamePortraits)?.civilEntry;
  const canals=typeof module==='object'&&module.exports?require('./map-canals.js'):root.GameCanals;
@@ -550,10 +550,10 @@
    numbers(l,['dead','displaced','wall','damage','land','industry','governance','gold','grain','reserves'])&&
    l.dead%100===0&&l.displaced%100===0&&l.dead+l.displaced<=b.population&&b.wall+l.wall<=100&&b.damage+l.damage<=50&&
    ['land','industry','governance','gold','grain','reserves'].every(k=>l[k]<=b[k])&&
-   Array.isArray(d.roster)&&d.roster.length<=99&&d.roster.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>inRange(n,0,100000000)))&&
+   Array.isArray(d.roster)&&d.roster.length<=100&&d.roster.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>inRange(n,0,100000000)))&&
    numbers(d.staff,['injured','health','troops'])&&d.staff.injured<=d.roster.length&&
    r&&typeof r.cutoff==='boolean'&&inRange(r.waiting,0,Number.MAX_SAFE_INTEGER)&&inRange(r.damage,0,b.damage)&&
-   o&&['','flood','drought'].includes(o.monthly)&&inRange(o.level,0,3)&&inRange(o.grain,0,1e8)&&inRange(o.people,0,1999999)&&inRange(o.damage,0,b.damage);
+   o&&['','flood','drought'].includes(o.monthly)&&inRange(o.level,0,3)&&inRange(o.grain,0,1e8)&&inRange(o.people,0,Number.MAX_SAFE_INTEGER)&&inRange(o.damage,0,b.damage);
  }
  const aftershockId=event=>typeof event==='string'&&/^belt-[0-9]+-[a-z]+(?:-[a-z]+)*-after-[1-9]$/.test(event);
  function validSource(row){
@@ -568,11 +568,11 @@
  function validQuakeLoss(loss,id,after,degree){
   return loss&&Object.keys(loss).length===(after?12:10)&&loss.city===id&&typeof loss.secondary==='string'&&
    Object.hasOwn(QUAKE_HAZARDS,loss.secondary)&&inRange(loss.stock,0,100000000)&&
-   inRange(loss.grain_loss,0,loss.stock)&&inRange(loss.residents,0,1999999)&&
+   inRange(loss.grain_loss,0,loss.stock)&&inRange(loss.residents,0,Number.MAX_SAFE_INTEGER)&&
    inRange(loss.population_loss,0,loss.residents)&&loss.population_loss%100===0&&
    (!after||(inRange(loss.unrepaired,0,loss.prior_damage)&&inRange(loss.extra_damage,0,loss.damage_added)&&
      loss.extra_damage===Math.min(50-loss.prior_damage-loss.damage_added+loss.extra_damage,Math.ceil(loss.unrepaired*(degree-5)/12))))&&
-   inRange(loss.preparedness,0,99)&&inRange(loss.prior_damage,0,50)&&
+   inRange(loss.preparedness,0,100)&&inRange(loss.prior_damage,0,50)&&
    inRange(loss.damage_added,0,50-loss.prior_damage)&&inRange(loss.level,0,3);
  }
  function validQuake(row,cityCount){
@@ -769,7 +769,7 @@
  function validCoupEvent(row){
   const d=row.details;
   if(row.audience!=='world'||row.day!==1||row.factions.length!==1||!row.factions[0]||
-   row.city_ids.length>99||row.city_ids.some(id=>!id)||new Set(row.city_ids).size!==row.city_ids.length||
+   row.city_ids.length>100||row.city_ids.some(id=>!id)||new Set(row.city_ids).size!==row.city_ids.length||
    row.person_ids.length!==4||row.person_ids.some(id=>!id)||new Set(row.person_ids).size!==4||
    Object.keys(d).sort().join(',')!=='coup_id,reason,released_troops'||
    typeof d.coup_id!=='string'||!/^[a-z][a-z0-9_-]{0,79}$/.test(d.coup_id)||
@@ -780,7 +780,7 @@
  function validFoundingEvent(row){
   const d=row.details;
   if(row.audience!=='world'||row.day!==1||row.city_ids.length<1||row.city_ids.length>2||row.factions.length!==1||
-   row.city_ids.some(id=>!id)||new Set(row.city_ids).size!==row.city_ids.length||!row.factions[0]||!row.person_ids.length||row.person_ids.length>99||
+   row.city_ids.some(id=>!id)||new Set(row.city_ids).size!==row.city_ids.length||!row.factions[0]||!row.person_ids.length||row.person_ids.length>100||
    row.person_ids.some(id=>!id)||new Set(row.person_ids).size!==row.person_ids.length||
    Object.keys(d).sort().join(',')!=='founding_id,reason,reserves'||
    typeof d.founding_id!=='string'||!/^[a-z][a-z0-9_-]{0,79}$/.test(d.founding_id)||
@@ -810,7 +810,7 @@
    return d.gold===base+10*d.tier&&d.bonus>=d.after-d.before&&
     d.after>=Math.min(85,d.before+low)&&d.after<=Math.min(85,d.before+high);
   }
-  if(k==='officer_treated'||k==='officer_studied')return num('before',k==='officer_treated'?0:1,k==='officer_treated'?99:79)&&num('after',1,k==='officer_treated'?99:89)&&d.after>d.before&&d.gold>0&&(k==='officer_treated'||num('bonus',1,88)&&d.after-d.before>=5&&d.after-d.before<=12);
+  if(k==='officer_treated'||k==='officer_studied')return num('before',k==='officer_treated'?0:1,k==='officer_treated'?100:79)&&num('after',1,k==='officer_treated'?100:89)&&d.after>d.before&&d.gold>0&&(k==='officer_treated'||num('bonus',1,88)&&d.after-d.before>=5&&d.after-d.before<=12);
   if(k==='grain_traded'){
    const batch=100*grainScale;
    if(!['buy','sell'].includes(d.direction)||!num('batches',1,1000)||!num('rate',1,100)||!num('grain',1,1000*batch))return false;
@@ -820,14 +820,15 @@
    return d.grain===d.batches*batch&&d.gold===d.batches*d.rate&&(!Object.hasOwn(d,'battle_id')||d.direction==='buy'&&d.destination==='battle'&&['attackers','defenders'].includes(d.side)&&typeof d.battle_id==='string'&&/^battle-[1-9][0-9]{0,9}$/.test(d.battle_id));
   }
   if(k==='equipment_bought')return ['weapon','armor'].includes(d.slot)&&num('item',0,d.slot==='weapon'?28:7)&&num('previous',0,d.slot==='weapon'?28:7)&&d.item!==d.previous&&d.gold>0;
-  if(!['preparedness_before','preparedness_after'].every(key=>num(key,0,99))||!['damage_before','damage_after'].every(key=>num(key,0,50)))return false;
-  if(k==='prevention_improved')return num('gain',0,99)&&num('repair',0,50)&&(Object.hasOwn(d,'cost_factor')?validDisasterFee(d,[25,26,27,28]):num('gold',1,100))&&d.preparedness_after-d.preparedness_before===d.gain&&d.damage_before-d.damage_after===d.repair;
-  return ['flood','drought'].includes(d.disaster)&&num('rate',0,100)&&num('grain',0,100000000)&&num('reserves',0,100000000)&&d.preparedness_after<=d.preparedness_before&&d.damage_after>=d.damage_before&&(d.disaster==='drought'?d.gold===0:d.reserves===0)&&(d.preparedness_before!==99||!['gold','grain','reserves','rate'].some(key=>d[key]));
+  if(!['preparedness_before','preparedness_after'].every(key=>num(key,0,100))||!['damage_before','damage_after'].every(key=>num(key,0,50)))return false;
+  if(k==='prevention_improved')return num('gain',0,100)&&num('repair',0,50)&&(Object.hasOwn(d,'cost_factor')?validDisasterFee(d,[25,26,27,28]):num('gold',1,100))&&d.preparedness_after-d.preparedness_before===d.gain&&d.damage_before-d.damage_after===d.repair;
+  return ['flood','drought'].includes(d.disaster)&&num('rate',0,100)&&num('grain',0,100000000)&&num('reserves',0,100000000)&&d.preparedness_after<=d.preparedness_before&&d.damage_after>=d.damage_before&&(d.disaster==='drought'?d.gold===0:d.reserves===0)&&(d.preparedness_before!==100||!['gold','grain','reserves','rate'].some(key=>d[key]));
  }
  function validCityDevelopmentEvent(row,individual=false){
   const d=row.details,developed=row.kind==='city_developed',fields=developed?['actor','development','gold','before','after','gain','governance_before','governance_after']:['governance','category','gold_loss','grain_loss','population_loss','land_loss','industry_loss'];
   const scaled=developed&&Object.hasOwn(d,'gain_scale');
   if(scaled)fields.push('gain_scale');
+  if(scaled&&d.development==='land'&&Number.isSafeInteger(d.area_gain)&&d.area_gain>0&&d.area_gain<=1000000)fields.push('area_gain');
   if(scaled&&Object.hasOwn(d,'cost_factor'))fields.push('cost_factor');
   const num=(key,min,max)=>Number.isSafeInteger(d[key])&&d[key]>=min&&d[key]<=max;
   if(row.audience!=='player'||row.city_ids.length!==1||!row.city_ids[0]||row.factions.length!==1||!row.factions[0]||Object.keys(d).sort().join(',')!==fields.sort().join(','))return false;
@@ -835,8 +836,8 @@
    const population=d.development==='population',unit=population?100:1,cap=population?CITY_POPULATION_LIMIT:999;
    const validGrowth=['before','after','gain'].every(key=>num(key,0,cap))&&d.after-d.before===d.gain
     &&(!scaled||(!population&&d.gain_scale===10&&d.gain<=5))
-    &&(!population||((individual||['before','after'].every(key=>[0,cap%unit].includes(d[key]%unit)))&&(d.gain%unit===0||d.after===cap)));
-   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&(Object.hasOwn(d,'cost_factor')?d.development==='land'&&validDisasterFee(d,[26,28,30,32,34]):num('gold',10,26)&&d.gold%2===0)&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.governance_after>d.governance_before);
+    &&(!population||((individual||['before','after'].every(key=>[0,99,cap%unit].includes(d[key]%unit)))&&(d.gain%unit===0||d.after===1999999||d.after===cap)));
+   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&(Object.hasOwn(d,'cost_factor')?d.development==='land'&&validDisasterFee(d,[26,28,30,32,34]):num('gold',10,26)&&d.gold%2===0)&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.area_gain>0||d.governance_after>d.governance_before);
   }
   const categories={population:['population_loss'],resources:['gold_loss','grain_loss'],development:['land_loss','industry_loss']};
   if(row.person_ids.length||!num('governance',0,49)||typeof d.category!=='string'||!Object.hasOwn(categories,d.category))return false;
@@ -871,7 +872,7 @@
   if(k==='governor_assigned')return ['auto','manual'].includes(d.mode)&&(d.mode!=='manual'||d.governor!==null)&&JSON.stringify(row.person_ids)===JSON.stringify(d.governor===null?[]:[d.governor]);
   if(k==='officer_rewarded')return JSON.stringify(row.person_ids)===JSON.stringify([...new Set([d.actor,d.target])])&&['gold','treasure'].includes(d.kind)&&num('amount',1,d.kind==='gold'?100:1)&&num('gain',1,9)&&num('loyalty_before',0,99)&&num('loyalty_after',1,100)&&d.loyalty_after-d.loyalty_before===d.gain;
   if(JSON.stringify(row.person_ids)!==JSON.stringify([d.actor]))return false;
-  return k==='treasure_sold'?num('amount',1,99)&&d.gold===d.amount*100:num('chance',15,80)&&d.amount===(k==='treasure_found'?1:0)&&d.gold===20;
+  return k==='treasure_sold'?num('amount',1,100)&&d.gold===d.amount*100:num('chance',15,80)&&d.amount===(k==='treasure_found'?1:0)&&d.gold===20;
  }
  function validNameEvent(row){
   const d=row.details;
@@ -886,7 +887,7 @@
   if(Object.keys(d).sort().join(',')!==fields||
    !['march','convoy'].includes(d.unit_kind)||!SUPPLY_REASONS.has(d.reason)||row.audience!=='player'||
    row.factions.length!==1||row.city_ids.length<1||row.city_ids.length>2||
-   new Set(row.city_ids).size!==row.city_ids.length||row.person_ids.length>99||
+   new Set(row.city_ids).size!==row.city_ids.length||row.person_ids.length>100||
    new Set(row.person_ids).size!==row.person_ids.length)return false;
   for(const [key,min,max]of [['unit_id',1,1000000],['grain',0,100000000],['lost',0,100000000],['shortage_days',0,10000000]])
    if(!Number.isSafeInteger(d[key])||d[key]<min||d[key]>max)return false;
@@ -909,7 +910,7 @@
   if(Object.keys(d).length!==fields.length+Number(receipt)||fields.some(key=>!Object.hasOwn(d,key))||typeof d.reason!=='string'||!/^[a-z_]{1,80}$/.test(d.reason))return false;
   if(receipt&&!validTransportGrainReceipt(d.grain_receipt))return false;
   for(const key of fields)if(key!=='reason'&&(!Number.isInteger(d[key])||d[key]<0||d[key]>100000000))return false;
-  return domestic?['turn','month'].includes(d.reason)&&d.cities>=1&&d.cities<=cityCount&&d.morale<=d.cities*100:d.convoy_id>=1&&d.treasure<=99;
+  return domestic?['turn','month'].includes(d.reason)&&d.cities>=1&&d.cities<=cityCount&&d.morale<=d.cities*100:d.convoy_id>=1&&d.treasure<=100;
  }
  function validTransportGrainReceipt(receipt){
   if(!receipt||typeof receipt!=='object'||Array.isArray(receipt))return false;
@@ -933,7 +934,7 @@
   if(Object.hasOwn(d,'reason')&&(typeof d.reason!=='string'||!/^[a-z_]{1,80}$/.test(d.reason)))return false;
   for(const k of ['amount','paid','grain_amount','grain_paid'])if(Object.hasOwn(d,k)&&(!Number.isInteger(d[k])||d[k]<0||d[k]>100000000))return false;
   if(Object.hasOwn(d,'bonus')&&(!d.bonus||typeof d.bonus!=='object'||Array.isArray(d.bonus)||Object.keys(d.bonus).sort().join(',')!=='gold,grain,reserves'||Object.values(d.bonus).some(n=>!Number.isInteger(n)||n<0||n>100000000)))return false;
-  if(Object.hasOwn(d,'counts')&&(!d.counts||typeof d.counts!=='object'||Array.isArray(d.counts)||Object.keys(d.counts).sort().join(',')!=='cities,staff,total_unpaid'||!Number.isInteger(d.counts.staff)||d.counts.staff<1||!Number.isInteger(d.counts.cities)||d.counts.cities<1||d.counts.cities>cityCount||d.counts.staff<d.counts.cities||d.counts.staff>d.counts.cities*99||!Number.isInteger(d.counts.total_unpaid)||d.counts.total_unpaid<0||d.counts.total_unpaid>d.counts.staff))return false;
+  if(Object.hasOwn(d,'counts')&&(!d.counts||typeof d.counts!=='object'||Array.isArray(d.counts)||Object.keys(d.counts).sort().join(',')!=='cities,staff,total_unpaid'||!Number.isInteger(d.counts.staff)||d.counts.staff<1||!Number.isInteger(d.counts.cities)||d.counts.cities<1||d.counts.cities>cityCount||d.counts.staff<d.counts.cities||d.counts.staff>d.counts.cities*100||!Number.isInteger(d.counts.total_unpaid)||d.counts.total_unpaid<0||d.counts.total_unpaid>d.counts.staff))return false;
   if(row.kind!=='staff_salary')return true;
   const {staff,total_unpaid:unpaid}=d.counts;
   if(d.paid>d.amount||d.amount!==staff*5)return false;
@@ -1068,8 +1069,10 @@
       :text(`${f}拒絕了${sender}的勸降。`,`${f}は${sender}の降伏勧告を拒否しました。`);
     }
     case 'city_developed':{
-     const development={land:text('土地開墾','土地の開墾'),industry:text('產業發展','産業の開発'),population:text('城町人口開發','町の人口開発')}[d.development];
-     return text(`${p}在${c}完成${development}，花費資金${d.gold}；${d.before} → ${d.after}（+${d.gain}），統治度${d.governance_before} → ${d.governance_after}。`,`${p}が${c}で${development}を終えました。支出は資金${d.gold}、${d.before} → ${d.after}（+${d.gain}）、統治度${d.governance_before} → ${d.governance_after}です。`);
+     const grazing=view?.catalog?.city_development?.cities?.[row.city_ids[0]]?.grazing;
+     const land=grazing===100?text('開闢牧地','牧草地の整備'):grazing?text('開發農牧地','農牧地の整備'):text('土地開墾','土地の開墾');
+     const development={land,industry:text('產業發展','産業の開発'),population:text('城町人口開發','町の人口開発')}[d.development];
+     return text(`${p}在${c}完成${development}，花費資金${d.gold}；${d.before} → ${d.after}（+${d.gain}）${d.area_gain?'，面積 +'+d.area_gain+' km²':''}，統治度${d.governance_before} → ${d.governance_after}。`,`${p}が${c}で${development}を終えました。支出は資金${d.gold}、${d.before} → ${d.after}（+${d.gain}）${d.area_gain?'、面積 +'+d.area_gain+' km²':''}、統治度${d.governance_before} → ${d.governance_after}です。`);
     }
     case 'civil_unrest':{
      const loss=d.category==='population'?text(`人口${d.population_loss}人`,`人口${d.population_loss}人`):d.category==='resources'?text(`資金${d.gold_loss}、兵糧${d.grain_loss}`,`資金${d.gold_loss}・兵糧${d.grain_loss}`):text(`土地${d.land_loss}、產業${d.industry_loss}`,`土地${d.land_loss}・産業${d.industry_loss}`);

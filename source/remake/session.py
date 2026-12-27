@@ -248,6 +248,11 @@ class CampaignSession:
                 active_bill = garrison_grain_cost(self.game.catalog.data, key, year, month, stationed.get(key, 0), 0)
                 facility = result['catalog']['facilities']['cities'][key]
                 details[key] = _agricultural_balance(factors, balance, bonus, active_bill, wage, facility)
+                if 'fields' in factors:
+                    from .farmland import support
+                    capacity = support(balance['production'],town)
+                    factors['fields'].update(supported=capacity,excess=max(0,population-capacity),
+                        grain_gap=max(0,balance['civilian']-balance['production']))
                 if agriculture.FIELD in state.extension:
                     farming = agriculture.details(self.game, state, key, stationed.get(key, 0))
                     if 'farm_output' in development[key]:
@@ -266,6 +271,11 @@ class CampaignSession:
                                    town_bonus_percent=next_factors.grain_bonus_percent,
                                    civilian_grain=projection['civilian'], regular_grain=revised['grain'],
                                    net_grain=projection['net'] - wage['grain']))
+                    if 'fields' in factors:
+                        comparison = facility['develop']['agriculture']
+                        comparison['fields'] = True
+                        comparison['before']['population_cap'] = capacity
+                        comparison['after']['population_cap'] = support(projection['production'], next_town)
             result['catalog']['city_grain_balance'] = balances
             from . import disaster_response
             if disaster_response.enabled(state):
@@ -543,10 +553,10 @@ class CampaignSession:
                     or state.cities[source].owner!=state.player
                     or not isinstance(mode,str) or mode not in self.game._travel_modes()
                     or not isinstance(purpose,str) or purpose not in ('attack','transfer','convoy')
-                    or not isinstance(ids,list) or not 1<=len(ids)<=99
+                    or not isinstance(ids,list) or not 1<=len(ids)<=100
                     or any(type(ident) not in (int,str) for ident in ids) or len(set(ids))!=len(ids)
                     or any(type(value) is not int or not 0<=value<=logistics.LIMIT for value in (cargo,reserves))
-                    or purpose!='convoy' and (cargo or reserves)
+                    or purpose!='convoy' and (reserves or cargo and not (purpose=='attack' and state.extension.get('terrain_march')))
                     or purpose=='attack' and len(ids)>self.game.catalog.rules.battle_officers_per_side):
                 raise GameError('查询参数无效。')
             city=state.cities[source]

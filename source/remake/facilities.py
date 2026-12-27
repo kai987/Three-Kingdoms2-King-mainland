@@ -21,7 +21,7 @@ AI_DEVELOPMENT_VERSION = 2
 LIMIT = 100000000
 TOWN_UPGRADE_COSTS = {1: (500, 2_000), 2: (1_000, 4_000)}
 # Keep the old development fee field for compatibility with existing catalogues.
-RULES = dict(town_cap=3, preparedness_cap=99, damage_cap=50,
+RULES = dict(town_cap=3, preparedness_cap=100, damage_cap=50,
     initial_preparedness=40, development_per_level_gold=100, medical_gold=50,
     medical_heal_min=35, medical_heal_max=45, study_cap=89,
     study_bands=[[30,30,5,9],[60,20,8,12],[79,10,6,10]],
@@ -67,17 +67,19 @@ def _validate_rules(game):
     if not isinstance(override,dict) or set(override)-set(RULES):
         raise ValueError('Facilities rule fields')
     rules=dict(RULES,**override)
+    if rules['preparedness_cap']==99:
+        rules['preparedness_cap']=100
     if type(rules['disasters_enabled']) is not bool:
         raise ValueError('Facilities disaster switch')
-    for key,low,high in (('initial_preparedness',0,99),('development_per_level_gold',1,LIMIT),
-            ('medical_gold',1,LIMIT),('medical_heal_min',1,99),('medical_heal_max',1,99),
+    for key,low,high in (('initial_preparedness',0,100),('development_per_level_gold',1,LIMIT),
+            ('medical_gold',1,LIMIT),('medical_heal_min',1,100),('medical_heal_max',1,100),
             ('prevention_effect_min',1,100),('prevention_effect_max',1,100),
             ('trade_batch_grain',1,LIMIT),('trade_max_batches',1,1000000),
             ('flood_plain_chance',0,100),('flood_mountain_chance',0,100),
             ('drought_chance',0,100),('disaster_base_rate',0,100)):
         if not _int(rules[key],low,high):
             raise ValueError('Facilities numeric rule')
-    for key,value in (('town_cap',3),('preparedness_cap',99),('damage_cap',50),('study_cap',89),
+    for key,value in (('town_cap',3),('preparedness_cap',100),('damage_cap',50),('study_cap',89),
             ('trade_batch_grain',100),('trade_max_batches',1000)):
         if type(rules[key]) is not int or rules[key]!=value:
             raise ValueError('Facilities fixed rule boundary')
@@ -545,13 +547,13 @@ def _prevention_quote(game, city, row, officer, price=None):
     if price:
         low, high = (disaster_costs.fee(base, price['factor']) for base in
                      (disaster_costs.PREVENTION[0], disaster_costs.PREVENTION[-1]))
-    return dict(gold_min=low, gold_max=high, gain_min=min(99-row['preparedness'], gain_min),
+    return dict(gold_min=low, gold_max=high, gain_min=min(100-row['preparedness'], gain_min),
         **({'cost_basis': price} if price else {}),
-        gain_max=min(99-row['preparedness'], gain_max),
-        preparedness_min=min(99, row['preparedness']+gain_min),
-        preparedness_max=min(99, row['preparedness']+gain_max),
+        gain_max=min(100-row['preparedness'], gain_max),
+        preparedness_min=min(100, row['preparedness']+gain_min),
+        preparedness_max=min(100, row['preparedness']+gain_max),
         damage_min=max(0, row['damage']-repair_max), damage_max=max(0, row['damage']-repair_min),
-        can_prevent=city.gold >= high and (row['preparedness'] < 99 or row['damage'] > 0))
+        can_prevent=city.gold >= high and (row['preparedness'] < 100 or row['damage'] > 0))
 
 
 def prevent(game, state, payload, owner):
@@ -562,7 +564,7 @@ def prevent(game, state, payload, owner):
     officer = state.officers[actor]
     price = disaster_costs.basis(disaster_costs.district(game, state, city.id), officer.profile)
     quote = _prevention_quote(game, city, row, officer, price)
-    if row['preparedness'] == 99 and not row['damage']:
+    if row['preparedness'] == 100 and not row['damage']:
         raise GameError('本城防災已滿且沒有災損，無須整備。')
     if city.gold < quote['gold_max']:
         raise GameError('本城金錢不足以支付防災最高報價，操作未執行。')
@@ -575,7 +577,7 @@ def prevent(game, state, payload, owner):
         _rule(game,'prevention_effect_max')-_rule(game,'prevention_effect_min')+1)
     raw_gain = ((work * officer.profile.intellect // 100) * effect) // 10
     before_p, before_d = row['preparedness'], row['damage']
-    gain, repair = min(99-before_p, raw_gain), min(before_d, max(1, raw_gain//2))
+    gain, repair = min(100-before_p, raw_gain), min(before_d, max(1, raw_gain//2))
     _charge(state, city, actor, gold, kind='improve_prevention')
     row.update(preparedness=before_p+gain, damage=before_d-repair)
     seismic_recovery.repaired(state, city.id, repair)
@@ -594,8 +596,8 @@ def _validate_policy(policy):
     if any(type(policy[key]) is not bool for key in _BOOL_POLICY):
         raise ValueError('Facility policy switches')
     for key, low, high in (('gold_budget', 0, 1000000), ('gold_floor', 0, LIMIT),
-            ('grain_floor', 0, LIMIT), ('grain_target', 0, LIMIT), ('target_preparedness', 0, 99),
-            ('heal_below', 1, 99)):
+            ('grain_floor', 0, LIMIT), ('grain_target', 0, LIMIT), ('target_preparedness', 0, 100),
+            ('heal_below', 1, 100)):
         if not _int(policy[key], low, high):
             raise ValueError('Facility policy limits')
     if policy['grain_target'] < policy['grain_floor']:
@@ -627,7 +629,7 @@ def income_after_damage(income, damage):
 
 def _disaster_band(preparedness):
     # Residual proportion of a separate base disaster, not the whole warehouse.
-    if preparedness == 99:
+    if preparedness == 100:
         return 0, 10, 15
     if preparedness >= 80:
         return 20, 7, 12
@@ -969,7 +971,7 @@ def view(game, state, *, cost_cache=None):
     rules = deepcopy(RULES)
     if state is not None:
         rules.update(deepcopy(game.catalog.data.get('facility_rules',{})))
-    rules.update(study_cap=scholarship.CAP, study_step=scholarship.STEP,
+    rules.update(preparedness_cap=100, study_cap=scholarship.CAP, study_step=scholarship.STEP,
                  study_bands=[[limit, fee, scholarship.gain(low), scholarship.gain(high)]
                               for limit, fee, low, high in scholarship.BANDS])
     result = dict(schema=SCHEMA, rules=rules, cities={}, factions={},
@@ -1087,7 +1089,7 @@ def validate(game, state):
     for key,city in state.cities.items():
         row=pool['cities'][key]
         if (not isinstance(row,dict) or set(row)!=_CITY_FIELDS or row['owner']!=city.owner
-                or not _int(row['town'],1,3) or not _int(row['preparedness'],0,99) or not _int(row['damage'],0,50)):
+                or not _int(row['town'],1,3) or not _int(row['preparedness'],0,100) or not _int(row['damage'],0,50)):
             raise ValueError('Facilities city fields')
     if not isinstance(pool['study'],dict) or len(pool['study'])>len(state.officers):
         raise ValueError('Facilities study domain')

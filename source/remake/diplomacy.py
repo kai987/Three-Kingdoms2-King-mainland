@@ -428,7 +428,7 @@ def _goodwill(state, city, envoy, target, other, score, payload, *, game=None):
     leader = state.extension['leaders'][target]
     destinations = sorted(other, key=lambda c: (leader not in c.roster.officer_ids, c.id))
     if kind == 'treasure':
-        dest = next((c for c in destinations if treasures.count(state, c.id) + amount <= 99), None)
+        dest = next((c for c in destinations if treasures.count(state, c.id) + amount <= 100), None)
         if dest is None or treasures.count(state, city.id) < amount:
             raise GameError('寶物不足，或對方沒有足夠的庫存空間。')
         treasures.debit(state, city.id, amount)

@@ -278,12 +278,13 @@ def crafting(game,state,p,city,r,op,good,absent,holds=None,batch=None,*,coal=Fal
     r['works'].append(dict(good=good,left=plan['days'],inputs=plan['items'].copy()))
 
 
-def issue(state,city,p,r,good,n):
+def issue(state,city,p,r,good,n,*,game=None):
     require(natural(n,1,3) and stock(r,good)>=n)
     require(good=='horses' or p['stage']>=4)
     if good=='tools':
         metrics = state.extension['city_development']['cities'][city.id]
-        require(metrics['land']+n<=999)
+        from . import farmland
+        require(metrics['land']+n<=(farmland.limit(game,city.id) if 'cropland' in metrics else 999))
         metrics['land']+=n
     else:
         require(good in ARMS and r['arms'].get(good,0)+n<=LIMIT)
@@ -367,7 +368,7 @@ def order(game,state,city,council,data):
         ranch(state,city,p,r,op,n)
     elif op=='issue':
         fields('good','amount')
-        issue(state,city,p,r,good,n)
+        issue(state,city,p,r,good,n,game=game)
     elif op in ('develop_site','pause_site','resume_site'):
         fields('site')
         mining.operate(state,p,city,data['site'],op)

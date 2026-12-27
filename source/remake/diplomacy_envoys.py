@@ -112,7 +112,7 @@ def _space(state, city, resource, *, game=None):
     if resource == 'treasure':
         if city.id not in state.extension.get('treasury', {}).get('cities', {}):
             return 0
-        return 99 - _stock(state, city, resource)
+        return 100 - _stock(state, city, resource)
     if resource == 'grain':
         return diplomacy.gift_space(game, state, city, resource)
     return treasures.LIMIT - _stock(state, city, resource)

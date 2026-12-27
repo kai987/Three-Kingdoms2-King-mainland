@@ -4,7 +4,7 @@ from contextvars import ContextVar
 from functools import wraps
 from typing import NamedTuple
 
-from . import canals
+from . import canals, farmland
 from .agro_data import BASE, EDITIONS
 from .errors import GameError
 
@@ -158,6 +158,7 @@ def validate(game, state):
             raise ValueError('Agriculture promotion')
     for key, row in pool['projects'].items():
         if (pool['mode'] < FARMS or key not in state.cities or not isinstance(row, dict)
+                or state.extension.get('farmland') and farmland.GRAZING.get(key)==100
                 or set(row) - {'months'} != {'owner', 'kind', 'level', 'officer'}
                 or type(row.get('months', 0)) is not int or not 0 <= row.get('months', 0) <= 2
                 or row.get('months') and row['kind'] not in ARMY
@@ -293,6 +294,8 @@ def rotation(game, state, city, stationed=None):
 def options(game, state, city, duty=None):
     if mode(state) < FARMS or city.owner == 'neutral':
         return ()
+    if state.extension.get('farmland') and farmland.GRAZING.get(city.id) == 100:
+        return ()
     kinds = list(CIVIL) if not reformed(game, state, city.owner) and private_teams(state, city, 1) else []
     kinds.append('water')
     if (duty or rotation(game, state, city))['garrison'] >= MIN_GARRISON:
@@ -385,7 +388,7 @@ class Rates(NamedTuple):
 
 
 def rates(game, state, key, date=None, duty=None):
-    base = natural(game.catalog, key)
+    base = farmland.natural(game, state, key)
     pool = state.extension[FIELD]
     if pool['mode'] < FARMS or key not in state.cities:
         return Rates(base, base, 10)
@@ -393,11 +396,12 @@ def rates(game, state, key, date=None, duty=None):
     project = pool['projects'].get(key)
     closed = reformed(game, state, city.owner, date)
     policy = 20 if pool['policies'].get(key) == city.owner and not (closed and key == 'yingchuan') else 0
-    normal = base + base * policy // 1000
+    crop = 100-farmland.GRAZING.get(key,0) if state.extension.get('farmland') else 100
+    normal = base + base * policy * crop // 100000
     if not project or project['owner'] != city.owner or closed and project['kind'] in CIVIL:
         return Rates(normal, normal, 10)
     extra = bonus(game, state, city, project, base, duty)
-    return Rates(normal, base + base * min(extra+policy, 80)//1000, CIVIL.get(project['kind'], 10))
+    return Rates(normal, base + base * min(extra+policy, 80)*crop//100000, CIVIL.get(project['kind'], 10))
 
 
 def factor(game, state, key):
@@ -435,7 +439,7 @@ def example(game, state, city):
 def details(game, state, key, stationed=None):
     pool = state.extension[FIELD]
     city = state.cities[key]
-    base = natural(game.catalog, key)
+    base = farmland.natural(game, state, key)
     if pool['mode'] < FARMS:
         return dict(natural=base, total=base)
     row = pool['projects'].get(key)
@@ -495,6 +499,8 @@ def recommend(game, state, city, shortage, actor=None):
         return None
     duty = rotation(game, state, city)
     available = options(game, state, city, duty)
+    if not available:
+        return None
     row = state.extension['city_development']['cities'][city.id]
     rested = not duty['alarm'] and duty['workers'] >= FULL_CREW and row.get('garrison_spirit', 100) >= 95
     if rested and 'front' in available and shortage:

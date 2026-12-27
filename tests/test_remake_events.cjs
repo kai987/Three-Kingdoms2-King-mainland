@@ -788,7 +788,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   for(const change of [{day:11},{audience:'player'},{city_ids:[]},{city_ids:['jincheng','longxi','home']},{city_ids:['jincheng','jincheng']},{city_ids:['']},
    {factions:[]},{factions:['beigong_boyu','song_jian']},{factions:['']},{person_ids:[]},
    {person_ids:['historical-beigong-boyu','historical-beigong-boyu']},{person_ids:['']},
-   {person_ids:Array.from({length:100},(_,i)=>'historical-'+i)}])assert(!validEvent({...event,...change}));
+   {person_ids:Array.from({length:101},(_,i)=>'historical-'+i)}])assert(!validEvent({...event,...change}));
   for(const change of [{founding_id:''},{founding_id:'x'.repeat(81)},{founding_id:'<script>'},{founding_id:1},
    {reason:'unknown'},{reserves:-1},{reserves:1.5},{reserves:true},{extra:1}])assert(!validEvent({...event,details:{...event.details,...change}}));
   for(const key of ['founding_id','reason','reserves']){const details={...event.details};delete details[key];assert(!validEvent({...event,details}));}
@@ -831,7 +831,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert(validEvent(coup));assert(validEvent(coupSkip));assert(validEvent({...coup,details:{...coup.details,released_troops:0}}));assert(validEvent({...coup,details:{...coup.details,released_troops:3000}}));
  for(const event of[coup,coupSkip]){
   for(const change of[{day:11},{audience:'player'},{person_ids:coupPeople.slice(0,3)},{person_ids:[...coupPeople,'person-a']},
-   {person_ids:[...coupPeople.slice(0,3),coupPeople[0]]},{city_ids:['jincheng','jincheng']},{city_ids:['']},{city_ids:Array.from({length:100},(_,i)=>'city-'+i)},{factions:[]},{factions:['bian_zhang','shu']},{factions:['']}])assert(!validEvent({...event,...change}));
+   {person_ids:[...coupPeople.slice(0,3),coupPeople[0]]},{city_ids:['jincheng','jincheng']},{city_ids:['']},{city_ids:Array.from({length:101},(_,i)=>'city-'+i)},{factions:[]},{factions:['bian_zhang','shu']},{factions:['']}])assert(!validEvent({...event,...change}));
   for(const change of[{coup_id:''},{coup_id:'x'.repeat(81)},{coup_id:'<script>'},{coup_id:3},{reason:'unknown'},
    {released_troops:-1},{released_troops:true},{released_troops:1.5},{extra:1}])assert(!validEvent({...event,details:{...event.details,...change}}));
   for(const key of['coup_id','reason','released_troops']){const details={...event.details};delete details[key];assert(!validEvent({...event,details}));}
@@ -897,7 +897,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  const upgradedTown={...facilityRows[0],details:{...facilityRows[0].details,gold:500,grain:2000}};
  assert(validEvent(upgradedTown));
  assert(!validEvent({...upgradedTown,details:{...upgradedTown.details,grain:1999}}));
- assert(!validEvent({...facilityRows[6],details:{...facilityRows[6].details,preparedness_before:99}}));
+ assert(!validEvent({...facilityRows[6],details:{...facilityRows[6].details,preparedness_before:100}}));
  assert(!validEvent({...facilityRows[3],details:{...facilityRows[3].details,grain:301}}));
  const marketTrade={...facilityRows[3],details:{...facilityRows[3].details,grain:3000,market_city:facilityRows[3].city_ids[0]}};
  assert(validEvent(marketTrade,129,50));
@@ -1000,7 +1000,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
    {shortage_days:-1},{shortage_days:true},{reason:'<script>'},{extra:1}])assert(!validEvent({...sample,details:{...sample.details,...details}}));
   assert(!validEvent({...sample,audience:'world'}));assert(!validEvent({...sample,factions:[]}));assert(!validEvent({...sample,city_ids:[]}));
   assert(!validEvent({...sample,city_ids:['home','home']}));assert(!validEvent({...sample,person_ids:['person-a','person-a']}));
-  assert(!validEvent({...sample,person_ids:Array.from({length:100},(_,i)=>'person-'+i)}));
+  assert(!validEvent({...sample,person_ids:Array.from({length:101},(_,i)=>'person-'+i)}));
  }
  assert(!validEvent({...supplyRow(20),details:{...supplyRow(20).details,grain:0}}));
  assert(!validEvent({...supplyRow(20,'march_starvation'),details:{...supplyRow(20,'march_starvation').details,shortage_days:0}}));

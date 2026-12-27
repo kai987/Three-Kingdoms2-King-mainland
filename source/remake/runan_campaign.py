@@ -512,9 +512,9 @@ def refuge_plan(game, state, battle):
     return _grant_plan(game, state, leader, state.cities[RUNAN]) if leader else None
 
 
-def refuge_route(game, state, owner):
+def refuge_route(game, state, owner, officers=()):
     """The historical evacuation has safe passage to Yiyang, even if Xiangyang fell."""
-    quote = game._travel_path(state, RUNAN, REFUGE_CITY, owner)
+    quote = game._travel_path(state, RUNAN, REFUGE_CITY, owner, officers=officers)
     if quote:
         return quote
     from copy import copy
@@ -522,7 +522,7 @@ def refuge_route(game, state, owner):
     transit.cities = {key: copy(city) for key, city in state.cities.items()}
     for city in transit.cities.values():
         city.owner = owner
-    return game._travel_path(transit, RUNAN, REFUGE_CITY, owner)
+    return game._travel_path(transit, RUNAN, REFUGE_CITY, owner, officers=officers)
 
 
 def _receivers(game, state, origin, owner, exclude):

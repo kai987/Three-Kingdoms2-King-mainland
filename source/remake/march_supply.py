@@ -672,7 +672,7 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
     if (supply['start_tick']!=(departure_turn-1)*10 or supply['clock_tick']!=end
         or supply['last_turn']!=end//10+1 or supply['credit_units']>=divisor
         or supply.get('initial_credit',0)>=divisor
-        or supply['route_days']>quote['days'] or supply['officers']>99
+        or supply['route_days']>quote['days'] or supply['officers']>100
         or supply['troops']>supply['officers']*OFFICER_TROOP_CAP or supply['from_cargo']>supply['loaded']):
         raise ValueError('Segment supply clock or manifest')
     road_checks=supply.get('road_checks',[])
@@ -705,7 +705,7 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
     for manifest in manifests:
         if (not isinstance(manifest,dict) or set(manifest)!={'tick','troops','reserves'}
             or type(manifest['tick'])is not int or not previous_tick<manifest['tick']<=max(end,supply['start_tick']+1)
-            or not isinstance(manifest['troops'],dict) or len(manifest['troops'])>99
+            or not isinstance(manifest['troops'],dict) or len(manifest['troops'])>100
             or any(not isinstance(k,str) or type(v)is not int or not 0<=v<=OFFICER_TROOP_CAP for k,v in manifest['troops'].items())
             or type(manifest['reserves'])is not int or not 0<=manifest['reserves']<=LIMIT):
             raise ValueError('Segment ration manifest fields')
@@ -792,7 +792,7 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
         if (not isinstance(row,dict) or set(row)!={'tick','after_risks','before','after','reserves_before','reserves_after','lost'}
             or row['tick']!=tick or type(row['after_risks'])is not int or not 0<=row['after_risks']<=OFFICER_TROOP_CAP
             or not isinstance(row['before'],dict) or not isinstance(row['after'],dict)
-            or set(row['before'])!=set(row['after']) or len(row['before'])>99
+            or set(row['before'])!=set(row['after']) or len(row['before'])>100
             or any(not isinstance(k,str) or type(v)is not int or not 0<=v<=OFFICER_TROOP_CAP for k,v in row['before'].items())
             or any(type(v)is not int or v!=max(0,row['before'][k]-(row['before'][k]+99)//100) for k,v in row['after'].items())
             or type(row['reserves_before'])is not int or not 0<=row['reserves_before']<=LIMIT

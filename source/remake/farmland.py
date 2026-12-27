@@ -1,0 +1,128 @@
+"""District land use. Physical areas in km², livestock food in ration equivalents."""
+from functools import lru_cache
+from typing import NamedTuple
+from . import economy_rules, grain_units
+
+YIELD_DIVISOR = 31_000_000
+
+# Model weights for occupational mix, NOT a census or modern vegetation map.
+# The district keeps its economy across a conquest. See the verification ledger.
+GRAZING = {
+    **dict.fromkeys('danhan east_xianbei zhangbei kerulen tuul orkhon selenga khovd '
+                    'yueban wusun liangshao zhangzhung'.split(), 100),
+    **dict.fromkeys('shangjun liucheng huangzhong xihai kangju shanshan'.split(), 65),
+    **dict.fromkeys('xihe wuyuan yunzhong shuofang dingxiang dai xiping wucha'.split(), 45),
+    **dict.fromkeys('liaoxi youbeiping yanmen shanggu beidi longxi jincheng wuwei zhangye '
+                    'jiuquan dunhuang cheshi buyeo zhouhu wudu yinping yuexi yunnan yongchang'.split(), 25),
+}
+
+
+class District(NamedTuple):
+    surface: int
+    capacity: int
+    soil: int
+    forage: int
+    farm: int
+    pasture: int
+    share: int
+
+    def split(self, total):
+        # Ten times as much range as farmland per worker. Respect both local
+        # ceilings, putting remaining development into the available sector.
+        grazing = round(total * 10*self.share / (100+9*self.share))
+        grazing = max(total-self.farm, min(self.pasture, grazing))
+        return total-grazing, grazing
+
+
+@lru_cache(maxsize=8192)
+def _district(edition, key):
+    from .terrain_tables import DATED, FIELDS
+    surface, farm, soil, pasture, forage = DATED.get(edition, {}).get(key) or FIELDS[key]
+    share = GRAZING.get(key, 0)
+    farm = (farm*(100-share)+99)//100
+    pasture = min(surface-farm, (pasture*share+99)//100)
+    return District(surface, farm+pasture, soil, forage, farm, pasture, share)
+
+
+def district(game, key):
+    data = game.catalog.data
+    return _district(data['start_year']*100 + data['start_month'], key)
+
+
+def limit(game, key):
+    d = district(game, key)
+    return min(999, 180 + (d.soil*(100-d.share) + d.forage*d.share)//100)
+
+
+def initialize(game, key, row):
+    d = district(game, key)
+    target = (row['population']*(100+9*d.share)+5999)//6000
+    row['cropland'] = min(d.capacity, max(1, target))
+    row['land'] = min(row['land'], limit(game, key))
+
+
+def reclamation(game, key, row, steps):
+    cap = district(game, key).capacity
+    return min(cap-row['cropland'], steps*max(1,(cap+499)//500))
+
+
+def natural(game, state, key):
+    from . import agriculture
+    base = agriculture.natural(game.catalog, key)
+    if not state.extension.get('farmland') or key not in GRAZING:
+        return base
+    d = district(game, key)
+    return (base*(100-d.share) + (800+d.forage//3)*d.share)//100
+
+
+def season(month):
+    return 75 if month in (12,1,2) else 120 if month in (6,7,8) else 100
+
+
+def _worked(d, area, workers):
+    fields, pasture = d.split(area)
+    # Use the same households only once. One pasture km² needs 3.5 people.
+    need = 35*(fields*10+pasture)
+    labor = min(need, max(0,workers)*10)
+    if labor == need:
+        return fields, pasture
+    return fields*labor//need, pasture*labor//need
+
+
+def _rate(d, grade, month):
+    factor = 1000+grade//2
+    return (200+d.soil)*factor, (200+d.forage)*factor*season(month)//1000
+
+
+def potential(game, key, row, town, workers, *, month=4, maximum=False):
+    """Physical output before governance, crop sharing, damage and climate."""
+    d = district(game, key)
+    fields, pasture = (d.farm, d.pasture) if maximum else _worked(d,row['cropland'],workers)
+    crop, stock = _rate(d, limit(game,key) if maximum else row['land'], month)
+    output = fields*crop + pasture*stock
+    return output*(100+economy_rules.TOWN_AGRICULTURE[town].grain_bonus_percent)//YIELD_DIVISOR
+
+
+def support(grain, town):
+    percent = economy_rules.TOWN_AGRICULTURE[town].resident_rate_percent if grain_units.current_rations() else 1
+    return max(0,grain)*100*grain_units.denominator()//(30*percent)
+
+
+def details(game, state, key, row, town, workers):
+    d = district(game,key)
+    fields, pasture = d.split(row['cropland'])
+    crops, grazed = _worked(d,row['cropland'],workers)
+    crop, stock = _rate(d, row['land'], state.month)
+    base = natural(game,state,key)
+    peak = potential(game,key,row,town,0,month=state.month,maximum=True)
+    scale = 2 if grain_units.current_rations() else 1
+    peak = (peak*scale*base+500)//1000
+    per_unit = scale*base/(10*YIELD_DIVISOR)
+    return dict(area=row['cropland'],limit=d.capacity,district=d.surface,soil=d.soil,
+                system='pasture' if d.share==100 else 'mixed' if d.share else 'farm',
+                farm=fields, farm_cap=d.farm, pasture=pasture, pasture_cap=d.pasture,
+                pasture_season=season(state.month), forage=d.forage, crop_worked=crops, grazed=grazed,
+                required_workers=(35*(10*fields+pasture)+9)//10,
+                worked=crops+grazed, grade_limit=limit(game,key),
+                peak=peak,peak_population=support(peak,town),
+                yield_per_km2=round(crop*per_unit,3), pastoral_yield=round(stock*per_unit,3))

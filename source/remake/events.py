@@ -107,7 +107,7 @@ DETAILS = {
     **FACILITY_DETAILS,
     **CITY_DEVELOPMENT_DETAILS,
     'prevention_improved': FACILITY_DETAILS['prevention_improved'] | {'cost_factor'},
-    'city_developed': CITY_DEVELOPMENT_DETAILS['city_developed'] | {'cost_factor'},
+    'city_developed': CITY_DEVELOPMENT_DETAILS['city_developed'] | {'cost_factor','area_gain'},
     'battle_supply_exhausted': BATTLE_SUPPLY_DETAILS,
     'equipment_acquired':EQUIPMENT_DETAILS,
     'domestic_report': {'gold','grain','reserves','morale','cities','reason'},
@@ -207,8 +207,8 @@ def _validate_facility_event(row, cities):
                      and min(scholarship.CAP, d['before']+scholarship.gain(low)) <= d['after']
                      <= min(scholarship.CAP, d['before']+scholarship.gain(high)))
     elif kind in ('officer_treated','officer_studied'):
-        valid=(number('before',0 if kind=='officer_treated' else 1,99 if kind=='officer_treated' else 79)
-            and number('after',1,99 if kind=='officer_treated' else 89)
+        valid=(number('before',0 if kind=='officer_treated' else 1,100 if kind=='officer_treated' else 79)
+            and number('after',1,100 if kind=='officer_treated' else 89)
             and d['after']>d['before'] and d['gold']>0)
         if kind=='officer_studied':
             valid=valid and number('bonus',1,88) and 5<=d['after']-d['before']<=12
@@ -236,10 +236,10 @@ def _validate_facility_event(row, cities):
         valid=(d['slot'] in ('weapon','armor') and number('item',0,maximum)
             and number('previous',0,maximum) and d['item']!=d['previous'] and d['gold']>0)
     else:
-        valid=all(number(key,0,99) for key in ('preparedness_before','preparedness_after'))
+        valid=all(number(key,0,100) for key in ('preparedness_before','preparedness_after'))
         valid=valid and all(number(key,0,50) for key in ('damage_before','damage_after'))
         if kind=='prevention_improved':
-            valid=(valid and number('gain',0,99) and number('repair',0,50)
+            valid=(valid and number('gain',0,100) and number('repair',0,50)
                 and (disaster_costs.valid_fee(d, disaster_costs.PREVENTION) if 'cost_factor' in d else 1<=d['gold']<=100)
                 and d['preparedness_after']-d['preparedness_before']==d['gain']
                 and d['damage_before']-d['damage_after']==d['repair'])
@@ -248,7 +248,7 @@ def _validate_facility_event(row, cities):
                 and number('grain',0,100000000) and number('reserves',0,100000000)
                 and d['preparedness_after']<=d['preparedness_before'] and d['damage_after']>=d['damage_before']
                 and (d['gold']==0 if d['disaster']=='drought' else d['reserves']==0)
-                and (d['preparedness_before']!=99 or not any(d[k] for k in ('gold','grain','reserves','rate'))))
+                and (d['preparedness_before']!=100 or not any(d[k] for k in ('gold','grain','reserves','rate'))))
     if not valid:
         raise ValueError('Facility event receipt')
 
@@ -257,6 +257,11 @@ def _validate_city_development_event(row, state=None):
     d, kind = row['details'], row['kind']
     fields = CITY_DEVELOPMENT_DETAILS[kind]
     scaled = kind == 'city_developed' and 'gain_scale' in d
+    if scaled and 'area_gain' in d:
+        fields = fields | {'area_gain'}
+        if (not state or not state.extension.get('farmland') or d.get('development') != 'land'
+                or type(d['area_gain']) is not int or not 0 < d['area_gain'] <= 1000000):
+            raise ValueError('Invalid field expansion')
     if scaled and 'cost_factor' in d:
         fields = fields | {'cost_factor'}
     if kind == 'city_developed' and not scaled:
@@ -279,10 +284,10 @@ def _validate_city_development_event(row, state=None):
         if valid:
             unit = POPULATION_UNIT if population else 1
             valid=((not population or (valid_population(d['before'],state) and valid_population(d['after'],state)
-                                        and (d['gain'] % unit == 0 or d['after'] == cap)))
+                                        and (d['gain'] % unit == 0 or d['after'] in (1_999_999, cap))))
                 and (not scaled or (not population and number('gain_scale',10,10) and d['gain'] <= 5))
                 and d['governance_after']==min(100,d['governance_before']+1+(d['gain']//unit >= (4 if scaled else 31)))
-                and (d['gain']>0 or d['governance_after']>d['governance_before']))
+                and (d['gain']>0 or 'area_gain' in d or d['governance_after']>d['governance_before']))
     else:
         loss_fields={'population':{'population_loss'},'resources':{'gold_loss','grain_loss'},
             'development':{'land_loss','industry_loss'}}
@@ -335,7 +340,7 @@ def _validate_treasury_event(row):
                 or d['loyalty_after']-d['loyalty_before'] != d['gain']):
             raise ValueError('Reward event receipt')
     elif kind == 'treasure_sold':
-        if row['person_ids'] != [d['actor']] or not number('amount',1,99) or d['gold'] != d['amount']*100:
+        if row['person_ids'] != [d['actor']] or not number('amount',1,100) or d['gold'] != d['amount']*100:
             raise ValueError('Treasure sale receipt')
     elif (row['person_ids'] != [d['actor']] or not number('chance',15,80)
             or type(d['amount']) is not int or d['amount'] != (1 if kind=='treasure_found' else 0)
@@ -411,7 +416,7 @@ def _validate_staff_event(row, city_count):
         if (not isinstance(counts, dict) or set(counts) != {'staff', 'total_unpaid', 'cities'}
                 or type(counts['staff']) is not int or counts['staff'] < 1
                 or type(counts['cities']) is not int or not 1 <= counts['cities'] <= city_count
-                or not counts['cities'] <= counts['staff'] <= counts['cities'] * 99
+                or not counts['cities'] <= counts['staff'] <= counts['cities'] * 100
                 or type(counts['total_unpaid']) is not int or not 0 <= counts['total_unpaid'] <= counts['staff']):
             raise ValueError('Civil staff event counts')
     if row['kind'] != 'staff_salary':
@@ -679,7 +684,7 @@ def validate(campaign, state):
         for key, allowed in [('person_ids', {*campaign.catalog.definitions, *state.extension.get('civil_staff', {}).get('people', {})}), ('city_ids', campaign.catalog.map_cities),
                              ('factions', {*campaign.catalog.factions, 'neutral'})]:
             values = row[key]
-            limit = len(allowed) if harvest and key == 'city_ids' else 99
+            limit = len(allowed) if harvest and key == 'city_ids' else 100
             if not isinstance(values, list) or len(values) > limit or any(not isinstance(v, str) or v not in allowed for v in values) or len(set(values)) != len(values):
                 raise ValueError('Campaign event references')
         if row['audience'] not in {'player', 'world'} or not isinstance(row['details'], dict) or not set(row['details']) <= DETAILS[row['kind']]:
@@ -697,7 +702,7 @@ def validate(campaign, state):
             if isinstance(value, str):
                 return len(value) <= 500
             if isinstance(value, list):
-                limit = len(campaign.catalog.map_cities) if harvest else 99
+                limit = len(campaign.catalog.map_cities) if harvest else 100
                 return len(value) <= limit and all(value_ok(v, depth+1) for v in value)
             if isinstance(value, dict):
                 # Only aftershock loss rows carry two additional integer fields.
@@ -823,7 +828,7 @@ def validate(campaign, state):
             weighted = logistics_rules.version(state)==logistics_rules.CURRENT
             if (set(row['details']) != (TRANSPORT_DETAILS | {'grain_receipt'} if weighted else TRANSPORT_DETAILS)
                     or type(row['details']['treasure']) is not int
-                    or not 0 <= row['details']['treasure'] <= 99
+                    or not 0 <= row['details']['treasure'] <= 100
                     or weighted and not logistics.valid_grain_receipt(row['details']['grain_receipt'])):
                 raise ValueError('Transport treasure receipt')
         if row['kind']=='city_upgraded':

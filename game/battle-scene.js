@@ -984,7 +984,7 @@
    hud(state,scene);
   }
   function bar(id,health,x,y){
-   const max=view.game.officers[String(id)]?.profile.health_max||99;rectangle(x,y,80,7,'#ffffff');rectangle(x,y,Math.round(80*health/max),7,'#9c3c00');outline(x,y,80,7);
+   const max=view.game.officers[String(id)]?.profile.health_max||100;rectangle(x,y,80,7,'#ffffff');rectangle(x,y,Math.round(80*health/max),7,'#9c3c00');outline(x,y,80,7);
    for(let j=4;j<80;j+=4)rectangle(x+j,y,1,7,INK);
   }
   function duelProfile(id){

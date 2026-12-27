@@ -10,7 +10,7 @@ from contextvars import ContextVar
 from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
-from . import seismic_field
+from . import seismic_field, terrain_march
 from .restore_routes import departure_quote
 from . import public_granary
 from . import ai_core, logistics, road_disasters, route_network, transport_infrastructure
@@ -150,13 +150,15 @@ class TravelCampaign:
                     grain_per_officer=5*len(legs),modes=sorted({row['mode'] for row in legs}))
 
     def _travel_path(self, state, source, target, owner, mode='fastest', *, adjacent=False,
-                     officers=(),cargo=0,reserves=0):
+                     officers=(),cargo=0,reserves=0,army=True,stores=None):
         from .transfer_supply import MINIMUM_GRAIN, minimum_grain
+        train = terrain_march.extra_train(state, officers, stores) if army and adjacent else 0
+        profile = terrain_march.column(state, officers, train, reserves) if army else None
         if mode==MINIMUM_GRAIN:
             return minimum_grain(self,state,source,target,owner,officers,adjacent=adjacent,
-                                 cargo=cargo,reserves=reserves)
+                                 cargo=cargo,reserves=reserves,profile=profile)
         from .march_core import enabled, invoke, state_input
-        if enabled() and not winter_weather.movement(state):
+        if enabled() and profile is None and not winter_weather.movement(state):
             if mode not in self._travel_modes():
                 raise GameError('请选择有效的行军路线。')
             permitted = historical_campaigns.transit_owners(state, owner)
@@ -164,9 +166,9 @@ class TravelCampaign:
             return invoke('path', data=self.catalog.data, **state_input(state, owner, denied=denied, permitted=permitted),
                           source=source, target=target, owner=owner, mode=mode,
                           adjacent=adjacent)
-        return self._python_travel_path(state, source, target, owner, mode, adjacent=adjacent)
+        return self._python_travel_path(state, source, target, owner, mode, adjacent=adjacent, profile=profile)
 
-    def _python_route_graph(self, state, *, scoped=None, batch_supply=False, denied=frozenset()):
+    def _python_route_graph(self, state, *, scoped=None, batch_supply=False, denied=frozenset(), profile=None):
         from .route_hazards import evaluate_leg, route_allowed
         routes = self._known_routes(state)
         winter = winter_weather.movement(state)
@@ -209,7 +211,7 @@ class TravelCampaign:
         shared = batch.setdefault('base_legs', {}) if batch is not None else None
 
         def prepared(raw, origin, destination):
-            edge = raw['id'], origin, destination
+            edge = raw['id'], origin, destination, profile
             if edge not in directions:
                 data = self.catalog.data
                 if dated is not None:
@@ -224,6 +226,8 @@ class TravelCampaign:
                                if route_allowed(data, raw, origin, destination) else None)
                         if shared is not None:
                             shared[key] = raw, leg
+                if profile is not None:
+                    leg = terrain_march.price(data, raw, leg, state.month, profile)
                 duration = (winter_travel.time_rank(self, state, leg) if winter else leg['days']) if leg else None
                 directions[edge] = leg, duration
             return directions[edge]
@@ -243,7 +247,7 @@ class TravelCampaign:
             adjoining[mode] = neighbors
         return adjoining[mode]
 
-    def _python_travel_path(self, state, source, target, owner, mode='fastest', *, adjacent=False):
+    def _python_travel_path(self, state, source, target, owner, mode='fastest', *, adjacent=False, profile=None):
         if mode not in self._travel_modes():
             raise GameError('请选择有效的行军路线。')
         if source == target or source not in state.cities or target not in state.cities:
@@ -257,7 +261,7 @@ class TravelCampaign:
         direct_water = adjacent and mode in ('river', 'sea')
         denied = (frozenset() if direct or direct_water
                   else route_network.denied(self, state, owner, attacks=adjacent))
-        graph = self._python_route_graph(state, denied=denied)
+        graph = self._python_route_graph(state, denied=denied, profile=profile)
         if direct or mode in ('river','sea','special','explore'):
             routes, adjoining, prepared = graph
             # A phase's dated adjacency is already shared with fastest-path
@@ -579,7 +583,7 @@ class TravelCampaign:
         elif self._city_occupancy(state,target)+len(ids)>self.catalog.rules.city_officer_capacity:
             raise GameError('目的城武将容量不足。')
         quote = self._travel_path(state,source.id,target.id,source.owner,mode,
-                                  adjacent=kind=='attack',officers=ids)
+                                  adjacent=kind=='attack',officers=ids,stores=battle_grain)
         if not quote:
             if mode=='minimum_grain':
                 raise GameError('找不到可由沿途兵糧支應的節糧路線。')
@@ -647,12 +651,12 @@ class TravelCampaign:
         owner=row['owner']
         if land_engine is None:
             quote=_safe_path(self,state,here,destination,owner,'land',
-                             dict(allow_sea=False,allow_special=False))
+                             dict(allow_sea=False,allow_special=False),army=True,officers=row.get('officers',()))
         else:
-            quote=land_engine._travel_path(state,here,destination,owner,'land')
+            quote=land_engine._travel_path(state,here,destination,owner,'land',officers=row.get('officers',()))
         if quote is not None:
             return quote
-        quote=self._travel_path(state,here,destination,owner,'fastest')
+        quote=self._travel_path(state,here,destination,owner,'fastest',officers=row.get('officers',()))
         if quote is not None:
             return quote
         # A failed exploration still knows the water physically sailed.
@@ -746,7 +750,7 @@ class TravelCampaign:
 
     def _queue_runan_refuge(self, state, battle, members, grain, credit):
         origin, home = runan_campaign.RUNAN, runan_campaign.REFUGE_CITY
-        quote = runan_campaign.refuge_route(self, state, 'shu')
+        quote = runan_campaign.refuge_route(self, state, 'shu', members)
         if quote is None:
             raise GameError('汝南撤離路線已中斷。')
         self._field_return(state, origin, home, 'shu', members, quote, grain, credit, battle_id=battle['id'])
@@ -795,7 +799,7 @@ class TravelCampaign:
         for key,ids in sorted(homes.items()):
             def route(destination):
                 return _safe_path(self,state,origin,destination,owner,'fastest',
-                                  dict(allow_sea=True,allow_special=False))
+                                  dict(allow_sea=True,allow_special=False),army=True,officers=ids)
             recalled = detachment is not None and any(i in detachment for i in ids)
             quote = None if recalled else route(key)
             if recalled:
@@ -1138,7 +1142,7 @@ class TravelCampaign:
         if state is not None and state.player != observer.SEAT:
             permitted = historical_campaigns.transit_owners(state, state.player)
             denied = route_network.denied(self, state, state.player, attacks=True, permitted=permitted)
-        rust_enabled = enabled() and not winter_weather.movement(state)
+        rust_enabled = enabled() and not winter_weather.movement(state) and not (state and state.extension.get(terrain_march.FIELD))
         if rust_enabled:
             # Reuse metadata construction without a second route search.
             result = self._python_travel_view(None)
@@ -1176,7 +1180,7 @@ class TravelCampaign:
             return result
         if denied is None:
             denied = route_network.denied(self, state, state.player, attacks=True)
-        graph = self._python_route_graph(state, denied=denied)
+        graph = self._python_route_graph(state, denied=denied, profile=terrain_march.column(state, ()))
         routes, _, prepared = graph
         adjacency = {key: [] for key in state.cities}
         duration = {}
@@ -1259,6 +1263,7 @@ class TravelCampaign:
                 if old['mode']=='land' and raw['mode']!='land':
                     raise ValueError('March history land route uses water')
                 expected=evaluate_leg(self.catalog.data,raw,a,b,old['departure_month'])
+                expected=terrain_march.restored(state,self.catalog.data,raw,expected,leg,old['departure_month'])
                 if departure_quote(expected, leg)!=leg:raise ValueError('March history weather')
                 legs.append(leg)
             if old['mode'] in ('river','sea') and (len(legs)!=1 or legs[0]['mode']!=old['mode']):
@@ -1451,6 +1456,7 @@ class TravelCampaign:
                 if row['mode']=='land' and raw['mode']!='land':
                     raise ValueError('land march uses water')
                 expected = evaluate_leg(self.catalog.data,raw,a,b,row['departure_month'])
+                expected=terrain_march.restored(state,self.catalog.data,raw,expected,leg,row['departure_month'])
                 if leg != departure_quote(expected, leg):
                     raise ValueError('altered departure weather or route')
                 sailed={r['id'] for h in row['history'] for r in h['quote']['routes']}

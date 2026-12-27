@@ -121,7 +121,7 @@ def _cargo_change(row, kind, new_cargo, day, reference=None):
     """Every cargo mutation is replayable, including weather/food interleaving."""
     if kind not in (_CARGO_KINDS | {'quake','route_loss', _WAYPOINT_UNLOAD}) or set(new_cargo) != _CARGO_FIELDS:
         raise ValueError('Logistics cargo operation')
-    if any(not _int(n,0,99 if key=='treasure' else LIMIT) for key,n in new_cargo.items()):
+    if any(not _int(n,0,100 if key=='treasure' else LIMIT) for key,n in new_cargo.items()):
         raise ValueError('Logistics cargo operation bounds')
     before = deepcopy(row['cargo'])
     if before == new_cargo and kind != 'route_loss':
@@ -296,7 +296,7 @@ def _validate_policy(game, state, policy):
             or policy['target_city'] not in game.catalog.map_cities):
         raise ValueError('Logistics destination')
     for key in ('reserve_officers', 'target_officers', 'max_officers'):
-        if not _int(policy[key], 1 if key == 'max_officers' else 0, 99):
+        if not _int(policy[key], 1 if key == 'max_officers' else 0, 100):
             raise ValueError('Logistics officer threshold')
     for key in set(DEFAULT_POLICY) - {'enabled', 'allow_sea', 'allow_special', 'target_city',
                                       'reserve_officers', 'target_officers', 'max_officers'}:
@@ -478,8 +478,8 @@ def _safe_engine(game, policy):
     return engine
 
 
-def _safe_path(game, state, source, target, owner, mode, policy, **load):
-    return _safe_engine(game,policy)._travel_path(state,source,target,owner,mode,**load)
+def _safe_path(game, state, source, target, owner, mode, policy, *, army=False, **load):
+    return _safe_engine(game,policy)._travel_path(state,source,target,owner,mode,army=army,**load)
 
 
 def _supply_routes(game, state, owner, pairs, policy, *, prepared_directions=None):
@@ -987,7 +987,7 @@ def treasure_transport(game, state, city_id, *, quote_cache=None):
             if context not in engines: engines[context] = _safe_engine(game,policy)
             engine = engines[context]
             detours = {f'{source.id}:{target.id}:{mode}':
-                engine._travel_path(state,source.id,target.id,source.owner,mode)
+                engine._travel_path(state,source.id,target.id,source.owner,mode,army=False)
                 for mode in ('land','fastest')}
             selected = _safe_quote(game,state,source,target,policy,quotes=detours)
         if reason is None and selected is None: reason = 'no_route'
@@ -1008,7 +1008,7 @@ def treasure_transport(game, state, city_id, *, quote_cache=None):
                 elif physical is not None and cost>physical: reason = 'route_capacity'
         result['targets'].append(dict(target=target.id, officers=list(ids),
             days=winter_travel.quote_days(game,state,quote) if quote else None,modes=list(quote['modes']) if quote else [],
-            route_mode=mode, cost_grain=cost, max_treasure=min(99, available),
+            route_mode=mode, cost_grain=cost, max_treasure=min(100, available),
             target_treasure=_treasure_count(state, target.id),
             can_dispatch=reason is None, blocked_reason=reason))
     return result
@@ -1132,7 +1132,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
     absent = game._march_ids(state)
     eligible = set(_eligible(game,state,source,absent=absent,compound_actor=compound_actor,
                              capacity_checks=transshipment_quote is not None))
-    if (not isinstance(ids, list) or not ids or len(ids) > 99
+    if (not isinstance(ids, list) or not ids or len(ids) > 100
             or any(type(i) not in (int, str) for i in ids) or len(ids) != len(set(ids))
             or any(i not in eligible for i in ids)):
         raise GameError('请选择本城未出征且未担任内政官的押运武将。')
@@ -1141,7 +1141,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
     except (ValueError, TypeError) as error:
         raise GameError('请选择本城未出征且未担任内政官的押运武将。') from error
     if (not isinstance(cargo, dict) or set(cargo) not in (_CITY_FIELDS,_CARGO_FIELDS)
-            or any(not _int(value, 0, 99 if key=='treasure' else LIMIT) for key,value in cargo.items())):
+            or any(not _int(value, 0, 100 if key=='treasure' else LIMIT) for key,value in cargo.items())):
         raise GameError('运输物资数量无效。')
     cargo = dict(cargo,treasure=cargo.get('treasure',0))
     if (army is not None or rescue is not None) and (cargo['gold'] or cargo['reserves'] or cargo['treasure'] or not cargo['grain']):
@@ -1686,7 +1686,7 @@ def transfer_party(game, state, source, target, policy, slots):
     if selected is None:
         return None, [], 'no_safe_route'
     mode, _ = selected
-    quote = game._travel_path(state, source.id, target.id, source.owner, mode)
+    quote = game._travel_path(state, source.id, target.id, source.owner, mode, army=False)
     if quote is None or _dangerous(quote, policy):
         return None, [], 'no_safe_route'
     chosen = []
@@ -1786,7 +1786,7 @@ def _receiving_blocker(game, state, row, target, *, returning):
     if (row['cargo']['grain'] + remaining > public_granary.room(game, state, target)
             or any(getattr(target, field) + row['cargo'][field] > LIMIT for field in _CITY_FIELDS if field != 'grain')):
         return 'resource_full'
-    if row['cargo']['treasure'] and _treasure_count(state,target.id)+row['cargo']['treasure']>99:
+    if row['cargo']['treasure'] and _treasure_count(state,target.id)+row['cargo']['treasure']>100:
         return 'resource_full'
     return None
 
@@ -2328,7 +2328,7 @@ def _process_arrivals(game, state):
                 transport_emergency.withdraw(game,state,row,target.id,blocker,review=review)
                 continue
             if (row['status']=='waiting' and row['reason']=='resource_full' and row['cargo']['treasure']
-                    and _treasure_count(state,target.id)+row['cargo']['treasure']>99):
+                    and _treasure_count(state,target.id)+row['cargo']['treasure']>100):
                 _return(game,state,row,'resource_full')
                 continue
             row.update(status='returning' if row['status']=='returning' else 'waiting', reason=blocker)
@@ -2439,7 +2439,7 @@ def _validate_cargo(row,state,game):
                 or entry['kind'] not in kinds or not _int(entry['day'],0,(state.turn-1)*10)
                 or entry['day']<previous_tick or entry['before']!=cargo
                 or not isinstance(entry['after'],dict) or set(entry['after'])!=_CARGO_FIELDS
-                or any(not _int(n,0,99 if key=='treasure' else LIMIT) for key,n in entry['after'].items())):
+                or any(not _int(n,0,100 if key=='treasure' else LIMIT) for key,n in entry['after'].items())):
             raise ValueError('Logistics cargo operation chain')
         previous_tick=entry['day'];after=entry['after'];reference=entry['reference'];kind=entry['kind']
         if not isinstance(reference,dict):raise ValueError('Logistics cargo operation reference')
@@ -2640,7 +2640,7 @@ def validate(game, state):
         for field in ('cargo', 'initial_cargo','delivered'):
             value = row[field]
             if (not isinstance(value, dict) or set(value) != _CARGO_FIELDS
-                    or any(not _int(n,0,99 if key=='treasure' else LIMIT) for key,n in value.items())):
+                    or any(not _int(n,0,100 if key=='treasure' else LIMIT) for key,n in value.items())):
                 raise ValueError('Logistics cargo bounds')
         if (type(row['delivery_done'])is not bool or row['target_march'] is not None
                 and not _int(row['target_march'],1,state.extension['travel']['counter'])
@@ -2653,7 +2653,7 @@ def validate(game, state):
             raise ValueError('Logistics army supply cargo')
         for field in ('officers', 'original_officers'):
             ids = row[field]
-            if (not isinstance(ids, list) or len(ids) > 99 or any(type(i) not in (int, str) for i in ids)
+            if (not isinstance(ids, list) or len(ids) > 100 or any(type(i) not in (int, str) for i in ids)
                     or len(ids) != len(set(ids)) or any(i not in state.officers for i in ids)):
                 raise ValueError('Logistics officer references')
         if not row['original_officers'] or not set(row['officers']) <= set(row['original_officers']) or people.intersection(row['officers']):
@@ -2824,5 +2824,5 @@ def validate(game, state):
                     and (row['details']['reason'] != 'empty_closed' or row['kind'] != 'transport_returned'
                          or any(row['details'][key] for key in (*_CARGO_FIELDS, 'lost'))))
                 or any(not _int(row['details'][field], 0, LIMIT) for field in ('gold', 'grain', 'reserves', 'lost'))
-                or not _int(row['details']['treasure'],0,99)):
+                or not _int(row['details']['treasure'],0,100)):
             raise ValueError('Logistics report')

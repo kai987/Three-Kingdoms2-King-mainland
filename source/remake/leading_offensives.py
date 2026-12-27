@@ -147,6 +147,10 @@ class OffensiveTurn:
                 continue
 
             for group in self.columns(ids, strongest, quote, required, conserve=conserve):
+                if state.extension.get('terrain_march'):
+                    quote = ai.quote(city,target,mode,adjacent=True,officers=group)
+                    if not ai.safe(quote,group):
+                        continue
                 soldiers = ai.survivors(quote, group)
                 if soldiers < required:
                     if not conserve:

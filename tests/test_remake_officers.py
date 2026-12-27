@@ -45,14 +45,14 @@ class ModernRosterTests(unittest.TestCase):
             transfer_officers(source, destination, [255, 999])
         self.assertEqual((source, destination), before)
 
-    def test_transfer_98_to99_and_valid_id255(self):
+    def test_transfer_99_to100_and_valid_id255(self):
         source = CityRoster('changan', [255, 999])
-        target = CityRoster('luoyang', list(range(98)))
+        target = CityRoster('luoyang', list(range(99)))
         self.assertEqual(transfer_officers(source, target, [255]), (255,))
         self.assertEqual(source.officer_ids, [999])
-        self.assertEqual(len(target.officer_ids), 99)
+        self.assertEqual(len(target.officer_ids), 100)
         self.assertEqual(target.officer_ids[-1], 255)
-        self.assertEqual(len(set(source.officer_ids + target.officer_ids)), 100)
+        self.assertEqual(len(set(source.officer_ids + target.officer_ids)), 101)
         with self.assertRaises(CapacityError):
             transfer_officers(source, target, [999])
 
@@ -70,7 +70,7 @@ class ModernRosterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 CityRoster('a', values)
         with self.assertRaises(CapacityError):
-            CityRoster('a', list(range(100)))
+            CityRoster('a', list(range(101)))
 
     def test_all_1000_library_ids_remain_distinct(self):
         rules = GameRules()
@@ -234,7 +234,7 @@ class InitializationTests(unittest.TestCase):
             shutil.copytree(ROOT / 'source/remake', Path(directory) / 'remake',
                             ignore=shutil.ignore_patterns('__pycache__'))
             code = ('from remake.officers import *; '
-                    'assert GameRules().city_officer_capacity==99; '
+                    'assert GameRules().city_officer_capacity==100; '
                     'assert GameRules().officer_id(999)==999; '
                     'assert year_state(PersonDefinition("a","a",190,217,225),217)==YearState.AVAILABLE')
             subprocess.run([sys.executable, '-c', code], cwd=directory, check=True,

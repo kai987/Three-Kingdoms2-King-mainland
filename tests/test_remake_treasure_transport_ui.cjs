@@ -32,7 +32,7 @@ const get=id=>nodes.get('#'+id),refresh=()=>listeners.get('game-language-change'
 (async()=>{
  const original=JSON.stringify(view);
  assert(ui.open('home','logistics'));assert(shown.body.includes('運送寶'));
- assert(shown.body.includes('內河 9日'));assert(shown.body.includes('本城的寶 7/99'));
+ assert(shown.body.includes('內河 9日'));assert(shown.body.includes('本城的寶 7/100'));
  assert.equal(get('treasure-transport-amount').value,'0');assert(get('dispatch-treasure').disabled);
  for(const [input,expected]of [['999999',7],['-2',0],['2.9',2],['NaN',0]]){
   get('treasure-transport-amount').value=input;get('treasure-transport-amount').oninput();

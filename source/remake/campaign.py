@@ -217,6 +217,8 @@ class Catalog:
         from . import canals
         canals.configure(self.data)
         r = self.data['rules']
+        if r['city_officer_capacity'] == 99:
+            r['city_officer_capacity'] = 100
         self.rules = GameRules(r['city_officer_capacity'], r['battle_officers_per_side'], r['runtime_capacity'])
         self.index_people()
         self.index_geography()
@@ -727,11 +729,20 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise GameError('操作参数无效。')
                     candidate = self._new(payload.get('faction'), payload.get('seed'),
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+                    for flag in ('terrain_march','farmland'):
+                        if flag in payload:
+                            if payload[flag] is not True:
+                                raise GameError('操作参数无效。')
+                            candidate.extension[flag] = True
                     if 'households' in payload:
                         from . import households
                         if payload['households'] is not True:
                             raise GameError('操作参数无效。')
                         households.configure(self,candidate)
+                    if 'farmland' in payload:
+                        city_development.synchronize(self,candidate)
+                        if agriculture.FIELD not in payload:
+                            agriculture.configure(self, candidate, agriculture.GIS)
                     if agriculture.FIELD in payload:
                         agriculture.configure(self, candidate, payload[agriculture.FIELD])
                     if 'cattle_freight' in payload:
@@ -1002,7 +1013,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             command_books.require_allocation(state, city, identity)
         if confirmed_batch:
             allocations = payload['allocations']
-            if (not isinstance(allocations, list) or not 1 <= len(allocations) <= 99
+            if (not isinstance(allocations, list) or not 1 <= len(allocations) <= 100
                     or 'officer' in payload or 'troops' in payload
                     or any(not isinstance(row, dict) or set(row) != {'officer', 'troops'}
                            for row in allocations)):
@@ -1440,9 +1451,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     officers[ident] = RuntimeOfficer(**row)
                 raw['officers'] = officers
                 cities = {}
+                current_rules = asdict(self.catalog.rules)
+                previous_rules = dict(current_rules, city_officer_capacity=99) if current_rules['city_officer_capacity']==100 else current_rules
                 for key, row in raw['cities'].items():
                     roster = row['roster']
-                    if row['id'] != key or roster['city_id'] != key or roster['rules'] != asdict(self.catalog.rules):
+                    if row['id'] != key or roster['city_id'] != key or roster['rules'] not in (current_rules, previous_rules):
                         raise ValueError('city identity/rules')
                     row['roster'] = CityRoster(key, roster['officer_ids'], self.catalog.rules)
                     cities[key] = City(**row)

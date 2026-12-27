@@ -127,8 +127,12 @@ def month(game,state,pool,routes):
         buyer = state.cities[target]
         fee = price(key,target)
         field = 'land' if product(key) in ('tools','horses','salt','tea') else 'industry'
+        cap = city_development.LIMITS[field]
+        if field == 'land' and 'cropland' in metrics[target]:
+            from . import farmland
+            cap = farmland.limit(game, target)
         amount = min(row['stock'],row['level'],max(0,buyer.gold-500)//fee,
-                     city_development.LIMITS[field]-metrics[target][field],
+                     cap-metrics[target][field],
                      (100000000-source.gold)//fee)
         if amount<=0:
             report(state,pool,source.owner,key,'deferred')

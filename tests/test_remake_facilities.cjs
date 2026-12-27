@@ -12,9 +12,9 @@ commandBookFixture.attach(base);
 const original=JSON.stringify(base);
 assert.deepEqual(facilities.sortActors([2,3,1,'clerk-000001',3,'<bad>'],base),[1,3,'clerk-000001',2]);
 assert(facilities.attributes(base,1).startsWith('兵300'));assert(facilities.attributes(base,1).includes('忠--'));
-assert(facilities.summary(base,'home').includes('防災 25/99'));assert(facilities.summary(base,'home').includes('data-locale-only="ja"'));assert.equal(facilities.summary(base,'missing'),'');
+assert(facilities.summary(base,'home').includes('防災 25/100'));assert(facilities.summary(base,'home').includes('data-locale-only="ja"'));assert.equal(facilities.summary(base,'missing'),'');
 assert.deepEqual(facilities.normalizePolicy(),policy);
-assert.deepEqual(facilities.normalizePolicy({enabled:true,gold_budget:1e10,gold_floor:-5,grain_floor:5000,grain_target:10,target_preparedness:999,heal_below:999,auto_prevent:false,unknown:1}),{...policy,enabled:true,gold_budget:1000000,gold_floor:0,grain_floor:5000,grain_target:5000,target_preparedness:99,heal_below:99,auto_prevent:false});
+assert.deepEqual(facilities.normalizePolicy({enabled:true,gold_budget:1e10,gold_floor:-5,grain_floor:5000,grain_target:10,target_preparedness:999,heal_below:999,auto_prevent:false,unknown:1}),{...policy,enabled:true,gold_budget:1000000,gold_floor:0,grain_floor:5000,grain_target:5000,target_preparedness:100,heal_below:100,auto_prevent:false});
 assert.equal(facilities.range(17,17),'17');assert.equal(facilities.range(14,17),'14–17');assert.equal(facilities.range('<x>',17),'—');
 for(const id of ['01','clerk-1','clerk-000000','-1','65535','<script>'])assert.equal(facilities.ref(id),null);
 assert.equal(JSON.stringify(base),original);
@@ -117,7 +117,7 @@ const reset=()=>{view=clone(base);i18n.locale='zh-Hant';busy=preview=false;nextR
  await el('facility-develop').onclick();assert.equal(submitted.length,0);
  view.game.cities.home.grain=4000;ui.refresh();assert(!el('facility-develop').disabled);
  await el('facility-develop').onclick();assert.deepEqual(submitted.at(-1),{kind:'develop_town',payload:{city:'home',actor:1}});
- reset();civic('policy');input('facility-policy-gold_budget',1e10);input('facility-policy-gold_floor',-10);input('facility-policy-grain_floor',5000);input('facility-policy-grain_target',1);input('facility-policy-target_preparedness',999);input('facility-policy-heal_below',999);el('facility-policy-enabled').checked=true;el('facility-policy-enabled').onchange();await el('facility-save-policy').onclick();assert.deepEqual(submitted.at(-1),{kind:'set_facility_policy',payload:{faction:'shu',policy:{...policy,enabled:true,gold_budget:1000000,gold_floor:0,grain_floor:5000,grain_target:5000,target_preparedness:99,heal_below:99}}});
+ reset();civic('policy');input('facility-policy-gold_budget',1e10);input('facility-policy-gold_floor',-10);input('facility-policy-grain_floor',5000);input('facility-policy-grain_target',1);input('facility-policy-target_preparedness',999);input('facility-policy-heal_below',999);el('facility-policy-enabled').checked=true;el('facility-policy-enabled').onchange();await el('facility-save-policy').onclick();assert.deepEqual(submitted.at(-1),{kind:'set_facility_policy',payload:{faction:'shu',policy:{...policy,enabled:true,gold_budget:1000000,gold_floor:0,grain_floor:5000,grain_target:5000,target_preparedness:100,heal_below:100}}});
  for(const flag of ['busy','preview','phase','owner','quoteowner','actors','funds']){
   reset();const treat=el('facility-treat').onclick;civic('prevention');const prevent=el('facility-prevent').onclick;civic('development');const develop=el('facility-develop').onclick;
   if(flag==='busy')busy=true;if(flag==='preview')preview=true;if(flag==='phase')view.game.phase='ai';if(flag==='owner')view.game.cities.home.owner='wei';if(flag==='quoteowner')view.catalog.facilities.cities.home.owner='wei';if(flag==='actors')view.catalog.facilities.cities.home.eligible_actors=[];if(flag==='funds')view.game.cities.home.gold=0;

@@ -89,8 +89,9 @@ def plan(game,state,council):
             if stock(r,'horses') and r['arms'].get('horses',0)<2 and (stock(r,'horses')>1 or not rank):
                 ind.issue(state,city,p,r,'horses',1)
                 continue
-            if stock(r,'tools') and metrics[key]['land']<999:
-                ind.issue(state,city,p,r,'tools',1)
+            from . import farmland
+            if stock(r,'tools') and metrics[key]['land']<(farmland.limit(game,key) if 'cropland' in metrics[key] else 999):
+                ind.issue(state,city,p,r,'tools',1,game=game)
                 continue
             if rank and not r['brood'] and not r['mature']:
                 ind.ranch(state,city,p,r,'breed',rank,indexed)

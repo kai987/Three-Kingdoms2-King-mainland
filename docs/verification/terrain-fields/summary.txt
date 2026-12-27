@@ -1,0 +1,12 @@
+matched 60/60, unmatched 0, control pairs without cross-effects 60/60
+variants 563 multiple classes 559 bands 29389
+metres by terrain {'desert': 2397858, 'farm': 16323951, 'forest': 18451737, 'gobi': 8095251, 'gorge': 3806055, 'hill': 16490849, 'mountain': 15336897, 'plain': 51791355, 'steppe': 7779047, 'wetland': 130600}
+series cities roads directions days grain residents below_self_sufficiency developed_km2 available_km2
+base 10850 22220 44382 550332 21083812 302406814 6 0 0
+fields-initial 10850 22220 44382 550332 32820886 302406814 67 5198625 42992376
+fields-crop-only 10850 22220 44382 550332 21170129 302406814 205 5198625 42992376
+march 10850 22220 44382 574977 21083812 302406814 6 0 0
+fields 10850 22220 44382 550332 21273098 302406814 211 7032396 68644578
+combined 10850 22220 44382 574977 21273098 302406814 211 7032396 68644578
+turns 24 meal calls 24
+districts {'農業': 192, '農牧': 33, '牧業': 12}

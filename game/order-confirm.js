@@ -36,6 +36,10 @@
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='develop_land'){
+   const grazing=view.catalog?.city_development?.cities?.[id]?.grazing;
+   if(grazing)action=grazing===100?choose(locale,'開闢牧地','牧草地の整備'):choose(locale,'開發農牧地','農牧地の整備');
+  }
   if(kind==='strategy'&&payload.action==='industry'){
    const q=payload.bid;
    const site=payload.op==='develop_site'&&view.catalog?.mineral_sites?.find(m=>m.id===payload.site&&m.city===id);

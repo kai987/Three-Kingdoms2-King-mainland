@@ -34,7 +34,7 @@
  const marketBands=Object.freeze({severe:['嚴重短缺','深刻な不足'],tight:['緊缺','不足'],lean:['偏緊','やや不足'],normal:['正常','標準'],ample:['充裕','潤沢'],surplus:['大量富餘','大幅な余剰']});
  const marketBand=(band,locale)=>choose(locale,...(marketBands[band]||['—','—']));
  const defaults=Object.freeze({enabled:false,gold_budget:200,gold_floor:100,grain_floor:200,grain_target:2000,target_preparedness:70,heal_below:60,auto_prevent:true,auto_treat:true,auto_develop:false,auto_study:false,auto_trade:false,auto_equip:false});
- const limits=Object.freeze({gold_budget:[0,1000000],gold_floor:[0,100000000],grain_floor:[0,100000000],grain_target:[0,100000000],target_preparedness:[0,99],heal_below:[1,99]});
+ const limits=Object.freeze({gold_budget:[0,1000000],gold_floor:[0,100000000],grain_floor:[0,100000000],grain_target:[0,100000000],target_preparedness:[0,100],heal_below:[1,100]});
  const services=Object.freeze({hospital:['醫館','医館'],market:['市場','市場'],school:['學問所','学問所'],armory:['武器屋','武器屋']});
  const bounded=(value,max,min=0)=>Math.max(min,Math.min(max,Number.isFinite(Number(value))?Math.trunc(Number(value)):min));
  function ref(value){
@@ -64,7 +64,7 @@
  function summary(view,id,{locale='zh-Hant',bilingual=true}={}){
   const row=city(view,id);if(!row)return '';
   if(bilingual)return ['zh-Hant','ja'].map(language=>`<div data-locale-only="${language}" data-l10n-native="${language}">${summary(view,id,{locale:language,bilingual:false})}</div>`).join('');
-  const tc=`設施等級 ${row.town}/3 · 防災 ${row.preparedness}/99 · 災害損傷 ${row.damage}/50`,ja=`施設等級 ${row.town}/3・防災 ${row.preparedness}/99・災害損傷 ${row.damage}/50`;
+  const tc=`設施等級 ${row.town}/3 · 防災 ${row.preparedness}/100 · 災害損傷 ${row.damage}/50`,ja=`施設等級 ${row.town}/3・防災 ${row.preparedness}/100・災害損傷 ${row.damage}/50`;
   const g=row.granary,stock=view.game?.cities?.[id]?.grain;
   const storage=g?`<p class="small" data-public-granary="${escape(id)}">${escape(choose(locale,`官倉 ${g.grade} 級`,`官倉 ${g.grade} 級`))} · ${escape(stock)} / ${escape(g.capacity)}${g.headquarters?' · 本拠 +50%':''}${g.over?' · '+choose(locale,'超額，只可支取','超過・引出のみ'):''}</p>`:'';
   const r=row.recovery;
@@ -292,7 +292,7 @@
   function townAgriculture(projection){
    if(!projection)return '';
    const rows=[
-    ['population_cap','產糧人口上限','生産人口上限',''],
+    projection.fields?['population_cap','月糧可養人口','月間扶養人口','']:['population_cap','產糧人口上限','生産人口上限',''],
     ['town_bonus_percent','町產糧加成','町の収穫補正','%'],
     ['civilian_grain','居民月耗糧','住民の月間消費',''],
     ['regular_grain','常規月產糧','月間の通常収穫',''],
@@ -341,7 +341,7 @@
    const tabs=[['development',text('設施等級','施設の整備')],['prevention',text('防災與修復','防災・復旧')],['policy',text('自動方針','自動方針')]];
    if(source.granary)tabs.splice(1,0,['granary',text('糧倉','穀倉')]);
    if(source.recovery)tabs.unshift(['recovery',text('賑災重建','救済・復興')]);
-   let content=active.civicAction==='policy'?policyBody():active.civicAction==='prevention'?`<fieldset><legend>${text('防災與災後修復','防災と被災後の復旧')}</legend><p class="small" id="facility-prevention-preview"></p>${disasterCost(preventionQuote()?.cost_basis,locale())}<p class="small">${text('防災值最多99、損傷最低0。費用與效果會在確認後，依顯示的參考範圍決定。','防災は99まで、損傷は0までです。費用と効果は、表示した参考範囲から確定時に決まります。')}</p></fieldset>`:`<fieldset><legend>${text('設施等級','施設の整備')}</legend><p>${develop&&develop.from_town===develop.to_town?text('已達最高城町等級3。醫館、市場、學問所與武器屋均已開放。','施設の整備段階は上限の3です。医館・市場・学問所・武器屋を利用できます。'):develop?text(`發展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。町等級2開放學問所與武器屋，最高級提供進階商品。`,`発展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。段階2で学問所・武器屋が開き、最高段階では上級商品が並びます。`):text('目前無法發展。','現在は発展できません。')}</p>${townAgriculture(develop?.agriculture)}</fieldset>`;
+   let content=active.civicAction==='policy'?policyBody():active.civicAction==='prevention'?`<fieldset><legend>${text('防災與災後修復','防災と被災後の復旧')}</legend><p class="small" id="facility-prevention-preview"></p>${disasterCost(preventionQuote()?.cost_basis,locale())}<p class="small">${text('防災值最多100、損傷最低0。費用與效果會在確認後，依顯示的參考範圍決定。','防災は100まで、損傷は0までです。費用と効果は、表示した参考範囲から確定時に決まります。')}</p></fieldset>`:`<fieldset><legend>${text('設施等級','施設の整備')}</legend><p>${develop&&develop.from_town===develop.to_town?text('已達最高城町等級3。醫館、市場、學問所與武器屋均已開放。','施設の整備段階は上限の3です。医館・市場・学問所・武器屋を利用できます。'):develop?text(`發展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。町等級2開放學問所與武器屋，最高級提供進階商品。`,`発展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。段階2で学問所・武器屋が開き、最高段階では上級商品が並びます。`):text('目前無法發展。','現在は発展できません。')}</p>${townAgriculture(develop?.agriculture)}</fieldset>`;
    if(active.civicAction==='recovery'&&source.recovery)content=recoveryBody(source.recovery,source.granary);
    if(active.civicAction==='granary'&&source.granary)content=granaryBody(source.granary);
    return `<nav class="facility-civic-tabs" aria-label="${text('城政指令','都市の指令')}">${tabs.map(([id,title])=>`<button type="button" id="facility-civic-${id}" data-facility-civic="${id}" aria-pressed="${active.civicAction===id}">${title}</button>`).join('')}</nav>${content}`;

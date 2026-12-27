@@ -119,7 +119,7 @@ def production_basis(game, state, city_id, row, town=None, *, farming=None):
     town = town_level(game, state, city_id) if town is None else town
     if farming is None:
         farming = agriculture.rates(game, state, city_id) if agriculture.FIELD in state.extension else 1000
-    return (town, facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
+    return (town, row.get('cropland'), facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
             base['land'], base['industry'], base['population'], base['governance'],
             economy_rules.version(state), grain_units.scale(), grain_units.current_rations(),
             farming)
@@ -136,7 +136,7 @@ def _normal_income(game, city_id, state, date, town):
     if cache is not None:
         from . import canals, seismic_belts
         workers = canals.workers(city_id, date) if seismic_belts.seasonal(state) else 0
-        key = ('income', city_id, workers, tier_at(game.catalog.data, city_id, *date),
+        key = ('income', city_id, workers, date[1] if 'cropland' in row else None, tier_at(game.catalog.data, city_id, *date),
                production_basis(game, state, city_id, row, town, farming=farming))
         if key in cache:
             return cache[key].copy()

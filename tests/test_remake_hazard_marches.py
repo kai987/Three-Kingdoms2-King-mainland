@@ -73,7 +73,7 @@ class HazardMarchTests(unittest.TestCase):
         return city
 
     def fill(self,game,target):
-        """Move actual same-faction people to exercise the real 99-person limit."""
+        """Move actual same-faction people to exercise the real 100-person limit."""
         moved=[];marching=game._march_ids(game.state)
         for city in game.state.cities.values():
             if city.id==target.id or city.owner!=target.owner:continue
@@ -129,7 +129,7 @@ class HazardMarchTests(unittest.TestCase):
         game.command('transfer',dict(source='yinping',target='shujun',officers=ids,route_mode='special'),game.revision)
         target=game.state.cities['shujun']
         moved=self.fill(game,target)
-        self.assertEqual(len(target.roster.officer_ids),99)
+        self.assertEqual(len(target.roster.officer_ids),100)
         game.validate(game.state);old_lost=game.state.soldiers['lost']
         self.arrive(game)
         self.assertEqual(sum(game.state.officers[i].troops for i in ids),900)

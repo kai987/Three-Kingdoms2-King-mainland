@@ -55,7 +55,7 @@ class EconomySupplyEventTests(unittest.TestCase):
             dict(after=1000,gain=50),dict(gain=-1),dict(governance_after=61),
             dict(governance_before=True),dict(actor='other'),dict(extra=1),
             dict(before=999,after=999,gain=0,governance_before=100,governance_after=100),
-            dict(development='population',before=1_999_900,after=2_000_000,gain=100,governance_after=61),
+            dict(development='population',before=1_999_900,after=2_000_001,gain=101,governance_after=61),
             dict(development='population',before=1_500_399,after=1_500_600,gain=201,governance_after=61),
             dict(development='population',before=95000,after=95101,gain=101,governance_after=61)])
 
@@ -69,7 +69,7 @@ class EconomySupplyEventTests(unittest.TestCase):
             self.check({**row,'details':{**base,**change}})
         self.reject_details(row,[dict(category='riot'),dict(category={}),dict(governance=50),
             dict(governance=True),dict(population_loss=401),dict(population_loss=-100),
-            dict(gold_loss=1),dict(population_loss=2_000_000),dict(extra=1)])
+            dict(gold_loss=1),dict(population_loss=2**53),dict(extra=1)])
         with self.assertRaises(ValueError):
             self.check({**row,'person_ids':['person-a']})
 

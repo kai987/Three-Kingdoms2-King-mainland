@@ -9,11 +9,10 @@
  function summary(view,id,locale=null){
   const c=row(view,id);if(!c)return '';
   if(!locale)return ['zh-Hant','ja'].map(l=>`<div data-locale-only="${l}" data-l10n-native="${l}">${summary(view,id,l)}</div>`).join('');
-  const populationLimit=view.catalog.city_development.limits?.population??1999999;
   return `<dl class="development-stats" data-city-development="${esc(id)}">${[
-   [choose(locale,'土地','土地'),c.land,999],[choose(locale,'產業','産業'),c.industry,999],
-   [choose(locale,'人口','人口'),c.population,populationLimit],[choose(locale,'統治度','統治度'),c.governance,100]
-  ].map(([k,v,cap])=>`<div><dt>${k}</dt><dd>${esc(v)}<small> / ${cap}</small></dd></div>`).join('')}</dl>`;
+   [c.grazing===100?choose(locale,'牧地整備','牧草地整備'):c.grazing?choose(locale,'農牧整備','農牧地整備'):c.land_cap?choose(locale,'耕地整備','農地整備'):choose(locale,'土地','土地'),c.land,c.land_cap??999],[choose(locale,'產業','産業'),c.industry,999],
+   [choose(locale,'人口','人口'),c.population],[choose(locale,'統治度','統治度'),c.governance,100]
+  ].map(([k,v,cap])=>`<div><dt>${k}</dt><dd>${esc(v)}${cap?`<small> / ${cap}</small>`:''}</dd></div>`).join('')}</dl>`;
  }
  const farmNames={civil:['民屯・官牛','民屯・官牛'],civil_private:['民屯・私牛','民屯・私牛'],military:['軍屯','軍屯'],water:['興修水利','灌漑整備'],front:['前線屯田','前線屯田']};
  const civil=k=>k==='civil'||k==='civil_private';
@@ -98,17 +97,35 @@
   const rate=value=>number(value)+'%',times=value=>number(value.toFixed(3))+'×';
   const render=locale=>{
    const field=(tc,ja,value,key)=>'<div><dt>'+choose(locale,tc,ja)+'</dt><dd data-agriculture-'+key+'>'+value+'</dd></div>';
+   const land=detail.fields;
+   const grazing=land?.system==='pasture', mixed=land?.system==='mixed';
+   const title=grazing?choose(locale,'牧業與月收支明細','牧畜と月間収支の内訳'):mixed?choose(locale,'農牧與月收支明細','農牧と月間収支の内訳'):choose(locale,'農業與月收支明細','農業と月間収支の内訳');
    const stage=['前期','中期','後期'][detail.land_stage-1];
    const f=detail.farming,local=label=>esc(locale==='ja'?farmJapanese[label]||label:label);
-   return '<details data-locale-only="'+locale+'" data-l10n-native="'+locale+'" data-city-agriculture><summary>'+choose(locale,'農業與月收支明細','農業と月間収支の内訳')+'</summary><dl class="development-stats">'+
+   return '<details data-locale-only="'+locale+'" data-l10n-native="'+locale+'" data-city-agriculture><summary>'+title+'</summary><dl class="development-stats">'+
     field('居民人口','住民人口',number(detail.population),'population')+
     field('町等級','町の段階',number(detail.town),'town')+
     (detail.canal_workers?field('修渠徵工','運河工事中',number(detail.canal_workers),'canal-workers'):'')+
-    field('計入產糧人口','生産対象人口',number(detail.effective_population)+' / '+number(detail.population_cap),'effective-population')+
-    field('人口產糧倍率','人口の収穫倍率',times(detail.population_multiplier),'population-multiplier')+
+    (land?
+     field('轄區面積','管轄面積',number(land.district)+' km²','district')+
+     (grazing?'':field('已墾 / 可墾','開墾済み / 上限',number(land.farm)+' / '+number(land.farm_cap)+' km²','area')+
+      field('實耕面積','耕作面積',number(land.crop_worked)+' km²','worked')+
+      field('每 km² 基礎月糧','月間基礎収量 / km²',number(land.yield_per_km2),'yield'))+
+     (mixed||grazing?
+      field('已闢牧地 / 可牧','牧草地 / 上限',number(land.pasture)+' / '+number(land.pasture_cap)+' km²','pasture')+
+      field('放牧面積','放牧面積',number(land.grazed)+' km²','grazed')+
+      field('牧草季節倍率','牧草の季節補正',rate(land.pasture_season),'pasture-season')+
+      field('乳肉折糧 / km² · 月','乳肉の月間食糧換算 / km²',number(land.pastoral_yield),'pastoral-yield'):'')+
+     field('整備 / 本地上限','整備 / 地域上限',number(detail.land)+' / '+number(land.grade_limit),'grade')+
+     field('月糧可養人口（未扣軍糧）','扶養人口（軍糧控除前）',number(land.supported),'supported')+
+     field('超出自給人口','自給を超える人口',number(land.excess),'excess')+
+     field('每月民糧缺口（需庫糧或購糧）','住民の月間不足（備蓄・購入で補給）',number(land.grain_gap),'deficit')+
+     field('全區基準月糧 / 可養人口','整備完了時の基準月収 / 扶養人口',number(land.peak)+' / '+number(land.peak_population),'peak'):
+     field('計入產糧人口','生産対象人口',number(detail.effective_population)+' / '+number(detail.population_cap),'effective-population')+
+    field('人口產糧倍率','人口の収穫倍率',times(detail.population_multiplier),'population-multiplier'))+
     field('町產糧加成','町の収穫補正','+'+rate(detail.town_bonus_percent),'town-bonus')+
-    field('土地與開墾階段','土地・開墾段階',number(detail.land)+' · '+stage,'land-stage')+
-    field('土地開發倍率','土地の収穫倍率',times(detail.land_multiplier),'land-multiplier')+
+    (land?'':field('土地與開墾階段','土地・開墾段階',number(detail.land)+' · '+stage,'land-stage')+
+    field('土地開發倍率','土地の収穫倍率',times(detail.land_multiplier),'land-multiplier'))+
     field('稅率','税率',rate(detail.tax_rate),'tax')+
     field('災害損傷','災害損傷',number(detail.damage)+'/50','damage')+
     (detail.farming?field('自然糧產','自然収量',rate(detail.farming.natural/10),'natural')+
@@ -156,6 +173,7 @@
    const governorBonus=Number.isInteger(q?.governor_bonus_percent)?'+'+q.governor_bonus_percent+'%':'—';
    const ready=!pending&&!isBusy()&&!isPreview()&&v.game.phase==='city'&&q?.eligible===true&&cash>=q.gold_max&&root.GameCommandBooks?.can(v,token.kind)===true;
    const f=v.catalog.city_agriculture?.[token.city]?.farming;
+   const expansion=c.grazing===100?text('開闢牧地','牧草地の整備'):c.grazing?text('開發農牧地','農牧地の整備'):text('開墾土地','土地の開墾');
    const options=token.kind==='develop_land'&&f?.choices?.length?f.choices:[];
    if(!options.includes(token.farm))token.farm='';
    const tenure=f?.kind?` · ${text(...farmNames[f.kind])} ${f.level}/3 · ${esc(locale()==='ja'?farmJapanese[f.office]||f.office:f.office)} ${esc(f.officer||text('待委任','空席'))}`:'';
@@ -173,7 +191,7 @@
     <option value="">${text('只開墾，不變更屯田','開墾のみ・屯田は変更なし')}</option>
     ${options.map(k=>`<option value="${k}" ${token.farm===k?'selected':''}>${text(...farmNames[k])}${civil(k)?text(k==='civil'?'（官六民四）':'（官民各半）',k==='civil'?'（官6・民4）':'（官民折半）'):''} · ${k===f.kind||civil(k)&&civil(f.kind)?Math.min(3,f.level+1):1}/3</option>`).join('')}</select></label>
     ${cattle}${market(o,v,locale(),v=>i18n.t(v))}${service}<p class="small">${text('執行武將兼管農事。同類升級，轉種從一級開始。水利助薄地。軍屯須留城現役 500，前線另須鄰敵。','実行武将が農事を担当します。同種は昇級、変更は一段階から。灌漑は痩せ地に有効です。軍屯は在城の現役兵500以上、前線は敵との隣接も必要です。')}</p>`:'';
-   openDialog(text('城池開發','都市の開発')+' · '+i18n.t(cityName(token.city)),`<div data-development-dialog>${summary(v,token.city,locale())}<label class="field">${text('執行武將（按開發能力排序）','実行武将（開発能力順）')}<select id="development-actor">${available.map(id=>`<option value="${esc(id)}" ${String(id)===String(token.actor)?'selected':''}>${esc(i18n.t(name(id)))} · ${esc(root.GameFacilities?.attributes(v,id,locale())||'')}</option>`).join('')||`<option value="">${text('無可用武將','行動できる武将がいません')}</option>`}</select></label><label class="field">${text('開發項目','開発項目')}<select id="development-kind">${Object.entries(kinds).map(([k,labels])=>`<option value="${k}" ${k===token.kind?'selected':''}>${choose(locale(),...labels)}</option>`).join('')}</select></label>${current}${share}${farms}<p id="development-quote" role="status">${q?.cost_basis?text('復耕田地','農地の復旧')+' · ':''}${q?.skill!=null?text('開發能力','開発能力')+' '+q.skill+' · ':''}${text('資金','資金')} ${range(q?.gold_min,q?.gold_max)} · <span id="development-governor-bonus">${text('太守加成','太守補正')} ${governorBonus}</span> · <span id="development-gain">${text('加成後增幅','補正後の上昇量')} ${range(q?.gain_min,q?.gain_max)}${q?.development==='population'?'人':''}</span> · ${text('統治度','統治度')} +${range(q?.governance_gain_min,q?.governance_gain_max)}</p>${root.GameFacilities?.disasterCost?.(q?.cost_basis,locale())||''}${root.GameCommandBooks?.html(v,{kind:token.kind,locale:locale()})||''}<p class="small" id="development-boundary">${!q?text('目前無可執行的武將。','現在、実行できる武将がいません。'):!q.eligible&&q.reason!=='gold'?text('已達上限或目前無法開發。','上限に達しているか、現在は開発できません。'):cash<q.gold_max?text('請備妥費用範圍的最高資金。','費用範囲の最大額を用意してください。'):''}</p><details><summary>${text('規則與來源','規則と出典')}</summary><p class="small">${text('農業以政治 75%、知力 25% 計算，商業以知力 75%、政治 25% 計算。人口開發與一般開發費用依知力。復耕費用另計城池規模、災情、受災面積與治理能力。太守知力加成計入實際增幅。人口以百人為單位。確認後抽取費用與增幅。各城初值、每月收入與旬制為本作適配。統治低於50有經濟損失風險，與防災分開計算。','農業は政治75%・知力25%、商業は知力75%・政治25%。人口開発と通常の開発費用は知力に基づきます。農地の復旧費は都市規模、被害段階、被災面積、行政能力で決まります。実際の上昇量には太守の知による補正が加わります。人口は100人単位です。確認後に費用と上昇量を抽選します。各都市の初期値・月収・旬制は本作の調整です。統治50未満では防災とは別に経済損失の危険があります。')}</p></details></div>`,`<button data-cancel>${text('返回','戻る')}</button><button id="development-confirm" class="primary" ${ready?'':'disabled'}>${text('確認開發','開発を実行')}</button>`);
+   openDialog(text('城池開發','都市の開発')+' · '+i18n.t(cityName(token.city)),`<div data-development-dialog>${summary(v,token.city,locale())}<label class="field">${text('執行武將（按開發能力排序）','実行武将（開発能力順）')}<select id="development-actor">${available.map(id=>`<option value="${esc(id)}" ${String(id)===String(token.actor)?'selected':''}>${esc(i18n.t(name(id)))} · ${esc(root.GameFacilities?.attributes(v,id,locale())||'')}</option>`).join('')||`<option value="">${text('無可用武將','行動できる武将がいません')}</option>`}</select></label><label class="field">${text('開發項目','開発項目')}<select id="development-kind">${Object.entries(kinds).map(([k,labels])=>`<option value="${k}" ${k===token.kind?'selected':''}>${k==='develop_land'?expansion:choose(locale(),...labels)}</option>`).join('')}</select></label>${current}${share}${farms}<p id="development-quote" role="status">${q?.cost_basis?text('復耕田地','農地の復旧')+' · ':''}${q?.skill!=null?text('開發能力','開発能力')+' '+q.skill+' · ':''}${text('資金','資金')} ${range(q?.gold_min,q?.gold_max)} · <span id="development-governor-bonus">${text('太守加成','太守補正')} ${governorBonus}</span> · <span id="development-gain">${text('加成後增幅','補正後の上昇量')} ${range(q?.gain_min,q?.gain_max)}${q?.development==='population'?'人':''}</span> · ${text('統治度','統治度')} +${range(q?.governance_gain_min,q?.governance_gain_max)}${q?.area_max!=null?' · '+expansion+' +'+range(q.area_min,q.area_max)+' km²':''}</p>${root.GameFacilities?.disasterCost?.(q?.cost_basis,locale())||''}${root.GameCommandBooks?.html(v,{kind:token.kind,locale:locale()})||''}<p class="small" id="development-boundary">${!q?text('目前無可執行的武將。','現在、実行できる武将がいません。'):!q.eligible&&q.reason!=='gold'?text('已達上限或目前無法開發。','上限に達しているか、現在は開発できません。'):cash<q.gold_max?text('請備妥費用範圍的最高資金。','費用範囲の最大額を用意してください。'):''}</p><details><summary>${text('規則與來源','規則と出典')}</summary><p class="small">${text('農業以政治 75%、知力 25% 計算，商業以知力 75%、政治 25% 計算。人口開發與一般開發費用依知力。復耕費用另計城池規模、災情、受災面積與治理能力。太守知力加成計入實際增幅。人口以百人為單位。確認後抽取費用與增幅。各城初值、每月收入與旬制為本作適配。統治低於50有經濟損失風險，與防災分開計算。','農業は政治75%・知力25%、商業は知力75%・政治25%。人口開発と通常の開発費用は知力に基づきます。農地の復旧費は都市規模、被害段階、被災面積、行政能力で決まります。実際の上昇量には太守の知による補正が加わります。人口は100人単位です。確認後に費用と上昇量を抽選します。各都市の初期値・月収・旬制は本作の調整です。統治50未満では防災とは別に経済損失の危険があります。')}</p></details></div>`,`<button data-cancel>${text('返回','戻る')}</button><button id="development-confirm" class="primary" ${ready?'':'disabled'}>${text('確認開發','開発を実行')}</button>`);
    query('#development-actor').onchange=e=>{if(pending)return;token.actor=root.GameFacilities?.ref(e.target.value)??e.target.value;token.picked=true;render();};
    if(options.length)query('#development-farm').onchange=e=>{
     if(pending)return;

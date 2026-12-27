@@ -5,7 +5,7 @@ let cloudSave=null,cloudSaveUI=null;
 let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDevelopmentUI=null,diplomacyUI=null;
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
-let farmMode=0, familyMode=false;
+let farmMode=0, familyMode=false, terrainMarch=true, landTrial=false;
 let weatherLayerVisible=false,disasterMap=null;
 const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
@@ -120,7 +120,7 @@ const marching=(()=>{
 const usesLogisticsV2=()=>view.game?.extension?.logistics_rules_version===2;
 const routeModes=()=>['fastest','land',...(view.catalog.river_routes?.length?['river']:[]),...(view.catalog.travel_hazards?['special','sea','explore']:[])];
 const routeModeSelect=(mode='fastest')=>`<div class="route-choice"><label class="field" id="route-field">行军路线<select id="route-mode" data-exploring="${mode==='explore'}"></select></label><p class="small" id="route-unavailable" hidden>没有已知的可用路线。</p><button type="button" id="route-explore" aria-pressed="false" hidden>探索未知航路</button></div>`;
-const routeQuotes=()=>MarchCore.quotesFor(view)??view.catalog.travel_quotes??null;
+const routeQuotes=()=>view.game?.extension?.terrain_march ? view.catalog.travel_quotes : MarchCore.quotesFor(view)??view.catalog.travel_quotes??null;
 const travelQuote=(source,target,mode='fastest',quotes=routeQuotes())=>quotes?.[`${source}:${target}:${mode}`];
 function routeOptionLabel(option,count){
  const type={land:'陆路',sea:'海路',mixed:'海陆并用',river:'内河水路',river_sea:'海河并用'}[option.kind],number=count>1&&option.kindCount>1?option.indexWithinKind:'';
@@ -1093,6 +1093,14 @@ function selectFaction(){
    <option value="off">${battlePlain('關閉','オフ')}</option>
    <option value="on" ${familyMode?'selected':''}>${battlePlain('婚配、生育與動態文吏','婚姻・子育て・文吏の男女比')}</option>
   </select></label>
+  <label class="field" for="terrain-march">${battleText('陸軍行軍','陸軍の行軍')}<select id="terrain-march">
+   <option value="gis">${battlePlain('十類地形 · 分段計時','地形10種・区間別の所要日数')}</option>
+   <option value="legacy" ${terrainMarch?'':'selected'}>${battlePlain('原有三類地形','従来の地形3種')}</option>
+  </select></label>
+  <label class="field" for="field-area">${battleText('農牧面積試行','農牧地の試行')}<select id="field-area">
+   <option value="off">${battlePlain('關閉','オフ')}</option>
+   <option value="on" ${landTrial?'selected':''}>${battlePlain('分區農牧與糧食承載（含 GIS）','地域別の農牧と扶養人口（GIS 込み）')}</option>
+  </select></label>
   <label class="field" for="farm-mode">${battleText('農政試行','農政の試行')}<select id="farm-mode">
    ${[['原有糧產','従来の収穫'],['GIS 自然糧產','GIS 自然収量'],['自然糧產＋屯田','自然収量＋屯田'],
      ['屯田＋史實推廣','屯田＋史実の奨励策'],['史實推廣＋電腦經營','史実の奨励策＋自動経営'],['電腦經營＋官牛供應','自動経営＋官牛の供給'],['官牛商隊運輸與互市','官牛の商隊輸送と互市'],
@@ -1237,6 +1245,8 @@ function selectFaction(){
   };
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
   $('#family-mode').onchange=event=>{familyMode=event.target.value==='on';};
+  $('#terrain-march').onchange=event=>{terrainMarch=event.target.value==='gis';};
+  $('#field-area').onchange=event=>{landTrial=event.target.value==='on';};
   $('#farm-mode').onchange=event=>{farmMode=Number(event.target.value);};
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
   bindNumberInput($('#seed'));
@@ -1247,7 +1257,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:farmMode-4}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial?{farmland:true}:{}),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:farmMode-4}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
@@ -2468,8 +2478,8 @@ async function showCityInformation(id,{local=false}={}){
    ${!preview&&view.catalog.strategic_granary?.cities[id]?`<p><button type="button" id="city-information-strategic-granary">${battleText('戰略糧倉','戦略備蓄')}</button></p>`:''}
    ${!preview&&view.catalog.transport_infrastructure?.nodes.some(n=>n.anchor===id)?`<p><button type="button" id="city-infrastructure">${battleText('交通設施','交通施設')}</button></p>`:''}
    ${!preview&&view.catalog.transshipment?.cities.includes(id)?`<p><button type="button" id="city-information-transshipment">${battleText('水陸中轉運輸','水陸中継輸送')}</button></p>`:''}
-   ${preview&&c.facilities?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">開局町等級 ${c.facilities.town}/3 · 防災 ${c.facilities.preparedness}/99${c.facilities.damage?` · 災損 ${c.facilities.damage}/50`:''} · ${c.facilities.services.map(service=>({hospital:'醫館',market:'市場',school:'學問所',armory:'武器屋'}[service])).join('、')}</p><p class="small" data-locale-only="ja" data-l10n-native="ja">開始時の町 ${c.facilities.town}/3・防災 ${c.facilities.preparedness}/99${c.facilities.damage?`・被害 ${c.facilities.damage}/50`:''}・${c.facilities.services.map(service=>({hospital:'医館',market:'市場',school:'学問所',armory:'武器屋'}[service])).join('・')}</p>`:''}
-   ${preview?`<p class="small"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">寶 ${c.treasure??0}/99</span><span data-locale-only="ja" data-l10n-native="ja">宝 ${c.treasure??0}/99</span></p>`:typeof GameTreasury!=='undefined'?GameTreasury.summary(view,id):''}
+   ${preview&&c.facilities?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">開局町等級 ${c.facilities.town}/3 · 防災 ${c.facilities.preparedness}/100${c.facilities.damage?` · 災損 ${c.facilities.damage}/50`:''} · ${c.facilities.services.map(service=>({hospital:'醫館',market:'市場',school:'學問所',armory:'武器屋'}[service])).join('、')}</p><p class="small" data-locale-only="ja" data-l10n-native="ja">開始時の町 ${c.facilities.town}/3・防災 ${c.facilities.preparedness}/100${c.facilities.damage?`・被害 ${c.facilities.damage}/50`:''}・${c.facilities.services.map(service=>({hospital:'医館',market:'市場',school:'学問所',armory:'武器屋'}[service])).join('・')}</p>`:''}
+   ${preview?`<p class="small"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">寶 ${c.treasure??0}/100</span><span data-locale-only="ja" data-l10n-native="ja">宝 ${c.treasure??0}/100</span></p>`:typeof GameTreasury!=='undefined'?GameTreasury.summary(view,id):''}
    <dl class="resources"><div class="resource-pair"><dt>資金</dt><dd>${c.gold}</dd></div><div class="resource-pair"><dt>兵糧</dt><dd>${c.grain}</dd></div><div class="resource-pair"><dt>預備兵</dt><dd>${c.reserves}</dd></div></dl>
    ${c.income?`<p class="small">${c.owner==='neutral'?'无主城暂无月收入':`每月金${c.income.gold} / 粮${c.income.grain} / 预备兵${c.income.reserves}`}</p>`:''}
    ${preview?'':cityWeatherHtml(id)+cityGrainWarning(id)}
@@ -3839,9 +3849,25 @@ function logisticsTiming(timings,ticksPerDay,percent){
  return Object.entries(timings).map(([mode,ticks])=>battlePlain(...(labels[mode]||[mode,mode]))+' '+
   String(ticks/ticksPerDay)+battlePlain('日','日')+(percent[mode]?' ('+percent[mode]+'%)':'')).join(' · ');
 }
+function terrainBreakdown(quote){
+ const legs=quote?.routes?.filter(r=>r.terrain_time);
+ if(!legs?.length)return '';
+ const names={plain:['平原','平原'],steppe:['草原','草原'],farm:['農田','農地'],hill:['丘陵','丘陵'],gobi:['戈壁','ゴビ'],
+  desert:['沙漠','砂漠'],forest:['森林','森林'],mountain:['山地','山地'],wetland:['沼澤濕地','湿地'],gorge:['棧道險峽','桟道・峡谷']};
+ const [lead,tier,cav,arch,load]=legs[0].column;
+ const composition=battleText(`統率 ${lead} · 經驗 ${tier+1} · 騎 ${cav}% · 弓 ${arch}% · 輜重負擔 ${load}%`,
+  `統率 ${lead}・経験 ${tier+1}・騎兵 ${cav}%・弓兵 ${arch}%・輜重負担 ${load}%`);
+ return '<details data-terrain-time><summary>'+battleText('陸路分段耗時','陸路の区間別日数')+'</summary><p>'+composition+'</p>'+
+ legs.map(r=>{
+  const fixed=(r.bridge_days||0)+(r.transfer_days||0);
+  const rows=Object.entries(r.terrain_time).map(([kind,[m,d]])=>battleText(...names[kind])+' '+(m/1000).toFixed(1)+' km · '+(d/1000).toFixed(2)+' 日');
+  if(fixed)rows.push(battleText('橋津與轉運','渡河・積替')+' '+fixed+' 日');
+  return '<p>'+escapeHtml(mapCityName(r.from))+' → '+escapeHtml(mapCityName(r.to))+' · '+r.days+' 日<br>'+rows.join('<br>')+'</p>';
+ }).join('')+'<p>'+battleText('各段已計道路、地勢及季節，同一路段合計後進位。天氣延誤另計。','道路、地勢、季節を反映し、街道ごとに合算して切り上げます。天候による遅れは別計算です。')+'</p></details>';
+}
 function logisticsQuoteHtml(quote,comparison){
  const q=quote?.logistics;
- if(!q)return '';
+ if(!q)return terrainBreakdown(quote);
  const times=logisticsTiming(q.time_ticks,q.ticks_per_day,q.percent);
  const line=(value,title)=>value?title+' '+(value.logistics.weather?.days??value.days)+battleText('日 · ','日・')+value.logistics.total_grain+battleText('糧','兵糧'):'';
  const winter=q.weather?'<p data-weather-route-quote>'+battleText(
@@ -3852,7 +3878,7 @@ function logisticsQuoteHtml(quote,comparison){
  return '<div class="small" data-logistics-quote data-march-grain="'+q.total_grain+'"><p>'+battleText(
   '基礎口糧 '+q.base_grain+' · 額外後勤 '+q.extra_grain+' · 返程糧（現況） '+(q.return_grain??'無法估算'),
   '基本兵糧 '+q.base_grain+'・追加補給 '+q.extra_grain+'・帰路兵糧（現況） '+(q.return_grain??'見積もり不可'))+'</p><p>'+times+'</p>'+
-  winter+seasonalForecastHtml(q.weather?.outlook)+(comparison?'<p>'+[line(comparison.fastest,battleText('最快','最速')),line(comparison.minimum,battleText('最低耗糧','最小消費'))].filter(Boolean).join('　')+'</p>':'')+'</div>';
+  terrainBreakdown(quote)+winter+seasonalForecastHtml(q.weather?.outlook)+(comparison?'<p>'+[line(comparison.fastest,battleText('最快','最速')),line(comparison.minimum,battleText('最低耗糧','最小消費'))].filter(Boolean).join('　')+'</p>':'')+'</div>';
 }
 function marchRefillForecastHtml(quote,ids,loaded,owner,rows){
  if(!quote||!ids.length)return '';
@@ -3931,7 +3957,8 @@ function departure(city,targetCity=null){
   let confirmedRoute=null;
   const refresh=()=>{
    draft.route_mode=syncRouteModes(city.id,draft.target,draft.route_mode);
-   const estimate=$('#departure-estimate'),answer=readLogistics(city.id,draft.target,draft.officers,draft.route_mode,refresh);
+   const estimate=$('#departure-estimate'),answer=readLogistics(city.id,draft.target,draft.officers,draft.route_mode,refresh,
+    {cargo:view.game.extension.terrain_march&&battleGrainEdited?Math.max(0,Math.min(100000000,Math.floor(Number(draft.battle_grain)||0))):0});
    const quote=usesLogisticsV2()?answer?.primary:travelQuote(city.id,draft.target,draft.route_mode);
    confirmedRoute=quote;
    if(usesLogisticsV2()&&!quote){
@@ -4660,7 +4687,7 @@ function openBattleFacility(){
 function renderDuel(b){
  const d=b.extended.duel,a=b.extended.support[d.actor],t=b.extended.support[d.target];
  const picture=typeof battleScene==='undefined'?'':battleScene?.html()||'';
- const restoreBattleView=updateBattleStage('duel',`<div class="arena battle-duel-arena"><div class="arena-heading"><h2>阵前单挑</h2><span>第${d.round}合</span></div><div class="battle-layout">${picture||`<div class="duel-fighters"><div><div class="duel-fighter-head">${portraitHtml(d.actor,'duel')}<h3>${escapeHtml(name(d.actor))}</h3></div><p>${escapeHtml(officerAttributes(d.actor))} · 体${a.health}</p><progress aria-label="本方体力" max="99" value="${a.health}"></progress></div><div><div class="duel-fighter-head">${portraitHtml(d.target,'duel')}<h3>${escapeHtml(name(d.target))}</h3></div><p>${escapeHtml(officerAttributes(d.target))} · 体${t.health}</p><progress aria-label="对方体力" max="99" value="${t.health}"></progress></div></div>`}<details class="battle-army-menu battle-duel-record" ><summary>交锋记录</summary><ul class="battle-log">${d.log.map(l=>`<li>${escapeHtml(l)}</li>`).join('')}</ul></details></div></div>`);
+ const restoreBattleView=updateBattleStage('duel',`<div class="arena battle-duel-arena"><div class="arena-heading"><h2>阵前单挑</h2><span>第${d.round}合</span></div><div class="battle-layout">${picture||`<div class="duel-fighters"><div><div class="duel-fighter-head">${portraitHtml(d.actor,'duel')}<h3>${escapeHtml(name(d.actor))}</h3></div><p>${escapeHtml(officerAttributes(d.actor))} · 体${a.health}</p><progress aria-label="本方体力" max="100" value="${a.health}"></progress></div><div><div class="duel-fighter-head">${portraitHtml(d.target,'duel')}<h3>${escapeHtml(name(d.target))}</h3></div><p>${escapeHtml(officerAttributes(d.target))} · 体${t.health}</p><progress aria-label="对方体力" max="100" value="${t.health}"></progress></div></div>`}<details class="battle-army-menu battle-duel-record" ><summary>交锋记录</summary><ul class="battle-log">${d.log.map(l=>`<li>${escapeHtml(l)}</li>`).join('')}</ul></details></div></div>`);
  if(typeof battleScene!=='undefined')battleScene?.mount($('#stage [data-battle-scene]'),view,{actor:d.actor,target:d.target});
  updateBattleControls(`<div class="inspector-heading"><h2>选择招式</h2></div><p data-l10n-native="${GameI18n.locale}">${escapeHtml(GameI18n.message?GameI18n.message('battle.duel.instructions'):battlePlain('突擊直攻；防守減傷；佯攻克制防守，但易受突擊。捨命一擊有30%機會造成雙倍基礎傷害，失敗自損10～30體力。負傷者敗退，二十合仍未分勝負則返回戰場。','突撃は直接攻撃、防御は被害軽減、牽制は防御に強く突撃に弱い。捨て身の攻撃は30%の確率で基礎ダメージが2倍、失敗時は体力10～30を失う。負傷者は退き、20合で決着しなければ戦場へ戻る。'))}</p><div class="actions"><button id="duel-strike" class="primary">突击</button><button id="duel-guard">防守</button><button id="duel-feint">佯攻</button><button id="duel-desperate">舍命一击</button><button id="duel-withdraw">退出单挑</button></div>`);
  for(const move of ['strike','guard','feint','desperate','withdraw'])$('#duel-'+move).onclick=()=>command('duel_action',{battle_id:b.id,move});

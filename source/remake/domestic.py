@@ -381,7 +381,8 @@ def _civil_work(game,state,city,farmer,trader,base,seats):
     if farmer is not None:
         duty = _civil_duty(state,farmer)
         politics = farmer.profile.politics
-        work['land'] = int(phase % 300 < politics*duty//2 and metrics['land'] < city_development.LIMITS['land'])
+        work['land'] = int(phase % 300 < politics*duty//2 and metrics['land'] < (
+            city_development.farmland.limit(game,city.id) if 'cropland' in metrics else city_development.LIMITS['land']))
         work['grain'] = min(base['grain']*politics*duty//6000,public_granary.room(game,state,city,seats))
     if trader is not None:
         p = trader.profile

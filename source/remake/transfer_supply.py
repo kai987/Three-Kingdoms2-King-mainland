@@ -6,7 +6,7 @@ from math import gcd
 from .historical_campaigns import transit_allowed
 from .route_network import usable
 from . import logistics_rules as rules
-from . import node_refill, winter_travel, winter_weather
+from . import terrain_march, node_refill, winter_travel, winter_weather
 from .march_supply import denominator, OFFICER_UNITS, estimate, travel_rules
 from .route_hazards import evaluate_leg, route_allowed
 
@@ -19,7 +19,7 @@ def _remaining(state, owner, city, balance, units, weight, divisor, stock):
     return remaining
 
 
-def _routes(game, state, owner, mode):
+def _routes(game, state, owner, mode, profile):
     allowed = {key for key, city in state.cities.items()
                if transit_allowed(state, owner, city.owner)}
     outbound = {key: [] for key in allowed}
@@ -32,6 +32,7 @@ def _routes(game, state, owner, mode):
         for source, target in ((start, end), (end, start)):
             if route_allowed(data, route, source, target):
                 leg = evaluate_leg(data, route, source, target, state.month)
+                leg = terrain_march.price(data,route,leg,state.month,profile)
                 outbound[source].append(leg)
                 incoming[target].append(leg)
     return outbound, incoming
@@ -107,7 +108,7 @@ def detour(game, state, source, target, ids, mode, primary):
     else:
         return None
 
-    outbound, incoming = _routes(game, state, owner, mode)
+    outbound, incoming = _routes(game, state, owner, mode, terrain_march.column(state, ids))
     next_depot = _next_depot_weight(state, owner, target, units, incoming, weight, divisor, weighted, stock)
     if source not in next_depot:
         return None
@@ -143,7 +144,7 @@ MINIMUM_GRAIN = 'minimum_grain'
 SEARCH_LIMIT = 2048
 
 
-def minimum_grain(game, state, source, target, owner, ids, *, adjacent=False, cargo=0, reserves=0):
+def minimum_grain(game, state, source, target, owner, ids, *, adjacent=False, cargo=0, reserves=0, profile=None):
     """Search physical, provisionable paths in increasing lower-bound grain cost.
 
     The original engine freezes all leg conditions at departure. We preserve
@@ -176,6 +177,7 @@ def minimum_grain(game, state, source, target, owner, ids, *, adjacent=False, ca
             if not route_allowed(data,raw,origin,dest):
                 continue
             leg = evaluate_leg(data,raw,origin,dest,state.month)
+            leg = terrain_march.price(data,raw,leg,state.month,profile)
             parts = rules.leg_parts(leg,policy)
             duration,weight = winter_travel.leg_forecast(game,state,leg) if dynamic else (leg['days'],rules.weight(parts))
             hazard = (leg.get('hazard') or {}).get('loss_percent_max',0)
