@@ -53,7 +53,7 @@
    // total_crop already includes carry and the dated event on compound saves.
    const crop=local?.total_crop??Math.max(local?.crop||0,dated.get(id)||0);
    const capacity=catalog.facilities?.cities?.[id]?.granary?.capacity;
-   rows.push({id,site,owner,stock,production,net,days,fixed,risk,capacity,
+   rows.push({id,site,owner,stock,production,net,days,fixed,risk,capacity,...(a?.farming?{farming:a.farming}:{}),
     crop,carry:local?.carry||0,inbound:inbound.get(id)||0});
   }
   return {rows,owners,teams,sites,destinations};
@@ -96,6 +96,15 @@
   if(report.teams.length)stage.querySelector('#grain-key').insertAdjacentHTML('beforeend',
    `<span class="haul-key">${language==='ja'?'輸送':'運輸'} ${teams.length}　<span data-leg="out">→</span> ${language==='ja'?'往路':'去程'}　<span data-leg="back">⇠</span> ${language==='ja'?'帰路':'返程'}　<span data-leg="held">Ⅱ</span> ${language==='ja'?'待機・通行止':'等待／斷路'}</span>`);
  }
+ // Tiny field strips on the grain layer. One strip per project level.
+ function fields(f,month){
+  if(!f?.kind&&!f?.policy)return '';
+  const color=f.kind&&!f.active?'#938879':f.kind==='water'?'#80cfcb':
+    month>=8&&month<=10?'#efbb54':month>=11||month<=2?'#b69868':'#a3cd68';
+  const strips=Array.from({length:f.level||1},(_,i)=>
+   `<path transform="translate(${4*i} ${2*i})" d="M-19 -14l8 -4 4 2-8 4Z" fill="${color}" stroke="#443227" stroke-width=".7"/>`).join('');
+  return `<g pointer-events="none" data-farm="${f.kind||'policy'}">${strips}${f.policy?'<circle cx="-20" cy="-17" r="2" fill="#ffd775" stroke="#56371b"/>':''}</g>`;
+ }
  function paint(context,report,metric,settings){
   const {stage,position,escape,language}=context;
   const layer=stage.querySelector('#grain-marks');
@@ -107,6 +116,7 @@
    `<span data-balance="minus">${ja?'← 赤字':'← 虧糧'}</span><span data-balance="plus">${ja?'黒字 →':'盈糧 →'}</span>`:
    '<span data-supply="safe">90日以上</span>';
   key.innerHTML=`<strong>${metrics[metric][ja?1:0]}</strong>${scaleKey}<span data-supply="urgent">${ja?'30日未満':'不足30日'}</span><span data-supply="low">30–89日</span>`;
+  if(report.rows.some(r=>r.farming?.cattle_stock!=null))key.innerHTML+='<span>牛 · '+(ja?'耕牛の産地':'產牛地')+'</span>';
   drawRoutes(context,report,settings);
   const scale=metric==='days'?360:Math.max(1,...report.rows.map(r=>Math.abs(r[metric]||0)));
   const signed=metric==='net';
@@ -114,12 +124,17 @@
   layer.innerHTML=report.rows.map(r=>{
    const value=r[metric];
    const bar=Number.isFinite(value)&&(r.owner!=='neutral'||metric==='stock');
-   if(!bar&&!r.crop)return '';
+   const stock=r.farming?.cattle_stock;
+   if(!bar&&!r.crop&&stock==null)return '';
    const [x,y]=position(r.site);
    const width=value?Math.max(1,Math.min(1,Math.abs(value)/scale)*(signed?15:30)):0;
    const origin=signed?(value<0?-width:0):-15;
    const warning=r.risk==='urgent'?'M-18 10 -24 20 -12 20Z':r.risk==='low'?'M-22 15 -17 10 -12 15 -17 20Z':'';
    return `<g transform="translate(${x} ${y})" data-grain-city="${escape(r.id)}" data-supply="${r.risk}">
+    ${fields(r.farming,context.game?.month)}
+    ${stock!=null?`<g pointer-events="none" data-cattle-stock="${stock}" transform="translate(23 -18)">
+     <circle r="9" fill="${stock?'#533519':'#514d46'}" stroke="#e7c16c" stroke-width="1"/>
+     <text x="0" y="4" fill="#fff1bf" style="font-size:12px;text-anchor:middle;font-weight:bold">牛</text></g>`:''}
     ${bar?`<rect class="grain-track" x="-16" y="12" width="32" height="6" rx="2"/><rect class="grain-fill"${signed?` data-balance="${value<0?'minus':'plus'}"`:''} x="${origin}" y="13" width="${width}" height="4" rx="1"/>`:''}
     ${bar&&signed?'<path stroke="#fff6da" d="M0 11V19"/>':''}
     ${warning?`<path class="grain-warn" d="${warning}"/>`:''}

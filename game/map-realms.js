@@ -453,7 +453,7 @@
    for(let j=0;j<atlas.wet.length;j+=2)costs.fill(3,atlas.wet[j],atlas.wet[j+1]);
    // Additional regions use the same padded grid on custom dates too.
    sites.forEach(([id],i)=>{
-    const runs=id==='zhouhu'?globalThis.GameZhouhu?.runs:globalThis.GameIndia?.shapes[id]?.[2];
+    const runs=id==='zhouhu'?globalThis.GameZhouhu?.runs:globalThis.GameIndia?.shapes[id]?.[2]??globalThis.GameSilkRoad?.shapes[id]?.[2];
     if(!runs)return;
     rim.add(i+1);
     for(const [start,end] of runs){
@@ -489,7 +489,7 @@
   }
   // Custom rosters may have no published mosaic. Never seed an offshore
   // island in the mainland relief. Preserve the original district codes.
-  const mainland=sites.slice(0,ids.length).filter(([id])=>id!=='zhouhu'&&!globalThis.GameIndia?.sites[id]);
+  const mainland=sites.slice(0,ids.length).filter(([id])=>id!=='zhouhu'&&!globalThis.GameIndia?.sites[id]&&!globalThis.GameSilkRoad?.sites[id]);
   const survey=mainland
    .map(([id,x,y])=>[id,...(records[id]?extent.equalArea(...extent.inverse([x,y])):regional[id])]);
   const zones=partition(grid,survey,surveyHints(grid,survey));
@@ -512,10 +512,10 @@
   const codes=new Uint16Array(index.size+1);
   order.forEach((n,i)=>{codes[n+1]=i+1;});
   const edges=[],outer=[];
-  for(const {a,b,d} of mesh.edges){
+  for(const {a,b,d,ink} of mesh.edges){
    const u=codes[a+1],v=codes[b+1];
-   if(u&&v)edges.push({a:u-1,b:v-1,d});
-   else if(u||v)outer.push({a:(u||v)-1,b:ids.length,d});
+   if(u&&v)edges.push({a:u-1,b:v-1,d,ink});
+   else if(u||v)outer.push({a:(u||v)-1,b:ids.length,d,ink});
   }
   for(const edge of mesh.outer)if(codes[edge.a+1])outer.push({...edge,a:codes[edge.a+1]-1,b:ids.length});
   const zones=new Uint16Array(mesh.zones.length);
@@ -523,16 +523,16 @@
   const provinces=order.map(i=>mesh.provinces[i]);
   const colours=districtColours(mesh);
   return {grid:mesh.grid,zones,edges,outer,provinces,provincePath:provinceLines(edges,provinces),
-   details:mesh.details&&order.map(i=>mesh.details[i]),
    hitPaths:mesh.hitPaths&&order.map(i=>mesh.hitPaths[i]),
    paths:order.map(i=>mesh.paths[i]),areas:new Map(ids.map(id=>[id,mesh.areas.get(id)])),
    colours:order.map(i=>colours[i])};
  }
 
  function projectedDistricts(mesh,survey,convert,projectAnchor){
-  const edge=e=>({...e,d:convert(e.d)});
+  const edge=e=>({...e,d:convert(e.d),ink:e.ink&&{
+   land:convert(e.ink.land),water:e.ink.water.map(p=>({...p,d:convert(p.d)}))
+  }});
   return {...mesh,survey,projectAnchor,provincePath:convert(mesh.provincePath),paths:mesh.paths.map(convert),
-   details:mesh.details?.map(p=>p&&convert(p)),
    hitPaths:mesh.hitPaths?.map(convert),edges:mesh.edges.map(edge),outer:mesh.outer.map(edge)};
  }
 
@@ -601,7 +601,7 @@
      let date=epoch,core=custom??coreIds(Object.keys(edition));
      if(custom&&atlas){
       const live=new Set(custom);
-      for(const id of ['zhouhu',...Object.keys(globalThis.GameIndia?.sites??{})])if(edition?.[id]!=null)live.add(id);
+      for(const id of ['zhouhu',...Object.keys(globalThis.GameIndia?.sites??{}),...Object.keys(globalThis.GameSilkRoad?.sites??{})])if(edition?.[id]!=null)live.add(id);
       for(const [stamp,row] of Object.entries(atlas.dates)){
        if(+stamp<=epoch)continue;
        const keys=coreIds(Object.keys(row));
@@ -847,26 +847,68 @@
  </g>`;
  const conflict='<circle r="10" fill="#982f20" stroke="#ffdd91" stroke-width="2"/><path d="M-5-5 5 5M5-5-5 5M-6 3-3 6M3 6 6 3" fill="none" stroke="white" stroke-width="2"/>';
 
- // Keep the complete survey and hit rings. Only unshared minor shore
- // fragments have a separate fill without the broad ornamental keyline.
  function outlines(mesh,owners){
-  return borders(mesh.edges,owners,mesh.outer.filter(e=>!e.subtle));
+  return borders(mesh.edges,owners,mesh.outer);
  }
- function paintAreas(group,mesh,sites,owners,colours,targets,escape,opening){
-  const {frontier,internal}=outlines(mesh,owners);
+ // Cut the faint underlays only on actual faction borders. The same
+ // city and province lines must reappear when both banks change hands.
+ const shoreInk=new WeakMap();
+ function borderInk(mesh,owners){
+  const cached=shoreInk.get(mesh);
+  if(cached&&cached.owners.length===owners.length&&cached.owners.every((o,i)=>o===owners[i]))return cached;
+  const cities=new Map(),water=[],sides=[];
+  let solid='';
+  function side(e,other){
+   let d=e.d;
+   if(owners[e.a]!==other){
+    if(e.ink){
+     d=e.ink.land;
+     water.push(...e.ink.water);
+     cities.set(e.a,'');
+     if(e.b<mesh.paths.length)cities.set(e.b,'');
+    }
+    solid+=d;
+   }
+   sides.push({a:e.a,b:e.b,d});
+  }
+  for(const e of mesh.edges)side(e,owners[e.b]);
+  for(const e of mesh.outer)side(e,'neutral');
+  for(const {a,b,d} of sides){
+   if(cities.has(a))cities.set(a,cities.get(a)+d);
+   if(cities.has(b))cities.set(b,cities.get(b)+d);
+  }
+  const provinces=cities.size&&mesh.provinces?provinceLines(sides,mesh.provinces):mesh.provincePath;
+  const ink={owners:owners.slice(),solid,water,cities,provinces};
+  shoreInk.set(mesh,ink);
+  return ink;
+ }
+ function realmStrokes(mesh,owners,riverSections){
+  const {solid,water,cities,provinces}=borderInk(mesh,owners);
+  let river='',covered='';
+  for(const part of water){
+   if(riverSections&&part.keys.some(key=>riverSections.has(key)))covered+=part.d;
+   else river+=part.d;
+  }
+  return {solid,river,covered,cities,provinces};
+ }
+ function paintAreas(group,mesh,sites,owners,colours,targets,escape,opening,riverSections){
+  const {solid,river,covered,cities,provinces}=realmStrokes(mesh,owners,riverSections);
   const patches=[],hatching=[],hits=[];
   mesh.paths.forEach((path,i)=>{
-   const id=escape(sites[i][0]),ink=mesh.details?.[i];
-   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"${ink!=null?' style="stroke:none"':''}/>`);
-   if(ink)patches.push(`<path d="${ink}" class="coast-rim" pointer-events="none"/>`);
+   const id=escape(sites[i][0]);
+   const separate=cities.has(i);
+   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"${separate?' style="stroke:none"':''}/>`);
+   if(separate)patches.push(`<path class="realm-bank" d="${cities.get(i)}"/>`);
    if(opening&&mesh.hitPaths)hits.push(`<path data-realm-hit="${id}" fill="transparent" d="${mesh.hitPaths[i]}"/>`);
    if(targets.has(sites[i][0]))hatching.push(`<path data-disputed="${id}" fill="url(#realm-stripes)" d="${path}"/>`);
   });
   group.innerHTML=`<defs><pattern id="realm-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
     <rect width="5" height="12" fill="#ff4321" fill-opacity=".74"/><path d="M5 0V12" stroke="#ffdf9f" stroke-width="2"/>
-   </pattern><path id="realm-border" d="${internal}${frontier}" vector-effect="non-scaling-stroke"/></defs>
+   </pattern><path id="realm-border" d="${solid}" vector-effect="non-scaling-stroke"/></defs>
    <g class="realm-tints">${patches.join('')}</g>${hatching.join('')}${hits.join('')}
-   <path class="province-borders" d="${mesh.provincePath}"/>
+   <path class="province-borders" d="${provinces}"/>
+   <path class="realm-river" d="${river}"/>
+   <path class="realm-river covered" d="${covered}"/>
    <use class="realm-halo" href="#realm-border"/><use class="realm-case" href="#realm-border"/><use class="realm-rim" href="#realm-border"/>`;
  }
 
@@ -896,7 +938,8 @@
    }
    return last;
   }
-  function reset(){titleBoxes=[];last=layer=marks=mesh=signature=domain=anchors=null;enabled=true;}
+  let sections;
+  function reset(){sections=null;titleBoxes=[];last=layer=marks=mesh=signature=domain=anchors=null;enabled=true;}
   function paint(context){
    const {stage,game,catalog,world,active,position,escape}=context;
    const host=stage.querySelector('#realm-areas'),pins=stage.querySelector('#realm-marks');
@@ -925,7 +968,9 @@
    }
    const names=anchors.map(({i})=>labels[i]);
    const key=JSON.stringify([ownership,colours,names,[...targets],!!context.opening]);
-   if(mesh!==shape||key!==signature){
+   const activeRivers=globalThis.GameMapRegistration?.gis?.riverSections;
+   if(mesh!==shape||key!==signature||sections!==activeRivers){
+    sections=activeRivers;
     // Build detached once. A date/focus-only scene replacement can reattach
     // the groups without parsing every border or projecting any grid cells.
     layer=host.cloneNode(false);marks=pins.cloneNode(false);
@@ -933,7 +978,7 @@
      const label=names[j];
      return `<text class="realm-title"${vertical?' writing-mode="vertical-rl" text-orientation="upright"':''} data-realm-area="${area}" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" color="${colours[i]}">${escape(label)}</text>`;
     }).join('');
-    paintAreas(layer,shape,sites,owners,colours,targets,escape,context.opening);
+    paintAreas(layer,shape,sites,owners,colours,targets,escape,context.opening,sections);
     marks.innerHTML=titles+sites.map(([id,x,y],i)=>{
      const base=seats.get(owners[i])===id;
      return (base?`<g data-headquarters="${escape(id)}" transform="translate(${x-11} ${y-11}) scale(.6)">${crown}</g>`:'')+
@@ -997,7 +1042,7 @@
   function areas(context){return districts(context)?.areas;}
   return {status,paint,reset,list,control,areas,districts,titleBoxes:()=>titleBoxes};
  }
- const api={unpack,seed,partition,trace,surveyHints,provinceLines,geography,titleSites,headquarters,contested,borders,outlines,districtColours,create};
+ const api={unpack,seed,partition,trace,surveyHints,provinceLines,geography,titleSites,headquarters,contested,borders,outlines,realmStrokes,districtColours,create};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapRealms=api;
 })(typeof window==='object'?window:null);

@@ -73,7 +73,8 @@ def _columns(state, curves):
 
 
 def snapshot(game, state, revision):
-    absent = city_economy.absent_troops(game, state)
+    marching = game._march_ids(state)
+    absent = city_economy.absent_troops(game, state,marching=marching)
     from . import strategy
     routes = game._known_routes(state)
     graph = game._directional_neighbors(routes,{})
@@ -86,4 +87,4 @@ def snapshot(game, state, revision):
     curves = {}
     columns = list(_columns(state, curves))
     return dict(revision=revision, cities=cities, columns=columns, curves=curves,
-                council=strategy.view(game,state,routes,graph))
+                council=strategy.view(game,state,routes,graph,marching=marching))

@@ -36,6 +36,32 @@
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='strategy'&&payload.action==='industry'){
+   const q=payload.bid;
+   if(q){
+    const cost=q.cash+q.fee+(payload.escort?5:0)-(payload.aid?Math.min(10,Math.floor(q.fee/3)):0);
+    action=choose(locale,'商隊 · ','商隊・')+q.amount+choose(locale,' 批 · ',' 組・')+
+      (payload.op==='sell'?choose(locale,'收取 ','受取 ')+q.cash:choose(locale,'實付 ','支払 ')+cost)+' 金'+
+      (q.units?' ＋ '+q.units+choose(locale,' 批實物',' 組の現物'):'')+' · '+q.days+' 日';
+   }else action=choose(locale,'生產與軍需','生産と軍需');
+  }
+  if(kind==='strategy'&&payload.action==='marry'){
+   const person=ref=>options.translate?.(options.personName?.(ref)??String(ref),locale)??String(ref);
+   const seek=payload.second===null;
+   const other=seek?choose(locale,'隨機招親','配偶者探し'):person(payload.second);
+   const price=seek?120:view.game.officers[payload.second]?.faction_id===view.game.player?40:100;
+   action=choose(locale,'婚配','縁組')+' · '+person(payload.first)+' × '+other+' · '+price+' 金';
+  }
+  if(kind==='strategy'&&payload.action==='buy_oxen'){
+   const place=options.cityName?.(payload.source)||payload.source;
+   action=choose(locale,'購買耕牛','耕牛の購入')+' · '+(options.translate?.(place,locale)||place)+
+    ' · '+payload.amount+' 屯 · '+(payload.unit*payload.amount+(payload.fee||0))+' 金';
+   if(payload.days)action+=' · '+choose(locale,'含運費 ','運賃込み ')+payload.fee+' 金 · '+payload.days+' 日';
+  }
+  if(kind==='strategy'&&payload.action==='open_market'){
+   action=choose(locale,'開市 · 雙方各 60 金、命令書一張','互市の開設・双方各60金と命令書一枚')+
+    ' · '+(options.cityName?.(payload.source)||payload.source);
+  }
   if(kind==='epidemic_response'){
    action=payload.action==='care'?choose(locale,'設醫救治','医療救護'):choose(locale,'封城防疫','都市隔離');
    action+=' · '+view.catalog.map_epidemics.prices[payload.action]+' 金';
@@ -62,10 +88,10 @@
    `將消耗${amount}張命令書，在「${city}」執行「${action}」。是否確定？`,
    `命令書${amount}枚を使い、「${city}」で「${action}」を実行します。よろしいですか？`)};
  }
- function create({document:doc,books,getView,cityName,i18n,onSound=()=>{}}){
+ function create({document:doc,books,getView,cityName,personName,i18n,onSound=()=>{}}){
   const dialog=doc?.getElementById('order-confirm-dialog');
   let pending=null,disposed=false;
-  const priced=(view,kind,payload,locale)=>quote(view,kind,payload,{books,cityName,locale,translate:(value,language)=>i18n?.t?.(value,language)||value});
+  const priced=(view,kind,payload,locale)=>quote(view,kind,payload,{books,cityName,personName,locale,translate:(value,language)=>i18n?.t?.(value,language)||value});
   const identity=view=>JSON.stringify([view?.revision,view?.catalog?.scenario_id,view?.game?.turn,view?.game?.player]);
   function finish(accepted){
    const current=pending;if(!current)return;

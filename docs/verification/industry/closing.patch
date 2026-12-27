@@ -1,0 +1,188 @@
+--- a/source/remake/industry.py
++++ b/source/remake/industry.py
+@@ -106 +106 @@
+-def initial(state,city,stage):
++def initial(state,city,stage,previous=None):
+@@ -111,0 +112,4 @@
++    if previous:
++        row['level'] = previous['level']
++        if previous['stock']:
++            change(row,strategy_economy.product(key),previous['stock'])
+@@ -128 +132 @@
+-            serial=1,planned=state.turn-1,losses={})
++            serial=1,planned=state.turn-1,losses={},totals={})
+@@ -137 +141 @@
+-            r = p['towns'][key]
++            r = p['towns'].setdefault(key,initial(state,state.cities[key],stage))
+@@ -141,3 +145,5 @@
+-                # Old inventory takes precedence over opening resource grants.
+-                require(old['stock']<=LIMIT)
+-                change(r,good,min(old['stock'],LIMIT-stock(r,good)))
++                extra = min(old['stock'],LIMIT-stock(r,good))
++                change(r,good,extra)
++                if extra<old['stock']:
++                    # Old inventory takes precedence over opening resource grants.
++                    require(old['stock']<=LIMIT)
+@@ -434,0 +441 @@
++    from . import merchandise
+@@ -453 +460,2 @@
+-        return dict(cities=result,goods=list(goods(p)),prices=PRICE)
++        return dict(cities=result,goods=list(goods(p)),prices=PRICE,
++                    offers=merchandise.offers(game,state,p,holds))
+@@ -460 +468 @@
+-          'carrier','unclaimed','combat','notes','policy','serial','planned','losses'})
++          'carrier','unclaimed','combat','notes','policy','serial','planned','losses','totals'})
+@@ -474 +482 @@
+-    for table in ('unclaimed','losses'):
++    for table in ('unclaimed','losses','totals'):
+@@ -476,3 +483,0 @@
+-    for name in p['unclaimed']:
+-        owner,city,g=name.split('|')
+-        valid(owner in game.catalog.factions and city in state.cities and g in goods(p))
+@@ -500,2 +504,0 @@
+-        if len(r['cargo'])>1:
+-            valid(r['buyer']!=r['seller'] and r['cargo'][0]['good']!=r['cargo'][1]['good'])
+@@ -512,2 +514,0 @@
+-            if not r['returning']:
+-                valid(item['paid']==item['fee']*item['elapsed']//item['days'])
+@@ -519 +519,0 @@
+-                      and step['city'] in (edge['from'],edge['to'])
+@@ -554,6 +553,0 @@
+-            if w['good'] in RECIPES:
+-                valid(p['stage']>=4 and r['level']>=RECIPES[w['good']][0]
+-                      and w['inputs']==RECIPES[w['good']][3] and w['left']<=RECIPES[w['good']][1])
+-            else:
+-                valid(p['stage']>=5 and max(1,r['yard'])>=shipyards.TIERS[w['good']]
+-                      and w['left']<=shipyards.DAYS[w['good']])
+--- a/source/remake/industry_ai.py
++++ b/source/remake/industry_ai.py
+@@ -4 +4 @@
+-               payroll, shipyards)
++               payroll, shipyards, strategy)
+@@ -38,8 +38 @@
+-    requested=set(indexed)
+-    occupied=set()
+-    busy=set()
+-    for f in council['fleets'].values():
+-        occupied.add(f['base'])
+-        if f['mission']=='rebase':
+-            occupied.add(f['target'])
+-        busy.add(f['captain'])
++    requested={(k,g) for k,g in indexed}
+@@ -76,14 +69 @@
+-            # A staffed shipyard can sell one surplus fighter to a friendly
+-            # harbour. No automatic military export from a player's warehouse.
+-            if (ports[key] and key in occupied and r['yard'] and owner!=state.player
+-                    and ind.region(key)[3] and not r['works'] and not stock(r,'fighter')
+-                    and (key,'fighter') not in requested):
+-                if r['yard']==1 and budget>=300:
+-                    ind.pay(state,city,r,300)
+-                    r['yard']=2
+-                    continue
+-                plan=shipyards.plans(state,p,key,ports[key],indexed)['fighter']
+-                if plan['eligible'] and plan['price']<=budget:
+-                    shipyards.construct(state,p,city,'fighter',plan)
+-                    continue
+-            if ports[key] and key not in occupied:
++            if ports[key] and not shipyards.berthed(council,key):
+@@ -91,0 +72 @@
++                    busy={f['captain'] for f in council['fleets'].values()}
+@@ -97 +78 @@
+-                if r['yard'] and not stock(r,choice) and not any(w['good']==choice for w in r['works']):
++                if r['yard'] and not stock(r,choice):
+@@ -106,2 +87 @@
+-                    if ind.master(state,city,r,absent):
+-                        actor=r['master']
++                    r['master']=actor
+@@ -110 +89,0 @@
+-                        r['master']=actor
+@@ -122,2 +101 @@
+-                    source=p['towns'][src]
+-                    if not stock(source,need) or (s.owner==state.player and need not in source['exports']):
++                    if s.owner==state.player or not stock(p['towns'][src],need):
+--- a/source/remake/merchandise.py
++++ b/source/remake/merchandise.py
+@@ -164,19 +163,0 @@
+-def harbour_capacity(game,state):
+-    """Index once per inquiry; a new order always starts a new read scope."""
+-    memo=ag.batch_cache(game,state)
+-    if 'harbours' not in memo:
+-        occupied=defaultdict(int)
+-        local=set()
+-        council=state.extension[strategy.KEY]
+-        for f in council['fleets'].values():
+-            occupied[f['base']]+=1
+-            local.add((f['owner'],f['base']))
+-            if f['mission']=='rebase':
+-                occupied[f['target']]+=1
+-        for order in council[ind.FIELD]['orders']:
+-            if order['cargo'][0]['good'] in strategy.HULLS and not order['returning']:
+-                occupied[order['target']]+=1
+-        memo['harbours']=(occupied,local)
+-    return memo['harbours']
+-
+-
+@@ -188,6 +169,3 @@
+-    if good in strategy.HULLS:
+-        occupied,stationed = harbour_capacity(game,state)
+-        slots = max(1,p['towns'][buyer.id]['yard'])
+-        if n!=1 or occupied.get(buyer.id,0)>=slots:
+-            return []
+-    if available(p,seller,good)<n or space(p,buyer,good,holds)<n:
++    if good in strategy.HULLS and n!=1:
++        return []
++    if quota(p,seller,buyer.owner,good)<n or space(p,buyer,good,holds)<n:
+@@ -200,8 +177,0 @@
+-    row=p['towns'][seller.id]
+-    if quota(p,seller,buyer.owner,good)<n:
+-        # A computer port can explicitly offer a spare ship after equipping its own fleet.
+-        if not (p['stage']>=7 and good=='fighter' and not local and seller.owner!=state.player
+-                and terms[0] in ('friendly','commerce') and row['yard']>=2
+-                and good not in row['exports'] and not row['used'].get(good)
+-                and stock(row,good)>=n and (seller.owner,seller.id) in stationed):
+-            return []
+@@ -261,0 +232,18 @@
++
++
++def offers(game,state,p,holds):
++    # Keep the city panel small. Expand a full set for one inquiry on demand.
++    stores = suppliers(state,p)
++    result = {}
++    for key,c in state.cities.items():
++        if c.owner!=state.player:
++            continue
++        brief = {}
++        for g in ind.goods(p):
++            if space(p,c,g,holds)<=0:
++                continue
++            sources = [s.id for s in stores[g] if s.id!=key and quota(p,s,c.owner,g)>0]
++            if sources:
++                brief[g]=sources
++        result[key]=brief
++    return result
+@@ -426 +414 @@
+-        name = owner+'|'+key+'|'+g
++        name = owner+'|'+g
+@@ -432 +420 @@
+-            ind.count(p,'unclaimed',owner+'|'+key+'|grain',n-added)
++            ind.count(p,'unclaimed',owner+'|grain',n-added)
+@@ -451 +438,0 @@
+-    token = r['cargo'][1] if len(r['cargo'])>1 else None
+@@ -454,2 +441 @@
+-                   amount=first['amount'],cash=cash,paid=sum(a['paid'] for a in r['cargo']),
+-                   payment=token['good'] if token else '',units=token['amount'] if token else 0)
++                   amount=first['amount'],cash=cash,paid=sum(a['paid'] for a in r['cargo']))
+@@ -463,13 +448,0 @@
+-    if p['unclaimed']:
+-        holds=ind.incoming(p)
+-        for name,count in list(p['unclaimed'].items()):
+-            owner,key,g=name.split('|')
+-            city=state.cities[key]
+-            if city.owner!=owner:
+-                continue
+-            n=min(count,space(p,city,g,holds))
+-            if n>0:
+-                put(state,p,owner,key,g,n)
+-                p['unclaimed'][name]-=n
+-                if not p['unclaimed'][name]:
+-                    del p['unclaimed'][name]

@@ -9,6 +9,30 @@ const supplyRow=(id,kind='march_resupplied',extra={})=>row(id,kind,{details:{uni
  reason:kind==='march_resupplied'?'city':'shortage'},...extra});
 const catalog={scenario_id:'mainland190-01',title:'190年',library:[{id:0,person_id:'person-a',name:'劉備'},{id:1,person_id:'person-b',name:'曹操'}],names:{0:'劉備',1:'曹操'},factions:[{id:'shu',name:'劉備勢力',city:'home'},{id:'wei',name:'曹操勢力',city:'enemy'}],cities:[{id:'home',name:'成都',position:[120,300]},{id:'enemy',name:'長安',position:[600,300]}],world:{x:0,y:0,width:1352,height:1024,background:'/assets/map-navigation.png'},map_presentation:{road_center_corrections:{backgrounds:{'/assets/map-navigation.png':'/assets/map-road-centers.png'}},castle_fill_pixels:[[0,0]],castle_outline_pixels:[[4,4]]},tactics:[{name:'火計'}]};
 const view=(items,seed=2026)=>({revision:4,catalog,game:{seed,player:'shu',year:190,month:1,day:1,turn:1,rng:{state:2026,draws:0},officers:{0:{person_id:'person-a'}},extension:{events:{next_id:(items.at(-1)?.id||0)+1,items}}}});
+// Historical study receipts retain the old validation path. New receipts
+// must match the experience tier, tuition and capped 33% increment.
+{
+ const study=changes=>row(1,'officer_studied',{details:{actor:'person-a',target:'person-a',
+  gold:100,before:84,after:85,bonus:1,tier:7,...changes}});
+ for(const changes of [{},{before:30,after:33,bonus:3,gold:160},{before:31,after:35,bonus:4,gold:130},
+                       {before:60,after:63,bonus:3,gold:130},{before:61,after:63,bonus:2,gold:100}]){
+  const item=study(changes);
+  assert.deepEqual(eventRows(view([item])),[item]);
+ }
+ for(const changes of [{gold:30},{tier:8,gold:110},{after:86},{before:85},{bonus:0},{before:79,bonus:6}]){
+  assert.deepEqual(eventRows(view([study(changes)])),[]);
+ }
+}
+// Restoration and prevention keep their original effect limits even above 100 gold.
+for(const r of [
+ row(1,'city_developed',{details:{actor:'person-a',development:'land',gold:136,cost_factor:40000,
+  before:310,after:313,gain:3,gain_scale:10,governance_before:65,governance_after:66}}),
+ row(1,'prevention_improved',{details:{actor:'person-a',gold:112,cost_factor:40000,
+  gain:12,repair:4,preparedness_before:60,preparedness_after:72,damage_before:4,damage_after:0}})]){
+ assert.deepEqual(eventRows(view([r])),[r]);
+ for(const change of [{gold:r.details.gold+1},{cost_factor:1},{cost_factor:61801},{development:'industry'}])
+  assert.deepEqual(eventRows(view([{...r,details:{...r.details,...change}}])),[]);
+}
 // Individual epidemic deaths can leave an uneven population. Ordinary
 // development still increases that balance in hundreds, even under v17.
 {
@@ -138,8 +162,30 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assertScene(ui.modal.innerHTML,'historical-arc-pallava');
   ui.events.dispose();
  }
+ for(const [key,year,month,sides,cities,people,morale,relation] of [
+  ['zhuo',184,2,['shu'],['fanyang'],[952,147,656,185],6,0],
+  ['zoujing',184,3,['shu','han'],['fanyang','yan'],[952,472],0,10],
+  ['guangyang',184,4,['han'],['yan'],[],-6,0],
+  ['zhoumu',188,3,['han'],['henan'],[925,932],0,0]
+ ])for(const locale of ['zh-Hant','ja'])for(const branch of ['record','diverge']){
+  const historic=branch==='record';
+  const event=row(1,'historical_arc_'+key,{year,month,day:1,audience:'world',factions:sides,
+   city_ids:cities,person_ids:people.map(n=>'san14-candidate-'+String(n).padStart(4,'0')),
+   details:{branch,gold:historic?0:-50,grain:0,relation:historic?relation:0,morale:historic?morale:4,troops:0}});
+  assert(validEvent(event),key);
+  for(const change of [{month:month+1},{year:190},{city_ids:['jingzhao']},{factions:['wei']},
+                        {person_ids:['san14-candidate-0521']},{details:{...event.details,troops:1}}]){
+   assert(!validEvent({...event,...change}),key);
+  }
+  const ui=fixture([event],{dialogue:require('../game/dialogue.js')});
+  ui.i18n.locale=locale;
+  ui.events.observe(view([event]),{newGame:true});ui.drain();
+  assertScene(ui.modal.innerHTML,'historical-arc-'+key);
+  assert(ui.modal.innerHTML.includes(key==='guangyang'?(locale==='ja'?'広陽':'廣陽'):key==='zhoumu'?'州牧':'涿'));
+  ui.events.dispose();
+ }
  const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,192);
+ assert.equal(sceneIds.length,196);
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
  for(const [kind,w] of workEntries){
@@ -187,7 +233,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,206,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,210,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');

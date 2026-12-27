@@ -103,3 +103,19 @@ console.log('Map 2.3: days, bills, neutral and missing cities, crop carry, convo
  assert.equal(blocked.teams[3].held,true);
  console.log('Unified grain and transport: inbound 186, route, visibility, cargo and filters passed');
 }
+
+{
+ const farming={cattle_stock:3,kind:'civil',level:2,policy:'許下屯田',active:true};
+ const crops=grain.prepare({...context,catalog:{...catalog,city_agriculture:{c0:{farming}}}});
+ const layer={},key={},stage={dataset:{},querySelector:s=>({'#grain-marks':layer,'#grain-key':key}[s])};
+ for(const [month,color] of [[1,'#b69868'],[4,'#a3cd68'],[9,'#efbb54']]){
+  grain.paint({stage,game:{month},escape:String,position:()=>[10,10]},crops,'stock',{});
+  assert.match(layer.innerHTML,/data-farm="civil"/);
+  assert.match(layer.innerHTML,/data-cattle-stock="3"/);
+  assert.match(key.innerHTML,/產牛地/);
+  assert.equal(layer.innerHTML.split(color).length-1,2);
+  assert.match(layer.innerHTML,/<circle cx="-20"/);
+ }
+ grain.paint({stage,game,escape:String,position:()=>[10,10]},report,'stock',{});
+ assert.doesNotMatch(layer.innerHTML,/data-farm/);
+}

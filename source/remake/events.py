@@ -6,7 +6,7 @@ conquests, consume random numbers, or acknowledge/advance a game from the UI.
 from copy import deepcopy
 import re
 from . import historical_campaigns, history_arc, observer, southern_mission, three_visits, runan_campaign
-from . import grain_units, seismic_damage, historical_disasters, regional_hazards
+from . import disaster_costs, grain_units, seismic_damage, historical_disasters, regional_hazards
 from .battle_supply import COALITION_LIMIT, denominator, MAX_BATTLE_DAILY_UNITS
 from .city_development import LIMITS as DEVELOPMENT_LIMITS, POPULATION_UNIT, valid_population
 from .civil_staff import PORTRAITS as CIVIL_PORTRAITS
@@ -32,7 +32,7 @@ TREASURY_DETAILS = {
 FACILITY_DETAILS = {
     'town_developed': {'actor','from_town','to_town','gold','grain'},
     'officer_treated': {'actor','target','gold','before','after'},
-    'officer_studied': {'actor','target','gold','before','after','bonus'},
+    'officer_studied': {'actor','target','gold','before','after','bonus','tier'},
     'grain_traded': {'actor','direction','batches','grain','gold','rate','battle_id','side','destination','emergency','market_city'},
     'equipment_bought': {'actor','target','slot','item','previous','gold'},
     'prevention_improved': {'actor','gold','gain','repair','preparedness_before',
@@ -106,6 +106,8 @@ DETAILS = {
     **TREASURY_DETAILS,
     **FACILITY_DETAILS,
     **CITY_DEVELOPMENT_DETAILS,
+    'prevention_improved': FACILITY_DETAILS['prevention_improved'] | {'cost_factor'},
+    'city_developed': CITY_DEVELOPMENT_DETAILS['city_developed'] | {'cost_factor'},
     'battle_supply_exhausted': BATTLE_SUPPLY_DETAILS,
     'equipment_acquired':EQUIPMENT_DETAILS,
     'domestic_report': {'gold','grain','reserves','morale','cities','reason'},
@@ -167,8 +169,12 @@ def _validate_equipment_event(row):
 def _validate_facility_event(row, cities):
     d, kind = row['details'], row['kind']
     fields = FACILITY_DETAILS[kind]
+    if kind == 'prevention_improved' and 'cost_factor' in d:
+        fields = fields | {'cost_factor'}
     if kind == 'town_developed' and 'grain' not in d:
         fields = fields - {'grain'}
+    if kind == 'officer_studied' and 'tier' not in d:
+        fields = fields - {'tier'}
     if kind == 'grain_traded':
         if not set(d) & BATTLE_TRADE_DETAILS:
             fields = fields - BATTLE_TRADE_DETAILS
@@ -190,6 +196,16 @@ def _validate_facility_event(row, cities):
             from .facilities import TOWN_UPGRADE_COSTS
             gold, grain = TOWN_UPGRADE_COSTS[d['from_town']]
             valid = d['gold'] == gold and number('grain', grain, grain)
+    elif kind == 'officer_studied' and 'tier' in d:
+        from . import scholarship
+        valid = (number('tier', 0, 7) and number('before', 1, scholarship.CAP-1)
+                 and number('after', 2, scholarship.CAP) and number('bonus', 1, scholarship.CAP-1))
+        if valid:
+            _, tuition, low, high = scholarship.band(d['before'])
+            valid = (d['gold'] == tuition + scholarship.STEP*d['tier']
+                     and d['bonus'] >= d['after'] - d['before']
+                     and min(scholarship.CAP, d['before']+scholarship.gain(low)) <= d['after']
+                     <= min(scholarship.CAP, d['before']+scholarship.gain(high)))
     elif kind in ('officer_treated','officer_studied'):
         valid=(number('before',0 if kind=='officer_treated' else 1,99 if kind=='officer_treated' else 79)
             and number('after',1,99 if kind=='officer_treated' else 89)
@@ -223,7 +239,8 @@ def _validate_facility_event(row, cities):
         valid=all(number(key,0,99) for key in ('preparedness_before','preparedness_after'))
         valid=valid and all(number(key,0,50) for key in ('damage_before','damage_after'))
         if kind=='prevention_improved':
-            valid=(valid and number('gain',0,99) and number('repair',0,50) and 1<=d['gold']<=100
+            valid=(valid and number('gain',0,99) and number('repair',0,50)
+                and (disaster_costs.valid_fee(d, disaster_costs.PREVENTION) if 'cost_factor' in d else 1<=d['gold']<=100)
                 and d['preparedness_after']-d['preparedness_before']==d['gain']
                 and d['damage_before']-d['damage_after']==d['repair'])
         else:
@@ -240,6 +257,8 @@ def _validate_city_development_event(row, state=None):
     d, kind = row['details'], row['kind']
     fields = CITY_DEVELOPMENT_DETAILS[kind]
     scaled = kind == 'city_developed' and 'gain_scale' in d
+    if scaled and 'cost_factor' in d:
+        fields = fields | {'cost_factor'}
     if kind == 'city_developed' and not scaled:
         fields = fields - {'gain_scale'}
     if (set(d) != fields or row['audience'] != 'player'
@@ -251,7 +270,9 @@ def _validate_city_development_event(row, state=None):
         population = d['development'] == 'population'
         cap = DEVELOPMENT_LIMITS['population'] if population else DEVELOPMENT_LIMITS['land']
         valid=(d['development'] in ('land','industry','population')
-            and row['person_ids']==[d['actor']] and number('gold',10,26) and d['gold']%2==0
+            and row['person_ids']==[d['actor']]
+            and (d['development']=='land' and disaster_costs.valid_fee(d, disaster_costs.RESTORATION)
+                 if 'cost_factor' in d else number('gold',10,26) and d['gold']%2==0)
             and all(number(key,0,cap) for key in ('before','after','gain'))
             and d['after']-d['before']==d['gain']
             and all(number(key,0,100) for key in ('governance_before','governance_after')))
@@ -534,6 +555,9 @@ def transition(campaign, before, after, kind, payload):
         if kind == three_visits.COMMAND and officer.person_id == three_visits.ZHUGE_LIANG:
             continue  # The Longzhong scene records its own enlistment.
         if previous is None:
+            if (officer.faction_id == 'han' and campaign.catalog.data.get('han_court')
+                    and ident == after.extension['leaders']['han']):
+                continue  # Accession is reported once, by the succession event below.
             if is_generated_ref(ident):
                 continue  # Hiring already emitted the independent staff snapshot.
             city = after.extension['free_locations'].get(str(ident))
@@ -716,6 +740,8 @@ def validate(campaign, state):
             _validate_supply_event(row)
         if row['kind'] in TREASURY_DETAILS:
             _validate_treasury_event(row)
+        if 'cost_factor' in row['details'] and not disaster_costs.enabled(state):
+            raise ValueError('Disaster fee in legacy campaign')
         if row['kind'] in FACILITY_DETAILS:
             _validate_facility_event(row, campaign.catalog.map_cities)
         if harvest:

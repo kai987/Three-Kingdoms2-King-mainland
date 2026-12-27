@@ -2,9 +2,9 @@
 from copy import deepcopy
 from threading import RLock
 from .view_transport import encoding
-from . import southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from . import agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
-from .map_presentation import city_names,map_names,presentation,faction_colors
+from .map_presentation import administrative_name,city_names,map_names,campaign_presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
                            monthly_income, opening_monthly_income, profile_at, profiles_at, stationed_troops, town_level)
 from .officer_relations import opening_values
@@ -97,6 +97,8 @@ def preview_city_history(catalog):
     for city, history in catalog.data.get('city_history', {}).items():
         hints = {key: history[key] for key in ('neutral_label', 'summary_i18n', 'detail_ja', 'chronology')
                  if key in history}
+        if city == 'yan' and 'administrative_names' in history:
+            hints['administrative_names'] = history['administrative_names']
         basis = history.get('opening', {}).get('basis')
         if basis:
             hints['opening'] = {'basis': basis}
@@ -108,7 +110,7 @@ def preview_city_history(catalog):
 class CampaignSession:
     def __init__(self, paths, *, initial_scenario=None, record_journal=True):
         self.record_journal = record_journal
-        catalogs=[Catalog(path) for path in paths]
+        catalogs=[Catalog(path, playable=True) for path in paths]
         if not catalogs:
             raise ValueError('Current campaign catalogs are required')
         self.catalogs={c.data['id']:c for c in catalogs}
@@ -174,7 +176,7 @@ class CampaignSession:
 
     def _decorate_view(self, result):
         from .travel import reading_marches
-        with grain_units.using(self.game.state), reading_marches(self.game, self.game.state):
+        with grain_units.using(self.game.state), reading_marches(self.game, self.game.state), agriculture.reading_duty(self.game, self.game.state):
             return self._campaign_view(result)
 
     def _campaign_view(self, result):
@@ -183,9 +185,10 @@ class CampaignSession:
         year=date.year if self.game.state else date['start_year']
         month=date.month if self.game.state else date['start_month']
         names=city_names(self.game.catalog,year,month)
-        result['catalog']['cities']=[dict(c,name=names[c['id']],administrative_name=c['name'])
+        result['catalog']['cities']=[dict(c,name=names[c['id']],administrative_name=administrative_name(self.game.catalog.data,c,year,month)
+                                          if c['id']=='yan' else c['name'])
                                      for c in result['catalog']['cities']]
-        result['catalog']['map_presentation']=presentation()
+        result['catalog']['map_presentation']=campaign_presentation()
         profiles=profiles_at(self.game.catalog.data,year,month)
         result['catalog']['city_profiles']=profiles
         result['catalog']['map_names']=map_names(self.game.catalog.data,year,month,names,profiles)
@@ -241,6 +244,11 @@ class CampaignSession:
                 active_bill = garrison_grain_cost(self.game.catalog.data, key, year, month, stationed.get(key, 0), 0)
                 facility = result['catalog']['facilities']['cities'][key]
                 details[key] = _agricultural_balance(factors, balance, bonus, active_bill, wage, facility)
+                if agriculture.FIELD in state.extension:
+                    farming = agriculture.details(self.game, state, key, stationed.get(key, 0))
+                    if 'farm_output' in development[key]:
+                        farming['split'] = development[key]['farm_output']
+                    details[key]['farming'] = farming
                 if town < 3 and city.owner == state.player:
                     next_town = town + 1
                     revised = monthly_income(self.game, key, state, town=next_town)
@@ -309,6 +317,8 @@ class CampaignSession:
         if result['catalog']['full_world']:
             if 'steppe_camp' in self.game.catalog.data:
                 result['catalog']['steppe_camp']=self.game.catalog.data['steppe_camp']
+            if 'silk_court' in self.game.catalog.data:
+                result['catalog']['silk_court']=self.game.catalog.data['silk_court']
             result['catalog']['xiyu_station']=self.game.catalog.data.get('xiyu_station','legacy')
         result['catalog']['scenarios']=self._scenario_previews()
         return result
@@ -460,6 +470,14 @@ class CampaignSession:
         if int(revision) != self.revision:
             raise GameError('进度已更新，请重新选择操作。', 409)
 
+    def industry_quote(self, city, good, count, revision, direction='buy'):
+        from .merchandise import inquiry
+        with self.lock:
+            self._check_map_revision(revision)
+            if self.game.state is None or self.game.state.phase!='city' or count not in ('1','2','3'):
+                raise GameError('查詢參數無效。')
+            return dict(revision=self.revision,offers=inquiry(self.game,self.game.state,city,good,int(count),direction))
+
     def military_map(self, revision):
         """Read a single committed campaign revision only on the military tab."""
         from .military_map import snapshot
@@ -592,6 +610,54 @@ class CampaignSession:
                         funded=infrastructure.books_available(state,state.player))
             return offer
 
+    def _save_catalog(self, base, digest):
+        """Match immutable opening and route IDs before rebuilding any earlier roster."""
+        def routes(key):
+            if digest == key:
+                return 'plain'
+            if digest == survey_march.identity(key):
+                return 'survey'
+            if digest == survey_march.identity(key, previous=True):
+                return 'previous'
+            return None
+
+        def match(key):
+            local = routes(key)
+            if local:
+                return local, False
+            return routes(world_campaign.identity(key)), True
+
+        variant, full = match(base.sha256)
+        if not variant and (base.data.get('han_court') or base.data.get('youzhou_opening')):
+            # Only 184 has a distinct intermediate opening. Compare its IDs
+            # without parsing the entire officer library and map a second time.
+            if base.data.get('han_court') and base.data.get('youzhou_opening'):
+                variant, full = match(base.pre_han_sha256)
+            if variant:
+                base = Catalog(base.path, playable=True, previous_han=True)
+            else:
+                base = Catalog(base.path)
+                variant, full = match(base.sha256)
+
+        if variant:
+            catalog = self.world_catalog(base) if full else base
+        elif self._world_pack:
+            for legacy in (12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, True):
+                original = world_campaign.identity(base.sha256, legacy)
+                if legacy < 7 and digest != original:
+                    continue  # No surveyed routes in these worlds.
+                variant = routes(original)
+                if variant:
+                    catalog = world_campaign.expand(base, self._world_pack, legacy=legacy)
+                    break
+            else:
+                return base  # Campaign.load_save checks historical file hashes.
+        else:
+            return base
+        if variant == 'plain':
+            return catalog
+        return self.surveyed_catalog(catalog, previous=variant == 'previous')
+
     def load_save(self, save, revision):
         with self.lock:
             if type(revision) is not int or revision!=self.revision:raise GameError('进度已更新。',409)
@@ -599,23 +665,7 @@ class CampaignSession:
             if not isinstance(scenario, str) or scenario not in self.catalogs:
                 verified_save_content(save)
                 raise GameError('存档所属战役不可用，进度未改变。')
-            base=self.catalogs[scenario]
-            digest=save.get('catalog_sha256')
-            world=world_campaign.identity(base.sha256)
-            def previous(key):
-                return digest==survey_march.identity(key, previous=True)
-            full=digest in (world, survey_march.identity(world)) or previous(world)
-            catalog=self.world_catalog(base) if full else base
-            if digest==survey_march.identity(catalog.sha256) or previous(catalog.sha256):
-                catalog=self.surveyed_catalog(catalog, previous(catalog.sha256))
-            elif not full and self._world_pack and digest!=base.sha256:
-                for legacy in (10,9,8,7,6,5,4,3,2,True):
-                    original=world_campaign.identity(base.sha256,legacy)
-                    if digest==original or (legacy in (7,8,9,10) and (digest==survey_march.identity(original) or previous(original))):
-                        catalog=world_campaign.expand(base,self._world_pack,legacy=legacy)
-                        if digest!=original:
-                            catalog=self.surveyed_catalog(catalog, previous(original))
-                        break
+            catalog = self._save_catalog(self.catalogs[scenario], save.get('catalog_sha256'))
             candidate=Campaign(catalog, record_journal=self.record_journal)
             candidate.revision=self.revision
             result=candidate.load_save(save,revision)

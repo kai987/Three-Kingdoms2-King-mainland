@@ -250,6 +250,10 @@ def _family_rows():
         for row in policy[group]:
             if row['kind'] in _BLOOD_KINDS:
                 yield row['kind'], row['ruler_id'], row['person_id']
+    from . import han_court
+    yield 'parent_child', han_court.LING, han_court.SHAO
+    yield 'parent_child', han_court.LING, han_court.XIAN
+    yield 'sibling', han_court.SHAO, han_court.XIAN
     for kind, first, second in _ADDITIONAL_FAMILY:
         yield kind, _person(first), _person(second)
 
@@ -273,6 +277,14 @@ def family_priorities(state, previous, alive):
         else:
             ties[kind][first].add(second)
             ties[kind][second].add(first)
+
+    register = state.extension.get('households',{})
+    for child, row in register.get('children',{}).items():
+        if child in state.officers:
+            for key in register['couples'][row['pair']]['parents']:
+                parent = state.officers[key].person_id
+                parents[child].add(parent)
+                children[parent].add(child)
 
     def siblings(person):
         return (ties['sibling'][person] | {child for parent in parents[person]
@@ -300,6 +312,9 @@ def ruler_relatives(state, ruler_id, candidates):
     if ruler is None:
         return relatives
     by_person = {state.officers[ident].person_id: ident for ident in candidates}
+    for union in state.extension.get('households',{}).get('couples',()):
+        if ruler_id in union['parents']:
+            relatives.update(k for k in union['parents'] if k != ruler_id and k in candidates)
     policy = officer_relations.policy()
     for rows in (policy['records'], policy['exceptions']):
         for row in rows:

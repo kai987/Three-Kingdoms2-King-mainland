@@ -436,6 +436,15 @@
         "save"
       ]
     },
+    "tests/test_remake_disaster_costs.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_disaster_response.py": {
       "tier": "related",
       "groups": [
@@ -793,6 +802,14 @@
     "tests/test_remake_historical_scenarios.py": {
       "tier": "full",
       "groups": [
+        "scenarios"
+      ]
+    },
+    "tests/test_remake_han_court.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "save",
         "scenarios"
       ]
     },
@@ -1228,6 +1245,38 @@
         "scenarios",
         "economy",
         "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_industry.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_production_trade.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_households.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
         "save"
       ]
     },
@@ -1803,6 +1852,14 @@
       "tier": "related",
       "groups": [
         "event-scenes"
+      ]
+    },
+    "tests/test_remake_youzhou.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "map",
+        "save"
       ]
     },
     "tests/test_remake_yangtze_headwaters.py": {

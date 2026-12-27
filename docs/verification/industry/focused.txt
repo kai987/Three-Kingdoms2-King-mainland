@@ -1,0 +1,55 @@
+test_ai_guard_and_currency_schedule (test_remake_industry.Industry.test_ai_guard_and_currency_schedule) ... ok
+test_explicit_shortage_and_authorized_automatic_purchase (test_remake_industry.Industry.test_explicit_shortage_and_authorized_automatic_purchase) ... ok
+test_friendly_ai_excess_ship_requires_berth_and_local_guard (test_remake_industry.Industry.test_friendly_ai_excess_ship_requires_berth_and_local_guard) ... ok
+test_guard_machines_and_no_free_goods_for_controlled_ports (test_remake_industry.Industry.test_guard_machines_and_no_free_goods_for_controlled_ports) ... ok
+test_hold_until_original_city_is_recovered (test_remake_industry.Industry.test_hold_until_original_city_is_recovered) ... ok
+test_legacy_ship_and_works_preserve_existing_assets (test_remake_industry.Industry.test_legacy_ship_and_works_preserve_existing_assets) ... ok
+test_quotation_reuse_fresh_check_and_failure_rollback (test_remake_industry.Industry.test_quotation_reuse_fresh_check_and_failure_rollback) ... ok
+test_ranch_and_actual_cavalry (test_remake_industry.Industry.test_ranch_and_actual_cavalry) ... ok
+test_real_ship_construction_and_capture_records_crew_loss_only_once (test_remake_industry.Industry.test_real_ship_construction_and_capture_records_crew_loss_only_once) ... ok
+test_recall_and_lost_city (test_remake_industry.Industry.test_recall_and_lost_city) ... ok
+test_ship_export_directed_water_and_payment (test_remake_industry.Industry.test_ship_export_directed_water_and_payment) ... ok
+test_swap_waits_for_both_cargoes (test_remake_industry.Industry.test_swap_waits_for_both_cargoes) ... ok
+test_two_fleets_one_engagement_and_retirement (test_remake_industry.Industry.test_two_fleets_one_engagement_and_retirement) ... ok
+test_upgrade_once_and_reload_each_stage (test_remake_industry.Industry.test_upgrade_once_and_reload_each_stage) ... ok
+test_worker_direction_and_stale_rejection (test_remake_industry.Industry.test_worker_direction_and_stale_rejection) ... ok
+test_workshop_clock_and_technology (test_remake_industry.Industry.test_workshop_clock_and_technology) ... ok
+test_directed_parallel_allied_and_neutral_edges (test_remake_map_military.MilitaryMapTests.test_directed_parallel_allied_and_neutral_edges) ... ok
+test_earthquake_and_reopening_change_exposure (test_remake_map_military.MilitaryMapTests.test_earthquake_and_reopening_change_exposure) ... ok
+test_player_and_observer_projection_tracks_same_turn_order (test_remake_map_military.MilitaryMapTests.test_player_and_observer_projection_tracks_same_turn_order) ... ok
+test_worker_rejects_stale_and_ambiguous_reads (test_remake_map_military.MilitaryMapTests.test_worker_rejects_stale_and_ambiguous_reads) ... ok
+test_blockade_and_recall (test_remake_strategy.Council.test_blockade_and_recall) ... ok
+test_cancel_interruption_and_capture (test_remake_strategy.Council.test_cancel_interruption_and_capture) ... ok
+test_district_farm (test_remake_strategy.Council.test_district_farm) ... ok
+test_district_floor_and_disband (test_remake_strategy.Council.test_district_floor_and_disband) ... ok
+test_district_guard_and_limit (test_remake_strategy.Council.test_district_guard_and_limit) ... ok
+test_foreign_command_and_bad_save (test_remake_strategy.Council.test_foreign_command_and_bad_save) ... ok
+test_history_preview_and_consequences (test_remake_strategy.Council.test_history_preview_and_consequences) ... ok
+test_joint_arrivals_and_replay (test_remake_strategy.Council.test_joint_arrivals_and_replay) ... ok
+test_joint_change_and_capture (test_remake_strategy.Council.test_joint_change_and_capture) ... ok
+test_market_uses_current_graph_and_respects_revoked_access (test_remake_strategy.Council.test_market_uses_current_graph_and_respects_revoked_access) ... ok
+test_migration_conservation_and_rejection (test_remake_strategy.Council.test_migration_conservation_and_rejection) ... ok
+test_one_way_water_and_shared_monthly_routes (test_remake_strategy.Council.test_one_way_water_and_shared_monthly_routes) ... ok
+test_port_and_revision (test_remake_strategy.Council.test_port_and_revision) ... ok
+test_sponsored_recruitment_uses_actual_book (test_remake_strategy.Council.test_sponsored_recruitment_uses_actual_book) ... ok
+test_survey_patrol_counterorders_once_and_restore (test_remake_strategy.Council.test_survey_patrol_counterorders_once_and_restore) ... ok
+test_trade_blocked_and_no_duplicate_debit (test_remake_strategy.Council.test_trade_blocked_and_no_duplicate_debit) ... ok
+test_workshop_settles_month_once (test_remake_strategy.Council.test_workshop_settles_month_once) ... ok
+test_automatic_budget_and_private_herds (test_remake_production_trade.ProductionTrade.test_automatic_budget_and_private_herds) ... ok
+test_blocked_route_explanation_and_closed_sea (test_remake_production_trade.ProductionTrade.test_blocked_route_explanation_and_closed_sea) ... ok
+test_booking_is_atomic_arrival_not_before_day_23 (test_remake_production_trade.ProductionTrade.test_booking_is_atomic_arrival_not_before_day_23) ... ok
+test_cache_is_batch_and_buyer_local (test_remake_production_trade.ProductionTrade.test_cache_is_batch_and_buyer_local) ... ok
+test_capture_wait_cancel_and_partial_carriage (test_remake_production_trade.ProductionTrade.test_capture_wait_cancel_and_partial_carriage) ... ok
+test_cheap_and_fast_do_not_round_each_leg (test_remake_production_trade.ProductionTrade.test_cheap_and_fast_do_not_round_each_leg) ... ok
+test_full_seller_treasury_never_destroys_escrow (test_remake_production_trade.ProductionTrade.test_full_seller_treasury_never_destroys_escrow) ... ok
+test_legacy_spot_and_switch_are_separate (test_remake_production_trade.ProductionTrade.test_legacy_spot_and_switch_are_separate) ... ok
+test_locked_recommendation_and_absence (test_remake_production_trade.ProductionTrade.test_locked_recommendation_and_absence) ... ok
+test_market_first_leg_to_a_different_receiving_town (test_remake_production_trade.ProductionTrade.test_market_first_leg_to_a_different_receiving_town) ... ok
+test_new_year_and_ten_day_boundary (test_remake_production_trade.ProductionTrade.test_new_year_and_ten_day_boundary) ... ok
+test_single_work_and_separate_ledgers (test_remake_production_trade.ProductionTrade.test_single_work_and_separate_ledgers) ... ok
+test_two_sided_fair_and_budget_guard (test_remake_production_trade.ProductionTrade.test_two_sided_fair_and_budget_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 36.966s
+
+OK

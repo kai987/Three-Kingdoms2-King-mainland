@@ -288,6 +288,7 @@ class CivilStaffCampaignTests(unittest.TestCase):
                     civil_staff, 'empty', side_effect=lambda campaign, state: dict(empty(campaign, state), next_id=number)):
                 game = self.new(free=False, extra=True)
                 ident = self.hire(game)
+                game.state.extension['facilities']['schema'] = 'tk2-facilities-v1'
                 employee = self.pool(game)['people'][ident]
                 candidate = self.pool(game)['cities']['runan']['candidate']
                 base = civil_staff.officer_profile(employee)

@@ -7,13 +7,15 @@ Unverified balance parameters remain explicit, replaceable rules.
 from copy import deepcopy
 from dataclasses import replace
 
-from . import public_granary, seismic_recovery
+from . import disaster_costs, public_granary, seismic_recovery
 from .errors import GameError
 from . import capital_openings, command_books, economy_rules, grain_market, grain_units, market_pricing
 from .officers import parse_officer_ref, deserialize_officer_ref, ref_sort_key, is_generated_ref
 from .city_economy import tier_at
 
-SCHEMA = 'tk2-facilities-v1'
+from . import scholarship
+
+SCHEMA = scholarship.CURRENT
 AI_DEVELOPMENT_FIELD = 'ai_development_version'
 AI_DEVELOPMENT_VERSION = 2
 LIMIT = 100000000
@@ -162,7 +164,7 @@ def learned_profile(state, ident, base):
         return base
     basis=deepcopy(base.basis)
     basis['intellect']='source_initial_plus_campaign_school_learning'
-    return replace(base, intellect=base.intellect + bonus,
+    return replace(base, intellect=min(100, base.intellect + bonus),
         basis=basis, source_stats=deepcopy(base.source_stats))
 
 
@@ -170,7 +172,7 @@ def _base_profile(game, state, ident):
     if is_generated_ref(ident):
         from .civil_staff import officer_profile
         return officer_profile(state.extension['civil_staff']['people'][ident])
-    return game.catalog.profiles[ident]
+    return scholarship.base(game.catalog, state, ident)
 
 
 def _battle_ids(state):
@@ -270,10 +272,11 @@ def relieve_city(game, state, payload, owner):
     if not plan['places']:
         raise GameError('本城無待安置災民，或人口已達上限。')
     if not plan['grain']:
-        if 'relief_gold' in plan:
+        if 'batch' in plan:
             raise GameError('本城可用糧不足。')
         raise GameError('本城可用糧不足以安置一百人。')
-    fee = plan.get('relief_gold', 0)
+    price = disaster_costs.basis(disaster_costs.district(game, state, city.id), state.officers[actor].profile)
+    fee = disaster_costs.relief(plan['grain'], price) if price else plan.get('relief_gold', 0)
     _charge(state, city, actor, fee, kind='relieve_city')
     city.grain -= plan['grain']
     seismic_recovery.house(state, city.id, plan['grain'], assisted=True)
@@ -337,15 +340,8 @@ def treat(game, state, payload, owner):
 
 
 def _study_quote(game, state, officer):
-    intellect = officer.profile.intellect
-    band = next((row for row in _rule(game,'study_bands') if intellect<=row[0]),None)
-    if band is None:
-        return None
-    _,gold,low,high=band
     bonus = _pool(state)['study'].get(str(officer.runtime_id), 0)
-    return dict(id=officer.runtime_id, before=intellect, gain_min=low, gain_max=high,
-        after_min=min(_rule(game,'study_cap'), intellect + low),
-        after_max=min(_rule(game,'study_cap'), intellect + high), gold=gold, bonus=bonus)
+    return scholarship.quote(officer, bonus)
 
 
 def study(game, state, payload, owner):
@@ -358,14 +354,15 @@ def study(game, state, payload, owner):
         raise GameError('這名武將的知已達學問所修學上限。')
     if city.gold < quote['gold']:
         raise GameError('本城金錢不足，操作未執行。')
-    after = min(_rule(game,'study_cap'), quote['before'] + quote['gain_min'] + state.rng.next() % (
-        quote['gain_max'] - quote['gain_min'] + 1))
+    _, _, low, high = scholarship.band(quote['before'])
+    roll = low + state.rng.next() % (high - low + 1)
+    after = min(scholarship.CAP, quote['before'] + scholarship.gain(roll))
     _charge(state, city, actor, quote['gold'], target, kind='study_officer')
     bonus = quote['bonus'] + after - quote['before']
     _pool(state)['study'][str(target)] = bonus
     officer.profile = learned_profile(state,target,_base_profile(game,state,target))
     details = dict(actor=state.officers[actor].person_id, target=officer.person_id,
-        gold=quote['gold'], before=quote['before'], after=after, bonus=bonus)
+        gold=quote['gold'], before=quote['before'], after=after, bonus=bonus, tier=quote['tier'])
     _emit(game, state, 'officer_studied', city, [actor, target], details)
     return details
 
@@ -530,17 +527,26 @@ def buy(game, state, payload, owner):
     return details
 
 
-def _prevention_quote(game, city, row, officer):
-    intellect = officer.profile.intellect
+def _prevention_work(game, intellect):
     # The signed v1 cost table ends at 99. Its final band also prices
     # intellect 100, with the actual ability used for the effect below.
     bands = _rule(game, 'prevention_cost_bands')
     _, low, high = next((band for band in bands if intellect <= band[0]), bands[-1])
+    return low, high
+
+
+def _prevention_quote(game, city, row, officer, price=None):
+    intellect = officer.profile.intellect
+    low, high = _prevention_work(game, intellect)
     gain_min = ((low * intellect // 100) * _rule(game,'prevention_effect_min')) // 10
     gain_max = ((high * intellect // 100) * _rule(game,'prevention_effect_max')) // 10
     repair_min = min(row['damage'], max(1, gain_min // 2))
     repair_max = min(row['damage'], max(1, gain_max // 2))
+    if price:
+        low, high = (disaster_costs.fee(base, price['factor']) for base in
+                     (disaster_costs.PREVENTION[0], disaster_costs.PREVENTION[-1]))
     return dict(gold_min=low, gold_max=high, gain_min=min(99-row['preparedness'], gain_min),
+        **({'cost_basis': price} if price else {}),
         gain_max=min(99-row['preparedness'], gain_max),
         preparedness_min=min(99, row['preparedness']+gain_min),
         preparedness_max=min(99, row['preparedness']+gain_max),
@@ -553,15 +559,21 @@ def prevent(game, state, payload, owner):
     city = _city(game, state, payload['city'], owner, kind='improve_prevention')
     actor = _actor(game, state, city, payload['actor'])
     row = _pool(state)['cities'][city.id]
-    quote = _prevention_quote(game, city, row, state.officers[actor])
+    officer = state.officers[actor]
+    price = disaster_costs.basis(disaster_costs.district(game, state, city.id), officer.profile)
+    quote = _prevention_quote(game, city, row, officer, price)
     if row['preparedness'] == 99 and not row['damage']:
         raise GameError('本城防災已滿且沒有災損，無須整備。')
     if city.gold < quote['gold_max']:
         raise GameError('本城金錢不足以支付防災最高報價，操作未執行。')
-    gold = quote['gold_min'] + state.rng.next() % (quote['gold_max']-quote['gold_min']+1)
+    low, high = _prevention_work(game, officer.profile.intellect)
+    roll = state.rng.next()
+    work = low + roll % (high-low+1)
+    bases = disaster_costs.PREVENTION
+    gold = disaster_costs.fee(bases[roll % len(bases)], price['factor']) if price else work
     effect = _rule(game,'prevention_effect_min') + state.rng.next() % (
         _rule(game,'prevention_effect_max')-_rule(game,'prevention_effect_min')+1)
-    raw_gain = ((gold * state.officers[actor].profile.intellect // 100) * effect) // 10
+    raw_gain = ((work * officer.profile.intellect // 100) * effect) // 10
     before_p, before_d = row['preparedness'], row['damage']
     gain, repair = min(99-before_p, raw_gain), min(before_d, max(1, raw_gain//2))
     _charge(state, city, actor, gold, kind='improve_prevention')
@@ -570,6 +582,8 @@ def prevent(game, state, payload, owner):
     details = dict(actor=state.officers[actor].person_id, gold=gold, gain=gain, repair=repair,
         preparedness_before=before_p, preparedness_after=row['preparedness'],
         damage_before=before_d, damage_after=row['damage'])
+    if price:
+        details['cost_factor'] = price['factor']
     _emit(game, state, 'prevention_improved', city, [actor], details)
     return details
 
@@ -875,11 +889,13 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                               (policy['grain_target'] - city.grain + batch - 1) // batch)
                 if batches:
                     choice = (trade, dict(city=key, actor=actor, direction='buy', batches=batches))
-            prevention = _prevention_quote(game, city, row, state.officers[actor])
-            if (choice is None and command_books.can_spend(state, owner, 'improve_prevention') and policy['auto_prevent'] and (row['damage'] or row['preparedness'] < policy['target_preparedness'])
-                    and prevention['gold_max'] <= available
-                    and (prevention['gain_max'] > 0 or row['damage'])):
-                choice = (prevent, dict(city=key, actor=actor))
+            if (choice is None and policy['auto_prevent'] and (row['damage'] or row['preparedness'] < policy['target_preparedness'])
+                    and command_books.can_spend(state, owner, 'improve_prevention')):
+                officer = state.officers[actor]
+                price = disaster_costs.basis(disaster_costs.district(game, state, key), officer.profile)
+                prevention = _prevention_quote(game, city, row, officer, price)
+                if prevention['gold_max'] <= available and (prevention['gain_max'] > 0 or row['damage']):
+                    choice = (prevent, dict(city=key, actor=actor))
             patients = [i for i in city.roster.officer_ids if _resident(game, state, city, i, absent=absent)
                 and state.officers[i].health < min(policy['heal_below'], state.officers[i].profile.health_max)]
             if choice is None and command_books.can_spend(state, owner, 'treat_officer') and policy['auto_treat'] and patients and _rule(game, 'medical_gold') <= available:
@@ -949,8 +965,14 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
     return results
 
 
-def view(game, state):
-    result = dict(schema=SCHEMA, rules=deepcopy(RULES), cities={}, factions={},
+def view(game, state, *, cost_cache=None):
+    rules = deepcopy(RULES)
+    if state is not None:
+        rules.update(deepcopy(game.catalog.data.get('facility_rules',{})))
+    rules.update(study_cap=scholarship.CAP, study_step=scholarship.STEP,
+                 study_bands=[[limit, fee, scholarship.gain(low), scholarship.gain(high)]
+                              for limit, fee, low, high in scholarship.BANDS])
+    result = dict(schema=SCHEMA, rules=rules, cities={}, factions={},
         equipment_catalog={slot:deepcopy(list(rows)) for slot,rows in
             (('weapon',_equipment().WEAPONS),('armor',_equipment().ARMORS))})
     if state is None:
@@ -960,7 +982,6 @@ def view(game, state):
     seats = public_granary.headquarters(game, state)
     if public_granary.enabled(state):
         result['headquarters'] = seats
-    result['rules'].update(deepcopy(game.catalog.data.get('facility_rules',{})))
     result['factions'] = {owner: dict(policy=deepcopy(policy)) for owner,policy in pool['factions'].items()}
     for key, city in state.cities.items():
         row = pool['cities'][key]
@@ -992,8 +1013,10 @@ def view(game, state):
         price = market_pricing.snapshot(game, state, key, row['town'])
         prevention = {}
         can_pay = ready and command_books.can_spend(state, city.owner, 'improve_prevention')
+        scope = disaster_costs.district(game, state, key, cost_cache) if actors else None
         for ident in actors:
-            quote = _prevention_quote(game, city, row, state.officers[ident])
+            officer = state.officers[ident]
+            quote = _prevention_quote(game, city, row, officer, disaster_costs.basis(scope, officer.profile))
             quote['can_prevent'] = can_pay and quote['can_prevent']
             prevention[str(ident)] = quote
         result['cities'][key]=dict(owner=city.owner,town=row['town'],preparedness=row['preparedness'],damage=row['damage'],
@@ -1027,8 +1050,10 @@ def view(game, state):
 def validate(game, state):
     _validate_rules(game)
     pool = _pool(state)
-    if not isinstance(pool,dict) or set(pool)-{'harvest', AI_DEVELOPMENT_FIELD}!=_FIELDS or pool['schema']!=SCHEMA:
+    if not isinstance(pool,dict) or set(pool)-{'harvest', AI_DEVELOPMENT_FIELD, disaster_costs.FIELD}!=_FIELDS or pool['schema'] not in (SCHEMA, scholarship.LEGACY):
         raise ValueError('Facilities schema')
+    if disaster_costs.FIELD in pool and not disaster_costs.valid(state, pool[disaster_costs.FIELD]):
+        raise ValueError('Disaster cost version')
     if AI_DEVELOPMENT_FIELD in pool:
         ai_version = pool[AI_DEVELOPMENT_FIELD]
         if (type(ai_version) is not int or ai_version not in (1, AI_DEVELOPMENT_VERSION)
@@ -1071,8 +1096,11 @@ def validate(game, state):
         if ident not in state.officers or not _int(bonus,1,89):
             raise ValueError('Facilities study reference')
         base=_base_profile(game,state,ident)
-        # Retain study earned while the previous catalog allowed enrollment.
-        eligible_before = ('intellect' in base.reviewed and base.source_stats['intellect'] < 80)
-        if ((base.intellect>=80 and not is_generated_ref(ident) and not eligible_before)
-                or bonus>89-base.intellect or state.officers[ident].profile!=learned_profile(state,ident,base)):
+        # Validate against the earliest attainable base, not today's career stage.
+        # v1 may already contain scores above 85; these cannot enroll again.
+        track = () if is_generated_ref(ident) else scholarship.path(game.catalog, state, ident)
+        start = game.catalog.data['start_year']
+        floor = scholarship.rating(track, start) if track else base.intellect
+        cap = RULES['study_cap'] if pool['schema'] == scholarship.LEGACY else scholarship.CAP
+        if bonus > cap-floor or state.officers[ident].profile != learned_profile(state, ident, base):
             raise ValueError('Facilities learned profile')

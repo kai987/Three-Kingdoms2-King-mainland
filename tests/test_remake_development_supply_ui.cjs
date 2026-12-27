@@ -47,3 +47,32 @@ const ui=development.create({getView:()=>view,cityName:()=> '成都',dialog,i18n
  ui.dispose();assert(!listeners.has('game-language-change'));
  console.log('development and battle supply UI: segmented quotes, clamp/max, pure reads, bilingual stats, escaped labels, actor quotes, stale and pending guards passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+{
+ const grain={land_stage:1,population_multiplier:1,land_multiplier:1,
+  farming:{natural:1015,total:1042,kind:'military',level:1,active:true,office:'軍屯主將',
+   officer:'<馬騰>',example:'piling',duty:{garrison:1500,workers:1200,relief:300,alarm:false}}};
+ const display=development.agriculture(grain);
+ assert.match(display,/data-agriculture-workers>1200/);
+ assert.match(display,/data-agriculture-relief>300/);
+ assert.match(display,/陳表與吳郡都尉顧承/);
+ assert.match(display,/新都都尉の陳表/);
+ assert.ok(!display.includes('<馬騰>'));
+ assert.match(display,/軍屯主将/);
+ const lease=development.agriculture({...grain,farming:{natural:1015,total:1033,kind:'civil_private',
+  level:2,active:true,office:'典農校尉',teams:20,tenths:5,example:'loulan',
+  split:{ordinary:5640,harvest:205,public:102,retained:103}}});
+ for(const text of ['楼蘭の西域長史','樓蘭的西域長史','data-agriculture-tenants>20屯 · 1000人',
+    'data-agriculture-share>50% · 50%','data-agriculture-public>102','data-agriculture-retained>103']){
+  assert.ok(lease.includes(text),text);
+ }
+ assert.ok(!lease.includes('data-agriculture-workers'));
+ const ox=development.agriculture({...grain,farming:{natural:1000,total:1000,
+  oxen:{district:'nanzhong',local:18,total:20,sources:[['<外城>',2]]}}});
+ assert.match(ox,/李恢在南中/);
+ assert.match(ox,/官牛の供給力 20/);
+ assert.match(ox,/&lt;外城&gt; 2/);
+ assert.ok(!ox.includes('<外城>'));
+ grain.farming.duty={garrison:1500,workers:300,relief:1200,alarm:true};
+ assert.match(development.agriculture(grain),/迎撃<\/dt><dd data-agriculture-relief>1200/);
+}

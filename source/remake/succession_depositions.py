@@ -12,6 +12,9 @@ _DEPOSITIONS = {
 
 def process(game, state):
     """Apply a documented change if the court still matches at the month boundary."""
+    if state.year == 189:
+        from . import han_court
+        return han_court.process(game, state)
     month = state.year, state.month
     rule = _DEPOSITIONS.get(month)
     if month == (260, 6):

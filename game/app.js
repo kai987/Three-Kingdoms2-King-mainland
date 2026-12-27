@@ -5,6 +5,7 @@ let cloudSave=null,cloudSaveUI=null;
 let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDevelopmentUI=null,diplomacyUI=null;
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
+let farmMode=0, familyMode=false;
 let weatherLayerVisible=false,disasterMap=null;
 const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
@@ -21,7 +22,14 @@ let observerPlaying=false,observerTimer=null,observerSpeed='normal';
 let observerYearSaving=false;
 const viewCache=typeof GameViewCache==='undefined'?null:GameViewCache.create();
 const localAutosave=typeof GameAutosave==='undefined'?null:GameAutosave.create({getRawSave:()=>request('/api/save?compact=1',undefined,{text:true}),getView:()=>view,isBusy:()=>busy,loadRawSave:loadSave,locale:()=>GameI18n.locale,onStatus:state=>{if(state.state==='error')notice(localAutosave.statusText(),true);}});
-document.addEventListener('game-language-change',()=>{localAutosave?.refresh();refreshDialogueFeedback();refreshPersonnelDialogue();if(setupPreview)setPreviewFaction(setupPreview.faction,setupPreview.focus);else if(view?.game?.battle&&!busy&&!dialog.open)renderBattle();});
+document.addEventListener('game-language-change',()=>{
+ localAutosave?.refresh();refreshDialogueFeedback();refreshPersonnelDialogue();
+ if(setupPreview){
+  setPreviewFaction(setupPreview.faction,setupPreview.focus);
+  // Title placement uses translated text lengths, including the western realms.
+  if($('#world-map'))renderMap();
+ }else if(view?.game?.battle&&!busy&&!dialog.open)renderBattle();
+});
 document.addEventListener('game-language-change',()=>{
  if(!setupPreview&&view?.game&&$('#world-map')){
   refreshRoadMapLanguage(view.catalog.map_road_status||[]);
@@ -35,7 +43,7 @@ const difficultyName=id=>({easy:'初級',normal:'中級',hard:'上級'}[id]||'�
 const $=s=>document.querySelector(s), dialog=$('#dialog'),survivorPreviews=new WeakMap();
 const shownRecruitOffers=new WeakSet();
 const gameAudio=GameAudio.page();
-const orderConfirmation=typeof GameOrderConfirmation==='undefined'||typeof GameCommandBooks==='undefined'?null:GameOrderConfirmation.create({document,books:GameCommandBooks,getView:()=>view,cityName:id=>cityName(id),i18n:GameI18n,onSound:cue=>gameAudio.play(cue)});
+const orderConfirmation=typeof GameOrderConfirmation==='undefined'||typeof GameCommandBooks==='undefined'?null:GameOrderConfirmation.create({document,books:GameCommandBooks,getView:()=>view,cityName:id=>cityName(id),personName:id=>name(id),i18n:GameI18n,onSound:cue=>gameAudio.play(cue)});
 const battleScene=typeof GameBattleScene==='undefined'?null:GameBattleScene.create({i18n:GameI18n,portraits:GamePortraits,name:id=>name(id),canInteract:()=>!busy&&!document.querySelector('dialog[open]'),onPiece:id=>siegeUI?.pick(id),onSelect:selectBattleUnit,onCell:selectBattleCell,onNavigate:navigateBattleCell,onConfirmMove:confirmBattleMove,onCancelMove:()=>{if(!busy){battleDestination=null;renderBattle();}},onSound:scene=>{
  gameAudio.setScene(scene.kind.startsWith('duel')?'duel':'battle');
  gameAudio.play(typeof GameBattleView==='undefined'?'attack':GameBattleView.sceneCue(scene));
@@ -772,7 +780,7 @@ function openRoadSafety(){
 // keep their recorded versions, including rules that were originally off.
 function newCampaignRules(fullWorld=false){
  return {
-  public_granary_version:1,disaster_rules_version:fullWorld?20:19,
+  public_granary_version:1,disaster_rules_version:fullWorld?20:19,disaster_cost_version:1,
   weather_rules_version:23,weather_forecast_version:231,weather_options:{exceptional_cold_wave:true,coastal_ice:true},
   ai_logistics_strategy_version:212,army_ration_budget_rules_version:306,
   node_refill_rules_version:3062,node_wait_rules_version:307,
@@ -791,13 +799,14 @@ function newCampaignRules(fullWorld=false){
 function expandedPreview(base,pack){
  if(pack.late&&base.year>=pack.late_year)pack={...pack,...pack.late};
  else if(pack.middle&&base.year>=pack.middle_year)pack={...pack,...pack.middle};
+ else if(pack.transition&&base.year>=pack.transition_year)pack={...pack,...pack.transition};
  const station=pack.stations?.[base.xiyu_station];
  const rows=station?pack.cities.map(c=>c.id==='xiyu'?{...c,position:station.position}:c):pack.cities;
  const ids=rows.map(c=>c.id);
  const roads=station?pack.regional_roads.map(r=>station.roads[r.id]??r):pack.regional_roads;
  const add=(field,values)=>[...(base[field]||[]),...values];
  const extend=(field,value)=>({...base[field],...Object.fromEntries(rows.map(c=>[c.id,value(c)]))});
- const option={...base,full_world:true,cities:base.cities+rows.length,
+ const option={...base,full_world:true,silk_court:pack.initial_owners.merv?.slice(6),cities:base.cities+rows.length,
   map_cities:add('map_cities',rows),active_cities:add('active_cities',ids),added_city_ids:add('added_city_ids',ids),
   factions:add('factions',pack.factions),faction_resources:{...base.faction_resources,...pack.faction_resources},
   faction_colors:{...base.faction_colors,...pack.faction_colors},
@@ -1080,6 +1089,18 @@ function selectFaction(){
   <p id="setup-summary" class="small" aria-live="polite"></p>
   <details class="setup-options"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">進階設定與劇本資料</span><span data-locale-only="ja" data-l10n-native="ja">詳細設定・シナリオ資料</span></summary>${catalogSummary}<p id="lifespan-help" class="small">${battleText('選「無」時，武將不會因年齡自然死亡。','「なし」では、武将は加齢による自然死を迎えません。')}</p><details class="difficulty-notes"><summary>游戏难度</summary><p class="small" id="difficulty-help">简单：较少进攻，使用普通攻击；普通：长期目标、双路协同；困难：更积极进攻、三路协同与完整计略评估。各档沿用相同的资源与战斗规则。</p></details>
   ${option.main_scenario?`<details class="scenario-notes"><summary>剧本资料与配置范围</summary>${scenarioKind}<p>${escapeHtml(option.main_scenario.summary)}</p>${scenarioExtra}<p>本作${option.cities}城改编，现有${option.configured}份完整属性。${option.main_scenario.virtue_default_policy?'部分德值按用户指定暂设60，人物库可查评分来源。':''}新年代的部分归属为前后快照推定，未确认者不自动入场。</p>${option.main_scenario.city_chronology_note?`<p class="small">${escapeHtml(option.main_scenario.city_chronology_note)}</p>`:''}${scenarioSource}</details>`:scenarioKind}
+  <label class="field" for="family-mode">${battleText('家族試行','家族の試行')}<select id="family-mode">
+   <option value="off">${battlePlain('關閉','オフ')}</option>
+   <option value="on" ${familyMode?'selected':''}>${battlePlain('婚配、生育與動態文吏','婚姻・子育て・文吏の男女比')}</option>
+  </select></label>
+  <label class="field" for="farm-mode">${battleText('農政試行','農政の試行')}<select id="farm-mode">
+   ${[['原有糧產','従来の収穫'],['GIS 自然糧產','GIS 自然収量'],['自然糧產＋屯田','自然収量＋屯田'],
+     ['屯田＋史實推廣','屯田＋史実の奨励策'],['史實推廣＋電腦經營','史実の奨励策＋自動経営'],['電腦經營＋官牛供應','自動経営＋官牛の供給'],['官牛商隊運輸與互市','官牛の商隊輸送と互市'],
+     ['③ 牧場與軍馬','③ 牧場と軍馬'],['④ 地域生產與工坊','④ 地域生産と工房'],['⑤ 造船場與船隊','⑤ 造船場と船隊'],
+     ['⑥ 實物易貨與幣制','⑥ 物々交換と貨幣政策'],['⑦ 全部啟用 · 經營與護送','⑦ 全機能・経営と護送']].map(([zh,ja],n)=>
+    `<option value="${n}" data-l10n-native="${GameI18n.locale}" ${farmMode===n?'selected':''}>${battlePlain(zh,ja)}</option>`).join('')}
+  </select></label>
+  <p class="small">${battleText('試行僅用於新局。自然糧產依城區地形、熱量、降水與河流決定。史實劇本選史實壽命時，部分武將會逐年成長。','試行は新規開始時のみ選べます。地形・気温・降水・河川で収穫が変化します。史実シナリオで寿命を史実にすると一部の武将が年代に応じて成長します。')}</p>
   <details class="seed-settings"><summary>随机种子</summary><label class="seed-label" for="seed">随机种子<input id="seed" type="number" min="1" max="4294967295" step="1" value="2026" aria-describedby="seed-help"></label><p id="seed-help" class="small">控制招募、战斗等随机判定；相同种子与操作可重现战局。</p></details></details></div>`;
   $('#inspector').classList.add('setup-menu');
   const observerEntry=view.catalog.observer_mode?`<button id="begin-observation" aria-describedby="observation-help">${battleText('開始觀戰','観戦を開始')}</button>`:'';
@@ -1215,6 +1236,8 @@ function selectFaction(){
    $('#full-world').focus();
   };
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
+  $('#family-mode').onchange=event=>{familyMode=event.target.value==='on';};
+  $('#farm-mode').onchange=event=>{farmMode=Number(event.target.value);};
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
   bindNumberInput($('#seed'));
   const start=async f=>{
@@ -1224,7 +1247,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:farmMode-4}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
@@ -1278,7 +1301,7 @@ function setPreviewFaction(id,focus=null,reveal=false){
   <span class="court-cities">${battleText('城池','都市')}<b>${count}</b></span>`;
  const note=battleText('地圖已預覽本劇本歸屬，開始後才建立新戰役。','開始時の所属を表示中です。確定すると新しく開始します。');
  $('#setup-summary').innerHTML=`${previewRulerPortrait(preview,chosen)}<span class="setup-summary-copy">
-  <strong>${flag}${escapeHtml(factionDisplayName(chosen))}</strong>${location}<span class="court-resources">${setupResourceSummary(chosen.id,preview)}</span><small>${note}</small></span>`;
+  <strong${chosen.world_realm?' data-world-title':''}>${flag}${escapeHtml(factionDisplayName(chosen))}</strong>${location}<span class="court-resources">${setupResourceSummary(chosen.id,preview)}</span><small>${note}</small></span>`;
  const banner=$('#setup-summary').querySelector?.('.court-banner');
  if(banner&&/^#[\da-f]{6}$/i.test(colour))banner.style.setProperty('--standard',colour);
  if(reveal&&selected){
@@ -1689,9 +1712,7 @@ function bindDistrictPreview(preview,active,world){
    `<path data-district-hit="${escapeHtml(active[i].id)}" fill="transparent" d="${d}"/>`
   ).join('')||'';
   layer.innerHTML=active.map(({id},i)=>{
-   const ink=mesh.details?.[i];
-   return `<path data-district="${escapeHtml(id)}" data-area="${mesh.areas.get(id)}" fill="${colours[i]}" d="${mesh.paths[i]}"${ink!=null?' style="stroke:none"':''}${hits?' pointer-events="none"':''}/>`+
-    (ink?`<path pointer-events="none" class="coast-rim" d="${ink}"/>`:'');
+   return `<path data-district="${escapeHtml(id)}" data-area="${mesh.areas.get(id)}" fill="${colours[i]}" d="${mesh.paths[i]}"${hits?' pointer-events="none"':''}/>`;
   }).join('')+hits+`<path class="province-borders" d="${mesh.provincePath}"/><path class="district-outline"/>`;
   return true;
  }
@@ -1703,8 +1724,7 @@ function bindDistrictPreview(preview,active,world){
   current=path;
   const d=path.getAttribute('d'),box=path.getBBox();
   path.classList.add('inspected');
-  const next=path.nextElementSibling;
-  layer.lastElementChild.setAttribute('d',next?.classList.contains('coast-rim')?next.getAttribute('d'):d);
+  layer.lastElementChild.setAttribute('d',d);
   shape.setAttribute('viewBox',[box.x,box.y,box.width,box.height].join(' '));
   shape.firstElementChild.setAttribute('d',d);
   const province=globalThis.GameMapAdministration?.provinces[id];
@@ -1745,7 +1765,7 @@ function renderMap(){
  const game=view.game,preview=setupPreview,owners=preview?.initial_owners||Object.fromEntries(Object.values(game?.cities||{}).map(c=>[c.id,c.owner]));
  const campaignWorld=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
  const fullWorld=!!(preview||view.catalog).full_world;
- const camp=(preview||view.catalog).steppe_camp;
+ const {steppe_camp:camp,silk_court:court}=preview||view.catalog;
  const extent=globalThis.GameMapExtent;
  if(fullWorld){
   if(extent&&!extent.active)extent.select(true);
@@ -1882,7 +1902,7 @@ function renderMap(){
   const grade=camp===c.id?locationText('南匈奴營地','南匈奴の野営地'):rim?.isCamp(c.id)?locationText('季節營地','季節野営地'):
    globalThis.GameMapLandscape?.tierName(tier,GameI18n.locale==='ja')||type;
   const position=outpost?'':` x="${x}" y="${y}"`;
-  const local=globalThis.RegionalArt?.town(c.id,camp);
+  const local=globalThis.RegionalArt?.town(c.id,camp,court);
   const layers=site
    ?`<path d="M${x-9},${y} L${x},${y-9} L${x+9},${y} L${x},${y+9} Z" fill="#102824" fill-opacity=".75" stroke="#fff" stroke-width="2" stroke-dasharray="4 2"/>`
    :castleSprite(factionCastleColors(owner),position,!local&&rim?.isCamp(c.id)?'camp':tier,globalThis.GameMapLandscape?.standard?.(factionsById.get(owner),date)||factionsById.get(owner)?.captain,outpost?[0,0]:[x,y],local);
@@ -1922,7 +1942,7 @@ function renderMap(){
   const oneway=hazardous&&r.from==='yinping'&&r.to==='shujun';
   return `<g data-road="${r.from}-${r.to}"${oneway?' data-oneway="yinping-shujun"':''}><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"${oneway?' marker-end="url(#oneway-road-arrow)"':''}/></g>`;
  }).join('');
- const docks=!chart?.gis&&chart?.harbourRoad?globalThis.GameHarbours.scene(chart,paintRoad,camp):null;
+ const docks=!chart?.gis&&chart?.harbourRoad?globalThis.GameHarbours.scene(chart,paintRoad,camp,court):null;
  const drawnAccess=new Set(),drawnRiverReaches=new Set();
  const firstAccess=part=>{if(part.mode!=='land')return true;const key=mapAccessKey(part.points);if(drawnAccess.has(key))return false;drawnAccess.add(key);return true;};
  const expansionRoads=chart?.gis?'':preview?.world||!preview&&view.catalog.world?view.catalog.map_presentation.expansion_connections.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>r.draw.map((part,index)=>{if(hazardous&&(part.mode==='sea'||docks&&r.draw.some(p=>p.mode==='sea')||!firstAccess(part)))return '';const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';return part.mode==='sea'?`<path class="coastal-lane" d="${d}" data-coastal-route="${r.from}-${r.to}"/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;})).join(''):'';
@@ -1954,7 +1974,7 @@ function renderMap(){
   return part.mode==='sea'?`<path class="coastal-lane${discovered?' discovered-lane':''}" d="${d}" data-coastal-route="${r.from}-${r.to}" data-sea-route="${escapeHtml(r.id||r.from+'-'+r.to)}"${discovered?' data-discovered-route="'+escapeHtml(r.id||r.from+'-'+r.to)+'"':''}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
  const riverLines=preview?.river_routes||view.catalog.river_routes||[];
- const survey=chart?.gis?.scene({activeIds,centres,camp,seaRoutes,riverLines:riverLines.filter(roadAvailable),discoveredIds});
+ const survey=chart?.gis?.scene({activeIds,centres,camp,court,seaRoutes,riverLines:riverLines.filter(roadAvailable),discoveredIds});
  const canalWater=globalThis.GameCanals?.layer(riverLines,date,smoothMapPath)||'';
  const navigableRivers=chart?.gis?'':riverLines.filter(r=>roadAvailable(r)&&activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>(r.draw||[]).map((part,index)=>{
   if(docks&&part.mode==='land'){
@@ -2382,6 +2402,12 @@ function cityMonsoonShipments(id){
   ${monsoonRangeText(row.interval)}${row.credit_cap==null?'':` · ${battleText('在途計入上限','輸送中の算入上限')} ${row.credit_cap.toLocaleString(GameI18n.locale)}`}${row.received===null?'':` · ${battleText('實際入倉','実際の入庫量')} ${row.received}`}</p>`).join('');
 }
 
+// In the volunteer opening the engine assigns a field commander automatically.
+// Distinguish that role from the historical office of commandery administrator.
+function localCommandLabel(id,year,history,owner){
+ return year===184&&owner===history?.opening?.owner&&history?.opening?.basis==='youzhou_184'?
+  (id==='fanyang'?battleText('義將','義将'):battleText('守將','守将')):battleText('太守','太守');
+}
 async function showCityInformation(id,{local=false}={}){
  const preview=setupPreview,title=cityName(id)+' · 城池资料',close='<button data-cancel autofocus>关闭资料</button>';
  // Live inspection already has the roster. Open once and let the active
@@ -2421,7 +2447,7 @@ async function showCityInformation(id,{local=false}={}){
    ${developmentStats}
    ${GameI18n.t(cityName(id))!==GameI18n.t(seatName(id))?`<p class="small" data-city-alias>${cityCommandText('城址別稱','別称')} ${escapeHtml(seatName(id))}</p>`:''}
    ${administration?`<p class="small" data-city-administration>${cityCommandText(`建置 ${administration.zh}`,`行政区分 ${administration.ja}`)}</p>`:''}
-   ${governor?`<p data-city-governor="${escapeHtml(String(governor.id))}">${battleText('太守','太守')} <span>${escapeHtml(governor.name)}</span></p>`:''}
+   ${governor?`<p data-city-governor="${escapeHtml(String(governor.id))}">${localCommandLabel(id,data.year,history,c.owner)} <span>${escapeHtml(governor.name)}</span></p>`:''}
    ${history?.summary_i18n?`<div class="city-island-status" data-island-status="${id}"><p data-locale-only="zh-Hant" data-l10n-native="zh-Hant">${escapeHtml(history.summary_i18n['zh-Hant'])}</p><p data-locale-only="ja" data-l10n-native="ja">${escapeHtml(history.summary_i18n.ja)}</p></div>`:''}
    ${naming?.detail?`<p class="small">${escapeHtml(naming.detail)}</p>`:''}
    ${history?`<details class="scenario-notes city-history"><summary>年代与开局归属依据</summary>${sourceEvidence(`<p>${escapeHtml(history.detail)}</p>${openingNote}${historySources}`,history.detail_ja||'都市の年代・開始時所属について、史料の記録と本作の配置設定を区別しています。詳細な根拠と資料の精度は原資料で確認できます。')}<p>驻将按攻略参考、君主营地和同势力防务调配安排；史料任职会单独注明，不代表所有驻将均为史实郡守。</p>${garrisonHistory}</details>`:''}
@@ -2529,8 +2555,15 @@ function bindCityGrainWarning(container){
  const button=container.querySelector('[data-city-grain-aid]');
  if(button)button.onclick=()=>diplomacyInterface()?.open({aidCity:button.dataset.cityGrainAid});
 }
+function openCouncilAt(cityId,tab,diplomatic=false){
+ return GameStrategy.open({diplomatic,
+  dialog,dialogue:openDialog,history:showHistoryChoices,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
+  city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id)),
+  supply:id=>delegationInterface()?.open(id,'logistics'),aid:id=>diplomacyInterface()?.open({aidCity:id})
+ },cityId,tab);
+}
 function diplomacyInterface(){
- if(!diplomacyUI&&typeof GameDiplomacy!=='undefined')diplomacyUI=GameDiplomacy.create({getView:()=>view,cityPoint,cityName,factionName:faction,openDialog,command,dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
+ if(!diplomacyUI&&typeof GameDiplomacy!=='undefined')diplomacyUI=GameDiplomacy.create({openMarriage:id=>openCouncilAt(id,'family',true),getView:()=>view,cityPoint,cityName,factionName:faction,openDialog,command,dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
  return diplomacyUI;
 }
 function refreshDiplomacyButton(){
@@ -3170,7 +3203,7 @@ function showDisasterAdvice(){
   const actor=item.payload.actor;
   return `<li data-advice-kind="${item.kind}" data-advice-city="${escapeHtml(item.city)}">
    <div><strong>${escapeHtml(cityName(item.city))} · ${title}</strong><p>${reason}</p>
-   <small>${actor!=null?`${t('執行','担当')} ${escapeHtml(name(actor))} · `:''}${expense}</small></div>
+   <small>${actor!=null?`${t('執行','担当')} ${escapeHtml(name(actor))} · `:''}${expense}</small>${item.cost_basis?GameFacilities.disasterCost(item.cost_basis,GameI18n.locale):''}</div>
    <button type="button" data-adopt="${index}">${t(`採納 · ${item.books} 張命令書`,`採用・命令書 ${item.books} 枚`)}</button>
   </li>`;
  }).join('');
@@ -3310,7 +3343,7 @@ function cityPortraitStats(city){
  const population=t.city_development?.cities?.[city.id]?.population??view.game.extension?.city_development?.cities?.[city.id]?.population;
  const troops=city.roster.officer_ids.reduce((n,i)=>n+(view.game.officers[i]?.troops||0),0);
  const items=[
-  [battleText('太守','太守'),governor!=null&&view.game.officers[governor]?escapeHtml(name(governor)):'—'],
+  [localCommandLabel(city.id,view.game.year,t.city_history?.[city.id],city.owner),governor!=null&&view.game.officers[governor]?escapeHtml(name(governor)):'—'],
   [battleText('人口','人口'),population?.toLocaleString('en-US')??'—'],
   [battleText('駐軍','駐屯兵'),troops.toLocaleString('en-US')]
  ];
@@ -3386,11 +3419,7 @@ function renderCity(){
  if($('#transfer'))$('#transfer').onclick=()=>transferCity(city);
  if(view.catalog.civil_staff&&$('#civil-staff'))$('#civil-staff').onclick=()=>showCivilStaff(city.id);
  const strategyButton=$('#strategy-open');
- if(strategyButton)strategyButton.onclick=()=>GameStrategy.open({
-  dialog,dialogue:openDialog,history:showHistoryChoices,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
-  city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id)),
-  supply:id=>delegationInterface()?.open(id,'logistics'),aid:id=>diplomacyInterface()?.open({aidCity:id})
- },city.id);
+ if(strategyButton)strategyButton.onclick=()=>openCouncilAt(city.id);
  if($('#city-domestic'))$('#city-domestic').onclick=()=>delegationInterface()?.open(city.id,'domestic');
  const logistics=$('#city-logistics'),supply=$('#court-supply'),diplomacy=$('#court-diplomacy');
  if(logistics)logistics.onclick=()=>delegationInterface()?.open(city.id,'logistics');
@@ -4301,7 +4330,10 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
   abilityEvidence=`<p>${dates}</p>${sourceLinks?`<p>${sourceLinks}</p>`:''}`;
  }
  const pendingNote=p.alive==null?{pending_capacity:'本剧本所属势力的城内容量不足，本人尚未加入战局，不计入在籍人数。',scenario_excluded:'本剧本明确设为不登场，不会在后续月份自动加入。',pending_history:'本剧本的所属或驻城尚待考证，未自动加入战局。',pending_faction:'本剧本尚未接入所属势力，未自动加入战局。'}[a?.status]:null;
- openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${reviewLine}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}<p class="small">${p.review_547?battleText('政治','政治は'):p.politics_source==='estimated'?battleText('政治由知力與德值按 2 比 1 估算。','政治は知力と徳を 2 対 1 で加重した推定値です。'):battleText('五項基礎能力採用《三國志14》數值。','基本能力5項目は『三國志14』の値です。')}${battleText('影響農商開發、旬糧、親善、同盟、勸誘及策反。','農業・商業開発、旬ごとの兵糧、親善、同盟、勧誘と寝返りに影響します。')}</p>${p.study_gain?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">目前知 ${p.intellect}＝開局來源知 ${p.base_intellect}＋本局學問所成長 ${p.study_gain}；學習不會改寫人物來源資料。</p><p class="small" data-locale-only="ja" data-l10n-native="ja">現在の知 ${p.intellect}＝開始時の知 ${p.base_intellect}＋この戦役の学問所の成長 ${p.study_gain}。人物の出典データは書き換えません。</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a):''}${p.alive?`<p>当前战局：${escapeHtml(p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
+ openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${reviewLine}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}<p class="small">${p.review_547?battleText('政治','政治は'):p.politics_source==='estimated'?battleText('政治由知力與德值按 2 比 1 估算。','政治は知力と徳を 2 対 1 で加重した推定値です。'):battleText('五項基礎能力採用《三國志14》數值。','基本能力5項目は『三國志14』の値です。')}${battleText('影響農商開發、旬糧、親善、同盟、勸誘及策反。','農業・商業開発、旬ごとの兵糧、親善、同盟、勧誘と寝返りに影響します。')}</p>${p.career||p.study_gain?`<p class="small" data-career>${battleText(
+  `本年基礎知 ${p.career?.base??p.base_intellect} · 修學 ＋${p.study_gain||0} · 目前知 ${p.intellect}`,
+  `本年の基礎知 ${p.career?.base??p.base_intellect}・修学 ＋${p.study_gain||0}・現在の知 ${p.intellect}`)}
+  ${p.career?.next_year?battleText(`下次成長 ${p.career.next_year} 年 · 成熟值 ${p.career.final}`,`次の成長は${p.career.next_year}年・最終基礎値 ${p.career.final}`):''}</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a):''}${p.alive?`<p>当前战局：${escapeHtml(p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
  if(typeof GameDialogue!=='undefined'){
   const notes=['zh-Hant','ja'].map(language=>{
    const basis=GameDialogue.relation(view,id,language);

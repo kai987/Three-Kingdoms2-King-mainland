@@ -24,6 +24,7 @@
   path:'/assets/frontier/'+key+'.webp',width:224,height:224});
  function civilEntry(key){
   if(typeof key!=='string')return null;
+  if(/^kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)$/.test(key))return frontier(key);
   if(/^local-[a-z_]{2,24}-[1-5]$/.test(key))return frontier(key);
   // Existing saves and expired candidate snapshots keep their original keys.
   if(!/^clerk-(?:[123]|0[1-9]|10)$/.test(key))return null;

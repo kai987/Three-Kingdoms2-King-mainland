@@ -5,7 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'source'))
-from remake.history_arc import STORIES, SURRENDER, DEATH, RAIDS, SPIRIT, EXPEDITIONS
+from remake.youzhou import CHAPTERS as YOUZHOU
+from remake.history_arc import STORIES, SURRENDER, DEATH, RAIDS, SPIRIT, EXPEDITIONS, FRIENDLY
 
 
 def entry(s):
@@ -17,6 +18,10 @@ def entry(s):
     chapter = book+'/卷'+s.source[1:].zfill(2)
     sides = list(dict.fromkeys(owner for _,owner in s.seats))
     action = {
+        'zhuo':('聚眾扶漢','義勇兵を募る'),
+        'zoujing':('應校尉之召','校尉の招きに応じる'),
+        'guangyang':('州郡長官遇害','刺史と太守を失う'),
+        'zhoumu':('採納州牧之議','州牧の設置を認める'),
         'southrevolt':('羌渠身亡，於夫羅統領在外部眾','羌渠が死亡し、於夫羅が出征部隊を率いる'),
         'southescort':('騎兵護送天子','騎兵が天子を護衛'),
         'xiyu':('遣使撫勞西域三國 · 城池歸屬不變','西域三国に返使を送る · 都市の所属は変わらない'),
@@ -55,9 +60,15 @@ def entry(s):
     if morale:
         effect=tuple(t+f' · 士氣 {morale:+d}' if i==0 else t+f' · 士気 {morale:+d}' for i,t in enumerate(effect))
     if len(sides)==2 and key not in SURRENDER:
-        delta=10 if key in ('himiko','seal') else -8
+        delta=10 if key in FRIENDLY else -8
         effect=tuple(t+f' · 外交 {delta:+d}' for t in effect)
     sources = [chapter]
+    if key == 'guangyang':
+        sources = ['後漢書/卷8']
+    if key == 'zhuo':
+        sources.extend(('三國志/卷36', '三國志/卷38'))
+    if key == 'zhoumu':
+        sources.append('後漢書/卷8')
     if key == 'southescort':
         sources.append('資治通鑑/卷061')
     if key == 'southcourt':
@@ -71,6 +82,10 @@ def entry(s):
         row['intro'] = (
             '「司馬昭之心，路人所知也。」曹髦決意親討司馬昭。王經苦諫，王沈、王業卻已出宮告密。宮中僅有數百人可用，還要拔劍登輦，親自出宮嗎？',
             '「司馬昭の心は道行く者さえ知っている」。曹髦は自ら司馬昭を討つと決めた。王経は諫めたが、王沈と王業はすでに宮中を抜け出し密告した。手勢はわずか数百人。それでも剣を抜き、輦に乗って出撃するか。')
+    if key in YOUZHOU:
+        row['opening'] = dict(year=s.start//12, month=s.start%12+1, sides=sides,
+                              cities=[c for c,_ in s.seats], people=[p for p,_,_ in s.cast],
+                              morale=morale, relation=delta if len(sides)==2 else 0)
     if key == 'xiyu':
         row['intro'] = (
             '鄯善、龜茲、于闐的使者越過流沙，帶著方物來到洛陽。西域久未通使，今可遣使回訪，重開往來。陛下意下如何？',

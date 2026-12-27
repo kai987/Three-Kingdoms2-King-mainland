@@ -215,6 +215,26 @@
    ['clerk',d.branch==='record'?c.t('待我把商旅所見記入城中簿冊。','商人の見聞を当地の記録に残しましょう。'):
     c.t('請撥給盤纏，派人沿商道查訪。','旅費をいただき、街道に人を遣わして確かめましょう。')]
   ],
+  historical_arc_zhuo:(c,d)=>[
+   ['other',c.t('玄德，張世平、蘇雙留下這筆資財，鄉里願相隨的人也都到了。','玄徳、張世平と蘇双が資金を置いていった。郷里の者も集まっている。')],
+   ['subject',d.branch==='record'?c.t('雲長，請你點齊人馬。我去向兩位先生道謝。','雲長、人馬をそろえてくれ。私はお二人に礼を述べてこよう。'):
+    c.t('先把鄉里的老弱安頓好，出兵的事容後再議。','まず郷里の年寄りや子供を守ろう。出陣はその後だ。')]
+  ],
+  historical_arc_zoujing:(c,d)=>[
+   ['other',c.t('玄德，州郡正徵義兵。你在涿縣募得的人馬，可願與我同行？','玄徳、州郡では義勇兵を募っている。涿県の兵を率いて、私と共に来てくれぬか。')],
+   ['subject',d.branch==='record'?c.t('備願聽校尉調遣。請告知會師之處。','校尉のご指図に従います。合流の場所をお知らせください。'):
+    c.t('涿縣守備空虛，恕備不能遠行。','涿県の守りが手薄です。遠出はご容赦ください。')]
+  ],
+  historical_arc_guangyang:(c,d)=>[
+   ['messenger',c.t('薊城急報！廣陽黃巾已衝到官署前了！','薊から急報です！ 広陽の黄巾勢が官衙の前まで押し寄せました！')],
+   ['clerk',d.branch==='record'?c.t('刺史郭勳、太守劉衞遇害。請即傳令諸門，收攏守卒。','刺史の郭勲と太守の劉衛が殺害されました。各門に伝令を出し、守備兵を集めましょう。'):
+    c.t('官署已增派守衛，吏民正從側門撤離。','官衙の警備を増やしました。役人と住民は脇門から避難中です。')]
+  ],
+  historical_arc_zhoumu:(c,d)=>[
+   ['subject',c.t('刺史威輕，難以制亂。請選重臣為州牧，鎮撫一方。','刺史の権限では乱を鎮められませぬ。重臣を州牧に任じ、各地の治安を委ねては。')],
+   ['messenger',d.branch==='record'?c.t('朝廷已納其議，命劉焉牧益州、劉虞牧幽州。','朝廷は進言を容れ、劉焉を益州牧に、劉虞を幽州牧に任じました。'):
+    c.t('朝議未決，各州暫依舊制行事。','朝議はまとまらず、各州はひとまず従来の制度を保ちます。')]
+  ],
   historical_arc_xiyu:(c,d)=>[
    ['messenger',c.t('陛下，鄯善、龜茲、于闐三國使者在殿外候見。','陛下、鄯善・亀茲・于闐の使節が拝謁を願っております。')],
    ['subject',d.branch==='record'?
@@ -410,6 +430,10 @@
   }
   if(kind==='relieve_city'||kind==='rebuild_city'){
    const change=before?.catalog?.facilities?.cities?.[payload.city]?.recovery;
+   if(kind==='relieve_city'&&change?.grain&&change.relief_quotes){
+    const paid=before.game?.cities?.[payload.city]?.gold-after?.game?.cities?.[payload.city]?.gold;
+    if(Number.isSafeInteger(paid)&&paid>0)return reply(c.t(`已支出 ${paid} 金、發糧 ${change.grain}，在本城安置 ${change.grain} 人。`,`資金 ${paid} と兵糧 ${change.grain} を使い、${change.grain} 人を市内で受け入れました。`));
+   }
    if(kind==='relieve_city'&&change?.grain)return reply(c.t(`已發糧 ${change.grain}，在本城安置 ${change.grain} 人。`,`兵糧 ${change.grain} を支給し、${change.grain} 人を市内で受け入れました。`));
    if(kind==='rebuild_city'&&change?.repair)return reply(c.t(`已修復 ${change.repair} 點震損。`,`震災による被害を ${change.repair} 回復しました。`));
    return reply(c.t('已核對重建和安置記錄。','復興と受け入れの記録を確認しました。'));

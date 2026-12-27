@@ -1,0 +1,44 @@
+{
+  "cases": {
+    "court-core": {
+      "catalogs": 0,
+      "prior_view": "2cb3747bc5ac4efc716622fae87bf42f4ac0c1824ae50bac5a6aba7b6ad60c5b",
+      "save": "e29fc2ccb8a60bf844b16234547638653519c82efc1d1880eff4081fd2720722",
+      "state": "557da88ae9c32cab3775c14567cdc5f0fb0d18b44550ca1608645b6b77f8690a",
+      "view": "207f518fc383c248af28a77b655f1ba3e72b983935db6b7507ce8cee77b009c9"
+    },
+    "court-world": {
+      "catalogs": 0,
+      "prior_view": "e6409a8f11a1c67c86a547c21b813f413a9ae3f9f988f64521483482d71b8e0d",
+      "save": "38f63c7ba6a2d5523d449f144f263cd7f55843516f9cedb6fc7404c13cb9743d",
+      "state": "dec08011c170a09a53306f82da5a59d27b6422653bf0e3209a70a52e44e750fe",
+      "view": "a6ade6035a41b0a04509588ffa344cf5b265260b9d587f0873f4efb718b9e5c5"
+    },
+    "original-core": {
+      "catalogs": 1,
+      "save": "e8081529c695ea71ae6d0f7e45bda44074e313bf2df680d261143fd44e96cebf",
+      "state": "3051bc42bbc3b5e6783fcae235d51de836918d3f16758a29676f280ce712ecbd",
+      "view": "d01466cbca43aaefba35ac1736137537c014e979feca5f73ce5f362cda41453f"
+    },
+    "original-world": {
+      "catalogs": 1,
+      "save": "452ddfe93ec0ed05712de0fc107965369227b6618d51518c17aeab8d7652ea2d",
+      "state": "3ac3134e95404e522a811a03d89677ba95d6e8a8314b2f942e9776318bfe860c",
+      "view": "61af1dec5d9826a1925c9d36456fdc4e84c581eae3cdf9b75ca7056414fb7f37"
+    },
+    "youzhou-core": {
+      "catalogs": 1,
+      "save": "58028f90dfe5a680a06529ba337d74dea8bf892bbd2b4df5e730ad650bbdd0b7",
+      "state": "a2c9e6f4d064ac75c54646265d1602b75a93225d795605285d02d3564db80c3d",
+      "view": "31dd1de694a37ad98fb41698da282ee9e80b5efa895649c1ca4dbe0b9cfff3d8"
+    },
+    "youzhou-world": {
+      "catalogs": 1,
+      "save": "b8a5eb37b0b78bde633e6837171a906dcfec7d40ba31bc8a50f7c0d81ed4e380",
+      "state": "18b42c1f2627361b27a42b0482e669b36897cfe54aad456f9a7ab59a35bf1bd4",
+      "view": "e338fc72a436ecf253a459b92dd498da50c8ce41166ffb0436ed23836e8f0e72"
+    }
+  },
+  "stopped": [],
+  "unmatched": []
+}

@@ -58,13 +58,21 @@ NAMES = {
     'taxila': '毗沙 伐摩羅 迦膩羅 波瑪 羅妮',
     'tamralipti': '笈多 達多 婆蘇 蓮華 蜜多羅',
     'madurai': '阿里萬 毗蘭 摩蘭 瑪拉 薇妮',
+    'arsacid': '米赫蘭 奧羅達 維斯坦 羅珊 娜希德',
+    'sasan': '法魯赫 阿爾達 古德爾 瑪希娜 希琳',
+    'kangju': '阿勒都 那毗達 拔延 阿依娜 蘇勒迦',
+    'sogd': '那內達 康弗 史延達 娜娜依 米維娜',
+    'dayuan': '毗羅伽 弗羅延 宛達 奧希雅 蘭珂',
+    'khwarazm': '法爾納 阿茲達 阿塔爾 薇斯 塔蜜拉',
     'anuradhapura': '帝須 蘇摩那 那伽 蘇琪 阿努',
 }
 NAMES = {key: tuple(names.split()) for key,names in NAMES.items()}
 
 
-def locale(city_id, camp=None):
+def locale(city_id, camp=None, silk_court=None):
     # Stay local after conquest, promotion, and transfer of an employee.
+    if city_id == 'merv':
+        return silk_court or 'arsacid'
     if camp and city_id == camp:
         return 'xiongnu'
     if city_id in ('ujjain','paithan','vijayapuri'):

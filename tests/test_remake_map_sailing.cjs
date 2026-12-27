@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 for(const name of ['map-corridors','map-registration','map-geography','map-canal-data','map-canal-art','world-chart',
  'land-chart','map-river-curves','project-map','map-geo-bridges','map-extent','map-road-field',
  'map-road-fit','map-bridge-banks','map-bridge-fit','map-fort-sites','map-harbour-data','map-harbours','map-chronology'])require('../game/'+name+'.js');
-for(const name of ['map-gis-data','map-survey','map-india','map-zhouhu','map-xiyu','map-survey-view','regional-art','map-gis'])require('../game/'+name+'.js');
+for(const name of ['map-gis-data','map-survey','map-india','map-silk-road','map-zhouhu','map-xiyu','map-survey-view','regional-art','map-gis'])require('../game/'+name+'.js');
 GameMapExtent.select(true);
 const voyage={id:'jincheng:shuofang:river',from:'jincheng',to:'shuofang',mode:'river',one_way:true};
 const reverse={...voyage,from:voyage.to,to:voyage.from};

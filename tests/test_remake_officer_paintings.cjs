@@ -9,7 +9,12 @@ const index=require('../game/assets/portraits/index.json');
 const faces=create({fetch:async()=>({ok:true,json:async()=>index})});
 const roster=Object.keys(OfficerPaintings),rulers=Object.keys(CourtRulers);
 const ids=new Set([...roster,...rulers]);
-assert.deepEqual([roster.length,rulers.length,ids.size],[1106,122,1228]);
+assert.deepEqual([roster.length,rulers.length,ids.size],[1121,122,1243]);
+for(const name of ['ling','shao','xian']){
+ const id='historical-han-'+name;
+ assert.equal(OfficerPaintings[id],622);
+ assert.equal(faces.asset(id).path,'/assets/officers/'+id+'.webp');
+}
 const css=fs.readFileSync(path.join(game,'portraits.css'),'utf8');
 const crops=new Map([...css.matchAll(/img\[data-face-crop="([^"]+)"\]\{transform:scale\(([\d.]+)\) translate\(([-\d.]+)%,([-\d.]+)%\)\}/g)]
  .map(([,key,scale,x,y])=>[key,[-x/100,-y/100,1/scale]]));
@@ -56,8 +61,8 @@ function verify(file,expected){
  assert.equal(openings,30);
  for(const id of Object.keys(index.people))assert(ids.has(id),id);
  assert(ids.has('historical-cai-yang-runan'));
- assert.equal(roster.concat(rulers).filter(id=>id.startsWith('world-')).length,144);
- assert.equal(Object.keys(PortraitFraming).length,1232);
+ assert.equal(roster.concat(rulers).filter(id=>id.startsWith('world-')).length,156);
+ assert.equal(Object.keys(PortraitFraming).length,ids.size+4);
  for(const id of ids){
   const asset=faces.asset(id);
   verify(asset.path,asset.width);
@@ -79,7 +84,13 @@ function verify(file,expected){
   checkCrop(faces.html(id,id,{size:'roster',enthroned:true}),art);
  }
  for(const url of (RegionalArt.townSymbols()+RegionalArt.portSymbols()).matchAll(/href="(\/assets\/regional\/[^"]+)"/g))verify(url[1]);
- assert.equal(digests.size,1232+27+6);
+ assert.equal(digests.size,ids.size+4+27+6*7);
+ for(const key of ['arsacid','sasan','kangju','sogd','dayuan','khwarazm']){
+  const seat=['arsacid','sasan'].includes(key)?'merv':key;
+  assert.equal(RegionalArt.town(seat,null,key),key);
+  for(const type of ['river','sea'])assert.equal(RegionalArt.port(seat+'@1,2',type,null,key),key+'-'+type);
+  for(const role of ['chief','guard'])assert(ids.has('world-'+key+'-'+role));
+ }
  for(const site of ['xihe','shangjun']){
   assert.equal(RegionalArt.town(site),undefined);
   assert.equal(RegionalArt.town(site,site),'xiongnu');
@@ -103,5 +114,5 @@ function verify(file,expected){
  const backup=faces.html(id,'薛永');
  assert(backup.includes('portrait-placeholder')&&!backup.includes('<img')&&!/\/(thumb|white)\//.test(backup));
  assert(!faces.html('../bad','').includes('src='));
- console.log(openings+' campaigns, '+ids.size+' distinct officers, 5 views each, 4 enthroned variants, 33 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.');
+ console.log(openings+' campaigns, '+ids.size+' distinct officers, 5 views each, 4 enthroned variants, 69 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.');
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -1,0 +1,15 @@
+jiangxia False 2 0 3 1 0 10 travel
+jiangxia False 3 0 6 1 0 20 travel
+jiangxia False 4 0 6 1 0 20 battle
+jiangxia True 2 0 3 1 0 10 travel
+jiangxia True 3 0 6 1 0 20 travel
+jiangxia True 4 0 6 1 0 20 battle
+wuling False 2 0 0 1 0 0 battle
+Traceback (most recent call last):
+  File "docs/verification/production-trade/turns.py", line 38, in <module>
+    play(owner,city,source,observer)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "docs/verification/production-trade/turns.py", line 18, in play
+    k='observe_turn' if observer else {'city':'end_turn','arrivals':'arrivals','ai':'ai'}[s.phase]
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'battle'

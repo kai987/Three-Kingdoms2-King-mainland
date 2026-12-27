@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'../game');
 for(const name of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','world-chart','land-chart',
  'map-river-curves','project-map','map-geo-bridges','map-extent','map-administration','map-rim-districts','map-rim-data','map-rim',
- 'map-gis-data','map-survey','map-india','map-zhouhu','map-xiyu','map-coasts','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
+ 'map-gis-data','map-survey','map-india','map-silk-road','map-zhouhu','map-xiyu','map-coasts','map-shores','map-border-curves','map-survey-view','map-gis','map-chronology'])require(path.join(root,name+'.js'));
 const R=require('../game/map-realms.js'),realms=R.create(GameMapRelief),atlas=GameMapSurvey;
 const pack=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-B','-c',[
  'import json,sys',"sys.path.insert(0,'source')",'from remake.world_campaign import additions',
@@ -73,6 +73,51 @@ function expected(rings,kind){
   return (j?'':'M'+head)+body;
  }).join('')+'Z').join('');
 }
+// Check the two drawing layers independently against signed ring membership.
+// Splitting a line must neither lose nor duplicate a directed segment.
+const rivers=new Set(Object.keys(GameGISData.paths));
+const spans=new Map();
+for(const [id,runs] of Object.entries(GameShores.riverStrokes)){
+ const {head,body}=drawings[id-1][0].ink;
+ assert(!GameBorderCurves[id]);
+ const points=(head+body).split('L'),labels=Array(points.length-1).fill(null);
+ for(const [a,b,keys] of runs){
+  assert(keys.length&&keys.every(k=>rivers.has(k))&&0<=a&&a<b&&b<points.length);
+  assert(labels.slice(a,b).every(x=>x===null));
+  labels.fill(keys,a,b);
+ }
+ const land=[],water=[];
+ for(let i=0;i<labels.length;){
+  const key=labels[i],start=i++;
+  while(i<labels.length&&labels[i]===key)i++;
+  (key?water:land).push(points.slice(start,i+1).join('L'));
+ }
+ spans.set(+id,{land,water});
+}
+assert.equal(spans.size,159);
+assert(!spans.has(72)); // non-navigable Yalu
+assert.equal(spans.get(400).land.length,0);
+assert.equal(spans.get(453).land.length,0);
+assert(spans.get(451).land.length&&spans.get(451).water.length);
+// A partially active route and a same-turn transfer on the same mesh.
+{
+ const e={a:0,b:1,d:'M0 0L1 0L2 0L3 0',ink:{land:'M0 0L1 0',
+  water:[{keys:['a'],d:'M1 0L2 0'},{keys:['unavailable','b'],d:'M2 0L3 0'}]}};
+ const mesh={paths:['',''],edges:[e],outer:[],provinces:['n','s'],provincePath:e.d};
+ const owners=['wei','wu'],active=new Set(['b']);
+ const split=R.realmStrokes(mesh,owners,active);
+ assert.equal(split.solid,e.ink.land);
+ assert.equal(split.provinces,split.solid);
+ assert.equal(split.cities.get(0),split.solid);
+ assert.equal(split.cities.get(1),split.solid);
+ assert.equal(split.river,'M1 0L2 0');
+ assert.equal(split.covered,'M2 0L3 0');
+ owners[1]='wei';
+ const same=R.realmStrokes(mesh,owners,active);
+ assert.equal(same.solid+same.river+same.covered,'');
+ assert.equal(same.provinces,e.d);
+ assert.equal(same.cities.size,0);
+}
 // Build the expected perimeter directly from GIS ring membership, independent
 // of runtime adjacency, path order or the number of faces in a district.
 function check(mesh,ids,owners,epoch){
@@ -86,17 +131,27 @@ function check(mesh,ids,owners,epoch){
    uses.get(a).push([owners[i],Math.sign(ref)]);
   }
  });
- const internal=[],frontier=[];
+ const internal=[],frontier=[],dry=[],wet=[];
  for(const [a,pair] of uses){
   assert(pair.length===1||pair.length===2&&pair[0][1]===-pair[1][1]);
   const left=pair[0][0],right=pair[1]?.[0]??'neutral';
   if(left===right)continue;
   const {head,body}=drawings[a-1][0].ink;
+  const split=spans.get(a);
+  if(split){dry.push(...split.land);wet.push(...split.water);}
+  else dry.push(head+body);
   (left==='neutral'||right==='neutral'?frontier:internal).push(head+body);
  }
+ const on=R.realmStrokes(mesh,owners,rivers),off=R.realmStrokes(mesh,owners);
+ assert.equal(on.cities,off.cities,'route changes reuse political geometry');
+ assert.equal(on.solid,off.solid);
+ assert.equal(on.covered,off.river);
+ assert.equal(on.river+off.covered,'');
+ assert.deepEqual(on.solid.split('M').slice(1).sort(),dry.sort(),String(epoch));
+ assert.deepEqual(on.covered.split('M').slice(1).sort(),wet.sort(),String(epoch));
  const visible=R.outlines(mesh,owners);
  assert(mesh.edges.every(e=>!e.subtle));
- assert.equal(visible.frontier,mesh.outer.filter(e=>!e.subtle&&owners[e.a]!=='neutral').reduce((s,e)=>s+e.d,
+ assert.equal(visible.frontier,mesh.outer.filter(e=>owners[e.a]!=='neutral').reduce((s,e)=>s+e.d,
   R.borders(mesh.edges,owners).frontier));
  const seen=R.borders(mesh.edges,owners,mesh.outer);
  assert.equal(seen.internal,visible.internal);
@@ -123,12 +178,19 @@ for(const folder of ['campaigns','supplements']){
   assert.equal(GameMapRegistration.seat('xiyu'),site[1]);
   assert.deepEqual(GameMapRegistration.point(site[2]),site[0]);
   assert.deepEqual(GameMapRegistration.position({id:'xiyu'}),site[0]);
-  for(const [a,b,rows] of [...GameXiyu[era].roads,...GameIndia.roads]){
+  for(const [a,b,rows] of [...GameXiyu[era].roads,...GameIndia.roads,...GameSilkRoad.roads]){
    const line=rows.flatMap(r=>r[1]);
    const route=a+':'+b+':land';
    const journey=(from,to)=>GameMapRegistration.gis.journey(route,from,to)[0].d;
    assert.equal(journey(a,b),'M'+line.map(p=>p.join(' ')).join('L'));
    assert.equal(journey(b,a),'M'+line.reverse().map(p=>p.join(' ')).join('L'));
+  }
+  const {trip,path:seaPath}=GameShores.service;
+  for(const [from,to] of [[trip.from,trip.to],[trip.to,trip.from]]){
+   const parts=GameMapRegistration.gis.journey(trip.id,from,to);
+   assert.deepEqual(parts.map(p=>p.mode),['land','sea','land']);
+   const course=from===trip.from?seaPath[1]:seaPath[1].slice().reverse();
+   assert.equal(parts[1].d,'M'+course.map(p=>p.join(' ')).join('L'));
   }
   const {paths,areas,grid,zones}=mesh;
   assert.equal(ids.length,Object.keys(atlas.dates[epoch]).length);
@@ -163,7 +225,8 @@ for(const folder of ['campaigns','supplements']){
    assert.equal(by('wei').length,1);
    assert.equal(by('realm_taxila').length,1);
    assert(by('wei')[0].size>by('wu')[0].size);
-   assert(['yilou','kuaiji','wujun'].every(id=>mesh.details[ids.indexOf(id)]));
+   assert(mesh.outer.every(e=>!e.subtle));
+   assert.equal(atlas.shapes[atlas.dates[epoch].mokji][0].length,10);
    assert.equal(R.titleSites(mesh,places,owners.map(()=>'neutral')).length,0);
   }
   check(local,ids.slice(0,core.length),owners,epoch);

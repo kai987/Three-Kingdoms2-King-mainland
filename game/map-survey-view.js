@@ -19,21 +19,59 @@
    atlas.dates[epoch].zhouhu=shape;
   }
  }
- function registerIndia(data,atlas,india){
-  if(!india||!data||!atlas||atlas.dates['20810'].ujjain!=null)return;
-  if(atlas.arcs.length!==india.base)throw new Error('Incompatible South Asia survey');
-  atlas.arcs.push(...india.arcs);
-  if(root.GameBorderCurves)Object.assign(root.GameBorderCurves,india.curves);
-  const shapes=Object.entries(india.shapes).map(([id,shape])=>[id,atlas.shapes.push(shape)-1]);
-  const roads=india.roads.map(road=>data.roads.push(road)-1);
+ function registerRegion(data,atlas,region,anchor){
+  if(!region||!data||!atlas||atlas.dates['20810'][anchor]!=null)return;
+  if(atlas.arcs.length!==region.base)throw new Error('Incompatible regional survey: '+anchor);
+  atlas.arcs.push(...region.arcs);
+  if(root.GameBorderCurves)Object.assign(root.GameBorderCurves,region.curves);
+  const shapes=Object.entries(region.shapes).map(([id,shape])=>[id,atlas.shapes.push(shape)-1]);
+  const roads=region.roads.map(road=>data.roads.push(road)-1);
   for(const [epoch,entry] of Object.entries(data.dates)){
    for(const [id,index] of shapes)atlas.dates[epoch][id]=index;
-   Object.assign(entry.sites,india.sites);
+   Object.assign(entry.sites,region.sites);
    entry.roads.push(...roads);
   }
  }
  registerIsland(root.GameGISData,root.GameMapSurvey,root.GameZhouhu);
- registerIndia(root.GameGISData,root.GameMapSurvey,root.GameIndia);
+ registerRegion(root.GameGISData,root.GameMapSurvey,root.GameIndia,'ujjain');
+ registerRegion(root.GameGISData,root.GameMapSurvey,root.GameSilkRoad,'merv');
+
+ // The coastal edition addresses original arc ids and local additions. Append
+ // after optional regions so a regional atlas never changes another's offset.
+ function registerShores(data,atlas,edition,coast){
+  if(!data||!atlas||!edition||atlas.shoreEdition===edition)return;
+  const {base,arcs,shapes,service}=edition;
+  const offset=atlas.arcs.length-base;
+  const id=n=>n>base?n+offset:n;
+  for(const [key,points] of Object.entries(arcs)){
+   const k=id(+key);
+   atlas.arcs[k-1]=points;
+   // Never reuse a prior spline, even if its two endpoints are unchanged.
+   if(root.GameBorderCurves)delete root.GameBorderCurves[k];
+  }
+  for(const [index,[rings,area,runs]] of Object.entries(shapes)){
+   atlas.shapes[index]=[rings.map(r=>r.map(n=>Math.sign(n)*id(Math.abs(n)))),area,runs];
+  }
+  atlas.shoreEdition=edition;
+  const {port,pier,access,path,trip,shared}=service;
+  if(!data.ports[trip.stops[1]]||data.ports[port])return;
+  data.ports[port]=pier;
+  data.paths[trip.id]=path;
+  data.voyages.push(trip);
+  const index=data.roads.push(access)-1;
+  for(const row of Object.values(data.dates))row.roads.push(index);
+  // Both services use the last approach. Preserve a complete independent
+  // voyage when either route is hidden, including in pre-v13 saves.
+  const other=coast?.refs['gaya:zhouhu:sea'];
+  if(other){
+   const last=coast.lanes[other.at(-1)-1];
+   const trunk=coast.lanes.push(last.slice(-shared));
+   coast.lanes[other.at(-1)-1]=last.slice(0,1-shared);
+   other.push(trunk);
+   coast.refs[trip.id]=[coast.lanes.push(path[1].slice(0,1-shared)),trunk];
+  }
+ }
+ registerShores(root.GameGISData,root.GameMapSurvey,root.GameShores,root.GameCoasts);
 
  // Opening-specific pins and road indexes. Retain the former station only
  // for saved games, including a reload in the same month as a new game.
@@ -64,9 +102,23 @@
  // The signed survey arc is the unit of reuse. Keep the original polyline
  // for input. Only its visible stroke and the two adjoining fills use cubics.
  const pathsByArc=new WeakMap();
- function arcPaths(coords,controls){
+ // Vertex intervals use the original direction, independent of which city
+ // was visited first. Keep the closed path intact for fills and picking.
+ function splitInk(line,runs){
+  let cursor=0,land='';
+  const water=[];
+  const part=(i,j)=>'M'+line.slice(i,j+1).join('L');
+  for(const [first,last,keys] of runs){
+   if(cursor<first)land+=part(cursor,first);
+   water.push({keys,d:part(first,last)});
+   cursor=last;
+  }
+  if(cursor<line.length-1)land+=part(cursor,line.length-1);
+  return {land,water};
+ }
+ function arcPaths(coords,controls,runs){
   const known=pathsByArc.get(coords);
-  if(known&&known.controls===controls)return known;
+  if(known&&known.controls===controls&&known.runs===runs)return known;
   function pair(v,i,scale){return v[i]/scale+' '+v[i+1]/scale;}
   const line=[];
   for(let i=0;i<coords.length;i+=2)line.push(pair(coords,i,32));
@@ -79,9 +131,9 @@
    const hit='L'+line.slice(1).join('L');
    return {start:'M'+line[0],hit,draw:knots.length?'C'+knots.slice(1).join(' '):hit};
   }
-  const forward=side();
+  const forward=side(),ink=runs?splitInk(line,runs):null;
   line.reverse();knots.reverse();
-  const entry={controls,forward,backward:side()};
+  const entry={controls,runs,ink,forward,backward:side()};
   pathsByArc.set(coords,entry);
   return entry;
  }
@@ -89,7 +141,6 @@
  function districts(data,epoch,ids,curves=data===root.GameMapSurvey?root.GameBorderCurves:null){
   const edition=data.dates[epoch];
   if(!edition||ids.length!==Object.keys(edition).length||!ids.every(id=>edition[id]!=null))return null;
-  const quiet=new Set(data===root.GameMapSurvey?root.GameCoasts?.quiet:[]),details=[];
   const areas=new Map(),paths=[],hitPaths=[],edges=[],outer=[],sides=new Map();
   const grid={ox:-312,oy:-300,width:1092,height:1050,step:2};
   const zones=new Uint16Array(grid.width*grid.height);
@@ -98,34 +149,28 @@
   ids.forEach((id,i)=>{
    const [rings,area,runs]=data.shapes[edition[id]];
    let path='',hit='';
-   let ink='',partial=false;
    for(const ring of rings){
-    let move=true;
     for(const [j,ref] of ring.entries()){
      const key=Math.abs(ref);
      let arc=sides.get(key);
      if(!arc){
-      arc={a:i,b:ids.length,paths:arcPaths(data.arcs[key-1],curves?.[key])};
-      if(quiet.has(key))arc.subtle=true;
+      arc={a:i,b:ids.length,paths:arcPaths(data.arcs[key-1],curves?.[key],data.shoreEdition?.riverStrokes?.[key])};
       sides.set(key,arc);
      }else arc.b=i;
      const side=ref<0?arc.paths.backward:arc.paths.forward;
      if(!j){path+=side.start;hit+=side.start;}
      path+=side.draw;hit+=side.hit;
-     if(arc.subtle){move=true;partial=true;}
-     else{if(move)ink+=side.start;ink+=side.draw;move=false;}
     }
     path+='Z';hit+='Z';
    }
-   details.push(partial?ink:null);
    paths.push(path);hitPaths.push(hit);
    areas.set(id,area);
    for(const [a,b] of runs)zones.fill(i+1,a,b);
   });
-  for(const {a,b,subtle,paths:{forward}} of sides.values()){
-   (b===ids.length?outer:edges).push({a,b,subtle,d:forward.start+forward.draw});
+  for(const {a,b,paths:{forward,ink}} of sides.values()){
+   (b===ids.length?outer:edges).push({a,b,d:forward.start+forward.draw,ink});
   }
-  return {areas,grid,zones,paths,details,edges,outer,hitPaths:curves?hitPaths:undefined};
+  return {areas,grid,zones,paths,edges,outer,hitPaths:curves?hitPaths:undefined};
  }
 
  // Split only the visible stroke. Route access, ice and voyage length are

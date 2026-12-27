@@ -18,6 +18,8 @@ def overview(game,state):
     due = {s.kind:s for s in arc._due(game,state)}
     tasks = state.extension.get('strategy_council',{}).get('tasks',{})
     for story in sorted(STORIES.values(),key=lambda s:s.start):
+        if story.key in arc.youzhou.CHAPTERS and not game.catalog.data.get('youzhou_opening'):
+            continue
         if story.key == 'pallava' and 'vijayapuri' not in state.cities:
             continue
         if story.key in arc.SOUTH and 'south_xiongnu' not in game.catalog.factions:

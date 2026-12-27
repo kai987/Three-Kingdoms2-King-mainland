@@ -26,7 +26,7 @@ class RimCampaign(TestCase):
                 self.assertEqual('realm_balkh' in c.factions,leader=='realm_balkh')
                 has_qubei = key == 'mainland200-01'
                 self.assertEqual('world-xiongnu-guard' in c.ids, has_qubei)
-                self.assertEqual(len(c.by_id),len(s.catalogs[key].by_id)+144+int(has_qubei))
+                self.assertEqual(len(c.by_id),len(s.catalogs[key].by_id)+154+int(has_qubei))
                 if key=='mainland200-01':
                     self.assertEqual(c.by_id[1199]['name'],'蔡阳')
                 self.assertNotIn('balkh',s.catalogs[key].map_cities)

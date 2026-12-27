@@ -1,0 +1,382 @@
+{
+  "labels": [
+    [
+      "mainland184-02",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland188-06",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland190-01",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland191-10",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland194-06",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland196-06",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland197-07",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland198-03",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland200-01",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland201-05",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland202-06",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland207-09",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland208-10",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland209-06",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland210-11",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland211-07-tongguan",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland212-06",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland212-12",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland215-08",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland217-07",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland219-07",
+      "廣陽郡",
+      "廣陽"
+    ],
+    [
+      "mainland221-07",
+      "燕國",
+      "燕國"
+    ],
+    [
+      "mainland225-07",
+      "燕郡",
+      "燕郡"
+    ],
+    [
+      "mainland227-02",
+      "燕郡",
+      "燕郡"
+    ],
+    [
+      "mainland234-02",
+      "燕國",
+      "燕國"
+    ],
+    [
+      "mainland235-01",
+      "燕國",
+      "燕國"
+    ],
+    [
+      "mainland238-01",
+      "燕國",
+      "燕國"
+    ],
+    [
+      "mainland249-01",
+      "燕國",
+      "燕國"
+    ],
+    [
+      "mainland263-05",
+      "燕國",
+      "燕國"
+    ],
+    [
+      "mainland279-11",
+      "燕國",
+      "燕國"
+    ]
+  ],
+  "opening": [
+    {
+      "map": "core",
+      "city": "yan",
+      "owner": "han",
+      "seat": "蓟",
+      "map_alias": "廣陽",
+      "ruler": "何进",
+      "roster": [
+        "邹靖"
+      ],
+      "basis": "youzhou_184"
+    },
+    {
+      "map": "core",
+      "city": "fanyang",
+      "owner": "shu",
+      "seat": "涿县",
+      "map_alias": "涿郡",
+      "ruler": "刘备",
+      "roster": [
+        "关羽",
+        "简雍",
+        "张飞",
+        "刘备"
+      ],
+      "basis": "youzhou_184"
+    },
+    {
+      "map": "world",
+      "city": "yan",
+      "owner": "han",
+      "seat": "蓟",
+      "map_alias": "廣陽",
+      "ruler": "何进",
+      "roster": [
+        "邹靖"
+      ],
+      "basis": "youzhou_184"
+    },
+    {
+      "map": "world",
+      "city": "fanyang",
+      "owner": "shu",
+      "seat": "涿县",
+      "map_alias": "涿郡",
+      "ruler": "刘备",
+      "roster": [
+        "关羽",
+        "简雍",
+        "张飞",
+        "刘备"
+      ],
+      "basis": "youzhou_184"
+    }
+  ],
+  "turns": [
+    [
+      "shu",
+      "historical_arc_zhuo",
+      1,
+      "han"
+    ],
+    [
+      "shu",
+      "historical_arc_zoujing",
+      4,
+      "han"
+    ],
+    [
+      "shu",
+      "historical_arc_guangyang",
+      7,
+      "han"
+    ],
+    [
+      "observer",
+      "historical_arc_zhuo",
+      1,
+      "han"
+    ],
+    [
+      "observer",
+      "historical_arc_zoujing",
+      4,
+      "han"
+    ],
+    [
+      "observer",
+      "historical_arc_guangyang",
+      7,
+      "han"
+    ]
+  ],
+  "portraits": {
+    "2": {
+      "combinations": 120,
+      "primary_faces": 40
+    },
+    "3": {
+      "combinations": 560,
+      "primary_faces": 52
+    },
+    "4": {
+      "combinations": 1820,
+      "primary_faces": 40
+    }
+  },
+  "examples": [
+    {
+      "title": "各半 · 一",
+      "origin": {
+        "plain": 512,
+        "steppe": 512
+      },
+      "faces": [
+        "kin-33",
+        "kin-34"
+      ]
+    },
+    {
+      "title": "各半 · 二",
+      "origin": {
+        "plain": 512,
+        "steppe": 512
+      },
+      "faces": [
+        "kin-97",
+        "kin-98"
+      ]
+    },
+    {
+      "title": "中原 75%",
+      "origin": {
+        "plain": 768,
+        "steppe": 256
+      },
+      "faces": [
+        "kin-99",
+        "kin-100"
+      ]
+    },
+    {
+      "title": "草原 75%",
+      "origin": {
+        "plain": 256,
+        "steppe": 768
+      },
+      "faces": [
+        "kin-101",
+        "kin-102"
+      ]
+    },
+    {
+      "title": "中原 87.5%",
+      "origin": {
+        "plain": 896,
+        "steppe": 128
+      },
+      "faces": [
+        "kin-103",
+        "kin-104"
+      ]
+    },
+    {
+      "title": "三方 · 一",
+      "origin": {
+        "plain": 512,
+        "steppe": 256,
+        "persia": 256
+      },
+      "faces": [
+        "kin-219",
+        "kin-220"
+      ]
+    },
+    {
+      "title": "三方 · 二",
+      "origin": {
+        "plain": 512,
+        "india": 256,
+        "funan": 256
+      },
+      "faces": [
+        "kin-235",
+        "kin-236"
+      ]
+    },
+    {
+      "title": "四方 · 一",
+      "origin": {
+        "plain": 256,
+        "steppe": 256,
+        "persia": 256,
+        "india": 256
+      },
+      "faces": [
+        "kin-263",
+        "kin-264"
+      ]
+    },
+    {
+      "title": "四方 · 二",
+      "origin": {
+        "plain": 256,
+        "wa": 256,
+        "steppe": 256,
+        "funan": 256
+      },
+      "faces": [
+        "kin-261",
+        "kin-262"
+      ]
+    },
+    {
+      "title": "四方 · 三",
+      "origin": {
+        "tarim": 256,
+        "wa": 256,
+        "india": 256,
+        "funan": 256
+      },
+      "faces": [
+        "kin-285",
+        "kin-286"
+      ]
+    }
+  ]
+}

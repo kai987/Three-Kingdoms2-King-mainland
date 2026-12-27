@@ -234,22 +234,22 @@
   // survey geometry is fixed, but route order determines which shared lane
   // supplies the arrow, discovery class and tooltip. Never key by date alone.
   let lastKey,lastLayer,lastSymbols;
-  function scene({activeIds,centres,seaRoutes,riverLines,discoveredIds,camp}){
+  function scene({activeIds,centres,seaRoutes,riverLines,discoveredIds,camp,court}){
    const routes=[...riverLines,...seaRoutes];
    const symbols=root.GameHarbours.symbols;
-   const key=JSON.stringify([camp,[...activeIds],[...discoveredIds],centres?[...centres]:null,
+   const key=JSON.stringify([camp,court,[...activeIds],[...discoveredIds],centres?[...centres]:null,
     routes.map(r=>[r.id,r.from,r.to,r.canal,r.mode,!!r.one_way])]);
    if(key===lastKey&&symbols===lastSymbols)return lastLayer;
-   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp);
+   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp,court);
    lastKey=key;
    lastSymbols=symbols;
    return lastLayer=Object.freeze(layer);
   }
-  function buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp){
+  function buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp,court){
    const land=[],spans=new Map(),landings=new Map(),piers=[],lanes=new Map(),used=new Set();
    const seen=new Set();
    // Regular services own a common trunk before optional exploration lines.
-   const pending=new Map();
+   const pending=new Map(),riverSections=new Set();
    for(const r of routes){
     if(!activeIds.has(r.from)||!activeIds.has(r.to))continue;
     const v=voyageIndex.get(r.id)||voyageIndex.get('historical_canal_'+r.canal)||
@@ -270,6 +270,7 @@
      const parts=root.GameSurveyView?.visibleReaches(seen,key,kind,ps,rev)??[[kind,rev?reverse(ps):ps]];
      lanes.set(key,parts.map(([medium,points])=>{
       const sea=medium==='sea'||medium==='explore';
+      if(!sea)riverSections.add(key);
       const attr=sea?'data-coastal-route="'+r.from+'-'+r.to+'" data-sea-route="'+v.id+'"':'data-river-reach="'+key+'" data-river-route="'+v.id+'"';
       return '<path class="'+(sea?'coastal':'river')+'-lane'+(found?' discovered-lane':'')+'" data-water-section="'+key+'" '+attr+
        (found?' data-discovered-route="'+v.id+'"':'')+' d="'+line(points)+'"/>'+
@@ -334,7 +335,7 @@
    for(const k of used){
     const [bank,berth,modes]=data.ports[k],sea=modes.includes('sea')||modes.includes('explore'),kind=sea?'sea':'river';
     const [x,y]=landing(k);
-    const scale=root.GameHarbours.portScale??.028,local=globalThis.RegionalArt?.port(k,kind,camp);
+    const scale=root.GameHarbours.portScale??.028,local=globalThis.RegionalArt?.port(k,kind,camp,court);
     const island=root.GameCoasts?.islets[k];
     if(island)icons.push(`<path data-islet="${k}" d="${line(island)}Z" fill="#76873e" stroke="#ecc993" stroke-width=".12"/>`);
     if(island)icons.push(`<text class="islet-caption" x="${x}" y="${y+3.1}" text-anchor="middle">島港</text>`);
@@ -343,7 +344,7 @@
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+
     '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-verge" href="#gis-roads"/><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
     '<g fill="none" pointer-events="none">'+[...lanes.values()].join('')+'</g>';
-   return {lines,labelObstacles:Array.from(used,k=>({position:landing(k),radius:2.7})),hasLanding:key=>used.has(key),spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
+   return {lines,riverSections,labelObstacles:Array.from(used,k=>({position:landing(k),radius:2.7})),hasLanding:key=>used.has(key),spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
     icons:'<g id="harbours" pointer-events="none">'+symbols+[...landings.values()].join('')+icons.join('')+'</g>'};
   }
   // The old inland offsets put Ito and Fumi on top of Na. Adjust only
@@ -357,7 +358,7 @@
    }
    return site?.[3]?.[tier];
   }
-  const gis={scene,expanded,legacyStation,priorGuangxin,segments,journey,inland,focus,
+  const gis={scene,get riverSections(){return lastLayer?.riverSections;},expanded,legacyStation,priorGuangxin,segments,journey,inland,focus,
    channel:id=>data.works[id]?.[2].map(k=>line(paths[k][1])).join('')};
   return Object.freeze({...base,...layout,regional,epoch:date,gis,path,harbourRoad,
    // All square paintings use the same projection scale. Keep the original

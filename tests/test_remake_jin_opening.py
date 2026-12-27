@@ -117,8 +117,8 @@ class JinOpening(unittest.TestCase):
                 game = session.game
                 deccan = {'ujjain', 'paithan', 'vijayapuri'}
                 self.assertTrue(deccan <= game.state.cities.keys())
-                self.assertEqual(len(game.state.cities), 231)
-                self.assertEqual(len(game.state.cities.keys() - RIM - {'zhouhu'} - deccan), 213)
+                self.assertEqual(len(game.state.cities), 236)
+                self.assertEqual(len(game.state.cities.keys() - RIM - {'zhouhu'} - deccan - {'merv','sogd','khwarazm','dayuan','kangju'}), 213)
                 self.assertEqual(game.state.cities['zhouhu'].owner, 'realm_zhouhu')
                 self.assertEqual(len(RIM), 14)
                 self.assertTrue(RIM <= game.state.cities.keys())

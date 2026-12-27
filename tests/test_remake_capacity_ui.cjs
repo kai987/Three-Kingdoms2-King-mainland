@@ -21,6 +21,7 @@ context.isRuler=id=>context.GameOfficerChoices.isRuler(id,context.view.game.exte
 vm.runInContext(source.slice(source.indexOf('const capacity='),source.indexOf('\nconst marching=')),context);
 vm.runInContext(source.slice(source.indexOf('const unbuiltSettlement='),source.indexOf(';',source.indexOf('const unbuiltSettlement='))+1),context);
 context.GameI18n.t=String;
+vm.runInContext(source.slice(source.indexOf('function localCommandLabel('),source.indexOf('async function showCityInformation(')),context);
 vm.runInContext(source.slice(source.indexOf('function battleText('),source.indexOf('function battleTactical(')),context);
 vm.runInContext(source.slice(source.indexOf('function cityGrainWarning('),source.indexOf('function diplomacyInterface(')),context);
 
@@ -235,6 +236,7 @@ async function weightedTransferChecks(){
  assert.equal(lastCommand.payload.faction,'observer');
  assert.doesNotMatch(element('#inspector').innerHTML,/setup-experiments|實驗規則|実験ルール/);
  assert.equal(lastCommand.payload.disaster_rules_version,19);
+ assert.equal(lastCommand.payload.disaster_cost_version,1);
  assert.equal(lastCommand.payload.field_ambush_rules_version,310);
  assert.equal(lastCommand.payload.monsoon_followup_rules_version,30810);
  assert.equal(lastCommand.payload.scenario,'mainland187-01');

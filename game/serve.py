@@ -64,6 +64,10 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'treasure-found', 'treasure-search-failed', 'treasure-sold', 'wedding', 'wu-southern-mission',
                    # BEGIN history-arc
                    'historical-arc-scarves',
+                   'historical-arc-zhuo',
+                   'historical-arc-zoujing',
+                   'historical-arc-guangyang',
+                   'historical-arc-zhoumu',
                    'historical-arc-guangzong',
                    'historical-arc-zhangjue',
                    'historical-arc-hejin',
@@ -271,9 +275,10 @@ def regional_art_static_assets():
         if royal:
             folder += '/imperial'
         names.append(f'{folder}/later/{key}')
+    for culture in ('xiongnu', 'arsacid', 'sasan', 'kangju', 'sogd', 'dayuan', 'khwarazm'):
+        names.extend(f'regional/town-{culture}-{tier}' for tier in ('outpost','normal','large','giant'))
+        names.extend(f'regional/port-{culture}-{kind}' for kind in ('river','sea'))
     for kind, keys in (
-            ('town', 'xiongnu-outpost xiongnu-normal xiongnu-large xiongnu-giant'),
-            ('port', 'xiongnu-river xiongnu-sea'),
             ('town', 'bactria gandhara taxila mathura ganges oasis southern lanka steppe highland taiga '
                      'yayoi fortress samhan pyu mekong cham islands upland woodland'),
             ('port', 'yayoi samhan india lanka pyu mekong islands')):
@@ -634,7 +639,7 @@ def frontier_portrait_static_assets(here=HERE):
     result = {}
     for target in sorted(folder.glob('*.webp')):
         if (target.is_symlink() or not target.is_file() or not re.fullmatch(
-                r'(?:local-[a-z_]{2,24}-[1-5]|world-zhouhu-(?:chief|guard))\.webp', target.name)):
+                r'(?:kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)|local-[a-z_]{2,24}-[1-5]|world-zhouhu-(?:chief|guard))\.webp', target.name)):
             continue
         path = target.relative_to(root).as_posix()
         result['/'+path] = (path, 'image/webp')
@@ -887,13 +892,17 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE, *
                 if self.path == '/api/march-status':
                     from remake.march_core import backend_status
                     return self.send(200, backend_status())
-                if urlsplit(self.path).path in ('/api/march-preview', '/api/map-military'):
+                if urlsplit(self.path).path in ('/api/march-preview', '/api/map-military', '/api/industry'):
                     try:
                         query = parse_qs(urlsplit(self.path).query, keep_blank_values=True,
-                                         strict_parsing=True, max_num_fields=3,
+                                         strict_parsing=True, max_num_fields=5 if urlsplit(self.path).path=='/api/industry' else 4,
                                          encoding='utf-8', errors='strict')
                     except (ValueError, UnicodeError):
                         raise GameError('查询参数无效。') from None
+                    if urlsplit(self.path).path == '/api/industry':
+                        if set(query)!={'revision','city','good','count','direction'} or any(len(v)!=1 for v in query.values()):
+                            raise GameError('查詢參數無效。')
+                        return self.send(200,game.industry_quote(**{k:v[0] for k,v in query.items()}))
                     if urlsplit(self.path).path == '/api/map-military':
                         if set(query) != {'revision'} or len(query['revision']) != 1:
                             raise GameError('查询参数无效。')
@@ -1120,12 +1129,14 @@ def main():
               '/map-rim.js': ('map-rim.js', 'text/javascript; charset=utf-8'),
               '/map-ice-surfaces.js': ('map-ice-surfaces.js', 'text/javascript; charset=utf-8'),
               '/map-survey.js': ('map-survey.js', 'text/javascript; charset=utf-8'),
+              '/map-silk-road.js': ('map-silk-road.js', 'text/javascript; charset=utf-8'),
               '/map-india.js': ('map-india.js', 'text/javascript; charset=utf-8'),
               '/map-xiyu.js': ('map-xiyu.js', 'text/javascript; charset=utf-8'),
               '/map-zhouhu.js': ('map-zhouhu.js', 'text/javascript; charset=utf-8'),
               '/map-storms.js': ('map-storms.js', 'text/javascript; charset=utf-8'),
               '/map-border-curves.js': ('map-border-curves.js', 'text/javascript; charset=utf-8'),
               '/map-coasts.js': ('map-coasts.js', 'text/javascript; charset=utf-8'),
+              '/map-shores.js': ('map-shores.js', 'text/javascript; charset=utf-8'),
               '/map-survey-view.js': ('map-survey-view.js', 'text/javascript; charset=utf-8'),
               '/map-ice.js': ('map-ice.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),

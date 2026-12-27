@@ -9,6 +9,10 @@
   ...canals?.chapters,
  // BEGIN history-arc
   historical_arc_scarves:{"counts":[2,2,2],"front":false,"title":["黃巾舉事","黄巾の蜂起"],"text":["張角以太平道聯絡各地，事洩後各方提前起兵。","張角は太平道の信徒を各地で組織し、発覚を機に一斉に挙兵した。"],"alternative":["分散部眾，避開廣宗決戰","兵を分けて広宗の決戦を避ける"],"effect":["依史勢推進 · 士氣 +10 · 外交 -8","史実に沿って進める · 士気 +10 · 外交 -8"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
+  historical_arc_zhuo:{"counts":[1,4,1],"front":false,"title":["涿郡募義","涿郡の義勇兵"],"text":["張世平、蘇雙販馬至涿，資助劉備聚眾。關羽、張飛早年追隨，簡雍與劉備少相識。二月同聚為劇本推定。","馬商の張世平と蘇双が涿で劉備の挙兵を援助した。早くから従った関羽・張飛と旧友の簡雍が2月にそろうのは本作の設定。"],"alternative":["留守鄉里，暫緩應募","郷里を守り、出陣を見送る"],"effect":["聚眾扶漢 · 士氣 +6","義勇兵を募る · 士気 +6"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"],["三國志/卷36","https://zh.wikisource.org/zh-hant/三國志/卷36"],["三國志/卷38","https://zh.wikisource.org/zh-hant/三國志/卷38"]],"opening":{"year":184,"month":2,"sides":["shu"],"cities":["fanyang"],"people":["san14-candidate-0952","san14-candidate-0147","san14-candidate-0656","san14-candidate-0185"],"morale":6,"relation":0}},
+  historical_arc_zoujing:{"counts":[2,2,2],"front":false,"title":["從鄒靖討黃巾","鄒靖に従い黄巾を討つ"],"text":["劉備率部眾隨校尉鄒靖討黃巾。三月會師為推定，行軍與勝負由本局決定。","劉備は配下を率い、校尉の鄒靖に従って黄巾を討った。3月の合流は推定で、進軍と勝敗は本作の戦況による。"],"alternative":["固守涿縣，不赴軍前","涿県にとどまり、援軍を見送る"],"effect":["應校尉之召 · 外交 +10","校尉の招きに応じる · 外交 +10"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"]],"opening":{"year":184,"month":3,"sides":["shu","han"],"cities":["fanyang","yan"],"people":["san14-candidate-0952","san14-candidate-0472"],"morale":0,"relation":10}},
+  historical_arc_guangyang:{"counts":[1,0,1],"front":false,"title":["廣陽黃巾起事","広陽黄巾の蜂起"],"text":["中平元年四月，廣陽黃巾殺幽州刺史郭勳與太守劉衞。史書未言張角據薊，城防仍由守軍掌握。","中平元年4月、広陽の黄巾勢が幽州刺史の郭勲と太守の劉衛を殺害した。張角の薊占領は史料に見えず、守備兵は引き続き城を守る。"],"alternative":["先護官署，疏散吏民","先に官衙を守り、住民を避難させる"],"effect":["州郡長官遇害 · 士氣 -6","刺史と太守を失う · 士気 -6"],"sources":[["後漢書/卷8","https://zh.wikisource.org/zh-hant/後漢書/卷8"]],"opening":{"year":184,"month":4,"sides":["han"],"cities":["yan"],"people":[],"morale":-6,"relation":0}},
+  historical_arc_zhoumu:{"counts":[1,2,1],"front":false,"title":["改置州牧","州牧の設置"],"text":["劉焉建議重用州牧。中平五年，朝廷以劉焉牧益州、劉虞牧幽州。本作以三月議政為節點，任命不直接改動城主。","劉焉は州牧の権限強化を進言した。中平5年、朝廷は劉焉を益州牧、劉虞を幽州牧に任じた。本作は3月の評議を描き、都市の所属は変えない。"],"alternative":["暫留刺史舊制","当面は刺史の制度を保つ"],"effect":["採納州牧之議","州牧の設置を認める"],"sources":[["後漢書/卷75","https://zh.wikisource.org/zh-hant/後漢書/卷75"],["後漢書/卷8","https://zh.wikisource.org/zh-hant/後漢書/卷8"]],"opening":{"year":188,"month":3,"sides":["han"],"cities":["henan"],"people":["san14-candidate-0925","san14-candidate-0932"],"morale":0,"relation":0}},
   historical_arc_guangzong:{"counts":[2,2,2],"front":false,"title":["廣宗圍城","広宗包囲"],"text":["漢軍圍攻廣宗。皇甫嵩後來趁守軍鬆懈，在夜間進兵。","漢軍は広宗を包囲し、皇甫嵩は守備の隙を突いて夜襲した。"],"alternative":["轉移糧秣，守住營寨","兵糧を移して陣を固める"],"effect":["本城損失現糧 20% · 士氣 -6 · 外交 -8","対象都市の兵糧を 20% 失う · 士気 -6 · 外交 -8"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
   historical_arc_zhangjue:{"counts":[1,1,1],"front":false,"title":["張角病逝","張角の病没"],"text":["漢軍攻破廣宗時，張角已病逝，張梁戰死。確切病逝月份未詳。","広宗陥落時には張角はすでに病没し、張梁は戦死した。病没月は不明。"],"alternative":["延醫，暫緩交權","医師を招き代替わりを延期"],"effect":["張角身亡，所部歸入預備兵 · 士氣 -6","張角が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
   historical_arc_hejin:{"counts":[1,1,1],"front":false,"title":["何進遇害","何進の暗殺"],"text":["何進謀誅宦官，入宮後遭張讓等人伏殺。","宦官を排除しようとした何進は宮中で張譲らに殺された。"],"alternative":["拒絕單獨入宮","単身での参内を拒む"],"effect":["何進身亡，所部歸入預備兵 · 士氣 -6","何進が死亡し配下は予備兵に移る · 士気 -6"],"sources":[["後漢書/卷69","https://zh.wikisource.org/zh-hant/後漢書/卷69"]]},
@@ -383,6 +387,10 @@
   'historical-arc-southescort':['去卑率騎護送天子。','天子の車を守る去卑と騎兵。'],
   'historical-arc-southcourt':['呼廚泉在鄴拜見曹操。','鄴で曹操に拝謁する呼厨泉。'],
   'historical-arc-pallava':['建志城的庭院裡，帕拉瓦君長接過銅版。','カーンチーの館で銅板を受け取るパッラヴァ家の長。'],
+  'historical-arc-zhuo':['涿縣道旁，劉備向資助義軍的馬商致謝。','涿県の道端で、馬商の援助に礼を述べる劉備。'],
+  'historical-arc-zoujing':['劉備率義軍隨鄒靖出征。','義勇兵を率いて鄒靖に従う劉備。'],
+  'historical-arc-guangyang':['廣陽黃巾在薊城官署外舉旗。','薊の官衙の前で旗を掲げる広陽の黄巾勢。'],
+  'historical-arc-zhoumu':['劉焉向朝廷進呈設州牧之議。','州牧の設置を朝廷に進言する劉焉。'],
   'historical-arc-xiyu':['關城外，魏使迎接帶著方物與駝隊的西域使團。','関城の外で、魏の使者が貢物と駱駝の隊列を伴う西域の使節を迎える。'],
   'canal-north':['河北工役開渠築岸','河北で堤を築く人々'],
   'canal-grain':['修渠後運送軍糧的船隊','改修された水路を進む兵糧船'],
@@ -417,6 +425,7 @@
  });
  // The replay, history archive and opening gallery share one painting per event.
  const sceneCovers=new Map([
+  ['historical-arc-zhoumu','record-004'],
   ['historical-arc-zhangjue','record-101'],
   ['historical-youzhou-pacification','record-103'],
   ['historical-arc-eunuchs','record-104'],
@@ -680,6 +689,14 @@
    validDetails=validDetails&&row.year===300&&['realm_paithan','realm_vijayapuri'].includes(row.factions[0])&&
     row.city_ids[0]==='vijayapuri'&&(d.branch==='diverge'||(d.grain===0&&d.troops===0&&d.relation===0&&d.morale===0));
   }
+  const opening=CHAPTER_TEXT[row.kind]?.opening;
+  if(opening){
+   const match=(list,expected)=>Array.isArray(list)&&list.length===expected.length&&list.every((v,i)=>v===expected[i]);
+   const d=row.details,within=(value,limit)=>value>=Math.min(0,limit)&&value<=Math.max(0,limit);
+   validDetails=validDetails&&row.year===opening.year&&row.month===opening.month&&
+    match(row.city_ids,opening.cities)&&match(row.person_ids,opening.people)&&match(row.factions,opening.sides)&&
+    !d.grain&&!d.troops&&(d.branch==='diverge'||within(d.relation,opening.relation)&&within(d.morale,opening.morale));
+  }
   if(row.kind==='historical_arc_xiyu'){
    const d=row.details;
    validDetails=validDetails&&row.year===222&&row.month===2&&row.factions[0]==='wei'&&
@@ -771,8 +788,14 @@
   return row.kind==='faction_founded'?d.reason==='formed'&&d.reserves<=1000*row.person_ids.length:
    ['city_occupied','leader_unavailable'].includes(d.reason)&&d.reserves===0;
  }
+ function validDisasterFee(d,bases){
+  return Number.isSafeInteger(d.cost_factor)&&d.cost_factor>=8000&&d.cost_factor<=61800&&
+   bases.some(base=>Math.floor((base*d.cost_factor+5000)/10000)===d.gold);
+ }
  function validFacilityEvent(row,grainScale){
   const d=row.details,k=row.kind,fields={town_developed:['actor','from_town','to_town','gold'],officer_treated:['actor','target','gold','before','after'],officer_studied:['actor','target','gold','before','after','bonus'],grain_traded:['actor','direction','batches','grain','gold','rate'],equipment_bought:['actor','target','slot','item','previous','gold'],prevention_improved:['actor','gold','gain','repair','preparedness_before','preparedness_after','damage_before','damage_after'],city_disaster:['disaster','gold','grain','reserves','rate','preparedness_before','preparedness_after','damage_before','damage_after']}[k];
+  if(k==='officer_studied'&&Object.hasOwn(d,'tier'))fields.push('tier');
+  if(k==='prevention_improved'&&Object.hasOwn(d,'cost_factor'))fields.push('cost_factor');
   if(k==='town_developed'&&Object.hasOwn(d,'grain'))fields.push('grain');
   if(k==='grain_traded'&&['battle_id','side','destination'].some(key=>Object.hasOwn(d,key)))fields.push('battle_id','side','destination');
   if(k==='grain_traded'&&Object.hasOwn(d,'emergency'))fields.push('emergency');
@@ -781,6 +804,12 @@
   if(row.audience!=='player'||row.city_ids.length!==1||!row.city_ids[0]||row.factions.length!==1||!row.factions[0]||people.some(id=>typeof id!=='string'||!id)||Object.keys(d).sort().join(',')!==fields.sort().join(',')||JSON.stringify(row.person_ids)!==JSON.stringify(people)||!num('gold',0,100000000))return false;
   if(k==='town_developed')return num('from_town',1,2)&&d.to_town===d.from_town+1&&d.gold>0&&
    (!Object.hasOwn(d,'grain')||d.gold===500*d.from_town&&d.grain===2000*d.from_town);
+  if(k==='officer_studied'&&Object.hasOwn(d,'tier')){
+   if(!num('tier',0,7)||!num('before',1,84)||!num('after',2,85)||!num('bonus',1,84))return false;
+   const [base,low,high]=d.before<=30?[90,2,3]:d.before<=60?[60,3,4]:[30,2,3];
+   return d.gold===base+10*d.tier&&d.bonus>=d.after-d.before&&
+    d.after>=Math.min(85,d.before+low)&&d.after<=Math.min(85,d.before+high);
+  }
   if(k==='officer_treated'||k==='officer_studied')return num('before',k==='officer_treated'?0:1,k==='officer_treated'?99:79)&&num('after',1,k==='officer_treated'?99:89)&&d.after>d.before&&d.gold>0&&(k==='officer_treated'||num('bonus',1,88)&&d.after-d.before>=5&&d.after-d.before<=12);
   if(k==='grain_traded'){
    const batch=100*grainScale;
@@ -792,13 +821,14 @@
   }
   if(k==='equipment_bought')return ['weapon','armor'].includes(d.slot)&&num('item',0,d.slot==='weapon'?28:7)&&num('previous',0,d.slot==='weapon'?28:7)&&d.item!==d.previous&&d.gold>0;
   if(!['preparedness_before','preparedness_after'].every(key=>num(key,0,99))||!['damage_before','damage_after'].every(key=>num(key,0,50)))return false;
-  if(k==='prevention_improved')return num('gain',0,99)&&num('repair',0,50)&&num('gold',1,100)&&d.preparedness_after-d.preparedness_before===d.gain&&d.damage_before-d.damage_after===d.repair;
+  if(k==='prevention_improved')return num('gain',0,99)&&num('repair',0,50)&&(Object.hasOwn(d,'cost_factor')?validDisasterFee(d,[25,26,27,28]):num('gold',1,100))&&d.preparedness_after-d.preparedness_before===d.gain&&d.damage_before-d.damage_after===d.repair;
   return ['flood','drought'].includes(d.disaster)&&num('rate',0,100)&&num('grain',0,100000000)&&num('reserves',0,100000000)&&d.preparedness_after<=d.preparedness_before&&d.damage_after>=d.damage_before&&(d.disaster==='drought'?d.gold===0:d.reserves===0)&&(d.preparedness_before!==99||!['gold','grain','reserves','rate'].some(key=>d[key]));
  }
  function validCityDevelopmentEvent(row,individual=false){
   const d=row.details,developed=row.kind==='city_developed',fields=developed?['actor','development','gold','before','after','gain','governance_before','governance_after']:['governance','category','gold_loss','grain_loss','population_loss','land_loss','industry_loss'];
   const scaled=developed&&Object.hasOwn(d,'gain_scale');
   if(scaled)fields.push('gain_scale');
+  if(scaled&&Object.hasOwn(d,'cost_factor'))fields.push('cost_factor');
   const num=(key,min,max)=>Number.isSafeInteger(d[key])&&d[key]>=min&&d[key]<=max;
   if(row.audience!=='player'||row.city_ids.length!==1||!row.city_ids[0]||row.factions.length!==1||!row.factions[0]||Object.keys(d).sort().join(',')!==fields.sort().join(','))return false;
   if(developed){
@@ -806,7 +836,7 @@
    const validGrowth=['before','after','gain'].every(key=>num(key,0,cap))&&d.after-d.before===d.gain
     &&(!scaled||(!population&&d.gain_scale===10&&d.gain<=5))
     &&(!population||((individual||['before','after'].every(key=>[0,cap%unit].includes(d[key]%unit)))&&(d.gain%unit===0||d.after===cap)));
-   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&num('gold',10,26)&&d.gold%2===0&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.governance_after>d.governance_before);
+   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&(Object.hasOwn(d,'cost_factor')?d.development==='land'&&validDisasterFee(d,[26,28,30,32,34]):num('gold',10,26)&&d.gold%2===0)&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.governance_after>d.governance_before);
   }
   const categories={population:['population_loss'],resources:['gold_loss','grain_loss'],development:['land_loss','industry_loss']};
   if(row.person_ids.length||!num('governance',0,49)||typeof d.category!=='string'||!Object.hasOwn(categories,d.category))return false;
@@ -1171,7 +1201,14 @@
     case 'recruit_failure':return text(`${p}此次未接受登用。尋訪費用已按規則結算。`,`${p}は今回の登用を断りました。訪問費用は規則どおり精算されています。`);
     case 'defection':return text(`${p}的所屬已變更，現歸${f}。`,`${p}の所属が変わり、現在は${f}に仕えています。`);
     case 'officer_death':return text(`${p}離世。兵員與主將繼任依當前戰局結算。`,`${p}が死去しました。兵力と君主の継承は現在の戦況に従い処理されます。`);
-    case 'succession':return text(`${p}接任${f}主將，勢力繼續行動。`,`${p}が${f}の君主を継承し、勢力の活動を続けます。`);
+    case 'succession':
+     if(row.factions[0]==='han'){
+      if(row.person_ids[0]==='historical-han-shao'&&d.previous==='historical-han-ling')
+       return text('漢靈帝劉宏崩，皇子劉辯即位，是為少帝。','霊帝劉宏が崩御し、皇子の劉弁が即位しました。後漢の少帝です。');
+      if(row.person_ids[0]==='historical-han-xian'&&d.previous==='historical-han-shao')
+       return text('少帝劉辯退位，陳留王劉協即位，是為獻帝。','少帝劉弁が退位し、陳留王劉協が即位しました。後漢の献帝です。');
+     }
+     return text(`${p}接任${f}主將，勢力繼續行動。`,`${p}が${f}の君主を継承し、勢力の活動を続けます。`);
     case 'faction_ended':return text(`${f}失去繼續作戰的條件，退出戰役。`,`${f}は戦いを続けられなくなり、戦役から退場しました。`);
     case 'faction_founded':{const faction=/(?:勢力|势力)$/.test(f)?f:f+'勢力',cities=n.cities.join(text('、','・'))||c;return text(`${p}在${cities}起兵，成立${faction}。從${n.cities.length>1?'上述城池':'該城'}原有預備兵編入${d.reserves}兵，按武優先分配，每人至多1000兵；沒有額外產生兵員或錢糧。`,`${p}が${cities}で挙兵し、${faction}が成立しました。都市の既存の予備兵から${d.reserves}を編成し、武の高い順に1人最大1000兵を配分しました。兵員・資金・兵糧を新たに発生させる処理はありません。`);}
     case 'faction_founding_skipped':{const cities=n.cities.join(text('、','・'))||c;return text(`${n.people[0]||f}原定於${cities}起兵；${d.reason==='city_occupied'?'城池已易主':'起兵領袖已被登用、離世或不在本地待訪'}，本次未成立。保留現有的人事與城池歸屬，此起兵判定不會重複。`,`${n.people[0]||f}は${cities}で挙兵する予定でしたが、${d.reason==='city_occupied'?'都市が既に他勢力の支配下にある':'挙兵の指導者が登用済み・死去・現地不在のいずれかである'}ため成立しませんでした。現在の人事と都市の所属を維持し、この挙兵判定は繰り返しません。`);}

@@ -217,6 +217,9 @@ def begin(game,state,actor,target,context):
         if _mode(row)=='siege':
             from . import battle_works
             battle_works.initialize(game,state,battle,row)
+    if 'industry' in state.extension.get('strategy_council',{}):
+        from . import industry
+        industry.arm_battle(state,battle,row)
     battle['extended']['siege']=row
     battle['log'].append('接觸城砦守軍，進入攻城戰；請先選擇陣形。'if _mode(row)=='siege'else'雙方部隊接觸，進入兵士戰；請先選擇陣形。')
     battle['log'][:]=battle['log'][-80:]
@@ -445,6 +448,9 @@ def _hit(game,state,row,piece,target,*,ranged=False,panels=None):
         if panels is None:
             panels = contact_panels(state, battle, row)
         loss = battle_command.losses(loss, (panels[actor['id']], panels[victim['id']]))
+    if 'industry' in state.extension.get('strategy_council',{}):
+        from .industry import equipped_damage
+        loss=equipped_damage(state,actor['id'],victim['id'],piece['kind'],target['kind'],loss)
     if support['guard']:loss//=2;support['guard']-=1
     before=target['health']if target['kind']=='general'else target['troops']
     loss=min(before,loss)

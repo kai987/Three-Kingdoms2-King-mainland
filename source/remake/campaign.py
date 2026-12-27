@@ -19,13 +19,13 @@ from . import battle_command, seismic_field
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
-from . import history_arc, strategy
+from . import history_arc, strategy, scholarship, agriculture
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
 from . import civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
 from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign, reading_marches
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
-from . import road_disasters
+from . import disaster_costs, road_disasters
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
 from . import battle_survey, field_ambush, army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
 from .city_economy import frontier_maintenance
@@ -190,7 +190,7 @@ def _before_map_221(data):
 
 
 class Catalog:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, playable=False, previous_han=False):
         self.path = Path(path)
         raw = self.path.read_bytes()
         self.sha256 = hashlib.sha256(raw).hexdigest()
@@ -205,6 +205,14 @@ class Catalog:
         self.appearance_year_corrections = san14_appearance_reference.apply(self.data)
         self.appearance_year_corrections.update(succession.apply_appearance_corrections(self.data))
         san14_opening_posts.apply(self.data)
+        from . import youzhou
+        youzhou.annotate(self.data)
+        if playable:
+            self.sha256 = youzhou.opening(self.data, self.sha256)
+            self.pre_han_sha256 = self.sha256
+            if not previous_han:
+                from . import han_court
+                self.sha256 = han_court.opening(self.data, self.sha256)
         runan_campaign.configure_catalog(self.data)
         from . import canals
         canals.configure(self.data)
@@ -231,6 +239,7 @@ class Catalog:
     def index_geography(self):
         self.map_cities = {c['id']: c for c in self.data['cities']}
         self.links = {frozenset(e) for e in self.data['links']}
+        self.__dict__.pop('farm_border_routes', None)
         self.granary_neighbors = {}
         for source, target in self.data['links']:
             self.granary_neighbors.setdefault(source, set()).add(target)
@@ -242,6 +251,19 @@ class Catalog:
         expected_people = self.data['officer_count']
         integer(expected_people, 1, self.rules.runtime_capacity, 'catalog officer count')
         assert len(self.definitions) == expected_people and len(self.map_cities) == expected
+
+    @cached_property
+    def farm_border_routes(self):
+        # Use physical land sections, never a connection across the open sea.
+        roads = {}
+        for route in self.data.get('travel_routes', ()):
+            if route['mode'] != 'land':
+                continue
+            for leg in route.get('transit_variants') or (route,):
+                a, b = leg['from'], leg['to']
+                roads.setdefault(a, []).append((b, route, leg))
+                roads.setdefault(b, []).append((a, route, leg))
+        return roads
 
     @cached_property
     def historical_names(self):
@@ -417,7 +439,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         return civil_staff.definition(state.extension['civil_staff']['people'][ident]) if is_generated_ref(ident) else history_arc.definition(state,self.catalog.definitions[self.catalog.by_id[ident]['person_id']])
 
     def person_profile(self, state, ident):
-        base = civil_staff.officer_profile(state.extension['civil_staff']['people'][ident]) if is_generated_ref(ident) else self.catalog.profiles[ident]
+        base = facilities._base_profile(self, state, ident)
         return facilities.learned_profile(state,ident,base)
 
     def all_person_definitions(self, state):
@@ -559,6 +581,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         for owner, policy in state.extension['treasury']['factions'].items():
             policy['enabled'] = owner != faction
         state.extension['facilities'] = facilities.empty(self,state)
+        scholarship.refresh(self, state, opening=True)
         state.extension['city_development'] = city_development.empty(self,state)
         grain_market.initialize(self, state)
         market_pricing.initialize(state)
@@ -585,10 +608,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         return value
 
     def view(self):
-        with self.lock, grain_units.using(self.state), reading_marches(self, self.state):
+        with self.lock, grain_units.using(self.state), reading_marches(self, self.state), agriculture.reading_duty(self, self.state):
             from . import dated_events
             from . import battle_experience, troop_types
             state = self.state
+            cost_cache = {}
             travel = self._travel_view(state)
             expanded = self._expanded_catalog_view(state)
             available = sum(row['year_state'] == YearState.AVAILABLE.value for row in expanded['library']) if state else None
@@ -639,7 +663,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 **({'route_safety':route_safety.view(self,state,state.player)}
                                    if state and route_safety.can_review(state) else {}),
                                 'treasury':treasures.view(self,state),
-                                'facilities':facilities.view(self,state),
+                                'facilities':facilities.view(self, state, cost_cache=cost_cache),
                                 **({'strategic_granary':granary_planning.view(self,state)}
                                    if strategic_granary.enabled(state) and state.player != observer.SEAT else {}),
                                 **({'transport_coordination':transport_coordination.view(state)}
@@ -650,7 +674,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                    if transshipment.enabled(state) and state.player != observer.SEAT else {}),
                                 **({'regional_market':regional_market.view(self,state)}
                                    if state and market_pricing.stage(state) else {}),
-                                'city_development':city_development.view(self,state),
+                                'city_development':city_development.view(self, state, cost_cache=cost_cache),
                                 'battle_supply':battle_supply.view(state,state.battle) if state and state.battle else None,
                                 'battle_supply_rules':battle_supply.rules(),
                                 'equipment':equipment.view(self,state),
@@ -686,6 +710,21 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise GameError('操作参数无效。')
                     candidate = self._new(payload.get('faction'), payload.get('seed'),
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+                    if 'households' in payload:
+                        from . import households
+                        if payload['households'] is not True:
+                            raise GameError('操作参数无效。')
+                        households.configure(self,candidate)
+                    if agriculture.FIELD in payload:
+                        agriculture.configure(self, candidate, payload[agriculture.FIELD])
+                    if 'cattle_freight' in payload:
+                        from . import cattle_freight
+                        if payload[cattle_freight.FLAG] is not True:
+                            raise GameError('操作参数无效。')
+                        cattle_freight.enable(candidate)
+                    if 'industry' in payload:
+                        from . import industry
+                        industry.enable(self,candidate,payload['industry'])
                     if public_granary.FIELD in payload:
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
                     if battle_survey.RULE in payload:
@@ -715,6 +754,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     # Seasonal disasters consume the selected winter calendar.
                     if road_disasters.FIELD in payload:
                         road_disasters.configure(self, candidate, payload[road_disasters.FIELD])
+                    if disaster_costs.FIELD in payload:
+                        if not disaster_costs.valid(candidate, payload[disaster_costs.FIELD]):
+                            raise GameError('操作参数无效。')
+                        candidate.extension['facilities'][disaster_costs.FIELD] = disaster_costs.VERSION
                     if winter_climate.FORECAST_FIELD in payload:
                         requested = payload[winter_climate.FORECAST_FIELD]
                         if (type(requested) is not int or requested != winter_climate.FORECAST_VERSION
@@ -858,6 +901,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         payroll.finish_turn(self, candidate)
                     else:
                         payroll.prune(self, candidate)
+                    # A clerk can stop working at payroll, after ownership reconciliation.
+                    agriculture.vacate_departures(self, candidate)
                     facilities.synchronize(self,candidate)
                     public_granary.reconcile(self, candidate)
                     equipment.synchronize(self,candidate)
@@ -873,6 +918,13 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         from . import strategy_districts, strategy_economy
                         strategy_economy.synchronize(candidate,candidate.extension[strategy.KEY])
                         strategy_districts.synchronize(candidate, candidate.extension[strategy.KEY])
+                        if 'industry' in candidate.extension[strategy.KEY]:
+                            from . import industry
+                            council = candidate.extension[strategy.KEY]
+                            industry.synchronize(candidate,council)
+                            if council['industry']['stage']>=6 and kind!='new' and candidate.month!=self.state.month:
+                                from . import merchandise
+                                merchandise.policies(self,candidate,council['industry'])
                 from .restore_routes import validating_load
                 with validating_load(self.catalog.data, candidate):
                     self.validate(candidate)
@@ -908,7 +960,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
 
     def _development_command(self, kind):
         def execute(state,payload):
-            if set(payload) != {'city','actor'}:
+            if set(payload) - {'farm'} != {'city','actor'}:
                 raise GameError('開發參數無效。')
             self._owned_city(state,payload.get('city'),action=True)
             return city_development.execute(self,state,{**payload,'kind':kind},state.player)
@@ -1102,6 +1154,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 parent_name = self.catalog.map_cities[parent]['name']
                 self._note(state,f'{current_names[key]}建置，承接{parent_name}当时归属与部分资源；未新增兵员或强制转属。')
 
+    @agriculture.duty_scope
     def _monthly_calendar(self, state, harvest=None):
         """Monthly income, healing and dated events run only at month rollover."""
         r = self.catalog.data['rules']
@@ -1130,8 +1183,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         self._note(state, f'{name}此前已死亡，本年仅完成年代核对。')
                     else:
                         self._note(state, f'{name}到达寿命边界，释放兵员{released}归原城。')
+            scholarship.refresh(self, state)
             state.calendar_cursor = state.year
             self._note(state, f'新年更新人物库，记录{count}项年代事件；未自动招募或复活人物。')
+        agriculture.vacate_departures(self, state)
+        agriculture.promote(self, state)
         regular_incomes = {}
         seats = public_granary.headquarters(self, state)
         new_climate = winter_climate.enabled(state)
@@ -1151,6 +1207,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 else:
                     city.grain += income['grain']
                 domestic.add_reserves(self, state, city, income['reserves'], recruited=True)
+        if agriculture.FIELD in state.extension:
+            agriculture.settle_service(self, state)
         grain_market.restock(self, state, regular_incomes)
         frontier_maintenance(self, state)
         existing = set(state.officers)
@@ -1173,6 +1231,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         from . import succession
 
         strategy.settle(self, state)
+        if 'freight' in state.extension.get(agriculture.FIELD,{}):
+            from . import cattle_freight
+            cattle_freight.settle(self,state)
         state.completed_ai_turns.append(state.turn)
         self._process_march_supply(state,through_turn=state.turn+1)
         state.day += 10
@@ -1206,6 +1267,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             dated_events.process(self,state)
             succession.process_ruler_death(self, state)
             succession_depositions.process(self, state)
+            if 'households' in state.extension:
+                from . import households
+                households.settle(self,state)
         if diplomacy.modern(state):
             from . import diplomacy_envoys
             diplomacy_envoys.settle(self, state, advance=True)
@@ -1349,7 +1413,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 raw['rng'] = SeedRng(**raw['rng'])
                 officers = {}
                 upgrades = {}
-                profile_state = SimpleNamespace(extension=extension)
+                profile_state = SimpleNamespace(extension=extension, year=raw['year'])
                 for key, row in raw['officers'].items():
                     ident = deserialize_officer_ref(key, self.catalog.rules)
                     person_id = ident if is_generated_ref(ident) else self.catalog.by_id[ident]['person_id']
@@ -1536,7 +1600,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 raise ValueError('unassigned officer ownership/troops')
         current_soldiers = (sum(c.reserves for c in state.cities.values())
             +sum(o.troops for o in state.officers.values())+logistics.in_transit_reserves(state)
-            +southern_mission.in_transit_troops(state))
+            +southern_mission.in_transit_troops(state)
+            +sum(f.get('crew',0) for f in state.extension.get('strategy_council',{}).get('fleets',{}).values()))
         if current_soldiers + state.soldiers['lost'] != state.soldiers['initial'] + state.soldiers['recruited']:
             raise ValueError('soldier conservation')
         for values in (state.settled_battles, state.completed_ai_turns, state.year_events):

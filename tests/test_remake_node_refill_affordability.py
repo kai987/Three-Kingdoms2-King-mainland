@@ -3,13 +3,13 @@ from dataclasses import asdict
 import unittest
 from unittest.mock import patch
 
-from node_refill_affordability_fixture import (FAR, RELAY, SOURCE, STATE_546, TARGET, advance, arm, opening, preview, primary,
+from node_refill_affordability_fixture import (FAR, RELAY, SOURCE, STATE_546, STATE_566, TARGET, advance, arm, opening, preview, primary,
                                                provisioned, record_boundary, route, run_action, session_for, signature,
                                                source_ids, supply_numbers, transfer)
 from remake import (army_ration_budget, city_economy, grain_units, historical_campaigns, logistics_strategy,
                     march_supply, node_refill, staging_supply, winter_travel)
 from remake.strategic_ai import StrategicAI
-from remake import officers, treasures
+from remake import facilities, officers, scholarship, treasures
 from remake.campaign import digest
 
 
@@ -23,10 +23,18 @@ class NodeRefillAffordability(unittest.TestCase):
             kwargs['previous'] = True
             return governor(*args, **kwargs)
 
-        with (patch.object(officers, 'ADJUSTMENTS', {}),
+        with (patch.object(facilities, 'SCHEMA', scholarship.LEGACY),
+              patch.object(officers, 'ADJUSTMENTS', {}),
               patch.object(treasures, 'SCHEMA', treasures.PREVIOUS_SCHEMA),
               patch.object(treasures, '_governor', prior_governor)):
             self.assertEqual(digest(opening().to_dict()), STATE_546)
+
+    def test_cold_opening_only_changes_facility_schema_since_566(self):
+        with patch.object(facilities, 'SCHEMA', scholarship.LEGACY):
+            old = opening().to_dict()
+        self.assertEqual(digest(old), STATE_566)
+        old['extension']['facilities']['schema'] = scholarship.CURRENT
+        self.assertEqual(opening().to_dict(), old)
 
     def test_formal_preview_and_actual_cold_node_four_combinations(self):
         data = primary(expect=(True,False,True,False))

@@ -26,7 +26,7 @@ class SouthAsia(TestCase):
             self.assertEqual(t.cities['paithan'].owner,'realm_paithan')
             self.assertEqual(len({tuple(p['profile'][k] for k in ('martial_strength','intellect','virtue'))
                                   for p in s.game.catalog.data['people'] if p['person_id'].startswith('world-')}),
-                             144 + int(date in ('208-10','225-07')))
+                             154 + int(date in ('208-10','225-07')))
             save=s.export_save(compact=True)
             s.load_save(save,s.revision)
             self.assertEqual(save,s.export_save(compact=True))

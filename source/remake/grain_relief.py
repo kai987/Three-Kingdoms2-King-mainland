@@ -223,7 +223,7 @@ def dispatch(game, state, owner):
     projections = forecasts(game, state, owner)
     targets = _shortages(projections)
     if not targets or not domestic._present(game, state, state.cities[targets[0]],
-                                            domestic.appointments(state, owner)['civil']):
+                                            domestic._duty_holder(game,state,owner,domestic.appointments(state,owner),'trade')):
         return
 
     def send(key, source, escort, mode, amount, rations):

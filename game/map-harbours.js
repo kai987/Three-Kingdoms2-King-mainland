@@ -79,7 +79,7 @@
   });
  }
  // One stamp per real landing, even when several itineraries use it.
- function scene(chart,paintRoad,camp){
+ function scene(chart,paintRoad,camp,court){
   const entries=new Map();
   function approach(route,i){
    const ps=route.draw[i].points;
@@ -96,7 +96,7 @@
    return '<g id="harbours" pointer-events="none" aria-hidden="true">'+symbols()+[...entries.values()].map(({key,position,start,mode})=>{
     const [x,y]=position;
     const flip=start[0]<x?1:-1;
-    const local=root.RegionalArt?.port(key,mode,camp);
+    const local=root.RegionalArt?.port(key,mode,camp,court);
     return `<use data-port-kind="${mode}" data-landing="${key}" href="#${local?'port-'+local:'quay-'+mode}" transform="translate(${x} ${y}) scale(${portScale*flip} ${portScale})"/>`;
    }).join('')+'</g>';
   }

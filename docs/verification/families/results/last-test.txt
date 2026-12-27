@@ -1,0 +1,12 @@
+test_adult_keeps_identity_waits_for_seat_and_can_inherit (test_remake_households.Households.test_adult_keeps_identity_waits_for_seat_and_can_inherit) ... ok
+test_birth_respects_age_spacing_cap_and_death (test_remake_households.Households.test_birth_respects_age_spacing_cap_and_death) ... ok
+test_delegation_one_project_per_turn_and_respects_floor (test_remake_households.Households.test_delegation_one_project_per_turn_and_respects_floor) ... ok
+test_foreign_and_local_spouse_and_kin (test_remake_households.Households.test_foreign_and_local_spouse_and_kin) ... ok
+test_new_faces_gender_and_stats (test_remake_households.Households.test_new_faces_gender_and_stats) ... ok
+test_old_save_enables_without_reroll_and_duplicate_is_atomic (test_remake_households.Households.test_old_save_enables_without_reroll_and_duplicate_is_atomic) ... ok
+test_one_gender_snapshot_per_offer_batch (test_remake_households.Households.test_one_gender_snapshot_per_offer_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.829s
+
+OK

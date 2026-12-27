@@ -47,7 +47,7 @@ def hostile(state, owner, enemy):
     return enemy not in ('neutral', owner) and not historical_campaigns.attack_blocked(state, owner, enemy)
 
 
-def view(game, state, routes, graph):
+def view(game, state, routes, graph, *, marching=None):
     if not state or state.phase != 'city' or state.player == 'observer':
         return {}
     from . import strategy_alliance, strategy_history, strategy_economy
@@ -64,7 +64,10 @@ def view(game, state, routes, graph):
                                                   hostile=hostile(state, state.player, owner),
                                                   **({'weather':naval_battle.conditions(state,route,home,target)}
                                                      if battle_survey.enabled(state) else {})))
-    return dict(ports=ports, hulls={k:list(v) for k,v in HULLS.items()},
+    from . import households, specialists, cattle_freight, industry
+    freight = cattle_freight.view(game,state)
+    return dict(industry=industry.view(game,state,state.extension.get(KEY,{}),ports,marching=marching),specialists=specialists.view(game,state,marching=marching),freight=freight,**({'families': households.view(game,state)} if households.FIELD in state.extension else {}),
+                ports=ports, hulls={k:list(v) for k,v in HULLS.items()},
                 joint=strategy_alliance.opportunities(game,state,routes,graph),
                 economy=strategy_economy.view(game,state,routes,graph), **strategy_history.overview(game,state))
 
@@ -135,8 +138,36 @@ def fleet_order(game, state, home, pool, data):
 
 def execute(game, state, data):
     home = game._owned_city(state, data.get('city'))
+    if data.get('action') in ('family_enable','marry'):
+        from . import households
+        return households.order(game,state,home,data)
+    if data.get('action') == 'specialists':
+        from . import specialists
+        return specialists.order(game,state,home,data)
+    if data.get('action') == 'delegate':
+        from . import strategy_districts
+        return strategy_districts.delegate(game,state,home,data)
+    if data.get('action') == 'open_market':
+        from . import cattle_freight
+        return cattle_freight.open_market(game,state,home,data)
+    if data.get('action') in ('return_cattle','extend_cattle'):
+        from . import cattle_freight
+        return cattle_freight.respond(game,state,home,data)
+    if data.get('action') == 'enable_freight':
+        from . import cattle_freight
+        check_keys(data)
+        return cattle_freight.enable(state)
+    if data.get('action') == 'buy_oxen':
+        from . import cattle_market
+        return cattle_market.execute(game,state,home,data)
     pool = state.extension.setdefault(KEY, new_pool())
     action = data.get('action')
+    if action=='industry':
+        from . import industry
+        return industry.order(game,state,home,pool,data)
+    stage = pool.get('industry',{}).get('stage',0)
+    if stage>=4 and action in ('workshop','trade','close_trade') or stage>=5 and action in ('build','sail','stand_down','maneuver'):
+        raise GameError('已啟用實物生產，請使用新工坊或船場。')
     if action in ('workshop','trade','close_trade','migrate'):
         from . import strategy_economy
         return strategy_economy.order(game,state,home,pool,data)
@@ -163,6 +194,9 @@ def navy(game, state, pool, routes=None):
     ships = pool['fleets']
     if not ships:
         return
+    if pool.get('industry',{}).get('stage',0)>=5:
+        from . import shipyards
+        return shipyards.navy(game,state,pool,routes)
     routes, absent = lanes(game, state, routes), game._march_ids(state)
     supporting = {(r['owner'], r['target']) for r in state.extension['travel']['marches']
                   if r['kind']=='attack' and r['status']!='returning'}
@@ -251,7 +285,11 @@ def settle(game, state):
     from . import strategy_history
     strategy_history.advance(game,state,pool)
     from . import strategy_economy
-    strategy_economy.month(game,state,pool,routes)
+    if 'industry' in pool:
+        from . import industry
+        industry.tick(game,state,pool,routes)
+    if pool.get('industry',{}).get('stage',0)<4:
+        strategy_economy.month(game,state,pool,routes)
 
 
 def validate(game, state):
@@ -262,7 +300,7 @@ def validate(game, state):
     modern=battle_survey.enabled(state)
     valid(isinstance(pool,dict))
     if modern:naval_battle.validate(game,state,pool,valid)
-    valid(isinstance(pool, dict) and set(pool)-({'water_battles'} if modern else set())-{'districts','pacts','tasks','works'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
+    valid(isinstance(pool, dict) and set(pool)-({'water_battles'} if modern else set())-{'districts','pacts','tasks','works','development','industry'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
     valid(type(pool['settled']) is int and 0 <= pool['settled'] <= state.turn)
     valid(isinstance(pool['reports'], list) and len(pool['reports']) <= 60)
     for r in pool['reports']:
@@ -279,6 +317,11 @@ def validate(game, state):
     from . import strategy_economy
     strategy_economy.validate(game,state,pool,valid)
     valid(isinstance(pool['fleets'], dict))
+    if 'industry' in pool:
+        from . import industry
+        industry.validate(game,state,pool,valid)
+        if pool['industry']['stage']>=5:
+            return
     for key, f in pool['fleets'].items():
         valid(key in state.cities and isinstance(f,dict))
         if modern:valid(f.get('order') in naval_battle.ORDERS and f.get('formation') in naval_battle.FORMATIONS)
@@ -297,11 +340,19 @@ def validate(game, state):
             valid(f['mission']==f['route']==f['target']==f['enemy']=='' and not f['remaining'])
 
 
+def blocked_ports(state, owner=None):
+    for key, f in state.extension.get(KEY, {}).get('fleets', {}).items():
+        if not f['blocked'] or owner is not None and f['enemy'] != owner:
+            continue
+        key=f.get('base',key)
+        if (state.cities[key].owner == f['owner'] and state.cities[f['target']].owner == f['enemy']
+                and hostile(state, f['owner'], f['enemy'])):
+            yield f['target'], f['route']
+
+
 def closures(state, owner):
     """Only the defeated port owner loses access, until recall or the next fight."""
-    return frozenset(f['route'] for key, f in state.extension[KEY]['fleets'].items()
-                     if f['blocked'] and f['enemy']==owner and state.cities[key].owner==f['owner']
-                     and state.cities[f['target']].owner==owner and hostile(state, f['owner'], owner))
+    return frozenset(route for _, route in blocked_ports(state, owner))
 
 
 def plan(game, state):
@@ -311,6 +362,11 @@ def plan(game, state):
         return
     from . import strategy_districts
     strategy_districts.advance(game,state,pool,human=False)
+    stage=pool.get('industry',{}).get('stage',0)
+    if stage>=5:
+        from . import shipyards
+        shipyards.defend(game,state,pool)
+        return
     ships = pool['fleets']
     attacks = [f for f in ships.values() if f['mission']=='blockade']
     if not attacks:

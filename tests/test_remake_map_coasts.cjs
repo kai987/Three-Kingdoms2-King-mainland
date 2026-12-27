@@ -1,13 +1,13 @@
 // A displayed trunk can belong to several independently available voyages.
 'use strict';
 const assert=require('node:assert/strict');
-for(const file of ['gis-data','survey','zhouhu','coasts','ice-surfaces','survey-view'])require('../game/map-'+file+'.js');
+for(const file of ['gis-data','survey','zhouhu','coasts','shores','ice-surfaces','survey-view'])require('../game/map-'+file+'.js');
 const {reaches,visibleReaches}=GameSurveyView,{refs,lanes,quiet,islets}=GameCoasts;
 const paths=Object.entries(GameGISData.paths);
 const length=p=>p.slice(1).reduce((s,[x,y],i)=>s+Math.hypot(x-p[i][0],y-p[i][1]),0);
 const sum=ls=>ls.reduce((s,p)=>s+length(p),0);
-assert.equal(paths.length,329);
-assert.equal(Object.keys(refs).length,218);
+assert.equal(paths.length,330);
+assert.equal(Object.keys(refs).length,219);
 assert(quiet.includes(34)&&quiet.includes(35)&&quiet.includes(450));
 assert([452,764,768].every(k=>quiet.includes(k)));
 assert(islets['dunxun@98.21154,10.45']);
@@ -44,6 +44,14 @@ for(const reverse of [false,true]){
  assert(Math.abs(sum(lanes)-sum(lines))<1e-6);
 }
 const ids=k=>new Set(refs[k].map(Math.abs));
+const north='mokji:zhouhu:sea',east='gaya:zhouhu:sea';
+assert.deepEqual([...ids(north)].filter(k=>ids(east).has(k)),[refs[north].at(-1)]);
+assert.deepEqual(lanes[refs[north].at(-1)-1],GameGISData.paths[north][1].slice(-3));
+for(const key of [north,east]){
+ const [mode,ps]=GameGISData.paths[key];
+ const [[,drawn]]=visibleReaches(new Set(),key,mode,ps);
+ assert.deepEqual(drawn.slice(-3),ps.slice(-3));
+}
 const x=ids('dunxun:ksetra:sea'),y=ids('anuradhapura:dunxun:sea');
 const shared=sum([...x].filter(n=>y.has(n)).map(n=>lanes[n-1]));
 assert(shared>150);

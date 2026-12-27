@@ -217,7 +217,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         self.assertEqual(static, {'/' + name: (name, 'image/webp') for name in expected})
         self.assertEqual({str(file.relative_to(ROOT / 'game'))
                           for file in (ROOT / 'game' / prefix).glob('*.webp')}, expected)
-        self.assertEqual(len(expected), 206)
+        self.assertEqual(len(expected), 210)
         for scene in ('first-mission', 'cao-ren', 'second-mission'):
             self.assertIn(f'{prefix}historical-runan-{scene}.webp', expected)
         hashes = {}
@@ -506,7 +506,8 @@ class WebBuildBoundaries(unittest.TestCase):
         roster = json.loads((ROOT / 'game/config/campaigns/people.json').read_text())
         self.assertIn(asset_path, WEB.static_allowlist())
         self.assertEqual(biographies['schema'], 'tk2-officer-biographies-v1')
-        self.assertEqual(set(biographies['people']), set(roster['people']))
+        han_court = {'historical-han-ling', 'historical-han-shao', 'historical-han-xian'}
+        self.assertEqual(set(biographies['people']), set(roster['people']) | han_court)
         for person_id, profile in biographies['people'].items():
             with self.subTest(person_id=person_id):
                 kind = profile['kind']
@@ -575,7 +576,9 @@ class WebReleaseArtifact(unittest.TestCase):
             survey='game/config/battle-survey.json'
             self.assertEqual(bundle.read(survey), (ROOT/survey).read_bytes(),
                              'Native and browser battles must share the surveyed terrain')
-            public_rules={'game/config/battlefield-city-bindings.json', survey,
+            youzhou='game/config/campaigns/youzhou-openings.json'
+            self.assertEqual(bundle.read(youzhou),(ROOT/youzhou).read_bytes())
+            public_rules={'game/config/battlefield-city-bindings.json', survey, youzhou,
                           route_geometry,
                           'game/config/references/original-battle-tactics-v1.json',
                           'game/config/references/original-battle-deployment-v1.json',
