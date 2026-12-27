@@ -225,7 +225,7 @@ def _residence(state, union, homes):
     return home if home.owner == owner else homes.get(owner)
 
 
-def _candidates(game, state):
+def _candidates(game, state, *, ai_owners=None):
     pool = state.extension[FIELD]
     wives, occupied, used = set(), set(), Counter()
     for row in pool['couples']:
@@ -241,19 +241,22 @@ def _candidates(game, state):
     officials = {battle_command.governor(state, key) for key in state.cities}
     for post in state.extension.get('domestic', {}).get('factions', {}).values():
         officials.update((post['civil'], post['military']))
-    _, hostile = diplomacy.active_conflicts(state)
-    allowed = {state.player}
-    homes = _homes(state)
-    for owner in homes.keys() - {state.player}:
-        if (owner,state.player) not in hostile and (state.player,owner) not in hostile and (
-                diplomacy.allied(state, state.player, owner) or
-                diplomacy.effective_relation(state, state.player, owner) >= diplomacy.friendly(state)):
-            allowed.add(owner)
+    if ai_owners is not None:
+        allowed = ai_owners
+    else:
+        _, hostile = diplomacy.active_conflicts(state)
+        allowed = {state.player}
+        homes = _homes(state)
+        for owner in homes.keys() - {state.player}:
+            if (owner,state.player) not in hostile and (state.player,owner) not in hostile and (
+                    diplomacy.allied(state, state.player, owner) or
+                    diplomacy.effective_relation(state, state.player, owner) >= diplomacy.friendly(state)):
+                allowed.add(owner)
     for city in sorted(state.cities.values(), key=lambda c: c.id):
         if city.owner not in allowed:
             continue
         for key in city.roster.officer_ids:
-            if key in occupied or key in away or (city.owner != state.player and key in leaders):
+            if key in occupied or key in away or (ai_owners is None and city.owner != state.player and key in leaders):
                 continue
             officer = state.officers[key]
             if not officer.alive or not officer.health or officer.faction_id != city.owner:
@@ -263,10 +266,12 @@ def _candidates(game, state):
             if age < MIN_AGE[woman]:
                 continue
             limit = 0 if woman else _capacity(state, key, leaders, officials)
-            if key in wives and (city.owner != state.player or used[key] >= limit):
+            if key in wives and ((ai_owners is None and city.owner != state.player) or used[key] >= limit):
                 continue
             yield _candidate(game, state, key, city, age, woman, wife=key in wives,
                              used=used[key], limit=limit)
+    if ai_owners is not None:  # AI plans around the serving roster only.
+        return
     for records in (pool['children'], pool.get('matches', {})):
         for key, record in records.items():
             if key in state.officers or key in occupied or key in wives:
@@ -311,13 +316,19 @@ def _conceive(game, state, row, now):
         row['due'] = now + INTERVAL
 
 
-def _couple(game, state, first, second, kind, secondary=False):
+def _locations(game):
+    locations = dict(game.catalog.data.get('appearance_locations', {}))
+    locations.update((p['person_id'],p['city']) for p in game.catalog.data['initial_officers'])
+    return locations
+
+
+def _couple(game, state, first, second, kind, secondary=False, *, locations=None):
     check(_compatible(first, second))
     father, mother = (second, first) if first['female'] else (first, second)
     parents = [father['key'], mother['key']]
     pool = state.extension[FIELD]
-    locations = dict(game.catalog.data.get('appearance_locations', {}))
-    locations.update((p['person_id'],p['city']) for p in game.catalog.data['initial_officers'])
+    if locations is None:
+        locations = _locations(game)
     pool['couples'].append(dict(parents=parents, start=staff.month_index(state), kind=kind,
         owner=first['owner'], home=first['city'], secondary=secondary,
         origin=art.merge(*(_origin(game, state, row['key'], row['city'], locations) for row in (father,mother)))))
@@ -325,7 +336,8 @@ def _couple(game, state, first, second, kind, secondary=False):
     row = pool['couples'][-1]
     if not any(other['parents'][1] == parents[1] and 'due' in other for other in pool['couples']):
         _conceive(game, state, row, row['start'])
-    game._note(state, ' · '.join(_name(game,state,i) for i in parents) + ('　納妾' if secondary else '　婚姻'))
+    if state.player in (first['owner'], second['owner']):
+        game._note(state, ' · '.join(_name(game,state,i) for i in parents) + ('　納妾' if secondary else '　婚姻'))
 
 
 def historical(game, state, a, b, home, source):
@@ -407,16 +419,21 @@ def order(game, state, home, data):
     if secondary:
         check(not a['female'] and a['used'] < a['limit'])
     b = choices.get(data['second'])
-    if data['second'] is None:
-        kind, cost = 'seek', 120
-    else:
-        check(b and not b['wife'] and _compatible(a,b))
-        kind, cost = ('internal',40) if a['owner']==b['owner'] else ('treaty',100)
+    check(data['second'] is None or (b and not b['wife'] and _compatible(a,b)))
+    _marry(game, state, home, a, b, secondary)
+
+
+COSTS = dict(internal=40, seek=120, treaty=100)
+
+
+def _marry(game, state, home, a, b, secondary, *, locations=None):
+    kind = 'seek' if b is None else 'internal' if a['owner'] == b['owner'] else 'treaty'
+    cost = COSTS[kind]
     check(home.gold >= cost)
     command_books.spend(state, home,'strategy')
     if kind == 'seek':
         b = _seek(game, state, home, a)
-    _couple(game,state,a,b,kind,secondary)
+    _couple(game,state,a,b,kind,secondary,locations=locations)
     home.gold -= cost
     if kind == 'treaty':
         diplomacy._change_relation(state,a['owner'],b['owner'],5)

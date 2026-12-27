@@ -1,0 +1,13 @@
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+library entry: disjoint actual-roster counts, chronology/pending filters, planned-placement exclusion, locale refresh, and 3 real campaigns passed
+officer choices: name/troops-first labels, full core-stat tie order before troops, virtue recruitment, stable IDs, battle overrides and pure browser/Node interface passed
+officer controls: comparable attributes, deterministic purpose sort, numeric bounds, exact conservation and persistent allocation passed
+officer selection: ten-member limit, checked uncheck, permanent blockers, destination shrink, latest-pick trimming, zero capacity, estimates and browser/Node interface passed
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+placement and biography UI: current TC/JP evidence, first-appearance dates/city, read-only biographies, safe sources, and historical caveats passed
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": true}
+{"output": "./build/pop25/site", "files": 4852, "bytes": 2014547696, "commit": "77c36f05f05b16ffc1c7d6f53d0b157a93e6f03f", "content_sha256": "c0f9372366b0710e35cc8dea592bb6749828fd1e414b51182496fdf86ff7b89c"}
+zh-Hant ok
+ja ok

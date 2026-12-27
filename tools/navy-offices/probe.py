@@ -59,12 +59,14 @@ def family(stage):
     state=game.state
     book=state.extension[households.FIELD]
     book['month']-=1
-    book['couples'][0]['start']-=225
+    # Force a due delivery, then test the current service boundary.
+    book['couples'][0]['start']-=households.AGE*12+households.INTERVAL
+    book['couples'][0]['due']=book['month']+1
     with patch.object(households,'_age',return_value=30),patch.object(civil_staff,'_seed',return_value=1):
         households.settle(game,state)
     child,=book['children']
     early=operations.command_id(state,child)
-    book['children'][child]['birth']-=216
+    book['children'][child]['birth']-=households.AGE*12
     book['month']-=1
     households.settle(game,state)
     households.settle(game,state)

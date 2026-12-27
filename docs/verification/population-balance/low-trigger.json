@@ -1,0 +1,6 @@
+{
+  "control": "Final transfer rule. Before broadening coverage, check three remaining arrears outliers whose realms still hold multiple mainland cities.",
+  "change": "In a city with unpaid staff, consider moving personnel at 30 percent occupancy instead of 60. Keep other checks. No change to paid-up cities.",
+  "subset": [["211-07-tongguan",20810,23],["212-06",18402,23],["221-07",18402,23]],
+  "continuation": "Consider for full re-run only if unpaid person-months drop in every case without additional small realm losses, higher peak occupancy or more winter shortages. Retain the failed comparison separately."
+}

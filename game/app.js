@@ -1091,7 +1091,7 @@ function selectFaction(){
   ${option.main_scenario?`<details class="scenario-notes"><summary>剧本资料与配置范围</summary>${scenarioKind}<p>${escapeHtml(option.main_scenario.summary)}</p>${scenarioExtra}<p>本作${option.cities}城改编，现有${option.configured}份完整属性。${option.main_scenario.virtue_default_policy?'部分德值按用户指定暂设60，人物库可查评分来源。':''}新年代的部分归属为前后快照推定，未确认者不自动入场。</p>${option.main_scenario.city_chronology_note?`<p class="small">${escapeHtml(option.main_scenario.city_chronology_note)}</p>`:''}${scenarioSource}</details>`:scenarioKind}
   <label class="field" for="family-mode">${battleText('家族試行','家族の試行')}<select id="family-mode">
    <option value="off">${battlePlain('關閉','オフ')}</option>
-   <option value="on" ${familyMode?'selected':''}>${battlePlain('婚配、生育與動態文吏','婚姻・子育て・文吏の男女比')}</option>
+   <option value="on" ${familyMode?'selected':''}>${battlePlain('婚育、動態文吏與他勢力自動婚配','婚姻・子育て・文吏の男女比・他勢力の自動縁組')}</option>
   </select></label>
   <label class="field" for="terrain-march">${battleText('陸軍行軍','陸軍の行軍')}<select id="terrain-march">
    <option value="gis">${battlePlain('十類地形 · 分段計時','地形10種・区間別の所要日数')}</option>

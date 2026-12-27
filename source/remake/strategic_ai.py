@@ -1204,6 +1204,11 @@ def _open_ai_queue(campaign, state):
                 planner.quotes.clear()
             break
 
+    # Review once, after relief and diplomacy, before the city planner takes
+    # its roster/treasury snapshot. Resumed queues never spend a second book.
+    if state.day == 21 and 'households' in state.extension:
+        from . import family_ai
+        family_ai.review(campaign, state)
     x = state.extension
     x['ai_queue'] = [city.id for city in sorted(state.cities.values(), key=lambda city: (*order(city.owner), city.id))
                      if city.owner not in (state.player, 'neutral')]
@@ -1217,6 +1222,8 @@ def run(campaign, state, payload):
     # Resuming an interrupted city queue must not repeat this turn's diplomacy.
     if not state.extension['ai_queue']:
         from . import strategy
+        from . import ai_garrison
+        ai_garrison.relieve(campaign, state)
         strategy.plan(campaign, state)
         historical_campaigns.dispatch_frontier_sorties(campaign, state)
         _open_ai_queue(campaign, state)

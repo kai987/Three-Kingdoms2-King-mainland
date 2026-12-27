@@ -1,0 +1,231 @@
+[
+  {
+    "case": "211-07-tongguan",
+    "seed": 20810,
+    "arm": 23,
+    "trial": "final-traces",
+    "firstPeak": [
+      132,
+      "wei",
+      "shangjun",
+      53,
+      21,
+      53,
+      0,
+      0,
+      1688
+    ],
+    "shortfalls": {
+      "ma_teng/tianshui": 13,
+      "wei/fengyi": 168,
+      "wei/hedong": 86,
+      "wei/liaoxi": 3,
+      "wei/shangjun": 1063,
+      "wei/hefei": 40,
+      "wei/runan": 6,
+      "realm_yueban/yueban": 6
+    },
+    "missed": {
+      "officerShort": 1383,
+      "spouseShort": 0,
+      "clerkShort": 2,
+      "childShort": 0,
+      "gold": 5354,
+      "grain": 60
+    }
+  },
+  {
+    "case": "212-06",
+    "seed": 18402,
+    "arm": 23,
+    "trial": "final-traces",
+    "firstPeak": [
+      38,
+      "shu",
+      "wuling",
+      39,
+      6,
+      39,
+      0,
+      854,
+      7008
+    ],
+    "shortfalls": {
+      "shu/jiangxia": 22,
+      "shu/wuling": 179,
+      "wei/wudu": 615,
+      "wei/jiyin": 253,
+      "wei/liucheng": 166,
+      "wei/qi": 15
+    },
+    "missed": {
+      "officerShort": 1248,
+      "spouseShort": 0,
+      "clerkShort": 2,
+      "childShort": 0,
+      "gold": 4266,
+      "grain": 719
+    }
+  },
+  {
+    "case": "221-07",
+    "seed": 18402,
+    "arm": 23,
+    "trial": "final-traces",
+    "firstPeak": [
+      155,
+      "wu",
+      "yiling",
+      65,
+      4,
+      58,
+      0,
+      100,
+      4438
+    ],
+    "shortfalls": {
+      "wu/lingling": 5,
+      "wu/wuling": 55,
+      "wu/yidu": 502,
+      "wu/hepu": 25,
+      "wu/yiling": 128,
+      "wu/zhuya": 17
+    },
+    "missed": {
+      "officerShort": 648,
+      "spouseShort": 0,
+      "clerkShort": 84,
+      "childShort": 0,
+      "gold": 2432,
+      "grain": 0
+    }
+  },
+  {
+    "case": "200-01",
+    "seed": 18402,
+    "arm": 22,
+    "trial": "traces",
+    "firstPeak": [
+      172,
+      "liu_zhang",
+      "fuling",
+      87,
+      25,
+      80,
+      0,
+      0,
+      3262
+    ],
+    "shortfalls": {
+      "gongsun/liaodong": 17,
+      "liu_zhang/henei": 48,
+      "wei/xinping": 86,
+      "wu/jianan": 22,
+      "realm_tsushima/tsushima": 71,
+      "wu/guiyang": 136
+    },
+    "missed": {
+      "officerShort": 355,
+      "spouseShort": 3,
+      "clerkShort": 22,
+      "childShort": 0,
+      "gold": 767,
+      "grain": 300
+    }
+  },
+  {
+    "case": "200-01",
+    "seed": 18402,
+    "arm": 23,
+    "trial": "traces",
+    "firstPeak": [
+      173,
+      "liu_zhang",
+      "fuling",
+      95,
+      26,
+      91,
+      0,
+      0,
+      3216
+    ],
+    "shortfalls": {
+      "gongsun/liaodong": 17,
+      "wei/xinping": 43
+    },
+    "missed": {
+      "officerShort": 57,
+      "spouseShort": 0,
+      "clerkShort": 3,
+      "childShort": 0,
+      "gold": 68,
+      "grain": 0
+    }
+  },
+  {
+    "case": "207-09",
+    "seed": 20810,
+    "arm": 22,
+    "trial": "traces",
+    "firstPeak": [
+      109,
+      "wu",
+      "jianan",
+      57,
+      4,
+      57,
+      0,
+      0,
+      5340
+    ],
+    "shortfalls": {
+      "ma_teng/tianshui": 96,
+      "shu/yiyang": 38,
+      "wu/guangling": 28,
+      "wu/poyang": 24,
+      "wu/jianan": 364
+    },
+    "missed": {
+      "officerShort": 550,
+      "spouseShort": 0,
+      "clerkShort": 0,
+      "childShort": 0,
+      "gold": 977,
+      "grain": 90
+    }
+  },
+  {
+    "case": "207-09",
+    "seed": 20810,
+    "arm": 23,
+    "trial": "traces",
+    "firstPeak": [
+      147,
+      "wu",
+      "jianan",
+      62,
+      3,
+      62,
+      0,
+      0,
+      856
+    ],
+    "shortfalls": {
+      "ma_teng/tianshui": 96,
+      "shu/yiyang": 40,
+      "wu/chaisang": 71,
+      "wu/jianan": 1168,
+      "liu_biao/guiyang": 43,
+      "liu_biao/linhe": 120,
+      "realm_yueban/yueban": 4
+    },
+    "missed": {
+      "officerShort": 1542,
+      "spouseShort": 0,
+      "clerkShort": 0,
+      "childShort": 0,
+      "gold": 5241,
+      "grain": 132
+    }
+  }
+]

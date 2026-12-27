@@ -160,14 +160,23 @@ def _appoint(state, owner, post, residents, away):
     available = _available(state, owner, residents or (), away)
     for field in manual:
         available.discard(post[field])
-    # Choose civil first. Only a tie on both abilities needs an ID comparison.
+    # When both offices are automatic, leave the only eligible commander
+    # for military affairs if another resident can run civil affairs.
+    qualified = None
+    reserve = None
+    if 'military' not in manual and operations.stage(state) >= 23:
+        qualified = {k for k in available if operations.command_id(state, k)}
+        if 'civil' not in manual and len(qualified) == 1 and len(available) > 1:
+            reserve = next(iter(qualified))
     for field in _OFFICES:
         if field in manual:
             continue
         best = score = None
         civil = field == 'civil'
         for ident in available:
-            if not civil and operations.stage(state)>=23 and not operations.command_id(state,ident):
+            if civil and ident == reserve:
+                continue
+            if not civil and qualified is not None and ident not in qualified:
                 continue
             p = state.officers[ident].profile
             rank = (getattr(p, 'politics', p.intellect), p.intellect, p.virtue) if civil else (p.martial_strength, p.intellect)
