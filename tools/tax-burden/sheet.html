@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三国赋役簿 · 城池税负试算</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183c35;--red:#993e29;--paper:#fbf6e8;--gold:#b5955c;--rule:#d9cdb3;--muted:#645e50}
+body{margin:0;background:#eae3d1;color:var(--ink);font:15px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,.seal,.city,.stat strong{font-family:"Songti SC","Noto Serif CJK SC",serif;margin:0;font-weight:750}
+header{background:linear-gradient(110deg,#092923,#17453c);border-bottom:3px double #bfa069;color:#fff2ce}
+header>div,.page{max-width:1190px;margin:auto;padding:20px 30px}
+header>div,.head,.row,.fig,.presets{display:flex;align-items:center;gap:14px}
+header small{margin-left:auto;text-align:right;color:#e0ce9b}
+.seal{font-size:18px;line-height:1.04;writing-mode:vertical-rl;padding:4px;color:#ffe9c3;background:#9b3824;border:3px double #f5d496;letter-spacing:2px}
+h1{font-size:30px;letter-spacing:.14em}h2{font-size:21px;letter-spacing:.04em}
+p{margin:0}small,.muted{font-size:13px;color:var(--muted)}
+.page{padding-top:22px}
+.sheet{background:var(--paper);border:1px solid #cdbd9d;box-shadow:0 5px 20px #71502910;display:grid;grid-template-columns:308px 1fr}
+aside{padding:22px;background:#f5efde;border-right:1px solid var(--rule)}
+aside h2{margin-bottom:9px}
+select,button{font:inherit;color:var(--ink);border:1px solid #baa982;background:#fffaf0;border-radius:3px;cursor:pointer;padding:8px 10px;max-width:100%;min-width:0}
+select{width:100%;font-size:14px}
+select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a2692e;outline-offset:2px}
+button:hover{background:#eadcbe}button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.formrow{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center;gap:6px;margin:10px 0}
+.presets{gap:5px;margin:12px 0}
+.presets button{flex:1;font-size:14px;padding:7px 2px}
+hr{height:1px;border:0;background:var(--rule);margin:19px 0}
+article{padding:21px 28px;min-width:0}
+.head,.row,.fig{justify-content:space-between}
+.city{font-size:28px;letter-spacing:.05em}
+.faction{display:inline-block;margin-left:10px;color:var(--red);font-size:14px;letter-spacing:.04em;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:15px 0;border-block:3px double var(--gold);margin:16px 0 14px}
+.stat{min-width:0;padding-left:17px;border-left:1px solid var(--rule)}
+.stat:first-child{padding-left:0;border:0}
+.stat strong{display:block;line-height:1.35;font-size:32px}
+.warn,.loss{color:var(--red)}.gain{color:#1c6552}
+.story{margin:0 0 18px;padding:9px 12px;background:#ede5cd;border-left:3px solid var(--gold);font-size:14px}
+.bills{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.row{padding:5px 0;gap:6px;border-bottom:1px solid #d9cdb380;font-size:14px}
+.row b{white-space:nowrap;font-weight:550}
+h3{font-size:18px;border-bottom:1px solid var(--gold);padding-bottom:4px;margin:0}
+.people{margin:0 0 16px}.people p{font-size:14px;padding-top:5px}.people #advice{color:var(--red)}.chart{margin:18px 0 10px}.bar{display:flex;height:12px;background:#e1daca;margin:8px 0}
+.bar span:nth-child(1){background:#376c60}.bar span:nth-child(2){background:#b99451}.bar span:nth-child(3){background:#9b4427}
+.fig{font-size:13px;flex-wrap:wrap;gap:4px 15px}
+.fig span::before{content:'';display:inline-block;width:9px;height:9px;background:#376c60;margin-right:6px}.fig span+span::before{background:#b99451}.fig span+span+span::before{background:#9b4427}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}
+.table{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;font-size:14px;white-space:nowrap}th,td{padding:7px 9px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:13px}
+tfoot{font-weight:600}
+footer{padding-top:12px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.sheet{grid-template-columns:264px 1fr}article,aside{padding:16px}.bills{gap:14px}.page,header>div{padding:14px}.formrow{grid-template-columns:65px 1fr}.stat strong{font-size:25px}}
+@media(max-width:760px){.sheet{display:flex;flex-direction:column}aside{border-right:0;border-bottom:1px solid var(--rule)}.page{padding:9px}h1{font-size:22px}header small{font-size:11px}.mainInputs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mainInputs .formrow{display:block;margin:0;font-size:13px}hr{margin:12px 0}.stat{padding-left:7px}.stats{gap:4px}.stat strong{font-size:23px}.stat small,.stat>span{font-size:12px}.head{align-items:flex-start;flex-direction:column;gap:3px}.city{font-size:24px}.bills{grid-template-columns:1fr}h2{font-size:18px}select{padding:9px 4px}.row{font-size:14px}article{padding:14px}}
+</style>
+<header><div><span class="seal">度支</span><h1>三国赋役簿</h1><small>城池税负试算<br>设计稿 · 不写入存档</small></div></header>
+<main class="page"><div class="sheet">
+<aside>
+<h2>选择剧本与城池</h2>
+<div class="mainInputs">
+<label class="formrow">剧本<select id="date"></select></label>
+<label class="formrow">城池<select id="town"></select></label>
+</div>
+<hr>
+<h2>赋役政令</h2>
+<div class="presets"><button data-mode="0">休养</button><button data-mode="1">常赋</button><button data-mode="2">战时</button></div>
+<div class="mainInputs">
+<label class="formrow">田租<select id="land"></select></label>
+<label class="formrow">户调<select id="household"></select></label>
+<label class="formrow">役额上限<select id="cap"></select></label>
+<label class="formrow">每旬需工<select id="request"></select></label>
+</div>
+<p class="muted" style="margin-top:8px">百分比相对常额。役额按可征人口计算，同一工程连续三旬。缺人先尝试雇工。</p>
+<details id="more"><summary>民储、隐户与纳帛</summary>
+<label class="formrow">上月民储<select id="history"><option value="0">无结转</option><option value="1">假设上月轻租留存</option></select></label>
+<label class="formrow">隐户假设<select id="hidden"></select></label>
+<label class="formrow">民间交帛<select id="cloth"></select></label>
+<p class="muted">轻租结转按相同城况重算。交帛须另有民间供给，每批抵 30 金，不取官库商品。隐户比例为假设。</p></details>
+<hr><p class="muted">依据第⑫档 5 个全域开局，共 985 条城池记录。这里试算一个月，未推进战争、灾害或人口变化。</p>
+</aside>
+<article>
+<div class="head"><div class="city"><span id="name"></span><span class="faction" id="realm"></span></div><small id="info"></small></div>
+<div class="stats" aria-live="polite">
+<div class="stat"><span>本月实收金</span><strong id="gold"></strong><small id="cashNote"></small></div>
+<div class="stat"><span>官仓入粮</span><strong id="grain"></strong><small id="grainNote"></small></div>
+<div class="stat"><span>无偿役日</span><strong id="days"></strong><small id="daysNote"></small></div>
+</div>
+<p class="story" id="reason"></p>
+<section class="people"><h3>民户负担</h3><p id="people"></p><p id="advice"></p></section>
+<div class="bills"><section><h3>田粮与民储</h3><div id="food"></div></section><section><h3>户调与役费</h3><div id="money"></div></section></div>
+<section class="chart"><h3>本月工程用工</h3><div class="bar" id="bar"></div><div class="fig" id="legend"></div><p class="muted" id="labor"></p></section>
+<details open><summary>同城三种政令对照</summary><div class="table"><table><thead><tr><th>政令</th><th>实收金</th><th>俸役后金</th><th>入粮</th><th>无偿役日</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="muted">三档预设保留当前工程、民储、隐户与纳帛假设。俸役后金仅减官俸和本项雇工费。粮差为入粮扣军民口粮，未动用库存、肉、鱼及外援。</p></details>
+<details><summary>为什么不把所有粮食重新征一遍？</summary><p class="muted" id="alternative"></p></details>
+</article></div>
+<footer>试算采用方案 B。现有征收能力已影响供给和户税。常赋只拆账，减免留在民间，战时限借已有储粮并登记待还。所有系数均为游戏参数。</footer>
+</main>
+<script>
+'use strict';
+const data=/*openings*/,cfg=/*plan*/,revision=/*revision*/;
+/*module*/
+const el=k=>document.getElementById(k), put=(k,v)=>{el(k).textContent=v;};
+const n=v=>v.toLocaleString('zh-CN'), signed=v=>(v>0?'+':'')+n(v);
+const policies=[[75,75,0],[100,100,2],[125,125,8]], titles=['休养','常赋','战时'];
+const controls=['land','household','cap','request','hidden','cloth','history'];
+const percent=v=>v+'%';
+function options(id,values,label){
+  el(id).replaceChildren(...values.map((v,i)=>new Option(label(v,i),v)));
+}
+options('date',cfg.dates,s=>s.replace('-',' 年 ')+' 月');
+for (const k of ['land','household']) options(k,cfg.levies,(v,i)=>['蠲免','轻征','常额','战时'][i]+' · '+percent(v));
+options('cap',cfg.serviceCaps,v=>v?percent(v):'只雇工');
+options('request',cfg.orders,v=>v?n(v)+' 人':'无工程');
+options('hidden',cfg.hidden,percent);
+options('cloth',cfg.clothOffered,v=>v?v+' 批':'全纳金');
+function towns(){
+  const key=el('town').value;
+  const rows=data.filter(x=>x.date===el('date').value).sort((a,b)=>a.name.localeCompare(b.name,'zh'));
+  el('town').replaceChildren(...rows.map(x=>new Option(x.name+' · '+x.faction,x.key)));
+  if(rows.some(x=>x.key===key)) el('town').value=key;
+}
+function stats(id,list){
+  const result=list.map(([label,value])=>{
+    const div=document.createElement('div'), left=document.createElement('span'),right=document.createElement('b');
+    div.className='row';left.textContent=label;right.textContent=value;div.append(left,right);return div;
+  });
+  el(id).replaceChildren(...result);
+}
+function show(){
+  const c=data.find(x=>x.date===el('date').value&&x.key===el('town').value);
+  const [land,hh,cap,work,h,cloth,prev]=controls.map(k=>Number(el(k).value));
+  function quote(l,t,z){
+    const a=assess(cfg,c,l,t,z,work,h,cloth);
+    return {...a,...delta(cfg,revision,c,a,l,h,prev)};
+  }
+  const q=quote(land,hh,cap);
+  document.querySelectorAll('[data-mode]').forEach((b,i)=>b.setAttribute('aria-pressed',policies[i].join()=== [land,hh,cap].join()));
+  put('name',c.name);put('realm',c.faction);
+  put('info','人口 '+n(c.population)+'　实耕 '+n(c.area)+' km²　征收能力 '+c.efficiency+'%');
+  put('gold',n(q.cash));put('cashNote','较原制 '+signed(q.cash-c.house-c.market)+' 金');
+  put('grain',n(q.incoming));put('grainNote','较原制 '+signed(q.flow-q.oldNet)+' 粮');
+  put('days',n(q.service*30));put('daysNote','每旬征 '+n(q.service)+' 人');
+  const reasons=[];
+  if(!c.area) reasons.push('本城没有实耕地，免计田租，牧产与渔获另列。');
+  else if(!q.quota) reasons.push('扣除民食和专属屯粮后，没有可调田租。');
+  else if(q.rebate) reasons.push('本月减租 '+n(q.rebate)+' 粮，存入民廪，不计入官仓。');
+  else if(q.requested) reasons.push('拟借 '+n(q.requested)+' 粮，实借 '+n(q.loan)+' 粮。'+(q.previous?'借额不超过已有民储的一半，借入须归还。':'民廪无结转，不能预借来年收成。'));
+  else reasons.push('田租维持常额，原有收成只分账一次。');
+  if(q.outside) reasons.push('另有 '+n(q.outside)+' 粮未入籍。');
+  if(q.flow<0) reasons.push('仅按主粮计算，月缺 '+n(-q.flow)+'，先核对副食和库存。');
+  if(q.gap) reasons.push('工程每旬尚缺 '+n(q.gap)+' 人。');
+  put('reason',reasons.join(''));
+  const persons=Math.floor(c.population*(100-h)/100);
+  const perThousand=Math.round(q.service*30000/persons);
+  const extra=q.due-Math.floor(c.house*(100-h)/100);
+  put('people','在籍约 '+n(persons)+' 人，每千人在籍居民承担 '+n(perThousand)+' 个无偿役日。户调较本城在籍常额'+(extra===0?'不变':(extra>0?'多缴 ':'少缴 ')+n(Math.abs(extra))+' 金等值')+'，民廪净变动 '+signed(q.reserve-q.previous)+' 粮。');
+  const advice=[];
+  if(q.service*100>persons*4) advice.push('役重，建议分期施工或雇工。');
+  if(extra>0&&q.flow<0) advice.push('粮有缺口时加调，须先核实赈济与到货。');
+  if(q.loan) advice.push('借粮须另列归还期限，不能当作常年收入。');
+  if(q.balance<0) advice.push('本月俸役支出超过实收金，将动用库存。');
+  if(q.silk<cloth) advice.push('纳帛超过整批应纳额或库容，余帛仍归民户。');
+  put('advice',advice.join(''));
+  stats('food',[['原入粮中可调租额',n(q.quota)],['民廪期初 / 本月减租',n(q.previous)+' / '+n(q.rebate)],['借粮待还 / 民廪期末',n(q.loan)+' / '+n(q.reserve)],['居民 / 驻军月需',n(c.home)+' / '+n(c.army)],['主粮月差',signed(q.flow)],['期初官粮',n(c.stock)]]);
+  stats('money',[['户调应纳折金',n(q.due)],['其中交帛抵扣',q.silk+' 批 · '+n(q.silk*c.silk)+' 金'],['另计实业市税',n(c.market)],['官俸 / 雇工费',n(c.wages)+' / '+n(q.expense)],['俸役后金',signed(q.balance)],['期初城金',n(c.cash)]]);
+  el('legend').replaceChildren();el('bar').replaceChildren();
+  for(const [label,value] of [['徭役',q.service],['雇工',q.hired],['缺额',q.gap]]){
+    const span=document.createElement('span'),bar=document.createElement('span');
+    span.textContent=label+' '+n(value)+' 人';bar.style.width=(work?100*value/work:0)+'%';
+    el('bar').append(bar);el('legend').append(span);
+  }
+  put('labor','既有职业占用 '+n(c.occupied)+' 人。每旬可另调 '+n(c.free)+' 人，工程后剩余 '+n(c.free-q.hired-q.service)+' 人。');
+  el('comparison').replaceChildren(...policies.map((p,i)=>{
+    const z=quote(...p),row=document.createElement('tr');
+    [titles[i],n(z.cash),signed(z.balance),n(z.incoming),n(z.service*30)].forEach(s=>{row.insertCell().textContent=s;});
+    return row;
+  }));
+  put('alternative','原制主粮 '+n(c.grain)+' 已包含居民和驻军的口粮来源。若改用方案 A，先留居民自食、仅按实耕面积征粮，本月公粮仅入 '+n(q.estateIn+q.rent)+'，不再扣除居民已自留的 '+n(q.family)+' 粮，主粮月差为 '+signed(q.net)+'。方案 B 下为 '+signed(q.flow)+'。两者都不把鲜肉或鱼自动折成税粮。');
+}
+function preset(i){policies[i].forEach((v,j)=>el(controls[j]).value=v);show();}
+el('date').value=cfg.sample[0];towns();el('town').value=cfg.sample[1];el('request').value=600;
+el('date').onchange=()=>{towns();show();};
+for(const k of ['town',...controls])el(k).onchange=show;
+document.querySelectorAll('[data-mode]').forEach((b,i)=>b.onclick=()=>preset(i));
+preset(1);
+</script></html>

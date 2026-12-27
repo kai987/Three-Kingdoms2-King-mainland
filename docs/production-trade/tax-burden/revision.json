@@ -1,0 +1,11 @@
+{
+  "reference":"report.json",
+  "reason":"The split-in-kind model A breached all five static public inflow reviews. Compare B independently against the same city records. Keep A intact.",
+  "scope":"No new city samples or campaign ticks. Only the grain settlement changes. Isolate one static receipt, with zero reserve or the credited rebate from one identical light month. Assume no draw between months. No debt outstanding initially.",
+  "reserveHistory":[0,1],
+  "maximumRecallPercent":50,
+  "previousLevy":75,
+  "checks":{"matches":985,"normalInflowMismatch":0,"negativeStock":0,"unfundedLoan":0,"noChangeToHouseholdOrWork":0,"unpaired":0,"browserMismatch":0},
+  "review":{"normalDeltaPercent":0,"extraNormalDeficit":0},
+  "stop":"Static design only even if the normal setting is neutral. Preserve all abnormal examples. No approval for gameplay changes."
+}

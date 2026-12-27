@@ -1,0 +1,3 @@
+A 985 cities 38 policies 37430 records. All fields and totals matched.
+B 985 cities 24 policies 23640 records. All fields and totals matched.
+No missing records or duplicated pairs. Neutral B matched every opening.
