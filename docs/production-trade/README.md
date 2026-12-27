@@ -1,5 +1,7 @@
 # 城池生產、互市與商隊運輸設計案
 
+新增[糧、肉、魚供給設計與赤壁劇本試算](food/README.md)。以現有農牧月產為對照，分開計算災害、當旬食用、鹽漬與乾製。這是獨立設計試算，尚未寫入戰役或存檔。
+
 第八階段已提供[礦冶與鹽業試行](minerals.md)，普通地圖 70 處，全域 88 處，涵蓋[漢末礦帶與燃料](minerals.md#漢末礦帶火井與石炭)及[南海五處](minerals.md#吳使所聞與南海貨市)、分場儲量、舊礦復建、冶煉與實物交易。開礦、水軍、工坊與運輸等共用城池人力。詳見[礦帶與燃料驗收](../verification/han-minerals/README.md)、[復礦及人力驗收](../verification/workforce/README.md)與[地圖驗收](../verification/minerals/README.md)。
 
 依據 [Map 5.67](../verification/map-567/README.md) 的 [f15212fd](https://github.com/kai987/Three-Kingdoms2-King-mainland/commit/f15212fd4f23ad7cac6bbe4e4f2215805873498f) 與[通過的完整驗證](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/51996146984)。以下「現行」指設計時的開發版本。第一、二階段已提供[五職、官牛運單和邊境互市試行](../verification/production-trade/README.md)，以實作說明為準。第三至第七階段已可逐級選用，見[牧場、實物工坊、船場、易貨與經營試行紀錄](../verification/industry/README.md)。經濟平衡未准入，預設關閉。下文仍保留原方案，數值、已實作範圍和限制請以試行紀錄為準。
