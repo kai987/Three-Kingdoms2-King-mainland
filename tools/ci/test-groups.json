@@ -658,6 +658,17 @@
         "map"
       ]
     },
+    "tests/test_remake_grain_delivery.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_grain_economy.py": {
       "tier": "related",
       "groups": [

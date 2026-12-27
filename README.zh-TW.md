@@ -26,6 +26,8 @@
 
 「⑲ 工糧專儲與提前備糧」於開工時存足全期工糧，七月開始備冬。同勢力通路相連的城池可協助清償市糧欠款、補足糧俸。新局試行，預設關閉。[玩法與帳目](docs/verification/grain-security/rules.md) · [五年觀戰](docs/verification/grain-security/README.md) · [逐旬查帳](docs/verification/grain-security/index.html)
 
+「⑳ 官倉與在途糧統算」先扣除戰略儲備與已承諾的糧，並為在途貨物預留倉位。「㉑ 友好糧貿實運交割」讓外交與貨市共用運單。每批 100 糧，買方預付貨款與運費，抵達才入倉。新局試行，預設關閉。可在「軍議 → 貨市」核對存糧、待運及退回待領的數量。[操作與驗收](docs/verification/grain-delivery/README.md)
+
 「⑰改」先為本城留三個月官俸，再核算工程全期工料。缺金時可用餘糧折俸。電腦例行減負不耗令，一兩城勢力首年可拒絕勸降。預設關閉。[三種子五年驗收](docs/verification/fiscal/README.md) · [逐旬對照](docs/verification/fiscal/index.html)
 
 ## 礦冶與鹽業試行

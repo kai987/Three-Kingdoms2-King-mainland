@@ -1,0 +1,11 @@
+opening seed arm turns endGrain hungryCityTurns winterHungryCityTurns arrearsReceipts peakArrears smallAlive initialSmall dispatched diplomatic delivered returned open
+212-06 18402 0 36 7117325 0 0 0 0 29 54 26 0 23 3 0
+212-06 18402 1 36 6931923 0 0 0 0 31 54 27 0 23 3 1
+212-06 18402 2 36 6931923 0 0 0 0 31 54 27 0 23 3 1
+198-03 20810 0 36 5753284 0 0 120 23 31 63 24 0 20 2 2
+198-03 20810 1 36 5753284 0 0 120 23 31 63 24 0 20 2 2
+198-03 20810 2 36 5753284 0 0 120 23 31 63 24 0 20 2 2
+211-07-tongguan 20810 0 36 7238503 0 0 0 0 29 55 22 0 12 2 8
+211-07-tongguan 20810 1 36 7250331 0 0 0 0 30 55 21 0 12 2 7
+211-07-tongguan 20810 2 36 7250331 0 0 0 0 30 55 21 0 12 2 7
+Verified 3 contracts, 9 smoke saves, 9 matched annual saves and both UI languages.
