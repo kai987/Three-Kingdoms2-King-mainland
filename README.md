@@ -24,6 +24,8 @@
 
 「⑱ 余剰穀物の取引と冬の救済」では、住民が地元の市場で食糧を補います。経営を委任した都市は一年分の備蓄を確保して余剰分を売り、秋冬には自勢力の他都市や小勢力から食糧を取り寄せます。新規開始時に選べる試行設定で、初期状態は無効です。[仕組みと帳簿](docs/verification/grain-flow/rules.md) · [5年間の比較結果](docs/verification/grain-flow/README.md) · [旬ごとの取引と輸送](docs/verification/grain-flow/index.html)
 
+「⑲ 工事用の備蓄と早期の食糧輸送」では、着工時に工事用の食糧を確保し、7月から冬に備えます。貧しい都市の穀物代金の返済と俸給を、自勢力の交通がつながる都市で支援します。新規開始時の試行設定で、初期状態は無効です。[遊び方](docs/verification/grain-security/rules.md) · [全シナリオの比較](docs/verification/grain-security/README.md) · [旬ごとの帳簿](docs/verification/grain-security/index.html)
+
 「⑰改」は都市ごとに俸給3か月分を確保し、着工前に全工期の費用を確認します。金不足時には余剰の兵糧を俸給に充てます。AIの定例減免は命令書を消費せず、1～2都市の勢力には最初の1年間は降伏勧告ができません。初期設定はオフです。[乱数シード3種の5年間の検証](docs/verification/fiscal/README.md) · [旬ごとの比較](docs/verification/fiscal/index.html)
 
 ## 鉱冶と製塩の試行

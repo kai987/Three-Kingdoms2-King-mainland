@@ -581,6 +581,7 @@
     const periods=m.left||plan.turns;
     const gold=keep.gold+100+(m.next||0)+periods*Math.ceil(plan.workers/50);
     const grain=keep.grain+500+periods*plan.grain;
+    if(keep?.rations!==undefined)notes.push(t('預存全期工糧 ','全工期の食糧を確保 ')+laborNumber(periods*plan.grain)+t(' 糧',' 兵糧'));
     if(keep?.sites)notes.push(t('先存雇金 ','雇用費の積立 ')+periods*Math.ceil(plan.workers/50)+' 金');
     notes.push(t('含留俸與全期工料，開工需 ','俸給と全工期の費用を含む着工条件 ')+gold+' 金 · '+grain+t(' 糧',' 兵糧')+
      (game.cities[id].gold<gold||game.cities[id].grain<grain?t('（不足）','（不足）'):''));
@@ -641,6 +642,7 @@
   const project=row.project,keep=q.protected,bill=row.settlement;
   const statement=bill&&keep?'<p data-settlement>'+
    t('已另存工程雇金 ','工事の積立残高 ')+keep.deposit+t(' 金 · 庫內另留運費 ',' 金・輸送費の確保額 ')+keep.transport+' 金<br>'+
+   (keep.rations!==undefined?t('已另存工程口糧 ','確保済みの工事用食糧 ')+laborNumber(keep.rations)+t(' 糧，依開工旬數支用',' 兵糧。作業した旬ごとに消費')+'<br>':'')+
    t('上月代發他城官俸 ','前月の他都市への支払 ')+bill.paid+t(' 金 · 他城代付 ',' 金・他都市の負担 ')+bill.covered+' 金<br>'+
    t('折俸中，餘糧例付 ','現物支給のうち定例分 ')+bill.issued+t(' 金。僅動用超過 ',' 金相当。軍民の食糧 ')+keep.monthsOfGrain+
    t(' 個月的餘糧，最高折抵金俸 ','か月分を超える余剰で、金の俸給の上限 ')+keep.percent+'%。</p>':'';
@@ -986,13 +988,21 @@
      line(t('上旬民購／官購','前旬の民間購入／官買い'),fmt(flow.private)+'／'+fmt(flow.procured))+
      line(t('上旬官付／賒購','前旬の支払い／掛け買い'),flow.cost+'／'+flow.borrowed+' 金')+
      line(t('本月還款／尚欠','今月の返済／残債'),flow.repaid+'／'+flow.due+' 金')+
+     (flow.debtAid!==undefined?
+      line(t('協還市欠 · 受／助','市場への返済支援 · 受／払'),flow.debtAid+'／'+flow.debtSent+' 金')+
+      line(t('售貨籌俸','俸給に充てる売上'),flow.raised+' 金')+
+      line(t('俸糧採買／價款','俸給用の購入量／代金'),fmt(flow.payGrain)+t(' 糧',' 兵糧')+'／'+flow.payCost+' 金')+
+      line(t('俸糧協款 · 受／助','俸給用食糧の支援 · 受／払'),flow.payAid+'／'+flow.paySent+' 金')+
+      line(t('運費協款 · 受／助','運賃の支援 · 受／払'),flow.freightAid+'／'+flow.freightSent+' 金'):'')+
      line(t('本月民間加工','今月の民間加工'),fmt(flow.processed))+
      line(t('本月官倉售糧','今月の官倉売却'),fmt(flow.sold)+' · '+flow.earned+' 金')+
      line(t('本月發運／訂入','今月の発送／発注'),fmt(flow.sent)+'／'+fmt(flow.ordered))+
      line(t('本月訂糧運費與護送','今月の運賃と護衛費'),flow.freight+' 金')+'</tbody></table>'+
      '<p class="small">'+t('冬季缺糧可向市集賒購，最高按一個月供應量折價。先留俸與工程款，再還欠款。','冬の不足時は市の月間供給額を上限に掛け買い。俸給と工事費を残して返済します。')+'</p>'+
      '<p>'+t('本城經營委任','この都市の経営委任')+' · '+(local.towns[id].auto?t('已啟用','有効'):t('關閉','無効'))+'</p>'+
-     '<p class="small">'+t('委任後可售一年儲備以上的餘糧。九月至二月安排商隊，接收地以到貨為準。','委任すると一年分を超えた余剰米を売却。9月から2月に輸送を手配し、到着時に入庫します。')+'</p>'+
+     '<p class="small">'+(flow.debtAid!==undefined?
+      t('委任後可出售超過一年儲備的餘糧，並以民市售貨補俸。七月至二月提前調運，缺運費時可由境內供糧城補足。到貨後入倉。','委任すると一年分を超える余剰米を売り、市での売上を俸給に充てます。7月から2月に早めに手配し、自勢力の発送元が不足運賃を負担できます。到着時に入庫します。'):
+      t('委任後可售一年儲備以上的餘糧。九月至二月安排商隊，接收地以到貨為準。','委任すると一年分を超えた余剰米を売却。9月から2月に輸送を手配し、到着時に入庫します。'))+'</p>'+
      transit.map(o=>'<p>#'+o.id+' '+escape(city(o.source))+' → '+escape(city(o.target))+' · '+fmt(o.cargo[0].amount*100)+' · '+
       (o.returning?t('退回中','返送中'):o.wait?t('受阻','足止め'):t('在途','輸送中'))+'</p>').join('')+'</fieldset>';
    }

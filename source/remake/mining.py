@@ -161,7 +161,7 @@ def reconcile(state, p):
 
 
 def validate(state, p, valid):
-    from . import fiscal
+    from . import fiscal, grain_security
     from .industry import natural
     rows = p['mining']
     hosts = districts(frozenset(state.cities))
@@ -170,7 +170,7 @@ def validate(state, p, valid):
         for key in keys:
             r = rows[key]
             cap = SITES[key][6]
-            valid(isinstance(r, dict) and r.keys() - {'left', 'deposit'} == {'city', 'level', 'running', 'extracted'}
+            valid(isinstance(r, dict) and r.keys() - {'left', 'deposit', 'rations'} == {'city', 'level', 'running', 'extracted'}
                   and r['city'] == city and natural(r['level'], 0, MAX_LEVEL)
                   and natural(r['extracted'], 0, cap or 10**9) and type(r['running']) is bool
                   and ('left' not in r or r['level'] < MAX_LEVEL
@@ -180,9 +180,21 @@ def validate(state, p, valid):
                   and (not r['running'] or (not cap or r['extracted'] < cap)
                        and state.cities[city].owner != 'neutral'))
             active = 'left' in r and r['running']
+            if active and grain_security.enabled(state, 2):
+                valid(type(r.get('rations')) is int and r['rations'] == project(key, r['level'])['grain'] * r['left'])
+            else:
+                valid('rations' not in r)
             if active or 'deposit' in r:
                 workers = project(key, r['level'])['workers'] if active else 0
                 valid(fiscal.valid_deposit(state, r, active, workers))
+
+
+def reserve_works(state, city, row, spec):
+    from . import fiscal, grain_security
+    fiscal.deposit(state, city, row, spec['workers'])
+    if grain_security.enabled(state, 2):
+        row['rations'] = spec['grain'] * row['left']
+        city.grain -= row['rations']
 
 
 def operate(state, p, city, key, op, batch=None):
@@ -203,7 +215,7 @@ def operate(state, p, city, key, op, batch=None):
         fiscal.require_funding(state, city, spec)
         pay(state, city, p['towns'][city.id], spec['gold'])
         row.update(left=spec['turns'], running=True)
-        fiscal.deposit(state, city, row, spec['workers'])
+        reserve_works(state, city, row, spec)
     else:
         require((row['level'] or 'left' in row) and op == ('pause_site' if row['running'] else 'resume_site'))
         if not row['running']:
@@ -211,7 +223,7 @@ def operate(state, p, city, key, op, batch=None):
                 fiscal.require_funding(state, city, project(key, row['level']), left=row['left'])
             workforce.require(state, p, city.id, shift(key, row)[1], batch)
             if 'left' in row:
-                fiscal.deposit(state, city, row, project(key, row['level'])['workers'])
+                reserve_works(state, city, row, project(key, row['level']))
         else:
             fiscal.refund(city, row)
         row['running'] = not row['running']
@@ -229,9 +241,16 @@ def progress(state, p, labor):
             if not staffed or 'left' not in row:
                 continue
             grain = project(key, row['level'])['grain']
-            if city.grain < 500 + grain:
-                continue
-            pay(state, city, p['towns'][city_id], 0, grain, book=False)
+            if 'rations' in row:
+                if row['rations'] != grain * row['left']:
+                    raise ValueError('Stale construction rations')
+                row['rations'] -= grain
+                if not row['rations']:
+                    del row['rations']
+            else:
+                if city.grain < 500 + grain:
+                    continue
+                pay(state, city, p['towns'][city_id], 0, grain, book=False)
             row['left'] -= 1
             if not row['left']:
                 row.pop('left')

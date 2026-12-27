@@ -1,0 +1,30 @@
+start debt 18402/198-03
+5 198-03 36 32.8
+5 198-03 72 63.4
+5 198-03 108 107.2
+5 198-03 144 152.5
+{"city": "east_xianbei", "turn": 172, "flow": {"private": 0, "procured": 0, "cost": 0, "borrowed": 0, "processed": 0, "sold": 0, "earned": 0, "repaid": 0, "sent": 0, "ordered": 0, "freight": 0, "due": 0, "fraction": 0, "month": 2436, "debtAid": 10, "debtSent": 0, "payGrain": 0, "payCost": 0, "payAid": 0, "paySent": 0, "raised": 0, "freightAid": 0, "freightSent": 0}, "owner": "yuan_shao", "closed": 2436, "month": 2436}
+Traceback (most recent call last):
+  File "tools/tax-long/run.py", line 73, in run
+    game.command('observe_turn',{},game.revision)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 977, in command
+    self.validate(candidate)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "source/remake/campaign.py", line 1577, in validate
+    self._validate_state(state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "source/remake/campaign.py", line 1626, in _validate_state
+    self._validate_expansion(state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "source/remake/campaign_expansion.py", line 1500, in _validate_expansion
+    taxation.validate(self,state)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "source/remake/taxation.py", line 390, in validate
+    check(grain_flow.valid(state,r['flow']))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/taxation.py", line 357, in check
+    raise ValueError('Invalid city tax ledger')
+ValueError: Invalid city tax ledger
+5 198-03 170 error ValueError Invalid city tax ledger
+end debt 18402/198-03 True

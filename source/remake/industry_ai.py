@@ -6,6 +6,13 @@ from .industry import stock
 
 
 def commission_mine(state, p, city, batch, free, floor):
+    from . import strategic_granary
+    # The first accepted site ends the search. Never cache the next order.
+    with strategic_granary.quote_commitments(state):
+        return _commission_mine(state, p, city, batch, free, floor)
+
+
+def _commission_mine(state, p, city, batch, free, floor):
     for site in batch.hosts.get(city.id, ()):
         row = p['mining'][site]
         if row['running'] or row['level'] or 'left' in row:

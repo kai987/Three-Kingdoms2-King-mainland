@@ -2,7 +2,7 @@
 from collections import Counter
 
 from . import (agriculture, cattle_routes, city_economy, facilities, fiscal, grain_market,
-               industry, merchandise, payroll, public_granary, strategic_granary, workforce)
+               grain_security, industry, merchandise, payroll, public_granary, strategic_granary, workforce)
 
 # Lowered only in independent observation processes to isolate cumulative changes.
 PHASE = 3
@@ -15,11 +15,13 @@ FIELDS = ('private', 'procured', 'cost', 'borrowed', 'processed', 'sold', 'earne
 
 
 def enabled(state):
-    return state.extension.get(fiscal.FIELD) == 3
+    return state.extension.get(fiscal.FIELD) in (3, 4)
 
 
 def receipt(state, old=None):
     row = dict.fromkeys(FIELDS, 0)
+    if grain_security.enabled(state):
+        row.update(dict.fromkeys(grain_security.FIELDS, 0))
     row['month'] = state.year*12+state.month
     if old:
         # Local merchants retain their receivable on a change of ruler.
@@ -28,11 +30,15 @@ def receipt(state, old=None):
 
 
 def valid(state, row):
-    return (type(row) is dict and row.keys() == set(FIELDS)
+    secure = grain_security.enabled(state)
+    fields = FIELDS + grain_security.FIELDS if secure else FIELDS
+    return (type(row) is dict and row.keys() == set(fields)
             and all(type(n) is int and n >= 0 for n in row.values())
             and row['month'] == state.year*12+state.month
             and row['sold'] <= row['processed'] and row['fraction'] < 1000
             and row['borrowed'] <= row['due']+row['repaid']
+            and (not secure or (row['debtAid'] <= row['repaid'] and row['payAid'] <= row['payCost']
+                 and bool(row['payCost']) == bool(row['payGrain'])))
             and row['sent'] in (0,100,200,300) and row['ordered'] in (0,100,200,300))
 
 
@@ -102,7 +108,8 @@ def balance(game,state):
     p = industry.pool(state)
     accounts = state.extension['taxation']['cities']
     counts = Counter(c.owner for c in state.cities.values() if c.owner!='neutral')
-    season = state.month in PREPARE + WINTER
+    early = grain_security.enabled(state, 3)
+    season = state.month in PREPARE + WINTER or (early and state.month in (7, 8))
     month = state.year*12+state.month
     sellers, buyers = {}, {}
     with strategic_granary.quote_commitments(state):
@@ -120,7 +127,7 @@ def balance(game,state):
             paid = min(cash,row['due'])
             city.gold -= paid
             row['due'] -= paid
-            row['repaid'] = paid
+            row['repaid'] = paid + row.get('debtAid', 0)
             cash -= paid
             meal = state.extension['food']['cities'][key]['meal']
             monthly = 3*meal.get('need',0)+due['grain']
@@ -136,10 +143,11 @@ def balance(game,state):
                 continue
             if available>=UNIT:
                 sellers[key] = min(3,available//UNIT)
-            elif cash>0 and not row['due']:
-                gap = (3 if state.month in PREPARE else 2)*monthly-max(0,free)
+            elif early or (cash>0 and not row['due']):
+                gap = (grain_security.target(state.month, monthly, free) if early else
+                       (3 if state.month in PREPARE else 2)*monthly-max(0,free))
                 if gap>=UNIT:
-                    buyers[key] = (gap,monthly,cash)
+                    buyers[key] = (gap,monthly,0 if row['due'] else cash)
     if sellers and buyers:
         dispatch(game,state,p,counts,sellers,buyers)
 
@@ -154,6 +162,8 @@ def dispatch(game,state,p,counts,sellers,buyers):
     batch = workforce.index(state,p)
     accounts = state.extension['taxation']['cities']
     booked = set()
+    allowances = {}
+    subsidize = grain_security.enabled(state, 3)
     # Cache graph and per-target searches only across disjoint bookings.
     with agriculture.reading_duty(game,state):
         for key in sorted(buyers,key=lambda k:(-buyers[k][0]/max(1,buyers[k][1]),k)):
@@ -179,13 +189,26 @@ def dispatch(game,state,p,counts,sellers,buyers):
                 bids = merchandise.quotes(game,state,p,b,a,'grain',amount,holds,barter=False,batch=batch)
                 for bid in bids:
                     cost = bid['cash']+bid['fee']+5
-                    if bid['days']<=60 and cost<=cash:
-                        choices.append(((a.owner!=b.owner,bid['days'],cost,-amount,source),bid))
+                    if bid['days'] > 60:
+                        continue
+                    if cost > cash:
+                        if not subsidize or a.owner != b.owner:
+                            continue
+                        if source not in allowances:
+                            allowances[source] = max(0, a.gold - fiscal.floors(state, a, 100)[0])
+                        if cost - cash > allowances[source]:
+                            continue
+                    choices.append(((a.owner!=b.owner,bid['days'],cost,-amount,source),bid))
             if not choices:
                 continue
             bid = min(choices,key=lambda pair:pair[0])[1]
             source = bid['source']
-            merchandise.dispatch(state,p,bid,escort=True,routine_batch=batch)
+            aid = max(0, bid['fee'] + 5 - cash)
+            if aid:
+                # The supplier pays the shortfall straight to the carrier.
+                accounts[source]['flow']['freightSent'] = aid
+                accounts[key]['flow']['freightAid'] = aid
+            merchandise.dispatch(state,p,bid,escort=True,routine_batch=batch,freight_grant=aid)
             pending.update((key,source))
             booked.add(b.owner)
             accounts[source]['flow']['sent'] = UNIT*bid['amount']

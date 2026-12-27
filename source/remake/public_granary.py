@@ -155,6 +155,13 @@ def validate(game, state):
     seats = headquarters(game, state)
     for key, city in state.cities.items():
         limit = capacity(game, state, city, seats)
+        ceiling = _capacity(9, True, pool['levels'].get(key, 0))
+        if city.grain > ceiling and state.extension.get('fiscal_balance') == 4:
+            # Even the largest HQ can get a return after filling its warehouse.
+            # Only paused, unfinished works can account for that temporary excess.
+            # The normal receiving capacity stays unchanged.
+            from . import fiscal
+            ceiling += fiscal.paused_rations(state, city)
         if (pool['carry'].get(key) != (city.grain if city.grain > limit else None)
-                or city.grain > _capacity(9, True, pool['levels'].get(key, 0))):
+                or city.grain > ceiling):
             raise ValueError('Invalid public grain stock')

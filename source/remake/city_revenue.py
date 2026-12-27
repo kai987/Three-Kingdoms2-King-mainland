@@ -125,15 +125,39 @@ def sell(state, city, good):
     if type(good) is not str or good not in prices:
         raise GameError('民市無餘額、庫存不足或未達自留量。')
     command_books.spend(state,city,'strategy')
+    return _post_sale(state, city, good, prices[good])
+
+
+def _post_sale(state, city, good, price):
     industry.change(industry.pool(state)['towns'][city.id],good,-1)
     row = register(state,city.id)
     row['used'] += 1
-    row['current']['local'] += prices[good]
+    row['current']['local'] += price
     row['current']['batches'] += 1
-    city.gold += prices[good]
+    city.gold += price
     from . import tax_service
-    tax_service.proceeds(state,city,good,prices[good])
-    return prices[good]
+    tax_service.proceeds(state,city,good,price)
+    return price
+
+
+def fund_shortfall(state, city, gap):
+    # A single monthly sale, subject to the same limited local demand, posted
+    # prices and export reserves as the ordinary city market.
+    town = industry.pool(state)['towns'][city.id]
+    if gap <= 0 or (city.owner == state.player and not town['auto']):
+        return 0
+    offers = choices(state, city)
+    slots = capacity(state, city.id) - state.extension[FIELD]['cities'][city.id]['used']
+    income = 0
+    for good in sorted(offers, key=offers.get, reverse=True):
+        protected = max(1, industry.policy(town, good)['reserve'])
+        count = min(slots, town['stock'].get(good, 0) - protected)
+        for _ in range(count):
+            income += _post_sale(state, city, good, offers[good])
+            slots -= 1
+            if not slots or income >= gap:
+                return income
+    return income
 
 
 def surplus(state, city):

@@ -948,7 +948,6 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     # A clerk can stop working at payroll, after ownership reconciliation.
                     agriculture.vacate_departures(self, candidate)
                     facilities.synchronize(self,candidate)
-                    public_granary.reconcile(self, candidate)
                     equipment.synchronize(self,candidate)
                     if kind != 'new':
                         domestic.rebalance_changed_garrisons(self, self.state, candidate)
@@ -972,6 +971,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                             if council['industry']['stage']>=6 and kind!='new' and candidate.month!=self.state.month:
                                 from . import merchandise
                                 merchandise.policies(self,candidate,council['industry'])
+                    # Site transfers can refund unused construction rations.
+                    # Tag excess stock only once, after the last possible refund.
+                    public_granary.reconcile(self, candidate)
                 from .restore_routes import validating_load
                 with validating_load(self.catalog.data, candidate):
                     self.validate(candidate)

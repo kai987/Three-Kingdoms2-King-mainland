@@ -357,7 +357,7 @@ def settle_turn_grain(game, state):
     if feeding:
         from . import food
         batch = food.begin_meals(game,state)
-    circulating = state.extension.get('fiscal_balance')==3
+    circulating = state.extension.get('fiscal_balance') in (3, 4)
     if circulating:
         from . import grain_flow
     installment = {11: 1, 21: 2, 1: 3}[state.day]

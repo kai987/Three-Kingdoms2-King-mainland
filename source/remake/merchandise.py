@@ -339,7 +339,7 @@ def remove(p,source,g,n):
         change(p['towns'][source.id],g,-n)
 
 
-def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None):
+def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,freight_grant=0):
     seller,buyer = (state.cities[bid[k]] for k in ('source','target'))
     require(type(escort) is bool and (not escort or p['stage']>=7))
     row = p['towns'][buyer.id]
@@ -354,13 +354,18 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None):
         ind.consume(row,aid,1)
     discount = min(bid['fee']//3,10) if aid else 0
     due = bid['cash']+bid['fee']-discount+surcharge
-    require(buyer.gold>=due,'到岸資金不足。')
+    if freight_grant:
+        require(routine_batch is not None and state.extension.get('fiscal_balance') == 4
+                and seller.owner == buyer.owner and type(freight_grant) is int
+                and 0 < freight_grant <= due <= bid['fee'] + surcharge and seller.gold >= freight_grant)
+    require(buyer.gold>=due-freight_grant,'到岸資金不足。')
     if routine_batch is None:
         command_books.spend(state,seller if sale else buyer,'strategy')
     else:
-        require(state.extension.get('fiscal_balance')==3 and bid['good']=='grain'
+        require(state.extension.get('fiscal_balance') in (3, 4) and bid['good']=='grain'
                 and not sale and escort and not aid and len(bid['cargo'])==1)
-    buyer.gold-=due
+    buyer.gold -= due - freight_grant
+    seller.gold -= freight_grant
     p['carrier']+=surcharge
     cargo = []
     for i,shipment in enumerate(bid['cargo']):

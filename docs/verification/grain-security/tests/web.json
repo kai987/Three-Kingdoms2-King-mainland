@@ -1,0 +1,7 @@
+{
+ "bytes": 2014502837,
+ "commit": "9eb371c033a5e3fe48304addb99f4e2108e7dba2",
+ "content_sha256": "499d1ff8203b3f06523b7ccd94b2d723b074bfdcf70ce0483e83c44057d14f3f",
+ "files": 4852,
+ "output": "build/grain-security/site"
+}

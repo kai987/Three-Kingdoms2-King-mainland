@@ -202,10 +202,10 @@ def shift(state,city,row,allocation):
         mine = industry.pool(state)['mining'][site]
         if 'left' in mine:
             plan = mining.project(site,mine['level'])
-            ready = staffed and grain>=500+plan['grain']
+            ready = staffed and ('rations' in mine or grain>=500+plan['grain'])
             staffed = assign(plan['workers'],ready,mine)
             allocation['sites'][site] = staffed
-            if staffed:
+            if staffed and 'rations' not in mine:
                 grain -= plan['grain']
     drafted = min(total,limit)
     hired = total-drafted

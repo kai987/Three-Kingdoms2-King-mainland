@@ -701,6 +701,17 @@
         "save"
       ]
     },
+    "tests/test_remake_grain_security.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_han_sui_if.py": {
       "tier": "related",
       "groups": [

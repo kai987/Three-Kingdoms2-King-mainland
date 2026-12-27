@@ -18,17 +18,17 @@ for _site, (*_, _epochs) in mining.SITES.items():
 
 
 def enabled(state, phase=1):
-    return state.extension.get(FIELD) in (1, 2, 3) and FEATURES >= phase
+    return state.extension.get(FIELD) in (1, 2, 3, 4) and FEATURES >= phase
 
 
 def revised(state, phase=1):
-    return state.extension.get(FIELD) in (2, 3) and RESERVE_PHASE >= phase
+    return state.extension.get(FIELD) in (2, 3, 4) and RESERVE_PHASE >= phase
 
 
 def compatible(state, version):
-    return type(version) is int and version in (1, 2, 3) and (
+    return type(version) is int and version in (1, 2, 3, 4) and (
         state.extension.get('taxation', {}).get('stage') == 5
-        and (version!=3 or 'grain_market' in state.extension))
+        and (version < 3 or 'grain_market' in state.extension))
 
 
 def enable(state, version):
@@ -37,7 +37,7 @@ def enable(state, version):
     state.extension[FIELD] = version
     for row in state.extension['taxation']['cities'].values():
         initialize_receipt(state, row)
-        if version==3:
+        if version >= 3:
             from . import grain_flow
             row['flow'] = grain_flow.receipt(state)
 
@@ -65,6 +65,7 @@ def deposit(state, city, job, workers):
 
 def refund(city, job):
     city.gold += job.pop('deposit', 0)
+    city.grain += job.pop('rations', 0)
 
 
 def release(job, workers):
@@ -85,6 +86,18 @@ def valid_deposit(state, job, active, workers):
     return 'deposit' not in job
 
 
+def paused_rations(state, city):
+    """Maximum unused stores already returned by paused local construction."""
+    from . import industry
+    sites = (industry.pool(state) or {}).get('mining', {})
+    amount = 0
+    for key in _SITES.get(city.id, ()):
+        site = sites.get(key)
+        if site and site['city'] == city.id and not site['running'] and 'left' in site:
+            amount += mining.project(key, site['level'])['grain'] * site['left']
+    return amount
+
+
 def commitments(state, city):
     """Outstanding transport wages and the balance of active local works."""
     from . import industry
@@ -103,7 +116,8 @@ def commitments(state, city):
             spec = mining.project(key, site['level'])
             if not revised(state):
                 gold += wages(spec['workers'], site['left'])
-            grain += spec['grain'] * site['left']
+            if 'rations' not in site:
+                grain += spec['grain'] * site['left']
     return gold, grain
 
 
@@ -114,7 +128,10 @@ def works_view(state, city):
     deposits = {k: mines[k]['deposit'] for k in sorted(_SITES.get(city.id, ()))
                 if k in mines and mines[k]['city'] == city.id and 'deposit' in mines[k]}
     total = sum(deposits.values()) + row['project'].get('deposit', 0)
-    return dict(deposit=total, sites=deposits, transport=wages(row['shift'].get('transport', 0), 3),
+    reserved = {}
+    if state.extension.get(FIELD) == 4:
+        reserved['rations'] = sum(mines[k].get('rations', 0) for k in deposits)
+    return dict(**reserved, deposit=total, sites=deposits, transport=wages(row['shift'].get('transport', 0), 3),
                 monthsOfGrain=ROTATION_MONTHS, percent=ROTATION_PERCENT)
 
 
@@ -134,8 +151,13 @@ def funded(state, city, spec, *, left=None, mine=True):
     turns = spec['turns'] if left is None else left
     gold, grain = floors(state, city, 100 if mine else 0, 500 if mine else 0)
     setup = spec['gold'] if left is None else 0
+    available = city.grain
+    if mine and state.extension.get(FIELD) == 4:
+        from . import grain_security, strategic_granary
+        if grain_security.enabled(state, 2):
+            available = strategic_granary.available(state, city)
     return (city.gold >= gold + setup + wages(spec['workers'], turns)
-            and city.grain >= grain + spec['grain'] * turns)
+            and available >= grain + spec['grain'] * turns)
 
 
 def require_funding(state, city, spec, **options):
@@ -178,12 +200,12 @@ def _shares(keys, weights, amount):
             paid = cumulative
 
 
-def family_pay(game, state, accounts, eligible, offers, needs):
+def family_pay(groups, state, accounts, offers, needs):
     # A household can collect the money portion locally at another treasury.
     # No supplies or spendable cash arrive at the officer's field posting.
     if not offers or not needs:
         return
-    for keys in districts(game, state, eligible):
+    for keys in groups:
         amount = min(sum(offers.get(k,0) for k in keys), sum(needs.get(k,0) for k in keys))
         if not amount:
             continue
@@ -201,16 +223,25 @@ def in_kind(game, state):
     shared = revised(state, 2)
     rotate = revised(state, 3)
     eligible, offers, needs = set(), {}, {}
+    from . import city_revenue, grain_security
+    clearing = grain_security.enabled(state)
+    payrolls = {}
     garrison = None
     with strategic_granary.quote_commitments(state):
         for key, city in state.cities.items():
             row = accounts[key]
             initialize_receipt(state, row)
+            if clearing:
+                row['flow'].update(dict.fromkeys(grain_security.FIELDS, 0))
             if city.owner == 'neutral' or (shared and not civil_staff._active(game, state, city)):
                 continue
             if not shared and not city.roster.officer_ids:
                 continue
             due = payroll.monthly_due(state, city)
+            if clearing:
+                payrolls[key] = due
+                if grain_security.enabled(state, 4):
+                    row['flow']['raised'] = city_revenue.fund_shortfall(state, city, due['gold'] - city.gold)
             short = due['gold'] - city.gold
             hardship = row['debt'] or row['hungry'] or (row['history'] and row['history'][-1]['hungry'])
             if shared:
@@ -252,7 +283,12 @@ def in_kind(game, state):
                 if shared and short > 0:
                     needs[key] = max(0, short-credit)
     if shared:
-        family_pay(game, state, accounts, eligible, offers, needs)
+        groups = districts(game, state, eligible)
+        if clearing:
+            groups = tuple(groups)
+        family_pay(groups, state, accounts, offers, needs)
+        if clearing:
+            grain_security.clearing(game, state, accounts, groups, payrolls, offers)
 
 
 def check_stipend(row, check):
