@@ -47,6 +47,8 @@ def index(state, p):
         for leg in order['cargo']:
             # Joint settlement may recall either half even after one has arrived.
             field[leg['from']]['carriers'] += shipment(leg['amount'])
+    for order in state.extension.get('food',{}).get('orders',()):
+        field[order['source']]['carriers'] += shipment(order['amount'])
     return Index(mining.districts(frozenset(state.cities)), field)
 
 
@@ -94,6 +96,11 @@ def allocate(state, p, key, batch):
         jobs['standby'] = capacity
         missing -= capacity
         capacity = 0
+    supply = state.extension.get('food')
+    if supply and supply['stage']>=3 and key in supply['cities'] and state.cities[key].owner!='neutral':
+        from .food import staffing
+        for role,need in staffing(supply['cities'][key],jobs['sailors']).items():
+            assign(role,need,deployed=True)
     return dict(population=population, other=population-limit, limit=limit,
                 jobs=dict(jobs), free=capacity, shortage=missing, works=staffed, sites=sites)
 
@@ -108,6 +115,15 @@ def require(state, p, key, count, batch=None):
     if p['stage'] >= 8 and count > 0:
         if count > free(state, p, key, batch or index(state, p)):
             raise GameError('本城可調人力不足，請先停工或等候人員歸隊。')
+
+
+def require_crew(state,p,key,count,batch=None):
+    if state.extension.get('food', {}).get('stage', 0) < 3:
+        return require(state, p, key, count, batch)
+    if p['stage']>=8 and count>0:
+        row = allocate(state,p,key,batch or index(state,p))
+        if row['free']+row['jobs'].get('fishers',0)<count:
+            raise GameError('本城可調人力與漁戶不足。')
 
 
 def view(state):

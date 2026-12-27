@@ -366,6 +366,9 @@ def plan(game, state):
     if stage>=5:
         from . import shipyards
         shipyards.defend(game,state,pool)
+        if 'food' in state.extension:
+            from . import food_trade
+            food_trade.manage(game,state)
         return
     ships = pool['fleets']
     attacks = [f for f in ships.values() if f['mission']=='blockade']

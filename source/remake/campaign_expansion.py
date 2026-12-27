@@ -1490,6 +1490,10 @@ class ExpandedCampaign:
             fields.add('observer_control')
             observer.validate_control(self.catalog,state)
         from . import agriculture
+        if 'food' in x:
+            from . import food
+            fields.add(food.FIELD)
+            food.validate(self,state)
         if 'farmland' in x and (agriculture.FIELD not in x or 'city_development' not in x):
             raise ValueError('Missing district economy')
         for flag in ('terrain_march','farmland'):

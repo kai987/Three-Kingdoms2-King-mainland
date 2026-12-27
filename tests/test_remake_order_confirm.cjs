@@ -29,6 +29,16 @@ function fixture(){
   const quote=confirmation.quote(h.view,'epidemic_response',{city:'chengdu',action},{books,locale:'ja'});
   assert(quote.message.includes(gold+' 金'));
  }
+ const foodOrder={city:'chengdu',action:'industry'};
+ const foodView=structuredClone(h.view);
+ foodView.catalog.command_books.costs.strategy=1;
+ assert.equal(books.cost(foodView,'strategy',{...foodOrder,op:'food_method'}),0);
+ for(const level of [0,1]){
+  foodView.game.extension={food:{cities:{chengdu:{level}}}};
+  const q=confirmation.quote(foodView,'strategy',{...foodOrder,op:'food_landing'},{books,locale:'ja'});
+  assert.equal(q.amount,1);
+  assert(q.message.includes((level+1)*120+' 金'));
+ }
  let pending=h.ui.ask('allocate',{city:'chengdu',flow:null});
  assert(h.ui.pending);assert(h.dialog.open);assert.equal(h.dialog.dataset.commandBookCost,'1');
  assert(h.dialog.innerHTML.includes('將消耗1張命令書'));assert(h.dialog.innerHTML.includes('命令書1枚'));

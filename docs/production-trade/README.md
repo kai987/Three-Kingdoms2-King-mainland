@@ -1,6 +1,6 @@
 # 城池生產、互市與商隊運輸設計案
 
-新增[糧、肉、魚供給設計與赤壁劇本試算](food/README.md)。以現有農牧月產為對照，分開計算災害、當旬食用、鹽漬與乾製。這是獨立設計試算，尚未寫入戰役或存檔。
+新局可選[糧肉魚供給、加工貿易與漁場試行](../verification/food-stages/README.md)，依次接入三類食物、鹽耗與效期、水軍徵用及遠征補給。預設關閉。[赤壁劇本的原設計與獨立試算](food/README.md)保留作為初版對照。
 
 第八階段已提供[礦冶與鹽業試行](minerals.md)，普通地圖 70 處，全域 88 處，涵蓋[漢末礦帶與燃料](minerals.md#漢末礦帶火井與石炭)及[南海五處](minerals.md#吳使所聞與南海貨市)、分場儲量、舊礦復建、冶煉與實物交易。開礦、水軍、工坊與運輸等共用城池人力。詳見[礦帶與燃料驗收](../verification/han-minerals/README.md)、[復礦及人力驗收](../verification/workforce/README.md)與[地圖驗收](../verification/minerals/README.md)。
 

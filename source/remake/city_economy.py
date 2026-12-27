@@ -347,6 +347,10 @@ def settle_turn_grain(game, state):
     observed = logistics_strategy.observed()
     cities = state.extension.get('city_development', {}).get('cities', {})
     names = None
+    feeding = 'food' in state.extension
+    if feeding:
+        from . import food
+        batch = food.begin_meals(game,state)
     installment = {11: 1, 21: 2, 1: 3}[state.day]
     for key, city in state.cities.items():
         if city.owner == 'neutral':
@@ -355,17 +359,18 @@ def settle_turn_grain(game, state):
         population = development['population'] if development else 0
         residents = civilian_grain(population, town_level(game, state, key), state=state)
         required = turn_rations(garrisons[key] + residents, installment)
-        paid = min(required, city.grain)
+        due = food.serve(state,city,required,installment,batch) if feeding else required
+        paid = min(due, city.grain)
         if strategic:
             strategic_granary.spending(state,city,paid,'civilian_and_garrison')
         city.grain -= paid
-        missing = required - paid
+        missing = due - paid
         if observed:
             resident_due = turn_rations(residents, installment)
             logistics_strategy.observe('city_meal_settled', state, owner=city.owner, city=key,
                 settlement_tick=state.turn*10, population=population, active_garrison=stationed_before[key],
                 reserve_troops=city.reserves, resident_due=resident_due, garrison_due=required-resident_due,
-                required_grain=required, paid_grain=paid, missing_grain=missing,
+                required_grain=required, paid_grain=required-missing, missing_grain=missing,
                 grain_before_settlement=city.grain+paid, grain_after_settlement=city.grain)
         if not missing:
             continue

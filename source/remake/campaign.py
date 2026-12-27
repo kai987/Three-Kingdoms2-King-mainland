@@ -843,6 +843,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         grain_timing.configure(candidate, payload[grain_timing.FIELD])
                     if personnel_reservation.FIELD in payload:
                         personnel_reservation.configure(candidate, payload[personnel_reservation.FIELD])
+                    if 'food' in payload:
+                        from . import food
+                        food.enable(self,candidate,payload['food'])
                     if campaign_id is not None:
                         candidate.extension['campaign_id'] = campaign_id
                 elif kind == 'observer_control' and self.state is not None:
@@ -954,6 +957,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                             from . import industry
                             council = candidate.extension[strategy.KEY]
                             industry.synchronize(candidate,council)
+                            if 'food' in candidate.extension:
+                                from . import food
+                                food.synchronize(self,candidate)
                             if council['industry']['stage']>=6 and kind!='new' and candidate.month!=self.state.month:
                                 from . import merchandise
                                 merchandise.policies(self,candidate,council['industry'])
@@ -1220,6 +1226,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             self._note(state, f'新年更新人物库，记录{count}项年代事件；未自动招募或复活人物。')
         agriculture.vacate_departures(self, state)
         agriculture.promote(self, state)
+        food_batch = None
+        if 'food' in state.extension:
+            from . import food
+            food_batch = food.start_month(self,state)
         regular_incomes = {}
         seats = public_granary.headquarters(self, state)
         new_climate = winter_climate.enabled(state)
@@ -1232,6 +1242,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                           city=city.id, owner=city.owner, **production)
                 else:
                     income = city_economy.monthly_income(self, city.id, state)
+                if food_batch:
+                    income = food.credit(self,state,city,income,food_batch)
                 regular_incomes[city.id] = income
                 city.gold += income['gold']
                 if public_granary.enabled(state):
@@ -1268,6 +1280,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             cattle_freight.settle(self,state)
         state.completed_ai_turns.append(state.turn)
         self._process_march_supply(state,through_turn=state.turn+1)
+        # Cargo due at the end of the ten days can feed the town at closing,
+        # but cannot have supplied an army that left on day one.
+        if 'food' in state.extension:
+            from . import food_trade
+            food_trade.advance(self,state)
         state.day += 10
         month_changed = state.day > 30
         monthly_losses = ()

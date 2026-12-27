@@ -89,12 +89,14 @@ def rate(p,seller,good):
 def profile(good):
     if good in strategy.HULLS:
         return strategy.HULLS[good][4]
+    if good=='livestock':
+        return 'herd'
     return 'light' if good in LIGHT else 'heavy' if good in HEAVY else 'normal'
 
 
 @lru_cache(maxsize=32768)
 def adjusted(edge,kind,land,sea,wind):
-    speed = {'heavy':12,'light':22}.get(kind,20)
+    speed = {'heavy':12,'light':22,'herd':15}.get(kind,20)
     days = edge.days + F(str(land))*(F(1,speed)-F(1,15))
     if sea:
         days += F(str(sea))*(F(1,70+wind*10)-F(1,70))

@@ -363,6 +363,9 @@ def order(game,state,city,council,data):
     require(isinstance(good,str) or good is None)
     def fields(*names):
         strategy.check_keys(data,'op',*names)
+    if op.startswith('food_'):
+        from . import food_trade
+        return food_trade.order(game,state,city,data)
     if op in ('raise','breed'):
         fields('amount')
         ranch(state,city,p,r,op,n)

@@ -456,6 +456,17 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
             supply['route_days']+=moved
             if on_cargo_day is not None and weighted and moving_or_on_leg:
                 cargo_weight=rules.weight(parts,progress,1,rates=rules.CARGO_GRAIN_LOSS_BPS)
+        if (city_id and unit_kind=='march' and not self_funded and cargo is None
+                and getattr(state,'extension',{}).get('food',{}).get('stage')==3
+                and state.cities[city_id].owner==unit['owner']):
+            # Issue at the physical stop only. Limit the receipt to today's
+            # actual meal, so nothing perishable becomes long-lived surplus.
+            from . import food
+            charge = units if rate is None else units*rate
+            ready = min(LIMIT-supply['remaining'],max(0,charge-supply['credit_units'])//divisor)
+            meal = food.field_meal(state,city_id,ready)
+            if meal:
+                receive(supply,meal,'city',city_id,state.turn)
         previous_credit=supply['credit_units']
         retreat_before_meal = supply['retreat_requested'] if measured else None
         used,missing=_meal(supply,units,rate);spent+=used

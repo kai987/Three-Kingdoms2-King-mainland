@@ -49,10 +49,15 @@
      choose(locale,'復礦','再開発'):choose(locale,'開設','開設'))+' · '+
       site.name[locale==='ja'?1:0]+' · '+site.next+' 金'+(plan?' · '+plan.workers+' 人 · '+plan.turns*10+' 日 · '+
        choose(locale,'每旬 ','毎旬 ')+plan.grain+choose(locale,' 糧',' 兵糧'):'');
+   }else if(payload.op==='food_landing'){
+    const level=view.game.extension.food.cities[id].level;
+    action=choose(locale,'擴建漁場','漁場拡張')+' · '+(level+1)*120+' 金 · 20 人';
+   }else if(payload.op==='food_slaughter'){
+    action=choose(locale,'肉畜出欄 1 頭 · 鮮肉 10 份','家畜1頭を解体・生肉10食');
    }else if(q){
     const cost=q.cash+q.fee+(payload.escort?5:0)-(payload.aid?Math.min(10,Math.floor(q.fee/3)):0);
     action=choose(locale,'商隊 · ','商隊・')+q.amount+choose(locale,' 批 · ',' 組・')+
-      (payload.op==='sell'?choose(locale,'收取 ','受取 ')+q.cash:choose(locale,'實付 ','支払 ')+cost)+' 金'+
+      ((payload.op==='sell'||payload.direction==='sell')?choose(locale,'收取 ','受取 ')+q.cash:choose(locale,'實付 ','支払 ')+cost)+' 金'+
       (q.units?' ＋ '+q.units+choose(locale,' 批實物',' 組の現物'):'')+' · '+q.days+' 日';
    }else action=choose(locale,'生產與軍需','生産と軍需');
   }

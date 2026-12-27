@@ -9,7 +9,10 @@
  const evidence={site:['遺址附近','遺跡周辺'],region:['區域推定','地域推定'],geology:['地質推定','地質推定']};
  const resources={fuels:['燃料','燃料'],fire_well:['火井','火井'],all:['全部產地','全産地'],workshop:['原有工坊特產','従来の工房特産'],minerals:['礦場與鹽場','鉱山・塩場'],
   ores:['金屬礦產','金属鉱物'],salts:['鹽場','製塩地'],herds:['畜產','畜産'],materials:['地方原料','地域の原料'],crafts:['工藝與造船','工芸・造船']};
+ const foods=['cereals','meat','fish','river_fish','sea_fish','chicken','waterfowl','mixed_fowl','hill_chicken'];
+ Object.assign(resources,{foods:['糧肉魚','糧・肉・魚'],cereals:['主糧','穀物'],meat:['乳肉','乳・肉'],fish:['魚類','魚類'],river_fish:['淡水魚','淡水魚'],sea_fish:['近海魚','近海魚']});
  const categories={
+  foods,
   ores:Object.keys(deposits).filter(k=>k.endsWith('_ore')),
   salts:Object.keys(deposits).filter(k=>k.endsWith('_salt')),
   fuels:['coal','fire_well'],
@@ -28,6 +31,7 @@
   if(topic==='trade')return Object.keys(trade).map(k=>option(k)).join('');
   const all=ja?'すべての':'全部';
   return option('all')+option('minerals')+Object.entries(categories).map(([group,keys])=>{
+   if(group==='foods'&&!report.food)return '';
    const title=text(group,ja);
    const choices=keys.filter(k=>report.stage<8||!['iron','salt'].includes(k));
    return `<optgroup label="${title}">${option(group,all+title)}${choices.map(k=>option(k)).join('')}</optgroup>`;
@@ -46,6 +50,7 @@
    const id=site.id,owner=game.cities[id]?.owner,local=catalog.local_products?.[id];
    const traits=industry?.stage>=8&&local?{...local,raw:local.raw.filter(k=>k!=='iron'&&k!=='salt')}:local;
    const goods=traits?[...traits.raw,...traits.crafts,...Object.keys(special).filter(key=>traits[key])]:[];
+   if(catalog.food_origins?.[id])goods.push(...catalog.food_origins[id]);
    rows.set(id,{site,goods,local:traits,mines:[],path:mesh?.paths[rows.size],market:mine(owner)?market?.cities[id]:null});
   }
   const mines=catalog.mineral_sites?.filter(m=>rows.has(m.city));
@@ -81,6 +86,9 @@
      [a.node,...a.legs.slice(a.step).map(l=>l.city)],!!o.reason,o.returning);
    }
   }
+  for(const o of ext.food?.orders||[]){
+   if(mine(o.buyer,o.seller))shipment(o.node,o.target,o.good,o.amount,[o.node,...o.legs.slice(o.step).map(l=>l.city)],!!o.wait);
+  }
   for(const ends of Object.values(freight?.markets||{})){
    const ids=Object.keys(ends);
    if(mine(...Object.values(ends))&&ids.every(id=>rows.has(id)&&game.cities[id].owner===ends[id]))
@@ -92,7 +100,7 @@
       game.cities[from].owner===work.owner&&game.cities[to].owner===work.buyer)
     contracts.push({from,to,product:rows.get(from).local?.product});
   }
-  return {rows,mines,traffic,borders,contracts,stage:industry?.stage||0};
+  return {rows,mines,traffic,borders,contracts,food:!!catalog.city_food,stage:industry?.stage||0};
  }
 
  function project(report,topic,filter,ja){

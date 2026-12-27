@@ -233,14 +233,25 @@ class CampaignSession:
             stationed = stationed_troops(self.game, state, absent)
             upkeep = garrison_grain(self.game, state, stationed=stationed)
             result['catalog']['city_income'] = income
+            food_rows = {}
+            if 'food' in state.extension:
+                from . import food, food_regions
+                food_rows = food.report(self.game,state,income,result['catalog']['city_labor'])
+                result['catalog']['city_food'] = food_rows
+                result['catalog']['food_origins'] = food_regions.origins(self.game)
             balances, details = {}, {}
             for key, city in state.cities.items():
                 town = town_level(self.game, state, key)
-                bonus = domestic.earned_grain(state, key, income[key]) if city.owner != 'neutral' else 0
+                menu = food_rows.get(key)
+                harvest = dict(income[key],grain=menu['grain']) if menu else income[key]
+                bonus = domestic.earned_grain(state, key, harvest) if city.owner != 'neutral' else 0
                 population = development[key]['population']
-                balance = grain_balance(income[key]['grain'] + bonus, upkeep[key], city.owner,
+                production = sum(menu['output'])-menu['retained'] if menu else income[key]['grain']
+                balance = grain_balance(production + bonus, upkeep[key], city.owner,
                                         population, town=town, state=state)
                 balances[key] = balance
+                if menu:
+                    menu.update(need=balance['upkeep']+balance['civilian'],net=balance['net'])
                 factors = city_development.agriculture_details(self.game, state, key, town)
                 if factors is None:
                     continue
@@ -490,6 +501,8 @@ class CampaignSession:
             self._check_map_revision(revision)
             if self.game.state is None or self.game.state.phase!='city' or count not in ('1','2','3'):
                 raise GameError('查詢參數無效。')
+            if good in ('dried_meat','dried_fish','livestock'):
+                from .food_trade import offers as inquiry
             return dict(revision=self.revision,offers=inquiry(self.game,self.game.state,city,good,int(count),direction))
 
     def military_map(self, revision):

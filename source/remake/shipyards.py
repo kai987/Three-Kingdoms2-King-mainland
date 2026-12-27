@@ -83,7 +83,7 @@ def commission(state,council,p,city,hull,actor,absent,batch=None):
     ships = council['fleets']
     require(len(berthed(council,city.id))<max(1,r['yard']) and stock(r,hull)>0 and city.reserves>=CREW,
             '需要待編船、空泊位及預備兵 20。')
-    workforce.require(state, p, city.id, CREW, batch)
+    workforce.require_crew(state, p, city.id, CREW, batch)
     captain(state,city,ships,actor,absent)
     command_books.spend(state,city,'strategy')
     city.reserves-=CREW
@@ -140,7 +140,7 @@ def execute(game,state,council,p,city,data):
         fields('fleet','actor')
         captain(state,city,ships,data['actor'],game._march_ids(state))
         require(city.reserves>=CREW-f['crew'])
-        workforce.require(state, p, key, CREW-f['crew'])
+        workforce.require_crew(state, p, key, CREW-f['crew'])
         command_books.spend(state,city,'strategy')
         city.reserves-=CREW-f['crew']
         f.update(captain=data['actor'],crew=CREW)

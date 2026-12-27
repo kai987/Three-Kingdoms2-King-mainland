@@ -1,0 +1,9 @@
+{
+ "base":"f2c594e6d40ab064fd2aa1846e620456a4c46164",
+ "options":{"seed":18402,"faction":"observer","agriculture":5,"cattle_freight":true,"industry":8,"full_world":true,"farmland":true,"terrain_march":true},
+ "rules":"docs/verification/map-567/rules.json",
+ "windows":{"184-02":6,"208-10":12},
+ "variants":[0,1,2,3],
+ "checks":{"openingPairs":30,"missing":0,"normalSplitError":0,"negativeStocks":0,"extraMeals":0,"expiredDelivered":0,"unmatched":0,"laborOverflow":0,"duplicateHarvests":0},
+ "release":"opt-in only. Record deficits, stocks, winter and timing. Stop delivery on a technical failure. No long campaign balance claim."
+}

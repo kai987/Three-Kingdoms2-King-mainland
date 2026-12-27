@@ -1259,6 +1259,17 @@
         "save"
       ]
     },
+    "tests/test_remake_food.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_mining.py": {
       "tier": "related",
       "groups": [
@@ -1814,6 +1825,17 @@
       "tier": "related",
       "groups": [
         "map"
+      ]
+    },
+    "tests/test_remake_terrain_fields.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
       ]
     },
     "tests/test_remake_training.py": {

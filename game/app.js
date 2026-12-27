@@ -1105,7 +1105,9 @@ function selectFaction(){
    ${[['原有糧產','従来の収穫'],['GIS 自然糧產','GIS 自然収量'],['自然糧產＋屯田','自然収量＋屯田'],
      ['屯田＋史實推廣','屯田＋史実の奨励策'],['史實推廣＋電腦經營','史実の奨励策＋自動経営'],['電腦經營＋官牛供應','自動経営＋官牛の供給'],['官牛商隊運輸與互市','官牛の商隊輸送と互市'],
      ['③ 牧場與軍馬','③ 牧場と軍馬'],['④ 地域生產與工坊','④ 地域生産と工房'],['⑤ 造船場與船隊','⑤ 造船場と船隊'],
-     ['⑥ 實物易貨與幣制','⑥ 物々交換と貨幣政策'],['⑦ 經營與護送','⑦ 経営と護送'],['⑧ 礦冶與鹽業','⑧ 鉱冶と製塩']].map(([zh,ja],n)=>
+     ['⑥ 實物易貨與幣制','⑥ 物々交換と貨幣政策'],['⑦ 經營與護送','⑦ 経営と護送'],['⑧ 礦冶與鹽業','⑧ 鉱冶と製塩'],
+     ['⑨ 糧肉魚與災損（含農牧面積）','⑨ 糧・肉・魚と災害（農牧地含む）'],
+     ['⑩ 食品加工、牲畜與商隊','⑩ 食品加工・家畜と商隊'],['⑪ 漁場、水軍與遠征供給','⑪ 漁場・水軍と遠征補給']].map(([zh,ja],n)=>
     `<option value="${n}" data-l10n-native="${GameI18n.locale}" ${farmMode===n?'selected':''}>${battlePlain(zh,ja)}</option>`).join('')}
   </select></label>
   <p class="small">${battleText('試行僅用於新局。自然糧產依城區地形、熱量、降水與河流決定。史實劇本選史實壽命時，部分武將會逐年成長。','試行は新規開始時のみ選べます。地形・気温・降水・河川で収穫が変化します。史実シナリオで寿命を史実にすると一部の武将が年代に応じて成長します。')}</p>
@@ -1247,7 +1249,12 @@ function selectFaction(){
   $('#family-mode').onchange=event=>{familyMode=event.target.value==='on';};
   $('#terrain-march').onchange=event=>{terrainMarch=event.target.value==='gis';};
   $('#field-area').onchange=event=>{landTrial=event.target.value==='on';};
-  $('#farm-mode').onchange=event=>{farmMode=Number(event.target.value);};
+  const selectFood=()=>{
+   $('#field-area').disabled=farmMode>=13;
+   $('#field-area').value=landTrial||farmMode>=13?'on':'off';
+  };
+  $('#farm-mode').onchange=event=>{farmMode=Number(event.target.value);selectFood();};
+  selectFood();
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
   bindNumberInput($('#seed'));
   const start=async f=>{
@@ -1257,7 +1264,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial?{farmland:true}:{}),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:farmMode-4}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:farmMode-12}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
@@ -2503,7 +2510,7 @@ async function showCityInformation(id,{local=false}={}){
    ${preview&&c.facilities?`<p class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">開局町等級 ${c.facilities.town}/3 · 防災 ${c.facilities.preparedness}/100${c.facilities.damage?` · 災損 ${c.facilities.damage}/50`:''} · ${c.facilities.services.map(service=>({hospital:'醫館',market:'市場',school:'學問所',armory:'武器屋'}[service])).join('、')}</p><p class="small" data-locale-only="ja" data-l10n-native="ja">開始時の町 ${c.facilities.town}/3・防災 ${c.facilities.preparedness}/100${c.facilities.damage?`・被害 ${c.facilities.damage}/50`:''}・${c.facilities.services.map(service=>({hospital:'医館',market:'市場',school:'学問所',armory:'武器屋'}[service])).join('・')}</p>`:''}
    ${preview?`<p class="small"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">寶 ${c.treasure??0}/100</span><span data-locale-only="ja" data-l10n-native="ja">宝 ${c.treasure??0}/100</span></p>`:typeof GameTreasury!=='undefined'?GameTreasury.summary(view,id):''}
    <dl class="resources"><div class="resource-pair"><dt>資金</dt><dd>${c.gold}</dd></div><div class="resource-pair"><dt>兵糧</dt><dd>${c.grain}</dd></div><div class="resource-pair"><dt>預備兵</dt><dd>${c.reserves}</dd></div></dl>
-   ${c.income?`<p class="small">${c.owner==='neutral'?(authorityLabel?cityCommandText('本地自理，未向勢力繳納。','現地管理のため勢力への納入なし。'):'无主城暂无月收入'):`每月金${c.income.gold} / 粮${c.income.grain} / 预备兵${c.income.reserves}`}</p>`:''}
+   ${c.income?`<p class="small">${c.owner==='neutral'?(authorityLabel?cityCommandText('本地自理，未向勢力繳納。','現地管理のため勢力への納入なし。'):'无主城暂无月收入'):`每月金${c.income.gold} / ${foodIncome(id,c.income)} / 预备兵${c.income.reserves}`}</p>`:''}
    ${preview?'':cityWeatherHtml(id)+cityGrainWarning(id)}
    ${preview?'':grainRecoveryNotice(id)}
    ${c.grain_balance?`<dl class="resources city-grain-balance" data-city-grain-balance><div class="resource-pair"><dt>${cityCommandText('月產糧','月間兵糧収入')}</dt><dd data-grain-production>${c.grain_balance.production}</dd></div><div class="resource-pair"><dt>${cityCommandText('駐軍耗糧','駐屯軍の兵糧消費')}</dt><dd data-grain-upkeep>${c.grain_balance.upkeep}</dd></div><div class="resource-pair"><dt>${cityCommandText('居民月耗糧','住民の月間消費')}</dt><dd data-civilian-grain>${c.grain_balance.civilian}</dd></div><div class="resource-pair"><dt>${cityCommandText('駐軍士氣','駐屯軍の士気')}</dt><dd>${c.city_development?.garrison_spirit??100}</dd></div><div class="resource-pair"><dt>${cityCommandText('兵糧淨收支','兵糧の収支')}</dt><dd data-grain-net>${c.grain_balance.net>0?'+':''}${c.grain_balance.net}</dd></div></dl><p class="small">${cityCommandText(`1 點兵糧相當於 ${(preview?data.grain_people_per_day:view.catalog.grain_people_per_day)??1000} 名士兵的單日基本口糧。`,`兵糧1は兵 ${(preview?data.grain_people_per_day:view.catalog.grain_people_per_day)??1000} 人の1日分の基本配給です。`)}</p>`:''}
@@ -3145,6 +3152,10 @@ function officerAttributes(id){
 function hasCommandBook(kind){return typeof GameCommandBooks!=='undefined'&&GameCommandBooks.can(view,kind);}
 function commandBookHint(kind){return typeof GameCommandBooks!=='undefined'?GameCommandBooks.html(view,{kind,locale:GameI18n.locale}):'';}
 function commandBookReason(kind){return typeof GameCommandBooks!=='undefined'?GameCommandBooks.reason(view,kind,GameI18n.locale):'命令書資料尚未就緒。';}
+function foodIncome(id,income){
+ const f=!setupPreview&&view.catalog.city_food?.[id];
+ return f?cityCommandText('糧','穀物')+f.grain+' / 肉'+(f.meat-f.retained)+' / 魚'+f.fish:'粮'+income.grain;
+}
 function factionIdentityHtml(owner,city){
  if(owner==='neutral'&&city&&view.catalog.city_history?.[city]?.authority_184?.owner===owner)
   return escapeHtml(view.catalog.city_history[city].neutral_label);
@@ -3439,7 +3450,7 @@ function renderCity(){
  <details class="city-background"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">城池背景與收入</span><span data-locale-only="ja" data-l10n-native="ja">都市の背景・収入</span></summary>
  ${city.owner!=='neutral'?`<p class="small faction-total">${escapeHtml(faction(city.owner))}合计：${resourceSummary(city.owner,null)}</p>`:''}
  ${naming?.detail?`<p class="small city-name-detail">${escapeHtml(naming.detail)}</p>`:''}
- <p class="small city-scale">${scale&&income?`${escapeHtml(cityTypeLabel(scale))} · ${city.owner==='neutral'?(view.catalog.city_history?.[city.id]?.authority_184?.owner==='neutral'?cityCommandText('本地自理，未向勢力繳納。','現地管理のため勢力への納入なし。'):'无主城暂无月收入'):`每月金${income.gold} / 粮${income.grain} / 预备兵${income.reserves}`}`:'本城资源资料待载入。'}</p>
+ <p class="small city-scale">${scale&&income?`${escapeHtml(cityTypeLabel(scale))} · ${city.owner==='neutral'?(view.catalog.city_history?.[city.id]?.authority_184?.owner==='neutral'?cityCommandText('本地自理，未向勢力繳納。','現地管理のため勢力への納入なし。'):'无主城暂无月收入'):`每月金${income.gold} / ${foodIncome(city.id,income)} / 预备兵${income.reserves}`}`:'本城资源资料待载入。'}</p>
  ${cityEconomyNote(scale)}</details><div class="city-command-footer actions" id="city-command-footer">${owned?'':'<button id="home">返回本城</button>'}<button id="end-turn">${cityCommandText('下一旬','次の旬へ')}</button></div>`;
  if(game.extension?.observer_control?.includes(game.player)){
   $('#inspector').insertAdjacentHTML('afterbegin',`<div class="observer-return"><strong>${escapeHtml(faction(game.player))}</strong>
