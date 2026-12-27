@@ -480,7 +480,7 @@ def _restoring(state, row):
     return disaster_costs.enabled(state) and row['land'] < row['baseline']['land']
 
 
-def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, absent=None, cost_cache=None):
+def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, absent=None, cost_cache=None, keep=None):
     from .facilities import _ready, _resident
     field = ACTIONS[kind]
     if field == 'industry' and 'city_revenue' in state.extension:
@@ -509,12 +509,16 @@ def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, abs
     if field == 'land' and profile and _restoring(state, row):
         price = disaster_costs.basis(disaster_costs.district(game, state, city.id, cost_cache), profile)
         choices = tuple(disaster_costs.fee(base, price['factor']) for base in disaster_costs.RESTORATION)
+    if keep is None:
+        from . import fiscal
+        keep = fiscal.floors(state, city)[0]
     reason = ('disabled' if not _rules(game)['enabled'] else
               'city_unavailable' if city.owner != owner or not _ready(state, owner) else
               'actor_unavailable' if not _resident(game, state, city, actor, working=True, healthy=True, absent=absent) else
               'at_capacity' if full and row['governance'] == 100 else
               'command_books' if not command_books.can_spend(state, owner) else
-              'gold' if city.gold < choices[-1] else None)
+              'gold' if city.gold < choices[-1] else
+              'payroll' if city.gold-keep < choices[-1] else None)
     return dict(kind=kind, development=field, actor=actor, **extras, intellect=intellect, skill=skill,
                 politics=getattr(profile, 'politics', intellect), governor_bonus_percent=governor_bonus_percent,
                 **({'cost_basis': price} if price else {}),
@@ -542,6 +546,7 @@ def execute(game, state, payload, owner, *, batch_absent=None):
     offer = quote(game, state, payload['city'], payload['actor'], payload['kind'], owner, absent=batch_absent)
     if not offer['eligible']:
         raise GameError({'disabled': '本戰役未啟用都市開發。', 'at_capacity': '開發與統治度已達上限。',
+                         'payroll': '須預留三個月官俸、欠薪與在建工程款。',
                          'gold': '本城資金不足，請備妥報價上限。', 'command_books': '本勢力命令書不足。'}
                         .get(offer['reason'], '請選擇本城健康、在場且可任職的執行武將。'))
     if 'farm' in payload and (offer['development'] != 'land' or payload['farm'] not in
@@ -731,13 +736,17 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
     urgent = imminent_shortages(shortages)
     gold_floor = rules['ai_gold_floor']
     floors, population_caps = {}, {}
+    if not modern and 'fiscal_balance' in state.extension:
+        from . import fiscal
+        floors = {key:fiscal.floors(state,city,gold_floor)[0] for key,city in cities.items()}
     if modern:
-        from . import payroll, seismic_recovery
+        from . import fiscal, payroll, seismic_recovery
         camps = seismic_recovery.sites(state)
         for key, city in cities.items():
             wages = (budgets[key]['wage_gold'] if budgets and key in budgets
                      else payroll.monthly_due(state, city)['gold'])
-            floors[key] = max(gold_floor, wages)
+            floors[key] = (gold_floor + fiscal.MONTHS*wages + fiscal.commitments(state,city)[0]
+                           if fiscal.enabled(state) else max(gold_floor, wages))
             town = town_level(game, state, key)
             blocked = camps.get(key, {}).get('waiting') or epidemics.active(state, key)
             if state.extension.get('farmland') and not blocked:
@@ -874,8 +883,10 @@ def view(game, state, *, cost_cache=None):
         actors = sorted((ident for ident in city.roster.officer_ids
                          if interactive and _resident(game, state, city, ident, working=True, healthy=True)), key=ref_sort_key)
         governor_bonus_percent = _governor_bonus_percent(game, state, city) if actors else 0
+        from . import fiscal
+        keep = fiscal.floors(state,city)[0] if actors else 0
         quotes = {str(actor): {kind: _quote(game, state, city, actor, kind, state.player, governor_bonus_percent,
-                                            cost_cache=cost_cache)
+                                            cost_cache=cost_cache, keep=keep)
                               for kind in active} for actor in actors}
         best = {kind: min(actors, key=lambda ident: (-quotes[str(ident)][kind]['skill'], ref_sort_key(ident)))
                 for kind in active} if actors else {}

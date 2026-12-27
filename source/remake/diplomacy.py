@@ -248,6 +248,16 @@ def _can_surrender(state, score, cities, enemy, powers=None):
     ratio = 2 if score >= friendly(state) else 3
     if len(cities) < ratio * len(enemy):
         return False
+    from . import fiscal
+    if len(enemy)<=2 and fiscal.enabled(state,3):
+        # A distant empire's total size alone cannot compel a functioning
+        # frontier government. A siege or a direct assault remains possible.
+        if state.turn<=36:
+            return False
+        strength = powers[enemy[0].owner] if powers is not None else faction_power(state,enemy)
+        # faction_power includes 1,000 per city even without a garrison.
+        if strength >= 1500 * len(enemy) and any(c.grain >= 500 and c.gold >= 20 for c in enemy):
+            return False
     if powers is not None:
         return powers[cities[0].owner] >= ratio * powers[enemy[0].owner]
     return faction_power(state, cities) >= ratio * faction_power(state, enemy)

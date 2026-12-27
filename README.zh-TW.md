@@ -20,6 +20,8 @@
 
 ⑮加入徭役、雇工與城邑修繕。⑯追蹤近三月負擔、失籍和復籍。⑰加入魏、蜀、吳的地方賦役政令與電腦施政。新檔預設關閉。可查看[五年全劇本對照](docs/verification/tax-long/README.md)及[逐旬曲線](docs/verification/tax-long/index.html)。
 
+「⑰改」先為本城留三個月官俸，再核算工程全期工料。缺金時可用餘糧折俸。電腦例行減負不耗令，一兩城勢力首年可拒絕勸降。預設關閉。[三種子五年驗收](docs/verification/fiscal/README.md) · [逐旬對照](docs/verification/fiscal/index.html)
+
 ## 礦冶與鹽業試行
 
 「物產」可從地圖下方選擇金屬礦產、鹽場、畜產、地方原料、工藝與造船，也可指定單項物產。地圖和一覽共用篩選條件。

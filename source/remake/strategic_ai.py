@@ -75,6 +75,8 @@ class StrategicAI:
         self.winter_checked = set()
         self.coordinated_transport = transport_coordination.enabled(state)
         holdings = Counter(city.owner for city in state.cities.values() if city.owner != 'neutral')
+        from . import fiscal
+        self.small_realms = {o for o,n in holdings.items() if n<=2} if fiscal.enabled(state,3) else set()
         # Let both sides concentrate on the remaining fronts once the map
         # has consolidated. Earlier campaigns retain their wider priorities.
         self.endgame = (1 <= len(holdings) <= 2
@@ -199,6 +201,8 @@ class StrategicAI:
             kept = self.state.officers[emperor].troops
         present = sorted((i for i in available if self.state.officers[i].troops > 0),
                          key=lambda i: (self.state.officers[i].troops, ref_sort_key(i)))
+        if city.owner in self.small_realms and len(present)>1:
+            need = max(need, (sum(self.state.officers[i].troops for i in present)+2)//3)
         if transfer and 'domestic' in self.state.extension:
             from .domestic import appointments
             posts=appointments(self.state,city.owner)
@@ -1192,7 +1196,7 @@ def _open_ai_queue(campaign, state):
             council = None
             if state.phase != 'ai':
                 return
-            if planner.v21:
+            if planner.v21 or (planner.small_realms and payload['action']=='surrender'):
                 # A treaty or surrender can change holdings, available
                 # officers and transit permissions inside the same AI phase.
                 planner = StrategicAI(campaign,state)
@@ -1334,7 +1338,8 @@ def run(campaign, state, payload):
     if council.get('industry',{}).get('stage',0)>=7:
         from . import industry_ai
         industry_ai.plan(campaign,state,council)
-    if x.get('taxation',{}).get('stage')==5:
+    from . import fiscal
+    if x.get('taxation',{}).get('stage')==5 and not fiscal.enabled(state,2):
         from . import tax_service
         tax_service.plan(campaign,state)
     if 'domestic' in x:
@@ -1361,6 +1366,9 @@ def run(campaign, state, payload):
                     transport_infrastructure.consider_ai(campaign,state,owner)
                 if ai.adaptive:
                     ai.record_pressure(owner, leading=owner in offensive_fronts)
+    if fiscal.enabled(state,2):
+        from . import tax_service
+        tax_service.plan(campaign,state)
     campaign._complete_turn(state)
     campaign._reconcile_factions(state)
 

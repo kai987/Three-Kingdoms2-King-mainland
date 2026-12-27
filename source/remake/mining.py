@@ -179,6 +179,7 @@ def validate(state, p, valid):
 
 def operate(state, p, city, key, op, batch=None):
     from .industry import pay, require
+    from . import fiscal
     from . import workforce
     require(p['stage'] >= 8 and isinstance(key, str) and key in p['mining'])
     row = p['mining'][key]
@@ -191,11 +192,14 @@ def operate(state, p, city, key, op, batch=None):
         workforce.require(state, p, city.id, spec['workers'] - freed, batch)
         require(city.grain >= 500 + spec['grain'] and city.gold >= 100 + spec['gold'],
                 '工程須保留百金、五百糧及首旬工糧。')
+        fiscal.require_funding(state, city, spec)
         pay(state, city, p['towns'][city.id], spec['gold'])
         row.update(left=spec['turns'], running=True)
     else:
         require((row['level'] or 'left' in row) and op == ('pause_site' if row['running'] else 'resume_site'))
         if not row['running']:
+            if 'left' in row:
+                fiscal.require_funding(state, city, project(key, row['level']), left=row['left'])
             workforce.require(state, p, city.id, shift(key, row)[1], batch)
         row['running'] = not row['running']
 
@@ -231,7 +235,9 @@ def production(state, p, hosts, holds, labor):
         if city.owner == 'neutral':
             continue
         space = {}
-        gold, grain = max(0, city.gold - 100), max(0, city.grain - 500)
+        from . import fiscal
+        keep_gold, keep_grain = fiscal.floors(state, city, 100, 500)
+        gold, grain = max(0, city.gold - keep_gold), max(0, city.grain - keep_grain)
         for key in keys:
             row = p['mining'][key]
             if 'left' in row or not labor[city_id]['sites'].get(key):

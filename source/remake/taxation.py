@@ -48,6 +48,8 @@ def register(state, city):
     stage = state.extension[FIELD]['stage']
     if stage>=3:
         service.initialize(row,old,stage)
+    if 'fiscal_balance' in state.extension:
+        row['stipend'] = {}
     accounts[city.id] = row
     return row
 
@@ -75,7 +77,7 @@ def policy_valid(p, stage):
             (stage>=2 or not (p['relief'] or p['cloth'] or p['land']==125)))
 
 
-def order(game, state, city, data):
+def order(game, state, city, data, *, routine=False):
     pool = state.extension.get(FIELD)
     if not pool:
         raise GameError('本局尚未啟用賦役。')
@@ -123,8 +125,17 @@ def order(game, state, city, data):
                 raise GameError('三個月內只能上調一次，每次一檔。')
             if steps>0:
                 increases.add(key)
-    # Validate the entire district before touching a book or any one city.
-    command_books.spend(state,city,'strategy')
+    # Routine relief is an internal month-end reduction, never a payload flag.
+    if routine:
+        from . import fiscal
+        current = rows[city.id]['policy']
+        strategy.check(fiscal.enabled(state,2) and state.phase=='ai' and state.day==21
+                       and city.owner not in (state.player,'neutral') and scope=='city'
+                       and data['action']=='levy' and p['cloth']==current['cloth']
+                       and p['relief']>=current['relief']
+                       and all(p[k]<=current[k] for k in ('land','household','service')))
+    else:
+        command_books.spend(state,city,'strategy')
     for key in changed:
         row = rows[key]
         row['policy'] = p.copy()
@@ -322,6 +333,10 @@ def preview(game,state,city,index,entry,menu,factors,upkeep,labor):
     if draft is not None:
         entry['levy_choices'] = draft
     entry['assessment'] = q
+    if draft is not None and 'fiscal_balance' in state.extension:
+        from . import fiscal
+        keep, food = fiscal.floors(state,city)
+        q['protected'] = dict(gold=keep,grain=food,months=fiscal.MONTHS)
     entry['income']['gold'] = q['cash']
     entry['income']['grain'] -= q['rebate']+q.get('outside',0)
     return q
@@ -345,6 +360,9 @@ def validate(game,state):
         fields.update(service.fresh(data['stage']))
     if data['stage']>=4:
         receipt.update(('population','listed','outside'))
+    from . import fiscal
+    if fiscal.FIELD in state.extension:
+        fields.add('stipend')
     for key,r in data['cities'].items():
         check(type(r) is dict and set(r)==fields and r['owner']==state.cities[key].owner
               and policy_valid(r['policy'],data['stage']) and nat(r['raised'],0,now)
@@ -352,6 +370,8 @@ def validate(game,state):
               and bool(r['war'])==(max(r['policy']['land'],r['policy']['household'])==125))
         if data['stage']>=3:
             service.validate(state,key,r,data['stage'],check,now)
+            if fiscal.FIELD in state.extension:
+                fiscal.check_stipend(r,check)
         d,q = r['debt'],r['last']
         check(type(d) is dict and type(q) is dict and not (r['war'] and d))
         if data['stage']==1:

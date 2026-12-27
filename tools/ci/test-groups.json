@@ -1281,6 +1281,17 @@
         "save"
       ]
     },
+    "tests/test_remake_fiscal.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_tax_service.py": {
       "tier": "related",
       "groups": [

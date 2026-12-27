@@ -1,6 +1,6 @@
 """Conservative monthly procurement. No extra books, income or free deliveries."""
 from collections import defaultdict
-from . import (agriculture, command_books, domestic, industry as ind, merchandise as trade, mining,
+from . import (agriculture, command_books, domestic, fiscal, industry as ind, merchandise as trade, mining,
                payroll, shipyards, workforce)
 from .industry import stock
 
@@ -17,7 +17,8 @@ def commission_mine(state, p, city, batch, free, floor):
             continue
         # A capital project has a higher ceiling than monthly purchases.
         if (plan['workers'] <= free and plan['gold'] <= min(city.gold//3, city.gold-floor)
-                and city.grain >= 2500 + plan['grain'] * plan['turns']):
+                and city.grain >= 2500 + plan['grain'] * plan['turns']
+                and fiscal.funded(state, city, plan)):
             mining.operate(state, p, city, site, 'develop_site', batch)
             return True
     return False
@@ -73,9 +74,13 @@ def plan(game,state,council):
             key=keys[(state.year*12+state.month)%len(keys)]
             city=state.cities[key]
             wage=payroll.monthly_due(state,city)
-            if city.gold < gold_floor+200+wage['gold'] or city.grain < 2500+wage['grain']:
+            reserve, grain = (fiscal.floors(state,city,due=wage) if fiscal.enabled(state)
+                              else (wage['gold'],wage['grain']))
+            if city.gold < gold_floor+200+reserve or city.grain < 2500+grain:
                 continue
             budget=city.gold//10
+            if fiscal.enabled(state):
+                budget=min(budget,city.gold-gold_floor-reserve)
             r=p['towns'][key]
             rank=ind.region(key)[0]
             horse='pack' if key in ind.PONY else 'horses'
@@ -84,7 +89,7 @@ def plan(game,state,council):
                 from . import city_revenue
                 if city_revenue.surplus(state,city):
                     continue
-            if labor and commission_mine(state, p, city, labor, free, gold_floor + wage['gold']):
+            if labor and commission_mine(state, p, city, labor, free, gold_floor + reserve):
                 continue
             if rank and r['mature'] and r['raised']<rank and ind.room(p,key,horse,indexed)>0:
                 n=min(budget//36,rank-r['raised'],r['mature'],ind.room(p,key,horse,indexed))

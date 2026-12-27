@@ -1498,6 +1498,11 @@ class ExpandedCampaign:
             from . import taxation
             fields.add(taxation.FIELD)
             taxation.validate(self,state)
+        if 'fiscal_balance' in x:
+            from . import fiscal
+            fields.add(fiscal.FIELD)
+            if not fiscal.compatible(state, x[fiscal.FIELD]):
+                raise ValueError('Invalid fiscal balance rules')
         if 'food' in x:
             from . import food
             fields.add(food.FIELD)

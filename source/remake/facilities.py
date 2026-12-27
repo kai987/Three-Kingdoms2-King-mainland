@@ -313,6 +313,11 @@ def develop(game, state, payload, owner):
     if before >= 3:
         raise GameError('本城町等級已達上限。')
     gold, grain = TOWN_UPGRADE_COSTS[before]
+    from . import fiscal
+    if fiscal.enabled(state):
+        keep, food = fiscal.floors(state, city)
+        if city.gold-gold < keep or city.grain-grain < food:
+            raise GameError('升級前須預留三個月官俸、欠薪與在建工程款。')
     if city.grain < grain:
         raise GameError('本城糧不足，無法提升町等級。')
     _charge(state, city, actor, gold, kind='develop_town')
@@ -794,7 +799,7 @@ def develop_at_population_cap(game, state, owner, city_ids, *, hold_grain=(), bu
         return []
     from functools import cache
     from fractions import Fraction
-    from . import city_economy, domestic, military_budget
+    from . import city_economy, domestic, fiscal, military_budget
 
     ranked = pool[AI_DEVELOPMENT_FIELD] >= 2
     development = state.extension.get('city_development', {}).get('cities', {})
@@ -807,7 +812,8 @@ def develop_at_population_cap(game, state, owner, city_ids, *, hold_grain=(), bu
         cost = TOWN_UPGRADE_COSTS.get(town)
         if cost is None or development.get(key, {}).get('population', 0) < economy_rules.TOWN_AGRICULTURE[town].population_cap:
             return False
-        return city.gold - cost[0] >= policy['gold_floor'] and city.grain - cost[1] >= policy['grain_floor']
+        gold, grain = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
+        return city.gold - cost[0] >= gold and city.grain - cost[1] >= grain
 
     def protected_after_payment(key):
         reserve = budgets.get(key, {})
@@ -870,6 +876,8 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
     policy = pool['factions'][owner]
     if not policy['enabled']:
         return []
+    from . import fiscal
+    reserves = {}
     routine_development = policy['auto_develop'] and not _ai_uses_population_cap(game, state, owner)
     # Facility services can change funds, health and equipment, but never move people.
     absent = game._march_ids(state) | _battle_ids(state)
@@ -886,7 +894,11 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                 continue
             actor = min(actors, key=lambda i: (-state.officers[i].profile.intellect,
                 -state.officers[i].profile.virtue, ref_sort_key(i)))
-            row, available = pool['cities'][key], min(budget, max(0, city.gold-policy['gold_floor']))
+            # This pass changes stocks but never rosters or work commitments.
+            if key not in reserves:
+                reserves[key] = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
+            gold_floor, grain_floor = reserves[key]
+            row, available = pool['cities'][key], min(budget, max(0, city.gold-gold_floor))
             choice = None
             can_trade = policy['auto_trade'] and command_books.can_spend(state, owner, 'trade_grain')
             if can_trade and allow_stockpiling and city.grain < policy['grain_target']:
@@ -909,10 +921,10 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                 patient = min(patients, key=lambda i: (state.officers[i].health, ref_sort_key(i)))
                 choice = (treat, dict(city=key, actor=actor, officer=patient))
             if (choice is None and can_trade and key not in hold_grain
-                    and city.gold < policy['gold_floor'] and city.grain > policy['grain_target']):
+                    and city.gold < gold_floor and city.grain > max(grain_floor,policy['grain_target'])):
                 quote = _trade_quote(game, state, city, row['town'], 'sell')
-                batches = min(quote['max_batches'], (city.grain-policy['grain_target'])//quote['batch_grain'],
-                    (policy['gold_floor']-city.gold+quote['rate']-1)//quote['rate'])
+                batches = min(quote['max_batches'], (city.grain-max(grain_floor,policy['grain_target']))//quote['batch_grain'],
+                    (gold_floor-city.gold+quote['rate']-1)//quote['rate'])
                 if batches:
                     choice = (trade, dict(city=key, actor=actor, direction='sell', batches=batches))
             if choice is None and policy['auto_equip'] and row['town'] >= 2:
@@ -948,7 +960,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
             if (choice is None and routine_development and key not in hold_grain and row['town'] < 3
                     and command_books.can_spend(state, owner, 'develop_town')):
                 gold, grain = TOWN_UPGRADE_COSTS[row['town']]
-                if gold <= available and grain + policy['grain_floor'] <= city.grain:
+                if gold <= available and grain + grain_floor <= city.grain:
                     choice = (develop, dict(city=key,actor=actor))
             if (choice is None and policy['auto_develop'] and public_granary.enabled(state)
                     and command_books.can_spend(state, owner, 'expand_granary')):
@@ -1026,13 +1038,15 @@ def view(game, state, *, cost_cache=None):
             quote = _prevention_quote(game, city, row, officer, disaster_costs.basis(scope, officer.profile))
             quote['can_prevent'] = can_pay and quote['can_prevent']
             prevention[str(ident)] = quote
+        from . import fiscal
+        keep, food = fiscal.floors(state, city) if ready else (0, 0)
         result['cities'][key]=dict(owner=city.owner,town=row['town'],preparedness=row['preparedness'],damage=row['damage'],
             services=['hospital','market']+(['school','armory'] if row['town']>=2 else []),
             can_manage=_ready(state,city.owner),can_act=ready,eligible_actors=actors,
             patients=patients,students=students,equipment_targets=residents,stock=stock,
             develop=dict(from_town=row['town'],to_town=min(3,row['town']+1),gold=development_gold,grain=development_grain,
                 can_develop=ready and row['town']<3 and command_books.can_spend(state,city.owner,'develop_town')
-                    and city.gold>=development_gold and city.grain>=development_grain),
+                    and city.gold>=development_gold+keep and city.grain>=development_grain+food),
             trade={direction:_trade_at_price(game, state, city, row['town'], direction, price, seats)
                    for direction in ('buy', 'sell')},
             prevention_quotes=prevention)

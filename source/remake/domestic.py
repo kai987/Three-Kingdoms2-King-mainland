@@ -12,7 +12,7 @@ from . import public_granary
 from . import grain_units
 from .city_economy import absent_troops, monthly_income as _income
 from .errors import GameError
-from . import battle_command, command_books, specialists
+from . import battle_command, command_books, fiscal, specialists
 from .officers import OFFICER_TROOP_CAP, parse_officer_ref
 
 SCHEMA = 'tk2-domestic-v2'
@@ -499,8 +499,9 @@ def recruitment_preview(game, state, city_id, *, budget=None, eligible=None):
     if ident is None or not (ident in eligible if eligible is not None else _present(game, state, city, ident)):
         return dict(soldiers=0, gold=0, grain=0)
     strength = state.officers[ident].profile.martial_strength
-    available_gold = min(max(0, city.gold - policy['gold_floor']), policy['recruit_budget'])
-    available_grain = max(0, city.grain - policy['grain_floor'])
+    gold, grain = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
+    available_gold = min(max(0, city.gold - gold), policy['recruit_budget'])
+    available_grain = max(0, city.grain - grain)
     unit_gold = _recruit_gold_per_100(strength)
     gold_capacity = available_gold * 100 // unit_gold if unit_gold else LIMIT
     unit_grain = grain_units.amount(30)
@@ -689,11 +690,12 @@ def personnel_targets(game, state, city_id, *, officials=None):
         return []
     choices = []
     attempts = _pool(state)['attempts'].get(city.owner, {})
+    floor, food = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
     for method, enabled, candidates, actor_id, fee in (
             ('recruit_officer', policy['auto_recruit'], game._free_candidates, actor, game.catalog.data['rules']['recruit_officer_gold']),
             ('persuade_officer', policy['auto_persuade'], game._persuadable,
              actor if policy['envoy'] is None else policy['envoy'], game.catalog.data['rules']['persuade_officer_gold'])):
-        if not enabled or not command_books.can_spend(state, city.owner, method) or fee > policy['budget'] or city.gold - fee < policy['gold_floor']:
+        if not enabled or not command_books.can_spend(state, city.owner, method) or fee > policy['budget'] or city.gold - fee < floor:
             continue
         if actor_id not in officials:
             continue
@@ -707,6 +709,11 @@ def personnel_targets(game, state, city_id, *, officials=None):
             receipt = attempts.get(str(ident))
             if receipt and (receipt['turn'] == state.turn or receipt['retry_turn'] > state.turn):
                 continue
+            if fiscal.enabled(state):
+                from . import payroll
+                wage, rice = payroll.wage_pair(state.officers[ident])
+                if city.gold-fee < floor+fiscal.MONTHS*wage or city.grain < food+fiscal.MONTHS*rice:
+                    continue
             chance = personnel_chance(actor, state.officers[ident], method)
             if chance >= policy['min_chance']:
                 choices.append(dict(id=ident, method=method, actor=actor_id, chance=chance))
@@ -849,6 +856,11 @@ def _hire_staff(game, state, owner, city_ids):
             continue
         candidate = state.extension['civil_staff']['cities'][key]['candidate']
         fee = civil_staff.RULES['hire_gold']
+        if candidate and fiscal.enabled(state):
+            from . import payroll
+            gold, food = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
+            if city.gold-fee < gold+fiscal.MONTHS*payroll.CLERK_GOLD or city.grain < food+fiscal.MONTHS*payroll.CLERK_GRAIN:
+                continue
         if candidate and city.gold - fee >= policy['gold_floor'] and policy['budget'] >= fee:
             stats = candidate['profile']
             values = [stats['martial_strength'], stats['intellect'], stats['virtue']]

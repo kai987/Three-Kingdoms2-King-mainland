@@ -88,6 +88,15 @@ def pay_city(state, city, previous, shortfalls):
     wages = [wage(officer) for officer in roster]
     totals = {field: sum(due[field] for due in wages) for field in ('gold', 'grain')}
     available = {field: min(getattr(city, field), total) for field, total in totals.items()}
+    # Posted only by settle_payroll, once per month. A grain equivalent
+    # counts toward the receipt, never toward treasury cash.
+    stipend = (state.extension['taxation']['cities'][city.id]['stipend']
+               if 'fiscal_balance' in state.extension else {})
+    credit = stipend.get('gold', 0)
+    extra = stipend.get('grain', 0)
+    if credit > totals['gold']-available['gold'] or extra > city.grain-available['grain']:
+        raise ValueError('Stale payroll quote')
+    available['gold'] += credit
     prefix = dict(gold=0, grain=0)
     receipts = {}
     for officer, due in zip(roster, wages):
@@ -105,8 +114,8 @@ def pay_city(state, city, previous, shortfalls):
                     row['stopped_turns'] = prior['stopped_turns']
             shortfalls[key] = row
         receipts[officer.runtime_id] = row
-    city.gold -= available['gold']
-    city.grain -= available['grain']
+    city.gold -= available['gold'] - credit
+    city.grain -= available['grain'] + extra
     return receipts
 
 

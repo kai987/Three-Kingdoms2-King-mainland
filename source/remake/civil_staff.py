@@ -383,6 +383,9 @@ def settle_payroll(campaign, state):
         return
     pool['last_payroll_month'] = m
     previous = state.extension.pop(payroll.FIELD, {}).get('shortfalls', {})
+    from . import fiscal
+    if fiscal.enabled(state):
+        fiscal.in_kind(campaign, state)
     shortfalls = {}
     summary = dict(amount=0, paid=0, grain_amount=0, grain_paid=0, bonus=dict(gold=0, grain=0, reserves=0),
                    counts=dict(staff=0, total_unpaid=0, cities=0))

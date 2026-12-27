@@ -166,8 +166,9 @@ class CivilStaffTests(unittest.TestCase):
                 staff.hire(game, state, 'empty', ident, owner)
             self.assertEqual(state, before)
         state.phase, city.gold = 'city', 1000
-        city.roster.officer_ids = list(range(99))
-        state.officers.update({i: SimpleNamespace(alive=True) for i in range(99)})
+        capacity = game.catalog.rules.city_officer_capacity
+        city.roster.officer_ids = list(range(capacity))
+        state.officers.update({i: SimpleNamespace(alive=True) for i in range(capacity)})
         with self.assertRaisesRegex(GameError, '容量'):
             staff.hire(game, state, 'empty', candidate['id'], 'one')
         city.roster.officer_ids.clear()

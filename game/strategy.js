@@ -575,6 +575,14 @@
      (m.running?t('預計 ','見込 ')+v.extraction[m.id]+' / '+m.level:t('月產上限 ','月産上限 ')+(m.level||1))+
      t(' 批 · 每批 ',' 組・各 ')+m.cost+' 金 '+m.grain+t(' 糧',' 兵糧');
    const notes=[];
+   const keep=catalog.city_development?.cities?.[id]?.assessment?.protected;
+   if(keep&&!empty&&(m.next||building&&!m.running)){
+    const periods=m.left||plan.turns;
+    const gold=keep.gold+100+(m.next||0)+periods*Math.ceil(plan.workers/50);
+    const grain=keep.grain+500+periods*plan.grain;
+    notes.push(t('含留俸與全期工料，開工需 ','俸給と全工期の費用を含む着工条件 ')+gold+' 金 · '+grain+t(' 糧',' 兵糧')+
+     (game.cities[id].gold<gold||game.cities[id].grain<grain?t('（不足）','（不足）'):''));
+   }
    if(!empty&&m.associated)notes.push(t('每三批中一批為','3組ごとに1組は')+label(t,m.associated)+
     t('，共用儲量。下批','。埋蔵量は共通。次は')+label(t,m.next_good));
    if(m.official)notes.push(t('東官司鹽，官營減費。','東官の塩務官により製塩費を軽減。'));
@@ -628,8 +636,12 @@
    t(' · 上月復籍 ',' · 前月の復籍 ')+row.restored+
    (row.census?t(' · 清查中',' · 調査中'):row.hidden?button('census',t('清戶 · 20 金一令','戸籍調査・20金と命令書1枚')):'')+'</p>'+
    (row.hidden?'<p class="small">'+t('清戶須人事官或民政官及另一名在城文吏。下月復籍，人口不變。','人事官か民政官と別の在城文吏が必要です。翌月復籍し、人口は変わりません。')+'</p>':''):'';
-  const project=row.project;
-  return '<fieldset data-service><legend>'+t('戶籍與役簿','戸籍と徭役')+'</legend>'+choices+roll+
+  const project=row.project,keep=q.protected;
+  const protectedPay=keep?'<p data-fiscal>'+t('三個月官俸與工程預留 ','俸給3か月分と工事の確保額 ')+
+   keep.gold+' 金 · '+keep.grain+t(' 糧',' 兵糧')+'<br>'+
+   t('上次折俸 ','前回の現物支給 ')+(row.stipend.grain||0)+t(' 糧抵 ',' 兵糧で ')+(row.stipend.gold||0)+t(' 金',' 金相当')+
+   '</p><p class="small">'+t('欠俸時，先保三個月軍民口糧與工程用糧，再按本地售價以餘糧折俸。','俸給が不足した時は、軍民の食糧3か月分と工事用の糧を残し、余剰分を地元の売値で支給します。')+'</p>':'';
+  return '<fieldset data-service><legend>'+t('戶籍與役簿','戸籍と徭役')+'</legend>'+protectedPay+choices+roll+
    '<p>'+t('民廩可供民食約 ','民間備蓄は約 ')+(q.mouths?Math.floor(row.reserve*3/q.mouths):'—')+t(' 旬 · 本月役日 ',' 旬分・今月の役日 ')+row.days+t(' · 每千人 ',' · 千人当たり ')+per(row.days,registered)+
    t(' · 每千人戶調 ',' · 千人当たりの戸調 ')+per(q.due,registered)+' 金</p>'+
    (s.turn?'<p>'+t('上旬運輸 ','前旬の輸送 ')+s.transport+t(' · 工程 ',' · 工事 ')+s.works+
@@ -736,7 +748,10 @@
      const crew=Math.min(n,Math.max(0,cap-['carriers','drovers','porters'].reduce((v,k)=>v+(labor.jobs[k]||0),0)));
      preview.textContent=t('按現令每旬徵發 ','現行令で毎旬徴発 ')+crew+t(' · 雇工 ',' · 雇用 ')+(n-crew)+
       t(' · 單項工資約 ',' · 賃金の目安 ')+Math.ceil((n-crew)/50)+' 金'+(labor.free<n?t(' · 人力不足',' · 人員不足'):'');
-     host.querySelector('[data-order=repair_district]').disabled=labor.free<n;
+     const keep=catalog.city_development.cities[id].assessment.protected,fee=3*Math.ceil(n/50);
+     const short=keep&&(game.cities[id].gold<keep.gold+fee||game.cities[id].grain<keep.grain);
+     if(keep)preview.textContent+=t(' · 三旬雇金預留 ',' · 3旬の雇用費を確保 ')+fee+' 金'+(short?t(' · 留俸後不足',' · 俸給確保後に不足'):'');
+     host.querySelector('[data-order=repair_district]').disabled=labor.free<n||!!short;
     };
     size.onchange();
    }

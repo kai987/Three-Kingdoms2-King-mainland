@@ -480,10 +480,10 @@ class CivilStaffCampaignTests(unittest.TestCase):
         self.assertFalse(any(e['kind'].startswith('staff_') for e in game.state.extension['events']['items']),
                          'Remote AI paperwork must not flood the player event window')
 
-    def test_combined_99_capacity_blocks_historical_and_clerk_recruitment_and_transfers(self):
+    def test_combined_city_capacity_blocks_historical_and_clerk_recruitment_and_transfers(self):
         game = self.new()
         clerk = self.hire(game)
-        self.fill(game, 'nanjun', 98)
+        self.fill(game, 'nanjun', game.catalog.rules.city_officer_capacity - 1)
         game.state.cities['nanjun'].action_used = False
         target = game.catalog.ids[FREE_PERSON]
         actor = game.state.cities['nanjun'].roster.officer_ids[0]
@@ -492,19 +492,21 @@ class CivilStaffCampaignTests(unittest.TestCase):
                 ('staff_recruit', dict(city='nanjun', actor=clerk, officer=target)),
                 ('transfer', dict(source='xiangyang', target='nanjun', officers=[146]))]:
             with self.subTest(command=kind): self.fails_atomically(game, kind, payload)
-        self.assertEqual(game._city_occupancy(game.state, game.state.cities['nanjun']), 99)
+        self.assertEqual(game._city_occupancy(game.state, game.state.cities['nanjun']),
+                         game.catalog.rules.city_officer_capacity)
 
     def test_previously_queued_transfer_waits_when_recruitment_fills_the_last_combined_slot(self):
         game = self.new()
         self.hire(game)
-        self.fill(game, 'nanjun', 97)
+        self.fill(game, 'nanjun', game.catalog.rules.city_officer_capacity - 2)
         game.state.cities['nanjun'].action_used = False
         self.cmd(game, 'transfer', source='xiangyang', target='nanjun', officers=[146])
         actor = game.state.cities['nanjun'].roster.officer_ids[0]
         target = game.catalog.ids[FREE_PERSON]
         self.cmd(game, 'recruit_officer', city='nanjun', actor=actor, officer=target)
         self.assertEqual(game.state.officers[target].faction_id, 'shu')
-        self.assertEqual(game._city_occupancy(game.state, game.state.cities['nanjun']), 99)
+        self.assertEqual(game._city_occupancy(game.state, game.state.cities['nanjun']),
+                         game.catalog.rules.city_officer_capacity)
         soldiers = deepcopy(game.state.soldiers)
         self.step(game)
         waiting = [m for m in game.state.extension['travel']['marches'] if 146 in m['officers']]
@@ -516,7 +518,7 @@ class CivilStaffCampaignTests(unittest.TestCase):
         self.assertEqual(game.state.soldiers, soldiers)
         game.validate(game.state)
 
-    def test_defeated_historical_officer_cannot_escape_into_98_officers_plus_one_clerk(self):
+    def test_defeated_historical_officer_cannot_escape_into_a_full_city_with_one_clerk(self):
         game = self.new(enemy=True, free=False)
         # Keep the capacity fixture focused on a real hired clerk. Otherwise
         # global military recruitment legally consumes this empty city's action
@@ -529,7 +531,7 @@ class CivilStaffCampaignTests(unittest.TestCase):
         self.step(game)
         self.assertEqual(game.state.phase, 'battle')
         confirm_default_placement(game)
-        self.fill(game, 'yingchuan', 98)
+        self.fill(game, 'yingchuan', game.catalog.rules.city_officer_capacity - 1)
         # Wound the actual defending battle unit so one real attack/settlement
         # reaches the escape boundary, without altering its reserved start ledger.
         battle = game.state.battle
@@ -546,7 +548,8 @@ class CivilStaffCampaignTests(unittest.TestCase):
         self.assertNotIn(str(defender), game.state.extension['free_locations'])
         prisoner = game.state.extension[diplomacy.KEY]['prisoners'][str(defender)]
         self.assertEqual((prisoner['city'], prisoner['captor'], prisoner['origin']), ('nanjun', 'shu', 'wei'))
-        self.assertEqual(game._city_occupancy(game.state, game.state.cities['yingchuan']), 99)
+        self.assertEqual(game._city_occupancy(game.state, game.state.cities['yingchuan']),
+                         game.catalog.rules.city_officer_capacity)
         game.validate(game.state)
 
     def test_generated_person_can_preserve_faction_and_inherit_without_consuming_history_id(self):

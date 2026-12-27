@@ -1,5 +1,5 @@
 """Actual ten-day labor, monthly registration and local fiscal measures."""
-from . import command_books, industry, mining, payroll, strategy
+from . import command_books, fiscal, industry, mining, payroll, strategy
 from .errors import GameError
 
 CAPS = (0, 2, 5, 8)
@@ -48,7 +48,14 @@ def strained(row):
 
 
 def safe_cash(state, city):
-    return max(0,city.gold-payroll.monthly_due(state,city)['gold'])
+    months = fiscal.MONTHS if fiscal.enabled(state) else 1
+    return max(0,city.gold-months*payroll.monthly_due(state,city)['gold'])
+
+
+def discretionary(state,city,row):
+    if fiscal.enabled(state):
+        return max(0,city.gold-fiscal.floors(state,city)[0])
+    return safe_cash(state,city)-row['unpaid']
 
 
 def order(game,state,city,row,data,*,eligible=None):
@@ -61,6 +68,7 @@ def order(game,state,city,row,data,*,eligible=None):
         if residents(state,city.id)['governance']>=100:
             raise GameError('統治度已滿。')
         workforce.require(state,industry.pool(state),city.id,size)
+        fiscal.require_funding(state,city,dict(workers=size,turns=3,gold=0,grain=0),mine=False)
         command_books.spend(state,city,'strategy')
         row['project'] = dict(workers=size,left=3)
     elif action=='cancel_repair':
@@ -70,7 +78,8 @@ def order(game,state,city,row,data,*,eligible=None):
         row['project'] = {}
     elif action=='census':
         strategy.check_keys(data)
-        if not row.get('hidden') or row['census'] or safe_cash(state,city)<CENSUS:
+        available = discretionary(state,city,row) if fiscal.enabled(state) else safe_cash(state,city)
+        if not row.get('hidden') or row['census'] or available<CENSUS:
             raise GameError('清戶須有失籍人口、未在清查且留俸後尚有二十金。')
         if eligible is None:
             eligible = specialists.available(game,state,city.owner)
@@ -151,7 +160,13 @@ def shift(state,city,row,allocation):
     limit = listed(row,population)*row['policy']['service']//100
     if row['policy']['relief'] and row['last'].get('level',0)>=3:
         limit = 0
-    cash = safe_cash(state,city)
+    grain = city.grain
+    if fiscal.enabled(state):
+        due = payroll.monthly_due(state,city)
+        cash = max(0,city.gold-fiscal.MONTHS*due['gold'])
+        grain -= fiscal.MONTHS*due['grain']
+    else:
+        cash = safe_cash(state,city)
     previous = min(cash,row['unpaid'])
     cash -= previous
     row['unpaid'] -= previous
@@ -176,7 +191,6 @@ def shift(state,city,row,allocation):
             h['governance'] = min(100,h['governance']+CREWS.index(project['workers'])+1)
             row['project'] = {}
     # Same site order, grain threshold and indivisible crews as mining.progress.
-    grain = city.grain
     for site,staffed in allocation['sites'].items():
         mine = industry.pool(state)['mining'][site]
         if 'left' in mine:
@@ -277,20 +291,22 @@ def plan(game,state):
     used = set()
     for key,event in sorted(candidates,key=lambda pair:(not pair[1],pair[0])):
         city = state.cities[key]
-        if city.owner in used or not command_books.can_spend(state,city.owner):
+        delegated = fiscal.enabled(state,2)
+        spare = command_books.remaining(state,city.owner)>=2 if delegated else command_books.can_spend(state,city.owner)
+        if city.owner in used or (not delegated and not spare):
             continue
         row = pool['cities'][key]
         mouth = city_economy.civilian_grain(residents(state,key)['population'],
                     city_economy.town_level(game,state,key),state=state)
         safe = free[key]>=mouth+garrison.get(key,0)
-        budget = safe_cash(state,city)-row['unpaid']
+        budget = discretionary(state,city,row)
         p = row['policy'].copy()
-        if event:
+        if event and spare:
             # This is a local order. No off-book grant or borrowing for relief.
             if event in ('salt','hebei') and (not safe or budget<20):
                 continue
             decide(state,city,row,event,True)
-        elif row['hidden'] and safe and budget>=CENSUS and not strained(row) and not row['census']:
+        elif spare and row['hidden'] and safe and budget>=CENSUS and not strained(row) and not row['census']:
             try:
                 order(game,state,city,row,dict(action='census',city=key),eligible=staff[city.owner])
             except GameError:
@@ -305,7 +321,10 @@ def plan(game,state):
                 p['service'] = 2
             if p==row['policy']:
                 continue
-            taxation.order(game,state,city,dict(action='levy',scope='city',city=key,policy=p))
+            routine = delegated and p['service']<=row['policy']['service']
+            if not routine and not spare:
+                continue
+            taxation.order(game,state,city,dict(action='levy',scope='city',city=key,policy=p),routine=routine)
         used.add(city.owner)
 
 
