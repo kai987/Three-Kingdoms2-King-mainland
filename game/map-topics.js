@@ -3,11 +3,14 @@
 (function(root){
  const grain=root?.GameMapGrain??(typeof require==='function'?require('./map-grain.js'):null);
  const people=root?.GameMapPeople??(typeof require==='function'?require('./map-people.js'):null);
+ const commerce=root?.GameMapCommerce??(typeof require==='function'?require('./map-commerce.js'):null);
  const topics={
   realm:['疆域','領域','勢力一覽','勢力一覧','M4 21V3m0 2c5-5 10 5 16 0v10c-6 5-11-5-16 0'],
   army:['軍事','軍事','軍情','軍事情勢','M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5L12 2Zm0 5v10m-4-6h8'],
   grain:['糧運','糧運','糧食與運輸','食糧と輸送','M12 22V7m0 0Q8 4 12 1q4 3 0 6Zm0 6Q5 13 5 7q7 1 7 6Zm0 0q7 0 7-6-7 1-7 6Zm0 6q-7 0-7-5 7 0 7 5Zm0 0q7 0 7-5-7 0-7 5Z'],
   people:['人口','人口','城池人口','都市人口','M10 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8ZM2 21a8 7 0 0 1 16 0M17 5a3.5 3.5 0 0 1 0 7m1 3c2 0 4 2 4 5'],
+  trade:['商路','交易','貿易一覽','交易一覧','M3 7h17l-4-4m5 14H4l4 4M3 7l4 4m14 6-4-4'],
+  resources:['物產','物産','物產與礦產','物産・鉱産','M2 19 8 7l3 5 4-9 7 16ZM6 11l2 2 2-2m3-3 2 2 2-2'],
   disaster:['災情','災害','災情圖層','災害情報','M12 3 1.5 21h21L12 3Zm0 6v5m0 3v.5']
  };
  const keys=Object.keys(topics);
@@ -20,7 +23,7 @@
   return `<div id="map-topics" role="group" data-l10n-native="${language}" aria-label="${ja?'主題図':'專題地圖'}">
    ${keys.map(key=>`<button type="button" data-topic="${key}">${icon(topics[key][4])}<span>${text(key,ja)}</span></button>`).join('')}
    <button type="button" id="topic-index" aria-haspopup="dialog">${icon('M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11')}<span></span></button>
-   <div id="grain-key"></div><div id="people-key"></div>
+   <div id="grain-key"></div><div id="people-key"></div><div id="commerce-key"></div>
   </div><dialog id="map-topic-list" data-l10n-native="${language}" aria-labelledby="topic-title"></dialog>`;
  }
 
@@ -83,15 +86,23 @@
     if(id===requestId)trigger.disabled=false;
    }
   }
+  let economy=null,filters={trade:'buy',resources:'all'};
+  function applyCommerce(){
+   economy??=commerce.prepare(context);
+   projection=commerce.project(economy,topic,filters[topic],context.language==='ja');
+   commerce.paint(context,economy,projection,topic,filters[topic]);
+  }
   let topic='realm',context=null,installed=null,projection=null;
   function reset(){
    requestId++;reports?.reset();report=null;metric='active';filter='all';
    population=null;peopleSettings=peopleDefaults();
    grainReport=null;grainSettings=grainDefaults();
+   economy=null;filters={trade:'buy',resources:'all'};
    topic='realm';projection=null;context=null;installed=null;
   }
   function label(id,name){
    const value=projection?.values.get(id);
+   if(typeof value==='string')return `${name} ${value}`;
    if(topic==='people'&&value!==undefined)return `${name} ${people.display(value,peopleSettings.metric)}`;
    if(topic==='grain')return `${name} ${grain.display(value,grainSettings.metric)}`;
    return value===undefined?name:`${name} ${number(value)}`;
@@ -103,7 +114,7 @@
    const {stage,game,catalog,revision,language,active}=next;
    const bar=stage.querySelector('#map-topics');
    if(!bar){
-    grainReport=null;population=null;requestId++;installed=null;projection=null;context=null;report=null;reports?.reset();
+    economy=null;grainReport=null;population=null;requestId++;installed=null;projection=null;context=null;report=null;reports?.reset();
     return;
    }
    const mounted=installed!==bar;
@@ -115,6 +126,7 @@
     (previous!==active&&(!Array.isArray(active)||previous?.length!==active.length||
      active.some((site,i)=>site.id!==previous[i].id))));
    if(newMap)population=null;
+   if(newSnapshot||newMap) economy=null;
    const changed=mounted||newSnapshot||newMap||context.language!==language||context.topic!==topic;
    const redraw=next.redraw||context?.redraw;
    context={...next,redraw,topic};
@@ -154,7 +166,8 @@
     if(!population.owners.has(peopleSettings.scope))peopleSettings.scope='';
     people.paint(context,population,peopleSettings);
    }
-   projection=project(topic,context,grainReport,grainSettings.metric,population,peopleSettings);
+   if(topic==='trade'||topic==='resources')applyCommerce();
+   else projection=project(topic,context,grainReport,grainSettings.metric,population,peopleSettings);
    stage.dataset.topic=topic;
    if(topic==='realm')next.realms?.paint(next);
    for(const b of bar.querySelectorAll('[data-topic]')){
@@ -206,12 +219,21 @@
     modal.querySelector(selector).focus({preventScroll:true});
     modal.scrollTop=0;
    }
-   modal.onchange=topic==='people'?e=>{
+   const commerceList=()=>commerce.list(context,economy,projection,topic,filters[topic],city,t);
+   modal.onchange=topic==='trade'||topic==='resources'?e=>{
+    if(e.target.id!=='commerce-filter')return;
+    filters[topic]=e.target.value;
+    applyCommerce();
+    context.redraw?.();
+    modal.querySelector('.commerce-body').outerHTML=commerceList();
+    modal.querySelector('#commerce-filter').focus({preventScroll:true});
+    modal.scrollTop=0;
+   }:topic==='people'?e=>{
     if(e.target.id==='people-owner')updatePeople('scope',e.target.value,'#people-owner');
    }:topic==='grain'?e=>{
     if(e.target.id==='grain-owner')updateGrain('scope',e.target.value,'#grain-owner');
    }:null;
-   const contents=topic==='grain'?grainList():topic==='realm'?realms.list(context,city,t):
+   const contents=topic==='trade'||topic==='resources'?commerceList():topic==='grain'?grainList():topic==='realm'?realms.list(context,city,t):
     topic==='army'?military.list(context,report,metric,filter,city,t):peopleList();
    modal.innerHTML=`<header><h2 id="topic-title">${text(topic,ja,true)}</h2><button type="button" autofocus data-dismiss>${close}</button></header>${contents}`;
    modal.onclick=e=>{

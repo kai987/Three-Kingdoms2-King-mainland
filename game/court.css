@@ -965,6 +965,15 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
  body #stage #map-topics button{font-size:clamp(16px,1.36vw,28px)}
 }
 
+/* The floating rail is capped at 730px even on wide screens. */
+body[data-map-screen] #stage #map-topics button{font-size:clamp(13px,2.4vw,18px)}
+body #stage #map-topics #topic-index svg{display:none}
+body #stage #map-topics #topic-index{font-size:clamp(12px,1.3vw,16px)}
+@container (max-width:632px){
+ body #stage #map-topics #topic-index{font-size:12px;padding-inline:1px}
+ body[data-map-screen] #stage #map-topics button:not(#topic-index){font-size:13px}
+}
+
 /* Leave the two army action rows above the sticky turn button at laptop heights. */
 @media(min-width:1001px){
  @container (height < 780px){
@@ -1375,7 +1384,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
    & #stage #map-topics{
     anchor-name:--topic-rail;min-height:min(4.43vw,8vh,90px);
     margin-inline:3% calc(var(--turn-width) + 5%);
-    grid-template-columns:repeat(5,minmax(0,1fr)) minmax(130px,1.7fr);
+    grid-template-columns:repeat(7,minmax(0,1fr)) minmax(130px,1.7fr);
     & button{font-size:min(1.67vw,3.15vh,34px);letter-spacing:.05em}
     & #topic-index{font-size:min(1.25vw,2.5vh)}
     & button svg{display:none}
@@ -1397,10 +1406,10 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  }
 }
 
-/* The same wash must cover the overview and the detail tiles. Only the
-   opening map needs stronger territory colours for picking a faction. */
+/* Use one wash for the chooser and campaign at every tile resolution.
+   The chooser adds a selection outline separately. */
 #stage #world-map:not([data-districts]) #realm-areas{
- & .realm-tints{opacity:.14;filter:none;mix-blend-mode:color}
+ & .realm-tints{opacity:.46;filter:saturate(.82);mix-blend-mode:color}
  & [data-faction=wei]{fill:#203f68}
  & [data-faction=wu]{fill:#9f4128}
  & [data-faction=shu]{fill:#416728}
@@ -1412,7 +1421,6 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  & .province-borders{stroke:#ffdf94;stroke-width:.85;opacity:.74}
 }
 #stage:has(#district-layer) #world-map:not([data-districts]) #realm-areas .realm-tints{
- opacity:.46;filter:saturate(.82);
  & :is([data-territory],.realm-bank){stroke:#ffdd9a;stroke-opacity:.55}
  & :is(.selected-realm,.selected-realm+.realm-bank){filter:none;stroke:#ffe199;stroke-opacity:.9;stroke-width:1.15}
 }

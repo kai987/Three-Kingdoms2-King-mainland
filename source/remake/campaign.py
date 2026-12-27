@@ -240,6 +240,7 @@ class Catalog:
         self.map_cities = {c['id']: c for c in self.data['cities']}
         self.links = {frozenset(e) for e in self.data['links']}
         self.__dict__.pop('farm_border_routes', None)
+        self.__dict__.pop('local_products', None)
         self.granary_neighbors = {}
         for source, target in self.data['links']:
             self.granary_neighbors.setdefault(source, set()).add(target)
@@ -251,6 +252,19 @@ class Catalog:
         expected_people = self.data['officer_count']
         integer(expected_people, 1, self.rules.runtime_capacity, 'catalog officer count')
         assert len(self.definitions) == expected_people and len(self.map_cities) == expected
+
+    @cached_property
+    def local_products(self):
+        # Public geographic traits only. Reindexing a world invalidates the
+        # catalog. Availability, orders and inventories stay in the live view.
+        from . import industry, strategy_economy
+        result = {}
+        for key in self.map_cities:
+            rank, materials, crafts, shipwright = industry.region(key)
+            result[key] = dict(product=strategy_economy.product(key), raw=list(materials),
+                               crafts=list(crafts), horses=rank, oxen=key in agriculture.OX_DISTRICTS,
+                               shipwright=shipwright, pony=key in industry.PONY)
+        return result
 
     @cached_property
     def farm_border_routes(self):
@@ -634,6 +648,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 **({'observer_winner': observer.winner(state)} if state and state.player == observer.SEAT else {}),
                                 'scheduled_factions':[self.catalog.factions[r['faction']] for r in dated_events.foundings(self.catalog)],
                                 'cities': list(self.catalog.map_cities.values()),
+                                'local_products': self.catalog.local_products,
                                 'active_cities': self.catalog.active_city_ids(
                                     state.year if state else self.catalog.data['start_year'],
                                     state.month if state else self.catalog.data['start_month']),

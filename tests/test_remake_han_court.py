@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
-from remake import han_court as court, history_arc, logistics, succession, succession_depositions
+from remake import dated_events, han_court as court, history_arc, logistics, succession, succession_depositions
 from remake.campaign import Campaign, Catalog
 from remake.session import CampaignSession
 
@@ -35,6 +35,9 @@ class HanCourt(unittest.TestCase):
             self.assertEqual(troops, {**old_troops, court.LING: 0})
             row = next(f for f in session._scenario_previews()[0]['factions'] if f['id'] == 'han')
             self.assertEqual((row['captain'], row['ruler_person_id']), ('刘宏', court.LING))
+            self.assertEqual(row['name'], '漢')
+            self.assertEqual(game.faction_name(game.state, 'han'), '漢')
+            self.assertEqual(legacy.factions['han']['name'], '何进')
             home = game.state.cities['henan']
             self.assertIn(catalog.ids[court.HE_JIN], home.roster.officer_ids)
             self.assertNotIn(catalog.ids[court.LING], logistics._eligible(game, game.state, home))
@@ -94,6 +97,9 @@ class HanCourt(unittest.TestCase):
                         succession_depositions.process(game, state)
                         self.assertEqual(leader['han'], ids[expected])
                         self.assertEqual(state.officers[leader['han']].loyalty, 100)
+                        row = next(r for r in dated_events.visible_factions(game.catalog, state) if r['id'] == 'han')
+                        self.assertEqual((row['name'], row['display_name'], row['captain'], row['ruler_person_id']),
+                                         ('漢', '漢', game.catalog.by_id[ids[expected]]['name'], expected))
                         self.assertEqual(create.call_count, calls)
                         self.assertEqual(home.roster.officer_ids.count(leader['han']), 1)
                     if month == 8:
@@ -137,6 +143,7 @@ class HanCourt(unittest.TestCase):
         self.assertNotIn(ids[court.XIAN], state.officers)
         state.extension['pending_succession'].clear()
         leader['han'] = ids[court.HE_JIN]
+        self.assertEqual(game.faction_name(state, 'han'), '漢')
         court.process(game, state)
         self.assertNotIn(ids[court.XIAN], state.officers)
 

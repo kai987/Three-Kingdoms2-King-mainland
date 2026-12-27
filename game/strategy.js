@@ -820,7 +820,7 @@
    if(fresh())host.textContent=t('軍情讀取失敗，請重試。','軍情の取得に失敗しました。')+' '+error.message;
   }
  }
- const api={fronts,open,panels};
+ const api={fronts,open,panels,goods,items};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

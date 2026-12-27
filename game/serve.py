@@ -1152,6 +1152,7 @@ def main():
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),
               '/map-military.js': ('map-military.js', 'text/javascript; charset=utf-8'),
               '/map-grain.js': ('map-grain.js', 'text/javascript; charset=utf-8'),
+              '/map-commerce.js': ('map-commerce.js', 'text/javascript; charset=utf-8'),
               '/map-people.js': ('map-people.js', 'text/javascript; charset=utf-8'),
               '/map-topics.js': ('map-topics.js', 'text/javascript; charset=utf-8'),
               '/map-disasters.js': ('map-disasters.js', 'text/javascript; charset=utf-8'),

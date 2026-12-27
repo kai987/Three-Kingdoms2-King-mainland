@@ -14,6 +14,29 @@ from remake.errors import GameError
 from remake.session import CampaignSession
 
 
+class ProductAtlas(unittest.TestCase):
+    def test_static_traits_once_per_catalog_and_world(self):
+        session=CampaignSession([ROOT/'game/data/campaigns/184-02.json'],record_journal=False)
+        base=session.game.catalog
+        with patch.object(ind,'region',wraps=ind.region) as lookup:
+            core=base.local_products
+            self.assertIs(base.local_products, core)
+            self.assertEqual(lookup.call_count,len(base.map_cities))
+            self.assertNotIn('zhouhu',core)
+            world=session.world_catalog(base)
+            full=world.local_products
+            self.assertIs(world.local_products,full)
+            self.assertEqual(lookup.call_count,len(core)+len(full))
+            self.assertTrue(full['zhouhu']['oxen'])
+            self.assertTrue(full['jiaozhi']['pony'])
+            self.assertIn('salt',full['shujun']['raw'])
+            self.assertEqual(full['wuwei']['horses'],3)
+            self.assertEqual(full['henan']['product'],'tools')
+            self.assertIn('iron',full['henan']['raw'])
+            self.assertTrue(full['wujun']['shipwright'])
+            self.assertEqual(core['henan'],full['henan'])
+
+
 class Industry(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
