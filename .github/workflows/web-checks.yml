@@ -691,6 +691,13 @@ jobs:
           BROWSER_PROJECT: ${{ matrix.project }}
           BROWSER_SHARD: ${{ matrix.shard }}
         run: |
+          # Each fixture and save verifier still starts a fresh interpreter.
+          # Share only hash-checked bytecode inside this full-suite job.
+          if [[ "${{ needs.scope.outputs.mode }}" == full ]]; then
+            PYTHONPYCACHEPREFIX="$(mktemp -d "$RUNNER_TEMP/fixture-pyc.XXXXXXXX")"
+            export PYTHONPYCACHEPREFIX
+            python -m compileall -q --invalidation-mode checked-hash source/remake
+          fi
           node tools/browser-tests/scope.cjs --plan "$TK2_TEST_PLAN"
           node tools/browser-tests/verify-shards.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"
           node tools/browser-tests/run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"
@@ -715,8 +722,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   resupply-ui:
-    needs: scope
-    if: needs.scope.outputs.resupply == 'true' && needs.scope.outputs.reuse != 'true'
+    # Leave a runner for the last browser shard during the initial fan-out.
+    # A skipped or failed replay must not suppress an independently required test.
+    needs: [scope, wasm-parity]
+    if: >-
+      always() && !cancelled() && needs.scope.result == 'success' &&
+      needs.scope.outputs.resupply == 'true' && needs.scope.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

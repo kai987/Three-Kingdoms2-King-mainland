@@ -199,6 +199,24 @@ class CampaignCiShardTests(unittest.TestCase):
                 self.assertEqual(sorted(report['module_ms']), report['files'])
                 self.assertEqual(sorted(f for w in report['workers'] for f in w['files']), report['files'])
 
+    def test_full_shard_assigns_whole_modules_and_tracks_actual_workers(self):
+        files = [ROOT / 'tests' / f'test_remake_stub_{i}.py' for i in range(4)]
+        times = dict(zip(files, (2, 15, 10, 10)))
+        ordered = runner.module_order(list(reversed(files)), times)
+        self.assertEqual(ordered, [files[1], files[2], files[3], files[0]])
+        keys = [path.relative_to(ROOT).as_posix() for path in ordered]
+        reports = [(pid, dict(cases=index+1, passed=index != 2, module_ms={key: 12}))
+                   for index, (pid, key) in enumerate(zip([8, 7, 7, 7], keys))]
+        result = runner.combine_modules(ordered, reports)
+        self.assertFalse(result['passed'])
+        self.assertEqual(result['workers'], [
+            dict(files=keys[:1], cases=1, passed=True),
+            dict(files=keys[1:], cases=9, passed=False)])
+        for bad in (reports[:-1], reports + reports[:1], reports[:3] + reports[:1],
+                    list(reversed(reports)), [(1, r) for _, r in reports]):
+            with self.assertRaises(ValueError):
+                runner.combine_modules(ordered, bad)
+
     def test_loader_retains_standard_module_hooks_and_source_imports(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(sys, 'path', sys.path[:]):
             root = Path(directory)
