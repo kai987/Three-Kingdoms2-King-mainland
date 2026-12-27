@@ -253,7 +253,7 @@ class CampaignSession:
                 if menu and tax_index:
                     q = taxation.preview(self.game,state,city,tax_index,development[key],menu,factors,
                                          upkeep[key],result['catalog']['city_labor'].get(key,{}))
-                    withheld = q['rebate']
+                    withheld = q['rebate']+q.get('outside',0)
                     movement = q['loan']-q['paid']
                 harvest = dict(income[key],grain=menu['grain']-withheld) if menu else income[key]
                 bonus = domestic.earned_grain(state, key, harvest) if city.owner != 'neutral' else 0

@@ -1,0 +1,11 @@
+{
+  "base":"4cda66c5c2e9d8eeb12fe605367667f164d94891",
+  "rules":"docs/verification/map-567/rules.json",
+  "options":{"seed":18402,"faction":"observer","agriculture":5,"industry":8,"cattle_freight":true,"terrain_march":true,"farmland":true,"food":3,"city_revenue":1,"full_world":true,"disaster_cost_version":1},
+  "arms":[2,5],
+  "scenarios":30,
+  "turns":180,
+  "thresholds":{"unpaired":0,"negative":0,"duplicate":0,"worldPct":5,"realmPct":15,"oneSided":0,"shortagePoints":2,"arrearsPoints":2,"smallLossPoints":2},
+  "comparison":"Full-world observer. Each turn compare gold, grain and population per world and realm against stage 14 (denominator at least one), realm presence, small realms (one or two opening cities), winter hunger, officer arrears and debt. Also archive natural endings and errors. 180 ten-day turns = 5 years.",
+  "stop":"Keep all planned samples even if economic thresholds fail. Stop an individual run at game end or integrity failure. Repair shared runtime errors in both arms then retry. No default enablement or deployment."
+}

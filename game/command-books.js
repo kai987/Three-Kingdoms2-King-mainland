@@ -22,6 +22,7 @@
   return source?.schema===SCHEMA&&source.allocation_batch==='confirm-v1'&&source.costs?.allocate===1&&source.costs.allocation_close===0&&(!view?.game||!!row(view));
  }
  function cost(view,kind,options={}){
+  if(kind==='strategy'&&options.action==='edict'&&options.adopt===false)return 0;
   if(kind==='strategy'&&options.action==='industry'&&(
     ['enable','policy','auto','appoint','recall','extend','pause_site','resume_site','food_method'].includes(options.op)||
     options.op==='ship'&&['return','store','scrap','seal','tactics'].includes(options.task)))return 0;

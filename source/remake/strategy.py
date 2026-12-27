@@ -141,7 +141,7 @@ def execute(game, state, data):
     if data.get('action') in ('family_enable','marry'):
         from . import households
         return households.order(game,state,home,data)
-    if data.get('action') in ('levy','accept_tax_debt'):
+    if data.get('action') in ('levy','accept_tax_debt','repair_district','cancel_repair','census','edict'):
         from . import taxation
         return taxation.order(game,state,home,data)
     if data.get('action') == 'specialists':

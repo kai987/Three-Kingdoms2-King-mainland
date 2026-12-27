@@ -462,9 +462,16 @@ def tick(game,state,council,routes):
     # second shift of the same residents before the next ten-day boundary.
     batch = workforce.index(state, p)
     labor = {}
+    service = state.extension.get('taxation',{}).get('stage',0)>=3
+    if service:
+        from . import taxation, tax_service
     for k,r in p['towns'].items():
         c = state.cities[k]
-        if batch and (r['works'] or k in batch.hosts):
+        account = taxation.register(state,c) if service else None
+        if account:
+            account['shift'] = {}
+        if batch and (r['works'] or k in batch.hosts or
+                      (account and (account['project'] or k in batch.field or account['unpaid']))):
             labor[k] = workforce.allocate(state, p, k, batch)
         if c.owner!='neutral':
             for i,w in enumerate(list(r['works'])):
@@ -489,6 +496,11 @@ def tick(game,state,council,routes):
     if batch:
         if state.day == 21:
             mining.extract(state, p, labor)
+        if service:
+            for key,crew in labor.items():
+                city = state.cities[key]
+                if city.owner!='neutral':
+                    tax_service.shift(state,city,state.extension['taxation']['cities'][key],crew)
         mining.progress(state, p, labor)
     merchandise.advance(game,state,p)
 

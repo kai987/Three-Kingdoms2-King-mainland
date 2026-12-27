@@ -43,8 +43,13 @@
   if(kind==='strategy'&&payload.action==='levy'){
    const p=payload.policy,area={city:['本城','この都市'],district:['所屬軍團','所属軍団'],realm:['全勢力領地','全領地']}[payload.scope];
    action=choose(locale,...area)+' · '+choose(locale,'田租 ','田租 ')+p.land+'% · '+choose(locale,'戶調 ','戸調 ')+p.household+'%'+
+    (p.service!=null?choose(locale,' · 役額 ',' · 徭役枠 ')+p.service+'%':'')+
     (p.cloth?choose(locale,' · 納帛上限 ',' · 絹納上限 ')+p.cloth:'')+(p.relief?choose(locale,' · 遇災蠲免',' · 災害減免'):'');
   }
+  if(kind==='strategy'&&payload.action==='repair_district')action=choose(locale,'城邑修繕 · 三旬 ','普請・3旬 ')+payload.workers+choose(locale,' 人',' 人');
+  if(kind==='strategy'&&payload.action==='cancel_repair')action=choose(locale,'撤銷修繕，已付工資不退','普請中止・支払済みの賃金は返金なし');
+  if(kind==='strategy'&&payload.action==='census')action=choose(locale,'清查戶籍 · 20 金','戸籍調査・20金');
+  if(kind==='strategy'&&payload.action==='edict')action=payload.adopt?choose(locale,'施行賦役政令','賦役令の採用'):choose(locale,'不採用','見送り');
   if(kind==='strategy'&&payload.action==='accept_tax_debt')action=choose(locale,'承接欠民糧','借糧を引き受ける');
   if(kind==='strategy'&&payload.action==='industry'){
    const q=payload.bid;

@@ -314,6 +314,8 @@ def synchronize(game, state, *, foundings=()):
         if taxes is not None and (key not in taxes or taxes[key]['owner'] != city.owner):
             from . import taxation
             taxation.register(state,city)
+        if taxes is not None and 'hidden' in taxes[key]:
+            taxes[key]['hidden'] = min(row['population'],taxes[key]['hidden'])
         if state.extension.get('farmland') and 'cropland' not in row:
             farmland.initialize(game,key,row)
         if row['owner'] != city.owner:

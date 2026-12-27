@@ -1334,6 +1334,9 @@ def run(campaign, state, payload):
     if council.get('industry',{}).get('stage',0)>=7:
         from . import industry_ai
         industry_ai.plan(campaign,state,council)
+    if x.get('taxation',{}).get('stage')==5:
+        from . import tax_service
+        tax_service.plan(campaign,state)
     if 'domestic' in x:
         from . import transport_infrastructure
         from .domestic import finish_faction_turn

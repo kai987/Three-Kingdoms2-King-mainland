@@ -1320,6 +1320,12 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             monthly_losses = self._monthly_calendar(state, harvest)
         else:
             city_economy.settle_turn_grain(self, state)
+        stage = state.extension.get('taxation',{}).get('stage',0)
+        if stage>=3:
+            from . import tax_service
+            tax_service.close_turn(state,month_changed)
+            if month_changed and stage==5:
+                tax_service.events(self,state)
         state.turn += 1
         if 'altitude' in state.extension.get('travel',{}):
             from .plateau_march import recover

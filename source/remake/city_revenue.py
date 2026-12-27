@@ -57,6 +57,9 @@ def delivered(state, order, cash, freight):
     if state.cities[source].owner != order['seller']:
         return
     current = register(state,source)['current']
+    if order.get('cargo') and state.extension.get('taxation',{}).get('stage')==5:
+        from . import tax_service
+        tax_service.proceeds(state,state.cities[source],order['cargo'][0]['good'],cash)
     current['exports'] += cash
     current['contracts'] += 1
     # Local handling services follow paid freight, not the gross value of
@@ -128,6 +131,8 @@ def sell(state, city, good):
     row['current']['local'] += prices[good]
     row['current']['batches'] += 1
     city.gold += prices[good]
+    from . import tax_service
+    tax_service.proceeds(state,city,good,prices[good])
     return prices[good]
 
 

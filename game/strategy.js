@@ -538,7 +538,7 @@
   miners:['礦工','鉱夫'],salt:['鹽工','製塩工'],builders:['開礦工役','開発工'],
   sailors:['水軍','水軍'],porters:['運輸民夫','輸送夫'],drovers:['趕牛人','牛追い'],carriers:['商隊','商隊'],
   farmers:['民屯','民屯'],irrigation:['水利','治水'],smelters:['冶工','製錬工'],artisans:['工匠','職人'],shipwrights:['船工','船大工'],
-  weavers:['織戶','織工'],fishers:['漁戶','漁民'],herders:['牧戶','牧畜'],curers:['加工戶','加工'],standby:['待工','待機']
+  civic:['城役','普請'],weavers:['織戶','織工'],fishers:['漁戶','漁民'],herders:['牧戶','牧畜'],curers:['加工戶','加工'],standby:['待工','待機']
  };
  const laborNumber=n=>n.toLocaleString('en-US');
  function laborText(r,t){
@@ -608,10 +608,46 @@
     '<p data-recipe></p>'+button('research',t('研製 · 80 金','研究・80金'))+button('craft',t('開工','製造'))+
     (v.plans.iron?.coal?'<div data-coal hidden><p data-coal-price></p>'+button('coal_iron',t('石炭冶鐵','石炭で製鉄'))+'</div>':'')+'</fieldset>';
  }
+ function serviceLedger(t,row,q,labor,stage){
+  if(stage<3)return '';
+  const s=row.shift,h=row.history,last=h[h.length-1],registered=labor.population-(row.hidden||0);
+  const per=(n,r)=>r?Math.floor(n*1000/r):'—';
+  const edicts={
+   hebei:['河北蠲租 · 今年免田租','河北減免・年内の田租を免除'],
+   quota:['河北租調定額 · 免加徵，役限 2%','河北租調・増徴を止め役は2%まで'],
+   survey:['臨湘核田簿 · 遇災自動蠲免','臨湘検地・災害時の減免を有効化'],
+   salt:['蜀中鹽錦 · 改雇工，鹽錦實售優先抵工資','蜀の塩と錦・雇用に切替、売上を賃金に充当'],
+   reform:['罷屯田官 · 免加徵，役限 2%','屯田官廃止・増徴を止め役は2%まで']
+  };
+  const labels={adopted:['已施行','採用済み'],declined:['不採用','見送り'],expired:['已過期','期間終了']};
+  const choices=Object.entries(row.edicts||{}).map(([id,status])=>'<p>'+t(...edicts[id])+' '+
+   (status==='open'?button('adopt_'+id,t('施行 · 一令','採用・命令書1枚'))+button('decline_'+id,t('不採用','見送り')):t(...labels[status]))+'</p>').join('');
+  const record=h.map(r=>'<tr><th>'+Math.floor((r.month-1)/12)+' · '+(1+(r.month-1)%12)+'</th><td>'+per(r.due,r.listed)+
+   '</td><td>'+per(r.days,r.listed)+(r.heavy?' ⚠':'')+'</td><td>'+r.hungry+'</td><td>'+r.lost+' / '+r.penalty+'</td></tr>').join('');
+  const roll=stage>=4?'<p>'+t('在籍 ','在籍 ')+registered+t(' · 失籍 ',' · 離脱 ')+row.hidden+
+   t(' · 上月復籍 ',' · 前月の復籍 ')+row.restored+
+   (row.census?t(' · 清查中',' · 調査中'):row.hidden?button('census',t('清戶 · 20 金一令','戸籍調査・20金と命令書1枚')):'')+'</p>'+
+   (row.hidden?'<p class="small">'+t('清戶須人事官或民政官及另一名在城文吏。下月復籍，人口不變。','人事官か民政官と別の在城文吏が必要です。翌月復籍し、人口は変わりません。')+'</p>':''):'';
+  const project=row.project;
+  return '<fieldset data-service><legend>'+t('戶籍與役簿','戸籍と徭役')+'</legend>'+choices+roll+
+   '<p>'+t('民廩可供民食約 ','民間備蓄は約 ')+(q.mouths?Math.floor(row.reserve*3/q.mouths):'—')+t(' 旬 · 本月役日 ',' 旬分・今月の役日 ')+row.days+t(' · 每千人 ',' · 千人当たり ')+per(row.days,registered)+
+   t(' · 每千人戶調 ',' · 千人当たりの戸調 ')+per(q.due,registered)+' 金</p>'+
+   (s.turn?'<p>'+t('上旬運輸 ','前旬の輸送 ')+s.transport+t(' · 工程 ',' · 工事 ')+s.works+
+   t(' · 徵發 ',' · 徴発 ')+s.days/10+' / '+s.limit+t(' · 雇工 ',' · 雇用 ')+s.hired+t(' · 缺額 ',' · 不足 ')+s.short+
+   t(' · 實付 ',' · 支払 ')+s.wages+t(' 金 · 欠薪 ',' 金 · 未払 ')+row.unpaid+' 金</p>':'')+
+   (row.edicts?.salt==='adopted'?'<p>'+t('鹽錦售金未抵／已抵工資 ','塩と錦の売上残／賃金充当済み ')+row.sales+' / '+row.grant+'</p>':'')+
+   (record?'<table class="food-flow"><thead><tr><th>'+t('年月','年月')+'</th><th>'+t('調／千人','調／千人')+
+    '</th><th>'+t('役日／千人','役日／千人')+'</th><th>'+t('缺糧旬','欠糧旬')+'</th><th>'+t('失籍／減治','離脱／統治減')+'</th></tr></thead><tbody>'+record+'</tbody></table>':'')+
+   (last?.heavy?'<p>'+t('重役警報 · 每千人逾 1,200 役日，宜改雇工。','重役警告・千人当たり1,200役日超。雇用を推奨。')+'</p>':'')+
+   (project.left?'<p>'+t('修繕 ','普請 ')+project.workers+t(' 人 · 尚需 ',' 人 · 残り ')+project.left+t(' 旬',' 旬')+button('cancel_repair',t('停工撤役 · 一令','工事中止・命令書1枚'))+'</p>':
+    field(t('城邑修繕 · 三旬','都市の普請・3旬'),select('workers',[200,600,1200].map((n,i)=>[n,n+t(' 人 · 統治度 +',' 人・統治度 +')+(i+1)]),200))+
+    '<p data-crew class="small"></p>'+button('repair_district',t('開工 · 一令','着工・命令書1枚')))+
+   '<p class="small">'+t('先留官俸。雇工每旬每 50 人 1 金，不足一隊進一。缺人或缺金則延工，已出發的運夫記欠薪。','俸給を先に確保。雇用は毎旬50人ごとに1金、端数切上げ。人手や資金不足で工事は延期、輸送中の未払賃金は繰越。')+'</p></fieldset>';
+ }
  panels.taxation={
   title:['賦役','賦役'],
   render({game,catalog,id,t,city,faction}){
-   const pool=game.extension.taxation,row=pool.cities[id],p=row.policy,extra=pool.stage===2;
+   const pool=game.extension.taxation,row=pool.cities[id],p=row.policy,extra=pool.stage>=2;
    const labor=catalog.city_labor[id],farm=catalog.city_agriculture[id];
    const q=catalog.city_development.cities[id].assessment,d=row.debt,last=row.last;
    const district=Object.values(game.extension.strategy_council.districts||{}).find(v=>v.members.includes(id));
@@ -635,16 +671,19 @@
     line(t('田租／戶調','田租／戸調'),x=>x.land+'% / '+x.household+'%')+
     line(t('民食／屯田官得','民食／屯田官収'),x=>x.mouths+' / '+x.estate)+
     line(t('入倉基準','入庫基準'),x=>x.base)+line(t('可調田租','調整対象'),x=>x.quota)+line(t('減免留民','減免分'),x=>x.rebate)+
+    (pool.stage>=4?line(t('失籍未徵','離脱分の不徴収'),x=>x.outside):'')+
     (extra?line(t('借入／償還','借入／返済'),x=>x.loan+' / '+x.paid):'')+
     line(t('官倉淨入','入庫差引'),x=>x.accepted-x.paid)+line(t('戶調常額','戸調基準'),x=>x.house)+
     line(t('應調／市稅','戸調／市税'),x=>x.due+' / '+x.tax)+line(t('合計實收','受取合計'),money)+'</tbody></table>'+
     '<p class="small">'+t('按已發布政令及當前收成試算。扣除民食與屯田官得後，僅調整實耕定額。','発布済みの令と現状の収穫で試算。民の食糧と屯田の官収分を除き、実耕分だけを調整します。')+'</p>'+
     '<fieldset data-levy><legend>'+t('下月政令','来月の政令')+'</legend>'+field(t('範圍','範囲'),select('scope',scopes,'city'))+
     rate('land',t('田租','田租'),extra)+rate('household',t('戶調','戸調'),true)+
+    (pool.stage>=3?field(t('每旬役額','毎旬の徭役枠'),select('service',[[0,t('全雇工','全員雇用')],[2,'2%'],[5,'5%'],[8,t('前線 8%','前線 8%')]],p.service)):'')+
     (extra?field(t('以帛抵金','絹で代納'),select('cloth',[[0,t('不折納','なし')],[1,t('至多一批','最大1組')],[2,t('至多兩批','最大2組')]],p.cloth))+
      field(t('遇災蠲免','災害減免'),select('relief',[[0,t('關','なし')],[1,t('自動','自動')]],Number(p.relief))):'')+
     '<output class="small" aria-live="polite"></output>'+button('levy',t('發布政令 · 一令','発布・命令書1枚'))+'</fieldset>'+
-    '<p class="small">'+t('每三個月只能上調一次，每次一檔。戰時限無欠糧的前線，最長三個月。','引き上げは3か月に1度、1段階まで。戦時の増徴は借糧のない前線で最長3か月。')+
+    serviceLedger(t,row,q,labor,pool.stage)+
+    '<p class="small">'+t('田租與戶調每三個月只能上調一次，每次一檔。戰時限無欠糧的前線，最長三個月。','引き上げは3か月に1度、1段階まで。戦時の増徴は借糧のない前線で最長3か月。')+
     (row.war?t('　戰時剩餘 ','　戦時残り ')+row.war+t(' 月','か月'):'')+'</p>'+
     (extra?'<p class="small">'+t('戰時田租超額向民廩借，至多借半，次月起分三月還。災情二級輕租，三級免租減調。產帛地每批需織戶 50 人、抵 30 金。','戦時の田租超過分は民間備蓄の半分まで借り、翌月から3か月で返済。災害2で軽減、3で田租免除・戸調軽減。絹産地では織工50人で1組、30金を代納。')+'</p>':'');
   },
@@ -664,7 +703,9 @@
      const {assessment:q,levy_choices:choices}=catalog.city_development.cities[k];
      if(Object.keys(p).some(field=>old[field]!==p[field])){
       changes++;
-      if(Math.max(p.land,p.household)===125&&(!q.front||row.debt.principal))
+      if(p.service>old.service&&(row.history.at(-1)?.heavy||(p.service===8&&(!q.front||row.debt.principal))))
+       return block(city(k)+t(' · 重役後不得增役，8% 限無欠糧前線',' · 重役後の増役は禁止、8%は借糧のない前線限定'));
+      if(Math.max(p.land,p.household)===125&&(!q.front||row.debt.principal||row.history?.at(-1)?.heavy))
        return block(city(k)+t(' · 僅無欠糧的前線可加徵',' · 借糧のない前線だけが増徴できます'));
       for(const name of ['land','household']){
        const up=steps.indexOf(p[name])-steps.indexOf(old[name]);
@@ -687,12 +728,26 @@
    }
    form.onchange=update;
    update();
+   const size=host.querySelector('[name=workers]'),preview=host.querySelector('[data-crew]');
+   if(size&&preview){
+    size.onchange=()=>{
+     const row=pool.cities[id],n=Number(size.value),labor=catalog.city_labor[id];
+     const cap=(row.policy.relief&&row.last.level>=3)?0:Math.floor((labor.population-(row.hidden||0))*row.policy.service/100);
+     const crew=Math.min(n,Math.max(0,cap-['carriers','drovers','porters'].reduce((v,k)=>v+(labor.jobs[k]||0),0)));
+     preview.textContent=t('按現令每旬徵發 ','現行令で毎旬徴発 ')+crew+t(' · 雇工 ',' · 雇用 ')+(n-crew)+
+      t(' · 單項工資約 ',' · 賃金の目安 ')+Math.ceil((n-crew)/50)+' 金'+(labor.free<n?t(' · 人力不足',' · 人員不足'):'');
+     host.querySelector('[data-order=repair_district]').disabled=labor.free<n;
+    };
+    size.onchange();
+   }
   },
   order({game},key,host){
-   if(key==='accept_tax_debt')return {action:key};
-   const extra=game.extension.taxation.stage===2;
+   if(key==='accept_tax_debt'||key==='census'||key==='cancel_repair')return {action:key};
+   if(key==='repair_district')return {action:key,workers:+input(host,'workers')};
+   if(/^(adopt|decline)_/.test(key))return {action:'edict',event:key.split('_')[1],adopt:key.startsWith('adopt_')};
+   const stage=game.extension.taxation.stage,extra=stage>=2;
    return {action:key,scope:input(host,'scope'),policy:{land:+input(host,'land'),household:+input(host,'household'),
-    cloth:extra?+input(host,'cloth'):0,relief:extra&&input(host,'relief')==='1'}};
+    ...(stage>=3?{service:+input(host,'service')}:{}),cloth:extra?+input(host,'cloth'):0,relief:extra&&input(host,'relief')==='1'}};
   }
  };
  panels.revenue={

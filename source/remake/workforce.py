@@ -103,6 +103,9 @@ def allocate(state, p, key, batch):
             assign(role,need,deployed=True)
     if 'taxation' in state.extension:
         from . import taxation
+        row = state.extension['taxation']['cities'][key]
+        if row.get('project') and row['owner']==state.cities[key].owner:
+            assign('civic',row['project']['workers'])
         needed = taxation.weave_jobs(state,key,capacity)
         if needed:
             assign('weavers',needed)

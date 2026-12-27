@@ -44,7 +44,7 @@ class TaxStages(unittest.TestCase):
         return self.command('strategy', dict(action='levy',city=key,scope=scope,policy=dict(tax.NORMAL,**p)))
 
     def test_gate_legacy_stage_and_forged_inputs(self):
-        for value in (True, 0, 3, '1'):
+        for value in (True, 0, 6, '1'):
             with self.assertRaises(GameError):
                 self.command('new',dict(self.opts,taxation=value))
         with self.assertRaises(GameError):
