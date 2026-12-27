@@ -1417,7 +1417,7 @@ class HistoricalCampaignTests(unittest.TestCase):
         moved, lost, loot = (event['details'][field] for field in ('moved', 'lost', 'loot'))
         old_treasury = legacy.state.extension['treasury']
         treasure_before = old_treasury['cities']['jingzhao']['treasure']
-        self.assertEqual(loot, dict(gold=50_000, grain=1_000_000, treasure=99 - treasure_before))
+        self.assertEqual(loot, dict(gold=50_000, grain=1_000_000, treasure=min(99, 100 - treasure_before)))
         for field in ('gold', 'grain', 'population', 'reserves'):
             source_before, target_before = (stocks['before'][city][field] for city in event['city_ids'])
             source_after, target_after = (stocks['after'][city][field] for city in event['city_ids'])
@@ -1513,7 +1513,11 @@ class HistoricalCampaignTests(unittest.TestCase):
         # Fire must not improve a city already worse off than the dated aftermath.
         development['henan'].update(land=9, industry=7, governance=5)
         state.extension['facilities']['cities']['henan']['preparedness'] = 3
-        development['jingzhao']['population'] = 1_999_700
+        # Keep 200 places free at the serialization limit. The former
+        # two-million population ceiling no longer constrains relocation.
+        max_population = city_development.LIMITS['population']
+        self.assertTrue(city_development.valid_population(2_011_200))
+        development['jingzhao']['population'] = max_population - 200
         destination_before = development['jingzhao'].copy()
         target_town_before = state.extension['facilities']['cities']['jingzhao'].copy()
         treasures.debit(state, destination.id, treasures.count(state, destination.id), reason='spent')
@@ -1534,7 +1538,7 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertEqual(event['details']['loot'], dict(gold=23, grain=23, treasure=99))
         self.assertEqual((source.gold, source.grain, development['henan']['population']), (800, 1871, 11_899))
         self.assertEqual((destination.gold, destination.grain, development['jingzhao']['population']),
-                         (facilities.LIMIT, facilities.LIMIT, 1_999_900))
+                         (facilities.LIMIT, facilities.LIMIT, max_population))
         self.assertEqual(treasures.count(state, destination.id), 99)
         self.assertEqual(state.extension['treasury']['ledger']['found'], 99)
         self.assertTrue(city_development.valid_population(development['henan']['population']))
@@ -1542,7 +1546,7 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertEqual(tuple(development['henan'][field] for field in ('land', 'industry', 'governance')),
                          (9, 7, 5))
         self.assertEqual(state.extension['facilities']['cities']['henan']['preparedness'], 3)
-        self.assertEqual(development['jingzhao'], dict(destination_before, population=1_999_900))
+        self.assertEqual(development['jingzhao'], dict(destination_before, population=max_population))
         self.assertEqual(state.extension['facilities']['cities']['jingzhao'], target_town_before)
         history.validate_event(game.catalog, state, event)
         active = sum(officer.troops for officer in state.officers.values())
