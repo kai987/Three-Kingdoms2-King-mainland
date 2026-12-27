@@ -238,15 +238,66 @@ def _identity_template(seed, number, names, legacy, legacy_portrait, previous=Fa
     return person
 
 
-def definition(person):
-    """Fixed fictional adulthood and life window, anchored to the offer date."""
-    value = _seed(f'{SCHEMA}:life:{person["id"]}:{person["name"]}')
-    service = person['offered_month'] // 12
-    birth = max(1, service - 20 - value % 16)
+def debut_age(person):
+    return 15 + _seed(f'debut:{person["id"]}:{person["name"]}') % 6
+
+
+def lifespan(draw, minimum=60):
+    """Integer weights 46,45,...,1. Condition on surviving to the match date."""
+    width = 106 - minimum
+    ticket = draw % (width * (width + 1) // 2)
+    while ticket >= width:
+        ticket -= width
+        width -= 1
+    return 106 - width
+
+
+def age_at(person, month):
     if 'birth_month' in person:
-        birth = person['birth_month'] // 12
-        service = birth + 18
-    death = min(400, birth + 60 + (value >> 8) % 16)
+        return (month - person['birth_month']) // 12
+    if 'match_birth' in person:
+        return (month - person['match_birth']) // 12
+    if person.get('life_version') == 2:
+        return debut_age(person) + (month - person['offered_month']) // 12
+    return month // 12 - _birth_year(person)
+
+
+def person_age(game, state, key, month):
+    person = state.extension['civil_staff']['people'].get(key)
+    if person:
+        return age_at(person, month)
+    year = game.person_definition(state, key).birth_year
+    return month // 12 - year if year and month // 12 >= year else None
+
+
+def _life_draw(person):
+    return _seed(f'{SCHEMA}:life:{person["id"]}:{person["name"]}')
+
+
+def _birth_year(person):
+    if 'birth_month' in person:
+        return person['birth_month'] // 12
+    if 'match_birth' in person:
+        return person['match_birth'] // 12
+    debut = debut_age(person) if person.get('life_version') == 2 else 20 + _life_draw(person) % 16
+    return max(1, person['offered_month'] // 12 - debut)
+
+
+def death_year(person):
+    birth = _birth_year(person)
+    if person.get('life_version') == 2:
+        start = person.get('match_start', person['offered_month']) // 12
+        years = lifespan(_life_draw(person), max(60, start - birth + 1))
+    else:
+        # Descendants and existing hires/offers retain the original lifetime draw.
+        years = 60 + (_life_draw(person) >> 8) % 16
+    return min(400, birth + years)
+
+
+def definition(person):
+    birth = _birth_year(person)
+    service = birth + 15 if 'birth_month' in person else person['offered_month'] // 12
+    death = death_year(person)
     return PersonDefinition(person['id'], person['name'], birth, service, death,
                             'fictional_generated_life; not_historical')
 
@@ -262,6 +313,7 @@ def officer_profile(person):
 
 def runtime_view(state, person):
     result = dict(person) if view_transport.encoding() else deepcopy(person)
+    result['age'] = age_at(person, month_index(state))
     officer = state.officers.get(person['id'])
     if officer is not None:
         chronology = definition(person)
@@ -340,7 +392,7 @@ def _offer(campaign, state, city, row, reason, rates=None):
     pool['next_id'] += 1
     m = month_index(state)
     person.update(health=person['profile']['health_max'], troops=0, experience=0,
-                  offered_month=m, expires_month=m + RULES['candidate_months'])
+                  life_version=2, offered_month=m, expires_month=m + RULES['candidate_months'])
     row['candidate'] = person
     row['misses'] = 0
     if reason == 'opening' and 'events' in state.extension:
@@ -637,7 +689,8 @@ def view(campaign, state):
         result['cities'][key] = dict(target=limit, minimum=limit, limit=limit, count=count,
             staff_count=count, officer_count=_historical_count(state, city),
             occupancy=city_occupancy(state, city), effective_count=effective,
-            need=max(0, limit-effective), candidate=deepcopy(row['candidate']), employees=employees,
+            need=max(0, limit-effective), candidate=(dict(deepcopy(row['candidate']), age=age_at(row['candidate'], month_index(state)))
+                                                   if row['candidate'] else None), employees=employees,
             can_hire=reason is None, blocked_reason=reason,
             can_reject=rejectable, monthly_salary=count * RULES['monthly_salary'],
             monthly_salary_grain=count * RULES['monthly_salary_grain'],
@@ -700,8 +753,19 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
 
     def record(person, employee=False, city_id=None):
         fields = _EMPLOYEE_FIELDS if employee else _RECORD_FIELDS
-        if not isinstance(person, dict) or set(person) - {'gender','origin','female_rate','birth_month'} != fields:
+        if not isinstance(person, dict) or set(person) - {'gender','origin','female_rate','birth_month','life_version','match_birth','match_start'} != fields:
             raise ValueError('Civil staff person fields')
+        if 'life_version' in person and (not _int(person['life_version'], 2, 2) or 'birth_month' in person):
+            raise ValueError('Civil staff chronology')
+        if ('match_birth' in person) != ('match_start' in person):
+            raise ValueError('Civil staff marriage dates')
+        if 'match_birth' in person:
+            match = state.extension.get('households', {}).get('matches', {}).get(person['id'])
+            if (not employee or not match or 'life_version' not in person or 'female_rate' not in person
+                    or not _int(person['match_birth'], 0, m - 15*12)
+                    or not _int(person['match_start'], person['match_birth'], m)
+                    or person['match_start'] != match['start'] or person['match_birth'] != match['birth']):
+                raise ValueError('Civil staff marriage')
         match = _ID.fullmatch(person['id']) if isinstance(person['id'], str) else None
         if match is None or person['id'] in seen:
             raise ValueError('Civil staff ID')

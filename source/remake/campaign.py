@@ -644,8 +644,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             else:
                 game_view = self.to_dict()
             if game_view is not None:
+                month = civil_staff.month_index(state)
                 for key, officer in state.officers.items():
                     profile = officer.profile
+                    game_view['officers'][str(key)]['age'] = civil_staff.person_age(self, state, key, month)
                     game_view['officers'][str(key)]['profile'].update(
                         leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
             return {'revision': self.revision, 'game': game_view,

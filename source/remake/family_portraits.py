@@ -2,6 +2,7 @@
 from itertools import combinations
 
 from . import economic_regions, local_staff
+from .local_portrait_data import WEIGHTS
 
 KEYS = tuple(f'kin-{i:02d}' for i in range(1, 361))
 EDITION = 3
@@ -128,6 +129,8 @@ def _family_face(ordered, gender, roll, blocked, culture):
         locales = _BY_REGION[area]
         if locales and (area not in REGIONS[:4] or culture in locales):
             group = culture if culture in locales else locales[roll % len(locales)]
+            if all(f'local-{group}-{key}' in blocked for key, _ in WEIGHTS[group][gender == 'female']):
+                return None
             return local_staff.choose(group, gender, roll // len(locales), blocked)[1]
         choices = [local(area, gender)]
         if area in REGIONS[:4]:
@@ -137,7 +140,7 @@ def _family_face(ordered, gender, roll, blocked, culture):
             return free[roll % len(free)]
     # A fourth daughter may exhaust the three general women and her area's
     # extra face when her mother is also a generated officer.
-    return next(local(area, gender) for area in REGIONS[:4] if local(area, gender) not in blocked)
+    return next((local(area, gender) for area in REGIONS[:4] if local(area, gender) not in blocked), None)
 
 
 def descendant(weights, gender, roll, parent_faces, sibling=0, *, edition=EDITION, culture=None):
@@ -157,13 +160,16 @@ def descendant(weights, gender, roll, parent_faces, sibling=0, *, edition=EDITIO
         choices = _multi_faces(min(4, len(ordered)), ranked, gender)
     if edition == 3:
         # A single seed for the parents, a stable rank for each same-sex child.
-        # At most four draws. No scan of the roster or of other families.
-        blocked = set(parent_faces)
+        # Reuse only after exhausting the pool, retaining all earlier assignments.
+        blocked, cycle = set(parent_faces), []
         for i in range(sibling + 1):
             face = next((k for k in choices if k not in blocked), None)
             if face is None:
                 face = _family_face(ordered, gender, roll + 7919*i, blocked, culture)
+            if face is None:
+                return cycle[sibling % len(cycle)]
             blocked.add(face)
+            cycle.append(face)
         return face
     available = [face for face in choices if face not in parent_faces]
     if len(weights) == 2 and sibling >= len(available):

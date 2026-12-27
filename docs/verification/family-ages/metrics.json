@@ -1,0 +1,23 @@
+{
+  "openings": 9,
+  "officers": 3291,
+  "offers": 462,
+  "candidates": 1182,
+  "sampled": 108100,
+  "lifespan_mean": 74.9718,
+  "within_two_years": 0.914607,
+  "deliveries": 1000000,
+  "multiples": 11172,
+  "multiple_share": 0.011172,
+  "distribution": {
+    "1": 988828,
+    "2": 11043,
+    "3": 128,
+    "4": 1
+  },
+  "unmatched": [],
+  "languages": [
+    "zh-Hant",
+    "ja"
+  ]
+}

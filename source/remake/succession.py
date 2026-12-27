@@ -282,7 +282,7 @@ def family_priorities(state, previous, alive):
     for child, row in register.get('children',{}).items():
         if child in state.officers:
             for key in register['couples'][row['pair']]['parents']:
-                parent = state.officers[key].person_id
+                parent = state.officers[key].person_id if key in state.officers else key
                 parents[child].add(parent)
                 children[parent].add(child)
 

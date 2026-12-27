@@ -1391,6 +1391,16 @@
         "save"
       ]
     },
+    "tests/test_remake_family_ages.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_households.py": {
       "tier": "related",
       "groups": [

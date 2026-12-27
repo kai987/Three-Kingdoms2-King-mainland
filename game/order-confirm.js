@@ -96,11 +96,15 @@
    }else action=choose(locale,'生產與軍需','生産と軍需');
   }
   if(kind==='strategy'&&payload.action==='marry'){
-   const person=ref=>options.translate?.(options.personName?.(ref)??String(ref),locale)??String(ref);
+   const match=ref=>root?.GameStrategy?.familyCandidate?.(view,ref);
+   const person=ref=>{
+    const label=match(ref)?.name??options.personName?.(ref)??String(ref);
+    return options.translate?.(label,locale)??label;
+   };
    const seek=payload.second===null;
    const other=seek?choose(locale,'隨機招親','配偶者探し'):person(payload.second);
-   const price=seek?120:view.game.officers[payload.second]?.faction_id===view.game.player?40:100;
-   action=choose(locale,'婚配','縁組')+' · '+person(payload.first)+' × '+other+' · '+price+' 金';
+   const price=seek?120:(match(payload.second)?.owner??view.game.officers[payload.second]?.faction_id)===view.game.player?40:100;
+   action=(payload.secondary?choose(locale,'納妾','側室を迎える'):choose(locale,'婚配','縁組'))+' · '+person(payload.first)+' × '+other+' · '+price+' 金';
   }
   if(kind==='strategy'&&payload.action==='buy_oxen'){
    const place=options.cityName?.(payload.source)||payload.source;

@@ -103,7 +103,7 @@ class GeneratedOfficerTests(unittest.TestCase):
         self.assertEqual(game._city_occupancy(game.state, game.state.cities['nanjun']), 1)
         definition = game.person_definition(game.state, ident)
         self.assertIn(year_state(definition, game.state.year), {YearState.AVAILABLE, YearState.DEATH_YEAR_REVIEW})
-        self.assertGreaterEqual(game.state.year - definition.birth_year, 20)
+        self.assertIn(game.state.year - definition.birth_year, range(15,21))
         self.assertGreater(definition.death_year, game.state.year)
         saved = game.export_save()
         self.assertEqual(saved['state']['officers'][ident]['runtime_id'], ident)
