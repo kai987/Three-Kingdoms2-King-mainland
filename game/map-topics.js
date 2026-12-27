@@ -89,6 +89,9 @@
   let economy=null,filters={trade:'buy',resources:'all'};
   function applyCommerce(){
    economy??=commerce.prepare(context);
+   if(topic==='resources'&&economy.stage>=8&&['iron','salt'].includes(filters.resources)){
+    filters.resources=filters.resources==='iron'?'iron_ore':'salts';
+   }
    projection=commerce.project(economy,topic,filters[topic],context.language==='ja');
    commerce.paint(context,economy,projection,topic,filters[topic]);
   }
@@ -139,6 +142,13 @@
    }
    if(mounted){
     installed=bar;
+    bar.onchange=e=>{
+     if(topic!=='resources'||e.target.id!=='resource-filter')return;
+     filters.resources=e.target.value;
+     applyCommerce();
+     context.redraw?.();
+     bar.querySelector('#resource-filter')?.focus({preventScroll:true});
+    };
     bar.onclick=e=>{
      const target=e.target.closest('button');
      if(!target||!context||context.busy())return;

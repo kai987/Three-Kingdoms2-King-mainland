@@ -7,13 +7,28 @@
  const deposits={gold_ore:'#ffd351',silver_ore:'#e3edff',copper_ore:'#fa9052',iron_ore:'#86afca',tin_ore:'#9ed2b0',lead_ore:'#ad95cc',
   sea_salt:'#68d8db',well_salt:'#ffeabc',lake_salt:'#88c0ef',rock_salt:'#ffbda9'};
  const evidence={site:['遺址附近','遺跡周辺'],region:['區域推定','地域推定'],geology:['地質推定','地質推定']};
- const resources={all:['全部產地','全産地'],workshop:['原有工坊特產','従来の工房特産'],minerals:['礦場與鹽場','鉱山・塩場'],...Object.fromEntries(Object.keys(deposits).map(k=>[k,null])),iron:null,salt:null,
-  horses:null,oxen:null,silk:null,timber:null,hide:null,rattan:null,tea:null,spice:null,
-  shipwright:null,brocade:null,bow:null,catapult:null,woodox:null,horsecart:null,shield:null,tools:null,vine:null};
+ const resources={all:['全部產地','全産地'],workshop:['原有工坊特產','従来の工房特産'],minerals:['礦場與鹽場','鉱山・塩場'],
+  ores:['金屬礦產','金属鉱物'],salts:['鹽場','製塩地'],herds:['畜產','畜産'],materials:['地方原料','地域の原料'],crafts:['工藝與造船','工芸・造船']};
+ const categories={
+  ores:Object.keys(deposits).filter(k=>k.endsWith('_ore')),
+  salts:Object.keys(deposits).filter(k=>k.endsWith('_salt')),
+  herds:['horses','oxen'],materials:['silk','timber','hide','rattan','tea','spice','iron','salt'],
+  crafts:['shipwright','brocade','bow','catapult','woodox','horsecart','shield','tools','vine']
+ };
  const trade={buy:['糧食買價','兵糧の買値'],sell:['糧食賣價','兵糧の売値'],stock:['市場存糧','市場の在庫'],
   transit:['在途貨物','輸送中の貨物'],supply:['工坊月供','工房の定期供給'],border:['邊境互市','国境の互市']};
  const number=n=>Number.isFinite(n)?n.toLocaleString('en-US'):'—';
  const text=(key,ja)=>(resources[key]||trade[key]||special[key]||strategy().items[key]||[key,key])[+ja];
+ function options(report,topic,filter,ja){
+  const option=(key,name=text(key,ja))=>`<option value="${key}"${filter===key?' selected':''}>${name}</option>`;
+  if(topic==='trade')return Object.keys(trade).map(k=>option(k)).join('');
+  const all=ja?'すべての':'全部';
+  return option('all')+option('minerals')+Object.entries(categories).map(([group,keys])=>{
+   const title=text(group,ja);
+   const choices=keys.filter(k=>report.stage<8||!['iron','salt'].includes(k));
+   return `<optgroup label="${title}">${option(group,all+title)}${choices.map(k=>option(k)).join('')}</optgroup>`;
+  }).join('')+option('workshop');
+ }
 
  function prepare(context){
   const {active,game,catalog}=context;
@@ -80,16 +95,17 @@
   const values=new Map(),routes=[];
   const links={border:report.borders,transit:report.traffic,supply:report.contracts};
   const grouped=report.stage>=8&&['iron','salt'].includes(filter);
-  const detail=topic==='resources'&&!!report.mines&&(filter==='minerals'||filter in deposits||grouped);
+  const group=categories[filter];
+  const detail=topic==='resources'&&!!report.mines&&(filter==='minerals'||filter in deposits||grouped||filter==='ores'||filter==='salts');
   const pins=topic!=='resources'||!report.mines?[]:report.mines.filter(m=>
-    filter==='minerals'||filter==='all'||filter===m.kind||grouped&&(filter==='iron'?m.kind==='iron_ore':m.kind.endsWith('_salt')));
+    filter==='minerals'||filter==='all'||filter===m.kind||group?.includes(m.kind)||grouped&&(filter==='iron'?m.kind==='iron_ore':m.kind.endsWith('_salt')));
+  const matched=new Map();
   if(detail){
    for(const m of pins){
-    const row=report.rows.get(m.city);
-    if(values.has(m.city))continue;
-    const kinds=filter==='minerals'?[...new Set(row.mines.map(v=>v.kind))]:[m.kind];
-    values.set(m.city,kinds.map(k=>text(k,ja).slice(0,1)).join('·'));
+    if(!matched.has(m.city))matched.set(m.city,new Set());
+    matched.get(m.city).add(m.kind);
    }
+   for(const [city,kinds] of matched)values.set(city,[...kinds].map(k=>text(k,ja).slice(0,1)).join('·'));
   }else if(topic==='trade'&&links[filter]){
    for(const route of links[filter]){
     routes.push(route);
@@ -107,11 +123,16 @@
     else if(filter==='minerals'){
      const raw=local.raw.filter(k=>k==='iron'||k==='salt');
      if(raw.length)values.set(id,raw.map(k=>text(k,ja)).join(''));
+    }else if(group){
+     const kinds=group.filter(k=>goods.includes(k));
+     if(!kinds.length)continue;
+     matched.set(id,kinds);
+     values.set(id,kinds.map(k=>k==='horses'?(local.pony?text('pack',ja)[0]:'馬'):k==='oxen'?'牛':text(k,ja)[0]).join('·'));
     }else if(filter==='horses'&&local.horses)values.set(id,horse(local,ja));
     else if(goods.includes(filter))values.set(id,text(filter,ja));
    }
   }
-  return {values,routes,detail,pins};
+  return {values,routes,detail,pins,matched};
  }
 
  function horse(local,ja){
@@ -163,7 +184,7 @@
    '<ellipse cy="6" rx="11" ry="4" fill="#271b12" opacity=".68"/>'+drawing+
    (m.running?'<path fill="'+(m.left?'#ffba53':'#8ff49a')+'" d="M5-8 9-12 13-8 9-4Z"/>':'')+'</g></g>';
  }
- function paint({stage,position,escape,language,world,locate},report,{values,routes,pins,detail},topic,filter){
+ function paint({stage,position,escape,language,world,locate},report,{values,routes,pins,detail,matched},topic,filter){
   const layer=stage.querySelector('#commerce-areas');
   if(!layer||!position)return;
   const ja=language==='ja',key=stage.querySelector('#commerce-key');
@@ -182,7 +203,12 @@
   const legend=scale?(filter==='stock'?'':ja?'金 / 千糧　':'金／千糧　')+(ja?'青→橙':'藍→橙'):
    detail?pins.length+(ja?'か所':'處')+(report.stage>=8?(ja?'　橙 工事 · 緑 操業':'　橙 施工 · 綠 開工'):''):
    filter==='transit'||filter==='supply'?(ja?'橙 発・緑 着・紫 両方':'橙 發 · 綠 收 · 紫 雙向'):'';
-  if(key)key.innerHTML='<strong>'+text(filter,ja)+' · '+values.size+(ja?'都市':'城')+'</strong>'+legend;
+  if(key){
+   const prefix=topic==='resources'?
+    '<select id="resource-filter" aria-label="'+(ja?'産地の絞り込み':'篩選物產')+'">'+options(report,topic,filter,ja)+'</select>':
+    text(filter,ja);
+   key.innerHTML=prefix+'<strong>'+values.size+(ja?'都市':'城')+'</strong>'+(legend?'<span>'+legend+'</span>':'');
+  }
   layer.innerHTML=Array.from(values,([id,value])=>{
    const {path,local}=report.rows.get(id);
    if(!path)return '';
@@ -191,7 +217,7 @@
     let primary=filter;
     if(filter==='workshop')primary=local.product;
     if(filter==='all')primary=local.horses?'horses':local.raw.includes('salt')?'salt':local.raw[0];
-    if(detail)primary=filter in deposits?filter:report.rows.get(id).mines[0]?.kind;
+    if(matched.has(id))primary=matched.get(id).values().next().value;
     fill=deposits[primary]||palette[primary]||'#44bcb1';
    }else if(scale)fill=ramp[maximum===minimum?2:Math.round(4*(value-minimum)/(maximum-minimum))];
    else if(filter!=='border'&&outbound.has(id))fill=inbound.has(id)?'#c69adf':'#ff9956';
@@ -203,9 +229,6 @@
   const {escape,language}=context,ja=language==='ja',resource=topic==='resources';
   const label=k=>text(k,ja),name=id=>escape(city(id));
   const {values,routes,detail,pins}=projection;
-  const options=Object.keys(resource?resources:trade).filter(k=>
-   report.stage<8||!['iron','salt'].includes(k)).map(k=>
-   `<option value="${k}" ${filter===k?'selected':''}>${label(k)}</option>`).join('');
   const factory=report.stage>=4?t('本局採用實物生產。','この戦役は現物生産です。'):
    t('地域原料與工藝需開啟「④ 地域生產與工坊」。','地域の原料と技術は「④ 地域生産と工房」で有効になります。');
   const notes=resource?(detail?(report.stage>=8?t('在軍議「生產」經營。橙菱施工，綠菱開工。','軍議の「生産」で管理。橙は工事中、緑は操業中。'):
@@ -232,13 +255,15 @@
    }
   }else for(const id of values.keys()){
    const {local,market}=report.rows.get(id);
-   const detail=filter==='workshop'?values.get(id):resource?production(local,ja)+
+   const kinds=projection.matched.get(id);
+   const detail=kinds?kinds.map(k=>k==='horses'?horse(local,ja):label(k)).join('、'):
+    resource&&filter!=='all'?values.get(id):resource?production(local,ja)+
     report.rows.get(id).mines.map(m=>'　'+label(m.kind)).join('')+
     (local.crafts.length?t('　擅長 ','　得意 ')+local.crafts.map(label).join('、'):''):
     number(market.buy)+' / '+number(market.sell)+'　'+label('stock')+' '+number(market.stock);
    lines+=locate(id,name(id),detail);
   }
-  return `<div class="commerce-body"><label>${t('地圖顯示','地図表示')} <select id="commerce-filter">${options}</select>
+  return `<div class="commerce-body"><label>${t('地圖顯示','地図表示')} <select id="commerce-filter">${options(report,topic,filter,ja)}</select>
    <strong>${detail?pins.length+' '+t('處','か所'):values.size+' '+t('城','都市')}</strong></label><p>${notes}</p>
    <div class="topic-rows">${lines||'<p>'+t('目前沒有可顯示的紀錄。','該当する記録はありません。')+'</p>'}</div></div>`;
  }

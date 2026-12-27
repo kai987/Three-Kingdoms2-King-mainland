@@ -136,7 +136,7 @@ console.log('Map 2.0: columns, single scans, convoy ownership, duplicate suppres
 
 {
  const commerce=require('../game/map-commerce.js');
- const local={raw:['iron','timber'],crafts:[],product:'iron'};
+ const local={raw:['iron','timber'],crafts:['bow'],shipwright:true,horses:2,oxen:true,pony:true,product:'iron'};
  const sites=['gold_ore','iron_ore','well_salt'].map((kind,i)=>({kind,id:'id'+i,city:'a',
   pin:[10+i,20],name:['礦','鉱'],remaining:10,capacity:20,level:1,running:true,evidence:'region'}));
  const context={active:[{id:'a'}],game:{player:'han',cities:{a:{owner:'han'}},
@@ -147,6 +147,14 @@ console.log('Map 2.0: columns, single scans, convoy ownership, duplicate suppres
  assert.deepEqual(report.rows.get('a').local.raw,['timber']);
  assert.equal(filter('minerals').values.size,1);
  assert.deepEqual(filter('minerals').pins,sites);
+ assert.deepEqual(filter('ores').pins,sites.slice(0,2));
+ assert.deepEqual(filter('salts').pins,[sites[2]]);
+ assert.equal(filter('salts').values.get('a'),'井');
+ for(const [key,label] of [['herds','馱·牛'],['materials','木'],['crafts','造·連']]){
+  assert.equal(filter(key).values.get('a'),label);
+  assert.deepEqual(filter(key).pins,[]);
+ }
+ assert.equal(commerce.project(report,'resources','herds',true).values.get('a'),'駄·牛');
  assert.deepEqual(filter('gold_ore').pins,[sites[0]]);
  assert.deepEqual(filter('rock_salt').pins,[]);
  assert.equal(commerce.project(report,'trade','stock',true).pins.length,0);

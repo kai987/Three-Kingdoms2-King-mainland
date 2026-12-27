@@ -1719,6 +1719,10 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people],[data-top
  box-shadow:0 2px 8px #0006;font-size:13px;line-height:1.35;color:#fff5de
 }
 #grain-key strong,#people-key strong,#commerce-key strong{color:var(--atlas-gold);font-weight:600}
+#stage[data-topic=resources] #commerce-key{max-width:calc(100vw - 16px);gap:8px;flex-wrap:wrap;justify-content:center;width:max-content}
+#resource-filter{pointer-events:auto;cursor:pointer;color:#ffe3a1;background:#112e29;border:1px solid #b19c6b;
+ font:inherit;font-size:15px;min-height:34px;padding:3px 8px;border-radius:3px}
+#resource-filter:focus-visible{outline:2px solid #ffe3a1;outline-offset:1px}
 #grain-key span,.grain-amount small{display:flex;gap:5px;align-items:center}
 #grain-key [data-supply]::before,.grain-rows [data-supply]:not([data-supply=none]) .grain-amount small::before{
  content:"";background:var(--supply-color);width:9px;height:9px;flex:none;border-radius:1px;clip-path:var(--supply-shape)

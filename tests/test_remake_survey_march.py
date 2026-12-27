@@ -93,6 +93,31 @@ class SurveyMarchTests(TestCase):
         self.assertGreater(leg['altitude_km'],shorter['altitude_km'])
         self.assertEqual(find(self.data,'runan:yiyang_runan:land')['altitude_km'],0)
 
+    def test_punjab_five_ferries_and_catalog_replay(self):
+        key = survey_march.PUNJAB
+        pieces = self.gis['roads'][520][2]
+        self.assertEqual(sum(w for w,_ in pieces), 5)
+        km = round(sum(distance(ps) for _,ps in pieces), 1)
+        self.assertEqual(km,902.3)
+        args = dict(faction='wei', full_world=True, seed=18402)
+        session = CampaignSession([CATALOG], record_journal=False)
+        apply = survey_march.apply
+        with patch.object(survey_march,'apply',side_effect=lambda c:apply(c,prior_punjab=True)):
+            session.command('new',args,0)
+            old=session.export_save(compact=True)
+        session.command('new',args,session.revision)
+        new=session.export_save(compact=True)
+        self.assertNotEqual(new['catalog_sha256'],old['catalog_sha256'])
+        with patch.object(survey_march,'price',wraps=survey_march.price) as price:
+            for save,span,n in [(new,5,0),(old,2,1),(old,2,1),(new,5,2)]:
+                session.load_save(save,session.revision)
+                data=session.game.catalog.data
+                route=find(data,key)
+                self.assertEqual((route['bridge_days'],route['days'],route['distance_km']),(span,31+span,km))
+                self.assertEqual(find(data,survey_march.PEARL)['distance_km'],270.3)
+                self.assertEqual(sum(c.args[0]['id']==key for c in price.call_args_list),n)
+                self.assertEqual(session.export_save(compact=True),save)
+
     def test_one_join_per_opening_no_reprice_on_preview_and_legacy_save(self):
         session = CampaignSession([CATALOG],record_journal=False)
         with patch.object(survey_march, 'apply', side_effect=lambda base:base):

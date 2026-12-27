@@ -14,6 +14,7 @@
     "extension": "docs/verification/map-557/zhouhu.geojson",
     "datedStations": "docs/verification/map-561/stations.geojson",
     "guangxin": "docs/verification/map-564/guangxin.tif",
+    "punjab": "docs/verification/punjab",
     "southAsia": "docs/verification/map-563/india.geojson",
     "silkRoad": "docs/verification/map-566/silk-road.geojson",
     "seats": 6580,

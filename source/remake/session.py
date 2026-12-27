@@ -135,7 +135,7 @@ class CampaignSession:
         self._world_catalog=None
         self._surveyed={}
 
-    def surveyed_catalog(self, base, previous=False):
+    def surveyed_catalog(self, base, previous=False, *, prior_punjab=False):
         """Retain only the last immutable regional and world route graphs.
 
         A changed opening, lab speed, world revision or survey version changes
@@ -144,9 +144,13 @@ class CampaignSession:
         """
         full=bool(base.data.get('full_world'))
         cached=self._surveyed.get(full)
-        if cached is not None and cached.sha256==survey_march.identity(base.sha256, previous):
+        if cached is not None and cached.sha256==survey_march.identity(
+                base.sha256, previous, punjab=full and not prior_punjab):
             return cached
-        catalog=survey_march.apply(base, previous=True) if previous else survey_march.apply(base)
+        if prior_punjab:
+            catalog=survey_march.apply(base, prior_punjab=True)
+        else:
+            catalog=survey_march.apply(base, previous=True) if previous else survey_march.apply(base)
         if catalog is not base:
             self._surveyed[full]=catalog
         return catalog
@@ -612,11 +616,13 @@ class CampaignSession:
 
     def _save_catalog(self, base, digest):
         """Match immutable opening and route IDs before rebuilding any earlier roster."""
-        def routes(key):
+        def routes(key, full=False):
             if digest == key:
                 return 'plain'
-            if digest == survey_march.identity(key):
+            if digest == survey_march.identity(key, punjab=full):
                 return 'survey'
+            if full and digest == survey_march.identity(key):
+                return 'prior_punjab'
             if digest == survey_march.identity(key, previous=True):
                 return 'previous'
             return None
@@ -625,7 +631,7 @@ class CampaignSession:
             local = routes(key)
             if local:
                 return local, False
-            return routes(world_campaign.identity(key)), True
+            return routes(world_campaign.identity(key), full=True), True
 
         variant, full = match(base.sha256)
         if not variant and (base.data.get('han_court') or base.data.get('youzhou_opening')):
@@ -646,7 +652,7 @@ class CampaignSession:
                 original = world_campaign.identity(base.sha256, legacy)
                 if legacy < 7 and digest != original:
                     continue  # No surveyed routes in these worlds.
-                variant = routes(original)
+                variant = routes(original, full=True)
                 if variant:
                     catalog = world_campaign.expand(base, self._world_pack, legacy=legacy)
                     break
@@ -656,7 +662,8 @@ class CampaignSession:
             return base
         if variant == 'plain':
             return catalog
-        return self.surveyed_catalog(catalog, previous=variant == 'previous')
+        return self.surveyed_catalog(catalog, previous=variant == 'previous',
+                                     prior_punjab=variant == 'prior_punjab')
 
     def load_save(self, save, revision):
         with self.lock:
