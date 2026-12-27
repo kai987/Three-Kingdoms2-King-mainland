@@ -31,7 +31,13 @@ for(const img of [image(painted),image(painted)]){
  assert(!fallback.civilHtml(key,'文吏').includes('<img'),'Failed paintings never revert to archived images');
 }
 assert(fallback.civilHtml('clerk-1','文吏').includes('/people/clerk-01.webp'),'One missing template cannot poison another');
-for(const invalid of ['clerk-4','../clerk-1','clerk-1?x=1','https://evil.example/a.png','" onerror="x']){assert.equal(fallback.civilAsset(invalid),null);assert(!fallback.civilHtml(invalid,'文吏').includes('<img'));}
+for(const key of ['local-zhouhu-1','local-zhouhu-12','local-zhouhu-17']){
+ const path='/assets/frontier/'+key+'.webp';
+ assert.equal(fallback.civilAsset(key).path,path);
+ assert(fs.existsSync('game'+path));
+ for(const locale of ['zh-Hant','ja'])assert(fallback.civilHtml(key,'',{locale,className:'event-staff-face'}).includes(path));
+}
+for(const invalid of ['local-zhouhu-0','local-zhouhu-18','local-zhouhu-01','local-../-1','clerk-4','../clerk-1','clerk-1?x=1','https://evil.example/a.png','" onerror="x']){assert.equal(fallback.civilAsset(invalid),null);assert(!fallback.civilHtml(invalid,'文吏').includes('<img'));}
 assert(!fallback.civilHtml('clerk-1','文吏',{className:'" onerror="x'}).includes('onerror'));
 const staff=require('../game/civil-staff.js');assert(staff.portrait(pool.people[0]).includes('/assets/court/people/clerk-01.webp'));
 const fresh={people:Array.from({length:10},(_,i)=>({id:`clerk-${String(i+100).padStart(6,'0')}`,portrait:`clerk-${String(i+1).padStart(2,'0')}`}))};

@@ -1,0 +1,4 @@
+set -e
+export PYTHONPATH=source:tests
+for step in portraits civil_portraits imperial_portraits officer_paintings civil_staff events delegation_ui; do node "tests/test_remake_$step.cjs"; done
+python3 -B -m unittest test_remake_ci_shards test_remake_world_campaign test_remake_households test_remake_civil_staff test_remake_civil_staff_campaign test_remake_civil_portrait_static test_remake_portrait_static test_remake_retainer_portraits test_remake_web_build.EventSceneStaticBoundaries test_remake_transport_safety

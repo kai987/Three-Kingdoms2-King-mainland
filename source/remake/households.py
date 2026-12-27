@@ -48,12 +48,17 @@ def configure(game, state):
 def recruit(game, state, number, origin, rate):
     person = staff._immutable_record(game, state, number)
     gender = 'female' if staff._seed(f'gender2:{state.seed}:{number}') % 100 < rate else 'male'
-    culture = staff._culture(game, origin)
+    original = state.extension['civil_staff']['schema'] == staff.SCHEMA
+    culture = staff._culture(game, origin, original=original)
     draw = staff._seed(f'face2:{state.seed}:{number}:{origin}')
+    if culture and not original:
+        name, portrait = art.local_staff.choose(culture, gender, draw)
+        person.update(name=name, origin=origin, gender=gender, portrait=portrait, female_rate=rate)
+        return person
     if culture:
         ids = (3,4) if gender == 'female' else (0,1,2)
         slot = ids[draw % len(ids)]
-        person['name'] = art.local_staff.NAMES[culture][slot]
+        person['name'] = art.local_staff.LEGACY_NAMES[culture][slot]
         old = f'local-{culture}-{slot+1}'
     else:
         pool = staff.PORTRAIT_POOLS[gender]
@@ -258,10 +263,12 @@ def _child_record(game, state, key):
     faces = {state.extension['civil_staff']['people'].get(p,{}).get('portrait') for p in (father,mother)}
     edition = child.get('art_version', 1)
     face_roll = roll // 131
-    if edition >= 2 and len(child['origin']) == 2:
+    if edition >= 3 or (edition == 2 and len(child['origin']) == 2):
         # Same starting offset within the family, then rotate by sibling.
         face_roll = staff._seed(f'kin:{state.seed}:{father}:{mother}')
-    portrait = art.descendant(child['origin'], gender, face_roll, faces, child['sibling'], edition=edition)
+    home = pool['couples'][child['pair']]['home']
+    portrait = art.descendant(child['origin'], gender, face_roll, faces, child['sibling'],
+                              edition=edition, culture=staff._culture(game, home))
     profile = abilities(seed,child['stats'])
     profile['health_max'] = 65 + roll//29 % 26
     return dict(id=key, name=name, gender=gender, portrait=portrait, profile=profile,

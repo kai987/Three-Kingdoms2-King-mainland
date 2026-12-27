@@ -10,12 +10,15 @@ import re
 
 from .errors import GameError
 from . import family_portraits
+from .local_portrait_data import WEIGHTS
 from . import rim_sites, silk_road, local_staff, command_books, historical_campaigns, payroll, view_transport
 from .officers import (OfficerProfile, PersonDefinition, initialize_officer,
                        is_generated_ref, year_state, YearState)
 
 
+# Keep the v1 random namespaces for historical profiles and replays.
 SCHEMA = 'tk2-civil-staff-v1'
+REGIONAL_SCHEMA = 'tk2-civil-staff-v2'
 # Membership is fixed for this catalog version. No per-candidate roster scan.
 ADMIN_SEATS = frozenset((*rim_sites.SITES, *silk_road.SITES))
 RULES = dict(hire_gold=60, monthly_salary=payroll.CLERK_GOLD, monthly_salary_grain=payroll.CLERK_GRAIN,
@@ -30,8 +33,10 @@ PORTRAIT_POOLS = {
     'female': tuple(f'clerk-{number:02d}' for number in range(8, 11)),
 }
 PORTRAITS = (family_portraits.KEYS[:96] + LEGACY_PORTRAITS + PORTRAIT_POOLS['male'] + PORTRAIT_POOLS['female']
-             + tuple(f'local-{key}-{i}' for key in local_staff.NAMES for i in range(1,6))
-             + family_portraits.KEYS[96:])
+             + tuple(f'local-{key}-{i}' for key in local_staff.LEGACY_NAMES for i in range(1,6))
+             + family_portraits.KEYS[96:]
+             + tuple(f'local-{key}-{i}' for key, pools in WEIGHTS.items() for rows in pools
+                     for i, _ in rows if i > 5 or key not in local_staff.LEGACY_NAMES))
 _ID = re.compile(r'clerk-([0-9]{6,12})\Z')
 _CITY_FIELDS = {'owner', 'owner_since_tick', 'shortage_since_month',
                 'zero_since_tick', 'last_checked_month', 'misses',
@@ -139,7 +144,8 @@ def _ledger(state, city):
 
 def empty(campaign, state):
     """A valid save skeleton; no candidates, income, events or random draws."""
-    pool = dict(schema=SCHEMA,
+    regional = any(_culture(campaign, key) for key in state.cities)
+    pool = dict(schema=REGIONAL_SCHEMA if regional else SCHEMA,
                 rng=dict(state=_seed(f'{SCHEMA}:appearance:{state.seed}'), draws=0),
                 next_id=1, cities={key: _ledger(state, city) for key, city in state.cities.items()},
                 people={}, last_payroll_month=month_index(state))
@@ -165,21 +171,28 @@ def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=
     return dict(record, profile=record['profile'].copy())
 
 
-def _culture(campaign, origin):
+def _culture(campaign, origin, *, original=False):
     data = campaign.catalog.data
-    return local_staff.locale(origin, data.get('steppe_camp'), data.get('silk_court'))
+    return local_staff.locale(origin, data.get('steppe_camp'), data.get('silk_court'), original=original)
 
 
 def _recruit_record(campaign, state, number, origin):
     """Localize modern portraits without altering the archived identity source."""
     person = _immutable_record(campaign, state, number)
-    culture = _culture(campaign, origin) if origin else None
+    culture = _culture(campaign, origin, original=True) if origin else None
     if culture and 'gender' in person:
         index = _seed(f'{SCHEMA}:local:{state.seed}:{number}:{origin}') % 5
         if origin in rim_sites.SITES:
-            index = (_seed(f'{SCHEMA}:rim:{state.seed}:{culture}') + number) % len(local_staff.NAMES[culture])
-        person.update(origin=origin, gender='male' if index < 3 else 'female',
-                      name=local_staff.NAMES[culture][index], portrait=f'local-{culture}-{index+1}')
+            index = (_seed(f'{SCHEMA}:rim:{state.seed}:{culture}') + number) % len(local_staff.LEGACY_NAMES[culture])
+        # The old five-way draw still determines gender, even in newly split locales.
+        gender = 'male' if index < 3 else 'female'
+        if state.extension['civil_staff']['schema'] == SCHEMA:
+            name = local_staff.LEGACY_NAMES[culture][index]
+            portrait = f'local-{culture}-{index+1}'
+        else:
+            name, portrait = local_staff.choose(_culture(campaign, origin), gender,
+                                                _seed(f'face3:{state.seed}:{number}:{origin}'))
+        person.update(origin=origin, gender=gender, name=name, portrait=portrait)
     return person
 
 
@@ -665,7 +678,7 @@ def migrate_profiles(campaign, state):
 def validate(campaign, state, *, allow_legacy_profiles=False):
     pool = state.extension['civil_staff']
     if (not isinstance(pool, dict) or set(pool) != {'schema', 'rng', 'next_id', 'cities', 'people', 'last_payroll_month'}
-            or pool['schema'] != SCHEMA):
+            or pool['schema'] not in (SCHEMA, REGIONAL_SCHEMA)):
         raise ValueError('Civil staff pool schema')
     m, tick = month_index(state), _tick(state)
     if (not isinstance(pool['rng'], dict) or set(pool['rng']) != {'state', 'draws'}

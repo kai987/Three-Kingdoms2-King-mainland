@@ -203,7 +203,7 @@ class Households(unittest.TestCase):
                 self.assertEqual(face(512,0),face(512,1,1))
 
     def test_newborn_and_legacy_art_survive_enlistment_and_restore(self):
-        for version in (1,2):
+        for version in (1,2,3):
             self.start('wei')
             state=self.order(city='wei',first=520,second=815)
             family=state.extension[h.FIELD]
@@ -214,10 +214,12 @@ class Households(unittest.TestCase):
             with patch.object(h,'_age',return_value=30), patch.object(staff,'_seed',return_value=1):
                 h.settle(self.game,state)
             key,child=next(iter(family['children'].items()))
-            self.assertEqual(child['art_version'],2)
+            self.assertEqual(child['art_version'],3)
             child['birth']-=216
             if version==1:
                 del child['art_version']
+            elif version==2:
+                child['art_version']=2
             record=h._child_record(self.game,state,key)
             self.assertIn(record['portrait'],art.KEYS[:96] if version==1 else art.KEYS[256:286])
             family['month']-=1

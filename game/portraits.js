@@ -25,7 +25,7 @@
  function civilEntry(key){
   if(typeof key!=='string')return null;
   if(/^kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)$/.test(key))return frontier(key);
-  if(/^local-[a-z_]{2,24}-[1-5]$/.test(key))return frontier(key);
+  if(/^local-[a-z_]{2,24}-(?:[1-9]|1[0-7])$/.test(key))return frontier(key);
   // Existing saves and expired candidate snapshots keep their original keys.
   if(!/^clerk-(?:[123]|0[1-9]|10)$/.test(key))return null;
   const slot=key.slice(6).padStart(2,'0');
@@ -138,7 +138,7 @@
   function civilHtml(key,rawName,{className='civil-staff-portrait',locale:language=locale()}={}){
    if(!['civil-staff-portrait','event-staff-face'].includes(className))className='civil-staff-portrait';
    const value=civilAsset(key),title=value?.path.includes('/frontier/')
-    ?(language==='ja'?'架空の文吏・正面肖像':'架空文吏・正面繪像')
+    ?(language==='ja'?'架空の文吏・地域肖像':'架空文吏・在地繪像')
     :(language==='ja'?'架空の文吏・共通肖像':'架空文吏・共用肖像'),name=i18n?.t?i18n.t(String(rawName||''),language):String(rawName||'');
    return value?`<img data-civil-portrait="${escape(key)}" data-civil-name="${escape(rawName||'')}" class="${className}" src="${escape(root.GamePaths?.asset(value.path)||value.path)}" width="${value.width}" height="${value.height}" alt="${escape(name?name+'・'+title:title)}" loading="lazy" decoding="async">`:`<span class="${className} civil-staff-placeholder" role="img" aria-label="${escape(title)}"></span>`;
   }
@@ -146,7 +146,7 @@
    if(asset?.imperial)return text('帝服繪像・非史實容貌','即位後の肖像・史実の容貌ではありません');
    if(asset?.painted&&asset.path.startsWith('/assets/officers/'))return text('武將繪像・非史實容貌','武将肖像・史実の容貌ではありません');
    if(asset?.painted)return text('君主繪像・非史實容貌','君主肖像・史実の容貌ではありません');
-   if(row?.path?.startsWith('/assets/frontier/'))return text('在地人物・正面繪像・非史實容貌','現地人物・正面肖像・史実の容貌ではありません');
+   if(row?.path?.startsWith('/assets/frontier/'))return text('在地人物・繪像・非史實容貌','現地人物・肖像・史実の容貌ではありません');
    if(row?.fictional)return text('架空武將・共用繪像','架空の武将・共通肖像');
    return text('肖像待補','肖像は未設定です');
   }
