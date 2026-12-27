@@ -1,7 +1,8 @@
 'use strict';
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const assert=require('node:assert/strict');
-const dir='build/fiscal/';
+const revised=process.env.TEST_RESERVES==='1';
+const dir=revised?'build/reserves/':'build/fiscal/';
 (async()=>{
  const browser=await chromium.launch({channel:'chromium',headless:true,args:['--num-raster-threads=1']});
  const errors=[];
@@ -20,7 +21,7 @@ const dir='build/fiscal/';
     await el('#full-world').setChecked(true);
     await el('input[name=faction][value=shu]').check();
     await el('.setup-options > summary').click();
-    await el('#farm-mode').selectOption('22');
+    await el('#farm-mode').selectOption(revised?'23':'22');
     assert.equal(await el('#field-area').inputValue(),'on');
     await el('#seed').evaluate(node=>{node.value='18402';});
     await el('#begin').click();
@@ -45,7 +46,7 @@ const dir='build/fiscal/';
     await el('#strategy [data-tab="taxation"]').click();
     const panel=el('#strategy'),table=el('[data-taxation]');
     await table.waitFor();
-    assert.equal(await page.evaluate(()=>view.game.extension.fiscal_balance),1);
+    assert.equal(await page.evaluate(()=>view.game.extension.fiscal_balance),revised?2:1);
     const kept=await page.evaluate(()=>view.catalog.city_development.cities.shujun.assessment.protected);
     assert(kept.gold>0&&kept.grain>0&&kept.months===3);
     const policy=await el('[data-fiscal]').innerText();
@@ -95,15 +96,26 @@ const dir='build/fiscal/';
     assert.match(await el('[data-crew]').innerText(),/12.*36/);
     await el('[data-service]').evaluate(n=>n.scrollIntoView({block:'end'}));
     await panel.screenshot({path:stem+'-work.jpg',quality:88});
+    const openingGold=await page.evaluate(()=>view.game.cities.shujun.gold);
     await el('[data-order=repair_district]').click();
     await el('#order-confirm-accept').click();
     await page.waitForFunction(()=>view.game.extension.taxation.cities.shujun.project.workers===600);
     await table.waitFor();
-    assert.equal(await page.evaluate(()=>view.catalog.city_development.cities.shujun.assessment.protected.gold),kept.gold+36);
+    assert.equal(await page.evaluate(()=>view.catalog.city_development.cities.shujun.assessment.protected.gold),kept.gold+(revised?0:36));
+    if(revised){
+     const receipt=await el('[data-settlement]').innerText();
+     assert.match(receipt,/36.*金/);
+     assert.equal(await page.evaluate(()=>view.game.cities.shujun.gold),openingGold-36);
+     await panel.screenshot({path:stem+'-deposit.jpg',quality:88});
+    }
     await el('[data-order=cancel_repair]').click();
     await el('#order-confirm-accept').click();
     await page.waitForFunction(()=>!view.game.extension.taxation.cities.shujun.project.workers);
     assert.equal(await page.evaluate(()=>view.catalog.city_development.cities.shujun.assessment.protected.gold),kept.gold);
+    if(revised){
+     assert.equal(await page.evaluate(()=>view.game.cities.shujun.gold),openingGold);
+     assert.equal(await page.evaluate(()=>view.catalog.city_development.cities.shujun.assessment.protected.deposit),0);
+    }
     if(stage===5){
      await el('[data-order=adopt_salt]').click();
      await el('#order-confirm-accept').click();

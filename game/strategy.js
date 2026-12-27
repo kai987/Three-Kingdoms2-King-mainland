@@ -576,10 +576,12 @@
      t(' 批 · 每批 ',' 組・各 ')+m.cost+' 金 '+m.grain+t(' 糧',' 兵糧');
    const notes=[];
    const keep=catalog.city_development?.cities?.[id]?.assessment?.protected;
+   if(keep?.sites?.[m.id])notes.push(t('停工可退雇金 ','中断時の払戻額 ')+keep.sites[m.id]+' 金');
    if(keep&&!empty&&(m.next||building&&!m.running)){
     const periods=m.left||plan.turns;
     const gold=keep.gold+100+(m.next||0)+periods*Math.ceil(plan.workers/50);
     const grain=keep.grain+500+periods*plan.grain;
+    if(keep?.sites)notes.push(t('先存雇金 ','雇用費の積立 ')+periods*Math.ceil(plan.workers/50)+' 金');
     notes.push(t('含留俸與全期工料，開工需 ','俸給と全工期の費用を含む着工条件 ')+gold+' 金 · '+grain+t(' 糧',' 兵糧')+
      (game.cities[id].gold<gold||game.cities[id].grain<grain?t('（不足）','（不足）'):''));
    }
@@ -636,12 +638,18 @@
    t(' · 上月復籍 ',' · 前月の復籍 ')+row.restored+
    (row.census?t(' · 清查中',' · 調査中'):row.hidden?button('census',t('清戶 · 20 金一令','戸籍調査・20金と命令書1枚')):'')+'</p>'+
    (row.hidden?'<p class="small">'+t('清戶須人事官或民政官及另一名在城文吏。下月復籍，人口不變。','人事官か民政官と別の在城文吏が必要です。翌月復籍し、人口は変わりません。')+'</p>':''):'';
-  const project=row.project,keep=q.protected;
+  const project=row.project,keep=q.protected,bill=row.settlement;
+  const statement=bill&&keep?'<p data-settlement>'+
+   t('已另存工程雇金 ','工事の積立残高 ')+keep.deposit+t(' 金 · 庫內另留運費 ',' 金・輸送費の確保額 ')+keep.transport+' 金<br>'+
+   t('上月代發他城官俸 ','前月の他都市への支払 ')+bill.paid+t(' 金 · 他城代付 ',' 金・他都市の負担 ')+bill.covered+' 金<br>'+
+   t('折俸中，餘糧例付 ','現物支給のうち定例分 ')+bill.issued+t(' 金。僅動用超過 ',' 金相当。軍民の食糧 ')+keep.monthsOfGrain+
+   t(' 個月的餘糧，最高折抵金俸 ','か月分を超える余剰で、金の俸給の上限 ')+keep.percent+'%。</p>':'';
+
   const protectedPay=keep?'<p data-fiscal>'+t('三個月官俸與工程預留 ','俸給3か月分と工事の確保額 ')+
    keep.gold+' 金 · '+keep.grain+t(' 糧',' 兵糧')+'<br>'+
    t('上次折俸 ','前回の現物支給 ')+(row.stipend.grain||0)+t(' 糧抵 ',' 兵糧で ')+(row.stipend.gold||0)+t(' 金',' 金相当')+
    '</p><p class="small">'+t('欠俸時，先保三個月軍民口糧與工程用糧，再按本地售價以餘糧折俸。','俸給が不足した時は、軍民の食糧3か月分と工事用の糧を残し、余剰分を地元の売値で支給します。')+'</p>':'';
-  return '<fieldset data-service><legend>'+t('戶籍與役簿','戸籍と徭役')+'</legend>'+protectedPay+choices+roll+
+  return '<fieldset data-service><legend>'+t('戶籍與役簿','戸籍と徭役')+'</legend>'+protectedPay+statement+choices+roll+
    '<p>'+t('民廩可供民食約 ','民間備蓄は約 ')+(q.mouths?Math.floor(row.reserve*3/q.mouths):'—')+t(' 旬 · 本月役日 ',' 旬分・今月の役日 ')+row.days+t(' · 每千人 ',' · 千人当たり ')+per(row.days,registered)+
    t(' · 每千人戶調 ',' · 千人当たりの戸調 ')+per(q.due,registered)+' 金</p>'+
    (s.turn?'<p>'+t('上旬運輸 ','前旬の輸送 ')+s.transport+t(' · 工程 ',' · 工事 ')+s.works+
@@ -654,7 +662,7 @@
    (project.left?'<p>'+t('修繕 ','普請 ')+project.workers+t(' 人 · 尚需 ',' 人 · 残り ')+project.left+t(' 旬',' 旬')+button('cancel_repair',t('停工撤役 · 一令','工事中止・命令書1枚'))+'</p>':
     field(t('城邑修繕 · 三旬','都市の普請・3旬'),select('workers',[200,600,1200].map((n,i)=>[n,n+t(' 人 · 統治度 +',' 人・統治度 +')+(i+1)]),200))+
     '<p data-crew class="small"></p>'+button('repair_district',t('開工 · 一令','着工・命令書1枚')))+
-   '<p class="small">'+t('先留官俸。雇工每旬每 50 人 1 金，不足一隊進一。缺人或缺金則延工，已出發的運夫記欠薪。','俸給を先に確保。雇用は毎旬50人ごとに1金、端数切上げ。人手や資金不足で工事は延期、輸送中の未払賃金は繰越。')+'</p></fieldset>';
+   '<p class="small">'+(bill?t('每旬每 50 人雇金 1 金，零頭進一。動工先存全期雇金。實際徵發節省的金額逐旬退庫，撤役退餘款。','毎旬50人につき1金、端数切上げ。着工時に全額を積み立て、徴発で節約した分は毎旬、中止時は残額を返します。'):t('先留官俸。雇工每旬每 50 人 1 金，不足一隊進一。缺人或缺金則延工，已出發的運夫記欠薪。','俸給を先に確保。雇用は毎旬50人ごとに1金、端数切上げ。人手や資金不足で工事は延期、輸送中の未払賃金は繰越。'))+'</p></fieldset>';
  }
  panels.taxation={
   title:['賦役','賦役'],

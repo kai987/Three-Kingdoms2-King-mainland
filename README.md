@@ -20,6 +20,8 @@
 
 ⑮で徭役・雇用と都市の普請、⑯で直近3か月の負担と戸籍の離脱・復籍、⑰で魏・蜀・呉の地方施策とAIの判断が加わります。初期設定はオフです。[全シナリオの5年間の比較](docs/verification/tax-long/README.md)と[旬ごとの推移](docs/verification/tax-long/index.html)を確認できます。
 
+「⑰再改」では工事の雇用費を先に積み立て、交通がつながる自勢力の都市が俸給の不足分を負担します。軍民の食糧が一年分を上回る都市は、余剰分で金俸の最大15%を定例支給できます。新規開始時の試行設定です。[5年間の比較結果](docs/verification/reserves/README.md) · [旬ごとの比較](docs/verification/reserves/index.html)
+
 「⑰改」は都市ごとに俸給3か月分を確保し、着工前に全工期の費用を確認します。金不足時には余剰の兵糧を俸給に充てます。AIの定例減免は命令書を消費せず、1～2都市の勢力には最初の1年間は降伏勧告ができません。初期設定はオフです。[乱数シード3種の5年間の検証](docs/verification/fiscal/README.md) · [旬ごとの比較](docs/verification/fiscal/index.html)
 
 ## 鉱冶と製塩の試行

@@ -1,0 +1,556 @@
+{
+ "18402/215-08": {
+  "diagnosis": {
+   "shu": {
+    "aboveYear": 10899069,
+    "cityMonths": 1909,
+    "covered": 0,
+    "due": 48606,
+    "free": 35932854,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 13081,
+    "shortGrain": 0,
+    "substitution": 1490,
+    "top": [
+     [
+      "badong",
+      4772
+     ],
+     [
+      "baxi",
+      3325
+     ],
+     [
+      "wuling",
+      2334
+     ],
+     [
+      "yinping",
+      1363
+     ],
+     [
+      "zitong",
+      1025
+     ]
+    ]
+   },
+   "world": {
+    "aboveYear": 120097149,
+    "cityMonths": 10548,
+    "covered": 0,
+    "due": 168915,
+    "free": 251970983,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 27292,
+    "shortGrain": 40,
+    "substitution": 4087,
+    "top": [
+     [
+      "badong",
+      4772
+     ],
+     [
+      "baxi",
+      3325
+     ],
+     [
+      "wudu",
+      2902
+     ],
+     [
+      "jinan",
+      2650
+     ],
+     [
+      "wuling",
+      2334
+     ]
+    ]
+   }
+  },
+  "followup": {
+   "shu": {
+    "aboveYear": 11043698,
+    "cityMonths": 1536,
+    "covered": 14069,
+    "due": 44467,
+    "free": 33530497,
+    "issued": 706,
+    "paid": 14069,
+    "shortGold": 0,
+    "shortGrain": 0,
+    "substitution": 1077,
+    "top": []
+   },
+   "world": {
+    "aboveYear": 116319550,
+    "cityMonths": 10611,
+    "covered": 30106,
+    "due": 161229,
+    "free": 246674473,
+    "issued": 3155,
+    "paid": 30106,
+    "shortGold": 0,
+    "shortGrain": 3002,
+    "substitution": 4793,
+    "top": []
+   }
+  }
+ },
+ "18402/217-07": {
+  "diagnosis": {
+   "shu": {
+    "aboveYear": 3965585,
+    "cityMonths": 704,
+    "covered": 0,
+    "due": 25026,
+    "free": 11959375,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 8865,
+    "shortGrain": 0,
+    "substitution": 200,
+    "top": [
+     [
+      "badong",
+      6233
+     ],
+     [
+      "baxi",
+      1499
+     ],
+     [
+      "jiameng",
+      606
+     ],
+     [
+      "zitong",
+      464
+     ],
+     [
+      "yinping",
+      63
+     ]
+    ]
+   },
+   "world": {
+    "aboveYear": 147694862,
+    "cityMonths": 10697,
+    "covered": 0,
+    "due": 160605,
+    "free": 270496936,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 32063,
+    "shortGrain": 6364,
+    "substitution": 1782,
+    "top": [
+     [
+      "badong",
+      6233
+     ],
+     [
+      "wudu",
+      4405
+     ],
+     [
+      "hanzhong",
+      3566
+     ],
+     [
+      "xincheng",
+      2963
+     ],
+     [
+      "changsha",
+      2805
+     ]
+    ]
+   }
+  },
+  "followup": {
+   "shu": {
+    "aboveYear": 1429964,
+    "cityMonths": 797,
+    "covered": 3036,
+    "due": 31390,
+    "free": 9377087,
+    "issued": 64,
+    "paid": 3036,
+    "shortGold": 5932,
+    "shortGrain": 0,
+    "substitution": 134,
+    "top": [
+     [
+      "badong",
+      3548
+     ],
+     [
+      "fuling",
+      2384
+     ]
+    ]
+   },
+   "world": {
+    "aboveYear": 121527670,
+    "cityMonths": 10621,
+    "covered": 25676,
+    "due": 161421,
+    "free": 244458503,
+    "issued": 2146,
+    "paid": 25676,
+    "shortGold": 5958,
+    "shortGrain": 9331,
+    "substitution": 3182,
+    "top": [
+     [
+      "badong",
+      3548
+     ],
+     [
+      "fuling",
+      2384
+     ],
+     [
+      "khovd",
+      26
+     ]
+    ]
+   }
+  }
+ },
+ "18402/279-11": {
+  "diagnosis": {
+   "shu": {
+    "top": []
+   },
+   "world": {
+    "aboveYear": 347454136,
+    "cityMonths": 11130,
+    "covered": 0,
+    "due": 72657,
+    "free": 554835347,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 1425,
+    "shortGrain": 0,
+    "substitution": 612,
+    "top": [
+     [
+      "fuling",
+      634
+     ],
+     [
+      "kapisa",
+      510
+     ],
+     [
+      "dongjun",
+      192
+     ],
+     [
+      "kerulen",
+      78
+     ],
+     [
+      "wuyuan",
+      10
+     ]
+    ]
+   }
+  },
+  "followup": {
+   "shu": {
+    "top": []
+   },
+   "world": {
+    "aboveYear": 369939293,
+    "cityMonths": 11129,
+    "covered": 448,
+    "due": 73007,
+    "free": 575300769,
+    "issued": 3271,
+    "paid": 448,
+    "shortGold": 0,
+    "shortGrain": 0,
+    "substitution": 3858,
+    "top": []
+   }
+  }
+ },
+ "20810/219-07": {
+  "diagnosis": {
+   "shu": {
+    "aboveYear": 737771,
+    "cityMonths": 672,
+    "covered": 0,
+    "due": 31837,
+    "free": 8231149,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 13885,
+    "shortGrain": 0,
+    "substitution": 936,
+    "top": [
+     [
+      "baxi",
+      6267
+     ],
+     [
+      "fuling",
+      6088
+     ],
+     [
+      "wenshan",
+      1066
+     ],
+     [
+      "guanghan",
+      464
+     ]
+    ]
+   },
+   "world": {
+    "aboveYear": 162211726,
+    "cityMonths": 10719,
+    "covered": 0,
+    "due": 149594,
+    "free": 299924479,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 25991,
+    "shortGrain": 487,
+    "substitution": 2695,
+    "top": [
+     [
+      "baxi",
+      6267
+     ],
+     [
+      "fuling",
+      6088
+     ],
+     [
+      "lingling",
+      3885
+     ],
+     [
+      "hanzhong",
+      2311
+     ],
+     [
+      "guiyang",
+      2070
+     ]
+    ]
+   }
+  },
+  "followup": {
+   "shu": {
+    "aboveYear": 4264357,
+    "cityMonths": 553,
+    "covered": 1754,
+    "due": 19108,
+    "free": 13833371,
+    "issued": 193,
+    "paid": 1754,
+    "shortGold": 4831,
+    "shortGrain": 0,
+    "substitution": 581,
+    "top": [
+     [
+      "fuling",
+      4831
+     ]
+    ]
+   },
+   "world": {
+    "aboveYear": 146337830,
+    "cityMonths": 10641,
+    "covered": 16935,
+    "due": 141985,
+    "free": 287709115,
+    "issued": 2746,
+    "paid": 16935,
+    "shortGold": 5344,
+    "shortGrain": 2131,
+    "substitution": 5629,
+    "top": [
+     [
+      "fuling",
+      4831
+     ],
+     [
+      "zangke",
+      332
+     ],
+     [
+      "lingling",
+      181
+     ]
+    ]
+   }
+  }
+ },
+ "20810/263-05": {
+  "diagnosis": {
+   "shu": {
+    "aboveYear": 12610361,
+    "cityMonths": 1127,
+    "covered": 0,
+    "due": 10601,
+    "free": 34082045,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 0,
+    "shortGrain": 0,
+    "substitution": 0,
+    "top": []
+   },
+   "world": {
+    "aboveYear": 274574971,
+    "cityMonths": 11012,
+    "covered": 0,
+    "due": 98812,
+    "free": 450923372,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 4271,
+    "shortGrain": 2109,
+    "substitution": 1422,
+    "top": [
+     [
+      "xiyu",
+      1172
+     ],
+     [
+      "jianan",
+      1074
+     ],
+     [
+      "kapisa",
+      956
+     ],
+     [
+      "hepu",
+      743
+     ],
+     [
+      "guiyang",
+      156
+     ]
+    ]
+   }
+  },
+  "followup": {
+   "shu": {
+    "aboveYear": 20137210,
+    "cityMonths": 1545,
+    "covered": 7,
+    "due": 14869,
+    "free": 50370604,
+    "issued": 214,
+    "paid": 7,
+    "shortGold": 0,
+    "shortGrain": 0,
+    "substitution": 220,
+    "top": []
+   },
+   "world": {
+    "aboveYear": 232513005,
+    "cityMonths": 11015,
+    "covered": 2764,
+    "due": 100744,
+    "free": 410754734,
+    "issued": 3014,
+    "paid": 2764,
+    "shortGold": 0,
+    "shortGrain": 678,
+    "substitution": 4434,
+    "top": []
+   }
+  }
+ },
+ "26305/202-06": {
+  "diagnosis": {
+   "shu": {
+    "top": []
+   },
+   "world": {
+    "aboveYear": 130603215,
+    "cityMonths": 10241,
+    "covered": 0,
+    "due": 146009,
+    "free": 264007763,
+    "issued": 0,
+    "paid": 0,
+    "shortGold": 13780,
+    "shortGrain": 0,
+    "substitution": 3622,
+    "top": [
+     [
+      "badong",
+      3284
+     ],
+     [
+      "henan",
+      3082
+     ],
+     [
+      "fuling",
+      2495
+     ],
+     [
+      "kapisa",
+      1509
+     ],
+     [
+      "tianshui",
+      1160
+     ]
+    ]
+   }
+  },
+  "followup": {
+   "shu": {
+    "top": []
+   },
+   "world": {
+    "aboveYear": 98663211,
+    "cityMonths": 10272,
+    "covered": 15092,
+    "due": 158125,
+    "free": 226378078,
+    "issued": 4678,
+    "paid": 15092,
+    "shortGold": 597,
+    "shortGrain": 488,
+    "substitution": 6967,
+    "top": [
+     [
+      "chaisang",
+      334
+     ],
+     [
+      "qichun",
+      169
+     ],
+     [
+      "guangling",
+      39
+     ],
+     [
+      "shangyong",
+      34
+     ],
+     [
+      "jianan",
+      21
+     ]
+    ]
+   }
+  }
+ }
+}

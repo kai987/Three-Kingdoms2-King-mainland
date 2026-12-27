@@ -93,8 +93,13 @@ def pay_city(state, city, previous, shortfalls):
     stipend = (state.extension['taxation']['cities'][city.id]['stipend']
                if 'fiscal_balance' in state.extension else {})
     credit = stipend.get('gold', 0)
+    if state.extension.get('fiscal_balance') == 2:
+        bill = state.extension['taxation']['cities'][city.id].get('settlement', {})
+        credit += bill.get('covered', 0)
+        available['gold'] -= bill.get('issued', 0)
     extra = stipend.get('grain', 0)
-    if credit > totals['gold']-available['gold'] or extra > city.grain-available['grain']:
+    if (available['gold'] < 0 or credit > totals['gold']-available['gold']
+            or extra > city.grain-available['grain']):
         raise ValueError('Stale payroll quote')
     available['gold'] += credit
     prefix = dict(gold=0, grain=0)

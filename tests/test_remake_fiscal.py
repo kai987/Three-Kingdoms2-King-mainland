@@ -35,7 +35,7 @@ class Fiscal(unittest.TestCase):
     def test_legacy_and_round_trip(self):
         self.assertEqual(self.opening,self.ss.export_save(compact=True))
         self.assertTrue(fiscal.enabled(self.state))
-        for v in (True,0,2,'1',{}):
+        for v in (True,0,3,'1',{}):
             with self.assertRaises(GameError):
                 fiscal.enable(self.state,v)
         self.state.extension.pop(fiscal.FIELD)

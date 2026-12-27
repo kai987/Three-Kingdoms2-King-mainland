@@ -26,17 +26,18 @@ const cases=read('cases').full,report=read('summary');
     let checked=0;
     for(const c of cases){
      set('seed',c.seed);set('key',c.key);set('turn',180);
-     for(const field of [1,2,3,5,6]){
+     for(const field of c.shu?[1,2,3,5,6,7,8]:[1,2,3,5,6]){
       set('metric',field);render();
       const values=['va','vb'].map(id=>Number(document.getElementById(id).textContent.replace(/[,%]/g,'')));
-      const expected=field===6?c.rates.smallLoss:field===5?c.rates.arrears:[c.end.base[field],c.end.trial[field]];
+      const expected=field===8?[c.base.shortage,c.trial.shortage]:
+        field===7?[c.shu.left.officerTurns,c.shu.right.officerTurns]:field===6?c.rates.smallLoss:field===5?c.rates.arrears:[c.end.base[field],c.end.trial[field]];
       if(!values.every((v,i)=>Number.isFinite(v)&&Math.abs(v-expected[i])<=.00501))throw Error(c.key+' metric '+field);
       checked++;
      }
     }
     return checked;
    },cases);
-   assert.equal(count,cases.length*5);
+   assert.equal(count,cases.length*(cases[0].shu?7:5));
    await page.locator('#seed').selectOption(String(cases[0].seed));
    await page.locator('#metric').selectOption('4');
    await page.locator('#all button').first().click();

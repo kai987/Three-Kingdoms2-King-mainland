@@ -48,8 +48,12 @@ def register(state, city):
     stage = state.extension[FIELD]['stage']
     if stage>=3:
         service.initialize(row,old,stage)
+        if old and 'deposit' in old['project']:
+            from . import fiscal
+            fiscal.refund(city, old['project'])
     if 'fiscal_balance' in state.extension:
-        row['stipend'] = {}
+        from . import fiscal
+        fiscal.initialize_receipt(state, row)
     accounts[city.id] = row
     return row
 
@@ -337,6 +341,8 @@ def preview(game,state,city,index,entry,menu,factors,upkeep,labor):
         from . import fiscal
         keep, food = fiscal.floors(state,city)
         q['protected'] = dict(gold=keep,grain=food,months=fiscal.MONTHS)
+        if fiscal.revised(state):
+            q['protected'].update(fiscal.works_view(state, city))
     entry['income']['gold'] = q['cash']
     entry['income']['grain'] -= q['rebate']+q.get('outside',0)
     return q
@@ -363,6 +369,8 @@ def validate(game,state):
     from . import fiscal
     if fiscal.FIELD in state.extension:
         fields.add('stipend')
+        if fiscal.revised(state, 2):
+            fields.add('settlement')
     for key,r in data['cities'].items():
         check(type(r) is dict and set(r)==fields and r['owner']==state.cities[key].owner
               and policy_valid(r['policy'],data['stage']) and nat(r['raised'],0,now)
@@ -372,6 +380,12 @@ def validate(game,state):
             service.validate(state,key,r,data['stage'],check,now)
             if fiscal.FIELD in state.extension:
                 fiscal.check_stipend(r,check)
+                if fiscal.revised(state, 2):
+                    bill = r['settlement']
+                    check(type(bill) is dict and set(bill)=={'paid','covered','issued'}
+                          and all(nat(value) for value in bill.values())
+                          and bill['issued'] <= r['stipend'].get('gold', 0)
+                          and not (bill['covered'] and (bill['paid'] or bill['issued'])))
         d,q = r['debt'],r['last']
         check(type(d) is dict and type(q) is dict and not (r['war'] and d))
         if data['stage']==1:

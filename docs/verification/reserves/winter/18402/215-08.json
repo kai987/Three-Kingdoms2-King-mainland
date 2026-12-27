@@ -1,0 +1,837 @@
+{
+ "gaps": [
+  {
+   "city": "liaoxi",
+   "day": 1,
+   "missing": 353,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 82
+    },
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 85
+    },
+    {
+     "covered": 75,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 88
+    }
+   ],
+   "turn": 91,
+   "year": 218
+  },
+  {
+   "city": "liaoxi",
+   "day": 11,
+   "missing": 209,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 85
+    },
+    {
+     "covered": 75,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 88
+    },
+    {
+     "covered": 75,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 91
+    }
+   ],
+   "turn": 92,
+   "year": 218
+  },
+  {
+   "city": "badong",
+   "day": 21,
+   "missing": 88,
+   "month": 2,
+   "owner": "shu",
+   "recent": [
+    {
+     "covered": 75,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 85
+    },
+    {
+     "covered": 74,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 88
+    },
+    {
+     "covered": 69,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 91
+    }
+   ],
+   "turn": 93,
+   "year": 218
+  },
+  {
+   "city": "hanzhong",
+   "day": 21,
+   "missing": 911,
+   "month": 12,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 58,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 115
+    },
+    {
+     "covered": 58,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 118
+    },
+    {
+     "covered": 59,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 121
+    }
+   ],
+   "turn": 123,
+   "year": 218
+  },
+  {
+   "city": "badong",
+   "day": 21,
+   "missing": 98,
+   "month": 12,
+   "owner": "shu",
+   "recent": [
+    {
+     "covered": 92,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 115
+    },
+    {
+     "covered": 98,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 118
+    },
+    {
+     "covered": 98,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 121
+    }
+   ],
+   "turn": 123,
+   "year": 218
+  },
+  {
+   "city": "hanzhong",
+   "day": 11,
+   "missing": 165,
+   "month": 1,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 58,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 118
+    },
+    {
+     "covered": 59,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 121
+    },
+    {
+     "covered": 58,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 124
+    }
+   ],
+   "turn": 125,
+   "year": 219
+  },
+  {
+   "city": "hanzhong",
+   "day": 21,
+   "missing": 920,
+   "month": 1,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 58,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 118
+    },
+    {
+     "covered": 59,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 121
+    },
+    {
+     "covered": 58,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 124
+    }
+   ],
+   "turn": 126,
+   "year": 219
+  },
+  {
+   "city": "xincheng",
+   "day": 21,
+   "missing": 1288,
+   "month": 1,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 46,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 118
+    },
+    {
+     "covered": 46,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 121
+    },
+    {
+     "covered": 47,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 124
+    }
+   ],
+   "turn": 126,
+   "year": 219
+  },
+  {
+   "city": "hanzhong",
+   "day": 11,
+   "missing": 582,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 59,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 121
+    },
+    {
+     "covered": 58,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 124
+    },
+    {
+     "covered": 63,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 127
+    }
+   ],
+   "turn": 128,
+   "year": 219
+  },
+  {
+   "city": "wudu",
+   "day": 11,
+   "missing": 195,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 43,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 121
+    },
+    {
+     "covered": 38,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 124
+    },
+    {
+     "covered": 40,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 127
+    }
+   ],
+   "turn": 128,
+   "year": 219
+  },
+  {
+   "city": "xincheng",
+   "day": 21,
+   "missing": 422,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 46,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 121
+    },
+    {
+     "covered": 47,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 124
+    },
+    {
+     "covered": 50,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 127
+    }
+   ],
+   "turn": 129,
+   "year": 219
+  },
+  {
+   "city": "wudu",
+   "day": 21,
+   "missing": 700,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 43,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 121
+    },
+    {
+     "covered": 38,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 124
+    },
+    {
+     "covered": 40,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 127
+    }
+   ],
+   "turn": 129,
+   "year": 219
+  },
+  {
+   "city": "hanzhong",
+   "day": 11,
+   "missing": 609,
+   "month": 12,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 87,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 151
+    },
+    {
+     "covered": 104,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 106,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    }
+   ],
+   "turn": 158,
+   "year": 219
+  },
+  {
+   "city": "wudu",
+   "day": 11,
+   "missing": 657,
+   "month": 12,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 78,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 151
+    },
+    {
+     "covered": 79,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    }
+   ],
+   "turn": 158,
+   "year": 219
+  },
+  {
+   "city": "xincheng",
+   "day": 21,
+   "missing": 528,
+   "month": 12,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 65,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 151
+    },
+    {
+     "covered": 52,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 52,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    }
+   ],
+   "turn": 159,
+   "year": 219
+  },
+  {
+   "city": "wudu",
+   "day": 21,
+   "missing": 587,
+   "month": 12,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 78,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 151
+    },
+    {
+     "covered": 79,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    }
+   ],
+   "turn": 159,
+   "year": 219
+  },
+  {
+   "city": "xincheng",
+   "day": 1,
+   "missing": 82,
+   "month": 1,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 65,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 151
+    },
+    {
+     "covered": 52,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 52,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    }
+   ],
+   "turn": 160,
+   "year": 220
+  },
+  {
+   "city": "wudu",
+   "day": 1,
+   "missing": 129,
+   "month": 1,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 78,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 151
+    },
+    {
+     "covered": 79,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    }
+   ],
+   "turn": 160,
+   "year": 220
+  },
+  {
+   "city": "liaoxi",
+   "day": 1,
+   "missing": 473,
+   "month": 1,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 90,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 151
+    },
+    {
+     "covered": 85,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 90,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    }
+   ],
+   "turn": 160,
+   "year": 220
+  },
+  {
+   "city": "wudu",
+   "day": 11,
+   "missing": 267,
+   "month": 1,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 79,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    },
+    {
+     "covered": 72,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 160
+    }
+   ],
+   "turn": 161,
+   "year": 220
+  },
+  {
+   "city": "liaoxi",
+   "day": 11,
+   "missing": 700,
+   "month": 1,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 85,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 90,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    },
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 160
+    }
+   ],
+   "turn": 161,
+   "year": 220
+  },
+  {
+   "city": "hanzhong",
+   "day": 21,
+   "missing": 346,
+   "month": 1,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 104,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 106,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    },
+    {
+     "covered": 96,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 160
+    }
+   ],
+   "turn": 162,
+   "year": 220
+  },
+  {
+   "city": "wudu",
+   "day": 1,
+   "missing": 54,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 79,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 154
+    },
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    },
+    {
+     "covered": 72,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 160
+    }
+   ],
+   "turn": 163,
+   "year": 220
+  },
+  {
+   "city": "wudu",
+   "day": 11,
+   "missing": 234,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    },
+    {
+     "covered": 72,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 160
+    },
+    {
+     "covered": 73,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 163
+    }
+   ],
+   "turn": 164,
+   "year": 220
+  },
+  {
+   "city": "hanzhong",
+   "day": 21,
+   "missing": 407,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 106,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    },
+    {
+     "covered": 96,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 160
+    },
+    {
+     "covered": 98,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 163
+    }
+   ],
+   "turn": 165,
+   "year": 220
+  },
+  {
+   "city": "wudu",
+   "day": 21,
+   "missing": 212,
+   "month": 2,
+   "owner": "wei",
+   "recent": [
+    {
+     "covered": 80,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 157
+    },
+    {
+     "covered": 72,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 160
+    },
+    {
+     "covered": 73,
+     "credit": 0,
+     "issued": 0,
+     "paid": 0,
+     "turn": 163
+    }
+   ],
+   "turn": 165,
+   "year": 220
+  }
+ ],
+ "save": "151fbfa260fe318cad2f9f30715c5e42a4f8f7d3299907a9ea66e099321c086a"
+}

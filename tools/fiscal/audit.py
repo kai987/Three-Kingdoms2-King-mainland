@@ -82,7 +82,17 @@ def install(run, path, arm, seed, key):
         if credit:
             counts['inKind'] += credit['gold']
             counts['inKindGrain'] += credit['grain']
-        assert before[0]-city.gold+credit.get('gold',0)==sum(r['gold_paid'] for r in result.values())
+        bill = state.extension['taxation']['cities'][city.id].get('settlement', {})
+        if bill:
+            counts['covered'] += bill['covered']
+            counts['paid'] += bill['paid']
+            counts['issued'] += bill['issued']
+            if bill['issued']:
+                counts['rotatingCities'] += 1
+            if arm=='final' and city.owner=='shu' and state.turn>36:
+                counts['shuCovered'] += bill['covered']
+                counts['shuMissing'] += sum(r['gold']-r['gold_paid'] for r in result.values())
+        assert before[0]-city.gold+credit.get('gold',0)+bill.get('covered',0)==sum(r['gold_paid'] for r in result.values())
         assert before[1]-city.grain-credit.get('grain',0)==sum(r['grain_paid'] for r in result.values())
         for receipt in result.values():
             for field in ('gold','grain'):
@@ -91,6 +101,7 @@ def install(run, path, arm, seed, key):
         return result
 
     def record(state):
+        assert counts['covered'] == counts['paid']
         rows.append(dict(counts))
         counts.clear()
         return sample(state)

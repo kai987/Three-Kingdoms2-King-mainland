@@ -71,10 +71,12 @@ def order(game,state,city,row,data,*,eligible=None):
         fiscal.require_funding(state,city,dict(workers=size,turns=3,gold=0,grain=0),mine=False)
         command_books.spend(state,city,'strategy')
         row['project'] = dict(workers=size,left=3)
+        fiscal.deposit(state, city, row['project'], size)
     elif action=='cancel_repair':
         strategy.check_keys(data)
         strategy.check(bool(row['project']))
         command_books.spend(state,city,'strategy')
+        fiscal.refund(city, row['project'])
         row['project'] = {}
     elif action=='census':
         strategy.check_keys(data)
@@ -174,17 +176,22 @@ def shift(state,city,row,allocation):
     total = demand = carriers
     local = 0
 
-    def assign(size,ready):
-        nonlocal total, demand, local
+    prepaid = fiscal.revised(state)
+    released = 0
+
+    def assign(size, ready, job):
+        nonlocal total, demand, local, released
         demand += size
-        if not ready or total+size>limit+cash*50:
+        if not ready or (not prepaid and total+size>limit+cash*50):
             return False
+        if prepaid:
+            released += fiscal.release(job, size)
         total += size
         local += size
         return True
 
     project = row['project']
-    if project and assign(project['workers'],jobs.get('civic')==project['workers']):
+    if project and assign(project['workers'],jobs.get('civic')==project['workers'], project):
         project['left'] -= 1
         if not project['left']:
             h = residents(state,city.id)
@@ -196,16 +203,19 @@ def shift(state,city,row,allocation):
         if 'left' in mine:
             plan = mining.project(site,mine['level'])
             ready = staffed and grain>=500+plan['grain']
-            staffed = assign(plan['workers'],ready)
+            staffed = assign(plan['workers'],ready,mine)
             allocation['sites'][site] = staffed
             if staffed:
                 grain -= plan['grain']
     drafted = min(total,limit)
     hired = total-drafted
     bill = (hired+49)//50
-    cost = previous+min(bill,cash)
-    row['unpaid'] += max(0,bill-cash)
-    city.gold -= cost
+    # In-transit arrears cannot draw on the works account. The marginal
+    # cost of local workers uses the existing combined rounding rule.
+    priority = (max(0, carriers-limit)+49)//50 if prepaid else bill
+    cost = previous + min(priority, cash) + (bill-priority)
+    row['unpaid'] += max(0,priority-cash)
+    city.gold += released-cost
     covered = min(cost,row.get('sales',0))
     if covered:
         row['sales'] -= covered
@@ -341,8 +351,9 @@ def validate(state,key,row,stage,check,now):
               and s['hired']+s['days']//10==s['transport']+s['works']==s['demand']-s['short']
               and s['covered']<=s['wages'] and s['arrears']==row['unpaid'])
     project = row['project']
-    check(type(project) is dict and (not project or (set(project)=={'workers','left'}
-          and nat(project['workers']) and project['workers'] in CREWS and nat(project['left'],1,3))))
+    check(type(project) is dict and (not project or (set(project)-{'deposit'}=={'workers','left'}
+          and nat(project['workers']) and project['workers'] in CREWS and nat(project['left'],1,3)
+          and fiscal.valid_deposit(state,project,True,project['workers']))))
     history = row['history']
     check(type(history) is list and len(history)<=3)
     for i,r in enumerate(history):

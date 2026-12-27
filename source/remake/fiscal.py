@@ -4,7 +4,11 @@ from .errors import GameError
 
 FIELD = 'fiscal_balance'
 FEATURES = 3
+# Only isolated observation processes lower this for paired trials.
+RESERVE_PHASE = 3
 MONTHS = 3
+ROTATION_MONTHS = 12
+ROTATION_PERCENT = 15
 # Only geography is static. Actual host, ownership, project and roster are
 # re-read on every quote, including two consecutive orders on the same day.
 _SITES = {}
@@ -14,11 +18,15 @@ for _site, (*_, _epochs) in mining.SITES.items():
 
 
 def enabled(state, phase=1):
-    return state.extension.get(FIELD) == 1 and FEATURES >= phase
+    return state.extension.get(FIELD) in (1, 2) and FEATURES >= phase
+
+
+def revised(state, phase=1):
+    return state.extension.get(FIELD) == 2 and RESERVE_PHASE >= phase
 
 
 def compatible(state, version):
-    return type(version) is int and version == 1 and state.extension.get('taxation', {}).get('stage') == 5
+    return type(version) is int and version in (1, 2) and state.extension.get('taxation', {}).get('stage') == 5
 
 
 def enable(state, version):
@@ -26,12 +34,50 @@ def enable(state, version):
         raise GameError('留俸與守備須啟用第十七階段賦役。')
     state.extension[FIELD] = version
     for row in state.extension['taxation']['cities'].values():
-        row['stipend'] = {}
+        initialize_receipt(state, row)
+
+
+def initialize_receipt(state, row):
+    row['stipend'] = {}
+    if revised(state, 2):
+        row['settlement'] = dict(paid=0, covered=0, issued=0)
 
 
 def wages(workers, turns):
     # Assume no free labor. Each ten-day crew is billed in whole lots.
     return ((workers + 49) // 50) * turns
+
+
+def deposit(state, city, job, workers):
+    """After accepting a job, segregate only unworked shifts from usable cash."""
+    if revised(state):
+        amount = wages(workers, job['left'])
+        if 'deposit' in job or city.gold < amount:
+            raise ValueError('Invalid construction deposit')
+        city.gold -= amount
+        job['deposit'] = amount
+
+
+def refund(city, job):
+    city.gold += job.pop('deposit', 0)
+
+
+def release(job, workers):
+    """One staffed shift, before the remaining duration is reduced."""
+    amount = wages(workers, 1)
+    if job['deposit'] != amount * job['left']:
+        raise ValueError('Invalid prepaid shift')
+    if job['left'] == 1:
+        del job['deposit']
+    else:
+        job['deposit'] -= amount
+    return amount
+
+
+def valid_deposit(state, job, active, workers):
+    if revised(state) and active:
+        return type(job.get('deposit')) is int and job['deposit'] == wages(workers, job['left'])
+    return 'deposit' not in job
 
 
 def commitments(state, city):
@@ -40,16 +86,31 @@ def commitments(state, city):
     row = state.extension['taxation']['cities'][city.id]
     gold, grain = row['unpaid'], 0
     repair = row['project']
-    if repair:
+    if revised(state):
+        # One month's buffer at the last observed transport headcount.
+        gold += wages(row['shift'].get('transport', 0), 3)
+    elif repair:
         gold += wages(repair['workers'], repair['left'])
     sites = (industry.pool(state) or {}).get('mining', {})
     for key in _SITES.get(city.id, ()):
         site = sites.get(key)
         if site and site['city'] == city.id and site['running'] and 'left' in site:
             spec = mining.project(key, site['level'])
-            gold += wages(spec['workers'], site['left'])
+            if not revised(state):
+                gold += wages(spec['workers'], site['left'])
             grain += spec['grain'] * site['left']
     return gold, grain
+
+
+def works_view(state, city):
+    from . import industry
+    row = state.extension['taxation']['cities'][city.id]
+    mines = industry.pool(state)['mining']
+    deposits = {k: mines[k]['deposit'] for k in sorted(_SITES.get(city.id, ()))
+                if k in mines and mines[k]['city'] == city.id and 'deposit' in mines[k]}
+    total = sum(deposits.values()) + row['project'].get('deposit', 0)
+    return dict(deposit=total, sites=deposits, transport=wages(row['shift'].get('transport', 0), 3),
+                monthsOfGrain=ROTATION_MONTHS, percent=ROTATION_PERCENT)
 
 
 def floors(state, city, gold=0, grain=0, *, due=None):
@@ -77,42 +138,116 @@ def require_funding(state, city, spec, **options):
         raise GameError('須先留足三個月官俸、欠薪及在建工程款，再備齊全期雇金與工糧。')
 
 
-def in_kind(game, state):
-    """One monthly snapshot immediately before payroll. All debits are local.
+def districts(game, state, eligible):
+    """Mutual active routes, current owners, no transit through a third party."""
+    edges = {k: set() for k in eligible}
+    for route in game._known_routes(state):
+        a, b = route['from'], route['to']
+        if (a in edges and b in edges and not route.get('one_way')
+                and state.cities[a].owner == state.cities[b].owner):
+            edges[a].add(b)
+            edges[b].add(a)
+    seen = set()
+    for key in sorted(edges):
+        if key in seen:
+            continue
+        group, stack = set(), [key]
+        while stack:
+            item = stack.pop()
+            if item not in group:
+                group.add(item)
+                stack.extend(edges[item]-group)
+        seen.update(group)
+        yield sorted(group)
 
-    A quote expires on any change to stock, commitments, roster or ownership.
-    Payroll changes only the city being paid. Do not sell to the market, mint
-    cash or spend grain already committed to military and civilian consumption.
-    """
-    from . import city_economy, facilities, strategic_granary
+
+def _shares(keys, weights, amount):
+    """Deterministic cumulative division. No remainder is lost or counted twice."""
+    total = sum(weights.get(k, 0) for k in keys)
+    prefix = paid = 0
+    for k in keys:
+        if weights.get(k, 0):
+            prefix += weights[k]
+            cumulative = amount * prefix // total
+            yield k, cumulative-paid
+            paid = cumulative
+
+
+def family_pay(game, state, accounts, eligible, offers, needs):
+    # A household can collect the money portion locally at another treasury.
+    # No supplies or spendable cash arrive at the officer's field posting.
+    if not offers or not needs:
+        return
+    for keys in districts(game, state, eligible):
+        amount = min(sum(offers.get(k,0) for k in keys), sum(needs.get(k,0) for k in keys))
+        if not amount:
+            continue
+        for k, value in _shares(keys, offers, amount):
+            state.cities[k].gold -= value
+            accounts[k]['settlement']['paid'] = value
+        for k, value in _shares(keys, needs, amount):
+            accounts[k]['settlement']['covered'] = value
+
+
+def in_kind(game, state):
+    """Plan once under the existing month guard. Keep all grain local."""
+    from . import city_economy, civil_staff, domestic, facilities, strategic_granary
     accounts = state.extension['taxation']['cities']
+    shared = revised(state, 2)
+    rotate = revised(state, 3)
+    eligible, offers, needs = set(), {}, {}
     garrison = None
     with strategic_granary.quote_commitments(state):
         for key, city in state.cities.items():
             row = accounts[key]
-            row['stipend'] = {}
-            if city.owner == 'neutral' or not city.roster.officer_ids:
+            initialize_receipt(state, row)
+            if city.owner == 'neutral' or (shared and not civil_staff._active(game, state, city)):
+                continue
+            if not shared and not city.roster.officer_ids:
                 continue
             due = payroll.monthly_due(state, city)
             short = due['gold'] - city.gold
-            if (short <= 0 or row['debt'] or row['hungry']
-                    or (row['history'] and row['history'][-1]['hungry'])):
+            hardship = row['debt'] or row['hungry'] or (row['history'] and row['history'][-1]['hungry'])
+            if shared:
+                eligible.add(key)
+                if short > 0:
+                    needs[key] = short
+                elif not hardship:
+                    policy = domestic.appointments(state, city.owner).get('policy', {})
+                    keep = floors(state, city, max(100, policy.get('gold_floor', 0)), due=due)[0]
+                    if city.gold > keep:
+                        offers[key] = city.gold - keep
+            if hardship or (short <= 0 and not (rotate and due['gold'])):
                 continue
             if garrison is None:
                 garrison = city_economy.garrison_grain(game, state)
             town = city_economy.town_level(game, state, key)
             population = state.extension['city_development']['cities'][key]['population']
-            monthly = city_economy.civilian_grain(population, town, state=state) + garrison.get(key, 0)
-            keep = MONTHS * (monthly + due['grain']) + commitments(state, city)[1]
-            spare = strategic_granary.available(state, city) - keep
+            civilian = city_economy.civilian_grain(population, town, state=state)
+            monthly = civilian + garrison.get(key, 0) + due['grain']
+            free = strategic_granary.available(state, city) - commitments(state, city)[1]
+            spare = free - MONTHS * monthly
             if spare <= 0:
                 continue
             batch = facilities._rule(game, 'trade_batch_grain')
             rate = facilities.market_rate(game, town, 'sell', state.month, state=state, city=key)
-            credit = min(short, spare * rate // batch)
+            # Emergency substitution can use the original three-month floor.
+            # Regular grain pay may only use stocks above the annual buffer.
+            credit = min(max(0, short), spare * rate // batch)
+            if rotate:
+                annual = max(0, free - ROTATION_MONTHS * monthly)
+                allowance = min(due['gold'] * ROTATION_PERCENT // 100, annual * rate // batch)
+                if allowance > credit:
+                    extra = allowance - credit
+                    row['settlement']['issued'] = extra
+                    credit = allowance
             if credit:
                 row['stipend'] = dict(gold=credit, grain=(credit * batch + rate - 1) // rate,
                                       batch=batch, rate=rate)
+                if shared and short > 0:
+                    needs[key] = max(0, short-credit)
+    if shared:
+        family_pay(game, state, accounts, eligible, offers, needs)
 
 
 def check_stipend(row, check):

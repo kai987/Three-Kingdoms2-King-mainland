@@ -154,10 +154,14 @@ def reconcile(state, p):
             if not row:
                 p['mining'][key] = dict(city=city, level=0, extracted=0, running=False)
             elif row['city'] != city or p['towns'][city]['owner'] != state.cities[city].owner:
+                if 'deposit' in row:
+                    from . import fiscal
+                    fiscal.refund(state.cities[row['city']], row)
                 row.update(city=city, running=False)
 
 
 def validate(state, p, valid):
+    from . import fiscal
     from .industry import natural
     rows = p['mining']
     hosts = districts(frozenset(state.cities))
@@ -166,7 +170,7 @@ def validate(state, p, valid):
         for key in keys:
             r = rows[key]
             cap = SITES[key][6]
-            valid(isinstance(r, dict) and r.keys() - {'left'} == {'city', 'level', 'running', 'extracted'}
+            valid(isinstance(r, dict) and r.keys() - {'left', 'deposit'} == {'city', 'level', 'running', 'extracted'}
                   and r['city'] == city and natural(r['level'], 0, MAX_LEVEL)
                   and natural(r['extracted'], 0, cap or 10**9) and type(r['running']) is bool
                   and ('left' not in r or r['level'] < MAX_LEVEL
@@ -175,6 +179,10 @@ def validate(state, p, valid):
                   and (r['level'] or (not r['extracted'] and (not r['running'] or 'left' in r)))
                   and (not r['running'] or (not cap or r['extracted'] < cap)
                        and state.cities[city].owner != 'neutral'))
+            active = 'left' in r and r['running']
+            if active or 'deposit' in r:
+                workers = project(key, r['level'])['workers'] if active else 0
+                valid(fiscal.valid_deposit(state, r, active, workers))
 
 
 def operate(state, p, city, key, op, batch=None):
@@ -195,12 +203,17 @@ def operate(state, p, city, key, op, batch=None):
         fiscal.require_funding(state, city, spec)
         pay(state, city, p['towns'][city.id], spec['gold'])
         row.update(left=spec['turns'], running=True)
+        fiscal.deposit(state, city, row, spec['workers'])
     else:
         require((row['level'] or 'left' in row) and op == ('pause_site' if row['running'] else 'resume_site'))
         if not row['running']:
             if 'left' in row:
                 fiscal.require_funding(state, city, project(key, row['level']), left=row['left'])
             workforce.require(state, p, city.id, shift(key, row)[1], batch)
+            if 'left' in row:
+                fiscal.deposit(state, city, row, project(key, row['level'])['workers'])
+        else:
+            fiscal.refund(city, row)
         row['running'] = not row['running']
 
 

@@ -1,0 +1,5182 @@
+{
+ "months": [
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 165,
+     "offer": 0,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1197,
+     "paid": 2
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 816,
+     "paid": 3
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 700,
+     "paid": 1
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 53,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 10,
+     "issued": 0,
+     "need": 10,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 212,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1312,
+     "paid": 4
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "guanghan",
+     "hanjia",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 37
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 137,
+     "offer": 0,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1152,
+     "paid": 2
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 610,
+     "paid": 2
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 719,
+     "paid": 1
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 77,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 9,
+     "issued": 0,
+     "need": 9,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 202,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1342,
+     "paid": 4
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "guanghan",
+     "hanjia",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 40
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 131,
+     "offer": 0,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1175,
+     "paid": 1
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 349,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 637,
+     "paid": 1
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 543,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 105,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 4,
+     "issued": 0,
+     "need": 4,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 197,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1376,
+     "paid": 2
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "guanghan",
+     "hanjia",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 43
+  },
+  {
+   "cities": {
+    "bajun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuling": {
+     "covered": 175,
+     "issued": 0,
+     "need": 175,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 999,
+     "paid": 54
+    },
+    "jiangyang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1566,
+     "paid": 85
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 156,
+     "paid": 9
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 568,
+     "paid": 31
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 133,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 4,
+     "issued": 0,
+     "need": 4,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 205,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1412,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "bajun",
+     "fuling",
+     "hanjia",
+     "jiangyang",
+     "qianwei",
+     "wenshan",
+     "yinping"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ],
+    [
+     "yuexi"
+    ]
+   ],
+   "turn": 46
+  },
+  {
+   "cities": {
+    "bajun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuling": {
+     "covered": 130,
+     "issued": 0,
+     "need": 130,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 822,
+     "paid": 35
+    },
+    "jiangyang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1418,
+     "paid": 63
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 131,
+     "paid": 5
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 759,
+     "paid": 34
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 159,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 7,
+     "issued": 0,
+     "need": 7,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 210,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1448,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "bajun",
+     "fuling",
+     "hanjia",
+     "jiangyang",
+     "qianwei",
+     "wenshan",
+     "yinping"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ],
+    [
+     "yuexi"
+    ]
+   ],
+   "turn": 49
+  },
+  {
+   "cities": {
+    "bajun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 115,
+     "paid": 5
+    },
+    "fuling": {
+     "covered": 122,
+     "issued": 0,
+     "need": 122,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 11,
+     "need": 0,
+     "offer": 747,
+     "paid": 32
+    },
+    "jiangyang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1232,
+     "paid": 54
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 99,
+     "paid": 4
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 602,
+     "paid": 27
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 190,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 220,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1489,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "bajun",
+     "fuling",
+     "hanjia",
+     "jiangyang",
+     "qianwei",
+     "wenshan"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ],
+    [
+     "yuexi"
+    ]
+   ],
+   "turn": 52
+  },
+  {
+   "cities": {
+    "bajun": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 47,
+     "paid": 1
+    },
+    "fuling": {
+     "covered": 121,
+     "issued": 0,
+     "need": 121,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 11,
+     "need": 0,
+     "offer": 684,
+     "paid": 24
+    },
+    "jiangyang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1075,
+     "paid": 38
+    },
+    "nanguang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1029,
+     "paid": 37
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 34,
+     "paid": 1
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 558,
+     "paid": 20
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 218,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 228,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1527,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "bajun",
+     "fuling",
+     "hanjia",
+     "jiangyang",
+     "nanguang",
+     "qianwei",
+     "wenshan"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ],
+    [
+     "yuexi"
+    ]
+   ],
+   "turn": 55
+  },
+  {
+   "cities": {
+    "bajun": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 108,
+     "paid": 5
+    },
+    "fuling": {
+     "covered": 123,
+     "issued": 0,
+     "need": 123,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 627,
+     "paid": 33
+    },
+    "jiangyang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1081,
+     "paid": 56
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 32,
+     "paid": 2
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 515,
+     "paid": 27
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 195,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 146,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1563,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "bajun",
+     "fuling",
+     "hanjia",
+     "jiangyang",
+     "qianwei",
+     "wenshan"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ],
+    [
+     "yuexi"
+    ]
+   ],
+   "turn": 58
+  },
+  {
+   "cities": {
+    "bajun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 142,
+     "paid": 122
+    },
+    "fuling": {
+     "covered": 122,
+     "issued": 0,
+     "need": 122,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 428,
+     "paid": 0
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 380,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 66,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 23,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1478,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "bajun",
+     "fuling"
+    ],
+    [
+     "hanjia",
+     "wenshan"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ],
+    [
+     "yuexi"
+    ]
+   ],
+   "turn": 61
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 147,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 396,
+     "paid": 0
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 69,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 41,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 24,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 1094,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "hanjia",
+     "shujun",
+     "wenshan",
+     "yuexi"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 64
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 133,
+     "offer": 0,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 55,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 12,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 104,
+     "paid": 0
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 19,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 64,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 688,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "guanghan",
+     "hanjia",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yuexi"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 67
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 126,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 858,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 39,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 12,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 163,
+     "paid": 0
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 87,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 440,
+     "paid": 0
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 70
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 130,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 615,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 28,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 8,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 210,
+     "paid": 0
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 113,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 471,
+     "paid": 0
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 73
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 124,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 345,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 31,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 338,
+     "paid": 0
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 98,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 74,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 492,
+     "paid": 0
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 36,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 76
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 137,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 300,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 59,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 8,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 114,
+     "paid": 0
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 122,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 4,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 504,
+     "paid": 0
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 32,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 79
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 130,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 96,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 102,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 17,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 35,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 110,
+     "paid": 0
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 43,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 19,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 528,
+     "paid": 0
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 37,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 82
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 129,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 32,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 10,
+     "issued": 0,
+     "need": 10,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 29,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 103,
+     "paid": 2
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 8,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 6,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 552,
+     "paid": 7
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 58,
+     "paid": 1
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 85
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 129,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 30,
+     "issued": 0,
+     "need": 30,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 31,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 108,
+     "paid": 7
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 265,
+     "paid": 16
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 90,
+     "paid": 6
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 88
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 125,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 24,
+     "paid": 2
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 36,
+     "paid": 3
+    },
+    "hanjia": {
+     "covered": 21,
+     "issued": 0,
+     "need": 21,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 117,
+     "paid": 10
+    },
+    "wenshan": {
+     "covered": 9,
+     "issued": 0,
+     "need": 9,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 41,
+     "paid": 4
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 120,
+     "paid": 11
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 91
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 130,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 23,
+     "paid": 3
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 33,
+     "paid": 4
+    },
+    "hanjia": {
+     "covered": 21,
+     "issued": 0,
+     "need": 21,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 34,
+     "paid": 5
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 119,
+     "paid": 16
+    },
+    "wenshan": {
+     "covered": 17,
+     "issued": 0,
+     "need": 17,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 56,
+     "paid": 8
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 11,
+     "paid": 2
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 94
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 124,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 26,
+     "paid": 3
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 36,
+     "paid": 5
+    },
+    "hanjia": {
+     "covered": 22,
+     "issued": 0,
+     "need": 22,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 131,
+     "paid": 18
+    },
+    "wenshan": {
+     "covered": 14,
+     "issued": 0,
+     "need": 14,
+     "offer": 0,
+     "paid": 0
+    },
+    "xicheng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 59,
+     "paid": 8
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 14,
+     "paid": 2
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "xicheng"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 97
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 125,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 26,
+     "paid": 2
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 36,
+     "paid": 4
+    },
+    "hanjia": {
+     "covered": 19,
+     "issued": 0,
+     "need": 19,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 128,
+     "paid": 15
+    },
+    "wenshan": {
+     "covered": 14,
+     "issued": 0,
+     "need": 14,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 70,
+     "paid": 7
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 38,
+     "paid": 5
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 100
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 133,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 23,
+     "paid": 3
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 33,
+     "paid": 5
+    },
+    "hanjia": {
+     "covered": 25,
+     "issued": 0,
+     "need": 25,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 15,
+     "paid": 2
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 120,
+     "paid": 18
+    },
+    "wenshan": {
+     "covered": 21,
+     "issued": 0,
+     "need": 21,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 20,
+     "paid": 3
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 62,
+     "paid": 10
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 31,
+     "paid": 5
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 103
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 138,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 16,
+     "paid": 4
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 24,
+     "paid": 7
+    },
+    "hanjia": {
+     "covered": 30,
+     "issued": 0,
+     "need": 30,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 129,
+     "paid": 37
+    },
+    "wenshan": {
+     "covered": 40,
+     "issued": 0,
+     "need": 40,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 12,
+     "paid": 3
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 27,
+     "paid": 8
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 38,
+     "paid": 11
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 106
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 137,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 30,
+     "paid": 5
+    },
+    "hanjia": {
+     "covered": 27,
+     "issued": 0,
+     "need": 27,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 140,
+     "paid": 27
+    },
+    "wenshan": {
+     "covered": 28,
+     "issued": 0,
+     "need": 28,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 19,
+     "paid": 3
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 59,
+     "paid": 11
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 43,
+     "paid": 9
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 109
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 144,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 28,
+     "paid": 7
+    },
+    "hanjia": {
+     "covered": 45,
+     "issued": 0,
+     "need": 45,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 31,
+     "paid": 8
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 128,
+     "paid": 33
+    },
+    "wenshan": {
+     "covered": 28,
+     "issued": 0,
+     "need": 28,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 55,
+     "paid": 14
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 39,
+     "paid": 11
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 112
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 142,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 9,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 32,
+     "paid": 6
+    },
+    "hanjia": {
+     "covered": 30,
+     "issued": 0,
+     "need": 30,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 32,
+     "paid": 6
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 146,
+     "paid": 26
+    },
+    "wenshan": {
+     "covered": 25,
+     "issued": 0,
+     "need": 25,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 72,
+     "paid": 13
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 16,
+     "paid": 3
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 115
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 144,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 16,
+     "paid": 2
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 34,
+     "paid": 6
+    },
+    "hanjia": {
+     "covered": 33,
+     "issued": 0,
+     "need": 33,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 27,
+     "paid": 5
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 150,
+     "paid": 27
+    },
+    "wenshan": {
+     "covered": 28,
+     "issued": 0,
+     "need": 28,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 5,
+     "paid": 1
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 75,
+     "paid": 13
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 38,
+     "paid": 7
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 118
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 145,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 18,
+     "paid": 3
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 31,
+     "paid": 5
+    },
+    "hanjia": {
+     "covered": 33,
+     "issued": 0,
+     "need": 33,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 27,
+     "paid": 4
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 161,
+     "paid": 27
+    },
+    "wenshan": {
+     "covered": 28,
+     "issued": 0,
+     "need": 28,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 15,
+     "paid": 3
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 74,
+     "paid": 12
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 38,
+     "paid": 7
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 121
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 135,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 24,
+     "paid": 3
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 18,
+     "paid": 3
+    },
+    "hanjia": {
+     "covered": 26,
+     "issued": 0,
+     "need": 26,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 6,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 137,
+     "paid": 20
+    },
+    "wenshan": {
+     "covered": 21,
+     "issued": 0,
+     "need": 21,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 15,
+     "paid": 2
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 82,
+     "paid": 12
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 37,
+     "paid": 6
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 124
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 97,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 42,
+     "paid": 2
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 43,
+     "paid": 2
+    },
+    "hanjia": {
+     "covered": 23,
+     "issued": 0,
+     "need": 23,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 179,
+     "paid": 10
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 25,
+     "paid": 2
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 78,
+     "paid": 4
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 42,
+     "paid": 3
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 127
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 93,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 48,
+     "paid": 2
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 46,
+     "paid": 3
+    },
+    "hanjia": {
+     "covered": 23,
+     "issued": 0,
+     "need": 23,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 38,
+     "paid": 3
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 136,
+     "paid": 8
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 7,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 98,
+     "paid": 7
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 130
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 82,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 54,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 48,
+     "paid": 2
+    },
+    "hanjia": {
+     "covered": 16,
+     "issued": 0,
+     "need": 16,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 49,
+     "paid": 2
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 162,
+     "paid": 6
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 31,
+     "paid": 1
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 111,
+     "paid": 4
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 133
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 111,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 51,
+     "paid": 2
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 45,
+     "paid": 3
+    },
+    "hanjia": {
+     "covered": 19,
+     "issued": 0,
+     "need": 19,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 47,
+     "paid": 2
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 223,
+     "paid": 13
+    },
+    "wenshan": {
+     "covered": 8,
+     "issued": 0,
+     "need": 8,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 12,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 18,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 110,
+     "paid": 7
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 136
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 99,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 42,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 36,
+     "paid": 2
+    },
+    "hanjia": {
+     "covered": 23,
+     "issued": 0,
+     "need": 23,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 41,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 239,
+     "paid": 10
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 47,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 169,
+     "paid": 7
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 37,
+     "paid": 2
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 139
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 96,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 48,
+     "paid": 2
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 3,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 34,
+     "issued": 0,
+     "need": 34,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 41,
+     "paid": 3
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 251,
+     "paid": 14
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 52,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 222,
+     "paid": 12
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 45,
+     "paid": 3
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 142
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 99,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 48,
+     "paid": 2
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "hanjia": {
+     "covered": 20,
+     "issued": 0,
+     "need": 20,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 40,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 200,
+     "paid": 9
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 5,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 163,
+     "paid": 8
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 145
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 90,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 51,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 44,
+     "paid": 1
+    },
+    "hanjia": {
+     "covered": 10,
+     "issued": 0,
+     "need": 10,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 44,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 49,
+     "paid": 2
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 25,
+     "paid": 1
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 95,
+     "paid": 2
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 42,
+     "paid": 2
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 148
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 84,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 54,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 46,
+     "paid": 1
+    },
+    "hanjia": {
+     "covered": 8,
+     "issued": 0,
+     "need": 8,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 45,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 168,
+     "paid": 2
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 19,
+     "paid": 1
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 128,
+     "paid": 2
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 52,
+     "paid": 1
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 151
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 86,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 53,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 86,
+     "paid": 2
+    },
+    "hanjia": {
+     "covered": 10,
+     "issued": 0,
+     "need": 10,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 62,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 196,
+     "paid": 3
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 33,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 168,
+     "paid": 3
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 51,
+     "paid": 1
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 154
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 87,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 52,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 78,
+     "paid": 1
+    },
+    "hanjia": {
+     "covered": 9,
+     "issued": 0,
+     "need": 9,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 101,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 187,
+     "paid": 2
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 32,
+     "paid": 1
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 1,
+     "need": 0,
+     "offer": 261,
+     "paid": 3
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 50,
+     "paid": 1
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 157
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 90,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 73,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 68,
+     "paid": 1
+    },
+    "hanjia": {
+     "covered": 12,
+     "issued": 0,
+     "need": 12,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 50,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 171,
+     "paid": 3
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 309,
+     "paid": 5
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 47,
+     "paid": 1
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 160
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 89,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 75,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 72,
+     "paid": 1
+    },
+    "hanjia": {
+     "covered": 12,
+     "issued": 0,
+     "need": 12,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 65,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 152,
+     "paid": 3
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 16,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 213,
+     "paid": 4
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 77,
+     "paid": 2
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 163
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 90,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 87,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 73,
+     "paid": 2
+    },
+    "hanjia": {
+     "covered": 12,
+     "issued": 0,
+     "need": 12,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 52,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 124,
+     "paid": 3
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 142,
+     "paid": 3
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 59,
+     "paid": 2
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 166
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 84,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 96,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 78,
+     "paid": 1
+    },
+    "hanjia": {
+     "covered": 8,
+     "issued": 0,
+     "need": 8,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 72,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 170,
+     "paid": 3
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 29,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 144,
+     "paid": 2
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 68,
+     "paid": 1
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 169
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 85,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 134,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 84,
+     "paid": 1
+    },
+    "hanjia": {
+     "covered": 8,
+     "issued": 0,
+     "need": 8,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 72,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 178,
+     "paid": 2
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 34,
+     "paid": 1
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 203,
+     "paid": 2
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 77,
+     "paid": 1
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 172
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 91,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 172,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 89,
+     "paid": 1
+    },
+    "hanjia": {
+     "covered": 7,
+     "issued": 0,
+     "need": 7,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 70,
+     "paid": 0
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 158,
+     "paid": 2
+    },
+    "wenshan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 281,
+     "paid": 2
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 84,
+     "paid": 1
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 175
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 101,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 56,
+     "paid": 1
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 97,
+     "paid": 2
+    },
+    "hanjia": {
+     "covered": 8,
+     "issued": 0,
+     "need": 8,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 83,
+     "paid": 2
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 180,
+     "paid": 4
+    },
+    "wenshan": {
+     "covered": 12,
+     "issued": 0,
+     "need": 12,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 4,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 352,
+     "paid": 9
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 83,
+     "paid": 2
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 178
+  },
+  {
+   "cities": {
+    "fuling": {
+     "covered": 0,
+     "issued": 0,
+     "need": 102,
+     "offer": 0,
+     "paid": 0
+    },
+    "fuxian": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 79,
+     "paid": 0
+    },
+    "guanghan": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 118,
+     "paid": 2
+    },
+    "hanjia": {
+     "covered": 6,
+     "issued": 0,
+     "need": 6,
+     "offer": 0,
+     "paid": 0
+    },
+    "jiameng": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 0,
+     "paid": 0
+    },
+    "qianwei": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 100,
+     "paid": 1
+    },
+    "shujun": {
+     "covered": 0,
+     "issued": 2,
+     "need": 0,
+     "offer": 183,
+     "paid": 2
+    },
+    "wenshan": {
+     "covered": 4,
+     "issued": 0,
+     "need": 4,
+     "offer": 0,
+     "paid": 0
+    },
+    "yinping": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 13,
+     "paid": 0
+    },
+    "yongchang": {
+     "covered": 0,
+     "issued": 3,
+     "need": 0,
+     "offer": 2,
+     "paid": 0
+    },
+    "yuexi": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 301,
+     "paid": 4
+    },
+    "zitong": {
+     "covered": 0,
+     "issued": 0,
+     "need": 0,
+     "offer": 83,
+     "paid": 1
+    }
+   },
+   "districts": [
+    [
+     "fuling"
+    ],
+    [
+     "fuxian",
+     "guanghan",
+     "hanjia",
+     "jiameng",
+     "qianwei",
+     "shujun",
+     "wenshan",
+     "yinping",
+     "yuexi",
+     "zitong"
+    ],
+    [
+     "yongchang"
+    ]
+   ],
+   "turn": 181
+  }
+ ],
+ "save": "c7d88128b3f9d0f99c873266d405522764de4ff86331d02ad76fa36582628b7f"
+}
