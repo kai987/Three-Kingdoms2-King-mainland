@@ -78,7 +78,7 @@ class CampaignCiShardTests(unittest.TestCase):
     def test_checkout_inputs_follow_web_and_http_tests_when_weights_change(self):
         files = runner.discover_files()
         required = {ROOT / 'tests/test_remake_http_server.py', ROOT / 'tests/test_remake_web_build.py',
-                    ROOT / 'tests/test_remake_portraits.py'}
+                    ROOT / 'tests/test_remake_portraits.py', ROOT / 'tests/test_remake_portrait_static.py'}
         self.assertTrue(required.issubset(files))
         for promote in (False, True):
             with self.subTest(promote=promote):

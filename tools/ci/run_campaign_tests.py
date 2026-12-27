@@ -122,7 +122,7 @@ def partition_files(files, shards=SHARD_COUNT, *, durations=None):
 # Build, serve or validate the complete image inventory. Decide from
 # the same partition used at execution so a timing update can move them.
 FULL_CHECKOUT = frozenset({'tests/test_remake_web_build.py', 'tests/test_remake_http_server.py',
-                           'tests/test_remake_portraits.py'})
+                           'tests/test_remake_portraits.py', 'tests/test_remake_portrait_static.py'})
 
 
 def lean_rule_shards():
