@@ -44,6 +44,28 @@ function checkCrop(markup,asset){
 const original=require('../docs/verification/turn25/before.json');
 const measured=require('../docs/verification/turn25/after.json');
 const accepted=(yaw,pitch)=>Number.isFinite(yaw)&&Number.isFinite(pitch)&&Math.abs(yaw)<=25&&pitch>-10&&pitch<=16;
+// The 274 px family library supersedes only the mixed-origin turn25 entries.
+// Chain each replacement to the archived bytes and the selected atlas cell.
+const selection=require('../docs/verification/art36/selected.json');
+const [fields,...trials]=fs.readFileSync(path.join(__dirname,'../docs/verification/art36/trials.csv'),'utf8')
+ .trimEnd().split(/\r?\n/).map(line=>line.split(','));
+const family=new Map();
+for(const columns of trials){
+ assert.equal(columns.length,fields.length);
+ const row=Object.fromEntries(fields.map((key,i)=>[key,columns[i]]));
+ if(row.result!=='use')continue;
+ const n=Number(row.portrait.slice(4)),file='game/assets/frontier/'+row.portrait+'.webp';
+ assert(Number.isInteger(n)&&n>=33&&n<=360&&!family.has(file),file);
+ assert.equal(row.cell,selection[n]);
+ assert.equal(row.old_sha256,measured[file][3]);
+ assert.notEqual(row.sha256,row.old_sha256);
+ assert.equal(row.side,'274');
+ assert(row.yaw&&row.pitch&&accepted(+row.yaw,+row.pitch),file);
+ assert(Math.abs(+row.yaw)>=10||+row.pitch<=0,file);
+ assert(+row.headroom>=14&&+row.headroom<=27,file);
+ family.set(file,row.sha256);
+}
+assert.equal(family.size,328);
 assert.equal(Object.keys(original).length,2609);
 assert.deepEqual(Object.keys(measured).sort(),Object.keys(original).sort());
 for(const folder of new Set(Object.keys(measured).map(file=>path.posix.dirname(file)))){
@@ -57,7 +79,7 @@ for(const [file,[group,yaw,pitch,hash,side,flip]] of Object.entries(measured)){
  assert(accepted(yaw,pitch),file);
  assert.equal(hash===prevHash,accepted(oldYaw,oldPitch),file);
  const bytes=fs.readFileSync(path.resolve(__dirname,'..',file));
- assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),hash,file);
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),family.get(file)??hash,file);
 }
 const digests=new Set();
 function verify(file,expected){

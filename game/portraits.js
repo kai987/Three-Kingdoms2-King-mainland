@@ -51,7 +51,10 @@
     path:'/assets/court/people/bust/'+key+'.webp',width:274,height:274};
    return frontier('bust/'+key,key.startsWith('local-')?274:224);
   }
-  if(/^kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)$/.test(key))return frontier(key);
+  if(/^kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)$/.test(key)){
+   // Single-region save slots retain their original 224 px portraits.
+   return frontier(key,Number(key.slice(4))>=33?274:224);
+  }
   if(/^local-[a-z_]{2,24}-(?:[1-9]|1[0-7])$/.test(key))return frontier(key);
   // Existing saves and expired candidate snapshots keep their original keys.
   if(!/^clerk-(?:[123]|0[1-9]|10)$/.test(key))return null;

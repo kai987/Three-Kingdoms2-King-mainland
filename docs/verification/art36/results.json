@@ -1,0 +1,102 @@
+{
+ "base": "a87db6e3cb658f3bbf298c2ed754777f49f8c2d4",
+ "images": 328,
+ "sheets": 54,
+ "cells": 640,
+ "decisions": {
+  "margin": 17,
+  "use": 328,
+  "angle": 108,
+  "alternate": 76,
+  "gap": 6,
+  "like-local-buyeo-19": 1,
+  "maturity": 3,
+  "similar-to-77": 1,
+  "angle+chin": 6,
+  "chin": 73,
+  "like-local-wuhuan-18": 1,
+  "similar-to-147": 1,
+  "similar-to-111": 1,
+  "like-local-ito-20": 1,
+  "like-local-na-23": 1,
+  "similar-to-182": 1,
+  "like-local-zhangzhung-8": 1,
+  "gaze": 1,
+  "like-local-vijayapuri-1": 1,
+  "like-local-anuradhapura-10": 1,
+  "like-local-shule-25": 1,
+  "like-local-kuna-6": 1,
+  "similar-to-313": 1,
+  "angle+gap": 1,
+  "similar-to-33": 1,
+  "like-local-na-6": 1,
+  "like-local-danhan-7": 1,
+  "similar-to-225-267-341": 1,
+  "like-local-mokji-11": 1,
+  "like-local-linyi-11": 1,
+  "chin+gap": 1
+ },
+ "by_origins": {
+  "2": 234,
+  "3": 52,
+  "4": 42
+ },
+ "zones": [
+  "LU",
+  "RU",
+  "L",
+  "F",
+  "R"
+ ],
+ "officers": [
+  68,
+  75,
+  272,
+  549,
+  281
+ ],
+ "directions": {
+  "male": [
+   9,
+   10,
+   36,
+   72,
+   37
+  ],
+  "female": [
+   9,
+   10,
+   36,
+   72,
+   37
+  ]
+ },
+ "ranges": {
+  "x": [
+   -24.911195,
+   24.868605000000002
+  ],
+  "y": [
+   -9.944855,
+   15.99114
+  ],
+  "gap": [
+   14,
+   21
+  ],
+  "eyes": [
+   92.52,
+   142.95
+  ],
+  "chin": [
+   167.15,
+   219.2
+  ]
+ },
+ "compared": 53628,
+ "highest": 0.8493515849113464,
+ "against_clerks": 406720,
+ "highest_clerk": 0.8463913202285767,
+ "pairs_at_080": 227,
+ "from_first": 187
+}

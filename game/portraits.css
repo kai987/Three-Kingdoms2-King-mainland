@@ -252,12 +252,12 @@ body .portrait-frame img:is([data-court-daily],[data-mian],[src*="/bust/"]),
 body img[data-civil-portrait][src*="/bust/"]{object-position:50% 0}
 /* Match the roster's square chest-up composition on cards and in dialogue.
    Preserve the existing slot width, including compact layouts. */
-body img[data-civil-portrait]:is(.civil-staff-portrait,.event-staff-face):is([src*="/bust/local-"],[src*="/bust/clerk-"]){
+body img[data-civil-portrait]:is(.civil-staff-portrait,.event-staff-face):is([src*="/bust/local-"],[src*="/bust/clerk-"],[src*="/frontier/kin-"][width="274"]){
  aspect-ratio:1;height:auto;object-fit:contain;
 }
 /* Keep wide hairstyles inside the frame in the roster and family book. */
-body .portrait-frame:has(img[src*="/bust/"]){aspect-ratio:1;width:auto}
-body .portrait-frame img[src*="/bust/"]{object-fit:contain}
+body .portrait-frame:has(img:is([src*="/bust/"],[src*="/frontier/kin-"][width="274"])){aspect-ratio:1;width:auto}
+body .portrait-frame img:is([src*="/bust/"],[src*="/frontier/kin-"][width="274"]){object-fit:contain}
 /* The wide horizontal boards on the Han trio, Cao Huan and Sun Xiu are
    already framed at the edges. Oblique boards leave space beside the head. */
 body .portrait-frame img[data-mian]{object-fit:contain;background:#0a211f}

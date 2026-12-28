@@ -1,0 +1,3666 @@
+{
+ "33": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-selenga-7"
+ },
+ "34": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-xiyu-22"
+ },
+ "35": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-yamatai-7"
+ },
+ "36": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-xiyu-20"
+ },
+ "37": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-huangzhong-6"
+ },
+ "38": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-balkh-20"
+ },
+ "39": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-wusun-2"
+ },
+ "40": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-huangzhong-24"
+ },
+ "41": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-ujjain-6"
+ },
+ "42": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-paithan-5"
+ },
+ "43": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-huangzhong-14"
+ },
+ "44": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-xiyu-24"
+ },
+ "45": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-xiyu-7"
+ },
+ "46": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-panpan-11"
+ },
+ "47": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-xiyu-8"
+ },
+ "48": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-xiyu-17"
+ },
+ "49": {
+  "styles": [
+   "east",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-baekje-7"
+ },
+ "50": {
+  "styles": [
+   "east",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-toma-21"
+ },
+ "51": {
+  "styles": [
+   "east",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-goguryeo-1"
+ },
+ "52": {
+  "styles": [
+   "east",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-iki-20"
+ },
+ "53": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-wusun-1"
+ },
+ "54": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-xiongnu-11"
+ },
+ "55": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-wuhuan-6"
+ },
+ "56": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-zhangbei-10"
+ },
+ "57": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-madurai-7"
+ },
+ "58": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-balkh-5"
+ },
+ "59": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-yutian-1"
+ },
+ "60": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-wusun-10"
+ },
+ "61": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-taxila-1"
+ },
+ "62": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-dunxun-17"
+ },
+ "63": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-paithan-6"
+ },
+ "64": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-vijayapuri-23"
+ },
+ "65": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-okjeo-7"
+ },
+ "66": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-xiyu-18"
+ },
+ "67": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-mokji-8"
+ },
+ "68": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-liangshao-24"
+ },
+ "69": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-selenga-1"
+ },
+ "70": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-yamatai-9"
+ },
+ "71": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "LU",
+  "ref": "local-xiongnu-1"
+ },
+ "72": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-wuhuan-21"
+ },
+ "73": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-yilou-3"
+ },
+ "74": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-yueban-25"
+ },
+ "75": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-saro-7"
+ },
+ "76": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-na-19"
+ },
+ "77": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-gaya-3"
+ },
+ "78": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-iki-24"
+ },
+ "79": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-tsushima-2"
+ },
+ "80": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-okjeo-19"
+ },
+ "81": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-sidiao-3"
+ },
+ "82": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-baekje-10"
+ },
+ "83": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-dongye-1"
+ },
+ "84": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-matsura-22"
+ },
+ "85": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-vijayapuri-2"
+ },
+ "86": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-selenga-23"
+ },
+ "87": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-danhan-7"
+ },
+ "88": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-selenga-21"
+ },
+ "89": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-pyu-8"
+ },
+ "90": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "LU",
+  "ref": "local-pyu-12"
+ },
+ "91": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-xiongnu-6"
+ },
+ "92": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-xiongnu-24"
+ },
+ "93": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-arsacid-7"
+ },
+ "94": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-kangju-10"
+ },
+ "95": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-dayuan-2"
+ },
+ "96": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-cheshi-11"
+ },
+ "97": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-selenga-8"
+ },
+ "98": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-liangshao-23"
+ },
+ "99": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-xiyu-6"
+ },
+ "100": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-zhangzhung-5"
+ },
+ "101": {
+  "styles": [
+   "steppe",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-zhangbei-2"
+ },
+ "102": {
+  "styles": [
+   "steppe",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-danhan-11"
+ },
+ "103": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-wuhuan-8"
+ },
+ "104": {
+  "styles": [
+   "han",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-liangshao-18"
+ },
+ "105": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-zhangzhung-7"
+ },
+ "106": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-huangzhong-18"
+ },
+ "107": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-saro-8"
+ },
+ "108": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-huangzhong-23"
+ },
+ "109": {
+  "styles": [
+   "east",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-yamatai-6"
+ },
+ "110": {
+  "styles": [
+   "east",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-dongye-4"
+ },
+ "111": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "LU",
+  "ref": "local-xiyu-1"
+ },
+ "112": {
+  "styles": [
+   "han",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-huangzhong-19"
+ },
+ "113": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-liangshao-7"
+ },
+ "114": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-xiyu-21"
+ },
+ "115": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-zhouhu-7"
+ },
+ "116": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-zhangzhung-22"
+ },
+ "117": {
+  "styles": [
+   "west",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-sogd-8"
+ },
+ "118": {
+  "styles": [
+   "west",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-balkh-10"
+ },
+ "119": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-yueban-6"
+ },
+ "120": {
+  "styles": [
+   "han",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-huangzhong-4"
+ },
+ "121": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-baekje-8"
+ },
+ "122": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-anuradhapura-12"
+ },
+ "123": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-iki-8"
+ },
+ "124": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-zhangzhung-10"
+ },
+ "125": {
+  "styles": [
+   "india",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-tamralipti-6"
+ },
+ "126": {
+  "styles": [
+   "india",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-anuradhapura-9"
+ },
+ "127": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-huangzhong-7"
+ },
+ "128": {
+  "styles": [
+   "han",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-liangshao-5"
+ },
+ "129": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-okjeo-6"
+ },
+ "130": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-sidiao-25"
+ },
+ "131": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-matsura-14"
+ },
+ "132": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-xiyu-19"
+ },
+ "133": {
+  "styles": [
+   "south",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-linyi-7"
+ },
+ "134": {
+  "styles": [
+   "south",
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-jinlin-18"
+ },
+ "135": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-buyeo-1"
+ },
+ "136": {
+  "styles": [
+   "han",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-huangzhong-5"
+ },
+ "137": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-selenga-3"
+ },
+ "138": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-selenga-5"
+ },
+ "139": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-zhangbei-7"
+ },
+ "140": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-selenga-20"
+ },
+ "141": {
+  "styles": [
+   "east",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-zhouhu-6"
+ },
+ "142": {
+  "styles": [
+   "east",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-goguryeo-12"
+ },
+ "143": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-danhan-8"
+ },
+ "144": {
+  "styles": [
+   "steppe",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "LU",
+  "ref": "local-wuhuan-18"
+ },
+ "145": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-kangju-6"
+ },
+ "146": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-selenga-12"
+ },
+ "147": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-wuhuan-2"
+ },
+ "148": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-zhangbei-18"
+ },
+ "149": {
+  "styles": [
+   "west",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-shule-7"
+ },
+ "150": {
+  "styles": [
+   "west",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-balkh-25"
+ },
+ "151": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-danhan-1"
+ },
+ "152": {
+  "styles": [
+   "steppe",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-danhan-20"
+ },
+ "153": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-xiongnu-7"
+ },
+ "154": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "LU",
+  "ref": "local-xiongnu-23"
+ },
+ "155": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-wuhuan-3"
+ },
+ "156": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-danhan-12"
+ },
+ "157": {
+  "styles": [
+   "india",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-vijayapuri-6"
+ },
+ "158": {
+  "styles": [
+   "india",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-tamralipti-11"
+ },
+ "159": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-xiongnu-8"
+ },
+ "160": {
+  "styles": [
+   "steppe",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-selenga-11"
+ },
+ "161": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-pyu-3"
+ },
+ "162": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-wuhuan-24"
+ },
+ "163": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-zhangbei-1"
+ },
+ "164": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-xiongnu-21"
+ },
+ "165": {
+  "styles": [
+   "south",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-panpan-3"
+ },
+ "166": {
+  "styles": [
+   "south",
+   "steppe"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-funan-25"
+ },
+ "167": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-zhangbei-8"
+ },
+ "168": {
+  "styles": [
+   "steppe",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-selenga-4"
+ },
+ "169": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-zhouhu-8"
+ },
+ "170": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-qiuci-19"
+ },
+ "171": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-tsushima-6"
+ },
+ "172": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-yilou-9"
+ },
+ "173": {
+  "styles": [
+   "west",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "LU",
+  "ref": "local-cheshi-1"
+ },
+ "174": {
+  "styles": [
+   "west",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-shule-23"
+ },
+ "175": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-ito-6"
+ },
+ "176": {
+  "styles": [
+   "east",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-ito-20"
+ },
+ "177": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-yilou-8"
+ },
+ "178": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-taxila-5"
+ },
+ "179": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-mokji-6"
+ },
+ "180": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-na-23"
+ },
+ "181": {
+  "styles": [
+   "india",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-ujjain-1"
+ },
+ "182": {
+  "styles": [
+   "india",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-anuradhapura-24"
+ },
+ "183": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-fumi-6"
+ },
+ "184": {
+  "styles": [
+   "east",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-dongye-20"
+ },
+ "185": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-dongye-6"
+ },
+ "186": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-linyi-22"
+ },
+ "187": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-kuna-7"
+ },
+ "188": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-na-12"
+ },
+ "189": {
+  "styles": [
+   "south",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-yediao-6"
+ },
+ "190": {
+  "styles": [
+   "south",
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "LU",
+  "ref": "local-jinlin-23"
+ },
+ "191": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-dongye-7"
+ },
+ "192": {
+  "styles": [
+   "east",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-tsushima-22"
+ },
+ "193": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-tamralipti-15"
+ },
+ "194": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "LU",
+  "ref": "local-yanqi-10"
+ },
+ "195": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-dayuan-3"
+ },
+ "196": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-wusun-22"
+ },
+ "197": {
+  "styles": [
+   "india",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-madurai-6"
+ },
+ "198": {
+  "styles": [
+   "india",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-ujjain-25"
+ },
+ "199": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-yanqi-8"
+ },
+ "200": {
+  "styles": [
+   "west",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-wusun-18"
+ },
+ "201": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-yutian-6"
+ },
+ "202": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-kangju-5"
+ },
+ "203": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-wucha-8"
+ },
+ "204": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "LU",
+  "ref": "local-shanshan-11"
+ },
+ "205": {
+  "styles": [
+   "south",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-linyi-8"
+ },
+ "206": {
+  "styles": [
+   "south",
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-shan-9"
+ },
+ "207": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-cheshi-6"
+ },
+ "208": {
+  "styles": [
+   "west",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-khwarazm-20"
+ },
+ "209": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "LU",
+  "ref": "local-ujjain-2"
+ },
+ "210": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-yediao-17"
+ },
+ "211": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-vijayapuri-8"
+ },
+ "212": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-anuradhapura-23"
+ },
+ "213": {
+  "styles": [
+   "south",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-langyaxiu-7"
+ },
+ "214": {
+  "styles": [
+   "south",
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-jinlin-10"
+ },
+ "215": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-vijayapuri-3"
+ },
+ "216": {
+  "styles": [
+   "india",
+   "south"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-paithan-12"
+ },
+ "217": {
+  "styles": [
+   "han",
+   "steppe",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-tsushima-8"
+ },
+ "218": {
+  "styles": [
+   "han",
+   "steppe",
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-baekje-18"
+ },
+ "219": {
+  "styles": [
+   "han",
+   "steppe",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-zhangzhung-8"
+ },
+ "220": {
+  "styles": [
+   "han",
+   "steppe",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-qiuci-9"
+ },
+ "221": {
+  "styles": [
+   "han",
+   "steppe",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-zhangzhung-2"
+ },
+ "222": {
+  "styles": [
+   "han",
+   "steppe",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-danhan-21"
+ },
+ "223": {
+  "styles": [
+   "han",
+   "steppe",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-xiongnu-3"
+ },
+ "224": {
+  "styles": [
+   "han",
+   "steppe",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-pyu-9"
+ },
+ "225": {
+  "styles": [
+   "han",
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-gaya-6"
+ },
+ "226": {
+  "styles": [
+   "han",
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-balkh-18"
+ },
+ "227": {
+  "styles": [
+   "han",
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-xiyu-3"
+ },
+ "228": {
+  "styles": [
+   "han",
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-yilou-22"
+ },
+ "229": {
+  "styles": [
+   "han",
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-iki-7"
+ },
+ "230": {
+  "styles": [
+   "han",
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-zhangzhung-23"
+ },
+ "231": {
+  "styles": [
+   "han",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-cheshi-2"
+ },
+ "232": {
+  "styles": [
+   "han",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-yanqi-20"
+ },
+ "233": {
+  "styles": [
+   "han",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-zhangzhung-3"
+ },
+ "234": {
+  "styles": [
+   "han",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-khwarazm-19"
+ },
+ "235": {
+  "styles": [
+   "han",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-shan-8"
+ },
+ "236": {
+  "styles": [
+   "han",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-panpan-18"
+ },
+ "237": {
+  "styles": [
+   "steppe",
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-shanshan-8"
+ },
+ "238": {
+  "styles": [
+   "steppe",
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-qiuci-20"
+ },
+ "239": {
+  "styles": [
+   "steppe",
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-anuradhapura-3"
+ },
+ "240": {
+  "styles": [
+   "steppe",
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-ujjain-21"
+ },
+ "241": {
+  "styles": [
+   "steppe",
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-zhangbei-6"
+ },
+ "242": {
+  "styles": [
+   "steppe",
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-wuhuan-11"
+ },
+ "243": {
+  "styles": [
+   "steppe",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-arsacid-2"
+ },
+ "244": {
+  "styles": [
+   "steppe",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-anuradhapura-20"
+ },
+ "245": {
+  "styles": [
+   "steppe",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-pyu-2"
+ },
+ "246": {
+  "styles": [
+   "steppe",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-xiongnu-25"
+ },
+ "247": {
+  "styles": [
+   "steppe",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-jinlin-8"
+ },
+ "248": {
+  "styles": [
+   "steppe",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-jinlin-21"
+ },
+ "249": {
+  "styles": [
+   "east",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-vijayapuri-1"
+ },
+ "250": {
+  "styles": [
+   "east",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-anuradhapura-10"
+ },
+ "251": {
+  "styles": [
+   "east",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-fumi-8"
+ },
+ "252": {
+  "styles": [
+   "east",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-shule-25"
+ },
+ "253": {
+  "styles": [
+   "east",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "LU",
+  "ref": "local-toma-6"
+ },
+ "254": {
+  "styles": [
+   "east",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-funan-20"
+ },
+ "255": {
+  "styles": [
+   "west",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-vijayapuri-7"
+ },
+ "256": {
+  "styles": [
+   "west",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-vijayapuri-12"
+ },
+ "257": {
+  "styles": [
+   "han",
+   "steppe",
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-danhan-6"
+ },
+ "258": {
+  "styles": [
+   "han",
+   "steppe",
+   "east",
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "LU",
+  "ref": "local-wucha-20"
+ },
+ "259": {
+  "styles": [
+   "han",
+   "steppe",
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "LU",
+  "ref": "local-liangshao-1"
+ },
+ "260": {
+  "styles": [
+   "han",
+   "steppe",
+   "east",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-xiyu-9"
+ },
+ "261": {
+  "styles": [
+   "han",
+   "steppe",
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-huangzhong-1"
+ },
+ "262": {
+  "styles": [
+   "han",
+   "steppe",
+   "east",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-linyi-19"
+ },
+ "263": {
+  "styles": [
+   "han",
+   "steppe",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-tamralipti-8"
+ },
+ "264": {
+  "styles": [
+   "han",
+   "steppe",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-tamralipti-9"
+ },
+ "265": {
+  "styles": [
+   "han",
+   "steppe",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-sasan-3"
+ },
+ "266": {
+  "styles": [
+   "han",
+   "steppe",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-huangzhong-10"
+ },
+ "267": {
+  "styles": [
+   "han",
+   "steppe",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-jinlin-7"
+ },
+ "268": {
+  "styles": [
+   "han",
+   "steppe",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-tamralipti-12"
+ },
+ "269": {
+  "styles": [
+   "han",
+   "east",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-huangzhong-8"
+ },
+ "270": {
+  "styles": [
+   "han",
+   "east",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-madurai-21"
+ },
+ "271": {
+  "styles": [
+   "han",
+   "east",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-wusun-3"
+ },
+ "272": {
+  "styles": [
+   "han",
+   "east",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-balkh-19"
+ },
+ "273": {
+  "styles": [
+   "han",
+   "east",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-yilou-1"
+ },
+ "274": {
+  "styles": [
+   "han",
+   "east",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-yamatai-18"
+ },
+ "275": {
+  "styles": [
+   "han",
+   "west",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-ujjain-3"
+ },
+ "276": {
+  "styles": [
+   "han",
+   "west",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-madurai-23"
+ },
+ "277": {
+  "styles": [
+   "steppe",
+   "east",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-dayuan-7"
+ },
+ "278": {
+  "styles": [
+   "steppe",
+   "east",
+   "west",
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-madurai-19"
+ },
+ "279": {
+  "styles": [
+   "steppe",
+   "east",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-mokji-7"
+ },
+ "280": {
+  "styles": [
+   "steppe",
+   "east",
+   "west",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-selenga-22"
+ },
+ "281": {
+  "styles": [
+   "steppe",
+   "east",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "LU",
+  "ref": "local-dunxun-1"
+ },
+ "282": {
+  "styles": [
+   "steppe",
+   "east",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-langyaxiu-12"
+ },
+ "283": {
+  "styles": [
+   "steppe",
+   "west",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-pyu-7"
+ },
+ "284": {
+  "styles": [
+   "steppe",
+   "west",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-vijayapuri-24"
+ },
+ "285": {
+  "styles": [
+   "east",
+   "west",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-shule-14"
+ },
+ "286": {
+  "styles": [
+   "east",
+   "west",
+   "india",
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 4,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-linyi-21"
+ },
+ "287": {
+  "styles": [
+   "steppe"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-wuhuan-7"
+ },
+ "288": {
+  "styles": [
+   "steppe"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-zhangbei-21"
+ },
+ "289": {
+  "styles": [
+   "steppe",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-danhan-3"
+ },
+ "290": {
+  "styles": [
+   "steppe",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-wuhuan-4"
+ },
+ "291": {
+  "styles": [
+   "east",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-matsura-8"
+ },
+ "292": {
+  "styles": [
+   "east",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-baekje-22"
+ },
+ "293": {
+  "styles": [
+   "west",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-wusun-8"
+ },
+ "294": {
+  "styles": [
+   "west",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-wusun-20"
+ },
+ "295": {
+  "styles": [
+   "india",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-taxila-6"
+ },
+ "296": {
+  "styles": [
+   "india",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-madurai-11"
+ },
+ "297": {
+  "styles": [
+   "south",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-langyaxiu-2"
+ },
+ "298": {
+  "styles": [
+   "south",
+   "han"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-pyu-22"
+ },
+ "299": {
+  "styles": [
+   "east",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "RU",
+  "ref": "local-selenga-6"
+ },
+ "300": {
+  "styles": [
+   "east",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-mokji-10"
+ },
+ "301": {
+  "styles": [
+   "west",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-khwarazm-7"
+ },
+ "302": {
+  "styles": [
+   "west",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-shule-22"
+ },
+ "303": {
+  "styles": [
+   "india",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-paithan-2"
+ },
+ "304": {
+  "styles": [
+   "india",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-ujjain-22"
+ },
+ "305": {
+  "styles": [
+   "south",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-pyu-8"
+ },
+ "306": {
+  "styles": [
+   "south",
+   "steppe"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-jinlin-17"
+ },
+ "307": {
+  "styles": [
+   "west",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-yanqi-13"
+ },
+ "308": {
+  "styles": [
+   "west",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-kangju-9"
+ },
+ "309": {
+  "styles": [
+   "india",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-iki-6"
+ },
+ "310": {
+  "styles": [
+   "india",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "LU",
+  "ref": "local-paithan-10"
+ },
+ "311": {
+  "styles": [
+   "south",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-kuna-6"
+ },
+ "312": {
+  "styles": [
+   "south",
+   "east"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-funan-24"
+ },
+ "313": {
+  "styles": [
+   "india",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-anuradhapura-6"
+ },
+ "314": {
+  "styles": [
+   "india",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-taxila-11"
+ },
+ "315": {
+  "styles": [
+   "south",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-sidiao-2"
+ },
+ "316": {
+  "styles": [
+   "south",
+   "west"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-jinlin-25"
+ },
+ "317": {
+  "styles": [
+   "south",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-linyi-7"
+ },
+ "318": {
+  "styles": [
+   "south",
+   "india"
+  ],
+  "share": "strong",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-dunxun-10"
+ },
+ "319": {
+  "styles": [
+   "han"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-xiyu-2"
+ },
+ "320": {
+  "styles": [
+   "han"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-zhangzhung-9"
+ },
+ "321": {
+  "styles": [
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-baekje-6"
+ },
+ "322": {
+  "styles": [
+   "han"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-huangzhong-9"
+ },
+ "323": {
+  "styles": [
+   "han"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-kuna-2"
+ },
+ "324": {
+  "styles": [
+   "han"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-zhangzhung-11"
+ },
+ "325": {
+  "styles": [
+   "han"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 0,
+  "direction": "LU",
+  "ref": "local-tsushima-1"
+ },
+ "326": {
+  "styles": [
+   "han"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-xiyu-12"
+ },
+ "327": {
+  "styles": [
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-iki-2"
+ },
+ "328": {
+  "styles": [
+   "east"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-buyeo-10"
+ },
+ "329": {
+  "styles": [
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-baekje-2"
+ },
+ "330": {
+  "styles": [
+   "east"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-tsushima-18"
+ },
+ "331": {
+  "styles": [
+   "east"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-dongye-14"
+ },
+ "332": {
+  "styles": [
+   "east"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-mokji-20"
+ },
+ "333": {
+  "styles": [
+   "east"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-fumi-2"
+ },
+ "334": {
+  "styles": [
+   "east"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-toma-22"
+ },
+ "335": {
+  "styles": [
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-yueban-7"
+ },
+ "336": {
+  "styles": [
+   "west"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-cheshi-20"
+ },
+ "337": {
+  "styles": [
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-qiuci-3"
+ },
+ "338": {
+  "styles": [
+   "west"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-shanshan-19"
+ },
+ "339": {
+  "styles": [
+   "west"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-balkh-8"
+ },
+ "340": {
+  "styles": [
+   "west"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-sogd-24"
+ },
+ "341": {
+  "styles": [
+   "west"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-yutian-8"
+ },
+ "342": {
+  "styles": [
+   "west"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 1,
+  "direction": "R",
+  "ref": "local-dayuan-18"
+ },
+ "343": {
+  "styles": [
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-tamralipti-7"
+ },
+ "344": {
+  "styles": [
+   "india"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "L",
+  "ref": "local-vijayapuri-22"
+ },
+ "345": {
+  "styles": [
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-anuradhapura-7"
+ },
+ "346": {
+  "styles": [
+   "india"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-ujjain-9"
+ },
+ "347": {
+  "styles": [
+   "india"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-paithan-7"
+ },
+ "348": {
+  "styles": [
+   "india"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-taxila-22"
+ },
+ "349": {
+  "styles": [
+   "india"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 0,
+  "direction": "LU",
+  "ref": "local-ujjain-2"
+ },
+ "350": {
+  "styles": [
+   "india"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-tamralipti-21"
+ },
+ "351": {
+  "styles": [
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 0,
+  "direction": "L",
+  "ref": "local-langyaxiu-6"
+ },
+ "352": {
+  "styles": [
+   "south"
+  ],
+  "share": "balanced",
+  "arity": 2,
+  "sex": 1,
+  "direction": "LU",
+  "ref": "local-funan-10"
+ },
+ "353": {
+  "styles": [
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-pyu-7"
+ },
+ "354": {
+  "styles": [
+   "south"
+  ],
+  "share": "dominant",
+  "arity": 2,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-yediao-22"
+ },
+ "355": {
+  "styles": [
+   "south"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-jinlin-8"
+ },
+ "356": {
+  "styles": [
+   "south"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-linyi-20"
+ },
+ "357": {
+  "styles": [
+   "south"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 0,
+  "direction": "R",
+  "ref": "local-pyu-8"
+ },
+ "358": {
+  "styles": [
+   "south"
+  ],
+  "share": "regional",
+  "arity": 4,
+  "sex": 1,
+  "direction": "RU",
+  "ref": "local-jinlin-20"
+ },
+ "359": {
+  "styles": [
+   "steppe"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 0,
+  "direction": "F",
+  "ref": "local-wuhuan-1"
+ },
+ "360": {
+  "styles": [
+   "steppe"
+  ],
+  "share": "regional",
+  "arity": 3,
+  "sex": 1,
+  "direction": "F",
+  "ref": "local-zhangbei-11"
+ }
+}

@@ -64,3 +64,32 @@ for(const [id,dress] of Object.entries(CourtCostumes)){
 }
 assert.equal(looks,95);
 console.log(digest.size+' unique encodes, '+looks+' daily and ceremonial pairs, grant cutoff and legacy keys passed.');
+
+// The same saved key must resolve in the household, event log and active roster.
+{
+ const members=[], unique=new Set();
+ for(let n=1;n<=360;n++){
+  const portrait='kin-'+String(n).padStart(2,'0'),side=n<=32?224:274;
+  const id='clerk-'+String(n).padStart(6,'0'), a=faces.civilAsset(portrait);
+  const dir=Object.hasOwn(ClerkBusts,portrait)?'bust/':'';
+  assert.equal(a.path,'/assets/frontier/'+dir+portrait+'.webp');
+  assert.equal(a.width,side);assert.equal(a.height,side);
+  const file=fs.readFileSync(__dirname+'/../game'+a.path);
+  assert.equal(file.readUInt16LE(26)&16383,side,portrait);
+  assert.equal(file.readUInt16LE(28)&16383,side,portrait);
+  unique.add(crypto.createHash('sha256').update(file).digest('hex'));
+  const html=faces.civilHtml(portrait,'子女',{className:'event-staff-face'});
+  assert(html.includes('width="'+side+'" height="'+side+'"')&&html.includes(a.path));
+  members.push({id,portrait});
+ }
+ assert.equal(unique.size,360);
+ const pool={people:members},before=JSON.stringify(pool);
+ faces.registerGenerated(pool);
+ for(const {id,portrait} of members)for(const size of ['detail','roster','library','duel','battle']){
+  const a=faces.civilAsset(portrait);
+  assert.equal(faces.asset(id,size).path,a.path);
+  assert(faces.html(id,'子女',{size}).includes(a.path));
+ }
+ assert.equal(JSON.stringify(pool),before);
+ for(const key of ['kin-00','kin-032','kin-361','kin-33.webp'])assert.equal(faces.civilAsset(key),null);
+}
