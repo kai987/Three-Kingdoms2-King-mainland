@@ -3,7 +3,7 @@
 (function(root){
  const panels = {};
  // Family-only residents have no officer entry. Keep confirmation data with this view only.
- const familyChoices=new WeakMap();
+ const familyChoices=new WeakMap(),familyBooks=new WeakMap();
  function familyCandidate(view,ref){return familyChoices.get(view)?.get(ref);}
  function fronts(grain, army) {
   const byCity = new Map(grain.rows.map(row => [row.id, {...row, military:army.cities[row.id], arrivals:[]}]));
@@ -384,19 +384,51 @@
  };
  const birthAreas={plain:'中原',jiangdong:'江東',shu:'巴蜀',south:'嶺南',steppe:'草原',northeast:'東北',
   wa:'倭',islands:'海島',tarim:'西域',sogd:'粟特',persia:'波斯',central:'中亞',gandhara:'犍陀羅',india:'天竺',funan:'扶南',pyu:'驃'};
+ const familyOps={
+  separate:['和離','協議離婚'],repudiate:['休妻','離縁'],dismiss:['遣妾','側室を解く'],
+  promote:['扶正','正妻に迎える'],break_treaty:['解除外交聯姻','外交婚の解消']
+ };
+ function familyCost(t,op,offer){
+  const loss=offer.loss?' · '+(op==='repudiate'?t('雙方親善','二人の親密度'):t('勢力關係','勢力間の友好度'))+' −'+offer.loss:'';
+  return t(...familyOps[op])+' · '+offer.gold+' 金'+loss;
+ }
+ function familyChange(view,pair,op,locale,translate){
+  const book=familyBooks.get(view),row=book?.families.find(r=>r.pair===pair);
+  const offer=row?.changes?.[op];
+  if(!offer)return;
+  const t=(zh,ja)=>locale==='ja'?ja:zh;
+  const names=row.parents.map(k=>translate?.(book.members[k].name,locale)??book.members[k].name).join(' × ');
+  const note=op==='promote'?t('保留婚期與子女紀錄。','婚姻日と子の記録を引き継ぎます。'):
+   t('雙方可再婚。未入仕子女隨父家，保留家譜與繼承資格。','再婚できます。未仕官の子は父方に残り、家系と相続資格は変わりません。');
+  return names+' · '+familyCost(t,op,offer)+'。'+note;
+ }
+ function familyOrders(ctx,row){
+  const {t}=ctx,orders=Object.entries(row.changes||{});
+  if(!orders.length)return '';
+  return '<div class="family-changes">'+orders.map(([op,offer])=>{
+   const other=offer.other?' · '+escape(ctx.faction(offer.other)):'';
+   const poor=ctx.game.cities[ctx.id].gold<offer.gold;
+   return '<button type="button" data-order="family_change" data-pair="'+row.pair+'" data-op="'+op+'"'+(poor?' disabled':'')+'>'+
+    familyCost(t,op,offer)+other+(poor?t('（金不足）','（資金不足）'):'')+'</button>';
+  }).join('')+'</div>';
+ }
  function familyRows(ctx,book){
   const {t}=ctx;
   const parent=key=>{
    const p=book.members[key];
-   return escape(p.name)+(p.alive?' '+p.age+t('歲','歳')+(p.serving?'':p.discharged?t(' · 離職',' · 退職'):t(' · 未入仕',' · 未仕官')):t(' · 已故',' · 死去'));
+   return escape(root.GameI18n?.t?.(p.name)??p.name)+(p.alive?' '+p.age+t('歲','歳')+(p.serving?'':p.discharged?t(' · 離職',' · 退職'):t(' · 未入仕',' · 未仕官')):t(' · 已故',' · 死去'));
   };
   const yearMonth=m=>Math.floor(m/12)+'年'+(m%12+1)+'月';
   return book.families.map(row=>{
    const [a,b]=row.parents;
+   const promotion=row.promoted?' · '+yearMonth(row.promoted)+' '+t(...familyOps.promote):'';
+   const ended=row.ended?' · '+yearMonth(row.ended.month)+' '+t(...familyOps[row.ended.reason]):'';
+   const home=row.custody&&(row.due||row.children.some(k=>k.alive&&!k.serving))?
+    '<p>'+t('未入仕子女隨父家 · ','未仕官の子は父方へ・')+escape(ctx.city(row.custody))+'</p>':'';
    const due=row.due?' · '+t('預計出生 ','出産予定 ')+yearMonth(row.due):'';
    return '<details open data-family><summary>'+parent(a)+'　×　'+parent(b)+' · '+
-    (row.secondary?t('側室','側室'):t('正妻','正妻'))+' · '+yearMonth(row.start)+
-    (row.widowed?t(' · 喪偶',' · 死別'):'')+due+' · '+t('子女','子')+' '+row.children.length+'</summary>'+
+    (row.secondary||row.promoted?t('側室','側室'):t('正妻','正妻'))+' · '+yearMonth(row.start)+promotion+ended+
+    (row.widowed?t(' · 喪偶',' · 死別'):'')+due+' · '+t('子女','子')+' '+row.children.length+'</summary>'+home+familyOrders(ctx,row)+
     row.children.map(k=>{
      const portrait=root.GamePortraits?.civilHtml(k.portrait,k.name)||'';
      const source=Object.entries(k.origin).sort((a,b)=>b[1]-a[1]).map(([key,n])=>birthAreas[key]+' '+(Math.round(n*1000/1024)/10)+'%').join(' · ');
@@ -415,10 +447,10 @@
   return ctx.catalog.council.families.candidates.filter(p=>!p.wife&&p.female!==person.female&&
    (p.owner===ctx.game.player)===(kind==='internal')&&p.surname!==person.surname&&
    !person.kin.includes(p.identity)&&!p.kin.includes(person.identity)&&!p.parents.some(k=>person.parents.includes(k)))
-   .sort((a,b)=>Math.abs(a.age-person.age)-Math.abs(b.age-person.age));
+   .sort((a,b)=>(person.bonds?.[b.key]||0)-(person.bonds?.[a.key]||0)||Math.abs(a.age-person.age)-Math.abs(b.age-person.age));
  }
  function describePerson(ctx,p){
-  return p.name+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
+  return (root.GameI18n?.t?.(p.name)??p.name)+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
    (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city)+
    (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):p.profile?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
  }
@@ -455,6 +487,7 @@
      '<p>'+t('本城沒有合適人選，請改選其他都市。','この都市に対象者がいません。他の都市を選んでください。')+'</p>')+
     '<p>'+t('現時新文吏女性機率','新規文吏の女性確率')+' '+book.rate+'% · '+t('子女隨父姓。','子は父の姓を継ぎます。')+'</p>'+
     '<h3>'+t('家譜 · 出生五維與家系來源','家系図・生来の能力と出自')+'</h3>'+
+    (book.families.length?'<p>'+t('各項異動耗命令書 1。正妻空缺時可扶正。解婚後保留家譜、血緣與繼承資格，未入仕子女隨父家，已入仕者留任。','変更ごとに命令書1枚。正妻がいない場合は側室を正妻にできます。離婚後も家系、血縁、相続資格は変わらず、未仕官の子は父方に残ります。仕官済みの子は留任します。')+'</p>':'')+
     (familyRows(ctx,book)||'<p>'+t('尚無婚姻紀錄。','婚姻の記録はありません。')+'</p>');
   },
   bind(ctx,host){
@@ -468,13 +501,14 @@
     host.querySelector('[data-family-preview]').innerHTML=pair.map(p=>{
      const o=game.officers[p.key],s=o?.profile??p.profile;
      const picture=(o?root.GamePortraits?.html(o.person_id,p.name):root.GamePortraits?.civilHtml(p.portrait,p.name))||'';
-     return '<div class="family-child">'+picture+'<div>'+escape(p.name)+' · '+p.age+t('歲','歳')+'<br>統 '+(s.leadership??50)+'　武 '+s.martial_strength+'　知 '+s.intellect+'　政 '+s.politics+'　魅 '+s.virtue+'</div></div>';
+     return '<div class="family-child">'+picture+'<div>'+escape(root.GameI18n?.t?.(p.name)??p.name)+' · '+p.age+t('歲','歳')+'<br>統 '+(s.leadership??50)+'　武 '+s.martial_strength+'　知 '+s.intellect+'　政 '+s.politics+'　魅 '+s.virtue+'</div></div>';
     }).join('');
    }
    function refresh(){
     const seek=method.value==='seek',external=method.value==='treaty';
-    const list=seek?[]:partnerChoices(ctx,lookup(first.value),method.value);
-    second.innerHTML=options(list.map(p=>[p.key,describePerson(ctx,p)]));
+    const person=lookup(first.value),list=seek?[]:partnerChoices(ctx,person,method.value);
+    second.innerHTML=options(list.map(p=>[p.key,describePerson(ctx,p)+
+     (person.bonds?.[p.key]?t(' · 親善 ',' · 親密度 ')+person.bonds[p.key]:'')]));
     host.querySelector('[data-partners]').hidden=seek||!list.length;
     const submit=host.querySelector('[data-order=marry]');
     submit.disabled=!seek&&!list.length;
@@ -490,7 +524,8 @@
    };
    first.onchange=method.onchange=refresh;second.onchange=preview;union.onchange();
   },
-  order(ctx,key,host){
+  order(ctx,key,host,el){
+   if(key==='family_change')return {action:key,pair:Number(el.dataset.pair),op:el.dataset.op};
    if(key==='family_enable')return root.confirm(ctx.t('確定在本局開啟家族試行？本局持續生效。','この戦役で家族の試行を有効にしますか？戦役終了まで有効です。'))?{action:key}:null;
    const find=field=>ctx.catalog.council.families.candidates.find(p=>String(p.key)===input(host,field));
    const a=find('first'),b=input(host,'method')==='seek'?null:find('second');
@@ -1392,7 +1427,10 @@
    const report=fronts(root.GameMapGrain.prepare({game,catalog,active}),army);
    const owned=game.cities[id].owner===game.player;
    const ctx={...api,t,id,game,catalog:{...catalog,council:army.council},owned,report,front:report.get(id),options,button,escape};
-   if(army.council?.families)familyChoices.set(v,new Map(army.council.families.candidates.map(p=>[p.key,p])));
+   if(army.council?.families){
+    familyBooks.set(v,army.council.families);
+    familyChoices.set(v,new Map(army.council.families.candidates.map(p=>[p.key,p])));
+   }
    const quoteDraft=new Map();
    function render(key) {
     if(!fresh())return;
@@ -1443,7 +1481,7 @@
   }
   return familyChoices.get(view);
  }
- const api={fronts,open,panels,goods,items,laborText,familyCandidate,readFamily};
+ const api={fronts,open,panels,goods,items,laborText,familyCandidate,familyChange,readFamily};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

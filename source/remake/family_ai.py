@@ -17,7 +17,7 @@ def _reserves(game, state, owners):
     for group in (pool['children'], pool.get('matches', {})):
         for key, row in group.items():
             if key not in state.officers and not row.get('retired'):
-                city = h._residence(state, pool['couples'][row['pair']], homes)
+                city = h._residence(state, pool['couples'][row['pair']], homes, child=group is pool['children'])
                 if city:
                     pending[city.owner] += 1
     for pair in pool['couples']:
@@ -76,7 +76,8 @@ def _choice(people, room, cash, leader):
                     and room >= _future(a['age']) and h._compatible(a,b)):
                 pairs.append((a,b))
     if pairs:
-        return min(pairs, key=lambda p: (bool(p[1].get('pool_only')), p[0]['wife'], p[0]['key'] != leader,
+        return min(pairs, key=lambda p: (-p[0].get('bonds',{}).get(str(p[1]['key']),0),
+                                         bool(p[1].get('pool_only')), p[0]['wife'], p[0]['key'] != leader,
                                          abs(p[0]['age'] - p[1]['age'])))
     # With no suitable local spouse, recruit only for a solvent household.
     eligible = [a for a in people if not a.get('pool_only') and affordable(a, 'seek')

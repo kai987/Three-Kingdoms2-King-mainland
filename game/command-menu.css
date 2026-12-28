@@ -147,6 +147,8 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #strategy .family-arrange label:not([hidden]) { display:grid; gap:.35em; }
 #strategy :is([data-family-preview],[data-family-hint]) { grid-column:1/-1; }
 #strategy [data-family-preview] { display:flex; flex-wrap:wrap; gap:1em; }
+#strategy .family-changes { display:flex; flex-wrap:wrap; gap:.55em; padding:.5em 0; }
+#strategy .family-changes button { white-space:normal; max-width:100%; }
 #strategy .family-child { display:flex; align-items:center; gap:.7em; padding:.45em 0; overflow-wrap:anywhere; }
 #strategy .family-child .civil-staff-portrait { width:4.4em; height:4.4em; flex:none; object-fit:cover; }
 

@@ -1,6 +1,6 @@
 # 內政委任與前線運輸
 
-[軍議集中委任與家族試行](verification/families/README.md)記錄初版。婚配、子女入仕及生育請依[現行家族規則](verification/family-ages/README.md)。其他勢力的婚事見[自動婚配與長期測試](verification/population-balance/README.md)。集中委任管理兩官、自動人事、募兵、訓練及每旬一項城池開發。家族須另行啟用，婚配仍由玩家決定。
+[軍議集中委任與家族試行](verification/families/README.md)記錄初版。婚配、子女入仕及生育請依[現行家族規則](verification/family-ages/README.md)。再婚、扶正與子女歸屬見[家譜異動](verification/family-changes/README.md)。其他勢力的婚事見[自動婚配與長期測試](verification/population-balance/README.md)。集中委任管理兩官、自動人事、募兵、訓練及每旬一項城池開發。家族須另行啟用，婚配仍由玩家決定。
 
 軍議新增[五職分工、邊境互市與官牛運單](verification/production-trade/README.md)。兩名主管仍為預設。五職可逐項改派，未指派時沿用下文的主管規則。購牛運單另行啟用，未開啟時沿用現貨。軍馬、工坊、多船隊、易貨與自動經營可按[第三至第七階段試行說明](verification/industry/README.md)逐級啟用。原方案見[生產貿易設計案](production-trade/README.md)。
 

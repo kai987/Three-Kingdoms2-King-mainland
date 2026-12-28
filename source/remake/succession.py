@@ -312,9 +312,11 @@ def ruler_relatives(state, ruler_id, candidates):
     if ruler is None:
         return relatives
     by_person = {state.officers[ident].person_id: ident for ident in candidates}
+    separated = set()
     for union in state.extension.get('households',{}).get('couples',()):
         if ruler_id in union['parents']:
-            relatives.update(k for k in union['parents'] if k != ruler_id and k in candidates)
+            target = separated if 'ended' in union else relatives
+            target.update(k for k in union['parents'] if k != ruler_id and k in candidates)
     policy = officer_relations.policy()
     for rows in (policy['records'], policy['exceptions']):
         for row in rows:
@@ -323,6 +325,6 @@ def ruler_relatives(state, ruler_id, candidates):
                 continue
             first, second = row['ruler_id'], row['person_id']
             relative = second if first == ruler.person_id else first if second == ruler.person_id else None
-            if relative in by_person:
+            if relative in by_person and not (row['kind'] == 'affinal' and by_person[relative] in separated):
                 relatives.add(by_person[relative])
     return relatives

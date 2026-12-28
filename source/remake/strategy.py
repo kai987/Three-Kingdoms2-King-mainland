@@ -141,7 +141,7 @@ def fleet_order(game, state, home, pool, data):
 
 def execute(game, state, data):
     home = game._owned_city(state, data.get('city'))
-    if data.get('action') in ('family_enable','marry'):
+    if data.get('action') in ('family_enable','marry','family_change'):
         from . import households
         return households.order(game,state,home,data)
     if data.get('action') in ('levy','accept_tax_debt','repair_district','cancel_repair','census','edict'):

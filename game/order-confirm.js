@@ -104,6 +104,9 @@
     if(q.turns)action+=' · '+(payload.escort?Math.ceil(q.days/10):q.turns)+choose(locale,' 旬到貨交割',' 旬で引渡し');
    }else action=choose(locale,'生產與軍需','生産と軍需');
   }
+  if(kind==='strategy'&&payload.action==='family_change'){
+   action=root?.GameStrategy?.familyChange?.(view,payload.pair,payload.op,locale,options.translate)||choose(locale,'家族異動','家族の変更');
+  }
   if(kind==='strategy'&&payload.action==='marry'){
    const match=ref=>root?.GameStrategy?.familyCandidate?.(view,ref);
    const person=ref=>{
