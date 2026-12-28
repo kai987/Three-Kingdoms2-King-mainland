@@ -1,0 +1,9 @@
+{
+  "base": "01cec8b8ca3807c93a7c851e67b22f8fce6fa88b",
+  "branch": "codex/officer-bonds-30",
+  "mode": "opt-in, independent from legacy family rules",
+  "inputs": {"controlled":"208-10", "seed":2026, "web":"184-02", "webSeed":20810, "observer":[["184-02",18402],["208-10",20810]], "turns":36},
+  "scope":["spouses","parent and child","siblings","sworn","mentor","peer","births","loyalty","conversion","recruitment","diplomacy","battle","two languages","save/load"],
+  "limits":{"min":0,"max":100,"duplicateMonthlyPasses":0,"lostTiesOnReload":0,"failedOrdersWithMutation":0,"extraRngDraws":0,"quarterlyLoyalty":1,"quarterlyDiplomacy":1,"battlePercent":8,"legacyObserverDigestDifferences":0},
+  "admission":"technical, no default economic admission"
+}

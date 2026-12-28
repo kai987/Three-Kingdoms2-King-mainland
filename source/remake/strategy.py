@@ -141,6 +141,12 @@ def fleet_order(game, state, home, pool, data):
 
 def execute(game, state, data):
     home = game._owned_city(state, data.get('city'))
+    if data.get('action') in ('bond_enable','bond_action'):
+        from . import officer_bonds
+        if data['action']=='bond_enable':
+            check_keys(data)
+            return officer_bonds.enable(game,state)
+        return officer_bonds.order(game,state,home,data)
     if data.get('action') in ('family_enable','marry','family_change'):
         from . import households
         return households.order(game,state,home,data)

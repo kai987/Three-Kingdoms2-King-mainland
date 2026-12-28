@@ -365,6 +365,8 @@ def reward(game, state, payload, owner):
     else:
         debit(state, city.id, 1, reason='spent')
     state.officers[target].loyalty += gain
+    from . import officer_bonds
+    officer_bonds.change(state,actor,target,10 if kind!='gold' else 5,'gift')
     _spend_action(state, city, actor, 'reward_officer')
     details = dict(actor=state.officers[actor].person_id, target=state.officers[target].person_id,
         kind=kind, amount=amount, gain=gain, loyalty_before=before,

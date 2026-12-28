@@ -345,6 +345,8 @@ def treat(game, state, payload, owner):
         _rule(game, 'medical_heal_max') - _rule(game, 'medical_heal_min') + 1)
     _charge(state, city, actor, gold, target, kind='treat_officer')
     officer.health = min(officer.profile.health_max, before + healing)
+    from . import officer_bonds
+    officer_bonds.change(state,actor,target,5,'care')
     details = dict(actor=state.officers[actor].person_id, target=officer.person_id,
         gold=gold, before=before, after=officer.health)
     _emit(game, state, 'officer_treated', city, [actor, target], details)
@@ -372,6 +374,8 @@ def study(game, state, payload, owner):
     _charge(state, city, actor, quote['gold'], target, kind='study_officer')
     bonus = quote['bonus'] + after - quote['before']
     _pool(state)['study'][str(target)] = bonus
+    from . import officer_bonds
+    officer_bonds.change(state,actor,target,4,'study')
     officer.profile = learned_profile(state,target,_base_profile(game,state,target))
     details = dict(actor=state.officers[actor].person_id, target=officer.person_id,
         gold=quote['gold'], before=quote['before'], after=after, bonus=bonus, tier=quote['tier'])

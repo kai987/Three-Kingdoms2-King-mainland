@@ -191,7 +191,7 @@ def _chance(state, actor, target, effect, battle=None):
         return 1.0
     if effect == 'surrender':
         from .tactic_effects import conversion_chance
-        return conversion_chance(state.officers[actor['id']], opponent) / 100
+        return conversion_chance(state.officers[actor['id']], opponent,state=state) / 100
     from .tactic_effects import general_chance,success_chance
     return (success_chance(state,battle,actor,target) if battle is not None
             else general_chance(state.officers[actor['id']],opponent)) / 100

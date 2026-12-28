@@ -4,7 +4,7 @@ from dataclasses import replace
 from functools import lru_cache
 
 from . import (battle_command, clerk_pool, civil_staff as staff, command_books, diplomacy,
-               family_portraits as art, officer_relations, succession)
+               family_portraits as art, officer_relations, succession, officer_bonds)
 from .officers import initialize_officer
 from .strategy import check, check_keys
 
@@ -236,15 +236,20 @@ def _residence(state, union, homes, *, child=True):
     return home if home.owner == owner else homes.get(owner)
 
 
-def _candidates(game, state, *, ai_owners=None, homes=None):
+def _candidates(game, state, *, ai_owners=None, homes=None, away=None):
     pool = state.extension[FIELD]
     wives, occupied, used = set(), set(), Counter()
-    estranged = defaultdict(dict)
+    preferences = defaultdict(dict)
+    data=officer_bonds.graph(state)
+    if data:
+        for link in data['edges'].values():
+            a,b=link['a'],link['b']
+            preferences[a][str(b)] = preferences[b][str(a)] = link['value']-50
     for row in pool['couples']:
-        if row.get('ended', {}).get('reason') == 'repudiate':
+        if not data and row.get('ended', {}).get('reason') == 'repudiate':
             a,b = row['parents']
-            score = estranged[a].get(str(b),0) - PERSONAL_LOSS
-            estranged[a][str(b)] = estranged[b][str(a)] = score
+            score = preferences[a].get(str(b),0) - PERSONAL_LOSS
+            preferences[a][str(b)] = preferences[b][str(a)] = score
         if _active(state, row):
             husband, wife = row['parents']
             occupied.add(wife)
@@ -254,11 +259,12 @@ def _candidates(game, state, *, ai_owners=None, homes=None):
                 wives.add(husband)
     def eligible(key, *args, **kwargs):
         entry = _candidate(game,state,key,*args,**kwargs)
-        if key in estranged:
-            entry['bonds'] = estranged[key]
+        if key in preferences:
+            entry['bonds'] = preferences[key]
         return entry
 
-    away = game._march_ids(state)
+    if away is None:
+        away = game._march_ids(state)
     leaders = set(state.extension['leaders'].values())
     officials = {battle_command.governor(state, key) for key in state.cities}
     for post in state.extension.get('domestic', {}).get('factions', {}).values():
@@ -357,12 +363,17 @@ def conception_rate(age):
     return next((rate for floor, rate in reversed(RATES) if age >= floor), 0)
 
 
-def _conceive(game, state, row, now):
+def _current_rate(game, state, row, now):
     a, b = row['parents']
     if (not _active(state, row) or _age(game,state,a) < MIN_AGE[0]
             or _age_at(game,state,b,now + INTERVAL) > LAST_BIRTH):
-        return
-    rate = conception_rate(_age(game,state,b))
+        return 0
+    return officer_bonds.fertility(state,row,conception_rate(_age(game,state,b)))
+
+
+def _conceive(game, state, row, now):
+    a, b = row['parents']
+    rate = _current_rate(game,state,row,now)
     if rate and staff._seed(f'family:{state.seed}:{a}:{b}:{now}') % 1000 < rate:
         row['due'] = now + INTERVAL
 
@@ -387,6 +398,7 @@ def _couple(game, state, first, second, kind, secondary=False, *, locations=None
     row = pool['couples'][-1]
     if kind in ('treaty','history') and second['owner'] != first['owner']:
         row['partner'] = second['owner']
+    officer_bonds.wedding(game,state,row)
     if not any(other['parents'][1] == parents[1] and 'due' in other for other in pool['couples']):
         _conceive(game, state, row, row['start'])
     if state.player in (first['owner'], second['owner']):
@@ -531,6 +543,11 @@ def _changes(state, row, index):
             offers['repudiate'] = dict(loss=PERSONAL_LOSS)
     if secondary and a not in wives and father and father.owner == state.player:
         offers['promote'] = {}
+    if officer_bonds.graph(state):
+        for op,info in offers.items():
+            if op=='repudiate':
+                info.pop('loss')
+            info['bond']=officer_bonds.family_delta(state,op)
     return {op: dict(info, gold=CHANGE_COSTS[op]) for op, info in offers.items()}
 
 
@@ -547,6 +564,8 @@ def _change(state, home, data):
     command_books.spend(state, home, 'strategy')
     home.gold -= offer['gold']
     now = staff.month_index(state)
+    if 'bond' in offer:
+        officer_bonds.change(state,*row['parents'],offer['bond'],op)
     if op == 'promote':
         row.update(secondary=False, promoted=now)
         return
@@ -719,6 +738,7 @@ def _deliver(game, state, index, couple, now, siblings):
     if people['next_id'] + size - 1 > 1000000:
         return
     children = state.extension[FIELD]['children']
+    officer_bonds.change(state,a,b,5,'birth')
     stats = [_parent_stats(game, state, k) for k in (a,b)]
     names = []
     for order in range(1, size+1):
@@ -746,7 +766,10 @@ def settle(game, state):
     if pool['month'] >= now:
         return
     pool['month'] = now
+    officer_bonds.settle(game,state)
     if not pool['couples']:
+        if officer_bonds.graph(state):
+            officer_bonds.register_kin(state)
         return
     _commission(game, state, pool, now)
     active = {c.owner for c in state.cities.values()}
@@ -772,6 +795,9 @@ def settle(game, state):
         for i, couple in deliveries:
             _deliver(game, state, i, couple, now, siblings)
 
+    if officer_bonds.graph(state):
+        officer_bonds.register_kin(state)
+
     # Settle births first. Remarriage cannot create overlapping pregnancies.
     for couple in pool['couples']:
         mother = couple['parents'][1]
@@ -784,6 +810,7 @@ def view(game, state):
     families = []
     visible, members = {}, {}
     registry = _household_index(state)
+    expecting = {r['parents'][1] for r in pool['couples'] if 'due' in r}
     homes, locations, _ = registry
     for index,row in enumerate(pool['couples']):
         residence = _residence(state,row,homes)
@@ -801,6 +828,10 @@ def view(game, state):
         if 'ended' in row:
             entry['ended'] = dict(row['ended'])
             entry['custody'] = residence.id if residence else None
+        if officer_bonds.graph(state):
+            entry['affinity']=officer_bonds.score(state,*row['parents'])
+            if _active(state,row) and row['parents'][1] not in expecting:
+                entry['current_rate']=_current_rate(game,state,row,pool['month'])
         families.append(entry)
         visible[index] = entry
     for key,child in pool['children'].items():
@@ -813,7 +844,11 @@ def view(game, state):
             origin=child['origin'], birth=child['birth'], age=_age(game,state,key),
             multiple=child.get('multiple',1), order=child.get('order',1),
             serving=key in state.officers, alive=_alive(state,key)))
-    return dict(candidates=list(_candidates(game,state,homes=homes)), families=families, members=members,
+    social={}
+    away=game._march_ids(state)
+    if officer_bonds.graph(state):
+        social['social']=officer_bonds.view(game,state,locations,away)
+    return dict(**social,candidates=list(_candidates(game,state,homes=homes,away=away)), families=families, members=members,
                 rate=female_rate(state), rates=list(RATES), interval=INTERVAL, last_birth=LAST_BIRTH,
                 multiple_denominator=MULTIPLE_DENOMINATOR)
 
@@ -831,11 +866,13 @@ def validate(game, state):
         valid(isinstance(key,str) and staff._ID.fullmatch(key) and
               key == f"clerk-{int(key[6:]):06d}" and 1 <= int(key[6:]) < staff_pool['next_id'])
 
-    valid(isinstance(pool,dict) and set(pool)-{'matches'}=={'version','month','couples','children'}
+    valid(isinstance(pool,dict) and set(pool)-{'matches','social'}=={'version','month','couples','children'}
           and type(pool['version']) is int and pool['version'] in (1,2)
           and type(pool['month']) is int and pool['month']==now
           and isinstance(pool['couples'],list) and isinstance(pool['children'],dict)
           and isinstance(pool.get('matches', {}), dict))
+    if 'social' in pool:
+        officer_bonds.validate(state)
     matches = pool.get('matches', {})
     dependents = matches.keys() | pool['children'].keys()
     valid(not matches.keys() & pool['children'].keys())

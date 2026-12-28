@@ -5,7 +5,7 @@ let cloudSave=null,cloudSaveUI=null;
 let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDevelopmentUI=null,diplomacyUI=null;
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
-let farmMode=0, realmSupport=false, winterSupply=false, familyMode=false, terrainMarch=true, landTrial=false;
+let farmMode=0, realmSupport=false, winterSupply=false, familyMode='off', terrainMarch=true, landTrial=false;
 let weatherLayerVisible=false,disasterMap=null;
 const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
@@ -1091,7 +1091,8 @@ function selectFaction(){
   ${option.main_scenario?`<details class="scenario-notes"><summary>剧本资料与配置范围</summary>${scenarioKind}<p>${escapeHtml(option.main_scenario.summary)}</p>${scenarioExtra}<p>本作${option.cities}城改编，现有${option.configured}份完整属性。${option.main_scenario.virtue_default_policy?'部分德值按用户指定暂设60，人物库可查评分来源。':''}新年代的部分归属为前后快照推定，未确认者不自动入场。</p>${option.main_scenario.city_chronology_note?`<p class="small">${escapeHtml(option.main_scenario.city_chronology_note)}</p>`:''}${scenarioSource}</details>`:scenarioKind}
   <label class="field" for="family-mode">${battleText('家族試行','家族の試行')}<select id="family-mode">
    <option value="off">${battlePlain('關閉','オフ')}</option>
-   <option value="on" ${familyMode?'selected':''}>${battlePlain('婚育、動態文吏與他勢力自動婚配','婚姻・子育て・文吏の男女比・他勢力の自動縁組')}</option>
+   <option value="on" ${familyMode==='on'?'selected':''}>${battlePlain('婚育、動態文吏與他勢力自動婚配','婚姻・子育て・文吏の男女比・他勢力の自動縁組')}</option>
+   <option value="social" ${familyMode==='social'?'selected':''}>${battlePlain('家族與武將人際關係','家族と武将の人間関係')}</option>
   </select></label>
   <label class="field" for="terrain-march">${battleText('陸軍行軍','陸軍の行軍')}<select id="terrain-march">
    <option value="gis">${battlePlain('十類地形 · 分段計時','地形10種・区間別の所要日数')}</option>
@@ -1262,7 +1263,7 @@ function selectFaction(){
    $('#full-world').focus();
   };
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
-  $('#family-mode').onchange=event=>{familyMode=event.target.value==='on';};
+  $('#family-mode').onchange=event=>{familyMode=event.target.value;};
   $('#terrain-march').onchange=event=>{terrainMarch=event.target.value==='gis';};
   $('#field-area').onchange=event=>{landTrial=event.target.value==='on';};
   $('#realm-support').onchange=event=>{realmSupport=event.target.value!=='off';winterSupply=event.target.value==='winter';};
@@ -1283,7 +1284,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(familyMode?{households:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(familyMode!=='off'?{households:true}:{}),...(familyMode==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
@@ -4856,8 +4857,9 @@ function renderBattle(){
  if(!enemies.some(u=>u.id===target))target=enemies[0]?.id??null;
  const unitStatus=(u,side)=>{const support=b.extended?.support?.[u.id],ready=board?.actors?.[String(u.id)]?.can_act,kind=u.troops===0?'routed':support?.stunned?'stunned':support?.guard?'guard':side==='actor'?(battleOfficerControllable(u.id)?(ready?'ready':'waiting'):'ally'):'enemy',labels={ally:['盟軍自行行動','同盟軍が行動'],routed:['潰散','敗走'],waiting:['暫不可行動','現在行動不可'],stunned:['受擾亂','混乱中'],guard:['防備中','防御中'],ready:['可行動','行動可能'],enemy:['敵方','敵軍']};const condition=b.extended?.conditions?.units?.[String(u.id)],count=condition?.remaining,locked=['chain','qimen'].includes(condition?.kind)?condition.kind:'phantom';return `<span class="battle-unit-status" data-unit-status="${kind}">${battleText(...labels[kind])}</span>`+(Number.isInteger(count)&&count>0&&count<=({phantom:3,chain:5,qimen:9}[locked])?`<span class="battle-unit-status" data-${locked}-count="${count}" title="${escapeHtml(battlePlain('限制移動；剩餘日界掃描次數，仍可攻擊或施計。','移動を封鎖。日界で減る残数です。攻撃や計略は可能です。'))}">${locked==='qimen'?battleText('奇門遁甲','奇門遁甲'):locked==='chain'?battleText('連環','連環'):battleText('虛兵','虚兵')} ${count}</span>`:'');};
  const combatStats=id=>{
-  const power=board?.command_panels?.[id]?.power;
-  return Number.isInteger(power)?`<small class="battle-command">${battleText('攻軍・攻城・防禦','対部隊・攻城・防御')} ${power/10}%</small>`:'';
+  const panel=board?.command_panels?.[id],power=panel?.power;
+  const synergy=panel?.synergy?' · '+battleText('協同','共闘')+' '+escapeHtml(name(panel.ally))+' +'+panel.synergy+'%':'';
+  return Number.isInteger(power)?`<small class="battle-command">${battleText('攻軍・攻城・防禦','対部隊・攻城・防御')} ${power/10}%${synergy}</small>`:'';
  };
  const unitList=(units,side)=>units.map(u=>{const p=battlePosition(u.id);return `<button class="unit ${u.troops===0?'routed':''}" data-${side}="${u.id}" aria-pressed="${(side==='actor'?actor:target)===u.id}" ${game.phase!=='battle'||u.troops===0||side==='actor'&&!battleOfficerControllable(u.id)?'disabled':''}><span class="officer-identity">${portraitHtml(u.id,'battle')}<span>${escapeHtml(name(u.id))}${battleCoalitionAffiliation(u.id)}${unitStatus(u,side)}<small>${escapeHtml(officerAttributes(u.id))}</small></span></span><span class="troops">${u.troops}兵${b.extended?`<small>${battleText('體','体')}${b.extended.support[u.id].health}${p?` · ${p.x+1},${p.y+1}`:''}</small>`:''}</span>${combatStats(u.id)}</button>`;}).join('');
  const picture=typeof battleScene==='undefined'?'':battleScene?.html()||'';

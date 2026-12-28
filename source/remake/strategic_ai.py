@@ -1128,10 +1128,12 @@ class StrategicAI:
             actor = min((self.state.officers[i] for i in ids),key=lambda o:(-o.profile.virtue,-o.profile.intellect,ref_sort_key(o.runtime_id)))
             ident = min(free,key=ref_sort_key)
             target = self.state.officers[ident]
-            chance = max(15,min(95,35+actor.profile.virtue//2+actor.profile.intellect//5-target.profile.virtue//5))
+            from . import domestic, officer_bonds
+            chance = domestic.personnel_chance(actor,target,'recruit_officer',state=self.state)
             command_books.spend(self.state,city,'recruit_officer');city.gold -= r['recruit_officer_gold']
             x['officer_actions'][str(actor.runtime_id)] = self.state.turn
             if self.state.rng.next()%100 < chance:
+                officer_bonds.allegiance(self.state,actor.runtime_id,ident)
                 target.faction_id = city.owner
                 leader = self.state.officers[x['leaders'][city.owner]]
                 target.loyalty = recruitment_loyalty(leader.profile.virtue,target.loyalty)

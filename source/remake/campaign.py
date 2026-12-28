@@ -747,6 +747,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         if payload['households'] is not True:
                             raise GameError('操作参数无效。')
                         households.configure(self,candidate)
+                    if 'officer_bonds' in payload:
+                        from . import officer_bonds
+                        if payload['officer_bonds'] is not True:
+                            raise GameError('操作参数无效。')
+                        officer_bonds.enable(self,candidate)
                     if 'farmland' in payload:
                         city_development.synchronize(self,candidate)
                         if agriculture.FIELD not in payload:
@@ -1147,6 +1152,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         trained = max(1, amount * factor * support.get('garrison_spirit', 100) // 10000)
         panels = battle_command.panels(state, state.battle, (attacker, defender))
         command = panels[attacker['id']], panels[defender['id']]
+        from . import officer_bonds
+        officer_bonds.contact(state,state.battle,attacker['id'],defender['id'],command[0].ally)
         return min(defender['troops'], max(1, battle_command.losses(trained, command)))
 
     def _attack(self, state, payload):

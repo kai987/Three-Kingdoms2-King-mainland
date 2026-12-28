@@ -664,10 +664,13 @@ def rebalance_changed_garrisons(game, before, state):
             _report(state, city, 'allocation', soldiers=moved, officers=recipients)
 
 
-def personnel_chance(actor, target, method):
+def personnel_chance(actor, target, method, *, state=None, sponsored=False):
+    from . import officer_bonds
+    adjustment = officer_bonds.persuasion(state,actor,target)
     if method == 'recruit_officer':
-        return max(15, min(95, 35 + actor.profile.virtue // 2 + actor.profile.intellect // 5 - target.profile.virtue // 5))
-    return max(5, min(75, 50 + (actor.profile.virtue - target.loyalty) // 2
+        base = 35 + actor.profile.virtue // 2 + actor.profile.intellect // 5 - target.profile.virtue // 5
+        return max(15,min(95,base+adjustment+(7 if sponsored else 0)))
+    return max(5, min(75, 50 + adjustment + (actor.profile.virtue - target.loyalty) // 2
                       + (actor.profile.intellect - target.profile.intellect) // 4
                       + (actor.profile.politics - 50) // 8))
 
@@ -731,7 +734,7 @@ def personnel_targets(game, state, city_id, *, officials=None):
                 wage, rice = payroll.wage_pair(state.officers[ident])
                 if city.gold-fee < floor+fiscal.MONTHS*wage or city.grain < food+fiscal.MONTHS*rice:
                     continue
-            chance = personnel_chance(actor, state.officers[ident], method)
+            chance = personnel_chance(actor, state.officers[ident], method,state=state)
             if chance >= policy['min_chance']:
                 choices.append(dict(id=ident, method=method, actor=actor_id, chance=chance))
     return sorted(choices, key=lambda choice: _target_key(state, policy, choice, city_id))

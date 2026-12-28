@@ -51,11 +51,14 @@ def _tier(officer):
     return experience_tier(getattr(officer, 'experience', 0)) if value is None else value
 
 
-def conversion_chance(actor, target):
+def conversion_chance(actor, target, *, state=None):
+    from . import officer_bonds
     chance = conversion_threshold(actor.profile.intellect, actor.profile.virtue,
                                   _tier(actor), target.loyalty, _tier(target))
     # A loyal opponent remains immune. Do not change the native threshold table.
-    return min(99, chance + getattr(actor.profile, 'politics', 0) // 15) if chance else 0
+    if not chance:
+        return 0
+    return max(1,min(99,chance + getattr(actor.profile, 'politics', 0) // 15 + officer_bonds.persuasion(state,actor,target)))
 
 
 def general_threshold(intellect,target_intellect,actor_tier,target_tier,distance):
@@ -114,7 +117,7 @@ def preview(state, battle, actor, target, own, foe, tid):
         return None
     from . import battle_supply
     caster, opponent = state.officers[actor['id']], state.officers[target['id']]
-    chance=success_chance(state,battle,actor,target) if tid!=8 else conversion_chance(caster,opponent)
+    chance=success_chance(state,battle,actor,target) if tid!=8 else conversion_chance(caster,opponent,state=state)
     common=dict(schema=SCHEMA,tactic=tid,success_percent=chance)
     if tid!=8:
         distance=_distance(battle,actor,target)
@@ -144,7 +147,6 @@ def preview(state, battle, actor, target, own, foe, tid):
                     count_max=battle_conditions.qimen_duration(own,3),daily_loss_min=80,daily_loss_max=150,
                     source_present=battle_conditions.qimen_source(state,battle) is not None)
     if tid == 8:
-        chance = conversion_chance(caster, opponent)
         return dict(schema=SCHEMA, tactic=8, success_percent=chance, failure_without_rng=chance == 0,
                     failure_rng_draws=0 if chance == 0 else 1, success_rng_draws=0 if chance == 0 else 1,
                     target_loyalty=opponent.loyalty, guaranteed_failure=chance == 0)

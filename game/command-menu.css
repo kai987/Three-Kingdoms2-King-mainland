@@ -147,6 +147,13 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #strategy .family-arrange label:not([hidden]) { display:grid; gap:.35em; }
 #strategy :is([data-family-preview],[data-family-hint]) { grid-column:1/-1; }
 #strategy [data-family-preview] { display:flex; flex-wrap:wrap; gap:1em; }
+#strategy [data-social] { padding:.55em; border:1px solid #987337; margin-block:.5em; }
+#strategy .bond-arrange { display:flex; flex-wrap:wrap; gap:.65em; align-items:center; margin-block:.5em; }
+#strategy .bond-arrange output { flex-basis:100%; }
+#strategy .bond-list { list-style:none; padding:0; max-height:16em; overflow:auto; }
+#strategy .bond-list li:not([hidden]) { display:flex; flex-wrap:wrap; gap:.4em 1em; align-items:center; padding:.45em; border-bottom:1px solid #94744880; }
+#strategy .bond-list li strong { color:#f9d28a; }
+#strategy .bond-list small { margin-inline-start:auto; }
 #strategy .family-changes { display:flex; flex-wrap:wrap; gap:.55em; padding:.5em 0; }
 #strategy .family-changes button { white-space:normal; max-width:100%; }
 #strategy .family-child { display:flex; align-items:center; gap:.7em; padding:.45em 0; overflow-wrap:anywhere; }

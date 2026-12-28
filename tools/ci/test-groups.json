@@ -1428,6 +1428,17 @@
         "save"
       ]
     },
+    "tests/test_remake_officer_bonds.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "battle",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_payroll_defense.py": {
       "tier": "related",
       "groups": [

@@ -244,12 +244,15 @@ class ExpandedCampaign:
         from .domestic import can_attempt,record_attempt
         if not can_attempt(state,city.owner,ident):raise GameError('本势力本旬已尝试招募该武将。')
         candidate = state.officers[ident]
-        chance = max(15,min(95,35 + actor.profile.virtue//2 + actor.profile.intellect//5 - candidate.profile.virtue//5 + (7 if sponsored else 0)))
+        from .domestic import personnel_chance
+        chance = personnel_chance(actor,candidate,'recruit_officer',state=state,sponsored=sponsored)
         success = state.rng.next()%100 < chance
         record_attempt(state,city.owner,ident,success)
         city.gold -= fee; command_books.spend(state, city, 'recruit_officer')
         state.extension['officer_actions'][str(actor.runtime_id)] = state.turn
         if success:
+            from . import officer_bonds
+            officer_bonds.allegiance(state,actor.runtime_id,ident)
             candidate.faction_id=city.owner
             leader = state.extension['leaders'].get(city.owner)
             virtue = state.officers[leader].profile.virtue if leader in state.officers else actor.profile.virtue
@@ -293,7 +296,7 @@ class ExpandedCampaign:
         from .domestic import can_attempt, personnel_chance, record_attempt
         if not can_attempt(state,city.owner,ident):raise GameError('本势力本旬已尝试招募该武将。')
         target=state.officers[ident]
-        chance=personnel_chance(actor, target, 'persuade_officer')
+        chance=personnel_chance(actor, target, 'persuade_officer',state=state)
         success=state.rng.next()%100<chance
         record_attempt(state,city.owner,ident,success)
         city.gold-=fee;command_books.spend(state, city, 'persuade_officer')
@@ -301,6 +304,8 @@ class ExpandedCampaign:
         if success:
             origin=next(c for c in state.cities.values() if ident in c.roster.officer_ids)
             origin.roster.officer_ids.remove(ident);city.roster.officer_ids.append(ident)
+            from . import officer_bonds
+            officer_bonds.allegiance(state,actor.runtime_id,ident,target.faction_id)
             target.faction_id=city.owner
             leader=state.extension['leaders'][city.owner]
             target.loyalty=recruitment_loyalty(state.officers[leader].profile.virtue,target.loyalty)
@@ -826,7 +831,7 @@ class ExpandedCampaign:
             effect_details=dict(condition='chain',condition_counts=[])
         elif effect=='surrender':
             from .tactic_effects import conversion_chance
-            chance=conversion_chance(state.officers[actor['id']],t)
+            chance=conversion_chance(state.officers[actor['id']],t,state=state)
             effect_details=dict(success_percent=chance,target_loyalty=t.loyalty,guaranteed_failure=chance==0)
         elif effect=='supply':
             grain=battle_supply.available(state,b,foe)
