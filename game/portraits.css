@@ -238,6 +238,7 @@ img[data-face-crop="s900"]{--face-half:45%;--face-zoom:1.1111111111}
 img[data-face-crop="s910"]{--face-half:45.5%;--face-zoom:1.0989010989}
 img[data-face-crop="s920"]{--face-half:46%;--face-zoom:1.0869565217}
 img[data-face-crop="s930"]{--face-half:46.5%;--face-zoom:1.0752688172}
+img[data-face-crop="s1000"]{--face-half:50%;--face-zoom:1}
 img[data-face-crop="s940"]{--face-half:47%;--face-zoom:1.0638297872}
 
 body .portrait-frame .portrait-placeholder,body .civil-staff-placeholder{
@@ -275,3 +276,11 @@ body .portrait-detail .portrait-frame:has(img[data-mian][src*="/ceremony/"]){
 .court-dress .portrait-detail{display:block;width:min(100%,320px);margin:.5rem auto}
 .court-dress .portrait-detail .portrait-frame:has(img[data-mian]){width:100%;height:auto;aspect-ratio:4/5}
 body .court-dress .portrait-detail .portrait-frame:has(img[data-mian][src*="/ceremony/"]){width:100%;height:auto;aspect-ratio:1}
+
+/* Officer busts include the full helmet, headroom, shoulders and scenery.
+   Keep their native square frame even in small lists and the expanded ceremony. */
+body .portrait-frame:has(img:is([src*="/assets/officers/"],[src*="/assets/court/rulers/"],[src*="/frontier/world-zhouhu-"])){
+ aspect-ratio:1;width:auto
+}
+body .portrait-frame img:is([src*="/assets/officers/"],[src*="/assets/court/rulers/"],[src*="/frontier/world-zhouhu-"]){object-fit:contain}
+body .court-dress .portrait-detail .portrait-frame:has(img[data-mian]){width:100%;height:auto;aspect-ratio:1}

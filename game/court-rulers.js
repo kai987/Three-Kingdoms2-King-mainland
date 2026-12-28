@@ -2,7 +2,7 @@
 globalThis.CourtRulers=Object.freeze({
   "san14-candidate-0521": 619,
   "san14-candidate-0952": 619,
-  "san14-candidate-0553": 1246,
+  "san14-candidate-0553": 1254,
   "san14-candidate-0132": 410,
   "san14-candidate-0607": 408,
   "san14-candidate-0551": 408,
@@ -76,7 +76,7 @@ globalThis.CourtRulers=Object.freeze({
   "historical-lu-xing": 408,
   "san14-candidate-0345": 627,
   "san14-candidate-0554": 1254,
-  "san14-candidate-0106": 877,
+  "san14-candidate-0106": 1254,
   "world-yueban-chief": 408,
   "world-wusun-chief": 408,
   "world-cheshi-chief": 408,

@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const officers=require('../tools/art37/proof.cjs');
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
 const {create}=require('../game/portraits.js');
@@ -7,7 +8,7 @@ const revised=require('../docs/verification/map-564/portraits.json');
 const framing=new Map(require('../docs/verification/turn25/frames.json').map(r=>[r.path,r]));
 const rows=require('../docs/verification/map-524/results.json').map(row=>{
  const replacement=revised.find(p=>p.path===row.path);
- return {...row,...replacement,...framing.get(row.path)};
+ return officers.current({...row,...replacement,...framing.get(row.path)});
 });
 const dated=rows.filter(row=>row.year),regular=dated.filter(row=>row.n<1220);
 const sizes=['roster','library','battle','duel','detail'];
@@ -22,7 +23,7 @@ function set(year,imperial=false){
 }
 assert.equal(dated.length,41);
 assert.equal(Object.keys(PortraitLater).length,dated.length+1);
-assert.deepEqual(PortraitLater['historical-han-xian'],[200,622,535,405,770,0]);
+assert.deepEqual(PortraitLater['historical-han-xian'],[200,officers.installed['/assets/officers/later/historical-han-xian.webp'].side,500,500,1000,0]);
 for(const year of [189,199,200,201,189]){
  set(year);
  for(const size of sizes){

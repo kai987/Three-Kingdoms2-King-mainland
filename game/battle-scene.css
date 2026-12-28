@@ -38,7 +38,7 @@
 .battle-army-menu .unit .battle-command{grid-column:1/-1;margin:0;text-align:center;font-variant-numeric:tabular-nums;word-break:keep-all}
 .battle-army-menu .unit[aria-pressed=true]{background:#000;color:var(--paper)}
 .battle-army-menu .unit small,.battle-army-menu .unit .troops{font-size:13px}
-.battle-army-menu .unit .portrait-frame{width:26px;height:34px}
+.battle-army-menu .unit .portrait-frame{width:26px;height:26px}
 .battle-army-menu .unit .officer-portrait{width:26px;flex-basis:26px}
 .battle-army-menu .unit .officer-identity{gap:5px;min-width:0}
 .battle-army-menu .unit .officer-identity>span:last-child{min-width:0}
@@ -102,7 +102,7 @@
 .siege-army-summary{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;border-block-start:1px solid currentColor;padding:10px 0}
 .siege-army-summary h3{grid-column:1/-1;margin:0}
 .siege-command{display:block;font-size:.85rem;font-weight:normal;line-height:1.45;font-variant-numeric:tabular-nums}
-.siege-army-summary .portrait-frame{width:32px;height:40px}
+.siege-army-summary .portrait-frame{width:32px;height:32px}
 .siege-army-summary dl{margin:0;display:grid;gap:4px}
 .siege-army-summary dl div{display:flex;justify-content:space-between;gap:8px}
 .siege-army-summary dd{margin:0;font-variant-numeric:tabular-nums}

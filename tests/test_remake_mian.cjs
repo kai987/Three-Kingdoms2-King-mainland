@@ -1,11 +1,12 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const officers=require('../tools/art37/proof.cjs');
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
 // Verify legacy framing separately from test_remake_court_dress.cjs.
 const faces=require('../game/portraits.js').create({courtDress:false});
 const framing=new Map(require('../docs/verification/turn25/frames.json').map(r=>[r.path,r]));
-const rows=require('../docs/verification/map-564/portraits.json').map(r=>({...r,...framing.get(r.path)}));
+const rows=require('../docs/verification/map-564/portraits.json').map(r=>officers.current({...r,...framing.get(r.path)}));
 const css=fs.readFileSync(__dirname+'/../game/portraits.css','utf8');
 const coral=new Set(['0501','0345','0529','0530']);
 assert.equal(rows.length,13);

@@ -50,7 +50,7 @@ async function run(){
     assert.deepEqual(home,rim)
     assert.equal(rim[0],rim[1])
    }
-   assert.deepEqual(result.detail,width>600?[[128,160],[160,160]]:[[96,120],[120,120]])
+   assert.deepEqual(result.detail,width>600?[[160,160],[160,160]]:[[120,120],[120,120]])
   }
  }finally{await browser.close()}
 }

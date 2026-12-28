@@ -662,7 +662,13 @@
     asset=lookup();image=imageFor(asset?.path);
    }
    rectangle(x,y,32,40,INK);
-   if(image&&asset.crop){
+   if(image&&(asset.crop?.[2]===1||asset.daily||asset.imperial&&!asset.crop||asset.path?.includes('/frontier/world-zhouhu-'))){
+    // Letterbox square busts inside the fixed 32 by 40 battle slot.
+    ctx.save();ctx.imageSmoothingEnabled=true;
+    if(asset.mirror){ctx.translate(2*x+32,0);ctx.scale(-1,1);}
+    ctx.drawImage(image,x,y+4,32,32);
+    ctx.restore();
+   }else if(image&&asset.crop){
     // Same normalized viewport as CSS object-fit:cover in the 4:5 officer frame.
     const [left,top,span]=asset.crop,side=asset.width*span;
     ctx.save();ctx.imageSmoothingEnabled=true;

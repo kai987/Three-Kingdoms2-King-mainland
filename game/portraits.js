@@ -123,7 +123,7 @@
    const side=root.CourtRulers?.[id],court=Number.isInteger(side);
    const width=court?side:root.OfficerPaintings?.[id];
    // The two later island additions already have modern regional paintings.
-   if(id==='world-zhouhu-chief'||id==='world-zhouhu-guard')return {...frontier(id),fictional:false};
+   if(id==='world-zhouhu-chief'||id==='world-zhouhu-guard')return {...frontier(id,274),fictional:false};
    if(!Number.isInteger(width))return null;
    const dir=court?'/assets/court/rulers/':'/assets/officers/';
    const ratio=court?(closeUps[id]||.76):.69;

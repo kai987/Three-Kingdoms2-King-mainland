@@ -1,6 +1,7 @@
 // Test the shipping registries in addition to legacy gallery framing.
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+const officers=require('../tools/art37/proof.cjs');
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
 const faces=require('../game/portraits.js').create();
@@ -8,16 +9,17 @@ const manifest=require('../docs/verification/art31/portraits.json');
 const digest=new Map();
 for(const [hash,[path,k,x,y,sheet,index,left,top,side,out,material]] of Object.entries(manifest)){
  const bytes=fs.readFileSync(__dirname+'/../game/assets/'+path);
- assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),hash,k);
- assert.equal(bytes.readUInt16LE(26)&16383,out);
- assert.equal(bytes.readUInt16LE(28)&16383,out);
+ const latest=officers.installed['/assets/'+path]?.side??out;
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),officers.hash('/assets/'+path,hash),k);
+ assert.equal(bytes.readUInt16LE(26)&16383,latest);
+ assert.equal(bytes.readUInt16LE(28)&16383,latest);
  assert.ok(Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x)<=25&&y>-10&&y<=16,k);
  if(path.startsWith('court/people/bust/clerk-')||path.startsWith('frontier/bust/local-')){
   assert.equal(out,274,path);
   assert.ok(Number.isInteger(side)&&side>=out,'Undersized portrait source: '+path);
  }
  if(material)assert.equal(material,path.includes('0503')?'coral':'jade');
- digest.set('/assets/'+path,out);
+ digest.set('/assets/'+path,latest);
 }
 const count=prefix=>Object.keys(ClerkBusts).filter(k=>k.startsWith(prefix)).length;
 assert.deepEqual([count('clerk-'),count('local-'),count('kin-')],[20,1220,10]);

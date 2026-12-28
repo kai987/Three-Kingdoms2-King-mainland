@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const game=path.resolve(__dirname,'../game');
+const officers=require('../tools/art37/proof.cjs');
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
 require('../game/regional-art.js');
@@ -13,7 +14,7 @@ const ids=new Set([...roster,...rulers]);
 assert.deepEqual([roster.length,rulers.length,ids.size],[1121,122,1243]);
 for(const name of ['ling','shao','xian']){
  const id='historical-han-'+name;
- assert.equal(OfficerPaintings[id],622);
+ assert.equal(OfficerPaintings[id],officers.installed['/assets/officers/'+id+'.webp']?.side??622);
  assert.equal(faces.asset(id).path,'/assets/officers/'+id+'.webp');
 }
 const css=fs.readFileSync(path.join(game,'portraits.css'),'utf8');
@@ -79,7 +80,7 @@ for(const [file,[group,yaw,pitch,hash,side,flip]] of Object.entries(measured)){
  assert(accepted(yaw,pitch),file);
  assert.equal(hash===prevHash,accepted(oldYaw,oldPitch),file);
  const bytes=fs.readFileSync(path.resolve(__dirname,'..',file));
- assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),family.get(file)??hash,file);
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),family.get(file)??officers.hash(file.slice(4),hash),file);
 }
 const digests=new Set();
 function verify(file,expected){
