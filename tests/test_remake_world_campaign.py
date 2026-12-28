@@ -451,7 +451,14 @@ class FrontierIdentities(TestCase):
         # The old Zhouhu and Dongye second slots now have distinct commissioned portraits.
         self.assertNotEqual((files/'local-zhouhu-2.webp').read_bytes(),
                             (files/'local-dongye-2.webp').read_bytes())
-        self.assertEqual(len(original),448)
+        # Art37 replaced both Zhouhu commanders. Only four legacy clerk aliases remain.
+        for slot,source in ((1,'mokji'),(3,'gaya'),(4,'okjeo'),(5,'baekje')):
+            self.assertEqual((files/f'local-zhouhu-{slot}.webp').read_bytes(),
+                             (files/f'local-{source}-{slot}.webp').read_bytes())
+        for title,source in (('chief','gaya-1'),('guard','saro-2')):
+            self.assertNotEqual((files/f'world-zhouhu-{title}.webp').read_bytes(),
+                                (files/f'local-{source}.webp').read_bytes())
+        self.assertEqual(len(original),450)
         self.assertEqual(len(families),360)
         self.assertTrue(original.isdisjoint(families))
         for key in [*world_campaign.V11_SITES,*world_campaign.silk_courts.COURTS]:

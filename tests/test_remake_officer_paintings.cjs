@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const game=path.resolve(__dirname,'../game');
-const officers=require('../tools/art37/proof.cjs');
+const officers=require('../tools/art39/proof.cjs');
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
 require('../game/regional-art.js');

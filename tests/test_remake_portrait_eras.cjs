@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
-const officers=require('../tools/art37/proof.cjs');
+const officers=require('../tools/art39/proof.cjs');
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
 const {create}=require('../game/portraits.js');
