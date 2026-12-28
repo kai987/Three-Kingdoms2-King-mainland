@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 from functools import lru_cache
 
-from . import (battle_command, civil_staff as staff, command_books, diplomacy,
+from . import (battle_command, clerk_pool, civil_staff as staff, command_books, diplomacy,
                family_portraits as art, officer_relations, succession)
 from .officers import initialize_officer
 from .strategy import check, check_keys
@@ -196,7 +196,7 @@ def _candidate(game, state, key, city, age, woman, *, wife=False, used=0, limit=
                  name=name, surname=_surname(name).translate(_VARIANTS), wife=wife,
                  used=used, limit=limit, **_line(state, key))
     if pending:
-        entry.update(portrait=pending['portrait'], profile=pending['profile'])
+        entry.update(portrait=pending['portrait'], profile=dict(pending['profile']))
     return entry
 
 
@@ -270,7 +270,26 @@ def _candidates(game, state, *, ai_owners=None):
                 continue
             yield _candidate(game, state, key, city, age, woman, wife=key in wives,
                              used=used[key], limit=limit)
-    if ai_owners is not None:  # AI plans around the serving roster only.
+    # Candidates may only be selected by an existing member of their own realm.
+    owners = ai_owners if ai_owners is not None else {state.player}
+    registry = state.extension['civil_staff']
+    offerings = clerk_pool.index(registry, owners)
+    if ai_owners is not None:
+        homes = _homes(state)
+    for owner in sorted(owners):
+        if owner not in homes:
+            continue
+        waiting = registry.get(clerk_pool.FIELD,{}).get(owner,{}).get('waiting',[])
+        for entry in offerings[owner] + waiting:
+            person, site = entry['person'], entry['site']
+            woman = person.get('gender') == 'female'
+            age = staff.age_at(person,staff.month_index(state))
+            if age < MIN_AGE[woman]:
+                continue
+            city = state.cities[site]
+            yield dict(_candidate(game,state,person['id'],city if city.owner==owner else homes[owner],
+                                  age,woman,pending=person),pool_only=True,site=site)
+    if ai_owners is not None:
         return
     # A former clerk lives locally, without a post or a place in the payroll.
     for key, status in sorted(state.extension['civil_staff'].get('discharges', {}).items()):
@@ -430,7 +449,7 @@ def order(game, state, home, data):
           and (data['second'] is None or type(data['second']) in (int,str)))
     choices = {p['key']:p for p in _candidates(game,state)}
     a = choices.get(data['first'])
-    check(a and a['owner'] == home.owner and a['city'] == home.id and a['wife'] == secondary)
+    check(a and not a.get('pool_only') and a['owner'] == home.owner and a['city'] == home.id and a['wife'] == secondary)
     if secondary:
         check(not a['female'] and a['used'] < a['limit'])
     b = choices.get(data['second'])
@@ -442,12 +461,17 @@ COSTS = dict(internal=40, seek=120, treaty=100)
 
 
 def _marry(game, state, home, a, b, secondary, *, locations=None):
+    check(not a.get('pool_only'))
+    if b and b.get('pool_only'):
+        check(b['owner']==a['owner'] and _compatible(a,b))
     kind = 'seek' if b is None else 'internal' if a['owner'] == b['owner'] else 'treaty'
     cost = COSTS[kind]
     check(home.gold >= cost)
     command_books.spend(state, home,'strategy')
     if kind == 'seek':
         b = _seek(game, state, home, a)
+    elif b.get('pool_only'):
+        clerk_pool.spouse(game, state, home, b)
     _couple(game,state,a,b,kind,secondary,locations=locations)
     home.gold -= cost
     if kind == 'treaty':
@@ -686,6 +710,8 @@ def validate(game, state):
     dependents = matches.keys() | pool['children'].keys()
     valid(not matches.keys() & pool['children'].keys())
     valid(not any(t['candidate'] and t['candidate']['id'] in dependents for t in staff_pool['cities'].values()))
+    valid(not any(e['person']['id'] in dependents for shelf in staff_pool.get(clerk_pool.FIELD,{}).values()
+                  for entries in shelf.values() for e in entries))
     for row in pool['couples']:
         valid(isinstance(row,dict) and set(row)-{'secondary','due'}=={'parents','owner','home','kind','start','origin'}
               and type(row.get('secondary', False)) is bool and ('secondary' in row or pool['version']==1)

@@ -2580,7 +2580,7 @@ function cityEconomyNote(profile){
 }
 
 function staffInterface(){
- if(!civilStaffUI&&typeof GameCivilStaff!=='undefined')civilStaffUI=GameCivilStaff.create({getView:()=>view,cityName:id=>cityName(id),openDialog:(...args)=>openDialog(...args),command:(kind,payload)=>command(kind,payload),dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
+ if(!civilStaffUI&&typeof GameCivilStaff!=='undefined')civilStaffUI=GameCivilStaff.create({getView:()=>view,readFamily:v=>GameStrategy.readFamily(v,path=>request(path,undefined,{refreshOnConflict:false})),cityName:id=>cityName(id),openDialog:(...args)=>openDialog(...args),command:(kind,payload)=>command(kind,payload),dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
  return civilStaffUI;
 }
 

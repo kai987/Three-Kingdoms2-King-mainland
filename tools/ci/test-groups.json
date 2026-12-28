@@ -337,6 +337,13 @@
         "economy"
       ]
     },
+    "tests/test_remake_clerk_pool.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "economy"
+      ]
+    },
     "tests/test_remake_cloud_config.py": {
       "tier": "related",
       "groups": [

@@ -63,16 +63,23 @@ def _choice(people, room, cash, leader):
     women = [a for a in people if a['female']]
     pairs = []
     for a in people:
-        if a['female'] or not affordable(a, 'internal'):
+        if a.get('pool_only') or a['female'] or not affordable(a, 'internal'):
             continue
         for b in women:
             if abs(a['age'] - b['age']) <= 12 and room >= _future(b['age']) and h._compatible(a, b):
                 pairs.append((a, b))
+    for a in women:
+        if a.get('pool_only') or not affordable(a, 'internal'):
+            continue
+        for b in people:
+            if (b.get('pool_only') and not b['female'] and abs(a['age']-b['age']) <= 12
+                    and room >= _future(a['age']) and h._compatible(a,b)):
+                pairs.append((a,b))
     if pairs:
-        return min(pairs, key=lambda p: (p[0]['wife'], p[0]['key'] != leader,
+        return min(pairs, key=lambda p: (bool(p[1].get('pool_only')), p[0]['wife'], p[0]['key'] != leader,
                                          abs(p[0]['age'] - p[1]['age'])))
     # With no suitable local spouse, recruit only for a solvent household.
-    eligible = [a for a in people if affordable(a, 'seek')
+    eligible = [a for a in people if not a.get('pool_only') and affordable(a, 'seek')
                 and room >= 1 + _future(a['age'] - (0 if a['female'] else 4))]
     if eligible:
         return min(eligible, key=lambda a: (a['key'] != leader, a['wife'], abs(a['age'] - 32))), None

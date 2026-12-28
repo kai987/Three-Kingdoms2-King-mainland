@@ -4,12 +4,13 @@ Only committed game transactions call synchronization. Views and validation do
 not draw randomness, generate people, collect salaries or emit events.
 """
 from copy import deepcopy
+from dataclasses import replace
 from functools import lru_cache
 from hashlib import sha256
 import re
 
 from .errors import GameError
-from . import family_portraits
+from . import family_portraits, clerk_pool
 from .local_portrait_data import WEIGHTS
 from . import rim_sites, silk_road, local_staff, command_books, historical_campaigns, payroll, view_transport
 from .officers import (OfficerProfile, PersonDefinition, initialize_officer,
@@ -329,7 +330,7 @@ def runtime_view(state, person):
             weapon_id=officer.weapon_id, armor_id=officer.armor_id,
             chronology=dict(birth_year=chronology.birth_year,
                 service_year=chronology.service_year, death_year=chronology.death_year))
-        if 'birth_month' in person:
+        if 'leadership' in person['profile']:
             result['profile']['leadership'] = officer.profile.leadership
     else:
         result.update(loyalty=None, alive=True, faction_id=None,
@@ -378,7 +379,13 @@ def _emit(campaign, state, kind, city, *, person=None, factions=None, **details)
                          details=details, audience='world')
 
 
-def _offer(campaign, state, city, row, reason, rates=None):
+def _leadership(state, number):
+    # Center the new independent roll on the historical fallback for clerks.
+    from .battle_command import NEUTRAL
+    return NEUTRAL - 10 + _seed(f'local-command:{state.seed}:{number}') % 21
+
+
+def new_candidate(campaign, state, site, rates=None):
     pool = state.extension['civil_staff']
     number = pool['next_id']
     if number > 1000000:
@@ -389,23 +396,26 @@ def _offer(campaign, state, city, row, reason, rates=None):
             rates = []
         if not rates:
             rates.append(households.female_rate(state))
-        person = households.recruit(campaign, state, number, city.id, rates[0])
+        person = households.recruit(campaign, state, number, site, rates[0])
     else:
-        person = _recruit_record(campaign, state, number, city.id)
+        person = _recruit_record(campaign, state, number, site)
+    if 'politics' in person['profile'] and 'gender' in person:
+        person['profile']['leadership'] = _leadership(state, number)
     pool['next_id'] += 1
     m = month_index(state)
     person.update(health=person['profile']['health_max'], troops=0, experience=0,
                   life_version=2, offered_month=m, expires_month=m + RULES['candidate_months'])
+    return person
+
+
+def _offer(campaign, state, city, row, reason, rates=None):
+    person = new_candidate(campaign, state, city.id, rates)
+    if person is None:
+        return
     row['candidate'] = person
     row['misses'] = 0
-    if reason == 'opening' and 'events' in state.extension:
-        # Large realms can fill the journal with offers before the first
-        # render. Keep prior disaster receipts and the campaign introduction.
-        # Every candidate remains available in the city, including overflow.
-        from .events import LIMIT
-        if len(state.extension['events']['items']) >= LIMIT:
-            return
-    _emit(campaign, state, 'staff_candidate', city, person=person, reason=reason)
+    if reason != 'opening':
+        _emit(campaign, state, 'staff_candidate', city, person=person, reason=reason)
 
 
 def _in_battle(state, city_id):
@@ -416,14 +426,16 @@ def _active(campaign, state, city):
     return city.owner in campaign.catalog.factions and city.owner not in state.extension.get('ended_factions', [])
 
 
-def _expire(campaign, state, city, row, reason, *, cooldown=True):
+def _expire(campaign, state, city, row, reason, *, cooldown=True, previous=None):
     person = row['candidate']
     if person is None:
         return
+    owner = previous or city.owner
+    clerk_pool.file(state.extension['civil_staff'],owner,city.id,person)
     row['candidate'] = None
     if cooldown:
         row['cooldown_until_month'] = max(row['cooldown_until_month'], month_index(state) + RULES['cooldown_months'])
-    _emit(campaign, state, 'staff_expired', city, person=person, reason=reason)
+    _emit(campaign, state, 'staff_expired', city, person=person, factions=[owner], reason=reason)
 
 
 def _base_income(campaign, city_id, state):
@@ -583,6 +595,7 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
     sync_people(state)
     _finish_discharges(campaign, state, pool)
     incoming = _incoming_transfers(state)
+    changes = {}
     for key, city in sorted(state.cities.items()):
         if key not in pool['cities']:
             pool['cities'][key] = _ledger(state, city)
@@ -591,7 +604,8 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
             previous = row['owner']
             row.update(owner=city.owner, owner_since_tick=tick,
                        shortage_since_month=m, zero_since_tick=None, misses=0)
-            _expire(campaign, state, city, row, 'owner_changed', cooldown=False)
+            changes[previous] = city.owner
+            _expire(campaign, state, city, row, 'owner_changed', cooldown=False, previous=previous)
         count = _effective_count(state, city, incoming)
         limit = target(campaign, key)
         if count >= limit:
@@ -609,6 +623,8 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
             _expire(campaign, state, city, row, 'expired')
         if not _active(campaign, state, city):
             _expire(campaign, state, city, row, 'inactive', cooldown=False)
+    if changes or (monthly and pool['last_payroll_month'] != m):
+        clerk_pool.reconcile(campaign, state, changes)
     if not checks:
         return
     if monthly and pool['last_payroll_month'] != m:
@@ -617,6 +633,7 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
         return
     if not opening and state.day != 1:
         return
+    first_number = pool['next_id']
     rates = []
     rim_offers = []
     for key, city in sorted(state.cities.items()):
@@ -655,6 +672,16 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
     # and keep each locale's offers consecutive so its names don't repeat.
     for key in sorted(rim_offers, key=lambda k: (k in silk_road.SITES, _culture(campaign,k), k)):
         _offer(campaign, state, state.cities[key], pool['cities'][key], 'opening', rates)
+    if pool['next_id'] != first_number:
+        groups = clerk_pool.trim(campaign, state, notify=not opening)
+        if opening:
+            # Announce only retained offers. Keep the scenario introduction.
+            from .events import LIMIT
+            for entry in groups[state.player][-clerk_pool.LIMIT:]:
+                if len(state.extension.get('events', {}).get('items', ())) >= LIMIT:
+                    break
+                _emit(campaign, state, 'staff_candidate', state.cities[entry['site']],
+                      person=entry['person'], reason='opening')
 
 
 def _blocked_reason(campaign, state, city, owner):
@@ -700,25 +727,45 @@ def hire(campaign, state, city_id, candidate_id, owner):
     candidate = row['candidate']
     if not isinstance(candidate_id, str) or candidate_id != candidate['id']:
         raise GameError('文吏候选已更新，请重新选择。')
-    person = deepcopy(candidate)
-    person.update(city=city_id, owner=owner, hired_month=month_index(state),
-                  paid_month=month_index(state), unpaid_months=0, working=True, action_turn=0)
-    pool['people'][person['id']] = person
-    state.officers[person['id']] = initialize_officer(definition(person), person['id'],
-        officer_profile(person), year=state.year, faction_id=owner, loyalty=80, rules=campaign.catalog.rules,
-        resolve_death_year=True)
-    city.roster.officer_ids.append(person['id'])
     row['candidate'] = None
     row['cooldown_until_month'] = month_index(state) + RULES['cooldown_months']
     row['misses'] = 0
-    city.gold -= RULES['hire_gold']
-    command_books.spend(state, city, 'hire_staff')
+    return employ(campaign,state,city,candidate)
+
+
+def employ(campaign, state, city, candidate, *, pooled=False, local=False):
+    pool = state.extension['civil_staff']
+    owner, city_id = city.owner, city.id
+    person = deepcopy(candidate)
+    if pooled:
+        person['pooled'] = True
+    person.update(city=city_id, owner=owner, hired_month=month_index(state),
+                  paid_month=month_index(state), unpaid_months=0, working=True, action_turn=0)
+    pool['people'][person['id']] = person
+    profile = definition(person)
+    if state.extension.get('lifespan') == 'none' and profile.death_year < state.year:
+        profile = replace(profile, death_year=400)
+    state.officers[person['id']] = initialize_officer(profile, person['id'],
+        officer_profile(person), year=state.year, faction_id=owner, loyalty=80, rules=campaign.catalog.rules,
+        resolve_death_year=True)
+    if local:
+        key = person['id']
+        person.update(owner='neutral',working=False)
+        state.officers[key].faction_id = None
+        pool.setdefault('discharges', {})[key] = 'local'
+        state.extension['free_locations'][key] = city_id
+    else:
+        city.roster.officer_ids.append(person['id'])
+        city.gold -= RULES['hire_gold']
+        command_books.spend(state, city, 'hire_staff')
     # Automatic faction work can visit the armory or treasury again before the
     # enclosing command's final synchronization. Register the new person now,
     # so that closing synchronization cannot overwrite a same-turn purchase.
     if 'equipment' in state.extension:
         from . import equipment
         equipment.register(campaign, state, state.officers[person['id']])
+    if local:
+        return person
     if 'treasury' in state.extension:
         from . import treasures
         treasures.synchronize(campaign, state)
@@ -792,6 +839,7 @@ def view(campaign, state):
                 and city_occupancy(state, city) < campaign.catalog.rules.city_officer_capacity))
         if city.owner in result['faction_counts']:
             result['faction_counts'][city.owner] += count
+    result['candidates'] = clerk_pool.view(campaign,state)
     result['people'] = list(encoded.values()) if encoded is not None else [runtime_view(state, p) for p in pool['people'].values()]
     return result
 
@@ -799,6 +847,8 @@ def view(campaign, state):
 def migrate_profiles(campaign, state):
     """Upgrade valid old profiles during load without consuming either RNG."""
     migrations = validate(campaign, state, allow_legacy_profiles=True)
+    if clerk_pool.FIELD not in state.extension['civil_staff']:
+        clerk_pool.trim(campaign, state, notify=False)
     if not migrations:
         return
     from . import facilities, treasures
@@ -826,7 +876,7 @@ def migrate_profiles(campaign, state):
 
 def validate(campaign, state, *, allow_legacy_profiles=False):
     pool = state.extension['civil_staff']
-    if (not isinstance(pool, dict) or set(pool) - {'discharges'} != {'schema', 'rng', 'next_id', 'cities', 'people', 'last_payroll_month'}
+    if (not isinstance(pool, dict) or set(pool) - {'discharges',clerk_pool.FIELD} != {'schema', 'rng', 'next_id', 'cities', 'people', 'last_payroll_month'}
             or pool['schema'] not in (SCHEMA, REGIONAL_SCHEMA)):
         raise ValueError('Civil staff pool schema')
     m, tick = month_index(state), _tick(state)
@@ -841,8 +891,12 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
     seen = set()
     migrations = []
 
-    def record(person, employee=False, city_id=None):
+    def record(person, employee=False, city_id=None, filed=False):
         fields = _EMPLOYEE_FIELDS if employee else _RECORD_FIELDS
+        if employee and 'pooled' in person:
+            if person['pooled'] is not True or 'match_birth' in person or 'birth_month' in person:
+                raise ValueError('Invalid pooled clerk')
+            fields = fields | {'pooled'}
         if not isinstance(person, dict) or set(person) - {'gender','origin','female_rate','birth_month','life_version','match_birth','match_start'} != fields:
             raise ValueError('Civil staff person fields')
         if 'life_version' in person and (not _int(person['life_version'], 2, 2) or 'birth_month' in person):
@@ -889,6 +943,9 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
             raise ValueError('Civil staff gender field')
         if any(person.get(k) != v for k, v in expected.items() if k != 'profile'):
             raise ValueError('Civil staff generated identity/profile')
+        if (isinstance(person['profile'], dict) and 'leadership' in person['profile']
+                and 'birth_month' not in person and 'match_birth' not in person and 'gender' in person):
+            expected['profile']['leadership'] = _leadership(state, number)
         if person['profile'] != expected['profile']:
             # Localisation and both portrait generations share the same numeric
             # stream. Accept only a complete, reproducible historical profile.
@@ -906,13 +963,13 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
             raise ValueError('Civil staff noncombat state')
         if employee:
             if (person['city'] not in state.cities or person['owner'] not in {*campaign.catalog.factions, 'neutral'}
-                    or not _int(person['hired_month'], person['offered_month'], min(m, person['expires_month']-1))
+                    or not _int(person['hired_month'], person['offered_month'], m if person.get('pooled') else min(m, person['expires_month']-1))
                     or not _int(person['paid_month'], person['hired_month'], m)
                     or not _int(person['unpaid_months'], 0, m-person['hired_month'])
                     or type(person['working']) is not bool
                     or not _int(person['action_turn'], 0, state.turn)):
                 raise ValueError('Civil staff employment')
-        elif person['expires_month'] <= m:
+        elif not filed and person['expires_month'] <= m:
             raise ValueError('Civil staff expired candidate')
 
     locations = {}
@@ -933,6 +990,7 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
             record(row['candidate'], city_id=key)
         if city_occupancy(state, city) > campaign.catalog.rules.city_officer_capacity:
             raise ValueError('Civil staff combined city capacity')
+    clerk_pool.validate(campaign, state, record, legacy=allow_legacy_profiles)
     for key, person in pool['people'].items():
         if key != person.get('id'):
             raise ValueError('Civil staff registry identity')

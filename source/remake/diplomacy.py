@@ -506,6 +506,11 @@ def _accept_surrender(game, state, owner, target, other):
             officer.loyalty = recruitment_loyalty(leader.profile.virtue, officer.loyalty)
             officer_relations.apply(game, state, ident)
             state.extension['officer_actions'][str(ident)] = state.turn
+    # A negotiated surrender already transferred the roster. Receive its
+    # candidates and, on unification, the former court's living prisoners.
+    if other:
+        from . import realm_support
+        realm_support.settle_last_city(game, state, other[0], target, {})
     if received is not None:
         for march,city,grain in received:
             route_observation.march(state,march,'faction_surrendered',city=city,stored=grain)

@@ -92,3 +92,104 @@ def guard(state, city, present, target, danger, transfer):
             return 0
         return forces[0]
     return (sum(forces) + 1) // 2
+
+
+def last_city(state, target):
+    """Snapshot before surrender removes anyone. Allegiance is decided after capture."""
+    if target.owner == 'neutral' or any(
+        c.id != target.id and c.owner == target.owner for c in state.cities.values()
+    ):
+        return None
+    return {
+        i: state.officers[i].loyalty
+        for i in target.roster.officer_ids
+        if state.officers[i].alive and state.officers[i].faction_id == target.owner
+    }
+
+
+def _refuges(game, state, target, winner):
+    """One directed search per fallen realm. Cross at most one neutral town."""
+    graph = game._directional_neighbors(game._known_routes(state), {})
+    seen = {target.id}
+    front = [target.id]
+    result = []
+    for distance in (1, 2):
+        more = []
+        for source in front:
+            for key in graph.get(source, ()):
+                if key not in state.cities or key in seen:
+                    continue
+                seen.add(key)
+                city = state.cities[key]
+                if city.owner == 'neutral':
+                    more.append(key)
+                elif city.owner != winner:
+                    result.append((distance, city))
+        front = more
+    return result
+
+
+def settle_last_city(game, state, target, former, members):
+    """Victory only, after the occupation roster has replaced the defenders."""
+    from . import civil_staff, clerk_pool, diplomacy, officer_relations
+    from .officers import captured_loyalty, deserialize_officer_ref, ref_sort_key
+
+    winner = target.owner
+    clerk_pool.transfer(game, state, former, winner)
+    alone = all(city.owner in (winner, 'neutral') for city in state.cities.values())
+    prisons = diplomacy._section(state, 'prisoners')
+    if alone:
+        for key, entry in list(prisons.items()):
+            if entry['origin'] == former:
+                ident = deserialize_officer_ref(key, game.catalog.rules)
+                if state.officers[ident].alive:
+                    members.setdefault(ident, entry['loyalty'])
+                del prisons[key]
+    if not members:
+        return
+    capacity = game.catalog.rules.city_officer_capacity
+    homes = sorted(
+        (c for c in state.cities.values() if c.owner == winner),
+        key=lambda c: (c.id != target.id, len(c.roster.officer_ids), c.id),
+    )
+    nearby = [] if alone else _refuges(game, state, target, winner)
+    free = state.extension['free_locations']
+    joined = fled = released = 0
+    for ident in sorted(members, key=ref_sort_key):
+        officer = state.officers[ident]
+        loyalty = members[ident]
+        draw = civil_staff._seed(f'last-city:{state.seed}:{state.turn}:{former}:{winner}:{target.id}:{ident}')
+        home = None
+        if alone or draw % 100 < 95 - 80 * loyalty // 100:
+            home = next((c for c in homes if len(c.roster.officer_ids) < capacity), None)
+        elif draw // 100 % 100 < 55:
+            options = [
+                (distance, len(c.roster.officer_ids), c.id, c)
+                for distance, c in nearby
+                if len(c.roster.officer_ids) < capacity
+            ]
+            if options:
+                home = min(options)[-1]
+        # Units have disbanded into the captured city's reserves exactly once.
+        target.reserves += officer.troops
+        officer.troops = 0
+        if home is None:
+            officer.faction_id = None
+            officer.loyalty = 0
+            free[str(ident)] = target.id
+            released += 1
+            continue
+        free.pop(str(ident), None)
+        officer.faction_id = home.owner
+        officer.loyalty = captured_loyalty(loyalty)
+        home.roster.officer_ids.append(ident)
+        state.extension['officer_actions'][str(ident)] = state.turn
+        officer_relations.apply(game, state, ident)
+        if home.owner == winner:
+            joined += 1
+        else:
+            fled += 1
+    game._note(
+        state,
+        f'{game.faction_name(state, former)}末城失守，歸降 {joined} 人，在野 {released} 人，投奔鄰境 {fled} 人。',
+    )

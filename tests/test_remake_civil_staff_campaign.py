@@ -134,7 +134,12 @@ class CivilStaffCampaignTests(unittest.TestCase):
                 expected = {key for key, city in skeleton.cities.items()
                             if city.owner != 'neutral' and not city.roster.officer_ids}
                 actual = {key for key, row in self.pool(game)['cities'].items() if row['candidate']}
-                self.assertEqual(actual, expected)
+                # All vacancies still draw people. Keep the latest ten for each court.
+                self.assertEqual(self.pool(game)['next_id'],len(expected)+1)
+                self.assertLessEqual(actual,expected)
+                for owner in game.catalog.factions:
+                    eligible = {k for k in expected if skeleton.cities[k].owner==owner}
+                    self.assertEqual(len(eligible & actual),min(10,len(eligible)))
                 self.assertEqual(game.state.officers, skeleton.officers)
                 self.assertEqual(game.state.rng, skeleton.rng)
                 guandu = game.catalog.data['id'] == runan_campaign.SCENARIO

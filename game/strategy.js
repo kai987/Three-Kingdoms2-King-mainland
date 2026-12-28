@@ -409,7 +409,7 @@
   }).join('');
  }
  function ownMatches(ctx){
-  return ctx.catalog.council.families.candidates.filter(p=>p.owner===ctx.game.player&&p.city===ctx.id);
+  return ctx.catalog.council.families.candidates.filter(p=>!p.pool_only&&p.owner===ctx.game.player&&p.city===ctx.id);
  }
  function partnerChoices(ctx,person,kind){
   return ctx.catalog.council.families.candidates.filter(p=>!p.wife&&p.female!==person.female&&
@@ -420,7 +420,7 @@
  function describePerson(ctx,p){
   return p.name+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
    (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city)+
-   (p.discharged?ctx.t(' · 離職',' · 退職'):p.profile?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
+   (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):p.profile?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
  }
  function familyRules(t,book){
   const rates=book.rates.map(([from,rate],i)=>{
@@ -1434,7 +1434,16 @@
    if(fresh())host.textContent=t('軍情讀取失敗，請重試。','軍情の取得に失敗しました。')+' '+error.message;
   }
  }
- const api={fronts,open,panels,goods,items,laborText,familyCandidate};
+ async function readFamily(view,request){
+  if(!familyChoices.has(view)){
+   const {game,catalog,revision}=view;
+   const army=await military.read({game,catalog,revision,request});
+   const choices=army.council?.families?.candidates||[];
+   familyChoices.set(view,new Map(choices.map(p=>[p.key,p])));
+  }
+  return familyChoices.get(view);
+ }
+ const api={fronts,open,panels,goods,items,laborText,familyCandidate,readFamily};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

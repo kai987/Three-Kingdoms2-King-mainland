@@ -752,6 +752,10 @@ flex-wrap:wrap
 .civil-staff-summary{border-top:1px solid var(--ink);padding-top:6px;margin-top:8px}
 .civil-staff-summary p{margin-bottom:6px}
 .civil-staff-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--ink);margin-bottom:12px}
+.staff-pool-row{border-bottom:1px solid var(--ink);padding:12px 0}
+.staff-pool-row .civil-staff-card{margin:0;border:0}
+.staff-pool-actions{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.staff-pool-actions button{max-width:100%;white-space:normal}
 .civil-staff-card p{margin-bottom:4px;overflow-wrap:anywhere}
 .civil-staff-portrait{width:64px;height:80px;object-fit:cover;image-rendering:auto;align-self:start;background:#000}
 .civil-staff-placeholder{display:grid;place-items:center;border:2px solid var(--ink);font-size:36px}

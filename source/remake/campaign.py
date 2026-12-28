@@ -21,7 +21,7 @@ from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
 from . import history_arc, strategy, scholarship, agriculture
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
-from . import civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
+from . import clerk_pool, civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
 from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign, reading_marches
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
@@ -473,6 +473,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
 
     def _hire_staff(self, state, payload):
         city = self._owned_city(state, payload.get('city'), action=True)
+        if payload.get('from_pool') is True:
+            return clerk_pool.hire(self,state,city,payload.get('candidate'))
         civil_staff.hire(self, state, city.id, payload.get('candidate'), state.player)
 
     def _reject_staff(self, state, payload):
@@ -907,6 +909,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                three_visits.COMMAND: lambda state, payload: three_visits.execute(self, state, payload),
                                southern_mission.COMMAND: lambda state, payload: southern_mission.execute(self, state, payload),
                                'hire_staff': self._hire_staff, 'reject_staff': self._reject_staff,
+                               'manage_staff': lambda s, p: clerk_pool.order(self, s, p),
+                               'refresh_staff': lambda s, p: clerk_pool.order(self, s, p, refresh=True),
                                'dismiss_staff': lambda s, p: civil_staff.change_service(self, s, p),
                                'rehire_staff': lambda s, p: civil_staff.change_service(self, s, p, rehire=True),
                                'staff_recruit': self._staff_recruit, 'choose_successor': self._choose_successor,

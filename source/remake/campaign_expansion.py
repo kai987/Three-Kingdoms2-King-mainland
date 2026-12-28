@@ -1169,6 +1169,8 @@ class ExpandedCampaign:
                     experience_log.append(f'{self.person_name(state,ident)}＋{change}')
         state.soldiers['lost']+=lost
         diplomacy.battle_relations(self,state,b)
+        from . import realm_support
+        last = realm_support.last_city(state,target) if b['outcome']=='victory' else None
         for key,amount in x['surrenders'].items():
             ident=deserialize_officer_ref(key,self.catalog.rules)
             owner_city=next(city for city in state.cities.values() if ident in city.roster.officer_ids)
@@ -1183,10 +1185,14 @@ class ExpandedCampaign:
                 runan_refuge = runan_refuge or runan_campaign.refuge_plan(self, state, b)
                 if runan_refuge is not None:
                     withdrawing = runan_campaign.settle_refuge(self, state, runan_refuge)
+                    # The historical evacuation may restore a seat to Shu or
+                    # remove evacuees from another defender's roster.
+                    if last is not None:
+                        last = realm_support.last_city(state, target)
                 elif runan_campaign.refuge_leader(self, state, b) is not None:
                     state.extension[historical_campaigns.RECEIPTS][runan_campaign.PENDING] = state.turn
-            from . import realm_support
-            for ident, home in realm_support.retreat(self, state, target, source):
+            retreats = realm_support.retreat(self,state,target,source) if last is None else ()
+            for ident, home in retreats:
                 o = state.officers[ident]
                 if home is not None:
                     home.roster.officer_ids.append(ident)
@@ -1210,6 +1216,8 @@ class ExpandedCampaign:
                 claimants=[occupant] if occupant is not None else occupiers[:1]
             else:
                 claimants=occupiers[:1] or selected[:1]
+            if last is not None:
+                realm_support.settle_last_city(self,state,target,b['defender'],last)
             self._note(state,f'{self.faction_name(state,captor)}攻占{self.catalog.map_cities[target.id]["name"]}。')
             self._emit_event(state,'city_captured',person_ids=[state.officers[i].person_id for i in claimants],
                 city_ids=[target.id],factions=[captor,b['defender']],

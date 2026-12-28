@@ -6,7 +6,7 @@
   strategy:['軍議','軍議'],
   recruit:['徵募預備兵','予備兵の徴募'],allocate:['編兵','兵の編制'],
   recruit_officer:['登用武將','武将の登用'],persuade_officer:['勸誘武將','武将の勧誘'],
-  staff_recruit:['招募地方文吏','地方文吏の採用'],hire_staff:['錄用地方文吏','地方文吏の採用'],rehire_staff:['復聘文吏','文吏の再雇用'],
+  staff_recruit:['招募地方文吏','地方文吏の採用'],hire_staff:['錄用地方文吏','地方文吏の採用'],refresh_staff:['刷新文吏候選','文吏候補の入替'],rehire_staff:['復聘文吏','文吏の再雇用'],
   depart:['出陣','出陣'],transfer:['調動武將','武将の移動'],dispatch_transport:['派遣運輸隊','輸送隊の派遣'],
   field_response:['派員搶修道路','道路の応急復旧'],
   dispatch_road_relief:['派出援糧隊','救援隊の派遣'],
@@ -49,6 +49,11 @@
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='refresh_staff'||(kind==='hire_staff'&&payload.from_pool)){
+   const staff=view.catalog?.civil_staff,pool=staff?.candidates;
+   const p=pool&&[...pool.main,...pool.waiting].find(p=>p.id===payload.candidate);
+   if(p)action+=' · '+p.name+' · '+(kind==='refresh_staff'?pool.refresh_gold+choose(locale,' 金，原人選將離開',' 金、元の候補は戻りません'):staff.rules.hire_gold+' 金');
+  }
   if(kind==='rehire_staff'){
    const former=view.catalog?.civil_staff?.cities?.[id]?.former?.find(p=>p.id===payload.staff);
    if(former)action+=' · '+former.name+' · '+view.catalog.civil_staff.rules.hire_gold+choose(locale,' 金，下月起領俸',' 金、翌月から俸給支給');

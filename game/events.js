@@ -363,7 +363,7 @@
   town_developed:['城町發展','町の発展'],officer_treated:['醫館療傷','医館での治療'],officer_studied:['學問進修','学問所での学習'],grain_traded:['市場交易','市場での取引'],equipment_bought:['武具購置','武具の購入'],prevention_improved:['防災整備','防災整備'],city_disaster:['城池災情','都市の災害'],
   treasure_found:['尋得寶物','宝の発見'],treasure_search_failed:['尋寶未果','宝の探索結果'],treasure_sold:['寶物出售','宝の売却'],officer_rewarded:['賞賜武將','武将への褒美'],governor_assigned:['太守任命','太守の任命'],
   staff_candidate:['地方文吏推薦','在地文官の推薦'],staff_hired:['文吏受聘','文官の雇用'],
-  staff_declined:['婉拒文吏','文官の採用見送り'],staff_expired:['文吏候選撤回','文官候補の取り下げ'],
+  staff_declined:['婉拒文吏','文官の採用見送り'],staff_expired:['文吏候選異動','文吏候補の変更'],
   staff_salary:['文吏月俸與成果','文官の俸給と業務成果'],staff_allegiance:['文吏留任','文官の留任'],
   diplomacy_result:['外交結果','外交の結果'],domestic_report:['內政執行摘要','内政の実行報告'],transport_departed:['運輸隊出發','輸送隊の出発'],transport_arrived:['運輸隊抵達','輸送隊の到着'],transport_returned:['運輸隊折返','輸送隊の帰還'],transport_weather:['運輸途中遇險','輸送中の災害']
  });
@@ -1327,13 +1327,17 @@
      return text(`前往${target}的原行軍已取消，請核對${source}與在途部隊的現有編制。`,`${target}への元の行軍を取り消しました。${source}と行軍中の部隊の現在の編制を確認してください。`);
     }
     case 'new_year':return text(`${row.year}年到來。人物年代、各城收入與體力恢復已核對。`,`${row.year}年を迎えました。武将の年代・都市収入・体力回復を確認しました。`);
-    case 'staff_candidate':return text(`地方人士${label(d.name||'文吏')}願在${c}任職。候選保留3個月，雇用費60金、月俸5金與10糧。確認後才錄用。此人為架空內政人才。`,`${label(d.name||'文官')}が${c}での勤務を希望しています。候補の有効期間は3か月、雇用費は金60、月俸は金5と兵糧10です。採用を確定するまで雇用されません。架空の内政人材です。`);
+    case 'staff_candidate':return d.reason==='refreshed'
+     ?text(`${c}花費60金與一張命令書，改薦${label(d.name)}。`,`${c}で金60と命令書1枚を使い、${label(d.name)}に入れ替えました。`)
+     :text(`${c}推薦${label(d.name)}，已列入文吏候選池。可暫緩雇用，滿10人後新推薦替換最早入池者。`,`${c}の推薦で${label(d.name)}が文吏候補に加わりました。雇用は保留できます。定員10人を超えると最古の候補が外れます。`);
     case 'staff_hired':return text(`${label(d.name||'文吏')}受聘為${c}的地方文吏，花費${d.amount??60}金，使用一張命令書。地方人才可編兵出戰、單挑、轉屬與繼承君主，並可受任為內政官。`,`${label(d.name||'文官')}を${c}の在地文官として雇用しました。金${d.amount??60}を支払い、命令書を1枚使用しました。地方人材も編成・出陣・一騎討ち・移籍・君主継承ができ、内政担当官に任命できます。`);
     case 'staff_declined':return text(`${c}此次未錄用${label(d.name||'文吏')}，沒有支出雇用費。該城進入3個月的文吏招募冷卻期。`,`${c}では${label(d.name||'文官')}の採用を見送りました。雇用費は発生せず、この都市の次の文官募集まで3か月待機します。`);
     case 'staff_expired':{
-     if(d.reason==='filled')return text(`${c}的編制已補足，${label(d.name||'文吏')}的候選資格已撤回。`,`${c}の人員が充足したため、${label(d.name||'文官')}の候補を取り下げました。`);
-     if(d.reason==='owner_changed')return text(`${c}的所屬已變更，原有文吏候選${label(d.name||'文吏')}已撤回。`,`${c}の所属が変わったため、文官候補${label(d.name||'文官')}を取り下げました。`);
-     return text(`${label(d.name||'文吏')}在${c}的候選期限已結束，沒有自動錄用或扣款；該城進入3個月冷卻期。`,`${c}での${label(d.name||'文官')}の応募期限が切れました。自動での採用や支払いは行わず、次の募集まで3か月待機します。`);
+     if(d.reason==='filled')return text(`${c}的編制已補足，${label(d.name)}留在候選池。`,`${c}の人員が充足しました。${label(d.name)}は候補に残ります。`);
+     if(d.reason==='owner_changed')return text(`${c}的所屬已變更，${label(d.name)}結束本城推薦。`,`${c}の所属変更により、${label(d.name)}の都市推薦は終了しました。`);
+     return d.reason==='replaced'
+     ?text(`候選池已滿，入池最早的${label(d.name)}已離開。`,`候補枠が満員のため、最古の候補${label(d.name)}が外れました。`)
+     :text(`${c}的本期推薦結束，${label(d.name)}轉入保留，未支出雇金。`,`${c}での推薦が終わり、${label(d.name)}を候補として保留しました。費用はかかりません。`);
     }
     case 'staff_salary':{
      const bonus=d.bonus||{},result=Object.entries({gold:text('錢','金'),grain:text('糧','兵糧'),reserves:text('預備兵','予備兵')}).filter(([k])=>bonus[k]>0).map(([k,l])=>`${l}+${bonus[k]}`).join(text('、','・'))||text('本月無額外收入','今月の追加収入なし');
