@@ -288,6 +288,9 @@ def in_kind(game, state):
             groups = tuple(groups)
         family_pay(groups, state, accounts, offers, needs)
         if clearing:
+            from . import realm_support
+            if realm_support.enabled(state):
+                realm_support.emergency_pay(state, groups, accounts, payrolls)
             grain_security.clearing(game, state, accounts, groups, payrolls, offers)
 
 

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三国战役 · 协饷与守备复测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#192f31;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:30px 4% 60px}
+header{border-bottom:1px solid #bda577}h1,h2{font:700 clamp(24px,4vw,38px)/1.3 serif;margin:12px 0}
+h2{font-size:23px;margin-top:30px}small,footer,figcaption{color:#515c60;font-size:14px}
+fieldset{padding:0;border:0;display:flex;gap:15px;flex-wrap:wrap;margin:22px 0 14px;min-width:0}
+label{flex:1;min-width:min(100%,185px);font-size:14px}label:first-child{flex:1.7}
+select{display:block;width:100%;padding:9px 6px;background:white;color:inherit;font:inherit;border:1px solid #acaa9f}
+section{background:#fffdf7;border:1px solid #dcd3bf;padding:15px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,192px),1fr));gap:12px}
+strong{display:block;font-size:26px;color:#196458}p{margin:9px 0}em{font-style:normal;color:#844723}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 4px;border-bottom:1px solid #ded9ce}th:first-child,td:first-child{text-align:left}
+button{color:inherit;background:none;border:none;border-bottom:1px solid;cursor:pointer;font:inherit;padding:1px;text-align:left}
+figure{margin:16px 0}.track{height:8px;background:#e7e3d9;position:relative;margin:4px 0 0}
+.track i{background:#196458;display:block;height:100%}.track b{position:absolute;top:-2px;height:12px;width:2px;background:#8a4216}
+#detail{margin-top:14px;font-size:14px}#detail td{vertical-align:bottom}footer{margin-top:26px}
+@media(max-width:520px){main{padding:20px 12px}table,#detail{font-size:13px}section{padding:10px}th,td{padding:6px 2px}}
+</style>
+<main>
+<header><small>三国战役　/　经济验证　/　30 个开局 × 2 个种子</small>
+<h1>协饷、退守与小势力存续</h1>
+<p>每局五年，含 180 旬战事。下表汇总实际应发人次、缺粮城旬和开局一至两城的势力。可选择任一开局单独核对。</p></header>
+<fieldset>
+<label>开局<select id="scene"><option value="">全部开局</option></select></label>
+<label>随机种子<select id="seed"><option value="">全部种子</option><option>18402</option><option>20810</option></select></label>
+<label>对照顺序<select id="pair">
+<option value="old23-new23">旧㉓ → 新㉓</option><option value="old22-new23">旧㉒ → 新㉓（准入）</option>
+<option value="new22-new23">新㉒ → 新㉓</option><option value="new23-new24">新㉓ → 新㉔</option>
+<option value="old22-new22">旧㉒ → 新㉒</option><option value="old24-new24">旧㉔ → 新㉔</option>
+</select></label></fieldset>
+<section aria-live="polite">
+<small id="scope"></small><div id="metrics" class="metrics"></div>
+<table><thead><tr><th>五年累计</th><th>对照</th><th>试行</th></tr></thead><tbody id="numbers"></tbody></table>
+<p id="support"></p></section>
+<h2>逐局核对</h2>
+<figure>
+<figcaption>按试行欠俸率从高到低排。青条表示试行，棕线为对照。两者使用同一刻度。点开开局编号可查看该局汇总。</figcaption>
+<table id="detail"><thead><tr><th>开局 · 种子</th><th>欠俸率</th><th>小势力灭亡</th><th>单城峰值</th></tr></thead><tbody id="rows"></tbody></table>
+</figure>
+<h2>经济准入 · 完整 60 对</h2>
+<p id="gate"></p>
+<small>逐旬核对全图和同势力的金、粮、人口，限差分别为 5% 和 15%。每旬两边存续的势力必须相同。欠俸、冬季缺粮及小势力灭亡率均不得恶化超过 2 个百分点。每一对都要满足上述条件。</small>
+<h2>固定开局归属 · 60 年</h2>
+<p>本表独立于上方筛选。固定城池归属和基准收入，60 对均采用㉔及协饷。比较电脑是否主动婚配对入仕、俸禄和名额的影响。</p>
+<table><thead><tr><th>全期开局合计</th><th>无主动婚配</th><th>主动婚配</th></tr></thead><tbody id="long"></tbody></table>
+<footer>新组均启用协饷和守备，旧组来自上轮归档。欠俸包含金或粮未足额支付的应发人次。峰值包含在册文吏，单城上限为 100。完整战役中没有玩家辞退指令。固定归属压力测试不包含战争或败退。</footer>
+</main>
+<script>
+const {data,checks,family}=/*RESULTS*/;
+const $=s=>document.getElementById(s),pct=x=>x.toFixed(3)+'%',num=n=>n.toLocaleString('zh-CN');
+const names=Object.keys(data),seeds=['18402','20810'];
+for(const k of names)$('scene').add(new Option(data[k].title,k));
+function table(target,fields){
+ $(target).innerHTML=fields.map(([name,a,b])=>'<tr><td>'+name+'</td><td>'+a+'</td><td>'+b+'</td></tr>').join('');
+}
+function render(){
+ const [a,b]=$('pair').value.split('-'),chosen=[];
+ for(const k of names)for(const s of seeds){
+  if(($('scene').value&&k!==$('scene').value)||($('seed').value&&s!==$('seed').value))continue;
+  const row=data[k][s];chosen.push({k,s,x:row[a],y:row[b]});
+ }
+ function totals(which){
+  const total={};
+  for(const r of chosen)for(const [k,v] of Object.entries(r[which]))if(typeof v==='number')
+   total[k]=k==='peak'?Math.max(total[k]||0,v):(total[k]||0)+v;
+  return total;
+ }
+ const x=totals('x'),y=totals('y');
+ $('scope').textContent=chosen.length+' 对 · '+$('pair').selectedOptions[0].text;
+ $('metrics').innerHTML=[['欠俸率','unpaid','persons'],['冬季缺粮率','hungryCities','winterCities'],['小势力灭亡率','lost','small']].map(([name,k,d])=>{
+  const f=r=>pct(100*r[k]/r[d]);
+  return '<p>'+name+'<strong>'+f(y)+'</strong><small>对照 '+f(x)+'</small></p>';
+ }).join('');
+ table('numbers',[['欠俸人次','unpaid'],['应发人次','persons'],['未发金俸','goldGap'],['未发俸粮','grainGap'],['冬季缺粮城旬','hungryCities'],['小势力灭亡数','lost'],['开局小势力数','small'],['单城峰值','peak']].map(([name,k])=>[name,num(x[k]),num(y[k])]));
+ $('support').textContent='试行组应急代付 '+num(y.emergencyGold)+' 金，败军分往多城 '+num(y.splits)+' 次。';
+ const rate=r=>100*r.unpaid/r.persons;
+ const max=Math.max(1,...chosen.flatMap(c=>[rate(c.x),rate(c.y)]));
+ const line=(x,y)=>'<div class="track"><i style="width:'+100*y/max+'%"></i><b style="left:'+100*x/max+'%"></b></div>';
+ $('rows').innerHTML=chosen.sort((l,r)=>rate(r.y)-rate(l.y)).map(({k,s,x,y})=>
+   '<tr><td><button data-case="'+k+'" data-seed="'+s+'">'+k+' · '+s+'</button></td><td>'+pct(rate(y))+line(rate(x),rate(y))+'</td><td>'+x.lost+' → '+y.lost+'</td><td>'+x.peak+' → '+y.peak+'</td></tr>').join('');
+ const t=checks[$('pair').value];
+ $('gate').textContent='所选对照通过 '+t.passed+' / '+t.pairs+' 对。单边存续 '+t.failed.oneSided+' 对，势力资源超限 '+t.failed.realmPct+' 对，全图资源超限 '+t.failed.worldPct+' 对。';
+}
+$('rows').onclick=e=>{const d=e.target.dataset;if(d.case){$('scene').value=d.case;$('seed').value=d.seed;render();$('scene').focus();}};
+for(const k of ['scene','seed','pair'])$(k).onchange=render;
+const f=family['720'];
+table('long',[['末年金俸占收入','lastPayrollPct'],['期末在册子女','serving'],['累计出生','births'],['成年待任峰值','maxWaiting'],['单城峰值','peak']].map(([name,k])=>[name,...[f.passive,f.active].map(v=>k==='lastPayrollPct'?pct(v[k]):num(v[k]))]));
+render();
+</script></html>

@@ -46,9 +46,48 @@
   function showing(){return !!active&&dialog?.open!==false&&!!query('[data-civil-staff-dialog]');}
   function card(person,{candidate=false}={}){
    const kind=specialtyLabels[person.specialty]||['內政','内政'];
-   const working=person.working?text('履職中','勤務中'):text('待月結／欠薪暫停','月次精算待ち・未払い時は休務');
+   const row=city(getView(),person.city),rehire=person.discharge==='local',away=person.discharge==='returning';
+   const eligible=!candidate&&!away&&person.alive&&person.birth_month==null&&!currentRuler(person)&&
+    getView()?.game?.cities?.[person.city]?.owner===getView()?.game?.player;
+   const action=rehire?text('復聘','再雇用'):text('辭退','解任');
+   const blocked=pending||isPreview()||getView()?.game?.phase!=='city'||
+    (rehire&&!row?.can_rehire);
+   const control=eligible?`<button data-staff-service="${escape(person.id)}" ${blocked?'disabled':''}>${action}</button>`:'';
+   const working=rehire?text('已離職 · 無俸','退職済み・無給'):away?text('已停俸 · 任務結束後離職','無給・任務終了後に退職'):person.working?text('履職中','勤務中'):text('待月結／欠薪暫停','月次精算待ち・未払い時は休務');
    const equipment=!candidate&&root.GameEquipment?.summary?root.GameEquipment.summary(getView(),person.id,{locale:locale(),bilingual:false,compact:true}):'';
-   return `<article class="civil-staff-card" data-staff-id="${escape(person.id)}">${portrait(person,locale())}<div><p><strong>${escape(label(person.name))}</strong> <span data-person-age="${person.age??''}">${person.age==null?'—':person.age+text('歲','歳')}</span> <span class="civil-staff-kind">${person.birth_month!=null?text('武將子女','武将の子'):text('架空文吏','架空の文吏')}</span></p><p class="small">${text('專長','得意分野')}：${kind[locale()==='ja'?1:0]}</p><p class="small">${attributes(person,locale(),!candidate&&currentRuler(person))}</p>${equipment}<p class="small">${candidate?text(`候選可雇用至${month(person.expires_month,locale())}開始前。`,`${month(person.expires_month,locale())}の月初まで雇用できます。`):working}${!candidate&&person.unpaid_months?text(` · 連續欠薪${person.unpaid_months}月`,`・俸給未払い${person.unpaid_months}か月`):''}</p></div></article>`;
+   return `<article class="civil-staff-card" data-staff-id="${escape(person.id)}">${portrait(person,locale())}<div><p><strong>${escape(label(person.name))}</strong> <span data-person-age="${person.age??''}">${person.age==null?'—':person.age+text('歲','歳')}</span> <span class="civil-staff-kind">${person.birth_month!=null?text('武將子女','武将の子'):text('架空文吏','架空の文吏')}</span></p><p class="small">${text('專長','得意分野')}：${kind[locale()==='ja'?1:0]}</p><p class="small">${attributes(person,locale(),!candidate&&currentRuler(person))}</p>${equipment}<p class="small">${candidate?text(`候選可雇用至${month(person.expires_month,locale())}開始前。`,`${month(person.expires_month,locale())}の月初まで雇用できます。`):working}${!candidate&&person.unpaid_months?text(` · 連續欠薪${person.unpaid_months}月`,`・俸給未払い${person.unpaid_months}か月`):''}</p>${control}</div></article>`;
+  }
+  function bindService(){
+   const token=active;
+   for(const button of dialog?.querySelectorAll?.('[data-staff-service]')||[]){
+    button.onclick=async()=>{
+     if(active!==token||pending||isBusy()||isPreview())return;
+     const view=getView(),id=button.dataset.staffService,people=data(view)?.people;
+     const person=Object.values(people||{}).find(p=>p.id===id);
+     if(!person||person.discharge==='returning')return;
+     const back=()=>{if(active===token)(token.kind==='city'?renderCity:renderRegistry)();};
+     if(person.discharge==='local'){
+      pending=true;button.disabled=true;
+      try{await command('rehire_staff',{city:person.city,staff:id});}
+      catch{token.error=true;}
+      finally{pending=false;if(showing())back();}
+      return;
+     }
+     const title=text('確認辭退','解任の確認');
+     const message=text('立即停俸，解除職務，所部歸還本城。外勤者待任務結束後騰出名額。保留家族關係，離職後仍可婚育。','直ちに無給となり、退職時に職を解いて兵を都市に戻します。派遣中は任務終了後に空席となります。家族関係は残り、退職後も縁組・出産が可能です。');
+     if(openDialog(title,`<div data-civil-staff-dialog="confirm" data-l10n-native="${locale()}"><strong>${escape(label(person.name))}</strong><p>${message}</p></div>`,
+        `<button id="staff-service-back">${text('取消','取消')}</button><button id="staff-service-confirm">${title}</button>`)===undefined)return;
+     const confirm=query('#staff-service-confirm'),cancel=query('#staff-service-back');
+     cancel.onclick=back;
+     confirm.onclick=async()=>{
+      if(active!==token||pending||isBusy()||isPreview()||getView()!==view||!confirm.isConnected)return;
+      pending=true;confirm.disabled=cancel.disabled=true;
+      try{token.error=await command('dismiss_staff',{city:person.city,staff:id})===false;}
+      catch{token.error=true;}
+      finally{pending=false;if(showing())back();}
+     };
+    };
+   }
   }
   function searchBody(row){
    const actors=[...(row.searchable_staff||[])].sort((a,b)=>b.profile.virtue-a.profile.virtue||b.profile.intellect-a.profile.intellect||a.id.localeCompare(b.id)),targets=[...(row.search_targets||[])].sort((a,b)=>b.virtue-a.virtue||b.intellect-a.intellect||String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
@@ -66,9 +105,10 @@
    const view=getView(),row=city(view,active.city),record=view?.game?.cities?.[active.city];
    if(!view?.game||!record||!row)return;
    const rules=data(view).rules||{},candidate=row.candidate,reason=reasons[row.blocked_reason];
-   const body=`<div data-civil-staff-dialog="city" data-civil-staff-city="${escape(active.city)}" data-l10n-native="${locale()}">${summary(view,active.city,{locale:locale(),cityName:id=>label(cityName(id))})}${bookHint('hire_staff')}<p>${text(`內政編制 ${row.effective_count??row.occupancy}/${row.minimum??row.target}人；文吏上限 ${row.limit}人。`,`内政の人員 ${row.effective_count??row.occupancy}/${row.minimum??row.target}人。文吏の上限は${row.limit}人です。`)}</p><h3>${text('本城文吏','この都市の文吏')}</h3>${row.employees?.length?row.employees.map(p=>card(p)).join(''):`<p>${text('本城尚未雇用文吏。','この都市には雇用済みの文吏がいません。')}</p>`}<h3>${text('本期候選','現在の候補')}</h3>${candidate?card(candidate,{candidate:true}):`<p>${text('目前沒有候選；每月上旬依實際缺編與冷卻條件推薦。','現在の候補はいません。月の上旬に人員不足と休止期間の条件に従って推薦されます。')}</p>`}${row.cooldown_until_month>(data(view).current_month??0)?`<p class="small">${text(`推薦冷卻至${month(row.cooldown_until_month,locale())}。`,`${month(row.cooldown_until_month,locale())}まで推薦を休止します。`)}</p>`:''}<p class="small" id="civil-staff-boundary" role="status">${candidate&&reason?reason[locale()==='ja'?1:0]:''}</p><p>${text(`雇用費資金${rules.hire_gold??60}；每人每月薪俸資金${rules.monthly_salary??5}。`,`雇用費は資金${rules.hire_gold??60}、一人の月額俸給は資金${rules.monthly_salary??5}。`)}</p>${active.error?`<p class="staff-command-error" role="alert">${text('操作未完成，請核對最新資源與候選後重試。','操作を完了できませんでした。最新の資源と候補を確認して、再度お試しください。')}</p>`:''}${row.employees?.length?searchBody(row):''}${rulesBody(rules)}</div>`;
+   const body=`<div data-civil-staff-dialog="city" data-civil-staff-city="${escape(active.city)}" data-l10n-native="${locale()}">${summary(view,active.city,{locale:locale(),cityName:id=>label(cityName(id))})}${bookHint('hire_staff')}<p>${text(`內政編制 ${row.effective_count??row.occupancy}/${row.minimum??row.target}人；文吏上限 ${row.limit}人。`,`内政の人員 ${row.effective_count??row.occupancy}/${row.minimum??row.target}人。文吏の上限は${row.limit}人です。`)}</p><h3>${text('本城文吏','この都市の文吏')}</h3>${row.employees?.length?row.employees.map(p=>card(p)).join(''):`<p>${text('本城尚未雇用文吏。','この都市には雇用済みの文吏がいません。')}</p>`}${row.former?.length?`<h3>${text('本城離職文吏','退職した文吏')}</h3><p>${text(`復聘需空位、一張命令書及 ${rules.hire_gold} 金。`,`再雇用には空席、命令書1枚と金${rules.hire_gold}が必要です。`)}</p>${row.former.map(p=>card(p)).join('')}`:''}<h3>${text('本期候選','現在の候補')}</h3>${candidate?card(candidate,{candidate:true}):`<p>${text('目前沒有候選；每月上旬依實際缺編與冷卻條件推薦。','現在の候補はいません。月の上旬に人員不足と休止期間の条件に従って推薦されます。')}</p>`}${row.cooldown_until_month>(data(view).current_month??0)?`<p class="small">${text(`推薦冷卻至${month(row.cooldown_until_month,locale())}。`,`${month(row.cooldown_until_month,locale())}まで推薦を休止します。`)}</p>`:''}<p class="small" id="civil-staff-boundary" role="status">${candidate&&reason?reason[locale()==='ja'?1:0]:''}</p><p>${text(`雇用費資金${rules.hire_gold??60}；每人每月薪俸資金${rules.monthly_salary??5}。`,`雇用費は資金${rules.hire_gold??60}、一人の月額俸給は資金${rules.monthly_salary??5}。`)}</p>${active.error?`<p class="staff-command-error" role="alert">${text('操作未完成，請核對最新資源與候選後重試。','操作を完了できませんでした。最新の資源と候補を確認して、再度お試しください。')}</p>`:''}${row.employees?.length?searchBody(row):''}${rulesBody(rules)}</div>`;
    const buttons=`<button data-cancel>${text('返回戰役','戦役へ戻る')}</button><button id="staff-registry">${text('我方文吏名冊','自勢力の文吏名簿')}</button>${candidate?`<button id="reject-civil-staff" ${pending||isPreview()||!row.can_reject?'disabled':''}>${text('拒絕本期候選','今回の候補を断る')}</button><button id="hire-civil-staff" class="primary" ${pending||isPreview()||!bookReady('hire_staff')||!row.can_hire?'disabled':''}>${text('確認雇用','雇用を確定')}</button>`:''}`;
    if(openDialog(text(`地方文吏 · ${label(cityName(active.city))}`,`地方文吏・${label(cityName(active.city))}`),body,buttons)===undefined)return;
+   bindService();
    query('#staff-registry').onclick=()=>openRegistry();
    for(const [selector,kind] of [['#hire-civil-staff','hire_staff'],['#reject-civil-staff','reject_staff']]){
     const button=query(selector);if(!button)continue;
@@ -96,8 +136,9 @@
    const view=getView();if(!view?.game)return;
    const source=data(view)?.people||[],people=(Array.isArray(source)?source:Object.values(source)).filter(p=>p.owner===view.game.player).sort((a,b)=>a.city.localeCompare(b.city)||a.id.localeCompare(b.id));
    const q=active.search||'',matches=people.filter(p=>[p.name,cityName(p.city),label(p.name),label(cityName(p.city))].some(v=>String(v).includes(q)));
-   const body=`<div data-civil-staff-dialog="registry" data-l10n-native="${locale()}"><p>${text(`我方文吏${people.length}人。這些是架空的地方行政人員，與${view.catalog.library?.length??0}名歷史人物分開登記。`,`自勢力の文吏は${people.length}人です。架空の地方行政人員で、歴史人物${view.catalog.library?.length??0}人とは別に登録されています。`)}</p><label class="field">${text('搜尋姓名或城池','名前・都市を検索')}<input id="staff-search" type="search" value="${escape(q)}"></label><div class="civil-staff-registry-results">${matches.map(p=>`<section><h3>${escape(label(cityName(p.city)))}</h3>${card(p)}</section>`).join('')||`<p>${text('沒有符合條件的文吏。','条件に合う文吏はいません。')}</p>`}</div></div>`;
+   const body=`<div data-civil-staff-dialog="registry" data-l10n-native="${locale()}"><p>${text(`我方文吏${people.length}人。這些是架空的地方行政人員，與${view.catalog.library?.length??0}名歷史人物分開登記。`,`自勢力の文吏は${people.length}人です。架空の地方行政人員で、歴史人物${view.catalog.library?.length??0}人とは別に登録されています。`)}</p><label class="field">${text('搜尋姓名或城池','名前・都市を検索')}<input id="staff-search" type="search" value="${escape(q)}"></label><div class="civil-staff-registry-results">${active.error?`<p role="alert">${text('操作未完成，請核對最新名冊。','操作できませんでした。最新の名簿をご確認ください。')}</p>`: ''}${matches.map(p=>`<section><h3>${escape(label(cityName(p.city)))}</h3>${card(p)}</section>`).join('')||`<p>${text('沒有符合條件的文吏。','条件に合う文吏はいません。')}</p>`}</div></div>`;
    if(openDialog(text('地方文吏名冊','地方文吏の名簿'),body,`<button data-cancel>${text('返回戰役','戦役へ戻る')}</button>`)===undefined)return;
+   bindService();
    const input=query('#staff-search');input.oninput=()=>{active.search=input.value;const start=input.selectionStart;renderRegistry();const next=query('#staff-search');next.focus?.();next.setSelectionRange?.(start,start);};
    i18n?.apply?.();
   }

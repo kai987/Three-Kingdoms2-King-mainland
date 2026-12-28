@@ -863,6 +863,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if 'operational_rules' in payload:
                         from . import operations
                         operations.configure(candidate, payload[operations.FIELD])
+                    if 'realm_support' in payload:
+                        if payload['realm_support'] is not True or 'operational_rules' not in payload:
+                            raise GameError('協餉守備需啟用軍政試行。')
+                        candidate.extension[operations.FIELD]['support'] = True
                     if campaign_id is not None:
                         candidate.extension['campaign_id'] = campaign_id
                 elif kind == 'observer_control' and self.state is not None:
@@ -899,6 +903,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                three_visits.COMMAND: lambda state, payload: three_visits.execute(self, state, payload),
                                southern_mission.COMMAND: lambda state, payload: southern_mission.execute(self, state, payload),
                                'hire_staff': self._hire_staff, 'reject_staff': self._reject_staff,
+                               'dismiss_staff': lambda s, p: civil_staff.change_service(self, s, p),
+                               'rehire_staff': lambda s, p: civil_staff.change_service(self, s, p, rehire=True),
                                'staff_recruit': self._staff_recruit, 'choose_successor': self._choose_successor,
                                'set_domestic':self._set_domestic,'set_logistics':self._set_logistics,
                                'dispatch_transport':self._dispatch_transport,

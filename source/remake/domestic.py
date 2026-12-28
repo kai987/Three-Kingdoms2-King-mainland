@@ -164,7 +164,9 @@ def _appoint(state, owner, post, residents, away):
     # for military affairs if another resident can run civil affairs.
     qualified = None
     reserve = None
-    if 'military' not in manual and operations.stage(state) >= 23:
+    from . import realm_support
+    guard_policy = realm_support.enabled(state, 3) and owner != state.player
+    if 'military' not in manual and (operations.stage(state) >= 23 or guard_policy):
         qualified = {k for k in available if operations.command_id(state, k)}
         if 'civil' not in manual and len(qualified) == 1 and len(available) > 1:
             reserve = next(iter(qualified))

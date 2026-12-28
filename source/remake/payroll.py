@@ -56,9 +56,10 @@ def wage(officer):
 
 def _paid_roster(state, city):
     ruler = state.extension.get('leaders', {}).get(city.owner)
+    released = state.extension.get('civil_staff', {}).get('discharges', {})
     for ident in city.roster.officer_ids:
         officer = state.officers[ident]
-        if ident != ruler and officer.alive and officer.faction_id == city.owner:
+        if ident not in released and ident != ruler and officer.alive and officer.faction_id == city.owner:
             yield officer
 
 
@@ -141,7 +142,8 @@ def prune(game, state):
     for key, row in list(rows.items()):
         ident = deserialize_officer_ref(key, game.catalog.rules)
         officer = state.officers.get(ident)
-        if (officer is None or not officer.alive or officer.faction_id != row['owner']
+        if (ident in state.extension.get('civil_staff', {}).get('discharges', {})
+                or officer is None or not officer.alive or officer.faction_id != row['owner']
                 or ident == leaders.get(row['owner'])):
             del rows[key]
     if not rows:

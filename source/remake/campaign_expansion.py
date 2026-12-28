@@ -207,6 +207,7 @@ class ExpandedCampaign:
         near = {city.id} | {k for k in self._neighbors(city.id,state) if k in state.cities and state.cities[k].owner in {city.owner, 'neutral'}}
         return [i for i, o in state.officers.items() if o.alive and o.faction_id is None
                 and state.extension['free_locations'].get(str(i)) in near
+                and i not in state.extension.get('civil_staff', {}).get('discharges', {})
                 and self._runtime_year_state(state, self.person_definition(state, i))
                 in {YearState.AVAILABLE, YearState.DEATH_YEAR_REVIEW}]
 
@@ -1184,12 +1185,11 @@ class ExpandedCampaign:
                     withdrawing = runan_campaign.settle_refuge(self, state, runan_refuge)
                 elif runan_campaign.refuge_leader(self, state, b) is not None:
                     state.extension[historical_campaigns.RECEIPTS][runan_campaign.PENDING] = state.turn
-            # Defenders escape to the nearest adjacent friendly city with room.
-            for ident in list(target.roster.officer_ids):
-                o=state.officers[ident]
-                homes=[state.cities[k] for k in self._neighbors(target.id,state) if k in state.cities and k!=source.id and state.cities[k].owner==target.owner and self._city_occupancy(state,state.cities[k])<self.catalog.rules.city_officer_capacity]
-                if homes:
-                    home=homes[0];home.roster.officer_ids.append(ident)
+            from . import realm_support
+            for ident, home in realm_support.retreat(self, state, target, source):
+                o = state.officers[ident]
+                if home is not None:
+                    home.roster.officer_ids.append(ident)
                 else:
                     held=(ident in defeated and diplomacy.capture(state,o,city=target.id,
                           captor=captor,origin=b['defender']))

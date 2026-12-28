@@ -272,6 +272,17 @@ def _candidates(game, state, *, ai_owners=None):
                              used=used[key], limit=limit)
     if ai_owners is not None:  # AI plans around the serving roster only.
         return
+    # A former clerk lives locally, without a post or a place in the payroll.
+    for key, status in sorted(state.extension['civil_staff'].get('discharges', {}).items()):
+        if status != 'local' or key in occupied or key in wives:
+            continue
+        city = state.cities[state.extension['free_locations'][key]]
+        officer = state.officers[key]
+        if city.owner != state.player or not officer.alive or not officer.health:
+            continue
+        age, woman = _age(game, state, key), female(state, officer)
+        if age >= MIN_AGE[woman]:
+            yield dict(_candidate(game, state, key, city, age, woman), discharged=True)
     for records in (pool['children'], pool.get('matches', {})):
         for key, record in records.items():
             if key in state.officers or key in occupied or key in wives:
@@ -629,6 +640,8 @@ def view(game, state):
             if key not in members:
                 members[key] = dict(name=_name(game,state,key), age=_age(game,state,key),
                                     serving=key in state.officers, alive=_alive(state,key))
+                if key in state.extension['civil_staff'].get('discharges', {}):
+                    members[key].update(serving=False, discharged=True)
         entry = dict(row, children=[], widowed=not _active(state,row))
         families.append(entry)
         visible[index] = entry

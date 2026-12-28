@@ -388,7 +388,7 @@
   const {t}=ctx;
   const parent=key=>{
    const p=book.members[key];
-   return escape(p.name)+(p.alive?' '+p.age+t('歲','歳')+(p.serving?'':t(' · 未入仕',' · 未仕官')):t(' · 已故',' · 死去'));
+   return escape(p.name)+(p.alive?' '+p.age+t('歲','歳')+(p.serving?'':p.discharged?t(' · 離職',' · 退職'):t(' · 未入仕',' · 未仕官')):t(' · 已故',' · 死去'));
   };
   const yearMonth=m=>Math.floor(m/12)+'年'+(m%12+1)+'月';
   return book.families.map(row=>{
@@ -420,7 +420,7 @@
  function describePerson(ctx,p){
   return p.name+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
    (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city)+
-   (p.profile?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
+   (p.discharged?ctx.t(' · 離職',' · 退職'):p.profile?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
  }
  function familyRules(t,book){
   const rates=book.rates.map(([from,rate],i)=>{

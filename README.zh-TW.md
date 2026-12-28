@@ -32,6 +32,8 @@
 
 在「軍議 → 家族」啟用婚配、招親及納妾。武將與文吏顯示年齡，隨機文吏於 15～20 歲登場。子女出生即入家譜，年滿 15 歲才可入仕。家譜顯示預計出生年月及多胞胎排行。本勢力手動安排婚事，其他勢力每年按財政與空位決定是否配婚、招親或納妾。[自動婚配與長期測試](docs/verification/population-balance/README.md) · [婚配、入仕及多胞胎規則](docs/verification/family-ages/README.md)
 
+本城「地方文吏 → 辭退」不耗命令書，立即停俸。外勤者待任務結束才騰出名額。家族試行中，離職者仍可婚育，復聘須 60 金及一張命令書。新局選㉒～㉔後可另開「協餉與守備」，試行跨城代付金俸、敗軍分流與小勢力留守，預設關閉。[規則與長期驗證](docs/verification/payroll-defense/README.md)
+
 「⑰改」先為本城留三個月官俸，再核算工程全期工料。缺金時可用餘糧折俸。電腦例行減負不耗令，一兩城勢力首年可拒絕勸降。預設關閉。[三種子五年驗收](docs/verification/fiscal/README.md) · [逐旬對照](docs/verification/fiscal/index.html)
 
 ## 礦冶與鹽業試行

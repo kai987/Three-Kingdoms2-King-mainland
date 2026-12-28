@@ -314,6 +314,9 @@ def officer_profile(person):
 def runtime_view(state, person):
     result = dict(person) if view_transport.encoding() else deepcopy(person)
     result['age'] = age_at(person, month_index(state))
+    status = state.extension.get('civil_staff', {}).get('discharges', {}).get(person['id'])
+    if status:
+        result['discharge'] = status
     officer = state.officers.get(person['id'])
     if officer is not None:
         chronology = definition(person)
@@ -445,6 +448,7 @@ def settle_payroll(campaign, state):
     sync_people(state)
     for key, city in sorted(state.cities.items()):
         employees = [pool['people'][ident] for ident in city.roster.officer_ids if ident in pool['people']
+                     and ident not in pool.get('discharges', {})
                      and state.officers[ident].alive and state.officers[ident].faction_id == city.owner]
         if not _active(campaign, state, city):
             for person in employees:
@@ -495,6 +499,79 @@ def settle_payroll(campaign, state):
         grain_flow.balance(campaign,state)
 
 
+def change_service(game, state, data, *, rehire=False):
+    """A local clerk can leave without a book. Keep the same runtime and family IDs."""
+    if set(data) != {'city', 'staff'} or type(data['staff']) is not str:
+        raise GameError('請指定本城地方文吏。')
+    city = game._owned_city(state, data['city'])
+    key = data['staff']
+    pool = state.extension['civil_staff']
+    person = pool['people'].get(key)
+    officer = state.officers.get(key)
+    released = pool.get('discharges', {})
+    if (not person or 'birth_month' in person or person['city'] != city.id or not officer
+            or not officer.alive or key in state.extension['leaders'].values()):
+        raise GameError('只能辦理本城在世的地方文吏。')
+    if rehire:
+        if (released.get(key) != 'local' or officer.faction_id is not None
+                or state.extension['free_locations'].get(key) != city.id):
+            raise GameError('此人不在本城離職名冊。')
+        if city.gold < RULES['hire_gold'] or city_occupancy(state, city) >= game.catalog.rules.city_officer_capacity:
+            raise GameError('請先備妥雇金與空位。')
+        if city_count(state, city.id) >= target(game, city.id):
+            raise GameError(_ERRORS['staff_limit'])
+        command_books.spend(state, city, 'rehire_staff')
+        city.gold -= RULES['hire_gold']
+        del state.extension['free_locations'][key]
+        del released[key]
+        if not released:
+            del pool['discharges']
+        officer.faction_id = city.owner
+        city.roster.officer_ids.append(key)
+        person.update(owner=city.owner, working=True, paid_month=month_index(state), unpaid_months=0)
+        return
+    if key in released or officer.faction_id != city.owner or key not in city.roster.officer_ids:
+        raise GameError('此人已離職或不屬於本城。')
+    person.update(working=False, unpaid_months=0)
+    pool.setdefault('discharges', {})[key] = 'returning'
+
+
+def _finish_discharges(game, state, pool):
+    # Campaign.command reconciles this before payroll and appointments. An
+    # escort keeps its party intact until arrival, but pay ends immediately.
+    released = pool.get('discharges')
+    if not released:
+        return
+    away = None
+    for key, status in list(released.items()):
+        officer = state.officers[key]
+        if not officer.alive or key in state.extension.get('diplomacy', {}).get('prisoners', {}):
+            del released[key]
+            continue
+        if status == 'local':
+            if officer.faction_id is not None:
+                del released[key]
+            continue
+        if away is None:
+            away = game._march_ids(state)
+        if key in away:
+            continue
+        city = state.cities[pool['people'][key]['city']]
+        if key in city.roster.officer_ids:
+            city.roster.officer_ids.remove(key)
+            city.reserves += officer.troops
+            officer.troops = 0
+            officer.faction_id = None
+            state.extension['free_locations'][key] = city.id
+        if key in state.extension['free_locations']:
+            released[key] = 'local'
+            pool['people'][key]['owner'] = 'neutral'
+        else:
+            del released[key]
+    if not released:
+        del pool['discharges']
+
+
 def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
     """Synchronize after a successful command; never call from a GET/view.
 
@@ -504,6 +581,7 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
     pool = state.extension['civil_staff']
     m, tick = month_index(state), _tick(state)
     sync_people(state)
+    _finish_discharges(campaign, state, pool)
     incoming = _incoming_transfers(state)
     for key, city in sorted(state.cities.items()):
         if key not in pool['cities']:
@@ -676,11 +754,18 @@ def view(campaign, state):
     incoming = _incoming_transfers(state)
     encoded = ({key: runtime_view(state, person) for key, person in pool['people'].items()}
                if view_transport.encoding() else None)
+    former = {}
+    for ident, status in pool.get('discharges', {}).items():
+        if status == 'local':
+            person = pool['people'][ident]
+            former.setdefault(person['city'], []).append(encoded[ident] if encoded is not None
+                                                        else runtime_view(state, person))
     for key, city in state.cities.items():
         row = pool['cities'][key]
         employees = [(encoded[ident] if encoded is not None else runtime_view(state, pool['people'][ident])) for ident in sorted(
             i for i in city.roster.officer_ids if i in pool['people'] and state.officers[i].alive)]
         count, effective, limit = len(employees), _effective_count(state, city, incoming), target(campaign, key)
+        paid = sum('discharge' not in p for p in employees)
         reason = _blocked_reason(campaign, state, city, state.player)
         rejectable = (row['candidate'] is not None and row['candidate']['expires_month'] > month_index(state)
                       and city.owner == state.player and state.phase == 'city' and not _in_battle(state, key))
@@ -692,14 +777,19 @@ def view(campaign, state):
             need=max(0, limit-effective), candidate=(dict(deepcopy(row['candidate']), age=age_at(row['candidate'], month_index(state)))
                                                    if row['candidate'] else None), employees=employees,
             can_hire=reason is None, blocked_reason=reason,
-            can_reject=rejectable, monthly_salary=count * RULES['monthly_salary'],
-            monthly_salary_grain=count * RULES['monthly_salary_grain'],
+            can_reject=rejectable, monthly_salary=paid * RULES['monthly_salary'],
+            monthly_salary_grain=paid * RULES['monthly_salary_grain'],
             cooldown_until_month=row['cooldown_until_month'],
             can_search=bool(available and free and city.owner == state.player and state.phase == 'city'
                             and command_books.can_spend(state, city.owner, 'staff_recruit') and not _in_battle(state, key)
                             and city.gold >= campaign.catalog.data['rules']['recruit_officer_gold']
                             and city_occupancy(state, city) < campaign.catalog.rules.city_officer_capacity),
             search_targets=list(free))
+        if key in former:
+            result['cities'][key].update(former=former[key], can_rehire=bool(
+                city.owner == state.player and state.phase == 'city' and count < limit
+                and city.gold >= RULES['hire_gold'] and command_books.can_spend(state, city.owner, 'rehire_staff')
+                and city_occupancy(state, city) < campaign.catalog.rules.city_officer_capacity))
         if city.owner in result['faction_counts']:
             result['faction_counts'][city.owner] += count
     result['people'] = list(encoded.values()) if encoded is not None else [runtime_view(state, p) for p in pool['people'].values()]
@@ -736,7 +826,7 @@ def migrate_profiles(campaign, state):
 
 def validate(campaign, state, *, allow_legacy_profiles=False):
     pool = state.extension['civil_staff']
-    if (not isinstance(pool, dict) or set(pool) != {'schema', 'rng', 'next_id', 'cities', 'people', 'last_payroll_month'}
+    if (not isinstance(pool, dict) or set(pool) - {'discharges'} != {'schema', 'rng', 'next_id', 'cities', 'people', 'last_payroll_month'}
             or pool['schema'] not in (SCHEMA, REGIONAL_SCHEMA)):
         raise ValueError('Civil staff pool schema')
     m, tick = month_index(state), _tick(state)
@@ -858,4 +948,20 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
             raise ValueError('Dead generated officer is working')
     if {i for i in state.officers if is_generated_ref(i)} != set(pool['people']):
         raise ValueError('Generated runtime/registry set')
+    if 'discharges' in pool:
+        released = pool['discharges']
+        if type(released) is not dict or not released:
+            raise ValueError('Invalid discharge register')
+        away = campaign._march_ids(state)
+        leaders = set(state.extension['leaders'].values())
+        for key, status in released.items():
+            person = pool['people'].get(key)
+            if (not person or 'birth_month' in person or key in leaders or person['working']
+                    or not state.officers[key].alive or status not in ('local', 'returning')):
+                raise ValueError('Invalid discharged clerk')
+            if status == 'local':
+                if key in locations or state.extension['free_locations'].get(key) != person['city']:
+                    raise ValueError('Invalid discharged residence')
+            elif key not in locations or key not in away:
+                raise ValueError('Invalid pending discharge')
     return migrations

@@ -201,8 +201,12 @@ class StrategicAI:
             kept = self.state.officers[emperor].troops
         present = sorted((i for i in available if self.state.officers[i].troops > 0),
                          key=lambda i: (self.state.officers[i].troops, ref_sort_key(i)))
-        if city.owner in self.small_realms and len(present)>1:
-            need = max(need, (sum(self.state.officers[i].troops for i in present)+2)//3)
+        if city.owner in self.small_realms:
+            from . import realm_support
+            if realm_support.enabled(self.state, 3):
+                need = max(need, realm_support.guard(self.state, city, present, target, danger, transfer))
+            elif len(present) > 1:
+                need = max(need, (sum(self.state.officers[i].troops for i in present)+2)//3)
         if transfer and 'domestic' in self.state.extension:
             from .domestic import appointments
             posts=appointments(self.state,city.owner)

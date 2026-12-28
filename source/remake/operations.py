@@ -26,6 +26,10 @@ def validate(game, state):
     if not isinstance(rules, dict) or not compatible(state, rules.get('stage')):
         raise ValueError('Invalid council rules')
     keys = {'stage', 'navy_turn', 'quay'}
+    if 'support' in rules:
+        if rules['support'] is not True:
+            raise ValueError('Invalid realm support policy')
+        keys.add('support')
     if stage(state) >= 24:
         keys.update(('realm', 'district', 'city', 'seats', 'last', 'sales'))
     if (set(rules) != keys or type(rules['navy_turn']) is not int

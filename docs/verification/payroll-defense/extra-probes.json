@@ -1,0 +1,4 @@
+{
+  "point":"After the first 21 matched stage-23 campaigns, one case (190-01, 20810) exceeded the arrears gate against old stage 22.",
+  "rule":"In addition to family.json, trace every campaign whose stage-23 unpaid rate rose by over 2 percentage points versus old stage 22 or old stage 23. Retain only additional city receipts and peak composition after verifying all fields and the final save of the same campaign. This is retrospective diagnosis, not a change to the original comparisons, inputs, or thresholds."
+}

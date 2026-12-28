@@ -1411,6 +1411,16 @@
         "save"
       ]
     },
+    "tests/test_remake_payroll_defense.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_households.py": {
       "tier": "related",
       "groups": [

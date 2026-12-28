@@ -8,7 +8,9 @@ from .officers import ref_sort_key
 
 def relieve(game, state):
     x = state.extension
-    if 'households' not in x or 'logistics' not in x or operations.stage(state) < 23:
+    from . import realm_support
+    if 'households' not in x or 'logistics' not in x or (
+            operations.stage(state) < 23 and not realm_support.enabled(state, 2)):
         return
     limit = game.catalog.rules.city_officer_capacity
     short = x.get('payroll', {}).get('shortfalls', {})

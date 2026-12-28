@@ -1328,7 +1328,7 @@
     }
     case 'new_year':return text(`${row.year}年到來。人物年代、各城收入與體力恢復已核對。`,`${row.year}年を迎えました。武将の年代・都市収入・体力回復を確認しました。`);
     case 'staff_candidate':return text(`地方人士${label(d.name||'文吏')}願在${c}任職。候選保留3個月，雇用費60金、月俸5金與10糧。確認後才錄用。此人為架空內政人才。`,`${label(d.name||'文官')}が${c}での勤務を希望しています。候補の有効期間は3か月、雇用費は金60、月俸は金5と兵糧10です。採用を確定するまで雇用されません。架空の内政人材です。`);
-    case 'staff_hired':return text(`${label(d.name||'文吏')}受聘為${c}的地方文吏，花費${d.amount??60}金，使用本旬城池行動。地方人才可編兵出戰、單挑、轉屬與繼承君主，並可受任為內政官。`,`${label(d.name||'文官')}を${c}の在地文官として雇用しました。金${d.amount??60}を支払い、都市の今旬の行動を使用しました。地方人材も編成・出陣・一騎討ち・移籍・君主継承ができ、内政担当官に任命できます。`);
+    case 'staff_hired':return text(`${label(d.name||'文吏')}受聘為${c}的地方文吏，花費${d.amount??60}金，使用一張命令書。地方人才可編兵出戰、單挑、轉屬與繼承君主，並可受任為內政官。`,`${label(d.name||'文官')}を${c}の在地文官として雇用しました。金${d.amount??60}を支払い、命令書を1枚使用しました。地方人材も編成・出陣・一騎討ち・移籍・君主継承ができ、内政担当官に任命できます。`);
     case 'staff_declined':return text(`${c}此次未錄用${label(d.name||'文吏')}，沒有支出雇用費。該城進入3個月的文吏招募冷卻期。`,`${c}では${label(d.name||'文官')}の採用を見送りました。雇用費は発生せず、この都市の次の文官募集まで3か月待機します。`);
     case 'staff_expired':{
      if(d.reason==='filled')return text(`${c}的編制已補足，${label(d.name||'文吏')}的候選資格已撤回。`,`${c}の人員が充足したため、${label(d.name||'文官')}の候補を取り下げました。`);
@@ -1683,6 +1683,16 @@
    const fresh=rows.filter(row=>row.id>cursor);cursor=Math.max(cursor,latest);
    const visible=fresh.filter(row=>automatic(row,next.game.player,!!(options.dialogue||root.GameDialogue)));
    if(visible.length){const batches=groupRows(clone(visible));queue.push(...batches);if(!active&&shown===total){shown=0;total=0;}total+=batches.length;}
+   // The city dialog may stay open through hiring and immediate dismissal.
+   // Keep the historical receipt but don't announce a stale hire on close.
+   if(queue.some(batch=>batch[0]?.kind==='staff_hired')){
+    const released=new Set(Object.values(next.catalog?.civil_staff?.people||{}).filter(p=>p.discharge).map(p=>p.id));
+    if(released.size){
+     const before=queue.length;
+     queue=queue.map(batch=>batch[0]?.kind==='staff_hired'?batch.filter(e=>!released.has(e.details.staff_id)):batch).filter(batch=>batch.length);
+     total-=before-queue.length;
+    }
+   }
    requestPump();
   }
   function history(){

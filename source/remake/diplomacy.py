@@ -255,6 +255,10 @@ def _can_surrender(state, score, cities, enemy, powers=None):
         if state.turn<=36:
             return False
         strength = powers[enemy[0].owner] if powers is not None else faction_power(state,enemy)
+        from . import realm_support
+        if realm_support.enabled(state, 3) and strength >= 1250 * len(enemy) and any(
+                c.grain >= 500 for c in enemy):
+            return False
         # faction_power includes 1,000 per city even without a garrison.
         if strength >= 1500 * len(enemy) and any(c.grain >= 500 and c.gold >= 20 for c in enemy):
             return False
