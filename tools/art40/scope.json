@@ -1,0 +1,853 @@
+[
+  {
+    "id": "184-02",
+    "title": "184年・黃巾起義",
+    "cn": "184年・黄巾起义",
+    "target": "game/assets/loading/history/184-02.webp",
+    "large": "game/assets/loading/history/4k/184-02.webp",
+    "special": false
+  },
+  {
+    "id": "changshe",
+    "title": "184年・長社，皇甫嵩火攻",
+    "cn": "184年・长社，皇甫嵩火攻",
+    "target": "game/assets/loading/history/changshe.webp",
+    "large": "game/assets/loading/history/4k/changshe.webp",
+    "special": true
+  },
+  {
+    "id": "record-101",
+    "title": "184年・張角病逝",
+    "cn": "184年・张角病逝",
+    "target": "game/assets/loading/history/record-101.webp",
+    "large": "game/assets/loading/history/4k/record-101.webp",
+    "special": false
+  },
+  {
+    "id": "guangzong",
+    "title": "184年・廣宗，張梁戰死",
+    "cn": "184年・广宗，张梁战死",
+    "target": "game/assets/loading/history/guangzong.webp",
+    "large": "game/assets/loading/history/4k/guangzong.webp",
+    "special": true
+  },
+  {
+    "id": "188-06",
+    "title": "188年6月 · 漢朝搖搖欲墜",
+    "cn": "188年6月 · 汉朝摇摇欲坠",
+    "target": "game/assets/loading/history/188-06.webp",
+    "large": "game/assets/loading/history/4k/188-06.webp",
+    "special": false
+  },
+  {
+    "id": "record-103",
+    "title": "189年・幽州平定張純之亂",
+    "cn": "189年・幽州平定张纯之乱",
+    "target": "game/assets/loading/history/record-103.webp",
+    "large": "game/assets/loading/history/4k/record-103.webp",
+    "special": false
+  },
+  {
+    "id": "record-104",
+    "title": "189年・十常侍之亂",
+    "cn": "189年・十常侍之乱",
+    "target": "game/assets/loading/history/record-104.webp",
+    "large": "game/assets/loading/history/4k/record-104.webp",
+    "special": false
+  },
+  {
+    "id": "record-105",
+    "title": "189年・董卓入洛",
+    "cn": "189年・董卓入洛",
+    "target": "game/assets/loading/history/record-105.webp",
+    "large": "game/assets/loading/history/4k/record-105.webp",
+    "special": false
+  },
+  {
+    "id": "190-01",
+    "title": "190年・關東聯軍討董",
+    "cn": "190年・关东联军讨董",
+    "target": "game/assets/loading/history/190-01.webp",
+    "large": "game/assets/loading/history/4k/190-01.webp",
+    "special": false
+  },
+  {
+    "id": "record-107",
+    "title": "190年・董卓遷都長安",
+    "cn": "190年・董卓迁都长安",
+    "target": "game/assets/loading/history/record-107.webp",
+    "large": "game/assets/loading/history/4k/record-107.webp",
+    "special": false
+  },
+  {
+    "id": "191-10",
+    "title": "191年10月 · 二袁的意图",
+    "cn": "191年10月 · 二袁的意图",
+    "target": "game/assets/loading/history/191-10.webp",
+    "large": "game/assets/loading/history/4k/191-10.webp",
+    "special": false
+  },
+  {
+    "id": "record-012",
+    "title": "192年・王允與呂布誅董卓",
+    "cn": "192年・王允与吕布诛董卓",
+    "target": "game/assets/loading/history/record-012.webp",
+    "large": "game/assets/loading/history/4k/record-012.webp",
+    "special": false,
+    "revision": "方天畫戟"
+  },
+  {
+    "id": "record-111",
+    "title": "192年・李傕郭汜反攻長安",
+    "cn": "192年・李傕郭汜反攻长安",
+    "target": "game/assets/loading/history/record-111.webp",
+    "large": "game/assets/loading/history/4k/record-111.webp",
+    "special": false
+  },
+  {
+    "id": "194-06",
+    "title": "194年6月 · 群雄割据",
+    "cn": "194年6月 · 群雄割据",
+    "target": "game/assets/loading/history/194-06.webp",
+    "large": "game/assets/loading/history/4k/194-06.webp",
+    "special": true
+  },
+  {
+    "id": "record-113",
+    "title": "194年・曹操回師兗州",
+    "cn": "194年・曹操回师兖州",
+    "target": "game/assets/loading/history/record-113.webp",
+    "large": "game/assets/loading/history/4k/record-113.webp",
+    "special": false
+  },
+  {
+    "id": "record-114",
+    "title": "194年・關中與兗州大饑",
+    "cn": "194年・关中与兖州大饥",
+    "target": "game/assets/loading/history/record-114.webp",
+    "large": "game/assets/loading/history/4k/record-114.webp",
+    "special": false
+  },
+  {
+    "id": "196-06",
+    "title": "196年・漢獻帝遷都許縣",
+    "cn": "196年・汉献帝迁都许县",
+    "target": "game/assets/loading/history/196-06.webp",
+    "large": "game/assets/loading/history/4k/196-06.webp",
+    "special": false
+  },
+  {
+    "id": "record-020",
+    "title": "197年・袁術稱帝",
+    "cn": "197年・袁术称帝",
+    "target": "game/assets/loading/history/record-020.webp",
+    "large": "game/assets/loading/history/4k/record-020.webp",
+    "special": true
+  },
+  {
+    "id": "record-118",
+    "title": "198年・曹操東征呂布",
+    "cn": "198年・曹操东征吕布",
+    "target": "game/assets/loading/history/record-118.webp",
+    "large": "game/assets/loading/history/4k/record-118.webp",
+    "special": false
+  },
+  {
+    "id": "198-03",
+    "title": "198年・下邳，呂布被圍",
+    "cn": "198年・下邳，吕布被围",
+    "target": "game/assets/loading/history/198-03.webp",
+    "large": "game/assets/loading/history/4k/198-03.webp",
+    "special": false,
+    "revision": "方天畫戟"
+  },
+  {
+    "id": "baima",
+    "hero": true,
+    "title": "200年・白馬之戰，萬眾取首",
+    "cn": "200年・白马之战，万众取首",
+    "target": "game/assets/loading/history/baima.webp",
+    "large": "game/assets/loading/history/4k/baima.webp",
+    "special": false
+  },
+  {
+    "id": "record-123",
+    "title": "200年・孫策遇刺",
+    "cn": "200年・孙策遇刺",
+    "target": "game/assets/loading/history/record-123.webp",
+    "large": "game/assets/loading/history/4k/record-123.webp",
+    "special": false
+  },
+  {
+    "id": "record-122",
+    "title": "200年・官渡兩軍對峙",
+    "cn": "200年・官渡两军对峙",
+    "target": "game/assets/loading/history/record-122.webp",
+    "large": "game/assets/loading/history/4k/record-122.webp",
+    "special": false
+  },
+  {
+    "id": "record-124",
+    "title": "200年・劉備初赴汝南",
+    "cn": "200年・刘备初赴汝南",
+    "target": "game/assets/loading/history/record-124.webp",
+    "large": "game/assets/loading/history/4k/record-124.webp",
+    "special": true
+  },
+  {
+    "id": "record-121",
+    "title": "200年・許攸夜投曹營",
+    "cn": "200年・许攸夜投曹营",
+    "target": "game/assets/loading/history/record-121.webp",
+    "large": "game/assets/loading/history/4k/record-121.webp",
+    "special": false
+  },
+  {
+    "id": "200-01",
+    "title": "200年・夜襲烏巢",
+    "cn": "200年・夜袭乌巢",
+    "target": "game/assets/loading/history/200-01.webp",
+    "large": "game/assets/loading/history/4k/200-01.webp",
+    "special": false
+  },
+  {
+    "id": "record-125",
+    "title": "201年・劉備再赴汝南",
+    "cn": "201年・刘备再赴汝南",
+    "target": "game/assets/loading/history/record-125.webp",
+    "large": "game/assets/loading/history/4k/record-125.webp",
+    "special": false
+  },
+  {
+    "id": "202-06",
+    "title": "202年・袁譚袁尚爭河北",
+    "cn": "202年・袁谭袁尚争河北",
+    "target": "game/assets/loading/history/202-06.webp",
+    "large": "game/assets/loading/history/4k/202-06.webp",
+    "special": false
+  },
+  {
+    "id": "record-127",
+    "title": "202年・曹操北攻黎陽",
+    "cn": "202年・曹操北攻黎阳",
+    "target": "game/assets/loading/history/record-127.webp",
+    "large": "game/assets/loading/history/4k/record-127.webp",
+    "special": false
+  },
+  {
+    "id": "record-030",
+    "title": "204年・曹操決水圍鄴",
+    "cn": "204年・曹操决水围邺",
+    "target": "game/assets/loading/history/record-030.webp",
+    "large": "game/assets/loading/history/4k/record-030.webp",
+    "special": true
+  },
+  {
+    "id": "record-129",
+    "title": "207年・北征烏桓",
+    "cn": "207年・北征乌桓",
+    "target": "game/assets/loading/history/record-129.webp",
+    "large": "game/assets/loading/history/4k/record-129.webp",
+    "special": false,
+    "revision": "騎姿與兵器"
+  },
+  {
+    "id": "207-09",
+    "title": "207年・三顧茅廬",
+    "cn": "207年・三顾茅庐",
+    "target": "game/assets/loading/history/207-09.webp",
+    "large": "game/assets/loading/history/4k/207-09.webp",
+    "special": true,
+    "revision": "綸巾"
+  },
+  {
+    "id": "longzhong",
+    "title": "207年・隆中對",
+    "cn": "207年・隆中对",
+    "target": "game/assets/loading/history/longzhong.webp",
+    "large": "game/assets/loading/history/4k/longzhong.webp",
+    "special": false,
+    "revision": "綸巾",
+    "attireOnly": true
+  },
+  {
+    "id": "river-dusk",
+    "title": "208年・曹操南征荊州",
+    "cn": "208年・曹操南征荆州",
+    "target": "game/assets/loading/refined/river-dusk.webp",
+    "large": "game/assets/loading/4k/river-dusk.webp",
+    "fallback": "game/assets/loading/river-dusk.webp",
+    "special": true
+  },
+  {
+    "id": "changban",
+    "hero": true,
+    "title": "208年・長坂，趙雲護主脫險",
+    "cn": "208年・长坂，赵云护主脱险",
+    "target": "game/assets/loading/history/changban.webp",
+    "large": "game/assets/loading/history/4k/changban.webp",
+    "special": false
+  },
+  {
+    "id": "record-134",
+    "title": "208年・張飛長坂斷後",
+    "cn": "208年・张飞长坂断后",
+    "target": "game/assets/loading/history/record-134.webp",
+    "large": "game/assets/loading/history/4k/record-134.webp",
+    "special": true
+  },
+  {
+    "id": "record-038",
+    "title": "208年・孔明使吳",
+    "cn": "208年・孔明使吴",
+    "target": "game/assets/loading/history/record-038.webp",
+    "large": "game/assets/loading/history/4k/record-038.webp",
+    "special": false,
+    "revision": "綸巾",
+    "attireOnly": true
+  },
+  {
+    "id": "record-137",
+    "title": "208年・孫劉締盟",
+    "cn": "208年・孙刘缔盟",
+    "target": "game/assets/loading/history/record-137.webp",
+    "large": "game/assets/loading/history/4k/record-137.webp",
+    "special": false,
+    "revision": "綸巾"
+  },
+  {
+    "id": "record-138",
+    "title": "208年・黃蓋詐降",
+    "cn": "208年・黄盖诈降",
+    "target": "game/assets/loading/history/record-138.webp",
+    "large": "game/assets/loading/history/4k/record-138.webp",
+    "special": false
+  },
+  {
+    "id": "red-fleet",
+    "title": "208年・赤壁，周瑜督戰",
+    "cn": "208年・赤壁，周瑜督战",
+    "target": "game/assets/loading/refined/red-fleet.webp",
+    "large": "game/assets/loading/4k/red-fleet.webp",
+    "fallback": "game/assets/loading/red-fleet.webp",
+    "special": false,
+    "revision": "手臂與披風"
+  },
+  {
+    "id": "208-10",
+    "title": "208年・赤壁，黃蓋火攻",
+    "cn": "208年・赤壁，黄盖火攻",
+    "target": "game/assets/loading/history/208-10.webp",
+    "large": "game/assets/loading/history/4k/208-10.webp",
+    "special": false
+  },
+  {
+    "id": "211-07-tongguan",
+    "title": "211年・潼關，馬超迎戰曹操",
+    "cn": "211年・潼关，马超迎战曹操",
+    "target": "game/assets/loading/history/211-07-tongguan.webp",
+    "large": "game/assets/loading/history/4k/211-07-tongguan.webp",
+    "special": false,
+    "revision": "騎姿與兵器"
+  },
+  {
+    "id": "record-140",
+    "title": "212年・劉備與劉璋決裂",
+    "cn": "212年・刘备与刘璋决裂",
+    "target": "game/assets/loading/history/record-140.webp",
+    "large": "game/assets/loading/history/4k/record-140.webp",
+    "special": false
+  },
+  {
+    "id": "212-12",
+    "title": "212年・劉備進兵益州",
+    "cn": "212年・刘备进兵益州",
+    "target": "game/assets/loading/history/212-12.webp",
+    "large": "game/assets/loading/history/4k/212-12.webp",
+    "special": true
+  },
+  {
+    "id": "215-08",
+    "title": "215年・合肥撤軍，孫權躍津",
+    "cn": "215年・合肥撤军，孙权跃津",
+    "target": "game/assets/loading/history/215-08.webp",
+    "large": "game/assets/loading/history/4k/215-08.webp",
+    "special": true
+  },
+  {
+    "id": "record-147",
+    "title": "217年・北方大疫",
+    "cn": "217年・北方大疫",
+    "target": "game/assets/loading/history/record-147.webp",
+    "large": "game/assets/loading/history/4k/record-147.webp",
+    "special": false
+  },
+  {
+    "id": "record-148",
+    "title": "218年・劉備進取漢中",
+    "cn": "218年・刘备进取汉中",
+    "target": "game/assets/loading/history/record-148.webp",
+    "large": "game/assets/loading/history/4k/record-148.webp",
+    "special": false
+  },
+  {
+    "id": "217-07",
+    "title": "219年・定軍山，黃忠出擊",
+    "cn": "219年・定军山，黄忠出击",
+    "target": "game/assets/loading/history/217-07.webp",
+    "large": "game/assets/loading/history/4k/217-07.webp",
+    "special": false
+  },
+  {
+    "id": "record-151",
+    "title": "219年・關羽北攻襄樊",
+    "cn": "219年・关羽北攻襄樊",
+    "target": "game/assets/loading/history/record-151.webp",
+    "large": "game/assets/loading/history/4k/record-151.webp",
+    "special": false
+  },
+  {
+    "id": "219-07",
+    "title": "219年・樊城，水淹七軍",
+    "cn": "219年・樊城，水淹七军",
+    "target": "game/assets/loading/history/219-07.webp",
+    "large": "game/assets/loading/history/4k/219-07.webp",
+    "special": false
+  },
+  {
+    "id": "record-154",
+    "title": "221年・劉備成都稱帝",
+    "cn": "221年・刘备成都称帝",
+    "target": "game/assets/loading/history/record-154.webp",
+    "large": "game/assets/loading/history/4k/record-154.webp",
+    "special": true
+  },
+  {
+    "id": "221-07",
+    "title": "221年7月 · 夷陵前夕",
+    "cn": "221年7月 · 夷陵前夕",
+    "target": "game/assets/loading/history/221-07.webp",
+    "large": "game/assets/loading/history/4k/221-07.webp",
+    "special": false
+  },
+  {
+    "id": "record-201",
+    "title": "222年・西域通使與長史府復置",
+    "cn": "222年・西域通使与长史府复置",
+    "target": "game/assets/loading/history/record-201.webp",
+    "large": "game/assets/loading/history/4k/record-201.webp",
+    "special": false
+  },
+  {
+    "id": "record-064",
+    "title": "223年・永安託孤，孔明受命",
+    "cn": "223年・永安托孤，孔明受命",
+    "target": "game/assets/loading/history/record-064.webp",
+    "large": "game/assets/loading/history/4k/record-064.webp",
+    "special": false,
+    "revision": "綸巾",
+    "attireOnly": true
+  },
+  {
+    "id": "record-155",
+    "title": "223年・諸葛亮輔政",
+    "cn": "223年・诸葛亮辅政",
+    "target": "game/assets/loading/history/record-155.webp",
+    "large": "game/assets/loading/history/4k/record-155.webp",
+    "special": false
+  },
+  {
+    "id": "225-07",
+    "title": "225年・諸葛亮南征",
+    "cn": "225年・诸葛亮南征",
+    "target": "game/assets/loading/history/225-07.webp",
+    "large": "game/assets/loading/history/4k/225-07.webp",
+    "special": false,
+    "revision": "綸巾"
+  },
+  {
+    "id": "record-197",
+    "title": "225年・南中傳說，孟獲被擒",
+    "cn": "225年・南中传说，孟获被擒",
+    "target": "game/assets/loading/history/record-197.webp",
+    "large": "game/assets/loading/history/4k/record-197.webp",
+    "special": false,
+    "revision": "綸巾",
+    "attireOnly": true
+  },
+  {
+    "id": "record-067",
+    "title": "225年・南中傳說，孟獲獲釋",
+    "cn": "225年・南中传说，孟获获释",
+    "target": "game/assets/loading/history/record-067.webp",
+    "large": "game/assets/loading/history/4k/record-067.webp",
+    "special": false,
+    "revision": "綸巾",
+    "attireOnly": true
+  },
+  {
+    "id": "227-02",
+    "title": "227年・諸葛亮上出師表",
+    "cn": "227年・诸葛亮上出师表",
+    "target": "game/assets/loading/history/227-02.webp",
+    "large": "game/assets/loading/history/4k/227-02.webp",
+    "special": false,
+    "revision": "綸巾"
+  },
+  {
+    "id": "eight-formations",
+    "title": "227年・漢中演兵，推演八陣圖",
+    "cn": "227年・汉中演兵，推演八阵图",
+    "target": "game/assets/loading/history/eight-formations.webp",
+    "large": "game/assets/loading/history/4k/eight-formations.webp",
+    "special": false,
+    "revision": "綸巾"
+  },
+  {
+    "id": "record-158",
+    "title": "228年・隴右響應",
+    "cn": "228年・陇右响应",
+    "target": "game/assets/loading/history/record-158.webp",
+    "large": "game/assets/loading/history/4k/record-158.webp",
+    "special": false,
+    "revision": "綸巾"
+  },
+  {
+    "id": "record-159",
+    "title": "228年・街亭失守",
+    "cn": "228年・街亭失守",
+    "target": "game/assets/loading/history/record-159.webp",
+    "large": "game/assets/loading/history/4k/record-159.webp",
+    "special": true
+  },
+  {
+    "id": "record-160",
+    "title": "228年・馬謖獲罪",
+    "cn": "228年・马谡获罪",
+    "target": "game/assets/loading/history/record-160.webp",
+    "large": "game/assets/loading/history/4k/record-160.webp",
+    "special": false,
+    "revision": "綸巾"
+  },
+  {
+    "id": "record-161",
+    "title": "229年・武都陰平之役",
+    "cn": "229年・武都阴平之役",
+    "target": "game/assets/loading/history/record-161.webp",
+    "large": "game/assets/loading/history/4k/record-161.webp",
+    "special": false
+  },
+  {
+    "id": "record-163",
+    "title": "229年・孫權武昌稱帝",
+    "cn": "229年・孙权武昌称帝",
+    "target": "game/assets/loading/history/record-163.webp",
+    "large": "game/assets/loading/history/4k/record-163.webp",
+    "special": true
+  },
+  {
+    "id": "record-162",
+    "title": "231年・再出祁山",
+    "cn": "231年・再出祁山",
+    "target": "game/assets/loading/history/record-162.webp",
+    "large": "game/assets/loading/history/4k/record-162.webp",
+    "special": true,
+    "revision": "綸巾"
+  },
+  {
+    "id": "wooden-ox",
+    "title": "231–234年・巧思，連弩與木牛流馬",
+    "cn": "231–234年・巧思，连弩与木牛流马",
+    "target": "game/assets/loading/history/wooden-ox.webp",
+    "large": "game/assets/loading/history/4k/wooden-ox.webp",
+    "special": false,
+    "revision": "綸巾"
+  },
+  {
+    "id": "record-074",
+    "title": "234年・五丈原屯田，軍民雜耕",
+    "cn": "234年・五丈原屯田，军民杂耕",
+    "target": "game/assets/loading/history/record-074.webp",
+    "large": "game/assets/loading/history/4k/record-074.webp",
+    "special": false,
+    "revision": "綸巾",
+    "attireOnly": true
+  },
+  {
+    "id": "234-02",
+    "title": "234年・秋風五丈原",
+    "cn": "234年・秋风五丈原",
+    "target": "game/assets/loading/history/234-02.webp",
+    "large": "game/assets/loading/history/4k/234-02.webp",
+    "special": false,
+    "revision": "綸巾"
+  },
+  {
+    "id": "record-164",
+    "title": "234年・諸葛亮病逝五丈原",
+    "cn": "234年・诸葛亮病逝五丈原",
+    "target": "game/assets/loading/history/record-164.webp",
+    "large": "game/assets/loading/history/4k/record-164.webp",
+    "special": false
+  },
+  {
+    "id": "record-165",
+    "title": "234年・魏延楊儀之爭",
+    "cn": "234年・魏延杨仪之争",
+    "target": "game/assets/loading/history/record-165.webp",
+    "large": "game/assets/loading/history/4k/record-165.webp",
+    "special": false
+  },
+  {
+    "id": "record-166",
+    "title": "235年・軻比能遇刺",
+    "cn": "235年・轲比能遇刺",
+    "target": "game/assets/loading/history/record-166.webp",
+    "large": "game/assets/loading/history/4k/record-166.webp",
+    "special": false
+  },
+  {
+    "id": "238-01",
+    "title": "238年・司馬懿進軍遼東",
+    "cn": "238年・司马懿进军辽东",
+    "target": "game/assets/loading/history/238-01.webp",
+    "large": "game/assets/loading/history/4k/238-01.webp",
+    "special": false
+  },
+  {
+    "id": "record-168",
+    "title": "238年・卑彌呼遣使",
+    "cn": "238年・卑弥呼遣使",
+    "target": "game/assets/loading/history/record-168.webp",
+    "large": "game/assets/loading/history/4k/record-168.webp",
+    "special": false
+  },
+  {
+    "id": "record-167",
+    "title": "238年・司馬懿圍襄平",
+    "cn": "238年・司马懿围襄平",
+    "target": "game/assets/loading/history/record-167.webp",
+    "large": "game/assets/loading/history/4k/record-167.webp",
+    "special": false
+  },
+  {
+    "id": "record-169",
+    "title": "240年・姜維出隴西",
+    "cn": "240年・姜维出陇西",
+    "target": "game/assets/loading/history/record-169.webp",
+    "large": "game/assets/loading/history/4k/record-169.webp",
+    "special": false,
+    "revision": "騎姿與兵器"
+  },
+  {
+    "id": "record-170",
+    "title": "247年・姜維出洮西",
+    "cn": "247年・姜维出洮西",
+    "target": "game/assets/loading/history/record-170.webp",
+    "large": "game/assets/loading/history/4k/record-170.webp",
+    "special": false
+  },
+  {
+    "id": "249-01",
+    "title": "249年・高平陵之變",
+    "cn": "249年・高平陵之变",
+    "target": "game/assets/loading/history/249-01.webp",
+    "large": "game/assets/loading/history/4k/249-01.webp",
+    "special": false,
+    "revision": "門閂遮擋"
+  },
+  {
+    "id": "record-172",
+    "title": "249年・司馬氏掌政",
+    "cn": "249年・司马氏掌政",
+    "target": "game/assets/loading/history/record-172.webp",
+    "large": "game/assets/loading/history/4k/record-172.webp",
+    "special": false
+  },
+  {
+    "id": "record-176",
+    "title": "249年・姜維築城麴山",
+    "cn": "249年・姜维筑城麹山",
+    "target": "game/assets/loading/history/record-176.webp",
+    "large": "game/assets/loading/history/4k/record-176.webp",
+    "special": false
+  },
+  {
+    "id": "record-177",
+    "title": "250年・姜維出西平",
+    "cn": "250年・姜维出西平",
+    "target": "game/assets/loading/history/record-177.webp",
+    "large": "game/assets/loading/history/4k/record-177.webp",
+    "special": false
+  },
+  {
+    "id": "record-173",
+    "title": "251年・淮南一叛，王凌之謀",
+    "cn": "251年・淮南一叛，王凌之谋",
+    "target": "game/assets/loading/history/record-173.webp",
+    "large": "game/assets/loading/history/4k/record-173.webp",
+    "special": false
+  },
+  {
+    "id": "record-178",
+    "title": "253年・姜維圍南安",
+    "cn": "253年・姜维围南安",
+    "target": "game/assets/loading/history/record-178.webp",
+    "large": "game/assets/loading/history/4k/record-178.webp",
+    "special": false
+  },
+  {
+    "id": "record-179",
+    "title": "254年・姜維進狄道",
+    "cn": "254年・姜维进狄道",
+    "target": "game/assets/loading/history/record-179.webp",
+    "large": "game/assets/loading/history/4k/record-179.webp",
+    "special": false
+  },
+  {
+    "id": "record-174",
+    "title": "255年・淮南二叛，毌丘儉文欽起兵",
+    "cn": "255年・淮南二叛，毌丘俭文钦起兵",
+    "target": "game/assets/loading/history/record-174.webp",
+    "large": "game/assets/loading/history/4k/record-174.webp",
+    "special": false
+  },
+  {
+    "id": "record-180",
+    "title": "255年・洮西大捷",
+    "cn": "255年・洮西大捷",
+    "target": "game/assets/loading/history/record-180.webp",
+    "large": "game/assets/loading/history/4k/record-180.webp",
+    "special": false,
+    "revision": "騎姿與兵器"
+  },
+  {
+    "id": "record-181",
+    "title": "256年・段谷之敗",
+    "cn": "256年・段谷之败",
+    "target": "game/assets/loading/history/record-181.webp",
+    "large": "game/assets/loading/history/4k/record-181.webp",
+    "special": false
+  },
+  {
+    "id": "record-175",
+    "title": "257年・淮南三叛，壽春之圍",
+    "cn": "257年・淮南三叛，寿春之围",
+    "target": "game/assets/loading/history/record-175.webp",
+    "large": "game/assets/loading/history/4k/record-175.webp",
+    "special": false
+  },
+  {
+    "id": "record-182",
+    "title": "257年・姜維出駱谷",
+    "cn": "257年・姜维出骆谷",
+    "target": "game/assets/loading/history/record-182.webp",
+    "large": "game/assets/loading/history/4k/record-182.webp",
+    "special": false
+  },
+  {
+    "id": "record-185",
+    "title": "263年・魏軍伐蜀",
+    "cn": "263年・魏军伐蜀",
+    "target": "game/assets/loading/history/record-185.webp",
+    "large": "game/assets/loading/history/4k/record-185.webp",
+    "special": false
+  },
+  {
+    "id": "263-05",
+    "title": "263年・鄧艾偷渡陰平",
+    "cn": "263年・邓艾偷渡阴平",
+    "target": "game/assets/loading/history/263-05.webp",
+    "large": "game/assets/loading/history/4k/263-05.webp",
+    "special": false
+  },
+  {
+    "id": "record-186",
+    "title": "263年・成都請降",
+    "cn": "263年・成都请降",
+    "target": "game/assets/loading/history/record-186.webp",
+    "large": "game/assets/loading/history/4k/record-186.webp",
+    "special": false
+  },
+  {
+    "id": "record-188",
+    "title": "265年・司馬炎受禪建晉",
+    "cn": "265年・司马炎受禅建晋",
+    "target": "game/assets/loading/history/record-188.webp",
+    "large": "game/assets/loading/history/4k/record-188.webp",
+    "special": false
+  },
+  {
+    "id": "279-11",
+    "title": "279年・晉軍伐吳",
+    "cn": "279年・晋军伐吴",
+    "target": "game/assets/loading/history/279-11.webp",
+    "large": "game/assets/loading/history/4k/279-11.webp",
+    "special": false
+  },
+  {
+    "id": "record-191",
+    "title": "279年・賈充節度諸軍",
+    "cn": "279年・贾充节度诸军",
+    "target": "game/assets/loading/history/record-191.webp",
+    "large": "game/assets/loading/history/4k/record-191.webp",
+    "special": false
+  },
+  {
+    "id": "record-193",
+    "title": "280年・王濬入建業",
+    "cn": "280年・王浚入建业",
+    "target": "game/assets/loading/history/record-193.webp",
+    "large": "game/assets/loading/history/4k/record-193.webp",
+    "special": false
+  },
+  {
+    "id": "197-07",
+    "title": "197年・假想・皇帝呂布",
+    "cn": "197年・假想・皇帝吕布",
+    "target": "game/assets/loading/history/197-07.webp",
+    "large": "game/assets/loading/history/4k/197-07.webp",
+    "special": false
+  },
+  {
+    "id": "201-05",
+    "title": "201年・假想・華北霸者・袁紹",
+    "cn": "201年・假想・华北霸者・袁绍",
+    "target": "game/assets/loading/history/201-05.webp",
+    "large": "game/assets/loading/history/4k/201-05.webp",
+    "special": false
+  },
+  {
+    "id": "209-06",
+    "title": "209年・假想・志在千里",
+    "cn": "209年・假想・志在千里",
+    "target": "game/assets/loading/history/209-06.webp",
+    "large": "game/assets/loading/history/4k/209-06.webp",
+    "special": false
+  },
+  {
+    "id": "210-11",
+    "title": "210年・假想・二分天下之計",
+    "cn": "210年・假想・二分天下之计",
+    "target": "game/assets/loading/history/210-11.webp",
+    "large": "game/assets/loading/history/4k/210-11.webp",
+    "special": false
+  },
+  {
+    "id": "212-06",
+    "title": "212年・假想・錦馬超展翅高飛",
+    "cn": "212年・假想・锦马超展翅高飞",
+    "target": "game/assets/loading/history/212-06.webp",
+    "large": "game/assets/loading/history/4k/212-06.webp",
+    "special": false
+  },
+  {
+    "id": "235-01",
+    "title": "235年・假想・越過秋風",
+    "cn": "235年・假想・越过秋风",
+    "target": "game/assets/loading/history/235-01.webp",
+    "large": "game/assets/loading/history/4k/235-01.webp",
+    "special": false,
+    "revision": "綸巾"
+  }
+]

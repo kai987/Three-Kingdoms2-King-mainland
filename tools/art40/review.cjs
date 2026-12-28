@@ -1,0 +1,60 @@
+'use strict';
+// Review exports only. Read the exact deployed WebPs, including fallback names.
+const sharp=require('sharp');
+const rows=require('./scope.json');
+const fs=require('node:fs');
+const {execFileSync}=require('node:child_process');
+const assert=require('node:assert/strict');
+const proof='docs/verification/art40/';
+async function sheet(name,tiles,w,h,columns,quality=92){
+  await sharp({create:{width:w*columns,height:h*Math.ceil(tiles.length/columns),channels:3,background:'#101917'}})
+    .composite(tiles.map((input,i)=>({input,left:i%columns*w,top:Math.floor(i/columns)*h})))
+    .jpeg({quality}).toFile(proof+name+'.jpg');
+}
+async function run(){
+  const crowns=await Promise.all([[20,1190,0],[154,800,60],[163,875,50],[188,1170,100]].map(([n,left,top])=>
+    sharp(rows.find(r=>r.id==='record-'+String(n).padStart(3,'0')).target)
+      .extract({left,top,width:360,height:250}).resize(720).png().toBuffer()));
+  await sheet('crowns',crowns,720,500,2,97);
+  const input=process.env.ART40_INPUT || 'build/art40/input';
+  const heroes=rows.filter(row=>row.hero).flatMap(({id,target})=>[
+    execFileSync('git',['show','b0fb8a1ee17540b07b8ee4eb98a9aea8e7c6cb81:'+target],{maxBuffer:8<<20}),
+    input+'/'+id+'.png',target
+  ]);
+  await sheet('heroes',await Promise.all(heroes.map(file=>sharp(file).resize(800,450).png().toBuffer())),806,456,3,96);
+  for(const [name,ids] of Object.entries({
+    halberds:['record-012','198-03'],
+    gestures:['249-01','red-fleet','234-02'],
+    lances:['211-07-tongguan','record-169']
+  })){
+    const pairs=ids.flatMap(id=>[input+'/'+id+'.png',rows.find(r=>r.id===id).target]);
+    const tiles=await Promise.all(pairs.map(file=>sharp(file).resize(894,503).png().toBuffer()));
+    await sheet(name,tiles,900,509,2,95);
+  }
+  const listing=[];
+  for(let i=0;i<rows.length;i+=16){
+    const group=rows.slice(i,i+16),name='covers-'+(1+i/16);
+    const tiles=await Promise.all(group.map(({target})=>sharp(target).resize(478,269).png().toBuffer()));
+    await sheet(name,tiles,480,271,4);
+    listing.push('## [第 '+(1+i/16)+' 組]('+name+'.jpg)','', '!['+group[0].title+' 等 '+group.length+' 幅]('+name+'.jpg)','',
+      '| 順序 | 封面 | 編號 |','|---:|---|---|',...group.map((r,j)=>
+        '| '+(i+j+1)+' | ['+r.title+'](../../../'+r.target+')'+(r.special?' ★':'')+' | ['+r.id+'](../../../'+r.large+') |'), '');
+  }
+  fs.writeFileSync(proof+'index.md',['# 寫實歷史油畫校閱','',
+    '每排由左至右，依次向下。點標題看遊戲標準版，點編號看放大輸出。★ 為本次指定的十五幅。','',...listing].join('\n'));
+  const read=name=>new Map(fs.readFileSync('docs/verification/'+name+'.csv','utf8').trim().split(/\r?\n/).slice(1)
+    .map(line=>line.split(',')).map(([file,...values])=>[file,values]));
+  const before=read('art31/before'),after=read('art40/after');
+  const keys=rows.map(r=>(r.fallback||r.target).slice('game/assets/loading/'.length));
+  assert.equal(after.size,before.size);
+  for(const [key,values] of before){
+    assert(after.has(key),key);
+    if(!keys.includes(key))assert.deepEqual(after.get(key).slice(-2),values.slice(-2),key);
+  }
+  for(const table of [before,after]){
+    const mean=i=>keys.reduce((sum,key)=>sum+Number(table.get(key)[i]),0)/keys.length;
+    console.log('mean edge',mean(2).toFixed(2),'chroma',mean(3).toFixed(2),'max MAE',Math.max(...keys.map(k=>+table.get(k)[7])));
+  }
+  console.log('reference edge and chroma',before.get('history/record-183.webp').slice(2,4));
+}
+run().catch(error=>{console.error(error);process.exitCode=1});

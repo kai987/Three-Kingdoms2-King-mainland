@@ -121,11 +121,33 @@
  [data-cover=river] .loading-cover-scenario{font-size:clamp(12px,1.35vw,20px)}
  [data-cover=river] .cover-painting{box-sizing:border-box;padding-block:max(0px,calc(50vh - 31.25vw));background:#041915}
  [data-cover=river] .history-slide[src$="/baima.webp"]{object-position:52% top}
- [data-cover=river] .history-slide[src*="/history/changban.webp"]{object-position:54% top}
+ [data-cover=river] .history-slide[src$="/changban.webp"]{object-position:54% top}
 }
 @media(max-aspect-ratio:1/1){
- [data-cover=river] .history-slide[src$="/baima.webp"]{object-position:90% top}
+ /* Keep the pursuing riders at left and the raised spear at right in frame. */
+ [data-cover=river] .history-slide:is([src$="/baima.webp"],[src$="/changban.webp"]){
+  --scene-height:min(56.25vw,34svh);
+  object-position:50% top;
+  mask-image:linear-gradient(black calc(var(--scene-top) + var(--scene-height)*.89),transparent calc(var(--scene-top) + var(--scene-height)))
+ }
 }
+/* Anchor the upper rim of the ceremonial crown even on ultra-wide screens. */
+[data-cover=river] .cover-painting[src$="/record-020.webp"]{object-position:82% 9%}
+[data-cover=river] .cover-painting[src$="/record-154.webp"]{object-position:58% 14%}
+[data-cover=river] .cover-painting[src$="/record-163.webp"]{object-position:62% 12%}
+[data-cover=river] .cover-painting[src$="/record-188.webp"]{object-position:80% 18%}
+/* The horizontal halberd sits low. The upright tips are near the upper edge. */
+[data-cover=river] .history-slide[src$="/record-012.webp"]{object-position:65% 60%}
+[data-cover=river] .history-slide:is([src$="/198-03.webp"],[src$="/record-169.webp"]){object-position:60% top}
+[data-cover=river] .history-slide[src$="/249-01.webp"]{object-position:47% 32%}
+[data-cover=river] .history-slide[src$="/211-07-tongguan.webp"]{object-position:59% 28%}
+[data-cover=river] .history-slide:is([src$="/234-02.webp"],[src$="/235-01.webp"]){object-position:52% 20%}
+[data-cover=river] .history-slide:is([src$="/longzhong.webp"],[src$="/227-02.webp"],
+ [src$="/225-07.webp"],[src$="/record-064.webp"],[src$="/207-09.webp"]){object-position:70% 22%}
+[data-cover=river] .history-slide:is([src$="/record-038.webp"],[src$="/record-067.webp"],
+ [src$="/record-158.webp"],[src$="/record-160.webp"],[src$="/record-162.webp"],
+ [src$="/record-137.webp"],[src$="/wooden-ox.webp"],[src$="/eight-formations.webp"]){object-position:60% 16%}
+[data-cover=river] .history-slide:is([src$="/record-074.webp"],[src$="/record-197.webp"]){object-position:96% 20%}
 .history-slide{animation:history-dissolve 1.5s linear both}
 [data-cover=river] .cover-painting[src$="/spring-town.webp"]{object-position:88% 30%}
 [data-cover=river] .cover-painting[src$="/changshe.webp"]{object-position:89% 45%}

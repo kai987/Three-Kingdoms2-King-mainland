@@ -229,17 +229,47 @@ dialog .command-dialogue{margin:16px 0}
   bottom:26%;mask-image:linear-gradient(#000 78%,transparent)
  }
 }
-/* Both delegations and the gift must remain visible above the dialogue. */
-@media(min-height:521px){
- #event-dialog [data-event-kind=historical_arc_xiyu]:not([data-scene-mode]){
+/* Keep the crown, polearm or hand gesture in view above the caption. */
+#event-dialog [data-event-kind]:not([data-scene-mode]){
+ & .event-scene[data-event-scene=historical-arc-xiyu]{object-position:63% 22%}
+ & .event-scene[data-event-scene=historical-arc-han]{object-position:58% 12%}
+ & .event-scene[data-event-scene=historical-arc-wu]{object-position:62% 10%}
+ & .event-scene[data-event-scene=historical-arc-jin]{object-position:83% 16%}
+ & .event-scene[data-event-scene=historical-arc-lubu]{object-position:65% 60%}
+ & .event-scene[data-event-scene=historical-arc-jlongxi]{object-position:60% top}
+ & .event-scene[data-event-scene=historical-gaopingling]{object-position:47% 32%}
+ & .event-scene[data-event-scene=historical-tongguan]{object-position:59% 28%}
+ & .event-scene[data-event-scene=longzhong-study]{object-position:77% 22%}
+ & .event-scene:is([data-event-scene=historical-arc-longzhong],[data-event-scene=historical-arc-baidi],
+  [data-event-scene=historical-memorial],[data-event-scene=historical-nanzhong]){object-position:66% 20%}
+}
+/* Give the wider paintings their own space above the dialogue. */
+#event-dialog :is([data-event-kind=historical_arc_xiyu],[data-event-kind=historical_arc_han],
+   [data-event-kind=historical_arc_lubu],[data-event-kind=historical_gaopingling],
+   [data-event-kind=historical_arc_jlongxi],[data-event-kind=historical_tongguan],
+   [data-event-kind=historical_longzhong],[data-event-kind=historical_arc_longzhong],
+   [data-event-kind=historical_arc_baidi],[data-event-kind=historical_memorial],[data-event-kind=historical_nanzhong],
+   [data-event-kind=historical_arc_wu],[data-event-kind=historical_arc_jin]):not([data-scene-mode]){
+ & .event-panorama{position:static;flex:1;mask-image:none;container:event-frame / size}
+ /* Long exchanges can leave a shallow strip for the painting. */
+ @container event-frame (aspect-ratio > 12/5){
+  & .event-scene[data-event-scene]{object-fit:contain;object-position:center}
+ }
+ @media(min-height:521px){
   & .event-art{height:min(72dvh,calc(33vw + 255px),765px);flex-direction:column;align-items:stretch}
-  & .event-panorama{position:static;flex:1;mask-image:none}
-  & .event-overlay{flex:none;max-height:65%;background:linear-gradient(#231c16,#151310)}
+  & .event-overlay{flex:none;max-height:52%;background:linear-gradient(#231c16,#151310)}
   @media(max-width:760px){
-   & .event-art{height:min(72dvh,calc(40vw + 450px))}
-   & .event-scene{object-position:80% center}
-   & .event-overlay{max-height:calc(100% - min(40vw,24dvh))}
+   & .event-art{height:auto;max-height:min(72dvh,calc(40vw + 450px))}
+   & .event-panorama{flex:0 0 min(75vw - 15px,34dvh)}
+   & .event-overlay{flex:0 1 auto;min-height:0;max-height:none}
   }
+ }
+ @media(max-height:520px){
+  & .event-art{align-items:stretch}
+  & .event-scene[data-event-scene]{object-fit:contain;object-position:center}
+  & .event-overlay{width:47%;max-height:100%;flex-direction:column;gap:8px}
+  & .event-people{max-width:100%}
+  & .event-copy{flex:none}
  }
 }
 @media(max-height:520px){

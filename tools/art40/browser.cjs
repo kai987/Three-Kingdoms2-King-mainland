@@ -1,0 +1,202 @@
+// Review the built files with the same event image element, CSS and asset lookup as the game.
+'use strict';
+const {chromium}=require('../browser-tests/node_modules/playwright');
+const {pathToFileURL}=require('node:url');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const rows=require('./scope.json');
+const {sceneAsset,sceneForEvent}=require('../../game/events.js');
+const out='docs/verification/art40/';
+const build='build/art40/site/';
+const testGallery=async(page,url)=>{
+  await page.goto(url);
+  assert.equal(await page.locator('main article').count(),102);
+  await page.locator('#heroes').click();
+  assert.equal(await page.locator('main article:visible img').count(),6);
+  await page.locator('main article:visible button').first().click();
+  for(const dir of ['before','draft','now']){
+    assert.equal(await page.locator('dialog img').getAttribute('src'),dir+'/baima.webp');
+    await page.locator('#toggle').click();
+  }
+  await page.locator('#close').click();
+  await page.locator('#reported').click();
+  assert.equal(await page.locator('main article:visible').count(),7);
+  assert.equal(await page.locator('main article:visible img[src^="draft/"]').count(),7);
+  await page.locator('#fixes').click();
+  assert.equal(await page.locator('main article:visible').count(),25);
+  assert.equal(await page.locator('main article:visible img[src^="draft/"]').count(),19);
+  await page.locator('#special').click();
+  assert.equal(await page.locator('main article:visible').count(),15);
+  await page.locator('select').selectOption('compare');
+  assert.equal(await page.locator('main article:visible img').count(),30);
+  for(const query of ['刘备成都','劉備成都','record-154']){
+    await page.locator('input').fill(query);
+    assert.equal(await page.locator('main article:visible').count(),1);
+  }
+  await page.locator('main article:visible button').first().click();
+  const art=page.locator('dialog img');
+  assert.equal(await art.getAttribute('src'),'before/record-154.webp');
+  await page.locator('#toggle').click();
+  assert.equal(await art.getAttribute('src'),'now/record-154.webp');
+  await art.evaluate(el=>el.decode());
+  await page.locator('#close').click();
+  await page.locator('input').fill('');
+  await page.locator('#all').click();
+  await page.locator('main article button').first().click();
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await art.getAttribute('src'),'before/'+rows.at(-1).id+'.webp');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Escape');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+};
+async function run(){
+  const browser=await chromium.launch();
+  try{
+    const page=await browser.newPage({reducedMotion:'reduce'});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(String(e)));
+    const file=pathToFileURL('build/art31/local/covers40/index.html').href;
+    await testGallery(page,file);
+    const width=390;
+    await page.setViewportSize({width,height:844});
+    await testGallery(page,process.argv[2]||file);
+    console.log('Gallery filters, search, comparison, fullscreen dialog and keyboard passed at 1280 and 390');
+    const sizes=await page.evaluate(async ({items,base})=>{
+      const sizes=[];
+      for(const {id} of items)for(const dir of ['before','now','4k']){
+        const img=new Image();
+        img.src=new URL(dir+'/'+id+'.webp',base);
+        await img.decode();
+        sizes.push([img.naturalWidth,img.naturalHeight]);
+      }
+      return sizes;
+    },{items:rows,base:page.url()});
+    for(const [i,[w,h]] of sizes.entries()){
+      if(i%3===2)assert.deepEqual([w,h],[3840,2160]);
+      if(i%3===1)assert.deepEqual([w,h],[1672,941]);
+    }
+    await page.evaluate(async items=>{
+      for(const {id} of items){
+        const img=new Image();
+        img.src='draft/'+id+'.webp';
+        await img.decode();
+        if(img.naturalWidth<1671)throw new Error(id);
+      }
+    },rows.filter(r=>r.hero||(r.revision&&!r.attireOnly)));
+    console.log(sizes.length+21,'gallery images decoded');
+    const paths=rows.flatMap(r=>[r.target,r.large,r.fallback].filter(Boolean)).concat('game/assets/court/red-cliffs.webp');
+    for(const path of paths){
+      const dest=build+path.slice(5);
+      assert(fs.readFileSync(path).equals(fs.readFileSync(dest)),dest);
+    }
+    console.log(paths.length,'Web build files byte-identical');
+    const html='build/art40/frames.html';
+    // Visible features in standard-image coordinates.
+    const events=[
+      ['arc_han','record-154',[850,115,1019,255]],
+      ['arc_wu','record-163',[940,95,1108,228]],
+      ['arc_jin','record-188',[1220,150,1422,315]],
+      ['arc_xiyu','record-201',[660,375,1290,645]],
+      ['arc_lubu','record-012',[690,208,1450,814]],
+      ['arc_jlongxi','record-169',[640,15,922,430]],
+      ['gaopingling','249-01',[380,220,1290,656]],
+      ['tongguan','211-07-tongguan',[420,235,1440,480]],
+      ['longzhong','207-09',[795,154,1486,563]],
+      ['arc_longzhong','longzhong',[700,106,1485,585]],
+      ['arc_baidi','record-064',[405,166,1285,644]],
+      ['memorial','227-02',[530,100,1470,572]],
+      ['nanzhong','225-07',[632,110,1220,628]]
+    ];
+    const report=[];
+    for(const [suffix,id,box] of events){
+      const kind='historical_'+suffix,scene=sceneForEvent({kind}),src=sceneAsset(scene);
+      assert.equal(src,'/assets/loading/history/'+id+'.webp');
+      const title=rows.find(r=>r.id===id).title;
+      fs.writeFileSync(html,`<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0}</style>
+        <link rel="stylesheet" href="site/events.css"><dialog id="event-dialog" open>
+        <div data-event-root data-event-kind="${kind}">
+        <header class="event-heading"><h2>${title}</h2></header>
+        <div class="event-art event-art-scene"><div class="event-panorama"><img class="event-scene" data-event-scene="${scene}" src="site${src}"></div>
+        <div class="event-overlay"><div class="event-copy"><div class="event-description"><p class="event-facts">${title}</p></div></div></div>
+        </div><footer class="event-footer"><button>看全圖</button></footer></div></dialog>`);
+      await page.goto(pathToFileURL(html).href);
+      await page.locator('.event-scene').evaluate(img=>img.decode());
+      for(const [width,height] of [[1440,900],[1024,768],[390,844],[844,390]]){
+        await page.setViewportSize({width,height});
+        const frame=await page.locator('.event-scene').evaluate(img=>{
+          const [x,y]=getComputedStyle(img).objectPosition.split(' ').map(z=>parseFloat(z)/100);
+          const rect=img.getBoundingClientRect();
+          if(getComputedStyle(img).objectFit==='contain'){
+            const caption=document.querySelector('.event-overlay').getBoundingClientRect();
+            if(!rect.height||rect.width<160||(caption.left<rect.right-1&&caption.top<rect.bottom-1))throw Error('Obscured event painting');
+            return [0,0,img.naturalWidth,img.naturalHeight];
+          }
+          const s=Math.max(img.width/img.naturalWidth,img.height/img.naturalHeight);
+          const w=img.width/s,h=img.height/s;
+          const left=(img.naturalWidth-w)*x,top=(img.naturalHeight-h)*y;
+          const overlay=document.querySelector('.event-overlay').getBoundingClientRect().top;
+          const unobscured=Math.min(h,(overlay-img.getBoundingClientRect().top)/s);
+          return [left,top,left+w,top+unobscured].map(Math.round);
+        });
+        const [l,t,r,b]=frame;
+        report.push([scene,width,height,...frame].join(','));
+        assert(l<=box[0] && t<=box[1] && r>=box[2] && b>=box[3],scene+' '+width+' '+frame);
+        if(width===390||width===1440)await page.locator('.event-panorama').screenshot({path:out+suffix.replace(/^arc_/,'')+'-'+width+'.jpg',quality:93});
+      }
+      await page.locator('.event-facts').evaluate(p=>{
+        p.classList.add('dialogue-exchange');
+        p.textContent=p.textContent.repeat(100);
+      });
+      for(const [width,height] of [[390,844],[844,390],[1440,900],[720,600]]){
+        await page.setViewportSize({width,height});
+        const fits=await page.locator('.event-overlay').evaluate(el=>{
+          const caption=el.getBoundingClientRect();
+          const art=document.querySelector('.event-scene');
+          const frame=art.getBoundingClientRect();
+          const footer=document.querySelector('.event-footer').getBoundingClientRect();
+          el.scrollTop=el.scrollHeight;
+          return frame.height>90 && (frame.width<=2.4*frame.height || getComputedStyle(art).objectFit==='contain') &&
+            el.scrollTop>0 && caption.bottom<=footer.top+1 && footer.bottom<=innerHeight;
+        });
+        assert(fits,'long event text '+scene+' '+width);
+      }
+    }
+    fs.writeFileSync(out+'frames.csv','scene,width,height,left,top,right,visible_bottom\n'+report.join('\n')+'\n');
+    const slides=[];
+    for(const [id,box] of [
+      ['baima',[580,8,1630,616]],['changban',[364,26,1648,615]],
+      ['record-020',[1287,50,1468,210]],...events.filter(e=>e[0]!=='arc_xiyu').map(e=>e.slice(1)),
+      ['198-03',[745,25,1120,472]],['234-02',[560,90,895,550]],['235-01',[685,85,999,408]],
+      ['red-fleet',[860,195,1380,445]]
+    ]){
+      const item=rows.find(r=>r.id===id);
+      for(const src of [item.target,item.large]){
+        fs.writeFileSync(html,`<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="site/loading-cover.css">
+          <div id="game-loading-cover" data-motion="still" data-cover="river"><img class="cover-painting history-slide" src="site/${src.slice(5)}"></div>`);
+        await page.goto(pathToFileURL(html).href);
+        const image=page.locator('.cover-painting');
+        await image.evaluate(img=>img.decode());
+        for(const [width,height] of [[390,844],[1280,720],[2560,1080],[3440,1440]]){
+          await page.setViewportSize({width,height});
+          const [l,t,r,b]=await image.evaluate(img=>{
+            const style=getComputedStyle(img);
+            const [x,y]=style.objectPosition.split(' ').map(z=>parseFloat(z)/100);
+            const w=img.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+            const h=img.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+            const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+            const cropW=1672*w/(scale*img.naturalWidth),cropH=941*h/(scale*img.naturalHeight);
+            const left=(1672-cropW)*x,top=(941-cropH)*y;
+            return [left,top,left+cropW,top+cropH].map(Math.round);
+          });
+          assert(l<=box[0] && t<=box[1] && r>=box[2] && b>=box[3],src+' '+[width,l,t,r,b]);
+          slides.push([src,width,height,l,t,r,b].join(','));
+        }
+      }
+    }
+    fs.writeFileSync(out+'slides.csv','file,width,height,left,top,right,bottom\n'+slides.join('\n')+'\n');
+    console.log(slides.length,'feature crops checked in carousel');
+    assert.deepEqual(errors,[]);
+    console.log(browser.version(),report.length,'event frames and',events.length*4,'long exchanges inspected');
+  }finally{await browser.close()}
+}
+run().catch(err=>{console.error(err);process.exitCode=1});
