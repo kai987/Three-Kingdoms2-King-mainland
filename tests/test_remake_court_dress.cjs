@@ -12,6 +12,10 @@ for(const [hash,[path,k,x,y,sheet,index,left,top,side,out,material]] of Object.e
  assert.equal(bytes.readUInt16LE(26)&16383,out);
  assert.equal(bytes.readUInt16LE(28)&16383,out);
  assert.ok(Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x)<=25&&y>-10&&y<=16,k);
+ if(path.startsWith('court/people/bust/clerk-')||path.startsWith('frontier/bust/local-')){
+  assert.equal(out,274,path);
+  assert.ok(Number.isInteger(side)&&side>=out,'Undersized portrait source: '+path);
+ }
  if(material)assert.equal(material,path.includes('0503')?'coral':'jade');
  digest.set('/assets/'+path,out);
 }

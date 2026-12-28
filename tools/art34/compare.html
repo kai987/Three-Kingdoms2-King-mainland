@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文吏胸像 · 新舊對照</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1220px;padding:22px 16px;color:#ffe8bc;background:#0b211f;font:17px/1.55 serif}
+header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:26px;letter-spacing:.14em;margin:0 auto 0 0}
+a{color:#f2d190}nav{border-block:1px solid #806e49;margin:14px 0;padding:12px 0}
+select,button{border:1px solid #9e875a;font:inherit;color:inherit;border-radius:3px;background:#143732;cursor:pointer;padding:5px 10px}
+select:focus,button:focus,button:hover{background:#295d50}#size{margin-left:auto}
+main{display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--w)),1fr))}
+article{min-width:0;background:#112d29;padding:10px 8px 12px;text-align:center;border-top:1px solid #655b41}
+section{flex-wrap:nowrap;justify-content:center;align-items:start}figure{min-width:0;margin:0}
+img{display:block;margin:6px auto;width:100%;max-width:var(--s);aspect-ratio:1;outline:1px solid #806e49}
+small,figcaption,output{display:block;color:#b9c9b9;font:13px/1.55 system-ui,sans-serif}
+article>small{margin-bottom:8px}output{margin-bottom:12px}label{white-space:nowrap}
+@media(max-width:600px){body{padding:12px}h1{font-size:21px}nav{gap:6px}#size{margin-left:0}button,select{padding:4px 6px}small,figcaption{font-size:12px}}
+</style>
+<header><h1>文吏胸像 · 新舊對照</h1><a href="gallery.html">全部人物</a></header>
+<nav><select aria-label="組別" id="group"></select>
+<button id="prev">上一組</button><button id="next">下一組</button>
+<select id="size" aria-label="對照尺寸">
+<option value="274">原尺寸 274</option><option value="160">詳情 160</option><option value="40">名冊 40</option></select>
+<label><input id="direction" type="checkbox" checked>顯示角度</label></nav>
+<output aria-live="polite"></output><main></main>
+<script>
+const data=/* PAIRS */{}
+const $=id=>document.getElementById(id), menu=$('group'), size=$('size'), direction=$('direction')
+for(const [key,[name,pairs]] of Object.entries(data)) menu.add(new Option(name+' · '+pairs.length,key))
+if(Object.hasOwn(data,location.hash.slice(1)))menu.value=location.hash.slice(1)
+function draw(){
+ const [name,pairs]=data[menu.value],main=document.querySelector('main')
+ document.querySelector('output').textContent='共 1,139 人　·　'+name+'　·　'+pairs.length+' 人　·　左為舊版，右為重繪。角度依次為水平、俯仰。'
+ main.style.setProperty('--w',Math.max(210,2*Number(size.value)+26)+'px')
+ main.style.setProperty('--s',size.value+'px')
+ main.replaceChildren()
+ for(const [title,file,person,n,ox,oy,x,y,key] of pairs){
+  const card=document.createElement('article'), note=document.createElement('small'), line=document.createElement('section')
+  card.textContent=title
+  note.textContent=person+' · '+key
+  card.append(note,line)
+  for(const [label,url,a,b] of [['舊稿 '+n,'before/'+person+'.webp',ox,oy],['重繪 274','assets/'+file,x,y]]){
+   const f=document.createElement('figure'),img=new Image(),cap=document.createElement('figcaption')
+   img.src=url
+   img.alt=title+' '+label
+   cap.textContent=label
+   if(direction.checked){
+    const info=document.createElement('small')
+    info.textContent=a+'° / '+b+'°'
+    cap.append(info)
+   }
+   f.append(img,cap)
+   line.append(f)
+  }
+  main.append(card)
+ }
+}
+menu.onchange=()=>{location.hash=menu.value;draw()}
+size.onchange=direction.onchange=draw
+for(const [id,d] of [['prev',-1],['next',1]]) $(id).onclick=()=>{
+ menu.selectedIndex=(menu.selectedIndex+d+menu.length)%menu.length
+ menu.onchange()
+}
+window.onhashchange=()=>{
+ const hash=location.hash.slice(1)
+ if(menu.value!==hash&&Object.hasOwn(data,hash)){menu.value=hash;draw()}
+}
+draw()
+</script></html>
