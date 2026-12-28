@@ -1,0 +1,10 @@
+{
+  "id": "record-179",
+  "prompt": "Create ONE full bleed 16:9 landscape historical painting 1672x941 or higher for a Three Kingdoms game's title carousel. Image 1 (Zhuge Ke before Xincheng, a commander by the siege engine) is the STYLE MASTER ONLY. Paint image 2, the TARGET, in the same hand, paint handling, realism, surface and atmospheric depth as image 1. Do not import any subjects, objects, or lighting conditions from image 1. This must be a true repaint. Believable lifelike human faces, nuanced realistic anatomy, muted earth pigment oil on panel, softly modelled cheeks and weathered hands, crisp focal details painted with varied edges, fine brushwork simplifying into large quiet painterly shapes in the distance. Natural restrained colors, worn silk, tarnished bronze and matte lacquer, hazy recessive distant scenery. Reduce decorative sharpness and contrast markedly. No bright edge strokes, comic linework, black outlining, HDR, orange-teal grading, gilded rim lights, neon colors, oversharpening, lens effects or texture overlay. As in target keep left quarter dark, subtle natural ink-green shadows for menu. No text, insignia lettering, logos, typography or interface. Lock the exact target staging, canvas crop, scale, perspective, key characters, likenesses, period clothing, armor, hats, weapons, horses, hand gestures, accessories, setting, background structures, flags, terrain, season and time of day. Copy only the target's composition and subject matter honestly. No new elements. AD 254. Jiang Wei entering Didao. Preserve the mounted, short-bearded, green-robed general, moving horse, surrendering officials holding up the city seal, blue standards, stone city gate, mountain, autumn maples. Let the bright sharp leaves and highlights recede into an earthy natural late-autumn palette. Paint the man and horse with the weight of reality.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "game/assets/loading/history/record-179.webp"
+  ],
+  "name": "record-179",
+  "file": "exec-376dc00f-0946-4149-9ded-70d9271645a7.png"
+}

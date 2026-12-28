@@ -1,0 +1,10 @@
+{
+  "id": "record-173",
+  "prompt": "Create ONE full bleed 16:9 landscape historical painting 1672x941 or higher for a Three Kingdoms game's title carousel. Image 1 (Zhuge Ke before Xincheng, a commander by the siege engine) is the STYLE MASTER ONLY. Paint image 2, the TARGET, in the same hand, paint handling, realism, surface and atmospheric depth as image 1. Do not import any subjects, objects, or lighting conditions from image 1. This must be a true repaint. Believable lifelike human faces, nuanced realistic anatomy, muted earth pigment oil on panel, softly modelled cheeks and weathered hands, crisp focal details painted with varied edges, fine brushwork simplifying into large quiet painterly shapes in the distance. Natural restrained colors, worn silk, tarnished bronze and matte lacquer, hazy recessive distant scenery. Reduce decorative sharpness and contrast markedly. No bright edge strokes, comic linework, black outlining, HDR, orange-teal grading, gilded rim lights, neon colors, oversharpening, lens effects or texture overlay. As in target keep left quarter dark, subtle natural ink-green shadows for menu. No text, insignia lettering, logos, typography or interface. The plot of Wang Ling AD 251. Keep the old man and messenger, moonlit gate, sealed letter, pose and exact framing. Correct only the anachronistic right hand glass kerosene lamp: in the exact same spot show a little Eastern Han bronze dish oil lamp with a short wick in a shallow open saucer, naked small flame, no glass, no chimney.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "game/assets/loading/history/record-173.webp"
+  ],
+  "name": "record-173",
+  "file": "exec-ff0ba378-1bf6-40b6-8345-f7c717af0095.png"
+}

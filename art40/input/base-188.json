@@ -1,0 +1,10 @@
+{
+  "id": "record-188",
+  "prompt": "Make a precise edit to the SECOND image, a full 1672x941 wide 16:9 hand painted oil history scene. The FIRST image is a brushwork and atmospheric depth reference only. KEEP image 2 intact, all faces, costumes, people, poses, perspective, foreground, background, palace, crop and natural light. Only change the headgear of the emperor. This painting is a separated LAYER for second pass wardrobe fitting. REMOVE ALL HANGING BEADS FROM THE BOARD. Leave the very same small flat rectangular tilted dark lacquered narrow board with straight unadorned edges, still aligned front-to-back with the head, supported on top of his hair by a small black band. A completely bare board with nothing hanging down at all, as if just before fitting the tassels. The two short ends must clearly show in perspective, as well as a long empty side. Paint back the background where the beads were. Zero chains, no strings or drops or dangling parts whatsoever, the eyes, forehead, hairline and temples perfectly clear and visible. Preserve realistic, clear faces with lifelike skin, calm earth colors and restrained directional light, like image 1. No letters or overlay.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/record-188.png"
+  ],
+  "name": "base-188",
+  "file": "exec-69de74cb-7b08-48f7-928c-36bb5e681a6e.png"
+}

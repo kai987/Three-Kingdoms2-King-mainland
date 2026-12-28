@@ -1,0 +1,10 @@
+{
+  "id": "record-155",
+  "prompt": "Make a precise edit to the SECOND image, a full 1672x941 wide 16:9 hand painted oil history scene. The FIRST image is a brushwork and atmospheric depth reference only. KEEP image 2 intact, all faces, costumes, people, poses, perspective, foreground, background, palace, crop and natural light. Change the young ruler Liu Shan on the RIGHT only. This is a quiet study session, he wears an elegant high rounded closely fitting black silk formal Han court hat tongtianguan with narrow dull gold ornament, no flat board, no beads whatsoever, similar in style to the scholar's hat but smaller. Preserve realistic, clear faces with lifelike skin, calm earth colors and restrained directional light, like image 1. No letters or overlay.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/record-155.png"
+  ],
+  "name": "base-155",
+  "file": "exec-be6dae50-78d2-4715-b985-0ece6af41061.png"
+}

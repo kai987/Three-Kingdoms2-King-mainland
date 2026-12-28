@@ -1,0 +1,10 @@
+{
+  "id": "record-030",
+  "prompt": "Create ONE full bleed 16:9 landscape historical painting 1672x941 or higher for a Three Kingdoms game's title carousel. Image 1 (Zhuge Ke before Xincheng, a commander by the siege engine) is the STYLE MASTER ONLY. Paint image 2, the TARGET, in the same hand, paint handling, realism, surface and atmospheric depth as image 1. Do not import any subjects, objects, or lighting conditions from image 1. This must be a true repaint. Believable lifelike human faces, nuanced realistic anatomy, muted earth pigment oil on panel, softly modelled cheeks and weathered hands, crisp focal details painted with varied edges, fine brushwork simplifying into large quiet painterly shapes in the distance. Natural restrained colors, worn silk, tarnished bronze and matte lacquer, hazy recessive distant scenery. Reduce decorative sharpness and contrast markedly. No bright edge strokes, comic linework, black outlining, HDR, orange-teal grading, gilded rim lights, neon colors, oversharpening, lens effects or texture overlay. As in target keep left quarter dark, subtle natural ink-green shadows for menu. No text, insignia lettering, logos, typography or interface. AD 204 Cao Cao diverts the river around the besieged city of Ye in the pouring rain. An important correction to image 2: remove Cao Cao's metal helmet entirely from the large bearded lord on the right. He wears a simple, close-fitting black silk Han scholar's head wrap (jiezé) around his topknot, soft cloth, no metal or armor on his head, no tall hat, no plumes. Preserve his severe gaze and short beard and long dark robe with red lining against the rain and his supporting staff, the workers digging a breach and raw power of the rushing waves against the earthen dike, city walls in the distance.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "game/assets/loading/history/record-030.webp"
+  ],
+  "name": "record-030",
+  "file": "exec-df28cbed-db47-4da6-9290-4e9d039c4c50.png"
+}
