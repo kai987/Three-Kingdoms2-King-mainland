@@ -2,6 +2,7 @@
 // Review exports only. Read the exact deployed WebPs, including fallback names.
 const sharp=require('sharp');
 const rows=require('./scope.json');
+const {boards,rim}=require('./regalia.cjs');
 const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
@@ -12,10 +13,29 @@ async function sheet(name,tiles,w,h,columns,quality=92){
     .jpeg({quality}).toFile(proof+name+'.jpg');
 }
 async function run(){
-  const crowns=await Promise.all([[20,1190,0],[154,800,60],[163,875,50],[188,1170,100]].map(([n,left,top])=>
-    sharp(rows.find(r=>r.id==='record-'+String(n).padStart(3,'0')).target)
-      .extract({left,top,width:360,height:250}).resize(720).png().toBuffer()));
-  await sheet('crowns',crowns,720,500,2,97);
+  const metadata=['id,centre_x,centre_y,front_x,front_y,rear_x,rear_y,material,front_strings,rear_strings'];
+  const crowns=[];
+  for(const [id,b] of Object.entries(boards)){
+    const [left,top,w]=b.crop;
+    const point=([x,y])=>[left+x*w/512,top+y*w/512];
+    const centres=[1,-1].map(side=>{
+      const [p,q]=rim(b,side);
+      return point(p.map((v,k)=>(v+q[k])/2));
+    });
+    metadata.push([id,...point(b.c),...centres.flat(),b.coral?'coral':'jade',12,12].join(','));
+    crowns.push(await sharp(rows.find(r=>r.id===id).target)
+      .extract({left,top,width:w,height:w}).resize(424).png().toBuffer());
+  }
+  fs.writeFileSync(proof+'crowns.csv',metadata.join('\n')+'\n');
+  await sheet('crowns',crowns,426,426,4,97);
+  const weapons=[];
+  for(const [id,left,top] of [['changban',1222,0],['record-134',1222,124]]){
+    const file=rows.find(r=>r.id===id).target;
+    const last=execFileSync('git',['show','e7edbcbd575963f892439928db1039410f2ed74b:'+file]);
+    for(const f of [last,file])weapons.push(await sharp(f).extract({left,top,width:450,height:410})
+      .resize(720).png().toBuffer());
+  }
+  await sheet('weapons',weapons,724,660,2,97);
   const input=process.env.ART40_INPUT || 'build/art40/input';
   const heroes=rows.filter(row=>row.hero).flatMap(({id,target})=>[
     execFileSync('git',['show','b0fb8a1ee17540b07b8ee4eb98a9aea8e7c6cb81:'+target],{maxBuffer:8<<20}),

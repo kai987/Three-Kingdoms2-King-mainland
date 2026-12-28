@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
 const sharp=require('sharp');
 const rows=require('./scope.json');
+const {boards}=require('./regalia.cjs');
 const base='b0fb8a1ee17540b07b8ee4eb98a9aea8e7c6cb81';
 const out='build/art31/local/covers40/';
 const source=process.env.ART40_INPUT || 'build/art40/input';
@@ -16,7 +17,7 @@ async function build(){
     fs.copyFileSync(large,out+'4k/'+key);
     const draft=Boolean(hero || (revision && !attireOnly));
     if(draft)await sharp(path.join(source,id+'.png')).webp({quality:94,effort:3,smartSubsample:true}).toFile(out+'draft/'+key);
-    data.push({id,title,cn,special,revision,draft,hero});
+    data.push({id,title,cn,special,revision,draft,hero,crown:Object.hasOwn(boards,id)});
   }
   fs.copyFileSync('game/assets/loading/history/record-183.webp',out+'master.webp');
   const template=fs.readFileSync('tools/art40/gallery.html','utf8');

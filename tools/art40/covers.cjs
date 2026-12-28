@@ -6,7 +6,8 @@ const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const sharp = require('sharp');
 const rows = require('./scope.json');
-const {assemble,boards} = require('./regalia.cjs');
+const {assemble,boards,verifySheets} = require('./regalia.cjs');
+const {assembleSpear,assembleSnake} = require('./changban.cjs');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const root = 'game/assets/loading/';
 const proof = 'docs/verification/art40/';
@@ -41,14 +42,14 @@ function verifyScope() {
   assert.deepEqual(rows.filter(r=>r.hero).map(r=>r.id),['baima','changban']);
   const keys = new Set(rows.map(r=>r.id));
   assert.equal(rows.length,keys.size);
-  assert.deepEqual(keys,new Set([...batch,...extra,...additional,...requested,...attire]));
+  assert.deepEqual(keys,new Set([...batch,...extra,...additional,...requested,...attire,...Object.keys(boards)]));
   assert.deepEqual(new Set(rows.filter(r=>r.special).map(r=>r.id)),new Set(requested));
   for(const r of rows) {
-    const file = (['red-fleet','river-dusk'].includes(r.id)?'':'history/')+r.id+'.webp';
+    const file = (['red-fleet','river-dusk','spring-town'].includes(r.id)?'':'history/')+r.id+'.webp';
     assert(baseline.has(file),file);
-    assert.equal(r.target,root+(['red-fleet','river-dusk'].includes(r.id)?'refined/':'')+file);
+    assert.equal(r.target,root+(['red-fleet','river-dusk','spring-town'].includes(r.id)?'refined/':'')+file);
     assert.equal(r.large,root+file.replace(r.id+'.webp','4k/'+r.id+'.webp'));
-    assert.equal(r.fallback,['red-fleet','river-dusk'].includes(r.id)?root+file:undefined);
+    assert.equal(r.fallback,['red-fleet','river-dusk','spring-town'].includes(r.id)?root+file:undefined);
   }
   for(const [file,hashes] of baseline) {
     const key = path.basename(file,'.webp');
@@ -72,21 +73,27 @@ async function pack() {
     prompts.push({key,inputs:paths,sha256:fileHash(png),prompt});
     return png;
   }
-  if(sourceCheck)load('ornament');
+  if(sourceCheck){
+    load('ornament');
+    for(const key of ['support-0','support-1','support-emperor'])load(key);
+    await verifySheets(source);
+  }
   const old = fs.existsSync(proof+'files.tsv') ? fs.readFileSync(proof+'files.tsv','utf8').trimEnd().split('\n') : [];
   const previous = new Map(old.slice(1).map(s=>[s.split('\t')[0],s.split('\t')]));
   for(const [i,r] of rows.entries()) {
     const images=variants(r);
     let info,input;
     if (sourceCheck) {
-      if(!r.attireOnly)input=load(r.id);
-      if(r.revision)input=load(r.revisionKey || 'fix-'+r.id);
+      if(!r.attireOnly && !r.regaliaOnly)input=load(r.id);
+      if(r.revision)input=load('fix-'+r.id);
       if(r.hero)input=load('hero-'+r.id);
+      // Retain the earlier drafts and the local repair in the provenance.
+      if(r.revisionKey)input=load(r.revisionKey);
+      if(r.id==='changban')input=await assembleSpear(source);
+      if(r.id==='record-134')input=await assembleSnake(source);
       const n=Number(r.id.slice('record-'.length));
-      if (r.id.startsWith('record-') && (n===155 || boards[n])) {
-        input=load('base-'+n);
-        if(boards[n]) input=await assemble(source,n);
-      }
+      if (n===155 || (boards[r.id] && !r.regaliaOnly)) input=load('base-'+n);
+      if (boards[r.id]) input=await assemble(source,r.id);
       const inputHash=Buffer.isBuffer(input)?digest(input):fileHash(input);
       const {width,height,format}=await sharp(input).metadata();
       assert(format==='png' && width>=1671 && width<=1673 && height===941,r.id+' '+width+'x'+height);

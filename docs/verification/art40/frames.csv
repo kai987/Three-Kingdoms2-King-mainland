@@ -1,4 +1,16 @@
 scene,width,height,left,top,right,visible_bottom
+historical-arc-zhoumu,1440,900,0,48,1672,750
+historical-arc-zhoumu,1024,768,0,18,1672,868
+historical-arc-zhoumu,390,844,336,0,1588,939
+historical-arc-zhoumu,844,390,0,0,1672,941
+historical-arc-wei,1440,900,0,38,1672,740
+historical-arc-wei,1024,768,0,15,1672,864
+historical-arc-wei,390,844,218,0,1471,939
+historical-arc-wei,844,390,0,0,1672,941
+historical-arc-ganlu,1440,900,0,24,1672,726
+historical-arc-ganlu,1024,768,0,9,1672,859
+historical-arc-ganlu,390,844,399,0,1651,939
+historical-arc-ganlu,844,390,0,0,1672,941
 historical-arc-han,1440,900,0,29,1672,731
 historical-arc-han,1024,768,0,11,1672,861
 historical-arc-han,390,844,243,0,1496,939

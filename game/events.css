@@ -232,6 +232,9 @@ dialog .command-dialogue{margin:16px 0}
 /* Keep the crown, polearm or hand gesture in view above the caption. */
 #event-dialog [data-event-kind]:not([data-scene-mode]){
  & .event-scene[data-event-scene=historical-arc-xiyu]{object-position:63% 22%}
+ & .event-scene[data-event-scene=historical-arc-zhoumu]{object-position:80% 20%}
+ & .event-scene[data-event-scene=historical-arc-wei]{object-position:52% 16%}
+ & .event-scene[data-event-scene=historical-arc-ganlu]{object-position:95% 10%}
  & .event-scene[data-event-scene=historical-arc-han]{object-position:58% 12%}
  & .event-scene[data-event-scene=historical-arc-wu]{object-position:62% 10%}
  & .event-scene[data-event-scene=historical-arc-jin]{object-position:83% 16%}
@@ -245,6 +248,7 @@ dialog .command-dialogue{margin:16px 0}
 }
 /* Give the wider paintings their own space above the dialogue. */
 #event-dialog :is([data-event-kind=historical_arc_xiyu],[data-event-kind=historical_arc_han],
+   [data-event-kind=historical_arc_zhoumu],[data-event-kind=historical_arc_wei],[data-event-kind=historical_arc_ganlu],
    [data-event-kind=historical_arc_lubu],[data-event-kind=historical_gaopingling],
    [data-event-kind=historical_arc_jlongxi],[data-event-kind=historical_tongguan],
    [data-event-kind=historical_longzhong],[data-event-kind=historical_arc_longzhong],

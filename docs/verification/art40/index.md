@@ -142,7 +142,7 @@
 
 ## [第 7 組](covers-7.jpg)
 
-![197年・假想・皇帝呂布 等 6 幅](covers-7.jpg)
+![197年・假想・皇帝呂布 等 13 幅](covers-7.jpg)
 
 | 順序 | 封面 | 編號 |
 |---:|---|---|
@@ -152,3 +152,10 @@
 | 100 | [210年・假想・二分天下之計](../../../game/assets/loading/history/210-11.webp) | [210-11](../../../game/assets/loading/history/4k/210-11.webp) |
 | 101 | [212年・假想・錦馬超展翅高飛](../../../game/assets/loading/history/212-06.webp) | [212-06](../../../game/assets/loading/history/4k/212-06.webp) |
 | 102 | [235年・假想・越過秋風](../../../game/assets/loading/history/235-01.webp) | [235-01](../../../game/assets/loading/history/4k/235-01.webp) |
+| 103 | [188年・劉焉奏請設州牧](../../../game/assets/loading/history/record-004.webp) | [record-004](../../../game/assets/loading/history/4k/record-004.webp) |
+| 104 | [189年・漢獻帝即位](../../../game/assets/loading/history/record-106.webp) | [record-106](../../../game/assets/loading/history/4k/record-106.webp) |
+| 105 | [196年・曹操奉迎漢獻帝](../../../game/assets/loading/refined/spring-town.webp) | [spring-town](../../../game/assets/loading/4k/spring-town.webp) |
+| 106 | [213年・曹操受封魏公](../../../game/assets/loading/history/record-143.webp) | [record-143](../../../game/assets/loading/history/4k/record-143.webp) |
+| 107 | [220年・曹丕受禪，魏代漢](../../../game/assets/loading/history/record-062.webp) | [record-062](../../../game/assets/loading/history/4k/record-062.webp) |
+| 108 | [226年・曹叡繼位](../../../game/assets/loading/history/record-068.webp) | [record-068](../../../game/assets/loading/history/4k/record-068.webp) |
+| 109 | [260年・甘露之變](../../../game/assets/loading/history/ganlu.webp) | [ganlu](../../../game/assets/loading/history/4k/ganlu.webp) |

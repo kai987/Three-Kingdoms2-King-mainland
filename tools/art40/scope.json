@@ -282,6 +282,7 @@
   {
     "id": "changban",
     "hero": true,
+    "revisionKey": "point-changban",
     "title": "208年・長坂，趙雲護主脫險",
     "cn": "208年・长坂，赵云护主脱险",
     "target": "game/assets/loading/history/changban.webp",
@@ -290,6 +291,7 @@
   },
   {
     "id": "record-134",
+    "revisionKey": "snake-134",
     "title": "208年・張飛長坂斷後",
     "cn": "208年・张飞长坂断后",
     "target": "game/assets/loading/history/record-134.webp",
@@ -654,7 +656,8 @@
     "target": "game/assets/loading/history/249-01.webp",
     "large": "game/assets/loading/history/4k/249-01.webp",
     "special": false,
-    "revision": "門閂遮擋"
+    "revision": "兩名士卒合力拉閂",
+    "revisionKey": "pair-249-01"
   },
   {
     "id": "record-172",
@@ -849,5 +852,69 @@
     "large": "game/assets/loading/history/4k/235-01.webp",
     "special": false,
     "revision": "綸巾"
+  },
+  {
+    "id": "record-004",
+    "title": "188年・劉焉奏請設州牧",
+    "cn": "188年・刘焉奏请设州牧",
+    "target": "game/assets/loading/history/record-004.webp",
+    "large": "game/assets/loading/history/4k/record-004.webp",
+    "special": false,
+    "regaliaOnly": true
+  },
+  {
+    "id": "record-106",
+    "title": "189年・漢獻帝即位",
+    "cn": "189年・汉献帝即位",
+    "target": "game/assets/loading/history/record-106.webp",
+    "large": "game/assets/loading/history/4k/record-106.webp",
+    "special": false,
+    "regaliaOnly": true
+  },
+  {
+    "id": "spring-town",
+    "title": "196年・曹操奉迎漢獻帝",
+    "cn": "196年・曹操奉迎汉献帝",
+    "target": "game/assets/loading/refined/spring-town.webp",
+    "large": "game/assets/loading/4k/spring-town.webp",
+    "fallback": "game/assets/loading/spring-town.webp",
+    "special": false,
+    "regaliaOnly": true
+  },
+  {
+    "id": "record-143",
+    "title": "213年・曹操受封魏公",
+    "cn": "213年・曹操受封魏公",
+    "target": "game/assets/loading/history/record-143.webp",
+    "large": "game/assets/loading/history/4k/record-143.webp",
+    "special": false,
+    "regaliaOnly": true
+  },
+  {
+    "id": "record-062",
+    "title": "220年・曹丕受禪，魏代漢",
+    "cn": "220年・曹丕受禅，魏代汉",
+    "target": "game/assets/loading/history/record-062.webp",
+    "large": "game/assets/loading/history/4k/record-062.webp",
+    "special": false,
+    "regaliaOnly": true
+  },
+  {
+    "id": "record-068",
+    "title": "226年・曹叡繼位",
+    "cn": "226年・曹叡继位",
+    "target": "game/assets/loading/history/record-068.webp",
+    "large": "game/assets/loading/history/4k/record-068.webp",
+    "special": false,
+    "regaliaOnly": true
+  },
+  {
+    "id": "ganlu",
+    "title": "260年・甘露之變",
+    "cn": "260年・甘露之变",
+    "target": "game/assets/loading/history/ganlu.webp",
+    "large": "game/assets/loading/history/4k/ganlu.webp",
+    "special": false,
+    "regaliaOnly": true
   }
 ]

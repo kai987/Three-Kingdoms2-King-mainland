@@ -10,7 +10,11 @@ const out='docs/verification/art40/';
 const build='build/art40/site/';
 const testGallery=async(page,url)=>{
   await page.goto(url);
-  assert.equal(await page.locator('main article').count(),102);
+  assert.equal(await page.locator('main article').count(),109);
+  for(const [group,count] of [['weapons',2],['crowns',11]]){
+    await page.locator('#'+group).click();
+    assert.equal(await page.locator('main article:visible img').count(),2*count);
+  }
   await page.locator('#heroes').click();
   assert.equal(await page.locator('main article:visible img').count(),6);
   await page.locator('main article:visible button').first().click();
@@ -93,13 +97,16 @@ async function run(){
     const html='build/art40/frames.html';
     // Visible features in standard-image coordinates.
     const events=[
+      ['arc_zhoumu','record-004',[680,160,1424,438]],
+      ['arc_wei','record-062',[768,144,987,316]],
+      ['arc_ganlu','ganlu',[1350,100,1558,312]],
       ['arc_han','record-154',[850,115,1019,255]],
       ['arc_wu','record-163',[940,95,1108,228]],
       ['arc_jin','record-188',[1220,150,1422,315]],
       ['arc_xiyu','record-201',[660,375,1290,645]],
       ['arc_lubu','record-012',[690,208,1450,814]],
       ['arc_jlongxi','record-169',[640,15,922,430]],
-      ['gaopingling','249-01',[380,220,1290,656]],
+      ['gaopingling','249-01',[248,180,1300,762]],
       ['tongguan','211-07-tongguan',[420,235,1440,480]],
       ['longzhong','207-09',[795,154,1486,563]],
       ['arc_longzhong','longzhong',[700,106,1485,585]],
@@ -164,6 +171,9 @@ async function run(){
     fs.writeFileSync(out+'frames.csv','scene,width,height,left,top,right,visible_bottom\n'+report.join('\n')+'\n');
     const slides=[];
     for(const [id,box] of [
+      ['record-134',[376,114,1635,570]],['record-068',[1032,38,1390,313]],
+      ['record-106',[1056,227,1172,336]],['record-143',[1290,40,1444,211]],
+      ['spring-town',[1385,111,1555,267]],
       ['baima',[580,8,1630,616]],['changban',[364,26,1648,615]],
       ['record-020',[1287,50,1468,210]],...events.filter(e=>e[0]!=='arc_xiyu').map(e=>e.slice(1)),
       ['198-03',[745,25,1120,472]],['234-02',[560,90,895,550]],['235-01',[685,85,999,408]],
