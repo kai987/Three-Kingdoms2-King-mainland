@@ -58,7 +58,7 @@ async function run(){
     await sheet(name,tiles,480,271,4);
     listing.push('## [第 '+(1+i/16)+' 組]('+name+'.jpg)','', '!['+group[0].title+' 等 '+group.length+' 幅]('+name+'.jpg)','',
       '| 順序 | 封面 | 編號 |','|---:|---|---|',...group.map((r,j)=>
-        '| '+(i+j+1)+' | ['+r.title+'](../../../'+r.target+')'+(r.special?' ★':'')+' | ['+r.id+'](../../../'+r.large+') |'), '');
+        '| '+(i+j+1)+' | ['+r.title+'](../../../'+r.target+')'+(r.special?' ★':'')+(r.restoreOriginal?'（恢復原版）':'')+' | ['+r.id+'](../../../'+r.large+') |'), '');
   }
   fs.writeFileSync(proof+'index.md',['# 寫實歷史油畫校閱','',
     '每排由左至右，依次向下。點標題看遊戲標準版，點編號看放大輸出。★ 為本次指定的十五幅。','',...listing].join('\n'));
@@ -66,10 +66,11 @@ async function run(){
     .map(line=>line.split(',')).map(([file,...values])=>[file,values]));
   const before=read('art31/before'),after=read('art40/after');
   const keys=rows.map(r=>(r.fallback||r.target).slice('game/assets/loading/'.length));
+  const revised=new Set(keys.filter((_,i)=>!rows[i].restoreOriginal));
   assert.equal(after.size,before.size);
   for(const [key,values] of before){
     assert(after.has(key),key);
-    if(!keys.includes(key))assert.deepEqual(after.get(key).slice(-2),values.slice(-2),key);
+    if(!revised.has(key))assert.deepEqual(after.get(key).slice(-2),values.slice(-2),key);
   }
   for(const table of [before,after]){
     const mean=i=>keys.reduce((sum,key)=>sum+Number(table.get(key)[i]),0)/keys.length;

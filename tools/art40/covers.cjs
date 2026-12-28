@@ -40,9 +40,11 @@ function verifyScope() {
   assert.deepEqual(new Set(rows.filter(r=>r.attireOnly).map(r=>r.id)),new Set(attire));
   assert.equal(rows.filter(r=>r.revision).length,25);
   assert.deepEqual(rows.filter(r=>r.hero).map(r=>r.id),['baima','changban']);
+  const originals=rows.filter(r=>r.restoreOriginal).map(r=>r.id);
+  assert.deepEqual(originals,['ganlu']);
   const keys = new Set(rows.map(r=>r.id));
   assert.equal(rows.length,keys.size);
-  assert.deepEqual(keys,new Set([...batch,...extra,...additional,...requested,...attire,...Object.keys(boards)]));
+  assert.deepEqual(keys,new Set([...batch,...extra,...additional,...requested,...attire,...Object.keys(boards),...originals]));
   assert.deepEqual(new Set(rows.filter(r=>r.special).map(r=>r.id)),new Set(requested));
   for(const r of rows) {
     const file = (['red-fleet','river-dusk','spring-town'].includes(r.id)?'':'history/')+r.id+'.webp';
@@ -82,8 +84,13 @@ async function pack() {
   const previous = new Map(old.slice(1).map(s=>[s.split('\t')[0],s.split('\t')]));
   for(const [i,r] of rows.entries()) {
     const images=variants(r);
+    const before=baseline.get((r.fallback||r.target).slice(root.length));
     let info,input;
-    if (sourceCheck) {
+    if(r.restoreOriginal) {
+      // Keep the original WebPs byte for byte. Do not transcode on --install.
+      assert(!boards[r.id] && !r.fallback && !r.revision && !r.regaliaOnly);
+      info=[r.id,1672,941,before[0]];
+    } else if (sourceCheck) {
       if(!r.attireOnly && !r.regaliaOnly)input=load(r.id);
       if(r.revision)input=load('fix-'+r.id);
       if(r.hero)input=load('hero-'+r.id);
@@ -110,7 +117,7 @@ async function pack() {
     const reuse = installing && prior?.[3]===info[3] &&
       images.every(([file],index)=>fs.existsSync(file) && fileHash(file)===prior[index===1?5:4]);
     for (const [file,w,h] of images) {
-      if (sourceCheck && !reuse) {
+      if (sourceCheck && !r.restoreOriginal && !reuse) {
         const temp=file+'.art40';
         const encoded=await sharp(input).resize(w,h,{fit:'cover',position:'centre'})
           .webp({quality:94,effort:3,smartSubsample:true}).toBuffer();
@@ -126,8 +133,8 @@ async function pack() {
       if(info.length<7) info.push(hash);
       else assert.equal(info[4],hash,file);
     }
-    const before=baseline.get((r.fallback||r.target).slice(root.length));
-    assert(info[4]!==before[0] && info[5]!==before[1],r.id);
+    if(r.restoreOriginal)assert.deepEqual(info.slice(4,6),before,r.id);
+    else assert(info[4]!==before[0] && info[5]!==before[1],r.id);
     if(r.fallback)assert.equal(info[4],info[6]);else info.push('-');
     stamps.push(info.join('\t'));
   }
@@ -138,6 +145,6 @@ async function pack() {
     assert.deepEqual(stamps,old);
     if(prompts.length) assert.deepEqual(prompts,JSON.parse(fs.readFileSync(proof+'prompts.json','utf8')));
   }
-  console.log('Covers checked:',rows.length,'variants:',rows.flatMap(variants).length,'unchanged pairs:',baseline.size-rows.length);
+  console.log('Covers checked:',rows.length,'variants:',rows.flatMap(variants).length,'unchanged pairs:',baseline.size-rows.filter(r=>!r.restoreOriginal).length);
 }
 pack().catch(err=>{console.error(err);process.exitCode=1});

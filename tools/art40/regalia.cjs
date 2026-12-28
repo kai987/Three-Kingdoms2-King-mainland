@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
 const revision = 'e7edbcbd575963f892439928db1039410f2ed74b';
-const boards = {
+const studies = {
   // source crop, tile, contact, half length toward forehead, half width, drop, hair occlusion
   'record-004': {crop:[1193,103,256],tile:0,c:[256,178],a:[-152,24],u:[44,-20],drop:165,hair:'M286 230 Q360 252 366 390 L268 390Z'},
   'record-062': {crop:[760,113,240],tile:1,c:[231,160],a:[149,45],u:[43,-10],drop:160},
@@ -25,10 +25,13 @@ const boards = {
   'record-188': {crop:[1194,80,286],tile:10,c:[249,185],a:[-131,-39],u:[47,-16],drop:166,coral:true,
     hair:'M283 233 Q364 247 366 321 L351 430 L252 452Z'}
 };
+// Tile 6 is required to reproduce the archived references, but the game
+// uses the unaltered Ganlu picture. It must never pass through assemble().
+const boards = Object.fromEntries(Object.entries(studies).filter(([id])=>id!=='ganlu'));
 const prior = id=>execFileSync('git',['show',revision+':game/assets/loading/'+
   (id==='spring-town'?'refined/':'history/')+id+'.webp'],{maxBuffer:8<<20});
 function background(dir,id){
-  const {tile}=boards[id];
+  const {tile}=studies[id];
   if(tile===0)return path.join(dir,'support-emperor.png');
   if(tile<7)return prior(id);
   return path.join(dir,'base-'+Number(id.slice(-3))+'.png');
@@ -36,7 +39,7 @@ function background(dir,id){
 // Reconstruct the two reference sheets supplied to the image editor.
 async function sheet(dir,index) {
   const layers=[];
-  for(const [id,{tile,crop}] of Object.entries(boards)){
+  for(const [id,{tile,crop}] of Object.entries(studies)){
     if(Math.floor(tile/6)!==index)continue;
     const [left,top,w]=tile?crop:[1352,0,320];
     const input=await sharp(tile?background(dir,id):prior(id))

@@ -26,11 +26,12 @@ const repaint=new Map(fs.readFileSync(path.join(root,'docs/verification/art40/fi
  }));
 assert.equal(rows.length,109);
 assert.deepEqual(rows.filter(r=>r.regaliaOnly).map(r=>r.id),
- ['record-004','record-106','spring-town','record-143','record-062','record-068','ganlu']);
+ ['record-004','record-106','spring-town','record-143','record-062','record-068']);
+assert.deepEqual(rows.filter(r=>r.restoreOriginal).map(r=>r.id),['ganlu']);
 const crowns=fs.readFileSync(path.join(root,'docs/verification/art40/crowns.csv'),'utf8')
  .trim().split(/\r?\n/).slice(1);
 const remaining=new Set(['record-004','record-020','record-062','record-068','record-106','record-143',
- 'record-154','record-163','record-188','ganlu','spring-town']);
+ 'record-154','record-163','record-188','spring-town']);
 for(const row of crowns){
  const [id,x,y,fx,fy,rx,ry,material,front,rear]=row.split(',');
  assert(remaining.delete(id)&&repaint.has(id),id);
@@ -38,7 +39,7 @@ for(const row of crowns){
  assert.equal((+fy + +ry)/2,Number(y),id);
  assert(Math.abs(fx-rx)>60,id);
  assert.deepEqual([Number(front),Number(rear)],[12,12]);
- assert.equal(material,['record-068','ganlu','record-188'].includes(id)?'coral':'jade',id);
+ assert.equal(material,['record-068','record-188'].includes(id)?'coral':'jade',id);
 }
 assert.equal(remaining.size,0);
 assert.equal(rows.filter(r=>r.revision).length,25);
@@ -73,26 +74,31 @@ assert.equal(expected.size,0);
 assert.equal(checks.size,54);
 assert.equal(sceneAsset('historical-arc-xiyu'),'/assets/loading/history/record-201.webp');
 const changed=new Set();
-for(const {id,target,large,fallback} of rows){
+for(const {id,target,large,fallback,restoreOriginal} of rows){
  const entry=repaint.get(id);
  assert(entry,id);
  const file=(fallback||target).replace('game/assets/loading/','');
  const [old,oldLarge]=baseline.get(file);
- assert.notEqual(entry.standard,old);
- assert.notEqual(entry.uhd,oldLarge);
+ if(restoreOriginal){
+  assert.equal(id,'ganlu');
+  assert.deepEqual([entry.source,entry.standard,entry.uhd],[old,old,oldLarge]);
+ }else{
+  assert.notEqual(entry.standard,old);
+  assert.notEqual(entry.uhd,oldLarge);
+  changed.add(entry.standard);
+ }
  assert.equal(hash(path.join(root,target)),entry.standard,id);
  assert.equal(hash(path.join(root,large)),entry.uhd,id);
  if(fallback){
   assert.equal(entry.fallback,entry.standard);
   assert.equal(hash(path.join(root,fallback)),entry.standard);
  }else assert.equal(entry.fallback,'-');
- changed.add(entry.standard);
 }
-assert.equal(changed.size,109);
+assert.equal(changed.size,108);
 assert.equal(hash(path.join(root,'game/assets/court/red-cliffs.webp')),repaint.get('red-fleet').standard);
 for(const [file,stamps] of baseline){
  if(repaint.has(path.basename(file,'.webp')))continue;
  const target=path.join(root,'game/assets/loading',file);
  assert.deepEqual([hash(target),hash(path.join(path.dirname(target),'4k',path.basename(file)))],stamps,file);
 }
-console.log('109 updated paintings, 100 preserved pairs, 54 prior repaints, scene links and Cao Rui verified');
+console.log('108 updated paintings, 101 preserved pairs including the original Ganlu, 54 prior repaints, scene links and Cao Rui verified');

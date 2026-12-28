@@ -915,6 +915,6 @@
     "target": "game/assets/loading/history/ganlu.webp",
     "large": "game/assets/loading/history/4k/ganlu.webp",
     "special": false,
-    "regaliaOnly": true
+    "restoreOriginal": true
   }
 ]
