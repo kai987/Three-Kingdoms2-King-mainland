@@ -1,0 +1,11 @@
+{
+  "id": "record-134",
+  "name": "snake-134",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/gate/fei-new.png",
+    "build/art40/gate/fei-old.png"
+  ],
+  "prompt": "LOCAL game art repair. Draw the 3:2 DETAIL CROP of a weapon in image TWO. Image ONE is a brushwork style sample only. This is an insert plate for the Zhang Fei at Changban painting. Match the framing of IMAGE TWO exactly, the misty dusty distant mountains, wall and cavalry with red banners, realism, reddish tassel, tip of dark perfectly straight shaft coming from the left, the slope of the shaft. REPLACE THE BLADE WITH ZHANG FEI'S SIGNATURE ZHANGBA SHEMAO from image THREE. Copy the exact distinctive undulating WAVE-EDGED STEEL BLADE visible on the right of image THREE. Very long, conspicuously wavy double-edged serpent blade with 3 distinct alternating smooth left-right S bends along both edges of the blade parallel to one another. The polished midrib curves in the same undulating line, dark steel underside and silver top facet, taper to one spear point in line with the shaft. Keep the shaft and its antique gold bronze fitting entirely straight, one central axis. Bright sculpted bronze ferrule of image 3 at the blade base emerging from the red horsehair tassel. Blade begins at 47% from left, 57% from top and ends at x=93%, y=42%. NO HAND or arms in the frame. Only a weapon detail, no person in the foreground, in the background the very distant tiny cavalry in the dust as in image 2. Do NOT make a literal snake, no creature, no snake's head, only a fine period steel spear blade with that unmistakable wavy outline of image three. No letters or graphics.",
+  "file": "exec-b501d6ad-3d95-41b1-bcbf-094a7ef4dade.png"
+}

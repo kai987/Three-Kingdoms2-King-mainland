@@ -1,0 +1,11 @@
+{
+  "id": "crown",
+  "name": "support-0",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/gate/refs0.png"
+  ],
+  "prompt": "Precise prop removal for a layered artwork, ONE flat 1536×1024 3:2 layout of SIX square cells, 3 across by 2 tall with no margins or dividers. Reproduce IMAGE TWO identically, in particular the cell boundaries x512 x1024 y512, the exact placement of all faces and all the environments. Image ONE only references the historical oil brushwork, nothing else from image one may appear. In every head study REMOVE the entire wide flat horizontal projecting rectangular board on top of the hat AND all strings, beads, curtains of pearls, dangly ornaments front and back. Nothing can project out to the sides above the man's head. Fill behind them invisibly with matching background. Leave only the small close-fitting black and gold cylindrical cap around each topknot, no rim, its width should be close to one third the head width, its top neat and slightly curved. It is very important to leave these supporting caps so we can attach our own identical straight balanced plates later. Exact same anatomical heads, ages, poses, shoulder height, colors and lighting. No lines, no text, no frames. All six panels are images of men, preserve the original crop of the man partially visible in the upper left, do not pull back or change his scale. Every hanging bead must go, even in the little portrait lower left. Keep the existing richly embroidered cylinder hats.",
+  "file": "exec-10c389bf-a6bd-4c13-80c1-12b4dbeb770d.png",
+  "sheetSha256": "c45538cc6d1f2f4c6f9b0b463bf224330efbe0bb64b1825afee8f0ba2927b8aa"
+}

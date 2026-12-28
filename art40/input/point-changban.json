@@ -1,0 +1,10 @@
+{
+  "id": "changban",
+  "prompt": "Localized restoration of IMAGE TWO, the Changban painting of Zhao Yun, on exactly its existing 1672 x 941 wide 16:9 canvas. IMAGE ONE is the oil brushwork reference only. In IMAGE TWO fix ONLY ONE defect: the shiny spearhead at top right bends to the right at its joining socket. Make one PERFECTLY RULER-STRAIGHT SPEAR. Its entire length follows a single unwavering diagonal line. Specifically shorten the blade a little and shift the tip LEFT to meet the shaft's true straight axis. Leave 50 pixels of sky above tip and 85 pixels of forest to its right. Project a straightedge from behind the white horse's mane through the clenched fist, straight along both long parallel edges of the wooden shaft up toward the sky. Continue that EXACT trajectory through a simple straight cylindrical metal ferrule and a short narrow mirror-symmetric diamond spear blade. The silver central ridge MUST be collinear with the wood, with the same steep angle, right to its very point. No angled neck, no hooks, no curved edge, no offset socket. At image scale 1672x941 this ONE line passes (1265,395), (1365,286), (1465,177), (1510,128), ending at (1582,50). Retain the soft red tassel streaming freely to the LEFT. Keep this a tiny local repair in the top right. Preserve the rest of image two with absolute fidelity, its exact framing, the young warrior's fierce face, his armor, grip, the sleeping baby bundled in his arm, billowing ivory cape and white horse charging through flying water, pursuing cavalry and falling rider, the woman rider and the dark left margin all unchanged. Keep the same naturalistic pigment, brush detail, values and colors. No lines of instruction, no text, no border or watermark.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/hero-changban.png"
+  ],
+  "name": "point-changban",
+  "file": "exec-a21753ed-f47e-4654-84d4-e33b35c0ac86.png"
+}
