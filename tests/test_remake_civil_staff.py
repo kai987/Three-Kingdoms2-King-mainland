@@ -141,9 +141,13 @@ class CivilStaffTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1] / 'docs/verification'
         officers = json.loads((root/'turn25/officers.json').read_text())
         expected = Counter(p[0] for p in officers.values())
+        expected[4] += expected.pop(1)  # Convert front/up reference mass to eye level.
         entries = json.loads((root/'art31/portraits.json').read_text())
         zones = {Path(path).stem: 4 + (x>=10) - (x<=-10) - 3*(y>=10)
                  for path, _, x, y, *_ in entries.values() if path.startswith('court/people/bust/')}
+        for path, _, x, y, *_ in entries.values():
+            if path.startswith('court/people/bust/clerk-') and abs(x) < 10:
+                self.assertLessEqual(y, 0, path)
         game, state = fixture()
         for gender, keys in staff.PORTRAIT_POOLS.items():
             draws = Counter(local_staff.home_face(gender, n) for n in range(10000))

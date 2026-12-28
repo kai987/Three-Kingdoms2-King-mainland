@@ -37,30 +37,48 @@ for row in json.loads((root.parent/'map-564/portraits.json').read_text()):
     groups['court'][1].append([path,court[row['id'].split('@')[0][-4:]]+(' 後期' if '/later/' in path else '')+' · 大典',None,None])
 groups['court'][1].sort(key=lambda x:x[1])
 html="""<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>人物近景校閱</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>人物胸像校閱</title>
 <style>
 body{color:#fce6b6;background:#0c211e;font:17px/1.6 serif;max-width:1260px;margin:24px auto;padding:0 18px}
 h1{font-size:26px;letter-spacing:.14em;margin:0 0 10px}
 nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-block:1px solid #816d49;padding:12px 0}
 button,select{font:inherit;border:1px solid #b79456;padding:5px 14px;background:#13332f;color:inherit;border-radius:4px;cursor:pointer}
 button:hover,button:focus,select:focus{background:#28554a}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,184px),1fr));gap:16px;margin-top:20px}
+main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:780px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+h2{grid-column:1/-1;font-size:18px;margin:2px 0}
 figure{margin:0}figcaption{text-align:center}small{display:block;color:#c3c8b0;font:14px/1.5 sans-serif}
 img{width:100%;height:auto;aspect-ratio:1;outline:1px solid #a4874d;display:block;margin-bottom:6px}
 #count{margin-left:auto;font:15px sans-serif}input{accent-color:#968456}
-</style><h1>人物近景校閱</h1><nav><select aria-label="人物組別"></select>
+</style><h1>人物胸像校閱</h1><nav><select aria-label="人物組別"></select>
 <button id="prev">上一組</button><button id="next">下一組</button>
 <label><input id="angles" type="checkbox">顯示角度</label>
+<label><input id="compare" type="checkbox">本土同尺寸對照</label>
 <span id="count" aria-live="polite"></span></nav><main></main>
 <script>
 const groups=DATA;
 const menu=document.querySelector('select'),main=document.querySelector('main'),angles=document.getElementById('angles')
+const compare=document.getElementById('compare')
+compare.checked=new URLSearchParams(location.search).get('compare')==='1'
 for(const [key,[title]] of Object.entries(groups))menu.add(new Option(title,key))
 function draw(){
  const [label,rows]=groups[menu.value]
  document.getElementById('count').textContent=label+' · '+rows.length+' 張'
  main.replaceChildren()
- for(const [file,title,x,y] of rows){
+ compare.disabled=['home','court','kin'].includes(menu.value)
+ function heading(text){
+  const h=document.createElement('h2')
+  h.textContent=text
+  main.append(h)
+ }
+ if(compare.checked&&!compare.disabled){
+  heading('本土通用 · 取景參照')
+  for (const i of [0,4,7,11,19])add(groups.home[1][i])
+  heading(label)
+ }
+ for(const row of rows)add(row)
+ function add([file,title,x,y]){
   const el=document.createElement('figure'),img=new Image(),caption=document.createElement('figcaption')
   img.src='../../../game/assets/'+file;img.alt=title;caption.textContent=title
   if(angles.checked&&x!==null){
@@ -69,7 +87,7 @@ function draw(){
   el.append(img,caption);main.append(el)
  }
 }
-menu.onchange=angles.onchange=draw
+menu.onchange=angles.onchange=compare.onchange=draw
 for(const [id,step] of [['next',1],['prev',-1]])document.getElementById(id).onclick=()=>{
  menu.selectedIndex=(menu.selectedIndex+step+menu.length)%menu.length;draw()
 }

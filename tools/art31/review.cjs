@@ -23,9 +23,20 @@ async function run(){
      seen.add(img.src)
     }))
    }
+   menu.selectedIndex=1
+   menu.dispatchEvent(new Event('change'))
+   document.querySelector('#compare').click()
+   const pair=[...document.images]
+   await Promise.all(pair.map(img=>img.decode()))
+   if(pair.length!==25||pair.some(img=>img.naturalWidth!==274||img.width!==pair[0].width)){
+    throw Error('Home and regional busts must be the same size')
+   }
    return [menu.length,seen.size]
   })
   assert.deepEqual(stats,[64,1288])
+  await page.goto(gallery('gallery')+'?compare=1#zhouhu')
+  assert.equal(await page.locator('select').inputValue(),'zhouhu')
+  assert.equal(await page.locator('figure').count(),25)
   await page.goto(gallery('covers'))
   const covers=await page.evaluate(()=>document.querySelectorAll('section article,section figure').length)
   assert.equal(covers,61)

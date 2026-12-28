@@ -247,9 +247,14 @@ body .portrait-frame .portrait-placeholder,body .civil-staff-placeholder{
 /* Reframed portraits, horizontal limit 25 degrees */
 img[data-face-crop="s490"]{--face-half:24.5%;--face-zoom:2.0408163265}
 
-/* These assets are already framed from the crown to just below the chin. */
+/* These portraits already include the full crown or hairstyle. */
 body .portrait-frame img:is([data-court-daily],[data-mian],[src*="/bust/"]),
 body img[data-civil-portrait][src*="/bust/"]{object-position:50% 0}
+/* Match the roster's square chest-up composition on cards and in dialogue.
+   Preserve the existing slot width, including compact layouts. */
+body img[data-civil-portrait]:is(.civil-staff-portrait,.event-staff-face):is([src*="/bust/local-"],[src*="/bust/clerk-"]){
+ aspect-ratio:1;height:auto;object-fit:contain;
+}
 /* Keep wide hairstyles inside the frame in the roster and family book. */
 body .portrait-frame:has(img[src*="/bust/"]){aspect-ratio:1;width:auto}
 body .portrait-frame img[src*="/bust/"]{object-fit:contain}

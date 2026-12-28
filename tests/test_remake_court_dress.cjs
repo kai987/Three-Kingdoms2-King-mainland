@@ -19,11 +19,16 @@ const count=prefix=>Object.keys(ClerkBusts).filter(k=>k.startsWith(prefix)).leng
 assert.deepEqual([count('clerk-'),count('local-'),count('kin-')],[20,1220,10]);
 for(const key of Object.keys(ClerkBusts)){
  const a=faces.civilAsset(key);
+ assert.equal(a.width,key.startsWith('kin-')?224:274,key);
+ assert.equal(a.height,a.width,key);
  assert.equal(digest.get(a.path),a.width);
  assert(faces.civilHtml(key,'文吏').includes(a.path));
 }
 for(const bad of ['clerk-21','local-zhouhu-26','local-zzz-18','__proto__','../clerk-10'])assert.equal(faces.civilEntry(bad),null);
 assert(faces.civilAsset('clerk-1').path.endsWith('people/clerk-01.webp'));
+faces.registerGenerated({people:[{id:'clerk-000001',portrait:'clerk-01'}]});
+faces.registerReigns({factions:[{id:'wei',standard:['魏',220,10],ruler_person_id:'clerk-000001'}]},{year:230,month:1});
+assert.equal(faces.ceremonyAvailable('clerk-000001'),false);
 const wei=['wei','魏',220,10],han=['han','漢',184,1],wu=['wu','吳',229,4];
 const whom={'0032':['yuan_shu','仲',197,2],'0345':['wei','晉',265,12],'0952':['shu','漢',221,4],'0945':['shu','漢',221,4]};
 const grant={id:'wei',standard:wei.slice(1),ruler_person_id:'san14-candidate-0521'};

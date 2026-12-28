@@ -42,14 +42,14 @@
   }
   return imperial(faction,date,pending);
  }
- const frontier=key=>({kind:'generated',fictional:true,original_id:null,
-  path:'/assets/frontier/'+key+'.webp',width:224,height:224});
+ const frontier=(key,side=224)=>({kind:'generated',fictional:true,original_id:null,
+  path:'/assets/frontier/'+key+'.webp',width:side,height:side});
  function civilEntry(key){
   if(typeof key!=='string')return null;
   if(root.ClerkBusts&&Object.hasOwn(root.ClerkBusts,key)){
    if(key.startsWith('clerk-'))return {kind:'generated',fictional:true,original_id:null,
     path:'/assets/court/people/bust/'+key+'.webp',width:274,height:274};
-   return frontier('bust/'+key);
+   return frontier('bust/'+key,key.startsWith('local-')?274:224);
   }
   if(/^kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)$/.test(key))return frontier(key);
   if(/^local-[a-z_]{2,24}-(?:[1-9]|1[0-7])$/.test(key))return frontier(key);

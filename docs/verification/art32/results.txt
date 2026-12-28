@@ -1,0 +1,14 @@
+candidates 2084 selected 1240 full size 274
+home chin min, median, max [0.57689, 0.64146, 0.76225]
+home crop 252 508 upsampled 4 max |yaw| 23.83446 pitch range -9.835665 13.318595 front pitch max -1.11818 front count 9
+regional chin min, median, max [0.54736, 0.70974, 0.79204]
+regional crop 135 1248 upsampled 1135 max |yaw| 24.98898 pitch range -9.98024 15.95341 front pitch max 4.156055 front count 705
+officers 1245 left/up front/up right/up left front right [68, 0, 75, 272, 549, 281]
+home male [6.11, 0.0, 6.67, 21.2, 44.09, 21.93] max pp 0.6482
+regional male [5.8839, 0.0, 5.7267, 22.6436, 43.6607, 22.0851] max pp 0.7962
+home female [6.11, 0.0, 6.67, 21.2, 44.1, 21.92] max pp 0.6503
+regional female [4.5684, 0.0, 6.4095, 21.4508, 44.2425, 23.3289] max pp 0.8935
+male mean/max similarity [0.581507, 0.826956] -> [0.534897, 0.704121]
+female mean/max similarity [0.577331, 0.782946] -> [0.573335, 0.733757]
+all mean/max similarity [0.497175, 0.826956] -> [0.504711, 0.733757]
+regional peak 0.8373580574989319 kuna

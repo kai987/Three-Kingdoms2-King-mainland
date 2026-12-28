@@ -467,6 +467,7 @@ class FrontierIdentities(TestCase):
         folder = ROOT/'docs/verification/turn25'
         roster = json.loads((folder/'officers.json').read_text())
         poses = Counter(v[0] for v in roster.values())
+        poses[4] += poses.pop(1)
         paintings = json.loads((folder.parent/'art31/selected.json').read_text())
         hashes = set()
         seen = set()
@@ -495,7 +496,10 @@ class FrontierIdentities(TestCase):
                     seen.add(face)
                     self.assertEqual(w,info[5])
                     self.assertLessEqual(abs(info[2]),25)
-                    self.assertIn(info[1],range(6))
+                    x, y = info[2:4]
+                    self.assertEqual(info[1], 4 + (x >= 10) - (x <= -10) - 3*(y >= 10))
+                    if abs(x) < 10:
+                        self.assertLess(y, 5, face)
                     self.assertTrue(-10 < info[3] <= 16)
                     counts[info[1]] += w
                 self.assertEqual(roll,10000)
