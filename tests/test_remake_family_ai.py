@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'source'))
-from remake import civil_staff, command_books, domestic, family_ai, households as h, operations, payroll
+from remake import civil_staff, command_books, domestic, equipment, family_ai, households as h, operations, payroll
 from remake.campaign import Campaign, Catalog
 
 
@@ -79,6 +79,27 @@ class FamilyAI(unittest.TestCase):
         key, = [k for k in row['parents'] if k in self.pool['matches']]
         self.assertIn(key,s.cities[row['home']].roster.officer_ids)
         self.assertEqual(payroll.wage_pair(s.officers[key]),(5,10))
+
+    def test_new_match_keeps_same_turn_armor_after_sync(self):
+        s = self.state
+        self.due('liu_zhang')
+        for city in s.cities.values():
+            if city.owner=='liu_zhang':
+                city.gold = 3000
+        with patch.object(equipment, '_initial', wraps=equipment._initial) as init:
+            family_ai.review(self.game,s)
+            row, = self.planned('liu_zhang')
+            key, = [k for k in row['parents'] if k in self.pool['matches']]
+            target = s.officers[key]
+            self.assertIn(key, s.extension['equipment']['initialized'])
+            armor = 2 if target.armor_id != 2 else 1
+            prior = equipment._give(s, target, 'armor', armor, 'purchase')
+            equipment.register(self.game, s, target)
+            equipment.synchronize(self.game, s)
+            self.assertEqual(sum(c.args[1] is target for c in init.call_args_list), 1)
+        self.assertEqual(target.armor_id, armor)
+        self.assertEqual(s.extension['equipment']['reserves'][key]['armor'], [prior])
+        equipment.validate(self.game, s)
 
     def test_concubine_needs_primary_and_legal_capacity(self):
         s = self.state

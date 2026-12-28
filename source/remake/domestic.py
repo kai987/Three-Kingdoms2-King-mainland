@@ -1160,7 +1160,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
     workers = _available(state, owner, _owned_ids(state, owner), _away_officers(game, state))
     civil = state.officers.get(specialists.assigned(post,'farm',workers))
     trader = state.officers.get(specialists.assigned(post,'trade',workers))
-    seats = public_granary.headquarters(game, state) if civil or trader else {}
+    seats = public_granary.owner_seat(game, state, owner) if civil or trader else {}
     frontiers = {city.id for city in logistics._fronts(game, state, owner)} if hold_grain else set()
     for key, city in sorted(state.cities.items(), key=lambda row: (row[0] not in priority_fronts, row[0])):
         if city.owner != owner:

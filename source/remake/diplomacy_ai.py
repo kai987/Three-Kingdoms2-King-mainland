@@ -128,6 +128,16 @@ class Council:
                        for side, cities in self.holdings.items()}
         self.border_owners = {side: {state.cities[k].owner for k in keys}
                               for side, keys in borders.items()}
+        # Beyond borders the planner can only recover captives or ask an ally
+        # to attack. Rebuild with the council after every accepted order.
+        self.candidates = defaultdict(set)
+        for owner, neighbors in self.border_owners.items():
+            self.candidates[owner].update(neighbors)
+        for a, b in historical_campaigns.alliances(state):
+            self.candidates[a].add(b)
+            self.candidates[b].add(a)
+        for captive in diplomacy._section(state, 'prisoners').values():
+            self.candidates[captive['origin']].add(captive['captor'])
         self.fronts = historical_campaigns.priority_fronts(state, borders)
         self.opponents = {side: {state.cities[k].owner for k in keys}
                           for side, keys in self.fronts.items()}
@@ -142,7 +152,8 @@ def orders(ai, owner, *, council=None):
         return []
     council = council or Council(ai)
     active, hostile_pairs = council.conflicts
-    options = diplomacy.command_options(game, state, owner, hostile=hostile_pairs, council=council)
+    options = diplomacy.command_options(game, state, owner, hostile=hostile_pairs, council=council,
+                                        candidates=council.candidates[owner])
     if not options['can_command']:
         return []
     cities = options['cities']

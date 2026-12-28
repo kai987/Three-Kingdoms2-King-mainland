@@ -2,7 +2,7 @@
 from collections import Counter
 
 from . import (operations, agriculture, cattle_routes, city_economy, facilities, fiscal, grain_market,
-               grain_security, industry, merchandise, payroll, public_granary, strategic_granary, workforce)
+               grain_security, industry, merchandise, payroll, public_granary, strategic_granary, winter_supply, workforce)
 
 # Lowered only in independent observation processes to isolate cumulative changes.
 PHASE = 3
@@ -57,7 +57,10 @@ def cover(game, state, city, missing, civilian):
         batch = facilities._rule(game,'trade_batch_grain')
         cash = max(0,city.gold-fiscal.floors(state,city)[0])
         credit = 0
-        if state.month in WINTER:
+        if (winter_supply.enabled(state) and state.month in (11, *WINTER)
+                and operations.allowed(state,city,'grain')):
+            credit = winter_supply.credit(state, city, stock, price, batch, row['due'])
+        elif state.month in WINTER:
             limit = (CREDIT_MONTHS*stock['monthly_supply']*price+batch-1)//batch
             credit = max(0,limit-row['due'])
         public = min(public,(cash+credit)*batch//price)
@@ -82,7 +85,11 @@ def retail(game,state,city,account,small,available):
     row = account['flow']
     market = grain_market.row(state,city.id)
     mouths = account['last'].get('mouths',0)
-    demand = min(mouths//(6 if small else 10),max(0,market['stock']-market['monthly_supply']))
+    protect = market['monthly_supply']
+    if (winter_supply.enabled(state) and state.month in PREPARE + WINTER
+            and city.grain < 3 * protect and operations.allowed(state, city, 'grain')):
+        protect *= 3
+    demand = min(mouths//(6 if small else 10),max(0,market['stock']-protect))
     if demand:
         grain_market.transfer(state,city.id,'buy',demand,channel='processing')
         row['processed'] = demand
@@ -110,6 +117,7 @@ def balance(game,state):
     counts = Counter(c.owner for c in state.cities.values() if c.owner!='neutral')
     early = grain_security.enabled(state, 3)
     season = state.month in PREPARE + WINTER or (early and state.month in (7, 8))
+    advance = winter_supply.enabled(state)
     month = state.year*12+state.month
     sellers, buyers = {}, {}
     with strategic_granary.quote_commitments(state):
@@ -139,13 +147,15 @@ def balance(game,state):
                     account['hungry'] or account['history'] and account['history'][-1]['hungry'])):
                 available = max(0,free-500-12*monthly)
             available = retail(game,state,city,account,small,available if PHASE>=2 else 0)
-            if not delegated or not season or PHASE<2:
+            if not delegated or not (season or advance) or PHASE<2:
                 continue
             if available>=UNIT:
                 sellers[key] = min(3,available//UNIT)
             elif early or (cash>0 and not row['due']):
                 gap = (grain_security.target(state.month, monthly, free) if early else
                        (3 if state.month in PREPARE else 2)*monthly-max(0,free))
+                if advance:
+                    gap = winter_supply.demand(state.month, monthly, free, city.grain, gap if season else 0)
                 if gap>=UNIT:
                     buyers[key] = (gap,monthly,0 if row['due'] else cash)
     if sellers and buyers:
@@ -155,24 +165,34 @@ def balance(game,state):
 def dispatch(game,state,p,counts,sellers,buyers):
     """One offer per city on each side. Use the dated freight network and actual orders."""
     holds = industry.incoming(p)
-    seats = public_granary.headquarters(game,state)
+    advance = winter_supply.enabled(state)
+    seats = None if advance else public_granary.headquarters(game,state)
     pending = {k for (k,g),n in holds.items() if g=='grain' and n}
     pending.update(r['target'] for r in state.extension.get('logistics',{}).get('convoys',())
                    if r['status']=='outbound' and not r['delivery_done'] and r['cargo']['grain'])
     batch = workforce.index(state,p)
     accounts = state.extension['taxation']['cities']
-    booked = set()
+    booked = Counter()
     allowances = {}
     subsidize = grain_security.enabled(state, 3)
     # Cache graph and per-target searches only across disjoint bookings.
     with agriculture.reading_duty(game,state):
+        if advance:
+            from . import grain_delivery
+            # Includes convoys, escorts, return exclusions and quay reservations.
+            snapshot = grain_delivery.snapshot(game, state, p)
         for key in sorted(buyers,key=lambda k:(-buyers[k][0]/max(1,buyers[k][1]),k)):
             b = state.cities[key]
-            if key in pending or b.owner in booked:
+            if booked[b.owner] >= (2 if advance else 1) or (key in pending and not advance):
                 continue
             gap,_,cash = buyers[key]
-            slots = min(gap,public_granary.room(game,state,b,seats))//UNIT
-            if not slots:
+            if advance:
+                ledger = snapshot(b)
+                gap -= ledger['incoming'] + ledger['waiting']
+                slots = min(gap, ledger['room']) // UNIT
+            else:
+                slots = min(gap,public_granary.room(game,state,b,seats))//UNIT
+            if slots <= 0:
                 continue
             net = merchandise.graph(game,state,b.owner,'grain')
             origins = cattle_routes.search(game,state,key,net)
@@ -210,6 +230,6 @@ def dispatch(game,state,p,counts,sellers,buyers):
                 accounts[key]['flow']['freightAid'] = aid
             merchandise.dispatch(state,p,bid,escort=True,routine_batch=batch,freight_grant=aid)
             pending.update((key,source))
-            booked.add(b.owner)
+            booked[b.owner] += 1
             accounts[source]['flow']['sent'] = UNIT*bid['amount']
             accounts[key]['flow'].update(ordered=UNIT*bid['amount'],freight=bid['fee']+5)

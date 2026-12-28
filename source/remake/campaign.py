@@ -867,6 +867,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         if payload['realm_support'] is not True or 'operational_rules' not in payload:
                             raise GameError('協餉守備需啟用軍政試行。')
                         candidate.extension[operations.FIELD]['support'] = True
+                    if 'winter_supply' in payload:
+                        if payload['winter_supply'] is not True or 'realm_support' not in payload:
+                            raise GameError('冬運保俸需啟用協餉守備。')
+                        candidate.extension[operations.FIELD]['winter_supply'] = True
                     if campaign_id is not None:
                         candidate.extension['campaign_id'] = campaign_id
                 elif kind == 'observer_control' and self.state is not None:

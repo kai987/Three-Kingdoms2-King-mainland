@@ -5,7 +5,7 @@ formula is an author adaptation: reuse the campaign's daily march formula,
 including its fractional ration credit, rather than introduce a second rate.
 Reading/quoting a battle never loads provisions or advances randomness.
 """
-from . import public_granary
+from . import public_granary, winter_supply
 from . import army_ration_budget, logistics_rules, route_observation
 from .errors import GameError
 from .march_supply import denominator, OFFICER_UNITS, LIMIT, estimate, ration_units, WEIGHTED_SCHEMA as MARCH_SCHEMA
@@ -76,6 +76,8 @@ def _new_side(state, battle, side, march_supply=None, *, factor=1):
     else:
         wanted = (daily_units(battle, side) * BUDGET_DAYS + denominator() - 1) // denominator()
         loaded = min(city.grain, wanted) if city.owner == owner else 0
+        if side == 'defenders' and loaded and winter_supply.enabled(state, 3):
+            loaded = winter_supply.defend(state, city, loaded, daily_units(battle, side), denominator())
         credit = 0
         city.grain -= loaded
     return dict(owner=owner, origin=origin, loaded=loaded, initial_credit=credit,

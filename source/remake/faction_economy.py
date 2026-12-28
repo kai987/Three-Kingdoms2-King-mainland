@@ -577,13 +577,14 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     # without changing stock, production, troops or any outstanding shipment.
     storage = public_granary.enabled(state)
     seats = report.seats if report is not None else None
-    if storage and seats is None and (caching or forecast_memo is not None):
-        seats = public_granary.headquarters(game, state)
+    if storage and seats is None:
+        seats = public_granary.owner_seat(game, state, owner)
     if caching:
         prices = budget_memo if budget_memo is not None else dependencies.prices
     for key, row in budgets.items():
         city = state.cities[key]
-        capacity_key = public_granary.capacity(game, state, city, seats) if seats is not None else None
+        capacity_key = (public_granary.capacity(game, state, city, seats)
+                        if seats is not None and (caching or forecast_memo is not None or report is not None) else None)
         if caching:
             # Incoming risk reports are always taken from the live ledger.
             # Only firm, dated receipts enter the balance calculation.

@@ -1,5 +1,5 @@
 """Treasury clearing, construction stores and pre-winter transport for new games."""
-from . import city_economy, facilities, fiscal, grain_market
+from . import city_economy, facilities, fiscal, grain_market, operations, winter_supply
 
 # Only overridden by independent observer processes in the cumulative comparison.
 PHASE = 4
@@ -13,6 +13,8 @@ def enabled(state, phase=1):
 
 def clearing(game, state, accounts, groups, payrolls, offers):
     """After family pay allocation, before individual deductions. No intercity grain transfer."""
+    secure = winter_supply.enabled(state, 3)
+    siege = winter_supply.threatened(state) if secure else set()
     for keys in groups:
         spare, debts, quotes = {}, {}, {}
         for key in keys:
@@ -46,20 +48,28 @@ def clearing(game, state, accounts, groups, payrolls, offers):
                 if free and excess > 0:
                     spare[key] = min(free, excess)
 
-        # Buy only the missing salary grain, locally and with cash. A neighbour
+        # Buy only the missing salary grain. Local and shared cash precede credit. A neighbour
         # may pay the merchant directly, never the receiving city's treasury.
         budget = sum(spare.values())
         paid = 0
         for key, (qty, cost, rate, batch, local) in quotes.items():
-            amount = min(qty, (local + budget - paid) * batch // rate)
+            city = state.cities[key]
+            row = accounts[key]['flow']
+            credit = 0
+            if secure and local + budget - paid < cost and operations.allowed(state, city, 'payroll'):
+                credit = winter_supply.credit(state, city, grain_market.row(state, key),
+                                              rate, batch, row['due'], siege=key in siege)
+            amount = min(qty, (local + budget - paid + credit) * batch // rate)
             if not amount:
                 continue
             price = (amount * rate + batch - 1) // batch
-            aid = max(0, price - local)
+            aid = min(budget - paid, max(0, price - local))
+            borrowed = max(0, price - local - aid)
             paid += aid
             grain_market.transfer(state, key, 'buy', amount, gold=price, rate=rate, channel='payroll')
-            city = state.cities[key]
-            city.gold -= price - aid
+            city.gold -= price - aid - borrowed
+            row['due'] += borrowed
+            row['borrowed'] += borrowed
             city.grain += amount
             accounts[key]['flow'].update(payGrain=amount, payCost=price, payAid=aid)
         aid = min(budget - paid, sum(debts.values()))

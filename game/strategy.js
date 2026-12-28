@@ -1170,6 +1170,7 @@
    const flow=game.extension.taxation?.cities?.[id]?.flow;
    if(flow){
     const local=prod(ctx),market=game.extension.grain_market[id];
+    const winter=game.extension.operational_rules?.winter_supply;
     const transit=local.orders.filter(o=>o.cargo[0].good==='grain'&&(o.source===id||o.target===id));
     const line=(key,value)=>'<tr><th>'+key+'</th><td>'+value+'</td></tr>';
     content+='<fieldset data-grain-flow><legend>'+t('糧市與冬賑','穀物市と冬の救済')+'</legend>'+
@@ -1188,9 +1189,13 @@
      line(t('本月官倉售糧','今月の官倉売却'),fmt(flow.sold)+' · '+flow.earned+' 金')+
      line(t('本月發運／訂入','今月の発送／発注'),fmt(flow.sent)+'／'+fmt(flow.ordered))+
      line(t('本月訂糧運費與護送','今月の運賃と護衛費'),flow.freight+' 金')+'</tbody></table>'+
-     '<p class="small">'+t('冬季缺糧可向市集賒購，最高按一個月供應量折價。先留俸與工程款，再還欠款。','冬の不足時は市の月間供給額を上限に掛け買い。俸給と工事費を残して返済します。')+'</p>'+
+     '<p class="small">'+(winter?
+      t('口糧與俸糧共用市集額度。委任後，十一月至二月或受敵時的俸糧可賒至三個月供應額，平時俸糧限一個月。先留俸與工程款，再還欠款。','食糧と俸給米は共通の掛け枠を使います。委任時の俸給米は平時は市の月間供給額まで、11月から2月と敵の接近時は3か月分まで。俸給と工事費を残して返済します。'):
+      t('冬季缺糧可向市集賒購，最高按一個月供應量折價。先留俸與工程款，再還欠款。','冬の不足時は市の月間供給額を上限に掛け買い。俸給と工事費を残して返済します。'))+'</p>'+
      '<p>'+(authority(ctx)?t('餘糧經營委任','余剰糧の委任'):t('本城經營委任','この都市の経営委任'))+' · '+((authority(ctx)?.rights.grain??local.towns[id].auto)?t('已啟用','有効'):t('關閉','無効'))+'</p>'+
-     '<p class="small">'+(flow.debtAid!==undefined?
+     '<p class="small">'+(winter?
+      t('七月至二月預調糧食，春夏不足兩個月用量時也可求援。扣除在途與待入庫糧，每勢力每月最多兩城訂糧，到貨後入倉。','7月から2月に先行輸送し、春夏も備蓄が2か月分を切れば要請できます。輸送中と入庫待ちを引き、毎月各勢力2都市まで発注。到着時に入庫します。'):
+      flow.debtAid!==undefined?
       t('委任後可出售超過一年儲備的餘糧，並以民市售貨補俸。七月至二月提前調運，缺運費時可由境內供糧城補足。到貨後入倉。','委任すると一年分を超える余剰米を売り、市での売上を俸給に充てます。7月から2月に早めに手配し、自勢力の発送元が不足運賃を負担できます。到着時に入庫します。'):
       t('委任後可售一年儲備以上的餘糧。九月至二月安排商隊，接收地以到貨為準。','委任すると一年分を超えた余剰米を売却。9月から2月に輸送を手配し、到着時に入庫します。'))+'</p>'+
      transit.map(o=>'<p>#'+o.id+' '+escape(city(o.source))+' → '+escape(city(o.target))+' · '+fmt(o.cargo[0].amount*100)+' · '+

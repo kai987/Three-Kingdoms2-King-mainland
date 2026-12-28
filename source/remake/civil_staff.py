@@ -718,7 +718,7 @@ def hire(campaign, state, city_id, candidate_id, owner):
     # so that closing synchronization cannot overwrite a same-turn purchase.
     if 'equipment' in state.extension:
         from . import equipment
-        equipment.synchronize(campaign, state)
+        equipment.register(campaign, state, state.officers[person['id']])
     if 'treasury' in state.extension:
         from . import treasures
         treasures.synchronize(campaign, state)

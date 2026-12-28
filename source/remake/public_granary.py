@@ -20,10 +20,14 @@ def enabled(state):
     return POOL in getattr(state, 'extension', {})
 
 
-def headquarters(game, state):
-    """One pass for all factions, following the observer's faction ledger."""
-    if not enabled(state):
+def headquarters(game, state, *, owner=None):
+    """Check a known seat live. Resolve displaced seats using the full ledger."""
+    if not enabled(state) or owner == 'neutral':
         return {}
+    if owner is not None:
+        key = game.catalog.factions.get(owner, {}).get('city')
+        if key in state.cities and state.cities[key].owner == owner:
+            return {owner: key}
     seats = {owner: row['city'] for owner, row in game.catalog.factions.items()
              if row.get('city') in state.cities and state.cities[row['city']].owner == owner
              and owner != 'neutral'}
@@ -41,6 +45,11 @@ def headquarters(game, state):
     for owner, (_, key) in fallback.items():
         seats.setdefault(owner, key)
     return seats
+
+
+def owner_seat(game, state, owner):
+    """Single-realm forecast. Check ownership live, including after annexations."""
+    return headquarters(game, state, owner=owner)
 
 
 def _base(game, state, city, seats, town):

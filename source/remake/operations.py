@@ -30,6 +30,10 @@ def validate(game, state):
         if rules['support'] is not True:
             raise ValueError('Invalid realm support policy')
         keys.add('support')
+        if 'winter_supply' in rules:
+            if rules['winter_supply'] is not True:
+                raise ValueError('Invalid winter supply policy')
+            keys.add('winter_supply')
     if stage(state) >= 24:
         keys.update(('realm', 'district', 'city', 'seats', 'last', 'sales'))
     if (set(rules) != keys or type(rules['navy_turn']) is not int

@@ -1731,6 +1731,15 @@
         "save"
       ]
     },
+    "tests/test_remake_winter_supply.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
     "tests/test_remake_winter_transport.py": {
       "tier": "related",
       "groups": [

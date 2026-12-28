@@ -1,0 +1,11 @@
+campaigns 180 diagnostics 18 stops 0 unpaired 0 admitted False
+old22-new23 0 60 {'worldPct': 58, 'realmPct': 60, 'oneSided': 60, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 21}
+old23-new23 0 60 {'worldPct': 58, 'realmPct': 60, 'oneSided': 60, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 21}
+old22-new22 0 60 {'worldPct': 58, 'realmPct': 60, 'oneSided': 60, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 21}
+old24-new24 0 60 {'worldPct': 58, 'realmPct': 60, 'oneSided': 60, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 21}
+new22-new23 60 60 {'worldPct': 0, 'realmPct': 0, 'oneSided': 0, 'shortagePoints': 0, 'arrearsPoints': 0, 'smallLossPoints': 0}
+new23-new24 60 60 {'worldPct': 0, 'realmPct': 0, 'oneSided': 0, 'shortagePoints': 0, 'arrearsPoints': 0, 'smallLossPoints': 0}
+earlyGrain 0 6 {'worldPct': 6, 'realmPct': 6, 'oneSided': 6, 'shortagePoints': 0, 'arrearsPoints': 0, 'smallLossPoints': 3}
+relocate 4 6 {'worldPct': 2, 'realmPct': 2, 'oneSided': 2, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 1}
+siege 2 6 {'worldPct': 3, 'realmPct': 4, 'oneSided': 3, 'shortagePoints': 0, 'arrearsPoints': 0, 'smallLossPoints': 0}
+operatingReserve 4 6 {'worldPct': 2, 'realmPct': 2, 'oneSided': 2, 'shortagePoints': 0, 'arrearsPoints': 0, 'smallLossPoints': 1}

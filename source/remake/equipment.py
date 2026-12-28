@@ -4,6 +4,7 @@ Original table values and acquisition conditions are kept separate from the
 remake's documented weight/miss/retreat arithmetic. All people use these same
 services; viewing an offer never advances campaign RNG.
 """
+from bisect import bisect_left
 from copy import deepcopy
 from dataclasses import replace
 from types import SimpleNamespace
@@ -109,6 +110,31 @@ def _pool(state):
     return state.extension['equipment']
 
 
+def _initialize(game, state, officer, pool):
+    row=_initial(game,officer)
+    officer.weapon_id,officer.armor_id=row['weapon_id'],row['armor_id']
+    for slot in ('weapon','armor'):
+        ident=getattr(officer,slot+'_id')
+        if (slot,ident) in UNIQUE:
+            key=_key(slot,ident)
+            if key in pool['uniques']:
+                raise ValueError('Duplicate initial unique equipment')
+            pool['uniques'][key]=dict(slot=slot,item=ident,holder=officer.person_id,
+                turn=state.turn,method='initial')
+
+
+def register(game, state, officer):
+    """Register one new officer before tools or the AI can buy equipment."""
+    pool = _pool(state)
+    ids = pool['initialized']
+    key = officer.person_id
+    i = bisect_left(ids, key)
+    if i < len(ids) and ids[i] == key:
+        return
+    _initialize(game, state, officer, pool)
+    ids.insert(i, key)
+
+
 def synchronize(game, state):
     pool=_pool(state)
     initialized=set(pool['initialized'])
@@ -116,16 +142,7 @@ def synchronize(game, state):
     for officer in sorted(state.officers.values(),key=lambda o:o.person_id):
         if officer.person_id in initialized:
             continue
-        row=_initial(game,officer)
-        officer.weapon_id,officer.armor_id=row['weapon_id'],row['armor_id']
-        for slot in ('weapon','armor'):
-            ident=getattr(officer,slot+'_id')
-            if (slot,ident) in UNIQUE:
-                key=_key(slot,ident)
-                if key in pool['uniques']:
-                    raise ValueError('Duplicate initial unique equipment')
-                pool['uniques'][key]=dict(slot=slot,item=ident,holder=officer.person_id,
-                    turn=state.turn,method='initial')
+        _initialize(game, state, officer, pool)
         initialized.add(officer.person_id)
     # Normal lifecycle keeps deceased records. Removing an unused controlled
     # fixture person cannot leave a stale initialized reference behind.

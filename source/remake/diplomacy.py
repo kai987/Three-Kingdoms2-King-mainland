@@ -307,7 +307,7 @@ def view(game, state):
     return command_options(game, state, state.player)
 
 
-def command_options(game, state, owner, *, hostile=None, council=None):
+def command_options(game, state, owner, *, hostile=None, council=None, candidates=None):
     result = dict(max_turns=MAX_TURNS, can_command=False, cities=[], targets=[])
     own = _holdings(state, owner) if council is None else council.sorted_cities.get(owner)
     if not own:
@@ -330,6 +330,8 @@ def command_options(game, state, owner, *, hostile=None, council=None):
             cities.sort(key=lambda c: c.id)
     else:
         by_owner = council.sorted_cities
+        if candidates is not None and owner != state.player:
+            by_owner = {key: by_owner[key] for key in candidates if key in by_owner}
     aid = grain_relief.aid_cities(game, state, owner) if owner == state.player else {}
     result['grain_relief'] = aid
     result['targets'] = [_options(game, state, owner, target, own, cities, aid.values(),

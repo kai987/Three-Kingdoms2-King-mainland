@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三国战役 · 冬运与俸粮</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#173732;background:#f8f5ee;font-variant-numeric:tabular-nums}
+main{max-width:970px;margin:auto;padding:32px 4% 50px}h1,h2{font:700 32px/1.4 serif;margin:5px 0}
+h2{font-size:22px;margin:22px 0 8px}small,footer{color:#545d58;font-size:14px}
+form{display:flex;gap:12px;flex-wrap:wrap;padding:20px 0;border-block:1px solid #bfa779;margin-top:20px}
+label{flex:1 1 145px;min-width:0;font-size:14px}select{width:100%;display:block;font:inherit;padding:9px 4px;color:inherit;background:#fffdf8;border:1px solid #bbb095}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:#fffefb}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid #dfd7c6}
+th:first-child,td:first-child{text-align:left}thead{color:white;background:#18463e}
+td:last-child{font-weight:650}p{margin:8px 0}.better{color:#0a6956}.worse{color:#a03e1b}
+#note{border-left:4px solid #ae8139;padding:7px 13px;background:#f1e9da;margin:16px 0}
+#plot{display:grid;grid-template-columns:3em 1fr 5em;align-items:center;gap:5px}
+#plot i{display:block;background:#9a7549;height:12px}#plot i+i{background:#126457}
+#plot span{text-align:right}
+@media(max-width:620px){th,td{padding:8px 3px}table{font-size:13px}label:last-child{flex-basis:100%}#plot{font-size:14px}h1{font-size:27px}}
+</style>
+<main>
+<small>全域观战　30 个开局 × 2 个种子 × 3 个阶段</small>
+<h1>冬季缺粮与俸粮收支</h1>
+<p id="gate"></p>
+<form>
+<label>比较组<select id="pair">
+<option value="old23-new23">㉓ 旧版与新版</option><option value="old22-new22">㉒ 旧版与新版</option>
+<option value="old24-new24">㉔ 旧版与新版</option><option value="old22-new23">旧㉒与新㉓</option>
+<option value="new22-new23">新㉒与新㉓</option><option value="new23-new24">新㉓与新㉔</option>
+</select></label>
+<label>随机种子<select id="seed"><option value="">两组汇总</option><option>18402</option><option>20810</option></select></label>
+<label>剧本<select id="scene"><option value="">全部开局</option></select></label>
+</form>
+<div aria-live="polite">
+<h2 id="title"></h2>
+<p id="count"></p>
+<div id="plot"></div>
+<table><thead><tr><th>五年累计</th><th id="left"></th><th id="right"></th><th>变化</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="policy"></p>
+<p id="note"></p>
+</div>
+<footer>缺粮率按十二月至二月的非中立城旬计算。欠俸率按应发人次计算，金或粮任何一项不足即记一次。单城人数取全期峰值。条形长度按当前两组缺粮率中的较高值缩放。不同规则会改变战局，五年内出生的子女尚未入仕。</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:4});
+const labels={worldPct:'全图资源',realmPct:'单势力资源',oneSided:'势力存续分歧',shortagePoints:'冬季缺粮',arrearsPoints:'欠俸',smallLossPoints:'小势力灭亡'};
+const name=id=>(id.startsWith('new')?'新':'旧')+id.slice(-2);
+el('gate').textContent=data.admitted?'通过经济准入。':'未通过全部经济门槛，冬运保障保留为新局试行选项。';
+for(const [id,d] of Object.entries(data.cases))el('scene').add(new Option(d.title,id));
+function draw(){
+ const pair=el('pair').value, scene=el('scene').value, seed=el('seed').value, [a,b]=pair.split('-');
+ const samples=Object.entries(data.cases).filter(([k])=>!scene||k===scene).flatMap(([,s])=>seed?[s[seed]]:[s[18402],s[20810]]);
+ const sum=(k,f)=>samples.reduce((n,s)=>n+s[k][f],0);
+ const rate=(k,x,y)=>100*sum(k,x)/Math.max(1,sum(k,y));
+ el('title').textContent=scene?data.cases[scene].title:'全剧本汇总';
+ el('left').textContent=name(a);
+ el('right').textContent=name(b);
+ el('count').textContent=samples.length+' 对样本中，通过全部门槛的有 '+samples.filter(s=>!s[pair].length).length+' 对。';
+ const hunger=k=>rate(k,'hungryCities','winterCities');
+ const limit=Math.max(hunger(a),hunger(b),0.000001);
+ el('plot').innerHTML=[a,b].map((k,i)=>'<b>'+name(k)+'</b><div><i style="width:'+100*hunger(k)/limit+'%;background:'+(i?'#126457':'#9a7549')+'"></i></div><span>'+hunger(k).toFixed(4)+'%</span>').join('');
+ const rows=[['冬季缺粮率',hunger],['缺粮城旬','hungryCities'],['未付俸粮','grainGap'],['未付金俸','goldGap'],['欠俸率',k=>rate(k,'unpaid','persons')],['欠俸人次','unpaid'],['小势力灭亡','lost'],['单城人数峰值','peak']];
+ el('rows').innerHTML=rows.map(([label,field])=>{
+  const pct=typeof field==='function',read=k=>pct?field(k):field==='peak'?Math.max(...samples.map(s=>s[k].peak)):sum(k,field);
+  const x=read(a),y=read(b),d=y-x,unit=pct?'%':'';
+  return '<tr><td>'+label+'</td><td>'+fmt(x)+unit+'</td><td>'+fmt(y)+unit+'</td><td class="'+(d>0?'worse':d<0?'better':'')+'">'+(d>0?'+':'')+fmt(d)+(pct?' pp':'')+'</td></tr>';
+ }).join('');
+ el('policy').textContent=name(b)+' 在三至六月发运 '+fmt(sum(b,'spring'))+' 粮，低现金调防 '+fmt(sum(b,'relocations'))+' 人次。守城时累计留仓 '+fmt(sum(b,'retained'))+' 粮，期末市欠余额 '+fmt(sum(b,'credit'))+' 金。';
+ const failures=Object.entries(labels).map(([k,v])=>[v,samples.filter(s=>s[pair].includes(k)).length]).filter(([,n])=>n);
+ el('note').textContent=(failures.length?'同一对样本可能超出多项门槛。'+failures.map(([s,n])=>s+' '+n+' 对').join('，')+'。':'所选样本均通过。')+'pp 表示百分点。';
+}
+document.querySelector('form').onchange=draw;draw();
+</script></html>

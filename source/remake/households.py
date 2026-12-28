@@ -379,6 +379,10 @@ def _enlist(game, state, city, person):
     state.officers[key] = initialize_officer(definition, key, staff.officer_profile(person),
         year=state.year, faction_id=city.owner, loyalty=80, rules=game.catalog.rules, resolve_death_year=True)
     city.roster.officer_ids.append(key)
+    # The AI may purchase armor before the command's closing synchronization.
+    if 'equipment' in state.extension:
+        from . import equipment
+        equipment.register(game, state, state.officers[key])
 
 
 def _match_age(seed, target, woman):
