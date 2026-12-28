@@ -11,6 +11,11 @@
   ['san14-candidate-0521',['wei','魏','historical_arc_wei']],
   ['san14-candidate-0952',['shu','漢','historical_arc_han']],
   ['san14-candidate-0553',['wu','吳','historical_arc_wu']],
+  ['historical-han-ling',['han','漢']],
+  ['historical-han-shao',['han','漢']],
+  ['historical-han-xian',['han','漢']],
+  ['san14-candidate-0503',['wei','魏','historical_arc_wei']],
+  ['san14-candidate-0548',['wu','吳','historical_arc_wu']],
   ['san14-candidate-0032',['yuan_shu','仲',null]]
  ]);
  function imperial(faction,date,pending){
@@ -20,10 +25,32 @@
   return mark===rule[1]&&date.year*12+date.month>=year*12+month&&
    !(rule[2]&&pending?.has(rule[2]));
  }
+ // The grant in Jian'an 22 conferred ceremonial dress, not an accession.
+ function mayWearMian(faction,date,pending){
+  if(!date)return false;
+  const id=faction?.ruler_person_id;
+  if(id==='san14-candidate-0521'&&faction.id==='wei'&&faction.standard?.[0]==='魏'&&
+     date.year*12+date.month>=217*12+10)return true;
+  if(ceremonial.has(id)){
+   const code=id.slice(-4);
+   const mark=code==='0345'?'晉':code==='0945'?'漢':['0554','0578'].includes(code)?'吳':'魏';
+   const [name,y,m]=faction.standard||[];
+   const owner=mark==='漢'?'shu':mark==='吳'?'wu':'wei';
+   const choice=mark==='漢'?'han':mark==='吳'?'wu':mark==='晉'?'jin':'wei';
+   return faction.id===owner&&mark===name&&date.year*12+date.month>=y*12+m&&
+    !pending?.has('historical_arc_'+choice);
+  }
+  return imperial(faction,date,pending);
+ }
  const frontier=key=>({kind:'generated',fictional:true,original_id:null,
   path:'/assets/frontier/'+key+'.webp',width:224,height:224});
  function civilEntry(key){
   if(typeof key!=='string')return null;
+  if(root.ClerkBusts&&Object.hasOwn(root.ClerkBusts,key)){
+   if(key.startsWith('clerk-'))return {kind:'generated',fictional:true,original_id:null,
+    path:'/assets/court/people/bust/'+key+'.webp',width:274,height:274};
+   return frontier('bust/'+key);
+  }
   if(/^kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)$/.test(key))return frontier(key);
   if(/^local-[a-z_]{2,24}-(?:[1-9]|1[0-7])$/.test(key))return frontier(key);
   // Existing saves and expired candidate snapshots keep their original keys.
@@ -38,6 +65,7 @@
   let loading=null;
   const crowned=new Set();
   let liveYear=null;
+  const costumes=options.courtDress===false?null:root.CourtCostumes;
   // Rebuild once per live render, including restores and same-turn decisions.
   // The server removes the standard for a rejected accession. Setup previews
   // are evaluated separately, never changing this set.
@@ -46,7 +74,7 @@
    liveYear=date?.year??null;
    if(!date)return;
    const pending=new Set((catalog?.history_choices||[]).map(choice=>choice.kind));
-   for(const row of catalog?.factions||[])if(imperial(row,date,pending))crowned.add(row.ruler_person_id);
+   for(const row of catalog?.factions||[])if((costumes?mayWearMian:imperial)(row,date,pending))crowned.add(row.ruler_person_id);
   }
   const locale=()=>i18n?.locale==='ja'?'ja':'zh-Hant';
   const text=(tc,ja)=>locale()==='ja'?ja:tc;
@@ -96,13 +124,25 @@
    if(!Number.isInteger(width))return null;
    const dir=court?'/assets/court/rulers/':'/assets/officers/';
    const ratio=court?(closeUps[id]||.76):.69;
-   const row={kind:'painting',painting:framed(id,{path:dir+id+'.webp',width,height:width,crop:[(1-ratio)/2,.07,ratio]})};
+   const row={id,kind:'painting',painting:framed(id,{path:dir+id+'.webp',width,height:width,crop:[(1-ratio)/2,.07,ratio]})};
    row.later=later(id,row.painting);
-   if(reigns.has(id)&&court){
+   if(royalLeft[id]&&court){
     const width=id==='san14-candidate-0553'?887:1254;
     row.royal=framed(id,{path:dir+'imperial/'+id+'.webp',width,height:width,imperial:true,
      crop:[royalLeft[id]/1254,0,935/1254]});
     row.laterRoyal=later(id,row.royal);
+   }
+   const dress=costumes?.[id];
+   if(dress){
+    const look=(type,width,from)=>width&&({width,height:width,from,
+     imperial:type==='ceremony',daily:type==='daily',
+     path:'/assets/court/rulers/'+type+'/'+(from?'later/':'')+id+'.webp'});
+    row.daily=look('daily',dress.daily);
+    row.laterDaily=look('daily',dress.laterDaily,dress.from);
+    if(dress.ceremony){
+     row.royal=look('ceremony',dress.ceremony);
+     row.laterRoyal=look('ceremony',dress.laterCeremony,dress.from);
+    }
    }
    // Only immutable costume metadata is cached. Year, throne and failures
    // are evaluated again for each view, even within the same turn.
@@ -115,17 +155,22 @@
     const available=art=>art&&!failedPaths.has(art.path);
     const dated=art=>available(art)&&year>=art.from;
     let art=dated(row.later)?row.later:row.painting;
+    if(!enthroned&&available(row.daily)&&(ceremonial.has(row.id)||crowned.has(row.id))){
+     art=dated(row.laterDaily)?row.laterDaily:row.daily;
+    }
     if(enthroned&&row.royal){
      if(dated(row.laterRoyal))art=row.laterRoyal;
      else if(available(row.royal))art=row.royal;
     }
-    if(available(art))return {...art,enhanced:true,painted:true,crop:compact?art.crop:null};
+    const completeHead=costumes&&(art.imperial||art.daily||ceremonial.has(row.id));
+    if(available(art))return {...art,enhanced:true,painted:true,crop:compact&&!completeHead?art.crop:null};
     return null;
    }
    return row?.path&&!failedPaths.has(row.path)?row:null;
   }
-  function asset(id,size){return selectedAsset(entry(id),size,crowned.has(id));}
-  const assetPaths=row=>[row.laterRoyal?.path,row.later?.path,row.royal?.path,row.painting?.path,row.path];
+  function asset(id,size){return selectedAsset(entry(id),size,!costumes&&crowned.has(id));}
+  function ceremonyAvailable(id){return crowned.has(id)&&!!(entry(id)?.royal||ceremonial.has(id));}
+  const assetPaths=row=>[row.daily?.path,row.laterDaily?.path,row.laterRoyal?.path,row.later?.path,row.royal?.path,row.painting?.path,row.path];
   function failAsset(id,path){
    const row=entry(id);
    if(!row||typeof path!=='string'||!assetPaths(row).includes(path))return false;
@@ -143,6 +188,7 @@
    return value?`<img data-civil-portrait="${escape(key)}" data-civil-name="${escape(rawName||'')}" class="${className}" src="${escape(root.GamePaths?.asset(value.path)||value.path)}" width="${value.width}" height="${value.height}" alt="${escape(name?name+'・'+title:title)}" loading="lazy" decoding="async">`:`<span class="${className} civil-staff-placeholder" role="img" aria-label="${escape(title)}"></span>`;
   }
   function description(row,asset=null){
+   if(asset?.daily)return text('朝會常服・繪像','朝会の常服・肖像');
    if(asset?.imperial)return text('帝服繪像・非史實容貌','即位後の肖像・史実の容貌ではありません');
    if(asset?.painted&&asset.path.startsWith('/assets/officers/'))return text('武將繪像・非史實容貌','武将肖像・史実の容貌ではありません');
    if(asset?.painted)return text('君主繪像・非史實容貌','君主肖像・史実の容貌ではありません');
@@ -158,7 +204,8 @@
    const preset=asset?.crop&&(asset.center?'s'+asset.center[2]:asset.imperial?'royal-'+royalLeft[id]:Math.round(asset.crop[2]*100));
    let crop=preset?` data-face-crop="${preset}"`:'';
    if(preset&&asset.center)crop+=` data-face-x="${asset.center[0]}" data-face-y="${asset.center[1]}"`;
-   if(!preset&&(asset?.imperial||ceremonial.has(id)))crop+=' data-mian';
+   if(asset?.daily)crop+=' data-court-daily';
+   else if(!preset&&(asset?.imperial||ceremonial.has(id)))crop+=' data-mian';
    if(asset?.mirror)crop+=' data-face-mirror';
    const image=available?`<img data-portrait-image${crop} src="${escape(displayedPath(asset.path))}" width="${width}" height="${height}" alt="${escape(alt)}" loading="lazy" decoding="async" draggable="false">`:
     `<span class="portrait-placeholder" role="img" aria-label="${escape(alt)}"></span>`;
@@ -168,7 +215,7 @@
     `<span aria-hidden="true" class="portrait-seal${Array.from(stamp).length>3?' long-name':''}"><span>${escape(stamp)}</span></span>`:'';
    return `<span class="portrait-frame">${image}${mark}</span>${source?`<span class="portrait-source" data-l10n-native="${locale()}">${escape(available?description(row,asset):missing)}</span>`:''}`;
   }
-  function html(id,name,{size='roster',source=false,enthroned=crowned.has(id),year}={}){
+  function html(id,name,{size='roster',source=false,enthroned=!costumes&&crowned.has(id),year}={}){
    if(!SIZES.has(size))size='roster';
    const safeId=typeof id==='string'&&personPattern.test(id)?id:'';
    const preview=Number.isInteger(year)?`data-portrait-year="${year}" `:'';
@@ -217,7 +264,7 @@
    }
    return loading;
   }
-  return Object.freeze({load,html,personId,entry,asset,failAsset,civilEntry,civilAsset,civilHtml,registerGenerated,imperial,registerReigns,refresh,imageError,get status(){return loading?'ready':'idle';}});
+  return Object.freeze({load,html,personId,entry,asset,failAsset,civilEntry,civilAsset,civilHtml,registerGenerated,imperial,mayWearMian,ceremonyAvailable,registerReigns,refresh,imageError,get status(){return loading?'ready':'idle';}});
  }
  if(typeof module==='object'&&module.exports)module.exports={create,civilEntry};else root.GamePortraits=create();
 })(typeof window==='object'?window:globalThis);

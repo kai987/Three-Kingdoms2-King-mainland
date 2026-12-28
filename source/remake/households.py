@@ -54,11 +54,13 @@ def configure(game, state):
 def recruit(game, state, number, origin, rate):
     person = staff._immutable_record(game, state, number)
     gender = 'female' if staff._seed(f'gender2:{state.seed}:{number}') % 100 < rate else 'male'
-    original = state.extension['civil_staff']['schema'] == staff.SCHEMA
+    schema = state.extension['civil_staff']['schema']
+    original = schema == staff.SCHEMA
+    expanded = schema == staff.REGIONAL_SCHEMA
     culture = staff._culture(game, origin, original=original)
     draw = staff._seed(f'face2:{state.seed}:{number}:{origin}')
     if culture and not original:
-        name, portrait = art.local_staff.choose(culture, gender, draw)
+        name, portrait = art.local_staff.choose(culture, gender, draw, expanded=expanded)
         person.update(name=name, origin=origin, gender=gender, portrait=portrait, female_rate=rate)
         return person
     if culture:
@@ -67,12 +69,12 @@ def recruit(game, state, number, origin, rate):
         person['name'] = art.local_staff.LEGACY_NAMES[culture][slot]
         old = f'local-{culture}-{slot+1}'
     else:
-        pool = staff.PORTRAIT_POOLS[gender]
-        old = pool[draw % len(pool)]
+        pool = staff.PREVIOUS_POOLS[gender]
+        old = art.local_staff.home_face(gender, draw) if expanded else pool[draw % len(pool)]
         if gender == 'female':
             person['name'] = person['name'][:2] + GIVEN[gender][draw % len(GIVEN[gender])]
     area = art.region(origin, culture)
-    portrait = art.local(area, gender) if draw // 17 % 3 == 0 else old
+    portrait = art.local(area, gender) if not expanded and draw // 17 % 3 == 0 else old
     person.update(origin=origin, gender=gender, portrait=portrait, female_rate=rate)
     return person
 

@@ -11,7 +11,7 @@ import re
 
 from .errors import GameError
 from . import family_portraits, clerk_pool
-from .local_portrait_data import WEIGHTS
+from .local_portrait_data import WEIGHTS, PREVIOUS_WEIGHTS
 from . import rim_sites, silk_road, local_staff, command_books, historical_campaigns, payroll, view_transport
 from .officers import (OfficerProfile, PersonDefinition, initialize_officer,
                        is_generated_ref, year_state, YearState)
@@ -19,7 +19,8 @@ from .officers import (OfficerProfile, PersonDefinition, initialize_officer,
 
 # Keep the v1 random namespaces for historical profiles and replays.
 SCHEMA = 'tk2-civil-staff-v1'
-REGIONAL_SCHEMA = 'tk2-civil-staff-v2'
+PREVIOUS_SCHEMA = 'tk2-civil-staff-v2'
+REGIONAL_SCHEMA = 'tk2-civil-staff-v3'
 # Membership is fixed for this catalog version. No per-candidate roster scan.
 ADMIN_SEATS = frozenset((*rim_sites.SITES, *silk_road.SITES))
 RULES = dict(hire_gold=60, monthly_salary=payroll.CLERK_GOLD, monthly_salary_grain=payroll.CLERK_GRAIN,
@@ -31,13 +32,17 @@ SPECIALTIES = ('commerce', 'farming', 'recruitment')
 LEGACY_PORTRAITS = ('clerk-1', 'clerk-2', 'clerk-3')
 PORTRAIT_POOLS = {
     'male': tuple(f'clerk-{number:02d}' for number in range(1, 8)),
-    'female': tuple(f'clerk-{number:02d}' for number in range(8, 11)),
+    'female': tuple(f'clerk-{number:02d}' for number in range(8, 21)),
 }
-PORTRAITS = (family_portraits.KEYS[:96] + LEGACY_PORTRAITS + PORTRAIT_POOLS['male'] + PORTRAIT_POOLS['female']
+# Preserve the complete numeric event dictionary prefix, including retired identities.
+PREVIOUS_POOLS = dict(PORTRAIT_POOLS, female=PORTRAIT_POOLS['female'][:3])
+PORTRAITS = (family_portraits.KEYS[:96] + LEGACY_PORTRAITS + PREVIOUS_POOLS['male'] + PREVIOUS_POOLS['female']
              + tuple(f'local-{key}-{i}' for key in local_staff.LEGACY_NAMES for i in range(1,6))
              + family_portraits.KEYS[96:]
-             + tuple(f'local-{key}-{i}' for key, pools in WEIGHTS.items() for rows in pools
-                     for i, _ in rows if i > 5 or key not in local_staff.LEGACY_NAMES))
+             + tuple(f'local-{key}-{i}' for key, pools in PREVIOUS_WEIGHTS.items() for rows in pools
+                     for i, _ in rows if i > 5 or key not in local_staff.LEGACY_NAMES)
+             + PORTRAIT_POOLS['female'][3:]
+             + tuple(f'local-{key}-{i}' for key, pools in WEIGHTS.items() for i, _ in pools[1][6:]))
 _ID = re.compile(r'clerk-([0-9]{6,12})\Z')
 _CITY_FIELDS = {'owner', 'owner_since_tick', 'shortage_since_month',
                 'zero_since_tick', 'last_checked_month', 'misses',
@@ -145,8 +150,7 @@ def _ledger(state, city):
 
 def empty(campaign, state):
     """A valid save skeleton; no candidates, income, events or random draws."""
-    regional = any(_culture(campaign, key) for key in state.cities)
-    pool = dict(schema=REGIONAL_SCHEMA if regional else SCHEMA,
+    pool = dict(schema=REGIONAL_SCHEMA,
                 rng=dict(state=_seed(f'{SCHEMA}:appearance:{state.seed}'), draws=0),
                 next_id=1, cities={key: _ledger(state, city) for key, city in state.cities.items()},
                 people={}, last_payroll_month=month_index(state))
@@ -168,7 +172,8 @@ def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=
     names = getattr(campaign.catalog, 'historical_names', None)
     if names is None:
         names = frozenset(row['name'] for row in campaign.catalog.by_id.values())
-    record = _identity_template(state.seed, number, frozenset(names), legacy, legacy_portrait, previous)
+    expanded = state.extension['civil_staff']['schema'] == REGIONAL_SCHEMA
+    record = _identity_template(state.seed, number, frozenset(names), legacy, legacy_portrait, previous, expanded)
     return dict(record, profile=record['profile'].copy())
 
 
@@ -192,13 +197,14 @@ def _recruit_record(campaign, state, number, origin):
             portrait = f'local-{culture}-{index+1}'
         else:
             name, portrait = local_staff.choose(_culture(campaign, origin), gender,
-                                                _seed(f'face3:{state.seed}:{number}:{origin}'))
+                                                _seed(f'face3:{state.seed}:{number}:{origin}'),
+                                                expanded=state.extension['civil_staff']['schema'] == REGIONAL_SCHEMA)
         person.update(origin=origin, gender=gender, name=name, portrait=portrait)
     return person
 
 
 @lru_cache(maxsize=4096)
-def _identity_template(seed, number, names, legacy, legacy_portrait, previous=False):
+def _identity_template(seed, number, names, legacy, legacy_portrait, previous=False, expanded=True):
     random = _seed(f'{SCHEMA}:person:{seed}:{number}')
 
     def draw():
@@ -234,8 +240,10 @@ def _identity_template(seed, number, names, legacy, legacy_portrait, previous=Fa
         # A separate draw leaves names, abilities and the appearance RNG intact.
         gender_roll = _seed(f'{SCHEMA}:gender:{seed}:{number}') % 10
         gender = 'male' if gender_roll < 7 else 'female'
-        portraits = PORTRAIT_POOLS[gender]
-        person.update(gender=gender, portrait=portraits[portrait_roll % len(portraits)])
+        portraits = PREVIOUS_POOLS[gender]
+        portrait = (local_staff.home_face(gender, portrait_roll) if expanded else
+                    portraits[portrait_roll % len(portraits)])
+        person.update(gender=gender, portrait=portrait)
     return person
 
 
@@ -877,7 +885,7 @@ def migrate_profiles(campaign, state):
 def validate(campaign, state, *, allow_legacy_profiles=False):
     pool = state.extension['civil_staff']
     if (not isinstance(pool, dict) or set(pool) - {'discharges',clerk_pool.FIELD} != {'schema', 'rng', 'next_id', 'cities', 'people', 'last_payroll_month'}
-            or pool['schema'] not in (SCHEMA, REGIONAL_SCHEMA)):
+            or pool['schema'] not in (SCHEMA, PREVIOUS_SCHEMA, REGIONAL_SCHEMA)):
         raise ValueError('Civil staff pool schema')
     m, tick = month_index(state), _tick(state)
     if (not isinstance(pool['rng'], dict) or set(pool['rng']) != {'state', 'draws'}

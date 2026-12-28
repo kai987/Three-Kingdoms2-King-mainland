@@ -265,6 +265,21 @@ def regional_art_static_assets():
         if not re.fullmatch(r'[a-z0-9_-]{1,100}', key) or not isinstance(side, int) or side < 160:
             raise ValueError('Invalid officer painting')
         names.append(f'officers/{key}')
+    busts = json.loads(registry.split('globalThis.ClerkBusts=Object.freeze(', 1)[1].split(');', 1)[0])
+    for key in busts:
+        if not re.fullmatch(r'(?:local-[a-z_]{2,24}-[0-9]{1,2}|kin-[0-9]{2,3}|clerk-[0-9]{2})', key):
+            raise ValueError('Invalid clerk bust')
+        folder = 'court/people' if key.startswith('clerk-') else 'frontier'
+        names.append(f'{folder}/bust/{key}')
+    dress = json.loads(registry.split('globalThis.CourtCostumes=Object.freeze(', 1)[1].split(');', 1)[0])
+    for key, variants in dress.items():
+        if not re.fullmatch(r'(?:san14-candidate-[0-9]{4}|historical-han-[a-z]+)', key):
+            raise ValueError('Invalid ceremonial portrait')
+        for kind in ('daily', 'ceremony'):
+            if kind in variants:
+                names.append(f'court/rulers/{kind}/{key}')
+            if 'later' + kind.title() in variants:
+                names.append(f'court/rulers/{kind}/later/{key}')
     # Only ship dated variants listed alongside the officer framing data.
     later = json.loads(registry.split('globalThis.PortraitLater=Object.freeze(', 1)[1].split(');', 1)[0])
     for identity, frame in later.items():

@@ -467,17 +467,17 @@ class FrontierIdentities(TestCase):
         folder = ROOT/'docs/verification/turn25'
         roster = json.loads((folder/'officers.json').read_text())
         poses = Counter(v[0] for v in roster.values())
-        paintings = json.loads((folder/'selected.json').read_text())
+        paintings = json.loads((folder.parent/'art31/selected.json').read_text())
         hashes = set()
         seen = set()
         self.assertEqual(len(local_staff.NAMES),61)
-        self.assertEqual(len(paintings),732)
+        self.assertEqual(len(paintings),1220)
         for key in ('paithan','vijayapuri','ujjain','zhouhu'):
             self.assertEqual(local_staff.locale(key),key)
         for sex, gender in enumerate(('male','female')):
             counts = Counter()
             for group,names in local_staff.NAMES.items():
-                self.assertEqual(len(set(names)),12)
+                self.assertEqual(len(set(names)),20)
                 roll = 0
                 for slot,(key,w) in zip(local_staff.SLOTS[gender],civil_staff.WEIGHTS[group][sex],strict=True):
                     face = f'local-{group}-{key}'
@@ -486,7 +486,7 @@ class FrontierIdentities(TestCase):
                     for r in (roll,roll+w-1):
                         self.assertEqual(local_staff.choose(group,gender,r), (names[slot-1],face))
                     roll += w
-                    path = ROOT/'game/assets/frontier'/(face+'.webp')
+                    path = ROOT/'game/assets/frontier/bust'/(face+'.webp')
                     sha = sha256(path.read_bytes()).hexdigest()
                     info = paintings[face]
                     self.assertEqual(sha,info[4])
@@ -523,6 +523,9 @@ class FrontierIdentities(TestCase):
                     args=(s.game,state,number,city) + ((70,) if recruit==households.recruit else ())
                     ledger['schema']=staff.SCHEMA
                     old=recruit(*args)
+                    ledger['schema']=staff.PREVIOUS_SCHEMA
+                    prior=recruit(*args)
+                    self.assertLessEqual(int(prior['portrait'].split('-')[-1]),17)
                     ledger['schema']=staff.REGIONAL_SCHEMA
                     new=recruit(*args)
                     self.assertEqual(new,recruit(*args))
@@ -555,7 +558,10 @@ class FrontierIdentities(TestCase):
             current=civil_staff._recruit_record(s.game,state,int(person['id'].split('-')[1]),'saro')
             self.assertEqual((current['portrait'],current['name']),('local-saro-2','昔達'))
             state.extension['civil_staff']['schema']=civil_staff.REGIONAL_SCHEMA
-            self.assertEqual((person['profile'],person['gender']),(current['profile'],current['gender']))
+            # The candidate pipeline separately assigns command aptitude after the identity draw.
+            number=int(person['id'].split('-')[1])
+            self.assertEqual(person['profile'],dict(current['profile'],leadership=civil_staff._leadership(state,number)))
+            self.assertEqual(person['gender'],current['gender'])
             row['candidate']['portrait']='local-saro-4'
             with self.assertRaisesRegex(ValueError,'identity'):
                 civil_staff.validate(s.game,state)
@@ -608,10 +614,10 @@ class SouthernCourt(TestCase):
             person=civil_staff._recruit_record(s.game,t,n,'shangjun')
             self.assertEqual(person['profile'],civil_staff._immutable_record(s.game,t,n)['profile'])
             self.assertIn(person['name'],local_staff.NAMES['xiongnu'])
-            self.assertTrue((ROOT/'game/assets/frontier'/(person['portrait']+'.webp')).exists())
+            self.assertTrue((ROOT/'game/assets/frontier/bust'/(person['portrait']+'.webp')).exists())
             portraits.add(person['portrait'])
         self.assertEqual(portraits,{'local-xiongnu-'+str(i) for group in civil_staff.WEIGHTS['xiongnu'] for i,_ in group})
-        self.assertEqual(len(portraits),12)
+        self.assertEqual(len(portraits),20)
         t.cities['shangjun'].owner='wei'
         self.assertEqual(civil_staff._recruit_record(s.game,t,n,'shangjun'),person)
 

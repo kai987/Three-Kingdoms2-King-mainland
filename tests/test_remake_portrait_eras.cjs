@@ -14,7 +14,8 @@ const sizes=['roster','library','battle','duel','detail'];
 const wu={id:'wu',standard:['吳',229,4],ruler_person_id:'san14-candidate-0553'};
 let scans=0,renders=0;
 const catalog={get factions(){scans++;return [wu]}};
-const faces=create();
+// Verify legacy framing separately from test_remake_court_dress.cjs.
+const faces=create({courtDress:false});
 function set(year,imperial=false){
  faces.registerReigns(imperial?catalog:{factions:[]},year&&{year,month:12});
  if(year&&imperial)renders++;

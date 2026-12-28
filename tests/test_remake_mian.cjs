@@ -2,7 +2,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
-const faces=require('../game/portraits.js').create();
+// Verify legacy framing separately from test_remake_court_dress.cjs.
+const faces=require('../game/portraits.js').create({courtDress:false});
 const framing=new Map(require('../docs/verification/turn25/frames.json').map(r=>[r.path,r]));
 const rows=require('../docs/verification/map-564/portraits.json').map(r=>({...r,...framing.get(r.path)}));
 const css=fs.readFileSync(__dirname+'/../game/portraits.css','utf8');

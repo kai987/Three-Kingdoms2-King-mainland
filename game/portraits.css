@@ -246,3 +246,27 @@ body .portrait-frame .portrait-placeholder,body .civil-staff-placeholder{
 
 /* Reframed portraits, horizontal limit 25 degrees */
 img[data-face-crop="s490"]{--face-half:24.5%;--face-zoom:2.0408163265}
+
+/* These assets are already framed from the crown to just below the chin. */
+body .portrait-frame img:is([data-court-daily],[data-mian],[src*="/bust/"]),
+body img[data-civil-portrait][src*="/bust/"]{object-position:50% 0}
+/* Keep wide hairstyles inside the frame in the roster and family book. */
+body .portrait-frame:has(img[src*="/bust/"]){aspect-ratio:1;width:auto}
+body .portrait-frame img[src*="/bust/"]{object-fit:contain}
+/* The wide horizontal boards on the Han trio, Cao Huan and Sun Xiu are
+   already framed at the edges. Oblique boards leave space beside the head. */
+body .portrait-frame img[data-mian]{object-fit:contain;background:#0a211f}
+body .portrait-frame img[data-mian]:not([src*="/ceremony/"]){
+ object-fit:cover;object-position:50% 0
+}
+body .portrait-detail .portrait-frame:has(img[data-mian][src*="/ceremony/"]){
+ width:160px;height:160px;max-width:100%
+}
+@media(max-width:600px){
+ body .portrait-detail .portrait-frame:has(img[data-mian][src*="/ceremony/"]){width:120px;height:120px}
+}
+.court-dress{margin-block:.6rem}
+.court-dress summary{color:#ffdf9e;cursor:pointer;padding:.35rem 0}
+.court-dress .portrait-detail{display:block;width:min(100%,320px);margin:.5rem auto}
+.court-dress .portrait-detail .portrait-frame:has(img[data-mian]){width:100%;height:auto;aspect-ratio:4/5}
+body .court-dress .portrait-detail .portrait-frame:has(img[data-mian][src*="/ceremony/"]){width:100%;height:auto;aspect-ratio:1}

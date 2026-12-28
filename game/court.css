@@ -1653,11 +1653,14 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 @media(prefers-reduced-motion:reduce){#chapter-loading::before{animation:none}}
 
 
-/* Keep ceremonial boards, both rows of beads and the chin in the preview.
-   Compact portraits retain their independent face coordinates. */
-#inspector #setup-summary .portrait-frame:has(img[data-mian]){container-type:size;background:#0a211f}
-#inspector #setup-summary .portrait-frame img[data-mian]{
- --face-y:0%;max-width:145cqh;margin-inline:auto
+/* Portraits already framed to include the crown. Anchor the top even in wide layouts. */
+#inspector :is(#setup-summary,.owner) .portrait-frame:has(img:is([data-mian],[data-court-daily])){container-type:size;background:#0a211f}
+#inspector :is(#setup-summary,.owner) .portrait-frame img:is([data-mian],[data-court-daily]){
+ --face-y:0%;max-width:110cqh;margin-inline:auto;object-position:50% 0
+}
+#inspector :is(#setup-summary,.owner) .portrait-frame img[data-mian]{object-fit:contain}
+@container (min-aspect-ratio: 3/4){
+ #inspector :is(#setup-summary,.owner) .portrait-frame img[data-mian]:not([src*="/ceremony/"]){object-fit:cover;max-width:127cqh}
 }
 
 /* Leave room for both the banner and seal beside longer translated names. */

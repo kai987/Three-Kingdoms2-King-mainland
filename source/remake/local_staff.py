@@ -4,6 +4,8 @@ Order is fixed for saved identities. Names are stylised transcriptions,
 not attestations of historical individuals. Skills never depend on origin.
 """
 from .world_campaign import PARENT, SITES
+from .clerk_names import WOMEN
+from .local_portrait_data import WEIGHTS, PREVIOUS_WEIGHTS, HOME_WEIGHTS
 
 # Original order is part of the saved identity and early family algorithms.
 LEGACY_NAMES = {
@@ -137,8 +139,10 @@ _ADDITIONS = {
     'paithan': '婆悉提 迦多 達摩那 羅提 伽蓮 蘇婭 優妮',
     'vijayapuri': '悉利達 勝摩 訶利多 伊羅娜 珠娑 曼伽 莉達',
 }
-NAMES = {key: first + tuple(_ADDITIONS[key].split()) for key, first in _BASE.items()}
-SLOTS = {'male': (1, 2, 3, 6, 7, 8), 'female': (4, 5, 9, 10, 11, 12)}
+# Eight new fictional transcriptions per locale. Keep the twelve saved labels in place.
+NAMES = {key: first + tuple(_ADDITIONS[key].split()) + tuple(WOMEN[key].split())
+         for key, first in _BASE.items()}
+SLOTS = {'male': (1, 2, 3, 6, 7, 8), 'female': (4, 5, *range(9, 21))}
 
 
 def locale(city_id, camp=None, silk_court=None, *, original=False):
@@ -156,11 +160,25 @@ def locale(city_id, camp=None, silk_court=None, *, original=False):
     return {'liucheng':'wuhuan','guonei':'goguryeo'}.get(city_id)
 
 
-def choose(culture, gender, roll, excluded=()):
-    """Choose once from six measured faces. Remove used family slots before drawing."""
-    from .local_portrait_data import WEIGHTS
+def home_face(gender, roll, excluded=()):
+    """Draw once from the generic roster, renormalizing after family exclusions."""
+    first = 8 if gender == 'female' else 1
+    rows = HOME_WEIGHTS[gender == 'female']
+    draw = roll % (10000 if not excluded else max(1, sum(
+        w for i, w in enumerate(rows, first) if f'clerk-{i:02d}' not in excluded)))
+    for slot, weight in enumerate(rows, first):
+        key = f'clerk-{slot:02d}'
+        if key not in excluded:
+            if draw < weight:
+                return key
+            draw -= weight
+    return None
+
+
+def choose(culture, gender, roll, excluded=(), *, expanded=True):
+    """Choose from the measured roster for this save. Remove used family slots before drawing."""
     slots = SLOTS[gender]
-    rows = WEIGHTS[culture][gender == 'female']
+    rows = (WEIGHTS if expanded else PREVIOUS_WEIGHTS)[culture][gender == 'female']
     if excluded:
         available = [(slot, key, weight) for slot, (key, weight) in zip(slots, rows)
                      if f'local-{culture}-{key}' not in excluded]

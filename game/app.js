@@ -1023,7 +1023,7 @@ function selectFaction(){
   // Resolve reigns once per opening. A running game's rulers must not leak into a preview.
   const crowned=new Set();
   if(typeof GamePortraits!=='undefined'){
-   for(const row of byId.values())if(GamePortraits.imperial?.(row,option))crowned.add(row.ruler_person_id);
+   for(const row of byId.values())if((GamePortraits.mayWearMian||GamePortraits.imperial)?.(row,option))crowned.add(row.ruler_person_id);
   }
   setupPreview={...option,crowned,faction:preferred,focus,district:setupPreview?.district?focus:null};
   const retained=keep?.fromList&&$('#inspector .court-scroll');
@@ -1313,7 +1313,7 @@ function previewRulerPortrait(preview,chosen){
  // cannot identify a ruler after succession, so neither is used as a fallback.
  const rulerId=preview.faction_rulers?.[chosen.id];
  const personId=chosen.ruler_person_id??(rulerId!==undefined?GamePortraits.personId(view.catalog,rulerId):null);
- const enthroned=GamePortraits.imperial?.(chosen,preview)??false;
+ const enthroned=(GamePortraits.mayWearMian||GamePortraits.imperial)?.(chosen,preview)??false;
  return personId?`<span class="setup-ruler-portrait">${GamePortraits.html(personId,chosen.captain||'',{size:'detail',enthroned,year:preview.year})}</span>`:'';
 }
 function factionDisplayName(row){
@@ -4491,11 +4491,13 @@ function personProfileHead(id,p,mode,record){
  }).join('');
  const troops=record?`兵力 <strong data-officer-profile-troops>${escapeHtml(record.troops)}</strong> · `:'';
  const note=p.politics_source==='estimated'?battleText('* 政治為本作估算。','* 政治は本作の推定値です。'):'';
+ const ceremony=mode==='live'&&GamePortraits.ceremonyAvailable?.(p.person_id)?
+  `<details class="court-dress"><summary>${battleText('大典冕服','大典の冕服')}</summary>${GamePortraits.html(p.person_id,p.name,{size:'detail',enthroned:true})}</details>`:'';
  return `<div class="person-profile-head" tabindex="-1" data-officer-profile="${escapeHtml(id)}" data-officer-profile-mode="${mode}">${portraitHtml(id,'detail',true,p.person_id,p.name)}<div class="person-profile-summary">
   <dl class="person-abilities">${ratings}</dl>
   <p>${battleText('年齡','年齢')} ${ageLabel(age)} · ${troops}<span>经</span> ${experience} ${note}</p>${mode==='live'?personPayroll(record):''}
   <p class="small">${battleText('統率 50 時攻軍、攻城與防禦為 100%，每 10 點增減 6%，不影響機動與破城。太守統率強化反擊與城門耐久。武力影響戰法傷害、單挑與募兵。','統率 50 で対部隊攻撃・攻城・防御は 100％、10 ごとに 6％増減します。機動・破城は変わりません。太守の統率は反撃と城門の耐久に、武力は戦法の威力・一騎討ち・募兵に影響します。')}</p>
- </div></div>${officerBiographySection(p.person_id)}`;
+ </div></div>${ceremony}${officerBiographySection(p.person_id)}`;
 }
 function personRosterStats(record,ruler,opening=false){
  const health=escapeHtml(record.health??'—'),loyalty=escapeHtml(GameOfficerChoices.loyalty(record,{isRuler:ruler}));

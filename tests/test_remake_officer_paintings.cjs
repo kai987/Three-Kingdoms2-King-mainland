@@ -6,7 +6,8 @@ require('../game/officer-paintings.js');
 require('../game/regional-art.js');
 const {create}=require('../game/portraits.js');
 const index=require('../game/assets/portraits/index.json');
-const faces=create({fetch:async()=>({ok:true,json:async()=>index})});
+// Verify legacy framing separately from test_remake_court_dress.cjs.
+const faces=create({courtDress:false,fetch:async()=>({ok:true,json:async()=>index})});
 const roster=Object.keys(OfficerPaintings),rulers=Object.keys(CourtRulers);
 const ids=new Set([...roster,...rulers]);
 assert.deepEqual([roster.length,rulers.length,ids.size],[1121,122,1243]);

@@ -2,10 +2,10 @@
 from itertools import combinations
 
 from . import economic_regions, local_staff
-from .local_portrait_data import WEIGHTS
+from .local_portrait_data import WEIGHTS, PREVIOUS_WEIGHTS
 
 KEYS = tuple(f'kin-{i:02d}' for i in range(1, 361))
-EDITION = 3
+EDITION = 4
 REGIONS = (
     'plain', 'jiangdong', 'shu', 'south', 'steppe', 'northeast', 'wa', 'islands',
     'tarim', 'sogd', 'persia', 'central', 'gandhara', 'india', 'funan', 'pyu',
@@ -122,19 +122,22 @@ _BY_REGION = {area: tuple(k for k in local_staff.NAMES if _LOOKUP[k] == area)
               for area in REGIONS}
 
 
-def _family_face(ordered, gender, roll, blocked, culture):
+def _family_face(ordered, gender, roll, blocked, culture, expanded):
+    pools = WEIGHTS if expanded else PREVIOUS_WEIGHTS
     # Prefer a local home in the same region. Families without a matching
     # home use one of the regional cultures, never the city of a later transfer.
     for area in ordered:
         locales = _BY_REGION[area]
         if locales and (area not in REGIONS[:4] or culture in locales):
             group = culture if culture in locales else locales[roll % len(locales)]
-            if all(f'local-{group}-{key}' in blocked for key, _ in WEIGHTS[group][gender == 'female']):
+            if all(f'local-{group}-{key}' in blocked for key, _ in pools[group][gender == 'female']):
                 return None
-            return local_staff.choose(group, gender, roll // len(locales), blocked)[1]
+            return local_staff.choose(group, gender, roll // len(locales), blocked, expanded=expanded)[1]
+        if expanded and area in REGIONS[:4]:
+            return local_staff.home_face(gender, roll, blocked)
         choices = [local(area, gender)]
         if area in REGIONS[:4]:
-            choices += [f'clerk-{i:02d}' for i in (range(8,11) if gender == 'female' else range(1,8))]
+            choices += [f'clerk-{i:02d}' for i in (range(8, 11) if gender == 'female' else range(1,8))]
         free = [key for key in choices if key not in blocked]
         if free:
             return free[roll % len(free)]
@@ -158,14 +161,14 @@ def descendant(weights, gender, roll, parent_faces, sibling=0, *, edition=EDITIO
             totals[style] = totals.get(style, 0) + weights[key]
         ranked = sorted(totals, key=lambda k: (-totals[k], k))
         choices = _multi_faces(min(4, len(ordered)), ranked, gender)
-    if edition == 3:
+    if edition >= 3:
         # A single seed for the parents, a stable rank for each same-sex child.
         # Reuse only after exhausting the pool, retaining all earlier assignments.
         blocked, cycle = set(parent_faces), []
         for i in range(sibling + 1):
             face = next((k for k in choices if k not in blocked), None)
             if face is None:
-                face = _family_face(ordered, gender, roll + 7919*i, blocked, culture)
+                face = _family_face(ordered, gender, roll + 7919*i, blocked, culture, edition >= 4)
             if face is None:
                 return cycle[sibling % len(cycle)]
             blocked.add(face)
