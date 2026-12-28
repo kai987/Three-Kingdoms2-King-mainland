@@ -1,0 +1,10 @@
+{
+  "id": "red-fleet",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. Zhou Yu commanding at Red Cliffs. Correct the dislocated lower arm that emerges from behind his waist and cape. Completely REMOVE the phantom hand on the foreground gunwale and arm behind his back including arm bracer. Replace that spot with plain weathered wood rail and dark natural drapery of the red cloak. Let the far arm be entirely concealed on the FAR SIDE of his torso. His ONE visible arm is the near arm pointing out to the burning fleet on the right, with an unbroken shoulder, upper arm, elbow, forearm, wrist and one realistic hand. The cape only attaches to his shoulder. Keep the rowers distinct on the right, their hands and oar separate. No other hands on the rail.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/red-fleet.png"
+  ],
+  "name": "fix-red-fleet",
+  "file": "exec-a1a4a136-a4c1-4227-aa7d-2dcbeefbf461.png"
+}

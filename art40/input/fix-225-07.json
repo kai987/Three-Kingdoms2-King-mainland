@@ -1,0 +1,11 @@
+{
+  "id": "225-07",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. The SINGLE essential correction is Zhuge Liang's unmistakable traditional guanjin (Kongming scholar headcloth), on The man at center walking with feather fan in gray linen next to the local guide who points ahead beyond bridge. Age 44. Retain his pose, keep guide unhatted. Use reference image THREE ONLY to model the distinctive headpiece worn by Zhuge Liang on the LEFT teaching the young ruler. Copy that exact distinctive silhouette and textile closely. Tall but proportionate structured dark midnight-blue soft silk head-wrap swept high and rounded over the forehead, curving over backwards, five fine curved pale blue raised ribs following the folds from narrow browband over the crown, tiny bronze round boss on the dark browband, two soft long dark narrow trailing cloth ties at the nape. Woven cloth, not metal, no crest or wings. Absolutely no small bun cap, plain box hat, official's hat, or head exposed on top. Crown entirely visible with air above, natural perspective. Do NOT import figures, table or setting or the age from the third reference. The entire target composition and light remain those of the SECOND painting.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/225-07.png",
+    "build/art40/input/base-155.png"
+  ],
+  "name": "fix-225-07",
+  "file": "exec-74d6c785-383c-4d0e-a308-56f599c2b57b.png"
+}

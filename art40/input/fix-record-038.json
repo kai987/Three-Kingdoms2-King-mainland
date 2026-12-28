@@ -1,0 +1,11 @@
+{
+  "id": "record-038",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. Make the smallest change to the headgear only, everything else should remain as in reference TWO. Match Zhuge Liang to the headpiece in image THREE. The young man on LEFT holding the feather fan before Sun Quan, age 27 is Zhuge Liang. Keep the face, age and costume and paint only HIS headwear as the iconic Zhuge Liang guanjin, the one on the LEFT scholar in reference THREE: tall rounded swept-back pleated midnight-blue fabric cap, graceful backward curve over brow, five thin lighter blue curved piping seams, narrow embroidered browband with a small round bronze stud in front and two thin dark cloth streamers trailing down behind the nape, not a hard official hat nor a topknot. Leave air above the highest point. Keep identical scene, gestures, colors and realistic anatomy, including all other costumes, no added figures, props or lettering. Full-bleed wide 16:9.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "game/assets/loading/history/record-038.webp",
+    "build/art40/input/base-155.png"
+  ],
+  "name": "fix-record-038",
+  "file": "exec-20b40bcb-ca35-4072-83d7-1eaf674dbc2b.png"
+}

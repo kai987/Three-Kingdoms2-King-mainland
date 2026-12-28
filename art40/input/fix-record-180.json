@@ -1,0 +1,10 @@
+{
+  "id": "record-180",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. Victory at Taoxi, an older Jiang Wei on a white horse directing his men. His old spear looks like part of the sleeve, the shaft is missing, and the arm too long. Completely REMOVE the short partial spear from his outstretched hand. Repaint that area with distant landscape then natural ordinary EMPTY BARE HAND giving a signal forwards with open palm and fingers together. His far arm lifted to shoulder height, elbow slightly bent, not stretched, forearm in perspective, hand and wrist proportional, no weapon in that hand. The other hand holds reins at his waist. Only two arms. Keep the grey-streaked hair, pose on the white horse, dark green cloak, people and carts crossing the river and the battle behind.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/record-180.png"
+  ],
+  "name": "fix-record-180",
+  "file": "exec-aeb827bf-8792-4841-ba63-535d81838d64.png"
+}

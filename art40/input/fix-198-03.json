@@ -1,0 +1,11 @@
+{
+  "id": "198-03",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. Lu Bu on the parapet of Xiapi in the rain AD198. Use image THREE ONLY for the exact MODEL of the weapon. In image TWO Lu Bu currently has a single-sided crescent, missing the right blade. His weapon is the unique Fangtian Huaji. Make the pole DEAD STRAIGHT, vertical, a single centered steel spearhead pointing straight up, below it a matched symmetrical pair of TWO crescent moon STEEL side blades on opposite sides, one LEFT AND one RIGHT of the central shaft. Openwork with two small crossbars on each, like reference THREE. Show ALL three blade tips including the upper tip inside the frame with space above. Lower it a little if needed. His near arm ends on the battlement and his far arm holds the pole, wrists grip naturally. Keep his face and the windblown plumes and cape, original atmosphere and poses.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/198-03.png",
+    "game/assets/loading/history/198-03.webp"
+  ],
+  "name": "fix-198-03",
+  "file": "exec-7a7be844-20ce-4f8d-8274-59c448fba857.png"
+}

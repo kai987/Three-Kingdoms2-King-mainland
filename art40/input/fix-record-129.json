@@ -1,0 +1,10 @@
+{
+  "id": "record-129",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. The horseman of White Wolf Mountain charges towards the right. Fix the visibly bent shaft of the principal horseman's spear. His new weapon is positioned HORIZONTALLY at mid-torso level in front of the armor ABOVE the horse's neck, exactly parallel with the bottom edge. A straight unwavering single piece of dark hardwood in the foreground from left to right, simple steel leaf blade coaxial with the shaft pointing horizontally to the right. Make his near hand gripping it at midsection align EXACTLY with the whole straight shaft on both sides of his closed knuckles. Keep reins in his other hand. No break or bends, no spear through the horse. The entire blade must be visible within framing.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/record-129.png"
+  ],
+  "name": "fix-record-129",
+  "file": "exec-03808039-0e11-4cdf-84c9-ece0f74e8886.png"
+}

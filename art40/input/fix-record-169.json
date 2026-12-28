@@ -1,0 +1,10 @@
+{
+  "id": "record-169",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. Jiang Wei on his white horse above the valley. Completely REPLACE the broken raised arm and crooked spear. Both shoulders, elbows waist and wrists anatomically grounded, two arms total. Turn the raising arm into one relaxed bent arm with elbow held close to his far side GRIPPING A PLUMB VERTICAL straight spear in a single fist at chest height near the shoulder, a straight dark wood shaft rising perfectly vertical in the open sky just right of his face, directly above the hand, one straight steel leaf-shaped spearhead pointing straight UP. Tip centered on the pole and fully inside frame. Butt continues dead straight down behind horse. His other arm holding reins at waist. No diagonal section, no second raised arm. Keep the iron helmet, green cloak, wind, horse, and the encampment.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/record-169.png"
+  ],
+  "name": "fix-record-169",
+  "file": "exec-9100a691-d910-43a5-b12d-65842437b425.png"
+}

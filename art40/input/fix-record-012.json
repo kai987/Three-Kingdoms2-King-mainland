@@ -1,0 +1,11 @@
+{
+  "id": "record-012",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. Lu Bu confronts Dong Zhuo in his carriage in AD192. Use image THREE ONLY as the exact MODEL for the WEAPON. In image TWO fix Lu Bu's incorrect plain one-pronged spear. Replace only its blade region toward the right, while keeping both of his natural grips and the shaft dead straight. A proper Fangtian Huaji: one narrow spear point inline and TWO large IDENTICAL MIRRORED STEEL CRESCENT blades on opposite sides, one ABOVE and one BELOW the shaft, each held to it on two short transverse bridges with open negative space. Concave edges point away from shaft. All three blades clearly visible. Copy the paired crescent halberd from the third picture down to the silhouette. Natural darkened steel, no gold glow. Also untangle the soldiers pushing the gate behind; each soldier has two arms and pushes with his own hands. No injury.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/record-012.png",
+    "game/assets/loading/history/record-012.webp"
+  ],
+  "name": "fix-record-012",
+  "file": "exec-55e8a9f0-f83b-44e6-a12b-66e6086c6f3c.png"
+}

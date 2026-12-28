@@ -1,0 +1,10 @@
+{
+  "id": "249-01",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. The closed barred gate at Luoyang during the Gaoping Tombs coup AD 249. KEEP gray bearded Sima Yi gesturing at right, the men on far right, the leftmost bent guard with his hand on the timber. In the center LEFT, COMPLETELY ERASE the second laborer, the black haired man whose sleeve, arm and body intersect the wooden gate crossbar. This area instead shows uninterrupted wood grain in the shut gate and the very solid UNBROKEN thick horizontal timber locking beam passing in FRONT of the gate between substantial fixed wooden brackets. Just ONE working soldier at far left, physically in front of the beam and steadying it with his hands. No floating fingers, stray fabric or limb emerging from timber. Fix that one soldier's forearms and grip. Emphasize the weight of this continuous heavy wood.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/249-01.png"
+  ],
+  "name": "fix-249-01",
+  "file": "exec-8ad6c96f-1701-4dbb-88a8-d5c779fa8c1b.png"
+}

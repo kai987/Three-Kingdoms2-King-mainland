@@ -1,0 +1,10 @@
+{
+  "id": "211-07-tongguan",
+  "prompt": "Deliver ONE continuous hand-painted 1672 × 941 landscape 16:9 Chinese historical oil painting. A careful corrective revision to image TWO, already close to finished. Preserve the scene, period, identities, palette, natural complexions and body weight, visible oil brushwork, expressions, left quarter of shadow for menu, realistic atmosphere and wide framing of image TWO. Reference ONE only guides style: restrained natural light, old-master depth, no comic outlines, no fantasy, no garish rim light. Do not import figures or scenery from it. No panels, borders, lettering, words, or logos. Tong Pass AD211, Ma Chao in his white-plumed iron helmet on a white horse. The old spear shaft bends at both hands. REMOVE it from end to end and REPOSE the rider's hands naturally. Show a perfectly straight rigid spear, single long dark ash pole, a simple steel lance head. Make the entire weapon run HORIZONTALLY, exactly parallel to lower frame edge at the level of the rider's upper chest, clearly ABOVE the horse's ears, in front of the armor. Two hands hold the same rigid horizontal shaft, separated by a shoulder-width, rear elbow flexed, front arm bent at a natural reach, staff visible to left and right of both hands on the exact same straight horizontal line. The base and point of the lance head MUST BE collinear with the shaft, metallic blade horizontal directly to right, absolutely no kink, curve or joint. Keep the river crossing and pass visible. No other foreground spears.",
+  "paths": [
+    "game/assets/loading/history/record-183.webp",
+    "build/art40/input/211-07-tongguan.png"
+  ],
+  "name": "fix-211-07-tongguan",
+  "file": "exec-2faff7dd-cb32-4fa8-bb57-a6b892af4532.png"
+}
