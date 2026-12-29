@@ -188,8 +188,103 @@ class Bonds(TestCase):
         self.reject(action='marry',first=508,second=552,offer=self.proposal('send'))
         choices={p['key']:p for p in h._candidates(self.g,self.state)}
         self.assertEqual(choices[508]['age'],14)
-        self.assertNotIn('dynasty',choices[508])
+        self.assertTrue(choices[508]["uncommissioned"])
         self.assertTrue(choices[516]['dynasty'])  # Cao Zhen, adopted
+
+    def test_women_debut_before_service_without_pay_or_military_eligibility(self):
+        from remake import payroll, women_debut
+        from remake.session import CampaignSession, faction_officer_counts, faction_resources
+        session = CampaignSession([ROOT/'game/data/campaigns/207-09.json'])
+        session.command('new', dict(faction='wei', seed=2026, households=True, officer_bonds=True), 0)
+        self.g, self.city = session.game, 'wei'
+        s, c = self.state, self.g.catalog
+        self.assertEqual(faction_officer_counts(c), faction_officer_counts(c, s))
+        self.assertEqual(faction_resources(c), faction_resources(c, s))
+        town = session.preview_city('mainland207-09', 'danyang')['city']
+        self.assertNotIn(564, [o['id'] for o in town['officers']])
+        self.assertEqual(town['reserves'],s.cities['danyang'].reserves)
+        entries = {p['id']:p for p in self.g._expanded_catalog_view(s)['library']}
+        self.assertEqual((entries[508]['debut'],entries[508]['service']), (207,209))
+        self.assertEqual(entries[508]['year_state'], 'uncommissioned')
+        self.assertNotIn(519, s.officers)
+        for key in (508,564):
+            row = s.extension[women_debut.FIELD][str(key)]
+            city = s.cities[row['city']]
+            self.assertNotIn(key, city.roster.officer_ids)
+            self.assertNotIn(key, self.g._free_candidates(s, city))
+            self.assertNotIn(s.officers[key], list(payroll._paid_roster(s,city)))
+            with self.assertRaises(GameError):
+                self.g._personnel_actor(s, city, key)
+        self.reject(action='marry',first=508,second=520)  # Father and daughter
+        self.order('marry', first=508, second=30)
+        self.assertFalse(h.view(self.g,self.state)['members'][508]['serving'])
+        self.reload()
+
+    def test_women_marriage_moves_residence_then_enlists_exactly_once(self):
+        from test_remake_civil_staff_campaign import CivilStaffCampaignTests
+        from remake import women_debut
+        self.start('wei')
+        self.city = 'liaoxi'
+        self.order('marry',first=508,second=552,offer=self.proposal('send',gold=100))
+        self.assertIsNone(self.state.officers[508].faction_id)
+        self.assertEqual(self.state.extension[women_debut.FIELD]['508'],dict(city='wujun',owner='wu'))
+        self.reload()
+        step = CivilStaffCampaignTests().step
+        # Isolate the commission boundary from campaigns against the receiving court.
+        with patch('remake.strategic_ai.StrategicAI.depart', return_value=False):
+            for i in range(9):
+                self.assertIsNone(self.state.officers[508].faction_id)
+                step(self.g)
+        s = self.state
+        self.assertEqual((s.year,s.month,h._age(self.g,s,508)),(209,1,15))
+        self.assertEqual(s.officers[508].faction_id,'wu')
+        self.assertEqual(s.cities['wujun'].roster.officer_ids.count(508),1)
+        self.assertNotIn('508',s.extension[women_debut.FIELD])
+        self.assertIn('519',s.extension[women_debut.FIELD])
+        self.assertEqual(self.pool['couples'][0]['parents'],[552,508])
+        before = self.g.export_save(compact=True)
+        self.g._spawn_eligible(s)
+        self.assertEqual(before,self.g.export_save(compact=True))
+        self.reload()
+
+    def test_women_wait_for_a_vacancy_and_can_enter_another_city_of_the_same_realm(self):
+        from remake import women_debut
+        self.start('wei')
+        s = self.state
+        s.year = 209
+        home = s.extension[women_debut.FIELD]['508']['city']
+        capacity = self.catalog.rules.city_officer_capacity
+        with patch.object(self.g, '_city_occupancy', return_value=capacity) as occupancy:
+            women_debut.advance(self.g, s, {})
+            self.assertEqual(occupancy.call_count, len(s.cities))
+        self.assertIn('508', s.extension[women_debut.FIELD])
+        self.assertNotIn('508', s.extension['free_locations'])
+        self.assertIsNone(s.officers[508].faction_id)
+        other = next(c for c in s.cities.values() if c.owner == 'wei' and c.id != home
+                     and self.g._city_occupancy(s, c) < capacity)
+        with patch.object(self.g, '_city_occupancy', side_effect=lambda _, c: capacity - int(c is other)):
+            women_debut.advance(self.g, s, {})
+            women_debut.advance(self.g, s, {})
+        self.assertEqual(other.roster.officer_ids.count(508), 1)
+        self.assertEqual(s.officers[508].faction_id, 'wei')
+        self.assertNotIn('508', s.extension[women_debut.FIELD])
+
+    def test_women_legacy_roster_migration_and_no_premature_service(self):
+        from remake import women_debut
+        # Generate the prior opening including its original roster and equipment.
+        with patch.object(self.catalog, 'women', {}):
+            self.start('wei')
+        s = self.state
+        del s.extension[women_debut.FIELD]
+        town = s.cities['liaoxi']
+        troops = town.reserves + s.officers[508].troops
+        self.g.load_save(self.g.export_save(compact=True),self.g.revision)
+        self.assertEqual(self.state.cities['liaoxi'].reserves,troops)
+        self.assertIsNone(self.state.officers[508].faction_id)
+        self.assertNotIn(508,self.state.cities['liaoxi'].roster.officer_ids)
+        self.reload()
+        with patch.dict(self.state.extension['free_locations'],{'508':'liaoxi'}), self.assertRaises(ValueError):
+            self.g.validate(self.state)
 
     def test_female_initiator_can_receive_a_male_without_buying_his_loyalty(self):
         self.g = campaign.Campaign(self.catalog)

@@ -2,7 +2,7 @@
 from copy import deepcopy
 from threading import RLock
 from .view_transport import encoding
-from . import agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from . import women_debut, agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import administrative_name,city_names,map_names,campaign_presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -68,7 +68,8 @@ def faction_resources(catalog, state=None):
         for row in data['initial_officers']:
             owner = data['initial_owners'][row['city']]
             if owner in totals:
-                totals[owner]['troops'] += troops[row['person_id']]
+                field = 'reserves' if women_debut.early(catalog, catalog.ids[row['person_id']], data['start_year']) else 'troops'
+                totals[owner][field] += troops[row['person_id']]
     return totals
 
 
@@ -87,7 +88,8 @@ def faction_officer_counts(catalog, state=None):
     else:
         for row in catalog.data['initial_officers']:
             owner=catalog.data['initial_owners'][row['city']]
-            if owner in members:members[owner].add(row['person_id'])
+            if owner in members and not women_debut.early(catalog, catalog.ids[row['person_id']], catalog.data['start_year']):
+                members[owner].add(row['person_id'])
     return {key:len(people) for key,people in members.items()}
 
 
@@ -376,8 +378,7 @@ class CampaignSession:
                                            'year':c.data['start_year'],'month':c.data['start_month'],
                                            'configured':c.data.get('coverage',{}).get('configured_profiles',8),
                                            'capacity':c.rules.city_officer_capacity,
-                                           'serving':len(c.data['initial_officers']),
-                                           'free':len(c.data.get('initial_free_officers',[])),
+                                           'free':women_debut.opening_free_count(c),
                                            'main_scenario':c.data.get('main_scenario'),
                                            'initial_owners':dict(c.data['initial_owners']),
                                            'active_cities':list(c.data['active_cities']),
@@ -400,6 +401,10 @@ class CampaignSession:
                                            'factions':[dict(f, ruler_person_id=c.by_id[c.data['faction_rulers'][f['id']]]['person_id'])
                                                        for f in visible_factions(c)]} for c in self.catalogs.values()]
             for row in self._opening_previews:
+                counts = row['faction_officers']
+                row['serving'] = sum(counts.values())
+                for faction in row['factions']:
+                    faction['initial_officers'] = counts[faction['id']]
                 data=self.catalogs[row['id']].data
                 if self._world_pack:
                     row['steppe']=southern_xiongnu.opening(data)
@@ -456,6 +461,7 @@ class CampaignSession:
                 raise GameError('请选择本剧本开放的城池。')
             officers=[]
             stocks,troops=c.opening_garrisons
+            stock=grain_units.stocks(stocks[city])
             from .equipment import initial_view
             from .city_development import opening_view
             from .facilities import opening_view as opening_facilities
@@ -463,6 +469,9 @@ class CampaignSession:
             for row in d['initial_officers']:
                 if row['city']!=city:continue
                 ident=c.ids[row['person_id']];profile=c.profiles[ident]
+                if women_debut.early(c,ident,d['start_year']):
+                    stock['reserves']+=troops[row['person_id']]
+                    continue
                 person=c.by_id[ident]
                 officers.append(dict(id=ident,person_id=row['person_id'],name=c.name(ident),martial_strength=profile.martial_strength,
                                      leadership=profile.leadership,intellect=profile.intellect,politics=profile.politics,virtue=profile.virtue,troops=troops[row['person_id']],
@@ -483,7 +492,7 @@ class CampaignSession:
             frontier=frontier_outposts_view(d).get(city)
             active = sum(o['troops'] for o in officers)
             upkeep = garrison_grain_cost(d, city, d['start_year'], d['start_month'], active,
-                                        grain_units.stocks(stocks[city])['reserves'])
+                                        stock['reserves'])
             balance = grain_balance(income['grain'], upkeep, owner, development['population'], town=facilities['town'])
             factors = city_development.agriculture_details(preview_game, None, city, facilities['town'], opening=development)
             agriculture = None
@@ -501,7 +510,7 @@ class CampaignSession:
                     terrain=c.map_cities[city].get('terrain'),officers=officers,agriculture=agriculture,
                     profile=profile_at(d,city,d['start_year'],d['start_month']),income=income, grain_balance=balance,
                     history=d.get('city_history',{}).get(city),frontier_outpost=frontier,
-                    **grain_units.stocks(stocks[city])))
+                    **stock))
 
     def _check_map_revision(self, revision):
         if (not isinstance(revision, str) or not 1 <= len(revision) <= 16

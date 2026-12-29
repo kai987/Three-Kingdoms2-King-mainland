@@ -4,7 +4,7 @@ import {waitIdle,waitForEnabled} from '../../tests/browser_readiness.mjs';
 import assert from 'node:assert/strict';
 
 const browser=await chromium.launch({channel:'chromium',headless:true});
-async function check(touch,prisoner=false){
+async function check(touch,prisoner=false,debut=false){
  const page=await browser.newPage({hasTouch:touch,isMobile:touch,viewport:touch?{width:932,height:430}:{width:1280,height:860}});
  const el=s=>page.locator(s),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
@@ -20,11 +20,11 @@ async function check(touch,prisoner=false){
    await el('#save-file').setInputFiles('build/marriage-affinity/captive.json');
    await el('#save-file').waitFor({state:'hidden',timeout:50000});
   }else{
-   await el('#scenario').selectOption('mainland208-10');
+   await el('#scenario').selectOption(debut?'mainland207-09':'mainland208-10');
    await el('#chapter-loading').waitFor({state:'detached'});
    await el('#farm-mode').evaluate(e=>e.closest('details').open=true);
    await el('#family-mode').selectOption('social',{force:true});
-   await el('input[name=faction][value=shu]').evaluate(e=>e.click());
+   await el(debut?'input[name=faction][value=wei]':'input[name=faction][value=shu]').evaluate(e=>e.click());
    await el('#seed').evaluate(x=>x.closest('details').open=true);
    await expect(el('#seed')).toHaveValue('2026');
    await waitForEnabled(page,'#begin',90000);
@@ -39,13 +39,29 @@ async function check(touch,prisoner=false){
    await waitIdle(page);
   }
   await settle();
-  await el('#city-jump').selectOption(prisoner?'wei':'jiangxia',{force:true});
+  await el('#city-jump').selectOption(prisoner||debut?'wei':'jiangxia',{force:true});
   if(!await el('#strategy-open').isVisible())await el('#inspector-toggle').click();
   await el('#strategy-open').click();
   await el('#strategy [data-tab=family]').click();
   if(touch)await el('#dialog-language').selectOption('ja');
   const field=n=>el('#strategy [name='+n+']');
   const status=el('[data-score]'),marry=el('[data-order=marry]');
+  if(debut){
+   await field('method').selectOption('treaty');
+   await field('first').selectOption('508');
+   await expect(field('first').locator('option:checked')).toContainText(/13歲.*未入仕/);
+   await field('second').selectOption('552');
+   await field('offer-direction').selectOption('send');
+   await field('offer-gold').fill('100');
+   await marry.click();
+   await expect(el('#order-confirm-message')).toContainText('滿 15 歲方可入仕');
+   await el('#order-confirm-accept').click();
+   await settle();
+   await expect(el('[data-family] summary').first()).toContainText(/13歲.*未入仕/);
+   assert.deepEqual(errors,[]);
+   console.log('desktop zh, 207-09 Wei, age 13, diplomatic marriage and relocation without appointment');
+   return;
+  }
   if(prisoner){
    await field('method').selectOption('recruit');
    await field('first').selectOption('520');
@@ -117,4 +133,4 @@ async function check(touch,prisoner=false){
   throw e;
  }finally{await page.close()}
 }
-try{await check(false);await check(true);await check(false,true)}finally{await browser.close()}
+try{await check(false);await check(true);await check(false,true);await check(false,false,true)}finally{await browser.close()}

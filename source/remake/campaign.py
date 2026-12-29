@@ -16,7 +16,7 @@ from threading import RLock
 from types import SimpleNamespace
 
 from . import battle_command, mining, seismic_field, workforce
-from . import public_granary
+from . import public_granary, women_debut
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
 from . import history_arc, strategy, scholarship, agriculture
@@ -248,6 +248,7 @@ class Catalog:
             appearance_values(self.profiles[ident], row.get('initialization'))
         self.ids = {row['person_id']: ident for ident, row in self.by_id.items()}
         self.factions = {f['id']: f for f in self.data['factions']}
+        women_debut.index(self)
         officer_relations.validate_catalog(self)
 
     def index_geography(self):
@@ -579,6 +580,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         for row in d['initial_officers']:
             ident = self.catalog.ids[row['person_id']]
             city = state.cities[row['city']]
+            if women_debut.early(self.catalog, ident, state.year):
+                city.reserves += troops[row['person_id']]
+                continue
             officer = initialize_officer(self.catalog.definitions[row['person_id']], ident,
                          self.catalog.profiles[ident], year=state.year, faction_id=city.owner,
                          is_ruler=row.get('ruler', False),
@@ -973,6 +977,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         from . import mutiny
                         mutiny.review(self, candidate)
                     city_development.synchronize(self,candidate)
+                    if women_debut.FIELD not in candidate.extension:
+                        women_debut.upgrade(self, candidate)
                     record_events(self, self.state, candidate, kind, payload)
                     historical_campaigns.process(self,candidate)
                     southern_mission.process(self,candidate)
@@ -1610,6 +1616,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         treasures.migrate_auto_governors(self, candidate)
                     self.validate(candidate)
                     road_disasters.validate_loaded(self, candidate)
+                    if women_debut.FIELD not in candidate.extension:
+                        with grain_units.using(candidate):
+                            women_debut.upgrade(self, candidate)
+                        self.validate(candidate)
                     if legacy_appointments or upgrades:
                         domestic.synchronize(self, candidate)
                         domestic.validate(self, candidate)

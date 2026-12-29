@@ -222,7 +222,10 @@ class RetainerOpeningTests(unittest.TestCase):
                                  10 * (expected['grain'] + capital_adjustment['grain']))
                 reserves = sum(c.reserves for c in game.state.cities.values())
                 original_reserves = sum(stock['reserves'] for stock in stocks.values())
-                self.assertEqual(reserves, original_reserves + capital_adjustment['reserves'])
+                returned = sum(opening[r['person_id']] for r in catalog.data['initial_officers']
+                               if (p := catalog.women.get(catalog.ids[r['person_id']]))
+                               and game.state.year - p.birth_year < 15)
+                self.assertEqual(reserves, original_reserves + capital_adjustment['reserves'] + returned)
                 self.assertEqual(original_reserves + sum(mobilized.values()), expected['soldiers'])
                 soldiers = reserves + sum(o.troops for o in game.state.officers.values()
                                           if o.faction_id is not None)
@@ -231,7 +234,13 @@ class RetainerOpeningTests(unittest.TestCase):
                 self.assertEqual(game.state.soldiers, dict(initial=soldiers, recruited=0, lost=0))
                 initial = {catalog.ids[r['person_id']] for key in ('initial_officers', 'initial_free_officers')
                            for r in catalog.data[key]}
-                self.assertEqual(set(game.state.officers), initial)
+                expected_people = initial.copy()
+                for ident, person in catalog.women.items():
+                    if game.state.year < person.birth_year + 13:
+                        expected_people.discard(ident)
+                    elif game.state.year < max(person.service_year, person.birth_year + 15):
+                        expected_people.add(ident)
+                self.assertEqual(set(game.state.officers), expected_people)
                 for pid in NEW_IDS:
                     person, ident = catalog.by_id[catalog.ids[pid]], catalog.ids[pid]
                     if ident in initial:

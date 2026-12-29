@@ -27,8 +27,12 @@ def inspect(path, seed):
             assert p.get('dynasty') and p['owner'] in terms['realms'], p
         if not p.get('dynasty'):
             continue
-        assert p['age'] >= 15 and not p['wife'] and not p['used'] and p['city'] in terms['cities'], p
-        assert p['key'] in game.state.cities[p['city']].roster.officer_ids, p
+        assert p['age'] >= (13 if p['female'] else 15) and not p['wife'] and not p['used'], p
+        assert p['city'] in terms['cities'], p
+        serving = p['key'] in game.state.cities[p['city']].roster.officer_ids
+        assert serving != bool(p.get('uncommissioned')), p
+        if not serving:
+            assert str(p['key']) in game.state.extension['women_debut'], p
         (own if p['owner'] == faction else foreign).append(p)
     # Record the zero-pair cases too. These are not an assertion of affordability.
     pairs = sum(households._compatible(a, b) and

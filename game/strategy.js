@@ -554,7 +554,7 @@
    item&&(translate?.(item.name,locale)??item.name)+' · '+t(item.label,item.ja),
    offer.city&&t('割讓','割譲 ')+place(offer.city)+t('及存糧、府庫與預備兵','と備蓄・金・予備兵'),
    offer.direction==='alliance'?t('雙方留任，同盟至少 ','双方の所属を維持、同盟 ')+book.negotiation.duration+t(' 旬',' 旬以上'):
-    t('調入','移籍先 ')+place(offer.direction==='send'?b.city:a.city)+t('，解除聯姻不返還。','。離婚しても戻りません。')
+    ((offer.direction==='send'?a:b).uncommissioned?t('遷居，滿 15 歲方可入仕 · ','転居、仕官は15歳から・'):t('調入','移籍先 '))+place(offer.direction==='send'?b.city:a.city)+t('，解除聯姻不返還。','。離婚しても戻りません。')
   ].filter(Boolean).join(' · ');
  }
  function negotiationPanel(ctx,host,a,b){
@@ -565,8 +565,8 @@
   if(b.recruit){
    if(own.room>0)directions.push('recruit');
   }else{
-   if(!b.ruler&&own.room>0)directions.push('receive');
-   if(!a.ruler&&other.room>0)directions.push('send');
+   if(!b.ruler&&(b.uncommissioned||own.room>0))directions.push('receive');
+   if(!a.ruler&&(a.uncommissioned||other.room>0))directions.push('send');
    if(realm.alliance!==null)directions.push('alliance');
   }
   panel.hidden=false;
@@ -605,7 +605,7 @@
      '<input type="number" name="offer-'+key+'" value="0" min="0" step="'+q[key]+'" max="'+max+'" required>');
    };
    const items=own.items.filter(i=>!realm.owned.includes(i.slot+':'+i.item));
-   const land=Object.entries(q.land).filter(([k,x])=>k!==a.city&&x.count<=own.room+(mode==='send'?1:mode==='receive'?-1:0));
+   const land=Object.entries(q.land).filter(([k,x])=>k!==a.city&&x.count<=own.room+(mode==='send'&&!a.uncommissioned?1:mode==='receive'&&!b.uncommissioned?-1:0));
    fields.innerHTML=amount('gold',t('金錢','金'))+amount('grain',t('糧食','兵糧'))+
      field(b.recruit?t('裝備 · 交降將保管','装備・降将の予備へ'):t('裝備 · 交對方君主入庫','装備・相手君主の予備へ'),select('offer-equipment',[none,...items.map(i=>
       [i.token,t(i.label,i.ja)+' · '+(root.GameI18n?.t?.(i.name)??i.name)+(i.equipped?t('（卸下）','（外す）'):'')+' +'+i.points])]))+
@@ -630,7 +630,7 @@
  function describePerson(ctx,p){
   return (root.GameI18n?.t?.(p.name)??p.name)+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
    (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city)+
-   (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):p.profile?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.recruit==='prisoner'?ctx.t(' · 我方俘虜',' · 捕虜'):p.recruit?ctx.t(' · 亡國在野',' · 滅亡勢力の在野武将'):'')+(p.ruler?' · 君主':'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
+   (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):(p.uncommissioned||p.profile)?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.recruit==='prisoner'?ctx.t(' · 我方俘虜',' · 捕虜'):p.recruit?ctx.t(' · 亡國在野',' · 滅亡勢力の在野武将'):'')+(p.ruler?' · 君主':'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
  }
  function civicFamily(ctx){
   const {game,t}=ctx,trial=game.extension?.civic_affairs;
@@ -668,7 +668,7 @@
    if(!book)return '<h3>'+t('家族試行','家族の試行')+'</h3><p>'+t('本勢力可手動配婚、聯姻及招親。其他勢力會自動安排婚事。新推薦的文吏按現役人數調整男女比例，原有人物不變。','自勢力の縁組・外交婚・配偶者探しは手動で、他勢力の縁組は自動で進みます。新しい文吏の男女比は現役人数に応じて変動します。')+'</p>'+button('family_enable',t('本局啟用','この戦役で有効にする'));
    const own=ownMatches(ctx);
    return civicFamily(ctx)+socialPanel(ctx,book)+'<h3>'+escape(city(id))+t(' · 安排婚姻','・縁組')+'</h3>'+
-    '<p>'+t('男滿 15 歲、女滿 13 歲可婚配。子女出生即登記，滿 15 歲方可入仕。','男性は15歳、女性は13歳から縁組できます。子は誕生時に家系図に載り、15歳から仕官できます。')+'</p>'+familyRules(t,book)+
+    '<p>'+t('男滿 15 歲、女滿 13 歲可婚配。女性武將滿 13 歲登場，子女出生即登記。滿 15 歲方可入仕。','男性は15歳、女性は13歳から縁組できます。女性武将は13歳で登場し、子は誕生時に家系図に載ります。仕官は15歳からです。')+'</p>'+familyRules(t,book)+
     (own.length?'<fieldset class="family-arrange">'+
      field(t('名分','区分'),select('union',[
       ...(own.some(p=>!p.wife)?[['primary',t('婚配','縁組')]]:[]),
@@ -702,8 +702,8 @@
     host.querySelector('[data-negotiation]').hidden=true;
     submit.disabled=!b&&method.value!=='seek';
     if(['treaty','recruit'].includes(method.value)){
-     hint.textContent=method.value==='recruit'?t('由本家滿 15 歲的未婚成員，與我方俘虜或亡國在野的未婚降將成婚。限滿 15 歲，每次一人。','15歳以上の未婚の一族と、捕虜または滅亡勢力の在野武将のうち15歳以上の未婚者一人が縁組します。'):
-      t('雙方限滿 15 歲的未婚君主及在仕家族成員。交戰中、已有聯姻的勢力不可再談。總分須大於 0。','双方とも15歳以上の未婚君主か仕官済みの一族が対象です。交戦中や婚姻中の勢力は対象外です。評価が正なら成立します。');
+     hint.textContent=method.value==='recruit'?t('由本家適婚的未婚成員，與我方俘虜或亡國在野的未婚降將成婚。降將須滿 15 歲，每次一人。','婚姻可能な未婚の一族と、捕虜または滅亡勢力の在野武将のうち15歳以上の未婚者一人が縁組します。'):
+      t('雙方限適婚的未婚君主及家族成員。未入仕者可隨家遷居，滿 15 歲方可入仕。交戰中、已有聯姻的勢力不可再談。總分須大於 0。','双方とも婚姻可能な未婚君主か一族が対象です。未仕官の移住者は15歳から仕官できます。交戦中や婚姻中の勢力は対象外です。評価が正なら成立します。');
      if(b)negotiationPanel(ctx,host,a,b);
      else{
       const towns=[...new Set(book.candidates.filter(p=>p.dynasty&&p.owner===game.player&&p.city!==ctx.id).map(p=>ctx.city(p.city)))];

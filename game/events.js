@@ -1314,7 +1314,9 @@
     }
     case 'governor_assigned':return text(`${c}太守：${d.governor?p:'尚無適任者'}（${d.mode==='auto'?'自動選任':'指定'}）。任命不消耗城池行動；兩名全勢力內政官的委任另行管理。`,`${c}の太守は${d.governor?p:'該当者なし'}（${d.mode==='auto'?'自動選任':'指定'}）です。任命では都市行動を使いません。勢力全体の内政担当2名は別に管理します。`);
     case 'campaign_start':return observing?text('第三方觀戰開始。所有勢力由 AI 行動。','第三者観戦が始まりました。すべての勢力がAIで行動します。'):text(`${f}展開新的戰役。每旬10日，請安排人事、兵力與行軍。`,`${f}による新たな戦役が始まります。1旬10日、人事・兵力・行軍を整えましょう。`);
-    case 'officer_appeared':return row.factions.includes('wu')&&['historical-zhu-ying-wu','historical-kang-tai-wu'].includes(row.person_ids[0])
+    case 'officer_appeared':return d.uncommissioned
+     ?text(`${p}在${c}登場，可婚配。滿 15 歲方可入仕。`,`${p}が${c}に登場。縁組が可能です。仕官は15歳からです。`)
+     :row.factions.includes('wu')&&['historical-zhu-ying-wu','historical-kang-tai-wu'].includes(row.person_ids[0])
      ?text(`${p}出使歸來，在${c}歸隊。`,`${p}が使節の任務から帰り、${c}に復帰しました。`)
      :row.factions.length
      ?text(`${p}已到登場年代，在${c}加入${f}。`,`${p}が登場年を迎え、${c}で${f}に仕官しました。`)

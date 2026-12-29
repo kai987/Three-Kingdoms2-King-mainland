@@ -4,13 +4,13 @@ from dataclasses import replace
 from functools import lru_cache
 
 from . import (battle_command, clerk_pool, civil_staff as staff, command_books, diplomacy,
-               family_portraits as art, marriage_negotiation as treaty, officer_relations, succession, officer_bonds)
+               family_portraits as art, marriage_negotiation as treaty, officer_relations, succession, officer_bonds, women_debut)
 from .officers import initialize_officer
 from .strategy import check, check_keys
 
 FIELD = 'households'
-AGE = 15  # service
-MIN_AGE = (15, 13)
+AGE = women_debut.SERVICE
+MIN_AGE = (AGE, women_debut.DEBUT)
 LAST_BIRTH = 45
 # Monthly simulation rates, per mille. No parity multiplier.
 RATES = ((13,100), (16,225), (19,250), (20,275), (30,175), (35,115), (40,30), (45,20))
@@ -294,7 +294,7 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
         blocked = treaty.partners(state, state.player, active, locations)
         allowed = {owner for owner in homes if owner not in blocked
                    and (owner, state.player) not in hostile and (state.player, owner) not in hostile}
-        dynasty = treaty.dynasties(game, state, allowed)
+        dynasty = treaty.dynasties(game, state, allowed, locations)
     for city in sorted(state.cities.values(), key=lambda c: c.id):
         if city.owner not in allowed:
             continue
@@ -338,6 +338,18 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
             city = state.cities[site]
             yield dict(_candidate(game,state,person['id'],city if city.owner==owner else homes[owner],
                                   age,woman,pending=person),pool_only=True,site=site)
+    for ref, posting in state.extension.get(women_debut.FIELD, {}).items():
+        key = int(ref)
+        city = women_debut.residence(state, posting, homes)
+        if (_age(game, state, key) < MIN_AGE[1] or city.owner not in allowed
+                or key in occupied or not state.officers[key].health
+                or (ai_owners is None and city.owner != state.player and key not in dynasty)):
+            continue
+        person = eligible(key, city, _age(game, state, key), True)
+        person['uncommissioned'] = True
+        if key in dynasty:
+            person.update(dynasty=True, ruler=False, worth=treaty.value(state.officers[key]))
+        yield person
     if ai_owners is not None:
         return
     if not local:
@@ -432,6 +444,9 @@ def _couple(game, state, first, second, kind, secondary=False, *, locations=None
     row = pool['couples'][-1]
     if kind in ('treaty','history') and second['owner'] != first['owner']:
         row['partner'] = second['owner']
+    for member in (first, second):
+        if member.get('uncommissioned'):
+            state.extension[women_debut.FIELD][str(member['key'])]['owner'] = member['owner']
     officer_bonds.wedding(game,state,row)
     if not any(other['parents'][1] == parents[1] and 'due' in other for other in pool['couples']):
         _conceive(game, state, row, row['start'])
@@ -528,6 +543,8 @@ def _household_index(state):
         for key in city.roster.officer_ids
         if state.officers[key].faction_id == city.owner
     }
+    for ref, posting in state.extension.get(women_debut.FIELD, {}).items():
+        locations[int(ref)] = women_debut.residence(state, posting, homes)
     # A march or a posting may temporarily remove an officer from the city roster.
     for row in pool['couples']:
         for key in row['parents']:
@@ -874,7 +891,8 @@ def view(game, state):
         for key in row['parents']:
             if key not in members:
                 members[key] = dict(name=_name(game,state,key), age=_age(game,state,key),
-                                    serving=key in state.officers, alive=_alive(state,key))
+                                    serving=key in state.officers and str(key) not in state.extension.get(women_debut.FIELD, {}),
+                                    alive=_alive(state,key))
                 if key in state.extension['civil_staff'].get('discharges', {}):
                     members[key].update(serving=False, discharged=True)
         entry = dict(row, pair=index, children=[], changes=_changes(state,row,registry),

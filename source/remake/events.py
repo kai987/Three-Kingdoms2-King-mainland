@@ -62,7 +62,7 @@ DETAILS = {
     'disaster_chronicle': historical_disasters.DETAILS,
     'quake_damage': seismic_damage.DETAILS,
     'earthquake': {'event', 'belt', 'origin', 'magnitude', 'roads', 'towns', 'losses', 'recovery', 'aftershock'},
-    'campaign_start': {'difficulty', 'scenario_title'}, 'officer_appeared': set(),
+    'campaign_start': {'difficulty', 'scenario_title'}, 'officer_appeared': {'uncommissioned'},
     'recruit_success': {'actor'}, 'recruit_failure': {'actor'},
     'defection': {'from_faction', 'to_faction', 'actor'},
     'officer_death': {'released_troops'}, 'succession': {'previous'},
@@ -569,12 +569,14 @@ def transition(campaign, before, after, kind, payload):
                 continue  # Accession is reported once, by the succession event below.
             if is_generated_ref(ident):
                 continue  # Hiring already emitted the independent staff snapshot.
-            city = after.extension['free_locations'].get(str(ident))
+            pending = after.extension.get('women_debut', {}).get(str(ident))
+            city = pending['city'] if pending else after.extension['free_locations'].get(str(ident))
             faction = officer.faction_id
             if faction:
                 city = next((home.id for home in after.cities.values() if ident in home.roster.officer_ids), None)
             emit(campaign, after, 'officer_appeared', person_ids=[officer.person_id],
-                 city_ids=[city] if city else [], factions=[faction] if faction else [], audience='world')
+                 city_ids=[city] if city else [], factions=[faction] if faction else [], audience='world',
+                 details={'uncommissioned': True} if pending else {})
         elif previous.alive and not officer.alive:
             if runan_campaign.SCRIPTED_EXITS.get(officer.person_id) in after.extension.get(historical_campaigns.RECEIPTS, {}):
                 continue  # The historical scene records the actual departure.

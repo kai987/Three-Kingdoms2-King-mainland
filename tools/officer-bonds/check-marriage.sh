@@ -15,7 +15,7 @@ python3 -m unittest -v test_remake_civic test_remake_clerk_pool test_remake_civi
 }
 tail -4 "$d/extended.log"
 python3 tools/officer-bonds/openings.py >"$d/openings.jsonl"
-diff -u docs/verification/marriage-affinity/openings.jsonl "$d/openings.jsonl"
+diff -u docs/verification/women-debut/pairs.jsonl "$d/openings.jsonl"
 for group in strategy order_confirm equipment civil_staff; do
     node "tests/test_remake_$group.cjs"
 done

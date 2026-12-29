@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 from . import (battle_command, diplomacy, equipment, grain_units, officer_bonds, officer_relations,
-               public_granary, succession, transport_capacity)
+               public_granary, succession, transport_capacity, women_debut)
 from .errors import GameError
 from .officers import deserialize_officer_ref, transfer_officers
 from .strategy import check
@@ -23,13 +23,18 @@ def value(officer):
     return 5 + sum(stats) // 25 + premium
 
 
-def dynasties(game, state, owners):
+def dynasties(game, state, owners, locations):
     """The ruler's recorded blood family, current adoptive ties and named heir."""
     leaders = state.extension['leaders']
     rosters = defaultdict(set)
     for city in state.cities.values():
         if city.owner in owners:
             rosters[city.owner].update(city.roster.officer_ids)
+    for ref in state.extension.get(women_debut.FIELD, {}):
+        key = int(ref)
+        owner = locations[key].owner
+        if owner in owners:
+            rosters[owner].add(key)
     adopted = defaultdict(set)
     policy = officer_relations.policy()
     for row in (*policy['records'], *policy['exceptions']):
@@ -173,10 +178,10 @@ def negotiate(state, a, b, terms, offer):
         check(realm['alliance'] is not None)
         score -= realm['alliance']
     elif direction == 'receive':
-        check(not b['ruler'] and own['room'] > 0)
+        check(not b['ruler'] and (b.get('uncommissioned') or own['room'] > 0))
         score -= b['worth']
     else:
-        check(direction == 'send' and not a['ruler'] and other['room'] > 0)
+        check(direction == 'send' and not a['ruler'] and (a.get('uncommissioned') or other['room'] > 0))
         score += a['worth']
     for amount, resource in ((gold, 'gold'), (grain, 'grain')):
         check(0 <= amount <= min(own[resource], other[resource]))
@@ -189,7 +194,8 @@ def negotiate(state, a, b, terms, offer):
         score += item['points']
     if key:
         city = terms['land'].get(key)
-        room = own['room'] + int(direction == 'send') - int(direction == 'receive')
+        room = own['room'] + int(direction == 'send' and not a.get('uncommissioned'))
+        room -= int(direction == 'receive' and not b.get('uncommissioned'))
         check(city and key != a['city'] and city['count'] <= room)
         score += city['points']
     if score <= 0:
@@ -257,6 +263,10 @@ def _transfer(game, state, a, b, mode, affinity, score):
     source, destination, person = (other, home, b) if mode == 'receive' else (home, other, a)
     key = person['key']
     officer = state.officers[key]
+    if person.get('uncommissioned'):
+        state.extension[women_debut.FIELD][str(key)] = dict(city=destination.id, owner=destination.owner)
+        game._note(state, f'聯姻 · {person["name"]} · {score:+d} · 隨家遷居，滿十五歲方可入仕')
+        return
     transfer_officers(source.roster, destination.roster, [key])
     source.reserves += officer.troops
     officer.troops = 0

@@ -4224,6 +4224,7 @@ function transferCity(city){
 }
 // Classify actual runtime entry before consulting immutable opening plans.
 function libraryEntryStatus(p){
+ if(p.year_state==='uncommissioned')return p.year_state;
  if(p.alive===true)return p.prisoner?'captive':p.faction?'serving':'free';
  if(p.alive===false||p.year_state==='dead')return 'retired';
  if(p.year_state==='not_born'||p.year_state==='not_appeared')return p.year_state;
@@ -4233,7 +4234,7 @@ function libraryEntryStatus(p){
  return p.year_state==='unknown'?'unknown':'unentered';
 }
 function libraryEntryCounts(people){
- const counts={serving:0,free:0,captive:0,not_born:0,not_appeared:0,retired:0,death_review:0,pending_history:0,pending_capacity:0,pending_faction:0,scenario_excluded:0,missing:0,unknown:0,unentered:0};
+ const counts={serving:0,free:0,captive:0,uncommissioned:0,not_born:0,not_appeared:0,retired:0,death_review:0,pending_history:0,pending_capacity:0,pending_faction:0,scenario_excluded:0,missing:0,unknown:0,unentered:0};
  for(const p of people)counts[libraryEntryStatus(p)]++;
  return counts;
 }
@@ -4242,7 +4243,7 @@ function libraryPlacementFilter(p,filter){
  return filter==='entry:not_yet'?['not_born','not_appeared'].includes(status):filter==='entry:unentered'?['missing','unknown','unentered'].includes(status):filter==='entry:'+status;
 }
 const libraryEntryLabels={serving:['已登場在籍','登場済み・仕官中'],not_yet:['未出生／未出仕','未出生・未登場'],pending_history:['歸屬待考','所属未確定'],pending_capacity:['容量不足未入局','定員不足で未登場'],pending_faction:['本篇勢力待配置','所属勢力が未設定'],scenario_excluded:['本劇本排除','本シナリオ対象外'],death_review:['卒年邊界待核','没年の境界を要確認'],retired:['已退出／已過卒年','退場済み・没年経過'],unentered:['其他尚未入局','その他の未登場']};
-const libraryFilterLabels={own:['我方勢力武將','自勢力の武将'],serving:['已登場在籍','登場済み・仕官中'],free:['已登場在野','登場済み・在野'],unentered:['未登場','未登場'],retired:['已退出','退場済み']};
+const libraryFilterLabels={own:['我方勢力武將','自勢力の武将'],serving:['已登場在籍','登場済み・仕官中'],free:['已登場在野','登場済み・在野'],uncommissioned:['已登場未入仕','登場済み・未仕官'],unentered:['未登場','未登場'],retired:['已退出','退場済み']};
 function libraryEntryOptions(player=null){
  return Object.entries(libraryFilterLabels).map(([key,labels])=>`<option value="${key}" data-library-choice="${key}" data-l10n-native="${GameI18n.locale}" ${key==='own'&&!player?'disabled':''}>${escapeHtml(labels[GameI18n.locale==='ja'?1:0])}</option>`).join('');
 }
@@ -4250,8 +4251,8 @@ function libraryFilterMatches(p,filter,player=null){
  const status=libraryEntryStatus(p);
  if(filter==='all')return true;
  if(filter==='own')return !!player&&p.alive===true&&p.faction===player;
- if(filter==='unentered')return !['serving','free','captive','retired'].includes(status);
- return ['serving','free','retired'].includes(filter)&&status===filter;
+ if(filter==='unentered')return !['serving','free','captive','retired','uncommissioned'].includes(status);
+ return ['serving','free','retired','uncommissioned'].includes(filter)&&status===filter;
 }
 function refreshLibraryEntryLabels(){
  for(const option of document.querySelectorAll('#library-filter [data-library-entry]')){
@@ -4265,12 +4266,13 @@ function refreshLibraryEntryLabels(){
 }
 function libraryEntrySummary(people,game){
  if(!game)return '<div class="small" data-locale-only="zh-Hant" data-l10n-native="zh-Hant">尚未開始戰役。總人物庫與開局規劃不等於實際駐城；開始後可查看本局在籍與在野人數。</div><div class="small" data-locale-only="ja" data-l10n-native="ja">戦役はまだ始まっていません。人物総数と開始時の配置計画は、実際の所属人数とは異なります。開始後に仕官中・在野の人数を確認できます。</div>';
- const c=libraryEntryCounts(people),actual=c.serving+c.free+c.captive,other=c.missing+c.unknown+c.unentered;
- return `<div class="library-entry-summary" data-locale-only="zh-Hant" data-l10n-native="zh-Hant"><p>${game.year}年${game.month}月本局：在籍 <strong data-entry-count="serving">${c.serving}</strong> 人，在野 <strong data-entry-count="free">${c.free}</strong> 人${c.captive?`，俘虜 ${c.captive} 人`: ''}；已登場 ${actual}／總庫 ${people.length} 人。</p><details class="small"><summary>登場狀態詳情</summary><p>未出生 ${c.not_born}、未出仕 ${c.not_appeared}、已退出／過卒年 ${c.retired}、卒年待核 ${c.death_review}；歸屬待考 ${c.pending_history}、勢力待配置 ${c.pending_faction}、容量不足 ${c.pending_capacity}、劇本排除 ${c.scenario_excluded}、其他未入局 ${other}。</p><p class="small">在籍包含行軍中的武將。在野武將有所在地，但不佔城內名冊。</p></details></div><div class="library-entry-summary" data-locale-only="ja" data-l10n-native="ja"><p>${game.year}年${game.month}月の戦役：仕官中 <strong data-entry-count="serving">${c.serving}</strong> 人、在野 <strong data-entry-count="free">${c.free}</strong> 人${c.captive?`、捕虜 ${c.captive} 人`: ''}。登場済み ${actual}／人物総数 ${people.length} 人。</p><details class="small"><summary>登場状況の詳細</summary><p>未出生 ${c.not_born}、登場前 ${c.not_appeared}、退場・没年経過 ${c.retired}、没年要確認 ${c.death_review}。所属未確定 ${c.pending_history}、勢力未設定 ${c.pending_faction}、定員不足 ${c.pending_capacity}、シナリオ対象外 ${c.scenario_excluded}、その他未登場 ${other}。</p><p class="small">仕官中には行軍中の武将も含まれます。在野武将には現在地があり、都市の所属名簿には入りません。</p></details></div>`;
+ const c=libraryEntryCounts(people),actual=c.serving+c.free+c.captive+c.uncommissioned,other=c.missing+c.unknown+c.unentered;
+ return `<div class="library-entry-summary" data-locale-only="zh-Hant" data-l10n-native="zh-Hant"><p>${game.year}年${game.month}月本局：在籍 <strong data-entry-count="serving">${c.serving}</strong> 人，在野 <strong data-entry-count="free">${c.free}</strong> 人，未入仕 ${c.uncommissioned} 人${c.captive?`，俘虜 ${c.captive} 人`: ''}；已登場 ${actual}／總庫 ${people.length} 人。</p><details class="small"><summary>登場狀態詳情</summary><p>未出生 ${c.not_born}、未出仕 ${c.not_appeared}、已退出／過卒年 ${c.retired}、卒年待核 ${c.death_review}；歸屬待考 ${c.pending_history}、勢力待配置 ${c.pending_faction}、容量不足 ${c.pending_capacity}、劇本排除 ${c.scenario_excluded}、其他未入局 ${other}。</p><p class="small">在籍包含行軍中的武將。在野武將有所在地，但不佔城內名冊。</p></details></div><div class="library-entry-summary" data-locale-only="ja" data-l10n-native="ja"><p>${game.year}年${game.month}月の戦役：仕官中 <strong data-entry-count="serving">${c.serving}</strong> 人、在野 <strong data-entry-count="free">${c.free}</strong> 人、未仕官 ${c.uncommissioned} 人${c.captive?`、捕虜 ${c.captive} 人`: ''}。登場済み ${actual}／人物総数 ${people.length} 人。</p><details class="small"><summary>登場状況の詳細</summary><p>未出生 ${c.not_born}、登場前 ${c.not_appeared}、退場・没年経過 ${c.retired}、没年要確認 ${c.death_review}。所属未確定 ${c.pending_history}、勢力未設定 ${c.pending_faction}、定員不足 ${c.pending_capacity}、シナリオ対象外 ${c.scenario_excluded}、その他未登場 ${other}。</p><p class="small">仕官中には行軍中の武将も含まれます。在野武将には現在地があり、都市の所属名簿には入りません。</p></details></div>`;
 }
 document.addEventListener('game-language-change',refreshLibraryEntryLabels);
 document.addEventListener('game-language-change',()=>$('#library-results')?.dispatchEvent(new Event('library-language-change')));
 function personStatus(p){
+ if(p.year_state==='uncommissioned')return battleText('未入仕','未仕官')+' · '+cityName(p.location);
  if(p.missing.length)return '待补：'+p.missing.map(k=>({health_max:'体力',martial_strength:'武',intellect:'知',virtue:'德',terrain_affinity:'适性'})[k]).join('、');
  if(p.retirement_reason==='whereabouts_unknown')return battleText('下落不明','消息不明');
  if(p.alive===false)return '已退出';
@@ -4464,7 +4466,7 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false}={}){
  openPersonDialog(`${officerDetailName(p)} · 人物配置`,`${personProfileHead(id,p,runtime?'live':'catalog',runtime)}${reviewLine}${typeof GameEquipment!=='undefined'?(runtime?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):GameEquipment.render(p.equipment,{id:p.id,locale:GameI18n.locale,bilingual:true})):''}${initialStatDescription(p,runtime)}<p class="small">${p.review_547?battleText('政治','政治は'):p.politics_source==='estimated'?battleText('政治由知力與德值按 2 比 1 估算。','政治は知力と徳を 2 対 1 で加重した推定値です。'):battleText('五項基礎能力採用《三國志14》數值。','基本能力5項目は『三國志14』の値です。')}${battleText('影響農商開發、旬糧、親善、同盟、勸誘及策反。','農業・商業開発、旬ごとの兵糧、親善、同盟、勧誘と寝返りに影響します。')}</p>${p.career||p.study_gain?`<p class="small" data-career>${battleText(
   `本年基礎知 ${p.career?.base??p.base_intellect} · 修學 ＋${p.study_gain||0} · 目前知 ${p.intellect}`,
   `本年の基礎知 ${p.career?.base??p.base_intellect}・修学 ＋${p.study_gain||0}・現在の知 ${p.intellect}`)}
-  ${p.career?.next_year?battleText(`下次成長 ${p.career.next_year} 年 · 成熟值 ${p.career.final}`,`次の成長は${p.career.next_year}年・最終基礎値 ${p.career.final}`):''}</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a,false):''}${p.alive?`<p>当前战局：${escapeHtml(p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
+  ${p.career?.next_year?battleText(`下次成長 ${p.career.next_year} 年 · 成熟值 ${p.career.final}`,`次の成長は${p.career.next_year}年・最終基礎値 ${p.career.final}`):''}</p>`:''}${runtime?sourceEvidence(`<p>经 ${experience} · 原始经验 ${runtime.experience} · 经验等级 ${runtime.tier}。经沿用原版显示规则：原始经验每50点显示1；战斗等级单独按经验门槛判定。</p>`,`経 ${experience}・累積経験値 ${runtime.experience}・経験段階 ${runtime.tier}。原作と同じく累積経験値50点を「経」1として表示し、戦闘の段階は別の経験値境界で判定します。`):''}<p>${abilityNote}</p>${abilityEvidence}${pendingNote?`<p class="person-entry-status">${pendingNote}</p>`:''}${virtueDescription(p)}${p.debut?sourceEvidence(`<p>${p.debut} 年滿 13 歲登場，可婚配。${p.service} 年滿 15 歲起可入仕。</p>`,`<p>${p.debut}年に13歳で登場し、縁組可能。${p.service}年に15歳で仕官可能。</p>`):''}${a?.placement_review||a?.appearance_plan?personPlacementEvidence(a,false):''}${p.alive?`<p>当前战局：${escapeHtml(p.year_state==='uncommissioned'?battleText('未入仕','未仕官'):p.faction?faction(p.faction):'在野')} · ${escapeHtml(cityName(current||p.location||'待归城'))}</p>`:''}`,{back,fromCity,fromList});
  if(typeof GameDialogue!=='undefined'){
   const notes=['zh-Hant','ja'].map(language=>{
    const basis=GameDialogue.relation(view,id,language);

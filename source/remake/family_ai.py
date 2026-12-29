@@ -118,7 +118,7 @@ def review(game, state):
         return
     candidates = defaultdict(list)
     for a in h._candidates(game, state, ai_owners=owners):
-        if h.AGE <= a['age'] <= 41:
+        if h.MIN_AGE[a['female']] <= a['age'] <= 41:
             candidates[a['owner']].append(a)
     locations = h._locations(game)
     for owner in sorted(candidates):
