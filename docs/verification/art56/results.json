@@ -1,0 +1,123 @@
+{
+ "count": 1568,
+ "cells": 2575,
+ "pages": 221,
+ "framingTrials": 1066,
+ "selectedFrames": 731,
+ "oldFrontalUp": 75,
+ "comparisons": 12732,
+ "oldPeak": 0.8132340908050537,
+ "newPeak": 0.8143185377120972,
+ "oldScreen": 3,
+ "newScreen": 21,
+ "requiredReview": 0,
+ "meaning": "SFace cosine similarity for triage only",
+ "x": {
+  "min": -24.914035,
+  "median": 0.6027500000000001,
+  "max": 24.967255,
+  "drift": {
+   "target": 2,
+   "within": 1543,
+   "median": 0.37183,
+   "max": 5.86692
+  }
+ },
+ "y": {
+  "min": -9.931329999999999,
+  "median": -1.998705,
+  "max": 15.978335,
+  "drift": {
+   "target": 2,
+   "within": 1476,
+   "median": 0.537525,
+   "max": 9.99538
+  }
+ },
+ "gap": {
+  "min": 14,
+  "median": 20.0,
+  "max": 26,
+  "drift": {
+   "target": 5.48,
+   "within": 1463,
+   "median": 2.0,
+   "max": 17
+  }
+ },
+ "eyes": {
+  "min": 86.98,
+  "median": 122.635,
+  "max": 148.51,
+  "drift": {
+   "target": 5.48,
+   "within": 1390,
+   "median": 3.0949999999999998,
+   "max": 24.29
+  }
+ },
+ "chin": {
+  "min": 152.88,
+  "median": 199.38,
+  "max": 219.18,
+  "drift": {
+   "target": 5.48,
+   "within": 1387,
+   "median": 2.91,
+   "max": 25.3
+  }
+ },
+ "match": {
+  "min": 0.620329,
+  "median": 0.871947,
+  "max": 0.95127
+ },
+ "clerk-": [
+  {
+   "LU": 1,
+   "F": 3,
+   "L": 1,
+   "R": 1,
+   "RU": 1
+  },
+  {
+   "F": 6,
+   "LU": 1,
+   "L": 3,
+   "R": 2,
+   "RU": 1
+  }
+ ],
+ "local-": [
+  {
+   "F": 234,
+   "R": 46,
+   "RU": 16,
+   "LU": 26,
+   "L": 44
+  },
+  {
+   "F": 471,
+   "L": 124,
+   "R": 158,
+   "RU": 62,
+   "LU": 39
+  }
+ ],
+ "kin-": [
+  {
+   "R": 37,
+   "F": 72,
+   "L": 36,
+   "LU": 9,
+   "RU": 10
+  },
+  {
+   "R": 37,
+   "L": 36,
+   "F": 72,
+   "RU": 10,
+   "LU": 9
+  }
+ ]
+}

@@ -67,6 +67,13 @@ for(const columns of trials){
  family.set(file,row.sha256);
 }
 assert.equal(family.size,328);
+// Verify the oil repaint against its exact predecessor before using the new digest.
+const oils=require('../tools/art56/proof.cjs').proof();
+assert.equal(oils.size,family.size);
+for(const [file,t] of oils){
+ assert.equal(family.get(file),t.old,file);
+ family.set(file,t.sha);
+}
 assert.equal(Object.keys(original).length,2609);
 assert.deepEqual(Object.keys(measured).sort(),Object.keys(original).sort());
 for(const folder of new Set(Object.keys(measured).map(file=>path.posix.dirname(file)))){
