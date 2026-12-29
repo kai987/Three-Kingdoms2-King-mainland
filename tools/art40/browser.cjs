@@ -9,7 +9,8 @@ const {sceneAsset,sceneForEvent}=require('../../game/events.js');
 const current=process.argv.includes('--art47');
 const version=current?'art47':'art40';
 const out='docs/verification/'+version+'/';
-const {boards,rim}=require('./regalia.cjs');
+const {rim}=current?require('../art47/board.cjs'):require('./regalia.cjs');
+const {boards}=current?require('../art47/strings.cjs'):require('./regalia.cjs');
 // Map both ends of each silk back into the standard event image.
 const threads=new Map();
 if(current){

@@ -15,11 +15,37 @@ for(const i of scope){
   assert.equal(row.rear.length,12,path);
   const drop=row.front[0][2];
   assert(drop>0,path);
-  for(const [x,y,h] of [...row.front,...row.rear]){
-   assert.equal(h,drop,path);
-   const scale=row.native/1024;
-   assert(x*scale>row.left&&x*scale<row.left+row.side,path);
-   assert(y*scale>row.top&&(y+h)*scale<row.top+row.side,path);
+  const [p,q,s,r]=row.corners;
+  const xs=row.corners.map(c=>c[0]);
+  const span=(Math.max(...xs)-Math.min(...xs))/row.headWidth;
+  assert(span>=1.54&&span<=1.86,path);
+  for(const k of [0,1]){
+   const mid=row.frontMid[k],centre=row.center[k];
+   assert(Math.abs(2*mid+r[k]+s[k]-4*centre)<.001,path);
+   assert(Math.abs(mid-(p[k]+q[k])/2-.72*(mid-centre)/6)<.001,path);
+  }
+  const scale=row.native/1024;
+  assert(row.topOfHat/row.side>=.05&&row.topOfHat/row.side<=.1,path);
+  for(const [u,v,lines] of [[p,q,row.front],[r,s,row.rear]]){
+   const rear=lines===row.rear;
+   let last=-Infinity;
+   for(const [j,[x,y,h,angle]] of lines.entries()){
+    const t=(j+.5)/12;
+    for(const [k,value] of [x,y].entries()){
+     const bow=rear?0:4*t*(1-t)*(row.frontMid[k]-(u[k]+v[k])/2);
+     assert(Math.abs(value-u[k]-t*(v[k]-u[k])-bow)<=.501,path);
+    }
+    assert.equal(h,rear?drop*.75:drop,path);
+    const tx=x+Math.sin(angle*Math.PI/180)*h,ty=y+Math.cos(angle*Math.PI/180)*h;
+    assert(tx>last&&Math.abs(angle)<2,path);
+    last=tx;
+    if(rear){
+     const side=(px,py)=>(v[0]-u[0])*(py-u[1])-(v[1]-u[1])*(px-u[0]);
+     assert(side(...row.center)*side(tx,ty)<0,path);
+    }
+    assert((Math.min(x,tx)-8)*scale>row.left&&(Math.max(x,tx)+8)*scale<row.left+row.side,path);
+    assert(y*scale>row.top&&ty*scale<row.top+row.side,path);
+   }
   }
  }
  const data=fs.readFileSync('game/'+path);
@@ -50,4 +76,4 @@ for(const courtDress of [false,true]){
  }
  assert.equal(api.asset('world-zhouhu-guard').width,274);
 }
-console.log('161 rulers, 195 native 1080 squares and 19 crowns with 456 equal-drop strands verified');
+console.log('161 rulers, 195 native 1080 squares and 19 crowns with 456 strands at 4:3 verified');

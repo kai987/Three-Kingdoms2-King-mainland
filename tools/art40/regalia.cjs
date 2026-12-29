@@ -99,8 +99,8 @@ async function curtain(dir,b,side) {
   return sharp({create:{width:size,height:size,channels:4,background:'#00000000'}})
     .composite(layers).png().toBuffer();
 }
-async function assemble(dir,id,strings=curtain){
-  const b=boards[id],{tile,crop:[left,top,w]}=b, base=background(dir,id);
+async function assemble(dir,id,strings=curtain,b=boards[id],paint=panel){
+  const {tile,crop:[left,top,w]}=b, base=background(dir,id);
   const layers=[];
   if(tile){
     const x=tile%3*512, y=Math.floor(tile%6/3)*512;
@@ -113,7 +113,7 @@ async function assemble(dir,id,strings=curtain){
   }
   const seat=await mount(dir,b,size);
   const regalia=await sharp(await strings(dir,b,-1))
-    .composite([{input:await panel(dir,b)},{input:seat},{input:await strings(dir,b,1)}]).png().toBuffer();
+    .composite([{input:await paint(dir,b)},{input:seat},{input:await strings(dir,b,1)}]).png().toBuffer();
   layers.push({input:await sharp(regalia).resize(w).png().toBuffer()});
   return sharp(base).composite(layers.map(l=>({...l,left,top}))).removeAlpha().png().toBuffer();
 }

@@ -1,9 +1,10 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const sharp=require('sharp');
-const {boards,assemble}=require('../art40/regalia.cjs');
+const {assemble}=require('../art40/regalia.cjs');
+const {rim,project}=require('./board.cjs');
 const shaodi=require('../art40/shaodi.cjs'),ganlu=require('../art40/ganlu.cjs');
-const {strings,finishGanlu,ganluSweeps}=require('./strings.cjs');
+const {boards,strings,oilPanel,finishGanlu,ganluSweeps}=require('./strings.cjs');
 const {createHash}=require('node:crypto');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const read=fs.readFileSync;
@@ -86,7 +87,7 @@ async function render(id){
   if(id==='record-007')return shaodi.render(dir+'/record-007.png',baseline.get(id),
     (_,key)=>strings(id,null,key==='rear'?-1:1,log));
   if(id==='ganlu')return ganlu.render(dir+'/ganlu.png',baseline.get(id),finishGanlu,sweeps);
-  if(boards[id])return assemble(dir,id,(_,b,side)=>strings(id,b,side,log));
+  if(boards[id])return assemble(dir,id,(_,b,side)=>strings(id,b,side,log),boards[id],oilPanel);
   if(id==='record-155')return regent();
   if(id==='191-10')return gaze();
   if(id==='record-179')return read(input+'/didao.png');
@@ -133,6 +134,12 @@ async function pack(){
     console.log(id,files.map(h=>h.slice(0,9)).join(' '));
   }
   const evidence={'files.json':JSON.stringify(result,null,2),'threads.csv':log.join('\n'),'prompts.json':JSON.stringify(art,null,2)};
+  const edges=['id,cx,cy,front_x0,front_y0,front_x1,front_y1,rear_x0,rear_y0,rear_x1,rear_y1,front_mid_x,front_mid_y,head_width'];
+  for(const [id,b] of Object.entries(boards)){
+    const points=[b.c,...rim(b,1),...rim(b,-1),project(b,1,0)];
+    edges.push([id,...points.flat().map(v=>+(2*v).toFixed(5)),2*b.head].join(','));
+  }
+  evidence['rims.csv']=edges.join('\n');
   const curves=['end,number,x0,y0,x1,y1,x2,y2,x3,y3'];
   for(const [end,paths] of Object.entries(sweeps))paths.forEach((path,i)=>{
     curves.push([end,i+1,...path.flat().map(n=>n.toFixed(5))].join(','));

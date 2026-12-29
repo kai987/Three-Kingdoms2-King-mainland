@@ -61,6 +61,46 @@ for(const [id,{previous,files,source}] of Object.entries(revisions)){
 const threads=fs.readFileSync(path.join(root,'docs/verification/art47/threads.csv'),'utf8')
  .trim().split('\n').slice(1).map(row=>row.split(','));
 assert.equal(threads.length,264);
+// The low-angle portraits show the underside. Check the two projected short
+// rims independently of the renderer. A reversed winding hides the far
+// attachments behind the board even when the drops are the correct length.
+const rims=fs.readFileSync(path.join(root,'docs/verification/art47/rims.csv'),'utf8')
+ .trim().split('\n').slice(1).map(row=>row.split(','));
+const rightFacing=['record-062','record-068','record-106','record-154','record-163'];
+assert.equal(rims.length,10);
+assert.deepEqual(new Set(rims.map(r=>r[0])),new Set(threads.map(r=>r[0]).filter(id=>id!=='record-007')));
+for(const [id,...values] of rims){
+ const [cx,cy,x0,y0,x1,y1,u0,v0,u1,v1,mx,my,head]=values.map(Number);
+ assert(Math.abs(2*mx+u0+u1-4*cx)<.001,id);
+ assert(Math.abs(2*my+v0+v1-4*cy)<.001,id);
+ // The centre of the rounded forehead rim leads its chord by 0.72 cun.
+ for(const [m,c,p,q] of [[mx,cx,x0,x1],[my,cy,y0,y1]])
+  assert(Math.abs(m-(p+q)/2-.72*(m-c)/6)<.001,id);
+ assert.equal(Math.sign(x0-u0),rightFacing.includes(id)?1:-1,id);
+ assert(Math.hypot(x0-u0,y0-v0)>Math.hypot(x1-x0,y1-y0),id);
+ const span=(Math.max(x1,u1)-Math.min(x0,u0))/head;
+ assert(span>=1.5&&span<=1.91,id);
+ for(const [,end,n,x,y,tx,ty] of threads.filter(t=>t[0]===id)){
+  const [a,b,c,d]=end==='rear'?[u0,v0,u1,v1]:[x0,y0,x1,y1];
+  const t=(n-.5)/12;
+  assert(Math.abs(x-a-(c-a)*t)<.002,id+' '+end+' '+n);
+  if(end==='rear'){
+   assert(Math.abs(y-b-(d-b)*t)<.002,id);
+   const side=(px,py)=>(c-a)*(py-b)-(d-b)*(px-a);
+   assert(side(cx,cy)*side(tx,ty)<0,id+' obscured rear rim');
+  }else{
+   // Reconstruct the actual painted quadratic and locate the knot by
+   // bisection, independent of the renderer's closed-form attachment.
+   const arc=(p,q,m,z)=>p+(q-p)*z+4*z*(1-z)*(m-(p+q)/2);
+   let lo=0,hi=1;
+   for(let j=0;j<28;j++){
+    const mid=(lo+hi)/2;
+    if(arc(a,c,mx,mid)<a+(c-a)*t)lo=mid;else hi=mid;
+   }
+   assert(Math.abs(y-arc(b,d,my,lo))<.002,id+' floating knot '+n);
+  }
+ }
+}
 for(const row of crowns){
  const id=row.split(',')[0];
  if(id==='ganlu')continue; // The moving strands are checked by arc length below.
@@ -80,7 +120,7 @@ for(const row of crowns){
   }
   lengths.push(+list[0][7]);
  }
- assert.equal(lengths[0],lengths[1],id);
+ assert.equal(3*lengths[0],4*lengths[1],id);
  if(id==='record-062')assert.equal(lengths[0],320,id);
  if(id==='record-163')assert.equal(lengths[0],282,id);
 }
@@ -112,7 +152,7 @@ for(const side of ['front','rear']){
    length+=Math.hypot(nx-px,ny-py);
    px=nx;py=ny;
   }
-  assert(Math.abs(length-232)<.002,side+' '+index+' arc length '+length);
+  assert(Math.abs(length-(front?232:174))<.002,side+' '+index+' arc length '+length);
   assert(tips.every(([a,b])=>Math.hypot(tx-a,ty-b)>13),'overlapping terminal beads');
   tips.push([tx,ty]);
  }

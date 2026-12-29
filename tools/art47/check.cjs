@@ -22,7 +22,7 @@ const base=process.argv[2]||pathToFileURL('build/art31/local/covers40/oil47/inde
    await page.evaluate(()=>Promise.all([...document.querySelectorAll('figure img')].map(i=>i.decode())));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    const pic=page.locator('dialog img');
-   for(const id of ['royal-4','royal-1173']){
+   for(const id of ['royal-4','royal-7','royal-1173']){
     await page.goto(base+'#'+id);
     await page.locator('#'+id+' figure a').last().click();
     for(const folder of ['after','before']){
@@ -32,7 +32,7 @@ const base=process.argv[2]||pathToFileURL('build/art31/local/covers40/oil47/inde
     }
     await page.keyboard.press('Escape');
    }
-   for(const id of ['record-163','record-062','record-179','ganlu']){
+   for(const id of ['record-020','record-154','record-143','record-163','record-062','record-179','ganlu']){
     await page.goto(base+'#'+id);
     await page.locator('#'+id+' .detail a').last().click();
     assert.equal(await pic.getAttribute('src'),'detail/'+id+'.webp');

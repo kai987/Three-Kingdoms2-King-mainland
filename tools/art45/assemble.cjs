@@ -8,7 +8,7 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const sharp=require('sharp');
 const base=require('../../docs/verification/art37/base.json');
-const {panel,strands,mask,rim,renderHeight}=require('../art44/portraits.cjs');
+const {regalia}=require('../art47/ceremony.cjs');
 const src=process.env.ART45_INPUT||'build/art45/input';
 const out='build/art45/work/';
 const proof='docs/verification/art45/';
@@ -36,19 +36,6 @@ const choice={
  1175:['1175b',176,88,99],1176:['1176',94,90,16],1177:['1177',null,82,24],
  1178:['1178',null,82,24],1179:['1179b',178,90,103],1180:['1180',87,82,6]
 };
-async function regalia(bytes,b,row){
- const front=[],rear=[];
- const [y,x1,x2]=b.pin;
- const back=await strands(b,-1,rear);
- const visible=await sharp(back).composite([{input:await mask('M'+x1+' '+(y-6)+'H'+x2+'v12H'+x1+'Z',1.4),blend:'dest-out'}]).png().toBuffer();
- const plate=await sharp(await panel(b)).composite([{input:await mask(b.seat,1.4),blend:'dest-out'}]).png().toBuffer();
- const overlay=await sharp(visible).composite([{input:plate},{input:await strands(b,1,front)}]).png().toBuffer();
- const scaled=await sharp(overlay).resize(row.native).png().toBuffer();
- Object.assign(row,{front,rear,center:b.c,frontMid:rim(b,1,0),rearMid:rim(b,-1,0),
-   topOfHat:Math.round((b.c[1]+b.a[1]-Math.abs(b.u[1])-8)*row.native/1024)});
- for(const [x,y,h] of [...front,...rear])assert(x>0&&x<1024&&y>0&&y+h<=renderHeight);
- return sharp(await sharp(bytes).composite([{input:scaled,top:0,left:0}]).png().toBuffer());
-}
 async function assemble(){
  const manifest={},thumbs={};
  const installed=require('../../docs/verification/art45/installed.json');

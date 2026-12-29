@@ -1,17 +1,14 @@
 'use strict';
 const sharp=require('sharp'),fs=require('node:fs'),{execFileSync}=require('node:child_process');
-const {boards}=require('../art40/regalia.cjs');
+const {boards}=require('./strings.cjs');
 const {rows,regent}=require('./pack.cjs');
 const dir='build/art31/local/covers40/oil47/';
 const docs='docs/verification/art47/';
-const previous='ea4ccd106765f17636e321512c3aa5e34548ccbd';
+const previous='cd00d425747b885542d8c5953e127aa70f303ad2';
 const baseline={
- 'record-179.webp':'a45efb89615aa8cdc224f05463722a6244e1ed00',
- 'record-062.webp':'52dfd182fcc381ea82aa2503257e750f876f8f06'
+ 'record-179.webp':'a45efb89615aa8cdc224f05463722a6244e1ed00'
 };
-// Keep the original comparison for the two covers already corrected.
-for(const {id} of rows)if(!['191-10','record-179','record-155','record-062','record-163'].includes(id))
-  baseline[id+'.webp']=previous;
+for(const id of [...Object.keys(boards),'record-007','ganlu'])baseline[id+'.webp']=previous;
 const old=f=>execFileSync('git',['show',(baseline[f.split('/').pop()]||
  '5f8129bd652e9d2aaa1e04358acc4537785b1e2d')+':'+f],{maxBuffer:8<<20});
 const src='game/assets/loading/history/';
@@ -87,6 +84,10 @@ async function run(){
  await grid('eyes',['prior','detail'].map(d=>dir+d+'/191-10.webp'),480,480,2);
  await grid('didao',['prior','detail'].map(d=>dir+d+'/record-179.webp'),500,500,2);
  await grid('caopi',['prior','detail'].map(d=>dir+d+'/record-062.webp'),540,540,2);
+ await grid('scale',['record-020','record-154','record-143'].flatMap(id=>
+   ['prior','detail'].map(d=>dir+d+'/'+id+'.webp')),500,500,2);
+ await grid('materials',['royal-7','royal-1173','royal-599'].flatMap(id=>
+   ['before','after'].map(d=>dir+d+'/'+id+'.webp')),516,516,2);
  await grid('series',['record-011','191-10','record-012','record-178','record-179','record-180',
   'record-154','record-155','record-156','record-162','record-163','record-164'].map(id=>src+id+'.webp'),440,248,3);
  console.log(dir,ids.length,'covers');
