@@ -11,6 +11,7 @@ yuan:scene('191-10','b0fb8a1ee17540b07b8ee4eb98a9aea8e7c6cb81'),wei:scene('recor
 hat:scene('record-155').extract({left:1090,top:18,width:500,height:500}),
 study:sharp((process.env.ART40_INPUT||'build/art40/input')+'/base-155.png').extract({left:957,top:0,width:715,height:715}),
 fit:sharp('build/art47/input/court.png').extract({left:375,top:158,width:640,height:640}),
+zhang:sharp(src('officers/san14-candidate-0613')),
 eyes:sharp('build/art47/input/191-10.png').extract({left:1272,top:95,width:400,height:400}),
 cap:sharp('build/art47/input/cap.png').resize(630),
 brow:sharp("build/art47/input/yuan-gaze.png").extract({left:350,top:441,width:362,height:362}).resize(724),

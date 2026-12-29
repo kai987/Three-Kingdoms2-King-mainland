@@ -178,11 +178,20 @@
    headdress above the young ruler in the study scene. */
 [data-cover=river] .cover-painting[src$="/191-10.webp"]{object-position:87% 23%}
 [data-cover=river] .cover-painting[src$="/record-155.webp"]{object-position:76% 12%}
-[data-cover=river] .cover-painting[src$="/record-179.webp"]{object-position:75% 44%}
-@media(min-aspect-ratio:39/20){
- /* The seal sits near the bottom of the frame, below the horse's muzzle. */
+/* Keep Zhang Ni beyond the title column and Li Jian inside the right edge. */
+@media(max-aspect-ratio:1/1){
+ /* The title begins at 31svh. Keep the presented seal above it. */
  [data-cover=river] .cover-painting[src$="/record-179.webp"]{
-  box-sizing:border-box;padding-left:max(0px,calc(100vw - 195vh));background:#041915
+  --scene-top:max(60px,calc(env(safe-area-inset-top) + 52px));
+  --scene-height:clamp(96px,calc(31svh - var(--scene-top)),68vw);
+  padding-inline:max(0px,calc(50vw - var(--scene-height) * 8 / 9));object-position:75% center
+ }
+}
+@media(aspect-ratio > 1/1){
+ [data-cover=river] .cover-painting[src$="/record-179.webp"]{
+  --didao-left:max(16vw,calc(100vw - 177.78vh));
+  padding-left:var(--didao-left);padding-block:max(0px,calc(50vh - 23.625vw));
+  mask-image:linear-gradient(90deg,transparent var(--didao-left),black calc(var(--didao-left) + min(10vw,20vh)))
  }
 }
 [data-cover=river] .history-slide:is([src$="/234-02.webp"],[src$="/235-01.webp"]){object-position:52% 20%}

@@ -88,14 +88,15 @@ async function render(id){
   if(boards[id])return assemble(dir,id,(_,b,side)=>strings(id,b,side,log));
   if(id==='record-155')return regent();
   if(id==='191-10')return gaze();
-  return read(input+'/'+id+'.png');
+  if(id==='record-179')return read(input+'/didao.png');
+  throw new Error('Missing painting for '+id);
 }
 async function pack(){
   sharp.cache(false);
   const result={};
   fs.mkdirSync(work,{recursive:true});
   const installed=fs.existsSync(proof+'files.json')?JSON.parse(read(proof+'files.json')):{};
-  const art=['191-10','record-179','cap','strand','yuan-gaze','tongtian','profile','model','court','fitted'].map(name=>{
+  const art=['191-10','record-179','cap','strand','yuan-gaze','tongtian','profile','model','court','fitted','didao'].map(name=>{
     const meta=JSON.parse(read(input+'/'+name+'.json'));
     assert.equal(meta.sha256,sha(read(input+'/'+name+'.png')));
     assert.deepEqual(meta.inputs,meta.refs.map(f=>sha(read(path.join(input,'..',path.basename(path.dirname(f)),path.basename(f))))));

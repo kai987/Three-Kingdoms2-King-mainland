@@ -258,7 +258,7 @@ dialog .command-dialogue{margin:16px 0}
    [data-event-kind=historical_arc_baidi],[data-event-kind=historical_memorial],[data-event-kind=historical_nanzhong],
    [data-event-kind=historical_arc_wu],[data-event-kind=historical_arc_jin]):not([data-scene-mode]){
  & .event-panorama{position:static;flex:1;mask-image:none;container:event-frame / size}
- @container event-frame (aspect-ratio > 39/20){
+ @container event-frame (aspect-ratio > 16/9) or (aspect-ratio < 4/3){
   & .event-scene[data-event-scene=historical-arc-jdidao]{object-fit:contain;object-position:center}
  }
  /* Long exchanges can leave a shallow strip for the painting. */

@@ -103,6 +103,38 @@ async function checkOriginalGallery(page){
     },rows.filter(r=>r.hero||(r.revision&&!r.attireOnly)));
     console.log(sizes.length+21,'gallery images decoded');
 }
+// A crop can include the entire seal while the title covers it. Load the
+// shipped title component and theme, selecting just this entry for review.
+async function checkDidaoTitle(page){
+  const styles=fs.readFileSync(build+'index.html','utf8').match(/<link [^>]*rel="stylesheet"[^>]*>/g);
+  assert(styles.some(s=>s.includes('court.css')));
+  const fixture='build/'+version+'/didao.html';
+  fs.writeFileSync(fixture,'<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><base href="site/">'+
+    styles.join('')+'<body><script src="loading-cover.js"></script></body></html>');
+  await page.goto(pathToFileURL(fixture).href);
+  await page.evaluate(async()=>{
+    const art=GameLoadingCover.episodeArts({id:'mainland249-01'}).find(r=>r.key==='record-179');
+    const img=document.querySelector('.cover-painting');
+    img.classList.add('history-slide');
+    img.src=art.url;
+    await img.decode();
+    document.querySelector('.loading-cover-scenario').textContent=art.title[0];
+    await document.fonts.ready;
+  });
+  for(const [width,height] of [[360,640],[390,844],[768,1024],[844,390],[1024,768],[1280,720]]){
+    await page.setViewportSize({width,height});
+    const clear=await page.evaluate(()=>{
+      const img=document.querySelector('.cover-painting');
+      const style=getComputedStyle(img);
+      const title=document.querySelector('.loading-cover-title').getBoundingClientRect();
+      return img.src.endsWith('record-179.webp')&&title.height>0&&
+        (innerWidth>innerHeight||img.clientHeight-parseFloat(style.paddingBottom)<=title.top+1);
+    });
+    assert(clear,'Didao title overlaps painting at '+width);
+    if(width===390||width===1280)await page.screenshot({path:out+'didao-title-'+width+'.jpg',quality:91});
+  }
+  console.log('Didao title checked at six sizes');
+}
 async function run(){
   const browser=await chromium.launch();
   try{
@@ -121,7 +153,8 @@ async function run(){
     const events=[
       ...(current?[
         ['arc_regent','record-155',[871,60,1425,549]],
-        ['arc_jdidao','record-179',[645,96,1498,846]]
+        // Zhang Ni, Jiang Wei's plume, the horse's muzzle and Li Jian's hat.
+        ['arc_jdidao','record-179',[330,70,1560,925]]
       ]:[]),
       ['arc_zhoumu','record-004',[680,160,1424,438]],
       ['arc_wei','record-062',[768,144,987,316]],
@@ -235,6 +268,7 @@ async function run(){
     }
     fs.writeFileSync(out+'slides.csv','file,width,height,left,top,right,bottom\n'+slides.join('\n')+'\n');
     console.log(slides.length,'feature crops checked in carousel');
+    if(current)await checkDidaoTitle(page);
     assert.deepEqual(errors,[]);
     console.log(browser.version(),report.length,'event frames and',events.length*4,'long exchanges inspected');
   }finally{await browser.close()}

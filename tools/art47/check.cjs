@@ -14,7 +14,7 @@ const base=process.argv[2]||pathToFileURL('build/art31/local/covers40/oil47/inde
    await page.setViewportSize({width,height:width===390?844:900});
    await page.goto(base+'#record-163');
    assert.equal(await page.locator('article').count(),15);
-   assert.equal(await page.locator('.detail').count(),14);
+   assert.equal(await page.locator('.detail').count(),15);
    const top=await page.locator('#record-163').evaluate(el=>el.getBoundingClientRect().top);
    assert(top>=0&&top<10,'deep link '+top);
    await page.evaluate(()=>window.ready);
@@ -25,6 +25,12 @@ const base=process.argv[2]||pathToFileURL('build/art31/local/covers40/oil47/inde
    assert.equal(await pic.getAttribute('src'),'detail/record-163.webp');
    await page.locator('#toggle').click();
    assert.equal(await pic.getAttribute('src'),'prior/record-163.webp');
+   await page.keyboard.press('Escape');
+   await page.goto(base+'#record-179');
+   await page.locator('#record-179 .detail a').last().click();
+   assert.equal(await pic.getAttribute('src'),'detail/record-179.webp');
+   await page.locator('#toggle').click();
+   assert.equal(await pic.getAttribute('src'),'prior/record-179.webp');
    await page.keyboard.press('Escape');
    await page.goto(base+'#record-155');
    await page.locator('#record-155 .detail a').first().click();
@@ -53,9 +59,9 @@ const base=process.argv[2]||pathToFileURL('build/art31/local/covers40/oil47/inde
    }
    return files.size;
   });
-  assert.equal(n,77);
+  assert.equal(n,79);
   assert.deepEqual(errors,[]);
-  const info={browser:browser.version(),widths:[390,1440],paintings:15,details:14,images:n,errors};
+  const info={browser:browser.version(),widths:[390,1440],paintings:15,details:15,images:n,errors};
   fs.writeFileSync('docs/verification/art47/gallery.json',JSON.stringify(info,null,2)+'\n');
   console.log(info);
  }finally{await browser.close()}

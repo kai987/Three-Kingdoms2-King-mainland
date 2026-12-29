@@ -14,7 +14,7 @@ common=(art40/input/{ornament,support-0,support-1,support-emperor,mounts,base-20
  done
  git diff --cached --check "$parent"
  tree=$(git write-tree)
- git commit-tree "$tree" -p "$parent" -m 'Archive repaintings, study cap, bead strings and scene references for cover corrections' >build/art47/proof-commit
+ git commit-tree "$tree" -p "$parent" -m 'Archive Didao welcome painting and Zhang Ni reference' >build/art47/proof-commit
 )
 commit=$(cat build/art47/proof-commit)
 (cd build && shasum -a 256 art47/input/*.{json,png} art47/ref/*.png "${common[@]}") > "$docs/inputs.sha256"

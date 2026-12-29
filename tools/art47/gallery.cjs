@@ -4,7 +4,8 @@ const {boards}=require('../art40/regalia.cjs');
 const {rows,regent}=require('./pack.cjs');
 const dir='build/art31/local/covers40/oil47/';
 const docs='docs/verification/art47/';
-const old=f=>execFileSync('git',['show','5f8129bd652e9d2aaa1e04358acc4537785b1e2d:'+f],{maxBuffer:8<<20});
+const old=f=>execFileSync('git',['show',(f.endsWith('/record-179.webp')?
+ 'a45efb89615aa8cdc224f05463722a6244e1ed00':'5f8129bd652e9d2aaa1e04358acc4537785b1e2d')+':'+f],{maxBuffer:8<<20});
 const src='game/assets/loading/history/';
 const sequence=['191-10','record-179','record-155','record-163',...rows.map(r=>r.id)];
 const ids=[...new Set(sequence)];
@@ -49,14 +50,15 @@ async function run(){
    fs.writeFileSync(dir+'before/'+file,old(target));
    fs.copyFileSync(target,dir+'after/'+file);
    fs.copyFileSync(large,dir+'large/'+file);
-   const crop=crops[id]||boards[id]?.crop.map(v=>Math.round(v*3840/1672));
+   const crop=id==='record-179'?[1010,91,947]:crops[id]||boards[id]?.crop.map(v=>Math.round(v*3840/1672));
    if(crop){
      const [left,top,width]=crop;
      const prior=id==='191-10'?await sharp('build/art47/input/191-10.png').resize(3840,2160).png().toBuffer():old(large);
      for(const [folder,image] of [['prior',prior],['detail',large]]){
        const out=dir+folder+'/'+file;
-       await sharp(image).extract({left,top,width,height:width}).webp({lossless:true}).toFile(out);
-       if(id!=='record-155'&&id!=='191-10')crowns.push(out);
+       const x=id==='record-179'&&folder==='prior'?1190:left;
+       await sharp(image).extract({left:x,top,width,height:width}).webp({lossless:true}).toFile(out);
+       if(!['record-155','record-179','191-10'].includes(id))crowns.push(out);
      }
    }
    data.push({id,title:cn,detail:!!crop});
@@ -68,6 +70,7 @@ async function run(){
  await grid('regent',['prior','detail'].map(d=>dir+d+'/record-155.webp'),480,480,2);
  await grid('fit',[dir+'first-fit.webp',dir+'detail/record-155.webp'],640,640,2);
  await grid('eyes',['prior','detail'].map(d=>dir+d+'/191-10.webp'),480,480,2);
+ await grid('didao',['prior','detail'].map(d=>dir+d+'/record-179.webp'),500,500,2);
  await grid('series',['record-011','191-10','record-012','record-178','record-179','record-180',
   'record-154','record-155','record-156','record-162','record-163','record-164'].map(id=>src+id+'.webp'),440,248,3);
  console.log(dir,ids.length,'covers');
