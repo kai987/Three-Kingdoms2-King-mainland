@@ -206,7 +206,7 @@ def settle_last_city(game, state, target, former, members):
         if home is None:
             officer.faction_id = None
             officer.loyalty = 0
-            free[str(ident)] = target.id
+            diplomacy.displace(state, str(ident), target.id, former)
             released += 1
             continue
         free.pop(str(ident), None)

@@ -175,10 +175,25 @@ def capture(state, officer, *, city, captor, origin):
     return True
 
 
+def displace(state, key, city, origin):
+    """Remember the last actual employer, including before family mode is enabled."""
+    state.extension['free_locations'][key] = city
+    if origin and origin != 'neutral':
+        _pool(state).setdefault('displaced', {})[key] = origin
+
+
 def synchronize(game, state):
     data = state.extension.get(KEY)
     if data is None:
         return
+    # Normal recruitment or death also ends the preceding displacement.
+    if 'displaced' in data:
+        displaced = data['displaced']
+        for key in list(displaced):
+            if key not in state.extension['free_locations']:
+                del displaced[key]
+        if not displaced:
+            del data['displaced']
     ended = state.extension['ended_factions']
     defensive_coalitions.prune(state)
     dynamic.prune(state)
@@ -191,7 +206,7 @@ def synchronize(game, state):
         officer = state.officers[ident]
         if not officer.alive or row['origin'] in ended or row['captor'] in ended or state.cities[row['city']].owner != row['captor']:
             if officer.alive:
-                state.extension['free_locations'][key] = row['city']
+                displace(state, key, row['city'], row['origin'])
             del data['prisoners'][key]
     for ally in list(data['requests']):
         if not requested_target(state, ally):
@@ -753,7 +768,7 @@ def validate(game, state):
     data = state.extension[KEY]
     factions = set(game.catalog.factions) - {'neutral'}
     required = {'relations', 'treaties', 'prisoners', 'requests'}
-    sections = {'grain_aid', defensive_coalitions.FIELD}
+    sections = {'grain_aid', 'displaced', defensive_coalitions.FIELD}
     if modern(state):
         from . import diplomacy_envoys
         sections.update(dynamic.FIELDS)
@@ -773,6 +788,10 @@ def validate(game, state):
             if (len(pair)!=2 or pair[0]>=pair[1] or not set(pair)<=factions or type(value) is not int
                     or not (state.turn+1 if name=='treaties' else 0)<=value<=cap):
                 raise ValueError('Invalid diplomatic relation or treaty')
+    for key, origin in data.get('displaced', {}).items():
+        if (key not in state.extension['free_locations'] or not isinstance(origin, str)
+                or origin not in factions or key in data['prisoners']):
+            raise ValueError('Invalid displaced officer')
     for key, row in data['prisoners'].items():
         ident = deserialize_officer_ref(key, game.catalog.rules)
         officer = state.officers.get(ident)

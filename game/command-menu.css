@@ -146,6 +146,12 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #strategy .family-arrange { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr)); }
 #strategy .family-arrange label:not([hidden]) { display:grid; gap:.35em; }
 #strategy :is([data-family-preview],[data-family-hint]) { grid-column:1/-1; }
+#strategy [data-negotiation] { grid-column:1/-1; min-width:0; padding:.7em; background:#16342e; border-left:3px solid #c49951; }
+#strategy [data-negotiation] [data-terms] { display:grid; gap:.65em; margin-block:.7em; grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr)); }
+#strategy .family-arrange :is(label,input,select) { min-width:0; max-width:100%; }
+#strategy [data-terms] small { grid-column:1/-1; }
+#strategy [data-score] { display:block; font-weight:bold; color:#ffbd99; }
+#strategy [data-score].accepted { color:#abebbd; }
 #strategy [data-family-preview] { display:flex; flex-wrap:wrap; gap:1em; }
 #strategy [data-social] { padding:.55em; border:1px solid #987337; margin-block:.5em; }
 #strategy .bond-arrange { display:flex; flex-wrap:wrap; gap:.65em; align-items:center; margin-block:.5em; }

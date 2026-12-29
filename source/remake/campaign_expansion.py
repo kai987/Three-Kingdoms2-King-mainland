@@ -1185,7 +1185,7 @@ class ExpandedCampaign:
             owner_city=next(city for city in state.cities.values() if ident in city.roster.officer_ids)
             owner_city.reserves+=amount;owner_city.roster.officer_ids.remove(ident)
             o=state.officers[ident];o.faction_id=None;o.loyalty=0;o.troops=0
-            state.extension['free_locations'][key]=owner_city.id
+            diplomacy.displace(state, key, owner_city.id, owner_city.owner)
         withdrawing = None
         if b['outcome']=='victory':
             selected=[u['id'] for u in b['attackers'] if str(u['id']) not in x['surrenders']]
@@ -1210,7 +1210,7 @@ class ExpandedCampaign:
                           captor=captor,origin=b['defender']))
                     target.reserves+=o.troops;o.troops=0;o.faction_id=None;o.loyalty=0
                     if not held:
-                        state.extension['free_locations'][str(ident)]=target.id
+                        diplomacy.displace(state, str(ident), target.id, b['defender'])
             recalled = x.get('runan_columns', {})
             occupiers=[ident for ident in selected if state.officers[ident].faction_id==captor
                        and not (str(ident) in recalled and runan_campaign.displaced(state, captor, recalled[str(ident)]))]

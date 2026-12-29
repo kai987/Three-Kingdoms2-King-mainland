@@ -269,7 +269,8 @@ def synchronize(game, state):
                 else:
                     home.roster.officer_ids.remove(ident)
                     state.officers[ident].faction_id=None;state.officers[ident].loyalty=0
-                    state.extension['free_locations'][str(ident)]=home.id
+                    from . import diplomacy
+                    diplomacy.displace(state, str(ident), home.id, row['owner'])
         row['officers'] = [i for i in row['officers'] if i in state.officers and state.officers[i].alive
             and state.officers[i].faction_id == row['owner'] and _home(state, i) is not None]
         if _discharged_empty(state, row):

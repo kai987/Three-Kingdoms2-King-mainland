@@ -501,7 +501,7 @@
     '<p>'+t('未入仕子女隨父家 · ','未仕官の子は父方へ・')+escape(ctx.city(row.custody))+'</p>':'';
    const chance=row.current_rate==null?'':t(' · 當前月受孕率 ',' · 現在の月間懐妊率 ')+row.current_rate/10+'%';
    const due=row.due?' · '+t('預計出生 ','出産予定 ')+yearMonth(row.due):'';
-   return '<details open data-family><summary>'+parent(a)+'　×　'+parent(b)+(row.affinity==null?'':t(' · 親善 ',' · 親密度 ')+row.affinity)+' · '+
+   return '<details open data-family><summary>'+parent(a)+'　×　'+parent(b)+(row.agreement?' · '+t(...treatyModes[row.agreement]):'')+(row.affinity==null?'':t(' · 親善 ',' · 親密度 ')+row.affinity)+' · '+
     (row.secondary||row.promoted?t('側室','側室'):t('正妻','正妻'))+' · '+yearMonth(row.start)+promotion+ended+chance+
     (row.widowed?t(' · 喪偶',' · 死別'):'')+due+' · '+t('子女','子')+' '+row.children.length+'</summary>'+home+familyOrders(ctx,row)+
     row.children.map(k=>{
@@ -518,17 +518,119 @@
  function ownMatches(ctx){
   return ctx.catalog.council.families.candidates.filter(p=>!p.pool_only&&p.owner===ctx.game.player&&p.city===ctx.id);
  }
+ const treatyModes={
+  receive:['接受聯姻 · 對方加入我方','婚姻を受諾・相手を迎える'],
+  send:['提議聯姻 · 我方加入對方','婚姻を提案・相手に送り出す'],
+  alliance:['通過聯姻結盟','婚姻で同盟を結ぶ'],
+  recruit:['通過聯姻收編降將','婚姻で降将を迎える']
+ };
+ const signed=n=>n>0?'+'+n:String(n);
+ function marriageTerms(q,b){
+  return b.recruit?{diplomacy:0,owned:b.owned}:q.realms[b.owner];
+ }
+ function marriageScore(book,a,b,offer){
+  const q=book.negotiation,realm=marriageTerms(q,b),own=q.cities[a.city];
+  const bond=50+(book.social?(a.bonds?.[b.key]??0):0);
+  const item=own.items.find(i=>i.token===offer.equipment);
+  const transfer=offer.direction==='alliance'?-realm.alliance:offer.direction==='send'?a.worth:-b.worth;
+  const gifts=offer.gold/q.gold+offer.grain/q.grain+(item?.points||0)+(q.land[offer.city]?.points||0);
+  return {bond,transfer,item,gifts,score:bond-q.resistance+realm.diplomacy+transfer+gifts};
+ }
+ function readOffer(host){
+  const pick=name=>input(host,'offer-'+name);
+  return {direction:pick('direction'),gold:Number(pick('gold')),grain:Number(pick('grain')),
+   equipment:pick('equipment'),city:pick('city')};
+ }
+ function treatyConfirm(view,payload,locale,cityName,translate){
+  const book=familyBooks.get(view),offer=payload.offer;
+  if(!offer||!book?.negotiation)return '';
+  const t=(zh,ja)=>locale==='ja'?ja:zh;
+  const a=familyCandidate(view,payload.first),b=familyCandidate(view,payload.second);
+  const {score,item}=marriageScore(book,a,b,offer);
+  const place=k=>cityName?.(k)??k;
+  const cost=b.recruit?t('安置耗用','受入費用'):t('另贈','贈与');
+  return ' · '+[t(...treatyModes[offer.direction]),t('評分 ','評価 ')+signed(score),
+   cost+' '+offer.gold+' 金 / '+offer.grain+t(' 糧',' 兵糧'),
+   item&&(translate?.(item.name,locale)??item.name)+' · '+t(item.label,item.ja),
+   offer.city&&t('割讓','割譲 ')+place(offer.city)+t('及存糧、府庫與預備兵','と備蓄・金・予備兵'),
+   offer.direction==='alliance'?t('雙方留任，同盟至少 ','双方の所属を維持、同盟 ')+book.negotiation.duration+t(' 旬',' 旬以上'):
+    t('調入','移籍先 ')+place(offer.direction==='send'?b.city:a.city)+t('，解除聯姻不返還。','。離婚しても戻りません。')
+  ].filter(Boolean).join(' · ');
+ }
+ function negotiationPanel(ctx,host,a,b){
+  const {t,city,catalog}=ctx,book=catalog.council.families,q=book.negotiation;
+  const panel=host.querySelector('[data-negotiation]'),submit=host.querySelector('[data-order=marry]');
+  const own=q.cities[a.city],other=b.recruit?own:q.cities[b.city],realm=marriageTerms(q,b);
+  const directions=[];
+  if(b.recruit){
+   if(own.room>0)directions.push('recruit');
+  }else{
+   if(!b.ruler&&own.room>0)directions.push('receive');
+   if(!a.ruler&&other.room>0)directions.push('send');
+   if(realm.alliance!==null)directions.push('alliance');
+  }
+  panel.hidden=false;
+  if(!own.can_pay){
+   panel.textContent=t('本城不足 100 金支付聯姻費。','外交婚の費用100金が足りません。');
+   submit.disabled=true;
+   return;
+  }
+  if(!directions.length){
+   panel.textContent=t('暫無可行方案。請確認同盟限制與城池空位。','現在は成立できません。同盟条件と都市の空き枠を確認してください。');
+   submit.disabled=true;
+   return;
+  }
+  const none=['',t('無','なし')];
+  panel.innerHTML=field(t('聯姻方向','婚姻の方向'),select('offer-direction',directions.map(k=>[k,t(...treatyModes[k])])))+
+   '<div data-terms></div><output data-score aria-live="polite"></output>';
+  const fields=panel.querySelector('[data-terms]'),status=panel.querySelector('[data-score]');
+  function update(){
+   const offer=readOffer(panel);
+   const valid=Array.from(fields.querySelectorAll('input[type=number]')).every(x=>x.value!==''&&x.validity.valid);
+   const {bond,transfer,gifts,score}=marriageScore(book,a,b,offer);
+   submit.disabled=!valid||score<=0;
+   const lines=[t('親善 ','親密度 ')+bond+' − '+q.resistance,t('外交 ','外交 ')+signed(realm.diplomacy),
+    (offer.direction==='alliance'?t('結盟 ','同盟 '):t('武將 ','武将 '))+signed(transfer)];
+   if(valid)lines.push(t('出價 ','提示 ')+signed(gifts));
+   status.textContent=lines.join('　')+'　'+(valid?t('總分 ','評価 ')+signed(score)+
+     (score>0?t(' · 可成交',' · 成立可能'):t(' · 還差 ',' · あと ')+(1-score)+t(' 分',' 点')):
+     t('請按標示單位輸入可用數量。','利用可能な数量を指定の単位で入力してください。'));
+   status.classList.toggle('accepted',!submit.disabled);
+  }
+  function rebuild(){
+   const mode=input(panel,'offer-direction');
+   const amount=(key,label)=>{
+    const max=Math.floor(Math.min(own[key],other[key])/q[key])*q[key];
+    return field(label+' · '+q[key]+t(' 換 1 分，上限 ',' で1点、上限 ')+max,
+     '<input type="number" name="offer-'+key+'" value="0" min="0" step="'+q[key]+'" max="'+max+'" required>');
+   };
+   const items=own.items.filter(i=>!realm.owned.includes(i.slot+':'+i.item));
+   const land=Object.entries(q.land).filter(([k,x])=>k!==a.city&&x.count<=own.room+(mode==='send'?1:mode==='receive'?-1:0));
+   fields.innerHTML=amount('gold',t('金錢','金'))+amount('grain',t('糧食','兵糧'))+
+     field(b.recruit?t('裝備 · 交降將保管','装備・降将の予備へ'):t('裝備 · 交對方君主入庫','装備・相手君主の予備へ'),select('offer-equipment',[none,...items.map(i=>
+      [i.token,t(i.label,i.ja)+' · '+(root.GameI18n?.t?.(i.name)??i.name)+(i.equipped?t('（卸下）','（外す）'):'')+' +'+i.points])]))+
+     (b.recruit?'<input type="hidden" name="offer-city"><small>'+t('金糧用於安置，只收編所選一人。解除婚姻後仍留任。','金と兵糧は受け入れに使い、選んだ一人だけが加入します。離婚後も所属は変わりません。')+'</small>':
+     field(t('割讓城池','割譲都市'),select('offer-city',[none,...land.map(([k,x])=>[k,city(k)+' +'+x.points])]))+
+    '<small>'+(mode==='alliance'?t('雙方各自留任，同盟至少 ','双方の所属を維持。同盟 ')+q.duration+t(' 旬，原期限較長時保留原期限。',' 旬以上。従来の期限のほうが長ければ維持します。'):
+      t('轉仕者原兵留城，解除聯姻後仍留任。忠誠低時宜及時賞賜。','移籍時に兵を残し、離婚後も所属は変わりません。忠誠の低い武将には早めに褒美を与えましょう。'))+
+     t('割城時武將撤回本城，府庫、糧食及預備兵隨城移交。','割譲時は武将を当都市に移し、金・兵糧・予備兵は都市と共に譲ります。')+'</small>');
+   update();
+  }
+  panel.querySelector('[name=offer-direction]').onchange=rebuild;
+  fields.oninput=fields.onchange=update;
+  rebuild();
+ }
  function partnerChoices(ctx,person,kind){
   return ctx.catalog.council.families.candidates.filter(p=>!p.wife&&p.female!==person.female&&
    (p.owner===ctx.game.player)===(kind==='internal')&&p.surname!==person.surname&&
-   (!person.bond_required||50+(person.bonds?.[p.key]??0)>=ctx.catalog.council.families.marriage_bond)&&
+   (kind==='internal'||(person.dynasty&&(kind==='recruit'?p.recruit:p.dynasty)))&&
    !person.kin.includes(p.identity)&&!p.kin.includes(person.identity)&&!p.parents.some(k=>person.parents.includes(k)))
    .sort((a,b)=>(person.bonds?.[b.key]||0)-(person.bonds?.[a.key]||0)||Math.abs(a.age-person.age)-Math.abs(b.age-person.age));
  }
  function describePerson(ctx,p){
   return (root.GameI18n?.t?.(p.name)??p.name)+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
    (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city)+
-   (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):p.profile?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
+   (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):p.profile?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.recruit==='prisoner'?ctx.t(' · 我方俘虜',' · 捕虜'):p.recruit?ctx.t(' · 亡國在野',' · 滅亡勢力の在野武将'):'')+(p.ruler?' · 君主':'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
  }
  function civicFamily(ctx){
   const {game,t}=ctx,trial=game.extension?.civic_affairs;
@@ -550,7 +652,7 @@
    return (from===to?from:from+'–'+to)+t('歲','歳')+' '+rate/10+'%';
   });
   return '<details><summary>'+t('婚配、納妾與生育規則','縁組・側室・出産の条件')+'</summary><p>'+
-   (book.marriage_bond?t(`婚配、再婚與復婚均需親善至少 ${book.marriage_bond}，無須等待。`,`結婚・再婚・復縁には親密度 ${book.marriage_bond} 以上が必要です。待機期間はありません。`):'')+
+   (book.marriage_bond?t(`本勢力婚配、再婚與復婚均需親善至少 ${book.marriage_bond}，無須等待。`,`勢力内の結婚・再婚・復縁には親密度 ${book.marriage_bond} 以上が必要です。待機期間はありません。`):'')+
    t('本勢力由你安排。其他勢力每年按財政、空位與命令書安排配婚、招親或納妾，欠俸或缺糧時暫緩。','自勢力の縁組は手動です。他勢力は毎年、財政・空き枠・命令書に応じて縁組、配偶者探し、側室の迎え入れを行います。俸給の滞納中や食糧難の時は見送ります。')+'</p><p>'+
    t('同姓、直系與兄弟姊妹不可婚配。異姓表親等旁系可聯姻。婚後不必同城。','同姓、直系、きょうだいは対象外です。別姓のいとこなど傍系とは縁組でき、同じ都市にいる必要はありません。')+'</p><p>'+
    t('已有正妻者可按身份納妾。君主 8 人，太守、民政官和軍備官 2 人，其他在仕武將 1 人。普通文吏與未入仕者不可納妾。','正妻がいる君主は8人、太守・民政官・軍備官は2人、他の仕官済み武将は1人まで側室を迎えられます。一般の文吏と未仕官者は対象外です。')+'</p><p>'+
@@ -572,9 +674,9 @@
       ...(own.some(p=>!p.wife)?[['primary',t('婚配','縁組')]]:[]),
       ...(own.some(p=>p.wife)?[['secondary',t('納妾','側室を迎える')]]:[])]))+
      field(t('本城人選','この都市の候補'),select('first',[]))+
-     field(t('方式','方法'),select('method',[['internal',t('本勢力配婚 · 40 金','勢力内の縁組・40 金')],['treaty',t('外交聯姻 · 100 金','外交婚・100 金')],['seek',t('隨機招親 · 120 金','配偶者探し・120 金')]],ctx.diplomatic?'treaty':'internal'))+
+     field(t('方式','方法'),select('method',[['internal',t('本勢力配婚 · 40 金','勢力内の縁組・40 金')],['treaty',t('外交聯姻 · 100 金','外交婚・100 金')],['recruit',t('聯姻收編降將 · 100 金','婚姻で降将を迎える・100 金')],['seek',t('隨機招親 · 120 金','配偶者探し・120 金')]],ctx.diplomatic?'treaty':'internal'))+
      '<label data-partners>'+t('對象','相手')+' <select name="second"></select></label><div data-family-hint></div>'+
-     '<div data-family-preview></div>'+button('marry',t('確認婚配 · 命令書 1','縁組を決定・命令書 1'))+'</fieldset>':
+     '<div data-family-preview></div><div data-negotiation hidden></div>'+button('marry',t('確認婚配 · 命令書 1','縁組を決定・命令書 1'))+'</fieldset>':
      '<p>'+t('本城沒有合適人選，請改選其他都市。','この都市に対象者がいません。他の都市を選んでください。')+'</p>')+
     '<p>'+t('現時新文吏女性機率','新規文吏の女性確率')+' '+book.rate+'% · '+t('子女隨父姓。','子は父の姓を継ぎます。')+'</p>'+
     '<h3>'+t('家譜 · 出生五維與家系來源','家系図・生来の能力と出自')+'</h3>'+
@@ -595,10 +697,29 @@
      const picture=(o?root.GamePortraits?.html(o.person_id,p.name):root.GamePortraits?.civilHtml(p.portrait,p.name))||'';
      return '<div class="family-child">'+picture+'<div>'+escape(root.GameI18n?.t?.(p.name)??p.name)+' · '+p.age+t('歲','歳')+'<br>統 '+(s.leadership??50)+'　武 '+s.martial_strength+'　知 '+s.intellect+'　政 '+s.politics+'　魅 '+s.virtue+'</div></div>';
     }).join('');
+    const [a,b]=pair,book=catalog.council.families;
+    const submit=host.querySelector('[data-order=marry]'),hint=host.querySelector('[data-family-hint]');
+    host.querySelector('[data-negotiation]').hidden=true;
+    submit.disabled=!b&&method.value!=='seek';
+    if(['treaty','recruit'].includes(method.value)){
+     hint.textContent=method.value==='recruit'?t('由本家滿 15 歲的未婚成員，與我方俘虜或亡國在野的未婚降將成婚。限滿 15 歲，每次一人。','15歳以上の未婚の一族と、捕虜または滅亡勢力の在野武将のうち15歳以上の未婚者一人が縁組します。'):
+      t('雙方限滿 15 歲的未婚君主及在仕家族成員。交戰中、已有聯姻的勢力不可再談。總分須大於 0。','双方とも15歳以上の未婚君主か仕官済みの一族が対象です。交戦中や婚姻中の勢力は対象外です。評価が正なら成立します。');
+     if(b)negotiationPanel(ctx,host,a,b);
+     else{
+      const towns=[...new Set(book.candidates.filter(p=>p.dynasty&&p.owner===game.player&&p.city!==ctx.id).map(p=>ctx.city(p.city)))];
+      hint.textContent+=t(' 本城暫無合適組合。',' この都市には対象の組み合わせがありません。');
+      if(towns.length)hint.textContent+=t(' 其他有未婚家族成員的城池有',' 他の未婚の一族の所在都市は ')+towns.join('、')+'。';
+     }
+    }else if(b&&book.social){
+     const n=50+(a.bonds?.[b.key]??0),gap=book.marriage_bond-n;
+     submit.disabled=gap>0;
+     hint.textContent=t('親善 ','親密度 ')+n+' / '+book.marriage_bond+
+      (gap>0?t(' · 還差 ',' · あと ')+gap+t(' 分',' 点'):'');
+    }
    }
    function refresh(){
-    const seek=method.value==='seek',external=method.value==='treaty';
-    const person=lookup(first.value),list=seek?[]:partnerChoices(ctx,person,method.value);
+    const seek=method.value==='seek';
+    const person=lookup(first.value),list=seek||!person?[]:partnerChoices(ctx,person,method.value);
     second.innerHTML=options(list.map(p=>[p.key,describePerson(ctx,p)+
      (catalog.council.families.social?t(' · 親善 ',' · 親密度 ')+(50+(person.bonds?.[p.key]||0)):
       person.bonds?.[p.key]?t(' · 親善 ',' · 親密度 ')+person.bonds[p.key]:'')]));
@@ -608,14 +729,23 @@
     submit.textContent=union.value==='secondary'?t('確認納妾 · 命令書 1','側室を迎える・命令書 1'):t('確認婚配 · 命令書 1','縁組を決定・命令書 1');
     host.querySelector('[data-family-hint]').textContent=seek?t('優先招親年齡相近的本地人。滿 15 歲入仕後佔一個名額並領薪。','年齢の近い地元の人を優先します。15歳以降、仕官時に定員一名分と俸給が必要です。'):
      !list.length?t('無合適人選，可更換方式或本城人選。','相手がいません。方法か武将を変えてください。'):
-     external?t('友好或同盟，關係提升 5。雙方各留原勢力，子女成年後加入我方。','友好・同盟勢力が対象。関係が5上がり、双方は現所属のまま、子は成人後に自勢力に仕えます。'):'';
+     '';
     preview();
    }
-   union.onchange=()=>{
-    first.innerHTML=options(ownMatches(ctx).filter(p=>p.wife===(union.value==='secondary')).map(p=>[p.key,describePerson(ctx,p)]));
+   function people(){
+    const previous=first.value,foreign=['treaty','recruit'].includes(method.value);
+    const list=ownMatches(ctx).filter(p=>p.wife===(union.value==='secondary')&&(!foreign||p.dynasty));
+    first.innerHTML=options(list.map(p=>[p.key,describePerson(ctx,p)]));
+    if(list.some(p=>String(p.key)===previous))first.value=previous;
     refresh();
+   }
+   union.onchange=()=>{
+    const secondary=union.value==='secondary';
+    for(const k of ['treaty','recruit'])method.querySelector('[value='+k+']').disabled=secondary;
+    if(secondary&&['treaty','recruit'].includes(method.value))method.value='internal';
+    people();
    };
-   first.onchange=method.onchange=refresh;second.onchange=preview;union.onchange();
+   first.onchange=refresh;method.onchange=people;second.onchange=preview;union.onchange();
   },
   order(ctx,key,host,el){
    if(key==='bond_enable')return root.confirm(ctx.t('本局持續使用人際關係，將影響婚育、忠誠、交流與戰鬥。確定啟用？','この戦役で人間関係を有効にしますか？婚姻、出産、忠誠、交流、戦闘に影響します。'))?{action:key}:null;
@@ -629,7 +759,8 @@
    const find=field=>ctx.catalog.council.families.candidates.find(p=>String(p.key)===input(host,field));
    const a=find('first'),b=input(host,'method')==='seek'?null:find('second');
    if(!a||b===undefined)return;
-   return {action:'marry',first:a.key,second:b?.key??null,...(a.wife?{secondary:true}:{})};
+   return {action:'marry',first:a.key,second:b?.key??null,...(a.wife?{secondary:true}:{}),
+    ...(['treaty','recruit'].includes(input(host,'method'))?{offer:readOffer(host)}:{})};
   }
  };
  panels.district={
@@ -1657,7 +1788,10 @@
      if(!payload)return;
      dialog.close();
      const ok=await api.command('strategy',{city:id,...payload});
-     if(ok && serial===token && !dialog.open && api.view().game?.player===game.player)open(api,id,tab);
+     if(!ok&&payload.offer&&serial===token&&api.view()===v&&host.isConnected&&!dialog.open){
+      dialog.showModal();
+      el.focus();
+     }else if(ok && serial===token && !dialog.open && api.view().game?.player===game.player)open(api,id,tab);
     });
     panels[tab].bind?.(ctx,host);
    }
@@ -1677,7 +1811,7 @@
   return familyChoices.get(view);
  }
  function workQuote(view,key){return workBooks.get(view)?.find(row=>row.key===key);}
- const api={fronts,open,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,familyChange,bondConfirm,readFamily};
+ const api={fronts,open,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,treatyConfirm,familyChange,bondConfirm,readFamily};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

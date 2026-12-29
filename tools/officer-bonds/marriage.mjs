@@ -1,0 +1,120 @@
+// Drive a real 208 campaign. The only interaction with the simulation is through the UI.
+import {chromium,expect} from '../browser-tests/node_modules/@playwright/test/index.mjs';
+import {waitIdle,waitForEnabled} from '../../tests/browser_readiness.mjs';
+import assert from 'node:assert/strict';
+
+const browser=await chromium.launch({channel:'chromium',headless:true});
+async function check(touch,prisoner=false){
+ const page=await browser.newPage({hasTouch:touch,isMobile:touch,viewport:touch?{width:932,height:430}:{width:1280,height:860}});
+ const el=s=>page.locator(s),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.setDefaultTimeout(25000);
+ try{
+  await page.addInitScript(()=>localStorage.setItem('three-kingdoms-language','zh-Hant'));
+  await page.goto(process.argv[2]||'http://127.0.0.1:18372/',{waitUntil:'domcontentloaded'});
+  await waitForEnabled(page,'#begin',180000);
+  await el('#game-loading-start').click();
+  if(prisoner){
+   await page.keyboard.press('Escape');
+   await el('#load').click();
+   await el('#save-file').setInputFiles('build/marriage-affinity/captive.json');
+   await el('#save-file').waitFor({state:'hidden',timeout:50000});
+  }else{
+   await el('#scenario').selectOption('mainland208-10');
+   await el('#chapter-loading').waitFor({state:'detached'});
+   await el('#farm-mode').evaluate(e=>e.closest('details').open=true);
+   await el('#family-mode').selectOption('social',{force:true});
+   await el('input[name=faction][value=shu]').evaluate(e=>e.click());
+   await el('#seed').evaluate(x=>x.closest('details').open=true);
+   await expect(el('#seed')).toHaveValue('2026');
+   await waitForEnabled(page,'#begin',90000);
+   await el('#begin').click();
+   await el('#scenario').waitFor({state:'hidden'});
+  }
+  async function settle(){
+   await waitIdle(page);
+   const skip=el('#event-dialog [data-event-skip]');
+   for(let i=0;i<20&&await el('#event-dialog').isVisible();i++)
+    await (await skip.count()?skip:el('#event-dialog [data-event-next]')).click();
+   await waitIdle(page);
+  }
+  await settle();
+  await el('#city-jump').selectOption(prisoner?'wei':'jiangxia',{force:true});
+  if(!await el('#strategy-open').isVisible())await el('#inspector-toggle').click();
+  await el('#strategy-open').click();
+  await el('#strategy [data-tab=family]').click();
+  if(touch)await el('#dialog-language').selectOption('ja');
+  const field=n=>el('#strategy [name='+n+']');
+  const status=el('[data-score]'),marry=el('[data-order=marry]');
+  if(prisoner){
+   await field('method').selectOption('recruit');
+   await field('first').selectOption('520');
+   await field('second').selectOption('564');
+   await expect(field('offer-direction')).toHaveValue('recruit');
+   await expect(field('offer-city')).toBeHidden();
+   await expect(marry).toBeDisabled();
+   await field('offer-gold').fill('1000');
+   await expect(status).toContainText('總分 +2');
+   await expect(marry).toBeEnabled();
+   await marry.click();
+   await expect(el('#order-confirm-message')).toContainText('收編降將');
+   await el('#order-confirm-accept').click();
+   await settle();
+   await expect(el('[data-family] summary').first()).toContainText('收編降將');
+   assert.deepEqual(errors,[]);
+   console.log('desktop zh, 208-10 Wei, imported custody, personal settlement, no cession, one officer recruited');
+   return;
+  }
+  async function offer(){
+   await field('method').selectOption('treaty');
+   await field('first').selectOption('951');
+   await field('second').selectOption('564');
+   await expect(field('offer-direction')).toHaveValue('receive');
+   assert.deepEqual(await field('offer-direction').locator('option').evaluateAll(rows=>rows.map(r=>r.value)),['receive','alliance']);
+   await field('offer-direction').selectOption('alliance');
+   await expect(status).toContainText('-11');
+   await field('offer-gold').fill('240');
+   await expect(marry).toBeEnabled();
+   if(touch)return;
+   await field('offer-direction').selectOption('receive');
+   await expect(status).toContainText('-42');
+   await expect(marry).toBeDisabled();
+   await field('offer-equipment').selectOption('98:weapon:2');
+   await field('offer-grain').fill('1000');
+   await field('offer-gold').fill('680');
+   await expect(status).toContainText(/(總分|評価) 0/);
+   await expect(marry).toBeDisabled();
+   await field('offer-gold').fill('700');
+   await expect(status).toContainText(/(總分|評価) \+1/);
+   await expect(marry).toBeEnabled();
+   assert(await el('#dialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+   await marry.click();
+   await expect(el('#order-confirm-message')).toContainText(/700.*1000.*(長劍|長剣)/);
+  }
+  await offer();
+  if(touch){
+   await marry.click();
+   await expect(el('#order-confirm-message')).toContainText(/同盟.*36/);
+   await el('#order-confirm-accept').click();
+   await settle();
+   await expect(el('[data-family] summary').first()).toContainText('同盟');
+   assert.deepEqual(errors,[]);
+   console.log('touch ja, 208-10 Shu, -11 + 240 gold, +1 alliance, 36 turns, no annexation option');
+   return;
+  }
+  await el('#order-confirm-cancel').click();
+  await settle();
+  await expect(field('offer-gold')).toHaveValue('700');
+  await expect(marry).toBeEnabled();
+  await marry.click();
+  await el('#order-confirm-accept').click();
+  await settle();
+  await expect(el('[data-family] summary').first()).toContainText(/親善|親密度/);
+  assert.deepEqual(errors,[]);
+  console.log(touch?'touch ja':'desktop zh', '208-10 Shu, initial -42, gold + grain + sword, 0 blocked, +1 accepted, cancel/retry and family record passed');
+ }catch(e){
+  console.error((await el('dialog[open]').allInnerTexts()).join(' ').slice(-500),await el('[data-score]').allInnerTexts(),errors);
+  throw e;
+ }finally{await page.close()}
+}
+try{await check(false);await check(true);await check(false,true)}finally{await browser.close()}

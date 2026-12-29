@@ -259,10 +259,30 @@ class ClerkPoolTests(unittest.TestCase):
         self.assertEqual(
             [g.state.officers[k].faction_id for k in (999, 951, 146, 439)], ['wei', 'wu', None, None]
         )
+        displaced = g.state.extension['diplomacy']['displaced']
+        self.assertEqual({k for k,v in displaced.items() if v == 'shu'}, {'146','439'})
+        options = {p['key'] for p in households._candidates(g,g.state) if p.get('recruit') == 'displaced'}
+        self.assertEqual(options,{146,439})
         snapshot = g.revision, g.export_save()
         cmd(g, 'settle', battle_id=g.state.settled_battles[-1])
         self.assertEqual(snapshot, (g.revision, g.export_save()))
         self.reload(g)
+
+    def test_displaced_origin_survives_late_family_enable_and_normal_hiring(self):
+        g = new(controlled_catalog(), 'wei', 1, families=False)
+        capture(g)
+        self.reload(g)
+        cmd(g,'strategy',city='xiangyang',action='family_enable')
+        options = lambda: {p['key'] for p in households._candidates(g,g.state) if p.get('recruit')}
+        self.assertEqual(options(), {146,439})
+        # Permit a normal local hire without simulating another turn.
+        del g.state.extension['officer_actions']['123']
+        with patch('remake.domestic.personnel_chance',return_value=100):
+            cmd(g,'recruit_officer',city='xiangyang',actor=123,officer=146)
+        self.assertEqual(g.state.officers[146].faction_id,'wei')
+        self.assertEqual(g.state.extension['diplomacy']['displaced'],{'439':'shu'})
+        self.reload(g)
+        self.assertEqual(options(), {439})
 
     def test_last_opponent_including_captives_joins_without_rng_or_troop_loss(self):
         for seed in (1, 18402, 20810):

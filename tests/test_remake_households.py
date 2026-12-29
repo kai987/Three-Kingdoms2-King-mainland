@@ -61,14 +61,17 @@ class Households(unittest.TestCase):
         partner = next(p for p in candidates if p['owner']=='wu' and p['female'])
         gold = state.cities['jiangxia'].gold
         score = diplomacy.relation(state,'shu','wu')
-        state = self.order(first=439,second=partner['key'])
-        self.assertEqual('wu',state.officers[partner['key']].faction_id)
+        offer = dict(direction='receive', gold=800, grain=5000, equipment='', city='')
+        with self.assertRaises(GameError):
+            self.order(first=439,second=partner['key'],offer=offer)
+        state = self.order(first=951,second=partner['key'],offer=offer)
+        self.assertEqual('shu',state.officers[partner['key']].faction_id)
         self.assertEqual(min(diplomacy.maximum(state),score+5),diplomacy.relation(state,'shu','wu'))
-        self.assertEqual(gold-100,state.cities['jiangxia'].gold)
+        self.assertEqual(gold-900,state.cities['jiangxia'].gold)
         state = self.order(first=248,second=None)
         key = state.extension[h.FIELD]['couples'][1]['parents'][0]
         self.assertFalse(h.female(state,state.officers[key]))
-        self.assertEqual(gold-220,state.cities['jiangxia'].gold)
+        self.assertEqual(gold-1020,state.cities['jiangxia'].gold)
         self.assertIn(key,self.restore().cities['jiangxia'].roster.officer_ids)
 
     def test_birth_respects_age_spacing_and_death_without_cap(self):
