@@ -1,0 +1,11 @@
+{
+  "name": "1179",
+  "refs": [
+    "build/art45/input/1175.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. For a regular audience in court in the Han period, a tall handsome black Tongtianguan court hat over bound hair, fluted with vertical curved narrow gold ribs, mildly flared rounded top, dark damask, low gold band bearing a small antique gold ornament and a horizontal hairpin. NO flat board, no beads, no ribbons, no military gear. Refined modest court robe. Leave the top 10 percent of canvas above the cap to the background. Eyes level, BOTH ears visible, chin tucked in a little, head erect, no looking up. Sun Quan at 47, the king of Wu. Slightly longer russet beard and moustache, gentle creases at the eyes. Turn slightly to viewer's LEFT around 15 degrees, stalwart and intent, watching an envoy. Rust red crossed silk robes with black and yellow ochre embroidered lapels and white undercollar. Behind, light coming across the wide river through an open vermilion pillared court pavilion with a soft suggestion of sails in the early morning mist, dark carved throne back. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "c75d3354efff71459f2e2c1bae3e3ca5b68f48b50c37f1fc8e0d5a8d1e6c64db",
+  "inputs": [
+    "34c2fbabd8b071c52acc5e85f948e6a894364e7a2a8f74004ab8a848a047419f"
+  ]
+}

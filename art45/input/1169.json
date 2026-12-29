@@ -1,0 +1,13 @@
+{
+  "name": "1169",
+  "refs": [
+    "build/art45/ref/cao.png",
+    "build/art45/ref/style.png"
+  ],
+  "prompt": "Make ONE original square 1:1 painted bust, one person only, unframed edge-to-edge, no typography, seals, ornaments on image edges or collage. Use the FIRST reference as the very same person's identity, the final landscape painting solely as the standard of realistic historical OIL technique. Bring that painter's hand and that world alive in this portrait: modeled warm and cool planes of living skin over burnt umber, tanned cheek, deep softly scumbled shadows, unidealized expressive eyes with wet lower lids, shadow under cheekbone, bristly hairs. Tangible restrained oil strokes, impasto on sun-facing edges, selective soft edges, lost-and-found contours, atmospheric depth. Broad masses of natural light. No smooth digital skin, gritty texture filter, crispy outlines, saturated fantasy, CGI, modern photography or comic book. Make his face striking and distinct even at tiny game sizes. Tight natural bust with both shoulders, upper chest, neck visible, head LARGE, center it, entire top of hat with 7% open breathing room above it. His face is facing only 15 degrees towards the viewer's RIGHT, both eyes and far cheek clearly visible, calm gaze at viewer height, chin slightly tucked. NO side profile, NO upwards gaze. Cao Cao, war leader in his early fifties from the first sheet, the leftmost study especially. Solid compact broad face, strong flaring dark brows, a vertical worry furrow, shrewd deep-set hooded eyes, broad fleshy nose, slight pock marks on sunburnt cheeks, well tended pointed black beard with just a few iron-gray threads and long heavy drooping moustache. Incisive intelligence, a contained threatening calm, lips closed. A low black silk headwrap over topknot held with plain gold pin and black ties in the wind as in first image. Worn dried madder red cloak fastened at right shoulder over dark indigo-black iron lamellae with old brass edges and linen collar; NO imperial clothing. Behind, weather sweeping over a northern walled city, muted blue-grey thunderclouds lit from one side, a few far frayed dark red campaign standards in a gust, painted freely. Light rakes his cheek from right.",
+  "sha256": "f64bc0aa4d3f5a9f0d1e8f372bb70613aeb24b551123c66fe72fe7db4fc4d2cd",
+  "inputs": [
+    "d9546368958d858d1c7b8b35dcb3f1215e432b47503677365082f12d6ba2f82d",
+    "810d073f9b136c22f6507c19697eeaf7e91f5e11ea9ef59d30052bbdf1f06f5c"
+  ]
+}

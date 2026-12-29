@@ -1,0 +1,13 @@
+{
+  "name": "1172",
+  "refs": [
+    "build/art45/ref/liu.png",
+    "build/art45/ref/style.png"
+  ],
+  "prompt": "Make ONE original square 1:1 painted bust, one person only, unframed edge-to-edge, no typography, seals, ornaments on image edges or collage. Use the FIRST reference as the very same person's identity, the final landscape painting solely as the standard of realistic historical OIL technique. Bring that painter's hand and that world alive in this portrait: modeled warm and cool planes of living skin over burnt umber, tanned cheek, deep softly scumbled shadows, unidealized expressive eyes with wet lower lids, shadow under cheekbone, bristly hairs. Tangible restrained oil strokes, impasto on sun-facing edges, selective soft edges, lost-and-found contours, atmospheric depth. Broad masses of natural light. No smooth digital skin, gritty texture filter, crispy outlines, saturated fantasy, CGI, modern photography or comic book. Make his face striking and distinct even at tiny game sizes. Tight natural bust with both shoulders, upper chest, neck visible, head LARGE, center it, entire top of hat with 7% open breathing room above it. His face is facing only 15 degrees towards the viewer's RIGHT, both eyes and far cheek clearly visible, calm gaze at viewer height, chin slightly tucked. NO side profile, NO upwards gaze. Liu Bei in his early fifties, the very same man as left and middle of first sheet. Distinctive tall lean oval Han Chinese face, broad open forehead, LONG earlobes, slightly arched brows and warm narrow eyes, weathered creases beside eyes and at corners of the mouth, high cheekbones, slender long nose, neat modest moustache and a narrow brush of dark chin beard with scattered silver threads. Thoughtful, compassionate but unyielding, listening, mouth quiet. Hair in a high knot under a SMALL dark ridged lacquered Han guan with thin antique brass bands and cross pin like at left. Wrap him in a moss-green, much traveled woolen cloak with faint scattered old damask and reddish brown knotted cords over a pale ivory cross collar and glimpses of dull iron armor. Mist between pale cliffs of Shu, cold blue river ravine, dark pine bough to the side and tiny distant mountain pass gate. Backlit silver mist, warm patch of light on face through pine foliage. ",
+  "sha256": "b2e07334f13f1a6d25ed3e33a351b8ae079771a1e70e8fcbb29987480b83d4f6",
+  "inputs": [
+    "c7cc6bf6a845ee691f6e0d34d2b47daacaff153d4108aa40f86da35832c20b77",
+    "810d073f9b136c22f6507c19697eeaf7e91f5e11ea9ef59d30052bbdf1f06f5c"
+  ]
+}

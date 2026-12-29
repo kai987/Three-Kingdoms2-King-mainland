@@ -1,0 +1,11 @@
+{
+  "name": "1169b",
+  "refs": [
+    "build/art45/input/1169.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. Cao Cao. Repose the face to look DIRECTLY FORWARD, straight, chin down slightly, both ears visible, head and eyes level, intense, incisive, scrutinizing the viewer directly, shoulders turned to the viewer's right. Keep exactly the black topknot silk wrap, brass pin, ribbons, red mantle over lamellar armor and flag flying in the storm above the walled city in the original, do not change the face. Leave a generous 10 percent sky gap above the topknot. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "ba0467aa6e4218ad6ae1d078fc5a20fb77c31fe2a3c3c4ade4aa73ef99d30e51",
+  "inputs": [
+    "f64bc0aa4d3f5a9f0d1e8f372bb70613aeb24b551123c66fe72fe7db4fc4d2cd"
+  ]
+}

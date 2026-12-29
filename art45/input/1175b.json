@@ -1,0 +1,11 @@
+{
+  "name": "1175b",
+  "refs": [
+    "build/art45/input/1175.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. Sun Quan, the young man in the reference. Keep his head AND CLOTHING AND SKY AND SHIPS identical, resolute gaze to camera, but paint a slightly wider composition, preserve his swept hair and slender fluttering red ribbons, his purple mantle and weathered armor. The VERY TOP TENTH of painting should be pure SKY ABOVE the hat. Leave CLEAR SPACE with a full band of lovely clouds painted above the top of the headdress. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "de012d2bc7a58528e0c2c8e0bd0275da210c000b843baa95ad3d262686c39169",
+  "inputs": [
+    "34c2fbabd8b071c52acc5e85f948e6a894364e7a2a8f74004ab8a848a047419f"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "1178",
+  "refs": [
+    "build/art45/input/1177.png",
+    "build/art45/input/1176.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. Exact same person in the exact same full outfit and low cylindrical black cap with gold cloud scroll motif and long pin as image 1. Repaint him at age 66 as seen in the second reference, recognizably the VERY SAME OLDER MAN. Grey-white swept back hair and beard, tired but authoritative, softened brows, sun-worn skin. Follow the FIRST painting's pose, location and scale exactly, same upper lip of hat 18% down from top, empty sky with no crown board and absolutely NO BEADS. Late afterglow over darkening river behind, muted pale gold light. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "d047b564e6869ce9319b3b9a33c94b0cd1cdefa03d8938763111679d10e2174d",
+  "inputs": [
+    "b8f3c3ebe95e388c78c5955553de8f5b997843e7efce899e42b9ec4ec8f29437",
+    "ead7b24123144bfc9f801bc447382e5598245312c2ea9600c4289fec71584216"
+  ]
+}

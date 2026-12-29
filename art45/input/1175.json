@@ -1,0 +1,13 @@
+{
+  "name": "1175",
+  "refs": [
+    "build/art45/ref/sun.png",
+    "build/art45/ref/style.png"
+  ],
+  "prompt": "Make ONE original square 1:1 painted bust, one person only, unframed edge-to-edge, no typography, seals, ornaments on image edges or collage. Use the FIRST reference as the very same person's identity, the final landscape painting solely as the standard of realistic historical OIL technique. Bring that painter's hand and that world alive in this portrait: modeled warm and cool planes of living skin over burnt umber, tanned cheek, deep softly scumbled shadows, unidealized expressive eyes with wet lower lids, shadow under cheekbone, bristly hairs. Tangible restrained oil strokes, impasto on sun-facing edges, selective soft edges, lost-and-found contours, atmospheric depth. Broad masses of natural light. No smooth digital skin, gritty texture filter, crispy outlines, saturated fantasy, CGI, modern photography or comic book. Make his face striking and distinct even at tiny game sizes. Tight natural bust with both shoulders, upper chest, neck visible, head LARGE, center it, entire top of hat with 7% open breathing room above it. His face is facing only 15 degrees towards the viewer's RIGHT, both eyes and far cheek clearly visible, calm gaze at viewer height, chin slightly tucked. NO side profile, NO upwards gaze. Sun Quan, the young Chinese warlord as at the LEFT in first sheet, early thirties, handsome broad strong cheekbones, powerful short square jaw, smooth young copper tan, fierce full straight slant eyebrows and searching intense eyes of very dark hazel, very dark chestnut hair with warm reddish glints tied up with a small sweeping black lacquer gold-edged Han guan, two slim rust red ribbons flutter in breeze. Short neat moustache, dark reddish brown beard hugging jaw and chin like reference left. Alert, proud, resolute. Wear his heavy windswept dark plum wine-colored cloak, lamellar iron shoulder armor, old gilt fittings, ivory linen and rusty red crossed silk collar. Behind, a fleet of tiny square sails and wooden junks moored on a broad river in Jiangdong, a rain shower breaking up in blue-grey clouds in the honey gold late afternoon, a tattered dark red standard. Reflected warm light catches the hair and skin.",
+  "sha256": "34c2fbabd8b071c52acc5e85f948e6a894364e7a2a8f74004ab8a848a047419f",
+  "inputs": [
+    "5b8ac50b704d41a149038a1a5cbc7cf45e114713774a948564d663bdfb3589f5",
+    "810d073f9b136c22f6507c19697eeaf7e91f5e11ea9ef59d30052bbdf1f06f5c"
+  ]
+}

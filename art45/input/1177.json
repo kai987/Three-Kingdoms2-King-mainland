@@ -1,0 +1,13 @@
+{
+  "name": "1177",
+  "refs": [
+    "build/art45/input/1175.png",
+    "build/art45/ref/1177.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. Paint the undercap stage of a ceremonial coronation portrait, preparatory canvas BEFORE fitting the flat board and hanging beads. No board and ZERO pendants or beads at this stage. The SECOND reference is for the robe embroidery, collar and gold motif on the cap ONLY. His hair is neatly bound under a LOW BLACK LACQUER CYLINDRICAL CAP, center of topknot, only half the width of the head, smooth curved horizontal upper rim trimmed with fine gold, gold band around base and delicate long straight gold hairpin. NO ELABORATE CROWN ON TOP, NO FLAT PLATE, NO STRINGS OF BEADS. VERY IMPORTANT: The entire TOP FIFTH of the painting is JUST the distant background. The upper lip of the little cylinder starts 18% down from the top edge of the canvas, with abundant air above the cap for the later installation of a flat crown board. His eyebrows should be about halfway down the canvas. Ceremonial robe, naturally foreshortened sun and moon emblems on shoulders, gilded dragons, no armor or cloak. Sun Quan at 47 proclaimed Emperor of Wu. Turned 12 degrees to viewer's RIGHT, both eyes clear, chin level, proud, calm. Dark reddish brown beard now slightly longer at chin, subtle smile lines. Gold CLOUD SCROLL carving on black cap. Black wide ceremonial silk robe with deep red embroidered collar over white, red silk ribbons descending from cap behind ears. Behind, riverside terrace, red palace column and distant Wu fleet in evening light. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "b8f3c3ebe95e388c78c5955553de8f5b997843e7efce899e42b9ec4ec8f29437",
+  "inputs": [
+    "34c2fbabd8b071c52acc5e85f948e6a894364e7a2a8f74004ab8a848a047419f",
+    "7878fe6d9781773b0b0e1990952b2ae595b6c853340963aac2d50de6a79e7a5e"
+  ]
+}

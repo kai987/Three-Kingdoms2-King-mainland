@@ -1,0 +1,11 @@
+{
+  "name": "1176",
+  "refs": [
+    "build/art45/input/1175.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. Sun Quan. Age this same man to the age of 66. Lived-in, sun-bronzed, still powerful, with swept silver-grey hair, prominent silver eyebrows with dark roots, slight bags under watchful eyes, textured wrinkles, fuller and longer grey beard tapering over the neck. Same posture and costume design, his old plum-red cloak over worn lamellar armor, black Han gold-rimmed guan, faded red ribbons. The sails behind him now against the last honey light of evening and far purple mountains. Head turned just 12 degrees to the right, proud gaze out over the water, more frontal than the original, both eyes clearly seen. Leave 10 percent sky gap above the top of the hat. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "ead7b24123144bfc9f801bc447382e5598245312c2ea9600c4289fec71584216",
+  "inputs": [
+    "34c2fbabd8b071c52acc5e85f948e6a894364e7a2a8f74004ab8a848a047419f"
+  ]
+}

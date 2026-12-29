@@ -1,0 +1,13 @@
+{
+  "name": "1173",
+  "refs": [
+    "build/art45/input/1172.png",
+    "build/art45/ref/1173.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. Paint the undercap stage of a ceremonial coronation portrait, preparatory canvas BEFORE fitting the flat board and hanging beads. No board and ZERO pendants or beads at this stage. The SECOND reference is for the robe embroidery, collar and gold motif on the cap ONLY. His hair is neatly bound under a LOW BLACK LACQUER CYLINDRICAL CAP, center of topknot, only half the width of the head, smooth curved horizontal upper rim trimmed with fine gold, gold band around base and delicate long straight gold hairpin. NO ELABORATE CROWN ON TOP, NO FLAT PLATE, NO STRINGS OF BEADS. VERY IMPORTANT: The entire TOP FIFTH of the painting is JUST the distant background. The upper lip of the little cylinder starts 18% down from the top edge of the canvas, with abundant air above the cap for the later installation of a flat crown board. His eyebrows should be about halfway down the canvas. Ceremonial robe, naturally foreshortened sun and moon emblems on shoulders, gilded dragons, no armor or cloak. Liu Bei as the 60 year old emperor in Chengdu, deeply kind, dignified, gaze forward but 12 degrees to the viewer's right, level chin, no looking up. Visible aging, longer grey-streaked beard, grey temples. Paired square meander on front of cap. Gold-embroidered dark forest-green silk robe with vermilion collar worn over ivory. Behind him antique gilt carved wood, red painted column, pale mountains and morning mist in Shu, warm natural side light. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "6e2ecf9fda70fbc5b45bef4afebb78cffd9ee73052754655c31f7fd77c6395ff",
+  "inputs": [
+    "b2e07334f13f1a6d25ed3e33a351b8ae079771a1e70e8fcbb29987480b83d4f6",
+    "f500483f5582d6e981a67fe429a2bb28bbed010a03c57677a5cddb6c9a4ddf67"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "1179b",
+  "refs": [
+    "build/art45/input/1179.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. Repair painting 1. Keep face, black ribbed court hat with gold pin, red robe, throne, river with boats; preserve pose, scale, 7 percent headroom, lighting. Correct architecture above his head. The dark wooden pavilion ceiling and detailed red and dark wooden beams should fill the entire top strip above and behind his hat, physically connecting to both columns without any mist obscuring them. No fog in foreground. Continuous detailed painted architecture right up to top edge. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "02109dd6fbd4f628fefb8c1010056b377819b03d237cafa011ccfe63ee2dce7e",
+  "inputs": [
+    "c75d3354efff71459f2e2c1bae3e3ca5b68f48b50c37f1fc8e0d5a8d1e6c64db"
+  ]
+}

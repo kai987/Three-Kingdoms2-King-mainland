@@ -1,0 +1,11 @@
+{
+  "name": "1174",
+  "refs": [
+    "build/art45/input/1172.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. For a regular audience in court in the Han period, a tall handsome black Tongtianguan court hat over bound hair, fluted with vertical curved narrow gold ribs, mildly flared rounded top, dark damask, low gold band bearing a small antique gold ornament and a horizontal hairpin. NO flat board, no beads, no ribbons, no military gear. Refined modest court robe. Leave the top 10 percent of canvas above the cap to the background. Eyes level, BOTH ears visible, chin tucked in a little, head erect, no looking up. Liu Bei as statesman in Chengdu, aged 59, same warm compassionate eyes, longer greying wispy beard, temples shot with grey, long earlobes. Turn towards viewer's LEFT by 14 degrees, gazing thoughtfully off camera. Moss green court robe with silk lapels with dark red bands edged with gold meanders, ivory inner collar. Quiet, softly sunlit palace interior, a vermilion pillar and luminous paper lattice to the right, distant misty forested ravine visible through opening on left. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "e8695fa8860b8d21172b2b74909753d57a2a3fa441893690e07706ae92b2074c",
+  "inputs": [
+    "b2e07334f13f1a6d25ed3e33a351b8ae079771a1e70e8fcbb29987480b83d4f6"
+  ]
+}

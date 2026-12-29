@@ -1,0 +1,11 @@
+{
+  "name": "1172b",
+  "refs": [
+    "build/art45/input/1172.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. Make the old Liu Bei portrait a touch wider to give it a complete upper body and more sky and pine branches over the hat. Repaint him from slightly more to the front at an angle of 10 degrees turned right, both ears visible and both eyes equally visible, gazing at the valley, relaxed brows, protective and empathetic. Same person and same moustache and beard as in the reference, weathered, thoughtful. Preserve his green damask cloak, reddish brown knot, cap, gold hairpin, mountain Sichuan river and pine scenery. The VERY TOP TENTH of the painting should be pure scenery ABOVE the hat. Leave clear space. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "d43a7412cfe14e8f25565a760d11b6dd0a0db662ca17276228cb7bde7a116909",
+  "inputs": [
+    "b2e07334f13f1a6d25ed3e33a351b8ae079771a1e70e8fcbb29987480b83d4f6"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "1180",
+  "refs": [
+    "build/art45/input/1179.png",
+    "build/art45/input/1176.png"
+  ],
+  "prompt": "A single new 1:1 square painted oil portrait in the exact historical series of image 1. MATCH THE SPECIFIC HUMAN FACE in image 1 (same eyes, bone structure, brows, nose, ears and facial proportions, East Asian man, same artist's paint surface). Repaint the subject as follows. Age Sun Quan in the first painting to 66, matching the face in reference two. Same black fluted Tongtianguan, court robes, chair and river pavilion setting as in FIRST painting, preserve all the costume details. Grey brows, wrinkles and full silver beard. Direct sunlight entering from the side. Retain the opening towards the ships and river, but ensure there is actual continuous dark palace architecture of carved lintels high up in the background from left to right across the very TOP of the panel, all beams continuous, absolutely NO mist indoors. Place hat top 8% down. Keep angle and posture. Pull back slightly from the reference portrait to include both shoulders and upper chest with full collar details. No hands. Large centered head. PLEASE leave a very clear empty band of painted background above the headdress. Crown fully inside picture. No letters, borders, other people or logos. Keep luminous natural skin and tactile flowing brushwork of the first image, selective warm highlights in shadow, authentic heavy silk with softly scumbled folds, fine embroidery that catches the light sparingly. Realistic hand painted history painting, not digital fantasy. ",
+  "sha256": "4f04c8531cfec1aa3dd9385c7ccf538cc177b945a3b740d7ecc3cf3939f349f7",
+  "inputs": [
+    "c75d3354efff71459f2e2c1bae3e3ca5b68f48b50c37f1fc8e0d5a8d1e6c64db",
+    "ead7b24123144bfc9f801bc447382e5598245312c2ea9600c4289fec71584216"
+  ]
+}
