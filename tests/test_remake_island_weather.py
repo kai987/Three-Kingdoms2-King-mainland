@@ -78,7 +78,12 @@ class IslandTests(TestCase):
         self.assertEqual(leg['sea_km'],round(distance(service['path'][1]),1))
         self.assertEqual(leg['distance_km'],407.9)
         self.assertEqual(road_disasters.endpoints(key),('mokji','zhouhu'))
-        self.assertEqual(old.data['initial_city_resources'],data['initial_city_resources'])
+        v13 = world.expand(base, s._world_pack, legacy=13)
+        for k in world.SITES:
+            self.assertEqual(old.data['initial_city_resources'][k], v13.data['initial_city_resources'][k])
+            self.assertEqual(data['initial_city_resources'][k], world.stock(k))
+        for k in old.data['initial_city_resources'].keys() - world.SITES.keys():
+            self.assertEqual(old.data['initial_city_resources'][k], data['initial_city_resources'][k])
         self.assertIn('mokji',data['travel_hazards']['coastal_cities'])
         self.assertNotIn('mokji',old.data['travel_hazards']['coastal_cities'])
         from remake import cattle_routes

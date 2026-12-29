@@ -141,7 +141,7 @@ class CivicTrial(unittest.TestCase):
             staff.settle_payroll(self.g, self.s)
             bridge.assert_called_once()
         self.s.day = 21
-        with patch.object(court_ai, "cooling", wraps=court_ai.cooling) as review:
+        with patch.object(court_ai, "_change", wraps=court_ai._change) as review:
             family_ai.review(self.g, self.s)
             family_ai.review(self.g, self.s)
             review.assert_called_once()
@@ -206,9 +206,9 @@ class CivicTrial(unittest.TestCase):
         return row
 
     def change(self):
-        return court_ai._change(self.g, self.s, self.now, {"shu"}, set(), set(), set())
+        return court_ai._change(self.g, self.s, {"shu"}, set())
 
-    def test_marital_decisions_use_paid_orders_and_post_divorce_cooldown(self):
+    def test_new_unions_can_change_immediately_using_paid_orders(self):
         for op, value, secondary in [
             ("separate", 20, False),
             ("repudiate", 12, False),
@@ -218,10 +218,11 @@ class CivicTrial(unittest.TestCase):
             with self.subTest(op=op):
                 self.setUp()
                 row = self.match(value, secondary=secondary)
+                row["start"] = self.now
                 gold = self.capital.gold
                 books = command_books.remaining(self.s, "shu")
                 with patch.object(h, "_household_index", wraps=h._household_index) as scan:
-                    self.assertEqual(self.change(), {"shu"})
+                    self.assertEqual(self.change(), {"shu": op})
                     scan.assert_called_once()
                 self.assertEqual(self.counts[op], 1)
                 self.assertEqual(gold - self.capital.gold, h.CHANGE_COSTS[op])
@@ -232,13 +233,29 @@ class CivicTrial(unittest.TestCase):
                     continue
                 self.assertEqual(row["ended"]["reason"], op)
                 self.assertEqual(row["parents"], [944, 1054])
-                people, former, courts = court_ai.cooling(self.s, self.now + 23)
-                self.assertEqual((people, courts), ({944, 1054}, {"shu"}))
-                self.assertFalse(court_ai.cooling(self.s, self.now + 24)[0])
-                self.assertIn(944, court_ai.cooling(self.s, self.now + 59)[1][1054])
-                self.assertFalse(court_ai.cooling(self.s, self.now + 60)[1])
+                self.assertFalse(h._active(self.s, row))
 
-    def test_court_protects_pregnancy_recent_marriages_and_friendly_ties(self):
+    def test_ai_reviews_weddings_once_after_divorce_outside_normal_month(self):
+        row = self.match(12)
+        row["start"] = self.now
+        self.s.day = 21
+        original = staff._seed
+
+        def wedding_month(key):
+            if key == f"wedding:{self.s.seed}:shu":
+                return (self.s.month-7) % 12
+            return original(key)
+
+        with (patch.object(staff, "_seed", side_effect=wedding_month),
+              patch.object(court_ai.winter_supply, "threatened", return_value=set()),
+              patch.object(family_ai, "_reserves", wraps=family_ai._reserves) as reserve):
+            family_ai.review(self.g, self.s)
+            family_ai.review(self.g, self.s)
+        self.assertEqual(row["ended"]["month"], self.now)
+        reserve.assert_called_once()
+        self.assertIn("shu", reserve.call_args.args[-1])
+
+    def test_court_protects_pregnancy_and_friendly_ties(self):
         row = self.match(10, foreign=True)
         with (
             patch.object(diplomacy, "effective_relation", return_value=0),
@@ -249,9 +266,7 @@ class CivicTrial(unittest.TestCase):
             with patch.object(diplomacy, "effective_relation", return_value=30):
                 self.assertFalse(self.change())
             with patch.object(diplomacy, "effective_relation", return_value=29):
-                row["start"] += 1
-                self.assertFalse(self.change())
-                row["start"] -= 1
+                row["start"] = self.now
                 row["due"] = self.now + 1
                 self.assertFalse(self.change())
                 del row["due"]
@@ -374,7 +389,7 @@ class CivicTrial(unittest.TestCase):
         self.assertNotIn("shu", after["cooldown"])
         self.assertEqual(after["unrest"], self.now + 2)
 
-    def test_block_former_partners_from_both_sides_of_the_pool(self):
+    def test_pool_pairs_follow_live_affinity_in_both_directions(self):
         for pool_male in (True, False):
             male = dict(key=944, city="shujun", female=False, age=30, wife=False, pool_only=pool_male)
             female = dict(male, key=1054, female=True, pool_only=not pool_male)
@@ -383,10 +398,12 @@ class CivicTrial(unittest.TestCase):
             def choose():
                 return family_ai._choice([male, female], 100, {"shujun": 10000}, 944)
 
-            with patch.object(h, "_compatible", return_value=True):
-                self.assertEqual(choose(), (active, pool))
-                active["former"] = {pool["key"]}
-                self.assertEqual(choose(), (active, None))
+            for p in (active, pool):
+                p.update(surname=str(p['key']), identity=p['key'], kin=[], parents=[], bond_required=True)
+            active['bonds'] = {str(pool['key']): -1}
+            self.assertEqual(choose(), (active, None))
+            active['bonds'][str(pool['key'])] = 0
+            self.assertEqual(choose(), (active, pool))
 
     def test_isolated_garrison_needs_real_transit_rights(self):
         for passage in (False, True):

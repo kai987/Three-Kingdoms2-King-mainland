@@ -14,6 +14,8 @@ def _route_geometry():
     from .diannong import register_roads
     geometry = json.loads(path.read_text(encoding='utf-8'))['routes']
     register_roads(geometry)
+    from . import shu_roads
+    shu_roads.register(geometry)
     return geometry
 
 

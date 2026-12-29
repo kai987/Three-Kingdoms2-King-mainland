@@ -1196,6 +1196,9 @@ stroke-dasharray:7 3
 .map-condition-sign path{stroke-width:2;stroke-linecap:round}
 .map-condition-sign:focus-visible,.map-condition-sign:hover{outline:2px solid white}
 #stage:not([data-network=true]) :is(.map-condition,.map-condition-sign).hazard{display:none}
+#shu-roads path{visibility:hidden}
+#shu-roads path.traced{visibility:visible;stroke:#fff36b;stroke-width:5;stroke-linejoin:round;filter:drop-shadow(0 0 .3px #642900)}
+#map-road-key [data-focus-road][aria-pressed="true"]{background:#ffe097;color:#322310}
 #map-road-key{grid-column:1/-1;position:relative;max-height:86px;overflow:auto}
 #map-road-key:not([hidden]){display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:3px;font:14px/1.3 var(--ui)}
 .map-key{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}

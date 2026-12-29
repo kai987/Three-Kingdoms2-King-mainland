@@ -209,7 +209,9 @@ def _lines(game, state, wanted=None):
         if route['mode'] != 'land' or a not in state.cities or b not in state.cities:
             continue
         pieces = index.sections[route['id']]
-        if wanted is not None:
+        # V1 samples a fixed list by ordinal. New corridors still take
+        # damage, but must not relocate historic epicentres for a given seed.
+        if wanted is not None and route['id'] != 'fufeng:wudu:land':
             for zone in {ZONES.get(a), ZONES.get(b)} & wanted.keys():
                 wanted[zone].update(pieces)
         length = sum(index.weights[p] for p in pieces)

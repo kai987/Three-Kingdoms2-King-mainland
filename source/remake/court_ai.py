@@ -1,6 +1,5 @@
 """AI household and friendship orders. No player commands or campaign RNG draws."""
 
-from collections import defaultdict
 from itertools import combinations
 
 from . import (
@@ -18,34 +17,13 @@ from . import households as h
 from . import officer_bonds as bonds
 
 
-def cooling(state, now):
-    """Also cover manually ended marriages when an observer switches seats."""
-    people, former, courts = set(), defaultdict(set), set()
-    for row in state.extension[h.FIELD]["couples"]:
-        end = row.get("ended")
-        if not end:
-            continue
-        a, b = row["parents"]
-        age = now - end["month"]
-        if age < 24:
-            people.update((a, b))
-            courts.add(end["owner"])
-        if age < 60:
-            former[a].add(b)
-            former[b].add(a)
-    return people, former, courts
-
-
-def decision(state, row, offers, status, now, owner):
-    """Protect new unions, pregnancies, and stable political connections."""
+def decision(state, row, offers, status, owner):
+    """Protect pregnancies and stable political connections. No duration limits."""
     if "due" in row:
         return
     bond = bonds.score(state, *row["parents"])
-    age = now - row.get("promoted", row["start"])
-    if "promote" in offers and age >= 12 and bond >= (80 if status == 8 else 72):
+    if "promote" in offers and bond >= (80 if status == 8 else 72):
         return "promote"
-    if age < 36:
-        return
     if "break_treaty" in offers:
         other = offers["break_treaty"]["other"]
         if not other or other == owner or historical_campaigns.allied(state, owner, other):
@@ -60,17 +38,17 @@ def decision(state, row, offers, status, now, owner):
         return "separate"
 
 
-def _change(game, state, now, owners, danger, cooldown, courts):
+def _change(game, state, owners, danger):
     rows = state.extension[h.FIELD]["couples"]
     if not rows or not owners:
-        return set()
+        return {}
     index = h._household_index(state)
     _, locations, _ = index
     leaders = set(state.extension["leaders"].values())
     officers = {battle_command.governor(state, k) for k in state.cities}
     for post in state.extension["domestic"]["factions"].values():
         officers.update((post["civil"], post["military"]))
-    done = set()
+    done = {}
     for i, row in enumerate(rows):
         a, b = row["parents"]
         # Either court may dissolve a diplomatic match. The husband's court
@@ -82,7 +60,6 @@ def _change(game, state, now, owners, danger, cooldown, courts):
                 if c
                 and c.owner in owners
                 and c.owner not in done
-                and c.owner not in courts
                 and c.id not in danger
             ),
             None,
@@ -90,17 +67,10 @@ def _change(game, state, now, owners, danger, cooldown, courts):
         if not city:
             continue
         owner = city.owner
-        if (
-            owner in done
-            or owner in courts
-            or a in cooldown
-            or b in cooldown
-            or now - row["start"] < 12
-            or not h._active(state, row)
-        ):
+        if not h._active(state, row):
             continue
         offers = h._changes(state, row, index, owner=owner)
-        op = decision(state, row, offers, h._capacity(state, a, leaders, officers), now, owner)
+        op = decision(state, row, offers, h._capacity(state, a, leaders, officers), owner)
         if not op:
             continue
         gold, grain = fiscal.floors(state, city, gold=offers[op]["gold"])
@@ -108,8 +78,7 @@ def _change(game, state, now, owners, danger, cooldown, courts):
             continue
         h._change(state, city, dict(action="family_change", city=city.id, pair=i, op=op), ai_index=index)
         state.extension["civic_affairs"]["counts"][op] += 1
-        done.add(owner)
-        cooldown.update((a, b))
+        done[owner] = op
         game._emit_event(
             state,
             "court_decision",
@@ -187,7 +156,6 @@ def review(game, state):
     if data["reviewed"] == now:
         return None
     data["reviewed"] = now
-    cooldown, former, courts = cooling(state, now)
     excluded = {r["owner"] for r in state.extension.get(payroll.FIELD, {}).get("shortfalls", {}).values()}
     excluded.update(state.cities[k].owner for k in data["loans"])
     owners = {c.owner for c in state.cities.values() if c.owner not in ("neutral", state.player)}
@@ -198,6 +166,6 @@ def review(game, state):
         and (civil_staff._seed(f"wedding:{state.seed}:{o}") + 6) % 12 + 1 == state.month
     }
     danger = winter_supply.threatened(state)
-    changed = _change(game, state, now, due, danger, cooldown, courts)
-    _friends(game, state, due - changed, danger)
-    return due | excluded, cooldown, former
+    changed = _change(game, state, due, danger)
+    _friends(game, state, due - changed.keys(), danger)
+    return excluded, {owner for owner, op in changed.items() if op != "promote"}

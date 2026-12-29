@@ -103,7 +103,8 @@ class RoadDisasters(DisasterFixture):
         self.assertEqual(sum(len(ids.split()) for _, ids in rd.REGIONS), len(rd.ZONES))
         self.assertEqual(set(rd.ZONES), set(self.session.game.catalog.map_cities))
         index = rd.road_index()
-        self.assertEqual(len(index.curves), 537)
+        self.assertEqual(len(index.curves), 538)
+        self.assertEqual(len(index.sections['fufeng:wudu:land']), 1)
         seats = [index.sections[k] for k in ('wujun:piling:land', 'yingchuan:xiangcheng:land')]
         self.assertEqual([len(s) for s in seats], [1, 1])
         self.assertNotEqual(*seats)

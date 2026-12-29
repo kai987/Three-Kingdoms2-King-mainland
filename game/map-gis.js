@@ -154,6 +154,8 @@
   const trail=ps=>trails.get(ps)??line(ps);
   const lines=e.roads.map(i=>data.roads[i]);
   if(farm)lines.push(farm.roads.wu,farm.roads[date>=22107?'xu':'yangdi']);
+  const branch=root.GameSurveyView?.chencang;
+  if(branch)lines.push(branch);
   const roads=lines.map(([a,b,parts,pier])=>{
    const points=parts.flatMap(p=>p[1]);
    if(pier.length){
@@ -238,18 +240,18 @@
   // survey geometry is fixed, but route order determines which shared lane
   // supplies the arrow, discovery class and tooltip. Never key by date alone.
   let lastKey,lastLayer,lastSymbols;
-  function scene({activeIds,centres,seaRoutes,riverLines,discoveredIds,camp,court}){
+  function scene({chencang=true,activeIds,centres,seaRoutes,riverLines,discoveredIds,camp,court}){
    const routes=[...riverLines,...seaRoutes];
    const symbols=root.GameHarbours.symbols;
-   const key=JSON.stringify([camp,court,[...activeIds],[...discoveredIds],centres?[...centres]:null,
+   const key=JSON.stringify([camp,court,chencang,[...activeIds],[...discoveredIds],centres?[...centres]:null,
     routes.map(r=>[r.id,r.from,r.to,r.canal,r.mode,!!r.one_way])]);
    if(key===lastKey&&symbols===lastSymbols)return lastLayer;
-   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp,court);
+   const layer=buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp,court,chencang);
    lastKey=key;
    lastSymbols=symbols;
    return lastLayer=Object.freeze(layer);
   }
-  function buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp,court){
+  function buildLayer(activeIds,routes,discoveredIds,symbols,centres,camp,court,chencang){
    const land=[],spans=new Map(),landings=new Map(),piers=[],lanes=new Map(),used=new Set();
    const seen=new Set();
    // Regular services own a common trunk before optional exploration lines.
@@ -324,9 +326,21 @@
     const p=centres.get(id),q=positions[id];
     if(p&&q&&(p[0]!==q[0]||p[1]!==q[1]))approaches.set(id,line([q,p]));
    }
+   // Highlight the very same dry strokes. A selection must never paint
+   // a solid road across water, nor duplicate the ferry or its approaches.
+   const named={jinniu:[],chencang:[]};
+   const sections={
+    jinniu:['hanzhong:jiameng','jiameng:zitong','fuxian:zitong','fuxian:guanghan','guanghan:shujun'],
+    chencang:['fufeng:wudu','hanzhong:wudu']
+   };
    for(const {a,b,parts,pier} of roads){
+    if(!chencang&&a==='fufeng'&&b==='wudu')continue;
     if(!activeIds.has(a)||!(pier.length?used.has(b):activeIds.has(b)))continue;
     for(const [wet,ps] of parts)if(wet)crossing(ps);else roadLine(ps);
+    if(!pier.length)for(const [name,edges] of Object.entries(sections)){
+     if(edges.includes(a+':'+b)||edges.includes(b+':'+a))
+      named[name].push(parts.filter(([wet])=>!wet).map(([,ps])=>line(ps)).join(''));
+    }
     approach(a);
     if(pier.length)piers.push(line(pier));
     else approach(b);
@@ -348,7 +362,9 @@
    const lines='<g data-road-tier="trunk" pointer-events="none" fill="none" stroke-linejoin="round" stroke-linecap="round">'+
     '<defs><path id="gis-roads" vector-effect="non-scaling-stroke" d="'+land.join('')+'"/></defs><use class="road-verge" href="#gis-roads"/><use class="road-underlay" href="#gis-roads"/><use class="road-line" href="#gis-roads"/></g>'+
     '<g fill="none" pointer-events="none">'+[...lanes.values()].join('')+'</g>';
-   return {lines,riverSections,labelObstacles:Array.from(used,k=>({position:landing(k),radius:2.7})),hasLanding:key=>used.has(key),spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
+   const trails=Object.entries(named).filter(([k,rows])=>rows.length===sections[k].length)
+    .map(([k,rows])=>'<path data-shu-road="'+k+'" vector-effect="non-scaling-stroke" d="'+rows.join('')+'"/>').join('');
+   return {lines,shuRoads:trails,riverSections,labelObstacles:Array.from(used,k=>({position:landing(k),radius:2.7})),hasLanding:key=>used.has(key),spans:'<g fill="none">'+[...spans.values()].join('')+'<path d="'+piers.join('')+'" stroke="#ab7a41" stroke-width=".56"/></g>',
     icons:'<g id="harbours" pointer-events="none">'+symbols+[...landings.values()].join('')+icons.join('')+'</g>'};
   }
   // The old inland offsets put Ito and Fumi on top of Na. Adjust only

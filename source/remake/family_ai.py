@@ -66,14 +66,14 @@ def _choice(people, room, cash, leader):
         if a.get('pool_only') or a['female'] or not affordable(a, 'internal'):
             continue
         for b in women:
-            if abs(a['age'] - b['age']) <= 12 and room >= _future(b['age']) and b['key'] not in a.get('former', ()) and h._compatible(a, b):
+            if abs(a['age'] - b['age']) <= 12 and room >= _future(b['age']) and h._compatible(a, b):
                 pairs.append((a, b))
     for a in women:
         if a.get('pool_only') or not affordable(a, 'internal'):
             continue
         for b in people:
             if (b.get('pool_only') and not b['female'] and abs(a['age']-b['age']) <= 12
-                    and room >= _future(a['age']) and b['key'] not in a.get('former', ()) and h._compatible(a,b)):
+                    and room >= _future(a['age']) and h._compatible(a,b)):
                 pairs.append((a,b))
     if pairs:
         return min(pairs, key=lambda p: (-p[0].get('bonds',{}).get(str(p[1]['key']),0),
@@ -87,16 +87,16 @@ def _choice(people, room, cash, leader):
 
 
 def review(game, state):
-    """One pass on the last turn of the month. Disjoint realms, one order each."""
+    """One pass on the last turn of the month. One wedding order per eligible realm."""
     if h.FIELD not in state.extension or state.day != 21:
         return
-    blocked, cooldown, former = set(), set(), {}
+    blocked, divorced = set(), set()
     if 'civic_affairs' in state.extension:
         from . import court_ai
         result = court_ai.review(game, state)
         if result is None:
             return
-        blocked, cooldown, former = result
+        blocked, divorced = result
     debt = {r['owner'] for r in state.extension.get(payroll.FIELD, {}).get('shortfalls', {}).values()}
     realms = defaultdict(list)
     for city in state.cities.values():
@@ -108,7 +108,7 @@ def review(game, state):
         account = accounts.get(city.id, {})
         return account.get('hungry') or account.get('unpaid') or account.get('debt')
 
-    owners = {k for k in realms if civil_staff._seed(f'wedding:{state.seed}:{k}') % 12 + 1 == state.month
+    owners = {k for k in realms if (k in divorced or civil_staff._seed(f'wedding:{state.seed}:{k}') % 12 + 1 == state.month)
               and command_books.can_spend(state, k, 2) and not any(map(hardship, realms[k]))}
     if not owners:
         return
@@ -118,9 +118,7 @@ def review(game, state):
         return
     candidates = defaultdict(list)
     for a in h._candidates(game, state, ai_owners=owners):
-        if h.AGE <= a['age'] <= 41 and a['key'] not in cooldown:
-            if a['key'] in former:
-                a['former'] = former[a['key']]
+        if h.AGE <= a['age'] <= 41:
             candidates[a['owner']].append(a)
     locations = h._locations(game)
     for owner in sorted(candidates):

@@ -190,6 +190,22 @@ class Bonds(TestCase):
             h._conceive(self.g, self.state, row, self.pool['month'])
         self.assertNotIn('due', row)
 
+    def test_same_turn_reconciliation_uses_current_affinity(self):
+        self.start('wei')
+        self.order('marry', first=520, second=815)
+        self.order('family_change', op='repudiate', pair=0)
+        rel.change(self.state, 520, 815, 49-self.score(520, 815), 'visit')
+        before = self.g.export_save(compact=True)
+        with self.assertRaises(GameError):
+            self.order('marry', first=520, second=815)
+        self.assertEqual(before, self.g.export_save(compact=True))
+        rel.change(self.state, 520, 815, 1, 'visit')
+        self.order('marry', first=520, second=815)
+        self.reload()
+        old, new = self.pool['couples']
+        self.assertEqual(old['ended']['month'], new['start'])
+        self.assertEqual(old['parents'], new['parents'])
+
     def test_spousal_deltas_keep_legacy_blood_and_clamp(self):
         self.start('wei')
         self.order('marry', first=520, second=815)

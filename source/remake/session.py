@@ -672,6 +672,10 @@ class CampaignSession:
             return routes(world_campaign.identity(key), full=True), True
 
         variant, full = match(base.sha256)
+        if not variant and base.data.get('chencang_road'):
+            variant, full = match(base.pre_roads_sha256)
+            if variant:
+                base = Catalog(base.path, playable=True, previous_roads=True)
         if not variant and base.data.get('diannong_seats'):
             variant, full = match(base.pre_seats_sha256)
             if variant:
@@ -694,11 +698,17 @@ class CampaignSession:
         if variant:
             catalog = self.world_catalog(base) if full else base
         elif self._world_pack:
-            for legacy in (12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, True):
-                original = world_campaign.identity(getattr(base, 'pre_seats_sha256', base.sha256), legacy)
+            for legacy in (13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, True):
+                key = getattr(base, 'pre_roads_sha256' if legacy == 13 else 'pre_seats_sha256', base.sha256)
+                original = world_campaign.identity(key, legacy)
                 if legacy < 7 and digest != original:
                     continue  # No surveyed routes in these worlds.
                 variant = routes(original, full=True)
+                # World 13 also shipped before the two mainland farming seats.
+                if not variant and legacy == 13 and base.data.get('diannong_seats'):
+                    variant = routes(world_campaign.identity(base.pre_seats_sha256, legacy), full=True)
+                    if variant:
+                        base = Catalog(base.path, playable=True, previous_seats=True)
                 if variant:
                     catalog = world_campaign.expand(base, self._world_pack, legacy=legacy)
                     break

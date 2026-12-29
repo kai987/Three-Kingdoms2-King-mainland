@@ -2085,6 +2085,16 @@
         "save"
       ]
     },
+    "tests/test_remake_frontier_seats.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "map",
+        "logistics",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_public_works.py": {
       "tier": "related",
       "groups": [

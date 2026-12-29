@@ -183,6 +183,9 @@
   const dated=epoch&&root.GameMapChronology?.seats(epoch);
   const cursor=Number(document.querySelector('#world-map')?.dataset.diannongDate);
   const records=root.GameHistoricalPlaces.map((r,i)=>{
+   if(r.id==='yanqi'){
+    r={...r,seat:'南河城',locality:t('《後漢書》作南河城，《漢書》作員渠城。城址推定。','『後漢書』では南河城、『漢書』では員渠城。位置は推定。')};
+   }
    if(cursor&&r.id==='piling'){
     const name=cursor>=31101?'晉陵郡':cursor>=28101?'毗陵郡':cursor>=23401?'毗陵典農校尉':'毗陵縣';
     r={...r,name,seat:cursor>=31101?'晉陵':'毗陵',locality:cursor>=23401&&cursor<28101?

@@ -186,10 +186,16 @@ def _line(state, key):
     return dict(identity=ident, kin=sorted(seen.union(siblings.get(ident, ()))), parents=sorted(direct))
 
 
+# The neutral starting score also permits a renewed union. Legacy games
+# without a relationship graph only store preference hints, not live scores.
+MARRIAGE_BOND = 50
+
+
 def _compatible(a, b):
     return (a['female'] != b['female'] and a['surname'] != b['surname']
             and a['identity'] not in b['kin'] and b['identity'] not in a['kin']
-            and not set(a['parents']).intersection(b['parents']))
+            and not set(a['parents']).intersection(b['parents'])
+            and (not a.get('bond_required') or 50 + a.get('bonds', {}).get(str(b['key']), 0) >= MARRIAGE_BOND))
 
 
 def _candidate(game, state, key, city, age, woman, *, wife=False, used=0, limit=0, pending=None):
@@ -263,6 +269,8 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None):
         entry = _candidate(game,state,key,*args,**kwargs)
         if key in preferences:
             entry['bonds'] = preferences[key]
+            if data:
+                entry['bond_required'] = True
         return entry
 
     if away is None:
@@ -850,6 +858,7 @@ def view(game, state):
     social={}
     away=game._march_ids(state)
     if officer_bonds.graph(state):
+        social['marriage_bond'] = MARRIAGE_BOND
         social['social']=officer_bonds.view(game,state,locations,away)
     return dict(**social,candidates=list(_candidates(game,state,homes=homes,away=away)), families=families, members=members,
                 rate=female_rate(state), rates=list(RATES), interval=INTERVAL, last_birth=LAST_BIRTH,

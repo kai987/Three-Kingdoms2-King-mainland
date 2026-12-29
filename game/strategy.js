@@ -521,6 +521,7 @@
  function partnerChoices(ctx,person,kind){
   return ctx.catalog.council.families.candidates.filter(p=>!p.wife&&p.female!==person.female&&
    (p.owner===ctx.game.player)===(kind==='internal')&&p.surname!==person.surname&&
+   (!person.bond_required||50+(person.bonds?.[p.key]??0)>=ctx.catalog.council.families.marriage_bond)&&
    !person.kin.includes(p.identity)&&!p.kin.includes(person.identity)&&!p.parents.some(k=>person.parents.includes(k)))
    .sort((a,b)=>(person.bonds?.[b.key]||0)-(person.bonds?.[a.key]||0)||Math.abs(a.age-person.age)-Math.abs(b.age-person.age));
  }
@@ -541,7 +542,7 @@
   return notice+'<details data-civic-family><summary>'+t('各勢力婚姻與往來 · 本局累計','各勢力の婚姻と交流・累計')+'</summary>'+
    '<p>'+t(`拜訪 ${c.visit}　贈寶 ${c.gift}　結義 ${c.sworn}　收徒 ${c.mentor}`,`訪問 ${c.visit}　贈答 ${c.gift}　義兄弟 ${c.sworn}　師弟 ${c.mentor}`)+'</p>'+
    '<p>'+t(`和離 ${c.separate}　休妻 ${c.repudiate}　遣妾 ${c.dismiss}　扶正 ${c.promote}　解除聯姻 ${c.break_treaty}`,`協議離婚 ${c.separate}　離縁 ${c.repudiate}　側室の離縁 ${c.dismiss}　昇格 ${c.promote}　政略結婚の解消 ${c.break_treaty}`)+'</p>'+
-   '<p>'+t('只統計自動決策。婚後三年內及孕期不主動離婚。離婚後兩年暫緩再婚，五年內不與原配復婚。','自動決定のみ集計。結婚後3年未満や懐妊中は離縁せず、離縁後2年は再婚を、5年は復縁を控えます。')+'</p></details>';
+   '<p>'+t('只統計自動決策。孕期不主動解除婚姻。離婚後可立即再婚或復婚。','自動決定のみ集計。懐妊中は離縁を控えます。離縁後すぐに再婚・復縁できます。')+'</p></details>';
  }
  function familyRules(t,book){
   const rates=book.rates.map(([from,rate],i)=>{
@@ -549,6 +550,7 @@
    return (from===to?from:from+'–'+to)+t('歲','歳')+' '+rate/10+'%';
   });
   return '<details><summary>'+t('婚配、納妾與生育規則','縁組・側室・出産の条件')+'</summary><p>'+
+   (book.marriage_bond?t(`婚配、再婚與復婚均需親善至少 ${book.marriage_bond}，無須等待。`,`結婚・再婚・復縁には親密度 ${book.marriage_bond} 以上が必要です。待機期間はありません。`):'')+
    t('本勢力由你安排。其他勢力每年按財政、空位與命令書安排配婚、招親或納妾，欠俸或缺糧時暫緩。','自勢力の縁組は手動です。他勢力は毎年、財政・空き枠・命令書に応じて縁組、配偶者探し、側室の迎え入れを行います。俸給の滞納中や食糧難の時は見送ります。')+'</p><p>'+
    t('同姓、直系與兄弟姊妹不可婚配。異姓表親等旁系可聯姻。婚後不必同城。','同姓、直系、きょうだいは対象外です。別姓のいとこなど傍系とは縁組でき、同じ都市にいる必要はありません。')+'</p><p>'+
    t('已有正妻者可按身份納妾。君主 8 人，太守、民政官和軍備官 2 人，其他在仕武將 1 人。普通文吏與未入仕者不可納妾。','正妻がいる君主は8人、太守・民政官・軍備官は2人、他の仕官済み武将は1人まで側室を迎えられます。一般の文吏と未仕官者は対象外です。')+'</p><p>'+

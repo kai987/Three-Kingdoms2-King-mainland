@@ -17,6 +17,7 @@
     "punjab": "docs/verification/punjab",
     "southAsia": "docs/verification/map-563/india.geojson",
     "silkRoad": "docs/verification/map-566/silk-road.geojson",
+    "shuRoads": "docs/verification/frontier-seats/chencang.geojson",
     "seats": 6580,
     "shoreInterfaces": "docs/verification/shore/interfaces.json",
     "mahan": "docs/verification/shore/passage.geojson",

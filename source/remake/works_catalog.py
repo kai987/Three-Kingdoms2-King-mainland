@@ -222,6 +222,7 @@ WATER = {
 ROADS = {
     ('fufeng', 'hanzhong'): ('baoxie', 'tangluo', 'repair'),
     ('hanzhong', 'jingzhao'): ('ziwu', 'tangluo'),
+    ('fufeng', 'wudu'): ('chencangroad',),
     ('hanzhong', 'wudu'): ('chencangroad',),
     ('hanzhong', 'jiameng'): ('jinniu',),
     ('hanzhong', 'zitong'): ('jinniu',),
