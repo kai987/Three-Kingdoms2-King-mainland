@@ -1,5 +1,6 @@
 """Small controlled current-rule fixtures, never playable historical chapters."""
 from copy import deepcopy
+from functools import lru_cache
 from contextlib import contextmanager
 import json
 from pathlib import Path
@@ -196,8 +197,11 @@ def pre_relationship_opening():
         yield changes
 
 
-def controlled_catalog():
-    data = json.loads((ROOT / 'game/data/campaigns/217-07.json').read_text())
+@lru_cache(maxsize=1)
+def _controlled_input(source):
+    # Cache only immutable fixture bytes. A changed source invalidates the
+    # entry, and every test still runs the actual loader on a fresh file.
+    data = json.loads(source)
     # Keep the actual current identities, profiles, geography and travel/hazard
     # schema. Four controlled cities isolate transactions and battle receipts.
     active = ['nanyang', 'xiangyang', 'nanjun', 'jiangxia']
@@ -242,9 +246,14 @@ def controlled_catalog():
         mode='land', terrain='plain', distance_km=30, land_km=30, sea_km=0, days=1)
         for a, b in pairs]
     data['exploration_routes'] = []
+    return (json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8')
+
+
+def controlled_catalog():
+    source = (ROOT / 'game/data/campaigns/217-07.json').read_bytes()
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / 'controlled.json'
-        path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
+        path.write_bytes(_controlled_input(source))
         return Catalog(path)
 
 

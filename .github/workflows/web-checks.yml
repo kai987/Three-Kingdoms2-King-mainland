@@ -112,14 +112,17 @@ jobs:
           fi
           python -B tools/ci/gate.py outputs --plan build/ci/test-plan.json --head "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           python -B tools/ci/gate.py summary --plan build/ci/test-plan.json >> "$GITHUB_STEP_SUMMARY"
-      - name: Check save compatibility, Japanese error messages and the historical test budget before the matrix
+      - name: Check save compatibility, route sources, Japanese messages and the historical test budget before the matrix
         if: steps.plan.outputs.mode != 'docs' && steps.plan.outputs.reuse != 'true' && (steps.plan.outputs.web == 'true' || steps.plan.outputs.rules == 'true')
         env:
           MARCH_CORE_BACKEND: python
           PYTHONPATH: source:tests:tools/economy-balance
         run: |
-          git sparse-checkout add '/source/' '/tests/' '/game/data/' '/game/locales/' '/game/config/' '/tools/economy-balance/' '/docs/domestic-transfer-attribution-v3072/' '/docs/node-wait-decision-v307/' '/game/assets/map-presentation.json'
+          git sparse-checkout add '/source/' '/tests/' '/game/data/' '/game/locales/' '/game/config/' '/tools/economy-balance/' '/docs/domestic-transfer-attribution-v3072/' '/docs/node-wait-decision-v307/' '/game/assets/map-presentation.json' \
+            '/game/*.py' '/game/*.cjs' '/game/*.js' '/game/map-source/atlas-water.json' '/game/map-source/hydrology-ground.png'
           python -B -m unittest -v \
+            test_remake_route_render_source.RouteRenderSourceTests.test_current_projection_matches_exact_frozen_compiler_selection \
+            test_remake_route_render_source.RouteRenderSourceTests.test_current_passage_sources_match \
             test_remake_message_locales.MessageLocaleTests.test_all_runtime_game_errors_have_a_japanese_translation \
             test_remake_save_transfer.SaveTransferTests.test_compact_header_round_trip_and_corrupt_body_are_atomic \
             test_remake_army_ration_budget.ArmyRationBudget.test_opt_in_validation_and_old_format \
@@ -273,12 +276,13 @@ jobs:
           - {backend: python, shard: 6}
     env:
       MARCH_CORE_BACKEND: ${{ matrix.backend }}
-      # Static export and HTTP tests keep a complete checkout. Never omit
+      # Export, HTTP and portrait manifest tests keep a complete checkout. Never omit
       # test modules, registry inputs, gameplay data or verification tables.
       RULE_PATHS: |
         /*
         !/game/assets/map-426/
         !/game/assets/loading/history/
+        !/game/assets/portraits/white/
         !/docs/verification/**/*.png
         !/docs/verification/**/*.jpg
         !/docs/verification/**/*.webp
@@ -576,6 +580,8 @@ jobs:
         id: candidate
         with:
           name: candidate-web-${{ github.sha }}
+          # The candidate is almost entirely compressed images and runtime archives.
+          compression-level: 0
           path: build/web
           overwrite: true
           include-hidden-files: true
@@ -685,8 +691,15 @@ jobs:
           BROWSER_PROJECT: ${{ matrix.project }}
           BROWSER_SHARD: ${{ matrix.shard }}
         run: |
+          # Each fixture and save verifier still starts a fresh interpreter.
+          # Share only hash-checked bytecode inside this full-suite job.
+          if [[ "${{ needs.scope.outputs.mode }}" == full ]]; then
+            PYTHONPYCACHEPREFIX="$(mktemp -d "$RUNNER_TEMP/fixture-pyc.XXXXXXXX")"
+            export PYTHONPYCACHEPREFIX
+            python -m compileall -q --invalidation-mode checked-hash source/remake
+          fi
           node tools/browser-tests/scope.cjs --plan "$TK2_TEST_PLAN"
-          node tools/browser-tests/verify-shards.mjs "$BROWSER_PROJECT"
+          node tools/browser-tests/verify-shards.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"
           node tools/browser-tests/run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"
       - name: Retain bounded per-case timing data
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -709,8 +722,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   resupply-ui:
-    needs: scope
-    if: needs.scope.outputs.resupply == 'true' && needs.scope.outputs.reuse != 'true'
+    # Leave a runner for the last browser shard during the initial fan-out.
+    # A skipped or failed replay must not suppress an independently required test.
+    needs: [scope, wasm-parity]
+    if: >-
+      always() && !cancelled() && needs.scope.result == 'success' &&
+      needs.scope.outputs.resupply == 'true' && needs.scope.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -28,6 +28,22 @@ class CampaignCiShardTests(unittest.TestCase):
                          'compatibility')
         self.assertEqual(registry['modules']['tests/test_remake_march_core.py']['tier'], 'related')
 
+    def test_calibration_inventory_changes_require_explicit_opt_in(self):
+        with patch.object(sys, 'path', [str(RUNNER.parent), *sys.path]):
+            import calibrate_campaign_shards as calibration
+
+        def sample(number, times):
+            return dict(run_id=number, campaign={
+                name: [dict(module_ms=times)] for name in runner.BACKENDS})
+        inputs = [sample(1, {'retired': 99, 'stable': 20}),
+                  sample(2, {'stable': 16, 'new': 14}),
+                  sample(3, {'stable': 24, 'new': 10, 'latest': 2})]
+        with self.assertRaisesRegex(ValueError, 'inventory changed'):
+            calibration.baseline(inputs)
+        result = calibration.baseline(inputs, latest_inventory=True)
+        for backend in runner.BACKENDS:
+            self.assertEqual(result['backends'][backend], {'stable': 20, 'new': 12, 'latest': 2})
+
     def test_six_shards_cover_every_file_exactly_once(self):
         complete = runner.discover_files()
         self.assertTrue(complete)
@@ -61,7 +77,8 @@ class CampaignCiShardTests(unittest.TestCase):
 
     def test_checkout_inputs_follow_web_and_http_tests_when_weights_change(self):
         files = runner.discover_files()
-        required = {ROOT / 'tests/test_remake_http_server.py', ROOT / 'tests/test_remake_web_build.py'}
+        required = {ROOT / 'tests/test_remake_http_server.py', ROOT / 'tests/test_remake_web_build.py',
+                    ROOT / 'tests/test_remake_portraits.py', ROOT / 'tests/test_remake_portrait_static.py'}
         self.assertTrue(required.issubset(files))
         for promote in (False, True):
             with self.subTest(promote=promote):
@@ -87,8 +104,9 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertIn("&& env.RULE_PATHS || ''", rules)
         patterns = rules.split('RULE_PATHS: |', 1)[1].split('    steps:', 1)[0].split()
         self.assertEqual(patterns[0], '/*')
+        self.assertIn('!/game/assets/portraits/white/', patterns)
         for item in patterns[1:]:
-            self.assertRegex(item, r'^!/(?:game/assets/(?:map-426|loading/history)/|'
+            self.assertRegex(item, r'^!/(?:game/assets/(?:map-426|loading/history|portraits/white)/|'
                                    r'docs/verification/\*\*/\*\.(?:png|jpg|webp|gpkg))$')
 
     def test_partition_contract_rejects_changed_count_duplicates_and_empty_shards(self):
@@ -180,6 +198,24 @@ class CampaignCiShardTests(unittest.TestCase):
                 self.assertEqual([w['passed'] for w in report['workers']], [not fail, True])
                 self.assertEqual(sorted(report['module_ms']), report['files'])
                 self.assertEqual(sorted(f for w in report['workers'] for f in w['files']), report['files'])
+
+    def test_full_shard_assigns_whole_modules_and_tracks_actual_workers(self):
+        files = [ROOT / 'tests' / f'test_remake_stub_{i}.py' for i in range(4)]
+        times = dict(zip(files, (2, 15, 10, 10)))
+        ordered = runner.module_order(list(reversed(files)), times)
+        self.assertEqual(ordered, [files[1], files[2], files[3], files[0]])
+        keys = [path.relative_to(ROOT).as_posix() for path in ordered]
+        reports = [(pid, dict(cases=index+1, passed=index != 2, module_ms={key: 12}))
+                   for index, (pid, key) in enumerate(zip([8, 7, 7, 7], keys))]
+        result = runner.combine_modules(ordered, reports)
+        self.assertFalse(result['passed'])
+        self.assertEqual(result['workers'], [
+            dict(files=keys[:1], cases=1, passed=True),
+            dict(files=keys[1:], cases=9, passed=False)])
+        for bad in (reports[:-1], reports + reports[:1], reports[:3] + reports[:1],
+                    list(reversed(reports)), [(1, r) for _, r in reports]):
+            with self.assertRaises(ValueError):
+                runner.combine_modules(ordered, bad)
 
     def test_loader_retains_standard_module_hooks_and_source_imports(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(sys, 'path', sys.path[:]):

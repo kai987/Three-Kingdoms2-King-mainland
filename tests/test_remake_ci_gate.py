@@ -79,13 +79,14 @@ class ScopeGateTests(unittest.TestCase):
                 verify_study.verify(gate.STUDIES['chibi'], archive, archive)
 
     def test_required_failure_cancel_skip_and_missing_result_all_fail(self):
-        value = plan()
-        for name in ('browser-ui', 'wasm-parity'):
+        for name in ('browser-ui', 'wasm-parity', 'resupply-ui'):
+            value = plan('full') if name == 'resupply-ui' else plan()
             for result in ('failure', 'cancelled', 'skipped', None):
                 needs = outcomes(value)
                 needs[name]['result'] = result
                 with self.subTest(name=name, result=result), self.assertRaises(ValueError):
                     gate.verify_jobs(value, needs)
+        value = plan()
         for mutation in ('missing', 'extra', 'scope'):
             needs = outcomes(value)
             if mutation == 'missing': del needs['browser-ui']
@@ -102,6 +103,17 @@ class ScopeGateTests(unittest.TestCase):
         self.assertIn('            /tools/ci/\n', replay)  # gate.py and its local imports
         smoke = 'node tests/browser_engine_smoke.mjs build/web'
         self.assertIn("if: needs.scope.outputs.reuse == 'true'\n        run: " + smoke, build)
+        self.assertIn('verify-shards.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"', browser)
+        self.assertIn('mktemp -d "$RUNNER_TEMP/fixture-pyc.', browser)
+        self.assertIn('export PYTHONPYCACHEPREFIX', browser)
+        self.assertLess(browser.index('compileall -q --invalidation-mode checked-hash source/remake'),
+                        browser.index('run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"'))
+        self.assertIn('run-shard.mjs "$BROWSER_PROJECT" "$BROWSER_SHARD"', browser)
+        supply = workflow.split('  resupply-ui:\n', 1)[1].split('  gate:\n', 1)[0]
+        self.assertIn('needs: [scope, wasm-parity]', supply)
+        self.assertIn("always() && !cancelled() && needs.scope.result == 'success' &&", supply)
+        self.assertIn("needs.scope.outputs.resupply == 'true' && needs.scope.outputs.reuse != 'true'", supply)
+        self.assertNotIn('needs.wasm-parity.result', supply)
         for job in (replay, browser):
             self.assertIn('needs: [scope, web-build]', job)
             self.assertIn("if: needs.scope.outputs.web == 'true' && needs.scope.outputs.reuse != 'true'", job)
@@ -200,6 +212,16 @@ class VerifiedCandidateTests(unittest.TestCase):
 
     def archive_digest(self):
         return hashlib.sha256(self.archive.read_bytes()).hexdigest()
+
+    def test_candidate_upload_uses_storage_and_preserves_exact_artifact_verification(self):
+        workflow = (ROOT / '.github/workflows/web-checks.yml').read_text()
+        job = workflow.split('  web-build:\n', 1)[1].split('  wasm-parity:\n', 1)[0]
+        upload = job.split('        id: candidate\n', 1)[1]
+        self.assertIn('          compression-level: 0\n', upload)
+        self.assertIn('          path: build/web\n', upload)
+        self.assertIn('          include-hidden-files: true\n', upload)
+        self.assertIn('          if-no-files-found: error\n', upload)
+        self.assertIn('steps.candidate.outputs.artifact-digest', job)
 
     def test_exact_archive_is_verified_by_pages_after_gate_validation(self):
         record = verified_web.validate_record(self.record, **self.context)

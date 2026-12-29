@@ -119,9 +119,10 @@ def partition_files(files, shards=SHARD_COUNT, *, durations=None):
     return partition_modules(files, shards, durations=durations, weights=(5, 5, 5, 5, 3, 2))
 
 
-# These modules build or serve the actual web asset inventory. Decide from
+# Build, serve or validate the complete image inventory. Decide from
 # the same partition used at execution so a timing update can move them.
-FULL_CHECKOUT = frozenset({'tests/test_remake_web_build.py', 'tests/test_remake_http_server.py'})
+FULL_CHECKOUT = frozenset({'tests/test_remake_web_build.py', 'tests/test_remake_http_server.py',
+                           'tests/test_remake_portraits.py', 'tests/test_remake_portrait_static.py'})
 
 
 def lean_rule_shards():
@@ -195,6 +196,42 @@ def run_groups(groups):
     return dict(passed=all(w['passed'] for w in workers), module_ms=timings, workers=workers)
 
 
+def module_order(files, durations):
+    return sorted(files, key=lambda path: (-durations.get(path, UNMEASURED_MS), path))
+
+
+def run_module(path):
+    # A complete module is one unit, so unittest still owns all fixture hooks.
+    return os.getpid(), run_group([path])
+
+
+def combine_modules(ordered, results):
+    workers, timings = {}, {}
+    for path, (pid, result) in zip(ordered, results, strict=True):
+        key = path.relative_to(ROOT).as_posix()
+        if key in timings or set(result['module_ms']) != {key}:
+            raise ValueError('Incomplete or overlapping campaign worker results')
+        timings.update(result['module_ms'])
+        worker = workers.setdefault(pid, dict(files=[], cases=0, passed=True))
+        worker['files'].append(key)
+        worker['cases'] += result['cases']
+        worker['passed'] &= result['passed']
+    if len(workers) != 2:
+        raise ValueError('Expected two campaign workers')
+    return dict(passed=all(w['passed'] for w in workers.values()), module_ms=timings,
+                workers=list(workers.values()))
+
+
+def run_shard(files, workers, durations):
+    if workers == 1 or len(files) <= 2 or durations is None:
+        return run_groups(partition_modules(files, min(workers, len(files)), durations=durations))
+    # Membership and checkout stay fixed. Feed longest first, then let the
+    # next free worker consume each subsequent file. map yields in input order.
+    ordered = module_order(files, durations)
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('spawn')) as pool:
+        return combine_modules(ordered, pool.map(run_module, ordered, chunksize=1))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--shard', required=True, type=int)
@@ -203,7 +240,7 @@ def main(argv=None):
     parser.add_argument('--registry', type=Path, default=REGISTRY)
     parser.add_argument('--timings', type=Path)
     parser.add_argument('--workers', type=int, choices=(1, 2), default=1,
-                        help='Independent module groups within this shard. Default is serial.')
+                        help='Worker processes within this shard. Default is serial.')
     args = parser.parse_args(argv)
     files = discover_files()
     backend = os.environ.get('MARCH_CORE_BACKEND', 'auto')
@@ -226,11 +263,10 @@ def main(argv=None):
     print(json.dumps(summary, ensure_ascii=False, sort_keys=True), flush=True)
     if args.list_only:
         return 0
-    workers = partition_modules(selected, min(args.workers, len(selected)), durations=durations)
-    result = run_groups(workers)
+    result = run_shard(selected, args.workers, durations)
     cases = sum(w['cases'] for w in result['workers'])
     print(f'Campaign shard {args.shard}/{args.shards}: '
-          f'{len(selected)} files, {cases} cases, {len(workers)} workers', flush=True)
+          f"{len(selected)} files, {cases} cases, {len(result['workers'])} workers", flush=True)
     if args.timings:
         args.timings.parent.mkdir(parents=True, exist_ok=True)
         args.timings.write_text(json.dumps(dict(summary, **result), sort_keys=True) + '\n')

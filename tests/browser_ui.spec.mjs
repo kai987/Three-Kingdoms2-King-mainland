@@ -1,6 +1,8 @@
 /* Shipped HTML + Worker + Pyodide in isolated Chromium contexts.
  * Campaign changes use visible controls, never injected game state.
  */
+import {waitIdle,waitForEnabled} from './browser_readiness.mjs';
+import {readSave as tacticalSave,decodeSnapshot} from './browser_snapshot.mjs';
 import {useNativeAtlas,selectBattleCell as tacticalCell} from './browser_battle_canvas.mjs';
 import {test,expect} from '../tools/browser-tests/node_modules/@playwright/test/index.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -67,7 +69,7 @@ async function opening(page){
  await expect(page.locator('#world-map .city-hit')).not.toHaveCount(0);
 }
 async function enterScenarioMenu(page){
- await expect(page.locator('#begin')).toBeEnabled({timeout:180_000});
+ await waitForEnabled(page,'#begin',180_000);
  const start=page.locator('#game-loading-start');await expect(start).toBeVisible();await expect(start).toBeEnabled();
  await start.click();await expect(page.locator('#game-loading-cover')).toBeHidden();
  await expect.poll(()=>page.locator('#inspector').evaluate(node=>!!node.closest('[inert]'))).toBe(false);
@@ -134,7 +136,6 @@ async function vacateDomesticOffices(page){
  await closeDialog(page);
 }
 async function openAllocation(page){await clickCityCommand(page,'allocate');await expect(page.locator('#allocation-troops')).toBeVisible();}
-async function waitIdle(page){await expect(page.locator('body')).not.toHaveClass(/\bbusy\b/);}
 async function setTroops(page,value){
  await page.locator('#allocation-troops').fill(String(value));
  await page.locator('#confirm-allocation').click();
@@ -143,17 +144,21 @@ async function setTroops(page,value){
  await expect(page.locator('#dialog')).toBeVisible();
 }
 async function tacticalRead(page,viewScope){
- return page.evaluate(async stage=>{
+ return decodeSnapshot(await page.evaluate(async stage=>{
   const [saveResponse,stateResponse]=await Promise.all([fetch('/api/save'),fetch('/api/state')]);
   if(!saveResponse.ok||!stateResponse.ok)throw Error('Tactical inspection failed');
-  const value=await stateResponse.json(),view=value.view||value,save=await saveResponse.json();
-  if(!stage)return {save,view};
+  const save=await saveResponse.text();
+  if(!stage)return {save,rawState:await stateResponse.text()};
+  const value=await stateResponse.json(),view=value.view||value;
   if(stage==='development')return {save,view:{catalog:{city_development:view.catalog.city_development}}};
 
   // Keep the independent save intact and send the view fields used by each check.
   const board=view.catalog.battle_tactical;
   if(stage==='battle')return {save,view:{game:{battle:view.game.battle},catalog:{battle_tactical:board}}};
-  if(!board.placement)throw Error('Missing deployment for '+save.state.battle.source+' → '+save.state.battle.target);
+  if(!board.placement){
+   const {source,target}=JSON.parse(save).state.battle;
+   throw Error('Missing deployment for '+source+' → '+target);
+  }
   const {pending,confirmed,total}=board.placement;
   if(stage==='before')return {save,view:{catalog:{battle_tactical:{placement:{pending,confirmed,total}}}}};
 
@@ -166,15 +171,7 @@ async function tacticalRead(page,viewScope){
    game:{player,battle:{attacker,attackers:roster(attackers),defenders:roster(defenders),extended:{tactical:{schema,positions}}}},
    catalog:{battle_tactical:{schema:board.schema,grid:board.grid,points:board.points,actors,placement:{pending}}},
   }};
- },viewScope);
-}
-async function tacticalSave(page){
- // Preserve all save fields without a separate browser protocol object per field.
- return JSON.parse(await page.evaluate(async()=>{
-  const response=await fetch('/api/save');
-  if(!response.ok)throw Error('Tactical raw save inspection failed');
-  return response.text();
- }));
+ },viewScope));
 }
 async function tacticalDismiss(page){
  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -185,7 +182,9 @@ async function tacticalControl(page,id){
  const button=page.locator('#'+id);if(!await button.isVisible()&&await page.locator('#inspector-toggle').isVisible())await page.locator('#inspector-toggle').click();await button.click();
 }
 async function tacticalSettle(page,{returnToMacro=false}={}){
- await expect.poll(()=>page.evaluate(()=>!document.body.classList.contains('busy')||!!document.querySelector('[data-battle-skip]:not([hidden])')),{timeout:90_000}).toBe(true);
+ const ready=await page.waitForFunction(()=>!document.body.classList.contains('busy')||
+  !!document.querySelector('[data-battle-skip]:not([hidden])'),null,{timeout:90_000});
+ await ready.dispose();
  const skip=page.locator('[data-battle-skip]');
  if(await skip.isVisible())try{await skip.click({timeout:1000});}catch(error){if(await skip.isVisible()||!await page.evaluate(()=>!document.body.classList.contains('busy')))throw error;}
  // A one-cell transition can naturally finish between the visibility probe
@@ -541,7 +540,7 @@ test('pixel loading cover animates, plays the original title and waits for Start
   // A language preference chosen in the real menu also applies to the next
   // title screen. Enter activates its native button without starting a war.
   await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
-  await page.reload();await expect(page.locator('#begin')).toBeEnabled({timeout:180_000});
+  await page.reload();await waitForEnabled(page,'#begin',180_000);
   await expect(cover).toBeVisible();await expect(cover).toHaveAttribute('data-phase','ready');
   await expect(start).toHaveText('ゲーム開始');await expect(start).toBeEnabled();
   await page.screenshot({path:testInfo.outputPath('loading-cover-ready-ja.png'),fullPage:false});
@@ -562,7 +561,7 @@ test('recovery callback waits for title Start',async({page},testInfo)=>{
  // no valid authorization code is supplied, and no account write is attempted.
  const requests=[];page.on('request',request=>requests.push({url:request.url(),method:request.method()}));
  await page.goto('./?code=bad');await expect(page).toHaveTitle('三國·大陸戰役');
- await expect(page.locator('#begin')).toBeEnabled({timeout:180_000});
+ await waitForEnabled(page,'#begin',180_000);
  await expect.poll(()=>page.evaluate(()=>typeof appInitialized!=='undefined'&&appInitialized)).toBe(true);
  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  expect(new URL(page.url()).searchParams.has('code')).toBe(false);
@@ -1228,7 +1227,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),box);const path=join(testInfo.outputDir,name+'.png');await map.screenshot({path});await testInfo.attach(name,{path,contentType:'image/png'});
  }
  const hidden=await page.addStyleTag({content:'#world-map .city-hit,#world-map .map-city-name{visibility:hidden}'});const emptyPath=join(testInfo.outputDir,'road-junction-without-city-icons.png');await map.screenshot({path:emptyPath});await testInfo.attach('road-junction-without-city-icons',{path:emptyPath,contentType:'image/png'});await hidden.evaluate(node=>node.remove());await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),originalBox);
- await page.locator('#begin').click();await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});await waitIdle(page);await dismissHistoryOpening(page);await expect(page.locator('#map-date')).toHaveAttribute('datetime','0207-09-01');await expect(page.locator('#world-map [data-city-road-bed]')).toHaveCount(1);
+ await page.locator('#begin').click();await waitForEnabled(page,'#allocate',90_000);await waitIdle(page);await dismissHistoryOpening(page);await expect(page.locator('#map-date')).toHaveAttribute('datetime','0207-09-01');await expect(page.locator('#world-map [data-city-road-bed]')).toHaveCount(1);
  if(!testInfo.project.use.hasTouch){
   const city=map.locator('.city-hit[data-city=wei]');
   await map.evaluate(svg=>{
@@ -1250,7 +1249,7 @@ test('dialogs, language, limits, save/load and automatic recovery use the real c
  const selectedPortrait=page.locator('#setup-summary .setup-ruler-portrait [data-portrait-person]');await expect(selectedPortrait).toHaveAttribute('data-portrait-person','san14-candidate-0952');await selectedPortrait.scrollIntoViewIfNeeded();await expect.poll(()=>selectedPortrait.locator('img').evaluate(node=>node.complete&&node.naturalWidth>0)).toBe(true);
  await historyScreenshot(page,testInfo,'selected-faction-ruler',{fullPage:false});
  await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);
  // A real new campaign presents its illustrated opening event before commands.
  // Acknowledge that visible modal instead of forcing clicks through its backdrop.
@@ -2646,7 +2645,7 @@ test('daily marching grain loads once and consumes actual days through visible t
  await page.locator('#scenario').selectOption('mainland217-07');
  await page.locator('input[name=faction][value=shu]').check();
  await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);
  const dismissEvents=async()=>{
   const events=page.locator('#event-dialog');
@@ -2798,6 +2797,18 @@ test('city size labels and the report adapt to available space while retaining m
  await page.locator('#map-zoom-in').click();
  const zoom=await page.locator('#world-map').getAttribute('data-zoom');
  const city=await page.locator('#city-jump').inputValue();
+ // Check placement in the renderer without forcing a full layout on each
+ // poll. Keep the geometry and placement assertions on the settled viewport.
+ const waitForReport=async docked=>{
+  const ready=await page.waitForFunction(expected=>{
+   const report=document.querySelector('.journal');
+   return report&&document.querySelector('.topbar').contains(report)===expected;
+  },docked,{timeout:30_000});
+  await ready.dispose();
+  const result=await geometry();
+  expect(result.docked).toBe(docked);
+  return result;
+ };
  const geometry=()=>page.evaluate(()=>{
   const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
   return{docked:document.querySelector('.topbar').contains(document.querySelector('.journal')),reports:document.querySelectorAll('#journal').length,restarts:document.querySelectorAll('#restart').length,header:rect('.topbar'),heading:rect('.topbar-heading'),nav:rect('.topbar nav'),report:rect('.journal'),stage:rect('#stage'),main:rect('main'),
@@ -2806,8 +2817,7 @@ test('city size labels and the report adapt to available space while retaining m
  });
  for(const viewport of [{width:1920,height:1080},{width:1440,height:900},{width:1280,height:800}]){
   await page.setViewportSize(viewport);
-  await expect.poll(async()=>(await geometry()).docked).toBe(true);
-  const g=await geometry();
+  const g=await waitForReport(true);
   expect(g.reports).toBe(1);expect(g.restarts).toBe(1);
   // The opening map shares a row with both panels. Only the actual SVG must preserve scale.
   expect(g.left.right).toBeLessThanOrEqual(g.stage.x);
@@ -2827,13 +2837,13 @@ test('city size labels and the report adapt to available space while retaining m
  await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
  await expect(labels).toHaveAttribute('title','都市名：大都市');
  await page.locator('#utility-menu summary').click();
- await expect.poll(async()=>(await geometry()).docked).toBe(true);
+ await waitForReport(true);
  await page.screenshot({path:testInfo.outputPath('wide-report-map.png'),fullPage:true});
  for(const viewport of [{width:1280,height:850},{width:1024,height:768},{width:1000,height:768},{width:390,height:844},{width:844,height:390}]){
   await page.setViewportSize(viewport);
-  await expect.poll(async()=>(await geometry()).docked).toBe(false);
+  const g=await waitForReport(false);
   await expect(page.locator('.game-layout>.journal')).toHaveCount(1);
-  const g=await geometry();expect(g.reports).toBe(1);expect(g.restarts).toBe(1);expect(g.scrollWidth).toBeLessThanOrEqual(g.width);
+  expect(g.reports).toBe(1);expect(g.restarts).toBe(1);expect(g.scrollWidth).toBeLessThanOrEqual(g.width);
   await expect(page.locator('.journal')).toBeHidden();
   if(viewport.width<=1000)expect(g.side.y).toBeGreaterThanOrEqual(g.stage.bottom);
   await expect(page.locator('#world-map')).toHaveAttribute('data-zoom',zoom);
@@ -2935,7 +2945,7 @@ test('Jingzhou historical openings show Zhangling and playable Jingnan prefects'
  await page.locator('input[name=faction][value=han_xuan]').check();
  await historyScreenshot(page,testInfo,'red-cliffs-prefects-preview');
  await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);
  await assertEventScene(page,page.locator('#event-dialog'),'campaign-start');
  await historyScreenshot(page,testInfo,'red-cliffs-opening-scene',{fullPage:false});
@@ -2982,7 +2992,7 @@ test('Jingzhou dated names and withdrawn cities match previews and live campaign
  await page.locator('#scenario').selectOption('mainland249-01');
  await page.locator('input[name=faction][value=wei]').check();
  await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);await dismissHistoryOpening(page);
  await expect(page.locator('#world-map .city-hit[data-city=yiyang]')).toHaveCount(0);
  await expect(page.locator('#city-jump option[value=yiyang]')).toHaveCount(0);
@@ -3052,7 +3062,7 @@ test('four DLC openings share two translated categories and preserve the separat
  await page.locator('#utility-menu summary').click();
  await historyScreenshot(page,testInfo,'dlc-two-categories-hebei-ja');
  await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);await dismissHistoryOpening(page);
  await expect(page.locator('#map-date')).toHaveAttribute('datetime','0202-06-01');
  await expect(page.locator('#city-jump')).toHaveValue('wei');
@@ -3089,7 +3099,7 @@ test('four DLC openings share two translated categories and preserve the separat
  await scenarios.selectOption('mainland211-07-tongguan');
  await page.locator('input[name=faction][value="ma_teng"]').check();
  await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);await dismissHistoryOpening(page);
  await expect(page.locator('#map-date')).toHaveAttribute('datetime','0211-07-01');
  await expect(page.locator('#city-jump')).toHaveValue('wuwei');
@@ -3153,7 +3163,7 @@ test('Han Sui and the December 212 Shu opening remain playable with reviewed fro
  await expect(han).toBeChecked();await expect(han.locator('..')).toContainText('韓遂');
  await page.locator('#utility-menu summary').click();
  await historyScreenshot(page,testInfo,'tongguan-han-sui-frontier-preview-ja');
- await page.locator('#begin').click();await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await page.locator('#begin').click();await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);await dismissHistoryOpening(page);
  await expect(page.locator('#map-date')).toHaveAttribute('datetime','0211-07-01');
  await expect(page.locator('#inspector .owner')).toContainText('韓遂');
@@ -3177,7 +3187,7 @@ test('Han Sui and the December 212 Shu opening remain playable with reviewed fro
  await expect(scenarios.locator('option:checked')).toContainText('入蜀爭奪戰');
  await expect(page.locator('input[name=faction][value=shu]')).toBeChecked();
  await page.locator('#utility-menu summary').click();
- await page.locator('#begin').click();await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await page.locator('#begin').click();await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);await dismissHistoryOpening(page);
  await expect(page.locator('#map-date')).toHaveAttribute('datetime','0212-12-01');
  await expect(marker('shujun').locator('.castle-fill')).toHaveAttribute('fill',yiFill);
@@ -3202,7 +3212,7 @@ test('Han Sui and the December 212 Shu opening remain playable with reviewed fro
  await expect(changsha.locator('.roster-table tbody tr')).toHaveCount(7);
  for(const name of ['孫堅','程普','黃蓋','韓當','朱治','吳景','孫河'])await expect(changsha.locator('.roster-table tbody tr').filter({hasText:name})).toHaveCount(1);
  await closeDialog(page);await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});await waitIdle(page);await dismissHistoryOpening(page);
+ await waitForEnabled(page,'#allocate',90_000);await waitIdle(page);await dismissHistoryOpening(page);
  await expect(page.locator('#map-date')).toHaveAttribute('datetime','0188-06-01');
  await expect(page.locator('#inspector .owner')).toContainText('孫堅');
  await expect(page.locator('#inspector [data-city-roster-officer]')).toHaveCount(7);
@@ -3226,7 +3236,7 @@ test('Han Sui and the December 212 Shu opening remain playable with reviewed fro
  await expect(page.locator('#setup-summary')).toContainText('張邈');
  await expect(page.locator('#setup-summary [data-portrait-person]')).toHaveAttribute('data-portrait-person','san14-candidate-0653');
  await page.locator('input[name=faction][value=wei]').check();
- await page.locator('#begin').click();await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await page.locator('#begin').click();await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);await dismissHistoryOpening(page);
  await expect(page.locator('#map-date')).toHaveAttribute('datetime','0194-06-01');
  await expect(page.locator('#city-jump')).toHaveValue('jiyin');
@@ -3284,7 +3294,7 @@ test('Jiangxia Changsha offers distinct inland water and land routes through rea
  await expectSurveyRoad(page,'22107','jiangxia','changsha');
  await page.locator('input[name=faction][value=wu]').check();
  await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);await dismissHistoryOpening(page);
  await page.locator('#city-jump').selectOption('jiangxia');
  await expect.poll(()=>page.evaluate(()=>MarchCore.status.engine)).toBe('wasm');
@@ -3711,6 +3721,8 @@ async function verifyOpeningBatch(page,testInfo,batchId){
   await page.locator('#scenario').selectOption(scenario);
   // Changing a chapter stages its map across two animation frames. The old
   // jump list remains in the DOM (inert) until the preview is committed.
+  const committed=await page.waitForFunction(()=>!document.querySelector('#chapter-loading'),null,{timeout:30_000});
+  await committed.dispose();
   await expect(page.locator('#chapter-loading')).toHaveCount(0);
   await expect(page.locator('#scenario')).toHaveValue(scenario);
   const cities=await page.locator('#city-jump option').evaluateAll(rows=>rows.map(row=>row.value));
@@ -3738,10 +3750,21 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    'mainland263-05':['lu_xing','historical-lu-xing','jiaozhi'],
    'mainland238-01':['gongsun','san14-candidate-0262','liaodong']
   }[scenario];
-  for(const faction of catalog.factions.filter(row=>!row.available_from&&/[势勢]力/.test(row.name))){
-   const label=page.locator(`.faction-choice:has(input[value="${faction.id}"]) .faction-choice-name`);
-   const captain=await page.evaluate(name=>GameI18n.t(name),faction.captain);
-   await expect(label).toHaveText(captain);
+  // Read all translations on the same committed preview. Keep the exact
+  // per-faction selector and Playwright's retrying check for changing text.
+  const names=catalog.factions.filter(row=>!row.available_from&&/[势勢]力/.test(row.name))
+   .map(row=>({selector:`.faction-choice:has(input[value="${row.id}"]) .faction-choice-name`,captain:row.captain}));
+  if(names.length){
+   const labels=page.locator(names.map(row=>row.selector).join(', '));
+   await expect(labels).toHaveCount(names.length);
+   const translated=await labels.evaluateAll((nodes,rows)=>nodes.map(node=>{
+    const index=rows.findIndex(row=>node.matches(row.selector));
+    if(index<0)throw Error('Unexpected faction label');
+    return {index,text:GameI18n.t(rows[index].captain)};
+   }),names);
+   // Each selector must map to exactly one label, regardless of visual order.
+   assert.deepEqual(translated.map(row=>row.index).sort((a,b)=>a-b),names.map((_,i)=>i),scenario);
+   await expect(labels).toHaveText(translated.map(row=>row.text));
   }
   const representative=previews.find(city=>city.id===addedRuler?.[2])||previews.find(city=>city.officers.length);
   expect(representative).toBeTruthy();
@@ -3771,7 +3794,7 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    await page.locator('#language').selectOption('zh-Hant');await page.locator('#utility-menu summary').click();
   }
   await page.locator('#begin').click();
-  await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+  await waitForEnabled(page,'#allocate',90_000);
   await waitIdle(page);await dismissHistoryOpening(page);
   const download=page.waitForEvent('download');await page.locator('#save').click();
   const saved=expandedDownload(await readFile(await(await download).path(),'utf8'));
@@ -3903,7 +3926,7 @@ test('officer encyclopedia distinguishes initial body, remake cap and contextual
  await page.locator('#scenario').selectOption('mainland217-07');
  await page.locator('input[name=faction][value=shu]').check();
  await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);await dismissHistoryOpening(page);
  await page.locator('#utility-menu summary').click();await page.locator('#library').click();
  await expect(page.locator('#dialog')).toContainText('魅力',{useInnerText:true});
@@ -3966,7 +3989,7 @@ test('successful recruitment preserves source initial body and applies dynamic p
  await page.locator('.setup-options > summary').click();
  await page.locator('.seed-settings > summary').click();
  await page.locator('#seed').fill('2026');await page.locator('#begin').click();
- await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
+ await waitForEnabled(page,'#allocate',90_000);
  await waitIdle(page);await dismissHistoryOpening(page);
  const exportSave=async()=>{
   const download=page.waitForEvent('download');await page.locator('#save').click();
@@ -4019,9 +4042,7 @@ test('treasury drafts, governor rewards, treasure sale and search use real saved
  await page.locator('#begin').click();
  await expect(page.locator('#city-treasury')).toBeEnabled({timeout:90_000});
  await waitIdle(page);await dismissHistoryOpening(page);
- const save=()=>page.evaluate(async()=>{
-  const response=await fetch('/api/save');if(!response.ok)throw new Error('Read-only treasury save failed');return response.json();
- });
+ const save=()=>tacticalSave(page);
  const currentTreasury=()=>page.evaluate(async()=>{
   const response=await fetch('/api/state'),value=await response.json();return (value.view||value).catalog.treasury;
  });
@@ -4148,7 +4169,7 @@ test('manual treasure transport preserves cargo, rations and saved travel while 
  await opening(page);await page.locator('#scenario').selectOption('mainland217-07');
  await page.locator('input[name=faction][value=shu]').check();await page.locator('#begin').click();
  await expect(page.locator('#city-logistics')).toBeEnabled({timeout:90_000});await waitIdle(page);await dismissHistoryOpening(page);
- const state=()=>page.evaluate(async()=>{const r=await fetch('/api/save');if(!r.ok)throw new Error('Read-only convoy save failed');return r.json();});
+ const state=()=>tacticalSave(page);
  const source='shujun',target='bajun';await page.locator('#city-jump').selectOption(source);
  const before=await state();expect(before.state.extension.treasury.cities[source].treasure).toBe(6);expect(before.state.extension.treasury.cities[target].treasure).toBe(4);
  expect(before.state.extension.logistics.cities[source].policy.enabled).toBe(false);
@@ -4354,7 +4375,7 @@ test('a natural August drought shows bilingual illustrated losses and preserves 
  await loadLegacyCampaign(page);
  await expect(page.locator('#city-facilities')).toBeEnabled({timeout:90_000});await waitIdle(page);
  await expect(page.locator('#event-dialog')).toBeHidden();
- const read=()=>page.evaluate(async()=>{const a=await fetch('/api/save'),b=await fetch('/api/state');if(!a.ok||!b.ok)throw new Error('Read-only disaster state failed');const result=await b.json(),view=result.view||result;return {save:await a.json(),income:view.catalog.city_income};});
+ const read=async()=>decodeSnapshot(await page.evaluate(async()=>{const a=await fetch('/api/save'),b=await fetch('/api/state');if(!a.ok||!b.ok)throw new Error('Read-only disaster state failed');const result=await b.json(),view=result.view||result;return {save:await a.text(),income:view.catalog.city_income};}));
  const original=await read();expect(original.save.state.month).toBe(7);expect(original.save.state.player).toBe('wei');
  const catalog=JSON.parse(await readFile(new URL('../game/data/campaigns/217-07.json',import.meta.url),'utf8'));
  const dismiss=async()=>{const modal=page.locator('#event-dialog');if(await modal.isVisible()){const skip=modal.locator('[data-event-skip]');await (await skip.count()?skip:modal.locator('[data-event-next]')).click();await expect(modal).not.toBeVisible();}};
@@ -4584,7 +4605,7 @@ test('city-specific battlefield keeps both armies visible and supports real batt
  test.setTimeout(300_000);
  // Natural 208 campaign, shipped Worker and public commands only. Independent
  // controlled-input acceptance also exercises Wuling and Chengdu locally.
- const read=()=>page.evaluate(async()=>{const r=await fetch('/api/save');if(!r.ok)throw Error('Battle save inspection failed');return r.json();});
+ const read=()=>tacticalSave(page);
  const dismiss=async()=>{
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   for(let count=0;count<20&&await page.locator('#event-dialog').isVisible();count++){
@@ -5526,7 +5547,7 @@ test('dialogue exchanges and dated family loyalty remain bilingual without repla
  await page.locator('#scenario').selectOption('mainland217-07');
  await page.locator('input[name=faction][value=wei]').check();
  await page.locator('#begin').click();await waitIdle(page);
- const read=()=>page.evaluate(async()=>await(await fetch('/api/save')).json());
+ const read=()=>tacticalSave(page);
  const original=await read(),event=page.locator('#event-dialog');
  // Wei receives its own weather bulletin before the ruler's opening speech.
  await expect(event.locator('[data-event-kind="regional_disaster"]')).toBeVisible();
@@ -5613,7 +5634,7 @@ test.describe('first-session assistance',()=>{
   // The catalog adds opening ownership and garrison data to this bundle.
   expect(boot.encoding).toBe('gzip');expect(boot.bytes).toBeLessThan(3*1024*1024+32*1024);
   await expect(page.locator('#scenario')).toHaveValue('mainland184-02');await page.locator('input[name=faction][value=han]').check();await page.locator('#begin').click();await waitIdle(page);await tacticalDismiss(page);
-  const raw=()=>page.evaluate(async()=>{const r=await fetch('/api/save');return r.json();});
+  const raw=()=>tacticalSave(page);
   const before=await raw();await expect(page.locator('#tutorial-start')).toBeVisible();
   const invitation=page.locator('#tutorial-start');
   const assertInvitationTarget=async()=>{
