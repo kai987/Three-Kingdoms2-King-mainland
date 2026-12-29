@@ -1,0 +1,80 @@
+157 masters 1531 cells 301 earlier crops 1121 byte-identical assets
+
+Unique native portraits 1121 covers 53 sheets 157
+Suite mian
+13 formal paintings, material, dated full preview and 39 matching compact crops verified
+Suite portraits
+Modern paintings: 1083 archive identities + Zhouhu and six South Asian paintings, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed
+Suite civil_portraits
+Civil portraits: archival hashes, 3 legacy keys, 10 new portraits and 11 dialogue roles, failure, locale and snapshot checks passed
+Suite portrait_eras
+841 roster appearances, 143 later portraits.
+30 opening dates, 42 cutovers, 5 views, 35 scans for 35 dated faction registrations. Previews, refresh, loads, succession and missing paths passed.
+Suite officer_paintings
+30 campaigns, 1243 distinct officers, 5 views each, 4 enthroned variants, 69 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.
+Suite imperial_portraits
+4 rulers, 5 sizes, 31 dated renders, 31 faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.
+Suite events
+events: 209 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+Suite dialogue
+dialogue: all 209 events, 73 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+Suite loading_cover
+209 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+Suite civil_staff
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+Suite court_dress
+1275 unique encodes, 95 daily and ceremonial pairs, grant cutoff and legacy keys passed.
+Suite battle_scene
+battle scenes: 30 real current command receipts plus 6 explicit aggregate display-schema compatibility samples; all16effects, troop/team flags, strict schema/assets, read-only playback, revision/baseline lifecycle, skip/cancel/hidden/reduced-motion and RAF cleanup passed
+Suite ruler_oils
+161 rulers, 195 native 1080 squares and 19 crowns with 456 strands at 4:3 verified
+31 ceremonial paintings, 54 installed files, 744 strands, 8928 pearls before occlusion and 4:3 lengths checked
+1440 {"faction":[[30,30]],"battle":[[26,26]],"city":[[35,35]],"roster":[[40,40],[40,40]],"library":[[40,40],[40,40]],"visitor":[[80,80]],"duel":[[120,120],[120,120]],"detail":[[160,160],[160,160]],"recruit":[[64,64],[64,64]],"dialogue":[[48,48],[48,48],[48,48]],"compact":[[32,32],[32,32],[32,32]],"event":[[52,52],[52,52],[52,52]],"family":[[70,70],[70,70]],"ceremony":[[320,320]]}
+390 {"faction":[[30,30]],"battle":[[26,26]],"city":[[35,35]],"roster":[[40,40],[40,40]],"library":[[40,40],[40,40]],"visitor":[[50,50]],"duel":[[80,80],[80,80]],"detail":[[120,120],[120,120]],"recruit":[[48,48],[48,48]],"dialogue":[[48,48],[48,48],[48,48]],"compact":[[32,32],[32,32],[32,32]],"event":[[32,32],[32,32],[32,32]],"family":[[70,70],[70,70]],"ceremony":[[320,320]]}
+build/art31/local/officers54/ 1121
+{"output": "./build/art31/local/officers54/game", "files": 6127, "bytes": 2114076253, "commit": "5aa5bf725cc50810618ae0a4e794625f2b5e49cb", "content_sha256": "8ad29e33d261b20faab12517c623b130ce7405b6085404769630c11ac900452e"}
+
+Gallery file://./build/art31/local/officers54/index.html { n: 1121, errors: [] }
+Gallery http://127.0.0.1:18731/officers54/ { n: 1121, errors: [] }
+Similarity pairs file://./build/art31/local/officers54/index.html 2776
+Similarity pairs http://127.0.0.1:18731/officers54/ 2776
+Scenes decoded, rendered frames [ 1316, 6580 ]
+
+?show=cover 53 张 · 1 / 3
+?show=age 74 张 · 1 / 4
+?q=赵云 2 张 · 1 / 1
+三国志・大陸戦役 三国志・大陸戦役
+
+勢力を選択
+
+報告
+拡大
+シナリオ選択
+勢力を選ぶと開始します。
+メインメニュー
+セーブ
+ロード
+雲端セーブ
+その他
+
+シナリオを準備中……
+
+三國志
+Ⅱ
+
+大陸戦役
+
+184年の蜂起前、張角の布教
+
+兵馬を整え、戦役の
+[
+  [ 'assets/officers/san14-candidate-0217.webp', 584 ],
+  [ 'assets/officers/world-zhangbei-guard.webp', 274 ]
+] []
+
+............................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 188 tests in 382.400s
+
+OK

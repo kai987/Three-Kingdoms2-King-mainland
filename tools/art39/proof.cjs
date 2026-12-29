@@ -1,4 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict')
+const officers=require('../art54/proof.cjs')
 const prior=require('../../docs/verification/art37/installed.json')
 const base=require('../../docs/verification/art37/base.json')
 const changes=require('../../docs/verification/art39/installed.json')
@@ -62,9 +63,14 @@ for(const [id,old] of Object.entries(base)){
  // the complete three-ruler repaint, without revising the earlier reports.
  const oil=allOils[p]
  assert.equal(!!oils[p],+id>=1169&&+id<=1180,p)
- const digest=oil?.old??actual
- const width=bytes.readUInt16LE(26)&16383
- assert.equal(width,bytes.readUInt16LE(28)&16383,p)
+ const currentWidth=bytes.readUInt16LE(26)&16383
+ assert.equal(currentWidth,bytes.readUInt16LE(28)&16383,p)
+ const portrait=officers.installed[p]
+ if(oil)assert.equal(portrait,undefined,p)
+ else officers.verify(p,id,old,actual,currentWidth)
+ // Resolve the previous edition for the historical checks below.
+ const digest=oil?.old??portrait.base
+ const width=oil?currentWidth:portrait.baseSide
  if(oil){
   const pose=poses[id]
   assert.deepEqual([oil.id,oil.key,oil.group,oil.mirror],[+id,old.key,old.group,old.mirror],p)
@@ -130,6 +136,11 @@ for(const [p,row] of Object.entries(allOils)){
  const current=crown?{...fittings[crown.id],sha:regalia.assets['game'+p].sha,topOfHat:crown.headroom}:{}
  installed[p]={...row,...poses[row.id],...current,old:base[row.id].sha}
 }
+assert.equal(officers.available.size,0)
+for(const [p,row] of Object.entries(officers.installed)){
+ installed[p]={...row,old:base[row.id].sha}
+}
+assert.equal(Object.keys(installed).length,1316)
 function current(row){
  const r=installed[row.path]
  if(repairs[row.path]&&!r)return {...row,sha:hash(row.path,row.sha)}

@@ -1,0 +1,426 @@
+{
+ "127": {
+  "name": "王允",
+  "path": "game/assets/loading/history/record-012.webp",
+  "sha": "985446e284f98ac301cedbef21ba11f23ab630dc240a75e7ed8cb05f576ce523",
+  "x": 83,
+  "y": 53,
+  "w": 25
+ },
+ "147": {
+  "name": "王濬",
+  "path": "game/assets/loading/history/record-089.webp",
+  "sha": "9e47a223d44d29e8be908e466e57784366b74ac8e4a2309cbaa6865676909736",
+  "x": 112,
+  "y": 59,
+  "w": 29
+ },
+ "148": {
+  "name": "王濬",
+  "path": "game/assets/loading/history/record-193.webp",
+  "sha": "7634ead5b661c973a8f6c7f6a7603cec44ea878e024b5375d8ef91dc4f8b21f1",
+  "x": 119,
+  "y": 53,
+  "w": 45
+ },
+ "160": {
+  "name": "王平",
+  "path": "game/assets/loading/history/record-079.webp",
+  "sha": "036ed0d85bf6567a1c41372f178a988dc351f83322554ff3d6156be821fd1458",
+  "x": 214,
+  "y": 44,
+  "w": 35
+ },
+ "165": {
+  "name": "王凌",
+  "path": "game/assets/loading/history/record-173.webp",
+  "sha": "feb8b9c40ab329f92991cda77d9670fdc9e48ffd71626b682f01e21733f7a025",
+  "x": 210,
+  "y": 62,
+  "w": 48
+ },
+ "186": {
+  "name": "郝昭",
+  "path": "game/assets/loading/history/record-070.webp",
+  "sha": "d1f70a1974bb2954b363eb4b9a65dd68ac1ea9705559d47072ee44716777778f",
+  "x": 210,
+  "y": 42,
+  "w": 29
+ },
+ "215": {
+  "name": "贾充",
+  "path": "game/assets/loading/history/record-191.webp",
+  "sha": "98e6a4aecc86bbe71784d6a817595e5a733814526515ce72a5f8fdf8728477e6",
+  "x": 183,
+  "y": 52,
+  "w": 40
+ },
+ "225": {
+  "name": "轲比能",
+  "path": "game/assets/loading/history/record-166.webp",
+  "sha": "18e9d66ba21586a783e2d6a46dd76c3a18431ee81423061052d45b31487243ae",
+  "x": 193,
+  "y": 39,
+  "w": 52
+ },
+ "231": {
+  "name": "关羽",
+  "path": "game/assets/loading/history/baima.webp",
+  "sha": "5fd1cec82bee2a44c3014ad0d42f8f42859d601e2fb6f03a640d75b66b0324ff",
+  "x": 191,
+  "y": 35,
+  "w": 44
+ },
+ "237": {
+  "name": "毌丘俭",
+  "path": "game/assets/loading/history/record-174.webp",
+  "sha": "fe1ee80acd971073837e38a878cea4a0a619ddd4a2a234bb6e04a3824d44d00b",
+  "x": 98,
+  "y": 45,
+  "w": 36
+ },
+ "272": {
+  "name": "魏延",
+  "path": "game/assets/loading/history/record-165.webp",
+  "sha": "8575aa9128a4e7e855188ba1ff9a1f1826a6e65616f19ce2c4c85a5159a467ed",
+  "x": 126,
+  "y": 57,
+  "w": 39
+ },
+ "285": {
+  "name": "姜维",
+  "path": "game/assets/loading/history/record-179.webp",
+  "sha": "3f1040531954daf6e893a9aa29ff954318db2bdff177b82b65b0e598bc679fc9",
+  "x": 115,
+  "y": 39,
+  "w": 35
+ },
+ "297": {
+  "name": "许攸",
+  "path": "game/assets/loading/history/record-121.webp",
+  "sha": "bbdc5b31d218af1314097cd48f87c2e941fb29d9bd7289f14eb1c3b3d0a28036",
+  "x": 156,
+  "y": 61,
+  "w": 43
+ },
+ "327": {
+  "name": "侯音",
+  "path": "game/assets/loading/history/record-149.webp",
+  "sha": "49bfa99ac92d7996bff6dcf82cdbf0a2d2033caa549777896fcb2280ee51e074",
+  "x": 182,
+  "y": 70,
+  "w": 30
+ },
+ "328": {
+  "name": "黄盖",
+  "path": "game/assets/loading/history/record-138.webp",
+  "sha": "336260374d39cb99969584e18bdc865594de951195379e6884aac3a3d967876a",
+  "x": 148,
+  "y": 50,
+  "w": 47
+ },
+ "346": {
+  "name": "黄忠",
+  "path": "game/assets/loading/history/217-07.webp",
+  "sha": "f0abef6554b68f5723d03e210fefcb371932214ef20cd728631a8d0904a64dff",
+  "x": 150,
+  "y": 59,
+  "w": 35
+ },
+ "354": {
+  "name": "皇甫嵩",
+  "path": "game/assets/loading/history/changshe.webp",
+  "sha": "c8ddd85febf6239bcf217f4933cff2078dba2b72699b6444fe3eae701b51e65f",
+  "x": 135,
+  "y": 57,
+  "w": 30
+ },
+ "419": {
+  "name": "司马懿",
+  "path": "game/assets/loading/history/238-01.webp",
+  "sha": "1abe456ecff6b6f9899a0a1bd14b69795d51b33f552002aba86535931817e09c",
+  "x": 109,
+  "y": 47,
+  "w": 33
+ },
+ "420": {
+  "name": "司马懿",
+  "path": "game/assets/loading/history/249-01.webp",
+  "sha": "0d7e6f80777b3a796d060088b12d119ff2382587b549fd0a80da30006cf2071b",
+  "x": 204,
+  "y": 57,
+  "w": 41
+ },
+ "434": {
+  "name": "车胄",
+  "path": "game/assets/loading/history/record-120.webp",
+  "sha": "80ad76a6be98f836fbb31ad78642e0210bc3901300b9cf482886912525eba79d",
+  "x": 249,
+  "y": 49,
+  "w": 30
+ },
+ "454": {
+  "name": "周瑜",
+  "path": "game/assets/loading/history/210-11.webp",
+  "sha": "4664f1281a000b947df2d20f68e6e113e7711235e3981ed2a3ca73d68dec22f4",
+  "x": 165,
+  "y": 46,
+  "w": 33
+ },
+ "481": {
+  "name": "钟会",
+  "path": "game/assets/loading/history/record-086.webp",
+  "sha": "4a6f3cdb1d53ef81cb71caa21f8eabb20da57a9f43bb408f8cf9328f8ac7e097",
+  "x": 200,
+  "y": 40,
+  "w": 34
+ },
+ "505": {
+  "name": "诸葛恪",
+  "path": "game/assets/loading/history/record-183.webp",
+  "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33",
+  "x": 167,
+  "y": 44,
+  "w": 31
+ },
+ "512": {
+  "name": "诸葛瞻",
+  "path": "game/assets/loading/history/record-187.webp",
+  "sha": "8c275179cc18a0cb1721f53479d9f8cfaefe3c5dca4870d6ed2d36efe6083f7b",
+  "x": 166,
+  "y": 44,
+  "w": 33
+ },
+ "513": {
+  "name": "诸葛诞",
+  "path": "game/assets/loading/history/record-175.webp",
+  "sha": "e6814acfdd6e85b8a58d5b05264ce36cc3776bd2e7d0a6fc2493b629a386cf6c",
+  "x": 148,
+  "y": 50,
+  "w": 34
+ },
+ "515": {
+  "name": "诸葛亮",
+  "path": "game/assets/loading/history/record-155.webp",
+  "sha": "00c36ce9770f6967cd438cfcaccf504824f92e6d2cdeca2cc8dbed4d3e829dc6",
+  "x": 162,
+  "y": 44,
+  "w": 41
+ },
+ "521": {
+  "name": "徐庶",
+  "path": "game/assets/loading/history/record-130.webp",
+  "sha": "31f50b0d1da4239734e5129a641f1a08f79940ca602763d9f9113bc4bdd3bf7d",
+  "x": 157,
+  "y": 54,
+  "w": 29
+ },
+ "584": {
+  "name": "曹昂",
+  "path": "game/assets/loading/history/record-117.webp",
+  "sha": "7e8c92201a8407ad0c9ef3c2314d678ceb0edcadecc113c3533f75d073389db7",
+  "x": 129,
+  "y": 66,
+  "w": 32
+ },
+ "591": {
+  "name": "曹仁",
+  "path": "game/assets/loading/history/record-058.webp",
+  "sha": "5cea816af097d2a70de5dded63a49b1c5bdb468e58419455e5a0ca6751cb8ef2",
+  "x": 176,
+  "y": 49,
+  "w": 30
+ },
+ "594": {
+  "name": "曹爽",
+  "path": "game/assets/loading/history/record-171.webp",
+  "sha": "9df7297aa34bf49a25f06751d2aea8ce067ee83acd03163e9dc25d2f802e2474",
+  "x": 223,
+  "y": 36,
+  "w": 30
+ },
+ "632": {
+  "name": "孙尚香",
+  "path": "game/assets/loading/history/record-045.webp",
+  "sha": "daca047ba2134aba284f0021946fb8467c969fc5416111414dcf483ecf379c1f",
+  "x": 145,
+  "y": 61,
+  "w": 31
+ },
+ "665": {
+  "name": "赵云",
+  "path": "game/assets/loading/history/changban.webp",
+  "sha": "86d27985bfffa9e3518aad61c3adadbe35d504d13d7bd58467eb20568d810df9",
+  "x": 179,
+  "y": 45,
+  "w": 43
+ },
+ "666": {
+  "name": "赵云",
+  "path": "game/assets/loading/history/changban.webp",
+  "sha": "86d27985bfffa9e3518aad61c3adadbe35d504d13d7bd58467eb20568d810df9",
+  "x": 179,
+  "y": 45,
+  "w": 43
+ },
+ "721": {
+  "name": "张飞",
+  "path": "game/assets/loading/history/record-134.webp",
+  "sha": "74488e9f5555069032e4647a82335057819b2716ce2e92508ca2664127c15508",
+  "x": 133,
+  "y": 42,
+  "w": 38
+ },
+ "728": {
+  "name": "张辽",
+  "path": "game/assets/loading/history/xiaoyao.webp",
+  "sha": "c6ee90d2920f41c8dc2ac6fe71c297a20a099d207659b4d206abf5d07e450bc2",
+  "x": 196,
+  "y": 37,
+  "w": 33
+ },
+ "729": {
+  "name": "张梁",
+  "path": "game/assets/loading/history/guangzong.webp",
+  "sha": "44043ab0544e30f38145ab9e00e71f1b1b3ea601b0fad72d0a923f6d74fbac63",
+  "x": 229,
+  "y": 54,
+  "w": 35
+ },
+ "735": {
+  "name": "陈宫",
+  "path": "game/assets/loading/history/record-014.webp",
+  "sha": "ba3c0855ed0658473d805cf52d3baf2768f10c696897554a84888e404f22e60c",
+  "x": 136,
+  "y": 64,
+  "w": 32
+ },
+ "767": {
+  "name": "程普",
+  "path": "game/assets/loading/history/record-196.webp",
+  "sha": "75d090399d9bc8b4b0afcc0464acd28a3193ad181d13fe914ab1b0e81cc1bd22",
+  "x": 187,
+  "y": 49,
+  "w": 41
+ },
+ "770": {
+  "name": "丁奉",
+  "path": "game/assets/loading/history/record-082.webp",
+  "sha": "49be674f5982f4bf2c671cf18068d079d9cf597f372b78be87d3ef9c2204b058",
+  "x": 225,
+  "y": 56,
+  "w": 35
+ },
+ "773": {
+  "name": "典韦",
+  "path": "game/assets/loading/history/record-019.webp",
+  "sha": "99a761f3da4f93190b68f3846798dc22db7e7aa0fd8ffe2bd9d636590e896c04",
+  "x": 215,
+  "y": 40,
+  "w": 42
+ },
+ "785": {
+  "name": "邓艾",
+  "path": "game/assets/loading/history/263-05.webp",
+  "sha": "2c2884e4ba86e7ff680f1fc83e7e6246a6fe7d5970371e6cddebc8613ea3f5df",
+  "x": 142,
+  "y": 50,
+  "w": 28
+ },
+ "793": {
+  "name": "邓芝",
+  "path": "game/assets/loading/history/record-065.webp",
+  "sha": "45d6f2c2665e619dc1cc9f5d7af1569a65c37077b85a9a3bfb9d1377291120c7",
+  "x": 119,
+  "y": 45,
+  "w": 26
+ },
+ "831": {
+  "name": "马谡",
+  "path": "game/assets/loading/history/record-159.webp",
+  "sha": "447a514c46a0d1227b6eaad9dfc992b508c7df6932b4b40096b983a9c750738d",
+  "x": 140,
+  "y": 48,
+  "w": 36
+ },
+ "874": {
+  "name": "文钦",
+  "path": "game/assets/loading/history/record-174.webp",
+  "sha": "fe1ee80acd971073837e38a878cea4a0a619ddd4a2a234bb6e04a3824d44d00b",
+  "x": 173,
+  "y": 55,
+  "w": 25
+ },
+ "891": {
+  "name": "法正",
+  "path": "game/assets/loading/history/record-056.webp",
+  "sha": "d8299a60e77a85e61618f2f2d9b61e12a98268dfce1af70f557c8de66935fa55",
+  "x": 201,
+  "y": 63,
+  "w": 46
+ },
+ "892": {
+  "name": "庞统",
+  "path": "game/assets/loading/history/record-050.webp",
+  "sha": "1308a02d376d796649422b8c66c89f54c7246dc1b5e12f69a952a4f9ab5ea730",
+  "x": 193,
+  "y": 61,
+  "w": 30
+ },
+ "903": {
+  "name": "步阐",
+  "path": "game/assets/loading/history/record-189.webp",
+  "sha": "145f54586fff808aa854b85300f9c49cfd560642476deb19e0f8e9e246aa9813",
+  "x": 117,
+  "y": 51,
+  "w": 31
+ },
+ "920": {
+  "name": "杨仪",
+  "path": "game/assets/loading/history/record-165.webp",
+  "sha": "8575aa9128a4e7e855188ba1ff9a1f1826a6e65616f19ce2c4c85a5159a467ed",
+  "x": 235,
+  "y": 53,
+  "w": 33
+ },
+ "924": {
+  "name": "羊祜",
+  "path": "game/assets/loading/history/record-190.webp",
+  "sha": "2d241a766c2694225c0e10809df937a071584b5657e225b71ead6cfa47828336",
+  "x": 141,
+  "y": 54,
+  "w": 42
+ },
+ "964": {
+  "name": "陆抗",
+  "path": "game/assets/loading/history/record-087.webp",
+  "sha": "503b5531f8aa28aec7f43fa08b4cd06d5c998cf379061ec0b7d6aca2b2a54abb",
+  "x": 238,
+  "y": 45,
+  "w": 31
+ },
+ "966": {
+  "name": "陆逊",
+  "path": "game/assets/loading/history/yiling.webp",
+  "sha": "a569fe506ef31c9fcfe32f4387fe7b33f1b0aa055cc061280e44a171ca282e44",
+  "x": 218,
+  "y": 41,
+  "w": 36
+ },
+ "1045": {
+  "name": "吕蒙",
+  "path": "game/assets/loading/history/white-robes.webp",
+  "sha": "5c84d5b1a399e135d621d1d4303e31a775f8b631834ccc19d7c691c036459110",
+  "x": 134,
+  "y": 59,
+  "w": 33
+ },
+ "1054": {
+  "name": "鲁肃",
+  "path": "game/assets/loading/history/record-136.webp",
+  "sha": "79e7e1b528b41d46df9208e71b9dfc69ecb1aa59b20dd6ce2abfb47a5e771b5c",
+  "x": 139,
+  "y": 63,
+  "w": 33
+ }
+}
