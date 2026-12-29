@@ -20,18 +20,15 @@ const base=process.argv[2]||pathToFileURL('build/art31/local/covers40/oil47/inde
    await page.evaluate(()=>window.ready);
    await page.evaluate(()=>Promise.all([...document.querySelectorAll('figure img')].map(i=>i.decode())));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-   await page.locator('#record-163 .detail a').last().click();
    const pic=page.locator('dialog img');
-   assert.equal(await pic.getAttribute('src'),'detail/record-163.webp');
-   await page.locator('#toggle').click();
-   assert.equal(await pic.getAttribute('src'),'prior/record-163.webp');
-   await page.keyboard.press('Escape');
-   await page.goto(base+'#record-179');
-   await page.locator('#record-179 .detail a').last().click();
-   assert.equal(await pic.getAttribute('src'),'detail/record-179.webp');
-   await page.locator('#toggle').click();
-   assert.equal(await pic.getAttribute('src'),'prior/record-179.webp');
-   await page.keyboard.press('Escape');
+   for(const id of ['record-163','record-062','record-179']){
+    await page.goto(base+'#'+id);
+    await page.locator('#'+id+' .detail a').last().click();
+    assert.equal(await pic.getAttribute('src'),'detail/'+id+'.webp');
+    await page.locator('#toggle').click();
+    assert.equal(await pic.getAttribute('src'),'prior/'+id+'.webp');
+    await page.keyboard.press('Escape');
+   }
    await page.goto(base+'#record-155');
    await page.locator('#record-155 .detail a').first().click();
    for(const file of ['first-fit.webp','detail/record-155.webp','prior/record-155.webp']){

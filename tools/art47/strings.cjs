@@ -7,6 +7,7 @@ const assert=require('node:assert/strict');
 const {rim}=require('../art40/regalia.cjs');
 const young=require('../art40/shaodi.cjs');
 const input=process.env.ART47_INPUT||'build/art47/input';
+const equalEnds=new Set(['record-062','record-163']);
 const profile={
   // drift (degrees towards image right), swing, light on front and rear
   'record-004':[ 1.6,1.3,.90,.82], 'record-062':[-1.8,1.2,.92,.76],
@@ -34,7 +35,7 @@ async function strings(id,b,side,log){
   const [w,h]=bowed?[1140,1060]:[1024,1024];
   const [p,q]=bowed?young.rim[key]:rim(b,side);
   const gap=2*(q[0]-p[0])/(bowed?12:11);
-  const length=(bowed?244:2*b.drop)*(rear&&id!=='record-163'?.75:1);
+  const length=(bowed?244:2*b.drop)*(rear&&!equalEnds.has(id) ? .75 : 1);
   const [drift,swing,frontLight,backLight]=profile[id];
   const light=rear?backLight:frontLight;
   const layers=[];

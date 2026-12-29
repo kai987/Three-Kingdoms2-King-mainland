@@ -4,8 +4,12 @@ const {boards}=require('../art40/regalia.cjs');
 const {rows,regent}=require('./pack.cjs');
 const dir='build/art31/local/covers40/oil47/';
 const docs='docs/verification/art47/';
-const old=f=>execFileSync('git',['show',(f.endsWith('/record-179.webp')?
- 'a45efb89615aa8cdc224f05463722a6244e1ed00':'5f8129bd652e9d2aaa1e04358acc4537785b1e2d')+':'+f],{maxBuffer:8<<20});
+const baseline={
+ 'record-179.webp':'a45efb89615aa8cdc224f05463722a6244e1ed00',
+ 'record-062.webp':'52dfd182fcc381ea82aa2503257e750f876f8f06'
+};
+const old=f=>execFileSync('git',['show',(baseline[f.split('/').pop()]||
+ '5f8129bd652e9d2aaa1e04358acc4537785b1e2d')+':'+f],{maxBuffer:8<<20});
 const src='game/assets/loading/history/';
 const sequence=['191-10','record-179','record-155','record-163',...rows.map(r=>r.id)];
 const ids=[...new Set(sequence)];
@@ -71,6 +75,7 @@ async function run(){
  await grid('fit',[dir+'first-fit.webp',dir+'detail/record-155.webp'],640,640,2);
  await grid('eyes',['prior','detail'].map(d=>dir+d+'/191-10.webp'),480,480,2);
  await grid('didao',['prior','detail'].map(d=>dir+d+'/record-179.webp'),500,500,2);
+ await grid('caopi',['prior','detail'].map(d=>dir+d+'/record-062.webp'),540,540,2);
  await grid('series',['record-011','191-10','record-012','record-178','record-179','record-180',
   'record-154','record-155','record-156','record-162','record-163','record-164'].map(id=>src+id+'.webp'),440,248,3);
  console.log(dir,ids.length,'covers');

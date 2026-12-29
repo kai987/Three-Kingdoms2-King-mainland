@@ -80,7 +80,9 @@ for(const row of crowns){
   }
   lengths.push(+list[0][7]);
  }
- assert.equal(lengths[1],lengths[0]*(id==='record-163'?1:.75),id);
+ if(id==='record-062')assert.deepEqual(lengths,[320,320],id);
+ else if(id==='record-163')assert.deepEqual(lengths,[282,282],id);
+ else assert.equal(lengths[1],lengths[0]*.75,id);
 }
 // Ganlu has two opposed sweeps, not the static vertical court curtains.
 // The rear three attachment points are hidden by the emperor's hair.

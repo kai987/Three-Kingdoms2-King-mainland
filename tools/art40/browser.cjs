@@ -208,7 +208,7 @@ async function run(){
         checkBoard(id,frame);
         report.push([scene,width,height,...frame].join(','));
         assert(l<=box[0] && t<=box[1] && r>=box[2] && b>=box[3],scene+' '+width+' '+frame);
-        if((width===390||width===1440)&&(!current||['arc_regent','arc_jdidao','arc_wu'].includes(suffix)))
+        if((width===390||width===1440)&&(!current||['arc_regent','arc_jdidao','arc_wei','arc_wu'].includes(suffix)))
           await page.locator('.event-panorama').screenshot({path:out+suffix.replace(/^arc_/,'')+'-'+width+'.jpg',quality:93});
       }
       await page.locator('.event-facts').evaluate(p=>{
