@@ -311,10 +311,10 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
             if age < MIN_AGE[woman]:
                 continue
             limit = 0 if woman else _capacity(state, key, leaders, officials)
-            if key in wives and ((ai_owners is None and city.owner != state.player) or used[key] >= limit):
+            if key in wives and used[key] >= limit:
                 continue
             eligible_house = (ai_owners is None and key in dynasty and age >= AGE
-                              and key not in wives and not used[key])
+                              and (key in leaders or (key not in wives and not used[key])))
             if ai_owners is None and city.owner != state.player and not eligible_house:
                 continue
             person = eligible(key, city, age, woman, wife=key in wives, used=used[key], limit=limit)
@@ -649,25 +649,32 @@ def order(game, state, home, data):
     away = game._march_ids(state)
     choices = {p['key']:p for p in _candidates(game,state,away=away,local='offer' not in data)}
     a = choices.get(data['first'])
-    check(a and not a.get('pool_only') and a['owner'] == home.owner and a['city'] == home.id and a['wife'] == secondary)
-    if secondary:
-        check(not a['female'] and a['used'] < a['limit'])
+    check(a and not a.get('pool_only') and a['owner'] == home.owner and a['city'] == home.id)
     b = choices.get(data['second'])
-    check(data['second'] is None or (b and not b['wife'] and _compatible(a,b)))
+    check(data['second'] is None or (b and _compatible(a,b)))
     foreign = b is not None and a['owner'] != b['owner']
     check(('offer' in data) == foreign)
     if foreign:
-        check(not secondary and a.get('dynasty') and home.gold >= COSTS['treaty'])
+        check(a.get('dynasty') and home.gold >= COSTS['treaty'])
+        # Either side can be the reigning husband. Never turn a primary offer
+        # into a secondary marriage when his household has changed.
+        husband = b if a['female'] else a
+        check(secondary == husband['wife'])
+        if secondary:
+            check(husband.get('ruler') and husband['used'] < husband['limit'])
         terms = treaty.quote(game, state, choices.values(), away, COSTS['treaty'])
         result = treaty.negotiate(state, a, b, terms, data['offer'])
         command_books.spend(state, home, 'strategy')
         home.gold -= COSTS['treaty']
         # Children reside with the receiving court. Keep both original signatories.
         pair = (b, a) if data['offer']['direction'] == 'send' else (a, b)
-        _couple(game, state, *pair, 'internal' if b.get('recruit') else 'treaty')
+        _couple(game, state, *pair, 'internal' if b.get('recruit') else 'treaty', secondary)
         state.extension[FIELD]['couples'][-1]['agreement'] = data['offer']['direction']
         treaty.settle(game, state, a, b, data['offer'], result)
         return
+    check(a['wife'] == secondary and (not b or not b['wife']))
+    if secondary:
+        check(not a['female'] and a['used'] < a['limit'])
     _marry(game, state, home, a, b, secondary)
 
 
@@ -883,7 +890,11 @@ def view(game, state):
     registry = _household_index(state)
     expecting = {r['parents'][1] for r in pool['couples'] if 'due' in r}
     homes, locations, _ = registry
+    previous, births = {}, Counter()
     for index,row in enumerate(pool['couples']):
+        mother = row['parents'][1]
+        if 'ended' in row or not _alive(state, row['parents'][0]):
+            previous[mother] = 'divorced' if 'ended' in row else 'widowed'
         residence = _residence(state,row,homes)
         if (state.player not in (row['owner'],row.get('partner'),residence.owner if residence else None)
                 and not any(locations.get(k) and locations[k].owner == state.player for k in row['parents'])):
@@ -907,6 +918,7 @@ def view(game, state):
         families.append(entry)
         visible[index] = entry
     for key,child in pool['children'].items():
+        births[pool['couples'][child['pair']]['parents'][1]] += 1
         if child['pair'] not in visible:
             continue
         person = _child_record(game,state,key)
@@ -922,6 +934,9 @@ def view(game, state):
         social['marriage_bond'] = MARRIAGE_BOND
         social['social']=officer_bonds.view(game,state,locations,away)
     candidates = list(_candidates(game, state, homes=homes, away=away, locations=locations))
+    for p in candidates:
+        if p['key'] in previous:
+            p.update(previous=previous[p['key']], children=births[p['key']])
     return dict(**social, candidates=candidates, families=families, members=members,
                 negotiation=treaty.quote(game, state, candidates, away, COSTS['treaty']),
                 rate=female_rate(state), rates=list(RATES), interval=INTERVAL, last_birth=LAST_BIRTH,
@@ -965,7 +980,7 @@ def validate(game, state):
               and all(k in art.REGIONS and staff._int(v,1,1024) for k,v in row['origin'].items())
               and sum(row['origin'].values())==1024)
         if 'agreement' in row:
-            valid(row.get('secondary') is False and (
+            valid('secondary' in row and (
                 (row['kind'] == 'internal' and row['agreement'] == 'recruit') or
                 (row['kind'] == 'treaty' and 'partner' in row and row['agreement'] in ('receive','send','alliance'))))
         if 'partner' in row:

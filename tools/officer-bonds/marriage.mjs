@@ -4,7 +4,8 @@ import {waitIdle,waitForEnabled} from '../../tests/browser_readiness.mjs';
 import assert from 'node:assert/strict';
 
 const browser=await chromium.launch({channel:'chromium',headless:true});
-async function check(touch,prisoner=false,debut=false){
+async function check(touch,save='',debut=false){
+ const prisoner=save==='captive';
  const page=await browser.newPage({hasTouch:touch,isMobile:touch,viewport:touch?{width:932,height:430}:{width:1280,height:860}});
  const el=s=>page.locator(s),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
@@ -14,10 +15,10 @@ async function check(touch,prisoner=false,debut=false){
   await page.goto(process.argv[2]||'http://127.0.0.1:18372/',{waitUntil:'domcontentloaded'});
   await waitForEnabled(page,'#begin',180000);
   await el('#game-loading-start').click();
-  if(prisoner){
+  if(save){
    await page.keyboard.press('Escape');
    await el('#load').click();
-   await el('#save-file').setInputFiles('build/marriage-affinity/captive.json');
+   await el('#save-file').setInputFiles('build/marriage-affinity/'+save+'.json');
    await el('#save-file').waitFor({state:'hidden',timeout:50000});
   }else{
    await el('#scenario').selectOption(debut?'mainland207-09':'mainland208-10');
@@ -39,13 +40,34 @@ async function check(touch,prisoner=false,debut=false){
    await waitIdle(page);
   }
   await settle();
-  await el('#city-jump').selectOption(prisoner||debut?'wei':'jiangxia',{force:true});
+  await el('#city-jump').selectOption(prisoner||debut?'wei':save==='widow'?'wujun':'jiangxia',{force:true});
   if(!await el('#strategy-open').isVisible())await el('#inspector-toggle').click();
   await el('#strategy-open').click();
   await el('#strategy [data-tab=family]').click();
   if(touch)await el('#dialog-language').selectOption('ja');
   const field=n=>el('#strategy [name='+n+']');
   const status=el('[data-score]'),marry=el('[data-order=marry]');
+  if(save==='ruler'||save==='widow'){
+   const widow=save==='widow';
+   if(!widow)await field('union').selectOption('secondary');
+   await field('method').selectOption('treaty');
+   await field('first').selectOption(widow?'564':'951');
+   if(widow)await expect(field('first').locator('option:checked')).toContainText(/喪偶.*子女 [1-9]/);
+   await field('second').selectOption(widow?'951':'564');
+   await field('offer-direction').selectOption(widow?'send':'alliance');
+   await field('offer-gold').fill(widow?'100':'240');
+   await expect(marry).toBeEnabled();
+   await marry.click();
+   await expect(el('#order-confirm-message')).toContainText(widow?/對方君主側室.*1\/8.*正妻名分不變/:/我方君主納妾.*1\/8.*正妻名分不變/);
+   await el('#order-confirm-accept').click();
+   await settle();
+   const families=el('[data-family] summary');
+   await expect(families.first()).toContainText(widow?/喪偶.*子女 [1-9]/:/正妻/);
+   await expect(families.last()).toContainText(/側室/);
+   assert.deepEqual(errors,[]);
+   console.log(widow?'Wu widow with child, send to married foreign ruler, previous family retained':'Shu ruler, secondary alliance, 1/8 confirmed, primary retained');
+   return;
+  }
   if(debut){
    await field('method').selectOption('treaty');
    await field('first').selectOption('508');
@@ -133,4 +155,11 @@ async function check(touch,prisoner=false,debut=false){
   throw e;
  }finally{await page.close()}
 }
-try{await check(false);await check(true);await check(false,true);await check(false,false,true)}finally{await browser.close()}
+try{
+ await check(false,'ruler');
+ await check(false,'widow');
+ await check(false);
+ await check(true);
+ await check(false,'captive');
+ await check(false,'',true);
+}finally{await browser.close()}

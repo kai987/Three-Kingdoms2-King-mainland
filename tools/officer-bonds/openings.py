@@ -27,7 +27,9 @@ def inspect(path, seed):
             assert p.get('dynasty') and p['owner'] in terms['realms'], p
         if not p.get('dynasty'):
             continue
-        assert p['age'] >= (13 if p['female'] else 15) and not p['wife'] and not p['used'], p
+        assert p['age'] >= (13 if p['female'] else 15), p
+        if p['wife'] or p['used']:
+            assert p['ruler'] and not p['female'] and (not p['wife'] or p['used'] < p['limit']), p
         assert p['city'] in terms['cities'], p
         serving = p['key'] in game.state.cities[p['city']].roster.officer_ids
         assert serving != bool(p.get('uncommissioned')), p

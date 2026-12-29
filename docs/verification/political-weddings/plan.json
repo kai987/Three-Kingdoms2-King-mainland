@@ -1,0 +1,13 @@
+{
+  "control": "ef4074335057015de8f5ba9f7a7f82d67985d3bf",
+  "branch": "codex/marriage-affinity",
+  "seed": 2026,
+  "scenario": "208-10",
+  "minimum_score": 1,
+  "active_primary_per_husband": 1,
+  "active_marriage_per_woman": 1,
+  "active_treaty_per_pair": 1,
+  "failed_bid_changes": 0,
+  "kinship_scans_per_view": 1,
+  "original_child_links_lost": 0
+}

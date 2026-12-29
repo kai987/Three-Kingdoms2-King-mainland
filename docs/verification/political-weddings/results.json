@@ -1,0 +1,65 @@
+{
+  "python_runs": {
+    "family": {
+      "passed": 107,
+      "seconds": 161.27,
+      "additional_unique": 107
+    },
+    "transfer": {
+      "passed": 89,
+      "seconds": 117.632,
+      "additional_unique": 89
+    },
+    "final-focus": {
+      "passed": 5,
+      "seconds": 9.982,
+      "additional_unique": 0
+    }
+  },
+  "python_unique": 196,
+  "node": [
+    "library_status",
+    "strategy",
+    "order_confirm",
+    "civil_staff",
+    "equipment",
+    "events",
+    "preview_factions"
+  ],
+  "browser": [
+    "Shu ruler, secondary alliance, 1/8 confirmed, primary retained",
+    "Wu widow with child, send to married foreign ruler, previous family retained",
+    "desktop zh 208-10 Shu, initial -42, gold + grain + sword, 0 blocked, +1 accepted, cancel/retry and family record passed",
+    "touch ja, 208-10 Shu, -11 + 240 gold, +1 alliance, 36 turns, no annexation option",
+    "desktop zh, 208-10 Wei, imported custody, personal settlement, no cession, one officer recruited",
+    "desktop zh, 207-09 Wei, age 13, diplomatic marriage and relocation without appointment"
+  ],
+  "web": {
+    "files": 6199,
+    "bytes": 2142703561,
+    "commit": "ef4074335057015de8f5ba9f7a7f82d67985d3bf",
+    "content_sha256": "4d65fe5dfae15b02230cfb4af094c1c2366317e908ea2ab68767a63cafa3bcb1"
+  },
+  "compared_to_women_debut": {
+    "openings.jsonl": {
+      "equal_rows": 29,
+      "sha256": "ae694090227a6bf31ca83230ac074e48e633907e8272bc4b0134b19c83e51740"
+    },
+    "extended.jsonl": {
+      "equal_rows": 31,
+      "sha256": "e0e5a2d054310e59a516235a20b72b6693756acb96dbee1d3aee3e726e16ba8c"
+    },
+    "legacy.jsonl": {
+      "equal_rows": 5,
+      "sha256": "dfeaafeaf41d75181eeead3b86c93b3ecf270ef24867d327c4a9087ef694174e"
+    },
+    "pairs.jsonl": {
+      "equal_rows": 29,
+      "sha256": "bd034ea302fb832ff00f534de5cb57a03abda398179f275080c658a6e493533f"
+    }
+  },
+  "initial_test_setup_errors": [
+    "missing governor synchronization after officer retirement",
+    "ineligible relative used while filling secondary places"
+  ]
+}

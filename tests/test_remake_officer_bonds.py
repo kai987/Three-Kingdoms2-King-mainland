@@ -145,6 +145,121 @@ class Bonds(TestCase):
         self.assertEqual(self.state.cities['xihe'].owner,'wu')
         self.reload()
 
+    def test_political_ruler_keeps_primary_and_only_occupies_one_secondary_place(self):
+        self.start()
+        self.order('marry', first=951, second=162)
+        original = deepcopy(self.pool['couples'][0])
+        offer = self.proposal('alliance', gold=240)
+        self.reject(action='marry', first=951, second=564, offer=offer)
+        self.reject(action='marry', first=951, second=564, secondary=True,
+                    offer=self.proposal('alliance', gold=220))
+        self.assertEqual(self.pool['couples'][0], original)
+        before = command_books.remaining(self.state, 'shu')
+        self.order('marry', first=951, second=564, secondary=True, offer=offer)
+        self.assertEqual(command_books.remaining(self.state, 'shu'), before - 1)
+        self.assertEqual(self.pool['couples'][0], original)
+        row = self.pool['couples'][1]
+        self.assertTrue(row['secondary'])
+        self.assertEqual(row['parents'], [951,564])
+        self.assertEqual(self.state.officers[564].faction_id, 'wu')
+        self.assertFalse(any(p['owner'] == 'wu' for p in h._candidates(self.g, self.state)))
+        self.reload()
+        self.order('family_change', pair=1, op='break_treaty')
+        self.assertTrue(h._active(self.state, self.pool['couples'][0]))
+        candidates = {p['key']: p for p in h._candidates(self.g, self.state)}
+        self.assertEqual(candidates[951]['used'], 0)
+        self.assertIn(564, candidates)
+        self.reload()
+
+    def political_mother(self, widowed=False):
+        from remake import dated_events
+        self.start('wu')
+        self.city = 'wujun'
+        self.order('marry', first=564, second=901)
+        row = self.pool['couples'][0]
+        row['start'] -= 9
+        row['due'] = self.pool['month']
+        self.pool['month'] -= 1
+        h.settle(self.g, self.state)
+        self.assertNotIn(564, {p['key'] for p in h._candidates(self.g, self.state)})
+        if widowed:
+            dated_events.retire_resident(self.g, self.state, self.state.officers[901], self.state.cities[self.city])
+            treasures.synchronize(self.g, self.state)
+            domestic.synchronize(self.g, self.state)
+        else:
+            self.order('family_change', pair=0, op='separate')
+        self.reload()
+
+    def test_political_mother_can_remarry_after_separation_or_widowhood_without_moving_children(self):
+        for widowed in (False, True):
+            with self.subTest(widowed=widowed):
+                self.political_mother(widowed)
+                children = deepcopy(self.pool['children'])
+                self.assertTrue(children)
+                with patch.object(succession, 'family_index', wraps=succession.family_index) as scan:
+                    view = h.view(self.g, self.state)
+                    self.assertEqual(scan.call_count, 1)
+                mother = next(p for p in view['candidates'] if p['key'] == 564)
+                self.assertTrue(mother['dynasty'])
+                self.assertEqual(mother['children'], len(children))
+                self.assertEqual(mother['previous'], 'widowed' if widowed else 'divorced')
+                self.order('marry', first=564, second=951, offer=self.proposal('send', gold=100))
+                self.assertEqual(self.state.officers[564].faction_id, 'shu')
+                self.assertEqual(self.pool['children'], children)
+                self.assertEqual(self.pool['couples'][0]['parents'], [901,564])
+                self.assertEqual(self.pool['couples'][1]['parents'], [951,564])
+                self.assertEqual(h._residence(self.state, self.pool['couples'][0], h._homes(self.state)).owner, 'wu')
+                self.reload()
+
+    def test_political_foreign_ruler_can_receive_a_secondary_without_changing_primary(self):
+        self.start('wu')
+        self.city = 'wujun'
+        city = self.state.cities['jiangxia']
+        people = [h._candidate(self.g, self.state, key, city, h._age(self.g, self.state, key), female)
+                  for key, female in ((951, False),(162, True))]
+        h._couple(self.g, self.state, *people, 'internal')
+        self.reload()
+        offer = self.proposal('send', gold=100)
+        self.reject(action='marry', first=564, second=951, offer=offer)
+        self.reject(action='marry', first=564, second=951, secondary=True, offer=self.proposal(gold=900))
+        self.order('marry', first=564, second=951, secondary=True, offer=offer)
+        self.assertEqual(self.state.officers[564].faction_id, 'shu')
+        self.assertEqual([row['secondary'] for row in self.pool['couples']], [False, True])
+        self.reload()
+
+    def test_political_recruitment_uses_a_secondary_place_and_can_be_promoted(self):
+        self.start('wei')
+        self.order('marry', first=520, second=317)
+        self.capture(564)
+        self.capture(554)
+        self.order('marry', first=520, second=564, secondary=True,
+                   offer=self.proposal('recruit', gold=1000))
+        self.assertIn('554', self.state.extension['diplomacy']['prisoners'])
+        self.assertNotIn('564', self.state.extension['diplomacy']['prisoners'])
+        self.reject(action='family_change', pair=1, op='promote')
+        self.order('family_change', pair=0, op='separate')
+        self.order('family_change', pair=1, op='promote')
+        self.assertFalse(self.pool['couples'][1]['secondary'])
+        self.assertEqual(self.pool['couples'][1]['agreement'], 'recruit')
+        self.reload()
+
+    def test_political_secondary_requires_a_ruler_with_room(self):
+        self.start('wei')
+        self.order('marry', first=520, second=317)
+        self.city = 'jiujiang'
+        self.order('marry', first=525, second=321)
+        self.reject(action='marry', first=525, second=564, secondary=True,
+                    offer=self.proposal('alliance', gold=600))
+        self.city = 'wei'
+        people = {p['key']: p for p in h._candidates(self.g, self.state, local=True)}
+        for _ in range(8):
+            match = h._seek(self.g, self.state, self.state.cities[self.city], people[520])
+            h._couple(self.g, self.state, people[520], match, 'seek', True)
+        self.reload()
+        self.assertNotIn(520, {p['key'] for p in h._candidates(self.g, self.state)})
+        self.reject(action='marry', first=520, second=564, secondary=True,
+                    offer=self.proposal('alliance', gold=600))
+
     def test_two_unmarried_rulers_can_ally_without_annexation(self):
         self.start('wei')
         self.state.extension['leaders']['wu'] = 564

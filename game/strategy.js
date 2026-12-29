@@ -525,6 +525,13 @@
   recruit:['通過聯姻收編降將','婚姻で降将を迎える']
  };
  const signed=n=>n>0?'+'+n:String(n);
+ function politicalRank(t,a,b){
+  const ruler=a.wife?a:b.wife?b:null;
+  if(!ruler)return t('正妻','正妻');
+  const place=ruler.used+1+'/'+ruler.limit;
+  return (a.wife?t('我方君主納妾','自勢力の君主が側室を迎える'):t('成為對方君主側室','相手の君主の側室になる'))+
+   ' · '+place+t('，正妻名分不變','、正妻はそのまま');
+ }
  function marriageTerms(q,b){
   return b.recruit?{diplomacy:0,owned:b.owned}:q.realms[b.owner];
  }
@@ -549,7 +556,7 @@
   const {score,item}=marriageScore(book,a,b,offer);
   const place=k=>cityName?.(k)??k;
   const cost=b.recruit?t('安置耗用','受入費用'):t('另贈','贈与');
-  return ' · '+[t(...treatyModes[offer.direction]),t('評分 ','評価 ')+signed(score),
+  return ' · '+[t(...treatyModes[offer.direction]),politicalRank(t,a,b),t('評分 ','評価 ')+signed(score),
    cost+' '+offer.gold+' 金 / '+offer.grain+t(' 糧',' 兵糧'),
    item&&(translate?.(item.name,locale)??item.name)+' · '+t(item.label,item.ja),
    offer.city&&t('割讓','割譲 ')+place(offer.city)+t('及存糧、府庫與預備兵','と備蓄・金・予備兵'),
@@ -581,7 +588,7 @@
    return;
   }
   const none=['',t('無','なし')];
-  panel.innerHTML=field(t('聯姻方向','婚姻の方向'),select('offer-direction',directions.map(k=>[k,t(...treatyModes[k])])))+
+  panel.innerHTML='<strong>'+politicalRank(t,a,b)+'</strong>'+field(t('聯姻方向','婚姻の方向'),select('offer-direction',directions.map(k=>[k,t(...treatyModes[k])])))+
    '<div data-terms></div><output data-score aria-live="polite"></output>';
   const fields=panel.querySelector('[data-terms]'),status=panel.querySelector('[data-score]');
   function update(){
@@ -621,7 +628,7 @@
   rebuild();
  }
  function partnerChoices(ctx,person,kind){
-  return ctx.catalog.council.families.candidates.filter(p=>!p.wife&&p.female!==person.female&&
+  return ctx.catalog.council.families.candidates.filter(p=>(!p.wife||(kind==='treaty'&&p.ruler&&p.used<p.limit))&&p.female!==person.female&&
    (p.owner===ctx.game.player)===(kind==='internal')&&p.surname!==person.surname&&
    (kind==='internal'||(person.dynasty&&(kind==='recruit'?p.recruit:p.dynasty)))&&
    !person.kin.includes(p.identity)&&!p.kin.includes(person.identity)&&!p.parents.some(k=>person.parents.includes(k)))
@@ -630,6 +637,8 @@
  function describePerson(ctx,p){
   return (root.GameI18n?.t?.(p.name)??p.name)+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
    (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city)+
+   (p.previous==='widowed'?ctx.t(' · 喪偶',' · 死別'):p.previous==='divorced'?ctx.t(' · 已離異',' · 離縁済み'):'')+
+   (p.children?ctx.t(' · 子女 ',' · 子 ')+p.children:'')+
    (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):(p.uncommissioned||p.profile)?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.recruit==='prisoner'?ctx.t(' · 我方俘虜',' · 捕虜'):p.recruit?ctx.t(' · 亡國在野',' · 滅亡勢力の在野武将'):'')+(p.ruler?' · 君主':'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
  }
  function civicFamily(ctx){
@@ -702,13 +711,16 @@
     host.querySelector('[data-negotiation]').hidden=true;
     submit.disabled=!b&&method.value!=='seek';
     if(['treaty','recruit'].includes(method.value)){
-     hint.textContent=method.value==='recruit'?t('由本家適婚的未婚成員，與我方俘虜或亡國在野的未婚降將成婚。降將須滿 15 歲，每次一人。','婚姻可能な未婚の一族と、捕虜または滅亡勢力の在野武将のうち15歳以上の未婚者一人が縁組します。'):
-      t('雙方限適婚的未婚君主及家族成員。未入仕者可隨家遷居，滿 15 歲方可入仕。交戰中、已有聯姻的勢力不可再談。總分須大於 0。','双方とも婚姻可能な未婚君主か一族が対象です。未仕官の移住者は15歳から仕官できます。交戦中や婚姻中の勢力は対象外です。評価が正なら成立します。');
-     if(b)negotiationPanel(ctx,host,a,b);
+     hint.textContent=method.value==='recruit'?t('本家與我方俘虜或亡國在野的單身降將成婚。降將須滿 15 歲，每次一人。','一族と、捕虜または滅亡勢力の在野武将のうち15歳以上で現在独身の一人が縁組します。'):
+      t('限君主及宗室。離異、喪偶或已有子女均可再婚。已有正妻的君主可按名額納妾。未入仕者滿 15 歲方可入仕。交戰中或已有聯姻的勢力不可再談。','君主と一族が対象。離縁・死別後は子がいても再婚できます。正妻がいる君主は上限まで側室を迎えられます。仕官は15歳から。交戦中・縁組中の勢力は対象外です。');
+     if(b){
+      submit.textContent=a.wife||b.wife?t('確認側室聯姻 · 命令書 1','側室の縁組を決定・命令書 1'):t('確認聯姻 · 命令書 1','縁組を決定・命令書 1');
+      negotiationPanel(ctx,host,a,b);
+     }
      else{
       const towns=[...new Set(book.candidates.filter(p=>p.dynasty&&p.owner===game.player&&p.city!==ctx.id).map(p=>ctx.city(p.city)))];
       hint.textContent+=t(' 本城暫無合適組合。',' この都市には対象の組み合わせがありません。');
-      if(towns.length)hint.textContent+=t(' 其他有未婚家族成員的城池有',' 他の未婚の一族の所在都市は ')+towns.join('、')+'。';
+      if(towns.length)hint.textContent+=t(' 其他可選宗室所在城池有',' 他の一族の所在都市は ')+towns.join('、')+'。';
      }
     }else if(b&&book.social){
      const n=50+(a.bonds?.[b.key]??0),gap=book.marriage_bond-n;
@@ -734,15 +746,16 @@
    }
    function people(){
     const previous=first.value,foreign=['treaty','recruit'].includes(method.value);
-    const list=ownMatches(ctx).filter(p=>p.wife===(union.value==='secondary')&&(!foreign||p.dynasty));
+    const own=ownMatches(ctx);
+    const list=own.filter(p=>p.wife===(union.value==='secondary')&&(!foreign||p.dynasty));
     first.innerHTML=options(list.map(p=>[p.key,describePerson(ctx,p)]));
     if(list.some(p=>String(p.key)===previous))first.value=previous;
     refresh();
    }
    union.onchange=()=>{
-    const secondary=union.value==='secondary';
-    for(const k of ['treaty','recruit'])method.querySelector('[value='+k+']').disabled=secondary;
-    if(secondary&&['treaty','recruit'].includes(method.value))method.value='internal';
+    const unavailable=union.value==='secondary'&&!ownMatches(ctx).some(p=>p.wife&&p.ruler&&p.dynasty);
+    for(const k of ['treaty','recruit'])method.querySelector('[value='+k+']').disabled=unavailable;
+    if(unavailable&&['treaty','recruit'].includes(method.value))method.value='internal';
     people();
    };
    first.onchange=refresh;method.onchange=people;second.onchange=preview;union.onchange();
@@ -759,7 +772,7 @@
    const find=field=>ctx.catalog.council.families.candidates.find(p=>String(p.key)===input(host,field));
    const a=find('first'),b=input(host,'method')==='seek'?null:find('second');
    if(!a||b===undefined)return;
-   return {action:'marry',first:a.key,second:b?.key??null,...(a.wife?{secondary:true}:{}),
+   return {action:'marry',first:a.key,second:b?.key??null,...(a.wife||b?.wife?{secondary:true}:{}),
     ...(['treaty','recruit'].includes(input(host,'method'))?{offer:readOffer(host)}:{})};
   }
  };
