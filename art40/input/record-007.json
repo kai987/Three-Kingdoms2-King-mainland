@@ -1,0 +1,15 @@
+{
+  "name": "record-007",
+  "model": "OpenAI built-in image_gen",
+  "paths": [
+    "build/art44/ref/007.png",
+    "build/art43/ref/record-183.png"
+  ],
+  "referenceHashes": [
+    "54488f6cb99d87c1facbdbcc32706148246902980d667eddcd6ef3e8c31fdc93",
+    "0bdfb56900a1a257e51b17cbbc2291477e32518c4e0b14de989ae657e70dadbf"
+  ],
+  "prompt": "Repair a tiny area of the FIRST image only. Return the exact same tightly cropped painting detail in the same 570 to 530 aspect ratio, pixel-aligned. Erase all pale beads and dangling strings from the young Chinese emperor's headdress, front and back. Inpaint the exposed hair, upper forehead, and plain warm gray palace wall where the strings were. Keep the red flat top plate with its existing gilt rim, very particular angle and exact dimensions. Keep the full flared black lacquer cylindrical crown body with black panels, narrow vertical gold filigree plaque on the LEFT side, gold ornamental lower rim, including the original gold tracery and pattern from the first image in contact with the underside of the plate. No pearls, strings or tassels in this layer. The strands will be added afterward in a separate layer. Keep all three people, faces, positions, hair, the boy's age, lowered eyes, costume and lighting exactly as in the first image. Do not sharpen, keep original light and soft shadows. Secondary image is a brushwork reference for matching a subtle historic oil painting only. Do not draw anything else. No typography, lettering or borders.",
+  "baseline": "3adc6678d4a2e117f28bdc349791584d1734e710",
+  "sha256": "803103567eb4c0705c2c3782aa09b1f6cc4d7666aaf39625526a0ee5ad1beac8"
+}
