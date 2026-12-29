@@ -1,0 +1,22 @@
+{
+  "id": "royal-12",
+  "tool": "ImageGen",
+  "prompt": "Finish the same square oil painting shown in ONE, precisely preserving that particular person's face, expression, age, hair, costume, the exact scale, composition, landscape, and the light through the clouds. There is a missing white bead string at the viewer's FAR RIGHT end of the bead fringe. Paint ONE MORE strand into the empty slot at the rightmost tip of the front edge at x=68.6% of the picture, immediately to the right of the last existing pearl thread. That right corner should have one more thread dangling from the gilded tip. Eleven existing strings MUST remain in place. Total TWELVE parallel strands across the front edge as in image THREE (only for the count and attachment points, do not take anything else from three). Soft shadow on forehead, golden and dimmed white jade beads (12 per strand), all painted fluently in believable historical oil brushwork like image TWO. Keep the back strands three quarters as long as the front ones, partly behind hair. No other changes, no writing.",
+  "refs": [
+    {
+      "path": "art52/input/royal-12j.png",
+      "sha": "90af03a7c848392658c5678dcef0335dd961ed8064bafa393ff94ca1818fc704"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    },
+    {
+      "path": "art52/input/royal-1177j.png",
+      "sha": "c3e53010775edba0f32ad0e28c909fe1529f938ebdec5ac1736e62c6ba0bfbb2"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "040a56f93a4217cb518e9a4be99fd8b333bf17b417a007334d0740ea794ff654"
+}

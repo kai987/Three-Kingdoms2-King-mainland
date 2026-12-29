@@ -1,0 +1,22 @@
+{
+  "id": "royal-1264",
+  "tool": "ImageGen",
+  "prompt": "Return ONE full square historical portrait oil painting. Preserve reference ONE as precisely as possible in every detail, including this exact individual's age, eyes, facial structure, mood, clothes, colors, scale, pose, gaze, lighting and background. Image TWO is paint handling only. Image THREE is a model ONLY FOR THE COUNT AND SPACING of the emperor's strands. Keep ONE's exact identity. Paint the strings of the crown shown in ONE again with just the arrangement in THREE. The foreground curtain of strands on the viewer's LEFT above the forehead in ONE has eleven strands: add ONE, fitting the whole front edge with twelve evenly spaced fine silk threads. Copy the exact number from THREE. Exactly TWELVE parallel individual bead strands in the front row, six and six with a natural slight gap in the middle. 12 small deep red coral beads in each thread, color must be deep red coral as in ONE regardless of reference. From the rear short edge the beads are only three quarters the drop, mostly occluded. Leave the long edges bare. The board follows the direction and perspective of ONE. Fully render in one painterly hand, weighted and seated in hair, visibly brushed and restrained highlights. The strands are lit by the same light, shadow the forehead softly, and flicker against the dark. Maintain the same room above the head. No typography.",
+  "refs": [
+    {
+      "path": "art52/input/royal-1264g.png",
+      "sha": "828e15bcdfbd06377f01a8ba8919584a08487fa68ce18ef565e2f7ce6683e095"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    },
+    {
+      "path": "art52/input/royal-1250g.png",
+      "sha": "4478f34b3bacd902e8a1750ad0bfba354786b2552ab8ca9be99a4d8049f61659"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "088bfc62e3eb5f529a3233c509ca1ede2f22019f4adbb3d236959eeaf9f77c7a"
+}

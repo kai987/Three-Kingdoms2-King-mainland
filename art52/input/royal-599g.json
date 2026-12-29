@@ -1,0 +1,22 @@
+{
+  "id": "royal-599",
+  "tool": "ImageGen",
+  "prompt": "Image 1, this very same emperor in his same gilded ceremonial robe, same hair, angle, face, age, pose, expression, and landscape. Give a fully finished square oil painting in the precisely naturalistic style and technique of 2. Image 3 is a count reference only! Keep the precise oblique head angle and all four corners of the slim board in ONE, no frontalizing, do not change camera angle. Clamp it firmly to the heavy silk cap over the hair. Make exactly one correction to image 1: COUNT the threads, the front curtain is too sparse, it needs MORE thin, distinct, closely spaced vertical threads, TWELVE, just as in image 3. The curtain of beads at the FRONT of the crown, visible on the LEFT half, should hang from the slanting short edge in front of his forehead. Count out 12 separate attachment points placed at these horizontal percentages of the square canvas: 21.4, 24.0, 26.7, 29.4, 32.0, 34.7, 37.3, 40.0, 42.7, 45.3, 48.0, 50.6 percent. One thread per fastening with 12 tiny delicate deep garnet red coral beads, darker in shadow. Aim to see twelve separate drops at the bottom. Keep the original bead diameter small, the spaces between strands much narrower than in 1. Rear threads, also twelve but only 75% of the length of the front, stay hidden behind head as depth dictates. No side strings. Emphasize gentle cast shadows on brow and hair, warm reflected light mixed in the brushwork, lost edges in shade, naturally unified oil painting, no stiff patterns. Preserve 8% air above crown. No text, numerals or diagrams.",
+  "refs": [
+    {
+      "path": "art52/input/royal-599.png",
+      "sha": "da4a308c6dac84e9d096b439cbef34bbdb98f021fe0ba134db5b90dffb18523a"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    },
+    {
+      "path": "art52/input/royal-1258d.png",
+      "sha": "67f22bd31f1bb4fa4b760dfc28ec22bbefee7ca64d4ec2156dba97e0c4bde007"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "1c1e62fc391211ebbfe56f1e78c19773c9879182ba80f3a765df82c3759516da"
+}

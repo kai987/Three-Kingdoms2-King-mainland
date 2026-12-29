@@ -1,0 +1,18 @@
+{
+  "id": "royal-1247",
+  "tool": "ImageGen",
+  "prompt": "You are a master realistic historical oil painter. Image ONE is the exact work to repaint, image TWO (Zhuge Ke at Xincheng) is STYLE REFERENCE ONLY for touch, realism, pigment, lost-and-found edges, atmosphere, natural modeled light. Repaint the whole of image ONE in a single coherent sitting, giving the face, hair, ceremonial emperor's headdress, robes, beads and background the same detailed brushwork and the same physical light. The critical problem is that the crown and beads look pasted on. Stop that entirely: actually paint through those edges. Depict the crown firmly nestled in compressed strands of hair, a modeled black silk crown support with antique gold embroidery and warm contact shadow bonded to lacquer, shadow from its overhang, tiny reflected warm light on the hair and soft shadows of the jade on the forehead or support. Muted painted antique gilt reveals a few broken highlights. Thin lacquered upper board, dark oxblood silk underside with subdued dark malachite trim. Let some beads turn into half-shadow, group the lights, softly lose far edges into air. Fine irregular tiny oblate beads, threaded silk visible, small natural sways, absolutely NO identical glowing dots, pasted graphic grid, thick outlines, vector or 3D-render look. CORRECT the proportions of the crown in ONE: in particular it may be much too wide over the face. Use the indicated head angle and perspective. Measure the front from temple to temple only, and its depth goes back over the head. Front and rear short rims only, 12 suspended strands on EACH before occlusion, 12 tiny beads per strand, front drop 4 cun and rear drop 3 cun (75 percent of front), back partly hidden by hair. Long sides completely bare. Width 7 cun length 12 cun along the nose axis with balanced overhang and subtly rounded front. No extra jewelry. No substitutions from image TWO. No writing, text, border or montage. Preserve the exact face likeness, age, gaze direction, mood, hairline, costume, light, scene, scale and composition of ONE. Focus stays on the eyes. A single square 1:1 fully finished head-and-shoulders portrait, extremely detailed at native resolution. Keep the precise positions on this canvas, the whole headdress with 7–9 percent background above the highest point and both edges visible. Chin level or slightly down; absolutely no upward gaze for a frontal portrait. Preserve all facial proportions. The number one change is to make the front-facing ceremonial board MUCH NARROWER, only 62 percent as wide as it looks in the reference. Left and right corners should align with his ears, exactly one natural head-width across (NOT the width of his shoulders). Its front edge and fine bead curtain only span between his two temples. The rear edge of the board recedes directly behind, the board goes back in depth, it is NOT a wide horizontal hat. Keep the head and detailed facial features as large as in the original. Make beads much smaller and finer, 12 distinct close strings across this smaller width. Liu Shan, plump adult, light whiskers, chin slightly down, ivory-white jade.",
+  "refs": [
+    {
+      "path": "game/assets/court/rulers/san14-candidate-0945.webp",
+      "sha": "43f58d91a1ae088759cd16bca3f046197e0d8584e782bf8dc907c14b747cef4c"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "2058012c29b88689158cc7d68f686fd73d14a00a058ab305bec1f564bbe21096"
+}

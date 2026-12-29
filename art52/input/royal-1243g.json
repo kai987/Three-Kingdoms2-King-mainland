@@ -1,0 +1,22 @@
+{
+  "id": "royal-1243",
+  "tool": "ImageGen",
+  "prompt": "Image 1, this very same emperor in his same gilded ceremonial robe, same hair, angle, face, age, pose, expression, and landscape. Give a fully finished square oil painting in the precisely naturalistic style and technique of 2. Image 3 is a count reference only! Keep the precise oblique head angle and all four corners of the slim board in ONE, no frontalizing, do not change camera angle. Clamp it firmly to the heavy silk cap over the hair. Make exactly one correction to image 1: COUNT the threads, the front curtain is too sparse, it needs MORE thin, distinct, closely spaced vertical threads, TWELVE, just as in image 3. The curtain of beads at the FRONT of the crown, visible on the LEFT half, should hang from the slanting short edge in front of his forehead. Count out 12 separate attachment points placed at these horizontal percentages of the square canvas: 20.7, 22.4, 24.1, 25.8, 27.5, 29.3, 31.0, 32.7, 34.4, 36.1, 37.8, 39.5 percent. One thread per fastening with 12 tiny delicate creamy white jade beads, darker in shadow. Aim to see twelve separate drops at the bottom. Keep the original bead diameter small, the spaces between strands much narrower than in 1. Rear threads, also twelve but only 75% of the length of the front, stay hidden behind head as depth dictates. No side strings. Emphasize gentle cast shadows on brow and hair, warm reflected light mixed in the brushwork, lost edges in shade, naturally unified oil painting, no stiff patterns. Preserve 8% air above crown. No text, numerals or diagrams.",
+  "refs": [
+    {
+      "path": "art52/input/royal-1243.png",
+      "sha": "c1b43807b963f0a687c32f4a6d2b011f75255afb7146cbca2cba26d3ca3ff51a"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    },
+    {
+      "path": "art52/input/royal-7f.png",
+      "sha": "515ae45960a47b765229ed17b1d34df3ab1d70587b771fb95ee1003254a7840e"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "3ce703cc417e043c32dca0c2dc512e7232a6a46d631a7bac65098fbf92672111"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "record-068",
+  "tool": "ImageGen",
+  "prompt": "You are a master realistic historical oil painter. Image ONE is the exact work to repaint, image TWO (Zhuge Ke at Xincheng) is STYLE REFERENCE ONLY for touch, realism, pigment, lost-and-found edges, atmosphere, natural modeled light. Repaint the whole of image ONE in a single coherent sitting, giving the face, hair, ceremonial emperor's headdress, robes, beads and background the same detailed brushwork and the same physical light. The critical problem is that the crown and beads look pasted on. Stop that entirely: actually paint through those edges. Depict the crown firmly nestled in compressed strands of hair, a modeled black silk crown support with antique gold embroidery and warm contact shadow bonded to lacquer, shadow from its overhang, tiny reflected warm light on the hair and soft shadows of the jade on the forehead or support. Muted painted antique gilt reveals a few broken highlights. Thin lacquered upper board, dark oxblood silk underside with subdued dark malachite trim. Let some beads turn into half-shadow, group the lights, softly lose far edges into air. Fine irregular tiny oblate beads, threaded silk visible, small natural sways, absolutely NO identical glowing dots, pasted graphic grid, thick outlines, vector or 3D-render look. CORRECT the proportions of the crown in ONE: in particular it may be much too wide over the face. Use the indicated head angle and perspective. Measure the front from temple to temple only, and its depth goes back over the head. Front and rear short rims only, 12 suspended strands on EACH before occlusion, 12 tiny beads per strand, front drop 4 cun and rear drop 3 cun (75 percent of front), back partly hidden by hair. Long sides completely bare. Width 7 cun length 12 cun along the nose axis with balanced overhang and subtly rounded front. No extra jewelry. No substitutions from image TWO. No writing, text, border or montage. Preserve the exact face likeness, age, gaze direction, mood, hairline, costume, light, scene, scale and composition of ONE. Focus stays on the eyes. Single panoramic 16:9 landscape painting, 1672x941. Repaint every part of image ONE in the same scene and composition with realistic scale and anatomy, paying special attention to the emperor, tiny naturally shaded strands on the short edges seen at a distance. Preserve the quiet dark shadow on the left for game menu. No border, no captions, no text. Cao Rui at the lattice window, keep distant mourners. Fine muted dark vermilion RED coral beads, never white.",
+  "refs": [
+    {
+      "path": "game/assets/loading/history/record-068.webp",
+      "sha": "1e1e80f01e6487acc710f935f61686de766dd3942bec343d80fea4c28a3032ae"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    }
+  ],
+  "width": 1672,
+  "height": 941,
+  "sha": "96f645d313bbf2815fac62f5b838f41282bb35cc187ccfc4620fd096982c809c"
+}

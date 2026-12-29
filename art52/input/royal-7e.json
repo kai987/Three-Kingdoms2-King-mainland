@@ -1,0 +1,22 @@
+{
+  "id": "royal-7",
+  "tool": "ImageGen",
+  "prompt": "Portrait painting. Image one shows the precise young clean-shaven Han Emperor Liu Bian we are portraying. Paint a fully detailed square matching portrait in the realistic historical oil style of image two. Use image three as a precise reference for the number of strands (12) and lighting of jade threaded into the crown but use the size of the crown in image ONE. Keep the emperor's smooth youthful face and eyes casting a suspicious glance toward viewer left, his sun and moon embroidered shoulder motifs, crimson crossed collar, palace, same scale, same centered composition as ONE. No facial hair. The most important thing is achieve TWELVE fine hanging strands of ivory jade under the front edge, count them carefully as in reference three. Currently there are 11 in ONE. Add one strand of beads at the leftmost front edge, leaving twelve in total. Exactly one muted white beaded strand each at x = 380, 420, 460, 500, 540, 580, 620, 660, 700, 740, 780 and 820 on a canvas of 1254 pixels hanging straight across forehead casting slight shadow on hair. Twelve small jade beads per string, naturally illuminated, posterior strands in shadow shorter by one quarter. Board no wider than his head, long axis goes back in depth. Do not change size of the crown in ONE, preserve 9 percent top margin. Real oil painting throughout, restrained shadows, brushwork continuous across edges, beautifully detailed skin, NO lettering or text or numbers.",
+  "refs": [
+    {
+      "path": "art52/input/royal-7b.png",
+      "sha": "9fb125a2fe0950c0207f7c87a723a330fc5afe5c5afad063149ee29c5c7f76c9"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    },
+    {
+      "path": "art52/input/royal-1247d.png",
+      "sha": "5b9552901dca0482ff589fc83d7831f5829f9b395c3bab02aeb7d9c0959b92a3"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "ee474f632f7a3d460c7b55c4a8dab964672bcb1fd4314e38e1858d7962757efe"
+}

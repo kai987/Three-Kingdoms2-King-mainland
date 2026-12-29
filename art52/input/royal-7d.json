@@ -1,0 +1,22 @@
+{
+  "id": "royal-7",
+  "tool": "ImageGen",
+  "prompt": "Paint a single square oil portrait. Repaint the FIRST portrait from forehead to chest in the manner of image 2 using the size and strand count of the board in image 3. Only ONE person, the EXACT SAME MAN FROM IMAGE ONE. Preserve his face precisely, same age, same hair, same costume, same environment, calm and powerful, gaze as in image ONE. Face looking ahead, tilt chin slightly down. No beards added. The third reference is for the CROWN only. It is critical that the thin lacquered tablet span the WIDTH OF THE HEAD EXACTLY, 38% of canvas width across, with the front corners directly over the outer tips of his ears as in 3. Depth goes over the top of his head to behind his head, the narrow front edge very gently rounded. Preserve 12 (twelve) straight hanging threads of warm white jade beads seen in the first image but bring strands closer together. Place strands at horizontal positions 32%,35%,38%,41%,44%,47%,50%,53%,56%,59%,62%,65% of frame. Each hangs from a separate hook along FRONT EDGE. Each front thread is just over half of the width of the board in length, with twelve tiny beads. Hind strands are 3/4 of this distance and in deep shadow mostly occluded by hair. Both sides free of pendants. The painter must integrate crown, hair, gilded cloth support and beads in the atmosphere of this portrait, the warm reflected light on forehead, subtle cast shadows of all 12 tiny bead ends on his forehead. Organic brush marks and play of sunlight over the lacquered surfaces, absolutely no pasted-looking beads or mechanical outline. Canvas 1:1. 8% air above crown. No letters or numbers.",
+  "refs": [
+    {
+      "path": "game/assets/court/rulers/ceremony/historical-han-shao.webp",
+      "sha": "f1e54828a03d8d6a7149b5583f84386a709d2e39e5a3d9f7dbc34260dffa19be"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    },
+    {
+      "path": "art52/input/royal-1170c.png",
+      "sha": "c23d0a040d6744fc45b200c2eb2f86bde4a55138156fca7f5bc8c7234578a5f7"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "e0cc05a8d9f85b2cbd9ef4defdc42387073cc00be02d2905d2b9c0b89290eb6c"
+}

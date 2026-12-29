@@ -1,0 +1,18 @@
+{
+  "id": "royal-1258",
+  "tool": "ImageGen",
+  "prompt": "Make a very faithful full square painted revision of Image 1. Use Image 2 only to match the realistic historical oil technique, no subject matter or colors from it. Keep the precise narrow width of his board and same angle, same face, same court portrait and silk robe, same sunlight and shadows. One essential correction: the thin curtain of suspended muted deep RED coral beads hanging in front of his hairline has too few distinct strings. Paint more, smaller and finer beads; make the strings more closely spaced. Exactly TWELVE clearly separate fine vertical threads on the FRONT rim only, six on its left half and six on its right half, count them as 6 + 6. Each thread has 12 tiny individual semitranslucent beads with a few lost in shade as appropriate, twelve little drops visible at the bottom of the curtain just above forehead. The twelve rear threads are in shadow and partly hidden behind the head, three quarters length of the front. Leave side edges bare, NO engineering diagram, no lettering. Entire portrait born of one hand, exquisite oil painting with the lights and cast shadows on this crown actually continuing into the hair and face, realistic brush marks and softened distant edges. Do not enlarge or widen the board. Keep the entire headdress visible, with 8 percent of canvas height as sky or background above it. Keep chin very slightly lowered and head level, never looking up.",
+  "refs": [
+    {
+      "path": "art52/input/royal-1258.png",
+      "sha": "55438e34a713cbaddf52acfab8ea026e82cf3091409429eeb94ba49d7eaa2075"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "82981e4408609ebb58185bd0dd9dbc1047a6196d384366ddc4f8f57d27082831"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "royal-7",
+  "tool": "ImageGen",
+  "prompt": "You are a master realistic historical oil painter. Image ONE is the exact work to repaint, image TWO (Zhuge Ke at Xincheng) is STYLE REFERENCE ONLY for touch, realism, pigment, lost-and-found edges, atmosphere, natural modeled light. Repaint the whole of image ONE in a single coherent sitting, giving the face, hair, ceremonial emperor's headdress, robes, beads and background the same detailed brushwork and the same physical light. The critical problem is that the crown and beads look pasted on. Stop that entirely: actually paint through those edges. Depict the crown firmly nestled in compressed strands of hair, a modeled black silk crown support with antique gold embroidery and warm contact shadow bonded to lacquer, shadow from its overhang, tiny reflected warm light on the hair and soft shadows of the jade on the forehead or support. Muted painted antique gilt reveals a few broken highlights. Thin lacquered upper board, dark oxblood silk underside with subdued dark malachite trim. Let some beads turn into half-shadow, group the lights, softly lose far edges into air. Fine irregular tiny oblate beads, threaded silk visible, small natural sways, absolutely NO identical glowing dots, pasted graphic grid, thick outlines, vector or 3D-render look. Never change the physical design/layout of the crown in ONE: follow the same exact individual strings, attachment points, head angle and perspective. Front and rear short rims only, 12 suspended strands on EACH before occlusion, 12 tiny beads per strand, front drop 4 cun and rear drop 3 cun (75 percent of front), back partly hidden by hair. Long sides completely bare. Width 7 cun length 12 cun along the nose axis with balanced overhang and subtly rounded front. No extra jewelry. No substitutions from image TWO. No writing, text, border or montage. Preserve the exact face likeness, age, gaze direction, mood, hairline, costume, light, scene, scale and composition of ONE. Focus stays on the eyes. A single square 1:1 fully finished head-and-shoulders portrait, extremely detailed at native resolution. Keep the precise positions on this canvas, the whole headdress with 7–9 percent background above the highest point and both edges visible. Chin level or slightly down; absolutely no upward gaze for a frontal portrait. Preserve all facial proportions. Portrait of young Liu Bian, Han emperor in black and gold staring gravely to our left. Milky translucent warm WHITE JADE in the subtle dusty light of this sunset, do not shade them all alike. Keep the exact twelve front hanging silk lines. Give the board convincing depth and credible soft edges, no metallic halo.",
+  "refs": [
+    {
+      "path": "game/assets/court/rulers/ceremony/historical-han-shao.webp",
+      "sha": "f1e54828a03d8d6a7149b5583f84386a709d2e39e5a3d9f7dbc34260dffa19be"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "468695c0e130df9eaa7729c05b39513a756c59e1c6719d8b81a82858cc096d67"
+}

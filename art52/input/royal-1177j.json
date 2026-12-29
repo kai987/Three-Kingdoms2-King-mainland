@@ -1,0 +1,18 @@
+{
+  "id": "royal-1177",
+  "tool": "ImageGen",
+  "prompt": "Image ONE only, make a faithful restoration of this entire painting. Notice that there's a strand of jewels missing from the middle of the row directly above his brow, leaving a conspicuous gap. PAINT THE MISSING ONE STRING of white jade beads hanging down from the gilt front rim of the crown over his forehead to complete it. It goes in the gap on the right half of the canvas at horizontal position 60%, directly above his left eye. There are five before the gap and six after. The new thread is just like the ones adjacent. There must be an unbroken row with 12 shimmering, individually painted, uniformly spaced parallel hanging strands total at the front edge, each with twelve tiny white beads. Retain the other threads, the angle and size of the board, rear strands three quarters as long as the front ones, hair, gaze, expression, robe, original golden radiance, dark shadows of pearls cast naturally on skin, brushwork and exact facial likeness and position. Same whole square portrait, down to the same crop. The second image is purely a painterly touch reference, take no subject matter from it. No letters or words.",
+  "refs": [
+    {
+      "path": "art52/input/royal-1177h.png",
+      "sha": "46ba57dd898616c54f7497aec9f258026bfd33ff38097920a0da43020324eba6"
+    },
+    {
+      "path": "game/assets/loading/history/record-183.webp",
+      "sha": "e247e68bff72a7a72b77fede38ee9b6a626152752f6a1805a76d80f7183cbe33"
+    }
+  ],
+  "width": 1254,
+  "height": 1254,
+  "sha": "c3e53010775edba0f32ad0e28c909fe1529f938ebdec5ac1736e62c6ba0bfbb2"
+}
