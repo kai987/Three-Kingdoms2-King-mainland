@@ -55,7 +55,7 @@ async function check(touch,save='',debut=false){
    if(widow)await expect(field('first').locator('option:checked')).toContainText(/喪偶.*子女 [1-9]/);
    await field('second').selectOption(widow?'951':'564');
    await field('offer-direction').selectOption(widow?'send':'alliance');
-   await field('offer-gold').fill(widow?'100':'240');
+   await field('offer-gold').fill(widow?'100':'0');
    await expect(marry).toBeEnabled();
    await marry.click();
    await expect(el('#order-confirm-message')).toContainText(widow?/對方君主側室.*1\/8.*正妻名分不變/:/我方君主納妾.*1\/8.*正妻名分不變/);
@@ -74,7 +74,7 @@ async function check(touch,save='',debut=false){
    await expect(field('first').locator('option:checked')).toContainText(/13歲.*未入仕/);
    await field('second').selectOption('552');
    await field('offer-direction').selectOption('send');
-   await field('offer-gold').fill('100');
+   await field('offer-gold').fill('360');
    await marry.click();
    await expect(el('#order-confirm-message')).toContainText('滿 15 歲方可入仕');
    await el('#order-confirm-accept').click();
@@ -110,24 +110,30 @@ async function check(touch,save='',debut=false){
    await expect(field('offer-direction')).toHaveValue('receive');
    assert.deepEqual(await field('offer-direction').locator('option').evaluateAll(rows=>rows.map(r=>r.value)),['receive','alliance']);
    await field('offer-direction').selectOption('alliance');
-   await expect(status).toContainText('-11');
-   await field('offer-gold').fill('240');
+   await expect(status).toContainText('100%');
+   await expect(field('offer-gold')).toHaveValue('0');
    await expect(marry).toBeEnabled();
    if(touch)return;
    await field('offer-direction').selectOption('receive');
-   await expect(status).toContainText('-42');
+   await expect(status).toContainText('-7');
    await expect(marry).toBeDisabled();
-   await field('offer-equipment').selectOption('98:weapon:2');
+   await field('offer-pool').check();
+   await el('[data-maximize="offer-treasure"]').click();
+   await expect(field('offer-treasure')).toHaveValue('2');
+   await expect(field('offer-gold')).toHaveValue('0');
+   await expect(field('offer-grain')).toHaveValue('0');
+   await expect(status).toContainText('100%');
+   await field('offer-treasure').fill('1');
    await field('offer-grain').fill('1000');
-   await field('offer-gold').fill('680');
+   await field('offer-gold').fill('20');
    await expect(status).toContainText(/(總分|評価) 0/);
    await expect(marry).toBeDisabled();
-   await field('offer-gold').fill('700');
+   await field('offer-gold').fill('40');
    await expect(status).toContainText(/(總分|評価) \+1/);
    await expect(marry).toBeEnabled();
    assert(await el('#dialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
    await marry.click();
-   await expect(el('#order-confirm-message')).toContainText(/700.*1000.*(長劍|長剣)/);
+   await expect(el('#order-confirm-message')).toContainText(/40.*1000.*1 (寶|宝)/);
   }
   await offer();
   if(touch){
@@ -137,19 +143,19 @@ async function check(touch,save='',debut=false){
    await settle();
    await expect(el('[data-family] summary').first()).toContainText('同盟');
    assert.deepEqual(errors,[]);
-   console.log('touch ja, 208-10 Shu, -11 + 240 gold, +1 alliance, 36 turns, no annexation option');
+   console.log('touch ja, 208-10 Shu, friendly diplomatic alliance, no gifts, 36 turns, no annexation option');
    return;
   }
   await el('#order-confirm-cancel').click();
   await settle();
-  await expect(field('offer-gold')).toHaveValue('700');
+  await expect(field('offer-gold')).toHaveValue('40');
   await expect(marry).toBeEnabled();
   await marry.click();
   await el('#order-confirm-accept').click();
   await settle();
   await expect(el('[data-family] summary').first()).toContainText(/親善|親密度/);
   assert.deepEqual(errors,[]);
-  console.log(touch?'touch ja':'desktop zh', '208-10 Shu, initial -42, gold + grain + sword, 0 blocked, +1 accepted, cancel/retry and family record passed');
+  console.log(touch?'touch ja':'desktop zh', '208-10 Shu, initial -7, gold + grain + treasure, 0 blocked, +1 accepted, cancel/retry and family record passed');
  }catch(e){
   console.error((await el('dialog[open]').allInnerTexts()).join(' ').slice(-500),await el('[data-score]').allInnerTexts(),errors);
   throw e;

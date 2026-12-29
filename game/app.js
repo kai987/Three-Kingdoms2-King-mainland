@@ -1851,6 +1851,7 @@ function bindDistrictPreview(preview,active,world){
  return {select};
 }
 
+let exchangeMap;
 function renderMap(){
  const game=view.game,preview=setupPreview,owners=preview?.initial_owners||Object.fromEntries(Object.values(game?.cities||{}).map(c=>[c.id,c.owner]));
  const campaignWorld=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
@@ -1886,6 +1887,7 @@ function renderMap(){
  const playable=new Set(preview?.active_cities||view.catalog.active_cities);
  const aliases=(preview||view.catalog).map_names;
  const active=board.filter(c=>playable.has(c.id)).map(c=>aliases?.[c.id]?{...c,name:aliases[c.id]}:c);
+ if(!preview)exchangeMap=()=>({active,world,position:cityPoint,mesh:mapRealms?.districts({active,world,position:cityPoint})});
  const factions=preview?.factions||view.catalog.factions;
  const factionsById=new Map(factions.map(f=>[f.id,f]));
  const chart=globalThis.GameMapRegistration;
@@ -2667,14 +2669,14 @@ function bindCityGrainWarning(container){
  if(button)button.onclick=()=>diplomacyInterface()?.open({aidCity:button.dataset.cityGrainAid});
 }
 function openCouncilAt(cityId,tab,diplomatic=false){
- return GameStrategy.open({diplomatic,
+ return GameStrategy.open({diplomatic,exchangeMap,
   dialog,dialogue:openDialog,history:showHistoryChoices,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
   city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id)),
   supply:id=>delegationInterface()?.open(id,'logistics'),aid:id=>diplomacyInterface()?.open({aidCity:id})
  },cityId,tab);
 }
 function diplomacyInterface(){
- if(!diplomacyUI&&typeof GameDiplomacy!=='undefined')diplomacyUI=GameDiplomacy.create({openMarriage:id=>openCouncilAt(id,'family',true),getView:()=>view,cityPoint,cityName,factionName:faction,openDialog,command,dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
+ if(!diplomacyUI&&typeof GameDiplomacy!=='undefined')diplomacyUI=GameDiplomacy.create({exchangeMap:()=>exchangeMap?.(),readFamily:v=>GameStrategy.readFamily(v,path=>request(path,undefined,{refreshOnConflict:false})),openMarriage:id=>openCouncilAt(id,'family',true),getView:()=>view,cityPoint,cityName,factionName:faction,openDialog,command,dialog,i18n:GameI18n,isBusy:()=>busy,isPreview:()=>!!setupPreview});
  return diplomacyUI;
 }
 function refreshDiplomacyButton(){

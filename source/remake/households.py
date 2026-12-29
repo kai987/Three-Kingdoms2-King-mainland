@@ -245,7 +245,7 @@ def _residence(state, union, homes, *, child=True):
     return home if home.owner == owner else homes.get(owner)
 
 
-def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations=None, local=False):
+def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations=None, local=False, hostile=None):
     pool = state.extension[FIELD]
     wives, occupied, used = set(), set(), Counter()
     active = []
@@ -290,7 +290,8 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
     else:
         if locations is None:
             homes, locations, _ = _household_index(state)
-        _, hostile = diplomacy.active_conflicts(state)
+        if hostile is None:
+            _, hostile = diplomacy.active_conflicts(state)
         blocked = treaty.partners(state, state.player, active, locations)
         allowed = {owner for owner in homes if owner not in blocked
                    and (owner, state.player) not in hostile and (state.player, owner) not in hostile}
@@ -319,7 +320,7 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
                 continue
             person = eligible(key, city, age, woman, wife=key in wives, used=used[key], limit=limit)
             if eligible_house:
-                person.update(dynasty=True, ruler=key in leaders, worth=treaty.value(officer))
+                person.update(treaty.person_terms(officer, dynasty[key]))
             yield person
     # Candidates may only be selected by an existing member of their own realm.
     owners = ai_owners if ai_owners is not None else {state.player}
@@ -348,7 +349,7 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations
         person = eligible(key, city, _age(game, state, key), True)
         person['uncommissioned'] = True
         if key in dynasty:
-            person.update(dynasty=True, ruler=False, worth=treaty.value(state.officers[key]))
+            person.update(treaty.person_terms(state.officers[key], dynasty[key]))
         yield person
     if ai_owners is not None:
         return
@@ -647,7 +648,8 @@ def order(game, state, home, data):
     check(FIELD in state.extension and type(secondary) is bool and type(data['first']) in (int,str)
           and (data['second'] is None or type(data['second']) in (int,str)))
     away = game._march_ids(state)
-    choices = {p['key']:p for p in _candidates(game,state,away=away,local='offer' not in data)}
+    hostile = diplomacy.active_conflicts(state)[1] if 'offer' in data else None
+    choices = {p['key']:p for p in _candidates(game,state,away=away,local='offer' not in data,hostile=hostile)}
     a = choices.get(data['first'])
     check(a and not a.get('pool_only') and a['owner'] == home.owner and a['city'] == home.id)
     b = choices.get(data['second'])
@@ -662,9 +664,12 @@ def order(game, state, home, data):
         check(secondary == husband['wife'])
         if secondary:
             check(husband.get('ruler') and husband['used'] < husband['limit'])
-        terms = treaty.quote(game, state, choices.values(), away, COSTS['treaty'])
+        terms = treaty.quote(game, state, choices.values(), away, COSTS['treaty'], hostile)
         result = treaty.negotiate(state, a, b, terms, data['offer'])
         command_books.spend(state, home, 'strategy')
+        if result is None:
+            game._note(state, f'聯姻交涉遭拒 · {a["name"]} · {b["name"]} · 聘禮未交割')
+            return
         home.gold -= COSTS['treaty']
         # Children reside with the receiving court. Keep both original signatories.
         pair = (b, a) if data['offer']['direction'] == 'send' else (a, b)
@@ -933,12 +938,13 @@ def view(game, state):
     if officer_bonds.graph(state):
         social['marriage_bond'] = MARRIAGE_BOND
         social['social']=officer_bonds.view(game,state,locations,away)
-    candidates = list(_candidates(game, state, homes=homes, away=away, locations=locations))
+    hostile = diplomacy.active_conflicts(state)[1]
+    candidates = list(_candidates(game, state, homes=homes, away=away, locations=locations, hostile=hostile))
     for p in candidates:
         if p['key'] in previous:
             p.update(previous=previous[p['key']], children=births[p['key']])
     return dict(**social, candidates=candidates, families=families, members=members,
-                negotiation=treaty.quote(game, state, candidates, away, COSTS['treaty']),
+                negotiation=treaty.quote(game, state, candidates, away, COSTS['treaty'], hostile),
                 rate=female_rate(state), rates=list(RATES), interval=INTERVAL, last_birth=LAST_BIRTH,
                 multiple_denominator=MULTIPLE_DENOMINATOR)
 

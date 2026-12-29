@@ -838,7 +838,7 @@ class StrategicAI:
                     plan['target'] = key
                     return
 
-    def issue_attack(self, city, target, ids, mode, budget, *, order=None, leading=False):
+    def issue_attack(self, city, target, ids, mode, budget, *, order=None, leading=False, commissioned=False):
         reserve = budget['immediate'] - budget['outbound'] if budget is not None else None
         if self.state.extension.get('terrain_march') and budget is not None:
             # The sortie also carries its return and safety stocks. Reprice
@@ -864,6 +864,8 @@ class StrategicAI:
         stock = budget['immediate'] if budget is not None and army_ration_budget.supported(self.state) else None
         self.game._queue_march(self.state, city, target, ids, 'attack', mode,
                                battle_grain=reserve, march_stock=stock, leading_offensive=leading)
+        if commissioned:  # A paid player-phase departure, outside the AI queue and report.
+            return
         fields = self.state.extension
         if order is not None:
             if self.v21 and budget is not None:

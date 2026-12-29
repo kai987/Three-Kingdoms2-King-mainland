@@ -1275,6 +1275,7 @@ def main():
               '/civil-staff.js': ('civil-staff.js', 'text/javascript; charset=utf-8'),
               '/domestic.js': ('domestic.js', 'text/javascript; charset=utf-8'),
               '/strategy.js': ('strategy.js', 'text/javascript; charset=utf-8'),
+              '/diplomatic-exchange.js': ('diplomatic-exchange.js', 'text/javascript; charset=utf-8'),
               '/diplomacy.js': ('diplomacy.js', 'text/javascript; charset=utf-8'),
               '/treasury.js': ('treasury.js', 'text/javascript; charset=utf-8'),
               '/facilities.js': ('facilities.js', 'text/javascript; charset=utf-8'),

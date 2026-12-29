@@ -1,14 +1,14 @@
 """One live quote per family view or order. No save-side prices or random rolls."""
 from collections import defaultdict
 
-from . import (battle_command, diplomacy, equipment, grain_units, officer_bonds, officer_relations,
-               public_granary, succession, transport_capacity, women_debut)
+from . import (battle_command, diplomacy, diplomatic_terms as prices, equipment, grain_units, officer_bonds, officer_relations,
+               public_granary, strategic_granary, succession, transport_capacity, treasures, women_debut)
 from .errors import GameError
 from .officers import deserialize_officer_ref, transfer_officers
 from .strategy import check
 
-GOLD = 20
-GRAIN = 100
+GOLD = prices.GOLD
+GRAIN = prices.GRAIN
 RESISTANCE = 55
 PACT_COST = 12
 PACT_TURNS = 36
@@ -41,18 +41,21 @@ def dynasties(game, state, owners, locations):
         if row['kind'] == 'adopted' and row.get('start_year', 1) <= state.year <= row.get('end_year', 400):
             adopted[row['ruler_id']].add(row['person_id'])
     index = succession.family_index(state)
-    result = set()
+    result = {}
     for owner, ids in rosters.items():
         leader = leaders.get(owner)
         if leader not in state.officers:
             continue
-        result.add(leader)
-        result.update(succession.family_priorities(state, leader, ids, index=index))
+        result[leader] = ('ruler', 12)
+        for key, degree in succession.family_priorities(state, leader, ids, index=index).items():
+            result[key] = ('close', 6) if degree == 0 else ('kin', 2)
         children = adopted[state.officers[leader].person_id]
-        result.update(i for i in ids if state.officers[i].person_id in children)
+        for key in ids:
+            if state.officers[key].person_id in children:
+                result.setdefault(key, ('adopted', 5))
         for key, date in succession.historical_order(game, state, owner, leader):
             if key in ids and (date is None or date <= (state.year, state.month)):
-                result.add(key)
+                result[key] = ('heir', 9)
                 break
     return result
 
@@ -113,26 +116,35 @@ def _owned(state, leader):
             for i in (getattr(person, slot + '_id'), *reserve.get(slot, ()))]
 
 
-def quote(game, state, candidates, away, fee):
+def person_terms(officer, position):
+    role, rank = position
+    worth = value(officer)
+    return dict(dynasty=True, ruler=role == 'ruler', role=role, standing=rank,
+                merit=worth // 4, worth=worth, transfer=(worth + 1) // 2)
+
+
+def political_score(realm, a, b, affinity):
+    # Preserve interpersonal ties while keeping realm-level factors decisive.
+    return (max(-15, min(15, affinity - 50)) + 50 - RESISTANCE
+            + realm['diplomacy'] - realm['gap'] + realm['war']
+            + a['standing'] - b['standing'] + a['merit'] - b['merit'])
+
+
+def quote(game, state, candidates, away, fee, hostile):
     """Index transferable stock, seats and realm terms outside the pair loop."""
     player = state.player
     leaders = state.extension['leaders']
     seats = public_granary.headquarters(game, state)
-    capital = seats.get(player, game.catalog.factions.get(player, {}).get('city'))
+    factors = prices.political_terms(state, hostile)
     cap = game.catalog.rules.city_officer_capacity
     cities, realms, land = {}, {}, {}
-    busy = set()
-    for group in (state.extension['travel']['marches'], state.extension.get('logistics', {}).get('convoys', ())):
-        for row in group:
-            busy.update((row['source'], row['target']))
-    for city in state.cities.values():
-        if city.owner != player:
-            continue
-        ids = city.roster.officer_ids
-        if (city.id not in busy and city.id != capital and leaders[player] not in ids
-                and not away.intersection(ids)):
-            land[city.id] = dict(count=len(ids), points=60 + min(100, city.gold // 100 +
-                city.grain // (1000 * grain_units.scale()) + city.reserves // 200))
+    with strategic_granary.quote_commitments(state):
+        for city in state.cities.values():
+            if city.owner == player:
+                count = game._city_occupancy(state, city)
+                land[city.id] = dict(count=count, room=cap-count, points=prices.land_value(state, city),
+                    gold=city.gold, grain=transport_capacity.current_grain(state, city),
+                    treasure=treasures.count(state, city.id))
     for person in candidates:
         if person.get('recruit'):
             person['owned'] = _owned(state, person['key'])
@@ -143,64 +155,80 @@ def quote(game, state, candidates, away, fee):
         if city.id not in cities:
             record = cities[city.id] = dict(room=cap - game._city_occupancy(state, city))
             if owner == player:
-                record.update(can_pay=city.gold >= fee, gold=max(0, city.gold - fee), grain=transport_capacity.current_grain(state, city),
+                record.update(treasure=land[city.id]['treasure'], can_pay=city.gold >= fee,
+                              gold=max(0, city.gold - fee), grain=land[city.id]['grain'],
                               items=list(_inventory(game, state, city, away)))
             else:
-                record.update(gold=diplomacy.gift_space(game, state, city, 'gold'),
+                record.update(treasure=treasures.CITY_CAP-treasures.count(state, city.id),
+                              gold=diplomacy.gift_space(game, state, city, 'gold'),
                               grain=public_granary.room(game, state, city, seats))
         if owner != player and owner not in realms:
-            rank = diplomacy.effective_relation(state, player, owner)
-            allied = diplomacy.allied(state, player, owner)
             pact = not diplomacy._rupture_now(state, diplomacy._pair(player, owner))
-            realms[owner] = dict(diplomacy=(rank - 50) // 5 + (5 if allied else 0),
+            realms[owner] = dict(**factors[owner],
                                 alliance=PACT_COST if pact else None, owned=_owned(state, leaders[owner]))
     return dict(gold=GOLD, grain=GRAIN * grain_units.scale(), resistance=RESISTANCE, duration=PACT_TURNS,
-                cities=cities, realms=realms, land=land)
+                cities=cities, realms=realms, land=land, treasure_points=prices.TREASURE, fee=fee)
 
 
 def negotiate(state, a, b, terms, offer):
     check(a.get('dynasty') and (b.get('dynasty') or b.get('recruit')) and type(offer) is dict
-          and set(offer) == {'direction', 'gold', 'grain', 'equipment', 'city'})
+          and set(offer) - {'overflow', 'pool'} in ({'direction', 'gold', 'grain', 'equipment', 'city'},
+                             {'direction', 'gold', 'grain', 'treasure', 'equipment', 'cities', 'risk'}))
     direction, gold, grain = offer['direction'], offer['gold'], offer['grain']
-    key, token = offer['city'], offer['equipment']
-    check(type(gold) is int and type(grain) is int and type(key) is str and type(token) is str)
+    token = offer['equipment']
+    keys = offer.get('cities', [offer['city']] if offer.get('city') else [])
+    if 'city' in offer:
+        check(type(offer['city']) is str)
+    prices.check_land(keys, terms['land'])
+    treasure = offer.get('treasure', 0)
+    check(type(treasure) is int and type(offer.get('risk', False)) is bool)
+    check(type(gold) is int and type(grain) is int and type(token) is str)
     recruit = direction == 'recruit'
+    pooled = offer.get('pool', False)
+    check(type(pooled) is bool and (not pooled or ('cities' in offer and not recruit)))
     check(recruit == bool(b.get('recruit')))
     own = terms['cities'][a['city']]
     other = own if recruit else terms['cities'][b['city']]
     realm = dict(diplomacy=0, owned=b['owned']) if recruit else terms['realms'][b['owner']]
     affinity = officer_bonds.score(state, a['key'], b['key'])
-    score = affinity - terms['resistance'] + realm['diplomacy']
+    score = affinity - RESISTANCE if recruit else political_score(realm, a, b, affinity)
     if recruit:
-        check(not key and own['room'] > 0)
+        check(not keys and not treasure and own['room'] > 0)
         score -= b['worth']
     elif direction == 'alliance':
         check(realm['alliance'] is not None)
         score -= realm['alliance']
     elif direction == 'receive':
         check(not b['ruler'] and (b.get('uncommissioned') or own['room'] > 0))
-        score -= b['worth']
+        score -= b['transfer']
     else:
         check(direction == 'send' and not a['ruler'] and (a.get('uncommissioned') or other['room'] > 0))
-        score += a['worth']
+        score += a['transfer']
+    check(0 <= treasure <= other['treasure'])
+    gifts = treasure * prices.TREASURE
     for amount, resource in ((gold, 'gold'), (grain, 'grain')):
-        check(0 <= amount <= min(own[resource], other[resource]))
+        check(0 <= amount <= other[resource])
         check(amount % terms[resource] == 0)
-        score += amount // terms[resource]
+        gifts += amount // terms[resource]
+    debits = prices.payment(terms['land'], a['city'], offer, terms['fee'])
     item = None
     if token:
         item = next((i for i in own['items'] if i['token'] == token), None)
         check(item and f"{item['slot']}:{item['item']}" not in realm['owned'])
-        score += item['points']
-    if key:
-        city = terms['land'].get(key)
-        room = own['room'] + int(direction == 'send' and not a.get('uncommissioned'))
-        room -= int(direction == 'receive' and not b.get('uncommissioned'))
-        check(city and key != a['city'] and city['count'] <= room)
-        score += city['points']
-    if score <= 0:
-        raise GameError(f'聯姻評分 {score}，還差 {1-score} 分。')
-    return score, item, affinity
+    if a['city'] in keys:
+        # The town price already includes the full treasury. Do not count it twice.
+        gifts = (gifts if pooled else 0) - terms['fee'] // GOLD
+    gifts += item['points'] if item else 0
+    land = terms['land']
+    room = sum(row['room'] for row in land.values())
+    room += int(direction == 'send' and not a.get('uncommissioned'))
+    room -= int(direction == 'receive' and not b.get('uncommissioned'))
+    prices.check_overflow(offer, sum(land[k]['count'] + land[k]['room'] for k in keys) - room)
+    gifts += sum(land[k]['points'] for k in keys)
+    score += gifts
+    if not prices.accept(state, gifts, score, offer.get('risk', False) and not recruit):
+        return None
+    return score, item, affinity, debits
 
 
 def _gift(state, item, recipient):
@@ -217,10 +245,9 @@ def _gift(state, item, recipient):
 
 def settle(game, state, a, b, offer, result):
     """Run on the campaign's transactional copy, after recording the original union."""
-    score, item, affinity = result
+    score, item, affinity, debits = result
     home, other = (state.cities[p['city']] for p in (a, b))
-    home.gold -= offer['gold']
-    home.grain -= offer['grain']
+    prices.debit(state, debits)
     mode = offer['direction']
     if mode == 'recruit':
         # Personal settlement consumes the allowance. No payment to a former
@@ -241,20 +268,22 @@ def settle(game, state, a, b, offer, result):
         return
     other.gold += offer['gold']
     other.grain += offer['grain']
+    if offer.get('treasure'):
+        treasures.credit(state, other.id, offer['treasure'])
     if item:
         _gift(state, item, state.officers[state.extension['leaders'][other.owner]])
     diplomacy._change_relation(state, a['owner'], b['owner'], 5)
     if mode != 'alliance':
         _transfer(game, state, a, b, mode, affinity, score)
-    if offer['city']:
-        territory = state.cities[offer['city']]
-        transfer_officers(territory.roster, home.roster, list(territory.roster.officer_ids))
-        territory.owner = other.owner
+    keys = offer.get('cities', [offer['city']] if offer.get('city') else [])
+    if keys:
+        kept = prices.remaining((c.id for c in state.cities.values() if c.owner == home.owner), keys, home.id)
+        prices.cede(game, state, keys, kept, other.owner, offer, [a['key'], b['key']])
         game._prune_marches(state)
         game._reconcile_factions(state)
     if mode == 'alliance':
-        diplomacy.reconcile_treaty(state, home.owner, other.owner, duration=PACT_TURNS)
-        until = diplomacy.expiry(state, home.owner, other.owner)
+        diplomacy.reconcile_treaty(state, a['owner'], b['owner'], duration=PACT_TURNS)
+        until = diplomacy.expiry(state, a['owner'], b['owner'])
         game._note(state, f'聯姻結盟 · {a["name"]} · {b["name"]} · {score:+d} · 同盟 {until - state.turn} 旬')
 
 

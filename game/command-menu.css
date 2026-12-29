@@ -210,3 +210,59 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #strategy .work-entry summary {cursor:pointer;line-height:1.5}
 #strategy .work-entry p {margin:8px 0;line-height:1.5}
 #strategy .work-entry button {margin-top:12px}
+
+/* Bilateral negotiations share the campaign's district geometry. */
+#dialog:has([data-exchange]) { width:min(970px,96vw); }
+.exchange-duo,.exchange-land .exchange-duo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-block:10px; }
+.exchange-duo :is(section,fieldset) { min-width:0; margin:0; padding:10px; border:1px solid #b7995f; border-top:3px solid #ac7411; }
+.exchange-duo :is(section,fieldset):nth-child(2) { border-top-color:#23718a; }
+.exchange-duo legend { font-weight:700; padding-inline:8px; }
+.exchange-duo summary { cursor:pointer; padding-block:8px; }
+.exchange-list { max-height:175px; overflow:auto; }
+.exchange-list label { display:flex; align-items:center; min-height:42px; gap:8px; }
+#dialog :is(.exchange-list,.exchange-risk) input[type=checkbox] { width:20px; height:20px; min-height:0; margin:0; }
+.exchange-key,.exchange-chart { color:#fffae5; background:#122e2b; padding:8px 12px; }
+.exchange-key,.exchange-chart>div { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.exchange-key .give { color:#ffcf57; }
+.exchange-key .take { color:#72dafa; }
+.exchange-key b::before { content:'● '; }
+.exchange-key span { margin-left:auto; color:#ddd; }
+.exchange-chart { padding-top:0; }
+.exchange-chart svg { width:100%; height:clamp(210px,39vh,390px); display:block; background:#0b2223; margin-bottom:8px; }
+.exchange-chart svg .give { fill:#ffbf34; }
+.exchange-chart svg .take { fill:#39d5fc; }
+.exchange-chart svg .muted { fill:#c4c3bb; }
+.exchange-chart svg path[data-land] { fill-rule:evenodd; opacity:.53; }
+.exchange-chart svg path.muted { opacity:.14; }
+.exchange-chart svg path.picked { opacity:.92; }
+.exchange-chart svg circle { stroke:#11232a; vector-effect:non-scaling-stroke; stroke-width:1.5px; }
+.exchange-chart svg circle.picked,.exchange-chart svg circle:focus { stroke:white; stroke-width:3px; }
+.exchange-chart [data-hit],.exchange-chart [aria-disabled=false] { cursor:pointer; }
+#dialog .exchange-land button { min-height:37px; padding:5px 11px; font:inherit; border:1px solid #937949; color:#112b26; background:#fffaee; }
+#dialog .exchange-land button:is([aria-pressed=true],.give) { background:#f8d378; }
+#dialog .exchange-land button.take { background:#abedfa; }
+.exchange-chart output,#deal-guide { display:block; padding:7px 0; line-height:1.5; }
+#exchange-rate { flex:1 1 260px; padding:9px; background:#6d3822; color:#fff6dc; font-variant-numeric:tabular-nums; }
+#exchange-rate.positive { background:#133f34; }
+#dialog .exchange-risk:not([hidden]) { display:flex; align-items:center; gap:8px; padding:9px; color:#73230e; background:#ffe4ba; }
+@media(max-width:600px){
+ .exchange-duo { grid-template-columns:minmax(0,1fr); }
+ .exchange-land .exchange-duo { gap:5px; }
+ .exchange-duo section { padding:4px; }
+ .exchange-chart>div { gap:4px; }
+ #dialog .exchange-land button { padding:4px 6px; }
+}
+#strategy [data-marriage-chart],#strategy .exchange-risk { grid-column:1/-1; }
+#strategy [data-score] { position:sticky; z-index:2; bottom:0; background:#153730; padding:8px; line-height:1.5; }
+.exchange-chart circle { pointer-events:visibleFill; }
+.exchange-chart svg { touch-action:none; cursor:grab; }
+.exchange-chart svg:active { cursor:grabbing; }
+.exchange-chart .exchange-edges path { vector-effect:non-scaling-stroke; fill:none; stroke:#302210; stroke-width:1; stroke-opacity:.85; }
+.exchange-chart .exchange-edges .water { stroke:#fcf1c5; stroke-width:1.4; stroke-dasharray:2 4; }
+.exchange-chart [data-names] { fill:#fff8d7; font-weight:700; paint-order:stroke; stroke:#14211d; stroke-linejoin:round; }
+.exchange-chart [data-names] text { vector-effect:non-scaling-stroke; stroke-width:3px; }
+#dialog .deal-amount { display:flex; flex-direction:row; gap:6px; align-items:center; min-width:0; }
+#dialog .deal-amount input { width:0; flex:1; min-width:0; }
+#dialog .deal-amount button { flex:none; font-size:15px; min-width:60px; min-height:42px; }
+#dialog .exchange-risk.exchange-pool { color:#163b33; background:#efe0bc; }
+#dialog .exchange-duo select { max-width:100%; }

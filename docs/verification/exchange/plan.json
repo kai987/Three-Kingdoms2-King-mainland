@@ -1,0 +1,15 @@
+{
+  "control":"48d7e91c32e961ad7dba450b20f232dbc446ab53",
+  "main":"99a29041fdd73883d82abb06de1ca67969b1f343",
+  "branch":"codex/marriage-affinity",
+  "seed":2026,
+  "scope":"Bilateral player diplomacy, existing campaign data and GIS. No autonomous AI purchases or geographic edits.",
+  "original_acceptance":["strictly positive score, one envoy and one diplomatic order per accepted deal","rejection has zero state change including unsuccessful dispatch","verify conservation and custody, capacity, spouse eligibility, save continuity and same-turn checks","no third-party selection via map or command","packaged desktop Chinese and touch Japanese","existing map and related command regressions pass"],
+  "revisions":[
+    "The last city rule counts original retained cities. Test ceding 64 out of 65 with an explicit evacuation overflow count.",
+    "Weight ties, power and both active fronts, then rank, ability and personal affinity. Allow only eligible family matches. Use the same dated boundaries for painting and picking. Test zoom and pan.",
+    "Positive remains guaranteed. At half price or less show 0%. Allow a single-kind risky bid only with explicit consent. For a 10/16 bid roll 24 accepts, 25 refuses. A refused roll consumes the order and ordinary diplomatic envoy but no payment. Invalid commands and impossible commissioned departures must still roll back.",
+    "Offer an explicit player-wide payment option. Exclude all ceded cities and unavailable grain. No implicit switch or extra kind of payment. Verify both desks, balances, one roll and real receipt limits.",
+    "Edit both sides in the map dialog including equipment. Verify invalid donors, change of settlement city, custody of each item, and visibility of the rate after editing."
+  ]
+}

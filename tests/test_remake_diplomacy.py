@@ -317,6 +317,128 @@ class DiplomacyTests(unittest.TestCase):
         self.assertTrue(historical_campaigns.allied(restored.state, 'shu', 'wei'))
 
 
+
+class ExchangeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = diplomacy_catalog()
+
+    start = DiplomacyTests.start
+    order = DiplomacyTests.order
+
+    @staticmethod
+    def side(**fields):
+        return dict(dict(cities=[], officer=None, prisoner=None, gold=0, grain=0, treasure=0), **fields)
+
+    def deal(self, game, *, give=None, take=None, **kw):
+        data = dict(target='wu', partner_city='nanjun', pact='none', attack_city='', risk=False,
+                    secondary=False, spouses=[], give=give or self.side(), take=take or self.side())
+        return self.order(game, 'bargain', **dict(data, **kw))
+
+    def reject(self, game, **kw):
+        before = (game.revision, game.export_save())
+        with self.assertRaises(GameError):
+            self.deal(game, **kw)
+        self.assertEqual(before, (game.revision, game.export_save()))
+
+    def test_multiple_cities_including_seat_move_people_not_stocks_once(self):
+        from remake import diplomatic_terms
+        g = self.start()
+        before = g.export_save()
+        with patch.object(diplomatic_terms,'strengths',wraps=diplomatic_terms.strengths) as scan:
+            quote = diplomacy.view(g, g.state)['exchange']
+            self.assertEqual(scan.call_count, 1)
+        self.assertEqual(before, g.export_save())
+        self.assertNotEqual(quote['owners']['shu']['cities']['runan']['points'],
+                            quote['owners']['shu']['cities']['yingchuan']['points'])
+        leader = g.state.extension['leaders']['shu']
+        old = g.state
+        self.deal(g, give=self.side(cities=['jiangxia','yingchuan','runan']),
+                  take=self.side(gold=600, grain=1000, treasure=1, officer=255))
+        s = g.state
+        self.assertEqual([c.id for c in s.cities.values() if c.owner == 'shu'], ['xiangyang'])
+        self.assertIn(leader, s.cities['xiangyang'].roster.officer_ids)
+        self.assertEqual(s.cities['jiangxia'].gold, old.cities['jiangxia'].gold)
+        self.assertEqual(s.cities['xiangyang'].gold, old.cities['xiangyang'].gold+600)
+        self.assertEqual(s.cities['nanjun'].grain, old.cities['nanjun'].grain-1000)
+        self.assertEqual(treasures.count(s,'nanjun'),treasures.count(old,'nanjun')-1)
+        self.assertEqual(treasures.count(s,'xiangyang'),treasures.count(old,'xiangyang')+1)
+        self.assertEqual(s.officers[255].faction_id, 'shu')
+        self.assertEqual(s.officers[255].troops, 0)
+        self.assertEqual(s.cities['nanjun'].reserves,old.cities['nanjun'].reserves+old.officers[255].troops)
+        self.assertEqual(command_books.remaining(s,'shu'),command_books.remaining(old,'shu')-1)
+        updated = diplomacy.view(g, s)['exchange']['owners']
+        self.assertNotIn(255, [o['id'] for o in updated['shu']['officers']])
+        self.assertIn('jiangxia',updated['wu']['cities'])
+        self.reject(g,give=self.side(cities=['xiangyang']))
+        saved = g.export_save()
+        g.load_save(saved,g.revision)
+        self.assertEqual(saved,g.export_save())
+
+    def test_bad_bid_cannot_bypass_selection_or_duplicate_stock(self):
+        g = self.start()
+        for side in (dict(cities=['nanyang']),dict(cities=['runan','runan']),dict(cities='runan'),
+                     dict(cities=['nanjun']),dict(officer=146),dict(officer=255),dict(officer=True),
+                     dict(cities=['runan'],treasure=99),dict(cities=['runan'],gold=-20),
+                     dict(cities=['runan'],grain=1),dict(points=999),dict(gold=100)):
+            self.reject(g,envoy=146,give=self.side(**side))
+        self.reject(g,take=self.side(cities=['nanjun']),give=self.side(cities=['runan','yingchuan']))
+        self.reject(g,take=self.side(cities=['nanyang']),give=self.side(cities=['runan','yingchuan']))
+        self.reject(g,take=self.side(gold=100),give=self.side(cities=['runan'],gold=120))
+        self.reject(g,give=self.side(cities=['runan']),partner_city='nanyang')
+        self.reject(g,give=self.side(cities=['runan']),pact='expedition',attack_city='nanyang')
+
+    def test_pool_uses_retained_cities_only_and_never_draws_from_partner(self):
+        g = self.start()
+        give = self.side(cities=['runan'], gold=6000)
+        self.reject(g, give=give)
+        self.reject(g, give=dict(give, pool=1))
+        self.reject(g, give=dict(give, pool=True, gold=6020))
+        self.reject(g, give=dict(give, pool=True), take=self.side(pool=True))
+        old = g.state
+        self.deal(g, give=dict(give, pool=True), take=self.side(officer=255))
+        self.assertEqual(g.state.cities['runan'].gold, old.cities['runan'].gold)
+        self.assertEqual(g.state.cities['nanjun'].gold, old.cities['nanjun'].gold+6000)
+        self.assertEqual(sum(c.gold for c in g.state.cities.values() if c.owner=='shu'), 0)
+        for key, city in g.state.cities.items():
+            self.assertEqual(city.grain, old.cities[key].grain)
+            self.assertEqual(treasures.count(g.state, key), treasures.count(old, key))
+
+    def test_agreement_requires_consent_for_risk_and_never_pays_on_refusal(self):
+        from remake import diplomatic_terms
+        g = self.start()
+        self.assertEqual([diplomatic_terms.chance(n,n-19) for n in (0,10,15,19,20)], [0,0,50,90,100])
+        data = dict(give=self.side(gold=400),pact='alliance')
+        self.reject(g,**data)
+        old = g.state
+        with patch.object(type(old.rng),'next',return_value=99) as draw:
+            self.deal(g,**data,risk=True)
+            self.assertEqual(draw.call_count,1)
+        self.assertFalse(diplomacy.allied(g.state,'shu','wu'))
+        self.assertEqual(g.state.cities['xiangyang'].gold,old.cities['xiangyang'].gold)
+        self.assertEqual(command_books.remaining(g.state,'shu'),command_books.remaining(old,'shu')-1)
+        self.deal(g,give=self.side(cities=['runan']),pact='alliance')
+        self.assertTrue(diplomacy.allied(g.state,'shu','wu'))
+
+    def test_paid_ally_must_depart_or_roll_back_even_after_transfer(self):
+        from remake.strategic_ai import StrategicAI
+        terms = dict(give=self.side(officer=146),envoy=999,pact='expedition',attack_city='nanyang')
+        # Use two non-donors as the earlier envoys.
+        g = self.start()
+        self.order(g,'goodwill',target='wu',envoy=439,resource='gold',amount=1800)
+        self.order(g,'alliance',target='wu',city='jiangxia',duration=12)
+        with patch.object(StrategicAI,'attack_option',return_value=None):
+            self.reject(g,**terms)
+        old = g.state
+        self.deal(g,**terms)
+        self.assertEqual(g.state.officers[146].faction_id,'wu')
+        self.assertEqual(g.state.cities['xiangyang'].reserves,old.cities['xiangyang'].reserves+old.officers[146].troops)
+        march, = g.state.extension['travel']['marches']
+        self.assertEqual((march['owner'],march['target'],march['kind']),('wu','nanyang','attack'))
+        self.assertEqual(command_books.remaining(g.state,'wu'),command_books.remaining(old,'wu')-1)
+        g.validate(g.state)
+
+
 class ObserverDiplomacyTests(unittest.TestCase):
     @staticmethod
     def no_departures(data):

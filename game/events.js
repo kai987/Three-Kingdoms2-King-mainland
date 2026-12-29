@@ -767,7 +767,7 @@
   const fields=aid?'action,aid_reason,duration,grain,request_number,score,success':'action,duration,score,success';
   return row.factions?.length===2&&
    d&&Object.keys(d).sort().join(',')===fields&&
-   ['truce','passage','commerce','renounce','goodwill','alliance','return_captives','request_attack','request_grain','surrender'].includes(d.action)&&
+   ['truce','passage','commerce','renounce','bargain','goodwill','alliance','return_captives','request_attack','request_grain','surrender'].includes(d.action)&&
    (!aid||Number.isSafeInteger(d.grain)&&d.grain>0&&Number.isSafeInteger(d.request_number)&&d.request_number>0&&
     ['accepted','insufficient_surplus','relations'].includes(d.aid_reason)&&d.success===(d.aid_reason==='accepted'))&&
    typeof d.success==='boolean'&&Number.isInteger(d.score)&&d.score>=0&&d.score<=200&&
@@ -1167,6 +1167,8 @@
       if(!d.success)return text(`${envoy}的親善任務未能成功，禮品交還本方。`,`${envoy}の親善は成立せず、贈り物は自勢力へ返却されます。`);
       return text(`${envoy}向${f}送上禮物，改善了雙方關係。`,`${envoy}が${f}に贈り物を届け、両勢力の関係が改善しました。`)+relation;
      }
+     if(d.action==='bargain'&&!d.success)return text('對方拒絕，未交割任何物品或人員。','相手が拒否し、受け渡しは行われませんでした。');
+     if(d.action==='bargain')return text(`${envoy}與${f}完成交割，約定條件已生效。`,`${envoy}と${f}の交渉が成立し、条件を履行しました。`)+relation;
      if(d.action==='truce')return text('已付 300 金，雙方停戰 6 旬。','賠償金300を支払い、6旬の停戦が成立しました。');
      if(d.action==='passage')return text('雙方可互相借道 12 旬。','12旬の相互通行を認めました。');
      if(d.action==='commerce')return text('通商協定生效 12 旬。','12旬の通商協定が成立しました。');

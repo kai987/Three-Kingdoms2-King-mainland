@@ -77,6 +77,189 @@ class Bonds(TestCase):
     def proposal(direction='receive', gold=0, grain=0, equipment='', city=''):
         return dict(direction=direction, gold=gold, grain=grain, equipment=equipment, city=city)
 
+    def test_political_prices_follow_rank_personality_and_actual_opponents(self):
+        from remake import diplomatic_terms as prices, marriage_negotiation as treaty
+        self.start()
+        s = self.state
+        with patch.object(diplomacy,'active_conflicts', wraps=diplomacy.active_conflicts) as conflicts, \
+             patch.object(prices,'strengths', wraps=prices.strengths) as powers:
+            book = h.view(self.g,s)
+            self.assertEqual((powers.call_count,conflicts.call_count),(1,1))
+        a,b = (next(p for p in book['candidates'] if p['key']==k) for k in (951,564))
+        self.assertEqual((a['role'],b['role']), ('ruler','close'))
+        def score(row):
+            return treaty.political_score(row,a,b,50)
+        normal = book['negotiation']['realms']['wu']
+        self.assertGreater(score(normal),treaty.political_score(normal,dict(a,standing=2),b,50))
+        self.assertGreater(score(normal),treaty.political_score(normal,a,dict(b,merit=b['merit']+3),50))
+        diplomacy._change_relation(s,'shu','wu',-60)
+        poor = prices.political_terms(s,())['wu']
+        self.assertLess(score(poor),score(normal)-50)
+        self.assertGreater(poor['gap'],normal['gap'])
+        # Two opposing columns and the reverse front still describe one rival.
+        fronts = [('wei','wu'),('wei','wu'),('wu','wei')]
+        pressure = prices.political_terms(s,fronts)['wu']
+        self.assertEqual(pressure['other_front']['enemies'],['wei'])
+        self.assertGreater(score(pressure),score(poor))
+        self.assertLess(score(prices.political_terms(s,[('wei','shu')])['wu']),score(poor))
+        self.assertEqual(prices.political_terms(s,[('shu','wu')])['wu']['war'],0)
+        diplomacy._change_relation(s,'shu','wu',100)
+        intimate = prices.political_terms(s,fronts)['wu']
+        self.assertEqual((intimate['gap'],intimate['war']),(0,0))
+        self.assertGreater(score(intimate)-b['transfer'],0)
+
+    def test_marriage_cedes_ruler_seat_and_another_town_without_double_spending(self):
+        self.start('wei')
+        self.city='wei'
+        offer=dict(direction='alliance',gold=0,grain=0,equipment='',cities=['wei','beihai'],treasure=0,risk=False)
+        self.reject(action='marry',first=520,second=564,offer=dict(offer,cities=['wei','wei']))
+        self.reject(action='marry',first=520,second=564,offer=dict(offer,cities=['wujun']))
+        old=self.state
+        self.order('marry',first=520,second=564,offer=offer)
+        s=self.state
+        self.assertEqual([s.cities[k].owner for k in offer['cities']],['wu','wu'])
+        self.assertEqual(s.cities['wei'].gold,old.cities['wei'].gold-h.COSTS['treaty'])
+        self.assertTrue(diplomacy.allied(s,'wei','wu'))
+        self.assertEqual(s.extension['leaders']['wei'],520)
+        self.assertTrue(any(520 in c.roster.officer_ids for c in s.cities.values() if c.owner=='wei'))
+        self.reload()
+
+    def test_diplomatic_exchange_releases_only_mutual_prisoners(self):
+        self.start('wei')
+        self.capture(564)
+        self.capture(554)
+        self.capture(525,'wu','wujun')
+        self.capture(146)
+        def offer(k):
+            return dict(cities=[],officer=None,prisoner=k,gold=0,grain=0,treasure=0)
+        def order(k):
+            self.g.command('diplomacy',dict(city='wei',target='wu',envoy=520,action='bargain',
+                partner_city='wujun',give=dict(offer(k),gold=1500),take=offer(525),risk=False,
+                attack_city='',pact='none',secondary=False,spouses=[]),self.g.revision)
+        before=self.g.export_save()
+        with self.assertRaises(GameError):
+            order(146)
+        self.assertEqual(before,self.g.export_save())
+        order(564)
+        self.assertEqual(set(self.state.extension['diplomacy']['prisoners']),{'146','554'})
+        for key,city in ((564,'wujun'),(525,'wei')):
+            self.assertIn(key,self.state.cities[city].roster.officer_ids)
+            self.assertEqual(self.state.officers[key].faction_id,self.state.cities[city].owner)
+        self.reload()
+
+    def test_combined_wedding_uses_identical_prices_and_family_eligibility(self):
+        self.start()
+        def order(first,gold):
+            blank=dict(cities=[],officer=None,prisoner=None,gold=0,grain=0,treasure=0)
+            self.g.command('diplomacy',dict(city='jiangxia',target='wu',envoy=439,action='bargain',
+                partner_city='wujun',give=dict(blank,gold=gold),take=blank,risk=False,
+                attack_city='',pact='marriage_alliance',secondary=False,spouses=[first,564]),self.g.revision)
+        before=self.g.export_save()
+        with self.assertRaises(GameError):
+            order(439,900)
+        self.assertEqual(before,self.g.export_save())
+        order(951,0)
+        self.assertEqual(self.pool['couples'][-1]['parents'],[951,564])
+        self.assertEqual(self.pool['couples'][-1]['agreement'],'alliance')
+        self.assertTrue(diplomacy.allied(self.state,'shu','wu'))
+        self.assertEqual(self.state.cities['jiangxia'].gold,1000)
+        self.reload()
+
+    def test_risky_treaty_failure_spends_only_one_book(self):
+        self.start()
+        before=self.state
+        offer=dict(direction='receive',gold=120,grain=0,treasure=0,cities=[],equipment='',risk=True)
+        with patch.object(type(before.rng),'next',return_value=99) as draw:
+            self.order('marry',first=951,second=564,offer=offer)
+            self.assertEqual(draw.call_count,1)
+        self.assertEqual(self.pool['couples'],[])
+        self.assertEqual(self.state.cities['jiangxia'].gold,before.cities['jiangxia'].gold)
+        self.assertEqual(command_books.remaining(self.state,'shu'),command_books.remaining(before,'shu')-1)
+        self.reload()
+
+    def test_all_but_one_requires_exact_displacement_warning_and_keeps_all_troops(self):
+        self.start('wei')
+        owned = [c for c in self.state.cities.values() if c.owner=='wei']
+        original = {i for c in owned for i in c.roster.officer_ids}
+        excess = len(original) - self.g.catalog.rules.city_officer_capacity
+        self.assertGreater(excess,0)
+        offer = dict(direction='alliance',gold=0,grain=0,equipment='',treasure=0,risk=False,
+                     cities=[c.id for c in owned if c.id!='anping'])
+        self.reject(action='marry',first=520,second=564,offer=offer)
+        old = self.state
+        self.order('marry',first=520,second=564,offer=dict(offer,overflow=excess))
+        s = self.state
+        self.assertEqual([c.id for c in s.cities.values() if c.owner=='wei'],['anping'])
+        retained = s.cities['anping']
+        self.assertIn(520, retained.roster.officer_ids)
+        displaced = original-set(retained.roster.officer_ids)
+        self.assertEqual(len(displaced),excess)
+        self.assertEqual(retained.reserves, old.cities['anping'].reserves+sum(old.officers[k].troops for k in displaced))
+        for k in displaced:
+            self.assertIsNone(s.officers[k].faction_id)
+            self.assertEqual(s.extension['free_locations'][str(k)],'anping')
+        self.reload()
+
+    def test_full_stock_is_not_a_guarantee_and_only_one_kind_is_required(self):
+        self.start()
+        old = self.state
+        available = treasures.count(old,'jiangxia')
+        offer = dict(direction='receive',equipment='',cities=[],risk=False,gold=0,grain=0,treasure=available,pool=True)
+        self.assertEqual([c.id for c in old.cities.values() if c.owner == 'shu'], ['jiangxia'])
+        self.assertEqual(available,2)
+        rel.change(self.state,951,564,-8,'visit')
+        # Ten points of treasure, sixteen needed. Even giving everything only buys a 25% chance.
+        self.reject(action='marry',first=951,second=564,offer=offer)
+        with patch.object(type(old.rng),'next',return_value=25):
+            self.order('marry',first=951,second=564,offer=dict(offer,risk=True))
+        self.assertEqual(treasures.count(self.state,'jiangxia'),available)
+        with patch.object(type(old.rng),'next',return_value=24):
+            self.order('marry',first=951,second=564,offer=dict(offer,risk=True))
+        self.assertEqual(treasures.count(self.state,'jiangxia'),0)
+        self.assertEqual(treasures.count(self.state,'wujun'),treasures.count(old,'wujun')+available)
+        self.assertEqual(self.state.cities['jiangxia'].grain,old.cities['jiangxia'].grain)
+        self.assertEqual(self.state.cities['jiangxia'].gold,old.cities['jiangxia'].gold-100)
+        self.reload()
+
+    def test_pooled_wedding_gifts_protect_fee_and_use_other_towns(self):
+        self.start('wei')
+        self.city='wei'
+        terms=dict(direction='alliance',equipment='',cities=[],risk=False,gold=3600,grain=0,treasure=0)
+        self.reject(action='marry',first=520,second=564,offer=terms)
+        old=self.state
+        total=lambda state:sum(c.gold for c in state.cities.values() if c.owner=='wei')
+        self.order('marry',first=520,second=564,offer=dict(terms,pool=True))
+        self.assertEqual(self.state.cities['wei'].gold,0)
+        self.assertEqual(total(old)-total(self.state),3700)
+        self.assertEqual(self.state.cities['wujun'].gold-old.cities['wujun'].gold,3600)
+        self.reload()
+
+    def test_exchange_both_real_equipment_items_and_reject_wrong_donor(self):
+        from remake import marriage_negotiation as treaty
+        self.start('wei')
+        q=diplomacy.view(self.g,self.state)['exchange']['owners']
+        def eligible(a,b,k):
+            return next(x for x in q[a]['cities'][k]['items'] if x['equipped'] and
+                        f"{x['slot']}:{x['item']}" not in q[b]['owned'])
+        armor=eligible('wei','wu','wei')
+        sword=eligible('wu','wei','wujun')
+        blank=dict(cities=[],officer=None,prisoner=None,gold=0,grain=0,treasure=0)
+        def trade(token):
+            self.g.command('diplomacy',dict(city='wei',target='wu',envoy=520,action='bargain',
+                partner_city='wujun',give=dict(blank,equipment=token,gold=1000),risk=False,
+                take=dict(blank,equipment=sword['token']),attack_city='',pact='none',secondary=False,
+                spouses=[]),self.g.revision)
+        before=self.g.export_save()
+        with self.assertRaises(GameError):
+            trade(sword['token'])
+        self.assertEqual(before,self.g.export_save())
+        trade(armor['token'])
+        for item, owner in ((armor,'wu'),(sword,'wei')):
+            key=self.state.extension['leaders'][owner]
+            self.assertIn(f"{item['slot']}:{item['item']}",treaty._owned(self.state,key))
+            self.assertEqual(getattr(self.state.officers[item['donor']],item['slot']+'_id'),0)
+        self.reload()
+
     def test_treaty_live_balance_and_single_scan(self):
         self.start()
         before = self.g.export_save(compact=True)
@@ -86,17 +269,18 @@ class Bonds(TestCase):
         self.assertEqual(before,self.g.export_save(compact=True))
         self.assertEqual(self.score(951,564),50)
         q = book['negotiation']
-        self.assertEqual((q['gold'], q['grain'], q['realms']['wu']['diplomacy']), (20,1000,6))
-        # 50 - 55 + 6 - 43 = -42. Exactly zero must fail.
-        self.reject(action='marry',first=951,second=564,offer=self.proposal(gold=820))
-        self.reject(action='marry',first=951,second=564,offer=self.proposal(gold=840))
+        self.assertEqual((q['gold'], q['grain'], q['realms']['wu']['diplomacy']), (20,1000,30))
+        self.assertEqual(q['realms']['wu']['gap'], 17)
+        # Relation +30, power -17, position +6, merit +1, transfer -22. Zero still needs explicit risk.
+        self.reject(action='marry',first=951,second=564,offer=self.proposal(gold=120))
+        self.reject(action='marry',first=951,second=564,offer=self.proposal(gold=140))
         rel.change(self.state,951,564,1,'visit')
         books = command_books.remaining(self.state,'shu')
         with patch.object(h,'_candidates',wraps=h._candidates) as scan:
-            self.order('marry',first=951,second=564,offer=self.proposal(gold=840))
+            self.order('marry',first=951,second=564,offer=self.proposal(gold=140))
             self.assertEqual(scan.call_count,1)
         self.assertEqual(command_books.remaining(self.state,'shu'),books-1)
-        self.assertEqual(self.state.cities['jiangxia'].gold,160)
+        self.assertEqual(self.state.cities['jiangxia'].gold,860)
         self.assertEqual(self.state.officers[564].faction_id,'shu')
         self.assertFalse(any(p['owner']=='wu' for p in h._candidates(self.g,self.state)))
         self.reload()
@@ -149,10 +333,11 @@ class Bonds(TestCase):
         self.start()
         self.order('marry', first=951, second=162)
         original = deepcopy(self.pool['couples'][0])
-        offer = self.proposal('alliance', gold=240)
+        rel.change(self.state, 951, 564, -5, 'visit')
+        offer = self.proposal('alliance', gold=60)
         self.reject(action='marry', first=951, second=564, offer=offer)
         self.reject(action='marry', first=951, second=564, secondary=True,
-                    offer=self.proposal('alliance', gold=220))
+                    offer=self.proposal('alliance', gold=40))
         self.assertEqual(self.pool['couples'][0], original)
         before = command_books.remaining(self.state, 'shu')
         self.order('marry', first=951, second=564, secondary=True, offer=offer)
@@ -340,7 +525,7 @@ class Bonds(TestCase):
         from remake import women_debut
         self.start('wei')
         self.city = 'liaoxi'
-        self.order('marry',first=508,second=552,offer=self.proposal('send',gold=100))
+        self.order('marry',first=508,second=552,offer=self.proposal('send',gold=360))
         self.assertIsNone(self.state.officers[508].faction_id)
         self.assertEqual(self.state.extension[women_debut.FIELD]['508'],dict(city='wujun',owner='wu'))
         self.reload()
@@ -406,7 +591,7 @@ class Bonds(TestCase):
         self.city = 'wujun'
         self.g.command('new',dict(seed=2026,faction='wu',households=True,officer_bonds=True),0)
         self.state.officers[525].loyalty = 18
-        self.order('marry',first=564,second=525,offer=self.proposal(gold=1600))
+        self.order('marry',first=564,second=525,offer=self.proposal(gold=2700))
         self.assertEqual(self.state.officers[525].faction_id,'wu')
         self.assertEqual(self.state.officers[525].loyalty,18)
         self.assertEqual(self.pool['couples'][0]['parents'],[525,564])

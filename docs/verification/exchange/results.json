@@ -1,0 +1,81 @@
+{
+  "runtime": {
+    "python": "3.13.16",
+    "node": "24.18.0",
+    "playwright": "1.64.1",
+    "engine": "Chromium, headless"
+  },
+  "build_from_working_tree": {
+    "files": 6200,
+    "bytes": 2142748791,
+    "commit": "48d7e91c32e961ad7dba450b20f232dbc446ab53",
+    "content_sha256": "ed0ffb120ec6b7d21a6540913a23c34c434fbcbc9f282a21061b2f039a18ff9b"
+  },
+  "passed_python": {
+    "families": 97,
+    "diplomacy": 97,
+    "sorties": 118,
+    "equipment": 24
+  },
+  "total_passed": 336,
+  "failed": 0,
+  "skipped": 0,
+  "node_groups": [
+    "diplomacy_ui",
+    "order_confirm",
+    "strategy",
+    "events",
+    "civil_staff",
+    "command_books",
+    "economy_supply_events",
+    "equipment"
+  ],
+  "map": {
+    "check_scripts": 43,
+    "survey": "openings 30 seats 6580 owner changes 60 sections 330 strokes 352",
+    "GIS_edits": 0
+  },
+  "matches": {
+    "campaigns": 29,
+    "unchanged_against_control": 29,
+    "missing": 0,
+    "eligible_pairs": 549,
+    "no_pairs": [
+      "184-02",
+      "188-06",
+      "194-06",
+      "196-06",
+      "197-07",
+      "198-03",
+      "200-01",
+      "201-05",
+      "202-06"
+    ],
+    "control_file_sha256": "bd034ea302fb832ff00f534de5cb57a03abda398179f275080c658a6e493533f"
+  },
+  "browser": [
+    "desktop zh 208-10 Wei, zoom, pan/pinch, polygon hit, max-only price, marital factors, multi-city swap, ruler seat, third party read-only, gold + officer, cancel and resubmit passed",
+    "touch ja 208-10 Wei, zoom, pan/pinch, polygon hit, max-only price, marital factors, multi-city swap, ruler seat, third party read-only, gold + officer, cancel and resubmit passed",
+    "Shu ruler, secondary alliance, 1/8 confirmed, primary retained",
+    "Wu widow with child, send to married foreign ruler, previous family retained",
+    "desktop zh 208-10 Shu, initial -7, gold + grain + treasure, 0 blocked, +1 accepted, cancel/retry and family record passed",
+    "touch ja, 208-10 Shu, friendly diplomatic alliance, no gifts, 36 turns, no annexation option",
+    "desktop zh, 208-10 Wei, imported custody, personal settlement, no cession, one officer recruited",
+    "desktop zh, 207-09 Wei, age 13, diplomatic marriage and relocation without appointment"
+  ],
+  "extra_assertions": [
+    "Both exchange views: local vs pooled cap, one resource unchanged by other controls, rate visible while editing, equipment cleared on a change of handoff city.",
+    "Shu: at affinity 42, all two treasures give 10 of 16 required points. Rolls 24 and 25 exercise both outcomes."
+  ],
+  "superseded": [
+    "Initial fixed-price expectations changed after the relationship and power terms changed. Retested both sides of the threshold.",
+    "A touch test tapped a neighboring city. The final test picks an exposed point inside the district and checks the resulting selection.",
+    "A browser run overlapping the rebuild timed out waiting for startup. Final checks ran after the complete build.",
+    "The first comparison lacked game/config. The control rerun used archived code and configuration with the same unmodified data.",
+    "The new equipment assertion initially lacked the test module import. Corrected and reran the full group."
+  ],
+  "limits": [
+    "One starting faction per opening. No long-term simulation or production deployment.",
+    "Touch tests use mobile emulation at 932 x 430, not a physical phone."
+  ]
+}

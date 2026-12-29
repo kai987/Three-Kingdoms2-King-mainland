@@ -21,6 +21,7 @@ CURRENT_STAGES = ((100, 'intimate'), (70, 'friendly'), (NORMAL, 'normal'),
                   (30, 'discord'), (1, 'hostile'), (0, 'hateful'))
 LIMITS = {'gold': (5000, 100), 'grain': (20000, 400), 'treasure': (9, 1)}
 PARAMETERS = {
+    'bargain': {'risk', 'partner_city', 'give', 'take', 'pact', 'attack_city', 'spouses', 'secondary'},
     'goodwill': {'resource', 'amount'},
     'alliance': {'duration'},
     'return_captives': {'prisoner'},
@@ -319,10 +320,10 @@ def view(game, state):
         if modern(state):
             result['version'] = CURRENT
         return result
-    return command_options(game, state, state.player)
+    return command_options(game, state, state.player, exchange=True)
 
 
-def command_options(game, state, owner, *, hostile=None, council=None, candidates=None):
+def command_options(game, state, owner, *, hostile=None, council=None, candidates=None, exchange=False):
     result = dict(max_turns=MAX_TURNS, can_command=False, cities=[], targets=[])
     own = _holdings(state, owner) if council is None else council.sorted_cities.get(owner)
     if not own:
@@ -384,6 +385,11 @@ def command_options(game, state, owner, *, hostile=None, council=None, candidate
             if target['id'] in trades:
                 target['trade'] = trades[target['id']]
                 target['actions']['trade'] = True
+    if exchange and result['cities']:
+        from . import diplomatic_exchange
+        if hostile is None:
+            hostile = active_conflicts(state)[1]
+        result['exchange'] = diplomatic_exchange.board(game, state, travelling, result['targets'], hostile)
     return result
 
 
@@ -663,7 +669,8 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
     except (TypeError, ValueError):
         raise GameError('請選擇可行動的本城使者。') from None
     own, other = _holdings(state, owner), _holdings(state, target)
-    available = {o.runtime_id:o for o in _envoys(state, city, game._march_ids(state))}
+    away = game._march_ids(state)
+    available = {o.runtime_id:o for o in _envoys(state, city, away)}
     if ident not in available or not other:
         raise GameError('請選擇可行動的本城使者及仍有城池的勢力。')
     envoy = available[ident]
@@ -689,8 +696,11 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
         if not aid.get(key, {}).get('amount'):
             raise GameError('該城未面臨缺糧，或本方有足夠的糧可及時調撥。')
     option = _options(game, state, owner, target, own, other, aid.values())
-    if modern(state) and (action in dynamic.ACTIONS or action == 'surrender'):
-        dynamic.options(state, owner, option, active_conflicts(state)[1])
+    if action == 'bargain' or (modern(state) and (action in dynamic.ACTIONS or action == 'surrender')):
+        hostile = active_conflicts(state)[1]
+        dynamic.options(state, owner, option, hostile)
+    if action == 'bargain' and player_turn:
+        option['actions']['bargain'] = True
     if not option['actions'].get(action):
         raise GameError('目前外交感情或戰局條件不符合。')
     command_books.require(state, owner, 'diplomacy')
@@ -705,7 +715,12 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
         return
     details = {}
     event_city = city_id
-    if action in dynamic.ACTIONS:
+    if action == 'bargain':
+        from . import diplomatic_exchange
+        command_books.spend(state, city, 'diplomacy')
+        success = diplomatic_exchange.settle(game, state, city, other, ident, payload, option, away, hostile)
+        score = relation(state, owner, target)
+    elif action in dynamic.ACTIONS:
         score = dynamic.sign(state, city, target, other, action)
     elif action == 'goodwill':
         score = _goodwill(state, city, envoy, target, other, score, payload, game=game)
@@ -749,10 +764,11 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
             _accept_surrender(game, state, owner, target, other)
     if current and action in {'return_captives', 'request_attack', 'surrender'}:
         score = _request_result(state, owner, target, success)
-    command_books.spend(state, state.cities[city_id], 'diplomacy')
+    if action != 'bargain':
+        command_books.spend(state, state.cities[city_id], 'diplomacy')
     state.extension['officer_actions'][str(ident)] = state.turn
     result = '達成' if success else '遭拒'
-    names = {'truce':'停戰','renounce':'解盟','passage':'借道','commerce':'通商協定',
+    names = {'bargain':'綜合交涉','truce':'停戰','renounce':'解盟','passage':'借道','commerce':'通商協定',
              'goodwill':'親善','alliance':'同盟','return_captives':'歸還俘虜',
              'request_attack':'請求攻擊','request_grain':'請求糧援','surrender':'勸告投降'}
     game._note(state, f'{game.person_name(state, ident)}向{target_name}提出{names[action]}，結果：{result}。')

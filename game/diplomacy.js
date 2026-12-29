@@ -8,6 +8,7 @@
  };
  const actions={
   goodwill:{name:['親善','親善'],note:['派使節送出資金、兵糧或寶物，改善兩勢力的外交感情。','使者が資金・兵糧・宝を贈り、両勢力の外交感情を改善します。']},
+  bargain:{name:['綜合交涉','一括交渉'],note:['割城時，府庫、存糧與預備兵隨城移交，武將及所部撤往保留城。割讓交割城時由其餘城池接替。轉仕武將不帶兵。','割譲時に金・備蓄・予備兵も移り、武将と部隊は残る都市へ退きます。受渡都市を割譲すると他の都市で決済します。移籍武将は兵を残します。']},
   trade:{name:['友好貿易','友好交易'],note:['平常（普通，50）以上且商路暢通時可即時交割。每對勢力每旬首次成交感情 +1。對方會保留口糧與軍需，只列出有供需的報價。','普通（50）以上で交易路があれば即時に決済します。両勢力間で毎旬初回の取引は外交感情 +1。相手の食糧・軍需の備蓄を除き、取引可能な条件だけを表示します。']},
   commerce:{modern:true,name:['通商協定','通商協定'],note:['近三旬曾交易且感情達 50，簽約 12 旬。每批買糧少付 1 金，買寶少付 5 金，每旬首次成交感情改為 +2。','直近3旬に取引があり、外交感情50以上で12旬の協定を結びます。購入時に兵糧は1口につき金1、宝は金5引き。毎旬初回の取引は外交感情 +2。']},
   truce:{modern:true,name:['停戰','停戦'],note:['感情低於 50、無在途進攻或攻勢預警時，派出城付給對方 300 金。停戰 6 旬，每月感情 +5，最多回升至 50。','外交感情50未満で進軍・攻勢予告がない時、派遣元が相手に金300を支払い6旬停戦します。毎月の外交感情 +5、上限50。']},
@@ -47,7 +48,7 @@
     Array.isArray(data()?.cities)&&Array.isArray(data()?.targets);
   };
   const identity=()=>JSON.stringify([getView()?.catalog?.scenario_id,getView()?.game?.seed,getView()?.game?.player]);
-  let active=null,pending=false;
+  let active=null,pending=false,agreement=null;
   const showing=()=>!!active&&dialog?.open===true&&!!dialog.querySelector('[data-diplomacy-dialog]');
   const canOpen=()=>validCampaign()&&!isBusy();
   const unavailable=()=>text('目前不符合此項外交指令的條件。','現在はこの外交指令の条件を満たしていません。');
@@ -71,7 +72,7 @@
   function selection(){
    const current=data(),draft=active.draft;
    const trading=draft.action==='trade';
-   const partners=trading?current.targets.filter(t=>t.trade?.length):current.targets;
+   const partners=draft.action==='bargain'?current.targets.filter(t=>t.actions.bargain):trading?current.targets.filter(t=>t.trade?.length):current.targets;
    const target=find(partners,draft.target)||partners.find(t=>t.trade?.some(q=>q.city===draft.city))||partners[0];
    const cities=trading?current.cities.filter(c=>target?.trade.some(q=>q.city===c.id)):current.cities;
    const city=find(cities,draft.city)||cities[0];
@@ -101,6 +102,10 @@
    if(!city||!target||!envoy||!current.can_command||target.actions?.[draft.action]!==true)return null;
    const commandData={action:draft.action,city:city.id,envoy:envoy.id,target:target.id};
    switch(draft.action){
+    case 'bargain':{
+     const terms=agreement?.();
+     return terms?{...commandData,...terms}:null;
+    }
     case 'goodwill':{
      const amount=bounded(draft.amount,maximum);
      return amount>=minimum&&(!modern()||route)?{...commandData,resource:draft.resource,amount}:null;
@@ -213,6 +218,8 @@
    const focused=hadDialog?doc?.activeElement?.id:null,scroll=hadDialog?dialog.scrollTop:0;
    const relationsOpen=hadDialog&&dialog.querySelector('[data-diplomacy-relations]')?.open;
    const row=selection(),{current,draft,city,target,envoys,envoy}=row;
+   agreement=null;
+   const exchange=draft.action==='bargain'&&target&&envoy&&current.exchange;
    const action=actions[draft.action],allowed=target?.actions?.[draft.action]===true;
    const chance=allowed&&envoy?.chances?.[target?.score]?.[draft.action];
    const note=modern()&&draft.action==='alliance'
@@ -230,11 +237,11 @@
     ${target?`<p class="small" data-diplomacy-stage="${escape(target.stage)}">${text('外交感情','外交感情')} · <strong>${escape(sentiment(target))}</strong>　${text('同盟','同盟')} · ${escape(alliance(target))}　${escape(terms(target))}</p>`:''}
     <div class="diplomacy-fields">
      ${field('diplomacy-target',text('交涉勢力','交渉相手'),target?.id,row.partners.map(t=>[t.id,translate(factionName(t.id))+' · '+sentiment(t)]))}
-     ${field('diplomacy-action',text('外交指令','外交指令'),draft.action,Object.entries(actions).filter(([,item])=>!item.modern||modern()).map(([id,item])=>[id,text(...item.name)]))}
+     ${field('diplomacy-action',text('外交指令','外交指令'),draft.action,Object.entries(actions).filter(([key,item])=>(key!=='bargain'||(current.exchange&&root.GameExchange))&&(!item.modern||modern())).map(([id,item])=>[id,text(...item.name)]))}
      ${field('diplomacy-city',text('派出城池','派遣元の都市'),city?.id,row.cities.map(c=>[c.id,translate(cityName(c.id))]))}
      ${field('diplomacy-envoy',text('使節武將','使者の武将'),envoy?.id,envoys.map(row=>[row.id,envoyLabel(row)]))}
     </div>
-    ${extra(row)}
+    ${exchange?'<div data-exchange></div>':extra(row)}
     ${Number.isFinite(chance)?`<p data-negotiation-chance>${text('預計成功率','成功率の見込')} <strong>${chance}%</strong> · ${text('政治、知力、德與外交感情','政治・知力・徳と外交感情')}${draft.action==='goodwill'?text('，抵達時依關係、禮品與庫容結算。','。到着時の関係、贈り物と倉庫の空きに応じて判定。'):''}</p>`:''}
     <p class="small">${escape(note)}</p>
     ${!allowed&&target?`<p class="small" role="status">${unavailable()}</p>`:''}
@@ -242,7 +249,7 @@
     ${books?.html(getView(),{kind:'diplomacy',locale:locale()})||''}
     ${feedback?`<p class="small" role="status">${escape(feedback)}</p>`:''}
    </section>`;
-   const total=row.quote?`<output id="trade-total" data-l10n-native="${locale()}" for="diplomacy-lots" aria-live="polite">${escape(tradeSummary(row.quote,Number(draft.lots)))}</output>`:'';
+   const total=exchange?'<output id="exchange-rate" aria-live="polite"></output>':row.quote?`<output id="trade-total" data-l10n-native="${locale()}" for="diplomacy-lots" aria-live="polite">${escape(tradeSummary(row.quote,Number(draft.lots)))}</output>`:'';
    const wedding=options.openMarriage&&city&&!isPreview()?'<button type="button" id="diplomacy-marriage">'+native(text('外交聯姻','外交婚'))+'</button>':'';
    openDialog('外交',body,`${total}${wedding}<button type="button" data-cancel>${native(text('關閉','閉じる'))}</button><button type="button" id="diplomacy-submit" class="primary" ${usable(row)?'':'disabled'}>${native(text(...action.name))}</button>`);
    if(!showing())return;
@@ -278,6 +285,13 @@
      text(`請輸入 1 至 ${row.quote.maximum} 的整數。`,`1～${row.quote.maximum}の整数を入力してください。`);
     query('diplomacy-submit').disabled=!usable(row);
    };
+   if(exchange){
+    const onChange=()=>{query('diplomacy-submit').disabled=!usable(row);};
+    agreement=root.GameExchange.mount(dialog.querySelector('[data-exchange]'),row,{
+     view:getView(),map:options.exchangeMap,t:text,translate,city:k=>translate(cityName(k)),
+     faction:k=>translate(factionName(k)),readFamily:options.readFamily,onChange});
+    onChange();
+   }
    query('diplomacy-submit').onclick=submit;
    i18n?.apply?.();
    if(focused)query(focused)?.focus?.({preventScroll:true});
@@ -295,6 +309,7 @@
    if(active===token&&showing()&&active.identity===identity()){
     active.receipt=done&&row.quote?{...row.quote,batches:draft.batches}:null;
     active.draft.lots=1;
+    if(done)delete active.draft.agreement;
     active.result=done?(modern()&&draft.action==='goodwill'?'sent':'done'):'blocked';
     render();
    }

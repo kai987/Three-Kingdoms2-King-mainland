@@ -535,33 +535,41 @@
  function marriageTerms(q,b){
   return b.recruit?{diplomacy:0,owned:b.owned}:q.realms[b.owner];
  }
- function marriageScore(book,a,b,offer){
+ function marriageScore(book,a,b,offer,t,faction){
   const q=book.negotiation,realm=marriageTerms(q,b),own=q.cities[a.city];
   const bond=50+(book.social?(a.bonds?.[b.key]??0):0);
   const item=own.items.find(i=>i.token===offer.equipment);
-  const transfer=offer.direction==='alliance'?-realm.alliance:offer.direction==='send'?a.worth:-b.worth;
-  const gifts=offer.gold/q.gold+offer.grain/q.grain+(item?.points||0)+(q.land[offer.city]?.points||0);
-  return {bond,transfer,item,gifts,score:bond-q.resistance+realm.diplomacy+transfer+gifts};
+  const politics=b.recruit?null:root.GameExchange.political(realm,a,b,bond,t,faction);
+  const transfer=b.recruit?-b.worth:offer.direction==='alliance'?-realm.alliance:offer.direction==='send'?a.transfer:-b.transfer;
+  let stock=offer.gold/q.gold+offer.grain/q.grain+offer.treasure*q.treasure_points;
+  if(offer.cities.includes(a.city))stock=(offer.pool?stock:0)-q.fee/q.gold;
+  const gifts=stock+(item?.points||0)+offer.cities.reduce((sum,k)=>sum+q.land[k].points,0);
+  const score=(politics?50+politics.points:bond)-q.resistance+transfer+gifts;
+  return {bond,transfer,item,gifts,score,politics,rate:b.recruit?(score>0?100:0):root.GameExchange.chance(gifts,score)};
  }
  function readOffer(host){
   const pick=name=>input(host,'offer-'+name);
   return {direction:pick('direction'),gold:Number(pick('gold')),grain:Number(pick('grain')),
-   equipment:pick('equipment'),city:pick('city')};
+   equipment:pick('equipment'),treasure:Number(pick('treasure')),
+   cities:Array.from(host.querySelectorAll('[data-check]:checked'),e=>e.dataset.check),
+   overflow:Number(host.querySelector('[data-terms]').dataset.overflow||0),
+   pool:!!host.querySelector('[name="offer-pool"]:checked'),
+   risk:!!host.querySelector('[name="offer-risk"]:checked')};
  }
  function treatyConfirm(view,payload,locale,cityName,translate){
   const book=familyBooks.get(view),offer=payload.offer;
   if(!offer||!book?.negotiation)return '';
   const t=(zh,ja)=>locale==='ja'?ja:zh;
   const a=familyCandidate(view,payload.first),b=familyCandidate(view,payload.second);
-  const {score,item}=marriageScore(book,a,b,offer);
+  const {score,item,rate}=marriageScore(book,a,b,offer,t,k=>k);
   const place=k=>cityName?.(k)??k;
   const cost=b.recruit?t('安置耗用','受入費用'):t('另贈','贈与');
   return ' · '+[t(...treatyModes[offer.direction]),politicalRank(t,a,b),t('評分 ','評価 ')+signed(score),
-   cost+' '+offer.gold+' 金 / '+offer.grain+t(' 糧',' 兵糧'),
-   item&&(translate?.(item.name,locale)??item.name)+' · '+t(item.label,item.ja),
-   offer.city&&t('割讓','割譲 ')+place(offer.city)+t('及存糧、府庫與預備兵','と備蓄・金・予備兵'),
+   cost+' '+offer.gold+' 金 / '+offer.grain+t(' 糧',' 兵糧')+' / '+offer.treasure+t(' 寶',' 宝'),t('成功率 ','成功率 ')+rate+'%',
+   offer.pool&&root.GameExchange.poolText(t),root.GameExchange.releaseText(offer.overflow,t),offer.risk&&root.GameExchange.riskText(t),item&&(translate?.(item.name,locale)??item.name)+' · '+t(item.label,item.ja),
+   offer.cities.length>0&&t('割讓','割譲 ')+offer.cities.map(place).join('、')+t('及存糧、府庫與預備兵','と備蓄・金・予備兵'),
    offer.direction==='alliance'?t('雙方留任，同盟至少 ','双方の所属を維持、同盟 ')+book.negotiation.duration+t(' 旬',' 旬以上'):
-    ((offer.direction==='send'?a:b).uncommissioned?t('遷居，滿 15 歲方可入仕 · ','転居、仕官は15歳から・'):t('調入','移籍先 '))+place(offer.direction==='send'?b.city:a.city)+t('，解除聯姻不返還。','。離婚しても戻りません。')
+    ((offer.direction==='send'?a:b).uncommissioned?t('遷居，滿 15 歲方可入仕 · ','転居、仕官は15歳から・'):t('調入','移籍先 '))+place(offer.direction==='send'?b.city:offer.cities.includes(a.city)?Object.keys(book.negotiation.land).sort().find(k=>!offer.cities.includes(k)):a.city)+t('，解除聯姻不返還。','。離婚しても戻りません。')
   ].filter(Boolean).join(' · ');
  }
  function negotiationPanel(ctx,host,a,b){
@@ -589,18 +597,34 @@
   }
   const none=['',t('無','なし')];
   panel.innerHTML='<strong>'+politicalRank(t,a,b)+'</strong>'+field(t('聯姻方向','婚姻の方向'),select('offer-direction',directions.map(k=>[k,t(...treatyModes[k])])))+
-   '<div data-terms></div><output data-score aria-live="polite"></output>';
+   '<p data-fronts></p><div data-terms></div><output data-score aria-live="polite"></output>';
   const fields=panel.querySelector('[data-terms]'),status=panel.querySelector('[data-score]');
-  function update(){
+  function update(event){
+   const risk=panel.querySelector('[name=offer-risk]');
+   if(event?.target!==risk)risk.checked=false;
    const offer=readOffer(panel);
+   const stock=root.GameExchange.available(q.land,a.city,offer,q.fee);
+   for(const label of fields.querySelectorAll('[data-stock]')){
+    const key=label.dataset.stock,step=q[key]||1;
+    const max=Math.floor(Math.min(stock[key],other[key])/step)*step;
+    label.textContent=String(max);
+    fields.querySelector('[name=offer-'+key+']').max=max;
+   }
+   const room=Object.values(q.land).reduce((n,r)=>n+r.room,0)+(offer.direction==='send'&&!a.uncommissioned?1:offer.direction==='receive'&&!b.uncommissioned?-1:0);
+   const excess=Math.max(0,offer.cities.reduce((n,k)=>n+q.land[k].count+q.land[k].room,0)-room);
+   fields.dataset.overflow=String(excess);
    const valid=Array.from(fields.querySelectorAll('input[type=number]')).every(x=>x.value!==''&&x.validity.valid);
-   const {bond,transfer,gifts,score}=marriageScore(book,a,b,offer);
-   submit.disabled=!valid||score<=0;
-   const lines=[t('親善 ','親密度 ')+bond+' − '+q.resistance,t('外交 ','外交 ')+signed(realm.diplomacy),
-    (offer.direction==='alliance'?t('結盟 ','同盟 '):t('武將 ','武将 '))+signed(transfer)];
+   const {bond,transfer,gifts,score,rate,politics}=marriageScore(book,a,b,offer,t,ctx.faction);
+   risk.parentElement.hidden=!valid||rate===100||!rate;
+   submit.disabled=!valid||!rate||(rate!==100&&!risk.checked);
+   const lines=politics?[politics.line,t('基礎 ','基本 ')+signed(50-q.resistance)]:[t('親善 ','親密度 ')+bond+' − '+q.resistance];
+   lines.push((offer.direction==='alliance'?t('結盟 ','同盟 '):t('轉仕 ','移籍 '))+signed(transfer));
+   panel.querySelector('[data-fronts]').textContent=politics?.fronts||'';
+   if(excess)lines.push(root.GameExchange.releaseText(excess,t));
    if(valid)lines.push(t('出價 ','提示 ')+signed(gifts));
-   status.textContent=lines.join('　')+'　'+(valid?t('總分 ','評価 ')+signed(score)+
-     (score>0?t(' · 可成交',' · 成立可能'):t(' · 還差 ',' · あと ')+(1-score)+t(' 分',' 点')):
+   const guide=b.recruit?'':root.GameExchange.guide(t,1-score,q,q.land,offer.cities);
+   status.textContent=t('成功率 ','成功率 ')+(valid?rate:0)+'% · '+lines.join('　')+'　'+(valid?
+    t('總分 ','評価 ')+signed(score)+' · '+guide:
      t('請按標示單位輸入可用數量。','利用可能な数量を指定の単位で入力してください。'));
    status.classList.toggle('accepted',!submit.disabled);
   }
@@ -608,19 +632,27 @@
    const mode=input(panel,'offer-direction');
    const amount=(key,label)=>{
     const max=Math.floor(Math.min(own[key],other[key])/q[key])*q[key];
-    return field(label+' · '+q[key]+t(' 換 1 分，上限 ',' で1点、上限 ')+max,
+    return field(label+' · '+q[key]+t(' 換 1 分，上限 ',' で1点、上限 ')+'<span data-stock="'+key+'">'+max+'</span>',
      '<input type="number" name="offer-'+key+'" value="0" min="0" step="'+q[key]+'" max="'+max+'" required>');
    };
    const items=own.items.filter(i=>!realm.owned.includes(i.slot+':'+i.item));
-   const land=Object.entries(q.land).filter(([k,x])=>k!==a.city&&x.count<=own.room+(mode==='send'&&!a.uncommissioned?1:mode==='receive'&&!b.uncommissioned?-1:0));
-   fields.innerHTML=amount('gold',t('金錢','金'))+amount('grain',t('糧食','兵糧'))+
+   const limit=Math.min(own.treasure,other.treasure);
+   const treasure=b.recruit?'<input name="offer-treasure" type="hidden" value="0">':
+    field(t('寶物 · 每件 ','宝 · 1個 ')+q.treasure_points+t(' 分，上限 ',' 点、上限 ')+'<span data-stock="treasure">'+limit+'</span>',
+     '<input name="offer-treasure" type="number" value="0" min="0" max="'+limit+'" required>');
+   fields.innerHTML=(b.recruit?'':'<label class="exchange-risk exchange-pool"><input type="checkbox" name="offer-pool">'+root.GameExchange.poolText(t)+'</label>')+
+     amount('gold',t('金錢','金'))+amount('grain',t('糧食','兵糧'))+treasure+
      field(b.recruit?t('裝備 · 交降將保管','装備・降将の予備へ'):t('裝備 · 交對方君主入庫','装備・相手君主の予備へ'),select('offer-equipment',[none,...items.map(i=>
       [i.token,t(i.label,i.ja)+' · '+(root.GameI18n?.t?.(i.name)??i.name)+(i.equipped?t('（卸下）','（外す）'):'')+' +'+i.points])]))+
      (b.recruit?'<input type="hidden" name="offer-city"><small>'+t('金糧用於安置，只收編所選一人。解除婚姻後仍留任。','金と兵糧は受け入れに使い、選んだ一人だけが加入します。離婚後も所属は変わりません。')+'</small>':
-     field(t('割讓城池','割譲都市'),select('offer-city',[none,...land.map(([k,x])=>[k,city(k)+' +'+x.points])]))+
+     '<div data-marriage-chart></div>'+
     '<small>'+(mode==='alliance'?t('雙方各自留任，同盟至少 ','双方の所属を維持。同盟 ')+q.duration+t(' 旬，原期限較長時保留原期限。',' 旬以上。従来の期限のほうが長ければ維持します。'):
       t('轉仕者原兵留城，解除聯姻後仍留任。忠誠低時宜及時賞賜。','移籍時に兵を残し、離婚後も所属は変わりません。忠誠の低い武将には早めに褒美を与えましょう。'))+
-     t('割城時武將撤回本城，府庫、糧食及預備兵隨城移交。','割譲時は武将を当都市に移し、金・兵糧・予備兵は都市と共に譲ります。')+'</small>');
+     t('武將撤往保留城，府庫、糧、寶與預備兵隨城移交。割讓本城時不重複計入本城金糧寶。','武将は残る都市へ退き、金・兵糧・宝・予備兵は都市と共に移ります。割譲都市の物資は二重計上しません。')+'</small>')+
+     '<label class="exchange-risk" hidden><input type="checkbox" name="offer-risk">'+root.GameExchange.riskText(t)+'</label>';
+   root.GameExchange.maxima(fields,t);
+   if(!b.recruit)root.GameExchange.territories(fields.querySelector('[data-marriage-chart]'),{
+    view:ctx.view(),target:b.owner,t,city,faction:ctx.faction,map:ctx.exchangeMap,change:update,own:{land:q.land,picks:[]}});
    update();
   }
   panel.querySelector('[name=offer-direction]').onchange=rebuild;

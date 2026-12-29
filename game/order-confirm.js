@@ -146,6 +146,7 @@
   }
   if(kind==='field_response'&&payload.action==='repair')action+=' · '+view.catalog.map_field.price+' 金';
   if(kind==='diplomacy')action=root.GameDiplomacy?.actionName(payload.action,locale)||action;
+  if(kind==='diplomacy'&&payload.action==='bargain')action+=' · '+root.GameExchange.confirm(view,payload,locale,options);
   if(kind==='diplomacy'&&payload.action==='truce')action+=' · 300 金';
   if(kind==='diplomacy'&&payload.action==='trade'){
    const partner=view.catalog.diplomacy.targets.find(t=>t.id===payload.target);
