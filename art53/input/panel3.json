@@ -1,0 +1,8 @@
+{
+  "prompt": "Inpaint the FIRST image only. This is a game restoration underpainting texture atlas of four panoramic horizontal strips stacked vertically, ONE column, each strip is only a closeup of the top of the head and the crown. Do not zoom out or add the rest of the face. Keep exact framing, ratio, pixel registration, row boundaries, zero gutters. Retouch in each and every frame: remove ALL the strings of beads and all the dangling threads from the crowns, BOTH front and back, red and white strands, including the faint blurred ones in the background to either side of hair. The whole space under each brim should be free of strings, pearls or hanging jewelry. Restore only what was obscured by those very narrow threads with matching delicate painterly brushwork. Keep the exact original black and red rectangular lacquer crown boards with their gold trim and their ornamented golden black connecting caps and golden horizontal pins. Keep all original faces and hair, background, hue, atmosphere, soft cast shadows and light. Preserve all other details pixel for pixel. Absolutely no additional decorations, text, borders or layout changes. Historical Chinese realist oil painting. Second image is only a reference for oil paint texture; do not depict anything from it.",
+  "refs": [
+    "build/art53/work/ref3.png",
+    "game/assets/loading/history/record-183.webp"
+  ],
+  "file": "generated_images/exec-ea202058-30e4-41b0-807b-913c31090f0d.png"
+}
