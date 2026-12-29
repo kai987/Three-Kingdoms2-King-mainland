@@ -1,7 +1,8 @@
 """Local public works. Quotes are read-only, orders pre-fund one contract,
 and the council commits at most one shift per town per ten-day period.
 """
-from .works_catalog import BY_CITY, OPTIONS, PLANS, RIVERS, ROADS, WATER
+from . import irrigation
+from .works_catalog import BY_CITY, CATCHMENTS, OPTIONS, PLANS, RIVERS, ROADS, WATER
 
 FIELD = 'public_works'
 GOODS = ('timber', 'iron', 'tools')
@@ -34,23 +35,23 @@ def benefit(state, city, effect):
 
 
 def crop_bonus(state, city):
-    jobs = records(state) if state else None
-    if not jobs:
-        return 0
-    return sum(WATER[k].crop for k in BY_CITY.get(city, ())
-               if k in WATER and k in jobs and not jobs[k]['left'])
+    return irrigation.bonus(state, city, 'crop')
 
 
 def protections(state, turn):
-    """Snapshot once for a weather step, including replay of an earlier turn."""
+    """One snapshot for a weather step. Apply the dated local and partial shares."""
     result = {}
     for key, job in records(state).items():
         if key not in WATER or job['left'] or job.get('water_since', turn+1) > turn:
             continue
-        city = PLANS[key].city
-        risk = result.setdefault(city, dict(flood=0, drought=0))
-        for kind in risk:
-            risk[kind] = min(60, risk[kind] + getattr(WATER[key], kind))
+        for city in CATCHMENTS[key]:
+            if city not in state.cities:
+                continue
+            if city != PLANS[key].city and job.get('irrigation_since', turn+1) > turn:
+                continue
+            risk = result.setdefault(city, dict(flood=0, drought=0))
+            for kind in risk:
+                risk[kind] = min(60, risk[kind] + irrigation.percent(key, job, city, kind, turn))
     return result
 
 
@@ -58,7 +59,7 @@ def _capacity_bonus(state, keys, departure):
     # An in-flight convoy keeps the limit at its own date of dispatch.
     jobs = records(state)
     turn = state.turn if departure is None else departure
-    return sum((5 if k in WATER else PLANS[k].gain) for k in keys
+    return sum(((5*(4-irrigation.level(jobs[k], turn))+2)//4 if k in WATER else PLANS[k].gain) for k in keys
                if k in jobs and not jobs[k]['left'] and jobs[k]['finish'] < turn)
 
 
@@ -116,17 +117,28 @@ def shift(state, city, key, capacity):
     return min(capacity, PLANS[key].crew, records(state)[key]['left'])
 
 
+def extra_due(state, city):
+    if irrigation.pending(state, city):
+        return True
+    jobs = records(state)
+    return any('care' in jobs[k] and ('repair' in jobs[k] or irrigation.due(jobs[k]) == state.turn)
+               for k in BY_CITY.get(city, ()) if k in jobs)
+
+
 def workers(state, city, date=None):
     key = active(state, city)
-    if not key:
+    extra = extra_due(state, city)
+    if not key and not extra:
         return 0
     capacity = available(state, city, date=date)
-    hands = shift(state, city, key, capacity)
+    hands = shift(state, city, key, capacity) if key else 0
+    turns = 0
     if date:
-        # A forecast holds staffing steady, but cannot keep a finished crew
-        # in the fields' deductions through every future winter.
         turns = max(0, ((date[0]-state.year)*12 + date[1]-state.month)*3 - (state.day-1)//10)
-        return min(hands, max(0, records(state)[key]['left'] - turns*hands))
+        if key:
+            hands = min(hands, max(0, records(state)[key]['left'] - turns*hands))
+    if not turns and extra:
+        hands += sum(irrigation.assigned(state, city, capacity, building=hands).values())
     return hands
 
 
@@ -220,13 +232,18 @@ def view(game, state):
                    gain=plan.gain, left=plan.shifts)
         row.update(effect_details(key))
         if job:
-            row.update(job)
-        if home.owner == state.player and phase in ('ready', 'active'):
+            row.update({k: v for k, v in job.items() if k not in ('care', 'repair')})
+        capacity = supply = None
+        local = home.owner == state.player
+        if local and (phase in ('ready', 'active') or (key in WATER and phase == 'complete')):
             if city not in supplies_by_city:
-                if not supplies_by_city:
+                if batch is None:
                     batch = workforce.index(state, industry.pool(state))
                 supplies_by_city[city] = available(state, city, batch), supplies(state, home)
             capacity, supply = supplies_by_city[city]
+        if key in WATER:
+            row['irrigation'] = irrigation.details(state, key, job, capacity, supply)
+        if local and phase in ('ready', 'active'):
             if job:
                 row['hands'] = shift(state, city, key, capacity)
             else:
@@ -289,20 +306,37 @@ def commission(game, state, home, batch, gold_floor, grain_floor):
 
 def shifts(state, pool):
     from . import workforce, industry
-    running = [(k, PLANS[k].city) for k, job in pool.get(FIELD, {}).items() if job['left']]
-    if not running:
-        return {}
-    batch = workforce.index(state, industry.pool(state))
-    return {k: shift(state, city, k, available(state, city, batch)) for k, city in running}
+    jobs = pool.get(FIELD, {})
+    running = {PLANS[k].city: k for k, job in jobs.items() if job['left']}
+    cities = dict.fromkeys(running)
+    for k, job in jobs.items():
+        if 'care' in job and ('repair' in job or irrigation.due(job) == state.turn):
+            cities[PLANS[k].city] = None
+    cities.update(pool.get(irrigation.PENDING, {}))
+    building, extra = {}, {}
+    if cities:
+        batch = workforce.index(state, industry.pool(state))
+        for city in sorted(cities):
+            capacity = available(state, city, batch)
+            key = running.get(city)
+            if key:
+                building[key] = shift(state, city, key, capacity)
+            extra[city] = irrigation.assigned(state, city, capacity, building=building.get(key, 0))
+    return building, extra
 
 
 def advance(game, state, pool, assignments):
     from . import strategy, observer
+    assignments, extra = assignments
+    irrigation.settle(state, pool, extra)
     # Legacy completed works lack a dated weather receipt. Do not change
     # the weather already experienced or replayed from a pre-upgrade save.
     for key, job in pool.get(FIELD, {}).items():
-        if key in WATER and not job['left'] and 'water_since' not in job:
-            job['water_since'] = state.turn + 1
+        if key in WATER and not job['left']:
+            if 'water_since' not in job:
+                job['water_since'] = state.turn + 1
+            if 'irrigation_since' not in job or job['water_since'] > job['irrigation_since']:
+                job.update(irrigation_since=state.turn+1, care=[])
     for key, hands in assignments.items():
         job = pool[FIELD][key]
         job['left'] -= hands
@@ -317,7 +351,7 @@ def advance(game, state, pool, assignments):
             row['governance'] += actual
         job.update(finish=state.turn, gain=actual)
         if key in WATER:
-            job['water_since'] = state.turn + 1
+            job.update(water_since=state.turn+1, irrigation_since=state.turn+1, care=[])
         owner = state.cities[plan.city].owner
         strategy.report(state, pool, owner, plan.city, 'public_complete', actual)
         if owner == state.player or state.player == observer.SEAT:
@@ -339,6 +373,11 @@ def validate(game, state, pool, valid):
             valid(key in WATER and not running and type(job.get('finish')) is int
                   and type(job['water_since']) is int and job['finish'] < job['water_since'] <= pool['settled']+1)
             fields.add('water_since')
+        if {'care', 'irrigation_since', 'repair'} & job.keys():
+            irrigation.validate(job, key, pool['settled'], valid)
+            fields.update(('care', 'irrigation_since'))
+            if 'repair' in job:
+                fields.add('repair')
         if 'reused' in job:
             valid(key == 'taichu' and type(job['reused']) is int and job['reused'] == 10)
             fields.add('reused')
@@ -363,3 +402,14 @@ def validate(game, state, pool, valid):
     for windows in periods.values():
         windows.sort()
         valid(all(a[1] < b[0] for a, b in zip(windows, windows[1:])))
+    if irrigation.PENDING in pool:
+        from . import farmland
+        queue = pool[irrigation.PENDING]
+        valid(type(queue) is dict and queue and state.extension.get('farmland'))
+        for city, task in queue.items():
+            valid(city in state.cities and type(task) is dict and set(task)=={'area', 'left'}
+                  and all(type(n) is int for n in task.values())
+                  and 0 < task['left'] <= irrigation.LABOR*task['area'])
+            original = farmland.base_district(game, city, state).capacity
+            total = state.extension['city_development']['cities'][city]['cropland']
+            valid(original <= total and total+task['area'] <= farmland.district(game, city, state, ceiling=True).capacity)

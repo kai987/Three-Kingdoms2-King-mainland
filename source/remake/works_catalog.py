@@ -209,15 +209,24 @@ class Irrigation(NamedTuple):
     crop: int
     flood: int
     drought: int
+    area: int
 
 
-# Percentage yield on worked fields, and relative risk reductions on water hits.
+# Primary catchments. Risk and residual damage use the same relative percentages.
 WATER = {
-    'dujiang': Irrigation(8, 25, 30), 'chengguo': Irrigation(10, 0, 20),
-    'jiuli': Irrigation(0, 20, 0), 'shanhe': Irrigation(6, 5, 15),
-    'zhuge': Irrigation(5, 0, 15), 'chishan': Irrigation(6, 10, 15),
-    'lianhu': Irrigation(5, 5, 15),
+    'xuxia': Irrigation(4, 5, 10, 3), 'shaopi': Irrigation(8, 10, 20, 8),
+    'zhuge': Irrigation(5, 0, 15, 3), 'jiuli': Irrigation(0, 20, 0, 2),
+    'shanhe': Irrigation(6, 5, 15, 5), 'dujiang': Irrigation(8, 25, 30, 0),
+    'chengguo': Irrigation(10, 0, 20, 10), 'huainan': Irrigation(12, 15, 30, 15),
+    'chishan': Irrigation(6, 10, 15, 5), 'lianhu': Irrigation(5, 5, 15, 4),
 }
+# Partial reach is a design estimate, independent of later changes of ownership.
+SECONDARY = {'shaopi': ('hefei',), 'huainan': ('hefei', 'runan')}
+CATCHMENTS = {key: {PLANS[key].city: 100, **dict.fromkeys(SECONDARY.get(key, ()), 50)} for key in WATER}
+WATER_BY_CITY = {city: tuple(key for key, reach in CATCHMENTS.items() if city in reach)
+                 for city in set().union(*CATCHMENTS.values())}
+LEGACY_WATER = frozenset(WATER) - {'xuxia', 'shaopi', 'huainan'}
+
 # Existing route endpoints, never newly generated roads or changes to rivers.
 ROADS = {
     ('fufeng', 'hanzhong'): ('baoxie', 'tangluo', 'repair'),

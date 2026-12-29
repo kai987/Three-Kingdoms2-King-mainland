@@ -51,6 +51,10 @@ async function check(touch){
   await expect(plan).toContainText('1,200');
   await expect(plan).toContainText('9旬');
   await expect(plan).toContainText('水災風險 −25%');
+  await expect(plan.locator('[data-water-care]')).toContainText('每年歲修');
+  const huai=loc('#strategy [data-project=huainan]');
+  await expect(huai).toContainText('可墾上限 +15%');
+  await expect(huai.locator('[data-water-care]')).toContainText('耕地單產 +6%');
   await plan.locator('img').evaluate(i=>i.decode());
   await plan.scrollIntoViewIfNeeded();
   assert(await loc('#dialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1));

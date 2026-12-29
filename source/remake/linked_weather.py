@@ -30,13 +30,16 @@ def rates(kind, month):
     return RATES[kind]
 
 
-def carry(history, month):
+def carry(history, month, state=None):
     """One third of physical damage for one more month, without recursion."""
+    from .irrigation import residual
     previous = (month-2) % 12 + 1
     totals = {}
     for row in history[-3:]:
         for key, hits in row['hits'].items():
-            totals[key] = totals.get(key, 0) + sum(rates(k, previous)[n-1] for k,n in hits.items())
+            totals[key] = totals.get(key, 0) + sum(
+                residual(state, key, k, row['turn'], rates(k, previous)[n-1])
+                if state is not None else rates(k, previous)[n-1] for k,n in hits.items())
     return {key: min(100, loss)//3 for key, loss in totals.items() if loss >= 3}
 
 

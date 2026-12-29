@@ -243,6 +243,11 @@ def effects(hits, winter=False):
     return crop, delay, points
 
 
+def crop_loss(state, city, kind, turn, month, linked, level):
+    from .irrigation import residual
+    return residual(state, city, kind, turn, crop_rates(kind,month,linked)[level-1])
+
+
 def step(catalog, state, data, date, turn, active, water):
     year, month, _ = date
     stamp = year*12+month
@@ -252,7 +257,7 @@ def step(catalog, state, data, date, turn, active, water):
         data['habitat'] = {k:v for k,v in data['habitat'].items() if turn-int(k) <= 5}
     if data['month'] != stamp:
         if linked:
-            data['carry'] = linked_weather.carry(data['history'], month)
+            data['carry'] = linked_weather.carry(data['history'], month, state)
         elif month == 1:
             data.update(empty())
         data.update(month=stamp, crop=data.get('carry', {}).copy())
@@ -266,7 +271,7 @@ def step(catalog, state, data, date, turn, active, water):
     combine = sum if compound(state) else max
     for city, kinds in hits.items():
         if revised:
-            loss = combine(crop_rates(kind,month,linked)[level-1] for kind,level in kinds.items())
+            loss = combine(crop_loss(state, city, kind, turn, month, linked, level) for kind,level in kinds.items())
         else:
             loss = effects(kinds)[0]
         if loss:
@@ -414,7 +419,7 @@ def view(state, game=None):
                            delay=days, sea=2*local.get('typhoon',0), points=points,
                            battle=list(filter(None,(penalty(local,i) for i in range(1,6)))))
         if revised:
-            cities[key]['losses'] = {kind:crop_rates(kind,state.month,linked_weather.enabled(state))[level-1]
+            cities[key]['losses'] = {kind:crop_loss(state, key, kind, state.turn, state.month, linked_weather.enabled(state), level)
                                      for kind,level in local.items()}
         if 'links' in data:
             cities[key]['links'] = list(data['links'].get(key, ()))

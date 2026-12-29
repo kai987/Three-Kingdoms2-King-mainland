@@ -7,38 +7,38 @@
  const canals=typeof module==='object'&&module.exports?require('./map-canals.js'):root.GameCanals;
  const WORK_SCENES=Object.freeze({
  // BEGIN work-scenes
-  xuxia:{"city":"yingchuan","title":["許下屯田陂塘","許下の屯田と溜池"],"gain":32,"effect":"land"},
-  shaopi:{"city":"jiujiang","title":["劉馥修芍陂","劉馥の芍陂改修"],"gain":55,"effect":"land"},
+  xuxia:{"city":"yingchuan","title":["許下屯田陂塘","許下の屯田と溜池"],"gain":32,"effect":"land","water":{"crop":4,"flood":5,"drought":10,"area":3}},
+  shaopi:{"city":"jiujiang","title":["劉馥修芍陂","劉馥の芍陂改修"],"gain":55,"effect":"land","water":{"crop":8,"flood":10,"drought":20,"area":8}},
   tongque:{"city":"wei","title":["鄴城銅雀臺","鄴の銅雀台"],"gain":8,"effect":"court"},
   shitou:{"city":"danyang","title":["建業石頭城","建業の石頭城"],"gain":6,"effect":"fort"},
   ruxu:{"city":"lujiang","title":["濡須口築塢","濡須口の砦"],"gain":5,"effect":"fort"},
   jinhu:{"city":"wei","title":["鄴城金虎臺","鄴の金虎台"],"gain":5,"effect":"court"},
   bingjing:{"city":"wei","title":["鄴城冰井臺","鄴の氷井台"],"gain":5,"effect":"store","storage":5},
   lingyun:{"city":"henan","title":["洛陽凌雲臺","洛陽の凌雲台"],"gain":7,"effect":"court"},
-  zhuge:{"city":"yongchang","title":["永昌諸葛堰","永昌の諸葛堰"],"gain":26,"effect":"land","optional":true,"water":{"crop":5,"flood":0,"drought":15}},
+  zhuge:{"city":"yongchang","title":["永昌諸葛堰","永昌の諸葛堰"],"gain":26,"effect":"land","optional":true,"water":{"crop":5,"flood":0,"drought":15,"area":3}},
   jiangzhou:{"city":"bajun","title":["李嚴築江州大城","李厳の江州大城"],"gain":7,"effect":"fort"},
   baidi:{"city":"badong","title":["永安白帝城江防","永安・白帝城の江防"],"gain":5,"effect":"fort","optional":true},
   jiangroute:{"city":"bajun","title":["江州至永安清障","江州から永安への航路整備"],"gain":15,"effect":"river","optional":true},
-  jiuli:{"city":"shujun","title":["重修成都九里堤","成都・九里堤の修築"],"gain":20,"effect":"land","optional":true,"water":{"crop":0,"flood":20,"drought":0}},
-  shanhe:{"city":"hanzhong","title":["增築漢中山河堰","漢中・山河堰の増築"],"gain":46,"effect":"land","optional":true,"water":{"crop":6,"flood":5,"drought":15}},
+  jiuli:{"city":"shujun","title":["重修成都九里堤","成都・九里堤の修築"],"gain":20,"effect":"land","optional":true,"water":{"crop":0,"flood":20,"drought":0,"area":2}},
+  shanhe:{"city":"hanzhong","title":["增築漢中山河堰","漢中・山河堰の増築"],"gain":46,"effect":"land","optional":true,"water":{"crop":6,"flood":5,"drought":15,"area":5}},
   jinniu:{"city":"zitong","title":["整修金牛道","金牛道の整備"],"gain":10,"effect":"road","optional":true},
   jianmen:{"city":"jiameng","title":["劍門關設防","剣門関の防備"],"gain":8,"effect":"fort","optional":true},
-  dujiang:{"city":"shujun","title":["都江堰置官護堰","都江堰の堰官と維持工事"],"gain":24,"effect":"land","water":{"crop":8,"flood":25,"drought":30}},
+  dujiang:{"city":"shujun","title":["都江堰置官護堰","都江堰の堰官と維持工事"],"gain":24,"effect":"land","water":{"crop":8,"flood":25,"drought":30,"area":0}},
   qishan:{"city":"tianshui","title":["祁山堡增防","祁山の砦の増強"],"gain":4,"effect":"fort"},
   jieting:{"city":"tianshui","title":["街亭守隘與護泉","街亭の守備と水源確保"],"gain":3,"effect":"fort"},
   chian:{"city":"hanzhong","title":["赤岸府庫整備","赤岸の府庫整備"],"gain":3,"effect":"store","storage":3},
   longyou:{"city":"longxi","title":["隴右諸城與烽候","隴右の諸城と烽火台"],"gain":7,"effect":"fort","optional":true},
   chencang:{"city":"fufeng","title":["郝昭備守陳倉","郝昭の陳倉防備"],"gain":7,"effect":"fort"},
   chencangroad:{"city":"wudu","title":["整修陳倉故道","陳倉故道の整備"],"gain":10,"effect":"road","optional":true},
-  chengguo:{"city":"fufeng","title":["成國渠與臨晉陂","成国渠と臨晋陂"],"gain":70,"effect":"land","water":{"crop":10,"flood":0,"drought":20}},
+  chengguo:{"city":"fufeng","title":["成國渠與臨晉陂","成国渠と臨晋陂"],"gain":70,"effect":"land","water":{"crop":10,"flood":0,"drought":20,"area":10}},
   hefei:{"city":"hefei","title":["滿寵築合肥新城","満寵の合肥新城"],"gain":8,"effect":"fort"},
   baoxie:{"city":"hanzhong","title":["褒斜棧道與斜谷邸閣","褒斜道と斜谷の倉庫"],"gain":10,"effect":"road"},
   ziwu:{"city":"hanzhong","title":["子午道備修","子午道の補修案"],"gain":10,"effect":"road","optional":true},
   tangluo:{"city":"hanzhong","title":["儻駱道備修","儻駱道の補修案"],"gain":5,"effect":"road","optional":true},
   repair:{"city":"hanzhong","title":["斜谷閣道搶修","斜谷の桟道の応急修理"],"gain":5,"effect":"road"},
   luoyang:{"city":"henan","title":["曹叡大治洛陽宮","曹叡の洛陽宮造営"],"gain":12,"effect":"court"},
-  huainan:{"city":"jiujiang","title":["鄧艾淮南屯田陂堨","鄧艾の淮南屯田と堰"],"gain":75,"effect":"land"},
-  chishan:{"city":"danyang","title":["句容赤山塘蓄水","句容・赤山塘の貯水"],"gain":42,"effect":"land","water":{"crop":6,"flood":10,"drought":15}},
+  huainan:{"city":"jiujiang","title":["鄧艾淮南屯田陂堨","鄧艾の淮南屯田と堰"],"gain":75,"effect":"land","water":{"crop":12,"flood":15,"drought":30,"area":15}},
+  chishan:{"city":"danyang","title":["句容赤山塘蓄水","句容・赤山塘の貯水"],"gain":42,"effect":"land","water":{"crop":6,"flood":10,"drought":15,"area":5}},
   taichu:{"city":"danyang","title":["孫權改建太初宮","孫権の太初宮改築"],"gain":8,"effect":"court"},
   hanle:{"city":"hanzhong","title":["漢城、樂城深備","漢城・楽城の縦深防御"],"gain":7,"effect":"fort"},
   yangan:{"city":"hanzhong","title":["陽安關口設防","陽安関の守備"],"gain":4,"effect":"fort"},
@@ -46,7 +46,7 @@
   zhaoming:{"city":"danyang","title":["孫皓營昭明宮","孫晧の昭明宮造営"],"gain":10,"effect":"court"},
   lexiang:{"city":"nanjun","title":["陸抗鎮樂鄉","陸抗の楽郷駐屯"],"gain":5,"effect":"fort"},
   xiling:{"city":"yiling","title":["西陵修治城圍","西陵の城壁修復"],"gain":6,"effect":"fort"},
-  lianhu:{"city":"danyang","title":["曲阿後湖（練湖）","曲阿後湖（練湖）"],"gain":38,"effect":"land","water":{"crop":5,"flood":5,"drought":15}},
+  lianhu:{"city":"danyang","title":["曲阿後湖（練湖）","曲阿後湖（練湖）"],"gain":38,"effect":"land","water":{"crop":5,"flood":5,"drought":15,"area":4}},
  // END work-scenes
  });
  const CHAPTER_TEXT=Object.freeze({
@@ -940,7 +940,8 @@
   const d=row.details,developed=row.kind==='city_developed',fields=developed?['actor','development','gold','before','after','gain','governance_before','governance_after']:['governance','category','gold_loss','grain_loss','population_loss','land_loss','industry_loss'];
   const scaled=developed&&Object.hasOwn(d,'gain_scale');
   if(scaled)fields.push('gain_scale');
-  if(scaled&&d.development==='land'&&Number.isSafeInteger(d.area_gain)&&d.area_gain>0&&d.area_gain<=1000000)fields.push('area_gain');
+  const area=Object.hasOwn(d,'area_queued')?'area_queued':'area_gain';
+  if(scaled&&d.development==='land'&&Number.isSafeInteger(d[area])&&d[area]>0&&d[area]<=1000000)fields.push(area);
   if(scaled&&Object.hasOwn(d,'cost_factor'))fields.push('cost_factor');
   const num=(key,min,max)=>Number.isSafeInteger(d[key])&&d[key]>=min&&d[key]<=max;
   if(row.audience!=='player'||row.city_ids.length!==1||!row.city_ids[0]||row.factions.length!==1||!row.factions[0]||Object.keys(d).sort().join(',')!==fields.sort().join(','))return false;
@@ -949,7 +950,7 @@
    const validGrowth=['before','after','gain'].every(key=>num(key,0,cap))&&d.after-d.before===d.gain
     &&(!scaled||(!population&&d.gain_scale===10&&d.gain<=5))
     &&(!population||((individual||['before','after'].every(key=>[0,99,cap%unit].includes(d[key]%unit)))&&(d.gain%unit===0||d.after===1999999||d.after===cap)));
-   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&(Object.hasOwn(d,'cost_factor')?d.development==='land'&&validDisasterFee(d,[26,28,30,32,34]):num('gold',10,26)&&d.gold%2===0)&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.area_gain>0||d.governance_after>d.governance_before);
+   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&(Object.hasOwn(d,'cost_factor')?d.development==='land'&&validDisasterFee(d,[26,28,30,32,34]):num('gold',10,26)&&d.gold%2===0)&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d[area]>0||d.governance_after>d.governance_before);
   }
   const categories={population:['population_loss'],resources:['gold_loss','grain_loss'],development:['land_loss','industry_loss']};
   if(row.person_ids.length||!num('governance',0,49)||typeof d.category!=='string'||!Object.hasOwn(categories,d.category))return false;
@@ -1189,6 +1190,7 @@
      const grazing=view?.catalog?.city_development?.cities?.[row.city_ids[0]]?.grazing;
      const land=grazing===100?text('開闢牧地','牧草地の整備'):grazing?text('開發農牧地','農牧地の整備'):text('土地開墾','土地の開墾');
      const development={land,industry:text('產業發展','産業の開発'),population:text('城町人口開發','町の人口開発')}[d.development];
+     if(d.area_queued)return text(`${p}在${c}安排開墾 ${d.area_queued} km²，支出 ${d.gold} 金，完工後計入耕地。整備 ${d.before} → ${d.after}，統治度 ${d.governance_before} → ${d.governance_after}。`,`${p}が${c}で ${d.area_queued} km² の開墾を手配。費用 ${d.gold} 金、完了後に農地に加算。整備 ${d.before} → ${d.after}、統治度 ${d.governance_before} → ${d.governance_after}。`);
      return text(`${p}在${c}完成${development}，花費資金${d.gold}；${d.before} → ${d.after}（+${d.gain}）${d.area_gain?'，面積 +'+d.area_gain+' km²':''}，統治度${d.governance_before} → ${d.governance_after}。`,`${p}が${c}で${development}を終えました。支出は資金${d.gold}、${d.before} → ${d.after}（+${d.gain}）${d.area_gain?'、面積 +'+d.area_gain+' km²':''}、統治度${d.governance_before} → ${d.governance_after}です。`);
     }
     case 'civil_unrest':{

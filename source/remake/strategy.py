@@ -13,7 +13,7 @@ HULLS = {
     'ocean': (180, 9, 1500, 32, 'sea'),
 }
 MISSIONS = ('escort', 'patrol', 'blockade')
-REPORTS = {'public_complete','loaded','quay','lost_cargo','unloaded','waiting','closed','sold','purchased_land','purchased_industry','migrate','hold','restore','failed','delayed','ally_sent','joint','lapsed','guard','supply','farm','industry','attack','deferred','invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
+REPORTS = {'cleared','upkeep','restored_water','neglected','public_complete','loaded','quay','lost_cargo','unloaded','waiting','closed','sold','purchased_land','purchased_industry','migrate','hold','restore','failed','delayed','ally_sent','joint','lapsed','guard','supply','farm','industry','attack','deferred','invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
 
 
 def check(condition):
@@ -153,6 +153,9 @@ def execute(game, state, data):
     if data.get('action') in ('levy','accept_tax_debt','repair_district','cancel_repair','census','edict'):
         from . import taxation
         return taxation.order(game,state,home,data)
+    if data.get('action') == 'repair_water':
+        from . import irrigation
+        return irrigation.order(state, home, data)
     if data.get('action') == 'public_work':
         from . import public_works
         return public_works.order(game, state, home, data)
@@ -321,7 +324,7 @@ def validate(game, state):
     modern=battle_survey.enabled(state)
     valid(isinstance(pool,dict))
     if modern:naval_battle.validate(game,state,pool,valid)
-    valid(isinstance(pool, dict) and set(pool)-({'water_battles'} if modern else set())-{'districts','pacts','tasks','works','development','industry','public_works'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
+    valid(isinstance(pool, dict) and set(pool)-({'water_battles'} if modern else set())-{'districts','pacts','tasks','works','development','industry','public_works','reclamation'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
     valid(type(pool['settled']) is int and 0 <= pool['settled'] <= state.turn)
     valid(isinstance(pool['reports'], list) and len(pool['reports']) <= 60)
     for r in pool['reports']:

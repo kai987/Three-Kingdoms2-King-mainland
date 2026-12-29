@@ -110,7 +110,7 @@ DETAILS = {
     **FACILITY_DETAILS,
     **CITY_DEVELOPMENT_DETAILS,
     'prevention_improved': FACILITY_DETAILS['prevention_improved'] | {'cost_factor'},
-    'city_developed': CITY_DEVELOPMENT_DETAILS['city_developed'] | {'cost_factor','area_gain'},
+    'city_developed': CITY_DEVELOPMENT_DETAILS['city_developed'] | {'cost_factor','area_gain','area_queued'},
     'battle_supply_exhausted': BATTLE_SUPPLY_DETAILS,
     'equipment_acquired':EQUIPMENT_DETAILS,
     'domestic_report': {'gold','grain','reserves','morale','cities','reason'},
@@ -260,10 +260,11 @@ def _validate_city_development_event(row, state=None):
     d, kind = row['details'], row['kind']
     fields = CITY_DEVELOPMENT_DETAILS[kind]
     scaled = kind == 'city_developed' and 'gain_scale' in d
-    if scaled and 'area_gain' in d:
-        fields = fields | {'area_gain'}
+    area = 'area_queued' if 'area_queued' in d else 'area_gain'
+    if scaled and area in d:
+        fields = fields | {area}
         if (not state or not state.extension.get('farmland') or d.get('development') != 'land'
-                or type(d['area_gain']) is not int or not 0 < d['area_gain'] <= 1000000):
+                or type(d[area]) is not int or not 0 < d[area] <= 1000000):
             raise ValueError('Invalid field expansion')
     if scaled and 'cost_factor' in d:
         fields = fields | {'cost_factor'}
@@ -290,7 +291,7 @@ def _validate_city_development_event(row, state=None):
                                         and (d['gain'] % unit == 0 or d['after'] in (1_999_999, cap))))
                 and (not scaled or (not population and number('gain_scale',10,10) and d['gain'] <= 5))
                 and d['governance_after']==min(100,d['governance_before']+1+(d['gain']//unit >= (4 if scaled else 31)))
-                and (d['gain']>0 or 'area_gain' in d or d['governance_after']>d['governance_before']))
+                and (d['gain']>0 or area in d or d['governance_after']>d['governance_before']))
     else:
         loss_fields={'population':{'population_loss'},'resources':{'gold_loss','grain_loss'},
             'development':{'land_loss','industry_loss'}}

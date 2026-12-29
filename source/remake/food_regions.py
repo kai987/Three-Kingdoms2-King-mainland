@@ -104,7 +104,7 @@ def outbreak(state,key,row):
 def share(game, state, key, total):
     from . import city_development, city_economy
     row = state.extension['city_development']['cities'][key]
-    d = farmland.district(game,key)
+    d = farmland.district(game,key,state)
     if not d.share:
         return 0
     workers, _ = city_development.field_workers(game,state,key,row['population'],city_economy.town_level(game,state,key))

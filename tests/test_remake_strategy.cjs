@@ -61,3 +61,20 @@ console.log('Map 5.36 naval orders, changes en route, phase report and old campa
  values.lane0='patrol|river';
  assert.equal('amount' in panels.navy.order(state,'sail',controls,el),false);
 }
+
+{
+ const construction=require('../game/strategy.js').panels.construction;
+ const year={hands:600,timber:2,tools:1,fee:45};
+ const r={key:'huainan',title:['淮南屯田','淮南屯田'],city:'jiujiang',account:['屯田','屯田'],source:'鄧艾傳',
+  phase:'complete',date:[243,1],crew:6000,turns:45,materials:year,fee:900,gold:1400,grain:13500,finish:45,
+  effect:'land',water:{area:15,crop:12},gain:55,irrigation:{condition:50,annual:year,due:153,
+   quote:{...year,gold:273},reaches:{jiujiang:{area:8,crop:6},hefei:{area:4,crop:3}},can_repair:true}};
+ const render=id=>construction.render({id,t:a=>a,city:a=>a,catalog:{council:{construction:[r]}},game:{cities:{[id]:{gold:500,grain:900}}}});
+ assert.match(render('jiujiang'),/現有效能.*50%.*可墾上限 \+8%.*data-order="repair:huainan"/);
+ assert.match(render('hefei'),/受惠於 jiujiang.*耕地單產 \+3%/);
+ assert.doesNotMatch(render('hefei'),/data-order="repair:/);
+ assert.deepEqual(construction.order({},'repair:huainan'),{action:'repair_water',project:'huainan'});
+ r.irrigation.paid=273;
+ assert.match(render('jiujiang'),/修復已付 273 金/);
+ assert.doesNotMatch(render('jiujiang'),/data-order="repair:/);
+}

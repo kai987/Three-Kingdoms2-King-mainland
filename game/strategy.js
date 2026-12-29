@@ -61,7 +61,7 @@
   const market=game.extension.city_revenue;
   const message=k=>market&&k==='industry'?t('民市售貨收入','市の売上'):market&&k==='restore'?t('復興完成，修復城損','復興完了・都市被害の修復'):t(...messages[k]);
   return events.length?'<details open><summary>'+t('軍議紀要','軍議記録')+'</summary><ul>'+events.map(r=>
-   '<li>#'+r.turn+' · '+escape(city(r.city))+' · '+escape(message(r.kind))+(r.amount?' '+r.amount:'')+'</li>').join('')+'</ul></details>':'';
+   '<li>#'+r.turn+' · '+escape(city(r.city))+' · '+escape(message(r.kind))+(r.amount||r.kind==='neglected'?' '+r.amount:'')+'</li>').join('')+'</ul></details>':'';
  }
  const formations={line:['橫陣','横陣'],linked:['連環','連環'],wedge:['鋒矢','鋒矢']};
  const navalOrders={volley:['遠射','斉射'],board:['接舷','接舷'],fire:['火船','火船'],land:['登陸','上陸']};
@@ -696,16 +696,21 @@
  const phases={future:['尚未到期','未到来'],past:['已過期','期限切れ'],blocked:['條件未齊','条件不足'],ready:['可抉擇','選択可能'],other:['他勢力決定','他勢力が決定'],
   record:['依循史勢','史実通り'],diverge:['已改寫','分岐済み'],active:['執行中','実行中'],complete:['已完成','達成'],failed:['已中止','中止']};
  const month=n=>Math.floor(n/12)+'/'+(n%12+1);
- messages.public_complete=['工程竣工','工事完成'];
+ Object.assign(messages,{public_complete:['工程竣工','工事完成'],cleared:['新田開墾完成（km²）','新田開墾完了（km²）'],
+  upkeep:['水利歲修支出（金）','水利維持費（金）'],neglected:['水利失修，剩餘效能（%）','水利の荒廃・残存効率（%）'],
+  restored_water:['水利修復支出（金）','水利復旧費（金）']});
  const impediments={busy:['本城另有工程','別の工事が進行中'],people:['無可調人力','人手不足'],full:['已達上限','上限到達'],
   gold:['金不足','資金不足'],grain:['糧不足','食糧不足'],book:['缺命令書','命令書不足']};
  const workStatus={future:['未到期','未到来'],ready:['可議修','計画可能'],active:['施工中','工事中'],complete:['已竣工','完成']};
+ function waterEffect(w,t){
+  const {crop,flood,drought,area}=w||{};
+  return [crop&&t('耕地單產','耕地単収')+' +'+crop+'%',area&&t('可墾上限','開墾上限')+' +'+area+'%',
+   flood&&t('水災風險','洪水リスク')+' −'+flood+'%',drought&&t('旱災風險','干ばつリスク')+' −'+drought+'%'].filter(Boolean).join(' · ');
+ }
  function workEffect(r,t){
   const n=r.gain;
   if(r.effect==='land'){
-   const {crop,flood,drought}=r.water||{};
-   return [n?t('耕地整備','耕地整備')+' +'+n:t('整備已達上限','整備上限に到達'),crop&&t('耕地單產','耕地単収')+' +'+crop+'%',
-    flood&&t('水災風險','洪水リスク')+' −'+flood+'%',drought&&t('旱災風險','干ばつリスク')+' −'+drought+'%',
+   return [n?t('耕地整備','耕地整備')+' +'+n:t('整備已達上限','整備上限に到達'),waterEffect(r.water,t),
     ['chishan','lianhu'].includes(r.key)&&t('實載時破崗瀆運力 +5 個百分點','実載制では破岡瀆の輸送力 +5ポイント')].filter(Boolean).join(' · ');
   }
   if(r.effect==='river')return t('實載時江州經涪陵至永安兩向河運力','実載制では江州・涪陵・永安間の往復の河川輸送力')+' +'+n+t(' 個百分點','ポイント');
@@ -724,6 +729,24 @@
    const num=x=>x.toLocaleString('en-US');
    const local=all.filter(r=>r.city===id);
    const unit=t('旬','旬');
+   const affected=all.filter(r=>r.city!==id&&r.phase==='complete'&&r.irrigation?.reaches[id]);
+   function maintenance(r,here){
+    const i=r.irrigation;
+    if(!i)return '';
+    const q=i.quote, complete=r.phase==='complete';
+    const cost=a=>num(a.hands)+t(' 人 · 木材 ',' 人・木材 ')+a.timber+t(' · 工具 ','・工具 ')+a.tools+
+     t(' · 工費 ','・作業費 ')+a.fee+' 金';
+    const reaches=Object.entries(i.reaches).filter(([k])=>complete||k!==r.city)
+     .map(([k,w])=>'<br>'+escape(city(k))+'　'+(waterEffect(w,t)||t('暫停受益','効果停止'))).join('');
+    const upkeep='<p>'+t('每年歲修','毎年の保守')+' · '+cost(i.annual)+'</p>';
+    const status=complete?'<strong>'+t('現有效能','現在の効力')+' '+i.condition+'%</strong>':t('鄰城受益','周辺都市への効果');
+    const due=i.due&&!i.paid?'<p>'+t('下次歲修','次回の保守')+' #'+i.due+(q?' · '+num(q.gold)+t(' 金（含補購）',' 金（調達費込み）')+
+     (i.condition<100?'<br>'+t('修復所需','復旧費用')+' · '+cost(q):''):'')+'</p>':'';
+    const note=i.paid?'<p>'+t('修復已付','復旧費支払済み')+' '+num(i.paid)+' 金 · '+t('待人力到位','人手待ち')+'</p>':
+     !here||i.can_repair==null?'':i.can_repair?button('repair:'+r.key,t('立即安排修復 · 令 1','復旧手配・命令書 1')):
+     '<p>'+t('修復須備足工役、金錢、俸給及命令書。','復旧には労力・資金・俸給の留保・命令書が必要です。')+'</p>';
+    return '<div data-water-care>'+(complete||reaches?'<p>'+status+reaches+'</p>':'')+upkeep+due+note+'</div>';
+   }
    function entry(r){
     const here=r.city===id, open=here&&r.phase==='ready'&&!r.blocks?.length;
     const live=r.phase==='active', finished=r.phase==='complete';
@@ -749,17 +772,19 @@
      salvage+'<p>'+batches+'</p>'+(r.used?'<small>'+t('每項為所需批數（庫存 / 補購）','必要数（在庫 / 調達）')+'</small>':'')+
      '<p><strong>'+(finished||live?t('已付','支払済'):r.used?t('開工合計','着工費計'):t('全額採辦估算','全量調達の試算'))+
      '　'+num(r.gold)+' 金 · '+num(r.grain)+' '+t('糧','糧')+'</strong></p>'+timing+progress+
-     '<p>'+t('竣工','完成')+' · '+workEffect(r,t)+'</p>'+
+     '<p>'+(r.irrigation&&finished?t('竣工時','完成時'):t('竣工','完成'))+' · '+workEffect(r,t)+'</p>'+maintenance(r,here)+
      (here&&r.blocks?'<small>'+t('另留俸給、備糧與已訂物資','俸給・備蓄・引当分の留保')+' '+num(r.keepGold)+' 金 · '+num(r.keepGrain)+' '+t('糧','糧')+'</small>'+
       (r.blocks.length?'<p>'+r.blocks.map(k=>t(...impediments[k])).join(' · ')+'</p>':button(r.key,t('動工 · 令 1','着工・命令書 1'))):'')+'</details>';
    }
    return '<h3>'+escape(city(id))+' · '+num(home.gold)+' 金 · '+num(home.grain)+' '+t('糧','糧')+'</h3>'+
     '<p>'+t('史事按月開放。人數、工期與費用為推算，舊案可補修。每城同時一案，動工一次付清，缺工則順延，易主後由新城主接續。',
      '史実に沿って月ごとに解禁。動員・工期・費用は推計で、過去の案も補修可能。各都市一件ずつ着工時に全額を支払い、人手不足で延期、占領後も引き継ぎます。')+'</p>'+
+    '<p>'+t('擴出的耕地須啟用農牧面積並另行開墾。水旱成災時，同類風險降幅也用於減輕田損、減產與流離。每 36 旬就地歲修，缺料補購。失修一次效能降 25%，補修後恢復。','拡張地は農牧地の試行で別途開墾。洪水・干ばつ時の農地被害、減収と避難も同率で軽減。36旬ごとに保守し、不足分は調達。未実施ごとに効力が25%低下し、復旧で回復。')+'</p>'+
+    affected.map(r=>'<p>'+t('受惠於','受益元')+' '+escape(city(r.city))+' · '+escape(t(...r.title))+'<br>'+(waterEffect(r.irrigation.reaches[id],t)||t('暫停受益','効果停止'))+'</p>').join('')+
     (local.map(entry).join('')||'<p>'+t('本城無工程。','当地に工事はありません。')+'</p>')+
     '<h3>'+t('各地工議','各地の工事案')+'</h3>'+all.filter(r=>r.city!==id).map(entry).join('');
   },
-  order(ctx,project){return {action:'public_work',project};}
+  order(ctx,project){return project.startsWith('repair:')?{action:'repair_water',project:project.slice(7)}:{action:'public_work',project};}
  };
  panels.stories={
   title:['史事','史事'],

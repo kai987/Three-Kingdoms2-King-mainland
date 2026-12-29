@@ -538,6 +538,9 @@ def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, abs
         room = farmland.limit(game,city.id)-row['land']
         extras = dict(area_min=farmland.reclamation(game,city.id,row,_effect(choices[0],skill,10,field,0,governor_bonus_percent),state),
                       area_max=farmland.reclamation(game,city.id,row,_effect(choices[-1],skill,17,field,0,governor_bonus_percent),state))
+        if extras['area_max'] and farmland.clearance(game, state, city.id, row):
+            from . import irrigation
+            extras['labor_per_km'] = irrigation.LABOR
         full = room==0 and extras['area_max']==0
         gain_min,gain_max = min(room,gain_min),min(room,gain_max)
     governance = row['governance']
@@ -611,7 +614,10 @@ def execute(game, state, payload, owner, *, batch_absent=None):
     command_books.spend(state, city, payload['kind'])
     city.gold -= cost
     row[field] += gain
-    if area_gain:
+    queued = 'labor_per_km' in offer
+    if area_gain and queued:
+        farmland.queue(state, city.id, area_gain)
+    elif area_gain:
         row['cropland'] += area_gain
     row['governance'] = min(100, governance + _governance_increase(field, gain))
     state.extension['officer_actions'][str(actor)] = state.turn
@@ -623,7 +629,7 @@ def execute(game, state, payload, owner, *, batch_absent=None):
     if field != 'population':
         details['gain_scale'] = DEVELOPMENT_SCALE
     if area_gain:
-        details['area_gain'] = area_gain
+        details['area_queued' if queued else 'area_gain'] = area_gain
     if price:
         details['cost_factor'] = price['factor']
     game._emit_event(state, 'city_developed', city_ids=[city.id], factions=[owner],
@@ -642,7 +648,8 @@ def on_disaster(game, state, city_id, kind, severity):
     if not _rules(game)['enabled'] or 'city_development' not in state.extension:
         return dict(land_loss=0, industry_loss=0)
     row = state.extension['city_development']['cities'][city_id]
-    land = row['land']*severity//100
+    from .irrigation import residual
+    land = residual(state, city_id, kind, state.turn, row['land']*severity//100)
     industry = row['industry']*severity//100 if kind == 'flood' else 0
     row['land'] -= land
     row['industry'] -= industry
@@ -704,7 +711,8 @@ def _organize(game, state, city, row, field):
     cap = LIMITS[field]
     if field=='land' and 'cropland' in row:
         cap = farmland.limit(game,city.id)
-        row['cropland'] += farmland.reclamation(game,city.id,row,1,state)
+        if not farmland.clearance(game, state, city.id, row):
+            row['cropland'] += farmland.reclamation(game,city.id,row,1,state)
     row[field] = min(cap, before + (POPULATION_UNIT if field == 'population' else 1))
     return dict(city=city.id, development=field, before=before, after=row[field],
                 gain=row[field]-before, gold=0)
@@ -880,7 +888,9 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
             field = 'governance'
         else:
             unpaid = min((rank(key, field) for key in rows for field in fields(key)
-                          if field != 'land' or not _restoring(state, rows[key])), default=None)
+                          if field != 'land' or (not _restoring(state, rows[key])
+                          and ('cropland' not in rows[key] or rows[key]['land'] < farmland.limit(game,key)
+                               or not farmland.clearance(game, state, key, rows[key])))), default=None)
             if unpaid is None:
                 break
             *_, key, field = unpaid
@@ -974,7 +984,7 @@ def validate(game, state):
         required = _CITY_FIELDS
         if state.extension.get('farmland'):
             required = required | {'cropland'}
-            if (not isinstance(row,dict) or not _int(row.get('cropland'),0,farmland.district(game,key,state).capacity)
+            if (not isinstance(row,dict) or not _int(row.get('cropland'),0,farmland.district(game,key,state,ceiling=True).capacity)
                     or not _int(row.get('land'),0,farmland.limit(game,key))):
                 raise ValueError('Invalid district cultivation')
         if (not isinstance(row, dict) or set(row) - _CITY_OPTIONAL_FIELDS != required

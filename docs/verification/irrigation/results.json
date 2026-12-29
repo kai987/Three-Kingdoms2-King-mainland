@@ -1,0 +1,876 @@
+{
+  "works": {
+    "xuxia": {
+      "finish": 15,
+      "fields": {
+        "yingchuan": {
+          "area": [
+            1937,
+            1937
+          ],
+          "farm_cap": [
+            4994,
+            5144
+          ],
+          "yield_per_km2": [
+            11.192,
+            11.639
+          ],
+          "peak": [
+            57568,
+            61668
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "yingchuan": 95
+        },
+        "drought": {
+          "yingchuan": 90
+        }
+      },
+      "upkeep": [
+        51,
+        0,
+        51,
+        34,
+        0,
+        0
+      ]
+    },
+    "shaopi": {
+      "finish": 21,
+      "fields": {
+        "jiujiang": {
+          "area": [
+            1011,
+            1011
+          ],
+          "farm_cap": [
+            1011,
+            1092
+          ],
+          "yield_per_km2": [
+            11.502,
+            12.422
+          ],
+          "peak": [
+            11976,
+            13971
+          ]
+        },
+        "hefei": {
+          "area": [
+            687,
+            687
+          ],
+          "farm_cap": [
+            3192,
+            3320
+          ],
+          "yield_per_km2": [
+            10.661,
+            11.088
+          ],
+          "peak": [
+            35050,
+            37915
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "jiujiang": 90,
+          "hefei": 95
+        },
+        "drought": {
+          "jiujiang": 80,
+          "hefei": 90
+        }
+      },
+      "upkeep": [
+        57,
+        0,
+        57,
+        41,
+        0,
+        0
+      ]
+    },
+    "zhuge": {
+      "finish": 15,
+      "fields": {
+        "yongchang": {
+          "area": [
+            1755,
+            1755
+          ],
+          "farm_cap": [
+            4793,
+            4937
+          ],
+          "yield_per_km2": [
+            5.791,
+            6.08
+          ],
+          "peak": [
+            30442,
+            32772
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "yongchang": 100
+        },
+        "drought": {
+          "yongchang": 85
+        }
+      },
+      "upkeep": [
+        51,
+        0,
+        51,
+        34,
+        0,
+        0
+      ]
+    },
+    "jiuli": {
+      "finish": 18,
+      "fields": {
+        "shujun": {
+          "area": [
+            2197,
+            2197
+          ],
+          "farm_cap": [
+            2197,
+            2241
+          ],
+          "yield_per_km2": [
+            9.085,
+            9.085
+          ],
+          "peak": [
+            20557,
+            20969
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "shujun": 80
+        },
+        "drought": {
+          "shujun": 100
+        }
+      },
+      "upkeep": [
+        54,
+        0,
+        54,
+        54,
+        0,
+        0
+      ]
+    },
+    "shanhe": {
+      "finish": 24,
+      "fields": {
+        "hanzhong": {
+          "area": [
+            965,
+            965
+          ],
+          "farm_cap": [
+            1627,
+            1708
+          ],
+          "yield_per_km2": [
+            6.734,
+            7.138
+          ],
+          "peak": [
+            11284,
+            12557
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "hanzhong": 95
+        },
+        "drought": {
+          "hanzhong": 85
+        }
+      },
+      "upkeep": [
+        60,
+        0,
+        60,
+        57,
+        0,
+        0
+      ]
+    },
+    "dujiang": {
+      "finish": 9,
+      "fields": {
+        "shujun": {
+          "area": [
+            2197,
+            2197
+          ],
+          "farm_cap": [
+            2197,
+            2197
+          ],
+          "yield_per_km2": [
+            9.085,
+            9.812
+          ],
+          "peak": [
+            20557,
+            22202
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "shujun": 75
+        },
+        "drought": {
+          "shujun": 70
+        }
+      },
+      "upkeep": [
+        45,
+        0,
+        45,
+        34,
+        0,
+        0
+      ]
+    },
+    "chengguo": {
+      "finish": 36,
+      "fields": {
+        "fufeng": {
+          "area": [
+            749,
+            749
+          ],
+          "farm_cap": [
+            855,
+            941
+          ],
+          "yield_per_km2": [
+            6.814,
+            7.496
+          ],
+          "peak": [
+            6000,
+            7265
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "fufeng": 100
+        },
+        "drought": {
+          "fufeng": 80
+        }
+      },
+      "upkeep": [
+        72,
+        0,
+        72,
+        70,
+        0,
+        0
+      ]
+    },
+    "huainan": {
+      "finish": 45,
+      "fields": {
+        "jiujiang": {
+          "area": [
+            1011,
+            1011
+          ],
+          "farm_cap": [
+            1011,
+            1163
+          ],
+          "yield_per_km2": [
+            11.502,
+            12.882
+          ],
+          "peak": [
+            11976,
+            15429
+          ]
+        },
+        "hefei": {
+          "area": [
+            687,
+            687
+          ],
+          "farm_cap": [
+            3192,
+            3447
+          ],
+          "yield_per_km2": [
+            10.661,
+            11.301
+          ],
+          "peak": [
+            35050,
+            40122
+          ]
+        },
+        "runan": {
+          "area": [
+            915,
+            915
+          ],
+          "farm_cap": [
+            2925,
+            3159
+          ],
+          "yield_per_km2": [
+            10.854,
+            11.505
+          ],
+          "peak": [
+            32700,
+            37434
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "jiujiang": 85,
+          "hefei": 92,
+          "runan": 92
+        },
+        "drought": {
+          "jiujiang": 70,
+          "hefei": 85,
+          "runan": 85
+        }
+      },
+      "upkeep": [
+        81,
+        0,
+        81,
+        91,
+        0,
+        0
+      ]
+    },
+    "chishan": {
+      "finish": 27,
+      "fields": {
+        "danyang": {
+          "area": [
+            1482,
+            1482
+          ],
+          "farm_cap": [
+            5266,
+            5529
+          ],
+          "yield_per_km2": [
+            9.844,
+            10.434
+          ],
+          "peak": [
+            53392,
+            59422
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "danyang": 90
+        },
+        "drought": {
+          "danyang": 85
+        }
+      },
+      "upkeep": [
+        63,
+        0,
+        63,
+        60,
+        0,
+        0
+      ]
+    },
+    "lianhu": {
+      "finish": 24,
+      "fields": {
+        "danyang": {
+          "area": [
+            1482,
+            1482
+          ],
+          "farm_cap": [
+            5266,
+            5477
+          ],
+          "yield_per_km2": [
+            9.844,
+            10.336
+          ],
+          "peak": [
+            53392,
+            58307
+          ]
+        }
+      },
+      "hits": {
+        "flood": {
+          "danyang": 95
+        },
+        "drought": {
+          "danyang": 85
+        }
+      },
+      "upkeep": [
+        60,
+        0,
+        60,
+        57,
+        0,
+        0
+      ]
+    }
+  },
+  "openings": {
+    "campaigns/184-02.json": {
+      "sha256": "a55bbb60ab0c634baf8979ca4bfe817b2fa6e752bccb8902ed9e59394ad04fd3",
+      "historical": true,
+      "core": [
+        130,
+        10,
+        13
+      ],
+      "world": [
+        207,
+        10,
+        13
+      ]
+    },
+    "campaigns/188-06.json": {
+      "sha256": "191695d614afd8e4cf5db7800c654234dfa2b93df75dc218e8edc7035a53eb33",
+      "historical": true,
+      "core": [
+        131,
+        10,
+        13
+      ],
+      "world": [
+        208,
+        10,
+        13
+      ]
+    },
+    "campaigns/190-01.json": {
+      "sha256": "37e6976d93297b7b74dfcfc13456cb231a1b6dcce9b8d6b2f7f54a0676dc6e2a",
+      "historical": true,
+      "core": [
+        131,
+        10,
+        13
+      ],
+      "world": [
+        208,
+        10,
+        13
+      ]
+    },
+    "campaigns/191-10.json": {
+      "sha256": "1831b5a866c37e2d891a23011828230dc0c5ae4f03d9b3d45e07146f845bb364",
+      "historical": true,
+      "core": [
+        131,
+        10,
+        13
+      ],
+      "world": [
+        208,
+        10,
+        13
+      ]
+    },
+    "campaigns/194-06.json": {
+      "sha256": "d1a459faa83974fcd7542c6937305bda742d4162e65796af7e7364a9367d8df5",
+      "historical": true,
+      "core": [
+        133,
+        10,
+        13
+      ],
+      "world": [
+        210,
+        10,
+        13
+      ]
+    },
+    "campaigns/196-06.json": {
+      "sha256": "4564885c535c6439516021b8174b2517efd86cc09ebc4c10b4141d3a28adcfe5",
+      "historical": true,
+      "core": [
+        136,
+        10,
+        13
+      ],
+      "world": [
+        213,
+        10,
+        13
+      ]
+    },
+    "campaigns/197-07.json": {
+      "sha256": "a7686e7a11ec72702596020a5914a918a1bea2352cc00f8195a60330d43245c3",
+      "historical": false,
+      "core": [
+        137,
+        0,
+        0
+      ],
+      "world": [
+        214,
+        0,
+        0
+      ]
+    },
+    "campaigns/198-03.json": {
+      "sha256": "e13ee2140c73882ab90e8720ba87bf803bbddb0f87ab56e56fe8c435a9b43895",
+      "historical": true,
+      "core": [
+        136,
+        10,
+        13
+      ],
+      "world": [
+        213,
+        10,
+        13
+      ]
+    },
+    "campaigns/200-01.json": {
+      "sha256": "c2fb1d63db55abe6aa349cde6ef0531609f304504d263511166595395d0ed744",
+      "historical": true,
+      "core": [
+        138,
+        10,
+        13
+      ],
+      "world": [
+        215,
+        10,
+        13
+      ]
+    },
+    "campaigns/201-05.json": {
+      "sha256": "0808b3d0efdf680913df77dea0e02bd6d3eec5a46b1c9f21fa2ccaabe200bce4",
+      "historical": false,
+      "core": [
+        139,
+        0,
+        0
+      ],
+      "world": [
+        216,
+        0,
+        0
+      ]
+    },
+    "campaigns/202-06.json": {
+      "sha256": "87bb0868fa6556171634c7ddcc96584813875ab5999fc8efbf9fc0548af6b2fc",
+      "historical": true,
+      "core": [
+        138,
+        10,
+        13
+      ],
+      "world": [
+        215,
+        10,
+        13
+      ]
+    },
+    "campaigns/207-09.json": {
+      "sha256": "a62b963d3085b25d0836b96747b1e36e83bc1b5be09bd0b0645e65cec6cc7334",
+      "historical": true,
+      "core": [
+        139,
+        10,
+        13
+      ],
+      "world": [
+        216,
+        10,
+        13
+      ]
+    },
+    "campaigns/208-10.json": {
+      "sha256": "bc40941af0886a50cd0ac90e5064eb68bc4bf35bc5fa489b365c6cf6dd139b06",
+      "historical": true,
+      "core": [
+        142,
+        10,
+        13
+      ],
+      "world": [
+        219,
+        10,
+        13
+      ]
+    },
+    "campaigns/209-06.json": {
+      "sha256": "cb488e1a8da5f5f29718d100d155aee3b7460f4e75650e1576393952d35e6911",
+      "historical": false,
+      "core": [
+        142,
+        0,
+        0
+      ],
+      "world": [
+        219,
+        0,
+        0
+      ]
+    },
+    "campaigns/210-11.json": {
+      "sha256": "c47609cfa8e84c6cc3e4125039c1e52cbe2f23771e25ba06b27adb8b39ac4259",
+      "historical": false,
+      "core": [
+        142,
+        0,
+        0
+      ],
+      "world": [
+        219,
+        0,
+        0
+      ]
+    },
+    "campaigns/211-07-tongguan.json": {
+      "sha256": "6d3997783eec4e6c5a26c33d903f105019361167bd25054810db40c639f0548c",
+      "historical": true,
+      "core": [
+        142,
+        10,
+        13
+      ],
+      "world": [
+        219,
+        10,
+        13
+      ]
+    },
+    "campaigns/212-06.json": {
+      "sha256": "628d9fd871d1025a46ba62ff9c2f2d60a3fc0c72b9cd237adacef9f691d5d02b",
+      "historical": false,
+      "core": [
+        142,
+        0,
+        0
+      ],
+      "world": [
+        219,
+        0,
+        0
+      ]
+    },
+    "campaigns/212-12.json": {
+      "sha256": "a0ced32b702538de07031e8c6e3021138770a5e9863959777b83e7c3d17b876c",
+      "historical": true,
+      "core": [
+        142,
+        10,
+        13
+      ],
+      "world": [
+        219,
+        10,
+        13
+      ]
+    },
+    "campaigns/215-08.json": {
+      "sha256": "7319a16cd92a1e7a41cad356faf9e2c8014c29b9fb5e4da17df4d27eab954b84",
+      "historical": true,
+      "core": [
+        145,
+        10,
+        13
+      ],
+      "world": [
+        222,
+        10,
+        13
+      ]
+    },
+    "campaigns/217-07.json": {
+      "sha256": "746932bdb11263a473c9f79c24f2f7335df568131c490bdf0093a52749715f46",
+      "historical": true,
+      "core": [
+        145,
+        10,
+        13
+      ],
+      "world": [
+        222,
+        10,
+        13
+      ]
+    },
+    "campaigns/219-07.json": {
+      "sha256": "cd46745b774dd791144a68bce60f04a58eb9b701b7694142637d279524bea87b",
+      "historical": true,
+      "core": [
+        146,
+        10,
+        13
+      ],
+      "world": [
+        223,
+        10,
+        13
+      ]
+    },
+    "campaigns/221-07.json": {
+      "sha256": "b42f6b5280ecbe202f01be37cbe7738420bf33e60fad49244e75aa921bf50d69",
+      "historical": true,
+      "core": [
+        149,
+        10,
+        13
+      ],
+      "world": [
+        226,
+        10,
+        13
+      ]
+    },
+    "campaigns/225-07.json": {
+      "sha256": "a915dd3795be4262cab9ed7366b9c28bd385dbbc343c0ed9c1fce477b8fce6cd",
+      "historical": true,
+      "core": [
+        150,
+        10,
+        13
+      ],
+      "world": [
+        227,
+        10,
+        13
+      ]
+    },
+    "campaigns/227-02.json": {
+      "sha256": "2650e5e2ff94993e10d9aa41cc271ab0cca187e1a32069404407ed2a5204f84f",
+      "historical": true,
+      "core": [
+        150,
+        10,
+        13
+      ],
+      "world": [
+        227,
+        10,
+        13
+      ]
+    },
+    "campaigns/234-02.json": {
+      "sha256": "79730ee541fc06847cc9938766875ab2d069dc9a83bf900bd701c486baef7a3e",
+      "historical": true,
+      "core": [
+        151,
+        10,
+        13
+      ],
+      "world": [
+        228,
+        10,
+        13
+      ]
+    },
+    "campaigns/235-01.json": {
+      "sha256": "b5a5556f754b42b726a6bb232250b61f3c0e52298df9249797e456666ef1ffef",
+      "historical": false,
+      "core": [
+        150,
+        0,
+        0
+      ],
+      "world": [
+        227,
+        0,
+        0
+      ]
+    },
+    "campaigns/238-01.json": {
+      "sha256": "ad7757db675493d1eae56595f53933cb82bf44cea0c17dfa8e1c956cca084f78",
+      "historical": true,
+      "core": [
+        151,
+        10,
+        13
+      ],
+      "world": [
+        228,
+        10,
+        13
+      ]
+    },
+    "campaigns/249-01.json": {
+      "sha256": "7f5b1e04c4c1f452a21ea566eb5f80e80bfe171e30ac4eb3ff863a1ddcedac10",
+      "historical": true,
+      "core": [
+        152,
+        10,
+        13
+      ],
+      "world": [
+        229,
+        10,
+        13
+      ]
+    },
+    "campaigns/263-05.json": {
+      "sha256": "aad2e71843f78ac5eb788df2d80d94cdaf75699d8235ca204649ecd6ec20e484",
+      "historical": true,
+      "core": [
+        155,
+        10,
+        13
+      ],
+      "world": [
+        232,
+        10,
+        13
+      ]
+    },
+    "supplements/279-11.json": {
+      "sha256": "8de4ac1cedf8e8b3ba4250acaf5869c190cb11d40c47f5d79f0b91e85c41328e",
+      "historical": true,
+      "core": [
+        161,
+        10,
+        13
+      ],
+      "world": [
+        238,
+        10,
+        13
+      ]
+    }
+  }
+}

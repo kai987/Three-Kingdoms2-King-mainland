@@ -26,13 +26,17 @@ SEASONAL_EVACUATION = {
 }
 
 
-def weather_rate(kinds, seasonal):
+def weather_rate(kinds, seasonal, state=None, city=None):
+    from .irrigation import residual
+    def loss(kind, n):
+        return residual(state, city, kind, state.turn, n) if state else n
+
     if not seasonal:
-        return max((EVACUATION[k][n-1] for k,n in kinds.items() if k in EVACUATION), default=0)
+        return max((loss(k, EVACUATION[k][n-1]) for k,n in kinds.items() if k in EVACUATION), default=0)
     remaining = 10000
     for kind, rates in SEASONAL_EVACUATION.items():
         if kind in kinds:
-            remaining = remaining * (10000-rates[kinds[kind]-1]) // 10000
+            remaining = remaining * (10000-loss(kind, rates[kinds[kind]-1])) // 10000
     return min(1500, 10000-remaining)
 
 
@@ -70,7 +74,7 @@ def after_battle(state, battle):
 def _weather(state, hits):
     seasonal = seismic_belts.seasonal(state)
     for key, kinds in hits.items():
-        rate = weather_rate(kinds, seasonal)
+        rate = weather_rate(kinds, seasonal, state, key)
         if rate:
             protection = state.extension['facilities']['cities'][key]['preparedness']
             rate = rate * (100-protection*2//3) // 100

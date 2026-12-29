@@ -33,6 +33,13 @@ for(const r of [
  for(const change of [{gold:r.details.gold+1},{cost_factor:1},{cost_factor:61801},{development:'industry'}])
   assert.deepEqual(eventRows(view([{...r,details:{...r.details,...change}}])),[]);
 }
+{
+ const r=row(1,'city_developed',{details:{actor:'person-a',development:'land',gold:12,
+  before:950,after:950,gain:0,gain_scale:10,governance_before:100,governance_after:100,area_queued:10}});
+ assert.deepEqual(eventRows(view([r])),[r]);
+ for(const change of [{area_gain:10},{area_queued:0},{area_queued:1.5},{development:'industry'}])
+  assert.deepEqual(eventRows(view([{...r,details:{...r.details,...change}}])),[]);
+}
 // Individual epidemic deaths can leave an uneven population. Ordinary
 // development still increases that balance in hundreds, even under v17.
 {

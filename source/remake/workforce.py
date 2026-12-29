@@ -112,9 +112,12 @@ def allocate(state, p, key, batch, *, include_works=True):
     if include_works and state.extension.get('strategy_council', {}).get('public_works'):
         from . import public_works
         task = public_works.active(state, key)
-        if task:
+        if task or public_works.extra_due(state, key):
+            from . import irrigation
             hands = max(0, public_works.quota(state, key) - (limit - capacity))
-            assign('construction', public_works.shift(state, key, task, hands))
+            used = public_works.shift(state, key, task, hands) if task else 0
+            used += sum(irrigation.assigned(state, key, hands, building=used).values())
+            assign('construction', used)
     return dict(population=population, other=population-limit, limit=limit,
                 jobs=dict(jobs), free=capacity, shortage=missing, works=staffed, sites=sites)
 

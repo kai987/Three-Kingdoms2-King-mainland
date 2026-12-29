@@ -769,8 +769,10 @@ def apply_water_loss(game, state, city, kind, *, severity=3, weather_roll=None):
     before_p, before_d = row['preparedness'], row['damage']
     residual, low, high = _disaster_band(before_p)
     rate = _rule(game, 'disaster_base_rate') * residual * severity // 300
+    from .irrigation import residual as water_loss
     gold = city.gold * rate // 100 if kind == 'flood' else 0
-    grain = city.grain * rate // 100
+    grain = water_loss(state, key, kind, state.turn, city.grain * rate // 100)
+    damage = water_loss(state, key, kind, state.turn, rate)
     reserves = city.reserves * rate // 100 if kind == 'drought' else 0
     drop = 0
     if high:
@@ -780,7 +782,7 @@ def apply_water_loss(game, state, city, kind, *, severity=3, weather_roll=None):
     city.grain -= grain
     city.reserves -= reserves
     state.soldiers['lost'] += reserves
-    row.update(preparedness=max(0, before_p-drop), damage=min(50, before_d+rate))
+    row.update(preparedness=max(0, before_p-drop), damage=min(50, before_d+damage))
     from .city_development import on_disaster
     on_disaster(game, state, key, kind, rate)
     details = dict(disaster=kind, gold=gold, grain=grain, reserves=reserves, rate=rate,

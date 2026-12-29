@@ -2095,6 +2095,14 @@
         "save"
       ]
     },
+    "tests/test_remake_irrigation.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_public_works.py": {
       "tier": "related",
       "groups": [
