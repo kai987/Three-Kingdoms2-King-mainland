@@ -283,6 +283,10 @@ jobs:
         !/game/assets/map-426/
         !/game/assets/loading/history/
         !/game/assets/portraits/white/
+        !/game/assets/map-detail/*.webp
+        !/game/assets/event-scenes/*.webp
+        !/art/portraits/**/*.png
+        !/art/map-*/**/*.png
         !/docs/verification/**/*.png
         !/docs/verification/**/*.jpg
         !/docs/verification/**/*.webp
@@ -549,9 +553,11 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
+          # Archived white portraits are checked by the full campaign and source jobs.
           sparse-checkout: |
             /source/
             /game/
+            !/game/assets/portraits/white/
             /art/map-400-forts/
             /art/map-western-range-*/
             /tools/ci/
@@ -741,6 +747,7 @@ jobs:
             /source/
             /tests/
             /game/
+            !/game/assets/portraits/white/
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: '3.13'
