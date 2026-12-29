@@ -196,9 +196,10 @@ def base_capacity(state):
     return 5_000 * (grain_units.CURRENT if state.extension.get(grain_units.FIELD) == grain_units.CURRENT else 1)
 
 
-def physical(game, state, quote, *, stages=None):
+def physical(game, state, quote, *, stages=None, departure=None):
     """Use the actual directional stages, with embark and waiting excluded."""
     rules = game.catalog.data.get('travel_rules', {})
+    from . import public_works
     modes, limiting = set(), None
     for leg in quote['routes']:
         for kind, _, place in logistics_rules.located_parts(leg, rules, stages):
@@ -206,6 +207,8 @@ def physical(game, state, quote, *, stages=None):
                 continue
             modes.add('river' if kind.startswith('river_') else 'sea' if kind == 'sea' else 'land')
             value = leg['plateau']['capacity'] if kind=='mountain' and leg.get('plateau') else RATIOS[kind]
+            if kind == 'mountain' and state.extension.get('strategy_council', {}).get('public_works'):
+                value = min(100, value + public_works.road_bonus(state, leg['from'], leg['to'], departure))
             if limiting is None or value < limiting['percent']:
                 limiting = dict(route=leg['id'], source=leg['from'], target=leg['to'],
                                 mode=kind, stage=place, percent=value)

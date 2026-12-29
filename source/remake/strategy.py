@@ -13,7 +13,7 @@ HULLS = {
     'ocean': (180, 9, 1500, 32, 'sea'),
 }
 MISSIONS = ('escort', 'patrol', 'blockade')
-REPORTS = {'loaded','quay','lost_cargo','unloaded','waiting','closed','sold','purchased_land','purchased_industry','migrate','hold','restore','failed','delayed','ally_sent','joint','lapsed','guard','supply','farm','industry','attack','deferred','invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
+REPORTS = {'public_complete','loaded','quay','lost_cargo','unloaded','waiting','closed','sold','purchased_land','purchased_industry','migrate','hold','restore','failed','delayed','ally_sent','joint','lapsed','guard','supply','farm','industry','attack','deferred','invalid', 'sent', 'victory', 'defeat', 'blockade', 'patrol', 'sunk', 'unpaid', 'returned'}
 
 
 def check(condition):
@@ -50,7 +50,7 @@ def hostile(state, owner, enemy):
 def view(game, state, routes, graph, *, marching=None):
     if not state or state.phase != 'city' or state.player == 'observer':
         return {}
-    from . import strategy_alliance, strategy_history, strategy_economy
+    from . import strategy_alliance, strategy_history, strategy_economy, public_works
     ports = {}
     for key, route in lanes(game, state, routes).items():
         for home in (route['from'], route['to']):
@@ -68,7 +68,7 @@ def view(game, state, routes, graph, *, marching=None):
     from . import households, specialists, cattle_freight, industry
     freight = cattle_freight.view(game,state)
     return dict(industry=industry.view(game,state,state.extension.get(KEY,{}),ports,marching=marching),specialists=specialists.view(game,state,marching=marching),freight=freight,**({'families': households.view(game,state)} if households.FIELD in state.extension else {}),
-                ports=ports, hulls={k:list(v) for k,v in HULLS.items()},
+                construction=public_works.view(game, state), ports=ports, hulls={k:list(v) for k,v in HULLS.items()},
                 joint=strategy_alliance.opportunities(game,state,routes,graph),
                 economy=strategy_economy.view(game,state,routes,graph), **strategy_history.overview(game,state))
 
@@ -153,6 +153,9 @@ def execute(game, state, data):
     if data.get('action') in ('levy','accept_tax_debt','repair_district','cancel_repair','census','edict'):
         from . import taxation
         return taxation.order(game,state,home,data)
+    if data.get('action') == 'public_work':
+        from . import public_works
+        return public_works.order(game, state, home, data)
     if data.get('action') == 'specialists':
         from . import specialists
         return specialists.order(game,state,home,data)
@@ -299,12 +302,15 @@ def settle(game, state):
     navy(game, state, pool, routes)
     from . import strategy_history
     strategy_history.advance(game,state,pool)
+    from . import public_works
+    assignments = public_works.shifts(state, pool)
     from . import strategy_economy
     if 'industry' in pool:
         from . import industry
         industry.tick(game,state,pool,routes)
     if pool.get('industry',{}).get('stage',0)<4:
         strategy_economy.month(game,state,pool,routes)
+    public_works.advance(game, state, pool, assignments)
 
 
 def validate(game, state):
@@ -315,7 +321,7 @@ def validate(game, state):
     modern=battle_survey.enabled(state)
     valid(isinstance(pool,dict))
     if modern:naval_battle.validate(game,state,pool,valid)
-    valid(isinstance(pool, dict) and set(pool)-({'water_battles'} if modern else set())-{'districts','pacts','tasks','works','development','industry'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
+    valid(isinstance(pool, dict) and set(pool)-({'water_battles'} if modern else set())-{'districts','pacts','tasks','works','development','industry','public_works'} == set(new_pool()) and type(pool['version']) is int and pool['version']==1)
     valid(type(pool['settled']) is int and 0 <= pool['settled'] <= state.turn)
     valid(isinstance(pool['reports'], list) and len(pool['reports']) <= 60)
     for r in pool['reports']:
@@ -329,6 +335,8 @@ def validate(game, state):
     strategy_alliance.validate(game,state,pool,valid)
     from . import strategy_history
     strategy_history.validate(state,pool,valid)
+    from . import public_works
+    public_works.validate(game, state, pool, valid)
     from . import strategy_economy
     strategy_economy.validate(game,state,pool,valid)
     valid(isinstance(pool['fleets'], dict))

@@ -119,10 +119,16 @@ def production_basis(game, state, city_id, row, town=None, *, farming=None):
     town = town_level(game, state, city_id) if town is None else town
     if farming is None:
         farming = agriculture.rates(game, state, city_id) if agriculture.FIELD in state.extension else 1000
+    construction = None
+    if state.extension.get('strategy_council', {}).get('public_works'):
+        from . import public_works
+        task = public_works.active(state, city_id)
+        if task:
+            construction = (task, public_works.records(state)[task]['left'], public_works.workers(state, city_id))
     return (town, row.get('cropland'), facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
             base['land'], base['industry'], base['population'], base['governance'],
             economy_rules.version(state), grain_units.scale(), grain_units.current_rations(),
-            farming)
+            farming, construction)
 
 
 def _normal_income(game, city_id, state, date, town):
@@ -133,6 +139,12 @@ def _normal_income(game, city_id, state, date, town):
     row = state.extension.get('city_development', {}).get('cities', {}).get(city_id)
     farming = agriculture.rates(game, state, city_id, date) if agriculture.FIELD in state.extension else 1000
     cache = phase[1] if phase and phase[0] is game.catalog.data and row is not None else None
+    if cache is not None and state.extension.get('strategy_council', {}).get('public_works'):
+        from . import public_works
+        if public_works.active(state, city_id):
+            # Population, priority occupations and the remaining shift may
+            # change between two orders. Do not reuse a pre-contract yield.
+            cache = None
     if cache is not None:
         from . import canals, seismic_belts
         workers = canals.workers(city_id, date) if seismic_belts.seasonal(state) else 0

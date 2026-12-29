@@ -296,3 +296,17 @@ dialog .command-dialogue{margin:16px 0}
  #event-dialog:has([data-scene-mode]){width:100vw;max-height:100dvh}
  #event-dialog [data-scene-mode]{max-height:none}
 }
+
+/* A proposal is a costed memorial. Keep the estimates visible in replays. */
+#event-dialog .event-art.event-works {
+ display:block;height:auto;max-height:65dvh;overflow:auto;
+ background:linear-gradient(125deg,#29372f,#15201d);color:#fff1cf;
+}
+#event-dialog .event-works .event-overlay {max-height:none;overflow:visible}
+.works-estimate {padding:clamp(12px,2vw,26px);text-align:center}
+.works-estimate :is(h3,dl,p,dd) {margin:0}
+.works-estimate h3 {letter-spacing:.12em;color:var(--scene-gold)}
+.works-estimate dl {display:grid;grid-template-columns:repeat(4,1fr);margin-block:16px;gap:12px}
+.works-estimate dt {font-size:15px;color:#e2c694}
+.works-estimate dd {font:600 clamp(20px,3vw,29px)/1.5 Georgia,serif;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.works-estimate dl{grid-template-columns:1fr 1fr}}

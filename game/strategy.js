@@ -2,6 +2,7 @@
 'use strict';
 (function(root){
  const panels = {};
+ const workBooks = new WeakMap();
  // Family-only residents have no officer entry. Keep confirmation data with this view only.
  const familyChoices=new WeakMap(),familyBooks=new WeakMap();
  function familyCandidate(view,ref){return familyChoices.get(view)?.get(ref);}
@@ -679,6 +680,59 @@
  const phases={future:['尚未到期','未到来'],past:['已過期','期限切れ'],blocked:['條件未齊','条件不足'],ready:['可抉擇','選択可能'],other:['他勢力決定','他勢力が決定'],
   record:['依循史勢','史実通り'],diverge:['已改寫','分岐済み'],active:['執行中','実行中'],complete:['已完成','達成'],failed:['已中止','中止']};
  const month=n=>Math.floor(n/12)+'/'+(n%12+1);
+ messages.public_complete=['工程竣工','工事完成'];
+ const impediments={busy:['本城另有工程','別の工事が進行中'],people:['無可調人力','人手不足'],full:['已達上限','上限到達'],
+  gold:['金不足','資金不足'],grain:['糧不足','食糧不足'],book:['缺命令書','命令書不足']};
+ const workStatus={future:['未到期','未到来'],ready:['可議修','計画可能'],active:['施工中','工事中'],complete:['已竣工','完成']};
+ function workEffect(r,t){
+  const n=r.gain;
+  if(r.effect==='land')return t('耕地整備','耕地整備')+' +'+n;
+  if(r.effect==='fort')return t('守軍初始士氣','守備側の初期士気')+' +'+n+t('，攻城戰城門耐久 +2','、攻城戦の城門耐久 +2');
+  if(r.effect==='road'){
+   const dest={baoxie:['扶風','扶風'],ziwu:['京兆','京兆'],tangluo:['扶風、京兆','扶風・京兆']}[r.key];
+   return t('漢中出擊至','漢中からの出撃先 ')+t(...dest)+t('士氣','・士気')+' +'+Math.floor(n/2)+
+    t('，啟用實載時兩向山路運力','、実載制では往復の山道輸送力')+' +'+n+t(' 個百分點','ポイント');
+  }
+  return t('統治度','統治')+' +'+n+(r.effect==='store'?t('，啟用官倉時倉容 +5%','、官倉制では容量 +5%'):'');
+ }
+ panels.construction={
+  title:['工程','工事'],
+  render({catalog,game,id,t,city}){
+   const all=catalog.council.construction, home=game.cities[id];
+   const num=x=>x.toLocaleString('en-US');
+   const local=all.filter(r=>r.city===id);
+   const unit=t('旬','旬');
+   function entry(r){
+    const here=r.city===id, open=here&&r.phase==='ready'&&!r.blocks?.length;
+    const live=r.phase==='active', finished=r.phase==='complete';
+    const use=r.used||{}, m=r.materials;
+    const batches=[['timber','木材','木材'],['iron','鐵','鉄'],['tools','工具','工具']].map(([g,a,b])=>
+     t(a,b)+' '+m[g]+(r.used?' ('+(use[g]||0)+' / '+(m[g]-(use[g]||0))+')':'')).join('　');
+    const label=t(...workStatus[r.phase]);
+    const time=r.hands?Math.ceil(r.left/r.hands):0;
+    const timing=r.hands===undefined||finished?'':'<p>'+t('本旬可用','今旬の動員')+' '+num(r.hands)+' '+t('人','人')+
+     (time?t(' · 依現有人力尚需 ','・現状で残り ')+time+unit:t(' · 等候復工','・再開待ち'))+'</p>';
+    const progress=live?'<p>'+t('已投入','作業済み')+' '+num((r.crew*r.turns-r.left)*10)+' / '+num(r.crew*r.turns*10)+t(' 人日',' 人日')+'</p>':
+     finished?'<p>'+t('第','第')+r.finish+t('旬竣工','旬完成')+'</p>':'';
+    return '<details class="work-entry" data-project="'+r.key+'" '+(here&&(live||open||r.phase==='ready'&&local.length===1)?'open':'')+'><summary>'+
+     (here?'':escape(city(r.city))+' · ')+escape(t(...r.title))+' · '+label+' · '+r.date.join('/')+'</summary>'+
+     '<p>'+escape(t(...r.account))+'</p><small>'+escape(r.source)+'</small>'+
+     '<p>'+t('滿員','定員')+' '+num(r.crew)+t(' 人',' 人')+' · '+r.turns+unit+' · '+t('工費','工費')+' '+num(r.fee)+' 金</p>'+
+     '<p>'+batches+'</p>'+(r.used?'<small>'+t('每項為所需批數（庫存 / 補購）','必要数（在庫 / 調達）')+'</small>':'')+
+     '<p><strong>'+(finished||live?t('已付','支払済'):r.used?t('開工合計','着工費計'):t('全額採辦估算','全量調達の試算'))+
+     '　'+num(r.gold)+' 金 · '+num(r.grain)+' '+t('糧','糧')+'</strong></p>'+timing+progress+
+     '<p>'+t('竣工','完成')+' · '+workEffect(r,t)+'</p>'+
+     (here&&r.blocks?'<small>'+t('另留俸給、備糧與已訂物資','俸給・備蓄・引当分の留保')+' '+num(r.keepGold)+' 金 · '+num(r.keepGrain)+' '+t('糧','糧')+'</small>'+
+      (r.blocks.length?'<p>'+r.blocks.map(k=>t(...impediments[k])).join(' · ')+'</p>':button(r.key,t('動工 · 令 1','着工・命令書 1'))):'')+'</details>';
+   }
+   return '<h3>'+escape(city(id))+' · '+num(home.gold)+' 金 · '+num(home.grain)+' '+t('糧','糧')+'</h3>'+
+    '<p>'+t('史事按月開放。人數、工期與費用為推算，舊案可補修。每城同時一案，動工一次付清，缺工則順延，易主後由新城主接續。',
+     '史実に沿って月ごとに解禁。動員・工期・費用は推計で、過去の案も補修可能。各都市一件ずつ着工時に全額を支払い、人手不足で延期、占領後も引き継ぎます。')+'</p>'+
+    (local.map(entry).join('')||'<p>'+t('本城無工程。','当地に工事はありません。')+'</p>')+
+    '<h3>'+t('各地工議','各地の工事案')+'</h3>'+all.filter(r=>r.city!==id).map(entry).join('');
+  },
+  order(ctx,project){return {action:'public_work',project};}
+ };
  panels.stories={
   title:['史事','史事'],
   render({catalog,game,id,t,name,city,faction}){
@@ -793,7 +847,7 @@
   return root.confirm(t('本局將持續啟用至第','この戦役で段階を解放 ')+stage+t('階段。實物工坊取代舊月約。','。旧契約は終了します。'))?operate('enable',{stage}):null;
  }
  const jobNames={
-  miners:['礦工','鉱夫'],salt:['鹽工','製塩工'],builders:['開礦工役','開発工'],
+  construction:['營建工役','建設工'],miners:['礦工','鉱夫'],salt:['鹽工','製塩工'],builders:['開礦工役','開発工'],
   sailors:['水軍','水軍'],porters:['運輸民夫','輸送夫'],drovers:['趕牛人','牛追い'],carriers:['商隊','商隊'],
   farmers:['民屯','民屯'],irrigation:['水利','治水'],smelters:['冶工','製錬工'],artisans:['工匠','職人'],shipwrights:['船工','船大工'],
   civic:['城役','普請'],weavers:['織戶','織工'],fishers:['漁戶','漁民'],herders:['牧戶','牧畜'],curers:['加工戶','加工'],standby:['待工','待機']
@@ -1509,6 +1563,7 @@
    const report=fronts(root.GameMapGrain.prepare({game,catalog,active}),army);
    const owned=game.cities[id].owner===game.player;
    const ctx={...api,t,id,game,catalog:{...catalog,council:army.council},owned,report,front:report.get(id),options,button,escape};
+   if(army.council?.construction)workBooks.set(v,army.council.construction);
    if(army.council?.families){
     familyBooks.set(v,army.council.families);
     familyChoices.set(v,new Map(army.council.families.candidates.map(p=>[p.key,p])));
@@ -1518,6 +1573,7 @@
     if(!fresh())return;
     const stage=prod(ctx)?.stage||0;
     const pages=Object.keys(panels).filter(k=>(owned||k==='front')&&
+      (k!=='construction'||ctx.catalog.council.construction?.length)&&
       (k!=='taxation'||ctx.catalog.city_development?.cities?.[id]?.assessment)&&
       (k!=='revenue'||ctx.catalog.city_development?.cities?.[id]?.revenue)&&(k!=='food'||ctx.catalog.city_food?.[id])&&(k!=='industry'||ctx.catalog.council.freight?.enabled)&&(k!=='exchange'||stage>=3)&&(k!=='market'||stage<4));
     tab=pages.includes(key)?key:'front';
@@ -1563,7 +1619,8 @@
   }
   return familyChoices.get(view);
  }
- const api={fronts,open,panels,goods,items,laborText,familyCandidate,familyChange,bondConfirm,readFamily};
+ function workQuote(view,key){return workBooks.get(view)?.find(row=>row.key===key);}
+ const api={fronts,open,panels,workQuote,goods,items,laborText,familyCandidate,familyChange,bondConfirm,readFamily};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

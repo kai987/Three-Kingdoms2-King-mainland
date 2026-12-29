@@ -105,6 +105,7 @@
    return '<details data-locale-only="'+locale+'" data-l10n-native="'+locale+'" data-city-agriculture><summary>'+title+'</summary><dl class="development-stats">'+
     field('居民人口','住民人口',number(detail.population),'population')+
     field('町等級','町の段階',number(detail.town),'town')+
+    (detail.construction_workers?field('營建工役','建設工事中',number(detail.construction_workers),'construction-workers'):'')+
     (detail.canal_workers?field('修渠徵工','運河工事中',number(detail.canal_workers),'canal-workers'):'')+
     (land?
      field('轄區面積','管轄面積',number(land.district)+' km²','district')+

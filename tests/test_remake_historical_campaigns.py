@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, Catalog, digest
 from remake.errors import GameError
 from remake import battle_placement, battle_reinforcements, city_development, civil_staff, diplomacy, domestic, events, facilities, historical_campaigns as history, strategic_ai, treasures
-from remake import canals, grain_units
+from remake import canals, grain_units, works_catalog
 from remake.historical_chapters import CHAPTERS, GOGURYEO_EXPEDITION, GUANQIU_JIAN, WANG_QI, DONGCHEON
 from remake.march_core import using_backend
 from remake.officers import transfer_officers
@@ -1230,7 +1230,7 @@ class HistoricalCampaignTests(unittest.TestCase):
         cases = [*scenarios.items(), ('190-01', 'dong_zhuo_relocation'),
                  ('249-01', 'jiuzhen_revolt')]
         self.assertEqual(set(CHAPTERS) - {history.XIPING_REVOLT, *history.FRONTIER_SORTIES, history.LONGYOU_RESPONSE, history.WU_FUNAN,
-                                           *(canals.kind(k) for k in canals.WORKS)},
+                                           *works_catalog.EVENTS, *(canals.kind(k) for k in canals.WORKS)},
                          {f'historical_{name}' for _, name in cases})
         for scenario, name in cases:
             with self.subTest(scenario=scenario):

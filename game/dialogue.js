@@ -24,7 +24,7 @@
   require('./map-history.js');
  }
  // Every event has an explicit exchange; no historical quotation is implied.
- const choices=(typeof module==='object'&&module.exports?require('./events.js'):root.GameEvents)?.choices;
+ const {choices,proposals}=(typeof module==='object'&&module.exports?require('./events.js'):root.GameEvents)||{};
  // A participant may have died or surrendered. Read the actual branch and
  // settled amounts from the receipt, without putting words in their mouth.
  function choiceExchange(chapter,c,d){
@@ -36,6 +36,10 @@
   return [['messenger',c.t(`${c.place}傳來消息，${decision}。`,`${c.place}から「${decision}」との報せです。`)],['clerk',reply]];
  }
  const EVENTS={
+  ...Object.fromEntries(Object.entries(proposals||{}).map(([kind,plan])=>[kind,c=>[
+   ['messenger',c.t(`${c.place}呈上《${plan.title[0]}》工議。`,`${c.place}から「${plan.title[1]}」の工事案が届きました。`)],
+   ['clerk',c.t('此為估算，尚未徵調。可在該城「軍議 · 工程」核對庫存後動工。','試算のため、まだ徴発しません。現地の「軍議・工事」で在庫を確認して着工できます。')]
+  ]])),
   ...Object.fromEntries(Object.entries(choices||{}).map(([kind,chapter])=>[kind,(c,d)=>choiceExchange(chapter,c,d)])),
   ...Object.fromEntries(Object.entries(root.GameCanalData||{}).map(([id,w])=>[id,c=>[
    ['messenger',c.t(`${w.name}開工了，工期預計${w.months}個月。`,`${w.name}が着工しました。工期は${w.months}か月の予定です。`)],

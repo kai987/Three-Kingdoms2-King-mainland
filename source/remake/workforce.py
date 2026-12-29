@@ -52,7 +52,7 @@ def index(state, p):
     return Index(mining.districts(frozenset(state.cities)), field)
 
 
-def allocate(state, p, key, batch):
+def allocate(state, p, key, batch, *, include_works=True):
     """A detail is indivisible. Prioritize deployed crews before local shifts."""
     population = state.extension['city_development']['cities'][key]['population']
     capacity = population // 10
@@ -109,6 +109,12 @@ def allocate(state, p, key, batch):
         needed = taxation.weave_jobs(state,key,capacity)
         if needed:
             assign('weavers',needed)
+    if include_works and state.extension.get('strategy_council', {}).get('public_works'):
+        from . import public_works
+        task = public_works.active(state, key)
+        if task:
+            hands = max(0, public_works.quota(state, key) - (limit - capacity))
+            assign('construction', public_works.shift(state, key, task, hands))
     return dict(population=population, other=population-limit, limit=limit,
                 jobs=dict(jobs), free=capacity, shortage=missing, works=staffed, sites=sites)
 

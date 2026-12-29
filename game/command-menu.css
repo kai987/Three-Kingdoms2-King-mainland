@@ -200,3 +200,7 @@ dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
 #strategy .rights-grid small { grid-column:1/-1; color:inherit; }
 #strategy .office-pair { display:inline-block; margin-inline-end:.7em; }
 #strategy .rights-grid select { max-width:10em; }
+#strategy .work-entry {padding-block:8px;border-bottom:1px solid #aa884955}
+#strategy .work-entry summary {cursor:pointer;line-height:1.5}
+#strategy .work-entry p {margin:8px 0;line-height:1.5}
+#strategy .work-entry button {margin-top:12px}

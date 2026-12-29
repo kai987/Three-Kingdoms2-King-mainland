@@ -1116,6 +1116,11 @@ EXACT.update(pairs('''
 
 
 def build():
+    import sys
+    sys.path.insert(0, str(ROOT/'source'))
+    from remake.works_catalog import EVENTS
+    EXACT.update({w.notice: w.title[1]+'。軍議で工事台帳を確認できます。'
+                  for w in EVENTS.values()})
     EXACT.update({
         '本篇繼承v13人物庫與年代安排，僅新增v14城市經濟配置。': '本シナリオはv13の武将名鑑と登場年代を引き継ぎ、v14の都市経済設定を追加しています。',
         '本作按城池特色、劇本年月及戰亂／恢復階段設定錢糧與預備兵；數值為遊戲平衡設計，非史實人口或《三國志14》開局匯出。': '都市の特性、開始年月、戦乱・復興の段階に応じて資金・兵糧・予備兵を設定しています。数値は本作のバランス調整で、史実の人口や『三國志14』の開始データではありません。',

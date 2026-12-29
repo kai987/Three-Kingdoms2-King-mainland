@@ -2,7 +2,7 @@
 
 from typing import NamedTuple
 
-from . import canals
+from . import canals, works_catalog
 
 
 LONGYOU_RESPONSE = 'historical_longyou_response'
@@ -53,6 +53,8 @@ LU_DAI = 'san14-candidate-0985'
 LU_YIN = 'san14-candidate-0897'
 
 CHAPTERS = {
+    **{kind: Chapter(w.date, w.date, (), (), (), (w.city,), (), w.notice)
+       for kind, w in works_catalog.EVENTS.items()},
     # Calendar chronicles belong to the waterways, not to a particular ruler.
     **{canals.kind(k): Chapter(w.start, w.start, (), (), (), (w.route.split(':')[0],), (),
                                w.name+'動工。'+w.note) for k,w in canals.WORKS.items()},

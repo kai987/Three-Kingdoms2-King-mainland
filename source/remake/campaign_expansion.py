@@ -353,12 +353,16 @@ class ExpandedCampaign:
         def units(ids): return [{'id':i,'troops':state.officers[i].troops,'start':state.officers[i].troops,'martial':state.officers[i].profile.martial_strength} for i in ids]
         support={str(i):{'health':state.officers[i].health,'energy':18,'stunned':0,'guard':0} for i in [*selected,*defenders]}
         from .domestic import unit_morale
-        from . import seismic_damage, epidemic_effects
+        from . import seismic_damage, epidemic_effects, public_works
+        wall_bonus = public_works.benefit(state, target.id, 'fort')
+        road_bonus = (public_works.road_bonus(state, source.id, target.id)
+                      if source.id == 'hanzhong' else 0)
         penalty = seismic_damage.spirit_penalty(seismic_damage.wall_loss(state, target.id))
         attacking = epidemic_effects.battle_penalty(state,source.id,target.id,source.owner)
         defending = epidemic_effects.spirit_penalty(state,target.id,target.owner)
         for ident in [*selected,*defenders]:
-            support[str(ident)]['morale']=unit_morale(self,state,ident)
+            bonus = road_bonus // 2 if ident in selected else wall_bonus
+            support[str(ident)]['morale'] = min(100, unit_morale(self, state, ident) + bonus)
             if ident in selected and paid:
                 spirit = state.extension.get('domestic', {}).get('march_spirit', {}).get(str(ident), 100)
             else:

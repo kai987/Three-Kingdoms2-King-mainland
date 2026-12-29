@@ -7,6 +7,24 @@
  const canals=typeof module==='object'&&module.exports?require('./map-canals.js'):root.GameCanals;
  const CHAPTER_TEXT=Object.freeze({
   ...canals?.chapters,
+ // BEGIN public-works
+  historical_works_xuxia:{"counts":[0,0,1],"front":false,"title":["許下屯田陂塘","許下の屯田と溜池"],"text":["曹操在許下募民屯田。田間蓄水工程為推演，與屯田政令分計。","曹操が許下で民を募って屯田を始めた。溜池は政策とは別に試算した。"],"sources":[["三國志/卷01","https://zh.wikisource.org/wiki/三國志/卷01"]],"works":{"crew":1800,"months":5,"gold":198,"grain":1350,"materials":{"timber":3,"iron":1,"tools":3}}},
+  historical_works_shaopi:{"counts":[0,0,1],"front":false,"title":["劉馥修芍陂","劉馥の芍陂改修"],"text":["劉馥鎮合肥，興修芍陂、茹陂、七門、吳塘，灌溉稻田。工期按任內修繕估算。","合肥を治めた劉馥は芍陂・茹陂・七門・呉塘を修め稲田を潤した。在任中の工事として試算。"],"sources":[["三國志/卷15","https://zh.wikisource.org/wiki/三國志/卷15"]],"works":{"crew":3200,"months":7,"gold":399,"grain":3360,"materials":{"timber":5,"iron":2,"tools":4}}},
+  historical_works_tongque:{"counts":[0,0,1],"front":false,"title":["鄴城銅雀臺","鄴の銅雀台"],"text":["建安十五年冬，曹操在鄴作銅爵臺。三臺分期營建。","建安十五年冬、曹操が鄴で銅爵台を築く。三台は個別に造営。"],"sources":[["三國志/卷01","https://zh.wikisource.org/wiki/三國志/卷01"]],"works":{"crew":5000,"months":18,"gold":1269,"grain":13500,"materials":{"timber":12,"iron":5,"tools":5}}},
+  historical_works_shitou:{"counts":[0,0,1],"front":false,"title":["建業石頭城","建業の石頭城"],"text":["孫權城石頭，改秣陵為建業，據江岸形勝設防。","孫権が石頭に城を築き、秣陵を建業と改め、長江の岸を固めた。"],"sources":[["三國志/卷47","https://zh.wikisource.org/wiki/三國志/卷47"]],"works":{"crew":4000,"months":10,"gold":701,"grain":6000,"materials":{"timber":8,"iron":5,"tools":5}}},
+  historical_works_ruxu:{"counts":[0,0,1],"front":false,"title":["濡須口築塢","濡須口の砦"],"text":["呂蒙勸孫權夾水口立塢，扼守巢湖入江水道。","呂蒙は孫権に水口を挟んで砦を設けるよう進言し、巣湖から長江への水路を守った。"],"sources":[["三國志/卷54","https://zh.wikisource.org/wiki/三國志/卷54"]],"works":{"crew":2500,"months":4,"gold":318,"grain":1500,"materials":{"timber":7,"iron":3,"tools":3}}},
+  historical_works_jinhu:{"counts":[0,0,1],"front":false,"title":["鄴城金虎臺","鄴の金虎台"],"text":["金虎臺居銅雀臺以南，後稱金鳳臺。工程按南臺另估。","銅雀台の南にある金虎台は後に金鳳台と呼ばれた。南台のみを計上。"],"sources":[["水經注/10","https://zh.wikisource.org/wiki/水經注/10"]],"works":{"crew":3500,"months":10,"gold":614,"grain":5250,"materials":{"timber":9,"iron":3,"tools":4}}},
+  historical_works_bingjing:{"counts":[0,0,1],"front":false,"title":["鄴城冰井臺","鄴の氷井台"],"text":["北臺設冰室、粟窖與鹽窖，儲冰及石炭以備不虞。","北台には氷室、穀物や塩の貯蔵穴を設け、氷や石炭を備えた。"],"sources":[["水經注/10","https://zh.wikisource.org/wiki/水經注/10"]],"works":{"crew":4000,"months":12,"gold":789,"grain":7200,"materials":{"timber":9,"iron":4,"tools":6}}},
+  historical_works_lingyun:{"counts":[0,0,1],"front":false,"title":["洛陽凌雲臺","洛陽の凌雲台"],"text":["魏文帝時營建凌雲臺，與後來明帝大治洛陽宮分列。","魏の文帝の時代に凌雲台を造営。後年の明帝による洛陽宮の工事と分ける。"],"sources":[["三國志/卷02","https://zh.wikisource.org/wiki/三國志/卷02"]],"works":{"crew":4500,"months":14,"gold":961,"grain":9450,"materials":{"timber":11,"iron":4,"tools":5}}},
+  historical_works_dujiang:{"counts":[0,0,1],"front":false,"title":["都江堰置官護堰","都江堰の堰官と維持工事"],"text":["諸葛亮北征時，設堰官，徵丁一千二百人守護都安堰。本案計一季歲修。","諸葛亮の北伐にあたり堰官を置き、一千二百人を堰の維持に充てた。一季の補修を計上。"],"sources":[["水經注/33","https://zh.wikisource.org/wiki/水經注/33"]],"works":{"crew":1200,"months":3,"gold":149,"grain":540,"materials":{"timber":4,"iron":1,"tools":2}}},
+  historical_works_chengguo:{"counts":[0,0,1],"front":false,"title":["成國渠與臨晉陂","成国渠と臨晋陂"],"text":["《晉書》記司馬懿於青龍元年穿成國渠、築臨晉陂，溉田數千頃。兩工合計一次。","『晋書』によれば、青龍元年に司馬懿が成国渠を開き臨晋陂を築き、数千頃を灌漑。両工事を一括計上。"],"sources":[["晉書/卷001","https://zh.wikisource.org/wiki/晉書/卷001"]],"works":{"crew":4000,"months":12,"gold":755,"grain":7200,"materials":{"timber":7,"iron":4,"tools":6}}},
+  historical_works_hefei:{"counts":[0,0,1],"front":false,"title":["滿寵築合肥新城","満寵の合肥新城"],"text":["滿寵議在合肥城西三十里依險築城，使吳軍遠離水軍接應。","満寵は合肥の西三十里に険阻な地を選び、呉軍を水軍から引き離す策を立てた。"],"sources":[["三國志/卷26","https://zh.wikisource.org/wiki/三國志/卷26"]],"works":{"crew":3600,"months":8,"gold":589,"grain":4320,"materials":{"timber":8,"iron":5,"tools":5}}},
+  historical_works_baoxie:{"counts":[0,0,1],"front":false,"title":["褒斜棧道與斜谷邸閣","褒斜道と斜谷の倉庫"],"text":["蜀軍曾以木牛運糧。建興十一年冬，集米斜谷口，修治邸閣，次年以流馬轉運。棧道工量推定，子午、儻駱另列備選。","木牛を用いた蜀軍は建興十一年冬、斜谷口に米を集め倉庫を整え、翌年は流馬で運んだ。桟道工事は推計。子午・儻駱は別案。"],"sources":[["三國志/卷33","https://zh.wikisource.org/wiki/三國志/卷33"]],"works":{"crew":2600,"months":4,"gold":377,"grain":1560,"materials":{"timber":9,"iron":4,"tools":3}}},
+  historical_works_luoyang:{"counts":[0,0,1],"front":false,"title":["曹叡大治洛陽宮","曹叡の洛陽宮造営"],"text":["魏明帝營昭陽、太極殿及總章觀。徵役妨農，群臣屢諫。","魏の明帝が昭陽・太極殿と総章観を造営。農時を失うとして臣下がたびたび諫めた。"],"sources":[["三國志/卷03","https://zh.wikisource.org/wiki/三國志/卷03"]],"works":{"crew":9000,"months":24,"gold":2898,"grain":32400,"materials":{"timber":24,"iron":10,"tools":10}}},
+  historical_works_huainan:{"counts":[0,0,1],"front":false,"title":["鄧艾淮南屯田陂堨","鄧艾の淮南屯田と堰"],"text":["鄧艾議淮南北分屯五萬人，且田且守。此處僅計田間陂堨，不重計漕渠。","鄧艾は淮南・淮北で五万人による屯田と防備を提案。田の堰だけを計上し、運河は除く。"],"sources":[["三國志/卷28","https://zh.wikisource.org/wiki/三國志/卷28"]],"works":{"crew":6000,"months":15,"gold":1237,"grain":13500,"materials":{"timber":8,"iron":5,"tools":8}}},
+  historical_works_lexiang:{"counts":[0,0,1],"front":false,"title":["陸抗鎮樂鄉","陸抗の楽郷駐屯"],"text":["陸抗督西陵、樂鄉等地，治樂鄉。據駐防推演修繕，非城池始建之年。","陸抗が西陵などを督し楽郷に駐屯。築城年は断定せず、守備施設の補修を想定。"],"sources":[["三國志/卷58","https://zh.wikisource.org/wiki/三國志/卷58"]],"works":{"crew":2400,"months":6,"gold":345,"grain":2160,"materials":{"timber":6,"iron":3,"tools":3}}},
+  historical_works_xiling:{"counts":[0,0,1],"front":false,"title":["西陵修治城圍","西陵の城壁修復"],"text":["陸遜重視西陵門戶。步闡據城叛吳，陸抗圍城，克復後整修城防。","陸遜が重視した西陵で歩闡が挙兵。陸抗は城を包囲し、奪還後に城壁を修復した。"],"sources":[["三國志/卷58","https://zh.wikisource.org/wiki/三國志/卷58"]],"works":{"crew":3000,"months":5,"gold":384,"grain":2250,"materials":{"timber":6,"iron":4,"tools":4}}},
+ // END public-works
  // BEGIN history-arc
   historical_arc_scarves:{"counts":[2,2,2],"front":false,"title":["黃巾舉事","黄巾の蜂起"],"text":["張角以太平道聯絡各地，事洩後各方提前起兵。","張角は太平道の信徒を各地で組織し、発覚を機に一斉に挙兵した。"],"alternative":["分散部眾，避開廣宗決戰","兵を分けて広宗の決戦を避ける"],"effect":["依史勢推進 · 士氣 +10 · 外交 -8","史実に沿って進める · 士気 +10 · 外交 -8"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
   historical_arc_zhuo:{"counts":[1,4,1],"front":false,"title":["涿郡募義","涿郡の義勇兵"],"text":["張世平、蘇雙販馬至涿，資助劉備聚眾。關羽、張飛早年追隨，簡雍與劉備少相識。二月同聚為劇本推定。","馬商の張世平と蘇双が涿で劉備の挙兵を援助した。早くから従った関羽・張飛と旧友の簡雍が2月にそろうのは本作の設定。"],"alternative":["留守鄉里，暫緩應募","郷里を守り、出陣を見送る"],"effect":["聚眾扶漢 · 士氣 +6","義勇兵を募る · 士気 +6"],"sources":[["三國志/卷32","https://zh.wikisource.org/zh-hant/三國志/卷32"],["三國志/卷36","https://zh.wikisource.org/zh-hant/三國志/卷36"],["三國志/卷38","https://zh.wikisource.org/zh-hant/三國志/卷38"]],"opening":{"year":184,"month":2,"sides":["shu"],"cities":["fanyang"],"people":["san14-candidate-0952","san14-candidate-0147","san14-candidate-0656","san14-candidate-0185"],"morale":6,"relation":0}},
@@ -499,7 +517,7 @@
   return key?'/assets/loading/history/'+key+'.webp':'/assets/event-scenes/'+id+'.webp';
  }
  function sceneForEvent(row){
-  if(!Object.hasOwn(KINDS,row?.kind))return undefined;
+  if(!Object.hasOwn(KINDS,row?.kind)||CHAPTER_TEXT[row.kind]?.works)return undefined;
   if(Object.hasOwn(embassy,row.kind))return 'wu-southern-mission';
   if(row.kind==='regional_disaster')return Object.hasOwn(HAZARDS,row.details?.hazard)?'weather-'+row.details.hazard:undefined;
   if(row.kind==='disaster_chronicle')return CHRONICLE[row.details?.episode]?.scene||'drought';
@@ -1484,6 +1502,22 @@
      return `<figure class="event-person" data-event-staff="${escape(d.staff_id)}"${speakers.has(d.staff_id)?' hidden':''}>${face}<figcaption>${escape(name)}</figcaption></figure>`;
     }).join('');
    }
+   const plan=CHAPTER_TEXT[row.kind]?.works;
+   if(plan){
+    const {crew,months,gold,grain,materials:m}=plan;
+    const lines=[
+     [text('工役','動員'),crew.toLocaleString()+' '+text('人','人')],
+     [text('工期','工期'),months+' '+text('個月','か月')],
+     [text('全額採辦','全量調達'),gold.toLocaleString()+' '+text('金','金')],
+     [text('工糧','糧食'),grain.toLocaleString()],
+    ];
+    const backdrop=`<section class="works-estimate" data-estimate="${row.kind}">
+     <h3>${text('工程簿 · 滿員估算','工事台帳・定員時の試算')}</h3>
+     <dl>${lines.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+     <p>${text('木材','木材')} ${m.timber}　${text('鐵','鉄')} ${m.iron}　${text('工具','工具')} ${m.tools} ${text('批','組')}</p>
+    </section>`;
+    return {backdrop,people:'',archive:'',caption:''};
+   }
    const backdropId=sceneForEvent(row);
    const [titleTc,titleJa]=row.kind==='regional_disaster'?HAZARDS[row.details.hazard]:row.kind==='disaster_chronicle'?CHRONICLE[row.details.episode].title:KINDS[row.kind];
    const [backdropTc,backdropJa]=SCENE_ALT[backdropId]||[titleTc+'場景',titleJa+'の場面'];
@@ -1589,14 +1623,15 @@
    }
    const content=rows.map(e=>`${relocationEffects(e)}${exchange(e)}<p class="event-facts">${escape(description(e))}</p>${harvestEffects(e)}${historicalIntroduction(e)}${e.kind==='battle_result'?options.battleExperience?.(e.details.experience,{details:true})||'':''}`).join('');
    const {backdrop,people,archive,caption}=illustration(rows,speakers);
+   const proposal=CHAPTER_TEXT[row.kind]?.works;
    const title=escape(eventTitle(row))+escape(count);
    modal.innerHTML=`<div data-event-root data-event-kind="${row.kind}" data-l10n-native="${locale()}">
     <header class="event-heading">
      <p class="event-kicker">${escape(kicker)}</p><h2 id="event-title">${title}</h2>
      <p class="event-date">${eventDate(row)}${cities?`<span class="event-location"> · ${escape(cities)}</span>`:''}</p>
     </header>
-    <div class="event-art event-art-scene">
-     <div class="event-panorama" id="event-panorama">${backdrop}</div>
+    <div class="event-art ${proposal?'event-works':'event-art-scene'}">
+     ${proposal?backdrop:`<div class="event-panorama" id="event-panorama">${backdrop}</div>`}
      <div class="event-overlay" role="region" aria-labelledby="event-title" tabindex="0">
       ${people?`<div class="event-people">${people}</div>`:''}
       <div class="event-copy"><div id="event-description" class="event-description">${content}</div>${caption}${archive}</div>
@@ -1604,7 +1639,7 @@
     </div>
     <footer class="event-footer">
      <div class="event-display">
-      <button type="button" data-scene-open aria-controls="event-panorama"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>${text('看全圖','全体表示')}</button>
+      ${proposal?'':`<button type="button" data-scene-open aria-controls="event-panorama"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>${text('看全圖','全体表示')}</button>`}
       ${languagePicker()}
      </div>
      <div class="dialog-actions event-actions">${voyage}${actions}</div>
@@ -1615,7 +1650,7 @@
     </div>
    </div>`;
    modal.scrollTop=0;
-   bindPanorama();
+   if(!proposal)bindPanorama();
    const chart=voyage&&modal.querySelector('[data-embassy-map]');
    if(chart)chart.onclick=()=>root.GameMapHistory.openEmbassy(text,view?.game?.extension?.southern_mission,embassy[row.kind]?.site);
    if(historyMode){
@@ -1745,7 +1780,8 @@
    dispose(){clear();disposed=true;modal?.removeEventListener?.('cancel',onCancel);modal?.removeEventListener?.('close',onClose);parent?.removeEventListener?.('close',requestPump);doc?.removeEventListener?.('game-language-change',onLanguage);}
   });
  }
+ const proposals=Object.freeze(Object.fromEntries(Object.entries(CHAPTER_TEXT).filter(([,entry])=>entry.works)));
  const choices=Object.freeze(Object.fromEntries(Object.entries(CHAPTER_TEXT).filter(([,entry])=>entry.alternative)));
- if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent,sceneAsset,choices};
- else root.GameEvents={create,choices,sceneAsset,story:kind=>CHAPTER_TEXT[kind],chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
+ if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent,sceneAsset,choices,proposals};
+ else root.GameEvents={create,choices,proposals,sceneAsset,story:kind=>CHAPTER_TEXT[kind],chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
 })(typeof window==='object'?window:globalThis);

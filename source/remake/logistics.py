@@ -2724,7 +2724,7 @@ def validate(game, state):
                 raise ValueError('Logistics route arithmetic')
             if weighted_load:
                 load=journey[transport_capacity.LOAD_FIELD]
-                cap=transport_capacity.physical(game,state,quote)['physical_capacity']
+                cap=transport_capacity.physical(game,state,quote,departure=journey['departure_turn'])['physical_capacity']
                 if (not isinstance(load,dict) or set(load)!={'total','limit','policy_grain'}
                         or load['limit']!=cap or cap is not None and type(load['limit']) is not int
                         or not _int(load['total'],0,2*LIMIT)

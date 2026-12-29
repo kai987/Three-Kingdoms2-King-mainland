@@ -184,7 +184,25 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(ui.modal.innerHTML.includes(key==='guangyang'?(locale==='ja'?'広陽':'廣陽'):key==='zhoumu'?'州牧':'涿'));
   ui.events.dispose();
  }
- const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
+ const {proposals}=require('../game/events.js');
+ assert.equal(Object.keys(proposals).length,16);
+ for(const [kind,{works:w,title}] of Object.entries(proposals)){
+  const event=row(1,kind,{person_ids:[],city_ids:['home'],factions:[],audience:'world',details:{}});
+  assert(validEvent(event),kind);
+  assert.equal(sceneForEvent(event),undefined);
+  for(const locale of ['zh-Hant','ja']){
+   const ui=fixture([event],{dialogue:require('../game/dialogue.js')});
+   ui.i18n.locale=locale;
+   ui.events.observe(view([event]),{newGame:true});ui.drain();
+   for(const term of [title[Number(locale==='ja')],w.crew.toLocaleString(),w.gold.toLocaleString(),w.grain.toLocaleString(),
+                      'data-estimate="'+kind+'"','data-dialogue-exchange','https://zh.wikisource.org/']){
+    assert(ui.modal.innerHTML.includes(term),kind+' '+term);
+   }
+   assert(!ui.modal.innerHTML.includes('data-scene-open'));
+   ui.events.dispose();
+  }
+ }
+ const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(proposals,k)&&!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
  assert.equal(sceneIds.length,196);
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);

@@ -62,6 +62,10 @@
    const grazing=view.catalog?.city_development?.cities?.[id]?.grazing;
    if(grazing)action=grazing===100?choose(locale,'開闢牧地','牧草地の整備'):choose(locale,'開發農牧地','農牧地の整備');
   }
+  if(kind==='strategy'&&payload.action==='public_work'){
+   const offer=root?.GameStrategy?.workQuote?.(view,payload.project);
+   if(offer)action=choose(locale,...offer.title)+' · '+offer.gold+' 金 · '+offer.grain+choose(locale,' 糧',' 糧');
+  }
   if(kind==='strategy'&&payload.action==='levy'){
    const p=payload.policy,area={city:['本城','この都市'],district:['所屬軍團','所属軍団'],realm:['全勢力領地','全領地']}[payload.scope];
    action=choose(locale,...area)+' · '+choose(locale,'田租 ','田租 ')+p.land+'% · '+choose(locale,'戶調 ','戸調 ')+p.household+'%'+

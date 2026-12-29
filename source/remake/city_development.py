@@ -364,6 +364,9 @@ def _income_rows(game, state, city_id, opening=None):
 def field_workers(game, state, key, population, town, date=None):
     from . import canals, seismic_belts
     available = population if state and state.extension.get('farmland') else economy_rules.effective_population(population,town)
+    if state is not None and state.extension.get('strategy_council', {}).get('public_works'):
+        from . import public_works
+        available = max(0, available - public_works.workers(state, key, date))
     if state is not None and not seismic_belts.seasonal(state):
         return available, 0
     if date is None:
@@ -413,17 +416,21 @@ def agriculture_details(game, state, city_id, town, *, opening=None):
         return None
     row, baseline = _income_rows(game, state, city_id, opening)
     effective, assigned = field_workers(game,state,city_id,row['population'],town)
+    initial = (row['population'] if state and state.extension.get('farmland') else
+               economy_rules.effective_population(row['population'], town))
+    works = initial - effective - assigned
+    detail = {'construction_workers': works} if works else {}
     factors = economy_rules.TOWN_AGRICULTURE[town]
     land, reference = economy_rules.land_factors(row['land'], baseline['land'])
     if 'cropland' in row:
         fields = farmland.details(game,state,city_id,row,town,effective)
         need = fields['required_workers']
-        return dict(town=town,population=row['population'],effective_population=min(effective,need),
+        return dict(**detail,town=town,population=row['population'],effective_population=min(effective,need),
                     canal_workers=assigned,population_cap=need,population_multiplier=min(effective,need)/max(1,need),
                     town_bonus_percent=factors.grain_bonus_percent,resident_rate_percent=factors.resident_rate_percent,
                     land=row['land'],land_multiplier=1+row['land']//2/1000,
                     land_stage=economy_rules.land_stage(row['land']),tax_rate=tax_rate(row['governance']),fields=fields)
-    return dict(town=town, population=row['population'], effective_population=effective, canal_workers=assigned,
+    return dict(**detail, town=town, population=row['population'], effective_population=effective, canal_workers=assigned,
                 population_cap=factors.population_cap, population_multiplier=economy_rules.population_multiplier(effective),
                 town_bonus_percent=factors.grain_bonus_percent, resident_rate_percent=factors.resident_rate_percent,
                 land=row['land'], land_multiplier=land/reference, land_stage=economy_rules.land_stage(row['land']),
