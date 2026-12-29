@@ -95,5 +95,5 @@ async function assemble(){
  }
  console.log(mode,Object.keys(manifest).length,'portraits,',Object.keys(thumbs).length,'legacy thumbnails');
 }
-module.exports={choice,base,original,revision,hash};
+module.exports={regalia,choice,base,original,revision,hash};
 if(require.main===module)assemble().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,4803 @@
+{
+  "/assets/officers/historical-han-ling.webp": {
+    "id": 3,
+    "key": "historical-han-ling",
+    "group": "painting",
+    "source": "3",
+    "input": "44c9ce2a64b51478cc18409da5c7b0ec44e7ffd851c1cbf0090a83ec7b3550fc",
+    "old": "efff8cc209334b070385083454d627c96052ef62e65c1f4291d8ba8df77f9da8",
+    "native": 1254,
+    "left": 87,
+    "top": 56,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "f4739a5452685314691e337119796d7a6551a5dcb6d5fdb49a625e265fd0293b"
+  },
+  "/assets/court/rulers/ceremony/historical-han-ling.webp": {
+    "id": 4,
+    "key": "historical-han-ling",
+    "group": "royal",
+    "source": "4",
+    "input": "3ff66c19c618dba71615fcf5e9bbb3696fd1beb13bc1a149ab2e30e828bfc577",
+    "old": "a806a0d20f92914308c7afd703b36824180d2ce60bfcc305682ff69ffd835863",
+    "native": 1254,
+    "left": 87,
+    "top": 52,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        511,
+        113,
+        187
+      ],
+      [
+        533,
+        115,
+        187
+      ],
+      [
+        555,
+        117,
+        187
+      ],
+      [
+        578,
+        119,
+        187
+      ],
+      [
+        600,
+        121,
+        187
+      ],
+      [
+        622,
+        124,
+        187
+      ],
+      [
+        644,
+        127,
+        187
+      ],
+      [
+        666,
+        130,
+        187
+      ],
+      [
+        688,
+        134,
+        187
+      ],
+      [
+        711,
+        138,
+        187
+      ],
+      [
+        733,
+        142,
+        187
+      ],
+      [
+        755,
+        146,
+        187
+      ]
+    ],
+    "rear": [
+      [
+        250,
+        229,
+        140
+      ],
+      [
+        270,
+        231,
+        140
+      ],
+      [
+        291,
+        234,
+        140
+      ],
+      [
+        311,
+        237,
+        140
+      ],
+      [
+        332,
+        240,
+        140
+      ],
+      [
+        353,
+        243,
+        140
+      ],
+      [
+        373,
+        245,
+        140
+      ],
+      [
+        394,
+        248,
+        140
+      ],
+      [
+        415,
+        251,
+        140
+      ],
+      [
+        435,
+        254,
+        140
+      ],
+      [
+        456,
+        257,
+        140
+      ],
+      [
+        476,
+        259,
+        140
+      ]
+    ],
+    "center": [
+      498,
+      187
+    ],
+    "frontMid": [
+      633,
+      130
+    ],
+    "rearMid": [
+      363,
+      244
+    ],
+    "material": "jade",
+    "sha": "f64cf811102b9b1eee53a0faedc08f4093f70bcfa35538fdedce95565e9387a4"
+  },
+  "/assets/court/rulers/daily/historical-han-ling.webp": {
+    "id": 5,
+    "key": "historical-han-ling",
+    "group": "daily",
+    "source": "5",
+    "input": "6a471ec8dc131f0d7d3e25a0150335785c4f5fdc8c5d57c987628c10a72815cc",
+    "old": "139543a0c51120018e3d157c043a52db2992508310e4416cf4e228e94c011900",
+    "native": 1254,
+    "left": 87,
+    "top": 43,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "db2176cbad89d947e9a589cd44abd62adbb44657011b90bf79a905d932fe7f9f"
+  },
+  "/assets/officers/historical-han-shao.webp": {
+    "id": 6,
+    "key": "historical-han-shao",
+    "group": "painting",
+    "source": "6",
+    "input": "aeb1ea5c9866c8c4c111b7e6656ea6563df41d1b399d60ccd51bb3b29026b11c",
+    "old": "565135675e939409e7ecb20fa638afe0ec9fb88c17af851d53746a2db5c28527",
+    "native": 1254,
+    "left": 87,
+    "top": 56,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "a3dfa3c06bc6ea77746a1e030585fa5ec9fd89f9871f5db8d9d003246eb4db7a"
+  },
+  "/assets/court/rulers/ceremony/historical-han-shao.webp": {
+    "id": 7,
+    "key": "historical-han-shao",
+    "group": "royal",
+    "source": "7",
+    "input": "d519c11a9a646d956d1eda479380ee0ec6c1b0ff1092f8bf9f43360cd807c1de",
+    "old": "b97a8ca99c6364674051f79d4f872929625c2d0d8ee93c17edac237384760737",
+    "native": 1254,
+    "left": 87,
+    "top": 103,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        336,
+        158,
+        203
+      ],
+      [
+        365,
+        156,
+        203
+      ],
+      [
+        394,
+        155,
+        203
+      ],
+      [
+        423,
+        154,
+        203
+      ],
+      [
+        452,
+        153,
+        203
+      ],
+      [
+        481,
+        152,
+        203
+      ],
+      [
+        509,
+        151,
+        203
+      ],
+      [
+        538,
+        151,
+        203
+      ],
+      [
+        567,
+        151,
+        203
+      ],
+      [
+        596,
+        151,
+        203
+      ],
+      [
+        625,
+        152,
+        203
+      ],
+      [
+        654,
+        153,
+        203
+      ]
+    ],
+    "rear": [
+      [
+        398,
+        273,
+        152
+      ],
+      [
+        424,
+        272,
+        152
+      ],
+      [
+        451,
+        272,
+        152
+      ],
+      [
+        478,
+        271,
+        152
+      ],
+      [
+        505,
+        271,
+        152
+      ],
+      [
+        532,
+        270,
+        152
+      ],
+      [
+        558,
+        270,
+        152
+      ],
+      [
+        585,
+        269,
+        152
+      ],
+      [
+        612,
+        269,
+        152
+      ],
+      [
+        639,
+        268,
+        152
+      ],
+      [
+        666,
+        268,
+        152
+      ],
+      [
+        692,
+        267,
+        152
+      ]
+    ],
+    "center": [
+      520,
+      213
+    ],
+    "frontMid": [
+      495,
+      156
+    ],
+    "rearMid": [
+      545,
+      270
+    ],
+    "material": "jade",
+    "sha": "a46b9e1339fbbfadf1c3eb5cf9eed706e711deeedc92bb1682cc122006277753"
+  },
+  "/assets/court/rulers/daily/historical-han-shao.webp": {
+    "id": 8,
+    "key": "historical-han-shao",
+    "group": "daily",
+    "source": "8",
+    "input": "d67b3edc635fdb29fb4c78506920c15e002a69be603281d468d83fd5d66604a3",
+    "old": "3642c872a7dca6f67ef8cffea5a143cdc8a06296aa0c16ba14917ce3417f648c",
+    "native": 1254,
+    "left": 87,
+    "top": 7,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "1cc89e6ee121c3d6efdf62c2ba683d1b2018229d25ffbba77982c396b183ec77"
+  },
+  "/assets/officers/historical-han-xian.webp": {
+    "id": 9,
+    "key": "historical-han-xian",
+    "group": "painting",
+    "source": "9",
+    "input": "83c9ff5fee6e7cc7f88b628025b0e48e8f69fa91ec5877c0ddde0d292d8df5e0",
+    "old": "9b273ffa771251a06f4cc6cbbdfec49fb68239af2db8527aa1e8157dbf237aa5",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "7215a4ce9782dc5e984e51c8dfa626f8638d4904abbcad98cefadb33999201ec"
+  },
+  "/assets/officers/later/historical-han-xian.webp": {
+    "id": 10,
+    "key": "historical-han-xian",
+    "group": "later",
+    "source": "10",
+    "input": "81b6a5867529abc8174d3d2e6e751706881c0a47722fba387942e5011dfae506",
+    "old": "af2bf023bebb490f40044d99329479be05c93bc12b0c74ff89b7c41736b54b0c",
+    "native": 1254,
+    "left": 87,
+    "top": 48,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "1f339b9d49c27cda95fa5fb525f45d4ac84d5bc9f2109d415e0ee1bd5d25faf0"
+  },
+  "/assets/court/rulers/ceremony/historical-han-xian.webp": {
+    "id": 11,
+    "key": "historical-han-xian",
+    "group": "royal",
+    "source": "11",
+    "input": "6f96861fc5a5e7f749f5f4f3c3d62807a34388e06316d6d64ed840e70855d36a",
+    "old": "a9ad2d35e1d0595e190e855678d478b7fadbb27ef0ced9d4a2bc6fcc443b87d8",
+    "native": 1254,
+    "left": 87,
+    "top": 71,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        412,
+        127,
+        190
+      ],
+      [
+        439,
+        127,
+        190
+      ],
+      [
+        466,
+        127,
+        190
+      ],
+      [
+        493,
+        128,
+        190
+      ],
+      [
+        520,
+        129,
+        190
+      ],
+      [
+        547,
+        130,
+        190
+      ],
+      [
+        573,
+        131,
+        190
+      ],
+      [
+        600,
+        133,
+        190
+      ],
+      [
+        627,
+        135,
+        190
+      ],
+      [
+        654,
+        137,
+        190
+      ],
+      [
+        681,
+        139,
+        190
+      ],
+      [
+        708,
+        142,
+        190
+      ]
+    ],
+    "rear": [
+      [
+        307,
+        242,
+        143
+      ],
+      [
+        332,
+        243,
+        143
+      ],
+      [
+        357,
+        245,
+        143
+      ],
+      [
+        382,
+        246,
+        143
+      ],
+      [
+        407,
+        247,
+        143
+      ],
+      [
+        432,
+        248,
+        143
+      ],
+      [
+        456,
+        250,
+        143
+      ],
+      [
+        481,
+        251,
+        143
+      ],
+      [
+        506,
+        252,
+        143
+      ],
+      [
+        531,
+        253,
+        143
+      ],
+      [
+        556,
+        255,
+        143
+      ],
+      [
+        581,
+        256,
+        143
+      ]
+    ],
+    "center": [
+      502,
+      192
+    ],
+    "frontMid": [
+      560,
+      135
+    ],
+    "rearMid": [
+      444,
+      249
+    ],
+    "material": "jade",
+    "sha": "4ef9c81de65b6e44e5ca71077fdd959dd5edbf3daf1af915515dfb2d38e6a874"
+  },
+  "/assets/court/rulers/ceremony/later/historical-han-xian.webp": {
+    "id": 12,
+    "key": "historical-han-xian",
+    "group": "laterRoyal",
+    "source": "12",
+    "input": "59b4805749b7c5ff30294a04906ed14c53bf19937ad9e39a87b125b9e4743b07",
+    "old": "277d3c261bd223295f56a62127c79c4f2a39225f02e79d4a85cba425701a706b",
+    "native": 1254,
+    "left": 87,
+    "top": 40,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        494,
+        103,
+        195
+      ],
+      [
+        517,
+        104,
+        195
+      ],
+      [
+        540,
+        105,
+        195
+      ],
+      [
+        564,
+        107,
+        195
+      ],
+      [
+        587,
+        109,
+        195
+      ],
+      [
+        610,
+        111,
+        195
+      ],
+      [
+        634,
+        114,
+        195
+      ],
+      [
+        657,
+        117,
+        195
+      ],
+      [
+        680,
+        120,
+        195
+      ],
+      [
+        704,
+        123,
+        195
+      ],
+      [
+        727,
+        126,
+        195
+      ],
+      [
+        750,
+        130,
+        195
+      ]
+    ],
+    "rear": [
+      [
+        271,
+        218,
+        146
+      ],
+      [
+        292,
+        221,
+        146
+      ],
+      [
+        314,
+        223,
+        146
+      ],
+      [
+        336,
+        225,
+        146
+      ],
+      [
+        357,
+        228,
+        146
+      ],
+      [
+        379,
+        230,
+        146
+      ],
+      [
+        401,
+        232,
+        146
+      ],
+      [
+        423,
+        234,
+        146
+      ],
+      [
+        444,
+        237,
+        146
+      ],
+      [
+        466,
+        239,
+        146
+      ],
+      [
+        488,
+        241,
+        146
+      ],
+      [
+        509,
+        244,
+        146
+      ]
+    ],
+    "center": [
+      506,
+      174
+    ],
+    "frontMid": [
+      622,
+      117
+    ],
+    "rearMid": [
+      390,
+      231
+    ],
+    "material": "jade",
+    "sha": "f98eaac7659506b054d23b1910845e1dd73b9f313663e56e15c7fd71177d1fd4"
+  },
+  "/assets/court/rulers/daily/historical-han-xian.webp": {
+    "id": 13,
+    "key": "historical-han-xian",
+    "group": "daily",
+    "source": "13",
+    "input": "04388e6e8cda559845084ee5ef9dea0a6a57177951c61a345c2464d13d5e1ef5",
+    "old": "6b445d126e426a26104703d046bb907aecdf8717fb2205dfff0a2796021f45b7",
+    "native": 1254,
+    "left": 87,
+    "top": 46,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "331c7e34b86eb85446118c9b49a9214842191910948f115989258e322590257d"
+  },
+  "/assets/court/rulers/daily/later/historical-han-xian.webp": {
+    "id": 14,
+    "key": "historical-han-xian",
+    "group": "laterDaily",
+    "source": "14",
+    "input": "f7bbb4217a394d1c18973a3a1a06a227ce3f0bceab7e7d3a9a6ceeb8e37c7a39",
+    "old": "e67ec81786ea55d84b34795ed71a490eb189e5a8b8e6255603a35d86bd09b0f8",
+    "native": 1254,
+    "left": 87,
+    "top": 7,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "645795b5922b3861092af4b65de822af42f3df77406d615966c0c09c493f170c"
+  },
+  "/assets/officers/san14-candidate-0530.webp": {
+    "id": 599,
+    "key": "san14-candidate-0530",
+    "group": "mainRoyal",
+    "source": "599",
+    "input": "be6b1a9cff22345b969496f10f245e737a6049107d925b80a3aa2bc40873c921",
+    "old": "7c506f9ccc3615c150788b2f1a548b0c7f264a9a470488b77f4b1bb41dd6bd98",
+    "native": 1254,
+    "left": 87,
+    "top": 35,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        246,
+        132,
+        201
+      ],
+      [
+        268,
+        128,
+        201
+      ],
+      [
+        290,
+        124,
+        201
+      ],
+      [
+        313,
+        120,
+        201
+      ],
+      [
+        335,
+        116,
+        201
+      ],
+      [
+        357,
+        113,
+        201
+      ],
+      [
+        379,
+        110,
+        201
+      ],
+      [
+        401,
+        107,
+        201
+      ],
+      [
+        423,
+        105,
+        201
+      ],
+      [
+        446,
+        103,
+        201
+      ],
+      [
+        468,
+        101,
+        201
+      ],
+      [
+        490,
+        99,
+        201
+      ]
+    ],
+    "rear": [
+      [
+        525,
+        245,
+        151
+      ],
+      [
+        545,
+        243,
+        151
+      ],
+      [
+        566,
+        240,
+        151
+      ],
+      [
+        586,
+        237,
+        151
+      ],
+      [
+        607,
+        234,
+        151
+      ],
+      [
+        628,
+        231,
+        151
+      ],
+      [
+        648,
+        229,
+        151
+      ],
+      [
+        669,
+        226,
+        151
+      ],
+      [
+        690,
+        223,
+        151
+      ],
+      [
+        710,
+        220,
+        151
+      ],
+      [
+        731,
+        217,
+        151
+      ],
+      [
+        751,
+        215,
+        151
+      ]
+    ],
+    "center": [
+      503,
+      173
+    ],
+    "frontMid": [
+      368,
+      116
+    ],
+    "rearMid": [
+      638,
+      230
+    ],
+    "material": "coral",
+    "sha": "13d69c94075276bf03710a7527dc6ca45b97c9fdecf1953515ab960253b97abb"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0530.webp": {
+    "id": 600,
+    "key": "san14-candidate-0530",
+    "group": "daily",
+    "source": "600",
+    "input": "9cfe54d6bfc319eb99307d8ec557000f8627e39bcfaf24c593844275fbcdaee2",
+    "old": "5fc2498ead0af132b626a2b1c2a26619c7f66d3761b80b9a8babc573ff34142d",
+    "native": 1254,
+    "left": 87,
+    "top": 17,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "c21716d21582a81f97ccec5d61a2cda58580ea3a85b531aab37722613aafdf45"
+  },
+  "/assets/officers/san14-candidate-0578.webp": {
+    "id": 645,
+    "key": "san14-candidate-0578",
+    "group": "mainRoyal",
+    "source": "645",
+    "input": "58d85d9a4fb9043d2881f7be6224b336afbc885c1ae103697be2d032b7103976",
+    "old": "a143474e88e7e125839a9f9deede251a552652054193906892d8b03ac96aeaeb",
+    "native": 1254,
+    "left": 87,
+    "top": 65,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        324,
+        125,
+        201
+      ],
+      [
+        353,
+        124,
+        201
+      ],
+      [
+        383,
+        122,
+        201
+      ],
+      [
+        412,
+        121,
+        201
+      ],
+      [
+        442,
+        120,
+        201
+      ],
+      [
+        471,
+        120,
+        201
+      ],
+      [
+        501,
+        119,
+        201
+      ],
+      [
+        530,
+        119,
+        201
+      ],
+      [
+        560,
+        119,
+        201
+      ],
+      [
+        589,
+        120,
+        201
+      ],
+      [
+        619,
+        121,
+        201
+      ],
+      [
+        648,
+        121,
+        201
+      ]
+    ],
+    "rear": [
+      [
+        365,
+        240,
+        151
+      ],
+      [
+        393,
+        239,
+        151
+      ],
+      [
+        420,
+        239,
+        151
+      ],
+      [
+        447,
+        239,
+        151
+      ],
+      [
+        475,
+        238,
+        151
+      ],
+      [
+        502,
+        238,
+        151
+      ],
+      [
+        530,
+        238,
+        151
+      ],
+      [
+        557,
+        238,
+        151
+      ],
+      [
+        585,
+        237,
+        151
+      ],
+      [
+        612,
+        237,
+        151
+      ],
+      [
+        639,
+        237,
+        151
+      ],
+      [
+        667,
+        236,
+        151
+      ]
+    ],
+    "center": [
+      501,
+      181
+    ],
+    "frontMid": [
+      486,
+      124
+    ],
+    "rearMid": [
+      516,
+      238
+    ],
+    "material": "jade",
+    "sha": "d30af115cfac71aeec11988610db1802066116954d07e2826331b8356c875bcc"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0578.webp": {
+    "id": 646,
+    "key": "san14-candidate-0578",
+    "group": "daily",
+    "source": "646",
+    "input": "6dc8b13fa952619f85da5aae2f6e8ffafe256ffef5ce5951d31e606049776338",
+    "old": "22395cce4e1b513eef49d752d688bb7dced0c36fd7b1de27b5a30f9e62697588",
+    "native": 1254,
+    "left": 87,
+    "top": 69,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "813ea11f231f49c7b6b1a2507da33d558788cd016db9973d91dc07861748ce80"
+  },
+  "/assets/officers/world-arsacid-chief.webp": {
+    "id": 1058,
+    "key": "world-arsacid-chief",
+    "group": "painting",
+    "source": "1058b",
+    "input": "c2e228b72101d84b6d918227ff5eefdcf91230d2e8a5f054b5e93d0bbaca9b0e",
+    "old": "c80529baff6a2f85dce7ecfe5e14bede6d86df61e607df4e1c6cc312fe9ab4e4",
+    "native": 1254,
+    "left": 87,
+    "top": 95,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "15a1f18fe0a484ee1dac0b2a048b57b44f802cb476e863c49c607d536cd2eb94"
+  },
+  "/assets/officers/world-sasan-chief.webp": {
+    "id": 1060,
+    "key": "world-sasan-chief",
+    "group": "painting",
+    "source": "1060",
+    "input": "75ea6ccd3d2ed5696271a0c28b48671c7307d62158e7a94e35015120a6d19332",
+    "old": "359074884c39181ae9cfe0ceb19495d2cce889943223606bca1c8128311cefc9",
+    "native": 1254,
+    "left": 87,
+    "top": 0,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 59,
+    "sha": "3cc97a3e05448bbd926b973dbfd6d7055e9fdd08d7d03df2bb33a06e92ca3075"
+  },
+  "/assets/officers/world-kangju-chief.webp": {
+    "id": 1062,
+    "key": "world-kangju-chief",
+    "group": "painting",
+    "source": "1062b",
+    "input": "ebaa741320beeca243cf5894da4ad153faacf6aef251fd397b5f5b5c1ea32935",
+    "old": "f20b3a18ad2a1f3511a2f7ca536a2c4b645464b4e6fa98ebe4f4495fef9ad873",
+    "native": 1254,
+    "left": 87,
+    "top": 56,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "d5516f9a6b2b39817ea0734a1645d0ebbd5ebda31133ae24c764d6a24c3a896d"
+  },
+  "/assets/officers/world-sogd-chief.webp": {
+    "id": 1064,
+    "key": "world-sogd-chief",
+    "group": "painting",
+    "source": "1064b",
+    "input": "6dad628856fa5140368f217b3d16a6dcef6bbb38f4e5f8296c31b02ccebba3e8",
+    "old": "985e073c1cc78f7a28065f6da1cab5cd5977212d50ae0bfee918450f37e375ab",
+    "native": 1254,
+    "left": 87,
+    "top": 85,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "6ea92f97983f1e7850bee2d99e6555120f8f3bd8187b324e332f68dd0eee9fb6"
+  },
+  "/assets/officers/world-dayuan-chief.webp": {
+    "id": 1066,
+    "key": "world-dayuan-chief",
+    "group": "painting",
+    "source": "1066b",
+    "input": "e536b82d812d029352ed580a5523d6db85a1a63768780079208c41dd33c47ea8",
+    "old": "33bdb0af0212e633300ba75aa9c6123a157d46bcbab19bb219a786c8e727c45d",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "19813dd6223f7526d7829a71068480f2395b46b05c645444ac039f5846840863"
+  },
+  "/assets/officers/world-khwarazm-chief.webp": {
+    "id": 1068,
+    "key": "world-khwarazm-chief",
+    "group": "painting",
+    "source": "1068b",
+    "input": "daa31e9a792b7e9fd07d18dbbac98d22b79582daa50ac6530cd3588ce25d99a4",
+    "old": "214b9626e9b9557857c0b577414f5a1ce1f0dea73d643dda0d1ca871d4353ed5",
+    "native": 1254,
+    "left": 87,
+    "top": 92,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "25df6d64a9801e35e4dea1ab6e5b951b90e0d6434d20a69b1ecf0b9d409fd3a5"
+  },
+  "/assets/officers/world-xiongnu-chief.webp": {
+    "id": 1070,
+    "key": "world-xiongnu-chief",
+    "group": "painting",
+    "source": "1070",
+    "input": "ddf2c1c8de8b9a030a5b44ca6a9da972d72302b80c9108fb76675e57991569e7",
+    "old": "9e6d567db05499f2019fbeca41b1502ea7f02b1c56583efed471db1f288f6b25",
+    "native": 1254,
+    "left": 87,
+    "top": 64,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "e10e692236fbc622dee557cbc93bb81c57b79b5aedc44c0d87ac1a997d58b956"
+  },
+  "/assets/officers/world-ujjain-chief.webp": {
+    "id": 1072,
+    "key": "world-ujjain-chief",
+    "group": "painting",
+    "source": "1072",
+    "input": "63b1e3c2c5e94d52e068c1ca94c920c503993d6a9477fd78416310215bd590b9",
+    "old": "d215f79e52bdf83c09ab0340f343638570301d39dbae654fb49e2785c6075902",
+    "native": 1254,
+    "left": 87,
+    "top": 82,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "15572ec9f2f86aefd337b45f6e8a59b4170f598c70aea4f5dfefc5f6b392b7b6"
+  },
+  "/assets/officers/world-paithan-chief.webp": {
+    "id": 1074,
+    "key": "world-paithan-chief",
+    "group": "painting",
+    "source": "1074",
+    "input": "44a9b2747e46399318e78106313e96243d9e4c9cebf1ce45709e3f294d8fedc3",
+    "old": "11709faa42973d2d1c399c395de79a6b8982a399f51218b4adfc4e0653255ab2",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "f81008b4089bb2bae236265c0c6e726d8ca5b1197d4dfee52dafa1af795151b2"
+  },
+  "/assets/officers/world-vijayapuri-chief.webp": {
+    "id": 1076,
+    "key": "world-vijayapuri-chief",
+    "group": "painting",
+    "source": "1076",
+    "input": "c413764f124bde510e67fe89a0da8fbbc117c9f81e375e65da26f281d79f6558",
+    "old": "9305e7138c016cbd942cd49980384771910ea01ab5c83f47bc2217dae1cc5508",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "b4a622bc3d31db72432efa222a6242328e3a949689079b0a12d535c37c600c12"
+  },
+  "/assets/officers/world-balkh-chief.webp": {
+    "id": 1080,
+    "key": "world-balkh-chief",
+    "group": "painting",
+    "source": "1080",
+    "input": "1bbdc9a709095962d4ae36b0514758122b2a9c1de1cd6c795a3e57d269305ea6",
+    "old": "e4dc4159351603f26e4df681d5bdd76205e4c706a6d1fbaa235293ae76fd4a62",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "de9026ebdcb534f9b2b282d73cb21005f23a4fbbe4a4b7cc447522eff66ee1a2"
+  },
+  "/assets/officers/world-campa-chief.webp": {
+    "id": 1083,
+    "key": "world-campa-chief",
+    "group": "painting",
+    "source": "1083",
+    "input": "c9dd9df4afcd52f0888857ce43fd0de5f01bad8ac94d2268bd0312972cf26411",
+    "old": "5d51398371bbeac6a069489898dfe49ee25ea5a7c2279acc653242b205aa8c6e",
+    "native": 1254,
+    "left": 87,
+    "top": 59,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "87a172d9c4d590bcb69d20ecc73d5c2fd3881aeb0b9a9a5378c874fc9a9d35ef"
+  },
+  "/assets/officers/world-dalverzin-chief.webp": {
+    "id": 1086,
+    "key": "world-dalverzin-chief",
+    "group": "painting",
+    "source": "1086",
+    "input": "d76b2823c976deff47bafbac56fa705d2c9f4d0acd9e9d30b6a8c3678c9701d8",
+    "old": "df6b2dd314537d951ee8f8192909958008ba2e8aeb18be839913b6a9b07e8082",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "bacc9b8d66e0c74a354e8ee8d59bff7aac27488abc9dff840ac898bf18feaa07"
+  },
+  "/assets/officers/world-east_xianbei-chief.webp": {
+    "id": 1091,
+    "key": "world-east_xianbei-chief",
+    "group": "painting",
+    "source": "1091",
+    "input": "89dbb48e048eaec395c8f2ae864f85a2ca18dc5b2c0fcd1a1a5ba8798d5cce64",
+    "old": "96c600304f4a7c636c1e94fb737caba98626c392f87eaa94fbd17d02881f0c0b",
+    "native": 1254,
+    "left": 87,
+    "top": 56,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "ec6dfa68137eb2c7966c46709b77201f9a423a590c2bbac6e75e8a0706736e58"
+  },
+  "/assets/officers/world-emshi-chief.webp": {
+    "id": 1093,
+    "key": "world-emshi-chief",
+    "group": "painting",
+    "source": "1093",
+    "input": "5a147af54240f31d6047da537b61145e5eb9c7693344e531b127bf708490092d",
+    "old": "bb8aa6c71f7d7fa8d63db5043ffd02d4b60e28f71589881ce6a0a1bc59cbfbff",
+    "native": 1254,
+    "left": 87,
+    "top": 49,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "0afca90aeb5f3b424d35c85098f6b378119498dc56411872a548a2b62513a4cc"
+  },
+  "/assets/officers/world-halin-chief.webp": {
+    "id": 1098,
+    "key": "world-halin-chief",
+    "group": "painting",
+    "source": "1098",
+    "input": "a7ab716c02d5d9e1301661323110fb9fda7e0a6c69f0cb9284f20bdb2ea00e21",
+    "old": "9042b8015101b36a501499b1ec4824f747eca867225fbd5035b81d5383953e39",
+    "native": 1254,
+    "left": 87,
+    "top": 27,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "77109ca4f57b66e5ec41e27884d774c04eda5520fee81a08b6991b84c900d115"
+  },
+  "/assets/officers/world-kabul-chief.webp": {
+    "id": 1104,
+    "key": "world-kabul-chief",
+    "group": "painting",
+    "source": "1104",
+    "input": "38038d8204eae9d06b1f607251cb9cbfb326b23cfbdf01bd3ed329fa69e42e33",
+    "old": "329c7ed16d4d90615db0d01d7e3f8db3759d68799099daa04312d8cbfbb5c899",
+    "native": 1254,
+    "left": 87,
+    "top": 45,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "c621b5d39eb0133c916d916de5d35aa758a2a9e8bdf1738567d6be7e005fac7a"
+  },
+  "/assets/officers/world-kapisa-chief.webp": {
+    "id": 1106,
+    "key": "world-kapisa-chief",
+    "group": "painting",
+    "source": "1106",
+    "input": "c105601e83b728704fe0732d36f61d4ce53c3674c60c0fe38935932c5a49d835",
+    "old": "5ff8e07803d40b9abbf6ce540ea01c243ca5bb4eb8408b7325e48c1ca2c522b2",
+    "native": 1254,
+    "left": 87,
+    "top": 30,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "957eeace8b1e4a57c3bfcdfc1a9c002f42366ffa5657a71f6d2262f0ab0dd482"
+  },
+  "/assets/officers/world-kausambi-chief.webp": {
+    "id": 1108,
+    "key": "world-kausambi-chief",
+    "group": "painting",
+    "source": "1108",
+    "input": "b98f8d5fd39ae368c9a8785bd98f002d9715f0ddcf9e80ba038cf17990090a00",
+    "old": "c4494b56be3d7e19da505dd7cf520898b6480016912603e9f4b1b0abc4d220e3",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "46decc10d30bdfdd3e1afff3733bc1d16f01ebaa0fa334c3c9577ce96342b8cb"
+  },
+  "/assets/officers/world-kerulen-chief.webp": {
+    "id": 1110,
+    "key": "world-kerulen-chief",
+    "group": "painting",
+    "source": "1110",
+    "input": "8e1588f41d35fe67aa29015776dab5523e6151e08cec4ab48c324fcb2d1d40cc",
+    "old": "e1c01c4e52e22c760f40a675421b1dbc040b167d0a56f587f3a5d25de8653676",
+    "native": 1254,
+    "left": 87,
+    "top": 51,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "fd3f141b1b6d94907283340b4e00ff8202b0685c56d957946c4d510b11ed9196"
+  },
+  "/assets/officers/world-khovd-chief.webp": {
+    "id": 1112,
+    "key": "world-khovd-chief",
+    "group": "painting",
+    "source": "1112",
+    "input": "11e88d026d9507e5c38c866b35c77ccd07dfbe8f81662082ce06cd63e3b79192",
+    "old": "de88774c91e96f71d33251c07003cffc9a3731695ca16a3ed5ac4fbdb0a4bdc1",
+    "native": 1254,
+    "left": 87,
+    "top": 115,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "525f0f3ac17890a01b3d98d1d76e020a3c596aace3239d23af7d892104b23985"
+  },
+  "/assets/officers/world-ksetra-chief.webp": {
+    "id": 1114,
+    "key": "world-ksetra-chief",
+    "group": "painting",
+    "source": "1114",
+    "input": "9f4adfbafa068ef3a4add690861d5ae5f9e5afd0f6a90dc001af7111fe462812",
+    "old": "7161302cacb99e08ff20e51778b3496ab492b118843123600e35080e116e8cab",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "e6028231818481f9435d101e72564e7c620b39b3a862895fa07e605dabe0e834"
+  },
+  "/assets/officers/world-mathura-chief.webp": {
+    "id": 1121,
+    "key": "world-mathura-chief",
+    "group": "painting",
+    "source": "1121",
+    "input": "2abb9999f1d2250ea50665710a84ba0aecc852e2b4c944456634c0aee97a4468",
+    "old": "72ff7f577d7480fcbe0f6d94148b5c4d2db4e12af0d9dc4287f744ec1d818532",
+    "native": 1254,
+    "left": 87,
+    "top": 40,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "a13b3822a370cb3103df2ee6795c199b1bbc060c6b33cd5ee271743da756da5b"
+  },
+  "/assets/officers/world-nagara-chief.webp": {
+    "id": 1126,
+    "key": "world-nagara-chief",
+    "group": "painting",
+    "source": "1126b",
+    "input": "1c46401482969cdb125904854d05cf95c82134c0b8ae2df764de402776d06660",
+    "old": "9fcfbe4c3fe2012eb0690d2a2470cc5584807a21ef62f221f5de42da5bbd6b95",
+    "native": 1254,
+    "left": 87,
+    "top": 37,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "1eb4f7d6bb202a1d8c4c71ccac005debc78f59ed78b9c8a654852b2470071815"
+  },
+  "/assets/officers/world-oceo-chief.webp": {
+    "id": 1128,
+    "key": "world-oceo-chief",
+    "group": "painting",
+    "source": "1128",
+    "input": "64a83add7dd8428801575c631c76953b71fdacd928c67094d655a4eb00f234c9",
+    "old": "ffd2ffe477795df28856b6829c6aa410c29db671aefea832808d782155821961",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "fefbfdc492aedecd73507986f1d81f16dc10b2d5f0d6d75f1bac3e20df20fd59"
+  },
+  "/assets/officers/world-orkhon-chief.webp": {
+    "id": 1131,
+    "key": "world-orkhon-chief",
+    "group": "painting",
+    "source": "1131",
+    "input": "91fd12ec488a040dced28c67cf0a4ee35e00ed6a3ccff0ebb345135bec35864b",
+    "old": "98d2c989797a2f12bd2965b8d73cea795f17a63494c0ef51b604484a6001569f",
+    "native": 1254,
+    "left": 87,
+    "top": 49,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "aa4d29203b529f93096e9fb26469d97f012404e1074bc5e7cd87d37aa498613a"
+  },
+  "/assets/officers/world-pataliputra-chief.webp": {
+    "id": 1134,
+    "key": "world-pataliputra-chief",
+    "group": "painting",
+    "source": "1134",
+    "input": "591612e1de8e7591480fcaad79e1c9431bf2fae25ad88ee4545c2b5039e10891",
+    "old": "41ef6c8970fa283f1918aa1d04324f0d191208f88683cdeee1b6d088416eb382",
+    "native": 1254,
+    "left": 87,
+    "top": 72,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "b886098cf2e3162c4d5138be7338667eda0bebfda2a5e0cee3261bf6eb917842"
+  },
+  "/assets/officers/world-purusa-chief.webp": {
+    "id": 1136,
+    "key": "world-purusa-chief",
+    "group": "painting",
+    "source": "1136",
+    "input": "67fb68186da5ecf9f97dad06c1409a05355bfa39118b68716c3a74dfc5954df1",
+    "old": "70ef40de62d558eacc9d37132dacccf223b1caef6d0c41f0c3c671c3b058a2df",
+    "native": 1254,
+    "left": 87,
+    "top": 69,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "ebc15b715c417b863dd9c4ca6befa8199044bdfcd9202b89c093d401dbb39400"
+  },
+  "/assets/officers/world-saketa-chief.webp": {
+    "id": 1140,
+    "key": "world-saketa-chief",
+    "group": "painting",
+    "source": "1140",
+    "input": "afff2442560bee36d8d4afd4c71fa3b7a00f8d40ead984ab798f51082acb6733",
+    "old": "6871bc080df907f96c351c530450a980f94f40ff102880e6cdb8932bde1bedd2",
+    "native": 1254,
+    "left": 87,
+    "top": 36,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "c5b1c2e20a9263c3c5a26db5a1d90b3562e5e16ea5afbb715c9e4f7c61a343c2"
+  },
+  "/assets/officers/world-selenga-chief.webp": {
+    "id": 1143,
+    "key": "world-selenga-chief",
+    "group": "painting",
+    "source": "1143b",
+    "input": "5d7357c254b17114bb4fa2a2eb2c1eaa0402f0d3473997822173a9d8ea86ef89",
+    "old": "5e131610f846680146e635a9a1d3e0f89733c1db271d1f510ea8d962baabe631",
+    "native": 1254,
+    "left": 87,
+    "top": 59,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "7dcd27d7e6711c30afff26b44c6a33e983a4c247a8c3ee3c86b58b5ed31b0422"
+  },
+  "/assets/officers/world-termez-chief.webp": {
+    "id": 1151,
+    "key": "world-termez-chief",
+    "group": "painting",
+    "source": "1151b",
+    "input": "692f70dee1a91815564b0cc9a8535b1eb8401f9aa98ea859ee22629e38a5581e",
+    "old": "af0d1a00990d72ce0c808a915f92b428b12cd229c149917d73f70216dec7cc5e",
+    "native": 1254,
+    "left": 87,
+    "top": 43,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "393c1565ad90d6004e08d3f97fd8ca514facecbad091997e8d1f5d89d24fd2b9"
+  },
+  "/assets/officers/world-tuul-chief.webp": {
+    "id": 1155,
+    "key": "world-tuul-chief",
+    "group": "painting",
+    "source": "1155",
+    "input": "f631183a70bcdbbead9104f7bed041756d948eaa21d5aa8d7baed64d4a4e97c7",
+    "old": "bc1d2725bfc4c965f61c071e23dce5525e18c2f8f8be313ebadc541fe7d35d02",
+    "native": 1254,
+    "left": 87,
+    "top": 85,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "63a3b44e5b716209eb148372883d78c7fecb50de11469639864fb784cfb31a80"
+  },
+  "/assets/officers/world-zhangbei-chief.webp": {
+    "id": 1166,
+    "key": "world-zhangbei-chief",
+    "group": "painting",
+    "source": "1166",
+    "input": "0bfd0e78e6c631f5136090c1a401f8e8c29f162f8f42f08221ea6d9fbd448489",
+    "old": "846119d85f74ca2cb98392a8ab91c65c4a4216fd3939db5007c245493d69037e",
+    "native": 1254,
+    "left": 87,
+    "top": 33,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "8c382455ba686443d76efc466a62bd92ad404aacd6bceb8aa79df609784d0ff8"
+  },
+  "/assets/court/rulers/san14-candidate-0132.webp": {
+    "id": 1181,
+    "key": "san14-candidate-0132",
+    "group": "painting",
+    "source": "1181b",
+    "input": "d030ed39693a727d85890d317a367ca13d49f64fc2a86717fa713717681d94e4",
+    "old": "b6e3882096a142b8bd4e165b97f14602dec517377513d7799a495668e0e989d4",
+    "native": 1254,
+    "left": 87,
+    "top": 46,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "76a34cf8352e28c194b277e476148f10d7e77cbd4e8a6c1328de67d1d9868d48"
+  },
+  "/assets/court/rulers/san14-candidate-0607.webp": {
+    "id": 1182,
+    "key": "san14-candidate-0607",
+    "group": "painting",
+    "source": "1182",
+    "input": "68437bc5197e92402eed0718fe7a0ac19da85a21afa2d41cca0c3363e4f77dca",
+    "old": "ef6e0fcfdc5b0ce7fca091407081d4b0a8ed0c98813be4af00ef1abda627633f",
+    "native": 1254,
+    "left": 87,
+    "top": 49,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "144e109f4e1416155c592e7a3a78391194c0198640a3da7b0347d324fadf2001"
+  },
+  "/assets/court/rulers/san14-candidate-0551.webp": {
+    "id": 1183,
+    "key": "san14-candidate-0551",
+    "group": "painting",
+    "source": "1183",
+    "input": "73ac1edd5a4f4bf76fa661bd3ba1d90182d463ef88d5f54c0080d8d00b29855e",
+    "old": "5514f7601d4d78bc32b036b36cbde94455ed8c7a5b72162c98c8407652ccf789",
+    "native": 1254,
+    "left": 87,
+    "top": 69,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "4d69c7984a58c5b34e8b0745a7ad41b3377b80685a06c705f629e07c2136c2d8"
+  },
+  "/assets/court/rulers/san14-candidate-0736.webp": {
+    "id": 1184,
+    "key": "san14-candidate-0736",
+    "group": "painting",
+    "source": "1184",
+    "input": "9b5830d698547bdd931c7036da578e168164df8a750e3f04851bb3250cd7d4ad",
+    "old": "bfa887102ec98ec89fec29dc550f59d4bfbe2bb4aeab537473b10e9088c8dcbf",
+    "native": 1254,
+    "left": 87,
+    "top": 62,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "b1004787f3b95448af3de0bdaa7ea49403f4207c0ae59610bad9812c7c306c3d"
+  },
+  "/assets/court/rulers/san14-candidate-0266.webp": {
+    "id": 1185,
+    "key": "san14-candidate-0266",
+    "group": "painting",
+    "source": "1185",
+    "input": "285c7fce435ea8187f30ad875c6c213676d5345328bcfdb64684d84c3d3a99df",
+    "old": "001426b2288d71e93b708147f66399076b4d93db3a7da51b0c14d0c01fb835d2",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "831859f50019b09957588e333b9b23dc848e40eb8cefd04e275ba30cc59051fa"
+  },
+  "/assets/court/rulers/san14-candidate-0771.webp": {
+    "id": 1186,
+    "key": "san14-candidate-0771",
+    "group": "painting",
+    "source": "1186",
+    "input": "612588b91d5cd5e4502cdc5ffe33d7628e9425efabe168069d7e0e881aa04d4f",
+    "old": "23def6f37f4057563b8cfa987035475b3a80897a2af9a4c96bb46a419f0bda57",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "f09c8ce501543673dfbb8b26cf6906c7829ed6c1f4bebbdb537ec8f0e5726b38"
+  },
+  "/assets/court/rulers/san14-candidate-0925.webp": {
+    "id": 1187,
+    "key": "san14-candidate-0925",
+    "group": "painting",
+    "source": "1187",
+    "input": "2a05505833896945f612fc9d371568cb94a10f661ed76eb2b57272757a65d510",
+    "old": "97e745fc85c8f2036ca13d00aab460eca3ad349327f9920dc8e84cc96421a663",
+    "native": 1254,
+    "left": 87,
+    "top": 56,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "539bcdb2b8760a10859901745489150d1d67c860f70d420cae8a1a7b43eeae0c"
+  },
+  "/assets/court/rulers/san14-candidate-0694.webp": {
+    "id": 1188,
+    "key": "san14-candidate-0694",
+    "group": "painting",
+    "source": "1188b",
+    "input": "f194011f7152188009f3ac67425d6005ceae60834f6be2d54fd6e4ef2feb0b7d",
+    "old": "c09903094489e1d6b1b5147e5714e16abfcac0fc9c06561e5790aded14836633",
+    "native": 1254,
+    "left": 87,
+    "top": 62,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "f7fc590dd8d3f6d0f0d8c2410b3a8740357b2fb70001457551eacffb14642934"
+  },
+  "/assets/court/rulers/san14-candidate-0341.webp": {
+    "id": 1189,
+    "key": "san14-candidate-0341",
+    "group": "painting",
+    "source": "1189",
+    "input": "b7decb2dd23c135970a49445093d24d027cf80db198d07f56500f0b720f1718a",
+    "old": "d52bb8026ac2b66463d7d283a6d4e326e7c5b88349d684ba62fa33cd8bf3ee78",
+    "native": 1254,
+    "left": 87,
+    "top": 115,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "cf876499adc23a4f8a4eb44d494e03bb35c9e1f2b389416075b487d4359ad61a"
+  },
+  "/assets/court/rulers/later/san14-candidate-0341.webp": {
+    "id": 1190,
+    "key": "san14-candidate-0341",
+    "group": "later",
+    "source": "1190",
+    "input": "b64085938f99768f0a84ed25e6902c9cc2404d73d254cd79b081e23b4629f43a",
+    "old": "f17b25f3846c8b8288c6ba59799bdc449e65feb956cac5e12ae97c32d041bbad",
+    "native": 1254,
+    "left": 87,
+    "top": 0,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 72,
+    "sha": "0e1a80b38c59e1fdfe5c4a8aac27a49fd94f878915e16bad21b6ba8802a4d390"
+  },
+  "/assets/court/rulers/historical-song-jian.webp": {
+    "id": 1191,
+    "key": "historical-song-jian",
+    "group": "painting",
+    "source": "1191",
+    "input": "59f959d7560a2a38f08c74418d68393ebc4adb6650b81c19e0587d9d0938b25f",
+    "old": "e55904c2b3ab7e4f980de7e521841442bbeb39a92869e6bff928d56bb50553b4",
+    "native": 1254,
+    "left": 87,
+    "top": 85,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "6ea93000f147f300024f5f4cff454282a1b3bd980b37ae3421eba689c2646f31"
+  },
+  "/assets/court/rulers/historical-bian-zhang.webp": {
+    "id": 1192,
+    "key": "historical-bian-zhang",
+    "group": "painting",
+    "source": "1192",
+    "input": "96520a54030cff78ff3c8a16f42830cadfd3b8153be8119144ee5dff30f69c6f",
+    "old": "535e1204906dba0bdc19cb6ed38e76ac59f0e9c526423647c14c25684527b18b",
+    "native": 1254,
+    "left": 87,
+    "top": 98,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "0297d4184f6dd5f69e4570ab317c19d875d847ccb8492abd58c21a871f1c616b"
+  },
+  "/assets/court/rulers/historical-goguryeo-gogukcheon.webp": {
+    "id": 1193,
+    "key": "historical-goguryeo-gogukcheon",
+    "group": "painting",
+    "source": "1193",
+    "input": "aee8b12485fc3fc9617b686a8777e1e249961843e4304d57f3a810a635d42d15",
+    "old": "301b021d516ff81f78e73af56d853fc74537e1b47ddbd036028c6db24ae1ae71",
+    "native": 1254,
+    "left": 87,
+    "top": 95,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "759a80475aedc1503609d3cac7b78d414d734d65417d5d0bf0d7364611488fce"
+  },
+  "/assets/court/rulers/san14-candidate-0201.webp": {
+    "id": 1194,
+    "key": "san14-candidate-0201",
+    "group": "painting",
+    "source": "1194",
+    "input": "ed77f79a16568886a682e7f9663448eb0934aeb42c625f6e21000c38a72622fe",
+    "old": "f9b5a70f17c7459e7a3ad1e8cbaf9b08ffbd832296fd0259ac73faabe9c1467a",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "833a716c471cdb6e44008ea76ce7144aaecb18eb9a409c0bc6d6ef22ca5f217c"
+  },
+  "/assets/court/rulers/san14-candidate-0932.webp": {
+    "id": 1195,
+    "key": "san14-candidate-0932",
+    "group": "painting",
+    "source": "1195",
+    "input": "2122b2ec57d15c770b86750c48260cfc42c8bd39b9c1e0454c373e91915a8d30",
+    "old": "6c706ede6c7163bfd36c4d326540014261ca373d806c267fc2a8cddaa8a58614",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "4da621fb5269ded1e8ef5d4a3cf9e54a3531e2c9867b826dd6c9b9ac184b756e"
+  },
+  "/assets/court/rulers/san14-candidate-0166.webp": {
+    "id": 1196,
+    "key": "san14-candidate-0166",
+    "group": "painting",
+    "source": "1196",
+    "input": "60f9a03007378cdb5102de891db16776d8f1ee01fad3f810b0c43c4fc1f55859",
+    "old": "67303e26632b820b5a98df9f078bc2fe6fffaca2170c27b05f7534cc64a44c85",
+    "native": 1254,
+    "left": 87,
+    "top": 69,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "754728fc1252ff2a42568d0006a0fd884aee32654f3f9eb5bb89cc90f5d0c142"
+  },
+  "/assets/court/rulers/san14-candidate-0628.webp": {
+    "id": 1197,
+    "key": "san14-candidate-0628",
+    "group": "painting",
+    "source": "1197",
+    "input": "3c196469b199a5ddc6effb9f5c22386f670a2dbc451b3b010b5fa383c52f1ae8",
+    "old": "8883e55a1aba5bdf4d556c3fa109c269e3b5a36d8e0acfb7a4cec2f8c19e0e08",
+    "native": 1254,
+    "left": 87,
+    "top": 98,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "8f203686e4fdb99d5932d27878bbc0a32b37be195f21ffe68ac32b244b03b929"
+  },
+  "/assets/court/rulers/san14-candidate-0035.webp": {
+    "id": 1198,
+    "key": "san14-candidate-0035",
+    "group": "painting",
+    "source": "1198",
+    "input": "79b5add23ee9a7ac9066c63b926c812945c06769d8cdd705bfdb98fa45673dc1",
+    "old": "b6f7554ddb54d2c847772c7e499c7cb07b46e3a28888b547d118dadcdfc0a2ac",
+    "native": 1254,
+    "left": 87,
+    "top": 33,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "524fbc0ab465d20f9e3e96263010c7babe9cda2395b8808430fb3809be348c12"
+  },
+  "/assets/court/rulers/san14-candidate-0032.webp": {
+    "id": 1199,
+    "key": "san14-candidate-0032",
+    "group": "painting",
+    "source": "1199",
+    "input": "716db437714e88196dbdbaf7d427586b6ccb6384719c534eaae767ce793f2afd",
+    "old": "9597ae8bf1252663116d2549a84f3e1341e6a3c6c2e4d10dd76a482faa25d3be",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "repair": "de8f5daa6d88d31635afa6ae312b2bd9eba579b36fc365a3432af7c6ffb2475b",
+    "sha": "976355aca19b63cf7ed48a29aec1a5d7c43f4d5de156c8547b4ef0fd44e2bdf9"
+  },
+  "/assets/court/rulers/imperial/san14-candidate-0032.webp": {
+    "id": 1200,
+    "key": "san14-candidate-0032",
+    "group": "royal",
+    "source": "1200",
+    "input": "e31cfdbb830106abac90a3289891560f7ec74fa1f322df9f077a5761392c7a14",
+    "old": "7012022e92e24b949790c1b26f53362f391d3c4dfc371a246dd21cd3af13bb2e",
+    "native": 1254,
+    "left": 87,
+    "top": 63,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        532,
+        122,
+        183
+      ],
+      [
+        554,
+        124,
+        183
+      ],
+      [
+        575,
+        126,
+        183
+      ],
+      [
+        597,
+        128,
+        183
+      ],
+      [
+        619,
+        131,
+        183
+      ],
+      [
+        640,
+        134,
+        183
+      ],
+      [
+        662,
+        137,
+        183
+      ],
+      [
+        684,
+        141,
+        183
+      ],
+      [
+        705,
+        144,
+        183
+      ],
+      [
+        727,
+        148,
+        183
+      ],
+      [
+        749,
+        152,
+        183
+      ],
+      [
+        770,
+        157,
+        183
+      ]
+    ],
+    "rear": [
+      [
+        250,
+        238,
+        137
+      ],
+      [
+        270,
+        241,
+        137
+      ],
+      [
+        290,
+        244,
+        137
+      ],
+      [
+        311,
+        247,
+        137
+      ],
+      [
+        331,
+        250,
+        137
+      ],
+      [
+        351,
+        253,
+        137
+      ],
+      [
+        371,
+        255,
+        137
+      ],
+      [
+        391,
+        258,
+        137
+      ],
+      [
+        411,
+        261,
+        137
+      ],
+      [
+        432,
+        264,
+        137
+      ],
+      [
+        452,
+        267,
+        137
+      ],
+      [
+        472,
+        270,
+        137
+      ]
+    ],
+    "center": [
+      506,
+      197
+    ],
+    "frontMid": [
+      651,
+      140
+    ],
+    "rearMid": [
+      361,
+      254
+    ],
+    "material": "jade",
+    "sha": "34ac4278ed99cf6791cb05976a99a1accd64eafcab051b038f036d5fc592aa77"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0032.webp": {
+    "id": 1201,
+    "key": "san14-candidate-0032",
+    "group": "daily",
+    "source": "1201b",
+    "input": "6258130238beb9183653bd14e18a24f25783608760856232760ba9e54fc4d616",
+    "old": "a09e0b652d99fa2cbc686d84d58be37a59d0813531cc513ea20a7a564ed0caf3",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "292194ff73b72512850058884c593908ff39c30214bf64f0d0614a6d0a260e93"
+  },
+  "/assets/court/rulers/san14-candidate-0953.webp": {
+    "id": 1202,
+    "key": "san14-candidate-0953",
+    "group": "painting",
+    "source": "1202",
+    "input": "4faf49a2d93292541f338ee9e1512e716ba416c5e3d61280bffc456af8a29a5b",
+    "old": "71dfc8c00429d24ebd266a9465c292156510c2164da2aa37602a7a2f65642e6b",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "1e572c2a5ff987cab619b6dfed92641515213f8b6da6541df707988185cba9a7"
+  },
+  "/assets/court/rulers/san14-candidate-0724.webp": {
+    "id": 1203,
+    "key": "san14-candidate-0724",
+    "group": "painting",
+    "source": "1203",
+    "input": "3d6fc7bdc6cca8fe80f270497679a05ae8cb362c518787eb63b906258bf65f18",
+    "old": "08b206e41835e8da08c744773d8bd28e2475357ce0f02c2ae1a5a0e5243532b1",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "87c3a6d69f8c1c651e26dbc533283ab0568023525afb42e3f47c5068e57603a9"
+  },
+  "/assets/court/rulers/san14-candidate-0182.webp": {
+    "id": 1204,
+    "key": "san14-candidate-0182",
+    "group": "painting",
+    "source": "1204",
+    "input": "a9ba8a005a885c3d2098bbc1b4055e4f3adad093d31a593ca8056cc0259ff99c",
+    "old": "1758e07cf7654218ee522ee1ef7ed4b371b6c2073be52f1dfc3a02c828f8a93b",
+    "native": 1254,
+    "left": 87,
+    "top": 108,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "6538f101eaa8be648a12369c6a96d7277334b1affd5c349078385dacf868b29c"
+  },
+  "/assets/court/rulers/san14-candidate-0947.webp": {
+    "id": 1205,
+    "key": "san14-candidate-0947",
+    "group": "painting",
+    "source": "1205",
+    "input": "5264782b5948132637b79c294c7e3e5d1b501d72bf6acfb539d003e8bae3f389",
+    "old": "89b39ededc5d330e3dae0c463fb8c5573002cc56b1428932a6f2baf01bb5aac4",
+    "native": 1254,
+    "left": 87,
+    "top": 49,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "0bf7a0676afab5cdb4e927e25bce14c411aecbf6dd5e47ace05d861d358d019f"
+  },
+  "/assets/court/rulers/san14-candidate-0661.webp": {
+    "id": 1206,
+    "key": "san14-candidate-0661",
+    "group": "painting",
+    "source": "1206",
+    "input": "9b2cdb3d5723a71c9c04c3151f5611978699c637525c5b641fb8693762f17919",
+    "old": "56b6a27764d7efbfaeb99b3334fe71b544980316d0eca98a9c17bfb1f43ef2ad",
+    "native": 1254,
+    "left": 87,
+    "top": 56,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "44fc561250675060e9198d246fef987d7bfa96b7d8c74f1809fea02079154637"
+  },
+  "/assets/court/rulers/san14-candidate-0280.webp": {
+    "id": 1207,
+    "key": "san14-candidate-0280",
+    "group": "painting",
+    "source": "1207",
+    "input": "390bc869913322179680b2577f6432958ca5f6c8c6c09de01902aae89b8e4272",
+    "old": "d5d784b4840e733b749eaf993d8c1b87d85aa6c2f456ed1bc5202b334f970473",
+    "native": 1254,
+    "left": 87,
+    "top": 46,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "15b7747e88efdc6e10b0ecf5148eeac2d0156274000c892373bd09210016e49c"
+  },
+  "/assets/court/rulers/san14-candidate-0268.webp": {
+    "id": 1208,
+    "key": "san14-candidate-0268",
+    "group": "painting",
+    "source": "1208",
+    "input": "6371ea44adbef3ad2615c963a04d9a44cdd123690e0bc82ce704b5f683ea6f85",
+    "old": "20a7bde8d0216994efc60777070ea81ad2882c3fc35eeac0b76f5d4c90f11809",
+    "native": 1254,
+    "left": 87,
+    "top": 69,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "d1ebcb9dfdf934aa3a47c8611b5eefe64093a912cd718a132c554d0b68f51202"
+  },
+  "/assets/court/rulers/san14-candidate-0647.webp": {
+    "id": 1209,
+    "key": "san14-candidate-0647",
+    "group": "painting",
+    "source": "1209",
+    "input": "71b72c93b6e975274d411904890099d690f8c1a4bbdb53192a785447f0909967",
+    "old": "ee793e7e347283e071a69169df6c47175d783f92ac1b7ac24af75aa566b20515",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "2e6be0cc2f33e8f35a5703ad596953003f21bc1c3cf142f45d8e03a7d733af40"
+  },
+  "/assets/court/rulers/san14-candidate-0270.webp": {
+    "id": 1210,
+    "key": "san14-candidate-0270",
+    "group": "painting",
+    "source": "1210",
+    "input": "bb1aeac72574b067200d63298a41a7187cdf201f30716e0d76a85d276fdb242b",
+    "old": "27fe488b5a16216dd03804e414b7d382b32d71c7f4662836e8115d762371fa2b",
+    "native": 1254,
+    "left": 87,
+    "top": 46,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "fdad8192a5f02495a2449f128e2936424e4f23f0986c092bfd7d7d7d90395103"
+  },
+  "/assets/court/rulers/san14-candidate-0209.webp": {
+    "id": 1211,
+    "key": "san14-candidate-0209",
+    "group": "painting",
+    "source": "1211",
+    "input": "365d42ca75cae2e1426c70f481354922a4ca256dd1f7a9ae1fd9f2ff10433294",
+    "old": "71ad2d6f1532ef597f558d34684de9b2ed59e4f2bb70b20e8ffc09a0eba03000",
+    "native": 1254,
+    "left": 87,
+    "top": 75,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "c95298cfbe42c3bb512babf78ea1fbef687dc3363eb7d319b4db828787c124c5"
+  },
+  "/assets/court/rulers/san14-candidate-0047.webp": {
+    "id": 1212,
+    "key": "san14-candidate-0047",
+    "group": "painting",
+    "source": "1212",
+    "input": "207152fe96c9925c394cf42d6156813ea84f2676d8bc95f31834d3762c762acd",
+    "old": "50dea38805c3d34d1896f05a3918fbb0e3bfec8d1cf66d4d593a34973cda9cb1",
+    "native": 1254,
+    "left": 87,
+    "top": 115,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "2eeaad965a6b74e434d40aa26297fa5c443363ae107f07b3fc6f63944357020a"
+  },
+  "/assets/court/rulers/san14-candidate-0024.webp": {
+    "id": 1213,
+    "key": "san14-candidate-0024",
+    "group": "painting",
+    "source": "1213",
+    "input": "fbc6d8d9b8b045bee294a37c3f6f306e2a5f9f3467868649ef46a799b0708b8b",
+    "old": "36864f141cd1d224fc90af93d5cadd6533e976f6b86d13b8dbdb12877773f52f",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "1566521186f1a6cbf7b46e3370ed76286e0e1040ab3ed086f6a7de45d3ac3751"
+  },
+  "/assets/court/rulers/san14-candidate-0826.webp": {
+    "id": 1214,
+    "key": "san14-candidate-0826",
+    "group": "painting",
+    "source": "1214",
+    "input": "df79f0ad79c3b5e712c826fa2390dbde83499365d31b5e9c4f792225eb938740",
+    "old": "bbe2f73430cb4887c6bf79a9ac1c732baaa8a4ccacd73897b1cde7283e9135cf",
+    "native": 1254,
+    "left": 87,
+    "top": 46,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "caf9d64c093db653c9fab4fea6166049b925fb73c67ecb59498137d1d5882e44"
+  },
+  "/assets/court/rulers/san14-candidate-0653.webp": {
+    "id": 1215,
+    "key": "san14-candidate-0653",
+    "group": "painting",
+    "source": "1215",
+    "input": "70ae941b69707108bfe28f5a26273e55a642173c900b5a3cb1c89392d1a38904",
+    "old": "97a2b1bfdbd14aa3b563c5e21fc22c6a0c4321a155b6c20593af7a4a8c8dd254",
+    "native": 1254,
+    "left": 87,
+    "top": 82,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "14b686aab653387a3a2dd765e639d4aaa89fb662f7dd6f9fda7cfaffe4526fdc"
+  },
+  "/assets/court/rulers/san14-candidate-0938.webp": {
+    "id": 1216,
+    "key": "san14-candidate-0938",
+    "group": "painting",
+    "source": "1216",
+    "input": "5a83f923010e62264fd8d33ac74e16d49f20d0790ace20f13031c111687e5e5a",
+    "old": "44fd639ece1d1e44b9f28f1cf991b978d78fbc99472e649bc132b1e2e2bf71a7",
+    "native": 1254,
+    "left": 87,
+    "top": 92,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "19eda980f1f2b4291666d1b0dd4d26c832305196eacb96ca8bdf647de229e0f0"
+  },
+  "/assets/court/rulers/san14-candidate-0987.webp": {
+    "id": 1217,
+    "key": "san14-candidate-0987",
+    "group": "painting",
+    "source": "1217",
+    "input": "75986c048d516dc194b0f95de3d770d1168cdb8d4092a0fb4dd481caf3ec7a2a",
+    "old": "5c683f34ac1029832ce824124cd86462ed821fd774ede53f7a331c0d57cd10c5",
+    "native": 1254,
+    "left": 87,
+    "top": 48,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "d5b7f94945fa39b36bdfa65f22d69182d8f402a031ee5c1d75d1527aa2f3b427"
+  },
+  "/assets/court/rulers/san14-candidate-0893.webp": {
+    "id": 1218,
+    "key": "san14-candidate-0893",
+    "group": "painting",
+    "source": "1218",
+    "input": "999d875df30ebbf8f90d75f450e6211a660168715ef5f470be89b26ae64a725b",
+    "old": "484017280a21a6f1b7abc201fc8ec4d93c5a08b16a207cd95eb5b0274216309b",
+    "native": 1254,
+    "left": 87,
+    "top": 17,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "022087f713ddfe790f58ac3923380f2c5d948b68d60450e60a50876443ef9351"
+  },
+  "/assets/court/rulers/san14-candidate-0963.webp": {
+    "id": 1219,
+    "key": "san14-candidate-0963",
+    "group": "painting",
+    "source": "1219",
+    "input": "f84bf5a7a38c8777c500992f714707b63d9916aa0c62a2f0d50aee2f6f0b2a92",
+    "old": "dc66459f63e1830fa1c9e252104e5a425335196dee76319412f7e197f0289b53",
+    "native": 1254,
+    "left": 87,
+    "top": 104,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "29426f167745f4e79c4ab4ce514f827bfa61f3049e30261b53967226b08d6ea2"
+  },
+  "/assets/court/rulers/san14-candidate-0666.webp": {
+    "id": 1220,
+    "key": "san14-candidate-0666",
+    "group": "painting",
+    "source": "1220",
+    "input": "ed1f438cabe7e10e58f6250f500e7d5ccf06b22e32727a6f0b8cc9668c371c21",
+    "old": "8a78a3c7547a2836264c3af9fb7ba6d3ed497b75884d00a728e0254c34d23ddb",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "6f455749a1d9c53965ae76f33e389cdd239837c362ac835235bb10f5c21f1f99"
+  },
+  "/assets/court/rulers/san14-candidate-0080.webp": {
+    "id": 1221,
+    "key": "san14-candidate-0080",
+    "group": "painting",
+    "source": "1221",
+    "input": "1c461140593afc99f059919d45c0b9b775fe04147a6b705f14e8c5298eb8f62c",
+    "old": "0db4284696ccbeb1f6a19ed89a752114be6a699d33a15ea93de0f14a2dc5225a",
+    "native": 1254,
+    "left": 87,
+    "top": 123,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "c655cfe18833aed59da7bf10b1db564222a4d43d89472ef9a625fa273f5367dd"
+  },
+  "/assets/court/rulers/san14-candidate-0211.webp": {
+    "id": 1222,
+    "key": "san14-candidate-0211",
+    "group": "painting",
+    "source": "1222",
+    "input": "b82d71ee21c02130b1be3c13aaea357a69a58fcec57158151cb5c263131f9c0a",
+    "old": "b7b395111a09886780c472049d258a29dec4f036bf1d18d3196c50b000730486",
+    "native": 1254,
+    "left": 87,
+    "top": 62,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "a3bf5219906b808cf1b58cdd68e58d9bc1446f4fbe775281095959c9870c5a65"
+  },
+  "/assets/court/rulers/san14-candidate-0638.webp": {
+    "id": 1223,
+    "key": "san14-candidate-0638",
+    "group": "painting",
+    "source": "1223",
+    "input": "4a4fac006edc477b8377d82e59b2021f3b0653e643758dd5bd7abc27ac79c92d",
+    "old": "4a57773f3cdcbad3de899dbeb7f957a249f392c21288c783938a0c1d972400f0",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "65e5878f7b556c9df47e02702295e0abfff2ed7d7c9dc9f8cd786a4593ae1a54"
+  },
+  "/assets/court/rulers/san14-candidate-0740.webp": {
+    "id": 1224,
+    "key": "san14-candidate-0740",
+    "group": "painting",
+    "source": "1224",
+    "input": "7edbd900bc46aa6f6e3d4782bbd49387450e364784d7440c951e17da0f8c443c",
+    "old": "e2708fca5f5a4bb4244ef3043440990e7b9bd9a3805265435da8468b3223935f",
+    "native": 1254,
+    "left": 87,
+    "top": 48,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "6e93c1c9dd34296c20ca5502a4e6769087585df91a008cf1b6cbc4fc6777ac9d"
+  },
+  "/assets/court/rulers/san14-candidate-0557.webp": {
+    "id": 1225,
+    "key": "san14-candidate-0557",
+    "group": "painting",
+    "source": "1225",
+    "input": "53cd1919cf33b7744c1256143829232e1dd8719fa67197f107e23ebfb0430e22",
+    "old": "965c329cf8da2004d60e516e89e8d7ff22cbc232edfaf933181ba0435cbdf186",
+    "native": 1254,
+    "left": 87,
+    "top": 27,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "6bb569ad3a2fd9b91d8421dd0228fd632c597fde419422c939b478d597a3eabf"
+  },
+  "/assets/court/rulers/san14-candidate-0091.webp": {
+    "id": 1226,
+    "key": "san14-candidate-0091",
+    "group": "painting",
+    "source": "1226",
+    "input": "27cfb9f63d3f81d0e392513326af3194a6a2290bcf2e307a63730e5953790298",
+    "old": "6d2374ed6158b9f309df7aaf0bf9d220947271eedbf99186840c72060c325324",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "2734e01eac74ebdfac7139e79779d76fc0fb91cf8648d6cf290a54510d5d6dee"
+  },
+  "/assets/court/rulers/later/san14-candidate-0091.webp": {
+    "id": 1227,
+    "key": "san14-candidate-0091",
+    "group": "later",
+    "source": "1227",
+    "input": "59ed9d1571237c54a9261d2f3e237eb4f642287a9bc59b0abd3426aabd8dfe59",
+    "old": "346c2b27142f52b099f8f29d40e86671bff0466ff8d17d8f37c490933b9f993a",
+    "native": 1254,
+    "left": 87,
+    "top": 13,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "860bef5f2ae84236f0ef1867860516f017c706071ee30c86d5e212ab641e40fb"
+  },
+  "/assets/court/rulers/san14-candidate-0525.webp": {
+    "id": 1228,
+    "key": "san14-candidate-0525",
+    "group": "painting",
+    "source": "1228",
+    "input": "c64ca3e6838deb727ba0d3fdfa209c48e63294d1799354006e12ada2cfb9f288",
+    "old": "d01f2082feaada485642c793675af953f4c2b2828c7387687d668e89a0c2c3c2",
+    "native": 1254,
+    "left": 87,
+    "top": 95,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "200c94bd9600fbf60b402e8f4c5dd1d95e016783361e69532af0b6dac24adb6d"
+  },
+  "/assets/court/rulers/san14-candidate-0625.webp": {
+    "id": 1229,
+    "key": "san14-candidate-0625",
+    "group": "painting",
+    "source": "1229b",
+    "input": "9e608f25c78639c17c889aed28d177e9d2fe8ae55ad095c13272c2e0e2957a25",
+    "old": "471cbf3b0aa71c1bff21c16f2ef29fc597c13cc297632b9de16e559dffca8846",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "d691f81244cb6e3bf4609bdbb2081dd3c2a3c07652509eb3724810248f783394"
+  },
+  "/assets/court/rulers/historical-goguryeo-sansang.webp": {
+    "id": 1230,
+    "key": "historical-goguryeo-sansang",
+    "group": "painting",
+    "source": "1230",
+    "input": "9c0fa33da7f5223dae8b94db5c6ea8c5392ba644641899c33a22f2b727887919",
+    "old": "34bc3a3fcc70c1395cf142d0be10565ed8e74899c9b6a14c9e96ec2af3369d35",
+    "native": 1254,
+    "left": 87,
+    "top": 117,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "c0c101144aef22074f2de3f3c394a557dce4eee79e2c02e116a73ec830f416ba"
+  },
+  "/assets/court/rulers/san14-candidate-0034.webp": {
+    "id": 1231,
+    "key": "san14-candidate-0034",
+    "group": "painting",
+    "source": "1231",
+    "input": "d74e699ee2f180a9340eab25d8e25789647ec9e7279d66a74be241039d0029a5",
+    "old": "3ead4df943e04712d0048a3a718fcf0ac4ceb0dc7471eb66bd895163b697f8fd",
+    "native": 1254,
+    "left": 87,
+    "top": 13,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "f311e2dfddae57b33e335dc641c05f0073a303ae83ab4a16684bc835f63bb9eb"
+  },
+  "/assets/court/rulers/san14-candidate-0037.webp": {
+    "id": 1232,
+    "key": "san14-candidate-0037",
+    "group": "painting",
+    "source": "1232",
+    "input": "61ee71ce7c0f833d9460b434ffd51aa1c7f133038f5548a1414e9aa54c3b93ca",
+    "old": "ad5a7567eeb5ba7bff026304146ad5fc0513c3d26895c9eded4388c180a95bcc",
+    "native": 1254,
+    "left": 87,
+    "top": 85,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "39c9ebc6c44d5c6e86607a4cc348dcb5ed20231a425537ab65a09ce0d5f8f403"
+  },
+  "/assets/court/rulers/san14-candidate-0029.webp": {
+    "id": 1233,
+    "key": "san14-candidate-0029",
+    "group": "painting",
+    "source": "1233",
+    "input": "aca9e947c8176f10cd9f82572c5bcb50ee08c24f73644dd137e3eef1b9c98a18",
+    "old": "2b76b7beb9272a2e6b6576404452d97e36b58683466ee250ecaf22a24c7a9b25",
+    "native": 1254,
+    "left": 87,
+    "top": 93,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "756a24ba4a15fb99b3fc8bfe9546fc56c5a2bf3c3ef264db52a359796dbbc1aa"
+  },
+  "/assets/court/rulers/san14-candidate-0248.webp": {
+    "id": 1234,
+    "key": "san14-candidate-0248",
+    "group": "painting",
+    "source": "1234",
+    "input": "a9c6d5279ef037f2ac06c46593f47f02af48dcf4dbc2bd257228ac94ab1a81d7",
+    "old": "13cab3eebd537929b55df210c1e4299e33ef99668c538d3aa9ecd38c292cd6b6",
+    "native": 1254,
+    "left": 87,
+    "top": 72,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "324aac873e4a34fd20994ae0923cabe8c5caa24d2d6c9f624d6d79cd09353429"
+  },
+  "/assets/court/rulers/san14-candidate-0996.webp": {
+    "id": 1235,
+    "key": "san14-candidate-0996",
+    "group": "painting",
+    "source": "1235",
+    "input": "9e86443d1de369958469a2cb379cf15c3e3438cc4f8364882b1435a8dd47d9b9",
+    "old": "319eb235faf51e892790dfe872239beba233ddc94ce4e9d056a54ee8eaa410d7",
+    "native": 1254,
+    "left": 87,
+    "top": 59,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "e7f9c9c8a36a6b08b3a3bb518a9ea53dd64375228013d235cb39b2691429b38e"
+  },
+  "/assets/court/rulers/san14-candidate-0264.webp": {
+    "id": 1236,
+    "key": "san14-candidate-0264",
+    "group": "painting",
+    "source": "1236",
+    "input": "c56c87bb754125308b362539cd7c228b888eb0790a50572038d19641f3dcc1b1",
+    "old": "6a407b0b5d2f46038e17485c3e484d92f527f2c413e9d972e0a5b51b64c879c8",
+    "native": 1254,
+    "left": 87,
+    "top": 95,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "ea40b9fae9f0e68886f0ca637de7c791763b8956fec8eaa2886d1773b03cce9d"
+  },
+  "/assets/court/rulers/san14-candidate-0285.webp": {
+    "id": 1237,
+    "key": "san14-candidate-0285",
+    "group": "painting",
+    "source": "1237b",
+    "input": "8062788cf306a2b1bd352aee82d9d7229502603b5eafe214ececb586aca1bdab",
+    "old": "805489e0159ba61d908004db37a0c6b85d44c1a672295e8c3190c9b185a88326",
+    "native": 1254,
+    "left": 87,
+    "top": 174,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 100,
+    "sha": "8a01a9872a9c991e71f419a99a01bee5b5d303427106c62a610f9bec77eff722"
+  },
+  "/assets/court/rulers/san14-candidate-0769.webp": {
+    "id": 1238,
+    "key": "san14-candidate-0769",
+    "group": "painting",
+    "source": "1238b",
+    "input": "bfae3dc6a282e42264472479eeda1a41103216ffa34e6edb0bec3aaac03a9d93",
+    "old": "095c31be21534e7f14d3b66c65bd5f8d76f1d7aa621c67d92b2250afb8e67143",
+    "native": 1254,
+    "left": 87,
+    "top": 13,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "bdf096a3a2538032efc582a809bf66ad3d8814e9539ca4f2f10a24ae04b6e7f8"
+  },
+  "/assets/court/rulers/san14-candidate-0158.webp": {
+    "id": 1239,
+    "key": "san14-candidate-0158",
+    "group": "painting",
+    "source": "1239",
+    "input": "0f6192198b89dbb517b551028ef2e6eefd1229a817d4ab26f0c8849513922eac",
+    "old": "e73a81a81ed27dd934ecfa214d91e216e05262be5e39c3a91ea0b1b0126fb52b",
+    "native": 1254,
+    "left": 87,
+    "top": 135,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "f6a537ec9ee43240f67bb49b526ed6ca66bc7e022a88b79eb17742668df9f619"
+  },
+  "/assets/court/rulers/san14-candidate-0223.webp": {
+    "id": 1240,
+    "key": "san14-candidate-0223",
+    "group": "painting",
+    "source": "1240b",
+    "input": "528fadaa8e5666a9af6ec6a1eb64c657e6f053d5dda7691cf09e4d97e13bd9a8",
+    "old": "4c58397f6c7ccecc3fc765675e0da1d6064e72e07f9d84e80444fa9deffb0ec6",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "658021ab898da4d2d27dad2442d733632189a662df96626e5420b516ee2161ad"
+  },
+  "/assets/court/rulers/san14-candidate-0654.webp": {
+    "id": 1241,
+    "key": "san14-candidate-0654",
+    "group": "painting",
+    "source": "1241",
+    "input": "4356ab3570a68bf666eefd9204910d734cbba2c58a749e724b1837988da85e96",
+    "old": "993c7c949ca67d6bfb8ea75459f342b659195aeff9190fcfe133a039b46bfa2e",
+    "native": 1254,
+    "left": 87,
+    "top": 98,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "9eb89b7e5dcd516b5c0293ae71d515c76b7ae6c48c6c598ea1455490c040bd15"
+  },
+  "/assets/court/rulers/san14-candidate-0949.webp": {
+    "id": 1242,
+    "key": "san14-candidate-0949",
+    "group": "painting",
+    "source": "1242",
+    "input": "5b5dce7b6d8d3dd2ca97295493f3e2ab02b07d8d470d0a9dabfbee5f16c3fe6f",
+    "old": "67314e76e2816a6bacd5297519c2f4d3d2c3e1bb327e2cf3547e249f2eb21024",
+    "native": 1254,
+    "left": 87,
+    "top": 75,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "7d6dec1965cdf11f5ad2159fdb9e3318239c7c3185abbc97e6a23069ba85b672"
+  },
+  "/assets/court/rulers/san14-candidate-0526.webp": {
+    "id": 1243,
+    "key": "san14-candidate-0526",
+    "group": "mainRoyal",
+    "source": "1243",
+    "input": "ff2c5c91a60fa470571dfb265910059eaffec092854e0020aa5d96ecaf4b482e",
+    "old": "caff289226e72264ab8bd3951ab0535b7ac1df6b5b1c9ee2a271f2315557abb0",
+    "native": 1254,
+    "left": 87,
+    "top": 39,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        252,
+        135,
+        194
+      ],
+      [
+        274,
+        131,
+        194
+      ],
+      [
+        296,
+        127,
+        194
+      ],
+      [
+        319,
+        123,
+        194
+      ],
+      [
+        341,
+        119,
+        194
+      ],
+      [
+        363,
+        116,
+        194
+      ],
+      [
+        385,
+        113,
+        194
+      ],
+      [
+        407,
+        110,
+        194
+      ],
+      [
+        429,
+        108,
+        194
+      ],
+      [
+        452,
+        106,
+        194
+      ],
+      [
+        474,
+        104,
+        194
+      ],
+      [
+        496,
+        102,
+        194
+      ]
+    ],
+    "rear": [
+      [
+        533,
+        248,
+        146
+      ],
+      [
+        553,
+        246,
+        146
+      ],
+      [
+        574,
+        243,
+        146
+      ],
+      [
+        594,
+        240,
+        146
+      ],
+      [
+        615,
+        237,
+        146
+      ],
+      [
+        636,
+        234,
+        146
+      ],
+      [
+        656,
+        232,
+        146
+      ],
+      [
+        677,
+        229,
+        146
+      ],
+      [
+        698,
+        226,
+        146
+      ],
+      [
+        718,
+        223,
+        146
+      ],
+      [
+        739,
+        220,
+        146
+      ],
+      [
+        759,
+        218,
+        146
+      ]
+    ],
+    "center": [
+      510,
+      176
+    ],
+    "frontMid": [
+      374,
+      119
+    ],
+    "rearMid": [
+      646,
+      233
+    ],
+    "material": "jade",
+    "sha": "c5e53d3c1bef60c2942278f57fc6b872b97f8549349c2af46d44e42ad1a6e976"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0526.webp": {
+    "id": 1244,
+    "key": "san14-candidate-0526",
+    "group": "daily",
+    "source": "1244",
+    "input": "ecc068df61f7f9747b085f29a4c6d3b25c98d4348190fa62bc9b4f98319c1c70",
+    "old": "cf39305136b3459acfe295ee8c22dba3b4df33f6473bcfe9be5eee550be85e54",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "797dafa8aa04473ac3d4dd1aa9f3f056c9f4158d79eac510cd3dcf7ab246315a"
+  },
+  "/assets/court/rulers/san14-candidate-0515.webp": {
+    "id": 1245,
+    "key": "san14-candidate-0515",
+    "group": "painting",
+    "source": "1245",
+    "input": "b005cdae703388cb3230d88f97fe1c1d65221bf0a41915d742b123a029089d3b",
+    "old": "41a279442345748a0b1fdae972cfc93ef227b9e2a1170e7b33ff559bd97a78ae",
+    "native": 1254,
+    "left": 87,
+    "top": 14,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "0afc1af0f8740e0c43ec6859171a155a275fd3057b8f3bae5844275608b74c18"
+  },
+  "/assets/court/rulers/san14-candidate-0263.webp": {
+    "id": 1246,
+    "key": "san14-candidate-0263",
+    "group": "painting",
+    "source": "1246",
+    "input": "84c86faa88ac8436ba3f88ae4020ca78d7c8378b32c4090b95d4c7b1fbf3f596",
+    "old": "7b7de002adae8a50bf64be842c66ffa52384c1c5e38765c32371e4f73de0f363",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "c79c13233cbce294c0e9eccda7a11db20dd8924a227213c435f6fc93c0a01df7"
+  },
+  "/assets/court/rulers/san14-candidate-0945.webp": {
+    "id": 1247,
+    "key": "san14-candidate-0945",
+    "group": "mainRoyal",
+    "source": "1247",
+    "input": "a75857c0ce0ed0ced5e42dba945c80e494c4302de7e1ec3779115916a5cb08be",
+    "old": "4998f2355c07544391cadd60a2515e95f95f34bfd0205eef3c7a394fcb83224c",
+    "native": 1254,
+    "left": 87,
+    "top": 87,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        319,
+        149,
+        197
+      ],
+      [
+        347,
+        147,
+        197
+      ],
+      [
+        375,
+        145,
+        197
+      ],
+      [
+        403,
+        143,
+        197
+      ],
+      [
+        431,
+        142,
+        197
+      ],
+      [
+        459,
+        141,
+        197
+      ],
+      [
+        487,
+        140,
+        197
+      ],
+      [
+        515,
+        140,
+        197
+      ],
+      [
+        543,
+        139,
+        197
+      ],
+      [
+        571,
+        139,
+        197
+      ],
+      [
+        599,
+        139,
+        197
+      ],
+      [
+        627,
+        140,
+        197
+      ]
+    ],
+    "rear": [
+      [
+        406,
+        263,
+        148
+      ],
+      [
+        432,
+        262,
+        148
+      ],
+      [
+        458,
+        262,
+        148
+      ],
+      [
+        484,
+        261,
+        148
+      ],
+      [
+        510,
+        260,
+        148
+      ],
+      [
+        536,
+        259,
+        148
+      ],
+      [
+        562,
+        259,
+        148
+      ],
+      [
+        588,
+        258,
+        148
+      ],
+      [
+        614,
+        257,
+        148
+      ],
+      [
+        640,
+        256,
+        148
+      ],
+      [
+        666,
+        256,
+        148
+      ],
+      [
+        692,
+        255,
+        148
+      ]
+    ],
+    "center": [
+      511,
+      202
+    ],
+    "frontMid": [
+      473,
+      145
+    ],
+    "rearMid": [
+      549,
+      259
+    ],
+    "material": "jade",
+    "sha": "31ea230748e38d5a8e87cf98c44d6a931f6fbcf02497155b1a6f7d67d61aaf47"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0945.webp": {
+    "id": 1248,
+    "key": "san14-candidate-0945",
+    "group": "daily",
+    "source": "1248",
+    "input": "d6aa8451fb4a368607129dd84b4d81a0694027d79a613ded4db967ccb360f86f",
+    "old": "cceb87ed5216fffd655d754541fdeb57dd441dfcd24d78ad822ed20f6ca76662",
+    "native": 1254,
+    "left": 87,
+    "top": 75,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "2c4346957b1fc76010ccbbada61597c871077734dcf1422b3f4fad12e5bc3f21"
+  },
+  "/assets/court/rulers/san14-candidate-0845.webp": {
+    "id": 1249,
+    "key": "san14-candidate-0845",
+    "group": "painting",
+    "source": "1249",
+    "input": "cf87183088872f51b430f1d54f2655fd1318e089f293831e3c333de4f519acb3",
+    "old": "844bf2475934adbb1474d730975049a9477a499ce026e23b55bd51407bb55831",
+    "native": 1254,
+    "left": 87,
+    "top": 3,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "d22004ec4337f2cd6cd908d3f688134536d9873556d7ffb9f5c1fa44adebd0c1"
+  },
+  "/assets/court/rulers/san14-candidate-0501.webp": {
+    "id": 1250,
+    "key": "san14-candidate-0501",
+    "group": "mainRoyal",
+    "source": "1250",
+    "input": "7172f26d118036de5b92923661f7056e4974bf93d5c2136a458185aed8ef0d9c",
+    "old": "493e8e5f45a539f670911f2d968e0c3b35d7a9e396f83749d03891ecd1f0044b",
+    "native": 1254,
+    "left": 87,
+    "top": 41,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        241,
+        135,
+        189
+      ],
+      [
+        264,
+        131,
+        189
+      ],
+      [
+        286,
+        127,
+        189
+      ],
+      [
+        308,
+        123,
+        189
+      ],
+      [
+        331,
+        120,
+        189
+      ],
+      [
+        353,
+        117,
+        189
+      ],
+      [
+        375,
+        114,
+        189
+      ],
+      [
+        398,
+        112,
+        189
+      ],
+      [
+        420,
+        109,
+        189
+      ],
+      [
+        442,
+        107,
+        189
+      ],
+      [
+        465,
+        105,
+        189
+      ],
+      [
+        487,
+        104,
+        189
+      ]
+    ],
+    "rear": [
+      [
+        514,
+        248,
+        142
+      ],
+      [
+        535,
+        246,
+        142
+      ],
+      [
+        555,
+        243,
+        142
+      ],
+      [
+        576,
+        241,
+        142
+      ],
+      [
+        597,
+        238,
+        142
+      ],
+      [
+        618,
+        235,
+        142
+      ],
+      [
+        638,
+        233,
+        142
+      ],
+      [
+        659,
+        230,
+        142
+      ],
+      [
+        680,
+        227,
+        142
+      ],
+      [
+        701,
+        225,
+        142
+      ],
+      [
+        721,
+        222,
+        142
+      ],
+      [
+        742,
+        220,
+        142
+      ]
+    ],
+    "center": [
+      496,
+      177
+    ],
+    "frontMid": [
+      364,
+      120
+    ],
+    "rearMid": [
+      628,
+      234
+    ],
+    "material": "coral",
+    "sha": "7dc80b9a24d13650a26ab43117f679039df4e6522bb44fb9e299f46b5c0c0709"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0501.webp": {
+    "id": 1251,
+    "key": "san14-candidate-0501",
+    "group": "daily",
+    "source": "1251",
+    "input": "fb53e5ae6fe5bda6586a83cd8362773c2b854e11caa420adfb96b5fdd9660e33",
+    "old": "d30becbd2807850149ee7b127e3959f26f4503ad5f645257cff9d92447a39216",
+    "native": 1254,
+    "left": 87,
+    "top": 46,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "786918d2f2940307af3b30742dc76bc359e0bfaa3411d45fc00bba1d8d709f93"
+  },
+  "/assets/court/rulers/san14-candidate-0262.webp": {
+    "id": 1252,
+    "key": "san14-candidate-0262",
+    "group": "painting",
+    "source": "1252",
+    "input": "8b0fa116ab44a8ae6a35720aeb1dc9265567bc2838cba8cd7c260cbfb1768140",
+    "old": "5c8be29edeffa2f808a8469a7e0d4175bc34f1332628cfec88a5c504f1facb9b",
+    "native": 1254,
+    "left": 87,
+    "top": 49,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "31ceb00fce2f94ca6ec7e8dd0da2a042a52f1aaae3975af8b964e4cfe7cb2d93"
+  },
+  "/assets/court/rulers/historical-goguryeo-dongcheon.webp": {
+    "id": 1253,
+    "key": "historical-goguryeo-dongcheon",
+    "group": "painting",
+    "source": "1253",
+    "input": "34533861be4f2723151e747107ba451e8e36e800ea162e3087c4cb22bfdf7ff2",
+    "old": "6dce0c33ec905aaa5b361a147557a14c5d668b1748713b9f6a5719f7bb1858d4",
+    "native": 1254,
+    "left": 87,
+    "top": 69,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "3c4e1f8a0878d11c55eceebdd0d89c4e86935efa04ef56e48489d4c374f7763d"
+  },
+  "/assets/court/rulers/san14-candidate-0529.webp": {
+    "id": 1254,
+    "key": "san14-candidate-0529",
+    "group": "mainRoyal",
+    "source": "1254",
+    "input": "4822dcbe09cc1156a164280485ac4c19c1a97b8203b9d2096f4d98ae9f42d0c2",
+    "old": "2c0765c6d6077edd1c879a5d396589c4f14cfb42dd9d05ec42ebbaad758ac71c",
+    "native": 1254,
+    "left": 87,
+    "top": 71,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 75,
+    "front": [
+      [
+        511,
+        128,
+        199
+      ],
+      [
+        533,
+        130,
+        199
+      ],
+      [
+        555,
+        132,
+        199
+      ],
+      [
+        578,
+        134,
+        199
+      ],
+      [
+        600,
+        136,
+        199
+      ],
+      [
+        622,
+        139,
+        199
+      ],
+      [
+        644,
+        142,
+        199
+      ],
+      [
+        666,
+        145,
+        199
+      ],
+      [
+        688,
+        149,
+        199
+      ],
+      [
+        711,
+        153,
+        199
+      ],
+      [
+        733,
+        157,
+        199
+      ],
+      [
+        755,
+        161,
+        199
+      ]
+    ],
+    "rear": [
+      [
+        246,
+        244,
+        149
+      ],
+      [
+        266,
+        246,
+        149
+      ],
+      [
+        287,
+        249,
+        149
+      ],
+      [
+        307,
+        252,
+        149
+      ],
+      [
+        328,
+        255,
+        149
+      ],
+      [
+        349,
+        258,
+        149
+      ],
+      [
+        369,
+        260,
+        149
+      ],
+      [
+        390,
+        263,
+        149
+      ],
+      [
+        411,
+        266,
+        149
+      ],
+      [
+        431,
+        269,
+        149
+      ],
+      [
+        452,
+        272,
+        149
+      ],
+      [
+        472,
+        274,
+        149
+      ]
+    ],
+    "center": [
+      496,
+      202
+    ],
+    "frontMid": [
+      633,
+      145
+    ],
+    "rearMid": [
+      359,
+      259
+    ],
+    "material": "coral",
+    "sha": "bc6907d1c500bba1d48948865bcd7b21fcfde9c77245e0ec044c2d9fb7e54d3a"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0529.webp": {
+    "id": 1255,
+    "key": "san14-candidate-0529",
+    "group": "daily",
+    "source": "1255",
+    "input": "ee933899f3c341d3cd22bc46c1b6d50486f1d87a8e328e15baa2fd79f75d3745",
+    "old": "3bbe07e78109d40c3b5432930aeca67ca47042ee551b630cc140ef32636e8fa3",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "144431da3e38e1c1a4a6fa519307e27e3516ae377f448cdaf613670f9dd4c12a"
+  },
+  "/assets/court/rulers/historical-goguryeo-jungcheon.webp": {
+    "id": 1256,
+    "key": "historical-goguryeo-jungcheon",
+    "group": "painting",
+    "source": "1256",
+    "input": "5a3ee24f63f385237ceb0e343616a4c1b6ea4ec0b514e6d9a0af6ab2dfa6115e",
+    "old": "82c82cce8821fd8e48301af03b35f7a69643f4cd352e12ee1a53bca0b290c7ba",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "19b0804219c378bed09ca9921b8c060d3915466c8e7f042d16a6d089b99de2ea"
+  },
+  "/assets/court/rulers/san14-candidate-0503.webp": {
+    "id": 1257,
+    "key": "san14-candidate-0503",
+    "group": "painting",
+    "source": "1257",
+    "input": "acb8d3b13b80f44f1d268d833a709e5854ce0783dd7c211ee7441201ad06d8e6",
+    "old": "bd6686792e95001ccb0d6fc753780b8ec91cb7c1baadfdcd7019da634f3ebc42",
+    "native": 1254,
+    "left": 87,
+    "top": 56,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "efdca70b979fb373392af5f798252e66a88c4a7726b99d14c4239e66ab233646"
+  },
+  "/assets/court/rulers/ceremony/san14-candidate-0503.webp": {
+    "id": 1258,
+    "key": "san14-candidate-0503",
+    "group": "royal",
+    "source": "1258",
+    "input": "828342709f93c74853280384a1cc0698dab09ccacc7101060faf74c13ce16cd0",
+    "old": "3e7c6ff364888485f99c06f2b1595c2eeafd8129fcf22bba72d58bb4942c2e9b",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        313,
+        132,
+        194
+      ],
+      [
+        341,
+        130,
+        194
+      ],
+      [
+        369,
+        128,
+        194
+      ],
+      [
+        398,
+        126,
+        194
+      ],
+      [
+        426,
+        125,
+        194
+      ],
+      [
+        454,
+        124,
+        194
+      ],
+      [
+        482,
+        123,
+        194
+      ],
+      [
+        510,
+        123,
+        194
+      ],
+      [
+        538,
+        122,
+        194
+      ],
+      [
+        567,
+        122,
+        194
+      ],
+      [
+        595,
+        122,
+        194
+      ],
+      [
+        623,
+        123,
+        194
+      ]
+    ],
+    "rear": [
+      [
+        398,
+        246,
+        146
+      ],
+      [
+        424,
+        245,
+        146
+      ],
+      [
+        450,
+        245,
+        146
+      ],
+      [
+        477,
+        244,
+        146
+      ],
+      [
+        503,
+        243,
+        146
+      ],
+      [
+        529,
+        242,
+        146
+      ],
+      [
+        555,
+        242,
+        146
+      ],
+      [
+        581,
+        241,
+        146
+      ],
+      [
+        607,
+        240,
+        146
+      ],
+      [
+        634,
+        239,
+        146
+      ],
+      [
+        660,
+        239,
+        146
+      ],
+      [
+        686,
+        238,
+        146
+      ]
+    ],
+    "center": [
+      505,
+      185
+    ],
+    "frontMid": [
+      468,
+      128
+    ],
+    "rearMid": [
+      542,
+      242
+    ],
+    "material": "coral",
+    "sha": "47426256f2af1606152cb9e19c357c728a58b1842476c965c8ab30c71e712b96"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0503.webp": {
+    "id": 1259,
+    "key": "san14-candidate-0503",
+    "group": "daily",
+    "source": "1259",
+    "input": "0217c87871820298b1702c00f2473b843c854b7c5b97f855f5dd88f550a99fac",
+    "old": "1f76e5d8f8a2573b1080e0bfa8b125f202769a7e42b6c45555aad856264ae657",
+    "native": 1254,
+    "left": 87,
+    "top": 0,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "e8041fb150301c9fd76d5ea779593310238b65cf023965fbdbcded3ae951019f"
+  },
+  "/assets/court/rulers/san14-candidate-0548.webp": {
+    "id": 1260,
+    "key": "san14-candidate-0548",
+    "group": "painting",
+    "source": "1260",
+    "input": "10101a79d5bc75b0ac8f63fbbd1e92464fcb89820ae6d9789d5c33bc1d00d8cc",
+    "old": "229260069815b570e88cd132b58b799d666fca0c6958b16cc704170ab56661ab",
+    "native": 1254,
+    "left": 87,
+    "top": 98,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "83931e96be94890d6e285ec79ee80c01ec0419b13cafae7b092319b54e4edaf0"
+  },
+  "/assets/court/rulers/ceremony/san14-candidate-0548.webp": {
+    "id": 1261,
+    "key": "san14-candidate-0548",
+    "group": "royal",
+    "source": "1261",
+    "input": "05327478f57fcb028c67dd7e81ed2921221d64b302002845118adb08eee3970b",
+    "old": "113dc3c7d742cab92d9574003e5c514e81798660976dab9819ee3c6f2955a7d2",
+    "native": 1254,
+    "left": 87,
+    "top": 35,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        515,
+        99,
+        188
+      ],
+      [
+        537,
+        101,
+        188
+      ],
+      [
+        559,
+        103,
+        188
+      ],
+      [
+        581,
+        105,
+        188
+      ],
+      [
+        603,
+        107,
+        188
+      ],
+      [
+        625,
+        110,
+        188
+      ],
+      [
+        647,
+        113,
+        188
+      ],
+      [
+        669,
+        116,
+        188
+      ],
+      [
+        691,
+        120,
+        188
+      ],
+      [
+        713,
+        124,
+        188
+      ],
+      [
+        735,
+        128,
+        188
+      ],
+      [
+        757,
+        132,
+        188
+      ]
+    ],
+    "rear": [
+      [
+        247,
+        215,
+        141
+      ],
+      [
+        268,
+        217,
+        141
+      ],
+      [
+        288,
+        220,
+        141
+      ],
+      [
+        309,
+        223,
+        141
+      ],
+      [
+        329,
+        226,
+        141
+      ],
+      [
+        350,
+        229,
+        141
+      ],
+      [
+        370,
+        231,
+        141
+      ],
+      [
+        391,
+        234,
+        141
+      ],
+      [
+        411,
+        237,
+        141
+      ],
+      [
+        432,
+        240,
+        141
+      ],
+      [
+        452,
+        243,
+        141
+      ],
+      [
+        473,
+        245,
+        141
+      ]
+    ],
+    "center": [
+      498,
+      173
+    ],
+    "frontMid": [
+      636,
+      116
+    ],
+    "rearMid": [
+      360,
+      230
+    ],
+    "material": "jade",
+    "sha": "32bd3c075a9f4f96e1cdf64cd66b032b1cbb4c8c351f5d7b4e63d854a3a799af"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0548.webp": {
+    "id": 1262,
+    "key": "san14-candidate-0548",
+    "group": "daily",
+    "source": "1262",
+    "input": "de719cc339a0a9610ac240bc5ac5731391a6e832f2609050808a3e216fa7b2ba",
+    "old": "89fcfbee29cbf2f04f99d2bd33ba6db816460d50c45a14bb052e370c3a08d9cb",
+    "native": 1254,
+    "left": 87,
+    "top": 0,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 72,
+    "sha": "86ddb3a51f4ebe4f72b397567f172cc0aa74174135cd48df53aa038fb7d85b12"
+  },
+  "/assets/court/rulers/historical-lu-xing.webp": {
+    "id": 1263,
+    "key": "historical-lu-xing",
+    "group": "painting",
+    "source": "1263",
+    "input": "b8647651accba706721d33c74a722236e6f4d26c3fe3c63eb9b0240d44978ea4",
+    "old": "1ca75e86a100e5723f5139ddd6bb80f47b002dea8f00ae338e949a18fe001ccf",
+    "native": 1254,
+    "left": 87,
+    "top": 128,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "c6965760c3b3814a3e977d4a801165e630673ad75bf49cd3d688d203fbc9e37b"
+  },
+  "/assets/court/rulers/san14-candidate-0345.webp": {
+    "id": 1264,
+    "key": "san14-candidate-0345",
+    "group": "mainRoyal",
+    "source": "1264b",
+    "input": "f95b08cfac66f786c337a4cefc15051c1ffa996f0fef6c8891f81366a22982a6",
+    "old": "cda26f2ff3f346349a7e1869939fea0eff9711a2aa9ee5f149de15b282ea0dc9",
+    "native": 1254,
+    "left": 87,
+    "top": 43,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        232,
+        142,
+        183
+      ],
+      [
+        253,
+        137,
+        183
+      ],
+      [
+        274,
+        133,
+        183
+      ],
+      [
+        295,
+        129,
+        183
+      ],
+      [
+        316,
+        125,
+        183
+      ],
+      [
+        337,
+        121,
+        183
+      ],
+      [
+        358,
+        118,
+        183
+      ],
+      [
+        379,
+        115,
+        183
+      ],
+      [
+        400,
+        112,
+        183
+      ],
+      [
+        421,
+        109,
+        183
+      ],
+      [
+        442,
+        107,
+        183
+      ],
+      [
+        463,
+        105,
+        183
+      ]
+    ],
+    "rear": [
+      [
+        550,
+        255,
+        137
+      ],
+      [
+        569,
+        252,
+        137
+      ],
+      [
+        589,
+        249,
+        137
+      ],
+      [
+        608,
+        246,
+        137
+      ],
+      [
+        628,
+        243,
+        137
+      ],
+      [
+        647,
+        240,
+        137
+      ],
+      [
+        667,
+        236,
+        137
+      ],
+      [
+        686,
+        233,
+        137
+      ],
+      [
+        706,
+        230,
+        137
+      ],
+      [
+        725,
+        227,
+        137
+      ],
+      [
+        745,
+        224,
+        137
+      ],
+      [
+        764,
+        221,
+        137
+      ]
+    ],
+    "center": [
+      502,
+      181
+    ],
+    "frontMid": [
+      347,
+      124
+    ],
+    "rearMid": [
+      657,
+      238
+    ],
+    "material": "coral",
+    "sha": "b41674cec50bea7ea6cb5391d08246b55bc5c97316008e0d857f56466b31f825"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0345.webp": {
+    "id": 1265,
+    "key": "san14-candidate-0345",
+    "group": "daily",
+    "source": "1265b",
+    "input": "b5d47da74a5e439bba491c0fd44adea3fe1742fac8d0d4f82a5d1cb1bab251d5",
+    "old": "a49fb3ded19b1b1c50eb069672fe84e35940732dc64e1c0f9e711ae3ff04f875",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "1b147ec45075ee30d114511b8566f6add4a4ef4edc10104c7c961b5b81c98089"
+  },
+  "/assets/court/rulers/san14-candidate-0554.webp": {
+    "id": 1266,
+    "key": "san14-candidate-0554",
+    "group": "mainRoyal",
+    "source": "1266",
+    "input": "05b3abb71af4a1a1a323b0ad2815e4955b13db1e39f3dbe70e8ee89157c6602d",
+    "old": "bcd31e80a2b5414f587c28f858cd4c1229a87eb2f352a42f1fac4f915553d5c4",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        506,
+        124,
+        192
+      ],
+      [
+        529,
+        125,
+        192
+      ],
+      [
+        551,
+        127,
+        192
+      ],
+      [
+        574,
+        129,
+        192
+      ],
+      [
+        596,
+        132,
+        192
+      ],
+      [
+        619,
+        134,
+        192
+      ],
+      [
+        641,
+        137,
+        192
+      ],
+      [
+        664,
+        140,
+        192
+      ],
+      [
+        686,
+        143,
+        192
+      ],
+      [
+        709,
+        147,
+        192
+      ],
+      [
+        731,
+        151,
+        192
+      ],
+      [
+        754,
+        155,
+        192
+      ]
+    ],
+    "rear": [
+      [
+        255,
+        240,
+        144
+      ],
+      [
+        276,
+        242,
+        144
+      ],
+      [
+        297,
+        245,
+        144
+      ],
+      [
+        318,
+        247,
+        144
+      ],
+      [
+        339,
+        250,
+        144
+      ],
+      [
+        360,
+        253,
+        144
+      ],
+      [
+        380,
+        255,
+        144
+      ],
+      [
+        401,
+        258,
+        144
+      ],
+      [
+        422,
+        261,
+        144
+      ],
+      [
+        443,
+        263,
+        144
+      ],
+      [
+        464,
+        266,
+        144
+      ],
+      [
+        485,
+        268,
+        144
+      ]
+    ],
+    "center": [
+      500,
+      197
+    ],
+    "frontMid": [
+      630,
+      140
+    ],
+    "rearMid": [
+      370,
+      254
+    ],
+    "material": "jade",
+    "sha": "e1aac4db3a9ceb4fee4dc4bb200faa1c177e4b46d633b6c8b2c49c09cdb7fbfd"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0554.webp": {
+    "id": 1267,
+    "key": "san14-candidate-0554",
+    "group": "daily",
+    "source": "1267",
+    "input": "8c63a56e0fc0dfcdba6cfa038bd733f2aa935065187ab82242bcf95dded158ea",
+    "old": "4f0bb2faba27b0b19e079897508ac2aef45a6867522c7657bdea75547405580d",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "0deda2db3fecb00efb9be2b9abf00d6fff91487d55e0ec141e370581cff8a3e0"
+  },
+  "/assets/court/rulers/san14-candidate-0106.webp": {
+    "id": 1268,
+    "key": "san14-candidate-0106",
+    "group": "painting",
+    "source": "1268",
+    "input": "96670b58a33e485fa8481c9d7cf8e561bb71ee6c3a9e7207765307fd0b698a07",
+    "old": "ec3cae39b204d2657463bfe9d2a4d86cfc79b8c57a5488e137fea3be80b89c01",
+    "native": 1254,
+    "left": 87,
+    "top": 92,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "9260fcd8207e6408396227cbd5c77f2981c76bd94dcee1a6ada9a79fd28328f8"
+  },
+  "/assets/court/rulers/world-yueban-chief.webp": {
+    "id": 1269,
+    "key": "world-yueban-chief",
+    "group": "painting",
+    "source": "1269",
+    "input": "ed33a9087da99aa86fcd52fca4955d50180dc1890607ccd1836f0887ca3bfeb1",
+    "old": "0aa83e019f0bf91cdc82be017e96068cbb4fc2c7b33683340138086a1bb27a63",
+    "native": 1254,
+    "left": 87,
+    "top": 95,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "7249e3c611846cc6b720a1fc52543f8016b041489900da6e15abb7d96e39cf04"
+  },
+  "/assets/court/rulers/world-wusun-chief.webp": {
+    "id": 1270,
+    "key": "world-wusun-chief",
+    "group": "painting",
+    "source": "1270",
+    "input": "f6452230d2b10fef1c34d07097fa08596cb04b54b88a082e890699fb85fba530",
+    "old": "f39d8d2a8e345f6ce47e809fbf84a9a28ccd74763e1c443e029dc40558b0efc2",
+    "native": 1254,
+    "left": 87,
+    "top": 56,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "16dfc4e747e9ad1d0d4790c07831c2e499ec8267c1795295ad422a207587531a"
+  },
+  "/assets/court/rulers/world-cheshi-chief.webp": {
+    "id": 1271,
+    "key": "world-cheshi-chief",
+    "group": "painting",
+    "source": "1271",
+    "input": "83412918f75d6ce4488499a5b4954bd8d10de85c54026d02d9518150bbe952b7",
+    "old": "39ce1f17c970b14476578c89b00d5b76e05c910c788fc6aedce5b0442b66ff30",
+    "native": 1254,
+    "left": 87,
+    "top": 51,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "94c496e59a74be7fdffff9c3c42072138a8eb602b932088eb774fb8d330b1e28"
+  },
+  "/assets/court/rulers/world-shule-chief.webp": {
+    "id": 1272,
+    "key": "world-shule-chief",
+    "group": "painting",
+    "source": "1272",
+    "input": "2d471ee80128ed48a85bc2fe0b87bb0ee9aa10318c787fe587d34d1087c17030",
+    "old": "2793e9491bb6ef869e3191c5412e1ca7d6167fee6bb725ec4e0d150c2a499817",
+    "native": 1254,
+    "left": 87,
+    "top": 82,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "0f77a27e60a6d26f9a193d74e547d0feec537ca7b565826937f65e832b679e26"
+  },
+  "/assets/court/rulers/world-qiuci-chief.webp": {
+    "id": 1273,
+    "key": "world-qiuci-chief",
+    "group": "painting",
+    "source": "1273",
+    "input": "aab8ac6db8866dab842f65af57dd48cd51af2caf3adc83db41c620798f1121bd",
+    "old": "90560ebc488809a93b248749517bee21dc63e7e667dac347eefaee2f56049c1f",
+    "native": 1254,
+    "left": 87,
+    "top": 20,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "5ecf5ce758bd4a84df24231994a8f9cec0597579bde59a4d3e12f2343d50f901"
+  },
+  "/assets/court/rulers/world-yanqi-chief.webp": {
+    "id": 1274,
+    "key": "world-yanqi-chief",
+    "group": "painting",
+    "source": "1274",
+    "input": "be5557f829f5c1b0ee796c214c63be7e11669458d8204047209e5825687810d0",
+    "old": "2ada2e41e61521a95b8ad41beb1af38acb4ba2c319bb64b5f4a691005a88b698",
+    "native": 1254,
+    "left": 87,
+    "top": 43,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "89ca509c350a1f1db7cc6ecb462e08efe4e370dbd943007a4e2615d5f82bc7e2"
+  },
+  "/assets/court/rulers/world-xiyu-chief.webp": {
+    "id": 1275,
+    "key": "world-xiyu-chief",
+    "group": "painting",
+    "source": "1275",
+    "input": "475f0a82fc493afcaaf0e96778f41bb395eb0dda1c4b3ad65b9b71dc918bce6b",
+    "old": "f93d84447cc612ac7643434d1fd3b76d5eadf5a19999a0c8354f4e0daa0a71d9",
+    "native": 1254,
+    "left": 87,
+    "top": 7,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "11a3e2cd24ab921ff568a9b2e0f82073628a6ce0a89beb0da1e8dacb827231e6"
+  },
+  "/assets/court/rulers/world-yutian-chief.webp": {
+    "id": 1276,
+    "key": "world-yutian-chief",
+    "group": "painting",
+    "source": "1276",
+    "input": "70b2b14e6e866acfd696093434072555a206914fa33f5a9f2c2f71384123dc21",
+    "old": "dae047be0f93d8046ee81adc8006c807721ae6efa18eaef634b0395c0160495d",
+    "native": 1254,
+    "left": 87,
+    "top": 27,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "814a0ded899bb07d9f01190d05ef84d22ec4b8217176232b513328edcddd3377"
+  },
+  "/assets/court/rulers/world-wucha-chief.webp": {
+    "id": 1277,
+    "key": "world-wucha-chief",
+    "group": "painting",
+    "source": "1277",
+    "input": "419959440f4744352b5973ba6a8d72fc3d9e8ed12e97d69a33e1cd2ceb6e6791",
+    "old": "8f65c1de63ddce956672bd30c4bdadd026440c80efe972c4233fd4fa40876f95",
+    "native": 1254,
+    "left": 87,
+    "top": 72,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "d5aacefe2261d5a8c0d35e3a84edd97166417012b35beaf9de3eb6ec40db02ce"
+  },
+  "/assets/court/rulers/world-shanshan-chief.webp": {
+    "id": 1278,
+    "key": "world-shanshan-chief",
+    "group": "painting",
+    "source": "1278",
+    "input": "52c51180b03d4ca1e3c0d31d919e7212f6c8c5079d5571b7cac4b025a037b79b",
+    "old": "5e1feeb75dffe966818be4c9eace06e539e33a1eca515293658b2776d929105a",
+    "native": 1254,
+    "left": 87,
+    "top": 85,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "d0c06a45a43338415ffa5afc193f5e9a0377fb0f31f138b63cb887b485e83155"
+  },
+  "/assets/court/rulers/world-gaya-chief.webp": {
+    "id": 1279,
+    "key": "world-gaya-chief",
+    "group": "painting",
+    "source": "1279",
+    "input": "1d86508452cab4b5e3b290b852ca18263388f3a94a0e56263dac0ce28bc9dbdf",
+    "old": "1815232e1567998b702e8d199be2bb62a30df4b2ccce07f583bbbe9d452ebba0",
+    "native": 1254,
+    "left": 87,
+    "top": 40,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "b373c250aea6132882f7785556b46e7c754f21dd44e77ac069be814108de0107"
+  },
+  "/assets/court/rulers/world-tsushima-chief.webp": {
+    "id": 1280,
+    "key": "world-tsushima-chief",
+    "group": "painting",
+    "source": "1280b",
+    "input": "b3c1609e12f3bc3141946950dc19189f9f68bb7ea8e4d467e5888401172732d6",
+    "old": "a1e4a629c3e109fad18efdf416a208e27d32f87fb274a4defd1979a6ae7fe1f8",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "a140604646eca5005e49b795907fb81c08031c23fa4c5dad84c3ecf530b08323"
+  },
+  "/assets/court/rulers/world-iki-chief.webp": {
+    "id": 1281,
+    "key": "world-iki-chief",
+    "group": "painting",
+    "source": "1281b",
+    "input": "3e2b5628d3d9dac20e04f57d8bf79fa9bd398e4c7e49274b34d1a2eb1146308c",
+    "old": "ffa9354592804fbd782767d7d54add0eb8ae911ec2d94b610e64ec881e82bb82",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "afddfaa44ebb718bddfe031bbbb57b600f8feb93e98c8c6a5653322b8abc0423"
+  },
+  "/assets/court/rulers/world-matsura-chief.webp": {
+    "id": 1282,
+    "key": "world-matsura-chief",
+    "group": "painting",
+    "source": "1282",
+    "input": "aa8a8fe841ec0f9a2c94394297e737abcb450d6d902452c4e8aea216610ecd2e",
+    "old": "5f6b8db9b55998edbce571a464c4328b50fbc6315deb1c441c0943c316007e77",
+    "native": 1254,
+    "left": 87,
+    "top": 49,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "43fb475aa5734e4af3d5864de4ea18a3697b62e5dfb68ee9fecf11251c02c1de"
+  },
+  "/assets/court/rulers/world-ito-chief.webp": {
+    "id": 1283,
+    "key": "world-ito-chief",
+    "group": "painting",
+    "source": "1283",
+    "input": "cc1e5088d45ccf1bebd6986b67b866b4f8c50cac40176d8fd856dc3631344931",
+    "old": "0938e1e035edbf581681f84b846d945a2f147c4524ca736b1bba18d70b3a1918",
+    "native": 1254,
+    "left": 87,
+    "top": 117,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "b9758342f34fa401c54a2a6e8c2ac11a6abbed93d95120acfa4e7aa4dc2ad722"
+  },
+  "/assets/court/rulers/world-na-chief.webp": {
+    "id": 1284,
+    "key": "world-na-chief",
+    "group": "painting",
+    "source": "1284",
+    "input": "5e3d93a931130bfc6635baf586f45d1be33be0cf6f0f27d649d52c1a3d887010",
+    "old": "1990118e34273ad4dc8e84271fe1f2f927908e6135b5c1a57ef3cd731c535f4f",
+    "native": 1254,
+    "left": 87,
+    "top": 11,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "9b1812d09e2a17e41244c97845f40f3593ea39d97d162d2aa0175c3e422eb22d"
+  },
+  "/assets/court/rulers/world-fumi-chief.webp": {
+    "id": 1285,
+    "key": "world-fumi-chief",
+    "group": "painting",
+    "source": "1285",
+    "input": "c34418757e7930e75c11e8eb0a54b4ed66474f5a5d69ef3b7d48a593d7e59363",
+    "old": "9500edf92bc7b4cdbca4499e823638e8156fd03144d95f6494b33bee98ab1043",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "f96ca47384c2eb5ec58b6261019d7082aebb4690efb245c77d398d0fa1385129"
+  },
+  "/assets/court/rulers/world-yamatai-chief.webp": {
+    "id": 1286,
+    "key": "world-yamatai-chief",
+    "group": "painting",
+    "source": "1286b",
+    "input": "abee630bf8513c69110194da00ea583fdbf196f4ba08bf832239795333d16ffb",
+    "old": "2c90f5227150638abd0a27f7ab7004243a2950486029946c3c12069b8e7e4507",
+    "native": 1254,
+    "left": 87,
+    "top": 89,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "0f1287c25b3d606e300ac129a9d77dce73e8bee2a4e4a178f821965493c494b0"
+  },
+  "/assets/court/rulers/world-kuna-chief.webp": {
+    "id": 1287,
+    "key": "world-kuna-chief",
+    "group": "painting",
+    "source": "1287",
+    "input": "597d63664b6fa19fc38e14a19487221d4b1f428aea2913842f7a225783951eab",
+    "old": "e2989a766a52afaf8eda883dbf2147802b67cf3be25c33305a8a75ae7d2101a6",
+    "native": 1254,
+    "left": 87,
+    "top": 49,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "b587fc2b9c46d6d84205b99887625309011d5f9f8108865278116260b73c8b7b"
+  },
+  "/assets/court/rulers/world-toma-chief.webp": {
+    "id": 1288,
+    "key": "world-toma-chief",
+    "group": "painting",
+    "source": "1288b",
+    "input": "a6fc104ef78e34e24ba4e21a00be864d1934ae705d149f719f9303df16fa210f",
+    "old": "be01c0a4c586b89a0d4ebdb08e44c5fe5082682f40b9e8d5bb698850d95e68ef",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "ae2c3700c3ea46b6a245c9da7472b1d35f56522ec0ff07203d5ecd60b5367a73"
+  },
+  "/assets/court/rulers/world-funan-chief.webp": {
+    "id": 1289,
+    "key": "world-funan-chief",
+    "group": "painting",
+    "source": "1289",
+    "input": "ed231024e98c01fc4effc1826db4b57e5a7f79412290e3404f36f475ded95e7d",
+    "old": "dba0d02fb7bbbbc27274d3a99292351647042d53c3fda2126d2f31537105358e",
+    "native": 1254,
+    "left": 87,
+    "top": 0,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "sha": "c189fe7ada075d387e9c17366f89b8cc12836989b2a59bc3842100fde410352b"
+  },
+  "/assets/court/rulers/world-linyi-chief.webp": {
+    "id": 1290,
+    "key": "world-linyi-chief",
+    "group": "painting",
+    "source": "1290",
+    "input": "d95d71c719ffff55e3b619daf4a989fd25d007c21670cf75aa5251698b596b9a",
+    "old": "431512d7fc50d168cd47f242facb96b19bf80ce7c671b9c3cea937f77001de00",
+    "native": 1254,
+    "left": 87,
+    "top": 30,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "bde54b6bff6f5da26e682835276e490db38f9d2b7aace994e6133e413b54fafa"
+  },
+  "/assets/court/rulers/world-shan-chief.webp": {
+    "id": 1291,
+    "key": "world-shan-chief",
+    "group": "painting",
+    "source": "1291",
+    "input": "2b32ac83f68faa8fe6c5a20596f5de59e37d3c793391ad19cae059c8641f470c",
+    "old": "cb7579388ae6c80f786908fe06ba34c49a114c037027c702768ee82e89e7b244",
+    "native": 1254,
+    "left": 87,
+    "top": 62,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "00d9b46c5fa1fcb2f31f6dd8b989748a5773976a6c6561ebae2344d9deebe66a"
+  },
+  "/assets/court/rulers/world-pyu-chief.webp": {
+    "id": 1292,
+    "key": "world-pyu-chief",
+    "group": "painting",
+    "source": "1292",
+    "input": "03e37b3825806261cb6c1462836c465f3ffab75454bb22fec7ceed2b2d06b4d1",
+    "old": "77bfcc17f889dbbc88c28d0573712847903d468d698a2ea8dabcf95008f6f076",
+    "native": 1254,
+    "left": 87,
+    "top": 56,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "89be79f3f824576467ae3de6d4111bbf1a59934a200e12b86345a80d64f38cab"
+  },
+  "/assets/court/rulers/world-jinlin-chief.webp": {
+    "id": 1293,
+    "key": "world-jinlin-chief",
+    "group": "painting",
+    "source": "1293",
+    "input": "977997f985685d441ff4aa7f9e52ef1fba652168498a72556f0421d2f3f0d993",
+    "old": "d24a5961ed0c00c38a3f881614034edf21ba5a66fa7c14f772379a635dd44363",
+    "native": 1254,
+    "left": 87,
+    "top": 46,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "998969b56c1419a9c31a5411d55a1399f6d216bfbeba9510b2af0cb76eb7d817"
+  },
+  "/assets/court/rulers/world-dunxun-chief.webp": {
+    "id": 1294,
+    "key": "world-dunxun-chief",
+    "group": "painting",
+    "source": "1294",
+    "input": "d0bd85931be71e45be8943d093a1ac4366f8c9bcc3fe0471c11ef1c10b3a1631",
+    "old": "a7f120b91e1c664852434484d303e814aa5d8fd6cf4b8b5e6de96e5683be3365",
+    "native": 1254,
+    "left": 87,
+    "top": 72,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "7e6d050ab7917c729b835dce971f36185699f272f990f080b0f871315fd21ca3"
+  },
+  "/assets/court/rulers/world-panpan-chief.webp": {
+    "id": 1295,
+    "key": "world-panpan-chief",
+    "group": "painting",
+    "source": "1295",
+    "input": "b186d803526356880d6d623d14127a0d74ff8de5f9b422d7207ae152309a9975",
+    "old": "eae5cb11ba3e482582a9a5f930fa955ae4050855563206fd9639bd985f695274",
+    "native": 1254,
+    "left": 87,
+    "top": 43,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "2b0c14d4ca0ee981e3ba8aae8e6bd05dd052146ec3617d69b56411468892e29e"
+  },
+  "/assets/court/rulers/world-langyaxiu-chief.webp": {
+    "id": 1296,
+    "key": "world-langyaxiu-chief",
+    "group": "painting",
+    "source": "1296b",
+    "input": "f950d85c623c700adfb9a22fbefaa7a546ad5c45849e1c196acae7dfb0bf10a9",
+    "old": "acd8027985b7ae9a0f40a38a33df2691df18e0961cf83fc952d9d0093b458061",
+    "native": 1254,
+    "left": 87,
+    "top": 98,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "65a12e5ad4b6a370dffd21f0b71ebc6cc6f66007fefe74b3b045dabae7c1d504"
+  },
+  "/assets/court/rulers/world-yediao-chief.webp": {
+    "id": 1297,
+    "key": "world-yediao-chief",
+    "group": "painting",
+    "source": "1297",
+    "input": "80dfa438be47440b0996039d1b64a7f038cef186a3c5c7995d7f3d4b1d63fd4e",
+    "old": "be0a63db383b3d64dcb73fb58a4d7ab9bc991535e70b9076ae7659f8f981b974",
+    "native": 1254,
+    "left": 87,
+    "top": 75,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "fb1fe09c4898a35c93d9cd8439c5321f67ff87042103091e21b7d21c496c2575"
+  },
+  "/assets/court/rulers/world-sidiao-chief.webp": {
+    "id": 1298,
+    "key": "world-sidiao-chief",
+    "group": "painting",
+    "source": "1298",
+    "input": "59d968ee83597b6cd5277a738377a2d9d3d385b13cc778f924eb5cade866f873",
+    "old": "a96993047bc4cb018f0b70aa16bd082990ae29211d4494a4e642dd2cea1b6baa",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "0a9c55cde18fc8e8d93ebec0d96fe2accd30a3d326a6d6a759cdde765fdb02f1"
+  },
+  "/assets/court/rulers/world-taxila-chief.webp": {
+    "id": 1299,
+    "key": "world-taxila-chief",
+    "group": "painting",
+    "source": "1299",
+    "input": "dd0d9a8b7f4034db69946d0e6b975f52cd54a50fab4856aa511b497a23637c19",
+    "old": "267e624b09869bc59608f85810a7cceedbecdd1c296d6af9c2bb66f48595390a",
+    "native": 1254,
+    "left": 87,
+    "top": 43,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "ab280ab1e3a2f9e0656f26780b31f2443ec57969a29ea122e20c3f59ce5a8c7f"
+  },
+  "/assets/court/rulers/world-tamralipti-chief.webp": {
+    "id": 1300,
+    "key": "world-tamralipti-chief",
+    "group": "painting",
+    "source": "1300",
+    "input": "4bba5a056713015bf39cf66fefbb4ef1641d6677574b619f4919dbc9a6aad070",
+    "old": "9c6b0adb010ce076e6a34ed9cc0de97f43a206b73516b55e1b702e26bb7471cb",
+    "native": 1254,
+    "left": 87,
+    "top": 66,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "d9b5eb658defb0512c6cf8166c0f3d0a656e0b24c0a47f5412a5874236923125"
+  },
+  "/assets/court/rulers/world-madurai-chief.webp": {
+    "id": 1301,
+    "key": "world-madurai-chief",
+    "group": "painting",
+    "source": "1301",
+    "input": "6001d263d020d81083fdbc04f11fc3603789501d9781d394562df74be9e97049",
+    "old": "0aef1fa6005d11eec02c238596906d0b2be64447be5e31507528111445c61ecc",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "b2cc185ddba465b2be124fb0e30573a117c7e083ccc3b75baefb880b3afe2df7"
+  },
+  "/assets/court/rulers/world-anuradhapura-chief.webp": {
+    "id": 1302,
+    "key": "world-anuradhapura-chief",
+    "group": "painting",
+    "source": "1302b",
+    "input": "dae6f0906d17a9b6ce51afc8697a685ad6b2d07abea4a63ec8347c35b6c5a7fa",
+    "old": "80ce055875e905f7a7b17c4d40c98b5d30abd42c59d7f1b1bce3a7576ede48be",
+    "native": 1254,
+    "left": 87,
+    "top": 69,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "69f01380761f66bb4c738ceb8b4619776797810171649ed0eab91f15af6ae407"
+  },
+  "/assets/court/rulers/world-danhan-chief.webp": {
+    "id": 1303,
+    "key": "world-danhan-chief",
+    "group": "painting",
+    "source": "1303",
+    "input": "d7244d68f63fc22b6958e85bbe8b3147958084e019b0abf89086e4afbdf7625b",
+    "old": "d716e582ab6b616b24596c32c74a29f58079b2f7b82e73c10945a026e4b6a320",
+    "native": 1254,
+    "left": 87,
+    "top": 85,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "76a6c8f08f080d826fbc2e7e775ed0156781c125ebde19098be2e65fecd9bf32"
+  },
+  "/assets/court/rulers/world-buyeo-chief.webp": {
+    "id": 1304,
+    "key": "world-buyeo-chief",
+    "group": "painting",
+    "source": "1304",
+    "input": "306a54f37517dff9225aa77d7ea678e65f2737f42011c1e4a5ff1675939c8db2",
+    "old": "7e0da11b47d7b5083758987f5eaa2a2c075c9528cdc6032ebbb7760a2fa83c08",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "dcbd566dbda3057c3e4cd45138bf053358feb394d2832a74dca8262b8aea57f9"
+  },
+  "/assets/court/rulers/world-yilou-chief.webp": {
+    "id": 1305,
+    "key": "world-yilou-chief",
+    "group": "painting",
+    "source": "1305",
+    "input": "0ed8ad59effc4de368194839bf37a649534b1055ca4faa53a81fbcf5cd23de13",
+    "old": "4e0226a126aed605b1a34daa05d7759f73eee7ebb4b54a9aaf1d67bc71755779",
+    "native": 1254,
+    "left": 87,
+    "top": 44,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "f68e31d6a08e4d0d88f7e40986d4ca05258ca74efa99b69d7dd4ad94d6435c2b"
+  },
+  "/assets/court/rulers/world-okjeo-chief.webp": {
+    "id": 1306,
+    "key": "world-okjeo-chief",
+    "group": "painting",
+    "source": "1306",
+    "input": "d8a3bb0bbf9bf79dba21a075cfa6c6afd584d210c5f4e1a09259b1399e9e039f",
+    "old": "dc101aa2aea8a320def8869b83cc61eb24349130c16efceaff97b56be5a2a3dd",
+    "native": 1254,
+    "left": 87,
+    "top": 46,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "ae24ecbcb39209b2cac7266a9949bdb29c5054e47d0ce090982001ca385a6c29"
+  },
+  "/assets/court/rulers/world-dongye-chief.webp": {
+    "id": 1307,
+    "key": "world-dongye-chief",
+    "group": "painting",
+    "source": "1307",
+    "input": "f60c77732a8669e16e9e76e1d9d4852d3af4ce3819be6b184320155616e976d5",
+    "old": "b11f930570d36805cee3aed024f99eb60c087d6095a501aa49facf43e24c42f4",
+    "native": 1254,
+    "left": 87,
+    "top": 102,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 78,
+    "sha": "8af404215aaee3f714dde87b9e4581a1c0868c19b01b3c6e6bf59be45e68dee4"
+  },
+  "/assets/court/rulers/world-baekje-chief.webp": {
+    "id": 1308,
+    "key": "world-baekje-chief",
+    "group": "painting",
+    "source": "1308",
+    "input": "d338f2d357495f5d07ee9e36756b46d897251bdf85add9b5603e258a1d0380f5",
+    "old": "9da0447463ac807cd73a302495b5c6a81127a35a13eba26ffd455ea4e4d31457",
+    "native": 1254,
+    "left": 87,
+    "top": 85,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "5a3cc440663106520d10e5725263f72f4a8dc35e7839f430a89ecc7733060c1a"
+  },
+  "/assets/court/rulers/world-mokji-chief.webp": {
+    "id": 1309,
+    "key": "world-mokji-chief",
+    "group": "painting",
+    "source": "1309",
+    "input": "0acfeb4cd78b625d69f60953e2ad8b6c5f99447240769a3ef3b1614c5843795e",
+    "old": "b4e6622cc53ed81aff4adca6f51a365cc4087dd13db8b99dbf09514463e5bb60",
+    "native": 1254,
+    "left": 87,
+    "top": 53,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "33562df3d20ba914eee859012d70842bc6b146cd7ac2f761c17958f147588fea"
+  },
+  "/assets/court/rulers/world-saro-chief.webp": {
+    "id": 1310,
+    "key": "world-saro-chief",
+    "group": "painting",
+    "source": "1310",
+    "input": "2cdc9ddee3fad2e47849ab750843da379f5298a8bb6ccd4921a69b171d58fe1e",
+    "old": "766e32d43f4f0a776313002062b5cf598ea93e353f126d62e8d97df87158077d",
+    "native": 1254,
+    "left": 87,
+    "top": 76,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "e6dc71cd017e9d21e24d6eb7fc77951986966a1f6ffc85e581eb767c191f2c2d"
+  },
+  "/assets/court/rulers/world-huangzhong-chief.webp": {
+    "id": 1311,
+    "key": "world-huangzhong-chief",
+    "group": "painting",
+    "source": "1311",
+    "input": "c900cc2884c2466dd6be8908d6235d5f3f10eb6f23b2fc2eb5eb6c8e53a2e38e",
+    "old": "82ba0d4b8e217b1e07794a930ba6bb73ade0d78c1797b75ca231cc195d778c3a",
+    "native": 1254,
+    "left": 87,
+    "top": 127,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "1b6cc7470bac9600841bc0dc6010e07a6e644f0b6dd435419b700bf8120189e0"
+  },
+  "/assets/court/rulers/world-liangshao-chief.webp": {
+    "id": 1312,
+    "key": "world-liangshao-chief",
+    "group": "painting",
+    "source": "1312",
+    "input": "c19c08e6c357b3f952ae940e30418e9f1e1950867361166152bc92fa7ecb5e0e",
+    "old": "42914b619bd55f948d066b35ae3cf8ebb63f8d2fd8b13e9a13778bb0b722d516",
+    "native": 1254,
+    "left": 87,
+    "top": 22,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "92ed4f298b8f0cd78cd53b8f77c759b5d667c45d3b35332cbfea487b0a9c8d1e"
+  },
+  "/assets/court/rulers/world-zhangzhung-chief.webp": {
+    "id": 1313,
+    "key": "world-zhangzhung-chief",
+    "group": "painting",
+    "source": "1313",
+    "input": "49dcc9def4d294ec0cc644473e2c28ad852a2d8360ab2a7a123e9985360661d0",
+    "old": "7391f1ff54167d636e3fa4fc87ccc2af27bb198458519ff57c14b4600b7cf871",
+    "native": 1254,
+    "left": 87,
+    "top": 92,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "7038463ac7c3e57dbbf79d35d208beafb174ca73f982a21cd117c0554d2e15e0"
+  },
+  "/assets/frontier/world-zhouhu-chief.webp": {
+    "id": 1314,
+    "key": "world-zhouhu-chief",
+    "group": "painting",
+    "source": "1314",
+    "input": "d5debf12a34a34b971506f6a82bf5529295073187f5653fb1eb702381b494e91",
+    "old": "c238a855290139d5cc5aaadc62efa84a1df8def455d69c3a6e5f92f6ce230e88",
+    "native": 1254,
+    "left": 87,
+    "top": 79,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "91736f179f6c5eededd9dcc4a69b167489a5257639d5205441e4b2603e1857a3"
+  }
+}

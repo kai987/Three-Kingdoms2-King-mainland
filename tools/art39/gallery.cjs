@@ -4,6 +4,7 @@ const {execFileSync}=require('node:child_process')
 const base=require('../../docs/verification/art37/base.json')
 const {pairs}=require('../../docs/verification/art39/report.json')
 const {commit}=require('../../docs/verification/art39/plan.json')
+const latest=require('../../docs/verification/art46/installed.json')
 const changes=require('../../docs/verification/art39/installed.json')
 const dir='build/art31/local/officers39/'
 for(const sub of ['new','old'])fs.mkdirSync(dir+sub,{recursive:true})
@@ -13,7 +14,7 @@ function tile(id,old=false,label=''){
  const src=(old?'old/':'new/')+id+'.webp'
  if(old)assert(change)
  const data=old?execFileSync('git',['show',commit+':game/'+row.path]):fs.readFileSync('game/'+row.path)
- if(change)assert.equal(crypto.createHash('sha256').update(data).digest('hex'),old?change.old:change.sha)
+ if(change)assert.equal(crypto.createHash('sha256').update(data).digest('hex'),old?change.old:(latest['/'+row.path]?.sha??change.sha))
  fs.writeFileSync(dir+src,data)
  const title=name(id)+' · '+(label||(old?'原图':change?'重绘':'保留'))
  return `<figure><button aria-label="查看${title}"><img src="${src}" class="${row.mirror?'flip':''}" alt="${title}"></button><figcaption>${title}</figcaption></figure>`

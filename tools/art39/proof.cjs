@@ -7,7 +7,11 @@ const sheets=require('../../docs/verification/art39/sheets.json')
 const selected=new Set(require('../../docs/verification/art39/selection.json'))
 const repairs=require('../../docs/verification/art44/portraits.json')
 const oils=require('../../docs/verification/art45/installed.json')
-const poses=require('../../docs/verification/art45/audit.json').portraits
+const newRulers=require('../../docs/verification/art46/installed.json')
+assert.equal(Object.keys(newRulers).length,183)
+const allOils={...oils,...newRulers}
+assert.equal(Object.keys(allOils).length,195)
+const poses={...require('../../docs/verification/art45/audit.json').portraits,...require('../../docs/verification/art46/audit.json').portraits}
 assert.equal(Object.keys(oils).length,12)
 const corrected=new Set([1170,1173,1177,1178,1200])
 assert.equal(Object.keys(repairs).length,corrected.size)
@@ -52,8 +56,8 @@ for(const [id,old] of Object.entries(base)){
  seen.add(actual)
  // Follow the previous digest through the ceremonial headdress repair and
  // the complete three-ruler repaint, without revising the earlier reports.
- const oil=oils[p]
- assert.equal(!!oil,+id>=1169&&+id<=1180,p)
+ const oil=allOils[p]
+ assert.equal(!!oils[p],+id>=1169&&+id<=1180,p)
  const digest=oil?.old??actual
  const width=bytes.readUInt16LE(26)&16383
  assert.equal(width,bytes.readUInt16LE(28)&16383,p)
@@ -67,7 +71,8 @@ for(const [id,old] of Object.entries(base)){
   assert(width>=274&&oil.topOfHat/width>=.05&&oil.topOfHat/width<=.10,p)
   assert(Math.abs(pose.yaw)<=25&&pose.pitch>-10&&pose.pitch<=16&&(Math.abs(pose.yaw)>=10||pose.pitch<=0),p)
   assert(pose.passes>=1&&pose.passes<=2,p)
-  if(repairs[p]){
+  assert.equal(oil.side,1080,p)
+  if(old.group.toLowerCase().includes('royal')){
    assert.equal(oil.front.length,12)
    assert.equal(oil.rear.length,12)
    for(const k of [0,1])assert.equal(oil.center[k]*2,oil.frontMid[k]+oil.rearMid[k])
@@ -106,7 +111,7 @@ for(const [id,old] of Object.entries(base)){
 }
 assert.equal(seen.size,1316)
 assert.equal(Object.keys(installed).length,1289)
-for(const [p,row] of Object.entries(oils)){
+for(const [p,row] of Object.entries(allOils)){
  installed[p]={...row,...poses[row.id],old:base[row.id].sha}
 }
 function current(row){
@@ -114,7 +119,7 @@ function current(row){
  if(repairs[row.path]&&!r)return {...row,sha:hash(row.path,row.sha)}
  if(!r)return row
  assert.equal(r.old,row.sha,row.path)
- return {...row,sha:oils[row.path]?.sha??repairs[row.path]?.sha??r.sha,side:r.side,frame:[500,500,1000,row.frame[3]]}
+ return {...row,sha:allOils[row.path]?.sha??repairs[row.path]?.sha??r.sha,side:r.side,frame:[500,500,1000,row.frame[3]]}
 }
 function hash(p,previous){
  const r=installed[p]
@@ -124,6 +129,6 @@ function hash(p,previous){
   return repairs[p].sha
  }
  assert.equal(previous,r.old,p)
- return oils[p]?.sha??repairs[p]?.sha??r.sha
+ return allOils[p]?.sha??repairs[p]?.sha??r.sha
 }
 module.exports={installed,current,hash}

@@ -102,10 +102,9 @@
   // The crop is normalized to the square source, independent of the UI scale.
   // Ruler-only previews can run without the officer framing registry.
   // These complete busts share one native side for all dates and costumes.
-  const fullRulers=new Set(['san14-candidate-0521','san14-candidate-0952','san14-candidate-0553']);
-  const royalLeft={'san14-candidate-0032':159};
+  const fullRulers=new Set(['san14-candidate-0521','san14-candidate-0952','san14-candidate-0553','san14-candidate-0032']);
   function framed(id,art,data=root.PortraitFraming?.[art.imperial?id+'@royal':id]){
-   if(!data&&fullRulers.has(id))data=[500,500,1000,art.imperial&&id!=='san14-candidate-0553'?1:0];
+   if(!data&&root.CourtRulers?.[id])data=[500,500,1000,art.imperial&&(id==='san14-candidate-0521'||id==='san14-candidate-0952')?1:0];
    if(!data)return art;
    // The same center and square span (in thousandths) drive both renderers.
    const [x,y,s,mirror]=data;
@@ -126,16 +125,14 @@
    const side=root.CourtRulers?.[id],court=Number.isInteger(side);
    const width=court?side:root.OfficerPaintings?.[id];
    // The two later island additions already have modern regional paintings.
-   if(id==='world-zhouhu-chief'||id==='world-zhouhu-guard')return {...frontier(id,274),fictional:false};
+   if(id==='world-zhouhu-chief'||id==='world-zhouhu-guard')return {...frontier(id,id==='world-zhouhu-chief'?1080:274),fictional:false};
    if(!Number.isInteger(width))return null;
    const dir=court?'/assets/court/rulers/':'/assets/officers/';
    const ratio=court ? .76 : .69;
    const row={id,kind:'painting',painting:framed(id,{path:dir+id+'.webp',width,height:width,crop:[(1-ratio)/2,.07,ratio]})};
    row.later=later(id,row.painting);
-   if(court&&(fullRulers.has(id)||royalLeft[id])){
-    const width=fullRulers.has(id)?side:1254;
-    const crop=fullRulers.has(id)?[0,0,1]:[royalLeft[id]/1254,0,935/1254];
-    row.royal=framed(id,{path:dir+'imperial/'+id+'.webp',width,height:width,imperial:true,crop});
+   if(court&&fullRulers.has(id)){
+    row.royal=framed(id,{path:dir+'imperial/'+id+'.webp',width,height:width,imperial:true});
     row.laterRoyal=later(id,row.royal);
    }
    const dress=costumes?.[id];
@@ -207,7 +204,7 @@
    const missing=row&&!available?text('肖像載入失敗','肖像を読み込めませんでした'):description(row);
    const alt=available?`${name}${text('的肖像','の肖像')}`:`${name} · ${missing}`;
    // Keep CSP-compatible attributes and the old presets for standalone registries.
-   const preset=asset?.crop&&(asset.center?'s'+asset.center[2]:asset.imperial?'royal-'+royalLeft[id]:Math.round(asset.crop[2]*100));
+   const preset=asset?.crop&&(asset.center?'s'+asset.center[2]:Math.round(asset.crop[2]*100));
    let crop=preset?` data-face-crop="${preset}"`:'';
    if(preset&&asset.center)crop+=` data-face-x="${asset.center[0]}" data-face-y="${asset.center[1]}"`;
    if(asset?.daily)crop+=' data-court-daily';

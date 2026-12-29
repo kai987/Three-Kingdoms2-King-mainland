@@ -54,7 +54,7 @@ async function strands(b,side,log){
  const layers=[],pieces=[];
  let thread='';
  for(const [i,y] of [100,236,372,508,642,769,894,1016,1133,1251,1367,1485].entries()){
-   const bead=sharp(path.join(stock,'ornament.png')).extract({left:224,top:y-33,width:66,height:66}).resize(w,w);
+   const bead=sharp(path.join(stock,'ornament.png')).extract({left:b.coral?735:224,top:y-33,width:66,height:66}).resize(w,w);
    if(side<0)bead.linear([.82,.82,.82,1],[0,0,0,0]);
    pieces.push({input:await bead.png().toBuffer(),left:0,top:Math.round((h-w-4)*i/11)+4});
  }

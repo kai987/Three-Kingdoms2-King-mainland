@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>君主肖像 · 封面与原画对照</title>
+<style>
+*{box-sizing:border-box}body{max-width:1240px;margin:0 auto;padding:clamp(12px,3vw,36px);background:#191713;color:#e7dbc3;font:15px/1.5 system-ui,sans-serif}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;margin:0;color:#ffedc9}h1{font-size:clamp(24px,4vw,42px)}h2{font-size:21px}p{margin:.4em 0;color:#bdb29d}
+header{display:flex;align-items:center;gap:24px}header button{width:34%;flex-shrink:0}a{color:#dfbe88;text-underline-offset:4px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 20px;align-items:center}
+button,input{color:inherit;background:#29251d;border:1px solid #6c6049;font:inherit;padding:6px 11px;border-radius:3px;cursor:pointer}input{min-width:0;flex:1 1 155px;cursor:text}
+button[aria-pressed=true],button:hover{color:#201706;background:#edcf96}button.image{background:none;border:none;padding:0;display:block;cursor:zoom-in}button.image:hover{outline:1px solid #ebcf9a}img{display:block;width:100%;height:auto}main{display:grid;grid-template-columns:1fr 1fr;gap:27px}
+article{border-top:1px solid #695b42;padding-top:12px;min-width:0}article>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}figure{margin:8px 0}figcaption{font-size:13px;color:#c2b39a;margin-top:4px}small{color:#c0ad88;font-weight:400;font-size:14px}
+aside{display:flex;gap:14px;align-items:center}aside button{max-width:55%}aside img{max-height:132px;object-fit:contain;object-position:left}aside a{display:block;font-size:13px;margin-bottom:4px}.flip{transform:scaleX(-1)}
+dialog{max-width:96vw;max-height:98dvh;border:1px solid #95794e;color:inherit;background:#191713;padding:10px}dialog::backdrop{background:#080604ec}dialog nav{margin:8px 0 0;justify-content:center}#big{max-width:min(91vw,1080px);max-height:76dvh;width:auto;margin:auto;object-fit:contain}#count{font-variant-numeric:tabular-nums}
+@media(max-width:760px){main{grid-template-columns:100%}header{display:block}header button{width:100%;margin-bottom:12px}header img{max-height:185px;object-fit:cover;object-position:60% 38%}button{font-size:14px;padding:7px 9px}}
+</style>
+<header><button class="image" onclick="openCover('record-183')"><img src="record-183.webp" alt="诸葛恪围新城"></button>
+<div><h1>君主肖像与封面对照</h1><p>161 位君主 · 195 张分期画像 · 1080 × 1080</p>
+<p>以《诸葛恪围新城》校对光色和笔触。点选人物可切换旧图、新图和封面。大典冕服与日常朝服分别展示。</p></div></header>
+<nav id="filters"></nav><main></main>
+<dialog><img id="big" alt=""><nav><button id="old">旧图</button><button id="new">新图</button><button id="cover">封面局部</button><button id="style">画风基准</button><button id="close">关闭</button></nav></dialog>
+<script>
+const {list,titles}=/*DATA*/;
+const $=x=>document.querySelector(x),d=$('dialog'),big=$('#big');
+let filter='封面对照',row;
+const choices=['封面对照','定稿','冕服','域外','全部'];
+$('#filters').innerHTML=choices.map(k=>'<button>'+k+'</button>').join('')+'<input type="search" aria-label="按姓名查找" placeholder="查找君主"><small id="count"></small>';
+function render(){
+ const q=$('input').value.trim();
+ const items=list.filter(r=>q?r.name.includes(q):filter==='全部'||(filter==='封面对照'?r.covers.length:r.kind===filter));
+ for(const b of document.querySelectorAll('#filters button'))b.setAttribute('aria-pressed',!q&&filter===b.textContent);
+ $('#count').textContent=items.length+' 张';
+ $('main').innerHTML=items.map(({i,name,look,covers,flip})=>{
+  const pair=['old','new'].map(k=>'<figure><button class="image" onclick="openArt('+i+',\''+k+'\')"><img loading="lazy" alt="'+name+look+'" src="'+i+(k==='old'?'-old.webp':i===1199?'.webp?v=2':'.webp')+'" class="'+(flip?'flip':'')+'"></button><figcaption>'+(k==='old'?'原画像':'新版 · 1080 × 1080')+'</figcaption></figure>').join('');
+  const note=i===1275?'官职服饰参考':i===1218?'同场武将造型参考':i===1286?'卑弥呼形象参考':'';
+  const ref=covers.length?'<aside><button class="image" onclick="openArt('+i+',\'cover\')"><img loading="lazy" alt="封面局部" src="'+i+'-cover.png"></button><div><small>'+note+'</small>'+covers.map(k=>'<a href="'+k+'.webp">'+titles[k]+'</a>').join('')+'</div></aside>':'';
+  return '<article><h2>'+name+' <small>'+look+'</small></h2><div>'+pair+'</div>'+ref+'</article>';
+ }).join('');
+}
+function openCover(k){row=null;show('style')}
+function openArt(i,k){row=list.find(r=>r.i===i);show(k)}
+function show(k){
+ $('#cover').hidden=!row?.covers.length;$('#old').hidden=$('#new').hidden=!row;
+ big.className=row?.flip&&['new','old'].includes(k)?'flip':'';
+ big.src=k==='style'?'record-183.webp':row.i+({old:'-old.webp',new:'.webp',cover:'-cover.png'})[k]+(row.i===1199&&k==='new'?'?v=2':'');
+ big.alt=k==='style'?titles['record-183']:row.name+' · '+row.look;
+ for(const b of d.querySelectorAll('button'))b.setAttribute('aria-pressed',b.id===k);
+ if(!d.open)d.showModal();
+}
+for(const b of d.querySelectorAll('button'))b.onclick=()=>b.id==='close'?d.close():show(b.id);
+d.onclick=e=>{if(e.target===d)d.close()};
+for(const b of document.querySelectorAll('#filters button'))b.onclick=()=>{filter=b.textContent;$('input').value='';render()};
+$('input').value=new URLSearchParams(location.search).get('name')||'';
+$('input').oninput=render;render();
+</script></html>
