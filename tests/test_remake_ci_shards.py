@@ -79,8 +79,10 @@ class CampaignCiShardTests(unittest.TestCase):
         files = runner.discover_files()
         required = {ROOT / 'tests/test_remake_http_server.py', ROOT / 'tests/test_remake_web_build.py',
                     ROOT / 'tests/test_remake_portraits.py', ROOT / 'tests/test_remake_portrait_static.py',
-                    ROOT / 'tests/test_remake_retainer_portraits.py'}
+                    ROOT / 'tests/test_remake_retainer_portraits.py', ROOT / 'tests/test_remake_default_scenario.py',
+                    ROOT / 'tests/test_remake_terrain_art.py'}
         self.assertTrue(required.issubset(files))
+        self.assertTrue(required.issubset(ROOT / path for path in runner.FULL_CHECKOUT))
         for promote in (False, True):
             with self.subTest(promote=promote):
                 timings = {backend: runner.load_durations(backend) for backend in runner.BACKENDS}
@@ -107,7 +109,7 @@ class CampaignCiShardTests(unittest.TestCase):
                 self.assertTrue(readers.issubset(full))
                 self.assertCountEqual(runner.module_order(full, timings), full)
         # An unusually small inventory must still leave all six jobs nonempty.
-        small = sorted(readers) + [ROOT / 'tests/test_remake_other.py']
+        small = sorted(readers)[:runner.SHARD_COUNT]
         groups = runner.partition_files(small, durations={})
         self.assertCountEqual([f for group in groups for f in group], small)
 

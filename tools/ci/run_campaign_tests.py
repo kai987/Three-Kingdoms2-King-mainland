@@ -132,11 +132,13 @@ def partition_files(files, shards=SHARD_COUNT, *, durations=None):
                              colocate=(ROOT / name for name in FULL_CHECKOUT))
 
 
-# Build, serve or validate the complete image inventory. Decide from
-# the same partition used at execution so a timing update can move them.
+# The minimal default release also runs the terrain preflight, which reads
+# original map sources and detail tiles. Keep these consumers with the full
+# export, HTTP and portrait checks even when their timing weights change.
 FULL_CHECKOUT = frozenset({'tests/test_remake_web_build.py', 'tests/test_remake_http_server.py',
                            'tests/test_remake_portraits.py', 'tests/test_remake_portrait_static.py',
-                           'tests/test_remake_retainer_portraits.py'})
+                           'tests/test_remake_retainer_portraits.py', 'tests/test_remake_default_scenario.py',
+                           'tests/test_remake_terrain_art.py'})
 
 
 def lean_rule_shards():
