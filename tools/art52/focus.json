@@ -1,0 +1,217 @@
+{
+  "royal-7": {
+    "source": "royal-7f",
+    "top": 116,
+    "rim": [
+      382,
+      821,
+      390,
+      868
+    ],
+    "strands": 12
+  },
+  "royal-11": {
+    "source": "royal-11b",
+    "top": 123,
+    "rim": [
+      413,
+      812,
+      390,
+      843
+    ],
+    "strands": 12
+  },
+  "royal-1170": {
+    "source": "royal-1170c",
+    "top": 111,
+    "rim": [
+      382,
+      859,
+      390,
+      851
+    ],
+    "strands": 12
+  },
+  "record-004": {
+    "region": [
+      1142,
+      89,
+      358
+    ]
+  },
+  "record-062": {
+    "region": [
+      712,
+      99,
+      336
+    ]
+  },
+  "record-068": {
+    "region": [
+      925,
+      0,
+      582
+    ]
+  },
+  "record-106": {
+    "region": [
+      999,
+      163,
+      257
+    ]
+  },
+  "spring-town": {
+    "region": [
+      1263,
+      54,
+      347
+    ]
+  },
+  "record-143": {
+    "region": [
+      1219,
+      0,
+      305
+    ]
+  },
+  "record-020": {
+    "region": [
+      1192,
+      0,
+      369
+    ]
+  },
+  "record-154": {
+    "region": [
+      767,
+      58,
+      344
+    ]
+  },
+  "record-163": {
+    "region": [
+      866,
+      0,
+      327
+    ]
+  },
+  "record-188": {
+    "region": [
+      1137,
+      66,
+      400
+    ]
+  },
+  "ganlu": {
+    "region": [
+      1162,
+      6,
+      510
+    ]
+  },
+  "record-007": {
+    "region": [
+      674,
+      131,
+      287
+    ]
+  },
+  "royal-4": {
+    "source": "royal-4g",
+    "top": 103,
+    "strands": 12
+  },
+  "royal-12": {
+    "source": "royal-12k",
+    "top": 109,
+    "strands": 12
+  },
+  "royal-599": {
+    "source": "royal-599g",
+    "top": 108,
+    "strands": 12
+  },
+  "royal-645": {
+    "source": "royal-645d",
+    "top": 107,
+    "rim": [
+      339,
+      898,
+      365,
+      873
+    ],
+    "strands": 12
+  },
+  "royal-1173": {
+    "source": "royal-1173g",
+    "top": 106,
+    "strands": 12
+  },
+  "royal-1177": {
+    "source": "royal-1177j",
+    "top": 119,
+    "strands": 12
+  },
+  "royal-1178": {
+    "source": "royal-1178g",
+    "top": 105,
+    "strands": 12
+  },
+  "royal-1200": {
+    "source": "royal-1200h",
+    "top": 107,
+    "strands": 12
+  },
+  "royal-1243": {
+    "source": "royal-1243h",
+    "top": 97,
+    "strands": 12
+  },
+  "royal-1247": {
+    "source": "royal-1247d",
+    "top": 107,
+    "rim": [
+      328,
+      906,
+      366,
+      878
+    ],
+    "strands": 12
+  },
+  "royal-1250": {
+    "source": "royal-1250g",
+    "top": 98,
+    "strands": 12
+  },
+  "royal-1254": {
+    "source": "royal-1254g",
+    "top": 108,
+    "strands": 12
+  },
+  "royal-1258": {
+    "source": "royal-1258d",
+    "top": 107,
+    "rim": [
+      330,
+      912,
+      364,
+      877
+    ],
+    "strands": 12
+  },
+  "royal-1261": {
+    "source": "royal-1261g",
+    "top": 102,
+    "strands": 12
+  },
+  "royal-1264": {
+    "source": "royal-1264j",
+    "top": 106,
+    "strands": 12
+  },
+  "royal-1266": {
+    "source": "royal-1266g",
+    "top": 104,
+    "strands": 12
+  }
+}

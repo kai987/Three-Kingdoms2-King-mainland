@@ -1,0 +1,116 @@
+{
+  "royal-7": {
+    "yaw": -4.566,
+    "pitch": -5.448,
+    "similarity": 0.8934,
+    "pose_ok": true
+  },
+  "royal-1170": {
+    "yaw": -3.371,
+    "pitch": -3.798,
+    "similarity": 0.9291,
+    "pose_ok": true
+  },
+  "royal-11": {
+    "yaw": 6.489,
+    "pitch": -5.27,
+    "similarity": 0.9252,
+    "pose_ok": true
+  },
+  "royal-645": {
+    "yaw": -2.798,
+    "pitch": -4.985,
+    "similarity": 0.9226,
+    "pose_ok": true
+  },
+  "royal-1247": {
+    "yaw": -5.95,
+    "pitch": -4.073,
+    "similarity": 0.8729,
+    "pose_ok": true
+  },
+  "royal-1258": {
+    "yaw": -3.448,
+    "pitch": -8.839,
+    "similarity": 0.9159,
+    "pose_ok": true
+  },
+  "royal-1200": {
+    "yaw": 21.53,
+    "pitch": 9.874,
+    "similarity": 0.9007,
+    "pose_ok": true
+  },
+  "royal-1173": {
+    "yaw": -24.304,
+    "pitch": 7.352,
+    "similarity": 0.9065,
+    "pose_ok": true
+  },
+  "royal-1177": {
+    "yaw": 20.172,
+    "pitch": 3.869,
+    "similarity": 0.8903,
+    "pose_ok": true
+  },
+  "royal-1178": {
+    "yaw": 21.144,
+    "pitch": 3.278,
+    "similarity": 0.9171,
+    "pose_ok": true
+  },
+  "royal-4": {
+    "yaw": 18.527,
+    "pitch": 13.485,
+    "similarity": 0.9197,
+    "pose_ok": true
+  },
+  "royal-12": {
+    "yaw": 14.263,
+    "pitch": 0.142,
+    "similarity": 0.8657,
+    "pose_ok": true
+  },
+  "royal-1243": {
+    "yaw": -19.0,
+    "pitch": 0.015,
+    "similarity": 0.909,
+    "pose_ok": true
+  },
+  "royal-599": {
+    "yaw": -17.082,
+    "pitch": 2.759,
+    "similarity": 0.9098,
+    "pose_ok": true
+  },
+  "royal-1250": {
+    "yaw": -16.769,
+    "pitch": -2.602,
+    "similarity": 0.9169,
+    "pose_ok": true
+  },
+  "royal-1254": {
+    "yaw": -20.586,
+    "pitch": 3.082,
+    "similarity": 0.8569,
+    "pose_ok": true
+  },
+  "royal-1261": {
+    "yaw": 20.28,
+    "pitch": 8.724,
+    "similarity": 0.9021,
+    "pose_ok": true
+  },
+  "royal-1264": {
+    "yaw": -22.426,
+    "pitch": 3.018,
+    "similarity": 0.8462,
+    "pose_ok": true
+  },
+  "royal-1266": {
+    "yaw": 16.896,
+    "pitch": 0.059,
+    "similarity": 0.8821,
+    "pose_ok": true
+  }
+}
