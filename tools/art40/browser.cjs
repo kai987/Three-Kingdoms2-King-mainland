@@ -6,7 +6,9 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const rows=require('./scope.json');
 const {sceneAsset,sceneForEvent}=require('../../game/events.js');
-const out='docs/verification/art40/';
+const current=process.argv.includes('--art47');
+const version=current?'art47':'art40';
+const out='docs/verification/'+version+'/';
 const {boards,rim}=require('./regalia.cjs');
 // Always include all four moving corners, even when the new mount raises a board.
 function checkBoard(id,[left,top,right,bottom]){
@@ -18,7 +20,7 @@ function checkBoard(id,[left,top,right,bottom]){
     assert(px>=left+2&&px<=right-2&&py>=top+2&&py<=bottom-2,id+' board cropped');
   }
 }
-const build='build/art40/site/';
+const build='build/'+version+'/site/';
 const testGallery=async(page,url)=>{
   await page.goto(url);
   assert.equal(await page.locator('main article').count(),110);
@@ -70,12 +72,7 @@ const testGallery=async(page,url)=>{
   await page.keyboard.press('Escape');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 };
-async function run(){
-  const browser=await chromium.launch();
-  try{
-    const page=await browser.newPage({reducedMotion:'reduce'});
-    const errors=[];
-    page.on('pageerror',e=>errors.push(String(e)));
+async function checkOriginalGallery(page){
     const file=pathToFileURL('build/art31/local/covers40/index.html').href;
     await testGallery(page,file);
     const width=390;
@@ -105,15 +102,27 @@ async function run(){
       }
     },rows.filter(r=>r.hero||(r.revision&&!r.attireOnly)));
     console.log(sizes.length+21,'gallery images decoded');
+}
+async function run(){
+  const browser=await chromium.launch();
+  try{
+    const page=await browser.newPage({reducedMotion:'reduce'});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(String(e)));
+    if(!current)await checkOriginalGallery(page);
     const paths=rows.flatMap(r=>[r.target,r.large,r.fallback].filter(Boolean)).concat('game/assets/court/red-cliffs.webp');
     for(const path of paths){
       const dest=build+path.slice(5);
       assert(fs.readFileSync(path).equals(fs.readFileSync(dest)),dest);
     }
     console.log(paths.length,'Web build files byte-identical');
-    const html='build/art40/frames.html';
+    const html='build/'+version+'/frames.html';
     // Visible features in standard-image coordinates.
     const events=[
+      ...(current?[
+        ['arc_regent','record-155',[871,60,1425,549]],
+        ['arc_jdidao','record-179',[645,96,1498,846]]
+      ]:[]),
       ['arc_zhoumu','record-004',[680,160,1424,438]],
       ['arc_wei','record-062',[768,144,987,316]],
       ['arc_ganlu','ganlu',[550,120,1618,645]],
@@ -166,7 +175,8 @@ async function run(){
         checkBoard(id,frame);
         report.push([scene,width,height,...frame].join(','));
         assert(l<=box[0] && t<=box[1] && r>=box[2] && b>=box[3],scene+' '+width+' '+frame);
-        if(width===390||width===1440)await page.locator('.event-panorama').screenshot({path:out+suffix.replace(/^arc_/,'')+'-'+width+'.jpg',quality:93});
+        if((width===390||width===1440)&&(!current||['arc_regent','arc_jdidao','arc_wu'].includes(suffix)))
+          await page.locator('.event-panorama').screenshot({path:out+suffix.replace(/^arc_/,'')+'-'+width+'.jpg',quality:93});
       }
       await page.locator('.event-facts').evaluate(p=>{
         p.classList.add('dialogue-exchange');
@@ -189,6 +199,7 @@ async function run(){
     fs.writeFileSync(out+'frames.csv','scene,width,height,left,top,right,visible_bottom\n'+report.join('\n')+'\n');
     const slides=[];
     for(const [id,box] of [
+      ...(current?[['191-10',[517,72,1607,740]]]:[]),
       ['record-007',[769,179,859,268]],['record-134',[376,114,1635,570]],['record-068',[1032,38,1390,313]],
       ['record-106',[1056,227,1172,336]],['record-143',[1290,40,1444,211]],
       ['spring-town',[1385,111,1555,267]],

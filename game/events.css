@@ -237,6 +237,8 @@ dialog .command-dialogue{margin:16px 0}
  & .event-scene[data-event-scene=historical-arc-ganlu]{object-position:95% 10%}
  & .event-scene[data-event-scene=historical-arc-han]{object-position:58% 12%}
  & .event-scene[data-event-scene=historical-arc-wu]{object-position:62% 10%}
+ & .event-scene[data-event-scene=historical-arc-regent]{object-position:76% 12%}
+ & .event-scene[data-event-scene=historical-arc-jdidao]{object-position:75% 44%}
  & .event-scene[data-event-scene=historical-arc-jin]{object-position:83% 16%}
  & .event-scene[data-event-scene=historical-arc-lubu]{object-position:65% 60%}
  & .event-scene[data-event-scene=historical-arc-jlongxi]{object-position:60% top}
@@ -251,10 +253,14 @@ dialog .command-dialogue{margin:16px 0}
    [data-event-kind=historical_arc_zhoumu],[data-event-kind=historical_arc_wei],[data-event-kind=historical_arc_ganlu],
    [data-event-kind=historical_arc_lubu],[data-event-kind=historical_gaopingling],
    [data-event-kind=historical_arc_jlongxi],[data-event-kind=historical_tongguan],
+   [data-event-kind=historical_arc_regent],[data-event-kind=historical_arc_jdidao],
    [data-event-kind=historical_longzhong],[data-event-kind=historical_arc_longzhong],
    [data-event-kind=historical_arc_baidi],[data-event-kind=historical_memorial],[data-event-kind=historical_nanzhong],
    [data-event-kind=historical_arc_wu],[data-event-kind=historical_arc_jin]):not([data-scene-mode]){
  & .event-panorama{position:static;flex:1;mask-image:none;container:event-frame / size}
+ @container event-frame (aspect-ratio > 39/20){
+  & .event-scene[data-event-scene=historical-arc-jdidao]{object-fit:contain;object-position:center}
+ }
  /* Long exchanges can leave a shallow strip for the painting. */
  @container event-frame (aspect-ratio > 12/5){
   & .event-scene[data-event-scene]{object-fit:contain;object-position:center}

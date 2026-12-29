@@ -33,7 +33,7 @@ async function curtain(dir,side){
  if(!front)layers.push({input:svg('M376 91 L340 113 L345 179 Q370 186 382 226 H290V77H376Z'),blend:'dest-out'});
  return sharp({create:{width:1140,height:1060,channels:4,background:'#0000'}}).composite(layers).png().toBuffer();
 }
-async function render(plate,before){
+async function render(plate,before,strings=curtain){
  const uhd=original(true),standard=original(false);
  assert.deepEqual([hash(standard),hash(uhd)],before);
  const meta=JSON.parse(fs.readFileSync(plate.replace(/\.png$/,'.json'),'utf8'));
@@ -43,7 +43,7 @@ async function render(plate,before){
  const mask=await sharp(svg('M212 119 L299 78 L386 72 L430 255 L384 248 L359 222 L322 235 L312 251 L277 254 L274 277 L210 279Z')).blur(3.9).png().toBuffer();
  const dir=path.dirname(plate);
  const clean=await sharp(plate).resize(1140,1060,{fit:'fill'}).png().toBuffer();
- const layer=await sharp(clean).composite([{input:await curtain(dir,'rear')},{input:await curtain(dir,'front')},{input:mask,blend:'dest-in'}]).png().toBuffer();
+ const layer=await sharp(clean).composite([{input:await strings(dir,'rear')},{input:await strings(dir,'front')},{input:mask,blend:'dest-in'}]).png().toBuffer();
  const overlay=await sharp(layer).resize(570,530).blur(.66).png().toBuffer();
  const small=await sharp(overlay).resize(248,231,{fit:'fill'}).png().toBuffer();
  async function apply(file,input,left,top,eyeLine){

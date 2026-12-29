@@ -45,6 +45,43 @@ for(const row of crowns){
  assert.equal(material,['record-068','record-188','ganlu'].includes(id)?'coral':'jade',id);
 }
 assert.equal(remaining.size,0);
+// The previous 110-image manifest remains immutable. Only the two new
+// paintings, Liu Shan's cap and the twelve crown studies supersede it.
+const revisions=require('../docs/verification/art47/files.json');
+assert.deepEqual(new Set(Object.keys(revisions)), new Set([
+ '191-10','record-179','record-155',...crowns.map(row=>row.split(',')[0])
+]));
+for(const [id,{previous,files,source}] of Object.entries(revisions)){
+ const old=repaint.get(id);
+ assert.deepEqual(previous,[old.standard,old.uhd],id);
+ assert.notEqual(old.source,source);
+ assert(files.every((f,i)=>/^[0-9a-f]{64}$/.test(f)&&f!==previous[i]));
+ repaint.set(id,{source,standard:files[0],uhd:files[1],fallback:old.fallback==='-'?'-':files[0]});
+}
+const threads=fs.readFileSync(path.join(root,'docs/verification/art47/threads.csv'),'utf8')
+ .trim().split('\n').slice(1).map(row=>row.split(','));
+assert.equal(threads.length,264);
+for(const row of crowns){
+ const id=row.split(',')[0];
+ if(id==='ganlu')continue; // Controlled by the two original splines below.
+ const lengths=[];
+ for(const side of ['front','rear']){
+  const list=threads.filter(t=>t[0]===id&&t[1]===side);
+  assert.equal(list.length,12);
+  assert(new Set(list.map(t=>t[8])).size>=10);
+  assert(new Set(list.map(t=>t[9])).size>=8);
+  let last=0;
+  for(const [i,t] of list.entries()){
+   const [n,x,y,tx,ty,length,angle,gain]=t.slice(2).map(Number);
+   assert(n===i+1&&tx>last&&ty>y&&Math.abs(angle)<12&&gain>0&&gain<1.2,id);
+   assert(Math.abs(Math.hypot(tx-x,ty-y)-length)<.002);
+   assert.equal(length,+list[0][7]);
+   last=tx;
+  }
+  lengths.push(+list[0][7]);
+ }
+ assert.equal(lengths[1],lengths[0]*(id==='record-163'?1:.75),id);
+}
 // Ganlu has two opposed sweeps, not the static vertical court curtains.
 // The rear three attachment points are hidden by the emperor's hair.
 const strands=fs.readFileSync(path.join(root,'docs/verification/art40/ganlu.csv'),'utf8')
@@ -123,4 +160,4 @@ for(const [file,stamps] of baseline){
  const target=path.join(root,'game/assets/loading',file);
  assert.deepEqual([hash(target),hash(path.join(path.dirname(target),'4k',path.basename(file)))],stamps,file);
 }
-console.log('110 updated paintings including the bowed Shaodi and Ganlu swinging strands, 99 preserved pairs, 54 prior repaints, scene links and Cao Rui verified');
+console.log('110 paintings including 15 revisions, 99 preserved pairs, 264 hanging strands, Ganlu sweeps, scene links and Cao Rui verified');

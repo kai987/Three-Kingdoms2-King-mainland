@@ -13,6 +13,9 @@ const ganlu = require('./ganlu.cjs');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const root = 'game/assets/loading/';
 const proof = 'docs/verification/art40/';
+// Later paintings supersede individual outputs. Check the archived encodes
+// against their original digests, and the game against the latest digests.
+const revisions = require('../../docs/verification/art47/files.json');
 const source = process.env.ART40_INPUT || 'build/art40/input';
 const installing = process.argv.includes('--install');
 const sourceCheck = installing || process.argv.includes('--source');
@@ -119,14 +122,19 @@ async function pack() {
     // Unchanged releases can be reused on incremental installs only. --source
     // independently re-encodes every selected raw and checks all output bytes.
     const prior = previous.get(r.id);
+    const revision = revisions[r.id];
+    if(revision)assert.deepEqual(prior.slice(4,6),revision.previous,r.id);
     const reuse = installing && prior?.[3]===info[3] &&
       images.every(([file],index)=>fs.existsSync(file) && fileHash(file)===prior[index===1?5:4]);
     for (const [file,w,h] of images) {
+      const slot=w===3840?1:0;
       if (sourceCheck && (pair || !reuse)) {
         const temp=file+'.art40';
         const encoded=pair ? (w===3840 ? pair.uhd : pair.standard) : await sharp(input).resize(w,h,{fit:'cover',position:'centre'})
           .webp({quality:94,effort:3,smartSubsample:true}).toBuffer();
-        if(installing){
+        if(revision){
+          assert.equal(digest(encoded),revision.previous[slot],file);
+        }else if(installing){
           fs.writeFileSync(temp,encoded);
           fs.renameSync(temp,file);
         }else assert.equal(digest(encoded),fileHash(file),file);
@@ -134,7 +142,9 @@ async function pack() {
       }
       const decoded=await sharp(file).removeAlpha().raw().toBuffer({resolveWithObject:true});
       assert.deepEqual([decoded.info.width,decoded.info.height],[w,h],file);
-      const hash=fileHash(file);
+      const live=fileHash(file);
+      if(revision)assert.equal(live,revision.files[slot],file);
+      const hash=revision?revision.previous[slot]:live;
       if(info.length<7) info.push(hash);
       else assert.equal(info[4],hash,file);
     }

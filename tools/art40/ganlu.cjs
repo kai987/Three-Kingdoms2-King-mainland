@@ -69,13 +69,14 @@ async function curtain(detail){
   }
   return sharp(svg(`<defs><clipPath id="disc"><circle r="1"/></clipPath>${beads.join('')}</defs>${layers.join('')}`,2)).resize(1000,840).blur(.84).png().toBuffer();
 }
-async function paint(plate,detail){
+async function paint(plate,detail,finish){
   // Follow the two curtains separately. The actor's hair, face, gold plaque,
   // canopy fringe and the guard must remain outside the painted area.
   const shape='M330 230 L550 236 L731 486 L786 501 L853 501 L874 537 L771 627 L627 647 L599 593 L596 545 L591 513 L583 492 L596 453 L548 398 L539 379 L535 360 L471 352 L451 384 L359 393 L316 460 L147 452 L145 365 L317 299 Z';
   const mask=await sharp(svg('<path fill="white" d="'+shape+'"/>')).blur(3).png().toBuffer();
   const clean=await sharp(plate).resize(1000,840,{fit:'fill'}).removeAlpha().blur(.84).png().toBuffer();
-  return sharp(clean).composite([{input:await curtain(detail)},{input:mask,blend:'dest-in'}]).png().toBuffer();
+  const beads=await curtain(detail);
+  return sharp(clean).composite([{input:finish?await finish(beads):beads},{input:mask,blend:'dest-in'}]).png().toBuffer();
 }
 // The lossless outputs keep the original decoded pixels everywhere else,
 // including both eyes, the expression and the point of impact.
@@ -97,7 +98,7 @@ async function validate(before,after,large) {
   assert(count>0 && count<.016*a.length/3,'Ganlu edit area');
   console.log('Ganlu',w,'changed pixels',count,'of',a.length/3);
 }
-async function render(plate,before){
+async function render(plate,before,finish){
   const uhd=original(true),standard=original(false);
   assert.deepEqual([hash(standard),hash(uhd)],before);
   const input=JSON.parse(fs.readFileSync(plate.replace(/\.png$/,'.json'),'utf8'));
@@ -105,7 +106,7 @@ async function render(plate,before){
   const reference=await sharp('game/assets/loading/history/record-183.webp').resize(540).png().toBuffer();
   const detail=await sharp(uhd).extract(crop).png().toBuffer();
   assert.deepEqual(input.referenceHashes,[hash(detail),hash(reference)]);
-  const overlay=await paint(plate,detail);
+  const overlay=await paint(plate,detail,finish);
   const small=await sharp(overlay).resize(435,366,{fit:'fill'}).png().toBuffer();
   const encode=(file,input,left,top)=>sharp(file).composite([{input,left,top}]).removeAlpha()
     .webp({lossless:true,effort:3}).toBuffer();
