@@ -78,8 +78,11 @@ class CampaignCiShardTests(unittest.TestCase):
     def test_checkout_inputs_follow_web_and_http_tests_when_weights_change(self):
         files = runner.discover_files()
         required = {ROOT / 'tests/test_remake_http_server.py', ROOT / 'tests/test_remake_web_build.py',
-                    ROOT / 'tests/test_remake_portraits.py', ROOT / 'tests/test_remake_portrait_static.py'}
+                    ROOT / 'tests/test_remake_portraits.py', ROOT / 'tests/test_remake_portrait_static.py',
+                    ROOT / 'tests/test_remake_retainer_portraits.py', ROOT / 'tests/test_remake_default_scenario.py',
+                    ROOT / 'tests/test_remake_terrain_art.py'}
         self.assertTrue(required.issubset(files))
+        self.assertTrue(required.issubset(ROOT / path for path in runner.FULL_CHECKOUT))
         for promote in (False, True):
             with self.subTest(promote=promote):
                 timings = {backend: runner.load_durations(backend) for backend in runner.BACKENDS}
@@ -96,6 +99,32 @@ class CampaignCiShardTests(unittest.TestCase):
                             expected.append(f'{backend}-{index}')
                 self.assertCountEqual(lean, expected)
 
+    def test_asset_readers_share_one_checkout_without_losing_worker_units(self):
+        files = runner.discover_files()
+        readers = {ROOT / path for path in runner.FULL_CHECKOUT}
+        for backend in runner.BACKENDS:
+            for timings in (runner.load_durations(backend), {}):
+                groups = runner.partition_files(reversed(files), durations=timings)
+                full, = [group for group in groups if readers.intersection(group)]
+                self.assertTrue(readers.issubset(full))
+                self.assertCountEqual(runner.module_order(full, timings), full)
+        # An unusually small inventory must still leave all six jobs nonempty.
+        small = sorted(readers)[:runner.SHARD_COUNT]
+        groups = runner.partition_files(small, durations={})
+        self.assertCountEqual([f for group in groups for f in group], small)
+
+    def test_export_checkout_retains_published_inputs_and_full_source_audit(self):
+        workflow = (ROOT / '.github/workflows/web-checks.yml').read_text()
+        web = workflow.split('  web-build:\n', 1)[1].split('  wasm-parity:\n', 1)[0]
+        supply = workflow.split('  resupply-ui:\n', 1)[1].split('  gate:\n', 1)[0]
+        for job in (web, supply):
+            patterns = job.split('sparse-checkout: |', 1)[1].split('      - uses:', 1)[0].split()
+            self.assertIn('/game/', patterns)
+            self.assertEqual([path for path in patterns if path.startswith('!')], ['!/game/assets/portraits/white/'])
+        source = workflow.split('  source-and-browser:\n', 1)[1].split('  scoped-tests:\n', 1)[0]
+        self.assertNotIn('sparse-checkout', source)
+        self.assertIn('python game/build_portrait_manifest.py --check', source)
+
     def test_rule_checkout_patterns_only_exclude_bulk_media(self):
         workflow = (ROOT / '.github/workflows/web-checks.yml').read_text()
         rules = workflow.split('  campaign-rules:\n', 1)[1].split('  campaign-soak-replay:\n', 1)[0]
@@ -107,6 +136,8 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertIn('!/game/assets/portraits/white/', patterns)
         for item in patterns[1:]:
             self.assertRegex(item, r'^!/(?:game/assets/(?:map-426|loading/history|portraits/white)/|'
+                                   r'game/assets/(?:map-detail|event-scenes)/\*\.webp|'
+                                   r'art/(?:portraits|map-\*)/\*\*/\*\.png|'
                                    r'docs/verification/\*\*/\*\.(?:png|jpg|webp|gpkg))$')
 
     def test_partition_contract_rejects_changed_count_duplicates_and_empty_shards(self):
