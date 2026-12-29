@@ -199,26 +199,46 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(ui.modal.innerHTML.includes(key==='guangyang'?(locale==='ja'?'広陽':'廣陽'):key==='zhoumu'?'州牧':'涿'));
   ui.events.dispose();
  }
- const {proposals}=require('../game/events.js');
- assert.equal(Object.keys(proposals).length,16);
+ const {proposals,WORK_SCENES}=require('../game/events.js');
+ assert.equal(Object.keys(proposals).length,28);
  for(const [kind,{works:w,title}] of Object.entries(proposals)){
   const event=row(1,kind,{person_ids:[],city_ids:['home'],factions:[],audience:'world',details:{}});
   assert(validEvent(event),kind);
-  assert.equal(sceneForEvent(event),undefined);
+  const scene='works-'+kind.slice('historical_works_'.length);
+  assert.equal(sceneForEvent(event),scene);
   for(const locale of ['zh-Hant','ja']){
    const ui=fixture([event],{dialogue:require('../game/dialogue.js')});
    ui.i18n.locale=locale;
    ui.events.observe(view([event]),{newGame:true});ui.drain();
    for(const term of [title[Number(locale==='ja')],w.crew.toLocaleString(),w.gold.toLocaleString(),w.grain.toLocaleString(),
-                      'data-estimate="'+kind+'"','data-dialogue-exchange','https://zh.wikisource.org/']){
+                      'data-estimate="'+kind+'"','data-dialogue-exchange',proposals[kind].sources[0][1]]){
     assert(ui.modal.innerHTML.includes(term),kind+' '+term);
    }
-   assert(!ui.modal.innerHTML.includes('data-scene-open'));
+   assertScene(ui.modal.innerHTML,scene);
+   assert(ui.modal.innerHTML.includes('data-scene-open'));
    ui.events.dispose();
   }
  }
- const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(proposals,k)&&!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
+ const sceneIds=Object.keys(KINDS).filter(k=>k!=='work_completed'&&!Object.hasOwn(proposals,k)&&!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
  assert.equal(sceneIds.length,198);
+ assert.equal(Object.keys(WORK_SCENES).length,40);
+ for(const [project,{city,title,gain}] of Object.entries(WORK_SCENES)){
+  const event=row(1,'work_completed',{person_ids:[],city_ids:[city],factions:['shu'],audience:'world',details:{project,gain}});
+  assert(validEvent(event),project);
+  assert(!validEvent({...event,city_ids:['unknown']}));
+  assert(!validEvent({...event,details:{project,gain:gain+1}}));
+  sceneIds.push(sceneForEvent(event));
+  for(const locale of ['zh-Hant','ja']){
+   const ui=fixture([event],{dialogue:require('../game/dialogue.js')});
+   ui.i18n.locale=locale;
+   ui.events.observe(view([event]),{newGame:true});ui.drain();
+   assertScene(ui.modal.innerHTML,'works-'+project);
+   if(project==='dujiang')for(const rate of ['+8%','−25%','−30%'])assert(ui.modal.innerHTML.includes(rate));
+   assert(!ui.modal.innerHTML.includes('undefined'));
+   assert(ui.modal.innerHTML.includes(title[Number(locale==='ja')]));
+   ui.events.dispose();
+  }
+ }
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
  for(const [kind,w] of workEntries){
@@ -266,7 +286,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,212,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,252,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');

@@ -127,6 +127,7 @@ def production_basis(game, state, city_id, row, town=None, *, farming=None):
     construction = None
     if state.extension.get('strategy_council', {}).get('public_works'):
         from . import public_works
+        construction = public_works.crop_bonus(state, city_id) or None
         task = public_works.active(state, city_id)
         if task:
             construction = (task, public_works.records(state)[task]['left'], public_works.workers(state, city_id))

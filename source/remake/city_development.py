@@ -432,6 +432,10 @@ def adjust_income(game, state, city_id, income, *, opening=None, town=None, date
             numerator = _legacy_factor(row, field, baseline['land'])
             denominator = _legacy_factor(baseline, field, baseline['land'], min_steps=1)
             result[resource] = result[resource] * numerator // denominator
+        if resource == 'grain' and state:
+            # Legacy saves without a separate pasture/crop output.
+            from . import public_works
+            result['grain'] = result['grain'] * (100 + public_works.crop_bonus(state, city_id)) // 100
     if 'reserves' in result:
         result['reserves'] = result['reserves'] * row['population'] // baseline['population']
     return result

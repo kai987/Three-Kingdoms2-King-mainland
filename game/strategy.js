@@ -700,14 +700,20 @@
  const workStatus={future:['未到期','未到来'],ready:['可議修','計画可能'],active:['施工中','工事中'],complete:['已竣工','完成']};
  function workEffect(r,t){
   const n=r.gain;
-  if(r.effect==='land')return t('耕地整備','耕地整備')+' +'+n;
-  if(r.effect==='fort')return t('守軍初始士氣','守備側の初期士気')+' +'+n+t('，攻城戰城門耐久 +2','、攻城戦の城門耐久 +2');
+  if(r.effect==='land'){
+   const {crop,flood,drought}=r.water||{};
+   return [n?t('耕地整備','耕地整備')+' +'+n:t('整備已達上限','整備上限に到達'),crop&&t('耕地單產','耕地単収')+' +'+crop+'%',
+    flood&&t('水災風險','洪水リスク')+' −'+flood+'%',drought&&t('旱災風險','干ばつリスク')+' −'+drought+'%',
+    ['chishan','lianhu'].includes(r.key)&&t('實載時破崗瀆運力 +5 個百分點','実載制では破岡瀆の輸送力 +5ポイント')].filter(Boolean).join(' · ');
+  }
+  if(r.effect==='river')return t('實載時江州經涪陵至永安兩向河運力','実載制では江州・涪陵・永安間の往復の河川輸送力')+' +'+n+t(' 個百分點','ポイント');
+  if(r.effect==='fort')return t('守軍初始士氣','守備側の初期士気')+' +'+n+t('，城門耐久 +2（同城不疊加）','、城門耐久 +2（同一都市で重複なし）');
   if(r.effect==='road'){
-   const dest={baoxie:['扶風','扶風'],ziwu:['京兆','京兆'],tangluo:['扶風、京兆','扶風・京兆']}[r.key];
+   const dest={repair:['扶風','扶風'],jinniu:['葭萌、梓潼','葭萌・梓潼'],chencangroad:['武都','武都'],baoxie:['扶風','扶風'],ziwu:['京兆','京兆'],tangluo:['扶風、京兆','扶風・京兆']}[r.key];
    return t('漢中出擊至','漢中からの出撃先 ')+t(...dest)+t('士氣','・士気')+' +'+Math.floor(n/2)+
     t('，啟用實載時兩向山路運力','、実載制では往復の山道輸送力')+' +'+n+t(' 個百分點','ポイント');
   }
-  return t('統治度','統治')+' +'+n+(r.effect==='store'?t('，啟用官倉時倉容 +5%','、官倉制では容量 +5%'):'');
+  return t('統治度','統治')+' +'+n+(r.effect==='store'?t('，啟用官倉時倉容','、官倉制では容量')+' +'+r.storage+'%':'');
  }
  panels.construction={
   title:['工程','工事'],
@@ -719,10 +725,15 @@
    function entry(r){
     const here=r.city===id, open=here&&r.phase==='ready'&&!r.blocks?.length;
     const live=r.phase==='active', finished=r.phase==='complete';
-    const use=r.used||{}, m=r.materials;
+    const use=r.used||{}, m={...r.materials};
+    m.timber-=r.reused||0;
+    const path='assets/event-scenes/works-'+r.key+'.webp';
+    const salvage=r.key!=='taichu'?'':'<p>'+(r.reused?
+     t('武昌舊材抵用 10 批，已扣除。','武昌の旧材10組を差し引き済み。'):
+     t('同領武昌、蘄春、廬江、丹陽且沿途通航時，可抵木材 10 批。','着工時、武昌・蘄春・廬江・丹陽を領有し江路が通じていれば旧材10組を使用。'))+'</p>';
     const batches=[['timber','木材','木材'],['iron','鐵','鉄'],['tools','工具','工具']].map(([g,a,b])=>
      t(a,b)+' '+m[g]+(r.used?' ('+(use[g]||0)+' / '+(m[g]-(use[g]||0))+')':'')).join('　');
-    const label=t(...workStatus[r.phase]);
+    const label=(r.optional?t('推演 · ','想定・'):'')+t(...workStatus[r.phase]);
     const time=r.hands?Math.ceil(r.left/r.hands):0;
     const timing=r.hands===undefined||finished?'':'<p>'+t('本旬可用','今旬の動員')+' '+num(r.hands)+' '+t('人','人')+
      (time?t(' · 依現有人力尚需 ','・現状で残り ')+time+unit:t(' · 等候復工','・再開待ち'))+'</p>';
@@ -730,9 +741,10 @@
      finished?'<p>'+t('第','第')+r.finish+t('旬竣工','旬完成')+'</p>':'';
     return '<details class="work-entry" data-project="'+r.key+'" '+(here&&(live||open||r.phase==='ready'&&local.length===1)?'open':'')+'><summary>'+
      (here?'':escape(city(r.city))+' · ')+escape(t(...r.title))+' · '+label+' · '+r.date.join('/')+'</summary>'+
+     '<img width="2172" height="724" style="width:100%;height:auto" loading="lazy" alt="'+escape(t(...r.title))+'" src="'+escape(globalThis.GamePaths?.asset(path)||path)+'">'+
      '<p>'+escape(t(...r.account))+'</p><small>'+escape(r.source)+'</small>'+
      '<p>'+t('滿員','定員')+' '+num(r.crew)+t(' 人',' 人')+' · '+r.turns+unit+' · '+t('工費','工費')+' '+num(r.fee)+' 金</p>'+
-     '<p>'+batches+'</p>'+(r.used?'<small>'+t('每項為所需批數（庫存 / 補購）','必要数（在庫 / 調達）')+'</small>':'')+
+     salvage+'<p>'+batches+'</p>'+(r.used?'<small>'+t('每項為所需批數（庫存 / 補購）','必要数（在庫 / 調達）')+'</small>':'')+
      '<p><strong>'+(finished||live?t('已付','支払済'):r.used?t('開工合計','着工費計'):t('全額採辦估算','全量調達の試算'))+
      '　'+num(r.gold)+' 金 · '+num(r.grain)+' '+t('糧','糧')+'</strong></p>'+timing+progress+
      '<p>'+t('竣工','完成')+' · '+workEffect(r,t)+'</p>'+
@@ -1638,7 +1650,7 @@
   return familyChoices.get(view);
  }
  function workQuote(view,key){return workBooks.get(view)?.find(row=>row.key===key);}
- const api={fronts,open,panels,workQuote,goods,items,laborText,familyCandidate,familyChange,bondConfirm,readFamily};
+ const api={fronts,open,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,familyChange,bondConfirm,readFamily};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

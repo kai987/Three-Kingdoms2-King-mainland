@@ -71,6 +71,7 @@ DETAILS = {
     'city_renamed': {'from_name', 'to_name'},
     'city_captured': {'previous_owner'},
     'officer_unrest': {'outcome', 'loyalty', 'troops'},
+    'work_completed': {'project', 'gain'},
     'court_decision': {'op', 'bond'},
     'city_harvest': {'bonuses'},
     'faction_founded': {'founding_id','reason','reserves'},
@@ -740,6 +741,15 @@ def validate(campaign, state):
             event_details = {key: value for key, value in event_details.items() if key != 'grain_receipt'}
         if not value_ok(event_details):
             raise ValueError('Campaign event JSON value')
+        if row['kind'] == 'work_completed':
+            from . import public_works
+            project = event_details.get('project')
+            job = public_works.records(state).get(project) if isinstance(project, str) else None
+            if (not job or project not in public_works.PLANS or job.get('finish') != row['turn']
+                    or row['audience'] != 'world' or len(row['factions']) != 1 or row['person_ids']
+                    or row['city_ids'] != [public_works.PLANS[project].city]
+                    or type(event_details.get('gain')) is not int or event_details['gain'] != job.get('gain')):
+                raise ValueError('Public work completion')
         if row['kind'] in ('court_decision', 'officer_unrest'):
             if ('civic_affairs' not in state.extension or row['audience'] != 'world'
                     or set(event_details) != DETAILS[row['kind']]):

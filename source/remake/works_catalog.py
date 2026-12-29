@@ -101,9 +101,135 @@ PLANS = {
     'xiling': Plan('yiling', (272, 12), ('西陵修治城圍', '西陵の城壁修復'),
         ('陸遜重視西陵門戶。步闡據城叛吳，陸抗圍城，克復後整修城防。', '陸遜が重視した西陵で歩闡が挙兵。陸抗は城を包囲し、奪還後に城壁を修復した。'),
         '三國志/卷58', 3000, 5, 6, 4, 4, 'fort', 6),
+    'zhuge': Plan('yongchang', (225, 8), ('永昌諸葛堰', '永昌の諸葛堰'),
+        ('據保山地方傳說擬案，築堰蓄水，供軍民飲用與灌溉。南征年為推演時點。',
+         '保山の伝承をもとに南征の年に設定。堰を築き、飲用水と灌漑用水を確保する。'),
+        '保山地方傳說', 1100, 5, 4, 1, 3, 'land', 26),
+    'jiangzhou': Plan('bajun', (226, 5), ('李嚴築江州大城', '李厳の江州大城'),
+        ('李嚴更築江州大城，周回十六里，分設郡縣倉。工期按移屯江州後估算。',
+         '李厳が江州に周囲十六里の大城を築き倉を分けた。江州駐屯後の工期を推計。'),
+        '華陽國志/卷一', 5600, 16, 14, 7, 8, 'fort', 7),
+    'baidi': Plan('badong', (226, 6), ('永安白帝城江防', '永安・白帝城の江防'),
+        ('李嚴移屯江州，留兵守永安。據此擬修夔門一帶江防，並非始築白帝城。',
+         '李厳の江州移駐後も永安に守備兵が残った。白帝城の新築ではなく峡口の防備を想定。'),
+        '三國志/卷40', 2300, 5, 6, 4, 4, 'fort', 5),
+    'jiangroute': Plan('bajun', (226, 9), ('江州至永安清障', '江州から永安への航路整備'),
+        ('依上游江防擬清理礙航漂木，整備縴道。李嚴穿山通水之議未成，此案只用既有江道。',
+         '上流の流木除去と曳舟道の補修案。李厳の開削案は実現せず、既存の川筋だけを使う。'),
+        '華陽國志/卷一', 1700, 4, 3, 3, 4, 'river', 15),
+    'jiuli': Plan('shujun', (227, 2), ('重修成都九里堤', '成都・九里堤の修築'),
+        ('依成都護城堤傳說擬定，修補城西北堤岸，防洪護田。確切修築年月未詳。',
+         '成都の伝承をもとに西北の堤を補強し、田畑を洪水から守る。工事年月は推定。'),
+        '成都地方傳說', 2400, 6, 6, 2, 5, 'land', 20),
+    'shanhe': Plan('hanzhong', (227, 4), ('增築漢中山河堰', '漢中・山河堰の増築'),
+        ('因漢中舊堰增築分水設施，灌溉前線屯田。開工時點依北駐漢中推定。',
+         '漢中の旧堰に分水施設を加え屯田を潤す。着工時期は北伐の駐屯に合わせた推定。'),
+        '漢中水利沿革', 2600, 8, 6, 3, 5, 'land', 46),
+    'jinniu': Plan('zitong', (227, 6), ('整修金牛道', '金牛道の整備'),
+        ('按北伐轉運需求擬修梓潼、葭萌至漢中的石徑與棧橋，並無同月大修的確證。',
+         '北伐の輸送を想定し梓潼・葭萌から漢中までの石道と桟橋を修める。月は推定。'),
+        '華陽國志/卷二', 3200, 8, 11, 4, 5, 'road', 10),
+    'jianmen': Plan('jiameng', (227, 9), ('劍門關設防', '剣門関の防備'),
+        ('據劍閣山險擬架棧設關，守葭萌以南入蜀要道。以北伐前整備推演。',
+         '剣閣の険路に桟道と関を設け、葭萌の南を守る。北伐前の備えとして設定。'),
+        '三國志/卷44', 2900, 8, 10, 5, 5, 'fort', 8),
+    'qishan': Plan('tianshui', (228, 2), ('祁山堡增防', '祁山の砦の増強'),
+        ('諸葛亮攻祁山，隴右震動。據戰事擬補堡壘，非祁山堡始建年月。',
+         '諸葛亮が祁山を攻め隴右が動揺。戦況から砦の補強を想定し、創建年とはしない。'),
+        '三國志/卷35', 1900, 4, 5, 3, 3, 'fort', 4),
+    'jieting': Plan('tianshui', (228, 3), ('街亭守隘與護泉', '街亭の守備と水源確保'),
+        ('張郃斷馬謖汲道，破蜀軍於街亭。據此擬加固山口與取水通道。',
+         '張郃が馬謖の水路を断ち街亭で勝利。峠と水場への道を固める案。'),
+        '三國志/卷17', 1400, 3, 4, 2, 3, 'fort', 3),
+    'chian': Plan('hanzhong', (228, 5), ('赤岸府庫整備', '赤岸の府庫整備'),
+        ('箕谷退軍後，趙雲請將餘絹收存赤岸府庫。據此擬補修庫舍，非新置府庫。',
+         '箕谷の撤退後、趙雲は余った絹を赤岸に納めるよう求めた。既存の倉の補修を想定。'),
+        '三國志/卷36', 1500, 5, 8, 3, 3, 'store', 3),
+    'longyou': Plan('longxi', (228, 7), ('隴右諸城與烽候', '隴右の諸城と烽火台'),
+        ('依隴右諸郡攻守形勢，擬整修隴西城圍、烽候與警戒據點。',
+         '隴右の攻防から隴西の城壁・烽火台・見張り所を整える案。'),
+        '三國志/卷17', 3300, 8, 9, 5, 6, 'fort', 7),
+    'chencang': Plan('fufeng', (228, 10), ('郝昭備守陳倉', '郝昭の陳倉防備'),
+        ('曹真料蜀軍將由陳倉出，遣郝昭等治城。工期依冬季攻城前備守推估。',
+         '曹真は蜀軍の進路を予測し郝昭らに陳倉を修めさせた。冬の攻城前を想定。'),
+        '三國志/卷09', 2800, 3, 8, 5, 4, 'fort', 7),
+    'chencangroad': Plan('wudu', (229, 5), ('整修陳倉故道', '陳倉故道の整備'),
+        ('按武都、故道方向的轉運需求擬修山道橋棧，與陳倉城防分計。',
+         '武都方面の輸送に備え山道の橋を修繕する案。陳倉の城防とは別に計上。'),
+        '三國志/卷35', 2400, 6, 9, 4, 5, 'road', 10),
+    'repair': Plan('hanzhong', (234, 8), ('斜谷閣道搶修', '斜谷の桟道の応急修理'),
+        ('魏延退軍焚閣道，楊儀等槎山通道。估列一月應急修復，不重收邸閣工費。',
+         '魏延が桟道を焼き、楊儀らは山を切り開いた。応急復旧一か月分のみを計上。'),
+        '三國志/卷40', 1800, 1, 5, 1, 3, 'road', 5),
+    'chishan': Plan('danyang', (245, 4), ('句容赤山塘蓄水', '句容・赤山塘の貯水'),
+        ('孫吳築塘灌田，亦為破崗瀆調蓄水源。按通渠時期估工，只計堤塘。',
+         '呉の溜池は田を潤し破岡瀆の水も調節した。水路整備期に合わせ堤の費用だけを計上。'),
+        '赤山湖灌溉工程', 3100, 9, 7, 3, 6, 'land', 42),
+    'taichu': Plan('danyang', (247, 3), ('孫權改建太初宮', '孫権の太初宮改築'),
+        ('赤烏十年二月徙南宮，三月改作。諸將州郡分役，徙武昌舊宮材瓦，次年三月告成。',
+         '赤烏十年二月に南宮へ移り三月に改築を開始。諸将と州郡が分担し武昌の旧材瓦を転用、翌年三月に完成。'),
+        '三國志/卷47', 4400, 12, 18, 5, 6, 'court', 8),
+    'hanle': Plan('hanzhong', (258, 10), ('漢城、樂城深備', '漢城・楽城の縦深防御'),
+        ('姜維議斂兵聚穀，退就漢、樂二城。依調防方案擬補城圍與軍倉。',
+         '姜維は兵と穀物を集め漢城・楽城へ退く策を進言。守備の変更に合わせ城壁と倉を補修。'),
+        '三國志/卷44', 4300, 10, 11, 6, 7, 'fort', 7),
+    'yangan': Plan('hanzhong', (263, 4), ('陽安關口設防', '陽安関の守備'),
+        ('姜維請分護陽安關口與陰平橋頭，後主未即施行。本案可提前備守關口。',
+         '姜維は陽安関と陰平橋頭の分守を願ったが直ちには実施されなかった。関の防備を選べる。'),
+        '三國志/卷44', 1700, 3, 5, 3, 3, 'fort', 4),
+    'yinping': Plan('yinping', (263, 4), ('陰平橋頭設防', '陰平橋頭の守備'),
+        ('據姜維分兵之請，另估陰平橋頭木柵與警哨。所列為備選，非已成工事。',
+         '姜維の分守案により陰平の橋頭の柵と番所を別に試算。完成済みの施設ではない。'),
+        '三國志/卷44', 1300, 2, 5, 2, 2, 'fort', 5),
+    'zhaoming': Plan('danyang', (267, 6), ('孫皓營昭明宮', '孫晧の昭明宮造営'),
+        ('《三國志》避諱作顯明宮。寶鼎二年六月起於太初宮東，廣築園囿土山，十二月移居。',
+         '『三国志』では避諱して顕明宮と記す。宝鼎二年六月に太初宮の東で着工。庭園と築山を造り十二月に移った。'),
+        '三國志/卷48', 12000, 6, 32, 12, 12, 'court', 10),
+    'lianhu': Plan('danyang', (304, 4), ('曲阿後湖（練湖）', '曲阿後湖（練湖）'),
+        ('西晉永興年間遏溪灌溉雲陽，後稱練湖。按今丹陽市位置列入建業方面的後續水利，月份推定。',
+         '西晋の永興年間に渓流をせき止め雲陽を灌漑。後の練湖。建業方面の後続事業として月は推定。'),
+        '鎮江水利遺產', 2700, 8, 6, 3, 5, 'land', 38),
 }
 
+# Only historically grounded episodes enter the calendar. Design alternatives
+# remain buildable and receive a completion scene without inventing an annal.
+OPTIONS = frozenset("ziwu tangluo zhuge baidi jiangroute jiuli shanhe jinniu jianmen longyou chencangroad yinping".split())
+SOURCES = {
+    '赤山湖灌溉工程': 'https://www.nju.edu.cn/info/1056/446991.htm',
+    '鎮江水利遺產': 'https://www.jsxc.gov.cn/whwy/whcc/202510/t20251015_87126.shtml',
+    '華陽國志/卷一': 'https://zh.wikisource.org/wiki/華陽國志_(四庫全書本)/全覽',
+}
+PLANS = dict(sorted(PLANS.items(), key=lambda item: item[1].date))
 BY_CITY = {city: tuple(k for k, w in PLANS.items() if w.city == city)
            for city in {w.city for w in PLANS.values()}}
-# Two unrecorded alternatives belong to the Xie valley memorial, not the annals.
-EVENTS = {'historical_works_' + k: w for k, w in PLANS.items() if k not in ('ziwu', 'tangluo')}
+EVENTS = {'historical_works_' + k: w for k, w in PLANS.items() if k not in OPTIONS}
+
+
+class Irrigation(NamedTuple):
+    crop: int
+    flood: int
+    drought: int
+
+
+# Percentage yield on worked fields, and relative risk reductions on water hits.
+WATER = {
+    'dujiang': Irrigation(8, 25, 30), 'chengguo': Irrigation(10, 0, 20),
+    'jiuli': Irrigation(0, 20, 0), 'shanhe': Irrigation(6, 5, 15),
+    'zhuge': Irrigation(5, 0, 15), 'chishan': Irrigation(6, 10, 15),
+    'lianhu': Irrigation(5, 5, 15),
+}
+# Existing route endpoints, never newly generated roads or changes to rivers.
+ROADS = {
+    ('fufeng', 'hanzhong'): ('baoxie', 'tangluo', 'repair'),
+    ('hanzhong', 'jingzhao'): ('ziwu', 'tangluo'),
+    ('hanzhong', 'wudu'): ('chencangroad',),
+    ('hanzhong', 'jiameng'): ('jinniu',),
+    ('hanzhong', 'zitong'): ('jinniu',),
+    ('jiameng', 'zitong'): ('jinniu',),
+}
+# A parallel natural river is not the canal fed by the reservoirs.
+RIVERS = {
+    'bajun:fuling:river': ('jiangroute',),
+    'fuling:badong:river': ('jiangroute',),
+    'danyang:wujun:pogang:river': ('chishan', 'lianhu'),
+}

@@ -1,0 +1,14 @@
+{
+  "baseline": "add8b20b36cab4ba3a841ac4fe1ca9506d09628f",
+  "branch": "codex/works-scenes-irrigation",
+  "seed": 2026,
+  "checks": {
+    "catalogs": 30, "extents": ["core","world"], "fictional_without_works": 6,
+    "plans": 40, "existing_plans": 18, "existing_notices": 16, "canals": 14,
+    "unique_work_banners": 40, "banner_size": [2172,724],
+    "missing_list_cards": 0, "list_overlay": false, "locales": ["zh-Hant","ja"],
+    "deduct_per_contract": 1, "unfinished_bonus": 0, "read_only_preview": true,
+    "pre_completion_replay_diff": 0, "other_towns_changed": 0, "lost_samples": 0
+  },
+  "scope": "Opening verification, targeted settlement and replay, not a long-term economic admission run."
+}

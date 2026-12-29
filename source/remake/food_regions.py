@@ -1,5 +1,5 @@
 """District food potential. Shares are scenario parameters, not historical census data."""
-from . import farmland, regional_hazards
+from . import farmland, regional_hazards, public_works
 
 # Percentages of the non-pastoral share: household, inland, nearshore.
 SAMPLES = dict(wujun=(3,12,5), hepu=(3,4,16), zhouhu=(6,0,18), liaodong=(3,4,7),
@@ -109,5 +109,5 @@ def share(game, state, key, total):
         return 0
     workers, _ = city_development.field_workers(game,state,key,row['population'],city_economy.town_level(game,state,key))
     a,b = farmland._worked(d,row['cropland'],workers)
-    crop, herd = farmland._rate(d,row['land'],state.month)
+    crop, herd = farmland._rate(d, row['land'], state.month, public_works.crop_bonus(state, key))
     return total*b*herd//max(1,a*crop+b*herd)

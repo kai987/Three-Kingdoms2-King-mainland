@@ -913,7 +913,7 @@ function scrollOfYears(rows,selected){
   const caption=row.main_scenario?.title_i18n;
   const label=GameI18n.traditional(caption?.['zh-Hant']||row.main_scenario?.title||row.title.split(' · ').at(-1));
   return `<button type="button" class="court-chapter" data-chapter="${escapeHtml(row.id)}" aria-pressed="${row.id===selected}">
-   ${art?`<img loading="lazy" alt="" src="${escapeHtml(art.url)}">`:'<i aria-hidden="true"></i>'}
+   ${art?`<img width="512" height="288" alt="" data-cover="${escapeHtml(art.url)}" src="${escapeHtml(art.url.replace('/loading/history/','/loading/chapters/'))}">`:'<i aria-hidden="true"></i>'}
    <span><b>${fictional?'<small>IF</small> ':''}${row.year} · ${String(row.month).padStart(2,'0')}</b>${caption?.ja?battleText(label,caption.ja):escapeHtml(label)}</span></button>`;
  }).join('');
 }
@@ -1151,6 +1151,15 @@ function selectFaction(){
    }
   }else $('#inspector').innerHTML=markup;
   const chapters=$('.court-chapters');
+  if(!retained){
+   // The small cards load independently of the carousel. Fall back once if
+   // a client still has the previous static asset list during an upgrade.
+   for(const image of chapters.querySelectorAll('img[data-cover]')){
+    const retry=()=>{image.onerror=null;image.src=image.dataset.cover};
+    image.onerror=retry;
+    if(image.complete&&!image.naturalWidth)retry();
+   }
+  }
   const active=chapters.querySelector('[aria-pressed=true]');
   if(active&&!retained){
    const list=active.offsetParent===chapters?chapters:active.parentElement;

@@ -5,6 +5,50 @@
  const RELOCATION_LOOT_LIMITS={gold:50000,grain:100000,treasure:99};
  const civilEntry=(typeof module==='object'&&module.exports?require('./portraits.js'):root.GamePortraits)?.civilEntry;
  const canals=typeof module==='object'&&module.exports?require('./map-canals.js'):root.GameCanals;
+ const WORK_SCENES=Object.freeze({
+ // BEGIN work-scenes
+  xuxia:{"city":"yingchuan","title":["許下屯田陂塘","許下の屯田と溜池"],"gain":32,"effect":"land"},
+  shaopi:{"city":"jiujiang","title":["劉馥修芍陂","劉馥の芍陂改修"],"gain":55,"effect":"land"},
+  tongque:{"city":"wei","title":["鄴城銅雀臺","鄴の銅雀台"],"gain":8,"effect":"court"},
+  shitou:{"city":"danyang","title":["建業石頭城","建業の石頭城"],"gain":6,"effect":"fort"},
+  ruxu:{"city":"lujiang","title":["濡須口築塢","濡須口の砦"],"gain":5,"effect":"fort"},
+  jinhu:{"city":"wei","title":["鄴城金虎臺","鄴の金虎台"],"gain":5,"effect":"court"},
+  bingjing:{"city":"wei","title":["鄴城冰井臺","鄴の氷井台"],"gain":5,"effect":"store","storage":5},
+  lingyun:{"city":"henan","title":["洛陽凌雲臺","洛陽の凌雲台"],"gain":7,"effect":"court"},
+  zhuge:{"city":"yongchang","title":["永昌諸葛堰","永昌の諸葛堰"],"gain":26,"effect":"land","optional":true,"water":{"crop":5,"flood":0,"drought":15}},
+  jiangzhou:{"city":"bajun","title":["李嚴築江州大城","李厳の江州大城"],"gain":7,"effect":"fort"},
+  baidi:{"city":"badong","title":["永安白帝城江防","永安・白帝城の江防"],"gain":5,"effect":"fort","optional":true},
+  jiangroute:{"city":"bajun","title":["江州至永安清障","江州から永安への航路整備"],"gain":15,"effect":"river","optional":true},
+  jiuli:{"city":"shujun","title":["重修成都九里堤","成都・九里堤の修築"],"gain":20,"effect":"land","optional":true,"water":{"crop":0,"flood":20,"drought":0}},
+  shanhe:{"city":"hanzhong","title":["增築漢中山河堰","漢中・山河堰の増築"],"gain":46,"effect":"land","optional":true,"water":{"crop":6,"flood":5,"drought":15}},
+  jinniu:{"city":"zitong","title":["整修金牛道","金牛道の整備"],"gain":10,"effect":"road","optional":true},
+  jianmen:{"city":"jiameng","title":["劍門關設防","剣門関の防備"],"gain":8,"effect":"fort","optional":true},
+  dujiang:{"city":"shujun","title":["都江堰置官護堰","都江堰の堰官と維持工事"],"gain":24,"effect":"land","water":{"crop":8,"flood":25,"drought":30}},
+  qishan:{"city":"tianshui","title":["祁山堡增防","祁山の砦の増強"],"gain":4,"effect":"fort"},
+  jieting:{"city":"tianshui","title":["街亭守隘與護泉","街亭の守備と水源確保"],"gain":3,"effect":"fort"},
+  chian:{"city":"hanzhong","title":["赤岸府庫整備","赤岸の府庫整備"],"gain":3,"effect":"store","storage":3},
+  longyou:{"city":"longxi","title":["隴右諸城與烽候","隴右の諸城と烽火台"],"gain":7,"effect":"fort","optional":true},
+  chencang:{"city":"fufeng","title":["郝昭備守陳倉","郝昭の陳倉防備"],"gain":7,"effect":"fort"},
+  chencangroad:{"city":"wudu","title":["整修陳倉故道","陳倉故道の整備"],"gain":10,"effect":"road","optional":true},
+  chengguo:{"city":"fufeng","title":["成國渠與臨晉陂","成国渠と臨晋陂"],"gain":70,"effect":"land","water":{"crop":10,"flood":0,"drought":20}},
+  hefei:{"city":"hefei","title":["滿寵築合肥新城","満寵の合肥新城"],"gain":8,"effect":"fort"},
+  baoxie:{"city":"hanzhong","title":["褒斜棧道與斜谷邸閣","褒斜道と斜谷の倉庫"],"gain":10,"effect":"road"},
+  ziwu:{"city":"hanzhong","title":["子午道備修","子午道の補修案"],"gain":10,"effect":"road","optional":true},
+  tangluo:{"city":"hanzhong","title":["儻駱道備修","儻駱道の補修案"],"gain":5,"effect":"road","optional":true},
+  repair:{"city":"hanzhong","title":["斜谷閣道搶修","斜谷の桟道の応急修理"],"gain":5,"effect":"road"},
+  luoyang:{"city":"henan","title":["曹叡大治洛陽宮","曹叡の洛陽宮造営"],"gain":12,"effect":"court"},
+  huainan:{"city":"jiujiang","title":["鄧艾淮南屯田陂堨","鄧艾の淮南屯田と堰"],"gain":75,"effect":"land"},
+  chishan:{"city":"danyang","title":["句容赤山塘蓄水","句容・赤山塘の貯水"],"gain":42,"effect":"land","water":{"crop":6,"flood":10,"drought":15}},
+  taichu:{"city":"danyang","title":["孫權改建太初宮","孫権の太初宮改築"],"gain":8,"effect":"court"},
+  hanle:{"city":"hanzhong","title":["漢城、樂城深備","漢城・楽城の縦深防御"],"gain":7,"effect":"fort"},
+  yangan:{"city":"hanzhong","title":["陽安關口設防","陽安関の守備"],"gain":4,"effect":"fort"},
+  yinping:{"city":"yinping","title":["陰平橋頭設防","陰平橋頭の守備"],"gain":5,"effect":"fort","optional":true},
+  zhaoming:{"city":"danyang","title":["孫皓營昭明宮","孫晧の昭明宮造営"],"gain":10,"effect":"court"},
+  lexiang:{"city":"nanjun","title":["陸抗鎮樂鄉","陸抗の楽郷駐屯"],"gain":5,"effect":"fort"},
+  xiling:{"city":"yiling","title":["西陵修治城圍","西陵の城壁修復"],"gain":6,"effect":"fort"},
+  lianhu:{"city":"danyang","title":["曲阿後湖（練湖）","曲阿後湖（練湖）"],"gain":38,"effect":"land","water":{"crop":5,"flood":5,"drought":15}},
+ // END work-scenes
+ });
  const CHAPTER_TEXT=Object.freeze({
   ...canals?.chapters,
  // BEGIN public-works
@@ -16,14 +60,26 @@
   historical_works_jinhu:{"counts":[0,0,1],"front":false,"title":["鄴城金虎臺","鄴の金虎台"],"text":["金虎臺居銅雀臺以南，後稱金鳳臺。工程按南臺另估。","銅雀台の南にある金虎台は後に金鳳台と呼ばれた。南台のみを計上。"],"sources":[["水經注/10","https://zh.wikisource.org/wiki/水經注/10"]],"works":{"crew":3500,"months":10,"gold":614,"grain":5250,"materials":{"timber":9,"iron":3,"tools":4}}},
   historical_works_bingjing:{"counts":[0,0,1],"front":false,"title":["鄴城冰井臺","鄴の氷井台"],"text":["北臺設冰室、粟窖與鹽窖，儲冰及石炭以備不虞。","北台には氷室、穀物や塩の貯蔵穴を設け、氷や石炭を備えた。"],"sources":[["水經注/10","https://zh.wikisource.org/wiki/水經注/10"]],"works":{"crew":4000,"months":12,"gold":789,"grain":7200,"materials":{"timber":9,"iron":4,"tools":6}}},
   historical_works_lingyun:{"counts":[0,0,1],"front":false,"title":["洛陽凌雲臺","洛陽の凌雲台"],"text":["魏文帝時營建凌雲臺，與後來明帝大治洛陽宮分列。","魏の文帝の時代に凌雲台を造営。後年の明帝による洛陽宮の工事と分ける。"],"sources":[["三國志/卷02","https://zh.wikisource.org/wiki/三國志/卷02"]],"works":{"crew":4500,"months":14,"gold":961,"grain":9450,"materials":{"timber":11,"iron":4,"tools":5}}},
+  historical_works_jiangzhou:{"counts":[0,0,1],"front":false,"title":["李嚴築江州大城","李厳の江州大城"],"text":["李嚴更築江州大城，周回十六里，分設郡縣倉。工期按移屯江州後估算。","李厳が江州に周囲十六里の大城を築き倉を分けた。江州駐屯後の工期を推計。"],"sources":[["華陽國志/卷一","https://zh.wikisource.org/wiki/華陽國志_(四庫全書本)/全覽"]],"works":{"crew":5600,"months":16,"gold":1377,"grain":13440,"materials":{"timber":14,"iron":7,"tools":8}}},
   historical_works_dujiang:{"counts":[0,0,1],"front":false,"title":["都江堰置官護堰","都江堰の堰官と維持工事"],"text":["諸葛亮北征時，設堰官，徵丁一千二百人守護都安堰。本案計一季歲修。","諸葛亮の北伐にあたり堰官を置き、一千二百人を堰の維持に充てた。一季の補修を計上。"],"sources":[["水經注/33","https://zh.wikisource.org/wiki/水經注/33"]],"works":{"crew":1200,"months":3,"gold":149,"grain":540,"materials":{"timber":4,"iron":1,"tools":2}}},
+  historical_works_qishan:{"counts":[0,0,1],"front":false,"title":["祁山堡增防","祁山の砦の増強"],"text":["諸葛亮攻祁山，隴右震動。據戰事擬補堡壘，非祁山堡始建年月。","諸葛亮が祁山を攻め隴右が動揺。戦況から砦の補強を想定し、創建年とはしない。"],"sources":[["三國志/卷35","https://zh.wikisource.org/wiki/三國志/卷35"]],"works":{"crew":1900,"months":4,"gold":260,"grain":1140,"materials":{"timber":5,"iron":3,"tools":3}}},
+  historical_works_jieting:{"counts":[0,0,1],"front":false,"title":["街亭守隘與護泉","街亭の守備と水源確保"],"text":["張郃斷馬謖汲道，破蜀軍於街亭。據此擬加固山口與取水通道。","張郃が馬謖の水路を断ち街亭で勝利。峠と水場への道を固める案。"],"sources":[["三國志/卷17","https://zh.wikisource.org/wiki/三國志/卷17"]],"works":{"crew":1400,"months":3,"gold":188,"grain":630,"materials":{"timber":4,"iron":2,"tools":3}}},
+  historical_works_chian:{"counts":[0,0,1],"front":false,"title":["赤岸府庫整備","赤岸の府庫整備"],"text":["箕谷退軍後，趙雲請將餘絹收存赤岸府庫。據此擬補修庫舍，非新置府庫。","箕谷の撤退後、趙雲は余った絹を赤岸に納めるよう求めた。既存の倉の補修を想定。"],"sources":[["三國志/卷36","https://zh.wikisource.org/wiki/三國志/卷36"]],"works":{"crew":1500,"months":5,"gold":310,"grain":1125,"materials":{"timber":8,"iron":3,"tools":3}}},
+  historical_works_chencang:{"counts":[0,0,1],"front":false,"title":["郝昭備守陳倉","郝昭の陳倉防備"],"text":["曹真料蜀軍將由陳倉出，遣郝昭等治城。工期依冬季攻城前備守推估。","曹真は蜀軍の進路を予測し郝昭らに陳倉を修めさせた。冬の攻城前を想定。"],"sources":[["三國志/卷09","https://zh.wikisource.org/wiki/三國志/卷09"]],"works":{"crew":2800,"months":3,"gold":373,"grain":1260,"materials":{"timber":8,"iron":5,"tools":4}}},
   historical_works_chengguo:{"counts":[0,0,1],"front":false,"title":["成國渠與臨晉陂","成国渠と臨晋陂"],"text":["《晉書》記司馬懿於青龍元年穿成國渠、築臨晉陂，溉田數千頃。兩工合計一次。","『晋書』によれば、青龍元年に司馬懿が成国渠を開き臨晋陂を築き、数千頃を灌漑。両工事を一括計上。"],"sources":[["晉書/卷001","https://zh.wikisource.org/wiki/晉書/卷001"]],"works":{"crew":4000,"months":12,"gold":755,"grain":7200,"materials":{"timber":7,"iron":4,"tools":6}}},
   historical_works_hefei:{"counts":[0,0,1],"front":false,"title":["滿寵築合肥新城","満寵の合肥新城"],"text":["滿寵議在合肥城西三十里依險築城，使吳軍遠離水軍接應。","満寵は合肥の西三十里に険阻な地を選び、呉軍を水軍から引き離す策を立てた。"],"sources":[["三國志/卷26","https://zh.wikisource.org/wiki/三國志/卷26"]],"works":{"crew":3600,"months":8,"gold":589,"grain":4320,"materials":{"timber":8,"iron":5,"tools":5}}},
   historical_works_baoxie:{"counts":[0,0,1],"front":false,"title":["褒斜棧道與斜谷邸閣","褒斜道と斜谷の倉庫"],"text":["蜀軍曾以木牛運糧。建興十一年冬，集米斜谷口，修治邸閣，次年以流馬轉運。棧道工量推定，子午、儻駱另列備選。","木牛を用いた蜀軍は建興十一年冬、斜谷口に米を集め倉庫を整え、翌年は流馬で運んだ。桟道工事は推計。子午・儻駱は別案。"],"sources":[["三國志/卷33","https://zh.wikisource.org/wiki/三國志/卷33"]],"works":{"crew":2600,"months":4,"gold":377,"grain":1560,"materials":{"timber":9,"iron":4,"tools":3}}},
+  historical_works_repair:{"counts":[0,0,1],"front":false,"title":["斜谷閣道搶修","斜谷の桟道の応急修理"],"text":["魏延退軍焚閣道，楊儀等槎山通道。估列一月應急修復，不重收邸閣工費。","魏延が桟道を焼き、楊儀らは山を切り開いた。応急復旧一か月分のみを計上。"],"sources":[["三國志/卷40","https://zh.wikisource.org/wiki/三國志/卷40"]],"works":{"crew":1800,"months":1,"gold":160,"grain":270,"materials":{"timber":5,"iron":1,"tools":3}}},
   historical_works_luoyang:{"counts":[0,0,1],"front":false,"title":["曹叡大治洛陽宮","曹叡の洛陽宮造営"],"text":["魏明帝營昭陽、太極殿及總章觀。徵役妨農，群臣屢諫。","魏の明帝が昭陽・太極殿と総章観を造営。農時を失うとして臣下がたびたび諫めた。"],"sources":[["三國志/卷03","https://zh.wikisource.org/wiki/三國志/卷03"]],"works":{"crew":9000,"months":24,"gold":2898,"grain":32400,"materials":{"timber":24,"iron":10,"tools":10}}},
   historical_works_huainan:{"counts":[0,0,1],"front":false,"title":["鄧艾淮南屯田陂堨","鄧艾の淮南屯田と堰"],"text":["鄧艾議淮南北分屯五萬人，且田且守。此處僅計田間陂堨，不重計漕渠。","鄧艾は淮南・淮北で五万人による屯田と防備を提案。田の堰だけを計上し、運河は除く。"],"sources":[["三國志/卷28","https://zh.wikisource.org/wiki/三國志/卷28"]],"works":{"crew":6000,"months":15,"gold":1237,"grain":13500,"materials":{"timber":8,"iron":5,"tools":8}}},
+  historical_works_chishan:{"counts":[0,0,1],"front":false,"title":["句容赤山塘蓄水","句容・赤山塘の貯水"],"text":["孫吳築塘灌田，亦為破崗瀆調蓄水源。按通渠時期估工，只計堤塘。","呉の溜池は田を潤し破岡瀆の水も調節した。水路整備期に合わせ堤の費用だけを計上。"],"sources":[["赤山湖灌溉工程","https://www.nju.edu.cn/info/1056/446991.htm"]],"works":{"crew":3100,"months":9,"gold":533,"grain":4185,"materials":{"timber":7,"iron":3,"tools":6}}},
+  historical_works_taichu:{"counts":[0,0,1],"front":false,"title":["孫權改建太初宮","孫権の太初宮改築"],"text":["赤烏十年二月徙南宮，三月改作。諸將州郡分役，徙武昌舊宮材瓦，次年三月告成。","赤烏十年二月に南宮へ移り三月に改築を開始。諸将と州郡が分担し武昌の旧材瓦を転用、翌年三月に完成。"],"sources":[["三國志/卷47","https://zh.wikisource.org/wiki/三國志/卷47"]],"works":{"crew":4400,"months":12,"gold":1011,"grain":7920,"materials":{"timber":18,"iron":5,"tools":6}}},
+  historical_works_hanle:{"counts":[0,0,1],"front":false,"title":["漢城、樂城深備","漢城・楽城の縦深防御"],"text":["姜維議斂兵聚穀，退就漢、樂二城。依調防方案擬補城圍與軍倉。","姜維は兵と穀物を集め漢城・楽城へ退く策を進言。守備の変更に合わせ城壁と倉を補修。"],"sources":[["三國志/卷44","https://zh.wikisource.org/wiki/三國志/卷44"]],"works":{"crew":4300,"months":10,"gold":827,"grain":6450,"materials":{"timber":11,"iron":6,"tools":7}}},
+  historical_works_yangan:{"counts":[0,0,1],"front":false,"title":["陽安關口設防","陽安関の守備"],"text":["姜維請分護陽安關口與陰平橋頭，後主未即施行。本案可提前備守關口。","姜維は陽安関と陰平橋頭の分守を願ったが直ちには実施されなかった。関の防備を選べる。"],"sources":[["三國志/卷44","https://zh.wikisource.org/wiki/三國志/卷44"]],"works":{"crew":1700,"months":3,"gold":235,"grain":765,"materials":{"timber":5,"iron":3,"tools":3}}},
+  historical_works_zhaoming:{"counts":[0,0,1],"front":false,"title":["孫皓營昭明宮","孫晧の昭明宮造営"],"text":["《三國志》避諱作顯明宮。寶鼎二年六月起於太初宮東，廣築園囿土山，十二月移居。","『三国志』では避諱して顕明宮と記す。宝鼎二年六月に太初宮の東で着工。庭園と築山を造り十二月に移った。"],"sources":[["三國志/卷48","https://zh.wikisource.org/wiki/三國志/卷48"]],"works":{"crew":12000,"months":6,"gold":1660,"grain":10800,"materials":{"timber":32,"iron":12,"tools":12}}},
   historical_works_lexiang:{"counts":[0,0,1],"front":false,"title":["陸抗鎮樂鄉","陸抗の楽郷駐屯"],"text":["陸抗督西陵、樂鄉等地，治樂鄉。據駐防推演修繕，非城池始建之年。","陸抗が西陵などを督し楽郷に駐屯。築城年は断定せず、守備施設の補修を想定。"],"sources":[["三國志/卷58","https://zh.wikisource.org/wiki/三國志/卷58"]],"works":{"crew":2400,"months":6,"gold":345,"grain":2160,"materials":{"timber":6,"iron":3,"tools":3}}},
   historical_works_xiling:{"counts":[0,0,1],"front":false,"title":["西陵修治城圍","西陵の城壁修復"],"text":["陸遜重視西陵門戶。步闡據城叛吳，陸抗圍城，克復後整修城防。","陸遜が重視した西陵で歩闡が挙兵。陸抗は城を包囲し、奪還後に城壁を修復した。"],"sources":[["三國志/卷58","https://zh.wikisource.org/wiki/三國志/卷58"]],"works":{"crew":3000,"months":5,"gold":384,"grain":2250,"materials":{"timber":6,"iron":4,"tools":4}}},
+  historical_works_lianhu:{"counts":[0,0,1],"front":false,"title":["曲阿後湖（練湖）","曲阿後湖（練湖）"],"text":["西晉永興年間遏溪灌溉雲陽，後稱練湖。按今丹陽市位置列入建業方面的後續水利，月份推定。","西晋の永興年間に渓流をせき止め雲陽を灌漑。後の練湖。建業方面の後続事業として月は推定。"],"sources":[["鎮江水利遺產","https://www.jsxc.gov.cn/whwy/whcc/202510/t20251015_87126.shtml"]],"works":{"crew":2700,"months":8,"gold":441,"grain":3240,"materials":{"timber":6,"iron":3,"tools":5}}},
  // END public-works
  // BEGIN history-arc
   historical_arc_scarves:{"counts":[2,2,2],"front":false,"title":["黃巾舉事","黄巾の蜂起"],"text":["張角以太平道聯絡各地，事洩後各方提前起兵。","張角は太平道の信徒を各地で組織し、発覚を機に一斉に挙兵した。"],"alternative":["分散部眾，避開廣宗決戰","兵を分けて広宗の決戦を避ける"],"effect":["依史勢推進 · 士氣 +10 · 外交 -8","史実に沿って進める · 士気 +10 · 外交 -8"],"sources":[["後漢書/卷71","https://zh.wikisource.org/zh-hant/後漢書/卷71"]]},
@@ -366,6 +422,7 @@
   historical_dingjun:['定軍山交鋒','定軍山の戦い'],
   historical_nanzhong:['諸葛亮南征','諸葛亮の南征'],
   historical_liaodong:['魏軍征討遼東','魏軍の遼東遠征'],
+  work_completed:['工程竣工','工事完成'],
   officer_unrest:['武將兵變','武将の反乱'],court_decision:['婚姻變動','婚姻の変化'],
   city_founded:['新城建置','新都市の開設'],city_captured:['城池易主','都市の陥落'],
   city_upgraded:['都市擴建','都市の発展'],city_renamed:['城名顯示變更','都市名表示の変更'],
@@ -518,7 +575,9 @@
   return key?'/assets/loading/history/'+key+'.webp':'/assets/event-scenes/'+id+'.webp';
  }
  function sceneForEvent(row){
-  if(!Object.hasOwn(KINDS,row?.kind)||CHAPTER_TEXT[row.kind]?.works)return undefined;
+  if(!Object.hasOwn(KINDS,row?.kind))return undefined;
+  if(row.kind==='work_completed')return Object.hasOwn(WORK_SCENES,row.details?.project)?'works-'+row.details.project:undefined;
+  if(CHAPTER_TEXT[row.kind]?.works)return 'works-'+row.kind.slice('historical_works_'.length);
   if(Object.hasOwn(embassy,row.kind))return 'wu-southern-mission';
   if(row.kind==='regional_disaster')return Object.hasOwn(HAZARDS,row.details?.hazard)?'weather-'+row.details.hazard:undefined;
   if(row.kind==='disaster_chronicle')return CHRONICLE[row.details?.episode]?.scene||'drought';
@@ -637,6 +696,12 @@
    (belt||typeof d.event==='string'&&/^quake-[0-9]+-(?:[0-9]|1[0-8])$/.test(d.event))&&
    typeof d.piece==='string'&&/^[0-9a-f]{16}$/.test(d.piece)&&Number.isSafeInteger(d.duration)&&d.duration>=1&&d.duration<=3;
  }
+ function validCompletion(row){
+  const d=row.details, work=WORK_SCENES[d.project];
+  return row.audience==='world'&&typeof d.project==='string'&&Object.hasOwn(WORK_SCENES,d.project)&&
+   row.person_ids.length===0&&row.city_ids.length===1&&row.city_ids[0]===work.city&&row.factions.length===1&&
+   Object.keys(d).length===2&&Number.isSafeInteger(d.gain)&&d.gain>=0&&d.gain<=work.gain;
+ }
  function validCivic(row){
   const d=row.details;
   if(row.audience!=='world')return false;
@@ -662,6 +727,7 @@
    Number.isSafeInteger(row.year)&&row.year>0&&Number.isInteger(row.month)&&row.month>=1&&row.month<=12&&[1,11,21].includes(row.day)&&Number.isSafeInteger(row.turn)&&row.turn>0&&
    ['person_ids','city_ids','factions'].every(key=>Array.isArray(row[key])&&row[key].every(id=>typeof id==='string'&&id.length<=128))&&
    !!row.details&&typeof row.details==='object'&&!Array.isArray(row.details)&&
+   (row.kind!=='work_completed'||validCompletion(row))&&
    (!['officer_unrest','court_decision'].includes(row.kind)||validCivic(row))&&(!STAFF.has(row.kind)||validStaffEvent(row,cityCount))&&(!TREASURY.has(row.kind)||validTreasuryEvent(row))&&(!FACILITIES.has(row.kind)||validFacilityEvent(row,grainScale))&&(!CITY_OPERATIONS.has(row.kind)||validCityDevelopmentEvent(row,individual))&&(row.kind!=='battle_supply_exhausted'||validBattleSupplyEvent(row,denominator))&&(row.kind!=='battle_result'||!Object.hasOwn(row.details,'coalition')||validCoalitionCapture(row))&&(!EQUIPMENT.has(row.kind)||validEquipmentEvent(row))&&(!OPERATIONS.has(row.kind)||validOperationEvent(row,cityCount))&&(!SUPPLY.has(row.kind)||validSupplyEvent(row))&&(!FOUNDINGS.has(row.kind)||validFoundingEvent(row))&&(!COUPS.has(row.kind)||validCoupEvent(row))&&(!Object.hasOwn(HISTORICAL_CAMPAIGNS,row.kind)||validHistoricalCampaign(row,grainScale))&&(!Object.hasOwn(THREE_VISITS,row.kind)||validThreeVisit(row))&&(row.kind!=='city_upgraded'||validSizeEvent(row))&&(row.kind!=='city_renamed'||validNameEvent(row))&&(row.kind!=='tactic'||validTacticEvent(row));
  }
  function validHarvest(row,cityCount){
@@ -1046,6 +1112,11 @@
     factions:row.factions.map(id=>{const faction=catalog.factions?.find(f=>f.id===id)||catalog.scheduled_factions?.find(f=>f.id===id);return label(faction?.display_name||faction?.name||(id==='neutral'?text('無主','空白都市'):text('未具名勢力','名前未設定の勢力')));})};
   }
   function description(row){
+   if(row.kind==='work_completed'){
+    const {project:key,gain}=row.details;
+    const strategy=typeof module==='object'&&module.exports?require('./strategy.js'):root.GameStrategy;
+    return strategy?.workEffect({...WORK_SCENES[key],key,gain},text)??text('工役已畢。','工事が完了しました。');
+   }
    if(Object.hasOwn(embassy,row.kind))return text(...embassy[row.kind].story);
    const observing=view?.game?.player==='observer';
    const chapter=CHAPTER_TEXT[row.kind];
@@ -1527,6 +1598,7 @@
      return `<figure class="event-person" data-event-staff="${escape(d.staff_id)}"${speakers.has(d.staff_id)?' hidden':''}>${face}<figcaption>${escape(name)}</figcaption></figure>`;
     }).join('');
    }
+   let estimate='';
    const plan=CHAPTER_TEXT[row.kind]?.works;
    if(plan){
     const {crew,months,gold,grain,materials:m}=plan;
@@ -1536,18 +1608,18 @@
      [text('全額採辦','全量調達'),gold.toLocaleString()+' '+text('金','金')],
      [text('工糧','糧食'),grain.toLocaleString()],
     ];
-    const backdrop=`<section class="works-estimate" data-estimate="${row.kind}">
+    estimate=`<section class="works-estimate" data-estimate="${row.kind}">
      <h3>${text('工程簿 · 滿員估算','工事台帳・定員時の試算')}</h3>
      <dl>${lines.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
      <p>${text('木材','木材')} ${m.timber}　${text('鐵','鉄')} ${m.iron}　${text('工具','工具')} ${m.tools} ${text('批','組')}</p>
     </section>`;
-    return {backdrop,people:'',archive:'',caption:''};
    }
    const backdropId=sceneForEvent(row);
    const [titleTc,titleJa]=row.kind==='regional_disaster'?HAZARDS[row.details.hazard]:row.kind==='disaster_chronicle'?CHRONICLE[row.details.episode].title:KINDS[row.kind];
    const [backdropTc,backdropJa]=SCENE_ALT[backdropId]||[titleTc+'場景',titleJa+'の場面'];
    const path=sceneAsset(backdropId);
    const backdrop=`<img class="event-scene" data-event-scene="${escape(backdropId)}" src="${escape(root.GamePaths?.asset(path)||path)}" alt="${escape(text(backdropTc,backdropJa))}" decoding="async" draggable="false">`;
+   if(estimate||row.kind==='work_completed')return {backdrop,people:'',archive:'',caption:'',estimate};
    const originalUI=options.originalUI||root.GameOriginalUI,sceneId={equipment_bought:'armory',grain_traded:'market',transport_departed:'sortie'}[row.kind];
    const scene=sceneId&&typeof originalUI?.scene==='function'?originalUI.scene(sceneId,{locale:locale(),className:'event-original-scene'}):'';
    const captions={equipment_bought:['武具店 · 武具購置','武具店・武具の購入'],grain_traded:['市場 · 米糧交易','市場・兵糧の取引'],transport_departed:['運輸隊出發','輸送隊の出発'],officer_treated:['醫館 · 武將療傷','医館・武将の治療'],officer_studied:['學問所 · 學問進修','学問所・武将の学習'],city_developed:['城政 · 都市開發','都市の命令・都市開発'],civil_unrest:['城政 · 統治不穩示意','都市の命令・統治不安定のイメージ'],battle_supply_exhausted:['軍需 · 戰場缺糧示意','軍需・戦場の兵糧不足のイメージ']};
@@ -1560,6 +1632,7 @@
    return {backdrop,people,archive,caption};
   }
   function eventTitle(row){
+   if(row.kind==='work_completed')return text(...WORK_SCENES[row.details.project].title)+text(' · 竣工','・完成');
    if(row.kind==='regional_disaster')return text(...HAZARDS[row.details.hazard]);
    if(row.kind==='disaster_chronicle')return text(...CHRONICLE[row.details.episode].title);
    if(row.kind==='earthquake'&&row.details.aftershock)return text('餘震速報','余震速報');
@@ -1647,24 +1720,24 @@
     return dialogue.html(lines,{language:locale(),portraits});
    }
    const content=rows.map(e=>`${relocationEffects(e)}${exchange(e)}<p class="event-facts">${escape(description(e))}</p>${harvestEffects(e)}${historicalIntroduction(e)}${e.kind==='battle_result'?options.battleExperience?.(e.details.experience,{details:true})||'':''}`).join('');
-   const {backdrop,people,archive,caption}=illustration(rows,speakers);
-   const proposal=CHAPTER_TEXT[row.kind]?.works;
+   const {backdrop,people,archive,caption,estimate=''}=illustration(rows,speakers);
    const title=escape(eventTitle(row))+escape(count);
    modal.innerHTML=`<div data-event-root data-event-kind="${row.kind}" data-l10n-native="${locale()}">
     <header class="event-heading">
      <p class="event-kicker">${escape(kicker)}</p><h2 id="event-title">${title}</h2>
      <p class="event-date">${eventDate(row)}${cities?`<span class="event-location"> · ${escape(cities)}</span>`:''}</p>
     </header>
-    <div class="event-art ${proposal?'event-works':'event-art-scene'}">
-     ${proposal?backdrop:`<div class="event-panorama" id="event-panorama">${backdrop}</div>`}
+    <div class="event-art event-art-scene">
+     <div class="event-panorama" id="event-panorama">${backdrop}</div>
      <div class="event-overlay" role="region" aria-labelledby="event-title" tabindex="0">
       ${people?`<div class="event-people">${people}</div>`:''}
       <div class="event-copy"><div id="event-description" class="event-description">${content}</div>${caption}${archive}</div>
      </div>
+     ${estimate}
     </div>
     <footer class="event-footer">
      <div class="event-display">
-      ${proposal?'':`<button type="button" data-scene-open aria-controls="event-panorama"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>${text('看全圖','全体表示')}</button>`}
+      <button type="button" data-scene-open aria-controls="event-panorama"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>${text('看全圖','全体表示')}</button>
       ${languagePicker()}
      </div>
      <div class="dialog-actions event-actions">${voyage}${actions}</div>
@@ -1675,7 +1748,7 @@
     </div>
    </div>`;
    modal.scrollTop=0;
-   if(!proposal)bindPanorama();
+   bindPanorama();
    const chart=voyage&&modal.querySelector('[data-embassy-map]');
    if(chart)chart.onclick=()=>root.GameMapHistory.openEmbassy(text,view?.game?.extension?.southern_mission,embassy[row.kind]?.site);
    if(historyMode){
@@ -1807,6 +1880,6 @@
  }
  const proposals=Object.freeze(Object.fromEntries(Object.entries(CHAPTER_TEXT).filter(([,entry])=>entry.works)));
  const choices=Object.freeze(Object.fromEntries(Object.entries(CHAPTER_TEXT).filter(([,entry])=>entry.alternative)));
- if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent,sceneAsset,choices,proposals};
+ if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent,sceneAsset,choices,proposals,WORK_SCENES};
  else root.GameEvents={create,choices,proposals,sceneAsset,story:kind=>CHAPTER_TEXT[kind],chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
 })(typeof window==='object'?window:globalThis);

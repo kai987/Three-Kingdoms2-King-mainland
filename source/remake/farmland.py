@@ -1,7 +1,7 @@
 """District land use. Physical areas in km², livestock food in ration equivalents."""
 from functools import lru_cache
 from typing import NamedTuple
-from . import economy_rules, grain_units
+from . import economy_rules, grain_units, public_works
 
 YIELD_DIVISOR = 31_000_000
 
@@ -122,16 +122,16 @@ def _worked(d, area, workers):
     return fields*labor//need, pasture*labor//need
 
 
-def _rate(d, grade, month):
+def _rate(d, grade, month, irrigation):
     factor = 1000+grade//2
-    return (200+d.soil)*factor, (200+d.forage)*factor*season(month)//1000
+    return (200+d.soil)*factor*(100+irrigation)//100, (200+d.forage)*factor*season(month)//1000
 
 
 def potential(game, key, row, town, workers, *, month=4, maximum=False, state=None):
     """Physical output before governance, crop sharing, damage and climate."""
     d = district(game, key, state)
     fields, pasture = (d.farm, d.pasture) if maximum else _worked(d,row['cropland'],workers)
-    crop, stock = _rate(d, limit(game,key) if maximum else row['land'], month)
+    crop, stock = _rate(d, limit(game,key) if maximum else row['land'], month, public_works.crop_bonus(state, key))
     output = fields*crop + pasture*stock
     return output*(100+economy_rules.TOWN_AGRICULTURE[town].grain_bonus_percent)//YIELD_DIVISOR
 
@@ -145,7 +145,7 @@ def details(game, state, key, row, town, workers):
     d = district(game,key,state)
     fields, pasture = d.split(row['cropland'])
     crops, grazed = _worked(d,row['cropland'],workers)
-    crop, stock = _rate(d, row['land'], state.month)
+    crop, stock = _rate(d, row['land'], state.month, public_works.crop_bonus(state, key))
     base = natural(game,state,key)
     peak = potential(game,key,row,town,0,month=state.month,maximum=True,state=state)
     scale = 2 if grain_units.current_rations() else 1

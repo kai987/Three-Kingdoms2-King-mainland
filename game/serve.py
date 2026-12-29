@@ -63,6 +63,48 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'staff-hired', 'staff-salary', 'succession', 'tactic', 'town-developed',
                    'transport-arrived', 'transport-departed', 'transport-returned', 'transport-weather',
                    'treasure-found', 'treasure-search-failed', 'treasure-sold', 'wedding', 'wu-southern-mission',
+                   # BEGIN work-scenes
+                   'works-xuxia',
+                   'works-shaopi',
+                   'works-tongque',
+                   'works-shitou',
+                   'works-ruxu',
+                   'works-jinhu',
+                   'works-bingjing',
+                   'works-lingyun',
+                   'works-zhuge',
+                   'works-jiangzhou',
+                   'works-baidi',
+                   'works-jiangroute',
+                   'works-jiuli',
+                   'works-shanhe',
+                   'works-jinniu',
+                   'works-jianmen',
+                   'works-dujiang',
+                   'works-qishan',
+                   'works-jieting',
+                   'works-chian',
+                   'works-longyou',
+                   'works-chencang',
+                   'works-chencangroad',
+                   'works-chengguo',
+                   'works-hefei',
+                   'works-baoxie',
+                   'works-ziwu',
+                   'works-tangluo',
+                   'works-repair',
+                   'works-luoyang',
+                   'works-huainan',
+                   'works-chishan',
+                   'works-taichu',
+                   'works-hanle',
+                   'works-yangan',
+                   'works-yinping',
+                   'works-zhaoming',
+                   'works-lexiang',
+                   'works-xiling',
+                   'works-lianhu',
+                   # END work-scenes
                    # BEGIN history-arc
                    'historical-arc-scarves',
                    'historical-arc-zhuo',
@@ -332,6 +374,9 @@ def historical_cover_static_assets():
     keys.extend(Path(name).stem for name in playable_catalogs()
                 if re.fullmatch(r'(?:campaigns|supplements)/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name))
     for key in keys:
+        if key[0].isdigit():
+            thumb = f'assets/loading/chapters/{key}.webp'
+            assets['/' + thumb] = (thumb, 'image/webp')
         for size in ('', '4k/'):
             path = f'assets/loading/history/{size}{key}.webp'
             if (HERE / path).is_file() and not (HERE / path).is_symlink():

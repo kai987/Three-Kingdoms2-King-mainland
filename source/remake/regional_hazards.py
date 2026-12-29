@@ -173,8 +173,10 @@ def events(catalog, state, data, date, turn, active):
         if month in season and draw('hail',city,limit=1000) < (24 if high else 10 if north else 5):
             strike(city,'hail',1+draw('hail-level',city,limit=3))
     if linked:
+        from . import public_works
         causes = linked_weather.water(catalog, data, date, turn, active, hits, draw, regional=regional,
-                                      local=local, snowing=snowing)
+                                      local=local, snowing=snowing,
+                                      protection=public_works.protections(state, turn))
         if dust:
             wet = set(data['habitat'].get(str(turn),{}).get('wet',()))
             for city in dust:

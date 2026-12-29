@@ -1,7 +1,7 @@
 """Local public works. Quotes are read-only, orders pre-fund one contract,
 and the council commits at most one shift per town per ten-day period.
 """
-from .works_catalog import BY_CITY, PLANS
+from .works_catalog import BY_CITY, OPTIONS, PLANS, RIVERS, ROADS, WATER
 
 FIELD = 'public_works'
 GOODS = ('timber', 'iron', 'tools')
@@ -33,19 +33,57 @@ def benefit(state, city, effect):
                if k in jobs and not jobs[k]['left'] and PLANS[k].effect == effect)
 
 
-def road_bonus(state, source, target, departure=None):
-    """Use only existing Qinling land legs, in either direction."""
+def crop_bonus(state, city):
+    jobs = records(state) if state else None
+    if not jobs:
+        return 0
+    return sum(WATER[k].crop for k in BY_CITY.get(city, ())
+               if k in WATER and k in jobs and not jobs[k]['left'])
+
+
+def protections(state, turn):
+    """Snapshot once for a weather step, including replay of an earlier turn."""
+    result = {}
+    for key, job in records(state).items():
+        if key not in WATER or job['left'] or job.get('water_since', turn+1) > turn:
+            continue
+        city = PLANS[key].city
+        risk = result.setdefault(city, dict(flood=0, drought=0))
+        for kind in risk:
+            risk[kind] = min(60, risk[kind] + getattr(WATER[key], kind))
+    return result
+
+
+def _capacity_bonus(state, keys, departure):
+    # An in-flight convoy keeps the limit at its own date of dispatch.
     jobs = records(state)
-    if not jobs or 'hanzhong' not in (source, target):
-        return 0
-    branch = {'fufeng': 'baoxie', 'jingzhao': 'ziwu'}.get(target if source == 'hanzhong' else source)
-    if not branch:
-        return 0
-    # The council completes jobs after departures. Old receipts must still
-    # validate against the bottleneck in force when the cargo was loaded.
     turn = state.turn if departure is None else departure
-    return sum(PLANS[k].gain for k in (branch, 'tangluo')
+    return sum((5 if k in WATER else PLANS[k].gain) for k in keys
                if k in jobs and not jobs[k]['left'] and jobs[k]['finish'] < turn)
+
+
+def river_bonus(state, route, departure=None):
+    return _capacity_bonus(state, RIVERS.get(route, ()), departure)
+
+
+def road_bonus(state, source, target, departure=None):
+    pair = (source, target) if source < target else (target, source)
+    return _capacity_bonus(state, ROADS.get(pair, ()), departure)
+
+
+def salvage(game, state, home):
+    """A one-off credit against contracted new timber, never inventory to sell."""
+    from . import route_network
+    path = ('wuchang', 'qichun', 'lujiang', 'danyang')
+    if any(c not in state.cities or state.cities[c].owner != home.owner for c in path):
+        return 0
+    needed = set(zip(path, path[1:]))
+    for leg in route_network.usable(game, state, home.owner):
+        if leg['mode'] == 'river':
+            needed.discard((leg['from'], leg['to']))
+        if not needed:
+            return 10
+    return 0
 
 
 def quota(state, city, date=None):
@@ -92,9 +130,10 @@ def workers(state, city, date=None):
     return hands
 
 
-def budget(plan, used):
+def budget(plan, used, reused=0):
     from .industry import PRICE
-    return plan.fee + sum((n - used.get(g, 0)) * PRICE[g] for g, n in plan.materials.items())
+    return plan.fee + sum((n - used.get(g, 0) - (reused if g == 'timber' else 0)) * PRICE[g]
+                          for g, n in plan.materials.items())
 
 
 def supplies(state, home):
@@ -123,15 +162,18 @@ def quote(game, state, home, key, capacity, supply):
     from . import industry, command_books
     plan = PLANS[key]
     town, (cash, grain) = supply
-    used = {g: min(n, industry.stock(town, g)) for g, n in plan.materials.items()} if town else {}
-    cost = budget(plan, used)
+    reused = salvage(game, state, home) if key == 'taichu' else 0
+    needs = plan.materials
+    needs['timber'] -= reused
+    used = {g: min(n, industry.stock(town, g)) for g, n in needs.items()} if town else {}
+    cost = budget(plan, used, reused)
     benefit = gain(game, state, plan)
     blocks = []
     if active(state, home.id):
         blocks.append('busy')
     if not capacity:
         blocks.append('people')
-    if not benefit and not (plan.effect == 'store' and 'public_granary' in state.extension):
+    if not benefit and key not in WATER and not (plan.effect == 'store' and 'public_granary' in state.extension):
         blocks.append('full')
     if home.gold < cost + cash:
         blocks.append('gold')
@@ -139,8 +181,21 @@ def quote(game, state, home, key, capacity, supply):
         blocks.append('grain')
     if not command_books.can_spend(state, home.owner, 'strategy'):
         blocks.append('book')
-    return dict(used=used, gold=cost, keepGold=cash, keepGrain=grain, blocks=blocks,
+    return dict(used=used, reused=reused, gold=cost, keepGold=cash, keepGrain=grain, blocks=blocks,
                 gain=benefit, hands=min(capacity, plan.crew))
+
+
+def effect_details(key):
+    """Share the immutable part of a work's description with event replays."""
+    plan = PLANS[key]
+    details = dict(effect=plan.effect)
+    if key in OPTIONS:
+        details['optional'] = True
+    if plan.effect == 'store':
+        details['storage'] = plan.gain
+    if key in WATER:
+        details['water'] = WATER[key]._asdict()
+    return details
 
 
 def view(game, state):
@@ -162,7 +217,8 @@ def view(game, state):
         row = dict(key=key, city=city, phase=phase, date=plan.date, title=plan.title,
                    source=plan.source, account=plan.account, crew=plan.crew, turns=3*plan.months,
                    materials=plan.materials, grain=plan.grain, fee=plan.fee, gold=budget(plan, {}),
-                   effect=plan.effect, gain=plan.gain, left=plan.shifts)
+                   gain=plan.gain, left=plan.shifts)
+        row.update(effect_details(key))
         if job:
             row.update(job)
         if home.owner == state.player and phase in ('ready', 'active'):
@@ -191,6 +247,8 @@ def start(state, home, key, offer, town):
     pool = state.extension.setdefault(strategy.KEY, strategy.new_pool())
     pool.setdefault(FIELD, {})[key] = dict(start=state.turn, left=plan.shifts,
         gold=offer['gold'], used=offer['used'], sponsor=home.owner)
+    if offer.get('reused'):
+        pool[FIELD][key]['reused'] = offer['reused']
 
 
 def order(game, state, home, data):
@@ -211,13 +269,16 @@ def commission(game, state, home, batch, gold_floor, grain_floor):
     if (home.owner == state.player or home.id not in BY_CITY or not enabled(game, state)
             or active(state, home.id)):
         return False
+    supply = capacity = None
     for key in BY_CITY[home.id]:
         plan = PLANS[key]
-        if (key in records(state) or key in ('ziwu', 'tangluo')
+        if (key in records(state) or key in OPTIONS
                 or not 0 <= (state.year-plan.date[0])*12 + state.month-plan.date[1] < 24):
             continue
-        supply = supplies(state, home)
-        offer = quote(game, state, home, key, available(state, home.id, batch), supply)
+        if supply is None:
+            supply = supplies(state, home)
+            capacity = available(state, home.id, batch)
+        offer = quote(game, state, home, key, capacity, supply)
         if (not offer['blocks'] and offer['hands'] == plan.crew and offer['gold'] <= home.gold//4
                 and plan.grain <= home.grain//4 and home.gold-offer['gold'] >= gold_floor
                 and home.grain-plan.grain >= grain_floor):
@@ -236,7 +297,12 @@ def shifts(state, pool):
 
 
 def advance(game, state, pool, assignments):
-    from . import strategy
+    from . import strategy, observer
+    # Legacy completed works lack a dated weather receipt. Do not change
+    # the weather already experienced or replayed from a pre-upgrade save.
+    for key, job in pool.get(FIELD, {}).items():
+        if key in WATER and not job['left'] and 'water_since' not in job:
+            job['water_since'] = state.turn + 1
     for key, hands in assignments.items():
         job = pool[FIELD][key]
         job['left'] -= hands
@@ -250,7 +316,13 @@ def advance(game, state, pool, assignments):
         elif plan.effect in ('court', 'store'):
             row['governance'] += actual
         job.update(finish=state.turn, gain=actual)
-        strategy.report(state, pool, state.cities[plan.city].owner, plan.city, 'public_complete', actual)
+        if key in WATER:
+            job['water_since'] = state.turn + 1
+        owner = state.cities[plan.city].owner
+        strategy.report(state, pool, owner, plan.city, 'public_complete', actual)
+        if owner == state.player or state.player == observer.SEAT:
+            game._emit_event(state, 'work_completed', city_ids=[plan.city], factions=[owner],
+                             audience='world', details=dict(project=key, gain=actual))
 
 
 def validate(game, state, pool, valid):
@@ -263,6 +335,13 @@ def validate(game, state, pool, valid):
         valid(plan.city in state.cities and type(job) is dict and type(job.get('left')) is int)
         running = job['left'] != 0
         fields = {'start', 'left', 'gold', 'used', 'sponsor'}
+        if 'water_since' in job:
+            valid(key in WATER and not running and type(job.get('finish')) is int
+                  and type(job['water_since']) is int and job['finish'] < job['water_since'] <= pool['settled']+1)
+            fields.add('water_since')
+        if 'reused' in job:
+            valid(key == 'taichu' and type(job['reused']) is int and job['reused'] == 10)
+            fields.add('reused')
         valid(set(job) == (fields if running else fields | {'finish', 'gain'}))
         valid(type(job['start']) is int and 1 <= job['start'] <= state.turn and
               isinstance(job['sponsor'], str) and job['sponsor'] in game.catalog.factions
@@ -271,7 +350,9 @@ def validate(game, state, pool, valid):
         used = job['used']
         valid(type(used) is dict and (not used or set(used) == set(GOODS)) and
               all(type(n) is int and 0 <= n <= plan.materials[g] for g, n in used.items()))
-        valid(type(job['gold']) is int and job['gold'] == budget(plan, used))
+        reused = job.get('reused', 0)
+        valid(used.get('timber', 0) + reused <= plan.timber)
+        valid(type(job['gold']) is int and job['gold'] == budget(plan, used, reused))
         if running:
             valid(plan.shifts-job['left'] <= plan.crew * max(0, pool['settled'] - job['start'] + 1))
         else:

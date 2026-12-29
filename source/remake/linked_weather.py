@@ -65,7 +65,7 @@ TROPICS = frozenset(
     'tamralipti madurai anuradhapura pyu halin shan ksetra funan oceo jinlin dunxun linyi panpan langyaxiu sidiao yediao'.split())
 
 
-def water(catalog, data, date, turn, active, hits, draw, *, regional=False, local=False, snowing=()):
+def water(catalog, data, date, turn, active, hits, draw, *, regional=False, local=False, snowing=(), protection=None):
     """Classify precipitation, then apply runoff or persistent soil deficit."""
     if not catalog.data.get('facility_rules', {}).get('disasters_enabled', True):
         return {}
@@ -147,6 +147,8 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False, loca
         threshold = base + saturated + thaw + storm_rain
         if (city in allowed['flood'] and city not in paid['flood'] and rain < threshold
                 and 'snow' not in now and city not in snowing):
+            if protection and city in protection and draw('irrigation', city, 'flood') < protection[city]['flood']:
+                continue
             level = 1 + int(rain*2 < threshold) + int(rain*5 < threshold)
             hits.setdefault(city, {})['flood'] = level
             record.setdefault('flood', []).append(city)
@@ -155,6 +157,8 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False, loca
                                'thaw' if rain < base+saturated+thaw else 'typhoon')
         elif (dry and (not normal or normal.mean > 0) and city in deficits and city in allowed['drought']
               and city not in paid['drought']):
+            if protection and city in protection and draw('irrigation', city, 'drought') < protection[city]['drought']:
+                continue
             level = 1 + int(rain >= 900) + int(rain >= 970)
             hits.setdefault(city, {})['drought'] = level
             record.setdefault('drought', []).append(city)

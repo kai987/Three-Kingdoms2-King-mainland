@@ -1,0 +1,73 @@
+對照與條件見 plan.json。首次失敗及其停止點如下。
+
+ERROR: setUpClass (test_remake_grain_flow.Circulation)
+TypeError: _rate() missing 1 required positional argument: 'irrigation'
+ERROR: setUpClass (test_remake_food.Food)
+TypeError: _rate() missing 1 required positional argument: 'irrigation'
+ERROR: setUpClass (test_remake_city_revenue.CityRevenue)
+TypeError: _rate() missing 1 required positional argument: 'irrigation'
+Ran 64 tests in 54.361s
+FAILED (errors=3)
+FAIL: test_real_river_capacity_includes_landings_but_not_parallel_roads (test_remake_public_works.PublicWorks.test_real_river_capacity_includes_landings_but_not_parallel_roads)
+AssertionError: 100 != 115
+Ran 15 tests in 5.460s
+FAILED (failures=1)
+橫屏首版截圖的右側文字收窄至單字，補入行寬與預算高度檢查。
+
+最終複測
+
+{"exact": 801, "patterns": 103, "terms": 66, "names": 2584}
+==> build/works2/check/chronology.log <==
+......................................................................................................................
+----------------------------------------------------------------------
+Ran 118 tests in 99.568s
+
+OK
+
+==> build/works2/check/dialogue.log <==
+dialogue: all 240 events, 73 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+
+==> build/works2/check/events.log <==
+events: 240 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+
+==> build/works2/check/hazards.log <==
+.....................................................................................................................
+----------------------------------------------------------------------
+Ran 117 tests in 54.560s
+
+OK
+
+==> build/works2/check/loading_cover.log <==
+209 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+
+==> build/works2/check/map_military.log <==
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+
+==> build/works2/check/order_confirm.log <==
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+
+==> build/works2/check/strategy.log <==
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+
+==> build/works2/check/supply.log <==
+.....................................................................................................
+----------------------------------------------------------------------
+Ran 101 tests in 92.591s
+
+OK
+
+==> build/works2/check/transport.log <==
+.....................................................................................
+----------------------------------------------------------------------
+Ran 85 tests in 61.513s
+
+OK
+30 openings x 2 extents, 28 dated proposals and 40 budgets verified
+
+靜態建置讀取當時的 HEAD 和工作目錄，內容雜湊以本輪實際建置為準。
+{"files": 6199, "bytes": 2142661199, "commit": "add8b20b36cab4ba3a841ac4fe1ca9506d09628f", "content_sha256": "5a7849482f013dc4b66fe086901fba096316b26c9ce47c40c35d0c21cc1c4c3a"}
+
+desktop 30 unmasked covers, 263 selected, 40 unique decoded banners, proposal and completion panoramas, 234 Chengdu, 149 gold, 540 grain, 9 shifts, confirmation, byte-identical reload, Japanese pass
+touch 30 unmasked covers, 263 selected, 40 unique decoded banners, proposal and completion panoramas, 234 Chengdu, 149 gold, 540 grain, 9 shifts, confirmation, byte-identical reload, Japanese pass

@@ -73,7 +73,7 @@ def _capacity(grade, hq, level):
 
 def _nominal(state, key, grade, hq, level):
     size = _capacity(grade, hq, level)
-    if key == 'wei' and state.extension.get('strategy_council', {}).get('public_works'):
+    if key in ('wei', 'hanzhong') and state.extension.get('strategy_council', {}).get('public_works'):
         from . import public_works
         size += size * public_works.benefit(state, key, 'store') // 100
     return size

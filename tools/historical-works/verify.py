@@ -11,7 +11,7 @@ from remake.campaign import Campaign, Catalog
 from remake.march_core import using_backend
 
 DATA = ROOT/'game/data'
-REPORT = ROOT/'docs/verification/historical-works/receipt.json'
+REPORT = ROOT/'docs/verification/works2/receipt.json'
 
 
 class Headless(Campaign):
@@ -48,6 +48,18 @@ def inspect(catalog):
 
 
 def verify():
+    banners = json.loads((REPORT.parent/'banners.json').read_text())
+    assert len(banners) == len({r['sha256'] for r in banners}) == 40
+    assert {r['key'] for r in banners} == works_catalog.PLANS.keys()
+    for row in banners:
+        assert row['out'] == 'game/assets/event-scenes/works-'+row['key']+'.webp'
+        assert sha(ROOT/row['out']) == row['sha256']
+        assert sha(ROOT/row['file']) == row['original']
+        x, y, w, h = row['crop']
+        assert w == 3*h and 0 <= x <= row['w']-w and 0 <= y <= row['h']-h
+    previews = sorted((ROOT/'game/assets/loading/chapters').glob('*.webp'))
+    assert len(previews) == len({sha(p) for p in previews}) == 30
+    assert all((p.parent.parent/'history'/p.name).is_file() for p in previews)
     prices = []
     for k,w in works_catalog.PLANS.items():
         # Independent fixed-price reconstruction, without the runtime price table.
@@ -57,7 +69,7 @@ def verify():
         gold = fee + 17*w.timber + 21*w.iron + 12*w.tools
         assert (w.shifts, w.grain, w.fee, public_works.budget(w, {})) == (shifts, grain, fee, gold)
         prices.append([k,w.city,w.date,w.crew,w.months,w.timber,w.iron,w.tools,fee,gold,grain])
-    assert (len(prices),len(works_catalog.EVENTS),len(canals.WORKS)) == (18,16,14)
+    assert (len(prices),len(works_catalog.EVENTS),len(canals.WORKS)) == (40,28,14)
     for k,w in works_catalog.EVENTS.items():
         assert historical_campaigns.RULES[k] == (w.date,w.date,(),())
         assert historical_campaigns.EVENT_CITIES[k] == (w.city,)
@@ -78,7 +90,10 @@ def verify():
              ROOT/'tests/test_remake_public_works.py',
              ROOT/'source/remake/works_catalog.py', ROOT/'source/remake/public_works.py',
              ROOT/'source/remake/canals.py']
-    return dict(baseline='d44d38f352e169ed5a101d9f1b31143ff014e1dd', seed=2026,
+    paths.extend([REPORT.parent/'plan.json', REPORT.parent/'prompts.json', REPORT.parent/'banners.json',
+                  ROOT/'tools/historical-works/banners.mjs', ROOT/'tools/historical-works/chapters.sh',
+                  *previews, *(p.parent.parent/'history'/p.name for p in previews)])
+    return dict(baseline='add8b20b36cab4ba3a841ac4fe1ca9506d09628f', seed=2026,
                 inputs={str(p.relative_to(ROOT)):sha(p) for p in paths},
                 columns='id city date crew months timber iron tools fee gold grain'.split(),
                 estimates=prices, samples=results)
@@ -91,4 +106,4 @@ if __name__ == '__main__':
         REPORT.write_text(evidence)
     elif REPORT.read_text() != evidence:
         raise SystemExit('Public works evidence differs from the recorded inputs or output')
-    print('30 openings x 2 extents, 16 dated proposals and 18 budgets verified')
+    print('30 openings x 2 extents, 28 dated proposals and 40 budgets verified')

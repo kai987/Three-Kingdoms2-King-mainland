@@ -741,6 +741,8 @@ def month_rollover(game, state):
             'drought' if state.month in _rule(game, 'drought_months') else None)
     if kind is None:
         return []
+    from . import public_works, regional_hazards
+    protection = public_works.protections(state, state.turn)
     configured = game.catalog.data.get('facility_disaster_cities', {})
     allowed = set(configured[kind]) if kind in configured else set(state.cities)
     results = []
@@ -751,6 +753,8 @@ def month_rollover(game, state):
         chance = (_rule(game, 'flood_mountain_chance') if terrain == 'mountain'
             else _rule(game, 'flood_plain_chance')) if kind == 'flood' else _rule(game, 'drought_chance')
         if state.rng.next() % 100 >= chance:
+            continue
+        if key in protection and regional_hazards.roll(state.seed, state.turn, 'irrigation', key, kind) < protection[key][kind]:
             continue
         results.append(apply_water_loss(game, state, city, kind))
     return results
