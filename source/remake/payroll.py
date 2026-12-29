@@ -67,9 +67,9 @@ def monthly_due(state, city):
     """Gross payroll for the same roster billed by pay_city."""
     due = dict(gold=0, grain=0)
     for officer in _paid_roster(state, city):
-        amount = wage(officer)
-        due['gold'] += amount['gold']
-        due['grain'] += amount['grain']
+        gold, grain = wage_pair(officer)
+        due['gold'] += gold
+        due['grain'] += grain
     return due
 
 def rules():

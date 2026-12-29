@@ -35,6 +35,7 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'earthquake', 'road-interrupted', 'road-restored',
                    'campaign-defeat', 'campaign-start', 'campaign-victory', 'city-captured',
                    'city-developed', 'city-founded', 'city-harvest', 'city-renamed', 'city-upgraded', 'civil-unrest',
+                   'court-decision', 'officer-unrest',
                    'defection', 'diplomacy-result', 'domestic-report', 'drought', 'duel-result',
                    'duel-started', 'equipment-acquired', 'equipment-bought', 'faction-coup',
                    'faction-coup-skipped', 'faction-ended', 'faction-founded',

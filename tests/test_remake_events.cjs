@@ -80,6 +80,21 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  return{events,modal,parent,doc,i18n,header,portraitRequests,drain,setView:v=>{current=v;},setBusy:v=>{busy=v;},setPreview:v=>{preview=v;}};
 }
 (async()=>{
+ for(const [kind,details,pattern] of [
+  ['officer_unrest',{outcome:'warning',loyalty:12,troops:500},/36.*75/],
+  ['court_decision',{op:'promote',bond:82},/扶正.*82/]
+ ]){
+  const item=row(1,kind,{details,audience:'world'});
+  assert(validEvent(item));
+  assert(!validEvent({...item,details:{}}));
+  const local=fixture([item]);
+  local.events.observe(view([item]),{newGame:true});local.drain();
+  assert.match(local.modal.innerHTML,pattern);
+  const foreign={...item,factions:['wei']},remote=fixture([foreign]);
+  remote.events.observe(view([foreign]),{newGame:true});remote.drain();
+  assert.equal(remote.modal.shows,0);
+  assert.equal(historyRows(view([foreign])).length,1);
+ }
  assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['shaking']}})),'earthquake');
  assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['tsunami']}})),'flood');
  const chronicled=row(1,'disaster_chronicle',{year:208,month:12,day:1,person_ids:[],city_ids:['nanjun'],factions:[],audience:'world',
@@ -203,7 +218,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   }
  }
  const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(proposals,k)&&!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,196);
+ assert.equal(sceneIds.length,198);
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
  for(const [kind,w] of workEntries){
@@ -251,7 +266,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,210,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,212,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');

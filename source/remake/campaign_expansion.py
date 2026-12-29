@@ -1524,6 +1524,10 @@ class ExpandedCampaign:
             from . import operations
             fields.add(operations.FIELD)
             operations.validate(self, state)
+        if 'civic_affairs' in x:
+            from . import civic_affairs
+            fields.add(civic_affairs.FIELD)
+            civic_affairs.validate(self, state)
         if 'grain_delivery' in x:
             from . import grain_delivery
             fields.add(grain_delivery.FIELD)

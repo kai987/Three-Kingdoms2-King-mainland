@@ -1212,6 +1212,9 @@ def _open_ai_queue(campaign, state):
 
     # Review once, after relief and diplomacy, before the city planner takes
     # its roster/treasury snapshot. Resumed queues never spend a second book.
+    if state.day == 1 and 'civic_affairs' in state.extension:
+        from . import civic_affairs
+        civic_affairs.mobilize(campaign, state)
     if state.day == 21 and 'households' in state.extension:
         from . import family_ai
         family_ai.review(campaign, state)

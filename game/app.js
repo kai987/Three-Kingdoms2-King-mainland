@@ -5,7 +5,7 @@ let cloudSave=null,cloudSaveUI=null;
 let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDevelopmentUI=null,diplomacyUI=null;
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
-let farmMode=0, realmSupport=false, winterSupply=false, familyMode='off', terrainMarch=true, landTrial=false;
+let farmMode=0, realmSupport=false, winterSupply=false, civicTrial=false, familyMode='off', terrainMarch=true, landTrial=false;
 let weatherLayerVisible=false,disasterMap=null;
 const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
@@ -1125,7 +1125,9 @@ function selectFaction(){
     `<option value="${n}" data-l10n-native="${GameI18n.locale}" ${farmMode===n?'selected':''}>${battlePlain(zh,ja)}</option>`).join('')}
   </select></label>
   <label id="support-settings" hidden>${battleText('協餉與守備（試行）','俸給支援と守備（試行）')}
-   <select id="realm-support"><option value="off">${battlePlain('關閉','無効')}</option><option value="on" ${realmSupport&&!winterSupply?'selected':''}>${battlePlain('跨城協餉、分流敗軍、小勢力留守','都市間の俸給支援・退却先の分散・小勢力の守備')}</option><option value="winter" ${winterSupply?'selected':''}>${battlePlain('協餉守備＋提前運糧、調防與守城保俸','俸給支援・守備＋早期輸送・転属・籠城支援')}</option></select>
+   <select id="realm-support"><option value="off">${battlePlain('關閉','無効')}</option><option value="on" ${realmSupport&&!winterSupply?'selected':''}>${battlePlain('跨城協餉、分流敗軍、小勢力留守','都市間の俸給支援・退却先の分散・小勢力の守備')}</option><option value="winter" ${winterSupply&&!civicTrial?'selected':''}>${battlePlain('協餉守備＋提前運糧、調防與守城保俸','俸給支援・守備＋早期輸送・転属・籠城支援')}</option>
+    <option value="civic" ${civicTrial?'selected':''}>${battlePlain('冬運保俸＋跨區押運、孤城借餉與兵變','冬季輸送・広域輸送・孤城の借入・武将の反乱')}</option></select>
+   <span id="civic-note" class="small" hidden>${battleText('一併啟用家族與人際關係。其他勢力可主動往來、調整婚姻。低忠武將可能嘩變，預警後有一個月可安撫。','家族と人間関係も有効になります。他勢力は交流や婚姻の見直しを行います。忠誠が低い武将は反乱を起こす恐れがあり、警告から一か月の猶予があります。')}</span>
   </label>
   <p class="small">${battleText('試行僅用於新局。自然糧產依城區地形、熱量、降水與河流決定。史實劇本選史實壽命時，部分武將會逐年成長。','試行は新規開始時のみ選べます。地形・気温・降水・河川で収穫が変化します。史実シナリオで寿命を史実にすると一部の武将が年代に応じて成長します。')}</p>
   <details class="seed-settings"><summary>随机种子</summary><label class="seed-label" for="seed">随机种子<input id="seed" type="number" min="1" max="4294967295" step="1" value="2026" aria-describedby="seed-help"></label><p id="seed-help" class="small">控制招募、战斗等随机判定；相同种子与操作可重现战局。</p></details></details></div>`;
@@ -1266,10 +1268,14 @@ function selectFaction(){
   $('#family-mode').onchange=event=>{familyMode=event.target.value;};
   $('#terrain-march').onchange=event=>{terrainMarch=event.target.value==='gis';};
   $('#field-area').onchange=event=>{landTrial=event.target.value==='on';};
-  $('#realm-support').onchange=event=>{realmSupport=event.target.value!=='off';winterSupply=event.target.value==='winter';};
+  $('#realm-support').onchange=event=>{realmSupport=event.target.value!=='off';civicTrial=event.target.value==='civic';winterSupply=civicTrial||event.target.value==='winter';selectFood();};
   const selectFood=()=>{
    $('#support-settings').hidden=farmMode<28;
    $('#realm-support').disabled=farmMode<28;
+   const civic=farmMode>=28&&civicTrial;
+   $('#civic-note').hidden=!civic;
+   $('#family-mode').disabled=civic;
+   $('#family-mode').value=civic?'social':familyMode;
    $('#field-area').disabled=farmMode>=13;
    $('#field-area').value=landTrial||farmMode>=13?'on':'off';
   };
@@ -1278,13 +1284,14 @@ function selectFaction(){
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
   bindNumberInput($('#seed'));
   const start=async f=>{
+   const family=$('#family-mode').value;
    const seed=clampNumberInput($('#seed'),true);
    if(!Number.isInteger(seed)||seed<1||seed>4294967295)return notice('随机种子请填写1到4294967295之间的整数。',true);
    const pending=setupPreview;setupPreview=null;
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(familyMode!=='off'?{households:true}:{}),...(familyMode==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(farmMode>=28&&civicTrial?{civic_affairs:true}:{}),...(family!=='off'?{households:true}:{}),...(family==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);

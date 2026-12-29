@@ -2067,6 +2067,31 @@
         "map",
         "logistics"
       ]
+    },
+    "tests/test_remake_civic.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_diannong.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_public_works.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
     }
   }
 }

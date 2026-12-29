@@ -1668,3 +1668,8 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #inspector .setup-summary-copy strong[data-world-title]{
  font-size:clamp(17px,10cqi,42px);letter-spacing:.04em;gap:.32em;text-wrap:balance
 }
+
+#inspector.setup-menu #support-settings select{max-inline-size:100%}
+#inspector.setup-menu #civic-note:not([hidden]){
+ display:block;margin-block:6px 10px;color:#f1dbad;font:15px/1.55 var(--prose)
+}

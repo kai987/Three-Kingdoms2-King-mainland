@@ -629,9 +629,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         state = state or self.state
         if state is None:
             return None
-        value = asdict(state)
-        value['officers'] = {str(k): v for k, v in value['officers'].items()}
-        return value
+        # Detach the same declared records as the worker. Only decode bytes
+        # just produced from this in-memory transaction, never save files.
+        return pickle.loads(pickle.dumps(_wire_state(state), protocol=5))
 
     def view(self):
         with self.lock, grain_units.using(self.state), reading_marches(self, self.state), agriculture.reading_duty(self, self.state):
@@ -882,6 +882,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         if payload['winter_supply'] is not True or 'realm_support' not in payload:
                             raise GameError('冬運保俸需啟用協餉守備。')
                         candidate.extension[operations.FIELD]['winter_supply'] = True
+                    if 'civic_affairs' in payload:
+                        from . import civic_affairs
+                        if payload['civic_affairs'] is not True:
+                            raise GameError('民政試行需啟用冬運保俸及家族人際關係。')
+                        civic_affairs.configure(candidate)
                     if campaign_id is not None:
                         candidate.extension['campaign_id'] = campaign_id
                 elif kind == 'observer_control' and self.state is not None:
@@ -959,6 +964,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         self._reconcile_factions(candidate)
                     self._synchronize_siege(candidate)
                 if kind != 'observer_control':
+                    if (kind != 'new' and candidate.turn != self.state.turn and candidate.day == 1
+                            and 'civic_affairs' in candidate.extension):
+                        from . import mutiny
+                        mutiny.review(self, candidate)
                     city_development.synchronize(self,candidate)
                     record_events(self, self.state, candidate, kind, payload)
                     historical_campaigns.process(self,candidate)

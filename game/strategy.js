@@ -529,6 +529,20 @@
    (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city)+
    (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):p.profile?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
  }
+ function civicFamily(ctx){
+  const {game,t}=ctx,trial=game.extension?.civic_affairs;
+  if(!trial)return '';
+  const warning=trial.warnings[game.player],c=trial.counts;
+  let notice='';
+  if(warning){
+   const who=escape(ctx.name(warning.actor)),where=escape(ctx.city(warning.city));
+   notice='<p data-civic-warning role="status">'+t(`${where}的${who}可能起兵。下月前將忠誠提高到 36，或將與君主的親善提高到 75。`,`${where}の${who}に反乱の恐れ。来月までに忠誠を36、または君主との親善を75まで上げてください。`)+'</p>';
+  }
+  return notice+'<details data-civic-family><summary>'+t('各勢力婚姻與往來 · 本局累計','各勢力の婚姻と交流・累計')+'</summary>'+
+   '<p>'+t(`拜訪 ${c.visit}　贈寶 ${c.gift}　結義 ${c.sworn}　收徒 ${c.mentor}`,`訪問 ${c.visit}　贈答 ${c.gift}　義兄弟 ${c.sworn}　師弟 ${c.mentor}`)+'</p>'+
+   '<p>'+t(`和離 ${c.separate}　休妻 ${c.repudiate}　遣妾 ${c.dismiss}　扶正 ${c.promote}　解除聯姻 ${c.break_treaty}`,`協議離婚 ${c.separate}　離縁 ${c.repudiate}　側室の離縁 ${c.dismiss}　昇格 ${c.promote}　政略結婚の解消 ${c.break_treaty}`)+'</p>'+
+   '<p>'+t('只統計自動決策。婚後三年內及孕期不主動離婚。離婚後兩年暫緩再婚，五年內不與原配復婚。','自動決定のみ集計。結婚後3年未満や懐妊中は離縁せず、離縁後2年は再婚を、5年は復縁を控えます。')+'</p></details>';
+ }
  function familyRules(t,book){
   const rates=book.rates.map(([from,rate],i)=>{
    const to=(book.rates[i+1]?.[0]??(book.last_birth+1))-1;
@@ -549,7 +563,7 @@
    const {catalog,t,city,id}=ctx,book=catalog.council.families;
    if(!book)return '<h3>'+t('家族試行','家族の試行')+'</h3><p>'+t('本勢力可手動配婚、聯姻及招親。其他勢力會自動安排婚事。新推薦的文吏按現役人數調整男女比例，原有人物不變。','自勢力の縁組・外交婚・配偶者探しは手動で、他勢力の縁組は自動で進みます。新しい文吏の男女比は現役人数に応じて変動します。')+'</p>'+button('family_enable',t('本局啟用','この戦役で有効にする'));
    const own=ownMatches(ctx);
-   return socialPanel(ctx,book)+'<h3>'+escape(city(id))+t(' · 安排婚姻','・縁組')+'</h3>'+
+   return civicFamily(ctx)+socialPanel(ctx,book)+'<h3>'+escape(city(id))+t(' · 安排婚姻','・縁組')+'</h3>'+
     '<p>'+t('男滿 15 歲、女滿 13 歲可婚配。子女出生即登記，滿 15 歲方可入仕。','男性は15歳、女性は13歳から縁組できます。子は誕生時に家系図に載り、15歳から仕官できます。')+'</p>'+familyRules(t,book)+
     (own.length?'<fieldset class="family-arrange">'+
      field(t('名分','区分'),select('union',[
@@ -1350,6 +1364,7 @@
      line(t('上旬民購／官購','前旬の民間購入／官買い'),fmt(flow.private)+'／'+fmt(flow.procured))+
      line(t('上旬官付／賒購','前旬の支払い／掛け買い'),flow.cost+'／'+flow.borrowed+' 金')+
      line(t('本月還款／尚欠','今月の返済／残債'),flow.repaid+'／'+flow.due+' 金')+
+     (game.extension.civic_affairs?line(t('本城借餉未還','俸給借入残高'),fmt(game.extension.civic_affairs.loans[id]||0)+' 金'):'')+
      (flow.debtAid!==undefined?
       line(t('協還市欠 · 受／助','市場への返済支援 · 受／払'),flow.debtAid+'／'+flow.debtSent+' 金')+
       line(t('售貨籌俸','俸給に充てる売上'),flow.raised+' 金')+
@@ -1363,6 +1378,9 @@
      '<p class="small">'+(winter?
       t('口糧與俸糧共用市集額度。委任後，十一月至二月或受敵時的俸糧可賒至三個月供應額，平時俸糧限一個月。先留俸與工程款，再還欠款。','食糧と俸給米は共通の掛け枠を使います。委任時の俸給米は平時は市の月間供給額まで、11月から2月と敵の接近時は3か月分まで。俸給と工事費を残して返済します。'):
       t('冬季缺糧可向市集賒購，最高按一個月供應量折價。先留俸與工程款，再還欠款。','冬の不足時は市の月間供給額を上限に掛け買い。俸給と工事費を残して返済します。'))+'</p>'+
+     (game.extension.civic_affairs?'<p class="small" data-civic-loan>'+t(
+      '借餉另計。委任籌俸後，只借本月未能支付的金俸，最多借三個月，額度另受稅收與市集規模限制。易主後本城仍須償還。',
+      '俸給の借入は別枠です。俸給調達を委任すると今月の不足分だけを借ります。上限は3か月分で、税収と市場規模にも左右されます。支配勢力が変わっても都市に債務が残ります。')+'</p>':'')+
      '<p>'+(authority(ctx)?t('餘糧經營委任','余剰糧の委任'):t('本城經營委任','この都市の経営委任'))+' · '+((authority(ctx)?.rights.grain??local.towns[id].auto)?t('已啟用','有効'):t('關閉','無効'))+'</p>'+
      '<p class="small">'+(winter?
       t('七月至二月預調糧食，春夏不足兩個月用量時也可求援。扣除在途與待入庫糧，每勢力每月最多兩城訂糧，到貨後入倉。','7月から2月に先行輸送し、春夏も備蓄が2か月分を切れば要請できます。輸送中と入庫待ちを引き、毎月各勢力2都市まで発注。到着時に入庫します。'):

@@ -508,15 +508,16 @@ def _household_index(state):
     return homes, locations, wives
 
 
-def _changes(state, row, index):
+def _changes(state, row, index, *, owner=None):
     """The server supplies the same offers for the family panel and final check."""
+    owner = state.player if owner is None else owner
     if not _active(state, row):
         return {}
     homes, locations, wives = index
     a, b = row['parents']
     father, mother = locations.get(a), locations.get(b)
     courts = {c.owner for c in (father, mother) if c and c.owner in homes and c.owner != 'neutral'}
-    if state.player not in courts:
+    if owner not in courts:
         return {}
     foreign = row.get('partner')
     # The only historical wedding in legacy campaigns is the Sun–Liu transfer.
@@ -528,22 +529,22 @@ def _changes(state, row, index):
     if treaty:
         # Use the original signatories when known, including after a wedding transfer.
         other = None
-        if state.player in (row['owner'], foreign):
-            original = foreign if state.player == row['owner'] else row['owner']
+        if owner in (row['owner'], foreign):
+            original = foreign if owner == row['owner'] else row['owner']
             if original in homes:
                 other = original
         if not other:
-            other = next((k for k in courts if k != state.player), None)
-        loss = min(DIPLOMATIC_LOSS, diplomacy.relation(state, state.player, other)) if other else 0
+            other = next((k for k in courts if k != owner), None)
+        loss = min(DIPLOMATIC_LOSS, diplomacy.relation(state, owner, other)) if other else 0
         offers['break_treaty'] = dict(other=other, loss=loss)
     elif secondary:
-        if father and father.owner == state.player:
+        if father and father.owner == owner:
             offers['dismiss'] = {}
     else:
         offers['separate'] = {}
-        if father and father.owner == state.player:
+        if father and father.owner == owner:
             offers['repudiate'] = dict(loss=PERSONAL_LOSS)
-    if secondary and a not in wives and father and father.owner == state.player:
+    if secondary and a not in wives and father and father.owner == owner:
         offers['promote'] = {}
     if officer_bonds.graph(state):
         for op,info in offers.items():
@@ -553,15 +554,15 @@ def _changes(state, row, index):
     return {op: dict(info, gold=CHANGE_COSTS[op]) for op, info in offers.items()}
 
 
-def _change(state, home, data):
+def _change(state, home, data, *, ai_index=None):
     check_keys(data, 'pair', 'op')
     check(FIELD in state.extension)
     rows = state.extension[FIELD]['couples']
     i, op = data['pair'], data['op']
     check(staff._int(i, 0, len(rows) - 1) and type(op) is str)
     row = rows[i]
-    index = _household_index(state)
-    offer = _changes(state, row, index).get(op)
+    index = ai_index if ai_index is not None else _household_index(state)
+    offer = _changes(state, row, index, owner=home.owner if ai_index is not None else None).get(op)
     check(offer and home.gold >= offer['gold'])
     command_books.spend(state, home, 'strategy')
     home.gold -= offer['gold']

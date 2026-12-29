@@ -1463,7 +1463,7 @@ def supply_shortages(state, target, gold_goal, grain_goal):
 
 def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_officers=(),
                        max_turns=None, require_return=False, economy_plan=None, seasonal=False,
-                       reserve_at_arrival=False):
+                       reserve_at_arrival=False, payroll_floors=None):
     """Choose an eligible rear escort and move real cargo through the shared order."""
     from . import transport_emergency
     owner = target.owner
@@ -1500,10 +1500,14 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
     groups, candidates = {}, []
     def grain_floor(source, policy):
         row = economy_plan.budgets.get(source.id) if economy_plan is not None else None
+        if payroll_floors is not None:
+            return max(payroll_floors[source.id][1], policy['reserve_grain'])
         return (max(row['safety_reserve'], row['minimum_export_floor'], policy['reserve_grain'])
                 + row['reserved_grain'] if row else policy['reserve_grain'])
 
     for source in state.cities.values():
+        if payroll_floors is not None and source.id not in payroll_floors:
+            continue
         if (source.owner != owner or source.id == target.id
                 or transport_capacity.dispatch_blocker(state,source,active_origins)
                 or source.id in threatened or pool['receipts'].get('city:' + source.id, 0) > state.turn
@@ -1516,7 +1520,10 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
                 or source.grain < policy['reserve_grain']
                 or _present_count(game, state, source) <= policy['reserve_officers']):
             continue
-        gold = min(gold_need, policy['max_gold'], source.gold - policy['reserve_gold'])
+        keep = policy['reserve_gold']
+        if payroll_floors is not None:
+            keep = max(keep, payroll_floors[source.id][0])
+        gold = min(gold_need, policy['max_gold'], source.gold - keep)
         grain = min(policy['max_grain'], grain_room, source.grain - grain_floor(source, policy))
         if not gold and not (grain_goal and grain > 0 and (forecast or current_grain_need)):
             continue

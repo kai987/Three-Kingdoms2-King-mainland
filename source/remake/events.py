@@ -70,6 +70,8 @@ DETAILS = {
     'city_upgraded': {'from_tier','to_tier','income'},
     'city_renamed': {'from_name', 'to_name'},
     'city_captured': {'previous_owner'},
+    'officer_unrest': {'outcome', 'loyalty', 'troops'},
+    'court_decision': {'op', 'bond'},
     'city_harvest': {'bonuses'},
     'faction_founded': {'founding_id','reason','reserves'},
     'faction_founding_skipped': {'founding_id','reason','reserves'},
@@ -579,6 +581,12 @@ def transition(campaign, before, after, kind, payload):
                  city_ids=homes, factions=[previous.faction_id] if previous.faction_id else [],
                  details=dict(released_troops=previous.troops), audience='world')
         elif previous.faction_id != officer.faction_id and officer.faction_id in campaign.catalog.factions:
+            # A revolt already records its own origin, destination and troops.
+            if 'civic_affairs' in after.extension and after.player in (previous.faction_id,officer.faction_id):
+                if any(r['turn']==after.turn and r['kind']=='officer_unrest'
+                       and r['details']['outcome']=='defected' and officer.person_id in r['person_ids']
+                       for r in after.extension['events']['items']):
+                    continue
             # Only personnel changes involving this player interrupt play.
             if after.player not in (previous.faction_id, officer.faction_id):
                 continue
@@ -732,6 +740,25 @@ def validate(campaign, state):
             event_details = {key: value for key, value in event_details.items() if key != 'grain_receipt'}
         if not value_ok(event_details):
             raise ValueError('Campaign event JSON value')
+        if row['kind'] in ('court_decision', 'officer_unrest'):
+            if ('civic_affairs' not in state.extension or row['audience'] != 'world'
+                    or set(event_details) != DETAILS[row['kind']]):
+                raise ValueError('Civic event identity')
+            if row['kind'] == 'court_decision':
+                from .households import CHANGE_COSTS
+                if (type(event_details['op']) is not str or event_details['op'] not in CHANGE_COSTS or type(event_details['bond']) is not int
+                        or not 0 <= event_details['bond'] <= 100 or len(row['person_ids']) > 2
+                        or len(row['city_ids']) != 1 or len(row['factions']) not in (1, 2)):
+                    raise ValueError('Court decision event')
+            else:
+                outcome = event_details['outcome']
+                size = 2 if outcome == 'defected' else 1
+                if (outcome not in ('warning', 'averted', 'defected', 'suppressed')
+                        or type(event_details['loyalty']) is not int or not 0 <= event_details['loyalty'] <= 100
+                        or type(event_details['troops']) is not int or event_details['troops'] < 0
+                        or row['day'] != 1 or len(row['person_ids']) != 1
+                        or len(row['city_ids']) != size or len(row['factions']) != size):
+                    raise ValueError('Officer unrest event')
         if row['kind'] == regional_hazards.EVENT:
             regional_hazards.validate_event(state, row)
         if row['kind'] == historical_disasters.EVENT and historical_disasters.ledger(state) is None:

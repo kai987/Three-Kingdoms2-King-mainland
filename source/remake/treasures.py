@@ -447,11 +447,14 @@ def auto_turn(game, state, owner, *, food_priority=()):
         return []
     budget, results = policy['gold_budget'], []
     away = game._march_ids(state) | _battle_ids(state)
+    # Treasury orders cannot transfer a town. Reuse the ordered references
+    # only for this pass, reading actors, stock and available books afresh.
+    holdings = sorted((k, c) for k, c in state.cities.items() if c.owner == owner)
     for _ in range(command_books.MAXIMUM):
         completed = len(results)
-        for key, city in sorted(state.cities.items()):
-            if city.owner != owner or not command_books.can_spend(state, owner):
-                continue
+        for key, city in holdings:
+            if not command_books.can_spend(state, owner):
+                break
             actor = _governor(game, state, city, pool['cities'][key], away=away)
             if not _present(game, state, city, actor, unused=True, away=away):
                 continue
@@ -499,11 +502,14 @@ def ai_idle_turn(game, state, owner, *, food_priority=()):
         return []
     policy, results = pool['factions'][owner], []
     away = game._march_ids(state) | _battle_ids(state)
+    # Treasury orders cannot transfer a town. Reuse the ordered references
+    # only for this pass, reading actors, stock and available books afresh.
+    holdings = sorted((k, c) for k, c in state.cities.items() if c.owner == owner)
     for _ in range(command_books.MAXIMUM):
         completed = len(results)
-        for key, city in sorted(state.cities.items()):
-            if city.owner != owner or not command_books.can_spend(state, owner):
-                continue
+        for key, city in holdings:
+            if not command_books.can_spend(state, owner):
+                break
             actors = [ident for ident in city.roster.officer_ids
                       if _present(game, state, city, ident, unused=True, away=away)]
             if not actors:

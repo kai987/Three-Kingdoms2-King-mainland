@@ -292,6 +292,9 @@ def in_kind(game, state):
             if realm_support.enabled(state):
                 realm_support.emergency_pay(state, groups, accounts, payrolls)
             grain_security.clearing(game, state, accounts, groups, payrolls, offers)
+            if 'civic_affairs' in state.extension:
+                from . import civic_affairs
+                civic_affairs.bridge(state, accounts, payrolls)
 
 
 def check_stipend(row, check):

@@ -114,6 +114,8 @@ def _month(state):
 
 def _rules(game):
     values = game.catalog.data.get('city_development_rules', {})
+    if type(values) is dict and not values:
+        return RULES.copy()
     if not isinstance(values, dict) or set(values)-set(RULES):
         raise ValueError('City development rule fields')
     result = dict(RULES, **values)

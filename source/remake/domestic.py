@@ -1165,9 +1165,11 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
     trader = state.officers.get(specialists.assigned(post,'trade',workers))
     seats = public_granary.owner_seat(game, state, owner) if civil or trader else {}
     frontiers = {city.id for city in logistics._fronts(game, state, owner)} if hold_grain else set()
-    for key, city in sorted(state.cities.items(), key=lambda row: (row[0] not in priority_fronts, row[0])):
-        if city.owner != owner:
-            continue
+    # Sort this realm's holdings only. Filtering first preserves the same
+    # front/city order without sorting the entire world for every faction.
+    holdings = (c for c in state.cities.values() if c.owner == owner)
+    for city in sorted(holdings, key=lambda c: (c.id not in priority_fronts, c.id)):
+        key = city.id
         row = _pool(state)['cities'][key]
         if row['last_work_turn'] == state.turn:
             continue

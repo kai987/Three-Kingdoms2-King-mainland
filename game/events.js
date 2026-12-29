@@ -366,6 +366,7 @@
   historical_dingjun:['定軍山交鋒','定軍山の戦い'],
   historical_nanzhong:['諸葛亮南征','諸葛亮の南征'],
   historical_liaodong:['魏軍征討遼東','魏軍の遼東遠征'],
+  officer_unrest:['武將兵變','武将の反乱'],court_decision:['婚姻變動','婚姻の変化'],
   city_founded:['新城建置','新都市の開設'],city_captured:['城池易主','都市の陥落'],
   city_upgraded:['都市擴建','都市の発展'],city_renamed:['城名顯示變更','都市名表示の変更'],
   city_developed:['都市開發','都市の開発'],civil_unrest:['統治不穩','統治の不安定化'],city_harvest:['九月豐收','九月の豊作'],
@@ -636,6 +637,18 @@
    (belt||typeof d.event==='string'&&/^quake-[0-9]+-(?:[0-9]|1[0-8])$/.test(d.event))&&
    typeof d.piece==='string'&&/^[0-9a-f]{16}$/.test(d.piece)&&Number.isSafeInteger(d.duration)&&d.duration>=1&&d.duration<=3;
  }
+ function validCivic(row){
+  const d=row.details;
+  if(row.audience!=='world')return false;
+  if(row.kind==='court_decision')return Object.keys(d).length===2&&
+   ['separate','repudiate','dismiss','promote','break_treaty'].includes(d.op)&&
+   Number.isInteger(d.bond)&&d.bond>=0&&d.bond<=100&&row.person_ids.length<=2&&
+   row.city_ids.length===1&&[1,2].includes(row.factions.length);
+  const size=d.outcome==='defected'?2:1;
+  return row.day===1&&Object.keys(d).length===3&&['warning','defected','suppressed','averted'].includes(d.outcome)&&
+   Number.isInteger(d.loyalty)&&d.loyalty>=0&&d.loyalty<=100&&Number.isSafeInteger(d.troops)&&d.troops>=0&&
+   row.person_ids.length===1&&row.city_ids.length===size&&row.factions.length===size;
+ }
  function validEvent(row,cityCount=Number.MAX_SAFE_INTEGER,denominator=1000,grainScale=denominator===50?10:1000/denominator,individual=false){
   if(row?.kind==='diplomacy_result'&&!validDiplomacyEvent(row))return false;
   if(Object.hasOwn(SOUTHERN_MISSION,row?.kind)&&!validSouthernMission(row))return false;
@@ -648,7 +661,8 @@
   return !!row&&Number.isSafeInteger(row.id)&&row.id>0&&Object.hasOwn(KINDS,row.kind)&&['player','world'].includes(row.audience)&&
    Number.isSafeInteger(row.year)&&row.year>0&&Number.isInteger(row.month)&&row.month>=1&&row.month<=12&&[1,11,21].includes(row.day)&&Number.isSafeInteger(row.turn)&&row.turn>0&&
    ['person_ids','city_ids','factions'].every(key=>Array.isArray(row[key])&&row[key].every(id=>typeof id==='string'&&id.length<=128))&&
-   !!row.details&&typeof row.details==='object'&&!Array.isArray(row.details)&&(!STAFF.has(row.kind)||validStaffEvent(row,cityCount))&&(!TREASURY.has(row.kind)||validTreasuryEvent(row))&&(!FACILITIES.has(row.kind)||validFacilityEvent(row,grainScale))&&(!CITY_OPERATIONS.has(row.kind)||validCityDevelopmentEvent(row,individual))&&(row.kind!=='battle_supply_exhausted'||validBattleSupplyEvent(row,denominator))&&(row.kind!=='battle_result'||!Object.hasOwn(row.details,'coalition')||validCoalitionCapture(row))&&(!EQUIPMENT.has(row.kind)||validEquipmentEvent(row))&&(!OPERATIONS.has(row.kind)||validOperationEvent(row,cityCount))&&(!SUPPLY.has(row.kind)||validSupplyEvent(row))&&(!FOUNDINGS.has(row.kind)||validFoundingEvent(row))&&(!COUPS.has(row.kind)||validCoupEvent(row))&&(!Object.hasOwn(HISTORICAL_CAMPAIGNS,row.kind)||validHistoricalCampaign(row,grainScale))&&(!Object.hasOwn(THREE_VISITS,row.kind)||validThreeVisit(row))&&(row.kind!=='city_upgraded'||validSizeEvent(row))&&(row.kind!=='city_renamed'||validNameEvent(row))&&(row.kind!=='tactic'||validTacticEvent(row));
+   !!row.details&&typeof row.details==='object'&&!Array.isArray(row.details)&&
+   (!['officer_unrest','court_decision'].includes(row.kind)||validCivic(row))&&(!STAFF.has(row.kind)||validStaffEvent(row,cityCount))&&(!TREASURY.has(row.kind)||validTreasuryEvent(row))&&(!FACILITIES.has(row.kind)||validFacilityEvent(row,grainScale))&&(!CITY_OPERATIONS.has(row.kind)||validCityDevelopmentEvent(row,individual))&&(row.kind!=='battle_supply_exhausted'||validBattleSupplyEvent(row,denominator))&&(row.kind!=='battle_result'||!Object.hasOwn(row.details,'coalition')||validCoalitionCapture(row))&&(!EQUIPMENT.has(row.kind)||validEquipmentEvent(row))&&(!OPERATIONS.has(row.kind)||validOperationEvent(row,cityCount))&&(!SUPPLY.has(row.kind)||validSupplyEvent(row))&&(!FOUNDINGS.has(row.kind)||validFoundingEvent(row))&&(!COUPS.has(row.kind)||validCoupEvent(row))&&(!Object.hasOwn(HISTORICAL_CAMPAIGNS,row.kind)||validHistoricalCampaign(row,grainScale))&&(!Object.hasOwn(THREE_VISITS,row.kind)||validThreeVisit(row))&&(row.kind!=='city_upgraded'||validSizeEvent(row))&&(row.kind!=='city_renamed'||validNameEvent(row))&&(row.kind!=='tactic'||validTacticEvent(row));
  }
  function validHarvest(row,cityCount){
   const {details,city_ids:cities,person_ids:people,factions}=row;
@@ -1287,6 +1301,17 @@
     case 'city_upgraded':{
      const tiers={normal:text('通常都市','通常都市'),large:text('大都市','大都市'),giant:text('巨大都市','巨大都市')},income=d.income||{};
      return text(`${c}於${row.year}年${row.month}月由${tiers[d.from_tier]||'大都市'}升為${tiers[d.to_tier]||'巨大都市'}。本作設定的基準月產為金${income.gold??0}、糧${income.grain??0}、預備兵${income.reserves??0}。實際月產請見都市情報。`,`${row.year}年${row.month}月、${c}が${tiers[d.from_tier]||'大都市'}から${tiers[d.to_tier]||'巨大都市'}へ発展しました。本作独自の基準月産は金${income.gold??0}・糧${income.grain??0}・予備兵${income.reserves??0}です。実際の月産は都市情報で確認できます。`);
+    }
+    case 'officer_unrest':{
+     const who=n.people[0]||p,place=n.cities[0]||c;
+     if(d.outcome==='warning')return text(`${place}・${who}（忠誠 ${d.loyalty}，兵 ${d.troops}）下月前忠誠達 36 或與君主親善達 75，可平息兵變。`,`${place}・${who}（忠誠${d.loyalty}・兵${d.troops}）来月までに忠誠36か君主との親善75で鎮静。`);
+     if(d.outcome==='averted')return text(`${place}的兵變危機已解除。`,`${place}での反乱の危機は去りました。`);
+     if(d.outcome==='defected')return text(`${who}在${place}起兵，率 ${d.troops} 人投奔${n.cities[1]}。`,`${who}が${place}で挙兵し、${d.troops} 人を率いて${n.cities[1]}へ寝返りました。`);
+     return text(`${place}平定兵變，${who}下野，所部 ${d.troops} 人交回守軍。`,`${place}の反乱は鎮圧され、${who}は下野。配下 ${d.troops} 人は守備隊に戻りました。`);
+    }
+    case 'court_decision':{
+     const op={separate:text('和離','協議離婚'),dismiss:text('遣妾','側室の離縁'),repudiate:text('休妻','離縁'),promote:text('扶正','正室への昇格'),break_treaty:text('解除外交聯姻','政略結婚の解消')}[d.op];
+     return `${n.people.join('・')||f} · ${op} · ${text('親善','親善度')} ${d.bond}`;
     }
     case 'city_captured':{const owner=n.factions[0]||f;return text(`${c}的歸屬改為${owner}。駐軍及資源已結算。`,`${c}は${owner}の支配下となりました。守備隊と資源は精算済みです。`);}
     case 'battle_started':return observing?text(`${c}發生交戰，雙方由 AI 指揮。`,`${c}で戦闘が始まりました。両軍ともAIが指揮します。`):text(`${c}發生交戰。請依兵力、地形與敵軍狀態選擇行動。`,`${c}で戦闘が始まります。兵力・地形・敵の状態を見て行動を選びましょう。`);
