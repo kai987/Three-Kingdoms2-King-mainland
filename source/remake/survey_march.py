@@ -24,7 +24,15 @@ for _key in ('cangwu:yulin:land', 'gaoliang:yulin:land', 'gaoliang:yulin:land@0-
     GUANGXIN[_key] = ([*_access[:-1], [*_bridge[:3], 189, *_bridge[4:]]], _water)
 
 
-def identity(original, previous=False):
+PUNJAB = 'taxila:mathura:land'
+# Same vertices, distance and elevation. Five bank-to-bank ferries identified
+# by the new survey instead of two. Earlier saves retain their old timing.
+PUNJAB_ACCESS = [[*BASE[PUNJAB][0][0][:4], 5, BASE[PUNJAB][0][0][5]]]
+
+
+def identity(original, previous=False, *, punjab=False):
+    if not previous and punjab:
+        return sha256(('survey-3:' + VERSION + ':guangxin-1:punjab-1:' + original).encode()).hexdigest()
     if not previous:
         return sha256(('survey-2:' + VERSION + ':guangxin-1:' + original).encode()).hexdigest()
     return sha256(('survey-1:' + VERSION + ':' + original).encode()).hexdigest()
@@ -102,7 +110,7 @@ def price(road, access, water, rules):
                        for a in (road['from'], road['to'])})
 
 
-def apply(base, previous=False):
+def apply(base, previous=False, *, prior_punjab=False):
     data = base.data
     if not data['id'].startswith('mainland') or len(data.get('travel_routes', ())) < 400:
         return base
@@ -111,7 +119,8 @@ def apply(base, previous=False):
     for name in ('disaster_land_routes', 'marked_land_routes', 'infrastructure_routes',
                  'coastal_survey', 'seismic_waterways'):
         catalog.__dict__.pop(name, None)
-    catalog.sha256 = identity(base.sha256, previous)
+    punjab = bool(data.get('full_world')) and not previous and not prior_punjab
+    catalog.sha256 = identity(base.sha256, previous, punjab=punjab)
     catalog.data = data.copy()
     if previous:
         catalog.data['prior_guangxin'] = True
@@ -129,6 +138,8 @@ def apply(base, previous=False):
             return original
         if key == 'gaya:zhouhu:sea':
             access, water = zhouhu.MEASURED
+        elif punjab and key == PUNJAB:
+            access, water = PUNJAB_ACCESS, []
         elif not previous and key in GUANGXIN:
             access, water = GUANGXIN[key]
         elif key in BASE:

@@ -29,6 +29,16 @@ function fixture(){
   const quote=confirmation.quote(h.view,'epidemic_response',{city:'chengdu',action},{books,locale:'ja'});
   assert(quote.message.includes(gold+' 金'));
  }
+ const foodOrder={city:'chengdu',action:'industry'};
+ const foodView=structuredClone(h.view);
+ foodView.catalog.command_books.costs.strategy=1;
+ assert.equal(books.cost(foodView,'strategy',{...foodOrder,op:'food_method'}),0);
+ for(const level of [0,1]){
+  foodView.game.extension={food:{cities:{chengdu:{level}}}};
+  const q=confirmation.quote(foodView,'strategy',{...foodOrder,op:'food_landing'},{books,locale:'ja'});
+  assert.equal(q.amount,1);
+  assert(q.message.includes((level+1)*120+' 金'));
+ }
  let pending=h.ui.ask('allocate',{city:'chengdu',flow:null});
  assert(h.ui.pending);assert(h.dialog.open);assert.equal(h.dialog.dataset.commandBookCost,'1');
  assert(h.dialog.innerHTML.includes('將消耗1張命令書'));assert(h.dialog.innerHTML.includes('命令書1枚'));
@@ -66,3 +76,19 @@ function fixture(){
  h.ui.dispose();assert.equal(h.listeners.size,0);
  console.log('command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+{
+ const h=fixture(),shipping={fee:31,days:179,turns:19,route:['road']};
+ const offer={resource:'grain',city:'chengdu',partner_city:'shan',direction:'buy',rate:10,
+  size:100,maximum:1,shipping:[shipping]};
+ h.view.catalog.command_books.costs.diplomacy=1;
+ h.view.catalog.diplomacy={targets:[{id:'realm_shan',trade:[offer]}]};
+ const order={...offer,shipping,action:'trade',target:'realm_shan',batches:1};
+ for(const locale of ['zh-Hant','ja']){
+  const text=confirmation.quote(h.view,'diplomacy',order,{books,locale}).action;
+  assert.match(text,/100.*10 金.*31 金.*41 金.*179.*19/);
+  for(const change of [{fee:0},{turns:1},{route:['changed']}]){
+   assert.throws(()=>confirmation.quote(h.view,'diplomacy',{...order,shipping:{...shipping,...change}},{books,locale}));
+  }
+ }
+}

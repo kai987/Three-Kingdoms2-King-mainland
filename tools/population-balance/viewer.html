@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三国战役 · 人口与官俸长测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#172f31;font:16px/1.65 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:32px 4%}
+h1{font:700 clamp(24px,5vw,38px)/1.3 serif;margin:.3em 0}small,footer{font-size:14px;color:#516465}section{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}select{display:block;padding:8px;border:1px solid #90a19a;border-radius:4px;background:white;font:inherit;color:inherit}
+figure{background:#fffdf7;margin:0;padding:12px 2% 8px;border-block:2px solid #997744}figcaption{font-size:15px;display:flex;gap:22px;flex-wrap:wrap}svg{width:100%;display:block;height:280px}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 11px;text-align:right;border-bottom:1px solid #d5d6c9}td:first-child,th:first-child{text-align:left}div{overflow:auto;margin:18px 0}input{width:100%;accent-color:#096660}output{font-weight:bold}footer{margin-top:18px}b{font-weight:650}
+</style>
+<main>
+<small>战役试行　/　㉒ · ㉓ · ㉔</small>
+<h1>城池名额与官俸负担</h1>
+<section>
+<label>测试<select id="mode"><option>30 年固定城池</option><option>60 年跨代压力</option><option>5 年完整观战</option></select></label>
+<label>剧本<select id="scenario"></select></label>
+<label>随机种子<select id="seed"></select></label>
+<label>统计项<select id="metric"></select></label>
+</section>
+<aside aria-live="polite"></aside>
+<figure><figcaption></figcaption><svg role="img" aria-label="逐年走势"></svg>
+<label><output></output><input type="range" min="0" step="1" aria-label="查看年份"></label></figure>
+<div><table></table></div>
+<small id="tips"></small><footer></footer>
+</main>
+<script>
+const data=/*DATA*/{}, el=q=>document.querySelector(q);
+const mode=el('#mode'),scenario=el('#scenario'),seed=el('#seed'),metric=el('#metric'),slide=el('input');
+const names=['在城人数','单城最高人数','已入仕子女','累计出生','成年待入仕峰值','欠俸人次占比 %','金俸占收入 %','缺粮城旬占比 %','全图金','全图粮','城池人口'];
+const colors=['#11645e','#b54c28','#674799','#2867b5'];
+const options=values=>values.map(x=>'<option>'+x+'</option>').join('');
+scenario.innerHTML=options(Object.keys(data).filter(k=>Object.keys(data[k]).length));
+function seeds(){
+ const value=seed.value;
+ seed.innerHTML=options(Object.keys(data[scenario.value]));
+ if(value in data[scenario.value])seed.value=value;
+}
+function setup(){
+ const indices=mode.selectedIndex===2?[0,1,2,3,4,5,7,8,9,10]:[0,1,2,3,4,5,6];
+ metric.innerHTML=indices.map(i=>'<option value="'+i+'">'+names[i]+'</option>').join('');
+ slide.max=[30,60,5][mode.selectedIndex];slide.value=slide.max;
+ el('footer').textContent=mode.selectedIndex===2?
+ '含战斗、灾害、运输和财政。各阶段均开启家族试行。㉔的玩家委任权限另以受控操作验收。年份按开局后经过的时间计算。':
+ '固定开局领土和月收入，按月推进家族、自然寿命、文吏和发俸。排除战争及跨区粮贸。对照组仅关闭 AI 主动婚配。';
+ draw();
+}
+const fmt=n=>n==null?'—':n.toLocaleString('zh-CN',{maximumFractionDigits:3});
+const delta=n=>(n>0?'+':'')+fmt(n);
+const reasons={worldPct:'全图资源或人口',realmPct:'单势力资源或人口',oneSided:'势力存续不同步',
+ arrearsPoints:'欠俸率',shortagePoints:'冬季缺粮率',smallLossPoints:'小势力灭亡率'};
+function assessment(pairs,battle){
+ if(!battle){
+  const row=pairs[0];
+  return '<p><strong>本组'+(row.fail?'超限':'通过')+'</strong>　末年金俸占收入比'+delta(row.lastWageDelta)+
+   ' 个百分点，欠俸率'+delta(row.lastUnpaidDelta)+' 个百分点。主动婚配组单城峰值 '+row.peakPct+' 人，成年待入仕峰值 '+row.maxWaiting+' 人。</p>';
+ }
+ return pairs.map((r,j)=>'<p><strong>'+['㉑ → ㉒','㉒ → ㉓','㉓ → ㉔'][j]+'</strong>　'+
+  (r.fail?'超限项为'+r.fail.split(',').map(k=>reasons[k]).join('、'):'本组通过')+
+  '。五年欠俸率'+delta(r.arrearsPoints)+' 个百分点，冬季缺粮率'+delta(r.shortagePoints)+
+  ' 个百分点，小势力灭亡率'+delta(r.smallLossPoints)+' 个百分点。</p>').join('');
+}
+function draw(){
+ const battle=mode.selectedIndex===2, keys=battle?[21,22,23,24]:['passive','active'].map(k=>mode.selectedIndex===1?'extended-'+k:k);
+ const labels=battle?['㉑ 对照','㉒ 水军','㉓ 任职','㉔ 委任']:['无主动婚配','AI 主动婚配'];
+ const i=+metric.value,t=+slide.value, all=data[scenario.value][seed.value],games=keys.map(k=>all[k]);
+ el('aside').innerHTML=assessment(all.gates[mode.selectedIndex],battle);
+ const max=Math.max(1,...games.flatMap(rows=>rows.map(row=>row[i])));
+ const width=el('svg').getBoundingClientRect().width,x=j=>66+(width-81)*j/slide.max,y=v=>244-220*v/max;
+ const svg=el('svg');svg.setAttribute('viewBox','0 0 '+width+' 280');
+ const label=(a,b,s,anchor)=>'<text x="'+a+'" y="'+b+'" font-size="12" fill="#465456" text-anchor="'+anchor+'">'+s+'</text>';
+ let chart='';
+ for(let j=0;j<=4;j++){
+  const v=max*j/4;
+  chart+='<path d="M66 '+y(v)+'H'+x(slide.max)+'" stroke="#deddd5"/>'+label(60,y(v)+4,fmt(Number(v.toPrecision(3))),'end');
+ }
+ for(let j=0;j<=+slide.max;j+=+slide.max/5)chart+=label(x(j),268,j,'middle');
+ chart+='<path d="M'+x(t)+' 16V245" stroke="#ae9354" stroke-dasharray="3 3"/>';
+ games.forEach((rows,k)=>{
+  let points=rows.map((r,j)=>r[i]==null?'':x(j)+','+y(r[i])).join(' ');
+  chart+='<polyline fill="none" stroke="'+colors[k]+'" stroke-width="2.6" stroke-dasharray="'+['none','7 4','3 3','10 4 2 4'][k]+'" points="'+points+'"/>';
+  if(rows[t][i]!=null)chart+='<circle r="4" fill="'+colors[k]+'" cx="'+x(t)+'" cy="'+y(rows[t][i])+'"/>';
+ });
+ svg.innerHTML=chart;
+ el('figcaption').innerHTML=labels.map((l,k)=>'<b style="color:'+colors[k]+'">'+l+'　'+fmt(games[k][t][i])+'</b>').join('');
+ el('output').textContent=t?'第 '+t+' 年':'开局';
+ el('table').innerHTML='<thead><tr><th>组别</th><th>在城</th><th>单城峰值与城池 ID</th><th>子女在职</th><th>成年待任峰值</th><th>欠俸 / 应发人次</th><th>婚配 / 招亲</th><th>其中纳妾</th></tr></thead><tbody>'+
+ games.map((rows,k)=>{const r=rows[t];return '<tr>'+[labels[k],r[0],r[1]+' / 100　'+r[11],r[2],r[4],t?r[15]+' / '+r[16]:'—',r[12]+' / '+r[13],r[14]].map(v=>'<td>'+v+'</td>').join('')+'</tr>';}).join('')+'</tbody>';
+ el('#tips').textContent='横轴为开局后年数。人数和库存取年末，峰值取年内最高值，欠俸按当年实际发薪人次计算。婚配和招亲为累计数，纳妾已包含在内。曲线重合时可直接比较图例数值。';
+}
+scenario.onchange=()=>{seeds();draw()};seed.onchange=metric.onchange=slide.oninput=window.onresize=draw;mode.onchange=setup;
+seeds();setup();
+</script>
+</html>

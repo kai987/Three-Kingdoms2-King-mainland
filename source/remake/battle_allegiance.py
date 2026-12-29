@@ -77,6 +77,8 @@ def convert(game, state, battle, actor, target, own, foe):
     origin.roster.officer_ids.remove(target['id'])
     destination.roster.officer_ids.append(target['id'])
     officer = state.officers[target['id']]
+    from . import officer_bonds
+    officer_bonds.allegiance(state,actor['id'],target['id'],officer.faction_id)
     officer.faction_id = destination.owner
     leader = state.extension['leaders'].get(destination.owner)
     virtue = state.officers[leader].profile.virtue if leader in state.officers else state.officers[actor['id']].profile.virtue

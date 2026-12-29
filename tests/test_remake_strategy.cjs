@@ -39,3 +39,25 @@ assert.match(navy.render(ctx),/我方船損 3/);
 delete ctx.game.extension.battle_rules_version;
 assert.doesNotMatch(navy.render(ctx),/水戰部署|我方船損/);
 console.log('Map 5.36 naval orders, changes en route, phase report and old campaign controls passed');
+
+// An enlisted child's stable ID must survive both selects, including leading zeroes.
+{
+ const {panels}=require('../game/strategy.js');
+ const person='clerk-000047';
+ const state={id:'a',catalog:{council:{ports:{a:[{id:'river',turns:2,target:'b'}]},hulls:{barge:[0,0,2200,16]}}},
+  game:{extension:{operational_rules:{stage:24},strategy_council:{
+   industry:{stage:8},fleets:{f1:{base:'a',hull:'barge'}}}}}};
+ const values={policy:'guard',leader:person,commander:person,grain:'200',reserve:'0',
+               lane0:'escort|river',cargo0:'137'};
+ const controls={querySelector:s=>({value:values[s.split('"')[1]]}),
+                 querySelectorAll:()=>[{value:'a'}]};
+ assert.equal(panels.district.order(state,'district',controls).leader,person);
+ const el={dataset:{ref:'f1'}};
+ assert.equal(panels.navy.order(state,'captain',controls,el).actor,person);
+ values.commander='520';
+ assert.equal(panels.navy.order(state,'captain',controls,el).actor,520);
+ assert.deepEqual(panels.navy.order(state,'sail',controls,el),
+  {action:'industry',op:'ship',task:'sail',fleet:'f1',route:'river',mission:'escort',amount:137,shipment:{target:'b',provisions:32}});
+ values.lane0='patrol|river';
+ assert.equal('amount' in panels.navy.order(state,'sail',controls,el),false);
+}

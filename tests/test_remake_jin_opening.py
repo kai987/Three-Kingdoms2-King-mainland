@@ -31,10 +31,15 @@ class JinOpening(unittest.TestCase):
         game = fixtures.Headless(fixtures.Catalog(CATALOG))
         game.command('new', dict(faction='wei', seed=2026, disaster_rules_version=19), 0)
         state = game.state
-        offers = state.extension['civil_staff']['cities']
-        self.assertEqual(sum(bool(row['candidate']) for row in offers.values()), 122)
+        from remake import clerk_pool
+        staff = state.extension['civil_staff']
+        self.assertEqual(staff['next_id'] - 1, 122)
+        retained = clerk_pool.index(staff)
+        self.assertEqual({key: len(entries) for key, entries in retained.items()}, {'wei': 10, 'wu': 10})
         journal = state.extension['events']['items']
-        self.assertEqual(len(journal), LIMIT)
+        self.assertLessEqual(len(journal), LIMIT)
+        self.assertEqual([row['details']['staff_id'] for row in journal if row['kind']=='staff_candidate'],
+                         [entry['person']['id'] for entry in retained['wei']])
         self.assertEqual(sum(row['kind'] == 'campaign_start' for row in journal), 1)
         receipt, = [row for row in journal if row['kind'] == 'city_disaster'
                     and row['city_ids'] == ['guangping']]

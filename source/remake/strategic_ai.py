@@ -45,6 +45,10 @@ def leading_attack_allowed(state, owner, opponent):
             and not historical_campaigns.attack_blocked(state, owner, opponent))
 
 
+class UnavailableColumn(GameError):
+    """A tentative order missed its budget or scheduled arrival before dispatch."""
+
+
 class StrategicAI:
     def __init__(self, campaign, state):
         self.game, self.state = campaign, state
@@ -71,6 +75,8 @@ class StrategicAI:
         self.winter_checked = set()
         self.coordinated_transport = transport_coordination.enabled(state)
         holdings = Counter(city.owner for city in state.cities.values() if city.owner != 'neutral')
+        from . import fiscal
+        self.small_realms = {o for o,n in holdings.items() if n<=2} if fiscal.enabled(state,3) else set()
         # Let both sides concentrate on the remaining fronts once the map
         # has consolidated. Earlier campaigns retain their wider priorities.
         self.endgame = (1 <= len(holdings) <= 2
@@ -195,6 +201,12 @@ class StrategicAI:
             kept = self.state.officers[emperor].troops
         present = sorted((i for i in available if self.state.officers[i].troops > 0),
                          key=lambda i: (self.state.officers[i].troops, ref_sort_key(i)))
+        if city.owner in self.small_realms:
+            from . import realm_support
+            if realm_support.enabled(self.state, 3):
+                need = max(need, realm_support.guard(self.state, city, present, target, danger, transfer))
+            elif len(present) > 1:
+                need = max(need, (sum(self.state.officers[i].troops for i in present)+2)//3)
         if transfer and 'domestic' in self.state.extension:
             from .domestic import appointments
             posts=appointments(self.state,city.owner)
@@ -216,23 +228,26 @@ class StrategicAI:
         ticks = (self.state.day - 1)//10 + turn - self.state.turn
         return (self.state.month - 1 + ticks//3) % 12 + 1
 
-    def quote(self, source, target, mode, *, adjacent, departure=None):
+    def quote(self, source, target, mode, *, adjacent, departure=None, officers=(), stores=None):
         turn = self.state.turn if departure is None else departure
         elapsed_months = ((self.state.day-1)//10 + turn-self.state.turn)//3
         year = self.state.year + (self.state.month-1+elapsed_months)//12
         month = self.month_at(turn)
         key = source.id, target.id, source.owner, mode, adjacent, year, month
+        if self.state.extension.get('terrain_march') and officers:
+            from .terrain_march import column, extra_train
+            key += (column(self.state, officers, extra_train(self.state, officers, stores)),)
         if key not in self.quotes:
             snapshot = copy(self.state)
             snapshot.year = year
             snapshot.month = month
             self.quotes[key] = self.game._travel_path(snapshot, source.id, target.id,
-                                                      source.owner, mode, adjacent=adjacent)
+                                                      source.owner, mode, adjacent=adjacent, officers=officers, stores=stores)
         return self.quotes[key]
 
     def reinforcement_quotes(self, source, targets):
         from . import ai_core
-        if not targets or not ai_core.enabled():
+        if not targets or self.state.extension.get('terrain_march') or not ai_core.enabled():
             return
         pairs = [(source.id, dest.id) for dest in targets if any(
             (source.id, dest.id, source.owner, mode, False, self.state.year, self.state.month)
@@ -414,12 +429,16 @@ class StrategicAI:
         options = []
         modes=('land','fastest','river','sea') if self.military_budget else ('land','fastest')
         for mode in modes:
-            quote=self.quote(city,target,mode,adjacent=True)
+            quote=self.quote(city,target,mode,adjacent=True,officers=ids)
             if not self.safe(quote,ids):
                 continue
             choices=range(len(ids),0,-1) if self.military_budget and require_grain else (len(ids),)
             for size in choices:
                 selected=ids[:size]
+                if self.state.extension.get('terrain_march') and size!=len(ids):
+                    quote=self.quote(city,target,mode,adjacent=True,officers=selected)
+                    if not self.safe(quote, selected):
+                        continue
                 strength=self.survivors(quote,selected)
                 if self.military_budget and strength+(joint['troops'] if joint else 0)<self.settings['min_attack_troops']:
                     break
@@ -432,8 +451,11 @@ class StrategicAI:
                     # guards or expanding the set of routes. At most 8 probes.
                     for extra in ids[size+1:]:
                         trial = [*selected, extra]
-                        if (self.provisioned(city, trial, quote)
-                                and self.affordable_sortie(city, target, trial, quote)):
+                        trial_quote=(self.quote(city,target,mode,adjacent=True,officers=trial)
+                                     if self.state.extension.get('terrain_march') else quote)
+                        if (self.safe(trial_quote,trial) and self.provisioned(city, trial, trial_quote)
+                                and self.affordable_sortie(city, target, trial, trial_quote)):
+                            quote = trial_quote
                             selected = trial
                             strength = self.survivors(quote, trial)
                             break
@@ -479,7 +501,7 @@ class StrategicAI:
                 slots = current_slots if departure == turn else future_slots
                 if departures[departure] >= slots:
                     continue
-                quote = self.quote(source, target, member['mode'], adjacent=True, departure=departure)
+                quote = self.quote(source, target, member['mode'], adjacent=True, departure=departure, officers=member['officers'])
                 if (not self.safe(quote, member['officers'])
                         or departure+winter_travel.quote_turns(self.game,self.state,quote) != arrival
                         or not self.provisioned(source, member['officers'], quote)
@@ -599,7 +621,7 @@ class StrategicAI:
                     # Delayed columns use their actual departure month's
                     # routes, including any changed seasonal travel time.
                     scheduled = [(o, self.quote(self.state.cities[o['source']], target,
-                        o['mode'], adjacent=True, departure=o['departure_turn'])) for o in orders]
+                        o['mode'], adjacent=True, departure=o['departure_turn'], officers=o['officers'])) for o in orders]
                     days = sum(winter_travel.quote_days(self.game,self.state,quote) for _, quote in scheduled)
                     supply = sum(march_grain(self.state, order['officers'], quote, game=self.game)
                                  for order, quote in scheduled)
@@ -818,6 +840,27 @@ class StrategicAI:
 
     def issue_attack(self, city, target, ids, mode, budget, *, order=None, leading=False):
         reserve = budget['immediate'] - budget['outbound'] if budget is not None else None
+        if self.state.extension.get('terrain_march') and budget is not None:
+            # The sortie also carries its return and safety stocks. Reprice
+            # until the actual column and quoted reserve agree. A cycle or an
+            # unaffordable price invalidates only this order, before spending.
+            seen = set()
+            while reserve not in seen:
+                seen.add(reserve)
+                route = self.quote(city,target,mode,adjacent=True,officers=ids,stores=reserve)
+                if not self.safe(route,ids):
+                    raise UnavailableColumn('行軍條件已變更。')
+                budget = self.war_budget(city,target,ids,route)
+                if not budget['can_depart']:
+                    raise UnavailableColumn('出征補給不足。')
+                revised = budget['immediate']-budget['outbound']
+                if revised == reserve:
+                    break
+                reserve = revised
+            else:
+                raise UnavailableColumn('無法安排出征補給。')
+            if order and self.state.turn+winter_travel.quote_turns(self.game,self.state,route)>order['arrival_turn']:
+                raise UnavailableColumn('無法按期會師。')
         stock = budget['immediate'] if budget is not None and army_ration_budget.supported(self.state) else None
         self.game._queue_march(self.state, city, target, ids, 'attack', mode,
                                battle_grain=reserve, march_stock=stock, leading_offensive=leading)
@@ -877,7 +920,7 @@ class StrategicAI:
             joint = self.game._allied_attack_info(self.state, target, city.owner) if target else None
             if joint:
                 ids = ids[:joint['remaining']]
-            quote = self.quote(city, target, order['mode'], adjacent=True) if target else None
+            quote = self.quote(city, target, order['mode'], adjacent=True, officers=ids) if target else None
             usable = (ids and target and not protected(city.owner,target.id) and target.owner != city.owner
                       and not historical_campaigns.attack_blocked(self.state, city.owner, target.owner)
                       and not defensive_coalitions.waiting(self.state, city.owner, target.owner)
@@ -891,7 +934,11 @@ class StrategicAI:
             if self.state.turn+winter_travel.quote_turns(self.game,self.state,quote) < order['arrival_turn']:
                 order['departure_turn'] = order['arrival_turn']-winter_travel.quote_turns(self.game,self.state,quote)
                 return True
-            self.issue_attack(city, target, ids, order['mode'], budget, order=order)
+            try:
+                self.issue_attack(city, target, ids, order['mode'], budget, order=order)
+            except UnavailableColumn:
+                plan['orders'].remove(order)
+                continue
             return True
         return False
 
@@ -980,6 +1027,10 @@ class StrategicAI:
                 return True
             return False
         _,_,key,mode,chosen = min(destinations,key=lambda row:row[:4])
+        if self.state.extension.get('terrain_march'):
+            actual = self.quote(city,self.state.cities[key],mode,adjacent=False,officers=chosen)
+            if not self.safe(actual,chosen) or not self.provisioned(city,chosen,actual):
+                return False
         kwargs = {'staging_budgets':economy.budgets} if logistics_strategy.staging(self.state) else {}
         try:
             self.game._queue_march(self.state,city,self.state.cities[key],chosen,'transfer',mode,**kwargs)
@@ -1077,10 +1128,12 @@ class StrategicAI:
             actor = min((self.state.officers[i] for i in ids),key=lambda o:(-o.profile.virtue,-o.profile.intellect,ref_sort_key(o.runtime_id)))
             ident = min(free,key=ref_sort_key)
             target = self.state.officers[ident]
-            chance = max(15,min(95,35+actor.profile.virtue//2+actor.profile.intellect//5-target.profile.virtue//5))
+            from . import domestic, officer_bonds
+            chance = domestic.personnel_chance(actor,target,'recruit_officer',state=self.state)
             command_books.spend(self.state,city,'recruit_officer');city.gold -= r['recruit_officer_gold']
             x['officer_actions'][str(actor.runtime_id)] = self.state.turn
             if self.state.rng.next()%100 < chance:
+                officer_bonds.allegiance(self.state,actor.runtime_id,ident)
                 target.faction_id = city.owner
                 leader = self.state.officers[x['leaders'][city.owner]]
                 target.loyalty = recruitment_loyalty(leader.profile.virtue,target.loyalty)
@@ -1149,7 +1202,7 @@ def _open_ai_queue(campaign, state):
             council = None
             if state.phase != 'ai':
                 return
-            if planner.v21:
+            if planner.v21 or (planner.small_realms and payload['action']=='surrender'):
                 # A treaty or surrender can change holdings, available
                 # officers and transit permissions inside the same AI phase.
                 planner = StrategicAI(campaign,state)
@@ -1157,6 +1210,11 @@ def _open_ai_queue(campaign, state):
                 planner.quotes.clear()
             break
 
+    # Review once, after relief and diplomacy, before the city planner takes
+    # its roster/treasury snapshot. Resumed queues never spend a second book.
+    if state.day == 21 and 'households' in state.extension:
+        from . import family_ai
+        family_ai.review(campaign, state)
     x = state.extension
     x['ai_queue'] = [city.id for city in sorted(state.cities.values(), key=lambda city: (*order(city.owner), city.id))
                      if city.owner not in (state.player, 'neutral')]
@@ -1170,6 +1228,8 @@ def run(campaign, state, payload):
     # Resuming an interrupted city queue must not repeat this turn's diplomacy.
     if not state.extension['ai_queue']:
         from . import strategy
+        from . import ai_garrison
+        ai_garrison.relieve(campaign, state)
         strategy.plan(campaign, state)
         historical_campaigns.dispatch_frontier_sorties(campaign, state)
         _open_ai_queue(campaign, state)
@@ -1291,6 +1351,10 @@ def run(campaign, state, payload):
     if council.get('industry',{}).get('stage',0)>=7:
         from . import industry_ai
         industry_ai.plan(campaign,state,council)
+    from . import fiscal
+    if x.get('taxation',{}).get('stage')==5 and not fiscal.enabled(state,2):
+        from . import tax_service
+        tax_service.plan(campaign,state)
     if 'domestic' in x:
         from . import transport_infrastructure
         from .domestic import finish_faction_turn
@@ -1315,6 +1379,9 @@ def run(campaign, state, payload):
                     transport_infrastructure.consider_ai(campaign,state,owner)
                 if ai.adaptive:
                     ai.record_pressure(owner, leading=owner in offensive_fronts)
+    if fiscal.enabled(state,2):
+        from . import tax_service
+        tax_service.plan(campaign,state)
     campaign._complete_turn(state)
     campaign._reconcile_factions(state)
 

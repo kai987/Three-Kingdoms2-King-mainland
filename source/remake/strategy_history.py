@@ -71,6 +71,8 @@ def order(game,state,home,pool,data):
     check_keys(data,'chapter','goal')
     kind, goal = data['chapter'],data['goal']
     check(isinstance(kind,str) and kind in STORIES and goal in ('hold','restore'))
+    if goal == 'restore' and 'city_revenue' in state.extension:
+        check(state.extension['facilities']['cities'][home.id]['damage'] > 0)
     story = arc.opening_story(STORIES[kind],game.catalog)
     tasks = pool.setdefault('tasks',{})
     check(kind not in tasks and story.seats[0]==(home.id,home.owner)
@@ -95,8 +97,13 @@ def advance(game,state,pool):
             report(state,pool,owner,key,'failed')
         elif state.turn-task['start']>=2:
             from .city_development import LIMITS
-            gain = min(4 if field=='governance' else 8,LIMITS[field]-row[field])
-            row[field] += gain
+            if field=='industry' and 'city_revenue' in state.extension:
+                town = state.extension['facilities']['cities'][key]
+                gain = min(8,town['damage'])
+                town['damage'] -= gain
+            else:
+                gain = min(4 if field=='governance' else 8,LIMITS[field]-row[field])
+                row[field] += gain
             task['phase']='complete'
             report(state,pool,owner,key,task['goal'],gain)
 

@@ -4,4 +4,4 @@
 
 [日本語のメインREADME](README.md) · [繁體中文](README.zh-TW.md) · [オンラインで遊ぶ](https://kai987.github.io/Three-Kingdoms2-King-mainland/) · [武将の肖像比較](https://tk2-female-portrait-comparison.huamengdiqidiguo.chatgpt.site/)
 
-[V3.4.0 南匈奴と周辺諸国の外交](README.md) · [Map 5.65 検証記録](docs/verification/map-565/README.md)
+[V3.5.0 地域経済と家族、肖像の刷新](README.md) · [文吏と子供の新旧比較](docs/verification/art56/README.md)

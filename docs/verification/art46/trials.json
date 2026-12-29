@@ -1,0 +1,1467 @@
+{
+  "1058": {
+    "sha": "30c13ad316324027367e0ee3135b36040fa326be4366cbf8c81a8ccf662270cc",
+    "yaw": 12.96864,
+    "pitch": 1.892645,
+    "silhouette": 46,
+    "selected": false,
+    "reason": "頂空不足"
+  },
+  "1060": {
+    "sha": "75ea6ccd3d2ed5696271a0c28b48671c7307d62158e7a94e35015120a6d19332",
+    "yaw": 14.999685,
+    "pitch": 13.010235,
+    "silhouette": 59,
+    "selected": true
+  },
+  "1062": {
+    "sha": "17c426e0f405ed77ee97b8571e73d07bbf65566231a0f1630330feb40f1a386e",
+    "yaw": 2.21127,
+    "pitch": -3.084595,
+    "silhouette": 52,
+    "selected": false,
+    "reason": "頂空不足"
+  },
+  "1064": {
+    "sha": "9852f28a7d1fe13d4e19b061598ea8e6c60150b17dbea505c82c9470b8d850e5",
+    "yaw": 12.050815,
+    "pitch": -10.680305,
+    "silhouette": 23,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1066": {
+    "sha": "7134e450aba920c3f6b5354870f6e3a62b5be65d4d018fbbd29b13eb7cffb972",
+    "yaw": 12.42823,
+    "pitch": 8.95428,
+    "silhouette": 39,
+    "selected": false,
+    "reason": "頂空不足"
+  },
+  "1068": {
+    "sha": "bf3fb0c324a3b92fea7cf7e7c6bdeab8550255f051a4cd43012bd9216c31c821",
+    "yaw": 5.473330000000001,
+    "pitch": -1.635635,
+    "silhouette": 75,
+    "selected": false,
+    "reason": "WebP 正面微仰"
+  },
+  "1070": {
+    "sha": "ddf2c1c8de8b9a030a5b44ca6a9da972d72302b80c9108fb76675e57991569e7",
+    "yaw": 15.21052,
+    "pitch": 2.25684,
+    "silhouette": 150,
+    "selected": true
+  },
+  "1072": {
+    "sha": "63b1e3c2c5e94d52e068c1ca94c920c503993d6a9477fd78416310215bd590b9",
+    "yaw": 3.27754,
+    "pitch": -7.477410000000001,
+    "silhouette": 160,
+    "selected": true
+  },
+  "1074": {
+    "sha": "44a9b2747e46399318e78106313e96243d9e4c9cebf1ce45709e3f294d8fedc3",
+    "yaw": 2.40835,
+    "pitch": -6.80271,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1076": {
+    "sha": "c413764f124bde510e67fe89a0da8fbbc117c9f81e375e65da26f281d79f6558",
+    "yaw": 0.939735,
+    "pitch": -6.00284,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1080": {
+    "sha": "1bbdc9a709095962d4ae36b0514758122b2a9c1de1cd6c795a3e57d269305ea6",
+    "yaw": 1.5767099999999998,
+    "pitch": -6.687985,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1083": {
+    "sha": "c9dd9df4afcd52f0888857ce43fd0de5f01bad8ac94d2268bd0312972cf26411",
+    "yaw": 5.8219650000000005,
+    "pitch": -2.37852,
+    "silhouette": 137,
+    "selected": true
+  },
+  "1086": {
+    "sha": "d76b2823c976deff47bafbac56fa705d2c9f4d0acd9e9d30b6a8c3678c9701d8",
+    "yaw": 16.3736,
+    "pitch": 1.09587,
+    "silhouette": 144,
+    "selected": true
+  },
+  "1091": {
+    "sha": "89dbb48e048eaec395c8f2ae864f85a2ca18dc5b2c0fcd1a1a5ba8798d5cce64",
+    "yaw": -5.069884999999999,
+    "pitch": -5.682885,
+    "silhouette": 134,
+    "selected": true
+  },
+  "1093": {
+    "sha": "5a147af54240f31d6047da537b61145e5eb9c7693344e531b127bf708490092d",
+    "yaw": -6.186905,
+    "pitch": -2.77597,
+    "silhouette": 127,
+    "selected": true
+  },
+  "1098": {
+    "sha": "a7ab716c02d5d9e1301661323110fb9fda7e0a6c69f0cb9284f20bdb2ea00e21",
+    "yaw": 21.813575,
+    "pitch": 11.600259999999999,
+    "silhouette": 105,
+    "selected": true
+  },
+  "1104": {
+    "sha": "38038d8204eae9d06b1f607251cb9cbfb326b23cfbdf01bd3ed329fa69e42e33",
+    "yaw": -23.50121,
+    "pitch": 9.881139999999998,
+    "silhouette": 124,
+    "selected": true
+  },
+  "1106": {
+    "sha": "c105601e83b728704fe0732d36f61d4ce53c3674c60c0fe38935932c5a49d835",
+    "yaw": 1.9055049999999998,
+    "pitch": -7.984965,
+    "silhouette": 108,
+    "selected": true
+  },
+  "1108": {
+    "sha": "b98f8d5fd39ae368c9a8785bd98f002d9715f0ddcf9e80ba038cf17990090a00",
+    "yaw": -16.43361,
+    "pitch": 2.38773,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1110": {
+    "sha": "8e1588f41d35fe67aa29015776dab5523e6151e08cec4ab48c324fcb2d1d40cc",
+    "yaw": 19.331310000000002,
+    "pitch": -1.54362,
+    "silhouette": 137,
+    "selected": true
+  },
+  "1112": {
+    "sha": "11e88d026d9507e5c38c866b35c77ccd07dfbe8f81662082ce06cd63e3b79192",
+    "yaw": 15.451225,
+    "pitch": -6.199685000000001,
+    "silhouette": 193,
+    "selected": true
+  },
+  "1114": {
+    "sha": "9f4adfbafa068ef3a4add690861d5ae5f9e5afd0f6a90dc001af7111fe462812",
+    "yaw": -3.58246,
+    "pitch": -0.370135,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1121": {
+    "sha": "2abb9999f1d2250ea50665710a84ba0aecc852e2b4c944456634c0aee97a4468",
+    "yaw": 4.481954999999999,
+    "pitch": -7.6222650000000005,
+    "silhouette": 118,
+    "selected": true
+  },
+  "1126": {
+    "sha": "5627014954d12853ac1bc4276ff8689b16957710acf557a89ffff07845c1d865",
+    "yaw": 8.192005,
+    "pitch": 3.906545,
+    "silhouette": 118,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1128": {
+    "sha": "64a83add7dd8428801575c631c76953b71fdacd928c67094d655a4eb00f234c9",
+    "yaw": 8.68154,
+    "pitch": -8.500735,
+    "silhouette": 144,
+    "selected": true
+  },
+  "1131": {
+    "sha": "91fd12ec488a040dced28c67cf0a4ee35e00ed6a3ccff0ebb345135bec35864b",
+    "yaw": 6.4899249999999995,
+    "pitch": -6.233995,
+    "silhouette": 127,
+    "selected": true
+  },
+  "1134": {
+    "sha": "591612e1de8e7591480fcaad79e1c9431bf2fae25ad88ee4545c2b5039e10891",
+    "yaw": 18.233605,
+    "pitch": -2.56623,
+    "silhouette": 150,
+    "selected": true
+  },
+  "1136": {
+    "sha": "67fb68186da5ecf9f97dad06c1409a05355bfa39118b68716c3a74dfc5954df1",
+    "yaw": 7.029465,
+    "pitch": -2.491765,
+    "silhouette": 147,
+    "selected": true
+  },
+  "1140": {
+    "sha": "afff2442560bee36d8d4afd4c71fa3b7a00f8d40ead984ab798f51082acb6733",
+    "yaw": 5.27682,
+    "pitch": -2.81522,
+    "silhouette": 114,
+    "selected": true
+  },
+  "1269": {
+    "sha": "ed33a9087da99aa86fcd52fca4955d50180dc1890607ccd1836f0887ca3bfeb1",
+    "yaw": -2.85808,
+    "pitch": -4.438585,
+    "silhouette": 173,
+    "selected": true
+  },
+  "1270": {
+    "sha": "f6452230d2b10fef1c34d07097fa08596cb04b54b88a082e890699fb85fba530",
+    "yaw": 2.508565,
+    "pitch": -4.87543,
+    "silhouette": 134,
+    "selected": true
+  },
+  "1143": {
+    "sha": "964ab23e52a2a6cb07a4a4e6a1a51326d4bdef7b83a7b9421d53fd6821d6f1c0",
+    "yaw": 3.753585,
+    "pitch": -10.08498,
+    "silhouette": 144,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1151": {
+    "sha": "4d2624a1246bba4df1892f9b34ff79f977c6a092a18dbc8a757e76f63831885f",
+    "yaw": 25.10033,
+    "pitch": 4.17108,
+    "silhouette": 111,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1155": {
+    "sha": "f631183a70bcdbbead9104f7bed041756d948eaa21d5aa8d7baed64d4a4e97c7",
+    "yaw": 0.6550050000000001,
+    "pitch": -3.582655,
+    "silhouette": 163,
+    "selected": true
+  },
+  "1166": {
+    "sha": "0bfd0e78e6c631f5136090c1a401f8e8c29f162f8f42f08221ea6d9fbd448489",
+    "yaw": -24.015695,
+    "pitch": -1.581165,
+    "silhouette": 111,
+    "selected": true
+  },
+  "1271": {
+    "sha": "83412918f75d6ce4488499a5b4954bd8d10de85c54026d02d9518150bbe952b7",
+    "yaw": -1.8717700000000002,
+    "pitch": -7.316955,
+    "silhouette": 137,
+    "selected": true
+  },
+  "1272": {
+    "sha": "2d471ee80128ed48a85bc2fe0b87bb0ee9aa10318c787fe587d34d1087c17030",
+    "yaw": 17.81081,
+    "pitch": 5.02596,
+    "silhouette": 160,
+    "selected": true
+  },
+  "1273": {
+    "sha": "aab8ac6db8866dab842f65af57dd48cd51af2caf3adc83db41c620798f1121bd",
+    "yaw": 6.2582,
+    "pitch": -6.51722,
+    "silhouette": 98,
+    "selected": true
+  },
+  "1274": {
+    "sha": "be5557f829f5c1b0ee796c214c63be7e11669458d8204047209e5825687810d0",
+    "yaw": 19.440224999999998,
+    "pitch": 3.983305,
+    "silhouette": 121,
+    "selected": true
+  },
+  "1276": {
+    "sha": "70b2b14e6e866acfd696093434072555a206914fa33f5a9f2c2f71384123dc21",
+    "yaw": 17.49571,
+    "pitch": 3.5472349999999997,
+    "silhouette": 105,
+    "selected": true
+  },
+  "1277": {
+    "sha": "419959440f4744352b5973ba6a8d72fc3d9e8ed12e97d69a33e1cd2ceb6e6791",
+    "yaw": -18.92286,
+    "pitch": 9.465335,
+    "silhouette": 150,
+    "selected": true
+  },
+  "1278": {
+    "sha": "52c51180b03d4ca1e3c0d31d919e7212f6c8c5079d5571b7cac4b025a037b79b",
+    "yaw": -16.601770000000002,
+    "pitch": 3.95085,
+    "silhouette": 163,
+    "selected": true
+  },
+  "1279": {
+    "sha": "1d86508452cab4b5e3b290b852ca18263388f3a94a0e56263dac0ce28bc9dbdf",
+    "yaw": 3.57214,
+    "pitch": -3.357485,
+    "silhouette": 118,
+    "selected": true
+  },
+  "1280": {
+    "sha": "5f62a8a7b90acdc3f8827c50ae3acac8221a56b34373d09d1d7b08099bad76a8",
+    "yaw": 6.727675,
+    "pitch": 1.29739,
+    "silhouette": 114,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1281": {
+    "sha": "a1d213b2cb2c6c0e218eae0c2648baff2a341c330a990be08edaa1408b6cba6b",
+    "yaw": 26.24871,
+    "pitch": 4.12067,
+    "silhouette": 121,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1282": {
+    "sha": "aa8a8fe841ec0f9a2c94394297e737abcb450d6d902452c4e8aea216610ecd2e",
+    "yaw": 22.749789999999997,
+    "pitch": 0.693795,
+    "silhouette": 127,
+    "selected": true
+  },
+  "1283": {
+    "sha": "cc1e5088d45ccf1bebd6986b67b866b4f8c50cac40176d8fd856dc3631344931",
+    "yaw": 1.907755,
+    "pitch": -6.263305000000001,
+    "silhouette": 209,
+    "selected": true
+  },
+  "1284": {
+    "sha": "5e3d93a931130bfc6635baf586f45d1be33be0cf6f0f27d649d52c1a3d887010",
+    "yaw": -20.307740000000003,
+    "pitch": 6.039975,
+    "silhouette": 278,
+    "selected": true
+  },
+  "1285": {
+    "sha": "c34418757e7930e75c11e8eb0a54b4ed66474f5a5d69ef3b7d48a593d7e59363",
+    "yaw": -21.177725,
+    "pitch": 5.392335,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1287": {
+    "sha": "597d63664b6fa19fc38e14a19487221d4b1f428aea2913842f7a225783951eab",
+    "yaw": 11.51532,
+    "pitch": -5.38213,
+    "silhouette": 127,
+    "selected": true
+  },
+  "1288": {
+    "sha": "eed52f8e34c5e620289763a95a5efb4cf325e56cccd3c3b75cbda8f6a5e0f034",
+    "yaw": 3.1069500000000003,
+    "pitch": 3.55042,
+    "silhouette": 180,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1289": {
+    "sha": "ed231024e98c01fc4effc1826db4b57e5a7f79412290e3404f36f475ded95e7d",
+    "yaw": 17.22434,
+    "pitch": -3.904025,
+    "silhouette": 75,
+    "selected": true
+  },
+  "1290": {
+    "sha": "d95d71c719ffff55e3b619daf4a989fd25d007c21670cf75aa5251698b596b9a",
+    "yaw": -22.593265000000002,
+    "pitch": 4.915645,
+    "silhouette": 108,
+    "selected": true
+  },
+  "1291": {
+    "sha": "2b32ac83f68faa8fe6c5a20596f5de59e37d3c793391ad19cae059c8641f470c",
+    "yaw": 4.01572,
+    "pitch": -6.68788,
+    "silhouette": 140,
+    "selected": true
+  },
+  "1292": {
+    "sha": "03e37b3825806261cb6c1462836c465f3ffab75454bb22fec7ceed2b2d06b4d1",
+    "yaw": -20.91353,
+    "pitch": 7.305455,
+    "silhouette": 134,
+    "selected": true
+  },
+  "1293": {
+    "sha": "977997f985685d441ff4aa7f9e52ef1fba652168498a72556f0421d2f3f0d993",
+    "yaw": 18.864055,
+    "pitch": 12.65175,
+    "silhouette": 124,
+    "selected": true
+  },
+  "1294": {
+    "sha": "d0bd85931be71e45be8943d093a1ac4366f8c9bcc3fe0471c11ef1c10b3a1631",
+    "yaw": -22.84898,
+    "pitch": 5.5633,
+    "silhouette": 150,
+    "selected": true
+  },
+  "1295": {
+    "sha": "b186d803526356880d6d623d14127a0d74ff8de5f9b422d7207ae152309a9975",
+    "yaw": 19.852325,
+    "pitch": 12.218465,
+    "silhouette": 121,
+    "selected": true
+  },
+  "1296": {
+    "sha": "d83d92c31a0afd15476090dc5288670f184de631939761ec46aa7bdcdd260f22",
+    "yaw": 2.028215,
+    "pitch": -9.975940000000001,
+    "silhouette": 193,
+    "selected": false,
+    "reason": "WebP 俯角超限"
+  },
+  "1297": {
+    "sha": "80dfa438be47440b0996039d1b64a7f038cef186a3c5c7995d7f3d4b1d63fd4e",
+    "yaw": -21.71476,
+    "pitch": -0.03276499999999999,
+    "silhouette": 153,
+    "selected": true
+  },
+  "1298": {
+    "sha": "59d968ee83597b6cd5277a738377a2d9d3d385b13cc778f924eb5cade866f873",
+    "yaw": 2.10657,
+    "pitch": -6.517595,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1299": {
+    "sha": "dd0d9a8b7f4034db69946d0e6b975f52cd54a50fab4856aa511b497a23637c19",
+    "yaw": 4.388355000000001,
+    "pitch": -3.146955,
+    "silhouette": 121,
+    "selected": true
+  },
+  "1300": {
+    "sha": "4bba5a056713015bf39cf66fefbb4ef1641d6677574b619f4919dbc9a6aad070",
+    "yaw": -20.53976,
+    "pitch": 1.65436,
+    "silhouette": 144,
+    "selected": true
+  },
+  "1301": {
+    "sha": "6001d263d020d81083fdbc04f11fc3603789501d9781d394562df74be9e97049",
+    "yaw": 1.53735,
+    "pitch": -7.461105,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1304": {
+    "sha": "306a54f37517dff9225aa77d7ea678e65f2737f42011c1e4a5ff1675939c8db2",
+    "yaw": -2.9673499999999997,
+    "pitch": -3.16772,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1305": {
+    "sha": "0ed8ad59effc4de368194839bf37a649534b1055ca4faa53a81fbcf5cd23de13",
+    "yaw": -17.703780000000002,
+    "pitch": 4.8139,
+    "silhouette": 140,
+    "selected": true
+  },
+  "1306": {
+    "sha": "d8a3bb0bbf9bf79dba21a075cfa6c6afd584d210c5f4e1a09259b1399e9e039f",
+    "yaw": -16.425645,
+    "pitch": 4.861805,
+    "silhouette": 124,
+    "selected": true
+  },
+  "1302": {
+    "sha": "910c248d29130cd5bcb793a8fe14d04c92e14aa9e759529ddd14c35a99eac70e",
+    "yaw": 3.356775,
+    "pitch": 1.66507,
+    "silhouette": 160,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1303": {
+    "sha": "d7244d68f63fc22b6958e85bbe8b3147958084e019b0abf89086e4afbdf7625b",
+    "yaw": -16.84166,
+    "pitch": 2.2450799999999997,
+    "silhouette": 163,
+    "selected": true
+  },
+  "1307": {
+    "sha": "f60c77732a8669e16e9e76e1d9d4852d3af4ce3819be6b184320155616e976d5",
+    "yaw": -23.874325,
+    "pitch": 15.92507,
+    "silhouette": 180,
+    "selected": true
+  },
+  "1308": {
+    "sha": "d338f2d357495f5d07ee9e36756b46d897251bdf85add9b5603e258a1d0380f5",
+    "yaw": 5.1204149999999995,
+    "pitch": -0.65741,
+    "silhouette": 163,
+    "selected": true
+  },
+  "1309": {
+    "sha": "0acfeb4cd78b625d69f60953e2ad8b6c5f99447240769a3ef3b1614c5843795e",
+    "yaw": 18.138845,
+    "pitch": 12.44872,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1310": {
+    "sha": "2cdc9ddee3fad2e47849ab750843da379f5298a8bb6ccd4921a69b171d58fe1e",
+    "yaw": 6.0744299999999996,
+    "pitch": -4.1611899999999995,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1311": {
+    "sha": "c900cc2884c2466dd6be8908d6235d5f3f10eb6f23b2fc2eb5eb6c8e53a2e38e",
+    "yaw": 1.2644,
+    "pitch": -6.01025,
+    "silhouette": 206,
+    "selected": true
+  },
+  "1312": {
+    "sha": "c19c08e6c357b3f952ae940e30418e9f1e1950867361166152bc92fa7ecb5e0e",
+    "yaw": 2.246505,
+    "pitch": -8.37111,
+    "silhouette": 127,
+    "selected": true
+  },
+  "1313": {
+    "sha": "49dcc9def4d294ec0cc644473e2c28ad852a2d8360ab2a7a123e9985360661d0",
+    "yaw": -19.523744999999998,
+    "pitch": 4.785995,
+    "silhouette": 170,
+    "selected": true
+  },
+  "1314": {
+    "sha": "d5debf12a34a34b971506f6a82bf5529295073187f5653fb1eb702381b494e91",
+    "yaw": 8.6394,
+    "pitch": -4.627885,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1062b": {
+    "sha": "ebaa741320beeca243cf5894da4ad153faacf6aef251fd397b5f5b5c1ea32935",
+    "yaw": 4.23531,
+    "pitch": -1.07429,
+    "silhouette": 144,
+    "selected": true
+  },
+  "1064b": {
+    "sha": "6dad628856fa5140368f217b3d16a6dcef6bbb38f4e5f8296c31b02ccebba3e8",
+    "yaw": 14.721935,
+    "pitch": -8.666195,
+    "silhouette": 163,
+    "selected": true
+  },
+  "1066b": {
+    "sha": "e536b82d812d029352ed580a5523d6db85a1a63768780079208c41dd33c47ea8",
+    "yaw": 12.40986,
+    "pitch": 3.79832,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1126b": {
+    "sha": "1c46401482969cdb125904854d05cf95c82134c0b8ae2df764de402776d06660",
+    "yaw": 16.156464999999997,
+    "pitch": 4.17924,
+    "silhouette": 127,
+    "selected": true
+  },
+  "1151b": {
+    "sha": "692f70dee1a91815564b0cc9a8535b1eb8401f9aa98ea859ee22629e38a5581e",
+    "yaw": 8.492535,
+    "pitch": -1.263085,
+    "silhouette": 121,
+    "selected": true
+  },
+  "6": {
+    "sha": "aeb1ea5c9866c8c4c111b7e6656ea6563df41d1b399d60ccd51bb3b29026b11c",
+    "yaw": 1.544885,
+    "pitch": -4.82131,
+    "silhouette": 134,
+    "selected": true
+  },
+  "600": {
+    "sha": "9cfe54d6bfc319eb99307d8ec557000f8627e39bcfaf24c593844275fbcdaee2",
+    "yaw": -17.673499999999997,
+    "pitch": 1.45392,
+    "silhouette": 95,
+    "selected": true
+  },
+  "646": {
+    "sha": "6dc8b13fa952619f85da5aae2f6e8ffafe256ffef5ce5951d31e606049776338",
+    "yaw": -1.8310250000000001,
+    "pitch": -4.37017,
+    "silhouette": 147,
+    "selected": true
+  },
+  "9": {
+    "sha": "83c9ff5fee6e7cc7f88b628025b0e48e8f69fa91ec5877c0ddde0d292d8df5e0",
+    "yaw": 1.8299349999999999,
+    "pitch": -6.4541,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1058b": {
+    "sha": "c2e228b72101d84b6d918227ff5eefdcf91230d2e8a5f054b5e93d0bbaca9b0e",
+    "yaw": 12.13556,
+    "pitch": -0.513145,
+    "silhouette": 173,
+    "selected": true
+  },
+  "1143b": {
+    "sha": "5d7357c254b17114bb4fa2a2eb2c1eaa0402f0d3473997822173a9d8ea86ef89",
+    "yaw": 9.251650000000001,
+    "pitch": -5.3453800000000005,
+    "silhouette": 137,
+    "selected": true
+  },
+  "1281b": {
+    "sha": "3e2b5628d3d9dac20e04f57d8bf79fa9bd398e4c7e49274b34d1a2eb1146308c",
+    "yaw": 7.48292,
+    "pitch": -2.3673450000000003,
+    "silhouette": 157,
+    "selected": true
+  },
+  "10": {
+    "sha": "81b6a5867529abc8174d3d2e6e751706881c0a47722fba387942e5011dfae506",
+    "yaw": 16.240355,
+    "pitch": -0.888725,
+    "silhouette": 216,
+    "selected": true
+  },
+  "1182": {
+    "sha": "68437bc5197e92402eed0718fe7a0ac19da85a21afa2d41cca0c3363e4f77dca",
+    "yaw": 0.79464,
+    "pitch": -2.7603150000000003,
+    "silhouette": 127,
+    "selected": true
+  },
+  "1184": {
+    "sha": "9b5830d698547bdd931c7036da578e168164df8a750e3f04851bb3250cd7d4ad",
+    "yaw": 3.477365,
+    "pitch": -2.38395,
+    "silhouette": 140,
+    "selected": true
+  },
+  "1189": {
+    "sha": "b7decb2dd23c135970a49445093d24d027cf80db198d07f56500f0b720f1718a",
+    "yaw": 1.34876,
+    "pitch": -5.922845000000001,
+    "silhouette": 193,
+    "selected": true
+  },
+  "1199": {
+    "sha": "716db437714e88196dbdbaf7d427586b6ccb6384719c534eaae767ce793f2afd",
+    "yaw": 21.593130000000002,
+    "pitch": 8.685575,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1226": {
+    "sha": "27cfb9f63d3f81d0e392513326af3194a6a2290bcf2e307a63730e5953790298",
+    "yaw": -17.368085,
+    "pitch": 1.247765,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1244": {
+    "sha": "ecc068df61f7f9747b085f29a4c6d3b25c98d4348190fa62bc9b4f98319c1c70",
+    "yaw": -18.25807,
+    "pitch": -0.43317500000000003,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1248": {
+    "sha": "d6aa8451fb4a368607129dd84b4d81a0694027d79a613ded4db967ccb360f86f",
+    "yaw": -0.017910000000000002,
+    "pitch": -4.614165,
+    "silhouette": 153,
+    "selected": true
+  },
+  "1280b": {
+    "sha": "b3c1609e12f3bc3141946950dc19189f9f68bb7ea8e4d467e5888401172732d6",
+    "yaw": 18.587795,
+    "pitch": 2.6337,
+    "silhouette": 144,
+    "selected": true
+  },
+  "1288b": {
+    "sha": "a6fc104ef78e34e24ba4e21a00be864d1934ae705d149f719f9303df16fa210f",
+    "yaw": 15.17684,
+    "pitch": 1.963025,
+    "silhouette": 209,
+    "selected": true
+  },
+  "1302b": {
+    "sha": "dae6f0906d17a9b6ce51afc8697a685ad6b2d07abea4a63ec8347c35b6c5a7fa",
+    "yaw": 15.506015,
+    "pitch": -0.488,
+    "silhouette": 147,
+    "selected": true
+  },
+  "3": {
+    "sha": "44c9ce2a64b51478cc18409da5c7b0ec44e7ffd851c1cbf0090a83ec7b3550fc",
+    "yaw": 18.392940000000003,
+    "pitch": 13.019960000000001,
+    "silhouette": 134,
+    "selected": true
+  },
+  "1255": {
+    "sha": "ee933899f3c341d3cd22bc46c1b6d50486f1d87a8e328e15baa2fd79f75d3745",
+    "yaw": 21.489649999999997,
+    "pitch": 3.6828399999999997,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1267": {
+    "sha": "8c63a56e0fc0dfcdba6cfa038bd733f2aa935065187ab82242bcf95dded158ea",
+    "yaw": 18.146745,
+    "pitch": -0.714765,
+    "silhouette": 167,
+    "selected": true
+  },
+  "11": {
+    "sha": "6f96861fc5a5e7f749f5f4f3c3d62807a34388e06316d6d64ed840e70855d36a",
+    "yaw": 8.724065,
+    "pitch": -4.940595,
+    "silhouette": 238,
+    "selected": true
+  },
+  "1187": {
+    "sha": "2a05505833896945f612fc9d371568cb94a10f661ed76eb2b57272757a65d510",
+    "yaw": 15.14906,
+    "pitch": 1.88857,
+    "silhouette": 134,
+    "selected": true
+  },
+  "1198": {
+    "sha": "79b5add23ee9a7ac9066c63b926c812945c06769d8cdd705bfdb98fa45673dc1",
+    "yaw": -1.9203649999999999,
+    "pitch": -7.39025,
+    "silhouette": 111,
+    "selected": true
+  },
+  "12": {
+    "sha": "59b4805749b7c5ff30294a04906ed14c53bf19937ad9e39a87b125b9e4743b07",
+    "yaw": 15.914719999999999,
+    "pitch": -0.59908,
+    "silhouette": 216,
+    "selected": true
+  },
+  "1200": {
+    "sha": "e31cfdbb830106abac90a3289891560f7ec74fa1f322df9f077a5761392c7a14",
+    "yaw": 21.177,
+    "pitch": 8.952665,
+    "silhouette": 245,
+    "selected": true
+  },
+  "1217": {
+    "sha": "75986c048d516dc194b0f95de3d770d1168cdb8d4092a0fb4dd481caf3ec7a2a",
+    "yaw": -17.177149999999997,
+    "pitch": 2.7214,
+    "silhouette": 323,
+    "selected": true
+  },
+  "1218": {
+    "sha": "999d875df30ebbf8f90d75f450e6211a660168715ef5f470be89b26ae64a725b",
+    "yaw": 17.121470000000002,
+    "pitch": 8.16811,
+    "silhouette": 95,
+    "selected": true
+  },
+  "1231": {
+    "sha": "d74e699ee2f180a9340eab25d8e25789647ec9e7279d66a74be241039d0029a5",
+    "yaw": 17.83005,
+    "pitch": 9.931995,
+    "silhouette": 91,
+    "selected": true
+  },
+  "1232": {
+    "sha": "61ee71ce7c0f833d9460b434ffd51aa1c7f133038f5548a1414e9aa54c3b93ca",
+    "yaw": 16.835945000000002,
+    "pitch": 5.406625,
+    "silhouette": 163,
+    "selected": true
+  },
+  "1251": {
+    "sha": "fb53e5ae6fe5bda6586a83cd8362773c2b854e11caa420adfb96b5fdd9660e33",
+    "yaw": -18.580485,
+    "pitch": -3.3086900000000004,
+    "silhouette": 124,
+    "selected": true
+  },
+  "1257": {
+    "sha": "acb8d3b13b80f44f1d268d833a709e5854ce0783dd7c211ee7441201ad06d8e6",
+    "yaw": 2.95252,
+    "pitch": -8.710284999999999,
+    "silhouette": 134,
+    "selected": true
+  },
+  "1260": {
+    "sha": "10101a79d5bc75b0ac8f63fbbd1e92464fcb89820ae6d9789d5c33bc1d00d8cc",
+    "yaw": -20.84246,
+    "pitch": 7.294035,
+    "silhouette": 176,
+    "selected": true
+  },
+  "1265": {
+    "sha": "a6a853e817e01d54aff98c0b1214a08892c4a527345fef94665a397916aaf409",
+    "yaw": -14.086635000000001,
+    "pitch": 5.439315000000001,
+    "silhouette": 121,
+    "selected": false,
+    "reason": "封面為青年，原稿長鬚顯老"
+  },
+  "4": {
+    "sha": "3ff66c19c618dba71615fcf5e9bbb3696fd1beb13bc1a149ab2e30e828bfc577",
+    "yaw": 18.929949999999998,
+    "pitch": 12.27739,
+    "silhouette": 235,
+    "selected": true
+  },
+  "599": {
+    "sha": "be6b1a9cff22345b969496f10f245e737a6049107d925b80a3aa2bc40873c921",
+    "yaw": -17.509475,
+    "pitch": 1.60293,
+    "silhouette": 216,
+    "selected": true
+  },
+  "7": {
+    "sha": "d519c11a9a646d956d1eda479380ee0ec6c1b0ff1092f8bf9f43360cd807c1de",
+    "yaw": -4.498340000000001,
+    "pitch": -5.3285149999999994,
+    "silhouette": 265,
+    "selected": true
+  },
+  "1181": {
+    "sha": "f478551510fabf3a0ebf9a5157e5e0a57ae074093562ce23dd1291f23d1e8190",
+    "yaw": -25.58581,
+    "pitch": 5.57709,
+    "silhouette": 157,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1185": {
+    "sha": "285c7fce435ea8187f30ad875c6c213676d5345328bcfdb64684d84c3d3a99df",
+    "yaw": 0.41199499999999994,
+    "pitch": -4.568035,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1186": {
+    "sha": "612588b91d5cd5e4502cdc5ffe33d7628e9425efabe168069d7e0e881aa04d4f",
+    "yaw": 1.2030349999999999,
+    "pitch": -3.82922,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1225": {
+    "sha": "53cd1919cf33b7744c1256143829232e1dd8719fa67197f107e23ebfb0430e22",
+    "yaw": 15.465705,
+    "pitch": -4.642195,
+    "silhouette": 105,
+    "selected": true
+  },
+  "1238": {
+    "sha": "3b944dd0b9158c5645964d90e2dfee8ccf3cc4d86ea8347528ae263b3977ea6a",
+    "yaw": 9.365325,
+    "pitch": -8.022565,
+    "silhouette": 114,
+    "selected": false,
+    "reason": "改用封面的素鐵盔與白纓"
+  },
+  "1243": {
+    "sha": "ff2c5c91a60fa470571dfb265910059eaffec092854e0020aa5d96ecaf4b482e",
+    "yaw": -18.701954999999998,
+    "pitch": -1.507395,
+    "silhouette": 219,
+    "selected": true
+  },
+  "1247": {
+    "sha": "a75857c0ce0ed0ced5e42dba945c80e494c4302de7e1ec3779115916a5cb08be",
+    "yaw": -7.11879,
+    "pitch": -4.3201149999999995,
+    "silhouette": 248,
+    "selected": true
+  },
+  "1250": {
+    "sha": "7172f26d118036de5b92923661f7056e4974bf93d5c2136a458185aed8ef0d9c",
+    "yaw": -18.22512,
+    "pitch": -4.53839,
+    "silhouette": 219,
+    "selected": true
+  },
+  "1259": {
+    "sha": "0217c87871820298b1702c00f2473b843c854b7c5b97f855f5dd88f550a99fac",
+    "yaw": 9.349255,
+    "pitch": -6.06276,
+    "silhouette": 78,
+    "selected": true
+  },
+  "1286": {
+    "sha": "486b575749155238502fdd11be3c686569890fb2251eeafb44bef4faece081b0",
+    "yaw": -2.091185,
+    "pitch": -1.977855,
+    "silhouette": 72,
+    "selected": false,
+    "reason": "依遣使圖重畫年齡、素簪、勾玉"
+  },
+  "5": {
+    "sha": "6a471ec8dc131f0d7d3e25a0150335785c4f5fdc8c5d57c987628c10a72815cc",
+    "yaw": 18.258585,
+    "pitch": 12.474385,
+    "silhouette": 121,
+    "selected": true
+  },
+  "645": {
+    "sha": "58d85d9a4fb9043d2881f7be6224b336afbc885c1ae103697be2d032b7103976",
+    "yaw": -2.9844,
+    "pitch": -6.011125,
+    "silhouette": 225,
+    "selected": true
+  },
+  "8": {
+    "sha": "d67b3edc635fdb29fb4c78506920c15e002a69be603281d468d83fd5d66604a3",
+    "yaw": -4.41295,
+    "pitch": -5.2087,
+    "silhouette": 85,
+    "selected": true
+  },
+  "1183": {
+    "sha": "73ac1edd5a4f4bf76fa661bd3ba1d90182d463ef88d5f54c0080d8d00b29855e",
+    "yaw": 0.09874,
+    "pitch": -7.10546,
+    "silhouette": 147,
+    "selected": true
+  },
+  "1188": {
+    "sha": "cc4ed8a4f84f33731621548fc83692670e1752d4b56402687bb9f625c1ca31a8",
+    "yaw": 9.01174,
+    "pitch": 1.0235750000000001,
+    "silhouette": 284,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1191": {
+    "sha": "59f959d7560a2a38f08c74418d68393ebc4adb6650b81c19e0587d9d0938b25f",
+    "yaw": 20.572020000000002,
+    "pitch": 10.48621,
+    "silhouette": 163,
+    "selected": true
+  },
+  "1192": {
+    "sha": "96520a54030cff78ff3c8a16f42830cadfd3b8153be8119144ee5dff30f69c6f",
+    "yaw": -1.068035,
+    "pitch": -6.237135,
+    "silhouette": 176,
+    "selected": true
+  },
+  "1197": {
+    "sha": "3c196469b199a5ddc6effb9f5c22386f670a2dbc451b3b010b5fa383c52f1ae8",
+    "yaw": -3.5225549999999997,
+    "pitch": -5.567045,
+    "silhouette": 176,
+    "selected": true
+  },
+  "1249": {
+    "sha": "cf87183088872f51b430f1d54f2655fd1318e089f293831e3c333de4f519acb3",
+    "yaw": 18.88005,
+    "pitch": 11.668875,
+    "silhouette": 101,
+    "selected": true
+  },
+  "1254": {
+    "sha": "4822dcbe09cc1156a164280485ac4c19c1a97b8203b9d2096f4d98ae9f42d0c2",
+    "yaw": -21.358565,
+    "pitch": 3.05748,
+    "silhouette": 251,
+    "selected": true
+  },
+  "1258": {
+    "sha": "828342709f93c74853280384a1cc0698dab09ccacc7101060faf74c13ce16cd0",
+    "yaw": -5.912415,
+    "pitch": -7.412155,
+    "silhouette": 229,
+    "selected": true
+  },
+  "1261": {
+    "sha": "05327478f57fcb028c67dd7e81ed2921221d64b302002845118adb08eee3970b",
+    "yaw": 21.2414,
+    "pitch": 7.338509999999999,
+    "silhouette": 216,
+    "selected": true
+  },
+  "1275": {
+    "sha": "475f0a82fc493afcaaf0e96778f41bb395eb0dda1c4b3ad65b9b71dc918bce6b",
+    "yaw": -14.265265,
+    "pitch": 1.281355,
+    "silhouette": 85,
+    "selected": true
+  },
+  "13": {
+    "sha": "04388e6e8cda559845084ee5ef9dea0a6a57177951c61a345c2464d13d5e1ef5",
+    "yaw": 9.99296,
+    "pitch": -5.40883,
+    "silhouette": 124,
+    "selected": true
+  },
+  "14": {
+    "sha": "f7bbb4217a394d1c18973a3a1a06a227ce3f0bceab7e7d3a9a6ceeb8e37c7a39",
+    "yaw": 16.038204999999998,
+    "pitch": -0.71534,
+    "silhouette": 85,
+    "selected": true
+  },
+  "1068b": {
+    "sha": "daa31e9a792b7e9fd07d18dbbac98d22b79582daa50ac6530cd3588ce25d99a4",
+    "yaw": 10.7899,
+    "pitch": 0.23022500000000012,
+    "silhouette": 170,
+    "selected": true
+  },
+  "1188b": {
+    "sha": "f194011f7152188009f3ac67425d6005ceae60834f6be2d54fd6e4ef2feb0b7d",
+    "yaw": 20.59373,
+    "pitch": 1.66933,
+    "silhouette": 140,
+    "selected": true
+  },
+  "1190": {
+    "sha": "b64085938f99768f0a84ed25e6902c9cc2404d73d254cd79b081e23b4629f43a",
+    "yaw": -7.31268,
+    "pitch": -4.77161,
+    "silhouette": 72,
+    "selected": true
+  },
+  "1193": {
+    "sha": "aee8b12485fc3fc9617b686a8777e1e249961843e4304d57f3a810a635d42d15",
+    "yaw": 0.41524,
+    "pitch": -4.04204,
+    "silhouette": 173,
+    "selected": true
+  },
+  "1194": {
+    "sha": "ed77f79a16568886a682e7f9663448eb0934aeb42c625f6e21000c38a72622fe",
+    "yaw": 22.447365,
+    "pitch": 4.54507,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1196": {
+    "sha": "60f9a03007378cdb5102de891db16776d8f1ee01fad3f810b0c43c4fc1f55859",
+    "yaw": -14.33466,
+    "pitch": 12.018460000000001,
+    "silhouette": 147,
+    "selected": true
+  },
+  "1201": {
+    "sha": "8baf9927b5c43a7b0fbf9aecac7443f6e13311690a1b56fdf14ebb79624b9ba1",
+    "yaw": 20.25404,
+    "pitch": 7.04133,
+    "silhouette": 39,
+    "selected": false,
+    "reason": "頂空不足"
+  },
+  "1202": {
+    "sha": "4faf49a2d93292541f338ee9e1512e716ba416c5e3d61280bffc456af8a29a5b",
+    "yaw": 23.291800000000002,
+    "pitch": 4.73323,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1203": {
+    "sha": "3d6fc7bdc6cca8fe80f270497679a05ae8cb362c518787eb63b906258bf65f18",
+    "yaw": -2.862335,
+    "pitch": -2.2216600000000004,
+    "silhouette": 144,
+    "selected": true
+  },
+  "1204": {
+    "sha": "a9ba8a005a885c3d2098bbc1b4055e4f3adad093d31a593ca8056cc0259ff99c",
+    "yaw": 10.90884,
+    "pitch": -2.43719,
+    "silhouette": 186,
+    "selected": true
+  },
+  "1205": {
+    "sha": "5264782b5948132637b79c294c7e3e5d1b501d72bf6acfb539d003e8bae3f389",
+    "yaw": 5.97288,
+    "pitch": -3.141785,
+    "silhouette": 284,
+    "selected": true
+  },
+  "1206": {
+    "sha": "9b2cdb3d5723a71c9c04c3151f5611978699c637525c5b641fb8693762f17919",
+    "yaw": 1.5922100000000001,
+    "pitch": -5.67533,
+    "silhouette": 134,
+    "selected": true
+  },
+  "1207": {
+    "sha": "390bc869913322179680b2577f6432958ca5f6c8c6c09de01902aae89b8e4272",
+    "yaw": -12.402615,
+    "pitch": -4.531734999999999,
+    "silhouette": 124,
+    "selected": true
+  },
+  "1227": {
+    "sha": "59ed9d1571237c54a9261d2f3e237eb4f642287a9bc59b0abd3426aabd8dfe59",
+    "yaw": 24.108580000000003,
+    "pitch": 1.6359,
+    "silhouette": 91,
+    "selected": true
+  },
+  "1262": {
+    "sha": "de719cc339a0a9610ac240bc5ac5731391a6e832f2609050808a3e216fa7b2ba",
+    "yaw": 20.91216,
+    "pitch": 6.66427,
+    "silhouette": 72,
+    "selected": true
+  },
+  "1296b": {
+    "sha": "f950d85c623c700adfb9a22fbefaa7a546ad5c45849e1c196acae7dfb0bf10a9",
+    "yaw": 9.45464,
+    "pitch": -4.466005,
+    "silhouette": 176,
+    "selected": true
+  },
+  "1181b": {
+    "sha": "d030ed39693a727d85890d317a367ca13d49f64fc2a86717fa713717681d94e4",
+    "yaw": -17.352165,
+    "pitch": 3.76091,
+    "silhouette": 124,
+    "selected": true
+  },
+  "1195": {
+    "sha": "2122b2ec57d15c770b86750c48260cfc42c8bd39b9c1e0454c373e91915a8d30",
+    "yaw": 23.312155,
+    "pitch": 2.93938,
+    "silhouette": 144,
+    "selected": true
+  },
+  "1208": {
+    "sha": "6371ea44adbef3ad2615c963a04d9a44cdd123690e0bc82ce704b5f683ea6f85",
+    "yaw": 16.116825,
+    "pitch": 7.455295,
+    "silhouette": 147,
+    "selected": true
+  },
+  "1209": {
+    "sha": "71b72c93b6e975274d411904890099d690f8c1a4bbdb53192a785447f0909967",
+    "yaw": -14.590455,
+    "pitch": -1.03847,
+    "silhouette": 144,
+    "selected": true
+  },
+  "1210": {
+    "sha": "bb1aeac72574b067200d63298a41a7187cdf201f30716e0d76a85d276fdb242b",
+    "yaw": 21.74713,
+    "pitch": 1.8664699999999999,
+    "silhouette": 124,
+    "selected": true
+  },
+  "1211": {
+    "sha": "365d42ca75cae2e1426c70f481354922a4ca256dd1f7a9ae1fd9f2ff10433294",
+    "yaw": 15.929124999999999,
+    "pitch": 2.37699,
+    "silhouette": 153,
+    "selected": true
+  },
+  "1238b": {
+    "sha": "bfae3dc6a282e42264472479eeda1a41103216ffa34e6edb0bec3aaac03a9d93",
+    "yaw": 21.929935,
+    "pitch": -3.06274,
+    "silhouette": 91,
+    "selected": true
+  },
+  "1212": {
+    "sha": "207152fe96c9925c394cf42d6156813ea84f2676d8bc95f31834d3762c762acd",
+    "yaw": -4.070399999999999,
+    "pitch": -2.2503599999999997,
+    "silhouette": 193,
+    "selected": true
+  },
+  "1213": {
+    "sha": "fbc6d8d9b8b045bee294a37c3f6f306e2a5f9f3467868649ef46a799b0708b8b",
+    "yaw": 16.36236,
+    "pitch": 13.95513,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1214": {
+    "sha": "df79f0ad79c3b5e712c826fa2390dbde83499365d31b5e9c4f792225eb938740",
+    "yaw": 12.72759,
+    "pitch": -0.72441,
+    "silhouette": 124,
+    "selected": true
+  },
+  "1264": {
+    "sha": "46bb8b5da77512edf1f22281fdefb72c3901ee2330d15423bd2f5b49af2e79d4",
+    "yaw": -14.792545,
+    "pitch": 5.29411,
+    "silhouette": 258,
+    "selected": false,
+    "reason": "與更換後的司馬炎朝服同步"
+  },
+  "1266": {
+    "sha": "05b3abb71af4a1a1a323b0ad2815e4955b13db1e39f3dbe70e8ee89157c6602d",
+    "yaw": 18.54257,
+    "pitch": -0.54066,
+    "silhouette": 245,
+    "selected": true
+  },
+  "1215": {
+    "sha": "70ae941b69707108bfe28f5a26273e55a642173c900b5a3cb1c89392d1a38904",
+    "yaw": -20.02871,
+    "pitch": 7.925269999999999,
+    "silhouette": 160,
+    "selected": true
+  },
+  "1219": {
+    "sha": "f84bf5a7a38c8777c500992f714707b63d9916aa0c62a2f0d50aee2f6f0b2a92",
+    "yaw": -21.733375,
+    "pitch": 1.754515,
+    "silhouette": 317,
+    "selected": true
+  },
+  "1220": {
+    "sha": "ed1f438cabe7e10e58f6250f500e7d5ccf06b22e32727a6f0b8cc9668c371c21",
+    "yaw": 17.762,
+    "pitch": 7.0477050000000006,
+    "silhouette": 144,
+    "selected": true
+  },
+  "1221": {
+    "sha": "1c461140593afc99f059919d45c0b9b775fe04147a6b705f14e8c5298eb8f62c",
+    "yaw": -21.306179999999998,
+    "pitch": 8.736395,
+    "silhouette": 199,
+    "selected": true
+  },
+  "1222": {
+    "sha": "b82d71ee21c02130b1be3c13aaea357a69a58fcec57158151cb5c263131f9c0a",
+    "yaw": 3.06642,
+    "pitch": -4.493015,
+    "silhouette": 140,
+    "selected": true
+  },
+  "1223": {
+    "sha": "4a4fac006edc477b8377d82e59b2021f3b0653e643758dd5bd7abc27ac79c92d",
+    "yaw": -12.981395,
+    "pitch": 9.88588,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1224": {
+    "sha": "7edbd900bc46aa6f6e3d4782bbd49387450e364784d7440c951e17da0f8c443c",
+    "yaw": 7.133295,
+    "pitch": -2.05911,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1228": {
+    "sha": "c64ca3e6838deb727ba0d3fdfa209c48e63294d1799354006e12ada2cfb9f288",
+    "yaw": 6.2954799999999995,
+    "pitch": -6.925185,
+    "silhouette": 173,
+    "selected": true
+  },
+  "1229": {
+    "sha": "179d0736a98eda50a084d329c2237659ac673225542adda43fb772f5d65c4bd4",
+    "yaw": 2.0523800000000003,
+    "pitch": -9.46579,
+    "silhouette": 176,
+    "selected": false,
+    "reason": "WebP 俯角超限"
+  },
+  "1230": {
+    "sha": "9c0fa33da7f5223dae8b94db5c6ea8c5392ba644641899c33a22f2b727887919",
+    "yaw": -0.39760999999999996,
+    "pitch": -3.4155949999999997,
+    "silhouette": 196,
+    "selected": true
+  },
+  "1233": {
+    "sha": "aca9e947c8176f10cd9f82572c5bcb50ee08c24f73644dd137e3eef1b9c98a18",
+    "yaw": 12.105005,
+    "pitch": 1.779585,
+    "silhouette": 180,
+    "selected": true
+  },
+  "1265b": {
+    "sha": "b5d47da74a5e439bba491c0fd44adea3fe1742fac8d0d4f82a5d1cb1bab251d5",
+    "yaw": -23.455905,
+    "pitch": 5.101415,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1286b": {
+    "sha": "abee630bf8513c69110194da00ea583fdbf196f4ba08bf832239795333d16ffb",
+    "yaw": 21.52589,
+    "pitch": 9.10055,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1216": {
+    "sha": "5a83f923010e62264fd8d33ac74e16d49f20d0790ace20f13031c111687e5e5a",
+    "yaw": 17.0139,
+    "pitch": 9.968865000000001,
+    "silhouette": 170,
+    "selected": true
+  },
+  "1234": {
+    "sha": "a9c6d5279ef037f2ac06c46593f47f02af48dcf4dbc2bd257228ac94ab1a81d7",
+    "yaw": 24.346655,
+    "pitch": 11.83623,
+    "silhouette": 150,
+    "selected": true
+  },
+  "1235": {
+    "sha": "9e86443d1de369958469a2cb379cf15c3e3438cc4f8364882b1435a8dd47d9b9",
+    "yaw": 8.824335,
+    "pitch": -5.74694,
+    "silhouette": 137,
+    "selected": true
+  },
+  "1236": {
+    "sha": "c56c87bb754125308b362539cd7c228b888eb0790a50572038d19641f3dcc1b1",
+    "yaw": -23.126485,
+    "pitch": 8.69244,
+    "silhouette": 173,
+    "selected": true
+  },
+  "1237": {
+    "sha": "32608360a3160251fa322334e0279ca1939b53172f64d02891e1498b95bae9ea",
+    "yaw": 12.039349999999999,
+    "pitch": 6.449145,
+    "silhouette": 176,
+    "selected": false,
+    "reason": "更換時代不符的展腳帽"
+  },
+  "1239": {
+    "sha": "0f6192198b89dbb517b551028ef2e6eefd1229a817d4ab26f0c8849513922eac",
+    "yaw": -2.4573650000000002,
+    "pitch": -3.429445,
+    "silhouette": 216,
+    "selected": true
+  },
+  "1240": {
+    "sha": "b1f7318c4cbef0701229cfc4e873898a20f8d567c157151ef6bfeddf4eff7054",
+    "yaw": 4.53498,
+    "pitch": 1.798985,
+    "silhouette": 163,
+    "selected": false,
+    "reason": "原稿角度超限"
+  },
+  "1241": {
+    "sha": "4356ab3570a68bf666eefd9204910d734cbba2c58a749e724b1837988da85e96",
+    "yaw": 22.02035,
+    "pitch": 5.74639,
+    "silhouette": 176,
+    "selected": true
+  },
+  "1242": {
+    "sha": "5b5dce7b6d8d3dd2ca97295493f3e2ab02b07d8d470d0a9dabfbee5f16c3fe6f",
+    "yaw": 18.6832,
+    "pitch": 5.044505,
+    "silhouette": 153,
+    "selected": true
+  },
+  "1245": {
+    "sha": "b005cdae703388cb3230d88f97fe1c1d65221bf0a41915d742b123a029089d3b",
+    "yaw": -16.47262,
+    "pitch": 3.2131,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1246": {
+    "sha": "84c86faa88ac8436ba3f88ae4020ca78d7c8378b32c4090b95d4c7b1fbf3f596",
+    "yaw": -23.333675,
+    "pitch": -0.26747999999999994,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1252": {
+    "sha": "8b0fa116ab44a8ae6a35720aeb1dc9265567bc2838cba8cd7c260cbfb1768140",
+    "yaw": -18.71212,
+    "pitch": 5.96477,
+    "silhouette": 127,
+    "selected": true
+  },
+  "1256": {
+    "sha": "5a3ee24f63f385237ceb0e343616a4c1b6ea4ec0b514e6d9a0af6ab2dfa6115e",
+    "yaw": 5.725655,
+    "pitch": -1.99486,
+    "silhouette": 131,
+    "selected": true
+  },
+  "1264b": {
+    "sha": "f95b08cfac66f786c337a4cefc15051c1ffa996f0fef6c8891f81366a22982a6",
+    "yaw": -23.89407,
+    "pitch": 4.12185,
+    "silhouette": 225,
+    "selected": true
+  },
+  "1201b": {
+    "sha": "6258130238beb9183653bd14e18a24f25783608760856232760ba9e54fc4d616",
+    "yaw": 22.690739999999998,
+    "pitch": 8.684800000000001,
+    "silhouette": 157,
+    "selected": true
+  },
+  "1263": {
+    "sha": "b8647651accba706721d33c74a722236e6f4d26c3fe3c63eb9b0240d44978ea4",
+    "yaw": -21.29593,
+    "pitch": 1.70984,
+    "silhouette": 206,
+    "selected": true
+  },
+  "1253": {
+    "sha": "34533861be4f2723151e747107ba451e8e36e800ea162e3087c4cb22bfdf7ff2",
+    "yaw": -22.418765,
+    "pitch": 3.9275700000000002,
+    "silhouette": 147,
+    "selected": true
+  },
+  "1268": {
+    "sha": "96670b58a33e485fa8481c9d7cf8e561bb71ee6c3a9e7207765307fd0b698a07",
+    "yaw": -15.677074999999999,
+    "pitch": 3.385815,
+    "silhouette": 170,
+    "selected": true
+  },
+  "1240b": {
+    "sha": "528fadaa8e5666a9af6ec6a1eb64c657e6f053d5dda7691cf09e4d97e13bd9a8",
+    "yaw": 13.687909999999999,
+    "pitch": -0.054235000000000005,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1229b": {
+    "sha": "9e608f25c78639c17c889aed28d177e9d2fe8ae55ad095c13272c2e0e2957a25",
+    "yaw": 10.12329,
+    "pitch": -4.006615,
+    "silhouette": 167,
+    "selected": true
+  },
+  "1237b": {
+    "sha": "8062788cf306a2b1bd352aee82d9d7229502603b5eafe214ececb586aca1bdab",
+    "yaw": 12.98405,
+    "pitch": 7.190944999999999,
+    "silhouette": 274,
+    "selected": true
+  }
+}

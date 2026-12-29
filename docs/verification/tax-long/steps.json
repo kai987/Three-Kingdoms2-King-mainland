@@ -1,0 +1,5 @@
+{
+  "stages":[3,4],
+  "turns":12,
+  "comparison":"Supplemental isolation. Replay the opening and first 12 turns of every scenario under stages 15 and 16. Pair adjacent stages against the same 14 and 17 long-run prefixes. Same thresholds as plan.json. Do not substitute these for the long runs."
+}

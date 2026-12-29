@@ -1,0 +1,18 @@
+original sheets 128 trials 1532 accepted 1139
+selected by pass {'p': 1083, 's': 2, 'q': 15, 'r': 25, 't': 3, 'u': 2, 'w': 5, 'y': 2, 'z': 2}
+candidate flags {'limit': 165, 'zone': 72, 'identity': 25, 'angle': 71, 'gap': 12, 'frame': 30}
+unchanged clerks 101 other records unchanged 35
+yaw abs delta median/max degrees 0.25265 1.958785
+pitch abs delta median/max degrees 0.382645 1.94935
+roll abs delta median/max degrees 0.132355 1.10914
+max eye/chin displacement in pixels 3.2291
+min paired similarity (0.72548, 'local-selenga-2')
+regional headroom min/median/max pixels [4.0, 17.0, 21.0] max abs change 5
+home old/new gaps [('clerk-05', [22, 22]), ('clerk-12', [12, 11]), ('clerk-19', [15, 14]), ('clerk-20', [13, 12])]
+max abs yaw 24.995245
+home male [6.11, 0.0, 6.67, 21.2, 44.09, 21.93] max pp 0.6482
+regional male [5.8839, 0.0, 5.7267, 22.6436, 43.6607, 22.0851] max pp 0.7962
+home female [6.11, 0.0, 6.67, 21.2, 44.1, 21.92] max pp 0.6503
+regional female [4.5684, 0.0, 6.4095, 21.4508, 44.2425, 23.3289] max pp 0.8935
+home max within group similarity 0.733757 clerk-17 clerk-16
+regional max within group similarity 0.843271 local-wuhuan-22 local-wuhuan-20

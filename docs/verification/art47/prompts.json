@@ -1,0 +1,154 @@
+[
+  {
+    "name": "191-10",
+    "refs": [
+      "build/art47/ref/oil.png",
+      "build/art47/ref/yuan.png",
+      "build/art47/ref/shao.png",
+      "build/art47/ref/shu191.png"
+    ],
+    "prompt": "Create ONE finished full-bleed wide 16:9 picture, 1672 x 941 or larger. No frames or text or lettering, no logos. Paint by hand as if the same master realist historical oil painter who painted image 1 (Zhuge Ke at Xincheng). Image 1 is used for brushwork, lifelike humanity and paint handling only, do NOT copy any people or scene props from it. Paint real people acting in a historical drama, mature East Asian bone structure, skin pores suggested by broken strokes and subtle transitions, natural asymmetry, real-weight fabrics, tarnished bronze, dry wood, shadows in umber and deep quiet green, brushy atmospheric perspective. Restrained value contrasts and local color, no cosmetic beauty filter, CGI, lineart, glowing edges, fantasy gold foil, graphic novels, martial arts posters, oversharpening, or artificial texture. Keep the leftmost quarter of the canvas VERY dark subdued low-contrast atmospheric shadow, naturally part of the scene, for the game's menu. No UI in the image. Target is image 2, the 191 AD night pavilion with two warlords at a map. Preserve image 2's EXACT composition, viewing distance and confident poses. Redraw this particular image in the sophisticated realism of image 1. The two men sit opposite each other: at 45% across, facing right in profile, middle-aged Yuan Shao in purple patterned heavy brocade and high black ridged official crown, hunched forward intensely, chin on his curled hand with elbow resting on map table. On the far right at 88% across the other man, younger mature Yuan Shu wearing warm ochre-gold silk and a smaller black high knot cap, lounges WAY back in arrogant nonchalance, face turned left and chin raised, one draped bent knee raised, one arm resting across knee and the near hand relaxed dangling from the wooden armrest, just like the open silhouette in image 2. Both men are seated. The last two references are for facial features at an earlier age ONLY: characteristic longer beard on left, fuller jowls, short black moustache/goatee on right. Keep gestures, size, purple and gold clothing, camera and map layout from image 2. Clearly two tiny crouching carved tiger tokens, one red on left, blue on right face each other across the unfurled painted map, with two tiny colored silk flags, low bronze oil lamp, incense burner, bound bamboo rolls, polished wood table, dark curtain, maple and pavilion lattice framing night view of the moon, distant winding river and hazy military camp fires in cool mountains behind them. Dim, believable warm oil light gives life and pathos to faces. Restrain gold embroidery and red leaves in shadow.",
+    "sha256": "c74d44f5f3cd48a13f1418ff280ec81b17dcb6c42ca5708b7c6f9cb5e3a9bc98",
+    "inputs": [
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96",
+      "f0c569d90f47b926d71e0a363922c2fc278abd41dd5abccbe1eaa55f18780f9e",
+      "e3e1533b8d7aa6f89f1593b0cf3f7551a6b094263a78382bf53922946aeae569",
+      "1ae8eba16701e7257930c618fbc6b73b0e0c76220647ca3b83e85e1cfbf5e1b6"
+    ]
+  },
+  {
+    "name": "record-179",
+    "refs": [
+      "build/art47/ref/oil.png",
+      "build/art47/ref/wei.png",
+      "build/art47/ref/jiang.png"
+    ],
+    "prompt": "Create ONE finished full-bleed wide 16:9 picture, 1672 x 941 or larger. No frames or text or lettering, no logos. Paint by hand as if the same master realist historical oil painter who painted image 1 (Zhuge Ke at Xincheng). Image 1 is used for brushwork, lifelike humanity and paint handling only, do NOT copy any people or scene props from it. Paint real people acting in a historical drama, mature East Asian bone structure, skin pores suggested by broken strokes and subtle transitions, natural asymmetry, real-weight fabrics, tarnished bronze, dry wood, shadows in umber and deep quiet green, brushy atmospheric perspective. Restrained value contrasts and local color, no cosmetic beauty filter, CGI, lineart, glowing edges, fantasy gold foil, graphic novels, martial arts posters, oversharpening, or artificial texture. Keep the leftmost quarter of the canvas VERY dark subdued low-contrast atmospheric shadow, naturally part of the scene, for the game's menu. No UI in the image. Redesign the composition of image 2 entirely. A convincing, unromantic, museum quality realist historical canvas. AD 254 Jiang Wei entering Didao, garrison surrender, northwestern China. Replace the comic-like swagger of the rider with the weary dignity of a battle-hardened Chinese general of 52. Lower, much closer viewpoint at a standing official's eye level, as though present among the men. At center a very real tired bay war horse is walking slowly or halted, its head in profile facing right. Horse's lower legs are OUT OF FRAME. Mud and dust of a long march. Jiang Wei sits naturally and securely astride, weathered slightly lean face, short streaked mustache and beard following the facial structure of ref 3 aged to his early fifties, simple iron helmet with muted dark green horsehair plume, old plain lamellar armor with a travel-worn moss green wool cloak, one hand on the slack leather reins. Looking down and to right gravely, eyes meeting an older local official at lower right seen in 3/4 back profile, bowing his head in sober submission, offering him one small bronze seal on a simple wood tray with BOTH hands. Two or three exhausted Shu soldiers holding upright dark green standards emerge from a deeply shadowed tree canopy left behind the horse. Recessive rammed earth fortress and open heavy wooden gate with a few waiting men in muted gray-blue and a lowered blue standard at right. Distant dusty loess hills of the Tao River valley in silvery daylight, diffuse cloud, plain earthy trees in late summer, quiet moment of human drama. No swords, no maple spectacle, no theatrical pose, no glaring gold or rim lighting on armor or horse tack. Strong quiet shapes and realistically lit faces like the first painting. ",
+    "sha256": "0da4bcf8009a8abf80c7a7844f8cff75f107c1ba24f2322470045bd593a47260",
+    "inputs": [
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96",
+      "5c28c6f7f0c3dfb020e0accd7e6874bec64e490796c8d8e79e8bbc49596e066a",
+      "f53804f73858be6c28f554e138a8378f0c0e1e99e6d357290f180eefc7211237"
+    ]
+  },
+  {
+    "name": "cap",
+    "refs": [
+      "build/art47/ref/hat.png",
+      "build/art47/ref/shan.png",
+      "build/art47/ref/oil.png"
+    ],
+    "prompt": "Local object correction to IMAGE 1 only, the square closeup of Liu Shan leaning with chin on hand in 223 AD. Return EXACTLY the same square crop, preserving every detail of his face, high forehead and eyebrows, lighting, gaze, hand, robe, carved dragon background, composition and perspective. Change ONLY the black hat above his forehead. It currently has two rounded domes. REMOVE BOTH DOMES. Replace with a single EARLY IMPERIAL HAN TONGTIAN GUAN 通天冠 for informal audience. It is tall (about the height of his whole face), upright, narrow, firm black lacquered gauze with subtly indicated slender raised ribs, squared flat top gently raked back, standing vertically on the head and tilting with the exact angle of the head. Underneath is a black headdress band close to his hair. Low elegant small dull gold mountain-shaped metal ornament like a little landscape silhouette mounted directly above the forehead on the front black band. No coin or round medallion. Image 2 gives the look of his black and antique gold materials only, no long pins. NO pearls, no hanging strands, no flat board, no wings, no brim, no Ming period hat, no fantasy. Do not change his youth, hairline, skin, pose, height or anything else. Realist historical Chinese oil painting, as in image 3, warm dim reflected light, painterly fabric, dark understated tones blending into scene. No text. Do not paint a full scene. Return square full-bleed image 1 with just the hat replaced.",
+    "sha256": "196ad104015b58b02eabf9338a5c8cf7b31ffed946c7375d91e480fd88b4f793",
+    "inputs": [
+      "5197653be4095c8c360c71a86541a83903e8f9b1d1ee9864d0bc2c3a6ed6e1b4",
+      "05cb85bb4292792a4daa99e55b5750b1cf85620b29cca13189f3b2aa2e760826",
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+    ]
+  },
+  {
+    "name": "strand",
+    "refs": [
+      "build/art47/ref/pearl.png",
+      "build/art47/ref/oil.png"
+    ],
+    "prompt": "Repaint image 1 as an isolated transparent prop sheet for a realist old master painting. Preserve the aspect 2:3 portrait, two single vertical threads, left ivory beads and right coral beads. Image 2 serves only to match the oil painter's use of natural light, half tones, ochre shadows and brushwork. No characters, ornaments or scenery. Transparent background. Two fully visible long, hair-thin taut vertical umber silk strings, one centered at 25 percent across picture and one centered at 75 percent, separated by a great deal of empty space. Each thread bears twelve tiny round nearly uniform spheres, all evenly spaced well apart along thread from top to bottom. Visible thin thread between consecutive beads. Left string only creamy slightly translucent unpolished warm white nephrite jade, soft gray-brown reflected shadow under each bead, subtle warm cream half-light from top left. Right string only much muted matte dark old red coral with chestnut red shaded side and restrained terracotta side in the light. Dim rubbed oil painting impasto marks NOT glossy white glints; do not make bright red ornaments. Strings MUST be straight vertically plumb, as input, each bead width 5 percent of total canvas width. Plain round beads, no jewelry findings, tassels, costume or other prop. Float isolated on alpha with no cast shadows or gradients.",
+    "sha256": "7b83895f0fbb4cb905f1c52a8d957cb6ed29b47571a8568810a51d5fdafc2c6c",
+    "inputs": [
+      "94896c70d5582d46fb9f429184125f1630ba000b42eb394827c6eb0d8345b1be",
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+    ]
+  },
+  {
+    "name": "yuan-gaze",
+    "refs": [
+      "build/art47/ref/eyes.png",
+      "build/art47/ref/oil.png"
+    ],
+    "prompt": "Correct the gaze of the male warlord in IMAGE 1. Return the same 1:1 square closeup painting. Preserve EXACTLY all proportions of image 1, his young mature handsome face, camera position, tilt and silhouette of his chin, costume, crown, and the entire background. Only repaint his brow, bridge of nose, eyes and eyelids with masterful, realistic anatomical detail in the oil painting technique of image 2. HE IS IN STRICT LEFT FACING PROFILE. We only see one eye. The other eye and eyebrow are completely hidden behind the clean, unbroken contour of his forehead flowing into the bridge of the nose. REMOVE the strange brown circular knob or bump protruding in the sky at the far side of the bridge of his nose. Paint a handsome, natural, slightly more open almond-shaped near eye with one well-defined dark brown round iris naturally looking towards the LEFT and slightly down at his seated rival across the table. Naturally clear black pupil, one single tiny subdued pinpoint of lantern light catching the cornea, moist shadow line at the upper lid, gently sculpted lower lid, neutral gray warm sclera, no bright white outline. The gaze is haughty, intelligent, relaxed but alert. NO squint, no glare, no wide startled expression. No stray white dots on his cheek. Preserve exactly the reclining head angle, chin raised, mouth, expression, facial hair, texture of skin and robe, ear, moonlight and warm firelight. No changes anywhere else. Square single illustration, full bleed, no text.",
+    "sha256": "8aa74c631f142529a55f44001a9b0edcb063e7538dd1e75cad6ee6a3b70f2c38",
+    "inputs": [
+      "57f56e733b8998f2e1a133f231cb91bbb1b57f8c99711ba847ddbef287a282d7",
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+    ]
+  },
+  {
+    "name": "tongtian",
+    "refs": [
+      "build/art47/ref/cap.png",
+      "build/art47/ref/oil.png"
+    ],
+    "prompt": "Make a localized correction to the tall black headpiece ONLY on the boy in the FIRST image. Preserve the exact same square crop, angle, size and placement as image 1. Liu Shan, seventeen sui, learning statecraft in Shu Han, 223 AD. Retain his existing tall black imperial Tongtian guan crown, adding more precise HAN DYNASTY construction details. Correct the silhouette: upright, slender tall black fine lacquered gauze on narrow dark arcing ribs from the front rising to a very slightly rear-sloping crown top, gently turning down behind. Preserve the same height and inclination with his leaning head. At base of crown there should be a clearly distinct lower band of folded BLACK gauze covering the knot of hair, a fitted black jieze beneath crown. Preserve the boy's original hair along the temples. Just above the black band on the FRONT attach a slender horizontal cylindrical scroll of dark lacquer with subdued bronze ends across the front; an elegant embossed gold plaque shaped like three small jagged MOUNTAIN PEAKS in low relief centered just above the cylinder, crisp but softly illuminated like the old gold dragon carving behind him. A single SHORT and thin, muted warm pale jade hairpin passes horizontally ACROSS the bottom portion of the crown with tips extending subtly on each side, angled in perspective, fixed and straight following the tilt of head and brow band. Show black silk ties tucked NEATLY behind ear. Moderate accessories fitting this private political lesson; no tall jewelry. No dangling beads, no wings, no board, no hanging flaps, no round lobes or domes. Preserve face, hand, expression, pose, hairline, eyes, costume and background completely unchanged. Soft, subdued, museum-quality realistic oil painting in natural light, using image 2 as reference for brushwork ONLY. Output same exact square as first, no overlaid text.",
+    "sha256": "7ca3621e0d9d1aea477e795505b80ea1eff35a9eeacaaa83858e080f6b2efeac",
+    "inputs": [
+      "080274b51cd99ac36946acafe656598877c6f54aa4bbeeb182a81ab30a7c0935",
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+    ]
+  },
+  {
+    "name": "profile",
+    "refs": [
+      "build/art47/ref/brow.png",
+      "build/art47/ref/oil.png"
+    ],
+    "prompt": "Image one is a cropped oil study of the profile of a handsome mature man. We need to remove a defect. Return the SAME square profile detail in EXACT pixel alignment as reference 1. First priority: ERASE the isolated little dark furry lump sticking out past the nasal bridge into blue sky, directly left of his eyebrow at 41% width 52% height. It must be clean blue background right up to the natural CONTINUOUS narrow skin silhouette of nose bridge up to smooth forehead with NO protruding eyebrows on far side. Only ONE eyebrow is seen. Second: improve that single visible eye. Keeping his chin high, paint him gazing calmly slightly downward towards someone at his left. Give his one visible eye slightly more openness, ONE natural dark brown iris and pupil looking left but NOT pulled into the corner of the eye, a thin soft crescent of sclera visible on the left of iris too; eyelid realistically wrapping the eye. Relaxed proud self-possession, unforced. Natural realism. Keep existing painting's texture as in image 2 which is palette reference only, same nose, beard, forehead, hair, expression and skin color. No other change, don't move or scale anything. Only show the exact square detail area from image one. No text.",
+    "sha256": "25c97248df0f14941684d8501e3b2e28569b8026519bcf4da8147bd7d5e4b8eb",
+    "inputs": [
+      "dbec0d4b8f4664736a336e1d13223bdbd04ddc781dcdf6c6f4a0b1d4f485632d",
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+    ]
+  },
+  {
+    "name": "model",
+    "refs": [],
+    "inputs": [],
+    "conversation": "使用者提供的通天冠側視圖與三冠比較圖。僅取最左側通天冠。",
+    "prompt": "Recreate only the leftmost illustrated object in the supplied comparative line drawing as one museum-quality realistic historical oil painting study. Han Chinese emperor's 通天冠 Tongtian guan. Square canvas. Isolate the entire crown on a dark warm neutral umber background, no person, no type, no text or diagrams. Copy the left side-view reference's distinctive silhouette EXACTLY. Shown in a three quarter view, front pointing slightly towards viewer's LEFT, so we see the RIGHT SIDE in the image including the spiral high at back (right). About as tall as it is wide, front rises upright with many graceful fine bronze-dark narrow parallel curved ribs running up over black lacquered gauze. The top arcs back like a wave then curls DOWN into a small, tight, visibly coiled BLACK SCROLL VOLUTE at the upper rear right, EXACTLY LIKE THE PROVIDED SILHOUETTE. DO NOT draw a round turban or ordinary cylindrical hat. Narrow black band beneath, muted naturalistic gold trim, on the front just above the horizontal narrow black cylinder is a small restrained ornament of embossed gold shaped like three mountain peaks as shown in reference. One single hairpin subtly tucked into the sides. Two slim black silk ties run down from base of crown, underneath chin position as in first diagram. Period late Han dynasty. No jewels, no pearls, no chains, no horizontal wings, no flat rectangular board. Do not depict the two other hats or any faces. Natural warm soft light falling from left, fine visible oil brush strokes, subtle restrained highlights, no 3D CGI. The scroll silhouette in reference diagram is the essential design.",
+    "sha256": "9fb0ac6f54cc9eaa292aa45119762005c435bb41b5015a09fd3869e8e1994e18"
+  },
+  {
+    "name": "court",
+    "refs": [
+      "build/art47/ref/study.png",
+      "build/art47/input/model.png",
+      "build/art47/ref/oil.png"
+    ],
+    "prompt": "Edit ONLY the imperial costume on the boy on the RIGHT of the FIRST image, a square crop of Zhuge Liang instructing emperor Liu Shan in Shu Han court, Chengdu AD 223. Keep image 1 pixel registered and square. Keep both men's positions, faces, faces' scale and facial features, hairline, posture, eyes, chin, hands, cuffs location, desk, bronze lamp and background completely unchanged. Identity and age are paramount, he is a thoughtful 17 year old. The man cropped at far LEFT is Zhuge Liang: do not change him or his own distinct headgear. Change ONLY the boy's clothes and headgear as follows:\n1. Replace the two humps on his hat ENTIRELY with the very distinctive imperial Chinese TONGTIAN crown shown in image 2, in the same three-quarter orientation, tilted with his head. Genuine lacquered fine black gauze with many slender parallel dark rounded iron ribs rising in a high unbroken arc, curling BACK like a wave to the clearly visible tight BLACK concentric SCROLL VOLUTE at upper BACK (picture RIGHT). The crown is high, about the height of his face; never crop. Front low down above the brow, keep the horizontal cylinder on a black fitted band and a small three-peaked, embossed mountain-shaped gold ornament (Jin Boshan) of image 2, MUST be at front. A dark black fitted supporting head wrap, no jewelry other than a restrained short transverse pin. Two fine black silk chin cords start at cap sides, descend beside cheeks, joining underneath chin partly concealed by the hand and jaw. No beads, no wings, no flat board, no gold horns and no pearls.\n2. Replace his black and gold dragon brocade outer robe with a formal rich DARK MADDER RED silk gauze imperial robe (绛纱袍), broad sleeves, subtle woven dark-on-dark texture with extremely restrained narrow near-black edging at cuffs and collar. Dark warm red in the light, claret and umber in the deep shadows. IVORY WHITE inner gauze cross-collar underrobe edged with a visibly distinct BLACK narrow border. Natural folds retaining same volume. He is sitting at the desk, no belt or feet visible. Do NOT add emblems.\nSoft restrained historical oil painting matching image 3 which serves ONLY as the oil brushwork reference. No new people or objects, no text, return the exact framing of the first image square from edge to edge, NOT a new portrait. No text, no UI.",
+    "sha256": "2441159cfdb039ca3daa464e26fbeaeffd379f3008f8d52261d717b9474d41ca",
+    "inputs": [
+      "4a4ab4a2dfa1aed6cbabd8ad7944de60df535c3ab6a68deda0fb86d3e12eeb70",
+      "9fb0ac6f54cc9eaa292aa45119762005c435bb41b5015a09fd3869e8e1994e18",
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+    ]
+  },
+  {
+    "name": "fitted",
+    "refs": [
+      "build/art47/ref/fit.png",
+      "build/art47/ref/oil.png"
+    ],
+    "prompt": "Careful localized corrective restoration of the historical oil painting in reference 1, maintain EXACT same square frame, scale and position of the head and his face. The Chinese boy emperor Liu Shan is looking thoughtfully DOWN to picture LEFT, resting his chin on his hand. The ONLY correction is how the existing black ribbed imperial Tongtian crown sits on his skull. Please visibly adjust the ill-fitting crown to look perfectly seated on his head, following his actual hairline, aligning the band with his inclined brows and eye line. CURRENT ERROR: the lower edge floats high and level across the head at the right temple, not following the slope of the forehead and the temple hairline; the crown looks pasted on. Repaint the same crown better fitted. Seat it LOWER and pull the band SNUGLY DOWN around the visible temple towards just above his visible right ear, with a smooth natural curved band following the curve of his forehead hairline, hugging his head. The full band and crown should be tilted a little more CLOCKWISE (about 9 more degrees, down on the right, up very slightly on the left), centered and balanced on his skull, with the small gold mountain precisely on the extension of the bridge of the nose through the midpoint of his eyebrows. No excess hair sticking out in front. Leave a little real dark hair at his temple, subtle natural occlusion/contact shadow on skin under brim, contiguous small black head wrap, no skin gap or gap in the hair. The fine silk black cord against his cheek anchors to the side of the cap by the ear. DO NOT change his head tilt or pose to fit the crown. Keep the exact beautiful restrained dark lacquered gauze with fine slender curved ribs, the single spiral scroll at the back to the upper RIGHT, the small gold mountain ornament at the FRONT and black horizontal cylinder against forehead with fine gold trim. No hat changes otherwise; no bead curtains or added accessories. Maintain oil realism and continuous light from upper left. Leave the size and exact pixel placement of his eyebrows, eyes, face, ear, hand, robe and background unchanged. Second reference ONLY for the restrained historical oil brush technique. No text, no diagrams, no borders. Return the first painting with exactly the same 1:1 square crop.",
+    "sha256": "8f289571b6e3d98995ceffb7354ffbc95e4fabe3d78587462ea48916fc858593",
+    "inputs": [
+      "553e7b0cc5a4c5ccdf9924079b7027987b938a10bbca10f4578e439cc64d45a7",
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+    ]
+  },
+  {
+    "name": "didao",
+    "refs": [
+      "build/art47/input/record-179.png",
+      "build/art47/ref/oil.png",
+      "build/art47/ref/jiang.png",
+      "build/art47/ref/zhang.png"
+    ],
+    "prompt": "Make one new original full-bleed 16:9 horizontal realist historical oil painting for a Three Kingdoms game's cover, at least 1672 x 941. Repaint the scene of reference one with a NEW emotional beat and refreshed composition. The overriding message, visible even at thumbnail size, is the EXULTANT SATISFACTION OF A VICTORY WITHOUT SHEDDING BLOOD. An entire town has willingly opened its gates. The hero's uplifted face, the welcoming exchange and the great daylight-filled open gate are the story. Heroic but remarkably human.\n\nUse the FIRST picture only to identify the clothing and men. The FIRST rider is currently morose, head down, horse blocking the exchange: CHANGE these! Paint in the exact naturally observed, life-like historical realist OIL painting style of reference TWO (Zhuge Ke siege), same warm broken brushwork, air, natural light, material specificity, skin, earth, painterly natural deep green shadows. Borrow ONLY painting style from ref 2. No siege. Ref 3 is the identity of our hero as a young man; keep his features aged to 52, dark eyes, fine greying mustache and a short neat goatee. Ref 4 is his older companion, aged into his sixties here, grizzled with a faded red headband.\n\nA warm clear summer morning in the Tao River valley of Longxi, 254 AD. Stand just below saddle height, looking across the riders to the gate. Main subject SHU GENERAL JIANG WEI sits very erect and proud on his calm bay horse near center, turned to picture RIGHT. His chest is lifted with a deep breath, shoulders back, chin UP and almost level, handsome sun-bronzed face large and unobscured in sunlight, eyes bright, wide awake and engaged, looking RIGHT toward the welcoming townspeople, brows relaxed and lifted, cheeks raised, an UNMISTAKABLE warm confident smile of triumph, both corners of the mouth lifted under his mustache, happiness reaching his eyes, no caricature or broad toothy grin. A commanding victorious field general! His head NEVER hung down, NO frown or fatigue. The same subtly decorated aged iron helmet with dark green plume, old burnished iron lamellar plates, a rich forest green travel cloak flowing gently back to left. He holds the reins securely in ONE hand and extends the other forearm gracefully toward the official, hand open palm up, silently inviting him to rise. One anatomically accurate arm from each shoulder, hands naturally sized and clearly silhouetted. Keep the horse in the LOWER third of the image, its head turned slightly, normal ears, simple leather bridle, keeping his gesture and both faces and the seal distinct. His trusted older deputy Zhang Ni of reference 4 with red cloth headband and a salt and pepper beard is behind him, at x=32%, quietly pleased to see his prediction fulfilled. A long disciplined column of Shu soldiers and muted green silk standards behind them, at rest, no raised weapons.\n\nAt right foreground Magistrate Li Jian in dark indigo robes, a small black Han civil cap, stands in three quarter profile facing left, at the head of a delegation. He respectfully bows slightly offering one small bronze official seal on a wood tray raised in BOTH hands toward the general, at a clearly legible distance from the horse. Give us a clear negotiating space between them. To the right behind Li, the great wooden doors of the rammed-earth Han gate stand wide open showing a BRIGHT ROAD through it. Numerous townspeople, women, men and local officials in period unarmored cloth robes have streamed out in welcome, several making a clasped-hand salute. A clearly visible ox cart piled high with straw rope-bound sacks of grain and wooden supply chests being brought out from the gateway, further carts and goods recede along the road. No battle, no flames or smoke, no blood, no siege machinery, no unsheathed weapons, no celebration confetti or modern goods. Golden earthen walls intact, wood gate tower with simple tiled roof, distant loess hills, summer clouds, hopeful sunlight on face and city. A single instant of mutual recognition with one clear focal point on Jiang Wei.\n\nLeave the LEFTMOST 23% of canvas as quiet very dark low-contrast green leafy shadow and deep shade for an overlay later, organically blended. Keep all essential heads and all gestures in the area 27% to 89% of canvas width and 9% to 88% height. No lettering anywhere, no titles, no frames, no graphic design. Real historical oil, mid-tone transitions, no comic outlines, no glossy fantasy armor, no poster art or 3D, no saturated orange.",
+    "sha256": "4fab8f9915f17be3526af7749c277ca1f1d39552500f8fdb5869c55221d9f1aa",
+    "inputs": [
+      "0da4bcf8009a8abf80c7a7844f8cff75f107c1ba24f2322470045bd593a47260",
+      "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96",
+      "f53804f73858be6c28f554e138a8378f0c0e1e99e6d357290f180eefc7211237",
+      "685ebe4da852f61bb41a19a3efe5340156a2d3bad128ddb59ff7024e8dd8e908"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+openings 60 owned=9620 normal=21472660 grain=18705096 meat=1296523 fish=1471041 error=0 unpaired=0
+turns 72 unpaired=0
+opening stage end_grain delta_pct held waste extra_animals salt fishery_levels field_rations gap_city_turns deficit max_fleets max_open_shipments median_ms
+184-02 0 7770052 0.0 0 0 0 0 0 0 0 0 0 0 663.0
+184-02 1 7742837 -0.35 729 2093 0 0 0 0 0 0 0 0 634.0
+184-02 2 7740909 -0.38 618 1765 323 0 0 0 0 0 0 0 637.5
+184-02 3 7735151 -0.45 4368 5562 323 0 3 386 0 0 0 0 618.0
+208-10 0 8091224 0.0 0 0 0 0 0 0 0 0 0 0 733.5
+208-10 1 7951123 -1.73 58 2597 0 0 0 0 0 0 0 0 734.5
+208-10 2 7942631 -1.84 58 2010 915 0 0 0 0 0 0 0 694.5
+208-10 3 7966040 -1.55 7279 34758 915 2 10 2495 0 0 0 0 701.5

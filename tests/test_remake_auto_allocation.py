@@ -110,7 +110,7 @@ class AutoAllocationTests(unittest.TestCase):
         restored = Campaign(game.catalog)
         restored.load_save(saved, 0)
         self.assertEqual(restored.export_save(), saved)
-        for patch in (dict(soldiers=-1), dict(officers=True), dict(officers=100), dict(soldiers=1, officers=2)):
+        for patch in (dict(soldiers=-1), dict(officers=True), dict(officers=101), dict(soldiers=1, officers=2)):
             tampered = deepcopy(saved)
             report = next(r for r in tampered['state']['extension']['domestic']['reports'] if r['kind'] == 'allocation')
             report['details'].update(patch)

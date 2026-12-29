@@ -1,0 +1,3583 @@
+[
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 76,
+   "cities": 1545,
+   "days": 0,
+   "gold": 1035619,
+   "grain": 48787776,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 35221282,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 60,
+   "smallLost": 33,
+   "wages": 0,
+   "winterCities": 239,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    140,
+    85090,
+    4299662,
+    3260924,
+    0,
+    19,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.02115,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    140,
+    85072,
+    4299662,
+    3260924,
+    0,
+    19,
+    0,
+    0,
+    0,
+    0,
+    6700,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "184-02",
+  "pairedRealms": 640,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 2.06659,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.02206,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    4.919094,
+    4.919094,
+    0.0
+   ],
+   "smallLoss": [
+    55.0,
+    55.0,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 76,
+   "cities": 1545,
+   "days": 66740,
+   "gold": 1035484,
+   "grain": 48787776,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 35221282,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 60,
+   "smallLost": 33,
+   "wages": 18,
+   "winterCities": 239,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 1473,
+   "days": 0,
+   "gold": 1014801,
+   "grain": 52892636,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 33849184,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 63,
+   "smallLost": 29,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    139,
+    94202,
+    5110500,
+    3400812,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.00106,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    139,
+    94201,
+    5110500,
+    3400812,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2860,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "188-06",
+  "pairedRealms": 689,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0.03505,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.00106,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    46.031746,
+    46.031746,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 1473,
+   "days": 26740,
+   "gold": 1014800,
+   "grain": 52892636,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 33849184,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 63,
+   "smallLost": 29,
+   "wages": 1
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 13,
+   "cities": 2134,
+   "days": 0,
+   "gold": 2168848,
+   "grain": 77725108,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 54697752,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 71,
+   "smallLost": 37,
+   "wages": 0,
+   "winterCities": 863,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    184,
+    176927,
+    6451672,
+    4734723,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.01187,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    184,
+    176906,
+    6451672,
+    4734723,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    11830,
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "190-01",
+  "pairedRealms": 842,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0.05594,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.01187,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.609185,
+    0.609185,
+    0.0
+   ],
+   "smallLoss": [
+    52.112676,
+    52.112676,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 13,
+   "cities": 2134,
+   "days": 83310,
+   "gold": 2168764,
+   "grain": 77725108,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 54697752,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 71,
+   "smallLost": 37,
+   "wages": 21,
+   "winterCities": 863,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 32,
+   "cities": 1999,
+   "days": 0,
+   "gold": 1807148,
+   "grain": 75069436,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 49457225,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 67,
+   "smallLost": 40,
+   "wages": 0,
+   "winterCities": 1179,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    169,
+    139463,
+    6315390,
+    4221203,
+    0,
+    32,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.00287,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    169,
+    139459,
+    6315390,
+    4221203,
+    0,
+    32,
+    0,
+    0,
+    0,
+    0,
+    15760,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 1
+  },
+  "key": "191-10",
+  "pairedRealms": 750,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0.14159,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.00287,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    1.6008,
+    1.6008,
+    0.0
+   ],
+   "smallLoss": [
+    59.701493,
+    59.701493,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 32,
+   "cities": 1999,
+   "days": 74890,
+   "gold": 1807138,
+   "grain": 75069436,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 49457225,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 67,
+   "smallLost": 40,
+   "wages": 4,
+   "winterCities": 1179,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 5,
+   "cities": 2261,
+   "days": 0,
+   "gold": 1842501,
+   "grain": 79265860,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 54506974,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 66,
+   "smallLost": 44,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    195,
+    141059,
+    6618167,
+    4725013,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.00567,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    195,
+    141051,
+    6618167,
+    4725013,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    4550,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "194-06",
+  "pairedRealms": 749,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0.16142,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.00567,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.221141,
+    0.221141,
+    0.0
+   ],
+   "smallLoss": [
+    66.666667,
+    66.666667,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 5,
+   "cities": 2261,
+   "days": 54200,
+   "gold": 1842481,
+   "grain": 79265860,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 54506974,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 66,
+   "smallLost": 44,
+   "wages": 8
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [
+   "liu_you",
+   "lubu",
+   "ma_teng",
+   "realm_cheshi",
+   "realm_fumi",
+   "realm_gaya",
+   "realm_matsura",
+   "realm_mokji",
+   "realm_qiuci",
+   "realm_yamatai",
+   "realm_yueban",
+   "wu",
+   "yuan_shu"
+  ],
+  "base": {
+   "arrears": 11,
+   "cities": 2334,
+   "days": 0,
+   "gold": 1795270,
+   "grain": 80023569,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55534043,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 64,
+   "smallLost": 44,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    199,
+    134816,
+    6689181,
+    4751693,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.83002,
+    "grain": 0.73033,
+    "population": 0.03529
+   },
+   "trial": [
+    199,
+    135935,
+    6738034,
+    4753370,
+    0,
+    19,
+    0,
+    0,
+    0,
+    0,
+    19860,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 8,
+   "oneSided": 10,
+   "realm": 8,
+   "realmCityCount": 8
+  },
+  "key": "196-06",
+  "pairedRealms": 738,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 196.26556,
+    "grain": 220.70142,
+    "population": 104.23021
+   },
+   "world": {
+    "gold": 0.83002,
+    "grain": 0.73033,
+    "population": 0.17075
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.471294,
+    0.814402,
+    0.343108
+   ],
+   "smallLoss": [
+    68.75,
+    67.1875,
+    -1.5625
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 19,
+   "cities": 2333,
+   "days": 157630,
+   "gold": 1796622,
+   "grain": 80087782,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55525859,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 64,
+   "smallLost": 43,
+   "wages": 22
+  },
+  "violations": {
+   "oneSided": 4,
+   "realm": 80
+  }
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2367,
+   "days": 0,
+   "gold": 1839471,
+   "grain": 80958639,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55743577,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 65,
+   "smallLost": 36,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    202,
+    138613,
+    6705305,
+    4756887,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    202,
+    138613,
+    6705305,
+    4756887,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    14500,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "197-07",
+  "pairedRealms": 754,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    55.384615,
+    55.384615,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2367,
+   "days": 120740,
+   "gold": 1839471,
+   "grain": 80958639,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55743577,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 65,
+   "smallLost": 36,
+   "wages": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2335,
+   "days": 0,
+   "gold": 1840589,
+   "grain": 80170676,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55992371,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 63,
+   "smallLost": 36,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    200,
+    141195,
+    6697489,
+    4805782,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.00283,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    200,
+    141191,
+    6697489,
+    4805782,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    13540,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "198-03",
+  "pairedRealms": 775,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0.0488,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.00283,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    57.142857,
+    57.142857,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2335,
+   "days": 161590,
+   "gold": 1840579,
+   "grain": 80170676,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 55992371,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 63,
+   "smallLost": 36,
+   "wages": 4
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 1,
+   "cities": 2408,
+   "days": 0,
+   "gold": 2094458,
+   "grain": 89605560,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 58495492,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 58,
+   "smallLost": 36,
+   "wages": 0,
+   "winterCities": 994,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    202,
+    159903,
+    7320364,
+    4919392,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    202,
+    159903,
+    7320364,
+    4919392,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    16000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "200-01",
+  "pairedRealms": 673,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.041528,
+    0.041528,
+    0.0
+   ],
+   "smallLoss": [
+    62.068966,
+    62.068966,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 1,
+   "cities": 2408,
+   "days": 94000,
+   "gold": 2094458,
+   "grain": 89605560,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 58495492,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 58,
+   "smallLost": 36,
+   "wages": 0,
+   "winterCities": 994,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2502,
+   "days": 0,
+   "gold": 2180289,
+   "grain": 92025561,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 60320260,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 57,
+   "smallLost": 34,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    211,
+    171003,
+    7574000,
+    5080855,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.00234,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    211,
+    170999,
+    7574000,
+    5080855,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11500,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6
+  },
+  "key": "201-05",
+  "pairedRealms": 644,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0.14337,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.00239,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    59.649123,
+    59.649123,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2502,
+   "days": 71340,
+   "gold": 2180267,
+   "grain": 92025561,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 60320260,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 57,
+   "smallLost": 34,
+   "wages": 4
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2433,
+   "days": 0,
+   "gold": 2097300,
+   "grain": 91303459,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 60132042,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 58,
+   "smallLost": 38,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    204,
+    158424,
+    7579350,
+    5055151,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    204,
+    158424,
+    7579350,
+    5055151,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    15620,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "202-06",
+  "pairedRealms": 695,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    65.517241,
+    65.517241,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2433,
+   "days": 93250,
+   "gold": 2097300,
+   "grain": 91303459,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 60132042,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 58,
+   "smallLost": 38,
+   "wages": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 23,
+   "cities": 2456,
+   "days": 0,
+   "gold": 2232585,
+   "grain": 97375852,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 63503446,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 57,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 821,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    206,
+    173796,
+    8094437,
+    5328282,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    206,
+    173796,
+    8094437,
+    5328282,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0,
+    9000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "207-09",
+  "pairedRealms": 653,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.936482,
+    0.936482,
+    0.0
+   ],
+   "smallLoss": [
+    54.385965,
+    54.385965,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 23,
+   "cities": 2456,
+   "days": 25620,
+   "gold": 2232585,
+   "grain": 97375852,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 63503446,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 57,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 821,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 100,
+   "cities": 2490,
+   "days": 0,
+   "gold": 2115582,
+   "grain": 93455067,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 64435068,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 61,
+   "smallLost": 35,
+   "wages": 0,
+   "winterCities": 1456,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    208,
+    163218,
+    7855181,
+    5401090,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    208,
+    163218,
+    7855181,
+    5401090,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    9000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "208-10",
+  "pairedRealms": 664,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    4.016064,
+    4.016064,
+    0.0
+   ],
+   "smallLoss": [
+    57.377049,
+    57.377049,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 100,
+   "cities": 2490,
+   "days": 145320,
+   "gold": 2115582,
+   "grain": 93455067,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 64435068,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 61,
+   "smallLost": 35,
+   "wages": 0,
+   "winterCities": 1456,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 192,
+   "cities": 2546,
+   "days": 0,
+   "gold": 2211080,
+   "grain": 94093334,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 65328458,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 27,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    213,
+    172234,
+    7902032,
+    5463193,
+    0,
+    48,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    213,
+    172234,
+    7902032,
+    5463193,
+    0,
+    48,
+    0,
+    0,
+    0,
+    0,
+    12150,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "209-06",
+  "pairedRealms": 650,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    7.541241,
+    7.541241,
+    0.0
+   ],
+   "smallLoss": [
+    50.0,
+    50.0,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 192,
+   "cities": 2546,
+   "days": 127650,
+   "gold": 2211080,
+   "grain": 94093334,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 65328458,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 27,
+   "wages": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 398,
+   "cities": 2517,
+   "days": 0,
+   "gold": 2199827,
+   "grain": 93607871,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 65959672,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 32,
+   "wages": 0,
+   "winterCities": 1887,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    212,
+    173117,
+    7857408,
+    5534735,
+    0,
+    56,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    212,
+    173117,
+    7857408,
+    5534735,
+    0,
+    56,
+    0,
+    0,
+    0,
+    0,
+    4000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "210-11",
+  "pairedRealms": 634,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    15.812475,
+    15.812475,
+    0.0
+   ],
+   "smallLoss": [
+    59.259259,
+    59.259259,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 398,
+   "cities": 2517,
+   "days": 76150,
+   "gold": 2199827,
+   "grain": 93607871,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 65959672,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 32,
+   "wages": 0,
+   "winterCities": 1887,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2504,
+   "days": 0,
+   "gold": 2278955,
+   "grain": 96262456,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66392586,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 55,
+   "smallLost": 33,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    209,
+    176515,
+    8070718,
+    5550106,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    209,
+    176515,
+    8070718,
+    5550106,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4110,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "211-07-tongguan",
+  "pairedRealms": 634,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    60.0,
+    60.0,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2504,
+   "days": 92220,
+   "gold": 2278955,
+   "grain": 96262456,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66392586,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 55,
+   "smallLost": 33,
+   "wages": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2521,
+   "days": 0,
+   "gold": 2261206,
+   "grain": 95643119,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66823102,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 29,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    211,
+    172732,
+    7853315,
+    5591150,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.00232,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    211,
+    172728,
+    7853315,
+    5591150,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9640,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "212-06",
+  "pairedRealms": 646,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0.01533,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.00232,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    53.703704,
+    53.703704,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2521,
+   "days": 124800,
+   "gold": 2261196,
+   "grain": 95643119,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66823102,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 54,
+   "smallLost": 29,
+   "wages": 4
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2499,
+   "days": 0,
+   "gold": 2297168,
+   "grain": 96373443,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66731487,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 55,
+   "smallLost": 33,
+   "wages": 0,
+   "winterCities": 1663,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    209,
+    179283,
+    8124387,
+    5581811,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    209,
+    179283,
+    8124387,
+    5581811,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8650,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "212-12",
+  "pairedRealms": 631,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    60.0,
+    60.0,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2499,
+   "days": 50650,
+   "gold": 2297168,
+   "grain": 96373443,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 66731487,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 55,
+   "smallLost": 33,
+   "wages": 0,
+   "winterCities": 1663,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2580,
+   "days": 0,
+   "gold": 2397116,
+   "grain": 100315399,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 69223121,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 53,
+   "smallLost": 28,
+   "wages": 0,
+   "winterCities": 215,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    215,
+    188078,
+    8371673,
+    5770442,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.0016,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    215,
+    188075,
+    8371673,
+    5770442,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "215-08",
+  "pairedRealms": 613,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0.69606,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.00161,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    52.830189,
+    52.830189,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2580,
+   "days": 64890,
+   "gold": 2397086,
+   "grain": 100315399,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 69223121,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 53,
+   "smallLost": 28,
+   "wages": 3,
+   "winterCities": 215,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2568,
+   "days": 0,
+   "gold": 2409587,
+   "grain": 99971472,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 69991696,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 26,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    214,
+    191022,
+    8426992,
+    5843434,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    214,
+    191022,
+    8426992,
+    5843434,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    21290,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "217-07",
+  "pairedRealms": 617,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    50.0,
+    50.0,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2568,
+   "days": 157690,
+   "gold": 2409587,
+   "grain": 99971472,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 69991696,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 26,
+   "wages": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 16,
+   "cities": 2580,
+   "days": 0,
+   "gold": 2316809,
+   "grain": 96125159,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 71783193,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 34,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    215,
+    183958,
+    8108163,
+    5988056,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.00163,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    215,
+    183955,
+    8108163,
+    5988056,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0,
+    4160,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "219-07",
+  "pairedRealms": 579,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0.03104,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.00166,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.620155,
+    0.620155,
+    0.0
+   ],
+   "smallLoss": [
+    65.384615,
+    65.384615,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 16,
+   "cities": 2580,
+   "days": 50100,
+   "gold": 2316800,
+   "grain": 96125159,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 71783193,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 34,
+   "wages": 3
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2616,
+   "days": 0,
+   "gold": 2535897,
+   "grain": 102699120,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 73358319,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 27,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    218,
+    201315,
+    8650068,
+    6122714,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    218,
+    201315,
+    8650068,
+    6122714,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 6
+  },
+  "key": "221-07",
+  "pairedRealms": 623,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    51.923077,
+    51.923077,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2616,
+   "days": 50000,
+   "gold": 2535897,
+   "grain": 102699120,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 73358319,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 27,
+   "wages": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 0,
+   "gold": 2528578,
+   "grain": 104735736,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 75637173,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 32,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    219,
+    201464,
+    8855648,
+    6315189,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    219,
+    201464,
+    8855648,
+    6315189,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7220,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "225-07",
+  "pairedRealms": 588,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    61.538462,
+    61.538462,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 136430,
+   "gold": 2528578,
+   "grain": 104735736,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 75637173,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 32,
+   "wages": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 0,
+   "gold": 2557860,
+   "grain": 103595661,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 76737812,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 438,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    219,
+    202882,
+    8720203,
+    6404687,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    219,
+    202882,
+    8720203,
+    6404687,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12150,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "227-02",
+  "pairedRealms": 566,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    59.615385,
+    59.615385,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 111340,
+   "gold": 2557860,
+   "grain": 103595661,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 76737812,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 438,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [
+   "realm_dongye",
+   "realm_kangju",
+   "realm_khwarazm",
+   "realm_mokji",
+   "realm_na",
+   "realm_saro",
+   "realm_shule",
+   "realm_taxila",
+   "realm_yamatai",
+   "realm_zhangzhung"
+  ],
+  "base": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 0,
+   "gold": 2545388,
+   "grain": 104867737,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 80508620,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 37,
+   "wages": 0,
+   "winterCities": 438,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    219,
+    202707,
+    8902255,
+    6714929,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.05427,
+    "grain": -0.3508,
+    "population": -0.01655
+   },
+   "trial": [
+    219,
+    202597,
+    8871026,
+    6713818,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10290,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3,
+   "beyondWages": 6,
+   "oneSided": 8,
+   "realm": 8,
+   "realmCityCount": 8,
+   "smallLoss": 12
+  },
+  "key": "234-02",
+  "pairedRealms": 537,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 410.21898,
+    "grain": 120.9913,
+    "population": 98.02469
+   },
+   "world": {
+    "gold": 0.3209,
+    "grain": 0.3508,
+    "population": 0.01655
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    71.153846,
+    76.923077,
+    5.769231
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2628,
+   "days": 112460,
+   "gold": 2546244,
+   "grain": 104764166,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 80505655,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 40,
+   "wages": 9,
+   "winterCities": 438,
+   "winterHungry": 0
+  },
+  "violations": {
+   "oneSided": 12,
+   "realm": 19,
+   "smallLoss": 1
+  }
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2664,
+   "days": 0,
+   "gold": 2635443,
+   "grain": 110266248,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 81064449,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 1110,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    222,
+    209867,
+    9321802,
+    6771067,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    222,
+    209867,
+    9321802,
+    6771067,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4290,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "235-01",
+  "pairedRealms": 577,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    59.615385,
+    59.615385,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2664,
+   "days": 46800,
+   "gold": 2635443,
+   "grain": 110266248,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 81064449,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 31,
+   "wages": 0,
+   "winterCities": 1110,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2640,
+   "days": 0,
+   "gold": 2645294,
+   "grain": 110760319,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 82812335,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 29,
+   "wages": 0,
+   "winterCities": 1100,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    220,
+    210152,
+    9407562,
+    6917521,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": -0.0138,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    220,
+    210123,
+    9407562,
+    6917521,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    21230,
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "238-01",
+  "pairedRealms": 595,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 2.37781,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0.0138,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    55.769231,
+    55.769231,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2640,
+   "days": 156740,
+   "gold": 2645157,
+   "grain": 110760319,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 82812335,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 29,
+   "wages": 29,
+   "winterCities": 1100,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2652,
+   "days": 0,
+   "gold": 2763447,
+   "grain": 113869762,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 88022690,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 35,
+   "wages": 0,
+   "winterCities": 1105,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    221,
+    220278,
+    9671443,
+    7347067,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    221,
+    220278,
+    9671443,
+    7347067,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4200,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "249-01",
+  "pairedRealms": 553,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    67.307692,
+    67.307692,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2652,
+   "days": 61380,
+   "gold": 2763447,
+   "grain": 113869762,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 88022690,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 35,
+   "wages": 0,
+   "winterCities": 1105,
+   "winterHungry": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2688,
+   "days": 0,
+   "gold": 2549375,
+   "grain": 107686361,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 95134665,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 35,
+   "wages": 0
+  },
+  "end": {
+   "base": [
+    224,
+    202299,
+    9157416,
+    7926666,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    224,
+    202299,
+    9157416,
+    7926666,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5820,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "263-05",
+  "pairedRealms": 559,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    67.307692,
+    67.307692,
+    0.0
+   ],
+   "winter": null
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2688,
+   "days": 47880,
+   "gold": 2549375,
+   "grain": 107686361,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 95134665,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 35,
+   "wages": 0
+  },
+  "violations": {}
+ },
+ {
+  "badRealms": [],
+  "base": {
+   "arrears": 0,
+   "cities": 2736,
+   "days": 0,
+   "gold": 2733659,
+   "grain": 126565064,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 111889582,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 24,
+   "wages": 0,
+   "winterCities": 2052,
+   "winterHungry": 0
+  },
+  "end": {
+   "base": [
+    228,
+    222698,
+    11102468,
+    9320210,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "change": {
+    "gold": 0.0,
+    "grain": 0.0,
+    "population": 0.0
+   },
+   "trial": [
+    228,
+    222698,
+    11102468,
+    9320210,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4000,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "first": {
+   "any": 3
+  },
+  "key": "279-11",
+  "pairedRealms": 612,
+  "pairs": 13,
+  "peak": {
+   "realm": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   },
+   "world": {
+    "gold": 0,
+    "grain": 0,
+    "population": 0
+   }
+  },
+  "rates": {
+   "arrears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "smallLoss": [
+    46.153846,
+    46.153846,
+    0.0
+   ],
+   "winter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "trial": {
+   "arrears": 0,
+   "cities": 2736,
+   "days": 53840,
+   "gold": 2733659,
+   "grain": 126565064,
+   "hidden": 0,
+   "hungry": 0,
+   "levies": 0,
+   "overdue": 0,
+   "owed": 0,
+   "population": 111889582,
+   "private": 0,
+   "returns": 0,
+   "shortage": 0,
+   "small": 52,
+   "smallLost": 24,
+   "wages": 0,
+   "winterCities": 2052,
+   "winterHungry": 0
+  },
+  "violations": {}
+ }
+]

@@ -79,6 +79,29 @@ def legacy_grain_campaign():
 
 
 @contextmanager
+def archived_staff_opening():
+    """Create v1 staff only in fixtures whose full save hashes predate regional portraits."""
+    empty, candidate = civil_staff.empty, civil_staff.new_candidate
+
+    def initial(*args, **kwargs):
+        return dict(empty(*args, **kwargs), schema=civil_staff.SCHEMA)
+
+    def original(*args, **kwargs):
+        person = candidate(*args, **kwargs)
+        if person is not None:
+            if person.pop('life_version') != 2:
+                raise AssertionError('Unexpected generated clerk lifetime schema')
+            person['profile'].pop('leadership', None)
+        return person
+
+    # Archived city offers expired locally. They did not enter faction shelves.
+    with (patch.object(civil_staff, 'empty', initial), patch.object(civil_staff, 'new_candidate', original),
+          patch.object(civil_staff.clerk_pool, 'file', lambda pool, owner, site, person: None),
+          patch.object(civil_staff.clerk_pool, 'LIMIT', 115)):
+        yield
+
+
+@contextmanager
 def pre_civil_staff_profile():
     """Retain the generated-person inputs of the immutable march corpus."""
     generate = civil_staff._immutable_record
@@ -86,7 +109,7 @@ def pre_civil_staff_profile():
     def retained(game, state, number, *, legacy=False):
         return generate(game, state, number, legacy=True)
 
-    with patch.object(civil_staff, '_immutable_record', side_effect=retained):
+    with archived_staff_opening(), patch.object(civil_staff, '_immutable_record', side_effect=retained):
         yield
 
 

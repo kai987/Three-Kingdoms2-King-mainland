@@ -1,0 +1,49 @@
+labor 35600 3260 {'builders': 300}
+208-10 False wu 2 10 11 0 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 5} {} {} 630 []
+labor 35600 3260 {'builders': 300}
+208-10 False wu 3 10 21 0 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 4} {} {} 630 []
+labor 35469 3246 {'builders': 300}
+208-10 False wu 4 11 1 1 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 3} {} {} 630 []
+labor 35469 3246 {'builders': 300}
+208-10 False wu 5 11 11 1 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 2} {} {} 630 []
+labor 35469 3246 {'builders': 300}
+208-10 False wu 6 11 21 1 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 1} {} {} 630 []
+labor 35469 3426 {'miners': 120}
+208-10 False wu 7 12 1 2 {'city': 'danyang', 'level': 1, 'extracted': 0, 'running': True} {} {} 630 []
+labor 35469 3426 {'miners': 120}
+208-10 False wu 8 12 11 2 {'city': 'danyang', 'level': 1, 'extracted': 0, 'running': True} {} {} 630 []
+labor 35469 3426 {'miners': 120}
+208-10 False wu 9 12 21 2 {'city': 'danyang', 'level': 1, 'extracted': 0, 'running': True} {} {} 630 []
+labor 35469 3426 {'miners': 120}
+208-10 False wu 10 1 1 3 {'city': 'danyang', 'level': 1, 'extracted': 1, 'running': True} {'copper_ore': 1} {} 630 []
+labor 35513 3331 {'smelters': 100, 'miners': 120}
+208-10 False wu 11 1 11 3 {'city': 'danyang', 'level': 1, 'extracted': 1, 'running': True} {'copper_ore': 1} {} 630 [{'good': 'copper', 'left': 10, 'inputs': {'copper_ore': 1}}]
+labor 35513 3431 {'miners': 120}
+208-10 False wu 12 1 21 3 {'city': 'danyang', 'level': 1, 'extracted': 1, 'running': True} {'copper_ore': 1, 'copper': 1} {'copper_ore': 1} 630 []
+labor 35600 3260 {'builders': 300}
+208-10 True wu 2 10 11 0 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 5} {} {} 630 []
+labor 35600 3260 {'builders': 300}
+208-10 True wu 3 10 21 0 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 4} {} {} 630 []
+labor 35469 3246 {'builders': 300}
+208-10 True wu 4 11 1 1 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 3} {} {} 630 []
+labor 35600 3260 {'builders': 300}
+208-10 True wu 5 11 11 1 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 2} {} {} 630 []
+labor 35600 3260 {'builders': 300}
+208-10 True wu 6 11 21 1 {'city': 'danyang', 'level': 0, 'extracted': 0, 'running': True, 'left': 1} {} {} 630 []
+labor 35956 3475 {'miners': 120}
+208-10 True wu 7 12 1 2 {'city': 'danyang', 'level': 1, 'extracted': 0, 'running': True} {} {} 630 []
+labor 36012 3481 {'miners': 120}
+208-10 True wu 8 12 11 2 {'city': 'danyang', 'level': 1, 'extracted': 0, 'running': True} {} {} 630 []
+labor 36012 3481 {'miners': 120}
+208-10 True wu 9 12 21 2 {'city': 'danyang', 'level': 1, 'extracted': 0, 'running': True} {} {} 630 []
+labor 36012 3481 {'miners': 120}
+208-10 True wu 10 1 1 3 {'city': 'danyang', 'level': 1, 'extracted': 1, 'running': True} {'copper_ore': 1} {} 630 []
+labor 36372 3417 {'smelters': 100, 'miners': 120}
+208-10 True wu 11 1 11 3 {'city': 'danyang', 'level': 1, 'extracted': 1, 'running': True} {'copper_ore': 1} {} 630 [{'good': 'copper', 'left': 10, 'inputs': {'copper_ore': 1}}]
+labor 36695 3549 {'miners': 120}
+208-10 True wu 12 1 21 3 {'city': 'danyang', 'level': 1, 'extracted': 1, 'running': True} {'copper_ore': 1, 'copper': 1} {'copper_ore': 1} 630 []
+labor 203100 19710 {'builders': 600}
+184-02 False han 2 2 11 0 {'city': 'henan', 'level': 0, 'extracted': 0, 'running': True, 'left': 11} {} {} 34 []
+labor 201069 19506 {'builders': 600}
+184-02 False han 3 2 21 0 {'city': 'henan', 'level': 0, 'extracted': 0, 'running': True, 'left': 10} {} {} 34 []
+184-02 False yellow_turban 4 3 1 1 {'city': 'henan', 'level': 0, 'extracted': 0, 'running': False, 'left': 10} {} {} None []

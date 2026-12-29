@@ -1,0 +1,9 @@
+{
+ "review":"11b659be1a23c8b23fc531bc524c7f11cfdc4c09",
+ "pages":"ce068a0f79d800900a68f63affdd0d2e4fa94d4a",
+ "seed":18402,
+ "inspection":"Current development tree, annotate which risks also have the same source on main. No edits to production rules or saves.",
+ "ui":{"opening":"234-02","city":"shujun","seat":"shu","modes":[0,25],"sizes":[[1440,900],[390,844]],"locales":["zh-Hant","ja"],"flags":"content clipped or unreachable, advertised action contradicted by live state, controls below 24 CSS px (review only), repeated journeys"},
+ "engine":"Real catalog fixtures, 184/208/234 as applicable, targeted counterexamples with synthetic balances or assignments identified. Compare state before and after. Expect zero lost, duplicated or free goods or money, zero invalid accepted assignments, zero false quoted requirements.",
+ "limits":"Independent audit and replay. No full release test or deployment. Preserve negative results, historical controls and incomplete attempts."
+}

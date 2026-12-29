@@ -149,7 +149,7 @@ class DevelopmentTests(unittest.TestCase):
         game, state = setup()
         row = state.extension['city_development']['cities']['capital']
         rng = deepcopy(state.rng)
-        # The production profile domain is1..99; include0/100 as calculation
+        # The production profile domain is1..100; include0/100 as calculation
         # boundaries without weakening the real officer-profile validator.
         with patch.object(development, '_profile') as profile:
             for intellect in range(101):
@@ -373,7 +373,7 @@ class DevelopmentTests(unittest.TestCase):
         development.synchronize(game, state)
         self.assertEqual((row['owner'], row['land'], row['population'], row['governance']), ('two', 900, 987600, 31))
         development.validate(game, state)
-        for key, value in (('population', 2_000_000), ('population', 12345), ('land', True), ('cooldown', 7),
+        for key, value in (('population', 2**53), ('population', 12345), ('land', True), ('cooldown', 7),
                            ('baseline', dict(row['baseline'], governance=99))):
             candidate = deepcopy(state)
             candidate.extension['city_development']['cities']['capital'][key] = value
@@ -384,19 +384,21 @@ class DevelopmentTests(unittest.TestCase):
 
 
 class DevelopmentCampaignTests(unittest.TestCase):
-    def test_development_reaches_exact_population_cap_and_round_trips_save(self):
+    def test_development_passes_historical_population_cap_and_round_trips_save(self):
         catalog = Catalog(ROOT/'game/data/campaigns/217-07.json')
         game = Campaign(catalog)
         game.state = game._new('shu', 2026)
         ledger = game.state.extension['city_development']['cities']
         ledger['shujun']['population'] = 1_999_900
         offer = development.quote(game, game.state, 'shujun', 439, 'develop_population')
-        self.assertEqual((offer['gain_min'], offer['gain_max']), (99, 99))
+        self.assertEqual((offer['gain_min'], offer['gain_max']), (1000, 2600))
         game.command('develop_population', dict(city='shujun', actor=439), 0)
         saved = game.export_save()
         event = next(row for row in saved['state']['extension']['events']['items'] if row['kind'] == 'city_developed')
+        after = game.state.extension['city_development']['cities']['shujun']['population']
         self.assertEqual((event['details']['before'], event['details']['after'], event['details']['gain']),
-                         (1_999_900, 1_999_999, 99))
+                         (1_999_900, after, after - 1_999_900))
+        self.assertGreater(after, 2_000_000)
         restored = Campaign(catalog)
         restored.load_save(json.loads(json.dumps(saved)), 0)
         self.assertEqual(restored.export_save(), saved)

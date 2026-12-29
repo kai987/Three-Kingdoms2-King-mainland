@@ -12,7 +12,7 @@ from . import public_granary
 from . import grain_units
 from .city_economy import absent_troops, monthly_income as _income
 from .errors import GameError
-from . import battle_command, command_books, specialists
+from . import battle_command, command_books, fiscal, specialists, operations
 from .officers import OFFICER_TROOP_CAP, parse_officer_ref
 
 SCHEMA = 'tk2-domestic-v2'
@@ -160,13 +160,26 @@ def _appoint(state, owner, post, residents, away):
     available = _available(state, owner, residents or (), away)
     for field in manual:
         available.discard(post[field])
-    # Choose civil first. Only a tie on both abilities needs an ID comparison.
+    # When both offices are automatic, leave the only eligible commander
+    # for military affairs if another resident can run civil affairs.
+    qualified = None
+    reserve = None
+    from . import realm_support
+    guard_policy = realm_support.enabled(state, 3) and owner != state.player
+    if 'military' not in manual and (operations.stage(state) >= 23 or guard_policy):
+        qualified = {k for k in available if operations.command_id(state, k)}
+        if 'civil' not in manual and len(qualified) == 1 and len(available) > 1:
+            reserve = next(iter(qualified))
     for field in _OFFICES:
         if field in manual:
             continue
         best = score = None
         civil = field == 'civil'
         for ident in available:
+            if civil and ident == reserve:
+                continue
+            if not civil and qualified is not None and ident not in qualified:
+                continue
             p = state.officers[ident].profile
             rank = (getattr(p, 'politics', p.intellect), p.intellect, p.virtue) if civil else (p.martial_strength, p.intellect)
             if score is None or rank > score or (rank == score and _ref_key(ident) < _ref_key(best)):
@@ -276,6 +289,7 @@ def set_policy(game, state, payload, owner):
                 manual.discard(field)
                 continue
             if ident is not None and (type(ident) not in (int, str)
+                    or field=='military' and operations.stage(state)>=23 and not operations.command_id(state,ident)
                     or ident != row[field] and not _present(game, state, city, ident)):
                 raise GameError('请选择本势力健康且未出征的委任官。')
             revised[field] = ident
@@ -381,9 +395,10 @@ def _civil_work(game,state,city,farmer,trader,base,seats):
     if farmer is not None:
         duty = _civil_duty(state,farmer)
         politics = farmer.profile.politics
-        work['land'] = int(phase % 300 < politics*duty//2 and metrics['land'] < city_development.LIMITS['land'])
+        work['land'] = int(phase % 300 < politics*duty//2 and metrics['land'] < (
+            city_development.farmland.limit(game,city.id) if 'cropland' in metrics else city_development.LIMITS['land']))
         work['grain'] = min(base['grain']*politics*duty//6000,public_granary.room(game,state,city,seats))
-    if trader is not None:
+    if trader is not None and 'city_revenue' not in state.extension:
         p = trader.profile
         if trader is not farmer:
             duty = _civil_duty(state,trader)
@@ -498,8 +513,9 @@ def recruitment_preview(game, state, city_id, *, budget=None, eligible=None):
     if ident is None or not (ident in eligible if eligible is not None else _present(game, state, city, ident)):
         return dict(soldiers=0, gold=0, grain=0)
     strength = state.officers[ident].profile.martial_strength
-    available_gold = min(max(0, city.gold - policy['gold_floor']), policy['recruit_budget'])
-    available_grain = max(0, city.grain - policy['grain_floor'])
+    gold, grain = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
+    available_gold = min(max(0, city.gold - gold), policy['recruit_budget'])
+    available_grain = max(0, city.grain - grain)
     unit_gold = _recruit_gold_per_100(strength)
     gold_capacity = available_gold * 100 // unit_gold if unit_gold else LIMIT
     unit_grain = grain_units.amount(30)
@@ -527,7 +543,10 @@ def training_preview(game, state, city_id, *, eligible=None):
         return dict(gain=0, gold=0, grain=0)
     units = (soldiers + 999) // 1000
     grain = grain_units.amount(units * 2)
-    if city.gold - post['policy']['gold_floor'] < units or city.grain - post['policy']['grain_floor'] < grain:
+    gold_floor, grain_floor = post['policy']['gold_floor'], post['policy']['grain_floor']
+    if operations.stage(state)>=24 and city.owner==state.player:
+        gold_floor, grain_floor = fiscal.floors(state,city,gold_floor,grain_floor)
+    if city.gold - gold_floor < units or city.grain - grain_floor < grain:
         return dict(gain=0, gold=0, grain=0)
     trainer = state.officers[ident]
     pace = 2 + (3 * battle_command.rating(trainer) + 2 * trainer.profile.martial_strength) // 125
@@ -645,10 +664,13 @@ def rebalance_changed_garrisons(game, before, state):
             _report(state, city, 'allocation', soldiers=moved, officers=recipients)
 
 
-def personnel_chance(actor, target, method):
+def personnel_chance(actor, target, method, *, state=None, sponsored=False):
+    from . import officer_bonds
+    adjustment = officer_bonds.persuasion(state,actor,target)
     if method == 'recruit_officer':
-        return max(15, min(95, 35 + actor.profile.virtue // 2 + actor.profile.intellect // 5 - target.profile.virtue // 5))
-    return max(5, min(75, 50 + (actor.profile.virtue - target.loyalty) // 2
+        base = 35 + actor.profile.virtue // 2 + actor.profile.intellect // 5 - target.profile.virtue // 5
+        return max(15,min(95,base+adjustment+(7 if sponsored else 0)))
+    return max(5, min(75, 50 + adjustment + (actor.profile.virtue - target.loyalty) // 2
                       + (actor.profile.intellect - target.profile.intellect) // 4
                       + (actor.profile.politics - 50) // 8))
 
@@ -688,11 +710,12 @@ def personnel_targets(game, state, city_id, *, officials=None):
         return []
     choices = []
     attempts = _pool(state)['attempts'].get(city.owner, {})
+    floor, food = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
     for method, enabled, candidates, actor_id, fee in (
             ('recruit_officer', policy['auto_recruit'], game._free_candidates, actor, game.catalog.data['rules']['recruit_officer_gold']),
             ('persuade_officer', policy['auto_persuade'], game._persuadable,
              actor if policy['envoy'] is None else policy['envoy'], game.catalog.data['rules']['persuade_officer_gold'])):
-        if not enabled or not command_books.can_spend(state, city.owner, method) or fee > policy['budget'] or city.gold - fee < policy['gold_floor']:
+        if not enabled or not command_books.can_spend(state, city.owner, method) or fee > policy['budget'] or city.gold - fee < floor:
             continue
         if actor_id not in officials:
             continue
@@ -706,7 +729,12 @@ def personnel_targets(game, state, city_id, *, officials=None):
             receipt = attempts.get(str(ident))
             if receipt and (receipt['turn'] == state.turn or receipt['retry_turn'] > state.turn):
                 continue
-            chance = personnel_chance(actor, state.officers[ident], method)
+            if fiscal.enabled(state):
+                from . import payroll
+                wage, rice = payroll.wage_pair(state.officers[ident])
+                if city.gold-fee < floor+fiscal.MONTHS*wage or city.grain < food+fiscal.MONTHS*rice:
+                    continue
+            chance = personnel_chance(actor, state.officers[ident], method,state=state)
             if chance >= policy['min_chance']:
                 choices.append(dict(id=ident, method=method, actor=actor_id, chance=chance))
     return sorted(choices, key=lambda choice: _target_key(state, policy, choice, city_id))
@@ -848,6 +876,11 @@ def _hire_staff(game, state, owner, city_ids):
             continue
         candidate = state.extension['civil_staff']['cities'][key]['candidate']
         fee = civil_staff.RULES['hire_gold']
+        if candidate and fiscal.enabled(state):
+            from . import payroll
+            gold, food = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
+            if city.gold-fee < gold+fiscal.MONTHS*payroll.CLERK_GOLD or city.grain < food+fiscal.MONTHS*payroll.CLERK_GRAIN:
+                continue
         if candidate and city.gold - fee >= policy['gold_floor'] and policy['budget'] >= fee:
             stats = candidate['profile']
             values = [stats['martial_strength'], stats['intellect'], stats['virtue']]
@@ -974,6 +1007,11 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
         work.append(('develop_town', eligible))
     work.extend((task, eligible if task == 'transport' else rear) for task in policy['task_order'])
     for task, cities in work:
+        if operations.stage(state)>=24 and owner==state.player and task in ('personnel','recruit','develop_town'):
+            right = 'development' if task=='develop_town' else task
+            cities = [k for k in cities if operations.allowed(state,state.cities[k],right)]
+            if not cities:
+                continue
         discretionary_cities = [key for key in cities if key not in food_priority]
         if task == 'develop_town':
             from . import facilities
@@ -1125,7 +1163,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
     workers = _available(state, owner, _owned_ids(state, owner), _away_officers(game, state))
     civil = state.officers.get(specialists.assigned(post,'farm',workers))
     trader = state.officers.get(specialists.assigned(post,'trade',workers))
-    seats = public_granary.headquarters(game, state) if civil or trader else {}
+    seats = public_granary.owner_seat(game, state, owner) if civil or trader else {}
     frontiers = {city.id for city in logistics._fronts(game, state, owner)} if hold_grain else set()
     for key, city in sorted(state.cities.items(), key=lambda row: (row[0] not in priority_fronts, row[0])):
         if city.owner != owner:
@@ -1172,7 +1210,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
                 from . import escort_planning
                 held=escort_planning.preserves_escort(game,state,city,shortages,budget,relief_needed)
             allocate_garrison(game, state, key, max_added=cap, held=held, eligible=workers)
-        if key not in hold_grain and policy['training_enabled']:
+        if key not in hold_grain and policy['training_enabled'] and operations.allowed(state,city,'training'):
             quote = training_preview(game, state, key, eligible=workers)
             if (quote['gain'] or quote.get('spirit_gain')) and (not strategic or quote['grain'] <= strategic_granary.available(state,city)):
                 city.gold -= quote['gold']
@@ -1214,6 +1252,8 @@ def view(game, state):
             recruit_preview=dict(soldiers=0, gold=0, grain=0), training_preview=dict(gain=0, gold=0, grain=0),
             allocation_preview=dict(soldiers=0, officers=0),
             personnel_targets=faction_personnel_targets(game, state, owner) if owner == state.player else [])
+        if operations.stage(state)>=23 and owner==state.player:
+            row['military_candidates'] = [i for i in row['eligible_officers'] if operations.command_id(state,i)]
         result['factions'][owner] = row
     for key, city in state.cities.items():
         post = result['factions'].get(city.owner, {})
@@ -1225,6 +1265,11 @@ def view(game, state):
             training_preview=training_preview(game, state, key, eligible=eligible),
             allocation_preview=allocation_preview(game, state, key, eligible=eligible),
             personnel_targets=personnel_targets(game, state, key) if city.owner == state.player else [])
+        if operations.stage(state)>=24 and city.owner==state.player:
+            if not operations.allowed(state,city,'training'):
+                row['training_preview'] = dict(gain=0,gold=0,grain=0)
+            if not operations.allowed(state,city,'recruit'):
+                row['recruit_preview'] = dict(soldiers=0,gold=0,grain=0)
         base = _income(game, key, state)
         civil = state.officers.get(specialists.assigned(post,'farm',eligible))
         trader = state.officers.get(specialists.assigned(post,'trade',eligible))
@@ -1261,7 +1306,9 @@ def validate(game, state):
         roster = residents.get(owner)
         for field in _OFFICES:
             ident = post[field]
-            if ident is not None and (type(ident) not in (int, str) or not _retained(state, owner, ident, roster, away)):
+            if ident is not None and (type(ident) not in (int, str)
+                    or field=='military' and operations.stage(state)>=23 and not operations.command_id(state,ident)
+                    or not _retained(state, owner, ident, roster, away)):
                 raise ValueError('Domestic appointment identity')
         if post['civil'] is not None and post['civil'] == post['military']:
             raise ValueError('Domestic dual appointment')

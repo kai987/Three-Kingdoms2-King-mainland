@@ -15,6 +15,7 @@ assert.equal(api.row(view,'wu').remaining,3,'Other factions own independent book
 for(const change of [v=>{v.catalog.command_books.turn++;},v=>{v.catalog.command_books.schema='old';},v=>{v.catalog.command_books.factions.wei.remaining=-1;},v=>{v.catalog.command_books.factions.wei.used=.5;},v=>{v.catalog.command_books.factions.wei.total=99;}]){
  const bad=JSON.parse(snapshot);change(bad);assert.equal(api.row(bad),null);assert(!api.can(bad,'recruit'));assert(api.reason(bad,'recruit').includes('命令書'));
 }
+assert.equal(api.cost(view,'strategy',{action:'edict',adopt:false}),0);
 assert.equal(api.cost(view,'unknown'),null);assert(!api.can(view,'unknown'));
 const malformed=JSON.parse(snapshot);malformed.catalog.command_books.costs.recruit='<script>';assert.equal(api.cost(malformed,'recruit'),null);assert(!api.html(malformed,{kind:'recruit'}).includes('<script>'));
 assert.equal(api.summary({}), '');
@@ -86,3 +87,9 @@ dialogContext.queueAllocationClose({city:'first',flow:'replacement'});dialogCont
 view.catalog.command_books.turn=4;view.game.turn=4;attach(view,3);assert.equal(api.row(view).remaining,3);
 exhaust(view);assert.equal(api.row(view).used,3);
 console.log('command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed');
+
+const working=JSON.parse(snapshot);
+working.catalog.command_books.costs.strategy=1;
+for(const [op,cost] of [['develop_site',1],['pause_site',0],['resume_site',0]]){
+ assert.equal(api.cost(working,'strategy',{action:'industry',op}),cost);
+}

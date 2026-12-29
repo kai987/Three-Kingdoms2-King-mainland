@@ -1,0 +1,9 @@
+{
+ "baseline":"f62ea8733b703a96e8f585742122caba3df39eb7",
+ "stages":["vacancy and pool","marriage and records","capture and surrender","interface and round-trip"],
+ "limits":{"main":10,"refreshGold":60,"refreshOrders":1,"declineCost":0,"simultaneousDuplicateIds":0,"repeatSettlement":0,"soldierDelta":0,"overflowLossOnCapture":0},
+ "scope":"Real campaign starts, deterministic branch and save fixtures. Existing regression groups and bilingual UI. No five-year economic acceptance claim.",
+ "scenarios":"docs/verification/tax-long/scenarios.txt",
+ "seeds":[18402,20810],
+ "checks":"30 openings x 2 seeds. Require 60 complete starts and save/reload matches. No repeated candidate ID, cap violation, duplicate hire, spontaneous marriage by candidates, or mutation on rejected orders. Keep failures."
+}

@@ -1,0 +1,19 @@
+{
+  "base": "73a738a14e1acc12bd819e9c0db012e73ffbda4b",
+  "reuse":"docs/verification/payroll-defense/raw/3",
+  "scenarios":"docs/verification/tax-long/scenarios.txt",
+  "seeds":[18402,20810],
+  "turns":180,
+  "stages":[22,23,24],
+  "new":{"realm_support":true,"winter_supply":true},
+  "pilot":[["210-11",20810],["210-11",18402],["190-01",20810],["196-06",20810],["217-07",20810],["221-07",20810]],
+  "postHoc":[["212-06",18402],["212-12",18402],["219-07",18402],["211-07-tongguan",20810]],
+  "pilotArms":[1,2,3],
+  "finalLevel":4,
+  "amendment":"After stage 2, 210-11 / 18402 showed 9851 unpaid grain including 9153 in Wudu. Retain stages 1 to 3. Add recipient and sender operating reserves for cash-pressure postings only as a separate step before the full runs. No change to thresholds or inputs.",
+  "replay":"200-01 seed 18402, stages 22 through 24, stopped entering turn 132. Keep the failed prefixes under stops. Register each new family entrant before the AI can purchase gear, retain equipment validation. Replay the first 96 level-4 jobs including all jobs started before the fix, plus the 18 pilots, from opening with the same plan. Count each final trajectory once.",
+  "control":"Same full world observer inputs as payroll-defense. Cumulative early grain, low-cash transfers, siege relief pilots at stage 23. All 30 openings x two seeds x three stages independently replayed at level 4. Compare old22 to new23 for release, same-stage effects and adjacent new stages. Keep failures and unpaired rows. No changes to ages, wages, slots, consumption or starting stocks.",
+  "goals":"Lower winter shortage rate and total unpaid grain at stage 23. Track gold gap, unpaid person rate, peak, small losses, dispatches, intervention use and transfers. Require 180 complete runs with no capacity, reload, negative balance, duplicate or service errors. No default change without economic acceptance.",
+  "economic":{"worldPct":5,"realmPct":15,"oneSided":0,"shortagePoints":2,"arrearsPoints":2,"smallLossPoints":2},
+  "speed":{"case":"210-11","seed":20810,"stage":23,"turns":12,"repeat":3,"warmup":1,"goal":"Lower median CPU per complete observer turn including view and compact serialization. Alternate paired baseline and optimized runs with winter_supply omitted, require identical view and save hashes. Also measure enabled."}
+}

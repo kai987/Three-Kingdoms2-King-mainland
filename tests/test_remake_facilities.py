@@ -287,10 +287,10 @@ class FacilityTests(unittest.TestCase):
         self.assertEqual(row['preparedness'],before['preparedness']+raw);self.assertEqual(state.rng,expected)
         self.reset(game,state);city.gold=18
         self.fails(game,state,facilities.prevent,dict(city='capital',actor=1))
-        city.gold=1000;row.update(preparedness=99,damage=0)
+        city.gold=1000;row.update(preparedness=100,damage=0)
         self.fails(game,state,facilities.prevent,dict(city='capital',actor=1))
         row['damage']=1;facilities.prevent(game,state,dict(city='capital',actor=1),'one')
-        self.assertEqual(row['preparedness'],99);self.assertEqual(row['damage'],0)
+        self.assertEqual(row['preparedness'],100);self.assertEqual(row['damage'],0)
         self.reset(game,state);row.update(preparedness=40,damage=0)
         state.officers[2].profile=replace(state.officers[2].profile,intellect=1)
         before=deepcopy(row);receipt=facilities.prevent(game,state,dict(city='capital',actor=2),'one')
@@ -366,11 +366,11 @@ class FacilityTests(unittest.TestCase):
     def test_full_preparedness_cancels_resource_loss_but_consumes_defenses(self):
         game,state=fixture();game.catalog.data['facility_rules'].update(flood_plain_chance=100)
         game.catalog.data['facility_disaster_cities']={'flood':['capital']}
-        state.extension['facilities']['cities']['capital']['preparedness']=99
+        state.extension['facilities']['cities']['capital']['preparedness']=100
         before=deepcopy(state);state.month=5;expected=deepcopy(state.rng);expected.next();expected.next()
         event=facilities.month_rollover(game,state)[0]
         self.assertEqual((event['gold'],event['grain'],event['reserves'],event['rate']),(0,0,0,0))
-        self.assertLess(state.extension['facilities']['cities']['capital']['preparedness'],99)
+        self.assertLess(state.extension['facilities']['cities']['capital']['preparedness'],100)
         self.assertEqual(state.rng,expected)
         self.assertEqual(state.soldiers,before.soldiers)
         self.assertEqual(facilities.adjusted_income(state,'capital',dict(gold=35,grain=90)),dict(gold=35,grain=90))
@@ -391,7 +391,7 @@ class FacilityTests(unittest.TestCase):
         self.assertLessEqual(sum(row['gold'] for row in expected),30)
         before=deepcopy(state);self.assertEqual(facilities.auto_turn(game,state,'one'),[]);self.assertEqual(state,before)
         state.phase='city';state.player='one'
-        for patch in (dict(enabled=1),dict(gold_budget=-1),dict(heal_below=100),dict(grain_floor=3000,grain_target=1000)):
+        for patch in (dict(enabled=1),dict(gold_budget=-1),dict(heal_below=101),dict(grain_floor=3000,grain_target=1000)):
             self.fails(game,state,facilities.set_policy,dict(faction='one',policy=patch))
         self.fails(game,state,facilities.set_policy,dict(faction='two',policy=dict(enabled=True)))
 

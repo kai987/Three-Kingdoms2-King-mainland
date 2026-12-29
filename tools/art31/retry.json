@@ -1,0 +1,27 @@
+{
+ "court3": [
+  3,
+  3,
+  [
+   "daily-san14-candidate-0554",
+   "daily-san14-candidate-0548",
+   "daily-historical-han-ling",
+   "daily-historical-han-shao",
+   "daily-historical-han-xian",
+   "daily-later-historical-han-xian",
+   "daily-san14-candidate-0503",
+   "daily-san14-candidate-0952",
+   "daily-san14-candidate-0553"
+  ]
+ ],
+ "court4": [
+  2,
+  2,
+  [
+   "daily-later-san14-candidate-0553",
+   "daily-san14-candidate-0521",
+   "daily-san14-candidate-0032",
+   "test-shan"
+  ]
+ ]
+}

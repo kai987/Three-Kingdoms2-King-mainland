@@ -1,0 +1,9 @@
+events: 209 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+treasury UI: pure bilingual inventory, server-derived reward intervals, contextual rulers/governors, actor/target sorting, numeric caps, policy drafts, canonical payloads, resource/phase guards, escaped labels and async dialog ownership passed
+treasure transport UI: real cargo, numeric maxima, stale stock/campaign/turn, async response, language, ownership, route and phase boundaries passed
+development and battle supply UI: segmented quotes, clamp/max, pure reads, bilingual stats, escaped labels, actor quotes, stale and pending guards passed
+facilities UI: four accessible service tabs, isolated civic controls, fixed confirmation footer, source-derived costs and effects, command parity, numeric bounds, localized drafts, asset fallbacks, escaping and stale/async context guards passed
+economy/supply events: strict snapshots, bilingual outcomes, dedicated backdrops and read-only playback passed
+march supply: 270 real Python/JS budgets, positions, forecasts against engine refills, allied transit, reserve consumption, and read-only bilingual shortage notices passed
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed

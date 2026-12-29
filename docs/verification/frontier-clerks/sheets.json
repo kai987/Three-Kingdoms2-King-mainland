@@ -1,0 +1,267 @@
+{
+  "p01": [
+    "zhouhu",
+    "ujjain"
+  ],
+  "p02": [
+    "paithan",
+    "vijayapuri"
+  ],
+  "p03": [
+    "xiongnu",
+    "selenga",
+    "zhangbei",
+    "wuhuan",
+    "danhan"
+  ],
+  "p04": [
+    "xiongnu",
+    "goguryeo",
+    "fumi",
+    "balkh",
+    "linyi"
+  ],
+  "p05": [
+    "selenga",
+    "okjeo",
+    "yamatai",
+    "kangju",
+    "shan"
+  ],
+  "p06": [
+    "zhangbei",
+    "dongye",
+    "kuna",
+    "sogd",
+    "pyu"
+  ],
+  "p07": [
+    "wuhuan",
+    "baekje",
+    "toma",
+    "dayuan",
+    "jinlin"
+  ],
+  "p08": [
+    "danhan",
+    "mokji",
+    "xiyu",
+    "khwarazm",
+    "dunxun"
+  ],
+  "p09": [
+    "huangzhong",
+    "saro",
+    "cheshi",
+    "arsacid",
+    "panpan"
+  ],
+  "p10": [
+    "liangshao",
+    "gaya",
+    "shule",
+    "sasan",
+    "langyaxiu"
+  ],
+  "p11": [
+    "zhangzhung",
+    "tsushima",
+    "qiuci",
+    "taxila",
+    "yediao"
+  ],
+  "p12": [
+    "yueban",
+    "iki",
+    "yanqi",
+    "tamralipti",
+    "sidiao"
+  ],
+  "p13": [
+    "wusun",
+    "matsura",
+    "yutian",
+    "madurai",
+    "zhouhu"
+  ],
+  "p14": [
+    "buyeo",
+    "ito",
+    "wucha",
+    "anuradhapura",
+    "paithan"
+  ],
+  "p15": [
+    "yilou",
+    "na",
+    "shanshan",
+    "funan",
+    "vijayapuri"
+  ],
+  "p16": [
+    "zhouhu",
+    "ujjain",
+    "paithan",
+    "vijayapuri",
+    "kuna"
+  ],
+  "p17": {
+    "size": [
+      5,
+      7
+    ],
+    "cells": [
+      [
+        "okjeo/m",
+        "dongye/m",
+        "mokji/m",
+        "yamatai/m",
+        "toma/m",
+        "fumi/m",
+        "kuna/m"
+      ],
+      [
+        "kangju/m",
+        "arsacid/m",
+        "pyu/m",
+        "panpan/m",
+        "shan/m",
+        "xiyu/m",
+        "selenga/m"
+      ],
+      [
+        "goguryeo/f",
+        "goguryeo/f",
+        "dongye/f",
+        "saro/f",
+        "saro/f",
+        "toma/f",
+        "kuna/f"
+      ],
+      [
+        "dunxun/f",
+        "dunxun/f",
+        "jinlin/f",
+        "linyi/f",
+        "panpan/f",
+        "shan/f",
+        "kuna/f"
+      ],
+      [
+        "arsacid/f",
+        "balkh/f",
+        "cheshi/f",
+        "sogd/f",
+        "xiyu/f",
+        "huangzhong/f",
+        "yilou/f"
+      ]
+    ]
+  },
+  "p18": {
+    "size": [
+      5,
+      7
+    ],
+    "cells": [
+      [
+        "iki/m",
+        "yanqi/m",
+        "yanqi/m",
+        "yueban/m",
+        "wucha/m",
+        "shule/m",
+        "shanshan/m"
+      ],
+      [
+        "iki/f",
+        "matsura/f",
+        "liangshao/f",
+        "buyeo/f",
+        "yilou/f",
+        "ito/f",
+        "na/f"
+      ],
+      [
+        "shule/f",
+        "shule/f",
+        "shule/f",
+        "qiuci/f",
+        "yanqi/f",
+        "sasan/f",
+        "shanshan/f"
+      ],
+      [
+        "wusun/f",
+        "wusun/f",
+        "wusun/f",
+        "yueban/f",
+        "yueban/f",
+        "yutian/f",
+        "yutian/f"
+      ],
+      [
+        "tamralipti/f",
+        "langyaxiu/f",
+        "sidiao/f",
+        "yediao/f",
+        "funan/f",
+        "anuradhapura/f",
+        "wucha/f"
+      ]
+    ]
+  },
+  "p19": {
+    "size": [
+      5,
+      7
+    ],
+    "cells": [
+      [
+        "buyeo/m",
+        "goguryeo/m",
+        "ito/m",
+        "fumi/m",
+        "matsura/m",
+        "na/m",
+        "toma/m"
+      ],
+      [
+        "balkh/m",
+        "huangzhong/m",
+        "shanshan/m",
+        "wucha/m",
+        "wusun/m",
+        "yanqi/m",
+        "yutian/m"
+      ],
+      [
+        "anuradhapura/m",
+        "madurai/m",
+        "tamralipti/m",
+        "dunxun/m",
+        "linyi/m",
+        "funan/m",
+        "yediao/m"
+      ],
+      [
+        "buyeo/f",
+        "liangshao/f",
+        "iki/f",
+        "matsura/f",
+        "langyaxiu/f",
+        "tsushima/f",
+        "yamatai/f"
+      ],
+      [
+        "anuradhapura/f",
+        "anuradhapura/f",
+        "tamralipti/f",
+        "ujjain/f",
+        "yediao/f",
+        "funan/f",
+        "sidiao/f"
+      ]
+    ]
+  }
+}

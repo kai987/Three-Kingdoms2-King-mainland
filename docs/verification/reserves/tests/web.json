@@ -1,0 +1,7 @@
+{
+ "bytes": 2014492088,
+ "commit": "caebf50cd5c066f91e0f84c8a5dfb9677c2f4192",
+ "content_sha256": "7e9bc2514588a2f2d7b909d299793bbe9315055d1c75162864050eec19bd5e19",
+ "files": 4852,
+ "output": "build/reserves/site"
+}

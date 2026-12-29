@@ -1,18 +1,20 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const game=path.resolve(__dirname,'../game');
+const officers=require('../tools/art39/proof.cjs');
 require('../game/court-rulers.js');
 require('../game/officer-paintings.js');
 require('../game/regional-art.js');
 const {create}=require('../game/portraits.js');
 const index=require('../game/assets/portraits/index.json');
-const faces=create({fetch:async()=>({ok:true,json:async()=>index})});
+// Verify legacy framing separately from test_remake_court_dress.cjs.
+const faces=create({courtDress:false,fetch:async()=>({ok:true,json:async()=>index})});
 const roster=Object.keys(OfficerPaintings),rulers=Object.keys(CourtRulers);
 const ids=new Set([...roster,...rulers]);
 assert.deepEqual([roster.length,rulers.length,ids.size],[1121,122,1243]);
 for(const name of ['ling','shao','xian']){
  const id='historical-han-'+name;
- assert.equal(OfficerPaintings[id],622);
+ assert.equal(OfficerPaintings[id],officers.installed['/assets/officers/'+id+'.webp']?.side??622);
  assert.equal(faces.asset(id).path,'/assets/officers/'+id+'.webp');
 }
 const css=fs.readFileSync(path.join(game,'portraits.css'),'utf8');
@@ -38,6 +40,54 @@ function checkCrop(markup,asset){
  }
  assert(crops.has(preset),preset+' has no stylesheet crop');
  asset.crop.forEach((value,i)=>assert(Math.abs(value-crops.get(preset)[i])<1e-8,preset+' crop differs from battle'));
+}
+// Tie the offline two-axis audit to the exact bytes shipped, including old save keys.
+const original=require('../docs/verification/turn25/before.json');
+const measured=require('../docs/verification/turn25/after.json');
+const accepted=(yaw,pitch)=>Number.isFinite(yaw)&&Number.isFinite(pitch)&&Math.abs(yaw)<=25&&pitch>-10&&pitch<=16;
+// The 274 px family library supersedes only the mixed-origin turn25 entries.
+// Chain each replacement to the archived bytes and the selected atlas cell.
+const selection=require('../docs/verification/art36/selected.json');
+const [fields,...trials]=fs.readFileSync(path.join(__dirname,'../docs/verification/art36/trials.csv'),'utf8')
+ .trimEnd().split(/\r?\n/).map(line=>line.split(','));
+const family=new Map();
+for(const columns of trials){
+ assert.equal(columns.length,fields.length);
+ const row=Object.fromEntries(fields.map((key,i)=>[key,columns[i]]));
+ if(row.result!=='use')continue;
+ const n=Number(row.portrait.slice(4)),file='game/assets/frontier/'+row.portrait+'.webp';
+ assert(Number.isInteger(n)&&n>=33&&n<=360&&!family.has(file),file);
+ assert.equal(row.cell,selection[n]);
+ assert.equal(row.old_sha256,measured[file][3]);
+ assert.notEqual(row.sha256,row.old_sha256);
+ assert.equal(row.side,'274');
+ assert(row.yaw&&row.pitch&&accepted(+row.yaw,+row.pitch),file);
+ assert(Math.abs(+row.yaw)>=10||+row.pitch<=0,file);
+ assert(+row.headroom>=14&&+row.headroom<=27,file);
+ family.set(file,row.sha256);
+}
+assert.equal(family.size,328);
+// Verify the oil repaint against its exact predecessor before using the new digest.
+const oils=require('../tools/art56/proof.cjs').proof();
+assert.equal(oils.size,family.size);
+for(const [file,t] of oils){
+ assert.equal(family.get(file),t.old,file);
+ family.set(file,t.sha);
+}
+assert.equal(Object.keys(original).length,2609);
+assert.deepEqual(Object.keys(measured).sort(),Object.keys(original).sort());
+for(const folder of new Set(Object.keys(measured).map(file=>path.posix.dirname(file)))){
+ for(const name of fs.readdirSync(path.resolve(__dirname,'..',folder))){
+  if(name.endsWith('.webp'))assert(measured[folder+'/'+name],name+' missing from portrait audit');
+ }
+}
+for(const [file,[group,yaw,pitch,hash,side,flip]] of Object.entries(measured)){
+ const [prior,oldYaw,oldPitch,prevHash,oldSide,oldFlip]=original[file];
+ assert.deepEqual([group,side,flip],[prior,oldSide,oldFlip],file);
+ assert(accepted(yaw,pitch),file);
+ assert.equal(hash===prevHash,accepted(oldYaw,oldPitch),file);
+ const bytes=fs.readFileSync(path.resolve(__dirname,'..',file));
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),family.get(file)??officers.hash(file.slice(4),hash),file);
 }
 const digests=new Set();
 function verify(file,expected){
@@ -79,7 +129,9 @@ function verify(file,expected){
  }
  for(const key of ['0521','0952','0553','0032']){
   const id='san14-candidate-'+key,art=faces.entry(id).royal;
-  verify(art.path,key==='0553'?887:1254);
+  verify(art.path,1080);
+  assert.equal(art.width,1080);
+  assert.deepEqual(art.crop,[0,0,1]);
   assert(art.center);
   checkCrop(faces.html(id,id,{size:'roster',enthroned:true}),art);
  }

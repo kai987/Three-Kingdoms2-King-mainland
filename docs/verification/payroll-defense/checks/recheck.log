@@ -1,0 +1,14 @@
+campaigns 180 diagnostics 12 stops 0 unpaired 0 admitted False
+old22-new23 0 60 {'worldPct': 60, 'realmPct': 60, 'oneSided': 60, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 0}
+old23-new23 0 60 {'worldPct': 60, 'realmPct': 60, 'oneSided': 60, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 0}
+old22-new22 0 60 {'worldPct': 60, 'realmPct': 60, 'oneSided': 60, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 0}
+old24-new24 0 60 {'worldPct': 60, 'realmPct': 60, 'oneSided': 60, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 0}
+new22-new23 60 60 {'worldPct': 0, 'realmPct': 0, 'oneSided': 0, 'shortagePoints': 0, 'arrearsPoints': 0, 'smallLossPoints': 0}
+new23-new24 60 60 {'worldPct': 0, 'realmPct': 0, 'oneSided': 0, 'shortagePoints': 0, 'arrearsPoints': 0, 'smallLossPoints': 0}
+addPay 0 6 {'worldPct': 4, 'realmPct': 6, 'oneSided': 6, 'shortagePoints': 0, 'arrearsPoints': 0, 'smallLossPoints': 3}
+addRefuge 0 6 {'worldPct': 6, 'realmPct': 6, 'oneSided': 6, 'shortagePoints': 0, 'arrearsPoints': 1, 'smallLossPoints': 2}
+addGuard 0 6 {'worldPct': 6, 'realmPct': 6, 'oneSided': 6, 'shortagePoints': 0, 'arrearsPoints': 0, 'smallLossPoints': 0}
+360 months 60 passed 60 pairs
+720 months 60 passed 60 pairs
+width 1024 verified 558 filter combinations and drill-down
+width 360 verified 558 filter combinations and drill-down

@@ -1,0 +1,297 @@
+{
+  "f01": {
+    "n": 6,
+    "ids": [
+      "game/assets/frontier/local-buyeo-5.webp",
+      "game/assets/frontier/local-cheshi-5.webp",
+      "game/assets/frontier/local-danhan-5.webp",
+      "game/assets/frontier/local-dongye-2.webp",
+      "game/assets/frontier/local-dongye-5.webp",
+      "game/assets/frontier/local-dunxun-5.webp",
+      "game/assets/frontier/local-funan-5.webp",
+      "game/assets/frontier/local-goguryeo-5.webp",
+      "game/assets/frontier/local-iki-4.webp",
+      "game/assets/frontier/local-jinlin-5.webp",
+      "game/assets/frontier/local-kuna-1.webp",
+      "game/assets/frontier/local-kuna-4.webp",
+      "game/assets/frontier/local-kuna-5.webp",
+      "game/assets/frontier/local-mokji-3.webp",
+      "game/assets/frontier/local-pyu-1.webp",
+      "game/assets/frontier/local-qiuci-5.webp",
+      "game/assets/frontier/local-saro-5.webp",
+      "game/assets/frontier/local-shan-5.webp",
+      "game/assets/frontier/local-shanshan-5.webp",
+      "game/assets/frontier/local-shule-5.webp",
+      "game/assets/frontier/local-sidiao-5.webp",
+      "game/assets/frontier/local-sogd-4.webp",
+      "game/assets/frontier/local-toma-5.webp",
+      "game/assets/frontier/local-wucha-5.webp",
+      "game/assets/frontier/local-wusun-4.webp",
+      "game/assets/frontier/local-wusun-5.webp",
+      "game/assets/frontier/local-xiongnu-4.webp",
+      "game/assets/frontier/local-xiyu-5.webp",
+      "game/assets/frontier/local-yanqi-1.webp",
+      "game/assets/frontier/local-yanqi-5.webp",
+      "game/assets/frontier/local-yediao-5.webp",
+      "game/assets/frontier/local-yilou-5.webp",
+      "game/assets/frontier/local-yueban-5.webp",
+      "game/assets/frontier/local-yutian-5.webp",
+      "game/assets/frontier/local-zhouhu-2.webp",
+      "game/assets/court/people/clerk.webp"
+    ]
+  },
+  "f02": {
+    "n": 6,
+    "ids": [
+      "game/assets/frontier/kin-07.webp",
+      "game/assets/frontier/kin-08.webp",
+      "game/assets/frontier/kin-09.webp",
+      "game/assets/frontier/kin-103.webp",
+      "game/assets/frontier/kin-114.webp",
+      "game/assets/frontier/kin-123.webp",
+      "game/assets/frontier/kin-127.webp",
+      "game/assets/frontier/kin-128.webp",
+      "game/assets/frontier/kin-135.webp",
+      "game/assets/frontier/kin-14.webp",
+      "game/assets/frontier/kin-15.webp",
+      "game/assets/frontier/kin-150.webp",
+      "game/assets/frontier/kin-151.webp",
+      "game/assets/frontier/kin-16.webp",
+      "game/assets/frontier/kin-174.webp",
+      "game/assets/frontier/kin-175.webp",
+      "game/assets/frontier/kin-187.webp",
+      "game/assets/frontier/kin-224.webp",
+      "game/assets/frontier/kin-230.webp",
+      "game/assets/frontier/kin-234.webp",
+      "game/assets/frontier/kin-267.webp",
+      "game/assets/frontier/kin-277.webp",
+      "game/assets/frontier/kin-290.webp",
+      "game/assets/frontier/kin-303.webp",
+      "game/assets/frontier/kin-319.webp",
+      "game/assets/frontier/kin-332.webp",
+      "game/assets/frontier/kin-340.webp",
+      "game/assets/frontier/kin-349.webp",
+      "game/assets/frontier/kin-35.webp",
+      "game/assets/frontier/kin-38.webp",
+      "game/assets/frontier/kin-40.webp",
+      "game/assets/frontier/kin-42.webp",
+      "game/assets/frontier/kin-56.webp",
+      "game/assets/frontier/kin-65.webp",
+      "game/assets/frontier/kin-69.webp",
+      "game/assets/frontier/kin-72.webp"
+    ]
+  },
+  "g01": {
+    "n": 3,
+    "ids": [
+      "game/assets/frontier/kin-74.webp",
+      "game/assets/frontier/kin-77.webp",
+      "game/assets/frontier/kin-80.webp",
+      "game/assets/frontier/kin-82.webp",
+      "game/assets/frontier/kin-85.webp",
+      "game/assets/frontier/kin-99.webp"
+    ]
+  },
+  "h01": {
+    "n": 6,
+    "ids": [
+      "game/assets/officers/san14-candidate-0066.webp",
+      "game/assets/officers/san14-candidate-0566.webp",
+      "game/assets/officers/san14-candidate-0592.webp",
+      "game/assets/officers/san14-candidate-0961.webp",
+      "game/assets/officers/san14-candidate-0058.webp",
+      "game/assets/officers/san14-candidate-0176.webp",
+      "game/assets/officers/san14-candidate-0212.webp",
+      "game/assets/officers/san14-candidate-0359.webp",
+      "game/assets/officers/san14-candidate-0493.webp",
+      "game/assets/officers/san14-candidate-0728.webp",
+      "game/assets/officers/san14-candidate-0820.webp",
+      "game/assets/officers/san14-candidate-0871.webp",
+      "game/assets/officers/san14-candidate-0011.webp",
+      "game/assets/officers/san14-candidate-0137.webp",
+      "game/assets/officers/san14-candidate-0165.webp",
+      "game/assets/officers/san14-candidate-0214.webp",
+      "game/assets/officers/san14-candidate-0227.webp",
+      "game/assets/officers/san14-candidate-0229.webp",
+      "game/assets/officers/san14-candidate-0240.webp",
+      "game/assets/officers/san14-candidate-0283.webp",
+      "game/assets/officers/san14-candidate-0327.webp",
+      "game/assets/officers/san14-candidate-0329.webp",
+      "game/assets/officers/san14-candidate-0376.webp",
+      "game/assets/officers/san14-candidate-0390.webp",
+      "game/assets/officers/san14-candidate-0395.webp",
+      "game/assets/officers/san14-candidate-0433.webp",
+      "game/assets/officers/san14-candidate-0469.webp",
+      "game/assets/officers/san14-candidate-0489.webp",
+      "game/assets/officers/san14-candidate-0494.webp",
+      "game/assets/officers/san14-candidate-0576.webp",
+      "game/assets/officers/san14-candidate-0620.webp",
+      "game/assets/officers/san14-candidate-0623.webp",
+      "game/assets/officers/san14-candidate-0631.webp",
+      "game/assets/officers/san14-candidate-0655.webp",
+      "game/assets/officers/san14-candidate-0670.webp",
+      "game/assets/officers/san14-candidate-0756.webp"
+    ]
+  },
+  "h02": {
+    "n": 6,
+    "ids": [
+      "game/assets/officers/san14-candidate-0829.webp",
+      "game/assets/officers/san14-candidate-0831.webp",
+      "game/assets/officers/san14-candidate-0834.webp",
+      "game/assets/officers/san14-candidate-0853.webp",
+      "game/assets/officers/san14-candidate-0855.webp",
+      "game/assets/officers/san14-candidate-0861.webp",
+      "game/assets/officers/san14-candidate-0884.webp",
+      "game/assets/officers/san14-candidate-1000.webp",
+      "game/assets/officers/world-termez-chief.webp",
+      "game/assets/officers/historical-goguryeo-eumu.webp",
+      "game/assets/officers/san14-candidate-0149.webp",
+      "game/assets/officers/san14-candidate-0184.webp",
+      "game/assets/officers/san14-candidate-0250.webp",
+      "game/assets/officers/san14-candidate-0453.webp",
+      "game/assets/officers/san14-candidate-0472.webp",
+      "game/assets/officers/san14-candidate-0574.webp",
+      "game/assets/officers/san14-candidate-0588.webp",
+      "game/assets/officers/san14-candidate-0745.webp",
+      "game/assets/officers/san14-candidate-0793.webp",
+      "game/assets/officers/san14-candidate-0849.webp",
+      "game/assets/officers/san14-candidate-0872.webp",
+      "game/assets/officers/world-kabul-guard.webp",
+      "game/assets/officers/world-khovd-guard.webp",
+      "game/assets/officers/world-mathura-chief.webp",
+      "game/assets/officers/world-oceo-guard.webp",
+      "game/assets/officers/world-saro-guard.webp",
+      "game/assets/officers/historical-goguryeo-bak-wigeo.webp",
+      "game/assets/officers/san14-candidate-0104.webp",
+      "game/assets/officers/san14-candidate-0108.webp",
+      "game/assets/officers/san14-candidate-0151.webp",
+      "game/assets/officers/san14-candidate-0426.webp",
+      "game/assets/officers/san14-candidate-0543.webp",
+      "game/assets/officers/san14-candidate-0739.webp",
+      "game/assets/officers/san14-candidate-0764.webp",
+      "game/assets/officers/san14-candidate-0786.webp",
+      "game/assets/officers/san14-candidate-0798.webp"
+    ]
+  },
+  "i01": {
+    "n": 5,
+    "ids": [
+      "game/assets/officers/san14-candidate-0880.webp",
+      "game/assets/officers/world-baekje-guard.webp",
+      "game/assets/officers/world-mathura-guard.webp",
+      "game/assets/officers/world-pataliputra-guard.webp",
+      "game/assets/officers/world-zhangbei-chief.webp",
+      "game/assets/officers/world-cheshi-guard.webp",
+      "game/assets/officers/san14-candidate-0586.webp",
+      "game/assets/officers/historical-expansion-0013.webp",
+      "game/assets/officers/san14-candidate-0023.webp",
+      "game/assets/officers/san14-candidate-0179.webp",
+      "game/assets/officers/san14-candidate-0239.webp",
+      "game/assets/officers/san14-candidate-0383.webp",
+      "game/assets/officers/san14-candidate-0428.webp",
+      "game/assets/officers/san14-candidate-0474.webp",
+      "game/assets/officers/san14-candidate-0596.webp",
+      "game/assets/officers/world-dunxun-guard.webp",
+      "game/assets/officers/world-na-guard.webp",
+      "game/assets/officers/san14-candidate-0271.webp",
+      "game/assets/officers/san14-candidate-0482.webp",
+      "game/assets/officers/san14-candidate-0568.webp",
+      "game/assets/officers/san14-candidate-0766.webp",
+      "game/assets/officers/san14-candidate-0850.webp",
+      "game/assets/officers/world-ito-guard.webp",
+      "game/assets/officers/world-panpan-guard.webp",
+      "game/assets/court/rulers/historical-lu-xing.webp"
+    ]
+  },
+  "j01": {
+    "n": 3,
+    "ids": [
+      "game/assets/court/rulers/san14-candidate-0024.webp",
+      "game/assets/court/rulers/san14-candidate-0032.webp",
+      "game/assets/court/rulers/san14-candidate-0182.webp",
+      "game/assets/court/rulers/san14-candidate-0201.webp",
+      "game/assets/court/rulers/san14-candidate-0263.webp",
+      "game/assets/court/rulers/san14-candidate-0270.webp",
+      "game/assets/court/rulers/san14-candidate-0647.webp",
+      "game/assets/court/rulers/san14-candidate-0724.webp",
+      "game/assets/court/rulers/san14-candidate-0845.webp"
+    ]
+  },
+  "j02": {
+    "n": 3,
+    "ids": [
+      "game/assets/court/rulers/san14-candidate-0893.webp",
+      "game/assets/court/rulers/san14-candidate-0932.webp",
+      "game/assets/court/rulers/san14-candidate-0938.webp",
+      "game/assets/court/rulers/san14-candidate-0949.webp",
+      "game/assets/court/rulers/san14-candidate-0953.webp",
+      "game/assets/court/rulers/san14-candidate-0987.webp",
+      "game/assets/court/rulers/world-dongye-chief.webp",
+      "game/assets/court/rulers/world-dunxun-chief.webp",
+      "game/assets/court/rulers/world-mokji-chief.webp"
+    ]
+  },
+  "j03": {
+    "n": 3,
+    "ids": [
+      "game/assets/court/rulers/world-panpan-chief.webp",
+      "game/assets/court/rulers/world-pyu-chief.webp",
+      "game/assets/court/rulers/world-shanshan-chief.webp",
+      "game/assets/court/rulers/world-shule-chief.webp",
+      "game/assets/court/rulers/world-wucha-chief.webp",
+      "game/assets/court/rulers/world-xiyu-chief.webp",
+      "game/assets/court/rulers/world-yanqi-chief.webp",
+      "game/assets/court/rulers/world-yediao-chief.webp",
+      "game/assets/court/rulers/world-yilou-chief.webp"
+    ]
+  },
+  "j04": {
+    "n": 3,
+    "ids": [
+      "game/assets/court/rulers/world-yutian-chief.webp",
+      "game/assets/court/rulers/san14-candidate-0262.webp",
+      "game/assets/officers/later/san14-candidate-0250.webp",
+      "game/assets/officers/san14-candidate-0113.webp",
+      "game/assets/officers/san14-candidate-0186.webp",
+      "game/assets/officers/san14-candidate-0215.webp",
+      "game/assets/officers/san14-candidate-0918.webp",
+      "game/assets/officers/world-arsacid-chief.webp",
+      "game/assets/officers/world-arsacid-guard.webp"
+    ]
+  },
+  "l01": {
+    "n": 2,
+    "ids": [
+      "game/assets/officers/world-kangju-chief.webp",
+      "game/assets/officers/world-khwarazm-guard.webp",
+      "game/assets/court/rulers/san14-candidate-0638.webp",
+      "game/assets/officers/later/san14-candidate-0596.webp"
+    ]
+  },
+  "l02": {
+    "n": 2,
+    "ids": [
+      "game/assets/officers/san14-candidate-0287.webp",
+      "game/assets/court/rulers/san14-candidate-0106.webp"
+    ]
+  },
+  "m01": {
+    "n": 1,
+    "ids": [
+      "game/assets/court/rulers/san14-candidate-0526.webp"
+    ]
+  },
+  "m02": {
+    "n": 1,
+    "ids": [
+      "game/assets/court/rulers/san14-candidate-0529.webp"
+    ]
+  },
+  "m03": {
+    "n": 1,
+    "ids": [
+      "game/assets/court/rulers/imperial/san14-candidate-0032.webp"
+    ]
+  }
+}

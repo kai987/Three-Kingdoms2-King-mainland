@@ -47,6 +47,10 @@ def open_market(game,state,city,data):
 
 
 def dispatch(game,state,city,bid):
+    from . import industry, workforce
+    p = industry.pool(state)
+    if p:
+        workforce.require(state, p, bid['source'], workforce.drovers(bid['amount']))
     if city.gold<bid['total']:
         raise GameError(cm.STALE)
     command_books.spend(state,city,'strategy')
@@ -110,6 +114,9 @@ def _finish(game,state,row):
         bought = state.extension[ag.FIELD]['market']['bought']
         bought[row['target']] = bought.get(row['target'],0)+amount
         _credit(state,row['seller'],row['source'],principal)
+        if 'city_revenue' in state.extension:
+            from . import city_revenue
+            city_revenue.delivered(state,row,principal,row['paid'])
         dynamic_diplomacy.record_trade(state,row['buyer'],row['seller'])
         status = 'received'
     receipt = {k:row[k] for k in ('id','source','target','buyer','seller','start','amount','paid','unit')}

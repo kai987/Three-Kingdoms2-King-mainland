@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文吏与子女 · 油画对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1560px;padding:clamp(12px,3vw,42px);font:15px/1.6 system-ui;color:#efe3c9;background:#15221f}
+h1{font:600 clamp(24px,4vw,34px) 'Songti SC',serif;letter-spacing:.08em;margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+small,footer{color:#b0c1b3}nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+select,button,input{font:inherit;border-radius:5px;background:#233531;color:#e7dec9;border:1px solid #586d63;padding:5px 10px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.4}button:enabled:hover{border-color:#e4b677}input{flex:1;min-width:120px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(2 * var(--size) + 22px)),1fr));gap:12px}
+article{background:#20302c;border:1px solid #394c44;border-radius:6px;padding:8px;text-align:center}
+figure{margin:0 auto;display:flex;justify-content:center;gap:4px}figure div{width:min(var(--size),calc(50% - 2px))}img{display:block;width:100%;height:auto}b{font-weight:500;color:#f7ce91}
+a{color:inherit;text-decoration:none}.pager{display:flex;align-items:center;justify-content:space-between;margin:16px auto}strong{display:block;overflow-wrap:anywhere;font-weight:500}
+</style>
+<header><h1>文吏与子女 · 油画对照</h1><small>《诸葛恪围新城》画风　点击画像查看原尺寸</small></header>
+<nav>
+<select id="type" aria-label="分类"><option value="">全部画像</option><option value="home">本土文吏</option><option value="local">域外文吏</option><option value="kin">混血子女</option></select>
+<select id="pool" aria-label="地域或家庭来源"></select>
+<select id="sex" aria-label="性别"><option value="">男女</option><option value="0">男</option><option value="1">女</option></select>
+<select id="angle" aria-label="朝向"><option value="">全部朝向</option><option value="LU">左仰</option><option value="L">偏左</option><option value="F">正面</option><option value="R">偏右</option><option value="RU">右仰</option></select>
+<select id="drift" aria-label="与原图差异"><option value="">全部取景</option><option value="1">角度或取景差异较大</option></select>
+<select id="size" aria-label="尺寸"><option>40</option><option selected>160</option><option>274</option></select>
+<input type="search" id="q" placeholder="输入姓名、地域或编号" aria-label="查找">
+</nav>
+<div class="pager"><button id="prev">上一页</button><span id="total"></span><button id="next">下一页</button></div>
+<main></main>
+<footer>差异标注仅列出相对原图偏移超过 2° 或 5.48 像素的项目，按 274 像素原图测量。混血子女按家庭来源组合归类。小屏幕下会按可用宽度等比显示。</footer>
+<script>
+const entries=/*DATA*/[]
+const el=s=>document.querySelector(s)
+let current=0
+function groups(){
+ const pool=el('#pool')
+ pool.replaceChildren(new Option('全部地区与来源',''))
+ const choices=new Map()
+ for(const r of entries)if(!el('#type').value||el('#type').value===r.type)choices.set(r.pool,r.region)
+ for(const [v,name] of choices)pool.add(new Option(name,v))
+}
+function render(){
+ const filtered=entries.filter(r=>(!el('#drift').value||r.drift)&&['pool','sex','angle','type'].every(k=>!el('#'+k).value||String(r[k])===el('#'+k).value)&&
+ [r.name,r.id,r.region,r.pool,r.cell].join(' ').toLowerCase().includes(el('#q').value.trim().toLowerCase()))
+ const chunk=20,count=Math.ceil(filtered.length/chunk)
+ el('#prev').disabled=current===0
+ el('#next').disabled=current+1>=count
+ el('#total').textContent=filtered.length+' 张　'+(count?current+1:0)+' / '+count+' 页'
+ el('main').style.setProperty('--size',el('#size').value+'px')
+ el('main').replaceChildren()
+ for(const r of filtered.slice(current*chunk,current*chunk+chunk)){
+  const card=document.createElement('article')
+  const title=document.createElement('strong')
+  title.textContent=r.region+' · '+r.name+' · '+(r.sex?'女':'男')
+  card.append(title)
+  const pair=document.createElement('figure')
+  for(const version of ['old','new']){
+   const half=document.createElement('div'),a=document.createElement('a'),img=new Image()
+   img.src=version+'/'+r.id+'.webp?v='+r.hash
+   img.alt=version==='old'?'原画':'重绘'
+   a.target='_blank'
+   a.rel='noopener'
+   a.href=img.src
+   a.append(img)
+   half.append(img.alt,a)
+   pair.append(half)
+  }
+  card.append(pair)
+  const caption=document.createElement('small')
+  caption.textContent=r.id+' · '+r.cell
+  if(r.drift)caption.append(document.createElement('br'),r.drift)
+  card.append(caption)
+  el('main').append(card)
+ }
+}
+el('#prev').onclick=()=>{current--;render()}
+el('#next').onclick=()=>{current++;render()}
+for(const input of document.querySelectorAll('nav select,input'))input.oninput=()=>{if(input.id==='type')groups();current=0;render()}
+const params=new URLSearchParams(location.search)
+for(const k of ['type','drift','size'])if([...el('#'+k).options].some(o=>o.value===params.get(k)))el('#'+k).value=params.get(k)
+groups();render()
+</script></html>

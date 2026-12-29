@@ -1,0 +1,204 @@
+{
+ "p004-01": {
+  "reject": "cropped top"
+ },
+ "p010-02": {
+  "reject": "cropped top"
+ },
+ "p014-11": {
+  "reject": "cropped top"
+ },
+ "p031-06": {
+  "reject": "cropped top"
+ },
+ "p020-01": {
+  "reject": "insufficient framing for crest or shoulders"
+ },
+ "p034-13": {
+  "reject": "insufficient framing for crest or shoulders"
+ },
+ "p055-09": {
+  "reject": "insufficient framing for crest or shoulders"
+ },
+ "u001-10": {
+  "reject": "insufficient framing for crest or shoulders"
+ },
+ "p049-05": {
+  "reject": "insufficient framing for crest or shoulders"
+ },
+ "p057-06": {
+  "reject": "insufficient framing for crest or shoulders"
+ },
+ "p065-08": {
+  "reject": "insufficient framing for crest or shoulders"
+ },
+ "f001-01": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f002-02": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f002-03": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f001-02": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f005-03": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f001-09": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f002-08": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f004-06": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f004-05": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f002-09": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f001-06": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "f003-06": {
+  "prefer": true,
+  "note": "Same sitter as the cover, features and beard reviewed in context"
+ },
+ "h003-01": {
+  "prefer": true,
+  "note": "王濬常服參照封面的眉眼及黑鬚，與白鬚晚年版並排複核。"
+ },
+ "h003-04": {
+  "prefer": true,
+  "note": "賈充採用封面的額紋、鬚髮和黑冠。"
+ },
+ "w001-01": {
+  "prefer": true,
+  "note": "諸葛恪沿用《圍新城》封面的鬍鬚與眉眼。"
+ },
+ "w001-02": {
+  "prefer": true,
+  "note": "許攸採用封面鬢髮斑白的長鬚形象。舊像無鬚且年輕，改由封面認人。",
+  "allowCoverLikeness": true
+ },
+ "w002-04": {
+  "prefer": true,
+  "note": "曹爽依封面取下頜和較年輕的面部。"
+ },
+ "y002-02": {
+  "prefer": true,
+  "note": "依封面調整眉眼與鬚髮，保留舊像服裝與背景。"
+ },
+ "y002-04": {
+  "prefer": true,
+  "note": "依封面調整眉眼與鬚髮，保留舊像服裝與背景。"
+ },
+ "z001-01": {
+  "prefer": true,
+  "note": "依封面調整眉眼與鬚髮，保留舊像服裝與背景。"
+ },
+ "k002-01": {
+  "prefer": true,
+  "note": "依封面調整眉眼與鬚髮，保留舊像服裝與背景。"
+ },
+ "k002-02": {
+  "prefer": true,
+  "note": "依封面調整眉眼與鬚髮，保留舊像服裝與背景。"
+ },
+ "z002-01": {
+  "prefer": true,
+  "note": "田豫取較接近原畫方向的甲冑與盔纓，和晚年版對照。"
+ },
+ "z002-04": {
+  "prefer": true,
+  "note": "李肅微側轉，保持頭巾完整與自然的下頜角度。"
+ },
+ "m003-01": {
+  "prefer": true,
+  "note": "趙雲沿用長坂坡的短髭、眉骨與白纓。"
+ },
+ "m003-02": {
+  "prefer": true,
+  "note": "趙雲晚年加深眼紋，改用較長的花白鬍鬚，與常服同稿。"
+ },
+ "k001-02": {
+  "prefer": true,
+  "note": "依封面調整眉眼與鬚髮，保留舊像服裝與背景。"
+ },
+ "k001-04": {
+  "prefer": true,
+  "note": "依封面調整眉眼與鬚髮，保留舊像服裝與背景。"
+ },
+ "m002-01": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "m002-02": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "m002-03": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "m002-04": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "m001-02": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "m001-03": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "m001-04": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "n002-01": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "n002-02": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "n002-03": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "n002-04": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "n001-02": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "n001-03": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ },
+ "n001-04": {
+  "prefer": true,
+  "note": "對照相似度高的其他人物，取眉眼、鼻形、下頜或鬚髮較可區分的版本。"
+ }
+}

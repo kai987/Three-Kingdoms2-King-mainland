@@ -1,18 +1,27 @@
 // Compile actual road entries, including river crossings and the 5.10 rim.
 'use strict';
 for(const name of ['map-gis-data','map-rim-districts','map-rim-data'])require('../../game/'+name+'.js');
+// Older saves address road boards by index. Preserve the original six
+// approaches from dae82476 that later strategic reroutes would change.
+const legacy=require('./legacy-approaches.json');
+for(const name of ['map-india','map-silk-road','map-zhouhu'])require('../../game/'+name+'.js');
 const locations={},openings={};
+const extra={zhouhu:GameZhouhu.site,...GameIndia.sites,...GameSilkRoad.sites};
+const approachesToNewRegions=[GameZhouhu.access,...GameIndia.roads,...GameSilkRoad.roads];
+const regionalPaths=new Set(approachesToNewRegions.map(r=>r[2]));
+
 for(const [epoch,record] of Object.entries(GameGISData.dates)){
- const cities=Object.fromEntries(Object.entries(record.sites).map(([id,[xy]])=>[id,xy]));
+ const cities=Object.fromEntries(Object.entries({...record.sites,...extra}).map(([id,[xy]])=>[id,xy]));
  for(const [key,,x,y] of GameRimData.markers)cities[GameRimDistricts.keys[key]]=[x,y];
  const approaches={},roads={};
  for(const id of Object.keys(cities)){approaches[id]={};roads[id]=new Set();}
- const lines=record.roads.map(i=>GameGISData.roads[i].slice(0,3));
+ const lines=record.roads.map(i=>legacy[i]||GameGISData.roads[i].slice(0,3));
+ lines.push(...approachesToNewRegions);
  for(const [pair,,ps] of GameRimData.routes)lines.push([...pair.split('-').map(k=>GameRimDistricts.keys[k]),[[0,ps]]]);
  for(const [a,b,parts] of lines){
   const path=parts.flatMap(([,ps])=>ps);
   for(const [id,other] of [[a,b],[b,a]]){
-   if(!cities[id])continue;
+   if(!cities[id]||regionalPaths.has(parts)&&!extra[id])continue;
    const [cx,cy]=cities[id];
    let last=null;
    for(const [u,v] of (id===a?path:path.slice().reverse())){
@@ -35,4 +44,4 @@ for(const [epoch,record] of Object.entries(GameGISData.dates)){
   openings[epoch][id]=[key,[...roads[id]].sort((a,b)=>a-b),approaches[id]];
  }
 }
-console.log(JSON.stringify({locations,openings}));
+console.log(JSON.stringify({locations,openings,extra:Object.keys(extra)}));

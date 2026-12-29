@@ -1,7 +1,7 @@
 /* Read-only event playback. Acknowledgements never become campaign commands. */
 'use strict';
 (function(root){
- const CITY_POPULATION_LIMIT=1999999;
+ const CITY_POPULATION_LIMIT=Number.MAX_SAFE_INTEGER;
  const RELOCATION_LOOT_LIMITS={gold:50000,grain:100000,treasure:99};
  const civilEntry=(typeof module==='object'&&module.exports?require('./portraits.js'):root.GamePortraits)?.civilEntry;
  const canals=typeof module==='object'&&module.exports?require('./map-canals.js'):root.GameCanals;
@@ -363,7 +363,7 @@
   town_developed:['城町發展','町の発展'],officer_treated:['醫館療傷','医館での治療'],officer_studied:['學問進修','学問所での学習'],grain_traded:['市場交易','市場での取引'],equipment_bought:['武具購置','武具の購入'],prevention_improved:['防災整備','防災整備'],city_disaster:['城池災情','都市の災害'],
   treasure_found:['尋得寶物','宝の発見'],treasure_search_failed:['尋寶未果','宝の探索結果'],treasure_sold:['寶物出售','宝の売却'],officer_rewarded:['賞賜武將','武将への褒美'],governor_assigned:['太守任命','太守の任命'],
   staff_candidate:['地方文吏推薦','在地文官の推薦'],staff_hired:['文吏受聘','文官の雇用'],
-  staff_declined:['婉拒文吏','文官の採用見送り'],staff_expired:['文吏候選撤回','文官候補の取り下げ'],
+  staff_declined:['婉拒文吏','文官の採用見送り'],staff_expired:['文吏候選異動','文吏候補の変更'],
   staff_salary:['文吏月俸與成果','文官の俸給と業務成果'],staff_allegiance:['文吏留任','文官の留任'],
   diplomacy_result:['外交結果','外交の結果'],domestic_report:['內政執行摘要','内政の実行報告'],transport_departed:['運輸隊出發','輸送隊の出発'],transport_arrived:['運輸隊抵達','輸送隊の到着'],transport_returned:['運輸隊折返','輸送隊の帰還'],transport_weather:['運輸途中遇險','輸送中の災害']
  });
@@ -401,13 +401,13 @@
   'longzhong-road':['通往隆中的山間小路','隆中へ続く山道'],
   'longzhong-first':['隆中草廬的院門','隆中の草庵の門'],
   'longzhong-second':['再次拜訪的隆中草廬','二度目に訪ねた隆中の草庵'],
-  'longzhong-study':['草廬裡的書案與竹簡','草庵の文机と竹簡'],
+  'longzhong-study':['劉備三顧茅廬，在門前向諸葛亮行禮','三度目の訪問で、草庵の前の諸葛亮に一礼する劉備'],
   guandu:['官渡平原的兩軍旌旗','官渡の平原に立つ両軍の旗'],
-  'red-cliffs':['赤壁江面上的戰船','赤壁の川面に並ぶ軍船'],
-  'historical-dong-zhuo-relocation':['洛陽宮城火光下西行的車隊','燃える洛陽の宮城を後に、西へ向かう車列'],
-  'historical-runan-first-mission':['袁紹交付軍令，命劉備赴汝南','汝南派遣の軍令を劉備に渡す袁紹'],
+  'red-cliffs':['曹操率軍南下荊州','荊州へ南下する曹操軍'],
+  'historical-dong-zhuo-relocation':['洛陽起火，百姓扶老攜幼西遷','洛陽を後に家族と西へ向かう人々'],
+  'historical-runan-first-mission':['劉備初赴汝南，在渡口聽鄉人指路','初めて汝南へ赴く劉備が渡し場で道を聞く'],
   'historical-runan-cao-ren':['曹仁進駐河岸，劉備所部撤離','河岸を押さえる曹仁と退却する劉備軍'],
-  'historical-runan-second-mission':['劉備向袁紹陳說南聯荊州之策','袁紹に荊州との連携を説く劉備'],
+  'historical-runan-second-mission':['劉備再赴汝南，在河畔接令','再び汝南へ向かう劉備が川辺で命を受ける'],
   'historical-runan-uprising':['汝南河畔聚集的黃巾部眾','汝南の川辺に集まった黄巾の人々'],
   'historical-runan-liu-pi-joins':['劉備與劉辟在汝南郊外會合','汝南の郊外で合流する劉備と劉辟'],
   'historical-runan-gong-du-joins':['龔都在汝南渡口迎接劉備','汝南の渡し場で劉備を迎える龔都'],
@@ -415,7 +415,7 @@
   'historical-runan-cao-expedition':['曹操軍在秋日行軍道上南下','秋の街道を南下する曹操軍'],
   'historical-runan-liu-biao-refuge':['劉表在荊州城外迎接劉備','荊州の城外で劉備を迎える劉表'],
   'historical-longyou-response':['祁山前線向諸葛亮呈遞竹簡的隴右使者','祁山の陣で諸葛亮に竹簡を差し出す隴右の使者'],
-  'historical-wuhuan-expedition':['白狼山間擎「曺」字軍旗的騎隊','白狼山で「曺」の軍旗を掲げる騎兵隊'],
+  'historical-wuhuan-expedition':['白狼山間進擊的騎隊','白狼山で突撃する騎兵隊'],
   'historical-goguryeo-expedition':['丸都山城下舉著赭黃紅邊「魏」字軍旗的魏軍','丸都山城のふもとで赤縁の黄土色の「魏」旗を掲げる魏軍'],
   wedding:['婚禮堂上的紅幔與燈火','婚礼の広間を飾る赤い幕と灯り'],
   memorial:['供奉牌位的廳堂','位牌を安置した広間'],
@@ -431,6 +431,7 @@
   ['historical-arc-eunuchs','record-104'],
   ['historical-arc-capital','record-105'],
   ['historical-dong-zhuo-relocation','record-107'],
+  ['historical-arc-lubu','record-012'],
   ['historical-arc-changan','record-111'],
   ['historical-yanzhou-counteroffensive','record-113'],
   ['chronicle-famine','record-114'],
@@ -442,14 +443,23 @@
   ['historical-runan-second-mission','record-125'],
   ['historical-liyang-campaign','record-127'],
   ['historical-wuhuan-expedition','record-129'],
+  ['longzhong-study','207-09'],
+  ['historical-arc-longzhong','longzhong'],
   ['historical-sun-liu-alliance','record-137'],
+  ['historical-arc-fire','208-10'],
+  ['historical-tongguan','211-07-tongguan'],
   ['historical-arc-huang','record-138'],
   ['historical-yizhou-campaign','record-140'],
   ['chronicle-jianan','record-147'],
   ['historical-hanzhong','record-148'],
   ['historical-xiangfan','record-151'],
+  ['historical-arc-wei','record-062'],
   ['historical-arc-han','record-154'],
+  ['historical-arc-xiyu','record-201'],
+  ['historical-arc-baidi','record-064'],
   ['historical-arc-regent','record-155'],
+  ['historical-nanzhong','225-07'],
+  ['historical-memorial','227-02'],
   ['historical-longyou-response','record-158'],
   ['historical-arc-jieting','record-159'],
   ['historical-arc-masu','record-160'],
@@ -463,10 +473,12 @@
   ['historical-arc-himiko','record-168'],
   ['historical-arc-jlongxi','record-169'],
   ['historical-arc-jtao','record-170'],
+  ['historical-gaopingling','249-01'],
   ['historical-arc-sima','record-172'],
   ['historical-arc-wangling','record-173'],
   ['historical-arc-guanqiu','record-174'],
   ['historical-arc-dan','record-175'],
+  ['historical-arc-ganlu','ganlu'],
   ['historical-arc-jniutou','record-176'],
   ['historical-arc-jxiping','record-177'],
   ['historical-arc-jnanan','record-178'],
@@ -481,6 +493,8 @@
   ['historical-arc-jianye','record-193']
  ]);
  function sceneAsset(id){
+  // Legacy key for the march into Jingzhou, before the battle at Red Cliffs.
+  if(id==='red-cliffs')return '/assets/loading/refined/river-dusk.webp';
   const key=sceneCovers.get(id);
   return key?'/assets/loading/history/'+key+'.webp':'/assets/event-scenes/'+id+'.webp';
  }
@@ -550,10 +564,10 @@
    numbers(l,['dead','displaced','wall','damage','land','industry','governance','gold','grain','reserves'])&&
    l.dead%100===0&&l.displaced%100===0&&l.dead+l.displaced<=b.population&&b.wall+l.wall<=100&&b.damage+l.damage<=50&&
    ['land','industry','governance','gold','grain','reserves'].every(k=>l[k]<=b[k])&&
-   Array.isArray(d.roster)&&d.roster.length<=99&&d.roster.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>inRange(n,0,100000000)))&&
+   Array.isArray(d.roster)&&d.roster.length<=100&&d.roster.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>inRange(n,0,100000000)))&&
    numbers(d.staff,['injured','health','troops'])&&d.staff.injured<=d.roster.length&&
    r&&typeof r.cutoff==='boolean'&&inRange(r.waiting,0,Number.MAX_SAFE_INTEGER)&&inRange(r.damage,0,b.damage)&&
-   o&&['','flood','drought'].includes(o.monthly)&&inRange(o.level,0,3)&&inRange(o.grain,0,1e8)&&inRange(o.people,0,1999999)&&inRange(o.damage,0,b.damage);
+   o&&['','flood','drought'].includes(o.monthly)&&inRange(o.level,0,3)&&inRange(o.grain,0,1e8)&&inRange(o.people,0,Number.MAX_SAFE_INTEGER)&&inRange(o.damage,0,b.damage);
  }
  const aftershockId=event=>typeof event==='string'&&/^belt-[0-9]+-[a-z]+(?:-[a-z]+)*-after-[1-9]$/.test(event);
  function validSource(row){
@@ -568,11 +582,11 @@
  function validQuakeLoss(loss,id,after,degree){
   return loss&&Object.keys(loss).length===(after?12:10)&&loss.city===id&&typeof loss.secondary==='string'&&
    Object.hasOwn(QUAKE_HAZARDS,loss.secondary)&&inRange(loss.stock,0,100000000)&&
-   inRange(loss.grain_loss,0,loss.stock)&&inRange(loss.residents,0,1999999)&&
+   inRange(loss.grain_loss,0,loss.stock)&&inRange(loss.residents,0,Number.MAX_SAFE_INTEGER)&&
    inRange(loss.population_loss,0,loss.residents)&&loss.population_loss%100===0&&
    (!after||(inRange(loss.unrepaired,0,loss.prior_damage)&&inRange(loss.extra_damage,0,loss.damage_added)&&
      loss.extra_damage===Math.min(50-loss.prior_damage-loss.damage_added+loss.extra_damage,Math.ceil(loss.unrepaired*(degree-5)/12))))&&
-   inRange(loss.preparedness,0,99)&&inRange(loss.prior_damage,0,50)&&
+   inRange(loss.preparedness,0,100)&&inRange(loss.prior_damage,0,50)&&
    inRange(loss.damage_added,0,50-loss.prior_damage)&&inRange(loss.level,0,3);
  }
  function validQuake(row,cityCount){
@@ -769,7 +783,7 @@
  function validCoupEvent(row){
   const d=row.details;
   if(row.audience!=='world'||row.day!==1||row.factions.length!==1||!row.factions[0]||
-   row.city_ids.length>99||row.city_ids.some(id=>!id)||new Set(row.city_ids).size!==row.city_ids.length||
+   row.city_ids.length>100||row.city_ids.some(id=>!id)||new Set(row.city_ids).size!==row.city_ids.length||
    row.person_ids.length!==4||row.person_ids.some(id=>!id)||new Set(row.person_ids).size!==4||
    Object.keys(d).sort().join(',')!=='coup_id,reason,released_troops'||
    typeof d.coup_id!=='string'||!/^[a-z][a-z0-9_-]{0,79}$/.test(d.coup_id)||
@@ -780,7 +794,7 @@
  function validFoundingEvent(row){
   const d=row.details;
   if(row.audience!=='world'||row.day!==1||row.city_ids.length<1||row.city_ids.length>2||row.factions.length!==1||
-   row.city_ids.some(id=>!id)||new Set(row.city_ids).size!==row.city_ids.length||!row.factions[0]||!row.person_ids.length||row.person_ids.length>99||
+   row.city_ids.some(id=>!id)||new Set(row.city_ids).size!==row.city_ids.length||!row.factions[0]||!row.person_ids.length||row.person_ids.length>100||
    row.person_ids.some(id=>!id)||new Set(row.person_ids).size!==row.person_ids.length||
    Object.keys(d).sort().join(',')!=='founding_id,reason,reserves'||
    typeof d.founding_id!=='string'||!/^[a-z][a-z0-9_-]{0,79}$/.test(d.founding_id)||
@@ -810,7 +824,7 @@
    return d.gold===base+10*d.tier&&d.bonus>=d.after-d.before&&
     d.after>=Math.min(85,d.before+low)&&d.after<=Math.min(85,d.before+high);
   }
-  if(k==='officer_treated'||k==='officer_studied')return num('before',k==='officer_treated'?0:1,k==='officer_treated'?99:79)&&num('after',1,k==='officer_treated'?99:89)&&d.after>d.before&&d.gold>0&&(k==='officer_treated'||num('bonus',1,88)&&d.after-d.before>=5&&d.after-d.before<=12);
+  if(k==='officer_treated'||k==='officer_studied')return num('before',k==='officer_treated'?0:1,k==='officer_treated'?100:79)&&num('after',1,k==='officer_treated'?100:89)&&d.after>d.before&&d.gold>0&&(k==='officer_treated'||num('bonus',1,88)&&d.after-d.before>=5&&d.after-d.before<=12);
   if(k==='grain_traded'){
    const batch=100*grainScale;
    if(!['buy','sell'].includes(d.direction)||!num('batches',1,1000)||!num('rate',1,100)||!num('grain',1,1000*batch))return false;
@@ -820,14 +834,15 @@
    return d.grain===d.batches*batch&&d.gold===d.batches*d.rate&&(!Object.hasOwn(d,'battle_id')||d.direction==='buy'&&d.destination==='battle'&&['attackers','defenders'].includes(d.side)&&typeof d.battle_id==='string'&&/^battle-[1-9][0-9]{0,9}$/.test(d.battle_id));
   }
   if(k==='equipment_bought')return ['weapon','armor'].includes(d.slot)&&num('item',0,d.slot==='weapon'?28:7)&&num('previous',0,d.slot==='weapon'?28:7)&&d.item!==d.previous&&d.gold>0;
-  if(!['preparedness_before','preparedness_after'].every(key=>num(key,0,99))||!['damage_before','damage_after'].every(key=>num(key,0,50)))return false;
-  if(k==='prevention_improved')return num('gain',0,99)&&num('repair',0,50)&&(Object.hasOwn(d,'cost_factor')?validDisasterFee(d,[25,26,27,28]):num('gold',1,100))&&d.preparedness_after-d.preparedness_before===d.gain&&d.damage_before-d.damage_after===d.repair;
-  return ['flood','drought'].includes(d.disaster)&&num('rate',0,100)&&num('grain',0,100000000)&&num('reserves',0,100000000)&&d.preparedness_after<=d.preparedness_before&&d.damage_after>=d.damage_before&&(d.disaster==='drought'?d.gold===0:d.reserves===0)&&(d.preparedness_before!==99||!['gold','grain','reserves','rate'].some(key=>d[key]));
+  if(!['preparedness_before','preparedness_after'].every(key=>num(key,0,100))||!['damage_before','damage_after'].every(key=>num(key,0,50)))return false;
+  if(k==='prevention_improved')return num('gain',0,100)&&num('repair',0,50)&&(Object.hasOwn(d,'cost_factor')?validDisasterFee(d,[25,26,27,28]):num('gold',1,100))&&d.preparedness_after-d.preparedness_before===d.gain&&d.damage_before-d.damage_after===d.repair;
+  return ['flood','drought'].includes(d.disaster)&&num('rate',0,100)&&num('grain',0,100000000)&&num('reserves',0,100000000)&&d.preparedness_after<=d.preparedness_before&&d.damage_after>=d.damage_before&&(d.disaster==='drought'?d.gold===0:d.reserves===0)&&(d.preparedness_before!==100||!['gold','grain','reserves','rate'].some(key=>d[key]));
  }
  function validCityDevelopmentEvent(row,individual=false){
   const d=row.details,developed=row.kind==='city_developed',fields=developed?['actor','development','gold','before','after','gain','governance_before','governance_after']:['governance','category','gold_loss','grain_loss','population_loss','land_loss','industry_loss'];
   const scaled=developed&&Object.hasOwn(d,'gain_scale');
   if(scaled)fields.push('gain_scale');
+  if(scaled&&d.development==='land'&&Number.isSafeInteger(d.area_gain)&&d.area_gain>0&&d.area_gain<=1000000)fields.push('area_gain');
   if(scaled&&Object.hasOwn(d,'cost_factor'))fields.push('cost_factor');
   const num=(key,min,max)=>Number.isSafeInteger(d[key])&&d[key]>=min&&d[key]<=max;
   if(row.audience!=='player'||row.city_ids.length!==1||!row.city_ids[0]||row.factions.length!==1||!row.factions[0]||Object.keys(d).sort().join(',')!==fields.sort().join(','))return false;
@@ -835,8 +850,8 @@
    const population=d.development==='population',unit=population?100:1,cap=population?CITY_POPULATION_LIMIT:999;
    const validGrowth=['before','after','gain'].every(key=>num(key,0,cap))&&d.after-d.before===d.gain
     &&(!scaled||(!population&&d.gain_scale===10&&d.gain<=5))
-    &&(!population||((individual||['before','after'].every(key=>[0,cap%unit].includes(d[key]%unit)))&&(d.gain%unit===0||d.after===cap)));
-   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&(Object.hasOwn(d,'cost_factor')?d.development==='land'&&validDisasterFee(d,[26,28,30,32,34]):num('gold',10,26)&&d.gold%2===0)&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.governance_after>d.governance_before);
+    &&(!population||((individual||['before','after'].every(key=>[0,99,cap%unit].includes(d[key]%unit)))&&(d.gain%unit===0||d.after===1999999||d.after===cap)));
+   return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&(Object.hasOwn(d,'cost_factor')?d.development==='land'&&validDisasterFee(d,[26,28,30,32,34]):num('gold',10,26)&&d.gold%2===0)&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.area_gain>0||d.governance_after>d.governance_before);
   }
   const categories={population:['population_loss'],resources:['gold_loss','grain_loss'],development:['land_loss','industry_loss']};
   if(row.person_ids.length||!num('governance',0,49)||typeof d.category!=='string'||!Object.hasOwn(categories,d.category))return false;
@@ -871,7 +886,7 @@
   if(k==='governor_assigned')return ['auto','manual'].includes(d.mode)&&(d.mode!=='manual'||d.governor!==null)&&JSON.stringify(row.person_ids)===JSON.stringify(d.governor===null?[]:[d.governor]);
   if(k==='officer_rewarded')return JSON.stringify(row.person_ids)===JSON.stringify([...new Set([d.actor,d.target])])&&['gold','treasure'].includes(d.kind)&&num('amount',1,d.kind==='gold'?100:1)&&num('gain',1,9)&&num('loyalty_before',0,99)&&num('loyalty_after',1,100)&&d.loyalty_after-d.loyalty_before===d.gain;
   if(JSON.stringify(row.person_ids)!==JSON.stringify([d.actor]))return false;
-  return k==='treasure_sold'?num('amount',1,99)&&d.gold===d.amount*100:num('chance',15,80)&&d.amount===(k==='treasure_found'?1:0)&&d.gold===20;
+  return k==='treasure_sold'?num('amount',1,100)&&d.gold===d.amount*100:num('chance',15,80)&&d.amount===(k==='treasure_found'?1:0)&&d.gold===20;
  }
  function validNameEvent(row){
   const d=row.details;
@@ -886,7 +901,7 @@
   if(Object.keys(d).sort().join(',')!==fields||
    !['march','convoy'].includes(d.unit_kind)||!SUPPLY_REASONS.has(d.reason)||row.audience!=='player'||
    row.factions.length!==1||row.city_ids.length<1||row.city_ids.length>2||
-   new Set(row.city_ids).size!==row.city_ids.length||row.person_ids.length>99||
+   new Set(row.city_ids).size!==row.city_ids.length||row.person_ids.length>100||
    new Set(row.person_ids).size!==row.person_ids.length)return false;
   for(const [key,min,max]of [['unit_id',1,1000000],['grain',0,100000000],['lost',0,100000000],['shortage_days',0,10000000]])
    if(!Number.isSafeInteger(d[key])||d[key]<min||d[key]>max)return false;
@@ -909,7 +924,7 @@
   if(Object.keys(d).length!==fields.length+Number(receipt)||fields.some(key=>!Object.hasOwn(d,key))||typeof d.reason!=='string'||!/^[a-z_]{1,80}$/.test(d.reason))return false;
   if(receipt&&!validTransportGrainReceipt(d.grain_receipt))return false;
   for(const key of fields)if(key!=='reason'&&(!Number.isInteger(d[key])||d[key]<0||d[key]>100000000))return false;
-  return domestic?['turn','month'].includes(d.reason)&&d.cities>=1&&d.cities<=cityCount&&d.morale<=d.cities*100:d.convoy_id>=1&&d.treasure<=99;
+  return domestic?['turn','month'].includes(d.reason)&&d.cities>=1&&d.cities<=cityCount&&d.morale<=d.cities*100:d.convoy_id>=1&&d.treasure<=100;
  }
  function validTransportGrainReceipt(receipt){
   if(!receipt||typeof receipt!=='object'||Array.isArray(receipt))return false;
@@ -933,7 +948,7 @@
   if(Object.hasOwn(d,'reason')&&(typeof d.reason!=='string'||!/^[a-z_]{1,80}$/.test(d.reason)))return false;
   for(const k of ['amount','paid','grain_amount','grain_paid'])if(Object.hasOwn(d,k)&&(!Number.isInteger(d[k])||d[k]<0||d[k]>100000000))return false;
   if(Object.hasOwn(d,'bonus')&&(!d.bonus||typeof d.bonus!=='object'||Array.isArray(d.bonus)||Object.keys(d.bonus).sort().join(',')!=='gold,grain,reserves'||Object.values(d.bonus).some(n=>!Number.isInteger(n)||n<0||n>100000000)))return false;
-  if(Object.hasOwn(d,'counts')&&(!d.counts||typeof d.counts!=='object'||Array.isArray(d.counts)||Object.keys(d.counts).sort().join(',')!=='cities,staff,total_unpaid'||!Number.isInteger(d.counts.staff)||d.counts.staff<1||!Number.isInteger(d.counts.cities)||d.counts.cities<1||d.counts.cities>cityCount||d.counts.staff<d.counts.cities||d.counts.staff>d.counts.cities*99||!Number.isInteger(d.counts.total_unpaid)||d.counts.total_unpaid<0||d.counts.total_unpaid>d.counts.staff))return false;
+  if(Object.hasOwn(d,'counts')&&(!d.counts||typeof d.counts!=='object'||Array.isArray(d.counts)||Object.keys(d.counts).sort().join(',')!=='cities,staff,total_unpaid'||!Number.isInteger(d.counts.staff)||d.counts.staff<1||!Number.isInteger(d.counts.cities)||d.counts.cities<1||d.counts.cities>cityCount||d.counts.staff<d.counts.cities||d.counts.staff>d.counts.cities*100||!Number.isInteger(d.counts.total_unpaid)||d.counts.total_unpaid<0||d.counts.total_unpaid>d.counts.staff))return false;
   if(row.kind!=='staff_salary')return true;
   const {staff,total_unpaid:unpaid}=d.counts;
   if(d.paid>d.amount||d.amount!==staff*5)return false;
@@ -1068,8 +1083,10 @@
       :text(`${f}拒絕了${sender}的勸降。`,`${f}は${sender}の降伏勧告を拒否しました。`);
     }
     case 'city_developed':{
-     const development={land:text('土地開墾','土地の開墾'),industry:text('產業發展','産業の開発'),population:text('城町人口開發','町の人口開発')}[d.development];
-     return text(`${p}在${c}完成${development}，花費資金${d.gold}；${d.before} → ${d.after}（+${d.gain}），統治度${d.governance_before} → ${d.governance_after}。`,`${p}が${c}で${development}を終えました。支出は資金${d.gold}、${d.before} → ${d.after}（+${d.gain}）、統治度${d.governance_before} → ${d.governance_after}です。`);
+     const grazing=view?.catalog?.city_development?.cities?.[row.city_ids[0]]?.grazing;
+     const land=grazing===100?text('開闢牧地','牧草地の整備'):grazing?text('開發農牧地','農牧地の整備'):text('土地開墾','土地の開墾');
+     const development={land,industry:text('產業發展','産業の開発'),population:text('城町人口開發','町の人口開発')}[d.development];
+     return text(`${p}在${c}完成${development}，花費資金${d.gold}；${d.before} → ${d.after}（+${d.gain}）${d.area_gain?'，面積 +'+d.area_gain+' km²':''}，統治度${d.governance_before} → ${d.governance_after}。`,`${p}が${c}で${development}を終えました。支出は資金${d.gold}、${d.before} → ${d.after}（+${d.gain}）${d.area_gain?'、面積 +'+d.area_gain+' km²':''}、統治度${d.governance_before} → ${d.governance_after}です。`);
     }
     case 'civil_unrest':{
      const loss=d.category==='population'?text(`人口${d.population_loss}人`,`人口${d.population_loss}人`):d.category==='resources'?text(`資金${d.gold_loss}、兵糧${d.grain_loss}`,`資金${d.gold_loss}・兵糧${d.grain_loss}`):text(`土地${d.land_loss}、產業${d.industry_loss}`,`土地${d.land_loss}・産業${d.industry_loss}`);
@@ -1324,13 +1341,17 @@
      return text(`前往${target}的原行軍已取消，請核對${source}與在途部隊的現有編制。`,`${target}への元の行軍を取り消しました。${source}と行軍中の部隊の現在の編制を確認してください。`);
     }
     case 'new_year':return text(`${row.year}年到來。人物年代、各城收入與體力恢復已核對。`,`${row.year}年を迎えました。武将の年代・都市収入・体力回復を確認しました。`);
-    case 'staff_candidate':return text(`地方人士${label(d.name||'文吏')}願在${c}任職。候選保留3個月，雇用費60金、月俸5金與10糧。確認後才錄用。此人為架空內政人才。`,`${label(d.name||'文官')}が${c}での勤務を希望しています。候補の有効期間は3か月、雇用費は金60、月俸は金5と兵糧10です。採用を確定するまで雇用されません。架空の内政人材です。`);
-    case 'staff_hired':return text(`${label(d.name||'文吏')}受聘為${c}的地方文吏，花費${d.amount??60}金，使用本旬城池行動。地方人才可編兵出戰、單挑、轉屬與繼承君主，並可受任為內政官。`,`${label(d.name||'文官')}を${c}の在地文官として雇用しました。金${d.amount??60}を支払い、都市の今旬の行動を使用しました。地方人材も編成・出陣・一騎討ち・移籍・君主継承ができ、内政担当官に任命できます。`);
+    case 'staff_candidate':return d.reason==='refreshed'
+     ?text(`${c}花費60金與一張命令書，改薦${label(d.name)}。`,`${c}で金60と命令書1枚を使い、${label(d.name)}に入れ替えました。`)
+     :text(`${c}推薦${label(d.name)}，已列入文吏候選池。可暫緩雇用，滿10人後新推薦替換最早入池者。`,`${c}の推薦で${label(d.name)}が文吏候補に加わりました。雇用は保留できます。定員10人を超えると最古の候補が外れます。`);
+    case 'staff_hired':return text(`${label(d.name||'文吏')}受聘為${c}的地方文吏，花費${d.amount??60}金，使用一張命令書。地方人才可編兵出戰、單挑、轉屬與繼承君主，並可受任為內政官。`,`${label(d.name||'文官')}を${c}の在地文官として雇用しました。金${d.amount??60}を支払い、命令書を1枚使用しました。地方人材も編成・出陣・一騎討ち・移籍・君主継承ができ、内政担当官に任命できます。`);
     case 'staff_declined':return text(`${c}此次未錄用${label(d.name||'文吏')}，沒有支出雇用費。該城進入3個月的文吏招募冷卻期。`,`${c}では${label(d.name||'文官')}の採用を見送りました。雇用費は発生せず、この都市の次の文官募集まで3か月待機します。`);
     case 'staff_expired':{
-     if(d.reason==='filled')return text(`${c}的編制已補足，${label(d.name||'文吏')}的候選資格已撤回。`,`${c}の人員が充足したため、${label(d.name||'文官')}の候補を取り下げました。`);
-     if(d.reason==='owner_changed')return text(`${c}的所屬已變更，原有文吏候選${label(d.name||'文吏')}已撤回。`,`${c}の所属が変わったため、文官候補${label(d.name||'文官')}を取り下げました。`);
-     return text(`${label(d.name||'文吏')}在${c}的候選期限已結束，沒有自動錄用或扣款；該城進入3個月冷卻期。`,`${c}での${label(d.name||'文官')}の応募期限が切れました。自動での採用や支払いは行わず、次の募集まで3か月待機します。`);
+     if(d.reason==='filled')return text(`${c}的編制已補足，${label(d.name)}留在候選池。`,`${c}の人員が充足しました。${label(d.name)}は候補に残ります。`);
+     if(d.reason==='owner_changed')return text(`${c}的所屬已變更，${label(d.name)}結束本城推薦。`,`${c}の所属変更により、${label(d.name)}の都市推薦は終了しました。`);
+     return d.reason==='replaced'
+     ?text(`候選池已滿，入池最早的${label(d.name)}已離開。`,`候補枠が満員のため、最古の候補${label(d.name)}が外れました。`)
+     :text(`${c}的本期推薦結束，${label(d.name)}轉入保留，未支出雇金。`,`${c}での推薦が終わり、${label(d.name)}を候補として保留しました。費用はかかりません。`);
     }
     case 'staff_salary':{
      const bonus=d.bonus||{},result=Object.entries({gold:text('錢','金'),grain:text('糧','兵糧'),reserves:text('預備兵','予備兵')}).filter(([k])=>bonus[k]>0).map(([k,l])=>`${l}+${bonus[k]}`).join(text('、','・'))||text('本月無額外收入','今月の追加収入なし');
@@ -1680,6 +1701,16 @@
    const fresh=rows.filter(row=>row.id>cursor);cursor=Math.max(cursor,latest);
    const visible=fresh.filter(row=>automatic(row,next.game.player,!!(options.dialogue||root.GameDialogue)));
    if(visible.length){const batches=groupRows(clone(visible));queue.push(...batches);if(!active&&shown===total){shown=0;total=0;}total+=batches.length;}
+   // The city dialog may stay open through hiring and immediate dismissal.
+   // Keep the historical receipt but don't announce a stale hire on close.
+   if(queue.some(batch=>batch[0]?.kind==='staff_hired')){
+    const released=new Set(Object.values(next.catalog?.civil_staff?.people||{}).filter(p=>p.discharge).map(p=>p.id));
+    if(released.size){
+     const before=queue.length;
+     queue=queue.map(batch=>batch[0]?.kind==='staff_hired'?batch.filter(e=>!released.has(e.details.staff_id)):batch).filter(batch=>batch.length);
+     total-=before-queue.length;
+    }
+   }
    requestPump();
   }
   function history(){

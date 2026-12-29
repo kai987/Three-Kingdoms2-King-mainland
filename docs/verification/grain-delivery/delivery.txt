@@ -1,0 +1,18 @@
+test_ai_requires_early_receipt_and_reserves_freight (test_remake_grain_delivery.Delivery.test_ai_requires_early_receipt_and_reserves_freight) ... ok
+test_barter_waits_for_both_deliveries (test_remake_grain_delivery.Delivery.test_barter_waits_for_both_deliveries) ... ok
+test_break_in_relations_prevents_delivery (test_remake_grain_delivery.Delivery.test_break_in_relations_prevents_delivery) ... ok
+test_capture_suppresses_forecast_and_payment (test_remake_grain_delivery.Delivery.test_capture_suppresses_forecast_and_payment) ... ok
+test_diplomatic_order_is_one_physical_delivery (test_remake_grain_delivery.Delivery.test_diplomatic_order_is_one_physical_delivery) ... ok
+test_funded_recall_returns_to_actual_payer_and_waits_for_space (test_remake_grain_delivery.Delivery.test_funded_recall_returns_to_actual_payer_and_waits_for_space) ... ok
+test_headquarters_and_ordinary_warehouse_reject_full_orders (test_remake_grain_delivery.Delivery.test_headquarters_and_ordinary_warehouse_reject_full_orders) ... ok
+test_opt_in_only (test_remake_grain_delivery.Delivery.test_opt_in_only) ... ok
+test_order_reserves_room_immediately_then_crop_blocks_delivery (test_remake_grain_delivery.Delivery.test_order_reserves_room_immediately_then_crop_blocks_delivery) ... ok
+test_reserves_and_same_turn_stale_bid (test_remake_grain_delivery.Delivery.test_reserves_and_same_turn_stale_bid) ... ok
+test_sale_excludes_internal_moves (test_remake_grain_delivery.Delivery.test_sale_excludes_internal_moves) ... ok
+test_shared_council_guard_and_index_lifetime (test_remake_grain_delivery.Delivery.test_shared_council_guard_and_index_lifetime) ... ok
+test_two_arrivals_share_only_one_remaining_slot (test_remake_grain_delivery.Delivery.test_two_arrivals_share_only_one_remaining_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 19.174s
+
+OK

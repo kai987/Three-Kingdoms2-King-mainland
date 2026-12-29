@@ -93,6 +93,17 @@ class DecisionEvidenceTests(unittest.TestCase):
         with trace.installed():
             committed=trace.command(advance,number=43,ledger_position=lambda:0)
             self.assertGreater(len(committed),0)
+            meals=defaultdict(list)
+            for row in committed:
+                if row['event'] in ('before_city_meal','after_city_meal'):
+                    meals[row['city']['id']].append(row)
+            self.assertEqual(set(meals),{'danyang','jiujiang','xindu'})
+            for before,after in meals.values():
+                self.assertEqual((before['event'],after['event']),('before_city_meal','after_city_meal'))
+                self.assertTrue({'paid','missing'}.isdisjoint(before))
+                self.assertEqual(before['due'],before['required'])
+                self.assertEqual(after['paid']+after['missing'],before['due'])
+                self.assertEqual(before['city']['grain']-after['city']['grain'],after['paid'])
             old=(trace.sequence,dict(trace.last_counts),game.revision,digest(game.to_dict()))
             validate=game.validate
             with patch.object(game,'validate',side_effect=fail_validation):

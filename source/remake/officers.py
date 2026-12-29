@@ -80,7 +80,7 @@ def deserialize_officer_ref(value, rules=None):
 
 @dataclass(frozen=True)
 class GameRules:
-    city_officer_capacity: int = 99
+    city_officer_capacity: int = 100
     battle_officers_per_side: int = BATTLE_OFFICERS_PER_SIDE
     runtime_capacity: int = 1200
 
@@ -156,7 +156,7 @@ def virtue_score(dimensions: Mapping[str, int]) -> int:
     for value in dimensions.values():
         integer(value, 0, 100, 'virtue dimension')
     weighted = sum(dimensions[k] * w for k, w in VIRTUE_WEIGHTS.items())
-    return max(10, min(99, (weighted + 50) // 100))
+    return max(10, min(100, (weighted + 50) // 100))
 
 
 def compatible_stat(value: int | None) -> int | None:
@@ -197,7 +197,7 @@ class OfficerProfile:
         for key in ('health_max', 'martial_strength', 'intellect', 'virtue'):
             value = getattr(self, key)
             if value is not None:
-                integer(value, 1, 99 if key == 'health_max' else 100, key)
+                integer(value, 1, 100, key)
         if self.terrain_affinity is not None:
             integer(self.terrain_affinity, 0, 2, 'terrain affinity')
 
@@ -348,7 +348,7 @@ def appearance_values(profile, initialization=None, *, faction_id=None, is_ruler
             or initialization.get('schema') != 'tk2-officer-initialization-v1'):
         raise ValueError('Invalid officer initialization policy')
     health = integer(initialization.get('health'), 1, profile.health_max, 'initial health')
-    default = integer(initialization.get('default_loyalty'), 0, 99, 'default loyalty')
+    default = integer(initialization.get('default_loyalty'), 0, 100, 'default loyalty')
     source = initialization.get('source_loyalty')
     if source is None:
         source = {}
@@ -356,7 +356,7 @@ def appearance_values(profile, initialization=None, *, faction_id=None, is_ruler
         raise ValueError('Invalid original loyalty source')
     value, contexts = source.get('value'), source.get('faction_ids', [])
     if value is not None:
-        integer(value, 0, 99, 'original subordinate loyalty')
+        integer(value, 0, 100, 'original subordinate loyalty')
     if (not isinstance(contexts, list)
             or any(not isinstance(key, str) or not key for key in contexts)
             or len(set(contexts)) != len(contexts)):
@@ -387,7 +387,7 @@ def initialize_officer(person: PersonDefinition, runtime_id: int, profile: Offic
             raise ValueError('Ruler loyalty uses the original100 sentinel')
         loyalty = 100
     else:
-        integer(loyalty, 0, 99, 'scenario loyalty')
+        integer(loyalty, 0, 100, 'scenario loyalty')
     integer(troops, 0, OFFICER_TROOP_CAP, 'initial troops')
     from .facility_equipment import WEAPONS, ARMORS
     integer(weapon_id, 0, len(WEAPONS)-1, 'weapon')

@@ -9,7 +9,6 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'source'))
 from campaign_fixtures import advance_month, controlled_catalog
 from remake.campaign import Campaign
-from remake.city_development import LIMITS
 from remake.city_economy import frontier_maintenance, frontier_outposts_view, garrison_grain_cost, income_at, profile_at, civilian_grain, town_level, settle_turn_grain
 from remake.session import CampaignSession
 from test_remake_economy_v2 import reference_adjusted
@@ -99,9 +98,9 @@ class FrontierEconomyTests(unittest.TestCase):
         restored.load_save(saved, 0)
         self.assertEqual(restored.export_save(), saved)
 
-    def test_population_fee_rounds_once_and_scales_through_the_population_cap(self):
+    def test_population_fee_rounds_once_and_scales_beyond_the_old_population_cap(self):
         # The outpost starts with 68,500 people.
-        for population, fee in ((68_600, 16), (LIMITS['population'], 438)):
+        for population, fee in ((68_600, 16), (1_999_999, 438), (2_055_000, 450)):
             with self.subTest(population=population):
                 game = Campaign(frontier_catalog(troops=0))
                 game.command('new', dict(faction='wei', seed=310), 0)

@@ -195,7 +195,7 @@ class TreasuresTests(unittest.TestCase):
 
     def test_search_prechecks_capacity_funds_phase_actor_and_payload_before_rng(self):
         for tweak, payload in (
-            (lambda g, s: treasures.credit(s, 'border', 97, reason='found'), dict(city='border', actor=4)),
+            (lambda g, s: treasures.credit(s, 'border', 98, reason='found'), dict(city='border', actor=4)),
             (lambda g, s: setattr(s.cities['border'], 'gold', 19), dict(city='border', actor=4)),
             (lambda g, s: setattr(s, 'phase', 'battle'), dict(city='border', actor=4)),
             (lambda g, s: exhaust_books(s), dict(city='border', actor=4)),
@@ -383,7 +383,7 @@ class TreasuresTests(unittest.TestCase):
     def test_policy_validation_and_shared_player_ai_once_per_turn(self):
         game, state = fixture()
         for policy in ({'enabled': 1}, {'target_loyalty': 0}, {'target_loyalty': 101},
-                       {'gold_budget': -1}, {'gold_floor': True}, {'treasure_floor': 100},
+                       {'gold_budget': -1}, {'gold_floor': True}, {'treasure_floor': 101},
                        {'prefer': 'unknown'}, {'unknown': 1}):
             self.fails(game, state, treasures.set_policy, dict(faction='one', policy=policy))
         treasures.set_policy(game, state, dict(faction='one', policy=dict(enabled=True,
@@ -464,7 +464,7 @@ class TreasuresTests(unittest.TestCase):
     def test_strict_schema_and_treasure_ledger_reject_tampering(self):
         mutations = [lambda s: s.extension['treasury'].update(extra=1),
             lambda s: s.extension['treasury']['cities']['capital'].update(treasure=True),
-            lambda s: s.extension['treasury']['cities']['capital'].update(treasure=100),
+            lambda s: s.extension['treasury']['cities']['capital'].update(treasure=101),
             lambda s: s.extension['treasury']['cities']['capital'].update(owner='two'),
             lambda s: s.extension['treasury']['cities']['capital'].update(governor=7, governor_mode='manual'),
             lambda s: s.extension['treasury']['ledger'].update(found=1),

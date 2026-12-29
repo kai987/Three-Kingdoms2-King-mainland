@@ -26,11 +26,11 @@ for(const change of [{development:'industry'},
  {development:'population',before:1500399,after:1501199,gain:800,governance_after:61}])assert(events.validEvent({...developed,details:{...developed.details,...change}}));
 rejectDetails(developed,[{development:'town'},{development:[]},{gold:true},{gold:9},{gold:11},{gold:28},{after:991},{after:1000,gain:50},{gain:-1},{governance_after:61},{governance_before:true},{actor:'other'},{extra:1},
  {before:999,after:999,gain:0,governance_before:100,governance_after:100},
- {development:'population',before:1999900,after:2000000,gain:100,governance_after:61},
+ {development:'population',before:1999900,after:2000001,gain:101,governance_after:61},
  {development:'population',before:1500399,after:1500600,gain:201,governance_after:61},
  {development:'population',before:95000,after:95101,gain:101,governance_after:61}]);
 for(const change of [{population_loss:0},{category:'resources',population_loss:0,gold_loss:100,grain_loss:200},{category:'development',population_loss:0,land_loss:40,industry_loss:20}])assert(events.validEvent({...unrest,details:{...unrest.details,...change}}));
-rejectDetails(unrest,[{category:'riot'},{category:{}},{category:'__proto__'},{governance:50},{governance:true},{population_loss:401},{population_loss:-100},{gold_loss:1},{population_loss:2000000},{extra:1}]);
+rejectDetails(unrest,[{category:'riot'},{category:{}},{category:'__proto__'},{governance:50},{governance:true},{population_loss:401},{population_loss:-100},{gold_loss:1},{population_loss:9007199254741000},{extra:1}]);
 assert(events.validEvent({...exhausted,details:{...exhausted.details,side:'defenders',outcome:'victory'}}));
 assert(events.validEvent({...exhausted,details:{...exhausted.details,daily_grain:404,missing_units:404000}}));
 rejectDetails(exhausted,[{battle_id:'battle-0'},{battle_id:'<script>'},{side:'attacker'},{days:0},{days:31},{days:true},{grain:-1},{daily_grain:0},{daily_grain:405},{missing_units:0},{missing_units:10001},{daily_grain:404,missing_units:404001},{outcome:'victory'},{extra:1}]);

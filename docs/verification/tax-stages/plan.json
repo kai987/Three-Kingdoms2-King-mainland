@@ -1,0 +1,10 @@
+{
+ "base":"c2d16910a92d3abd8211e976b8401425db3b6206",
+ "stage12":"docs/verification/city-revenue/plan.json",
+ "design":"docs/production-trade/tax-burden/revision.tsv.gz",
+ "stages":[0,1,2], "maps":[false,true], "openings":30,
+ "windows":{"184-02":6,"208-10":6,"234-02":12},
+ "thresholds":{"unmatched":0,"ordinaryStateDifferences":0,"readMutations":0,"repeatedPayments":0,"invalidStock":0,"unbackedLoan":0,"ordinaryCityDifferences":0,"designDifferences":0},
+ "scope":"Only taxation changes. Full-map observer windows at standard policy. Compare every state field except the new ledger and every owned city opening. Directed policy tests separately. Not a long-run balance gate.",
+ "stop":"Resolve technical deviations before delivery. Keep both stages off by default. No deployment."
+}

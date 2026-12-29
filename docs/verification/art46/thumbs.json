@@ -1,0 +1,602 @@
+{
+  "game/assets/court/rulers/thumb/san14-candidate-0132.webp": {
+    "id": 1181,
+    "old": "a6f447ba7a0caad3c1a9835a7c86fe80433a3831c0049388edc042ceef46e0e0",
+    "sha": "6f0c067aaedad8cd4de7c1e49470745ac58b501179159b29c5fd78bae29a6cbd"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0607.webp": {
+    "id": 1182,
+    "old": "52e2d6634ac0d9ca6764d011574908bca587eae16a43f82877de10e8d5005e4e",
+    "sha": "1b7af87ad69c8384f38ff456a83d716d49d6cebf61d9193736669208245896c4"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0551.webp": {
+    "id": 1183,
+    "old": "d3824f379ff2c641435dfeb6dd19709474df9cfd9b59ac254b717d5f67418eac",
+    "sha": "ead14df55b9f34aa6673fedc7a691de4334982d084daddebf1ba6dbc6aa54048"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0736.webp": {
+    "id": 1184,
+    "old": "b3e25182e5665d7826b367fcd528d8dab71a9e4b3ed34323dabc989decda39a6",
+    "sha": "45cbf0e98688802fc41d0df4c829ef2a3c850f433dbd03c7e0d10729abde4bda"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0266.webp": {
+    "id": 1185,
+    "old": "0b017452d7f426f75b194fd6cafe24e12588fbeebdea307bae9606c697084212",
+    "sha": "1e8709dbb8692109fd83f862bafe4deeea4b8ddda00a333f84b9a791963ee3ba"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0771.webp": {
+    "id": 1186,
+    "old": "139cee9d5758763b874a9e7584066e8450da5d42afeeb1df7719ad54481a2ab6",
+    "sha": "51a5c3eade20bfa62fa9a854a8bf04a59065a1ebb4acdaa1ee71b81730d71c7a"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0925.webp": {
+    "id": 1187,
+    "old": "9ec407733f0084d8ccbfc22f53dea012b27cb276a8436bd0b5aaeb0546f06a46",
+    "sha": "e22d7c9786760e538ddb7e192931a6184ea2b357d8d93a41a5930e212f347c40"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0694.webp": {
+    "id": 1188,
+    "old": "80b2123e09237e704f08afa66c3665891d2f86ae55a64f5b2141cebe0a368a4e",
+    "sha": "ffe89aded42d5a49f769d5247a131711437344e1fdb12672ddad5020ec3ddfb7"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0341.webp": {
+    "id": 1189,
+    "old": "8b17794b405127bb8f4b379d901a9964a02ffaeaf3163a719c2f4050d30cfa49",
+    "sha": "fe3a08d50daee7a88af499f9910b0902cbd6d36a7ca6cb15cd3abe0217178a1b"
+  },
+  "game/assets/court/rulers/thumb/historical-song-jian.webp": {
+    "id": 1191,
+    "old": "efdc1d1928e673085f168d57e995dafda38895ad53a8005f1857799ceac5c6b4",
+    "sha": "1c5844101495b3d846cc659df159e6b96c5577c6e0146c37ded1524103579d76"
+  },
+  "game/assets/court/rulers/thumb/historical-bian-zhang.webp": {
+    "id": 1192,
+    "old": "f73dceeafcb376abdf3f1ea00719523311644067e25e9b798ce2b8b1ce9139ec",
+    "sha": "3275c500926b2f24330798739393499e8fd3ba9d171f38ca8f2dbdc558db3eac"
+  },
+  "game/assets/court/rulers/thumb/historical-goguryeo-gogukcheon.webp": {
+    "id": 1193,
+    "old": "9a3399bfc6da6488c61d6728c295a58da05348e3b4e12160300454a0a6bde405",
+    "sha": "18fd3b92fe5d7dcd7686f0c784ee059abc018bff07f50527eafe9e5c0b3832ec"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0201.webp": {
+    "id": 1194,
+    "old": "0fd48c585670e14a04e4cf829a06fc655a52eee78ebdf2cfcb34c174bf08100f",
+    "sha": "eb24cee319154762fe56da3cb1dc3a0142737b3aaa5f7f0df84d45176ac93f73"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0932.webp": {
+    "id": 1195,
+    "old": "22630f5ef693b511b79834bc5d1295547709e1b256513dd5d0caaeacc76c9ddc",
+    "sha": "68d06e27f858cb8926557900a969ca7897a8c3360c637c2413870bdebd956b21"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0166.webp": {
+    "id": 1196,
+    "old": "500e99ff66d6a752aaf222a65c922a860a5aa642b798d9999b44c40e64c45d4b",
+    "sha": "2278c95ce3d8a6cfef5f09eac9280565822c2bf87801e65ad834a549f534e021"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0628.webp": {
+    "id": 1197,
+    "old": "aa4903d1e4126912029503d534ba166e57cd21fb763353119a7597fb0dd884aa",
+    "sha": "2986fb6b18133295ee5365d78fce891110865ccd9e9fc13c660f7e19b1e8821c"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0035.webp": {
+    "id": 1198,
+    "old": "23c0358b82f9fb569edeb9720569ffc4a557b33ebfe0f225bd6e6f851d0ffe7d",
+    "sha": "7cad4b2dead4b92a90011c33f0a7a960a8f528e43f31bb981f6e8cb95b228127"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0032.webp": {
+    "id": 1199,
+    "old": "4ccced9a302a3b7adece4dc8bdfc2d3a8b9e92a8315b56a70101c1af0876aab5",
+    "sha": "e683c4059ab38681c41ef38489f3ad2b432aec4fb961285cbe38ae77e2142e07"
+  },
+  "game/assets/court/rulers/imperial/thumb/san14-candidate-0032.webp": {
+    "id": 1200,
+    "old": "baa99b9a98ffd9de2e40378f2cded81ff0c08830b89be43359b1c0ccda4cb4db",
+    "sha": "131e8e89ad7ef75bfa83e8534ea89847883a980d1f76f0f31de626e8619dcd85"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0953.webp": {
+    "id": 1202,
+    "old": "902b226523497820a64cb95f7659fca456b43e023119958949d9ab74ccdf6c22",
+    "sha": "6bc7e47a79304df41859156c73cd943a069784feaec933c39d2ab48e779650e1"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0724.webp": {
+    "id": 1203,
+    "old": "69b6ae4ca666a0197d2c1e56b2e3833af6cbd2a6d9c9482ae434510b16d6c15c",
+    "sha": "909f19d1feeebbb0f579c5889ef27cad7759233482b6826242dd975dffb1fc73"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0182.webp": {
+    "id": 1204,
+    "old": "91efb5f70e3712c8f0f0566ccaf837577241f6983f3bedf87f611b315649e814",
+    "sha": "8327bdc09279b01b8197997c00a3eb9c45b2ca5a3ded7af28e790ad90702b831"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0947.webp": {
+    "id": 1205,
+    "old": "61ab94d9c53094f22d0408cc0688d05fd9b89ba462292d67b667f5be15fc2733",
+    "sha": "f08801128d5be521f4d60642a2088aed21d13d7f561da1a3046e68a24b41ebdc"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0661.webp": {
+    "id": 1206,
+    "old": "6388b540012e97eb03792b7bce8e74cddda3e89470684806e2d150bfa7766384",
+    "sha": "0f3351357fd8775efcf41d1f8cfe1171ddb5b1bd72d5f0926b418550855ed063"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0280.webp": {
+    "id": 1207,
+    "old": "bd8b36899b37bbc8fe28118f5b79326d0e6bab7abe07dbd15ab58c85e63111b8",
+    "sha": "5f9ca42ac6ecdfdab6fd4decba68353038bb666c507908b31240e1c6a1286483"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0268.webp": {
+    "id": 1208,
+    "old": "b6f46f89afe2e72405faf311c1f7cdd21bfe0a52d120ef112bf8c55790d495a1",
+    "sha": "e18c63e0207ec91b0345a2bf09b9ba8a83d68f1acee6685803536a668db420eb"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0647.webp": {
+    "id": 1209,
+    "old": "924d748be54393e64455f8eb3bfd678e28e42396c75d24f763938694d45db2b2",
+    "sha": "056a0487cad3443d37bf7539b19551305b2083ba1a3b4f2db5fae8b5c3c0d8d5"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0270.webp": {
+    "id": 1210,
+    "old": "f6c6887ac2abeaeba0cf6d6da4553d7b73d47dca2ddd3300aa712c9c595ccc44",
+    "sha": "756b3938ed9a451c4a16efb885a2c0b3e1a2b808845e1b3b50fdd97eec860482"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0209.webp": {
+    "id": 1211,
+    "old": "36c132d92e1056a76f1b5033d011d73b61a313d0dac47596d48a8af47f06eb4f",
+    "sha": "7d06db012374eff8969d75fd9a680c1f9660ec11404e2cd068e3065caca7affe"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0047.webp": {
+    "id": 1212,
+    "old": "270bbe2310e0eb17a09ea6aaa6e39cafdf518c1d0cc82523e8fd90b42ba21299",
+    "sha": "62688ed5f098d1d7bfcbb56cc3afc267a94d0d86004c448002793d4602cc97bf"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0024.webp": {
+    "id": 1213,
+    "old": "723d11e404780f17f41a5be6f160fdb8d586c0ebd2514e261cd137b196e888b0",
+    "sha": "8b95a5c111eacf2837d713a8deec54451236a9a9bc718e72ed577334eda63295"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0826.webp": {
+    "id": 1214,
+    "old": "d4cc21a6ee14ca95ad816b4e2f287e7b4c0f4ea52f574725eb6bc4285a7be0f3",
+    "sha": "54250e96290d044b1b2085725398f8cd6008e7e89e152a1f8eb3c24d1b95448b"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0653.webp": {
+    "id": 1215,
+    "old": "0d196c71f81df498d0a9e27e654fc992e2669a5ff5dd494f25a62e7cf1879e09",
+    "sha": "c1559a4717535d1894a44089c75f60cf76bf6b5f54e36590491bb18a097cf3d5"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0938.webp": {
+    "id": 1216,
+    "old": "78c151c08b24b7659c293b0816eae8dfa4ea5ab624a132d34e13613920fcccc9",
+    "sha": "949bb3ab4fc0e70e9e3c74f6b70e108038fdeece945e58ec226bdd40124ab2a2"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0987.webp": {
+    "id": 1217,
+    "old": "47092537151f0458922ccfb1573d4f397bd865c26e9bca767dbc1db2073da1ef",
+    "sha": "8f170bf98899fd6167a14197ec36af771bbbe34641d03017247971318d299218"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0893.webp": {
+    "id": 1218,
+    "old": "c8bd158ce3d9c708448e327d5ed1d2dc18648d9b4c57cf1141890e133608f50b",
+    "sha": "1f08be8526f137e6bfd26ca44416bb009e8e32980e0d863a62df318335dfab8b"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0963.webp": {
+    "id": 1219,
+    "old": "dc0fa0caae303d80c9f0c2bb7136296556d112d4b1fb77d913cb75da10dc49c1",
+    "sha": "e46728878e2e2af02a888978f451710dbab0bfa4f480031523569ecc7e13246d"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0666.webp": {
+    "id": 1220,
+    "old": "da74e32d4e34afe6a27b5d21745c3b09d3db7a0aac21a45fcb7e3365793e932f",
+    "sha": "fc3b926b18b3279d3ec0dad47caf92f14225804c50451e4c65792c3968f00c9e"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0080.webp": {
+    "id": 1221,
+    "old": "79967c466ebfc7c2a2052d3e01384e385bb379edba143da1ffe647a0106987d5",
+    "sha": "00e81cff8f16b6c9daa9a79a757b1ca260bb7b99ea9aeb5543e4d7efba513a15"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0211.webp": {
+    "id": 1222,
+    "old": "3dcdc4bb8accb0468038dc8320d6fb31de66ccba171d124ffa656fef85727c89",
+    "sha": "7fc66033203c6fc5fd0f892afeabd99d385d622292e5c360fefe63890b90861a"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0638.webp": {
+    "id": 1223,
+    "old": "9dfda2660885d448ebd6b56c9f72d67bc98269a2dea55d3251cf017d515fde52",
+    "sha": "3ef410d0629bc77056f5f681c123f4ae742657ed0709c83eb2dbf942459f7799"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0740.webp": {
+    "id": 1224,
+    "old": "f37f1e0a7316d9b2c399ffa4b515e685f2b51647d48f56066a8fd1a9e94ae304",
+    "sha": "a40eefb1b90f42f0f6dc65001a9d77baebc9dd008e07f91c0b05893d05c1e11d"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0557.webp": {
+    "id": 1225,
+    "old": "210e475ea650e703cb066279ba550cf8dd882ce7bdd03b33af7a795b127ce77b",
+    "sha": "6a83c5cc19a83e03715f089bce12ec2b150ebf5537ca98e3194e0f9d954ce8b9"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0091.webp": {
+    "id": 1226,
+    "old": "e41e72040632f9d6fc865382bd8bed01ce990bb798c771451675d537944dce6e",
+    "sha": "a694249166634d2826a3c6d1c3c0737495e9dce35899dc9d2c89e8faaf344a61"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0525.webp": {
+    "id": 1228,
+    "old": "7dba21ef7d6b11b2b251fa447a0a7d26c00fa834254b302ca188cb8f451ac2bb",
+    "sha": "76202dd370db08f0fb1be8ad169b5706c84fbe738a86191bedc2a8a93245d2c8"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0625.webp": {
+    "id": 1229,
+    "old": "bee2e9c88a24027b5bad3df1dabbc8d679eb95f0577d95078d2662a9d7c2e876",
+    "sha": "e2b5d6e000c93ae0ad0ad4528524fde7893c271b5e97308191551bf35163f2f4"
+  },
+  "game/assets/court/rulers/thumb/historical-goguryeo-sansang.webp": {
+    "id": 1230,
+    "old": "09a73dc976a8c777237506e6d73460db4cec72666896044aeb4328a851e6ccc8",
+    "sha": "0e9a2163249add7a545c9c29c121d5b9833c9678ed677fb0a127281424fb0672"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0034.webp": {
+    "id": 1231,
+    "old": "2aaf155960b224ebf22f9b7820fd19ab96e5c6551da6c594be2bf11536d605f1",
+    "sha": "41d1f11ed5ed79ef3646a0b3440ea379468b510db17ddc9112a7c690db0dbeaf"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0037.webp": {
+    "id": 1232,
+    "old": "8f36c8f2db36d598a1245ba22923008183f611fe6cac8968798be6c12f9b24d0",
+    "sha": "45e2a9ce16963315053e1a9579477bd6bb7748cafa3a769bc4d27f0f133b8bf2"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0029.webp": {
+    "id": 1233,
+    "old": "97fa0101e4e4e755e0c8d10c76e37577754961a2bbe4819a10c704eebaa07ead",
+    "sha": "9c00f33ef357fe887fe212d30d736f1daef6e1866a1794d372de5299df63413c"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0248.webp": {
+    "id": 1234,
+    "old": "3d0e67a582d449a040190e965b8a4f9333f873f96134f02cd05e3b5219429555",
+    "sha": "a0002dde1f13e1bfcad9af48159f5ee359bc62adec9c70c4fdc25aa94809c4be"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0996.webp": {
+    "id": 1235,
+    "old": "b5f3e5e34aaa1242a47dc38f3e28e2f4885416d9c55f2587ebe13098a1c20bef",
+    "sha": "db28695eb591d46120d11e4f137a13c4e03cc141a9a80e73486f9310b7f5f5de"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0264.webp": {
+    "id": 1236,
+    "old": "04b0ce998ed26535d283a3f1347558daa1331d4a7a903fe4b7e29064575f7a2d",
+    "sha": "8ca929ee54695479014345701da248532505379aa5f8a907c7c4ae28813cc48b"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0285.webp": {
+    "id": 1237,
+    "old": "89f612ec83fc5f32df6ca8bf1a4a5c3291537275c6e2045eab5b8c7cc300440f",
+    "sha": "f4fa29a5008b98288e9b24c1cfee29ba2f7c0dad20e3b1e4879f0a4fc495b75f"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0769.webp": {
+    "id": 1238,
+    "old": "bec4b2bd7e9aab624f1de69d99204c6ffd3647236006ce95dbdec912d4a0a40b",
+    "sha": "b249f2730f74186f9024e17aa5e92ca2c5e96f16d629776eb8a30b6dbae005e1"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0158.webp": {
+    "id": 1239,
+    "old": "e21b27931f13dcbb2753364c70d6435a11be0538017bfa725cfe9b023cd2e22e",
+    "sha": "fbab6f88a1357c3f9d09e422affb9c2a9f579fcb669bf57279e2e1079f588d5a"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0223.webp": {
+    "id": 1240,
+    "old": "59203a77ca8638d79d1f23149099fea9c27ecfadfdd1b993c1a26772f82ac92e",
+    "sha": "a33c2067af31fc7e6d057166bf55ad906a13a0357459f5f8ab14f6410c95922a"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0654.webp": {
+    "id": 1241,
+    "old": "6f2e04ba077dc8ec46a33b9cc13b16d731dedd3c4d512c99f4a0d3c62ac8a3c2",
+    "sha": "b521d887b45dbbc2a0488089d28c447ac2198c136a5d726ad34d0311368d1bb0"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0949.webp": {
+    "id": 1242,
+    "old": "f80e9c5ed615ecf6c14ca768a5f136e02cd137248ff2619a1b96e42bcbd20225",
+    "sha": "bca830bf98e06854abaa6f701352649556c25140dc95e57a198d3e40d758e28c"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0526.webp": {
+    "id": 1243,
+    "old": "304c704a9f9651451fe66a6e0d98c05b021eea323556e7dd4454be749fa68feb",
+    "sha": "db63df48142f5e08c63f8977659243d9b0f47b3df2d599bd61198890c510cebe"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0515.webp": {
+    "id": 1245,
+    "old": "6b1566f0921f2c865246826f4622f729910d65df9147da730824b8a2f30697f8",
+    "sha": "07cf23fd0d75d3278a1e2185fbeed76d166b6831ca82684de45a23105b5f1467"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0263.webp": {
+    "id": 1246,
+    "old": "a03809cd9f4c9c78fcb0112a689b4da8d5f682b027426693ef7083535f9b56e0",
+    "sha": "cd5b2372983b75f4ca4a4304fd0df78de9059863e9f92b8549d9927fb475fa12"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0945.webp": {
+    "id": 1247,
+    "old": "275547f75846c58e9da4f8c96117b72a74848deef973aae868a04436e10d4c68",
+    "sha": "41fafdbd1af4524ccdcf465757750e6a0a30cb5ffaf0b71a616391879b38f5ff"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0845.webp": {
+    "id": 1249,
+    "old": "8c6d8fa53e97ba80cc883b28af4c6fed0fbe6e7c866b8685edc113614f99605f",
+    "sha": "c59c0d5340b8c79430bf2e63de10bb25c22e7451975e22c94458303c54bd7aa6"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0501.webp": {
+    "id": 1250,
+    "old": "c0fea42ac1b75dfb5e4ff088ac94524450c7931c4f6f981cf677a682b5341a9b",
+    "sha": "bf810e9424abeb8a6c6665d6b0f4a745c961656edaf731bc68e2b4d151dd3f5c"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0262.webp": {
+    "id": 1252,
+    "old": "8be9c154f592531f2569db7c827101578394616a69d87ca098d9d29b733c2e14",
+    "sha": "745c61bd0414d6c2e2c151fc516bdb92f78dd29192d06646488149bc0b7f31e9"
+  },
+  "game/assets/court/rulers/thumb/historical-goguryeo-dongcheon.webp": {
+    "id": 1253,
+    "old": "a553637bb57a4c9782f9ba4c1f2d783652704bfad1370edb28fd2028060db242",
+    "sha": "524d19fd185f3c96971bd32f120375abd081c930868873546280283d5bea02b1"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0529.webp": {
+    "id": 1254,
+    "old": "fcc5783a41084d5b1ac0e8a5aa6c8f77f8cf80dff02e9700eb8e8a9717cf8029",
+    "sha": "04e69200685270c541ecfbc6cb1dfda90962f8c802ec156da486087c2c6861ab"
+  },
+  "game/assets/court/rulers/thumb/historical-goguryeo-jungcheon.webp": {
+    "id": 1256,
+    "old": "326d6e8385d6fa698c9752008e6df0160730c8b5e85c4741c3de5f7601817572",
+    "sha": "4fd26991bc89fd0d2ded3728556db34d0a467b965fef905269176bb76c285d9e"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0503.webp": {
+    "id": 1257,
+    "old": "7a67529194be337c43058fd10e5f3535b749ae47096cd0b783bddcc2e3fcc96a",
+    "sha": "4bd6d69bb033c2ed2856eec3d10c2994256b52c56bc39e4b386ee7d7015fec99"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0548.webp": {
+    "id": 1260,
+    "old": "5b7f38ccbb3d0e8ee072ce2a7a5b33bf47a307cf19f2321745683f0fd6abca24",
+    "sha": "70cb478e6e34fd0f49bf3da9595e35b6aceaacc3448efe29c3040454c7a718fc"
+  },
+  "game/assets/court/rulers/thumb/historical-lu-xing.webp": {
+    "id": 1263,
+    "old": "496ad208ddd75d9d741b6665527579f5a030e5a40cc0dc2e1cd980ff4a4a9590",
+    "sha": "9b2cbc6b9db3faad43cfad4e2d49a1f2044234bdaaaeddfac7cc4454693fe037"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0345.webp": {
+    "id": 1264,
+    "old": "4df7337514cdd763a6657797cb212e452bb444a7470c2288f262319049ec3dcc",
+    "sha": "7837a2040047c0385b3a6f328fec736a7790b1cbe55ec8f4e07fcea43b070bd1"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0554.webp": {
+    "id": 1266,
+    "old": "916324b03ba04b5fda11933e7f4ffcc51f63068705fe2657f30f0c93c38f8d6c",
+    "sha": "3cad06e587b4827277c8403af404125859dbea109d6c17ffebbe83740c602194"
+  },
+  "game/assets/court/rulers/thumb/san14-candidate-0106.webp": {
+    "id": 1268,
+    "old": "c35dc96126841407f2eb54c4b3683b0dbff2b72a98f577b54ae7104fe8b5322f",
+    "sha": "6e7baae3a8095312d8668c1d4f07795d5c356ff42ae591efc7a0d4bba15b6bd7"
+  },
+  "game/assets/court/rulers/thumb/world-yueban-chief.webp": {
+    "id": 1269,
+    "old": "ee282abf7d931284840e31a466905e5c88f696869c2c1004106ec4c5750b3613",
+    "sha": "3ec2b01b51e901fe3706b43b6ffc107ba50492574a7ef6d2df33855e7141d143"
+  },
+  "game/assets/court/rulers/thumb/world-wusun-chief.webp": {
+    "id": 1270,
+    "old": "da758cadc38da3cf3a59e1f0fe685f9c303cd2d6cd7fd9e87a6e9aa0ba00182e",
+    "sha": "b31a450a5241ad6e8d92d9a931c144eeee1a43314676f9c14658b7944827ed36"
+  },
+  "game/assets/court/rulers/thumb/world-cheshi-chief.webp": {
+    "id": 1271,
+    "old": "b7d320edb87256d81c70c035f903d2a398ad89efb3162e124a4494484a334087",
+    "sha": "3507eaa813d6bd1a6c6c77eb6b56e10077a122107848a04facc6ee919dc1f5a9"
+  },
+  "game/assets/court/rulers/thumb/world-shule-chief.webp": {
+    "id": 1272,
+    "old": "09307d812524d485f5529ed83beff7f1c92ebc168b4c7d787d481fb243b8c242",
+    "sha": "b6ab52b34a55c4a267afe32de0daff8e217e7fb02464eb97ed809281358f7196"
+  },
+  "game/assets/court/rulers/thumb/world-qiuci-chief.webp": {
+    "id": 1273,
+    "old": "515a9a9b3cd9d9046d5b851bb4e4e6e2ab663de2e661a40df2e88e62f42d9939",
+    "sha": "0220751c2a1a1c3e6e6236a149a161b8730c32f074cd8edfbe28106b1467a38b"
+  },
+  "game/assets/court/rulers/thumb/world-yanqi-chief.webp": {
+    "id": 1274,
+    "old": "e24e14239b8e5f6a4e5426117a040bb77125a6816ccdb48592f1d380e2164fbf",
+    "sha": "20266bd2dc0c755c23f79483ee5306b6c69092e52048f3ed2053a2c31687858b"
+  },
+  "game/assets/court/rulers/thumb/world-xiyu-chief.webp": {
+    "id": 1275,
+    "old": "0b6b5674421553f90aebe5cc53467abb6f6f85e3b87413f4b7ecde1ba74468d0",
+    "sha": "c84cf4d33d78a8b8ca1574b51284825f916cd9de1edf65980f7f0e7c5a650c9e"
+  },
+  "game/assets/court/rulers/thumb/world-yutian-chief.webp": {
+    "id": 1276,
+    "old": "6bee2700f3af984b22c53c296e38bde15c3b4c621b07dff05aacf74b86985ce8",
+    "sha": "74129a6abf6278e94b6459be9944bd86af236fcf228072c0421ac7707ea0af03"
+  },
+  "game/assets/court/rulers/thumb/world-wucha-chief.webp": {
+    "id": 1277,
+    "old": "0912239924cf1818f8662c7b5b9740190747faa44f9f4705da8239819a718589",
+    "sha": "4a6a5c7a001b356a1f0be96119cc26385bef54566d7f5994dbef8b30d3359da4"
+  },
+  "game/assets/court/rulers/thumb/world-shanshan-chief.webp": {
+    "id": 1278,
+    "old": "f20621cb30d02ba0fda6a141490cc3bfdf0bbf3f87dd4729076e258a63dac2bc",
+    "sha": "3b3bcbbc8b0f01565570746a9afe1d39ed38fb36741ff491e8b9625719325ff8"
+  },
+  "game/assets/court/rulers/thumb/world-gaya-chief.webp": {
+    "id": 1279,
+    "old": "7e329646aa9c879d670803e7746a25be12d1aeb36d3353fdc3ba1b6e26b068f4",
+    "sha": "7d9c36aa242cf6eaa25c8fd265b2df03f1d81606387761ce68ac47190ab5b6ca"
+  },
+  "game/assets/court/rulers/thumb/world-tsushima-chief.webp": {
+    "id": 1280,
+    "old": "aff9fa5c8fc2e658e17743bcdd67fe78ee57f620f960dd6fd9505821d18a88ac",
+    "sha": "f93010914fdfff07a1278eb6f1b4bf561eeba31cb982e196455aa266c537a11d"
+  },
+  "game/assets/court/rulers/thumb/world-iki-chief.webp": {
+    "id": 1281,
+    "old": "abc3707a9b4fdc7fb46d0483401f77c53cc3396992ba0ef2276c6d0ed39548d0",
+    "sha": "ec648fcf48ce772127bf3c949c9dde489070ed3ff4804596f50a90e33b23b385"
+  },
+  "game/assets/court/rulers/thumb/world-matsura-chief.webp": {
+    "id": 1282,
+    "old": "ead843340e99909792353a95088f9e9255ec42b53aad45ba0b2cf40145cbc1fc",
+    "sha": "6e12e37eab03ea76b33e0374012551a382ff01c3bbd3aefb0787d8b361406865"
+  },
+  "game/assets/court/rulers/thumb/world-ito-chief.webp": {
+    "id": 1283,
+    "old": "5cf9060d7f64e0d1b5225494d3cac40ed30a2cee6c937cc6b906a53249105166",
+    "sha": "41ab039cf273bc6746ebf0c4bc45eab413f7b34b625f3fb8538b6618c95dd4d4"
+  },
+  "game/assets/court/rulers/thumb/world-na-chief.webp": {
+    "id": 1284,
+    "old": "ad66126d757f808ee38bf2b9d8eede69383816fb21eed0f2b75f0dad6a970dc3",
+    "sha": "034c06b7da2b311bb7c02bc12bc18f6aa48bbd2b59ed56a607944c3eef004963"
+  },
+  "game/assets/court/rulers/thumb/world-fumi-chief.webp": {
+    "id": 1285,
+    "old": "fa729a5c13a153467962cbc485adf307acbace472a27b6cf51ec75d14705921a",
+    "sha": "89b51b15a30398eb81f5d83c3c3c3387ae8808ecc1cdf0874c00a2814d5dac87"
+  },
+  "game/assets/court/rulers/thumb/world-yamatai-chief.webp": {
+    "id": 1286,
+    "old": "3eec08ccb5728d272d7553207927366cb9f78783bdbc99987f509181eea4aef8",
+    "sha": "aace46e60b82c16a3ff81d1d7d332539900e4fb7d178961e7cc6d2835cb13b2c"
+  },
+  "game/assets/court/rulers/thumb/world-kuna-chief.webp": {
+    "id": 1287,
+    "old": "a6d736440eb390a4c9e6c41b6476acd539d1509ae750549d7e5afe84bcc5a948",
+    "sha": "74ae18eb602891977208981b48983f3084308a2c2198a3f778891289cd8d68eb"
+  },
+  "game/assets/court/rulers/thumb/world-toma-chief.webp": {
+    "id": 1288,
+    "old": "2a9467f515a98a1102417d1001e3774fc65850a1a6f12cdb12e42a4084ebda13",
+    "sha": "eb24ebee592d356d7614d5ae7b3fabd2c885683d02af69ecb2a065bb3c9e5773"
+  },
+  "game/assets/court/rulers/thumb/world-funan-chief.webp": {
+    "id": 1289,
+    "old": "f68783a61d665c0b2660d212790c4caf7f4e5f2dec1cc5c2443fdbd4975b2b72",
+    "sha": "28fce6996672a43ef2102fcaba413980aeeade53ddca2ba7b868d10f10ff1e4d"
+  },
+  "game/assets/court/rulers/thumb/world-linyi-chief.webp": {
+    "id": 1290,
+    "old": "7e3afb0f1b13bec8f21712b8c63f15f959f9d827c4522769c4b3c5329d4a482d",
+    "sha": "e92cce20789974ee21579ed39eb7ecff1c2648a036b3b049e9cc8eb8c7b59533"
+  },
+  "game/assets/court/rulers/thumb/world-shan-chief.webp": {
+    "id": 1291,
+    "old": "514eaf657901ed2f27aa9eb71ed1cea9b77bd279864bbf8b2c16679c010ccb95",
+    "sha": "fa80c30b612688ef8d7c3aa7cea4575abefa799d6e1bb639b95d43b646b1412d"
+  },
+  "game/assets/court/rulers/thumb/world-pyu-chief.webp": {
+    "id": 1292,
+    "old": "0be51197f7a332536e22311f50d20995d83a23395db5bd5bd7413eeceb2951de",
+    "sha": "2cd91630bafe44f6740697ab6385d802f1b80994aeecc92fbdb5ea6a9d73b728"
+  },
+  "game/assets/court/rulers/thumb/world-jinlin-chief.webp": {
+    "id": 1293,
+    "old": "451ca056deb08ee2ea55d31daa20f2802142e521f67078fc799da8b2761fd0b1",
+    "sha": "7e852b558c95a08c30d7986fb5e38ccd865291fa134fc66b89791e5ab1f2b79d"
+  },
+  "game/assets/court/rulers/thumb/world-dunxun-chief.webp": {
+    "id": 1294,
+    "old": "28da6667a76c83272f8a56e5220c5d4fa35c481fc2866c0fc1f2e166016c0076",
+    "sha": "f33343ca5027d6cf291cbe44c9e5e8785c054641aa6748cbd39a869c50f25948"
+  },
+  "game/assets/court/rulers/thumb/world-panpan-chief.webp": {
+    "id": 1295,
+    "old": "771e5ebebd98385be46ab9687a08799d0f582b15afa865b681411f3dbd469097",
+    "sha": "307b6d17d682ef219fcd86cde2a303b8f0996121b260ef4dc499af11c7cd6ce6"
+  },
+  "game/assets/court/rulers/thumb/world-langyaxiu-chief.webp": {
+    "id": 1296,
+    "old": "ada80d70cd551e64e4d68e5a6851da080af3c28ee150f2264f314179de61ac59",
+    "sha": "0a52892c1f03c2d13f9dd4945ac22178319d283a2eb9b5d9b57c0527876fa47a"
+  },
+  "game/assets/court/rulers/thumb/world-yediao-chief.webp": {
+    "id": 1297,
+    "old": "3a28789b5e3de95fcde4006a72863a5711f6868b13dda04cf7aac35e7b978a54",
+    "sha": "c9c30a13b80e6ecbc6a84cc2425fbdf039a6a3a8c175be795efceb4804f247ac"
+  },
+  "game/assets/court/rulers/thumb/world-sidiao-chief.webp": {
+    "id": 1298,
+    "old": "5b6cd0b72099e1c7d51f72a26417de82ea87880e3f81094abaadfbb75ba68c24",
+    "sha": "c2fb9c8de511b838c5b0617d83d6c8fe9ef79868800d67f77dc3eea8b4925f88"
+  },
+  "game/assets/court/rulers/thumb/world-taxila-chief.webp": {
+    "id": 1299,
+    "old": "becb69d92eadbb65fb82651e689c572b6384346e998cdca8fb83be6bb269d2c9",
+    "sha": "b3ff138cfdfdacf964236ea9e87c58b84000568f5f99176106d0ccb2d88d5b3a"
+  },
+  "game/assets/court/rulers/thumb/world-tamralipti-chief.webp": {
+    "id": 1300,
+    "old": "d591c97fb6b5e3904cade04a11b33cbc38ef8fd5260f134f53911a7e3c9e9854",
+    "sha": "864949a2e88d0dc90a9fd67852a863382838a7bfa36567cec30768b3c780fe76"
+  },
+  "game/assets/court/rulers/thumb/world-madurai-chief.webp": {
+    "id": 1301,
+    "old": "c0b49f6d3dab7d738ae96138e032d817e0f2727beea429a2057f51778142c38c",
+    "sha": "44cb3a12587c4e45304d4b09732ac1594cf2c6b792af4ca7a33a118570be8263"
+  },
+  "game/assets/court/rulers/thumb/world-anuradhapura-chief.webp": {
+    "id": 1302,
+    "old": "c16ee2c749b67fff7211f0afd2e1efdb7383d1b447f8803684d728642b07b39b",
+    "sha": "1898f298aa53e43d31714a17142d0f93db5ce021b6c5eabfaa8c6f7c87fd527f"
+  },
+  "game/assets/court/rulers/thumb/world-danhan-chief.webp": {
+    "id": 1303,
+    "old": "641a60f67729992112407bc251a8121bfcd1b80e016b6864dff0573aa5af2d9d",
+    "sha": "dd307a308759f8354f777271ccaee7b4b2ad00ea40837c9db13d1c66ac075877"
+  },
+  "game/assets/court/rulers/thumb/world-buyeo-chief.webp": {
+    "id": 1304,
+    "old": "fa0deb75b6a4e437a17df5a67f6c3cef89cdbc14db76dab0f616ef6cba5970df",
+    "sha": "3739eb85fa1e6b9320ca05f3efbf2f9c1f6b6f0b3590fde71ffa34bf8cddb8d3"
+  },
+  "game/assets/court/rulers/thumb/world-yilou-chief.webp": {
+    "id": 1305,
+    "old": "daa4f3e948e2fcbef3c965f089c8347f7b03f6039a5e254c0341683f80393615",
+    "sha": "2ba8ad14e7690dda6d5e5c307d38fa6822aeb6e011bc17600b8370196235f4fa"
+  },
+  "game/assets/court/rulers/thumb/world-okjeo-chief.webp": {
+    "id": 1306,
+    "old": "18d12555859a5cc8010383d12bddffb51c46a32d259dbd7f942c28fe785c5b2f",
+    "sha": "edd6d7f9f406e92d7532bc924287c6647e286c85dc4143940c7fce1f82166f76"
+  },
+  "game/assets/court/rulers/thumb/world-dongye-chief.webp": {
+    "id": 1307,
+    "old": "f27b93a633a528c346fc7976dd7fb63a964a1b4ec81d65a84bc7c74dea1a7971",
+    "sha": "1de51bbd4f6735e8f804bc0cccfd7f78b509eeee4757b555306c5e360526e980"
+  },
+  "game/assets/court/rulers/thumb/world-baekje-chief.webp": {
+    "id": 1308,
+    "old": "49d20093d05b2f5e38383067d7db3f46d1292ef250d8b54e96872661ca634605",
+    "sha": "268fd58a8348b1d0ed66ce18b7a3291eedfc8a5496337729915d4022a9b6c4ab"
+  },
+  "game/assets/court/rulers/thumb/world-mokji-chief.webp": {
+    "id": 1309,
+    "old": "66bc771860a426035357fe6dcca2287ad678399c0d564133c5c8039f60734e10",
+    "sha": "af52107b67b1278193af51fda147d4ae6e9797797c2e7650e41a1f2536c4c146"
+  },
+  "game/assets/court/rulers/thumb/world-saro-chief.webp": {
+    "id": 1310,
+    "old": "a93119b0983ab48487a97c8f9ca33a1dda773e930346b6ad1469e9ab0804bdbd",
+    "sha": "bdf01dd8f307508a0d20cb41bfb42bb50d9045fedc1767cb62ed2f3034c11cb2"
+  },
+  "game/assets/court/rulers/thumb/world-huangzhong-chief.webp": {
+    "id": 1311,
+    "old": "d890c741a1a66f94085d8fe78d1143f6d495dc939ad1f20bc7617f3638cb6c82",
+    "sha": "ce3c5b89e77c1bd55f1eb7b50303ed9b239610d80a328d58c08095a7d73656ae"
+  },
+  "game/assets/court/rulers/thumb/world-liangshao-chief.webp": {
+    "id": 1312,
+    "old": "ea9e13da6c565e5cc8ccf1bbfa638e5b28454e69f9f2b56ca16d458c845259a2",
+    "sha": "e2b457f7e9eb19d7e202d8558fbcb483fe9ea5f6550005397c219557fb017d56"
+  },
+  "game/assets/court/rulers/thumb/world-zhangzhung-chief.webp": {
+    "id": 1313,
+    "old": "e703f4992690de5475ac682d30da426ffc421c2a98262e22668a21375961d815",
+    "sha": "d0570c6725c343eaffe536473b7136792aa84eff88dbabb3deb979d5095da003"
+  }
+}

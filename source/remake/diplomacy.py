@@ -248,6 +248,20 @@ def _can_surrender(state, score, cities, enemy, powers=None):
     ratio = 2 if score >= friendly(state) else 3
     if len(cities) < ratio * len(enemy):
         return False
+    from . import fiscal
+    if len(enemy)<=2 and fiscal.enabled(state,3):
+        # A distant empire's total size alone cannot compel a functioning
+        # frontier government. A siege or a direct assault remains possible.
+        if state.turn<=36:
+            return False
+        strength = powers[enemy[0].owner] if powers is not None else faction_power(state,enemy)
+        from . import realm_support
+        if realm_support.enabled(state, 3) and strength >= 1250 * len(enemy) and any(
+                c.grain >= 500 for c in enemy):
+            return False
+        # faction_power includes 1,000 per city even without a garrison.
+        if strength >= 1500 * len(enemy) and any(c.grain >= 500 and c.gold >= 20 for c in enemy):
+            return False
     if powers is not None:
         return powers[cities[0].owner] >= ratio * powers[enemy[0].owner]
     return faction_power(state, cities) >= ratio * faction_power(state, enemy)
@@ -293,7 +307,7 @@ def view(game, state):
     return command_options(game, state, state.player)
 
 
-def command_options(game, state, owner, *, hostile=None, council=None):
+def command_options(game, state, owner, *, hostile=None, council=None, candidates=None):
     result = dict(max_turns=MAX_TURNS, can_command=False, cities=[], targets=[])
     own = _holdings(state, owner) if council is None else council.sorted_cities.get(owner)
     if not own:
@@ -316,6 +330,8 @@ def command_options(game, state, owner, *, hostile=None, council=None):
             cities.sort(key=lambda c: c.id)
     else:
         by_owner = council.sorted_cities
+        if candidates is not None and owner != state.player:
+            by_owner = {key: by_owner[key] for key in candidates if key in by_owner}
     aid = grain_relief.aid_cities(game, state, owner) if owner == state.player else {}
     result['grain_relief'] = aid
     result['targets'] = [_options(game, state, owner, target, own, cities, aid.values(),
@@ -428,7 +444,7 @@ def _goodwill(state, city, envoy, target, other, score, payload, *, game=None):
     leader = state.extension['leaders'][target]
     destinations = sorted(other, key=lambda c: (leader not in c.roster.officer_ids, c.id))
     if kind == 'treasure':
-        dest = next((c for c in destinations if treasures.count(state, c.id) + amount <= 99), None)
+        dest = next((c for c in destinations if treasures.count(state, c.id) + amount <= 100), None)
         if dest is None or treasures.count(state, city.id) < amount:
             raise GameError('寶物不足，或對方沒有足夠的庫存空間。')
         treasures.debit(state, city.id, amount)
@@ -490,6 +506,11 @@ def _accept_surrender(game, state, owner, target, other):
             officer.loyalty = recruitment_loyalty(leader.profile.virtue, officer.loyalty)
             officer_relations.apply(game, state, ident)
             state.extension['officer_actions'][str(ident)] = state.turn
+    # A negotiated surrender already transferred the roster. Receive its
+    # candidates and, on unification, the former court's living prisoners.
+    if other:
+        from . import realm_support
+        realm_support.settle_last_city(game, state, other[0], target, {})
     if received is not None:
         for march,city,grain in received:
             route_observation.march(state,march,'faction_surrendered',city=city,stored=grain)
@@ -609,6 +630,8 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
     if type(action) is not str:
         raise GameError('外交指令參數無效。')
     fields = friendly_trade.FIELDS if action == 'trade' else PARAMETERS.get(action)
+    if action=='trade' and payload.get('resource')=='grain' and state.extension.get('grain_delivery')==2:
+        fields = fields | {'shipping'}
     if fields is None or set(payload) != {'action','city','envoy','target'} | fields:
         raise GameError('外交指令參數無效。')
     city_id, target = payload['city'], payload['target']

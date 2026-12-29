@@ -35,7 +35,7 @@
 .dialogue-exchange{display:grid;gap:12px;margin:0 0 16px}
 .dialogue-turn{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:12px}
 .dialogue-face{width:48px;min-width:0}
-.dialogue-face .portrait-frame{display:block;width:48px!important;height:60px!important}
+.dialogue-face .portrait-frame{display:block;width:48px!important;height:48px!important}
 .dialogue-face .portrait-frame img{width:100%;height:100%;object-fit:contain}
 .dialogue-face .civil-staff-portrait{display:block;width:48px;height:60px;object-fit:cover;image-rendering:auto}
 .dialogue-role{display:block;width:48px;height:60px;box-sizing:border-box;border:1px solid #b89554;
@@ -58,7 +58,8 @@ dialog .command-dialogue{margin:16px 0}
 .dialogue-compact{gap:8px;margin-bottom:0;grid-template-columns:repeat(2,minmax(0,1fr))}
 .dialogue-compact .dialogue-turn{grid-template-columns:32px minmax(0,1fr);gap:8px}
 .dialogue-compact .dialogue-face,.dialogue-compact .dialogue-role{width:32px}
-.dialogue-compact .dialogue-face .portrait-frame,.dialogue-compact .dialogue-role{width:32px!important;height:40px!important}
+.dialogue-compact .dialogue-face .portrait-frame{width:32px!important;height:32px!important}
+.dialogue-compact .dialogue-role{width:32px!important;height:40px!important}
 .dialogue-compact .dialogue-face .civil-staff-portrait{width:32px;height:40px}
 .dialogue-compact .dialogue-role{font-size:18px}
 .dialogue-compact .dialogue-words{min-height:40px;padding:6px 9px}
@@ -126,7 +127,7 @@ dialog .command-dialogue{margin:16px 0}
 .event-person{display:flex;flex-direction:column;align-items:center;margin:0;gap:4px;min-width:0}
 .event-person figcaption{max-width:9em;overflow-wrap:anywhere;color:var(--scene-gold);text-align:center;font-size:15px}
 .event-staff-face{display:block;image-rendering:auto;object-fit:cover}
-.event-person .portrait-duel .portrait-frame,.event-staff-face{width:52px;height:65px}
+.event-person .portrait-duel .portrait-frame,.event-staff-face{width:52px;height:52px}
 .event-art-caption{font-size:14px;color:var(--scene-gold);margin:6px 0 0;line-height:1.4}
 .event-archive{margin-top:8px;font-size:14px}
 .event-archive summary{cursor:pointer;width:fit-content;padding:6px 0;color:var(--scene-gold)}
@@ -209,7 +210,7 @@ dialog .command-dialogue{margin:16px 0}
  .event-overlay .dialogue-words{line-height:1.4}
  .event-people{max-width:none;gap:10px}
  .event-person{flex-direction:row;gap:5px}
- .event-person .portrait-duel .portrait-frame,.event-staff-face{width:32px;height:40px}
+ .event-person .portrait-duel .portrait-frame,.event-staff-face{width:32px;height:32px}
  .event-person figcaption{font-size:14px}
  .event-overlay .event-description .event-facts,.event-overlay .dialogue-words p{font-size:17px}
  .event-footer,.event-display,#event-dialog .event-actions,.event-view-tools{gap:8px}
@@ -228,17 +229,57 @@ dialog .command-dialogue{margin:16px 0}
   bottom:26%;mask-image:linear-gradient(#000 78%,transparent)
  }
 }
-/* Both delegations and the gift must remain visible above the dialogue. */
-@media(min-height:521px){
- #event-dialog [data-event-kind=historical_arc_xiyu]:not([data-scene-mode]){
+/* Keep the crown, polearm or hand gesture in view above the caption. */
+#event-dialog [data-event-kind]:not([data-scene-mode]){
+ & .event-scene[data-event-scene=historical-arc-xiyu]{object-position:63% 22%}
+ & .event-scene[data-event-scene=historical-arc-zhoumu]{object-position:80% 20%}
+ & .event-scene[data-event-scene=historical-arc-wei]{object-position:52% 16%}
+ & .event-scene[data-event-scene=historical-arc-ganlu]{object-position:95% 10%}
+ & .event-scene[data-event-scene=historical-arc-han]{object-position:58% 12%}
+ & .event-scene[data-event-scene=historical-arc-wu]{object-position:62% 10%}
+ & .event-scene[data-event-scene=historical-arc-regent]{object-position:76% 12%}
+ & .event-scene[data-event-scene=historical-arc-jdidao]{object-position:75% 44%}
+ & .event-scene[data-event-scene=historical-arc-jin]{object-position:83% 16%}
+ & .event-scene[data-event-scene=historical-arc-lubu]{object-position:65% 60%}
+ & .event-scene[data-event-scene=historical-arc-jlongxi]{object-position:60% top}
+ & .event-scene[data-event-scene=historical-gaopingling]{object-position:47% 32%}
+ & .event-scene[data-event-scene=historical-tongguan]{object-position:59% 28%}
+ & .event-scene[data-event-scene=longzhong-study]{object-position:77% 22%}
+ & .event-scene:is([data-event-scene=historical-arc-longzhong],[data-event-scene=historical-arc-baidi],
+  [data-event-scene=historical-memorial],[data-event-scene=historical-nanzhong]){object-position:66% 20%}
+}
+/* Give the wider paintings their own space above the dialogue. */
+#event-dialog :is([data-event-kind=historical_arc_xiyu],[data-event-kind=historical_arc_han],
+   [data-event-kind=historical_arc_zhoumu],[data-event-kind=historical_arc_wei],[data-event-kind=historical_arc_ganlu],
+   [data-event-kind=historical_arc_lubu],[data-event-kind=historical_gaopingling],
+   [data-event-kind=historical_arc_jlongxi],[data-event-kind=historical_tongguan],
+   [data-event-kind=historical_arc_regent],[data-event-kind=historical_arc_jdidao],
+   [data-event-kind=historical_longzhong],[data-event-kind=historical_arc_longzhong],
+   [data-event-kind=historical_arc_baidi],[data-event-kind=historical_memorial],[data-event-kind=historical_nanzhong],
+   [data-event-kind=historical_arc_wu],[data-event-kind=historical_arc_jin]):not([data-scene-mode]){
+ & .event-panorama{position:static;flex:1;mask-image:none;container:event-frame / size}
+ @container event-frame (aspect-ratio > 16/9) or (aspect-ratio < 4/3){
+  & .event-scene[data-event-scene=historical-arc-jdidao]{object-fit:contain;object-position:center}
+ }
+ /* Long exchanges can leave a shallow strip for the painting. */
+ @container event-frame (aspect-ratio > 12/5){
+  & .event-scene[data-event-scene]{object-fit:contain;object-position:center}
+ }
+ @media(min-height:521px){
   & .event-art{height:min(72dvh,calc(33vw + 255px),765px);flex-direction:column;align-items:stretch}
-  & .event-panorama{position:static;flex:1;mask-image:none}
-  & .event-overlay{flex:none;max-height:65%;background:linear-gradient(#231c16,#151310)}
+  & .event-overlay{flex:none;max-height:52%;background:linear-gradient(#231c16,#151310)}
   @media(max-width:760px){
-   & .event-art{height:min(72dvh,calc(40vw + 450px))}
-   & .event-scene{object-position:80% center}
-   & .event-overlay{max-height:calc(100% - min(40vw,24dvh))}
+   & .event-art{height:auto;max-height:min(72dvh,calc(40vw + 450px))}
+   & .event-panorama{flex:0 0 min(75vw - 15px,34dvh)}
+   & .event-overlay{flex:0 1 auto;min-height:0;max-height:none}
   }
+ }
+ @media(max-height:520px){
+  & .event-art{align-items:stretch}
+  & .event-scene[data-event-scene]{object-fit:contain;object-position:center}
+  & .event-overlay{width:47%;max-height:100%;flex-direction:column;gap:8px}
+  & .event-people{max-width:100%}
+  & .event-copy{flex:none}
  }
 }
 @media(max-height:520px){

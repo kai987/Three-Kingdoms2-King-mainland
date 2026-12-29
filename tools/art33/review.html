@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文吏胸像 · 高清原稿对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ebc584;--line:#8d784957;--pale:#fdf1d3;--dim:#b2c8bd;--side:274px}
+body{margin:0;color:var(--pale);background:radial-gradient(ellipse at 50% 23%,#193832,#071d1b 64%);background-attachment:fixed;font:15px/1.55 system-ui,sans-serif}
+main{width:min(100% - 44px,1100px);margin:28px auto 42px}
+header,nav,.actions,.facts,.name{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{border-block:1px solid var(--line);padding:18px 0}
+h1,h2,button{font:600 24px/1.45 'Songti SC','STSong',serif;letter-spacing:.07em;margin:0}
+h1{font-size:clamp(23px,3.2vw,34px)}
+h1 span{color:var(--gold);font-size:.76em;white-space:nowrap}
+h2{font-size:21px}
+p{margin:0}small,footer,figcaption,.note{color:var(--dim);font-size:14px}
+button,a{border-radius:5px;color:var(--gold);padding:7px 14px;cursor:pointer;text-decoration:none;font-size:15px}
+a{border:1px solid #907648}
+button{background:transparent;border:1px solid var(--line)}
+button:hover,a:hover{border-color:var(--gold);color:var(--pale)}
+button[aria-pressed=true]{background:#ebc584;color:#14322b;border-color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pale);outline-offset:3px}
+nav{margin:20px 0 24px;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{display:flex;align-items:center;gap:12px;font-size:17px;padding:6px 10px}
+nav img{width:53px;height:53px;border-radius:2px}
+nav button[aria-pressed=true]{color:var(--gold);background:#25463a}
+.actions{border-bottom:1px solid var(--line);padding-bottom:15px}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+.name{margin:18px 0}
+.pair{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,3vw,40px)}
+figure{text-align:center;margin:0;width:min(var(--side),46%);flex:none}
+.frame{width:100%;aspect-ratio:1;position:relative;outline:1px solid #d4ae69;outline-offset:3px;background:#061a18}
+.frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+figcaption{margin-top:12px;text-align:center}
+section{padding:22px 0;display:grid;place-items:center;min-height:234px;background:#061d1966;border-radius:6px}
+section>div{width:100%}
+#layer{width:min(var(--side),92%)}
+#layer .frame{touch-action:pan-y}
+#split{clip-path:inset(0 0 0 var(--cut))}
+#marker{position:absolute;left:var(--cut);top:0;bottom:0;width:1px;background:#ffefc2;box-shadow:0 0 2px #062823}
+input{width:min(100%,460px);accent-color:var(--gold);display:block;margin:18px auto 0;cursor:ew-resize}
+[hidden]{display:none!important}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);font-variant-numeric:tabular-nums;gap:0;margin-top:18px;border-block:1px solid var(--line)}
+.facts p{padding:12px 5px;text-align:center}
+.facts p+p{border-left:1px solid var(--line)}
+b{display:block;font-size:17px;font-weight:500}
+footer{margin-top:16px}
+@media(max-width:670px){
+ main{width:calc(100% - 28px);margin-top:12px}
+ header{padding:12px 0}nav{gap:6px;grid-template-columns:repeat(2,1fr);margin:14px 0}
+ nav button{padding:5px;font-size:15px;gap:7px}nav img{width:40px;height:40px}
+ button,a{padding:6px 9px;font-size:14px}small,footer,.note,figcaption{font-size:13px}
+ .name{gap:6px;margin:14px 0}h2{font-size:18px}
+ .facts b{font-size:13px}.facts small{font-size:12px}
+ section{min-height:175px}.pair{gap:16px}
+}
+</style>
+<main>
+<header><h1>文吏胸像 <span>／ 高清原稿对照</span></h1><a id="download" download>下载这张原稿 ↓</a></header>
+<nav aria-label="人物"></nav>
+<div class="actions">
+ <div class="options" id="sizes" aria-label="对照尺寸">
+  <button value="40">名册 40</button><button value="160">详情 160</button>
+  <button value="274">成品 274</button><button value="full">原稿</button>
+ </div>
+ <div class="options" id="modes" aria-label="对照方式"><button value="pair">并排</button><button value="wipe">滑动对照</button></div>
+</div>
+<div class="name"><h2 id="title"></h2><p class="note" id="description" aria-live="polite"></p></div>
+<section>
+ <div class="pair" id="pair">
+  <figure><div class="frame"><img id="old" alt="现有画像"></div><figcaption id="oldCap"></figcaption></figure>
+  <figure><div class="frame"><img id="fresh" alt="高清重绘画像"></div><figcaption id="newCap"></figcaption></figure>
+ </div>
+ <div id="wipe" hidden>
+  <figure style="margin:auto" id="layer">
+   <div class="frame"><img id="under" alt="旧图"><img id="split" alt="新图"><span id="marker"></span></div>
+  </figure>
+  <input id="cut" aria-label="左侧旧图的显示比例" type="range" min="0" max="100" value="50">
+  <figcaption>左为旧图，右为新图。拖动滑杆或画面进行对照。</figcaption>
+ </div>
+</section>
+<div class="facts">
+ <p><small>水平角</small><b id="yaw"></b></p>
+ <p><small>俯仰角</small><b id="pitch"></b></p>
+ <p><small>头顶留白</small><b id="topGap"></b></p>
+</div>
+<footer>角度与留白按现有 274 像素成品与同规格新样稿测量，箭头从旧指向新。名册和详情按游戏显示宽度模拟，窄屏会等比缩小。「原稿」直接对比未放大的旧裁框和高清 PNG，下载可查看全部细节。新图细节来自逐张重绘，尚未替换游戏资源。</footer>
+</main>
+<script>
+const data=/*PAIRS*/[]
+const $=id=>document.getElementById(id)
+const cut=$('cut')
+let index=0, mode='pair', size='274'
+const nav=document.querySelector('nav')
+if(location.protocol==='file:'){
+ $('download').removeAttribute('download')
+ $('download').textContent='打开这张原稿 ↗'
+}
+data.forEach((entry,i)=>{
+ const b=document.createElement('button'), thumb=new Image()
+ thumb.src=entry.fresh;thumb.alt=''
+ b.append(thumb,entry.name);nav.append(b)
+ b.onclick=()=>{index=i;draw()}
+})
+for(const button of document.querySelectorAll('#sizes button'))button.onclick=()=>{size=button.value;draw()}
+for(const button of document.querySelectorAll('#modes button'))button.onclick=()=>{mode=button.value;draw()}
+function updateCut(){document.documentElement.style.setProperty('--cut',cut.value+'%')}
+cut.oninput=updateCut
+const frame=$('layer').querySelector('.frame')
+function drag(e){
+ const bounds=frame.getBoundingClientRect()
+ cut.value=(e.clientX-bounds.left)*100/bounds.width
+ updateCut()
+}
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);drag(e)}
+frame.onpointermove=e=>{if(frame.hasPointerCapture(e.pointerId))drag(e)}
+frame.ondragstart=()=>false
+function draw(){
+ const e=data[index],full=size==='full'
+ const before=full?e.source:e.old,after=full?e.raw:e.fresh
+ document.documentElement.style.setProperty('--side',full?(mode==='pair'?'500px':'620px'):size+'px')
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',index===i))
+ for(const button of document.querySelectorAll('#sizes button,#modes button')){
+  button.setAttribute('aria-pressed',button.value===size||button.value===mode)
+ }
+ $('pair').hidden=mode!=='pair';$('wipe').hidden=mode!=='wipe'
+ $('old').src=$('under').src=before;$('fresh').src=$('split').src=after
+ $('oldCap').textContent=full?'旧图原始裁框':'现用'
+ $('newCap').textContent=full?'独立高清原稿':'新样'
+ $('download').href=e.raw
+ $('title').textContent=e.name
+ $('description').textContent='原稿边长　'+e.crop+' → '+e.side+' 像素'
+ const compare=i=>[e.original[i],e.candidate[i]].map(n=>n.toFixed(2)+'°').join(' → ')
+ $('yaw').textContent=compare(0);$('pitch').textContent=compare(1)
+ $('topGap').textContent=e.top.join(' → ')+' px'
+ updateCut()
+}
+draw()
+</script>
+</html>

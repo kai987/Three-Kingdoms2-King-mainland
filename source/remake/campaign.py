@@ -15,13 +15,13 @@ import re
 from threading import RLock
 from types import SimpleNamespace
 
-from . import battle_command, seismic_field
+from . import battle_command, mining, seismic_field, workforce
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
 from . import history_arc, strategy, scholarship, agriculture
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
-from . import civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
+from . import clerk_pool, civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
 from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign, reading_marches
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
@@ -190,7 +190,7 @@ def _before_map_221(data):
 
 
 class Catalog:
-    def __init__(self, path: Path, *, playable=False, previous_han=False):
+    def __init__(self, path: Path, *, playable=False, previous_han=False, previous_authorities=False):
         self.path = Path(path)
         raw = self.path.read_bytes()
         self.sha256 = hashlib.sha256(raw).hexdigest()
@@ -213,10 +213,16 @@ class Catalog:
             if not previous_han:
                 from . import han_court
                 self.sha256 = han_court.opening(self.data, self.sha256)
+                if not previous_authorities and self.data.get('youzhou_opening'):
+                    from . import han_administration
+                    self.pre_authorities_sha256 = self.sha256
+                    self.sha256 = han_administration.opening(self.data, self.sha256)
         runan_campaign.configure_catalog(self.data)
         from . import canals
         canals.configure(self.data)
         r = self.data['rules']
+        if r['city_officer_capacity'] == 99:
+            r['city_officer_capacity'] = 100
         self.rules = GameRules(r['city_officer_capacity'], r['battle_officers_per_side'], r['runtime_capacity'])
         self.index_people()
         self.index_geography()
@@ -240,6 +246,7 @@ class Catalog:
         self.map_cities = {c['id']: c for c in self.data['cities']}
         self.links = {frozenset(e) for e in self.data['links']}
         self.__dict__.pop('farm_border_routes', None)
+        self.__dict__.pop('local_products', None)
         self.granary_neighbors = {}
         for source, target in self.data['links']:
             self.granary_neighbors.setdefault(source, set()).add(target)
@@ -251,6 +258,19 @@ class Catalog:
         expected_people = self.data['officer_count']
         integer(expected_people, 1, self.rules.runtime_capacity, 'catalog officer count')
         assert len(self.definitions) == expected_people and len(self.map_cities) == expected
+
+    @cached_property
+    def local_products(self):
+        # Public geographic traits only. Reindexing a world invalidates the
+        # catalog. Availability, orders and inventories stay in the live view.
+        from . import industry, strategy_economy
+        result = {}
+        for key in self.map_cities:
+            rank, materials, crafts, shipwright = industry.region(key)
+            result[key] = dict(product=strategy_economy.product(key), raw=list(materials),
+                               crafts=list(crafts), horses=rank, oxen=key in agriculture.OX_DISTRICTS,
+                               shipwright=shipwright, pony=key in industry.PONY)
+        return result
 
     @cached_property
     def farm_border_routes(self):
@@ -453,6 +473,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
 
     def _hire_staff(self, state, payload):
         city = self._owned_city(state, payload.get('city'), action=True)
+        if payload.get('from_pool') is True:
+            return clerk_pool.hire(self,state,city,payload.get('candidate'))
         civil_staff.hire(self, state, city.id, payload.get('candidate'), state.player)
 
     def _reject_staff(self, state, payload):
@@ -624,8 +646,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             else:
                 game_view = self.to_dict()
             if game_view is not None:
+                month = civil_staff.month_index(state)
                 for key, officer in state.officers.items():
                     profile = officer.profile
+                    game_view['officers'][str(key)]['age'] = civil_staff.person_age(self, state, key, month)
                     game_view['officers'][str(key)]['profile'].update(
                         leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
             return {'revision': self.revision, 'game': game_view,
@@ -634,6 +658,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 **({'observer_winner': observer.winner(state)} if state and state.player == observer.SEAT else {}),
                                 'scheduled_factions':[self.catalog.factions[r['faction']] for r in dated_events.foundings(self.catalog)],
                                 'cities': list(self.catalog.map_cities.values()),
+                                'local_products': self.catalog.local_products,
+                                'mineral_sites': mining.view(state),
+                                'city_labor': workforce.view(state),
                                 'active_cities': self.catalog.active_city_ids(
                                     state.year if state else self.catalog.data['start_year'],
                                     state.month if state else self.catalog.data['start_month']),
@@ -710,11 +737,25 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise GameError('操作参数无效。')
                     candidate = self._new(payload.get('faction'), payload.get('seed'),
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+                    for flag in ('terrain_march','farmland'):
+                        if flag in payload:
+                            if payload[flag] is not True:
+                                raise GameError('操作参数无效。')
+                            candidate.extension[flag] = True
                     if 'households' in payload:
                         from . import households
                         if payload['households'] is not True:
                             raise GameError('操作参数无效。')
                         households.configure(self,candidate)
+                    if 'officer_bonds' in payload:
+                        from . import officer_bonds
+                        if payload['officer_bonds'] is not True:
+                            raise GameError('操作参数无效。')
+                        officer_bonds.enable(self,candidate)
+                    if 'farmland' in payload:
+                        city_development.synchronize(self,candidate)
+                        if agriculture.FIELD not in payload:
+                            agriculture.configure(self, candidate, agriculture.GIS)
                     if agriculture.FIELD in payload:
                         agriculture.configure(self, candidate, payload[agriculture.FIELD])
                     if 'cattle_freight' in payload:
@@ -725,6 +766,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if 'industry' in payload:
                         from . import industry
                         industry.enable(self,candidate,payload['industry'])
+                    if 'city_revenue' in payload:
+                        from . import city_revenue
+                        city_revenue.enable(candidate,payload['city_revenue'])
                     if public_granary.FIELD in payload:
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
                     if battle_survey.RULE in payload:
@@ -811,6 +855,29 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         grain_timing.configure(candidate, payload[grain_timing.FIELD])
                     if personnel_reservation.FIELD in payload:
                         personnel_reservation.configure(candidate, payload[personnel_reservation.FIELD])
+                    if 'food' in payload:
+                        from . import food
+                        food.enable(self,candidate,payload['food'])
+                    if 'taxation' in payload:
+                        from . import taxation
+                        taxation.enable(candidate,payload['taxation'])
+                    if 'fiscal_balance' in payload:
+                        from . import fiscal
+                        fiscal.enable(candidate,payload[fiscal.FIELD])
+                    if 'grain_delivery' in payload:
+                        from . import grain_delivery
+                        grain_delivery.configure(candidate, payload[grain_delivery.FIELD])
+                    if 'operational_rules' in payload:
+                        from . import operations
+                        operations.configure(candidate, payload[operations.FIELD])
+                    if 'realm_support' in payload:
+                        if payload['realm_support'] is not True or 'operational_rules' not in payload:
+                            raise GameError('協餉守備需啟用軍政試行。')
+                        candidate.extension[operations.FIELD]['support'] = True
+                    if 'winter_supply' in payload:
+                        if payload['winter_supply'] is not True or 'realm_support' not in payload:
+                            raise GameError('冬運保俸需啟用協餉守備。')
+                        candidate.extension[operations.FIELD]['winter_supply'] = True
                     if campaign_id is not None:
                         candidate.extension['campaign_id'] = campaign_id
                 elif kind == 'observer_control' and self.state is not None:
@@ -847,6 +914,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                three_visits.COMMAND: lambda state, payload: three_visits.execute(self, state, payload),
                                southern_mission.COMMAND: lambda state, payload: southern_mission.execute(self, state, payload),
                                'hire_staff': self._hire_staff, 'reject_staff': self._reject_staff,
+                               'manage_staff': lambda s, p: clerk_pool.order(self, s, p),
+                               'refresh_staff': lambda s, p: clerk_pool.order(self, s, p, refresh=True),
+                               'dismiss_staff': lambda s, p: civil_staff.change_service(self, s, p),
+                               'rehire_staff': lambda s, p: civil_staff.change_service(self, s, p, rehire=True),
                                'staff_recruit': self._staff_recruit, 'choose_successor': self._choose_successor,
                                'set_domestic':self._set_domestic,'set_logistics':self._set_logistics,
                                'dispatch_transport':self._dispatch_transport,
@@ -904,7 +975,6 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     # A clerk can stop working at payroll, after ownership reconciliation.
                     agriculture.vacate_departures(self, candidate)
                     facilities.synchronize(self,candidate)
-                    public_granary.reconcile(self, candidate)
                     equipment.synchronize(self,candidate)
                     if kind != 'new':
                         domestic.rebalance_changed_garrisons(self, self.state, candidate)
@@ -922,9 +992,15 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                             from . import industry
                             council = candidate.extension[strategy.KEY]
                             industry.synchronize(candidate,council)
+                            if 'food' in candidate.extension:
+                                from . import food
+                                food.synchronize(self,candidate)
                             if council['industry']['stage']>=6 and kind!='new' and candidate.month!=self.state.month:
                                 from . import merchandise
                                 merchandise.policies(self,candidate,council['industry'])
+                    # Site transfers can refund unused construction rations.
+                    # Tag excess stock only once, after the last possible refund.
+                    public_granary.reconcile(self, candidate)
                 from .restore_routes import validating_load
                 with validating_load(self.catalog.data, candidate):
                     self.validate(candidate)
@@ -985,7 +1061,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             command_books.require_allocation(state, city, identity)
         if confirmed_batch:
             allocations = payload['allocations']
-            if (not isinstance(allocations, list) or not 1 <= len(allocations) <= 99
+            if (not isinstance(allocations, list) or not 1 <= len(allocations) <= 100
                     or 'officer' in payload or 'troops' in payload
                     or any(not isinstance(row, dict) or set(row) != {'officer', 'troops'}
                            for row in allocations)):
@@ -1076,6 +1152,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         trained = max(1, amount * factor * support.get('garrison_spirit', 100) // 10000)
         panels = battle_command.panels(state, state.battle, (attacker, defender))
         command = panels[attacker['id']], panels[defender['id']]
+        from . import officer_bonds
+        officer_bonds.contact(state,state.battle,attacker['id'],defender['id'],command[0].ally)
         return min(defender['troops'], max(1, battle_command.losses(trained, command)))
 
     def _attack(self, state, payload):
@@ -1188,27 +1266,47 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             self._note(state, f'新年更新人物库，记录{count}项年代事件；未自动招募或复活人物。')
         agriculture.vacate_departures(self, state)
         agriculture.promote(self, state)
+        food_batch = None
+        if 'food' in state.extension:
+            from . import food
+            food_batch = food.start_month(self,state)
         regular_incomes = {}
         seats = public_granary.headquarters(self, state)
         new_climate = winter_climate.enabled(state)
         trace_production = new_climate and winter_weather.observing()
+        assessment = None
+        if 'taxation' in state.extension:
+            from . import taxation
+            assessment = taxation.batch(self,state,seats,posting=True)
         for city in state.cities.values():
             if city.owner != 'neutral':
+                reports = dict(split={},revenue={}) if assessment else {}
                 if trace_production:
-                    income, production = city_economy.climate_production(self, city.id, state)
+                    income, production = city_economy.climate_production(self, city.id, state, **reports)
                     winter_weather.report('agricultural_income', year=state.year, month=state.month, turn=state.turn,
                                           city=city.id, owner=city.owner, **production)
                 else:
-                    income = city_economy.monthly_income(self, city.id, state)
+                    income = city_economy.monthly_income(self, city.id, state, **reports)
+                if food_batch:
+                    income = food.credit(self,state,city,income,food_batch)
+                if assessment:
+                    income = taxation.post(self,state,city,assessment,income,reports['revenue'],
+                                           reports['split'],income.pop('weavers',0))
                 regular_incomes[city.id] = income
                 city.gold += income['gold']
-                if public_granary.enabled(state):
-                    public_granary.credit_crop(self, state, city, income['grain'], seats)
-                else:
-                    city.grain += income['grain']
+                if not assessment:
+                    if public_granary.enabled(state):
+                        public_granary.credit_crop(self, state, city, income['grain'], seats)
+                    else:
+                        city.grain += income['grain']
                 domestic.add_reserves(self, state, city, income['reserves'], recruited=True)
+        if assessment:
+            taxation.close(state,assessment)
         if agriculture.FIELD in state.extension:
             agriculture.settle_service(self, state)
+        if 'city_revenue' in state.extension:
+            from . import city_revenue
+            city_revenue.close(state,regular_incomes)
         grain_market.restock(self, state, regular_incomes)
         frontier_maintenance(self, state)
         existing = set(state.officers)
@@ -1236,6 +1334,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             cattle_freight.settle(self,state)
         state.completed_ai_turns.append(state.turn)
         self._process_march_supply(state,through_turn=state.turn+1)
+        # Cargo due at the end of the ten days can feed the town at closing,
+        # but cannot have supplied an army that left on day one.
+        if 'food' in state.extension:
+            from . import food_trade
+            food_trade.advance(self,state)
         state.day += 10
         month_changed = state.day > 30
         monthly_losses = ()
@@ -1251,6 +1354,12 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             monthly_losses = self._monthly_calendar(state, harvest)
         else:
             city_economy.settle_turn_grain(self, state)
+        stage = state.extension.get('taxation',{}).get('stage',0)
+        if stage>=3:
+            from . import tax_service
+            tax_service.close_turn(state,month_changed)
+            if month_changed and stage==5:
+                tax_service.events(self,state)
         state.turn += 1
         if 'altitude' in state.extension.get('travel',{}):
             from .plateau_march import recover
@@ -1423,9 +1532,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     officers[ident] = RuntimeOfficer(**row)
                 raw['officers'] = officers
                 cities = {}
+                current_rules = asdict(self.catalog.rules)
+                previous_rules = dict(current_rules, city_officer_capacity=99) if current_rules['city_officer_capacity']==100 else current_rules
                 for key, row in raw['cities'].items():
                     roster = row['roster']
-                    if row['id'] != key or roster['city_id'] != key or roster['rules'] != asdict(self.catalog.rules):
+                    if row['id'] != key or roster['city_id'] != key or roster['rules'] not in (current_rules, previous_rules):
                         raise ValueError('city identity/rules')
                     row['roster'] = CityRoster(key, roster['officer_ids'], self.catalog.rules)
                     cities[key] = City(**row)
@@ -1469,6 +1580,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         candidate.officers[ident].profile = profile
                     treasures.synchronize(self, candidate)
                 civil_staff.migrate_profiles(self, candidate)
+                mining.migrate_sites(candidate)
                 from .restore_routes import validating_load
                 if candidate.battle:
                     from . import battle_experience

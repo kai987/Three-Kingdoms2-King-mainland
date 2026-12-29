@@ -68,7 +68,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 130,
       "preview_officers_checked": 141,
@@ -211,7 +211,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "dafe5a92df43ee58ec2afcd7d81aaaecebab0bcfc6f75ffde78191142ac80129",
+      "opening_save_sha256": "e09306699fc8d15472d8ad215db2737665c662ebbcf8c9fb5cca78d1ef1ff9d7",
       "changed_people": [
         {
           "person_id": "san14-candidate-0016",
@@ -1339,7 +1339,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 131,
       "preview_officers_checked": 118,
@@ -1482,7 +1482,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "b32ccdb82171e198a391f4abdf5a1170a928d82bac55940edbd6e4c504ad513c",
+      "opening_save_sha256": "21e7171c57f8ac62bffe08a776adcbc0b2b2425ed5678df93d289d400a2c048e",
       "changed_people": [
         {
           "person_id": "san14-candidate-0016",
@@ -2941,7 +2941,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 131,
       "preview_officers_checked": 266,
@@ -3084,7 +3084,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "4c38356c69fed38460e6978bc6f3694d0ca5057c32a0342466b376bb2a193a2f",
+      "opening_save_sha256": "73279b107f427fd8a34282dda82ab811fd4208c161c4888f3bbe7b507b791909",
       "changed_people": [
         {
           "person_id": "san14-candidate-0006",
@@ -5071,7 +5071,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 131,
       "preview_officers_checked": 316,
@@ -5214,7 +5214,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "2c7ec58c2c217b7ee23696ecc88db7fa5a12509268453ed7216591126d584a67",
+      "opening_save_sha256": "fbef06ed33408ce90b3394eb02f1ec0e41b8b447347caec99ce8e27d65e03d56",
       "changed_people": [
         {
           "person_id": "san14-candidate-0006",
@@ -7272,7 +7272,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 133,
       "preview_officers_checked": 305,
@@ -7415,7 +7415,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "8ea2ede121b8fe8091939f2cb9eca9172a2c88e3242bb06d059eae0f5c70d769",
+      "opening_save_sha256": "5335874764d5dd0be96d5010c4ffdc6e08ad9cae103fb799b9b675361a233917",
       "changed_people": [
         {
           "person_id": "san14-candidate-0006",
@@ -9572,7 +9572,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 136,
       "preview_officers_checked": 293,
@@ -9729,7 +9729,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "54158c3bd679cd9a56243b201b5e1eb72cc79f47123547238f4b45717d0c781e",
+      "opening_save_sha256": "8dac2bd87e48c66896d94ff8234f06edc4250fb8d7823e47e9e3631ae0d2ca8a",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -12184,7 +12184,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 137,
       "preview_officers_checked": 290,
@@ -12243,7 +12243,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "dd85443b618413198a0784ace09e83a9439e14f1f247fdf2700f6c0c21c48592",
+      "opening_save_sha256": "0bed3d6dad0390a3ba9fc525516b741d3d832f81ccb2b348a945e4ecfce6f407",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -14647,7 +14647,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 136,
       "preview_officers_checked": 308,
@@ -14804,7 +14804,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "cee87feed3ef81a5ed50a97aa674e19b18d8b7bfc72b3d5bfa6bcea90abfeca6",
+      "opening_save_sha256": "254cb229030b3736e77d0ca127802c144febfa63e4c511bfe7fd117cb0cb5575",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -17300,7 +17300,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 138,
       "preview_officers_checked": 322,
@@ -17443,7 +17443,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "20a0a2ab2c7d04d43af79a04df066a3f1d27cea190105f9fdc329a7a1bb1ff8b",
+      "opening_save_sha256": "139c14db05da00b8022e8544fcea808ac8b08dcffb985fec403efa030035d90d",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -19987,7 +19987,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 139,
       "preview_officers_checked": 309,
@@ -20032,7 +20032,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "d63b535aa3037356e1d75149247ec480f6ffddb8dfeb5b93cd5ac4ceac387fc7",
+      "opening_save_sha256": "ee35306bd7f768dc6bd860a8185bc4cc1ee1e2a031799d442596e165a69adc92",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -22528,7 +22528,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 138,
       "preview_officers_checked": 329,
@@ -22671,7 +22671,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "dfc317d616dce582e44edb1a0460464b492de4e83ec0dfceca32d267d9ea79bd",
+      "opening_save_sha256": "96a6bbc2a2881676e67659871a7197ae3c14d2043f99b1bab1c7e8add47804cb",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -25114,7 +25114,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 139,
       "preview_officers_checked": 356,
@@ -25257,7 +25257,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "6574a2af1fd4e1f08cc1203d4d8c721e49a20c5366d5e82f827db4d3f15b42b6",
+      "opening_save_sha256": "d766e8c7b3cd2b8a642caa703e68aa61e76d07bd0efb7888439c945b81e9e7bd",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -27746,7 +27746,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 142,
       "preview_officers_checked": 398,
@@ -27945,7 +27945,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "2c90b5897d74b6631d4f071ee35f2ce6b3b271c128664e1be75e385559739458",
+      "opening_save_sha256": "83e93d589faa2df3c52c260b90770a41bd99a51a365e595f5fb1fabb0eefa9bb",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -30372,7 +30372,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 142,
       "preview_officers_checked": 398,
@@ -30417,7 +30417,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "c33695adf8bb6539a258b5c464e0787797a6fa9e2ae8112feb94fafbb5bf6797",
+      "opening_save_sha256": "fc9d0b28805e49772764a313a893badd8bfd818db84888f55b35d718698695a0",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -32867,7 +32867,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 142,
       "preview_officers_checked": 387,
@@ -32940,7 +32940,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "3945d1860fc686befdddbfb2584068e30b2c89eaa6d19e4158f83e3224a12ff0",
+      "opening_save_sha256": "26299acba59ffd460940b39d8214a10de457b80fb7919a3ac2d88d6ebbdf461a",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -35360,7 +35360,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 142,
       "preview_officers_checked": 396,
@@ -35545,7 +35545,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "c3e20331b7a0978b949ea30f0190fea036731109f7fbb5c72e14468d701d5d91",
+      "opening_save_sha256": "3124622b1b2f7ff040654ae9f6fb548d861b842cc6c5d30773bdaed52c6cc3b7",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -37972,7 +37972,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 142,
       "preview_officers_checked": 388,
@@ -38031,7 +38031,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "547693432dbb52235bffa15243749123fca588c052c3e46f3faa708baa5e7f2b",
+      "opening_save_sha256": "60878480748cd02e4f92f262b257dba54e5936d248a2bbea30b6af5c202b370e",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -40292,7 +40292,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 142,
       "preview_officers_checked": 369,
@@ -40491,7 +40491,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "2b1fd1e3a4278785d9c1d447a4dd575d3d43482b797e0931771c0ebbad983e2c",
+      "opening_save_sha256": "501b40add787aef8aaeb256c4cd8ea0dbb46ecee2bfa49febf57d1c021da969b",
       "changed_people": [
         {
           "person_id": "san14-candidate-0003",
@@ -42767,7 +42767,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 145,
       "preview_officers_checked": 371,
@@ -42910,7 +42910,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "5a945c610aab989567f62abc69a1e63bce147c273a5c9e5acfd74f3e097eb35c",
+      "opening_save_sha256": "81cdd04c536edb75b9f60ead348297a0ddff606c78ce71c94368c2afa34d63bb",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -45140,7 +45140,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 145,
       "preview_officers_checked": 375,
@@ -45283,7 +45283,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "f9a590fa8f6b76f0f3b466c25afbfc00f29f0eaaea6871ee547447efc3aa94b1",
+      "opening_save_sha256": "0fdaeb4accc3be49bc4376d9bc3ed3a0a7d674ecff964101b441a6333cc30fff",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -47432,7 +47432,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 146,
       "preview_officers_checked": 397,
@@ -47575,7 +47575,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "0513ecd2c478290a2d0a317aa0291b31a8622eef8da27234323ba74333ccc0df",
+      "opening_save_sha256": "43b7494ebd76fef823a9a9e466329d451746b7c3af730eb618f589941c02305d",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -49736,7 +49736,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 149,
       "preview_officers_checked": 359,
@@ -49879,7 +49879,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "0710d1544d21ed925731c2790e2cbedba03f32738cef5f1aa6ee9f2b14aad85c",
+      "opening_save_sha256": "ebaa95379d5613f5c5e69523ccc07c05a9522d5f47edc2890bbac4f68350c4a4",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -51620,7 +51620,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 150,
       "preview_officers_checked": 320,
@@ -51763,7 +51763,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "198b9ee30d03f0082e2442c700da5a178ada55b38396a2dfef14484de05528ba",
+      "opening_save_sha256": "461a708054f0d84be6be4a6649e0c6e7ee611a8187fa92c51f2d47b81e35c2e1",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -53221,7 +53221,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 150,
       "preview_officers_checked": 334,
@@ -53364,7 +53364,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "2dd6234f10febb53d783cc1d9498107360f4c6385845af57d5dfa1a78fc90d87",
+      "opening_save_sha256": "9c4f4836f4c92e63029818e51da632c8f4286e7e127f32c6635a6a59d97f820c",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -54666,7 +54666,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 150,
       "preview_officers_checked": 309,
@@ -54809,7 +54809,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "b1e4e928d482abe1a4933995d4e2e016f9d54b90015a3d2337e27c1f98a86008",
+      "opening_save_sha256": "3be8eece09415d8015f4271fa364f7ed080f702f9c5276599766f1677d499e26",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -55775,7 +55775,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 150,
       "preview_officers_checked": 306,
@@ -55848,7 +55848,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "126023f541fc8a4beedb05dcbc1c6deba61ef08c6d62e56662399722b8821d25",
+      "opening_save_sha256": "24ef170118576991975a596fa2ff16860f8765561bdfa00ba80386995483b4b4",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -56798,7 +56798,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 150,
       "preview_officers_checked": 301,
@@ -56941,7 +56941,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "f6c612ce15e87b728700afd91c66ee85b1b6f1c17508a8bfd2a7a20198d3f243",
+      "opening_save_sha256": "2fb2a3b6e2623cd402825af041d85b48c3d07131fdcb6aa015ac52ac0a715c34",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -57777,7 +57777,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 151,
       "preview_officers_checked": 250,
@@ -57920,7 +57920,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "77299c1e14dd9668bd5d52d202317c0734f6a86627121021ae4d342a01895d6a",
+      "opening_save_sha256": "9f6063fbe57675a14179d154763b2a055df170f110a793475897559505254806",
       "changed_people": [
         {
           "person_id": "san14-candidate-0010",
@@ -58459,7 +58459,7 @@
         "san14_charisma": 1004,
         "missing_charisma_default60": 79
       },
-      "city_capacity": 99,
+      "city_capacity": 100,
       "battle_capacity": 10,
       "preview_cities_checked": 154,
       "preview_officers_checked": 164,
@@ -58602,7 +58602,7 @@
         "state": 2026,
         "draws": 0
       },
-      "opening_save_sha256": "063cf86e8e3ac8381fa7ba501e4ef35a484d1cb300d158248f880258e2db0016",
+      "opening_save_sha256": "9690611af617476e9936ef967ee41c6ed05eb0c0ac7aae309870f996805e886a",
       "changed_people": [
         {
           "person_id": "san14-candidate-0348",

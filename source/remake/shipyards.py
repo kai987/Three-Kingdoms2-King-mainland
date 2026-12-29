@@ -2,8 +2,8 @@
 from collections import defaultdict
 from math import ceil
 
-from . import (battle_command, battle_survey, command_books, industry as ind,
-               naval_battle, public_granary, strategy as st)
+from . import (agriculture, grain_delivery, operations, strategic_granary, battle_command, battle_survey, command_books, industry as ind,
+               naval_battle, public_granary, workforce, strategy as st)
 from .industry import require, natural, change, stock, note
 
 TIERS = dict(scout=1,barge=1,ram=2,fighter=2,tower=3,ocean=3)
@@ -24,7 +24,46 @@ def berthed(council,city):
             f['mission']=='rebase' and f['target']==city]
 
 
+def invalidate(game, state):
+    memo = agriculture.batch_cache(game, state)
+    for key in ('patrols', 'delivery_dates', grain_delivery.FIELD):
+        memo.pop(key, None)
+
+
+def offload(game, state, council, key, n, seats=None):
+    city = state.cities[key]
+    amount = min(n, public_granary.room(game, state, city, seats))
+    if amount:
+        city.grain += amount
+        st.report(state, council, city.owner, key, 'unloaded', amount)
+    return n - amount
+
+
+def recall(state, council, f, game=None, seats=None):
+    """Unspent stores return to the base. A full warehouse leaves a physical quay balance."""
+    if 'cargo' in f:
+        n = f['cargo'] + f['provisions']
+        key = f['base']
+        if game:
+            invalidate(game, state)
+            if n:
+                n = offload(game, state, council, key, n, seats)
+        if n:
+            quay = state.extension[operations.FIELD]['quay']
+            quay[key] = quay.get(key, 0) + n
+            st.report(state, council, f['owner'], key, 'quay', n)
+    reset(f)
+
+
+def lost(state, council, f):
+    amount = f.get('cargo', 0) + f.get('provisions', 0)
+    if amount:
+        st.report(state, council, f['owner'], f['base'], 'lost_cargo', amount)
+
+
 def reset(f):
+    if 'cargo' in f:
+        f.update(cargo=0, provisions=0, paid_turn=0)
     f.update(blocked=False,mission='',route='',target='',enemy='',remaining=0)
 
 
@@ -33,12 +72,17 @@ def reconcile(state,council,p):
     for ref,f in list(ships.items()):
         city = state.cities[f['base']]
         if city.owner!=f['owner']:
+            lost(state, council, f)
             state.soldiers['lost']+=f['crew']
             ind.count(p,'losses',f['hull'],1)
             del ships[ref]
         elif f['captain'] not in city.roster.officer_ids:
             f['captain']=None
-            reset(f)
+            recall(state, council, f)
+        elif operations.stage(state) and f['mission'] and (
+                not operations.fit(state, city, f['captain']) or
+                state.cities[f['target']].owner != f['enemy']):
+            recall(state, council, f)
 
 
 def plans(state,p,key,waters,holds):
@@ -62,9 +106,10 @@ def plans(state,p,key,waters,holds):
     return result
 
 
-def construct(state,p,city,hull,plan):
+def construct(state,p,city,hull,plan,batch=None):
     require(plan and plan['eligible'],'船場等級、工位或港庫不足。')
     r = p['towns'][city.id]
+    workforce.require(state, p, city.id, workforce.workshop(hull)[1], batch)
     ind.pay(state,city,r,plan['price'])
     for g,n in plan['inputs'].items():
         change(r,g,-n)
@@ -72,16 +117,16 @@ def construct(state,p,city,hull,plan):
 
 
 def captain(state,city,ships,key,absent):
-    require(type(key) is int and key in city.roster.officer_ids and key not in absent
-            and state.officers[key].alive and state.officers[key].health and
+    require(operations.fit(state,city,key) and key not in absent and
             all(f['captain']!=key for f in ships.values()),'主將須在城且未兼領其他船隊。')
 
 
-def commission(state,council,p,city,hull,actor,absent):
+def commission(state,council,p,city,hull,actor,absent,batch=None):
     r = p['towns'][city.id]
     ships = council['fleets']
     require(len(berthed(council,city.id))<max(1,r['yard']) and stock(r,hull)>0 and city.reserves>=CREW,
             '需要待編船、空泊位及預備兵 20。')
+    workforce.require_crew(state, p, city.id, CREW, batch)
     captain(state,city,ships,actor,absent)
     command_books.spend(state,city,'strategy')
     city.reserves-=CREW
@@ -124,7 +169,7 @@ def execute(game,state,council,p,city,data):
     if task=='return':
         fields('fleet')
         require(f['mission'])
-        reset(f)
+        recall(state,council,f,game)
         return
     if task=='tactics':
         fields('fleet','order','formation')
@@ -138,14 +183,18 @@ def execute(game,state,council,p,city,data):
         fields('fleet','actor')
         captain(state,city,ships,data['actor'],game._march_ids(state))
         require(city.reserves>=CREW-f['crew'])
+        workforce.require_crew(state, p, key, CREW-f['crew'])
         command_books.spend(state,city,'strategy')
         city.reserves-=CREW-f['crew']
         f.update(captain=data['actor'],crew=CREW)
     elif task=='sail':
-        fields('fleet','route','mission')
+        physical = operations.stage(state) >= 22
+        escort = physical and data.get('mission') == 'escort'
+        fields('fleet','route','mission', *([k for k in ('amount','shipment') if k in data] if escort else []))
         route = routes.get(data['route']) if type(data['route']) is str else None
         dest = st.other(route,key)
         mission = data['mission']
+        require(p['stage'] < 8 or f['crew'] == CREW, '請先任命主將並補足水手。')
         require(dest and mission in (*st.MISSIONS,'rebase') and not f['sealed']
                 and st.HULLS[hull][4] in ('both',route['mode']) and f['captain'] is not None and
                 f['captain'] not in game._march_ids(state))
@@ -154,8 +203,28 @@ def execute(game,state,council,p,city,data):
             require(len(berthed(council,dest))<max(1,p['towns'][dest]['yard']))
         require(mission=='patrol' or mission in ('escort','rebase') and enemy==city.owner or
                 mission=='blockade' and st.hostile(state,city.owner,enemy))
+        turns = max(1,ceil(route['days']/10))
+        if physical:
+            require(operations.fit(state, city, f['captain']), '主將無法出勤。')
+            invalidate(game, state)
+        if escort:
+            ledger = grain_delivery.snapshot(game, state, p)
+            provisions = turns * st.HULLS[hull][3]
+            if 'shipment' in data:
+                quote = data['shipment']
+                require('amount' in data and isinstance(quote,dict) and natural(quote.get('provisions'))
+                        and quote==dict(target=dest,provisions=provisions), '航程或船糧已變，請重新確認。')
+            maximum = min(st.HULLS[hull][2], ledger(city)['free'] - provisions,
+                          ledger(state.cities[dest])['room'])
+            amount = data.get('amount', maximum)
+            require(natural(amount, 1, maximum), '裝糧不足、超載或目的地倉位不足。')
         command_books.spend(state,city,'strategy')
-        f.update(mission=mission,route=route['id'],target=dest,enemy=enemy,remaining=max(1,ceil(route['days']/10)))
+        if escort:
+            city.grain -= amount + provisions
+            f.update(cargo=amount, provisions=provisions)
+            st.report(state, council, city.owner, key, 'loaded', amount)
+            invalidate(game, state)
+        f.update(mission=mission,route=route['id'],target=dest,enemy=enemy,remaining=turns)
     else:
         fields('fleet')
         if task=='seal':
@@ -198,6 +267,8 @@ def defend(game,state,council):
                 or not command_books.can_spend(state,city.owner)):
             continue
         guard=max((f for f in stationed[city.id] if not f['mission'] and f['captain'] not in busy
+                   and (not operations.stage(state) or (f['crew']==CREW and operations.fit(state,city,f['captain'])
+                        and strategic_granary.available(state,city)>=st.HULLS[f['hull']][3]))
                    and f['owner']==city.owner and st.HULLS[f['hull']][4] in ('both',route['mode'])),
                   key=lambda f:st.fleet_strength(state,f),default=None)
         if guard:
@@ -235,10 +306,48 @@ def engagement(state,council,route,attackers,guards,support,absent):
         st.report(state,council,target.owner,target.id,'blockade',loss)
 
 
+def deliver(state, game, council, f, seats):
+    target = state.cities[f['target']]
+    amount = min(f['cargo'], public_granary.room(game, state, target, seats))
+    if amount:
+        f['cargo'] -= amount
+        target.grain += amount
+        st.report(state, council, f['owner'], f['base'], 'sent', amount)
+    if f['cargo']:
+        st.report(state, council, f['owner'], target.id, 'waiting', f['cargo'])
+    else:
+        reset(f)
+
+
 def navy(game,state,council,routes):
+    rules = state.extension.get(operations.FIELD)
+    if rules and rules['navy_turn'] >= state.turn:
+        return
+    reconcile(state,council,council[ind.FIELD])
+    seats = None
+    if rules:
+        if rules['quay'] or any(f['mission']=='escort' for f in council['fleets'].values()):
+            seats = public_granary.headquarters(game,state)
+        rules['navy_turn'] = state.turn
+        invalidate(game, state)
+        for key, n in list(rules['quay'].items()):
+            previous = council[ind.FIELD]['towns'][key]['owner']
+            if state.cities[key].owner != previous:
+                st.report(state, council, previous, key, 'lost_cargo', n)
+                del rules['quay'][key]
+                continue
+            left = offload(game, state, council, key, n, seats)
+            if left:
+                rules['quay'][key] = left
+            else:
+                del rules['quay'][key]
+    with strategic_granary.quote_commitments(state):
+        _advance(game,state,council,routes,rules,seats)
+
+
+def _advance(game,state,council,routes,rules,seats):
     p=council[ind.FIELD]
     ships=council['fleets']
-    reconcile(state,council,p)
     routes=st.lanes(game,state,routes)
     absent=game._march_ids(state)
     support={(r['owner'],r['target']) for r in state.extension['travel']['marches']
@@ -247,6 +356,8 @@ def navy(game,state,council,routes):
     for ref,f in sorted(ships.items()):
         city=state.cities[f['base']]
         f['blocked']=False
+        if rules:
+            f['paid_turn'] = 0
         if f['sealed'] and state.day==21:
             if city.gold:
                 city.gold-=1
@@ -255,16 +366,26 @@ def navy(game,state,council,routes):
         if not f['mission']:
             continue
         r=routes.get(f['route'])
-        if (not r or f['captain'] in absent or f['enemy']!=state.cities[f['target']].owner or
+        if (not r or rules and (st.other(r,city.id)!=f['target'] or f['crew']!=CREW)
+                or f['captain'] in absent or f['enemy']!=state.cities[f['target']].owner or
                 f['mission']=='blockade' and not st.hostile(state,city.owner,f['enemy'])):
-            reset(f)
+            recall(state,council,f,game,seats)
             st.report(state,council,city.owner,city.id,'returned')
             continue
         cost=st.HULLS[f['hull']][3]
-        if city.grain<cost:
-            st.report(state,council,city.owner,city.id,'unpaid')
-            continue
-        city.grain-=cost
+        if rules and f['mission']=='escort':
+            if not f['remaining']:
+                # Already berthed. Retry unloading without moving or fighting twice.
+                deliver(state, game, council, f, seats)
+                continue
+            f['provisions'] -= cost
+        else:
+            if (strategic_granary.available(state,city) if rules else city.grain)<cost:
+                st.report(state,council,city.owner,city.id,'unpaid')
+                continue
+            city.grain-=cost
+            if rules and f['mission']=='patrol':
+                f['paid_turn'] = state.turn
         f['remaining']=max(0,f['remaining']-1)
         if not f['remaining']:
             ready[f['route']].append((ref,f))
@@ -278,6 +399,7 @@ def navy(game,state,council,routes):
             city=state.cities[f['base']]
             target=state.cities[f['target']]
             if f['hp']<=0:
+                lost(state,council,f)
                 state.soldiers['lost']+=f['crew']
                 ind.count(p,'losses',f['hull'],1)
                 st.report(state,council,f['owner'],city.id,'sunk')
@@ -287,6 +409,8 @@ def navy(game,state,council,routes):
                 f.update(base=target.id,captain=None,crew=0)
                 reset(f)
                 note(state,p,city.owner,target.id,'rebase',f['hull'],1)
+            elif rules and f['mission']=='escort':
+                deliver(state, game, council, f, seats)
             elif f['mission']=='escort':
                 n=min(st.HULLS[f['hull']][2],city.grain//4,public_granary.room(game,state,target))
                 city.grain-=n
@@ -303,15 +427,24 @@ def validate(state,council,p,valid):
     modern=battle_survey.enabled(state)
     for ref,f in council['fleets'].items():
         valid(type(ref) is str and isinstance(f,dict) and
-              set(f)-(naval_battle.FIELDS if modern else set())==
+              set(f)-(naval_battle.FIELDS if modern else set())
+              -({'cargo','provisions','paid_turn'} if operations.stage(state) else set())==
               {'base','crew','sealed','owner','captain','hull','hp','blocked','mission','route','target','enemy','remaining'})
         k=f['base']
         valid(k in state.cities and f['owner']==state.cities[k].owner and f['hull'] in TIERS
               and natural(f['hp'],1,100) and type(f['sealed']) is bool and type(f['blocked']) is bool
               and natural(f['remaining'],0,500) and natural(f['crew'],0,CREW) and f['crew'] in (0,CREW))
+        if operations.stage(state):
+            escort = f['mission']=='escort'
+            valid(natural(f.get('cargo'), int(escort), st.HULLS[f['hull']][2] if escort else 0)
+                  and natural(f.get('provisions')) and f['provisions']==(
+                      f['remaining']*st.HULLS[f['hull']][3] if escort else 0)
+                  and natural(f.get('paid_turn'), 0, state.turn if f['mission']=='patrol' else 0)
+                  and (not f['mission'] or f['crew']==CREW)
+                  and (not escort or f['enemy']==f['owner']))
         counts[k]+=1
         if f['captain'] is not None:
-            valid(type(f['captain']) is int and f['captain'] in state.cities[k].roster.officer_ids
+            valid(operations.command_id(state,f['captain']) and f['captain'] in state.cities[k].roster.officer_ids
                   and f['captain'] not in captains)
             captains.add(f['captain'])
         if modern:

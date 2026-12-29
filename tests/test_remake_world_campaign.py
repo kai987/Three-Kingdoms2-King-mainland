@@ -427,11 +427,13 @@ class FrontierIdentities(TestCase):
         s.command('new',dict(faction='realm_saro',full_world=True,seed=228),0)
         self.assertEqual(set(local_staff.NAMES),{local_staff.locale(k) for k in world_campaign.SITES}|{'wuhuan','goguryeo','xiongnu','sasan'})
         state=s.game.state
+        # v1 replays keep all five exact slots, including the old shared pools.
+        state.extension['civil_staff']['schema'] = civil_staff.SCHEMA
         names=set()
         files=ROOT/'game/assets/frontier'
         for key in (*world_campaign.SITES,'liucheng','guonei'):
-            culture=local_staff.locale(key)
-            pool=local_staff.NAMES[culture]
+            culture=local_staff.locale(key, original=True)
+            pool=local_staff.LEGACY_NAMES[culture]
             seen=set()
             for number in range(1,100):
                 record=civil_staff._recruit_record(s.game,state,number,origin=key)
@@ -442,16 +444,109 @@ class FrontierIdentities(TestCase):
                 self.assertTrue((files/(record['portrait']+'.webp')).is_file())
             self.assertEqual(seen,{1,2,3,4,5})
         self.assertEqual(len(names),280)
+        old_keys = {f'local-{c}-{i}' for c in local_staff.LEGACY_NAMES for i in range(1,6)}
         original = {sha256(p.read_bytes()).digest() for p in files.glob('*.webp')
-                    if not p.name.startswith('kin-')}
+                    if p.stem in old_keys or not p.name.startswith(('local-', 'kin-'))}
         families = {sha256(p.read_bytes()).digest() for p in files.glob('kin-*.webp')}
-        self.assertEqual(len(original),447)
+        # The old Zhouhu and Dongye second slots now have distinct commissioned portraits.
+        self.assertNotEqual((files/'local-zhouhu-2.webp').read_bytes(),
+                            (files/'local-dongye-2.webp').read_bytes())
+        # Art37 replaced both Zhouhu commanders. Only four legacy clerk aliases remain.
+        for slot,source in ((1,'mokji'),(3,'gaya'),(4,'okjeo'),(5,'baekje')):
+            self.assertEqual((files/f'local-zhouhu-{slot}.webp').read_bytes(),
+                             (files/f'local-{source}-{slot}.webp').read_bytes())
+        for title,source in (('chief','gaya-1'),('guard','saro-2')):
+            self.assertNotEqual((files/f'world-zhouhu-{title}.webp').read_bytes(),
+                                (files/f'local-{source}.webp').read_bytes())
+        self.assertEqual(len(original),450)
         self.assertEqual(len(families),360)
         self.assertTrue(original.isdisjoint(families))
         for key in [*world_campaign.V11_SITES,*world_campaign.silk_courts.COURTS]:
             for title in ('chief','guard'):
                 folder=files.parent/'officers' if key in world_campaign.india.SITES or key in world_campaign.silk_courts.COURTS else files
                 self.assertTrue((folder/f'world-{key}-{title}.webp').is_file())
+
+    def test_regional_face_distribution_and_unique_files(self):
+        from collections import Counter
+        from hashlib import sha256
+        from remake import civil_staff, local_staff, family_portraits as art
+        import json
+        folder = ROOT/'docs/verification/turn25'
+        roster = json.loads((folder/'officers.json').read_text())
+        poses = Counter(v[0] for v in roster.values())
+        poses[4] += poses.pop(1)
+        paintings = json.loads((folder.parent/'art31/selected.json').read_text())
+        hashes = set()
+        seen = set()
+        self.assertEqual(len(local_staff.NAMES),61)
+        self.assertEqual(len(paintings),1220)
+        for key in ('paithan','vijayapuri','ujjain','zhouhu'):
+            self.assertEqual(local_staff.locale(key),key)
+        for sex, gender in enumerate(('male','female')):
+            counts = Counter()
+            for group,names in local_staff.NAMES.items():
+                self.assertEqual(len(set(names)),20)
+                roll = 0
+                for slot,(key,w) in zip(local_staff.SLOTS[gender],civil_staff.WEIGHTS[group][sex],strict=True):
+                    face = f'local-{group}-{key}'
+                    self.assertGreater(w,0)
+                    self.assertIn(face,civil_staff.PORTRAITS)
+                    for r in (roll,roll+w-1):
+                        self.assertEqual(local_staff.choose(group,gender,r), (names[slot-1],face))
+                    roll += w
+                    path = ROOT/'game/assets/frontier/bust'/(face+'.webp')
+                    sha = sha256(path.read_bytes()).hexdigest()
+                    info = paintings[face]
+                    self.assertEqual(sha,info[4])
+                    self.assertNotIn(sha,hashes)
+                    hashes.add(sha)
+                    seen.add(face)
+                    self.assertEqual(w,info[5])
+                    self.assertLessEqual(abs(info[2]),25)
+                    x, y = info[2:4]
+                    self.assertEqual(info[1], 4 + (x >= 10) - (x <= -10) - 3*(y >= 10))
+                    if abs(x) < 10:
+                        self.assertLess(y, 5, face)
+                    self.assertTrue(-10 < info[3] <= 16)
+                    counts[info[1]] += w
+                self.assertEqual(roll,10000)
+                home = {art.region('',group):1024}
+                parents = {local_staff.choose(group,g,0)[1] for g in local_staff.SLOTS}
+                kids = [art.descendant(home,gender,222,parents,i,culture=group) for i in range(4)]
+                self.assertEqual(len(set(kids)),4)
+                self.assertTrue(parents.isdisjoint(kids))
+                self.assertTrue(all(k.startswith(f'local-{group}-') for k in kids))
+            for z in range(6):
+                self.assertLess(abs(counts[z]/sum(counts.values()) - poses[z]/len(roster)),.01)
+        self.assertEqual(seen,set(paintings))
+
+    def test_regional_clerks_keep_previous_gender_and_profile(self):
+        from remake import civil_staff as staff, households, local_staff
+        s=self.session()
+        s.command('new',dict(faction='realm_saro',full_world=True,seed=228,households=True),0)
+        state=s.game.state
+        ledger=state.extension['civil_staff']
+        before=dict(ledger['rng'])
+        self.assertEqual(ledger['schema'],staff.REGIONAL_SCHEMA)
+        for city in world_campaign.SITES:
+            for recruit in (staff._recruit_record,households.recruit):
+                for number in range(1,16):
+                    args=(s.game,state,number,city) + ((70,) if recruit==households.recruit else ())
+                    ledger['schema']=staff.SCHEMA
+                    old=recruit(*args)
+                    ledger['schema']=staff.PREVIOUS_SCHEMA
+                    prior=recruit(*args)
+                    self.assertLessEqual(int(prior['portrait'].split('-')[-1]),17)
+                    ledger['schema']=staff.REGIONAL_SCHEMA
+                    new=recruit(*args)
+                    self.assertEqual(new,recruit(*args))
+                    for attr in ('id','profile','gender','origin','specialty'):
+                        self.assertEqual(old[attr],new[attr])
+                    self.assertTrue(new['portrait'].startswith('local-'+staff._culture(s.game,city)+'-'))
+        self.assertEqual(ledger['rng'],before)
+        saved=s.export_save(compact=True)
+        s.load_save(saved,s.revision)
+        self.assertEqual(s.export_save(compact=True),saved)
 
     def test_offer_hire_and_restore_identity(self):
         from remake import civil_staff
@@ -466,12 +561,19 @@ class FrontierIdentities(TestCase):
             person=row['candidate'].copy()
             # The 14 rim and five oasis offers advance the sequence. An older ID
             # must still resolve to exactly the previous saved portrait.
+            state.extension['civil_staff']['schema']=civil_staff.SCHEMA
             old=civil_staff._recruit_record(s.game,state,int(person['id'].split('-')[1])-19,'saro')
             self.assertEqual((old['portrait'],old['name']),('local-saro-2','昔達'))
             previous=civil_staff._recruit_record(s.game,state,int(person['id'].split('-')[1])-5,'saro')
             self.assertEqual((previous['portrait'],previous['name']),('local-saro-1','朴阿干'))
-            self.assertEqual((person['portrait'],person['name']),('local-saro-2','昔達'))
-            row['candidate']['portrait']='local-saro-3'
+            current=civil_staff._recruit_record(s.game,state,int(person['id'].split('-')[1]),'saro')
+            self.assertEqual((current['portrait'],current['name']),('local-saro-2','昔達'))
+            state.extension['civil_staff']['schema']=civil_staff.REGIONAL_SCHEMA
+            # The candidate pipeline separately assigns command aptitude after the identity draw.
+            number=int(person['id'].split('-')[1])
+            self.assertEqual(person['profile'],dict(current['profile'],leadership=civil_staff._leadership(state,number)))
+            self.assertEqual(person['gender'],current['gender'])
+            row['candidate']['portrait']='local-saro-4'
             with self.assertRaisesRegex(ValueError,'identity'):
                 civil_staff.validate(s.game,state)
             row['candidate']['portrait']=person['portrait']
@@ -519,13 +621,14 @@ class SouthernCourt(TestCase):
         self.assertIsNone(local_staff.locale('shangjun'))
         self.assertEqual(s.game.catalog.data['steppe_camp'],'shangjun')
         portraits=set()
-        for n in range(1,51):
+        for n in range(1,501):
             person=civil_staff._recruit_record(s.game,t,n,'shangjun')
             self.assertEqual(person['profile'],civil_staff._immutable_record(s.game,t,n)['profile'])
             self.assertIn(person['name'],local_staff.NAMES['xiongnu'])
-            self.assertTrue((ROOT/'game/assets/frontier'/(person['portrait']+'.webp')).exists())
+            self.assertTrue((ROOT/'game/assets/frontier/bust'/(person['portrait']+'.webp')).exists())
             portraits.add(person['portrait'])
-        self.assertEqual(portraits,{'local-xiongnu-'+str(i) for i in range(1,6)})
+        self.assertEqual(portraits,{'local-xiongnu-'+str(i) for group in civil_staff.WEIGHTS['xiongnu'] for i,_ in group})
+        self.assertEqual(len(portraits),20)
         t.cities['shangjun'].owner='wei'
         self.assertEqual(civil_staff._recruit_record(s.game,t,n,'shangjun'),person)
 

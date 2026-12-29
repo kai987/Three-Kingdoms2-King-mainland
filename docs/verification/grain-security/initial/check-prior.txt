@@ -1,0 +1,1 @@
+tools/grain-security/check.sh: line 9: vents: command not found

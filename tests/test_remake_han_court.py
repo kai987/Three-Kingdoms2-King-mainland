@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
-from remake import han_court as court, history_arc, logistics, succession, succession_depositions
+from remake import dated_events, han_court as court, history_arc, logistics, succession, succession_depositions
 from remake.campaign import Campaign, Catalog
 from remake.session import CampaignSession
 
@@ -27,7 +27,11 @@ class HanCourt(unittest.TestCase):
             game = session.game
             catalog = game.catalog
             self.assertNotEqual(catalog.sha256, legacy.sha256)
-            self.assertEqual(catalog.data['initial_owners'], legacy.data['initial_owners'])
+            expected = dict(legacy.data['initial_owners'])
+            if path == EARLY[0]:
+                expected.update(dict.fromkeys(('henei','hedong','hongnong','fengyi','fufeng'), 'han'))
+                expected.update(anping='yellow_turban', qinghe='yellow_turban')
+            self.assertEqual(catalog.data['initial_owners'], expected)
             self.assertEqual(legacy.data['faction_rulers']['han'], catalog.ids[court.HE_JIN])
             stocks, troops = catalog.opening_garrisons
             old_stocks, old_troops = legacy.opening_garrisons
@@ -35,6 +39,9 @@ class HanCourt(unittest.TestCase):
             self.assertEqual(troops, {**old_troops, court.LING: 0})
             row = next(f for f in session._scenario_previews()[0]['factions'] if f['id'] == 'han')
             self.assertEqual((row['captain'], row['ruler_person_id']), ('刘宏', court.LING))
+            self.assertEqual(row['name'], '漢')
+            self.assertEqual(game.faction_name(game.state, 'han'), '漢')
+            self.assertEqual(legacy.factions['han']['name'], '何进')
             home = game.state.cities['henan']
             self.assertIn(catalog.ids[court.HE_JIN], home.roster.officer_ids)
             self.assertNotIn(catalog.ids[court.LING], logistics._eligible(game, game.state, home))
@@ -43,6 +50,26 @@ class HanCourt(unittest.TestCase):
             self.assertNotIn(catalog.ids[court.SHAO], game.state.officers)
         late = EARLY[0].with_name('190-01.json')
         self.assertEqual(Catalog(late).sha256, Catalog(late, playable=True).sha256)
+
+    def test_184_civil_jurisdiction_and_foreign_successors(self):
+        game = launch(EARLY[0]).game
+        state = game.state
+        history = game.catalog.data['city_history']
+        self.assertEqual(history['shujun']['neutral_label'], '益州漢官')
+        self.assertEqual(history['yan']['authority_184']['kind'], 'official')
+        self.assertEqual(history['fanyang']['authority_184']['kind'], 'volunteer')
+        self.assertEqual(history['yizhou']['authority_184']['kind'], 'tribe')
+        self.assertNotIn('authority_184', history.get('luzon', {}))
+        for side in ('goguryeo', 'wuhuan'):
+            original = game.catalog.factions[side]
+            roster = state.cities[original['city']].roster.officer_ids
+            leaders = state.extension['leaders']
+            successor = next(i for i in roster if i != leaders[side])
+            leaders[side] = successor
+            row = next(f for f in dated_events.visible_factions(game.catalog, state) if f['id'] == side)
+            self.assertEqual(row['captain'], game.catalog.by_id[successor]['name'])
+            self.assertEqual(row['name'], original['name'])
+            self.assertEqual(row['display_name'], original['name'])
 
     def test_previous_opening_restores_without_changing_the_next_new_game(self):
         session = launch(EARLY[0])
@@ -94,6 +121,9 @@ class HanCourt(unittest.TestCase):
                         succession_depositions.process(game, state)
                         self.assertEqual(leader['han'], ids[expected])
                         self.assertEqual(state.officers[leader['han']].loyalty, 100)
+                        row = next(r for r in dated_events.visible_factions(game.catalog, state) if r['id'] == 'han')
+                        self.assertEqual((row['name'], row['display_name'], row['captain'], row['ruler_person_id']),
+                                         ('漢', '漢', game.catalog.by_id[ids[expected]]['name'], expected))
                         self.assertEqual(create.call_count, calls)
                         self.assertEqual(home.roster.officer_ids.count(leader['han']), 1)
                     if month == 8:
@@ -137,6 +167,7 @@ class HanCourt(unittest.TestCase):
         self.assertNotIn(ids[court.XIAN], state.officers)
         state.extension['pending_succession'].clear()
         leader['han'] = ids[court.HE_JIN]
+        self.assertEqual(game.faction_name(state, 'han'), '漢')
         court.process(game, state)
         self.assertNotIn(ids[court.XIAN], state.officers)
 

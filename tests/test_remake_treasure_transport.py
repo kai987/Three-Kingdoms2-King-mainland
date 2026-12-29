@@ -14,6 +14,25 @@ from test_remake_logistics import transport_catalog
 
 
 class TreasureTransportTests(unittest.TestCase):
+    def test_segmented_army_preview_keeps_one_separate_convoy_batch(self):
+        import json
+        from remake.session import CampaignSession
+
+        session = CampaignSession([ROOT/'game/data/campaigns/217-07.json'], record_journal=False)
+        rules = json.loads((ROOT/'docs/verification/map-567/rules.json').read_text())
+        with patch.object(Campaign, '_python_travel_view', autospec=True,
+                          side_effect=Campaign._python_travel_view) as quote:
+            view = session.command('new', dict(rules, faction='shu', seed=2026, terrain_march=True), 0)
+        self.assertEqual([c.kwargs.get('army', True) for c in quote.call_args_list], [True, False])
+        offers = view['catalog']['logistics']['cities']['shujun']['treasure_transport']['targets']
+        offer = next(row for row in offers if row['target'] == 'bajun')
+        self.assertEqual((offer['days'], offer['cost_grain']), (18, 4772))
+        session.command('dispatch_transport', dict(source='shujun', target='bajun', officers=offer['officers'],
+            cargo=dict(gold=0, grain=0, reserves=0, treasure=6), route_mode=offer['route_mode']), session.revision)
+        trip = session.game.state.extension['logistics']['convoys'][0]['journeys'][0]
+        self.assertEqual((trip['quote']['days'], trip['supply']['loaded']), (offer['days'], offer['cost_grain']))
+
+
     def game(self, *, sea=False):
         game = Campaign(transport_catalog(sea=sea))
         game.command('new', dict(faction='shu', seed=2026), 0)

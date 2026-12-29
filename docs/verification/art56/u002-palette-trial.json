@@ -1,0 +1,108 @@
+{
+ "sha": "c3eb3214b8374976ace0be9ee0490abdbf5dbcd08f54492481f3fabde36fe718",
+ "width": 1448,
+ "height": 1086,
+ "cells": {
+  "u002-01": {
+   "id": "local-khwarazm-20",
+   "left": 44,
+   "start": 24,
+   "first": 61,
+   "top": 41,
+   "sha": "c98203bba976b3e6659a3e64e11dc052d6255c226185f9a3ad6dad6b027e52f9"
+  },
+  "u002-02": {
+   "id": "local-tamralipti-22",
+   "left": 406,
+   "start": 24,
+   "first": 61,
+   "top": 41,
+   "sha": "602ec53b33f8843211a472e7b92a0f09bdb1b405d66a84bf27bb1b33d30799cb"
+  },
+  "u002-03": {
+   "id": "local-wusun-17",
+   "left": 768,
+   "ochre": true,
+   "start": 24,
+   "first": 60,
+   "top": 40,
+   "sha": "82f10e246e0f2332309e47284e923e6fd86b575fe61dff5a7196af19d8280f01"
+  },
+  "u002-04": {
+   "id": "local-iki-20",
+   "left": 1130,
+   "ochre": true,
+   "start": 24,
+   "first": 62,
+   "top": 42,
+   "sha": "c492a90344ca132d821f387a6fbc1930ab195555b43f08e23919074dab76e9d1"
+  },
+  "u002-05": {
+   "id": "local-wucha-11",
+   "left": 44,
+   "ochre": true,
+   "start": 386,
+   "first": 425,
+   "top": 405,
+   "sha": "dfe818c32e8bc5fa5c23b5198edb72486e4147d45911536edee4c9edfb32316e"
+  },
+  "u002-06": {
+   "id": "local-wusun-19",
+   "left": 406,
+   "start": 386,
+   "first": 417,
+   "top": 397,
+   "sha": "5f80d439b15babc6663c2963872bae6164b8f8ec068ffbcc022d7107f41b443d"
+  },
+  "u002-07": {
+   "id": "local-mokji-15",
+   "left": 768,
+   "ochre": true,
+   "start": 386,
+   "first": 414,
+   "top": 394,
+   "sha": "c950f1648174ca7b59b69429ed4059f355c23885186132dc62c7d3565703b7ea"
+  },
+  "u002-08": {
+   "id": "local-selenga-4",
+   "left": 1130,
+   "start": 386,
+   "first": 422,
+   "top": 402,
+   "sha": "b3dbf6fb6c7caaa4cf375ecff16bed22eeac9b2b77fd857ec75d72f33590d756"
+  },
+  "u002-09": {
+   "id": "local-sidiao-6",
+   "left": 44,
+   "start": 748,
+   "first": 784,
+   "top": 764,
+   "sha": "a978ba8ee172726b60b7960fdffc7209e4c0c4e61ca93da11e9f2cf74867abb0"
+  },
+  "u002-10": {
+   "id": "local-wuhuan-21",
+   "left": 406,
+   "start": 748,
+   "first": 784,
+   "top": 764,
+   "sha": "4ea8cf72581ee15aefb1b5daa1b60d570ba9cab55b488ceec640775546b8aa9d"
+  },
+  "u002-11": {
+   "id": "local-buyeo-25",
+   "left": 768,
+   "start": 748,
+   "first": 778,
+   "top": 758,
+   "sha": "44934fd7af20f8ec23c34f1296e140a786f2e9d9ae431803432a1ab76c7f065f"
+  },
+  "u002-12": {
+   "id": "local-goguryeo-25",
+   "left": 1130,
+   "ochre": true,
+   "start": 748,
+   "first": 785,
+   "top": 765,
+   "sha": "0465b32f33eb574e193a8c4474675db05be01fd028048a08d88798dbbd1bfd33"
+  }
+ }
+}

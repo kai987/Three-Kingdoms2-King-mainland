@@ -1,0 +1,21 @@
+{
+  "base":"bb9d365ae62c74bdb584114e9930fd89b608ae6e",
+  "rules":"docs/verification/map-567/rules.json",
+  "trial":"docs/verification/city-revenue/plan.json",
+  "reference":"docs/verification/city-revenue/trial.json",
+  "scope":"All owned cities at full-world opening. Read only. One notional 30-day assessment with fixed opening inputs. No campaign ticks.",
+  "dates":["184-02","208-10","234-02","235-01","263-05"],
+  "sample":["234-02","shujun"],
+  "levies":[0,75,100,125],
+  "serviceCaps":[0,2,5,8],
+  "orders":[0,200,600,1200],
+  "hidden":[0,10,20],
+  "clothOffered":[0,1,2],
+  "grainPerWorkedKm2":1,
+  "hireTeam":50,
+  "hireGoldPerTeamPerTurn":1,
+  "shifts":3,
+  "checks":{"unmatched":0,"readsMutatingSave":0,"duplicateCredits":0,"stockErrors":0,"uncoveredJobsCounted":0,"controlGoldDelta":0,"browserDisagreement":0},
+  "review":{"goldPct":5,"grainPct":5,"factionPct":15,"extraDeficitCities":0},
+  "stop":"Record all frozen static cases. If a check fails stop for diagnosis. Review flags preclude runtime integration. No release or simulation of long-term outcomes."
+}

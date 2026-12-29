@@ -1,0 +1,2 @@
+1340 960 OK [ 115, 205, 219, 222, 224 ] 7 fiscal checks, all date switches
+393 852 OK [ 115, 205, 219, 222, 224 ] 7 fiscal checks, all date switches

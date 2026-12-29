@@ -1,0 +1,17 @@
+{
+  "base":"77c36f05f05b16ffc1c7d6f53d0b157a93e6f03f",
+  "scenarios":"docs/verification/tax-long/scenarios.txt",
+  "rules":"docs/verification/map-567/rules.json",
+  "options":"docs/verification/tax-long/plan.json",
+  "override":{"taxation":5,"fiscal_balance":4,"grain_delivery":2,"households":true,"faction":"observer","full_world":true},
+  "seeds":[18402,20810],
+  "stages":[21,22,23,24],
+  "turns":180,
+  "months":360,
+  "longArms":["passive","active"],
+  "experimentalUnit":"Pair identical opening, seed and elapsed time. Run the real observer with family AI for all four cumulative arms, compare adjacent stages. In addition, hold ownership fixed for 30 years with independent household and salary settlement in stage 24. Passive disables AI marriage only. Preserve stops and incomplete pairs.",
+  "technical":{"failed":0,"unpaired":0,"negative":0,"duplicate":0,"badSave":0,"overCapacity":0,"minorInOffice":0},
+  "economic":{"worldPct":5,"realmPct":15,"oneSided":0,"shortagePoints":2,"arrearsPoints":2,"smallLossPoints":2},
+  "family":{"saturationPct":90,"waitingAdults":0,"extraUnpaidPoints":2,"extraPayrollIncomePoints":10},
+  "rule":"Retain all runs even when an economic threshold fails. Stop individual errors and natural game endings. No default change, merge or deployment."
+}

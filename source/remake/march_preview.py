@@ -104,6 +104,9 @@ def _disaster_status(catalog, state, game, quotes):
             row['alternative'] = None
             if route:
                 original = evaluate_leg(catalog.data, leg, a, b, state.month)
+                if state.extension.get('terrain_march'):
+                    from . import terrain_march
+                    original = terrain_march.price(catalog.data,leg,original,state.month,terrain_march.STANDARD)
                 direct_days, days = original['days'], route['days']
                 if winter_weather.stage(state) >= 2:
                     direct_days = winter_travel.leg_time(game, state, original)
@@ -517,14 +520,18 @@ def preview_logistics(game,state,source,target,ids,mode,purpose,cargo,reserves,r
     else:
         engine = game
 
+    stores = cargo if purpose=='attack' else None
+    if purpose=='attack':
+        cargo = 0
+
     def find(which):
-        return engine._travel_path(state,source,target,owner,which,adjacent=purpose=='attack',
-                                   officers=ids,cargo=cargo,reserves=reserves)
+        return engine._travel_path(state,source,target,owner,which,adjacent=purpose=='attack',stores=stores,
+                                   officers=ids,cargo=cargo,reserves=reserves,army=purpose!='convoy')
 
     fastest = find('fastest')
     minimum = find(MINIMUM_GRAIN)
     primary = fastest if mode=='fastest' else minimum if mode==MINIMUM_GRAIN else find(mode)
-    back = engine._travel_path(state,target,source,owner,'fastest')
+    back = engine._travel_path(state,target,source,owner,'fastest',officers=ids if purpose!='convoy' else (),army=purpose!='convoy')
     expected_return = _return_grain(game, state, ids, back, owner, purpose)
     node_meals = (node_refill.Protection(game, state) if purpose != 'convoy' and node_refill.supported(state)
                   and any(q and len(q['routes']) > 1 for q in (primary, fastest, minimum)) else None)

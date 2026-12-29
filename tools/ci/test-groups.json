@@ -337,6 +337,13 @@
         "economy"
       ]
     },
+    "tests/test_remake_clerk_pool.py": {
+      "tier": "related",
+      "groups": [
+        "people",
+        "economy"
+      ]
+    },
     "tests/test_remake_cloud_config.py": {
       "tier": "related",
       "groups": [
@@ -658,11 +665,33 @@
         "map"
       ]
     },
+    "tests/test_remake_grain_delivery.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_grain_economy.py": {
       "tier": "related",
       "groups": [
         "economy",
         "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_flow.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
         "save"
       ]
     },
@@ -687,6 +716,17 @@
       "groups": [
         "economy",
         "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_security.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
         "save"
       ]
     },
@@ -1049,6 +1089,17 @@
         "people"
       ]
     },
+    "tests/test_remake_operations.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_original_stats.py": {
       "tier": "full",
       "groups": [
@@ -1259,12 +1310,140 @@
         "save"
       ]
     },
+    "tests/test_remake_city_revenue.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_tax_stages.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_fiscal.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_reserves.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_tax_service.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_food.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_mining.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
     "tests/test_remake_production_trade.py": {
       "tier": "related",
       "groups": [
         "map",
         "economy",
         "logistics",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_family_ages.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_family_ai.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_family_changes.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_officer_bonds.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "battle",
+        "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_payroll_defense.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
         "people",
         "scenarios",
         "save"
@@ -1580,6 +1759,15 @@
         "save"
       ]
     },
+    "tests/test_remake_winter_supply.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
     "tests/test_remake_winter_transport.py": {
       "tier": "related",
       "groups": [
@@ -1803,6 +1991,17 @@
       "tier": "related",
       "groups": [
         "map"
+      ]
+    },
+    "tests/test_remake_terrain_fields.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "people",
+        "scenarios",
+        "save"
       ]
     },
     "tests/test_remake_training.py": {

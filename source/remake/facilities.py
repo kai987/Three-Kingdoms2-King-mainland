@@ -21,6 +21,9 @@ AI_DEVELOPMENT_VERSION = 2
 LIMIT = 100000000
 TOWN_UPGRADE_COSTS = {1: (500, 2_000), 2: (1_000, 4_000)}
 # Keep the old development fee field for compatibility with existing catalogues.
+# The v1 catalog stores the historical field. Resolve it to the live
+# limit on reads, as with the separate scholarship rules below.
+PREPAREDNESS_CAP = 100
 RULES = dict(town_cap=3, preparedness_cap=99, damage_cap=50,
     initial_preparedness=40, development_per_level_gold=100, medical_gold=50,
     medical_heal_min=35, medical_heal_max=45, study_cap=89,
@@ -59,6 +62,8 @@ def _pool(state):
 
 def _rule(game, key):
     value = game.catalog.data.get('facility_rules', {}).get(key, RULES[key])
+    if key == 'preparedness_cap':
+        return PREPAREDNESS_CAP
     return grain_units.amount(value) if key == 'trade_batch_grain' else value
 
 
@@ -67,17 +72,19 @@ def _validate_rules(game):
     if not isinstance(override,dict) or set(override)-set(RULES):
         raise ValueError('Facilities rule fields')
     rules=dict(RULES,**override)
+    if rules['preparedness_cap']==99:
+        rules['preparedness_cap']=PREPAREDNESS_CAP
     if type(rules['disasters_enabled']) is not bool:
         raise ValueError('Facilities disaster switch')
-    for key,low,high in (('initial_preparedness',0,99),('development_per_level_gold',1,LIMIT),
-            ('medical_gold',1,LIMIT),('medical_heal_min',1,99),('medical_heal_max',1,99),
+    for key,low,high in (('initial_preparedness',0,100),('development_per_level_gold',1,LIMIT),
+            ('medical_gold',1,LIMIT),('medical_heal_min',1,100),('medical_heal_max',1,100),
             ('prevention_effect_min',1,100),('prevention_effect_max',1,100),
             ('trade_batch_grain',1,LIMIT),('trade_max_batches',1,1000000),
             ('flood_plain_chance',0,100),('flood_mountain_chance',0,100),
             ('drought_chance',0,100),('disaster_base_rate',0,100)):
         if not _int(rules[key],low,high):
             raise ValueError('Facilities numeric rule')
-    for key,value in (('town_cap',3),('preparedness_cap',99),('damage_cap',50),('study_cap',89),
+    for key,value in (('town_cap',3),('preparedness_cap',PREPAREDNESS_CAP),('damage_cap',50),('study_cap',89),
             ('trade_batch_grain',100),('trade_max_batches',1000)):
         if type(rules[key]) is not int or rules[key]!=value:
             raise ValueError('Facilities fixed rule boundary')
@@ -306,6 +313,11 @@ def develop(game, state, payload, owner):
     if before >= 3:
         raise GameError('本城町等級已達上限。')
     gold, grain = TOWN_UPGRADE_COSTS[before]
+    from . import fiscal
+    if fiscal.enabled(state):
+        keep, food = fiscal.floors(state, city)
+        if city.gold-gold < keep or city.grain-grain < food:
+            raise GameError('升級前須預留三個月官俸、欠薪與在建工程款。')
     if city.grain < grain:
         raise GameError('本城糧不足，無法提升町等級。')
     _charge(state, city, actor, gold, kind='develop_town')
@@ -333,6 +345,8 @@ def treat(game, state, payload, owner):
         _rule(game, 'medical_heal_max') - _rule(game, 'medical_heal_min') + 1)
     _charge(state, city, actor, gold, target, kind='treat_officer')
     officer.health = min(officer.profile.health_max, before + healing)
+    from . import officer_bonds
+    officer_bonds.change(state,actor,target,5,'care')
     details = dict(actor=state.officers[actor].person_id, target=officer.person_id,
         gold=gold, before=before, after=officer.health)
     _emit(game, state, 'officer_treated', city, [actor, target], details)
@@ -360,6 +374,8 @@ def study(game, state, payload, owner):
     _charge(state, city, actor, quote['gold'], target, kind='study_officer')
     bonus = quote['bonus'] + after - quote['before']
     _pool(state)['study'][str(target)] = bonus
+    from . import officer_bonds
+    officer_bonds.change(state,actor,target,4,'study')
     officer.profile = learned_profile(state,target,_base_profile(game,state,target))
     details = dict(actor=state.officers[actor].person_id, target=officer.person_id,
         gold=quote['gold'], before=quote['before'], after=after, bonus=bonus, tier=quote['tier'])
@@ -545,13 +561,13 @@ def _prevention_quote(game, city, row, officer, price=None):
     if price:
         low, high = (disaster_costs.fee(base, price['factor']) for base in
                      (disaster_costs.PREVENTION[0], disaster_costs.PREVENTION[-1]))
-    return dict(gold_min=low, gold_max=high, gain_min=min(99-row['preparedness'], gain_min),
+    return dict(gold_min=low, gold_max=high, gain_min=min(100-row['preparedness'], gain_min),
         **({'cost_basis': price} if price else {}),
-        gain_max=min(99-row['preparedness'], gain_max),
-        preparedness_min=min(99, row['preparedness']+gain_min),
-        preparedness_max=min(99, row['preparedness']+gain_max),
+        gain_max=min(100-row['preparedness'], gain_max),
+        preparedness_min=min(100, row['preparedness']+gain_min),
+        preparedness_max=min(100, row['preparedness']+gain_max),
         damage_min=max(0, row['damage']-repair_max), damage_max=max(0, row['damage']-repair_min),
-        can_prevent=city.gold >= high and (row['preparedness'] < 99 or row['damage'] > 0))
+        can_prevent=city.gold >= high and (row['preparedness'] < 100 or row['damage'] > 0))
 
 
 def prevent(game, state, payload, owner):
@@ -562,7 +578,7 @@ def prevent(game, state, payload, owner):
     officer = state.officers[actor]
     price = disaster_costs.basis(disaster_costs.district(game, state, city.id), officer.profile)
     quote = _prevention_quote(game, city, row, officer, price)
-    if row['preparedness'] == 99 and not row['damage']:
+    if row['preparedness'] == 100 and not row['damage']:
         raise GameError('本城防災已滿且沒有災損，無須整備。')
     if city.gold < quote['gold_max']:
         raise GameError('本城金錢不足以支付防災最高報價，操作未執行。')
@@ -575,7 +591,7 @@ def prevent(game, state, payload, owner):
         _rule(game,'prevention_effect_max')-_rule(game,'prevention_effect_min')+1)
     raw_gain = ((work * officer.profile.intellect // 100) * effect) // 10
     before_p, before_d = row['preparedness'], row['damage']
-    gain, repair = min(99-before_p, raw_gain), min(before_d, max(1, raw_gain//2))
+    gain, repair = min(100-before_p, raw_gain), min(before_d, max(1, raw_gain//2))
     _charge(state, city, actor, gold, kind='improve_prevention')
     row.update(preparedness=before_p+gain, damage=before_d-repair)
     seismic_recovery.repaired(state, city.id, repair)
@@ -594,8 +610,8 @@ def _validate_policy(policy):
     if any(type(policy[key]) is not bool for key in _BOOL_POLICY):
         raise ValueError('Facility policy switches')
     for key, low, high in (('gold_budget', 0, 1000000), ('gold_floor', 0, LIMIT),
-            ('grain_floor', 0, LIMIT), ('grain_target', 0, LIMIT), ('target_preparedness', 0, 99),
-            ('heal_below', 1, 99)):
+            ('grain_floor', 0, LIMIT), ('grain_target', 0, LIMIT), ('target_preparedness', 0, 100),
+            ('heal_below', 1, 100)):
         if not _int(policy[key], low, high):
             raise ValueError('Facility policy limits')
     if policy['grain_target'] < policy['grain_floor']:
@@ -627,7 +643,7 @@ def income_after_damage(income, damage):
 
 def _disaster_band(preparedness):
     # Residual proportion of a separate base disaster, not the whole warehouse.
-    if preparedness == 99:
+    if preparedness == 100:
         return 0, 10, 15
     if preparedness >= 80:
         return 20, 7, 12
@@ -787,7 +803,7 @@ def develop_at_population_cap(game, state, owner, city_ids, *, hold_grain=(), bu
         return []
     from functools import cache
     from fractions import Fraction
-    from . import city_economy, domestic, military_budget
+    from . import city_economy, domestic, fiscal, military_budget
 
     ranked = pool[AI_DEVELOPMENT_FIELD] >= 2
     development = state.extension.get('city_development', {}).get('cities', {})
@@ -800,7 +816,8 @@ def develop_at_population_cap(game, state, owner, city_ids, *, hold_grain=(), bu
         cost = TOWN_UPGRADE_COSTS.get(town)
         if cost is None or development.get(key, {}).get('population', 0) < economy_rules.TOWN_AGRICULTURE[town].population_cap:
             return False
-        return city.gold - cost[0] >= policy['gold_floor'] and city.grain - cost[1] >= policy['grain_floor']
+        gold, grain = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
+        return city.gold - cost[0] >= gold and city.grain - cost[1] >= grain
 
     def protected_after_payment(key):
         reserve = budgets.get(key, {})
@@ -863,6 +880,8 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
     policy = pool['factions'][owner]
     if not policy['enabled']:
         return []
+    from . import fiscal
+    reserves = {}
     routine_development = policy['auto_develop'] and not _ai_uses_population_cap(game, state, owner)
     # Facility services can change funds, health and equipment, but never move people.
     absent = game._march_ids(state) | _battle_ids(state)
@@ -879,7 +898,11 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                 continue
             actor = min(actors, key=lambda i: (-state.officers[i].profile.intellect,
                 -state.officers[i].profile.virtue, ref_sort_key(i)))
-            row, available = pool['cities'][key], min(budget, max(0, city.gold-policy['gold_floor']))
+            # This pass changes stocks but never rosters or work commitments.
+            if key not in reserves:
+                reserves[key] = fiscal.floors(state, city, policy['gold_floor'], policy['grain_floor'])
+            gold_floor, grain_floor = reserves[key]
+            row, available = pool['cities'][key], min(budget, max(0, city.gold-gold_floor))
             choice = None
             can_trade = policy['auto_trade'] and command_books.can_spend(state, owner, 'trade_grain')
             if can_trade and allow_stockpiling and city.grain < policy['grain_target']:
@@ -902,10 +925,10 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                 patient = min(patients, key=lambda i: (state.officers[i].health, ref_sort_key(i)))
                 choice = (treat, dict(city=key, actor=actor, officer=patient))
             if (choice is None and can_trade and key not in hold_grain
-                    and city.gold < policy['gold_floor'] and city.grain > policy['grain_target']):
+                    and city.gold < gold_floor and city.grain > max(grain_floor,policy['grain_target'])):
                 quote = _trade_quote(game, state, city, row['town'], 'sell')
-                batches = min(quote['max_batches'], (city.grain-policy['grain_target'])//quote['batch_grain'],
-                    (policy['gold_floor']-city.gold+quote['rate']-1)//quote['rate'])
+                batches = min(quote['max_batches'], (city.grain-max(grain_floor,policy['grain_target']))//quote['batch_grain'],
+                    (gold_floor-city.gold+quote['rate']-1)//quote['rate'])
                 if batches:
                     choice = (trade, dict(city=key, actor=actor, direction='sell', batches=batches))
             if choice is None and policy['auto_equip'] and row['town'] >= 2:
@@ -941,7 +964,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
             if (choice is None and routine_development and key not in hold_grain and row['town'] < 3
                     and command_books.can_spend(state, owner, 'develop_town')):
                 gold, grain = TOWN_UPGRADE_COSTS[row['town']]
-                if gold <= available and grain + policy['grain_floor'] <= city.grain:
+                if gold <= available and grain + grain_floor <= city.grain:
                     choice = (develop, dict(city=key,actor=actor))
             if (choice is None and policy['auto_develop'] and public_granary.enabled(state)
                     and command_books.can_spend(state, owner, 'expand_granary')):
@@ -969,7 +992,7 @@ def view(game, state, *, cost_cache=None):
     rules = deepcopy(RULES)
     if state is not None:
         rules.update(deepcopy(game.catalog.data.get('facility_rules',{})))
-    rules.update(study_cap=scholarship.CAP, study_step=scholarship.STEP,
+    rules.update(preparedness_cap=PREPAREDNESS_CAP, study_cap=scholarship.CAP, study_step=scholarship.STEP,
                  study_bands=[[limit, fee, scholarship.gain(low), scholarship.gain(high)]
                               for limit, fee, low, high in scholarship.BANDS])
     result = dict(schema=SCHEMA, rules=rules, cities={}, factions={},
@@ -1019,13 +1042,15 @@ def view(game, state, *, cost_cache=None):
             quote = _prevention_quote(game, city, row, officer, disaster_costs.basis(scope, officer.profile))
             quote['can_prevent'] = can_pay and quote['can_prevent']
             prevention[str(ident)] = quote
+        from . import fiscal
+        keep, food = fiscal.floors(state, city) if ready else (0, 0)
         result['cities'][key]=dict(owner=city.owner,town=row['town'],preparedness=row['preparedness'],damage=row['damage'],
             services=['hospital','market']+(['school','armory'] if row['town']>=2 else []),
             can_manage=_ready(state,city.owner),can_act=ready,eligible_actors=actors,
             patients=patients,students=students,equipment_targets=residents,stock=stock,
             develop=dict(from_town=row['town'],to_town=min(3,row['town']+1),gold=development_gold,grain=development_grain,
                 can_develop=ready and row['town']<3 and command_books.can_spend(state,city.owner,'develop_town')
-                    and city.gold>=development_gold and city.grain>=development_grain),
+                    and city.gold>=development_gold+keep and city.grain>=development_grain+food),
             trade={direction:_trade_at_price(game, state, city, row['town'], direction, price, seats)
                    for direction in ('buy', 'sell')},
             prevention_quotes=prevention)
@@ -1087,7 +1112,7 @@ def validate(game, state):
     for key,city in state.cities.items():
         row=pool['cities'][key]
         if (not isinstance(row,dict) or set(row)!=_CITY_FIELDS or row['owner']!=city.owner
-                or not _int(row['town'],1,3) or not _int(row['preparedness'],0,99) or not _int(row['damage'],0,50)):
+                or not _int(row['town'],1,3) or not _int(row['preparedness'],0,100) or not _int(row['damage'],0,50)):
             raise ValueError('Facilities city fields')
     if not isinstance(pool['study'],dict) or len(pool['study'])>len(state.officers):
         raise ValueError('Facilities study domain')

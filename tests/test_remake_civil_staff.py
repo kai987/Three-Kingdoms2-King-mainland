@@ -123,15 +123,45 @@ class CivilStaffTests(unittest.TestCase):
         game, state = fixture()
         before = deepcopy(state)
         seen = {'male': set(), 'female': set()}
-        for number in range(1, 129):
+        for number in range(1, 513):
             person = staff._immutable_record(game, state, number)
             previous = staff._immutable_record(game, state, number, legacy_portrait=True)
             self.assertEqual({k: v for k, v in person.items() if k not in {'gender', 'portrait'}},
                              {k: v for k, v in previous.items() if k != 'portrait'})
             seen[person['gender']].add(person['portrait'])
         self.assertEqual(seen, dict(male={f'clerk-{n:02d}' for n in range(1, 8)},
-                                    female={'clerk-08', 'clerk-09', 'clerk-10'}))
+                                    female={f'clerk-{n:02d}' for n in range(8, 21)}))
         self.assertEqual(state, before)
+
+    def test_home_roster_tracks_officer_angles_and_retains_previous_draws(self):
+        import json
+        from pathlib import Path
+        from collections import Counter
+        from remake import local_staff
+        root = Path(__file__).resolve().parents[1] / 'docs/verification'
+        officers = json.loads((root/'turn25/officers.json').read_text())
+        expected = Counter(p[0] for p in officers.values())
+        expected[4] += expected.pop(1)  # Convert front/up reference mass to eye level.
+        entries = json.loads((root/'art31/portraits.json').read_text())
+        zones = {Path(path).stem: 4 + (x>=10) - (x<=-10) - 3*(y>=10)
+                 for path, _, x, y, *_ in entries.values() if path.startswith('court/people/bust/')}
+        for path, _, x, y, *_ in entries.values():
+            if path.startswith('court/people/bust/clerk-') and abs(x) < 10:
+                self.assertLessEqual(y, 0, path)
+        game, state = fixture()
+        for gender, keys in staff.PORTRAIT_POOLS.items():
+            draws = Counter(local_staff.home_face(gender, n) for n in range(10000))
+            self.assertEqual(set(draws), set(keys))
+            for z in range(6):
+                total = sum(n for k, n in draws.items() if zones[k]==z)
+                self.assertLess(abs(total/10000 - expected[z]/len(officers)), .01)
+            self.assertIsNone(local_staff.home_face(gender, 0, set(keys)))
+            self.assertEqual(local_staff.home_face(gender, 42, set(keys[1:])), keys[0])
+        for schema in (staff.SCHEMA, staff.PREVIOUS_SCHEMA):
+            state.extension['civil_staff']['schema'] = schema
+            for n in range(1, 201):
+                person = staff._immutable_record(game, state, n)
+                self.assertIn(person['portrait'], staff.PREVIOUS_POOLS[person['gender']])
 
     def test_marching_roster_and_confirmed_near_arrivals_prevent_false_empty_city_offer(self):
         game, state = fixture()
@@ -166,8 +196,9 @@ class CivilStaffTests(unittest.TestCase):
                 staff.hire(game, state, 'empty', ident, owner)
             self.assertEqual(state, before)
         state.phase, city.gold = 'city', 1000
-        city.roster.officer_ids = list(range(99))
-        state.officers.update({i: SimpleNamespace(alive=True) for i in range(99)})
+        capacity = game.catalog.rules.city_officer_capacity
+        city.roster.officer_ids = list(range(capacity))
+        state.officers.update({i: SimpleNamespace(alive=True) for i in range(capacity)})
         with self.assertRaisesRegex(GameError, '容量'):
             staff.hire(game, state, 'empty', candidate['id'], 'one')
         city.roster.officer_ids.clear()

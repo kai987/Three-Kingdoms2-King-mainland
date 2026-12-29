@@ -1,8 +1,34 @@
 """Conservative monthly procurement. No extra books, income or free deliveries."""
 from collections import defaultdict
-from . import (agriculture, command_books, domestic, industry as ind, merchandise as trade,
-               payroll, shipyards)
+from . import (operations, agriculture, command_books, domestic, fiscal, industry as ind, merchandise as trade, mining,
+               payroll, shipyards, workforce)
 from .industry import stock
+
+
+def commission_mine(state, p, city, batch, free, floor):
+    from . import strategic_granary
+    # The first accepted site ends the search. Never cache the next order.
+    with strategic_granary.quote_commitments(state):
+        return _commission_mine(state, p, city, batch, free, floor)
+
+
+def _commission_mine(state, p, city, batch, free, floor):
+    for site in batch.hosts.get(city.id, ()):
+        row = p['mining'][site]
+        if row['running'] or row['level'] or 'left' in row:
+            continue
+        plan = mining.project(site, 0)
+        # A marginal occurrence may be worth working under blockade. Do not
+        # spend the automatic budget when even selling the full seam falls short.
+        if not mining.pays_back(site, plan['gold']):
+            continue
+        # A capital project has a higher ceiling than monthly purchases.
+        if (plan['workers'] <= free and plan['gold'] <= min(city.gold//3, city.gold-floor)
+                and city.grain >= 2500 + plan['grain'] * plan['turns']
+                and fiscal.funded(state, city, plan)):
+            mining.operate(state, p, city, site, 'develop_site', batch)
+            return True
+    return False
 
 
 def plan(game,state,council):
@@ -14,7 +40,7 @@ def plan(game,state,council):
     candidates=defaultdict(list)
     for k,r in p['towns'].items():
         c=state.cities[k]
-        if c.owner=='neutral' or c.owner==state.player and not r['auto']:
+        if c.owner=='neutral' or not operations.allowed(state,c,'production'):
             continue
         if c.gold>=650 and c.grain>=2500:
             candidates[c.owner].append(k)
@@ -35,6 +61,7 @@ def plan(game,state,council):
             if not edge.get('one_way'):
                 ports[b].add(edge['mode'])
     indexed=ind.incoming(p)
+    labor = workforce.index(state, p)
     requested=set(indexed)
     occupied=set()
     busy=set()
@@ -54,12 +81,23 @@ def plan(game,state,council):
             key=keys[(state.year*12+state.month)%len(keys)]
             city=state.cities[key]
             wage=payroll.monthly_due(state,city)
-            if city.gold < gold_floor+200+wage['gold'] or city.grain < 2500+wage['grain']:
+            reserve, grain = (fiscal.floors(state,city,due=wage) if fiscal.enabled(state)
+                              else (wage['gold'],wage['grain']))
+            if city.gold < gold_floor+200+reserve or city.grain < 2500+grain:
                 continue
             budget=city.gold//10
+            if fiscal.enabled(state):
+                budget=min(budget,city.gold-gold_floor-reserve)
             r=p['towns'][key]
             rank=ind.region(key)[0]
             horse='pack' if key in ind.PONY else 'horses'
+            free = workforce.free(state, p, key, labor) if labor else float('inf')
+            if 'city_revenue' in state.extension:
+                from . import city_revenue
+                if city_revenue.surplus(state,city):
+                    continue
+            if labor and commission_mine(state, p, city, labor, free, gold_floor + reserve):
+                continue
             if rank and r['mature'] and r['raised']<rank and ind.room(p,key,horse,indexed)>0:
                 n=min(budget//36,rank-r['raised'],r['mature'],ind.room(p,key,horse,indexed))
                 ind.ranch(state,city,p,r,'raise',n,indexed)
@@ -67,8 +105,9 @@ def plan(game,state,council):
             if stock(r,'horses') and r['arms'].get('horses',0)<2 and (stock(r,'horses')>1 or not rank):
                 ind.issue(state,city,p,r,'horses',1)
                 continue
-            if stock(r,'tools') and metrics[key]['land']<999:
-                ind.issue(state,city,p,r,'tools',1)
+            from . import farmland
+            if stock(r,'tools') and metrics[key]['land']<(farmland.limit(game,key) if 'cropland' in metrics[key] else 999):
+                ind.issue(state,city,p,r,'tools',1,game=game)
                 continue
             if rank and not r['brood'] and not r['mature']:
                 ind.ranch(state,city,p,r,'breed',rank,indexed)
@@ -83,21 +122,23 @@ def plan(game,state,council):
                     r['yard']=2
                     continue
                 plan=shipyards.plans(state,p,key,ports[key],indexed)['fighter']
-                if plan['eligible'] and plan['price']<=budget:
-                    shipyards.construct(state,p,city,'fighter',plan)
+                if plan['eligible'] and plan['price']<=budget and free>=workforce.workshop('fighter')[1]:
+                    shipyards.construct(state,p,city,'fighter',plan,labor)
                     continue
-            if ports[key] and key not in occupied:
+            if ports[key] and key not in occupied and (owner!=state.player or operations.stage(state)<24):
                 choice='barge'
                 if stock(r,choice) and city.reserves>=120:
-                    captain=next((i for i in city.roster.officer_ids if type(i) is int and i not in busy
+                    captain=next((i for i in city.roster.officer_ids if operations.command_id(state,i) and i not in busy
                                   and i not in absent and domestic._working(state,owner,i)),None)
-                    if captain is not None:
-                        shipyards.commission(state,council,p,city,choice,captain,absent)
+                    if captain is not None and free>=shipyards.CREW:
+                        shipyards.commission(state,council,p,city,choice,captain,absent,labor)
+                        if labor:
+                            labor.field[key]['sailors'] += shipyards.CREW
                         continue
                 if r['yard'] and not stock(r,choice) and not any(w['good']==choice for w in r['works']):
                     plan=shipyards.plans(state,p,key,ports[key],indexed)[choice]
-                    if plan['eligible'] and plan['price']<=budget:
-                        shipyards.construct(state,p,city,choice,plan)
+                    if plan['eligible'] and plan['price']<=budget and free>=workforce.workshop(choice)[1]:
+                        shipyards.construct(state,p,city,choice,plan,labor)
                         continue
             need='horses' if not rank and not r['arms'].get('horses') else 'tools'
             if r['level'] and not r['works']:
@@ -105,14 +146,23 @@ def plan(game,state,council):
                 if actor is not None:
                     if ind.master(state,city,r,absent):
                         actor=r['master']
+                    if p['stage']>=8:
+                        product=next((g for g,(level,_,cost,inputs,_) in mining.RECIPES.items()
+                            if level<=r['level'] and cost<=budget and free>=workforce.workshop(g)[1] and ind.room(p,key,g,indexed)>0
+                            and all(stock(r,m)>=n for m,n in inputs.items())),None)
+                        if product:
+                            r['master']=actor
+                            ind.crafting(game,state,p,city,r,'craft',product,absent,indexed,labor,
+                                         coal=product=='iron' and stock(r,'coal')>0)
+                            continue
                     missing=next((g for g in ('iron','timber') if not stock(r,g)),None)
-                    if not missing and ind.room(p,key,'tools',indexed)>0:
+                    if not missing and free>=workforce.workshop('tools')[1] and ind.room(p,key,'tools',indexed)>0:
                         r['master']=actor
-                        ind.crafting(game,state,p,city,r,'craft','tools',absent,indexed)
+                        ind.crafting(game,state,p,city,r,'craft','tools',absent,indexed,labor)
                         continue
                     if missing:
                         need=missing
-                        if need in ind.region(key)[1] and ind.room(p,key,need,indexed)>0:
+                        if need in ind.materials(p['stage'],key) and ind.room(p,key,need,indexed)>0:
                             ind.gather(state,city,p,r,need,indexed)
                             continue
             if not stock(r,need) and (key,need) not in requested:
@@ -120,17 +170,23 @@ def plan(game,state,council):
                 for src in sorted(links[key]):
                     s=state.cities[src]
                     source=p['towns'][src]
-                    if not stock(source,need) or (s.owner==state.player and need not in source['exports']):
+                    if (not stock(source,need) or (s.owner==state.player and need not in source['exports'])
+                            or operations.stage(state)>=24 and not operations.allowed(state,s,'production')):
                         continue
-                    options.extend(trade.quotes(game,state,p,city,s,need,1,indexed,barter=False))
+                    options.extend(trade.quotes(game,state,p,city,s,need,1,indexed,barter=False,batch=labor))
                 if options:
                     best=min(options,key=lambda q:(q['cash']+q['fee'],q['days'],q['source']))
                     if best['cash']+best['fee']+5<=min(120,budget) and best['days']<=90:
                         trade.dispatch(state,p,best,escort=len(best['cargo'][0]['legs'])>1)
+                        if labor:
+                            for leg in best['cargo']:
+                                labor.field[leg['from']]['carriers'] += workforce.shipment(leg['amount'])
                         indexed=ind.incoming(p)
                         requested=set(indexed)
                         continue
-            if not r['level'] and budget>=150 and city.gold>=gold_floor+500 and metrics[key]['industry']>=200:
+            if not r['level'] and budget>=150 and city.gold>=gold_floor+500 and (
+                    free>=workforce.workshop('tools')[1] if 'city_revenue' in state.extension
+                    else metrics[key]['industry']>=200):
                 ind.pay(state,city,r,150)
                 r['level']=1
             elif ports[key] and not r['yard'] and budget>=150 and city.gold>=gold_floor+500:

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家族人物志 · 子女画像新旧对照</title>
+<style>
+:root{color-scheme:dark;--gold:#e3be79;--side:160px;--w:160px}
+*{box-sizing:border-box}
+body{margin:0;background:#0d211f;color:#f6e7c6;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1590px;margin:auto;padding:22px clamp(12px,3.5vw,56px)}
+h1,h2,strong{font-family:"Songti SC","STSong",serif;font-weight:600}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.3;margin:.5em 0}
+p{margin:5px 0;color:#bccec3} small{font:12px/1.45 system-ui,sans-serif;color:#c1d2c9}
+form{display:flex;flex-wrap:wrap;gap:8px;border-block:1px solid #836944;padding:13px 0;margin:18px 0 10px;background:#0d211ff5;z-index:2}
+select,input,button{font:inherit;border:1px solid #627568;background:#142f2b;color:#f9e9c7;padding:6px 10px;border-radius:4px;cursor:pointer}
+input{width:134px;cursor:text}
+button:hover,select:hover{border-color:var(--gold)}
+header,aside{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w)),1fr));gap:23px 9px;align-items:start;margin:16px 0 32px}
+article{text-align:center;min-width:0}
+.pics{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+figure{margin:0;position:relative}
+img{display:block;outline:1px solid #aa925e;outline-offset:-1px;width:var(--side);height:var(--side);max-width:100%}
+figcaption{position:absolute;bottom:0;left:0;font-size:11px;padding:1px 5px;background:#0b2221cf;color:#f2d699}
+strong,small{display:block}
+strong{margin:5px 0 0;font-size:15px;color:var(--gold)}
+output{font:600 20px Georgia;color:var(--gold)}
+a{color:var(--gold)}[data-tiny] strong{font:10px/1.3 system-ui,sans-serif}
+[data-tiny] small,[data-tiny] figcaption{display:none}
+@media(min-width:760px){form{position:sticky;top:0}}
+</style>
+<main>
+<header><h1>家族人物志 · 混合来源子女</h1><small>双来源 234　·　三来源 52　·　四来源 42</small></header>
+<p>男、女各 164 张。选「新旧对照」查看同一存档编号的两版画像，点图可打开原尺寸文件。</p>
+<form id="filters">
+<select id="mode" aria-label="版本"><option value="after">新版</option><option value="both">新旧对照</option><option value="before">旧版</option></select>
+<select id="size" aria-label="显示尺寸"><option value="160">160 像素</option><option value="274">274 像素</option><option value="40">40 像素</option></select>
+<select id="arity" aria-label="来源数量"><option value="">全部来源</option><option value="2">双来源</option><option value="3">三来源</option><option value="4">四来源</option></select>
+<select id="area" aria-label="地域"><option value="">全部地域</option></select>
+<select id="sex" aria-label="性别"><option value="">男女</option><option value="0">男</option><option value="1">女</option></select>
+<select id="angle" aria-label="朝向"><option value="">全部朝向</option></select>
+<input id="search" placeholder="编号或格号" aria-label="查找编号或格号" type="search">
+<button type="reset">重置</button>
+</form>
+<aside><output id="count"></output><small>角度和顶空均为新版实测。地域表示美术参照，同一构图可能由多个家系共用。</small></aside>
+<section id="grid"></section><a href="#">回到顶部</a>
+</main>
+<script>
+const rows=/*DATA*/;
+const $=id=>document.getElementById(id);
+const styles={han:'汉地',steppe:'北方草原',east:'半岛与倭地',west:'西域与中亚',india:'南亚',south:'南海与骠地'};
+const zones={LU:'左上',RU:'右上',L:'向左',F:'正面',R:'向右'};
+for(const [id,list] of [['area',styles],['angle',zones]])for(const [k,v] of Object.entries(list))$(id).add(new Option(v,k));
+const view=(r,v)=>'<figure><a target="_blank" href="'+v+'/'+r.id+'.webp"><img alt="'+r.id+'" src="'+v+'/'+r.id+'.webp"></a><figcaption>'+(v==='after'?'新':'旧')+'</figcaption></figure>';
+function show(){
+ const mode=$('mode').value, size=+$('size').value, search=$('search').value.trim().toLowerCase();
+ const subset=rows.filter(r=>(!$('area').value||r.styles.includes($('area').value))&&
+  (!$('sex').value||r.sex===+$('sex').value)&&(!$('arity').value||r.arity===+$('arity').value)&&
+  (!$('angle').value||r.zone===$('angle').value)&&(!search||r.id.includes(search)||r.cell.includes(search)));
+ $('count').value=subset.length+' / '+rows.length;
+ $('grid').style.setProperty('--side',size+'px');
+ $('grid').style.setProperty('--w',(mode==='both'?size*2+5:size)+'px');
+ $('grid').toggleAttribute('data-tiny',size===40);
+ $('grid').innerHTML=subset.map(r=>{
+ const regions=[...new Set(r.styles)].map(s=>styles[s]).join(' · ');
+ const label=r.id+' '+regions+' '+r.arity+'方 '+(r.sex?'女':'男');
+ return '<article title="'+label+'"><div class="pics">'+(mode==='both'?view(r,'before')+view(r,'after'):view(r,mode))+'</div>'+
+ '<strong>'+r.id+'</strong><small>'+regions+'</small><small>'+r.arity+'方 · '+(r.sex?'女':'男')+' · '+zones[r.zone]+' · '+r.cell+'</small>'+
+ '<small>转 '+r.yaw+'°　俯仰 '+r.pitch+'°</small><small>顶空 '+r.gap+' px</small></article>';
+ }).join('')||'<p>没有符合条件的画像</p>';
+}
+$('filters').oninput=show;$('filters').onreset=()=>requestAnimationFrame(show);$('filters').onsubmit=e=>e.preventDefault();show();
+</script>
+</html>

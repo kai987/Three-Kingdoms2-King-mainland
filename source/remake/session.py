@@ -95,7 +95,7 @@ def preview_city_history(catalog):
     """Keep map hints and island summaries. The city endpoint serves full evidence."""
     result = {}
     for city, history in catalog.data.get('city_history', {}).items():
-        hints = {key: history[key] for key in ('neutral_label', 'summary_i18n', 'detail_ja', 'chronology')
+        hints = {key: history[key] for key in ('neutral_label', 'summary_i18n', 'detail_ja', 'chronology', 'authority_184')
                  if key in history}
         if city == 'yan' and 'administrative_names' in history:
             hints['administrative_names'] = history['administrative_names']
@@ -135,7 +135,7 @@ class CampaignSession:
         self._world_catalog=None
         self._surveyed={}
 
-    def surveyed_catalog(self, base, previous=False):
+    def surveyed_catalog(self, base, previous=False, *, prior_punjab=False):
         """Retain only the last immutable regional and world route graphs.
 
         A changed opening, lab speed, world revision or survey version changes
@@ -144,9 +144,13 @@ class CampaignSession:
         """
         full=bool(base.data.get('full_world'))
         cached=self._surveyed.get(full)
-        if cached is not None and cached.sha256==survey_march.identity(base.sha256, previous):
+        if cached is not None and cached.sha256==survey_march.identity(
+                base.sha256, previous, punjab=full and not prior_punjab):
             return cached
-        catalog=survey_march.apply(base, previous=True) if previous else survey_march.apply(base)
+        if prior_punjab:
+            catalog=survey_march.apply(base, prior_punjab=True)
+        else:
+            catalog=survey_march.apply(base, previous=True) if previous else survey_march.apply(base)
         if catalog is not base:
             self._surveyed[full]=catalog
         return catalog
@@ -229,21 +233,51 @@ class CampaignSession:
             stationed = stationed_troops(self.game, state, absent)
             upkeep = garrison_grain(self.game, state, stationed=stationed)
             result['catalog']['city_income'] = income
+            food_rows = {}
+            if 'food' in state.extension:
+                from . import food, food_regions
+                food_rows = food.report(self.game,state,income,result['catalog']['city_labor'])
+                result['catalog']['city_food'] = food_rows
+                result['catalog']['food_origins'] = food_regions.origins(self.game)
+            tax_index = None
+            if 'taxation' in state.extension:
+                from . import taxation
+                tax_index = taxation.batch(self.game,state)
             balances, details = {}, {}
             for key, city in state.cities.items():
                 town = town_level(self.game, state, key)
-                bonus = domestic.earned_grain(state, key, income[key]) if city.owner != 'neutral' else 0
-                population = development[key]['population']
-                balance = grain_balance(income[key]['grain'] + bonus, upkeep[key], city.owner,
-                                        population, town=town, state=state)
-                balances[key] = balance
+                menu = food_rows.get(key)
                 factors = city_development.agriculture_details(self.game, state, key, town)
+                withheld = 0
+                movement = 0
+                if menu and tax_index:
+                    q = taxation.preview(self.game,state,city,tax_index,development[key],menu,factors,
+                                         upkeep[key],result['catalog']['city_labor'].get(key,{}))
+                    withheld = q['rebate']+q.get('outside',0)
+                    movement = q['loan']-q['paid']
+                harvest = dict(income[key],grain=menu['grain']-withheld) if menu else income[key]
+                bonus = domestic.earned_grain(state, key, harvest) if city.owner != 'neutral' else 0
+                population = development[key]['population']
+                production = sum(menu['output'])-menu['retained'] if menu else income[key]['grain']
+                balance = grain_balance(production + bonus - withheld, upkeep[key], city.owner,
+                                        population, town=town, state=state)
+                balance['net'] += movement
+                balances[key] = balance
+                if menu:
+                    menu.update(need=balance['upkeep']+balance['civilian'],net=balance['net'])
                 if factors is None:
                     continue
                 wage = payroll.monthly_due(state, city) if city.owner != 'neutral' else dict(gold=0, grain=0)
                 active_bill = garrison_grain_cost(self.game.catalog.data, key, year, month, stationed.get(key, 0), 0)
                 facility = result['catalog']['facilities']['cities'][key]
                 details[key] = _agricultural_balance(factors, balance, bonus, active_bill, wage, facility)
+                if tax_index:
+                    details[key].update(taxation=True, tax_movement=movement)
+                if 'fields' in factors:
+                    from .farmland import support
+                    capacity = support(balance['production'],town)
+                    factors['fields'].update(supported=capacity,excess=max(0,population-capacity),
+                        grain_gap=max(0,balance['civilian']-balance['production']))
                 if agriculture.FIELD in state.extension:
                     farming = agriculture.details(self.game, state, key, stationed.get(key, 0))
                     if 'farm_output' in development[key]:
@@ -262,6 +296,11 @@ class CampaignSession:
                                    town_bonus_percent=next_factors.grain_bonus_percent,
                                    civilian_grain=projection['civilian'], regular_grain=revised['grain'],
                                    net_grain=projection['net'] - wage['grain']))
+                    if 'fields' in factors:
+                        comparison = facility['develop']['agriculture']
+                        comparison['fields'] = True
+                        comparison['before']['population_cap'] = capacity
+                        comparison['after']['population_cap'] = support(projection['production'], next_town)
             result['catalog']['city_grain_balance'] = balances
             from . import disaster_response
             if disaster_response.enabled(state):
@@ -427,6 +466,7 @@ class CampaignSession:
                 person=c.by_id[ident]
                 officers.append(dict(id=ident,person_id=row['person_id'],name=c.name(ident),martial_strength=profile.martial_strength,
                                      leadership=profile.leadership,intellect=profile.intellect,politics=profile.politics,virtue=profile.virtue,troops=troops[row['person_id']],
+                                     age=d['start_year']-person['birth_year'] if person.get('birth_year') else None,
                                      experience=0,tier=0,
                                      **opening_values(c,ident,
                                                          faction_id=d['initial_owners'][city],is_ruler=row.get('ruler',False)),
@@ -476,6 +516,8 @@ class CampaignSession:
             self._check_map_revision(revision)
             if self.game.state is None or self.game.state.phase!='city' or count not in ('1','2','3'):
                 raise GameError('查詢參數無效。')
+            if good in ('dried_meat','dried_fish','livestock'):
+                from .food_trade import offers as inquiry
             return dict(revision=self.revision,offers=inquiry(self.game,self.game.state,city,good,int(count),direction))
 
     def military_map(self, revision):
@@ -539,10 +581,10 @@ class CampaignSession:
                     or state.cities[source].owner!=state.player
                     or not isinstance(mode,str) or mode not in self.game._travel_modes()
                     or not isinstance(purpose,str) or purpose not in ('attack','transfer','convoy')
-                    or not isinstance(ids,list) or not 1<=len(ids)<=99
+                    or not isinstance(ids,list) or not 1<=len(ids)<=100
                     or any(type(ident) not in (int,str) for ident in ids) or len(set(ids))!=len(ids)
                     or any(type(value) is not int or not 0<=value<=logistics.LIMIT for value in (cargo,reserves))
-                    or purpose!='convoy' and (cargo or reserves)
+                    or purpose!='convoy' and (reserves or cargo and not (purpose=='attack' and state.extension.get('terrain_march')))
                     or purpose=='attack' and len(ids)>self.game.catalog.rules.battle_officers_per_side):
                 raise GameError('查询参数无效。')
             city=state.cities[source]
@@ -612,11 +654,13 @@ class CampaignSession:
 
     def _save_catalog(self, base, digest):
         """Match immutable opening and route IDs before rebuilding any earlier roster."""
-        def routes(key):
+        def routes(key, full=False):
             if digest == key:
                 return 'plain'
-            if digest == survey_march.identity(key):
+            if digest == survey_march.identity(key, punjab=full):
                 return 'survey'
+            if full and digest == survey_march.identity(key):
+                return 'prior_punjab'
             if digest == survey_march.identity(key, previous=True):
                 return 'previous'
             return None
@@ -625,9 +669,13 @@ class CampaignSession:
             local = routes(key)
             if local:
                 return local, False
-            return routes(world_campaign.identity(key)), True
+            return routes(world_campaign.identity(key), full=True), True
 
         variant, full = match(base.sha256)
+        if not variant and base.data.get('han_authorities'):
+            variant, full = match(base.pre_authorities_sha256)
+            if variant:
+                base = Catalog(base.path, playable=True, previous_authorities=True)
         if not variant and (base.data.get('han_court') or base.data.get('youzhou_opening')):
             # Only 184 has a distinct intermediate opening. Compare its IDs
             # without parsing the entire officer library and map a second time.
@@ -646,7 +694,7 @@ class CampaignSession:
                 original = world_campaign.identity(base.sha256, legacy)
                 if legacy < 7 and digest != original:
                     continue  # No surveyed routes in these worlds.
-                variant = routes(original)
+                variant = routes(original, full=True)
                 if variant:
                     catalog = world_campaign.expand(base, self._world_pack, legacy=legacy)
                     break
@@ -656,7 +704,8 @@ class CampaignSession:
             return base
         if variant == 'plain':
             return catalog
-        return self.surveyed_catalog(catalog, previous=variant == 'previous')
+        return self.surveyed_catalog(catalog, previous=variant == 'previous',
+                                     prior_punjab=variant == 'prior_punjab')
 
     def load_save(self, save, revision):
         with self.lock:

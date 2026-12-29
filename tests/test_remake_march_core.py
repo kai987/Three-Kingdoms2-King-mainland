@@ -67,6 +67,11 @@ def campaign_fixture(case):
         # check below active, and restore current policy before any commands.
         with patch.object(officers, 'ADJUSTMENTS', {}):
             catalog=Catalog(path)
+            # The golden wire format records the supplied 99-seat rosters.
+            # Keep that fixture isolated from the new 100-seat live rules.
+            from dataclasses import replace
+            catalog.rules = replace(catalog.rules, city_officer_capacity=data['rules']['city_officer_capacity'])
+            catalog.data['rules'].update(data['rules'])
     # This frozen 115-city corpus predates uncapped SAN14 stats. Use the
     # signed profiles as written, including their original basis strings.
     # The natural campaign and the migration tests use the current loader.

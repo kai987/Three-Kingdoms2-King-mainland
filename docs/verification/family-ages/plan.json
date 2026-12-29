@@ -1,0 +1,73 @@
+{
+  "baseline": "e8779c02a94405749f28c01838a81860bb63299b",
+  "branch": "codex/family-ages-25",
+  "faction": "wu",
+  "scope": [
+    "civil_staff",
+    "households",
+    "officer ages",
+    "service eligibility",
+    "save compatibility"
+  ],
+  "scenarios": [
+    "184-02",
+    "208-10",
+    "234-02"
+  ],
+  "seeds": [
+    17,
+    2026,
+    7919
+  ],
+  "languages": [
+    "zh-Hant",
+    "ja"
+  ],
+  "samples": 108100,
+  "criteria": {
+    "missing_or_extra_matches": 0,
+    "age_outside_15_to_20": 0,
+    "lifespan_outside_60_to_105": 0,
+    "lifespan_mean_range": [
+      74,
+      76
+    ],
+    "underage_marriage_or_birth": 0,
+    "birth_gap_months_min": 8,
+    "consecutive_successes_min": 6,
+    "pre_service_duties": 0,
+    "service_month": 180,
+    "draws_per_eligible_pair_per_month": 1,
+    "save_changes_on_read": 0,
+    "browser_errors": 0,
+    "conception_per_mille_by_start_age": {
+      "13": 100,
+      "16": 225,
+      "19": 250,
+      "20": 275,
+      "30": 175,
+      "35": 115,
+      "40": 30,
+      "45": 20
+    },
+    "secondary_by_role": [
+      8,
+      2,
+      1,
+      0
+    ],
+    "multiple_denominator": 89,
+    "multiple_samples": 1000000,
+    "multiple_share_range": [
+      0.01,
+      0.013
+    ],
+    "multiple_required_sizes": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "multiple_save_failures": 0
+  }
+}

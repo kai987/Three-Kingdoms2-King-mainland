@@ -1,0 +1,4 @@
+trial,case,seed,arm,peak,city,unpaid,lost,hungry,crowded,new_peak,new_city,new_unpaid,new_lost,new_hungry,new_crowded,worldPct,realmPct,oneSided,arrearsPoints,shortagePoints,smallLossPoints,fail,first,firstOneSided,worst,continue
+low,211-07-tongguan,20810,23,53,shangjun,1385,33,9,0,56,xihe,1205,31,0,0,11.731061,942500.0,88,-0.438256,-0.091519,-3.636364,"worldPct,realmPct,oneSided",107,156/realm_shule,177/realm_yueban/grain/0/9425,0
+low,212-06,18402,23,39,wuling,1250,38,8,0,40,danyang,1091,31,0,0,19.525661,182100.0,689,-0.407534,-0.081276,-12.962963,"worldPct,realmPct,oneSided",55,62/realm_buyeo,128/realm_zhangzhung/grain/0/1821,0
+low,221-07,18402,23,65,yiling,732,29,2,0,65,yiling,722,29,2,0,0.007069,2.832861,0,-0.028914,0.0,0.0,,129,,153/wu/gold/353/343,1

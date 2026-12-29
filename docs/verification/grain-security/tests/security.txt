@@ -1,0 +1,17 @@
+test_automatic_sales_consume_real_stock_and_demand (test_remake_grain_security.GrainSecurity.test_automatic_sales_consume_real_stock_and_demand) ... ok
+test_blocked_market_route_and_local_cash (test_remake_grain_security.GrainSecurity.test_blocked_market_route_and_local_cash) ... ok
+test_change_of_owner_records_grant_without_reopening_trade (test_remake_grain_security.GrainSecurity.test_change_of_owner_records_grant_without_reopening_trade) ... ok
+test_earmark_pause_resume_and_capture_conserve (test_remake_grain_security.GrainSecurity.test_earmark_pause_resume_and_capture_conserve) ... ok
+test_forecast_and_funded_domestic_freight (test_remake_grain_security.GrainSecurity.test_forecast_and_funded_domestic_freight) ... ok
+test_full_headquarters_accepts_only_the_unused_rations (test_remake_grain_security.GrainSecurity.test_full_headquarters_accepts_only_the_unused_rations) ... ok
+test_monthly_preparation_uses_live_orders_and_season (test_remake_grain_security.GrainSecurity.test_monthly_preparation_uses_live_orders_and_season) ... ok
+test_only_staffed_shifts_draw_even_when_treasury_is_empty (test_remake_grain_security.GrainSecurity.test_only_staffed_shifts_draw_even_when_treasury_is_empty) ... ok
+test_player_and_observer_same_single_guard (test_remake_grain_security.GrainSecurity.test_player_and_observer_same_single_guard) ... ok
+test_salary_then_credit_then_balance_once (test_remake_grain_security.GrainSecurity.test_salary_then_credit_then_balance_once) ... ok
+test_saved_rations_and_foreign_amounts (test_remake_grain_security.GrainSecurity.test_saved_rations_and_foreign_amounts) ... ok
+test_transfer_refund_precedes_single_granary_reconciliation (test_remake_grain_security.GrainSecurity.test_transfer_refund_precedes_single_granary_reconciliation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 26.495s
+
+OK

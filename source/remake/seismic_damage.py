@@ -9,7 +9,7 @@ from . import epidemics, seismic_belts, city_development, seismic_cascades as ca
 from .officers import OFFICER_TROOP_CAP
 
 DETAILS = {'degree', 'wave', 'causes', 'before', 'offset', 'loss', 'roster', 'staff', 'timers', 'relief'}
-MAXIMUM = dict(gold=10**8, grain=10**8, reserves=10**8, preparedness=99, damage=50,
+MAXIMUM = dict(gold=10**8, grain=10**8, reserves=10**8, preparedness=100, damage=50,
                wall=100, **city_development.LIMITS)
 LOSSES = {'gold', 'grain', 'reserves', 'land', 'industry', 'governance', 'damage', 'wall', 'dead', 'displaced'}
 STAFF = {'troops', 'injured', 'health'}

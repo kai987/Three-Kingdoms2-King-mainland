@@ -1,0 +1,10 @@
+open 1 net gold/grain (870, 0) jobs {'zhao': {'builders': 900}, 'wei': {}} stock {} {}
+coal-ready 7 net gold/grain (870, 270) jobs {'zhao': {'builders': 600}, 'wei': {}} stock {} {}
+both-ready 13 net gold/grain (870, 450) jobs {'zhao': {'miners': 240}, 'wei': {}} stock {} {}
+extracted 16 net gold/grain (877, 470) jobs {'zhao': {}, 'wei': {}} stock {'coal': 1, 'iron_ore': 1} {}
+order coal days 8 fee 2
+order iron_ore days 8 fee 2
+in-transit 16 net gold/grain (881, 470) jobs {'zhao': {'carriers': 30}, 'wei': {}} stock {} {}
+received 17 net gold/grain (881, 470) jobs {'zhao': {}, 'wei': {}} stock {} {'coal': 1, 'iron_ore': 1}
+smelting 17 net gold/grain (882, 470) jobs {'zhao': {}, 'wei': {'smelters': 100}} stock {} {}
+finished 18 net gold/grain (882, 470) jobs {'zhao': {}, 'wei': {}} stock {} {'iron': 1}

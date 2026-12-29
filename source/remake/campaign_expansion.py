@@ -207,6 +207,7 @@ class ExpandedCampaign:
         near = {city.id} | {k for k in self._neighbors(city.id,state) if k in state.cities and state.cities[k].owner in {city.owner, 'neutral'}}
         return [i for i, o in state.officers.items() if o.alive and o.faction_id is None
                 and state.extension['free_locations'].get(str(i)) in near
+                and i not in state.extension.get('civil_staff', {}).get('discharges', {})
                 and self._runtime_year_state(state, self.person_definition(state, i))
                 in {YearState.AVAILABLE, YearState.DEATH_YEAR_REVIEW}]
 
@@ -243,12 +244,15 @@ class ExpandedCampaign:
         from .domestic import can_attempt,record_attempt
         if not can_attempt(state,city.owner,ident):raise GameError('本势力本旬已尝试招募该武将。')
         candidate = state.officers[ident]
-        chance = max(15,min(95,35 + actor.profile.virtue//2 + actor.profile.intellect//5 - candidate.profile.virtue//5 + (7 if sponsored else 0)))
+        from .domestic import personnel_chance
+        chance = personnel_chance(actor,candidate,'recruit_officer',state=state,sponsored=sponsored)
         success = state.rng.next()%100 < chance
         record_attempt(state,city.owner,ident,success)
         city.gold -= fee; command_books.spend(state, city, 'recruit_officer')
         state.extension['officer_actions'][str(actor.runtime_id)] = state.turn
         if success:
+            from . import officer_bonds
+            officer_bonds.allegiance(state,actor.runtime_id,ident)
             candidate.faction_id=city.owner
             leader = state.extension['leaders'].get(city.owner)
             virtue = state.officers[leader].profile.virtue if leader in state.officers else actor.profile.virtue
@@ -292,7 +296,7 @@ class ExpandedCampaign:
         from .domestic import can_attempt, personnel_chance, record_attempt
         if not can_attempt(state,city.owner,ident):raise GameError('本势力本旬已尝试招募该武将。')
         target=state.officers[ident]
-        chance=personnel_chance(actor, target, 'persuade_officer')
+        chance=personnel_chance(actor, target, 'persuade_officer',state=state)
         success=state.rng.next()%100<chance
         record_attempt(state,city.owner,ident,success)
         city.gold-=fee;command_books.spend(state, city, 'persuade_officer')
@@ -300,6 +304,8 @@ class ExpandedCampaign:
         if success:
             origin=next(c for c in state.cities.values() if ident in c.roster.officer_ids)
             origin.roster.officer_ids.remove(ident);city.roster.officer_ids.append(ident)
+            from . import officer_bonds
+            officer_bonds.allegiance(state,actor.runtime_id,ident,target.faction_id)
             target.faction_id=city.owner
             leader=state.extension['leaders'][city.owner]
             target.loyalty=recruitment_loyalty(state.officers[leader].profile.virtue,target.loyalty)
@@ -825,7 +831,7 @@ class ExpandedCampaign:
             effect_details=dict(condition='chain',condition_counts=[])
         elif effect=='surrender':
             from .tactic_effects import conversion_chance
-            chance=conversion_chance(state.officers[actor['id']],t)
+            chance=conversion_chance(state.officers[actor['id']],t,state=state)
             effect_details=dict(success_percent=chance,target_loyalty=t.loyalty,guaranteed_failure=chance==0)
         elif effect=='supply':
             grain=battle_supply.available(state,b,foe)
@@ -1168,6 +1174,8 @@ class ExpandedCampaign:
                     experience_log.append(f'{self.person_name(state,ident)}＋{change}')
         state.soldiers['lost']+=lost
         diplomacy.battle_relations(self,state,b)
+        from . import realm_support
+        last = realm_support.last_city(state,target) if b['outcome']=='victory' else None
         for key,amount in x['surrenders'].items():
             ident=deserialize_officer_ref(key,self.catalog.rules)
             owner_city=next(city for city in state.cities.values() if ident in city.roster.officer_ids)
@@ -1182,14 +1190,17 @@ class ExpandedCampaign:
                 runan_refuge = runan_refuge or runan_campaign.refuge_plan(self, state, b)
                 if runan_refuge is not None:
                     withdrawing = runan_campaign.settle_refuge(self, state, runan_refuge)
+                    # The historical evacuation may restore a seat to Shu or
+                    # remove evacuees from another defender's roster.
+                    if last is not None:
+                        last = realm_support.last_city(state, target)
                 elif runan_campaign.refuge_leader(self, state, b) is not None:
                     state.extension[historical_campaigns.RECEIPTS][runan_campaign.PENDING] = state.turn
-            # Defenders escape to the nearest adjacent friendly city with room.
-            for ident in list(target.roster.officer_ids):
-                o=state.officers[ident]
-                homes=[state.cities[k] for k in self._neighbors(target.id,state) if k in state.cities and k!=source.id and state.cities[k].owner==target.owner and self._city_occupancy(state,state.cities[k])<self.catalog.rules.city_officer_capacity]
-                if homes:
-                    home=homes[0];home.roster.officer_ids.append(ident)
+            retreats = realm_support.retreat(self,state,target,source) if last is None else ()
+            for ident, home in retreats:
+                o = state.officers[ident]
+                if home is not None:
+                    home.roster.officer_ids.append(ident)
                 else:
                     held=(ident in defeated and diplomacy.capture(state,o,city=target.id,
                           captor=captor,origin=b['defender']))
@@ -1210,6 +1221,8 @@ class ExpandedCampaign:
                 claimants=[occupant] if occupant is not None else occupiers[:1]
             else:
                 claimants=occupiers[:1] or selected[:1]
+            if last is not None:
+                realm_support.settle_last_city(self,state,target,b['defender'],last)
             self._note(state,f'{self.faction_name(state,captor)}攻占{self.catalog.map_cities[target.id]["name"]}。')
             self._emit_event(state,'city_captured',person_ids=[state.officers[i].person_id for i in claimants],
                 city_ids=[target.id],factions=[captor,b['defender']],
@@ -1490,6 +1503,39 @@ class ExpandedCampaign:
             fields.add('observer_control')
             observer.validate_control(self.catalog,state)
         from . import agriculture
+        if 'city_revenue' in x:
+            from . import city_revenue
+            fields.add(city_revenue.FIELD)
+            city_revenue.validate(state)
+        if 'taxation' in x:
+            from . import taxation
+            fields.add(taxation.FIELD)
+            taxation.validate(self,state)
+        if 'fiscal_balance' in x:
+            from . import fiscal
+            fields.add(fiscal.FIELD)
+            if not fiscal.compatible(state, x[fiscal.FIELD]):
+                raise ValueError('Invalid fiscal balance rules')
+        if 'operational_rules' in x:
+            from . import operations
+            fields.add(operations.FIELD)
+            operations.validate(self, state)
+        if 'grain_delivery' in x:
+            from . import grain_delivery
+            fields.add(grain_delivery.FIELD)
+            if not grain_delivery.compatible(state, x[grain_delivery.FIELD]):
+                raise ValueError('Invalid grain delivery rules')
+        if 'food' in x:
+            from . import food
+            fields.add(food.FIELD)
+            food.validate(self,state)
+        if 'farmland' in x and (agriculture.FIELD not in x or 'city_development' not in x):
+            raise ValueError('Missing district economy')
+        for flag in ('terrain_march','farmland'):
+            if flag in x:
+                if x[flag] is not True:
+                    raise ValueError('Invalid campaign rules')
+                fields.add(flag)
         if agriculture.FIELD in x:
             fields.add(agriculture.FIELD)
             agriculture.validate(self, state)

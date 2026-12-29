@@ -2,9 +2,10 @@
 from itertools import combinations
 
 from . import economic_regions, local_staff
+from .local_portrait_data import WEIGHTS, PREVIOUS_WEIGHTS
 
 KEYS = tuple(f'kin-{i:02d}' for i in range(1, 361))
-EDITION = 2
+EDITION = 4
 REGIONS = (
     'plain', 'jiangdong', 'shu', 'south', 'steppe', 'northeast', 'wa', 'islands',
     'tarim', 'sogd', 'persia', 'central', 'gandhara', 'india', 'funan', 'pyu',
@@ -22,8 +23,8 @@ _GROUPS = {
     'sogd': 'sogd dayuan khwarazm',
     'persia': 'arsacid sasan balkh',
     'central': 'yueban wusun kangju',
-    'gandhara': 'taxila',
-    'india': 'madurai anuradhapura tamralipti',
+    'gandhara': 'taxila ujjain',
+    'india': 'madurai anuradhapura tamralipti paithan vijayapuri',
     'funan': 'funan linyi jinlin dunxun panpan langyaxiu yediao sidiao',
     'pyu': 'pyu shan',
 }
@@ -116,11 +117,42 @@ def _dual_faces(ordered, weights, gender, roll):
     return [dominant, KEYS[old+2], close]
 
 
-def descendant(weights, gender, roll, parent_faces, sibling=0, *, edition=EDITION):
-    if edition == 1 or len(weights) == 1:
+# Source order is fixed for saved children and computed once, not per child.
+_BY_REGION = {area: tuple(k for k in local_staff.NAMES if _LOOKUP[k] == area)
+              for area in REGIONS}
+
+
+def _family_face(ordered, gender, roll, blocked, culture, expanded):
+    pools = WEIGHTS if expanded else PREVIOUS_WEIGHTS
+    # Prefer a local home in the same region. Families without a matching
+    # home use one of the regional cultures, never the city of a later transfer.
+    for area in ordered:
+        locales = _BY_REGION[area]
+        if locales and (area not in REGIONS[:4] or culture in locales):
+            group = culture if culture in locales else locales[roll % len(locales)]
+            if all(f'local-{group}-{key}' in blocked for key, _ in pools[group][gender == 'female']):
+                return None
+            return local_staff.choose(group, gender, roll // len(locales), blocked, expanded=expanded)[1]
+        if expanded and area in REGIONS[:4]:
+            return local_staff.home_face(gender, roll, blocked)
+        choices = [local(area, gender)]
+        if area in REGIONS[:4]:
+            choices += [f'clerk-{i:02d}' for i in (range(8, 11) if gender == 'female' else range(1,8))]
+        free = [key for key in choices if key not in blocked]
+        if free:
+            return free[roll % len(free)]
+    # A fourth daughter may exhaust the three general women and her area's
+    # extra face when her mother is also a generated officer.
+    return next((local(area, gender) for area in REGIONS[:4] if local(area, gender) not in blocked), None)
+
+
+def descendant(weights, gender, roll, parent_faces, sibling=0, *, edition=EDITION, culture=None):
+    if edition == 1 or (edition == 2 and len(weights) == 1):
         return _original(weights, gender, roll, parent_faces, sibling)
     ordered = sorted(weights, key=lambda k: (-weights[k], k))
-    if len(ordered) == 2:
+    if len(ordered) == 1:
+        choices = []
+    elif len(ordered) == 2:
         choices = _dual_faces(ordered, weights, gender, roll)
     else:
         totals = {}
@@ -129,6 +161,19 @@ def descendant(weights, gender, roll, parent_faces, sibling=0, *, edition=EDITIO
             totals[style] = totals.get(style, 0) + weights[key]
         ranked = sorted(totals, key=lambda k: (-totals[k], k))
         choices = _multi_faces(min(4, len(ordered)), ranked, gender)
+    if edition >= 3:
+        # A single seed for the parents, a stable rank for each same-sex child.
+        # Reuse only after exhausting the pool, retaining all earlier assignments.
+        blocked, cycle = set(parent_faces), []
+        for i in range(sibling + 1):
+            face = next((k for k in choices if k not in blocked), None)
+            if face is None:
+                face = _family_face(ordered, gender, roll + 7919*i, blocked, culture, edition >= 4)
+            if face is None:
+                return cycle[sibling % len(cycle)]
+            blocked.add(face)
+            cycle.append(face)
+        return face
     available = [face for face in choices if face not in parent_faces]
     if len(weights) == 2 and sibling >= len(available):
         # All dedicated faces have been used by earlier siblings. Stay in
@@ -162,7 +207,7 @@ def _original(weights, gender, roll, parent_faces, sibling):
     if len(ordered) == 1 or sibling:
         if major == 'plain':
             choices += [f'clerk-{i:02d}' for i in (range(8,11) if gender == 'female' else range(1,8))]
-        locales = [key for key in local_staff.NAMES if _LOOKUP.get(key) == major]
+        locales = [key for key in local_staff.LEGACY_NAMES if _LOOKUP.get(key) == major]
         choices += [f'local-{key}-{i}' for key in locales
                     for i in ((4,5) if gender == 'female' else (1,2,3))]
     available = [x for x in choices if x not in parent_faces] or choices

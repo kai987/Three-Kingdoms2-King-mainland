@@ -58,15 +58,8 @@ body .portrait-frame img[src*="/assets/officers/"],
 body .portrait-frame img[data-face-crop]{object-fit:cover;object-position:center;image-rendering:auto}
 body .portrait-frame img[data-face-crop]{transform-origin:0 0}
 /* Match the normalized portrait crops used by the battle renderer. */
-body .portrait-frame img[data-face-crop="51"]{transform:scale(1.960784314) translate(-24.5%,-7%)}
-body .portrait-frame img[data-face-crop="55"]{transform:scale(1.818181818) translate(-22.5%,-7%)}
-body .portrait-frame img[data-face-crop="56"]{transform:scale(1.785714286) translate(-22%,-7%)}
 body .portrait-frame img[data-face-crop="69"]{transform:scale(1.449275362) translate(-15.5%,-7%)}
 body .portrait-frame img[data-face-crop="76"]{transform:scale(1.315789474) translate(-12%,-7%)}
-body .portrait-frame img[data-face-crop="royal-102"]{transform:scale(1.341176471) translate(-8.133971292%,0%)}
-body .portrait-frame img[data-face-crop="royal-133"]{transform:scale(1.341176471) translate(-10.60606061%,0%)}
-body .portrait-frame img[data-face-crop="royal-159"]{transform:scale(1.341176471) translate(-12.67942584%,0%)}
-body .portrait-frame img[data-face-crop="royal-190"]{transform:scale(1.341176471) translate(-15.15151515%,0%)}
 
 /* Mirror only the painting. The seal and the name must always read normally.
    Object-position pins the source landmark to the same relative point of the
@@ -238,8 +231,49 @@ img[data-face-crop="s900"]{--face-half:45%;--face-zoom:1.1111111111}
 img[data-face-crop="s910"]{--face-half:45.5%;--face-zoom:1.0989010989}
 img[data-face-crop="s920"]{--face-half:46%;--face-zoom:1.0869565217}
 img[data-face-crop="s930"]{--face-half:46.5%;--face-zoom:1.0752688172}
+img[data-face-crop="s1000"]{--face-half:50%;--face-zoom:1}
 img[data-face-crop="s940"]{--face-half:47%;--face-zoom:1.0638297872}
 
 body .portrait-frame .portrait-placeholder,body .civil-staff-placeholder{
  background:#18322d url("assets/court/attributes.webp") 100% 100%/300% 300% no-repeat
 }
+
+/* Reframed portraits, horizontal limit 25 degrees */
+img[data-face-crop="s490"]{--face-half:24.5%;--face-zoom:2.0408163265}
+
+/* These portraits already include the full crown or hairstyle. */
+body .portrait-frame img:is([data-court-daily],[data-mian],[src*="/bust/"]),
+body img[data-civil-portrait][src*="/bust/"]{object-position:50% 0}
+/* Match the roster's square chest-up composition on cards and in dialogue.
+   Preserve the existing slot width, including compact layouts. */
+body img[data-civil-portrait]:is(.civil-staff-portrait,.event-staff-face):is([src*="/bust/local-"],[src*="/bust/clerk-"],[src*="/frontier/kin-"][width="274"]){
+ aspect-ratio:1;height:auto;object-fit:contain;
+}
+/* Keep wide hairstyles inside the frame in the roster and family book. */
+body .portrait-frame:has(img:is([src*="/bust/"],[src*="/frontier/kin-"][width="274"])){aspect-ratio:1;width:auto}
+body .portrait-frame img:is([src*="/bust/"],[src*="/frontier/kin-"][width="274"]){object-fit:contain}
+/* The wide horizontal boards on the Han trio, Cao Huan and Sun Xiu are
+   already framed at the edges. Oblique boards leave space beside the head. */
+body .portrait-frame img[data-mian]{object-fit:contain;background:#0a211f}
+body .portrait-frame img[data-mian]:not([src*="/ceremony/"]){
+ object-fit:cover;object-position:50% 0
+}
+body .portrait-detail .portrait-frame:has(img[data-mian][src*="/ceremony/"]){
+ width:160px;height:160px;max-width:100%
+}
+@media(max-width:600px){
+ body .portrait-detail .portrait-frame:has(img[data-mian][src*="/ceremony/"]){width:120px;height:120px}
+}
+.court-dress{margin-block:.6rem}
+.court-dress summary{color:#ffdf9e;cursor:pointer;padding:.35rem 0}
+.court-dress .portrait-detail{display:block;width:min(100%,320px);margin:.5rem auto}
+.court-dress .portrait-detail .portrait-frame:has(img[data-mian]){width:100%;height:auto;aspect-ratio:4/5}
+body .court-dress .portrait-detail .portrait-frame:has(img[data-mian][src*="/ceremony/"]){width:100%;height:auto;aspect-ratio:1}
+
+/* Officer busts include the full helmet, headroom, shoulders and scenery.
+   Keep their native square frame even in small lists and the expanded ceremony. */
+body .portrait-frame:has(img:is([src*="/assets/officers/"],[src*="/assets/court/rulers/"],[src*="/frontier/world-zhouhu-"])){
+ aspect-ratio:1;width:auto
+}
+body .portrait-frame img:is([src*="/assets/officers/"],[src*="/assets/court/rulers/"],[src*="/frontier/world-zhouhu-"]){object-fit:contain}
+body .court-dress .portrait-detail .portrait-frame:has(img[data-mian]){width:100%;height:auto;aspect-ratio:1}

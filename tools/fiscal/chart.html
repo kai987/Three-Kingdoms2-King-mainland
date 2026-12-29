@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賦役與小勢力 · 五年對照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e8;color:#1d312e;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header div{width:min(1100px,94%);margin:auto}header{padding:24px 0;background:#102e2b;color:#fff7df;border-bottom:4px solid #bd984b}
+h1,h2{font-family:serif;margin:0}h1{font-size:clamp(25px,4vw,36px)}h2{font-size:22px}small{font-size:14px}p{margin:8px 0}
+header small{color:#ead399;letter-spacing:.08em}article{padding:18px;margin:18px 0;background:#fffefa;border:1px solid #dcd5c4;border-radius:5px}
+.controls,.values{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.controls{margin:14px 0}select,button{background:white;border:1px solid #a39d8c;border-radius:4px;font:inherit;color:inherit;padding:6px 10px;cursor:pointer;max-width:100%}
+label{display:flex;align-items:center;gap:8px}strong{font-size:1.15em}input{width:100%;accent-color:#126253}svg{width:100%;display:block}
+.values b{font-size:1.12em}.a,.b{display:flex;gap:6px;align-items:center}.a:before,.b:before{content:'';width:22px;border-top:3px dashed #994226}.b:before{border-top:3px solid #126253}
+#status{color:#863310;font-weight:650}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 11px;text-align:right;border-bottom:1px solid #e2dfd6;white-space:nowrap}th{color:#405950}
+td:first-child,th:first-child{text-align:left}tr.chosen{background:#e2efe9}button{padding:3px 8px}button:hover{background:#194d44;color:white}section{overflow:auto;margin:8px 0}
+footer{padding-bottom:40px}a{color:#144e46}
+@media(max-width:560px){article{padding:12px}.controls,.values{gap:7px}select{padding:5px}td,th{padding:6px}body{font-size:15px}}
+</style>
+<header><div><small>全圖觀戰　／　賦役 ⑰ 與 ⑰改</small><h1>留俸、施政與小勢力的五年變化</h1></div></header>
+<main>
+<article>
+<h2>三個種子的整體結果</h2>
+<p id="status"></p>
+<section><table><thead><tr><th>種子</th><th>欠俸官員／百城旬</th><th>冬季缺糧城旬</th><th>首年失城率</th><th>五年失城率</th><th>越界局數</th></tr></thead><tbody id="summary"></tbody></table></section>
+<small>左為⑰，右為⑰改。欠俸按每旬仍有欠俸記錄的官員人次計算。冬季指十二月至二月。失城率只追蹤開局有一、二城的勢力，統計指定旬末已無城池的比例。合計以原始分子、分母加總。</small>
+</article>
+<article id="explore">
+<h2>逐旬對照</h2>
+<div class="controls">
+<label>劇本<select id="key"></select></label><label>種子<select id="seed"></select></label>
+<label>指標<select id="metric"><option value="5">每百城旬欠俸官員</option><option value="6">小勢力失城率</option><option value="4">缺糧城旬比例</option><option value="1">城庫總金</option><option value="2">官倉總糧</option><option value="3">總人口</option></select></label>
+</div>
+<svg id="chart" role="img" aria-label="同一開局的兩組逐旬數值"></svg>
+<input type="range" min="1" max="180" value="180" id="turn" aria-label="從開局起算的旬次">
+<div class="values" aria-live="polite"><strong id="stamp"></strong><span class="a">⑰ <b id="va"></b></span><span class="b">⑰改 <b id="vb"></b></span><span id="change"></span></div>
+<p id="note"></p><small id="issues"></small>
+</article>
+<article>
+<h2>同種子的各劇本期末值</h2>
+<p>選取劇本可查看曲線。百分比變化以⑰為分母，分母不足一時按一計。</p>
+<section><table><thead><tr><th>劇本</th><th>欠俸人次／百城旬</th><th>無城小勢力／開局</th><th>金變化</th><th>糧變化</th><th>人口變化</th><th>越界項目</th></tr></thead><tbody id="all"></tbody></table></section>
+<small>每旬比較全圖金、糧、人口，允許偏差 5%，各勢力為 15%。僅一組持有城池也算越界。冬季缺糧、小勢力失城和欠俸各允許惡化 2 個百分點或同口徑單位。</small>
+</article><footer>帳面差異也受戰局與勢力消長影響。此處保留未通過的局次。<a href="report/cases.csv">下載逐局資料</a> · <a href="report/exceptions.csv.gz">逐筆例外</a></footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const el=id=>document.getElementById(id),fmt=(v,d=2)=>v.toLocaleString('zh-Hant',{maximumFractionDigits:d,minimumFractionDigits:d});
+const pct=v=>fmt(v)+'%',pair=(p,s='')=>fmt(p[0])+s+' → '+fmt(p[1])+s;
+const names={world:'全圖',realm:'勢力',oneSided:'存續',winter:'冬荒',arrears:'欠俸',smallLoss:'失城'};
+const flags=k=>Object.keys(data.cases[k]).map(v=>names[v]||v).join('、')||'無';
+const loss=r=>pair([100*r.base/r.size,100*r.trial/r.size],'%');
+for(const k of data.keys)el('key').add(new Option(k,k));
+for(const s of data.seeds)el('seed').add(new Option(s,s));
+for(const [n,r] of [...Object.entries(data.bySeed),['合計',data.summary]]){
+ el('summary').insertAdjacentHTML('beforeend','<tr><td>'+n+'</td><td>'+pair(r.rates.pay)+'</td><td>'+pair(r.rates.winter,'%')+'</td><td>'+loss(r.loss[36])+'</td><td>'+loss(r.loss[180])+'</td><td>'+r.failed+' / '+r.scenarios+'</td></tr>');
+}
+el('status').textContent='共 '+data.summary.scenarios+' 對，每局 180 旬。'+data.summary.failed+' 對至少一項越界。';
+function pathKey(key=el('key').value){return el('seed').value+'/'+key}
+function series(rows,m,size){
+ let count=0,sum=0;
+ return rows.slice(1).map(row=>{
+  if(m===6)return row[6]*100/size;
+  if(m!==4&&m!==5)return row[m];
+  count+=row[0];sum+=row[m];return sum*100/count;
+ });
+}
+function render(){
+ const key=pathKey(), [size,x,y]=data.series[key],m=+el('metric').value,t=+el('turn').value;
+ const a=series(x,m,size),b=series(y,m,size),v=a[t-1],u=b[t-1];
+ const svg=el('chart'),w=Math.max(300,svg.clientWidth),h=w>650?304:256,l=w>650?82:63,r=w-15;
+ const X=i=>l+(r-l)*i/179,top=Math.max(1,...a,...b)*1.07,Y=z=>h-32-(h-54)*z/top;
+ let s='';
+ const label=(x,y,txt,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="#46605a" font-size="12" text-anchor="'+anchor+'">'+txt+'</text>';
+ for(let i=0;i<=4;i++){
+  const val=i*top/4,y=Y(val);
+  s+='<path d="M'+l+' '+y+'H'+r+'" stroke="#ddd9ce"/>'+label(l-7,y+4,val>10000?fmt(val/10000,1)+'萬':fmt(val,val<10?1:0),'end');
+ }
+ for(const j of [1,36,72,108,144,180])s+=label(X(j-1),h-10,j);
+ for(const [values,color,dash] of [[a,'#994226','7 4'],[b,'#126253','none']]){
+  s+='<polyline stroke="'+color+'" fill="none" stroke-width="2.4" stroke-dasharray="'+dash+'" points="'+values.map((y,i)=>X(i)+','+Y(y)).join(' ')+'"/>';
+  s+='<circle cx="'+X(t-1)+'" cy="'+Y(values[t-1])+'" fill="'+color+'" r="4"/>';
+ }
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=s+'<path d="M'+X(t-1)+' 10 V'+(h-32)+'" stroke="#746c58"/>';
+ const unit=m===4||m===6?'%':'',dec=m>=4?2:0;
+ el('stamp').textContent='第 '+t+' 旬';
+ el('va').textContent=fmt(v,dec)+unit;el('vb').textContent=fmt(u,dec)+unit;
+ el('change').textContent='差值 '+(u>v?'+':'')+fmt(u-v,dec)+(unit?' 個百分點':'');
+ el('note').textContent=m===6?'本局開局小勢力 '+size+' 家。':m>=4?'由第一旬累計至選定旬，包含全部月份。':'本旬末所有非中立城池的合計。';
+ el('issues').textContent='此局五年間越界的項目　'+flags(key);
+}
+function table(){
+ const body=el('all');body.innerHTML='';
+ for(const key of data.keys){
+  const [n,a,b]=data.series[pathKey(key)],last=a.at(-1),trial=b.at(-1);
+  const tr=document.createElement('tr');
+  if(el('key').value===key)tr.className='chosen';
+  const button=document.createElement('button');button.textContent=key;
+  button.onclick=()=>{el('key').value=key;update();el('explore').scrollIntoView()};
+  tr.insertCell().append(button);
+  tr.insertCell().textContent=pair([series(a,5,n).at(-1),series(b,5,n).at(-1)]);
+  tr.insertCell().textContent=last[6]+' → '+trial[6]+' / '+n;
+  for(const i of [1,2,3])tr.insertCell().textContent=pct(100*(trial[i]-last[i])/Math.max(1,last[i]));
+  tr.insertCell().textContent=flags(pathKey(key));body.append(tr);
+ }
+}
+function update(){render();table()}
+el('key').onchange=el('seed').onchange=update;
+el('metric').onchange=el('turn').oninput=render;
+window.addEventListener('resize',render);update();
+</script></html>

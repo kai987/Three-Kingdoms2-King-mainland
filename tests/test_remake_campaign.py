@@ -78,7 +78,9 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(self.game.catalog.name(999), '伊籍')
         self.assertEqual(len(self.game.catalog.definitions), 1083)
         self.assertEqual(len(self.game.state.officers), 7)
-        self.assertEqual(self.game.catalog.rules.city_officer_capacity, 99)
+        # Catalog upgrades the original 99-seat data to the shared live limit.
+        self.assertEqual(self.game.catalog.rules.city_officer_capacity, 100)
+        self.assertEqual(self.game.state.cities['xiangyang'].roster.rules.city_officer_capacity, 100)
         self.game.validate(self.game.state)
 
     def test_invalid_commands_preserve_state_rng_and_revision(self):

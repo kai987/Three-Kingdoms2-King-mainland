@@ -1,0 +1,79 @@
+{
+  "frozen": {
+    "回查原稿补顶": 951,
+    "暂留": 34,
+    "重绘角度": 312,
+    "复核顶缘": 15,
+    "复核原稿清晰度": 4
+  },
+  "persons": 1234,
+  "files": 1282,
+  "slots": {
+    "painting": 1233,
+    "daily": 3,
+    "later": 41,
+    "royal": 3,
+    "laterDaily": 1,
+    "mainRoyal": 1
+  },
+  "originals": 243,
+  "candidates": 2669,
+  "screening": {
+    "usable": 1951,
+    "angle": 496,
+    "edge": 154,
+    "review": 32,
+    "angle+edge": 35,
+    "match": 1
+  },
+  "side": {
+    "274": 797,
+    "280": 3,
+    "304": 2,
+    "305": 134,
+    "306": 49,
+    "408": 66,
+    "409": 2,
+    "410": 146,
+    "512": 15,
+    "619": 54,
+    "621": 4,
+    "1254": 10
+  },
+  "passes": {
+    "2": 1282
+  },
+  "yaw": [
+    -24.8354,
+    2.1895775,
+    24.949795
+  ],
+  "pitch": [
+    -9.986065,
+    -0.17075,
+    15.996925000000001
+  ],
+  "direction": {
+    "F": 433,
+    "LU": 56,
+    "RU": 64,
+    "L": 354,
+    "R": 375
+  },
+  "margin": [
+    0.01824817518248175,
+    0.06569343065693431,
+    0.3114754098360656
+  ],
+  "margin_below_target": 164,
+  "margin_in_target": 1008,
+  "margin_above_target": 110,
+  "previous_similarity": [
+    0.62473,
+    0.8927069999999999,
+    0.979563
+  ],
+  "same_person_pairs": 98,
+  "other_person_pairs_flagged": 1748,
+  "previously_flagged_in_other": 117
+}

@@ -1,0 +1,73 @@
+{
+  "preview": [
+    "0.46",
+    "saturate(0.82)",
+    "color"
+  ],
+  "live": [
+    "0.46",
+    "saturate(0.82)",
+    "color"
+  ],
+  "names": [
+    "漢",
+    "漢",
+    "漢",
+    "漢",
+    "漢",
+    "漢",
+    "漢",
+    "漢",
+    "漢"
+  ],
+  "own": [
+    "chenliu",
+    "donglai",
+    "henan",
+    "jingzhao",
+    "langya",
+    "liang",
+    "pengcheng",
+    "shuofang",
+    "taishan",
+    "wei",
+    "wuyuan",
+    "xiyu",
+    "xuantu",
+    "yan",
+    "youbeiping",
+    "yunzhong"
+  ],
+  "sizes": [
+    [
+      1536,
+      1076,
+      1076
+    ],
+    [
+      1024,
+      652,
+      652
+    ],
+    [
+      768,
+      756,
+      756
+    ],
+    [
+      390,
+      378,
+      378
+    ],
+    [
+      360,
+      348,
+      348
+    ]
+  ],
+  "full": [
+    728,
+    728
+  ],
+  "errors": []
+}

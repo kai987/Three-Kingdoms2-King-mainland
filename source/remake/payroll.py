@@ -56,9 +56,10 @@ def wage(officer):
 
 def _paid_roster(state, city):
     ruler = state.extension.get('leaders', {}).get(city.owner)
+    released = state.extension.get('civil_staff', {}).get('discharges', {})
     for ident in city.roster.officer_ids:
         officer = state.officers[ident]
-        if ident != ruler and officer.alive and officer.faction_id == city.owner:
+        if ident not in released and ident != ruler and officer.alive and officer.faction_id == city.owner:
             yield officer
 
 
@@ -88,6 +89,20 @@ def pay_city(state, city, previous, shortfalls):
     wages = [wage(officer) for officer in roster]
     totals = {field: sum(due[field] for due in wages) for field in ('gold', 'grain')}
     available = {field: min(getattr(city, field), total) for field, total in totals.items()}
+    # Posted only by settle_payroll, once per month. A grain equivalent
+    # counts toward the receipt, never toward treasury cash.
+    stipend = (state.extension['taxation']['cities'][city.id]['stipend']
+               if 'fiscal_balance' in state.extension else {})
+    credit = stipend.get('gold', 0)
+    if state.extension.get('fiscal_balance') in (2, 3, 4):
+        bill = state.extension['taxation']['cities'][city.id].get('settlement', {})
+        credit += bill.get('covered', 0)
+        available['gold'] -= bill.get('issued', 0)
+    extra = stipend.get('grain', 0)
+    if (available['gold'] < 0 or credit > totals['gold']-available['gold']
+            or extra > city.grain-available['grain']):
+        raise ValueError('Stale payroll quote')
+    available['gold'] += credit
     prefix = dict(gold=0, grain=0)
     receipts = {}
     for officer, due in zip(roster, wages):
@@ -105,8 +120,8 @@ def pay_city(state, city, previous, shortfalls):
                     row['stopped_turns'] = prior['stopped_turns']
             shortfalls[key] = row
         receipts[officer.runtime_id] = row
-    city.gold -= available['gold']
-    city.grain -= available['grain']
+    city.gold -= available['gold'] - credit
+    city.grain -= available['grain'] + extra
     return receipts
 
 
@@ -127,7 +142,8 @@ def prune(game, state):
     for key, row in list(rows.items()):
         ident = deserialize_officer_ref(key, game.catalog.rules)
         officer = state.officers.get(ident)
-        if (officer is None or not officer.alive or officer.faction_id != row['owner']
+        if (ident in state.extension.get('civil_staff', {}).get('discharges', {})
+                or officer is None or not officer.alive or officer.faction_id != row['owner']
                 or ident == leaders.get(row['owner'])):
             del rows[key]
     if not rows:

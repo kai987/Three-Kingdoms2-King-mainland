@@ -4,7 +4,7 @@
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const choose=(locale,tc,ja)=>locale==='ja'?ja:tc;
  const defaults=Object.freeze({enabled:false,target_loyalty:90,gold_budget:100,gold_floor:100,treasure_floor:1,prefer:'gold'});
- const policyLimits=Object.freeze({target_loyalty:[1,100],gold_budget:[0,1000000],gold_floor:[0,100000000],treasure_floor:[0,99]});
+ const policyLimits=Object.freeze({target_loyalty:[1,100],gold_budget:[0,1000000],gold_floor:[0,100000000],treasure_floor:[0,100]});
  function bounded(value,max,min=0){const n=Number(value);return Math.max(min,Math.min(max,Number.isFinite(n)?Math.trunc(n):min));}
  function ref(value){
   if(root.GameOfficerChoices?.ref)return root.GameOfficerChoices.ref(value);
@@ -15,7 +15,7 @@
  }
  const data=view=>view?.catalog?.treasury||null;
  const city=(view,id)=>data(view)?.cities?.[id]||null;
- const count=(view,id)=>bounded(view?.game?.extension?.treasury?.cities?.[id]?.treasure??city(view,id)?.treasure??0,99);
+ const count=(view,id)=>bounded(view?.game?.extension?.treasury?.cities?.[id]?.treasure??city(view,id)?.treasure??0,100);
  const person=(view,id)=>view?.game?.officers?.[id];
  const ruler=(view,id)=>root.GameOfficerChoices?.isRuler?.(id,view?.game?.extension?.leaders)===true;
  const name=(view,id)=>view?.catalog?.names?.[String(id)]||view?.catalog?.library?.find(p=>String(p.id)===String(id))?.name||String(id??'');
@@ -54,7 +54,7 @@
   if(!city(view,id)&&!view?.game?.extension?.treasury?.cities?.[id])return '';
   if(bilingual)return ['zh-Hant','ja'].map(language=>`<div data-locale-only="${language}" data-l10n-native="${language}">${summary(view,id,{locale:language,bilingual:false})}</div>`).join('');
   const current=city(view,id),governor=current?current.governor:view?.game?.extension?.treasury?.cities?.[id]?.governor;
-  return `<p class="small treasury-city-summary" data-l10n-native="${locale}">${choose(locale,'寶','宝')} <strong data-city-treasure="${escape(id)}">${count(view,id)}</strong>/99 · ${choose(locale,'太守','太守')} ${escape(governor===null||governor===undefined?choose(locale,'尚無適任者','該当者なし'):translated(name(view,governor),locale))}</p>`;
+  return `<p class="small treasury-city-summary" data-l10n-native="${locale}">${choose(locale,'寶','宝')} <strong data-city-treasure="${escape(id)}">${count(view,id)}</strong>/100 · ${choose(locale,'太守','太守')} ${escape(governor===null||governor===undefined?choose(locale,'尚無適任者','該当者なし'):translated(name(view,governor),locale))}</p>`;
  }
  function create(options={}){
   const doc=options.document||root.document,dialog=options.dialog||doc?.querySelector?.('#dialog'),i18n=options.i18n||root.GameI18n;
@@ -87,13 +87,13 @@
   }
   function update(){
    if(!active||!showing())return;
-   const source=row(),view=getView(),writable=canWrite(),available=actors(),selected=ref(active.actor),eligible=available.some(id=>id===selected),stock=count(view,active.city),saleMax=Math.min(stock,bounded(source?.sell_max??0,99));
+   const source=row(),view=getView(),writable=canWrite(),available=actors(),selected=ref(active.actor),eligible=available.some(id=>id===selected),stock=count(view,active.city),saleMax=Math.min(stock,bounded(source?.sell_max??0,100));
    const sale=query('#treasury-sell-amount');if(sale){active.sale=bounded(active.sale,saleMax,saleMax?1:0);sale.max=String(saleMax);sale.min=String(saleMax?1:0);sale.value=String(active.sale);}
    const quote=rewardPreview(view,active.city,active.target,active.kind,active.amounts[active.kind]),amount=query('#treasury-reward-amount');
    active.amounts[active.kind]=quote.amount;
    if(amount){amount.max=String(quote.max);amount.min=String(quote.max?1:0);amount.value=String(quote.amount);}
    const set=(id,disabled)=>{const button=query('#'+id);if(button)button.disabled=disabled;};
-   set('treasury-search',!writable||!bookReady('search_treasure')||!source?.can_search||!eligible||stock>=99||(view?.game?.cities?.[active.city]?.gold??0)<(source?.search_fee??20));
+   set('treasury-search',!writable||!bookReady('search_treasure')||!source?.can_search||!eligible||stock>=100||(view?.game?.cities?.[active.city]?.gold??0)<(source?.search_fee??20));
    set('treasury-sell',!writable||!bookReady('sell_treasure')||!source?.can_sell||!eligible||active.sale<1||saleMax<1);
    set('treasury-sell-max',pending||saleMax<1);
    set('treasury-reward',!writable||!bookReady('reward_officer')||!source?.can_reward||!quote.valid);
@@ -113,23 +113,23 @@
    if(!active||!matches(active)||!row()||typeof openDialog!=='function')return false;
    const leadershipOf=id=>person(view,id)?.profile?.leadership??50;
    reconcile();const source=row(),view=getView(),p=active.policy,candidates=sortActors(source.governor_candidates,view).sort((a,b)=>leadershipOf(b)-leadershipOf(a)),available=actors(),eligible=targets(),governor=source.governor;
-   const maxSale=Math.min(count(view,active.city),bounded(source.sell_max??0,99));
+   const maxSale=Math.min(count(view,active.city),bounded(source.sell_max??0,100));
    const governorMode={manual:text('指定','指定'),historical:text('劇本指定','シナリオの初期任命'),auto:text('自動','自動')};
    const body=`<div class="treasury-panel" data-treasury-dialog data-treasury-city="${escape(active.city)}" data-l10n-native="${locale()}">${summary(view,active.city,{locale:locale(),bilingual:false})}${bookHint()}<p class="small" id="treasury-boundary" role="status"></p>${feedback()}
     <fieldset><legend>${text('太守任命','太守の任命')}</legend><p class="small" data-treasury-governor>${text('目前太守','現在の太守')}：${governor===null||governor===undefined?text('尚無適任者','該当者なし'):'統率 '+leadershipOf(governor)+' · '+escape(officerLabel(governor))} · ${governorMode[source.governor_mode]||governorMode.auto}</p><p class="small">${text('太守統率越高，據點反擊越強，城門承受的損傷越少。','太守の統率が高いほど、拠点の反撃が強まり、城門が受ける損傷が減ります。')}</p>${select('treasury-governor',text('指定太守','太守を指定'),active.governor,[[null,text('自動（統率優先）','自動（統率優先）')],...candidates.map(id=>[id,'統率 '+leadershipOf(id)+' · '+officerLabel(id)])])}<button id="treasury-set-governor" data-treasury-confirm>${text('確認太守任命','太守の任命を確定')}</button></fieldset>
-    <fieldset><legend>${text('尋寶與出售','宝の探索と売却')}</legend>${select('treasury-actor',text('執行武將','実行武将'),active.actor,available.map(id=>[id,officerLabel(id)]))}<p class="small" id="treasury-actor-summary"></p><p class="small" id="treasury-search-preview"></p>${bookHint('search_treasure')}<button id="treasury-search" data-treasury-confirm>${text('確認尋寶','宝の探索を確定')}</button><div class="treasury-amount">${number('treasury-sell-amount',text('出售寶物數量','売却する宝の数'),active.sale,maxSale,maxSale?1:0)}<button id="treasury-sell-max" data-treasury-max>${text('最大值','最大')}</button></div><p class="small" id="treasury-sell-preview"></p>${bookHint('sell_treasure')}<button id="treasury-sell" data-treasury-confirm>${text('確認出售','売却を確定')}</button><p class="small">${text('尋寶與出售使用全勢力共用命令書，可連續投入同一城。每城最多99件寶。','探索・売却は勢力共通の命令書を使い、同じ都市で続けて実行できます。各都市の宝は99個までです。')}</p></fieldset>
+    <fieldset><legend>${text('尋寶與出售','宝の探索と売却')}</legend>${select('treasury-actor',text('執行武將','実行武将'),active.actor,available.map(id=>[id,officerLabel(id)]))}<p class="small" id="treasury-actor-summary"></p><p class="small" id="treasury-search-preview"></p>${bookHint('search_treasure')}<button id="treasury-search" data-treasury-confirm>${text('確認尋寶','宝の探索を確定')}</button><div class="treasury-amount">${number('treasury-sell-amount',text('出售寶物數量','売却する宝の数'),active.sale,maxSale,maxSale?1:0)}<button id="treasury-sell-max" data-treasury-max>${text('最大值','最大')}</button></div><p class="small" id="treasury-sell-preview"></p>${bookHint('sell_treasure')}<button id="treasury-sell" data-treasury-confirm>${text('確認出售','売却を確定')}</button><p class="small">${text('尋寶與出售使用全勢力共用命令書，可連續投入同一城。每城最多100件寶。','探索・売却は勢力共通の命令書を使い、同じ都市で続けて実行できます。各都市の宝は100個までです。')}</p></fieldset>
     <fieldset><legend>${text('賞賜武將','武将に褒美を与える')}</legend><p class="small">${text('由已生效的太守經辦；勢力可賞賜太守本人，目前君主不列為賞賜目標。使用全勢力共用命令書。','保存済みの太守が担当します。勢力から太守自身への褒美も可能ですが、現在の君主は対象外です。勢力共通の命令書を使います。')}</p>${select('treasury-reward-officer',text('賞賜對象（忠誠低者優先）','対象（忠誠の低い順）'),active.target,eligible.map(target=>[target.id,officerLabel(target.id)]))}${select('treasury-reward-kind',text('賞賜種類','褒美の種類'),active.kind,[['gold',text('金錢（每次最多100金）','資金（1回100まで）')],['treasure',text('寶物（每次1件）','宝（1回1個）')]])}<div class="treasury-amount">${number('treasury-reward-amount',text('賞賜數量','与える数'),active.amounts[active.kind],100)}<button id="treasury-reward-max" data-treasury-max>${text('最大值','最大')}</button></div><p id="treasury-reward-preview" role="status" aria-live="polite"></p>${bookHint('reward_officer')}<button id="treasury-reward" class="primary" data-treasury-confirm>${text('確認賞賜','褒美を確定')}</button><p class="small">${text('以下預覽依本作太守德值與賞賜規則計算，忠誠最高100；不是已還原的原版ROM公式。未確認不扣資源、不抽取事件。','予測は本作の太守の徳と褒美のルールで計算し、忠誠の上限は100です。原作ROMから復元した計算式ではありません。確定前に資源消費や抽選は起こりません。')}</p></fieldset>
-    <fieldset><legend>${text('全勢力自動賞賜方針','勢力全体の自動褒美方針')}</legend><label class="domestic-toggle"><input id="treasury-policy-enabled" type="checkbox" ${p.enabled?'checked':''}>${text('啟用自動賞賜','自動褒美を有効にする')}</label><div class="domestic-input-grid">${number('treasury-policy-target',text('目標忠誠','忠誠の目標'),p.target_loyalty,100,1)}${number('treasury-policy-budget',text('全勢力每旬金錢預算','勢力全体・1旬の資金予算'),p.gold_budget,1000000)}${number('treasury-policy-gold-floor',text('各城保留金錢','各都市に残す資金'),p.gold_floor,100000000)}${number('treasury-policy-treasure-floor',text('各城保留寶物','各都市に残す宝'),p.treasure_floor,99)}</div>${select('treasury-policy-prefer',text('優先賞賜種類','優先する褒美'),p.prefer,[['gold',text('優先金錢','資金を優先')],['treasure',text('優先寶物','宝を優先')]])}<p class="small">${text('儲存後由各城太守依行動與庫存條件執行。目標忠誠是自動方針，不限制手動賞賜；玩家與AI使用相同規則。','保存後、各都市の太守が行動・在庫の条件に従って実行します。忠誠目標は自動方針であり、手動の褒美の上限ではありません。プレイヤーとAIは同じルールです。')}</p><button id="treasury-save-policy" data-treasury-confirm>${text('儲存自動賞賜方針','自動褒美方針を保存')}</button></fieldset></div>`;
+    <fieldset><legend>${text('全勢力自動賞賜方針','勢力全体の自動褒美方針')}</legend><label class="domestic-toggle"><input id="treasury-policy-enabled" type="checkbox" ${p.enabled?'checked':''}>${text('啟用自動賞賜','自動褒美を有効にする')}</label><div class="domestic-input-grid">${number('treasury-policy-target',text('目標忠誠','忠誠の目標'),p.target_loyalty,100,1)}${number('treasury-policy-budget',text('全勢力每旬金錢預算','勢力全体・1旬の資金予算'),p.gold_budget,1000000)}${number('treasury-policy-gold-floor',text('各城保留金錢','各都市に残す資金'),p.gold_floor,100000000)}${number('treasury-policy-treasure-floor',text('各城保留寶物','各都市に残す宝'),p.treasure_floor,100)}</div>${select('treasury-policy-prefer',text('優先賞賜種類','優先する褒美'),p.prefer,[['gold',text('優先金錢','資金を優先')],['treasure',text('優先寶物','宝を優先')]])}<p class="small">${text('儲存後由各城太守依行動與庫存條件執行。目標忠誠是自動方針，不限制手動賞賜；玩家與AI使用相同規則。','保存後、各都市の太守が行動・在庫の条件に従って実行します。忠誠目標は自動方針であり、手動の褒美の上限ではありません。プレイヤーとAIは同じルールです。')}</p><button id="treasury-save-policy" data-treasury-confirm>${text('儲存自動賞賜方針','自動褒美方針を保存')}</button></fieldset></div>`;
    if(openDialog(text(`寶物與賞賜 · ${label(cityName(active.city))}`,`宝と褒美・${label(cityName(active.city))}`),body,`<button data-cancel>${text('返回戰役','戦役へ戻る')}</button>`)===undefined)return false;
    query('#treasury-actor').onchange=()=>{if(!pending){active.actor=ref(query('#treasury-actor').value);update();}};
    query('#treasury-governor').onchange=()=>{if(!pending)active.governor=query('#treasury-governor').value===''?null:ref(query('#treasury-governor').value);};
    query('#treasury-reward-officer').onchange=()=>{if(!pending){active.target=ref(query('#treasury-reward-officer').value);update();}};
    query('#treasury-reward-kind').onchange=()=>{if(!pending){active.kind=query('#treasury-reward-kind').value==='treasure'?'treasure':'gold';update();}};
    for(const[id,apply]of [['treasury-sell-amount',input=>{active.sale=input.value;}],['treasury-reward-amount',input=>{active.amounts[active.kind]=input.value;}]]){const input=query('#'+id);input.oninput=input.onchange=input.onblur=()=>{if(!pending){apply(input);update();}};}
-   query('#treasury-sell-max').onclick=()=>{if(!pending){active.sale=Math.min(count(getView(),active.city),bounded(row()?.sell_max??0,99));update();}};
+   query('#treasury-sell-max').onclick=()=>{if(!pending){active.sale=Math.min(count(getView(),active.city),bounded(row()?.sell_max??0,100));update();}};
    query('#treasury-reward-max').onclick=()=>{if(!pending){active.amounts[active.kind]=rewardPreview(getView(),active.city,active.target,active.kind,active.amounts[active.kind]).max;update();}};
-   query('#treasury-search').onclick=()=>submit('search_treasure',()=>({city:active.city,actor:ref(active.actor)}),()=>row()?.can_search===true&&count(getView(),active.city)<99&&(getView()?.game?.cities?.[active.city]?.gold??0)>=(row()?.search_fee??20)&&actors().includes(ref(active.actor)));
-   query('#treasury-sell').onclick=()=>submit('sell_treasure',()=>({city:active.city,actor:ref(active.actor),amount:active.sale}),()=>row()?.can_sell===true&&actors().includes(ref(active.actor))&&active.sale>=1&&active.sale<=Math.min(count(getView(),active.city),bounded(row()?.sell_max??0,99)));
+   query('#treasury-search').onclick=()=>submit('search_treasure',()=>({city:active.city,actor:ref(active.actor)}),()=>row()?.can_search===true&&count(getView(),active.city)<100&&(getView()?.game?.cities?.[active.city]?.gold??0)>=(row()?.search_fee??20)&&actors().includes(ref(active.actor)));
+   query('#treasury-sell').onclick=()=>submit('sell_treasure',()=>({city:active.city,actor:ref(active.actor),amount:active.sale}),()=>row()?.can_sell===true&&actors().includes(ref(active.actor))&&active.sale>=1&&active.sale<=Math.min(count(getView(),active.city),bounded(row()?.sell_max??0,100)));
    query('#treasury-reward').onclick=()=>submit('reward_officer',()=>({city:active.city,officer:ref(active.target),kind:active.kind,amount:active.amounts[active.kind]}),()=>row()?.can_reward===true&&rewardPreview(getView(),active.city,active.target,active.kind,active.amounts[active.kind]).valid);
    query('#treasury-set-governor').onclick=()=>submit('set_governor',()=>({city:active.city,officer:active.governor}),()=>active.governor===null||sortActors(row()?.governor_candidates,getView()).includes(ref(active.governor)));
    query('#treasury-save-policy').onclick=()=>submit('set_treasury_policy',()=>({faction:active.faction,policy:normalizePolicy(active.policy)}));

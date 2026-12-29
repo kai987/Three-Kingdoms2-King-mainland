@@ -662,7 +662,13 @@
     asset=lookup();image=imageFor(asset?.path);
    }
    rectangle(x,y,32,40,INK);
-   if(image&&asset.crop){
+   if(image&&(asset.crop?.[2]===1||asset.daily||asset.imperial&&!asset.crop||asset.path?.includes('/frontier/world-zhouhu-'))){
+    // Letterbox square busts inside the fixed 32 by 40 battle slot.
+    ctx.save();ctx.imageSmoothingEnabled=true;
+    if(asset.mirror){ctx.translate(2*x+32,0);ctx.scale(-1,1);}
+    ctx.drawImage(image,x,y+4,32,32);
+    ctx.restore();
+   }else if(image&&asset.crop){
     // Same normalized viewport as CSS object-fit:cover in the 4:5 officer frame.
     const [left,top,span]=asset.crop,side=asset.width*span;
     ctx.save();ctx.imageSmoothingEnabled=true;
@@ -984,7 +990,7 @@
    hud(state,scene);
   }
   function bar(id,health,x,y){
-   const max=view.game.officers[String(id)]?.profile.health_max||99;rectangle(x,y,80,7,'#ffffff');rectangle(x,y,Math.round(80*health/max),7,'#9c3c00');outline(x,y,80,7);
+   const max=view.game.officers[String(id)]?.profile.health_max||100;rectangle(x,y,80,7,'#ffffff');rectangle(x,y,Math.round(80*health/max),7,'#9c3c00');outline(x,y,80,7);
    for(let j=4;j<80;j+=4)rectangle(x+j,y,1,7,INK);
   }
   function duelProfile(id){

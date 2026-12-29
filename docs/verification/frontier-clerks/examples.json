@@ -1,0 +1,166 @@
+{
+  "clerks": [
+    {
+      "key": "local-yilou-9",
+      "target": 15,
+      "zone": 3,
+      "yaw": -15.38,
+      "pitch": -0.418,
+      "mirror": false
+    },
+    {
+      "key": "local-kuna-7",
+      "target": 20,
+      "zone": 3,
+      "yaw": -19.917,
+      "pitch": 3.147,
+      "mirror": false
+    },
+    {
+      "key": "local-buyeo-8",
+      "target": 25,
+      "zone": 3,
+      "yaw": -25.04,
+      "pitch": 0.384,
+      "mirror": false
+    },
+    {
+      "key": "local-zhouhu-10",
+      "target": 30,
+      "zone": 3,
+      "yaw": -30.307,
+      "pitch": 3.796,
+      "mirror": false
+    },
+    {
+      "key": "local-khwarazm-9",
+      "target": 35,
+      "zone": 0,
+      "yaw": -35.018,
+      "pitch": 11.115,
+      "mirror": false
+    },
+    {
+      "key": "local-xiyu-9",
+      "target": 15,
+      "zone": 5,
+      "yaw": 15.661,
+      "pitch": -0.148,
+      "mirror": false
+    },
+    {
+      "key": "local-yueban-11",
+      "target": 20,
+      "zone": 5,
+      "yaw": 20.063,
+      "pitch": 0.016,
+      "mirror": false
+    },
+    {
+      "key": "local-matsura-12",
+      "target": 25,
+      "zone": 5,
+      "yaw": 25.062,
+      "pitch": -0.194,
+      "mirror": false
+    },
+    {
+      "key": "local-danhan-7",
+      "target": 30,
+      "zone": 5,
+      "yaw": 29.95,
+      "pitch": -2.106,
+      "mirror": false
+    },
+    {
+      "key": "local-kuna-11",
+      "target": 35,
+      "zone": 5,
+      "yaw": 35.14,
+      "pitch": 5.826,
+      "mirror": false
+    }
+  ],
+  "officers": [
+    {
+      "key": "san14-candidate-0112",
+      "target": 15,
+      "zone": 3,
+      "yaw": -15.107,
+      "pitch": -0.371,
+      "mirror": false
+    },
+    {
+      "key": "san14-candidate-0072",
+      "target": 20,
+      "zone": 3,
+      "yaw": -20.037,
+      "pitch": -0.138,
+      "mirror": false
+    },
+    {
+      "key": "san14-candidate-0234",
+      "target": 25,
+      "zone": 3,
+      "yaw": -24.944,
+      "pitch": -0.012,
+      "mirror": false
+    },
+    {
+      "key": "san14-candidate-0827",
+      "target": 30,
+      "zone": 3,
+      "yaw": -29.865,
+      "pitch": -0.483,
+      "mirror": false
+    },
+    {
+      "key": "world-yueban-chief",
+      "target": 35,
+      "zone": 3,
+      "yaw": -34.507,
+      "pitch": 8.081,
+      "mirror": false
+    },
+    {
+      "key": "san14-candidate-0103",
+      "target": 15,
+      "zone": 5,
+      "yaw": 14.823,
+      "pitch": -3.153,
+      "mirror": false
+    },
+    {
+      "key": "san14-candidate-0699",
+      "target": 20,
+      "zone": 5,
+      "yaw": 19.915,
+      "pitch": -2.753,
+      "mirror": false
+    },
+    {
+      "key": "san14-candidate-0014",
+      "target": 25,
+      "zone": 5,
+      "yaw": 25.081,
+      "pitch": 0.956,
+      "mirror": false
+    },
+    {
+      "key": "world-iki-guard",
+      "target": 30,
+      "zone": 5,
+      "yaw": 30.211,
+      "pitch": -2.65,
+      "mirror": false
+    },
+    {
+      "key": "san14-candidate-0420",
+      "target": 35,
+      "zone": 5,
+      "yaw": 35.225,
+      "pitch": 0.473,
+      "mirror": false
+    }
+  ]
+}

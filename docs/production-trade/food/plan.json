@@ -1,0 +1,39 @@
+{
+  "baseline": "27d9d9170cd4c493816680e31775e8803941e5ef",
+  "opening": "208-10",
+  "rules": "docs/verification/map-567/rules.json",
+  "options": {"seed":18402,"faction":"observer","agriculture":5,"cattle_freight":true,"industry":8,"full_world":true,"farmland":true,"terrain_march":true},
+  "cityColumns": ["location", "householdPercent", "freshwaterPercent", "marinePercent"],
+  "cities": {
+    "wujun":     ["吴县", 3, 12, 5],
+    "hepu":      ["合浦", 3, 4, 16],
+    "zhouhu":    ["州胡", 6, 0, 18],
+    "liaodong":  ["襄平", 3, 4, 7],
+    "nanjun":    ["江陵", 3, 12, 0],
+    "jianning":  ["建宁地区", 5, 8, 0],
+    "shujun":    ["成都", 4, 4, 0],
+    "yingchuan": ["许县", 4, 2, 0],
+    "wuwei":     ["武威", 2, 1, 0],
+    "shangjun":  ["上郡", 2, 2, 0],
+    "danhan":    ["弹汗山", 0, 0, 0],
+    "zhangbei":  ["张北", 0, 0, 0]
+  },
+  "hazardColumns": ["crop", "range", "household", "freshwater", "marine"],
+  "hazards": {
+    "none":    [[0,0,0,0,0]],
+    "drought": [[7,5,2,9,0], [20,16,5,25,0], [40,35,12,50,0]],
+    "flood":   [[8,2,3,5,0], [22,8,10,18,0], [45,15,22,40,0]],
+    "locust":  [[15,2,0,0,0], [35,6,0,0,0], [65,12,0,0,0]],
+    "typhoon": [[6,1,2,4,30], [15,4,6,10,65], [30,8,12,20,100]],
+    "snow":    [[2,10,2,8,3], [7,28,6,28,10], [16,55,15,65,25]],
+    "herd":    [[0,10,5,0,0], [0,25,15,0,0], [0,50,30,0,0]]
+  },
+  "processing": {
+    "none":  {"intake": 0, "yieldPercent": 0, "saltPer100": 0, "lifeTurns": 0},
+    "dry":   {"intake": 200, "yieldPercent": 60, "saltPer100": 0, "lifeTurns": 3},
+    "brine": {"intake": 200, "yieldPercent": 80, "saltPer100": 1, "lifeTurns": 9}
+  },
+  "ordinaryFreshPercent": 15,
+  "installments": [3,1,2],
+  "checks": {"pairs":12, "cases":684, "unmatched":0, "massError":0, "turnsPerCase":3}
+}

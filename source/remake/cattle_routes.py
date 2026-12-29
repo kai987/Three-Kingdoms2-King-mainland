@@ -216,7 +216,9 @@ def best(state,paths,amount):
 
 
 def offers(game,state,city,shortage,automatic):
-    from . import cattle_market as cm
+    from . import cattle_market as cm, industry, workforce
+    p = industry.pool(state)
+    batch = workforce.index(state, p)
     graph = network(game,state,city.owner)
     bids = []
     for key,paths in search(game,state,city.id,graph).items():
@@ -230,6 +232,8 @@ def offers(game,state,city,shortage,automatic):
         label,unit = price
         stock = cm.remaining(state,key)
         limit = min(shortage,stock,diplomacy.gift_space(game,state,seller,'gold')//unit)
+        if batch:
+            limit = min(limit, max(0, (workforce.free(state, p, key, batch)-4)//2))
         for amount in ([shortage] if automatic and limit>=shortage else
                        [] if automatic else range(1,limit+1)):
             for fee,days,path,market in best(state,paths,amount):

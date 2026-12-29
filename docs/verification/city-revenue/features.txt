@@ -1,0 +1,17 @@
+test_blocked_expired_food_no_credit (test_remake_city_revenue.CityRevenue.test_blocked_expired_food_no_credit) ... ok
+test_cattle_takes_three_turns_credit_once (test_remake_city_revenue.CityRevenue.test_cattle_takes_three_turns_credit_once) ... ok
+test_close_only_at_month_change_and_reject_bad_ledger (test_remake_city_revenue.CityRevenue.test_close_only_at_month_change_and_reject_bad_ledger) ... ok
+test_delegation_keeps_surplus_and_runs_once (test_remake_city_revenue.CityRevenue.test_delegation_keeps_surplus_and_runs_once) ... ok
+test_foreign_food_delivery_not_escrow (test_remake_city_revenue.CityRevenue.test_foreign_food_delivery_not_escrow) ... ok
+test_foreign_merchandise_paid_freight_and_domestic_exclusion (test_remake_city_revenue.CityRevenue.test_foreign_merchandise_paid_freight_and_domestic_exclusion) ... ok
+test_independent_of_both_coefficients_but_not_households (test_remake_city_revenue.CityRevenue.test_independent_of_both_coefficients_but_not_households) ... ok
+test_legacy_and_version_gate (test_remake_city_revenue.CityRevenue.test_legacy_and_version_gate) ... ok
+test_mine_no_output_no_tax (test_remake_city_revenue.CityRevenue.test_mine_no_output_no_tax) ... ok
+test_sale_once_then_reserve_demand_ownership_and_reload (test_remake_city_revenue.CityRevenue.test_sale_once_then_reserve_demand_ownership_and_reload) ... ok
+test_salt_and_workshop_credit_only_completed_batches (test_remake_city_revenue.CityRevenue.test_salt_and_workshop_credit_only_completed_batches) ... ok
+test_same_turn_new_output_no_tax_on_repeated_reads_or_opening_goods (test_remake_city_revenue.CityRevenue.test_same_turn_new_output_no_tax_on_repeated_reads_or_opening_goods) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 14.310s
+
+OK

@@ -1,0 +1,36 @@
+--- a/source/remake/campaign.py
++++ b/source/remake/campaign.py
+@@ -950,0 +951 @@ class Campaign(TravelCampaign, ExpandedCampaign):
++                    public_granary.reconcile(self, candidate)
+@@ -974,3 +974,0 @@ class Campaign(TravelCampaign, ExpandedCampaign):
+-                    # Site transfers can refund unused construction rations.
+-                    # Tag excess stock only once, after the last possible refund.
+-                    public_granary.reconcile(self, candidate)
+--- a/source/remake/public_granary.py
++++ b/source/remake/public_granary.py
+@@ -158,7 +157,0 @@ def validate(game, state):
+-        ceiling = _capacity(9, True, pool['levels'].get(key, 0))
+-        if city.grain > ceiling and state.extension.get('fiscal_balance') == 4:
+-            # Even the largest HQ can get a return after filling its warehouse.
+-            # Only paused, unfinished works can account for that temporary excess.
+-            # The normal receiving capacity stays unchanged.
+-            from . import fiscal
+-            ceiling += fiscal.paused_rations(state, city)
+@@ -166 +159 @@ def validate(game, state):
+-                or city.grain > ceiling):
++                or city.grain > _capacity(9, True, pool['levels'].get(key, 0))):
+--- a/source/remake/fiscal.py
++++ b/source/remake/fiscal.py
+@@ -89,12 +88,0 @@
+-def paused_rations(state, city):
+-    """Maximum unused stores already returned by paused local construction."""
+-    from . import industry
+-    sites = (industry.pool(state) or {}).get('mining', {})
+-    amount = 0
+-    for key in _SITES.get(city.id, ()):
+-        site = sites.get(key)
+-        if site and site['city'] == city.id and not site['running'] and 'left' in site:
+-            amount += mining.project(key, site['level'])['grain'] * site['left']
+-    return amount
+-
+-

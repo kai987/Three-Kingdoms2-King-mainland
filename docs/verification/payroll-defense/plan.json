@@ -1,0 +1,14 @@
+{
+  "base": "23540c4808500eeab89953656213914a0e7d6527",
+  "reuse": "docs/verification/population-balance",
+  "scenarios": "docs/verification/tax-long/scenarios.txt",
+  "seeds": [18402,20810],
+  "turns": 180,
+  "stages": [22,23,24],
+  "new": {"realm_support":true},
+  "pilot": [["200-01",18402],["207-09",20810],["210-11",20810],["211-07-tongguan",20810],["212-06",18402],["221-07",18402]],
+  "pilotArms": [1,2,3],
+  "control": "Full-world observer. All scenario, seed, rule, authority, population and income inputs from the archived plan. Locked old results for 22, 23, 24, no substitution. Check all three supported arms independently from opening. Compare old 22 to new 23 for release, old 23 to new 23 for effect and supported adjacent arms separately. Same strict economic gates for each. Compare the three changes cumulatively on flagged cases in stage 23. No default change, no deployment.",
+  "stops":"Keep errors, endings and incomplete pairs. No quota, age, fertility or wage changes. A technical pass requires no unmatched cases, invalid reloads, duplicates, over-capacity, negative stock or minors in office. Report failed economic gates even if totals improve. The active dismissal command is tested separately and never submitted by the observer.",
+  "economic":{"worldPct":5,"realmPct":15,"oneSided":0,"shortagePoints":2,"arrearsPoints":2,"smallLossPoints":2}
+}

@@ -1,0 +1,44 @@
+{
+ "w001": [
+  "local-dunxun-8",
+  "local-langyaxiu-6",
+  "local-matsura-8",
+  "local-matsura-10",
+  "local-sasan-6",
+  "local-wuhuan-25",
+  "local-xiyu-6",
+  "local-yutian-7",
+  "local-liangshao-11",
+  "local-dunxun-8",
+  "local-sasan-6",
+  "local-liangshao-11"
+ ],
+ "w002": [
+  "local-sasan-6",
+  "local-wuhuan-25",
+  "local-xiyu-6",
+  "local-yutian-7",
+  "local-liangshao-11",
+  "local-dunxun-8",
+  "local-sasan-6",
+  "local-liangshao-11",
+  "local-dunxun-8",
+  "local-langyaxiu-6",
+  "local-matsura-8",
+  "local-matsura-10"
+ ],
+ "w003": [
+  "local-yutian-7",
+  "local-liangshao-11",
+  "local-dunxun-8",
+  "local-sasan-6",
+  "local-liangshao-11",
+  "local-dunxun-8",
+  "local-langyaxiu-6",
+  "local-matsura-8",
+  "local-matsura-10",
+  "local-sasan-6",
+  "local-wuhuan-25",
+  "local-xiyu-6"
+ ]
+}

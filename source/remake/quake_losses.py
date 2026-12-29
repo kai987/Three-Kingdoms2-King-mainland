@@ -114,7 +114,7 @@ def validate(catalog, state, row, *, replay=False):
                 or not city_development.valid_population(loss['residents'],state)
                 or loss['population_loss'] > loss['residents']
                 or loss['population_loss'] % seismic_belts.population_step(state)
-                or loss['preparedness'] > 99 or loss['prior_damage'] + loss['damage_added'] > 50
+                or loss['preparedness'] > 100 or loss['prior_damage'] + loss['damage_added'] > 50
                 or after and (loss['unrepaired'] > loss['prior_damage']
                               or loss['extra_damage'] > loss['damage_added'])
                 or loss['level'] > levels.get(key, 0)):

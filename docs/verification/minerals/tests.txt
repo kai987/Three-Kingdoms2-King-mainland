@@ -1,0 +1,34 @@
+Python regression
+...................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 163 tests in 197.670s
+
+OK
+routes {'land': 327, 'sea': 71, 'river': 87}
+monthly danyang 4602 9204
+march 100 11
+march 200 6
+march 73 15
+canal danyang 35600 {'gold': 128, 'grain': 6904, 'reserves': 99} {'gold': 128, 'grain': 5480, 'reserves': 99}
+jianan wei 1860809 744324 {'wei': (131000, 91700), 'yingchuan': (137200, 96040), 'henan': (78200, 54740), 'nanyang': (75300, 52710)}
+jianan observer 1860809 744324 {'wei': (131000, 91700), 'yingchuan': (137200, 96040), 'henan': (78200, 54740), 'nanyang': (75300, 52710)}
+shipment mixed poyang {'grain': 2046, 'gold': 85, 'reserves': 0, 'treasure': 0} 4 {'gold': 85, 'grain': 1727, 'reserves': 0, 'treasure': 0}
+local mixed 6343
+shipment gold poyang {'grain': 0, 'gold': 85, 'reserves': 0, 'treasure': 0} 4 {'gold': 85, 'grain': 0, 'reserves': 0, 'treasure': 0}
+local gold 6834
+shipment regional yuzhang {'gold': 0, 'grain': 2231, 'reserves': 0, 'treasure': 0} 5 {'gold': 0, 'grain': 1863, 'reserves': 0, 'treasure': 0}
+CI inventory, mining and production trade
+................................................
+----------------------------------------------------------------------
+Ran 48 tests in 32.175s
+
+OK
+JavaScript
+command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+Commerce: shared district cache, market access, horse classes, mixed freight, ownership, revisions and observer passed
+Mineral sites: three separate pins, one district, no hidden hosts or virtual iron
+openings 30 seats 6580 owner changes 60 sections 330 strokes 352

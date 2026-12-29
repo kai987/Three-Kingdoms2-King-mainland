@@ -65,7 +65,7 @@ def opening(data, digest):
     data['officer_count'] += len(people)
     data['equipment_initial'].update(equipment.build_initials(people, ()))
     faction = next(row for row in data['factions'] if row['id'] == 'han')
-    faction.update(standard=['漢', *start], name=people[0]['name'], captain=people[0]['name'], initial_officers=faction['initial_officers']+1)
+    faction.update(standard=['漢', *start], name='漢', captain=people[0]['name'], initial_officers=faction['initial_officers']+1)
     data['faction_rulers']['han'] = people[0]['runtime_id']
     next(row for row in data['initial_officers'] if row['person_id'] == HE_JIN)['ruler'] = False
     data['initial_officers'].append(dict(person_id=LING, city='henan', ruler=True, troops=0,

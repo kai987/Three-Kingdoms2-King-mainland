@@ -1,5 +1,5 @@
 """Player-authorized district orders, one book at most per district and turn."""
-from . import specialists, city_development, command_books, domestic, grain_units, logistics
+from . import operations, fiscal, specialists, city_development, command_books, domestic, grain_units, logistics
 from .errors import GameError
 from .strategy import check, check_keys, hostile, report
 
@@ -12,23 +12,26 @@ def configure(game, state, home, pool, data):
         check_keys(data)
         check(home.id in districts and districts[home.id]['owner']==home.owner)
         del districts[home.id]
+        operations.sync(state, pool)
         return
     check_keys(data, 'leader', 'members', 'policy', 'grain', 'reserve', 'objective')
     row = dict(owner=home.owner, **{k:v for k,v in data.items() if k not in ('city','action')})
     check(valid_row(state,home.id,row) and row['leader'] in home.roster.officer_ids
-          and row['leader'] not in game._march_ids(state))
+          and row['leader'] not in game._march_ids(state)
+          and (operations.stage(state)<23 or operations.fit(state, home, row['leader'])))
     check(all(state.cities[k].owner==home.owner for k in row['members']))
     check(not any(set(d['members']).intersection(row['members']) for k,d in districts.items() if k!=home.id))
     if row['policy']=='attack':
         target = row['objective']
         check(hostile(state, home.owner, state.cities[target].owner) and target in game._neighbors(home.id,state))
     districts[home.id] = row
+    operations.sync(state, pool)
 
 
 def valid_row(state, seat, row):
     return (seat in state.cities and isinstance(row,dict) and set(row)=={
         'owner','leader','members','policy','grain','reserve','objective'}
-        and type(row['leader']) is int and row['leader'] in state.officers
+        and operations.command_id(state, row['leader']) and row['leader'] in state.officers
         and type(row['members']) is list and 1 <= len(row['members']) <= len(state.cities)
         and all(isinstance(k,str) and k in state.cities for k in row['members'])
         and seat in row['members'] and len(set(row['members']))==len(row['members'])
@@ -50,6 +53,7 @@ def validate(game, state, pool, valid):
     taken = set()
     for key,d in rows.items():
         valid(valid_row(state,key,d) and d['owner'] in game.catalog.factions and d['owner']!='neutral'
+              and (operations.stage(state)<23 or d['leader'] in state.cities[key].roster.officer_ids)
               and not taken.intersection(d['members']))
         taken.update(d['members'])
 
@@ -61,12 +65,17 @@ def synchronize(state, pool):
             del pool['districts'][seat]
         else:
             d['members'] = [k for k in d['members'] if state.cities[k].owner==d['owner']]
+    operations.sync(state, pool)
 
 
 def recruit(game, state, city):
     r = game.catalog.data['rules']
     grain = grain_units.amount(r['recruit_grain_per_100'])
-    check(city.gold >= r['recruit_gold_per_100'] and city.grain >= grain)
+    gold_floor, grain_floor = 0, 0
+    if operations.stage(state)>=24:
+        policy = domestic.appointments(state,city.owner)['policy']
+        gold_floor, grain_floor = fiscal.floors(state,city,policy['gold_floor'],policy['grain_floor'])
+    check(city.gold >= gold_floor+r['recruit_gold_per_100'] and city.grain >= grain_floor+grain)
     command_books.spend(state, city, 'recruit')
     city.gold -= r['recruit_gold_per_100']
     city.grain -= grain
@@ -98,16 +107,35 @@ def advance(game, state, pool, *, human):
         owner = d['owner']
         if (owner==state.player)!=human or owner in state.extension['pending_succession']:
             continue
+        if operations.stage(state)>=24:
+            last = state.extension[operations.FIELD]['last']
+            if last.get(seat,0)>=state.turn:
+                continue
+            last[seat] = state.turn
         try:
             # Each previous order can change officer availability and stocks.
             absent = game._march_ids(state)
             check(d['leader'] not in absent and command_books.can_spend(state,owner))
             cities = [state.cities[k] for k in d['members']]
             base = state.cities[seat]
+            if operations.stage(state)>=23:
+                check(operations.fit(state, base, d['leader']))
+            if operations.stage(state)>=24 and d['policy'] in ('guard','farm','industry'):
+                task = {'guard':'recruit','farm':'development','industry':'market'}[d['policy']]
+                cities = [c for c in cities if operations.allowed(state,c,task)]
+                check(cities)
             def strength(c):
                 return c.reserves + sum(state.officers[i].troops for i in c.roster.officer_ids if i not in absent)
             policy = d['policy']
-            if policy=='guard':
+            if policy=='industry' and 'city_revenue' in state.extension:
+                from . import city_revenue
+                for city in sorted(cities,key=lambda c:(c.gold,c.id)):
+                    amount = city_revenue.surplus(state,city)
+                    if amount:
+                        break
+                else:
+                    raise GameError('暫無可售餘貨。')
+            elif policy=='guard':
                 city = min(cities,key=strength)
                 if strength(city)>=d['reserve']:
                     continue
@@ -138,10 +166,15 @@ def advance(game, state, pool, *, human):
                 field = 'land' if policy=='farm' else 'industry'
                 metrics = state.extension['city_development']['cities']
                 city = min(cities,key=lambda c:metrics[c.id][field])
-                ids = [i for i in city.roster.officer_ids if type(i) is int and i not in absent
-                       and state.officers[i].alive and state.officers[i].health]
+                ids = [i for i in city.roster.officer_ids if operations.command_id(state,i) and i not in absent
+                       and domestic._working(state,owner,i)]
                 check(ids)
                 actor = max(ids,key=lambda i:city_development.development_skill(state.officers[i].profile,field))
+                if operations.stage(state)>=24:
+                    quote = city_development.quote(game,state,city.id,actor,'develop_'+field,owner,absent=absent)
+                    post = domestic.appointments(state,owner)['policy']
+                    gold, grain = fiscal.floors(state,city,post['gold_floor'],post['grain_floor'])
+                    check(quote['eligible'] and city.gold-quote['gold_max']>=gold and city.grain>=grain)
                 before = metrics[city.id][field]
                 city_development.execute(game,state,dict(city=city.id,actor=actor,kind='develop_'+field),
                                          owner,batch_absent=absent)
@@ -154,7 +187,12 @@ def advance(game, state, pool, *, human):
 def delegate(game, state, home, data):
     """One transaction. Separate the three switches from personal appointments."""
     from . import strategy
-    check_keys(data, 'personnel','military','development','automatic')
+    bundle = operations.stage(state)>=24 and 'economy' in data
+    check_keys(data, 'personnel','military','development','automatic', *(['economy'] if bundle else []))
+    if bundle:
+        check(type(data['economy']) is bool)
+        realm = operations.layers(state, home)[0]
+        operations.set_rights(state, home, 'realm', realm | dict.fromkeys(operations.ECONOMY, data['economy']))
     check(all(type(data[k]) is bool for k in ('personnel','military','automatic'))
           and data['development'] in ('off','balanced','land','industry')
           and 'city_development' in state.extension)
@@ -195,7 +233,20 @@ def develop(game, state, pool, human):
         fields = ('land','industry') if job['mode']=='balanced' else (job['mode'],)
         workers = domestic._available(state,owner,domestic._owned_ids(state,owner),absent)
         fields = [f for f in fields if specialists.assigned(post,'farm' if f=='land' else 'trade',workers) is not None]
-        order = sorted((metrics[c.id][field],c.id,field) for c in owned.get(owner,()) for field in fields)
+        if 'city_revenue' in state.extension and 'industry' in fields:
+            from . import city_revenue
+            fields.remove('industry')
+            sold = False
+            for city in sorted(owned.get(owner,()),key=lambda c:(c.gold,c.id)):
+                amount = city_revenue.surplus(state,city)
+                if amount:
+                    report(state,pool,owner,city.id,'industry',amount)
+                    sold = True
+                    break
+            if sold:
+                continue
+        order = sorted((metrics[c.id][field],c.id,field) for c in owned.get(owner,()) for field in fields
+                       if operations.allowed(state,c,'development'))
         for _,key,field in order:
             city = state.cities[key]
             ids = [i for i in city.roster.officer_ids if i not in absent and domestic._working(state,owner,i)]
@@ -204,7 +255,10 @@ def develop(game, state, pool, human):
             actor = max(ids,key=lambda i:city_development.development_skill(state.officers[i].profile,field))
             kind = 'develop_'+field
             quote = city_development.quote(game,state,key,actor,kind,owner,absent=absent)
-            if not quote['eligible'] or city.gold - quote['gold_max'] < post['policy']['gold_floor']:
+            gold, grain = post['policy']['gold_floor'], 0
+            if operations.stage(state)>=24:
+                gold, grain = fiscal.floors(state,city,gold,post['policy']['grain_floor'])
+            if not quote['eligible'] or city.gold - quote['gold_max'] < gold or city.grain < grain:
                 continue
             before = metrics[key][field]
             city_development.execute(game,state,dict(city=key,actor=actor,kind=kind),owner,batch_absent=absent)

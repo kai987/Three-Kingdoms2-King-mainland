@@ -20,10 +20,12 @@ def scale(leadership):
 class Panel(NamedTuple):
     leadership: int = NEUTRAL
     counter: int = BASE
+    synergy: int = 0
+    ally: int | str | None = None
 
     @property
     def power(self):
-        return scale(self.leadership)
+        return scale(self.leadership)*(100+self.synergy)//100
 
 
 NEUTRAL_PAIR = (Panel(), Panel())
@@ -53,7 +55,9 @@ def panels(state, battle, units, *, fort=None, grid=None):
         ident = governor(state, battle['target'])
         guard = scale(ratings[ident]) if ident in ratings else resistance(state, battle['target'])
         counter = (BASE + guard) // 2
-    return {i: Panel(v, counter if i in posts else BASE) for i, v in ratings.items()}
+    from . import officer_bonds
+    pairs=officer_bonds.support(state,battle,ratings)
+    return {i: Panel(v,counter if i in posts else BASE,*pairs.get(i,(0,None))) for i,v in ratings.items()}
 
 
 def losses(amount, command):

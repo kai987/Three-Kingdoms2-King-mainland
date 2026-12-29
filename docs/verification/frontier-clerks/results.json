@@ -1,0 +1,91 @@
+{
+  "active": 732,
+  "new": 486,
+  "unused": {
+    "looking_down": 33,
+    "reserve": 89,
+    "raised_too_far": 74,
+    "retired_shared": 5
+  },
+  "clerk_angles": {
+    "left": {
+      "count": 206,
+      "low": 10.49,
+      "median": 24.55,
+      "high": 35.018
+    },
+    "right": {
+      "count": 232,
+      "low": 10.057,
+      "median": 26.843,
+      "high": 35.327
+    },
+    "front": 294,
+    "raised": {
+      "count": 203,
+      "low": 10.02,
+      "median": 12.383,
+      "high": 15.964
+    }
+  },
+  "officer_angles": {
+    "left": {
+      "count": 447,
+      "low": 10.03,
+      "median": 22.346,
+      "high": 40.853
+    },
+    "right": {
+      "count": 461,
+      "low": 10.0,
+      "median": 22.945,
+      "high": 39.721
+    },
+    "front": 337,
+    "raised": {
+      "count": 359,
+      "low": 10.106,
+      "median": 15.895,
+      "high": 32.068
+    }
+  },
+  "officers": [
+    150,
+    45,
+    164,
+    297,
+    292,
+    297
+  ],
+  "basis": [
+    [
+      73494,
+      22048,
+      80353,
+      145518,
+      143069,
+      145518
+    ],
+    [
+      73492,
+      22047,
+      80353,
+      145518,
+      143070,
+      145520
+    ]
+  ],
+  "max_error_pp": [
+    0.000119,
+    0.000324
+  ],
+  "eye_range": [
+    0.24497,
+    0.79475
+  ],
+  "chin_max": 0.89732,
+  "in_group_pairs": 4026,
+  "peak_in_group": 0.841471,
+  "across_group_review": 43,
+  "peak_across_groups": 0.927908
+}

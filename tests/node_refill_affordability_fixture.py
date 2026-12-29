@@ -27,9 +27,12 @@ from remake.strategic_ai import StrategicAI
 SOURCE, RELAY, TARGET, FAR = 'nanyang', 'nanjun', 'bajun', 'jiangxia'
 ARMS = ((0, 0), (0, 3062), (306, 0), (306, 3062))
 CLIMATE = dict(depth=8, cold=2, severity=0, snow_seen=True, snow_cover_run=4)
+# Keep the original catalog identity for the historical engine arm.
+CATALOG_567 = '65145851fa56201d8735217944698b16445dc9c8da433d0eafb41e8fa470335f'
+STATE_567 = '10a825bc134f8adb08ced41a910d95d79d0de2c18ef8ba5b965a1f52be54be5e'
 M1_CATALOG = ('14bffc33be4a3e37e7b48a645b69567ac52a8c11026b817a3330d0c4d4bc7c7f'
               if os.environ.get('TK2_REFILL_ENGINE') else
-              '65145851fa56201d8735217944698b16445dc9c8da433d0eafb41e8fa470335f')
+              '255c82034084e3027906467fb69025c5466c84739a9dd6271bca54db4636dfeb')
 # The 5.46 control is replayed separately. The current input carries the
 # approved profiles and v2 governors. Keep the original engine arm intact.
 STATE_546 = '6177569af386cf6310f89fcdda770ed29a944bf11121981ca782b5c55bdbc23d'
@@ -38,7 +41,7 @@ STATE_546 = '6177569af386cf6310f89fcdda770ed29a944bf11121981ca782b5c55bdbc23d'
 STATE_566 = '0eb67787168bc5fb7d14a16d95b92de3ec0c3bda744a61dd538a448751d14bb3'
 M1_STATE = ('028f9555e6e392a9a79f6785cdeb9fe770abcb1281a032031463cfbecc7b526c'
             if os.environ.get('TK2_REFILL_ENGINE') else
-            '10a825bc134f8adb08ced41a910d95d79d0de2c18ef8ba5b965a1f52be54be5e')
+            '999ef8e11fb5681b9617d429a74d491d6d624a5ea3d49eec4abd468c5f37d29e')
 CASE = 'controlled-node-refill-cold-affordability'
 
 

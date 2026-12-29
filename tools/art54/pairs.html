@@ -1,0 +1,27 @@
+<header><h1>相似画像复核 <small>按 SFace 分数从高到低排列</small></h1>
+<nav><input type="search" id="q" placeholder="姓名或编号" aria-label="姓名或编号">
+<select id="threshold" aria-label="最低相似度"><option value="0.85">0.85 以上</option><option value="0.88">0.88 以上</option><option value="0.90">0.90 以上</option></select>
+<button id="prev">上一页</button><span id="total" aria-live="polite"></span><button id="next">下一页</button><a href="./index.html">新旧对照</a></nav></header>
+<p style="margin:1em 4vw">已排除同一人的不同版本。分数仅供筛查，服饰、胡须、姿势和亲属关系也可能影响判断。点击画像可看原尺寸。</p>
+<main></main><footer><button id="more">下一页</button></footer>
+<script>
+const {faces,ordered}=__DATA__,by=id=>document.getElementById(id);
+let page=0;
+function portrait(id){
+ const [name,look,flip]=faces[id],url='new/'+id+'.webp';
+ return '<figure><a href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="'+name+'" style="transform:scaleX('+(flip?-1:1)+')"></a><figcaption style="white-space:normal">'+name+' <small>'+look+' · '+id+'</small></figcaption></figure>';
+}
+function draw(delta=0){
+ const query=by('q').value.trim(),match=id=>!query||faces[id][0].includes(query)||String(id)===query;
+ const floor=Number(by('threshold').value);
+ const pairs=ordered.filter(([i,j,m])=>m>=floor&&(match(i)||match(j)));
+ const pages=Math.max(1,Math.ceil(pairs.length/24));page=Math.max(0,Math.min(page+delta,pages-1));
+ by('total').textContent=pairs.length+' 对 · '+(page+1)+' / '+pages;
+ by('prev').disabled=!page;by('more').disabled=by('next').disabled=page===pages-1;
+ document.querySelector('main').innerHTML=pairs.slice(page*24,page*24+24).map(([a,b,m])=>'<article><section>'+portrait(a)+portrait(b)+'</section><p>'+m.toFixed(4)+'</p></article>').join('')||'没有符合条件的画像';
+ window.scrollTo(0,0);
+}
+by('prev').onclick=()=>draw(-1);by('next').onclick=by('more').onclick=()=>draw(1);
+for(const id of ['threshold','q'])by(id).oninput=()=>{page=0;draw()};
+by('q').value=new URLSearchParams(location.search).get('q')||'';draw();
+</script></html>

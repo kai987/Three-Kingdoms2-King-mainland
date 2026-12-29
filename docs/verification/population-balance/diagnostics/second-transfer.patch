@@ -1,0 +1,111 @@
+--- a/source/remake/ai_garrison.py
++++ b/source/remake/ai_garrison.py
+@@ -2 +2 @@
+-from collections import defaultdict
++from collections import Counter
+@@ -4 +4 @@
+-from . import battle_command, city_economy, command_books, fiscal, logistics, operations, payroll
++from . import battle_command, city_economy, command_books, fiscal, logistics, payroll
+@@ -10,3 +9,0 @@
+-    x = state.extension
+-    if 'households' not in x or 'logistics' not in x or operations.stage(state) < 23:
+-        return
+@@ -14,8 +11,3 @@
+-    short = x.get('payroll', {}).get('shortfalls', {})
+-    crowded = []
+-    for c in state.cities.values():
+-        if c.owner in ('neutral', state.player):
+-            continue
+-        seats = len(c.roster.officer_ids) * 100
+-        if seats >= 85 * limit or (seats >= 60 * limit and any(str(k) in short for k in c.roster.officer_ids)):
+-            crowded.append(c)
++    # The army is still counted at its home until the actual transfer arrives.
++    crowded = [c for c in state.cities.values() if c.owner not in ('neutral', state.player)
++               and len(c.roster.officer_ids)*100 >= 60*limit]
+@@ -24,2 +16,6 @@
+-    # Officers remain on their home roster until the paid transfer arrives.
+-    inbound = defaultdict(list)
++    short = state.extension.get('payroll',{}).get('shortfalls',{})
++    crowded = [c for c in crowded if len(c.roster.officer_ids)*100 >= 85*limit
++               or any(str(k) in short for k in c.roster.officer_ids)]
++    if not crowded:
++        return
++    inbound = Counter()
+@@ -27,3 +23,3 @@
+-    for m in x['travel']['marches']:
+-        if m['kind'] == 'transfer':
+-            inbound[m['target']].extend(m['officers'])
++    for m in state.extension['travel']['marches']:
++        if m['kind']=='transfer':
++            inbound[m['target']] += len(m['officers'])
+@@ -31 +27 @@
+-    council = x.get('strategy_council', {})
++    council = state.extension.get('strategy_council', {})
+@@ -35,2 +31 @@
+-    away = game._march_ids(state)
+-    for source in sorted(crowded, key=lambda c: (-len(c.roster.officer_ids), c.id)):
++    for source in sorted(crowded,key=lambda c:(-len(c.roster.officer_ids),c.id)):
+@@ -38 +33 @@
+-                or not command_books.can_spend(state, source.owner, 2)):
++                or not command_books.can_spend(state,source.owner,2)):
+@@ -40,3 +35 @@
+-        # At most one success per realm. A friendly destination cannot be
+-        # a source in another realm, so this snapshot stays valid.
+-        if _dispatch(game, state, source, inbound, held, limit, away):
++        if _dispatch(game,state,source,inbound,held,limit):
+@@ -46 +39 @@
+-def _dispatch(game, state, source, inbound, held, limit, away):
++def _dispatch(game,state,source,inbound,held,limit):
+@@ -48,3 +41,5 @@
+-    eligible = logistics._eligible(game, state, source, absent=away, automatic=True, capacity_checks=True)
+-    ranked = sorted(eligible, key=lambda k: (state.officers[k].troops, ref_sort_key(k)))
+-    governor = battle_command.governor(state, source.id)
++    away = game._march_ids(state)
++    eligible = logistics._eligible(game,state,source,absent=away,automatic=True,capacity_checks=True)
++    ranked = sorted(eligible, key=lambda k: (state.officers[k].troops,ref_sort_key(k)))
++    # Leave the strongest field force and all duty holders in place.
++    governor = battle_command.governor(state,source.id)
+@@ -57 +52 @@
+-    for key in game._neighbors(source.id, state):
++    for key in game._neighbors(source.id,state):
+@@ -61,2 +56,2 @@
+-        count = len(city.roster.officer_ids) + len(inbound[key])
+-        if count >= limit // 2:
++        count = len(city.roster.officer_ids) + inbound[key]
++        if count >= limit//2:
+@@ -64,9 +59,5 @@
+-        due = payroll.monthly_due(state, city)
+-        for k in inbound[key]:
+-            pay, ration = payroll.wage_pair(state.officers[k])
+-            due['gold'] += pay
+-            due['grain'] += ration
+-        gold, grain = fiscal.floors(state, city, due=due)
+-        income = city_economy.monthly_income(game, key, state)
+-        left = income['gold'] - due['gold'] + max(0, city.gold - gold - 200) // 6
+-        food = (city.grain - grain - 500) // 3
++        due = payroll.monthly_due(state,city)
++        gold, grain = fiscal.floors(state,city,due=due)
++        income = city_economy.monthly_income(game,key,state)
++        left = income['gold'] - due['gold'] + max(0, city.gold-gold-200)//6
++        food = (city.grain-grain-500)//3
+@@ -74 +65 @@
+-        for k in spare[:limit // 2 - count]:
++        for k in spare[:limit//2-count]:
+@@ -81,2 +72,2 @@
+-            choices.append((-len(chosen), count, key, chosen))
+-    for _, _, key, chosen in sorted(choices):
++            choices.append((-len(chosen),count,key,chosen))
++    for _,_,key,chosen in sorted(choices):
+@@ -84 +75 @@
+-        selected = logistics._safe_quote(game, state, source, target, policy)
++        selected = logistics._safe_quote(game,state,source,target,policy)
+@@ -88 +78,0 @@
+-            before = command_books.remaining(state, owner)
+@@ -90 +80 @@
+-                game._queue_march(state, source, target, chosen, 'transfer', selected[0], reserve_floor=reserve)
++                game._queue_march(state,source,target,chosen,'transfer',selected[0],reserve_floor=reserve)
+@@ -92,3 +82 @@
+-                if before != command_books.remaining(state, owner):
+-                    raise
+-                chosen = chosen[:len(chosen) // 2]
++                chosen = chosen[:len(chosen)//2]

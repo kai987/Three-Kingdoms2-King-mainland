@@ -54,8 +54,11 @@ class AlliedSettlementTests(unittest.TestCase):
         restored.load_save(original, 0)
 
         troops = [battle['attackers'][1]['troops'], battle['attackers'][0]['troops']]
-        stock = {'gold': target.gold, 'grain': target.grain,
-                 'reserves': target.reserves + sum(u['troops'] for u in battle['defenders'])}
+        # The alliance shares existing stores. The last garrison disbands
+        # into the captured city once, after the division of spoils.
+        self.assertEqual([c.id for c in state.cities.values() if c.owner == target.owner], [target.id])
+        disbanded = sum(u['troops'] for u in battle['defenders'])
+        stock = {'gold': target.gold, 'grain': target.grain, 'reserves': target.reserves}
         contributor_share = {key: amount * troops[1] // sum(troops) for key, amount in stock.items()}
         captor_share = {key: amount - contributor_share[key] for key, amount in stock.items()}
         defender_refund = battle['extended']['supply']['sides']['defenders']['remaining']
@@ -71,7 +74,7 @@ class AlliedSettlementTests(unittest.TestCase):
         self.assertNotIn(shu, state.cities['xiangyang'].roster.officer_ids)
         self.assertEqual((target.gold, target.grain, target.reserves),
                          (captor_share['gold'], captor_share['grain'] + 120 + defender_refund,
-                          captor_share['reserves']))
+                          captor_share['reserves'] + disbanded))
         self.assertEqual((rear.gold, rear.grain, rear.reserves),
                          (rear_before[0] + contributor_share['gold'],
                           rear_before[1] + contributor_share['grain'],

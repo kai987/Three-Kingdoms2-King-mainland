@@ -25,7 +25,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, Catalog, digest
-from remake import battle_grid, battle_placement, battle_reinforcements, command_books, domestic, logistics
+from remake import civil_staff, battle_grid, battle_placement, battle_reinforcements, command_books, domestic, logistics
 from remake.march_core import using_backend
 from remake.officers import ref_sort_key
 from campaign_fixtures import confirm_default_placement
@@ -69,7 +69,9 @@ class DelegationReplayTests(unittest.TestCase):
         full = Campaign.view(game)
         self.assertEqual(full['revision'], game.revision)
         expected = game.to_dict()
+        month = civil_staff.month_index(state)
         for ident, officer in state.officers.items():
+            expected['officers'][str(ident)]['age'] = civil_staff.person_age(game, state, ident, month)
             profile = officer.profile
             expected['officers'][str(ident)]['profile'].update(
                 leadership=profile.leadership, politics=profile.politics, charisma=profile.charisma)
@@ -219,6 +221,8 @@ class DelegationReplayTests(unittest.TestCase):
         choices = []
         if home.id not in threatened:
             for target in game._neighbors(home.id, state):
+                if target not in state.cities:
+                    continue
                 city = state.cities[target]
                 if city.owner in {state.player, 'neutral'} or not city.roster.officer_ids:
                     continue
@@ -417,11 +421,14 @@ class DelegationReplayTests(unittest.TestCase):
                 self.assertNotIn(replacement, officers)
                 reappointed_turn = state.turn
         if staff:
-            candidate = self.games[0].state.extension['civil_staff']['cities']['nanyang']['candidate']
+            # Nanyang's earlier offer is displaced by the ten-person realm pool.
+            # Yingchuan retains an actual opening candidate near the front.
+            site = 'yingchuan'
+            candidate = self.games[0].state.extension['civil_staff']['cities'][site]['candidate']
             self.assertIsNotNone(candidate)
             self.generated = candidate['id']
-            self.command('hire_staff', city='nanyang', candidate=self.generated)
-            self.command('allocate', city='nanyang', officer=self.generated, troops=999)
+            self.command('hire_staff', city=site, candidate=self.generated)
+            self.command('allocate', city=site, officer=self.generated, troops=999)
         initial_turn = self.games[0].state.turn
         for _ in range(turns):
             self.resolve_phases()

@@ -1,0 +1,15 @@
+{
+ "control":"c86fe8eaaaf7eadeb946bf63dce8b24c500c187b",
+ "input":"docs/verification/tax-long/plan.json",
+ "catalogs":"docs/verification/tax-long/scenarios.txt",
+ "seeds":[18402,20810,26305],
+ "stage":5,
+ "arms":["baseline","candidate"],
+ "turns":180,
+ "reuse":"Previous verified stage 17 seed 18402 full observer records as immutable controls. Two additional controls from the original engine. Run all three candidate seeds, all 30 scenarios. Same rules, real AI, full validation and save round trip.",
+ "technical":{"missing":0,"duplicate":0,"negative":0,"badSave":0,"openingDifferences":0},
+ "thresholds":{"worldPct":5,"realmPct":15,"oneSided":0,"shortagePoints":2,"arrearsPoints":2,"smallLossPoints":2},
+ "targets":{"officerArrearsPer100CityTurnsDeltaMax":-2,"openingSmallLossPointsDeltaMaxAt36":-5,"openingSmallLossPointsDeltaMaxAt180":-2,"routineFiscalBooks":0,"unfundedProjects":0},
+ "scope":"All cohorts paired by seed, scenario and date. Keep prior per-case gates distinct from aggregate tuning targets. Track small losses at 12, 36, 90 and 180. No dropped failures, stop individual runs at natural end or integrity error. Preserve default off if gates fail.",
+ "isolation":{"seed":18402,"keys":["184-02","196-06","208-10","234-02","263-05"],"turns":12,"stages":["budget","books","candidate"]}
+}

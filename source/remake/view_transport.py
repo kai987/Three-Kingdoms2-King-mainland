@@ -14,7 +14,7 @@ VIEW_CACHE_REQUEST = re.compile(
 SCHEMA = 'tk2-view-v1'
 STATIC_FIELDS = frozenset(('world_pack', 'full_world', 'title', 'links', 'calendar_rules',
     'difficulties', 'notes', 'library_count', 'coverage', 'tactics',
-    'map_presentation', 'road_additions', 'world',
+    'map_presentation', 'road_additions', 'world', 'local_products',
     'scenario_id', 'faction_colors', 'sea_routes', 'travel_hazards',
     'added_city_ids', 'regional_roads', 'river_routes', 'city_label_offsets', 'city_history', 'scenarios',
     'travel_rules', 'coastal_city_ids'))

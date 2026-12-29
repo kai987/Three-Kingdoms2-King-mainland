@@ -1,0 +1,90 @@
+'use strict';
+const {chromium}=require('../../../tools/browser-tests/node_modules/playwright');
+const assert=require('node:assert/strict');
+const out='build/workers';
+require('node:fs').mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({channel:'chromium',headless:true});
+ const page=await browser.newPage({locale:'zh-TW',viewport:{width:1536,height:930}});
+ const errors=[];
+ page.on('pageerror',e=>{errors.push(e.message);console.error(e.message);});
+ const $=s=>page.locator(s);
+ const tab=key=>$('#map-topics [data-topic="'+key+'"]').click();
+ const shot=file=>page.screenshot({path:out+'/'+file+'.png',animations:'disabled'});
+ const act=op=>$('#strategy [data-order='+op+'][data-ref=tie]');
+ const roll=()=>$('.labor-roll').innerText();
+ const stats=()=>page.evaluate(()=>view.catalog.city_labor.henan);
+ try{
+  await page.goto(process.env.LABOR_URL||'http://127.0.0.1:8946/');
+  await $('#begin').waitFor({state:'attached',timeout:180000});
+  if(await $('#game-loading-start').count())await $('#game-loading-start').click({timeout:180000});
+  await $('#scenario').selectOption('mainland184-02');
+  const han=$('input[name=faction][value=han]');
+  await han.waitFor({state:'attached'});
+  await $('#full-world').setChecked(true);
+  await han.check();
+  if(!await $('#farm-mode').isVisible())await $('.setup-options > summary').click();
+  await $('#farm-mode').selectOption('12');
+  await $('#seed').evaluate(node=>{node.value='18402';});
+  await $('#begin').click();
+  await $('#map-topics').waitFor({timeout:60000});
+  const modal=$('#event-dialog');
+  await modal.waitFor({state:'visible'});
+  for(let i=0;i<6&&await modal.isVisible();i++){
+   for(const key of ['history-back','history-close','skip','next']){
+    const b=modal.locator('[data-event-'+key+']');
+    if(await b.isVisible()){await b.click();break;}
+   }
+  }
+  await modal.waitFor({state:'hidden',timeout:4000});
+  const before=await stats();
+  assert.equal(before.free,20310);
+  await tab('resources');
+  await $('#topic-index').click();
+  await $('#commerce-filter').selectOption('minerals');
+  assert.match(await $('[data-deposit=tie]').innerText(),/荒廢舊礦/);
+  await $('[data-deposit=tie]').click();
+  await $('#strategy-open').click();
+  await $('#strategy [data-tab=industry]').click();
+  await act('develop_site').click();
+  const prompt=await $('#order-confirm-message').innerText();
+  assert.match(prompt,/鐵生溝.*資金480.*600 人.*120 日.*糧30/);
+  await $('#order-confirm-accept').click();
+  await act('pause_site').waitFor();
+  const working=await stats();
+  assert.equal(working.jobs.builders,600);
+  assert.equal(before.free-working.free,600);
+  assert.equal(working.population,before.population);
+  assert.match(await roll(),/開礦工役 600/);
+  assert.match(await $('[data-worksite=tie]').innerText(),/施工中[\s\S]*尚需 120 日/);
+  assert.equal(await act('develop_site').count(),0);
+  await shot('work');
+  await act('pause_site').click();
+  await act('resume_site').waitFor();
+  assert.deepEqual(await stats(),before);
+  await act('resume_site').click();
+  await act('pause_site').waitFor();
+  assert.deepEqual(await stats(),working);
+  await page.keyboard.press('Escape');
+  await tab('people');
+  await $('#topic-index').click();
+  const entry=$('.people-body [data-locate=henan]');
+  assert.match(await entry.innerText(),/開礦工役 600.*可調 19,710/);
+  await entry.scrollIntoViewIfNeeded();
+  await shot('population');
+  await page.keyboard.press('Escape');
+  await $('#utility-menu summary').click();
+  await $('#language').selectOption('ja');
+  await page.keyboard.press('Escape');
+  await $('#strategy-open').click();
+  await $('#strategy [data-tab=industry]').click();
+  assert.match(await roll(),/開発工 600/);
+  await page.setViewportSize({width:440,height:820});
+  await act('pause_site').scrollIntoViewIfNeeded();
+  await shot('work-ja');
+  assert(await $('.mine-works').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  assert.deepEqual(errors,[]);
+  console.log(prompt, before, working);
+  console.log('184-02 Han, 1536x930 and 440x820, reopen / pause / resume / population and JA passed');
+ }catch(e){await shot('failure');throw e;}finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

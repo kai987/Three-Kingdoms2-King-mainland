@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>武将肖像对照 · 三国人物志</title>
+<style>
+:root{--ink:#182e2a;--muted:#68695b;--faint:#d6cfbc;--paper:#f6f2e9;--rust:#98412b;--gold:#c1a96a;--serif:"Songti SC","Noto Serif CJK SC",STSong,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,a{font:inherit;color:inherit;touch-action:manipulation}
+button,a,select{cursor:pointer}
+button,select,input{background:transparent;border:1px solid var(--faint);border-radius:5px;padding:8px 13px}
+button:hover:not(:disabled),select:hover{background:#eae4d5}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b87733;outline-offset:2px}
+main,.head{width:min(1290px,93%);margin:auto}
+header{background:linear-gradient(112deg,#142b28,#1d413a);color:#f8f3e7;border-top:4px solid var(--gold)}
+.head,.bar,.pages,.legend,.links,.toolbar,.tabs,.controls,.modalhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head,.bar,.legend,.modalhead{justify-content:space-between}
+.head{padding:27px 0 23px}
+h1,h2{font-family:var(--serif);margin:0;line-height:1.25}
+h1{font-size:clamp(27px,3.2vw,38px);letter-spacing:.09em}
+.head p{margin:8px 0 0;color:#e4e3d6;font-size:14px}
+.seal{flex-shrink:0;font:500 16px/1.16 var(--serif);border:1px solid #e3ba8f;border-radius:3px;color:#fff5dd;background:#8b3c2c;letter-spacing:1px;padding:4px;box-shadow:0 0 0 2px #8b3c2c}
+.brand{display:flex;align-items:center;gap:17px}
+.links{color:#eee0bb;font-size:14px;gap:18px}
+.links a{color:inherit;text-underline-offset:5px}
+.bar{padding:19px 0 14px;border-bottom:1px solid var(--faint)}
+.tabs,.controls{gap:4px}
+.tabs button,.controls button{border:1px solid transparent;white-space:nowrap;font-weight:500}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){background:var(--ink);color:white}
+.tabs small{margin-left:8px;opacity:.85;font-variant-numeric:tabular-nums}
+.toolbar,.legend{color:var(--muted);font-size:14px}
+.toolbar input{width:224px;max-width:100%;background:#fffdf8}
+.toolbar select{max-width:100%}
+.legend{padding:10px 0 14px}
+.legend p{margin:0}
+.pages{justify-content:center;gap:10px;font-size:14px}
+.pages button{padding:4px 12px}
+.pages span{min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 20px}
+article{border:1px solid var(--faint);border-radius:6px;background:#fffdf8;overflow:hidden;display:flex;flex-direction:column}
+.pair,.both{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:0;border:0;width:100%;border-radius:0;background:#c9b996;position:relative}
+.pair{cursor:zoom-in}
+.pair:focus-visible{outline-offset:-4px}
+figcaption{background:#fffdf8;padding:10px 4px 8px;text-align:center}
+.name{font:700 21px/1.3 var(--serif);letter-spacing:.05em;overflow-wrap:anywhere}
+.long{font-size:17px}
+.version{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+figure{margin:0;background:#fffdf8;min-width:0}
+.pic{aspect-ratio:1;position:relative;overflow:hidden;background:#e8e3d7}
+.pic img{position:absolute;width:100%;left:0;top:0;display:block}
+.note{padding:0 15px 12px;flex:1;line-height:1.65;font-size:14px;color:#383f39;margin:0}
+.by{margin:0 15px;padding:9px 0;border-top:1px solid #e7e1d5;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;gap:5px}
+.by b{font-weight:550;color:var(--rust)}
+article[data-tier="2"] .by b{color:var(--muted)}
+#bottom{padding:25px 0 35px}
+#empty{text-align:center;padding:50px 0 80px}
+footer{padding:15px 0 32px;border-top:1px solid var(--faint);font-size:13px;color:var(--muted)}
+dialog{border:1px solid var(--gold);padding:18px;border-radius:8px;width:min(720px,96vw);max-height:93dvh;overflow:auto;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#081713cc}
+dialog .note{padding:12px 0 16px;font-size:16px}
+dialog .modalhead{margin-bottom:12px;font-variant-numeric:tabular-nums}
+dialog .both{margin-top:12px}
+dialog h2{font-size:21px}
+dialog .by{margin:0}
+dialog button{padding:6px 13px}
+#modehint{font-size:13px;color:var(--muted);margin:0 0 12px}
+#overview{display:none}
+@media(max-width:1060px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:704px){#board{grid-template-columns:1fr;gap:18px}.head{padding:21px 0 16px}.links{margin-left:4px}.bar{padding-top:14px;gap:9px}.tabs{justify-content:space-between;width:100%;gap:1px}.tabs button{padding:8px 4px;font-size:14px}.tabs small{margin-left:3px}.toolbar{width:100%;gap:6px}.toolbar input{flex:1;min-width:105px}.toolbar select{width:116px}.toolbar input,.toolbar select{padding:9px 6px}.legend{gap:6px}.pages,.controls{justify-content:center}.legend .pages{margin:auto}.legend p{width:100%;text-align:center}dialog{padding:11px}.controls button{padding:6px;font-size:14px}.name{font-size:20px}.long{font-size:16px}}
+body.print{background:#f3efe6}
+.print header,.print .bar,.print .legend,.print footer,.print #bottom,.print #modehint{display:none}
+.print #overview{display:flex;align-items:baseline;justify-content:space-between;padding:25px 0 19px}
+.print #overview h2{font-size:29px;letter-spacing:3px}
+.print main{padding-bottom:24px}
+.print .by{display:none}
+.print #board{gap:14px}
+.print .note{font-size:15px}
+</style>
+<header><div class="head">
+  <div class="brand"><div class="seal" aria-hidden="true">三国<br>图录</div><div>
+    <h1>武将肖像对照</h1><p>1,245 名人物 · 1,316 张画像 · 已排除同一人物的年龄与服饰版本互比</p>
+  </div></div>
+  <div class="links"><a href="pairs.csv" download>下载配对表 ↓</a><a href="#method">如何判读</a></div>
+</div></header>
+<main>
+<div id="overview"><h2>武将肖像对照</h2><span></span></div>
+<div class="bar" id="bar">
+ <nav class="tabs" aria-label="判读分组"></nav>
+ <div class="toolbar">
+  <input id="q" type="search" placeholder="查姓名、两人姓名或编号" aria-label="查姓名、两人姓名或编号">
+  <select id="mode" aria-label="对照方式"><option value="game">游戏胸像</option><option value="face">五官对照</option><option value="small">名册缩图</option></select>
+ </div>
+</div>
+<div class="legend"><p id="count" role="status"></p><div class="pages" id="top"></div></div>
+<p id="modehint"></p>
+<section id="board" aria-label="武将配对"></section>
+<div id="empty" hidden>没有匹配的配对。可试着只输入姓氏。 <button type="button">清空搜索</button></div>
+<div id="bottom" class="pages"></div>
+<footer id="method"><strong>如何判读</strong>　全库计算了 865,172 对不同人物的画像。逐对查看原清单 1,748 对、五官局部补查 120 对和未覆盖画像的最近配对 724 对。共 2,592 对画像，涉及 2,575 对不同人物。420 对复看完整胸像，其中 102 对再看放大局部。重点判断脸型、眉眼、鼻唇和下颌是否同时相似，单看冠服、胡须或姿势容易高估相似程度。结论属于视觉判断，编号用于核对配对表，不代表相似程度。不同人物之间可比较各自的朝服或晚年像。</footer>
+</main>
+<dialog id="viewer" aria-labelledby="heading">
+ <div class="modalhead"><h2 id="heading"></h2><button id="close">关闭 ×</button></div>
+ <div class="controls"></div><div id="large"></div>
+ <div class="pages"><button id="prev">上一对</button><button id="next">下一对</button></div>
+</dialog>
+<script>
+const data=/*DATA*/null
+const {images,pairs,tiers,stages}=data
+const $=s=>document.querySelector(s)
+const tabs=[tiers[0],tiers[1],'全部复核']
+const search=$('#q'), mode=$('#mode'), dialog=$('#viewer')
+const id=n=>'#'+String(n).padStart(4,'0')
+const size=12
+let filter=0,page=0,shown=[],active=0,zoom='game'
+function face(index,view){
+ const {name,look,x,y,w,flip,mirror}=images[index]
+ const align=view==='face', small=view==='small'
+ const direction=(align?flip:mirror)?-1:1
+ const style=align?'left:'+(-100*x/w)+'%;top:'+(-100*y/w)+'%;width:'+(100/w)+'%':''
+ const shrink=small?'width:40px;margin:24px auto 12px':''
+ return '<figure><div class="pic" style="'+shrink+';transform:scaleX('+direction+')"><img alt="'+name+' '+look+'" style="'+style+'" src="art/'+index+'.webp"></div><figcaption><span class="name '+(name.length>5?'long':'')+'">'+name+'</span><span class="version">'+look+'</span></figcaption></figure>'
+}
+function card(p,view,open){
+ const el=open?'div':'button'
+ const arg=open?'class="both"':'class="pair" aria-label="查看 '+images[p.i].name+' 与 '+images[p.j].name+'"'
+ return '<'+el+' '+arg+'>'+face(p.i,view)+face(p.j,view)+'</'+el+'>'+
+   (p.note?'<p class="note">'+p.note+'</p>':'')+
+   '<div class="by"><b>'+tiers[p.tier]+'</b><span>'+stages[p.stage]+'　'+id(p.n)+'</span></div>'
+}
+function enlarge(n){
+ active=n
+ const p=shown[active]
+ $('#heading').textContent=tiers[p.tier]+'　'+id(p.n)
+ $('#large').innerHTML=card(p,zoom,true)
+ $('#prev').disabled=!active
+ $('#next').disabled=active+1>=shown.length
+ document.querySelectorAll('.controls button').forEach(b=>b.setAttribute('aria-pressed',b.value===zoom))
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+function paint(change=false){
+ const terms=search.value.trim().split(/[\s、,，+]+/u).filter(Boolean)
+ const matches=terms.length?pairs.filter(p=>terms.every(t=>/^#?\d+$/.test(t)?
+   Number(t.replace('#',''))===p.n:
+   images[p.i].search.includes(t)||images[p.j].search.includes(t))):pairs
+ const groups=[matches.filter(p=>p.tier===0),matches.filter(p=>p.tier===1),matches]
+ if(change){filter=terms.length?2:0;page=0}
+ document.querySelectorAll('.tabs button').forEach((b,i)=>{
+   b.setAttribute('aria-pressed',i===filter)
+   b.innerHTML=tabs[i]+'<small>'+groups[i].length.toLocaleString('en-US')+'</small>'
+ })
+ shown=groups[filter]
+ const last=Math.max(0,Math.ceil(shown.length/size)-1)
+ page=Math.min(last,page)
+ const start=page*size, end=Math.min(start+size,shown.length)
+ $('#count').textContent=shown.length?'第 '+(start+1)+'–'+end+' 对，共 '+shown.length+' 对　·　点图放大':'没有匹配的配对'
+ $('#empty').hidden=shown.length>0
+ $('#modehint').textContent={game:'保留游戏中的朝向和取景。按空格分隔两个姓名，可以直接查这一对。',face:'按眼睛位置放大局部，必要时左右翻转以便同向比较。游戏原图保持不变。',small:'以 40 像素查看名册尺度下的辨识度，点图可看完整胸像。'}[mode.value]
+ for(const nav of [$('#top'),$('#bottom')]){
+  nav.innerHTML='<button'+(page?'':' disabled')+'>上一页</button><span>'+(page+1)+' / '+(last+1)+'</span><button'+(page<last?'':' disabled')+'>下一页</button>'
+  nav.style.visibility=shown.length?'visible':'hidden'
+  for(const [i,button] of [...nav.querySelectorAll('button')].entries())button.onclick=()=>{
+   page+=i?1:-1
+   paint()
+   $('#bar').scrollIntoView()
+  }
+ }
+ $('#board').replaceChildren(...shown.slice(start,end).map((p,k)=>{
+  const a=document.createElement('article')
+  a.dataset.tier=p.tier
+  a.innerHTML=card(p,mode.value,false)
+  a.querySelector('.pair').onclick=()=>{zoom=mode.value==='small'?'game':mode.value==='game'&&innerWidth<704?'face':mode.value;enlarge(k+start)}
+  return a
+ }))
+}
+tabs.forEach((s,i)=>{
+ const b=document.createElement('button')
+ b.onclick=()=>{filter=i;page=0;paint()}
+ $('.tabs').append(b)
+})
+for(const opt of mode.options){
+ const b=document.createElement('button')
+ b.textContent=opt.textContent
+ b.value=opt.value
+ b.onclick=()=>{zoom=b.value;enlarge(active)}
+ $('.controls').append(b)
+}
+search.oninput=()=>paint(true)
+mode.onchange=()=>paint()
+$('#empty button').onclick=()=>{search.value='';paint(true)}
+$('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{
+ const rect=dialog.getBoundingClientRect()
+ if(e.target===dialog&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))dialog.close()
+}
+$('#prev').onclick=()=>enlarge(active-1)
+$('#next').onclick=()=>enlarge(active+1)
+dialog.onkeydown=e=>{
+ if(e.key==='ArrowRight')$('#next').click()
+ if(e.key==='ArrowLeft')$('#prev').click()
+}
+dialog.onclose=()=>{
+ if(Math.floor(active/size)!==page){page=Math.floor(active/size);paint();$('#bar').scrollIntoView()}
+}
+paint()
+</script>
+</html>

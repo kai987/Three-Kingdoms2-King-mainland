@@ -1,0 +1,12 @@
+{
+  "base": "dbcf492dc61156f5778d654a86d68591132c6c2c",
+  "rules": "docs/verification/map-567/rules.json",
+  "options": {"seed":18402,"faction":"observer","agriculture":5,"industry":8,"cattle_freight":true,"terrain_march":true,"farmland":true,"food":3,"full_world":true},
+  "change": {"city_revenue":1},
+  "openings":30,
+  "worlds":[false,true],
+  "windows":{"184-02":6,"208-10":12},
+  "checks":{"unpaired":0,"initialGoldDifference":0,"coefficientEffect":0,"extraCredits":0,"negativeStocks":0,"repeatedSale":0},
+  "review":{"worldStockPct":5,"factionStockPct":15,"oneSidedElimination":0},
+  "decision":"Technical trial only. Keep off by default. Report all flagged pairs, no longer runs after a breach."
+}

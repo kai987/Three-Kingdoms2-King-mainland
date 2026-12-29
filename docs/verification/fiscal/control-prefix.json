@@ -1,0 +1,32 @@
+{
+ "184-02": {
+  "frames": 13,
+  "policyBooks": 32,
+  "routineBooks": 32,
+  "save": "ee3b2b21a86156b188a1d86779cfc6b5232c7a27dc796bb3017b09e68850a169"
+ },
+ "196-06": {
+  "frames": 13,
+  "policyBooks": 35,
+  "routineBooks": 35,
+  "save": "ab3372914b76ec3ffa90255a93fef2f49dd2a2915cd106585577464fc265a40c"
+ },
+ "208-10": {
+  "frames": 13,
+  "policyBooks": 35,
+  "routineBooks": 34,
+  "save": "6c533902958bdf900c0836a04c7aff8e9b6d6534d25642e896037656c664e43a"
+ },
+ "234-02": {
+  "frames": 13,
+  "policyBooks": 33,
+  "routineBooks": 31,
+  "save": "d6b213edacac97c367de5b0560e2d0f6a090aad9f1d081a0b287140853603732"
+ },
+ "263-05": {
+  "frames": 13,
+  "policyBooks": 25,
+  "routineBooks": 23,
+  "save": "5c67450581d3eb5c24c27a860eaf379e2c286c3a7c86abf21be8496ff54e638e"
+ }
+}

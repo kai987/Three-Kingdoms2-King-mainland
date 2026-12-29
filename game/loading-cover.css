@@ -121,11 +121,86 @@
  [data-cover=river] .loading-cover-scenario{font-size:clamp(12px,1.35vw,20px)}
  [data-cover=river] .cover-painting{box-sizing:border-box;padding-block:max(0px,calc(50vh - 31.25vw));background:#041915}
  [data-cover=river] .history-slide[src$="/baima.webp"]{object-position:52% top}
- [data-cover=river] .history-slide[src*="/history/changban.webp"]{object-position:54% top}
+ [data-cover=river] .history-slide[src$="/changban.webp"]{object-position:54% top}
 }
 @media(max-aspect-ratio:1/1){
- [data-cover=river] .history-slide[src$="/baima.webp"]{object-position:90% top}
+ /* Keep the pursuing riders at left and the raised spear at right in frame. */
+ [data-cover=river] .history-slide:is([src$="/baima.webp"],[src$="/changban.webp"]){
+  --scene-height:min(56.25vw,34svh);
+  object-position:50% top;
+  mask-image:linear-gradient(black calc(var(--scene-top) + var(--scene-height)*.89),transparent calc(var(--scene-top) + var(--scene-height)))
+ }
 }
+/* Anchor the upper rim of the ceremonial crown even on ultra-wide screens. */
+[data-cover=river] .cover-painting[src$="/record-020.webp"]{object-position:82% 9%}
+[data-cover=river] .cover-painting[src$="/record-154.webp"]{object-position:58% 14%}
+[data-cover=river] .cover-painting[src$="/record-163.webp"]{object-position:62% 12%}
+[data-cover=river] .cover-painting[src$="/record-188.webp"]{object-position:80% 18%}
+[data-cover=river] .cover-painting[src$="/record-004.webp"]{object-position:79% 24%}
+[data-cover=river] .cover-painting[src$="/record-062.webp"]{object-position:53% 22%}
+[data-cover=river] .cover-painting[src$="/record-068.webp"]{object-position:78% 8%}
+[data-cover=river] .cover-painting[src$="/record-106.webp"]{object-position:70% 28%}
+[data-cover=river] .cover-painting[src$="/record-143.webp"]{object-position:84% 9%}
+[data-cover=river] .cover-painting[src$="/ganlu.webp"]{object-position:96% 12%}
+[data-cover=river] .history-slide[src$="/record-134.webp"]{object-position:96% 24%}
+@media(max-aspect-ratio:1/1){
+ [data-cover=river] .history-slide[src$="/record-134.webp"]{
+  --scene-height:min(56.25vw,34svh);
+  object-position:50% top
+ }
+}
+/* The horizontal halberd sits low. The upright tips are near the upper edge. */
+[data-cover=river] .history-slide[src$="/record-012.webp"]{object-position:65% 60%}
+[data-cover=river] .history-slide:is([src$="/198-03.webp"],[src$="/record-169.webp"]){object-position:60% top}
+/* Keep both guards drawing the bar clear of the title controls. */
+@media(aspect-ratio > 1/1){
+ [data-cover=river] .history-slide[src$="/249-01.webp"]{
+  padding-left:20vw;object-position:15% 32%;
+  mask-image:linear-gradient(90deg,transparent 20%,#000 31%)
+ }
+}
+@media(max-height:550px) and (orientation:landscape){
+ [data-cover=river] .history-slide[src$="/249-01.webp"]{
+  padding-left:32vw;object-position:23% 32%;
+  padding-block:max(0px,calc(50vh - 22vw));
+  mask-image:linear-gradient(90deg,transparent 32%,#000 44%)
+ }
+}
+@media(max-aspect-ratio:1/1){
+ [data-cover=river] .history-slide[src$="/249-01.webp"]{
+  --scene-height:min(61vw,26svh);
+  object-position:40% top;
+  mask-image:linear-gradient(black calc(var(--scene-top) + var(--scene-height)*.83),transparent calc(var(--scene-top) + var(--scene-height)))
+ }
+}
+[data-cover=river] .history-slide[src$="/211-07-tongguan.webp"]{object-position:59% 28%}
+/* Keep the reclining hand, moon and tiger tokens together, and the
+   headdress above the young ruler in the study scene. */
+[data-cover=river] .cover-painting[src$="/191-10.webp"]{object-position:87% 23%}
+[data-cover=river] .cover-painting[src$="/record-155.webp"]{object-position:76% 12%}
+/* Keep Zhang Ni beyond the title column and Li Jian inside the right edge. */
+@media(max-aspect-ratio:1/1){
+ /* The title begins at 31svh. Keep the presented seal above it. */
+ [data-cover=river] .cover-painting[src$="/record-179.webp"]{
+  --scene-top:max(60px,calc(env(safe-area-inset-top) + 52px));
+  --scene-height:clamp(96px,calc(31svh - var(--scene-top)),68vw);
+  padding-inline:max(0px,calc(50vw - var(--scene-height) * 8 / 9));object-position:75% center
+ }
+}
+@media(aspect-ratio > 1/1){
+ [data-cover=river] .cover-painting[src$="/record-179.webp"]{
+  --didao-left:max(16vw,calc(100vw - 177.78vh));
+  padding-left:var(--didao-left);padding-block:max(0px,calc(50vh - 23.625vw));
+  mask-image:linear-gradient(90deg,transparent var(--didao-left),black calc(var(--didao-left) + min(10vw,20vh)))
+ }
+}
+[data-cover=river] .history-slide:is([src$="/234-02.webp"],[src$="/235-01.webp"]){object-position:52% 20%}
+[data-cover=river] .history-slide:is([src$="/longzhong.webp"],[src$="/227-02.webp"],
+ [src$="/225-07.webp"],[src$="/record-064.webp"],[src$="/207-09.webp"]){object-position:70% 22%}
+[data-cover=river] .history-slide:is([src$="/record-038.webp"],[src$="/record-067.webp"],
+ [src$="/record-158.webp"],[src$="/record-160.webp"],[src$="/record-162.webp"],
+ [src$="/record-137.webp"],[src$="/wooden-ox.webp"],[src$="/eight-formations.webp"]){object-position:60% 16%}
+[data-cover=river] .history-slide:is([src$="/record-074.webp"],[src$="/record-197.webp"]){object-position:96% 20%}
 .history-slide{animation:history-dissolve 1.5s linear both}
 [data-cover=river] .cover-painting[src$="/spring-town.webp"]{object-position:88% 30%}
 [data-cover=river] .cover-painting[src$="/changshe.webp"]{object-position:89% 45%}

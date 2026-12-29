@@ -1,0 +1,2712 @@
+[
+ {
+  "city": "henan",
+  "gold": 183,
+  "grain": 13805,
+  "keep": {
+   "gold": 180,
+   "grain": 360
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 0,
+   "covered": 0,
+   "days": 0,
+   "demand": 671,
+   "hired": 71,
+   "limit": 0,
+   "short": 600,
+   "transport": 71,
+   "turn": 96,
+   "wages": 2,
+   "works": 0
+  },
+  "sites": {
+   "tie": {
+    "grain": 30,
+    "left": 6,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 96
+ },
+ {
+  "city": "henan",
+  "gold": 200,
+  "grain": 15724,
+  "keep": {
+   "gold": 180,
+   "grain": 360
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 0,
+   "covered": 0,
+   "days": 0,
+   "demand": 1227,
+   "hired": 627,
+   "limit": 0,
+   "short": 600,
+   "transport": 27,
+   "turn": 99,
+   "wages": 13,
+   "works": 600
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 12,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   },
+   "tie": {
+    "grain": 30,
+    "left": 4,
+    "running": true,
+    "staffed": true,
+    "worked": true,
+    "workers": 600
+   }
+  },
+  "turn": 99
+ },
+ {
+  "city": "henan",
+  "gold": 186,
+  "grain": 13437,
+  "keep": {
+   "gold": 180,
+   "grain": 360
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 0,
+   "covered": 0,
+   "days": 0,
+   "demand": 1227,
+   "hired": 27,
+   "limit": 0,
+   "short": 1200,
+   "transport": 27,
+   "turn": 102,
+   "wages": 1,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 10,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   },
+   "tie": {
+    "grain": 30,
+    "left": 1,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 102
+ },
+ {
+  "city": "henan",
+  "gold": 196,
+  "grain": 15618,
+  "keep": {
+   "gold": 180,
+   "grain": 360
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 0,
+   "covered": 0,
+   "days": 0,
+   "demand": 1238,
+   "hired": 638,
+   "limit": 0,
+   "short": 600,
+   "transport": 38,
+   "turn": 103,
+   "wages": 13,
+   "works": 600
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 10,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   },
+   "tie": {
+    "grain": 30,
+    "left": 1,
+    "running": true,
+    "staffed": true,
+    "worked": true,
+    "workers": 600
+   }
+  },
+  "turn": 103
+ },
+ {
+  "city": "henan",
+  "gold": 183,
+  "grain": 15278,
+  "keep": {
+   "gold": 180,
+   "grain": 360
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 0,
+   "covered": 0,
+   "days": 0,
+   "demand": 638,
+   "hired": 38,
+   "limit": 0,
+   "short": 600,
+   "transport": 38,
+   "turn": 104,
+   "wages": 1,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 10,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 104
+ },
+ {
+  "city": "henan",
+  "gold": 182,
+  "grain": 14987,
+  "keep": {
+   "gold": 180,
+   "grain": 360
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 0,
+   "covered": 0,
+   "days": 0,
+   "demand": 611,
+   "hired": 11,
+   "limit": 0,
+   "short": 600,
+   "transport": 11,
+   "turn": 105,
+   "wages": 1,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 10,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 105
+ },
+ {
+  "city": "henan",
+  "gold": 182,
+  "grain": 2433,
+  "keep": {
+   "gold": 750,
+   "grain": 1536
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 707,
+   "hired": 107,
+   "limit": 0,
+   "short": 600,
+   "transport": 107,
+   "turn": 108,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 108
+ },
+ {
+  "city": "henan",
+  "gold": 21,
+  "grain": 3776,
+  "keep": {
+   "gold": 753,
+   "grain": 1536
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 109,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 109
+ },
+ {
+  "city": "henan",
+  "gold": 21,
+  "grain": 2476,
+  "keep": {
+   "gold": 738,
+   "grain": 1506
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 110,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 110
+ },
+ {
+  "city": "henan",
+  "gold": 21,
+  "grain": 2375,
+  "keep": {
+   "gold": 738,
+   "grain": 1506
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 111,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 111
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4468,
+  "keep": {
+   "gold": 738,
+   "grain": 1506
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 112,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 112
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4337,
+  "keep": {
+   "gold": 738,
+   "grain": 1506
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 113,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 113
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4237,
+  "keep": {
+   "gold": 738,
+   "grain": 1506
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 114,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 114
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4347,
+  "keep": {
+   "gold": 738,
+   "grain": 1506
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 115,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 115
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4171,
+  "keep": {
+   "gold": 738,
+   "grain": 1506
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 116,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 116
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4034,
+  "keep": {
+   "gold": 738,
+   "grain": 1506
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 117,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 117
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4249,
+  "keep": {
+   "gold": 720,
+   "grain": 1470
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 118,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 118
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 2683,
+  "keep": {
+   "gold": 699,
+   "grain": 1425
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 119,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 119
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 2489,
+  "keep": {
+   "gold": 699,
+   "grain": 1425
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 120,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 120
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 3624,
+  "keep": {
+   "gold": 699,
+   "grain": 1425
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 121,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 121
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 3455,
+  "keep": {
+   "gold": 699,
+   "grain": 1425
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 122,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 122
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 3350,
+  "keep": {
+   "gold": 699,
+   "grain": 1425
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 123,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 123
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4640,
+  "keep": {
+   "gold": 699,
+   "grain": 1425
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 124,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 124
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4437,
+  "keep": {
+   "gold": 699,
+   "grain": 1425
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 125,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 125
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4344,
+  "keep": {
+   "gold": 684,
+   "grain": 1395
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 126,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 126
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4428,
+  "keep": {
+   "gold": 777,
+   "grain": 1587
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 127,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 127
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 3046,
+  "keep": {
+   "gold": 777,
+   "grain": 1587
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 128,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 128
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 2102,
+  "keep": {
+   "gold": 750,
+   "grain": 1530
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 129,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 129
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 3970,
+  "keep": {
+   "gold": 750,
+   "grain": 1530
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 130,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 130
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 3831,
+  "keep": {
+   "gold": 750,
+   "grain": 1530
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 131,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 131
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 3692,
+  "keep": {
+   "gold": 735,
+   "grain": 1500
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 132,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 132
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5033,
+  "keep": {
+   "gold": 735,
+   "grain": 1500
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 133,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 133
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4804,
+  "keep": {
+   "gold": 735,
+   "grain": 1500
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 134,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 134
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4705,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 135,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 135
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4589,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 136,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 136
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4459,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 137,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 137
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4324,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 138,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 138
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4289,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 139,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 139
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4157,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 140,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 140
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4021,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 141,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 141
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4264,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 142,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 142
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4144,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 143,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 143
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4037,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 144,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 144
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4397,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 145,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 145
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4261,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 146,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 146
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4100,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 147,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 147
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4681,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 148,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 148
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4561,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 149,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 149
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 3875,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 150,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 150
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4529,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 151,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 151
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4411,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 152,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 152
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4293,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 153,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 153
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4684,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 154,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 154
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4524,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 155,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 155
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4364,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 156,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 156
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4746,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 157,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 157
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4583,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 158,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 158
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4459,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 159,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 159
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4649,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 160,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 160
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4516,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 161,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 161
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 3341,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 162,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 162
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5555,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 163,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 163
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5419,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 164,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 164
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5243,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 3,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 165,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 165
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5346,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 4,
+   "covered": 0,
+   "days": 0,
+   "demand": 617,
+   "hired": 17,
+   "limit": 0,
+   "short": 600,
+   "transport": 17,
+   "turn": 166,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 166
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5167,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 5,
+   "covered": 0,
+   "days": 0,
+   "demand": 617,
+   "hired": 17,
+   "limit": 0,
+   "short": 600,
+   "transport": 17,
+   "turn": 167,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 167
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4987,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 6,
+   "covered": 0,
+   "days": 0,
+   "demand": 617,
+   "hired": 17,
+   "limit": 0,
+   "short": 600,
+   "transport": 17,
+   "turn": 168,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 168
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5890,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 7,
+   "covered": 0,
+   "days": 0,
+   "demand": 617,
+   "hired": 17,
+   "limit": 0,
+   "short": 600,
+   "transport": 17,
+   "turn": 169,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 169
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5384,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 8,
+   "covered": 0,
+   "days": 0,
+   "demand": 613,
+   "hired": 13,
+   "limit": 0,
+   "short": 600,
+   "transport": 13,
+   "turn": 170,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 170
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5200,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 9,
+   "covered": 0,
+   "days": 0,
+   "demand": 613,
+   "hired": 13,
+   "limit": 0,
+   "short": 600,
+   "transport": 13,
+   "turn": 171,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 171
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5444,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 10,
+   "covered": 0,
+   "days": 0,
+   "demand": 613,
+   "hired": 13,
+   "limit": 0,
+   "short": 600,
+   "transport": 13,
+   "turn": 172,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 172
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5295,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 11,
+   "covered": 0,
+   "days": 0,
+   "demand": 613,
+   "hired": 13,
+   "limit": 0,
+   "short": 600,
+   "transport": 13,
+   "turn": 173,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 173
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5128,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 11,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 174,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 174
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5036,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 11,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 175,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 175
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4883,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 11,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 176,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 176
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4729,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 11,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 177,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 177
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 5110,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 11,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 178,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 178
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4914,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 11,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 179,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 179
+ },
+ {
+  "city": "henan",
+  "gold": 0,
+  "grain": 4718,
+  "keep": {
+   "gold": 714,
+   "grain": 1455
+  },
+  "owner": "wei",
+  "shift": {
+   "arrears": 11,
+   "covered": 0,
+   "days": 0,
+   "demand": 600,
+   "hired": 0,
+   "limit": 0,
+   "short": 600,
+   "transport": 0,
+   "turn": 180,
+   "wages": 0,
+   "works": 0
+  },
+  "sites": {
+   "mianchi": {
+    "grain": 30,
+    "left": 8,
+    "running": true,
+    "staffed": true,
+    "worked": false,
+    "workers": 600
+   }
+  },
+  "turn": 180
+ }
+]

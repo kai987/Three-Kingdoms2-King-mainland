@@ -119,7 +119,7 @@ def production_basis(game, state, city_id, row, town=None, *, farming=None):
     town = town_level(game, state, city_id) if town is None else town
     if farming is None:
         farming = agriculture.rates(game, state, city_id) if agriculture.FIELD in state.extension else 1000
-    return (town, facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
+    return (town, row.get('cropland'), facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
             base['land'], base['industry'], base['population'], base['governance'],
             economy_rules.version(state), grain_units.scale(), grain_units.current_rations(),
             farming)
@@ -136,7 +136,7 @@ def _normal_income(game, city_id, state, date, town):
     if cache is not None:
         from . import canals, seismic_belts
         workers = canals.workers(city_id, date) if seismic_belts.seasonal(state) else 0
-        key = ('income', city_id, workers, tier_at(game.catalog.data, city_id, *date),
+        key = ('income', city_id, workers, date[1] if 'cropland' in row else None, tier_at(game.catalog.data, city_id, *date),
                production_basis(game, state, city_id, row, town, farming=farming))
         if key in cache:
             return cache[key].copy()
@@ -171,14 +171,17 @@ def _credit_harvest(income, percent, split):
     return regular
 
 
-def monthly_income(game, city_id, state, *, date=None, town=None, split=None):
+def monthly_income(game, city_id, state, *, date=None, town=None, split=None, revenue=None):
     if winter_climate.enabled(state):
-        return climate_production(game, city_id, state, date=date, town=town, split=split)[0]
+        return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
     date = date or (state.year, state.month)
     income = _normal_income(game, city_id, state, date, town)
     loss, commerce = regional_hazards.production_losses(state, city_id, date)
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
+    if 'city_revenue' in state.extension:
+        from . import city_revenue
+        income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
     if '_farm' in income:
         _credit_harvest(income, 100-loss, split)
     elif loss:
@@ -186,7 +189,7 @@ def monthly_income(game, city_id, state, *, date=None, town=None, split=None):
     return income
 
 
-def climate_production(game, city_id, state, *, date=None, town=None, split=None):
+def climate_production(game, city_id, state, *, date=None, town=None, split=None, revenue=None):
     """Regular income and its climate breakdown at the same ledger date."""
     date = date or (state.year, state.month)
     income = _normal_income(game, city_id, state, date, town)
@@ -195,6 +198,9 @@ def climate_production(game, city_id, state, *, date=None, town=None, split=None
     loss, commerce = regional_hazards.production_losses(state, city_id, date)
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
+    if 'city_revenue' in state.extension:
+        from . import city_revenue
+        income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
     if loss:
         factor = min(factor, 100-loss)
     regular = _credit_harvest(income, factor, split)
@@ -347,6 +353,13 @@ def settle_turn_grain(game, state):
     observed = logistics_strategy.observed()
     cities = state.extension.get('city_development', {}).get('cities', {})
     names = None
+    feeding = 'food' in state.extension
+    if feeding:
+        from . import food
+        batch = food.begin_meals(game,state)
+    circulating = state.extension.get('fiscal_balance') in (3, 4)
+    if circulating:
+        from . import grain_flow
     installment = {11: 1, 21: 2, 1: 3}[state.day]
     for key, city in state.cities.items():
         if city.owner == 'neutral':
@@ -355,17 +368,24 @@ def settle_turn_grain(game, state):
         population = development['population'] if development else 0
         residents = civilian_grain(population, town_level(game, state, key), state=state)
         required = turn_rations(garrisons[key] + residents, installment)
-        paid = min(required, city.grain)
+        due = food.serve(state,city,required,installment,batch) if feeding else required
+        paid = min(due, city.grain)
         if strategic:
             strategic_granary.spending(state,city,paid,'civilian_and_garrison')
         city.grain -= paid
-        missing = required - paid
+        missing = due - paid
+        if missing and 'taxation' in state.extension:
+            from . import taxation
+            aid = taxation.help_residents(state,city,missing,turn_rations(residents,installment),required-missing)
+            missing -= aid
+            if circulating and missing:
+                missing -= grain_flow.cover(game,state,city,missing,turn_rations(residents,installment)-aid)
         if observed:
             resident_due = turn_rations(residents, installment)
             logistics_strategy.observe('city_meal_settled', state, owner=city.owner, city=key,
                 settlement_tick=state.turn*10, population=population, active_garrison=stationed_before[key],
                 reserve_troops=city.reserves, resident_due=resident_due, garrison_due=required-resident_due,
-                required_grain=required, paid_grain=paid, missing_grain=missing,
+                required_grain=required, paid_grain=required-missing, missing_grain=missing,
                 grain_before_settlement=city.grain+paid, grain_after_settlement=city.grain)
         if not missing:
             continue

@@ -84,11 +84,12 @@ async function assertEventScene(page,modal,id){
  const scene=modal.locator(`img.event-scene[data-event-scene="${id}"]`);
  await expect(scene).toBeVisible();await expect(modal.locator('.event-map')).toHaveCount(0);
  await expect(modal.locator('.event-facility,.event-treasure,.event-original-icon')).toHaveCount(0);
- const cover={'chronicle-famine':'114','chronicle-jianan':'147','historical-dong-zhuo-relocation':'107'}[id];
+ const cover={'chronicle-famine':'record-114','chronicle-jianan':'record-147','historical-dong-zhuo-relocation':'record-107',
+  'longzhong-study':'207-09','historical-arc-longzhong':'longzhong'}[id];
  const size=cover?[1672,941]:[2172,724];
  await expect.poll(()=>scene.evaluate(node=>node.complete?[node.naturalWidth,node.naturalHeight]:[])).toEqual(size);
  const actual=new URL(await scene.getAttribute('src'),page.url());
- const expected=new URL(cover?`assets/loading/history/record-${cover}.webp`:`assets/event-scenes/${id}.webp`,page.url());
+ const expected=new URL(cover?`assets/loading/history/${cover}.webp`:`assets/event-scenes/${id}.webp`,page.url());
  expect(actual.origin).toBe(expected.origin);expect(actual.pathname).toBe(expected.pathname);
  return actual.pathname;
 }
@@ -807,7 +808,7 @@ test('city intelligence shows the development figures and uses the map name for 
   await expect(stats).toBeInViewport({ratio:0.75});
   await expect(stats.locator('dt')).toHaveText(['土地',locale==='ja'?'産業':'產業','人口','統治度']);
   await expect(stats.locator('dd')).toHaveText([
-   `${source.land} / 999`,`${source.industry} / 999`,`${source.population} / 1999999`,`${source.governance} / 100`
+   `${source.land} / 999`,`${source.industry} / 999`,String(source.population),`${source.governance} / 100`
   ]);
  };
  await expect(page.locator(`#setup-summary [data-setup-faction-base="${city}"]`)).toHaveText(await mapLabel());
@@ -871,13 +872,13 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  // This resource fixture belongs to Liu Hong, irrespective of the title painting.
  await page.locator('#scenario').selectOption('mainland184-02');
  await page.locator('input[name=faction][value=han]').check();
- const hanResources=/金\s*18,?560\s*·\s*糧\s*644,?360\s*·\s*兵士\s*124,?000\s*·\s*預備兵\s*13,?807\s*·\s*現役\s*54/;
+ const hanResources=/金\s*24,?270\s*·\s*糧\s*808,?610\s*·\s*兵士\s*124,?000\s*·\s*預備兵\s*20,?717\s*·\s*現役\s*54/;
  const openingResources=page.locator('.faction-choice [data-faction-resources="han"]');
  const openingSummary=page.locator('#setup-summary');
  const openingHan=page.locator('.faction-choice:has(input[value="han"])');
- await expect(openingResources.locator(':scope > span').first()).toHaveText('都市 15');
+ await expect(openingResources.locator(':scope > span').first()).toHaveText('都市 20');
  await expect(openingHan.locator('.faction-choice-heading .faction-choice-cities')).toHaveCount(0);
- await expect(openingResources).toHaveText(new RegExp('^\\s*都市\\s*15\\s*·\\s*'+hanResources.source));
+ await expect(openingResources).toHaveText(new RegExp('^\\s*都市\\s*20\\s*·\\s*'+hanResources.source));
  const layout=await openingHan.evaluate(row=>{
   const heading=row.querySelector('.faction-choice-heading').getBoundingClientRect();
   const resources=row.querySelector('.faction-choice-resources').getBoundingClientRect();
@@ -888,7 +889,7 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  expect(Math.abs(layout.cityIndent)).toBeLessThanOrEqual(1);
  for(const resources of [openingResources,openingSummary]){
   if(resources===openingResources)await expect(resources).toContainText(hanResources);
-  else for(const [key,value] of Object.entries({gold:'18,560',grain:'644,360',troops:'124,000',reserve:'13,807',officers:'54人'})){
+  else for(const [key,value] of Object.entries({gold:'24,270',grain:'808,610',troops:'124,000',reserve:'20,717',officers:'54人'})){
    await expect(resources.locator('[data-resource="'+key+'"] b')).toHaveText(value);
   }
   await expect(resources).not.toContainText('文吏');
@@ -955,7 +956,7 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  await expect(han.locator('[data-faction-officers]')).toHaveText('54');
  await expect(han.locator('th + td')).toHaveAttribute('data-faction-cities','han');
  await expect(han.locator('[data-faction-troops]')).toHaveText(/^124,?000$/);
- await expect(han.locator('[data-faction-troops] + td')).toHaveText(/^13,?807$/);
+ await expect(han.locator('[data-faction-troops] + td')).toHaveText(/^20,?717$/);
  const checkLedgerColumns=async()=>{
   const columns=await headers.evaluateAll(nodes=>nodes.map(node=>({
    width:node.getBoundingClientRect().width,padding:getComputedStyle(node).paddingInline
@@ -3612,7 +3613,7 @@ test('a stale local API menu warns without restarting or changing its campaign',
 
 async function expectPortraitVariant(page,image,personId,thumbnail=false){
  const [side,native]=await page.evaluate(id=>[window.CourtRulers[id],window.OfficerPaintings[id]],personId);
- if(personId==='san14-candidate-0521'||personId==='san14-candidate-0952')expect(side).toBe(619);
+ if(side)expect(side).toBe(1080);
  const relative=(side?'assets/court/rulers/':'assets/officers/')+personId+'.webp';
  const path=new URL(relative,page.url()).pathname;
  const size=[side||native,side||native];
@@ -3644,7 +3645,7 @@ def reference(scenario):
     if catalog.data['id'] != scenario:
         raise ValueError(scenario)
     resources, troops=catalog.opening_garrisons
-    return dict(path=path.as_posix(), initial_officers=catalog.data['initial_officers'],
+    return dict(path=path.as_posix(), owners=catalog.data['initial_owners'], initial_officers=catalog.data['initial_officers'],
                 initial_free_officers=catalog.data['initial_free_officers'], troops=troops,
                 resources={city: stocks(values) for city, values in resources.items()})
 
@@ -3833,7 +3834,8 @@ async function verifyOpeningBatch(page,testInfo,batchId){
    // Plain downloaded rows need strict value comparisons, not a Playwright
    // trace step per field. Keep the scenario and city in each failure.
    const label=`${scenario}/${city.id}`;
-   assert.equal(live.owner,catalog.initial_owners[city.id],`${label} owner`);
+   assert.equal(live.owner,openingReference.owners[city.id],`${label} owner`);
+   assert.equal(city.owner,live.owner,`${label} preview owner`);
    for(const key of ['gold','grain','reserves']){
     const before=live[key]+(loss?.[key]??0);
     assert.equal(before,city[key],`${label} initial ${key}`);
@@ -4985,7 +4987,10 @@ test('allied columns share ten attack slots and show the captor, loot and return
  expect(after.cities[fixture.target].owner).toBe('wu');
  await expect(territory).toHaveAttribute('data-faction','wu');
  await expect(disputed).toHaveCount(0);
- expect(after.cities[fixture.target].roster.officer_ids).toEqual(fixture.first);
+ // The last surviving defender joins Wu and receives the post-battle troop allocation.
+ expect(fixture.capture.state.cities[fixture.target].roster.officer_ids).toContain(188);
+ expect(after.cities[fixture.target].roster.officer_ids).toEqual([...fixture.first,188]);
+ expect(after.officers[188]).toMatchObject({faction_id:'wu',troops:4558});
  const result=after.extension.events.items.filter(row=>row.kind==='battle_result').at(-1).details.coalition;
  expect(result).toMatchObject({captor:'wu',ally:'shu',returns:['jiangxia']});
  expect(result.shares[1].gold).toBe(Math.floor(result.shares.reduce((sum,stock)=>sum+stock.gold,0)*result.troops[1]/(result.troops[0]+result.troops[1])));
@@ -5274,8 +5279,8 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
  const beforeTreasury=beforeRelocation.state.extension.treasury,treasury=saved.state.extension.treasury;
  const previousTreasure=beforeTreasury.cities.jingzhao.treasure;
  // The graded granary accepts loot first, leaving no room for a second grain transfer.
- expect(effects.loot).toEqual({gold:50000,grain:97_595,treasure:99-previousTreasure});
- expect(treasury.cities.jingzhao.treasure).toBe(99);
+ expect(effects.loot).toEqual({gold:50000,grain:97_595,treasure:100-previousTreasure});
+ expect(treasury.cities.jingzhao.treasure).toBe(100);
  expect(treasury.cities.henan.treasure).toBe(beforeTreasury.cities.henan.treasure);
  expect(treasury.ledger.found).toBeGreaterThanOrEqual(beforeTreasury.ledger.found+effects.loot.treasure);
  const wages=await page.evaluate(async()=>{
@@ -5693,7 +5698,7 @@ test('original development commands keep pure quotes, real costs and portable sa
  const initial=await tacticalRead(page,'development');
  const id=await page.locator('[data-development-dialog] [data-city-development]').getAttribute('data-city-development');
  expect(initial.view.catalog.city_development.cities[id].population).toBeGreaterThan(0);
- await expect(page.locator('[data-development-dialog] .development-stats dd').nth(2)).toContainText('/ 1999999');
+ await expect(page.locator('[data-development-dialog] .development-stats dd').nth(2)).toHaveText(String(initial.view.catalog.city_development.cities[id].population));
  await expect(page.locator('#development-quote')).toContainText(/18.?26/);
  await expect(page.locator('#development-governor-bonus')).toHaveText('太守加成 +21%');
  await page.locator('#dialog-language').selectOption('ja');await expect(page.locator('#dialog-title')).toContainText('都市の開発');
@@ -5721,15 +5726,23 @@ test('original development commands keep pure quotes, real costs and portable sa
  const saved=await tacticalSave(page);await page.locator('#load').click();await page.locator('#save-file').setInputFiles({name:'development-save.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))});
  await waitIdle(page);expect((await tacticalSave(page)).state.extension.city_development).toEqual(saved.state.extension.city_development);
  await tacticalDismiss(page);
+ const departureCity=await page.locator('#city-jump').inputValue();
  await tacticalControl(page,'city-command-tab-army');await page.locator('#depart').click();
  await page.locator('#world-map .city-hit.action-target').first().press('Enter');
  await page.locator('#continue-map-departure').click();
  await page.locator('input[name=depart-officer]:enabled').first().check();await page.locator('#review-departure').click();
  const budget=page.locator('#departure-battle-grain'),maximum=Number(await budget.getAttribute('max'));
  expect(Number(await budget.inputValue())).toBeGreaterThan(0);await expect(page.locator('#departure-battle-budget')).toContainText(/戦闘用|戰鬥備糧/,{useInnerText:true});
- await budget.fill('999999999');await expect(budget).toHaveValue(String(maximum));
+ // A full load slows the column. The revised march ration comes out of the same city stock.
+ await budget.fill('999999999');
+ await expect.poll(async()=>Number(await budget.getAttribute('max'))).toBeLessThan(maximum);
+ const fullLoad=Number(await budget.getAttribute('max'));
+ expect(fullLoad).toBeGreaterThan(0);
+ await expect(budget).toHaveValue(String(fullLoad));
+ await expect(page.locator('#departure-battle-budget')).toContainText(`積載 ${saved.state.cities[departureCity].grain}`);
  await budget.fill('-1');await expect(budget).toHaveValue('0');
- await page.locator('#departure-battle-grain-max').click();await expect(budget).toHaveValue(String(maximum));
+ await expect(budget).toHaveAttribute('max',String(maximum));
+ await page.locator('#departure-battle-grain-max').click();await expect(budget).toHaveValue(String(fullLoad));
  await historyScreenshot(page,testInfo,'separate-battle-grain-budget',{fullPage:false});
  await closeDialog(page);expect(await tacticalSave(page)).toEqual(saved,'An edited but cancelled grain draft spends nothing');
  expect(errors.get(page)).toEqual([]);
@@ -6185,7 +6198,7 @@ test('World campaign toggles districts, includes foreign routes and restores the
  const ruler=page.locator('#setup-summary [data-portrait-person="world-buyeo-chief"] img');
  await ruler.scrollIntoViewIfNeeded();
  await expect(ruler).toHaveCSS('object-fit','cover');
- await expect.poll(()=>ruler.evaluate(image=>image.complete&&image.naturalWidth===408&&image.naturalHeight===408)).toBe(true);
+ await expect.poll(()=>ruler.evaluate(image=>image.complete&&image.naturalWidth===1080&&image.naturalHeight===1080)).toBe(true);
  expect(new URL(await ruler.getAttribute('src'),page.url()).pathname).toMatch(/\/assets\/court\/rulers\/world-buyeo-chief\.webp$/);
  await search.fill('鮮卑');
  await expect(page.locator('#begin')).toBeEnabled();

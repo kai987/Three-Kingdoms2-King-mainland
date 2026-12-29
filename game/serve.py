@@ -265,6 +265,21 @@ def regional_art_static_assets():
         if not re.fullmatch(r'[a-z0-9_-]{1,100}', key) or not isinstance(side, int) or side < 160:
             raise ValueError('Invalid officer painting')
         names.append(f'officers/{key}')
+    busts = json.loads(registry.split('globalThis.ClerkBusts=Object.freeze(', 1)[1].split(');', 1)[0])
+    for key in busts:
+        if not re.fullmatch(r'(?:local-[a-z_]{2,24}-[0-9]{1,2}|kin-[0-9]{2,3}|clerk-[0-9]{2})', key):
+            raise ValueError('Invalid clerk bust')
+        folder = 'court/people' if key.startswith('clerk-') else 'frontier'
+        names.append(f'{folder}/bust/{key}')
+    dress = json.loads(registry.split('globalThis.CourtCostumes=Object.freeze(', 1)[1].split(');', 1)[0])
+    for key, variants in dress.items():
+        if not re.fullmatch(r'(?:san14-candidate-[0-9]{4}|historical-han-[a-z]+)', key):
+            raise ValueError('Invalid ceremonial portrait')
+        for kind in ('daily', 'ceremony'):
+            if kind in variants:
+                names.append(f'court/rulers/{kind}/{key}')
+            if 'later' + kind.title() in variants:
+                names.append(f'court/rulers/{kind}/later/{key}')
     # Only ship dated variants listed alongside the officer framing data.
     later = json.loads(registry.split('globalThis.PortraitLater=Object.freeze(', 1)[1].split(');', 1)[0])
     for identity, frame in later.items():
@@ -639,7 +654,7 @@ def frontier_portrait_static_assets(here=HERE):
     result = {}
     for target in sorted(folder.glob('*.webp')):
         if (target.is_symlink() or not target.is_file() or not re.fullmatch(
-                r'(?:kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)|local-[a-z_]{2,24}-[1-5]|world-zhouhu-(?:chief|guard))\.webp', target.name)):
+                r'(?:kin-(?:0[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|360)|local-[a-z_]{2,24}-(?:[1-9]|1[0-7])|world-zhouhu-(?:chief|guard))\.webp', target.name)):
             continue
         path = target.relative_to(root).as_posix()
         result['/'+path] = (path, 'image/webp')
@@ -1152,6 +1167,7 @@ def main():
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),
               '/map-military.js': ('map-military.js', 'text/javascript; charset=utf-8'),
               '/map-grain.js': ('map-grain.js', 'text/javascript; charset=utf-8'),
+              '/map-commerce.js': ('map-commerce.js', 'text/javascript; charset=utf-8'),
               '/map-people.js': ('map-people.js', 'text/javascript; charset=utf-8'),
               '/map-topics.js': ('map-topics.js', 'text/javascript; charset=utf-8'),
               '/map-disasters.js': ('map-disasters.js', 'text/javascript; charset=utf-8'),

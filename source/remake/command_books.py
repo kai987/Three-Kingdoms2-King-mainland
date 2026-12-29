@@ -18,7 +18,7 @@ CAP_CITIES = 42
 MAXIMUM = 40
 CITY_DEPARTURES = 9
 COSTS = dict(strategy=1, recruit=1, recruit_officer=1, persuade_officer=1, staff_recruit=1,
-             hire_staff=1, depart=1, transfer=1, dispatch_transport=1, diplomacy=1,
+             hire_staff=1, refresh_staff=1, manage_staff=0, rehire_staff=1, dismiss_staff=0, depart=1, transfer=1, dispatch_transport=1, diplomacy=1,
              search_treasure=1, reward_officer=1, sell_treasure=1,
              develop_land=1, develop_industry=1, develop_population=1, organize_city=1,
              develop_town=1, expand_granary=1, rebuild_city=1, relieve_city=1, epidemic_response=1, treat_officer=1, study_officer=1, trade_grain=1,

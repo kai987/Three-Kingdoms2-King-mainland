@@ -1,0 +1,106 @@
+7a1d34397ad6dcf69fb1812ba7ae22b09ea83a13
+67 masters 581 cells 16 earlier crops 166 byte-identical assets
+masters 67 measured 166 ok 166 repaint 0 Counter()
+
+art54 population 846318 before 2776 after 1033
+pairs 204591 ages [[147, 148, 0.554241], [410, 411, 0.608297], [625, 626, 0.759817], [952, 953, 0.427818]] closest [163, 0.849989]
+Unique native portraits 166 covers 7 sheets 67
+{
+  stages: [ 2776, 1169, 381 ],
+  verdicts: { distinct: 2593, redraw: 181, kin: 2 },
+  groups: 57,
+  people: 162,
+  versions: 166,
+  unchanged: 1150,
+  pairsTouched: 1743,
+  remaining: 1033,
+  strongAfter: [ 0.463093, 0.845948 ],
+  allPairs: 204591,
+  masters: 67,
+  cells: 581,
+  decisions: {
+    'angle+edge': 21,
+    edge: 54,
+    'edge+lookalike': 59,
+    'angle+edge+lookalike': 19,
+    selected: 166,
+    angle: 38,
+    lookalike: 111,
+    'angle+lookalike': 19,
+    '額角及年齡偏老': 1,
+    '白鬚過早，神情不符': 1,
+    match: 7,
+    '劉諶留鬚顯老': 1,
+    '青年孫皎被畫成中年': 1,
+    '田楷眼紋與年齡不符': 1,
+    'angle+match': 3,
+    '武安國絡腮鬚過少': 1,
+    alternate: 69,
+    '與西域長史府尉的眉弓、眼鼻及紅纓過近': 1,
+    '龐會鬚形與披肩不符+lookalike': 1,
+    '與鮑隆近似，臉寬和鼻尖再分開': 1,
+    '是儀晚年鬚髮偏黑，年齡差不足': 1,
+    '和賀邵眉眼、鼻唇及面寬太接近': 1,
+    '與圖478的眼鼻、盔下臉型過近': 1,
+    '與韓莒子的正面眉眼、鼻唇和下頜相近，側轉長臉稿區分較清晰': 1,
+    '龐會胸前雙扣與闊臉沒保留': 1,
+    '與石鑒的頰形、鼻唇、髭鬚及側向冠服相近，採用更接近原版年齡的另一稿': 1
+  },
+  sides: [ 274, 1080 ],
+  rulers: 3,
+  match: [ 0.561229, 0.937673 ],
+  nearest: [ 0.659642, 0.849989 ],
+  directions: { L: 38, LU: 5, RU: 14, F: 31, R: 78 },
+  yaw: [ -24.640575, 24.99161 ],
+  pitch: [ -9.767, 15.436910000000001 ],
+  headroom: [ 0.05063291139240506, 0.09863945578231292 ],
+  passes: { '2': 166 },
+  linked: 7
+}
+All 1316 distinct portraits match the Web build by SHA-256.
+Suite survey_art
+110 paintings including 15 revisions, 99 preserved pairs, 264 hanging strands, Ganlu sweeps, scene links and Cao Rui verified
+Suite mian
+13 formal paintings, material, dated full preview and 39 matching compact crops verified
+Suite portraits
+Modern paintings: 1083 archive identities + Zhouhu and six South Asian paintings, strict offline provenance, no old fetch, errors, locale and read-only roster/profile/battle/duel passed
+Suite civil_portraits
+Civil portraits: archival hashes, 3 legacy keys, 10 new portraits and 11 dialogue roles, failure, locale and snapshot checks passed
+Suite portrait_eras
+841 roster appearances, 143 later portraits.
+30 opening dates, 42 cutovers, 5 views, 35 scans for 35 dated faction registrations. Previews, refresh, loads, succession and missing paths passed.
+Suite officer_paintings
+30 campaigns, 1243 distinct officers, 5 views each, 4 enthroned variants, 69 localized icons. Shared URLs, bounds, file dimensions, hashes and fallback verified.
+Suite imperial_portraits
+4 rulers, 5 sizes, 31 dated renders, 31 faction reads. Choice, restoration, preview isolation, succession and both fallback paths passed.
+Suite events
+events: 209 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+Suite dialogue
+dialogue: all 209 events, 73 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+Suite loading_cover
+209 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+Suite civil_staff
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+Suite court_dress
+1275 unique encodes, 95 daily and ceremonial pairs, grant cutoff and legacy keys passed.
+Suite battle_scene
+battle scenes: 30 real current command receipts plus 6 explicit aggregate display-schema compatibility samples; all16effects, troop/team flags, strict schema/assets, read-only playback, revision/baseline lifecycle, skip/cancel/hidden/reduced-motion and RAF cleanup passed
+Suite ruler_oils
+161 rulers, 195 native 1080 squares and 19 crowns with 456 strands at 4:3 verified
+31 ceremonial paintings, 54 installed files, 744 strands, 8928 pearls before occlusion and 4:3 lengths checked
+1440 {"faction":[[30,30]],"battle":[[26,26]],"city":[[35,35]],"roster":[[40,40],[40,40]],"library":[[40,40],[40,40]],"visitor":[[80,80]],"duel":[[120,120],[120,120]],"detail":[[160,160],[160,160]],"recruit":[[64,64],[64,64]],"dialogue":[[48,48],[48,48],[48,48]],"compact":[[32,32],[32,32],[32,32]],"event":[[52,52],[52,52],[52,52]],"family":[[70,70],[70,70]],"ceremony":[[320,320]]}
+390 {"faction":[[30,30]],"battle":[[26,26]],"city":[[35,35]],"roster":[[40,40],[40,40]],"library":[[40,40],[40,40]],"visitor":[[50,50]],"duel":[[80,80],[80,80]],"detail":[[120,120],[120,120]],"recruit":[[48,48],[48,48]],"dialogue":[[48,48],[48,48],[48,48]],"compact":[[32,32],[32,32],[32,32]],"event":[[32,32],[32,32],[32,32]],"family":[[70,70],[70,70]],"ceremony":[[320,320]]}
+build/art31/local/officers55/ 166
+{"output": "build/art31/local/officers55/game", "files": 6127, "bytes": 2116019731, "commit": "27127766e05fbad13e9f64b56c950c134c5dbd9f", "content_sha256": "2a4bf12133ab8b9f0a4a70c1eb5682349509114b83b831f5bde5d206e6caa46c"}
+Gallery file://build/art31/local/officers55/index.html { n: 166, errors: [] }
+Gallery http://127.0.0.1:18731/officers55/ { n: 166, errors: [] }
+Similarity pairs file://build/art31/local/officers55/index.html 2776
+Similarity pairs http://127.0.0.1:18731/officers55/ 2776
+Scenes decoded, rendered frames [ 1316, 6580 ]
+Roster thumbnails at 40 px 166
+............................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 188 tests in 422.652s
+
+OK

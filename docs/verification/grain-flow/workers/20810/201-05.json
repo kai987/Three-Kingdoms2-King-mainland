@@ -1,0 +1,95 @@
+{
+ "records": [
+  {
+   "city": "linhe",
+   "jobs": [
+    {
+     "deposit": 12,
+     "full": 12,
+     "grain": 149,
+     "left": 2,
+     "required": 515,
+     "site": "linhe",
+     "staffed": true,
+     "workers": 300
+    }
+   ],
+   "owner": "wu",
+   "shift": {
+    "arrears": 0,
+    "covered": 0,
+    "days": 0,
+    "demand": 300,
+    "hired": 0,
+    "limit": 297,
+    "short": 300,
+    "transport": 0,
+    "turn": 94,
+    "wages": 0,
+    "works": 0
+   },
+   "turn": 94
+  },
+  {
+   "city": "linhe",
+   "jobs": [
+    {
+     "deposit": 12,
+     "full": 12,
+     "grain": 84,
+     "left": 2,
+     "required": 515,
+     "site": "linhe",
+     "staffed": true,
+     "workers": 300
+    }
+   ],
+   "owner": "wu",
+   "shift": {
+    "arrears": 0,
+    "covered": 0,
+    "days": 0,
+    "demand": 300,
+    "hired": 0,
+    "limit": 297,
+    "short": 300,
+    "transport": 0,
+    "turn": 95,
+    "wages": 0,
+    "works": 0
+   },
+   "turn": 95
+  },
+  {
+   "city": "linhe",
+   "jobs": [
+    {
+     "deposit": 12,
+     "full": 12,
+     "grain": 37,
+     "left": 2,
+     "required": 515,
+     "site": "linhe",
+     "staffed": true,
+     "workers": 300
+    }
+   ],
+   "owner": "wu",
+   "shift": {
+    "arrears": 0,
+    "covered": 0,
+    "days": 0,
+    "demand": 300,
+    "hired": 0,
+    "limit": 297,
+    "short": 300,
+    "transport": 0,
+    "turn": 96,
+    "wages": 0,
+    "works": 0
+   },
+   "turn": 96
+  }
+ ],
+ "save": "f11e35521a9026eb58732614bf5a23638849710ab9149ad4eb85733526c0e4ab"
+}

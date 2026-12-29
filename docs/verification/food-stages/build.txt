@@ -1,0 +1,1 @@
+{"output": "build/food-stages/site", "files": 4852, "bytes": 2014444103, "commit": "f2c594e6d40ab064fd2aa1846e620456a4c46164", "content_sha256": "50ff40a27929493904c4f99e5b71cd0f82e4fc46984a758422977b65069563cc"}

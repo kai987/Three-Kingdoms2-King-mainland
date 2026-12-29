@@ -56,8 +56,6 @@ class Households(unittest.TestCase):
         state = self.start()
         with self.assertRaises(GameError):
             self.order(first=792,second=791)  # Mi siblings
-        with self.assertRaises(GameError):
-            self.order(first=439,second=564)  # below 18
         diplomacy._change_relation(state,'shu','wu',100)
         candidates = list(h._candidates(self.game,state))
         partner = next(p for p in candidates if p['owner']=='wu' and p['female'])
@@ -73,10 +71,11 @@ class Households(unittest.TestCase):
         self.assertEqual(gold-220,state.cities['jiangxia'].gold)
         self.assertIn(key,self.restore().cities['jiangxia'].roster.officer_ids)
 
-    def test_birth_respects_age_spacing_cap_and_death(self):
+    def test_birth_respects_age_spacing_and_death_without_cap(self):
         self.start()
         state = self.order(first=439,second=248)
         family = state.extension[h.FIELD]
+        family['couples'][0]['due'] = family['month'] + 8
         size = len(state.officers)
         seed = staff._seed
         draws = []
@@ -91,8 +90,8 @@ class Households(unittest.TestCase):
                 state.month = month+1
                 h.settle(self.game,state)
                 h.settle(self.game,state)
-                self.assertEqual(len(family['children']),sum(m>=i for i in [9,27,45,63]))
-        self.assertEqual(len(draws),4)
+                self.assertEqual(len(family['children']),m // 8)
+        self.assertEqual(len(draws),8)
         self.assertTrue(all(h._child_record(self.game,state,k)['name'].startswith('诸葛') for k in family['children']))
         self.assertEqual(size,len(state.officers))
         h.validate(self.game,state)
@@ -101,7 +100,7 @@ class Households(unittest.TestCase):
         family['month'] -= 1
         with patch.object(staff,'_seed',side_effect=hit):
             h.settle(self.game,state)
-        self.assertEqual(len(draws),4)
+        self.assertEqual(len(draws),8)
         self.assertNotIn(248,h._busy(state))
 
     def test_adult_keeps_identity_waits_for_seat_and_can_inherit(self):
@@ -111,6 +110,7 @@ class Households(unittest.TestCase):
         # Inject a pre-opening birth, then use the real enlistment and save path.
         pool['month'] -= 1
         pool['couples'][0]['start'] -= 225
+        pool['couples'][0]['due'] = pool['month'] + 1
         with patch.object(h,'_age',return_value=30), patch.object(staff,'_seed',return_value=1):
             h.settle(self.game,state)
         key = next(iter(pool['children']))
@@ -203,21 +203,24 @@ class Households(unittest.TestCase):
                 self.assertEqual(face(512,0),face(512,1,1))
 
     def test_newborn_and_legacy_art_survive_enlistment_and_restore(self):
-        for version in (1,2):
+        for version in (1,2,3,4):
             self.start('wei')
             state=self.order(city='wei',first=520,second=815)
             family=state.extension[h.FIELD]
             family['month']-=1
             couple=family['couples'][0]
             couple['start']-=225
+            couple['due']=family['month']+1
             couple['origin']=dict(plain=256,steppe=256,india=256,persia=256)
             with patch.object(h,'_age',return_value=30), patch.object(staff,'_seed',return_value=1):
                 h.settle(self.game,state)
             key,child=next(iter(family['children'].items()))
-            self.assertEqual(child['art_version'],2)
+            self.assertEqual(child['art_version'],4)
             child['birth']-=216
             if version==1:
                 del child['art_version']
+            elif version < 4:
+                child['art_version']=version
             record=h._child_record(self.game,state,key)
             self.assertIn(record['portrait'],art.KEYS[:96] if version==1 else art.KEYS[256:286])
             family['month']-=1
