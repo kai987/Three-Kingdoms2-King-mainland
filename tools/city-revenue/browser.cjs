@@ -1,4 +1,5 @@
 'use strict';
+const revealCouncilTab=require('../../tests/council_navigation.cjs');
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const assert=require('node:assert/strict');
 const dir='build/city-revenue/';
@@ -42,6 +43,7 @@ const dir='build/city-revenue/';
     assert.deepEqual(await el('#development-kind option').evaluateAll(opts=>opts.map(o=>o.value)),['develop_land','develop_population']);
     await el('#dialog [data-cancel]').click();
     await el('#strategy-open').click();
+    await revealCouncilTab(el('#strategy [data-tab="revenue"]'));
     await el('#strategy [data-tab="revenue"]').click();
     const panel=el('#strategy');
     const table=el('[data-revenue]');
@@ -63,7 +65,9 @@ const dir='build/city-revenue/';
     await page.setViewportSize({width:430,height:830});
     assert(await table.evaluate(el=>el.clientWidth<=el.parentElement.clientWidth+1));
     await panel.locator('section').screenshot({path:dir+locale+'-small.jpg',quality:86});
+    await revealCouncilTab(el('#strategy [data-tab="industry"]'));
     await el('#strategy [data-tab="industry"]').click();
+    await revealCouncilTab(el('#strategy [data-tab="exchange"]'));
     await el('#strategy [data-tab="exchange"]').click();
     assert.equal(await page.evaluate(()=>view.game.turn),1);
    }catch(e){

@@ -1227,6 +1227,8 @@ def main():
               '/original-ui.js': ('original-ui.js', 'text/javascript; charset=utf-8'),
               '/original-ui.css': ('original-ui.css', 'text/css; charset=utf-8'),
               '/court.css': ('court.css', 'text/css; charset=utf-8'),
+              '/campaign-ui.css': ('campaign-ui.css', 'text/css; charset=utf-8'),
+              '/campaign-ui.js': ('campaign-ui.js', 'text/javascript; charset=utf-8'),
               '/assets/court/red-cliffs.webp': ('assets/court/red-cliffs.webp', 'image/webp'),
               '/assets/controls/action-disabled.svg': ('assets/controls/action-disabled.svg', 'image/svg+xml'),
               '/assets/controls/action-hover.svg': ('assets/controls/action-hover.svg', 'image/svg+xml'),

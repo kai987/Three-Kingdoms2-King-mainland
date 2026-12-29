@@ -1,3 +1,4 @@
+import revealCouncilTab from '../../tests/council_navigation.cjs';
 // Drive a real 208 campaign. The only interaction with the simulation is through the UI.
 import {chromium,expect} from '../browser-tests/node_modules/@playwright/test/index.mjs';
 import {waitIdle,waitForEnabled} from '../../tests/browser_readiness.mjs';
@@ -43,6 +44,7 @@ async function check(touch,save='',debut=false){
   await el('#city-jump').selectOption(prisoner||debut?'wei':save==='widow'?'wujun':'jiangxia',{force:true});
   if(!await el('#strategy-open').isVisible())await el('#inspector-toggle').click();
   await el('#strategy-open').click();
+  await revealCouncilTab(el('#strategy [data-tab=family]'));
   await el('#strategy [data-tab=family]').click();
   if(touch)await el('#dialog-language').selectOption('ja');
   const field=n=>el('#strategy [name='+n+']');

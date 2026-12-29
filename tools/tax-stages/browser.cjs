@@ -1,4 +1,5 @@
 'use strict';
+const revealCouncilTab=require('../../tests/council_navigation.cjs');
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const assert=require('node:assert/strict');
 const dir='build/tax-stages/';
@@ -42,6 +43,7 @@ const dir='build/tax-stages/';
     assert.deepEqual(await el('#development-kind option').evaluateAll(opts=>opts.map(o=>o.value)),['develop_land','develop_population']);
     await el('#dialog [data-cancel]').click();
     await el('#strategy-open').click();
+    await revealCouncilTab(el('#strategy [data-tab="taxation"]'));
     await el('#strategy [data-tab="taxation"]').click();
     const panel=el('#strategy'),table=el('[data-taxation]');
     await table.waitFor();
@@ -80,8 +82,10 @@ const dir='build/tax-stages/';
     assert(await table.evaluate(el=>el.clientWidth<=el.parentElement.clientWidth+1));
     await page.setViewportSize({width:430,height:1600});
     await panel.screenshot({path:stem+'-small.jpg',quality:86});
+    await revealCouncilTab(el('#strategy [data-tab="revenue"]'));
     await el('#strategy [data-tab="revenue"]').click();
     await el('[data-revenue]').waitFor();
+    await revealCouncilTab(el('#strategy [data-tab="exchange"]'));
     await el('#strategy [data-tab="exchange"]').click();
     assert.equal(await page.evaluate(()=>view.game.turn),1);
    }catch(e){

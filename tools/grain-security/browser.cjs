@@ -1,4 +1,5 @@
 'use strict';
+const revealCouncilTab=require('../../tests/council_navigation.cjs');
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const assert=require('node:assert/strict');
 (async()=>{
@@ -35,6 +36,7 @@ const assert=require('node:assert/strict');
     await modal.waitFor({state:'hidden',timeout:9000});
     await el('#city-jump').selectOption('shujun');
     await el('#strategy-open').click();
+    await revealCouncilTab(el('#strategy [data-tab="food"]'));
     await el('#strategy [data-tab="food"]').click();
     const panel=el('[data-grain-flow]');
     await panel.waitFor({timeout:10000});
@@ -50,11 +52,14 @@ const assert=require('node:assert/strict');
      assert(await panel.evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().width<=window.innerWidth));
      await panel.screenshot({path:'build/grain-security/'+locale+width+'.jpg',quality:90});
     }
+    await revealCouncilTab(el('#strategy [data-tab="industry"]'));
     await el('#strategy [data-tab="industry"]').click();
     await el('.mine-works').waitFor({timeout:10000});
+    await revealCouncilTab(el('#strategy [data-tab="taxation"]'));
     await el('#strategy [data-tab="taxation"]').click();
     await el('[data-settlement]').waitFor();
     assert.match(await el('[data-settlement]').innerText(),locale==='ja'?/工事用食糧/:/工程口糧/);
+    await revealCouncilTab(el('#strategy [data-tab="food"]'));
     await el('#strategy [data-tab="food"]').click();
     assert.equal(first,await panel.innerText());
     assert.equal(await page.evaluate(()=>view.game.turn),1);

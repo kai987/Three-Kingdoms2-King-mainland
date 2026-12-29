@@ -1,3 +1,4 @@
+import revealCouncilTab from '../../tests/council_navigation.cjs';
 /* Exercise the actual game, including confirmation, compressed save and replay. */
 import {chromium,expect} from '../browser-tests/node_modules/@playwright/test/index.mjs';
 import {waitIdle,waitForEnabled} from '../../tests/browser_readiness.mjs';
@@ -47,6 +48,7 @@ async function check(touch){
  async function inspect(){
   await loc('#city-jump').selectOption('shujun');
   await press('#strategy-open');
+  await revealCouncilTab(loc('#strategy [data-tab=construction]'));
   await loc('#strategy [data-tab=construction]').click();
   await expect(plan).toContainText('1,200');
   await expect(plan).toContainText('9旬');

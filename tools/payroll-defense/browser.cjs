@@ -1,4 +1,5 @@
 'use strict';
+const revealCouncilTab=require('../../tests/council_navigation.cjs');
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const root='build/pay26';
@@ -48,6 +49,7 @@ async function test(browser,locale){
   await el('#dialog [data-cancel]').click();
 
   await el('#strategy-open').click();
+  await revealCouncilTab(el('#strategy [data-tab=family]'));
   await el('#strategy [data-tab=family]').click();
   const adult=el('#strategy [name=first]');
   await adult.selectOption(result.identity);

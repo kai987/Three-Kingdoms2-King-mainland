@@ -1,4 +1,5 @@
 'use strict';
+const revealCouncilTab=require('../../tests/council_navigation.cjs');
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const assert=require('node:assert/strict');
 const revised=process.env.TEST_RESERVES==='1';
@@ -43,6 +44,7 @@ const dir=revised?'build/reserves/':'build/fiscal/';
     assert.deepEqual(await el('#development-kind option').evaluateAll(opts=>opts.map(o=>o.value)),['develop_land','develop_population']);
     await el('#dialog [data-cancel]').click();
     await el('#strategy-open').click();
+    await revealCouncilTab(el('#strategy [data-tab="taxation"]'));
     await el('#strategy [data-tab="taxation"]').click();
     const panel=el('#strategy'),table=el('[data-taxation]');
     await table.waitFor();
@@ -121,8 +123,10 @@ const dir=revised?'build/reserves/':'build/fiscal/';
      await el('#order-confirm-accept').click();
      await page.waitForFunction(()=>view.game.extension.taxation.cities.shujun.edicts.salt==='adopted');
     }
+    await revealCouncilTab(el('#strategy [data-tab="revenue"]'));
     await el('#strategy [data-tab="revenue"]').click();
     await el('[data-revenue]').waitFor();
+    await revealCouncilTab(el('#strategy [data-tab="exchange"]'));
     await el('#strategy [data-tab="exchange"]').click();
     assert.equal(await page.evaluate(()=>view.game.turn),1);
    }catch(e){

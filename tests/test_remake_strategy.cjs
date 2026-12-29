@@ -78,3 +78,21 @@ console.log('Map 5.36 naval orders, changes en route, phase report and old campa
  assert.match(render('jiujiang'),/修復已付 273 金/);
  assert.doesNotMatch(render('jiujiang'),/data-order="repair:/);
 }
+
+// The nine-turn projection supersedes static stock coverage and old shortfalls.
+// Ignore foreign granaries and use the larger gap on a tied first deadline.
+{
+ const {firstShortage}=require('../game/strategy.js');
+ const cities={a:{owner:'shu'},b:{owner:'shu'},c:{owner:'wu'},d:{owner:'shu'}};
+ const forecast={
+  a:{first:1,shortfall:900,demand:{first_uncovered:null,uncovered:0}},
+  b:{first:4,shortfall:50},
+  c:{first:0,shortfall:5000},
+  d:{demand:{first_uncovered:4,uncovered:100}}
+ };
+ assert.deepEqual(firstShortage(cities,'shu',forecast),{id:'d',first:4,gap:100});
+ forecast.b.first=0;
+ assert.deepEqual(firstShortage(cities,'shu',forecast),{id:'b',first:0,gap:50});
+ assert.equal(firstShortage(cities,'shu',{a:forecast.a}),null);
+ assert.equal(firstShortage(cities,'shu',null),null);
+}

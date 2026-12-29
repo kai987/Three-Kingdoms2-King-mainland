@@ -25,9 +25,42 @@
  const escape = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const options = entries => entries.map(([value,label])=>'<option value="'+escape(value)+'">'+escape(label)+'</option>').join('');
  const button = (key,label) => '<button type="button" data-order="'+escape(key)+'">'+escape(label)+'</button>';
+ // Reuse the granary forecast for this revision. Static stock coverage omits
+ // harvests and is never a substitute for the first uncovered payment.
+ function grainForecast(row){
+  if(!row)return null;
+  return row.demand?{gap:row.demand.uncovered,first:row.demand.first_uncovered}:
+   {gap:row.shortfall,first:row.first};
+ }
+ function firstShortage(cities,player,granaries){
+  let urgent=null;
+  for(const [id,row] of Object.entries(granaries||{})){
+   if(cities[id]?.owner!==player)continue;
+   const {gap,first}=grainForecast(row);
+   if(gap>0&&Number.isInteger(first)&&(!urgent||first<urgent.first||first===urgent.first&&gap>urgent.gap))
+    urgent={id,first,gap};
+  }
+  return urgent;
+ }
+ function supplySummary(ctx,comparison=false){
+  const {id,t,catalog,city,links={},urgent}=ctx;
+  const store=catalog.strategic_granary?.cities[id],market=catalog.regional_market?.cities[id];
+  const forecast=grainForecast(store);
+  const jump=(key,caption)=>links[key]?'<button type="button" data-jump="'+key+'">'+caption+' ↗</button>':caption;
+  const gapText=(gap,first)=>gap>0?t('缺糧 ','不足 ')+fmt(gap)+(Number.isInteger(first)?
+    ' · '+(first===0?t('當前已缺','現在不足'):t('首次在第 ','最初は ')+first+t(' 旬',' 旬後')):''):t('預計無缺口','不足の見込みなし');
+  return '<div class="supply-summary">'+
+    (forecast?'<div><b>'+t('九旬糧情','9旬の需給')+'</b>　'+gapText(forecast.gap,forecast.first)+
+     (store.demand?.contingent_coverage?' · '+t('仰賴條件到貨 ','条件付き到着分 ')+fmt(store.demand.contingent_coverage):'')+'</div>':'')+
+    (!comparison&&urgent&&urgent.id!==id?'<div>'+t('最早缺糧','最も早い不足')+'　<button type="button" data-shortage="'+escape(urgent.id)+'">'+escape(city(urgent.id))+' ↗</button> '+gapText(urgent.gap,urgent.first)+'</div>':'')+
+    (market?'<div>'+jump(links.local?'local':'regional',t('本地市場','現地市場'))+'　'+t('市存 ','在庫 ')+fmt(market.stock)+' · '+fmt(market.buy/10)+t(' 金／百糧（折算）',' 金／100糧（換算）')+'</div>':'')+
+    (store?'<div>'+jump('granary',t('戰略糧倉','戦略備蓄'))+'　'+t('封存 ','備蓄 ')+fmt(store.strategic)+' · '+t('普通可用 ','通常使用可 ')+fmt(store.available)+'</div>':'')+
+    (!comparison&&ctx.hasGrainTrade?button('buy-grain',t('調糧比價 · 最早到貨','兵糧調達・到着順')):'')+'</div>';
+ }
  panels.front = {
   title:['戰況','戦況'],
-  render({t,front,city,faction,owned,report}) {
+  render(ctx) {
+   const {t,front,city,faction,owned,report}=ctx;
    const m = front.military;
    const stat = (caption,value)=>'<div><small>'+caption+'</small><strong>'+escape(value??'—')+'</strong></div>';
    const rows = front.arrivals.map(({team,column,days,halted})=>{
@@ -42,15 +75,17 @@
      t(' 糧',' 兵糧')+'</b> · '+state+'<small>'+escape(city(shipment.from))+' → '+escape(city(front.id))+'</small></li>');
    }
    const border = m.rivals.map(id=>city(id)+' '+faction(report.get(id)?.owner)).join('、');
-   return '<div class="strategy-stats">'+stat(t('駐軍','駐屯兵'),m.active)+stat(t('現糧','備蓄'),front.stock)+
-    stat(t('可撐日數','備蓄日数'),front.days)+stat(t('在途糧','輸送中'),front.inbound)+
+   return '<div class="strategy-stats">'+stat(t('駐軍','駐屯兵'),fmt(m.active))+stat(t('現糧','備蓄'),fmt(front.stock))+
+    stat(t('現糧可支','備蓄期間'),coverage(front.days,t))+stat(t('在途糧','輸送中'),fmt(front.inbound))+
     (front.naval?stat(t('其中水軍','うち水軍'),front.naval)+stat(t('待卸','荷下ろし待ち'),front.docked||0):'')+
     (front.commercial?stat(t('其中商隊','うち商隊'),front.commercial)+stat(t('商隊待運','商隊待機'),front.held):'')+'</div>'+
     (border?'<p>'+t('鄰境威脅','隣接脅威')+' · '+escape(border)+'</p>':'')+
-    '<p>'+t('現糧不含在途糧。僅列已知軍情，行軍日不含等候。','備蓄は輸送中の糧を除く。既知の軍情のみ。行軍日は待機を除く。')+'</p>'+
+    '<div class="front-account">'+t('每月耗糧 ','毎月の消費 ')+fmt(front.fixed)+t('　月淨糧 ','　月収支 ')+(front.net>0?'+':'')+fmt(front.net)+
+    '<small>'+t('按現有庫存與消耗估算，不含未來收成和在途糧。','現在の備蓄と消費に基づく目安。今後の収穫と輸送中の糧は含みません。')+'</small></div>'+
+    (owned?supplySummary(ctx):'')+
+    '<h3>'+t('抵達軍情','到着予定')+'</h3>'+
     (front.crop?'<p>'+t('減產','減収')+' '+escape(front.crop)+'%</p>':'')+
-    '<ul>'+ (rows.join('')||'<li>'+t('暫無已知到達隊伍','到着予定なし')+'</li>')+'</ul>'+
-    (owned?button('supply',t('調糧與救援','輸送・救援'))+button('aid',t('向盟軍求糧','援糧要請')):'');
+    '<ul>'+ (rows.join('')||'<li>'+t('暫無已知到達隊伍','到着予定なし')+'</li>')+'</ul>';
   }
  };
  const hullNames={scout:['走舸','走舸'],ram:['艨艟','艨艟'],fighter:['斗艦','闘艦'],tower:['樓船','楼船'],barge:['糧船','糧船'],ocean:['海船','海船']};
@@ -855,7 +890,7 @@
    if(!offers[id])return '<p>'+t('需有感情至少 50 的盟友，兩軍均與同一敵城相鄰且可開戰。','感情50以上の同盟国と同じ敵都市に隣接し、両軍が交戦可能な場合に選べます。')+'</p>'+
     '<p>'+t('可用集結城','集結可能な都市')+' · '+escape(Object.keys(offers).map(city).join('、')||'—')+'</p>';
    const actors=game.cities[id].roster.officer_ids.filter(i=>Number.isInteger(i)&&game.officers[i].troops>0).map(i=>[i,name(i)+' · '+game.officers[i].troops]);
-   return '<h3>'+escape(city(id))+' · '+t('第','第')+game.turn+t('旬','旬')+'</h3>'+
+   return '<h3>'+escape(city(id))+' · 第'+game.turn+'旬</h3>'+
      field(t('盟軍與目標','同盟軍と目標'),select('plan',offers[id].map(([target,base])=>[target+'|'+base,faction(game.cities[base].owner)+' · '+city(base)+' → '+city(target)])))+
      field(t('我方出戰','出陣武将'),select('actor',actors))+field(t('幾旬後會師','合流までの旬数'),number('turns',3,12))+
      field(t('盟軍糧餉','援軍への糧'),number('grant',0,Math.min(5000,Math.floor(game.cities[id].grain/4))))+
@@ -942,7 +977,7 @@
      finished?'<p>'+t('第','第')+r.finish+t('旬竣工','旬完成')+'</p>':'';
     return '<details class="work-entry" data-project="'+r.key+'" '+(here&&(live||open||r.phase==='ready'&&local.length===1)?'open':'')+'><summary>'+
      (here?'':escape(city(r.city))+' · ')+escape(t(...r.title))+' · '+label+' · '+r.date.join('/')+'</summary>'+
-     '<img width="2172" height="724" style="width:100%;height:auto" loading="lazy" alt="'+escape(t(...r.title))+'" src="'+escape(globalThis.GamePaths?.asset(path)||path)+'">'+
+     '<img width="2172" height="724" loading="lazy" alt="'+escape(t(...r.title))+'" src="'+escape(globalThis.GamePaths?.asset(path)||path)+'">'+
      '<p>'+escape(t(...r.account))+'</p><small>'+escape(r.source)+'</small>'+
      '<p>'+t('滿員','定員')+' '+num(r.crew)+t(' 人',' 人')+' · '+r.turns+unit+' · '+t('工費','工費')+' '+num(r.fee)+' 金</p>'+
      salvage+'<p>'+batches+'</p>'+(r.used?'<small>'+t('每項為所需批數（庫存 / 補購）','必要数（在庫 / 調達）')+'</small>':'')+
@@ -1209,7 +1244,7 @@
  }
  panels.taxation={
   title:['賦役','賦役'],
-  render({game,catalog,id,t,city,faction}){
+  render({game,catalog,id,t,city,faction,links}){
    const pool=game.extension.taxation,row=pool.cities[id],p=row.policy,extra=pool.stage>=2;
    const labor=catalog.city_labor[id],farm=catalog.city_agriculture[id];
    const q=catalog.city_development.cities[id].assessment,d=row.debt,last=row.last;
@@ -1226,7 +1261,7 @@
     '<p>'+t('人口 ','人口 ')+labor.population+' · '+t('可用人力 ','余剰人員 ')+labor.free+' · '+t('實耕 ','実耕 ')+q.area+' km²</p>'+
     '<p>'+t('駐軍月糧 ','守備隊の月糧 ')+(farm.active_grain+farm.reserve_grain)+' · '+t('月俸（金／糧）','月俸（金／兵糧）')+
     farm.wage_gold+' / '+farm.wage_grain+' · '+t('月淨糧 ','月間収支 ')+farm.net_grain+
-    (farm.net_grain<0?button('supply',t('調糧','輸送')):'')+'</p>'+
+    (farm.net_grain<0&&links?.supply?'<button type="button" data-jump="supply">'+t('調糧','輸送')+'</button>':'')+'</p>'+
     (extra?'<p>'+t('民廩 ','民間の備蓄 ')+row.reserve+'　'+t('本月濟民 ','今月の救済 ')+row.aid+'　'+t('欠民糧 ','借糧残高 ')+
      (d.principal?d.principal-d.paid:0)+(d.principal?' · '+t('原借方 ','借入元の勢力 ')+escape(faction(d.issuer)):'')+(d.principal?(d.accepted?(pool.month-d.issued>=3?t(' · 逾期',' · 延滞'):
      ' · '+t('已還 ','返済済み ')+d.paid+'/'+d.principal):button('accept_tax_debt',t('承接舊債','旧債を引き受ける'))):'')+'</p>':'')+
@@ -1555,13 +1590,15 @@
   render(ctx){
    const {game,catalog,id,t,city}=ctx,f=game.extension.food,r=f.cities[id],a=catalog.city_food[id];
    const name=k=>t(...foodLabels[k]),m=r.meal,stock=game.cities[id].grain;
-   const fmt=n=>n.toLocaleString('en-US');
+
    const flows=[[t('田糧','穀物'),0],[t('牧群乳肉','乳・肉'),1],[a.poultry==='pastoral'?t('家養','家畜'):t('豬禽','豚・家禽')+' · '+name(a.poultry),2],
     [t('淡水魚','淡水魚'),3],[t('近海魚','近海魚'),4]];
    const table='<table class="food-flow"><thead><tr>'+[t('月產預估','月産予想'),t('基準','基準'),t('災損','被害'),t('實產','生産')].map(k=>'<th>'+k+'</th>').join('')+
     '</tr></thead><tbody>'+flows.map(([k,i])=>'<tr><th>'+k+'</th><td>'+fmt(a.normal[i])+'</td><td>'+fmt(a.loss[i])+'</td><td>'+fmt(a.output[i])+'</td></tr>').join('')+'</tbody></table>';
    const ledger='<fieldset><legend>'+t('軍民供給','軍民への配給')+'</legend><p>'+t('現存　糧 ','保有　糧 ')+fmt(stock)+'　肉 '+fmt(a.held[0])+'　魚 '+fmt(a.held[1])+
-    '</p><p>'+t('月需 ','月の需要 ')+fmt(a.need)+t('　產需差 ','　生産差 ')+(a.net>0?'+':'')+fmt(a.net)+t('　官糧可支 ','　穀物 ')+(a.need?Math.floor(3*stock/a.need):'—')+t(' 旬',' 旬分')+'</p><p>'+
+    '</p><p>'+t('月需 ','月の需要 ')+fmt(a.need)+t('　產需差 ','　生産差 ')+(a.net>0?'+':'')+fmt(a.net)+t('　現糧可支 ','　備蓄期間 ')+coverage(ctx.front?.days,t)+'</p><p>'+
+    t('月糧俸 ','月の俸糧 ')+fmt(catalog.city_agriculture?.[id]?.wage_grain??catalog.military_logistics?.[id]?.wage_grain??0)+
+    t('　月淨糧 ','　月収支 ')+fmt(ctx.front?.net)+'</p><p>'+
     (m.need!=null?t('上旬應付 ','前旬の需要 ')+m.need+'　'+t('已供　糧 ','支給　糧 ')+m.grain+'　肉 '+m.meat+'　魚 '+m.fish+t('　缺 ','　不足 ')+m.missing:
      t('首次收成前沿用官糧。','初収穫までは官の穀物を利用。'))+'</p>'+table+
     '<p>'+t('本月預留繁育 ','今月の飼育分 ')+a.retained+t(' 份','食')+(a.outbreak?' · '+t('牲畜疫','家畜疫')+' Lv.'+a.outbreak:'')+'</p>'+
@@ -1639,6 +1676,26 @@
    return key==='food_method'?operate(key,{method:input(host,'foodMethod')}):operate(key);
   }
  };
+ // Only select a live bid. No purchase, reservation or second request here.
+ function compareGrain(ctx,bids,turns){
+  const {t,id,catalog,city,game}=ctx;
+  const forecast=grainForecast(catalog.strategic_granary?.cities[id]);
+  const cutoff=forecast?.gap>0?forecast.first:null;
+  const choices=[true,false].map(own=>{
+   const match=b=>(game.cities[b.source]?.owner===game.player)===own;
+   // Grain consumed in the deadline turn may be due before unloading.
+   let i=Number.isInteger(cutoff)?bids.findIndex(b=>match(b)&&turns(b)<cutoff):-1;
+   if(i<0)i=bids.findIndex(match);
+   const title=own?t('境內調糧','国内輸送'):t('外購','他勢力');
+   if(i<0)return '<div>'+title+' · '+t('暫無報價','見積なし')+'</div>';
+   const b=bids[i],eta=turns(b);
+   return '<div><button type="button" data-pick-bid="'+i+'">'+title+' · '+escape(city(b.source))+'</button> '+
+    (b.payment?escape(label(t,b.payment))+' × '+b.units+' ＋ ':'')+fmt(b.cash+b.fee)+' 金 · '+eta+t(' 旬',' 旬')+
+    (!b.payment&&b.amount>1?' · '+root.GameOrderConfirmation.landedPrice(b.cash+b.fee,b.amount,root.GameI18n.locale):'')+
+    (Number.isInteger(cutoff)&&eta>=cutoff?t(' · 恐趕不上',' ・遅延の恐れ'):'')+'</div>';
+  });
+  return supplySummary(ctx,true)+'<div class="supply-summary">'+choices.join('')+'</div>';
+ }
  const physicalMarket={
   render(ctx){
    const {t,game,catalog,id,city}=ctx,p=prod(ctx),data=catalog.council.industry,r=p.towns[id],v=data.cities[id];
@@ -1725,11 +1782,18 @@
       list.textContent=t('沒有能如期交割的貨物。請核對可出欄數、加工品效期、運力及通商關係。','期限内に届く品がありません。出荷数・期限・輸送力・通商関係を確認してください。');
       return;
      }
+     if(!bids.length&&!sell&&value('good')==='grain'){
+      list.innerHTML=compareGrain(ctx,[],()=>0)+'<p>'+t('請核對庫存、自留、外交及路況。','在庫、留保、外交関係、通行を確認してください。')+'</p>';
+      return;
+     }
      if(!bids.length){list.textContent=t('暫無報價。售貨限鄰城有需求者。請核對庫存、自留與禁售、外交、通行和港口。','見積なし。売却先は需要のある隣接都市のみ。在庫・禁輸・外交・経路・港を確認してください。');return}
      const cost=b=>b.fee+b.unit*b.amount;
-     if(value('sort')==='fast')bids.sort((a,b)=>(a.turns??Math.ceil(a.days/10))-(b.turns??Math.ceil(b.days/10))||a.days-b.days||cost(a)-cost(b));
+     const arrival=b=>b.turns??Math.max(...b.cargo.map(a=>Math.ceil(a.days/10)+
+      (!foodGoods.includes(b.good)&&p.stage>=7&&a.legs.length>1?1:0)));
+     if(value('sort')==='fast')bids.sort((a,b)=>arrival(a)-arrival(b)||a.days-b.days||cost(a)-cost(b));
      else bids.sort((a,b)=>cost(a)-cost(b)||a.days-b.days);
-     list.innerHTML=field(t('報價','見積'),select('bid',bids.map((b,i)=>[i,city(sell?b.target:b.source)+' · '+(b.payment?label(t,b.payment)+' × '+b.units+' ＋ ':'')+
+     const grainBuy=!sell&&value('good')==='grain';
+     list.innerHTML=(grainBuy?compareGrain(ctx,bids,arrival):'')+field(t('報價','見積'),select('bid',bids.map((b,i)=>[i,city(sell?b.target:b.source)+' · '+(b.payment?label(t,b.payment)+' × '+b.units+' ＋ ':'')+
       (sell?b.cash:b.cash+b.fee)+' 金 · '+b.days+t(' 日',' 日')])))+'<p data-terms></p>';
      const update=()=>{
       if(token!==requestId)return;
@@ -1743,7 +1807,13 @@
       const pay=b.payment?label(t,b.payment)+' × '+b.units+' ＋ ':'';
       const lines=b.cargo.map(a=>label(t,a.good)+' × '+a.amount+'　'+city(a.from)+a.legs.map(e=>' → '+city(e.city)+
        ' ('+t(...{land:['陸','陸'],river:['河','河'],sea:['海','海']}[e.mode])+' '+e.until+t('日','日')+')').join('')+(a.market?t(' · 互市',' · 互市'):''));
-      const turns=!escort&&b.turns?b.turns:Math.max(...b.cargo.map(a=>Math.ceil(a.days/10)+(!perishable&&p.stage>=7&&!escort&&a.legs.length>1?1:0)));
+      const turns=escort?Math.max(...b.cargo.map(a=>Math.ceil(a.days/10))):arrival(b);
+      if(grainBuy){
+       const store=catalog.strategic_granary?.cities[id],books=catalog.command_books?.factions?.[game.player]?.remaining;
+       const stock=store?.available??game.cities[id].grain;
+       lines.push(t('到貨後可用糧試算 ','到着後の使用可能量 ')+fmt(stock)+' → '+fmt(stock+b.amount*100)+
+        t('（不計期間收支）','（期間中の増減を除く）')+(Number.isInteger(books)?t(' · 命令書餘 ',' ・残り命令書 ')+books:''));
+      }
       if(b.source==='jinlin'&&b.payment==='silver'){
        lines.push(t('金鄰稱銀 · 銀錠 ','金隣の秤量銀・銀塊 ')+b.units+t(' 批，折合 ',' 組、換算 ')+(b.unit*b.amount-b.cash)+' 金');
       }
@@ -1758,6 +1828,10 @@
       host.chosen=perishable?operate('food_trade',{bid:b,direction:key}):operate(key,{bid:b,escort,aid});
      };
      get('bid').onchange=update;
+     for(const pick of list.querySelectorAll('[data-pick-bid]'))pick.onclick=()=>{
+      get('bid').value=pick.dataset.pickBid;
+      update();get('bid').focus();
+     };
      if(get('escort'))get('escort').onchange=update;
      if(get('aid'))get('aid').onchange=update;
      update();
@@ -1776,9 +1850,51 @@
  // The legacy market still manages migration and its workshops up to stage 3.
  panels.exchange={title:['貨市','市場'],...physicalMarket};
 
+ // All links go through the original panels and the current revision's permissions.
+ const groups=[
+  ['army',['軍情','軍情'],['front','navy','allies','district']],
+  ['city',['城政','都市内政'],['construction','food','taxation','industry']],
+  ['trade',['貿易運輸','交易輸送'],['exchange','revenue','freight','market']],
+  ['people',['人事委任','人事委任'],['delegate','specialists','family']],
+  ['history',['外交史事','外交史実'],['stories','ties']]
+ ];
+ const captions={
+  exchange:['貨市比價','商品見積'],revenue:['民市收支','市場収支'],freight:['邊境互市','辺境互市'],
+  market:['商路與遷戶','交易・移住'],allies:['會師','共闘'],district:['軍團','軍団']
+ };
+ const shortcuts={
+  army:[['supply','調糧與救援','輸送・救援'],['aid','向盟軍求糧','援糧要請']],
+  city:[['develop','城池開發','都市開発'],['prevention','整備與防災','整備・防災'],['facilities','城內設施','都市施設']],
+  trade:[['regional','區域市場與調糧','地域市場・輸送'],['granary','戰略糧倉','戦略備蓄'],['transfer','水陸中轉','水陸中継']],
+  people:[['domestic','內政官與委任','内政担当'],['staff','地方文吏','地方文吏'],['officers','太守與武將','太守・武将']],
+  history:[['diplomacy','勢力外交','勢力外交'],['marriage','外交聯姻','婚姻外交']]
+ };
+ const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US'):'—';
+ function coverage(days,t){
+  if(!Number.isFinite(days))return '—';
+  return Math.floor(days/10)+t(' 旬',' 旬')+(days%10?' '+days%10+t(' 天',' 日'):'');
+ }
+ // Only preferences survive a different city or turn. Prices, partners,
+ // escorts, permissions and confirmation tokens never leave the active page.
+ const preferences=new Map();
+ const clearPreferences=()=>preferences.clear();
+ function navigation(ctx,pages){
+  const {t,owned,links={}}=ctx;
+  const available=groups.map(([id,label,keys])=>[id,t(...label),keys.filter(k=>pages.includes(k))])
+   .filter(([,label,keys])=>keys.length);
+  const item=(k,attr,label)=>'<button type="button" data-'+attr+'="'+k+'" aria-pressed="false">'+label+'</button>';
+  const primary=available.length<2?'':'<div class="council-groups">'+
+    available.map(([id,label])=>item(id,'group',label)).join('')+'</div>';
+  return '<nav aria-label="'+t('軍議選單','軍議メニュー')+'">'+primary+
+   available.map(([id,label,keys])=>'<div class="council-pages" data-pages="'+id+'" hidden>'+
+    keys.map(k=>item(k,'tab',t(...(captions[k]||panels[k].title)))).join('')+
+    (owned?shortcuts[id].filter(([k])=>links[k]).map(([k,zh,ja])=>
+      '<button type="button" data-jump="'+k+'">'+t(zh,ja)+'</button>').join(''):'')+
+   '</div>').join('')+'</nav><section class="council-content" tabindex="0"></section>';
+ }
  const military = root?.GameMapMilitary?.create();
  let serial = 0;
- async function open(api,id,tab='front') {
+ async function open(api,id,tab='front',scroll=0) {
   const v=api.view(), {game,catalog}=v, {dialog}=api;
   if (!game || game.phase!=='city' || !game.cities[id]) return;
   const token=++serial;
@@ -1796,52 +1912,116 @@
    const report=fronts(root.GameMapGrain.prepare({game,catalog,active}),army);
    const owned=game.cities[id].owner===game.player;
    const ctx={...api,t,id,game,catalog:{...catalog,council:army.council},owned,report,front:report.get(id),options,button,escape};
+   if(owned)ctx.urgent=firstShortage(game.cities,game.player,catalog.strategic_granary?.cities);
    if(army.council?.construction)workBooks.set(v,army.council.construction);
    if(army.council?.families){
     familyBooks.set(v,army.council.families);
     familyChoices.set(v,new Map(army.council.families.candidates.map(p=>[p.key,p])));
    }
-   const quoteDraft=new Map();
+   const stage=prod(ctx)?.stage||0;
+   const pages=Object.keys(panels).filter(k=>(owned||k==='front')&&
+     (k!=='construction'||ctx.catalog.council.construction?.length)&&
+     (k!=='taxation'||ctx.catalog.city_development?.cities?.[id]?.assessment)&&
+     (k!=='revenue'||ctx.catalog.city_development?.cities?.[id]?.revenue)&&(k!=='food'||ctx.catalog.city_food?.[id])&&(k!=='industry'||ctx.catalog.council.freight?.enabled)&&(k!=='exchange'||stage>=3)&&(k!=='market'||stage<4));
+   const lastPage=new Map(),positions=new Map();
+   const choices='.commerce-quote select:is([name=direction],[name=good],[name=qty],[name=sort]),select[name=bond-filter]';
+   const remember=el=>{
+    if(el.matches(choices))preferences.set(el.name,el.value);
+   };
+   host.addEventListener('change',event=>remember(event.target));
+   const heading=dialog.querySelector('.dialog-heading');
+   const sub=document.createElement('span');
+   sub.className='council-date';
+   heading.querySelector('h2').prepend(sub);
+   const picture=root.GameLoadingCover?.paintings?.({id:catalog.scenario_id})?.find(row=>!row.key);
+   if(picture){
+    const art=document.createElement('img');
+    art.className='council-art';art.alt='';art.src=picture.url;
+    heading.prepend(art);
+   }
+   function prepareNavigation(){
+    sub.textContent=game.year+'年 '+game.month+'月 · 第'+game.turn+'旬';
+    host.dataset.l10nNative=root.GameI18n.locale;
+    host.innerHTML=navigation(ctx,pages);
+    for(const el of host.querySelectorAll('[data-group]'))el.onclick=()=>{
+     const group=el.dataset.group;
+     const first=host.querySelector('[data-pages="'+group+'"] [data-tab]');
+     render(lastPage.get(group)||first.dataset.tab);
+    };
+    for(const el of host.querySelectorAll('[data-tab]'))el.onclick=()=>render(el.dataset.tab);
+   }
+   host.addEventListener('click',event=>{
+     const el=event.target.closest('[data-jump],[data-shortage]');
+     if(!el)return;
+     if(!fresh()||!owned)return;
+     if(el.dataset.shortage===ctx.urgent?.id&&el.dataset.shortage){
+      api.openCity(el.dataset.shortage);return;
+     }
+     const position=host.querySelector('.council-content').scrollTop;
+     const back=()=>open(api,id,tab,position);
+     ctx.links[el.dataset.jump]?.(back);
+     // Keep the original cancel handlers (including form cleanup) intact.
+     const cancel=dialog.querySelector('.dialog-actions [data-cancel]');
+     if(!host.isConnected&&cancel)cancel.addEventListener('click',()=>{
+      if(!dialog.open&&serial===token&&api.view()===v)back();
+     },{once:true});
+   });
    function render(key) {
     if(!fresh())return;
-    const stage=prod(ctx)?.stage||0;
-    const pages=Object.keys(panels).filter(k=>(owned||k==='front')&&
-      (k!=='construction'||ctx.catalog.council.construction?.length)&&
-      (k!=='taxation'||ctx.catalog.city_development?.cities?.[id]?.assessment)&&
-      (k!=='revenue'||ctx.catalog.city_development?.cities?.[id]?.revenue)&&(k!=='food'||ctx.catalog.city_food?.[id])&&(k!=='industry'||ctx.catalog.council.freight?.enabled)&&(k!=='exchange'||stage>=3)&&(k!=='market'||stage<4));
+    const body=host.querySelector('.council-content');
+    if(key===tab&&body.hasChildNodes())return;
+    if(body.hasChildNodes())positions.set(tab,body.scrollTop);
     tab=pages.includes(key)?key:'front';
-    host.dataset.l10nNative=root.GameI18n.locale;
-    host.innerHTML='<nav>'+pages.map(k=>'<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+t(...panels[k].title)+'</button>').join('')+
-     '</nav><section>'+panels[tab].render(ctx)+ledger(ctx)+'</section>';
-    // Preserve intent within this dialog, never reuse an old quote or an escort charge.
-    const choices='.commerce-quote select:not([name=bid]):not([name=aid])';
-    if(tab==='exchange')host.querySelectorAll(choices).forEach(x=>{
-     if(quoteDraft.has(x.name))x.value=quoteDraft.get(x.name);
-    });
-    host.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{
-     if(el.dataset.tab===tab)return;
-     if(tab==='exchange')host.querySelectorAll(choices).forEach(x=>quoteDraft.set(x.name,x.value));
-     render(el.dataset.tab);
-     host.querySelector('[data-tab="'+tab+'"]')?.focus({preventScroll:true});
-    });
+    const group=host.querySelector('[data-tab="'+tab+'"]').parentNode.dataset.pages;
+    lastPage.set(group,tab);
+    for(const nav of host.querySelectorAll('[data-pages]'))nav.hidden=nav.dataset.pages!==group;
+    for(const el of host.querySelectorAll('[data-group]'))el.setAttribute('aria-pressed',String(el.dataset.group===group));
+    for(const el of host.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',String(el.dataset.tab===tab));
+    body.setAttribute('aria-label',t(...panels[tab].title));
+    host.chosen=null;
+    body.innerHTML=panels[tab].render(ctx)+ledger(ctx);
+    for(const el of body.querySelectorAll(choices)){
+     const value=preferences.get(el.name);
+     if([...el.options].some(o=>o.value===value))el.value=value;
+    }
     host.querySelectorAll('[data-order]').forEach(el=>el.onclick=async()=>{
      if (!fresh()||!owned) return;
      const key=el.dataset.order;
      if(key==='history'){dialog.close();api.history();return;}
-     if(key==='supply'||key==='aid'){dialog.close();api[key](id);return;}
+     if(key==='buy-grain'){
+      preferences.set('good','grain');preferences.set('direction','buy');preferences.set('sort','fast');
+      const forecast=grainForecast(catalog.strategic_granary?.cities[id]);
+      if(forecast?.gap>0)preferences.set('qty',String(Math.min(3,Math.ceil(forecast.gap/100))));
+      positions.delete('exchange');
+      render('exchange');
+      host.querySelector('[name=qty]')?.focus({preventScroll:true});
+      const inquiry=host.querySelector('[data-inquire]');
+      inquiry?.click();inquiry?.scrollIntoView({block:'center'});return;
+     }
      const payload=panels[tab].order?.(ctx,key,host,el);
      if(!payload)return;
+     const position=body.scrollTop;
      dialog.close();
      const ok=await api.command('strategy',{city:id,...payload});
-     if(!ok&&payload.offer&&serial===token&&api.view()===v&&host.isConnected&&!dialog.open){
+     if(!ok&&(payload.offer||payload.bid)&&serial===token&&api.view()===v&&host.isConnected&&!dialog.open){
       dialog.showModal();
       el.focus();
-     }else if(ok && serial===token && !dialog.open && api.view().game?.player===game.player)open(api,id,tab);
+     }else if(ok && serial===token && !dialog.open && api.view().game?.player===game.player)open(api,id,tab,position);
     });
     panels[tab].bind?.(ctx,host);
+    const filter=body.querySelector('[name=bond-filter]');
+    if(filter?.value)filter.onchange();
+    body.scrollTop=positions.get(tab)??0;
    }
+   if(scroll)positions.set(tab,scroll);
+   ctx.hasGrainTrade=pages.includes('exchange')&&army.council.industry?.goods?.includes('grain');
+   prepareNavigation();
    render(tab);
-   dialog.querySelector('#dialog-language').addEventListener('change',()=>queueMicrotask(()=>render(tab)));
+   dialog.querySelector('#dialog-language').addEventListener('change',()=>queueMicrotask(()=>{
+    if(!fresh())return;
+    positions.set(tab,host.querySelector('.council-content').scrollTop);
+    prepareNavigation();render(tab);
+   }));
   } catch(error) {
    if(fresh())host.textContent=t('軍情讀取失敗，請重試。','軍情の取得に失敗しました。')+' '+error.message;
   }
@@ -1856,7 +2036,7 @@
   return familyChoices.get(view);
  }
  function workQuote(view,key){return workBooks.get(view)?.find(row=>row.key===key);}
- const api={fronts,open,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,treatyConfirm,familyChange,bondConfirm,readFamily};
+ const api={fronts,firstShortage,open,clearPreferences,panels,workQuote,workEffect,goods,items,laborText,familyCandidate,treatyConfirm,familyChange,bondConfirm,readFamily};
  if(root)root.GameStrategy=api;
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:null);

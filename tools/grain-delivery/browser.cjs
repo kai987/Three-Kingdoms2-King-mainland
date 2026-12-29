@@ -1,4 +1,5 @@
 'use strict';
+const revealCouncilTab=require('../../tests/council_navigation.cjs');
 // Local web-build regression, isolated profiles. Never connects to a saved campaign.
 const { chromium } = require('../browser-tests/node_modules/playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
@@ -36,6 +37,7 @@ async function sample(browser,locale,mode) {
  };
  const tab=async k=>{
    const control=el('#strategy [data-tab="'+k+'"]');assert.equal(await control.count(),1);
+   await revealCouncilTab(control);
    await control.click();await el('#strategy [data-tab="'+k+'"][aria-pressed=true]').waitFor();
  };
  try{

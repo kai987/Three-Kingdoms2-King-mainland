@@ -109,6 +109,15 @@
     action=choose(locale,'商隊 · ','商隊・')+q.amount+choose(locale,' 批 · ',' 組・')+
       ((payload.op==='sell'||payload.direction==='sell')?choose(locale,'收取 ','受取 ')+q.cash:choose(locale,'實付 ','支払 ')+cost)+' 金'+
       (q.units?' ＋ '+q.units+choose(locale,' 批實物',' 組の現物'):'')+' · '+q.days+' 日';
+    if(q.good==='grain'&&payload.op==='buy'){
+     const next=view.game.extension?.strategy_council?.industry?.next;
+     const stock=view.catalog.strategic_granary?.cities?.[id]?.available??view.game.cities[id]?.grain;
+     const left=view.catalog.command_books?.factions?.[view.game.player]?.remaining;
+     if(Number.isSafeInteger(next))action+=' · '+choose(locale,'運單','運送票')+' #'+next;
+     if(Number.isFinite(stock))action+=choose(locale,' · 到貨可用糧試算 ',' · 到着後の使用可能量 ')+
+      stock.toLocaleString('en-US')+' → '+(stock+q.amount*100).toLocaleString('en-US')+choose(locale,'（不計期間收支）','（期間中の増減を除く）');
+     if(Number.isInteger(left))action+=choose(locale,' · 命令書 ',' · 命令書 ')+left+' → '+(left-amount);
+    }
     if(q.turns)action+=' · '+(payload.escort?Math.ceil(q.days/10):q.turns)+choose(locale,' 旬到貨交割',' 旬で引渡し');
    }else action=choose(locale,'生產與軍需','生産と軍需');
   }

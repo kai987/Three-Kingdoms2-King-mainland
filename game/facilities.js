@@ -402,10 +402,10 @@
    const scroll=dialog.scrollTop;render();dialog.scrollTop=scroll;return success;
   }
   function refresh(){if(!disposed&&!pending&&showing()&&matches(active)){const scroll=dialog.scrollTop;render();dialog.scrollTop=scroll;}}
-  function open(id,{section='town',action='development'}={}){
+  function open(id,{section='town',action='development',service=null}={}){
    const view=getView(),record=view?.game?.cities?.[id],source=city(view,id);
    if(disposed||pending||isBusy()||isPreview()||view?.game?.phase!=='city'||!record||record.owner!==view.game.player||!source?.can_manage)return false;
-   active={city:id,faction:view.game.player,identity:identity(),actor:null,service:null,section:section==='civic'?'civic':'town',recoveryAction:source.recovery?.waiting?'relieve':'rebuild',civicAction:['development','granary','recovery','prevention','policy'].includes(action)?action:'development',equipmentMode:'buy',patient:null,student:null,equipmentOfficer:null,slot:'weapon',item:null,direction:'buy',batches:1,policy:normalizePolicy(data(view)?.factions?.[view.game.player]?.policy)};
+   active={city:id,faction:view.game.player,identity:identity(),actor:null,service:source.services?.includes(service)?service:null,section:section==='civic'?'civic':'town',recoveryAction:source.recovery?.waiting?'relieve':'rebuild',civicAction:['development','granary','recovery','prevention','policy'].includes(action)?action:'development',equipmentMode:'buy',patient:null,student:null,equipmentOfficer:null,slot:'weapon',item:null,direction:'buy',batches:1,policy:normalizePolicy(data(view)?.factions?.[view.game.player]?.policy)};
    const opened=render();if(opened)dialog.scrollTop=0;return opened;
   }
   doc?.addEventListener?.('game-language-change',refresh);

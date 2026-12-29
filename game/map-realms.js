@@ -926,7 +926,7 @@
   mesh.paths.forEach((path,i)=>{
    const id=escape(sites[i][0]);
    const separate=cities.has(i);
-   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"${separate?' style="stroke:none"':''}/>`);
+   patches.push(`<path data-territory="${id}" data-faction="${escape(owners[i])}" fill="${colours[i]}" d="${path}"${separate?' class="realm-split"':''}/>`);
    if(separate)patches.push(`<path class="realm-bank" d="${cities.get(i)}"/>`);
    if(opening&&mesh.hitPaths)hits.push(`<path data-realm-hit="${id}" fill="transparent" d="${mesh.hitPaths[i]}"/>`);
    if(targets.has(sites[i][0]))hatching.push(`<path data-disputed="${id}" fill="url(#realm-stripes)" d="${path}"/>`);

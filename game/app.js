@@ -939,6 +939,7 @@ function selectFaction(){
  mapAction=null;
  if($('#event-history'))$('#event-history').disabled=true;
  gameAudio.setScene('menu');
+ const ruleDraft={};
  const current=view.catalog.scenario_id;
  const scenarios=view.catalog.scenarios,pack=view.catalog.world_pack;
  // Sort copies only. The gallery and carousel follow this same chapter order.
@@ -1071,6 +1072,7 @@ function selectFaction(){
   <span><strong>${battleText('全域戰役','全域戦役')}</strong>
   <small>${battleText(`貴霜、漠北、西域、倭地、南海與南亞 · ${pack.cities.length} 座據點。域外勢力可互攻，電腦不主動攻入本土。`,`クシャーナ・漠北・西域・倭・南海・南アジアに ${pack.cities.length} 拠点。域外の勢力は互いに戦い、AIは本土に侵攻しません。`)}</small></span></label>`:''}
 
+  <button type="button" id="campaign-rules" aria-haspopup="dialog"></button>
   </div><div class="setup-content">
   ${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
   <button type="button" id="court-choose" aria-controls="faction-search">${battleText('切換勢力','勢力を変更')} <span aria-hidden="true">⌄</span></button>
@@ -1089,6 +1091,7 @@ function selectFaction(){
   <p id="setup-summary" class="small" aria-live="polite"></p>
   <details class="setup-options"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">進階設定與劇本資料</span><span data-locale-only="ja" data-l10n-native="ja">詳細設定・シナリオ資料</span></summary>${catalogSummary}<p id="lifespan-help" class="small">${battleText('選「無」時，武將不會因年齡自然死亡。','「なし」では、武将は加齢による自然死を迎えません。')}</p><details class="difficulty-notes"><summary>游戏难度</summary><p class="small" id="difficulty-help">简单：较少进攻，使用普通攻击；普通：长期目标、双路协同；困难：更积极进攻、三路协同与完整计略评估。各档沿用相同的资源与战斗规则。</p></details>
   ${option.main_scenario?`<details class="scenario-notes"><summary>剧本资料与配置范围</summary>${scenarioKind}<p>${escapeHtml(option.main_scenario.summary)}</p>${scenarioExtra}<p>本作${option.cities}城改编，现有${option.configured}份完整属性。${option.main_scenario.virtue_default_policy?'部分德值按用户指定暂设60，人物库可查评分来源。':''}新年代的部分归属为前后快照推定，未确认者不自动入场。</p>${option.main_scenario.city_chronology_note?`<p class="small">${escapeHtml(option.main_scenario.city_chronology_note)}</p>`:''}${scenarioSource}</details>`:scenarioKind}
+  <div id="rule-fields">
   <label class="field" for="family-mode">${battleText('家族試行','家族の試行')}<select id="family-mode">
    <option value="off">${battlePlain('關閉','オフ')}</option>
    <option value="on" ${familyMode==='on'?'selected':''}>${battlePlain('婚育、動態文吏與他勢力自動婚配','婚姻・子育て・文吏の男女比・他勢力の自動縁組')}</option>
@@ -1102,7 +1105,7 @@ function selectFaction(){
    <option value="off">${battlePlain('關閉','オフ')}</option>
    <option value="on" ${landTrial?'selected':''}>${battlePlain('分區農牧與糧食承載（含 GIS）','地域別の農牧と扶養人口（GIS 込み）')}</option>
   </select></label>
-  <label class="field" for="farm-mode">${battleText('農政試行','農政の試行')}<select id="farm-mode">
+  <label class="field" for="farm-mode">${battleText('經營階段（含舊版回放）','経営段階（旧版の再現を含む）')}<select id="farm-mode">
    ${[['原有糧產','従来の収穫'],['GIS 自然糧產','GIS 自然収量'],['自然糧產＋屯田','自然収量＋屯田'],
      ['屯田＋史實推廣','屯田＋史実の奨励策'],['史實推廣＋電腦經營','史実の奨励策＋自動経営'],['電腦經營＋官牛供應','自動経営＋官牛の供給'],['官牛商隊運輸與互市','官牛の商隊輸送と互市'],
      ['③ 牧場與軍馬','③ 牧場と軍馬'],['④ 地域生產與工坊','④ 地域生産と工房'],['⑤ 造船場與船隊','⑤ 造船場と船隊'],
@@ -1130,6 +1133,7 @@ function selectFaction(){
    <span id="civic-note" class="small" hidden>${battleText('一併啟用家族與人際關係。其他勢力可主動往來、調整婚姻。低忠武將可能嘩變，預警後有一個月可安撫。','家族と人間関係も有効になります。他勢力は交流や婚姻の見直しを行います。忠誠が低い武将は反乱を起こす恐れがあり、警告から一か月の猶予があります。')}</span>
   </label>
   <p class="small">${battleText('試行僅用於新局。自然糧產依城區地形、熱量、降水與河流決定。史實劇本選史實壽命時，部分武將會逐年成長。','試行は新規開始時のみ選べます。地形・気温・降水・河川で収穫が変化します。史実シナリオで寿命を史実にすると一部の武将が年代に応じて成長します。')}</p>
+  </div>
   <details class="seed-settings"><summary>随机种子</summary><label class="seed-label" for="seed">随机种子<input id="seed" type="number" min="1" max="4294967295" step="1" value="2026" aria-describedby="seed-help"></label><p id="seed-help" class="small">控制招募、战斗等随机判定；相同种子与操作可重现战局。</p></details></details></div>`;
   $('#inspector').classList.add('setup-menu');
   const observerEntry=view.catalog.observer_mode?`<button id="begin-observation" aria-describedby="observation-help">${battleText('開始觀戰','観戦を開始')}</button>`:'';
@@ -1277,7 +1281,13 @@ function selectFaction(){
   $('#family-mode').onchange=event=>{familyMode=event.target.value;};
   $('#terrain-march').onchange=event=>{terrainMarch=event.target.value==='gis';};
   $('#field-area').onchange=event=>{landTrial=event.target.value==='on';};
-  $('#realm-support').onchange=event=>{realmSupport=event.target.value!=='off';civicTrial=event.target.value==='civic';winterSupply=civicTrial||event.target.value==='winter';selectFood();};
+  const setSupport=value=>{
+   realmSupport=value!=='off';
+   civicTrial=value==='civic';
+   winterSupply=civicTrial||value==='winter';
+   selectFood();
+  };
+  $('#realm-support').onchange=event=>setSupport(event.target.value);
   const selectFood=()=>{
    $('#support-settings').hidden=farmMode<28;
    $('#realm-support').disabled=farmMode<28;
@@ -1290,6 +1300,19 @@ function selectFaction(){
   };
   $('#farm-mode').onchange=event=>{farmMode=Number(event.target.value);selectFood();};
   selectFood();
+  GameCampaignUI.setup({t:battleText,remember:ruleDraft,
+   get:()=>({family:familyMode,stage:farmMode,land:landTrial,terrain:terrainMarch,support:$('#realm-support').value}),
+   set:config=>{
+    familyMode=config.family;
+    terrainMarch=config.terrain;
+    landTrial=config.land;
+    farmMode=config.stage;
+    $('#farm-mode').value=String(farmMode);
+    $('#terrain-march').value=terrainMarch?'gis':'legacy';
+    $('#realm-support').value=config.support;
+    setSupport(config.support);
+   }
+  });
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
   bindNumberInput($('#seed'));
   const start=async f=>{
@@ -1301,6 +1324,7 @@ function selectFaction(){
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
        ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(farmMode>=28&&civicTrial?{civic_affairs:true}:{}),...(family!=='off'?{households:true}:{}),...(family==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+    GameStrategy.clearPreferences();
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);
@@ -2668,11 +2692,29 @@ function bindCityGrainWarning(container){
  const button=container.querySelector('[data-city-grain-aid]');
  if(button)button.onclick=()=>diplomacyInterface()?.open({aidCity:button.dataset.cityGrainAid});
 }
+function councilLinks(cityId){
+ const {catalog:c}=view;
+ return {
+  supply:c.logistics?.cities[cityId]&&(()=>delegationInterface()?.open(cityId,'logistics')),
+  aid:diplomacyInterface()?.canOpen()&&(()=>diplomacyInterface().open({aidCity:cityId})),
+  officers:()=>showCityInformation(cityId),
+  develop:c.city_development&&(()=>cityDevelopmentInterface()?.open(cityId)),
+  prevention:c.facilities?.cities[cityId]?.can_manage&&(()=>facilitiesInterface()?.open(cityId,{section:'civic',action:'prevention'})),
+  local:c.facilities?.cities[cityId]?.services?.includes('market')&&(()=>facilitiesInterface()?.open(cityId,{service:'market'})),
+  facilities:c.facilities&&(()=>facilitiesInterface()?.open(cityId)),
+  staff:c.civil_staff&&(()=>showCivilStaff(cityId)),
+  domestic:c.domestic&&(()=>delegationInterface()?.open(cityId,'domestic')),
+  regional:c.regional_market?.cities[cityId]&&(back=>openRegionalMarket(cityId,back)),
+  granary:c.strategic_granary?.cities[cityId]&&(back=>openStrategicGranary(cityId,back)),
+  transfer:c.transshipment?.cities.includes(cityId)&&(back=>openTransshipment(back)),
+  diplomacy:diplomacyInterface()?.canOpen()&&(()=>diplomacyInterface().open()),
+  marriage:view.game.extension.households&&(()=>openCouncilAt(cityId,'family',true))
+ };
+}
 function openCouncilAt(cityId,tab,diplomatic=false){
- return GameStrategy.open({diplomatic,exchangeMap,
+ return GameStrategy.open({diplomatic,exchangeMap,get links(){return councilLinks(cityId);},openCity:id=>openCouncilAt(id,'front'),
   dialog,dialogue:openDialog,history:showHistoryChoices,view:()=>view,command,request:path=>request(path,undefined,{refreshOnConflict:false}),
-  city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id)),
-  supply:id=>delegationInterface()?.open(id,'logistics'),aid:id=>diplomacyInterface()?.open({aidCity:id})
+  city:id=>GameI18n.t(cityName(id)),faction:id=>GameI18n.t(faction(id)),name:id=>GameI18n.t(name(id))
  },cityId,tab);
 }
 function diplomacyInterface(){
@@ -3097,7 +3139,7 @@ function openStrategicGranary(id,back){
  GameI18n.apply?.();
 }
 
-function openRegionalMarket(initialCity){
+function openRegionalMarket(initialCity,back){
  const market=view.catalog.regional_market;
  if(!market||!market.cities[initialCity]||setupPreview)return;
  const t=battleText, idOf=escapeHtml, localCity=id=>t(GameI18n.t(cityName(id),'zh-Hant'),GameI18n.t(cityName(id),'ja'));
@@ -3141,6 +3183,7 @@ function openRegionalMarket(initialCity){
   ${orderList?`<section><h3>${t('本城相關訂單','この都市に関わる注文')}</h3><ul class="regional-market-list">${orderList}</ul></section>`:''}
   </section>`;
  const generation=openDialog('區域市場',body,`<button type="button" data-cancel>${t('返回','戻る')}</button>`);
+ if(back)dialog.querySelector('[data-cancel]').onclick=back;
  if(generation===undefined)return;
  const active=()=>dialog.open&&dialogGeneration===generation;
  let committing=false,serial=0;
@@ -3148,7 +3191,7 @@ function openRegionalMarket(initialCity){
   if(committing||!active())return;
   committing=true;
   try{
-   if(await command('regional_market_order',payload)&&active())openRegionalMarket(initialCity);
+   if(await command('regional_market_order',payload)&&active())openRegionalMarket(initialCity,back);
   }finally{committing=false;}
  }
  for(const node of dialog.querySelectorAll('[data-regional-order]')){
@@ -5194,7 +5237,8 @@ $('#event-history').onclick=()=>gameEvents?.history();
 $('#audio-settings').onclick=()=>{
  const settings=gameAudio.getSettings();
  const row=(id,label,value)=>`<label class="audio-volume" for="${id}"><span>${label}</span><output id="${id}-value" for="${id}">${Math.round(value*100)}%</output><input id="${id}" type="range" min="0" max="100" step="1" value="${Math.round(value*100)}"></label>`;
- if(openDialog('音樂設定',`<p>優先播放原版標題、戰略、戰鬥與單挑配樂；無原曲時使用原創像素風配樂。</p><label><input id="audio-muted" type="checkbox" ${settings.muted?'checked':''}>全部靜音</label>${row('audio-bgm','背景音樂',settings.bgmVolume)}${row('audio-sfx','操作音效',settings.sfxVolume)}<p class="small">操作音效優先使用原版錄音；選擇、取消等網頁操作復用原版短提示音，無對應音效時才使用本作補充音效。</p><p class="small">點擊或按鍵後開始播放。切換到其他分頁時暫停；音量設定保存在本機。</p>${gameAudio.getStatus().supported?'':'<p>此瀏覽器不支援音訊播放。</p>'}`,'<button id="audio-test">試聽音效</button><button data-cancel>關閉</button>')===undefined)return;
+ if(openDialog(battlePlain('介面與音樂','画面・音楽'),`${GameCampaignUI.appearance(battleText)}<p>優先播放原版標題、戰略、戰鬥與單挑配樂；無原曲時使用原創像素風配樂。</p><label><input id="audio-muted" type="checkbox" ${settings.muted?'checked':''}>全部靜音</label>${row('audio-bgm','背景音樂',settings.bgmVolume)}${row('audio-sfx','操作音效',settings.sfxVolume)}<p class="small">操作音效優先使用原版錄音；選擇、取消等網頁操作復用原版短提示音，無對應音效時才使用本作補充音效。</p><p class="small">點擊或按鍵後開始播放。切換到其他分頁時暫停；音量設定保存在本機。</p>${gameAudio.getStatus().supported?'':'<p>此瀏覽器不支援音訊播放。</p>'}`,'<button id="audio-test">試聽音效</button><button data-cancel>關閉</button>')===undefined)return;
+ GameCampaignUI.bindAppearance(dialog);
  $('#audio-muted').onchange=()=>gameAudio.configure({muted:$('#audio-muted').checked});
  for(const [id,key]of [['audio-bgm','bgmVolume'],['audio-sfx','sfxVolume']]){
   const input=$('#'+id);
@@ -5244,7 +5288,7 @@ async function loadSave(save,guard=()=>true){
  if(typeof siegeUI!=='undefined')siegeUI?.stop();
  const resumeAutosave=localAutosave?.status().state==='saving';
  localAutosave?.invalidate();let loaded=false;setBusy(true);
- try{view=await request('/api/load',SaveTransfer.loadBody(save,view.revision),{raw:true});if(typeof resetAllocationDialogs==='function')resetAllocationDialogs();if(typeof siegeUI!=='undefined')siegeUI?.reset();battleScene?.reset();if(typeof battleView!=='undefined')battleView?.reset();if(typeof tutorial!=='undefined')tutorial?.loaded();gameEvents?.observe(view,{baseline:true});if(typeof resetMapTopics==='function')resetMapTopics();setupPreview=null;selectedCity=null;actor=target=null;dialog.close();render();notice('进度已恢复。');loaded=true;return true;}
+ try{view=await request('/api/load',SaveTransfer.loadBody(save,view.revision),{raw:true});globalThis.GameStrategy?.clearPreferences?.();if(typeof resetAllocationDialogs==='function')resetAllocationDialogs();if(typeof siegeUI!=='undefined')siegeUI?.reset();battleScene?.reset();if(typeof battleView!=='undefined')battleView?.reset();if(typeof tutorial!=='undefined')tutorial?.loaded();gameEvents?.observe(view,{baseline:true});if(typeof resetMapTopics==='function')resetMapTopics();setupPreview=null;selectedCity=null;actor=target=null;dialog.close();render();notice('进度已恢复。');loaded=true;return true;}
  catch(e){showSaveLoadError(e.message);return false;}
  finally{await new Promise(resolve=>setTimeout(resolve,180));setBusy(false);if(view.game?.player!=='observer'&&(loaded||resumeAutosave))void localAutosave?.checkpoint(loaded?'load':'progress');}
 }
