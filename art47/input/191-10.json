@@ -1,0 +1,17 @@
+{
+  "name": "191-10",
+  "refs": [
+    "build/art47/ref/oil.png",
+    "build/art47/ref/yuan.png",
+    "build/art47/ref/shao.png",
+    "build/art47/ref/shu191.png"
+  ],
+  "prompt": "Create ONE finished full-bleed wide 16:9 picture, 1672 x 941 or larger. No frames or text or lettering, no logos. Paint by hand as if the same master realist historical oil painter who painted image 1 (Zhuge Ke at Xincheng). Image 1 is used for brushwork, lifelike humanity and paint handling only, do NOT copy any people or scene props from it. Paint real people acting in a historical drama, mature East Asian bone structure, skin pores suggested by broken strokes and subtle transitions, natural asymmetry, real-weight fabrics, tarnished bronze, dry wood, shadows in umber and deep quiet green, brushy atmospheric perspective. Restrained value contrasts and local color, no cosmetic beauty filter, CGI, lineart, glowing edges, fantasy gold foil, graphic novels, martial arts posters, oversharpening, or artificial texture. Keep the leftmost quarter of the canvas VERY dark subdued low-contrast atmospheric shadow, naturally part of the scene, for the game's menu. No UI in the image. Target is image 2, the 191 AD night pavilion with two warlords at a map. Preserve image 2's EXACT composition, viewing distance and confident poses. Redraw this particular image in the sophisticated realism of image 1. The two men sit opposite each other: at 45% across, facing right in profile, middle-aged Yuan Shao in purple patterned heavy brocade and high black ridged official crown, hunched forward intensely, chin on his curled hand with elbow resting on map table. On the far right at 88% across the other man, younger mature Yuan Shu wearing warm ochre-gold silk and a smaller black high knot cap, lounges WAY back in arrogant nonchalance, face turned left and chin raised, one draped bent knee raised, one arm resting across knee and the near hand relaxed dangling from the wooden armrest, just like the open silhouette in image 2. Both men are seated. The last two references are for facial features at an earlier age ONLY: characteristic longer beard on left, fuller jowls, short black moustache/goatee on right. Keep gestures, size, purple and gold clothing, camera and map layout from image 2. Clearly two tiny crouching carved tiger tokens, one red on left, blue on right face each other across the unfurled painted map, with two tiny colored silk flags, low bronze oil lamp, incense burner, bound bamboo rolls, polished wood table, dark curtain, maple and pavilion lattice framing night view of the moon, distant winding river and hazy military camp fires in cool mountains behind them. Dim, believable warm oil light gives life and pathos to faces. Restrain gold embroidery and red leaves in shadow.",
+  "sha256": "c74d44f5f3cd48a13f1418ff280ec81b17dcb6c42ca5708b7c6f9cb5e3a9bc98",
+  "inputs": [
+    "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96",
+    "f0c569d90f47b926d71e0a363922c2fc278abd41dd5abccbe1eaa55f18780f9e",
+    "e3e1533b8d7aa6f89f1593b0cf3f7551a6b094263a78382bf53922946aeae569",
+    "1ae8eba16701e7257930c618fbc6b73b0e0c76220647ca3b83e85e1cfbf5e1b6"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "strand",
+  "refs": [
+    "build/art47/ref/pearl.png",
+    "build/art47/ref/oil.png"
+  ],
+  "prompt": "Repaint image 1 as an isolated transparent prop sheet for a realist old master painting. Preserve the aspect 2:3 portrait, two single vertical threads, left ivory beads and right coral beads. Image 2 serves only to match the oil painter's use of natural light, half tones, ochre shadows and brushwork. No characters, ornaments or scenery. Transparent background. Two fully visible long, hair-thin taut vertical umber silk strings, one centered at 25 percent across picture and one centered at 75 percent, separated by a great deal of empty space. Each thread bears twelve tiny round nearly uniform spheres, all evenly spaced well apart along thread from top to bottom. Visible thin thread between consecutive beads. Left string only creamy slightly translucent unpolished warm white nephrite jade, soft gray-brown reflected shadow under each bead, subtle warm cream half-light from top left. Right string only much muted matte dark old red coral with chestnut red shaded side and restrained terracotta side in the light. Dim rubbed oil painting impasto marks NOT glossy white glints; do not make bright red ornaments. Strings MUST be straight vertically plumb, as input, each bead width 5 percent of total canvas width. Plain round beads, no jewelry findings, tassels, costume or other prop. Float isolated on alpha with no cast shadows or gradients.",
+  "sha256": "7b83895f0fbb4cb905f1c52a8d957cb6ed29b47571a8568810a51d5fdafc2c6c",
+  "inputs": [
+    "94896c70d5582d46fb9f429184125f1630ba000b42eb394827c6eb0d8345b1be",
+    "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+  ]
+}

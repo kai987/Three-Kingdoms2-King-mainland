@@ -1,0 +1,13 @@
+{
+  "name": "tongtian",
+  "refs": [
+    "build/art47/ref/cap.png",
+    "build/art47/ref/oil.png"
+  ],
+  "prompt": "Make a localized correction to the tall black headpiece ONLY on the boy in the FIRST image. Preserve the exact same square crop, angle, size and placement as image 1. Liu Shan, seventeen sui, learning statecraft in Shu Han, 223 AD. Retain his existing tall black imperial Tongtian guan crown, adding more precise HAN DYNASTY construction details. Correct the silhouette: upright, slender tall black fine lacquered gauze on narrow dark arcing ribs from the front rising to a very slightly rear-sloping crown top, gently turning down behind. Preserve the same height and inclination with his leaning head. At base of crown there should be a clearly distinct lower band of folded BLACK gauze covering the knot of hair, a fitted black jieze beneath crown. Preserve the boy's original hair along the temples. Just above the black band on the FRONT attach a slender horizontal cylindrical scroll of dark lacquer with subdued bronze ends across the front; an elegant embossed gold plaque shaped like three small jagged MOUNTAIN PEAKS in low relief centered just above the cylinder, crisp but softly illuminated like the old gold dragon carving behind him. A single SHORT and thin, muted warm pale jade hairpin passes horizontally ACROSS the bottom portion of the crown with tips extending subtly on each side, angled in perspective, fixed and straight following the tilt of head and brow band. Show black silk ties tucked NEATLY behind ear. Moderate accessories fitting this private political lesson; no tall jewelry. No dangling beads, no wings, no board, no hanging flaps, no round lobes or domes. Preserve face, hand, expression, pose, hairline, eyes, costume and background completely unchanged. Soft, subdued, museum-quality realistic oil painting in natural light, using image 2 as reference for brushwork ONLY. Output same exact square as first, no overlaid text.",
+  "sha256": "7ca3621e0d9d1aea477e795505b80ea1eff35a9eeacaaa83858e080f6b2efeac",
+  "inputs": [
+    "080274b51cd99ac36946acafe656598877c6f54aa4bbeeb182a81ab30a7c0935",
+    "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+  ]
+}

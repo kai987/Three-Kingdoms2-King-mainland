@@ -1,0 +1,13 @@
+{
+  "name": "yuan-gaze",
+  "refs": [
+    "build/art47/ref/eyes.png",
+    "build/art47/ref/oil.png"
+  ],
+  "prompt": "Correct the gaze of the male warlord in IMAGE 1. Return the same 1:1 square closeup painting. Preserve EXACTLY all proportions of image 1, his young mature handsome face, camera position, tilt and silhouette of his chin, costume, crown, and the entire background. Only repaint his brow, bridge of nose, eyes and eyelids with masterful, realistic anatomical detail in the oil painting technique of image 2. HE IS IN STRICT LEFT FACING PROFILE. We only see one eye. The other eye and eyebrow are completely hidden behind the clean, unbroken contour of his forehead flowing into the bridge of the nose. REMOVE the strange brown circular knob or bump protruding in the sky at the far side of the bridge of his nose. Paint a handsome, natural, slightly more open almond-shaped near eye with one well-defined dark brown round iris naturally looking towards the LEFT and slightly down at his seated rival across the table. Naturally clear black pupil, one single tiny subdued pinpoint of lantern light catching the cornea, moist shadow line at the upper lid, gently sculpted lower lid, neutral gray warm sclera, no bright white outline. The gaze is haughty, intelligent, relaxed but alert. NO squint, no glare, no wide startled expression. No stray white dots on his cheek. Preserve exactly the reclining head angle, chin raised, mouth, expression, facial hair, texture of skin and robe, ear, moonlight and warm firelight. No changes anywhere else. Square single illustration, full bleed, no text.",
+  "sha256": "8aa74c631f142529a55f44001a9b0edcb063e7538dd1e75cad6ee6a3b70f2c38",
+  "inputs": [
+    "57f56e733b8998f2e1a133f231cb91bbb1b57f8c99711ba847ddbef287a282d7",
+    "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+  ]
+}

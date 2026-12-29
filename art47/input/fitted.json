@@ -1,0 +1,13 @@
+{
+  "name": "fitted",
+  "refs": [
+    "build/art47/ref/fit.png",
+    "build/art47/ref/oil.png"
+  ],
+  "prompt": "Careful localized corrective restoration of the historical oil painting in reference 1, maintain EXACT same square frame, scale and position of the head and his face. The Chinese boy emperor Liu Shan is looking thoughtfully DOWN to picture LEFT, resting his chin on his hand. The ONLY correction is how the existing black ribbed imperial Tongtian crown sits on his skull. Please visibly adjust the ill-fitting crown to look perfectly seated on his head, following his actual hairline, aligning the band with his inclined brows and eye line. CURRENT ERROR: the lower edge floats high and level across the head at the right temple, not following the slope of the forehead and the temple hairline; the crown looks pasted on. Repaint the same crown better fitted. Seat it LOWER and pull the band SNUGLY DOWN around the visible temple towards just above his visible right ear, with a smooth natural curved band following the curve of his forehead hairline, hugging his head. The full band and crown should be tilted a little more CLOCKWISE (about 9 more degrees, down on the right, up very slightly on the left), centered and balanced on his skull, with the small gold mountain precisely on the extension of the bridge of the nose through the midpoint of his eyebrows. No excess hair sticking out in front. Leave a little real dark hair at his temple, subtle natural occlusion/contact shadow on skin under brim, contiguous small black head wrap, no skin gap or gap in the hair. The fine silk black cord against his cheek anchors to the side of the cap by the ear. DO NOT change his head tilt or pose to fit the crown. Keep the exact beautiful restrained dark lacquered gauze with fine slender curved ribs, the single spiral scroll at the back to the upper RIGHT, the small gold mountain ornament at the FRONT and black horizontal cylinder against forehead with fine gold trim. No hat changes otherwise; no bead curtains or added accessories. Maintain oil realism and continuous light from upper left. Leave the size and exact pixel placement of his eyebrows, eyes, face, ear, hand, robe and background unchanged. Second reference ONLY for the restrained historical oil brush technique. No text, no diagrams, no borders. Return the first painting with exactly the same 1:1 square crop.",
+  "sha256": "8f289571b6e3d98995ceffb7354ffbc95e4fabe3d78587462ea48916fc858593",
+  "inputs": [
+    "553e7b0cc5a4c5ccdf9924079b7027987b938a10bbca10f4578e439cc64d45a7",
+    "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "court",
+  "refs": [
+    "build/art47/ref/study.png",
+    "build/art47/input/model.png",
+    "build/art47/ref/oil.png"
+  ],
+  "prompt": "Edit ONLY the imperial costume on the boy on the RIGHT of the FIRST image, a square crop of Zhuge Liang instructing emperor Liu Shan in Shu Han court, Chengdu AD 223. Keep image 1 pixel registered and square. Keep both men's positions, faces, faces' scale and facial features, hairline, posture, eyes, chin, hands, cuffs location, desk, bronze lamp and background completely unchanged. Identity and age are paramount, he is a thoughtful 17 year old. The man cropped at far LEFT is Zhuge Liang: do not change him or his own distinct headgear. Change ONLY the boy's clothes and headgear as follows:\n1. Replace the two humps on his hat ENTIRELY with the very distinctive imperial Chinese TONGTIAN crown shown in image 2, in the same three-quarter orientation, tilted with his head. Genuine lacquered fine black gauze with many slender parallel dark rounded iron ribs rising in a high unbroken arc, curling BACK like a wave to the clearly visible tight BLACK concentric SCROLL VOLUTE at upper BACK (picture RIGHT). The crown is high, about the height of his face; never crop. Front low down above the brow, keep the horizontal cylinder on a black fitted band and a small three-peaked, embossed mountain-shaped gold ornament (Jin Boshan) of image 2, MUST be at front. A dark black fitted supporting head wrap, no jewelry other than a restrained short transverse pin. Two fine black silk chin cords start at cap sides, descend beside cheeks, joining underneath chin partly concealed by the hand and jaw. No beads, no wings, no flat board, no gold horns and no pearls.\n2. Replace his black and gold dragon brocade outer robe with a formal rich DARK MADDER RED silk gauze imperial robe (绛纱袍), broad sleeves, subtle woven dark-on-dark texture with extremely restrained narrow near-black edging at cuffs and collar. Dark warm red in the light, claret and umber in the deep shadows. IVORY WHITE inner gauze cross-collar underrobe edged with a visibly distinct BLACK narrow border. Natural folds retaining same volume. He is sitting at the desk, no belt or feet visible. Do NOT add emblems.\nSoft restrained historical oil painting matching image 3 which serves ONLY as the oil brushwork reference. No new people or objects, no text, return the exact framing of the first image square from edge to edge, NOT a new portrait. No text, no UI.",
+  "sha256": "2441159cfdb039ca3daa464e26fbeaeffd379f3008f8d52261d717b9474d41ca",
+  "inputs": [
+    "4a4ab4a2dfa1aed6cbabd8ad7944de60df535c3ab6a68deda0fb86d3e12eeb70",
+    "9fb0ac6f54cc9eaa292aa45119762005c435bb41b5015a09fd3869e8e1994e18",
+    "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+  ]
+}

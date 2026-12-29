@@ -1,0 +1,13 @@
+{
+  "name": "profile",
+  "refs": [
+    "build/art47/ref/brow.png",
+    "build/art47/ref/oil.png"
+  ],
+  "prompt": "Image one is a cropped oil study of the profile of a handsome mature man. We need to remove a defect. Return the SAME square profile detail in EXACT pixel alignment as reference 1. First priority: ERASE the isolated little dark furry lump sticking out past the nasal bridge into blue sky, directly left of his eyebrow at 41% width 52% height. It must be clean blue background right up to the natural CONTINUOUS narrow skin silhouette of nose bridge up to smooth forehead with NO protruding eyebrows on far side. Only ONE eyebrow is seen. Second: improve that single visible eye. Keeping his chin high, paint him gazing calmly slightly downward towards someone at his left. Give his one visible eye slightly more openness, ONE natural dark brown iris and pupil looking left but NOT pulled into the corner of the eye, a thin soft crescent of sclera visible on the left of iris too; eyelid realistically wrapping the eye. Relaxed proud self-possession, unforced. Natural realism. Keep existing painting's texture as in image 2 which is palette reference only, same nose, beard, forehead, hair, expression and skin color. No other change, don't move or scale anything. Only show the exact square detail area from image one. No text.",
+  "sha256": "25c97248df0f14941684d8501e3b2e28569b8026519bcf4da8147bd7d5e4b8eb",
+  "inputs": [
+    "dbec0d4b8f4664736a336e1d13223bdbd04ddc781dcdf6c6f4a0b1d4f485632d",
+    "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+  ]
+}

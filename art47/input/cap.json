@@ -1,0 +1,15 @@
+{
+  "name": "cap",
+  "refs": [
+    "build/art47/ref/hat.png",
+    "build/art47/ref/shan.png",
+    "build/art47/ref/oil.png"
+  ],
+  "prompt": "Local object correction to IMAGE 1 only, the square closeup of Liu Shan leaning with chin on hand in 223 AD. Return EXACTLY the same square crop, preserving every detail of his face, high forehead and eyebrows, lighting, gaze, hand, robe, carved dragon background, composition and perspective. Change ONLY the black hat above his forehead. It currently has two rounded domes. REMOVE BOTH DOMES. Replace with a single EARLY IMPERIAL HAN TONGTIAN GUAN 通天冠 for informal audience. It is tall (about the height of his whole face), upright, narrow, firm black lacquered gauze with subtly indicated slender raised ribs, squared flat top gently raked back, standing vertically on the head and tilting with the exact angle of the head. Underneath is a black headdress band close to his hair. Low elegant small dull gold mountain-shaped metal ornament like a little landscape silhouette mounted directly above the forehead on the front black band. No coin or round medallion. Image 2 gives the look of his black and antique gold materials only, no long pins. NO pearls, no hanging strands, no flat board, no wings, no brim, no Ming period hat, no fantasy. Do not change his youth, hairline, skin, pose, height or anything else. Realist historical Chinese oil painting, as in image 3, warm dim reflected light, painterly fabric, dark understated tones blending into scene. No text. Do not paint a full scene. Return square full-bleed image 1 with just the hat replaced.",
+  "sha256": "196ad104015b58b02eabf9338a5c8cf7b31ffed946c7375d91e480fd88b4f793",
+  "inputs": [
+    "5197653be4095c8c360c71a86541a83903e8f9b1d1ee9864d0bc2c3a6ed6e1b4",
+    "05cb85bb4292792a4daa99e55b5750b1cf85620b29cca13189f3b2aa2e760826",
+    "6895fffbd81af73ded5c1ef1adfcb94d48c203798176485a8c3e2e09f6dacc96"
+  ]
+}
