@@ -122,7 +122,9 @@ function verify(file,expected){
  }
  for(const key of ['0521','0952','0553','0032']){
   const id='san14-candidate-'+key,art=faces.entry(id).royal;
-  verify(art.path,key==='0553'?887:1254);
+  verify(art.path,key==='0032'?1254:1080);
+  assert.equal(art.width,key==='0032'?1254:1080);
+  if(key!=='0032')assert.deepEqual(art.crop,[0,0,1]);
   assert(art.center);
   checkCrop(faces.html(id,id,{size:'roster',enthroned:true}),art);
  }

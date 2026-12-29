@@ -124,4 +124,5 @@ async function run(){
  }
  console.log('Portraits',chosen.length,'thumbs',Object.keys(thumbs).length,mode||'replayed');
 }
-run().catch(e=>{console.error(e);process.exitCode=1});
+module.exports={panel,strands,mask,rim,renderHeight};
+if(require.main===module)run().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,726 @@
+{
+  "/assets/court/rulers/san14-candidate-0521.webp": {
+    "id": 1169,
+    "key": "san14-candidate-0521",
+    "group": "painting",
+    "source": "1169b",
+    "input": "ba0467aa6e4218ad6ae1d078fc5a20fb77c31fe2a3c3c4ade4aa73ef99d30e51",
+    "old": "a5237bac053d0fa12e4b0713ca996978c711986384d41f2ac03bf7944a699bc9",
+    "native": 1254,
+    "left": 90,
+    "top": 20,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 84,
+    "sha": "0961022da64bc9b852a35546d244cb09bcda404face8e1bb98c6d3858a3cadf5"
+  },
+  "/assets/court/rulers/imperial/san14-candidate-0521.webp": {
+    "id": 1170,
+    "key": "san14-candidate-0521",
+    "group": "royal",
+    "source": "1170b",
+    "input": "3742882987bccf5ae4ef2ed5d75325a435071802962d07705237445f524a9310",
+    "old": "ae61f64814fe2526d1917083a144681c37bf95db643ed9ce7e2bca857d583513",
+    "native": 1254,
+    "left": 87,
+    "top": 76,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 83,
+    "front": [
+      [
+        339,
+        137,
+        202
+      ],
+      [
+        370,
+        136,
+        202
+      ],
+      [
+        401,
+        135,
+        202
+      ],
+      [
+        432,
+        134,
+        202
+      ],
+      [
+        463,
+        134,
+        202
+      ],
+      [
+        494,
+        134,
+        202
+      ],
+      [
+        526,
+        134,
+        202
+      ],
+      [
+        557,
+        134,
+        202
+      ],
+      [
+        588,
+        134,
+        202
+      ],
+      [
+        619,
+        135,
+        202
+      ],
+      [
+        650,
+        136,
+        202
+      ],
+      [
+        681,
+        137,
+        202
+      ]
+    ],
+    "rear": [
+      [
+        351,
+        248,
+        152
+      ],
+      [
+        380,
+        248,
+        152
+      ],
+      [
+        409,
+        248,
+        152
+      ],
+      [
+        438,
+        248,
+        152
+      ],
+      [
+        467,
+        248,
+        152
+      ],
+      [
+        496,
+        248,
+        152
+      ],
+      [
+        524,
+        248,
+        152
+      ],
+      [
+        553,
+        248,
+        152
+      ],
+      [
+        582,
+        248,
+        152
+      ],
+      [
+        611,
+        248,
+        152
+      ],
+      [
+        640,
+        248,
+        152
+      ],
+      [
+        669,
+        248,
+        152
+      ]
+    ],
+    "center": [
+      510,
+      193
+    ],
+    "frontMid": [
+      510,
+      138
+    ],
+    "rearMid": [
+      510,
+      248
+    ],
+    "sha": "ab6e4d0c2309be3df93f076790fa419f4ab5d824c66fa35bdb0902c389c0e093"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0521.webp": {
+    "id": 1171,
+    "key": "san14-candidate-0521",
+    "group": "daily",
+    "source": "1171",
+    "input": "dcf9c99beb78f748450e5d9800ea7fe5974d95a1e54236910123cb7631ce7987",
+    "old": "3caa53e66cbbb6de25e43c374bddd00412dba617e2a0ea6d75c3449ceaced7a0",
+    "native": 1254,
+    "left": 87,
+    "top": 0,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 81,
+    "sha": "47229eb586fd7af1fdf5274661887a65e98edb038e3e576d399240ae20387ca4"
+  },
+  "/assets/court/rulers/san14-candidate-0952.webp": {
+    "id": 1172,
+    "key": "san14-candidate-0952",
+    "group": "painting",
+    "source": "1172b",
+    "input": "d43a7412cfe14e8f25565a760d11b6dd0a0db662ca17276228cb7bde7a116909",
+    "old": "79cede983e2921bbe2b39a1fcbb757835f68bc4e98a37acd77a1279388f25dc3",
+    "native": 1254,
+    "left": 86,
+    "top": 72,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "b6f32cb3348dea5e8fd6dcb912fca3f27f913327c81da4d7c56bcaa0e1011157"
+  },
+  "/assets/court/rulers/imperial/san14-candidate-0952.webp": {
+    "id": 1173,
+    "key": "san14-candidate-0952",
+    "group": "royal",
+    "source": "1173",
+    "input": "6e2ecf9fda70fbc5b45bef4afebb78cffd9ee73052754655c31f7fd77c6395ff",
+    "old": "429b0516a431ae78b7482988973edc6f10f549011a172b8470d30afbfcee8706",
+    "native": 1254,
+    "left": 72,
+    "top": 26,
+    "side": 1080,
+    "mirror": true,
+    "topOfHat": 77,
+    "front": [
+      [
+        478,
+        93,
+        200
+      ],
+      [
+        500,
+        94,
+        200
+      ],
+      [
+        521,
+        96,
+        200
+      ],
+      [
+        543,
+        98,
+        200
+      ],
+      [
+        565,
+        101,
+        200
+      ],
+      [
+        586,
+        103,
+        200
+      ],
+      [
+        608,
+        106,
+        200
+      ],
+      [
+        630,
+        109,
+        200
+      ],
+      [
+        651,
+        112,
+        200
+      ],
+      [
+        673,
+        116,
+        200
+      ],
+      [
+        695,
+        120,
+        200
+      ],
+      [
+        716,
+        124,
+        200
+      ]
+    ],
+    "rear": [
+      [
+        222,
+        225,
+        150
+      ],
+      [
+        242,
+        227,
+        150
+      ],
+      [
+        262,
+        230,
+        150
+      ],
+      [
+        283,
+        232,
+        150
+      ],
+      [
+        303,
+        235,
+        150
+      ],
+      [
+        323,
+        238,
+        150
+      ],
+      [
+        343,
+        240,
+        150
+      ],
+      [
+        363,
+        243,
+        150
+      ],
+      [
+        383,
+        246,
+        150
+      ],
+      [
+        404,
+        248,
+        150
+      ],
+      [
+        424,
+        251,
+        150
+      ],
+      [
+        444,
+        253,
+        150
+      ]
+    ],
+    "center": [
+      465,
+      174
+    ],
+    "frontMid": [
+      597,
+      109
+    ],
+    "rearMid": [
+      333,
+      239
+    ],
+    "sha": "8e5e6cbcd233fbc83b0338e4acd00d64a9f2383fc24a80122eccda0aa9a2b370"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0952.webp": {
+    "id": 1174,
+    "key": "san14-candidate-0952",
+    "group": "daily",
+    "source": "1174b",
+    "input": "bf9ba39c1d2c1f38fb44bc66bd84062a582f99e6079a8774b5e538d3debd400e",
+    "old": "08e82013520471522eee684fd012030400d7567f95c6f28bf4058db6bacbe570",
+    "native": 1254,
+    "left": 89,
+    "top": 116,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 79,
+    "sha": "745d1668ac75ec0f0c48028f07a40edb6abdfc21b18bf44c0bd13b291fd60eb9"
+  },
+  "/assets/court/rulers/san14-candidate-0553.webp": {
+    "id": 1175,
+    "key": "san14-candidate-0553",
+    "group": "painting",
+    "source": "1175b",
+    "input": "de012d2bc7a58528e0c2c8e0bd0275da210c000b843baa95ad3d262686c39169",
+    "old": "d9ce096d0f664928294c6f70f2b42bec0e22d04269007eb89849f84ef0cbdc63",
+    "native": 1254,
+    "left": 88,
+    "top": 99,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 77,
+    "sha": "d73183f3f4a1cd0a6f072a7d03e7edaca10b87b365dafa9e85f99d25c711e53a"
+  },
+  "/assets/court/rulers/later/san14-candidate-0553.webp": {
+    "id": 1176,
+    "key": "san14-candidate-0553",
+    "group": "later",
+    "source": "1176",
+    "input": "ead7b24123144bfc9f801bc447382e5598245312c2ea9600c4289fec71584216",
+    "old": "d269925d187015977706b1315c83b6ec5c694283d778b7d2820c1cba8bd8d031",
+    "native": 1254,
+    "left": 90,
+    "top": 16,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 78,
+    "sha": "d19ac9d5581ccd4145a19681f7d4d73557afa6d46d708eff3bec6bbff12c4d9c"
+  },
+  "/assets/court/rulers/imperial/san14-candidate-0553.webp": {
+    "id": 1177,
+    "key": "san14-candidate-0553",
+    "group": "royal",
+    "source": "1177",
+    "input": "b8f3c3ebe95e388c78c5955553de8f5b997843e7efce899e42b9ec4ec8f29437",
+    "old": "07db05b84f0c22a12eeac3223737ee2357e0cede15e1c9cde748a96916da135e",
+    "native": 1254,
+    "left": 82,
+    "top": 24,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        495,
+        90,
+        202
+      ],
+      [
+        518,
+        92,
+        202
+      ],
+      [
+        540,
+        94,
+        202
+      ],
+      [
+        562,
+        96,
+        202
+      ],
+      [
+        585,
+        98,
+        202
+      ],
+      [
+        607,
+        101,
+        202
+      ],
+      [
+        629,
+        104,
+        202
+      ],
+      [
+        652,
+        107,
+        202
+      ],
+      [
+        674,
+        111,
+        202
+      ],
+      [
+        696,
+        115,
+        202
+      ],
+      [
+        719,
+        119,
+        202
+      ],
+      [
+        741,
+        123,
+        202
+      ]
+    ],
+    "rear": [
+      [
+        248,
+        214,
+        152
+      ],
+      [
+        269,
+        216,
+        152
+      ],
+      [
+        289,
+        219,
+        152
+      ],
+      [
+        310,
+        222,
+        152
+      ],
+      [
+        331,
+        225,
+        152
+      ],
+      [
+        352,
+        228,
+        152
+      ],
+      [
+        372,
+        230,
+        152
+      ],
+      [
+        393,
+        233,
+        152
+      ],
+      [
+        414,
+        236,
+        152
+      ],
+      [
+        435,
+        239,
+        152
+      ],
+      [
+        455,
+        242,
+        152
+      ],
+      [
+        476,
+        244,
+        152
+      ]
+    ],
+    "center": [
+      490,
+      168
+    ],
+    "frontMid": [
+      618,
+      107
+    ],
+    "rearMid": [
+      362,
+      229
+    ],
+    "sha": "c99ee00672cd7cad765c45ca9e626f5b61335f7d91b1075d149dee6048fc4d79"
+  },
+  "/assets/court/rulers/imperial/later/san14-candidate-0553.webp": {
+    "id": 1178,
+    "key": "san14-candidate-0553",
+    "group": "laterRoyal",
+    "source": "1178",
+    "input": "d047b564e6869ce9319b3b9a33c94b0cd1cdefa03d8938763111679d10e2174d",
+    "old": "c8275a1fb270894a89002426c46785f3e41dc62c1ea6cfc7409d9e66ef4e6664",
+    "native": 1254,
+    "left": 82,
+    "top": 24,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "front": [
+      [
+        495,
+        90,
+        202
+      ],
+      [
+        518,
+        92,
+        202
+      ],
+      [
+        540,
+        94,
+        202
+      ],
+      [
+        562,
+        96,
+        202
+      ],
+      [
+        585,
+        98,
+        202
+      ],
+      [
+        607,
+        101,
+        202
+      ],
+      [
+        629,
+        104,
+        202
+      ],
+      [
+        652,
+        107,
+        202
+      ],
+      [
+        674,
+        111,
+        202
+      ],
+      [
+        696,
+        115,
+        202
+      ],
+      [
+        719,
+        119,
+        202
+      ],
+      [
+        741,
+        123,
+        202
+      ]
+    ],
+    "rear": [
+      [
+        248,
+        214,
+        152
+      ],
+      [
+        269,
+        216,
+        152
+      ],
+      [
+        289,
+        219,
+        152
+      ],
+      [
+        310,
+        222,
+        152
+      ],
+      [
+        331,
+        225,
+        152
+      ],
+      [
+        352,
+        228,
+        152
+      ],
+      [
+        372,
+        230,
+        152
+      ],
+      [
+        393,
+        233,
+        152
+      ],
+      [
+        414,
+        236,
+        152
+      ],
+      [
+        435,
+        239,
+        152
+      ],
+      [
+        455,
+        242,
+        152
+      ],
+      [
+        476,
+        244,
+        152
+      ]
+    ],
+    "center": [
+      490,
+      168
+    ],
+    "frontMid": [
+      618,
+      107
+    ],
+    "rearMid": [
+      362,
+      229
+    ],
+    "sha": "6c23b7ad05468d19184f233ba24263f13af7e52eb8aa2a7c8985a01e5ebf0274"
+  },
+  "/assets/court/rulers/daily/san14-candidate-0553.webp": {
+    "id": 1179,
+    "key": "san14-candidate-0553",
+    "group": "daily",
+    "source": "1179b",
+    "input": "02109dd6fbd4f628fefb8c1010056b377819b03d237cafa011ccfe63ee2dce7e",
+    "old": "1e7d87728ae1341066b62730e5b07025bf70f13ecdf0a4aee6db44b362fb5f86",
+    "native": 1254,
+    "left": 90,
+    "top": 103,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 75,
+    "sha": "a6f9353ce28108218a04c30b09be4c2eb413f80bfbe74ea93995ed823646113e"
+  },
+  "/assets/court/rulers/daily/later/san14-candidate-0553.webp": {
+    "id": 1180,
+    "key": "san14-candidate-0553",
+    "group": "laterDaily",
+    "source": "1180",
+    "input": "4f04c8531cfec1aa3dd9385c7ccf538cc177b945a3b740d7ecc3cf3939f349f7",
+    "old": "d69838d5a8264b474259accc12c760680dafa17f76a60df3d0d22caa755f4cc6",
+    "native": 1254,
+    "left": 82,
+    "top": 6,
+    "side": 1080,
+    "mirror": false,
+    "topOfHat": 81,
+    "sha": "5e57c91fbb79f9e47383f31bebc7aac770bc504fb93c878fd47a73c06d2716d7"
+  }
+}

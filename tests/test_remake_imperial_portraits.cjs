@@ -24,7 +24,11 @@ function expect(person,royal){
   const markup=faces.html(person,'君主',{size});
   assert(markup.includes('src="'+at+person+'.webp"'),person+' '+size);
   assert.doesNotMatch(markup,/\sstyle=/);
-  if(royal&&size==='roster')assert.match(markup,/data-face-crop="royal-\d+"/);
+  if(!person.endsWith('0032')&&['roster','library','battle'].includes(size)){
+   assert.match(markup,/data-face-crop="s1000"/);
+   assert.deepEqual(faces.asset(person,size).crop,[0,0,1]);
+   assert.equal(faces.asset(person,size).width,1080);
+  }else if(royal&&size==='roster')assert.match(markup,/data-face-crop="royal-159"/);
   assert.equal(markup.includes('data-face-crop'),!['duel','detail'].includes(size));
  }
  assert.equal(faces.asset(person).path,at+person+'.webp');

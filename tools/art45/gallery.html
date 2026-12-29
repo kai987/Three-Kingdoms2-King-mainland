@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>魏蜀吴 · 三君肖像</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161611;color:#f2e9d5;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto;padding:22px 0 70px}
+h1,h2,h3,nav{font-family:"Songti SC",serif}h1{font-size:clamp(24px,4vw,38px);letter-spacing:.14em;margin:0}
+p{color:#c6bba4;margin:6px 0 15px;font-size:14px}
+nav{display:flex;gap:10px;margin:18px auto 20px}
+nav a{flex:1;min-width:0;font-weight:bold;font-size:18px;background:#272821;border:1px solid #544737;overflow:hidden}
+a,button{color:inherit;text-align:center;text-decoration:none}img{display:block;width:100%}
+nav img{aspect-ratio:1;object-fit:contain}
+nav span{display:block;padding:6px 0}
+nav a[aria-current=true],button[aria-pressed=true]{background:#e1c286;color:#251d12;border-color:#f9d8a2}
+h2{font-size:21px;margin:18px 0 10px;letter-spacing:.1em}
+h3{margin:6px 0 10px;font-size:17px;font-weight:500}
+#works,#covers,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair{gap:6px}article{padding:10px 0;border-top:1px solid #61513e}
+figure{margin:0}figcaption{font-size:13px;text-align:center;padding:7px 0;color:#d6c4a6}
+figure img{aspect-ratio:1;cursor:zoom-in}.mirror{transform:scaleX(-1)}
+button,.link{display:block;background:#302b22;border:1px solid #6f5d47;font:inherit;cursor:pointer;padding:9px 14px;border-radius:3px}
+figure button{padding:0;border:none;width:100%}
+dialog{background:#161611;color:inherit;border:1px solid #756343;padding:8px;width:min(96vw,78dvh,1080px);max-width:100%;max-height:97dvh}
+dialog::backdrop{background:#060705e8}dialog img{margin:8px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:6px}#full{margin-left:auto}
+@media(max-width:670px){#works,#covers{grid-template-columns:1fr}nav{gap:6px}main{padding-top:15px}.bar button,.link{padding:8px 10px}}
+</style>
+<main>
+ <h1>魏蜀吴 · 三君肖像</h1>
+ <p>点选人物查看新旧画像。轻触画像可放大切换。</p>
+ <nav aria-label="人物"></nav>
+ <section id="works" aria-label="新旧画像"></section>
+ <h2>人物参考封面</h2>
+ <section id="covers"></section>
+</main>
+<dialog>
+ <div class="bar"><strong></strong><button id="close">关闭</button></div>
+ <img id="big" alt="">
+ <div class="bar"><button id="old">旧版</button><button id="new">重绘</button><a class="link" id="full">打开原图</a></div>
+</dialog>
+<script>
+const albums=/*ALBUMS*/;
+const $=s=>document.querySelector(s);
+$('nav').innerHTML=albums.map(p=>'<a href="#'+p.key+'"><img src="'+p.looks[0].id+'.webp" alt=""><span>'+p.name+'</span></a>').join('');
+const file=(l,old)=>l.id+(old?'-old':'')+'.webp';
+const modal=$('dialog');
+function show(p,l,old){
+ const img=$('#big');
+ img.src=$('#full').href=file(l,old);
+ img.className=l.mirror?'mirror':'';
+ img.alt=$('strong').textContent=p.name+' · '+l.label;
+ $('#old').setAttribute('aria-pressed',old);
+ $('#new').setAttribute('aria-pressed',!old);
+ $('#old').onclick=()=>show(p,l,true);
+ $('#new').onclick=()=>show(p,l,false);
+ if(!modal.open)modal.showModal();
+}
+$('#close').onclick=()=>modal.close();
+function render(){
+ const p=albums.find(p=>p.key===location.hash.slice(1))||albums[0];
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+p.key));
+ $('#works').innerHTML=p.looks.map(l=>'<article><h3>'+p.name+' · '+l.label+'</h3><div class="pair">'+
+ [true,false].map(old=>'<figure><button><img class="'+(l.mirror?'mirror':'')+'" src="'+file(l,old)+'" alt="'+p.name+l.label+(old?'旧版':'重绘')+'"></button><figcaption>'+(old?'旧版':'重绘 · 1080 × 1080')+'</figcaption></figure>').join('')+'</div></article>').join('');
+ document.querySelectorAll('figure button').forEach((b,i)=>b.onclick=()=>show(p,p.looks[Math.floor(i/2)],i%2===0));
+ $('#covers').innerHTML=p.covers.map(c=>'<a href="'+c.src+'"><img src="'+c.src+'" alt=""><p>'+c.title+'</p></a>').join('');
+}
+window.onhashchange=render;
+render();
+</script>
+</html>

@@ -100,9 +100,12 @@
   }
   // One source per costume. Keep IDs stable across commanders changing sides.
   // The crop is normalized to the square source, independent of the UI scale.
-  const closeUps={'san14-candidate-0521':.55,'san14-candidate-0952':.51,'san14-candidate-0553':.56};
-  const royalLeft={'san14-candidate-0521':190,'san14-candidate-0952':133,'san14-candidate-0553':102,'san14-candidate-0032':159};
+  // Ruler-only previews can run without the officer framing registry.
+  // These complete busts share one native side for all dates and costumes.
+  const fullRulers=new Set(['san14-candidate-0521','san14-candidate-0952','san14-candidate-0553']);
+  const royalLeft={'san14-candidate-0032':159};
   function framed(id,art,data=root.PortraitFraming?.[art.imperial?id+'@royal':id]){
+   if(!data&&fullRulers.has(id))data=[500,500,1000,art.imperial&&id!=='san14-candidate-0553'?1:0];
    if(!data)return art;
    // The same center and square span (in thousandths) drive both renderers.
    const [x,y,s,mirror]=data;
@@ -126,13 +129,13 @@
    if(id==='world-zhouhu-chief'||id==='world-zhouhu-guard')return {...frontier(id,274),fictional:false};
    if(!Number.isInteger(width))return null;
    const dir=court?'/assets/court/rulers/':'/assets/officers/';
-   const ratio=court?(closeUps[id]||.76):.69;
+   const ratio=court ? .76 : .69;
    const row={id,kind:'painting',painting:framed(id,{path:dir+id+'.webp',width,height:width,crop:[(1-ratio)/2,.07,ratio]})};
    row.later=later(id,row.painting);
-   if(royalLeft[id]&&court){
-    const width=id==='san14-candidate-0553'?887:1254;
-    row.royal=framed(id,{path:dir+'imperial/'+id+'.webp',width,height:width,imperial:true,
-     crop:[royalLeft[id]/1254,0,935/1254]});
+   if(court&&(fullRulers.has(id)||royalLeft[id])){
+    const width=fullRulers.has(id)?side:1254;
+    const crop=fullRulers.has(id)?[0,0,1]:[royalLeft[id]/1254,0,935/1254];
+    row.royal=framed(id,{path:dir+'imperial/'+id+'.webp',width,height:width,imperial:true,crop});
     row.laterRoyal=later(id,row.royal);
    }
    const dress=costumes?.[id];

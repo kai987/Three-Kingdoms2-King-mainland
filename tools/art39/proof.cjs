@@ -6,6 +6,9 @@ const plan=require('../../docs/verification/art39/plan.json')
 const sheets=require('../../docs/verification/art39/sheets.json')
 const selected=new Set(require('../../docs/verification/art39/selection.json'))
 const repairs=require('../../docs/verification/art44/portraits.json')
+const oils=require('../../docs/verification/art45/installed.json')
+const poses=require('../../docs/verification/art45/audit.json').portraits
+assert.equal(Object.keys(oils).length,12)
 const corrected=new Set([1170,1173,1177,1178,1200])
 assert.equal(Object.keys(repairs).length,corrected.size)
 const report=require('../../docs/verification/art39/report.json')
@@ -44,9 +47,32 @@ for(const [id,old] of Object.entries(base)){
  }
  const r=installed[p]
  const bytes=fs.readFileSync(path.join(__dirname,'../../game',p))
- const digest=crypto.createHash('sha256').update(bytes).digest('hex')
- assert(!seen.has(digest),p)
- seen.add(digest)
+ const actual=crypto.createHash('sha256').update(bytes).digest('hex')
+ assert(!seen.has(actual),p)
+ seen.add(actual)
+ // Follow the previous digest through the ceremonial headdress repair and
+ // the complete three-ruler repaint, without revising the earlier reports.
+ const oil=oils[p]
+ assert.equal(!!oil,+id>=1169&&+id<=1180,p)
+ const digest=oil?.old??actual
+ const width=bytes.readUInt16LE(26)&16383
+ assert.equal(width,bytes.readUInt16LE(28)&16383,p)
+ if(oil){
+  const pose=poses[id]
+  assert.deepEqual([oil.id,oil.key,oil.group,oil.mirror],[+id,old.key,old.group,old.mirror],p)
+  assert.equal(actual,oil.sha,p)
+  assert.notEqual(oil.old,actual,p)
+  assert.equal(pose.sha,actual,p)
+  assert.equal(width,oil.side,p)
+  assert(width>=274&&oil.topOfHat/width>=.05&&oil.topOfHat/width<=.10,p)
+  assert(Math.abs(pose.yaw)<=25&&pose.pitch>-10&&pose.pitch<=16&&(Math.abs(pose.yaw)>=10||pose.pitch<=0),p)
+  assert(pose.passes>=1&&pose.passes<=2,p)
+  if(repairs[p]){
+   assert.equal(oil.front.length,12)
+   assert.equal(oil.rear.length,12)
+   for(const k of [0,1])assert.equal(oil.center[k]*2,oil.frontMid[k]+oil.rearMid[k])
+  }
+ }
  // This pass repaints only the headdress. Check both links without
  // changing historical pose, framing or the art39 selection counts.
  const repair=repairs[p]
@@ -57,8 +83,7 @@ for(const [id,old] of Object.entries(base)){
   assert.equal(repair.sha,digest,p)
   assert.notEqual(repair.sha,repair.old)
   assert.equal(repair.side,r?.side??old.out,p)
-  assert.equal(bytes.readUInt16LE(26)&16383,repair.side)
-  assert.equal(bytes.readUInt16LE(28)&16383,repair.side)
+  assert.equal(width,oil?.side??repair.side)
   assert.equal(repair.front.length,12)
   assert.equal(repair.rear.length,12)
   for(const k of [0,1])assert.equal(repair.center[k]*2,repair.frontMid[k]+repair.rearMid[k])
@@ -75,18 +100,21 @@ for(const [id,old] of Object.entries(base)){
  assert.notEqual(r.old,r.sha)
  assert.equal(r.sha,repair?.old??digest)
  assert.equal(r.key,old.key)
- assert(r.side>=274&&r.side===(bytes.readUInt16LE(26)&16383)&&r.side===(bytes.readUInt16LE(28)&16383),p)
+ assert(r.side>=274&&(oil?.side??r.side)===width,p)
  assert(Math.abs(r.yaw)<=25&&r.pitch>-10&&r.pitch<=16&&(Math.abs(r.yaw)>=10||r.pitch<=0),p)
  assert(r.passes>=1&&r.passes<=2)
 }
 assert.equal(seen.size,1316)
 assert.equal(Object.keys(installed).length,1289)
+for(const [p,row] of Object.entries(oils)){
+ installed[p]={...row,...poses[row.id],old:base[row.id].sha}
+}
 function current(row){
  const r=installed[row.path]
  if(repairs[row.path]&&!r)return {...row,sha:hash(row.path,row.sha)}
  if(!r)return row
  assert.equal(r.old,row.sha,row.path)
- return {...row,sha:repairs[row.path]?.sha??r.sha,side:r.side,frame:[500,500,1000,row.frame[3]]}
+ return {...row,sha:oils[row.path]?.sha??repairs[row.path]?.sha??r.sha,side:r.side,frame:[500,500,1000,row.frame[3]]}
 }
 function hash(p,previous){
  const r=installed[p]
@@ -96,6 +124,6 @@ function hash(p,previous){
   return repairs[p].sha
  }
  assert.equal(previous,r.old,p)
- return repairs[p]?.sha??r.sha
+ return oils[p]?.sha??repairs[p]?.sha??r.sha
 }
 module.exports={installed,current,hash}
