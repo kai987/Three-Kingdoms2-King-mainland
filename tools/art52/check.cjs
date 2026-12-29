@@ -3,8 +3,9 @@ const {chromium}=require('../browser-tests/node_modules/playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const sharp=require('sharp'),crypto=require('node:crypto');
-const out='build/art31/local/covers40/oil52/';
-const url=process.argv[2]||pathToFileURL(out+'index.html').href;
+const installed=process.argv.includes('--installed-53');
+const out='build/art31/local/covers40/oil'+(installed?'53':'52')+'/';
+const url=process.argv.slice(2).find(arg=>!arg.startsWith('--'))||pathToFileURL(out+'index.html').href;
 const {items,assets}=JSON.parse(fs.readFileSync(out+'edition.json'));
 const poses=JSON.parse(fs.readFileSync(out+'poses.json'));
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -17,7 +18,7 @@ async function check(){
     if(row.front)assert(Math.abs(v.yaw)<10 && v.pitch<=0 && row.ratio<row.oldRatio,row.id);
   }
   for(const [dest,v] of Object.entries(assets)){
-    assert.equal(sha(dest),v.base,dest);
+    assert.equal(sha(dest),installed?v.sha:v.base,dest);
     assert.equal(sha(out+v.file),v.sha);
     const {width,height}=await sharp(out+v.file).metadata();
     const dim=v.file.startsWith('large/')?[3840,2160]:v.file.startsWith('thumb/')?[176,176]:

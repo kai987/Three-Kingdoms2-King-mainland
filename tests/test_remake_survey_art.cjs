@@ -174,6 +174,7 @@ for(const [kind,key] of Object.entries({
 })){
  assert.equal(sceneAsset(sceneForEvent({kind})),'/assets/loading/history/'+key+'.webp',kind);
 }
+const ceremonial=require('../docs/verification/art53/edition.json').assets;
 const checks=new Set();
 for(const [key,w,h,input,display,large] of audit('map-544')){
  if(key==='rui'){
@@ -182,7 +183,9 @@ for(const [key,w,h,input,display,large] of audit('map-544')){
   const oil=require('../docs/verification/art46/installed.json')['/'+rui.path.replace(/^\//,'')];
   assert.equal(oil.old,rui.sha);
   assert.equal(oil.material,rui.material);
-  assert.equal(hash(path.join(root,'game',rui.path)),oil.sha);
+  const current=ceremonial[path.posix.join('game',rui.path)];
+  assert.equal(current.base,oil.sha);
+  assert.equal(hash(path.join(root,'game',rui.path)),current.sha);
   continue;
  }
  assert(expected.delete(key)&&gallery.includes(key),key);
@@ -193,6 +196,20 @@ for(const [key,w,h,input,display,large] of audit('map-544')){
 assert.equal(expected.size,0);
 assert.equal(checks.size,54);
 assert.equal(sceneAsset('historical-arc-xiyu'),'/assets/loading/history/record-201.webp');
+// Carry the original court paintings through both revisions. The old
+// geometry above remains the baseline. Check the final paths separately.
+for(const line of crowns){
+ const id=line.split(',')[0];
+ const {target,large,fallback}=rows.find(r=>r.id===id);
+ const old=repaint.get(id), standard=ceremonial[target], uhd=ceremonial[large];
+ assert.equal(old.standard,standard.base,id);
+ assert.equal(old.uhd,uhd.base,id);
+ if(fallback){
+   assert.equal(old.fallback,ceremonial[fallback].base,id);
+   assert.equal(standard.sha,ceremonial[fallback].sha,id);
+ }
+ repaint.set(id,{standard:standard.sha,uhd:uhd.sha,fallback:fallback?standard.sha:'-'});
+}
 const changed=new Set();
 for(const {id,target,large,fallback} of rows){
  const entry=repaint.get(id);

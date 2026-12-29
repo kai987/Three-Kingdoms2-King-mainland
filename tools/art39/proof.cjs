@@ -11,6 +11,10 @@ const newRulers=require('../../docs/verification/art46/installed.json')
 assert.equal(Object.keys(newRulers).length,183)
 const allOils={...oils,...newRulers}
 assert.equal(Object.keys(allOils).length,195)
+const regalia=require('../../docs/verification/art53/edition.json')
+const fittings=require('../../docs/verification/art53/poses.json')
+const crowns=new Map(regalia.items.filter(r=>!r.cover).map(r=>['/'+base[r.id.slice(6)].path,r]))
+assert.equal(crowns.size,19)
 const poses={...require('../../docs/verification/art45/audit.json').portraits,...require('../../docs/verification/art46/audit.json').portraits}
 assert.equal(Object.keys(oils).length,12)
 const corrected=new Set([1170,1173,1177,1178,1200])
@@ -64,9 +68,19 @@ for(const [id,old] of Object.entries(base)){
  if(oil){
   const pose=poses[id]
   assert.deepEqual([oil.id,oil.key,oil.group,oil.mirror],[+id,old.key,old.group,old.mirror],p)
-  assert.equal(actual,oil.sha,p)
+  const crown=crowns.get(p)
+  assert.equal(!!crown,/royal/i.test(old.group),p)
+  if(crown){
+   const file=regalia.assets['game'+p],now=fittings[crown.id]
+   assert.equal(file.base,oil.sha,p)
+   assert.equal(file.sha,actual,p)
+   assert.equal(file.file,'after/'+crown.id+'.webp',p)
+   assert.notEqual(actual,oil.sha,p)
+   assert(crown.headroom>=54&&crown.headroom<=108,p)
+   assert(now.pose_ok&&Math.abs(now.yaw)<=25&&now.pitch> -10&&now.pitch<=16&&(Math.abs(now.yaw)>=10||now.pitch<=0),p)
+  }else assert.equal(actual,oil.sha,p)
   assert.notEqual(oil.old,actual,p)
-  assert.equal(pose.sha,actual,p)
+  assert.equal(pose.sha,oil.sha,p)
   assert.equal(width,oil.side,p)
   assert(width>=274&&oil.topOfHat/width>=.05&&oil.topOfHat/width<=.10,p)
   assert(Math.abs(pose.yaw)<=25&&pose.pitch>-10&&pose.pitch<=16&&(Math.abs(pose.yaw)>=10||pose.pitch<=0),p)
@@ -112,14 +126,16 @@ for(const [id,old] of Object.entries(base)){
 assert.equal(seen.size,1316)
 assert.equal(Object.keys(installed).length,1289)
 for(const [p,row] of Object.entries(allOils)){
- installed[p]={...row,...poses[row.id],old:base[row.id].sha}
+ const crown=crowns.get(p)
+ const current=crown?{...fittings[crown.id],sha:regalia.assets['game'+p].sha,topOfHat:crown.headroom}:{}
+ installed[p]={...row,...poses[row.id],...current,old:base[row.id].sha}
 }
 function current(row){
  const r=installed[row.path]
  if(repairs[row.path]&&!r)return {...row,sha:hash(row.path,row.sha)}
  if(!r)return row
  assert.equal(r.old,row.sha,row.path)
- return {...row,sha:allOils[row.path]?.sha??repairs[row.path]?.sha??r.sha,side:r.side,frame:[500,500,1000,row.frame[3]]}
+ return {...row,sha:hash(row.path,row.sha),side:r.side,frame:[500,500,1000,row.frame[3]]}
 }
 function hash(p,previous){
  const r=installed[p]
@@ -129,6 +145,6 @@ function hash(p,previous){
   return repairs[p].sha
  }
  assert.equal(previous,r.old,p)
- return allOils[p]?.sha??repairs[p]?.sha??r.sha
+ return allOils[p]?r.sha:repairs[p]?.sha??r.sha
 }
 module.exports={installed,current,hash}

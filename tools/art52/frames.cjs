@@ -5,7 +5,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const {sceneAsset,sceneForEvent}=require('../../game/events.js');
 const scope=require('../art40/scope.json');
-const root='build/art31/local/covers40/oil52/game/';
+const edition=process.argv.includes('--installed-53')?'53':'52';
+const root='build/art31/local/covers40/oil'+edition+'/game/';
+const report='docs/verification/art'+edition+'/';
 const areas={
   'record-004':[1210,140,1410,350,'zhoumu'], 'record-007':[751,158,879,296],
   'record-020':[1274,34,1491,269], 'record-062':[788,156,959,328,'wei'],
@@ -61,12 +63,12 @@ async function run(){
         assert(l<=x1 && t<=y1 && r>=x2 && b>=y2,[id,type,width,...frame].join(' '));
         records.push([id,type,width,height,...frame].join(','));
         if(dialog&&width===390&&['wei','ganlu'].includes(event))
-          await page.locator('.event-panorama').screenshot({path:'docs/verification/art52/'+event+'.jpg',quality:94});
+          await page.locator('.event-panorama').screenshot({path:report+event+'.jpg',quality:94});
       }
     }
   }
   assert.equal(records.length,121);
-  fs.writeFileSync('docs/verification/art52/frames.csv',records.join('\n')+'\n');
+  fs.writeFileSync(report+'frames.csv',records.join('\n')+'\n');
   console.log('96 carousel and 24 event views');
  }finally{await browser.close()}
 }

@@ -77,3 +77,5 @@ for(const courtDress of [false,true]){
  assert.equal(api.asset('world-zhouhu-guard').width,274);
 }
 console.log('161 rulers, 195 native 1080 squares and 19 crowns with 456 strands at 4:3 verified');
+
+require('./test_remake_ceremonial_strands.cjs');

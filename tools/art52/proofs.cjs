@@ -1,6 +1,7 @@
 'use strict';
 const sharp=require('sharp'), fs=require('node:fs');
-const out='build/art31/local/covers40/oil52/', docs='docs/verification/art52/';
+const edition=process.argv.includes('--installed-53')?'53':'52';
+const out='build/art31/local/covers40/oil'+edition+'/', docs='docs/verification/art'+edition+'/';
 const {items}=require('../../'+docs+'edition.json');
 async function grid(name,rows,w,h,cols){
   const tiles=[];
