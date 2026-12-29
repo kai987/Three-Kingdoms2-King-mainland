@@ -1,0 +1,47 @@
+{
+  "base": {
+    "logical_bytes": {
+      "lean": 1812690349,
+      "web-build": 2997271192,
+      "resupply-ui": 2968784482,
+      "full": 4596250103
+    },
+    "lean": [
+      "python-3",
+      "python-4",
+      "python-5",
+      "python-6",
+      "rust-2",
+      "rust-3",
+      "rust-6"
+    ],
+    "total": 41636138632
+  },
+  "candidate": {
+    "logical_bytes": {
+      "lean": 1254465661,
+      "web-build": 2485511276,
+      "resupply-ui": 2457024164,
+      "full": 4596255532
+    },
+    "lean": [
+      "python-2",
+      "python-3",
+      "python-4",
+      "python-5",
+      "python-6",
+      "rust-2",
+      "rust-3",
+      "rust-4",
+      "rust-5",
+      "rust-6"
+    ],
+    "total": 26679703114
+  },
+  "logical_bytes_saved": 14956435518,
+  "fewer_paths": {
+    "lean": 1534,
+    "web-build": 1082,
+    "resupply-ui": 1082
+  }
+}

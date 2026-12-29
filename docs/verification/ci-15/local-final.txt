@@ -1,0 +1,42 @@
+Finished `release` profile [optimized] target(s) in 0.07s
+    Finished `release` profile [optimized] target(s) in 0.02s
+{"native": "<checkout>/build/march-core/libmarch_core.dylib", "wasm_bytes": 456647, "sha256": "5c06aa0e80c80b6b11daf9ae5e8d2c3e7cdae519b5fae97bc590fbebfb354112"}
+browser scopes: all 86 cases registered, both opening batches cover 30 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+✔ tests/test_remake_browser_scope.cjs (338.409708ms)
+✔ browser save inspection reads new bytes every time and preserves the full JSON (12.550417ms)
+browser timings: reviewed weighted bins, deterministic membership, complete coverage, new-case fallback, empty scopes, retry cost and hostile/missing report rejection passed
+✔ tests/test_remake_browser_timings.cjs (295.622125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.523334
+{"project":"desktop-chromium","selected":86,"shards":[{"index":1,"count":19,"estimated_ms":1321510,"unmeasured":[]},{"index":2,"count":20,"estimated_ms":1332350,"unmeasured":[]},{"index":3,"count":19,"estimated_ms":1319170,"unmeasured":[]},{"index":4,"count":19,"estimated_ms":1319899,"unmeasured":[]},{"index":5,"count":9,"estimated_ms":654615,"unmeasured":[]}],"discovered":86,"coverage":"every selected case exactly once"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":1,"count":19,"estimated_ms":1321510,"unmeasured":[]}],"discovered":19,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":2,"count":20,"estimated_ms":1332350,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":3,"count":19,"estimated_ms":1319170,"unmeasured":[]}],"discovered":19,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":4,"count":19,"estimated_ms":1319899,"unmeasured":[]}],"discovered":19,"coverage":"assigned shard only"}
+{"project":"desktop-chromium","selected":86,"shards":[{"index":5,"count":9,"estimated_ms":654615,"unmeasured":[]}],"discovered":9,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":1,"count":20,"estimated_ms":1293542,"unmeasured":[]},{"index":2,"count":19,"estimated_ms":1276871,"unmeasured":[]},{"index":3,"count":19,"estimated_ms":1274482,"unmeasured":[]},{"index":4,"count":19,"estimated_ms":1274210,"unmeasured":[]},{"index":5,"count":9,"estimated_ms":631224,"unmeasured":[]}],"discovered":86,"coverage":"every selected case exactly once"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":1,"count":20,"estimated_ms":1293542,"unmeasured":[]}],"discovered":20,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":2,"count":19,"estimated_ms":1276871,"unmeasured":[]}],"discovered":19,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":3,"count":19,"estimated_ms":1274482,"unmeasured":[]}],"discovered":19,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":4,"count":19,"estimated_ms":1274210,"unmeasured":[]}],"discovered":19,"coverage":"assigned shard only"}
+{"project":"touch-chromium","selected":86,"shards":[{"index":5,"count":9,"estimated_ms":631224,"unmeasured":[]}],"discovered":9,"coverage":"assigned shard only"}
+...............................................................................observation: FAILED
+shasum: WARNING: 1 computed checksum did NOT match
+....................................
+----------------------------------------------------------------------
+Ran 115 tests in 43.174s
+
+OK
+...............................................................................observation: FAILED
+shasum: WARNING: 1 computed checksum did NOT match
+....................................
+----------------------------------------------------------------------
+Ran 115 tests in 42.102s
+
+OK

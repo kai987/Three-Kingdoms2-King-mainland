@@ -1,0 +1,8 @@
+Running 4 tests using 1 worker
+
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:2772:1 › city size labels and the report adapt to available space while retaining map controls (20.8s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:4557:1 › castle contact opens a siege page for attack and retaliation without replaying saved damage (52.8s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:2772:1 › city size labels and the report adapt to available space while retaining map controls (26.0s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:4557:1 › castle contact opens a siege page for attack and retaliation without replaying saved damage (59.1s)
+
+  4 passed (2.7m)

@@ -1,0 +1,9 @@
+group,arm,run,sha,outcome,executed_jobs,runner_seconds,url
+series,A,52550754866,d44d38f352e169ed5a101d9f1b31143ff014e1dd,success,38,16778,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52550754866
+series,B,52559514697,9ef160fac4bd36333705539e51b56043b447dc5f,success,38,15428,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52559514697
+series,B,52563753345,9ef160fac4bd36333705539e51b56043b447dc5f,success,38,15986,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52563753345
+series,A,52567582810,d44d38f352e169ed5a101d9f1b31143ff014e1dd,success,38,15736,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52567582810
+series,A,52575611114,d44d38f352e169ed5a101d9f1b31143ff014e1dd,success,38,16666,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52575611114
+series,B,52580250125,9ef160fac4bd36333705539e51b56043b447dc5f,success,38,15624,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52580250125
+unmatched,B,52555269388,ae0d57a4a1deaf4309a4760ec2f6fdafe6e1346d,failure,38,14941,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52555269388
+unmatched,A,52572002585,d44d38f352e169ed5a101d9f1b31143ff014e1dd,failure,38,15777,https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/52572002585

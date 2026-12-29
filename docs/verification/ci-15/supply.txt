@@ -1,0 +1,17 @@
+Running 6 tests using 1 worker
+
+
+  ✓  1 [desktop-resupply] › tests/browser_resupply.spec.mjs:85:1 › a real courier feeds a waiting column at a city and its escorts return home (15.3s)
+
+  ✓  2 [desktop-resupply] › tests/browser_resupply.spec.mjs:142:1 › a column without rescue loses troops and begins a real return after ten shortage days (9.5s)
+
+  -  3 [desktop-resupply] › tests/browser_resupply.spec.mjs:157:1 › a V2.1.1 courier shows a funded return and delivers at the real meeting node
+
+  ✓  4 [touch-resupply] › tests/browser_resupply.spec.mjs:85:1 › a real courier feeds a waiting column at a city and its escorts return home (16.8s)
+
+  ✓  5 [touch-resupply] › tests/browser_resupply.spec.mjs:142:1 › a column without rescue loses troops and begins a real return after ten shortage days (10.1s)
+
+  -  6 [touch-resupply] › tests/browser_resupply.spec.mjs:157:1 › a V2.1.1 courier shows a funded return and delivers at the real meeting node
+
+  2 skipped
+  4 passed (1.1m)

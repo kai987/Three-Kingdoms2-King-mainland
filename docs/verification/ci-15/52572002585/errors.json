@@ -1,0 +1,12 @@
+{
+  "verify / campaign-rules (rust, 6)": {
+    "id": 162667371611,
+    "errors": [
+      "2026-12-29T17:26:16.1981408Z ##[error]error: 2343 bytes of body are still expected",
+      "2026-12-29T17:26:16.1994493Z ##[error]fatal: early EOF",
+      "2026-12-29T17:26:16.2009066Z ##[error]fatal: fetch-pack: invalid index-pack output",
+      "2026-12-29T17:26:16.4593610Z ##[error]fatal: could not fetch 31c6c6ce4899693e38a9d4634b531b4319b8645c from promisor remote",
+      "2026-12-29T17:26:16.5846235Z ##[error]The process '/usr/bin/git' failed with exit code 128"
+    ]
+  }
+}

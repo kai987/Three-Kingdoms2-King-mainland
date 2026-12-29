@@ -1,0 +1,68 @@
+{
+  "rows": [
+    {
+      "run": "52550754866",
+      "arm": "A",
+      "max_browser_queue_s": 17.0,
+      "last_before_gate": "verify / browser-ui (desktop-chromium, 3)",
+      "last_start_s": 199.0,
+      "last_finish_s": 1344.0,
+      "campaign_worker_difference_s": 6.034
+    },
+    {
+      "run": "52559514697",
+      "arm": "B",
+      "max_browser_queue_s": 23.0,
+      "last_before_gate": "verify / browser-ui (desktop-chromium, 5)",
+      "last_start_s": 257.0,
+      "last_finish_s": 1284.0,
+      "campaign_worker_difference_s": 3.883
+    },
+    {
+      "run": "52563753345",
+      "arm": "B",
+      "max_browser_queue_s": 22.0,
+      "last_before_gate": "verify / browser-ui (touch-chromium, 5)",
+      "last_start_s": 184.0,
+      "last_finish_s": 1107.0,
+      "campaign_worker_difference_s": 7.735
+    },
+    {
+      "run": "52567582810",
+      "arm": "A",
+      "max_browser_queue_s": 188.0,
+      "last_before_gate": "verify / browser-ui (desktop-chromium, 4)",
+      "last_start_s": 294.0,
+      "last_finish_s": 1361.0,
+      "campaign_worker_difference_s": 6.297
+    },
+    {
+      "run": "52575611114",
+      "arm": "A",
+      "max_browser_queue_s": 218.0,
+      "last_before_gate": "verify / campaign-rules (rust, 6)",
+      "last_start_s": 1086.0,
+      "last_finish_s": 1467.0,
+      "campaign_worker_difference_s": 8.277
+    },
+    {
+      "run": "52580250125",
+      "arm": "B",
+      "max_browser_queue_s": 21.0,
+      "last_before_gate": "verify / campaign-rules (python, 4)",
+      "last_start_s": 670.0,
+      "last_finish_s": 1176.0,
+      "campaign_worker_difference_s": 4.639
+    }
+  ],
+  "medians": {
+    "A": {
+      "max_browser_queue_s": 188.0,
+      "campaign_worker_difference_s": 6.297
+    },
+    "B": {
+      "max_browser_queue_s": 22.0,
+      "campaign_worker_difference_s": 4.639
+    }
+  }
+}

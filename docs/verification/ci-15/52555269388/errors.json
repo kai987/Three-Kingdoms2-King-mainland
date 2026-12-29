@@ -1,0 +1,29 @@
+{
+  "verify / campaign-rules (rust, 2)": {
+    "id": 162608905833,
+    "errors": [
+      "ERROR: test_release_fails_clearly_when_the_required_default_is_missing (test_remake_default_scenario.StaticDefaultManifestTests.test_release_fails_clearly_when_the_required_default_is_missing)",
+      "subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-B', '/home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/game/build_terrain_art.py', '--check']' returned non-zero exit status 1.",
+      "ERROR: test_release_selects184_instead_of_the_last_manifest_entry (test_remake_default_scenario.StaticDefaultManifestTests.test_release_selects184_instead_of_the_last_manifest_entry)",
+      "subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-B', '/home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/game/build_terrain_art.py', '--check']' returned non-zero exit status 1.",
+      "ERROR: setUpClass (test_remake_terrain_art.CurrentMapTerrainArtTests)",
+      "FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/art/map-western-range-v3/source/road-centers-before-junctions.png'"
+    ]
+  },
+  "verify / campaign-rules (python, 6)": {
+    "id": 162608905870,
+    "errors": [
+      "ERROR: setUpClass (test_remake_terrain_art.CurrentMapTerrainArtTests)",
+      "FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/art/map-western-range-v3/source/road-centers-before-junctions.png'"
+    ]
+  },
+  "verify / campaign-rules (python, 2)": {
+    "id": 162608905918,
+    "errors": [
+      "ERROR: test_release_fails_clearly_when_the_required_default_is_missing (test_remake_default_scenario.StaticDefaultManifestTests.test_release_fails_clearly_when_the_required_default_is_missing)",
+      "subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-B', '/home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/game/build_terrain_art.py', '--check']' returned non-zero exit status 1.",
+      "ERROR: test_release_selects184_instead_of_the_last_manifest_entry (test_remake_default_scenario.StaticDefaultManifestTests.test_release_selects184_instead_of_the_last_manifest_entry)",
+      "subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.13.18/x64/bin/python', '-B', '/home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/game/build_terrain_art.py', '--check']' returned non-zero exit status 1."
+    ]
+  }
+}
