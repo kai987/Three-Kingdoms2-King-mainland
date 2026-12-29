@@ -55,7 +55,7 @@ footer strong{margin-right:auto;color:var(--gold)}
  <button id="all" aria-pressed="true">全部</button>
  <button id="heroes" aria-pressed="false">长坂与白马</button>
  <button id="weapons" aria-pressed="false">长坂兵器</button>
- <button id="crowns" aria-pressed="false">冕冠修订 10 幅</button>
+ <button id="crowns" aria-pressed="false">冕冠修订 11 幅</button>
  <button id="reported" aria-pressed="false">截图 7 幅</button>
  <button id="special" aria-pressed="false">点名的 15 幅</button>
  <button id="fixes" aria-pressed="false">细节修正 25 幅</button>
@@ -73,7 +73,7 @@ const reported=new Set(['249-01','234-02','record-012','211-07-tongguan','198-03
 const groups={all:()=>true,heroes:r=>r.hero,weapons:r=>['changban','record-134'].includes(r.id),crowns:r=>r.crown,
  special:r=>r.special,fixes:r=>r.revision,reported:r=>reported.has(r.id)};
 const previous=row=>(group==='fixes'||group==='reported')&&row.draft?'draft':'before';
-const label=(row,src)=>row.restoreOriginal?(src==='now'?'恢复原版':'先前修订版'):src==='now'?'定稿':src==='draft'?'油画首稿':previous(row)==='draft'?'修正前':'原版';
+const label=(row,src)=>row.movingRegalia?(src==='now'?'十二旒修订':'旧版原图'):src==='now'?'定稿':src==='draft'?'油画首稿':previous(row)==='draft'?'修正前':'原版';
 const sequence=row=>group==='heroes'&&row.hero?['before','draft','now']:['before','now'];
 const url=(row,src)=>(src==='before'?previous(row):src)+'/'+row.id+'.webp';
 const fold=s=>s.normalize('NFKC').toLowerCase();
@@ -90,7 +90,7 @@ function draw(){
    if(mode.value==='compare'){caption.textContent=label(row,src);fig.append(caption)}
    pair.append(fig);
   }
-  const h=document.createElement('h2'),small=document.createElement('small');h.textContent=row.title;small.textContent=row.id+(row.restoreOriginal?' · 已恢复原版':'')+(row.revision?' · '+row.revision:'');
+  const h=document.createElement('h2'),small=document.createElement('small');h.textContent=row.title;small.textContent=row.id+(row.movingRegalia?' · 沿用旧版构图，修订十二旒':'')+(row.revision?' · '+row.revision:'');
   article.append(pair,h,small);return article;
  }));filter();
 }

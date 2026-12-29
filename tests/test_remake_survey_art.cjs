@@ -27,11 +27,11 @@ const repaint=new Map(fs.readFileSync(path.join(root,'docs/verification/art40/fi
 assert.equal(rows.length,109);
 assert.deepEqual(rows.filter(r=>r.regaliaOnly).map(r=>r.id),
  ['record-004','record-106','spring-town','record-143','record-062','record-068']);
-assert.deepEqual(rows.filter(r=>r.restoreOriginal).map(r=>r.id),['ganlu']);
+assert.deepEqual(rows.filter(r=>r.movingRegalia).map(r=>r.id),['ganlu']);
 const crowns=fs.readFileSync(path.join(root,'docs/verification/art40/crowns.csv'),'utf8')
  .trim().split(/\r?\n/).slice(1);
 const remaining=new Set(['record-004','record-020','record-062','record-068','record-106','record-143',
- 'record-154','record-163','record-188','spring-town']);
+ 'record-154','record-163','record-188','spring-town','ganlu']);
 for(const row of crowns){
  const [id,x,y,fx,fy,rx,ry,material,front,rear]=row.split(',');
  assert(remaining.delete(id)&&repaint.has(id),id);
@@ -39,9 +39,30 @@ for(const row of crowns){
  assert.equal((+fy + +ry)/2,Number(y),id);
  assert(Math.abs(fx-rx)>60,id);
  assert.deepEqual([Number(front),Number(rear)],[12,12]);
- assert.equal(material,['record-068','record-188'].includes(id)?'coral':'jade',id);
+ assert.equal(material,['record-068','record-188','ganlu'].includes(id)?'coral':'jade',id);
 }
 assert.equal(remaining.size,0);
+// Ganlu has two opposed sweeps, not the static vertical court curtains.
+// The rear three attachment points are hidden by the emperor's hair.
+const strands=fs.readFileSync(path.join(root,'docs/verification/art40/ganlu.csv'),'utf8')
+ .trim().split(/\r?\n/).slice(1).map(row=>row.split(','));
+assert.equal(strands.length,24);
+for(const side of ['front','rear']){
+ const group=strands.filter(r=>r[0]===side);
+ assert.equal(group.length,12);
+ const front=side==='front';
+ const [left,top,right,bottom]=front?[353,253,541,257]:[543,490,711,495];
+ for(const [i,entry] of group.entries()){
+  const [index,x,y,x1,y1,x2,y2,tx,ty]=entry.slice(1).map(Number);
+  const t=(i+.5)/12;
+  assert.equal(index,i+1);
+  assert(Math.abs(x-left-t*(right-left))<.001 && Math.abs(y-top-t*(bottom-top))<.001);
+  assert(front ? tx<x2 && x2<x1 && x1<x : tx>x2 && x2>x1 && x1>x);
+  assert(y1>y && ty>y && (front ? tx<x-150 : tx>x+60));
+ }
+ // Outermost rear tips curl upwards, the lower strands still trail down.
+ if(!front)assert(group.filter(r=>+r[9]<+r[7]).length>=3);
+}
 assert.equal(rows.filter(r=>r.revision).length,25);
 assert.equal(rows.filter(r=>r.revision==='綸巾').length,17);
 assert.deepEqual(rows.filter(r=>r.hero).map(r=>r.id),['baima','changban']);
@@ -74,19 +95,14 @@ assert.equal(expected.size,0);
 assert.equal(checks.size,54);
 assert.equal(sceneAsset('historical-arc-xiyu'),'/assets/loading/history/record-201.webp');
 const changed=new Set();
-for(const {id,target,large,fallback,restoreOriginal} of rows){
+for(const {id,target,large,fallback} of rows){
  const entry=repaint.get(id);
  assert(entry,id);
  const file=(fallback||target).replace('game/assets/loading/','');
  const [old,oldLarge]=baseline.get(file);
- if(restoreOriginal){
-  assert.equal(id,'ganlu');
-  assert.deepEqual([entry.source,entry.standard,entry.uhd],[old,old,oldLarge]);
- }else{
-  assert.notEqual(entry.standard,old);
-  assert.notEqual(entry.uhd,oldLarge);
-  changed.add(entry.standard);
- }
+ assert.notEqual(entry.standard,old);
+ assert.notEqual(entry.uhd,oldLarge);
+ changed.add(entry.standard);
  assert.equal(hash(path.join(root,target)),entry.standard,id);
  assert.equal(hash(path.join(root,large)),entry.uhd,id);
  if(fallback){
@@ -94,11 +110,11 @@ for(const {id,target,large,fallback,restoreOriginal} of rows){
   assert.equal(hash(path.join(root,fallback)),entry.standard);
  }else assert.equal(entry.fallback,'-');
 }
-assert.equal(changed.size,108);
+assert.equal(changed.size,109);
 assert.equal(hash(path.join(root,'game/assets/court/red-cliffs.webp')),repaint.get('red-fleet').standard);
 for(const [file,stamps] of baseline){
  if(repaint.has(path.basename(file,'.webp')))continue;
  const target=path.join(root,'game/assets/loading',file);
  assert.deepEqual([hash(target),hash(path.join(path.dirname(target),'4k',path.basename(file)))],stamps,file);
 }
-console.log('108 updated paintings, 101 preserved pairs including the original Ganlu, 54 prior repaints, scene links and Cao Rui verified');
+console.log('109 updated paintings including Ganlu swinging strands, 100 preserved pairs, 54 prior repaints, scene links and Cao Rui verified');

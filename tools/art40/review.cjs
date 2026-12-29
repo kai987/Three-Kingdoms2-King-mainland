@@ -2,6 +2,7 @@
 // Review exports only. Read the exact deployed WebPs, including fallback names.
 const sharp=require('sharp');
 const rows=require('./scope.json');
+const ganlu=require('./ganlu.cjs');
 const {boards,rim}=require('./regalia.cjs');
 const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
@@ -26,6 +27,20 @@ async function run(){
     crowns.push(await sharp(rows.find(r=>r.id===id).target)
       .extract({left,top,width:w,height:w}).resize(424).png().toBuffer());
   }
+  const moving=rows.find(r=>r.movingRegalia);
+  const centres=Object.values(ganlu.motion).map(({rim:[p,q]})=>
+    p.map((v,k)=>Math.round([1237,22][k]+(v+q[k])/2*[435/1000,366/840][k])));
+  const centre=centres[0].map((v,k)=>(v+centres[1][k])/2);
+  metadata.push(['ganlu',...centre,...centres.flat(),'coral',12,12].join(','));
+  const curves=['end,number,x0,y0,x1,y1,x2,y2,x3,y3'];
+  for(const [side,arc] of Object.entries(ganlu.motion)){
+    ganlu.paths(arc).forEach((curve,i)=>curves.push([side,i+1,...curve.flat().map(v=>v.toFixed(3))].join(',')));
+  }
+  fs.writeFileSync(proof+'ganlu.csv',curves.join('\n')+'\n');
+  const detail=await Promise.all([ganlu.original(true),moving.large].map(image=>
+    sharp(image).extract({left:2940,top:210,width:800,height:552}).png().toBuffer()));
+  await sheet('ganlu-detail',detail,800,556,1,98);
+  crowns.push(await sharp(moving.large).extract({left:2940,top:90,width:800,height:800}).resize(424).png().toBuffer());
   fs.writeFileSync(proof+'crowns.csv',metadata.join('\n')+'\n');
   await sheet('crowns',crowns,426,426,4,97);
   const weapons=[];
@@ -58,7 +73,7 @@ async function run(){
     await sheet(name,tiles,480,271,4);
     listing.push('## [第 '+(1+i/16)+' 組]('+name+'.jpg)','', '!['+group[0].title+' 等 '+group.length+' 幅]('+name+'.jpg)','',
       '| 順序 | 封面 | 編號 |','|---:|---|---|',...group.map((r,j)=>
-        '| '+(i+j+1)+' | ['+r.title+'](../../../'+r.target+')'+(r.special?' ★':'')+(r.restoreOriginal?'（恢復原版）':'')+' | ['+r.id+'](../../../'+r.large+') |'), '');
+        '| '+(i+j+1)+' | ['+r.title+'](../../../'+r.target+')'+(r.special?' ★':'')+(r.movingRegalia?'（舊構圖修訂十二旒）':'')+' | ['+r.id+'](../../../'+r.large+') |'), '');
   }
   fs.writeFileSync(proof+'index.md',['# 寫實歷史油畫校閱','',
     '每排由左至右，依次向下。點標題看遊戲標準版，點編號看放大輸出。★ 為本次指定的十五幅。','',...listing].join('\n'));
@@ -66,7 +81,7 @@ async function run(){
     .map(line=>line.split(',')).map(([file,...values])=>[file,values]));
   const before=read('art31/before'),after=read('art40/after');
   const keys=rows.map(r=>(r.fallback||r.target).slice('game/assets/loading/'.length));
-  const revised=new Set(keys.filter((_,i)=>!rows[i].restoreOriginal));
+  const revised=new Set(keys);
   assert.equal(after.size,before.size);
   for(const [key,values] of before){
     assert(after.has(key),key);

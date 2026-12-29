@@ -26,7 +26,7 @@ const studies = {
     hair:'M283 233 Q364 247 366 321 L351 430 L252 452Z'}
 };
 // Tile 6 is required to reproduce the archived references, but the game
-// uses the unaltered Ganlu picture. It must never pass through assemble().
+// uses the moving strands in ganlu.cjs instead of this static study.
 const boards = Object.fromEntries(Object.entries(studies).filter(([id])=>id!=='ganlu'));
 const prior = id=>execFileSync('git',['show',revision+':game/assets/loading/'+
   (id==='spring-town'?'refined/':'history/')+id+'.webp'],{maxBuffer:8<<20});

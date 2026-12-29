@@ -11,7 +11,7 @@ const build='build/art40/site/';
 const testGallery=async(page,url)=>{
   await page.goto(url);
   assert.equal(await page.locator('main article').count(),109);
-  for(const [group,count] of [['weapons',2],['crowns',10]]){
+  for(const [group,count] of [['weapons',2],['crowns',11]]){
     await page.locator('#'+group).click();
     assert.equal(await page.locator('main article:visible img').count(),2*count);
   }
@@ -49,10 +49,10 @@ const testGallery=async(page,url)=>{
   await page.locator('main article button').first().click();
   await page.keyboard.press('ArrowLeft');
   assert.equal(await art.getAttribute('src'),'before/'+rows.at(-1).id+'.webp');
-  assert.match(await page.locator('dialog strong').innerText(),/先前修订版/);
+  assert.match(await page.locator('dialog strong').innerText(),/旧版原图/);
   await page.locator('#toggle').click();
   assert.equal(await art.getAttribute('src'),'now/ganlu.webp');
-  assert.match(await page.locator('dialog strong').innerText(),/恢复原版/);
+  assert.match(await page.locator('dialog strong').innerText(),/十二旒修订/);
   assert.equal(await page.locator('#large').getAttribute('href'),'4k/ganlu.webp');
   await art.evaluate(el=>el.decode());
   await page.keyboard.press('ArrowRight');
@@ -105,7 +105,7 @@ async function run(){
     const events=[
       ['arc_zhoumu','record-004',[680,160,1424,438]],
       ['arc_wei','record-062',[768,144,987,316]],
-      ['arc_ganlu','ganlu',[550,120,1590,645]],
+      ['arc_ganlu','ganlu',[550,120,1618,645]],
       ['arc_han','record-154',[850,115,1019,255]],
       ['arc_wu','record-163',[940,95,1108,228]],
       ['arc_jin','record-188',[1220,150,1422,315]],

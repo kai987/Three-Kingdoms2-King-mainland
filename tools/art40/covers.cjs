@@ -8,6 +8,7 @@ const sharp = require('sharp');
 const rows = require('./scope.json');
 const {assemble,boards,verifySheets} = require('./regalia.cjs');
 const {assembleSpear,assembleSnake} = require('./changban.cjs');
+const ganlu = require('./ganlu.cjs');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const root = 'game/assets/loading/';
 const proof = 'docs/verification/art40/';
@@ -40,11 +41,11 @@ function verifyScope() {
   assert.deepEqual(new Set(rows.filter(r=>r.attireOnly).map(r=>r.id)),new Set(attire));
   assert.equal(rows.filter(r=>r.revision).length,25);
   assert.deepEqual(rows.filter(r=>r.hero).map(r=>r.id),['baima','changban']);
-  const originals=rows.filter(r=>r.restoreOriginal).map(r=>r.id);
-  assert.deepEqual(originals,['ganlu']);
+  const moving=rows.filter(r=>r.movingRegalia).map(r=>r.id);
+  assert.deepEqual(moving,['ganlu']);
   const keys = new Set(rows.map(r=>r.id));
   assert.equal(rows.length,keys.size);
-  assert.deepEqual(keys,new Set([...batch,...extra,...additional,...requested,...attire,...Object.keys(boards),...originals]));
+  assert.deepEqual(keys,new Set([...batch,...extra,...additional,...requested,...attire,...Object.keys(boards),...moving]));
   assert.deepEqual(new Set(rows.filter(r=>r.special).map(r=>r.id)),new Set(requested));
   for(const r of rows) {
     const file = (['red-fleet','river-dusk','spring-town'].includes(r.id)?'':'history/')+r.id+'.webp';
@@ -71,7 +72,7 @@ async function pack() {
     const png = path.join(source,key+'.png');
     const {name,paths,prompt} = JSON.parse(fs.readFileSync(path.join(source,key+'.json'),'utf8'));
     assert.equal(name,key);
-    assert(prompt && (key==='ornament' || paths[0]===root+'history/record-183.webp'),key);
+    assert(prompt && (key==='ornament' || key==='ganlu' || paths[0]===root+'history/record-183.webp'),key);
     prompts.push({key,inputs:paths,sha256:fileHash(png),prompt});
     return png;
   }
@@ -85,11 +86,11 @@ async function pack() {
   for(const [i,r] of rows.entries()) {
     const images=variants(r);
     const before=baseline.get((r.fallback||r.target).slice(root.length));
-    let info,input;
-    if(r.restoreOriginal) {
-      // Keep the original WebPs byte for byte. Do not transcode on --install.
-      assert(!boards[r.id] && !r.fallback && !r.revision && !r.regaliaOnly);
-      info=[r.id,1672,941,before[0]];
+    let info,input,pair;
+    if(sourceCheck && r.movingRegalia){
+      const plate=load(r.id);
+      pair=await ganlu.render(plate,before);
+      info=[r.id,1672,941,digest(pair.overlay)];
     } else if (sourceCheck) {
       if(!r.attireOnly && !r.regaliaOnly)input=load(r.id);
       if(r.revision)input=load('fix-'+r.id);
@@ -117,9 +118,9 @@ async function pack() {
     const reuse = installing && prior?.[3]===info[3] &&
       images.every(([file],index)=>fs.existsSync(file) && fileHash(file)===prior[index===1?5:4]);
     for (const [file,w,h] of images) {
-      if (sourceCheck && !r.restoreOriginal && !reuse) {
+      if (sourceCheck && (pair || !reuse)) {
         const temp=file+'.art40';
-        const encoded=await sharp(input).resize(w,h,{fit:'cover',position:'centre'})
+        const encoded=pair ? (w===3840 ? pair.uhd : pair.standard) : await sharp(input).resize(w,h,{fit:'cover',position:'centre'})
           .webp({quality:94,effort:3,smartSubsample:true}).toBuffer();
         if(installing){
           fs.writeFileSync(temp,encoded);
@@ -133,8 +134,7 @@ async function pack() {
       if(info.length<7) info.push(hash);
       else assert.equal(info[4],hash,file);
     }
-    if(r.restoreOriginal)assert.deepEqual(info.slice(4,6),before,r.id);
-    else assert(info[4]!==before[0] && info[5]!==before[1],r.id);
+    assert(info[4]!==before[0] && info[5]!==before[1],r.id);
     if(r.fallback)assert.equal(info[4],info[6]);else info.push('-');
     stamps.push(info.join('\t'));
   }
@@ -145,6 +145,6 @@ async function pack() {
     assert.deepEqual(stamps,old);
     if(prompts.length) assert.deepEqual(prompts,JSON.parse(fs.readFileSync(proof+'prompts.json','utf8')));
   }
-  console.log('Covers checked:',rows.length,'variants:',rows.flatMap(variants).length,'unchanged pairs:',baseline.size-rows.filter(r=>!r.restoreOriginal).length);
+  console.log('Covers checked:',rows.length,'variants:',rows.flatMap(variants).length,'unchanged pairs:',baseline.size-rows.length);
 }
 pack().catch(err=>{console.error(err);process.exitCode=1});
