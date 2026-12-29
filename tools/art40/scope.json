@@ -909,6 +909,15 @@
     "regaliaOnly": true
   },
   {
+    "id": "record-007",
+    "title": "189年・董卓廢少帝",
+    "cn": "189年・董卓废少帝",
+    "target": "game/assets/loading/history/record-007.webp",
+    "large": "game/assets/loading/history/4k/record-007.webp",
+    "special": false,
+    "bowedRegalia": true
+  },
+  {
     "id": "ganlu",
     "title": "260年・甘露之變",
     "cn": "260年・甘露之变",

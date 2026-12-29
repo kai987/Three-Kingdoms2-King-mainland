@@ -5,6 +5,9 @@ const changes=require('../../docs/verification/art39/installed.json')
 const plan=require('../../docs/verification/art39/plan.json')
 const sheets=require('../../docs/verification/art39/sheets.json')
 const selected=new Set(require('../../docs/verification/art39/selection.json'))
+const repairs=require('../../docs/verification/art44/portraits.json')
+const corrected=new Set([1170,1173,1177,1178,1200])
+assert.equal(Object.keys(repairs).length,corrected.size)
 const report=require('../../docs/verification/art39/report.json')
 assert.equal(report.pairs.length,42)
 assert.equal(report.checked,60705)
@@ -44,16 +47,33 @@ for(const [id,old] of Object.entries(base)){
  const digest=crypto.createHash('sha256').update(bytes).digest('hex')
  assert(!seen.has(digest),p)
  seen.add(digest)
+ // This pass repaints only the headdress. Check both links without
+ // changing historical pose, framing or the art39 selection counts.
+ const repair=repairs[p]
+ assert.equal(!!repair,corrected.has(+id),p)
+ if(repair){
+  assert.equal(repair.id,+id)
+  assert.equal(repair.old,r?.sha??old.sha,p)
+  assert.equal(repair.sha,digest,p)
+  assert.notEqual(repair.sha,repair.old)
+  assert.equal(repair.side,r?.side??old.out,p)
+  assert.equal(bytes.readUInt16LE(26)&16383,repair.side)
+  assert.equal(bytes.readUInt16LE(28)&16383,repair.side)
+  assert.equal(repair.front.length,12)
+  assert.equal(repair.rear.length,12)
+  for(const k of [0,1])assert.equal(repair.center[k]*2,repair.frontMid[k]+repair.rearMid[k])
+  assert(repair.topOfHat/repair.side>=.05&&repair.topOfHat/repair.side<=.10)
+ }
  if(!change&&old.advice==='暂留'){
   assert.equal(r,undefined)
-  assert.equal(old.sha,digest)
+  assert.equal(repair?.old??digest,old.sha)
   continue
  }
  assert(r,p)
  assert.equal(String(r.id),id)
  assert.equal(r.old,old.sha)
  assert.notEqual(r.old,r.sha)
- assert.equal(r.sha,digest)
+ assert.equal(r.sha,repair?.old??digest)
  assert.equal(r.key,old.key)
  assert(r.side>=274&&r.side===(bytes.readUInt16LE(26)&16383)&&r.side===(bytes.readUInt16LE(28)&16383),p)
  assert(Math.abs(r.yaw)<=25&&r.pitch>-10&&r.pitch<=16&&(Math.abs(r.yaw)>=10||r.pitch<=0),p)
@@ -63,14 +83,19 @@ assert.equal(seen.size,1316)
 assert.equal(Object.keys(installed).length,1289)
 function current(row){
  const r=installed[row.path]
+ if(repairs[row.path]&&!r)return {...row,sha:hash(row.path,row.sha)}
  if(!r)return row
  assert.equal(r.old,row.sha,row.path)
- return {...row,sha:r.sha,side:r.side,frame:[500,500,1000,row.frame[3]]}
+ return {...row,sha:repairs[row.path]?.sha??r.sha,side:r.side,frame:[500,500,1000,row.frame[3]]}
 }
 function hash(p,previous){
  const r=installed[p]
- if(!r)return previous
+ if(!r){
+  if(!repairs[p])return previous
+  assert.equal(previous,repairs[p].old,p)
+  return repairs[p].sha
+ }
  assert.equal(previous,r.old,p)
- return r.sha
+ return repairs[p]?.sha??r.sha
 }
 module.exports={installed,current,hash}

@@ -4,25 +4,26 @@
 'use strict';
 const sharp = require('sharp');
 const path = require('node:path');
+const {mount} = require('./mounts.cjs');
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
 const revision = 'e7edbcbd575963f892439928db1039410f2ed74b';
 const studies = {
   // source crop, tile, contact, half length toward forehead, half width, drop, hair occlusion
-  'record-004': {crop:[1193,103,256],tile:0,c:[256,178],a:[-152,24],u:[44,-20],drop:165,hair:'M286 230 Q360 252 366 390 L268 390Z'},
-  'record-062': {crop:[760,113,240],tile:1,c:[231,160],a:[149,45],u:[43,-10],drop:160},
-  'record-068': {crop:[1008,0,416],tile:2,c:[231,119],a:[147,-38],u:[46,16],drop:168,coral:true},
-  'record-106': {crop:[1035,177,184],tile:3,c:[217,218],a:[102,-22],u:[54,14],drop:133},
-  'spring-town': {crop:[1312,68,248],tile:4,c:[330,150],a:[-119,-29],u:[47,-17],drop:153},
-  'record-143': {crop:[1262,0,218],tile:5,c:[252,181],a:[-133,66],u:[38,6],drop:149,hair:'M302 222 Q402 269 426 360 L280 320Z'},
+  'record-004': {crop:[1193,103,256],tile:0,c:[263,162],a:[-152,24],u:[44,-20],drop:165,hair:'M286 230 Q360 252 366 390 L268 390Z'},
+  'record-062': {crop:[760,113,240],tile:1,c:[228,159],a:[149,45],u:[43,-10],drop:160},
+  'record-068': {crop:[1008,0,416],tile:2,c:[228,116],a:[147,-38],u:[46,16],drop:168,coral:true},
+  'record-106': {crop:[1035,177,184],tile:3,c:[210,200],a:[102,-22],u:[54,14],drop:133,hair:'M227 248 Q171 259 161 327 L159 420 L245 444Z'},
+  'spring-town': {crop:[1312,68,248],tile:4,c:[335,139],a:[-119,-29],u:[47,-17],drop:153},
+  'record-143': {crop:[1262,0,218],tile:5,c:[239,175],a:[-133,66],u:[38,6],drop:149,hair:'M302 222 Q402 269 426 360 L280 320Z'},
   ganlu: {crop:[1288,37,328],tile:6,c:[276,207],a:[-94,-79],u:[45,6],drop:132,coral:true},
-  'record-020': {crop:[1244,13,264],tile:7,c:[281,141],a:[-113,-55],u:[51,-16],drop:167,
+  'record-020': {crop:[1244,13,264],tile:7,c:[295,126],a:[-113,-55],u:[51,-16],drop:167,
     hair:'M308 202 Q384 226 401 288 Q420 339 381 426 L260 426Z'},
-  'record-154': {crop:[816,72,246],tile:8,c:[238,160],a:[121,-44],u:[46,15],drop:148,
+  'record-154': {crop:[816,72,246],tile:8,c:[226,137],a:[121,-44],u:[46,15],drop:148,
     hair:'M202 219 Q126 249 137 349 L167 412 L290 402Z'},
-  'record-163': {crop:[912,6,234],tile:9,c:[232,231],a:[134,-46],u:[39,13],drop:141},
-  'record-188': {crop:[1194,80,286],tile:10,c:[249,185],a:[-131,-39],u:[47,-16],drop:166,coral:true,
+  'record-163': {crop:[912,6,234],tile:9,c:[225,218],a:[134,-46],u:[39,13],drop:141},
+  'record-188': {crop:[1194,80,286],tile:10,c:[261,170],a:[-131,-39],u:[47,-16],drop:166,coral:true,
     hair:'M283 233 Q364 247 366 321 L351 430 L252 452Z'}
 };
 // Tile 6 is required to reproduce the archived references, but the game
@@ -80,7 +81,7 @@ async function curtain(dir,b,side) {
   const [[x0,y0],[x1,y1]]=rim(b,side);
   const gap=(x1-x0)/11;
   const w=Math.round(scale*Math.min(b.drop*.046,gap*.82));
-  const h=b.drop*scale;
+  const h=Math.round(b.drop*scale*(side < 0 ? .75 : 1));
   const strip=await sharp(path.join(dir,'ornament.png'))
     .extract({left:b.coral?735:224,top:0,width:66,height:1517}).png().toBuffer();
   const silk=await sharp(strip).extract({left:31,top:0,width:4,height:70}).resize(2,h,{fit:'fill'}).png().toBuffer();
@@ -109,8 +110,9 @@ async function assemble(dir,id){
       .blur(8).resize(w).png().toBuffer();
     layers.push({input:await sharp(art).composite([{input:mask,blend:'dest-in'}]).png().toBuffer()});
   }
+  const seat=await mount(dir,b,size);
   const regalia=await sharp(await curtain(dir,b,-1))
-    .composite([{input:await curtain(dir,b,1)},{input:await panel(dir,b)}]).png().toBuffer();
+    .composite([{input:await panel(dir,b)},{input:seat},{input:await curtain(dir,b,1)}]).png().toBuffer();
   layers.push({input:await sharp(regalia).resize(w).png().toBuffer()});
   return sharp(base).composite(layers.map(l=>({...l,left,top}))).removeAlpha().png().toBuffer();
 }

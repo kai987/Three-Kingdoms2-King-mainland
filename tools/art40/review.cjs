@@ -41,6 +41,12 @@ async function run(){
     sharp(image).extract({left:2940,top:210,width:800,height:552}).png().toBuffer()));
   await sheet('ganlu-detail',detail,800,556,1,98);
   crowns.push(await sharp(moving.large).extract({left:2940,top:90,width:800,height:800}).resize(424).png().toBuffer());
+  const young=require('./shaodi.cjs');
+  const mid=side=>young.centre(side).map((v,k)=>(k?148:674)+v*(k?231/530:248/570));
+  const f=mid('front'),r=mid('rear');
+  metadata.push(['record-007',...f.map((v,k)=>(v+r[k])/2),...f,...r,'jade',12,12].join(','));
+  crowns.push(await sharp(rows.find(row=>row.bowedRegalia).large)
+    .extract({left:1674,top:352,width:386,height:386}).resize(424).png().toBuffer());
   fs.writeFileSync(proof+'crowns.csv',metadata.join('\n')+'\n');
   await sheet('crowns',crowns,426,426,4,97);
   const weapons=[];

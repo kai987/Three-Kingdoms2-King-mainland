@@ -10,14 +10,14 @@ const source=process.env.ART40_INPUT || 'build/art40/input';
 async function build(){
   for(const dir of ['before','draft','now','4k'])fs.mkdirSync(out+dir,{recursive:true});
   const data=[];
-  for(const {id,title,cn,special,revision,attireOnly,hero,target,large,movingRegalia} of rows){
+  for(const {id,title,cn,special,revision,attireOnly,hero,target,large,movingRegalia,bowedRegalia} of rows){
     const key=id+'.webp';
     fs.writeFileSync(out+'before/'+key,execFileSync('git',['show',base+':'+target],{maxBuffer:8<<20}));
     fs.copyFileSync(target,out+'now/'+key);
     fs.copyFileSync(large,out+'4k/'+key);
     const draft=Boolean(hero || (revision && !attireOnly));
     if(draft)await sharp(path.join(source,id+'.png')).webp({quality:94,effort:3,smartSubsample:true}).toFile(out+'draft/'+key);
-    data.push({id,title,cn,special,revision,draft,hero,movingRegalia,crown:movingRegalia||Object.hasOwn(boards,id)});
+    data.push({id,title,cn,special,revision,draft,hero,movingRegalia,crown:movingRegalia||bowedRegalia||Object.hasOwn(boards,id)});
   }
   fs.copyFileSync('game/assets/loading/history/record-183.webp',out+'master.webp');
   for(const file of ['crowns.jpg','weapons.jpg','ganlu-detail.jpg'])fs.copyFileSync('docs/verification/art40/'+file,out+file);

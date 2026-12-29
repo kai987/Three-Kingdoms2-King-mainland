@@ -142,7 +142,7 @@
 
 ## [第 7 組](covers-7.jpg)
 
-![197年・假想・皇帝呂布 等 13 幅](covers-7.jpg)
+![197年・假想・皇帝呂布 等 14 幅](covers-7.jpg)
 
 | 順序 | 封面 | 編號 |
 |---:|---|---|
@@ -158,4 +158,5 @@
 | 106 | [213年・曹操受封魏公](../../../game/assets/loading/history/record-143.webp) | [record-143](../../../game/assets/loading/history/4k/record-143.webp) |
 | 107 | [220年・曹丕受禪，魏代漢](../../../game/assets/loading/history/record-062.webp) | [record-062](../../../game/assets/loading/history/4k/record-062.webp) |
 | 108 | [226年・曹叡繼位](../../../game/assets/loading/history/record-068.webp) | [record-068](../../../game/assets/loading/history/4k/record-068.webp) |
-| 109 | [260年・甘露之變](../../../game/assets/loading/history/ganlu.webp)（舊構圖修訂十二旒） | [ganlu](../../../game/assets/loading/history/4k/ganlu.webp) |
+| 109 | [189年・董卓廢少帝](../../../game/assets/loading/history/record-007.webp) | [record-007](../../../game/assets/loading/history/4k/record-007.webp) |
+| 110 | [260年・甘露之變](../../../game/assets/loading/history/ganlu.webp)（舊構圖修訂十二旒） | [ganlu](../../../game/assets/loading/history/4k/ganlu.webp) |

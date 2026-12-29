@@ -8,6 +8,7 @@ const sharp = require('sharp');
 const rows = require('./scope.json');
 const {assemble,boards,verifySheets} = require('./regalia.cjs');
 const {assembleSpear,assembleSnake} = require('./changban.cjs');
+const shaodi = require('./shaodi.cjs');
 const ganlu = require('./ganlu.cjs');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const root = 'game/assets/loading/';
@@ -43,9 +44,11 @@ function verifyScope() {
   assert.deepEqual(rows.filter(r=>r.hero).map(r=>r.id),['baima','changban']);
   const moving=rows.filter(r=>r.movingRegalia).map(r=>r.id);
   assert.deepEqual(moving,['ganlu']);
+  const bowed=rows.filter(r=>r.bowedRegalia).map(r=>r.id);
+  assert.deepEqual(bowed,['record-007']);
   const keys = new Set(rows.map(r=>r.id));
   assert.equal(rows.length,keys.size);
-  assert.deepEqual(keys,new Set([...batch,...extra,...additional,...requested,...attire,...Object.keys(boards),...moving]));
+  assert.deepEqual(keys,new Set([...batch,...extra,...additional,...requested,...attire,...Object.keys(boards),...bowed,...moving]));
   assert.deepEqual(new Set(rows.filter(r=>r.special).map(r=>r.id)),new Set(requested));
   for(const r of rows) {
     const file = (['red-fleet','river-dusk','spring-town'].includes(r.id)?'':'history/')+r.id+'.webp';
@@ -72,12 +75,13 @@ async function pack() {
     const png = path.join(source,key+'.png');
     const {name,paths,prompt} = JSON.parse(fs.readFileSync(path.join(source,key+'.json'),'utf8'));
     assert.equal(name,key);
-    assert(prompt && (key==='ornament' || key==='ganlu' || paths[0]===root+'history/record-183.webp'),key);
+    assert(prompt && (key==='ornament' || key==='mounts' || key==='record-007' || key==='ganlu' || paths[0]===root+'history/record-183.webp'),key);
     prompts.push({key,inputs:paths,sha256:fileHash(png),prompt});
     return png;
   }
   if(sourceCheck){
     load('ornament');
+    load('mounts');
     for(const key of ['support-0','support-1','support-emperor'])load(key);
     await verifySheets(source);
   }
@@ -87,9 +91,9 @@ async function pack() {
     const images=variants(r);
     const before=baseline.get((r.fallback||r.target).slice(root.length));
     let info,input,pair;
-    if(sourceCheck && r.movingRegalia){
+    if(sourceCheck && (r.movingRegalia || r.bowedRegalia)){
       const plate=load(r.id);
-      pair=await ganlu.render(plate,before);
+      pair=await (r.bowedRegalia?shaodi:ganlu).render(plate,before);
       info=[r.id,1672,941,digest(pair.overlay)];
     } else if (sourceCheck) {
       if(!r.attireOnly && !r.regaliaOnly)input=load(r.id);

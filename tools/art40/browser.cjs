@@ -7,11 +7,22 @@ const fs=require('node:fs');
 const rows=require('./scope.json');
 const {sceneAsset,sceneForEvent}=require('../../game/events.js');
 const out='docs/verification/art40/';
+const {boards,rim}=require('./regalia.cjs');
+// Always include all four moving corners, even when the new mount raises a board.
+function checkBoard(id,[left,top,right,bottom]){
+  const b=boards[id];
+  if(!b)return;
+  const [x,y,w]=b.crop;
+  for(const s of [-1,1])for(const [u,v] of rim(b,s)){
+    const px=x+u*w/512,py=y+v*w/512;
+    assert(px>=left+2&&px<=right-2&&py>=top+2&&py<=bottom-2,id+' board cropped');
+  }
+}
 const build='build/art40/site/';
 const testGallery=async(page,url)=>{
   await page.goto(url);
-  assert.equal(await page.locator('main article').count(),109);
-  for(const [group,count] of [['weapons',2],['crowns',11]]){
+  assert.equal(await page.locator('main article').count(),110);
+  for(const [group,count] of [['weapons',2],['crowns',12]]){
     await page.locator('#'+group).click();
     assert.equal(await page.locator('main article:visible img').count(),2*count);
   }
@@ -152,6 +163,7 @@ async function run(){
           return [left,top,left+w,top+unobscured].map(Math.round);
         });
         const [l,t,r,b]=frame;
+        checkBoard(id,frame);
         report.push([scene,width,height,...frame].join(','));
         assert(l<=box[0] && t<=box[1] && r>=box[2] && b>=box[3],scene+' '+width+' '+frame);
         if(width===390||width===1440)await page.locator('.event-panorama').screenshot({path:out+suffix.replace(/^arc_/,'')+'-'+width+'.jpg',quality:93});
@@ -177,7 +189,7 @@ async function run(){
     fs.writeFileSync(out+'frames.csv','scene,width,height,left,top,right,visible_bottom\n'+report.join('\n')+'\n');
     const slides=[];
     for(const [id,box] of [
-      ['record-134',[376,114,1635,570]],['record-068',[1032,38,1390,313]],
+      ['record-007',[769,179,859,268]],['record-134',[376,114,1635,570]],['record-068',[1032,38,1390,313]],
       ['record-106',[1056,227,1172,336]],['record-143',[1290,40,1444,211]],
       ['spring-town',[1385,111,1555,267]],
       ['baima',[580,8,1630,616]],['changban',[364,26,1648,615]],
@@ -205,6 +217,7 @@ async function run(){
             return [left,top,left+cropW,top+cropH].map(Math.round);
           });
           assert(l<=box[0] && t<=box[1] && r>=box[2] && b>=box[3],src+' '+[width,l,t,r,b]);
+          checkBoard(id,[l,t,r,b]);
           slides.push([src,width,height,l,t,r,b].join(','));
         }
       }
