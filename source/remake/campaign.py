@@ -190,7 +190,7 @@ def _before_map_221(data):
 
 
 class Catalog:
-    def __init__(self, path: Path, *, playable=False, previous_han=False, previous_authorities=False):
+    def __init__(self, path: Path, *, playable=False, previous_han=False, previous_authorities=False, previous_seats=False):
         self.path = Path(path)
         raw = self.path.read_bytes()
         self.sha256 = hashlib.sha256(raw).hexdigest()
@@ -217,6 +217,10 @@ class Catalog:
                     from . import han_administration
                     self.pre_authorities_sha256 = self.sha256
                     self.sha256 = han_administration.opening(self.data, self.sha256)
+            if not (previous_seats or previous_han or previous_authorities):
+                from . import diannong
+                self.pre_seats_sha256 = self.sha256
+                self.sha256 = diannong.opening(self.data, self.sha256)
         runan_campaign.configure_catalog(self.data)
         from . import canals
         canals.configure(self.data)
@@ -1237,6 +1241,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         """Monthly income, healing and dated events run only at month rollover."""
         r = self.catalog.data['rules']
         self._open_dated_cities(state)
+        if (self.catalog.data.get('diannong_seats') and (state.year, state.month) == (196, 10)
+                and state.cities['yingchuan'].owner == 'wei'):
+            self._note(state, '潁川設襄城典農中郎將，治襄城縣，統理屯田。')
         domestic.synchronize(self,state)
         if state.year > state.calendar_cursor:
             events = advance_year(self.all_person_definitions(state), state.officers,

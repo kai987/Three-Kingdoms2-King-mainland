@@ -589,10 +589,13 @@
    if(records&&chart?.districts){
     const ids=sites.map(([id])=>id);
     const edition=atlas?.dates[epoch];
-    const registered=edition&&ids.every(id=>Object.hasOwn(edition,id));
+    const farmSites=globalThis.GameSurveyView?.farms?.sites??{};
+    const extras=ids.filter(id=>Object.hasOwn(farmSites,id));
+    const original=extras.length?ids.filter(id=>!Object.hasOwn(farmSites,id)):ids;
+    const registered=edition&&original.every(id=>Object.hasOwn(edition,id));
     const coreIds=keys=>keys.filter(id=>!chart.districts[id]&&!rim?.runs[id]);
-    const custom=registered?null:coreIds(ids);
-    const key=registered?epoch:JSON.stringify([epoch,custom]);
+    const custom=registered?null:coreIds(original);
+    const key=registered&&!extras.length?epoch:JSON.stringify([epoch,custom,extras]);
     const entry=cached(key,()=>{
      // A founding can change the roster mid-campaign (e.g. Ruyin in
      // 222). Reuse the first matching survey for the districts alone.
@@ -610,7 +613,8 @@
       }
      }
      const legacyLookup=()=>lookup??=worldLookup(grid,projection);
-     return campaignAtlas(grid,legacyLookup,projection,records,core,chart,rim,atlas,date);
+     return campaignAtlas(grid,legacyLookup,projection,extras.length?{...records,...farmSites}:records,
+      core.concat(extras),chart,rim,atlas,date);
     });
     return campaignView(entry,ids,projection,extent);
    }

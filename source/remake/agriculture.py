@@ -173,6 +173,8 @@ def validate(game, state):
 def natural(catalog, key):
     data = catalog.data
     edition = data['start_year']*100 + data['start_month']
+    if key in ('piling', 'xiangcheng'):
+        key = data['city_foundings'][key]['parent']
     return EDITIONS.get(edition, {}).get(key, BASE.get(key, 1000))
 
 
@@ -427,6 +429,12 @@ EXAMPLES = {
 def example(game, state, city):
     if mode(state) < HISTORY or game.catalog.data['main_scenario']['group'] == 'if':
         return None
+    if game.catalog.data.get('diannong_seats'):
+        date = state.year, state.month
+        if city.id == 'yingchuan' and city.owner == 'wei' and POLICIES['yingchuan'][0] <= date < REFORM:
+            return 'xiangcheng_office'
+        if city.id == 'piling' and city.owner == 'wu' and date < (281, 1):
+            return 'piling_office'
     # The opening determines the station. A Liuzhong start does not move on its own.
     if city.id == 'xiyu' and game.catalog.data.get('xiyu_station') == 'haitou' and city.owner == 'wei':
         return 'loulan'

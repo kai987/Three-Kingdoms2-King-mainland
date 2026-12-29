@@ -1,0 +1,897 @@
+{
+  "baseline": "cab12afb01840319d17a83439abe0fa2eb29ca3a",
+  "inputs": {
+    "tools/diannong/derive.py": "2d22a333a859c4d156eeba6f25e29e1940026c17af62ad564cf81114dcbef913",
+    "tools/diannong/verify.py": "6ea60f6fb2fa4f19fa442081dd473f8d998dd2ab142886af20d785674d6d5f32",
+    "tools/diannong/smoke.mjs": "0212476b78c0460835107ad9d1ca7a21634e698de2ccc96ba6a45a3d5953c73d",
+    "source/remake/diannong.py": "532c341920a72eb4a07f460a969287dbd32ea53c609c3aee0b8c37cd9cc5368e",
+    "source/remake/diannong_data.py": "b24f05db843bcc3f66bf49fff65a1ca325f90b9c6e8275a174e510b88a4f297f",
+    "tests/test_remake_diannong.py": "ec29295990dfb9f8ccba724346cad98212de1fc74d2bbbe84b298d92f1e744a9",
+    "tests/test_remake_map_diannong.cjs": "1e3563d0b1d781b3473b6ef544f0b444c00b6a40ad6f72f48966dc42ffebfd67",
+    "docs/verification/diannong/survey.json": "1f7171ae618a61f466e03c91c0e95403b9c7875cf1395ee58abd1927b6b75609"
+  },
+  "seed": 2026,
+  "samples": {
+    "campaigns/184-02.json": {
+      "sha256": "a55bbb60ab0c634baf8979ca4bfe817b2fa6e752bccb8902ed9e59394ad04fd3",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 161769,
+          "grain": 575365,
+          "reserves": 154359,
+          "soldiers": 495677,
+          "population": 4504400
+        },
+        "previous": "ac1c93ba13c64a6cbc49772c7bebd76e7eef9f1e24bc8e3eecc12bbed952d95f",
+        "current": "50469889b303176f1f5ad48aa634c0153dc8d619a6867ea7d735cbe76b6e4bb8",
+        "cities": 130
+      },
+      "world": {
+        "totals": {
+          "gold": 220249,
+          "grain": 825965,
+          "reserves": 197354,
+          "soldiers": 631293,
+          "population": 5383100
+        },
+        "previous": "ed8f7583f5525f2c57845cd252951498107da51d2d3b10480dae1c16fa64ef8c",
+        "current": "c2a3167069d8eb824a0ac05a0c48c67e9748efb487ca525f08645a95e684ede7",
+        "cities": 207
+      }
+    },
+    "campaigns/188-06.json": {
+      "sha256": "191695d614afd8e4cf5db7800c654234dfa2b93df75dc218e8edc7035a53eb33",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 162094,
+          "grain": 577380,
+          "reserves": 160460,
+          "soldiers": 347744,
+          "population": 4362600
+        },
+        "previous": "f1b5c164202665a52580bef4390318728e2383fb0527cf124b3d4666e84bf8a3",
+        "current": "b526b54aee91997b421171fb33ef1352c9eac0c0e626a612a681b19e82e87974",
+        "cities": 131
+      },
+      "world": {
+        "totals": {
+          "gold": 220574,
+          "grain": 827980,
+          "reserves": 203860,
+          "soldiers": 482544,
+          "population": 5241800
+        },
+        "previous": "231e703df299e749a4ae3bee1acb5525e140524b57336e42feac74293bc80966",
+        "current": "829fd0c7138fce1e40361755170bf38e57b056ea438a0b0a38dad90be7be5298",
+        "cities": 208
+      }
+    },
+    "campaigns/190-01.json": {
+      "sha256": "37e6976d93297b7b74dfcfc13456cb231a1b6dcce9b8d6b2f7f54a0676dc6e2a",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 157195,
+          "grain": 549319,
+          "reserves": 117605,
+          "soldiers": 550298,
+          "population": 4370500
+        },
+        "previous": "8077229ef3abd458b9db5fec26ca908c2080b6abb685cc16b8590590c35e2ac4",
+        "current": "5221847aaf82d1bb62bcc6406b6837dd2a504b10f95e25eba13ab5bba008f835",
+        "cities": 131
+      },
+      "world": {
+        "totals": {
+          "gold": 215675,
+          "grain": 799919,
+          "reserves": 160699,
+          "soldiers": 685098,
+          "population": 5248100
+        },
+        "previous": "b33164ce1b40edcdd9bdb316dac9215a7b60b67d176d6b6138cf81f32b9bc669",
+        "current": "109b158ea1f63b1f47aa8c206656abc9708c0149ecf03a120a3bc11c11403785",
+        "cities": 208
+      }
+    },
+    "campaigns/191-10.json": {
+      "sha256": "1831b5a866c37e2d891a23011828230dc0c5ae4f03d9b3d45e07146f845bb364",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 175865,
+          "grain": 575494,
+          "reserves": 121052,
+          "soldiers": 525003,
+          "population": 4297400
+        },
+        "previous": "c5c3484fda6697ba9a83b1f257f2f5eb877d64293490c11c81bdbb5af3cb4c38",
+        "current": "2f3edc42e9fa448e7b5b7cd225fa7c2d3cf8701b53ec18eb3ff946af62362fed",
+        "cities": 131
+      },
+      "world": {
+        "totals": {
+          "gold": 234345,
+          "grain": 826094,
+          "reserves": 164146,
+          "soldiers": 659803,
+          "population": 5175500
+        },
+        "previous": "0eadf3d79c8894c8eb1a47f3d9776d2ae3fee651686d4ee433546c45338a44ea",
+        "current": "3f56f76c179162418dc09fe939b4091944e6ab2110635d7bf77753c3c931020f",
+        "cities": 208
+      }
+    },
+    "campaigns/194-06.json": {
+      "sha256": "d1a459faa83974fcd7542c6937305bda742d4162e65796af7e7364a9367d8df5",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 157455,
+          "grain": 539999,
+          "reserves": 110176,
+          "soldiers": 503772,
+          "population": 4110300
+        },
+        "previous": "42c50b47fe25a4a34c1b6c6f9309bb46a07149c6b8a589ecdc0d886d1f83078f",
+        "current": "de9bf51046427ef5e7336f6a57289a9ea0d1b06141b2024880f3491747b23f4b",
+        "cities": 133
+      },
+      "world": {
+        "totals": {
+          "gold": 215935,
+          "grain": 790599,
+          "reserves": 153576,
+          "soldiers": 638572,
+          "population": 4989900
+        },
+        "previous": "20e2158095c3ecaf0b1094165a7115b319b547cba955d0ce384ca03c9b58c808",
+        "current": "faf5b8c59e11d74af90fb9aa17a7cb7f78f4a05956fdea2c113e12f7f1e53c49",
+        "cities": 210
+      }
+    },
+    "campaigns/196-06.json": {
+      "sha256": "4564885c535c6439516021b8174b2517efd86cc09ebc4c10b4141d3a28adcfe5",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 152405,
+          "grain": 531872,
+          "reserves": 112278,
+          "soldiers": 527352,
+          "population": 4044600
+        },
+        "previous": "55497058629140e572610ea866e0a49221d11081c87eccf5cec3e1a20c3ff9c2",
+        "current": "9278b43daf1f02ca308da02d65c32d8f42616d70ce44dff798644c6eabdf8a9a",
+        "cities": 136
+      },
+      "world": {
+        "totals": {
+          "gold": 210885,
+          "grain": 782472,
+          "reserves": 155678,
+          "soldiers": 662152,
+          "population": 4924600
+        },
+        "previous": "807ef3932c3b23fc30728a1e40f8e6974c5e2c12e3e3f53732d0c9758ce0c88f",
+        "current": "5a568e652b8450e3445b392dfd5c32d25276cb3cf2b62e9c8f1a841f505c9e2b",
+        "cities": 213
+      }
+    },
+    "campaigns/197-07.json": {
+      "sha256": "a7686e7a11ec72702596020a5914a918a1bea2352cc00f8195a60330d43245c3",
+      "historical": false,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 153985,
+          "grain": 538887,
+          "reserves": 111055,
+          "soldiers": 574407,
+          "population": 4083600
+        },
+        "previous": "55522e0b36eeb4470e43fda582f590f83efd9b68885fda81df60c48747e6dc4a",
+        "current": "55522e0b36eeb4470e43fda582f590f83efd9b68885fda81df60c48747e6dc4a",
+        "cities": 137
+      },
+      "world": {
+        "totals": {
+          "gold": 212465,
+          "grain": 789487,
+          "reserves": 154455,
+          "soldiers": 706807,
+          "population": 4963300
+        },
+        "previous": "b0dcde784d8ba8de3e20b422b44c455e06074c704b2895178b0095f9464870e2",
+        "current": "b0dcde784d8ba8de3e20b422b44c455e06074c704b2895178b0095f9464870e2",
+        "cities": 214
+      }
+    },
+    "campaigns/198-03.json": {
+      "sha256": "e13ee2140c73882ab90e8720ba87bf803bbddb0f87ab56e56fe8c435a9b43895",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 154680,
+          "grain": 540997,
+          "reserves": 112491,
+          "soldiers": 572166,
+          "population": 4095600
+        },
+        "previous": "6032d6740313c46fcb60f564191858e40b4387682cba61b889df846b9fbd12b9",
+        "current": "aae4cf0c718fa178f4bf8357f94b865f5c29fcff0309a5a4facb1bf141d550e3",
+        "cities": 136
+      },
+      "world": {
+        "totals": {
+          "gold": 213160,
+          "grain": 791597,
+          "reserves": 155891,
+          "soldiers": 706966,
+          "population": 4972500
+        },
+        "previous": "ca8a52bb64c4afd94d2a011e939e6ae5070d40dd02014b9ea23e14c9b7290853",
+        "current": "0a706994dc8d83a5c17624a115818fbc2846e7ff4ddcb533da3fb23d6fc71525",
+        "cities": 213
+      }
+    },
+    "campaigns/200-01.json": {
+      "sha256": "c2fb1d63db55abe6aa349cde6ef0531609f304504d263511166595395d0ed744",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 167280,
+          "grain": 598157,
+          "reserves": 121862,
+          "soldiers": 511981,
+          "population": 4165500
+        },
+        "previous": "5105e1dcc5e60284607d084b9a45fdd4200c86d847adfde79e1995b3fcb66e6d",
+        "current": "aba4a7d03a8cc08ba46509256b9e5e15c29c1db72f57665d0379026f620d5327",
+        "cities": 138
+      },
+      "world": {
+        "totals": {
+          "gold": 225760,
+          "grain": 848757,
+          "reserves": 165262,
+          "soldiers": 646781,
+          "population": 5044100
+        },
+        "previous": "55352774470ee034c89b45307f528763a6b98dea8a8ca579a9726cbeb1094539",
+        "current": "115c80b50cad18e36ba5b0cb50f90cc0a11ee54b8f7179876f548fd104753a09",
+        "cities": 215
+      }
+    },
+    "campaigns/201-05.json": {
+      "sha256": "0808b3d0efdf680913df77dea0e02bd6d3eec5a46b1c9f21fa2ccaabe200bce4",
+      "historical": false,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 167570,
+          "grain": 599007,
+          "reserves": 123642,
+          "soldiers": 522981,
+          "population": 4229100
+        },
+        "previous": "ba2b9cc59fb877fee3018e1fecb8b16e532eb80be13e6d722331a49db9784762",
+        "current": "ba2b9cc59fb877fee3018e1fecb8b16e532eb80be13e6d722331a49db9784762",
+        "cities": 139
+      },
+      "world": {
+        "totals": {
+          "gold": 226050,
+          "grain": 849607,
+          "reserves": 167042,
+          "soldiers": 655381,
+          "population": 5108300
+        },
+        "previous": "b1f9fd1e4d293c33837b42bee28400cf59821b801f35fbe548f0e2414df68532",
+        "current": "b1f9fd1e4d293c33837b42bee28400cf59821b801f35fbe548f0e2414df68532",
+        "cities": 216
+      }
+    },
+    "campaigns/202-06.json": {
+      "sha256": "87bb0868fa6556171634c7ddcc96584813875ab5999fc8efbf9fc0548af6b2fc",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 167800,
+          "grain": 599847,
+          "reserves": 120134,
+          "soldiers": 528585,
+          "population": 4275100
+        },
+        "previous": "5de08abcfb7c8b040427b03df49bcd2f3538a71a32e42b8c7237c8b1a930768e",
+        "current": "3c2d112ca578d45a5cb2a3d09c1a04a843722b00efa97c0f79e8d529d5ad1c09",
+        "cities": 138
+      },
+      "world": {
+        "totals": {
+          "gold": 226280,
+          "grain": 850447,
+          "reserves": 163534,
+          "soldiers": 663385,
+          "population": 5155400
+        },
+        "previous": "06a54bf79a1d88443e7f0774ed3e5ddef925ec409b3e43f4f2bbbc040d8cce38",
+        "current": "1fa396b3db1eaa44d237752e346d1f11cf74ca175fe254a02d6dda8cdbc67d47",
+        "cities": 215
+      }
+    },
+    "campaigns/207-09.json": {
+      "sha256": "a62b963d3085b25d0836b96747b1e36e83bc1b5be09bd0b0645e65cec6cc7334",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 174075,
+          "grain": 625970,
+          "reserves": 130843,
+          "soldiers": 467037,
+          "population": 4547500
+        },
+        "previous": "c170f0bae74914fdb85a90fa98d1457f59f64950d65ca5e6a174064d227414b9",
+        "current": "408ad2107ca4fdb3352332aaea9ce06745e933d8fa69e47dca757379177c2b1a",
+        "cities": 139
+      },
+      "world": {
+        "totals": {
+          "gold": 232555,
+          "grain": 876570,
+          "reserves": 174243,
+          "soldiers": 601837,
+          "population": 5425500
+        },
+        "previous": "15b9ff9efa80c2b413935141a80365c83971463e5cc82b063f9a2b4701cad51c",
+        "current": "dcb74d25d9e217b4fd253bcdcbad9a8c98972cf2a90104a9d1a3c12f5ce52b3c",
+        "cities": 216
+      }
+    },
+    "campaigns/208-10.json": {
+      "sha256": "bc40941af0886a50cd0ac90e5064eb68bc4bf35bc5fa489b365c6cf6dd139b06",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 168654,
+          "grain": 597718,
+          "reserves": 130205,
+          "soldiers": 518037,
+          "population": 4610900
+        },
+        "previous": "59d885800c7efa2ad99b31e90c0ff3f386581e504eb8bd1a00efa9fd70e9d985",
+        "current": "c322a5e8ab959a0a702614312143caaeb8c6567fbc3427b771955e9cf7fe0850",
+        "cities": 142
+      },
+      "world": {
+        "totals": {
+          "gold": 227134,
+          "grain": 848318,
+          "reserves": 173605,
+          "soldiers": 652837,
+          "population": 5489200
+        },
+        "previous": "ad84f1fa96a479d4c3eda08aa34ab640102aac8dcbecffa1b577b08c18ec5aaf",
+        "current": "d231c2df11d65592f1c3ada66691797f40b5acdb95dc267b350ed0e71814e965",
+        "cities": 219
+      }
+    },
+    "campaigns/209-06.json": {
+      "sha256": "cb488e1a8da5f5f29718d100d155aee3b7460f4e75650e1576393952d35e6911",
+      "historical": false,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 168804,
+          "grain": 598256,
+          "reserves": 138036,
+          "soldiers": 545481,
+          "population": 4634200
+        },
+        "previous": "c06da32cc9914dbca920d8a240b9f3c69bc5ed43ddce087056535de620ffa0cf",
+        "current": "c06da32cc9914dbca920d8a240b9f3c69bc5ed43ddce087056535de620ffa0cf",
+        "cities": 142
+      },
+      "world": {
+        "totals": {
+          "gold": 227284,
+          "grain": 848856,
+          "reserves": 181436,
+          "soldiers": 677881,
+          "population": 5514000
+        },
+        "previous": "69dc951dcd404ffae9cb295cd5a1a99e936ffc093ebc0a5f1b308f14f736f652",
+        "current": "69dc951dcd404ffae9cb295cd5a1a99e936ffc093ebc0a5f1b308f14f736f652",
+        "cities": 219
+      }
+    },
+    "campaigns/210-11.json": {
+      "sha256": "c47609cfa8e84c6cc3e4125039c1e52cbe2f23771e25ba06b27adb8b39ac4259",
+      "historical": false,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 169079,
+          "grain": 599243,
+          "reserves": 138856,
+          "soldiers": 519481,
+          "population": 4716100
+        },
+        "previous": "a237d047911c5d25c7a3dea2a01bdb65c39914608df1a1a6c2732ca9e6869924",
+        "current": "a237d047911c5d25c7a3dea2a01bdb65c39914608df1a1a6c2732ca9e6869924",
+        "cities": 142
+      },
+      "world": {
+        "totals": {
+          "gold": 227559,
+          "grain": 849843,
+          "reserves": 182256,
+          "soldiers": 651881,
+          "population": 5594700
+        },
+        "previous": "9f81ce2d25c589cf2a8a71f6de63e15b9809ecf32e20fc99a8380574c07920b3",
+        "current": "9f81ce2d25c589cf2a8a71f6de63e15b9809ecf32e20fc99a8380574c07920b3",
+        "cities": 219
+      }
+    },
+    "campaigns/211-07-tongguan.json": {
+      "sha256": "6d3997783eec4e6c5a26c33d903f105019361167bd25054810db40c639f0548c",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 178612,
+          "grain": 630149,
+          "reserves": 139088,
+          "soldiers": 532692,
+          "population": 4765000
+        },
+        "previous": "a9fd5bd8da56d307a43baa35dce2bec85e140baad457bafecdbf2a59708f9471",
+        "current": "5074938b7830b4a664b2c4ac816d3ea8a4634250f86cad20e54e5fb52d81a846",
+        "cities": 142
+      },
+      "world": {
+        "totals": {
+          "gold": 237092,
+          "grain": 880749,
+          "reserves": 182488,
+          "soldiers": 667492,
+          "population": 5642800
+        },
+        "previous": "fd4353fde19a2a529f8515e6b22594ce8959b915c38751dad7a664f17e28fb2e",
+        "current": "1e64c3a608eeb414ab819bcfbac1f1441f1c40bbd0e77b737c48fd95c2af78c8",
+        "cities": 219
+      }
+    },
+    "campaigns/212-06.json": {
+      "sha256": "628d9fd871d1025a46ba62ff9c2f2d60a3fc0c72b9cd237adacef9f691d5d02b",
+      "historical": false,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 178662,
+          "grain": 630249,
+          "reserves": 133461,
+          "soldiers": 531692,
+          "population": 4791500
+        },
+        "previous": "0311dd1b3b1240c6f32f86627d4eae143b7dac0d760bc5a20391bab7e90e4a5c",
+        "current": "0311dd1b3b1240c6f32f86627d4eae143b7dac0d760bc5a20391bab7e90e4a5c",
+        "cities": 142
+      },
+      "world": {
+        "totals": {
+          "gold": 237142,
+          "grain": 880849,
+          "reserves": 176861,
+          "soldiers": 664092,
+          "population": 5672000
+        },
+        "previous": "691372207ae9dbd206740f747ea54e7a7d80588efa6b859c3d625434774931dd",
+        "current": "691372207ae9dbd206740f747ea54e7a7d80588efa6b859c3d625434774931dd",
+        "cities": 219
+      }
+    },
+    "campaigns/212-12.json": {
+      "sha256": "a0ced32b702538de07031e8c6e3021138770a5e9863959777b83e7c3d17b876c",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 178704,
+          "grain": 630474,
+          "reserves": 139783,
+          "soldiers": 498686,
+          "population": 4803800
+        },
+        "previous": "76204efb710e17564fec4966e3859dfe8f39e4c3a2eadbfcf9b29263223c6ce9",
+        "current": "be7eab84553a0564189c9bcd6fe56613c14b95850c967f85a6b43804dd7aee1e",
+        "cities": 142
+      },
+      "world": {
+        "totals": {
+          "gold": 237184,
+          "grain": 881074,
+          "reserves": 183183,
+          "soldiers": 633486,
+          "population": 5684600
+        },
+        "previous": "beef4dc1f06891774eeaec1167e828721e0308c5e7eb4f3d4e56124231a42750",
+        "current": "ca074d9f0b3a62b74fb04f42d0242a52e806e61340bb4ab7c79db4178d893d28",
+        "cities": 219
+      }
+    },
+    "campaigns/215-08.json": {
+      "sha256": "7319a16cd92a1e7a41cad356faf9e2c8014c29b9fb5e4da17df4d27eab954b84",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 179954,
+          "grain": 636937,
+          "reserves": 160383,
+          "soldiers": 475416,
+          "population": 4930300
+        },
+        "previous": "0a996d307ced64c0993aaf6db96e484c032368b7acddace46c2f57060ca0959a",
+        "current": "4e8c1ebce4c94ccaf66774d3dd3ed5e2ab94bcf3c2d35d4e1571228b8f5a1a2a",
+        "cities": 145
+      },
+      "world": {
+        "totals": {
+          "gold": 238434,
+          "grain": 887537,
+          "reserves": 203783,
+          "soldiers": 610216,
+          "population": 5809600
+        },
+        "previous": "c1f4c430b71e58c330a5b755a839855d7688c1a0376be0968fae8d3ac749673d",
+        "current": "ead4ac676624f1da7333bff40b12fc01fbc4c79b84079efb95ff06d62465eb7c",
+        "cities": 222
+      }
+    },
+    "campaigns/217-07.json": {
+      "sha256": "746932bdb11263a473c9f79c24f2f7335df568131c490bdf0093a52749715f46",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 180382,
+          "grain": 636344,
+          "reserves": 159380,
+          "soldiers": 492416,
+          "population": 4993900
+        },
+        "previous": "1abf11e2b74bde3044ce876a3ad30d8b38248f1820f54cf7129b5538a6d27ca4",
+        "current": "b5d9a9c292975fcb09b2ee3571ce0fdb036176cbecf058a359c7ae2fb128863d",
+        "cities": 145
+      },
+      "world": {
+        "totals": {
+          "gold": 238862,
+          "grain": 886944,
+          "reserves": 202780,
+          "soldiers": 624816,
+          "population": 5872800
+        },
+        "previous": "576a26405219d9167b8f9552ade79aadd9bb6a7af4f45ea30fe13be4a3478922",
+        "current": "f25b50b6506d98cbf29dc46340ed5b27b4669d767f50b977853d7a0697940c0b",
+        "cities": 222
+      }
+    },
+    "campaigns/219-07.json": {
+      "sha256": "cd46745b774dd791144a68bce60f04a58eb9b701b7694142637d279524bea87b",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 174108,
+          "grain": 609052,
+          "reserves": 152389,
+          "soldiers": 502416,
+          "population": 5148600
+        },
+        "previous": "dd163221f1d9ccf676623ed2e555f7c94608972d2243b7ceaf186a50e6cd13f8",
+        "current": "a88bc1e827bb8388ca179a2cb88abbcfe247088a5efc3c4cd1476da8930bfa09",
+        "cities": 146
+      },
+      "world": {
+        "totals": {
+          "gold": 232588,
+          "grain": 859652,
+          "reserves": 195789,
+          "soldiers": 634816,
+          "population": 6026600
+        },
+        "previous": "a2f4bac23d749592d173b85deb6c420ac59bd07c956373f75bd52999f108e1e9",
+        "current": "9d60719dddc94621f309ae742946fc16c0eb288a25d25af5c486236805858f91",
+        "cities": 223
+      }
+    },
+    "campaigns/221-07.json": {
+      "sha256": "b42f6b5280ecbe202f01be37cbe7738420bf33e60fad49244e75aa921bf50d69",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 190495,
+          "grain": 657412,
+          "reserves": 165607,
+          "soldiers": 516416,
+          "population": 5278300
+        },
+        "previous": "901b78589c95ff021ce0fa11322c94c5013bfe04bc1df357fe2cec9dce98fb63",
+        "current": "bfae12641ed2e4fdae244df7a05997c27c1d2577f182808db3e198060ed7ccbd",
+        "cities": 149
+      },
+      "world": {
+        "totals": {
+          "gold": 248975,
+          "grain": 908012,
+          "reserves": 209007,
+          "soldiers": 648816,
+          "population": 6159200
+        },
+        "previous": "2b45c98e22b91aae55a72380845057e92e0fdd86529e18986e19fe8d6b18aba9",
+        "current": "78d4b520397939ef0d5703e3eec502ff4eb211627f1f93df6dfabc53db78b948",
+        "cities": 226
+      }
+    },
+    "campaigns/225-07.json": {
+      "sha256": "a915dd3795be4262cab9ed7366b9c28bd385dbbc343c0ed9c1fce477b8fce6cd",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 193928,
+          "grain": 671667,
+          "reserves": 165099,
+          "soldiers": 537416,
+          "population": 5466500
+        },
+        "previous": "33ab613694c577739522942ba860c28e77188df5f746fcbbc889332871991350",
+        "current": "fad526a1c3cfc042e220554072c2e94db790954de804ac9a89a0ed33986acf5f",
+        "cities": 150
+      },
+      "world": {
+        "totals": {
+          "gold": 252408,
+          "grain": 922267,
+          "reserves": 208499,
+          "soldiers": 669816,
+          "population": 6348100
+        },
+        "previous": "c05ae8d549d6b622712db51d4e5500a86e443f4417ef8ccc8ddf471f82ae64ec",
+        "current": "764c81da1cd0ba27809d0ca5d34c345d8b3a2d98f22d2719d7239a0c7f9c2b57",
+        "cities": 227
+      }
+    },
+    "campaigns/227-02.json": {
+      "sha256": "2650e5e2ff94993e10d9aa41cc271ab0cca187e1a32069404407ed2a5204f84f",
+      "historical": true,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 194540,
+          "grain": 665092,
+          "reserves": 173894,
+          "soldiers": 508416,
+          "population": 5549700
+        },
+        "previous": "8ab10701aa8995b5f492679537ab980501e542e196e15c6d802b20cbd0d23541",
+        "current": "970d3c48a58d94c3d3223c5f8de3525e245b753f5f5b049e9792b076a577341b",
+        "cities": 150
+      },
+      "world": {
+        "totals": {
+          "gold": 253020,
+          "grain": 915692,
+          "reserves": 216973,
+          "soldiers": 640816,
+          "population": 6430700
+        },
+        "previous": "3338853a317266ab40495d23bfced0549cead249766e2ee5e071e0163c0f1681",
+        "current": "ea0ecfa362b7b260b1a17c32e9293d9a09c1c4aac735718f159f7dbd3fc245b6",
+        "cities": 227
+      }
+    },
+    "campaigns/234-02.json": {
+      "sha256": "79730ee541fc06847cc9938766875ab2d069dc9a83bf900bd701c486baef7a3e",
+      "historical": true,
+      "added": [
+        "piling"
+      ],
+      "core": {
+        "totals": {
+          "gold": 196150,
+          "grain": 670080,
+          "reserves": 173767,
+          "soldiers": 544936,
+          "population": 5868000
+        },
+        "previous": "75d49a6f4c45a463c804c239958975322d7708538180d46c228fa6a024cd964c",
+        "current": "fe650f2d1775fde6345527b604f9f97cf8b843ebafe7c045993ef469be47d98b",
+        "cities": 151
+      },
+      "world": {
+        "totals": {
+          "gold": 254630,
+          "grain": 920680,
+          "reserves": 217167,
+          "soldiers": 677336,
+          "population": 6747800
+        },
+        "previous": "fb845ead221227f34547b5513bbdcb4faaa34cb11bc25e2f399976d9e9f32070",
+        "current": "5ce4e8464ac69f1563938c58a8555c39e1c730d48bf38240ce3465b102ef607a",
+        "cities": 228
+      }
+    },
+    "campaigns/235-01.json": {
+      "sha256": "b5a5556f754b42b726a6bb232250b61f3c0e52298df9249797e456666ef1ffef",
+      "historical": false,
+      "added": [],
+      "core": {
+        "totals": {
+          "gold": 203427,
+          "grain": 716749,
+          "reserves": 175813,
+          "soldiers": 563938,
+          "population": 5906200
+        },
+        "previous": "587c1a64a8c21f0467fd636c7733f31eeb36d736b2437bf55d692d45b128df16",
+        "current": "587c1a64a8c21f0467fd636c7733f31eeb36d736b2437bf55d692d45b128df16",
+        "cities": 150
+      },
+      "world": {
+        "totals": {
+          "gold": 261907,
+          "grain": 967349,
+          "reserves": 219213,
+          "soldiers": 696338,
+          "population": 6785200
+        },
+        "previous": "51fb309b1d5c6cbafae7e92696c249c863a239f5f05f9e8ba5fbfea92ba0233a",
+        "current": "51fb309b1d5c6cbafae7e92696c249c863a239f5f05f9e8ba5fbfea92ba0233a",
+        "cities": 227
+      }
+    },
+    "campaigns/238-01.json": {
+      "sha256": "ad7757db675493d1eae56595f53933cb82bf44cea0c17dfa8e1c956cca084f78",
+      "historical": true,
+      "added": [
+        "piling"
+      ],
+      "core": {
+        "totals": {
+          "gold": 203630,
+          "grain": 717324,
+          "reserves": 179220,
+          "soldiers": 570345,
+          "population": 6055000
+        },
+        "previous": "8a64aac553d5b87399b1fffdd65bd6765409014adcbd3b136ae238964d4c2343",
+        "current": "ad8900be2bd20d66cff24d7d0bc7cb8d4500722e2519cd10b6dbe14e13cdfc88",
+        "cities": 151
+      },
+      "world": {
+        "totals": {
+          "gold": 262110,
+          "grain": 967924,
+          "reserves": 222620,
+          "soldiers": 702745,
+          "population": 6935700
+        },
+        "previous": "934d40b60e5aa5f3341e9c12780bcfedce2ff9f74f5d4e088aede2819487e657",
+        "current": "1d2034184d8a16780edaa0a1ab1287417a53d5f1a93b9d8d9b34127734add239",
+        "cities": 228
+      }
+    },
+    "campaigns/249-01.json": {
+      "sha256": "7f5b1e04c4c1f452a21ea566eb5f80e80bfe171e30ac4eb3ff863a1ddcedac10",
+      "historical": true,
+      "added": [
+        "piling"
+      ],
+      "core": {
+        "totals": {
+          "gold": 213125,
+          "grain": 742803,
+          "reserves": 185661,
+          "soldiers": 522692,
+          "population": 6490200
+        },
+        "previous": "749be2e390bed41152022bd36ef27f29effc901ee6e052b0b5e677a0cf062cb1",
+        "current": "39bb246da5f561a5672f5d67fe92a22f43d23868801cf0b9d621afccbc3eed9e",
+        "cities": 152
+      },
+      "world": {
+        "totals": {
+          "gold": 271605,
+          "grain": 993403,
+          "reserves": 229061,
+          "soldiers": 655092,
+          "population": 7370300
+        },
+        "previous": "d9fe4b57e904cc39e8d4a5ba12ae45b870e0a727a3174b0e02a30221b18b6c0c",
+        "current": "a7fed0b997e0c55799b05cb2eaa47b84fa33bed92985d34211af12754271502b",
+        "cities": 229
+      }
+    },
+    "campaigns/263-05.json": {
+      "sha256": "aad2e71843f78ac5eb788df2d80d94cdaf75699d8235ca204649ecd6ec20e484",
+      "historical": true,
+      "added": [
+        "piling"
+      ],
+      "core": {
+        "totals": {
+          "gold": 199952,
+          "grain": 683367,
+          "reserves": 178713,
+          "soldiers": 597260,
+          "population": 7105700
+        },
+        "previous": "187005a485bda275312c7d07da76f6f7646ec54df0fd43768177f9f079781db7",
+        "current": "ecd453421d99e1d9500625638b7870a5103222c83990268813e786a730dfdddd",
+        "cities": 155
+      },
+      "world": {
+        "totals": {
+          "gold": 258432,
+          "grain": 933967,
+          "reserves": 222113,
+          "soldiers": 729660,
+          "population": 7986200
+        },
+        "previous": "7812b1b230c9a6873d3a32227f0f8bdb7858be164f44937c1eb0c13c023cfd29",
+        "current": "ff4288e74d93e7795c563d67cb7884a75874deb31554df37f24115aef68b291a",
+        "cities": 232
+      }
+    },
+    "supplements/279-11.json": {
+      "sha256": "8de4ac1cedf8e8b3ba4250acaf5869c190cb11d40c47f5d79f0b91e85c41328e",
+      "historical": true,
+      "added": [
+        "piling",
+        "xiangcheng"
+      ],
+      "core": {
+        "totals": {
+          "gold": 217445,
+          "grain": 824498,
+          "reserves": 212902,
+          "soldiers": 409500,
+          "population": 8698300
+        },
+        "previous": "6a132652f4534d6bbb97da3fb21d86236e67eb8a506d014c4f61fdf3faca55ec",
+        "current": "5c6d3bf4affaf1a5633309fa5cc1c9bd4c3e9cc81a0bdeec389cb91f51f25bfe",
+        "cities": 161
+      },
+      "world": {
+        "totals": {
+          "gold": 275925,
+          "grain": 1075098,
+          "reserves": 256302,
+          "soldiers": 541900,
+          "population": 9578400
+        },
+        "previous": "d1c7a8bb2f4942d02ea7eb491503d4469d3abb7bd5e6e7f297aba8754b09571b",
+        "current": "2b5a4ffe6299d1b5905d3493d9957ab459f81d7888a43b03360c2c95ffa95225",
+        "cities": 238
+      }
+    }
+  }
+}

@@ -2310,6 +2310,8 @@ function renderMap(){
  // The regional Lambert crop omits most of the frontier. Keep all seats
  // reachable on the complete EQC sheet for the life of a full campaign.
  $('#world-map').toggleAttribute('data-full-world',fullWorld);
+ $('#world-map').dataset.diannongDate=(preview||view.catalog).city_history?.piling?
+  String(date.year*100+date.month):'';
  landscape?.bindColour?.($('#world-map'),$('.projection-tools'));
  if($('#map-projection')){
   $('#map-projection').hidden=fullWorld;
@@ -2470,6 +2472,7 @@ function cityMonsoonShipments(id){
 // In the volunteer opening the engine assigns a field commander automatically.
 // Distinguish that role from the historical office of commandery administrator.
 function localCommandLabel(id,year,history,owner){
+ if(id==='piling'&&year>=234&&year<281)return battleText('典農校尉','典農校尉');
  return year===184&&owner===history?.opening?.owner&&history?.opening?.basis==='youzhou_184'?
   (id==='fanyang'?battleText('義將','義将'):battleText('守將','守将')):battleText('太守','太守');
 }

@@ -59,6 +59,7 @@ EXACT = pairs('''
 耕牛供應、路權或價格已變，請重新確認。=>耕牛の供給、通行条件または価格が変わりました。もう一度ご確認ください。
 本城不符合屯田條件。=>この都市では屯田の条件を満たしていません。
 農政設定無效。=>農政の設定が正しくありません。
+潁川設襄城典農中郎將，治襄城縣，統理屯田。=>潁川に襄城典農中郎将を置き、襄城県で屯田を統括します。
 罷屯田官，民屯歸郡縣。軍屯照舊。=>屯田官を廃止し、民屯を郡県の管理に戻しました。軍屯は存続します。
 黃沙勸農=>黄沙の勧農
 廣淮陽渠=>広淮陽渠
@@ -1189,6 +1190,8 @@ def build():
     names['乌桓'] = '烏桓'
     names['吕宋'] = names['呂宋'] = 'ルソン'
     names['可設城地點'] = '築城可能地点'
+    names.update({'毗陵':'毘陵', '毗陵典農校尉':'毘陵典農校尉', '毗陵郡':'毘陵郡', '晉陵郡':'晋陵郡',
+                  '襄城典農中郎將':'襄城典農中郎将', '襄城郡':'襄城郡'})
     names.update(SCENARIOS)
     # A source may already use a Japanese display spelling. Preserve it as an
     # atomic proper name instead of translating smaller overlapping terms.

@@ -32,13 +32,13 @@ REGIONS = (
     (10, 'beidi fengyi fufeng jingzhao xinping'),  # 关中与渭水
     (8, 'leping pingyang shangdang taiyuan xihe hedong'),  # 并州与河东
     (5, 'beihai donglai jinan lean leling pingyuan qi taishan chengyang dongguan donghai langya pengcheng xiapi'),  # 青徐与黄河下游
-    (6, 'chenliu dongjun dongping henan henei hongnong jiyin liang lu shanyang yingchuan'),  # 中原与豫西
+    (6, 'chenliu dongjun dongping henan henei hongnong jiyin liang lu shanyang yingchuan xiangcheng'),  # 中原与豫西
     (4, 'qiao hefei jiujiang runan ruyin yiyang_runan guangling'),  # 淮河流域
     (5, 'nanxiang nanyang xiangyang yiyang'),  # 南阳与汉水中游
     (12, 'hanzhong jiameng shangyong wudu xicheng xincheng yinping zitong'),  # 秦巴与汉中
     (9, 'bajun baxi dangqu fuling fuxian guanghan hanjia jiangyang qianwei shujun wenshan'),  # 成都平原与巴蜀
     (4, 'badong changsha guiyang hengyang jiangxia jianping lingling nanjun wuchang wuling xiangdong yidu yiling'),  # 荆湘与三峡
-    (4, 'chaisang danyang lujiang poyang qichun wujun wuxing xindu yuzhang'),  # 江淮与江东
+    (4, 'chaisang danyang lujiang poyang qichun wujun piling wuxing xindu yuzhang'),  # 江淮与江东
     (4, 'jianan kuaiji linchuan linhai luling'),  # 赣南与东南沿海
     (10, 'jianning yuexi yunnan nanguang zangke zhuti xinggu yongchang'),  # 南中高地
     (5, 'cangwu gaoliang hepu jiaozhi jiuzhen linhe nanhai rinan shian shixing yulin'),  # 岭南与交州

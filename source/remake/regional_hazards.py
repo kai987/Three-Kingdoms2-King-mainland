@@ -56,7 +56,7 @@ DUST = (
     'shuofang shangjun dingxiang wuyuan yunzhong yan yuyang hejian zhongshan julu wei zhao qinghe pingyuan bohai anping dongjun henei chenliu leling guangping fanyang'.split(),
 )
 # Reed beds, floodplains and river margins, independent of the owner.
-HABITAT = frozenset(('fengyi fufeng jingzhao hedong henan henei chenliu yingchuan jiyin '
+HABITAT = frozenset(('fengyi fufeng jingzhao hedong henan henei chenliu yingchuan xiangcheng jiyin '
     'shanyang dongjun dongping donghai pengcheng qiao liang xiapi guangling jiujiang '
     'bohai hejian pingyuan leling qinghe jinan lean beihai wei julu runan ruyin hefei '
     'guangping anping zhangwu').split())

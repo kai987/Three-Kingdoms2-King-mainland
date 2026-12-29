@@ -550,7 +550,11 @@ def _world_settings(version):
 
 
 def expand(base,pack,legacy=False):
-    # The base catalog may be a lazy Pyodide entry. No second file load.
+    # All pre-V13 worlds predate these mainland seats. Restore the original
+    # graph and digest together, including direct legacy replay construction.
+    if legacy and base.data.get('diannong_seats'):
+        from .campaign import Catalog
+        base = Catalog(base.path, playable=True, previous_seats=True)
     catalog=copy(base)
     for field,descriptor in vars(type(base)).items():
         if isinstance(descriptor,cached_property):

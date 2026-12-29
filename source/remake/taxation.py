@@ -208,7 +208,7 @@ def quote(game,state,city,index,grain,revenue,estate,staff,*,area=None,garrison=
     population = development['population']
     if area is None:
         workers,_ = city_development.field_workers(game,state,key,population,town)
-        area,_ = farmland._worked(farmland.district(game,key),development['cropland'],workers)
+        area,_ = farmland._worked(farmland.district(game,key,state),development['cropland'],workers)
     mouths = city_economy.civilian_grain(population,town,state=state)
     room = public_granary.room(game,state,city,index['seats'])
     incoming = min(room,grain)

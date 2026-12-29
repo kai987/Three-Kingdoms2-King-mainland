@@ -5,7 +5,7 @@ from . import farmland, regional_hazards
 SAMPLES = dict(wujun=(3,12,5), hepu=(3,4,16), zhouhu=(6,0,18), liaodong=(3,4,7),
                nanjun=(3,12,0), jianning=(5,8,0), shujun=(4,4,0), yingchuan=(4,2,0),
                wuwei=(2,1,0), shangjun=(2,2,0), danhan=(0,0,0), zhangbei=(0,0,0))
-WET = frozenset(('wujun wuxing kuaiji linhai jianan hefei lujiang jiujiang guangling poyang yuzhang danyang chaisang '
+WET = frozenset(('wujun piling wuxing kuaiji linhai jianan hefei lujiang jiujiang guangling poyang yuzhang danyang chaisang '
                  'nanjun jiangxia wuchang changsha wuling yiyang hengyang xiangdong qichun nanhai hepu jiaozhi '
                  'gaoliang cangwu jiuzhen rinan funan oceo linyi').split())
 HILLS = frozenset('jianning yunnan yongchang yuexi zangke zhuti nanguang xinggu wenshan hanjia'.split())

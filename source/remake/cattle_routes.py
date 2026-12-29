@@ -144,6 +144,10 @@ def shared(game,edge):
     if edge.mode!='land':
         return False
     pair=tuple(sorted((edge.source,edge.target)))
+    if data.get('diannong_seats'):
+        from .diannong import BORDERS
+        if pair in BORDERS:
+            return True
     return pair in data.get('additional_market_borders',()) or market_borders.adjacent(
         data['start_year']*100+data['start_month'],*pair)
 

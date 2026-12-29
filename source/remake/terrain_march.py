@@ -61,7 +61,11 @@ def season(kind, month, elevation):
 @lru_cache(maxsize=8192)
 def physical(key, reverse, month):
     from .terrain_tables import ROADS
-    parts = ROADS[key]
+    if key in ROADS:
+        parts = ROADS[key]
+    else:
+        from .diannong import TERRAIN
+        parts = TERRAIN[key]
     totals = {}
     for kind,grade,metres,height,gradient in (reversed(parts) if reverse else parts):
         slope = -gradient if reverse else gradient

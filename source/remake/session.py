@@ -97,7 +97,7 @@ def preview_city_history(catalog):
     for city, history in catalog.data.get('city_history', {}).items():
         hints = {key: history[key] for key in ('neutral_label', 'summary_i18n', 'detail_ja', 'chronology', 'authority_184')
                  if key in history}
-        if city == 'yan' and 'administrative_names' in history:
+        if city in ('yan', 'piling', 'xiangcheng') and 'administrative_names' in history:
             hints['administrative_names'] = history['administrative_names']
         basis = history.get('opening', {}).get('basis')
         if basis:
@@ -190,7 +190,7 @@ class CampaignSession:
         month=date.month if self.game.state else date['start_month']
         names=city_names(self.game.catalog,year,month)
         result['catalog']['cities']=[dict(c,name=names[c['id']],administrative_name=administrative_name(self.game.catalog.data,c,year,month)
-                                          if c['id']=='yan' else c['name'])
+                                          if c['id'] in ('yan', 'piling', 'xiangcheng') else c['name'])
                                      for c in result['catalog']['cities']]
         result['catalog']['map_presentation']=campaign_presentation()
         profiles=profiles_at(self.game.catalog.data,year,month)
@@ -672,6 +672,10 @@ class CampaignSession:
             return routes(world_campaign.identity(key), full=True), True
 
         variant, full = match(base.sha256)
+        if not variant and base.data.get('diannong_seats'):
+            variant, full = match(base.pre_seats_sha256)
+            if variant:
+                base = Catalog(base.path, playable=True, previous_seats=True)
         if not variant and base.data.get('han_authorities'):
             variant, full = match(base.pre_authorities_sha256)
             if variant:
@@ -691,7 +695,7 @@ class CampaignSession:
             catalog = self.world_catalog(base) if full else base
         elif self._world_pack:
             for legacy in (12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, True):
-                original = world_campaign.identity(base.sha256, legacy)
+                original = world_campaign.identity(getattr(base, 'pre_seats_sha256', base.sha256), legacy)
                 if legacy < 7 and digest != original:
                     continue  # No surveyed routes in these worlds.
                 variant = routes(original, full=True)
@@ -699,6 +703,9 @@ class CampaignSession:
                     catalog = world_campaign.expand(base, self._world_pack, legacy=legacy)
                     break
             else:
+                # Pre-survey file hashes refer to the original graph.
+                if base.data.get('diannong_seats'):
+                    return Catalog(base.path, playable=True, previous_seats=True)
                 return base  # Campaign.load_save checks historical file hashes.
         else:
             return base

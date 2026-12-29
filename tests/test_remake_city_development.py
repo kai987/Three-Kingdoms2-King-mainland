@@ -623,22 +623,41 @@ class DevelopmentCampaignTests(unittest.TestCase):
                     previous = development.opening_view(catalog, key, schema=development.CAPITAL_SCHEMA)
                     reviewed = development.opening_view(catalog, key, schema=development.LARGE_CITY_SCHEMA)
                     previous_population_format = development.opening_view(catalog, key, schema=development.HUNDRED_PLACE_SCHEMA)
+                    # The reviewed Wu series covers both sides of the 234 split.
+                    # Recombine for comparisons across old population schemas and
+                    # check the allocation in each schema independently.
+                    if key == 'wujun' and 'piling' in game.state.cities:
+                        def whole(schema, district):
+                            child = development.opening_view(catalog, 'piling', schema=schema)
+                            total = district['population'] + child['population']
+                            self.assertEqual(child['population'], total // 400 * 100)
+                            return dict(district, population=total)
+                        previous = whole(development.CAPITAL_SCHEMA, previous)
+                        reviewed = whole(development.LARGE_CITY_SCHEMA, reviewed)
+                        previous_population_format = whole(development.HUNDRED_PLACE_SCHEMA, previous_population_format)
                     reviewed_baselines[path.stem, key] = reviewed
                     changed = {field for field in development.LIMITS if reviewed[field] != previous[field]}
-                    if key not in large_city_population.OPENINGS or (key == 'qiao' and path.stem < '221-01'):
+                    if key not in large_city_population.OPENINGS and key != 'piling' or (key == 'qiao' and path.stem < '221-01'):
                         self.assertFalse(changed, key)
                     else:
                         self.assertTrue(changed <= {'population'}, key)
                     population = reviewed['population']
                     delta = previous_population_format['population'] - population
-                    self.assertIn(delta, range(100, 1000, 100) if population % 1000 == 0 else (0,))
+                    if key == 'piling':
+                        # The child uses the parent's exact hundred-place split.
+                        self.assertIn(delta, (0, 100, 200, 300))
+                    else:
+                        self.assertIn(delta, range(100, 1000, 100) if population % 1000 == 0 else (0,))
                     self.assertEqual({field: expected[field] for field in development.LIMITS if field != 'population'},
                                      {field: reviewed[field] for field in development.LIMITS if field != 'population'})
                     date = (game.state.year, game.state.month)
                     # Yongyang predates the dated Guangwei population series at this site.
                     pre_guangwei = key == 'guangwei' and date < guangwei_series_start
                     early_changan = key == 'jingzhao' and date <= (190, 1)
-                    if key in new_commanderies:
+                    if key in ('piling', 'wujun') and 'piling' in game.state.cities:
+                        self.assertEqual(whole(development.SCHEMA, expected) if key=='wujun' else expected,
+                                         previous_population_format)
+                    elif key in new_commanderies:
                         old = development.opening_view(catalog, key, schema=development.ORDINARY_CITY_SCHEMA)
                         self.assertNotEqual(expected['population'], old['population'])
                         self.assertNotEqual(expected['population'] % 1000, 0)

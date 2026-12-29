@@ -4,7 +4,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from remake import cyclones, regional_hazards as hazards, road_disasters, world_campaign as world
-from remake.campaign import Campaign
+from remake.campaign import Campaign, Catalog
 from remake.session import CampaignSession
 from test_remake_survey_march import distance, find
 import json
@@ -25,7 +25,9 @@ class IslandTests(TestCase):
         self.assertEqual(old.data['travel_routes'],new.data['travel_routes'][:-1])
         self.assertEqual(old.rules.runtime_capacity,1228)
         self.assertEqual(len(old.by_id),len(base.by_id)+136)
-        self.assertEqual(len(old.data['travel_routes']),len(base.data['travel_routes'])+92)
+        mainland = Catalog(base.path, playable=True, previous_seats=True)
+        self.assertEqual(len(old.data['travel_routes']),len(mainland.data['travel_routes'])+92)
+        self.assertTrue({'piling', 'xiangcheng'}.isdisjoint(old.map_cities))
         for catalog in (old,s.surveyed_catalog(old)):
             prior=Campaign(catalog,record_journal=False)
             prior.command('new',dict(faction='realm_gaya',seed=156,disaster_rules_version=20,weather_rules_version=23),0)

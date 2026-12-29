@@ -66,6 +66,11 @@ def income_at(data, city_id, year, month):
         return None
     opening_tier = data.get('city_profiles', {}).get(city_id, {}).get('tier', 'normal')
     tier = tier_at(data, city_id, year, month)
+    if data.get('diannong_seats') and city_id in ('yingchuan', 'wujun'):
+        child = 'piling' if city_id == 'wujun' else 'xiangcheng'
+        if year >= data['city_foundings'][child]['year']:
+            share = data['city_income'][child]
+            income = {k: value-share[k] for k, value in income.items()}
     income = grain_units.stocks(income)
     if tier == opening_tier:
         return income

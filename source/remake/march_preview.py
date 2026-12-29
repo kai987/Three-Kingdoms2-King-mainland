@@ -11,7 +11,10 @@ from .route_network import available
 @lru_cache(maxsize=1)
 def _route_geometry():
     path = Path(__file__).resolve().parents[2] / 'game/config/route-geometry.json'
-    return json.loads(path.read_text(encoding='utf-8'))['routes']
+    from .diannong import register_roads
+    geometry = json.loads(path.read_text(encoding='utf-8'))['routes']
+    register_roads(geometry)
+    return geometry
 
 
 @lru_cache(maxsize=1)

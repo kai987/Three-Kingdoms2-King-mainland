@@ -19,11 +19,19 @@ def valid(state, version):
     return type(version) is int and version == VERSION and seismic_belts.coastal(state)
 
 
-def district_cells(data, key):
+def district_cells(data, key, state=None):
     # The map stays on its opening geography even when the city is promoted.
     opening = data['start_year'] * 100 + data['start_month']
+    deducted = 0
+    if data.get('diannong_seats') and key in ('piling','xiangcheng','yingchuan','wujun','danyang','wuxing'):
+        from .diannong_data import AREAS, HOSTS, SHAPES
+        for seat, shape in SHAPES[opening].items():
+            if key == seat:
+                return AREAS[shape][1]
+            if key == HOSTS[shape] and seat in (state.cities if state else data['active_cities']):
+                deducted = AREAS[shape][1]
     changes = DISTRICTS.get(key, ())
-    return next((size for date, size in changes if date <= opening), changes[-1][1] if changes else 0)
+    return next((size for date, size in changes if date <= opening), changes[-1][1] if changes else 0) - deducted
 
 
 def _percent(loss, total):
@@ -48,7 +56,7 @@ def _district(game, state, key):
         level = max(level, (outbreak['level'] + 1) // 2)
     # Residual losses still matter after the bulletin or earthquake expires.
     residual = 3 if coverage > 30 else 2 if coverage > 10 else int(coverage > 0)
-    cells = district_cells(data, key)
+    cells = district_cells(data, key, state)
     return dict(population=people, tier=city_economy.tier_at(data, key, state.year, state.month),
                 level=min(3, max(level, residual)), coverage=coverage, affected_cells=(cells*coverage+99)//100,
                 district_cells=cells, crop=crop)

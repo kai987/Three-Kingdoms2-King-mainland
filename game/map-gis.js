@@ -113,7 +113,9 @@
  function register(base,date,expanded,legacyStation=false,priorGuangxin=false){
   // Never change the current chart while drawing an older priced itinerary.
   const paths=priorGuangxin?{...data.paths,...data.priorGuangxin}:data.paths;
-  const e=(legacyStation&&root.GameSurveyView?.priorEdition?.(date))||data.dates[date],extent=root.GameMapExtent;
+  const original=(legacyStation&&root.GameSurveyView?.priorEdition?.(date))||data.dates[date],extent=root.GameMapExtent;
+  const farm=root.GameSurveyView?.farms;
+  const e=farm&&original?{...original,sites:{...original.sites,...farm.sites}}:original;
   if(!extent.active||!e)return;
   const positions={},regional={...root.GameMapGeography.cities},legacy=new Map(),arcs=new Map(),ports=new Map();
   for(const [id,[xy,,old]] of Object.entries(e.sites)){
@@ -150,8 +152,10 @@
     }).join(''));
   }
   const trail=ps=>trails.get(ps)??line(ps);
-  const roads=e.roads.map(i=>{
-   const [a,b,parts,pier]=data.roads[i],points=parts.flatMap(p=>p[1]);
+  const lines=e.roads.map(i=>data.roads[i]);
+  if(farm)lines.push(farm.roads.wu,farm.roads[date>=22107?'xu':'yangdi']);
+  const roads=lines.map(([a,b,parts,pier])=>{
+   const points=parts.flatMap(p=>p[1]);
    if(pier.length){
     points.push(...pier);
     const node=b.split('@')[1];
