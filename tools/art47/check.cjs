@@ -13,7 +13,8 @@ const base=process.argv[2]||pathToFileURL('build/art31/local/covers40/oil47/inde
   for(const width of [390,1440]){
    await page.setViewportSize({width,height:width===390?844:900});
    await page.goto(base+'#record-163');
-   assert.equal(await page.locator('article').count(),15);
+   assert.equal(await page.locator('article').count(),34);
+   assert.equal(await page.locator('article[id^="royal-"]').count(),19);
    assert.equal(await page.locator('.detail').count(),15);
    const top=await page.locator('#record-163').evaluate(el=>el.getBoundingClientRect().top);
    assert(top>=0&&top<10,'deep link '+top);
@@ -21,10 +22,21 @@ const base=process.argv[2]||pathToFileURL('build/art31/local/covers40/oil47/inde
    await page.evaluate(()=>Promise.all([...document.querySelectorAll('figure img')].map(i=>i.decode())));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    const pic=page.locator('dialog img');
-   for(const id of ['record-163','record-062','record-179']){
+   for(const id of ['royal-4','royal-1173']){
+    await page.goto(base+'#'+id);
+    await page.locator('#'+id+' figure a').last().click();
+    for(const folder of ['after','before']){
+     assert.equal(await pic.getAttribute('src'),folder+'/'+id+'.webp');
+     assert.equal(await pic.evaluate(i=>i.classList.contains('mirror')),id==='royal-1173');
+     await page.locator('#toggle').click();
+    }
+    await page.keyboard.press('Escape');
+   }
+   for(const id of ['record-163','record-062','record-179','ganlu']){
     await page.goto(base+'#'+id);
     await page.locator('#'+id+' .detail a').last().click();
     assert.equal(await pic.getAttribute('src'),'detail/'+id+'.webp');
+    assert.equal(await pic.evaluate(i=>i.classList.contains('mirror')),false);
     await page.locator('#toggle').click();
     assert.equal(await pic.getAttribute('src'),'prior/'+id+'.webp');
     await page.keyboard.press('Escape');
@@ -53,12 +65,13 @@ const base=process.argv[2]||pathToFileURL('build/art31/local/covers40/oil47/inde
    for(const url of files){
     const img=new Image();img.src=url;await img.decode();
     if(url.includes('/large/')&&(img.naturalWidth!==3840||img.naturalHeight!==2160))throw Error(url);
+    if(url.includes('/royal-')&&(img.naturalWidth!==1080||img.naturalHeight!==1080))throw Error(url);
    }
    return files.size;
   });
-  assert.equal(n,79);
+  assert.equal(n,117);
   assert.deepEqual(errors,[]);
-  const info={browser:browser.version(),widths:[390,1440],paintings:15,details:15,images:n,errors};
+  const info={browser:browser.version(),widths:[390,1440],paintings:15,details:15,portraits:19,images:n,errors};
   fs.writeFileSync('docs/verification/art47/gallery.json',JSON.stringify(info,null,2)+'\n');
   console.log(info);
  }finally{await browser.close()}

@@ -11,7 +11,9 @@ const input=process.env.ART44_INPUT||'build/art44/input';
 const stock=process.env.ART40_INPUT||'build/art40/input';
 const proof='docs/verification/art44/';
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const renderHeight=462;
+// Allow the far rim to sit lower without shortening the rear strands.
+// Keep the painted panel's original texture scale.
+const renderHeight=496,grainHeight=462;
 const sun={
  c:[503,184],a:[154,-50],u:[124,18],drop:191,pin:[256,315,691],
  patch:'M137 92H856V363H140Z',
@@ -44,13 +46,13 @@ async function panel(b){
  const [x,y]=rim(b,1,0);
  const d='M'+r+' L'+p+' Q'+[x,y-9]+' '+q+' L'+s+' Z';
  const grain=await sharp(path.join(stock,'support-1.png')).extract({left:1025,top:530,width:509,height:490})
-   .resize(W,renderHeight,{fit:'fill'}).png().toBuffer();
+   .resize(W,grainHeight,{fit:'fill'}).extend({bottom:renderHeight-grainHeight,extendWith:'copy'}).png().toBuffer();
  const edge=(w,color,dy)=>'<path stroke-linejoin="round" fill="none" d="'+d+'" stroke="'+color+'" stroke-width="'+w+'" transform="translate(0,'+dy+')"/>';
  const gild=svg(edge(10,'#351b06',-2)+edge(7,'#84572a',-3)+edge(2,'#e6af64',-5)+edge(1,'#fce4a0',-6)+edge(2,'#503019',-2)+edge(.9,'#dc9842',-.5));
  return sharp(grain).composite([{input:svg('<path fill="white" d="'+d+'"/>'),blend:'dest-in'},{input:gild}]).png().toBuffer();
 }
 async function strands(b,side,log){
- const h=Math.round(b.drop*(side < 0 ? .75 : 1)),w=side<0?10:12;
+ const h=Math.round(b.drop),w=side<0?10:12;
  const layers=[],pieces=[];
  let thread='';
  for(const [i,y] of [100,236,372,508,642,769,894,1016,1133,1251,1367,1485].entries()){
@@ -62,6 +64,7 @@ async function strands(b,side,log){
  for(let i=0;i<12;i++){
    const t=(i+.5)/6-1,pt=rim(b,side,t);
    const x=Math.round(pt[0]),y=Math.round(pt[1]-(side===1?4.5*(1-t*t):0));
+   assert(y>=0&&y+h<=renderHeight,'clipped ceremonial strand');
    log.push([x,y,h]);
    thread+='<path stroke="#412511" stroke-width="2.4" d="M'+x+' '+y+'v'+(h-5)+'"/><path stroke="#bf9251" stroke-width="1" d="M'+(x-.35)+' '+y+'v'+(h-5)+'"/>';
    layers.push({input:beads,left:x-w/2,top:y});

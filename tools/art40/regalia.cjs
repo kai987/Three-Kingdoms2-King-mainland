@@ -77,6 +77,7 @@ async function panel(dir,b) {
     {input:svg(`<g stroke-linecap="round">${edge}</g>`,size)}
   ]).png().toBuffer();
 }
+// Archived art40 comparison only. Current covers supply art47/strings.cjs.
 async function curtain(dir,b,side) {
   const [[x0,y0],[x1,y1]]=rim(b,side);
   const gap=(x1-x0)/11;

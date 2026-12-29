@@ -7,7 +7,7 @@
   "game/assets/court/rulers/imperial/thumb/san14-candidate-0521.webp": {
     "id": 1170,
     "old": "5423e7ceeb8ec49acd1614561867be71ea697bec9579581c3e603e31ff703cad",
-    "sha": "7b56de9b0e38b95531279c651327624055a0702c079bdd4549a50bbe78f78130"
+    "sha": "7d251e683c57c9ad5a2f3be01f788bcb4ed6f21603bb43959990b0e57793ad4a"
   },
   "game/assets/court/rulers/thumb/san14-candidate-0952.webp": {
     "id": 1172,
@@ -17,7 +17,7 @@
   "game/assets/court/rulers/imperial/thumb/san14-candidate-0952.webp": {
     "id": 1173,
     "old": "339264476bb3d31cce57bd64ade071d76881127573f3dfb35331f5fc7c16b900",
-    "sha": "cfe0ee643586fcbc1bc2ffdc9a58926493a6b7ebe7a61c27e2e9683d54f98172"
+    "sha": "f36b994c5d75d2298e67ce8504454057a248c8acd53e1a1bebb611e530be079d"
   },
   "game/assets/court/rulers/thumb/san14-candidate-0553.webp": {
     "id": 1175,
@@ -27,6 +27,6 @@
   "game/assets/court/rulers/imperial/thumb/san14-candidate-0553.webp": {
     "id": 1177,
     "old": "70824a80c6a59cfd9343155387dc36b6b40a77439c7a4b4ee41a8feafa508800",
-    "sha": "d9893fa95e2819caf30d19744467be8a88ab8db2b721140244c0f152b7ff00fe"
+    "sha": "000cb7408180c534a14d188324cd2bf87dbe09ec1e7d467b32a51f3182f5f03b"
   }
 }

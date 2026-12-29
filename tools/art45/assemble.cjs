@@ -18,13 +18,13 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const crowns={
  1170:{c:[510,193],a:[0,-55],u:[187,0],drop:202,
    seat:'M426 239 C433 209 584 207 594 240 L596 301 H426Z',
-   hair:'M426 234V288 Q346 309 349 429 H672 Q665 314 594 286V234Z',pin:[277,338,683]},
+   hair:'M426 234V288 Q345 311 345 403 V496 H675 V402 Q666 314 594 286V234Z',pin:[277,338,683]},
  1173:{c:[465,174],a:[132,-65],u:[130,17],drop:200,
    seat:'M388 216 C390 187 515 178 541 203 L542 288 H388Z',
-   hair:'M389 210V264 Q333 290 327 411 H633 V204Z',pin:[255,308,612]},
+   hair:'M389 210V264 Q333 290 327 411 V496 H633 V204Z',pin:[255,308,612]},
  1177:{c:[490,168],a:[128,-61],u:[134,18],drop:202,
    seat:'M405 213 C405 171 551 168 573 203 L576 271 H405Z',
-   hair:'M405 207V273 Q347 319 341 414 H648 V199Z',pin:[246,308,656]},
+   hair:'M405 207V273 Q342 307 341 404 V496 H648 V199Z',pin:[246,308,656]},
 };
 crowns[1178]=crowns[1177];
 // Source, observed y of top contour on the 1,254 px canvas (computed for
@@ -51,13 +51,15 @@ async function regalia(bytes,b,row){
 }
 async function assemble(){
  const manifest={},thumbs={};
+ const installed=require('../../docs/verification/art45/installed.json');
+ const legacy=require('../../docs/verification/art45/thumbs.json');
  const mode=process.argv[2];
  assert(['--check','--install','--preview'].includes(mode));
  const preview=mode==='--preview';
- const write=(file,data,before)=>{
+ const write=(file,data,before,previous)=>{
    if(preview)return;
    const now=fs.readFileSync(file);
-   if(mode==='--install'&&hash(now)===before)fs.writeFileSync(file,data);
+   if(mode==='--install'&&!now.equals(data)&&[before,previous].includes(hash(now)))fs.writeFileSync(file,data);
    else assert(now.equals(data),file);
  };
  fs.mkdirSync(out,{recursive:true});
@@ -78,12 +80,12 @@ async function assemble(){
    row.sha=hash(data);
    fs.writeFileSync(out+id+'.webp',data);
    if(!preview)assert(row.topOfHat/side>=.05&&row.topOfHat/side<=.10,key);
-   write(file,data,row.old);
+   write(file,data,row.old,hat&&installed['/'+b.path]?.sha);
    if(!['painting','royal'].includes(b.group))continue;
    const thumb=path.join(path.dirname(file),'thumb',path.basename(file));
    const small=await sharp(data).resize(176).webp({quality:93,effort:5,smartSubsample:true}).toBuffer();
    thumbs[thumb]={id,old:hash(original(thumb)),sha:hash(small)};
-   write(thumb,small,thumbs[thumb].old);
+   write(thumb,small,thumbs[thumb].old,hat&&legacy[thumb]?.sha);
  }
  if(!preview){
    assert.equal(Object.keys(thumbs).length,6);

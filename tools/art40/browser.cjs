@@ -10,8 +10,25 @@ const current=process.argv.includes('--art47');
 const version=current?'art47':'art40';
 const out='docs/verification/'+version+'/';
 const {boards,rim}=require('./regalia.cjs');
+// Map both ends of each silk back into the standard event image.
+const threads=new Map();
+if(current){
+  const csv=name=>fs.readFileSync(out+name+'.csv','utf8').trim().split('\n').slice(1).map(s=>s.split(','));
+  for(const [id,,,u,v,p,q] of csv('threads')){
+    const [x,y,w]=id==='record-007'?[674,148]:boards[id].crop;
+    const sx=w?w/1024:248/1140,sy=w?w/1024:231/1060;
+    if(!threads.has(id))threads.set(id,[]);
+    for(const [a,b] of [[u,v],[p,q]])threads.get(id).push([x+a*sx,y+b*sy]);
+  }
+  threads.set('ganlu',csv('ganlu').flatMap(([,,u,v,,,,,p,q])=>
+    [[u,v],[p,q]].map(([a,b])=>[1237+a*.435,22+b*366/840])));
+  assert.equal(threads.size,12);
+  for(const ends of threads.values())assert.equal(ends.length,48);
+}
 // Always include all four moving corners, even when the new mount raises a board.
 function checkBoard(id,[left,top,right,bottom]){
+  for(const [x,y] of threads.get(id)||[])
+    assert(x>=left+2&&x<=right-2&&y>=top+2&&y<=bottom-2,id+' strand cropped');
   const b=boards[id];
   if(!b)return;
   const [x,y,w]=b.crop;
@@ -158,7 +175,7 @@ async function run(){
       ]:[]),
       ['arc_zhoumu','record-004',[680,160,1424,438]],
       ['arc_wei','record-062',[768,144,987,316]],
-      ['arc_ganlu','ganlu',[550,120,1618,645]],
+      ['arc_ganlu','ganlu',[550,120,1638,645]],
       ['arc_han','record-154',[850,115,1019,255]],
       ['arc_wu','record-163',[940,95,1108,228]],
       ['arc_jin','record-188',[1220,150,1422,315]],
@@ -208,7 +225,7 @@ async function run(){
         checkBoard(id,frame);
         report.push([scene,width,height,...frame].join(','));
         assert(l<=box[0] && t<=box[1] && r>=box[2] && b>=box[3],scene+' '+width+' '+frame);
-        if((width===390||width===1440)&&(!current||['arc_regent','arc_jdidao','arc_wei','arc_wu'].includes(suffix)))
+        if((width===390||width===1440)&&(!current||['arc_regent','arc_jdidao','arc_wei','arc_wu','arc_ganlu','arc_han','arc_jin','arc_zhoumu'].includes(suffix)))
           await page.locator('.event-panorama').screenshot({path:out+suffix.replace(/^arc_/,'')+'-'+width+'.jpg',quality:93});
       }
       await page.locator('.event-facts').evaluate(p=>{

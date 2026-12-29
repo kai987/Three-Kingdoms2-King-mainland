@@ -7,7 +7,6 @@ const assert=require('node:assert/strict');
 const {rim}=require('../art40/regalia.cjs');
 const young=require('../art40/shaodi.cjs');
 const input=process.env.ART47_INPUT||'build/art47/input';
-const equalEnds=new Set(['record-062','record-163']);
 const profile={
   // drift (degrees towards image right), swing, light on front and rear
   'record-004':[ 1.6,1.3,.90,.82], 'record-062':[-1.8,1.2,.92,.76],
@@ -35,7 +34,8 @@ async function strings(id,b,side,log){
   const [w,h]=bowed?[1140,1060]:[1024,1024];
   const [p,q]=bowed?young.rim[key]:rim(b,side);
   const gap=2*(q[0]-p[0])/(bowed?12:11);
-  const length=(bowed?244:2*b.drop)*(rear&&!equalEnds.has(id) ? .75 : 1);
+  // Both short edges carry the same full drop, before any hair occlusion.
+  const length=bowed?244:2*b.drop;
   const [drift,swing,frontLight,backLight]=profile[id];
   const light=rear?backLight:frontLight;
   const layers=[];
@@ -72,7 +72,29 @@ async function strings(id,b,side,log){
   if(rear&&mask)layer.composite([{input:xml(w,h,'<path transform="scale(2)" d="'+mask+'" fill="white"/>'),blend:'dest-out'}]);
   return layer.png().toBuffer();
 }
-// Preserve all 24 original curves and the gold sunset reflected in Cao Mao's
-// beads. Only the isolated layer is toned down against the existing painting.
+// Keep the impact pose and both directions of motion. Scale each cubic
+// about its own attachment by arc length, never by endpoint displacement.
+function ganluSweeps(){
+  const {motion,paths}=require('../art40/ganlu.cjs');
+  const sweeps={};
+  for(const [end,arc] of Object.entries(motion)){
+    sweeps[end]=paths(arc).map(([p,q,r,s],i)=>{
+      // Stagger the free ends slightly to keep neighboring beads apart.
+      const offsets=end==='front'?[-3,5,-6,3,-17,0,8,9,-13,6,-12,0]:[0,6,-6];
+      s[1]+=offsets[i]||0;
+      let length=0;
+      const steps=512;
+      for(let j=0;j<steps;j++){
+        const t=(j+.5)/steps,u=1-t;
+        const speed=p.map((v,k)=>3*u*u*(q[k]-v)+6*u*t*(r[k]-q[k])+3*t*t*(s[k]-r[k]));
+        length+=Math.hypot(...speed)/steps;
+      }
+      const scale=232/length;
+      return [p,q,r,s].map(pt=>pt.map((v,k)=>p[k]+(v-p[k])*scale));
+    });
+  }
+  return sweeps;
+}
+// Preserve the gold sunset reflected in Cao Mao's beads.
 const finishGanlu=beads=>sharp(beads).linear([.94,.94,.95,.86],[0,0,0,0]).png().toBuffer();
-module.exports={strings,finishGanlu};
+module.exports={strings,finishGanlu,ganluSweeps};

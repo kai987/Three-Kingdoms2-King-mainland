@@ -13,6 +13,7 @@ const crop={left:1548,top:340,width:570,height:530};
 const rim={front:[[237,134],[305,128]],rear:[[306,95],[374,89]]};
 const centre=side=>rim[side][0].map((v,k)=>(v+rim[side][1][k])/2);
 const svg=d=>Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1060" viewBox="0 0 570 530"><path d="'+d+'" fill="white"/></svg>');
+// Archived art40 comparison only. Current covers supply art47/strings.cjs.
 async function curtain(dir,side){
  const front=side==='front',h=front?244:183,w=front?9:8;
  const strip=await sharp(path.join(dir,'ornament.png')).extract({left:224,top:0,width:66,height:1517}).png().toBuffer();

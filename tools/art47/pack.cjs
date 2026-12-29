@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const sharp=require('sharp');
 const {boards,assemble}=require('../art40/regalia.cjs');
 const shaodi=require('../art40/shaodi.cjs'),ganlu=require('../art40/ganlu.cjs');
-const {strings,finishGanlu}=require('./strings.cjs');
+const {strings,finishGanlu,ganluSweeps}=require('./strings.cjs');
 const {createHash}=require('node:crypto');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const read=fs.readFileSync;
@@ -17,6 +17,7 @@ const baseline=new Map(read('docs/verification/art31/before.csv','utf8').trim().
 const ids=['191-10','record-179','record-155',...Object.keys(boards),'record-007','ganlu'];
 const rows=ids.map(id=>require('../art40/scope.json').find(r=>r.id===id));
 const log=['id,end,index,x0,y0,x1,y1,length,angle,light'];
+const sweeps=ganluSweeps();
 const install=process.argv.includes('--install');
 const work='build/art47/work/';
 // Keep the new painted eye and cap at the delivery resolution. Reducing the
@@ -84,7 +85,7 @@ async function gaze(){
 async function render(id){
   if(id==='record-007')return shaodi.render(dir+'/record-007.png',baseline.get(id),
     (_,key)=>strings(id,null,key==='rear'?-1:1,log));
-  if(id==='ganlu')return ganlu.render(dir+'/ganlu.png',baseline.get(id),finishGanlu);
+  if(id==='ganlu')return ganlu.render(dir+'/ganlu.png',baseline.get(id),finishGanlu,sweeps);
   if(boards[id])return assemble(dir,id,(_,b,side)=>strings(id,b,side,log));
   if(id==='record-155')return regent();
   if(id==='191-10')return gaze();
@@ -132,6 +133,11 @@ async function pack(){
     console.log(id,files.map(h=>h.slice(0,9)).join(' '));
   }
   const evidence={'files.json':JSON.stringify(result,null,2),'threads.csv':log.join('\n'),'prompts.json':JSON.stringify(art,null,2)};
+  const curves=['end,number,x0,y0,x1,y1,x2,y2,x3,y3'];
+  for(const [end,paths] of Object.entries(sweeps))paths.forEach((path,i)=>{
+    curves.push([end,i+1,...path.flat().map(n=>n.toFixed(5))].join(','));
+  });
+  evidence['ganlu.csv']=curves.join('\n');
   assert.equal(log.length,265);
   if(install){
     for(const {id,target,large,fallback} of rows){

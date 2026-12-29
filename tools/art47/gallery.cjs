@@ -4,16 +4,20 @@ const {boards}=require('../art40/regalia.cjs');
 const {rows,regent}=require('./pack.cjs');
 const dir='build/art31/local/covers40/oil47/';
 const docs='docs/verification/art47/';
+const previous='ea4ccd106765f17636e321512c3aa5e34548ccbd';
 const baseline={
  'record-179.webp':'a45efb89615aa8cdc224f05463722a6244e1ed00',
  'record-062.webp':'52dfd182fcc381ea82aa2503257e750f876f8f06'
 };
+// Keep the original comparison for the two covers already corrected.
+for(const {id} of rows)if(!['191-10','record-179','record-155','record-062','record-163'].includes(id))
+  baseline[id+'.webp']=previous;
 const old=f=>execFileSync('git',['show',(baseline[f.split('/').pop()]||
  '5f8129bd652e9d2aaa1e04358acc4537785b1e2d')+':'+f],{maxBuffer:8<<20});
 const src='game/assets/loading/history/';
 const sequence=['191-10','record-179','record-155','record-163',...rows.map(r=>r.id)];
 const ids=[...new Set(sequence)];
-const crops={'record-007':[1674,352,386],ganlu:[2940,90,800],'record-155':[2480,65,1200],'191-10':[3120,420,616]};
+const crops={'record-007':[1674,352,386],ganlu:[2930,88,866],'record-155':[2480,65,1200],'191-10':[3120,420,616]};
 async function grid(out,images,width,height,n){
  const layers=await Promise.all(images.map(async (file,j)=>({
    input:await sharp(file).resize(width,height,{fit:'contain'}).png().toBuffer(),
@@ -66,6 +70,13 @@ async function run(){
      }
    }
    data.push({id,title:cn,detail:!!crop});
+ }
+ for(const [i,b] of Object.entries(require('../../docs/verification/art37/base.json'))){
+   if(!/royal/i.test(b.group))continue;
+   const id='royal-'+i,file=id+'.webp',asset='game/'+b.path;
+   fs.writeFileSync(dir+'before/'+file,execFileSync('git',['show',previous+':'+asset]));
+   fs.copyFileSync(asset,dir+'after/'+file);
+   data.push({id,title:b.name+' · '+b.look,portrait:true,mirror:b.mirror});
  }
  fs.writeFileSync(dir+'index.html',fs.readFileSync(__dirname+'/gallery.html','utf8').replace('/*DATA*/',JSON.stringify(data)));
  await grid('courts',crowns,408,408,4);

@@ -49,7 +49,8 @@ async function gallery(){
   await sheet(ids,key,2,500,true);
  }
  await sheet(people.flatMap(p=>p[4]),'all',3,460);
- await sheet([1180,1280,1178],'review',3,328);
+ const {review}=require('../../docs/verification/art45/audit.json');
+ await sheet(review.flatMap(([a,b])=>[a,b]),'review',2,328);
  const html=fs.readFileSync('tools/art45/gallery.html','utf8').replace('/*ALBUMS*/',JSON.stringify(albums));
  fs.writeFileSync(dir+'index.html',html);
  console.log(dir);

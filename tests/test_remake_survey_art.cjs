@@ -63,7 +63,7 @@ const threads=fs.readFileSync(path.join(root,'docs/verification/art47/threads.cs
 assert.equal(threads.length,264);
 for(const row of crowns){
  const id=row.split(',')[0];
- if(id==='ganlu')continue; // Controlled by the two original splines below.
+ if(id==='ganlu')continue; // The moving strands are checked by arc length below.
  const lengths=[];
  for(const side of ['front','rear']){
   const list=threads.filter(t=>t[0]===id&&t[1]===side);
@@ -80,13 +80,13 @@ for(const row of crowns){
   }
   lengths.push(+list[0][7]);
  }
- if(id==='record-062')assert.deepEqual(lengths,[320,320],id);
- else if(id==='record-163')assert.deepEqual(lengths,[282,282],id);
- else assert.equal(lengths[1],lengths[0]*.75,id);
+ assert.equal(lengths[0],lengths[1],id);
+ if(id==='record-062')assert.equal(lengths[0],320,id);
+ if(id==='record-163')assert.equal(lengths[0],282,id);
 }
 // Ganlu has two opposed sweeps, not the static vertical court curtains.
 // The rear three attachment points are hidden by the emperor's hair.
-const strands=fs.readFileSync(path.join(root,'docs/verification/art40/ganlu.csv'),'utf8')
+const strands=fs.readFileSync(path.join(root,'docs/verification/art47/ganlu.csv'),'utf8')
  .trim().split(/\r?\n/).slice(1).map(row=>row.split(','));
 assert.equal(strands.length,24);
 for(const side of ['front','rear']){
@@ -94,6 +94,7 @@ for(const side of ['front','rear']){
  assert.equal(group.length,12);
  const front=side==='front';
  const [left,top,right,bottom]=front?[353,253,541,257]:[543,490,711,495];
+ const tips=[];
  for(const [i,entry] of group.entries()){
   const [index,x,y,x1,y1,x2,y2,tx,ty]=entry.slice(1).map(Number);
   const t=(i+.5)/12;
@@ -101,6 +102,19 @@ for(const side of ['front','rear']){
   assert(Math.abs(x-left-t*(right-left))<.001 && Math.abs(y-top-t*(bottom-top))<.001);
   assert(front ? tx<x2 && x2<x1 && x1<x : tx>x2 && x2>x1 && x1>x);
   assert(y1>y && ty>y && (front ? tx<x-150 : tx>x+60));
+  // Independently measure the emitted curves by subdividing the painted
+  // path. The renderer itself integrates the speed of the cubic.
+  let px=x,py=y,length=0;
+  for(let j=1;j<=2048;j++){
+   const v=j/2048,u=1-v;
+   const at=(a,b,c,d)=>a*u**3+3*b*u*u*v+3*c*u*v*v+d*v**3;
+   const nx=at(x,x1,x2,tx),ny=at(y,y1,y2,ty);
+   length+=Math.hypot(nx-px,ny-py);
+   px=nx;py=ny;
+  }
+  assert(Math.abs(length-232)<.002,side+' '+index+' arc length '+length);
+  assert(tips.every(([a,b])=>Math.hypot(tx-a,ty-b)>13),'overlapping terminal beads');
+  tips.push([tx,ty]);
  }
  // Outermost rear tips curl upwards, the lower strands still trail down.
  if(!front)assert(group.filter(r=>+r[9]<+r[7]).length>=3);

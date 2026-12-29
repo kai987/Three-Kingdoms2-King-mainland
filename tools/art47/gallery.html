@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三国志 · 封面校阅</title>
+<title>三国志 · 封面与帝服校阅</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#111716;color:#efe7d6;font:16px/1.55 system-ui,sans-serif}
 main,header{max-width:1536px;margin:auto;padding:0 clamp(12px,3.5vw,60px)}
@@ -16,6 +16,7 @@ article{padding:25px 0 34px;border-top:1px solid #5f553f;scroll-margin-top:4px}
 figure{margin:0;min-width:0}figcaption{font-size:14px;letter-spacing:.07em;color:#d3c6ae;padding:5px 0}
 img{display:block;width:100%;height:auto;cursor:zoom-in}figure a{padding:0;display:block}
 .detail{max-width:1000px;margin-inline:auto}.detail img{aspect-ratio:1}
+.mirror{transform:scaleX(-1)}
 .toolbar{justify-content:flex-end;font-size:15px}.toolbar a:first-child{margin-right:auto}
 dialog{padding:0;border:0;max-width:100%;max-height:100dvh;background:#101413;color:inherit;width:100%}
 dialog::backdrop{background:#060908f5}dialog img{object-fit:contain;height:calc(100dvh - 96px);cursor:pointer}
@@ -25,9 +26,9 @@ dialog nav{padding:6px 16px;justify-content:center}strong{font-weight:500;color:
 dialog img{height:calc(100dvh - 128px)}.detail{gap:6px}header{padding-top:20px}figcaption{font-size:13px}}
 </style>
 <header id="top">
-<h1>三国志 · 封面校阅</h1>
-<p>两幅重绘，一幅更换冠服，十二幅冕旒修订。点图放大，在相同位置切换版本。</p>
-<nav><a href="#191-10">二袁</a><a href="#record-179">狄道</a><a href="#record-155">辅政</a><a href="#record-062">曹丕受禅</a><a href="#record-163">武昌称帝</a><a href="#ganlu">甘露之变</a><a href="style.webp">画风参照</a></nav>
+<h1>三国志 · 封面与帝服校阅</h1>
+<p>十二幅封面、十九张帝服像，冕冠前后各十二旒等长。挂点有高低，后旒可被发髻遮挡。点图放大，原位切换对比。</p>
+<nav><a href="#record-163">冕冠封面</a><a href="#royal-4">帝服画像</a><a href="#record-062">曹丕受禅</a><a href="#ganlu">甘露之变</a><a href="#191-10">二袁</a><a href="#record-179">狄道</a><a href="#record-155">辅政</a><a href="style.webp">画风参照</a></nav>
 </header>
 <main></main>
 <dialog><nav><strong></strong><button id="toggle">切换版本</button><a id="original">查看原图</a><button id="close">关闭</button></nav><img alt="放大对比"></dialog>
@@ -40,12 +41,14 @@ const notes={
  'record-155':'刘禅穿绛纱袍，戴通天冠。冠带顺着发际线收至耳上，前饰金博山。点开局部可切换到最早的旧帽。',
  'record-062':'曹丕冕冠前后各十二旒。后旒原为前旒的四分之三，现已补至等长。两排各从冕板短边的挂点量到末珠。',
  'record-163':'前后各十二旒，从各自的短边量起等长。冕板有倾角，两排末珠随之错落。',
- 'ganlu':'保留遇刺时前旒甩出、后旒回扬的弧线，收敛珠光。'
+ 'ganlu':'遇刺时前旒甩出、后旒回扬。沿每条弧线从挂点量到末珠，二十四串等长。',
+ 'royal-4':'以下十九张帝服按游戏中的朝向显示。切换版本时可对照后旒与横簪、鬓发的遮挡。'
 };
 let variants=[],index=0;
 function show(){
  const [src,label]=variants[index];
  dialog.querySelector('img').src=src;
+ dialog.querySelector('img').classList.toggle('mirror',items.some(o=>o.mirror&&src.endsWith('/'+o.id+'.webp')));
  dialog.querySelector('strong').textContent=label;
  document.getElementById('original').href=src;
 }
@@ -53,7 +56,7 @@ function swap(){index=(index+1)%variants.length;show()}
 document.querySelector('#toggle').onclick=dialog.querySelector('img').onclick=swap;
 document.querySelector('#close').onclick=()=>dialog.close();
 document.addEventListener('keydown',e=>{if(dialog.open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();swap()}});
-for(const {id,title,detail} of items){
+for(const {id,title,detail,portrait,mirror} of items){
  const el=document.createElement('article');el.id=id;
  el.innerHTML='<h2>'+title+'</h2>'+(notes[id]?'<p>'+notes[id]+'</p>':'');
  const file='/'+id+'.webp';
@@ -70,7 +73,8 @@ for(const {id,title,detail} of items){
    }
    links.slice(0,2).forEach(([src,caption],i)=>{
      const f=document.createElement('figure');
-     f.innerHTML='<figcaption>'+caption+'</figcaption><a href="'+src+'"><img alt="'+title+' '+caption+'" width="1672" height="'+(crop?1672:941)+'"></a>';
+     f.innerHTML='<figcaption>'+caption+'</figcaption><a href="'+src+'"><img alt="'+title+' '+caption+'" width="1672" height="'+(crop||portrait?1672:941)+'"></a>';
+     if(mirror)f.querySelector('img').classList.add('mirror');
      f.querySelector('a').onclick=e=>{
        if(e.metaKey||e.ctrlKey)return;
        e.preventDefault();index=i;variants=links.map(([u,s])=>[u,title+' · '+s]);show();dialog.showModal();
@@ -82,7 +86,7 @@ for(const {id,title,detail} of items){
  const bar=document.createElement('div');bar.className='toolbar';
  bar.innerHTML='<a href="#top">回到目录</a>'+(id==='191-10'?'<a href="before/191-10.webp">上一版捧信图</a>':'')+
    (id==='record-155'?'<a href="prior/record-155.webp">旧帽局部</a><a href="crown.webp">通天冠样图</a>':'')+
-   '<a href="after'+file+'">标准图</a><a href="large'+file+'">4K 放大版</a>';
+   (portrait?'<a href="after'+file+'">1080 × 1080 原图</a>':'<a href="after'+file+'">标准图</a><a href="large'+file+'">4K 放大版</a>');
  el.appendChild(bar);main.appendChild(el);
 }
 if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
