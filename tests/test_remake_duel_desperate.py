@@ -14,7 +14,7 @@ from remake import presentation
 from remake.officers import OfficerProfile
 import test_remake_tactical_ai as tactical_fixture
 from test_remake_tactical_ai import battle, actors, successful_rng
-from campaign_fixtures import pre_relationship_opening, pre_city_development_opening, pre_battle_provisions, pre_directional_deployment
+from campaign_fixtures import archived_staff_opening, pre_relationship_opening, pre_city_development_opening, pre_battle_provisions, pre_directional_deployment
 
 
 def active_duel(seed, *, own_health=80, enemy_health=80, round_number=1):
@@ -171,7 +171,11 @@ class DesperateDuelTests(unittest.TestCase):
                 current_catalog = tactical_fixture.controlled_catalog
 
                 def original_stat_catalog():
+                    from dataclasses import replace
                     catalog = current_catalog()
+                    self.assertEqual(catalog.rules.city_officer_capacity, 100)
+                    catalog.rules = replace(catalog.rules, city_officer_capacity=99)
+                    catalog.data['rules']['city_officer_capacity'] = 99
                     for ident, person in catalog.by_id.items():
                         previous = person['pre_campaign_stat_policy_v1']
                         person['profile'] = deepcopy(previous['profile'])
@@ -183,7 +187,7 @@ class DesperateDuelTests(unittest.TestCase):
                 # its opening inputs only; ordinary duel/allegiance services
                 # remain unmodified and complete output hashes stay frozen.
                 with patch.object(tactical_fixture, 'controlled_catalog', side_effect=original_stat_catalog), \
-                        pre_relationship_opening(), pre_city_development_opening(), pre_battle_provisions(), pre_directional_deployment():
+                        archived_staff_opening(), pre_relationship_opening(), pre_city_development_opening(), pre_battle_provisions(), pre_directional_deployment():
                     game = active_duel(row['seed'])
                     game.state.battle['extended'].pop('experience_v1')
                     orders_before = deepcopy(game.state.extension['command_books'])

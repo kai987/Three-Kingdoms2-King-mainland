@@ -1,5 +1,8 @@
 """Keep real current-weather funds aligned with the independent node rule."""
-from dataclasses import asdict
+from dataclasses import asdict, replace
+from contextlib import contextmanager
+from campaign_fixtures import archived_staff_opening
+import node_refill_affordability_fixture as fixture
 import unittest
 from unittest.mock import patch
 
@@ -13,7 +16,30 @@ from remake import facilities, officers, scholarship, treasures
 from remake.campaign import digest
 
 
+@contextmanager
+def historical_opening():
+    """Keep the signed 5.46–5.67 capacity and clerk inputs only for the old hashes."""
+    current = fixture.cold_catalog
+    supply = fixture.resupply_catalog
+
+    def stored():
+        catalog = supply()
+        catalog.data['rules']['city_officer_capacity'] = 99
+        return catalog
+
+    def previous(**kwargs):
+        catalog = current(**kwargs)
+        catalog.rules = replace(catalog.rules, city_officer_capacity=99)
+        catalog.data['rules']['city_officer_capacity'] = 99
+        return catalog
+
+    with (archived_staff_opening(), patch.object(fixture, 'resupply_catalog', stored),
+          patch.object(fixture, 'cold_catalog', previous)):
+        yield
+
+
 class NodeRefillAffordability(unittest.TestCase):
+    @historical_opening()
     def test_previous_cold_opening_preserves_the_original_digest(self):
         # Replay the 5.46 rules only for this old input. The actual four
         # combinations below use the current ratings and treasury.
@@ -29,6 +55,7 @@ class NodeRefillAffordability(unittest.TestCase):
               patch.object(treasures, '_governor', prior_governor)):
             self.assertEqual(digest(opening().to_dict()), STATE_546)
 
+    @historical_opening()
     def test_cold_opening_only_changes_facility_schema_since_566(self):
         with patch.object(facilities, 'SCHEMA', scholarship.LEGACY):
             old = opening().to_dict()
@@ -37,6 +64,10 @@ class NodeRefillAffordability(unittest.TestCase):
         self.assertEqual(opening().to_dict(), old)
 
     def test_formal_preview_and_actual_cold_node_four_combinations(self):
+        with historical_opening():
+            legacy = opening()
+            self.assertEqual(legacy.catalog.sha256, fixture.CATALOG_567)
+            self.assertEqual(digest(legacy.to_dict()), fixture.STATE_567)
         data = primary(expect=(True,False,True,False))
         arm_with_node = data['arms'][1]
         self.assertEqual(arm_with_node['query_counts'],dict(weights=[[0,10],[10,30]],absent=1))

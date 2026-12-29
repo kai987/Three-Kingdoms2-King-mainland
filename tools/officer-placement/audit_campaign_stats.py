@@ -177,7 +177,8 @@ def audit():
         catalog = session.catalogs[scenario_id]
         compiled_people = {person['person_id']: person for person in compiled_catalog['people']}
         data = catalog.data
-        check(catalog.rules.city_officer_capacity == 99, scenario_id + ': city capacity changed')
+        check(compiled_catalog['rules']['city_officer_capacity'] == 99, scenario_id + ': stored capacity changed')
+        check(catalog.rules.city_officer_capacity == 100, scenario_id + ': city capacity changed')
         check(catalog.rules.battle_officers_per_side == 10, scenario_id + ': battle capacity changed')
         check(set(compiled_people) == set(people), scenario_id + ': canonical person set changed')
         guandu = scenario_id == 'mainland200-01'
@@ -288,7 +289,7 @@ def audit():
         for city_id, city in state.cities.items():
             check(city.owner == data['initial_owners'][city_id], scenario_id + ': opening ownership changed')
             check(city.roster.officer_ids == expected_rosters[city_id], scenario_id + ': opening roster changed')
-            check(len(city.roster.officer_ids) <= 99, scenario_id + ': city over capacity')
+            check(len(city.roster.officer_ids) <= catalog.rules.city_officer_capacity, scenario_id + ': city over capacity')
         for ident, officer in sorted(state.officers.items()):
             pid = officer.person_id
             if pid == LING:
@@ -349,7 +350,7 @@ def audit():
             response = session.preview_city(scenario_id, city_id)
             preview = response['city']
             check((response['scenario'], response['year'], response['month'], response['capacity'])
-                  == (scenario_id, state.year, state.month, 99), scenario_id + ': preview date/capacity mismatch')
+                  == (scenario_id, state.year, state.month, catalog.rules.city_officer_capacity), scenario_id + ': preview date/capacity mismatch')
             check(preview['owner'] == city.owner, scenario_id + ': preview owner mismatch')
             check(all(preview[field] == getattr(city, field) for field in ('gold', 'grain', 'reserves')),
                   scenario_id + ': preview stocks mismatch')
@@ -387,7 +388,7 @@ def audit():
             relationship_exceptions=counts['relationship_exceptions'],
             relationship_loyalty_increased=counts['relationship_loyalty_increased'],
             virtue_coverage=dict(san14_charisma=charisma_count, missing_charisma_default60=fallback_count),
-            city_capacity=99, battle_capacity=10,
+            city_capacity=catalog.rules.city_officer_capacity, battle_capacity=catalog.rules.battle_officers_per_side,
             preview_cities_checked=len(state.cities), preview_officers_checked=len(starts),
             preview_rng_unchanged=True, preview_save_bytes_unchanged=True,
             save_roundtrip_bytes_equal=True, save_health_loyalty_preserved=True,

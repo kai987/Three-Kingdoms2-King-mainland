@@ -57,7 +57,7 @@ class DlcCampaignTests(unittest.TestCase):
                 sources = [meta.get('official_source', ''), *meta.get('source_urls', [])]
                 self.assertIn('https://www.gamecity.com.tw/sangokushi14/scenario.html', sources)
                 self.assertEqual(len(data['people']), 1083)
-                self.assertEqual(data['rules']['city_officer_capacity'], 99)
+                self.assertEqual(data['rules']['city_officer_capacity'], 100)
                 self.assertEqual(data['rules']['battle_officers_per_side'], 10)
 
     def test_tongguan_and_entry_into_shu_keep_their_dates_through_new_and_save_restore(self):

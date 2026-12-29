@@ -102,7 +102,7 @@ class RetainerOpeningTests(unittest.TestCase):
                 self.assertEqual(tuple(catalog.ids), (*self.pool['order'], *supplement))
                 self.assertEqual(set(catalog.data['era_assignments']), set(self.people) | set(supplement))
                 self.assertEqual(set(catalog.data['appearance_windows']), set(self.people) | set(supplement))
-                self.assertEqual(catalog.rules.city_officer_capacity, 99)
+                self.assertEqual(catalog.rules.city_officer_capacity, 100)
                 self.assertEqual(catalog.rules.battle_officers_per_side, 10)
 
     def test_190_and191_independent_lords_receive_their_named_retainers(self):
@@ -191,7 +191,7 @@ class RetainerOpeningTests(unittest.TestCase):
                 memberships = [ident for city in game.state.cities.values()
                                for ident in city.roster.officer_ids]
                 self.assertEqual(len(memberships), len(set(memberships)))
-                self.assertTrue(all(len(c.roster.officer_ids) <= 99 for c in game.state.cities.values()))
+                self.assertTrue(all(len(c.roster.officer_ids) <= game.catalog.rules.city_officer_capacity for c in game.state.cities.values()))
                 expected = dict(materials[catalog.data['id']])
                 # The retainer review was frozen before these cities were added.
                 for city in ('shuofang', 'wuyuan', 'yunzhong', 'donglai', 'langya', 'taishan',

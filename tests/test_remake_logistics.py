@@ -670,7 +670,7 @@ class LogisticsTests(unittest.TestCase):
     def test_full_destination_accepts_cargo_without_inserting_escorts_or_repeating_delivery(self):
         game = self.game()
         self.dispatch(game)
-        self.fill(game, 'nanjun', 99)
+        self.fill(game, 'nanjun', game.catalog.rules.city_officer_capacity)
         self.advance_due(game)
         row = game.state.extension['logistics']['convoys'][0]
         self.assertEqual(row['status'], 'returning');self.assertTrue(row['delivery_done'])
@@ -680,7 +680,7 @@ class LogisticsTests(unittest.TestCase):
         self.assertEqual(before, game.export_save())
         self.advance_due(game)
         self.assertFalse(game.state.extension['logistics']['convoys'])
-        self.assertEqual(game._city_occupancy(game.state, game.state.cities['nanjun']), 99)
+        self.assertEqual(game._city_occupancy(game.state, game.state.cities['nanjun']), game.catalog.rules.city_officer_capacity)
         self.assertGreater(game.state.extension['logistics']['receipts'][str(999)], game.state.turn)
 
     def test_sea_requires_explicit_policy_and_weather_is_applied_once_while_waiting(self):
@@ -692,7 +692,7 @@ class LogisticsTests(unittest.TestCase):
         self.dispatch(game, mode='fastest')
         game.state.cities['nanjun'].gold=logistics.LIMIT
         self.assertEqual(game.state.rng.draws, draws + 1)
-        self.fill(game, 'nanjun', 99)
+        self.fill(game, 'nanjun', game.catalog.rules.city_officer_capacity)
         self.advance_due(game)
         row = game.state.extension['logistics']['convoys'][0]
         self.assertEqual(row['status'], 'waiting')

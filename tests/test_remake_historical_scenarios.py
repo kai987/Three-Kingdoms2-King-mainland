@@ -520,7 +520,7 @@ class HistoricalScenarioTests(unittest.TestCase):
                 game = Campaign(catalog)
                 game.state = game._new(next(iter(catalog.factions)), 2026)
                 game.validate(game.state)
-                self.assertEqual(catalog.rules.city_officer_capacity, 99)
+                self.assertEqual(catalog.rules.city_officer_capacity, 100)
                 self.assertEqual(catalog.rules.battle_officers_per_side, 10)
                 for metadata in visible_factions(catalog):
                     faction=metadata["id"]
@@ -528,7 +528,7 @@ class HistoricalScenarioTests(unittest.TestCase):
                                      'An opening capital must still belong to its displayed faction')
                 seen = set()
                 for city in game.state.cities.values():
-                    self.assertLessEqual(len(city.roster.officer_ids), 99)
+                    self.assertLessEqual(len(city.roster.officer_ids), catalog.rules.city_officer_capacity)
                     for ident in city.roster.officer_ids:
                         self.assertNotIn(ident, seen)
                         seen.add(ident)

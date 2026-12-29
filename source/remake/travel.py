@@ -1167,7 +1167,7 @@ class TravelCampaign:
                 if (offer := self._allied_attack_info(state, state.cities[key], state.player)) is not None}
         return result
 
-    def _python_travel_view(self, state, *, denied=None):
+    def _python_travel_view(self, state, *, denied=None, army=True):
         """Quote each friendly route tree once, without advancing saved RNG."""
         from .route_hazards import evaluate_leg
         quotes={}
@@ -1180,7 +1180,8 @@ class TravelCampaign:
             return result
         if denied is None:
             denied = route_network.denied(self, state, state.player, attacks=True)
-        graph = self._python_route_graph(state, denied=denied, profile=terrain_march.column(state, ()))
+        profile = terrain_march.column(state, ()) if army else None
+        graph = self._python_route_graph(state, denied=denied, profile=profile)
         routes, _, prepared = graph
         adjacency = {key: [] for key in state.cities}
         duration = {}

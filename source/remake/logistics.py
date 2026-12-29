@@ -9,7 +9,7 @@ from contextvars import ContextVar
 
 from . import han_court, seismic_field
 from . import public_granary, route_network
-from . import grain_units
+from . import grain_units, terrain_march
 from .errors import GameError
 from . import winter_climate, winter_travel, winter_weather
 from . import command_books, logistics_rules, historical_campaigns, logistics_strategy, transport_capacity
@@ -968,7 +968,11 @@ def treasure_transport(game, state, city_id, *, quote_cache=None):
     if common is None:
         quote_cache = dict(quotes=None,engines={}) if quote_cache is None else quote_cache
         if quote_cache['quotes'] is None:
-            quote_cache['quotes'] = game._travel_view(state)['travel_quotes']
+            # A segmented army route prices the soldiers, not the freight.
+            # Build the convoy batch lazily, once for this view and both legs.
+            routes = (game._python_travel_view(state, army=False) if state.extension.get(terrain_march.FIELD)
+                      else game._travel_view(state))
+            quote_cache['quotes'] = routes['travel_quotes']
         quotes = quote_cache['quotes']
     for target in sorted(state.cities.values(), key=lambda city: city.id):
         if target.id == city_id or target.owner != source.owner:
@@ -2365,7 +2369,8 @@ def view(game, state, *, travel_quotes=None):
     # and prepared directions for this view only, including the return trips.
     treasure_game = copy(game)
     treasure_game._ai_routes = (game.catalog.data, {})
-    treasure_quote_cache = dict(quotes=travel_quotes,engines={})
+    treasure_quote_cache = dict(quotes=None if state.extension.get(terrain_march.FIELD) else travel_quotes,
+                                engines={})
     for key, city in state.cities.items():
         policy = pool['cities'][key]['policy']
         proposed, reason = (preview(game, state, key) if city.owner == state.player and policy['enabled']

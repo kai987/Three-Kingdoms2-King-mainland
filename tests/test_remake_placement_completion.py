@@ -98,7 +98,7 @@ class PlacementCompletionTests(unittest.TestCase):
                 self.assertEqual(data['id'], f'mainland{date[0]}-{date[1]:02d}' + ('-' + date[2] if len(date) == 3 else ''))
                 self.assertEqual(data['schema'], 'tk2-campaign-v1')
                 self.assertNotIn('content_generation', data)
-                self.assertEqual(catalog.rules.city_officer_capacity, 99)
+                self.assertEqual(catalog.rules.city_officer_capacity, 100)
                 self.assertEqual(catalog.rules.battle_officers_per_side, 10)
                 runan_person = 'historical-cai-yang-runan'
                 supplement = {runan_person: 1199} if date == (200, 1) else {}
@@ -185,7 +185,7 @@ class PlacementCompletionTests(unittest.TestCase):
                         self.assertNotIn(ident, game.state.officers, (date, definition.name, assignment['status']))
                 roster_people = []
                 for city in game.state.cities.values():
-                    self.assertLessEqual(len(city.roster.officer_ids), 99)
+                    self.assertLessEqual(len(city.roster.officer_ids), catalog.rules.city_officer_capacity)
                     roster_people.extend(city.roster.officer_ids)
                     for ident in city.roster.officer_ids:
                         self.assertEqual(game.state.officers[ident].faction_id, city.owner)
@@ -223,23 +223,23 @@ class PlacementCompletionTests(unittest.TestCase):
                     self.assertIsNotNone(first_future_entry(catalog, pid), definition.name)
         self.assertGreater(future_count, 1000)
 
-    def test_99_person_roster_boundary_preserves_the10_person_battle_limit(self):
+    def test_100_person_roster_boundary_preserves_the10_person_battle_limit(self):
         game = self.game((217, 7))
         side = Counter(o.faction_id for o in game.state.officers.values()
                        if o.faction_id and o.troops > 0).most_common(1)[0][0]
         ids = [i for i, o in game.state.officers.items() if o.faction_id == side and o.troops > 0]
-        self.assertGreaterEqual(len(ids), 100)
-        # Real people/profiles, isolated roster-service objects: a failed100th
+        self.assertGreaterEqual(len(ids), 101)
+        # Real people/profiles, isolated roster-service objects: a failed 101st
         # transfer must leave both lists intact, not silently drop a person.
-        destination = CityRoster('capacity-fixture', ids[:99], game.catalog.rules)
-        source = CityRoster('source-fixture', [ids[99]], game.catalog.rules)
+        destination = CityRoster('capacity-fixture', ids[:100], game.catalog.rules)
+        source = CityRoster('source-fixture', [ids[100]], game.catalog.rules)
         before = source.officer_ids[:], destination.officer_ids[:]
         with self.assertRaises(CapacityError):
             transfer_officers(source, destination, source.officer_ids)
         self.assertEqual((source.officer_ids, destination.officer_ids), before)
         destination.officer_ids.pop()
         transfer_officers(source, destination, source.officer_ids)
-        self.assertEqual(len(destination.officer_ids), 99)
+        self.assertEqual(len(destination.officer_ids), 100)
         self.assertFalse(source.officer_ids)
         self.assertEqual(select_deployment(destination, destination.officer_ids[:10], game.state.officers),
                          tuple(destination.officer_ids[:10]))
@@ -347,7 +347,7 @@ class PlacementCompletionTests(unittest.TestCase):
                     session.load_save(invalid, session.revision)
                 self.assertEqual(session.export_save(), saved)
                 self.assertEqual(session.revision, revision)
-                self.assertEqual(session.game.catalog.rules.city_officer_capacity, 99)
+                self.assertEqual(session.game.catalog.rules.city_officer_capacity, 100)
 
     def test_short_natural_campaign_progress_keeps_capacity_and_save_contracts(self):
         for date in ((184, 2), (217, 7), (249, 1)):
@@ -386,7 +386,7 @@ class PlacementCompletionTests(unittest.TestCase):
                     self.fail(phase)
             self.assertGreaterEqual(game.state.turn, target_turn, (date, game.state.phase))
             game.validate(game.state)
-            self.assertTrue(all(len(c.roster.officer_ids) <= 99 for c in game.state.cities.values()))
+            self.assertTrue(all(len(c.roster.officer_ids) <= game.catalog.rules.city_officer_capacity for c in game.state.cities.values()))
             saved = game.export_save()
             restored = Campaign(game.catalog)
             restored.load_save(saved, 0)

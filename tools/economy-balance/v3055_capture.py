@@ -204,7 +204,7 @@ def rule_probes():
         probe(winter_travel.medium, 'weather_detail', 'part row snow road ice_status speed ration cargo'),
         probe(winter_travel.wait_rate, 'weather_detail', 'region snow'),
         probe(city_economy.settle_turn_grain, 'command', lines={
-            'paid = min(required, city.grain)': 'before_city_meal',
+            'paid = min(due, city.grain)': 'before_city_meal',
             'if not missing:': 'after_city_meal',
         }, result=False),
     ))
@@ -502,9 +502,14 @@ class Capture:
         if tag in {'before_city_meal','after_city_meal'}:
             if d['key'] not in FOCUS_CITIES:
                 return None
+            # The food trial can satisfy part of required before the grain debit.
+            # paid and missing still belong to the previous city at the first mark.
+            fields = 'population residents installment required due'
+            if tag == 'after_city_meal':
+                fields += ' paid missing'
             return dict(city=freeze(d['city']), tick=state.turn*10,
                         garrison=d['garrisons'][d['key']], active=d['stationed_before'][d['key']],
-                        **selected(d,'population residents installment required paid missing'))
+                        **selected(d,fields))
         if group=='march':
             values=selected(d,'tick target city_id progress distance position end region dynamic divisor '
                 'units troops ids reserves upcoming blocked changed_target frost budget leg_budget wanted '

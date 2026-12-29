@@ -198,7 +198,19 @@ class RoadSafetyTests(unittest.TestCase):
                 self.assertEqual(sha256(fixture.read_bytes()).hexdigest(),case['input_sha256'])
                 with gzip.open(fixture,'rt',encoding='utf-8') as stream:
                     envelope=json.load(stream)
+                # Both arms predate realm-wide hiring and the 100-seat roster.
+                # Keep the historical inputs and compare the full archived hashes.
+                from dataclasses import replace
+                from campaign_fixtures import archived_staff_opening
+                from remake import realm_support
+                # The 5.55 historical arm sent a defeated last garrison through
+                # the ordinary retreat/capture service, before realm absorption.
+                stack.enter_context(patch.object(realm_support, 'last_city', return_value=None))
+                stack.enter_context(archived_staff_opening())
                 scenario=Catalog(ROOT/'game/data/campaigns'/(case['scenario']+'.json'))
+                self.assertEqual(scenario.rules.city_officer_capacity,100)
+                scenario.rules=replace(scenario.rules,city_officer_capacity=99)
+                scenario.data['rules']['city_officer_capacity']=99
 
                 def loaded():
                     game=Headless(scenario,record_journal=False)

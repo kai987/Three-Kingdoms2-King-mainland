@@ -230,7 +230,7 @@ class CampaignStatPolicyTests(unittest.TestCase):
         matches = mismatches = free = 0
         for catalog in session.catalogs.values():
             with self.subTest(scenario=catalog.data['id']):
-                self.assertEqual(catalog.rules.city_officer_capacity, 99)
+                self.assertEqual(catalog.rules.city_officer_capacity, 100)
                 self.assertEqual(catalog.rules.battle_officers_per_side, 10)
                 faction = next(iter(catalog.factions))
                 session.command('new', dict(scenario=catalog.data['id'], faction=faction, seed=2026), session.revision)

@@ -175,7 +175,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         for identity in ('0521', '0952', '0553', '0032'):
             key = 'san14-candidate-' + identity
             self.assertIn(key, people)
-            for tier, pixels in (('', 887 if identity == '0553' else 1254), ('thumb/', 176)):
+            for tier, pixels in (('', 1080), ('thumb/', 176)):
                 name = f'assets/court/rulers/imperial/{tier}{key}.webp'
                 expected['/' + name] = (name, 'image/webp')
                 raw = WEB.safe_read(ROOT / 'game', name)
@@ -192,17 +192,21 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         self.assertFalse(any(path.startswith(('assets/portraits/', 'assets/civil-staff/'))
                              for path in published))
 
-    def test_four_opening_paintings_keep_original_and_offer_uhd(self):
+    def test_four_opening_paintings_keep_compatible_paths_and_offer_uhd(self):
         published = WEB.static_allowlist()
-        seen = set()
+        seen = {}
         for name in ('river-dusk', 'winter-beacon', 'red-fleet', 'spring-town'):
             for folder in ('', 'refined/', '4k/'):
                 path = f'assets/loading/{folder}{name}.webp'
                 self.assertEqual(published[path], path)
                 raw = WEB.safe_read(ROOT / 'game', path)
                 self.assertEqual(self.backdrop_size(raw), (3840,2160) if folder == '4k/' else (1672,941))
-                seen.add(hashlib.sha256(raw).digest())
-        self.assertEqual(len(seen), 12)
+                seen[name, folder] = hashlib.sha256(raw).digest()
+        # Three repainted scenes use the same master for the two 1672px URLs.
+        # No two scenes or UHD exports may collapse onto one another.
+        for name in ('river-dusk', 'red-fleet', 'spring-town'):
+            self.assertEqual(seen[name, ''], seen[name, 'refined/'])
+        self.assertEqual(len(set(seen.values())), 9)
 
     def test_history_chapter_entries_match_the_rules_and_scene_allowlist(self):
         subprocess.run([sys.executable, '-B', 'game/build_history_arc.py', '--check'], cwd=ROOT, check=True)
