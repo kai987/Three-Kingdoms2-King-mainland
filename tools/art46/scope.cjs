@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('fs'),sharp=require('sharp'),{execFileSync}=require('node:child_process');
+const fs=require('fs'),{execFileSync}=require('node:child_process');
 const rev='6ffe4503f12257cdf9292ffb95d1bcb2cbac4f34';
 const original=f=>execFileSync('git',['show',rev+':'+f],{maxBuffer:12<<20});
 const hash=d=>require('node:crypto').createHash('sha256').update(d).digest('hex');
@@ -10,6 +10,7 @@ const scope=Object.entries(base).filter(([i,r])=>CourtRulers[r.key]||CourtCostum
 const ids=scope.filter(i=>!prior['/'+base[i].path]);
 const root='build/art46/';
 async function prepare(){
+ const sharp=require('sharp');
  fs.mkdirSync(root+'ref',{recursive:true});
  const rows={};
  for(const i of [...ids,1169,1172,1175]){
