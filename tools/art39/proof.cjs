@@ -1,4 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict')
+const likeness=require('../art55/proof.cjs')
 const officers=require('../art54/proof.cjs')
 const prior=require('../../docs/verification/art37/installed.json')
 const base=require('../../docs/verification/art37/base.json')
@@ -56,15 +57,18 @@ for(const [id,old] of Object.entries(base)){
  }
  const r=installed[p]
  const bytes=fs.readFileSync(path.join(__dirname,'../../game',p))
- const actual=crypto.createHash('sha256').update(bytes).digest('hex')
- assert(!seen.has(actual),p)
- seen.add(actual)
+ const digest55=crypto.createHash('sha256').update(bytes).digest('hex')
+ assert(!seen.has(digest55),p)
+ seen.add(digest55)
  // Follow the previous digest through the ceremonial headdress repair and
  // the complete three-ruler repaint, without revising the earlier reports.
  const oil=allOils[p]
  assert.equal(!!oils[p],+id>=1169&&+id<=1180,p)
- const currentWidth=bytes.readUInt16LE(26)&16383
- assert.equal(currentWidth,bytes.readUInt16LE(28)&16383,p)
+ const width55=bytes.readUInt16LE(26)&16383
+ assert.equal(width55,bytes.readUInt16LE(28)&16383,p)
+ const edition=likeness.installed[p]
+ if(edition)likeness.verify(p,id,old,digest55,width55)
+ const actual=edition?.base??digest55,currentWidth=edition?.baseSide??width55
  const portrait=officers.installed[p]
  if(oil)assert.equal(portrait,undefined,p)
  else officers.verify(p,id,old,actual,currentWidth)
@@ -141,6 +145,10 @@ for(const [p,row] of Object.entries(officers.installed)){
  installed[p]={...row,old:base[row.id].sha}
 }
 assert.equal(Object.keys(installed).length,1316)
+assert.equal(likeness.available.size,0)
+for(const [p,row] of Object.entries(likeness.installed)){
+ installed[p]={...installed[p],...row,old:base[row.id].sha}
+}
 function current(row){
  const r=installed[row.path]
  if(repairs[row.path]&&!r)return {...row,sha:hash(row.path,row.sha)}
