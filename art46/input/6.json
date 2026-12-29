@@ -1,0 +1,17 @@
+{
+  "name": "6",
+  "refs": [
+    "build/art46/ref/6.png",
+    "build/art46/ref/c6.png",
+    "build/art46/ref/xincheng.png",
+    "build/art46/ref/style.png"
+  ],
+  "prompt": "Paint ONE square 1:1 historical OIL portrait for a late Han / Three Kingdoms strategy game. No text, trim, border or montage. The FIRST source sets the clothing, headdress, age and landscape or palace backdrop only. Your SECOND reference shows this person as painted for a historical scene. Make the PORTRAIT OF THAT SAME PERSON FROM THE SECOND REFERENCE. Match the bone structure, brows, eyelids, nose, lips, facial hair and character in that oil painting, while using a fresh almost-frontal pose. The final three-person sheet is ONLY for brushwork, expression of natural light and consistent close bust framing. Keep the heads in the style sheet separate from the subject’s features. Match the distinctive painterly technique of the penultimate reference, the siege of Xincheng, especially the warm muted daylight, broken edges, natural skin with restrained brush strokes, and distance softened by air. No metallic outline or glossy plastic look. Redesign in this same masterful realist oil style. Natural individuality, expressive eyes, age-appropriate living skin, subtle warm and cool planes, umber ground and deep scumbled shadows, tactile impasto highlights, soft lost-and-found edges, atmospheric recession. Focus the light on the face with restrained earthy colors. No smooth glossy digital skin, comics, oversharpening, gold contours, 3D render, photo or surface filter. Zoom OUT one step from the first reference. Centered bust, full head with entire headgear, both shoulders and a little upper chest shown. Fill the square canvas. Keep a generous 15 percent breathing room of painted background ABOVE highest ornament. Uppermost 15% is empty scenery. Face substantial, both eyes and far cheek clear, eyes level, chin slightly tucked, never look up. Pose adjustment essential: nearly frontal with chin modestly lowered and eyes forward. Keep the individual features of the first image. Show the full hat and upper torso. Liu Bian, adolescent teenage boy in front in the scene, no facial hair. Do not include his older attendant. No rectangular board or bead curtains. Full upper fifteen percent is empty painted scene above highest tip of headwear.",
+  "sha256": "aeb1ea5c9866c8c4c111b7e6656ea6563df41d1b399d60ccd51bb3b29026b11c",
+  "inputs": [
+    "2c3197d54e30e4cd5aabd4c5db3a920202fa337c5c1c5193de064109f558589c",
+    "502261210ec297986dff43654958c2117dd5809a38105a58b038a06adbe8d0d1",
+    "cfd352bb26d0513688d1a9d2b9c561983f03ada3706628601b178a51260b82b2",
+    "44455976a4ad9e61b8eb37973274577d82321cf8faf112966243671871326f7d"
+  ]
+}

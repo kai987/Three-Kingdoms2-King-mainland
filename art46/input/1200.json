@@ -1,0 +1,15 @@
+{
+  "name": "1200",
+  "refs": [
+    "build/art46/input/1199.png",
+    "build/art46/ref/1200.png",
+    "build/art46/ref/xincheng.png"
+  ],
+  "prompt": "Paint a single complete square oil portrait, 1:1, no text, border or montage. Reference ONE is the identity master, preserve the exact face and distinctive features, hair and facial hair. Age and individual facial anatomy EXACTLY as in picture 1. No added ageing. The SECOND is a reference for this change of clothing and new background scene. Last is a reference for natural broken brushwork, earthy shadows, atmospheric space and masterful historical oil painting style only. Maintain the intimate, warmly lit, lifelike realism of the first face. No comic lines or sharpened CGI. Natural level gaze, both eyes clearly visible, chin a few degrees below level, modest 10 degree head turn to the right, not profile. Full cap comfortably inside frame. Paint the undercap stage of a ceremonial coronation portrait, preparatory canvas BEFORE fitting the flat board and hanging beads. No board and ZERO pendants or beads at this stage. The SECOND reference is for the robe embroidery, collar and gold motif on the cap ONLY. His hair is neatly bound under a LOW BLACK LACQUER CYLINDRICAL CAP, center of topknot, only half the width of the head, smooth curved horizontal upper rim trimmed with fine gold, gold band around base and delicate long straight gold hairpin. NO ELABORATE CROWN ON TOP, NO FLAT PLATE, NO STRINGS OF BEADS. VERY IMPORTANT: The entire TOP FIFTH of the painting is JUST the distant background. The upper lip of the little cylinder starts 18% down from the top edge of the canvas, with abundant air above the cap for the later installation of a flat crown board. His eyebrows should be about halfway down the canvas. Ceremonial robe, naturally foreshortened sun and moon emblems on shoulders, gilded dragons, no armor or cloak.  There is nothing above the cylinder. There must be space to fit the board later.",
+  "sha256": "e31cfdbb830106abac90a3289891560f7ec74fa1f322df9f077a5761392c7a14",
+  "inputs": [
+    "716db437714e88196dbdbaf7d427586b6ccb6384719c534eaae767ce793f2afd",
+    "c0cf0211d64a41e5f6c722a5810c4915ca42742992ae7505782d1c8367ee4198",
+    "cfd352bb26d0513688d1a9d2b9c561983f03ada3706628601b178a51260b82b2"
+  ]
+}

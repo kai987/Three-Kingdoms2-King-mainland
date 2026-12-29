@@ -1,0 +1,15 @@
+{
+  "name": "5",
+  "refs": [
+    "build/art46/input/3.png",
+    "build/art46/ref/5.png",
+    "build/art46/ref/xincheng.png"
+  ],
+  "prompt": "Paint a single complete square oil portrait, 1:1, no text, border or montage. Reference ONE is the identity master, preserve the exact face and distinctive features, hair and facial hair. Age and individual facial anatomy EXACTLY as in picture 1. No added ageing. The SECOND is a reference for this change of clothing and new background scene. Last is a reference for natural broken brushwork, earthy shadows, atmospheric space and masterful historical oil painting style only. Maintain the intimate, warmly lit, lifelike realism of the first face. No comic lines or sharpened CGI. Natural level gaze, both eyes clearly visible, chin a few degrees below level, modest 10 degree head turn to the right, not profile. Full cap comfortably inside frame. Full top 14% of canvas only open background. No board, no hanging beads. Copy the high black fluted court headdress, formal robes and color scheme of reference two. ",
+  "sha256": "6a471ec8dc131f0d7d3e25a0150335785c4f5fdc8c5d57c987628c10a72815cc",
+  "inputs": [
+    "44c9ce2a64b51478cc18409da5c7b0ec44e7ffd851c1cbf0090a83ec7b3550fc",
+    "2d3ef00e401777bc688dc987865fc50862fcd0dc85abbb7419954c2a1c7397ab",
+    "cfd352bb26d0513688d1a9d2b9c561983f03ada3706628601b178a51260b82b2"
+  ]
+}

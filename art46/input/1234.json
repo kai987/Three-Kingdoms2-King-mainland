@@ -1,0 +1,15 @@
+{
+  "name": "1234",
+  "refs": [
+    "build/art46/ref/1234.png",
+    "build/art46/ref/xincheng.png",
+    "build/art46/ref/style.png"
+  ],
+  "prompt": "Paint ONE square 1:1 historical OIL portrait for a late Han / Three Kingdoms strategy game. No text, trim, border or montage. The first reference shows this person: keep the same facial identity, age, dress, local headdress, hair, ornaments and background. The final three-person sheet is ONLY for brushwork, expression of natural light and consistent close bust framing. Keep the heads in the style sheet separate from the subject’s features. Match the distinctive painterly technique of the penultimate reference, the siege of Xincheng, especially the warm muted daylight, broken edges, natural skin with restrained brush strokes, and distance softened by air. No metallic outline or glossy plastic look. Redesign in this same masterful realist oil style. Natural individuality, expressive eyes, age-appropriate living skin, subtle warm and cool planes, umber ground and deep scumbled shadows, tactile impasto highlights, soft lost-and-found edges, atmospheric recession. Focus the light on the face with restrained earthy colors. No smooth glossy digital skin, comics, oversharpening, gold contours, 3D render, photo or surface filter. Zoom OUT one step from the first reference. Centered bust, full head with entire headgear, both shoulders and a little upper chest shown. Fill the square canvas. Keep a generous 15 percent breathing room of painted background ABOVE highest ornament. Uppermost 15% is empty scenery. Face substantial, both eyes and far cheek clear, eyes level, chin slightly tucked, never look up. Pose adjustment essential: head very gently rotated by just 12 degrees toward the RIGHT edge of image. BOTH sides of face visible. Lower jaw slightly, horizontal steady gaze. Keep the individual features of the first image. Show the full hat and upper torso.  No rectangular board or bead curtains. Full upper fifteen percent is empty painted scene above highest tip of headwear.",
+  "sha256": "a9c6d5279ef037f2ac06c46593f47f02af48dcf4dbc2bd257228ac94ab1a81d7",
+  "inputs": [
+    "7f1d1a09a101db3084e8d0cb0658a0ce9f07dbc6ac8a80bb73d50c50d59f61f7",
+    "cfd352bb26d0513688d1a9d2b9c561983f03ada3706628601b178a51260b82b2",
+    "44455976a4ad9e61b8eb37973274577d82321cf8faf112966243671871326f7d"
+  ]
+}

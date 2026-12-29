@@ -1,0 +1,17 @@
+{
+  "name": "1238b",
+  "refs": [
+    "build/art46/ref/1238.png",
+    "build/art46/ref/c1238.png",
+    "build/art46/ref/xincheng.png",
+    "build/art46/ref/style.png"
+  ],
+  "prompt": "Paint ONE square 1:1 historical OIL portrait for a late Han / Three Kingdoms strategy game. No text, trim, border or montage. The FIRST source sets the clothing, headdress, age and landscape or palace backdrop only. Your SECOND reference shows this person as painted for a historical scene. Make the PORTRAIT OF THAT SAME PERSON FROM THE SECOND REFERENCE. Match the bone structure, brows, eyelids, nose, lips, facial hair and character in that oil painting, while using a fresh almost-frontal pose. The final three-person sheet is ONLY for brushwork, expression of natural light and consistent close bust framing. Keep the heads in the style sheet separate from the subject’s features. Match the distinctive painterly technique of the penultimate reference, the siege of Xincheng, especially the warm muted daylight, broken edges, natural skin with restrained brush strokes, and distance softened by air. No metallic outline or glossy plastic look. Redesign in this same masterful realist oil style. Natural individuality, expressive eyes, age-appropriate living skin, subtle warm and cool planes, umber ground and deep scumbled shadows, tactile impasto highlights, soft lost-and-found edges, atmospheric recession. Focus the light on the face with restrained earthy colors. No smooth glossy digital skin, comics, oversharpening, gold contours, 3D render, photo or surface filter. Zoom OUT one step from the first reference. Centered bust, full head with entire headgear, both shoulders and a little upper chest shown. Fill the square canvas. Keep a generous 15 percent breathing room of painted background ABOVE highest ornament. Uppermost 15% is empty scenery. Face substantial, both eyes and far cheek clear, eyes level, chin slightly tucked, never look up. Pose adjustment essential: nearly frontal with chin modestly lowered and eyes forward. Keep the individual features of the first image. Show the full hat and upper torso. Ma Chao, white-plumed steel helmet, white cloak and silver lamellar armour, determined eyes, moustache and short chin beard. No rectangular board or bead curtains. Full upper fifteen percent is empty painted scene above highest tip of headwear. IMPORTANT correction for this new painting: CRITICAL: REPLACE the ornate fantasy silver helmet in reference 1 with exactly the plain riveted dark steel helmet with a flowing WHITE horsehair crest, steel cheek guards, and off-white traveling cloak of the warrior pictured in both scenes in reference 2. Please reproduce THAT warrior, the mature weathered Ma Chao with a moustache and beard in the cover picture; override the face in reference 1 entirely. No sculptural animal details. Both eyes visible. Turn 12 degrees toward viewer right, chin slightly down. Frame slightly wider than the reference to leave about 15 percent open air above the entire headwear.",
+  "sha256": "bfae3dc6a282e42264472479eeda1a41103216ffa34e6edb0bec3aaac03a9d93",
+  "inputs": [
+    "e3f5b488d3f0db8eed672b09903f4dc2448d34763ddd62519ec1f9c0a0a1032c",
+    "65bae9b56c11b9f39d58e5f5b9a69143a7cb2262c0b5ea12cca65fa2b3b9cbf6",
+    "cfd352bb26d0513688d1a9d2b9c561983f03ada3706628601b178a51260b82b2",
+    "44455976a4ad9e61b8eb37973274577d82321cf8faf112966243671871326f7d"
+  ]
+}

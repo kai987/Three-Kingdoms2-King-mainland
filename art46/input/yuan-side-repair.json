@@ -1,0 +1,11 @@
+{
+  "name": "yuan-side-repair",
+  "refs": [
+    "build/art46/input/1199.png"
+  ],
+  "prompt": "Extremely precise conservative inpainting of THIS square 1254x1254 portrait. Keep the entire exact same framing, posture, face, brows, hair, coloring, expression, hat, backdrop and painting. Only remove the four long hanging pearl strings dangling down beside the head. Erase the two strands of white pearls suspended from the horizontal gold pin to the viewer LEFT of his face near the ear against the sky, and both strands of hanging white beads to viewer RIGHT from that pin beside his temple. Fill behind with the continuation of the softly oil painted background sky, rooftops and hair. NOTHING hangs down from the gold hairpin. Keep the gold horizontal hairpin and its finials, ruby and crown completely untouched. Do NOT remove his pearl NECKLACE resting on the CHEST. No changes to his face, beard, shoulders, golden robes or chest jewelry. Pixel-aligned restoration, single square picture, no text, no cropping.",
+  "sha256": "de8f5daa6d88d31635afa6ae312b2bd9eba579b36fc365a3432af7c6ffb2475b",
+  "inputs": [
+    "716db437714e88196dbdbaf7d427586b6ccb6384719c534eaae767ce793f2afd"
+  ]
+}

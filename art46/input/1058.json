@@ -1,0 +1,13 @@
+{
+  "name": "1058",
+  "refs": [
+    "build/art46/ref/1058.png",
+    "build/art46/ref/style.png"
+  ],
+  "prompt": "Paint ONE square 1:1 historical OIL portrait for a late Han / Three Kingdoms strategy game. No text, trim, border or montage. The FIRST source is that specific person, a unique face, age, local dress, headwear, hair and jewelry. Preserve all those details and the local setting behind them. The final three-person sheet is ONLY for brushwork, expression of natural light and consistent close bust framing. Do NOT copy the Chinese faces or wardrobes from that style sheet. Redesign in this same masterful realist oil style. Natural individuality, expressive eyes, age-appropriate living skin, subtle warm and cool planes, umber ground and deep scumbled shadows, tactile impasto highlights, soft lost-and-found edges, atmospheric recession. Focus the light on the face with restrained earthy colors. No smooth glossy digital skin, comics, oversharpening, gold contours, 3D render, photo or surface filter. Close centered bust, full head with entire headgear, both shoulders and a little upper chest shown. Fill the square canvas. Keep 12 percent breathing room of painted background ABOVE highest ornament. Face large, both eyes and far cheek clear, eyes level, chin slightly tucked, never look up. Parthian commander with purple fillet and gold torc. Head turned 14 degrees toward viewer right.",
+  "sha256": "30c13ad316324027367e0ee3135b36040fa326be4366cbf8c81a8ccf662270cc",
+  "inputs": [
+    "2d05bf4593c96b9d44ff8598f3f6f3d8fdb4aae5ff9f575eb9c15267f83df5b6",
+    "44455976a4ad9e61b8eb37973274577d82321cf8faf112966243671871326f7d"
+  ]
+}
