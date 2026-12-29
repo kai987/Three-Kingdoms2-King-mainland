@@ -1,0 +1,8 @@
+{
+  "prompt": "Redraw the FIRST image in the realistic historical oil painting style of the SECOND image. Deliver one SQUARE high resolution image minimum 1254×1254. One single portrait, no grid. Paint every sitter anew as a real living historical figure, under rich directional natural lighting, sculpted with fine nuanced brushstrokes, soft shadow edges, layered glazes, restrained ochre and cool earth colors, authentic aged skin and weathered materials, integrated hair, face, armor and atmospheric landscape. Match the museum-quality realist oil technique and warm tonality of image TWO closely, do not copy any person or composition from image two. No comic art, artificial airbrushing or digital sharpening. Preserve all distinct original people in exact order, individual facial identity and eyes, age, expression, gender, ancestry, mood, attire, armor, headdress, hairstyle, beard, colors, head direction and each own scenic background. Tight bust portraits. Each entire hat, hair and plume in frame with a clear margin of 8 percent scenic background above its highest point within its own square. Head level or chin slightly down, NEVER tilted up, subtle 12–18 degree left/right turns same side as the original, face fully visible both eyes. The same individual as a silver-haired older scholar. Match face, eyebrows and exact age. Eyes at camera height.",
+  "refs": [
+    "build/art54/ref/p089.png",
+    "build/art54/ref/oil.png"
+  ],
+  "file": "generated_images/exec-0469116f-6ee4-48c6-90da-c1ea6871b4db.png"
+}
