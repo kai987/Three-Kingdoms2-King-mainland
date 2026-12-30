@@ -251,7 +251,8 @@
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const loc=()=>root.GameI18n.locale;
  const t=(zh,ja)=>loc()==='ja'?ja:zh;
- const label=p=>escape(root.GameI18n.t(p.name));
+ const displayName=p=>p.portrait?root.GameI18n.generatedName(p.name):root.GameI18n.t(p.name);
+ const label=p=>escape(displayName(p));
  const when=m=>Math.floor(m/12)+'年'+(m%12+1)+'月';
  const ended={
   separate:['和離','協議離婚'],repudiate:['休妻','離縁'],dismiss:['遣妾','側室離縁'],break_treaty:['解除聯姻','婚姻解消']
@@ -531,7 +532,7 @@
     focus=id;
     const p=index.people.get(id);
     const title=dialog.querySelector('#dialog-title');
-    title.textContent=root.GameI18n.t(p.name)+' · '+t('家譜','家系図');
+    title.textContent=displayName(p)+' · '+t('家譜','家系図');
     title.dataset.l10nNative=loc();
     draw(host,index,id,opt,steps,scale);
     dialog.scrollTop=0;

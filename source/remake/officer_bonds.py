@@ -11,6 +11,7 @@ from . import civil_staff as staff, command_books, diplomacy
 from .errors import GameError
 
 KINDS = ('peer', 'parent', 'sibling', 'sworn', 'mentor')
+SWORN_TRIO = ('san14-candidate-0952', 'san14-candidate-0147', 'san14-candidate-0656')
 REASONS = (
     'kin',
     'wedding',
@@ -104,11 +105,7 @@ def register_kin(state):
         for a, b in combinations(sorted(children, key=str), 2):
             _edge(data, a, b, 'sibling', 75)
     # A narrative game preset, not additional blood relatives.
-    trio = [
-        by_id[k]
-        for k in ('san14-candidate-0952', 'san14-candidate-0147', 'san14-candidate-0656')
-        if k in by_id
-    ]
+    trio = [by_id[k] for k in SWORN_TRIO if k in by_id]
     for a, b in combinations(trio, 2):
         _edge(data, a, b, 'sworn', 90)
 

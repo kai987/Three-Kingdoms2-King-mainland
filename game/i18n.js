@@ -76,6 +76,16 @@ window.GameI18n=(()=>{
    if(last!==null){out+=last;i=end;}else{const ch=String.fromCodePoint(result.codePointAt(i));out+=stage.characters[ch]??ch;i+=ch.length;}
   }result=out;}return result;
  }
+ // Generated personal names are not UI sentences. Translate the entire
+ // spelling before applying Japanese variants, never a partial term match.
+ const nameForms={德:'徳',關:'関',傳:'伝',廣:'広',國:'国',澤:'沢',龍:'竜',櫻:'桜',
+  榮:'栄',禮:'礼',實:'実',惠:'恵',樂:'楽',學:'学',靜:'静',雙:'双',豐:'豊',亞:'亜',
+  萬:'万',氣:'気',寶:'宝',劍:'剣',鐵:'鉄',濱:'浜',壽:'寿',將:'将',賴:'頼',繪:'絵',
+  齊:'斉',邊:'辺',黑:'黒',黃:'黄'};
+ function generatedName(value,language=locale){
+  const full=traditional(value??'');
+  return language==='ja'?[...full].map(c=>nameForms[c]??c).join(''):full;
+ }
  // Resource vocabulary belongs to the display layer. Match whole labels or
  // quantities, never a bare character inside a person, place or item name.
  // URLs and identifier-like tokens are kept byte-for-byte, including Chinese.
@@ -234,5 +244,5 @@ window.GameI18n=(()=>{
   stages=(conversion.stages||[]).map(stage=>({phrases:trie(stage.phrases),characters:stage.characters||{}}));resources=translations;rebuild();active=true;
   document.addEventListener('change',event=>{if(event.target.matches('#language,[data-language-picker]'))setLocale(event.target.value);});apply();
  });
- return {ready,t,traditional,resourceText,setLocale,registerScenarios,registerMessages,message,apply,missing,get messageIds(){return Object.freeze([...messageCatalog.keys()].sort());},get locale(){return locale;}};
+ return {ready,t,traditional,generatedName,resourceText,setLocale,registerScenarios,registerMessages,message,apply,missing,get messageIds(){return Object.freeze([...messageCatalog.keys()].sort());},get locale(){return locale;}};
 })();

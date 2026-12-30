@@ -315,6 +315,7 @@ font-variant-numeric:tabular-nums
 }
 .roster-scroll{
 overflow:auto;
+isolation:isolate;
 min-height:120px;
 min-width:0;
 max-height:280px;
@@ -338,6 +339,7 @@ font-weight:400;
 border-top:2px solid #000;
 border-bottom:2px solid #000;
 position:sticky;
+z-index:1;
 top:0;
 background:var(--paper)
 }

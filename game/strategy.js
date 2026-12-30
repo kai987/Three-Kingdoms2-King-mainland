@@ -520,11 +520,15 @@
   }
   first.onchange=second.onchange=refresh;refresh();
  }
+ function familyName(p,key=p.key){
+  if(p.portrait||String(key).startsWith('clerk-'))return root.GameI18n.generatedName(p.name);
+  return root.GameI18n.t(p.name);
+ }
  function familyRows(ctx,book){
   const {t}=ctx;
   const parent=key=>{
    const p=book.members[key];
-   return escape(root.GameI18n?.t?.(p.name)??p.name)+(p.alive?' '+p.age+t('歲','歳')+(p.serving?'':p.discharged?t(' · 離職',' · 退職'):t(' · 未入仕',' · 未仕官')):t(' · 已故',' · 死去'));
+   return escape(familyName(p,key))+(p.alive?' '+p.age+t('歲','歳')+(p.serving?'':p.discharged?t(' · 離職',' · 退職'):t(' · 未入仕',' · 未仕官')):t(' · 已故',' · 死去'));
   };
   const yearMonth=m=>Math.floor(m/12)+'年'+(m%12+1)+'月';
   return book.families.map(row=>{
@@ -543,7 +547,7 @@
      const source=Object.entries(k.origin).sort((a,b)=>b[1]-a[1]).map(([key,n])=>birthAreas[key]+' '+(Math.round(n*1000/1024)/10)+'%').join(' · ');
      const status=!k.alive?t('已故','死去'):k.serving?t('已入仕','仕官済み'):k.age<15?t('未入仕 · 成人像','未仕官・成人時の姿'):t('等待空位','空席待ち');
      const multiple=k.multiple>1?' · '+(t(k.multiple+'胞胎 · 第'+k.order+'人',k.multiple+'つ子・'+k.order+'人目')):'';
-     return '<div class="family-child">'+portrait+'<div><strong>'+escape(k.name)+'</strong>'+multiple+' · '+(k.female?'女':'男')+' · '+k.age+t('歲','歳')+' · '+status+
+     return '<div class="family-child">'+portrait+'<div><strong>'+escape(familyName(k))+'</strong>'+multiple+' · '+(k.female?'女':'男')+' · '+k.age+t('歲','歳')+' · '+status+
       '<br>'+yearMonth(k.birth)+t(' 生',' 生まれ')+' · '+escape(source)+'<br>'+
       ['統','武','知','政','魅'].map((label,i)=>label+' '+k.stats[i]).join('　')+'</div></div>';
     }).join('')+'</details>';
@@ -701,11 +705,11 @@
    .sort((a,b)=>(person.bonds?.[b.key]||0)-(person.bonds?.[a.key]||0)||Math.abs(a.age-person.age)-Math.abs(b.age-person.age));
  }
  function describePerson(ctx,p){
-  return (root.GameI18n?.t?.(p.name)??p.name)+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
+  return familyName(p)+' · '+(p.female?'女':'男')+' '+p.age+ctx.t('歲','歳')+' · '+
    (p.owner!==ctx.game.player?ctx.faction(p.owner)+' · ':'')+ctx.city(p.city)+
    (p.previous==='widowed'?ctx.t(' · 喪偶',' · 死別'):p.previous==='divorced'?ctx.t(' · 已離異',' · 離縁済み'):'')+
    (p.children?ctx.t(' · 子女 ',' · 子 ')+p.children:'')+
-   (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):(p.uncommissioned||p.profile)?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.recruit==='prisoner'?ctx.t(' · 我方俘虜',' · 捕虜'):p.recruit?ctx.t(' · 亡國在野',' · 滅亡勢力の在野武将'):'')+(p.ruler?' · 君主':'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
+   (p.pool_only?ctx.t(' · 文吏候選',' · 文吏候補'):p.discharged?ctx.t(' · 離職',' · 退職'):(p.uncommissioned||p.profile)?ctx.t(' · 未入仕',' · 未仕官'):'')+(p.recruit==='prisoner'?ctx.t(' · 我方俘虜',' · 捕虜'):p.recruit?ctx.t(' · 亡國在野',' · 滅亡勢力の在野武将'):'')+(p.ruler?' · 君主':p.role==='sworn'?ctx.t(' · 君主結義',' · 君主の義兄弟'):'')+(p.wife?ctx.t(' · 妾 ',' · 側室 ')+p.used+'/'+p.limit:'');
  }
  function civicFamily(ctx){
   const {game,t}=ctx,trial=game.extension?.civic_affairs;
@@ -720,6 +724,22 @@
    '<p>'+t(`拜訪 ${c.visit}　贈寶 ${c.gift}　結義 ${c.sworn}　收徒 ${c.mentor}`,`訪問 ${c.visit}　贈答 ${c.gift}　義兄弟 ${c.sworn}　師弟 ${c.mentor}`)+'</p>'+
    '<p>'+t(`和離 ${c.separate}　休妻 ${c.repudiate}　遣妾 ${c.dismiss}　扶正 ${c.promote}　解除聯姻 ${c.break_treaty}`,`協議離婚 ${c.separate}　離縁 ${c.repudiate}　側室の離縁 ${c.dismiss}　昇格 ${c.promote}　政略結婚の解消 ${c.break_treaty}`)+'</p>'+
    '<p>'+t('只統計自動決策。孕期不主動解除婚姻。離婚後可立即再婚或復婚。','自動決定のみ集計。懐妊中は離縁を控えます。離縁後すぐに再婚・復縁できます。')+'</p></details>';
+ }
+ function familyAway(ctx){
+  const {catalog,game,id,t}=ctx;
+  const officers=new Set(game.cities[id].roster.officer_ids);
+  const rows=[];
+  for(const row of catalog.logistics?.convoys??game.extension?.logistics?.convoys??[]){
+   if(row.owner!==game.player)continue;
+   const names=row.officers.filter(key=>officers.has(key)).map(ctx.name);
+   if(!names.length)continue;
+   const journey=row.journeys?.at(-1);
+   const duty=row.status==='returning'?t('押運返程','護送から帰還中'):t('押運中','輸送隊を護衛中');
+   const from=ctx.city(journey?.source||row.source),to=ctx.city(journey?.target||row.target);
+   rows.push(escape(names.join('、'))+' · '+duty+' · '+escape(from)+' → '+escape(to));
+  }
+  return rows.length?'<p class="small" data-family-away>'+rows.join('<br>')+'<br>'+
+   t('押運期間暫不可婚配，返回後再按婚配條件列入人選。','護送中は縁組できません。帰還後に条件を満たすと候補に戻ります。')+'</p>':'';
  }
  function familyRules(t,book){
   const rates=book.rates.map(([from,rate],i)=>{
@@ -743,7 +763,7 @@
    if(!book)return '<p>'+t('此存檔未記錄家族婚育。','このセーブには婚姻・出産記録がありません。')+'</p>';
    const own=ownMatches(ctx);
    return civicFamily(ctx)+socialPanel(ctx,book)+'<h3>'+escape(city(id))+t(' · 安排婚姻','・縁組')+'</h3>'+
-    '<p>'+t('男滿 15 歲、女滿 13 歲可婚配。女性武將滿 13 歲登場，子女出生即登記。滿 15 歲方可入仕。','男性は15歳、女性は13歳から縁組できます。女性武将は13歳で登場し、子は誕生時に家系図に載ります。仕官は15歳からです。')+'</p>'+familyRules(t,book)+
+    '<p>'+t('男滿 15 歲、女滿 13 歲可婚配。女性武將滿 13 歲登場，子女出生即登記。滿 15 歲方可入仕。','男性は15歳、女性は13歳から縁組できます。女性武将は13歳で登場し、子は誕生時に家系図に載ります。仕官は15歳からです。')+'</p>'+familyRules(t,book)+familyAway(ctx)+
     (own.length?'<fieldset class="family-arrange">'+
      field(t('名分','区分'),select('union',[
       ...(own.some(p=>!p.wife)?[['primary',t('婚配','縁組')]]:[]),
@@ -770,7 +790,7 @@
     host.querySelector('[data-family-preview]').innerHTML=pair.map(p=>{
      const o=game.officers[p.key],s=o?.profile??p.profile;
      const picture=(o?root.GamePortraits?.html(o.person_id,p.name):root.GamePortraits?.civilHtml(p.portrait,p.name))||'';
-     return '<div class="family-child">'+picture+'<div>'+escape(root.GameI18n?.t?.(p.name)??p.name)+' · '+p.age+t('歲','歳')+'<br>統 '+(s.leadership??50)+'　武 '+s.martial_strength+'　知 '+s.intellect+'　政 '+s.politics+'　魅 '+s.virtue+'</div></div>';
+     return '<div class="family-child">'+picture+'<div>'+escape(familyName(p))+' · '+p.age+t('歲','歳')+'<br>統 '+(s.leadership??50)+'　武 '+s.martial_strength+'　知 '+s.intellect+'　政 '+s.politics+'　魅 '+s.virtue+'</div></div>';
     }).join('');
     const [a,b]=pair,book=catalog.council.families;
     const submit=host.querySelector('[data-order=marry]'),hint=host.querySelector('[data-family-hint]');
@@ -778,7 +798,7 @@
     submit.disabled=!b&&method.value!=='seek';
     if(['treaty','recruit'].includes(method.value)){
      hint.textContent=method.value==='recruit'?t('本家與我方俘虜或亡國在野的單身降將成婚。降將須滿 15 歲，每次一人。','一族と、捕虜または滅亡勢力の在野武将のうち15歳以上で現在独身の一人が縁組します。'):
-      t('限君主及宗室。離異、喪偶或已有子女均可再婚。已有正妻的君主可按名額納妾。未入仕者滿 15 歲方可入仕。交戰中或已有聯姻的勢力不可再談。','君主と一族が対象。離縁・死別後は子がいても再婚できます。正妻がいる君主は上限まで側室を迎えられます。仕官は15歳から。交戦中・縁組中の勢力は対象外です。');
+      t('限君主及宗室，含與現任君主直接結義的本勢力武將。離異、喪偶或已有子女均可再婚。已有正妻的君主可按名額納妾。未入仕者滿 15 歲方可入仕。交戰中或已有聯姻的勢力不可再談。','君主と一族に加え、現君主と義兄弟の契りを結んだ自勢力の武将も対象です。離縁・死別後は子がいても再婚できます。正妻がいる君主は上限まで側室を迎えられます。仕官は15歳から。交戦中・縁組中の勢力は対象外です。');
      if(b){
       submit.textContent=a.wife||b.wife?t('確認側室聯姻 · 命令書 1','側室の縁組を決定・命令書 1'):t('確認聯姻 · 命令書 1','縁組を決定・命令書 1');
       negotiationPanel(ctx,host,a,b);

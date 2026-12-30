@@ -7,6 +7,23 @@ const context={GameI18n:{locale:'zh-Hant',t:value=>value},document:{addEventList
 vm.createContext(context);
 vm.runInContext(source.match(/^const escapeHtml=.*$/m)[0]+'\nglobalThis.escapeHtml=escapeHtml;',context);
 vm.runInContext(source.slice(source.indexOf('// Classify actual runtime entry'),source.indexOf('function personStatus(p)')),context);
+// The status feeds both the text sort key and an escaped table cell.
+context.cityName=()=> '鄴';
+context.view={game:{year:204}};
+context.missionAway=plan=>!!plan;
+context.battlePlain=(tc,ja)=>context.GameI18n.locale==='ja'?ja:tc;
+vm.runInContext(source.slice(source.indexOf('function personStatus(p)'),source.indexOf('const libraryColumns=')),context);
+for(const [person,tc,ja] of [
+ [{year_state:'uncommissioned'},'未入仕 · 鄴','未仕官 · 鄴'],
+ [{prisoner:{city:'wei'}},'俘虜 · 鄴','捕虜 · 鄴'],
+ [{retirement_reason:'whereabouts_unknown'},'下落不明','消息不明'],
+ [{era_assignment:{appearance_plan:true}},'出使中','使節として派遣中']
+]){
+ for(const [language,label] of [['ja',ja],['zh-Hant',tc]]){
+  context.GameI18n.locale=language;
+  assert.equal(context.personStatus({missing:[],...person}),label);
+ }
+}
 const status=p=>context.libraryEntryStatus({missing:[],alive:null,year_state:'available',...p});
 assert.equal(status({alive:true,faction:'wei',year_state:'dead',era_assignment:{status:'pending_history'}}),'serving');
 assert.equal(status({alive:true,faction:null,location:'henan',era_assignment:{status:'serving'}}),'free');

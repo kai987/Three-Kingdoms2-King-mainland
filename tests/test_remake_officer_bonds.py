@@ -260,6 +260,53 @@ class Bonds(TestCase):
             self.assertEqual(getattr(self.state.officers[item['donor']],item['slot']+'_id'),0)
         self.reload()
 
+    def test_sworn_brothers_can_sign_diplomatic_marriages_without_becoming_heirs(self):
+        for first in (146, 655):
+            with self.subTest(first=first):
+                self.start()
+                before = self.g.export_save(compact=True)
+                with patch.object(succession, 'family_index', wraps=succession.family_index) as scan:
+                    people = {p['key']: p for p in h.view(self.g, self.state)['candidates']}
+                    self.assertEqual(scan.call_count, 1)
+                self.assertEqual(self.g.export_save(compact=True), before)
+                self.assertEqual((people[first]['role'], people[first]['standing']), ('sworn', 2))
+                self.assertNotIn('dynasty', people[182])  # Guan Ping does not inherit the oath.
+                self.assertNotIn(first, succession.family_priorities(self.state, 951, [first]))
+                self.order('marry', first=first, second=564, offer=self.proposal(gold=600))
+                self.assertEqual(self.pool['couples'][-1]['parents'], [first, 564])
+                self.assertNotIn('dynasty', next(p for p in h._candidates(self.g, self.state)
+                                                if p['key'] == first))
+                self.assertFalse(any(p['owner'] == 'wu' for p in h._candidates(self.g, self.state)))
+                self.reload()
+
+    def test_only_direct_oaths_to_current_ruler_apply_and_refresh_in_turn(self):
+        self.start()
+        s = self.state
+        def roles():
+            return {p['key']: p.get('role') for p in h._candidates(self.g, self.state)}
+        rel.change(s, 951, 999, 15, 'visit')
+        rel._edge(rel.graph(s), 146, 98, 'sworn', 90)
+        self.assertIsNone(roles()[999])
+        self.assertIsNone(roles()[98])
+        self.order(first=999, second=951, op='sworn')
+        self.assertEqual(roles()[999], 'sworn')
+        self.reload()
+        self.assertEqual(roles()[999], 'sworn')
+        self.state.extension['leaders']['shu'] = 146
+        self.assertIsNone(roles()[999])
+        self.assertEqual(roles()[98], 'sworn')
+        self.assertEqual(roles()[951], 'sworn')
+
+    def test_ma_dai_qualifies_only_when_free_to_act_and_not_by_surname(self):
+        self.g = campaign.Campaign(campaign.Catalog(ROOT / 'game/data/campaigns/200-01.json'))
+        self.g.command('new', dict(seed=2026, faction='ma_teng', households=True, officer_bonds=True), 0)
+        before = self.g.export_save(compact=True)
+        self.assertNotIn(765, {p['key'] for p in h._candidates(self.g, self.state, away={765})})
+        people = {p['key']:p for p in h._candidates(self.g, self.state)}
+        self.assertEqual(people[765]['role'], 'kin')
+        self.assertNotIn('dynasty', people[758])  # Ma Wan
+        self.assertEqual(self.g.export_save(compact=True), before)
+
     def test_treaty_live_balance_and_single_scan(self):
         self.start()
         before = self.g.export_save(compact=True)

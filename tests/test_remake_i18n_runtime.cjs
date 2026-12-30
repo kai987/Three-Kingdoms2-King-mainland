@@ -30,6 +30,11 @@ const context={window:{},document,Node:{TEXT_NODE:3,ELEMENT_NODE:1},NodeFilter:{
 vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(root,'game/i18n.js'),'utf8'),context,{filename:'game/i18n.js'});
 (async()=>{
  const i18n=context.window.GameI18n;await i18n.ready;
+ for(const [raw,tc,ja] of [['刘德英','劉德英','劉徳英'],['刘建恭','劉建恭','劉建恭'],
+   ['关德','關德','関徳'],['张德','張德','張徳'],['金','金','金']]){
+  assert.equal(i18n.generatedName(raw,'zh-Hant'),tc);
+  assert.equal(i18n.generatedName(raw,'ja'),ja);
+ }
  assert.equal(i18n.locale,'zh-Hant');assert.equal(document.title,'三國·大陸戰役');assert.equal(heading.data,'保存進度');
  assert.equal(nativeTCText.data,'金城 · 金旋 · 劉金 · 花費資金50、糧20，預備兵300；黃金甲。');
  assert.equal(nativeTC.getAttribute('aria-label'),'資金、糧、預備兵');

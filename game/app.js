@@ -4344,13 +4344,13 @@ function libraryEntrySummary(people,game){
 document.addEventListener('game-language-change',refreshLibraryEntryLabels);
 document.addEventListener('game-language-change',()=>$('#library-results')?.dispatchEvent(new Event('library-language-change')));
 function personStatus(p){
- if(p.year_state==='uncommissioned')return battleText('未入仕','未仕官')+' · '+cityName(p.location);
+ if(p.year_state==='uncommissioned')return battlePlain('未入仕','未仕官')+' · '+cityName(p.location);
  if(p.missing.length)return '待补：'+p.missing.map(k=>({health_max:'体力',martial_strength:'武',intellect:'知',virtue:'德',terrain_affinity:'适性'})[k]).join('、');
- if(p.retirement_reason==='whereabouts_unknown')return battleText('下落不明','消息不明');
+ if(p.retirement_reason==='whereabouts_unknown')return battlePlain('下落不明','消息不明');
  if(p.alive===false)return '已退出';
- if(p.prisoner)return battleText('俘虜','捕虜')+' · '+cityName(p.prisoner.city);
+ if(p.prisoner)return battlePlain('俘虜','捕虜')+' · '+cityName(p.prisoner.city);
  if(p.alive)return p.faction?faction(p.faction):'在野 · '+cityName(p.location);
- if(missionAway(p.era_assignment?.appearance_plan,view.game?.year))return battleText('出使中','使節として派遣中');
+ if(missionAway(p.era_assignment?.appearance_plan,view.game?.year))return battlePlain('出使中','使節として派遣中');
  const labels={not_born:'未出生',not_appeared:'未出仕',available:'年代合格',death_year_review:'卒年待核',dead:'已过卒年',unknown:'年代待核'};
  if(['not_born','not_appeared','dead'].includes(p.year_state))return labels[p.year_state];
  return {pending_history:'归属待考',pending_faction:'势力待接入',pending_capacity:'容量不足，尚未登场',scenario_excluded:'本剧本不登场'}[p.era_assignment?.status]||labels[p.year_state];
@@ -4416,7 +4416,7 @@ function showLibrary({search='',filter='all',page=0,focus=null,scroll=0,tableScr
   }
   const yearText=(p,k)=>p.chronology_basis==='historical_estimates'
    ?escapeHtml(p.configuration.history[k].replace('?', '＊')):p[k]??'—';
-  body.innerHTML=sorted.slice(page*12,(page+1)*12).map(p=>`<tr><td><span class="officer-identity">${portraitHtml(p.id,'library',false,p.person_id,p.name)}<button type="button" class="person-detail" data-person="${p.id}">${escapeHtml(p.name)}</button>${view.game?.officers?.[p.id]?.alive?ageLabel(view.game.officers[p.id].age):''}</span></td><td>${yearText(p,'birth')}</td><td>${p.service??'—'}</td><td>${yearText(p,'death')}${p.chronology_design?.historical_death_year===null?'＊':''}</td><td>${p.leadership??'—'}</td><td>${p.martial??'—'}</td><td>${p.intellect??'—'}</td><td title="${p.politics_source==='estimated'?battleText('本作估算','本作の推定値'):'政治'}">${p.politics??'—'}${p.politics_source==='estimated'?'*':''}</td><td>${p.virtue??'—'}${p.virtue_design?.status==='configured_default'?'†':''}</td><td>${GameOfficerChoices.experience(view.game?.officers?.[p.id]?.experience)}</td><td>${escapeHtml(personStatus(p)||'—')}</td></tr>`).join('');
+  body.innerHTML=sorted.slice(page*12,(page+1)*12).map(p=>`<tr><td><span class="officer-identity">${portraitHtml(p.id,'library',false,p.person_id,p.name)}<button type="button" class="person-detail" data-person="${p.id}">${escapeHtml(p.name)}</button>${view.game?.officers?.[p.id]?.alive?ageLabel(view.game.officers[p.id].age):''}</span></td><td>${yearText(p,'birth')}</td><td>${p.service??'—'}</td><td>${yearText(p,'death')}${p.chronology_design?.historical_death_year===null?'＊':''}</td><td>${p.leadership??'—'}</td><td>${p.martial??'—'}</td><td>${p.intellect??'—'}</td><td title="${p.politics_source==='estimated'?battlePlain('本作估算','本作の推定値'):'政治'}">${p.politics??'—'}${p.politics_source==='estimated'?'*':''}</td><td>${p.virtue??'—'}${p.virtue_design?.status==='configured_default'?'†':''}</td><td>${GameOfficerChoices.experience(view.game?.officers?.[p.id]?.experience)}</td><td>${escapeHtml(personStatus(p)||'—')}</td></tr>`).join('');
   body.querySelectorAll('[data-person]').forEach(el=>el.onclick=()=>{
    const selection={search:searchInput.value,filter:filterInput.value,page,focus:el.dataset.person,scroll:dialog.scrollTop,tableScroll:results.scrollLeft,order};
    showPerson(Number(el.dataset.person),{back:()=>showLibrary(selection)});
@@ -4503,7 +4503,7 @@ function showPerson(id,{back=showLibrary,fromCity=false,fromList=false,fromTree=
   if(!runtime)return;
   const {martial_strength:martial,intellect,politics,virtue}=runtime.profile;
   const nameLabel=name(id),identity={name:nameLabel,person_id:runtime.person_id,martial,intellect,politics,virtue,leadership:runtime.profile.leadership,politics_source:'generated'};
-  openPersonDialog(`${nameLabel} · 人物配置`,personProfileHead(id,identity,'live',runtime)+
+  openPersonDialog(generatedOfficerTitle(nameLabel),personProfileHead(id,identity,'live',runtime)+
    (typeof GameEquipment!=='undefined'?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true}):'')+
    personRosterStats(runtime,isRuler(id))+
    `<p>${battleText('當前戰局','現在の戦役')} · ${escapeHtml(faction(runtime.faction_id))}${current?' · '+escapeHtml(cityName(current)):''}</p>`,
@@ -4645,6 +4645,9 @@ function officerDetailName(person){
  const title=person.regnal_title?.['zh-Hans'];
  return title?`${person.name}（${title}）`:person.name;
 }
+function generatedOfficerTitle(raw){
+ return [GameI18n.generatedName(raw,'zh-Hant')+' · 武將情報',GameI18n.generatedName(raw,'ja')+' · 武将情報'];
+}
 function lineageProfile(p,back,preview){
  if(!preview&&(p.record||p.live))return showPerson(p.slot,{back,fromTree:true});
  const [leadership,martial,intellect,politics,virtue]=p.stats;
@@ -4655,13 +4658,14 @@ function lineageProfile(p,back,preview){
  const date=child?Math.floor(child.birth/12)+'年'+(child.birth%12+1)+'月':'';
  const birth=child?' · '+battleText(date+'出生',date+'生まれ'):'';
  const multiple=child?.multiple?' · '+battleText(child.multiple+'胞胎 · 第'+child.order+'人',child.multiple+'つ子・'+child.order+'人目'):'';
- openPersonDialog(p.name+' · '+battlePlain('武將情報','武将情報'),
+ openPersonDialog(p.pending?generatedOfficerTitle(p.name):p.name+' · '+battlePlain('武將情報','武将情報'),
   personProfileHead(p.key,profile,p.pending?'pending':'reference',{age,portrait:p.portrait})+
   '<p>'+state+birth+multiple+'</p>',{back,fromTree:true,opening:!!preview});
 }
 function openPersonDialog(title,body,{back,fromCity,fromList,fromTree=false,opening=false,officer}){
  const button=fromTree?'<button type="button" id="back-lineage">'+battleText('返回家譜','家系図に戻る')+'</button>':fromCity?`<button type="button" id="back-city-roster">${battleText('返回都市情報','都市情報に戻る')}</button>`:fromList?'':'<button type="button" id="back-library">返回武将库</button>';
- openDialog(title,body,button+`<button data-cancel>${opening?'关闭资料':'返回战役'}</button>`);
+ openDialog(Array.isArray(title)?battlePlain(...title):title,body,button+`<button data-cancel>${opening?'关闭资料':'返回战役'}</button>`);
+ if(Array.isArray(title))$('#dialog-title').innerHTML=battleText(...title);
  const returnButton=!fromList&&$(fromTree?'#back-lineage':fromCity?'#back-city-roster':'#back-library');
  if(returnButton)returnButton.onclick=back;
  const entry=$('[data-lineage-open]');

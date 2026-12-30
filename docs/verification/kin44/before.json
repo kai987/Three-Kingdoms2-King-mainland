@@ -1,0 +1,68 @@
+[
+  {
+    "skin": "court",
+    "width": 1440,
+    "errors": [],
+    "roster": {
+      "scroll": 31,
+      "overlap": true,
+      "top": "BUTTON"
+    },
+    "ja": {
+      "rows": 1,
+      "literal": 1,
+      "first": "<span data-locale-only=\"zh-Hant\" da"
+    },
+    "zh": {
+      "rows": 1,
+      "literal": 1,
+      "first": "<span data-locale-only=\"zh-Hant\" da"
+    },
+    "namesJa": [
+      "刘徳英",
+      "劉建恭"
+    ],
+    "namesZh": [
+      "劉德英",
+      "劉建恭"
+    ],
+    "focus": "刘徳英 · 家系図",
+    "detail": "刘徳英 · 武将情報",
+    "detailZh": "劉德英 · 武將情報",
+    "escort": [],
+    "first": false
+  },
+  {
+    "skin": "oil",
+    "width": 390,
+    "errors": [],
+    "roster": {
+      "scroll": 31,
+      "overlap": true,
+      "top": "BUTTON"
+    },
+    "ja": {
+      "rows": 1,
+      "literal": 1,
+      "first": "<span data-locale-only=\"zh-Hant\" da"
+    },
+    "zh": {
+      "rows": 1,
+      "literal": 1,
+      "first": "<span data-locale-only=\"zh-Hant\" da"
+    },
+    "namesJa": [
+      "刘徳英",
+      "劉建恭"
+    ],
+    "namesZh": [
+      "劉德英",
+      "劉建恭"
+    ],
+    "focus": "刘徳英 · 家系図",
+    "detail": "刘徳英 · 武将情報",
+    "detailZh": "劉德英 · 武將情報",
+    "escort": [],
+    "first": false
+  }
+]

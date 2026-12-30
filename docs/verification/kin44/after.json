@@ -1,0 +1,72 @@
+[
+  {
+    "skin": "court",
+    "width": 1440,
+    "errors": [],
+    "roster": {
+      "scroll": 31,
+      "overlap": true,
+      "top": "TH"
+    },
+    "ja": {
+      "rows": 1,
+      "literal": 0,
+      "first": "未仕官 · 鄴"
+    },
+    "zh": {
+      "rows": 1,
+      "literal": 0,
+      "first": "未入仕 · 鄴"
+    },
+    "namesJa": [
+      "劉徳英",
+      "劉建恭"
+    ],
+    "namesZh": [
+      "劉德英",
+      "劉建恭"
+    ],
+    "focus": "劉徳英 · 家系図",
+    "detail": "劉徳英 · 武将情報",
+    "detailZh": "劉德英 · 武將情報",
+    "escort": [
+      "馬岱 · 輸送隊を護衛中 · 扶風 → 漢陽護送中は縁組できません。帰還後に条件を満たすと候補に戻ります。"
+    ],
+    "first": false
+  },
+  {
+    "skin": "oil",
+    "width": 390,
+    "errors": [],
+    "roster": {
+      "scroll": 31,
+      "overlap": true,
+      "top": "TH"
+    },
+    "ja": {
+      "rows": 1,
+      "literal": 0,
+      "first": "未仕官 · 鄴"
+    },
+    "zh": {
+      "rows": 1,
+      "literal": 0,
+      "first": "未入仕 · 鄴"
+    },
+    "namesJa": [
+      "劉徳英",
+      "劉建恭"
+    ],
+    "namesZh": [
+      "劉德英",
+      "劉建恭"
+    ],
+    "focus": "劉徳英 · 家系図",
+    "detail": "劉徳英 · 武将情報",
+    "detailZh": "劉德英 · 武將情報",
+    "escort": [
+      "馬岱 · 輸送隊を護衛中 · 扶風 → 漢陽護送中は縁組できません。帰還後に条件を満たすと候補に戻ります。"
+    ],
+    "first": false
+  }
+]
