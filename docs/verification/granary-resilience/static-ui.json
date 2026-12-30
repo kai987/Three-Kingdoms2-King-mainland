@@ -1,0 +1,34 @@
+{
+  "errors": [],
+  "commands": [],
+  "screens": [
+    "warehouse-1440",
+    "warehouse-390"
+  ],
+  "before": {
+    "durability": 100,
+    "fort": 0,
+    "last": {},
+    "busy": false,
+    "work": "fortify",
+    "gold": 100,
+    "workers": 40,
+    "free": 19610,
+    "material": "timber",
+    "gain": 1,
+    "salvage": 0,
+    "available": true,
+    "can_service": true,
+    "fire_risk": 8
+  },
+  "overflow1440": 0,
+  "overflow390": 0,
+  "after": {
+    "durability": 100,
+    "fort": 1,
+    "last": {},
+    "busy": true,
+    "can_service": false,
+    "fire_risk": 8
+  }
+}

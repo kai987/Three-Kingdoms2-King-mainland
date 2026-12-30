@@ -785,6 +785,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         from . import city_revenue
                         city_revenue.enable(candidate,payload['city_revenue'])
                     if public_granary.FIELD in payload:
+                        if payload[public_granary.FIELD] == 2 and (payload.get('industry') != 8
+                                or payload.get(road_disasters.FIELD) not in (19, 20) or payload.get('food') != 3):
+                            raise GameError('官倉災防需要完整產業、食物及區域災害規則。')
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
                     if battle_survey.RULE in payload:
                         version=payload[battle_survey.RULE]

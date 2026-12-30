@@ -111,3 +111,12 @@ dialog:has([data-facilities-dialog]) .dialog-actions{margin:0;padding-top:12px;b
  .facility-civic-tabs:has(#facility-civic-recovery)>button{flex-basis:27%}
  .recovery-census{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.warehouse-safety {
+  border-block: 1px solid currentColor;
+  padding-block: .55rem;
+  margin-block: .55rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.warehouse-safety select { max-width: 100%; min-height: 44px; }

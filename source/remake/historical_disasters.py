@@ -140,7 +140,11 @@ def active(state):
 
 def premium(state, city):
     event = active(state)
-    return event.premium if event and city in event.sites else 0
+    base = event.premium if event and city in event.sites else 0
+    if state.extension.get('public_granary', {}).get('version') == 2:
+        from . import regional_hazards
+        return base + regional_hazards.current(state).get(city, {}).get('drought', 0)
+    return base
 
 
 def military_cost(state, battle, side, day):

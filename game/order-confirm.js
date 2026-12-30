@@ -49,6 +49,11 @@
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='expand_granary'&&payload.work){
+   const plan=view.catalog?.facilities?.cities?.[id]?.granary?.safety;
+   action=payload.work==='repair'?choose(locale,'修繕官倉','官倉の修繕'):choose(locale,'加固官倉','官倉の補強');
+   if(plan)action+=' · '+plan.gold+' 金 · '+(plan.material==='tools'?choose(locale,'工具','工具'):choose(locale,'木材','木材'))+' 1 · '+choose(locale,'人力','人手')+' '+plan.workers;
+  }
   if(kind==='refresh_staff'||(kind==='hire_staff'&&payload.from_pool)){
    const staff=view.catalog?.civil_staff,pool=staff?.candidates;
    const p=pool&&[...pool.main,...pool.waiting].find(p=>p.id===payload.candidate);

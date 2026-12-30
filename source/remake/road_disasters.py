@@ -361,6 +361,9 @@ def settle(game, state, monthly_losses=()):
                  city_ids=[city for city, _ in report['towns']])
     if pool['version'] in cascades.VERSIONS:
         seismic_damage.advance(game, state, pool, reports, monthly_losses)
+    if state.extension.get('public_granary', {}).get('version') == 2:
+        from . import granary_safety
+        granary_safety.settle(game, state)
     if pool['version'] in belts.REFUGEE_VERSIONS:
         from . import refugees
         refugees.advance(game, state, regional_hazards.current(state))

@@ -730,6 +730,43 @@
         "save"
       ]
     },
+    "tests/test_remake_granary_resilience.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_han_autonomy.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_historic_roads.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "battle",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_seasonal_pay.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_han_sui_if.py": {
       "tier": "related",
       "groups": [

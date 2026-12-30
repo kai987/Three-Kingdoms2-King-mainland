@@ -290,12 +290,16 @@ def relieve_city(game, state, payload, owner):
     return dict(kind='relieve_city', grain=plan['grain'], people=plan['grain'], **({'gold': fee} if fee else {}))
 
 
-def expand_granary(game, state, payload, owner):
-    _payload(payload, {'city', 'actor'})
+def expand_granary(game, state, payload, owner, *, batch=None):
+    work = isinstance(payload, dict) and 'work' in payload
+    _payload(payload, {'city', 'actor', 'work'} if work else {'city', 'actor'})
     if not public_granary.enabled(state):
         raise GameError('本戰役未啟用分級官倉。')
     city = _city(game, state, payload['city'], owner, kind='expand_granary')
     actor = _actor(game, state, city, payload['actor'])
+    if work:
+        from . import granary_safety
+        return granary_safety.perform(game, state, city, actor, payload['work'], batch=batch)
     offer = public_granary.quote(game, state, city)
     if offer['gold'] is None:
         raise GameError('糧倉已升至最高等級。')
@@ -771,7 +775,12 @@ def apply_water_loss(game, state, city, kind, *, severity=3, weather_roll=None):
     rate = _rule(game, 'disaster_base_rate') * residual * severity // 300
     from .irrigation import residual as water_loss
     gold = city.gold * rate // 100 if kind == 'flood' else 0
-    grain = water_loss(state, key, kind, state.turn, city.grain * rate // 100)
+    from . import granary_safety
+    if granary_safety.enabled(state):
+        grain = granary_safety.charge(state, city, kind, granary_safety.RATES[kind][severity-1])
+    else:
+        grain = water_loss(state, key, kind, state.turn, city.grain * rate // 100)
+        city.grain -= grain
     damage = water_loss(state, key, kind, state.turn, rate)
     reserves = city.reserves * rate // 100 if kind == 'drought' else 0
     drop = 0
@@ -779,7 +788,6 @@ def apply_water_loss(game, state, city, kind, *, severity=3, weather_roll=None):
         draw = state.rng.next() if weather_roll is None else weather_roll
         drop = low + draw % (high-low+1)
     city.gold -= gold
-    city.grain -= grain
     city.reserves -= reserves
     state.soldiers['lost'] += reserves
     row.update(preparedness=max(0, before_p-drop), damage=min(50, before_d+damage))
@@ -1011,6 +1019,12 @@ def view(game, state, *, cost_cache=None):
     seats = public_granary.headquarters(game, state)
     if public_granary.enabled(state):
         result['headquarters'] = seats
+    from . import granary_safety
+    resilient = granary_safety.enabled(state)
+    if resilient:
+        from . import industry, workforce, regional_hazards
+        batch = workforce.index(state, industry.pool(state))
+        risks, _ = granary_safety.fire_risks(game, state, regional_hazards.current(state))
     result['factions'] = {owner: dict(policy=deepcopy(policy)) for owner,policy in pool['factions'].items()}
     for key, city in state.cities.items():
         row = pool['cities'][key]
@@ -1064,6 +1078,12 @@ def view(game, state, *, cost_cache=None):
             offer = public_granary.quote(game, state, city, seats)
             offer['can_expand'] = (ready and offer['gold'] is not None and city.gold >= offer['gold']
                                    and command_books.can_spend(state, city.owner, 'expand_granary'))
+            if resilient:
+                info = granary_safety.service(state, key, batch)
+                info['can_service'] = bool(ready and info.get('available')
+                                           and command_books.can_spend(state, city.owner, 'expand_granary'))
+                info['fire_risk'] = risks[key]
+                offer['safety'] = info
             result['cities'][key]['granary'] = offer
         market = grain_market.row(state, key)
         if market is not None:

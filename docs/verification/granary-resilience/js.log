@@ -1,0 +1,37 @@
+facilities UI: four accessible service tabs, isolated civic controls, fixed confirmation footer, source-derived costs and effects, command parity, numeric bounds, localized drafts, asset fallbacks, escaping and stale/async context guards passed
+dialogue: all 240 events, 73 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+i18n runtime: 68 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed
+{
+  "rows": 128,
+  "inputs": 16000,
+  "candidate": {
+    "zh-Hant": {
+      "walks": 1,
+      "elements": 129,
+      "texts": 128,
+      "next": {
+        "walks": 0,
+        "elements": 1,
+        "texts": 1
+      },
+      "peak": 12000
+    },
+    "ja": {
+      "walks": 1,
+      "elements": 129,
+      "texts": 128,
+      "next": {
+        "walks": 0,
+        "elements": 1,
+        "texts": 1
+      },
+      "peak": 12000
+    },
+    "retainedRecentUrl": true,
+    "diagnostics": 9001,
+    "outputSha256": "f90dd533a25f6a3f29802d8a5b6abfd775b868156be784252798cbfffab9ce66"
+  }
+}
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed

@@ -1,6 +1,6 @@
 """Physical city grain storage. The strategic granary is a claim on this stock.
 
-Version 1 is an optional new-campaign rule. Capacity, headquarters and room are
+Version 2 adds disaster resilience to the optional new-campaign rule. Capacity, headquarters and room are
 derived from the live campaign, never accepted as inputs to a building order.
 """
 from . import city_economy, seismic_recovery
@@ -87,7 +87,9 @@ def capacity(game, state, city, seats=None, *, town=None):
 
 
 def _usable(state, key, nominal):
-    return nominal * (100 - seismic_recovery.penalty(state, key)) // 100
+    pool = state.extension[POOL]
+    durability = pool.get('safety', {}).get(key, {}).get('durability', 100)
+    return nominal * (100 - seismic_recovery.penalty(state, key)) * durability // 10000
 
 
 def room(game, state, city, seats=None):
@@ -127,11 +129,13 @@ def quote(game, state, city, seats=None):
 
 
 def configure(game, state, version):
-    if type(version) is not int or version not in (0, 1):
+    if type(version) is not int or version not in (0, 1, 2):
         raise GameError('官倉容量規則版本無效。')
     if not version:
         return
-    state.extension[POOL] = dict(version=1, levels={}, uncollected={}, carry={})
+    state.extension[POOL] = dict(version=version, levels={}, uncollected={}, carry={})
+    if version == 2:
+        state.extension[POOL].update(safety={}, ai_turn=0)
     seats = headquarters(game, state)
     for key, city in state.cities.items():
         grade, hq = _base(game, state, city, seats, None)
@@ -161,9 +165,16 @@ def validate(game, state):
     if not enabled(state):
         return
     pool = state.extension[POOL]
-    if (type(pool) is not dict or set(pool) != {'version', 'levels', 'uncollected', 'carry'}
-            or type(pool['version']) is not int or pool['version'] != 1):
+    if type(pool) is not dict or type(pool.get('version')) is not int or pool['version'] not in (1, 2):
         raise ValueError('Public granary version')
+    fields = {'version', 'levels', 'uncollected', 'carry'}
+    if pool['version'] == 2:
+        fields.update(('safety', 'ai_turn'))
+    if set(pool) != fields:
+        raise ValueError('Public granary fields')
+    if pool['version'] == 2:
+        from . import granary_safety
+        granary_safety.validate(state, pool)
     for field, maximum in (('levels', len(COST)), ('uncollected', 2**53-1), ('carry', LIMIT)):
         values = pool[field]
         if type(values) is not dict or any(key not in state.cities or type(value) is not int

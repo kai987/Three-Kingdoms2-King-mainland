@@ -452,7 +452,12 @@
    return reply(c.t('已核對重建和安置記錄。','復興と受け入れの記録を確認しました。'));
   }
   if(kind==='expand_granary'){
-   const limit=after?.catalog?.facilities?.cities?.[payload.city]?.granary?.capacity;
+   const granary=after?.catalog?.facilities?.cities?.[payload.city]?.granary,limit=granary?.capacity;
+   if(payload.work&&granary?.safety){
+    const s=granary.safety;
+    return [line(actor,payload.work==='repair'?c.t('官倉已修繕。','官倉を修繕しました。'):c.t('官倉已加固。','官倉を補強しました。')),
+     line(c.role('clerk'),c.t(`耐久 ${s.durability}，加固 ${s.fort} 級，可存糧 ${limit}。`,`耐久 ${s.durability}、補強 ${s.fort} 段階、容量 ${limit}。`))];
+   }
    return [line(actor,c.t('糧倉已完工。','穀倉の工事が終わりました。')),line(c.role('clerk'),Number.isSafeInteger(limit)?c.t(`如今官倉可存糧 ${limit}。`,`これで官倉に兵糧を ${limit} まで収められます。`):c.t('已核對官倉容量。','官倉の容量を確認しました。'))];
   }
   const receipt=after?.presentation,scenes=receipt?.revision===after?.revision&&Array.isArray(receipt.scenes)?receipt.scenes:[];

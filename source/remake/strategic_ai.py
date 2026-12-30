@@ -1182,6 +1182,9 @@ def _open_ai_queue(campaign, state):
     from . import disaster_response
     if disaster_response.enabled(state):
         disaster_response.run_ai(campaign, state)
+    if state.extension.get('public_granary', {}).get('version') == 2:
+        from . import granary_response
+        granary_response.run_ai(campaign, state)
     priority = {owner: rank for rank, owner in enumerate(historical_campaigns.priority_factions(state))}
 
     def order(owner):

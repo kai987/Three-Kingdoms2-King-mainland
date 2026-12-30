@@ -717,8 +717,12 @@ def validate(campaign, state):
                 limit = len(campaign.catalog.map_cities) if harvest else 100
                 return len(value) <= limit and all(value_ok(v, depth+1) for v in value)
             if isinstance(value, dict):
-                # Only aftershock loss rows carry two additional integer fields.
-                limit = 12 if depth == 2 and row['kind'] == 'earthquake' and 'aftershock' in row['details'] else 10
+                limit = 10
+                if depth == 2 and row['kind'] == 'earthquake':
+                    # Aftershock damage and v2 warehouse credits each add two
+                    # integers. quake_losses checks the exact schema and amount.
+                    limit += 2 * ('aftershock' in row['details'])
+                    limit += 2 * (state.extension.get('public_granary', {}).get('version') == 2)
                 # Land development may include both the field gain and price factor.
                 # The receipt validator below checks their exact schema and range.
                 if depth == 0 and row['kind'] == 'city_developed':

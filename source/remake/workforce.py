@@ -76,6 +76,9 @@ def allocate(state, p, key, batch, *, include_works=True):
     limit = capacity
     for job in ('sailors', 'porters', 'drovers', 'carriers'):
         assign(job, field.get(job, 0), deployed=True)
+    storage = state.extension.get('public_granary', {}).get('safety', {}).get(key, {})
+    if storage.get('work') == state.turn:
+        assign('construction', storage['hands'], deployed=True)
     farm = state.extension[agriculture.FIELD]['projects'].get(key)
     if farm and farm['owner'] == state.cities[key].owner:
         # Count registered civil groups, including those still awaiting oxen.

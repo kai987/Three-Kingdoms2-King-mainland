@@ -53,19 +53,23 @@ def secondary(catalog, seed, event, month, day, city, degree, residents, prepare
 
 
 def estimate(catalog, seed, event, month, day, city, degree, *, stock, residents,
-             preparedness, prior_damage, level, unrepaired=None, revised=False, unit=city_development.POPULATION_UNIT):
+             preparedness, prior_damage, level, unrepaired=None, credit=None, guard=None, revised=False, unit=city_development.POPULATION_UNIT):
     """Integer settlement from pre-shock facts. Also used for read-only save checks."""
+    from . import granary_safety
     hazard = secondary(catalog, seed, event, month, day, city, degree, residents, preparedness)
     extra_grain, extra_population, extra_damage = EXTRA[hazard]
     i = degree-6
     residual = 100 - preparedness*2//3
-    grain = stock * (GRAIN[i]+extra_grain) * residual * (100-10*level) // 100_000_000
+    grain = (stock * (GRAIN[i]+extra_grain) * residual * (100-10*level) // 100_000_000
+             if credit is None else granary_safety.debit(stock, GRAIN[i]+extra_grain, credit, guard))
     rates = EVACUATIONS if revised else RESIDENTS
     displaced = residents * (rates[i]+extra_population) * residual // (1_000_000*unit) * unit
     damage = min(50-prior_damage, ((DAMAGE[i]+extra_damage)*residual+99)//100)
     loss = dict(city=city, stock=stock, residents=residents, preparedness=preparedness,
                 prior_damage=prior_damage, level=level, secondary=hazard,
                 grain_loss=grain, population_loss=displaced, damage_added=damage)
+    if credit is not None:
+        loss.update(credit=credit, guard=guard)
     if unrepaired is not None:
         # Only outstanding structural damage increases vulnerability. The
         # increment is included in the single debit, not another hazard roll.
@@ -76,6 +80,7 @@ def estimate(catalog, seed, event, month, day, city, degree, *, stock, residents
 
 def apply(game, state, report):
     """The road disaster clock owns this call. No movement or road rolls here."""
+    from . import granary_safety
     buildings = state.extension['facilities']
     levels = state.extension.get(public_granary.POOL, {}).get('levels', {})
     development = state.extension['city_development']['cities']
@@ -83,11 +88,21 @@ def apply(game, state, report):
     losses = []
     for key, degree in report['towns']:
         city, site, district = state.cities[key], buildings['cities'][key], development[key]
+        exposure = {}
+        if granary_safety.enabled(state):
+            exposure = granary_safety.protection(state, key, 'quake', 100-site['preparedness']*2//3,
+                                                  levels.get(key, 0))
         result = estimate(game.catalog, state.seed, report['event'], state.month, state.day, key, degree,
-                          revised=seismic_belts.refugees(state), unit=seismic_belts.population_step(state), stock=city.grain, residents=district['population'], preparedness=site['preparedness'],
+                          **exposure, revised=seismic_belts.refugees(state), unit=seismic_belts.population_step(state), stock=city.grain, residents=district['population'], preparedness=site['preparedness'],
                           prior_damage=site['damage'], level=levels.get(key, 0),
                           unrepaired=sites.get(key, {}).get('damage', 0) if sites is not None else None)
-        city.grain -= result['grain_loss']
+        if exposure:
+            rate = GRAIN[degree-6]+EXTRA[result['secondary']][0]
+            cause = 'quake_'+result['secondary'] if result['secondary'] in ('fire', 'flood') else 'quake'
+            granary_safety.charge(state, city, 'quake', rate, exposure=exposure, cause=cause,
+                                  assessed=result['grain_loss'])
+        else:
+            city.grain -= result['grain_loss']
         district['population'] -= result['population_loss']
         site['damage'] += result['damage_added']
         if degree >= 7 and 'harvest' in buildings:
@@ -98,6 +113,7 @@ def apply(game, state, report):
 
 def validate(catalog, state, row, *, replay=False):
     """Validate shape on commands. On load, verify arithmetic against the receipt."""
+    from . import granary_safety
     report = row['details']
     losses = report.get('losses')
     if type(losses) is not list or len(losses) != len(report['towns']):
@@ -105,11 +121,14 @@ def validate(catalog, state, row, *, replay=False):
     levels = state.extension.get(public_granary.POOL, {}).get('levels', {})
     after = 'aftershock' in report
     fields = AFTER_FIELDS if after else FIELDS
+    if granary_safety.enabled(state):
+        fields = fields | {'credit', 'guard'}
     for loss, (key, degree) in zip(losses, report['towns']):
         if (type(loss) is not dict or set(loss) != fields or loss['city'] != key
                 or type(loss['secondary']) is not str or loss['secondary'] not in EXTRA
                 or any(type(n) is not int or n < 0 for field, n in loss.items()
                        if field not in ('city', 'secondary'))
+                or loss.get('guard', 0) > 15000 or loss.get('credit', 0)+loss['stock'] > public_granary.LIMIT
                 or loss['grain_loss'] > loss['stock'] or loss['stock'] > public_granary.LIMIT
                 or not city_development.valid_population(loss['residents'],state)
                 or loss['population_loss'] > loss['residents']
@@ -121,6 +140,7 @@ def validate(catalog, state, row, *, replay=False):
             raise ValueError('Earthquake city receipt')
         if replay:
             expected = estimate(catalog, state.seed, report['event'], row['month'], row['day'], key, degree,
+                                credit=loss.get('credit'), guard=loss.get('guard'),
                                 unrepaired=loss.get('unrepaired'), revised=seismic_belts.refugees(state), unit=seismic_belts.population_step(state),
                                 **{k: loss[k] for k in ('stock', 'residents', 'preparedness', 'prior_damage', 'level')})
             if loss != expected:

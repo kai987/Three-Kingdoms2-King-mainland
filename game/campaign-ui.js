@@ -137,7 +137,7 @@
     for(const el of choices)el.setAttribute('aria-pressed',String(el.dataset.rulesPreset===key));
     inputs.hidden=key!=='custom';
     const s=get();
-    let info=s.stage===30?t('含分層委任、水軍實裝糧及子女任職。','委任の階層化、水軍の積荷と子の任官を含みます。'):
+    let info=s.stage===30?t('含官倉災防、分層委任、水軍實裝糧及子女任職。','官倉の防災、委任の階層化、水軍の積荷と子の任官を含みます。'):
      s.stage?t('依選定的經營階段逐步啟用規則。','選択した経営段階までの機能を有効にします。'):
      t('原有糧產，未啟用分階段經營。','従来の収穫。段階別経営は無効です。');
     const features=[
