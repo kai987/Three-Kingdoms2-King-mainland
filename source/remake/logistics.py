@@ -1151,7 +1151,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
     cargo = dict(cargo,treasure=cargo.get('treasure',0))
     if (army is not None or rescue is not None) and (cargo['gold'] or cargo['reserves'] or cargo['treasure'] or not cargo['grain']):
         raise GameError('行军补给队只能运送兵粮。')
-    if not isinstance(mode, str) or mode not in {'land', 'fastest', 'river', 'sea', 'special', 'minimum_grain'}:
+    if not isinstance(mode, str) or mode == 'explore' or mode not in game._travel_modes():
         raise GameError('请选择已知的运输路线。')
     relief = None
     special = None
@@ -2689,7 +2689,7 @@ def validate(game, state):
             journey_fields=_JOURNEY_FIELDS | {transport_capacity.LOAD_FIELD} if weighted_load else _JOURNEY_FIELDS
             if (not isinstance(journey, dict) or set(journey) != journey_fields
                     or any(journey[k] not in state.cities for k in ('source', 'target'))
-                    or journey['mode'] not in {'land', 'fastest', 'river', 'sea', 'special', 'minimum_grain'}
+                    or journey['mode']=='explore' or journey['mode'] not in game._travel_modes()
                     or not _int(journey['departure_turn'], 1, state.turn)
                     or not _int(journey['departure_year'], 1, state.year)
                     or not _int(journey['departure_month'], 1, 12) or journey['departure_day'] not in {1, 11, 21}
@@ -2726,6 +2726,9 @@ def validate(game, state):
                     raise ValueError('Logistics land route uses water')
                 expected = evaluate_leg(game.catalog.data, raw, a, b, journey['departure_month'])
                 legs.append(departure_quote(expected, leg))
+            from .historic_roads import CHOICES
+            if journey['mode'] in CHOICES and [leg['id'] for leg in legs]!=[CHOICES[journey['mode']]]:
+                raise ValueError('Logistics named pass')
             if journey['mode'] in {'river', 'sea'} and (len(legs) != 1 or legs[0]['mode'] != journey['mode']):
                 raise ValueError('Logistics direct water route mode')
             if game._quote(quote['path'], legs) != quote:

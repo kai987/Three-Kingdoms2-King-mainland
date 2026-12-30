@@ -3,6 +3,7 @@ from copy import deepcopy
 from threading import RLock
 from .view_transport import encoding
 from . import women_debut, agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from . import historic_roads
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import administrative_name,city_names,map_names,campaign_presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -438,6 +439,10 @@ class CampaignSession:
                     raise GameError('操作参数无效。')
                 base=self.catalogs[scenario]
                 catalog=self.surveyed_catalog(self.world_catalog(base) if full else base)
+                if 'historic_roads' in payload:
+                    if payload['historic_roads'] is not True or not catalog.data.get('chencang_road'):
+                        raise GameError('歷史道路選項無效。')
+                    catalog=historic_roads.apply(catalog)
                 candidate=Campaign(catalog, record_journal=self.record_journal)
                 candidate.revision=self.revision
                 result=candidate.command(kind,payload,revision)
@@ -663,6 +668,11 @@ class CampaignSession:
 
     def _save_catalog(self, base, digest):
         """Match immutable opening and route IDs before rebuilding any earlier roster."""
+        if base.data.get('chencang_road'):
+            for full in (False,True):
+                parent = world_campaign.identity(base.sha256) if full else base.sha256
+                if digest == historic_roads.identity(survey_march.identity(parent,punjab=full)):
+                    return historic_roads.apply(self.surveyed_catalog(self.world_catalog(base) if full else base))
         def routes(key, full=False):
             if digest == key:
                 return 'plain'

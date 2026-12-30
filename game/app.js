@@ -5,7 +5,7 @@ let cloudSave=null,cloudSaveUI=null;
 let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDevelopmentUI=null,diplomacyUI=null;
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
-let farmMode=0, realmSupport=false, winterSupply=false, civicTrial=false, familyMode='off', terrainMarch=true, landTrial=false;
+let historicRoads=globalThis.location?.hash==="#roads", farmMode=0, realmSupport=false, winterSupply=false, civicTrial=false, familyMode='off', terrainMarch=true, landTrial=false;
 let weatherLayerVisible=false,disasterMap=null;
 const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
@@ -118,13 +118,15 @@ const marching=(()=>{
  };
 })();
 const usesLogisticsV2=()=>view.game?.extension?.logistics_rules_version===2;
-const routeModes=()=>['fastest','land',...(view.catalog.river_routes?.length?['river']:[]),...(view.catalog.travel_hazards?['special','sea','explore']:[])];
+const namedRoutes={puyin:['蒲陰陘','蒲陰陘'],tangluo:['儻駱道','儻駱道'],baixing:['白陘','白陘'],taihang:['太行陘','太行陘']};
+const routeModes=()=>['fastest','land',...(view.catalog.regional_roads?.some(r=>r.road_book)?Object.keys(namedRoutes):[]),...(view.catalog.river_routes?.length?['river']:[]),...(view.catalog.travel_hazards?['special','sea','explore']:[])];
 const routeModeSelect=(mode='fastest')=>`<div class="route-choice"><label class="field" id="route-field">行军路线<select id="route-mode" data-exploring="${mode==='explore'}"></select></label><p class="small" id="route-unavailable" hidden>没有已知的可用路线。</p><button type="button" id="route-explore" aria-pressed="false" hidden>探索未知航路</button></div>`;
 const routeQuotes=()=>view.game?.extension?.terrain_march ? view.catalog.travel_quotes : MarchCore.quotesFor(view)??view.catalog.travel_quotes??null;
 const travelQuote=(source,target,mode='fastest',quotes=routeQuotes())=>quotes?.[`${source}:${target}:${mode}`];
 function routeOptionLabel(option,count){
  const type={land:'陆路',sea:'海路',mixed:'海陆并用',river:'内河水路',river_sea:'海河并用'}[option.kind],number=count>1&&option.kindCount>1?option.indexWithinKind:'';
- const title=option.mode==='explore'?`未知航路探索（${type}）`:option.shortest?`最短日数${count>1||option.kind!=='land'?`（${type}${number}）`:''}`:`${type}${number}`;
+ const alias=typeof namedRoutes!=="undefined"&&(option.aliases||[option.mode]).find(k=>namedRoutes[k]);
+ const title=alias?battlePlain(...namedRoutes[alias]):option.quote.routes?.[0]?.special==='ziwu'?battlePlain('子午道','子午道'):option.mode==='explore'?`未知航路探索（${type}）`:option.shortest?`最短日数${count>1||option.kind!=='land'?`（${type}${number}）`:''}`:`${type}${number}`;
  return `${title} · ${option.quote.days}日`;
 }
 function syncRouteModes(source,target,preferred='fastest'){
@@ -1097,6 +1099,10 @@ function selectFaction(){
    <option value="on" ${familyMode==='on'?'selected':''}>${battlePlain('婚育、動態文吏與他勢力自動婚配','婚姻・子育て・文吏の男女比・他勢力の自動縁組')}</option>
    <option value="social" ${familyMode==='social'?'selected':''}>${battlePlain('家族與武將人際關係','家族と武将の人間関係')}</option>
   </select></label>
+  <label class="field" for="historic-roads">${battleText('歷史道路與關隘試行','古道と関所・試行')}<select id="historic-roads">
+   <option value="off">${battlePlain('關閉','オフ')}</option>
+   <option value="on" ${historicRoads?'selected':''}>${battlePlain('開啟 · 新路與駐防','オン・新道と駐屯')}</option>
+  </select></label>
   <label class="field" for="terrain-march">${battleText('陸軍行軍','陸軍の行軍')}<select id="terrain-march">
    <option value="gis">${battlePlain('十類地形 · 分段計時','地形10種・区間別の所要日数')}</option>
    <option value="legacy" ${terrainMarch?'':'selected'}>${battlePlain('原有三類地形','従来の地形3種')}</option>
@@ -1279,6 +1285,7 @@ function selectFaction(){
   };
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
   $('#family-mode').onchange=event=>{familyMode=event.target.value;};
+  $('#historic-roads').onchange=event=>{historicRoads=event.target.value==='on';};
   $('#terrain-march').onchange=event=>{terrainMarch=event.target.value==='gis';};
   $('#field-area').onchange=event=>{landTrial=event.target.value==='on';};
   const setSupport=value=>{
@@ -1301,9 +1308,11 @@ function selectFaction(){
   $('#farm-mode').onchange=event=>{farmMode=Number(event.target.value);selectFood();};
   selectFood();
   GameCampaignUI.setup({t:battleText,remember:ruleDraft,
-   get:()=>({family:familyMode,stage:farmMode,land:landTrial,terrain:terrainMarch,support:$('#realm-support').value}),
+   get:()=>({roads:historicRoads,family:familyMode,stage:farmMode,land:landTrial,terrain:terrainMarch,support:$('#realm-support').value}),
    set:config=>{
     familyMode=config.family;
+    historicRoads=!!config.roads;
+    $('#historic-roads').value=historicRoads?'on':'off';
     terrainMarch=config.terrain;
     landTrial=config.land;
     farmMode=config.stage;
@@ -1323,7 +1332,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(farmMode>=28&&civicTrial?{civic_affairs:true}:{}),...(family!=='off'?{households:true}:{}),...(family==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(historicRoads?{historic_roads:true}:{}),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(farmMode>=28&&civicTrial?{civic_affairs:true}:{}),...(family!=='off'?{households:true}:{}),...(family==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     GameStrategy.clearPreferences();
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
@@ -1583,7 +1592,7 @@ function roadMapMessage(row){
  const ja=GameI18n.locale==='ja';
  const strength=row.magnitude?`M${(row.magnitude/10).toFixed(1)} · ${ja?'中国震度':'烈度'}${['Ⅶ','Ⅷ','Ⅸ'][row.intensity-7]} · `:'';
  const causeLabel=row.aftershock?text('餘震 · ','余震 · '):'';
- const detail=['tsunami','lake'].includes(row.reason)?waterClosure(row,ja):row.reason==='earthquake'?causeLabel+strength+earthquakeTime(row.reopens,row.turns,ja)+earthquakeDetour(row,ja):cause+until;
+ const detail=row.reason==='garrison'?row.post+text('封鎖','封鎖')+' · '+row.turns+text(' 旬',' 旬'):['tsunami','lake'].includes(row.reason)?waterClosure(row,ja):row.reason==='earthquake'?causeLabel+strength+earthquakeTime(row.reopens,row.turns,ja)+earthquakeDetour(row,ja):cause+until;
  return `${pair} · ${detail}`;
 }
 
@@ -1649,7 +1658,10 @@ function roadMapLayers(conditions){
   const closed=row.kind==='closed',message=escapeHtml(roadMapMessage(row));
   const id=escapeHtml(row.id),kind=closed?'closed':'hazard';
   const curves=row.paths.join('');
-  const d=escapeHtml(globalThis.GameMapRegistration?.path(curves)??curves);
+  const geo=globalThis.GameMapRegistration?.gis;
+  const key=row.survey_route||(row.reason==='garrison'||row.kind==='ziwu'?row.id:null);
+  const measured=key?geo?.journey?.(key,row.source,row.target):null;
+  const d=escapeHtml(measured?.map(p=>p.d).join('')||globalThis.GameMapRegistration?.path(curves)||curves);
   line.push(`<g class="map-condition ${kind}" data-road-condition="${id}" pointer-events="none">
     <path class="condition-bed" d="${d}"/><path id="condition-path-${i}" d="${d}"/></g>`);
   sign.push(`<g class="map-condition-sign ${kind}" id="condition-sign-${i}" role="button" tabindex="0" aria-label="${message}" data-road-sign="${id}" data-l10n-native="${GameI18n.locale}">
@@ -1680,10 +1692,31 @@ function updateRoadNetwork(){
  stage.dataset.network=String(enabled);
  if(enabled&&!wasEnabled)disasterMap?.paint();
 }
-function bindRoadMap(conditions){
+function historicPicker(chapters){
+ const options=Object.entries(chapters).map(([k,v])=>
+  `<option value="${k}">${escapeHtml(v.title)}${v.closed?' · '+battlePlain('中斷','不通'):''}</option>`).join('');
+ return `<label class="historic-route">${battleText('古道','古道')}<select id="historic-select"><option value="">${battleText('選擇路線','経路を選択')} · ${Object.keys(chapters).length}</option>${options}</select></label>
+  <span id="historic-itinerary" aria-live="polite"></span>`;
+}
+function bindRoadMap(conditions,chapters){
  const svg=$('#world-map'),stage=$('#stage'),toggle=$('#map-roads'),key=$('#map-road-key');
  const routes=Array.from(key.querySelectorAll('[data-focus-road]'));
+ const picker=chapters&&key.querySelector('#historic-select');
  const selectRoad=id=>{
+  if(picker){
+   picker.value=id||'';
+   const chapter=chapters[id],info=key.querySelector('#historic-itinerary');
+   info.textContent=chapter?chapter.chain.map(cityName).join(' → ')+' ｜ '+chapter.nodes.map(n=>n[0]).join(' · ')+
+    (chapter.closed?' · '+battlePlain('七月積水，八月復通','七月浸水、八月再開'):''):'';
+   svg.querySelector('#historic-posts')?.remove();
+   if(chapter){
+    const group=document.createElementNS('http://www.w3.org/2000/svg','g');
+    group.id='historic-posts';
+    group.innerHTML=chapter.marks.map(([name,x,y])=>`<g transform="translate(${x} ${y})"><circle r=".56"/><title>${escapeHtml(name)}</title></g>`).join('');
+    svg.append(group);
+   }
+   for(const p of svg.querySelectorAll('[data-water-trace]'))p.classList.toggle('traced',p.dataset.waterTrace===id);
+  }
   for(const el of routes)el.setAttribute('aria-pressed',String(el.dataset.focusRoad===id));
   for(const path of svg.querySelectorAll('[data-shu-road]'))
    path.classList.toggle('traced',path.dataset.shuRoad===id);
@@ -1691,13 +1724,31 @@ function bindRoadMap(conditions){
  for(const el of routes)el.onclick=()=>{
   if(el.getAttribute('aria-pressed')==='true')return selectRoad(null);
   const id=el.dataset.focusRoad;
+  focusRoad(id);
+ };
+ if(picker)picker.onchange=()=>focusRoad(picker.value);
+ function focusRoad(id){
   selectRoad(id);
+  if(!id)return;
   const box=svg.querySelector('[data-shu-road="'+id+'"]').getBBox();
   mapNavigation.resize();
   const viewBox=svg.viewBox.baseVal;
   const fraction=Math.min(1,innerHeight/svg.getBoundingClientRect().height);
   const zoom=.71*mapCamera.zoom*Math.min(viewBox.width/box.width,viewBox.height*fraction/box.height);
   mapNavigation.focus(box.x+box.width/2,box.y+box.height/2,zoom);
+  if(picker){
+   const dots=svg.querySelectorAll('#historic-posts g');
+   const scale=svg.viewBox.baseVal.width/Math.max(1,svg.getBoundingClientRect().width);
+   const occupied=[];
+   for(const [i,[name,x,y]] of chapters[id].marks.entries()){
+    const size=scale*13,width=size*(name.length+1);
+    let row=0;
+    while(row<4&&occupied.some(([u,v,w])=>Math.abs(x-u)<(width+w)/2&&Math.abs(y-(row+1)*size*1.4-v)<size*1.25))row++;
+    if(row===4)continue;
+    occupied.push([x,y-(row+1)*size*1.4,width]);
+    dots[i].insertAdjacentHTML('beforeend',`<text y="${-size*(row+1)*1.4}" font-size="${size}" stroke-width="${size*.3}">${escapeHtml(name)}</text>`);
+   }
+  }
   // The touch toolbar can sit one scroll below the centre of the map.
   const frame=svg.getBoundingClientRect();
   if(frame.top<0||frame.bottom>innerHeight)svg.scrollIntoView({block:'center',inline:'nearest'});
@@ -1976,7 +2027,7 @@ function renderMap(){
  const showTopics=!!(mapTopics&&game&&!preview&&!mapAction);
  const canInspect=preview&&mapRealms&&globalThis.GameMapRelief;
  const topicLayer=id=>showTopics||(canInspect&&id.startsWith('realm-'))?`<g id="${id}" aria-hidden="true" pointer-events="none"></g>`:'';
- let namePlan,nameKey,roadSigns=[],lastScale,labelQuays=wharves;
+ let chapters,namePlan,nameKey,roadSigns=[],lastScale,labelQuays=wharves;
  if(!reuseMap){
  const spritePixels=pixels=>pixels.map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="4"/>`).join('');
  const spriteDefs=(chart?.gis?landscape?.gisCastles:landscape?.castles)||`<g id="castle-fill-pixels">${spritePixels(view.catalog.map_presentation.castle_fill_pixels)}</g><g id="castle-outline-pixels">${spritePixels(view.catalog.map_presentation.castle_outline_pixels)}</g>`;
@@ -2096,7 +2147,8 @@ function renderMap(){
  })).join('');
  const riverLines=preview?.river_routes||view.catalog.river_routes||[];
  const chencang=(preview?.regional_roads||view.catalog.regional_roads||[]).some(r=>r.id==='fufeng:wudu:land');
- const survey=chart?.gis?.scene({chencang,activeIds,centres,camp,court,seaRoutes,riverLines:riverLines.filter(roadAvailable),discoveredIds});
+ const book=(preview?.regional_roads||view.catalog.regional_roads||[]).find(r=>r.road_book)?.road_book;
+ const survey=chart?.gis?.scene({book,epoch:date.year*100+date.month,chencang,activeIds,centres,camp,court,seaRoutes,riverLines:riverLines.filter(roadAvailable),discoveredIds});
  const canalWater=globalThis.GameCanals?.layer(riverLines,date,smoothMapPath)||'';
  const navigableRivers=chart?.gis?'':riverLines.filter(r=>roadAvailable(r)&&activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>(r.draw||[]).map((part,index)=>{
   if(docks&&part.mode==='land'){
@@ -2162,7 +2214,8 @@ function renderMap(){
  const roadLayers=roadMapLayers(conditions);
  const routeKey=(id,zh,ja)=>survey?.shuRoads?.includes('data-shu-road="'+id+'"')
   ?`<button type="button" data-focus-road="${id}" aria-pressed="false">${battleText(zh,ja)}</button>`:'';
- const corridorKeys=routeKey('jinniu','金牛道','金牛道')+routeKey('chencang','陳倉故道','陳倉故道');
+ chapters=survey?.chapters;
+ const corridorKeys=survey?.chapters?historicPicker(survey.chapters):routeKey('jinniu','金牛道','金牛道')+routeKey('chencang','陳倉故道','陳倉故道');
  const marchMap=mapAction?.kind==='depart',marchRoutes=(marchMap?`
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
@@ -2312,7 +2365,7 @@ function renderMap(){
  if(!reuseMap){
   delete $('#stage').dataset.topic;
   disasterMap=null;
-  roadSigns=bindRoadMap(conditions);
+  roadSigns=bindRoadMap(conditions,chapters);
   if(missionChart)$('#map-embassy').onclick=()=>missionChart.openEmbassy(battleText,mission);
   const names=reports||showTopics?new Map(active.map(c=>[c.id,shortMapName(c.name||c.id)])):null;
   topicNames=names;
@@ -3831,6 +3884,7 @@ function focusMapMarchRoutes(){
  mapNavigation.focus(bounds.x+bounds.width/2,bounds.y+bounds.height/2,zoom);
 }
 function mapMarchMode(quote){
+ if(typeof namedRoutes!=="undefined"&&namedRoutes[quote.mode])return battleText(...namedRoutes[quote.mode]);
  if(quote.mode==='explore')return battleText('探索未知航路','未発見の航路を探索');
  if(quote.mode==='special')return battleText('險道','間道');
  const labels={land:['陸路','陸路'],river:['內河水路','内陸水路'],sea:['海路','海路']};
@@ -3843,6 +3897,7 @@ function mapMarchRestriction(row){
  const date=row.date?`${row.date[0]}年${row.date[1]}月`:'';
  const phrasing={
   one_way:()=>battleText(`單向通行（僅限 ${tc([row.from,row.to])}）`,`一方通行（${ja([row.from,row.to])} のみ）`),
+  garrison:()=>battleText(`關隘封鎖 · 剩 ${row.turns} 旬`,`関所封鎖・残り ${row.turns} 旬`),
   tsunami:()=>battleText(waterClosure(row,false),waterClosure(row,true)),
   lake:()=>battleText(waterClosure(row,false),waterClosure(row,true)),
   earthquake:()=>battleText(earthquakeTime(row.date,row.turns,false),earthquakeTime(row.date,row.turns,true)),

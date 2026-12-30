@@ -343,7 +343,7 @@ class ExpandedCampaign:
                           supply_detour=supply_detour)
 
     def _start_expanded_battle(self,state,source,target,ids,*,paid=False,march_supply=None,arrival_city=None,
-                               manual_deployment=False,coalition=None,empty_capture_actor=None):
+                               manual_deployment=False,coalition=None,empty_capture_actor=None,arrival_road=None):
         if not paid: command_books.require(state, source.owner, 'depart')
         if coalition is None:
             selected=select_deployment(source.roster,ids,state.officers)
@@ -364,7 +364,10 @@ class ExpandedCampaign:
         from .domestic import unit_morale
         from . import seismic_damage, epidemic_effects, public_works
         wall_bonus = public_works.benefit(state, target.id, 'fort')
-        road_bonus = (public_works.road_bonus(state, source.id, target.id)
+        if arrival_road and self.catalog.data.get('historic_roads'):
+            from . import road_stations
+            wall_bonus += road_stations.defence(state,target.id,arrival_road)
+        road_bonus = (public_works.road_bonus(state, source.id, target.id, route=arrival_road)
                       if source.id == 'hanzhong' else 0)
         penalty = seismic_damage.spirit_penalty(seismic_damage.wall_loss(state, target.id))
         attacking = epidemic_effects.battle_penalty(state,source.id,target.id,source.owner)

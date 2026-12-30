@@ -66,7 +66,8 @@ def physical(key, reverse, month):
     else:
         from .diannong import TERRAIN
         from . import shu_roads
-        parts = shu_roads.SAMPLES if key == shu_roads.PHYSICAL else TERRAIN[key]
+        from .historic_roads import SAMPLES
+        parts = SAMPLES[key] if key in SAMPLES else shu_roads.SAMPLES if key == shu_roads.PHYSICAL else TERRAIN[key]
     totals = {}
     for kind,grade,metres,height,gradient in (reversed(parts) if reverse else parts):
         slope = -gradient if reverse else gradient

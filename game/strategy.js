@@ -909,6 +909,8 @@
  const month=n=>Math.floor(n/12)+'/'+(n%12+1);
  Object.assign(messages,{public_complete:['工程竣工','工事完成'],cleared:['新田開墾完成（km²）','新田開墾完了（km²）'],
   upkeep:['水利歲修支出（金）','水利維持費（金）'],neglected:['水利失修，剩餘效能（%）','水利の荒廃・残存効率（%）'],
+  maoniu:['旄牛道復通，可經漢嘉通越巂','旄牛道再開、漢嘉経由で越巂へ'],
+  post_empty:['關隘斷糧，防禦與關稅暫停','関所の糧食不足。防御と徴税停止'],
   restored_water:['水利修復支出（金）','水利復旧費（金）']});
  const impediments={busy:['本城另有工程','別の工事が進行中'],people:['無可調人力','人手不足'],full:['已達上限','上限到達'],
   gold:['金不足','資金不足'],grain:['糧不足','食糧不足'],book:['缺命令書','命令書不足']};
@@ -918,7 +920,7 @@
   return [crop&&t('耕地單產','耕地単収')+' +'+crop+'%',area&&t('可墾上限','開墾上限')+' +'+area+'%',
    flood&&t('水災風險','洪水リスク')+' −'+flood+'%',drought&&t('旱災風險','干ばつリスク')+' −'+drought+'%'].filter(Boolean).join(' · ');
  }
- function workEffect(r,t){
+ function workEffect(r,t,survey=false){
   const n=r.gain;
   if(r.effect==='land'){
    return [n?t('耕地整備','耕地整備')+' +'+n:t('整備已達上限','整備上限に到達'),waterEffect(r.water,t),
@@ -927,12 +929,36 @@
   if(r.effect==='river')return t('實載時江州經涪陵至永安兩向河運力','実載制では江州・涪陵・永安間の往復の河川輸送力')+' +'+n+t(' 個百分點','ポイント');
   if(r.effect==='fort')return t('守軍初始士氣','守備側の初期士気')+' +'+n+t('，城門耐久 +2（同城不疊加）','、城門耐久 +2（同一都市で重複なし）');
   if(r.effect==='road'){
-   const dest={repair:['扶風','扶風'],jinniu:['葭萌、梓潼','葭萌・梓潼'],chencangroad:['武都','武都'],baoxie:['扶風','扶風'],ziwu:['京兆','京兆'],tangluo:['扶風、京兆','扶風・京兆']}[r.key];
+   const dest={repair:['扶風','扶風'],jinniu:['葭萌、梓潼','葭萌・梓潼'],chencangroad:['武都','武都'],baoxie:['扶風','扶風'],ziwu:['京兆','京兆'],tangluo:survey?['京兆（儻駱道）','京兆（儻駱道）']:['扶風、京兆','扶風・京兆']}[r.key];
    return t('漢中出擊至','漢中からの出撃先 ')+t(...dest)+t('士氣','・士気')+' +'+Math.floor(n/2)+
     t('，啟用實載時兩向山路運力','、実載制では往復の山道輸送力')+' +'+n+t(' 個百分點','ポイント');
   }
   return t('統治度','統治')+' +'+n+(r.effect==='store'?t('，啟用官倉時倉容','、官倉制では容量')+' +'+r.storage+'%':'');
  }
+ panels.posts={
+  title:['關隘','関所'],
+  render({catalog,id,t}){
+   const rows=catalog.council.road_posts[id];
+   return '<p>'+t('每令用命令書 1。駐軍從本城預備兵調出，有糧時沿本段守城士氣 +3。斷路影響雙方，搶修只解除本站封鎖。','各命令に命令書1。予備兵を駐屯させ、糧食があれば当区間の守備士気 +3。封鎖は双方に及び、復旧は当所のみ。')+'</p>'+
+    rows.map(r=>{
+     const send=(op,label)=>button(r.key+':'+op,label);
+     const need=Math.max(0,r.load-r.grain);
+     return '<fieldset><legend>'+escape(r.name)+' · '+escape(r.title)+'</legend><p>'+
+      t('駐軍 ','駐屯 ')+r.guard+t(' 人　存糧 ',' 人　兵糧 ')+r.grain+' / '+r.limit+
+      (r.guard?t('　旬耗 ','　旬消費 ')+r.burn:'')+
+      (r.closed?t('　封鎖剩 ','　封鎖残り ')+r.closed+t(' 旬',' 旬'):'')+'</p>'+
+      (!r.guard?send('guard',t('駐兵 100 · 20 金 · ','駐屯 100・金 20・')+need+t(' 糧',' 糧')):!r.closed?send('withdraw',t('撤回 100 人','撤退 100 人')):'')+
+      (r.grain<r.limit?send('store',t('運入 ','搬入 ')+Math.min(r.load,r.limit-r.grain)):'')+
+      (r.grain&&!r.closed?send('ship',t('調回本城','都市へ返送')):'')+
+      (r.closed?send('repair',t('搶修 · 50 金','復旧・金 50')):r.guard&&r.grain>=r.burn*3?send('cut',t('斷路 3 旬 · 30 金','封鎖 3 旬・金 30')):'')+
+      (r.guard&&r.grain?send('toll',r.toll?t('停止收稅','徴税停止'):t('徵商隊運費一成','輸送費の一割を徴収')):'')+'</fieldset>';
+    }).join('');
+  },
+  order(ctx,key){
+   const [post,operation]=key.split(':');
+   return {action:'road_post',post,operation};
+  }
+ };
  panels.construction={
   title:['工程','工事'],
   render({catalog,game,id,t,city}){
@@ -983,7 +1009,7 @@
      salvage+'<p>'+batches+'</p>'+(r.used?'<small>'+t('每項為所需批數（庫存 / 補購）','必要数（在庫 / 調達）')+'</small>':'')+
      '<p><strong>'+(finished||live?t('已付','支払済'):r.used?t('開工合計','着工費計'):t('全額採辦估算','全量調達の試算'))+
      '　'+num(r.gold)+' 金 · '+num(r.grain)+' '+t('糧','糧')+'</strong></p>'+timing+progress+
-     '<p>'+(r.irrigation&&finished?t('竣工時','完成時'):t('竣工','完成'))+' · '+workEffect(r,t)+'</p>'+maintenance(r,here)+
+     '<p>'+(r.irrigation&&finished?t('竣工時','完成時'):t('竣工','完成'))+' · '+workEffect(r,t,!!catalog.council.road_posts)+'</p>'+maintenance(r,here)+
      (here&&r.blocks?'<small>'+t('另留俸給、備糧與已訂物資','俸給・備蓄・引当分の留保')+' '+num(r.keepGold)+' 金 · '+num(r.keepGrain)+' '+t('糧','糧')+'</small>'+
       (r.blocks.length?'<p>'+r.blocks.map(k=>t(...impediments[k])).join(' · ')+'</p>':button(r.key,t('動工 · 令 1','着工・命令書 1'))):'')+'</details>';
    }
@@ -1852,7 +1878,7 @@
 
  // All links go through the original panels and the current revision's permissions.
  const groups=[
-  ['army',['軍情','軍情'],['front','navy','allies','district']],
+  ['army',['軍情','軍情'],['front','posts','navy','allies','district']],
   ['city',['城政','都市内政'],['construction','food','taxation','industry']],
   ['trade',['貿易運輸','交易輸送'],['exchange','revenue','freight','market']],
   ['people',['人事委任','人事委任'],['delegate','specialists','family']],
@@ -1920,6 +1946,7 @@
    }
    const stage=prod(ctx)?.stage||0;
    const pages=Object.keys(panels).filter(k=>(owned||k==='front')&&
+     (k!=='posts'||ctx.catalog.council.road_posts?.[id]?.length)&&
      (k!=='construction'||ctx.catalog.council.construction?.length)&&
      (k!=='taxation'||ctx.catalog.city_development?.cities?.[id]?.assessment)&&
      (k!=='revenue'||ctx.catalog.city_development?.cities?.[id]?.revenue)&&(k!=='food'||ctx.catalog.city_food?.[id])&&(k!=='industry'||ctx.catalog.council.freight?.enabled)&&(k!=='exchange'||stage>=3)&&(k!=='market'||stage<4));

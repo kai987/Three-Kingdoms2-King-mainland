@@ -1200,6 +1200,7 @@ def main():
               '/map-shores.js': ('map-shores.js', 'text/javascript; charset=utf-8'),
               '/map-survey-view.js': ('map-survey-view.js', 'text/javascript; charset=utf-8'),
               '/map-ice.js': ('map-ice.js', 'text/javascript; charset=utf-8'),
+              '/map-road-survey.js': ('map-road-survey.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),
               '/map-gis-data.js': ('map-gis-data.js', 'text/javascript; charset=utf-8'),
               '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),

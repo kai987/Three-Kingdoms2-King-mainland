@@ -1,0 +1,227 @@
+{
+  "intervals": {
+    "dry": 11289,
+    "sea_connected": 379,
+    "inland": 28
+  },
+  "crossings": [
+    {
+      "name": "baxi:hanzhong:land",
+      "center": [
+        883.40625,
+        554.1238
+      ],
+      "to_sea": true,
+      "kind": "ferry"
+    },
+    {
+      "name": "baxi:hanzhong:land",
+      "center": [
+        902.8125,
+        544.84028
+      ],
+      "to_sea": true,
+      "kind": "bridge"
+    },
+    {
+      "name": "baxi:hanzhong:land",
+      "center": [
+        909.0625,
+        509.0625
+      ],
+      "to_sea": true,
+      "kind": "ferry"
+    },
+    {
+      "name": "jingzhao:nanyang:wuguan",
+      "center": [
+        992.9375,
+        491.59926
+      ],
+      "to_sea": true,
+      "kind": "bridge"
+    },
+    {
+      "name": "jingzhao:nanyang:wuguan",
+      "center": [
+        1048.3125,
+        506.8125
+      ],
+      "to_sea": true,
+      "kind": "bridge"
+    },
+    {
+      "name": "fanyang:dai:puyin",
+      "center": [
+        1126.9375,
+        319.53559
+      ],
+      "to_sea": true,
+      "kind": "ferry"
+    },
+    {
+      "name": "guiyang:nanhai:qitian",
+      "center": [
+        1072.8125,
+        795.1875
+      ],
+      "to_sea": true,
+      "kind": "ferry"
+    },
+    {
+      "name": "hanjia:yuexi:maoniu",
+      "center": [
+        789.15611,
+        622.1875
+      ],
+      "to_sea": true,
+      "kind": "ferry"
+    },
+    {
+      "name": "qianwei:yuexi:anshang",
+      "center": [
+        828.3125,
+        594.0625
+      ],
+      "to_sea": true,
+      "kind": "ferry"
+    },
+    {
+      "name": "qianwei:yuexi:anshang",
+      "center": [
+        826.02446,
+        613.0625
+      ],
+      "to_sea": true,
+      "kind": "ferry"
+    },
+    {
+      "name": "dunhuang:cheshi:xindao",
+      "center": [
+        587.39674,
+        291.85119
+      ],
+      "to_sea": false,
+      "kind": "ferry"
+    },
+    {
+      "name": "dunhuang:shanshan:nandao",
+      "center": [
+        577.8125,
+        300.1875
+      ],
+      "to_sea": false,
+      "kind": "ferry"
+    }
+  ],
+  "panels": {
+    "spring-detail": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "eqc-5-3": "65708fa5c90e572953ffeb8e18fa62de55bbdfcc3cb343a8d9608f5eaaba8f03",
+        "eqc-6-3": "023859b09619bd99bc3d96c27e7d657902e2e171acfc5ba78386b95193d224a6",
+        "eqc-7-2": "ab581e49c41d9f7164e9926080330ca9de8ab2b88b2422699e253d058955d0dc",
+        "eqc-6-5": "790f60d499a5fb0e0f3c96ea6f2575957971a4c548011745ba35dd2168f1e9e3",
+        "eqc-5-4": "93241c788307a288f6d94bd7d01c4c546c67bc958b5c87cbe38378f155c8e219",
+        "eqc-3-1": "7b1b7155fd8955d7c26d0314767745e74c9b4bdcfab6b10420ef724b16291d42",
+        "eqc-3-2": "c60d7774d7b89bffa3a6bcf4870becfc77b87d5e2588d89c378eaf3873b24eed"
+      }
+    },
+    "spring-world": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "world": "b502ab41dd8da2135e75afdcc54c822cd75972aedfd9de6c1c03a034ee2094af"
+      }
+    },
+    "spring-expanded": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "expanded": "fd14af67405f183676ceba5c83dbe856a0e8d376f43653ed4425a80daee7b631"
+      }
+    },
+    "summer-detail": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "eqc-5-3": "d98a98b2267e955a765cf0cd317d3cb0d8733d6bb26ab018233769d9b4852876",
+        "eqc-6-3": "490c0f9e5480b489818243038f218f4c25209bd90aa74bb728181a7f38fe5012",
+        "eqc-7-2": "d269e29ef841ab6d0cfc84d497da83a5bc01aec0da38f6e476d8a32f780756c2",
+        "eqc-6-5": "72b03bbb49aa667b74774af417efd9f10ca90d6eb170452d39f0d85d140954ff",
+        "eqc-5-4": "fdace10a011a29e64c6ee04cbeb82951c07b3f1cb1ca94de66244b9e99d2943a",
+        "eqc-3-1": "447b8d208d4ce9bfc6909507668765cf818d9900b98180d46e91b71700849462",
+        "eqc-3-2": "daf2a18b928f26e75a66347b13e733d8c18821d5d69a279c63336124399adf4a"
+      }
+    },
+    "summer-world": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "world": "8ccd99bd5404858836e567ba437948d963475550004a14667023436f99fc5843"
+      }
+    },
+    "summer-expanded": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "expanded": "ee44528b936596493cdc03e46b635d995049046f1c4cde4375c080d941a79d2c"
+      }
+    },
+    "autumn-detail": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "eqc-5-3": "7d035f4217b44d5ea150d0de770639c5eec3e4140bf733274e5bbb4e03939b1b",
+        "eqc-6-3": "32376aa5e70fd35854020ab58b287157df3d6987a16b380df9ec459414663fdd",
+        "eqc-7-2": "f5489a27f81cf4e17c13cf1b7052a94c2bd9482b5244ae6f7dc8a9b17bf36886",
+        "eqc-6-5": "b098781f0837f6eba3bce87e5dbe7126eb68ff5acd31b755281790d95d3aa3ee",
+        "eqc-5-4": "af599772ee72e179868911c8185456296abb4b84640168d92f3bc2ef4ee6adac",
+        "eqc-3-1": "193f96e0248eca91aeb5c08aebd9478106eed4eecf6da46a0cd9f68ddf284f86",
+        "eqc-3-2": "998cf547d6db9c930d4fa6050a3ab2ac6ba149e5fa8321753e2ecf7b10e50371"
+      }
+    },
+    "autumn-world": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "world": "f0949dc57831a313a50d15cb202c80a5363a91bc05ac333c35fe14c536cc225e"
+      }
+    },
+    "autumn-expanded": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "expanded": "66f4b90716c7a0e479e826c15ae48af1746af2c7afada64bf4660b21e4443e03"
+      }
+    },
+    "winter-detail": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "eqc-5-3": "d770967cd33e903c54778bc314e946843a9f34cb11993b3c0e195cfece114572",
+        "eqc-6-3": "4ede57fb38cef0efbab6c787f83fbefcd1af2fb2ca15826174bb0a5c1ad8725a",
+        "eqc-7-2": "52a2e15416872dd2d26ed7d05d8b2aa94ec10a8a22ad1df2153d2c121d046f40",
+        "eqc-6-5": "2a2592bd61b81b65aeeb54ae2bba35f923762a9903400ed3a60a16af7c6c172a",
+        "eqc-5-4": "778bbea4b0cb2c15358094f8159416e7758c44ab231789ee95d979c047e7a7c2",
+        "eqc-3-1": "2067abf85f82037e0034695cdc3a1909e52208c123f5568300cd5fb08c97c88f",
+        "eqc-3-2": "529a649f8d423068c625f2206c1a2676e72adac0e40a631147f227e884071002"
+      }
+    },
+    "winter-world": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "world": "4e6ddebd7e67430dfa306ae88ba38dd7a394679c7be4f4462bcc0b942b67dc7f"
+      }
+    },
+    "winter-expanded": {
+      "checked": 12,
+      "unresolved": [],
+      "hashes": {
+        "expanded": "ed8508595fd39573f11c8f77eace2bc534d657af67f1a56b340f7e0d514edd74"
+      }
+    }
+  }
+}

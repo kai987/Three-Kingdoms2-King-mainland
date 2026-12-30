@@ -213,8 +213,11 @@ def physical(game, state, quote, *, stages=None, departure=None):
                 continue
             modes.add('river' if kind.startswith('river_') else 'sea' if kind == 'sea' else 'land')
             value = leg['plateau']['capacity'] if kind=='mountain' and leg.get('plateau') else RATIOS[kind]
+            if kind=='mountain' and game.catalog.data.get('historic_roads'):
+                from .historic_roads import capacity
+                value = capacity(leg,value)
             if kind == 'mountain' and built:
-                value = min(100, value + public_works.road_bonus(state, leg['from'], leg['to'], departure))
+                value = min(100, value + public_works.road_bonus(state, leg['from'], leg['to'], departure, route=leg['id']))
             elif river_bonus:
                 value += river_bonus
             if limiting is None or value < limiting['percent']:

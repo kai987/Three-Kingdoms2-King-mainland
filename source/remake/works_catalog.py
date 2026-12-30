@@ -229,8 +229,8 @@ LEGACY_WATER = frozenset(WATER) - {'xuxia', 'shaopi', 'huainan'}
 
 # Existing route endpoints, never newly generated roads or changes to rivers.
 ROADS = {
-    ('fufeng', 'hanzhong'): ('baoxie', 'tangluo', 'repair'),
-    ('hanzhong', 'jingzhao'): ('ziwu', 'tangluo'),
+    ('fufeng', 'hanzhong'): ('baoxie', 'repair'),
+    ('hanzhong', 'jingzhao'): ('ziwu',),
     ('fufeng', 'wudu'): ('chencangroad',),
     ('hanzhong', 'wudu'): ('chencangroad',),
     ('hanzhong', 'jiameng'): ('jinniu',),

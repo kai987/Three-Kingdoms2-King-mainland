@@ -98,7 +98,9 @@ class TravelCampaign:
         return ids
 
     def _travel_modes(self):
-        return ('fastest','land','river','sea','special','explore','minimum_grain')
+        from .historic_roads import CHOICES
+        extra = tuple(CHOICES) if self.catalog.data.get('historic_roads') else ()
+        return extra + ('fastest','land','river','sea','special','explore','minimum_grain')
 
     def _known_routes(self, state, *, include_interrupted=False):
         routes = self.catalog.data['travel_routes']
@@ -158,7 +160,7 @@ class TravelCampaign:
             return minimum_grain(self,state,source,target,owner,officers,adjacent=adjacent,
                                  cargo=cargo,reserves=reserves,profile=profile)
         from .march_core import enabled, invoke, state_input
-        if enabled() and profile is None and not winter_weather.movement(state):
+        if enabled() and profile is None and not winter_weather.movement(state) and not self.catalog.data.get('historic_roads'):
             if mode not in self._travel_modes():
                 raise GameError('请选择有效的行军路线。')
             permitted = historical_campaigns.transit_owners(state, owner)
@@ -262,6 +264,15 @@ class TravelCampaign:
         denied = (frozenset() if direct or direct_water
                   else route_network.denied(self, state, owner, attacks=adjacent))
         graph = self._python_route_graph(state, denied=denied, profile=profile)
+        from .historic_roads import CHOICES
+        if mode in CHOICES:
+            routes, _, prepared = graph
+            raw = next((r for r in routes if r['id']==CHOICES[mode] and
+                        {r['from'],r['to']}=={source,target}), None)
+            if raw is None:
+                return None
+            leg,_ = prepared(raw,source,target)
+            return self._quote([source,target],[leg]) if leg else None
         if direct or mode in ('river','sea','special','explore'):
             routes, adjoining, prepared = graph
             # A phase's dated adjacency is already shared with fastest-path
@@ -975,6 +986,7 @@ class TravelCampaign:
                 coalition['sources'][str(recruit)] = muster
         self._start_expanded_battle(state, state.cities[primary['source']], target, ids, paid=True,
             march_supply=supply, arrival_city=primary['quote']['path'][-2], manual_deployment=True,
+            arrival_road=primary['quote']['routes'][-1]['id'],
             coalition=coalition, empty_capture_actor=empty_capture_actor)
         displaced = {str(i): col['mission']['source'] for col in columns
                      if col['source'] != col['mission']['source'] and runan_campaign.displaced(state, col['owner'], col['mission']['source'])
@@ -1142,7 +1154,7 @@ class TravelCampaign:
         if state is not None and state.player != observer.SEAT:
             permitted = historical_campaigns.transit_owners(state, state.player)
             denied = route_network.denied(self, state, state.player, attacks=True, permitted=permitted)
-        rust_enabled = enabled() and not winter_weather.movement(state) and not (state and state.extension.get(terrain_march.FIELD))
+        rust_enabled = enabled() and not self.catalog.data.get('historic_roads') and not winter_weather.movement(state) and not (state and state.extension.get(terrain_march.FIELD))
         if rust_enabled:
             # Reuse metadata construction without a second route search.
             result = self._python_travel_view(None)
@@ -1220,6 +1232,12 @@ class TravelCampaign:
                     if options:
                         leg=min(options,key=lambda r:(score(r),r['distance_km']))
                         quotes[f'{source}:{target}:{mode}']=self._quote([source,target],[leg])
+            if self.catalog.data.get('historic_roads'):
+                from .historic_roads import CHOICES
+                for leg in adjacency[source]:
+                    for mode,key in CHOICES.items():
+                        if leg['id']==key:
+                            quotes[f'{source}:{leg["to"]}:{mode}']=self._quote([source,leg['to']],[leg])
             for mode in ('river','sea','special'):
                 targets=({leg['to'] for leg in adjacency[source] if leg['mode']==mode} if mode in ('river','sea')
                          else {leg['to'] for leg in adjacency[source] if leg.get('hazard') and
@@ -1464,6 +1482,9 @@ class TravelCampaign:
                 if (leg['id'] in exploration and row['mode']!='explore' and leg['id'] not in discovered
                         and not (returning_trip and leg['id'] in sailed)):
                     raise ValueError('undiscovered route used as known')
+            from .historic_roads import CHOICES
+            if row['mode'] in CHOICES and [l['id'] for l in legs]!=[CHOICES[row['mode']]]:
+                raise ValueError('named pass does not match march')
             if row['mode'] in ('river','sea','special','explore') or row['kind']=='attack':
                 if len(legs)!=1:
                     raise ValueError('direct route mode needs one leg')

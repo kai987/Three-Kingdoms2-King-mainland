@@ -16,6 +16,8 @@ def _route_geometry():
     register_roads(geometry)
     from . import shu_roads
     shu_roads.register(geometry)
+    from . import historic_roads
+    historic_roads.register(geometry)
     return geometry
 
 
@@ -99,6 +101,10 @@ def _disaster_status(catalog, state, game, quotes):
                    paths=[index.curves[piece]], turns=event['end']-state.turn,
                    magnitude=event['magnitude'], intensity=event['intensity'],
                    reopens=road_disasters.date_at(state, event['end']))
+        if catalog.data.get('historic_roads'):
+            from .historic_roads import ROADS
+            if leg['id'] in ROADS:
+                row['survey_route'] = leg['id']
         if '-after-' in event['id']:
             row['aftershock'] = True
         # Reuse the current player's already filtered quotes. Never label a
@@ -122,6 +128,13 @@ def _disaster_status(catalog, state, game, quotes):
 
 
 def _interruption(state, route):
+    for post in state.extension.get('strategy_council',{}).get('road_posts',{}).values():
+        if route['id'] in post['edges'] and post['until']>state.turn:
+            return dict(reason='garrison',turns=post['until']-state.turn,
+                        date=road_disasters.date_at(state,post['until']),
+                        segments=[dict(mode=route['mode'], d=p['d'],route_id=route['id'],one_way=False,
+                                       **{'from':route['from'],'to':route['to']})
+                                  for p in route_parts(route,route['from'],route['to'])[0]])
     turns = road_disasters.waterways(state).get(route['id'])
     if turns:
         reason = 'tsunami' if route['mode'] == 'sea' else 'lake'
@@ -132,7 +145,7 @@ def _interruption(state, route):
     if not road_disasters.active(state):
         return None
     station = route.get('xiyu_station')
-    index = road_disasters.road_index(True, station) if station else road_disasters.road_index(True)
+    index = road_disasters.road_index(True, station, historic=True)
     rows = [r for r in road_disasters.active(state) if route['id'] in index.routes[r['piece']]]
     if not rows:
         return None
@@ -148,6 +161,9 @@ def map_road_status(catalog, state, *, game=None, quotes=None):
     date = (state.year, state.month)
     rows = list(_disaster_status(catalog, state, game, quotes or {}))
     interrupted = road_disasters.blocked(state)
+    if catalog.data.get('historic_roads'):
+        from .road_stations import closures
+        rows.extend(closures(catalog,state))
     locks = road_disasters.waterways(state)
     if locks:
         discovered = set(state.extension['travel']['discovered'])
@@ -299,6 +315,10 @@ def _pair_quotes(game, state, source, target, direct_routes, *, own_destination)
         modes.update({'fastest', *(route['mode'] for route in direct_routes)})
         if any(route.get('special') in ('yinping', 'ziwu') for route in direct_routes):
             modes.add('special')
+        if game.catalog.data.get('historic_roads'):
+            from .historic_roads import CHOICES
+            ids={r['id'] for r in direct_routes}
+            modes.update(k for k,v in CHOICES.items() if v in ids)
     if game._exploration_route(source, target):
         modes.add('explore')
     for mode in game._travel_modes():

@@ -470,7 +470,11 @@ def move(game,state,p,r,i,item):
         item['elapsed']+=use
         if not r['returning']:
             paid = item['fee']*item['elapsed']//item['days']
-            p['carrier']+=paid-item['paid']
+            earned = paid-item['paid']
+            if earned and game.catalog.data.get('historic_roads'):
+                from . import road_stations
+                earned -= road_stations.toll(state,step['route'],item['paid'],paid)
+            p['carrier']+=earned
             item['paid']=paid
         if item['elapsed']<step['until']:
             break

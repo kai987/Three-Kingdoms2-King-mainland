@@ -1,0 +1,1430 @@
+{
+  "options": {
+    "public_granary_version": 1,
+    "disaster_rules_version": 20,
+    "weather_rules_version": 23,
+    "weather_forecast_version": 231,
+    "weather_options": {
+      "exceptional_cold_wave": true,
+      "coastal_ice": true
+    },
+    "ai_logistics_strategy_version": 212,
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307,
+    "route_safety_rules_version": 3053,
+    "route_safety_mode": "full",
+    "transport_emergency_rules_version": 222,
+    "regional_market_rules_version": 301,
+    "regional_trade_automation": true,
+    "strategic_granary_rules_version": 3021,
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": true,
+      "coordination": true,
+      "return_safety": true
+    },
+    "transport_capacity_rules_version": 303,
+    "transport_capacity_options": {
+      "double_dispatch": true
+    },
+    "transshipment_rules_version": 304,
+    "transport_infrastructure_rules_version": 308,
+    "transport_coordination_rules_version": 30412,
+    "grain_timing_rules_version": 3083,
+    "monsoon_cargo_rules_version": 3089,
+    "monsoon_followup_rules_version": 30810,
+    "field_ambush_rules_version": 310,
+    "seed": 18402,
+    "faction": "observer",
+    "agriculture": 5,
+    "industry": 8,
+    "cattle_freight": true,
+    "terrain_march": true,
+    "farmland": true,
+    "food": 3,
+    "city_revenue": 1,
+    "full_world": true,
+    "disaster_cost_version": 1,
+    "taxation": 5,
+    "fiscal_balance": 4,
+    "grain_delivery": 2,
+    "households": true,
+    "operational_rules": 24,
+    "realm_support": true,
+    "winter_supply": true,
+    "officer_bonds": true,
+    "civic_affairs": true
+  },
+  "rows": [
+    {
+      "file": "campaigns/184-02.json",
+      "seed": 2026,
+      "trial": false,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 19793,
+          "armies": 12
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 61367,
+          "armies": 13
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 91641,
+          "armies": 12
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 114663,
+          "armies": 11
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 133591,
+          "armies": 9
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 135128,
+          "armies": 8
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 159804,
+          "armies": 10
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 159849,
+          "armies": 6
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 159849,
+          "armies": 8
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 181935,
+          "armies": 5
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 214769,
+          "armies": 5
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 214852,
+          "armies": 4
+        }
+      ],
+      "checksum": "dcf5d1d617fbf0713097af6397127379c1d8494bacf927bf7c92616d456e5a8e",
+      "date": [
+        184,
+        6,
+        1
+      ],
+      "towns": 207,
+      "gold": 169831,
+      "grain": 7644300,
+      "armies": 4,
+      "lost": 214852
+    },
+    {
+      "file": "campaigns/184-02.json",
+      "seed": 2026,
+      "trial": true,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 19793,
+          "armies": 12
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 61367,
+          "armies": 13
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 91641,
+          "armies": 12
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 114663,
+          "armies": 11
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 133591,
+          "armies": 9
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 135128,
+          "armies": 8
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 159846,
+          "armies": 10
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 159891,
+          "armies": 6
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 159891,
+          "armies": 8
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 181995,
+          "armies": 5
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 214267,
+          "armies": 5
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 214350,
+          "armies": 4
+        }
+      ],
+      "checksum": "c7b69eeebbb1e76c9c790065fd328bb63701c013906fcbfb9ae632ab473be1c2",
+      "date": [
+        184,
+        6,
+        1
+      ],
+      "towns": 207,
+      "gold": 170000,
+      "grain": 7644562,
+      "armies": 4,
+      "lost": 214350
+    },
+    {
+      "file": "campaigns/184-02.json",
+      "seed": 2027,
+      "trial": false,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 21035,
+          "armies": 12
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 33380,
+          "armies": 12
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 84773,
+          "armies": 12
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 97723,
+          "armies": 13
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 120638,
+          "armies": 8
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 120666,
+          "armies": 7
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 129671,
+          "armies": 10
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 132803,
+          "armies": 8
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 132921,
+          "armies": 11
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 133048,
+          "armies": 5
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 142529,
+          "armies": 7
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 148231,
+          "armies": 9
+        }
+      ],
+      "checksum": "05e1583c7d30b056eff0c60b02ee8d06044cdec208e4a0ee922439811812440d",
+      "date": [
+        184,
+        6,
+        1
+      ],
+      "towns": 207,
+      "gold": 170802,
+      "grain": 7620943,
+      "armies": 9,
+      "lost": 148231
+    },
+    {
+      "file": "campaigns/184-02.json",
+      "seed": 2027,
+      "trial": true,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 21035,
+          "armies": 12
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 33380,
+          "armies": 12
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 84773,
+          "armies": 12
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 97723,
+          "armies": 13
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 120638,
+          "armies": 8
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 120666,
+          "armies": 7
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 129671,
+          "armies": 10
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 132803,
+          "armies": 8
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 132921,
+          "armies": 11
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 133048,
+          "armies": 5
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 142108,
+          "armies": 7
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 153926,
+          "armies": 8
+        }
+      ],
+      "checksum": "fd6b91b83ab67ca6b1e87f622cd94eb0f97c74b1d2582835a4e90fff629bd736",
+      "date": [
+        184,
+        6,
+        1
+      ],
+      "towns": 207,
+      "gold": 171081,
+      "grain": 7623939,
+      "armies": 8,
+      "lost": 153926
+    },
+    {
+      "file": "campaigns/234-02.json",
+      "seed": 2026,
+      "trial": false,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 0,
+          "armies": 12
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 28250,
+          "armies": 20
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 34717,
+          "armies": 22
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 49922,
+          "armies": 29
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 49936,
+          "armies": 26
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 50101,
+          "armies": 19
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 51083,
+          "armies": 22
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 59115,
+          "armies": 20
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 59353,
+          "armies": 12
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 59632,
+          "armies": 12
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 65208,
+          "armies": 14
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 81103,
+          "armies": 13
+        }
+      ],
+      "checksum": "7dbdef88d4dec637c0219a4f34dc064333466a3733b375c840779ef049f71e0f",
+      "date": [
+        234,
+        6,
+        1
+      ],
+      "towns": 228,
+      "gold": 208374,
+      "grain": 8794196,
+      "armies": 13,
+      "lost": 81103
+    },
+    {
+      "file": "campaigns/234-02.json",
+      "seed": 2026,
+      "trial": true,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 0,
+          "armies": 12
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 28250,
+          "armies": 20
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 34717,
+          "armies": 22
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 49922,
+          "armies": 29
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 49936,
+          "armies": 26
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 50150,
+          "armies": 19
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 51683,
+          "armies": 22
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 59762,
+          "armies": 17
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 60001,
+          "armies": 14
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 60280,
+          "armies": 14
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 65856,
+          "armies": 17
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 93343,
+          "armies": 15
+        }
+      ],
+      "checksum": "1f234956b28df2f9a29115327ca7ed082f783b12fcf720ffe4040d5931ea74b1",
+      "date": [
+        234,
+        6,
+        1
+      ],
+      "towns": 228,
+      "gold": 208297,
+      "grain": 8781941,
+      "armies": 15,
+      "lost": 93343
+    },
+    {
+      "file": "campaigns/234-02.json",
+      "seed": 2027,
+      "trial": false,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 0,
+          "armies": 12
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 28572,
+          "armies": 20
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 39900,
+          "armies": 22
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 56582,
+          "armies": 29
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 58106,
+          "armies": 25
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 58956,
+          "armies": 20
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 61117,
+          "armies": 23
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 72098,
+          "armies": 19
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 72281,
+          "armies": 17
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 79605,
+          "armies": 18
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 87894,
+          "armies": 16
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 120665,
+          "armies": 16
+        }
+      ],
+      "checksum": "8c8ce51862b12cd97da9aff0e11f2cfe39e36dc4c32e946228c5bf867a92edcc",
+      "date": [
+        234,
+        6,
+        1
+      ],
+      "towns": 228,
+      "gold": 209054,
+      "grain": 8877236,
+      "armies": 16,
+      "lost": 120665
+    },
+    {
+      "file": "campaigns/234-02.json",
+      "seed": 2027,
+      "trial": true,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 0,
+          "armies": 12
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 28572,
+          "armies": 20
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 39900,
+          "armies": 22
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 56582,
+          "armies": 29
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 58106,
+          "armies": 25
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 58848,
+          "armies": 20
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 61197,
+          "armies": 23
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 72206,
+          "armies": 17
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 72389,
+          "armies": 17
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 79713,
+          "armies": 18
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 88002,
+          "armies": 16
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 120773,
+          "armies": 16
+        }
+      ],
+      "checksum": "e1f0cc1d88f22ce78e60155905d4b604b20d1d6ae697b0f6ccc9b60c7963a89e",
+      "date": [
+        234,
+        6,
+        1
+      ],
+      "towns": 228,
+      "gold": 208995,
+      "grain": 8875947,
+      "armies": 16,
+      "lost": 120773
+    },
+    {
+      "file": "supplements/279-11.json",
+      "seed": 2026,
+      "trial": false,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 22490,
+          "armies": 10
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 42006,
+          "armies": 14
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 42110,
+          "armies": 14
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 69721,
+          "armies": 15
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 100527,
+          "armies": 16
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 102175,
+          "armies": 14
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 125735,
+          "armies": 13
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 126201,
+          "armies": 10
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 126249,
+          "armies": 9
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 157108,
+          "armies": 11
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 168608,
+          "armies": 9
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 168669,
+          "armies": 8
+        }
+      ],
+      "checksum": "193fddd224c6bed1b42af7be1315244cef94b909e18f5405fbe5c060c06f3724",
+      "date": [
+        280,
+        3,
+        1
+      ],
+      "towns": 238,
+      "gold": 233024,
+      "grain": 11197562,
+      "armies": 8,
+      "lost": 168669
+    },
+    {
+      "file": "supplements/279-11.json",
+      "seed": 2026,
+      "trial": true,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 22490,
+          "armies": 10
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 42006,
+          "armies": 14
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 42110,
+          "armies": 14
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 69721,
+          "armies": 15
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 100527,
+          "armies": 16
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 102175,
+          "armies": 14
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 125735,
+          "armies": 13
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 126201,
+          "armies": 10
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 126249,
+          "armies": 9
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 156846,
+          "armies": 10
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 173244,
+          "armies": 9
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 173305,
+          "armies": 8
+        }
+      ],
+      "checksum": "041fee01bfec15cf99b19e51a35fdb1a3fc45ca0619c4f496221fd241c349cd9",
+      "date": [
+        280,
+        3,
+        1
+      ],
+      "towns": 238,
+      "gold": 233111,
+      "grain": 11194362,
+      "armies": 8,
+      "lost": 173305
+    },
+    {
+      "file": "supplements/279-11.json",
+      "seed": 2027,
+      "trial": false,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 37963,
+          "armies": 10
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 56886,
+          "armies": 12
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 56917,
+          "armies": 9
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 85822,
+          "armies": 8
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 87426,
+          "armies": 9
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 110762,
+          "armies": 9
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 130829,
+          "armies": 7
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 131983,
+          "armies": 7
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 132252,
+          "armies": 8
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 134808,
+          "armies": 7
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 138597,
+          "armies": 5
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 139540,
+          "armies": 3
+        }
+      ],
+      "checksum": "f454e0da9710d323a79862bc3df1a84eaf8fbaf11c2a6d31a75e297b44784c4d",
+      "date": [
+        280,
+        3,
+        1
+      ],
+      "towns": 238,
+      "gold": 230850,
+      "grain": 11234502,
+      "armies": 3,
+      "lost": 139540
+    },
+    {
+      "file": "supplements/279-11.json",
+      "seed": 2027,
+      "trial": true,
+      "turns": [
+        {
+          "turn": 2,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 37963,
+          "armies": 10
+        },
+        {
+          "turn": 3,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 56886,
+          "armies": 12
+        },
+        {
+          "turn": 4,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 56917,
+          "armies": 9
+        },
+        {
+          "turn": 5,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 85822,
+          "armies": 8
+        },
+        {
+          "turn": 6,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 87426,
+          "armies": 9
+        },
+        {
+          "turn": 7,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 110762,
+          "armies": 9
+        },
+        {
+          "turn": 8,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 130829,
+          "armies": 7
+        },
+        {
+          "turn": 9,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 131983,
+          "armies": 7
+        },
+        {
+          "turn": 10,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 132252,
+          "armies": 8
+        },
+        {
+          "turn": 11,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 134808,
+          "armies": 7
+        },
+        {
+          "turn": 12,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 138597,
+          "armies": 5
+        },
+        {
+          "turn": 13,
+          "posts": 0,
+          "stores": 0,
+          "stationed": 0,
+          "lost": 139540,
+          "armies": 3
+        }
+      ],
+      "checksum": "eff2c28db4d2287a48627afa0cdec55abd9c942a4ce864acf9e7aef2dc8ab995",
+      "date": [
+        280,
+        3,
+        1
+      ],
+      "towns": 238,
+      "gold": 230850,
+      "grain": 11234146,
+      "armies": 3,
+      "lost": 139540
+    }
+  ]
+}

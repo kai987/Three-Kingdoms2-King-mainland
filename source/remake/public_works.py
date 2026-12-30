@@ -67,9 +67,14 @@ def river_bonus(state, route, departure=None):
     return _capacity_bonus(state, RIVERS.get(route, ()), departure)
 
 
-def road_bonus(state, source, target, departure=None):
+def road_bonus(state, source, target, departure=None, *, route=None):
+    if route == 'hanzhong:jingzhao:tangluo':
+        return _capacity_bonus(state, ('tangluo',), departure)
     pair = (source, target) if source < target else (target, source)
-    return _capacity_bonus(state, ROADS.get(pair, ()), departure)
+    keys = ROADS.get(pair, ())
+    if 'road_posts' not in state.extension.get('strategy_council', {}) and ('baoxie' in keys or 'ziwu' in keys):
+        keys = (*keys,'tangluo')  # Replay the pre-survey rules of old saves.
+    return _capacity_bonus(state, keys, departure)
 
 
 def salvage(game, state, home):

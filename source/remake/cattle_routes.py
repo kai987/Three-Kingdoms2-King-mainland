@@ -68,7 +68,11 @@ def network(game,state,buyer):
         hits = regional_hazards.current(state)
         routes,closed = [],{}
         memo['route_data'] = {}
+        trial=game.catalog.data.get('historic_roads')
         for r in game._known_routes(state):
+            if trial and r['id']=='yinping:shujun:land':
+                closed[r['id']]='passage'
+                continue
             a,b = r['from'],r['to']
             if a not in state.cities or b not in state.cities:
                 continue

@@ -2119,3 +2119,19 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
 .food-flow :is(th,td){padding:.42em .32em;text-align:right;border-bottom:1px solid #b69b5b66}
 .food-flow th:first-child{text-align:left}
 .food-flow thead,.food-flow td:last-child{color:#643708;font-weight:700}
+
+/* The historic trace is a dry-road selection. The lake keeps the river dash. */
+#map-road-key .historic-route{display:flex;align-items:center;gap:.5em;max-width:100%;font-weight:700}
+#historic-select{height:36px;max-width:min(260px,67vw);font:inherit;color:#f7deb0;background:#173834;border:1px solid #b59052;padding:2px 8px}
+#historic-itinerary{flex:1 1 280px;font:inherit}
+#historic-posts{pointer-events:none}
+#historic-posts circle{fill:#a63924;stroke:#ffe8a8;stroke-width:.18}
+#historic-posts text{text-anchor:middle;paint-order:stroke;stroke:#21190d;fill:#fff3bc;font-weight:bold;stroke-linejoin:round}
+#shu-roads path[data-water-trace].traced{stroke-dasharray:1 6;stroke-linecap:round;stroke-width:4}
+
+#world-map:has(#historic-posts) .map-condition-sign.hazard{opacity:.25}
+#world-map:has(#historic-posts) #disaster-marks:not(:hover,:focus-within){opacity:.18}
+@media(max-width:700px){
+ #map-road-key:has(#historic-select){max-height:145px}
+ #map-road-key #historic-itinerary{font-size:13px;line-height:1.4}
+}

@@ -895,6 +895,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         if payload['civic_affairs'] is not True:
                             raise GameError('民政試行需啟用冬運保俸及家族人際關係。')
                         civic_affairs.configure(candidate)
+                    if self.catalog.data.get('historic_roads'):
+                        candidate.extension.setdefault(strategy.KEY, strategy.new_pool())['road_posts'] = {}
                     if campaign_id is not None:
                         candidate.extension['campaign_id'] = campaign_id
                 elif kind == 'observer_control' and self.state is not None:
@@ -1743,6 +1745,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         current_soldiers = (sum(c.reserves for c in state.cities.values())
             +sum(o.troops for o in state.officers.values())+logistics.in_transit_reserves(state)
             +southern_mission.in_transit_troops(state)
+            +sum(p['guard'] for p in state.extension.get('strategy_council',{}).get('road_posts',{}).values())
             +sum(f.get('crew',0) for f in state.extension.get('strategy_council',{}).get('fleets',{}).values()))
         if current_soldiers + state.soldiers['lost'] != state.soldiers['initial'] + state.soldiers['recruited']:
             raise ValueError('soldier conservation')
