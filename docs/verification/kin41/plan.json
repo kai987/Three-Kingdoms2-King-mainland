@@ -1,0 +1,9 @@
+{
+  "base":"b80d2938036ffbc06dd340b3793ccc8377a36d1c",
+  "scope":["wife and concubine captions on the father's tree", "no change to marital history or parentage"],
+  "fixture":"tools/kin38/family.py",
+  "sha256":"50c03106402ea3f10f12775f04349c0fc147fc2c2b163879d617b7e87f2ea7ed",
+  "viewports":[[1410,900],[390,844]],
+  "runtimes":["native","wasm"],
+  "requirements":{"captions_with_birth_prefix_or_dot":0,"status_mismatches":0,"missing_cases":0,"state_mutations":0,"browser_errors":0}
+}

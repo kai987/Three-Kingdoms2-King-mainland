@@ -258,13 +258,17 @@
  function role(n,p,center){
   if(n.group==='center')return t('本人','本人');
   const tie=n.ties.findLast(x=>x.row)||n.ties[0];
-  if(n.parentBranch){
+  if(n.parentBranch||n.group==='mates'){
    if(!tie)return '';
-   const spouse=tie.row?marriage(tie.row,p,center):t('配偶','配偶者');
-   const wife=center.gender!=='female'&&spouse===t('正婚','婚姻');
-   return wife?t('正妻','正室'):spouse;
+   const row=tie.row;
+   if(!row)return t('配偶','配偶者');
+   // A campaign couple stores the husband first. Keep events such as
+   // promotion and treaty formation in the marriage record, off the card.
+   if(String(row.parents[0])!==String(center.slot??center.key))return marriage(row,p,center);
+   if(row.ended)return row.secondary?t('前側室','元側室'):t('前妻','元妻');
+   if(p.alive===false)return row.secondary?t('已故側室','亡き側室'):t('已故正妻','亡き正室');
+   return row.secondary?t('側室','側室'):t('正妻','正室');
   }
-  if(n.group==='mates')return tie.row?marriage(tie.row,p,center):t('配偶','配偶者');
   if(n.group==='siblings'){
    if(!p.gender)return t('手足','きょうだい');
    return p.gender==='female'?t('姊妹','姉妹'):t('兄弟','兄弟');
@@ -401,7 +405,7 @@
    captions.map(g=>'<span class="kin-caption">'+branchLabel(g,center)+'</span>').join('')+
    positions.map(n=>{
     const p=index.people.get(n.id);
-    const tags=opt.mode==='campaign'||n.parentBranch?[]:[...new Set(n.ties.map(e=>source(e.source)))];
+    const tags=opt.mode==='campaign'||n.parentBranch||n.group==='mates'?[]:[...new Set(n.ties.map(e=>source(e.source)))];
     const relation=(tags.length?tags.join('·')+' ':'')+role(n,p,center);
     const description=parentDescription(index,center,n,p);
     return '<button type="button" data-person-key="'+escape(n.id)+'" data-kin-group="'+n.group+'"'+
@@ -542,6 +546,6 @@
   show();
  }
  const api={graph,layout,load,open};
- if(typeof module==='object'&&module.exports)module.exports=api;
+ if(typeof module==='object'&&module.exports)module.exports={...api,role};
  root.GameLineage=api;
 })(globalThis);

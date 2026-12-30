@@ -1,11 +1,33 @@
 'use strict';
 const assert=require('node:assert/strict');
 require('../game/lineage-data.js');
-const {graph,layout,load}=require('../game/lineage');
+const {graph,layout,load,role}=require('../game/lineage');
 const pid=n=>'san14-candidate-'+String(n).padStart(4,'0');
 const data=GameLineageData;
 const index=graph(data,{},null);
 const get=n=>index.people.get(pid(n));
+// Wives retain the same rank label with and without shared children.
+globalThis.GameI18n={locale:'zh-Hant'};
+for(const parentBranch of [true,false]){
+ const wife=(fields={},alive=true)=>role({
+  group:'mates',parentBranch,ties:[{row:{parents:[7,11],...fields}}]
+ },{alive},{slot:'7'});
+ assert.equal(wife(),'正妻');
+ assert.equal(wife({secondary:true}),'側室');
+ assert.equal(wife({promoted:2200,secondary:false}),'正妻');
+ assert.equal(wife({kind:'treaty'}),'正妻');
+ assert.equal(wife({kind:'treaty',secondary:true}),'側室');
+ assert.equal(wife({ended:{reason:'repudiate'}}),'前妻');
+ assert.equal(wife({ended:{reason:'dismiss'},secondary:true}),'前側室');
+ assert.equal(wife({},false),'已故正妻');
+ assert.equal(wife({secondary:true},false),'已故側室');
+ assert.equal(role({group:'mates',parentBranch,ties:[{source:'R'}]}, {}, {}),'配偶');
+ globalThis.GameI18n.locale='ja';
+ assert.equal(wife({kind:'treaty'}),'正室');
+ assert.equal(wife({secondary:true}),'側室');
+ globalThis.GameI18n.locale='zh-Hant';
+}
+delete globalThis.GameI18n;
 assert(get(521).up.has('@曹嵩'));
 assert(get(673).up.has('@陳紀（潁川）'));
 assert(!get(673).up.has(pid(670))); // Governor serving Yuan Shu, a namesake.

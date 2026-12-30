@@ -74,6 +74,11 @@ assert.equal(new URL(addr).hostname,'127.0.0.1');
     const current=el('[data-kin-group=center]');
     const kin=key=>el('.kin-canvas [data-person-key="'+key+'"]');
     const name=async k=>{await el('[data-kin-group=center][data-person-key="'+k+'"]').waitFor();};
+    const checkSpouseRoles=async expected=>{
+     const roles=await el('[data-kin-group=mates] small').allTextContents();
+     assert.deepEqual(roles.sort(),expected.sort());
+     console.log(mode,'spouse cards',roles);
+    };
     const checkCards=async()=>{
      const cards=el('[data-kin-group]');
      assert.equal(await cards.filter({hasText:/生母|生父|実母|実父/}).count(),0);
@@ -92,6 +97,7 @@ assert.equal(new URL(addr).hostname,'127.0.0.1');
     }
     assert.equal(await kin('san14-candidate-0322').locator('small').innerText(),'側室');
     assert.equal(await kin('san14-candidate-0816').locator('small').innerText(),'正妻');
+    await checkSpouseRoles(['正妻','側室']);
     assert(await el('.kin-caption').filter({hasText:'生母未載'}).isVisible());
     assert.equal(await el('.kin-band').count(),5);
     await shot('tree');
@@ -113,6 +119,7 @@ assert.equal(new URL(addr).hostname,'127.0.0.1');
     const wife='san14-candidate-0459',grandson='san14-candidate-0501';
     await kin(son).click();await name(son);
     await checkCards();
+    await checkSpouseRoles(['配偶','配偶']);
     assert.equal(await kin(father).getAttribute('data-kin-group'),'up');
     assert.equal(await kin(mother).getAttribute('data-kin-group'),'up');
     assert.equal(await kin(wife).getAttribute('data-kin-group'),'mates');
