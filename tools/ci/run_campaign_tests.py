@@ -90,7 +90,7 @@ def load_durations(backend, path=DURATIONS):
     return {ROOT / path: ms for path, ms in timings.items()}
 
 
-def partition_modules(files, shards, *, durations=None, weights=None):
+def partition_modules(files, shards, *, durations=None, weights=None, colocate=()):
     """Validate a closed partition before any test module is imported."""
     complete = list(files)
     if len(complete) != len(set(complete)):
@@ -100,10 +100,22 @@ def partition_modules(files, shards, *, durations=None, weights=None):
     else:
         weights = weights or (1,) * shards
         groups, totals = [[] for _ in range(shards)], [0] * shards
-        for path in sorted(complete, key=lambda path: (-durations.get(path, UNMEASURED_MS), path)):
+        # Charge one checkout for the asset readers. Bundle only for placement:
+        # the worker queue still schedules and times individual modules.
+        assets = sorted(set(complete).intersection(colocate))
+        if len(complete) - len(assets) + 1 < shards:
+            assets = []
+        batches = [[path] for path in complete if path not in assets]
+        if assets:
+            batches.append(assets)
+
+        def cost(batch):
+            return sum(durations.get(path, UNMEASURED_MS) for path in batch)
+
+        for batch in sorted(batches, key=lambda batch: (-cost(batch), batch)):
             index = min(range(shards), key=lambda i: (totals[i] / weights[i], len(groups[i]), i))
-            groups[index].append(path)
-            totals[index] += durations.get(path, UNMEASURED_MS)
+            groups[index].extend(batch)
+            totals[index] += cost(batch)
         for group in groups:
             group.sort()
     flattened = [filename for group in groups for filename in group]
@@ -116,13 +128,17 @@ def partition_files(files, shards=SHARD_COUNT, *, durations=None):
     if shards != SHARD_COUNT:
         raise ValueError(f'Full CI requires exactly {SHARD_COUNT} campaign shards per backend')
     # Preserve four early full loads. Give shard 6 a smaller share for its observed later starts.
-    return partition_modules(files, shards, durations=durations, weights=(5, 5, 5, 5, 3, 2))
+    return partition_modules(files, shards, durations=durations, weights=(5, 5, 5, 5, 3, 2),
+                             colocate=(ROOT / name for name in FULL_CHECKOUT))
 
 
-# Build, serve or validate the complete image inventory. Decide from
-# the same partition used at execution so a timing update can move them.
+# The minimal default release also runs the terrain preflight, which reads
+# original map sources and detail tiles. Keep these consumers with the full
+# export, HTTP and portrait checks even when their timing weights change.
 FULL_CHECKOUT = frozenset({'tests/test_remake_web_build.py', 'tests/test_remake_http_server.py',
-                           'tests/test_remake_portraits.py', 'tests/test_remake_portrait_static.py'})
+                           'tests/test_remake_portraits.py', 'tests/test_remake_portrait_static.py',
+                           'tests/test_remake_retainer_portraits.py', 'tests/test_remake_default_scenario.py',
+                           'tests/test_remake_terrain_art.py'})
 
 
 def lean_rule_shards():
