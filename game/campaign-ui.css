@@ -12,7 +12,7 @@
   & label.field{gap:.4vw;font-size:clamp(14px,1.23vw,24px)}
   & label.field::before{display:none}
   & label+label{padding-left:0}
-  & label.field select {min-width:6vw;max-width:9vw;font-size:clamp(16px,1.42vw,29px);padding-inline:.6vw 2.6vw}
+  & label.field select {min-width:min(11.9vw,222px);max-width:14vw;font-size:clamp(16px,1.42vw,29px);padding-inline:.6vw 2.6vw}
   & .world-option {font-size:clamp(14px,1.12vw,22px);flex:0 1 auto;gap:.34vw;min-width:0}
   & .world-option strong{font-size:inherit}
  }
