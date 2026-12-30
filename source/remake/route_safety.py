@@ -1,11 +1,12 @@
 """Versioned road stops for physical convoy and march relief."""
+from . import grain_rotation
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import cached_property
 
 from . import army_relief, command_books, historical_campaigns, logistics, logistics_strategy
 from . import logistics_rules as rules, march_supply, transport_capacity, transport_emergency as emergency
-from . import route_observation, winter_travel, winter_weather
+from . import route_network, route_observation, winter_travel, winter_weather
 from .officers import ref_sort_key
 from .errors import GameError
 from .route_hazards import evaluate_leg, route_allowed
@@ -173,6 +174,7 @@ class Planner:
         self.quotes = 0
         self.blockers = Counter()
         self.requests = {}
+        self.denied = {}
 
     def corridors(self, kind, row, *, evidence=None):
         game, state = self.game, self.state
@@ -358,6 +360,16 @@ class Planner:
                 self.blockers['cargo_limit'] += 1
                 if trace is not None:
                     trace['result']='cargo_limit'
+                continue
+            # Road relief dispatches an ordinary convoy. The receiver may
+            # have assault passage that does not extend to its donor. Reuse
+            # this only within one read or decision, before ownership changes.
+            if owner not in self.denied:
+                self.denied[owner] = route_network.denied(game, state, owner)
+            if road.road in self.denied[owner]:
+                self.blockers['transit'] += 1
+                if trace is not None:
+                    trace['result'] = 'transit'
                 continue
             stock = emergency.stock(game,state,home)
             if trace is not None:
@@ -639,6 +651,7 @@ class Frame:
                 continue
             before=target_book['remaining']
             cargo_before=sender['cargo']['grain']
+            grain_rotation.handoff(state, sender, target, amount)
             march_supply.receive(target_book,amount,'convoy',sender['id'],state.turn)
             logistics._cargo_change(sender,'road_supply',dict(sender['cargo'],grain=cargo_before-amount),tick,
                 dict(mission=task['id'],road=task['road'],kind=task['kind'],target=target['id']))

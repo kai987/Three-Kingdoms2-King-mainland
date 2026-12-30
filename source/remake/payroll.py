@@ -1,5 +1,6 @@
 """Monthly city payroll and once-per-turn loyalty effects."""
 
+from . import grain_rotation
 from .officers import deserialize_officer_ref, is_generated_ref, ref_sort_key
 
 
@@ -99,6 +100,8 @@ def pay_city(state, city, previous, shortfalls):
         credit += bill.get('covered', 0)
         available['gold'] -= bill.get('issued', 0)
     extra = stipend.get('grain', 0)
+    if grain_rotation.ledger(state):
+        available['grain'] = min(available['grain'], max(0, grain_rotation.payable(state, city)-extra))
     if (available['gold'] < 0 or credit > totals['gold']-available['gold']
             or extra > city.grain-available['grain']):
         raise ValueError('Stale payroll quote')
@@ -121,6 +124,7 @@ def pay_city(state, city, previous, shortfalls):
             shortfalls[key] = row
         receipts[officer.runtime_id] = row
     city.gold -= available['gold'] - credit
+    grain_rotation.take(state, city, available['grain'] + extra, 'pay')
     city.grain -= available['grain'] + extra
     return receipts
 

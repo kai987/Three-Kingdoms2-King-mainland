@@ -1,4 +1,5 @@
 """Optional council orders. Persistent data starts with the first accepted order."""
+from . import grain_rotation
 from . import operations, battle_command, naval_battle, battle_survey, command_books, historical_campaigns, public_granary
 from .errors import GameError
 
@@ -291,6 +292,7 @@ def navy(game, state, pool, routes=None):
         elif f['mission']=='escort':
             target = state.cities[f['target']]
             amount = min(HULLS[f['hull']][2], city.grain//4, public_granary.room(game, state, target))
+            grain_rotation.move(state, city, target, amount)
             city.grain -= amount
             target.grain += amount
             report(state, pool, city.owner, key, 'sent', amount)

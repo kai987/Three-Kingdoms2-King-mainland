@@ -1,4 +1,5 @@
 """City-to-city shipments. The two halves of a swap settle atomically."""
+from . import grain_rotation
 from collections import defaultdict
 from fractions import Fraction as F
 from functools import lru_cache
@@ -234,6 +235,8 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
                 and stock(row,good)>=n and (seller.owner,seller.id) in stationed):
             return []
     value = price(p,seller,buyer,good,terms[0])
+    if good == 'grain' and not local:
+        value = grain_rotation.discount(state, seller, value)
     minimum = ind.policy(p['towns'][seller.id],good)['profit']
     if not local and seller.gold+value*n>100000000:
         return []
@@ -385,6 +388,8 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,fre
     for i,shipment in enumerate(bid['cargo']):
         c = state.cities[shipment['from']]
         g,n = shipment['good'],shipment['amount']
+        if g == 'grain':
+            grain_rotation.load(state, f"trade:{p['next']}:{i}", c, 100*n)
         remove(p,c,g,n)
         if buyer.owner!=seller.owner:
             ind.count(p['towns'][c.id],'used',g,n)
@@ -507,10 +512,12 @@ def patrolled(game,state,owner,route):
     return (owner,route) in memo['patrols']
 
 
-def put(state,p,owner,key,g,n,*,room=None):
+def put(state,p,owner,key,g,n,*,room=None,load=None):
     city = state.cities[key]
     if city.owner!=owner:
         name = owner+'|'+key+'|'+g
+        if g == 'grain':
+            grain_rotation.pack(state, 'claim:'+name, grain_rotation.unpack(state, load, 100*n))
         ind.count(p,'unclaimed',name,n)
     elif g=='grain':
         if grain_delivery.FIELD in state.extension:
@@ -518,6 +525,10 @@ def put(state,p,owner,key,g,n,*,room=None):
             added = min(n,room(city)//grain_delivery.SIZE)
         else:
             added = min(n,(100000000-city.grain)//100)
+        claim = 'claim:'+owner+'|'+key+'|grain'
+        if load and n > added:
+            grain_rotation.pack(state, claim, grain_rotation.unpack(state, load, 100*(n-added)))
+        grain_rotation.unload(state, load or claim, city, 100*added)
         city.grain+=100*added
         if n>added:
             ind.count(p,'unclaimed',owner+'|'+key+'|grain',n-added)
@@ -530,7 +541,8 @@ def finish(state,p,r,*,room=None):
     cash = r['cash']
     for i,item in enumerate(r['cargo']):
         recipient = r['buyer'] if (i==0)!=back else r['seller']
-        put(state,p,recipient,item['from' if back else 'to'],item['good'],item['amount'],room=room)
+        put(state,p,recipient,item['from' if back else 'to'],item['good'],item['amount'],
+            room=room, load=f"trade:{r['id']}:{i}")
         if back:
             cash+=item['fee']-item['paid']
     if back:

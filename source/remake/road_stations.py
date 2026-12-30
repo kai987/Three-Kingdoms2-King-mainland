@@ -1,4 +1,5 @@
 """Historical itineraries and their independent, non-urban military posts."""
+from . import grain_rotation
 from . import command_books, grain_units, public_granary, route_network
 from .errors import GameError
 from .historic_roads import RUXU, REOPEN
@@ -179,6 +180,10 @@ def order(game,state,city,pool,key,op):
     command_books.spend(state,city,'strategy')
     city.gold -= gold
     city.reserves -= troops
+    if grain > 0:
+        grain_rotation.load(state, 'post:'+key, city, grain)
+    elif grain < 0:
+        grain_rotation.unload(state, 'post:'+key, city, -grain, remaining=r['grain'])
     city.grain -= grain
     r['grain'] += grain
     r['guard'] += troops

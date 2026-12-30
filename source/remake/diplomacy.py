@@ -1,5 +1,6 @@
 """Faction diplomacy, captives and treaties in the ten-day campaign."""
 
+from . import grain_rotation
 from . import public_granary
 from . import command_books, grain_relief, logistics, officer_relations, succession, treasures
 from . import grain_units
@@ -474,6 +475,8 @@ def _goodwill(state, city, envoy, target, other, score, payload, *, game=None):
         dest = next((c for c in destinations if gift_space(game, state, c, kind) >= amount), None)
         if dest is None or getattr(city, kind) < amount:
             raise GameError('資源不足，或對方沒有足夠的庫存空間。')
+        if kind == 'grain':
+            grain_rotation.move(state, city, dest, amount)
         setattr(city, kind, getattr(city, kind)-amount)
         setattr(dest, kind, getattr(dest, kind)+amount)
     gain = gift_gain(kind, amount, envoy.profile.intellect, envoy.profile.virtue)
@@ -514,6 +517,7 @@ def _accept_surrender(game, state, owner, target, other):
         dest = next((city for city in candidates if public_granary.room(game, state, city) >= grain), None)
         if dest is None:
             raise GameError('對方城池沒有空間收回隨軍糧，無法完成受降。')
+        grain_rotation.unload(state, grain_rotation.unit_id(march), dest, grain, remaining=grain, close=True)
         dest.grain += grain
         marches.remove(march)
         if received is not None:
@@ -610,13 +614,16 @@ def _request_grain(game, state, owner, target, city, amount, stocks=None):
     reason = _grain_aid_reason(state, owner, target, amount, stocks)
     number = records[key] = records.get(key, 0) + 1
     if reason == 'accepted':
+        items = []
         remaining = amount
         for surplus, donor in stocks:
             transfer = min(surplus, remaining)
+            items.extend(grain_rotation.take(state, donor, transfer))
             donor.grain -= transfer
             remaining -= transfer
             if not remaining:
                 break
+        grain_rotation.deposit(state, city, items)
         city.grain += amount
     success = reason == 'accepted'
     score = _request_result(state, owner, target, success)

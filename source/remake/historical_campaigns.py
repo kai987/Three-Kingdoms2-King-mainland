@@ -1,5 +1,6 @@
 """Conditional historical campaigns and diplomacy."""
 
+from . import grain_rotation
 from math import dist
 
 from . import public_granary, history_arc
@@ -382,10 +383,14 @@ def _relocate_court(state, cities, *, game=None):
         moved[field], lost[field] = capital_openings.relocation_amounts(source_stock[field], room)
     treasures.credit(state, target.id, loot_treasure, reason='found')
     source.gold -= moved['gold'] + lost['gold']
+    grain_rotation.move(state, source, target, moved['grain'])
     source.grain -= moved['grain'] + lost['grain']
     source_development['population'] -= moved['population'] + lost['population']
     target.gold += moved['gold'] + loot_gold
-    target.grain += moved['grain'] + loot_grain
+    target.grain += moved['grain']
+    # The scripted discovery has no source in the public inventory.
+    grain_rotation.crop(state, target, loot_grain)
+    target.grain += loot_grain
     target_development['population'] += moved['population']
     source.reserves -= moved['reserves'] + lost['reserves']
     target.reserves += moved['reserves']

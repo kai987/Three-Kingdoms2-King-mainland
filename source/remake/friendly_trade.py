@@ -1,4 +1,5 @@
 """Friendly trade. Only the stage 21 grain contract survives as physical cargo."""
+from . import grain_rotation
 from . import (agriculture, grain_delivery, command_books, diplomacy, diplomacy_envoys, dynamic_diplomacy,
                facilities, grain_market, grain_relief, historical_campaigns,
                public_granary, strategic_granary, treasures)
@@ -173,6 +174,7 @@ def settle(game, state, city, target, payload):
     buyer, seller = (city, market) if quote['direction'] == 'buy' else (market, city)
     amount, price = lots * quote['size'], lots * quote['rate']
     if quote['resource'] == 'grain':
+        grain_rotation.move(state, seller, buyer, amount)
         seller.grain -= amount
         buyer.grain += amount
         label = '糧'

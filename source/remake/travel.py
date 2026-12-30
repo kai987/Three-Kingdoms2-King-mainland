@@ -5,6 +5,7 @@ use geographic endpoint calibration, never a global screen-pixel scale.
 An on-road force retains its home roster slot,
 but is excluded from defense, recruitment, allocation and subsequent orders.
 """
+from . import grain_rotation
 from contextlib import contextmanager
 from contextvars import ContextVar
 from heapq import heappop, heappush
@@ -636,6 +637,7 @@ class TravelCampaign:
             if any(stop['reserved'] != stop['required'] for stop in stops):
                 raise GameError('沿途城池的預留糧不足。')
         command_books.spend(state, source, order)
+        grain_rotation.load(state, 'march:'+str(state.extension['travel']['counter']+1), source, grain, 'expedition')
         source.grain -= grain
         state.extension['officer_actions'].update({str(i): state.turn for i in ids})
         travel = state.extension['travel']
@@ -734,6 +736,8 @@ class TravelCampaign:
                 row['status']='waiting';row['reason']='resource_full';row['supply']['waiting']=True
                 return 'resource_full'
             if source.id!=target.id:transfer_officers(source.roster,target.roster,ids)
+            grain_rotation.unload(state, grain_rotation.unit_id(row), target, row['supply']['remaining'],
+                                  remaining=row['supply']['remaining'], close=True)
             target.grain+=row['supply']['remaining']
             state.extension['travel']['marches'].remove(row)
             state.extension['officer_actions'].update({str(i):state.turn for i in ids})
@@ -774,6 +778,7 @@ class TravelCampaign:
         if quote is None:
             raise GameError('汝南撤離路線已中斷。')
         self._field_return(state, origin, home, 'shu', members, quote, grain, credit, battle_id=battle['id'])
+        grain_rotation.field_return(state, 'defenders', grain)
 
     def _field_return(self, state, origin, home, owner, members, quote, grain, credit, *, battle_id=None, recall=False):
         from .march_supply import create
@@ -843,6 +848,7 @@ class TravelCampaign:
             carried=left if index==len(plans)-1 else grain*ration_units(state,ids)//total
             self._field_return(state, origin, home, owner, ids, quote, carried,
                                credit if index==len(plans)-1 else 0, battle_id=battle['id'], recall=recalled)
+            grain_rotation.field_return(state, side, carried)
             left-=carried
         return dict(side=side,city=None,grain=grain,stored=0,lost=0,credit_units=credit,in_transit=grain)
 
@@ -857,6 +863,8 @@ class TravelCampaign:
                 refund = row['supply']['remaining'] if source.owner == row['owner'] else 0
                 if source.owner == row['owner']:
                     refund = min(refund, public_granary.room(self, state, source))
+                    grain_rotation.unload(state, grain_rotation.unit_id(row), source, refund,
+                                          remaining=row['supply']['remaining'], close=True)
                     source.grain += refund
                 travel['marches'].remove(row)
                 route_observation.march(state,row,'origin_lost' if source.owner!=row['owner'] else 'crew_left',
@@ -993,6 +1001,7 @@ class TravelCampaign:
             ids.append(recruit)
             if coalition is not None:
                 coalition['sources'][str(recruit)] = muster
+        grain_rotation.enlist(state, columns, supply['remaining'])
         self._start_expanded_battle(state, state.cities[primary['source']], target, ids, paid=True,
             march_supply=supply, arrival_city=primary['quote']['path'][-2], manual_deployment=True,
             arrival_road=primary['quote']['routes'][-1]['id'],
@@ -1023,6 +1032,8 @@ class TravelCampaign:
         from .domestic import on_arrival
         on_arrival(self, state, ids, target.id)
         target.owner = row['owner']
+        grain_rotation.unload(state, grain_rotation.unit_id(row), target, provision,
+                              remaining=row['supply']['remaining'], close=True)
         target.grain += provision
         target.action_used = True
         self._discover_march_route(state, row)
@@ -1084,6 +1095,8 @@ class TravelCampaign:
                     from .domestic import on_arrival
                     on_arrival(self,state,ids,target.id)
                 if source.id!=target.id:transfer_officers(source.roster, target.roster, ids)
+                grain_rotation.unload(state, grain_rotation.unit_id(row), target, row['supply']['remaining'],
+                                      remaining=row['supply']['remaining'], close=True)
                 target.grain += row['supply']['remaining']
                 self._discover_march_route(state,row)
                 travel['marches'].remove(row)

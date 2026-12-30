@@ -1,4 +1,5 @@
 """One live quote per family view or order. No save-side prices or random rolls."""
+from . import grain_rotation
 from collections import defaultdict
 
 from . import (battle_command, diplomacy, diplomatic_terms as prices, equipment, grain_units, officer_bonds, officer_relations,
@@ -247,7 +248,7 @@ def settle(game, state, a, b, offer, result):
     """Run on the campaign's transactional copy, after recording the original union."""
     score, item, affinity, debits = result
     home, other = (state.cities[p['city']] for p in (a, b))
-    prices.debit(state, debits)
+    items = prices.debit(state, debits)
     mode = offer['direction']
     if mode == 'recruit':
         # Personal settlement consumes the allowance. No payment to a former
@@ -267,6 +268,7 @@ def settle(game, state, a, b, offer, result):
         _appoint(game, state, home, b, a, affinity, score, loyalty)
         return
     other.gold += offer['gold']
+    grain_rotation.deposit(state, other, items)
     other.grain += offer['grain']
     if offer.get('treasure'):
         treasures.credit(state, other.id, offer['treasure'])

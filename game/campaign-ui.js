@@ -100,7 +100,7 @@
   custom:['自訂規則','カスタム','自行搭配家族、行軍、土地與經營階段。','一族・行軍・農地と経営の段階を選択。']
  };
  function presetName(s){
-  if(!s.localHan && !s.historicalWomen && !s.roads && s.terrain && !s.land && s.support==='off'){
+  if(!s.rotation && !s.localHan && !s.historicalWomen && !s.roads && s.terrain && !s.land && s.support==='off'){
    if(!s.stage&&s.family==='off')return 'stable';
    if(s.stage===30&&s.family==='social')return 'full';
   }
@@ -141,6 +141,7 @@
      s.stage?t('依選定的經營階段逐步啟用規則。','選択した経営段階までの機能を有効にします。'):
      t('原有糧產，未啟用分階段經營。','従来の収穫。段階別経営は無効です。');
     const features=[
+     s.rotation?t('官倉糧齡輪換','穀物の循環保管'):'',
      s.localHan?t('地方漢官自治與安置','地方自治と難民受入'):'',
      s.historicalWomen?t('增補史傳女性 24 人','史書の女性24人を追加'):'',
      s.roads?t('歷史道路與關隘試行','古道と関所・試行'):'',

@@ -5,6 +5,7 @@ formula is an author adaptation: reuse the campaign's daily march formula,
 including its fractional ration credit, rather than introduce a second rate.
 Reading/quoting a battle never loads provisions or advances randomness.
 """
+from . import grain_rotation
 from . import public_granary, winter_supply
 from . import army_ration_budget, logistics_rules, route_observation
 from .errors import GameError
@@ -79,6 +80,8 @@ def _new_side(state, battle, side, march_supply=None, *, factor=1):
         if side == 'defenders' and loaded and winter_supply.enabled(state, 3):
             loaded = winter_supply.defend(state, city, loaded, daily_units(battle, side), denominator())
         credit = 0
+        grain_rotation.load(state, 'battle:'+side, city, loaded,
+                            'expedition' if side == 'attackers' else 'fifo')
         city.grain -= loaded
     return dict(owner=owner, origin=origin, loaded=loaded, initial_credit=credit,
                 received=0, consumed=0, remaining=loaded,
@@ -168,6 +171,11 @@ def receive_reinforcements(state, battle, side, grain, owner, *, credit=0):
     divisor = denominator() * credit_scale(supply)
     if credit and grain + (row['credit_units'] + credit)//divisor <= room:
         whole, row['credit_units'] = divmod(row['credit_units'] + credit, divisor)
+        if whole and grain_rotation.ledger(state):
+            key = 'battle:'+side
+            lots = grain_rotation.ledger(state)['loads'].get(key)
+            date, kind = lots[0][:2] if lots else (grain_rotation.month(state), 0)
+            grain_rotation.pack(state, key, [(date, kind, whole)])
         row['remaining'] += grain + whole
         row['received'] += grain + whole
         receipt = dict(kind='reinforcement', day=supply['days'], grain=grain, credit=credit)
@@ -306,6 +314,7 @@ def _settle_coalition_grain(game,state,battle,row,winner_city,returns):
         left = grain
         for city in destinations:
             stored = min(left, public_granary.room(game, state, city))
+            grain_rotation.unload(state, 'battle:attackers', city, stored)
             city.grain += stored
             left -= stored
         reports.append(dict(side='attackers', owner=owner, city=destinations[0].id,
@@ -327,6 +336,7 @@ def settle(game, state, battle, *, coalition_returns=None, refuge_members=None):
     report = []
     for side in SIDES:
         row = supply['sides'][side]
+        grain_rotation.unpack(state, 'battle:'+side, 0, remaining=row['remaining'])
         if side == 'attackers' and coalition:
             report.extend(_settle_coalition_grain(game,state,battle,row,winner_city,coalition_returns or {}))
             row['remaining'] = row['credit_units'] = 0
@@ -360,6 +370,7 @@ def settle(game, state, battle, *, coalition_returns=None, refuge_members=None):
         grain = row['remaining']
         stored = min(grain, public_granary.room(game, state, city)) if city is not None else 0
         if city is not None:
+            grain_rotation.unload(state, 'battle:'+side, city, stored, close=True)
             city.grain += stored
         report.append(dict(side=side, city=city.id if city else None,
                            grain=grain, stored=stored, lost=grain-stored,

@@ -2148,3 +2148,17 @@ body #map-menu .language-picker select{background:var(--paper);color:var(--ink)}
 [data-caravan=held] .cargo-pin{fill:#8e3424}
 [data-caravan=back] .cargo-pin{fill:#485491}
 .cargo-pin text{font:bold 11px serif;stroke:none;fill:#fff4d6;text-anchor:middle}
+
+.grain-age {font-variant-numeric:tabular-nums}
+.grain-age .grain-bar {display:block;width:100%;height:.65rem;overflow:hidden;border-radius:3px;background:#0003}
+.grain-age .v0 {background:#7caf85;fill:#7caf85}
+.grain-age .v1 {background:#b6bd83;fill:#b6bd83}
+.grain-age .v2 {background:#e1bf69;fill:#e1bf69}
+.grain-age .v3 {background:#d79253;fill:#d79253}
+.grain-age .v4 {background:#bc6754;fill:#bc6754}
+.grain-age .v5 {background:#99545f;fill:#99545f}
+.grain-age ul,.grain-age dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.3rem 1.4rem;padding:0;margin:.8rem 0}
+.grain-age li,.grain-age dl div {display:flex;gap:.35rem;align-items:baseline;flex-wrap:wrap}
+.grain-age li i {width:.55rem;height:.55rem;display:inline-block;border-radius:50%}
+.grain-age strong,.grain-age dd {margin-left:auto}
+.grain-age dl div {border-bottom:1px solid #c6aa6b44;padding:.2rem 0}

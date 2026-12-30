@@ -1,5 +1,6 @@
 """Claim a captured city and split its stores between two allied armies."""
 
+from . import grain_rotation
 from . import public_granary
 from . import battle_allegiance, domestic
 from .march_supply import LIMIT
@@ -83,6 +84,9 @@ def settle_capture(game, state, battle, target, captor, selected):
         paid = 0
         for city in storage:
             amount = min(remaining, room(city, resource))
+            if resource == 'grain':
+                grain_rotation.move(state, target, city, amount)
+                target.grain -= amount
             setattr(city, resource, getattr(city, resource) + amount)
             paid += amount
             remaining -= amount

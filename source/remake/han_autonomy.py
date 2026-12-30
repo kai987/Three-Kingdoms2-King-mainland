@@ -1,4 +1,5 @@
 """Independent civil budgets, with no neutral army, treasury or command pool."""
+from . import grain_rotation
 from . import (city_economy, epidemics, farmland, grain_units, han_administration,
                public_granary, seismic_belts, seismic_damage, seismic_recovery as recovery,
                strategic_granary)
@@ -114,6 +115,7 @@ def _trade(game,state,keys,records):
         price=(amount+unit-1)//unit
         city.gold-=price
         origin.gold+=price
+        grain_rotation.move(state, origin, city, amount)
         city.grain+=amount
         origin.grain-=amount
         available[seller]-=amount

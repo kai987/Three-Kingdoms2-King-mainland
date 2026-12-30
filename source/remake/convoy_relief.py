@@ -1,4 +1,5 @@
 """Physical grain handoffs to stranded ordinary convoys, using army relief quotes."""
+from . import grain_rotation
 from dataclasses import dataclass
 
 from . import army_relief, historical_campaigns, logistics, march_supply
@@ -349,6 +350,7 @@ def rendezvous(game,state,tick):
             amount=min(amount,transport_capacity.refill_room(game,state,recipient,here))
         if amount<=0:
             continue
+        grain_rotation.handoff(state, row, recipient, amount)
         march_supply.receive(current,amount,'convoy',row['id'],state.turn)
         logistics._cargo_change(row,'convoy_supply',dict(row['cargo'],grain=row['cargo']['grain']-amount),
                                 tick,dict(convoy=recipient['id'],city=here))

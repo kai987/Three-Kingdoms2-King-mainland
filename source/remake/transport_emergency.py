@@ -1,4 +1,5 @@
 """Node-based safety decisions for convoys already physically in transit."""
+from . import grain_rotation
 from collections import defaultdict
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -345,6 +346,7 @@ def _take_local(game, state, row, city, amount, *, route=None):
     if taken:
         from . import strategic_granary
         strategic_granary.spending(state,city,taken,'military_or_urgent')
+        grain_rotation.load(state, grain_rotation.unit_id(row), city, taken, 'expedition')
         city.grain -= taken
         march_supply.receive(supply, taken, 'city', city.id, state.turn)
         strategic_granary.observe(state,'emergency_refill',city=city.id,owner=city.owner,

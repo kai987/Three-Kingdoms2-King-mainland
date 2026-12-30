@@ -1,4 +1,5 @@
 """Read-only nine-turn city forecasts and custody-aware route comparisons."""
+from . import grain_rotation
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
@@ -593,6 +594,9 @@ def view(game,state):
     relays = [row for row in granary_relay.entries(state).values() if row['owner']==owner]
     entries = {}
     coordinated = reserve.enabled(state,'coordination')
+    if grain_rotation.ledger(state):
+        troops = city_economy.garrison_grain(game, state)
+        seats = public_granary.headquarters(game, state)
     for key, forecast in plan.cities.items():
         city, budget = state.cities[key],plan.budgets[key]
         spec = profile(game,state,city,budget,forecast)
@@ -616,6 +620,10 @@ def view(game,state):
                                ending, receipts, getattr(forecast, 'storage_limit', logistics.LIMIT)),
                            missing=gap[1]) for i,((income,due,receipts),ending,gap) in
                            enumerate(zip(forecast.timeline,forecast.balances,forecast.gaps),1)])
+        if grain_rotation.ledger(state):
+            limit = public_granary.capacity(game, state, city, seats)
+            entries[key]['rotation'] = grain_rotation.outlook(
+                game, state, city, limit, troops, budget['front'] or budget['threatened'], account['available'])
         if reserve.candidate(state):
             demand = granary_demand.for_city(game, state, plan, key)
             receipts = [dict(item, expected_date=None if item['status']=='blocked' else

@@ -1,4 +1,5 @@
 """Optional stage 17 treasury and consolidation rules. Never create funds."""
+from . import grain_rotation
 from . import mining, payroll
 from .errors import GameError
 
@@ -267,6 +268,8 @@ def in_kind(game, state):
             if adaptive and short > 0:
                 consumption[key] = monthly
             free = strategic_granary.available(state, city) - commitments(state, city)[1]
+            if grain_rotation.ledger(state):
+                free = min(free, grain_rotation.payable(state, city))
             spare = free - MONTHS * monthly
             if spare <= 0:
                 continue

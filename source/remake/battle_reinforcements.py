@@ -1,5 +1,6 @@
 """Dispatch local reserves on the tactical clock and return unfinished columns."""
 
+from . import grain_rotation
 from . import public_granary
 from . import command_books, historical_campaigns, logistics_rules, march_supply
 from . import winter_travel, winter_weather
@@ -134,6 +135,7 @@ def _eligible(game, state, battle, battle_routes):
 
 def _order(game, state, battle, city, side, leg, officers, *, grain):
     command_books.spend(state, city, 'depart')
+    grain_rotation.load(state, 'support:'+str(officers[0]), city, grain, 'expedition')
     city.grain -= grain
     state.extension['officer_actions'].update({str(ident): state.turn for ident in officers})
     data = battle['extended'].setdefault(FIELD, dict(pending=[], joined={}))
@@ -331,6 +333,8 @@ def arrive(game, state, battle):
                 order.append(key)
         book = row.get('rations')
         provisions = book['remaining'] if book else row['grain'] - _cost(state, ids, row['days'])
+        grain_rotation.pack(state, 'battle:'+side, grain_rotation.unpack(
+            state, grain_rotation.support_id(row), provisions, remaining=provisions, close=True))
         battle_supply.receive_reinforcements(state, battle, side, provisions, row['owner'],
                                             credit=book['credit'] if book else 0)
         pending.remove(row)
@@ -364,6 +368,8 @@ def _return_from_yiyang(game, state, row, grain, credit):
             transfer_officers(homes[ident].roster, city.roster, [ident])
         quote = game._travel_path(state, row['source'], key, owner)
         game._field_return(state, row['source'], key, owner, ids, quote, grain, credit, recall=True)
+        grain_rotation.pack(state, 'march:'+str(state.extension['travel']['counter']),
+                            grain_rotation.unpack(state, grain_rotation.support_id(row), grain, remaining=grain, close=True))
         return
     state.extension.setdefault(RETURNS, []).append(dict(source=row['source'], target=row['target'],
         owner=owner, officers=ids, remaining=0, grain=grain, runan_home=row['runan_home'], waiting_credit=credit))
@@ -399,6 +405,8 @@ def withdraw(state, battle, *, game=None):
                 _return_from_yiyang(game, state, dict(row, target=battle['target'], runan_home=home), grain, book['credit'] if book else 0)
             else:
                 city = state.cities[row['source']]
+                grain_rotation.unload(state, grain_rotation.support_id(row), city,
+                                      min(grain, public_granary.room(game, state, city)), remaining=grain, close=True)
                 city.grain += min(grain, public_granary.room(game, state, city))
 
 
@@ -446,6 +454,8 @@ def advance_returns(game, state):
             continue
         city = state.cities[row['source']]
         if city.owner == row['owner']:
+            grain_rotation.unload(state, grain_rotation.support_id(row), city,
+                                  min(row['grain'], public_granary.room(game, state, city)), remaining=row['grain'], close=True)
             city.grain += min(row['grain'], public_granary.room(game, state, city))
             if city.owner == state.player:
                 game._note(state, f'援軍已沿原路返回{game.catalog.map_cities[city.id]["name"]}。')

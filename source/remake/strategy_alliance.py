@@ -1,4 +1,5 @@
 """Dated allied rendezvous using existing diplomacy, marching and AI guard budgets."""
+from . import grain_rotation
 from . import command_books, diplomacy, historical_campaigns, public_granary
 from .errors import GameError
 from .strategy import check, check_keys, hostile, report
@@ -109,6 +110,7 @@ def advance(game,state,ai):
                 if option['quote']['turns']>=left:
                     check(home.grain>=p['grant'] and public_granary.room(game,state,base)>=p['grant'])
                     ai.issue_attack(base,target,ids,option['mode'],None)
+                    grain_rotation.move(state, home, base, p['grant'])
                     home.grain -= p['grant']
                     base.grain += p['grant']
                     p['joined'] = state.extension['travel']['counter']

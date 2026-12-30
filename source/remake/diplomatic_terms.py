@@ -1,5 +1,6 @@
 """Shared, live prices and territorial settlement for diplomacy and political marriages."""
 
+from . import grain_rotation
 from collections import defaultdict
 
 from . import diplomacy, grain_units, treasures
@@ -109,13 +110,16 @@ def payment(cities, home, offer, fee):
 
 
 def debit(state, debits):
+    items = []
     for key, kind, amount in debits:
         if kind == 'treasure':
             treasures.debit(state, key, amount)
         elif kind == 'gold':
             state.cities[key].gold -= amount
         else:
+            items.extend(grain_rotation.take(state, state.cities[key], amount))
             state.cities[key].grain -= amount
+    return items
 
 
 def check_overflow(offer, excess):

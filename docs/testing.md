@@ -8,6 +8,8 @@
 
 ## 回合結算與計算複用規則
 
+[官倉糧齡、常平輪換與長期回放](verification/grain33/README.md)記錄月損、出入庫、軍糧與俸糧選批、策略委任及全劇本對照。
+
 戰役中的借餉、押運、敗退安置、AI 婚姻與人際命令及兵變，見[民政試行驗收](verification/civic/README.md)和[結算入口及復算方法](verification/civic/method.md)。新局預設關閉，沿用原有測試門檻。
 
 ### 一次結算由一個入口負責

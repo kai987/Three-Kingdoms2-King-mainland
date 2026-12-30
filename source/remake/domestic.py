@@ -6,6 +6,7 @@ these values represent training degree, not the original temporary morale tactic
 This is an authorial adaptation of the agreed rules, not SAN14's formulas.
 Only committed commands and calendar hooks perform work. Views are pure.
 """
+from . import grain_rotation
 from copy import deepcopy
 
 from . import public_granary
@@ -1183,6 +1184,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
             if metrics:
                 metrics['land'] += harvest['land']
                 metrics['industry'] += harvest['industry']
+            grain_rotation.crop(state, city, harvest['grain'])
             city.grain += harvest['grain']
         row['last_work_turn'] = state.turn
         affected = False

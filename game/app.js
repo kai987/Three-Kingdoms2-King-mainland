@@ -7,6 +7,7 @@ let campaignDifficulty='normal';
 let campaignLifespan='historical';
 let localHan=globalThis.location?.hash==='#prefectures', historicalWomen=localHan;
 let historicRoads=globalThis.location?.hash==="#roads", farmMode=localHan?30:0, realmSupport=false, winterSupply=false, civicTrial=false, adaptivePayroll=false, localFinance=false, familyMode='off', terrainMarch=true, landTrial=false;
+let grainRotation=false;
 let weatherLayerVisible=false,disasterMap=null;
 const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
@@ -1143,6 +1144,10 @@ function selectFaction(){
      ['㉔ 分層委任（試行）','㉔ 勢力・軍団・都市の委任（試行）']].map(([zh,ja],n)=>
     `<option value="${n}" data-l10n-native="${GameI18n.locale}" ${farmMode===n?'selected':''}>${battlePlain(zh,ja)}</option>`).join('')}
   </select></label>
+  <label id="rotation-settings" hidden>${battleText('官倉糧齡（試行）','官倉の保管期間（試行）')}
+   <select id="grain-rotation"><option value="off">${battlePlain('關閉','無効')}</option><option value="on" ${grainRotation?'selected':''}>${battlePlain('分批儲糧、自然損耗與常平買賣','分別保管・自然減耗・価格調整')}</option></select>
+   <span class="small">${battleText('開局月起計齡，調運不重置。俸糧限兩年內，陳糧折價。','開始月から記録。輸送後も期間を継承。俸給は2年未満、古い穀物は値引き。')}</span>
+  </label>
   <label id="support-settings" hidden>${battleText('協餉與守備（試行）','俸給支援と守備（試行）')}
    <select id="realm-support"><option value="off">${battlePlain('關閉','無効')}</option><option value="on" ${realmSupport&&!winterSupply?'selected':''}>${battlePlain('跨城協餉、分流敗軍、小勢力留守','都市間の俸給支援・退却先の分散・小勢力の守備')}</option><option value="winter" ${winterSupply&&!civicTrial?'selected':''}>${battlePlain('協餉守備＋提前運糧、調防與守城保俸','俸給支援・守備＋早期輸送・転属・籠城支援')}</option>
     <option value="civic" ${civicTrial&&!adaptivePayroll?'selected':''}>${battlePlain('冬運保俸＋跨區押運、孤城借餉與兵變','冬季輸送・広域輸送・孤城の借入・武将の反乱')}</option>
@@ -1314,7 +1319,10 @@ function selectFaction(){
    selectFood();
   };
   $('#realm-support').onchange=event=>setSupport(event.target.value);
+  $('#grain-rotation').onchange=event=>{grainRotation=event.target.value==='on';};
   const selectFood=()=>{
+   $('#rotation-settings').hidden=farmMode<30;
+   $('#grain-rotation').disabled=farmMode<30;
    $('#support-settings').hidden=farmMode<28;
    $('#realm-support').disabled=farmMode<28;
    const civic=farmMode>=28&&civicTrial;
@@ -1327,7 +1335,7 @@ function selectFaction(){
   $('#farm-mode').onchange=event=>{farmMode=Number(event.target.value);selectFood();};
   selectFood();
   GameCampaignUI.setup({t:battleText,remember:ruleDraft,
-   get:()=>({localHan,historicalWomen,roads:historicRoads,family:familyMode,stage:farmMode,land:landTrial,terrain:terrainMarch,support:$('#realm-support').value}),
+   get:()=>({localHan,historicalWomen,rotation:grainRotation&&farmMode>=30,roads:historicRoads,family:familyMode,stage:farmMode,land:landTrial,terrain:terrainMarch,support:$('#realm-support').value}),
    set:config=>{
     familyMode=config.family;
     localHan=!!config.localHan;
@@ -1341,6 +1349,8 @@ function selectFaction(){
     farmMode=config.stage;
     $('#farm-mode').value=String(farmMode);
     $('#terrain-march').value=terrainMarch?'gis':'legacy';
+    grainRotation=!!config.rotation;
+    $('#grain-rotation').value=grainRotation?'on':'off';
     $('#realm-support').value=config.support;
     setSupport(config.support);
    }
@@ -1355,7 +1365,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...newCampaignRules(fullWorld),...(farmMode>=30?{public_granary_version:2}:{}),...(localHan?{han_autonomy:true}:{}),...(historicalWomen?{historical_women:true}:{}),...(historicRoads?{historic_roads:true}:{}),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(farmMode>=28&&localFinance?{local_finance:true}:{}),...(farmMode>=28&&adaptivePayroll?{adaptive_payroll:true}:{}),...(farmMode>=28&&civicTrial?{civic_affairs:true}:{}),...(family!=='off'?{households:true}:{}),...(family==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
+       ...newCampaignRules(fullWorld),...(farmMode>=30?{public_granary_version:2}:{}),...(farmMode>=30&&grainRotation?{grain_rotation:true}:{}),...(localHan?{han_autonomy:true}:{}),...(historicalWomen?{historical_women:true}:{}),...(historicRoads?{historic_roads:true}:{}),...(terrainMarch?{terrain_march:true}:{}),...(landTrial||farmMode>=13?{farmland:true}:{}),...(farmMode>=28&&localFinance?{local_finance:true}:{}),...(farmMode>=28&&adaptivePayroll?{adaptive_payroll:true}:{}),...(farmMode>=28&&civicTrial?{civic_affairs:true}:{}),...(family!=='off'?{households:true}:{}),...(family==='social'?{officer_bonds:true}:{}),...(farmMode?{agriculture:Math.min(farmMode,5)}:{}),...(farmMode>=6?{cattle_freight:true}:{}),...(farmMode>=7?{industry:Math.min(8,farmMode-4)}:{}),...(farmMode>=13?{food:Math.min(3,farmMode-12)}:{}),...(farmMode>=16?{city_revenue:1}:{}),...(farmMode>=17?{taxation:Math.min(5,farmMode-16)}:{}),...(farmMode>=22?{fiscal_balance:Math.min(4,farmMode-21)}:{}),...(farmMode>=26?{grain_delivery:Math.min(2,farmMode-25)}:{}),...(farmMode>=28?{operational_rules:farmMode-6}:{}),...(farmMode>=28&&realmSupport?{realm_support:true}:{}),...(farmMode>=28&&winterSupply?{winter_supply:true}:{}),...(surveyBattles?{battle_rules_version:536}:{}),...(fullWorld?{full_world:true}:{})})){
     GameStrategy.clearPreferences();
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
@@ -3069,6 +3079,41 @@ function openTransshipment(back){
  dialog.querySelectorAll('[data-ts-cancel]').forEach(button=>{button.onclick=()=>send({action:'cancel',plan:Number(button.dataset.tsCancel)});});
 }
 
+function rotationPanel(row,stock,interactive,t,number){
+ if(!row)return '';
+ const policies=[['auto','自動輪換','自動循環'],['reserve','優先儲備','備蓄優先'],['sell','優先出售','売却優先'],['manual','手動管理','手動管理']];
+ const labels=[['新糧','新穀'],['正常','通常'],['舊糧','古穀'],['陳糧','陳穀'],['極陳','長期保管'],['高風險','高リスク']];
+ const years=['<1','1–2','2–3','3–5','5–7','≥7'];
+ const pct=n=>stock?100*n/stock:0;
+ const facts=[
+  ['官倉庫存 / 有效容量','在庫 / 有効容量',number(stock)+' / '+number(row.capacity)],
+  ['粟穀 / 稻穀','粟 / 米',number(stock-row.rice)+' / '+number(row.rice)],
+  ['軍民口糧可支撐','軍民の食料備蓄',row.monthly?number(Math.floor(stock*10/row.monthly)/10)+t(' 個月',' か月'):'—'],
+  ['平均糧齡','平均保管期間',stock?number(row.age)+t(' 個月',' か月'):'—'],
+  ['最早入庫','最古の入庫',row.oldest?row.oldest[0]+t(' 年 ',' 年 ')+row.oldest[1]+t(' 月',' 月'):'—'],
+  ['本月自然損耗','今月の自然減耗',number(row.loss)],
+  ['未來一年預計損耗','今後1年の推定減耗',number(row.projected)],
+  ['建議出售 / 調撥','売却 / 輸送の目安',number(row.sell)+' / '+number(row.transfer)],
+  ['本月收購 / 平糶','今月の買入 / 放出',number(row.bought)+' / '+number(row.sold)]
+ ];
+ const status=row.durability<100?t('待修繕','要修理'):t('完好','良好');
+ return `<section class="grain-age" data-grain-age>
+  <h3>${t('糧齡與輪換','穀物の保管と循環')}</h3>
+  <svg class="grain-bar" aria-hidden="true" viewBox="0 0 100 1" preserveAspectRatio="none">${row.bands.map((n,i)=>
+   `<rect class="v${i}" x="${pct(row.bands.slice(0,i).reduce((a,b)=>a+b,0))}" width="${pct(n)}" height="1"/>`).join('')}</svg>
+  <ul>${row.bands.map((n,i)=>`<li><i aria-hidden="true" class="v${i}"></i>${t(...labels[i])} · ${years[i]}${t('年','年')} <strong>${number(n)} · ${pct(n).toFixed(1)}%</strong></li>`).join('')}</ul>
+  <dl>${facts.map(([zh,ja,v])=>`<div><dt>${t(zh,ja)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  <p class="small">${t('預測按現存批次及季節推算，不含收支和未來災害。倍率越低，受損越少。','現物と季節による試算。出納や将来の災害は含みません。倍率が低いほど損失が減ります。')}</p>
+  <p>${status} · ${t('耐久','耐久')} ${row.durability}% · ${t('加固','補強')} ${row.fort}/3<br>
+  ${t('防潮後自然損耗倍率','季節・防湿を含む減耗率')} ×${(row.humidity/100).toFixed(2)} · ${t('防火後損失倍率','防火後の損失率')} ×${(row.fire/100).toFixed(2)}</p>
+  <form id="grain-policy" class="granary-actions"><label class="field">${t('本城策略','都市方針')}<select ${interactive?'':'disabled'}>
+   ${policies.map(([key,zh,ja])=>`<option value="${key}" ${key===row.policy?'selected':''}>${t(zh,ja)}</option>`).join('')}</select></label>
+   ${interactive?`<button type="submit">${t('套用','適用')}</button>`:''}</form>
+  <p class="small">${t('自動、儲備、出售分別保留約 12、24、6 個月用糧。手動停用常平買賣，口糧照常先出陳糧。','自動・備蓄・売却は順に約12・24・6か月分を確保。手動は自動売買を停止し、消費は古い順です。')}</p>
+  ${row.automatic?'':`<p>${t('本城尚未委任糧務。自動買賣需先在軍議的「委任」開啟糧食權限。','軍議の「委任」で兵糧の権限を有効にすると自動売買を行います。')}</p>`}
+ </section>`;
+}
+
 function openStrategicGranary(id,back){
  const ledger=view.catalog.strategic_granary,city=ledger?.cities[id];
  if(!city||setupPreview)return;
@@ -3118,6 +3163,7 @@ function openStrategicGranary(id,back){
  const body=`<section data-strategic-granary>
   <h3>${cityLabel(id)}</h3>
   <dl class="resources">${facts.map(([zh,ja,value])=>`<div class="resource-pair"><dt>${t(zh,ja)}</dt><dd>${number(value)}</dd></div>`).join('')}</dl>
+  ${rotationPanel(city.rotation,city.total,interactive,t,number)}
   <h3>${t('九旬糧食預測','今後9旬の兵糧予測')}</h3>
   <p>${city.first===null?t('九旬內無預計缺糧。','9旬以内に不足の見込みはありません。'):
     city.first===0?t('官倉目前已無糧。','官倉の兵糧は既にありません。'):
@@ -3160,18 +3206,23 @@ function openStrategicGranary(id,back){
  if(generation===undefined)return;
  const active=()=>dialog.open&&dialogGeneration===generation;
  let sending=false,serial=0;
- const send=async payload=>{
+ const send=async (payload,kind='strategic_granary_order')=>{
   if(sending||!active())return;
   sending=true;
   const scroll=dialog.scrollTop;
   try{
-   if(await command('strategic_granary_order',payload)&&active()){
+   if(await command(kind,payload)&&active()){
     openStrategicGranary(id,back);
     dialog.scrollTop=scroll;
    }
   }finally{sending=false;}
  };
  $('[data-granary-back]').onclick=back;
+ const rotation=$('#grain-policy');
+ if(rotation&&interactive)rotation.onsubmit=e=>{
+  e.preventDefault();
+  send({city:id,policy:rotation.querySelector('select').value},'grain_policy');
+ };
  const form=$('#granary-reserve-form');
  if(form){
   const amount=$('#granary-reserve-amount');

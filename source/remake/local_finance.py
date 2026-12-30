@@ -1,4 +1,5 @@
 """AI district payroll. Runs under the existing monthly payroll guard only."""
+from . import grain_rotation
 from . import (city_economy, facilities, fiscal, operations, payroll, strategic_granary,
                winter_agriculture, winter_supply)
 
@@ -63,6 +64,8 @@ def settle(game, state, accounts, payrolls, groups, garrison):
             old = row['stipend']
             free = (strategic_granary.available(state, city) - fiscal.commitments(state, city)[1]
                     - due['grain'] - old.get('grain', 0))
+            if grain_rotation.ledger(state):
+                free = min(free, grain_rotation.payable(state,city)-due['grain']-old.get('grain',0))
             if free <= 2 * monthly:
                 continue
             rate = facilities.market_rate(game, town, 'sell', state.month, state=state, city=key)
@@ -115,6 +118,7 @@ def settle(game, state, accounts, payrolls, groups, garrison):
         for key, (limit, rate) in sorted(offers.items(), key=lambda item: (-item[1][1], item[0])):
             amount = min(limit, remaining)
             qty = (amount * batch + rate - 1) // rate
+            grain_rotation.take(state, state.cities[key], qty, 'pay')
             state.cities[key].grain -= qty
             accounts[key]['settlement']['paid'] += amount
             counts['district_grants'] += 1

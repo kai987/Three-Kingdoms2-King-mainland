@@ -4,6 +4,7 @@ Only current campaign catalogs are accepted; gameplay parameters remain data-dri
 """
 from __future__ import annotations
 
+from . import grain_rotation
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field, fields
 from functools import cached_property
@@ -930,7 +931,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     else:
                         candidate = deepcopy(self.state)
                     self._supply_event_floor=candidate.extension['events']['next_id']
-                    methods = {'persuade_officer': self._persuade_officer, 'recruit_officer': self._recruit_officer, 'transfer': self._transfer,
+                    methods = {'grain_policy': lambda state, data: grain_rotation.choose(self, state, data),
+                               'persuade_officer': self._persuade_officer, 'recruit_officer': self._recruit_officer, 'transfer': self._transfer,
                                'tactic': self._tactic, 'duel_start': self._duel_start, 'duel_action': self._duel_action,
                                'allocate': self._allocate, 'allocation_close':self._allocation_close,
                                'recruit': self._recruit, 'depart': self._depart,
@@ -1043,6 +1045,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 merchandise.policies(self,candidate,council['industry'])
                     # Site transfers can refund unused construction rations.
                     # Tag excess stock only once, after the last possible refund.
+                    if kind == 'new' and 'grain_rotation' in payload:
+                        grain_rotation.configure(self, candidate, payload['grain_rotation'])
+                    if kind != 'new' and candidate.turn != self.state.turn and candidate.day == 1:
+                        grain_rotation.stabilize(self, candidate)
                     public_granary.reconcile(self, candidate)
                 from .restore_routes import validating_load
                 with validating_load(self.catalog.data, candidate):
@@ -1252,6 +1258,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             resources = {}
             for field in ('gold','grain','reserves'):
                 resources[field] = getattr(parent,field) // rule['resource_divisor']
+                if field == 'grain':
+                    grain_rotation.split(self, state, parent, key, resources[field])
                 setattr(parent,field,getattr(parent,field)-resources[field])
             state.cities[key] = City(key,parent.owner,CityRoster(key,rules=self.catalog.rules),**resources)
         facilities.synchronize(self,state)
@@ -1260,6 +1268,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             for key, rule in due.items():
                 city = state.cities[key]
                 extra = max(0, city.grain - public_granary.capacity(self, state, city, seats))
+                grain_rotation.move(state, city, state.cities[rule['parent']], extra)
                 state.cities[rule['parent']].grain += extra
                 city.grain -= extra
         city_development.synchronize(self, state, foundings=due.keys())
@@ -1405,6 +1414,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             if state.month > 12:
                 state.month = 1
                 state.year += 1
+            grain_rotation.age(self, state)
             monthly_losses = self._monthly_calendar(state, harvest)
         else:
             city_economy.settle_turn_grain(self, state)

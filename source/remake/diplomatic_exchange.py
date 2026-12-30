@@ -1,5 +1,6 @@
 """Binding bilateral agreements. Quotes have the lifetime of one view or order."""
 
+from . import grain_rotation
 from collections import Counter
 
 from . import (city_economy, command_books, diplomacy, diplomatic_terms as terms, friendly_trade, grain_units,
@@ -220,8 +221,7 @@ def settle(game, state, home, other_cities, envoy, data, option, away, hostile):
     if alliance:
         diplomacy.reconcile_treaty(state, home.owner, target, duration=marriage.PACT_TURNS)
     home.gold -= fee
-    terms.debit(state, own_debits)
-    terms.debit(state, other_debits)
+    shipments = {other.id: terms.debit(state, own_debits), home.id: terms.debit(state, other_debits)}
     for item, recipient in ((gift, target), (receipt, home.owner)):
         if item:
             marriage._gift(state, item, state.officers[state.extension['leaders'][recipient]])
@@ -229,6 +229,7 @@ def settle(game, state, home, other_cities, envoy, data, option, away, hostile):
     # Vacate both seats first, so a full-for-full swap requires no temporary slot.
     for source, dest, offer, member, prisoner in sides:
         dest.gold += offer['gold']
+        grain_rotation.deposit(state, dest, shipments[dest.id])
         dest.grain += offer['grain']
         treasures.credit(state, dest.id, offer['treasure'])
         if member:

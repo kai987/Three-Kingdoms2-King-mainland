@@ -3,6 +3,7 @@
 Only committed game transactions call synchronization. Views and validation do
 not draw randomness, generate people, collect salaries or emit events.
 """
+from . import grain_rotation
 from copy import deepcopy
 from dataclasses import replace
 from functools import lru_cache
@@ -497,6 +498,8 @@ def settle_payroll(campaign, state):
         bonus = {field: min(amount, int(base.get(field, 0)) * RULES['income_bonus_cap_percent'] // 100)
                  for field, amount in contributions.items()}
         for field, amount in bonus.items():
+            if field == 'grain':
+                grain_rotation.crop(state, city, amount)
             setattr(city, field, getattr(city, field) + amount)
         state.soldiers['recruited'] += bonus['reserves']
         if city.owner == state.player and staff_receipts:

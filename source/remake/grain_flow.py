@@ -1,4 +1,5 @@
 """Local household use, finite emergency purchases and seasonal grain orders."""
+from . import grain_rotation
 from collections import Counter
 
 from . import (operations, agriculture, cattle_routes, city_economy, facilities, fiscal, grain_market,
@@ -98,6 +99,7 @@ def retail(game,state,city,account,small,available):
         town = city_economy.town_level(game,state,city.id)
         rate = facilities.market_rate(game,town,'sell',state.month,state=state,city=city.id)
         batch = facilities._rule(game,'trade_batch_grain')
+        rate = grain_rotation.discount(state, city, rate)
         income,fraction = divmod(qty*rate+row['fraction'],batch)
         grain_market.transfer(state,city.id,'sell',qty,gold=income,rate=rate,channel='local_surplus')
         city.grain -= qty
@@ -119,6 +121,7 @@ def balance(game,state):
     season = state.month in PREPARE + WINTER or (early and state.month in (7, 8))
     advance = winter_supply.enabled(state)
     month = state.year*12+state.month
+    fronts = winter_supply.threatened(state) if grain_rotation.ledger(state) else ()
     sellers, buyers = {}, {}
     with strategic_granary.quote_commitments(state):
         for key,city in state.cities.items():
@@ -146,6 +149,13 @@ def balance(game,state):
             if (delegated and not (row['due'] or account['debt'] or meal.get('missing') or
                     account['hungry'] or account['history'] and account['history'][-1]['hungry'])):
                 available = max(0,free-500-12*monthly)
+            if grain_rotation.ledger(state):
+                mode = grain_rotation.policy(state, key)
+                if mode == 'manual':
+                    delegated = False
+                    available = 0
+                elif mode == 'reserve' or key in fronts:
+                    available = min(available, max(0,free-500-(36 if key in fronts else 24)*monthly))
             available = retail(game,state,city,account,small,available if PHASE>=2 else 0)
             if not delegated or not (season or advance) or PHASE<2:
                 continue
@@ -218,7 +228,8 @@ def dispatch(game,state,p,counts,sellers,buyers):
                             allowances[source] = max(0, a.gold - fiscal.floors(state, a, 100)[0])
                         if cost - cash > allowances[source]:
                             continue
-                    choices.append(((a.owner!=b.owner,bid['days'],cost,-amount,source),bid))
+                    age_rank = grain_rotation.discount(state,a,100) if grain_rotation.ledger(state) else 100
+                    choices.append(((a.owner!=b.owner,bid['days'],cost,age_rank,-amount,source),bid))
             if not choices:
                 continue
             bid = min(choices,key=lambda pair:pair[0])[1]

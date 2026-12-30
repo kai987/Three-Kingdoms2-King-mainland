@@ -1,4 +1,5 @@
 """Treasury clearing, construction stores and pre-winter transport for new games."""
+from . import grain_rotation
 from . import city_economy, facilities, fiscal, grain_market, operations, winter_supply
 
 # Only overridden by independent observer processes in the cumulative comparison.
@@ -28,9 +29,14 @@ def clearing(game, state, accounts, groups, payrolls, offers):
             debit = min(city.gold, due['gold'] - account['stipend'].get('gold', 0) - bill['covered'])
             after = city.gold - debit
             free = max(0, after - fiscal.floors(state, city, due=due)[0])
-            short = due['grain'] - city.grain
+            short = due['grain'] - grain_rotation.payable(state, city)
             if short > 0 and enabled(state, 4):
                 stock = grain_market.available(state, key, 'buy')
+                if stock and grain_rotation.ledger(state):
+                    from . import public_granary
+                    lots = grain_rotation.ledger(state)['cities'][key]['market']
+                    stock = min(public_granary.room(game,state,city), sum(
+                        q for d, _, q in lots if grain_rotation.month(state)-d < 24))
                 if stock:
                     town = city_economy.town_level(game, state, key)
                     rate = facilities.market_rate(game, town, 'buy', state.month, state=state, city=key)

@@ -3,6 +3,7 @@
 Version 2 adds disaster resilience to the optional new-campaign rule. Capacity, headquarters and room are
 derived from the live campaign, never accepted as inputs to a building order.
 """
+from . import grain_rotation
 from . import city_economy, seismic_recovery
 from .errors import GameError
 
@@ -107,6 +108,7 @@ def credit_crop(game, state, city, amount, seats):
     if accepted < amount and enabled(state):
         missed = state.extension[POOL]['uncollected']
         missed[city.id] = missed.get(city.id, 0) + amount-accepted
+    grain_rotation.crop(state, city, accepted)
     city.grain += accepted
     return accepted
 
@@ -157,6 +159,7 @@ def reconcile(game, state):
     if not enabled(state):
         return
     seats = headquarters(game, state)
+    grain_rotation.reconcile(state)
     state.extension[POOL]['carry'] = {key: city.grain for key, city in state.cities.items()
                                       if city.grain > capacity(game, state, city, seats)}
 
@@ -169,6 +172,9 @@ def validate(game, state):
         raise ValueError('Public granary version')
     fields = {'version', 'levels', 'uncollected', 'carry'}
     if pool['version'] == 2:
+        if 'rotation' in pool:
+            fields.add('rotation')
+            grain_rotation.validate(state, game)
         fields.update(('safety', 'ai_turn'))
     if set(pool) != fields:
         raise ValueError('Public granary fields')

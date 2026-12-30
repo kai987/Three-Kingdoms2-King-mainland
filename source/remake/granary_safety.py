@@ -1,4 +1,5 @@
 """Granary v2. The disaster clock charges each class up to its peak exposure per turn."""
+from . import grain_rotation
 from copy import deepcopy
 
 from . import food, industry, irrigation, regional_hazards, workforce
@@ -118,6 +119,7 @@ def charge(state, city, kind, rate, *, exposure=None, cause=None, assessed=None)
         from . import strategic_granary
         if strategic_granary.enabled(state):
             strategic_granary.spending(state, city, grain, 'warehouse')
+    grain_rotation.load(state, 'salvage:'+str(state.turn)+':'+key, city, grain)
     city.grain -= grain
     paid['grain'] = paid.get('grain', 0) + grain
     # Capacity loss does not destroy an existing excess a second time.
@@ -242,6 +244,7 @@ def perform(game, state, city, actor, action, *, batch=None):
     row['durability' if action == 'repair' else 'fort'] += plan['gain']
     if plan['salvage']:
         n = min(plan['salvage'], public_granary.room(game, state, city))
+        grain_rotation.unload(state, 'salvage:'+str(state.turn)+':'+city.id, city, n)
         city.grain += n
         row['last']['rescued'] = n
     return dict(kind='expand_granary', work=action, gold=plan['gold'], workers=plan['workers'],

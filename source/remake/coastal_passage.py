@@ -3,6 +3,7 @@
 The survey is static for one catalogue. Allegiance, blockade, war, orders,
 provisions and troop strength are deliberately read at the crossing.
 """
+from . import grain_rotation
 from functools import lru_cache
 from math import cos, hypot, radians
 
@@ -130,6 +131,7 @@ def _dock(game, state, unit, journey, city, units, tick):
     if amount <= 0:
         return 0
     march_supply.receive(book, amount, 'coast', city.id, state.turn)
+    grain_rotation.load(state, grain_rotation.unit_id(unit), city, amount, 'expedition')
     city.grain -= amount
     return amount
 

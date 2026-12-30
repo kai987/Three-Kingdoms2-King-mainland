@@ -809,6 +809,11 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
         actors = [(_profile(game,state,ident),ident) for ident in city.roster.officer_ids
                   if _resident(game, state, city, ident, working=True, healthy=True, absent=absent)]
         if actors:
+            if modern and budgets and key in budgets and fiscal.enabled(state):
+                # Follow-up transfers and personnel changes can post new officers
+                # after the faction plan. Keep its margin, but never spend the
+                # live payroll, even on cattle bought before the development order.
+                floors[key] = max(floors[key], fiscal.floors(state, city)[0])
             # The most productive resident can differ for farms and trade.
             developers[key] = tuple((_gold_choices(p.intellect)[-1], ident, p) for p, ident in actors)
             minimum[key] = min(cost for cost, _, _ in developers[key])

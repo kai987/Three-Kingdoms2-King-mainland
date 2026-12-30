@@ -1,0 +1,13 @@
+{
+  "base":"1818b5cb1c77aa751d312bb9d45ce6fa2200a9cc",
+  "config":"docs/verification/perf31/plan.json",
+  "arm":"adaptive",
+  "override":{"public_granary_version":2},
+  "change":{"grain_rotation":true},
+  "seeds":[18402,20810],
+  "stage":24,"turns":180,"cases":30,
+  "unit":"Full world, real observer. 30 openings including 279-11. Five years, current physical granary. No discarded views counted in CPU. Compare identical seeds at equal ticks.",
+  "gates":"Use technical and per pair economic limits from config. Also report matched CPU, price, monthly loss divided by exposed stock and ages. No implicit opt-in. Retain stops and unmatched data.",
+  "extra":{"annualLossBelowPct":15,"meanPriceDeviationPct":10,"medianCpuIncreasePct":10},
+  "basisPoints":[[20,50,100,200,600,1500],[50,150,400,1000,2500,5000]]
+}
