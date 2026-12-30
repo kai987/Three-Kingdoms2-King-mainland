@@ -1,0 +1,6 @@
+ab43bdb545475cf28746019ad1f8faf2ddd0fc74fb60f9eed7bb32d56a1be614  gis/baselines/physical-v1/sources.tsv
+a9d2778c45a92a3bc211229a7e51e01333899ccf4b05e0f0601a4e6faa44303e  game/map-gis-data.js
+6c6f1ecfd39f19541f8b41c1d63c7df2620446c656b9e3bd0de2a12e3ebaa322  game/map-canal-data.js
+b98bfc0d7d1bcc631847fb4c29ecc35588690a6c0b5a4e953d4ec7dd69491913  docs/verification/map-554/water.tif
+c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c  game/map-source/geographic-tiles.sha256
+2e092c13b858fbba4bc4c7bf789f488044b508c973aa73d274fc259a4bca421e  game/map-source/extent-tiles.sha256

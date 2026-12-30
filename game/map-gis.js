@@ -7,7 +7,10 @@
  const query=new URLSearchParams(root.location?.search);
  const mode=query.get('map4');
  if(!data||mode&&mode!=='426')return;
- const survey=root.HistoricSurvey,channel=survey?.ruxu;
+ const shared=root.GameSurveyView?.shareLandings(data.roads,root.HistoricSurvey?.roads);
+ if(shared)data={...data,roads:shared.roads};
+ const survey=shared?.extra?{...root.HistoricSurvey,roads:shared.extra}:root.HistoricSurvey;
+ const channel=survey?.ruxu;
  const trunk='968,502:1050,401',voyageId='hefei:danyang:ruxu:river';
  // Private overlay, preserving the original water, port and path tables.
  if(channel){
@@ -44,6 +47,8 @@
  const landmark=query.get('map5')||root.location?.hash?.match(/^#map5=([a-z]+)$/)?.[1];
  const focus=new Map([
   ...Object.entries(root.GameMapRim?.cameras||{}),
+  ['zitong',{x:851.6,y:543.9,zoom:22}],
+  ['licao',{x:1111,y:404,zoom:22}],
   ['typhoon',{x:1105,y:894,zoom:4.3}],
   ['yilou',{x:1529,y:221,zoom:22}],
   ['shanyin',{x:1259,y:591,zoom:23}],
@@ -470,5 +475,5 @@
   });
  }
  root.GameGIS={register,sampleSeed:landmark==='typhoon'?156:null,
-  sample:landmark==='typhoon'?'mainland188-06':['liaobay','liaokou','luoyang','peninsula'].includes(landmark)?'mainland184-02':focus?'mainland208-10':null};
+  sample:landmark==='licao'?'mainland215-08':landmark==='typhoon'?'mainland188-06':['liaobay','liaokou','luoyang','peninsula'].includes(landmark)?'mainland184-02':focus?'mainland208-10':null};
 })(globalThis);

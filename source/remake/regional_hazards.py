@@ -344,13 +344,14 @@ def advance(game, state, monthly_losses):
     return paid
 
 
-def production_losses(state, city, date):
+def production_losses(state, city, date, *, local=None):
     # A rollover credits next month's income before starting a new ledger.
     disasters = getattr(state, 'extension', {}).get('road_disasters')
     data = disasters and disasters.get('regional')
     crop, trade = epidemic_effects.monthly(state,city,date)
     if data and date[0]*12+date[1] in (data['month'],data['month']+1):
-        local = data['crop'].get(city,0)
+        if local is None:
+            local, _ = linked_weather.net_crop(state, data, city)
         dated = historical_disasters.crop_floor(state,city,data['month']) if disasters.get('chronicle') else 0
         crop += local + dated if compound(state) else max(local, dated)
     return min(100,crop), trade
@@ -415,7 +416,8 @@ def view(state, game=None):
         if not local and n < WATCH and key not in data['crop'] and key not in epidemic:
             continue
         _, days, points = effects(local,winter)
-        cities[key] = dict(hits=local, watch=WATCH <= n < SWARM, density=n, crop=data['crop'].get(key,0),
+        net, carry = linked_weather.net_crop(state, data, key)
+        cities[key] = dict(hits=local, watch=WATCH <= n < SWARM, density=n, crop=net,
                            delay=days, sea=2*local.get('typhoon',0), points=points,
                            battle=list(filter(None,(penalty(local,i) for i in range(1,6)))))
         if revised:
@@ -423,11 +425,13 @@ def view(state, game=None):
                                      for kind,level in local.items()}
         if 'links' in data:
             cities[key]['links'] = list(data['links'].get(key, ()))
-            cities[key]['carry'] = data['carry'].get(key, 0)
+            cities[key]['carry'] = carry
+            if net < data['crop'].get(key, 0):
+                cities[key]['rain_relief'] = data['crop'][key] - net
         if key in epidemic:
             cities[key]['epidemic_crop'] = epidemic[key]
         if combined:
-            cities[key]['total_crop'] = crop_percent(state,key,(state.year,state.month))
+            cities[key]['total_crop'] = production_losses(state,key,(state.year,state.month),local=net)[0]
     report = dict(cities=cities, winter=winter, past=[
         dict(date=date_at(state, r['turn']), hits=r['hits']) for r in data['history'][:-1] if r['hits']])
     if game is not None:

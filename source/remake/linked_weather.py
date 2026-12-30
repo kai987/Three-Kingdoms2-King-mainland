@@ -43,6 +43,64 @@ def carry(history, month, state=None):
     return {key: min(100, loss)//3 for key, loss in totals.items() if loss >= 3}
 
 
+# Share of *remaining* drought damage relieved by a local storm, in percent.
+# A wet neighbour or the following wet turn does not count as another storm.
+RAIN_RELIEF = (25, 40, 55)
+
+
+def net_crop(state, data, city):
+    """Return net regional loss and incoming carry without changing the save.
+
+    Keep the gross ledger for deterministic replay of old campaigns. Only
+    reconstruct damage for a local drought followed by a typhoon. The six
+    retained turns cover this month and all three turns feeding its carry.
+    """
+    gross = data['crop'].get(city, 0)
+    brought = data.get('carry', {}).get(city, 0)
+    if not gross or 'carry' not in data:
+        return gross, brought
+    closing = state.year*12 + state.month != data['month']
+    count = 3 if closing else (state.day-1)//10 + 1
+    history = data['history']
+    start = max(0, len(history)-count-3)
+    split = len(history)-count
+    dry = False
+    for i in range(start, len(history)):
+        hit = history[i]['hits'].get(city)
+        if hit:
+            if dry and 'typhoon' in hit:
+                break
+            dry = dry or 'drought' in hit
+    else:
+        return gross, brought
+
+    from .irrigation import residual
+    month = (data['month']-1) % 12 + 1
+    drought = other = 0
+    incoming = 0
+    for i in range(start, len(history)):
+        if i == split:
+            # Apply the existing one-month floor/cap once. Never turn
+            # non-drought damage into a refundable part of the carry.
+            incoming = min(100, drought + other)//3
+            other = min(100, other)//3
+            drought = incoming - other
+        row = history[i]
+        hit = row['hits'].get(city)
+        if not hit:
+            continue
+        if 'typhoon' in hit:
+            drought -= (drought * RAIN_RELIEF[hit['typhoon']-1] + 50)//100
+        period = month if i >= split else (month-2) % 12 + 1
+        for kind, grade in hit.items():
+            loss = residual(state, city, kind, row['turn'], rates(kind, period)[grade-1])
+            if kind == 'drought':
+                drought += loss
+            else:
+                other += loss
+    return min(gross, drought + other), incoming
+
+
 # Wet months, local flood threshold per thousand and dry-season deficit
 # threshold. In Bengal and the peninsular rain shadow the seasons differ.
 _PROFILES = (

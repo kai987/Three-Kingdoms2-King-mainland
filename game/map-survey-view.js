@@ -252,5 +252,55 @@
   }
   return result;
  }
- root.GameSurveyView={farms,chencang,station,priorEdition:epoch=>prior.get(+epoch),districts,reaches,visibleReaches};
+ // Share surveyed landings only for verified approaches on BOTH banks.
+ // Never cluster by distance alone (adjacent channels and islands are common).
+ // This private chart feeds ink, highlights and moving units together.
+ function shareLandings(roads,extra){
+  const byEdge=new Map(roads.map(r=>[r[0]+':'+r[1],r[2]]));
+  const north=byEdge.get('jiameng:hanzhong'),south=byEdge.get('fuxian:zitong');
+  const west=byEdge.get('jianning:xinggu'),east=byEdge.get('julu:anping');
+  const same=(p,q)=>String(p)===String(q);
+  function join(row){
+   const [a,b,original,pier]=row;
+   let parts=original;
+   const dry=ps=>[0,ps];
+   const back=ps=>ps.slice().reverse();
+   for(let i=1;i+1<parts.length;i+=2){
+    const [wet,ps]=parts[i];
+    if(!wet)continue;
+    const left=parts[i-1][1],right=parts[i+1][1];
+    const replace=(inland,span,outland,end=i+2)=>{
+     parts=[...parts.slice(0,i-1),dry(inland),[1,span],dry(outland),...parts.slice(end)];
+    };
+    if(a==='yinping'&&b==='zitong'&&same(ps[0],[850.375,543.35156244])&&south){
+     // Join the Jinniu road inland, and split only at the common eastern bend.
+     replace([...left.slice(0,-3),...south[0][1].slice(-3)],south[1][1],
+      [...south[2][1].slice(0,3),...right.slice(5)]);
+    }else if(a==='baxi'&&b==='hanzhong'&&north&&
+       (same(ps[0],[908.625,510.375])||same(ps[0],[908.25,509.875]))){
+     // Both editions finish on the same bank. The old approach also
+     // crossed a tiny side arm which the Jiameng approach bypasses.
+     replace([...left.slice(0,-2),...north[0][1].slice(-2)],north[1][1],north[2][1],parts.length);
+    }else if(a==='xinggu'&&b==='zangke'&&same(ps[0],[839.375,765.5])&&west){
+     const branch=left.findIndex(p=>same(p,west[4][1][7]));
+     if(branch>=0)replace([...left.slice(0,branch),...back(west[4][1].slice(0,8))],
+      back(west[3][1]),[...back(west[2][1].slice(-3)),...right.slice(3)]);
+    }else if(a==='anping'&&pier.length&&same(ps[0],[1135,372.38367844])&&east){
+     replace(back(east[4][1]),back(east[3][1]),[...back(east[2][1].slice(-2)),...right.slice(1)]);
+    }else if(a==='jiangxia'&&b==='yiyang'&&same(ps[0],[1100.125,588.43530815])){
+     const match=roads.find(([from,to,p])=>from===a&&to==='nanjun'&&same(p[1]?.[1][0],[1100.125,588.43397601]));
+     if(match)replace(match[2][0][1],match[2][1][1],right);
+    }else if(a==='wuchang'&&b==='jiangxia'&&same(ps.at(-1),[1082.40160819,577.375])){
+     const match=byEdge.get('jiangxia:changsha');
+     if(match)replace(left,back(match[1][1]),back(match[0][1]));
+    }else if(a==='buyeo'&&b==='xuantu'&&same(ps.at(-1),[1415.62452098,180.875])){
+     const match=byEdge.get('east_xianbei:buyeo');
+     if(match)replace(left,back(match[1][1]),[match[1][1][0],...right.slice(1)]);
+    }
+   }
+   return parts===original?row:[a,b,parts,pier];
+  }
+  return {roads:roads.map(join),extra:extra&&Object.fromEntries(Object.entries(extra).map(([k,row])=>[k,join(row)]))};
+ }
+ root.GameSurveyView={shareLandings,farms,chencang,station,priorEdition:epoch=>prior.get(+epoch),districts,reaches,visibleReaches};
 })(globalThis);

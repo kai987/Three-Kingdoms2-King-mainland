@@ -36,6 +36,17 @@
  // Only completed increments overlay previous waterworks. Cache the static
  // opening order, never an account, route list, date or active projection.
  const works=Object.entries(data).sort(([,a],[,b])=>index(a.opens)-index(b.opens));
+ // The live GIS uses the 5.54 terrain brush at world-pixel coordinates.
+ // Legacy projections own separate images with different surveyed lines.
+ const seasons=['spring','summer','autumn','winter'];
+ function texture(reg,id,route,month){
+  if(!reg.gis)return root.GameCanalArt?.[route]?.[root.GameMapExtent?.active?'eqc':'laea'];
+  const bed=root.GameCanalBeds?.[id];
+  if(!bed)return null;
+  const i=root.GameMapLandscape.season(month);
+  return {rect:bed.rect,hash:bed.hashes[i],
+   file:'assets/map-waterworks/'+id.slice('historical_canal_'.length)+'-'+seasons[i]+'.webp'};
+ }
  function layer(routes,date,smooth){
   const reg=root.GameMapRegistration;
   if(!reg)return '';
@@ -58,8 +69,7 @@
     lines.push(`<path class="excavation-cut" d="${d}"/>`);
    }else if(cut&&!(reg.delta&&id==='historical_canal_xin')){
     // D2-2 already includes the completed Xin bed. Keep the live work path below.
-    const view=root.GameMapExtent?.active?'eqc':'laea';
-    const patch=!reg.gis&&root.GameCanalArt?.[w.route]?.[view];
+    const patch=texture(reg,id,w.route,date.month);
     if(patch){
      const [x,y,width,height]=patch.rect;
      const file='/'+patch.file;

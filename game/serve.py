@@ -542,8 +542,10 @@ def soldier_combat_static_assets(here=None):
 def map_canal_static_assets():
     # Serve only compiled works, never the source survey or build receipts.
     keys = 'xin li jia taolu baima lukou bian huaiyang baichi pogang'.split()
-    files = (f'assets/map-canals/{key}-{projection}.webp'
-             for key in keys for projection in ('eqc', 'laea'))
+    files = [f'assets/map-canals/{key}-{projection}.webp'
+             for key in keys for projection in ('eqc', 'laea')]
+    files.extend(f'assets/map-waterworks/{key}-{season}.webp'
+                 for key in keys for season in ('spring', 'summer', 'autumn', 'winter'))
     return {'/' + name: (name, 'image/webp') for name in files}
 
 
@@ -1172,6 +1174,7 @@ def main():
               '/map-history-data.js': ('map-history-data.js', 'text/javascript; charset=utf-8'),
               '/map-canal-data.js': ('map-canal-data.js', 'text/javascript; charset=utf-8'),
               '/map-canal-art.js': ('map-canal-art.js', 'text/javascript; charset=utf-8'),
+              '/map-canal-beds.js': ('map-canal-beds.js', 'text/javascript; charset=utf-8'),
               '/map-canals.js': ('map-canals.js', 'text/javascript; charset=utf-8'),
               '/map-history.js': ('map-history.js', 'text/javascript; charset=utf-8'),
               '/map-history.css': ('map-history.css', 'text/css; charset=utf-8'),
