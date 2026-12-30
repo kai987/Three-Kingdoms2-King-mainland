@@ -282,7 +282,13 @@
   return d+t('代','代')+(up?t('祖','祖'):t('孫','孫'));
  }
  function portrait(p,opt,large=false){
-  if(p.external)return '<span class="kin-monogram" aria-hidden="true">'+escape([...root.GameI18n.t(p.name)][0])+'</span>';
+  if(p.external){
+   // Localize the full name once. A standalone 金 would be relabelled as currency.
+   const name=root.GameI18n.t(p.name);
+   const title=/^(.{2})公主$/u.exec(name);
+   const mark=title?title[1]:[...name][0];
+   return '<span class="kin-monogram'+(title?' kin-title':'')+'" aria-hidden="true" data-l10n-literal>'+escape(mark)+'</span>';
+  }
   if(p.portrait)return root.GamePortraits.civilHtml(p.portrait,p.name);
   return root.GamePortraits.html(p.key,p.name,{size:large?'detail':'roster',
    year:opt.preview?.year,enthroned:opt.preview?.crowned?.has(p.key)});
