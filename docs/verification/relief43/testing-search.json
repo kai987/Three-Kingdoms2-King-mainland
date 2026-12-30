@@ -1,0 +1,7 @@
+{
+ "reason": "Initial 99+3 window failed both speed targets. Add exact scaled comparisons and share only the filtered inbound lists in a commercial read batch. Re-test both windows with identical inputs. Archive all three interleaved repeats per arm, keep full state and view equivalence, report both medians and regressions.",
+ "base": "10a9d4366671ce90ec82ea5d33efd69a79b431c9",
+ "first": "5a33c60d5684aece15e42c8f348e9f9cd11d9ded",
+ "windows": [99,153],
+ "turns":12, "warmup":3,"repeats":3
+}
