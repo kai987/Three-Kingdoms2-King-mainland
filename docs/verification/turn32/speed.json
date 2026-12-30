@@ -1,0 +1,876 @@
+{
+  "base": [
+    [
+      {
+        "turn": 2,
+        "cpuNs": 680454000,
+        "commandNs": 608714000,
+        "wallNs": 683790958,
+        "view": "ff23dac36a392cdd3d529f0578d6cbdb0174a6f685fcfb7518b8b68dd5c98512",
+        "save": "938f460fefa9b33a057ce1e0859ade653f4d71635ac9c171eed884a1e7f6f6c0",
+        "plans": 522,
+        "forecasts": 695,
+        "aiNs": 451379000
+      },
+      {
+        "turn": 3,
+        "cpuNs": 698679000,
+        "commandNs": 625230000,
+        "wallNs": 726963375,
+        "view": "0b9f4ef76e8a863f08e9afa50dbc089ff71a0495a102925c82dec57383abddad",
+        "save": "e09e1262d3016d593161378a86541f450a0da40d03de5315df593b9ccaafe668",
+        "plans": 512,
+        "forecasts": 678,
+        "aiNs": 302359000
+      },
+      {
+        "turn": 4,
+        "cpuNs": 825400000,
+        "commandNs": 748337000,
+        "wallNs": 829262875,
+        "view": "798ea992387ac4027288f66d2ee4cf7314d52dd4c2b677d8bc1704e8c53b408a",
+        "save": "d71bacb73067775569d4ced226d44121ec5ffff6743f2c3775b1930ce75c1780",
+        "plans": 515,
+        "forecasts": 601,
+        "aiNs": 512187000
+      },
+      {
+        "turn": 5,
+        "cpuNs": 637953000,
+        "commandNs": 560614000,
+        "wallNs": 639782292,
+        "view": "5b29d748a5e684bbd7fef6cda48b94e65a0294f8d309c2597ae63b49280fe032",
+        "save": "1eaa26c48ec287202c77ae4a8e9e6f8869133626a919682f20c110072771881d",
+        "plans": 523,
+        "forecasts": 619,
+        "aiNs": 386476000
+      },
+      {
+        "turn": 6,
+        "cpuNs": 740723000,
+        "commandNs": 661422000,
+        "wallNs": 743599291,
+        "view": "0cde3d501b838ce10e144647960bb503ae2f62ac4ae74bb3b253c9ea80554da5",
+        "save": "7dd9ff9619fcafbdd59e147fa01e3a66ad8ebd69e6fe32284194d841951dfd78",
+        "plans": 513,
+        "forecasts": 655,
+        "aiNs": 283931000
+      },
+      {
+        "turn": 7,
+        "cpuNs": 721354000,
+        "commandNs": 641762000,
+        "wallNs": 722514250,
+        "view": "2ecec5a8b15977ca8ec0bedfb292eeecbc767b38411cdccfe5b94ed74551f090",
+        "save": "6ac9263c0c16424f2d080ef5f089e20ff597103a343dccd44b508913e8496461",
+        "plans": 517,
+        "forecasts": 580,
+        "aiNs": 432422000
+      },
+      {
+        "turn": 8,
+        "cpuNs": 646221000,
+        "commandNs": 564506000,
+        "wallNs": 647339917,
+        "view": "56140aa629ef671051f3a6776ce66a625261804f9548ae76b10cafd66ca7d0e8",
+        "save": "9ad777ed233ba59a363034ea19b0ad77bfd6291012405af792fa1bee493f28e0",
+        "plans": 510,
+        "forecasts": 655,
+        "aiNs": 302316000
+      },
+      {
+        "turn": 9,
+        "cpuNs": 613144000,
+        "commandNs": 531252000,
+        "wallNs": 614854083,
+        "view": "f507dc975889f2edea0829289360066df4bf7c320b7aa1d19b261f8db4b327d9",
+        "save": "90b279a3568fa1681ad67b6e6bbe982a8042cce421ed3eb23d0466ac24fd0e6e",
+        "plans": 509,
+        "forecasts": 560,
+        "aiNs": 354684000
+      },
+      {
+        "turn": 10,
+        "cpuNs": 697164000,
+        "commandNs": 614827000,
+        "wallNs": 697982000,
+        "view": "9aa4be3b2a7e3f26e114d92acd83b3ba6363a40bf75b2d2a29b79ea338ee676f",
+        "save": "c61a10372cf8cc560bb7ec97085453a8a888ce507b78438d48d95433575f0a3f",
+        "plans": 523,
+        "forecasts": 607,
+        "aiNs": 368125000
+      },
+      {
+        "turn": 11,
+        "cpuNs": 572475000,
+        "commandNs": 488779000,
+        "wallNs": 573252833,
+        "view": "d04f5b4f9214741867f05de34a6c31108db77a303774e2ec728636618b50ec2d",
+        "save": "bb12b08523e30db71e07474bee28c91a0af07b64dc0f2e2c64125db5196d953b",
+        "plans": 518,
+        "forecasts": 541,
+        "aiNs": 316453000
+      },
+      {
+        "turn": 12,
+        "cpuNs": 624436000,
+        "commandNs": 542987000,
+        "wallNs": 625043125,
+        "view": "e482eae8e160bcce5d7e8c050ab56fcd5662b6d9c309d8990ea8d35a8554678c",
+        "save": "d3ce64c9f0dc8f20876df0eea9a7f76ecdb5632625a1819402339c6d1ca4b7bd",
+        "plans": 503,
+        "forecasts": 529,
+        "aiNs": 359570000
+      },
+      {
+        "turn": 13,
+        "cpuNs": 630185000,
+        "commandNs": 548023000,
+        "wallNs": 631833500,
+        "view": "88515ec6e2ec366baa87b95ead6a9a5311b06fc133d34a4a8538625fb26d951b",
+        "save": "62a17284464736100b56cc256e891cef959d605e26f74f52b248f9ff5b9c6be3",
+        "plans": 504,
+        "forecasts": 533,
+        "aiNs": 363355000
+      },
+      {
+        "turn": 14,
+        "cpuNs": 548280000,
+        "commandNs": 465862000,
+        "wallNs": 550059792,
+        "view": "4962e9ba7ee974d4f912e97a7a530ea8ac993f52e75f1345c24af1ee389c23eb",
+        "save": "302e0097565556c2ea6177e5ee0c00a127dc6c29ebf3785e4f4bad34cca80085",
+        "plans": 507,
+        "forecasts": 601,
+        "aiNs": 290824000
+      }
+    ],
+    [
+      {
+        "turn": 2,
+        "cpuNs": 655654000,
+        "commandNs": 585085000,
+        "wallNs": 656668375,
+        "view": "ff23dac36a392cdd3d529f0578d6cbdb0174a6f685fcfb7518b8b68dd5c98512",
+        "save": "938f460fefa9b33a057ce1e0859ade653f4d71635ac9c171eed884a1e7f6f6c0",
+        "plans": 522,
+        "forecasts": 695,
+        "aiNs": 431389000
+      },
+      {
+        "turn": 3,
+        "cpuNs": 659286000,
+        "commandNs": 589428000,
+        "wallNs": 659897791,
+        "view": "0b9f4ef76e8a863f08e9afa50dbc089ff71a0495a102925c82dec57383abddad",
+        "save": "e09e1262d3016d593161378a86541f450a0da40d03de5315df593b9ccaafe668",
+        "plans": 512,
+        "forecasts": 678,
+        "aiNs": 285084000
+      },
+      {
+        "turn": 4,
+        "cpuNs": 804212000,
+        "commandNs": 728928000,
+        "wallNs": 805087792,
+        "view": "798ea992387ac4027288f66d2ee4cf7314d52dd4c2b677d8bc1704e8c53b408a",
+        "save": "d71bacb73067775569d4ced226d44121ec5ffff6743f2c3775b1930ce75c1780",
+        "plans": 515,
+        "forecasts": 601,
+        "aiNs": 501008000
+      },
+      {
+        "turn": 5,
+        "cpuNs": 624592000,
+        "commandNs": 548360000,
+        "wallNs": 625598333,
+        "view": "5b29d748a5e684bbd7fef6cda48b94e65a0294f8d309c2597ae63b49280fe032",
+        "save": "1eaa26c48ec287202c77ae4a8e9e6f8869133626a919682f20c110072771881d",
+        "plans": 523,
+        "forecasts": 619,
+        "aiNs": 381075000
+      },
+      {
+        "turn": 6,
+        "cpuNs": 814930000,
+        "commandNs": 737828000,
+        "wallNs": 841468041,
+        "view": "0cde3d501b838ce10e144647960bb503ae2f62ac4ae74bb3b253c9ea80554da5",
+        "save": "7dd9ff9619fcafbdd59e147fa01e3a66ad8ebd69e6fe32284194d841951dfd78",
+        "plans": 513,
+        "forecasts": 655,
+        "aiNs": 345387000
+      },
+      {
+        "turn": 7,
+        "cpuNs": 726081000,
+        "commandNs": 643299000,
+        "wallNs": 726939875,
+        "view": "2ecec5a8b15977ca8ec0bedfb292eeecbc767b38411cdccfe5b94ed74551f090",
+        "save": "6ac9263c0c16424f2d080ef5f089e20ff597103a343dccd44b508913e8496461",
+        "plans": 517,
+        "forecasts": 580,
+        "aiNs": 433006000
+      },
+      {
+        "turn": 8,
+        "cpuNs": 657901000,
+        "commandNs": 577079000,
+        "wallNs": 658939625,
+        "view": "56140aa629ef671051f3a6776ce66a625261804f9548ae76b10cafd66ca7d0e8",
+        "save": "9ad777ed233ba59a363034ea19b0ad77bfd6291012405af792fa1bee493f28e0",
+        "plans": 510,
+        "forecasts": 655,
+        "aiNs": 310724000
+      },
+      {
+        "turn": 9,
+        "cpuNs": 596064000,
+        "commandNs": 515645000,
+        "wallNs": 596722416,
+        "view": "f507dc975889f2edea0829289360066df4bf7c320b7aa1d19b261f8db4b327d9",
+        "save": "90b279a3568fa1681ad67b6e6bbe982a8042cce421ed3eb23d0466ac24fd0e6e",
+        "plans": 509,
+        "forecasts": 560,
+        "aiNs": 337742000
+      },
+      {
+        "turn": 10,
+        "cpuNs": 715221000,
+        "commandNs": 633865000,
+        "wallNs": 716078417,
+        "view": "9aa4be3b2a7e3f26e114d92acd83b3ba6363a40bf75b2d2a29b79ea338ee676f",
+        "save": "c61a10372cf8cc560bb7ec97085453a8a888ce507b78438d48d95433575f0a3f",
+        "plans": 523,
+        "forecasts": 607,
+        "aiNs": 376563000
+      },
+      {
+        "turn": 11,
+        "cpuNs": 578794000,
+        "commandNs": 497341000,
+        "wallNs": 579886667,
+        "view": "d04f5b4f9214741867f05de34a6c31108db77a303774e2ec728636618b50ec2d",
+        "save": "bb12b08523e30db71e07474bee28c91a0af07b64dc0f2e2c64125db5196d953b",
+        "plans": 518,
+        "forecasts": 541,
+        "aiNs": 331731000
+      },
+      {
+        "turn": 12,
+        "cpuNs": 627470000,
+        "commandNs": 543572000,
+        "wallNs": 628269667,
+        "view": "e482eae8e160bcce5d7e8c050ab56fcd5662b6d9c309d8990ea8d35a8554678c",
+        "save": "d3ce64c9f0dc8f20876df0eea9a7f76ecdb5632625a1819402339c6d1ca4b7bd",
+        "plans": 503,
+        "forecasts": 529,
+        "aiNs": 360247000
+      },
+      {
+        "turn": 13,
+        "cpuNs": 611553000,
+        "commandNs": 529425000,
+        "wallNs": 612443500,
+        "view": "88515ec6e2ec366baa87b95ead6a9a5311b06fc133d34a4a8538625fb26d951b",
+        "save": "62a17284464736100b56cc256e891cef959d605e26f74f52b248f9ff5b9c6be3",
+        "plans": 504,
+        "forecasts": 533,
+        "aiNs": 350949000
+      },
+      {
+        "turn": 14,
+        "cpuNs": 529098000,
+        "commandNs": 447774000,
+        "wallNs": 529814250,
+        "view": "4962e9ba7ee974d4f912e97a7a530ea8ac993f52e75f1345c24af1ee389c23eb",
+        "save": "302e0097565556c2ea6177e5ee0c00a127dc6c29ebf3785e4f4bad34cca80085",
+        "plans": 507,
+        "forecasts": 601,
+        "aiNs": 273332000
+      }
+    ],
+    [
+      {
+        "turn": 2,
+        "cpuNs": 641177000,
+        "commandNs": 568425000,
+        "wallNs": 642121541,
+        "view": "ff23dac36a392cdd3d529f0578d6cbdb0174a6f685fcfb7518b8b68dd5c98512",
+        "save": "938f460fefa9b33a057ce1e0859ade653f4d71635ac9c171eed884a1e7f6f6c0",
+        "plans": 522,
+        "forecasts": 695,
+        "aiNs": 418816000
+      },
+      {
+        "turn": 3,
+        "cpuNs": 702585000,
+        "commandNs": 632422000,
+        "wallNs": 710457417,
+        "view": "0b9f4ef76e8a863f08e9afa50dbc089ff71a0495a102925c82dec57383abddad",
+        "save": "e09e1262d3016d593161378a86541f450a0da40d03de5315df593b9ccaafe668",
+        "plans": 512,
+        "forecasts": 678,
+        "aiNs": 311172000
+      },
+      {
+        "turn": 4,
+        "cpuNs": 827326000,
+        "commandNs": 751806000,
+        "wallNs": 828520166,
+        "view": "798ea992387ac4027288f66d2ee4cf7314d52dd4c2b677d8bc1704e8c53b408a",
+        "save": "d71bacb73067775569d4ced226d44121ec5ffff6743f2c3775b1930ce75c1780",
+        "plans": 515,
+        "forecasts": 601,
+        "aiNs": 515397000
+      },
+      {
+        "turn": 5,
+        "cpuNs": 629185000,
+        "commandNs": 552403000,
+        "wallNs": 630161208,
+        "view": "5b29d748a5e684bbd7fef6cda48b94e65a0294f8d309c2597ae63b49280fe032",
+        "save": "1eaa26c48ec287202c77ae4a8e9e6f8869133626a919682f20c110072771881d",
+        "plans": 523,
+        "forecasts": 619,
+        "aiNs": 386641000
+      },
+      {
+        "turn": 6,
+        "cpuNs": 730527000,
+        "commandNs": 653752000,
+        "wallNs": 731413750,
+        "view": "0cde3d501b838ce10e144647960bb503ae2f62ac4ae74bb3b253c9ea80554da5",
+        "save": "7dd9ff9619fcafbdd59e147fa01e3a66ad8ebd69e6fe32284194d841951dfd78",
+        "plans": 513,
+        "forecasts": 655,
+        "aiNs": 284087000
+      },
+      {
+        "turn": 7,
+        "cpuNs": 719302000,
+        "commandNs": 639012000,
+        "wallNs": 720440708,
+        "view": "2ecec5a8b15977ca8ec0bedfb292eeecbc767b38411cdccfe5b94ed74551f090",
+        "save": "6ac9263c0c16424f2d080ef5f089e20ff597103a343dccd44b508913e8496461",
+        "plans": 517,
+        "forecasts": 580,
+        "aiNs": 431115000
+      },
+      {
+        "turn": 8,
+        "cpuNs": 662194000,
+        "commandNs": 581093000,
+        "wallNs": 663204666,
+        "view": "56140aa629ef671051f3a6776ce66a625261804f9548ae76b10cafd66ca7d0e8",
+        "save": "9ad777ed233ba59a363034ea19b0ad77bfd6291012405af792fa1bee493f28e0",
+        "plans": 510,
+        "forecasts": 655,
+        "aiNs": 312117000
+      },
+      {
+        "turn": 9,
+        "cpuNs": 621724000,
+        "commandNs": 538718000,
+        "wallNs": 623199458,
+        "view": "f507dc975889f2edea0829289360066df4bf7c320b7aa1d19b261f8db4b327d9",
+        "save": "90b279a3568fa1681ad67b6e6bbe982a8042cce421ed3eb23d0466ac24fd0e6e",
+        "plans": 509,
+        "forecasts": 560,
+        "aiNs": 363499000
+      },
+      {
+        "turn": 10,
+        "cpuNs": 709911000,
+        "commandNs": 627128000,
+        "wallNs": 711083750,
+        "view": "9aa4be3b2a7e3f26e114d92acd83b3ba6363a40bf75b2d2a29b79ea338ee676f",
+        "save": "c61a10372cf8cc560bb7ec97085453a8a888ce507b78438d48d95433575f0a3f",
+        "plans": 523,
+        "forecasts": 607,
+        "aiNs": 375386000
+      },
+      {
+        "turn": 11,
+        "cpuNs": 566362000,
+        "commandNs": 486139000,
+        "wallNs": 566987667,
+        "view": "d04f5b4f9214741867f05de34a6c31108db77a303774e2ec728636618b50ec2d",
+        "save": "bb12b08523e30db71e07474bee28c91a0af07b64dc0f2e2c64125db5196d953b",
+        "plans": 518,
+        "forecasts": 541,
+        "aiNs": 323126000
+      },
+      {
+        "turn": 12,
+        "cpuNs": 625856000,
+        "commandNs": 542118000,
+        "wallNs": 626612875,
+        "view": "e482eae8e160bcce5d7e8c050ab56fcd5662b6d9c309d8990ea8d35a8554678c",
+        "save": "d3ce64c9f0dc8f20876df0eea9a7f76ecdb5632625a1819402339c6d1ca4b7bd",
+        "plans": 503,
+        "forecasts": 529,
+        "aiNs": 361824000
+      },
+      {
+        "turn": 13,
+        "cpuNs": 612005000,
+        "commandNs": 529675000,
+        "wallNs": 612729459,
+        "view": "88515ec6e2ec366baa87b95ead6a9a5311b06fc133d34a4a8538625fb26d951b",
+        "save": "62a17284464736100b56cc256e891cef959d605e26f74f52b248f9ff5b9c6be3",
+        "plans": 504,
+        "forecasts": 533,
+        "aiNs": 353475000
+      },
+      {
+        "turn": 14,
+        "cpuNs": 547476000,
+        "commandNs": 464590000,
+        "wallNs": 548530208,
+        "view": "4962e9ba7ee974d4f912e97a7a530ea8ac993f52e75f1345c24af1ee389c23eb",
+        "save": "302e0097565556c2ea6177e5ee0c00a127dc6c29ebf3785e4f4bad34cca80085",
+        "plans": 507,
+        "forecasts": 601,
+        "aiNs": 280958000
+      }
+    ]
+  ],
+  "candidate": [
+    [
+      {
+        "turn": 2,
+        "cpuNs": 629403000,
+        "commandNs": 557943000,
+        "wallNs": 636731000,
+        "view": "ff23dac36a392cdd3d529f0578d6cbdb0174a6f685fcfb7518b8b68dd5c98512",
+        "save": "938f460fefa9b33a057ce1e0859ade653f4d71635ac9c171eed884a1e7f6f6c0",
+        "plans": 349,
+        "forecasts": 642,
+        "aiNs": 401079000
+      },
+      {
+        "turn": 3,
+        "cpuNs": 657389000,
+        "commandNs": 585178000,
+        "wallNs": 658804584,
+        "view": "0b9f4ef76e8a863f08e9afa50dbc089ff71a0495a102925c82dec57383abddad",
+        "save": "e09e1262d3016d593161378a86541f450a0da40d03de5315df593b9ccaafe668",
+        "plans": 337,
+        "forecasts": 562,
+        "aiNs": 267068000
+      },
+      {
+        "turn": 4,
+        "cpuNs": 794183000,
+        "commandNs": 719738000,
+        "wallNs": 796064875,
+        "view": "798ea992387ac4027288f66d2ee4cf7314d52dd4c2b677d8bc1704e8c53b408a",
+        "save": "d71bacb73067775569d4ced226d44121ec5ffff6743f2c3775b1930ce75c1780",
+        "plans": 334,
+        "forecasts": 549,
+        "aiNs": 489304000
+      },
+      {
+        "turn": 5,
+        "cpuNs": 606463000,
+        "commandNs": 529434000,
+        "wallNs": 607265916,
+        "view": "5b29d748a5e684bbd7fef6cda48b94e65a0294f8d309c2597ae63b49280fe032",
+        "save": "1eaa26c48ec287202c77ae4a8e9e6f8869133626a919682f20c110072771881d",
+        "plans": 339,
+        "forecasts": 571,
+        "aiNs": 363188000
+      },
+      {
+        "turn": 6,
+        "cpuNs": 705783000,
+        "commandNs": 626967000,
+        "wallNs": 706807459,
+        "view": "0cde3d501b838ce10e144647960bb503ae2f62ac4ae74bb3b253c9ea80554da5",
+        "save": "7dd9ff9619fcafbdd59e147fa01e3a66ad8ebd69e6fe32284194d841951dfd78",
+        "plans": 325,
+        "forecasts": 548,
+        "aiNs": 259055000
+      },
+      {
+        "turn": 7,
+        "cpuNs": 718419000,
+        "commandNs": 637404000,
+        "wallNs": 719409791,
+        "view": "2ecec5a8b15977ca8ec0bedfb292eeecbc767b38411cdccfe5b94ed74551f090",
+        "save": "6ac9263c0c16424f2d080ef5f089e20ff597103a343dccd44b508913e8496461",
+        "plans": 329,
+        "forecasts": 540,
+        "aiNs": 424332000
+      },
+      {
+        "turn": 8,
+        "cpuNs": 633263000,
+        "commandNs": 550097000,
+        "wallNs": 633971500,
+        "view": "56140aa629ef671051f3a6776ce66a625261804f9548ae76b10cafd66ca7d0e8",
+        "save": "9ad777ed233ba59a363034ea19b0ad77bfd6291012405af792fa1bee493f28e0",
+        "plans": 323,
+        "forecasts": 541,
+        "aiNs": 282490000
+      },
+      {
+        "turn": 9,
+        "cpuNs": 575372000,
+        "commandNs": 496353000,
+        "wallNs": 576215416,
+        "view": "f507dc975889f2edea0829289360066df4bf7c320b7aa1d19b261f8db4b327d9",
+        "save": "90b279a3568fa1681ad67b6e6bbe982a8042cce421ed3eb23d0466ac24fd0e6e",
+        "plans": 319,
+        "forecasts": 508,
+        "aiNs": 317980000
+      },
+      {
+        "turn": 10,
+        "cpuNs": 703683000,
+        "commandNs": 619423000,
+        "wallNs": 705253625,
+        "view": "9aa4be3b2a7e3f26e114d92acd83b3ba6363a40bf75b2d2a29b79ea338ee676f",
+        "save": "c61a10372cf8cc560bb7ec97085453a8a888ce507b78438d48d95433575f0a3f",
+        "plans": 333,
+        "forecasts": 526,
+        "aiNs": 351271000
+      },
+      {
+        "turn": 11,
+        "cpuNs": 566245000,
+        "commandNs": 484824000,
+        "wallNs": 567592584,
+        "view": "d04f5b4f9214741867f05de34a6c31108db77a303774e2ec728636618b50ec2d",
+        "save": "bb12b08523e30db71e07474bee28c91a0af07b64dc0f2e2c64125db5196d953b",
+        "plans": 328,
+        "forecasts": 509,
+        "aiNs": 317336000
+      },
+      {
+        "turn": 12,
+        "cpuNs": 633180000,
+        "commandNs": 549304000,
+        "wallNs": 634354708,
+        "view": "e482eae8e160bcce5d7e8c050ab56fcd5662b6d9c309d8990ea8d35a8554678c",
+        "save": "d3ce64c9f0dc8f20876df0eea9a7f76ecdb5632625a1819402339c6d1ca4b7bd",
+        "plans": 316,
+        "forecasts": 484,
+        "aiNs": 360692000
+      },
+      {
+        "turn": 13,
+        "cpuNs": 615464000,
+        "commandNs": 531239000,
+        "wallNs": 616904000,
+        "view": "88515ec6e2ec366baa87b95ead6a9a5311b06fc133d34a4a8538625fb26d951b",
+        "save": "62a17284464736100b56cc256e891cef959d605e26f74f52b248f9ff5b9c6be3",
+        "plans": 319,
+        "forecasts": 487,
+        "aiNs": 347563000
+      },
+      {
+        "turn": 14,
+        "cpuNs": 510945000,
+        "commandNs": 429087000,
+        "wallNs": 511594333,
+        "view": "4962e9ba7ee974d4f912e97a7a530ea8ac993f52e75f1345c24af1ee389c23eb",
+        "save": "302e0097565556c2ea6177e5ee0c00a127dc6c29ebf3785e4f4bad34cca80085",
+        "plans": 318,
+        "forecasts": 511,
+        "aiNs": 251633000
+      }
+    ],
+    [
+      {
+        "turn": 2,
+        "cpuNs": 646094000,
+        "commandNs": 575463000,
+        "wallNs": 654617042,
+        "view": "ff23dac36a392cdd3d529f0578d6cbdb0174a6f685fcfb7518b8b68dd5c98512",
+        "save": "938f460fefa9b33a057ce1e0859ade653f4d71635ac9c171eed884a1e7f6f6c0",
+        "plans": 349,
+        "forecasts": 642,
+        "aiNs": 420236000
+      },
+      {
+        "turn": 3,
+        "cpuNs": 677306000,
+        "commandNs": 601306000,
+        "wallNs": 678403292,
+        "view": "0b9f4ef76e8a863f08e9afa50dbc089ff71a0495a102925c82dec57383abddad",
+        "save": "e09e1262d3016d593161378a86541f450a0da40d03de5315df593b9ccaafe668",
+        "plans": 337,
+        "forecasts": 562,
+        "aiNs": 278478000
+      },
+      {
+        "turn": 4,
+        "cpuNs": 802117000,
+        "commandNs": 727068000,
+        "wallNs": 803187459,
+        "view": "798ea992387ac4027288f66d2ee4cf7314d52dd4c2b677d8bc1704e8c53b408a",
+        "save": "d71bacb73067775569d4ced226d44121ec5ffff6743f2c3775b1930ce75c1780",
+        "plans": 334,
+        "forecasts": 549,
+        "aiNs": 493335000
+      },
+      {
+        "turn": 5,
+        "cpuNs": 625086000,
+        "commandNs": 545892000,
+        "wallNs": 626562292,
+        "view": "5b29d748a5e684bbd7fef6cda48b94e65a0294f8d309c2597ae63b49280fe032",
+        "save": "1eaa26c48ec287202c77ae4a8e9e6f8869133626a919682f20c110072771881d",
+        "plans": 339,
+        "forecasts": 571,
+        "aiNs": 364442000
+      },
+      {
+        "turn": 6,
+        "cpuNs": 723421000,
+        "commandNs": 644858000,
+        "wallNs": 724818250,
+        "view": "0cde3d501b838ce10e144647960bb503ae2f62ac4ae74bb3b253c9ea80554da5",
+        "save": "7dd9ff9619fcafbdd59e147fa01e3a66ad8ebd69e6fe32284194d841951dfd78",
+        "plans": 325,
+        "forecasts": 548,
+        "aiNs": 276332000
+      },
+      {
+        "turn": 7,
+        "cpuNs": 715859000,
+        "commandNs": 634514000,
+        "wallNs": 716689917,
+        "view": "2ecec5a8b15977ca8ec0bedfb292eeecbc767b38411cdccfe5b94ed74551f090",
+        "save": "6ac9263c0c16424f2d080ef5f089e20ff597103a343dccd44b508913e8496461",
+        "plans": 329,
+        "forecasts": 540,
+        "aiNs": 417762000
+      },
+      {
+        "turn": 8,
+        "cpuNs": 635007000,
+        "commandNs": 556727000,
+        "wallNs": 636050583,
+        "view": "56140aa629ef671051f3a6776ce66a625261804f9548ae76b10cafd66ca7d0e8",
+        "save": "9ad777ed233ba59a363034ea19b0ad77bfd6291012405af792fa1bee493f28e0",
+        "plans": 323,
+        "forecasts": 541,
+        "aiNs": 290647000
+      },
+      {
+        "turn": 9,
+        "cpuNs": 573766000,
+        "commandNs": 494917000,
+        "wallNs": 574510625,
+        "view": "f507dc975889f2edea0829289360066df4bf7c320b7aa1d19b261f8db4b327d9",
+        "save": "90b279a3568fa1681ad67b6e6bbe982a8042cce421ed3eb23d0466ac24fd0e6e",
+        "plans": 319,
+        "forecasts": 508,
+        "aiNs": 324967000
+      },
+      {
+        "turn": 10,
+        "cpuNs": 698155000,
+        "commandNs": 617489000,
+        "wallNs": 701016792,
+        "view": "9aa4be3b2a7e3f26e114d92acd83b3ba6363a40bf75b2d2a29b79ea338ee676f",
+        "save": "c61a10372cf8cc560bb7ec97085453a8a888ce507b78438d48d95433575f0a3f",
+        "plans": 333,
+        "forecasts": 526,
+        "aiNs": 364432000
+      },
+      {
+        "turn": 11,
+        "cpuNs": 562007000,
+        "commandNs": 479204000,
+        "wallNs": 562960917,
+        "view": "d04f5b4f9214741867f05de34a6c31108db77a303774e2ec728636618b50ec2d",
+        "save": "bb12b08523e30db71e07474bee28c91a0af07b64dc0f2e2c64125db5196d953b",
+        "plans": 328,
+        "forecasts": 509,
+        "aiNs": 308595000
+      },
+      {
+        "turn": 12,
+        "cpuNs": 630542000,
+        "commandNs": 548836000,
+        "wallNs": 631370958,
+        "view": "e482eae8e160bcce5d7e8c050ab56fcd5662b6d9c309d8990ea8d35a8554678c",
+        "save": "d3ce64c9f0dc8f20876df0eea9a7f76ecdb5632625a1819402339c6d1ca4b7bd",
+        "plans": 316,
+        "forecasts": 484,
+        "aiNs": 364028000
+      },
+      {
+        "turn": 13,
+        "cpuNs": 600202000,
+        "commandNs": 516449000,
+        "wallNs": 601095625,
+        "view": "88515ec6e2ec366baa87b95ead6a9a5311b06fc133d34a4a8538625fb26d951b",
+        "save": "62a17284464736100b56cc256e891cef959d605e26f74f52b248f9ff5b9c6be3",
+        "plans": 319,
+        "forecasts": 487,
+        "aiNs": 341493000
+      },
+      {
+        "turn": 14,
+        "cpuNs": 523022000,
+        "commandNs": 440083000,
+        "wallNs": 524742000,
+        "view": "4962e9ba7ee974d4f912e97a7a530ea8ac993f52e75f1345c24af1ee389c23eb",
+        "save": "302e0097565556c2ea6177e5ee0c00a127dc6c29ebf3785e4f4bad34cca80085",
+        "plans": 318,
+        "forecasts": 511,
+        "aiNs": 260070000
+      }
+    ],
+    [
+      {
+        "turn": 2,
+        "cpuNs": 611617000,
+        "commandNs": 543689000,
+        "wallNs": 612327833,
+        "view": "ff23dac36a392cdd3d529f0578d6cbdb0174a6f685fcfb7518b8b68dd5c98512",
+        "save": "938f460fefa9b33a057ce1e0859ade653f4d71635ac9c171eed884a1e7f6f6c0",
+        "plans": 349,
+        "forecasts": 642,
+        "aiNs": 396834000
+      },
+      {
+        "turn": 3,
+        "cpuNs": 648865000,
+        "commandNs": 574945000,
+        "wallNs": 649878875,
+        "view": "0b9f4ef76e8a863f08e9afa50dbc089ff71a0495a102925c82dec57383abddad",
+        "save": "e09e1262d3016d593161378a86541f450a0da40d03de5315df593b9ccaafe668",
+        "plans": 337,
+        "forecasts": 562,
+        "aiNs": 264300000
+      },
+      {
+        "turn": 4,
+        "cpuNs": 809158000,
+        "commandNs": 731794000,
+        "wallNs": 810470417,
+        "view": "798ea992387ac4027288f66d2ee4cf7314d52dd4c2b677d8bc1704e8c53b408a",
+        "save": "d71bacb73067775569d4ced226d44121ec5ffff6743f2c3775b1930ce75c1780",
+        "plans": 334,
+        "forecasts": 549,
+        "aiNs": 494521000
+      },
+      {
+        "turn": 5,
+        "cpuNs": 603703000,
+        "commandNs": 526196000,
+        "wallNs": 604373000,
+        "view": "5b29d748a5e684bbd7fef6cda48b94e65a0294f8d309c2597ae63b49280fe032",
+        "save": "1eaa26c48ec287202c77ae4a8e9e6f8869133626a919682f20c110072771881d",
+        "plans": 339,
+        "forecasts": 571,
+        "aiNs": 360043000
+      },
+      {
+        "turn": 6,
+        "cpuNs": 704437000,
+        "commandNs": 627784000,
+        "wallNs": 705220167,
+        "view": "0cde3d501b838ce10e144647960bb503ae2f62ac4ae74bb3b253c9ea80554da5",
+        "save": "7dd9ff9619fcafbdd59e147fa01e3a66ad8ebd69e6fe32284194d841951dfd78",
+        "plans": 325,
+        "forecasts": 548,
+        "aiNs": 256152000
+      },
+      {
+        "turn": 7,
+        "cpuNs": 704604000,
+        "commandNs": 624407000,
+        "wallNs": 705767875,
+        "view": "2ecec5a8b15977ca8ec0bedfb292eeecbc767b38411cdccfe5b94ed74551f090",
+        "save": "6ac9263c0c16424f2d080ef5f089e20ff597103a343dccd44b508913e8496461",
+        "plans": 329,
+        "forecasts": 540,
+        "aiNs": 409788000
+      },
+      {
+        "turn": 8,
+        "cpuNs": 639854000,
+        "commandNs": 559937000,
+        "wallNs": 643474709,
+        "view": "56140aa629ef671051f3a6776ce66a625261804f9548ae76b10cafd66ca7d0e8",
+        "save": "9ad777ed233ba59a363034ea19b0ad77bfd6291012405af792fa1bee493f28e0",
+        "plans": 323,
+        "forecasts": 541,
+        "aiNs": 287412000
+      },
+      {
+        "turn": 9,
+        "cpuNs": 593549000,
+        "commandNs": 512012000,
+        "wallNs": 595835125,
+        "view": "f507dc975889f2edea0829289360066df4bf7c320b7aa1d19b261f8db4b327d9",
+        "save": "90b279a3568fa1681ad67b6e6bbe982a8042cce421ed3eb23d0466ac24fd0e6e",
+        "plans": 319,
+        "forecasts": 508,
+        "aiNs": 333742000
+      },
+      {
+        "turn": 10,
+        "cpuNs": 731889000,
+        "commandNs": 646880000,
+        "wallNs": 750224167,
+        "view": "9aa4be3b2a7e3f26e114d92acd83b3ba6363a40bf75b2d2a29b79ea338ee676f",
+        "save": "c61a10372cf8cc560bb7ec97085453a8a888ce507b78438d48d95433575f0a3f",
+        "plans": 333,
+        "forecasts": 526,
+        "aiNs": 389683000
+      },
+      {
+        "turn": 11,
+        "cpuNs": 552338000,
+        "commandNs": 471382000,
+        "wallNs": 553037792,
+        "view": "d04f5b4f9214741867f05de34a6c31108db77a303774e2ec728636618b50ec2d",
+        "save": "bb12b08523e30db71e07474bee28c91a0af07b64dc0f2e2c64125db5196d953b",
+        "plans": 328,
+        "forecasts": 509,
+        "aiNs": 305865000
+      },
+      {
+        "turn": 12,
+        "cpuNs": 611744000,
+        "commandNs": 529796000,
+        "wallNs": 612592917,
+        "view": "e482eae8e160bcce5d7e8c050ab56fcd5662b6d9c309d8990ea8d35a8554678c",
+        "save": "d3ce64c9f0dc8f20876df0eea9a7f76ecdb5632625a1819402339c6d1ca4b7bd",
+        "plans": 316,
+        "forecasts": 484,
+        "aiNs": 348543000
+      },
+      {
+        "turn": 13,
+        "cpuNs": 595020000,
+        "commandNs": 512920000,
+        "wallNs": 595627958,
+        "view": "88515ec6e2ec366baa87b95ead6a9a5311b06fc133d34a4a8538625fb26d951b",
+        "save": "62a17284464736100b56cc256e891cef959d605e26f74f52b248f9ff5b9c6be3",
+        "plans": 319,
+        "forecasts": 487,
+        "aiNs": 339357000
+      },
+      {
+        "turn": 14,
+        "cpuNs": 507896000,
+        "commandNs": 427755000,
+        "wallNs": 508583209,
+        "view": "4962e9ba7ee974d4f912e97a7a530ea8ac993f52e75f1345c24af1ee389c23eb",
+        "save": "302e0097565556c2ea6177e5ee0c00a127dc6c29ebf3785e4f4bad34cca80085",
+        "plans": 318,
+        "forecasts": 511,
+        "aiNs": 252351000
+      }
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "purpose":"After selecting tight, independently check the physical damage and capacity rules used by the current custom game. Only the granary version changes from the paired observer panel. No tuning on this check.",
+  "override":{"public_granary_version":2},
+  "cases":[["209-06",20810],["210-11",18402],["210-11",20810],["212-06",20810]],
+  "turns":180,
+  "arms":["before","tight"],
+  "gates":"No incomplete technical pairs. Same per-pair economic thresholds as the initial plan. Report but do not promote."
+}

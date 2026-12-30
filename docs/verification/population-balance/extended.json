@@ -1,0 +1,6 @@
+{
+ "control":"plan.json",
+ "months":720,
+ "change":"Additional two-generation fixed-holdings sensitivity test. Same cohorts and rules. Compare all 360 original months exactly, then continue through 720. No change to initial admission gates or to the game.",
+ "gates":"Reuse family thresholds, late = months 361 to 720, last = months 709 to 720, all = months 1 to 720. Flag strong changes without pooling the repeated prefix."
+}
