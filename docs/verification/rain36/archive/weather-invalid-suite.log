@@ -1,0 +1,15 @@
+.................................................................E
+======================================================================
+ERROR: test_remake_military_budget (unittest.loader._FailedTest.test_remake_military_budget)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_remake_military_budget
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'test_remake_military_budget'
+
+
+----------------------------------------------------------------------
+Ran 66 tests in 128.974s
+
+FAILED (errors=1)

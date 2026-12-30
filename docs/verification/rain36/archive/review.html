@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>利漕渠和梓潼津口 · 实机对照</title>
+<style>
+*{box-sizing:border-box}body{background:#111d20;color:#f9eed4;margin:auto;padding:24px 16px;max-width:1120px;font:16px/1.7 system-ui,sans-serif}
+h1,h2{font-family:"Songti SC",serif;margin:0}h1{font-size:clamp(23px,4vw,36px)}h2{font-size:22px;margin-top:34px}
+p{margin:6px 0 16px;color:#cbd3cd}small,a{color:#efcc87}img{width:100%;display:block}
+section{display:grid;gap:16px;grid-template-columns:1fr 1fr}figure{margin:0;min-width:0}figcaption{padding:6px 0}
+.zoom{display:block;aspect-ratio:1.25;overflow:hidden;border:1px solid #ac925d;position:relative}
+.zoom img{position:absolute;left:50%;top:50%;width:340%;transform:translate(-50%,-43.5%);max-width:none}
+input{accent-color:#ecc682;width:min(48vw,300px);vertical-align:middle}label{display:flex;align-items:center;gap:10px;margin:14px 0}
+@media(max-width:630px){section{gap:8px}.zoom{aspect-ratio:.74}.zoom img{width:280%}figcaption{font-size:14px}}
+</style>
+<small>三国 · 地图实机对照</small>
+<h1>邺至广平的利漕渠</h1>
+<p>215 年 8 月，同一视角。拖动滑块同步查看细节，点击任意截图查看原图。</p>
+<label>局部放大 <input type="range" min="210" max="510" value="340" step="10" id="scale"><output id="readout">3.4 倍</output></label>
+<section>
+<figure><a class="zoom" href="licao-before.jpg"><img src="licao-before.jpg" alt="原有利漕渠的单色描边"></a><figcaption>修改前 · 单色描边</figcaption></figure>
+<figure><a class="zoom" href="licao.jpg"><img src="licao.jpg" alt="改用河流材质的利漕渠"></a><figcaption>修改后 · 河床和岸线</figcaption></figure>
+</section>
+<h2>油画界面</h2>
+<p>夏季与冬季沿用同一渠线。两张图来自不同剧本，城池归属、时间和缩放有所不同。</p>
+<section>
+<figure><a class="zoom" href="licao-oil.jpg"><img src="licao-oil.jpg" alt="夏季水面"></a><figcaption>215 年 8 月</figcaption></figure>
+<figure><a class="zoom" href="licao-winter.jpg"><img src="licao-winter.jpg" alt="冬季水面"></a><figcaption>249 年 1 月</figcaption></figure>
+</section>
+<h2>梓潼共用津口</h2>
+<p>涪县与阴平方向的两条道路在西岸汇合。关闭道路显示后，河面连续。</p>
+<section>
+<figure><a class="zoom" href="zitong.jpg"><img src="zitong.jpg" alt="梓潼同一渡线两岸各一个津口"></a><figcaption>显示道路</figcaption></figure>
+<figure><a class="zoom" href="off.jpg"><img src="off.jpg" alt="隐藏道路后原河面"></a><figcaption>隐藏道路</figcaption></figure>
+</section>
+<p><a href="realms.csv">下载 30 个剧本的开局钱粮与既有五年观战记录对照表</a></p>
+<script>
+const slider=document.querySelector('#scale');
+slider.oninput=()=>{
+ for(const picture of document.querySelectorAll('.zoom img'))picture.style.width=slider.value+'%';
+ document.querySelector('#readout').value=(slider.value/100).toFixed(1)+' 倍';
+};
+slider.oninput();
+</script>
+</html>

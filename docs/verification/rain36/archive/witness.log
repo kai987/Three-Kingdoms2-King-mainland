@@ -1,0 +1,5 @@
+3 {'hits': {'drought': 3}, 'watch': False, 'density': 0, 'crop': 40, 'delay': 0, 'sea': 0, 'points': 0, 'battle': [], 'losses': {'drought': 40}, 'links': ['deficit'], 'carry': 0, 'total_crop': 40} 1778 1066
+4 {'hits': {'typhoon': 1}, 'watch': False, 'density': 0, 'crop': 16, 'delay': 1, 'sea': 2, 'points': 2, 'battle': [2], 'losses': {'typhoon': 6}, 'links': [], 'carry': 13, 'rain_relief': 3, 'total_crop': 16} 1778 1493
+5 {'hits': {'flood': 2}, 'watch': False, 'density': 0, 'crop': 38, 'delay': 2, 'sea': 0, 'points': 2, 'battle': [2, 2], 'losses': {'flood': 22}, 'links': ['typhoon'], 'carry': 13, 'rain_relief': 3, 'total_crop': 38} 1670 1035
+6 {'hits': {}, 'watch': False, 'density': 0, 'crop': 38, 'delay': 0, 'sea': 0, 'points': 0, 'battle': [], 'losses': {}, 'links': [], 'carry': 13, 'rain_relief': 3, 'total_crop': 38} 1670 1035
+7 {'hits': {'flood': 1}, 'watch': False, 'density': 0, 'crop': 17, 'delay': 1, 'sea': 0, 'points': 1, 'battle': [1], 'losses': {'flood': 8}, 'links': [], 'carry': 9, 'total_crop': 17} 1618 1342

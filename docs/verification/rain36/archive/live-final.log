@@ -1,0 +1,16 @@
+zitong {"epoch":20810,"range":"local","banks":[["850.375,544.4375","inline"],["852.875,544.4375","inline"]],"focus":{"x":851.6,"y":543.9,"zoom":22},"xy":[[698.533447265625,395.9684753417969],[727.6036987304688,395.9684753417969]],"box":"765.9051462253458 496.17272727272723 171.38970754930855 95.45454545454545"} []
+roads off [ 'none', 'none', 'none' ]
+licao {"epoch":21508,"range":"local","banks":[["850.375,544.4375","inline"],["852.875,544.4375","inline"]],"canal":"/assets/map-waterworks/li-summer.webp?v=2cad9da143cf34ea4b6b153265b5d34bffab9f3d632517efe29fe19c38cf5acb","focus":{"x":1111,"y":404,"zoom":22},"xy":[[-1480.9207763671875,1571.3948974609375],[-1451.8505859375,1571.3948974609375]],"box":"1025.3051462253457 356.27272727272725 171.38970754930855 95.45454545454545"} []
+winter [
+  '/assets/map-waterworks/xin-winter.webp',
+  '/assets/map-waterworks/li-winter.webp',
+  '/assets/map-waterworks/jia-winter.webp',
+  '/assets/map-waterworks/taolu-winter.webp',
+  '/assets/map-waterworks/baima-winter.webp',
+  '/assets/map-waterworks/lukou-winter.webp',
+  '/assets/map-waterworks/bian-winter.webp',
+  '/assets/map-waterworks/baichi-winter.webp',
+  '/assets/map-waterworks/huaiyang-winter.webp',
+  '/assets/map-waterworks/pogang-winter.webp'
+]
+Survey page, Zitong ferry and dated Li canal verified

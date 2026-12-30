@@ -1,0 +1,41 @@
+zitong {"epoch":20810,"range":"local","banks":[["850.375,544.4375","inline"],["852.875,544.4375","inline"]],"focus":{"x":851.6,"y":543.9,"zoom":22},"xy":[[698.533447265625,395.9684753417969],[727.6036987304688,395.9684753417969]],"box":"765.9051462253458 496.17272727272723 171.38970754930855 95.45454545454545"} []
+roads off [ 'none', 'none', 'none' ]
+licao {"epoch":21508,"range":"local","banks":[["850.375,544.4375","inline"],["852.875,544.4375","inline"]],"canal":"/assets/map-waterworks/li-summer.webp?v=2cad9da143cf34ea4b6b153265b5d34bffab9f3d632517efe29fe19c38cf5acb","focus":{"x":1111,"y":404,"zoom":22},"xy":[[-1480.9207763671875,1571.3948974609375],[-1451.8505859375,1571.3948974609375]],"box":"1025.3051462253457 356.27272727272725 171.38970754930855 95.45454545454545"} []
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#map-fullscreen')[22m
+[2m    - locator resolved to <button type="button" title="全螢幕地圖" aria-label="全螢幕地圖" id="map-fullscreen">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/rain36/live.cjs:66:43 {
+  log: [
+    "  - waiting for locator('#map-fullscreen')",
+    '    - locator resolved to <button type="button" title="全螢幕地圖" aria-label="全螢幕地圖" id="map-fullscreen">…</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

@@ -1,0 +1,16 @@
+openings 30 matched runs 60 large 232 cities 6726
+grain_months median 34.14 missing 0
+payroll_months median 106.89 missing 0
+grain_review 215
+gold_review 222
+grain_under3 4
+pay_under3 0
+over_capacity 10
+both 207
+gold later shortfall 10
+grain later shortfall 3
+domestic 172 both 147
+gold later shortfall 10 less after year 1 118
+grain later shortfall 3 less after year 1 94
+domestic median grain_months 30.97
+domestic median payroll_months 108.30000000000001

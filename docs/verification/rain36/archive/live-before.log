@@ -1,0 +1,15 @@
+zitong {"epoch":20810,"range":"local","banks":[["850.375,544.4375","inline"],["852.875,544.4375","inline"]],"canal":false,"focus":{"x":851.6,"y":543.9,"zoom":22},"xy":[[698.533447265625,395.9684753417969],[727.6036987304688,395.9684753417969]],"box":"765.9051462253458 496.17272727272723 171.38970754930855 95.45454545454545"} []
+roads off [ 'none', 'none', 'none' ]
+licao {"epoch":21508,"range":"local","banks":[["850.375,544.4375","inline"],["852.875,544.4375","inline"]],"canal":false,"focus":{"x":1111,"y":404,"zoom":22},"xy":[[-1480.9207763671875,1571.3948974609375],[-1451.8505859375,1571.3948974609375]],"box":"1025.3051462253457 356.27272727272725 171.38970754930855 95.45454545454545"} []
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(check.canal)
+
+    at /Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tools/rain36/live.cjs:51:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
