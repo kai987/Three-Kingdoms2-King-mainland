@@ -1,0 +1,6 @@
+{
+ "reason":"The first net trial moved 690 grain from 59 districts' contributing cities to Fufeng while Shu's opening remained unchanged. Limit a new independent opening pilot to underfunded towns, using shortest mutual road hops and one donor at a time.",
+ "plan":"Freeze the same gates and three-month opening reserve for both treasury and granary recipients. Preserve estimated strategic holds plus existing 24/18/12 month donor floors, works and safety margins. Baseline scenario triggers identified from the first census are 191-10 and 279-11. Census every opening again. Run both seeds for each affected start, prove identical serialized state elsewhere. Independent relief pilot without opening changes for 209-06 and 212-06.",
+ "local":{"opening_reserves":2},
+ "rescue":{"district_relief":true}
+}

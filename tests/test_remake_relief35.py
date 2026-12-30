@@ -222,6 +222,96 @@ class ReliefTests(TestCase):
             self.assertFalse(winter_supply.pressure(s, city, {}))
             self.assertEqual(due.call_count, 3)
 
+    def test_opening_reserve_keeps_lots_money_and_donor_floor(self):
+        from remake import opening_reserves, public_granary
+        a,b = self.a, self.b
+        links = {a.id:{b.id}, b.id:{a.id}}
+        now = grain_rotation.month(self.s)
+        a.grain, a.gold = 0, 0
+        b.grain, b.gold = 24 * (1000 + self.bills[b.id]['grain']) + 1277, 100000
+        self.lots[a.id]['lots'] = []
+        self.lots[b.id]['lots'] = [[now-15,0,500], [now-2,1,b.grain-500]]
+        cash, food = b.gold, b.grain
+        with patch.object(opening_reserves,'_network',return_value=(links,set())) as graph, \
+                patch.object(public_granary,'headquarters',return_value={b.owner:b.id}), \
+                patch.object(fiscal,'commitments',return_value=(0,0)), \
+                patch.object(grain_rotation,'monthly_need',return_value=1000) as quote, \
+                patch.object(strategic_granary,'available',side_effect=lambda s,c:c.grain):
+            opening_reserves.allocate(self.game,self.s,2)
+            graph.assert_called_once()
+            self.assertEqual(quote.call_count,2)
+        self.assertEqual((a.gold+b.gold,a.grain+b.grain),(cash,food))
+        self.assertGreaterEqual(a.gold,3*self.bills[a.id]['gold'])
+        self.assertEqual(a.grain,777)
+        self.assertEqual(self.lots[a.id]['lots'],[[now-15,0,500],[now-2,1,277]])
+        self.assertEqual(self.lots[b.id]['lots'],[[now-2,1,food-777]])
+
+    def test_isolated_treasury_excludes_one_way_blocked_and_foreign_links(self):
+        from remake import opening_reserves,route_network
+        a,b = self.a, self.b
+        foreign = next(c for c in self.s.cities.values() if c.owner not in (a.owner,'neutral'))
+        routes = [{'id':str(i),'from':a.id,'to':c.id,'one_way':i==0}
+                  for i,c in enumerate((b,b,b,foreign))]
+        a.grain,a.gold = 0,0
+        self.lots[a.id]['lots']=[]
+        old=(b.grain,b.gold)
+        with patch.object(self.game,'_known_routes',return_value=routes), \
+                patch.object(route_network,'denied',return_value={'1','2'}) as permits:
+            opening_reserves.allocate(self.game,self.s,2)
+            permits.assert_called_once_with(self.game,self.s,a.owner)
+            self.assertEqual((a.grain,a.gold,b.grain,b.gold),(0,0,*old))
+            permits.return_value={'2'}
+            links, front=opening_reserves._network(self.game,self.s)
+            self.assertEqual(links[a.id],{b.id})
+            self.assertEqual(front,{a.id,foreign.id})
+
+    def test_phase_groups_transit_once_per_occupation_snapshot(self):
+        from types import SimpleNamespace
+        from remake import route_network
+        class Counter(dict):
+            scans=0
+            def items(self):
+                self.scans+=1
+                return super().items()
+        control=Counter(pass1=('a','b','c'),pass2=('a','b','c','d'))
+        data=dict(transit_control=control)
+        game=SimpleNamespace(catalog=SimpleNamespace(data=data),_ai_routes=(data,{}))
+        state=SimpleNamespace(extension={},cities={k:SimpleNamespace(owner=k) for k in 'abcd'})
+        def denied(owner, allowed):
+            return route_network.denied(game,state,owner,permitted=frozenset(allowed))
+        self.assertEqual(denied('a','ac'),{'pass2'})
+        self.assertEqual(denied('b','b'),{'pass1','pass2'})
+        self.assertEqual(denied('a','acd'),set())
+        self.assertEqual(control.scans,1)
+        state.cities['d'].owner='a'
+        self.assertEqual(denied('a','ac'),set())
+        self.assertEqual(control.scans,2)
+        del game._ai_routes
+        self.assertEqual(denied('a','ac'),set())
+        self.assertEqual(control.scans,3)
+
+    def test_phase_shared_directed_cost_does_not_share_permissions_or_months(self):
+        from remake import route_hazards
+        game,s = self.game,self.s
+        with game._strategy_routes(), patch.object(route_hazards,'evaluate_leg',
+                                                   wraps=route_hazards.evaluate_leg) as price:
+            routes,_,first = game._python_route_graph(s)
+            r = next(r for r in routes if not r.get('special') and not r.get('one_way'))
+            other = next(t['id'] for t in routes if t is not r)
+            args = r,r['from'],r['to']
+            initial=first(*args)
+            self.assertIsNotNone(initial[0])
+            def graph(deny):
+                return game._python_route_graph(s,denied=frozenset([deny]))
+            filtered,_,second = graph(other)
+            self.assertNotIn(other,[t['id'] for t in filtered])
+            self.assertIn(r,filtered)
+            self.assertEqual(initial,second(*args))
+            self.assertEqual(price.call_count,1)
+            s.month=s.month%12+1
+            graph(other)[2](*args)
+            self.assertEqual(price.call_count,2)
+
 
 class PhysicalLegTests(TestCase):
     def test_native_physical_leg_prices_are_private_and_content_addressed(self):
@@ -345,3 +435,31 @@ class IslandTest(TestCase):
         self.assertEqual(self.a.grain, 4)
         self.assertGreaterEqual(self.a.gold, 2)
         self.assertEqual(4 - self.a.gold, self.row['flow']['payCost'])
+
+
+class NewDistrictTests(TestCase):
+    def test_both_dated_districts_have_a_survey_and_an_entry_from_parent(self):
+        from types import SimpleNamespace
+        from remake import battle_survey
+        for date, cities in battle_survey.atlas()['dates'].items():
+            year, month = divmod(int(date), 100)
+            catalog = SimpleNamespace(data=dict(start_year=year, start_month=month))
+            for key, first, parent in (('piling', 234, 'wujun'), ('xiangcheng', 264, 'yingchuan')):
+                with self.subTest(date=date, city=key):
+                    self.assertEqual(key in cities, year >= first)
+                    # Older openings can continue past the founding date.
+                    field = battle_survey.field(battle_survey.identity(catalog, key))
+                    self.assertEqual(list(map(len, field['classes'])), [31] * 19)
+                    self.assertIn(parent, field['entries'])
+
+    def test_nearest_surplus_is_used_before_large_distant_city(self):
+        from types import SimpleNamespace
+        from remake import opening_reserves
+        links = {'a': {'b'}, 'b': {'a', 'c'}, 'c': {'b'}}
+        state = SimpleNamespace(cities={k: SimpleNamespace(gold=g) for k, g in zip(links, (10, 90, 500))})
+        needs = dict(a=100, b=0, c=0)
+        margins = dict(a=0, b=60, c=200)
+        opening_reserves._distribute(state, links, 'gold', margins, needs, links)
+        self.assertEqual([c.gold for c in state.cities.values()], [110, 30, 460])
+        self.assertEqual(margins, dict(a=0, b=0, c=160))
+        self.assertFalse(any(needs.values()))

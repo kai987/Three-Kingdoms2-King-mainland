@@ -49,15 +49,28 @@ def retreat(game, state, target, attacker):
     homes = [state.cities[k] for k in dict.fromkeys(game._neighbors(target.id, state))
              if k in state.cities and k not in (target.id, attacker.id)
              and state.cities[k].owner == target.owner]
+    # A retreating household carries at most three months of its own pay.
+    # No transfers on surrender, without a neighbouring refuge or after capture.
+    portable = 0
+    if (homes and target.owner not in ('neutral', state.player)
+            and state.extension.get('civic_affairs', {}).get('relief')
+            and len(target.roster.officer_ids) + max(len(c.roster.officer_ids) for c in homes) >= 30
+            and sum(c.owner == target.owner for c in state.cities.values()) <= 3):
+        from . import fiscal, route_network
+        restricted = route_network.denied(game, state, target.owner)
+        safe = {k for r in game._known_routes(state) if r['id'] not in restricted
+                for k in ([r['to']] if r['from'] == target.id else
+                          [r['from']] if r['to'] == target.id and not r.get('one_way') else [])}
+        portable = min(target.gold // 2, max(0, target.gold - fiscal.commitments(state, target)[0]))
     limit = game.catalog.rules.city_officer_capacity
     split = enabled(state, 2) and len(homes) > 1
+    room = None
     if split:
         arriving = {c.id: 0 for c in homes}
         for march in state.extension['travel']['marches']:
             if march['kind'] == 'transfer' and march['target'] in arriving:
                 arriving[march['target']] += len(march['officers'])
         due = {c.id: payroll.monthly_due(state, c) for c in homes}
-        room = None
         if 'civic_affairs' in state.extension:
             from . import civic_affairs
             room = civic_affairs.refuge_costs(state, homes, due)
@@ -78,13 +91,24 @@ def retreat(game, state, target, attacker):
         if not available:
             yield key, None
             continue
-        if not split:
+        if not split and not portable:
             yield key, available[0]
             continue
         gold, grain = payroll.wage_pair(state.officers[key])
         if key == state.extension['leaders'].get(target.owner):
             gold = grain = 0
-        city = min(available, key=priority)
+        city = min(available, key=priority) if split else available[0]
+        if portable and city.id in safe:
+            amount = min(portable, gold * 3, 100_000_000 - city.gold)
+            city.gold += amount
+            target.gold -= amount
+            portable -= amount
+            if room:
+                exposed, cash, stores = room[city.id]
+                room[city.id] = exposed, cash + amount, stores
+        if not split:
+            yield key, city
+            continue
         if room:
             state.extension['civic_affairs']['counts']['refugees'] += 1
         due[city.id]['gold'] += gold

@@ -189,8 +189,11 @@ class TravelCampaign:
                 conditions = (pool['tick'], pool['stage'],
                               tuple((k, r['depth'], r['severity']) for k, r in pool['regions'].items()),
                               tuple((k, r['state']) for k, r in pool['ice'].items()))
-            key = ('physical_graph', id(routes), state.month, conditions)
-            directions, adjoining = phase[1].setdefault(key, ({}, {}))
+            # Permissions select the adjacency list only. All filtered lists in
+            # this immutable catalog use the same physical directed legs.
+            calendar = (state.month, conditions)
+            adjoining = phase[1].setdefault(('physical_graph', id(routes), calendar), {})
+            directions = phase[1].setdefault(('physical_costs', calendar), {})
         else:
             directions, adjoining = scoped if scoped is not None else ({}, {})
 

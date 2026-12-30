@@ -74,8 +74,9 @@ def validate(game, state):
     valid(winter_supply.enabled(state) and officer_bonds.graph(state))
     valid(
         type(data) is dict
-        and set(data)
+        and set(data) - {"relief"}
         == {"version", "loans", "warnings", "cooldown", "reviewed", "mobilized", "unrest", "counts"}
+        and ("relief" not in data or data["relief"] is True and data["version"] == 4)
     )
     valid(type(data["version"]) is int and data["version"] in (1, 2, 3, 4))
     for key in ("loans", "warnings", "cooldown", "counts"):

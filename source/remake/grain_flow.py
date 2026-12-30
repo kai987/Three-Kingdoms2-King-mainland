@@ -64,6 +64,18 @@ def cover(game, state, city, missing, civilian):
         elif state.month in WINTER:
             limit = (CREDIT_MONTHS*stock['monthly_supply']*price+batch-1)//batch
             credit = max(0,limit-row['due'])
+        if (state.month in WINTER and state.extension.get('civic_affairs', {}).get('relief')
+                and city.owner != state.player and operations.allowed(state, city, 'grain')):
+            # An actual missed meal may draw on months two and three of the
+            # cash buffer. Keep committed wages and one full payroll untouched.
+            cost = (public * price + batch - 1) // batch
+            if cost > cash + credit:
+                from . import city_revenue
+                keep = fiscal.commitments(state, city)[0] + payroll.monthly_due(state, city)['gold']
+                if city.gold < keep + cost - credit:
+                    gap = cost - credit - max(0, city.gold - keep)
+                    row['raised'] += city_revenue.fund_shortfall(state, city, gap)
+                cash = max(cash, city.gold - keep)
         public = min(public,(cash+credit)*batch//price)
         if public:
             cost = (public*price+batch-1)//batch

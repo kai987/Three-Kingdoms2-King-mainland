@@ -1,0 +1,5 @@
+{
+ "reason": "The supplemental opening already mobilizes troops, so it bypasses mobilize_reserves and the subsequent district division, leaving two founded cities empty. Isolate the stock split of one fourth following diannong.DIVISOR, unchanged garrisons and no new troops, no general redistribution, in the only affected starting scenario. Check exact opening conservation for each pair of cities, and all predeclared economic limits against both full observer controls. Do not enable if outside the limits.",
+ "cases":["279-11"],"seeds":[18402,20810],"turns":180,
+ "target":["piling","xiangcheng"],"source":["wujun","yingchuan"]
+}

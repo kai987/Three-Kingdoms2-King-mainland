@@ -100,9 +100,29 @@ def denied(game, state, owner, *, attacks=False, permitted=None):
     phase = getattr(game, '_ai_routes', None)
     cache = phase[1] if phase is not None and phase[0] is data else None
     if cache is not None:
-        key = 'transit', owner, attacks, enemy, tuple(owners.items()), permitted, naval
+        snapshot = tuple(owners.items())
+        key = 'transit', owner, attacks, enemy, snapshot, permitted, naval
         if key in cache:
             return cache[key]
+        # Most owners use the same occupation snapshot. Group identical
+        # constraints once, then price diplomacy and naval closures live.
+        index = cache.get('transit_territory')
+        if index is None or index[0] != snapshot:
+            zones = {}
+            for ident, (a, b, *via) in control.items():
+                endpoints = owners.get(a), owners.get(b)
+                for k in via:
+                    if k in owners:
+                        zones.setdefault((*endpoints, owners[k]), set()).add(ident)
+            cache['transit_territory'] = snapshot, zones
+        else:
+            zones = index[1]
+        closed = set(naval)
+        for (a, b, holder), routes in zones.items():
+            if holder not in permitted and holder != (_attack_exempt(owner, a, b, enemy) if attacks else enemy):
+                closed.update(routes)
+        cache[key] = frozenset(closed)
+        return cache[key]
     closed = set(naval)
     for ident, (a, b, *via) in control.items():
         # A direct attack may enter only the target's own territory. For
@@ -110,10 +130,7 @@ def denied(game, state, owner, *, attacks=False, permitted=None):
         exempt = _attack_exempt(owner, owners.get(a), owners.get(b), enemy) if attacks else enemy
         if any(k in owners and owners[k] not in permitted and owners[k] != exempt for k in via):
             closed.add(ident)
-    result = frozenset(closed)
-    if cache is not None:
-        cache[key] = result
-    return result
+    return frozenset(closed)
 
 
 def usable(game, state, owner, *, attacks=False):

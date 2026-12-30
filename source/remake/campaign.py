@@ -920,6 +920,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         civic_affairs.configure(candidate, adaptive=payload.get('adaptive_payroll', False),
                                                 local=payload.get('local_finance', False),
                                                 budget=payload.get('district_budget', False))
+                    if 'district_relief' in payload:
+                        if (payload['district_relief'] is not True or payload.get('district_budget') is not True
+                                or payload.get('grain_rotation') is not True):
+                            raise GameError('孤城保糧需啟用郡縣財政與糧齡輪換。')
+                        candidate.extension['civic_affairs']['relief'] = True
                     if 'han_autonomy' in payload:
                         from . import han_autonomy
                         if payload['han_autonomy'] is not True:
@@ -1058,6 +1063,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     # Tag excess stock only once, after the last possible refund.
                     if kind == 'new' and 'grain_rotation' in payload:
                         grain_rotation.configure(self, candidate, payload['grain_rotation'])
+                    if kind == 'new' and 'opening_reserves' in payload:
+                        from . import opening_reserves
+                        opening_reserves.allocate(self, candidate, payload['opening_reserves'])
                     if kind != 'new' and candidate.turn != self.state.turn and candidate.day == 1:
                         grain_rotation.stabilize(self, candidate)
                     public_granary.reconcile(self, candidate)

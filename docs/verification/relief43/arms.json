@@ -1,0 +1,34 @@
+{
+  "control": {},
+  "supply": {
+    "opening_reserves": 1
+  },
+  "trial": {
+    "opening_reserves": 1,
+    "district_relief": true
+  },
+  "pilot": "supply and rescue: 209-06, 212-06. trial also includes 207-09. revised and control: all 30. local: 191-10 and 279-11. seats: 279-11. Two seeds throughout.",
+  "allocation": "Grain and gold allocated only within a mutually reachable district, after wages, known obligations and strategic holds. Destination targets 12 months at HQ, 9 exposed or single access, 6 interior. Donor floors 24/18/12 months plus a fixed grain margin, minimum treasury 500. Never expand inventory or discard aged lots.",
+  "relief": "Try carrying up to three salaries per actual officer who reaches safety, subject to half the treasury and commitments. In winter allow emergency purchase from local stocks using sale proceeds and discretionary gold above one payroll plus commitments.",
+  "revised": {
+    "opening_reserves": 1,
+    "district_relief": true
+  },
+  "local": {
+    "opening_reserves": 2
+  },
+  "rescue": {
+    "district_relief": true
+  },
+  "seats": {},
+  "inputs": {
+    "control": "base",
+    "supply": "trial-input",
+    "trial": "trial-input",
+    "revised": "revised-input",
+    "local": "local-input",
+    "rescue": "local-input",
+    "seats": "seats-input"
+  },
+  "revisions": "The allocation description applies to supply/trial. revised uses net demand, 9/6/4 targets, crowding guard. local and rescue are independent pilots; see local.json. seats splits parent treasury, grain and unassigned conscripts using the existing divisor. No changes to deployed troops."
+}
