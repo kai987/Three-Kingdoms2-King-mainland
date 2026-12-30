@@ -1,0 +1,47 @@
+
+Running 2 tests using 1 worker
+
+(node:44914) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:764:1 › new campaigns select the latest experiments and localize the observer transport ledger (13.3s)
+
+  ✘  2 [desktop-chromium] › tests/browser_ui.spec.mjs:4613:1 › city-specific battlefield keeps both armies visible and supports real battle controls (45.3s)
+
+
+  1) [desktop-chromium] › tests/browser_ui.spec.mjs:4613:1 › city-specific battlefield keeps both armies visible and supports real battle controls 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      4641 |  await expect(page.locator('[data-battlefield-label]')).toHaveAttribute('title',/ROM/);
+      4642 |  expect((await read()).state.battle.target).toBe('danyang');expect(await page.evaluate(()=>GameBrowserEngine.ready)).toBe(true);
+    > 4643 |  expect(fields.some(row=>row.url.includes('/Three-Kingdoms2-King-mainland/assets/battlefields/original-15.png')&&row.status===200)).toBe(true);
+           |                                                                                                                                     ^
+      4644 |  await expect(page.locator('[data-unit-list]')).toHaveCount(2);
+      4645 |  const geometry=await page.evaluate(()=>{
+      4646 |   const rect=node=>{const r=node.getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
+        at /Users/paulasmith/Documents/Codex/Three-Kingdoms2-King-mainland/tests/browser_ui.spec.mjs:4643:133
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/kin38/playwright/browser_ui-city-specific-b-63e09-pports-real-battle-controls-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    build/kin38/playwright/browser_ui-city-specific-b-63e09-pports-real-battle-controls-desktop-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: build/kin38/playwright/browser_ui-city-specific-b-63e09-pports-real-battle-controls-desktop-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    build/kin38/playwright/browser_ui-city-specific-b-63e09-pports-real-battle-controls-desktop-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace build/kin38/playwright/browser_ui-city-specific-b-63e09-pports-real-battle-controls-desktop-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop-chromium] › tests/browser_ui.spec.mjs:4613:1 › city-specific battlefield keeps both armies visible and supports real battle controls 
+  1 passed (1.1m)

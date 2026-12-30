@@ -1,0 +1,602 @@
+[
+  {
+    "scenario": "184-02",
+    "full": false,
+    "sha256": "a55bbb60ab0c634baf8979ca4bfe817b2fa6e752bccb8902ed9e59394ad04fd3",
+    "turn": 4,
+    "month": 3,
+    "actors": 311,
+    "excluded": 799,
+    "linked": 62
+  },
+  {
+    "scenario": "184-02",
+    "full": true,
+    "sha256": "a55bbb60ab0c634baf8979ca4bfe817b2fa6e752bccb8902ed9e59394ad04fd3",
+    "turn": 4,
+    "month": 3,
+    "actors": 467,
+    "excluded": 799,
+    "linked": 62
+  },
+  {
+    "scenario": "188-06",
+    "full": false,
+    "sha256": "191695d614afd8e4cf5db7800c654234dfa2b93df75dc218e8edc7035a53eb33",
+    "turn": 4,
+    "month": 7,
+    "actors": 368,
+    "excluded": 742,
+    "linked": 80
+  },
+  {
+    "scenario": "188-06",
+    "full": true,
+    "sha256": "191695d614afd8e4cf5db7800c654234dfa2b93df75dc218e8edc7035a53eb33",
+    "turn": 4,
+    "month": 7,
+    "actors": 523,
+    "excluded": 742,
+    "linked": 80
+  },
+  {
+    "scenario": "190-01",
+    "full": false,
+    "sha256": "37e6976d93297b7b74dfcfc13456cb231a1b6dcce9b8d6b2f7f54a0676dc6e2a",
+    "turn": 4,
+    "month": 2,
+    "actors": 419,
+    "excluded": 688,
+    "linked": 96
+  },
+  {
+    "scenario": "190-01",
+    "full": true,
+    "sha256": "37e6976d93297b7b74dfcfc13456cb231a1b6dcce9b8d6b2f7f54a0676dc6e2a",
+    "turn": 4,
+    "month": 2,
+    "actors": 574,
+    "excluded": 688,
+    "linked": 96
+  },
+  {
+    "scenario": "191-10",
+    "full": false,
+    "sha256": "1831b5a866c37e2d891a23011828230dc0c5ae4f03d9b3d45e07146f845bb364",
+    "turn": 4,
+    "month": 11,
+    "actors": 431,
+    "excluded": 676,
+    "linked": 103
+  },
+  {
+    "scenario": "191-10",
+    "full": true,
+    "sha256": "1831b5a866c37e2d891a23011828230dc0c5ae4f03d9b3d45e07146f845bb364",
+    "turn": 4,
+    "month": 11,
+    "actors": 586,
+    "excluded": 676,
+    "linked": 103
+  },
+  {
+    "scenario": "194-06",
+    "full": false,
+    "sha256": "d1a459faa83974fcd7542c6937305bda742d4162e65796af7e7364a9367d8df5",
+    "turn": 4,
+    "month": 7,
+    "actors": 440,
+    "excluded": 667,
+    "linked": 93
+  },
+  {
+    "scenario": "194-06",
+    "full": true,
+    "sha256": "d1a459faa83974fcd7542c6937305bda742d4162e65796af7e7364a9367d8df5",
+    "turn": 4,
+    "month": 7,
+    "actors": 595,
+    "excluded": 667,
+    "linked": 93
+  },
+  {
+    "scenario": "196-06",
+    "full": false,
+    "sha256": "4564885c535c6439516021b8174b2517efd86cc09ebc4c10b4141d3a28adcfe5",
+    "turn": 4,
+    "month": 7,
+    "actors": 467,
+    "excluded": 640,
+    "linked": 101
+  },
+  {
+    "scenario": "196-06",
+    "full": true,
+    "sha256": "4564885c535c6439516021b8174b2517efd86cc09ebc4c10b4141d3a28adcfe5",
+    "turn": 4,
+    "month": 7,
+    "actors": 622,
+    "excluded": 640,
+    "linked": 101
+  },
+  {
+    "scenario": "197-07",
+    "full": false,
+    "sha256": "a7686e7a11ec72702596020a5914a918a1bea2352cc00f8195a60330d43245c3",
+    "turn": 4,
+    "month": 8,
+    "actors": 476,
+    "excluded": 631,
+    "linked": 101
+  },
+  {
+    "scenario": "197-07",
+    "full": true,
+    "sha256": "a7686e7a11ec72702596020a5914a918a1bea2352cc00f8195a60330d43245c3",
+    "turn": 4,
+    "month": 8,
+    "actors": 630,
+    "excluded": 631,
+    "linked": 101
+  },
+  {
+    "scenario": "198-03",
+    "full": false,
+    "sha256": "e13ee2140c73882ab90e8720ba87bf803bbddb0f87ab56e56fe8c435a9b43895",
+    "turn": 4,
+    "month": 4,
+    "actors": 470,
+    "excluded": 637,
+    "linked": 104
+  },
+  {
+    "scenario": "198-03",
+    "full": true,
+    "sha256": "e13ee2140c73882ab90e8720ba87bf803bbddb0f87ab56e56fe8c435a9b43895",
+    "turn": 4,
+    "month": 4,
+    "actors": 625,
+    "excluded": 637,
+    "linked": 104
+  },
+  {
+    "scenario": "200-01",
+    "full": false,
+    "sha256": "c2fb1d63db55abe6aa349cde6ef0531609f304504d263511166595395d0ed744",
+    "turn": 4,
+    "month": 2,
+    "actors": 458,
+    "excluded": 650,
+    "linked": 104
+  },
+  {
+    "scenario": "200-01",
+    "full": true,
+    "sha256": "c2fb1d63db55abe6aa349cde6ef0531609f304504d263511166595395d0ed744",
+    "turn": 4,
+    "month": 2,
+    "actors": 613,
+    "excluded": 650,
+    "linked": 104
+  },
+  {
+    "scenario": "201-05",
+    "full": false,
+    "sha256": "0808b3d0efdf680913df77dea0e02bd6d3eec5a46b1c9f21fa2ccaabe200bce4",
+    "turn": 4,
+    "month": 6,
+    "actors": 457,
+    "excluded": 650,
+    "linked": 110
+  },
+  {
+    "scenario": "201-05",
+    "full": true,
+    "sha256": "0808b3d0efdf680913df77dea0e02bd6d3eec5a46b1c9f21fa2ccaabe200bce4",
+    "turn": 4,
+    "month": 6,
+    "actors": 611,
+    "excluded": 650,
+    "linked": 110
+  },
+  {
+    "scenario": "202-06",
+    "full": false,
+    "sha256": "87bb0868fa6556171634c7ddcc96584813875ab5999fc8efbf9fc0548af6b2fc",
+    "turn": 4,
+    "month": 7,
+    "actors": 461,
+    "excluded": 646,
+    "linked": 108
+  },
+  {
+    "scenario": "202-06",
+    "full": true,
+    "sha256": "87bb0868fa6556171634c7ddcc96584813875ab5999fc8efbf9fc0548af6b2fc",
+    "turn": 4,
+    "month": 7,
+    "actors": 616,
+    "excluded": 646,
+    "linked": 108
+  },
+  {
+    "scenario": "207-09",
+    "full": false,
+    "sha256": "a62b963d3085b25d0836b96747b1e36e83bc1b5be09bd0b0645e65cec6cc7334",
+    "turn": 4,
+    "month": 10,
+    "actors": 466,
+    "excluded": 641,
+    "linked": 105
+  },
+  {
+    "scenario": "207-09",
+    "full": true,
+    "sha256": "a62b963d3085b25d0836b96747b1e36e83bc1b5be09bd0b0645e65cec6cc7334",
+    "turn": 4,
+    "month": 10,
+    "actors": 621,
+    "excluded": 641,
+    "linked": 105
+  },
+  {
+    "scenario": "208-10",
+    "full": false,
+    "sha256": "bc40941af0886a50cd0ac90e5064eb68bc4bf35bc5fa489b365c6cf6dd139b06",
+    "turn": 4,
+    "month": 11,
+    "actors": 466,
+    "excluded": 641,
+    "linked": 104
+  },
+  {
+    "scenario": "208-10",
+    "full": true,
+    "sha256": "bc40941af0886a50cd0ac90e5064eb68bc4bf35bc5fa489b365c6cf6dd139b06",
+    "turn": 4,
+    "month": 11,
+    "actors": 621,
+    "excluded": 641,
+    "linked": 104
+  },
+  {
+    "scenario": "209-06",
+    "full": false,
+    "sha256": "cb488e1a8da5f5f29718d100d155aee3b7460f4e75650e1576393952d35e6911",
+    "turn": 4,
+    "month": 7,
+    "actors": 460,
+    "excluded": 647,
+    "linked": 102
+  },
+  {
+    "scenario": "209-06",
+    "full": true,
+    "sha256": "cb488e1a8da5f5f29718d100d155aee3b7460f4e75650e1576393952d35e6911",
+    "turn": 4,
+    "month": 7,
+    "actors": 614,
+    "excluded": 647,
+    "linked": 102
+  },
+  {
+    "scenario": "210-11",
+    "full": false,
+    "sha256": "c47609cfa8e84c6cc3e4125039c1e52cbe2f23771e25ba06b27adb8b39ac4259",
+    "turn": 4,
+    "month": 12,
+    "actors": 466,
+    "excluded": 641,
+    "linked": 104
+  },
+  {
+    "scenario": "210-11",
+    "full": true,
+    "sha256": "c47609cfa8e84c6cc3e4125039c1e52cbe2f23771e25ba06b27adb8b39ac4259",
+    "turn": 4,
+    "month": 12,
+    "actors": 620,
+    "excluded": 641,
+    "linked": 104
+  },
+  {
+    "scenario": "211-07-tongguan",
+    "full": false,
+    "sha256": "6d3997783eec4e6c5a26c33d903f105019361167bd25054810db40c639f0548c",
+    "turn": 4,
+    "month": 8,
+    "actors": 457,
+    "excluded": 650,
+    "linked": 103
+  },
+  {
+    "scenario": "211-07-tongguan",
+    "full": true,
+    "sha256": "6d3997783eec4e6c5a26c33d903f105019361167bd25054810db40c639f0548c",
+    "turn": 4,
+    "month": 8,
+    "actors": 612,
+    "excluded": 650,
+    "linked": 103
+  },
+  {
+    "scenario": "212-06",
+    "full": false,
+    "sha256": "628d9fd871d1025a46ba62ff9c2f2d60a3fc0c72b9cd237adacef9f691d5d02b",
+    "turn": 4,
+    "month": 7,
+    "actors": 452,
+    "excluded": 655,
+    "linked": 96
+  },
+  {
+    "scenario": "212-06",
+    "full": true,
+    "sha256": "628d9fd871d1025a46ba62ff9c2f2d60a3fc0c72b9cd237adacef9f691d5d02b",
+    "turn": 4,
+    "month": 7,
+    "actors": 606,
+    "excluded": 655,
+    "linked": 96
+  },
+  {
+    "scenario": "212-12",
+    "full": false,
+    "sha256": "a0ced32b702538de07031e8c6e3021138770a5e9863959777b83e7c3d17b876c",
+    "turn": 4,
+    "month": 1,
+    "actors": 445,
+    "excluded": 662,
+    "linked": 95
+  },
+  {
+    "scenario": "212-12",
+    "full": true,
+    "sha256": "a0ced32b702538de07031e8c6e3021138770a5e9863959777b83e7c3d17b876c",
+    "turn": 4,
+    "month": 1,
+    "actors": 600,
+    "excluded": 662,
+    "linked": 95
+  },
+  {
+    "scenario": "215-08",
+    "full": false,
+    "sha256": "7319a16cd92a1e7a41cad356faf9e2c8014c29b9fb5e4da17df4d27eab954b84",
+    "turn": 4,
+    "month": 9,
+    "actors": 441,
+    "excluded": 666,
+    "linked": 108
+  },
+  {
+    "scenario": "215-08",
+    "full": true,
+    "sha256": "7319a16cd92a1e7a41cad356faf9e2c8014c29b9fb5e4da17df4d27eab954b84",
+    "turn": 4,
+    "month": 9,
+    "actors": 596,
+    "excluded": 666,
+    "linked": 108
+  },
+  {
+    "scenario": "217-07",
+    "full": false,
+    "sha256": "746932bdb11263a473c9f79c24f2f7335df568131c490bdf0093a52749715f46",
+    "turn": 4,
+    "month": 8,
+    "actors": 449,
+    "excluded": 658,
+    "linked": 115
+  },
+  {
+    "scenario": "217-07",
+    "full": true,
+    "sha256": "746932bdb11263a473c9f79c24f2f7335df568131c490bdf0093a52749715f46",
+    "turn": 4,
+    "month": 8,
+    "actors": 604,
+    "excluded": 658,
+    "linked": 115
+  },
+  {
+    "scenario": "219-07",
+    "full": false,
+    "sha256": "cd46745b774dd791144a68bce60f04a58eb9b701b7694142637d279524bea87b",
+    "turn": 4,
+    "month": 8,
+    "actors": 458,
+    "excluded": 649,
+    "linked": 124
+  },
+  {
+    "scenario": "219-07",
+    "full": true,
+    "sha256": "cd46745b774dd791144a68bce60f04a58eb9b701b7694142637d279524bea87b",
+    "turn": 4,
+    "month": 8,
+    "actors": 613,
+    "excluded": 649,
+    "linked": 124
+  },
+  {
+    "scenario": "221-07",
+    "full": false,
+    "sha256": "b42f6b5280ecbe202f01be37cbe7738420bf33e60fad49244e75aa921bf50d69",
+    "turn": 4,
+    "month": 8,
+    "actors": 434,
+    "excluded": 673,
+    "linked": 108
+  },
+  {
+    "scenario": "221-07",
+    "full": true,
+    "sha256": "b42f6b5280ecbe202f01be37cbe7738420bf33e60fad49244e75aa921bf50d69",
+    "turn": 4,
+    "month": 8,
+    "actors": 589,
+    "excluded": 673,
+    "linked": 108
+  },
+  {
+    "scenario": "225-07",
+    "full": false,
+    "sha256": "a915dd3795be4262cab9ed7366b9c28bd385dbbc343c0ed9c1fce477b8fce6cd",
+    "turn": 4,
+    "month": 8,
+    "actors": 419,
+    "excluded": 688,
+    "linked": 116
+  },
+  {
+    "scenario": "225-07",
+    "full": true,
+    "sha256": "a915dd3795be4262cab9ed7366b9c28bd385dbbc343c0ed9c1fce477b8fce6cd",
+    "turn": 4,
+    "month": 8,
+    "actors": 574,
+    "excluded": 688,
+    "linked": 116
+  },
+  {
+    "scenario": "227-02",
+    "full": false,
+    "sha256": "2650e5e2ff94993e10d9aa41cc271ab0cca187e1a32069404407ed2a5204f84f",
+    "turn": 4,
+    "month": 3,
+    "actors": 394,
+    "excluded": 713,
+    "linked": 113
+  },
+  {
+    "scenario": "227-02",
+    "full": true,
+    "sha256": "2650e5e2ff94993e10d9aa41cc271ab0cca187e1a32069404407ed2a5204f84f",
+    "turn": 4,
+    "month": 3,
+    "actors": 549,
+    "excluded": 713,
+    "linked": 113
+  },
+  {
+    "scenario": "234-02",
+    "full": false,
+    "sha256": "79730ee541fc06847cc9938766875ab2d069dc9a83bf900bd701c486baef7a3e",
+    "turn": 4,
+    "month": 3,
+    "actors": 344,
+    "excluded": 763,
+    "linked": 107
+  },
+  {
+    "scenario": "234-02",
+    "full": true,
+    "sha256": "79730ee541fc06847cc9938766875ab2d069dc9a83bf900bd701c486baef7a3e",
+    "turn": 4,
+    "month": 3,
+    "actors": 498,
+    "excluded": 763,
+    "linked": 107
+  },
+  {
+    "scenario": "235-01",
+    "full": false,
+    "sha256": "b5a5556f754b42b726a6bb232250b61f3c0e52298df9249797e456666ef1ffef",
+    "turn": 4,
+    "month": 2,
+    "actors": 345,
+    "excluded": 762,
+    "linked": 110
+  },
+  {
+    "scenario": "235-01",
+    "full": true,
+    "sha256": "b5a5556f754b42b726a6bb232250b61f3c0e52298df9249797e456666ef1ffef",
+    "turn": 4,
+    "month": 2,
+    "actors": 499,
+    "excluded": 762,
+    "linked": 110
+  },
+  {
+    "scenario": "238-01",
+    "full": false,
+    "sha256": "ad7757db675493d1eae56595f53933cb82bf44cea0c17dfa8e1c956cca084f78",
+    "turn": 4,
+    "month": 2,
+    "actors": 335,
+    "excluded": 772,
+    "linked": 108
+  },
+  {
+    "scenario": "238-01",
+    "full": true,
+    "sha256": "ad7757db675493d1eae56595f53933cb82bf44cea0c17dfa8e1c956cca084f78",
+    "turn": 4,
+    "month": 2,
+    "actors": 489,
+    "excluded": 772,
+    "linked": 108
+  },
+  {
+    "scenario": "249-01",
+    "full": false,
+    "sha256": "7f5b1e04c4c1f452a21ea566eb5f80e80bfe171e30ac4eb3ff863a1ddcedac10",
+    "turn": 4,
+    "month": 2,
+    "actors": 307,
+    "excluded": 800,
+    "linked": 93
+  },
+  {
+    "scenario": "249-01",
+    "full": true,
+    "sha256": "7f5b1e04c4c1f452a21ea566eb5f80e80bfe171e30ac4eb3ff863a1ddcedac10",
+    "turn": 4,
+    "month": 2,
+    "actors": 461,
+    "excluded": 800,
+    "linked": 93
+  },
+  {
+    "scenario": "263-05",
+    "full": false,
+    "sha256": "aad2e71843f78ac5eb788df2d80d94cdaf75699d8235ca204649ecd6ec20e484",
+    "turn": 4,
+    "month": 6,
+    "actors": 204,
+    "excluded": 903,
+    "linked": 52
+  },
+  {
+    "scenario": "263-05",
+    "full": true,
+    "sha256": "aad2e71843f78ac5eb788df2d80d94cdaf75699d8235ca204649ecd6ec20e484",
+    "turn": 4,
+    "month": 6,
+    "actors": 358,
+    "excluded": 903,
+    "linked": 52
+  },
+  {
+    "scenario": "279-11",
+    "full": false,
+    "sha256": "8de4ac1cedf8e8b3ba4250acaf5869c190cb11d40c47f5d79f0b91e85c41328e",
+    "turn": 4,
+    "month": 12,
+    "actors": 67,
+    "excluded": 1040,
+    "linked": 8
+  },
+  {
+    "scenario": "279-11",
+    "full": true,
+    "sha256": "8de4ac1cedf8e8b3ba4250acaf5869c190cb11d40c47f5d79f0b91e85c41328e",
+    "turn": 4,
+    "month": 12,
+    "actors": 221,
+    "excluded": 1040,
+    "linked": 8
+  }
+]
