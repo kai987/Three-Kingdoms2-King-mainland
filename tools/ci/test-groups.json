@@ -1411,6 +1411,14 @@
         "save"
       ]
     },
+    "tests/test_remake_freight_costs.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map"
+      ]
+    },
     "tests/test_remake_food.py": {
       "tier": "related",
       "groups": [
