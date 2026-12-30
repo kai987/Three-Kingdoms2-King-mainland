@@ -1,6 +1,7 @@
 'use strict';
 const $=selector=>document.querySelector(selector);
 const paper=$('#paper'),terrain=$('#terrain'),map=$('#map'),slider=$('#strength'),date=$('#date');
+const current=Number(slider.defaultValue);
 const params=new URLSearchParams(location.hash.slice(1));
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 function number(key,defaultValue){
@@ -11,7 +12,7 @@ const cameras={luoyang:[1052,487,19],hanzhong:[909,495,20],yongchang:[779,860,20
                liaodong:[1325,286,13],donglai:[1259,383,17]};
 const camera={x:number('x',1052),y:number('y',487),z:number('z',19)};
 let scope=params.get('scope')==='full'?'full':'core',layer=params.get('layer')==='district'?'district':'realm';
-let strength=clamp(Math.round(number('v',65)),0,100),trace=params.get('raw')==='1',comparing=false;
+let strength=clamp(Math.round(number('v',current)),0,100),trace=params.get('raw')==='1',comparing=false;
 let drawing,expand,frame=0,loaded=0,notice,geometry;
 const svg=(name,attrs,parent)=>{
  const el=document.createElementNS('http://www.w3.org/2000/svg',name);
@@ -29,7 +30,7 @@ function sync(){
  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.value===scope||b.value===layer);
  $('#trace').setAttribute('aria-pressed',trace);
  $('main').classList.toggle('district',layer==='district');
- const v=comparing?100:strength;
+ const v=comparing?current:strength;
  $('#value').textContent=v+'%';
  slider.value=v;
  slider.style.setProperty('--fill',v+'%');
@@ -86,7 +87,7 @@ function paint(){
  const {x,y,width,height,scale}=g;
  const box=[x,y,width,height].join(' ');
  const moved=box!==geometry;
- const value=comparing?100:strength;
+ const value=comparing?current:strength;
  const visible=([a,b,c,d])=>c>=x-2&&a<=x+width+2&&d>=y-2&&b<=y+height+2;
  if(moved){
   terrain.setAttribute('viewBox',box);
@@ -284,7 +285,7 @@ function choose(value){
 slider.oninput=()=>choose(slider.value);
 slider.onchange=remember;
 for(const b of document.querySelectorAll('.ticks button'))b.onclick=()=>{choose(b.value);remember();};
-$('#restore').onclick=()=>{choose(100);remember();};
+$('#restore').onclick=()=>{choose(current);remember();};
 const compare=$('#compare');
 function hold(on){
  if(comparing===on)return;

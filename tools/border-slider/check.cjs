@@ -3,6 +3,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 require('./curves.js');
 const dir=path.resolve('build/border-slider/site');
 const index=require(dir+'/arcs.json');
+const current=require('../../gis/map-contract.json').survey.smoothingPercent;
+const game=require(dir+'/../arcs.json');
+assert.deepEqual(Object.keys(index),Object.keys(game));
 const bytes=fs.readFileSync(dir+'/samples.bin');
 const samples=new Float64Array(bytes.buffer,bytes.byteOffset,bytes.length/8);
 const expand=BorderCurves.engine(index,samples);
@@ -14,12 +17,13 @@ for(let level=0;level<=100;level++){
   require(path.resolve('build/han-autonomy/curves-'+level+'.js'));
   counts.previous[level]=0;
  }
- for(const [key,[line,official,offset,count]] of Object.entries(index)){
+ for(const [key,[line,maximum,offset,count]] of Object.entries(index)){
   const ctrl=BorderCurves.fit(samples,offset,count,level/100).map(n=>64*n);
+  if(level===current)assert.deepEqual(ctrl.map(n=>n===0?0:n),game[key][1],key); // JSON stores -0 as 0.
   assert.deepEqual(ctrl.slice(0,2),line.slice(0,2).map(n=>2*n));
   assert.deepEqual(ctrl.slice(-2),line.slice(-2).map(n=>2*n));
   if(check||level===100){
-   const selected=level===100?official:GameBorderCurves[key];
+   const selected=level===100?maximum:GameBorderCurves[key];
    if(selected){
     assert.equal(ctrl.length,selected.length);
     for(let i=0;i<ctrl.length;i++)if(ctrl[i]!==selected[i]){

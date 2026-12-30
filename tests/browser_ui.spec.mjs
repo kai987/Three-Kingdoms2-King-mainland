@@ -6238,7 +6238,8 @@ test('World campaign toggles districts, includes foreign routes and restores the
  await expectSurveyRoad(page,'20810','merv','sogd');
  for(const id of ['arsacid','kangju','dayuan','khwarazm','sogd']){
   const seat=id==='arsacid'?'merv':id;
-  await expect(page.locator('.city-hit[data-city="'+seat+'"] .fort-walls')).toHaveAttribute('href','#town-'+id+'-normal');
+  const tier=seat==='merv'?'large':'normal';
+  await expect(page.locator('.city-hit[data-city="'+seat+'"] .fort-walls')).toHaveAttribute('href','#town-'+id+'-'+tier);
  }
  await expect(page.locator('input[value=realm_sasan]')).toHaveCount(0);
  for(const [a,b] of [['mathura','ujjain'],['ujjain','paithan'],['paithan','vijayapuri'],['vijayapuri','madurai']])

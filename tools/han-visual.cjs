@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('./browser-tests/node_modules/playwright');
+const current=require('../gis/map-contract.json').survey.smoothingPercent;
 const base=new URL(process.argv[2]||'http://127.0.0.1:18835/');
 assert.equal(base.hostname,'127.0.0.1');
 const dir='docs/verification/han-autonomy/',build='build/han-autonomy/';
@@ -12,7 +13,7 @@ async function run(browser,level,full=true){
  page.on('response',r=>{if(r.status()>=400){errors.push(r.status()+' '+r.url());console.log(errors.at(-1))}});
  page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,180))});
  let row;
- if(level!==100)await page.route('**/map-border-curves.js*',route=>route.fulfill({path:build+'curves-'+level+'.js',contentType:'text/javascript'}));
+ if(level!==current)await page.route('**/map-border-curves.js*',route=>route.fulfill({path:build+'curves-'+level+'.js',contentType:'text/javascript'}));
  try{
   await page.addInitScript(()=>localStorage.setItem('three-kingdoms-language','zh-Hant'));
   await page.goto(base.href+'#prefectures');
@@ -37,7 +38,7 @@ async function run(browser,level,full=true){
    }
    assert.deepEqual(errors,[]);
    console.log(JSON.stringify(row));
-   if(level!==100)return row;
+   if(level!==current)return row;
    await el('#map-districts').click();
    await page.reload();
    await el('#game-loading-start:enabled').click({timeout:90000});
@@ -90,7 +91,7 @@ async function run(browser,level,full=true){
    for(const row of rows)for(const key of ['realm','district'])assert.deepEqual(row[key],rows[0][key]);
    fs.writeFileSync(dir+'geometry.json',JSON.stringify(rows,null,2)+'\n');
   }
-  if(process.argv.includes('--smoke'))await run(browser,100);
-  await run(browser,100,false);
+  if(process.argv.includes('--smoke'))await run(browser,current);
+  await run(browser,current,false);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

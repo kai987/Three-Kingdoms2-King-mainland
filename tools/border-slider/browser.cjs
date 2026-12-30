@@ -5,6 +5,7 @@ const base=process.argv[2]||'http://127.0.0.1:18837/';
 assert.equal(new URL(base).hostname,'127.0.0.1');
 const out='build/border-slider';
 const results=[];
+const level=require('../../gis/map-contract.json').survey.smoothingPercent;
 (async()=>{
  const browser=await chromium.launch({channel:'chromium',headless:true});
  try{
@@ -28,7 +29,7 @@ const results=[];
   const settle=async()=>{await page.waitForFunction(()=>[...document.querySelectorAll('#map-detail image')].every(e=>e.dataset.ready));await page.waitForTimeout(120)};
   const picture=async name=>{await settle();await page.screenshot({path:out+'/'+name+'.jpg',quality:91});};
   await page.goto(base);
-  await wait(65);await settle();
+  await wait(level);await settle();
   assert.equal(await page.evaluate(()=>document.body.scrollWidth),width);
   const overlap=await page.evaluate(()=>[...document.querySelectorAll('.ticks button')].some((b,i,all)=>i&&b.getBoundingClientRect().left<all[i-1].getBoundingClientRect().right));
   assert.equal(overlap,false,'preset overlap '+width);
@@ -37,10 +38,13 @@ const results=[];
   const before=await read();
   assert.ok(before.n>2&&before.tiles);
   const set=async v=>{await el('.ticks button[value="'+v+'"]').click();await wait(v);return read();};
-  const raw=await set(0),current=await set(100);
+  const raw=await set(0),maximum=await set(100),current=await set(level);
+  assert.deepEqual(current,before);
+  assert.match(await el('.ticks button.chosen').textContent(),/现行/);
   for(const k of ['front','city','fill']){
    assert.notEqual(raw[k],current[k]);
-   assert.notEqual(before[k],current[k]);
+   assert.notEqual(maximum[k],current[k]);
+   assert.notEqual(maximum[k],raw[k]);
   }
   assert.equal(raw.river,current.river);
   assert.equal(raw.view,current.view);
@@ -74,7 +78,7 @@ const results=[];
   await set(50);
   const button=await el('#compare').boundingBox();
   await page.mouse.move(button.x+20,button.y+16);
-  await page.mouse.down();await wait(100);await page.mouse.up();await wait(50);
+  await page.mouse.down();await wait(level);assert.deepEqual(await read(),before);await page.mouse.up();await wait(50);
   assert.equal((await read()).view,raw.view);
   await el('#trace').click();
   await page.waitForFunction(()=>document.querySelector('#ghost').getAttribute('d').length>10);
@@ -111,16 +115,16 @@ const results=[];
   assert.equal(await el('#layer [aria-pressed=true]').textContent(),'城池');
   assert.equal(await el('#extent [aria-pressed=true]').textContent(),'全域');
   assert.deepEqual(await read(),previous);
+  await el('#restore').click();await wait(level);
   if(width===1440){
    await el('#trace').click();
    for(const region of ['liaodong','donglai','all']){
     await el('#place').selectOption(region);await page.waitForTimeout(420);
     await picture(region);
    }
-   await el('#restore').click();await wait(100);
   }
   assert.deepEqual(errors,[]);
-  const report={width,before,raw,current,previous,saved,errors};
+  const report={width,before,raw,maximum,current,previous,saved,errors};
   results.push(report);console.log(width,'passed');
   await page.close();
  }
