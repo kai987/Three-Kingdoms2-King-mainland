@@ -48,6 +48,7 @@
    atlas.arcs[k-1]=points;
    // Never reuse a prior spline, even if its two endpoints are unchanged.
    if(root.GameBorderCurves)delete root.GameBorderCurves[k];
+   if(root.GameBorderCurves&&edition.curves?.[key])root.GameBorderCurves[k]=edition.curves[key];
   }
   for(const [index,[rings,area,runs]] of Object.entries(shapes)){
    atlas.shapes[index]=[rings.map(r=>r.map(n=>Math.sign(n)*id(Math.abs(n)))),area,runs];

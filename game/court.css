@@ -877,7 +877,7 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
  #inspector .court-chapter[aria-pressed=true]{outline:2px solid #f8dd8d;outline-offset:-3px}
  #inspector.setup-menu .court-chapter b{font-weight:500;margin-bottom:.2em}
  #inspector.setup-menu>.setup-fields{justify-content:space-evenly;gap:0}
- #inspector.setup-menu>.setup-fields label+label{border-left:1px solid #b8965b;padding-left:3.2vw}
+ #inspector.setup-menu>.setup-fields label+label{padding-left:3.2vw}
  #inspector.setup-menu>.setup-fields select{font-size:clamp(18px,1.5vw,30px)}
  #inspector.setup-menu>.setup-fields .world-option input{accent-color:#eac375;width:1.32em;height:1.32em}
  #inspector.setup-menu>.actions:not(:has(:where(#cancel-setup))) #begin{flex:1.95;letter-spacing:.1em}

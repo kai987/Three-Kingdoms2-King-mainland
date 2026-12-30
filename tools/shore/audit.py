@@ -1,5 +1,4 @@
 """Verify the published overlay independently from the derivation."""
-import csv
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -9,6 +8,7 @@ from zipfile import ZipFile
 import numpy as np
 from shapely import LineString, Point
 from shapely.ops import substring
+from contacts import matches, registered, REPORT
 from ink import river_strokes
 from terrain import read, OUT
 
@@ -28,11 +28,11 @@ def bundle(target):
         records.append(f'{digest}  {name}')
     assert html.index('map-shores.js')<html.index('map-survey-view.js')<html.index('map-gis.js')
     with ZipFile(output/'runtime/python.zip') as archive:
-        for name in ('mahan','session','world_campaign','cattle_routes'):
+        for name in ('mahan','session','world_campaign','cattle_routes','market_borders'):
             src = 'source/remake/'+name+'.py'
             assert archive.read(src)==Path(src).read_bytes()
             records.append(f'{sha256(archive.read(src)).hexdigest()}  {src}')
-    (OUT/'bundle.sha256').write_text('\n'.join(records)+'\n')
+    (REPORT/'bundle.sha256').write_text('\n'.join(records)+'\n')
     print('bundle',len(manifest['files']),'assets,',len(records),'paired')
 
 
@@ -40,15 +40,13 @@ def audit():
     atlas, data, edition = map(read,('survey','gis-data','shores'))
     service = edition.pop('service')
     assert edition.pop('riverStrokes')==river_strokes(edition)
-    assert edition==json.loads((OUT/'interfaces.json').read_text())
+    assert edition==registered()
     assert service==json.loads((OUT/'passage.json').read_text())
     assert edition['base']==len(atlas['arcs'])
     shapes = edition['shapes']
     arcs = {int(i):LineString(np.array(nums).reshape(-1,2)/32) for i,nums in edition['arcs'].items()}
     summary = ['arc\tchannel\tmax_offset']
-    for row in csv.DictReader((OUT/'rivers.tsv').read_text().splitlines(),delimiter='\t'):
-        if row['result']!='matched':
-            continue
+    for row in matches():
         key = row['channel']
         points = data['paths'][key][1]
         cut = atlas['mouths'].get(key)
@@ -60,7 +58,7 @@ def audit():
         drift = max(edge.distance(Point(pt)) for pt in reach.coords)
         assert drift<=1/32, (key,drift)
         summary.append(f"{row['arc']}\t{key}\t{drift:.6f}")
-    (OUT/'offsets.tsv').write_text('\n'.join(summary)+'\n')
+    (REPORT/'bank-offsets.tsv').write_text('\n'.join(summary)+'\n')
     pockets = [set(map(int,v.split(','))) for v in Path('docs/verification/map-559/pockets.tsv').read_text().splitlines()[1:]]
     assert len(pockets)==11
     for date,sites in atlas['dates'].items():

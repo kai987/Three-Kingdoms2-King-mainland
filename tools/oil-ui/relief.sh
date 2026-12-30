@@ -22,5 +22,5 @@ assert water.max() == 1
 (cells.min(axis=(1,3)) + cells.max(axis=(1,3))).tofile("build/oil-ui/water.bin")
 PY
 node tools/oil-ui/lambert.cjs
-c++ -std=c++17 -O3 tools/oil-ui/relief.cpp $(pkg-config --cflags --libs libpng libwebp) -o build/oil-ui/relief
+c++ -std=c++17 -O3 tools/oil-ui/relief.cpp $(pkg-config --cflags --libs libwebp) -o build/oil-ui/relief
 build/oil-ui/relief

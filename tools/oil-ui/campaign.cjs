@@ -101,6 +101,22 @@ fs.mkdirSync(out,{recursive:true});
   await find('#strategy-open').click();
   await find('#strategy [data-tab=front]').waitFor();
   await shot('council');
+  await find('#strategy [data-group=trade]').click();
+  await find('#strategy [data-tab=exchange]').click();
+  const market=find('#strategy .commerce-quote');
+
+  report.quotes={};
+  for(const [good,direction] of [['tools','buy'],['tools','sell'],['grain','buy']]){
+   await market.locator('select[name=good]').selectOption(good);
+   await market.locator('select[name=direction]').selectOption(direction);
+   const result=page.waitForResponse(r=>r.url().includes('/api/industry?')&&r.url().includes('direction='+direction));
+   await market.locator('[data-inquire]').click();
+   const {offers}=await (await result).json();
+   report.quotes[good+'-'+direction]=offers.length;
+   await market.locator('[data-inquire]:enabled').waitFor();
+   assert.equal(await market.locator('select[name=bid] option').count(),offers.length);
+   if(good==='grain')await shot('cargo');
+  }
   assert.equal(await page.evaluate(()=>view.revision),rev);
   assert.deepEqual(report.commands,['new']);
   assert.deepEqual(report.errors,[]);

@@ -1154,7 +1154,10 @@ function selectFaction(){
   <details class="seed-settings"><summary>随机种子</summary><label class="seed-label" for="seed">随机种子<input id="seed" type="number" min="1" max="4294967295" step="1" value="2026" aria-describedby="seed-help"></label><p id="seed-help" class="small">控制招募、战斗等随机判定；相同种子与操作可重现战局。</p></details></details></div>`;
   $('#inspector').classList.add('setup-menu');
   const observerEntry=view.catalog.observer_mode?`<button id="begin-observation" aria-describedby="observation-help">${battleText('開始觀戰','観戦を開始')}</button>`:'';
-  $('#court-era').innerHTML=`<strong data-seal="${fictional(base)?'假想':'史傳'}">${battleText('選擇劇本','シナリオ選択')}</strong><span>${escapeHtml(base.title)}</span><button id="court-back">${battleText('返回','戻る')}</button>`;
+  // Reuse the selected painting already loaded by the gallery.
+  const scene=plates.find(p=>!p.key)??plates[0];
+  const frieze=scene?`<img class="era-painting" alt="" decoding="async" src="${escapeHtml(scene.url)}">`:'';
+  $('#court-era').innerHTML=`${frieze}<strong data-seal="${fictional(base)?'假想':'史傳'}">${battleText('選擇劇本','シナリオ選択')}</strong><span>${escapeHtml(base.title)}</span><button id="court-back">${battleText('返回','戻る')}</button>`;
   $('#court-back').onclick=()=>{cancelChapter();clearPreviewError();globalThis.GameLoadingCover?.returnToTitle?.();};
   const markup=`${content}<div class="actions">${view.game?`<button class="primary" id="cancel-setup">${view.game.phase==='finished'?'返回战役结果':'继续当前战役'}</button>`:''}<button class="${view.game?'':'primary'}" id="begin">${view.game?'开始新战役':'开始战役'}</button>${observerEntry}</div>`;
   if(retained){

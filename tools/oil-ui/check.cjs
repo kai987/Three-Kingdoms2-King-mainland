@@ -6,7 +6,7 @@ const fs=require('node:fs'),path=require('node:path');
 const build=process.argv[2]||'build/oil-ui/web';
 const html=fs.readFileSync(path.join(build,'index.html'),'utf8');
 assert.match(html,/data-oil-set="[a-f0-9]{64}"/);
-const dims=new Map([['relief',[2184,2100]],['lambert',[1352,1024]]]);
+const dims=new Map([['relief',[4368,4200]],['lambert',[1352,1024]]]);
 const sheet=fs.readFileSync('tools/oil-ui/sprites.sh','utf8').split("<<'RECTS'\n")[1].split('\nRECTS')[0];
 for(const row of sheet.split('\n')){
  const [,key,x,y,r,b]=row.split(' ');

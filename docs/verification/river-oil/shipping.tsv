@@ -1,0 +1,14 @@
+view	samples	on_water	ocean_connected	max_offset_units
+GIS	2582	2582	2582	0.0
+spring-world	2582	2582	2582	0.0
+spring-expanded	2582	2582	2582	0.0
+spring-detail	2582	2576	2582	0.062
+summer-world	2582	2582	2582	0.0
+summer-expanded	2582	2582	2582	0.0
+summer-detail	2582	2578	2582	0.062
+autumn-world	2582	2582	2582	0.0
+autumn-expanded	2582	2582	2582	0.0
+autumn-detail	2582	2574	2582	0.062
+winter-world	2582	2582	2582	0.0
+winter-expanded	2582	2582	2582	0.0
+winter-detail	2582	2576	2582	0.062

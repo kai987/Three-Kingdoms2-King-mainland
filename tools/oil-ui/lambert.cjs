@@ -26,9 +26,9 @@ for(let j=1;j<511;j++)for(let i=1;i<675;i++){
  if(protectedCell)continue;
  for(let y=j*2;y<j*2+2;y++)for(let x=i*2;x<i*2+2;x++){
   const [a,b]=extent.fromBase([x+.5,y+.5]);
-  const col=Math.floor(a+312),row=Math.floor(b+300);
-  if(col<0||col>=2184||row<0||row>=2100)continue;
-  dest.writeUInt32LE(2*(1+row*2184+col)+grid[p],(y*1352+x)*4);
+  const col=Math.floor((a+312)*2),row=Math.floor((b+300)*2);
+  if(col<0||col>=4368||row<0||row>=4200)continue;
+  dest.writeUInt32LE(2*(1+row*4368+col)+grid[p],(y*1352+x)*4);
  }
 }
 fs.writeFileSync('build/oil-ui/lambert.bin',dest);

@@ -94,7 +94,11 @@ for(const [id,runs] of Object.entries(GameShores.riverStrokes)){
  }
  spans.set(+id,{land,water});
 }
-assert.equal(spans.size,159);
+// The Fei reach at 409 is now inland. The western sections of former
+// 735 and 952 remain on the water and are shared by Shouchun and Lujiang.
+assert.equal(spans.size,contract.riverInterfaces);
+assert(!spans.has(409));
+assert.equal(Object.values(GameShores.riverStrokes).filter(rows=>rows.some(r=>r[2].includes("980,412:945,381"))).length,2);
 assert(!spans.has(72)); // non-navigable Yalu
 assert.equal(spans.get(400).land.length,0);
 assert.equal(spans.get(453).land.length,0);
@@ -194,6 +198,17 @@ for(const folder of ['campaigns','supplements']){
   }
   const {paths,areas,grid,zones}=mesh;
   assert.equal(ids.length,Object.keys(atlas.dates[epoch]).length);
+  const district=id=>atlas.shapes[atlas.dates[epoch][id]];
+  assert(district('hefei')[1]<district('jiujiang')[1],epoch);
+  for(const [a,b] of [['hefei','jiujiang'],['donglai','beihai']]){
+   const shared=district(a)[0].flat().filter(n=>district(b)[0].flat().includes(-n));
+   assert(shared.length,epoch+' '+a+' / '+b);
+   if(a==='donglai'){
+    const valley=shared.flatMap(n=>atlas.arcs[Math.abs(n)-1]);
+    assert(valley.some((x,i)=>i%2===0&&Math.abs(x/832+72-119.59)<.01&&
+      Math.abs(50-valley[i+1]/960-36.86)<.01),epoch);
+   }
+  }
   const raw=GameSurveyView.districts(atlas,epoch,ids,null);
   assert.deepEqual(raw.zones,zones);
   assert.deepEqual(raw.grid,grid);

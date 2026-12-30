@@ -308,9 +308,12 @@ html[data-interface=oil]{
  & .oil-icon *,& #mineral-marks .oil-icon .mine-symbol{pointer-events:none}
  & #world-map .court-icon{opacity:0}
  & #world-map #rim-camp>g{display:none}
- & #oil-relief{opacity:.78}
- & #world-map[data-range=atlas] #oil-relief{opacity:.5}
+ & #world-map,& #world-map image,& #world-map .fort-art,& #world-map .oil-icon{image-rendering:auto}
+ & #world-map #oil-relief{opacity:.56}
+ & #world-map[data-range=atlas] #oil-relief{opacity:.92}
  & #world-map:is([data-map-month="12"],[data-map-month="1"],[data-map-month="2"]) #oil-relief{opacity:.52}
+ & #world-map[data-range=local] #oil-relief{opacity:.30}
+ & #world-map:is([data-map-month="12"],[data-map-month="1"],[data-map-month="2"])[data-range=local] #oil-relief{opacity:.22}
  & #world-map :is([id^="town-"],[id^="port-"]) image{filter:sepia(.18) saturate(.89) contrast(1.08)}
  & .oil-caravan{display:inline-block;vertical-align:middle;width:2.5em;height:1.4em;margin-inline-end:.4em;
   background:url("assets/oil/caravan.webp") center/contain no-repeat}
@@ -387,4 +390,81 @@ html[data-interface=oil]{
  html[data-interface] body #dialog[open]:has(>#strategy) .council-date{letter-spacing:0;font-size:13px}
  body #dialog[open]:has(>#strategy)>.dialog-heading #dialog-title{padding-left:9px}
  #strategy .council-content .food-flow td{font-variant-numeric:tabular-nums}
+}
+
+/* Oil edition. Keep the painted map continuous and let the native seasonal
+   detail come through on close approaches. Orders and hit paths are unchanged. */
+.era-painting{display:none}
+html[data-interface=oil]{
+ --lacquer:linear-gradient(110deg,#111f1cf5,#1f2320d9 58%,#261b14df),#1e201a url("assets/loading/history/record-183.webp") 46% 27%/cover;
+ --bronze:linear-gradient(98deg,#271b11ca,#583b24a3 55%,#221810bc),#473322 var(--materials) center 93%/100% 307%;
+ --jade-panel:linear-gradient(160deg,#1c221ffa,#211d18ee 63%,#211710c9),#201c16 url("assets/loading/history/record-183.webp") 62% center/cover;
+ --brass:#b59562;--ivory:#f5e7cc;
+ & body #stage #world-map:not([data-districts]) #realm-areas .realm-tints{opacity:.39;filter:saturate(.64)}
+ & #world-map[data-districts]{
+  & #district-layer [data-district]{fill-opacity:.47;stroke:#352b1f}
+  & #district-layer .inspected{fill:#e4ae51;fill-opacity:.81}
+  & #district-layer .district-outline{stroke:#ffedb8;stroke-width:2.5}
+  & .district-seat{fill:#462316;stroke:#fbdda6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+  & .city-hit:is(:hover,:focus-visible) .district-seat{fill:#e8b858;stroke:#32160f}
+  &[data-range=local] .district-seat{r:calc(4px * var(--mine-scale,1))}
+  &[data-range=local] .city-hit:is(:hover,:focus-visible) .district-seat{r:calc(7px * var(--mine-scale,1))}
+ }
+ & body #stage #district-bar{background:var(--lacquer);border-color:#967844;box-shadow:none}
+ & body #stage #world-map .city-tablet:not([data-focused]) path{fill:#1b2924;stroke:#c4a16b;stroke-width:1.25}
+ & body #stage #world-map .city-tablet:not([data-focused]) text{fill:#fff1d3}
+ & body #stage .projection-tools,& body #stage #map-dock.map-dock,& body #stage #map-topics{
+  background:var(--lacquer);color:var(--ivory);border:1px solid #987345;box-shadow:0 2px 7px #0b110f63
+ }
+ & body #stage .projection-tools #map-interface[aria-checked=true]{color:#fff2cf;background:#773720;border-color:#cc9859}
+ & body #stage .projection-tools :is(button,select):not([aria-pressed=true],:hover){color:var(--ivory);background-color:#1f251f}
+ & body #stage :is(.projection-tools,#map-dock) :is(button,select):focus-visible{
+  outline:2px solid #ffe5a4;outline-offset:-3px
+ }
+ & body:not([data-map-screen]) #map-menu.topbar{
+  isolation:isolate;background:var(--lacquer);border-image:none;
+  border:1px solid #997749;box-shadow:inset 0 0 0 4px #171b16,inset 0 0 0 5px #b99b625e;
+ }
+ & #court-era>strong,& #court-era>span{color:#ffefca;text-shadow:0 2px 4px #120d08,0 0 12px #120d08}
+ & body:not([data-map-screen]) #inspector.setup-menu{
+  & .court-scroll,& .setup-content,&>.actions,&>.setup-fields{
+   border-image:none;border:1px solid #977343;outline:0;box-shadow:inset 0 0 0 4px #161b17,inset 0 0 0 5px #b68d4d50;
+  }
+  & .court-scroll{background:linear-gradient(115deg,#131f1cea,#22241ff7),#1a1b14 url("assets/loading/history/record-183.webp") 40% center/cover}
+  & .court-volume-heading{background:#18231f;color:#f7dba2}
+  & button.court-chapter{
+   border:1px solid #a6825159;border-image:none;outline:none;box-shadow:none;
+   background:linear-gradient(108deg,#3625136e,#221f1abb),var(--bronze);
+  }
+  & button.court-chapter::after{content:none}
+  & button.court-chapter img{image-rendering:auto;filter:none}
+  & button.court-chapter[aria-pressed=true]{
+   border-color:#e6bd7c;box-shadow:inset -4px 0 #eec182;
+   background:linear-gradient(112deg,#511d1280,#8d3a20bb),var(--bronze);
+  }
+  & button.court-chapter:is(:focus-visible,:hover){outline:2px solid #ffdc94;outline-offset:-2px}
+  & .court-chapter b{color:#eabd80;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+  & .setup-summary-copy .court-resources b{font-variant-numeric:tabular-nums;color:#fbe8bd}
+  & #setup-summary .setup-ruler-portrait::after{
+   border:1px solid #bc955e;border-image:none;
+   box-shadow:inset 0 0 0 4px #14191570,inset 0 0 24px #15110b70
+  }
+  & #setup-summary .setup-ruler-portrait{border:0;background:#171c19}
+  & .setup-content{background:linear-gradient(180deg,#141612 20%,#191f1bef 72%,#271d14ca),#221911 url("assets/loading/history/record-183.webp") 56% center/cover}
+  &>.actions #begin{background:linear-gradient(100deg,#4d170bb8,#a4401a80,#481b0acc),#8b3117 url("assets/loading/history/record-183.webp") 54% 5%/cover}
+  &>.setup-fields label.field select{background-color:#e5c597;color:#28170f}
+ }
+ & body #dialog:not(:has(.scenario-art-full)) .dialog-heading{
+  color:var(--ivory);background:var(--lacquer);border-bottom-color:#b69967
+ }
+}
+@media (min-width:1001px){
+ html[data-interface=oil] body:not([data-map-screen]) #map-menu.topbar{
+  position:relative;
+  & #court-era .era-painting{
+   display:block;position:absolute;top:5px;left:6%;width:88%;height:calc(100% - 10px);pointer-events:none;
+   object-fit:cover;object-position:50% 33%;z-index:-1;image-rendering:auto;
+   mask-image:linear-gradient(90deg,transparent,#000 17%,#0008 29%,#0004 45%,#0009 63%,#000 70%,transparent 92%)
+  }
+ }
 }
