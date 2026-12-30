@@ -199,6 +199,7 @@ class DesperateDuelTests(unittest.TestCase):
                 self.assertFalse(state['extension']['logistics']['convoys'])
                 # Preserve the frozen pre-desperate artifact byte for byte;
                 # project the unrelated empty cargo schema and initial treasury.
+                self.assertEqual(state['extension'].pop('women_debut'), {})
                 state['extension'].pop('treasury')
                 state['extension'].pop('facilities')
                 state['extension'].pop('equipment')

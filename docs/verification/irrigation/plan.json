@@ -1,0 +1,19 @@
+{
+  "base": "82e11e4b62bb50c4edf3ddb65bea38a7c10e8394",
+  "branch": "codex/irrigation-fields-upkeep",
+  "seed": 2026,
+  "scenarios": 30,
+  "maps": ["core", "world"],
+  "columns": ["crop", "flood", "drought", "area"],
+  "works": {
+    "xuxia": [4,5,10,3], "shaopi": [8,10,20,8], "zhuge": [5,0,15,3],
+    "jiuli": [0,20,0,2], "shanhe": [6,5,15,5], "dujiang": [8,25,30,0],
+    "chengguo": [10,0,20,10], "huainan": [12,15,30,15],
+    "chishan": [6,10,15,5], "lianhu": [5,5,15,4]
+  },
+  "secondary_percent": {"shaopi":{"hefei":50},"huainan":{"hefei":50,"runan":50}},
+  "risk_draws": 100,
+  "service_period_turns": 36,
+  "condition_percent": [100,75,50,25,0],
+  "limits": {"unmatched":0,"wrong_benefits":0,"free_area":0,"duplicate_payments":0,"extra_rng_draws":0}
+}

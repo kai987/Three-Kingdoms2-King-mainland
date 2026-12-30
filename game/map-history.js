@@ -181,7 +181,20 @@
   const area=find('#history-region'),list=find('#history-site');
   const epoch=root.GameMapRegistration?.epoch;
   const dated=epoch&&root.GameMapChronology?.seats(epoch);
+  const cursor=Number(document.querySelector('#world-map')?.dataset.diannongDate);
   const records=root.GameHistoricalPlaces.map((r,i)=>{
+   if(r.id==='yanqi'){
+    r={...r,seat:'南河城',locality:t('《後漢書》作南河城，《漢書》作員渠城。城址推定。','『後漢書』では南河城、『漢書』では員渠城。位置は推定。')};
+   }
+   if(cursor&&r.id==='piling'){
+    const name=cursor>=31101?'晉陵郡':cursor>=28101?'毗陵郡':cursor>=23401?'毗陵典農校尉':'毗陵縣';
+    r={...r,name,seat:cursor>=31101?'晉陵':'毗陵',locality:cursor>=23401&&cursor<28101?
+     t('治毗陵縣，領毗陵、武進、雲陽','毘陵県を治所とし、毘陵・武進・雲陽を管轄'):t('今江蘇常州','現在の江蘇省常州')};
+   }
+   if(cursor&&r.id==='xiangcheng'){
+    const name=cursor>=26401?'襄城郡':cursor>=19610?'襄城典農中郎將':'襄城縣';
+    r={...r,name,locality:cursor>=26401?t('治襄城，領襄城、定陵、昆陽、舞陽、父城、郟、繁昌','襄城を治所とし、襄城・定陵・昆陽・舞陽・父城・郟・繁昌を管轄'):t('潁川郡 · 今河南襄城','潁川郡 · 現在の河南省襄城')};
+   }
    const station=r.id==='xiyu'&&epoch&&!root.GameMapRegistration?.gis?.legacyStation&&root.GameSurveyView?.station?.(epoch);
    const entry=station?[station.site[1]+'～',...station.ll]:r.region==='C'&&dated?.[r.id];
    if(entry){

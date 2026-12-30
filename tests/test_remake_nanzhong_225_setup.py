@@ -99,10 +99,10 @@ class Nanzhong225SetupTests(unittest.TestCase):
         self.assertEqual(len(self.catalog.data['initial_free_officers']), 91)
         self.assertEqual(Counter(o.faction_id for o in game.state.officers.values()
                                  if o.faction_id),
-                         dict(wei=127, shu=82, wu=79, nanman=16, shi_xie=7, gongsun=6, goguryeo=3))
+                         dict(wei=127, shu=82, wu=78, nanman=16, shi_xie=7, gongsun=6, goguryeo=3))
         for faction, metadata in self.catalog.factions.items():
             self.assertEqual(metadata['initial_officers'], sum(
-                o.faction_id == faction for o in game.state.officers.values()))
+                o.faction_id == faction for o in game.state.officers.values()) + int(faction=='wu'))
         # Moving the two requested officers must not convert their former
         # garrisons or move the already-configured Shu commanders with them.
         for city, person_ids in {
@@ -120,7 +120,7 @@ class Nanzhong225SetupTests(unittest.TestCase):
             for ident in city.roster.officer_ids:
                 self.assertEqual(game.state.officers[ident].faction_id, city.owner)
             stationed.extend(city.roster.officer_ids)
-        self.assertEqual(len(stationed), 320)
+        self.assertEqual(len(stationed), 319)
         self.assertEqual(len(stationed), len(set(stationed)))
         self.assertEqual(max(len(c.roster.officer_ids) for c in game.state.cities.values()),
                          self.catalog.data['coverage']['planned_max_city_roster'])
@@ -152,7 +152,7 @@ class Nanzhong225SetupTests(unittest.TestCase):
         self.assertEqual(game.to_dict(), before)
         self.assertNotIn(ma_chao, game.state.officers)
 
-    def test_lu_yusheng_serves_wu_in_wujun_at_the_opening(self):
+    def test_lu_yusheng_waits_in_wujun_with_her_troops_in_reserve(self):
         game = self.game()
         ident = self.catalog.ids[self.LU_YUSHENG]
         officer = game.state.officers[ident]
@@ -161,8 +161,11 @@ class Nanzhong225SetupTests(unittest.TestCase):
         self.assertEqual((row['city'], row['troops']), ('wujun', 300))
         _, opening_troops = self.catalog.opening_garrisons
         self.assertEqual((officer.person_id, officer.faction_id, officer.troops),
-                         (self.LU_YUSHENG, 'wu', opening_troops[self.LU_YUSHENG]))
-        self.assertIn(ident, game.state.cities['wujun'].roster.officer_ids)
+                         (self.LU_YUSHENG, None, 0))
+        self.assertEqual(game.state.extension['women_debut'][str(ident)],dict(city='wujun',owner='wu'))
+        self.assertNotIn(ident, game.state.cities['wujun'].roster.officer_ids)
+        self.assertEqual(game.state.cities['wujun'].reserves,
+                         self.catalog.opening_garrisons[0]['wujun']['reserves'] + opening_troops[self.LU_YUSHENG])
         self.assertNotIn(self.LU_YUSHENG, {row['person_id']
                          for row in self.catalog.data['initial_free_officers']})
         assignment = self.catalog.data['era_assignments'][self.LU_YUSHENG]

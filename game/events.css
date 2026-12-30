@@ -109,7 +109,7 @@ dialog .command-dialogue{margin:16px 0}
 .event-art{position:relative;isolation:isolate;min-height:0;display:flex;align-items:end;
  width:100%;height:clamp(360px,calc((100vw - 54px)/3),500px);background:#241f1c}
 .event-panorama{position:absolute;inset:0;z-index:-1;display:flex;min-width:0;min-height:0;overflow:hidden}
-.event-scene{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.event-scene{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 .event-no-art .event-scene{display:none}
 .event-overlay{
  width:100%;display:flex;align-items:flex-start;gap:20px;padding:14px clamp(18px,3vw,52px) 16px;
@@ -223,63 +223,19 @@ dialog .command-dialogue{margin:16px 0}
  #event-dialog:has([data-scene-mode]){width:100vw;max-height:100dvh}
  #event-dialog [data-scene-mode]{max-height:none}
 }
-@media(max-width:760px) and (min-height:521px){
- /* Keep the central subject above the caption while retaining the full frame in the viewer. */
- [data-event-kind]:not([data-scene-mode]) .event-art:has(.dialogue-exchange) .event-panorama{
-  bottom:26%;mask-image:linear-gradient(#000 78%,transparent)
- }
-}
-/* Keep the crown, polearm or hand gesture in view above the caption. */
-#event-dialog [data-event-kind]:not([data-scene-mode]){
- & .event-scene[data-event-scene=historical-arc-xiyu]{object-position:63% 22%}
- & .event-scene[data-event-scene=historical-arc-zhoumu]{object-position:80% 20%}
- & .event-scene[data-event-scene=historical-arc-wei]{object-position:52% 16%}
- & .event-scene[data-event-scene=historical-arc-ganlu]{object-position:95% 10%}
- & .event-scene[data-event-scene=historical-arc-han]{object-position:58% 12%}
- & .event-scene[data-event-scene=historical-arc-wu]{object-position:62% 10%}
- & .event-scene[data-event-scene=historical-arc-regent]{object-position:76% 12%}
- & .event-scene[data-event-scene=historical-arc-jdidao]{object-position:75% 44%}
- & .event-scene[data-event-scene=historical-arc-jin]{object-position:83% 16%}
- & .event-scene[data-event-scene=historical-arc-lubu]{object-position:65% 60%}
- & .event-scene[data-event-scene=historical-arc-jlongxi]{object-position:60% top}
- & .event-scene[data-event-scene=historical-gaopingling]{object-position:47% 32%}
- & .event-scene[data-event-scene=historical-tongguan]{object-position:59% 28%}
- & .event-scene[data-event-scene=longzhong-study]{object-position:77% 22%}
- & .event-scene:is([data-event-scene=historical-arc-longzhong],[data-event-scene=historical-arc-baidi],
-  [data-event-scene=historical-memorial],[data-event-scene=historical-nanzhong]){object-position:66% 20%}
-}
-/* Give the wider paintings their own space above the dialogue. */
-#event-dialog :is([data-event-kind=historical_arc_xiyu],[data-event-kind=historical_arc_han],
-   [data-event-kind=historical_arc_zhoumu],[data-event-kind=historical_arc_wei],[data-event-kind=historical_arc_ganlu],
-   [data-event-kind=historical_arc_lubu],[data-event-kind=historical_gaopingling],
-   [data-event-kind=historical_arc_jlongxi],[data-event-kind=historical_tongguan],
-   [data-event-kind=historical_arc_regent],[data-event-kind=historical_arc_jdidao],
-   [data-event-kind=historical_longzhong],[data-event-kind=historical_arc_longzhong],
-   [data-event-kind=historical_arc_baidi],[data-event-kind=historical_memorial],[data-event-kind=historical_nanzhong],
-   [data-event-kind=historical_arc_wu],[data-event-kind=historical_arc_jin]):not([data-scene-mode]){
- & .event-panorama{position:static;flex:1;mask-image:none;container:event-frame / size}
- @container event-frame (aspect-ratio > 16/9) or (aspect-ratio < 4/3){
-  & .event-scene[data-event-scene=historical-arc-jdidao]{object-fit:contain;object-position:center}
- }
- /* Long exchanges can leave a shallow strip for the painting. */
- @container event-frame (aspect-ratio > 12/5){
-  & .event-scene[data-event-scene]{object-fit:contain;object-position:center}
- }
+/* The full 3:1 canvas and the text never compete for the same space. */
+#event-dialog [data-event-kind]:not([data-scene-mode]):where(:not(.event-no-art)) .event-art{
+ & .event-panorama{position:static;flex:1;mask-image:none}
  @media(min-height:521px){
-  & .event-art{height:min(72dvh,calc(33vw + 255px),765px);flex-direction:column;align-items:stretch}
-  & .event-overlay{flex:none;max-height:52%;background:linear-gradient(#231c16,#151310)}
-  @media(max-width:760px){
-   & .event-art{height:auto;max-height:min(72dvh,calc(40vw + 450px))}
-   & .event-panorama{flex:0 0 min(75vw - 15px,34dvh)}
-   & .event-overlay{flex:0 1 auto;min-height:0;max-height:none}
-  }
+  height:auto;max-height:min(72dvh,calc(33vw + 255px),765px);flex-direction:column;align-items:stretch;
+  & .event-panorama{flex:0 1 auto;width:100%;aspect-ratio:3}
+  & .event-overlay{flex:0 1 auto;min-height:0;max-height:36dvh;background:linear-gradient(#231c16,#151310)}
  }
  @media(max-height:520px){
-  & .event-art{align-items:stretch}
-  & .event-scene[data-event-scene]{object-fit:contain;object-position:center}
+  align-items:stretch;
   & .event-overlay{width:47%;max-height:100%;flex-direction:column;gap:8px}
   & .event-people{max-width:100%}
-  & .event-copy{flex:none}
+  & .event-copy{flex:none;width:100%}
  }
 }
 @media(max-height:520px){
@@ -296,3 +252,33 @@ dialog .command-dialogue{margin:16px 0}
  #event-dialog:has([data-scene-mode]){width:100vw;max-height:100dvh}
  #event-dialog [data-scene-mode]{max-height:none}
 }
+
+/* Keep the painting, the dialogue and the cost sheet independently legible. */
+#event-dialog [data-scene-mode] .works-estimate{display:none}
+#event-dialog [data-event-kind^=historical_works_]:not([data-scene-mode]){
+ & .event-art{display:grid;grid-template: minmax(0,1fr) auto / minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
+ & .event-panorama{grid-column:1/-1;aspect-ratio:auto}
+ & .event-scene[data-event-scene]{object-fit:contain;object-position:center}
+ & .event-overlay{max-height:32dvh;min-width:0;padding:12px 20px}
+ & .works-estimate{padding:10px 14px;display:grid;align-content:safe center;text-align:center;
+  color:#fff7e3;background:#201914;border:1px solid var(--scene-rule);overflow:auto}
+ @media(max-height:520px){
+  & .event-art{grid-template:minmax(0,1fr) auto / 53% 47%}
+  & .event-panorama{grid-column:1;grid-row:1}
+  & .event-overlay{grid-column:2;grid-row:1/3;width:auto;max-height:100%;padding:10px 14px}
+  & .works-estimate{max-height:36dvh;padding:6px 9px;font-size:15px}
+  & .works-estimate h3{font-size:16px}
+ }
+ @media(max-width:760px) and (min-height:521px){
+  & .event-art{display:flex;max-height:70dvh}
+  & .event-panorama{flex:0 0 auto;aspect-ratio:3;min-height:min(calc((100vw - 20px)/3),24dvh);max-height:24dvh}
+  & .works-estimate{flex:0 0 auto;max-height:23dvh;padding:6px 9px;font-size:15px;line-height:1.25}
+  & .works-estimate h3{font-size:16px}
+  & .works-estimate dl{margin-block:4px}
+ }
+}
+.works-estimate :is(h3,dl,p,dd){margin:0}
+.works-estimate h3{letter-spacing:.1em;color:var(--scene-gold)}
+.works-estimate dl{display:grid;grid-template-columns:repeat(4,1fr);margin-block:6px;gap:6px}
+.works-estimate dt{font-size:15px;color:#e2c694}
+.works-estimate dd{font:600 clamp(16px,1.6vw,22px)/1.5 Georgia,serif;font-variant-numeric:tabular-nums}

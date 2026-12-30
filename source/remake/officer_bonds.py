@@ -83,7 +83,7 @@ def register_kin(state):
     by_id = {
         o.person_id: i for i, o in state.officers.items() if type(i) is int or not str(i).startswith('clerk-')
     }
-    parents, siblings, _ = h._kin()
+    parents, siblings, _ = h.kin_index(state)
     relatives = defaultdict(set)
     for child, ids in parents.items():
         if child in by_id:

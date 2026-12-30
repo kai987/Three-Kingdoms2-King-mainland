@@ -1,0 +1,456 @@
+{
+  "inputs": {
+    "game/map-gis-data.js": "6a7cd97d2e826b8ceae34f6ceeb870dc8ec04b1766e44a2dd9f8a98197255789",
+    "game/map-survey.js": "4d505db67a337e841f2f1b206fcd5ba339f7f33ab9b41ef2ccff70463f54af62",
+    "game/map-shores.js": "991be0884b40566bde896ee48deaaa6d7daf47b4ae42998994d0434aa4969cd9",
+    "docs/verification/map-554/water.tif": "b98bfc0d7d1bcc631847fb4c29ecc35588690a6c0b5a4e953d4ec7dd69491913",
+    "docs/verification/map-554/world.gpkg": "b8a4b3f1e2a98fc3bd009151db42d88f312722d6d10b70724c8c4a07514ec718",
+    "build/m507/height.bin": "3edf5799d57d24eb5e26ba7aea1d51df093f09a219d036cbb838ec2e73d0e444",
+    "tools/terrain-fields/derive.py": "53c847492caa77cea529fcad307fda536feaff0e8474aa226b47c0ce36cea0fc",
+    "tools/map-567/terrain.py": "32c3e57293bc51f5a302685852d9ab0f231f5c9ecb488e087fd66e76f247f199",
+    "tools/diannong/derive.py": "2d22a333a859c4d156eeba6f25e29e1940026c17af62ad564cf81114dcbef913",
+    "tools/shore/terrain.py": "751360fb56b4439179eb2a3f71b2e0da77ed38d2fb36469272dba6b6c2be7845",
+    "build/m553/climate/wc2.1_10m_tavg.zip": "5e567dcfe94379b94229492849ce91078b1c6e5210aaf435fba449fae6b95405",
+    "build/m553/climate/wc2.1_10m_prec.zip": "1090f578f6402672a2b6438e252156f6cf867a25002a8ad6ffcbfa19e516ddc6"
+  },
+  "epochs": {
+    "18402": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 15,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "18806": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 15,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "19001": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 15,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "19110": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 15,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "19406": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 15,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "19606": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 221,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "19707": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "19803": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 221,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "20001": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 221,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "20105": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "20206": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 221,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "20709": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 221,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "20810": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "20906": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "21011": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "21107": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "21206": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "21212": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "21508": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "21707": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "21907": {
+      "xiangcheng": {
+        "parent_shape": 14,
+        "former_district": "yingchuan",
+        "land": 2056,
+        "cells": 47
+      },
+      "piling": {
+        "parent_shape": 245,
+        "former_district": "danyang",
+        "land": 3673,
+        "cells": 106
+      }
+    },
+    "22107": {
+      "xiangcheng": {
+        "parent_shape": 330,
+        "former_district": "yingchuan",
+        "land": 1813,
+        "cells": 43
+      },
+      "piling": {
+        "parent_shape": 341,
+        "former_district": "wujun",
+        "land": 3907,
+        "cells": 113
+      }
+    },
+    "22507": {
+      "xiangcheng": {
+        "parent_shape": 364,
+        "former_district": "yingchuan",
+        "land": 1813,
+        "cells": 43
+      },
+      "piling": {
+        "parent_shape": 341,
+        "former_district": "wujun",
+        "land": 3907,
+        "cells": 113
+      }
+    },
+    "22702": {
+      "xiangcheng": {
+        "parent_shape": 364,
+        "former_district": "yingchuan",
+        "land": 1813,
+        "cells": 43
+      },
+      "piling": {
+        "parent_shape": 341,
+        "former_district": "wujun",
+        "land": 3907,
+        "cells": 113
+      }
+    },
+    "23402": {
+      "xiangcheng": {
+        "parent_shape": 364,
+        "former_district": "yingchuan",
+        "land": 1813,
+        "cells": 43
+      },
+      "piling": {
+        "parent_shape": 341,
+        "former_district": "wujun",
+        "land": 3907,
+        "cells": 113
+      }
+    },
+    "23501": {
+      "xiangcheng": {
+        "parent_shape": 364,
+        "former_district": "yingchuan",
+        "land": 1813,
+        "cells": 43
+      },
+      "piling": {
+        "parent_shape": 341,
+        "former_district": "wujun",
+        "land": 3907,
+        "cells": 113
+      }
+    },
+    "23801": {
+      "xiangcheng": {
+        "parent_shape": 364,
+        "former_district": "yingchuan",
+        "land": 1813,
+        "cells": 43
+      },
+      "piling": {
+        "parent_shape": 341,
+        "former_district": "wujun",
+        "land": 3907,
+        "cells": 113
+      }
+    },
+    "24901": {
+      "xiangcheng": {
+        "parent_shape": 364,
+        "former_district": "yingchuan",
+        "land": 1813,
+        "cells": 43
+      },
+      "piling": {
+        "parent_shape": 341,
+        "former_district": "wujun",
+        "land": 3907,
+        "cells": 113
+      }
+    },
+    "26305": {
+      "xiangcheng": {
+        "parent_shape": 330,
+        "former_district": "yingchuan",
+        "land": 1813,
+        "cells": 43
+      },
+      "piling": {
+        "parent_shape": 341,
+        "former_district": "wujun",
+        "land": 3907,
+        "cells": 113
+      }
+    },
+    "27911": {
+      "xiangcheng": {
+        "parent_shape": 364,
+        "former_district": "yingchuan",
+        "land": 1813,
+        "cells": 43
+      },
+      "piling": {
+        "parent_shape": 449,
+        "former_district": "wuxing",
+        "land": 3931,
+        "cells": 112
+      }
+    }
+  },
+  "segments": {
+    "yangdi": [
+      105,
+      0
+    ],
+    "xu": [
+      99,
+      19
+    ],
+    "wu": [
+      247,
+      0
+    ]
+  },
+  "outputs": {
+    "diannong_data.py": "b24f05db843bcc3f66bf49fff65a1ca325f90b9c6e8275a174e510b88a4f297f",
+    "atlas": "6ecaa67c566b6db51f2688f8a9743cb3a9170d0a0b6d7d2ab626e996e1569bd3"
+  }
+}

@@ -1,0 +1,22 @@
+test_annual_rates_and_no_expiry (test_remake_grain_rotation.GrainRotation.test_annual_rates_and_no_expiry) ... ok
+test_city_pay_never_uses_old_grain (test_remake_grain_rotation.GrainRotation.test_city_pay_never_uses_old_grain) ... ok
+test_climate_maintenance_and_processing (test_remake_grain_rotation.GrainRotation.test_climate_maintenance_and_processing) ... ok
+test_development_protects_new_arrivals_after_planning (test_remake_grain_rotation.GrainRotation.test_development_protects_new_arrivals_after_planning) ... ok
+test_dispatch_and_low_cash_donor (test_remake_grain_rotation.GrainRotation.test_dispatch_and_low_cash_donor) ... ok
+test_lean_sale_and_fresh_purchase_are_finite (test_remake_grain_rotation.GrainRotation.test_lean_sale_and_fresh_purchase_are_finite) ... ok
+test_local_floor_and_priority (test_remake_grain_rotation.GrainRotation.test_local_floor_and_priority) ... ok
+test_merchant_age_and_claim (test_remake_grain_rotation.GrainRotation.test_merchant_age_and_claim) ... ok
+test_post_and_captured_stock (test_remake_grain_rotation.GrainRotation.test_post_and_captured_stock) ... ok
+test_quality_fifo_and_same_turn_crop (test_remake_grain_rotation.GrainRotation.test_quality_fifo_and_same_turn_crop) ... ok
+test_road_suppliers_share_permissions_but_refresh_after_diplomacy (test_remake_grain_rotation.GrainRotation.test_road_suppliers_share_permissions_but_refresh_after_diplomacy) ... ok
+test_salvage_preserves_lots_and_new_month_once (test_remake_grain_rotation.GrainRotation.test_salvage_preserves_lots_and_new_month_once) ... ok
+test_save_policy_and_views (test_remake_grain_rotation.GrainRotation.test_save_policy_and_views) ... ok
+test_stale_or_malformed_stock_rejected (test_remake_grain_rotation.GrainRotation.test_stale_or_malformed_stock_rejected) ... ok
+test_transport_conquest_and_repeated_market_sale (test_remake_grain_rotation.GrainRotation.test_transport_conquest_and_repeated_market_sale) ... ok
+test_twelve_year_closed_store_matches_rolling_forecast (test_remake_grain_rotation.GrainRotation.test_twelve_year_closed_store_matches_rolling_forecast)
+Beyond the five-year wars, cross the seventh year without any resets. ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 5.923s
+
+OK

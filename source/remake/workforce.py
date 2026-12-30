@@ -52,7 +52,7 @@ def index(state, p):
     return Index(mining.districts(frozenset(state.cities)), field)
 
 
-def allocate(state, p, key, batch):
+def allocate(state, p, key, batch, *, include_works=True):
     """A detail is indivisible. Prioritize deployed crews before local shifts."""
     population = state.extension['city_development']['cities'][key]['population']
     capacity = population // 10
@@ -76,6 +76,9 @@ def allocate(state, p, key, batch):
     limit = capacity
     for job in ('sailors', 'porters', 'drovers', 'carriers'):
         assign(job, field.get(job, 0), deployed=True)
+    storage = state.extension.get('public_granary', {}).get('safety', {}).get(key, {})
+    if storage.get('work') == state.turn:
+        assign('construction', storage['hands'], deployed=True)
     farm = state.extension[agriculture.FIELD]['projects'].get(key)
     if farm and farm['owner'] == state.cities[key].owner:
         # Count registered civil groups, including those still awaiting oxen.
@@ -97,7 +100,8 @@ def allocate(state, p, key, batch):
         missing -= capacity
         capacity = 0
     supply = state.extension.get('food')
-    if supply and supply['stage']>=3 and key in supply['cities'] and state.cities[key].owner!='neutral':
+    from . import han_autonomy
+    if supply and supply['stage']>=3 and key in supply['cities'] and han_autonomy.inhabited(state,key):
         from .food import staffing
         for role,need in staffing(supply['cities'][key],jobs['sailors']).items():
             assign(role,need,deployed=True)
@@ -109,6 +113,19 @@ def allocate(state, p, key, batch):
         needed = taxation.weave_jobs(state,key,capacity)
         if needed:
             assign('weavers',needed)
+    if include_works and state.extension.get('strategy_council', {}).get('public_works'):
+        from . import public_works
+        task = public_works.active(state, key)
+        if task or public_works.extra_due(state, key):
+            from . import irrigation
+            hands = max(0, public_works.quota(state, key) - (limit - capacity))
+            used = public_works.shift(state, key, task, hands) if task else 0
+            used += sum(irrigation.assigned(state, key, hands, building=used).values())
+            assign('construction', used)
+    if han_autonomy.local(state,key):
+        budget=state.extension[han_autonomy.FIELD]
+        if budget['month']==han_autonomy.month(state):
+            assign('civic',budget['cities'][key]['labor'],deployed=True)
     return dict(population=population, other=population-limit, limit=limit,
                 jobs=dict(jobs), free=capacity, shortage=missing, works=staffed, sites=sites)
 

@@ -30,7 +30,8 @@
    destinations.set(target,(destinations.get(target)||0)+1);
    if(grain)inbound.set(target,(inbound.get(target)||0)+grain);
    teams.push({id:team.id,owner:team.owner,source,target,path,cargo,grain,returning,delivered,held,
-    march:team.target_march,position,eta:safety?.expected,shortfall:safety?.shortfall||0,
+    march:team.target_march,position,mode:quote?.routes?.[path.indexOf(position?.from)]?.mode,
+    eta:safety?.expected,shortfall:safety?.shortfall||0,
     block:incident?.block,delay:incident?.delay||0});
    if(team.owner)owners.add(team.owner);
   }
@@ -117,7 +118,9 @@
     return `<path class="haul-bed" d="M${a} ${b}L${x} ${y}"/><path class="haul-line" d="M${a} ${b}L${x} ${y}"/>
      <path class="haul-head" transform="translate(${(x+a)/2} ${(y+b)/2}) rotate(${angle})" d="M-6 -6 8 0 -6 6 -3 0Z"/>`;
    }).join('');
-   return `<g data-haul="${escape(r.id)}" data-leg="${kind}">${legs}${dot?`<circle cx="${dot[0]}" cy="${dot[1]}" r="6"/>`:''}</g>`;
+   const art=r.mode==='river'?'merchant-river':r.mode==='sea'?'merchant-sea':'wagon';
+   return `<g data-haul="${escape(r.id)}" data-leg="${kind}">${legs}${dot?`<circle cx="${dot[0]}" cy="${dot[1]}" r="6"/>
+    <use class="oil-icon" href="#oil-${art}" transform="translate(${dot[0]} ${dot[1]-9}) scale(23)"/>`:''}</g>`;
   }).join('');
   if(report.teams.length)stage.querySelector('#grain-key').insertAdjacentHTML('beforeend',
    `<span class="haul-key">${language==='ja'?'輸送':'運輸'} ${teams.length}　<span data-leg="out">→</span> ${language==='ja'?'往路':'去程'}　<span data-leg="back">⇠</span> ${language==='ja'?'帰路':'返程'}　<span data-leg="held">Ⅱ</span> ${language==='ja'?'待機・通行止':'等待／斷路'}</span>`);

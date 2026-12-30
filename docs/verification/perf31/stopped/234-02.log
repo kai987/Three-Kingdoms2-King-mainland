@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "tools/population-balance/run.py", line 138, in run
+    project(session.game, doc, billed, sample, months)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/population-balance/panel.py", line 31, in project
+    family_ai.review(game, state)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "source/remake/family_ai.py", line 132, in review
+    h._marry(game, state, state.cities[a['city']], a, b, a['wife'], locations=locations)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/households.py", line 706, in _marry
+    b = _seek(game, state, home, a)
+  File "source/remake/households.py", line 526, in _seek
+    check(False)
+    ~~~~~^^^^^^^
+  File "source/remake/strategy.py", line 21, in check
+    raise GameError('操作参数无效。')
+remake.errors.GameError: 操作参数无效。
+234-02 20810 active 293 error 20.3

@@ -1,0 +1,7 @@
+{
+  "base": "36ae3982df34c2af8cda003c93b53bad6cd88e02",
+  "scope": ["historical and instantiated family graphs", "new game and spectator rule controls", "existing save compatibility"],
+  "inputs": {"scenario_files": 30, "full_world": [false,true], "seed": 18402, "difficulty":"normal", "lifespan":"historical", "fixture": "tools/family-ages/fixture.py"},
+  "requirements": {"starts": 60, "missing_enabled_rules":0, "absent_game_people":0, "fictional_game_spouses_from_reference":0, "dynamic_historical_people":0, "retained_rule_fields":["difficulty","full-world","lifespan"], "ui":["desktop", "phone"], "regression_failures":0},
+  "out_of_scope": ["rebalancing", "automatic conversion of versioned saves", "release"]
+}

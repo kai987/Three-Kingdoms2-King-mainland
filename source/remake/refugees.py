@@ -26,13 +26,17 @@ SEASONAL_EVACUATION = {
 }
 
 
-def weather_rate(kinds, seasonal):
+def weather_rate(kinds, seasonal, state=None, city=None):
+    from .irrigation import residual
+    def loss(kind, n):
+        return residual(state, city, kind, state.turn, n) if state else n
+
     if not seasonal:
-        return max((EVACUATION[k][n-1] for k,n in kinds.items() if k in EVACUATION), default=0)
+        return max((loss(k, EVACUATION[k][n-1]) for k,n in kinds.items() if k in EVACUATION), default=0)
     remaining = 10000
     for kind, rates in SEASONAL_EVACUATION.items():
         if kind in kinds:
-            remaining = remaining * (10000-rates[kinds[kind]-1]) // 10000
+            remaining = remaining * (10000-loss(kind, rates[kinds[kind]-1])) // 10000
     return min(1500, 10000-remaining)
 
 
@@ -70,7 +74,7 @@ def after_battle(state, battle):
 def _weather(state, hits):
     seasonal = seismic_belts.seasonal(state)
     for key, kinds in hits.items():
-        rate = weather_rate(kinds, seasonal)
+        rate = weather_rate(kinds, seasonal, state, key)
         if rate:
             protection = state.extension['facilities']['cities'][key]['preparedness']
             rate = rate * (100-protection*2//3) // 100
@@ -85,8 +89,11 @@ def _advance_home(state, key, site):
     quiet = state.turn-max(site['turn'], flight['last'])
     if quiet >= recovery.INTERVAL and site['waiting'] and not site['damage']:
         # Local recovery is gradual. A grainless town cannot repatriate a camp.
-        room = min(site['waiting'], recovery.batch(state,key), recovery._home_room(state, key),
-                   recovery.capacity(state, recovery._free_grain(state, state.cities[key])))
+        from . import han_autonomy
+        food = (han_autonomy.ready(state,key) if han_autonomy.FIELD in state.extension
+                else recovery._free_grain(state, state.cities[key]))
+        room = min(site['waiting'],recovery.batch(state,key),recovery._home_room(state,key),
+                   recovery.capacity(state,food))
         if room:
             recovery.house(state, key, room, assisted=False)
     return quiet > 0 and site['waiting'] > 0
@@ -127,8 +134,11 @@ def _migrate(game, state, ledger, origins):
             else:
                 edges[key].difference_update(closed)
     targets = set().union(*edges.values())
-    slots = {key: recovery._host_room(state, key) for key in targets
-             if state.cities[key].owner != 'neutral'}
+    from . import han_autonomy
+    attacked = han_autonomy.threatened(state) if han_autonomy.FIELD in state.extension else set()
+    room = (lambda k: han_autonomy.host_room(game,state,k,attacked)) if han_autonomy.FIELD in state.extension else (
+        lambda k: recovery._host_room(state,k))
+    slots = {key: room(key) for key in targets if han_autonomy.inhabited(state,key)}
     for source in origins:
         edges[source].intersection_update(slots)
         _arrive(state, source, ledger[source], edges, slots)
@@ -136,7 +146,7 @@ def _migrate(game, state, ledger, origins):
     # turn's intake. Newly stranded people can close a previously safe camp.
     dirty = {m['target'] for m in state.extension['road_disasters']['field']['moves']}
     for key in dirty:
-        slots[key] = recovery._host_room(state, key)
+        slots[key] = room(key)
     for key in origins.keys() & slots.keys():
         if ledger[key]['waiting']:
             slots[key] = 0

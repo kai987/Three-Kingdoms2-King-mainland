@@ -65,7 +65,8 @@
 .canal-water .excavation{stroke:#ffd17d;stroke-width:1.6;stroke-dasharray:2.8 3.4}
 .canal-water .excavation-cut{stroke:#573d26;stroke-width:2.5;stroke-dasharray:2.8 3.4;opacity:.8}
 .canal-water path.canal-bank{stroke:#387b86;stroke-width:1.85}
-#stage [data-layers-off~="river"] .canal-water{display:none}
+/* Hide navigation marks independently of the physical bed. */
+#stage [data-layers-off~="river"] .canal-water :is(.excavation,.excavation-cut){display:none}
 #canal-book {
  width:min(920px,95vw);height:min(656px,93dvh);padding:0;
  border:1px solid #d3ae65;border-radius:8px;background:#112a28;color:#fff2d1;

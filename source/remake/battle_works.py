@@ -15,6 +15,9 @@ def initialize(game,state,battle,row):
     sheet=battle_grid._field(battle)['survey']
     moat=grade>0 and sheet['tiles'].count('3')>=60
     capacity=max(2,6+grade*3-seismic_damage.wall_loss(state,city)//10)
+    from . import public_works
+    if public_works.benefit(state, city, 'fort'):
+        capacity += 2
     fort='defenders' if any(u['id']==row['fort'] for u in battle['defenders']) else 'attackers'
     row['works']=dict(grade=grade,moat=moat,capacity=capacity,gate=capacity,fort=fort,
                       engine='stone' if moat else 'ram',defence='hold',opened=False)

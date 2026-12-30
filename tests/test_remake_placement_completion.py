@@ -32,6 +32,9 @@ def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+from remake.households import WOMEN
+
+
 def first_future_entry(catalog, person_id):
     """Find an eligible window/date from the published contract, not a builder."""
     definition = catalog.definitions[person_id]
@@ -170,6 +173,18 @@ class PlacementCompletionTests(unittest.TestCase):
                     ident = catalog.ids[pid]
                     ys = year_state(definition, date[0])
                     plan = assignment.get('appearance_plan')
+                    if pid in WOMEN and definition.birth_year is not None:
+                        age = date[0] - definition.birth_year
+                        if age < 13:
+                            self.assertNotIn(ident, game.state.officers)
+                            continue
+                        if age < 15 or date[0] < definition.service_year:
+                            self.assertIn(ident, game.state.officers)
+                            person = game.state.officers[ident]
+                            self.assertEqual((person.troops,person.faction_id),(0,None))
+                            self.assertEqual(str(ident) in game.state.extension['women_debut'],age < 15)
+                            self.assertEqual(str(ident) in game.state.extension['free_locations'],age >= 15)
+                            continue
                     if (ys == YearState.AVAILABLE and assignment['status'] in ('chronology_excluded', 'future')
                             and plan and tuple(plan['start']) > date[:2]):
                         self.assertNotIn(ident, game.state.officers, (date, definition.name, plan))
@@ -284,6 +299,9 @@ class PlacementCompletionTests(unittest.TestCase):
                 if catalog.data['era_assignments'][pid]['status'] == 'scenario_excluded':
                     continue
                 entry = first_future_entry(catalog, pid)
+                if pid in WOMEN and definition.birth_year is not None and definition.birth_year+13 < definition.service_year:
+                    # These people enter the register before eligibility for recruitment.
+                    continue
                 if entry:
                     months = (entry[0][0] - date[0]) * 12 + entry[0][1] - date[1]
                     options.append((state.value in covered, months, pid, entry, state.value))

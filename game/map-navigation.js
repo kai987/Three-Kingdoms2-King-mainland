@@ -49,14 +49,50 @@
   }
   reset(){return this.focus(this.world.x+this.world.width/2,this.world.y+this.world.height/2,1);}
  }
+ function sceneMotion(svg,viewport,active,within=()=>true){
+  // Transform the complete rendered scene, including its SVG interaction layer.
+  // Rebase when we leave the cached margin, and settle before the next hit test.
+  let bounds=null;
+  return {
+   active,
+   rect:()=>bounds,
+   move(box,w,h){
+    if(!within(box))return false;
+    const anchor=svg.viewBox.baseVal;
+    const s=anchor.width/box.width,dx=(anchor.x-box.x)*w/box.width,dy=(anchor.y-box.y)*h/box.height;
+    const over=.27*s;
+    if(s>1.34||dx>w*over||dy>h*over||dx+w*(s+over)<w||dy+h*(s+over)<h)return false;
+    if(!bounds){
+     bounds=svg.getBoundingClientRect();
+     viewport.classList.add('moving');
+    }
+    svg.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
+    return true;
+   },
+   reset(){
+    if(!bounds)return;
+    bounds=null;
+    svg.style.removeProperty('transform');viewport.classList.remove('moving');
+   }
+  };
+ }
  function attach(svg,{world,initial,onChange=()=>{},motion}){
+  // Keep click coordinates and the SVG viewBox synchronous outside a drag.
+  // The ordinary map keeps its immediate wheel and pinch feedback.
+  if(!motion&&svg.id==='world-map'&&svg.parentElement?.classList.contains('map-frame')&&
+     svg.ownerDocument.defaultView.requestAnimationFrame){
+   const viewport=svg.ownerDocument.createElement('div');
+   viewport.className='map-viewport';
+   svg.before(viewport);viewport.append(svg);
+   motion=sceneMotion(svg,viewport,()=>pointers.size===1&&gestured&&!pinch);
+  }
   const win=svg.ownerDocument.defaultView,rect=()=>motion?.rect()||svg.getBoundingClientRect();let size=rect();
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
   let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
   const now=()=>win.performance.now();
   function paint(){if(destroyed)return;cancelFrame();const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot(),camera.viewportWidth/b.width);}
   // Accumulate every input delta in world space. Commit only the last
-  // camera of a frame when a raster sample is active. Commands, resize
+  // camera of a frame while the scene is moving. Commands, resize
   // and the end of a drag always expose the final camera synchronously.
   let frame=null,settle=null;
   function cancelFrame(){
@@ -139,7 +175,7 @@
    e.preventDefault();const r=rect(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);
    zoomBy(Math.exp(-clamp(delta,-240,240)*.0025),e.clientX,e.clientY,true);
   }
-  function resize(){const r=rect();if(r.width===size.width&&r.height===size.height)return;size=r;camera.resize(r.width,r.height);if(pointers.size>=2)startPinch();paint();}
+  function resize(){if(motion?.rect())paint();const r=rect();if(r.width===size.width&&r.height===size.height)return;size=r;camera.resize(r.width,r.height);if(pointers.size>=2)startPinch();paint();}
   function listen(target,name,fn,options){target.addEventListener(name,fn,options);listeners.push(()=>target.removeEventListener(name,fn,options));}
   listen(svg,'pointerdown',down);listen(win,'pointermove',move,{passive:false});listen(win,'pointerup',finish);listen(win,'pointercancel',finish);listen(svg,'lostpointercapture',finish);
   listen(svg,'wheel',wheel,{passive:false});listen(svg,'click',click,true);
@@ -206,7 +242,7 @@
    if(ids.length===1)choose(ids[0],true);else open(ids);
   };
  }
- const api={MIN_ZOOM,MAX_ZOOM,Camera,attach,nearCities,bindPicker};
+ const api={MIN_ZOOM,MAX_ZOOM,Camera,attach,sceneMotion,nearCities,bindPicker};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.MapNavigation=api;
 })(typeof window==='object'?window:null);

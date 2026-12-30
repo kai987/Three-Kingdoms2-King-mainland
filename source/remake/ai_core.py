@@ -1,4 +1,5 @@
 """Batch jobs on the native Rust library or the campaign Worker's WASM instance."""
+from collections import OrderedDict
 import json
 
 from . import march_core
@@ -7,10 +8,15 @@ _web_call = None
 _web_catalog = None
 _web_context = None
 _web_route_indices = {}
+_web_legs = OrderedDict()
 
 
 def install_web(call):
-    global _web_call
+    global _web_call, _web_catalog, _web_context
+    if call is not _web_call:
+        _web_catalog = _web_context = None
+        _web_route_indices.clear()
+        _web_legs.clear()
     _web_call = call
 
 
@@ -20,6 +26,9 @@ def enabled():
 
 def _web_request(**payload):
     raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    if (payload['op'] == 'restore_route_legs' and 'catalog_routes' in payload
+            and len(payload['checks']) == 1):
+        return march_core._leg_value(_web_legs, raw, _web_call)
     reply = json.loads(_web_call(raw))
     if not reply['ok']:
         raise ValueError(reply['error'])
@@ -37,6 +46,7 @@ def invoke(op, *, data=None, **payload):
                 _web_catalog = _web_context = None
             _web_context = _web_request(op='register', data=march_core.config_for(data))
             _web_catalog = data
+            _web_legs.clear()
             _web_route_indices.clear()
             for field in ('travel_routes', 'exploration_routes'):
                 for i, road in enumerate(data.get(field, ())):

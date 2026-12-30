@@ -1,0 +1,184 @@
+'use strict';
+const assert=require('node:assert/strict');
+require('../game/lineage-data.js');
+const {graph,layout,load,role}=require('../game/lineage');
+const pid=n=>'san14-candidate-'+String(n).padStart(4,'0');
+const data=GameLineageData;
+const index=graph(data,{},null);
+const get=n=>index.people.get(pid(n));
+// Wives retain the same rank label with and without shared children.
+globalThis.GameI18n={locale:'zh-Hant'};
+for(const parentBranch of [true,false]){
+ const wife=(fields={},alive=true)=>role({
+  group:'mates',parentBranch,ties:[{row:{parents:[7,11],...fields}}]
+ },{alive},{slot:'7'});
+ assert.equal(wife(),'正妻');
+ assert.equal(wife({secondary:true}),'側室');
+ assert.equal(wife({promoted:2200,secondary:false}),'正妻');
+ assert.equal(wife({kind:'treaty'}),'正妻');
+ assert.equal(wife({kind:'treaty',secondary:true}),'側室');
+ assert.equal(wife({ended:{reason:'repudiate'}}),'前妻');
+ assert.equal(wife({ended:{reason:'dismiss'},secondary:true}),'前側室');
+ assert.equal(wife({},false),'已故正妻');
+ assert.equal(wife({secondary:true},false),'已故側室');
+ assert.equal(role({group:'mates',parentBranch,ties:[{source:'R'}]}, {}, {}),'配偶');
+ globalThis.GameI18n.locale='ja';
+ assert.equal(wife({kind:'treaty'}),'正室');
+ assert.equal(wife({secondary:true}),'側室');
+ globalThis.GameI18n.locale='zh-Hant';
+}
+for(const [kind,a,b,source,rank] of data.edges){
+ if(kind!=='w'||source==='L')continue;
+ const [husband,wife]=[a,b].map(i=>index.people.get(data.people[i][0])).sort((a,b)=>a.gender==='male'?-1:1);
+ assert.equal(husband.gender,'male');
+ assert.equal(wife.gender,'female');
+ assert(['side','wife','promoted'].includes(rank));
+ const card=(a,b)=>role({group:'mates',ties:a.mates.get(b.key)},b,a);
+ assert.equal(card(husband,wife),rank==='side'?'側室':'正妻');
+ assert.equal(card(wife,husband),'丈夫');
+}
+assert.equal(get(819).mates.get('@龐子夏')[0].rank,'wife');
+assert.equal(get(521).mates.get(pid(164))[0].rank,'side');
+assert.equal(get(521).mates.get(pid(816))[0].rank,'promoted');
+assert.equal(get(952).mates.get(pid(163))[0].rank,'side');
+assert.equal(get(553).mates.get(pid(841))[0].rank,'side');
+delete globalThis.GameI18n;
+assert(get(521).up.has('@曹嵩'));
+assert(get(673).up.has('@陳紀（潁川）'));
+assert(!get(673).up.has(pid(670))); // Governor serving Yuan Shu, a namesake.
+assert(get(631).down.has(pid(634))&&!get(631).down.has(pid(635)));
+assert.equal(get(431).up.get(pid(440))[0].kind,'a');
+assert.equal(get(431).father,pid(432));
+const ang=[...index.people.values()].find(p=>p.name==='曹昂');
+assert.equal(ang.mother,'@劉夫人'); // Ding raised him.
+assert.notEqual(ang.mother,'historical-lady-ding');
+assert.equal(get(431).up.get(pid(432))[0].kind,'p');
+assert(!index.sides(get(431)).siblings.has(pid(437)));
+assert(index.sides(get(526)).siblings.has(pid(523)));
+assert(layout(index,pid(952)).nodes.some(n=>n.id==='@劉雄'&&n.row===-2));
+assert(layout(index,pid(345)).nodes.some(n=>n.id==='@司馬鈞'&&n.row===-6));
+assert(!get(162).mates.has(pid(825))); // Literary marriage is not historical evidence.
+for(const key of index.people.keys()){
+ const {nodes,links}=layout(index,key);
+ assert.equal(new Set(nodes.map(n=>n.id)).size,nodes.length,key);
+ assert.equal(new Set(nodes.map(n=>[n.x,n.y].join())).size,nodes.length);
+ for(const n of nodes){
+  assert(index.people.has(n.id));
+  for(const d of ['up','down'])if(n.group==='center'||n.group===d){
+   for(const target of index.people.get(n.id)[d].keys()){
+    assert(nodes.some(item=>item.id===target),n.id+' => '+target);
+   }
+  }
+ }
+ assert(links.every(e=>e.from!==e.to));
+}
+
+(async()=>{
+ const pool={matches:{'clerk-000001':{}},couples:[
+  {parents:[7,11],start:2100,ended:{month:2130,reason:'separate'}},
+  {parents:[7,'clerk-000001'],start:2150,secondary:false},
+  {parents:[7,11],start:2190,secondary:true},
+  {parents:['clerk-000002',13],start:2390}
+ ],children:{'clerk-000002':{birth:2110,pair:0},'clerk-000003':{birth:2160,pair:1},'clerk-000004':{birth:2400,pair:3}}};
+ const catalog={library:[{id:7,person_id:pid(521),name:'曹操'},{id:11,person_id:pid(816),name:'卞氏'},
+  {id:13,person_id:pid(941),name:'劉諶'}]};
+ const game={officers:{7:{person_id:pid(521),alive:true},11:{person_id:pid(816),alive:false},
+  'clerk-000002':{person_id:'clerk-000002',alive:true}},
+  extension:{households:pool,civil_staff:{people:{'clerk-000002':{name:'曹甲'}}}}};
+ const v={revision:10,catalog,game};
+ const before=JSON.stringify(v);
+ let reads=0;
+ const request=async path=>{
+  assert.equal(path,'/api/lineage?revision='+v.revision);
+  reads++;
+  return {revision:v.revision,people:{'unregistered':{name:'未登場'},'clerk-000001':{name:'乙'},'clerk-000003':{name:'丙'},'clerk-000004':{name:'丁'}}};
+ };
+ const [g,repeat]=await Promise.all([load(v,null,request),load(v,null,request)]);
+ assert.equal(reads,1);
+ assert.equal(repeat,g);
+ const father=g.people.get(pid(521)),son=g.people.get('clerk-000002');
+ assert.equal(father.mates.get(pid(816)).length,2);
+ assert(!father.up.has('@曹嵩'));
+ assert(!g.people.has('unregistered'));
+ assert(!g.people.has(pid(941))); // Library alone does not mean a character exists.
+ assert(!g.people.has(pid(526)));
+ assert.equal(father.mates.size,2);
+ assert([...father.mates.values()].flat().every(e=>e.source==='game'));
+ const history=await load(v,null,request,'history');
+ assert.equal(await load(v,null,request,'history'),history);
+ assert.equal(await load(v,null,request),g);
+ assert.equal(history.people.get(pid(521)).mates.get(pid(816)).length,1);
+ assert(history.people.has('@曹嵩'));
+ assert(!history.people.has('clerk-000001'));
+ assert(!history.people.has('clerk-000002'));
+ assert(!history.people.get(pid(816)).live);
+ assert.equal(reads,1);
+ assert.equal(son.name,'曹甲');
+ assert.deepEqual([...son.up.keys()],[pid(521),pid(816)]);
+ assert(g.sides(son).siblings.has('clerk-000003'));
+ const tree=layout(g,father.key);
+ assert(tree.nodes.some(n=>n.id==='clerk-000004'&&n.row===2));
+ assert.equal(tree.nodes.filter(n=>n.id===pid(816)).length,1);
+ const branches=tree.groups.map(group=>[group.head.id,group.children.map(n=>n.id)]);
+ assert.deepEqual(branches, [['clerk-000001',['clerk-000003']],[pid(816),['clerk-000002']]]);
+ for(const group of tree.groups){
+  assert(tree.links.some(e=>e.from===tree.origin&&e.to===group.head));
+  for(const child of group.children){
+   assert(tree.links.some(e=>e.from===group.head&&e.to===child));
+   assert(!tree.links.some(e=>e.from===tree.origin&&e.to===child));
+   assert.equal(g.people.get(child.id).mother,group.head.id);
+  }
+ }
+ assert.equal(layout(g,pid(816)).groups[0].head.id,father.key);
+ assert.equal(g.people.get('clerk-000004').mother,undefined);
+ // A child's campaign marriage can be followed in either direction once both
+ // spouses are present. The parent's view need not expand the spouse's clan.
+ const extended=structuredClone(game);
+ const book=extended.extension.households;
+ book.couples[3].parents[1]='clerk-000005';
+ book.matches['clerk-000005']={};
+ const live=graph(data,catalog,extended,{
+  'clerk-000004':{name:'丁'},'clerk-000005':{name:'戊',gender:'female'}
+ });
+ const group=(focus,key)=>layout(live,focus).nodes.find(n=>n.id===key)?.group;
+ assert.equal(group(father.key,son.key),'down');
+ assert.equal(group(son.key,father.key),'up');
+ assert.equal(group(son.key,pid(816)),'up');
+ assert.equal(group(son.key,'clerk-000005'),'mates');
+ assert.equal(group('clerk-000005',son.key),'mates');
+ assert.equal(group('clerk-000005','clerk-000004'),'down');
+ assert.equal(group('clerk-000004',son.key),'up');
+ assert.equal(group('clerk-000004','clerk-000005'),'up');
+ assert.equal(group(father.key,'clerk-000005'),undefined);
+ const updated=structuredClone(game);
+ const rows=updated.extension.households.couples;
+ rows[1].ended={reason:'separate',month:2200};
+ rows[2].secondary=false;rows[2].promoted=2201;
+ const revised=graph(data,catalog,updated,{'clerk-000001':{name:'乙',gender:'female'},'clerk-000003':{name:'丙'}});
+ assert.equal(revised.people.get('clerk-000003').mother,'clerk-000001');
+ assert.equal(revised.people.get('clerk-000002').mother,pid(816));
+ assert.equal(JSON.stringify(v),before);
+ const preview=await load(v,{year:184},request);
+ assert(!preview.people.has('clerk-000002'));
+ assert.equal(preview.people.get(pid(521)).mates.get(pid(816)).length,1);
+ assert.equal(reads,1);
+ v.revision++;
+ const next=await load(v,null,request);
+ assert.notEqual(next,g);
+ assert.equal(reads,2);
+ const res={...v};
+ await assert.rejects(load(res,null,async()=>({revision:1})),/Stale/);
+ await load(res,null,request);
+ assert.equal(reads,3);
+ const plain=await load({revision:0,game:{},catalog},null,request);
+ assert.equal(plain.people.size,0);
+ const noBook=graph(data,catalog,{officers:{7:game.officers[7],11:game.officers[11]}});
+ assert.equal(noBook.people.size,2);
+ assert.equal(noBook.people.get(pid(521)).mates.size,0);
+ const family={people:[['a','甲'],['b','乙'],['c','丙']],edges:[['p',0,1,'R'],['p',0,2,'R']]};
+ const pair=graph(family,{}, {officers:{11:{person_id:'b'},12:{person_id:'c'}}});
+ assert(pair.sides(pair.people.get('b')).siblings.has('c'));
+ assert(!pair.people.has('a'));
+ assert.equal(reads,3);
+ console.log('Passed',index.people.size,'root traversals,',data.edges.length,'links, separate history and campaign records, cache and preview isolation.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

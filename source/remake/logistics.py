@@ -3,6 +3,7 @@
 Cargo is removed from the source at departure, counted in transit, and paid
 into one friendly destination only after an actual arrival. No ROM inputs.
 """
+from . import grain_rotation
 from collections import Counter
 from copy import copy, deepcopy
 from contextvars import ContextVar
@@ -269,7 +270,8 @@ def synchronize(game, state):
                 else:
                     home.roster.officer_ids.remove(ident)
                     state.officers[ident].faction_id=None;state.officers[ident].loyalty=0
-                    state.extension['free_locations'][str(ident)]=home.id
+                    from . import diplomacy
+                    diplomacy.displace(state, str(ident), home.id, row['owner'])
         row['officers'] = [i for i in row['officers'] if i in state.officers and state.officers[i].alive
             and state.officers[i].faction_id == row['owner'] and _home(state, i) is not None]
         if _discharged_empty(state, row):
@@ -1150,7 +1152,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
     cargo = dict(cargo,treasure=cargo.get('treasure',0))
     if (army is not None or rescue is not None) and (cargo['gold'] or cargo['reserves'] or cargo['treasure'] or not cargo['grain']):
         raise GameError('行军补给队只能运送兵粮。')
-    if not isinstance(mode, str) or mode not in {'land', 'fastest', 'river', 'sea', 'special', 'minimum_grain'}:
+    if not isinstance(mode, str) or mode == 'explore' or mode not in game._travel_modes():
         raise GameError('请选择已知的运输路线。')
     relief = None
     special = None
@@ -1258,11 +1260,14 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
         logistics_strategy.observe('escort_assignment',state,source=source.id,owner=owner,army=target_march,
                                     officer=ids[0],before=before,after=allocation,reserves=source.reserves)
     for field in _CITY_FIELDS:
+        if field == 'grain':
+            grain_rotation.load(state, 'convoy:'+str(pool['next_id']), source, cargo[field])
         setattr(source, field, getattr(source, field) - cargo[field])
     if cargo['treasure']:
         from . import treasures
         treasures.debit(state,source.id,cargo['treasure'])
     command_books.spend(state, source, 'dispatch_transport')
+    grain_rotation.load(state, 'convoy:'+str(pool['next_id']), source, grain, 'expedition')
     source.grain -= grain
     state.extension['officer_actions'].update({str(i): state.turn for i in ids})
     from . import domestic
@@ -1463,7 +1468,7 @@ def supply_shortages(state, target, gold_goal, grain_goal):
 
 def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_officers=(),
                        max_turns=None, require_return=False, economy_plan=None, seasonal=False,
-                       reserve_at_arrival=False):
+                       reserve_at_arrival=False, payroll_floors=None):
     """Choose an eligible rear escort and move real cargo through the shared order."""
     from . import transport_emergency
     owner = target.owner
@@ -1500,10 +1505,14 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
     groups, candidates = {}, []
     def grain_floor(source, policy):
         row = economy_plan.budgets.get(source.id) if economy_plan is not None else None
+        if payroll_floors is not None:
+            return max(payroll_floors[source.id][1], policy['reserve_grain'])
         return (max(row['safety_reserve'], row['minimum_export_floor'], policy['reserve_grain'])
                 + row['reserved_grain'] if row else policy['reserve_grain'])
 
     for source in state.cities.values():
+        if payroll_floors is not None and source.id not in payroll_floors:
+            continue
         if (source.owner != owner or source.id == target.id
                 or transport_capacity.dispatch_blocker(state,source,active_origins)
                 or source.id in threatened or pool['receipts'].get('city:' + source.id, 0) > state.turn
@@ -1516,7 +1525,10 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
                 or source.grain < policy['reserve_grain']
                 or _present_count(game, state, source) <= policy['reserve_officers']):
             continue
-        gold = min(gold_need, policy['max_gold'], source.gold - policy['reserve_gold'])
+        keep = policy['reserve_gold']
+        if payroll_floors is not None:
+            keep = max(keep, payroll_floors[source.id][0])
+        gold = min(gold_need, policy['max_gold'], source.gold - keep)
         grain = min(policy['max_grain'], grain_room, source.grain - grain_floor(source, policy))
         if not gold and not (grain_goal and grain > 0 and (forecast or current_grain_need)):
             continue
@@ -1538,6 +1550,10 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
         quotes = _supply_routes(game, state, owner, pairs, policy)
         by_policy[permissions] = quotes
         for source, escort, gold, grain in donors:
+            # A relief donor may satisfy the transport policy but be below
+            # its stricter payroll floor. It cannot fund an outgoing load.
+            if gold < 0:
+                continue
             policy=transport_capacity.ai_policy(state,owner,pool['cities'][source.id]['policy'],automatic=True)
             if physical:
                 choices=_safe_options(game,state,source,target,policy,quotes=quotes)
@@ -1824,6 +1840,9 @@ def _dock(game, state, row, target, *, surrender=False, terminal_tick=None):
         state.extension['officer_actions'][str(ident)] = state.turn
         _pool(state)['receipts'][str(ident)] = state.turn + RULES['receipt_turns']
     for field in ('gold', 'grain'):
+        if field == 'grain':
+            returned = row['cargo']['grain']+row['journeys'][-1]['supply']['remaining']
+            grain_rotation.unload(state, grain_rotation.unit_id(row), target, returned, remaining=returned, close=True)
         setattr(target, field, getattr(target, field) + row['cargo'][field])
     target.grain += row['journeys'][-1]['supply']['remaining']
     domestic.add_reserves(game, state, target, row['cargo']['reserves'], row['morale'])
@@ -1895,6 +1914,9 @@ def _unload(game, state, row, target):
         _reserve_before_unload(game,state,row,target)
     cargo=deepcopy(row['cargo'])
     for field in ('gold','grain'):
+        if field == 'grain':
+            grain_rotation.unload(state, grain_rotation.unit_id(row), target, cargo[field],
+                                  remaining=cargo[field]+row['journeys'][-1]['supply']['remaining'])
         setattr(target,field,getattr(target,field)+cargo[field])
     domestic.add_reserves(game,state,target,cargo['reserves'],row['morale'])
     if cargo['treasure']:
@@ -1972,6 +1994,7 @@ def rendezvous(game, state, *, tick=None):
             amount=army_relief.handoff(game,state,row,army,city,tick,amount)
         if not amount:
             continue
+        grain_rotation.handoff(state, row, army, amount)
         receive(army['supply'],amount,'convoy',row['id'],state.turn)
         cargo=dict(row['cargo'],grain=row['cargo']['grain']-amount)
         _cargo_change(row,'army_supply',cargo,tick,dict(march=army['id'],city=city))
@@ -2044,6 +2067,7 @@ def _begin_journey(game,state,row,here,target,mode,quote,*,status,reason,prepaid
         if cap is not None:
             amount=min(amount,max(0,cap-row['cargo']['grain']-journey['supply']['remaining']))
         if amount:
+            grain_rotation.load(state, grain_rotation.unit_id(row), state.cities[here], amount, 'expedition')
             state.cities[here].grain-=amount
             receive(journey['supply'],amount,'city',here,state.turn)
             game._supply_event(state,'march_resupplied',unit_kind='convoy',unit_id=row['id'],
@@ -2078,6 +2102,7 @@ def unload_for_route(game,state,row,city,target,mode,quote,rations):
     unloaded = load-cap
     _cargo_change(row,_WAYPOINT_UNLOAD,dict(row['cargo'],grain=row['cargo']['grain']-unloaded),tick,
                   dict(city=city.id,journey=len(row['journeys'])-1))
+    grain_rotation.unload(state, grain_rotation.unit_id(row), city, unloaded, remaining=load)
     city.grain += unloaded
     if not _begin_journey(game,state,row,city.id,target.id,mode,quote,
                           status='returning' if turned_back else 'outbound',
@@ -2681,7 +2706,7 @@ def validate(game, state):
             journey_fields=_JOURNEY_FIELDS | {transport_capacity.LOAD_FIELD} if weighted_load else _JOURNEY_FIELDS
             if (not isinstance(journey, dict) or set(journey) != journey_fields
                     or any(journey[k] not in state.cities for k in ('source', 'target'))
-                    or journey['mode'] not in {'land', 'fastest', 'river', 'sea', 'special', 'minimum_grain'}
+                    or journey['mode']=='explore' or journey['mode'] not in game._travel_modes()
                     or not _int(journey['departure_turn'], 1, state.turn)
                     or not _int(journey['departure_year'], 1, state.year)
                     or not _int(journey['departure_month'], 1, 12) or journey['departure_day'] not in {1, 11, 21}
@@ -2718,13 +2743,16 @@ def validate(game, state):
                     raise ValueError('Logistics land route uses water')
                 expected = evaluate_leg(game.catalog.data, raw, a, b, journey['departure_month'])
                 legs.append(departure_quote(expected, leg))
+            from .historic_roads import CHOICES
+            if journey['mode'] in CHOICES and [leg['id'] for leg in legs]!=[CHOICES[journey['mode']]]:
+                raise ValueError('Logistics named pass')
             if journey['mode'] in {'river', 'sea'} and (len(legs) != 1 or legs[0]['mode'] != journey['mode']):
                 raise ValueError('Logistics direct water route mode')
             if game._quote(quote['path'], legs) != quote:
                 raise ValueError('Logistics route arithmetic')
             if weighted_load:
                 load=journey[transport_capacity.LOAD_FIELD]
-                cap=transport_capacity.physical(game,state,quote)['physical_capacity']
+                cap=transport_capacity.physical(game,state,quote,departure=journey['departure_turn'])['physical_capacity']
                 if (not isinstance(load,dict) or set(load)!={'total','limit','policy_grain'}
                         or load['limit']!=cap or cap is not None and type(load['limit']) is not int
                         or not _int(load['total'],0,2*LIMIT)

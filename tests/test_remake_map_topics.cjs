@@ -161,3 +161,40 @@ console.log('Map 2.0: columns, single scans, convoy ownership, duplicate suppres
  assert.equal(JSON.stringify(context),input);
  console.log('Mineral sites: three separate pins, one district, no hidden hosts or virtual iron');
 }
+
+{
+ const commerce=require('../game/map-commerce.js');
+ const cargo={node:'b',from:'a',to:'c',good:'grain',amount:2,step:1,elapsed:15,days:20,
+  legs:[{city:'b',until:10},{city:'c',until:20,route:'bc',mode:'river'}]};
+ const series={seller:'wu',buyer:'shu',source:'a',target:'c',amount:1,left:3,next:8,good:'grain'};
+ const ctx={active:['a','b','c'].map(id=>({id})),catalog:{},game:{player:'shu',turn:6,
+  cities:{a:{owner:'wu'},b:{owner:'shu'},c:{owner:'shu'}},extension:{strategy_council:{industry:{
+   contracts:[series,{...series,left:0},{...series,buyer:'wei'}],
+   orders:[{seller:'wu',buyer:'shu',reason:'storm',cargo:[cargo,{...cargo,step:2}]}]}}}}};
+ const before=JSON.stringify(ctx);
+ const report=commerce.prepare(ctx);
+ assert.equal(JSON.stringify(ctx),before);
+ assert.equal(report.traffic.length,1);
+ const [route]=report.traffic;
+ assert.deepEqual([route.progress,route.held,route.leg.mode,route.amount],[.5,true,'river',200]);
+ assert.deepEqual(report.contracts,[{from:'a',to:'c',good:'grain',amount:100,months:3,due:2,held:false}]);
+ cargo.elapsed=19;
+ assert.equal(commerce.prepare(ctx).traffic[0].progress,.9);
+ console.log('Trade overlay: own outstanding contracts, current leg progress, blocked cargo and grain units verified');
+}
+
+{
+ const {siteOrder}=require('../game/map-commerce.js');
+ const report={rows:new Map(['a','b','c','d'].map(k=>[k,{}]))};
+ const game={player:'shu',cities:{a:{owner:'shu'},b:{owner:'shu'},c:{owner:'wu'},d:{owner:'neutral'}}};
+ const order=(site,op='buy',n=3,home='a')=>siteOrder(report,game,site,home,'iron_ore',op,'2',n);
+ assert.deepEqual(order('c'),['a','buy','iron_ore',{qty:'2',months:'3',peer:'c',origin:'c'}]);
+ assert.equal(order('c','sell',12)[3].peer,'c');
+ assert.equal(order('a','sell',1)[3].peer,'');
+ assert.equal(order('b','buy',6)[3].peer,'b');
+ for(const x of [order('b','sell'),order('d'),order('x'),order('c','buy',3,'c'),order('a','buy',9),order('c','move')])
+  assert.equal(x,undefined);
+ game.player='observer';
+ assert.equal(order('c'),undefined);
+ console.log('Trade pins: owned, internal, foreign, neutral, invalid terms and observer verified');
+}

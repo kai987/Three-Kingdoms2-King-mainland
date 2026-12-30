@@ -1,5 +1,6 @@
 """Goodwill journeys advance at the ten-day boundary and carry real gifts."""
 
+from . import grain_rotation
 from heapq import heappop, heappush
 from itertools import count
 from math import ceil
@@ -118,12 +119,14 @@ def _space(state, city, resource, *, game=None):
     return treasures.LIMIT - _stock(state, city, resource)
 
 
-def _deposit(state, cities, resource, amount, *, game=None):
+def _deposit(state, cities, resource, amount, *, game=None, load=None):
     for city in cities:
         moved = min(amount, _space(state, city, resource, game=game))
         if resource == 'treasure':
             treasures.credit(state, city.id, moved)
         else:
+            if resource == 'grain':
+                grain_rotation.unload(state, load, city, moved)
             setattr(city, resource, getattr(city, resource) + moved)
         amount -= moved
         if not amount:
@@ -153,6 +156,8 @@ def dispatch(game, state, city, envoy, target, score, payload):
     if resource == 'treasure':
         treasures.debit(state, city.id, amount)
     else:
+        if resource == 'grain':
+            grain_rotation.load(state, 'envoy:'+str(envoy.runtime_id), city, amount)
         setattr(city, resource, getattr(city, resource) - amount)
     record = dict(envoy=envoy.runtime_id, owner=city.owner, target=target, source=city.id,
                   departure_turn=state.turn, resource=resource, amount=amount)
@@ -176,7 +181,8 @@ def _refund(state, row, *, game=None):
     if not cities and origin is not None:
         cities = [origin]
     cities.sort(key=lambda city: (city.id != row['source'], city.id))
-    return _deposit(state, cities, resource, amount, game=game)
+    return _deposit(state, cities, resource, amount, game=game,
+                    load='envoy:'+str(row.get('envoy', row['owner']+'|'+row['source']+'|'+resource)))
 
 
 def _finish(game, state, key, row, *, success, score):
@@ -185,6 +191,9 @@ def _finish(game, state, key, row, *, success, score):
         if amount:
             refunds = diplomacy._pool(state).setdefault(REFUNDS, {})
             refund_key = '|'.join((row['owner'], row['source'], row['resource']))
+            if row['resource'] == 'grain':
+                grain_rotation.pack(state, 'envoy:'+refund_key, grain_rotation.unpack(
+                    state, 'envoy:'+str(row['envoy']), amount))
             existing = refunds.get(refund_key, {}).get('amount', 0)
             refunds[refund_key] = dict(owner=row['owner'], source=row['source'],
                                        resource=row['resource'], amount=existing + amount)
@@ -250,7 +259,8 @@ def settle(game, state, *, advance=False):
         success = (amount >= minimum and sum(_space(state, city, resource, game=game) for city in cities) >= amount
                    and (chance == 100 or chance > 0 and state.rng.next() % 200 < 2 * chance))
         if success:
-            _deposit(state, cities, resource, amount, game=game)
+            _deposit(state, cities, resource, amount, game=game,
+                    load='envoy:'+str(row.get('envoy', row['owner']+'|'+row['source']+'|'+resource)))
             gain = diplomacy.gift_gain(resource, amount, envoy.intellect, envoy.virtue,
                                         state=state, multiplier=factor, hostile=score == 0, politics=envoy.politics)
             score = diplomacy._change_relation(state, owner, target,

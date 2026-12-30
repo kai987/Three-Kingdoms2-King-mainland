@@ -1,0 +1,62 @@
+{
+  "errors": [],
+  "commands": [
+    "new"
+  ],
+  "screens": [
+    "event-1440",
+    "event-390",
+    "event-320",
+    "city",
+    "minerals",
+    "workshop",
+    "shipwright",
+    "brocade",
+    "army",
+    "council"
+  ],
+  "event1440": {
+    "paint": 462,
+    "overlap": 0,
+    "overflow": 0,
+    "footer": 838.140625
+  },
+  "event390": {
+    "paint": 123.328125,
+    "overlap": 0,
+    "overflow": 0,
+    "footer": 693.265625
+  },
+  "event320": {
+    "paint": 100,
+    "overlap": 0,
+    "overflow": 0,
+    "footer": 595.5
+  },
+  "minerals": 88,
+  "mineralsSymbols": [
+    "#oil-fire",
+    "#oil-mine",
+    "#oil-salt",
+    "#oil-well"
+  ],
+  "workshop": 228,
+  "workshopSymbols": [
+    "#oil-forge",
+    "#oil-salt",
+    "#oil-spice",
+    "#oil-stable",
+    "#oil-tea",
+    "#oil-timber",
+    "#oil-weaving"
+  ],
+  "shipwright": 19,
+  "shipwrightSymbols": [
+    "#oil-shipyard"
+  ],
+  "brocade": 3,
+  "brocadeSymbols": [
+    "#oil-weaving"
+  ],
+  "armies": 123
+}

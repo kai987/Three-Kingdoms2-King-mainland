@@ -1,4 +1,5 @@
 """Ships in store are uncrewed. Active fleets have stable IDs independent of port."""
+from . import grain_rotation
 from collections import defaultdict
 from math import ceil
 
@@ -34,6 +35,7 @@ def offload(game, state, council, key, n, seats=None):
     city = state.cities[key]
     amount = min(n, public_granary.room(game, state, city, seats))
     if amount:
+        grain_rotation.unload(state, 'quay:'+key, city, amount)
         city.grain += amount
         st.report(state, council, city.owner, key, 'unloaded', amount)
     return n - amount
@@ -44,6 +46,9 @@ def recall(state, council, f, game=None, seats=None):
     if 'cargo' in f:
         n = f['cargo'] + f['provisions']
         key = f['base']
+        if n and grain_rotation.ledger(state):
+            grain_rotation.pack(state, 'quay:'+key, grain_rotation.unpack(
+                state, grain_rotation.fleet_id(council, f), n, remaining=n, close=True))
         if game:
             invalidate(game, state)
             if n:
@@ -220,6 +225,8 @@ def execute(game,state,council,p,city,data):
             require(natural(amount, 1, maximum), '裝糧不足、超載或目的地倉位不足。')
         command_books.spend(state,city,'strategy')
         if escort:
+            if grain_rotation.ledger(state):
+                grain_rotation.load(state, grain_rotation.fleet_id(council, f), city, amount+provisions)
             city.grain -= amount + provisions
             f.update(cargo=amount, provisions=provisions)
             st.report(state, council, city.owner, key, 'loaded', amount)
@@ -310,6 +317,9 @@ def deliver(state, game, council, f, seats):
     target = state.cities[f['target']]
     amount = min(f['cargo'], public_granary.room(game, state, target, seats))
     if amount:
+        if grain_rotation.ledger(state):
+            grain_rotation.unload(state, grain_rotation.fleet_id(council, f), target, amount,
+                                  remaining=f['cargo'] + f['provisions'])
         f['cargo'] -= amount
         target.grain += amount
         st.report(state, council, f['owner'], f['base'], 'sent', amount)
@@ -413,6 +423,7 @@ def _advance(game,state,council,routes,rules,seats):
                 deliver(state, game, council, f, seats)
             elif f['mission']=='escort':
                 n=min(st.HULLS[f['hull']][2],city.grain//4,public_granary.room(game,state,target))
+                grain_rotation.move(state, city, target, n)
                 city.grain-=n
                 target.grain+=n
                 st.report(state,council,f['owner'],city.id,'sent',n)

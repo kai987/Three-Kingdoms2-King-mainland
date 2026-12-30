@@ -1,4 +1,5 @@
 'use strict';
+const revealCouncilTab=require('../../tests/council_navigation.cjs');
 const {chromium}=require('../browser-tests/node_modules/playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const root='build/ages25',child=fs.readFileSync(root+'/child.txt','utf8');
@@ -27,6 +28,7 @@ async function test(browser,locale){
   assert.doesNotMatch(await el('#dialog').innerText(),/220年|壽命|寿命/);
   await page.keyboard.press('Escape');
   await el('#strategy-open').click();
+  await revealCouncilTab(el('#strategy [data-tab=family]'));
   await el('#strategy [data-tab=family]').click();
   const field=k=>el('#strategy [name='+k+']');
   await field('union').waitFor();

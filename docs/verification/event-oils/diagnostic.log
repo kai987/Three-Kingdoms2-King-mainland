@@ -1,0 +1,23 @@
+Before the art change: c59b973af2e3fcbd71336ef672717dbcafeef453
+Recorded {"stock":69876,"impact":1481,"after":169890,"effects":{"moved":{"gold":2700,"grain":0,"population":146200,"reserves":1200},"lost":{"gold":900,"grain":24100,"population":50700,"reserves":400},"loot":{"gold":50000,"grain":97416,"treasure":96},"town_before":3,"town_after":1,"damage_before":0,"damage_after":50}}
+First run
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5156:1 › published event backdrops decode from the verified web build (13.2s)
+  ✘  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5192:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (41.1s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:5548:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state (22.1s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5156:1 › published event backdrops decode from the verified web build (13.4s)
+  ✘  5 [touch-chromium] › tests/browser_ui.spec.mjs:5192:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (41.3s)
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:5548:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state (24.8s)
+    Expected: "300"
+    Received: "2385"
+    Expected: "300"
+    Received: "2385"
+  2 failed
+  4 passed (2.8m)
+After updating the underage officer reserve expectation
+  ✘  1 [desktop-chromium] › tests/browser_ui.spec.mjs:5192:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (27.4s)
+  ✘  2 [touch-chromium] › tests/browser_ui.spec.mjs:5192:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (28.3s)
+    -   "grain": 97595,
+    +   "grain": 97416,
+    -   "grain": 97595,
+    +   "grain": 97416,
+  2 failed

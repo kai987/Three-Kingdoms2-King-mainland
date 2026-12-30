@@ -213,7 +213,8 @@ def advance(game, state):
     Residents join normal consumption after settlement. Each origin and host
     is bounded to one batch per turn. Slots are consumed as the batch proceeds.
     """
-    from . import seismic_damage, strategic_granary
+    from . import seismic_damage, strategic_granary, han_autonomy
+    modern = han_autonomy.FIELD in state.extension
     ledger = sites(state)
     origins = []
     for key in sorted(ledger):
@@ -227,19 +228,26 @@ def advance(game, state):
             continue
         if not site['damage']:
             home = min(site['waiting'], _home_room(state, key))
+            if modern:
+                home = min(home, capacity(state, han_autonomy.ready(state,key)), batch(state,key))
             if home:
                 house(state, key, home, assisted=False)
                 game._note(state, f'{game.catalog.map_cities[key]["name"]}修復民居，{home}人返鄉。')
-        if site['waiting'] and state.cities[key].owner != 'neutral':
+        if site['waiting'] and (modern or state.cities[key].owner != 'neutral'):
             origins.append(key)
     if not origins:
         return
 
     # Only this pass may share route and food quotes. A new turn, occupation,
     # repair, shipment or population change requires a new snapshot.
-    edges = _neighbors(game, state, set(origins))
+    edges = _neighbors(game, state, set(origins), cross_border=True) if modern else _neighbors(game, state, set(origins))
     with strategic_granary.quote_commitments(state):
-        slots = {key: _host_room(state, key) for key in sorted(set().union(*edges.values()))}
+        targets = sorted(set().union(*edges.values()))
+        if modern:
+            danger = han_autonomy.threatened(state)
+            slots = {key: han_autonomy.host_room(game,state,key,danger) for key in targets}
+        else:
+            slots = {key: _host_room(state,key) for key in targets}
     for source in origins:
         dest = min(edges[source], key=lambda key: (-slots[key], key), default=None)
         if dest is None or not slots[dest]:

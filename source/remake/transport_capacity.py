@@ -196,16 +196,30 @@ def base_capacity(state):
     return 5_000 * (grain_units.CURRENT if state.extension.get(grain_units.FIELD) == grain_units.CURRENT else 1)
 
 
-def physical(game, state, quote, *, stages=None):
+def physical(game, state, quote, *, stages=None, departure=None):
     """Use the actual directional stages, with embark and waiting excluded."""
     rules = game.catalog.data.get('travel_rules', {})
+    from . import public_works
     modes, limiting = set(), None
+    built = public_works.records(state)
     for leg in quote['routes']:
+        # Include the towpath and landings of this river leg. A separate
+        # approach road still constrains the convoy at its own capacity.
+        river_bonus = 0
+        if built and leg.get('mode') == 'river':
+            river_bonus = public_works.river_bonus(state, leg['id'], departure)
         for kind, _, place in logistics_rules.located_parts(leg, rules, stages):
             if kind not in RATIOS:
                 continue
             modes.add('river' if kind.startswith('river_') else 'sea' if kind == 'sea' else 'land')
             value = leg['plateau']['capacity'] if kind=='mountain' and leg.get('plateau') else RATIOS[kind]
+            if kind=='mountain' and game.catalog.data.get('historic_roads'):
+                from .historic_roads import capacity
+                value = capacity(leg,value)
+            if kind == 'mountain' and built:
+                value = min(100, value + public_works.road_bonus(state, leg['from'], leg['to'], departure, route=leg['id']))
+            elif river_bonus:
+                value += river_bonus
             if limiting is None or value < limiting['percent']:
                 limiting = dict(route=leg['id'], source=leg['from'], target=leg['to'],
                                 mode=kind, stage=place, percent=value)

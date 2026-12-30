@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+export PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="source:tests"
+python3 -B -m unittest -v test_remake_civic test_remake_ci_shards test_remake_family_ai test_remake_family_changes \
+ test_remake_officer_bonds test_remake_households test_remake_family_ages test_remake_clerk_pool test_remake_civil_staff \
+ test_remake_events test_remake_event_transitions test_remake_payroll_defense test_remake_operations test_remake_fiscal \
+ test_remake_winter_supply test_remake_winter_transport test_remake_logistics test_remake_strategic_ai test_remake_domestic \
+ test_remake_command_books test_remake_campaign test_remake_save_transfer test_remake_ten_day_calendar \
+ test_remake_diannong test_remake_public_works test_remake_web_build.EventSceneStaticBoundaries test_remake_hot_lookups test_remake_treasures
+for name in events strategy civil_staff dialogue officer_choices officer_controls officer_selection order_confirm; do
+ node "tests/test_remake_$name.cjs"
+done
+python3 -B tools/civic/test_sale.py -v

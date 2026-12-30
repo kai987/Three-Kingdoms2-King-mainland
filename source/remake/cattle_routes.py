@@ -12,6 +12,18 @@ from . import (agriculture as ag, diplomacy, dynamic_diplomacy, market_borders,
 MAX_DAYS = 180
 MAX_COST = 240
 
+# Common exact units for surveyed distances, river speeds and seasonal winds.
+# An unusual speed can still contribute a fractional tick. Never round a leg.
+DAY_UNITS = 63_000 * 11 * 4
+FEE_UNITS = 10_000
+
+
+def _units(value, scale):
+    divisor = value.denominator
+    if scale % divisor:
+        return value * scale
+    return value.numerator * (scale // divisor)
+
 
 class Leg(NamedTuple):
     key: str
@@ -68,7 +80,11 @@ def network(game,state,buyer):
         hits = regional_hazards.current(state)
         routes,closed = [],{}
         memo['route_data'] = {}
+        trial=game.catalog.data.get('historic_roads')
         for r in game._known_routes(state):
+            if trial and r['id']=='yinping:shujun:land':
+                closed[r['id']]='passage'
+                continue
             a,b = r['from'],r['to']
             if a not in state.cities or b not in state.cities:
                 continue
@@ -89,6 +105,20 @@ def network(game,state,buyer):
                 dynamic_diplomacy.remaining(state,'commerce',buyer,other) or diplomacy.allied(state,buyer,other) or historical_allied(state,buyer,other)):
             transit.add(other)
     denied = route_network.denied(game,state,buyer,permitted=frozenset(transit|{'neutral'}))
+    # The physical graph lives only for this read batch. Buyers with the
+    # same closures share immutable inbound lists but keep separate rights.
+    key = ('cattle_inbound', denied)
+    if key in memo:
+        incoming, edges, refusals = memo[key]
+    else:
+        incoming, edges, refusals = _filter_graph(routes, closed, denied)
+        memo[key] = incoming, edges, refusals
+    result = Network(buyer,incoming,edges,transit,conflicts,refusals)
+    memo['graph',buyer] = result
+    return result
+
+
+def _filter_graph(routes, closed, denied):
     incoming,edges,refusals = defaultdict(list),{},dict(closed)
     for edge in routes:
         if edge.key in denied:
@@ -96,9 +126,7 @@ def network(game,state,buyer):
         else:
             incoming[edge.target].append(edge)
             edges[edge.source,edge.key] = edge
-    result = Network(buyer,incoming,edges,transit,conflicts,refusals)
-    memo['graph',buyer] = result
-    return result
+    return incoming, edges, refusals
 
 
 def excluded(game,state,city):
@@ -144,6 +172,10 @@ def shared(game,edge):
     if edge.mode!='land':
         return False
     pair=tuple(sorted((edge.source,edge.target)))
+    if data.get('diannong_seats'):
+        from .diannong import BORDERS
+        if pair in BORDERS:
+            return True
     return pair in data.get('additional_market_borders',()) or market_borders.adjacent(
         data['start_year']*100+data['start_month'],*pair)
 
@@ -163,7 +195,8 @@ def search(game,state,target,graph):
     key = ('tails',graph.buyer,graph.profile,target)
     if key in memo:
         return memo[key]
-    pending = [(F(0),F(0),0,target,())]
+    max_days, max_fee = MAX_DAYS * DAY_UNITS, MAX_COST * FEE_UNITS
+    pending = [(0,0,0,target,())]
     seen = defaultdict(list)
     result = defaultdict(list)
     while pending:
@@ -175,8 +208,12 @@ def search(game,state,target,graph):
             origin = edge.source
             if origin==target or any(x.source==origin for x in tail):
                 continue
-            d,f,b = days+edge.days,fee+edge.mileage,fixed+edge.booking
-            if d>MAX_DAYS or f+b>MAX_COST:
+            d = days + _units(edge.days, DAY_UNITS)
+            if d > max_days:
+                continue
+            f = fee + _units(edge.mileage, FEE_UNITS)
+            b = fixed + edge.booking
+            if f + b * FEE_UNITS > max_fee:
                 continue
             path = (edge,)+tail
             result[origin].append(path)

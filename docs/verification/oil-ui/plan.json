@@ -1,0 +1,7 @@
+{
+ "baseline": "648116780cb3b4180e184ae29894b3525b20ef96", "branch":"codex/oil-interface",
+ "order":["settlements and facilities","terrain","units and transport","dialogs and event scenes"],
+ "themes":["court","oil"],"locales":["zh-Hant","ja"],"widths":[1440,390,320],
+ "map":{"smoothingPercent":75,"portWidth":2.8,"openings":30,"projections":2},
+ "limits":{"changedSurveyPaths":0,"movedPins":0,"mutatingCommandsOnSwitch":0,"errors":0,"horizontalOverflowPx":1}
+}

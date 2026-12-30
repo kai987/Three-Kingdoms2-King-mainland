@@ -5,6 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'source'))
+from remake.works_catalog import EVENTS, PLANS, SOURCES
+from remake.public_works import budget, effect_details
 from remake.youzhou import CHAPTERS as YOUZHOU
 from remake.history_arc import STORIES, SURRENDER, DEATH, RAIDS, SPIRIT, EXPEDITIONS, FRIENDLY
 
@@ -107,7 +109,22 @@ def refresh(file,start,end,rows):
         path.write_text(new)
 
 
+def memorial(w):
+    return dict(counts=[0,0,1], front=False, title=w.title, text=w.account,
+                sources=[[w.source, SOURCES.get(w.source, 'https://zh.wikisource.org/wiki/'+w.source)]],
+                works=dict(crew=w.crew, months=w.months, gold=budget(w, {}), grain=w.grain,
+                           materials=w.materials))
+
+
 if __name__=='__main__':
+    refresh('events.js','// BEGIN work-scenes',' // END work-scenes',
+            ['  '+k+':'+json.dumps(dict(city=w.city,title=w.title,gain=w.gain,**effect_details(k)),
+                                   ensure_ascii=False,separators=(',',':'))+',' for k,w in PLANS.items()])
+    refresh('serve.py','# BEGIN work-scenes','                   # END work-scenes',
+            ["                   'works-"+k+"'," for k in PLANS])
+    refresh('events.js','// BEGIN public-works',' // END public-works',
+            ['  '+k+':'+json.dumps(memorial(w),ensure_ascii=False,separators=(',',':'))+','
+             for k,w in EVENTS.items()])
     refresh('events.js','// BEGIN history-arc',' // END history-arc',
             ['  '+k+':'+json.dumps(entry(s),ensure_ascii=False,separators=(',',':'))+','
              for k,s in STORIES.items()])

@@ -1,0 +1,10 @@
+{
+  "base": "d47d8e095ed0f865a411908deb0e1d9591fabace",
+  "scope": ["family portrait alignment", "historical princess monograms"],
+  "fixture": "tools/kin38/family.py",
+  "fixture_sha256": "50c03106402ea3f10f12775f04349c0fc147fc2c2b163879d617b7e87f2ea7ed",
+  "viewports": [[1410,900],[390,844]],
+  "locales": ["zh-Hant","ja"],
+  "requirements": {"max_horizontal_offset_css_px":0.5,"wrong_monograms":0,"overflowing_monograms":0,"missing_samples":0,"browser_errors":0},
+  "excluded": ["portrait artwork", "simulation", "saved data", "other resource labels", "release"]
+}

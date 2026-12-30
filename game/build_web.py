@@ -156,6 +156,13 @@ def verify_canal_art(assets):
             or record.get('outputs') != files or len(files) != 21):
         raise ValueError('Stale canal art. Run node game/render_canals.cjs with the current extent grid')
 
+    beds = json.loads(safe_read(HERE, 'map-source/canal-beds.json'))
+    rendered = {name: sha256(body) for name, body in assets.items()
+                if name == 'map-canal-beds.js' or name.startswith('assets/map-waterworks/')}
+    if (beds.get('inputs') != {name: sha256(assets[name]) for name in ('map-canal-data.js', 'map-gis-data.js')}
+            or len(rendered) != 41 or beds.get('outputs') != rendered):
+        raise ValueError('Stale seasonal canal beds. Run node tools/rain36/render.cjs with the 5.54 atlas')
+
 
 def verify_seasons(assets):
     record = json.loads(safe_read(HERE, 'map-source/seasons.json'))
@@ -239,6 +246,11 @@ def rewrite_html(raw, assets=None):
 
         tag = re.sub(r'\b' + attribute + r'\s*=\s*([\"\'])([^\"\']*)\1',
                      version_url, tag, flags=re.IGNORECASE)
+        if (assets and match[1].lower() == 'script'
+                and re.search(r"""\bsrc\s*=\s*(["'])campaign-ui\.js(?:[?#][^"']*)?\1""", tag, re.I)):
+            oils = {k: sha256(v) for k, v in assets.items() if k.startswith('assets/oil/')}
+            if oils:
+                tag = tag[:-1] + ' data-oil-set="' + sha256(json_bytes(oils)) + '">'
         if (assets and 'map-landscape.js' in assets and match[1].lower() == 'script'
                 and re.search(r"""\bsrc\s*=\s*(["'])map-landscape\.js(?:[?#][^"']*)?\1""", tag, re.I)):
             tag = re.sub(r"""\sdata-(?:seasons|forts|detail|marine|gis)\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)

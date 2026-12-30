@@ -1,0 +1,90 @@
+首次專項檢查的兩個失敗及修正
+產業驗證需要在換旬後讀取上旬紀錄。修正測試的檢查時點，保留正式存檔驗證。
+冰雹三級的既有流離率是萬分之 120。依此修正單項及與水災複合的預期值。
+ERROR: test_anniversary_uses_one_batch_and_real_stocks (test_remake_irrigation.Irrigation.test_anniversary_uses_one_batch_and_real_stocks)
+ValueError: Invalid strategy council
+FAIL: test_water_damage_displacement_compound_and_carry (test_remake_irrigation.Irrigation.test_water_damage_displacement_compound_and_carry)
+AssertionError: 120 != 150
+FAILED (failures=1, errors=1)
+
+focus
+test_anniversary_uses_one_batch_and_real_stocks (test_remake_irrigation.Irrigation.test_anniversary_uses_one_batch_and_real_stocks) ... ok
+test_canal_dispatch_and_joint_construction (test_remake_irrigation.Irrigation.test_canal_dispatch_and_joint_construction) ... ok
+test_labor_shortage_stops_service_and_prepaid_repair_waits (test_remake_irrigation.Irrigation.test_labor_shortage_stops_service_and_prepaid_repair_waits) ... ok
+test_legacy_water_history_and_dated_capacity (test_remake_irrigation.Irrigation.test_legacy_water_history_and_dated_capacity) ... ok
+test_live_calendar_replays_after_annual_service (test_remake_irrigation.Irrigation.test_live_calendar_replays_after_annual_service) ... ok
+test_no_free_fields_dormancy_repair_and_orders (test_remake_irrigation.Irrigation.test_no_free_fields_dormancy_repair_and_orders) ... ok
+test_shared_catchment_and_cache (test_remake_irrigation.Irrigation.test_shared_catchment_and_cache) ... ok
+test_water_damage_displacement_compound_and_carry (test_remake_irrigation.Irrigation.test_water_damage_displacement_compound_and_carry) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 12.216s
+
+OK
+
+verify
+60 openings, 10 full commissions and annual payments, 13 benefit checks, 2600 water rolls passed
+
+broad
+{"exact": 801, "patterns": 103, "terms": 66, "names": 2584}
+==> build/works2/check/chronology.log <==
+......................................................................................................................
+----------------------------------------------------------------------
+Ran 118 tests in 94.818s
+
+OK
+
+==> build/works2/check/dialogue.log <==
+dialogue: all 240 events, 73 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+
+==> build/works2/check/events.log <==
+events: 240 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+
+==> build/works2/check/hazards.log <==
+.....................................................................................................................
+----------------------------------------------------------------------
+Ran 117 tests in 49.618s
+
+OK
+
+==> build/works2/check/loading_cover.log <==
+209 covers selected the expected playable factions exactly once
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+
+==> build/works2/check/map_military.log <==
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+
+==> build/works2/check/order_confirm.log <==
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+
+==> build/works2/check/strategy.log <==
+Map 5.25: one projection, blocked, delivered, returning, fresh orders and marching days passed
+Map 5.36 naval orders, changes en route, phase report and old campaign controls passed
+
+==> build/works2/check/supply.log <==
+.....................................................................................................
+----------------------------------------------------------------------
+Ran 101 tests in 87.461s
+
+OK
+
+==> build/works2/check/transport.log <==
+.....................................................................................
+----------------------------------------------------------------------
+Ran 85 tests in 56.420s
+
+OK
+
+extra-final
+..........................................
+----------------------------------------------------------------------
+Ran 42 tests in 63.163s
+
+OK
+
+web
+{"files": 6199, "bytes": 2142682082, "commit": "82e11e4b62bb50c4edf3ddb65bea38a7c10e8394", "content_sha256": "e96e32fd2da234d2a876f1ddb3d83b5d0d1c36a14073ccca5658bf8a94682e2c"}
+
+smoke
+desktop 30 unmasked covers, 263 selected, 40 unique decoded banners, proposal and completion panoramas, 234 Chengdu, 149 gold, 540 grain, 9 shifts, confirmation, byte-identical reload, Japanese pass
+touch 30 unmasked covers, 263 selected, 40 unique decoded banners, proposal and completion panoramas, 234 Chengdu, 149 gold, 540 grain, 9 shifts, confirmation, byte-identical reload, Japanese pass

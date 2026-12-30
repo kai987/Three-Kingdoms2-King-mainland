@@ -71,7 +71,14 @@ class HistoricalFrontTests(TestCase):
                 preview = session.preview_city(key, city)['city']
                 self.assertEqual(sum(p['troops'] for p in preview['officers']), amount)
             view = session.command('new', dict(faction='wei', seed=2026), 0)['catalog']
-            self.assertEqual(view['faction_resources']['wei']['troops'], 254_000)
+            # Cao Xian is not yet 15. Her planned soldiers remain in Wei's reserves.
+            cat = session.game.catalog
+            stocks, plan = cat.opening_garrisons
+            held = plan['san14-candidate-0509']
+            self.assertEqual(held, 362)
+            planned = sum(s['reserves'] for k,s in stocks.items() if cat.data['initial_owners'][k]=='wei')
+            self.assertEqual(view['faction_resources']['wei']['reserves'], planned + held)
+            self.assertEqual(view['faction_resources']['wei']['troops'] + held, 254_000)
             self.assertEqual(view['faction_resources']['wu']['troops'], 68_000)
             report = session.military_map(str(session.revision))['cities']
             self.assertEqual(max(report, key=lambda c: report[c]['active']), 'nanjun')

@@ -4,7 +4,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from remake import cyclones, regional_hazards as hazards, road_disasters, world_campaign as world
-from remake.campaign import Campaign
+from remake.campaign import Campaign, Catalog
 from remake.session import CampaignSession
 from test_remake_survey_march import distance, find
 import json
@@ -25,7 +25,9 @@ class IslandTests(TestCase):
         self.assertEqual(old.data['travel_routes'],new.data['travel_routes'][:-1])
         self.assertEqual(old.rules.runtime_capacity,1228)
         self.assertEqual(len(old.by_id),len(base.by_id)+136)
-        self.assertEqual(len(old.data['travel_routes']),len(base.data['travel_routes'])+92)
+        mainland = Catalog(base.path, playable=True, previous_seats=True)
+        self.assertEqual(len(old.data['travel_routes']),len(mainland.data['travel_routes'])+92)
+        self.assertTrue({'piling', 'xiangcheng'}.isdisjoint(old.map_cities))
         for catalog in (old,s.surveyed_catalog(old)):
             prior=Campaign(catalog,record_journal=False)
             prior.command('new',dict(faction='realm_gaya',seed=156,disaster_rules_version=20,weather_rules_version=23),0)
@@ -76,7 +78,12 @@ class IslandTests(TestCase):
         self.assertEqual(leg['sea_km'],round(distance(service['path'][1]),1))
         self.assertEqual(leg['distance_km'],407.9)
         self.assertEqual(road_disasters.endpoints(key),('mokji','zhouhu'))
-        self.assertEqual(old.data['initial_city_resources'],data['initial_city_resources'])
+        v13 = world.expand(base, s._world_pack, legacy=13)
+        for k in world.SITES:
+            self.assertEqual(old.data['initial_city_resources'][k], v13.data['initial_city_resources'][k])
+            self.assertEqual(data['initial_city_resources'][k], world.stock(k))
+        for k in old.data['initial_city_resources'].keys() - world.SITES.keys():
+            self.assertEqual(old.data['initial_city_resources'][k], data['initial_city_resources'][k])
         self.assertIn('mokji',data['travel_hazards']['coastal_cities'])
         self.assertNotIn('mokji',old.data['travel_hazards']['coastal_cities'])
         from remake import cattle_routes

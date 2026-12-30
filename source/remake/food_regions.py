@@ -1,11 +1,11 @@
 """District food potential. Shares are scenario parameters, not historical census data."""
-from . import farmland, regional_hazards
+from . import farmland, regional_hazards, public_works
 
 # Percentages of the non-pastoral share: household, inland, nearshore.
 SAMPLES = dict(wujun=(3,12,5), hepu=(3,4,16), zhouhu=(6,0,18), liaodong=(3,4,7),
                nanjun=(3,12,0), jianning=(5,8,0), shujun=(4,4,0), yingchuan=(4,2,0),
                wuwei=(2,1,0), shangjun=(2,2,0), danhan=(0,0,0), zhangbei=(0,0,0))
-WET = frozenset(('wujun wuxing kuaiji linhai jianan hefei lujiang jiujiang guangling poyang yuzhang danyang chaisang '
+WET = frozenset(('wujun piling wuxing kuaiji linhai jianan hefei lujiang jiujiang guangling poyang yuzhang danyang chaisang '
                  'nanjun jiangxia wuchang changsha wuling yiyang hengyang xiangdong qichun nanhai hepu jiaozhi '
                  'gaoliang cangwu jiuzhen rinan funan oceo linyi').split())
 HILLS = frozenset('jianning yunnan yongchang yuexi zangke zhuti nanguang xinggu wenshan hanjia'.split())
@@ -104,10 +104,10 @@ def outbreak(state,key,row):
 def share(game, state, key, total):
     from . import city_development, city_economy
     row = state.extension['city_development']['cities'][key]
-    d = farmland.district(game,key)
+    d = farmland.district(game,key,state)
     if not d.share:
         return 0
     workers, _ = city_development.field_workers(game,state,key,row['population'],city_economy.town_level(game,state,key))
     a,b = farmland._worked(d,row['cropland'],workers)
-    crop, herd = farmland._rate(d,row['land'],state.month)
+    crop, herd = farmland._rate(d, row['land'], state.month, public_works.crop_bonus(state, key))
     return total*b*herd//max(1,a*crop+b*herd)

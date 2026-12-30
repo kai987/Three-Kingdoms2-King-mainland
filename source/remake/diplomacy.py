@@ -1,5 +1,6 @@
 """Faction diplomacy, captives and treaties in the ten-day campaign."""
 
+from . import grain_rotation
 from . import public_granary
 from . import command_books, grain_relief, logistics, officer_relations, succession, treasures
 from . import grain_units
@@ -21,6 +22,7 @@ CURRENT_STAGES = ((100, 'intimate'), (70, 'friendly'), (NORMAL, 'normal'),
                   (30, 'discord'), (1, 'hostile'), (0, 'hateful'))
 LIMITS = {'gold': (5000, 100), 'grain': (20000, 400), 'treasure': (9, 1)}
 PARAMETERS = {
+    'bargain': {'risk', 'partner_city', 'give', 'take', 'pact', 'attack_city', 'spouses', 'secondary'},
     'goodwill': {'resource', 'amount'},
     'alliance': {'duration'},
     'return_captives': {'prisoner'},
@@ -175,10 +177,25 @@ def capture(state, officer, *, city, captor, origin):
     return True
 
 
+def displace(state, key, city, origin):
+    """Remember the last actual employer, including before family mode is enabled."""
+    state.extension['free_locations'][key] = city
+    if origin and origin != 'neutral':
+        _pool(state).setdefault('displaced', {})[key] = origin
+
+
 def synchronize(game, state):
     data = state.extension.get(KEY)
     if data is None:
         return
+    # Normal recruitment or death also ends the preceding displacement.
+    if 'displaced' in data:
+        displaced = data['displaced']
+        for key in list(displaced):
+            if key not in state.extension['free_locations']:
+                del displaced[key]
+        if not displaced:
+            del data['displaced']
     ended = state.extension['ended_factions']
     defensive_coalitions.prune(state)
     dynamic.prune(state)
@@ -191,7 +208,7 @@ def synchronize(game, state):
         officer = state.officers[ident]
         if not officer.alive or row['origin'] in ended or row['captor'] in ended or state.cities[row['city']].owner != row['captor']:
             if officer.alive:
-                state.extension['free_locations'][key] = row['city']
+                displace(state, key, row['city'], row['origin'])
             del data['prisoners'][key]
     for ally in list(data['requests']):
         if not requested_target(state, ally):
@@ -304,10 +321,10 @@ def view(game, state):
         if modern(state):
             result['version'] = CURRENT
         return result
-    return command_options(game, state, state.player)
+    return command_options(game, state, state.player, exchange=True)
 
 
-def command_options(game, state, owner, *, hostile=None, council=None, candidates=None):
+def command_options(game, state, owner, *, hostile=None, council=None, candidates=None, exchange=False):
     result = dict(max_turns=MAX_TURNS, can_command=False, cities=[], targets=[])
     own = _holdings(state, owner) if council is None else council.sorted_cities.get(owner)
     if not own:
@@ -369,6 +386,11 @@ def command_options(game, state, owner, *, hostile=None, council=None, candidate
             if target['id'] in trades:
                 target['trade'] = trades[target['id']]
                 target['actions']['trade'] = True
+    if exchange and result['cities']:
+        from . import diplomatic_exchange
+        if hostile is None:
+            hostile = active_conflicts(state)[1]
+        result['exchange'] = diplomatic_exchange.board(game, state, travelling, result['targets'], hostile)
     return result
 
 
@@ -453,6 +475,8 @@ def _goodwill(state, city, envoy, target, other, score, payload, *, game=None):
         dest = next((c for c in destinations if gift_space(game, state, c, kind) >= amount), None)
         if dest is None or getattr(city, kind) < amount:
             raise GameError('資源不足，或對方沒有足夠的庫存空間。')
+        if kind == 'grain':
+            grain_rotation.move(state, city, dest, amount)
         setattr(city, kind, getattr(city, kind)-amount)
         setattr(dest, kind, getattr(dest, kind)+amount)
     gain = gift_gain(kind, amount, envoy.profile.intellect, envoy.profile.virtue)
@@ -493,6 +517,7 @@ def _accept_surrender(game, state, owner, target, other):
         dest = next((city for city in candidates if public_granary.room(game, state, city) >= grain), None)
         if dest is None:
             raise GameError('對方城池沒有空間收回隨軍糧，無法完成受降。')
+        grain_rotation.unload(state, grain_rotation.unit_id(march), dest, grain, remaining=grain, close=True)
         dest.grain += grain
         marches.remove(march)
         if received is not None:
@@ -589,13 +614,16 @@ def _request_grain(game, state, owner, target, city, amount, stocks=None):
     reason = _grain_aid_reason(state, owner, target, amount, stocks)
     number = records[key] = records.get(key, 0) + 1
     if reason == 'accepted':
+        items = []
         remaining = amount
         for surplus, donor in stocks:
             transfer = min(surplus, remaining)
+            items.extend(grain_rotation.take(state, donor, transfer))
             donor.grain -= transfer
             remaining -= transfer
             if not remaining:
                 break
+        grain_rotation.deposit(state, city, items)
         city.grain += amount
     success = reason == 'accepted'
     score = _request_result(state, owner, target, success)
@@ -648,7 +676,8 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
     except (TypeError, ValueError):
         raise GameError('請選擇可行動的本城使者。') from None
     own, other = _holdings(state, owner), _holdings(state, target)
-    available = {o.runtime_id:o for o in _envoys(state, city, game._march_ids(state))}
+    away = game._march_ids(state)
+    available = {o.runtime_id:o for o in _envoys(state, city, away)}
     if ident not in available or not other:
         raise GameError('請選擇可行動的本城使者及仍有城池的勢力。')
     envoy = available[ident]
@@ -674,8 +703,11 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
         if not aid.get(key, {}).get('amount'):
             raise GameError('該城未面臨缺糧，或本方有足夠的糧可及時調撥。')
     option = _options(game, state, owner, target, own, other, aid.values())
-    if modern(state) and (action in dynamic.ACTIONS or action == 'surrender'):
-        dynamic.options(state, owner, option, active_conflicts(state)[1])
+    if action == 'bargain' or (modern(state) and (action in dynamic.ACTIONS or action == 'surrender')):
+        hostile = active_conflicts(state)[1]
+        dynamic.options(state, owner, option, hostile)
+    if action == 'bargain' and player_turn:
+        option['actions']['bargain'] = True
     if not option['actions'].get(action):
         raise GameError('目前外交感情或戰局條件不符合。')
     command_books.require(state, owner, 'diplomacy')
@@ -690,7 +722,12 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
         return
     details = {}
     event_city = city_id
-    if action in dynamic.ACTIONS:
+    if action == 'bargain':
+        from . import diplomatic_exchange
+        command_books.spend(state, city, 'diplomacy')
+        success = diplomatic_exchange.settle(game, state, city, other, ident, payload, option, away, hostile)
+        score = relation(state, owner, target)
+    elif action in dynamic.ACTIONS:
         score = dynamic.sign(state, city, target, other, action)
     elif action == 'goodwill':
         score = _goodwill(state, city, envoy, target, other, score, payload, game=game)
@@ -734,10 +771,11 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
             _accept_surrender(game, state, owner, target, other)
     if current and action in {'return_captives', 'request_attack', 'surrender'}:
         score = _request_result(state, owner, target, success)
-    command_books.spend(state, state.cities[city_id], 'diplomacy')
+    if action != 'bargain':
+        command_books.spend(state, state.cities[city_id], 'diplomacy')
     state.extension['officer_actions'][str(ident)] = state.turn
     result = '達成' if success else '遭拒'
-    names = {'truce':'停戰','renounce':'解盟','passage':'借道','commerce':'通商協定',
+    names = {'bargain':'綜合交涉','truce':'停戰','renounce':'解盟','passage':'借道','commerce':'通商協定',
              'goodwill':'親善','alliance':'同盟','return_captives':'歸還俘虜',
              'request_attack':'請求攻擊','request_grain':'請求糧援','surrender':'勸告投降'}
     game._note(state, f'{game.person_name(state, ident)}向{target_name}提出{names[action]}，結果：{result}。')
@@ -753,7 +791,7 @@ def validate(game, state):
     data = state.extension[KEY]
     factions = set(game.catalog.factions) - {'neutral'}
     required = {'relations', 'treaties', 'prisoners', 'requests'}
-    sections = {'grain_aid', defensive_coalitions.FIELD}
+    sections = {'grain_aid', 'displaced', defensive_coalitions.FIELD}
     if modern(state):
         from . import diplomacy_envoys
         sections.update(dynamic.FIELDS)
@@ -773,6 +811,10 @@ def validate(game, state):
             if (len(pair)!=2 or pair[0]>=pair[1] or not set(pair)<=factions or type(value) is not int
                     or not (state.turn+1 if name=='treaties' else 0)<=value<=cap):
                 raise ValueError('Invalid diplomatic relation or treaty')
+    for key, origin in data.get('displaced', {}).items():
+        if (key not in state.extension['free_locations'] or not isinstance(origin, str)
+                or origin not in factions or key in data['prisoners']):
+            raise ValueError('Invalid displaced officer')
     for key, row in data['prisoners'].items():
         ident = deserialize_officer_ref(key, game.catalog.rules)
         officer = state.officers.get(ident)

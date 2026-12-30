@@ -1,0 +1,466 @@
+[
+  {
+    "file": "campaigns/184-02.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 130,
+    "save": "12ed9a688b106b4204ad0f08d58e0279a1eae87664437d2b0ce883fd6d088bd7"
+  },
+  {
+    "file": "campaigns/184-02.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 207,
+    "save": "a58ffa0af531bc8f9347961f5c517519c3683467a50397973d4e8a205adf7773"
+  },
+  {
+    "file": "campaigns/188-06.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 131,
+    "save": "18b7134091b6e9790bcd5e876a56c9457f970a37ca527e1f7fa91ab0c2f23751"
+  },
+  {
+    "file": "campaigns/188-06.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 208,
+    "save": "94c500d266833dd8327a162e002ba56b0715963fe8498e23b045f841123cf10e"
+  },
+  {
+    "file": "campaigns/190-01.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 131,
+    "save": "3490178f4e64a1a30f755d79fdc4f14a142e9ad7d5b68da6779b5df8c6560a67"
+  },
+  {
+    "file": "campaigns/190-01.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 208,
+    "save": "e912e1d121c719f5b6078d6dce2920439a1ae3be2084276ff19364724e72f4f9"
+  },
+  {
+    "file": "campaigns/191-10.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 131,
+    "save": "90d4502946fc83c5c01ab5340ec744c05f39d6f1c7935aa801e5f7ec716201c4"
+  },
+  {
+    "file": "campaigns/191-10.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 208,
+    "save": "adc90383145f3dedd0750d2fc584571fef3cb7c657519949f95c6b70e1501bf8"
+  },
+  {
+    "file": "campaigns/194-06.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 133,
+    "save": "4ce301cc2c39088e1f2e305c0bfc8aab615c921508c8e5a3e61f911719ee7b04"
+  },
+  {
+    "file": "campaigns/194-06.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 210,
+    "save": "e27f938ab4403c8ef71c877503ee487ae6acd08c5fae0e1861ab778563481fa8"
+  },
+  {
+    "file": "campaigns/196-06.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 136,
+    "save": "677fc0c7a0e63f7cf31837b2b8df25bd8db749999b519850ecf584b36b5cfc14"
+  },
+  {
+    "file": "campaigns/196-06.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 213,
+    "save": "94675c8565d63133f09577c45375a55245b8f44793bf9881b067e2c4a3029783"
+  },
+  {
+    "file": "campaigns/197-07.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 137,
+    "save": "d4708ac0696b5eac14b71cf9717a316b3de0eb5919f758ccc90c5a6e7e4a6d7b"
+  },
+  {
+    "file": "campaigns/197-07.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 214,
+    "save": "fbf87c374a4929db9b503f26bfc0aa2ffad01c110d3fe3a1079a0e1afdf1c441"
+  },
+  {
+    "file": "campaigns/198-03.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 136,
+    "save": "f73afd7129022576e04b33cede6a8e6dc28c37766f3e32a3e304ba0edb6a74de"
+  },
+  {
+    "file": "campaigns/198-03.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 213,
+    "save": "573f8dd999d257ec38fbc3bfcece8c97923d8deffee0826b3d071e1deda5ad6f"
+  },
+  {
+    "file": "campaigns/200-01.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 138,
+    "save": "b1f19b36094c7b62c8612b8073b31bb401fc320e64f0ae8ef42d7eebb9ccfc84"
+  },
+  {
+    "file": "campaigns/200-01.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 215,
+    "save": "feb92f6b86c8ca3df88f2640dd9b1339952039ed5003b6f8a3d38d49cc80b367"
+  },
+  {
+    "file": "campaigns/201-05.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 139,
+    "save": "925434d56fa017d92f692490ca4b51391f0ac526c234be6747974a1aada36a16"
+  },
+  {
+    "file": "campaigns/201-05.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 216,
+    "save": "a5f746a2ffcfc9db6bf0f70872fc44a225e22b5e6186f8f84cc4c9acb683b469"
+  },
+  {
+    "file": "campaigns/202-06.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 138,
+    "save": "a23e1bb2e623a9ccf4caef7c41967c41286d8f58d315aefdda3e528ba695723c"
+  },
+  {
+    "file": "campaigns/202-06.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 215,
+    "save": "382af627eb559f2bcb72885aabe586651ef4bf6533e86dfeb3d51299652fde77"
+  },
+  {
+    "file": "campaigns/207-09.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 139,
+    "save": "9410369e306c9d138d8d3f779609f6d6bf2936907a8d64a5c731dbdf26353d71"
+  },
+  {
+    "file": "campaigns/207-09.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 216,
+    "save": "5a15eae605814d37c091cbb3b5da5c51f1cbc029c102184fee719b07c91822c2"
+  },
+  {
+    "file": "campaigns/208-10.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 142,
+    "save": "7c3cad13956fb09d8048e3ec2802786a5a8ea839427c42c5aad4d62c94b6b8c1"
+  },
+  {
+    "file": "campaigns/208-10.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 219,
+    "save": "5823f83ea9e4b09cd90f4060341c444b9fdd7e7b622dc1088cff78420eaa763c"
+  },
+  {
+    "file": "campaigns/209-06.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 142,
+    "save": "820a34f5ba5c33d90042cd1aead17bf65eb4937323d09e2fb424b77eec1da708"
+  },
+  {
+    "file": "campaigns/209-06.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 219,
+    "save": "e743716c672c941c0c49355b91d675ad451879ea2e5ff94aefb2c9404e299f9b"
+  },
+  {
+    "file": "campaigns/210-11.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 142,
+    "save": "ad44cee5e80e7fa58cec312a334316474673f23f7979ba0d7432fcbdfe1a951c"
+  },
+  {
+    "file": "campaigns/210-11.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 219,
+    "save": "33aba35839c4929be1f6672f184056dc51131ed26fa9b1a79a3f82532367d25a"
+  },
+  {
+    "file": "campaigns/211-07-tongguan.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 142,
+    "save": "262b5f6ea455eec4b4fb5f8fb5eecac235188f747ad4ab65726140c14358d3a7"
+  },
+  {
+    "file": "campaigns/211-07-tongguan.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 219,
+    "save": "71cf7db8b05edf281f064b4a29eecb773cf4d59e1b45b7460b05319720bfa55c"
+  },
+  {
+    "file": "campaigns/212-06.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 142,
+    "save": "8a8b229e92900aac25fcc1e5f2e258af2733b73597552d57ac86f8f369362027"
+  },
+  {
+    "file": "campaigns/212-06.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 219,
+    "save": "3f32c6b6ad108f99a6a48072b7c32910f0ad3304b80d0d076c3a214634267699"
+  },
+  {
+    "file": "campaigns/212-12.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 142,
+    "save": "8b24407fe066b5bf2e7b4eaf036c8818c8d8199321fa80d1c0e5e0018009a9b1"
+  },
+  {
+    "file": "campaigns/212-12.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 219,
+    "save": "cbee37e9cdeb10043e266dbf28c103cf17ffb9c1ee6c32e11cddb05f6f9c1efb"
+  },
+  {
+    "file": "campaigns/215-08.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 145,
+    "save": "8b307e24c369f30003264e9c04998cfe3e570ebcf29f2b31122e0b1626d0cc96"
+  },
+  {
+    "file": "campaigns/215-08.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 222,
+    "save": "3551d2c49c531b942b8aa470e203095bc9b1728f3605752f3af05d521beddc93"
+  },
+  {
+    "file": "campaigns/217-07.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 145,
+    "save": "ae3627513599ee9caba2bbf8a7d9031afe06f5b4e58d86efa5c462ba6e1cdc24"
+  },
+  {
+    "file": "campaigns/217-07.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 222,
+    "save": "2181b2d09de748ceb51a361a3642f6a1b74ddef062068b33b37aeb6ea4577c77"
+  },
+  {
+    "file": "campaigns/219-07.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 146,
+    "save": "4b2f36105ea395a273b6263c703bc6db69860ebed4e443f11e952711f3b8980c"
+  },
+  {
+    "file": "campaigns/219-07.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 223,
+    "save": "6cb2fd0f86865af058ed1ffe6a072e58715ef620f5313993655bb4f832eb7b0b"
+  },
+  {
+    "file": "campaigns/221-07.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 149,
+    "save": "7b4e23ef2f9924063910ed6e50e5b8bb6ec67dec1e52e17cde6c033c0d740523"
+  },
+  {
+    "file": "campaigns/221-07.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 226,
+    "save": "e3f25a380bdf9ad3694ffd7b60a4a993a08129930e433fd2b4b7a811ab0bf895"
+  },
+  {
+    "file": "campaigns/225-07.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 150,
+    "save": "378918d0493cba37ef4d5273dd5d2953476e068b5033ff6eba49e3952889bba7"
+  },
+  {
+    "file": "campaigns/225-07.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 227,
+    "save": "8532f401c938381a435f81650a6695773a62a422c96015b2a128b90d86e527ae"
+  },
+  {
+    "file": "campaigns/227-02.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 150,
+    "save": "bceee207cfdb93a49f65c844ec52f3b4595bec968cde8eec9965c22a58b22be0"
+  },
+  {
+    "file": "campaigns/227-02.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 227,
+    "save": "53949f600872aef9b47cff502313ee5fbcffbd1f8485e505ec9512e92558b186"
+  },
+  {
+    "file": "campaigns/234-02.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 151,
+    "save": "91673ff35f4b1e9a3659f9f8b5a9fabca084d9591428d0d0450b868eb97ecfed"
+  },
+  {
+    "file": "campaigns/234-02.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 228,
+    "save": "cfea1134d696872e37a7fdc017937d81a4e03c6b5c1ff14183d1f8e443b7987e"
+  },
+  {
+    "file": "campaigns/235-01.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 150,
+    "save": "a610759e9799ea12852edafa07f0952572560ad0e4a1cfdfb0c6303cca2e73c9"
+  },
+  {
+    "file": "campaigns/235-01.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 227,
+    "save": "d544d7fbbde88001c219068d16ba058bbd9e44d8278939b882d8dc8b1da745a1"
+  },
+  {
+    "file": "campaigns/238-01.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 151,
+    "save": "416c86c50a71c15091d19a0549fdaadaef0813bc75a472854162a88273836915"
+  },
+  {
+    "file": "campaigns/238-01.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 228,
+    "save": "9e976298fa93192ddbef046dabe3690523f8184ad03b6396b674b2b1ab62d9d1"
+  },
+  {
+    "file": "campaigns/249-01.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 152,
+    "save": "2accfd27e7fbb62e835f6d829ec5b73c9227ecd9022ffaec883ac921d9b99573"
+  },
+  {
+    "file": "campaigns/249-01.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 229,
+    "save": "ba179fb992f3585ecb2eba75272560f7c7bdf63a6baa135a8fe2525ff7d41ebb"
+  },
+  {
+    "file": "campaigns/263-05.json",
+    "full": false,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 155,
+    "save": "bba74b34a2423cc60759a9c01a689cb1ad0820bb36983b3858ba7164148f455b"
+  },
+  {
+    "file": "campaigns/263-05.json",
+    "full": true,
+    "stop": "complete",
+    "turn": 2,
+    "cities": 232,
+    "save": "aa61634e0b2c418f4358cd501504659855b8e9f74a642da840c9db4a09d7cad4"
+  }
+]

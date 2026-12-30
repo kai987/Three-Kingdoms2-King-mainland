@@ -1,4 +1,5 @@
 """Local household use, finite emergency purchases and seasonal grain orders."""
+from . import grain_rotation
 from collections import Counter
 
 from . import (operations, agriculture, cattle_routes, city_economy, facilities, fiscal, grain_market,
@@ -63,6 +64,18 @@ def cover(game, state, city, missing, civilian):
         elif state.month in WINTER:
             limit = (CREDIT_MONTHS*stock['monthly_supply']*price+batch-1)//batch
             credit = max(0,limit-row['due'])
+        if (state.month in WINTER and state.extension.get('civic_affairs', {}).get('relief')
+                and city.owner != state.player and operations.allowed(state, city, 'grain')):
+            # An actual missed meal may draw on months two and three of the
+            # cash buffer. Keep committed wages and one full payroll untouched.
+            cost = (public * price + batch - 1) // batch
+            if cost > cash + credit:
+                from . import city_revenue
+                keep = fiscal.commitments(state, city)[0] + payroll.monthly_due(state, city)['gold']
+                if city.gold < keep + cost - credit:
+                    gap = cost - credit - max(0, city.gold - keep)
+                    row['raised'] += city_revenue.fund_shortfall(state, city, gap)
+                cash = max(cash, city.gold - keep)
         public = min(public,(cash+credit)*batch//price)
         if public:
             cost = (public*price+batch-1)//batch
@@ -98,6 +111,7 @@ def retail(game,state,city,account,small,available):
         town = city_economy.town_level(game,state,city.id)
         rate = facilities.market_rate(game,town,'sell',state.month,state=state,city=city.id)
         batch = facilities._rule(game,'trade_batch_grain')
+        rate = grain_rotation.discount(state, city, rate)
         income,fraction = divmod(qty*rate+row['fraction'],batch)
         grain_market.transfer(state,city.id,'sell',qty,gold=income,rate=rate,channel='local_surplus')
         city.grain -= qty
@@ -119,6 +133,7 @@ def balance(game,state):
     season = state.month in PREPARE + WINTER or (early and state.month in (7, 8))
     advance = winter_supply.enabled(state)
     month = state.year*12+state.month
+    fronts = winter_supply.threatened(state) if grain_rotation.ledger(state) else ()
     sellers, buyers = {}, {}
     with strategic_granary.quote_commitments(state):
         for key,city in state.cities.items():
@@ -146,6 +161,13 @@ def balance(game,state):
             if (delegated and not (row['due'] or account['debt'] or meal.get('missing') or
                     account['hungry'] or account['history'] and account['history'][-1]['hungry'])):
                 available = max(0,free-500-12*monthly)
+            if grain_rotation.ledger(state):
+                mode = grain_rotation.policy(state, key)
+                if mode == 'manual':
+                    delegated = False
+                    available = 0
+                elif mode == 'reserve' or key in fronts:
+                    available = min(available, max(0,free-500-(36 if key in fronts else 24)*monthly))
             available = retail(game,state,city,account,small,available if PHASE>=2 else 0)
             if not delegated or not (season or advance) or PHASE<2:
                 continue
@@ -218,7 +240,8 @@ def dispatch(game,state,p,counts,sellers,buyers):
                             allowances[source] = max(0, a.gold - fiscal.floors(state, a, 100)[0])
                         if cost - cash > allowances[source]:
                             continue
-                    choices.append(((a.owner!=b.owner,bid['days'],cost,-amount,source),bid))
+                    age_rank = grain_rotation.discount(state,a,100) if grain_rotation.ledger(state) else 100
+                    choices.append(((a.owner!=b.owner,bid['days'],cost,age_rank,-amount,source),bid))
             if not choices:
                 continue
             bid = min(choices,key=lambda pair:pair[0])[1]

@@ -4,13 +4,13 @@ from dataclasses import replace
 from functools import lru_cache
 
 from . import (battle_command, clerk_pool, civil_staff as staff, command_books, diplomacy,
-               family_portraits as art, officer_relations, succession, officer_bonds)
+               family_portraits as art, marriage_negotiation as treaty, officer_relations, succession, officer_bonds, women_debut)
 from .officers import initialize_officer
 from .strategy import check, check_keys
 
 FIELD = 'households'
-AGE = 15  # service
-MIN_AGE = (15, 13)
+AGE = women_debut.SERVICE
+MIN_AGE = (AGE, women_debut.DEBUT)
 LAST_BIRTH = 45
 # Monthly simulation rates, per mille. No parity multiplier.
 RATES = ((13,100), (16,225), (19,250), (20,275), (30,175), (35,115), (40,30), (45,20))
@@ -18,7 +18,8 @@ INTERVAL = 8
 MULTIPLE_DENOMINATOR = 89
 STATS = ('leadership', 'martial_strength', 'intellect', 'politics', 'virtue')
 # Stable portrait IDs including the three additional women in the 5.20 review.
-WOMEN = frozenset(f'san14-candidate-{n:04d}' for n in (
+from . import historical_women, marriage_register
+WOMEN = historical_women.IDS | frozenset(f'san14-candidate-{n:04d}' for n in (
     41,50,101,120,128,129,143,157,163,164,234,249,252,292,318,321,322,383,411,444,457,
     459,471,502,509,520,558,565,580,582,584,622,624,630,636,640,741,750,757,778,779,
     792,800,816,819,825,841,858,864,898,906,936,989)) | {'historical-goguryeo-queen-u', 'world-yamatai-chief'}
@@ -49,6 +50,31 @@ def female_rate(state):
 def configure(game, state):
     check(FIELD not in state.extension)
     state.extension[FIELD] = dict(version=2, month=staff.month_index(state), couples=[], children={})
+
+
+def seed_opening(game, state):
+    """Once after configure, before importing bonds. No wedding effects, moves or RNG."""
+    pool = state.extension[FIELD]
+    check(not pool['couples'] and 'opening_version' not in pool and 'social' not in pool)
+    pool['opening_version'] = marriage_register.VERSION
+    date = state.year * 100 + state.month
+    slots = {o.person_id: k for k, o in state.officers.items() if o.alive}
+    homes, postings, _ = _household_index(state)
+    locations = _locations(game)
+    free = state.extension['free_locations']
+    for union in marriage_register.DATED:
+        if not union.active(date) or union.husband not in slots or union.wife not in slots:
+            continue
+        parents = [slots[union.husband], slots[union.wife]]
+        # A documented family may include unaffiliated officers. Do not assign
+        # those officers (or their children) to whoever owns their hometown.
+        city = next((postings[k] for k in parents if postings.get(k)), None)
+        if not city:
+            city = next((homes[o] for k in parents if (o := state.officers[k].faction_id) in homes), None)
+        home = city.id if city else next(free[str(k)] for k in parents if str(k) in free)
+        origin = art.merge(*(_origin(game, state, k, home, locations) for k in parents))
+        pool['couples'].append(dict(parents=parents, start=pool['month'], kind='internal', opening=True,
+            owner=city.owner if city else 'neutral', home=home, secondary=union.secondary(date), origin=origin))
 
 
 def recruit(game, state, number, origin, rate):
@@ -142,10 +168,16 @@ def _surname(name):
     return next((p for p in COMPOUND if name.startswith(p)), name[0])
 
 
-@lru_cache(maxsize=1)
-def _kin():
+def kin_index(state):
+    # Fixed identifiers only. A generated child must never turn on a historical register.
+    return _kin(historical_women.present(state))
+
+
+@lru_cache(maxsize=2)
+def _kin(expanded=False):
     ancestors, siblings, grandparents = defaultdict(set), defaultdict(set), defaultdict(set)
-    for kind, a, b in succession._family_rows():
+    from itertools import chain
+    for kind, a, b in chain(succession._family_rows(),historical_women.family() if expanded else ()):
         if kind == 'grandparent':
             grandparents[b].add(a)
         elif kind == 'parent_child':
@@ -169,7 +201,7 @@ def _identity(state, key):
 def _line(state, key):
     """Only compare direct lines and siblings. Shared distant ancestors are allowed."""
     pool = state.extension[FIELD]
-    ancestors, siblings, grandparents = _kin()
+    ancestors, siblings, grandparents = kin_index(state)
     ident = _identity(state, key)
     def parents(person):
         if person in pool['children']:
@@ -186,16 +218,23 @@ def _line(state, key):
     return dict(identity=ident, kin=sorted(seen.union(siblings.get(ident, ()))), parents=sorted(direct))
 
 
+# The neutral starting score also permits a renewed union. Legacy games
+# without a relationship graph only store preference hints, not live scores.
+MARRIAGE_BOND = 50
+
+
 def _compatible(a, b):
     return (a['female'] != b['female'] and a['surname'] != b['surname']
             and a['identity'] not in b['kin'] and b['identity'] not in a['kin']
-            and not set(a['parents']).intersection(b['parents']))
+            and not set(a['parents']).intersection(b['parents'])
+            and (a.get('owner') != b.get('owner') or not a.get('bond_required')
+                 or 50 + a.get('bonds', {}).get(str(b['key']), 0) >= MARRIAGE_BOND))
 
 
 def _candidate(game, state, key, city, age, woman, *, wife=False, used=0, limit=0, pending=None):
     name = pending['name'] if pending else game.person_name(state, key)
     entry = dict(key=key, city=city.id, owner=city.owner, age=age, female=woman,
-                 name=name, surname=_surname(name).translate(_VARIANTS), wife=wife,
+                 name=name, surname=historical_women.SURNAMES.get(_identity(state,key),_surname(name)).translate(_VARIANTS), wife=wife,
                  used=used, limit=limit, **_line(state, key))
     if pending:
         entry.update(portrait=pending['portrait'], profile=dict(pending['profile']))
@@ -238,9 +277,10 @@ def _residence(state, union, homes, *, child=True):
     return home if home.owner == owner else homes.get(owner)
 
 
-def _candidates(game, state, *, ai_owners=None, homes=None, away=None):
+def _candidates(game, state, *, ai_owners=None, homes=None, away=None, locations=None, local=False, hostile=None):
     pool = state.extension[FIELD]
     wives, occupied, used = set(), set(), Counter()
+    active = []
     preferences = defaultdict(dict)
     data=officer_bonds.graph(state)
     if data:
@@ -253,6 +293,8 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None):
             score = preferences[a].get(str(b),0) - PERSONAL_LOSS
             preferences[a][str(b)] = preferences[b][str(a)] = score
         if _active(state, row):
+            if row['kind'] in ('history', 'treaty'):
+                active.append(row)
             husband, wife = row['parents']
             occupied.add(wife)
             if row.get('secondary'):
@@ -263,6 +305,8 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None):
         entry = _candidate(game,state,key,*args,**kwargs)
         if key in preferences:
             entry['bonds'] = preferences[key]
+            if data:
+                entry['bond_required'] = True
         return entry
 
     if away is None:
@@ -271,23 +315,26 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None):
     officials = {battle_command.governor(state, key) for key in state.cities}
     for post in state.extension.get('domestic', {}).get('factions', {}).values():
         officials.update((post['civil'], post['military']))
-    if homes is None:
-        homes = _homes(state)
-    if ai_owners is not None:
-        allowed = ai_owners
+    dynasty = set()
+    if local or ai_owners is not None:
+        allowed = {state.player} if local else ai_owners
+        homes = homes or _homes(state)
     else:
-        _, hostile = diplomacy.active_conflicts(state)
-        allowed = {state.player}
-        for owner in homes.keys() - {state.player}:
-            if (owner,state.player) not in hostile and (state.player,owner) not in hostile and (
-                    diplomacy.allied(state, state.player, owner) or
-                    diplomacy.effective_relation(state, state.player, owner) >= diplomacy.friendly(state)):
-                allowed.add(owner)
+        if locations is None:
+            homes, locations, _ = _household_index(state)
+        if hostile is None:
+            _, hostile = diplomacy.active_conflicts(state)
+        blocked = treaty.partners(state, state.player, active, locations)
+        allowed = {owner for owner in homes if owner not in blocked
+                   and (owner, state.player) not in hostile and (state.player, owner) not in hostile}
+        dynasty = treaty.dynasties(game, state, allowed, locations)
     for city in sorted(state.cities.values(), key=lambda c: c.id):
         if city.owner not in allowed:
             continue
         for key in city.roster.officer_ids:
-            if key in occupied or key in away or (ai_owners is None and city.owner != state.player and key in leaders):
+            if key in occupied or key in away:
+                continue
+            if ai_owners is None and city.owner != state.player and key not in dynasty:
                 continue
             officer = state.officers[key]
             if not officer.alive or not officer.health or officer.faction_id != city.owner:
@@ -297,10 +344,16 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None):
             if age < MIN_AGE[woman]:
                 continue
             limit = 0 if woman else _capacity(state, key, leaders, officials)
-            if key in wives and ((ai_owners is None and city.owner != state.player) or used[key] >= limit):
+            if key in wives and used[key] >= limit:
                 continue
-            yield eligible(key, city, age, woman, wife=key in wives,
-                             used=used[key], limit=limit)
+            eligible_house = (ai_owners is None and key in dynasty and age >= AGE
+                              and (key in leaders or (key not in wives and not used[key])))
+            if ai_owners is None and city.owner != state.player and not eligible_house:
+                continue
+            person = eligible(key, city, age, woman, wife=key in wives, used=used[key], limit=limit)
+            if eligible_house:
+                person.update(treaty.person_terms(officer, dynasty[key]))
+            yield person
     # Candidates may only be selected by an existing member of their own realm.
     owners = ai_owners if ai_owners is not None else {state.player}
     registry = state.extension['civil_staff']
@@ -318,8 +371,32 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None):
             city = state.cities[site]
             yield dict(_candidate(game,state,person['id'],city if city.owner==owner else homes[owner],
                                   age,woman,pending=person),pool_only=True,site=site)
+    for ref, posting in state.extension.get(women_debut.FIELD, {}).items():
+        key = int(ref)
+        city = women_debut.residence(state, posting, homes)
+        if (_age(game, state, key) < MIN_AGE[1] or city.owner not in allowed
+                or key in occupied or not state.officers[key].health
+                or (ai_owners is None and city.owner != state.player and key not in dynasty)):
+            continue
+        person = eligible(key, city, _age(game, state, key), True)
+        person['uncommissioned'] = True
+        if key in dynasty:
+            person.update(treaty.person_terms(state.officers[key], dynasty[key]))
+        yield person
     if ai_owners is not None:
         return
+    if not local:
+        for key, city, origin, reason in treaty.recruits(game, state):
+            officer = state.officers[key]
+            if (key in occupied or key in wives or used[key] or key in away or key in leaders
+                    or key in registry.get('discharges', {}) or not officer.alive or not officer.health
+                    or officer.faction_id is not None or officer.troops):
+                continue
+            age = _age(game, state, key)
+            if age >= AGE:
+                person = eligible(key, city, age, female(state, officer))
+                person.update(owner=origin, recruit=reason, worth=treaty.value(officer))
+                yield person
     # A former clerk lives locally, without a post or a place in the payroll.
     for key, status in sorted(state.extension['civil_staff'].get('discharges', {}).items()):
         if status != 'local' or key in occupied or key in wives:
@@ -339,7 +416,7 @@ def _candidates(game, state, *, ai_owners=None, homes=None, away=None):
             if age < min(MIN_AGE) or record.get('retired'):
                 continue
             city = _residence(state, pool['couples'][record['pair']], homes, child=records is pool['children'])
-            if city and city.owner in allowed:
+            if city and city.owner == state.player:
                 person = _pending(game, state, key)
                 woman = person['gender'] == 'female'
                 if age >= MIN_AGE[woman]:
@@ -400,6 +477,9 @@ def _couple(game, state, first, second, kind, secondary=False, *, locations=None
     row = pool['couples'][-1]
     if kind in ('treaty','history') and second['owner'] != first['owner']:
         row['partner'] = second['owner']
+    for member in (first, second):
+        if member.get('uncommissioned'):
+            state.extension[women_debut.FIELD][str(member['key'])]['owner'] = member['owner']
     officer_bonds.wedding(game,state,row)
     if not any(other['parents'][1] == parents[1] and 'due' in other for other in pool['couples']):
         _conceive(game, state, row, row['start'])
@@ -413,12 +493,17 @@ def historical(game, state, a, b, home, source):
     busy = _busy(state)
     if a in busy or b in busy:
         return False
+    owner = state.cities[home].owner
+    if state.cities[source].owner in treaty.partners(state, owner,
+            (row for row in state.extension[FIELD]['couples'] if _active(state, row)), _household_index(state)[1]):
+        return False
     pair = [_candidate(game, state, key, state.cities[city], _age(game, state, key),
                        _female(game, state, key)) for key, city in ((a,home),(b,source))]
     if not _compatible(*pair):
         return False
-    if all(p['age'] >= MIN_AGE[p['female']] for p in pair):
-        _couple(game,state,*pair,'history')
+    if any(p['age'] < AGE for p in pair):
+        return False
+    _couple(game,state,*pair,'history')
     return True
 
 
@@ -452,18 +537,43 @@ def _match_age(seed, target, woman):
     return min((sample(i) for i in range(4)), key=lambda age: abs(age - target))
 
 
-def _seek(game, state, home, first):
+@lru_cache(maxsize=512)
+def _local_surnames(schema, culture, woman):
+    """Only immutable roster data is shared. Different save schemas use different slots."""
+    local = art.local_staff
+    if schema == staff.SCHEMA:
+        slots = (3, 4) if woman else (0, 1, 2)
+        names = (local.LEGACY_NAMES[culture][slot] for slot in slots)
+    else:
+        weights = local.WEIGHTS if schema == staff.REGIONAL_SCHEMA else local.PREVIOUS_WEIGHTS
+        slots = local.SLOTS['female' if woman else 'male']
+        names = (local.NAMES[culture][slot - 1]
+                 for slot, (_, weight) in zip(slots, weights[culture][woman]) if weight)
+    return frozenset(_surname(name).translate(_VARIANTS) for name in names)
+
+
+def _seek_offer(game, state, home, first):
+    """Resolve the draw before spending a book. Single-surname towns can have no match."""
+    staff_pool = state.extension['civil_staff']
+    woman = not first['female']
+    schema = staff_pool['schema']
+    culture = staff._culture(game, home.id, original=schema == staff.SCHEMA)
+    if culture and not (_local_surnames(schema, culture, woman) - {first['surname']}):
+        return None
+    for number in range(staff_pool['next_id'], 1000001):
+        person = recruit(game, state, number, home.id, 100 if woman else 0)
+        if _surname(person['name']).translate(_VARIANTS) != first['surname']:
+            return number, person
+    return None
+
+
+def _seek(game, state, home, first, offer=None):
     staff_pool = state.extension['civil_staff']
     pool = state.extension[FIELD]
     woman = not first['female']
-    number = staff_pool['next_id']
-    while number <= 1000000:
-        person = recruit(game, state, number, home.id, 100 if woman else 0)
-        if _surname(person['name']).translate(_VARIANTS) != first['surname']:
-            break
-        number += 1
-    else:
-        check(False)
+    offer = offer or _seek_offer(game, state, home, first)
+    check(offer is not None)
+    number, person = offer
     key = person['id']
     age = _match_age(f'{state.seed}:{key}', first['age'], woman)
     birth = staff.month_index(state) - 12 * age
@@ -491,6 +601,8 @@ def _household_index(state):
         for key in city.roster.officer_ids
         if state.officers[key].faction_id == city.owner
     }
+    for ref, posting in state.extension.get(women_debut.FIELD, {}).items():
+        locations[int(ref)] = women_debut.residence(state, posting, homes)
     # A march or a posting may temporarily remove an officer from the city roster.
     for row in pool['couples']:
         for key in row['parents']:
@@ -508,17 +620,18 @@ def _household_index(state):
     return homes, locations, wives
 
 
-def _changes(state, row, index):
+def _changes(state, row, index, *, owner=None):
     """The server supplies the same offers for the family panel and final check."""
+    owner = state.player if owner is None else owner
     if not _active(state, row):
         return {}
     homes, locations, wives = index
     a, b = row['parents']
     father, mother = locations.get(a), locations.get(b)
     courts = {c.owner for c in (father, mother) if c and c.owner in homes and c.owner != 'neutral'}
-    if state.player not in courts:
-        return {}
     foreign = row.get('partner')
+    if owner not in courts and not (foreign and owner in (row['owner'], foreign) and owner in homes):
+        return {}
     # The only historical wedding in legacy campaigns is the Sun–Liu transfer.
     if not foreign and row['kind'] == 'history' and row['owner'] == 'shu' and 'wu' in homes:
         foreign = 'wu'
@@ -528,22 +641,22 @@ def _changes(state, row, index):
     if treaty:
         # Use the original signatories when known, including after a wedding transfer.
         other = None
-        if state.player in (row['owner'], foreign):
-            original = foreign if state.player == row['owner'] else row['owner']
+        if owner in (row['owner'], foreign):
+            original = foreign if owner == row['owner'] else row['owner']
             if original in homes:
                 other = original
         if not other:
-            other = next((k for k in courts if k != state.player), None)
-        loss = min(DIPLOMATIC_LOSS, diplomacy.relation(state, state.player, other)) if other else 0
+            other = next((k for k in courts if k != owner), None)
+        loss = min(DIPLOMATIC_LOSS, diplomacy.relation(state, owner, other)) if other else 0
         offers['break_treaty'] = dict(other=other, loss=loss)
     elif secondary:
-        if father and father.owner == state.player:
+        if father and father.owner == owner:
             offers['dismiss'] = {}
     else:
         offers['separate'] = {}
-        if father and father.owner == state.player:
+        if father and father.owner == owner:
             offers['repudiate'] = dict(loss=PERSONAL_LOSS)
-    if secondary and a not in wives and father and father.owner == state.player:
+    if secondary and a not in wives and father and father.owner == owner:
         offers['promote'] = {}
     if officer_bonds.graph(state):
         for op,info in offers.items():
@@ -553,15 +666,15 @@ def _changes(state, row, index):
     return {op: dict(info, gold=CHANGE_COSTS[op]) for op, info in offers.items()}
 
 
-def _change(state, home, data):
+def _change(state, home, data, *, ai_index=None):
     check_keys(data, 'pair', 'op')
     check(FIELD in state.extension)
     rows = state.extension[FIELD]['couples']
     i, op = data['pair'], data['op']
     check(staff._int(i, 0, len(rows) - 1) and type(op) is str)
     row = rows[i]
-    index = _household_index(state)
-    offer = _changes(state, row, index).get(op)
+    index = ai_index if ai_index is not None else _household_index(state)
+    offer = _changes(state, row, index, owner=home.owner if ai_index is not None else None).get(op)
     check(offer and home.gold >= offer['gold'])
     command_books.spend(state, home, 'strategy')
     home.gold -= offer['gold']
@@ -587,17 +700,43 @@ def order(game, state, home, data):
         check_keys(data)
         configure(game,state)
         return
-    check_keys(data,'first','second', *(['secondary'] if 'secondary' in data else []))
+    check_keys(data,'first','second', *(k for k in ('secondary', 'offer') if k in data))
     secondary = data.get('secondary', False)
     check(FIELD in state.extension and type(secondary) is bool and type(data['first']) in (int,str)
           and (data['second'] is None or type(data['second']) in (int,str)))
-    choices = {p['key']:p for p in _candidates(game,state)}
+    away = game._march_ids(state)
+    hostile = diplomacy.active_conflicts(state)[1] if 'offer' in data else None
+    choices = {p['key']:p for p in _candidates(game,state,away=away,local='offer' not in data,hostile=hostile)}
     a = choices.get(data['first'])
-    check(a and not a.get('pool_only') and a['owner'] == home.owner and a['city'] == home.id and a['wife'] == secondary)
+    check(a and not a.get('pool_only') and a['owner'] == home.owner and a['city'] == home.id)
+    b = choices.get(data['second'])
+    check(data['second'] is None or (b and _compatible(a,b)))
+    foreign = b is not None and a['owner'] != b['owner']
+    check(('offer' in data) == foreign)
+    if foreign:
+        check(a.get('dynasty') and home.gold >= COSTS['treaty'])
+        # Either side can be the reigning husband. Never turn a primary offer
+        # into a secondary marriage when his household has changed.
+        husband = b if a['female'] else a
+        check(secondary == husband['wife'])
+        if secondary:
+            check(husband.get('ruler') and husband['used'] < husband['limit'])
+        terms = treaty.quote(game, state, choices.values(), away, COSTS['treaty'], hostile)
+        result = treaty.negotiate(state, a, b, terms, data['offer'])
+        command_books.spend(state, home, 'strategy')
+        if result is None:
+            game._note(state, f'聯姻交涉遭拒 · {a["name"]} · {b["name"]} · 聘禮未交割')
+            return
+        home.gold -= COSTS['treaty']
+        # Children reside with the receiving court. Keep both original signatories.
+        pair = (b, a) if data['offer']['direction'] == 'send' else (a, b)
+        _couple(game, state, *pair, 'internal' if b.get('recruit') else 'treaty', secondary)
+        state.extension[FIELD]['couples'][-1]['agreement'] = data['offer']['direction']
+        treaty.settle(game, state, a, b, data['offer'], result)
+        return
+    check(a['wife'] == secondary and (not b or not b['wife']))
     if secondary:
         check(not a['female'] and a['used'] < a['limit'])
-    b = choices.get(data['second'])
-    check(data['second'] is None or (b and not b['wife'] and _compatible(a,b)))
     _marry(game, state, home, a, b, secondary)
 
 
@@ -608,18 +747,24 @@ def _marry(game, state, home, a, b, secondary, *, locations=None):
     check(not a.get('pool_only'))
     if b and b.get('pool_only'):
         check(b['owner']==a['owner'] and _compatible(a,b))
-    kind = 'seek' if b is None else 'internal' if a['owner'] == b['owner'] else 'treaty'
+    check(b is None or a['owner'] == b['owner'])
+    kind = 'seek' if b is None else 'internal'
     cost = COSTS[kind]
     check(home.gold >= cost)
+    if kind == 'seek':
+        offer = _seek_offer(game, state, home, a)
+        if offer is None:
+            if locations is not None:  # The automatic monthly review can skip this order.
+                return
+            from .errors import GameError
+            raise GameError('本地無異姓人選，請改用配婚。')
     command_books.spend(state, home,'strategy')
     if kind == 'seek':
-        b = _seek(game, state, home, a)
+        b = _seek(game, state, home, a, offer)
     elif b.get('pool_only'):
         clerk_pool.spouse(game, state, home, b)
     _couple(game,state,a,b,kind,secondary,locations=locations)
     home.gold -= cost
-    if kind == 'treaty':
-        diplomacy._change_relation(state,a['owner'],b['owner'],5)
 
 
 def abilities(seed, pair):
@@ -639,14 +784,41 @@ def _child_seed(state, key, father, mother, birth):
     return f'{state.seed}:{key}:{father}:{mother}:{birth}'
 
 
-def _child_record(game, state, key):
+def pending_cards(game, state):
+    """Only the genealogy query needs relatives without an officer slot."""
+    pool = state.extension.get(FIELD, {})
+    children = pool.get('children', {})
+    matches = pool.get('matches', {})
+    cards = {}
+
+    def lookup(key):
+        if key not in cards:
+            child = key in children
+            entry = (children if child else matches)[key]
+            person = (_child_record(game, state, key, relatives=lookup) if child
+                      else _match_record(game, state, key))
+            cards[key] = dict(name=person['name'], portrait=person['portrait'],
+                              age=_age(game, state, key), gender=person['gender'],
+                              alive=not entry.get('retired'),
+                              stats=[person['profile'].get(k) for k in STATS])
+        return cards[key]
+
+    for records in (matches, children):
+        for key in records:
+            if key not in state.officers:
+                lookup(key)
+    return cards
+
+
+def _child_record(game, state, key, *, relatives=None):
     pool = state.extension[FIELD]
     child = pool['children'][key]
     father,mother = pool['couples'][child['pair']]['parents']
     seed = _child_seed(state,key,father,mother,child['birth'])
     roll = staff._seed(seed)
     gender = 'female' if roll % 2 else 'male'
-    surname = _surname(_name(game, state, father))
+    surname = _surname(relatives(father)['name'] if relatives and father not in state.officers
+                       else _name(game, state, father))
     given = GIVEN[gender]
     if 'multiple' in child:
         # One generation character and distinct given names within the delivery.
@@ -657,7 +829,7 @@ def _child_record(game, state, key):
     else:
         name = surname + staff._FIRST[roll//2 % len(staff._FIRST)] + given[roll//127 % len(given)]
     faces = {(state.extension['civil_staff']['people'].get(p, {}) if p in state.officers
-              else _pending(game, state, p)).get('portrait') for p in (father, mother)}
+              else relatives(p) if relatives else _pending(game, state, p)).get('portrait') for p in (father, mother)}
     edition = child.get('art_version', 1)
     face_roll = roll // 131
     if edition >= 3 or (edition == 2 and len(child['origin']) == 2):
@@ -814,7 +986,11 @@ def view(game, state):
     registry = _household_index(state)
     expecting = {r['parents'][1] for r in pool['couples'] if 'due' in r}
     homes, locations, _ = registry
+    previous, births = {}, Counter()
     for index,row in enumerate(pool['couples']):
+        mother = row['parents'][1]
+        if 'ended' in row or not _alive(state, row['parents'][0]):
+            previous[mother] = 'divorced' if 'ended' in row else 'widowed'
         residence = _residence(state,row,homes)
         if (state.player not in (row['owner'],row.get('partner'),residence.owner if residence else None)
                 and not any(locations.get(k) and locations[k].owner == state.player for k in row['parents'])):
@@ -822,7 +998,8 @@ def view(game, state):
         for key in row['parents']:
             if key not in members:
                 members[key] = dict(name=_name(game,state,key), age=_age(game,state,key),
-                                    serving=key in state.officers, alive=_alive(state,key))
+                                    serving=key in state.officers and str(key) not in state.extension.get(women_debut.FIELD, {}),
+                                    alive=_alive(state,key))
                 if key in state.extension['civil_staff'].get('discharges', {}):
                     members[key].update(serving=False, discharged=True)
         entry = dict(row, pair=index, children=[], changes=_changes(state,row,registry),
@@ -837,6 +1014,7 @@ def view(game, state):
         families.append(entry)
         visible[index] = entry
     for key,child in pool['children'].items():
+        births[pool['couples'][child['pair']]['parents'][1]] += 1
         if child['pair'] not in visible:
             continue
         person = _child_record(game,state,key)
@@ -849,8 +1027,15 @@ def view(game, state):
     social={}
     away=game._march_ids(state)
     if officer_bonds.graph(state):
+        social['marriage_bond'] = MARRIAGE_BOND
         social['social']=officer_bonds.view(game,state,locations,away)
-    return dict(**social,candidates=list(_candidates(game,state,homes=homes,away=away)), families=families, members=members,
+    hostile = diplomacy.active_conflicts(state)[1]
+    candidates = list(_candidates(game, state, homes=homes, away=away, locations=locations, hostile=hostile))
+    for p in candidates:
+        if p['key'] in previous:
+            p.update(previous=previous[p['key']], children=births[p['key']])
+    return dict(**social, candidates=candidates, families=families, members=members,
+                negotiation=treaty.quote(game, state, candidates, away, COSTS['treaty'], hostile),
                 rate=female_rate(state), rates=list(RATES), interval=INTERVAL, last_birth=LAST_BIRTH,
                 multiple_denominator=MULTIPLE_DENOMINATOR)
 
@@ -868,11 +1053,14 @@ def validate(game, state):
         valid(isinstance(key,str) and staff._ID.fullmatch(key) and
               key == f"clerk-{int(key[6:]):06d}" and 1 <= int(key[6:]) < staff_pool['next_id'])
 
-    valid(isinstance(pool,dict) and set(pool)-{'matches','social'}=={'version','month','couples','children'}
+    valid(isinstance(pool,dict) and set(pool)-{'matches','social','opening_version'}=={'version','month','couples','children'}
           and type(pool['version']) is int and pool['version'] in (1,2)
           and type(pool['month']) is int and pool['month']==now
           and isinstance(pool['couples'],list) and isinstance(pool['children'],dict)
           and isinstance(pool.get('matches', {}), dict))
+    if 'opening_version' in pool:
+        valid(pool['version'] == 2 and type(pool['opening_version']) is int
+              and pool['opening_version'] == marriage_register.VERSION)
     if 'social' in pool:
         officer_bonds.validate(state)
     matches = pool.get('matches', {})
@@ -881,16 +1069,33 @@ def validate(game, state):
     valid(not any(t['candidate'] and t['candidate']['id'] in dependents for t in staff_pool['cities'].values()))
     valid(not any(e['person']['id'] in dependents for shelf in staff_pool.get(clerk_pool.FIELD,{}).values()
                   for entries in shelf.values() for e in entries))
+    initial = set()
     for row in pool['couples']:
-        valid(isinstance(row,dict) and set(row)-{'secondary','due','partner','ended','promoted'}=={'parents','owner','home','kind','start','origin'}
+        valid(isinstance(row,dict) and set(row)-{'opening','secondary','due','partner','ended','promoted','agreement'}=={'parents','owner','home','kind','start','origin'}
               and type(row.get('secondary', False)) is bool and ('secondary' in row or pool['version']==1)
-              and row['home'] in state.cities and row['owner'] in game.catalog.factions
+              and row['home'] in state.cities
+              and (row['owner'] in game.catalog.factions or row.get('opening') and row['owner'] == 'neutral')
               and row['kind'] in ('internal','seek','treaty','history')
               and staff._int(row['start'],0,now) and isinstance(row['parents'],list)
               and len(row['parents'])==2 and isinstance(row['origin'],dict)
               and all(type(k) in (int,str) and (k in state.officers or k in dependents) for k in row['parents'])
               and all(k in art.REGIONS and staff._int(v,1,1024) for k,v in row['origin'].items())
               and sum(row['origin'].values())==1024)
+        if 'opening' in row:
+            valid('opening_version' in pool and row['opening'] is True and row['kind'] == 'internal'
+                  and 'agreement' not in row and 'secondary' in row
+                  and all(type(k) is int and k in state.officers for k in row['parents']))
+            ids = tuple(state.officers[k].person_id for k in row['parents'])
+            entry = marriage_register.BY_PAIR.get(ids)
+            year, month = game.catalog.data['start_year'], game.catalog.data['start_month']
+            date = year * 100 + month
+            valid(entry and entry.active(date) and ids not in initial and row['start'] == year * 12 + month - 1
+                  and entry.secondary(date) == (row['secondary'] or 'promoted' in row))
+            initial.add(ids)
+        if 'agreement' in row:
+            valid('secondary' in row and (
+                (row['kind'] == 'internal' and row['agreement'] == 'recruit') or
+                (row['kind'] == 'treaty' and 'partner' in row and row['agreement'] in ('receive','send','alliance'))))
         if 'partner' in row:
             valid(row['kind'] in ('treaty','history') and row['partner'] in game.catalog.factions
                   and row['partner'] != row['owner'])
@@ -971,7 +1176,7 @@ def validate(game, state):
     for i,row in enumerate(pool['couples']):
         a,b = row['parents']
         if row.get('secondary') or 'promoted' in row:
-            valid(a in prior_wives and row['kind'] != 'history')
+            valid((a in prior_wives or row.get('opening')) and row['kind'] != 'history')
         else:
             prior_wives.add(a)
         for sex, k in enumerate((a,b)):
@@ -979,7 +1184,12 @@ def validate(game, state):
                 valid(pool['children'][k]['pair'] < i)
             if k in matches:
                 valid(matches[k]['pair'] <= i)
-            valid(_age_at(game,state,k,row['start']) >= MIN_AGE[sex])
+            # S34 records the crown prince's marriage in 221. Only this
+            # authenticated opening can predate the normal proposal threshold.
+            prince = (not sex and row.get('opening') and row['start'] // 12 == 221
+                      and state.officers[a].person_id == 'san14-candidate-0945'
+                      and state.officers[b].person_id == 'san14-candidate-0622')
+            valid(_age_at(game,state,k,row['start']) >= (14 if prince else MIN_AGE[sex]))
         valid(not _female(game,state,a) and _female(game,state,b))
         if 'due' in row:
             valid(b not in expecting and staff._int(row['due'], now + 1, now + INTERVAL)

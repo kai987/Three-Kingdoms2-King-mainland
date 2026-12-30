@@ -1,0 +1,9 @@
+{
+  "base":"cd8864f4a6b5a788d02e7569bfcdba2f4ee1117b",
+  "scope":["omit redundant parent text on family cards", "verify traversal through a child, spouses and parents"],
+  "synthetic_family_sha256":"50c03106402ea3f10f12775f04349c0fc147fc2c2b163879d617b7e87f2ea7ed",
+  "viewports":[[1410,900],[390,844]],
+  "runtime":["native","wasm"],
+  "requirements":{"extra_parent_lines":0,"missing_branch_heads":0,"navigation_failures":0,"browser_errors":0,"state_mutations":0,"pending_reads_per_view":1,"missing_samples":0},
+  "exclude":["marriage rules","historical data","save formats","artwork","release"]
+}

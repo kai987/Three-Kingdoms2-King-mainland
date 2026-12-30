@@ -1,5 +1,4 @@
 """Reconcile the drawing spans with the accepted river samples and dated owners."""
-import csv
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -11,11 +10,11 @@ from shapely import LineString
 sys.path.insert(0, 'tools/shore')
 from terrain import read, OUT
 
-dest = Path('docs/verification/river-ink')
+from contacts import matches, registered, REPORT as dest
 atlas, data, edition = map(read, ('survey', 'gis-data', 'shores'))
 ink = edition.pop('riverStrokes')
 assert edition.pop('service') == json.loads((OUT/'passage.json').read_text())
-assert edition == json.loads((OUT/'interfaces.json').read_text())
+assert edition == registered()
 lines = {}
 for key, (mode, coords, *_) in data['paths'].items():
     gate = atlas['mouths'].get(key)
@@ -43,9 +42,8 @@ for arc, flat in sorted(edition['arcs'].items(), key=lambda row: int(row[0])):
             pairs.add((arc,key))
         rows.append(f"{arc}\t{i}\t{j}\t{run.length:.6f}\t{'|'.join(keys)}")
 (dest/'spans.tsv').write_text('\n'.join(rows)+'\n')
-accepted = [(r['arc'],r['channel']) for r in csv.DictReader(
-    (OUT/'rivers.tsv').read_text().splitlines(), delimiter='\t') if r['result']=='matched']
-assert len(accepted) == 186 and not set(accepted)-pairs
+accepted = [(r['arc'],r['channel']) for r in matches()]
+assert len(accepted) == 185 and not set(accepted)-pairs
 print(len(ink), 'arcs,', sum(map(len,ink.values())), 'spans,', len({k for _,k in pairs}),
       'channels,', len(edition['arcs'])-len(ink), 'entirely solid')
 
@@ -78,5 +76,5 @@ if len(sys.argv)>1:
         digest = sha256(raw).hexdigest()
         assert (web/name).read_bytes()==raw and manifest['files'][name]['sha256']==digest, name
         records.append(f'{digest}  {name}')
-    (dest/'bundle.sha256').write_text('\n'.join(records)+'\n')
+    (dest/'ink-bundle.sha256').write_text('\n'.join(records)+'\n')
     print(len(records),'paired web files')

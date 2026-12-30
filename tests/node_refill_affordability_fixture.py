@@ -192,7 +192,11 @@ def record_boundary(name, game, **facts):
 
 def primary(*, expect):
     base = opening()
-    state_sha = digest(base.to_dict())
+    def signed_hash(snapshot):
+        if not os.environ.get('TK2_REFILL_ENGINE'):
+            assert snapshot['extension'].pop('women_debut') == {}
+        return digest(snapshot)
+    state_sha = signed_hash(base.to_dict())
     assert (base.catalog.sha256,state_sha)==(M1_CATALOG,M1_STATE)
     stock = base.state.cities[RELAY].grain
     with grain_units.using(base.state):
@@ -205,7 +209,7 @@ def primary(*, expect):
         comparable = game.to_dict()
         comparable['extension'].pop(army_ration_budget.FIELD,None)
         comparable['extension'].pop(node_refill.FIELD,None)
-        assert digest(comparable)==state_sha and game.revision==base.revision and game.journal==base.journal
+        assert signed_hash(comparable)==state_sha and game.revision==base.revision and game.journal==base.journal
         ids = source_ids(game)
         quote = route(game)
         assert quote['path']==[SOURCE,RELAY,TARGET] and [leg['days'] for leg in quote['routes']]==[10,20]

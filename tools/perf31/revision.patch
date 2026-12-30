@@ -1,0 +1,17 @@
+--- a/source/remake/fiscal.py
++++ b/source/remake/fiscal.py
+@@ -303 +303 @@
+-                    civic_affairs.seasonal_pay(game, state, accounts, payrolls, consumption, groups)
++                    civic_affairs.seasonal_pay(game, state, accounts, payrolls, consumption)
+--- a/source/remake/civic_affairs.py
++++ b/source/remake/civic_affairs.py
+@@ -130 +130 @@
+-def seasonal_pay(game, state, accounts, payrolls, consumption, groups):
++def seasonal_pay(game, state, accounts, payrolls, consumption):
+@@ -141,3 +140,0 @@
+-    # Isolated towns have no fallback treasury. Preserve their normal reserve.
+-    # Reuse this month's clearing districts, including current ownership and closures.
+-    linked = {key for group in groups if len(group) > 1 for key in group}
+@@ -147,2 +143,0 @@
+-        if key not in linked:
+-            continue

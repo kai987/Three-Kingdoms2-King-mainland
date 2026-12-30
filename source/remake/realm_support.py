@@ -49,17 +49,40 @@ def retreat(game, state, target, attacker):
     homes = [state.cities[k] for k in dict.fromkeys(game._neighbors(target.id, state))
              if k in state.cities and k not in (target.id, attacker.id)
              and state.cities[k].owner == target.owner]
+    # A retreating household carries at most three months of its own pay.
+    # No transfers on surrender, without a neighbouring refuge or after capture.
+    portable = 0
+    if (homes and target.owner not in ('neutral', state.player)
+            and state.extension.get('civic_affairs', {}).get('relief')
+            and len(target.roster.officer_ids) + max(len(c.roster.officer_ids) for c in homes) >= 30
+            and sum(c.owner == target.owner for c in state.cities.values()) <= 3):
+        from . import fiscal, route_network
+        restricted = route_network.denied(game, state, target.owner)
+        safe = {k for r in game._known_routes(state) if r['id'] not in restricted
+                for k in ([r['to']] if r['from'] == target.id else
+                          [r['from']] if r['to'] == target.id and not r.get('one_way') else [])}
+        portable = min(target.gold // 2, max(0, target.gold - fiscal.commitments(state, target)[0]))
     limit = game.catalog.rules.city_officer_capacity
     split = enabled(state, 2) and len(homes) > 1
+    room = None
     if split:
         arriving = {c.id: 0 for c in homes}
         for march in state.extension['travel']['marches']:
             if march['kind'] == 'transfer' and march['target'] in arriving:
                 arriving[march['target']] += len(march['officers'])
         due = {c.id: payroll.monthly_due(state, c) for c in homes}
+        if 'civic_affairs' in state.extension:
+            from . import civic_affairs
+            room = civic_affairs.refuge_costs(state, homes, due)
         def priority(c):
             count = game._city_occupancy(state, c) + arriving[c.id]
             cost = due[c.id]
+            if room:
+                exposed, money, stores = room[c.id]
+                gap = max(0, 3*(cost['gold']+gold)-money) + max(0, 3*(cost['grain']+grain)-stores)
+                if state.extension['civic_affairs']['version'] == 4 and c.owner != state.player:
+                    return (count >= limit, exposed, count >= limit // 2, gap, count, c.id)
+                return (count >= limit, exposed, gap, count, c.id)
             # Keep the incoming seats free if another legal refuge exists.
             return (count >= limit, count >= limit // 2, c.grain < cost['grain'] + grain,
                     c.gold < cost['gold'] + gold, count, c.id)
@@ -68,13 +91,26 @@ def retreat(game, state, target, attacker):
         if not available:
             yield key, None
             continue
-        if not split:
+        if not split and not portable:
             yield key, available[0]
             continue
         gold, grain = payroll.wage_pair(state.officers[key])
         if key == state.extension['leaders'].get(target.owner):
             gold = grain = 0
-        city = min(available, key=priority)
+        city = min(available, key=priority) if split else available[0]
+        if portable and city.id in safe:
+            amount = min(portable, gold * 3, 100_000_000 - city.gold)
+            city.gold += amount
+            target.gold -= amount
+            portable -= amount
+            if room:
+                exposed, cash, stores = room[city.id]
+                room[city.id] = exposed, cash + amount, stores
+        if not split:
+            yield key, city
+            continue
+        if room:
+            state.extension['civic_affairs']['counts']['refugees'] += 1
         due[city.id]['gold'] += gold
         due[city.id]['grain'] += grain
         yield key, city
@@ -154,14 +190,34 @@ def settle_last_city(game, state, target, former, members):
     )
     nearby = [] if alone else _refuges(game, state, target, winner)
     free = state.extension['free_locations']
+    # Only adjoining safe destinations can disperse a newly occupied court.
+    # Preserve the single surviving realm's guarantee even if they fill up.
+    dispersal = 'civic_affairs' in state.extension
+    if dispersal:
+        from . import civic_affairs
+        adjacent = set(game._neighbors(target.id, state))
+        local = [c for c in homes if c.id == target.id or c.id in adjacent]
+        options = local + [c for _,c in nearby]
+        due = {c.id: payroll.monthly_due(state,c) for c in options}
+        room = civic_affairs.refuge_costs(state,options,due)
+        def price(c):
+            danger, gold, grain = room[c.id]
+            bill = due[c.id]
+            gap = max(0,3*(bill['gold']+pay)-gold) + max(0,3*(bill['grain']+ration)-grain)
+            return (danger,gap,len(c.roster.officer_ids),c.id)
     joined = fled = released = 0
     for ident in sorted(members, key=ref_sort_key):
         officer = state.officers[ident]
         loyalty = members[ident]
         draw = civil_staff._seed(f'last-city:{state.seed}:{state.turn}:{former}:{winner}:{target.id}:{ident}')
         home = None
+        if dispersal:
+            pay,ration = payroll.wage_pair(officer)
         if alone or draw % 100 < 95 - 80 * loyalty // 100:
-            home = next((c for c in homes if len(c.roster.officer_ids) < capacity), None)
+            if dispersal:
+                home = min((c for c in local if len(c.roster.officer_ids)<capacity), key=price, default=None)
+            if not dispersal or (alone and home is None):
+                home = next((c for c in homes if len(c.roster.officer_ids) < capacity), None)
         elif draw // 100 % 100 < 55:
             options = [
                 (distance, len(c.roster.officer_ids), c.id, c)
@@ -169,20 +225,24 @@ def settle_last_city(game, state, target, former, members):
                 if len(c.roster.officer_ids) < capacity
             ]
             if options:
-                home = min(options)[-1]
+                home = (min((v[-1] for v in options),key=price) if dispersal else min(options)[-1])
         # Units have disbanded into the captured city's reserves exactly once.
         target.reserves += officer.troops
         officer.troops = 0
         if home is None:
             officer.faction_id = None
             officer.loyalty = 0
-            free[str(ident)] = target.id
+            diplomacy.displace(state, str(ident), target.id, former)
             released += 1
             continue
         free.pop(str(ident), None)
         officer.faction_id = home.owner
         officer.loyalty = captured_loyalty(loyalty)
         home.roster.officer_ids.append(ident)
+        if dispersal and home.id in due:
+            due[home.id]['gold'] += pay
+            due[home.id]['grain'] += ration
+            state.extension['civic_affairs']['counts']['refugees'] += 1
         state.extension['officer_actions'][str(ident)] = state.turn
         officer_relations.apply(game, state, ident)
         if home.owner == winner:

@@ -1,0 +1,41 @@
+test_calendar_and_reload (test_remake_supply_contracts.MonthlySupply.test_calendar_and_reload) ... ok
+test_contract_constraints_and_cancellation (test_remake_supply_contracts.MonthlySupply.test_contract_constraints_and_cancellation) ... ok
+test_export_to_foreign_city (test_remake_supply_contracts.MonthlySupply.test_export_to_foreign_city) ... ok
+test_skips_and_one_receipt (test_remake_supply_contracts.MonthlySupply.test_skips_and_one_receipt) ... ok
+test_ai_guard_and_currency_schedule (test_remake_industry.Industry.test_ai_guard_and_currency_schedule) ... ok
+test_explicit_shortage_and_authorized_automatic_purchase (test_remake_industry.Industry.test_explicit_shortage_and_authorized_automatic_purchase) ... ok
+test_friendly_ai_excess_ship_requires_berth_and_local_guard (test_remake_industry.Industry.test_friendly_ai_excess_ship_requires_berth_and_local_guard) ... ok
+test_guard_machines_and_no_free_goods_for_controlled_ports (test_remake_industry.Industry.test_guard_machines_and_no_free_goods_for_controlled_ports) ... ok
+test_hold_until_original_city_is_recovered (test_remake_industry.Industry.test_hold_until_original_city_is_recovered) ... ok
+test_legacy_ship_and_works_preserve_existing_assets (test_remake_industry.Industry.test_legacy_ship_and_works_preserve_existing_assets) ... ok
+test_quotation_reuse_fresh_check_and_failure_rollback (test_remake_industry.Industry.test_quotation_reuse_fresh_check_and_failure_rollback) ... ok
+test_ranch_and_actual_cavalry (test_remake_industry.Industry.test_ranch_and_actual_cavalry) ... ok
+test_real_ship_construction_and_capture_records_crew_loss_only_once (test_remake_industry.Industry.test_real_ship_construction_and_capture_records_crew_loss_only_once) ... ok
+test_recall_and_lost_city (test_remake_industry.Industry.test_recall_and_lost_city) ... ok
+test_ship_export_directed_water_and_payment (test_remake_industry.Industry.test_ship_export_directed_water_and_payment) ... ok
+test_swap_waits_for_both_cargoes (test_remake_industry.Industry.test_swap_waits_for_both_cargoes) ... ok
+test_two_fleets_one_engagement_and_retirement (test_remake_industry.Industry.test_two_fleets_one_engagement_and_retirement) ... ok
+test_upgrade_once_and_reload_each_stage (test_remake_industry.Industry.test_upgrade_once_and_reload_each_stage) ... ok
+test_worker_direction_and_stale_rejection (test_remake_industry.Industry.test_worker_direction_and_stale_rejection) ... ok
+test_workshop_clock_and_technology (test_remake_industry.Industry.test_workshop_clock_and_technology) ... ok
+test_static_traits_once_per_catalog_and_world (test_remake_industry.ProductAtlas.test_static_traits_once_per_catalog_and_world) ... ok
+test_24_bands_and_no_repeat (test_remake_granary_resilience.GranaryResilience.test_24_bands_and_no_repeat) ... ok
+test_actual_emergency_and_dispersal_convoys (test_remake_granary_resilience.GranaryResilience.test_actual_emergency_and_dispersal_convoys) ... ok
+test_ai_repair_priority_and_queue_guard (test_remake_granary_resilience.GranaryResilience.test_ai_repair_priority_and_queue_guard) ... ok
+test_coastal_quake_clock_once_and_load_replay (test_remake_granary_resilience.GranaryResilience.test_coastal_quake_clock_once_and_load_replay) ... ok
+test_drought_changes_purchase_price_and_crop_not_stock (test_remake_granary_resilience.GranaryResilience.test_drought_changes_purchase_price_and_crop_not_stock) ... ok
+test_fire_dryness_siege_arson_and_embers (test_remake_granary_resilience.GranaryResilience.test_fire_dryness_siege_arson_and_embers) ... ok
+test_in_transit_wood_is_not_spendable_or_ordered_twice (test_remake_granary_resilience.GranaryResilience.test_in_transit_wood_is_not_spendable_or_ordered_twice) ... ok
+test_inventory_fifo_and_protected_animals (test_remake_granary_resilience.GranaryResilience.test_inventory_fifo_and_protected_animals) ... ok
+test_repair_takes_material_cash_workers_book_salvages_only_once (test_remake_granary_resilience.GranaryResilience.test_repair_takes_material_cash_workers_book_salvages_only_once) ... ok
+test_repeated_read_and_fortification_affect_later_weather_not_rng (test_remake_granary_resilience.GranaryResilience.test_repeated_read_and_fortification_affect_later_weather_not_rng) ... ok
+test_save_guard_and_bulk_view (test_remake_granary_resilience.GranaryResilience.test_save_guard_and_bulk_view) ... ok
+test_shock_secondary_and_water_credit (test_remake_granary_resilience.GranaryResilience.test_shock_secondary_and_water_credit) ... ok
+test_sourcing_local_timber_spends_book_and_cash_before_repair (test_remake_granary_resilience.GranaryResilience.test_sourcing_local_timber_spends_book_and_cash_before_repair) ... ok
+test_v1_receipt_and_save_are_unchanged (test_remake_granary_resilience.GranaryResilience.test_v1_receipt_and_save_are_unchanged) ... ok
+test_weather_pass_and_fire_without_hostilities (test_remake_granary_resilience.GranaryResilience.test_weather_pass_and_fire_without_hostilities) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 32.488s
+
+OK

@@ -56,7 +56,7 @@ DUST = (
     'shuofang shangjun dingxiang wuyuan yunzhong yan yuyang hejian zhongshan julu wei zhao qinghe pingyuan bohai anping dongjun henei chenliu leling guangping fanyang'.split(),
 )
 # Reed beds, floodplains and river margins, independent of the owner.
-HABITAT = frozenset(('fengyi fufeng jingzhao hedong henan henei chenliu yingchuan jiyin '
+HABITAT = frozenset(('fengyi fufeng jingzhao hedong henan henei chenliu yingchuan xiangcheng jiyin '
     'shanyang dongjun dongping donghai pengcheng qiao liang xiapi guangling jiujiang '
     'bohai hejian pingyuan leling qinghe jinan lean beihai wei julu runan ruyin hefei '
     'guangping anping zhangwu').split())
@@ -173,8 +173,10 @@ def events(catalog, state, data, date, turn, active):
         if month in season and draw('hail',city,limit=1000) < (24 if high else 10 if north else 5):
             strike(city,'hail',1+draw('hail-level',city,limit=3))
     if linked:
+        from . import public_works
         causes = linked_weather.water(catalog, data, date, turn, active, hits, draw, regional=regional,
-                                      local=local, snowing=snowing)
+                                      local=local, snowing=snowing,
+                                      protection=public_works.protections(state, turn))
         if dust:
             wet = set(data['habitat'].get(str(turn),{}).get('wet',()))
             for city in dust:
@@ -241,6 +243,11 @@ def effects(hits, winter=False):
     return crop, delay, points
 
 
+def crop_loss(state, city, kind, turn, month, linked, level):
+    from .irrigation import residual
+    return residual(state, city, kind, turn, crop_rates(kind,month,linked)[level-1])
+
+
 def step(catalog, state, data, date, turn, active, water):
     year, month, _ = date
     stamp = year*12+month
@@ -250,7 +257,7 @@ def step(catalog, state, data, date, turn, active, water):
         data['habitat'] = {k:v for k,v in data['habitat'].items() if turn-int(k) <= 5}
     if data['month'] != stamp:
         if linked:
-            data['carry'] = linked_weather.carry(data['history'], month)
+            data['carry'] = linked_weather.carry(data['history'], month, state)
         elif month == 1:
             data.update(empty())
         data.update(month=stamp, crop=data.get('carry', {}).copy())
@@ -264,7 +271,7 @@ def step(catalog, state, data, date, turn, active, water):
     combine = sum if compound(state) else max
     for city, kinds in hits.items():
         if revised:
-            loss = combine(crop_rates(kind,month,linked)[level-1] for kind,level in kinds.items())
+            loss = combine(crop_loss(state, city, kind, turn, month, linked, level) for kind,level in kinds.items())
         else:
             loss = effects(kinds)[0]
         if loss:
@@ -337,13 +344,14 @@ def advance(game, state, monthly_losses):
     return paid
 
 
-def production_losses(state, city, date):
+def production_losses(state, city, date, *, local=None):
     # A rollover credits next month's income before starting a new ledger.
     disasters = getattr(state, 'extension', {}).get('road_disasters')
     data = disasters and disasters.get('regional')
     crop, trade = epidemic_effects.monthly(state,city,date)
     if data and date[0]*12+date[1] in (data['month'],data['month']+1):
-        local = data['crop'].get(city,0)
+        if local is None:
+            local, _ = linked_weather.net_crop(state, data, city)
         dated = historical_disasters.crop_floor(state,city,data['month']) if disasters.get('chronicle') else 0
         crop += local + dated if compound(state) else max(local, dated)
     return min(100,crop), trade
@@ -408,19 +416,22 @@ def view(state, game=None):
         if not local and n < WATCH and key not in data['crop'] and key not in epidemic:
             continue
         _, days, points = effects(local,winter)
-        cities[key] = dict(hits=local, watch=WATCH <= n < SWARM, density=n, crop=data['crop'].get(key,0),
+        net, carry = linked_weather.net_crop(state, data, key)
+        cities[key] = dict(hits=local, watch=WATCH <= n < SWARM, density=n, crop=net,
                            delay=days, sea=2*local.get('typhoon',0), points=points,
                            battle=list(filter(None,(penalty(local,i) for i in range(1,6)))))
         if revised:
-            cities[key]['losses'] = {kind:crop_rates(kind,state.month,linked_weather.enabled(state))[level-1]
+            cities[key]['losses'] = {kind:crop_loss(state, key, kind, state.turn, state.month, linked_weather.enabled(state), level)
                                      for kind,level in local.items()}
         if 'links' in data:
             cities[key]['links'] = list(data['links'].get(key, ()))
-            cities[key]['carry'] = data['carry'].get(key, 0)
+            cities[key]['carry'] = carry
+            if net < data['crop'].get(key, 0):
+                cities[key]['rain_relief'] = data['crop'][key] - net
         if key in epidemic:
             cities[key]['epidemic_crop'] = epidemic[key]
         if combined:
-            cities[key]['total_crop'] = crop_percent(state,key,(state.year,state.month))
+            cities[key]['total_crop'] = production_losses(state,key,(state.year,state.month),local=net)[0]
     report = dict(cities=cities, winter=winter, past=[
         dict(date=date_at(state, r['turn']), hits=r['hits']) for r in data['history'][:-1] if r['hits']])
     if game is not None:

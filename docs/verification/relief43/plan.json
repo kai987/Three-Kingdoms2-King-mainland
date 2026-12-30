@@ -1,0 +1,14 @@
+{
+ "base":"10a9d4366671ce90ec82ea5d33efd69a79b431c9",
+ "previous":"docs/verification/relief35/README.md",
+ "scenarios":"docs/verification/tax-long/scenarios.txt",
+ "rules":"node tools/kin38/rules.cjs full-world; both arms include dated opening marriages and the current economy",
+ "priority":["209-06","212-06","207-09","210-11"],
+ "seeds":[18402,20810],
+ "turns":180,
+ "technical":"60 matched full observer games per arm; no invalid state, duplicate or negative balance, sample loss or save mismatch. Compare identical output hashes for isolated speed changes.",
+ "thresholds":"docs/verification/perf31/plan.json",
+ "targets":"Reduce pooled Shu arrears in 209-06, isolated grain gaps in 212-06 and Dec-Feb missing meal city-turn rate. Target no increase in combined unpaid rate, median CPU per turn and median AI CPU. Report per-case failures. Do not turn on an unqualified economic experiment.",
+ "timing":"209-06 mid and late checkpoints 99,153; 3 interleaved repetitions, warm 3 and measure 12 ticks with view and save.",
+ "UI":"Compare both selects with the preceding localized CSS width. Confirm both themes and languages, no horizontal overflow on phone."
+}

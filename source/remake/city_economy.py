@@ -6,7 +6,7 @@ and rear-city frontier maintenance settles at the month rollover.
 from copy import deepcopy
 from heapq import heappop, heappush
 
-from . import agriculture, economy_rules, grain_units, winter_agriculture, winter_climate, regional_hazards
+from . import agriculture, economy_rules, farmland, grain_units, winter_agriculture, winter_climate, regional_hazards
 from .route_hazards import route_allowed
 from .route_network import effective
 
@@ -66,6 +66,11 @@ def income_at(data, city_id, year, month):
         return None
     opening_tier = data.get('city_profiles', {}).get(city_id, {}).get('tier', 'normal')
     tier = tier_at(data, city_id, year, month)
+    if data.get('diannong_seats') and city_id in ('yingchuan', 'wujun'):
+        child = 'piling' if city_id == 'wujun' else 'xiangcheng'
+        if year >= data['city_foundings'][child]['year']:
+            share = data['city_income'][child]
+            income = {k: value-share[k] for k, value in income.items()}
     income = grain_units.stocks(income)
     if tier == opening_tier:
         return income
@@ -119,10 +124,17 @@ def production_basis(game, state, city_id, row, town=None, *, farming=None):
     town = town_level(game, state, city_id) if town is None else town
     if farming is None:
         farming = agriculture.rates(game, state, city_id) if agriculture.FIELD in state.extension else 1000
+    construction = None
+    if state.extension.get('strategy_council', {}).get('public_works'):
+        from . import public_works, irrigation
+        construction = (public_works.crop_bonus(state, city_id), irrigation.bonus(state, city_id, 'area'))
+        task = public_works.active(state, city_id)
+        if task or public_works.extra_due(state, city_id):
+            construction = (construction, task, public_works.workers(state, city_id))
     return (town, row.get('cropland'), facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
             base['land'], base['industry'], base['population'], base['governance'],
             economy_rules.version(state), grain_units.scale(), grain_units.current_rations(),
-            farming)
+            farming, construction)
 
 
 def _normal_income(game, city_id, state, date, town):
@@ -133,10 +145,22 @@ def _normal_income(game, city_id, state, date, town):
     row = state.extension.get('city_development', {}).get('cities', {}).get(city_id)
     farming = agriculture.rates(game, state, city_id, date) if agriculture.FIELD in state.extension else 1000
     cache = phase[1] if phase and phase[0] is game.catalog.data and row is not None else None
+    if cache is not None and state.extension.get('strategy_council', {}).get('public_works'):
+        from . import public_works
+        if public_works.active(state, city_id) or public_works.extra_due(state, city_id):
+            # Population, priority occupations and the remaining shift may
+            # change between two orders. Do not reuse a pre-contract yield.
+            cache = None
     if cache is not None:
         from . import canals, seismic_belts
         workers = canals.workers(city_id, date) if seismic_belts.seasonal(state) else 0
-        key = ('income', city_id, workers, date[1] if 'cropland' in row else None, tier_at(game.catalog.data, city_id, *date),
+        # Only pasture has a seasonal physical yield here. Calendar weather,
+        # damage, posted taxes and the current recruitment cap are applied
+        # to a private copy after this lookup. The two host cities also lose
+        # their subordinate seat's base income at a dated administrative split.
+        season = farmland.season(date[1]) if city_id in farmland.GRAZING and 'cropland' in row else None
+        year = date[0] if city_id in ('yingchuan', 'wujun') else None
+        key = ('income', city_id, workers, season, year, tier_at(game.catalog.data, city_id, *date),
                production_basis(game, state, city_id, row, town, farming=farming))
         if key in cache:
             return cache[key].copy()
@@ -171,6 +195,18 @@ def _credit_harvest(income, percent, split):
     return regular
 
 
+def _levy(state, key, income):
+    # Apply after the production cache. Roster, cash crisis and garrison can
+    # change independently between orders. Preserve emergency recruitment.
+    if not income.get('reserves') or state.extension.get('civic_affairs', {}).get('version') != 4 or key not in state.cities:
+        return
+    from . import local_finance
+    city = state.cities[key]
+    if local_finance.crowded_arrears(state, city):
+        troops = city.reserves + sum(state.officers[k].troops for k in city.roster.officer_ids)
+        income['reserves'] = min(income['reserves'], max(0, 3000 - troops))
+
+
 def monthly_income(game, city_id, state, *, date=None, town=None, split=None, revenue=None):
     if winter_climate.enabled(state):
         return climate_production(game, city_id, state, date=date, town=town, split=split,revenue=revenue)[0]
@@ -179,6 +215,7 @@ def monthly_income(game, city_id, state, *, date=None, town=None, split=None, re
     loss, commerce = regional_hazards.production_losses(state, city_id, date)
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
+    _levy(state, city_id, income)
     if 'city_revenue' in state.extension:
         from . import city_revenue
         income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
@@ -198,6 +235,7 @@ def climate_production(game, city_id, state, *, date=None, town=None, split=None
     loss, commerce = regional_hazards.production_losses(state, city_id, date)
     if commerce:
         income['gold'] = income['gold'] * (100-commerce) // 100
+    _levy(state, city_id, income)
     if 'city_revenue' in state.extension:
         from . import city_revenue
         income['gold'] = city_revenue.income(state,city_id,income['gold'],date,revenue)
@@ -326,9 +364,10 @@ def absent_troops(game, state, *, marching=None):
 def stationed_troops(game, state, absent=None, *, cities=None):
     if absent is None:
         absent = absent_troops(game, state)
+    from . import han_autonomy
     return {key: sum(state.officers[i].troops for i in city.roster.officer_ids
                      if i not in absent and state.officers[i].alive)
-            for key, city in (state.cities if cities is None else cities).items() if city.owner != 'neutral'}
+            for key, city in (state.cities if cities is None else cities).items() if city.owner != 'neutral' or han_autonomy.local(state,key)}
 
 
 def garrison_grain(game, state, absent=None, *, stationed=None):
@@ -361,8 +400,9 @@ def settle_turn_grain(game, state):
     if circulating:
         from . import grain_flow
     installment = {11: 1, 21: 2, 1: 3}[state.day]
+    from . import han_autonomy
     for key, city in state.cities.items():
-        if city.owner == 'neutral':
+        if not han_autonomy.inhabited(state,key):
             continue
         development = cities.get(key)
         population = development['population'] if development else 0
@@ -370,11 +410,11 @@ def settle_turn_grain(game, state):
         required = turn_rations(garrisons[key] + residents, installment)
         due = food.serve(state,city,required,installment,batch) if feeding else required
         paid = min(due, city.grain)
-        if strategic:
+        if strategic and city.owner!='neutral':
             strategic_granary.spending(state,city,paid,'civilian_and_garrison')
         city.grain -= paid
         missing = due - paid
-        if missing and 'taxation' in state.extension:
+        if missing and city.owner!='neutral' and 'taxation' in state.extension:
             from . import taxation
             aid = taxation.help_residents(state,city,missing,turn_rations(residents,installment),required-missing)
             missing -= aid

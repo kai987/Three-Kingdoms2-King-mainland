@@ -112,6 +112,9 @@ def mobilize_reserves(catalog, *, frontier=None):
         for pid in ranked:
             assign(pid, shared * weights[pid] // weight_total)
         resources[city]['reserves'] -= budget - remaining
+    if data.get('diannong_seats'):
+        from .diannong import split_stocks
+        split_stocks(resources)
     return resources, troops
 
 

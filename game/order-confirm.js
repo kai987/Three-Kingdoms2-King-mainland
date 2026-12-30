@@ -14,7 +14,7 @@
   search_treasure:['探索寶物','宝の探索'],reward_officer:['賞賜武將','武将への褒美'],sell_treasure:['出售寶物','宝の売却'],
   develop_land:['開墾土地','土地の開墾'],develop_industry:['開發產業','産業の開発'],develop_population:['町開發（人口）','町の開発（人口）'],
   epidemic_response:['防疫','防疫'],relieve_city:['開倉賑濟','避難民の救済'],rebuild_city:['災後重建','震災復興'],expand_granary:['擴建糧倉','穀倉の増築'],develop_town:['整備設施','施設の整備'],treat_officer:['治療武將','武将の治療'],study_officer:['武將進修','武将の学習'],
-  trade_grain:['交易兵糧','兵糧の取引'],regional_market_order:['區域市場訂單','地域市場の注文'],strategic_granary_order:['戰略調糧','戦略備蓄の操作'],buy_equipment:['購買裝備','装備の購入'],equip_owned:['更換裝備','装備の変更'],
+  trade_grain:['交易兵糧','兵糧の取引'],regional_market_order:['區域市場訂單','地域市場の注文'],strategic_granary_order:['戰略調糧','戦略備蓄の操作'],grain_policy:['官倉輪換','穀物の循環保管'],buy_equipment:['購買裝備','装備の購入'],equip_owned:['更換裝備','装備の変更'],
   transshipment_order:['派出中轉運隊','中継輸送隊の派遣'],infrastructure_order:['派出接駁運隊','積み替え輸送隊の派遣'],
   improve_prevention:['加強防災','防災の強化'],diplomacy:['外交','外交']
  });
@@ -49,6 +49,11 @@
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='expand_granary'&&payload.work){
+   const plan=view.catalog?.facilities?.cities?.[id]?.granary?.safety;
+   action=payload.work==='repair'?choose(locale,'修繕官倉','官倉の修繕'):choose(locale,'加固官倉','官倉の補強');
+   if(plan)action+=' · '+plan.gold+' 金 · '+(plan.material==='tools'?choose(locale,'工具','工具'):choose(locale,'木材','木材'))+' 1 · '+choose(locale,'人力','人手')+' '+plan.workers;
+  }
   if(kind==='refresh_staff'||(kind==='hire_staff'&&payload.from_pool)){
    const staff=view.catalog?.civil_staff,pool=staff?.candidates;
    const p=pool&&[...pool.main,...pool.waiting].find(p=>p.id===payload.candidate);
@@ -61,6 +66,14 @@
   if(kind==='develop_land'){
    const grazing=view.catalog?.city_development?.cities?.[id]?.grazing;
    if(grazing)action=grazing===100?choose(locale,'開闢牧地','牧草地の整備'):choose(locale,'開發農牧地','農牧地の整備');
+  }
+  if(kind==='strategy'&&payload.action==='repair_water'){
+   const offer=root?.GameStrategy?.workQuote?.(view,payload.project),q=offer?.irrigation?.quote;
+   if(q)action=choose(locale,'水利修復 · ','水利復旧・')+choose(locale,...offer.title)+' · '+q.gold+' 金 · '+q.hands+' 人';
+  }
+  if(kind==='strategy'&&payload.action==='public_work'){
+   const offer=root?.GameStrategy?.workQuote?.(view,payload.project);
+   if(offer)action=choose(locale,...offer.title)+' · '+offer.gold+' 金 · '+offer.grain+choose(locale,' 糧',' 糧');
   }
   if(kind==='strategy'&&payload.action==='levy'){
    const p=payload.policy,area={city:['本城','この都市'],district:['所屬軍團','所属軍団'],realm:['全勢力領地','全領地']}[payload.scope];
@@ -101,6 +114,17 @@
     action=choose(locale,'商隊 · ','商隊・')+q.amount+choose(locale,' 批 · ',' 組・')+
       ((payload.op==='sell'||payload.direction==='sell')?choose(locale,'收取 ','受取 ')+q.cash:choose(locale,'實付 ','支払 ')+cost)+' 金'+
       (q.units?' ＋ '+q.units+choose(locale,' 批實物',' 組の現物'):'')+' · '+q.days+' 日';
+    if(payload.months)action+=' · '+payload.months+choose(locale,
+     ' 個月供貨，含本次。每月成功發貨扣一命令書，條件不符跳過當期。','か月、今回から毎月発送。発送ごとに命令書1枚、条件外の月は見送り。');
+    if(q.good==='grain'&&payload.op==='buy'){
+     const next=view.game.extension?.strategy_council?.industry?.next;
+     const stock=view.catalog.strategic_granary?.cities?.[id]?.available??view.game.cities[id]?.grain;
+     const left=view.catalog.command_books?.factions?.[view.game.player]?.remaining;
+     if(Number.isSafeInteger(next))action+=' · '+choose(locale,'運單','運送票')+' #'+next;
+     if(Number.isFinite(stock))action+=choose(locale,' · 到貨可用糧試算 ',' · 到着後の使用可能量 ')+
+      stock.toLocaleString('en-US')+' → '+(stock+q.amount*100).toLocaleString('en-US')+choose(locale,'（不計期間收支）','（期間中の増減を除く）');
+     if(Number.isInteger(left))action+=choose(locale,' · 命令書 ',' · 命令書 ')+left+' → '+(left-amount);
+    }
     if(q.turns)action+=' · '+(payload.escort?Math.ceil(q.days/10):q.turns)+choose(locale,' 旬到貨交割',' 旬で引渡し');
    }else action=choose(locale,'生產與軍需','生産と軍需');
   }
@@ -120,6 +144,7 @@
    const other=seek?choose(locale,'隨機招親','配偶者探し'):person(payload.second);
    const price=seek?120:(match(payload.second)?.owner??view.game.officers[payload.second]?.faction_id)===view.game.player?40:100;
    action=(payload.secondary?choose(locale,'納妾','側室を迎える'):choose(locale,'婚配','縁組'))+' · '+person(payload.first)+' × '+other+' · '+price+' 金';
+   if(payload.offer)action+=root.GameStrategy.treatyConfirm(view,payload,locale,options.cityName,options.translate);
   }
   if(kind==='strategy'&&payload.action==='buy_oxen'){
    const place=options.cityName?.(payload.source)||payload.source;
@@ -137,6 +162,7 @@
   }
   if(kind==='field_response'&&payload.action==='repair')action+=' · '+view.catalog.map_field.price+' 金';
   if(kind==='diplomacy')action=root.GameDiplomacy?.actionName(payload.action,locale)||action;
+  if(kind==='diplomacy'&&payload.action==='bargain')action+=' · '+root.GameExchange.confirm(view,payload,locale,options);
   if(kind==='diplomacy'&&payload.action==='truce')action+=' · 300 金';
   if(kind==='diplomacy'&&payload.action==='trade'){
    const partner=view.catalog.diplomacy.targets.find(t=>t.id===payload.target);

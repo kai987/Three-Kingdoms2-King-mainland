@@ -6,6 +6,7 @@ these values represent training degree, not the original temporary morale tactic
 This is an authorial adaptation of the agreed rules, not SAN14's formulas.
 Only committed commands and calendar hooks perform work. Views are pure.
 """
+from . import grain_rotation
 from copy import deepcopy
 
 from . import public_granary
@@ -919,11 +920,12 @@ def prioritize_grain(game, state, owner, outlook=None, *, economy_plan=None):
             if strategic:
                 from . import granary_planning
                 granary_planning.refresh_reserves(game, state, owner, plan)
-            _, shortages = plan.outlook(state)
+            outlook = plan.outlook(state)
+            shortages = outlook[1]
             later = {key: row for key, row in shortages.items() if row.zero_in > grain_relief.WARNING_TURNS}
             if later:
                 grain_relief.invest(game, state, owner, (None, later))
-            return plan.outlook(state)
+            return outlook
         if strategic:
             urgent = plan.shortages(state,within=1)
             if urgent and any(row['bought'] for row in grain_dispatch.recover(game,state,owner,plan,only=urgent)):
@@ -1091,15 +1093,18 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
     priority_fronts = priority_fronts or {}
     coordinated = (automatic and state.phase == 'ai' and owner not in (state.player, 'neutral')
                    and transport_coordination.enabled(state))
+    idle = {}
     if coordinated:
-        transport_coordination.run(game, state, owner, 'followup')
+        transport_coordination.run(game, state, owner, 'followup', idle_plans=idle)
     if automatic and owner != state.player:
         from . import city_development
-        city_development.stabilize(game, state, owner)
+        if city_development.stabilize(game, state, owner):
+            idle.clear()
     strategic = strategic_granary.enabled(state)
     planned = (logistics_strategy.enabled(state) or strategic) and owner not in (state.player, 'neutral')
-    economy_plan = (faction_economy.plan(game, state, owner, granary=strategic, coordinated=coordinated)
-                    if planned or coordinated else None)
+    economy_plan = idle.get(owner)
+    if economy_plan is None and (planned or coordinated):
+        economy_plan = faction_economy.plan(game, state, owner, granary=strategic, coordinated=coordinated)
     if economy_plan is not None:
         outlook = economy_plan.outlook(state)
         if logistics_strategy.enabled(state, logistics_strategy.GARRISON):
@@ -1165,9 +1170,11 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
     trader = state.officers.get(specialists.assigned(post,'trade',workers))
     seats = public_granary.owner_seat(game, state, owner) if civil or trader else {}
     frontiers = {city.id for city in logistics._fronts(game, state, owner)} if hold_grain else set()
-    for key, city in sorted(state.cities.items(), key=lambda row: (row[0] not in priority_fronts, row[0])):
-        if city.owner != owner:
-            continue
+    # Sort this realm's holdings only. Filtering first preserves the same
+    # front/city order without sorting the entire world for every faction.
+    holdings = (c for c in state.cities.values() if c.owner == owner)
+    for city in sorted(holdings, key=lambda c: (c.id not in priority_fronts, c.id)):
+        key = city.id
         row = _pool(state)['cities'][key]
         if row['last_work_turn'] == state.turn:
             continue
@@ -1177,6 +1184,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
             if metrics:
                 metrics['land'] += harvest['land']
                 metrics['industry'] += harvest['industry']
+            grain_rotation.crop(state, city, harvest['grain'])
             city.grain += harvest['grain']
         row['last_work_turn'] = state.turn
         affected = False
@@ -1231,7 +1239,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
         game._emit_event(state, 'domestic_report', city_ids=[first_city], factions=[state.player], details=summary)
 
 
-def view(game, state):
+def view(game, state, *, development=None):
     result = dict(rules=deepcopy(RULES), scope='faction', factions={}, cities={}, reports=[])
     if state is None or 'domestic' not in state.extension:
         return result
@@ -1270,7 +1278,7 @@ def view(game, state):
                 row['training_preview'] = dict(gain=0,gold=0,grain=0)
             if not operations.allowed(state,city,'recruit'):
                 row['recruit_preview'] = dict(soldiers=0,gold=0,grain=0)
-        base = _income(game, key, state)
+        base = development[key]['income'] if development is not None else _income(game, key, state)
         civil = state.officers.get(specialists.assigned(post,'farm',eligible))
         trader = state.officers.get(specialists.assigned(post,'trade',eligible))
         row['civil_turn'] = _civil_work(game,state,city,civil,trader,base,seats)

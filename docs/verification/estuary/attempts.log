@@ -1,0 +1,53 @@
+GIS 西江 41070954 41109275 530 503 19 2.971 0.0 530 113.25625 22.39792
+GIS 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+GIS 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+GIS 流溪河 41066510 41073910 86 78 0 0.28 0.0 86 113.40625 23.09792
+GIS 潭江 41111469 41106889 120 120 0 0.0 0.0 120 113.00208 22.44792
+Traceback (most recent call last):
+  File "tools/estuary/verify.py", line 98, in <module>
+    verify()
+    ~~~~~~^^
+  File "tools/estuary/verify.py", line 82, in verify
+    hydro.check(lines)
+    ~~~~~~~~~~~^^^^^^^
+  File "tools/river-oil/hydro.py", line 133, in check
+    for name,scale,grid,ocean in masks():
+                                 ~~~~~^^
+  File "tools/estuary/verify.py", line 64, in masks
+    assert len(group)==1 and group[0],(name,k,group)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('spring-world', '羅定江', array([0, 1], dtype=int32))
+GIS 西江 41070954 41109275 530 504 17 2.795 0.0 530 113.25625 22.39792
+GIS 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+GIS 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+GIS 流溪河 41066510 41073910 86 78 0 0.28 0.0 86 113.40625 23.09792
+GIS 潭江 41111469 41106889 120 120 0 0.0 0.0 120 113.00208 22.44792
+spring-world 西江 41070954 41109275 530 502 13 1.667 0.0 517 113.25625 22.39792
+spring-world 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+spring-world 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+spring-world 流溪河 41066510 41073910 86 74 0 0.667 0.0 86 113.40625 23.09792
+spring-world 潭江 41111469 41106889 120 111 0 0.667 0.471 120 113.00208 22.44792
+spring-expanded 西江 41070954 41109275 530 502 16 1.491 0.0 517 113.25625 22.39792
+spring-expanded 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+spring-expanded 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+spring-expanded 流溪河 41066510 41073910 86 74 0 0.667 0.0 86 113.40625 23.09792
+spring-expanded 潭江 41111469 41106889 120 113 0 0.667 0.333 120 113.00208 22.44792
+spring-detail 西江 41070954 41109275 530 504 9 1.398 0.0 516 113.25625 22.39792
+spring-detail 北江 41048375 41109275 357 357 0 0.0 0.0 357 113.25625 22.39792
+spring-detail 東江 41073920 41076551 180 180 0 0.0 0.0 180 113.52292 23.04792
+spring-detail 流溪河 41066510 41073910 86 77 0 0.28 0.0 86 113.40625 23.09792
+spring-detail 潭江 41111469 41106889 120 120 0 0.0 0.0 120 113.00208 22.44792
+Traceback (most recent call last):
+  File "tools/estuary/verify.py", line 116, in <module>
+    verify()
+    ~~~~~~^^
+  File "tools/estuary/verify.py", line 100, in verify
+    hydro.check(lines)
+    ~~~~~~~~~~~^^^^^^^
+  File "tools/river-oil/hydro.py", line 133, in check
+    for name,scale,grid,ocean in masks():
+                                 ~~~~~^^
+  File "tools/estuary/verify.py", line 85, in masks
+    assert not cut.any() and len(set(groups))==2 and not (dry or lost),west[-1]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['summer-world', 78, 1, 1478, 869, 1949, 0, 0]

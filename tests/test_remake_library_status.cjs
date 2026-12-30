@@ -25,7 +25,7 @@ assert(context.libraryPlacementFilter({missing:['virtue'],alive:null,year_state:
 assert.equal(listeners[0][0],'game-language-change');
 choices.push({dataset:{libraryChoice:'own',l10nNative:'zh-Hant'},textContent:''});
 const menu=context.libraryEntryOptions('wei');
-assert.deepEqual([...menu.matchAll(/value="([^"]+)"/g)].map(row=>row[1]),['own','serving','free','unentered','retired']);
+assert.deepEqual([...menu.matchAll(/value="([^"]+)"/g)].map(row=>row[1]),['own','serving','free','uncommissioned','unentered','retired']);
 for(const removed of ['ready','rated','default60','available','missing','pending_history','pending_capacity','pending_faction'])assert(!menu.includes(`value="${removed}"`));
 assert(context.libraryEntryOptions().includes('disabled'));assert(!menu.includes('disabled'));
 const serving={missing:[],alive:true,faction:'wei',year_state:'available'},free={...serving,faction:null},enemy={...serving,faction:'wu'},future={...serving,alive:null,year_state:'not_born'};
@@ -90,10 +90,17 @@ for(const row of rows){
  const before=JSON.stringify(row.library),counts=JSON.parse(JSON.stringify(context.libraryEntryCounts(row.library)));
  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),1083,'Every identity must be counted exactly once');
  assert.equal(JSON.stringify(row.library),before,'Classification must not mutate the library');
- const serving=row.library.filter(p=>p.alive===true&&p.faction!==null).length,free=row.library.filter(p=>p.alive===true&&p.faction===null).length;
+ const serving=row.library.filter(p=>p.alive===true&&p.faction!==null).length,free=row.library.filter(p=>p.alive===true&&p.faction===null&&p.year_state!=='uncommissioned').length;
+ const waiting=row.library.filter(p=>p.year_state==='uncommissioned');
+ assert.equal(counts.uncommissioned,waiting.length);
+ for(const p of waiting){
+  assert(context.libraryFilterMatches(p,'uncommissioned'));
+  assert(!context.libraryFilterMatches(p,'free'));assert(!context.libraryFilterMatches(p,'unentered'));
+  assert.equal(p.debut,p.birth+13);assert.equal(p.service,p.birth+15);
+ }
  assert.equal(counts.serving,serving);assert.equal(counts.free,free);
  const [year,month]=row.date.split('-').map(Number),summary=context.libraryEntrySummary(row.library,{year,month});
- assert(summary.includes('data-locale-only="zh-Hant"'));assert(summary.includes('data-locale-only="ja"'));assert(summary.includes(`已登場 ${serving+free}／總庫 1083`));
+ assert(summary.includes('data-locale-only="zh-Hant"'));assert(summary.includes('data-locale-only="ja"'));assert(summary.includes(`已登場 ${serving+free+waiting.length}／總庫 1083`));
  assert.equal(counts.pending_history,0);assert.equal(counts.pending_capacity,0);assert.equal(counts.pending_faction,0);
  const wang=row.library.find(p=>p.person_id==='historical-wang-jian-liaodong');
  assert.equal(wang.id,1044);assert.equal(wang.health_max,80);assert.equal(wang.initialization.health,42);
@@ -112,7 +119,7 @@ for(const row of rows){
  assert.equal(xiu.id,1047);assert.equal(xiu.year_state,'not_born');
  assert(context.libraryFilterMatches(xiu,'unentered'));assert(!context.libraryFilterMatches(xiu,'free'));
  if(row.date==='217-07'){
-  assert.equal(counts.serving,375);assert.equal(counts.free,66);
+  assert.equal(counts.serving,375);assert.equal(counts.free,67);
   for(const pid of ['historical-xue-yong','historical-yuan-chen','historical-liu-yan-shu']){
    const retainer=row.library.find(p=>p.person_id===pid);
    assert.equal(context.libraryEntryStatus(retainer),'serving');
@@ -144,7 +151,7 @@ for(const row of rows){
   assert(!context.libraryFilterMatches(zhao,'unentered'));
  }
  if(row.date==='191-10'){
-  assert.equal(counts.serving,316);assert.equal(counts.free,102);
+  assert.equal(counts.serving,315);assert.equal(counts.free,106);
   const zhaoChong=row.library.find(p=>p.person_id==='historical-zhao-chong');
   assert.equal(zhaoChong.id,1031);assert.equal(zhaoChong.faction,'zhang_miao');assert.equal(zhaoChong.alive,true);
   assert(context.libraryFilterMatches(zhaoChong,'own','zhang_miao'));
@@ -155,7 +162,7 @@ for(const row of rows){
   assert(context.libraryFilterMatches(sun,'free'));assert(!context.libraryFilterMatches(sun,'serving'));
  }
  if(row.date==='201-05'){
-  assert.equal(counts.serving,309);assert.equal(counts.free,134);
+  assert.equal(counts.serving,308);assert.equal(counts.free,136);
   const xiahou=row.library.find(p=>p.person_id==='historical-xiahou-bo');
   assert.equal(xiahou.alive,null);
   assert(!context.libraryFilterMatches(xiahou,'serving'));

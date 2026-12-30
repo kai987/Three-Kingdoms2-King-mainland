@@ -189,14 +189,13 @@ body:has(.setup-menu) .topbar nav>button:disabled{display:none}
 #inspector button.court-chapter[aria-pressed=true],#inspector button.court-chapter:hover{
  background:#113530;border-color:#ffdc8e;box-shadow:0 0 0 2px #d4a74f,0 0 12px #ffcb6266;z-index:1
 }
-/* The history plates reserve their left third for the cover logo. Crop
-   that margin inside the card, fading only where the date begins. */
+/* Keep the right-hand subjects in the aperture, clear of the date. */
 .court-chapter img,.court-chapter i{
- position:absolute;inset:0 auto 0 -31%;width:calc(var(--scene) + 36%);height:100%;
- object-fit:cover;object-position:90% center;mask-image:linear-gradient(90deg,#000 82%,transparent)
+ position:absolute;inset:0 auto 0 0;width:var(--scene);height:100%;
+ object-fit:cover;object-position:78% center
 }
 .court-chapter i{background:linear-gradient(45deg,#783926,#aa7844)}
-.court-chapter>span{grid-column:2;position:relative;padding-right:5px;overflow-wrap:anywhere;text-wrap:balance}
+.court-chapter>span{grid-column:2;position:relative;padding-inline:8px 5px;overflow-wrap:anywhere;text-wrap:balance}
 .court-chapter b{display:block;width:100%;font:600 1.05em var(--ui);color:#f9cf7f;border-bottom:1px solid #a38550;margin-bottom:5px;padding-bottom:3px}
 /* A large chapter can contain more than ten plates. Keep the caption legible
    and give mouse users explicit controls as well as touch scrolling. */
@@ -749,7 +748,7 @@ html:lang(ja) .map-city-name{font-family:var(--ui)}
  border-color:#ffe88e;box-shadow:inset 0 0 9px #ffba3255,0 0 0 1px #bb8233,0 0 8px #ffbd44b8
 }
 #inspector.setup-menu .court-chapter[aria-pressed=true]::after{
- content:"";position:absolute;inset:0;box-shadow:inset 0 0 8px #ffc44b99;pointer-events:none
+ content:"";position:absolute;inset:0;pointer-events:none
 }
 #inspector.setup-menu .faction-choice:has(input:checked){
  background:linear-gradient(90deg,#a5763466,#63452544);color:#fff0be;box-shadow:inset 3px 0 #e3b05a
@@ -878,7 +877,7 @@ body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#dialog,#ord
  #inspector .court-chapter[aria-pressed=true]{outline:2px solid #f8dd8d;outline-offset:-3px}
  #inspector.setup-menu .court-chapter b{font-weight:500;margin-bottom:.2em}
  #inspector.setup-menu>.setup-fields{justify-content:space-evenly;gap:0}
- #inspector.setup-menu>.setup-fields label+label{border-left:1px solid #b8965b;padding-left:3.2vw}
+ #inspector.setup-menu>.setup-fields label+label{padding-left:3.2vw}
  #inspector.setup-menu>.setup-fields select{font-size:clamp(18px,1.5vw,30px)}
  #inspector.setup-menu>.setup-fields .world-option input{accent-color:#eac375;width:1.32em;height:1.32em}
  #inspector.setup-menu>.actions:not(:has(:where(#cancel-setup))) #begin{flex:1.95;letter-spacing:.1em}
@@ -1113,7 +1112,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
     identifiers intact. All other menus, including new dialog actions, opt in. */
  body :is(#game-loading-cover[data-cover=river],#inspector,#map-menu,#stage,#map-tray,dialog,.journal,.mobile-inspector-bar)
  :is(button,.topbar summary):not(#game-loading-start,#title-actions button,#begin,#end-turn,#map-topics button,
- .court-chapter,.scenario-scene,#scenario-cover,[data-gallery],.unit,[data-soldier-label-toggle],#map-road-key button:is(.hazard,.epicentre,.closed)){
+ .court-chapter,.scenario-scene,:where(.interface-choice button,#strategy>nav button),#scenario-cover,[data-gallery],.unit,[data-soldier-label-toggle],#map-road-key button:is(.hazard,.epicentre,.closed)){
   --rim:var(--order-rim,url("assets/controls/shortcut-normal.svg") 21);
   --hover-rim:var(--order-hover,url("assets/controls/shortcut-hover.svg") 21);
   --bright-rim:var(--order-bright,url("assets/controls/shortcut-selected.svg") 21);
@@ -1209,7 +1208,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
  body #inspector.setup-menu button.court-chapter:disabled::after{
   border-image-source:url("assets/controls/chapter-disabled.svg")
  }
- body #inspector.setup-menu button.court-chapter img{filter:saturate(.62) brightness(.88)}
+
  body #inspector.setup-menu button.court-chapter[aria-pressed=true]{
   border-color:#ffde89;box-shadow:0 0 11px #ffca4caa
  }
@@ -1451,7 +1450,7 @@ body #dialog .facility-visual{background:var(--parchment);border-color:var(--bra
    painted SVG hit targets when choosing a faction on the bare landscape. */
 #stage #world-map[data-no-realm-colour] #realm-areas .realm-tints{opacity:0!important}
 #stage:not(:has(#district-layer),[data-topic=realm][data-realms=on]) #map-realm-colour,
-#world-map[data-districts]~.projection-tools #map-realm-colour{display:none}
+:is(#world-map[data-districts],.map-viewport:has(#world-map[data-districts]))~.projection-tools #map-realm-colour{display:none}
 .projection-tools #map-realm-colour{
  white-space:nowrap;border-right:1px solid #947645;
  &::before{content:"";width:.62em;height:.62em;transform:rotate(45deg);border:1px solid #ddbb78}
@@ -1667,4 +1666,15 @@ body[data-map-screen] #stage .map-study~.season-tablet{display:none}
 #inspector .setup-summary-copy:has([data-world-title]){container-type:inline-size}
 #inspector .setup-summary-copy strong[data-world-title]{
  font-size:clamp(17px,10cqi,42px);letter-spacing:.04em;gap:.32em;text-wrap:balance
+}
+
+#inspector.setup-menu #support-settings select{max-inline-size:100%}
+#inspector.setup-menu #civic-note:not([hidden]){
+ display:block;margin-block:6px 10px;color:#f1dbad;font:15px/1.55 var(--prose)
+}
+
+/* Title fonts include single-weight faces in both locales. */
+#inspector.setup-menu button.court-chapter>span{font-weight:400}
+#inspector.setup-menu button.court-chapter[aria-pressed=true] :is(span,b){
+ font-weight:800;font-synthesis:weight;-webkit-text-stroke:.025em currentColor
 }

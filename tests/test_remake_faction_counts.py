@@ -38,7 +38,11 @@ class FactionOfficerCountTests(unittest.TestCase):
         revision=session.revision
         for row in session.view()['catalog']['scenarios']:
             catalog=session.catalogs[row['id']]
-            expected=Counter(catalog.data['initial_owners'][r['city']] for r in catalog.data['initial_officers'])
+            from campaign_fixtures import deferred_posts
+            waiting = deferred_posts(catalog)
+            withheld = Counter(waiting.values())
+            expected=Counter(catalog.data['initial_owners'][r['city']] for r in catalog.data['initial_officers']
+                             if r['person_id'] not in waiting)
             self.assertEqual(row['faction_officers'],{side:expected[side] for side in catalog.factions})
             self.assertEqual(sum(row['faction_officers'].values()),row['serving'])
             self.assertLess(row['serving'],len(catalog.definitions))
@@ -57,14 +61,17 @@ class FactionOfficerCountTests(unittest.TestCase):
                 if (owner not in targets
                         and capital_openings.opening(catalog.data, member['city']).get('troop_percent', 100) >= 100):
                     self.assertGreaterEqual(troop_plan[person], baseline_plan[person], (row['id'], person))
+                if person in waiting:
+                    continue
                 expected_troops[owner] += troop_plan[person]
                 baseline_troops[owner] += baseline_plan[person]
             for side, resources in row['faction_resources'].items():
                 self.assertEqual(resources['troops'], expected_troops[side], (row['id'], side))
                 if side in targets:
-                    self.assertEqual(resources['troops'], min(targets[side], expected[side] * OFFICER_TROOP_CAP))
+                    deferred = sum(troop_plan[pid] for pid, owner in waiting.items() if owner == side)
+                    self.assertEqual(resources['troops'] + deferred, min(targets[side], (expected[side] + withheld[side]) * OFFICER_TROOP_CAP))
                 elif baseline_troops[side]:
-                    self.assertGreater(resources['troops'], sum(baseline_plan[m['person_id']] * capital_openings.opening(catalog.data, m['city']).get('troop_percent', 100) // 100 for m in catalog.data['initial_officers'] if catalog.data['initial_owners'][m['city']] == side), (row['id'], side))
+                    self.assertGreater(resources['troops'], sum(baseline_plan[m['person_id']] * capital_openings.opening(catalog.data, m['city']).get('troop_percent', 100) // 100 for m in catalog.data['initial_officers'] if catalog.data['initial_owners'][m['city']] == side and m['person_id'] not in waiting), (row['id'], side))
                 else:
                     self.assertEqual(resources['troops'], 0, (row['id'], side))
             if row['id'] == 'mainland200-01':

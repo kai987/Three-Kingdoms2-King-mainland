@@ -2,6 +2,17 @@
 const assert=require('node:assert/strict');
 const diplomacy=require('../game/diplomacy.js');
 const orders=require('../game/order-confirm.js');
+const exchange=require('../game/diplomatic-exchange.js');
+
+assert.deepEqual([0,10,15,19,20].map(n=>exchange.chance(n,n-19)),[0,0,50,90,100]);
+assert.equal(exchange.chance(10,-5),25);
+const land={a:{points:100,gold:120,grain:30,treasure:1},b:{points:40,gold:200,grain:60,treasure:2}};
+assert.deepEqual(exchange.available(land,'a',{cities:[]},100),{gold:20,grain:30,treasure:1});
+assert.deepEqual(exchange.available(land,'a',{cities:['a'],pool:true},100),{gold:200,grain:60,treasure:2});
+assert.deepEqual(exchange.available(land,'a',{cities:[],pool:true},100),{gold:220,grain:90,treasure:3});
+const guide=n=>exchange.guide(s=>s,n,{gold:20,grain:1000,treasure_points:5},land,[]);
+assert.match(guide(100),/至少 1 城/);
+assert.doesNotMatch(guide(101),/至少/);
 
 async function test(){
  const view={game:{player:'shu',phase:'city',seed:2026,cities:{chengdu:{}}},catalog:{

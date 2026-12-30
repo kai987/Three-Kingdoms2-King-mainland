@@ -1,4 +1,5 @@
 """Optional stage 17 treasury and consolidation rules. Never create funds."""
+from . import grain_rotation
 from . import mining, payroll
 from .errors import GameError
 
@@ -226,6 +227,9 @@ def in_kind(game, state):
     from . import city_revenue, grain_security
     clearing = grain_security.enabled(state)
     payrolls = {}
+    civic_version = state.extension.get('civic_affairs', {}).get('version', 0)
+    adaptive = civic_version >= 2
+    consumption = {}
     garrison = None
     with strategic_granary.quote_commitments(state):
         for key, city in state.cities.items():
@@ -241,7 +245,11 @@ def in_kind(game, state):
             if clearing:
                 payrolls[key] = due
                 if grain_security.enabled(state, 4):
-                    row['flow']['raised'] = city_revenue.fund_shortfall(state, city, due['gold'] - city.gold)
+                    # Secure next month's pay from real, unreserved civilian stocks.
+                    target = due['gold']
+                    if civic_version >= 4 and city.owner != state.player and target:
+                        target += min(target, 100)
+                    row['flow']['raised'] = city_revenue.fund_shortfall(state, city, target - city.gold)
             short = due['gold'] - city.gold
             hardship = row['debt'] or row['hungry'] or (row['history'] and row['history'][-1]['hungry'])
             if shared:
@@ -261,7 +269,11 @@ def in_kind(game, state):
             population = state.extension['city_development']['cities'][key]['population']
             civilian = city_economy.civilian_grain(population, town, state=state)
             monthly = civilian + garrison.get(key, 0) + due['grain']
+            if adaptive and short > 0:
+                consumption[key] = monthly
             free = strategic_granary.available(state, city) - commitments(state, city)[1]
+            if grain_rotation.ledger(state):
+                free = min(free, grain_rotation.payable(state, city))
             spare = free - MONTHS * monthly
             if spare <= 0:
                 continue
@@ -292,6 +304,18 @@ def in_kind(game, state):
             if realm_support.enabled(state):
                 realm_support.emergency_pay(state, groups, accounts, payrolls)
             grain_security.clearing(game, state, accounts, groups, payrolls, offers)
+            if 'civic_affairs' in state.extension:
+                from . import civic_affairs
+                civic_affairs.bridge(state, accounts, payrolls)
+                if consumption:
+                    civic_affairs.seasonal_pay(game, state, accounts, payrolls, consumption, groups)
+                if civic_version >= 3:
+                    from . import local_finance
+                    if civic_version == 4:
+                        local_finance.district_sales(state, accounts, payrolls, groups)
+                    local_finance.settle(game, state, accounts, payrolls, groups, garrison)
+                    if civic_version == 4:
+                        local_finance.family_rations(game, state, accounts, payrolls, groups, garrison)
 
 
 def check_stipend(row, check):

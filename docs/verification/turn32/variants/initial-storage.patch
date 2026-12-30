@@ -1,0 +1,22 @@
+--- a/source/remake/local_finance.py
++++ b/source/remake/local_finance.py
+@@ -31,3 +31 @@
+-    from . import granary_safety, public_granary
+-    vulnerable = granary_safety.enabled(state)
+-    danger = seats = None
++    danger = None
+@@ -53,2 +50,0 @@
+-            if vulnerable and granary_safety.site(state, key).get('durability', 100) < 100:
+-                continue
+@@ -70 +66 @@
+-                if not 3 <= state.month <= 8 or (vulnerable and needs[key] > payroll.CLERK_GOLD):
++                if not 3 <= state.month <= 8:
+@@ -90,8 +85,0 @@
+-                if vulnerable and spare > 0:
+-                    # Physical disaster relief has first claim. Draw only
+-                    # from the top tenth of an intact store after local pay.
+-                    if seats is None:
+-                        seats = public_granary.headquarters(game, state)
+-                    cap = public_granary.capacity(game, state, city, seats)
+-                    local = city.grain - due['grain'] - old.get('grain', 0)
+-                    spare = min(spare, local - (9 * cap + 9) // 10)

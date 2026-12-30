@@ -1,0 +1,6 @@
+{
+ "request": "Use the same river material as natural rivers on the dated GIS, including Li canal.",
+ "before": "licao-before.jpg",
+ "inputs": "Frozen physical.sha256, dated work paths and registered terrain renderer 5.54. No edits to survey lines, physical land/water classification, canal prices, timers or activation dates.",
+ "checks": "10 cuttings x 4 seasons. One transparent bed per completed work and zero for 4 dredgings, no bed during excavation. Width 1.85 world units, 16 samples/unit. No detached endpoints or breaks along centerlines. Check served bytes, bundled bytes, old maps, dates, live rendering, land layer off, and both UI themes."
+}

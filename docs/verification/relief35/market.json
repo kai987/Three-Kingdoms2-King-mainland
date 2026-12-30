@@ -1,0 +1,6 @@
+{
+  "reason": "Tianshui had local merchants but its credit line was exhausted. Drawing at a linked treasury did not close the gap once neighbouring public stock fell below six months. The preliminary district-only replay in 207-09 still missed 272 grain and had 693 unpaid person-months.",
+  "scope": "Stop scheduling further district-only pilots. Preserve all scheduled and completed runs. Rerun the full original grain-shortfall subset with district aid plus merchant payment, independent of the results of any pilot.",
+  "rule": "At most the remaining grain claim in a safe district. Buy eligible grain from the local market at the posted buy rate, leaving one monthly market supply and protecting committed funds plus two payrolls and ten gold in each donor treasury.",
+  "proof": "Without an original grain gap, neither the family draw nor the supplementary purchase can start. Sales were moved intact ahead of the in-kind step. Check exact parity separately for the risk and speed refactors."
+}

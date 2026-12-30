@@ -5,6 +5,7 @@ come from the recovered per-map table. Exact prices/healing use the remake's
 existing facility tables; entering a village pays ordinary terrain movement,
 and service use never spends a strategic command book.
 """
+from . import grain_rotation
 from . import grain_market, grain_units
 from .errors import GameError
 from . import battle_grid, equipment, facilities, battle_supply
@@ -129,8 +130,9 @@ def execute(game, state, payload, *, side=None):
                        battle_id=battle['id'],side=own,destination='battle')
         if 'market_city' in trade:
             market_city = trade['market_city']
-            grain_market.transfer(state, market_city, 'buy', grain, gold=gold, rate=trade['rate'],
+            items = grain_market.transfer(state, market_city, 'buy', grain, gold=gold, rate=trade['rate'],
                                   channel='battle', payer=payer.id)
+            grain_rotation.pack(state, 'battle:'+own, items)
             details['market_city'] = market_city
     else:
         slot, item = payload['slot'], payload['item']

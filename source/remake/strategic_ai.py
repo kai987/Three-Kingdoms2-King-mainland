@@ -55,6 +55,7 @@ class StrategicAI:
         self.settings = get_settings(state)
         self.budget = attack_budget(campaign.catalog, state)
         self.quotes = {}
+        self.rally_trees = {}
         self.neighbor_ids = {}
         self.support_checked = set()
         self.front_supply_checked = set()
@@ -76,6 +77,8 @@ class StrategicAI:
         self.coordinated_transport = transport_coordination.enabled(state)
         holdings = Counter(city.owner for city in state.cities.values() if city.owner != 'neutral')
         from . import fiscal
+        self.reserve_policy = state.extension.get('civic_affairs', {}).get('version') == 4
+        self.holdings = holdings
         self.small_realms = {o for o,n in holdings.items() if n<=2} if fiscal.enabled(state,3) else set()
         # Let both sides concentrate on the remaining fronts once the map
         # has consolidated. Earlier campaigns retain their wider priorities.
@@ -207,6 +210,13 @@ class StrategicAI:
                 need = max(need, realm_support.guard(self.state, city, present, target, danger, transfer))
             elif len(present) > 1:
                 need = max(need, (sum(self.state.officers[i].troops for i in present)+2)//3)
+        if self.reserve_policy and present and not self.endgame and not transfer:
+            rival = self.state.cities.get(target)
+            if rival and rival.owner != 'neutral':
+                # Do not strip a provincial seat for a sortie even when the
+                # objective is its only enemy neighbour. Count actual soldiers.
+                fraction = 2 if city.owner in self.small_realms else 4
+                need = max(need, (sum(self.state.officers[i].troops for i in present) + fraction - 1) // fraction)
         if transfer and 'domestic' in self.state.extension:
             from .domestic import appointments
             posts=appointments(self.state,city.owner)
@@ -244,6 +254,38 @@ class StrategicAI:
             self.quotes[key] = self.game._travel_path(snapshot, source.id, target.id,
                                                       source.owner, mode, adjacent=adjacent, officers=officers, stores=stores)
         return self.quotes[key]
+
+    def rally_quotes(self, source, target, batch):
+        """Read-only comparison, before any officer selection or transfer.
+
+        These are standard army quotes. Rebuild permission and graph inputs
+        at the first query of each rally. A shared search survives only for
+        the same dated graph, access set, profile, origin and route mode.
+        """
+        from . import route_network, terrain_march
+        game, state = self.game, self.state
+        phase = getattr(game, '_ai_routes', None)
+        if not (state.extension.get('terrain_march') and phase and phase[0] is game.catalog.data):
+            self.reinforcement_quotes(source, [target])
+            return
+        if (source.id == target.id or source.id not in state.cities or target.id not in state.cities
+                or state.cities[target.id].owner != source.owner):
+            for mode in ('land', 'fastest'):
+                self.quotes[source.id, target.id, source.owner, mode, False, state.year, state.month] = None
+            return
+        if not batch:
+            permitted = historical_campaigns.transit_owners(state, source.owner)
+            access = frozenset(key for key, c in state.cities.items() if c.owner in permitted)
+            denied = route_network.denied(game, state, source.owner, permitted=permitted)
+            graph = game._python_route_graph(state, denied=denied, profile=terrain_march.STANDARD)
+            namespace = graph[1].setdefault('rally_tree_key', object())
+            trees = self.rally_trees.setdefault((namespace, access), {})
+            batch.update(graph=graph, trees=trees, access=access)
+        for mode in ('land', 'fastest'):
+            key = source.id, target.id, source.owner, mode, False, state.year, state.month
+            routes = game._supply_tree_quotes(batch['trees'], batch['graph'], batch['access'],
+                                               source.id, {target.id}, mode)
+            self.quotes[key] = routes.get(target.id)
 
     def reinforcement_quotes(self, source, targets):
         from . import ai_core
@@ -560,6 +602,12 @@ class StrategicAI:
         return historical_campaigns.priority_targets(self.state, owner, targets)
 
     def objective(self, owner, preferred=None):
+        # Neither evaluating columns nor ranking destinations commits orders.
+        from .travel import reading_marches
+        with reading_marches(self.game, self.state):
+            return self._objective(owner, preferred)
+
+    def _objective(self, owner, preferred):
         from . import dynamic_diplomacy
         approaches = self.attack_approaches(owner)
         targets = sorted(approaches)
@@ -607,6 +655,12 @@ class StrategicAI:
             # three legal armies. This keeps a large campaign's plan bounded.
             required = max(self.settings['min_attack_troops'],
                            (defend*self.settings['attack_ratio_percent']+99)//100)
+            if self.reserve_policy and not self.endgame and not priority and not joint and defend:
+                # Avoid costly consolidation wars against defended final seats.
+                # No immunity, extra troops or changes to battle resolution.
+                seats = self.holdings[target.owner]
+                if 0 < seats <= 2 and self.holdings[owner] > seats:
+                    required = max(required, (defend * (225 if seats == 1 else 175) + 99) // 100)
             for size in range(1, limit+1):
                 feasible = []
                 for members in combinations(options[:6], size):
@@ -838,7 +892,7 @@ class StrategicAI:
                     plan['target'] = key
                     return
 
-    def issue_attack(self, city, target, ids, mode, budget, *, order=None, leading=False):
+    def issue_attack(self, city, target, ids, mode, budget, *, order=None, leading=False, commissioned=False):
         reserve = budget['immediate'] - budget['outbound'] if budget is not None else None
         if self.state.extension.get('terrain_march') and budget is not None:
             # The sortie also carries its return and safety stocks. Reprice
@@ -864,6 +918,8 @@ class StrategicAI:
         stock = budget['immediate'] if budget is not None and army_ration_budget.supported(self.state) else None
         self.game._queue_march(self.state, city, target, ids, 'attack', mode,
                                battle_grain=reserve, march_stock=stock, leading_offensive=leading)
+        if commissioned:  # A paid player-phase departure, outside the AI queue and report.
+            return
         fields = self.state.extension
         if order is not None:
             if self.v21 and budget is not None:
@@ -1124,6 +1180,12 @@ class StrategicAI:
         x, r = self.state.extension, self.game.catalog.data['rules']
         ids = self.available(city)
         free = self.game._free_candidates(self.state,city)
+        if free and x.get('civic_affairs', {}).get('version') == 4 and city.owner != self.state.player:
+            from . import local_finance, payroll
+            new_pay = payroll.wage_pair(self.state.officers[min(free, key=ref_sort_key)])[0]
+            if not local_finance.can_expand(self.state, city, payroll.monthly_due(self.state, city)['gold']
+                                            + new_pay, r['recruit_officer_gold']):
+                free = []
         if ids and free and self.game._city_occupancy(self.state,city)<self.game.catalog.rules.city_officer_capacity and city.gold>=r['recruit_officer_gold']:
             actor = min((self.state.officers[i] for i in ids),key=lambda o:(-o.profile.virtue,-o.profile.intellect,ref_sort_key(o.runtime_id)))
             ident = min(free,key=ref_sort_key)
@@ -1180,6 +1242,9 @@ def _open_ai_queue(campaign, state):
     from . import disaster_response
     if disaster_response.enabled(state):
         disaster_response.run_ai(campaign, state)
+    if state.extension.get('public_granary', {}).get('version') == 2:
+        from . import granary_response
+        granary_response.run_ai(campaign, state)
     priority = {owner: rank for rank, owner in enumerate(historical_campaigns.priority_factions(state))}
 
     def order(owner):
@@ -1212,6 +1277,9 @@ def _open_ai_queue(campaign, state):
 
     # Review once, after relief and diplomacy, before the city planner takes
     # its roster/treasury snapshot. Resumed queues never spend a second book.
+    if state.day == 1 and 'civic_affairs' in state.extension:
+        from . import civic_affairs
+        civic_affairs.mobilize(campaign, state)
     if state.day == 21 and 'households' in state.extension:
         from . import family_ai
         family_ai.review(campaign, state)
@@ -1263,12 +1331,15 @@ def run(campaign, state, payload):
             continue
         if city.owner in offensive_fronts:
             continue
+        idle = {}
         if ai.coordinated_transport or shadow and city.owner not in shadow_done:
-            transport_coordination.run(campaign, state, city.owner, 'urgent')
+            transport_coordination.run(campaign, state, city.owner, 'urgent', idle_plans=idle)
             if shadow:
                 shadow_done.add(city.owner)
         if not command_books.can_spend(state,city.owner):
             continue
+        if city.owner in idle and city.owner not in relief_done:
+            ai.economy_plans[city.owner] = idle[city.owner]
         if not ai.coordinated_transport and logistics_strategy.staging(state) and city.owner not in escort_checked:
             from . import escort_planning
             escort_checked.add(city.owner)
@@ -1278,11 +1349,15 @@ def run(campaign, state, payload):
                     ai.grain_outlooks.pop(city.owner,None)
         outlook = ai.grain_outlook(city.owner)
         if (ai.v21 or ai.granary or ai.coordinated_transport) and has_domestic and city.owner not in relief_done:
+            # Coordinated relief without a shortage only retags the same
+            # physical stock. Requests or investments require a new quote.
+            repriced = not (ai.coordinated_transport and (ai.v21 or ai.granary)) or bool(outlook[1])
             outlook = prioritize_grain(campaign, state, city.owner, outlook,
                                         economy_plan=ai.economy_plan(city.owner))
             relief_done.add(city.owner)
             ai.grain_outlooks[city.owner] = outlook
-            ai.economy_plans.pop(city.owner, None)
+            if repriced:
+                ai.economy_plans.pop(city.owner, None)
             if outlook[1]:
                 from . import friendly_trade
                 if friendly_trade.emergency_purchase(ai, city.owner, outlook[1]):

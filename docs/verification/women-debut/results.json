@@ -1,0 +1,64 @@
+{
+  "python_runs": {
+    "family": {
+      "passed": 101,
+      "seconds": 155.063,
+      "additional_unique": 101
+    },
+    "events": {
+      "passed": 85,
+      "seconds": 87.385,
+      "additional_unique": 85
+    },
+    "openings": {
+      "passed": 69,
+      "seconds": 235.8,
+      "additional_unique": 69
+    },
+    "preview": {
+      "passed": 86,
+      "seconds": 164.161,
+      "additional_unique": 86
+    },
+    "boundary": {
+      "passed": 4,
+      "seconds": 23.93,
+      "additional_unique": 1
+    }
+  },
+  "python_unique": 342,
+  "node": [
+    "library_status",
+    "strategy",
+    "order_confirm",
+    "civil_staff",
+    "equipment",
+    "events",
+    "preview_factions"
+  ],
+  "browser": [
+    "desktop zh 208-10 Shu, initial -42, gold + grain + sword, 0 blocked, +1 accepted, cancel/retry and family record passed",
+    "touch ja, 208-10 Shu, -11 + 240 gold, +1 alliance, 36 turns, no annexation option",
+    "desktop zh, 208-10 Wei, imported custody, personal settlement, no cession, one officer recruited",
+    "desktop zh, 207-09 Wei, age 13, diplomatic marriage and relocation without appointment"
+  ],
+  "web": {
+    "files": 6199,
+    "bytes": 2142702393,
+    "commit": "e30663ef10f253d0ec226badc67bc92fafb67859",
+    "content_sha256": "540bf37cd4eb602df144b9daf4284c01e451d193154e67b8a3d1720e114cf1b1"
+  },
+  "openings": 60,
+  "legacy": 5,
+  "first_seat_diplomatic_pairs": 549,
+  "without_pairs": 9,
+  "baseline_279": {
+    "failed": [
+      "wu",
+      "guo_ma",
+      "observer"
+    ],
+    "expected": 236,
+    "actual": 238
+  }
+}

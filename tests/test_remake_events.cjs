@@ -33,6 +33,13 @@ for(const r of [
  for(const change of [{gold:r.details.gold+1},{cost_factor:1},{cost_factor:61801},{development:'industry'}])
   assert.deepEqual(eventRows(view([{...r,details:{...r.details,...change}}])),[]);
 }
+{
+ const r=row(1,'city_developed',{details:{actor:'person-a',development:'land',gold:12,
+  before:950,after:950,gain:0,gain_scale:10,governance_before:100,governance_after:100,area_queued:10}});
+ assert.deepEqual(eventRows(view([r])),[r]);
+ for(const change of [{area_gain:10},{area_queued:0},{area_queued:1.5},{development:'industry'}])
+  assert.deepEqual(eventRows(view([{...r,details:{...r.details,...change}}])),[]);
+}
 // Individual epidemic deaths can leave an uneven population. Ordinary
 // development still increases that balance in hundreds, even under v17.
 {
@@ -80,8 +87,33 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  return{events,modal,parent,doc,i18n,header,portraitRequests,drain,setView:v=>{current=v;},setBusy:v=>{busy=v;},setPreview:v=>{preview=v;}};
 }
 (async()=>{
+ for(const [kind,details,pattern] of [
+  ['officer_unrest',{outcome:'warning',loyalty:12,troops:500},/36.*75/],
+  ['court_decision',{op:'promote',bond:82},/扶正.*82/]
+ ]){
+  const item=row(1,kind,{details,audience:'world'});
+  assert(validEvent(item));
+  assert(!validEvent({...item,details:{}}));
+  const local=fixture([item]);
+  local.events.observe(view([item]),{newGame:true});local.drain();
+  assert.match(local.modal.innerHTML,pattern);
+  const foreign={...item,factions:['wei']},remote=fixture([foreign]);
+  remote.events.observe(view([foreign]),{newGame:true});remote.drain();
+  assert.equal(remote.modal.shows,0);
+  assert.equal(historyRows(view([foreign])).length,1);
+ }
  assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['shaking']}})),'earthquake');
- assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['tsunami']}})),'flood');
+ assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['tsunami']}})),'tsunami');
+ for(const [causes,scene] of [
+  [['shaking','fire'],'fire'],[['spread'],'fire'],[['breach'],'flood'],[['outburst'],'flood'],
+  [['shaking','tsunami','fire'],'tsunami'],[['slide','debris'],'debris-flow'],
+  [['lake','slide'],'quake-lake'],[['backwater'],'quake-lake'],[['drained'],'quake-lake']
+ ]){
+  for(const keys of [causes,[...causes].reverse()])assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:keys}})),scene);
+ }
+ for(const [secondary,scene] of [['fire','fire'],['flood','flood'],['landslide','landslide'],['debris_flow','debris-flow'],['none','earthquake']]){
+  assert.equal(sceneForEvent(row(1,'earthquake',{details:{losses:[{secondary:'none'},{secondary}]}})),scene);
+ }
  const chronicled=row(1,'disaster_chronicle',{year:208,month:12,day:1,person_ids:[],city_ids:['nanjun'],factions:[],audience:'world',
   details:{episode:'chibi',people:0,recruits:0,troops:11,crop:0,premium:0}});
  assert(validEvent(chronicled));
@@ -184,8 +216,46 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(ui.modal.innerHTML.includes(key==='guangyang'?(locale==='ja'?'広陽':'廣陽'):key==='zhoumu'?'州牧':'涿'));
   ui.events.dispose();
  }
- const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,196);
+ const {proposals,WORK_SCENES}=require('../game/events.js');
+ assert.equal(Object.keys(proposals).length,28);
+ for(const [kind,{works:w,title}] of Object.entries(proposals)){
+  const event=row(1,kind,{person_ids:[],city_ids:['home'],factions:[],audience:'world',details:{}});
+  assert(validEvent(event),kind);
+  const scene='works-'+kind.slice('historical_works_'.length);
+  assert.equal(sceneForEvent(event),scene);
+  for(const locale of ['zh-Hant','ja']){
+   const ui=fixture([event],{dialogue:require('../game/dialogue.js')});
+   ui.i18n.locale=locale;
+   ui.events.observe(view([event]),{newGame:true});ui.drain();
+   for(const term of [title[Number(locale==='ja')],w.crew.toLocaleString(),w.gold.toLocaleString(),w.grain.toLocaleString(),
+                      'data-estimate="'+kind+'"','data-dialogue-exchange',proposals[kind].sources[0][1]]){
+    assert(ui.modal.innerHTML.includes(term),kind+' '+term);
+   }
+   assertScene(ui.modal.innerHTML,scene);
+   assert(ui.modal.innerHTML.includes('data-scene-open'));
+   ui.events.dispose();
+  }
+ }
+ const sceneIds=Object.keys(KINDS).filter(k=>k!=='work_completed'&&!Object.hasOwn(proposals,k)&&!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
+ assert.equal(sceneIds.length,198);
+ assert.equal(Object.keys(WORK_SCENES).length,40);
+ for(const [project,{city,title,gain}] of Object.entries(WORK_SCENES)){
+  const event=row(1,'work_completed',{person_ids:[],city_ids:[city],factions:['shu'],audience:'world',details:{project,gain}});
+  assert(validEvent(event),project);
+  assert(!validEvent({...event,city_ids:['unknown']}));
+  assert(!validEvent({...event,details:{project,gain:gain+1}}));
+  sceneIds.push(sceneForEvent(event));
+  for(const locale of ['zh-Hant','ja']){
+   const ui=fixture([event],{dialogue:require('../game/dialogue.js')});
+   ui.i18n.locale=locale;
+   ui.events.observe(view([event]),{newGame:true});ui.drain();
+   assertScene(ui.modal.innerHTML,'works-'+project);
+   if(project==='dujiang')for(const rate of ['+8%','−25%','−30%'])assert(ui.modal.innerHTML.includes(rate));
+   assert(!ui.modal.innerHTML.includes('undefined'));
+   assert(ui.modal.innerHTML.includes(title[Number(locale==='ja')]));
+   ui.events.dispose();
+  }
+ }
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
  for(const [kind,w] of workEntries){
@@ -233,7 +303,11 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,210,'Each event kind and disaster variant owns a different scene');
+ for(const cause of ['tsunami','fire','slide','debris','lake','liquefaction','illness']){
+  sceneIds.push(sceneForEvent(row(1,'quake_damage',{details:{causes:[cause]}})));
+ }
+ for(const scene of sceneIds)assert.equal(sceneAsset(scene),'/assets/event-scenes/'+scene+'.webp');
+ assert.equal(new Set(sceneIds).size,259,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');
@@ -276,7 +350,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  for(const [locale,pattern] of [['zh-Hant',/震後災情.*海嘯.*新增待安置 100.*封港 2 旬/s],['ja',/震災続報.*津波.*新たな避難者 100.*港閉鎖 2 旬/s]]){
   const ui=fixture();ui.i18n.locale=locale;
   ui.events.observe(view([wave]),{newGame:true});ui.drain();
-  assertScene(ui.modal.innerHTML,'flood');
+  assertScene(ui.modal.innerHTML,'tsunami');
   assert.match(ui.modal.innerHTML,pattern);
   ui.events.dispose();
  }
@@ -914,6 +988,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert(!sites.events.snapshot().pending.length);assert.equal(JSON.stringify(sitesView),sitesBytes);sites.events.dispose();
  const drought=facilityRows[6],flood={...drought,details:{...drought.details,disaster:'flood',gold:40,reserves:0}},floodModal=fixture([flood]);
  assert(validEvent(flood));
+ assert.deepEqual(groupRows([drought,flood,{...drought,id:9}]).map(g=>g.map(sceneForEvent)),[['drought','drought'],['flood']]);
  floodModal.events.observe(view([flood]),{newGame:true});floodModal.drain();
  assertScene(floodModal.modal.innerHTML,'flood');
  floodModal.events.dispose();

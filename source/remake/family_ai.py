@@ -87,13 +87,20 @@ def _choice(people, room, cash, leader):
 
 
 def review(game, state):
-    """One pass on the last turn of the month. Disjoint realms, one order each."""
+    """One pass on the last turn of the month. One wedding order per eligible realm."""
     if h.FIELD not in state.extension or state.day != 21:
         return
+    blocked, divorced = set(), set()
+    if 'civic_affairs' in state.extension:
+        from . import court_ai
+        result = court_ai.review(game, state)
+        if result is None:
+            return
+        blocked, divorced = result
     debt = {r['owner'] for r in state.extension.get(payroll.FIELD, {}).get('shortfalls', {}).values()}
     realms = defaultdict(list)
     for city in state.cities.values():
-        if city.owner not in ('neutral', state.player) and city.owner not in debt:
+        if city.owner not in ('neutral', state.player) and city.owner not in debt and city.owner not in blocked:
             realms[city.owner].append(city)
     # A realm already struggling to feed its towns has more urgent uses for books.
     accounts = state.extension.get('taxation', {}).get('cities', {})
@@ -101,7 +108,7 @@ def review(game, state):
         account = accounts.get(city.id, {})
         return account.get('hungry') or account.get('unpaid') or account.get('debt')
 
-    owners = {k for k in realms if civil_staff._seed(f'wedding:{state.seed}:{k}') % 12 + 1 == state.month
+    owners = {k for k in realms if (k in divorced or civil_staff._seed(f'wedding:{state.seed}:{k}') % 12 + 1 == state.month)
               and command_books.can_spend(state, k, 2) and not any(map(hardship, realms[k]))}
     if not owners:
         return
@@ -111,7 +118,7 @@ def review(game, state):
         return
     candidates = defaultdict(list)
     for a in h._candidates(game, state, ai_owners=owners):
-        if h.AGE <= a['age'] <= 41:
+        if h.MIN_AGE[a['female']] <= a['age'] <= 41:
             candidates[a['owner']].append(a)
     locations = h._locations(game)
     for owner in sorted(candidates):

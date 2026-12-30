@@ -1,0 +1,92 @@
+{
+  "options": {
+    "public_granary_version": 1,
+    "disaster_rules_version": 20,
+    "weather_rules_version": 23,
+    "weather_forecast_version": 231,
+    "weather_options": {
+      "exceptional_cold_wave": true,
+      "coastal_ice": true
+    },
+    "ai_logistics_strategy_version": 212,
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307,
+    "route_safety_rules_version": 3053,
+    "route_safety_mode": "full",
+    "transport_emergency_rules_version": 222,
+    "regional_market_rules_version": 301,
+    "regional_trade_automation": true,
+    "strategic_granary_rules_version": 3021,
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": true,
+      "coordination": true,
+      "return_safety": true
+    },
+    "transport_capacity_rules_version": 303,
+    "transport_capacity_options": {
+      "double_dispatch": true
+    },
+    "transshipment_rules_version": 304,
+    "transport_infrastructure_rules_version": 308,
+    "transport_coordination_rules_version": 30412,
+    "grain_timing_rules_version": 3083,
+    "monsoon_cargo_rules_version": 3089,
+    "monsoon_followup_rules_version": 30810,
+    "field_ambush_rules_version": 310,
+    "seed": 2026,
+    "faction": "observer",
+    "agriculture": 5,
+    "industry": 8,
+    "cattle_freight": true,
+    "terrain_march": true,
+    "farmland": true,
+    "food": 3,
+    "city_revenue": 1,
+    "full_world": true,
+    "disaster_cost_version": 1,
+    "taxation": 5,
+    "fiscal_balance": 4,
+    "grain_delivery": 2,
+    "households": true,
+    "operational_rules": 24,
+    "realm_support": true,
+    "winter_supply": true,
+    "officer_bonds": true,
+    "civic_affairs": true
+  },
+  "samples": {
+    "campaigns/184-02.json": {
+      "reached": [
+        184,
+        3,
+        1
+      ],
+      "cities": 207,
+      "reviewed": 2209,
+      "checksum": "874e862e03b8cb80c9455cede1385403275453430aa02012825e521411c62592"
+    },
+    "campaigns/234-02.json": {
+      "reached": [
+        234,
+        3,
+        1
+      ],
+      "cities": 228,
+      "reviewed": 2809,
+      "checksum": "f760f2dc40d121192afbc25e34e97a8e8c4899ff2bf4f775c6eea3c8f0ffad34"
+    },
+    "supplements/279-11.json": {
+      "reached": [
+        279,
+        12,
+        1
+      ],
+      "cities": 238,
+      "reviewed": 3358,
+      "checksum": "b9aa7615d79abe14209b9765201552345d0258deae4ff20583110c640a0478ce"
+    }
+  }
+}

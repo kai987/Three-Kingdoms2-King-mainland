@@ -262,7 +262,8 @@ def report(game,state,income,labor):
     other_jobs = None
     for key,row in pool['cities'].items():
         c = state.cities[key]
-        if c.owner=='neutral':
+        from . import han_autonomy
+        if not han_autonomy.inhabited(state,key):
             continue
         hands = labor.get(key)
         if pool['stage']>=3 and hands is None:

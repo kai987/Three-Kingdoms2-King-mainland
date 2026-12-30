@@ -32,13 +32,13 @@ REGIONS = (
     (10, 'beidi fengyi fufeng jingzhao xinping'),  # 关中与渭水
     (8, 'leping pingyang shangdang taiyuan xihe hedong'),  # 并州与河东
     (5, 'beihai donglai jinan lean leling pingyuan qi taishan chengyang dongguan donghai langya pengcheng xiapi'),  # 青徐与黄河下游
-    (6, 'chenliu dongjun dongping henan henei hongnong jiyin liang lu shanyang yingchuan'),  # 中原与豫西
+    (6, 'chenliu dongjun dongping henan henei hongnong jiyin liang lu shanyang yingchuan xiangcheng'),  # 中原与豫西
     (4, 'qiao hefei jiujiang runan ruyin yiyang_runan guangling'),  # 淮河流域
     (5, 'nanxiang nanyang xiangyang yiyang'),  # 南阳与汉水中游
     (12, 'hanzhong jiameng shangyong wudu xicheng xincheng yinping zitong'),  # 秦巴与汉中
     (9, 'bajun baxi dangqu fuling fuxian guanghan hanjia jiangyang qianwei shujun wenshan'),  # 成都平原与巴蜀
     (4, 'badong changsha guiyang hengyang jiangxia jianping lingling nanjun wuchang wuling xiangdong yidu yiling'),  # 荆湘与三峡
-    (4, 'chaisang danyang lujiang poyang qichun wujun wuxing xindu yuzhang'),  # 江淮与江东
+    (4, 'chaisang danyang lujiang poyang qichun wujun piling wuxing xindu yuzhang'),  # 江淮与江东
     (4, 'jianan kuaiji linchuan linhai luling'),  # 赣南与东南沿海
     (10, 'jianning yuexi yunnan nanguang zangke zhuti xinggu yongchang'),  # 南中高地
     (5, 'cangwu gaoliang hepu jiaozhi jiuzhen linhe nanhai rinan shian shixing yulin'),  # 岭南与交州
@@ -54,8 +54,8 @@ class RoadIndex(NamedTuple):
     weights: dict
 
 
-@lru_cache(maxsize=4)
-def road_index(full_world=False, station=None):
+@lru_cache(maxsize=10)
+def road_index(full_world=False, station=None, historic=False):
     """Compile canonical authored strokes once, including access and reversed pieces.
 
     A physical identity comes from the first stable route/part/piece slot, not
@@ -65,10 +65,13 @@ def road_index(full_world=False, station=None):
     from .march_preview import _route_geometry, _world_geometry
     base = _route_geometry()
     geometry = _world_geometry(station) if full_world else base
+    if not historic:
+        from .historic_roads import NEW, RUXU
+        geometry = {k:r for k,r in geometry.items() if k not in NEW and k!=RUXU}
     if station:
         # A different garrison changes only four single-piece curves. Keep
         # section IDs, closure membership and every shared road unchanged.
-        original = road_index(True)
+        original = road_index(True, historic=historic) if historic else road_index(True)
         curves, weights = original.curves.copy(), original.weights.copy()
         from .xiyu import MEASURED
         for key in MEASURED[station]:
@@ -116,6 +119,8 @@ def chord(path):
 
 
 def catalog_index(catalog):
+    if catalog.data.get('historic_roads'):
+        return road_index(bool(catalog.data.get('full_world')),catalog.data.get('xiyu_station'),True)
     if not catalog.data.get('full_world'):
         return road_index()
     station = catalog.data.get('xiyu_station')
@@ -134,7 +139,7 @@ def active(state):
 @lru_cache(maxsize=128)
 def _expanded(pieces):
     # Closures only carry piece IDs. The superset resolves both save formats.
-    index = road_index(True)
+    index = road_index(True,historic=True)
     return frozenset(route for p in pieces for route in index.routes[p])
 
 
@@ -142,6 +147,15 @@ _NO_BLOCKS = frozenset()
 
 
 def blocked(state):
+    ext = getattr(state,'extension',{})
+    posts = ext.get('strategy_council',{}).get('road_posts')
+    natural = _natural_blocks(state)
+    if not posts:
+        return natural
+    return natural.union(edge for row in posts.values() if row['until']>state.turn for edge in row['edges'])
+
+
+def _natural_blocks(state):
     # Route queries also run in campaigns without disasters. Read the live
     # pool once, retaining only the immutable piece-to-route expansion.
     pool = getattr(state, 'extension', {}).get(POOL)
@@ -198,6 +212,7 @@ def _draw(game, state):
 
 
 def _lines(game, state, wanted=None):
+    from .historic_roads import NEW as HISTORIC
     # All simultaneous shocks share one pre-interruption network.
     from . import route_network
     index = catalog_index(game.catalog)
@@ -209,7 +224,9 @@ def _lines(game, state, wanted=None):
         if route['mode'] != 'land' or a not in state.cities or b not in state.cities:
             continue
         pieces = index.sections[route['id']]
-        if wanted is not None:
+        # V1 samples a fixed list by ordinal. New corridors still take
+        # damage, but must not relocate historic epicentres for a given seed.
+        if wanted is not None and route['id'] != 'fufeng:wudu:land' and route['id'] not in HISTORIC:
             for zone in {ZONES.get(a), ZONES.get(b)} & wanted.keys():
                 wanted[zone].update(pieces)
         length = sum(index.weights[p] for p in pieces)
@@ -344,6 +361,9 @@ def settle(game, state, monthly_losses=()):
                  city_ids=[city for city, _ in report['towns']])
     if pool['version'] in cascades.VERSIONS:
         seismic_damage.advance(game, state, pool, reports, monthly_losses)
+    if state.extension.get('public_granary', {}).get('version') == 2:
+        from . import granary_safety
+        granary_safety.settle(game, state)
     if pool['version'] in belts.REFUGEE_VERSIONS:
         from . import refugees
         refugees.advance(game, state, regional_hazards.current(state))
@@ -599,7 +619,8 @@ def at_stop(state, journey, city, upcoming, field_index=None):
     if field_index is not None or seismic_field.enabled(state):
         index = field_index if field_index is not None else seismic_field.barriers(state)
         return any(index) and seismic_field.obstruction(state, journey, index) is not None
-    if city is None or upcoming is None or not (active(state) or waterways(state)):
+    if city is None or upcoming is None or not (active(state) or waterways(state)
+            or getattr(state,'extension',{}).get('strategy_council',{}).get('road_posts')):
         return False
     denied = blocked(state)
     return any(leg['id'] in denied and {leg['from'],leg['to']} == {city, upcoming}

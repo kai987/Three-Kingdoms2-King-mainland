@@ -1,0 +1,24 @@
+{
+  "control": "c58dd71a84252e5f5bda9fc7985c719fce082270",
+  "branch": "codex/marriage-affinity",
+  "campaign": "game/data/campaigns/208-10.json",
+  "seed": 2026,
+  "local_threshold": 50,
+  "treaty": {
+    "directions": ["receive","send","alliance","recruit"],
+    "minimum_age": 15,
+    "active_per_pair": 1,
+    "alliance_turns": 36,
+    "recruit_sources": ["prisoner", "displaced"],
+    "annexations": 0,
+    "score_boundary": [-1, 0, 1],
+    "positive_only": true,
+    "concessions": ["gold","grain","equipment","city"]
+  },
+  "limits": {
+    "eligibility_mismatches": 0,
+    "state_changes_on_rejection": 0,
+    "extra_candidate_scans_per_order": 0,
+    "extra_rng_draws_on_preview": 0
+  }
+}

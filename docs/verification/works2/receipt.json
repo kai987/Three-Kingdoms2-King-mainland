@@ -1,0 +1,1334 @@
+{
+  "baseline": "add8b20b36cab4ba3a841ac4fe1ca9506d09628f",
+  "seed": 2026,
+  "inputs": {
+    "tools/historical-works/verify.py": "b7d1475d79e812277bedd95f7ee9136388e14dd1be843e6ad57523aee750bc3d",
+    "tools/historical-works/smoke.mjs": "1e818c08d19745b9412ff2aab34f98e90df438773143da6eeb801ac80d40eda0",
+    "tests/test_remake_public_works.py": "50adcdaf5c6ad742cb455c252f3519c0b6b0afc292da49fe5905cf614a9ffca8",
+    "source/remake/works_catalog.py": "789ee2fe089ad917d3834b168cc3bbb6743e62e1e87facd3a84067ddf5b26754",
+    "source/remake/public_works.py": "48162699709dde024562840e27ecdd5614918e6ebb3bd9b410e778ac97035b08",
+    "source/remake/canals.py": "5a34c0c4dcda80b9e1c8b40309e301935876056532b4fb82509131c5ad3632e0",
+    "docs/verification/works2/plan.json": "73feeaf8b6bd01a26746b241cdd88dec69ddcc4502d1f256bfaef7e95a1fe1c1",
+    "docs/verification/works2/prompts.json": "038f225706dcf3c2a6c7971e8b5e7343ee8a157f24965aa43f7725e545248224",
+    "docs/verification/works2/banners.json": "624bf2a7653f66650b3d2c401102ede32ccc05ac36cdc8315fd2948c0f435c2b",
+    "tools/historical-works/banners.mjs": "e4796b467de4294ac5e9dfd99fb8c9a2ae3b9e90e174636f2c85f8626c079ec8",
+    "tools/historical-works/chapters.sh": "91973740670b8f7f9bfdcf0e09c8dff7f7d7f70257f499fa7795f0c2612c27cb",
+    "game/assets/loading/chapters/184-02.webp": "82b4d4fb81ee76d2a700d92f447cf667d34c50e96f4186be15c4ef50b3f23793",
+    "game/assets/loading/chapters/188-06.webp": "c20651ffa3416e04b5f01df610f33a7eaa22f343f604a5dc0cd2594177c35108",
+    "game/assets/loading/chapters/190-01.webp": "c21f970e3b5dd3029ebd498ab3c82edcbef3b6d65ec369dbc8c0e9734929c255",
+    "game/assets/loading/chapters/191-10.webp": "0230824452c84bd528afe815a5861d4950ca21d720dccc6531067555094efe70",
+    "game/assets/loading/chapters/194-06.webp": "cdda15cde2116e50ab4384deb165f773fe86c5b2107eb330698da3af82cad565",
+    "game/assets/loading/chapters/196-06.webp": "5ff8aa6f2ed785bf42bd3210f434b8168aabc1d79f4dc60cdcb0ad90108d6ddc",
+    "game/assets/loading/chapters/197-07.webp": "b13e05d97be5a4a73bcd51a4267c7ded86b2d4e43dc2ca5e77d5432102d72c8c",
+    "game/assets/loading/chapters/198-03.webp": "7d4831ec03994cb22a3e80d12a2e57d5ea77a0e3ee3b12a466da3b83f7be9075",
+    "game/assets/loading/chapters/200-01.webp": "3c90f83ab19a0112ece112ec5912aefe51877f790e29499964cdbd501be5215e",
+    "game/assets/loading/chapters/201-05.webp": "8b26fc316ebb8ca2a6189c0fd3048390ddc64ae0c9b4775a33461d6fbb96c4ec",
+    "game/assets/loading/chapters/202-06.webp": "5cdc2c12a932f5d263c9ec4a4180c9bac27051a4bd4946b1af3eae908130300a",
+    "game/assets/loading/chapters/207-09.webp": "847fc89887f71c0e89e8c06979bd0f5dc893357ab9bb644305c3b13344910432",
+    "game/assets/loading/chapters/208-10.webp": "a9500661d34210a39ed5ca94e9ae25704217a3a5d304c4f52aed12df917f81c5",
+    "game/assets/loading/chapters/209-06.webp": "62ef89153adab0a12a7330421926ffd1f174cf0a0fbcf9ace21fc78502d8084d",
+    "game/assets/loading/chapters/210-11.webp": "398f46713b710e9d384f6c5c79f64e63cde7bfabedec6749954f6c2ce7c9ff53",
+    "game/assets/loading/chapters/211-07-tongguan.webp": "4f233eaca4804265b23113a9a5acfc774e27e4eace99ffd48312ea3ffeef982c",
+    "game/assets/loading/chapters/212-06.webp": "3986cf3969257c1e7a9995244992985f9cd058260d1e1340481158517643392e",
+    "game/assets/loading/chapters/212-12.webp": "4fc647edfd0371fa110c7b8dc75029b533dd2960f03ecb47b56a8dbc319eb1b0",
+    "game/assets/loading/chapters/215-08.webp": "9687f5091e1ea98ff040283fd531e107df5cf380e04aa5237d5c62a3d38bd23f",
+    "game/assets/loading/chapters/217-07.webp": "cf78cc8fe6c380f335493129514388cbdb7f7d015d80ecd13050058e3db533ea",
+    "game/assets/loading/chapters/219-07.webp": "182c63347b464e63e372f5d66bd759667ad169db838746bda0fbfe867c4c6810",
+    "game/assets/loading/chapters/221-07.webp": "41a23ca6b943854378b6a44b161a87a3adca0b0e563b97f671438857c8d87256",
+    "game/assets/loading/chapters/225-07.webp": "8765608dcd255d510a21299a132763f7ee82232741ecefe944bbaa721e7bfb9a",
+    "game/assets/loading/chapters/227-02.webp": "caec3bf46b9b5cc55431d8b2468ab6ae3e30c75f1aff316c66eb05fd6a54dc95",
+    "game/assets/loading/chapters/234-02.webp": "da71c3fc161fd1e80ee045b650abcfd71f7a7a79d046b4a5d3c3af13cdf85163",
+    "game/assets/loading/chapters/235-01.webp": "e3419cb52ef82e63f21ce844fb61efe7e5f0971c831449b664bdc2e78096eda8",
+    "game/assets/loading/chapters/238-01.webp": "72c68065f67157089b32197f52b2b81d3cf6cbdc1df62428497b3e948640ac89",
+    "game/assets/loading/chapters/249-01.webp": "b5e8ddefefb83fea0bd162c70cc3d9ede55ed6decbd98d438db6dfa48a601b0d",
+    "game/assets/loading/chapters/263-05.webp": "117fb8a2d56249f077df7cd3e59b706adee4090dbd4e2d07ed236273c627e35d",
+    "game/assets/loading/chapters/279-11.webp": "4056d0478aa69c22ba496cd6f9c69384dbb101180803551e987bbb0846f9bdbb",
+    "game/assets/loading/history/184-02.webp": "2a2f0b99b06be0429f02de4d67963e9cc810d8962bef01f4c20febf1d642ac09",
+    "game/assets/loading/history/188-06.webp": "d01d44763a0800035b2f144250d3a99e4a024ebbda84ff9fee262329fb510b2a",
+    "game/assets/loading/history/190-01.webp": "21de078e2f436cb59400a0674d3f89340ce38f50352a6af7831a6a94ac2e36b8",
+    "game/assets/loading/history/191-10.webp": "e498b856b0f402e18acd292bb1f4fd35d634c25aa5e0585f96d4660fc930a232",
+    "game/assets/loading/history/194-06.webp": "200c904ee93cf0ac508d04aa4df4b3c8efb4e3527884d66545759504e2f97bec",
+    "game/assets/loading/history/196-06.webp": "038cad2337492fb706d721f2481be8c4587cabe799840d85e1b5ffee2fe25eb7",
+    "game/assets/loading/history/197-07.webp": "82af109940498335e0a687b84af2d97ef6211be879f4473c10db065755f6b13e",
+    "game/assets/loading/history/198-03.webp": "861fca9043fd080b2fe9077b3f0dc3c0033d958b993350b8efc8ef52fc052761",
+    "game/assets/loading/history/200-01.webp": "a51ef37a2695914cf572c8fa89f0486e05e359fb3b445be7804ec12585213961",
+    "game/assets/loading/history/201-05.webp": "b3933f33c9d98474233b0956506aba80fa91620afae1dee6a8db11044852f9a1",
+    "game/assets/loading/history/202-06.webp": "6a0ceb0a2d3906a667bdf9dac6818c9edf0af8b6cb3ce8cd52f7abde5ae8a2de",
+    "game/assets/loading/history/207-09.webp": "b611668605c751fe563db4a299a354036ae42be138a017ef483f96c8c87fdb81",
+    "game/assets/loading/history/208-10.webp": "00274a0c42214613ea2e15657a578bb02fc62daa463918f8bf5ca1c150969a6c",
+    "game/assets/loading/history/209-06.webp": "eb86f4548138e5ee8996aefedcdb6baf670ab6ae274b0f5b4353f85b870860fc",
+    "game/assets/loading/history/210-11.webp": "4664f1281a000b947df2d20f68e6e113e7711235e3981ed2a3ca73d68dec22f4",
+    "game/assets/loading/history/211-07-tongguan.webp": "d7e89503e8d8ffafc44df7d9ea53271e0bd632d8591d7270b64e4dcd21e500a6",
+    "game/assets/loading/history/212-06.webp": "8c0bf8b1a773d5185de0bd6a410464c4ca58dcd7955f1f0d9fb26441f10c77f4",
+    "game/assets/loading/history/212-12.webp": "f280c6a381371d6f8d4e9703b35ee9e637579e5faf71f3ccdcfa5d1feedd9db3",
+    "game/assets/loading/history/215-08.webp": "54126e37d1bbf4f69d0bed6ddd10a9ad89dfcc4ece79e77dab5048c6040f31f8",
+    "game/assets/loading/history/217-07.webp": "f0abef6554b68f5723d03e210fefcb371932214ef20cd728631a8d0904a64dff",
+    "game/assets/loading/history/219-07.webp": "0cb87f7ddb5263286fdc79483532abbf57b315618b3dd14e87380442f9d61dab",
+    "game/assets/loading/history/221-07.webp": "eaac9fb08564b703eeb0b388f81dd4536d9b8dbf3adfcfc2f5ec5699066e2272",
+    "game/assets/loading/history/225-07.webp": "608f58ed05fbf1765a46dc061f50ff3a3aa9309e9d3785cbf69b278499b7e578",
+    "game/assets/loading/history/227-02.webp": "639d2d767756ce6b7f5bed007283278ec18c2bf94d85a9e74a4930974aa57f25",
+    "game/assets/loading/history/234-02.webp": "63de289f080dcc4eef50e6a5b968bc8f2503de6fc34e5b6fa5acfd51f01c6775",
+    "game/assets/loading/history/235-01.webp": "ee07744e201e241ae707e538dc22e3aee664c84bd77fb3ace0c40d8ad2c95df1",
+    "game/assets/loading/history/238-01.webp": "1abe456ecff6b6f9899a0a1bd14b69795d51b33f552002aba86535931817e09c",
+    "game/assets/loading/history/249-01.webp": "0d7e6f80777b3a796d060088b12d119ff2382587b549fd0a80da30006cf2071b",
+    "game/assets/loading/history/263-05.webp": "2c2884e4ba86e7ff680f1fc83e7e6246a6fe7d5970371e6cddebc8613ea3f5df",
+    "game/assets/loading/history/279-11.webp": "76c13da039ec95bcbe19dc7599bac14000a2545f92e0b956a95c05509c0450b4"
+  },
+  "columns": [
+    "id",
+    "city",
+    "date",
+    "crew",
+    "months",
+    "timber",
+    "iron",
+    "tools",
+    "fee",
+    "gold",
+    "grain"
+  ],
+  "estimates": [
+    [
+      "xuxia",
+      "yingchuan",
+      [
+        196,
+        11
+      ],
+      1800,
+      5,
+      3,
+      1,
+      3,
+      90,
+      198,
+      1350
+    ],
+    [
+      "shaopi",
+      "jiujiang",
+      [
+        202,
+        10
+      ],
+      3200,
+      7,
+      5,
+      2,
+      4,
+      224,
+      399,
+      3360
+    ],
+    [
+      "tongque",
+      "wei",
+      [
+        210,
+        12
+      ],
+      5000,
+      18,
+      12,
+      5,
+      5,
+      900,
+      1269,
+      13500
+    ],
+    [
+      "shitou",
+      "danyang",
+      [
+        212,
+        4
+      ],
+      4000,
+      10,
+      8,
+      5,
+      5,
+      400,
+      701,
+      6000
+    ],
+    [
+      "ruxu",
+      "lujiang",
+      [
+        212,
+        10
+      ],
+      2500,
+      4,
+      7,
+      3,
+      3,
+      100,
+      318,
+      1500
+    ],
+    [
+      "jinhu",
+      "wei",
+      [
+        213,
+        3
+      ],
+      3500,
+      10,
+      9,
+      3,
+      4,
+      350,
+      614,
+      5250
+    ],
+    [
+      "bingjing",
+      "wei",
+      [
+        214,
+        6
+      ],
+      4000,
+      12,
+      9,
+      4,
+      6,
+      480,
+      789,
+      7200
+    ],
+    [
+      "lingyun",
+      "henan",
+      [
+        221,
+        12
+      ],
+      4500,
+      14,
+      11,
+      4,
+      5,
+      630,
+      961,
+      9450
+    ],
+    [
+      "zhuge",
+      "yongchang",
+      [
+        225,
+        8
+      ],
+      1100,
+      5,
+      4,
+      1,
+      3,
+      55,
+      180,
+      825
+    ],
+    [
+      "jiangzhou",
+      "bajun",
+      [
+        226,
+        5
+      ],
+      5600,
+      16,
+      14,
+      7,
+      8,
+      896,
+      1377,
+      13440
+    ],
+    [
+      "baidi",
+      "badong",
+      [
+        226,
+        6
+      ],
+      2300,
+      5,
+      6,
+      4,
+      4,
+      115,
+      349,
+      1725
+    ],
+    [
+      "jiangroute",
+      "bajun",
+      [
+        226,
+        9
+      ],
+      1700,
+      4,
+      3,
+      3,
+      4,
+      68,
+      230,
+      1020
+    ],
+    [
+      "jiuli",
+      "shujun",
+      [
+        227,
+        2
+      ],
+      2400,
+      6,
+      6,
+      2,
+      5,
+      144,
+      348,
+      2160
+    ],
+    [
+      "shanhe",
+      "hanzhong",
+      [
+        227,
+        4
+      ],
+      2600,
+      8,
+      6,
+      3,
+      5,
+      208,
+      433,
+      3120
+    ],
+    [
+      "jinniu",
+      "zitong",
+      [
+        227,
+        6
+      ],
+      3200,
+      8,
+      11,
+      4,
+      5,
+      256,
+      587,
+      3840
+    ],
+    [
+      "jianmen",
+      "jiameng",
+      [
+        227,
+        9
+      ],
+      2900,
+      8,
+      10,
+      5,
+      5,
+      232,
+      567,
+      3480
+    ],
+    [
+      "dujiang",
+      "shujun",
+      [
+        227,
+        11
+      ],
+      1200,
+      3,
+      4,
+      1,
+      2,
+      36,
+      149,
+      540
+    ],
+    [
+      "qishan",
+      "tianshui",
+      [
+        228,
+        2
+      ],
+      1900,
+      4,
+      5,
+      3,
+      3,
+      76,
+      260,
+      1140
+    ],
+    [
+      "jieting",
+      "tianshui",
+      [
+        228,
+        3
+      ],
+      1400,
+      3,
+      4,
+      2,
+      3,
+      42,
+      188,
+      630
+    ],
+    [
+      "chian",
+      "hanzhong",
+      [
+        228,
+        5
+      ],
+      1500,
+      5,
+      8,
+      3,
+      3,
+      75,
+      310,
+      1125
+    ],
+    [
+      "longyou",
+      "longxi",
+      [
+        228,
+        7
+      ],
+      3300,
+      8,
+      9,
+      5,
+      6,
+      264,
+      594,
+      3960
+    ],
+    [
+      "chencang",
+      "fufeng",
+      [
+        228,
+        10
+      ],
+      2800,
+      3,
+      8,
+      5,
+      4,
+      84,
+      373,
+      1260
+    ],
+    [
+      "chencangroad",
+      "wudu",
+      [
+        229,
+        5
+      ],
+      2400,
+      6,
+      9,
+      4,
+      5,
+      144,
+      441,
+      2160
+    ],
+    [
+      "chengguo",
+      "fufeng",
+      [
+        233,
+        2
+      ],
+      4000,
+      12,
+      7,
+      4,
+      6,
+      480,
+      755,
+      7200
+    ],
+    [
+      "hefei",
+      "hefei",
+      [
+        233,
+        5
+      ],
+      3600,
+      8,
+      8,
+      5,
+      5,
+      288,
+      589,
+      4320
+    ],
+    [
+      "baoxie",
+      "hanzhong",
+      [
+        233,
+        11
+      ],
+      2600,
+      4,
+      9,
+      4,
+      3,
+      104,
+      377,
+      1560
+    ],
+    [
+      "ziwu",
+      "hanzhong",
+      [
+        233,
+        11
+      ],
+      2200,
+      7,
+      10,
+      4,
+      4,
+      154,
+      456,
+      2310
+    ],
+    [
+      "tangluo",
+      "hanzhong",
+      [
+        233,
+        11
+      ],
+      2000,
+      6,
+      8,
+      3,
+      4,
+      120,
+      367,
+      1800
+    ],
+    [
+      "repair",
+      "hanzhong",
+      [
+        234,
+        8
+      ],
+      1800,
+      1,
+      5,
+      1,
+      3,
+      18,
+      160,
+      270
+    ],
+    [
+      "luoyang",
+      "henan",
+      [
+        235,
+        4
+      ],
+      9000,
+      24,
+      24,
+      10,
+      10,
+      2160,
+      2898,
+      32400
+    ],
+    [
+      "huainan",
+      "jiujiang",
+      [
+        241,
+        10
+      ],
+      6000,
+      15,
+      8,
+      5,
+      8,
+      900,
+      1237,
+      13500
+    ],
+    [
+      "chishan",
+      "danyang",
+      [
+        245,
+        4
+      ],
+      3100,
+      9,
+      7,
+      3,
+      6,
+      279,
+      533,
+      4185
+    ],
+    [
+      "taichu",
+      "danyang",
+      [
+        247,
+        3
+      ],
+      4400,
+      12,
+      18,
+      5,
+      6,
+      528,
+      1011,
+      7920
+    ],
+    [
+      "hanle",
+      "hanzhong",
+      [
+        258,
+        10
+      ],
+      4300,
+      10,
+      11,
+      6,
+      7,
+      430,
+      827,
+      6450
+    ],
+    [
+      "yangan",
+      "hanzhong",
+      [
+        263,
+        4
+      ],
+      1700,
+      3,
+      5,
+      3,
+      3,
+      51,
+      235,
+      765
+    ],
+    [
+      "yinping",
+      "yinping",
+      [
+        263,
+        4
+      ],
+      1300,
+      2,
+      5,
+      2,
+      2,
+      26,
+      177,
+      390
+    ],
+    [
+      "zhaoming",
+      "danyang",
+      [
+        267,
+        6
+      ],
+      12000,
+      6,
+      32,
+      12,
+      12,
+      720,
+      1660,
+      10800
+    ],
+    [
+      "lexiang",
+      "nanjun",
+      [
+        270,
+        6
+      ],
+      2400,
+      6,
+      6,
+      3,
+      3,
+      144,
+      345,
+      2160
+    ],
+    [
+      "xiling",
+      "yiling",
+      [
+        272,
+        12
+      ],
+      3000,
+      5,
+      6,
+      4,
+      4,
+      150,
+      384,
+      2250
+    ],
+    [
+      "lianhu",
+      "danyang",
+      [
+        304,
+        4
+      ],
+      2700,
+      8,
+      6,
+      3,
+      5,
+      216,
+      441,
+      3240
+    ]
+  ],
+  "samples": {
+    "campaigns/184-02.json": {
+      "sha256": "a55bbb60ab0c634baf8979ca4bfe817b2fa6e752bccb8902ed9e59394ad04fd3",
+      "group": "base",
+      "core": {
+        "cities": 130,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "9f7d2adc4672d8d1ba7bfe58dcca9520af018d8ceef2a1287e89486411057474"
+      },
+      "world": {
+        "cities": 207,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "7fa374cc18c858b7af347efc1b2024044ca93bfd3a35d71e971422c180336a4e"
+      }
+    },
+    "campaigns/188-06.json": {
+      "sha256": "191695d614afd8e4cf5db7800c654234dfa2b93df75dc218e8edc7035a53eb33",
+      "group": "dlc",
+      "core": {
+        "cities": 131,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "07b5e5a40e48abc67002b105bfc65e0bb5d22b82fc59e778895877d0ad3aa3f8"
+      },
+      "world": {
+        "cities": 208,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "48c80c3f0f4c0838381657b5f3d8641145032f54f9b95d1304b6e357d7160dc8"
+      }
+    },
+    "campaigns/190-01.json": {
+      "sha256": "37e6976d93297b7b74dfcfc13456cb231a1b6dcce9b8d6b2f7f54a0676dc6e2a",
+      "group": "base",
+      "core": {
+        "cities": 131,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "bf64f12fb0dd6c264bfa9b7d9880af2f9c7ca4e3d8ebdf0837b8927ccb81568d"
+      },
+      "world": {
+        "cities": 208,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "ad63c3c31116314815ad2c254e8bae3cf0c6be87e79b3c0d5dc3a873cbdc7d85"
+      }
+    },
+    "campaigns/191-10.json": {
+      "sha256": "1831b5a866c37e2d891a23011828230dc0c5ae4f03d9b3d45e07146f845bb364",
+      "group": "pk",
+      "core": {
+        "cities": 131,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "c0e1a9c16f7816776f740b56eccd6f7f3c0ad2b8cdbe78ec0612593a5b070886"
+      },
+      "world": {
+        "cities": 208,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "1573615b33e696eb1e8f19e07b01216807576e617f4c398e84fbce2e45f065d8"
+      }
+    },
+    "campaigns/194-06.json": {
+      "sha256": "d1a459faa83974fcd7542c6937305bda742d4162e65796af7e7364a9367d8df5",
+      "group": "base",
+      "core": {
+        "cities": 133,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "866cb0f857a518ccd917240b97849b0a3241dd0b03b6c5a06fa899c54b424847"
+      },
+      "world": {
+        "cities": 210,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "5a8c95617bf518625cee07eb15141122dd0186a697f52d011d1dc62ded59de7e"
+      }
+    },
+    "campaigns/196-06.json": {
+      "sha256": "4564885c535c6439516021b8174b2517efd86cc09ebc4c10b4141d3a28adcfe5",
+      "group": "dlc",
+      "core": {
+        "cities": 136,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "7aa22ed5798dec62ac1ef14aa7efa8866bdab2490c1030d69a7ad0e544619b0c"
+      },
+      "world": {
+        "cities": 213,
+        "ready": 0,
+        "future": 40,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "df9a3ad71bccb6f9ced04347a09d6401fa2bb61dc8c99791482da94adf1d0158"
+      }
+    },
+    "campaigns/197-07.json": {
+      "sha256": "a7686e7a11ec72702596020a5914a918a1bea2352cc00f8195a60330d43245c3",
+      "group": "if",
+      "core": {
+        "cities": 137,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "255552035e2530226b3dfa283401d274a4836f7df188e6d1d30bb986b00fca04"
+      },
+      "world": {
+        "cities": 214,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "df67e4e78a06ce3ede66760f1037e680c87ca6580d746b8944c6d072f11829ce"
+      }
+    },
+    "campaigns/198-03.json": {
+      "sha256": "e13ee2140c73882ab90e8720ba87bf803bbddb0f87ab56e56fe8c435a9b43895",
+      "group": "dlc",
+      "core": {
+        "cities": 136,
+        "ready": 1,
+        "future": 39,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "c7d9015ac603c482b4a7c19c3b63849bbe73f6df46def47db8e331c203d64d95"
+      },
+      "world": {
+        "cities": 213,
+        "ready": 1,
+        "future": 39,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "50e92afdbaab17d8463753b40c2318b3bed7c5152dd7d9210cdb0dd4257e4205"
+      }
+    },
+    "campaigns/200-01.json": {
+      "sha256": "c2fb1d63db55abe6aa349cde6ef0531609f304504d263511166595395d0ed744",
+      "group": "base",
+      "core": {
+        "cities": 138,
+        "ready": 1,
+        "future": 39,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "a4f07acae10efab05f71cd76bcf47d0da655e116e533e3da3540be3df03089a2"
+      },
+      "world": {
+        "cities": 215,
+        "ready": 1,
+        "future": 39,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "6ed45b8e1b748fadde67bdb34bdcbdcd25a4a915ba97cc93c3621118d2c1040f"
+      }
+    },
+    "campaigns/201-05.json": {
+      "sha256": "0808b3d0efdf680913df77dea0e02bd6d3eec5a46b1c9f21fa2ccaabe200bce4",
+      "group": "if",
+      "core": {
+        "cities": 139,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "30ca536a05c48ff79041653a86e01bbfb137732ae571988d1f9b947dfa31e986"
+      },
+      "world": {
+        "cities": 216,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "539cb71e6695f8864a874e17af51f2ac0cd190d1d849ef159be1aeaa08dd6414"
+      }
+    },
+    "campaigns/202-06.json": {
+      "sha256": "87bb0868fa6556171634c7ddcc96584813875ab5999fc8efbf9fc0548af6b2fc",
+      "group": "dlc",
+      "core": {
+        "cities": 138,
+        "ready": 1,
+        "future": 39,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "264575be22544cda72d636c0ce2d397d693f821961fa5601562cbfe79d987806"
+      },
+      "world": {
+        "cities": 215,
+        "ready": 1,
+        "future": 39,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "7c985534799c0b989ae38fd47874bab02925c1ca413683536e2445f8974987ea"
+      }
+    },
+    "campaigns/207-09.json": {
+      "sha256": "a62b963d3085b25d0836b96747b1e36e83bc1b5be09bd0b0645e65cec6cc7334",
+      "group": "base",
+      "core": {
+        "cities": 139,
+        "ready": 2,
+        "future": 38,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "db32f41cad5edfa9f36e0e6b09dd14258a7694d731ff322fbf66332c08cf948e"
+      },
+      "world": {
+        "cities": 216,
+        "ready": 2,
+        "future": 38,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "80aaa84dc1af2548172cd1f43badd0c3e4f846fb544d9f1584476c010257dbc1"
+      }
+    },
+    "campaigns/208-10.json": {
+      "sha256": "bc40941af0886a50cd0ac90e5064eb68bc4bf35bc5fa489b365c6cf6dd139b06",
+      "group": "pk",
+      "core": {
+        "cities": 142,
+        "ready": 2,
+        "future": 38,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "52a5c60764fd8b254287aef2cdaebf413f23d3b2d004b955fac4594ffb2f7ca1"
+      },
+      "world": {
+        "cities": 219,
+        "ready": 2,
+        "future": 38,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "305d509060839d40913bb2aac50b9341319368529ae172aa4f94e5a843f2002c"
+      }
+    },
+    "campaigns/209-06.json": {
+      "sha256": "cb488e1a8da5f5f29718d100d155aee3b7460f4e75650e1576393952d35e6911",
+      "group": "if",
+      "core": {
+        "cities": 142,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "7362c55271fae2525b94506856e3b43df5d20188b3eef10f1eb04dd5ca443c14"
+      },
+      "world": {
+        "cities": 219,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "dd20af52743c0c091b92aa10a53d7d4848ec1e5af2b80bea1991b0a932772bbc"
+      }
+    },
+    "campaigns/210-11.json": {
+      "sha256": "c47609cfa8e84c6cc3e4125039c1e52cbe2f23771e25ba06b27adb8b39ac4259",
+      "group": "if",
+      "core": {
+        "cities": 142,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "b8dd4509fe0a08e656af133d97d2e8608dcd7a6667f9154ef376d1d0f2a9674f"
+      },
+      "world": {
+        "cities": 219,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "7293eb992affe9ab8a1021cc5821bfa8bbe227978605b4de45f204ccaa912c67"
+      }
+    },
+    "campaigns/211-07-tongguan.json": {
+      "sha256": "6d3997783eec4e6c5a26c33d903f105019361167bd25054810db40c639f0548c",
+      "group": "dlc",
+      "core": {
+        "cities": 142,
+        "ready": 3,
+        "future": 37,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "088697a821a8aed441beaf96298a31ee9adf45a52e995c58f6208e1e12aad70b"
+      },
+      "world": {
+        "cities": 219,
+        "ready": 3,
+        "future": 37,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "ef671f3b67cbe8f45171bdbd63b232b94f4af35ebc2e9ee165b5a61984512802"
+      }
+    },
+    "campaigns/212-06.json": {
+      "sha256": "628d9fd871d1025a46ba62ff9c2f2d60a3fc0c72b9cd237adacef9f691d5d02b",
+      "group": "if",
+      "core": {
+        "cities": 142,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "16542f96ced67ecd86dd477dabff37a7615acb53b5410b95aa0166997a49aaa1"
+      },
+      "world": {
+        "cities": 219,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "51d214e7caa4ac87266780ff08b011ea96e350e01349ec940ac0597f5ae5a577"
+      }
+    },
+    "campaigns/212-12.json": {
+      "sha256": "a0ced32b702538de07031e8c6e3021138770a5e9863959777b83e7c3d17b876c",
+      "group": "custom",
+      "core": {
+        "cities": 142,
+        "ready": 5,
+        "future": 35,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "2f2f2bd5296880efb6f2691d2ede8e4088165bad7d013c0abd6fad5b67e2f984"
+      },
+      "world": {
+        "cities": 219,
+        "ready": 5,
+        "future": 35,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "e2d6934237562b40e1bfc173a724a857c7b2c7460780ce6b7b5326cbc6ceb813"
+      }
+    },
+    "campaigns/215-08.json": {
+      "sha256": "7319a16cd92a1e7a41cad356faf9e2c8014c29b9fb5e4da17df4d27eab954b84",
+      "group": "dlc",
+      "core": {
+        "cities": 145,
+        "ready": 7,
+        "future": 33,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "48fadfb3a4fec6e7b3e7847167b643e0bd7a1f4efb343d821f6911333e3ef749"
+      },
+      "world": {
+        "cities": 222,
+        "ready": 7,
+        "future": 33,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "638dc23d6166f7fc4f5c86b3afb8f7d66af3fba58a89263090ceb988b863d57a"
+      }
+    },
+    "campaigns/217-07.json": {
+      "sha256": "746932bdb11263a473c9f79c24f2f7335df568131c490bdf0093a52749715f46",
+      "group": "base",
+      "core": {
+        "cities": 145,
+        "ready": 7,
+        "future": 33,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "033593e883042661c8b4dad2d0ba98f78ba9f7071b333af8c694918d81701ad1"
+      },
+      "world": {
+        "cities": 222,
+        "ready": 7,
+        "future": 33,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "820ff1552959a6164ca85d6fe9e0a21291af36c581a576570d1064f35f484bf9"
+      }
+    },
+    "campaigns/219-07.json": {
+      "sha256": "cd46745b774dd791144a68bce60f04a58eb9b701b7694142637d279524bea87b",
+      "group": "pk",
+      "core": {
+        "cities": 146,
+        "ready": 7,
+        "future": 33,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "39839a7e976ec34d146075545b11099877526a153e826f8bc8a18feb6499ea64"
+      },
+      "world": {
+        "cities": 223,
+        "ready": 7,
+        "future": 33,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "4ecbfc79b46c443e615f2e0516e5e6d0906f7b50b76664a68928181585b83237"
+      }
+    },
+    "campaigns/221-07.json": {
+      "sha256": "b42f6b5280ecbe202f01be37cbe7738420bf33e60fad49244e75aa921bf50d69",
+      "group": "supplement",
+      "core": {
+        "cities": 149,
+        "ready": 7,
+        "future": 33,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "813500e33587f1cbc9c74775c6a9301ca6d110ab8194676fb1d4af49437890c7"
+      },
+      "world": {
+        "cities": 226,
+        "ready": 7,
+        "future": 33,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "2753e15515ad46138b9504e8f217f34c2a43c03d81fe0f7ae59d27d1dc439c4f"
+      }
+    },
+    "campaigns/225-07.json": {
+      "sha256": "a915dd3795be4262cab9ed7366b9c28bd385dbbc343c0ed9c1fce477b8fce6cd",
+      "group": "dlc",
+      "core": {
+        "cities": 150,
+        "ready": 8,
+        "future": 32,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "d0d50b98420420f24cec6950746f546407ce5eea59ba2b92054950bd9bbe61ba"
+      },
+      "world": {
+        "cities": 227,
+        "ready": 8,
+        "future": 32,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "181ef26df830b8c76cc5306aac9140063c630541f28169d507846b5e977581bf"
+      }
+    },
+    "campaigns/227-02.json": {
+      "sha256": "2650e5e2ff94993e10d9aa41cc271ab0cca187e1a32069404407ed2a5204f84f",
+      "group": "base",
+      "core": {
+        "cities": 150,
+        "ready": 13,
+        "future": 27,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "3aa5c2604ce58b2634484451a693a1dffb86d250dd04cc7f7df1ef30a3c994ca"
+      },
+      "world": {
+        "cities": 227,
+        "ready": 13,
+        "future": 27,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "26f0ba52f9e8888d70f0be3d30b9ccba4ef50fdbca8275a05396629efc119451"
+      }
+    },
+    "campaigns/234-02.json": {
+      "sha256": "79730ee541fc06847cc9938766875ab2d069dc9a83bf900bd701c486baef7a3e",
+      "group": "bonus",
+      "core": {
+        "cities": 151,
+        "ready": 28,
+        "future": 12,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "5817d7073d5db6035ff79e5dd8508c139cc517c0ed5bc59ddeaf5993012b8c87"
+      },
+      "world": {
+        "cities": 228,
+        "ready": 28,
+        "future": 12,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "c30f51de846e51cef288128cd1f408e54dfd7a9b9ef55745080bdbd87c3d013e"
+      }
+    },
+    "campaigns/235-01.json": {
+      "sha256": "b5a5556f754b42b726a6bb232250b61f3c0e52298df9249797e456666ef1ffef",
+      "group": "if",
+      "core": {
+        "cities": 150,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "e599b220398eaa8a704de55ae2335ffc11878425b87c73b376b01f08c0ae721f"
+      },
+      "world": {
+        "cities": 227,
+        "ready": 0,
+        "future": 0,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "f06ceccd8f0312d1477dcb4c7d502f5e086421becbebbc9ca11d4ce5936fe872"
+      }
+    },
+    "campaigns/238-01.json": {
+      "sha256": "ad7757db675493d1eae56595f53933cb82bf44cea0c17dfa8e1c956cca084f78",
+      "group": "pk",
+      "core": {
+        "cities": 151,
+        "ready": 30,
+        "future": 10,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "618541ae25da718a7f97c96ee7e7fddb6b06da2dbb63b941613ecff4da9d792d"
+      },
+      "world": {
+        "cities": 228,
+        "ready": 30,
+        "future": 10,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "dfc3cba284d0dc1d673904fa166fb56970c851a52e298feddab8a3fe92acd57d"
+      }
+    },
+    "campaigns/249-01.json": {
+      "sha256": "7f5b1e04c4c1f452a21ea566eb5f80e80bfe171e30ac4eb3ff863a1ddcedac10",
+      "group": "supplement",
+      "core": {
+        "cities": 152,
+        "ready": 33,
+        "future": 7,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "a965d7c6a1766209d8d919a59e90d374294efd8dfb6c8065d162b85b72272581"
+      },
+      "world": {
+        "cities": 229,
+        "ready": 33,
+        "future": 7,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "d9de125b2f435bfb6bcb70c6fb4f8806fb10ea1fb93cff7a9e97c42c41f9cde7"
+      }
+    },
+    "campaigns/263-05.json": {
+      "sha256": "aad2e71843f78ac5eb788df2d80d94cdaf75699d8235ca204649ecd6ec20e484",
+      "group": "bonus",
+      "core": {
+        "cities": 155,
+        "ready": 36,
+        "future": 4,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "596c927d708544a006e3ab6ecc4153f0ac0b91be79cace352f7ce35e9f1077ee"
+      },
+      "world": {
+        "cities": 232,
+        "ready": 36,
+        "future": 4,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "e09f9aefd9321c9055e4c6739c794bd89f806b44761d573ff1f4ff5c2bdba481"
+      }
+    },
+    "supplements/279-11.json": {
+      "sha256": "8de4ac1cedf8e8b3ba4250acaf5869c190cb11d40c47f5d79f0b91e85c41328e",
+      "group": "supplement",
+      "core": {
+        "cities": 161,
+        "ready": 39,
+        "future": 1,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "bcca85a52c5a9a3561119bd00d31511cae3776ba222a5f4110411cbcfb77e808"
+      },
+      "world": {
+        "cities": 238,
+        "ready": 39,
+        "future": 1,
+        "awaiting_city": [],
+        "announcements": [],
+        "unchanged": "0badd8b8cad386d424c07174c571cf3db1bae08a19c165103b19f7c3875e0702"
+      }
+    }
+  }
+}

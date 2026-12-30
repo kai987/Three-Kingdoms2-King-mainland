@@ -137,6 +137,12 @@
    pins.set(key,cities[id]);
    drifts.set(key,dist(landed,point));
   }
+  for(const [id,[xy,seat,old]] of Object.entries(root.GameSurveyView?.farms?.sites??{})){
+   regional[id]=round(E.equalArea(...E.inverse(xy)));
+   cities[id]=sites[id]=local(xy);
+   records[id]=[seat];
+   pins.set(pair(base.point(old)),cities[id]);
+  }
   // Two unchanged sea-waypoint IDs are present on both the coastal and
   // regional charts. Use the offshore survey on either side of the seam.
   for(const [old,next] of [[[1005,445],[1001,445]],[[943,263],[935,255]]])

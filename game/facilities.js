@@ -129,6 +129,7 @@
    const source=row(),ready=canAct(),set=(id,disabled)=>{if(!id)return;const el=query('#'+id);if(el)el.disabled=disabled;};
    set('facility-rebuild',!ready||!source?.recovery?.can_rebuild);
    set('facility-relieve',!ready||!reliefQuote()?.can_relieve||!affordable(reliefQuote()?.gold));
+   set('facility-warehouse-work',!ready||!source?.granary?.safety?.can_service);
    set('facility-granary',!ready||!source?.granary?.can_expand);
    set('facility-develop',!ready||!townUpgradeReady(source?.develop));
    const patient=targetQuote('patients',active.patient),student=targetQuote('students',active.student),equipment=equipmentQuote(),prevent=preventionQuote(),trade=source?.trade?.[active.direction];
@@ -237,10 +238,20 @@
     }
     else if(active.civicAction==='granary'){
      const g=source.granary;
-     id='facility-granary';gold=g?.gold;
-     caption=g?.next_capacity==null?text('糧倉已滿級','穀倉は最高段階'):g.level?text('升級糧倉','穀倉を増築'):text('修建糧倉','穀倉を建設');
-     if(gold==null)reason=text('已無可擴建空間。','これ以上は増築できません。');
-     else if(!affordable(gold))reason=text('金錢不足。','資金不足です。');
+     if(g?.safety?.work&&selectedWork(g.safety)!=='expand'){
+      const plan=g.safety;
+      id='facility-warehouse-work';gold=plan.gold;
+      caption=plan.work==='repair'?text('修繕官倉','官倉の修繕'):text('加固官倉','官倉の補強');
+      if(!plan.material)reason=text('需要木材或工具一批。','木材か工具が1口必要です。');
+      else if(plan.free<plan.workers)reason=text('本旬人手不足。','今旬は人手不足です。');
+      else if(!affordable(gold))reason=text('金錢不足。','資金不足です。');
+      else if(!plan.can_service)reason=text('本旬無法施工。','今旬は施工できません。');
+     }else{
+      id='facility-granary';gold=g?.gold;
+      caption=g?.next_capacity==null?text('糧倉已滿級','穀倉は最高段階'):g.level?text('升級糧倉','穀倉を増築'):text('修建糧倉','穀倉を建設');
+      if(gold==null)reason=text('已無可擴建空間。','これ以上は増築できません。');
+      else if(!affordable(gold))reason=text('金錢不足。','資金不足です。');
+     }
     }
     else if(active.civicAction==='prevention'){id='facility-prevent';caption=text('確認防災整備','防災整備を確定');gold=range(prevent?.gold_min,prevent?.gold_max);if(prevent&&!affordable(prevent.gold_max))reason=text(`金錢不足，請備妥 ${prevent.gold_max} 金。`,`資金不足です。最大費用${prevent.gold_max}が必要です。`);else if(!prevent?.can_prevent)reason=text('防災已到上限且無待修復損傷，或執行者不符合條件。','防災が上限で復旧対象がないか、実行武将が条件を満たしていません。');}
     else{
@@ -302,6 +313,37 @@
     '<div><dt>'+text(tc,ja)+'</dt><dd data-town-'+key+'>'+shown(projection.before[key])+unit+' → '+shown(projection.after[key])+unit+'</dd></div>'
    ).join('')+'</dl>';
   }
+  function selectedWork(s){
+   return active.warehouseChoice==='expand'||!s.work?'expand':s.work;
+  }
+  function granarySafety(s){
+   if(!s)return '';
+   const name={
+    spread:text('餘火蔓延','延焼'),quake_fire:text('震後火災','震災火災'),quake_flood:text('震後洪水','震災洪水'),fire:text('城火','火災'),arson:text('縱火','放火'),quake:text('地震','地震'),flood:text('洪水','洪水'),
+    tsunami:text('海嘯','津波'),typhoon:text('颱風','台風'),snow:text('雪災','雪害'),hail:text('雹災','雹害'),
+    grain:text('糧','兵糧'),meat:text('肉脯','保存肉'),fish:text('魚乾','干魚'),salt:text('鹽','塩'),timber:text('木材','木材'),
+    cloth:text('布帛','布帛'),iron:text('鐵器','鉄器'),weapons:text('兵器','兵器'),livestock:text('活畜','家畜'),tools:text('工具','工具')
+   };
+   const amount=n=>escape(shown(n)),last=s.last;
+   let damage='',work='';
+   if(last?.turn){
+    const causes=Object.keys(last.causes).map(k=>name[k]).join('、');
+    const lost=Object.entries(last.loss).filter(([,n])=>n).map(([k,n])=>name[k]+' '+amount(n)).join(' · ');
+    damage=`<p class="small">${text('最近受災','直近の被害')} · 第${amount(last.turn)}旬 ${causes} · ${text('耐久','耐久')} −${amount(last.wear)}<br>${lost||text('庫存無損','在庫損失なし')}${last.saved?' · '+text('搶救糧','救出した兵糧')+' '+amount(last.saved):''}${last.rescued?' · '+text('搶回糧','回収した兵糧')+' '+amount(last.rescued):''}</p>`;
+   }
+   if(s.work){
+    const title=s.work==='repair'?text('修繕官倉','官倉の修繕')+' +'+amount(s.gain):text('加固官倉','官倉の補強')+' +1';
+    const material=name[s.material]||text('木材或工具','木材か工具');
+    work=select('facility-warehouse-choice',text('本次工程','今回の工事'),selectedWork(s),
+     [[s.work,title],['expand',text('擴建糧倉','穀倉の増築')]]);
+    if(selectedWork(s)!=='expand'){
+     work+=`<p>${material} 1 · ${text('本旬人力','今旬の人手')} ${amount(s.workers)} / ${amount(s.free)}</p>`;
+     if(s.salvage)work+=`<p>${text('本旬修繕可搶回散糧，上限','今旬の修繕で回収できる兵糧の上限')} ${amount(s.salvage)}</p>`;
+    }
+   }else work=`<p class="small">${s.busy?text('本旬已施工。','今旬は施工済みです。'):text('官倉完好，已加固至最高級。','官倉は健全で補強済みです。')}</p>`;
+   return `<div class="warehouse-safety"><strong>${text('耐久','耐久')} ${amount(s.durability)} / 100</strong> · ${text('加固','補強')} ${amount(s.fort)} / 3 · ${text('每旬失火率','毎旬の失火率')} ${(s.fire_risk/100).toFixed(2)}%
+    <p class="small">${text('破損會降低倉容與防潮、防火能力。每級加固減損 15%。','破損で容量と防湿・防火性能が低下します。補強一段階で被害を15%軽減します。')}</p>${damage}${work}</div>`;
+  }
   function granaryBody(g){
    const amount=n=>escape(shown(n));
    const protectedStock=[3,4,5].includes(getView()?.game?.extension?.road_disasters?.version)?
@@ -311,8 +353,8 @@
     <p><strong>${text('存糧','貯蔵量')} ${amount(record().grain)} / ${amount(g.capacity)}</strong> · ${room}</p>
     <p>${text('基礎容量','基本容量')} ${amount(g.base)} · ${text('糧倉','穀倉')} ${amount(g.level)} / ${amount(g.max_level)}${g.next_capacity==null?'':` · ${text('擴建後','増築後')} ${amount(g.next_capacity)}`}</p>
     <p class="small">${text('城池規模與設施等級決定基礎容量。每次擴建增加基礎容量的 25%，本拠另加 50%。','都市規模と施設等級で基本容量が決まります。増築ごとに基本容量の 25%、本拠にはさらに 50% 加算します。')}</p>
-    ${g.undamaged_capacity?`<p class="small">${text('地震後倉容暫減，修復後可存','震災により容量低下。復旧後の容量')} ${amount(g.undamaged_capacity)}</p>`:''}
-    ${protectedStock}
+    ${g.undamaged_capacity?`<p class="small">${text('受損後倉容暫減，完全修復後可存','被害により容量低下。復旧後の容量')} ${amount(g.undamaged_capacity)}</p>`:''}
+    ${protectedStock}${granarySafety(g.safety)}
     <p class="small">${text('滿倉時多餘收成無法入庫。累計未入庫','満杯時の余剰収穫は入りません。未収蔵の累計')} ${amount(g.uncollected)}</p></fieldset>`;
   }
   function recoveryBody(r,g){
@@ -368,6 +410,11 @@
     if(chooseMode)chooseMode.onclick=()=>{if(!pending){active.recoveryAction=mode;rerender(id);}};
     if(confirm)confirm.onclick=()=>submit(mode+'_city',()=>({city:active.city,actor:ref(active.actor)}),()=>mode==='relieve'?reliefQuote()?.can_relieve&&affordable(reliefQuote().gold):row()?.recovery?.can_rebuild);
    }
+   if(query('#facility-warehouse-choice'))query('#facility-warehouse-choice').onchange=event=>{
+    if(!pending){active.warehouseChoice=event.target.value;rerender('facility-warehouse-choice');}
+   };
+   if(query('#facility-warehouse-work'))query('#facility-warehouse-work').onclick=()=>submit('expand_granary',
+    ()=>({city:active.city,actor:ref(active.actor),work:row().granary.safety.work}),()=>row()?.granary?.safety?.can_service);
    if(query('#facility-granary'))query('#facility-granary').onclick=()=>submit('expand_granary',()=>({city:active.city,actor:ref(active.actor)}),()=>row()?.granary?.can_expand);
    if(query('#facility-develop'))query('#facility-develop').onclick=()=>submit('develop_town',()=>({city:active.city,actor:ref(active.actor)}),()=>townUpgradeReady(row()?.develop));
    if(query('#facility-patient'))query('#facility-patient').onchange=()=>{if(!pending){active.patient=ref(query('#facility-patient').value);rerender('facility-patient');}};
@@ -402,10 +449,10 @@
    const scroll=dialog.scrollTop;render();dialog.scrollTop=scroll;return success;
   }
   function refresh(){if(!disposed&&!pending&&showing()&&matches(active)){const scroll=dialog.scrollTop;render();dialog.scrollTop=scroll;}}
-  function open(id,{section='town',action='development'}={}){
+  function open(id,{section='town',action='development',service=null}={}){
    const view=getView(),record=view?.game?.cities?.[id],source=city(view,id);
    if(disposed||pending||isBusy()||isPreview()||view?.game?.phase!=='city'||!record||record.owner!==view.game.player||!source?.can_manage)return false;
-   active={city:id,faction:view.game.player,identity:identity(),actor:null,service:null,section:section==='civic'?'civic':'town',recoveryAction:source.recovery?.waiting?'relieve':'rebuild',civicAction:['development','granary','recovery','prevention','policy'].includes(action)?action:'development',equipmentMode:'buy',patient:null,student:null,equipmentOfficer:null,slot:'weapon',item:null,direction:'buy',batches:1,policy:normalizePolicy(data(view)?.factions?.[view.game.player]?.policy)};
+   active={city:id,faction:view.game.player,identity:identity(),actor:null,service:source.services?.includes(service)?service:null,section:section==='civic'?'civic':'town',recoveryAction:source.recovery?.waiting?'relieve':'rebuild',civicAction:['development','granary','recovery','prevention','policy'].includes(action)?action:'development',equipmentMode:'buy',patient:null,student:null,equipmentOfficer:null,slot:'weapon',item:null,direction:'buy',batches:1,policy:normalizePolicy(data(view)?.factions?.[view.game.player]?.policy)};
    const opened=render();if(opened)dialog.scrollTop=0;return opened;
   }
   doc?.addEventListener?.('game-language-change',refresh);

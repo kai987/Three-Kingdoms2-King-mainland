@@ -98,32 +98,8 @@
    return state==='full';
   }
   update();
-  // Transform the complete rendered scene, including its SVG interaction layer.
-  // Rebase when we leave the cached margin, and settle before the next hit test.
-  let bounds=null;
-  const motion={
-   active:()=>!!state,
-   rect:()=>bounds,
-   move(box,w,h){
-    if(!state)return false;
-    const anchor=svg.viewBox.baseVal;
-    const s=anchor.width/box.width,dx=(anchor.x-box.x)*w/box.width,dy=(anchor.y-box.y)*h/box.height;
-    const over=.27*s;
-    if(s>1.34||dx>w*over||dy>h*over||dx+w*(s+over)<w||dy+h*(s+over)<h)return false;
-    if(state==='full'&&(box.x<left+5||box.y<top+5||box.x+box.width>right-5||box.y+box.height>bottom-5))return false;
-    if(!bounds){
-     bounds=svg.getBoundingClientRect();
-     viewport.classList.add('moving');
-    }
-    svg.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+s+')';
-    return true;
-   },
-   reset(){
-    if(!bounds)return;
-    bounds=null;
-    svg.style.removeProperty('transform');viewport.classList.remove('moving');
-   }
-  };
+  const motion=root.MapNavigation.sceneMotion(svg,viewport,()=>!!state,box=>
+   !!state&&(state!=='full'||(box.x>=left+5&&box.y>=top+5&&box.x+box.width<=right-5&&box.y+box.height<=bottom-5)));
   const api={draw,motion,initial:first&&!action?target:null};
   if(!action)first=false;
   sessions.set(svg,api);

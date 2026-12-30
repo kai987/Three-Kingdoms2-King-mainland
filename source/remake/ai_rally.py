@@ -34,6 +34,7 @@ def stage(ai, front, opponent, gap, holdings, marching):
         return False
     ruler = state.extension['leaders'].get(owner)
     choices = []
+    batch = {}
     from . import staging_supply
     with staging_supply.comparing_columns(game, state):
         for donor in holdings:
@@ -43,7 +44,7 @@ def stage(ai, front, opponent, gap, holdings, marching):
             if not ids:
                 continue
             exposed = bool(ai.threat(donor, marching=marching))
-            ai.reinforcement_quotes(donor, [front])
+            ai.rally_quotes(donor, front, batch)
             for mode in ('land', 'fastest'):
                 quote = ai.quote(donor, front, mode, adjacent=False)
                 if not quote or any(leg.get('hazard') for leg in quote['routes']):

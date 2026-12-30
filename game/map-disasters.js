@@ -326,6 +326,7 @@
    if(!data)return '';
    const {hits,watch,density,crop,delay,sea,battle}=data;
    const stats=[];
+   if(data.rain_relief)stats.push([tc('颱雨緩解旱損','台風の雨による干害軽減'),tc('減產率降低 ','減収率 −')+data.rain_relief+tc(' 個百分點',' ポイント')]);
    if(crop&&!regional.compound)stats.push([tc('本月累計減產','今月の減収'),Math.max(crop,dated?.crop||0)+'%']);
    if(delay)stats.push([tc('陸河路停行','陸路・河川の停止'),tc('旬初','旬初')+delay+tc('日','日')]);
    if(sea)stats.push([tc('海路停航','海路運休'),tc('旬初','旬初')+sea+tc('日','日')]);
@@ -479,7 +480,8 @@
      <path d="M0 0L${a} ${b}" stroke="#ffca72" stroke-width="2" pointer-events="none"/>
      <g data-field-unit="${i}" tabindex="0" role="button" aria-label="${label}" transform="translate(${a} ${b})">
       <title>${label}</title><rect x="-13" y="-13" width="26" height="26" rx="5" stroke="#ffca72"/>
-      ${glyph('field',-8,-8)}</g></g>`);
+      <g class="court-icon">${glyph('field',-8,-8)}</g>
+      <use class="oil-icon" href="#oil-${u.kind==='march'?'cavalry':'wagon'}" transform="scale(24)"/></g></g>`);
    });
    // Reserve the selected report first, even when nearby cities are crowded.
    const focusRow=selected&&list.find(item=>item.row.id===selected);

@@ -4,6 +4,7 @@ Facility access follows the town's actual development.  All previews are pure;
 only committed services and a once-per-month disaster settlement sample RNG.
 Unverified balance parameters remain explicit, replaceable rules.
 """
+from . import grain_rotation
 from copy import deepcopy
 from dataclasses import replace
 
@@ -290,12 +291,16 @@ def relieve_city(game, state, payload, owner):
     return dict(kind='relieve_city', grain=plan['grain'], people=plan['grain'], **({'gold': fee} if fee else {}))
 
 
-def expand_granary(game, state, payload, owner):
-    _payload(payload, {'city', 'actor'})
+def expand_granary(game, state, payload, owner, *, batch=None):
+    work = isinstance(payload, dict) and 'work' in payload
+    _payload(payload, {'city', 'actor', 'work'} if work else {'city', 'actor'})
     if not public_granary.enabled(state):
         raise GameError('本戰役未啟用分級官倉。')
     city = _city(game, state, payload['city'], owner, kind='expand_granary')
     actor = _actor(game, state, city, payload['actor'])
+    if work:
+        from . import granary_safety
+        return granary_safety.perform(game, state, city, actor, payload['work'], batch=batch)
     offer = public_granary.quote(game, state, city)
     if offer['gold'] is None:
         raise GameError('糧倉已升至最高等級。')
@@ -424,6 +429,8 @@ def _trade_quote(game, state, city, town, direction, *, seats=None):
 
 def _trade_at_price(game, state, city, town, direction, price, seats):
     rate = price[direction] if price else _unpriced_market_rate(game, town, direction, state.month, state, city.id)
+    if direction == 'sell':
+        rate = grain_rotation.discount(state, city, rate)
     batch, cap = _rule(game, 'trade_batch_grain'), _rule(game, 'trade_max_batches')
     market = grain_market.available(state, city.id, direction)
     market_batches = None if market is None else market // batch
@@ -500,17 +507,17 @@ def _settle_grain_trade(game, state, city, actor, direction, batches, grain, gol
     if direction == 'buy' and grain > public_granary.room(game, state, city):
         raise GameError(MARKET_FAILURES['warehouse_full'])
     _charge(state, city, actor, gold if direction == 'buy' else 0, kind='trade_grain')
-    if direction == 'buy':
-        city.grain += grain
-    else:
-        city.gold += gold
-        city.grain -= grain
     details = dict(actor=state.officers[actor].person_id, direction=direction,
         batches=batches, grain=grain, gold=gold, rate=rate)
     if grain_market.row(state, city.id) is not None:
         grain_market.transfer(state, city.id, direction, grain, gold=gold, rate=rate,
                               channel=channel or ('emergency' if emergency else 'city'), payer=city.id)
         details['market_city'] = city.id
+    if direction == 'buy':
+        city.grain += grain
+    else:
+        city.gold += gold
+        city.grain -= grain
     if emergency:
         details['emergency'] = True
     _emit(game, state, 'grain_traded', city, [actor], details)
@@ -741,6 +748,8 @@ def month_rollover(game, state):
             'drought' if state.month in _rule(game, 'drought_months') else None)
     if kind is None:
         return []
+    from . import public_works, regional_hazards
+    protection = public_works.protections(state, state.turn)
     configured = game.catalog.data.get('facility_disaster_cities', {})
     allowed = set(configured[kind]) if kind in configured else set(state.cities)
     results = []
@@ -751,6 +760,8 @@ def month_rollover(game, state):
         chance = (_rule(game, 'flood_mountain_chance') if terrain == 'mountain'
             else _rule(game, 'flood_plain_chance')) if kind == 'flood' else _rule(game, 'drought_chance')
         if state.rng.next() % 100 >= chance:
+            continue
+        if key in protection and regional_hazards.roll(state.seed, state.turn, 'irrigation', key, kind) < protection[key][kind]:
             continue
         results.append(apply_water_loss(game, state, city, kind))
     return results
@@ -765,18 +776,24 @@ def apply_water_loss(game, state, city, kind, *, severity=3, weather_roll=None):
     before_p, before_d = row['preparedness'], row['damage']
     residual, low, high = _disaster_band(before_p)
     rate = _rule(game, 'disaster_base_rate') * residual * severity // 300
+    from .irrigation import residual as water_loss
     gold = city.gold * rate // 100 if kind == 'flood' else 0
-    grain = city.grain * rate // 100
+    from . import granary_safety
+    if granary_safety.enabled(state):
+        grain = granary_safety.charge(state, city, kind, granary_safety.RATES[kind][severity-1])
+    else:
+        grain = water_loss(state, key, kind, state.turn, city.grain * rate // 100)
+        city.grain -= grain
+    damage = water_loss(state, key, kind, state.turn, rate)
     reserves = city.reserves * rate // 100 if kind == 'drought' else 0
     drop = 0
     if high:
         draw = state.rng.next() if weather_roll is None else weather_roll
         drop = low + draw % (high-low+1)
     city.gold -= gold
-    city.grain -= grain
     city.reserves -= reserves
     state.soldiers['lost'] += reserves
-    row.update(preparedness=max(0, before_p-drop), damage=min(50, before_d+rate))
+    row.update(preparedness=max(0, before_p-drop), damage=min(50, before_d+damage))
     from .city_development import on_disaster
     on_disaster(game, state, key, kind, rate)
     details = dict(disaster=kind, gold=gold, grain=grain, reserves=reserves, rate=rate,
@@ -904,7 +921,8 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
             gold_floor, grain_floor = reserves[key]
             row, available = pool['cities'][key], min(budget, max(0, city.gold-gold_floor))
             choice = None
-            can_trade = policy['auto_trade'] and command_books.can_spend(state, owner, 'trade_grain')
+            can_trade = (policy['auto_trade'] and command_books.can_spend(state, owner, 'trade_grain')
+                         and grain_rotation.policy(state, key) != 'manual')
             if can_trade and allow_stockpiling and city.grain < policy['grain_target']:
                 quote = _trade_quote(game, state, city, row['town'], 'buy', seats=seats)
                 batch = quote['batch_grain']
@@ -1005,6 +1023,12 @@ def view(game, state, *, cost_cache=None):
     seats = public_granary.headquarters(game, state)
     if public_granary.enabled(state):
         result['headquarters'] = seats
+    from . import granary_safety
+    resilient = granary_safety.enabled(state)
+    if resilient:
+        from . import industry, workforce, regional_hazards
+        batch = workforce.index(state, industry.pool(state))
+        risks, _ = granary_safety.fire_risks(game, state, regional_hazards.current(state))
     result['factions'] = {owner: dict(policy=deepcopy(policy)) for owner,policy in pool['factions'].items()}
     for key, city in state.cities.items():
         row = pool['cities'][key]
@@ -1058,6 +1082,12 @@ def view(game, state, *, cost_cache=None):
             offer = public_granary.quote(game, state, city, seats)
             offer['can_expand'] = (ready and offer['gold'] is not None and city.gold >= offer['gold']
                                    and command_books.can_spend(state, city.owner, 'expand_granary'))
+            if resilient:
+                info = granary_safety.service(state, key, batch)
+                info['can_service'] = bool(ready and info.get('available')
+                                           and command_books.can_spend(state, city.owner, 'expand_granary'))
+                info['fire_risk'] = risks[key]
+                offer['safety'] = info
             result['cities'][key]['granary'] = offer
         market = grain_market.row(state, key)
         if market is not None:

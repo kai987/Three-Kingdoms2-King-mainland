@@ -1,4 +1,5 @@
 """City-to-city shipments. The two halves of a swap settle atomically."""
+from . import grain_rotation
 from collections import defaultdict
 from fractions import Fraction as F
 from functools import lru_cache
@@ -234,6 +235,8 @@ def quotes(game,state,p,buyer,seller,good,n,holds,*,barter=True,batch=None):
                 and stock(row,good)>=n and (seller.owner,seller.id) in stationed):
             return []
     value = price(p,seller,buyer,good,terms[0])
+    if good == 'grain' and not local:
+        value = grain_rotation.discount(state, seller, value)
     minimum = ind.policy(p['towns'][seller.id],good)['profit']
     if not local and seller.gold+value*n>100000000:
         return []
@@ -306,12 +309,12 @@ def suppliers(state,p):
     return rows
 
 
-def buyers(game,state,p,seller,good,n,holds,target=None):
+def buyers(game,state,p,seller,good,n,holds,target=None,*,batch=None):
     """Solicit nearby customers. Re-check treasury, demand and directed route at sale."""
     if available(p,seller,good)<n:
         return
     net = roads.network(game,state,seller.owner)
-    batch = workforce.index(state, p)
+    batch = batch or workforce.index(state, p)
     adjacent = sorted({e.target for e in net.edges.values() if e.source==seller.id})
     for key in adjacent:
         buyer = state.cities[key]
@@ -349,12 +352,12 @@ def remove(p,source,g,n):
 
 
 def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,freight_grant=0,
-             diplomatic_batch=None):
+             diplomatic_batch=None,contract_batch=None):
     seller,buyer = (state.cities[bid[k]] for k in ('source','target'))
     require(type(escort) is bool and (not escort or p['stage']>=7))
     row = p['towns'][buyer.id]
     if p['stage'] >= 8:
-        batch = diplomatic_batch or routine_batch or workforce.index(state, p)
+        batch = diplomatic_batch or routine_batch or contract_batch or workforce.index(state, p)
         for leg in bid['cargo']:
             workforce.require(state, p, leg['from'], workforce.shipment(leg['amount']), batch)
     surcharge = 5 if escort else 0
@@ -385,6 +388,8 @@ def dispatch(state,p,bid,escort=False,aid='',*,sale=False,routine_batch=None,fre
     for i,shipment in enumerate(bid['cargo']):
         c = state.cities[shipment['from']]
         g,n = shipment['good'],shipment['amount']
+        if g == 'grain':
+            grain_rotation.load(state, f"trade:{p['next']}:{i}", c, 100*n)
         remove(p,c,g,n)
         if buyer.owner!=seller.owner:
             ind.count(p['towns'][c.id],'used',g,n)
@@ -413,7 +418,11 @@ def execute(game,state,p,city,data):
             with ag.reading_duty(game,state):
                 require(turn_back(game,state,entry),'尚無合法返程。')
         return
-    strategy.check_keys(data,'op','bid','escort','aid')
+    from . import supply_contracts
+    if op=='cancel_supply':
+        strategy.check_keys(data,'op','id')
+        return supply_contracts.cancel(p,city.owner,data['id'])
+    strategy.check_keys(data,'op','bid','escort','aid',*(['months'] if 'months' in data else []))
     q = data['bid']
     require(type(q) is dict and isinstance(q.get('source'),str) and q['source'] in state.cities and
             type(q.get('good')) is str and natural(q.get('amount'),1,3) and
@@ -429,7 +438,11 @@ def execute(game,state,p,city,data):
             choices = quotes(game,state,p,city,seller,q['good'],q['amount'],ind.incoming(p))
         chosen = next((v for v in choices if v==q),None)
         require(op in ('buy','sell') and chosen,'報價或庫存已變動，請重新查價。')
+        if 'months' in data:
+            supply_contracts.check(p,data['months'],chosen,data['aid'])
         dispatch(state,p,chosen,data['escort'],data['aid'],sale=sale)
+        if 'months' in data:
+            supply_contracts.register(state,p,chosen,data['months'],sale,data['escort'])
 
 
 def turn_back(game,state,r):
@@ -470,7 +483,11 @@ def move(game,state,p,r,i,item):
         item['elapsed']+=use
         if not r['returning']:
             paid = item['fee']*item['elapsed']//item['days']
-            p['carrier']+=paid-item['paid']
+            earned = paid-item['paid']
+            if earned and game.catalog.data.get('historic_roads'):
+                from . import road_stations
+                earned -= road_stations.toll(state,step['route'],item['paid'],paid)
+            p['carrier']+=earned
             item['paid']=paid
         if item['elapsed']<step['until']:
             break
@@ -495,10 +512,12 @@ def patrolled(game,state,owner,route):
     return (owner,route) in memo['patrols']
 
 
-def put(state,p,owner,key,g,n,*,room=None):
+def put(state,p,owner,key,g,n,*,room=None,load=None):
     city = state.cities[key]
     if city.owner!=owner:
         name = owner+'|'+key+'|'+g
+        if g == 'grain':
+            grain_rotation.pack(state, 'claim:'+name, grain_rotation.unpack(state, load, 100*n))
         ind.count(p,'unclaimed',name,n)
     elif g=='grain':
         if grain_delivery.FIELD in state.extension:
@@ -506,6 +525,10 @@ def put(state,p,owner,key,g,n,*,room=None):
             added = min(n,room(city)//grain_delivery.SIZE)
         else:
             added = min(n,(100000000-city.grain)//100)
+        claim = 'claim:'+owner+'|'+key+'|grain'
+        if load and n > added:
+            grain_rotation.pack(state, claim, grain_rotation.unpack(state, load, 100*(n-added)))
+        grain_rotation.unload(state, load or claim, city, 100*added)
         city.grain+=100*added
         if n>added:
             ind.count(p,'unclaimed',owner+'|'+key+'|grain',n-added)
@@ -518,7 +541,8 @@ def finish(state,p,r,*,room=None):
     cash = r['cash']
     for i,item in enumerate(r['cargo']):
         recipient = r['buyer'] if (i==0)!=back else r['seller']
-        put(state,p,recipient,item['from' if back else 'to'],item['good'],item['amount'],room=room)
+        put(state,p,recipient,item['from' if back else 'to'],item['good'],item['amount'],
+            room=room, load=f"trade:{r['id']}:{i}")
         if back:
             cash+=item['fee']-item['paid']
     if back:

@@ -94,6 +94,23 @@
    }
    projection=commerce.project(economy,topic,filters[topic],context.language==='ja');
    commerce.paint(context,economy,projection,topic,filters[topic]);
+   const layer=context.stage.querySelector('#trade-caravans');
+   if(layer)layer.onclick=e=>{
+    const mark=e.target.closest('[data-shipment]');
+    if(!mark||context.busy()||context.suppress?.(e)||!['trade','resources'].includes(topic))return;
+    const index=+mark.dataset.shipment;
+    if(topic==='resources'){
+     filters.trade='transit';
+     topic='trade';refresh(context);
+    }else if(filters.trade!=='transit'){
+     filters.trade='transit';
+     applyCommerce();
+     context.redraw?.();
+    }
+    showList();
+    const row=context.stage.querySelectorAll('#map-topic-list .commerce-body [data-locate]')[index];
+    row?.focus();
+   };
   }
   let topic='realm',context=null,installed=null,projection=null;
   function reset(){
@@ -129,6 +146,9 @@
     (previous!==active&&(!Array.isArray(active)||previous?.length!==active.length||
      active.some((site,i)=>site.id!==previous[i].id))));
    if(newMap)population=null;
+   if(newSnapshot||newMap||context?.topic!==topic||context?.language!==language){
+    stage.querySelector('dialog.site-market')?.remove?.();
+   }
    if(newSnapshot||newMap) economy=null;
    const changed=mounted||newSnapshot||newMap||context.language!==language||context.topic!==topic;
    const redraw=next.redraw||context?.redraw;
@@ -143,8 +163,8 @@
    if(mounted){
     installed=bar;
     bar.onchange=e=>{
-     if(topic!=='resources'||e.target.id!=='resource-filter')return;
-     filters.resources=e.target.value;
+     if(!['resources','trade'].includes(topic)||e.target.id!=='resource-filter')return;
+     filters[topic]=e.target.value;
      applyCommerce();
      context.redraw?.();
      bar.querySelector('#resource-filter')?.focus({preventScroll:true});
@@ -152,6 +172,12 @@
     bar.onclick=e=>{
      const target=e.target.closest('button');
      if(!target||!context||context.busy())return;
+     if(target.dataset.deal&&context.market){
+      const home=bar.querySelector('[name=trade-city]').value;
+      const good=topic==='resources'?filters.resources:'grain';
+      context.market(home,target.dataset.deal,good);
+      return;
+     }
      if(target===trigger){
       if(topic==='army'&&!report)loadArmy(trigger);
       else showList();

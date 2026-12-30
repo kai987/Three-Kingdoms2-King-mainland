@@ -1,0 +1,4 @@
+estuary 224 vertices 10 islands
+resampled 61 [402, 71, 102, 0.29172, 0.13892]
+label cells [('dry', 67), ('wet', 86)]
+71 shapes 6310 seats 0 regressions set()

@@ -1,4 +1,5 @@
 """Surveyed workings. A finite deposit belongs to the site, not the ruler."""
+from . import grain_rotation
 from functools import lru_cache
 
 from .mineral_sites import SITES
@@ -156,6 +157,7 @@ def reconcile(state, p):
             elif row['city'] != city or p['towns'][city]['owner'] != state.cities[city].owner:
                 if 'deposit' in row:
                     from . import fiscal
+                    grain_rotation.unload(state, 'mine:'+key, state.cities[row['city']], row.get('rations', 0))
                     fiscal.refund(state.cities[row['city']], row)
                 row.update(city=city, running=False)
 
@@ -189,11 +191,12 @@ def validate(state, p, valid):
                 valid(fiscal.valid_deposit(state, r, active, workers))
 
 
-def reserve_works(state, city, row, spec):
+def reserve_works(state, city, row, spec, key):
     from . import fiscal, grain_security
     fiscal.deposit(state, city, row, spec['workers'])
     if grain_security.enabled(state, 2):
         row['rations'] = spec['grain'] * row['left']
+        grain_rotation.load(state, 'mine:'+key, city, row['rations'])
         city.grain -= row['rations']
 
 
@@ -215,7 +218,7 @@ def operate(state, p, city, key, op, batch=None):
         fiscal.require_funding(state, city, spec)
         pay(state, city, p['towns'][city.id], spec['gold'])
         row.update(left=spec['turns'], running=True)
-        reserve_works(state, city, row, spec)
+        reserve_works(state, city, row, spec, key)
     else:
         require((row['level'] or 'left' in row) and op == ('pause_site' if row['running'] else 'resume_site'))
         if not row['running']:
@@ -223,8 +226,9 @@ def operate(state, p, city, key, op, batch=None):
                 fiscal.require_funding(state, city, project(key, row['level']), left=row['left'])
             workforce.require(state, p, city.id, shift(key, row)[1], batch)
             if 'left' in row:
-                reserve_works(state, city, row, project(key, row['level']))
+                reserve_works(state, city, row, project(key, row['level']), key)
         else:
+            grain_rotation.unload(state, 'mine:'+key, city, row.get('rations', 0))
             fiscal.refund(city, row)
         row['running'] = not row['running']
 
@@ -244,6 +248,7 @@ def progress(state, p, labor):
             if 'rations' in row:
                 if row['rations'] != grain * row['left']:
                     raise ValueError('Stale construction rations')
+                grain_rotation.unpack(state, 'mine:'+key, grain)
                 row['rations'] -= grain
                 if not row['rations']:
                     del row['rations']

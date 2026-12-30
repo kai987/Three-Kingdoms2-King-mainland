@@ -1,0 +1,4 @@
+FAIL: test_all_runtime_game_errors_have_a_japanese_translation (test_remake_message_locales.MessageLocaleTests.test_all_runtime_game_errors_have_a_japanese_translation)
+FAIL: test_offline_rebuild_is_deterministic_without_touching_catalogs (test_remake_locales.TraditionalLocaleTests.test_offline_rebuild_is_deterministic_without_touching_catalogs)
+Ran 80 tests in 104.212s
+FAILED (failures=2)

@@ -24,7 +24,7 @@
   require('./map-history.js');
  }
  // Every event has an explicit exchange; no historical quotation is implied.
- const choices=(typeof module==='object'&&module.exports?require('./events.js'):root.GameEvents)?.choices;
+ const {choices,proposals}=(typeof module==='object'&&module.exports?require('./events.js'):root.GameEvents)||{};
  // A participant may have died or surrendered. Read the actual branch and
  // settled amounts from the receipt, without putting words in their mouth.
  function choiceExchange(chapter,c,d){
@@ -36,6 +36,10 @@
   return [['messenger',c.t(`${c.place}傳來消息，${decision}。`,`${c.place}から「${decision}」との報せです。`)],['clerk',reply]];
  }
  const EVENTS={
+  ...Object.fromEntries(Object.entries(proposals||{}).map(([kind,plan])=>[kind,c=>[
+   ['messenger',c.t(`${c.place}呈上《${plan.title[0]}》工議。`,`${c.place}から「${plan.title[1]}」の工事案が届きました。`)],
+   ['clerk',c.t('此為估算，尚未徵調。可在該城「軍議 · 工程」核對庫存後動工。','試算のため、まだ徴発しません。現地の「軍議・工事」で在庫を確認して着工できます。')]
+  ]])),
   ...Object.fromEntries(Object.entries(choices||{}).map(([kind,chapter])=>[kind,(c,d)=>choiceExchange(chapter,c,d)])),
   ...Object.fromEntries(Object.entries(root.GameCanalData||{}).map(([id,w])=>[id,c=>[
    ['messenger',c.t(`${w.name}開工了，工期預計${w.months}個月。`,`${w.name}が着工しました。工期は${w.months}か月の予定です。`)],
@@ -328,6 +332,15 @@
   ai_campaign:c=>[['messenger',c.t('敵軍已擬定以我方城池為目標的進軍計畫，預定來源與會合期呈上。','敵軍が我らの都市を目標とする進軍計画を立てました。予定の出発地と合流時期をご報告します。')],['clerk',c.t('計畫不代表各隊均已出發；請核對在途部隊，預備守軍與補給。','計画の作成だけでは全隊の出発を意味しません。行軍中の部隊を確認し、守備と補給を整えましょう。')]],
   equipment_acquired:c=>[['target',c.t('此件武具已收入本人裝備，當善加運用。','この武具を自らの装備に収めました。使いこなしてみせましょう。')],['steward',c.t('持有人與取得方式已記明，並無重複添置。','所持者と入手方法を記しました。重複して追加していません。')]],
   city_developed:c=>[['actor',c.t('所命開發已完成，土地、產業或人口的成果呈上。','ご指示の開発を終えました。土地・産業または人口の成果をご報告します。')],['clerk',c.t('資金與統治度已按實際成果記帳。','実際の成果に従い、資金と統治度を記録しました。')]],
+  officer_unrest:(c,d)=>[
+   ['messenger',c.t(`${c.place}傳來急報，事關${c.subject.name}所部。`,`${c.place}から急報です。${c.subject.name}の部隊に関する知らせです。`)],
+   ['clerk',d.outcome==='warning'?c.t('趁軍心未散，宜速查欠餉，遣人安撫。','まだ間に合います。俸給の滞納を調べ、人を遣わして慰撫しましょう。'):c.t('各營已回報，請查閱軍情。','各陣からの報告が届きました。軍情をご確認ください。')]],
+  work_completed:c=>[
+   ['messenger',c.t(`${c.place}工事告成，特來報竣。`,`${c.place}の工事が完了しました。`)],
+   ['clerk',c.t('工料已核，民夫可歸。','資材を確認しました。人夫を帰します。')]],
+  court_decision:c=>[
+   ['messenger',c.t(`${c.place}傳來婚姻變動的消息。`,`${c.place}から婚姻に関する知らせが届きました。`)],
+   ['clerk',c.t('名分之變已入簿，子女世系照舊。','身分の変更を記録しました。子の系譜は変わりません。')]],
   civil_unrest:c=>[['messenger',c.t(`${c.place}統治不穩，地方情況呈上。`,`${c.place}の統治が不安定になりました。地方の状況をご報告します。`)],['clerk',c.t('損失已據實列明，城池歸屬仍未改變。請安排開發安定地方。','実際の損失を記しました。都市の所属は変わっていません。開発を進め、地方を安定させましょう。')]],
   battle_supply_exhausted:(c,d)=>[['steward',c.t('隨軍兵糧已無法支應本日軍需。','携行兵糧では本日の軍需を賄えません。')],['messenger',d.side==='attackers'?c.t('攻方已因缺糧撤退，戰果已列明。','攻撃側は兵糧不足で撤退しました。戦果をご報告します。'):c.t('守方已因缺糧失守，攻方獲勝。','防御側は兵糧不足で陥落し、攻撃側が勝利しました。')]],
   town_developed:c=>[['actor',c.t('城町發展之事已辦妥，請查驗新設施。','町の発展を終えました。利用できる施設をご確認ください。')],['clerk',c.t('所需金錢已支付，新等級已入冊。','費用を支払い、新しい段階を記録しました。')]],
@@ -410,8 +423,8 @@
   return EVENTS[row.kind](c,d,row.city_ids||[],row).map(([who,text])=>({...speakers[who],text}));
  }
  // Council orders refresh their own panel and ledger after confirmation.
- const COMMANDS=Object.freeze({strategy:'silent',new:'event',persuade_officer:'event',recruit_officer:'event',three_visits:'event',southern_mission:'silent',transfer:'inline',tactic:'inline',duel_start:'inline',duel_action:'inline',allocate:'inline',allocation_close:'silent',recruit:'inline',depart:'inline',attack:'inline',battle_move:'inline',battle_place:'silent',battle_quick:'silent',battle_wait:'inline',battle_facility:'inline',battle_reinforce:'silent',battle_decline_support:'silent',retreat:'inline',settle:'event',end_turn:'inline',ai:'silent',arrivals:'silent',observe_turn:'silent',observer_control:'silent',siege_form:'inline',siege_orders:'inline',siege_step:'inline',siege_withdraw:'inline',hire_staff:'event',manage_staff:'silent',refresh_staff:'event',reject_staff:'event',dismiss_staff:'silent',rehire_staff:'silent',staff_recruit:'event',choose_successor:'event',history_choice:'event',diplomacy:'event',set_domestic:'inline',set_logistics:'inline',dispatch_transport:'event',dispatch_road_relief:'silent',road_safety_exit:'silent',field_response:'silent',search_treasure:'event',reward_officer:'event',sell_treasure:'event',set_governor:'event',set_treasury_policy:'inline',develop_land:'event',develop_industry:'event',develop_population:'event',epidemic_response:'inline',relieve_city:'inline',rebuild_city:'inline',expand_granary:'inline',develop_town:'event',treat_officer:'event',study_officer:'event',trade_grain:'event',regional_market_order:'event',strategic_granary_order:'silent',transshipment_order:'silent',infrastructure_order:'silent',buy_equipment:'event',improve_prevention:'event',set_facility_policy:'inline',equip_owned:'event'});
- const ACTION_NAMES={strategy:['軍議','軍議'],history_choice:['歷史抉擇','歴史の岐路'],new:['開始戰役','戦役開始'],persuade_officer:['勸降','引き抜き'],recruit_officer:['登用','登用'],transfer:['調動','移動'],tactic:['施放計略','計略の使用'],duel_start:['挑戰單挑','一騎討ちの挑戦'],duel_action:['單挑行動','一騎討ちの行動'],allocate:['編兵','兵の編制'],recruit:['徵募預備兵','予備兵の募兵'],depart:['出征','出陣'],attack:['攻擊','攻撃'],battle_move:['戰術移動','戦術移動'],battle_place:['布陣確認','配置の確定'],battle_quick:['委任本戰','戦闘を委任'],battle_wait:['結束本方行動','自軍の行動終了'],battle_facility:['使用戰場設施','戦場施設の利用'],retreat:['撤退','撤退'],settle:['戰果結算','戦果の精算'],end_turn:['結束本旬','今旬の終了'],siege_form:['選擇陣形','陣形の選択'],siege_orders:['下達交鋒命令','交戦命令の指定'],siege_step:['推進交鋒','交戦の進行'],siege_withdraw:['退出交鋒','交戦からの離脱'],hire_staff:['雇用文吏','文官の採用'],manage_staff:['管理候選','候補の管理'],refresh_staff:['刷新候選','候補の入替'],reject_staff:['婉拒文吏','文官の採用見送り'],dismiss_staff:['辭退文吏','文吏の解任'],rehire_staff:['復聘文吏','文吏の再雇用'],staff_recruit:['文吏尋訪','文官による登用'],choose_successor:['選擇繼承者','後継者の選択'],three_visits:['拜訪諸葛亮','諸葛亮を訪ねる'],southern_mission:['呂宋築城計畫','ルソンの築城計画'],set_domestic:['內政委任','内政の担当'],set_logistics:['運輸方針','輸送の方針'],dispatch_transport:['派出運輸隊','輸送隊の派遣'],search_treasure:['尋寶','宝の探索'],reward_officer:['賞賜','褒美'],sell_treasure:['出售寶物','宝の売却'],set_governor:['任命太守','太守の任命'],set_treasury_policy:['寶庫方針','宝庫の方針'],develop_land:['開墾土地','土地の開墾'],develop_industry:['發展產業','産業の開発'],develop_population:['開發城町人口','町の人口開発'],epidemic_response:['防疫','防疫'],relieve_city:['開倉賑濟','避難民の救済'],rebuild_city:['災後重建','震災復興'],expand_granary:['擴建糧倉','穀倉の増築'],develop_town:['發展城町','町の発展'],treat_officer:['療傷','治療'],study_officer:['修學','学習'],trade_grain:['交易兵糧','兵糧の取引'],regional_market_order:['區域市場訂單','地域市場の注文'],strategic_granary_order:['戰略調糧','戦略備蓄の操作'],buy_equipment:['購買武具','武具の購入'],improve_prevention:['防災整備','防災整備'],set_facility_policy:['設施方針','施設の方針'],equip_owned:['裝備備用武具','予備武具の装備']};
+ const COMMANDS=Object.freeze({strategy:'silent',new:'event',persuade_officer:'event',recruit_officer:'event',three_visits:'event',southern_mission:'silent',transfer:'inline',tactic:'inline',duel_start:'inline',duel_action:'inline',allocate:'inline',allocation_close:'silent',recruit:'inline',depart:'inline',attack:'inline',battle_move:'inline',battle_place:'silent',battle_quick:'silent',battle_wait:'inline',battle_facility:'inline',battle_reinforce:'silent',battle_decline_support:'silent',retreat:'inline',settle:'event',end_turn:'inline',ai:'silent',arrivals:'silent',observe_turn:'silent',observer_control:'silent',siege_form:'inline',siege_orders:'inline',siege_step:'inline',siege_withdraw:'inline',hire_staff:'event',manage_staff:'silent',refresh_staff:'event',reject_staff:'event',dismiss_staff:'silent',rehire_staff:'silent',staff_recruit:'event',choose_successor:'event',history_choice:'event',diplomacy:'event',set_domestic:'inline',set_logistics:'inline',dispatch_transport:'event',dispatch_road_relief:'silent',road_safety_exit:'silent',field_response:'silent',search_treasure:'event',reward_officer:'event',sell_treasure:'event',set_governor:'event',set_treasury_policy:'inline',develop_land:'event',develop_industry:'event',develop_population:'event',epidemic_response:'inline',relieve_city:'inline',rebuild_city:'inline',expand_granary:'inline',develop_town:'event',treat_officer:'event',study_officer:'event',trade_grain:'event',regional_market_order:'event',strategic_granary_order:'silent',grain_policy:'silent',transshipment_order:'silent',infrastructure_order:'silent',buy_equipment:'event',improve_prevention:'event',set_facility_policy:'inline',equip_owned:'event'});
+ const ACTION_NAMES={strategy:['軍議','軍議'],history_choice:['歷史抉擇','歴史の岐路'],new:['開始戰役','戦役開始'],persuade_officer:['勸降','引き抜き'],recruit_officer:['登用','登用'],transfer:['調動','移動'],tactic:['施放計略','計略の使用'],duel_start:['挑戰單挑','一騎討ちの挑戦'],duel_action:['單挑行動','一騎討ちの行動'],allocate:['編兵','兵の編制'],recruit:['徵募預備兵','予備兵の募兵'],depart:['出征','出陣'],attack:['攻擊','攻撃'],battle_move:['戰術移動','戦術移動'],battle_place:['布陣確認','配置の確定'],battle_quick:['委任本戰','戦闘を委任'],battle_wait:['結束本方行動','自軍の行動終了'],battle_facility:['使用戰場設施','戦場施設の利用'],retreat:['撤退','撤退'],settle:['戰果結算','戦果の精算'],end_turn:['結束本旬','今旬の終了'],siege_form:['選擇陣形','陣形の選択'],siege_orders:['下達交鋒命令','交戦命令の指定'],siege_step:['推進交鋒','交戦の進行'],siege_withdraw:['退出交鋒','交戦からの離脱'],hire_staff:['雇用文吏','文官の採用'],manage_staff:['管理候選','候補の管理'],refresh_staff:['刷新候選','候補の入替'],reject_staff:['婉拒文吏','文官の採用見送り'],dismiss_staff:['辭退文吏','文吏の解任'],rehire_staff:['復聘文吏','文吏の再雇用'],staff_recruit:['文吏尋訪','文官による登用'],choose_successor:['選擇繼承者','後継者の選択'],three_visits:['拜訪諸葛亮','諸葛亮を訪ねる'],southern_mission:['呂宋築城計畫','ルソンの築城計画'],set_domestic:['內政委任','内政の担当'],set_logistics:['運輸方針','輸送の方針'],dispatch_transport:['派出運輸隊','輸送隊の派遣'],search_treasure:['尋寶','宝の探索'],reward_officer:['賞賜','褒美'],sell_treasure:['出售寶物','宝の売却'],set_governor:['任命太守','太守の任命'],set_treasury_policy:['寶庫方針','宝庫の方針'],develop_land:['開墾土地','土地の開墾'],develop_industry:['發展產業','産業の開発'],develop_population:['開發城町人口','町の人口開発'],epidemic_response:['防疫','防疫'],relieve_city:['開倉賑濟','避難民の救済'],rebuild_city:['災後重建','震災復興'],expand_granary:['擴建糧倉','穀倉の増築'],develop_town:['發展城町','町の発展'],treat_officer:['療傷','治療'],study_officer:['修學','学習'],trade_grain:['交易兵糧','兵糧の取引'],regional_market_order:['區域市場訂單','地域市場の注文'],strategic_granary_order:['戰略調糧','戦略備蓄の操作'],grain_policy:['官倉輪換','穀物の循環保管'],buy_equipment:['購買武具','武具の購入'],improve_prevention:['防災整備','防災整備'],set_facility_policy:['設施方針','施設の方針'],equip_owned:['裝備備用武具','予備武具の装備']};
  function freshEvents(before,after){const floor=before?.game?.extension?.events?.next_id||1;return (after?.game?.extension?.events?.items||[]).filter(row=>row.id>=floor);}
  function command(kind,payload={},before,after,{language='zh-Hant',i18n,error=null}={}){
   if(!Object.hasOwn(COMMANDS,kind))return [];
@@ -439,7 +452,12 @@
    return reply(c.t('已核對重建和安置記錄。','復興と受け入れの記録を確認しました。'));
   }
   if(kind==='expand_granary'){
-   const limit=after?.catalog?.facilities?.cities?.[payload.city]?.granary?.capacity;
+   const granary=after?.catalog?.facilities?.cities?.[payload.city]?.granary,limit=granary?.capacity;
+   if(payload.work&&granary?.safety){
+    const s=granary.safety;
+    return [line(actor,payload.work==='repair'?c.t('官倉已修繕。','官倉を修繕しました。'):c.t('官倉已加固。','官倉を補強しました。')),
+     line(c.role('clerk'),c.t(`耐久 ${s.durability}，加固 ${s.fort} 級，可存糧 ${limit}。`,`耐久 ${s.durability}、補強 ${s.fort} 段階、容量 ${limit}。`))];
+   }
    return [line(actor,c.t('糧倉已完工。','穀倉の工事が終わりました。')),line(c.role('clerk'),Number.isSafeInteger(limit)?c.t(`如今官倉可存糧 ${limit}。`,`これで官倉に兵糧を ${limit} まで収められます。`):c.t('已核對官倉容量。','官倉の容量を確認しました。'))];
   }
   const receipt=after?.presentation,scenes=receipt?.revision===after?.revision&&Array.isArray(receipt.scenes)?receipt.scenes:[];

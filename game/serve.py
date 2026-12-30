@@ -32,9 +32,11 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'chronicle-swarm', 'chronicle-famine', 'chronicle-chibi', 'chronicle-jianan',
                    'chronicle-luoyang',
                    'ai-campaign', 'battle-result', 'battle-started', 'battle-supply-exhausted',
+                   'tsunami', 'fire', 'landslide', 'debris-flow', 'liquefaction', 'quake-lake', 'epidemic',
                    'earthquake', 'road-interrupted', 'road-restored',
                    'campaign-defeat', 'campaign-start', 'campaign-victory', 'city-captured',
                    'city-developed', 'city-founded', 'city-harvest', 'city-renamed', 'city-upgraded', 'civil-unrest',
+                   'court-decision', 'officer-unrest',
                    'defection', 'diplomacy-result', 'domestic-report', 'drought', 'duel-result',
                    'duel-started', 'equipment-acquired', 'equipment-bought', 'faction-coup',
                    'faction-coup-skipped', 'faction-ended', 'faction-founded',
@@ -62,6 +64,48 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'staff-hired', 'staff-salary', 'succession', 'tactic', 'town-developed',
                    'transport-arrived', 'transport-departed', 'transport-returned', 'transport-weather',
                    'treasure-found', 'treasure-search-failed', 'treasure-sold', 'wedding', 'wu-southern-mission',
+                   # BEGIN work-scenes
+                   'works-xuxia',
+                   'works-shaopi',
+                   'works-tongque',
+                   'works-shitou',
+                   'works-ruxu',
+                   'works-jinhu',
+                   'works-bingjing',
+                   'works-lingyun',
+                   'works-zhuge',
+                   'works-jiangzhou',
+                   'works-baidi',
+                   'works-jiangroute',
+                   'works-jiuli',
+                   'works-shanhe',
+                   'works-jinniu',
+                   'works-jianmen',
+                   'works-dujiang',
+                   'works-qishan',
+                   'works-jieting',
+                   'works-chian',
+                   'works-longyou',
+                   'works-chencang',
+                   'works-chencangroad',
+                   'works-chengguo',
+                   'works-hefei',
+                   'works-baoxie',
+                   'works-ziwu',
+                   'works-tangluo',
+                   'works-repair',
+                   'works-luoyang',
+                   'works-huainan',
+                   'works-chishan',
+                   'works-taichu',
+                   'works-hanle',
+                   'works-yangan',
+                   'works-yinping',
+                   'works-zhaoming',
+                   'works-lexiang',
+                   'works-xiling',
+                   'works-lianhu',
+                   # END work-scenes
                    # BEGIN history-arc
                    'historical-arc-scarves',
                    'historical-arc-zhuo',
@@ -298,6 +342,11 @@ def regional_art_static_assets():
                      'yayoi fortress samhan pyu mekong cham islands upland woodland'),
             ('port', 'yayoi samhan india lanka pyu mekong islands')):
         names.extend(f'regional/{kind}-{k}' for k in keys.split())
+    names.extend('oil/' + key for key in (
+        'normal large giant outpost gate mine forge granary quay-sea quay-river quay-ferry watch '
+        'infantry cavalry wagon caravan merchant-river guard-river merchant-sea guard-sea tent salt weaving shipyard relief '
+        'stable timber tea spice cart bow shield catapult well fire hall depot lambert'
+    ).split())
     for key in names:
         path = f'assets/{key}.webp'
         if (HERE / path).is_file() and not (HERE / path).is_symlink():
@@ -331,6 +380,9 @@ def historical_cover_static_assets():
     keys.extend(Path(name).stem for name in playable_catalogs()
                 if re.fullmatch(r'(?:campaigns|supplements)/[0-9]{3}-[0-9]{2}(?:-[a-z]+)?\.json', name))
     for key in keys:
+        if key[0].isdigit():
+            thumb = f'assets/loading/chapters/{key}.webp'
+            assets['/' + thumb] = (thumb, 'image/webp')
         for size in ('', '4k/'):
             path = f'assets/loading/history/{size}{key}.webp'
             if (HERE / path).is_file() and not (HERE / path).is_symlink():
@@ -490,8 +542,10 @@ def soldier_combat_static_assets(here=None):
 def map_canal_static_assets():
     # Serve only compiled works, never the source survey or build receipts.
     keys = 'xin li jia taolu baima lukou bian huaiyang baichi pogang'.split()
-    files = (f'assets/map-canals/{key}-{projection}.webp'
-             for key in keys for projection in ('eqc', 'laea'))
+    files = [f'assets/map-canals/{key}-{projection}.webp'
+             for key in keys for projection in ('eqc', 'laea')]
+    files.extend(f'assets/map-waterworks/{key}-{season}.webp'
+                 for key in keys for season in ('spring', 'summer', 'autumn', 'winter'))
     return {'/' + name: (name, 'image/webp') for name in files}
 
 
@@ -907,7 +961,7 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE, *
                 if self.path == '/api/march-status':
                     from remake.march_core import backend_status
                     return self.send(200, backend_status())
-                if urlsplit(self.path).path in ('/api/march-preview', '/api/map-military', '/api/industry'):
+                if urlsplit(self.path).path in ('/api/march-preview', '/api/map-military', '/api/lineage', '/api/industry'):
                     try:
                         query = parse_qs(urlsplit(self.path).query, keep_blank_values=True,
                                          strict_parsing=True, max_num_fields=5 if urlsplit(self.path).path=='/api/industry' else 4,
@@ -918,10 +972,11 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE, *
                         if set(query)!={'revision','city','good','count','direction'} or any(len(v)!=1 for v in query.values()):
                             raise GameError('查詢參數無效。')
                         return self.send(200,game.industry_quote(**{k:v[0] for k,v in query.items()}))
-                    if urlsplit(self.path).path == '/api/map-military':
+                    if urlsplit(self.path).path in ('/api/map-military','/api/lineage'):
                         if set(query) != {'revision'} or len(query['revision']) != 1:
                             raise GameError('查询参数无效。')
-                        return self.send(200, game.military_map(query['revision'][0]))
+                        read = game.lineage if urlsplit(self.path).path == '/api/lineage' else game.military_map
+                        return self.send(200, read(query['revision'][0]))
                     if set(query) != {'source', 'target', 'revision'} or any(len(v) != 1 for v in query.values()):
                         raise GameError('查询参数无效。')
                     return self.send(200, game.preview_march(**{key: value[0] for key, value in query.items()}))
@@ -1100,6 +1155,9 @@ def main():
               '/cloud-save.css': ('cloud-save.css', 'text/css; charset=utf-8'),
               '/vendor/supabase.min.js': ('vendor/supabase.min.js', 'text/javascript; charset=utf-8'),
               '/vendor/supabase-LICENSES.txt': ('vendor/supabase-LICENSES.txt', 'text/plain; charset=utf-8'),
+              '/lineage-data.js': ('lineage-data.js', 'text/javascript; charset=utf-8'),
+              '/lineage.js': ('lineage.js', 'text/javascript; charset=utf-8'),
+              '/lineage.css': ('lineage.css', 'text/css; charset=utf-8'),
               '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
               '/battle-view.js': ('battle-view.js', 'text/javascript; charset=utf-8'),
               '/tutorial.js': ('tutorial.js', 'text/javascript; charset=utf-8'),
@@ -1120,6 +1178,7 @@ def main():
               '/map-history-data.js': ('map-history-data.js', 'text/javascript; charset=utf-8'),
               '/map-canal-data.js': ('map-canal-data.js', 'text/javascript; charset=utf-8'),
               '/map-canal-art.js': ('map-canal-art.js', 'text/javascript; charset=utf-8'),
+              '/map-canal-beds.js': ('map-canal-beds.js', 'text/javascript; charset=utf-8'),
               '/map-canals.js': ('map-canals.js', 'text/javascript; charset=utf-8'),
               '/map-history.js': ('map-history.js', 'text/javascript; charset=utf-8'),
               '/map-history.css': ('map-history.css', 'text/css; charset=utf-8'),
@@ -1154,6 +1213,7 @@ def main():
               '/map-shores.js': ('map-shores.js', 'text/javascript; charset=utf-8'),
               '/map-survey-view.js': ('map-survey-view.js', 'text/javascript; charset=utf-8'),
               '/map-ice.js': ('map-ice.js', 'text/javascript; charset=utf-8'),
+              '/map-road-survey.js': ('map-road-survey.js', 'text/javascript; charset=utf-8'),
               '/map-gis.js': ('map-gis.js', 'text/javascript; charset=utf-8'),
               '/map-gis-data.js': ('map-gis-data.js', 'text/javascript; charset=utf-8'),
               '/map-chronology.js': ('map-chronology.js', 'text/javascript; charset=utf-8'),
@@ -1181,6 +1241,8 @@ def main():
               '/original-ui.js': ('original-ui.js', 'text/javascript; charset=utf-8'),
               '/original-ui.css': ('original-ui.css', 'text/css; charset=utf-8'),
               '/court.css': ('court.css', 'text/css; charset=utf-8'),
+              '/campaign-ui.css': ('campaign-ui.css', 'text/css; charset=utf-8'),
+              '/campaign-ui.js': ('campaign-ui.js', 'text/javascript; charset=utf-8'),
               '/assets/court/red-cliffs.webp': ('assets/court/red-cliffs.webp', 'image/webp'),
               '/assets/controls/action-disabled.svg': ('assets/controls/action-disabled.svg', 'image/svg+xml'),
               '/assets/controls/action-hover.svg': ('assets/controls/action-hover.svg', 'image/svg+xml'),
@@ -1229,6 +1291,7 @@ def main():
               '/civil-staff.js': ('civil-staff.js', 'text/javascript; charset=utf-8'),
               '/domestic.js': ('domestic.js', 'text/javascript; charset=utf-8'),
               '/strategy.js': ('strategy.js', 'text/javascript; charset=utf-8'),
+              '/diplomatic-exchange.js': ('diplomatic-exchange.js', 'text/javascript; charset=utf-8'),
               '/diplomacy.js': ('diplomacy.js', 'text/javascript; charset=utf-8'),
               '/treasury.js': ('treasury.js', 'text/javascript; charset=utf-8'),
               '/facilities.js': ('facilities.js', 'text/javascript; charset=utf-8'),

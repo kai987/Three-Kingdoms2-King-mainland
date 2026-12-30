@@ -1,0 +1,75 @@
+----------------------------------------------------------------------
+Ran 6 tests in 22.379s
+
+OK
+preview {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+roads {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+liao {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+luoyang {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+donglai {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+atlas {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+phone {
+  cities: 207,
+  split: 38,
+  mismatches: [],
+  shared: 11528,
+  land: true,
+  river: true,
+  lanes: true
+}
+Start 1440-zh-Hant-full-oil
+1440-zh-Hant-full-oil true 16 []
+Start 390-zh-Hant-full-oil
+390-zh-Hant-full-oil true 16 []
+Start 320-ja-full-oil
+320-ja-full-oil true 16 []
+Start 1024-zh-Hant-stable-court
+1024-zh-Hant-stable-court true 12 []

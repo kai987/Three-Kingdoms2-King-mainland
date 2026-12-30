@@ -136,7 +136,9 @@ class JingnanPrefectTests(unittest.TestCase):
             self.assertEqual(person['runtime_id'], self.canonical_people[pid]['runtime_id'])
             self.assertIn(pid, portraits)
         actual = faction_officer_counts(self.catalog)
-        self.assertEqual(actual, {row['id']: row['initial_officers']
+        from campaign_fixtures import deferred_posts
+        self.assertEqual(deferred_posts(self.catalog), {'san14-candidate-0509': 'wei'})
+        self.assertEqual(actual, {row['id']: row['initial_officers'] - int(row['id'] == 'wei')
                                   for row in self.data['factions']})
         self.assertEqual(self.data['placement_completion']['reference_classes'],
                          dict(Counter(a['placement_review']['historical_certainty']

@@ -11,7 +11,9 @@ from .world_sites import SITES as ORIGINAL_SITES, ROUTES as ORIGINAL_ROUTES
 from . import southern_xiongnu, silk_courts, silk_road, india, rim_sites, xiyu, zhouhu, mahan
 from .world_bridges import BRIDGE_DAYS
 
-WORLD_VERSION = 13
+from .frontier_openings import OPENINGS, SEATS
+
+WORLD_VERSION = 14
 
 # Never insert between the saved sites: role numbers are derived from order.
 V7_SITES = {**ORIGINAL_SITES, **rim_sites.SITES}
@@ -111,15 +113,20 @@ def protected(owner, destination):
     return owner in REALMS and destination not in SITES
 
 
-def stock(key):
+def stock(key, *, legacy=False):
+    if not legacy:
+        return OPENINGS[key].stocks()
     center = key in CENTRES or key in ('taxila','mathura','madurai','anuradhapura','danhan','buyeo')
     trade = key in OPENING_PORTS or key in OASES
     return dict(gold=850 if trade else 680,grain=4200 if center else 2800,
                 reserves=800 if center else 450)
 
 
-def garrison(key):
-    return (1850,950) if stock(key)['reserves']==800 else (740,460)
+def garrison(key, *, legacy=False):
+    if legacy:
+        return (1850,950) if stock(key, legacy=True)['reserves']==800 else (740,460)
+    row = OPENINGS[key]
+    return row.chief, row.guard
 
 
 def realm_preview(sites=SITES, owners=OWNERS):
@@ -171,10 +178,10 @@ def role_profile(person, i, classic, *, western=False):
                 terrain_affinity=roll[4]%3,source_stats={},basis={})
 
 
-def staff(data, key, classic=False):
+def staff(data, key, classic=False, *, legacy=False):
     name=SITES[key][0]
     year=data['start_year']
-    for i,amount in enumerate(garrison(key)):
+    for i,amount in enumerate(garrison(key, legacy=legacy)):
         owner=data['initial_owners'][key]
         culture=owner[6:] if key=='merv' else key
         chief=i==0 and owner=='realm_'+culture
@@ -302,7 +309,7 @@ def apply_station(data,pack,sites):
     station=pack['stations'][era]
     seat,east,north=xiyu.STATIONS[era]
     sites['xiyu']=['西域長史府',seat,'西域駐地',east,north,'X']
-    next(row for row in pack['cities'] if row['id']=='xiyu')['position']=station['position']
+    next(row for row in pack['cities'] if row['id']=='xiyu').update(position=station['position'],name=seat)
     # A lab opening may carry a different speed table than the shared preview.
     if data['travel_rules']['speeds']['desert']!=station['speed']:
         from . import survey_march
@@ -323,7 +330,9 @@ def additions(data, routes=ROUTES, sites=SITES, *, altitude=True):
     for key,(name,seat,note,east,north,group) in sites.items():
         coords[key]=[east,north]
         positions[key]=position(coords[key])
-        cities.append(dict(id=key,name=name,position=positions[key],terrain=terrain(key),world_site=True))
+        label = SEATS[key][0] if key in SEATS else name
+        cities.append(dict(id=key,name=label,position=positions[key],terrain=terrain(key),world_site=True,
+                           tier=OPENINGS[key].tier))
         if key in RIM:
             cities[-1]['rim_kind']=rim_sites.KINDS[key]
     legs=[leg(a,b,t,via,coords,positions,data['travel_rules']) for a,b,t,via in routes]
@@ -396,9 +405,18 @@ def configure(data,pack,legacy=False):
             raise ValueError('Duplicate world seat '+key)
         source=WEST if group=='X' else WA if group in 'WKNP' else SOUTH
         source=SOURCES.get(key,source)
+        if key in SEATS:
+            seat,source = SEATS[key]
+        note_ja=note
+        if key=='yanqi':
+            note_ja='『後漢書』では南河城、『漢書』では員渠城。位置は推定'
+            note='《後漢書》作南河城，《漢書》作員渠城，城址推定'
+        if key=='okjeo':
+            note_ja='旧玄菟郡の治所。東沃沮の諸邑を代表し、統一王都ではない'
+            note='漢玄菟郡舊治，東沃沮諸邑代表點，並無統一王都'
         data['city_history'][key]=dict(
             detail=f'{name} · {seat}（{note}）。地望有異說，地圖採候選位置。地方據點可佔領，兵糧、人口與道路為遊戲推定。',
-            detail_ja=f'{name} · {seat}（{note}）。比定地の一例。占領可能な在地拠点で、兵糧・人口・経路は推定値です。',
+            detail_ja=f'{name} · {seat}（{note_ja}）。比定地の一例。占領可能な在地拠点で、兵糧・人口・経路は推定値です。',
             neutral_label=name+'（中立）',sources=[source])
         if key in silk_road.SITES:
             data['city_history'][key]=silk_courts.history(key)
@@ -447,19 +465,25 @@ def configure(data,pack,legacy=False):
         data['city_profiles'][key]=dict(tier='normal',label='普通城',basis='world_frontier_estimate')
         if key in RIM and group=='N':
             data['city_profiles'][key].update(label='季節營地',basis='pastoral_camp_estimate')
-        if key=='purusa':
+        if OPENINGS[key].tier=='large' and (version>=14 or key=='purusa'):
             data['city_profiles'][key].update(tier='large',label='大城')
-        centre=key in CENTRES
-        trade=key in OPENING_PORTS or key in OASES
-        data['initial_city_resources'][key]=dict(gold=400 if trade else 280,grain=1500 if centre else 950,
-                                                 reserves=600 if centre else 300)
-        data['city_income'][key]=dict(gold=26 if trade else 16,grain=65 if centre else 45,reserves=20)
-        data['initial_city_development'][key]=dict(land=120 if centre else 85,industry=110 if trade else 65,
-            population=24000 if centre else 9600 if trade else 5400,governance=50)
-        if legacy is not True:
+        if version>=14:
+            opening = OPENINGS[key]
+            data['city_income'][key] = opening.income()
+            data['initial_city_development'][key] = opening.development()
+        else:
+            centre=key in CENTRES
+            trade=key in OPENING_PORTS or key in OASES
+            data['city_income'][key]=dict(gold=26 if trade else 16,grain=65 if centre else 45,reserves=20)
+            data['initial_city_development'][key]=dict(land=120 if centre else 85,industry=110 if trade else 65,
+                population=24000 if centre else 9600 if trade else 5400,governance=50)
+        if legacy is True:
+            data['initial_city_resources'][key]=dict(gold=400 if trade else 280,grain=1500 if centre else 950,
+                                                     reserves=600 if centre else 300)
+        else:
             data['initial_owners'][key]=pack['initial_owners'][key]
-            data['initial_city_resources'][key]=stock(key)
-            staff(data,key,classic=legacy==2)
+            data['initial_city_resources'][key]=stock(key, legacy=version<14)
+            staff(data,key,classic=legacy==2, legacy=version<14)
     for field,links in (('regional_roads','links'),('sea_routes','sea_links')):
         for row in pack[field]:
             ends=[row['from'],row['to']]
@@ -472,7 +496,7 @@ def configure(data,pack,legacy=False):
 
 
 def excluded_sites(legacy):
-    if not legacy or legacy==12:
+    if not legacy or legacy>=12:
         return frozenset()
     added = frozenset(silk_road.SITES)
     if legacy in (10,11):
@@ -521,7 +545,7 @@ def _world_settings(version):
         routes=V7_ROUTES
     elif legacy in (5,6):
         routes=V6_ROUTES
-    elif legacy:
+    elif legacy and legacy<12:
         source=GANGES_ROUTES if legacy==4 else OLD_ROUTES
         routes=[r for r in source if not excluded.intersection(r[:2])]
     settings=[sites,routes]
@@ -546,11 +570,20 @@ def _world_settings(version):
         settings.extend([silk_courts.SUCCESSION,silk_courts.COURTS,silk_road.MEASURED,silk_road.NORMALS])
     if version>=13:
         settings.extend([mahan.MEASURED,mahan.MARKETS])
+    if version>=14:
+        settings.extend([SEATS, OPENINGS, {k:v.income() for k,v in OPENINGS.items()}])
     return json.dumps(settings,separators=(',',':')).encode()
 
 
 def expand(base,pack,legacy=False):
-    # The base catalog may be a lazy Pyodide entry. No second file load.
+    # All pre-V13 worlds predate these mainland seats. Restore the original
+    # graph and digest together, including direct legacy replay construction.
+    if legacy == 13 and base.data.get('chencang_road'):
+        from .campaign import Catalog
+        base = Catalog(base.path, playable=True, previous_roads=True)
+    if legacy and legacy<13 and (base.data.get('diannong_seats') or base.data.get('chencang_road')):
+        from .campaign import Catalog
+        base = Catalog(base.path, playable=True, previous_seats=True)
     catalog=copy(base)
     for field,descriptor in vars(type(base)).items():
         if isinstance(descriptor,cached_property):
@@ -566,7 +599,7 @@ def expand(base,pack,legacy=False):
         pack=additions(base.data,V7_ROUTES,V7_SITES)
     elif legacy in (5,6):
         pack=additions(base.data,V6_ROUTES,ORIGINAL_SITES,altitude=legacy==6)
-    elif legacy:
+    elif legacy and legacy<12:
         # Recreate the original officer counts as well as the route schedule.
         omitted=PLATEAU if legacy==4 else PLATEAU | GANGES
         sites={k:v for k,v in ORIGINAL_SITES.items() if k not in omitted}

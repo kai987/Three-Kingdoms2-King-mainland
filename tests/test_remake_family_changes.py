@@ -147,7 +147,9 @@ class FamilyChanges(unittest.TestCase):
             for p in options.values()
             if p['owner'] == 'wu' and not p['female'] and h._compatible(p, options[248])
         )
-        self.marry(248, husband['key'])
+        # Restore a legacy treaty without a negotiated direction.
+        h._couple(self.g, self.s, options[248], husband, 'treaty')
+        self.restore()
         return husband['key']
 
     def test_treaty_pending_birth_belongs_to_fathers_house_not_initiator(self):

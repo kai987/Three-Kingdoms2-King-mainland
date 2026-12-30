@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102622">
+<title>疆域图志 · 边界柔化</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="map-landscape.js"></script>
+<script defer src="curves.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header>
+ <h1><span class="seal" aria-hidden="true">舆</span>疆域图志</h1>
+ <div class="catalog">
+  <select id="date" aria-label="开局剧本" disabled><option>读取剧本中</option></select>
+  <div class="tabs" id="extent" role="group" aria-label="地图范围"><button value="core" aria-pressed="true">核心</button><button value="full" aria-pressed="false">全域</button></div>
+ </div>
+ <button id="share" class="gold" title="复制含剧本、视角和当前系数的链接">
+  <svg viewBox="0 0 24 24"><path d="m10 14 4-4M8 11l-3 3a4.2 4.2 0 1 0 6 6l4-4M16 13l3-3a4.2 4.2 0 1 0-6-6L9 8"/></svg>复制链接</button>
+</header>
+<main>
+ <div id="paper" tabindex="0" aria-label="开局地图，可用方向键平移，加减键缩放">
+  <svg id="terrain" data-gis="426" data-projection="eqc" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><image id="base" preserveAspectRatio="none"/><g id="map-detail"></g></svg>
+  <svg id="map" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+   <defs><path id="front" vector-effect="non-scaling-stroke"/></defs>
+   <g id="colors"></g>
+   <path id="local"/>
+   <use class="halo" href="#front"/><use class="case" href="#front"/><use class="rim" href="#front"/>
+   <path id="river"/>
+   <path id="ghost"/>
+   <g id="labels"></g>
+  </svg>
+  <div id="tip" hidden></div>
+ </div>
+ <div class="layers panel">
+  <div class="tabs" id="layer" role="group" aria-label="地图图层"><button value="realm" aria-pressed="true">势力</button><button value="district" aria-pressed="false">城池</button></div>
+  <button id="trace" aria-pressed="false"><i></i>叠加原线</button>
+ </div>
+ <select id="place" class="panel" aria-label="快速定位">
+  <option value="" disabled selected>快速定位</option>
+  <option value="bend">查看典型折角</option>
+  <option value="luoyang">洛阳与南阳</option>
+  <option value="hanzhong">汉中与武都</option>
+  <option value="yongchang">永昌南界</option>
+  <option value="liaodong">辽东湾</option>
+  <option value="donglai">东莱半岛</option>
+  <option value="all">全图总览</option>
+ </select>
+ <div class="zoom panel">
+  <button id="in" aria-label="放大">＋</button><output id="zoom"></output><button id="out" aria-label="缩小">−</button>
+  <button id="home" title="复位视角" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><circle cx="12" cy="12" r="3"/></svg></button>
+ </div>
+ <section class="tuner panel" aria-label="柔化设置">
+  <div class="top">
+   <label for="strength">边界柔化</label>
+   <output id="value" for="strength">75%</output>
+   <button id="compare" aria-label="按住对比现行 75%">按住看现行</button>
+   <button id="restore" title="恢复现行 75%" aria-label="恢复现行 75%"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1.8 7"/></svg></button>
+  </div>
+  <input type="range" id="strength" value="75" min="0" max="100" step="1" aria-label="边界柔化百分比">
+  <div class="ticks">
+   <button value="0"><span>原始</span>0%</button><button value="25">25%</button><button value="50">50%</button><button value="75"><span>现行</span>75%</button><button value="100">100%</button>
+  </div>
+ </section>
+ <div id="message" role="status">读取分期地图…</div>
+ <div id="key"><i></i>势力界 <i></i>城池界 <i></i>界河</div>
+</main>
+<dialog><p>复制当前视角链接</p><input id="link" readonly aria-label="当前视角链接"><form method="dialog"><button class="gold">关闭</button></form></dialog>
+</body>
+</html>

@@ -160,18 +160,24 @@ class Forecast:
 
 def balance(stock, timeline, deliveries=(), *, before_meals=None, limit=logistics.LIMIT):
     """Deliveries arrive after the ration installment at the same turn."""
-    extra = defaultdict(int)
+    extra = {}
     for eta, amount in deliveries:
-        extra[eta] += amount
+        extra[eta] = extra.get(eta, 0) + amount
     gaps, balances, settled = [], [], []
     for ahead, (harvest, due, inbound) in enumerate(timeline, 1):
-        if before_meals:
-            stock = public_granary.projected(stock, before_meals.get(ahead, 0), limit)
-        available = public_granary.projected(stock, harvest, limit)
-        gaps.append((ahead, max(0, due - available)))
-        remaining = max(0, available - due)
-        settled.append(remaining)
-        stock = public_granary.projected(remaining, inbound + extra[ahead], limit)
+        if before_meals and (landed := before_meals.get(ahead)):
+            stock = public_granary.projected(stock, landed, limit)
+        if harvest:
+            stock = public_granary.projected(stock, harvest, limit)
+        stock -= due
+        gaps.append((ahead, -stock if stock < 0 else 0))
+        if stock < 0:
+            stock = 0
+        settled.append(stock)
+        if extra:
+            inbound += extra.get(ahead, 0)
+        if inbound:
+            stock = public_granary.projected(stock, inbound, limit)
         balances.append(stock)
     return gaps, balances, settled
 
@@ -197,8 +203,10 @@ def _forecast_months(game, state, city, row, turns, next_income):
         yield harvest, row['residents'] + garrison, loss
 
 
-def _forecast(game, state, city, row, inbound, booked, turns, next_income, wharf_receipts=None, *, seats=None):
-    months = _forecast_months(game, state, city, row, turns, next_income)
+def _forecast(game, state, city, row, inbound, booked, turns, next_income, wharf_receipts=None, *,
+              seats=None, months=None, limit=None):
+    months = (_forecast_months(game, state, city, row, turns, next_income)
+              if months is None else iter(months))
     rations = row['residents'] + row['garrison']
     timeline, receipts, climate_losses = [], {}, {}
     installment_at_open = (state.day - 1) // 10
@@ -219,7 +227,8 @@ def _forecast(game, state, city, row, inbound, booked, turns, next_income, wharf
         running += due - harvest
         daily_reserve = max(daily_reserve, running)
     stock = max(0, city.grain - booked)
-    limit = public_granary.capacity(game, state, city, seats)
+    if limit is None:
+        limit = public_granary.capacity(game, state, city, seats)
     gaps, balances, settled = balance(stock, timeline, before_meals=wharf_receipts, limit=limit)
     zero = (0 if not city.grain and row['fixed'] else
             next((ahead for ahead, amount in gaps if amount), None))
@@ -245,12 +254,12 @@ def _forecast(game, state, city, row, inbound, booked, turns, next_income, wharf
     return forecast
 
 
-def _monthly_schedule(game, state, city, row, turns, next_income, cache, *, regional=None):
+def _monthly_basis(game, state, city, row, turns, next_income, cache, regional):
     # Cash, in-transit cargo and booked grain affect the daily balance, but do
     # not affect the month's production or the cost of feeding these troops.
     development = state.extension.get('city_development', {}).get('cities', {}).get(city.id)
-    if cache is None or development is None:
-        return list(_forecast_months(game, state, city, row, turns, next_income))
+    if development is None:
+        return None
     opening = (state.day - 1) // 10
     period = state.year, state.month, opening, turns
     climate = winter_climate.enabled(state)
@@ -276,6 +285,13 @@ def _monthly_schedule(game, state, city, row, turns, next_income, cache, *, regi
     basis = (period, city_economy.production_basis(game, state, city.id, development),
              next_income['grain'], next_income['reserves'], bonus, harvest, weather,
              city.reserves, row['active'], row['residents'])
+    return basis
+
+
+def _monthly_schedule(game, state, city, row, turns, next_income, cache, *, regional=None):
+    basis = _monthly_basis(game, state, city, row, turns, next_income, cache, regional) if cache is not None else None
+    if basis is None:
+        return list(_forecast_months(game, state, city, row, turns, next_income))
     previous = cache.get(city.id)
     if previous is None or previous[0] != basis:
         previous = cache[city.id] = basis, list(_forecast_months(game, state, city, row, turns, next_income))
@@ -286,36 +302,45 @@ def _forecast_batch(game, state, jobs, turns, *, seats=None):
     """Quote only memo misses, in caller order, with a single native or WASM request."""
     if not jobs:
         return {}
+    phase = getattr(game, '_ai_routes', None)
+    schedule = (phase[1].setdefault('monthly_schedules', {})
+                if phase is not None and phase[0] is game.catalog.data else None)
+    regional = {}
     # The native batch accepts one limit for every city. Mixed capacities
     # and preserved above-limit stocks use the scalar oracle.
-    if public_granary.enabled(state) or not ai_core.enabled():
-        if seats is None:
-            seats = public_granary.headquarters(game, state)
-        return {key: _forecast(game, state, state.cities[key], row, inbound, held, turns, income, docks, seats=seats)
+    scalar = public_granary.enabled(state) or not ai_core.enabled()
+    if scalar and seats is None:
+        seats = public_granary.headquarters(game, state)
+    if scalar and schedule is None:
+        return {key: _forecast(game, state, state.cities[key], row, inbound, held, turns, income, docks,
+                               seats=seats)
                 for key, (row, inbound, held, income, docks) in jobs.items()}
 
     days = range(1, turns + 1)
     opening = (state.day - 1) // 10
-    phase = getattr(game, '_ai_routes', None)
     # Keep only the latest numeric request per city in this AI phase. Rebuild
     # inputs after every action, including receipt timing and monthly climate.
     cache = {}
     if phase is not None and phase[0] is game.catalog.data:
         cache = phase[1].setdefault(('city_grain_forecasts', opening, logistics.LIMIT), {})
-    schedule = (phase[1].setdefault('monthly_schedules', {})
-                if phase is not None and phase[0] is game.catalog.data else None)
-    misses, forecasts, signatures, regional = {}, {}, {}, {}
+    misses, forecasts, signatures = {}, {}, {}
     for key, (row, inbound, held, income, docks) in jobs.items():
         city = state.cities[key]
         docks = docks or {}
         months = _monthly_schedule(game, state, city, row, turns, income, schedule, regional=regional)
         rations = row['residents'] + row['garrison']
-        signature = (turns, city.grain, held, row['fixed'], row['safety_reserve'], rations,
+        limit = public_granary.capacity(game, state, city, seats) if scalar else logistics.LIMIT
+        signature = (turns, limit, city.grain, held, row['fixed'], row['safety_reserve'], rations,
                      row['wage_grain'], months, tuple(inbound.items()), tuple(docks.items()))
         cached = cache.get(key)
         if cached is not None and signature == cached[0]:
             prior = cached[1]
             forecasts[key] = prior.for_batch(docks)
+        elif scalar:
+            built = _forecast(game, state, city, row, inbound, held, turns, income, docks,
+                              months=months, limit=limit)
+            cache[key] = signature, built.for_batch(docks)
+            forecasts[key] = built
         else:
             signatures[key] = signature
             misses[key] = dict(grain=city.grain, booked=held, fixed=row['fixed'], safety=row['safety_reserve'],
@@ -477,6 +502,9 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     dependencies = None
     phase = getattr(game, '_ai_routes', None)
     scheduler = economy_memo is not None and budget_memo is not None
+    standalone = forecast_memo is not None and not scheduler
+    if standalone:
+        dates, regions = {}, {}
     direct = all(m is None for m in (forecast_memo, budget_memo, roster_memo, economy_memo))
     if (phase and phase[0] is game.catalog.data and state.phase == 'ai'
             and base is None and stationed is None and incomes is None and (scheduler or direct)
@@ -612,7 +640,9 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
         minimum = row['fixed']
         safety = minimum * (3 if row['front'] else 2)
         cached = forecast_memo.get(key) if forecast_memo is not None else None
-        next_income = cached[0] if cached is not None else city_economy.monthly_income(
+        # A caller may reuse only the forecast memo across two independent
+        # reads. Recheck dated income and the rest of the production schedule.
+        next_income = cached[0] if cached is not None and not standalone else city_economy.monthly_income(
             game, key, state, date=next_date)
         natural = next_income['reserves']
         held = held_grain[key]
@@ -625,7 +655,12 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
             row['staging_grain'] = staged[key]
         docks = wharf_inbound.get(key)
         if forecast_memo is not None:
-            inputs = (turns, city.grain, city.reserves, held, row['active'], row['residents'], row['garrison'],
+            production = None
+            if standalone:
+                production = _monthly_basis(game, state, city, row, turns, next_income, dates, regions)
+                if production is None:
+                    cached = None
+            inputs = (turns, production, city.grain, city.reserves, held, row['active'], row['residents'], row['garrison'],
                       row['wage_grain'], minimum, safety, tuple(sorted(shipments[key].items())),
                       tuple(sorted(docks.items())) if docks else (), capacity_key)
             if cached is not None and cached[1] == inputs:

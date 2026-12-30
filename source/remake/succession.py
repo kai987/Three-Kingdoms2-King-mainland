@@ -263,14 +263,14 @@ def parent_child_pairs():
     return sorted({(parent, child) for kind, parent, child in _family_rows() if kind == 'parent_child'})
 
 
-def family_priorities(state, previous, alive):
-    """Rank verified blood relatives already serving, regardless of the former ruler's loyalty ties."""
-    ruler = state.officers.get(previous)
-    if ruler is None:
-        return {}
+def family_index(state):
+    """Build once for all houses in a proposal. Never retain across commands."""
     parents, children = defaultdict(set), defaultdict(set)
     ties = {kind: defaultdict(set) for kind in _BLOOD_KINDS - {'parent_child'}}
-    for kind, first, second in _family_rows():
+    from . import historical_women
+    from itertools import chain
+    extra=historical_women.family() if historical_women.present(state) else ()
+    for kind, first, second in chain(_family_rows(),extra):
         if kind == 'parent_child':
             parents[second].add(first)
             children[first].add(second)
@@ -285,6 +285,16 @@ def family_priorities(state, previous, alive):
                 parent = state.officers[key].person_id if key in state.officers else key
                 parents[child].add(parent)
                 children[parent].add(child)
+
+    return parents, children, ties
+
+
+def family_priorities(state, previous, alive, *, index=None):
+    """Rank verified blood relatives already serving, regardless of the former ruler's loyalty ties."""
+    ruler = state.officers.get(previous)
+    if ruler is None:
+        return {}
+    parents, children, ties = index if index is not None else family_index(state)
 
     def siblings(person):
         return (ties['sibling'][person] | {child for parent in parents[person]

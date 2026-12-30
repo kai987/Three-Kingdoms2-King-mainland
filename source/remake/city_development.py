@@ -114,6 +114,8 @@ def _month(state):
 
 def _rules(game):
     values = game.catalog.data.get('city_development_rules', {})
+    if type(values) is dict and not values:
+        return RULES.copy()
     if not isinstance(values, dict) or set(values)-set(RULES):
         raise ValueError('City development rule fields')
     result = dict(RULES, **values)
@@ -242,6 +244,19 @@ def _historical_opening_population(data, city_id, seed, schema):
 
 
 def opening_view(catalog, city_id, *, seed=None, schema=SCHEMA):
+    row = _opening_view(catalog, city_id, seed=seed, schema=schema)
+    if catalog.data.get('diannong_seats'):
+        from .diannong import SEATS, population_share
+        for child, (parent, *_) in SEATS.items():
+            if city_id == child:
+                original = _opening_view(catalog, parent, seed=seed, schema=schema)
+                row['population'] = population_share(original['population'])
+            elif city_id == parent and child in catalog.data['initial_owners']:
+                row['population'] -= population_share(row['population'])
+    return row
+
+
+def _opening_view(catalog, city_id, *, seed=None, schema=SCHEMA):
     """Return the opening baseline, with the saved seed for version 3."""
     if not isinstance(city_id, str) or city_id not in catalog.map_cities:
         raise ValueError('Unknown city development opening identity')
@@ -303,6 +318,18 @@ def synchronize(game, state, *, foundings=()):
     pool = state.extension['city_development']
     accounts = state.extension.get('city_revenue', {}).get('cities')
     taxes = state.extension.get('taxation', {}).get('cities')
+    if foundings and game.catalog.data.get('diannong_seats'):
+        from .diannong import SEATS, population_share
+        # Transfer once, before capping hidden households or initializing cropland.
+        for key in foundings:
+            if key in SEATS and key not in pool['cities']:
+                parent = pool['cities'][SEATS[key][0]]
+                child = _new_city(game, state, state.cities[key], pool['schema'], founded=True)
+                child['population'] = population_share(parent['population'])
+                parent['population'] -= child['population']
+                if state.extension.get('farmland'):
+                    farmland.transfer(game, pool['cities'], key, child)
+                pool['cities'][key] = child
     for key, city in state.cities.items():
         if key not in pool['cities']:
             pool['cities'][key] = _new_city(game, state, city, pool['schema'], founded=key in foundings)
@@ -317,7 +344,7 @@ def synchronize(game, state, *, foundings=()):
         if taxes is not None and 'hidden' in taxes[key]:
             taxes[key]['hidden'] = min(row['population'],taxes[key]['hidden'])
         if state.extension.get('farmland') and 'cropland' not in row:
-            farmland.initialize(game,key,row)
+            farmland.initialize(game,key,row,state)
         if row['owner'] != city.owner:
             row.pop('garrison_spirit', None)
             agriculture.relinquish(state, key)
@@ -364,6 +391,9 @@ def _income_rows(game, state, city_id, opening=None):
 def field_workers(game, state, key, population, town, date=None):
     from . import canals, seismic_belts
     available = population if state and state.extension.get('farmland') else economy_rules.effective_population(population,town)
+    if state is not None and state.extension.get('strategy_council', {}).get('public_works'):
+        from . import public_works
+        available = max(0, available - public_works.workers(state, key, date))
     if state is not None and not seismic_belts.seasonal(state):
         return available, 0
     if date is None:
@@ -394,7 +424,7 @@ def adjust_income(game, state, city_id, income, *, opening=None, town=None, date
             town = town_level(game, state, city_id) if town is None else town
             workers, _ = field_workers(game,state,city_id,row['population'],town,date)
             if 'cropland' in row:
-                result['grain'] = farmland.potential(game,city_id,row,town,workers,month=date[1] if date else state.month)*tax_rate(row['governance'])//100
+                result['grain'] = farmland.potential(game,city_id,row,town,workers,state=state,month=date[1] if date else state.month)*tax_rate(row['governance'])//100
                 continue
             result['grain'] = economy_rules.adjusted_grain(result['grain'], workers, town,
                 row['land'], baseline['land'], tax_rate(row['governance']), tax_rate(baseline['governance']))
@@ -402,6 +432,10 @@ def adjust_income(game, state, city_id, income, *, opening=None, town=None, date
             numerator = _legacy_factor(row, field, baseline['land'])
             denominator = _legacy_factor(baseline, field, baseline['land'], min_steps=1)
             result[resource] = result[resource] * numerator // denominator
+        if resource == 'grain' and state:
+            # Legacy saves without a separate pasture/crop output.
+            from . import public_works
+            result['grain'] = result['grain'] * (100 + public_works.crop_bonus(state, city_id)) // 100
     if 'reserves' in result:
         result['reserves'] = result['reserves'] * row['population'] // baseline['population']
     return result
@@ -413,17 +447,21 @@ def agriculture_details(game, state, city_id, town, *, opening=None):
         return None
     row, baseline = _income_rows(game, state, city_id, opening)
     effective, assigned = field_workers(game,state,city_id,row['population'],town)
+    initial = (row['population'] if state and state.extension.get('farmland') else
+               economy_rules.effective_population(row['population'], town))
+    works = initial - effective - assigned
+    detail = {'construction_workers': works} if works else {}
     factors = economy_rules.TOWN_AGRICULTURE[town]
     land, reference = economy_rules.land_factors(row['land'], baseline['land'])
     if 'cropland' in row:
         fields = farmland.details(game,state,city_id,row,town,effective)
         need = fields['required_workers']
-        return dict(town=town,population=row['population'],effective_population=min(effective,need),
+        return dict(**detail,town=town,population=row['population'],effective_population=min(effective,need),
                     canal_workers=assigned,population_cap=need,population_multiplier=min(effective,need)/max(1,need),
                     town_bonus_percent=factors.grain_bonus_percent,resident_rate_percent=factors.resident_rate_percent,
                     land=row['land'],land_multiplier=1+row['land']//2/1000,
                     land_stage=economy_rules.land_stage(row['land']),tax_rate=tax_rate(row['governance']),fields=fields)
-    return dict(town=town, population=row['population'], effective_population=effective, canal_workers=assigned,
+    return dict(**detail, town=town, population=row['population'], effective_population=effective, canal_workers=assigned,
                 population_cap=factors.population_cap, population_multiplier=economy_rules.population_multiplier(effective),
                 town_bonus_percent=factors.grain_bonus_percent, resident_rate_percent=factors.resident_rate_percent,
                 land=row['land'], land_multiplier=land/reference, land_stage=economy_rules.land_stage(row['land']),
@@ -498,8 +536,11 @@ def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, abs
     full = row[field] == LIMITS[field]
     if field=='land' and 'cropland' in row:
         room = farmland.limit(game,city.id)-row['land']
-        extras = dict(area_min=farmland.reclamation(game,city.id,row,_effect(choices[0],skill,10,field,0,governor_bonus_percent)),
-                      area_max=farmland.reclamation(game,city.id,row,_effect(choices[-1],skill,17,field,0,governor_bonus_percent)))
+        extras = dict(area_min=farmland.reclamation(game,city.id,row,_effect(choices[0],skill,10,field,0,governor_bonus_percent),state),
+                      area_max=farmland.reclamation(game,city.id,row,_effect(choices[-1],skill,17,field,0,governor_bonus_percent),state))
+        if extras['area_max'] and farmland.clearance(game, state, city.id, row):
+            from . import irrigation
+            extras['labor_per_km'] = irrigation.LABOR
         full = room==0 and extras['area_max']==0
         gain_min,gain_max = min(room,gain_min),min(room,gain_max)
     governance = row['governance']
@@ -567,13 +608,16 @@ def execute(game, state, payload, owner, *, batch_absent=None):
                    0 if 'area_max' in offer else row[field], offer['governor_bonus_percent'])
     area_gain = 0
     if 'area_max' in offer:
-        area_gain = farmland.reclamation(game,city.id,row,gain)
+        area_gain = farmland.reclamation(game,city.id,row,gain,state)
         gain = min(gain,farmland.limit(game,city.id)-row['land'])
     before, governance = row[field], row['governance']
     command_books.spend(state, city, payload['kind'])
     city.gold -= cost
     row[field] += gain
-    if area_gain:
+    queued = 'labor_per_km' in offer
+    if area_gain and queued:
+        farmland.queue(state, city.id, area_gain)
+    elif area_gain:
         row['cropland'] += area_gain
     row['governance'] = min(100, governance + _governance_increase(field, gain))
     state.extension['officer_actions'][str(actor)] = state.turn
@@ -585,7 +629,7 @@ def execute(game, state, payload, owner, *, batch_absent=None):
     if field != 'population':
         details['gain_scale'] = DEVELOPMENT_SCALE
     if area_gain:
-        details['area_gain'] = area_gain
+        details['area_queued' if queued else 'area_gain'] = area_gain
     if price:
         details['cost_factor'] = price['factor']
     game._emit_event(state, 'city_developed', city_ids=[city.id], factions=[owner],
@@ -604,7 +648,8 @@ def on_disaster(game, state, city_id, kind, severity):
     if not _rules(game)['enabled'] or 'city_development' not in state.extension:
         return dict(land_loss=0, industry_loss=0)
     row = state.extension['city_development']['cities'][city_id]
-    land = row['land']*severity//100
+    from .irrigation import residual
+    land = residual(state, city_id, kind, state.turn, row['land']*severity//100)
     industry = row['industry']*severity//100 if kind == 'flood' else 0
     row['land'] -= land
     row['industry'] -= industry
@@ -666,7 +711,8 @@ def _organize(game, state, city, row, field):
     cap = LIMITS[field]
     if field=='land' and 'cropland' in row:
         cap = farmland.limit(game,city.id)
-        row['cropland'] += farmland.reclamation(game,city.id,row,1)
+        if not farmland.clearance(game, state, city.id, row):
+            row['cropland'] += farmland.reclamation(game,city.id,row,1,state)
     row[field] = min(cap, before + (POPULATION_UNIT if field == 'population' else 1))
     return dict(city=city.id, development=field, before=before, after=row[field],
                 gain=row[field]-before, gold=0)
@@ -763,6 +809,11 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
         actors = [(_profile(game,state,ident),ident) for ident in city.roster.officer_ids
                   if _resident(game, state, city, ident, working=True, healthy=True, absent=absent)]
         if actors:
+            if modern and budgets and key in budgets and fiscal.enabled(state):
+                # Follow-up transfers and personnel changes can post new officers
+                # after the faction plan. Keep its margin, but never spend the
+                # live payroll, even on cattle bought before the development order.
+                floors[key] = max(floors[key], fiscal.floors(state, city)[0])
             # The most productive resident can differ for farms and trade.
             developers[key] = tuple((_gold_choices(p.intellect)[-1], ident, p) for p, ident in actors)
             minimum[key] = min(cost for cost, _, _ in developers[key])
@@ -799,7 +850,7 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
     def fields(key):
         row = rows[key]
         return (field for field in totals if (row[field] < LIMITS[field] if field!='land' or 'cropland' not in row
-                else row['land']<farmland.limit(game,key) or farmland.reclamation(game,key,row,1)>0)
+                else row['land']<farmland.limit(game,key) or farmland.reclamation(game,key,row,1,state)>0)
                 and (field != 'population' or key not in shortages and
                      (not modern or row[field] < population_caps[key])))
 
@@ -842,7 +893,9 @@ def auto_turn(game, state, owner, *, shortages=None, budgets=None, checked_unres
             field = 'governance'
         else:
             unpaid = min((rank(key, field) for key in rows for field in fields(key)
-                          if field != 'land' or not _restoring(state, rows[key])), default=None)
+                          if field != 'land' or (not _restoring(state, rows[key])
+                          and ('cropland' not in rows[key] or rows[key]['land'] < farmland.limit(game,key)
+                               or not farmland.clearance(game, state, key, rows[key])))), default=None)
             if unpaid is None:
                 break
             *_, key, field = unpaid
@@ -936,7 +989,7 @@ def validate(game, state):
         required = _CITY_FIELDS
         if state.extension.get('farmland'):
             required = required | {'cropland'}
-            if (not isinstance(row,dict) or not _int(row.get('cropland'),0,farmland.district(game,key).capacity)
+            if (not isinstance(row,dict) or not _int(row.get('cropland'),0,farmland.district(game,key,state,ceiling=True).capacity)
                     or not _int(row.get('land'),0,farmland.limit(game,key))):
                 raise ValueError('Invalid district cultivation')
         if (not isinstance(row, dict) or set(row) - _CITY_OPTIONAL_FIELDS != required

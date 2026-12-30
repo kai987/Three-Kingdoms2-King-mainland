@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三国舆图 · 河谷与郡界</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(16px,4vw,58px);max-width:1500px;background:#141b18;color:#f2e5cc;font:16px/1.65 "Songti SC","Noto Serif SC",serif}
+header{border-top:1px solid #977952;padding-block:1rem;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+h1{margin:0;letter-spacing:.08em;font-size:clamp(25px,3vw,38px);font-weight:600}
+small,h2{color:#dab582;letter-spacing:.06em}
+nav{display:flex;flex-wrap:wrap;border-bottom:1px solid #8b704e;gap:.15rem 1.25rem}
+button{font:inherit;color:#ebdcc1;padding:.6em .12em;background:none;border:none;cursor:pointer;border-bottom:3px solid transparent}
+button[aria-pressed=true]{border-color:#d7b17b;color:#ffe6ac}
+button:focus-visible,a:focus-visible{outline:2px solid #e8ba6d}
+h2{font-size:21px;margin:.95em 0 .25em}
+p{margin:0 0 .8em;max-width:68em}
+figure{margin:0;min-width:0}
+figcaption{padding:.2em 0 .6em;display:flex;justify-content:space-between;gap:1em;align-items:center}
+a{color:#debc88;text-underline-offset:.3em;white-space:nowrap;font-size:.93em}
+img{display:block;width:100%;height:auto;border:1px solid #856e50}
+#frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,425px),1fr));gap:24px;align-items:start}
+#frames.mobile{max-width:390px;margin:auto}
+#frames.binary{grid-template-columns:1fr}
+#frames.binary figure:not([hidden]){max-width:1440px}
+#switch{display:flex;gap:24px}
+#switch[hidden]{display:none}
+footer{color:#bfad90;border-top:1px solid #775d41;margin:1.5em 0;padding-top:1em;font-size:14px}
+</style>
+<header><h1>三国舆图</h1><small>开发版实机对照　·　区界柔化 75%</small></header>
+<nav aria-label="查看内容"></nav>
+<main><h2></h2><p id="notes"></p>
+<div id="switch" hidden><button type="button">修改后</button><button type="button">修改前</button></div>
+<div id="frames"></div></main>
+<footer>点击图片可查看原始尺寸。郡县面积按游戏陆地格网估算。珠江红线仅供现代河网对照。</footer>
+<script>
+const tabs=[
+ ['pearl','珠江下游','番禺与下游分汊','青色为游戏水面，金线是游戏主航线，红色虚线为现代干流样本。番禺西南的南向分汊在图中提前收束，东江下游也有缺段。本次保留河道及岸线。',['pearl.svg','五条现代水系与现有水面'],['after-pearl.jpg','同一带的油画地图']],
+ ['huai','淮南','寿春与合肥','184 年开局，淮南腹地改由寿春管辖。两城陆地总面积保持 30,089 平方公里。',['after-jiujiang.jpg','寿春　19,823 km²'],['after-hefei.jpg','合肥　10,266 km²']],
+ ['jiao','胶莱','北海与东莱','184 年开局，亮边显示选中城域。两郡在胶莱河谷接壤。后期剧本保留城阳郡，未在汉末新增南北运河。',['after-beihai.jpg','北海　18,304 km²'],['after-donglai.jpg','东莱　26,945 km²']],
+ ['local','油画近景','洛阳一带','使用相同剧本、镜头和窗口大小对照，切换下方按钮查看纹理和色彩。',['after-luoyang.jpg','新版近景'],['before-luoyang.jpg','原版近景']],
+ ['atlas','开局全图','黄巾之乱','对照选中剧本、地貌、君主信息和开局设置。两种界面均已移除武将寿命左侧的竖线。',['after-atlas.jpg','新版全图'],['before-atlas.jpg','原版全图']],
+ ['mobile','手机布局','手机竖屏','390 × 844，繁体中文。',['mobile.jpg','油画界面']],
+ ['trade','物产交易','军议 · 贸易运输 · 货市比价','234 年蜀汉，完整经营试行。成都采购一批粮共收到 84 条报价。广汉调入 100 粮需 2 金，陆路用时 7 天。此次只查询，未下单。',['cargo.jpg','成都查价']]
+];
+const nav=document.querySelector('nav'),box=document.querySelector('#frames'),choices=document.querySelector('#switch');
+function show(n){
+ const [id,name,title,note,...pictures]=tabs[n];
+ const toggle=['local','atlas'].includes(id);
+ document.querySelector('h2').textContent=title;
+ document.querySelector('#notes').textContent=note;
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ box.className=toggle?'binary':id;
+ box.innerHTML=pictures.map(([src,caption])=>'<figure><figcaption>'+caption+'<a target="_blank" rel="noopener" href="'+src+'">查看原图 ↗</a></figcaption><a href="'+src+'" target="_blank" rel="noopener"><img alt="'+caption+'" src="'+src+'"></a></figure>').join('');
+ choices.hidden=!toggle;
+ if(toggle)swap(0);
+}
+function swap(n){
+ Array.from(box.children).forEach((f,i)=>f.hidden=i!==n);
+ Array.from(choices.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+}
+Array.from(choices.children).forEach((b,i)=>b.onclick=()=>swap(i));
+tabs.forEach(([id,label],i)=>{
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>{location.hash=id};nav.append(b)
+});
+function readTab(){show(Math.max(0,tabs.findIndex(t=>t[0]===location.hash.slice(1))))}
+window.addEventListener('hashchange',readTab);readTab();
+</script>
+</html>

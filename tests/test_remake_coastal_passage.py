@@ -103,7 +103,12 @@ class SeasonalWeather(TestCase):
         s = start(seed=1164)
         markers=s.view()['catalog']['map_earthquakes']
         self.assertTrue(any('kyushu' in q['event'] for q in markers))
-        self.assertEqual(seismic_recovery.sites(s.game.state)['fumi']['waiting'],7)
+        # Fumi now starts at 4,600 residents, not the earlier generic 5,400.
+        # Intensity VI, preparedness 40: floor(4600 * 20 * 74 / 1,000,000).
+        district = seismic_recovery._population(s.game.state, 'fumi')
+        self.assertEqual(district['baseline']['population'], 4600)
+        site = seismic_recovery.sites(s.game.state)['fumi']
+        self.assertEqual((site['waiting'], site['displaced'], district['population']), (6, 6, 4594))
         reload_game(self,s)
         s.command('observe_turn',{},s.revision)
         reload_game(self,s)

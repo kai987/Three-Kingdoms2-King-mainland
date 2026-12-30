@@ -62,7 +62,7 @@ DETAILS = {
     'disaster_chronicle': historical_disasters.DETAILS,
     'quake_damage': seismic_damage.DETAILS,
     'earthquake': {'event', 'belt', 'origin', 'magnitude', 'roads', 'towns', 'losses', 'recovery', 'aftershock'},
-    'campaign_start': {'difficulty', 'scenario_title'}, 'officer_appeared': set(),
+    'campaign_start': {'difficulty', 'scenario_title'}, 'officer_appeared': {'uncommissioned'},
     'recruit_success': {'actor'}, 'recruit_failure': {'actor'},
     'defection': {'from_faction', 'to_faction', 'actor'},
     'officer_death': {'released_troops'}, 'succession': {'previous'},
@@ -70,6 +70,9 @@ DETAILS = {
     'city_upgraded': {'from_tier','to_tier','income'},
     'city_renamed': {'from_name', 'to_name'},
     'city_captured': {'previous_owner'},
+    'officer_unrest': {'outcome', 'loyalty', 'troops'},
+    'work_completed': {'project', 'gain'},
+    'court_decision': {'op', 'bond'},
     'city_harvest': {'bonuses'},
     'faction_founded': {'founding_id','reason','reserves'},
     'faction_founding_skipped': {'founding_id','reason','reserves'},
@@ -107,7 +110,7 @@ DETAILS = {
     **FACILITY_DETAILS,
     **CITY_DEVELOPMENT_DETAILS,
     'prevention_improved': FACILITY_DETAILS['prevention_improved'] | {'cost_factor'},
-    'city_developed': CITY_DEVELOPMENT_DETAILS['city_developed'] | {'cost_factor','area_gain'},
+    'city_developed': CITY_DEVELOPMENT_DETAILS['city_developed'] | {'cost_factor','area_gain','area_queued'},
     'battle_supply_exhausted': BATTLE_SUPPLY_DETAILS,
     'equipment_acquired':EQUIPMENT_DETAILS,
     'domestic_report': {'gold','grain','reserves','morale','cities','reason'},
@@ -257,10 +260,11 @@ def _validate_city_development_event(row, state=None):
     d, kind = row['details'], row['kind']
     fields = CITY_DEVELOPMENT_DETAILS[kind]
     scaled = kind == 'city_developed' and 'gain_scale' in d
-    if scaled and 'area_gain' in d:
-        fields = fields | {'area_gain'}
+    area = 'area_queued' if 'area_queued' in d else 'area_gain'
+    if scaled and area in d:
+        fields = fields | {area}
         if (not state or not state.extension.get('farmland') or d.get('development') != 'land'
-                or type(d['area_gain']) is not int or not 0 < d['area_gain'] <= 1000000):
+                or type(d[area]) is not int or not 0 < d[area] <= 1000000):
             raise ValueError('Invalid field expansion')
     if scaled and 'cost_factor' in d:
         fields = fields | {'cost_factor'}
@@ -287,7 +291,7 @@ def _validate_city_development_event(row, state=None):
                                         and (d['gain'] % unit == 0 or d['after'] in (1_999_999, cap))))
                 and (not scaled or (not population and number('gain_scale',10,10) and d['gain'] <= 5))
                 and d['governance_after']==min(100,d['governance_before']+1+(d['gain']//unit >= (4 if scaled else 31)))
-                and (d['gain']>0 or 'area_gain' in d or d['governance_after']>d['governance_before']))
+                and (d['gain']>0 or area in d or d['governance_after']>d['governance_before']))
     else:
         loss_fields={'population':{'population_loss'},'resources':{'gold_loss','grain_loss'},
             'development':{'land_loss','industry_loss'}}
@@ -565,12 +569,14 @@ def transition(campaign, before, after, kind, payload):
                 continue  # Accession is reported once, by the succession event below.
             if is_generated_ref(ident):
                 continue  # Hiring already emitted the independent staff snapshot.
-            city = after.extension['free_locations'].get(str(ident))
+            pending = after.extension.get('women_debut', {}).get(str(ident))
+            city = pending['city'] if pending else after.extension['free_locations'].get(str(ident))
             faction = officer.faction_id
             if faction:
                 city = next((home.id for home in after.cities.values() if ident in home.roster.officer_ids), None)
             emit(campaign, after, 'officer_appeared', person_ids=[officer.person_id],
-                 city_ids=[city] if city else [], factions=[faction] if faction else [], audience='world')
+                 city_ids=[city] if city else [], factions=[faction] if faction else [], audience='world',
+                 details={'uncommissioned': True} if pending else {})
         elif previous.alive and not officer.alive:
             if runan_campaign.SCRIPTED_EXITS.get(officer.person_id) in after.extension.get(historical_campaigns.RECEIPTS, {}):
                 continue  # The historical scene records the actual departure.
@@ -579,6 +585,12 @@ def transition(campaign, before, after, kind, payload):
                  city_ids=homes, factions=[previous.faction_id] if previous.faction_id else [],
                  details=dict(released_troops=previous.troops), audience='world')
         elif previous.faction_id != officer.faction_id and officer.faction_id in campaign.catalog.factions:
+            # A revolt already records its own origin, destination and troops.
+            if 'civic_affairs' in after.extension and after.player in (previous.faction_id,officer.faction_id):
+                if any(r['turn']==after.turn and r['kind']=='officer_unrest'
+                       and r['details']['outcome']=='defected' and officer.person_id in r['person_ids']
+                       for r in after.extension['events']['items']):
+                    continue
             # Only personnel changes involving this player interrupt play.
             if after.player not in (previous.faction_id, officer.faction_id):
                 continue
@@ -705,8 +717,12 @@ def validate(campaign, state):
                 limit = len(campaign.catalog.map_cities) if harvest else 100
                 return len(value) <= limit and all(value_ok(v, depth+1) for v in value)
             if isinstance(value, dict):
-                # Only aftershock loss rows carry two additional integer fields.
-                limit = 12 if depth == 2 and row['kind'] == 'earthquake' and 'aftershock' in row['details'] else 10
+                limit = 10
+                if depth == 2 and row['kind'] == 'earthquake':
+                    # Aftershock damage and v2 warehouse credits each add two
+                    # integers. quake_losses checks the exact schema and amount.
+                    limit += 2 * ('aftershock' in row['details'])
+                    limit += 2 * (state.extension.get('public_granary', {}).get('version') == 2)
                 # Land development may include both the field gain and price factor.
                 # The receipt validator below checks their exact schema and range.
                 if depth == 0 and row['kind'] == 'city_developed':
@@ -732,6 +748,34 @@ def validate(campaign, state):
             event_details = {key: value for key, value in event_details.items() if key != 'grain_receipt'}
         if not value_ok(event_details):
             raise ValueError('Campaign event JSON value')
+        if row['kind'] == 'work_completed':
+            from . import public_works
+            project = event_details.get('project')
+            job = public_works.records(state).get(project) if isinstance(project, str) else None
+            if (not job or project not in public_works.PLANS or job.get('finish') != row['turn']
+                    or row['audience'] != 'world' or len(row['factions']) != 1 or row['person_ids']
+                    or row['city_ids'] != [public_works.PLANS[project].city]
+                    or type(event_details.get('gain')) is not int or event_details['gain'] != job.get('gain')):
+                raise ValueError('Public work completion')
+        if row['kind'] in ('court_decision', 'officer_unrest'):
+            if ('civic_affairs' not in state.extension or row['audience'] != 'world'
+                    or set(event_details) != DETAILS[row['kind']]):
+                raise ValueError('Civic event identity')
+            if row['kind'] == 'court_decision':
+                from .households import CHANGE_COSTS
+                if (type(event_details['op']) is not str or event_details['op'] not in CHANGE_COSTS or type(event_details['bond']) is not int
+                        or not 0 <= event_details['bond'] <= 100 or len(row['person_ids']) > 2
+                        or len(row['city_ids']) != 1 or len(row['factions']) not in (1, 2)):
+                    raise ValueError('Court decision event')
+            else:
+                outcome = event_details['outcome']
+                size = 2 if outcome == 'defected' else 1
+                if (outcome not in ('warning', 'averted', 'defected', 'suppressed')
+                        or type(event_details['loyalty']) is not int or not 0 <= event_details['loyalty'] <= 100
+                        or type(event_details['troops']) is not int or event_details['troops'] < 0
+                        or row['day'] != 1 or len(row['person_ids']) != 1
+                        or len(row['city_ids']) != size or len(row['factions']) != size):
+                    raise ValueError('Officer unrest event')
         if row['kind'] == regional_hazards.EVENT:
             regional_hazards.validate_event(state, row)
         if row['kind'] == historical_disasters.EVENT and historical_disasters.ledger(state) is None:

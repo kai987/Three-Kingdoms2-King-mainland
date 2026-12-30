@@ -1,0 +1,142 @@
+{
+  "intervals": [
+    910,
+    0
+  ],
+  "wei": [
+    [
+      898,
+      462.375
+    ],
+    [
+      912,
+      463.9375
+    ],
+    [
+      920,
+      466.125
+    ],
+    [
+      930,
+      466.25
+    ],
+    [
+      945,
+      468.5625
+    ]
+  ],
+  "panels": {
+    "spring-detail": {
+      "sha256": {
+        "game/assets/map-426/spring/eqc-5-3.webp": "65708fa5c90e572953ffeb8e18fa62de55bbdfcc3cb343a8d9608f5eaaba8f03",
+        "game/assets/map-426/spring/eqc-6-3.webp": "023859b09619bd99bc3d96c27e7d657902e2e171acfc5ba78386b95193d224a6"
+      },
+      "dry": 910,
+      "blue_green": 0,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "spring-world": {
+      "sha256": {
+        "game/assets/map-426/spring/world.webp": "b502ab41dd8da2135e75afdcc54c822cd75972aedfd9de6c1c03a034ee2094af"
+      },
+      "dry": 910,
+      "blue_green": 0,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "spring-expanded": {
+      "sha256": {
+        "game/assets/map-426/spring/expanded.webp": "fd14af67405f183676ceba5c83dbe856a0e8d376f43653ed4425a80daee7b631"
+      },
+      "dry": 910,
+      "blue_green": 0,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "summer-detail": {
+      "sha256": {
+        "game/assets/map-426/summer/eqc-5-3.webp": "d98a98b2267e955a765cf0cd317d3cb0d8733d6bb26ab018233769d9b4852876",
+        "game/assets/map-426/summer/eqc-6-3.webp": "490c0f9e5480b489818243038f218f4c25209bd90aa74bb728181a7f38fe5012"
+      },
+      "dry": 910,
+      "blue_green": 122,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "summer-world": {
+      "sha256": {
+        "game/assets/map-426/summer/world.webp": "8ccd99bd5404858836e567ba437948d963475550004a14667023436f99fc5843"
+      },
+      "dry": 910,
+      "blue_green": 14,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "summer-expanded": {
+      "sha256": {
+        "game/assets/map-426/summer/expanded.webp": "ee44528b936596493cdc03e46b635d995049046f1c4cde4375c080d941a79d2c"
+      },
+      "dry": 910,
+      "blue_green": 13,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "autumn-detail": {
+      "sha256": {
+        "game/assets/map-426/eqc-5-3.webp": "7d035f4217b44d5ea150d0de770639c5eec3e4140bf733274e5bbb4e03939b1b",
+        "game/assets/map-426/eqc-6-3.webp": "32376aa5e70fd35854020ab58b287157df3d6987a16b380df9ec459414663fdd"
+      },
+      "dry": 910,
+      "blue_green": 0,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "autumn-world": {
+      "sha256": {
+        "game/assets/map-426/world.webp": "f0949dc57831a313a50d15cb202c80a5363a91bc05ac333c35fe14c536cc225e"
+      },
+      "dry": 910,
+      "blue_green": 0,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "autumn-expanded": {
+      "sha256": {
+        "game/assets/map-426/expanded.webp": "66f4b90716c7a0e479e826c15ae48af1746af2c7afada64bf4660b21e4443e03"
+      },
+      "dry": 910,
+      "blue_green": 0,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "winter-detail": {
+      "sha256": {
+        "game/assets/map-426/winter/eqc-5-3.webp": "d770967cd33e903c54778bc314e946843a9f34cb11993b3c0e195cfece114572",
+        "game/assets/map-426/winter/eqc-6-3.webp": "4ede57fb38cef0efbab6c787f83fbefcd1af2fb2ca15826174bb0a5c1ad8725a"
+      },
+      "dry": 910,
+      "blue_green": 0,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "winter-world": {
+      "sha256": {
+        "game/assets/map-426/winter/world.webp": "4e6ddebd7e67430dfa306ae88ba38dd7a394679c7be4f4462bcc0b942b67dc7f"
+      },
+      "dry": 910,
+      "blue_green": 0,
+      "contacts": 0,
+      "wei_connected": true
+    },
+    "winter-expanded": {
+      "sha256": {
+        "game/assets/map-426/winter/expanded.webp": "ed8508595fd39573f11c8f77eace2bc534d657af67f1a56b340f7e0d514edd74"
+      },
+      "dry": 910,
+      "blue_green": 0,
+      "contacts": 0,
+      "wei_connected": true
+    }
+  }
+}

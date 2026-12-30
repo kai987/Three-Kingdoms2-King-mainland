@@ -5,6 +5,7 @@ use geographic endpoint calibration, never a global screen-pixel scale.
 An on-road force retains its home roster slot,
 but is excluded from defense, recruitment, allocation and subsequent orders.
 """
+from . import grain_rotation
 from contextlib import contextmanager
 from contextvars import ContextVar
 from heapq import heappop, heappush
@@ -98,7 +99,9 @@ class TravelCampaign:
         return ids
 
     def _travel_modes(self):
-        return ('fastest','land','river','sea','special','explore','minimum_grain')
+        from .historic_roads import CHOICES
+        extra = tuple(CHOICES) if self.catalog.data.get('historic_roads') else ()
+        return extra + ('fastest','land','river','sea','special','explore','minimum_grain')
 
     def _known_routes(self, state, *, include_interrupted=False):
         routes = self.catalog.data['travel_routes']
@@ -158,7 +161,7 @@ class TravelCampaign:
             return minimum_grain(self,state,source,target,owner,officers,adjacent=adjacent,
                                  cargo=cargo,reserves=reserves,profile=profile)
         from .march_core import enabled, invoke, state_input
-        if enabled() and profile is None and not winter_weather.movement(state):
+        if enabled() and profile is None and not winter_weather.movement(state) and not self.catalog.data.get('historic_roads'):
             if mode not in self._travel_modes():
                 raise GameError('请选择有效的行军路线。')
             permitted = historical_campaigns.transit_owners(state, owner)
@@ -186,8 +189,11 @@ class TravelCampaign:
                 conditions = (pool['tick'], pool['stage'],
                               tuple((k, r['depth'], r['severity']) for k, r in pool['regions'].items()),
                               tuple((k, r['state']) for k, r in pool['ice'].items()))
-            key = ('physical_graph', id(routes), state.month, conditions)
-            directions, adjoining = phase[1].setdefault(key, ({}, {}))
+            # Permissions select the adjacency list only. All filtered lists in
+            # this immutable catalog use the same physical directed legs.
+            calendar = (state.month, conditions)
+            adjoining = phase[1].setdefault(('physical_graph', id(routes), calendar), {})
+            directions = phase[1].setdefault(('physical_costs', calendar), {})
         else:
             directions, adjoining = scoped if scoped is not None else ({}, {})
 
@@ -209,6 +215,12 @@ class TravelCampaign:
         # Share only directed base quotes. Weather-adjusted time, eligibility,
         # adjacency and path search still belong to the selected graph.
         shared = batch.setdefault('base_legs', {}) if batch is not None else None
+        # The terrain search asks for only a few directions on some graphs.
+        # Resolve direction and base cost together, without pricing every road.
+        # Use scalar helpers on ordinary, unprofiled supply legs. Special
+        # routes, including directional passes, check access and cost in one
+        # operation even when the caller does not provide a terrain profile.
+        native_leg = shared is not None and ai_core.enabled()
 
         def prepared(raw, origin, destination):
             edge = raw['id'], origin, destination, profile
@@ -222,8 +234,12 @@ class TravelCampaign:
                     if cached is not None and cached[0] is raw:
                         leg = cached[1]
                     else:
-                        leg = (evaluate_leg(data, raw, origin, destination, state.month)
-                               if route_allowed(data, raw, origin, destination) else None)
+                        if native_leg and (profile is not None or raw.get('special') or raw.get('one_way')):
+                            leg, = ai_core.invoke('restore_route_legs', data=batch['catalog'], routes=[raw],
+                                                  checks=[(0, origin, destination, state.month)])
+                        else:
+                            leg = (evaluate_leg(data, raw, origin, destination, state.month)
+                                   if route_allowed(data, raw, origin, destination) else None)
                         if shared is not None:
                             shared[key] = raw, leg
                 if profile is not None:
@@ -262,6 +278,15 @@ class TravelCampaign:
         denied = (frozenset() if direct or direct_water
                   else route_network.denied(self, state, owner, attacks=adjacent))
         graph = self._python_route_graph(state, denied=denied, profile=profile)
+        from .historic_roads import CHOICES
+        if mode in CHOICES:
+            routes, _, prepared = graph
+            raw = next((r for r in routes if r['id']==CHOICES[mode] and
+                        {r['from'],r['to']}=={source,target}), None)
+            if raw is None:
+                return None
+            leg,_ = prepared(raw,source,target)
+            return self._quote([source,target],[leg]) if leg else None
         if direct or mode in ('river','sea','special','explore'):
             routes, adjoining, prepared = graph
             # A phase's dated adjacency is already shared with fastest-path
@@ -430,7 +455,9 @@ class TravelCampaign:
         def outgoing(here):
             for raw in neighbors.get(here, ()):
                 nxt = raw['to'] if here == raw['from'] else raw['from']
-                if accessible(nxt):
+                # An origin-specific search cannot improve a settled vertex.
+                # Shared adjacency, however, must retain it for other origins.
+                if (edges is not None or nxt not in seen) and accessible(nxt):
                     leg, duration = prepared(raw, here, nxt)
                     if leg is not None:
                         yield nxt, leg, duration
@@ -616,6 +643,7 @@ class TravelCampaign:
             if any(stop['reserved'] != stop['required'] for stop in stops):
                 raise GameError('沿途城池的預留糧不足。')
         command_books.spend(state, source, order)
+        grain_rotation.load(state, 'march:'+str(state.extension['travel']['counter']+1), source, grain, 'expedition')
         source.grain -= grain
         state.extension['officer_actions'].update({str(i): state.turn for i in ids})
         travel = state.extension['travel']
@@ -714,6 +742,8 @@ class TravelCampaign:
                 row['status']='waiting';row['reason']='resource_full';row['supply']['waiting']=True
                 return 'resource_full'
             if source.id!=target.id:transfer_officers(source.roster,target.roster,ids)
+            grain_rotation.unload(state, grain_rotation.unit_id(row), target, row['supply']['remaining'],
+                                  remaining=row['supply']['remaining'], close=True)
             target.grain+=row['supply']['remaining']
             state.extension['travel']['marches'].remove(row)
             state.extension['officer_actions'].update({str(i):state.turn for i in ids})
@@ -754,6 +784,7 @@ class TravelCampaign:
         if quote is None:
             raise GameError('汝南撤離路線已中斷。')
         self._field_return(state, origin, home, 'shu', members, quote, grain, credit, battle_id=battle['id'])
+        grain_rotation.field_return(state, 'defenders', grain)
 
     def _field_return(self, state, origin, home, owner, members, quote, grain, credit, *, battle_id=None, recall=False):
         from .march_supply import create
@@ -823,6 +854,7 @@ class TravelCampaign:
             carried=left if index==len(plans)-1 else grain*ration_units(state,ids)//total
             self._field_return(state, origin, home, owner, ids, quote, carried,
                                credit if index==len(plans)-1 else 0, battle_id=battle['id'], recall=recalled)
+            grain_rotation.field_return(state, side, carried)
             left-=carried
         return dict(side=side,city=None,grain=grain,stored=0,lost=0,credit_units=credit,in_transit=grain)
 
@@ -837,6 +869,8 @@ class TravelCampaign:
                 refund = row['supply']['remaining'] if source.owner == row['owner'] else 0
                 if source.owner == row['owner']:
                     refund = min(refund, public_granary.room(self, state, source))
+                    grain_rotation.unload(state, grain_rotation.unit_id(row), source, refund,
+                                          remaining=row['supply']['remaining'], close=True)
                     source.grain += refund
                 travel['marches'].remove(row)
                 route_observation.march(state,row,'origin_lost' if source.owner!=row['owner'] else 'crew_left',
@@ -973,8 +1007,10 @@ class TravelCampaign:
             ids.append(recruit)
             if coalition is not None:
                 coalition['sources'][str(recruit)] = muster
+        grain_rotation.enlist(state, columns, supply['remaining'])
         self._start_expanded_battle(state, state.cities[primary['source']], target, ids, paid=True,
             march_supply=supply, arrival_city=primary['quote']['path'][-2], manual_deployment=True,
+            arrival_road=primary['quote']['routes'][-1]['id'],
             coalition=coalition, empty_capture_actor=empty_capture_actor)
         displaced = {str(i): col['mission']['source'] for col in columns
                      if col['source'] != col['mission']['source'] and runan_campaign.displaced(state, col['owner'], col['mission']['source'])
@@ -1002,6 +1038,8 @@ class TravelCampaign:
         from .domestic import on_arrival
         on_arrival(self, state, ids, target.id)
         target.owner = row['owner']
+        grain_rotation.unload(state, grain_rotation.unit_id(row), target, provision,
+                              remaining=row['supply']['remaining'], close=True)
         target.grain += provision
         target.action_used = True
         self._discover_march_route(state, row)
@@ -1063,6 +1101,8 @@ class TravelCampaign:
                     from .domestic import on_arrival
                     on_arrival(self,state,ids,target.id)
                 if source.id!=target.id:transfer_officers(source.roster, target.roster, ids)
+                grain_rotation.unload(state, grain_rotation.unit_id(row), target, row['supply']['remaining'],
+                                      remaining=row['supply']['remaining'], close=True)
                 target.grain += row['supply']['remaining']
                 self._discover_march_route(state,row)
                 travel['marches'].remove(row)
@@ -1142,7 +1182,7 @@ class TravelCampaign:
         if state is not None and state.player != observer.SEAT:
             permitted = historical_campaigns.transit_owners(state, state.player)
             denied = route_network.denied(self, state, state.player, attacks=True, permitted=permitted)
-        rust_enabled = enabled() and not winter_weather.movement(state) and not (state and state.extension.get(terrain_march.FIELD))
+        rust_enabled = enabled() and not self.catalog.data.get('historic_roads') and not winter_weather.movement(state) and not (state and state.extension.get(terrain_march.FIELD))
         if rust_enabled:
             # Reuse metadata construction without a second route search.
             result = self._python_travel_view(None)
@@ -1220,6 +1260,12 @@ class TravelCampaign:
                     if options:
                         leg=min(options,key=lambda r:(score(r),r['distance_km']))
                         quotes[f'{source}:{target}:{mode}']=self._quote([source,target],[leg])
+            if self.catalog.data.get('historic_roads'):
+                from .historic_roads import CHOICES
+                for leg in adjacency[source]:
+                    for mode,key in CHOICES.items():
+                        if leg['id']==key:
+                            quotes[f'{source}:{leg["to"]}:{mode}']=self._quote([source,leg['to']],[leg])
             for mode in ('river','sea','special'):
                 targets=({leg['to'] for leg in adjacency[source] if leg['mode']==mode} if mode in ('river','sea')
                          else {leg['to'] for leg in adjacency[source] if leg.get('hazard') and
@@ -1464,6 +1510,9 @@ class TravelCampaign:
                 if (leg['id'] in exploration and row['mode']!='explore' and leg['id'] not in discovered
                         and not (returning_trip and leg['id'] in sailed)):
                     raise ValueError('undiscovered route used as known')
+            from .historic_roads import CHOICES
+            if row['mode'] in CHOICES and [l['id'] for l in legs]!=[CHOICES[row['mode']]]:
+                raise ValueError('named pass does not match march')
             if row['mode'] in ('river','sea','special','explore') or row['kind']=='attack':
                 if len(legs)!=1:
                     raise ValueError('direct route mode needs one leg')

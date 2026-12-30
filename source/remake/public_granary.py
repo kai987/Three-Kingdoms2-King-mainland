@@ -1,8 +1,9 @@
 """Physical city grain storage. The strategic granary is a claim on this stock.
 
-Version 1 is an optional new-campaign rule. Capacity, headquarters and room are
+Version 2 adds disaster resilience to the optional new-campaign rule. Capacity, headquarters and room are
 derived from the live campaign, never accepted as inputs to a building order.
 """
+from . import grain_rotation
 from . import city_economy, seismic_recovery
 from .errors import GameError
 
@@ -71,15 +72,25 @@ def _capacity(grade, hq, level):
     return BASE[grade-1]*(100 + HQ*int(hq) + BONUS*level)//100
 
 
+def _nominal(state, key, grade, hq, level):
+    size = _capacity(grade, hq, level)
+    if key in ('wei', 'hanzhong') and state.extension.get('strategy_council', {}).get('public_works'):
+        from . import public_works
+        size += size * public_works.benefit(state, key, 'store') // 100
+    return size
+
+
 def capacity(game, state, city, seats=None, *, town=None):
     if not enabled(state):
         return LIMIT
     grade, hq = _base(game, state, city, seats, town)
-    return _usable(state, city.id, _capacity(grade, hq, state.extension[POOL]['levels'].get(city.id, 0)))
+    return _usable(state, city.id, _nominal(state, city.id, grade, hq, state.extension[POOL]['levels'].get(city.id, 0)))
 
 
 def _usable(state, key, nominal):
-    return nominal * (100 - seismic_recovery.penalty(state, key)) // 100
+    pool = state.extension[POOL]
+    durability = pool.get('safety', {}).get(key, {}).get('durability', 100)
+    return nominal * (100 - seismic_recovery.penalty(state, key)) * durability // 10000
 
 
 def room(game, state, city, seats=None):
@@ -97,6 +108,7 @@ def credit_crop(game, state, city, amount, seats):
     if accepted < amount and enabled(state):
         missed = state.extension[POOL]['uncollected']
         missed[city.id] = missed.get(city.id, 0) + amount-accepted
+    grain_rotation.crop(state, city, accepted)
     city.grain += accepted
     return accepted
 
@@ -105,13 +117,13 @@ def quote(game, state, city, seats=None):
     grade, hq = _base(game, state, city, seats, None)
     pool = state.extension[POOL]
     level = pool['levels'].get(city.id, 0)
-    nominal = _capacity(grade, hq, level)
+    nominal = _nominal(state, city.id, grade, hq, level)
     limit = _usable(state, city.id, nominal)
     full = level == len(COST)
     result = dict(grade=grade, base=BASE[grade-1], headquarters=hq, bonus=HQ if hq else 0,
                 level=level, max_level=len(COST), capacity=limit, free=max(0, limit-city.grain),
                 over=max(0, city.grain-limit), uncollected=pool['uncollected'].get(city.id, 0),
-                next_capacity=None if full else _usable(state, city.id, _capacity(grade, hq, level+1)),
+                next_capacity=None if full else _usable(state, city.id, _nominal(state, city.id, grade, hq, level+1)),
                 gold=None if full else COST[level])
     if limit < nominal:
         result['undamaged_capacity'] = nominal
@@ -119,11 +131,13 @@ def quote(game, state, city, seats=None):
 
 
 def configure(game, state, version):
-    if type(version) is not int or version not in (0, 1):
+    if type(version) is not int or version not in (0, 1, 2):
         raise GameError('官倉容量規則版本無效。')
     if not version:
         return
-    state.extension[POOL] = dict(version=1, levels={}, uncollected={}, carry={})
+    state.extension[POOL] = dict(version=version, levels={}, uncollected={}, carry={})
+    if version == 2:
+        state.extension[POOL].update(safety={}, ai_turn=0)
     seats = headquarters(game, state)
     for key, city in state.cities.items():
         grade, hq = _base(game, state, city, seats, None)
@@ -145,6 +159,7 @@ def reconcile(game, state):
     if not enabled(state):
         return
     seats = headquarters(game, state)
+    grain_rotation.reconcile(state)
     state.extension[POOL]['carry'] = {key: city.grain for key, city in state.cities.items()
                                       if city.grain > capacity(game, state, city, seats)}
 
@@ -153,9 +168,19 @@ def validate(game, state):
     if not enabled(state):
         return
     pool = state.extension[POOL]
-    if (type(pool) is not dict or set(pool) != {'version', 'levels', 'uncollected', 'carry'}
-            or type(pool['version']) is not int or pool['version'] != 1):
+    if type(pool) is not dict or type(pool.get('version')) is not int or pool['version'] not in (1, 2):
         raise ValueError('Public granary version')
+    fields = {'version', 'levels', 'uncollected', 'carry'}
+    if pool['version'] == 2:
+        if 'rotation' in pool:
+            fields.add('rotation')
+            grain_rotation.validate(state, game)
+        fields.update(('safety', 'ai_turn'))
+    if set(pool) != fields:
+        raise ValueError('Public granary fields')
+    if pool['version'] == 2:
+        from . import granary_safety
+        granary_safety.validate(state, pool)
     for field, maximum in (('levels', len(COST)), ('uncollected', 2**53-1), ('carry', LIMIT)):
         values = pool[field]
         if type(values) is not dict or any(key not in state.cities or type(value) is not int
@@ -164,7 +189,7 @@ def validate(game, state):
     seats = headquarters(game, state)
     for key, city in state.cities.items():
         limit = capacity(game, state, city, seats)
-        ceiling = _capacity(9, True, pool['levels'].get(key, 0))
+        ceiling = _nominal(state, key, 9, True, pool['levels'].get(key, 0))
         if city.grain > ceiling and state.extension.get('fiscal_balance') == 4:
             # Even the largest HQ can get a return after filling its warehouse.
             # Only paused, unfinished works can account for that temporary excess.

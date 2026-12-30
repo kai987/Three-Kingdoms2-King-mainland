@@ -40,6 +40,7 @@ def _staff(roster, rate, wound):
 
 def estimate(degree, wave, causes, before, offset, roster, *, revised=False, gradual=False, step=UNIT):
     """All coefficients are scenario tuning, not historical casualty estimates."""
+    from . import granary_safety
     grade = max(0, degree-6)
     hazard = max(wave, 3 if 'outburst' in causes else 0,
                  2 if causes & {'spread', 'backwater', 'debris'} else 0)
@@ -75,6 +76,10 @@ def estimate(degree, wave, causes, before, offset, roster, *, revised=False, gra
                 gold=0 if monthly == 'flood' else percent('gold', physical+fire),
                 grain=0 if monthly else max(0, grain-offset['grain']),
                 reserves=0 if monthly == 'drought' else percent('reserves', risk+extra))
+    if 'credit' in offset:
+        loss['grain'] = max((granary_safety.debit(before['grain'], amount, offset['credit'],
+                             offset['flood_guard' if kind == 'flood' else 'guard'])
+                             for kind, amount in granary_safety.cascade(wave, causes)), default=0)
     rate = ((0, 50, 150, 350)[risk]+50*extra)*residual//100
     wound = ((2*force+3*illness+3*extra)*residual+99)//100
     units = list(_staff(roster, rate, wound))
@@ -84,6 +89,7 @@ def estimate(degree, wave, causes, before, offset, roster, *, revised=False, gra
 
 
 def _settle(game, state, key, hit, site, timers, relief, monthly, absent):
+    from . import granary_safety
     from . import events, facilities, public_granary
     city = state.cities[key]
     facility = state.extension['facilities']['cities'][key]
@@ -93,13 +99,24 @@ def _settle(game, state, key, hit, site, timers, relief, monthly, absent):
                   **{k: district[k] for k in city_development.LIMITS})
     offset = dict(monthly=monthly, grain=hit.grain, people=hit.people, damage=hit.damage,
                   level=state.extension.get(public_granary.POOL, {}).get('levels', {}).get(key, 0))
+    if granary_safety.enabled(state):
+        residual = 100-before['preparedness']*2//3
+        offset.update(granary_safety.protection(state, key, 'tsunami', residual, offset['level']))
+        offset['flood_guard'] = granary_safety.protection(state, key, 'flood', residual, offset['level'])['guard']
     residents = [state.officers[i] for i in city.roster.officer_ids
                  if facilities._resident(game, state, city, i, absent=absent)]
     roster = [[o.troops, o.health] for o in residents]
     loss, staff, units = estimate(hit.degree, hit.wave, hit.causes, before, offset, roster,
                                   revised=seismic_belts.refugees(state), gradual=epidemics.enabled(state), step=seismic_belts.population_step(state))
     city.gold -= loss['gold']
-    city.grain -= loss['grain']
+    if 'credit' in offset:
+        for kind, amount in granary_safety.cascade(hit.wave, hit.causes):
+            exposure = granary_safety.protection(state, key, kind, residual, offset['level'])
+            granary_safety.charge(state, city, kind, amount, exposure=exposure)
+        if before['grain']-city.grain != loss['grain']:
+            raise ValueError('Seismic granary settlement mismatch')
+    else:
+        city.grain -= loss['grain']
     city.reserves -= loss['reserves']
     for officer, (lost, wound) in zip(residents, units):
         officer.troops -= lost
@@ -192,6 +209,7 @@ def validate(catalog, state, pool):
 
 
 def validate_event(state, row):
+    from . import granary_safety
     from .road_disasters import date_at
     d = row['details']
     if (state.extension.get('road_disasters', {}).get('version') not in cascades.VERSIONS
@@ -211,9 +229,15 @@ def validate_event(state, row):
                    or not _int(pair[1], 255) for pair in d['roster'])):
         raise ValueError('Invalid earthquake damage receipt')
     offset, before, relief = d['offset'], d['before'], d['relief']
+    fields = {'monthly', 'level', 'grain', 'people', 'damage'}
+    if granary_safety.enabled(state):
+        fields.update(('credit', 'guard', 'flood_guard'))
+        if (type(offset) is not dict or not _int(offset.get('credit'), 10**8-before['grain'])
+                or not _int(offset.get('guard'), 15000) or not _int(offset.get('flood_guard'), 15000)):
+            raise ValueError('Invalid granary exposure')
     if (any(before[k] > cap for k, cap in MAXIMUM.items())
             or not city_development.valid_population(before['population'],state)
-            or type(offset) is not dict or set(offset) != {'monthly', 'level', 'grain', 'people', 'damage'}
+            or type(offset) is not dict or set(offset) != fields
             or offset['monthly'] not in ('', 'flood', 'drought') or not _int(offset['level'], 3)
             or not _int(offset['damage'], before['damage']) or not _int(offset['grain'], 10**8-before['grain'])
             or not _int(offset['people'], MAXIMUM['population']-before['population'])

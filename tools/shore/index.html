@@ -17,10 +17,12 @@ footer{font-size:14px;border-top:1px solid #c29f58}#key{color:#a3eeee}
 <label><input id="districts" type="checkbox" checked>城界</label>
 <label><input id="realm" type="checkbox" checked>勢力</label>
 <label><input id="route" type="checkbox" checked>航道與港口</label>
+<label><input id="historic" type="checkbox">古道試行增修線（限本期已通）</label>
 <label><input id="raw" type="checkbox">點選輪廓</label></header>
 <svg xmlns="http://www.w3.org/2000/svg" id="map"><image href="../../game/assets/map-426/expanded.webp" x="-312" y="-300" width="2184" height="2100" preserveAspectRatio="none"/><g id="overlay"></g></svg>
 <footer><span id="key"></span>金線為勢力外框，青線為航道。馬韓港址、島間航路和三韓分界均為推定。</footer>
-<script src="../../game/map-survey.js"></script><script src="../../game/map-gis-data.js"></script>
+<script src="../../game/map-road-survey.js"></script><script src="../../game/map-survey.js"></script><script src="../../game/map-gis-data.js"></script>
+<script src="../../game/map-canal-beds.js"></script>
 <script src="../../game/map-zhouhu.js"></script><script src="../../game/map-india.js"></script>
 <script src="../../game/map-silk-road.js"></script><script src="../../game/map-xiyu.js"></script>
 <script src="../../game/map-border-curves.js"></script><script src="../../game/map-coasts.js"></script>
@@ -31,21 +33,34 @@ footer{font-size:14px;border-top:1px solid #c29f58}#key{color:#a3eeee}
 const $=id=>document.getElementById(id);
 const boxes={'馬韓與州胡':[1394,383,104,125],'目支西南':[1396,437,54,43],'國內城':[1335,251,99,71],
  '廣陵與吳':[1212,515,89,46],'山陰北岸':[1244,568,75,49],'洛陽':[978,412,100,75],
- '遼東灣':[1290,252,100,73],'東萊':[1250,343,99,58],'全圖':[-312,-300,2184,2100]};
+ '遼東灣':[1290,252,100,73],'東萊':[1250,343,99,58],'利漕渠':[1092,392,38,25],'梓潼共渡':[838,535,29,19],'秦嶺與米倉':[856,448,130,116],'武關道':[952,452,132,74],
+ '巢湖與濡須口':[1165,522,64,60],'太行與燕山':[1020,291,175,200],
+ '旄牛與安上':[746,566,155,139],'閩越與嶺南':[1039,535,248,301],'敦煌西行':[392,172,226,207],'全圖':[-312,-300,2184,2100]};
 for(const place of Object.keys(boxes))$('place').add(new Option(place));
 for(const stamp of Object.keys(ShoreOwners))$('epoch').add(new Option(stamp.slice(0,3)+' 年 '+stamp.slice(3)+' 月',stamp));
 $('epoch').value='20810';
 const data=GameGISData;
+const shared=GameSurveyView.shareLandings(data.roads,HistoricSurvey.roads);
 const path=ps=>'M'+ps.map(p=>p.join(' ')).join('L');
 const colours=['#c78356','#9c8734','#896abb','#62a952','#689dd2','#b67694'];
 function draw(){
  const epoch=$('epoch').value,row=ShoreOwners[epoch],ids=Object.keys(row),owners=Object.values(row);
  const mesh=GameSurveyView.districts(GameMapSurvey,epoch,ids,$('raw').checked?null:GameBorderCurves);
- const active=new Set(),lanes=[];
+ const active=new Set(),lanes=[],beds=[];
+ const opened=id=>{
+  const [y,m]=data.works[id][1];
+  return y*100+m<=+epoch;
+ };
+ // Match this page's autumn master. Navigation switches leave the bed intact.
+ for(const [id,{rect:[x,y,w,h],hashes}] of Object.entries(GameCanalBeds)){
+  if(!opened(id))continue;
+  const href='../../game/assets/map-waterworks/'+id.slice('historical_canal_'.length)+'-autumn.webp?v='+hashes[2];
+  beds.push('<image data-canal="'+id+'" href="'+href+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/>');
+ }
  if($('route').checked){
   const seen=new Set();
   for(const [k,[kind,points,unlock]] of Object.entries(data.paths)){
-   if(unlock||kind==='explore')continue;
+   if(kind==='explore'||(unlock&&(!data.works[unlock]||!opened(unlock))))continue;
    for(const [mode,ps] of GameSurveyView.visibleReaches(seen,k,kind,points)){
     if(mode==='river')active.add(k);
     lanes.push('<path d="'+path(ps)+'" fill="none" stroke="#81efff" stroke-width="1.8" stroke-dasharray="'+(mode==='river'?'1.2 3.4':'7 7')+'"/>');
@@ -67,8 +82,37 @@ function draw(){
    contents.push('<path stroke="#ffdf97" stroke-width="2" fill="none" d="'+path(port.access[2][0][1])+'"/><circle r=".45" cx="'+x+'" cy="'+y+'" fill="#fff1c3"/>');
   }
  }
+ if($('historic').checked){
+  const {extra:roads}=shared,{ruxu}=HistoricSurvey;
+  const spans=new Set();
+  const drawLeg=(id,parts)=>parts.forEach(([wet,ps])=>{
+   if(wet){
+    const key=[ps[0],ps.at(-1)].sort().join(':');
+    if(spans.has(key))return;
+    spans.add(key);
+   }
+   const bridge=wet&&Math.hypot(ps[0][0]-ps.at(-1)[0],ps[0][1]-ps.at(-1)[1])<1.1;
+   const ink=wet?(bridge?'#af8662':'#f4ca8d'):'#ffe394';
+   contents.push('<path data-survey-road="'+id+'" stroke="'+ink+'" stroke-width="2" '+
+    (wet&&!bridge?'stroke-dasharray="2 4" ':'')+'fill="none" d="'+path(ps)+'"><title>'+id+'</title></path>');
+  });
+  for(const i of data.dates[epoch].roads){
+   const [a,b,parts]=shared.roads[i];
+   if(b==='zitong'&&(a==='yinping'||a==='fuxian')&&a in row&&b in row)drawLeg(a+':'+b,parts);
+  }
+  for(const [id,[a,b,parts]] of Object.entries(roads)){
+   if(!(a in row)||!(b in row)||id.endsWith(':maoniu')&&+epoch<24607)continue;
+   drawLeg(id,parts);
+  }
+  if($('route').checked&&row.hefei&&row.danyang){
+   drawLeg('hefei:danyang:ruxu:river',ruxu.access);
+   const [x,y]=ruxu.bank;
+   contents.push('<path d="'+path(ruxu.line)+'" data-ruxu="" fill="none" stroke="#81efff" stroke-width="1.8" stroke-dasharray="1.2 3.4"/>'+
+    '<circle r=".45" cx="'+x+'" cy="'+y+'" fill="#fff1c3"/>');
+  }
+ }
  $('map').setAttribute('viewBox',boxes[$('place').value].join(' '));
- $('overlay').innerHTML=contents.join('');
+ $('overlay').innerHTML=beds.join('')+contents.join('');
  $('key').textContent=ids.length+' 城 · '+mesh.edges.length+' 共邊';
 }
 document.querySelector('header').onchange=draw;

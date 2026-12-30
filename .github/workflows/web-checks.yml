@@ -667,6 +667,7 @@ jobs:
             /tests/
             /tools/browser-tests/
             /tools/ci/
+            /tools/officer-placement/audit_campaign_stats.py
             /source/
             /docs/verification/map-547/review.tsv
             /docs/verification/map-547-b/values.tsv
@@ -901,6 +902,7 @@ jobs:
             /tests/
             /tools/browser-tests/
             /tools/ci/
+            /tools/officer-placement/audit_campaign_stats.py
             /source/
             /docs/verification/map-547/review.tsv
             /docs/verification/map-547-b/values.tsv

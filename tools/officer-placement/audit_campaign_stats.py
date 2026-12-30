@@ -85,6 +85,47 @@ def expected_free_people(catalog):
     return free
 
 
+def apply_household_dates(catalog, starts, free):
+    """Account independently for household registration at 13 and service at 15."""
+    from remake.households import WOMEN
+    from remake.succession import parent_child_pairs
+    data = catalog.data
+    year = data['start_year']
+    rulers = {pid: r['city'] for pid, r in starts.items() if r.get('ruler')}
+    parents = {}
+    for parent, child in parent_child_pairs():
+        if parent in rulers:
+            parents.setdefault(child, rulers[parent])
+    waiting = {}
+    for person in data['people']:
+        pid = person['person_id']
+        if pid not in WOMEN or person['birth_year'] is None:
+            continue
+        age = year - person['birth_year']
+        if age >= 15 and (pid in starts or pid in free or year >= person['service_year']):
+            continue
+        posted = starts.pop(pid, None)
+        city = posted['city'] if posted else free.pop(pid, None)
+        if age < 13:
+            continue
+        owner = data['initial_owners'][city] if posted else None
+        if not city and age < 15 and pid in parents:
+            city = parents[pid]
+            owner = data['initial_owners'][city]
+        if not city:
+            first = next(iter(data.get('appearance_windows', {}).get(pid, ())), {})
+            city = first.get('city') or data['appearance_locations'].get(pid)
+            owner = first.get('faction')
+        if city not in data['active_cities']:
+            continue
+        if age < 15:
+            waiting[pid] = dict(city=city, owner=None if owner == 'neutral' else owner)
+        else:
+            check(not owner, 'New early appointment requires a roster review: ' + pid)
+            free[pid] = city
+    return waiting
+
+
 def loyalty_expectation(source, faction, ruler):
     if faction is None:
         return 0, 'free'
@@ -273,6 +314,9 @@ def audit():
         check(set(state.cities) == set(data['active_cities']), scenario_id + ': active cities changed')
         starts = {row['person_id']: row for row in data['initial_officers']}
         expected_free = expected_free_people(catalog)
+        waiting = apply_household_dates(catalog, starts, expected_free)
+        check(state.extension['women_debut'] == {str(catalog.ids[k]): v for k,v in waiting.items()},
+              scenario_id + ': household registration changed')
         actual_people = {officer.person_id for officer in state.officers.values()}
         if early_han:
             check(actual_people.intersection(COURT) == {LING} and starts[LING]['city'] == 'henan'
@@ -280,7 +324,7 @@ def audit():
                   and data['faction_rulers']['han'] == state.extension['leaders']['han'] == COURT[LING][0],
                   scenario_id + ': unexpected imperial opening')
         check(not (set(starts) & set(expected_free)), scenario_id + ': serving/free collision')
-        check(actual_people == set(starts) | set(expected_free), scenario_id + ': opening population changed')
+        check(actual_people == set(starts) | set(expected_free) | set(waiting), scenario_id + ': opening population changed')
         counts = Counter()
         changes = []
         expected_rosters = {city: [] for city in state.cities}
@@ -303,7 +347,10 @@ def audit():
             row, source = starts.get(pid), sources.get(pid)
             ruler = bool(row and row.get('ruler'))
             role = 'ruler' if ruler else 'serving' if row else 'free'
-            city = row['city'] if row else expected_free[pid]
+            if pid in waiting:
+                role = 'waiting'
+                check(str(ident) not in state.extension['free_locations'], scenario_id + ': minor available for hire')
+            city = waiting[pid]['city'] if pid in waiting else row['city'] if row else expected_free[pid]
             faction = data['initial_owners'][city] if row else None
             expected_health = source['health'] if source else 80
             expected_loyalty, reason = loyalty_expectation(source, faction, ruler)
@@ -325,7 +372,7 @@ def audit():
                   scenario_id + ': independent runtime health/loyalty mismatch: ' + pid)
             check(officer.profile.virtue == virtues.get(pid, base_virtue),
                   scenario_id + ': runtime virtue mismatch: ' + pid)
-            if row is None:
+            if role == 'free':
                 check(state.extension['free_locations'][str(ident)] == city,
                       scenario_id + ': free appearance city changed: ' + pid)
             counts[role] += 1
@@ -376,7 +423,7 @@ def audit():
                   for ident, officer in state.officers.items()), scenario_id + ': save roundtrip reset officer attributes')
         result = dict(scenario=scenario_id, title=data['title'], year=state.year, month=state.month,
             player=player, seed=SEED, cities=len(state.cities), serving=counts['serving'] + counts['ruler'],
-            rulers=counts['ruler'], ordinary_serving=counts['serving'], free=counts['free'],
+            rulers=counts['ruler'], ordinary_serving=counts['serving'], free=counts['free'], waiting=counts['waiting'],
             total_instantiated=len(state.officers), initial_health_changed=counts['initial_health_changed'],
             health_cap_increased=counts['health_cap_increased'],
             ordinary_loyalty_changed=counts['ordinary_loyalty_changed'],
@@ -396,7 +443,7 @@ def audit():
             declared_person_date_overrides=date_overrides, opening_ownership_rosters_match=True,
             rng=dict(state=state.rng.state, draws=state.rng.draws),
             opening_save_sha256=hashlib.sha256(saved_bytes).hexdigest(), changed_people=changes)
-        for field in ('cities', 'serving', 'rulers', 'ordinary_serving', 'free', 'total_instantiated',
+        for field in ('cities', 'serving', 'rulers', 'ordinary_serving', 'free', 'waiting', 'total_instantiated',
                       'initial_health_changed', 'health_cap_increased', 'ordinary_loyalty_changed',
                       'source_context_applied', 'source_context_mismatch_defaults',
                       'source_ruler_marker_nonruler_defaults', 'no_source_loyalty_defaults',

@@ -112,6 +112,8 @@ class DatedScenarioEconomyTests(unittest.TestCase):
         data = game.catalog.data
         mobilized_stocks, mobilized_troops = mobilize_reserves(game.catalog)
         _, opening_troops = game.catalog.opening_garrisons
+        from campaign_fixtures import deferred_posts
+        deferred = deferred_posts(game.catalog)
         authored = {}
         for row in data['initial_officers']:
             authored.setdefault(row['city'], {})[row['person_id']] = row['troops']
@@ -122,13 +124,15 @@ class DatedScenarioEconomyTests(unittest.TestCase):
             opening = authored.get(city.id, {})
             actual = {game.state.officers[i].person_id: game.state.officers[i].troops
                       for i in city.roster.officer_ids}
-            self.assertEqual(actual.keys(), opening.keys())
+            serving = opening.keys() - deferred.keys()
+            reserve = sum(opening_troops[k] for k in opening.keys() - serving)
+            self.assertEqual(actual.keys(), serving)
             old_troops = {pid: mobilized_troops[pid] for pid in opening}
             mobilized_reserves = mobilized_stocks[city.id]['reserves']
-            self.assertEqual(city.reserves, capital.get('reserves', mobilized_reserves))
+            self.assertEqual(city.reserves, capital.get('reserves', mobilized_reserves) + reserve)
             self.assertEqual(mobilized_reserves + sum(old_troops.values()),
                              stocks['reserves'] + sum(opening.values()))
-            self.assertEqual(actual, {pid: opening_troops[pid] for pid in opening})
+            self.assertEqual(actual, {pid: opening_troops[pid] for pid in serving})
             self.assertTrue(all(opening[pid] <= old_troops[pid] and 0 <= troops <= OFFICER_TROOP_CAP
                                 for pid, troops in actual.items()))
             if (city.owner not in OPENING_TROOPS.get(data['id'], {})

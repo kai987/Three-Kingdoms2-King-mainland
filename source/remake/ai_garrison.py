@@ -58,10 +58,19 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False, 
     ranked = sorted(eligible, key=lambda k: (state.officers[k].troops, ref_sort_key(k)))
     governor = battle_command.governor(state, source.id)
     spare = [k for k in ranked[:-10] if k not in held and k != governor][:10]
+    from . import local_finance
+    crisis = local_finance.crowded_arrears(state, source)
+    relief = relief or crisis
     if relief:
         # Leave at least six eligible officers and every armed detachment.
         spare = [k for k in ranked[:-6] if k not in held and k != governor
                  and not state.officers[k].troops][:4]
+        if state.extension.get('civic_affairs', {}).get('version') == 4:
+            crisis = crisis or len(source.roster.officer_ids) >= 20
+            # Move unarmed staff before arrears. Always retain the last six,
+            # governor, council officers and all troops at their current post.
+            spare = [k for k in ranked[:-6] if k not in held and k != governor
+                     and not state.officers[k].troops][:(10 if crisis else 6)]
     if not spare:
         return False
     policy = logistics._pool(state)['cities'][source.id]['policy']
@@ -71,7 +80,11 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False, 
         meal = state.extension['food']['cities'][source.id]['meal']
         reserve = max(reserve, fiscal.floors(state, source)[1] + 3 * meal.get('need', 0))
     choices = []
-    for key in game._neighbors(source.id, state):
+    neighbors = game._neighbors(source.id, state)
+    if crisis:
+        near = [k for k in neighbors if k in state.cities and state.cities[k].owner == owner and k not in danger]
+        neighbors = list(dict.fromkeys(near + [k for via in near for k in game._neighbors(via, state)]))
+    for key in neighbors:
         city = state.cities.get(key)
         if not city or city.owner != owner or key == source.id or key in danger:
             continue
@@ -93,7 +106,10 @@ def _dispatch(game, state, source, inbound, held, limit, away, *, relief=False, 
             cash, rations = winter_supply.posting_room(state, city, gold, grain)
             left, food = min(left, cash), min(food, rations)
         chosen = []
-        for k in spare[:limit // 2 - count]:
+        room = limit // 2 - count
+        if crisis:
+            room = min(room, (len(source.roster.officer_ids) - count) // 2)
+        for k in spare[:room]:
             pay, ration = payroll.wage_pair(state.officers[k])
             if pay <= left and ration <= food:
                 chosen.append(k)

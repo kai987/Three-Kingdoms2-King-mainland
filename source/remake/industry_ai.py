@@ -1,7 +1,7 @@
 """Conservative monthly procurement. No extra books, income or free deliveries."""
 from collections import defaultdict
 from . import (operations, agriculture, command_books, domestic, fiscal, industry as ind, merchandise as trade, mining,
-               payroll, shipyards, workforce)
+               payroll, public_works, shipyards, workforce)
 from .industry import stock
 
 
@@ -96,6 +96,8 @@ def plan(game,state,council):
                 from . import city_revenue
                 if city_revenue.surplus(state,city):
                     continue
+            if public_works.commission(game, state, city, labor, gold_floor + reserve, 2500 + grain):
+                continue
             if labor and commission_mine(state, p, city, labor, free, gold_floor + reserve):
                 continue
             if rank and r['mature'] and r['raised']<rank and ind.room(p,key,horse,indexed)>0:

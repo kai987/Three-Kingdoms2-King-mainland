@@ -1,4 +1,5 @@
 """Deterministic daily food, real checkpoints and auditable starvation."""
+from . import grain_rotation
 from copy import deepcopy
 from . import coastal_passage, seismic_belts, plateau_march
 from . import army_ration_budget, logistics_rules as rules, node_refill
@@ -377,6 +378,7 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
             if amount:
                 if pool.own:
                     staging_supply.settle(state,unit,city_id,amount,tick,keep_undrawn=True,marches=protection.marches)
+                grain_rotation.load(state, grain_rotation.unit_id(unit), city, amount, 'expedition')
                 city.grain-=amount
                 receive(supply,amount,'city',city_id,state.turn)
                 game._supply_event(state,'march_resupplied',unit_kind=unit_kind,unit_id=unit['id'],
@@ -416,6 +418,7 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
             if army is not None and has_staging:
                 staging_supply.settle(state,unit,city_id,amount,tick,keep_undrawn=next_calendar)
             if amount:
+                grain_rotation.load(state, grain_rotation.unit_id(unit), city, amount, 'expedition')
                 city.grain-=amount;receive(supply,amount,'city',city_id,state.turn);wanted-=amount
                 # At most one combined city receipt event per unit/city/turn.
                 game._supply_event(state,'march_resupplied',unit_kind=unit_kind,unit_id=unit['id'],

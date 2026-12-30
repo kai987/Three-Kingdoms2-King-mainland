@@ -730,6 +730,43 @@
         "save"
       ]
     },
+    "tests/test_remake_granary_resilience.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_han_autonomy.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_historic_roads.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "logistics",
+        "battle",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_seasonal_pay.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_han_sui_if.py": {
       "tier": "related",
       "groups": [
@@ -1269,6 +1306,15 @@
         "save"
       ]
     },
+    "tests/test_remake_supply_contracts.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_world_campaign.py": {
       "tier": "related",
       "groups": [
@@ -1365,6 +1411,14 @@
         "save"
       ]
     },
+    "tests/test_remake_freight_costs.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map"
+      ]
+    },
     "tests/test_remake_food.py": {
       "tier": "related",
       "groups": [
@@ -1423,6 +1477,39 @@
       "groups": [
         "map",
         "economy",
+        "people",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_grain_rotation.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_rain36.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "save"
+      ]
+    },
+    "tests/test_remake_relief35.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_lineage.py": {
+      "tier": "related",
+      "groups": [
         "people",
         "scenarios",
         "save"
@@ -2066,6 +2153,49 @@
       "groups": [
         "map",
         "logistics"
+      ]
+    },
+    "tests/test_remake_civic.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_diannong.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_frontier_seats.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "map",
+        "logistics",
+        "scenarios",
+        "save"
+      ]
+    },
+    "tests/test_remake_irrigation.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_public_works.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
       ]
     }
   }

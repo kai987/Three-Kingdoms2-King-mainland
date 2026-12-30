@@ -30,14 +30,75 @@ def rates(kind, month):
     return RATES[kind]
 
 
-def carry(history, month):
+def carry(history, month, state=None):
     """One third of physical damage for one more month, without recursion."""
+    from .irrigation import residual
     previous = (month-2) % 12 + 1
     totals = {}
     for row in history[-3:]:
         for key, hits in row['hits'].items():
-            totals[key] = totals.get(key, 0) + sum(rates(k, previous)[n-1] for k,n in hits.items())
+            totals[key] = totals.get(key, 0) + sum(
+                residual(state, key, k, row['turn'], rates(k, previous)[n-1])
+                if state is not None else rates(k, previous)[n-1] for k,n in hits.items())
     return {key: min(100, loss)//3 for key, loss in totals.items() if loss >= 3}
+
+
+# Share of *remaining* drought damage relieved by a local storm, in percent.
+# A wet neighbour or the following wet turn does not count as another storm.
+RAIN_RELIEF = (25, 40, 55)
+
+
+def net_crop(state, data, city):
+    """Return net regional loss and incoming carry without changing the save.
+
+    Keep the gross ledger for deterministic replay of old campaigns. Only
+    reconstruct damage for a local drought followed by a typhoon. The six
+    retained turns cover this month and all three turns feeding its carry.
+    """
+    gross = data['crop'].get(city, 0)
+    brought = data.get('carry', {}).get(city, 0)
+    if not gross or 'carry' not in data:
+        return gross, brought
+    closing = state.year*12 + state.month != data['month']
+    count = 3 if closing else (state.day-1)//10 + 1
+    history = data['history']
+    start = max(0, len(history)-count-3)
+    split = len(history)-count
+    dry = False
+    for i in range(start, len(history)):
+        hit = history[i]['hits'].get(city)
+        if hit:
+            if dry and 'typhoon' in hit:
+                break
+            dry = dry or 'drought' in hit
+    else:
+        return gross, brought
+
+    from .irrigation import residual
+    month = (data['month']-1) % 12 + 1
+    drought = other = 0
+    incoming = 0
+    for i in range(start, len(history)):
+        if i == split:
+            # Apply the existing one-month floor/cap once. Never turn
+            # non-drought damage into a refundable part of the carry.
+            incoming = min(100, drought + other)//3
+            other = min(100, other)//3
+            drought = incoming - other
+        row = history[i]
+        hit = row['hits'].get(city)
+        if not hit:
+            continue
+        if 'typhoon' in hit:
+            drought -= (drought * RAIN_RELIEF[hit['typhoon']-1] + 50)//100
+        period = month if i >= split else (month-2) % 12 + 1
+        for kind, grade in hit.items():
+            loss = residual(state, city, kind, row['turn'], rates(kind, period)[grade-1])
+            if kind == 'drought':
+                drought += loss
+            else:
+                other += loss
+    return min(gross, drought + other), incoming
 
 
 # Wet months, local flood threshold per thousand and dry-season deficit
@@ -65,7 +126,7 @@ TROPICS = frozenset(
     'tamralipti madurai anuradhapura pyu halin shan ksetra funan oceo jinlin dunxun linyi panpan langyaxiu sidiao yediao'.split())
 
 
-def water(catalog, data, date, turn, active, hits, draw, *, regional=False, local=False, snowing=()):
+def water(catalog, data, date, turn, active, hits, draw, *, regional=False, local=False, snowing=(), protection=None):
     """Classify precipitation, then apply runoff or persistent soil deficit."""
     if not catalog.data.get('facility_rules', {}).get('disasters_enabled', True):
         return {}
@@ -147,6 +208,8 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False, loca
         threshold = base + saturated + thaw + storm_rain
         if (city in allowed['flood'] and city not in paid['flood'] and rain < threshold
                 and 'snow' not in now and city not in snowing):
+            if protection and city in protection and draw('irrigation', city, 'flood') < protection[city]['flood']:
+                continue
             level = 1 + int(rain*2 < threshold) + int(rain*5 < threshold)
             hits.setdefault(city, {})['flood'] = level
             record.setdefault('flood', []).append(city)
@@ -155,6 +218,8 @@ def water(catalog, data, date, turn, active, hits, draw, *, regional=False, loca
                                'thaw' if rain < base+saturated+thaw else 'typhoon')
         elif (dry and (not normal or normal.mean > 0) and city in deficits and city in allowed['drought']
               and city not in paid['drought']):
+            if protection and city in protection and draw('irrigation', city, 'drought') < protection[city]['drought']:
+                continue
             level = 1 + int(rain >= 900) + int(rain >= 970)
             hits.setdefault(city, {})['drought'] = level
             record.setdefault('drought', []).append(city)

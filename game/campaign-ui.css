@@ -1,0 +1,405 @@
+/* The menu owns the paint. No texture, colour filter or hit area is put over GIS. */
+:root {
+ --council-line:#a68758;
+ --council-ink:#12332e;
+ --council-accent:#6a3e13;
+ --council-selected:#163c34;
+ --council-button:#f9e5b9;
+}
+@media(min-width:1001px){
+ html body:not([data-map-screen]) #inspector.setup-menu>.setup-fields {
+  display:flex;justify-content:space-evenly;gap:.45vw;padding-inline:.8vw;
+  & label.field{gap:.4vw;font-size:clamp(14px,1.23vw,24px)}
+  & label.field::before{display:none}
+  & label+label{padding-left:0}
+  & label.field select {min-width:min(11.9vw,222px);max-width:14vw;font-size:clamp(16px,1.42vw,29px);padding-inline:.6vw 2.6vw}
+  & .world-option {font-size:clamp(14px,1.12vw,22px);flex:0 1 auto;gap:.34vw;min-width:0}
+  & .world-option strong{font-size:inherit}
+ }
+}
+.interface-choice{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.interface-choice strong{font-size:15px;margin-right:6px}
+body #dialog .interface-choice button {
+ font:600 15px var(--ui);min-height:38px;padding:5px 12px;
+ color:inherit;background:transparent;box-shadow:none;outline:0;border:1px solid var(--council-line);
+}
+body #dialog .interface-choice button[aria-pressed=true] {
+ background:var(--council-selected);color:var(--council-button);border-color:#e4b774;
+}
+#dialog #strategy :is(button,select,input):focus-visible,body #dialog .interface-choice button:focus-visible{outline:3px solid #db9129;outline-offset:-3px}
+
+/* Keep primary destinations in place. Only the active page scrolls. */
+body #dialog[open]:has(>#strategy){
+ display:flex;flex-direction:column;padding:0;width:min(960px,96vw);max-width:96vw;
+ height:min(760px,92dvh);max-height:94dvh;overflow:hidden;outline:none;
+}
+body #dialog:has(>#strategy)>.dialog-heading{
+ position:relative;isolation:isolate;overflow:hidden;flex:none;display:flex;justify-content:space-between;
+ gap:12px;align-items:center;min-height:88px;padding:16px 28px;margin:0;border:none;outline:0;
+}
+#dialog:has(>#strategy) .dialog-heading h2{font:500 clamp(26px,2.5vw,40px)/1.2 var(--court-title);letter-spacing:.04em;margin:0}
+.council-date{display:block;margin:0 0 5px;font:500 15px/1.35 var(--ui);color:#e5c08d;letter-spacing:.07em}
+body #dialog:has(>#strategy)>.dialog-actions{
+ margin:0;padding:9px 24px;border-top:1px solid #ad905a77;flex:none;position:static;
+}
+#dialog #strategy{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;overflow:hidden}
+#dialog #strategy>nav{display:block;flex:none;gap:0;padding:0;border:0}
+.council-groups{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--council-ink);border-block:1px solid var(--brass)}
+body #dialog #strategy .council-groups button{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:.45em;
+ border:0;border-right:1px solid #c4985359;background:transparent;color:#f6e2bc;box-shadow:none;outline:0;
+ text-shadow:0 2px 3px #261606;min-width:0;padding:9px 2px;min-height:55px;
+ font:600 clamp(16px,1.52vw,22px)/1.25 var(--ui);white-space:nowrap;
+}
+.council-groups button::before{
+ content:"";display:block;flex:none;width:1.65em;aspect-ratio:1;
+ background:var(--orders) var(--ix,0%) var(--iy,0%)/300% 200% no-repeat;
+}
+.council-groups [data-group=army]{--ix:50%}
+.council-groups [data-group=trade]{--ix:50%;--iy:100%}
+.council-groups [data-group=people]{--ix:100%}
+.council-groups [data-group=history]{--iy:100%}
+body #dialog #strategy .council-groups button[aria-pressed=true]{
+ background:var(--council-selected);box-shadow:inset 0 -3px #f0c573,inset 0 1px #ffde9680;color:#fff1d4;
+}
+body #dialog #strategy .council-groups button:hover{background-color:#91643f80}
+.council-pages:not([hidden]){display:flex;align-items:stretch;flex-wrap:wrap;padding:7px 15px;gap:3px 6px;border-bottom:1px solid #96794a80;background:#8255280d}
+body #dialog #strategy .council-pages button{
+ min-width:0;padding:7px 13px;min-height:40px;background:transparent;border:1px solid transparent;
+ outline:none;color:#4f381e;font:600 17px/1.35 var(--ui);text-shadow:none;box-shadow:none
+}
+body #dialog #strategy .council-pages button[data-jump]::after{content:' ↗';font:14px Georgia,serif}
+body #dialog #strategy .council-pages button[data-jump]{font-weight:500;color:#69441d}
+body #dialog #strategy .council-pages button:hover{background:#b47b3a22;border-color:#97734170}
+body #dialog #strategy .council-pages button[aria-pressed=true]{background:var(--council-selected);color:var(--ivory)}
+#strategy section.council-content{
+ display:flex;align-content:flex-start;align-items:baseline;gap:14px;overflow:auto;overscroll-behavior:contain;
+ min-height:0;min-width:0;padding:20px 26px 28px;scrollbar-gutter:stable;scrollbar-color:#a3824d transparent;
+ flex:1;font:500 17px/1.65 var(--ui);font-variant-numeric:tabular-nums;
+}
+#strategy .council-content [hidden]{display:none!important}
+#strategy .council-content h3{font-size:1.15em;color:var(--council-accent)}
+#strategy .council-content :is(fieldset,select,details,form){min-width:0;max-width:100%;box-sizing:border-box}
+#strategy .council-content td{font-variant-numeric:tabular-nums}
+#strategy .council-content .food-flow td{white-space:nowrap}
+#strategy .council-content :is(input[type=radio],input[type=checkbox]){width:18px;height:18px;vertical-align:middle;accent-color:var(--council-accent)}
+#strategy .council-content label:not([hidden]):has(input:is([type=radio],[type=checkbox])){min-height:36px;display:inline-flex;align-items:center;gap:6px}
+#strategy .front-account{width:100%;display:block;line-height:1.7}
+#strategy .strategy-stats{gap:0;background:var(--council-ink);color:var(--ivory);border:1px solid #ac864f}
+#strategy .strategy-stats>div{padding:14px 18px;background:transparent;border:0;border-right:1px solid #bd955c70}
+#strategy .strategy-stats small{color:#e7cfa5;opacity:1;font-size:15px}
+#strategy .strategy-stats strong{font:600 clamp(20px,2vw,30px)/1.55 var(--ui);color:#fff1cb;letter-spacing:.02em}
+
+/* Oil-painting preview. Borrow the actual campaign canvases and the warm
+   reflected light on their cloth, wood and metal. Keep map colours literal. */
+html[data-interface=oil] {
+ --council-ink:#2a1e19;--council-selected:#823821;--council-button:#fff1cc;--council-accent:#74371e;
+ --brass:#ae8853; --ivory:#faeacb;
+ --court-action:var(--bronze);
+ --court-highlight:linear-gradient(#a7662b55,#b8662444),var(--bronze);
+ --lacquer:linear-gradient(102deg,#171410de,#352319dc 68%,#201713f2),#241c16 url("assets/loading/history/record-183.webp") 50% 31%/cover;
+ --jade-panel:linear-gradient(96deg,#2c1f18f5,#1f1814e8),#251d16 url("assets/loading/history/record-074.webp") 52% 75%/cover;
+ --bronze:linear-gradient(110deg,#483325ea,#251a14f5),#423122 var(--materials) 50% 95%/100% 307%;
+ --leaf:linear-gradient(120deg,#f4d8a7ac,#bf945b94),#dfb67f var(--materials) center/100% 307%;
+ --parchment:linear-gradient(95deg,#f5e8caab,#efd9b2a3),#ecd7b4 var(--materials) center bottom/100% 307%;
+}
+html[data-interface=oil] body:not([data-map-screen]){
+ background:#131312;
+ & #map-menu.topbar {
+  background:linear-gradient(92deg,#1a1512eb 0%,#221912b3 46%,#261914d6 72%,#1b1614fa),#241910 url("assets/loading/history/record-183.webp") center 37%/cover;
+  border-color:#9a7749
+ }
+ & .journal h2{color:#e3c18c}
+ & #map-menu .journal,& #map-menu .utility-panel{background:#191611db}
+ & #inspector.setup-menu>.setup-fields,& #inspector.setup-menu>.actions{background:var(--lacquer)}
+ & #inspector .court-scroll,& #inspector .setup-content,& #inspector:not(.setup-menu):has(.city-command-tabs){
+  background:var(--jade-panel);scrollbar-color:#947146 #211915;
+ }
+ & #inspector .court-volume-heading{background:#211b16;color:#efcf98}
+ & #inspector .court-chapter{
+  background:#211a16;border:1px solid #846244;outline:none;box-shadow:none;
+ }
+ & #inspector .court-chapter[aria-pressed=true]{
+  background:#6e2c1e;border-color:#f7cb86;box-shadow:inset -4px 0 #e9b367;
+ }
+ & #inspector .court-chapter[aria-pressed=true] b{font-weight:800;color:#fff2d3}
+ & #inspector .court-chapter:hover{border-color:#ffd288}
+ & #inspector .court-volume,& #inspector .court-chapters{scrollbar-color:#98704c #211915}
+ & #inspector #court-choose,& #inspector .choice-list .faction-choice,
+ & #inspector .court-orders button,& #inspector .strategy-entry button,
+ & #inspector .city-command-tabs button,& #inspector .setup-search input,
+ & #map-menu nav>button,& #map-menu summary,& #court-back,& #map-menu .utility-panel button,
+ & #inspector #begin-observation,& #dialog .dialog-heading select,
+ & #inspector.setup-menu .setup-scenario select{
+  background:var(--bronze);color:var(--ivory);border:1px solid #a37d4e;outline:none;box-shadow:inset 0 0 7px #170f0945
+ }
+ & #inspector :is(.court-orders,.strategy-entry,.city-command-tabs) button:is([aria-selected=true],#strategy-open),
+ & #inspector .choice-list .faction-choice:has(input:checked){
+  background:linear-gradient(93deg,#542416e3,#8c3925e0),var(--bronze);color:#ffe9bf;border-color:#e0af6b;text-shadow:0 1px #22100c;
+ }
+ & #inspector :is(.court-orders,.strategy-entry,.city-command-tabs) button:hover,
+ & #inspector #court-choose:hover,& #map-menu nav>button:hover{filter:brightness(1.32)}
+ & #inspector .city-command-tabs button .command-icon{filter:none}
+ & #inspector.setup-menu>.actions #begin,& #inspector #city-command-footer #end-turn {
+  background:linear-gradient(105deg,#732e18da,#85351ac4,#592111ef),#7c331c url("assets/loading/history/record-183.webp") 42% 10%/cover;
+  color:#ffe6ad;outline:1px solid #e0b465;outline-offset:-6px;text-shadow:0 2px 3px #331206;border:1px solid #ecbc76;
+ }
+ & #inspector.setup-menu>.setup-fields input{accent-color:#c48b46}
+ & #map-dock,& #map-topics,& #map-dock :is(button,select):not([aria-pressed=true]),& #map-menu .journal-heading button,
+ & #stage .map-tools button:not([aria-pressed=true]),& #stage .map-tools select{
+  color:var(--ivory);background:var(--lacquer);border-color:#996d44
+ }
+ & #stage:has(#world-map),& #world-map{background:#171615}
+ & #inspector .court-city~.resources{background:#1c1612db}
+ & #inspector .court-city~.city-command-panel.actions button:enabled:not([aria-selected=true],[aria-pressed=true],:has(img,svg,.portrait-frame)){
+  background:var(--bronze);border:1px solid #a77d4a;box-shadow:inset 0 0 0 3px #23170b66
+ }
+}
+html[data-interface=court] #dialog:has(>#strategy)>.dialog-heading{background:var(--lacquer);color:var(--ivory)}
+html[data-interface=court] #dialog:has(>#strategy) #dialog-title{color:var(--ivory)}
+html[data-interface=oil] body dialog::backdrop{background:#100b07ad;backdrop-filter:blur(3px)}
+html[data-interface=oil] body #dialog:has(>#strategy){
+ background:var(--parchment);color:#35271b;border:1px solid #dcb478;box-shadow:0 18px 85px #0b0705bf;
+ &>.dialog-heading {
+  min-height:clamp(118px,20vh,198px);background:var(--lacquer);align-items:center;
+  padding:20px 32px;box-shadow:inset 0 0 25px #180b024d
+ }
+ &>.dialog-heading::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#171510ff 0%,#211b13e3 23%,transparent 58%,#1c130d26 80%,#1f120e63),
+   linear-gradient(0deg,#130e0863,transparent 45%);
+ }
+ & .council-art{position:absolute;right:0;top:0;width:78%;height:100%;object-fit:cover;object-position:center 22%;z-index:-2}
+ & .language-picker{align-self:flex-start;position:relative;text-shadow:0 1px 3px #190d06;font-size:14px}
+ & .language-picker select{background:#24190fd9;font-size:14px;color:#fff0cc}
+ & #dialog-title{font-size:clamp(29px,3.1vw,48px);color:#f8dfab;text-shadow:0 2px 6px #0a0704}
+ & .council-date{letter-spacing:.1em;color:#efd3a2;font-size:16px}
+ & .council-groups{background:var(--lacquer)}
+ & .council-groups button[aria-pressed=true]{background:linear-gradient(100deg,#652717,#903e27 62%,#692917);color:#ffefcd}
+ & .strategy-stats{background:var(--jade-panel)}
+ & .council-content button:not([data-tab],[aria-pressed=true],[aria-selected=true]):not(:disabled){background:var(--bronze);color:#f9e6bf;border:1px solid #a98658;box-shadow:none;text-shadow:none}
+ & .council-content button[data-order=buy-grain]:not(:disabled){background:var(--council-selected)}
+ & .council-content button:enabled:hover{filter:brightness(1.4)}
+ & .council-content fieldset{border-color:#b28b54}
+ & .council-content fieldset legend{color:#763a20;font-weight:700}
+ & .dialog-actions{background:#ac774027}
+}
+@media(max-width:850px){
+ body #dialog[open]:has(>#strategy){width:98vw;max-width:98vw;height:96dvh;max-height:96dvh}
+ #dialog #strategy .council-groups button::before{display:none}
+ body #dialog #strategy .council-groups{grid-template-columns:repeat(5,1fr)}
+ body #dialog #strategy .council-groups button{font-size:clamp(13px,3.65vw,18px);min-height:47px;padding:4px 0;white-space:normal}
+ #dialog #strategy .council-pages{padding:4px 6px;gap:1px}
+ body #dialog #strategy .council-pages button{min-height:38px;font-size:15px;padding:4px 7px}
+ body #dialog #strategy section.council-content{font-size:16px;padding:14px;scrollbar-gutter:auto;gap:10px}
+ body #dialog #strategy .strategy-stats{grid-template-columns:1fr 1fr}
+ #strategy .strategy-stats>div{padding:8px 12px;border-bottom:1px solid #ae8b5955}
+ body #dialog #strategy fieldset{padding:7px}
+ body #dialog #strategy .food-flow{font-size:14px;table-layout:auto;width:100%}
+ body #dialog #strategy .food-flow :is(th,td){padding:5px 3px;font-size:inherit}
+ body #dialog:has(>#strategy)>.dialog-actions{padding:5px 10px}
+ body #dialog[open]:has(>#strategy)>.dialog-heading{padding:14px;min-height:76px;flex-wrap:nowrap;gap:4px}
+ html[data-interface] #dialog[open]:has(>#strategy) #dialog-title{font-size:clamp(19px,6vw,28px);max-width:64%}
+ html[data-interface] #dialog[open]:has(>#strategy) .language-picker{font-size:0;display:block;width:auto}
+ html[data-interface] #dialog[open]:has(>#strategy) .language-picker select{width:86px;min-width:0;padding:3px;font-size:13px}
+ html[data-interface=oil] body #dialog[open]:has(>#strategy)>.dialog-heading::before{background:linear-gradient(90deg,#170f09ee,#23170cad 38%,transparent 75%)}
+ html[data-interface=oil] body #dialog[open]:has(>#strategy)>.dialog-heading{min-height:115px}
+ html[data-interface=oil] body #dialog[open]:has(>#strategy) .council-art{width:86%;object-position:55% 24%}
+}
+@media(max-height:560px){
+ html body #dialog[open]:has(>#strategy)>.dialog-heading,
+ html[data-interface=oil] body #dialog[open]:has(>#strategy)>.dialog-heading{min-height:55px;padding:5px 12px}
+ #dialog:has(>#strategy) .council-date{display:none}
+ #dialog #strategy .council-groups button::before{display:none}
+ body #dialog #strategy .council-groups button{min-height:38px;padding:4px}
+}
+
+#strategy .work-entry>img{display:block;width:100%;height:auto;margin-block:8px}
+#strategy .supply-summary{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;align-items:center}
+#strategy .supply-summary>div{font-size:16px;padding-block:4px;border-block-start:1px solid #926e4344}
+#strategy .supply-summary>button{justify-self:start}
+body #dialog #strategy .supply-summary>div button{min-height:36px;font-size:16px;border:0;padding:3px 8px}
+#strategy .commerce-quote .supply-summary{margin:10px 0}
+#strategy .council-content .work-entry{width:100%;max-width:100%}
+@media(max-width:850px){
+ #strategy .supply-summary{grid-template-columns:minmax(0,1fr);gap:3px}
+ #strategy .supply-summary>div{font-size:15px}
+}
+html:not([data-interface=oil]) .council-art{display:none}
+
+/* One device preference for setup, campaign and fullscreen navigation. */
+#stage .projection-tools #map-interface{
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ color:#ffe2a3;background:#21423e;border:1px solid #9c824e;white-space:nowrap
+}
+#stage .projection-tools #map-interface[aria-checked=true]{background:#7a3523;border-color:#d29b56;color:#fff1ce}
+#stage .projection-tools #map-interface:hover{box-shadow:inset 0 0 0 1px #f9d48a}
+@container(max-width:430px){
+ #stage .projection-tools #map-interface svg{display:none}
+ #stage .projection-tools #map-interface{padding-inline:4px}
+}
+.oil-icon,.oil-caravan,#oil-relief{display:none}
+html[data-interface=oil]{
+ & .oil-icon,& #oil-relief{display:inline;pointer-events:none}
+ & .oil-icon *,& #mineral-marks .oil-icon .mine-symbol{pointer-events:none}
+ & #world-map .court-icon{opacity:0}
+ & #world-map #rim-camp>g{display:none}
+ & #world-map,& #world-map image,& #world-map .fort-art,& #world-map .oil-icon{image-rendering:auto}
+ & #world-map #oil-relief{opacity:.56}
+ & #world-map[data-range=atlas] #oil-relief{opacity:.92}
+ & #world-map:is([data-map-month="12"],[data-map-month="1"],[data-map-month="2"]) #oil-relief{opacity:.52}
+ & #world-map[data-range=local] #oil-relief{opacity:.30}
+ & #world-map:is([data-map-month="12"],[data-map-month="1"],[data-map-month="2"])[data-range=local] #oil-relief{opacity:.22}
+ & #world-map :is([id^="town-"],[id^="port-"]) image{filter:sepia(.18) saturate(.89) contrast(1.08)}
+ & .oil-caravan{display:inline-block;vertical-align:middle;width:2.5em;height:1.4em;margin-inline-end:.4em;
+  background:url("assets/oil/caravan.webp") center/contain no-repeat}
+ & body #stage :is(.projection-tools,#map-topics,.map-dock>#map-road-key,#commerce-key){
+  background:var(--bronze);border-color:#ab8053;color:var(--ivory)
+ }
+ & body #stage .projection-tools :is(select,option){background-color:#2c2016;color:#fbe8bf}
+ & body #stage .projection-tools button:hover{background:#684126}
+ & body #map-dock .map-zoom-controls,& body #map-dock .map-zoom-controls output,
+ & body #stage #map-tray,& body[data-map-screen] #map-menu,
+ & body #stage #map-topic-list,& body #map-menu.topbar #main-menu,
+ & body #inspector .court-city~.command-books,& body #inspector .city-command-panel.actions button:enabled:not(:hover,[aria-pressed=true]){
+  background:var(--bronze);border-color:#a77745;color:var(--ivory)
+ }
+ & #city-command-tab-city{--painting:url("assets/oil/hall.webp")}
+ & #city-command-tab-army{--painting:url("assets/oil/cavalry.webp")}
+ & #city-command-tab-warehouse{--painting:url("assets/oil/depot.webp")}
+ & #city-command-tab-town{--painting:url("assets/oil/large.webp")}
+ & body #inspector .city-command-tabs .command-icon{
+  background:var(--painting) center/contain no-repeat;filter:drop-shadow(0 2px 1px #1b0f0a66)
+ }
+ & body #inspector .city-command-panel.actions button:enabled:not([aria-selected=true],[aria-pressed=true],:has(img,svg,.portrait-frame)),
+ & body #map-menu.topbar #main-menu{
+  border-image:url("assets/controls/shortcut-normal.svg") 21 / 9px
+ }
+ & #world-map[data-range=atlas] :is(#army-marks,#mineral-marks)>.oil-icon,
+ & #world-map[data-range=atlas] #army-marks .oil-icon{display:none}
+ & body :is(#dialog:not(:has(.scenario-art-full,#strategy)),#order-confirm-dialog,#event-dialog:not(:has([data-event-kind]))){
+  background:var(--parchment);color:#30231a;border-color:#b08453;outline-color:#88613b;
+  box-shadow:inset 0 0 35px #643a181f,0 18px 62px #0b0705a6
+ }
+ & body :is(#dialog:not(:has(.scenario-art-full,#strategy)),#order-confirm-dialog) .dialog-heading{
+  background:var(--lacquer);border-color:#b78b4a;outline-color:#765333;color:var(--ivory)
+ }
+ & body :is(#dialog,#order-confirm-dialog) .dialog-heading select{background:#302219;color:var(--ivory)}
+ & body :is(#dialog:not(:has(.scenario-art-full,#strategy)),#order-confirm-dialog) .dialog-actions{
+  background:var(--leaf);border-color:#b18c5d
+ }
+ & body :is(#dialog,#order-confirm-dialog) .dialog-actions button{
+  background:var(--bronze);border-color:#b18c5d;color:var(--ivory)
+ }
+ & body :is(#dialog,#order-confirm-dialog) .dialog-actions button:enabled:is(.primary,[type=submit],:hover){
+  background:linear-gradient(#91472c,#612616);border-color:#e2bd7c;color:#fff3d9
+ }
+ /* Keep the original event key, full image and zoom controls. The painting
+    itself stays unfiltered, with a separate frame and readable caption. */
+ & body #event-dialog:has([data-event-kind]){
+  --scene-ink:#201712;--scene-gold:#ecc183;--scene-rule:#bb884b;--scene-paper:#fff2d0
+ }
+ & body #event-dialog [data-event-kind] :is(.event-heading,.event-footer){background:var(--bronze)}
+ @media(min-height:521px){
+  & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)){
+   flex-direction:column;align-items:stretch;height:auto;max-height:70dvh;background:var(--jade-panel)
+  }
+  & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)) .event-panorama{
+   flex:1 1 auto;position:static;container-type:normal;mask-image:none;z-index:0
+  }
+  & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)) .event-scene{
+   height:auto;max-height:51dvh;object-fit:contain;object-position:center
+  }
+  & body #event-dialog [data-event-kind]:not([data-scene-mode]) .event-art-scene:not(:has(.works-estimate)) .event-overlay{
+   flex:0 1 auto;min-height:0;max-height:30dvh
+  }
+ }
+ & body #event-dialog .event-overlay{
+  background:linear-gradient(103deg,#24180ff2,#241911de 65%,#19130fe8);border-color:#d19c60;
+  box-shadow:0 -5px 20px #1f0f0833
+ }
+ & body #event-dialog .event-person img{outline:1px solid #c99d67;outline-offset:-1px}
+ & body #event-dialog .event-actions button{background:var(--bronze);border-color:#b98f54;color:#ffedc8}
+ & body #event-dialog .event-actions button:enabled:is(.primary,:hover){background:#813421;color:white}
+}
+@media(max-width:480px){
+ html[data-interface] body #dialog[open]:has(>#strategy) .council-date{letter-spacing:0;font-size:13px}
+ body #dialog[open]:has(>#strategy)>.dialog-heading #dialog-title{padding-left:9px}
+ #strategy .council-content .food-flow td{font-variant-numeric:tabular-nums}
+}
+
+/* Oil edition. Keep the painted map continuous and let the native seasonal
+   detail come through on close approaches. Orders and hit paths are unchanged. */
+.era-painting{display:none}
+html[data-interface=oil]{
+ --lacquer:linear-gradient(110deg,#111f1cf5,#1f2320d9 58%,#261b14df),#1e201a url("assets/loading/history/record-183.webp") 46% 27%/cover;
+ --bronze:linear-gradient(98deg,#271b11ca,#583b24a3 55%,#221810bc),#473322 var(--materials) center 93%/100% 307%;
+ --jade-panel:linear-gradient(160deg,#1c221ffa,#211d18ee 63%,#211710c9),#201c16 url("assets/loading/history/record-183.webp") 62% center/cover;
+ --brass:#b59562;--ivory:#f5e7cc;
+ & body #stage #world-map:not([data-districts]) #realm-areas .realm-tints{opacity:.39;filter:saturate(.64)}
+ & #world-map[data-districts]{
+  & #district-layer [data-district]{fill-opacity:.47;stroke:#352b1f}
+  & #district-layer .inspected{fill:#e4ae51;fill-opacity:.81}
+  & #district-layer .district-outline{stroke:#ffedb8;stroke-width:2.5}
+  & .district-seat{fill:#462316;stroke:#fbdda6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+  & .city-hit:is(:hover,:focus-visible) .district-seat{fill:#e8b858;stroke:#32160f}
+  &[data-range=local] .district-seat{r:calc(4px * var(--mine-scale,1))}
+  &[data-range=local] .city-hit:is(:hover,:focus-visible) .district-seat{r:calc(7px * var(--mine-scale,1))}
+ }
+ & body #stage #district-bar{background:var(--lacquer);border-color:#967844;box-shadow:none}
+ & body #stage #world-map .city-tablet:not([data-focused]) path{fill:#1b2924;stroke:#c4a16b;stroke-width:1.25}
+ & body #stage #world-map .city-tablet:not([data-focused]) text{fill:#fff1d3}
+ & body #stage .projection-tools,& body #stage #map-dock.map-dock,& body #stage #map-topics{
+  background:var(--lacquer);color:var(--ivory);border:1px solid #987345;box-shadow:0 2px 7px #0b110f63
+ }
+ & body #stage .projection-tools #map-interface[aria-checked=true]{color:#fff2cf;background:#773720;border-color:#cc9859}
+ & body #stage .projection-tools :is(button,select):not([aria-pressed=true],:hover){color:var(--ivory);background-color:#1f251f}
+ & body #stage :is(.projection-tools,#map-dock) :is(button,select):focus-visible{
+  outline:2px solid #ffe5a4;outline-offset:-3px
+ }
+ & body:not([data-map-screen]) #map-menu.topbar{
+  isolation:isolate;background:var(--lacquer);border-image:none;
+  border:1px solid #997749;box-shadow:inset 0 0 0 4px #171b16,inset 0 0 0 5px #b99b625e;
+ }
+ & #court-era>strong,& #court-era>span{color:#ffefca;text-shadow:0 2px 4px #120d08,0 0 12px #120d08}
+ & body:not([data-map-screen]) #inspector.setup-menu{
+  & .court-scroll,& .setup-content,&>.actions,&>.setup-fields{
+   border-image:none;border:1px solid #977343;outline:0;box-shadow:inset 0 0 0 4px #161b17,inset 0 0 0 5px #b68d4d50;
+  }
+  & .court-scroll{background:linear-gradient(115deg,#131f1cea,#22241ff7),#1a1b14 url("assets/loading/history/record-183.webp") 40% center/cover}
+  & .court-volume-heading{background:#18231f;color:#f7dba2}
+  & button.court-chapter{
+   border:1px solid #a6825159;border-image:none;outline:none;box-shadow:none;
+   background:linear-gradient(108deg,#3625136e,#221f1abb),var(--bronze);
+  }
+  & button.court-chapter::after{content:none}
+  & button.court-chapter img{image-rendering:auto;filter:none}
+  & button.court-chapter[aria-pressed=true]{
+   border-color:#e6bd7c;box-shadow:inset -4px 0 #eec182;
+   background:linear-gradient(112deg,#511d1280,#8d3a20bb),var(--bronze);
+  }
+  & button.court-chapter:is(:focus-visible,:hover){outline:2px solid #ffdc94;outline-offset:-2px}
+  & .court-chapter b{color:#eabd80;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+  & .setup-summary-copy .court-resources b{font-variant-numeric:tabular-nums;color:#fbe8bd}
+  & #setup-summary .setup-ruler-portrait::after{
+   border:1px solid #bc955e;border-image:none;
+   box-shadow:inset 0 0 0 4px #14191570,inset 0 0 24px #15110b70
+  }
+  & #setup-summary .setup-ruler-portrait{border:0;background:#171c19}
+  & .setup-content{background:linear-gradient(180deg,#141612 20%,#191f1bef 72%,#271d14ca),#221911 url("assets/loading/history/record-183.webp") 56% center/cover}
+  &>.actions #begin{background:linear-gradient(100deg,#4d170bb8,#a4401a80,#481b0acc),#8b3117 url("assets/loading/history/record-183.webp") 54% 5%/cover}
+  &>.setup-fields label.field select{background-color:#e5c597;color:#28170f}
+ }
+ & body #dialog:not(:has(.scenario-art-full)) .dialog-heading{
+  color:var(--ivory);background:var(--lacquer);border-bottom-color:#b69967
+ }
+}
+@media (min-width:1001px){
+ html[data-interface=oil] body:not([data-map-screen]) #map-menu.topbar{
+  position:relative;
+  & #court-era .era-painting{
+   display:block;position:absolute;top:5px;left:6%;width:88%;height:calc(100% - 10px);pointer-events:none;
+   object-fit:cover;object-position:50% 33%;z-index:-1;image-rendering:auto;
+   mask-image:linear-gradient(90deg,transparent,#000 17%,#0008 29%,#0004 45%,#0009 63%,#000 70%,transparent 92%)
+  }
+ }
+}

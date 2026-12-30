@@ -130,7 +130,8 @@ class EventSceneStaticBoundaries(unittest.TestCase):
             key = row['id'].removeprefix('mainland')
             expected[f'{prefix}{key}.webp'] = (1672, 941)
             expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
-        self.assertEqual(len(expected), 60)
+            expected[f'assets/loading/chapters/{key}.webp'] = (512, 288)
+        self.assertEqual(len(expected), 90)
         for key in ('zhang-jiao', 'changshe', 'guangzong', 'baima', 'longzhong', 'changban', 'xiaoyao', 'white-robes', 'yiling', 'eight-formations', 'wooden-ox', 'ganlu'):
             expected[f'{prefix}{key}.webp'] = (1672, 941)
             expected[f'{prefix}4k/{key}.webp'] = (3840, 2160)
@@ -142,14 +143,14 @@ class EventSceneStaticBoundaries(unittest.TestCase):
             if '|' in row:
                 expected[f'{prefix}record-{i:03}.webp'] = (1672, 941)
                 expected[f'{prefix}4k/record-{i:03}.webp'] = (3840, 2160)
-        self.assertEqual(len(expected), 208)
+        self.assertEqual(len(expected), 238)
         for i in range(101, 202):
             expected[f'{prefix}record-{i:03}.webp'] = (1672, 941)
             expected[f'{prefix}4k/record-{i:03}.webp'] = (3840, 2160)
-        self.assertEqual(len(expected), 410)
+        self.assertEqual(len(expected), 440)
         self.assertEqual(SERVER.historical_cover_static_assets(),
                          {'/' + name: (name, 'image/webp') for name in expected})
-        published = {name: source for name, source in WEB.static_allowlist().items() if name.startswith(prefix)}
+        published = {name: source for name, source in WEB.static_allowlist().items() if name.startswith((prefix, "assets/loading/chapters/"))}
         self.assertEqual(published, {name: name for name in expected})
         seen = set()
         for name, size in expected.items():
@@ -221,7 +222,12 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         self.assertEqual(static, {'/' + name: (name, 'image/webp') for name in expected})
         self.assertEqual({str(file.relative_to(ROOT / 'game'))
                           for file in (ROOT / 'game' / prefix).glob('*.webp')}, expected)
-        self.assertEqual(len(expected), 210)
+        self.assertEqual(len(expected), 259)
+        manifest = json.loads((ROOT / 'docs/verification/event-oils/manifest.json').read_text())
+        self.assertEqual(manifest['size'], [2172, 724])
+        scenes = manifest['scenes']
+        self.assertEqual(set(scenes), {Path(name).stem for name in expected})
+        self.assertEqual(len({item['source'] for item in scenes.values()}), len(expected))
         for scene in ('first-mission', 'cao-ren', 'second-mission'):
             self.assertIn(f'{prefix}historical-runan-{scene}.webp', expected)
         hashes = {}
@@ -231,6 +237,12 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 self.assertEqual((raw[:4], raw[8:12]), (b'RIFF', b'WEBP'))
                 self.assertEqual(self.backdrop_size(raw), (2172, 724))
                 digest = hashlib.sha256(raw).hexdigest()
+                record = scenes[Path(name).stem]
+                self.assertEqual(digest, record['output'])
+                self.assertRegex(record['source'], r'^[0-9a-f]{64}$')
+                if 'cover' in record:
+                    self.assertEqual(hashlib.sha256((ROOT / record['cover']).read_bytes()).hexdigest(),
+                                     record['coverSHA256'])
                 self.assertNotIn(digest, hashes, f'{name} duplicates {hashes.get(digest)}')
                 hashes[digest] = name
 

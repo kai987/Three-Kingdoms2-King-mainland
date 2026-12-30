@@ -1,0 +1,7 @@
+{
+  "base": "ad180fc0408236ca834a008a0794558485b10925",
+  "control": "The council family tab shows household records for the player only. There is no tree in individual profiles.",
+  "inputs": "Canonical catalog person_id and all existing kinship registers. Supplement documented ties without altering game eligibility. Current view's household, staff and officer records only. No inferred marriage from a shared surname or shared child.",
+  "tests": "All full and core scenario openings, both locales and 390px/desktop. Live, catalog, preview and generated people. All known generations reachable. No unresolved endpoints, duplicate person tiles per relationship, ancestry cycles, snapshot leaks, new simulation writes or per-turn family scans.",
+  "limits": "Only documented relationships. Distinguish game, literary, historical and adoptive records. No guessing unknown names, undocumented parents, death years or artwork."
+}

@@ -1,0 +1,602 @@
+[
+  {
+    "key": "xuxia",
+    "file": "docs/verification/works2/art/0.png",
+    "original": "26944a1db851f54341c98676a15e4fc870a2bbe0e674c2db5398ee7919af85d7",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      4,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-xuxia.webp",
+    "sha256": "df226a2f0f4bb71eae61825e34ffef2e3a542dfdf0e751c8657c692dac045520"
+  },
+  {
+    "key": "shaopi",
+    "file": "docs/verification/works2/art/0.png",
+    "original": "26944a1db851f54341c98676a15e4fc870a2bbe0e674c2db5398ee7919af85d7",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      366,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-shaopi.webp",
+    "sha256": "fb1ee5bfb60981cd8717c38eed8b79407d37fe249aadc727dcd1dcd72a9b9cf5"
+  },
+  {
+    "key": "tongque",
+    "file": "docs/verification/works2/art/0.png",
+    "original": "26944a1db851f54341c98676a15e4fc870a2bbe0e674c2db5398ee7919af85d7",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      728,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-tongque.webp",
+    "sha256": "c40fdb504d8230d2a30ce03e000ed8a6434c3771d82f40cef16e1abd67434df2"
+  },
+  {
+    "key": "jinhu",
+    "file": "docs/verification/works2/art/0.png",
+    "original": "26944a1db851f54341c98676a15e4fc870a2bbe0e674c2db5398ee7919af85d7",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      1090,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-jinhu.webp",
+    "sha256": "41fe181405cec12ff6ea1d9e47d68f315125618e719d54ed854d293077bb2854"
+  },
+  {
+    "key": "bingjing",
+    "file": "docs/verification/works2/art/1.png",
+    "original": "fee610184a469befdba2719f520564dea68ba7221bef5ed26b54c00c00ed9492",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      4,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-bingjing.webp",
+    "sha256": "f193aacd94b692f4fdc871d5830128011ba5ab87f2c15a0b0b7e0d3a03d01eb8"
+  },
+  {
+    "key": "lingyun",
+    "file": "docs/verification/works2/art/1.png",
+    "original": "fee610184a469befdba2719f520564dea68ba7221bef5ed26b54c00c00ed9492",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      364,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-lingyun.webp",
+    "sha256": "9ba6a3d5eb243b1fda827c430b5c21f7022e483d929dc87ca523904b3a347619"
+  },
+  {
+    "key": "shitou",
+    "file": "docs/verification/works2/art/1.png",
+    "original": "fee610184a469befdba2719f520564dea68ba7221bef5ed26b54c00c00ed9492",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      726,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-shitou.webp",
+    "sha256": "5fd79b5a23914cb37df457cc9eeb2a6d521da5727ea146f2a238eb22e281e2b0"
+  },
+  {
+    "key": "ruxu",
+    "file": "docs/verification/works2/art/1.png",
+    "original": "fee610184a469befdba2719f520564dea68ba7221bef5ed26b54c00c00ed9492",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      8,
+      1088,
+      1068,
+      356
+    ],
+    "out": "game/assets/event-scenes/works-ruxu.webp",
+    "sha256": "26deb68776764b3ec59280e401ad91c38e8d70bd5bafd30784e04cf127911a16"
+  },
+  {
+    "key": "dujiang",
+    "file": "docs/verification/works2/art/2.png",
+    "original": "4d9e673e17959f574df44ede07e1fe28deddbc571c088f25f92681c43036486c",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      4,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-dujiang.webp",
+    "sha256": "edb62598521533a7a6e5c5ce985304b250ea37c1e8118afcb97f1ef6dcfa09a3"
+  },
+  {
+    "key": "chengguo",
+    "file": "docs/verification/works2/art/2.png",
+    "original": "4d9e673e17959f574df44ede07e1fe28deddbc571c088f25f92681c43036486c",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      366,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-chengguo.webp",
+    "sha256": "de3b87bc4b8bae9e0b3110d81995c9b47d3dbafce31f9f88ef8d7c09ceb7abd3"
+  },
+  {
+    "key": "hefei",
+    "file": "docs/verification/works2/art/2.png",
+    "original": "4d9e673e17959f574df44ede07e1fe28deddbc571c088f25f92681c43036486c",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      728,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-hefei.webp",
+    "sha256": "657b5e6ab083efa03fc54841227af593acb97febffee7a23f2f16d2cd8b1c2d4"
+  },
+  {
+    "key": "huainan",
+    "file": "docs/verification/works2/art/2.png",
+    "original": "4d9e673e17959f574df44ede07e1fe28deddbc571c088f25f92681c43036486c",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      1090,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-huainan.webp",
+    "sha256": "60d5603ad41acc7cfdac587cab123ad25fe03756ee89833acc38cb64a9cb8f24"
+  },
+  {
+    "key": "baoxie",
+    "file": "docs/verification/works2/art/3.png",
+    "original": "c5fe8b00749db8fff6b02633cc591c622c2d65247c97e2669e381a77a60f4d85",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      4,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-baoxie.webp",
+    "sha256": "6f49d6b1d73d9c1175aa8b442c2332f33ab384b204a9e4c64c34e939e22f28f2"
+  },
+  {
+    "key": "ziwu",
+    "file": "docs/verification/works2/art/3.png",
+    "original": "c5fe8b00749db8fff6b02633cc591c622c2d65247c97e2669e381a77a60f4d85",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      364,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-ziwu.webp",
+    "sha256": "bb6c505d1183fe96f068758efb307471e299445f5d167e847243261284ab2dc8"
+  },
+  {
+    "key": "tangluo",
+    "file": "docs/verification/works2/art/3.png",
+    "original": "c5fe8b00749db8fff6b02633cc591c622c2d65247c97e2669e381a77a60f4d85",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      726,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-tangluo.webp",
+    "sha256": "c38cee008442f965f980d73c062683e116576928c955130f9d6211231b0ed768"
+  },
+  {
+    "key": "luoyang",
+    "file": "docs/verification/works2/art/3.png",
+    "original": "c5fe8b00749db8fff6b02633cc591c622c2d65247c97e2669e381a77a60f4d85",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      1090,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-luoyang.webp",
+    "sha256": "bafb309475bd785dfffca197c15d13141072eb4a501753bc94b57684a6360411"
+  },
+  {
+    "key": "lexiang",
+    "file": "docs/verification/works2/art/4.png",
+    "original": "198fd93bef417118133104083a642ff0c971b560c806684ae81e82a7f0ec2c76",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      4,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-lexiang.webp",
+    "sha256": "ceb43d98f07da7adec996e138f7f2ff7160188677956d26ae5a08eb808880265"
+  },
+  {
+    "key": "xiling",
+    "file": "docs/verification/works2/art/4.png",
+    "original": "198fd93bef417118133104083a642ff0c971b560c806684ae81e82a7f0ec2c76",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      366,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-xiling.webp",
+    "sha256": "8a02e14980f667bcf2e1c486eb56ceb20a67251c71c0b5a12f43cc2ce2487eb8"
+  },
+  {
+    "key": "qishan",
+    "file": "docs/verification/works2/art/4.png",
+    "original": "198fd93bef417118133104083a642ff0c971b560c806684ae81e82a7f0ec2c76",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      728,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-qishan.webp",
+    "sha256": "df5d373fa2d6a8ac38df798fe18250dbcaa494298093aacf1853251c05030572"
+  },
+  {
+    "key": "chencang",
+    "file": "docs/verification/works2/art/4.png",
+    "original": "198fd93bef417118133104083a642ff0c971b560c806684ae81e82a7f0ec2c76",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      1090,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-chencang.webp",
+    "sha256": "612f0b9ac10f544ecd98dddf18140de131915e2be223e13e2eeb3814f1f4726c"
+  },
+  {
+    "key": "jieting",
+    "file": "docs/verification/works2/art/5.png",
+    "original": "582ecc1836b09bd7345e41f80e589195e34932f2c122807497be7b325530fd74",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      8,
+      4,
+      1068,
+      356
+    ],
+    "out": "game/assets/event-scenes/works-jieting.webp",
+    "sha256": "553767d472d7b31723c080fe114be5314fc51eccd02498b3f0967c66fb6cd413"
+  },
+  {
+    "key": "longyou",
+    "file": "docs/verification/works2/art/5.png",
+    "original": "582ecc1836b09bd7345e41f80e589195e34932f2c122807497be7b325530fd74",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      368,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-longyou.webp",
+    "sha256": "79447d4d065efd45f2994c1acbb0cec4c878848c54108b785c3b8bcb94b338f0"
+  },
+  {
+    "key": "chishan",
+    "file": "docs/verification/works2/art/5.png",
+    "original": "582ecc1836b09bd7345e41f80e589195e34932f2c122807497be7b325530fd74",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      728,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-chishan.webp",
+    "sha256": "dc7d25ce4c8bffda716c3c43b453947b7e6babe93b165b2ef8c5efbb56858406"
+  },
+  {
+    "key": "lianhu",
+    "file": "docs/verification/works2/art/5.png",
+    "original": "582ecc1836b09bd7345e41f80e589195e34932f2c122807497be7b325530fd74",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      1090,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-lianhu.webp",
+    "sha256": "57fe377f42d2c63f073050a9a13bb5fa60a6870e2c3e9d1958813b3e7e6a8661"
+  },
+  {
+    "key": "taichu",
+    "file": "docs/verification/works2/art/6.png",
+    "original": "af6c9ce1177654333dd67997f24b8f1a0a50d469c133e8c50dc404bb144a988c",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      4,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-taichu.webp",
+    "sha256": "47d5954f17006d50233966dbd53cc27b960feef6a6149db853c2a1f6116d51c1"
+  },
+  {
+    "key": "zhaoming",
+    "file": "docs/verification/works2/art/6.png",
+    "original": "af6c9ce1177654333dd67997f24b8f1a0a50d469c133e8c50dc404bb144a988c",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      364,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-zhaoming.webp",
+    "sha256": "1d10faca810a8eaf262cfeb135844c830d80add06b60265a13017ee334588ca5"
+  },
+  {
+    "key": "jiuli",
+    "file": "docs/verification/works2/art/6.png",
+    "original": "af6c9ce1177654333dd67997f24b8f1a0a50d469c133e8c50dc404bb144a988c",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      728,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-jiuli.webp",
+    "sha256": "42c8591fd6395bdf22ee5ae7a24b3371a3c913e1ba03db5a681996c571439697"
+  },
+  {
+    "key": "shanhe",
+    "file": "docs/verification/works2/art/6.png",
+    "original": "af6c9ce1177654333dd67997f24b8f1a0a50d469c133e8c50dc404bb144a988c",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      1088,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-shanhe.webp",
+    "sha256": "a9fbd5be22e1e2e7b8ce4a3e5edf5602329f86eeb5b75904c858ee6aeb05e524"
+  },
+  {
+    "key": "zhuge",
+    "file": "docs/verification/works2/art/7.png",
+    "original": "9f6a97e4156978d9fe71115fadf5aa403080aac05d91d00c5078b8aa6f44591a",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      4,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-zhuge.webp",
+    "sha256": "8b699f5024577c9480a13e1ee25a96da077e78a558cbc8c9bcb62273835799d4"
+  },
+  {
+    "key": "jinniu",
+    "file": "docs/verification/works2/art/7.png",
+    "original": "9f6a97e4156978d9fe71115fadf5aa403080aac05d91d00c5078b8aa6f44591a",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      8,
+      364,
+      1068,
+      356
+    ],
+    "out": "game/assets/event-scenes/works-jinniu.webp",
+    "sha256": "835b737589b7d9173e669d34b23cea119542aa481b133e0fb0311c2c4a5980f6"
+  },
+  {
+    "key": "chencangroad",
+    "file": "docs/verification/works2/art/7.png",
+    "original": "9f6a97e4156978d9fe71115fadf5aa403080aac05d91d00c5078b8aa6f44591a",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      728,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-chencangroad.webp",
+    "sha256": "2618c6cb3d8f1bfd3d0fc7a3ca7bcec722698f76ae94ef0c725745b862d4357e"
+  },
+  {
+    "key": "chian",
+    "file": "docs/verification/works2/art/7.png",
+    "original": "9f6a97e4156978d9fe71115fadf5aa403080aac05d91d00c5078b8aa6f44591a",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      1088,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-chian.webp",
+    "sha256": "14e67a371df923dad9797472ea2beb156359f241a18924d1c49b3cce1052aeaa"
+  },
+  {
+    "key": "repair",
+    "file": "docs/verification/works2/art/8.png",
+    "original": "04ee26078ef7a3d1ead614ca38a2110bdd5e63c562e96f056d488d58a7e90806",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      4,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-repair.webp",
+    "sha256": "82eb632932282eb0a4f4b15ba8d3cfb8d9c5676ee7ac2520f13ce7f743390df7"
+  },
+  {
+    "key": "jiangroute",
+    "file": "docs/verification/works2/art/8.png",
+    "original": "04ee26078ef7a3d1ead614ca38a2110bdd5e63c562e96f056d488d58a7e90806",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      364,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-jiangroute.webp",
+    "sha256": "ba409e53f7156857ace4b29368f63545cc349bcd55c40317cfdb320be4792ece"
+  },
+  {
+    "key": "jianmen",
+    "file": "docs/verification/works2/art/8.png",
+    "original": "04ee26078ef7a3d1ead614ca38a2110bdd5e63c562e96f056d488d58a7e90806",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      728,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-jianmen.webp",
+    "sha256": "aa9293773a6d4657d7efd9bba879cc5b3c11099391b4c2e1f9aa8e8657e66d49"
+  },
+  {
+    "key": "hanle",
+    "file": "docs/verification/works2/art/8.png",
+    "original": "04ee26078ef7a3d1ead614ca38a2110bdd5e63c562e96f056d488d58a7e90806",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      1088,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-hanle.webp",
+    "sha256": "ca62ff4c7489d04f1393a341ea57b04a904663e8e5bc163f48d3c667d78ba819"
+  },
+  {
+    "key": "jiangzhou",
+    "file": "docs/verification/works2/art/9.png",
+    "original": "c62f8f11857beb3c8e7ac2e3faabe7bae27cf14f96e2911a3ce413811ae6081e",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      4,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-jiangzhou.webp",
+    "sha256": "a56c4703c339501b8ef2a0ffa6ab4093a67a30c9551a664a9a288f57c800b66b"
+  },
+  {
+    "key": "baidi",
+    "file": "docs/verification/works2/art/9.png",
+    "original": "c62f8f11857beb3c8e7ac2e3faabe7bae27cf14f96e2911a3ce413811ae6081e",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      366,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-baidi.webp",
+    "sha256": "d083baa7ec9f0d258b85f54872e165cfaa220732056260abca7502c8509e188c"
+  },
+  {
+    "key": "yangan",
+    "file": "docs/verification/works2/art/9.png",
+    "original": "c62f8f11857beb3c8e7ac2e3faabe7bae27cf14f96e2911a3ce413811ae6081e",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      14,
+      728,
+      1056,
+      352
+    ],
+    "out": "game/assets/event-scenes/works-yangan.webp",
+    "sha256": "ab7ce52245501fffb810fbc4805cd74350fafc6f9434a62e82279d9ab85c58a2"
+  },
+  {
+    "key": "yinping",
+    "file": "docs/verification/works2/art/9.png",
+    "original": "c62f8f11857beb3c8e7ac2e3faabe7bae27cf14f96e2911a3ce413811ae6081e",
+    "w": 1086,
+    "h": 1448,
+    "crop": [
+      12,
+      1088,
+      1062,
+      354
+    ],
+    "out": "game/assets/event-scenes/works-yinping.webp",
+    "sha256": "76271380d98c81b354ac69525a27bb23b9fa9adeba8a6df58f5c10bfe882726c"
+  }
+]

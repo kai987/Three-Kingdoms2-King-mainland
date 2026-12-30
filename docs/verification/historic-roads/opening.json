@@ -1,0 +1,1201 @@
+{
+  "options": {},
+  "rows": [
+    {
+      "file": "campaigns/184-02.json",
+      "sha256": "a55bbb60ab0c634baf8979ca4bfe817b2fa6e752bccb8902ed9e59394ad04fd3",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "792a42c7e512d650770a17e04ae441ebd4383e990b53aeeeece300471ac54dc2",
+          "new": "dc7c3b136a5bd14f660547a81c563a461a96b8a7f00ebf74181c95252e32e70f",
+          "edges": 379,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "6b1871bd8442d0b005bb2232226f83be54ff943af2d913b75ecb82ad9718ef1c",
+          "new": "c5f48cde39625d6b69b0822506b9c4403c071c8a3b74cffe04e8836409c843e0",
+          "edges": 486,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/188-06.json",
+      "sha256": "191695d614afd8e4cf5db7800c654234dfa2b93df75dc218e8edc7035a53eb33",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "ab69fa48b8ee8ab05aee5a7cbd7641bb1a9204218633c2cfd05381d7107a3e15",
+          "new": "36a32f80493f6bec37fd437253cbf0ee62cb4b816d90faae12d6e737eea2c25d",
+          "edges": 382,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "babca6402dcfec28d3a552d695be0cefd6cfad1828e6e0d142fa882f3bb81b77",
+          "new": "84ef12806bbb8beacaf31c4a041a4ac67b4055ea4714bbc610f88c76f6e538fd",
+          "edges": 489,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/190-01.json",
+      "sha256": "37e6976d93297b7b74dfcfc13456cb231a1b6dcce9b8d6b2f7f54a0676dc6e2a",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "eddb94010b70e342a923e8335b54b21d158e9f5a532a14413fbb3c889c3bb36f",
+          "new": "29d92595fca019461c2698e43e62eec8f7a4ac180311ca627234e8446b477d9c",
+          "edges": 382,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "0a73de26d899d741251f73fa96fef20431599ff79f32a1fe51fcc6ce3dcfa75f",
+          "new": "dcf9d7971ffb6fd541a8f956c2e9853d74dc64f77e338a7d4b2a7e9083119b03",
+          "edges": 489,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/191-10.json",
+      "sha256": "1831b5a866c37e2d891a23011828230dc0c5ae4f03d9b3d45e07146f845bb364",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "e73d16c17cf6d701d0908c26cf21b870a90eeffa8e708c3d6a171de0ed514017",
+          "new": "058189e2a1b65729ae13d2a4c9a0ab242914d0b1640969f059d0cbc93fcbc742",
+          "edges": 382,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "bfa2decb7b97004d2ec5ed9605ecff05724b786881186aee46afb063dbaceb07",
+          "new": "694e103ae2f33f382998c258f2e93e021271c763dc67cf0ad722470a9a669f47",
+          "edges": 489,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/194-06.json",
+      "sha256": "d1a459faa83974fcd7542c6937305bda742d4162e65796af7e7364a9367d8df5",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "064ff79e061b6946eedf330200e75d5ad73a9f8acdb9c3fe743a4e9599de7eb6",
+          "new": "35eb99ff5535559c3feeba63b213b01f3fd08b816b771dfbe72f0457a03baaa2",
+          "edges": 386,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "d301bd5548011b985b5d7b2c201d4b86cbb47776f591f1d53e052b67e7046667",
+          "new": "1bb0fa4f6423782ebe62c8e87f4db58ba8dcc4b3ea33b35e107064784527af65",
+          "edges": 493,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/196-06.json",
+      "sha256": "4564885c535c6439516021b8174b2517efd86cc09ebc4c10b4141d3a28adcfe5",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "0151221ac5ab9941ec0b01d5fd17b636e654260ce8deaed6aae8ab53a44a3858",
+          "new": "be3c692f174af62c82c237459a617854bb66173190cd6946ed1ad057c04cb682",
+          "edges": 401,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "6bbb646fe7541efef53144269a9221691f75f2946ced1008ac1a4cd0097b8587",
+          "new": "05483eae8e42e29c7b01a6ec23fe629d97199ebedbb76a50a24de28249240040",
+          "edges": 508,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/197-07.json",
+      "sha256": "a7686e7a11ec72702596020a5914a918a1bea2352cc00f8195a60330d43245c3",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "f3abdc5621fea0f714f062e2b81438fdbc626023f832535f148eb8fa3cf561d5",
+          "new": "47b2fd89c020495ffeb9ee1cb57371e9c8958c69477112c1ecf37b6e8cd680dd",
+          "edges": 417,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "eddb9ac91dab4a395d62db1d6c0d31e3019d9f8e046f0ce0433886b8c6a97c6d",
+          "new": "0e9a8e1606da58ef67d46dff92f3d657916de5485a0eebd483da93391feb7fca",
+          "edges": 524,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/198-03.json",
+      "sha256": "e13ee2140c73882ab90e8720ba87bf803bbddb0f87ab56e56fe8c435a9b43895",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "8183c8bf19e206b9d62cc973ccebabef6569669fb4a322ef50759794336d921a",
+          "new": "aac4e9d02f56f196317fed7a008ad2b34942c463b7998cf6e3f868605a5714e8",
+          "edges": 401,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "14dfe8765fd3a6a5b8964b7e1c72fb8f2bf15d615c39c75700b140ad1ccf59c7",
+          "new": "6e838c2b3a3e94c3d3a55014db0859aa6b5bdb5818f5c46677eb47f6b892c82c",
+          "edges": 508,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/200-01.json",
+      "sha256": "c2fb1d63db55abe6aa349cde6ef0531609f304504d263511166595395d0ed744",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "9e69168a9f1c273a5f7ebc6037e9c8836161f86a77782258dcfb82bd9ded255c",
+          "new": "ee2856ae15cc7ecab5561a8139a4016034b06d99c7ac92aa415465e15a86b89b",
+          "edges": 405,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "1d6837b6dd38a98de0392bc5147da81364a2810c572c51d7825f42bfac1ae18d",
+          "new": "13d11aff754ce5e84a48cbdee93726654717d539b50289b5f72d2285afc70f8d",
+          "edges": 512,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/201-05.json",
+      "sha256": "0808b3d0efdf680913df77dea0e02bd6d3eec5a46b1c9f21fa2ccaabe200bce4",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "ee1b6a40c5441446823684cab03d968a2f265aa763b7e5913ed76bec3fc6c393",
+          "new": "cc5ad892902960f10fb31ed3cbc3d676d24b12075aa8f161e48f6691af9c270a",
+          "edges": 421,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "8d81d4b499d2af9737beb4c87e3dc32f81c3fc434d9516a69051cb9695ac6fd2",
+          "new": "c9672a8e0722ebf8f6b93debc67a39eff09d586f43800d44cbfbd111c22e2551",
+          "edges": 528,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/202-06.json",
+      "sha256": "87bb0868fa6556171634c7ddcc96584813875ab5999fc8efbf9fc0548af6b2fc",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "f394b12abc0470cec8225307f5625980b21e6baf531cb4159be82e7e6627ea5c",
+          "new": "5b02583a81c9a2536ca15a0ab300df1b4cab836fd9f1fd0eb3dc18140b32106c",
+          "edges": 405,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "80772a905536022fb6bdf11820ee3fd9c603c792f7c9f79a187bb8834f37709f",
+          "new": "54d766d21f21e105de9fe0d9a064ce713ae997178de4ec1fd0a304a7e9e2e434",
+          "edges": 512,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/207-09.json",
+      "sha256": "a62b963d3085b25d0836b96747b1e36e83bc1b5be09bd0b0645e65cec6cc7334",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "9d80a552d85fb3d722e51ca4f809392ffb20bd417568c66bf783d9fa16d0f17f",
+          "new": "08d757b1a4977b1da6ab12ce792f99042faa6a6145a77b8f95f43430f548ffca",
+          "edges": 414,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "7bc51cbcc3689b83d76e210360106c9911df0831f14d703d58e8032f51dd0fbf",
+          "new": "eec25af3ac93b7624cf2bd857c47ddcae8984b28b80bc0279f7f6980a1c88415",
+          "edges": 521,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/208-10.json",
+      "sha256": "bc40941af0886a50cd0ac90e5064eb68bc4bf35bc5fa489b365c6cf6dd139b06",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "8ddae51090c7009761b3b902e629b2fdacdd70e1f48935dc87a41bceccc9411e",
+          "new": "e30cc12bb723bcae54c9ab7a5f1d11867dcb0f19c1a06cec1466fd800c8cbb7e",
+          "edges": 439,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "dea08bc939b8a98f15e887c085b0355b4464bbc28bef05b1f501376f265f3cb7",
+          "new": "3b3be561cbc76dc4a5726d466632cfdc4584c316cf0ff318f027b11c843a2d3e",
+          "edges": 546,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/209-06.json",
+      "sha256": "cb488e1a8da5f5f29718d100d155aee3b7460f4e75650e1576393952d35e6911",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "3f32d04e0c7707e0f8fde07c578ca36ba5a16af17e25add957400c949c435fd0",
+          "new": "d4bd40f9c8e32c4d0884690a23f08a50d1a759c8cde3e0a7e308254ca5f8747e",
+          "edges": 439,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "42a5908ae52aa555d22adf4c3b13f5b0031100399e19703f72478d784d6a026f",
+          "new": "9d500a5b40489129c49af76cf7fe6f699f06fd83d0c3ab25fd479dd94e1ca73a",
+          "edges": 546,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/210-11.json",
+      "sha256": "c47609cfa8e84c6cc3e4125039c1e52cbe2f23771e25ba06b27adb8b39ac4259",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "8e22e8220a99d442d1339c2e5b315f6b48f7fa51e49595f30d94c3e31c6df727",
+          "new": "33cc4c1325fdbbc9f02031f989010160bcce67fd1a8c507544f9aaf631d53ef3",
+          "edges": 439,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "b3d4d45ce5490ed613e6696bef70fb9870fad42f793aa76de8aee0a59fc16e36",
+          "new": "a5748bcb7bb6e7e811d9aef7e5e2f6ce41e934d7e3a4cf4857fcfc7688cf4569",
+          "edges": 546,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/211-07-tongguan.json",
+      "sha256": "6d3997783eec4e6c5a26c33d903f105019361167bd25054810db40c639f0548c",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "0ad570ff5470ef56d2d16dc1fec17fe78a9d206d6f8c1f3694f6f623e5c69fe1",
+          "new": "238da6dfffb2fb75fa76f67197001ac5d2d9f4184c98d564bb8cce3a82c8f63e",
+          "edges": 439,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "d66c4937ba83aa405c264bfb4ca475a9fcbe892c4ce6a9c8cbc980acec2ba53f",
+          "new": "ebcb3d9e20ff9c407d492d44debf066834361802686395fe7b4e82192a11cf9d",
+          "edges": 546,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/212-06.json",
+      "sha256": "628d9fd871d1025a46ba62ff9c2f2d60a3fc0c72b9cd237adacef9f691d5d02b",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "9b3a6011047310f9abd5f74e915927a918ba6005852009935129262830583901",
+          "new": "0485851c290c2ed98b0f390141b5c9e661c753d78da532b579f75aa779046a25",
+          "edges": 439,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "6673e7076e1db28a54965c0bcc094a6764adff9640c3353e0685ac1ecaa0aac6",
+          "new": "8e1880a474c11cfbaf2bdd9b95252a502562569046e834bd0c2d2e1c0309931b",
+          "edges": 546,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/212-12.json",
+      "sha256": "a0ced32b702538de07031e8c6e3021138770a5e9863959777b83e7c3d17b876c",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "ca605f95c0317a30a80a4e883a407bc8a8fe2087581b08fe862903c15a1f3fa1",
+          "new": "1f29d824d6c135afc7a267023510700957e270c2d99cfb060aac11df9204250f",
+          "edges": 439,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "b57dd9f65c66008a4f2d6a41bbc9013292b5f07ee7702729f9f751892fb79181",
+          "new": "9a59d385929136bd0bfa1826b25392c8b08dafee83d148a0ea22027b664513f2",
+          "edges": 546,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/215-08.json",
+      "sha256": "7319a16cd92a1e7a41cad356faf9e2c8014c29b9fb5e4da17df4d27eab954b84",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "2d7a49fa90275ef7115896811a3109256fa3b4af59b041fe3841e4b64b0b4705",
+          "new": "e7e9c2beaad96e60ec43bb135e4cb396fe69f398a62039d8a34ce6ce18f703a3",
+          "edges": 458,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "de8b93580a78e93e12bcec59c225eebb24046f61d1e2213a410f1377a1d00041",
+          "new": "cb1840d18267259a042298aa2deabe7fb4d29fe268af9fe1644dc05d1ade2fc7",
+          "edges": 565,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/217-07.json",
+      "sha256": "746932bdb11263a473c9f79c24f2f7335df568131c490bdf0093a52749715f46",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "bc0721b6b3f5944dc7f30a81da7596bc649a2fd3a59b100d05dbe2b4abc8f88a",
+          "new": "cda6f93e2798fc6d3dab0da55aa448200ff3bf8227e2374393f0e2e874e4d285",
+          "edges": 458,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "8e7311f31c74ab09b8a50a14c62576b3dc5de2f616ce5cae6d2232365f46d8b5",
+          "new": "340a4a4008693a098aec71e483a2f9cac268046e43b0dd9cb58334e8bc99a612",
+          "edges": 565,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/219-07.json",
+      "sha256": "cd46745b774dd791144a68bce60f04a58eb9b701b7694142637d279524bea87b",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "2cfeaaf162dec69d53b1bbf9a485a486a8212d7bb66293072f7bcbaa42e3bfbc",
+          "new": "4ef46f726325174963618e2cf0e8a04b08c296e799cf6bdddfb6de2e521bf23d",
+          "edges": 460,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "2dee76d0fdb38baa66f0f171973364a32046e98866b414b04f8b551b111d6064",
+          "new": "19968368cbffc25effe5ebd3bde53d52c8a18359c3b5bc9d7f0e616f8cc40a97",
+          "edges": 567,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/221-07.json",
+      "sha256": "b42f6b5280ecbe202f01be37cbe7738420bf33e60fad49244e75aa921bf50d69",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "b7e8c637eaacb062723e249cc92497591bcbc3055ec5e2c5f52964f15a793ba7",
+          "new": "5ee6a645de30713bfaeb40c46226111296b4d7ae7cf3f0e376e09499f37afe06",
+          "edges": 468,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "dffd208597810611844ca8b89562a8131290819fbb2f60f3419b5a765ec36e63",
+          "new": "0c56d24f7cff1a094f4ae6d8ee95cedc729cbdd2de7388321106037fcd5e394d",
+          "edges": 575,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/225-07.json",
+      "sha256": "a915dd3795be4262cab9ed7366b9c28bd385dbbc343c0ed9c1fce477b8fce6cd",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "5b6de7e8653707708ffea60c79655f1c6bb12330800f18fa5f15e9726d262021",
+          "new": "c93c416f07052f8bb890cb6d231d1ec89253b9aaf8659f4cdff55221417ff25a",
+          "edges": 474,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "0a5e7bb8db11eaf88ed31f7c9d1b493ee178e60d831668bcd63c53ff6b173f15",
+          "new": "376e2ca224adfbcf734028542b75533f4e5279677a3f74a068fd87da2d04e361",
+          "edges": 581,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/227-02.json",
+      "sha256": "2650e5e2ff94993e10d9aa41cc271ab0cca187e1a32069404407ed2a5204f84f",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "c1360168b5ae39454d89acc4c40581661de0a164f89d179339de6343ba6de4dd",
+          "new": "dfedfe570729586e3f9f6a45c33c6456c2abc29c4cc52c0add2347921564fea9",
+          "edges": 474,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "194ad8947327952fc0127f5b6608e8764c33fd297c25bb893b70bb481ba1d2d9",
+          "new": "f840cdfc6d1e7fd6dc09bba0d5b63d8c6f6f8fcca60db6ff65be235e8de6cec1",
+          "edges": 581,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/234-02.json",
+      "sha256": "79730ee541fc06847cc9938766875ab2d069dc9a83bf900bd701c486baef7a3e",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "72bde6f6820a7142565abc601d426a05060e542da9e2950ba54d5e3ab024863e",
+          "new": "5272d0f4e1a3f426fa247ae039c80b6b009fbce89a8b915c68209f25e828c784",
+          "edges": 475,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "717db0aac99e37cb50e8711d530cd784b3c48352d682c8995ad34a399fbecde1",
+          "new": "2025e0f8b708bb76aa89779f8a3e3cfc7274c6701687d80cd6d3d20d25df95ac",
+          "edges": 582,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/235-01.json",
+      "sha256": "b5a5556f754b42b726a6bb232250b61f3c0e52298df9249797e456666ef1ffef",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "5951f93b4583f143d67a6b32c7f25350703dfd306e5b102736a19b7f64384faa",
+          "new": "63c12d93cd37f60af3b7b070247a3c678d4ec550acfd36a8783d43924ea61c5b",
+          "edges": 474,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "5f4fa55a66d04d86fc500008dfa1a63a826919221c9e0149f8029bbfc1fd7e1d",
+          "new": "6cc1302bbed01ed4c3034b9f61e5040d98b3fcab40ef2d6291cbd413a45abf00",
+          "edges": 581,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/238-01.json",
+      "sha256": "ad7757db675493d1eae56595f53933cb82bf44cea0c17dfa8e1c956cca084f78",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "e31da922b0f8fd4c2aa32801d8db0a488325a99c1ff66f6b0b49d8509232d934",
+          "new": "6dbba0fb1eecf6dd09694308b0d28c46663f8a9890986257dd35059c434fd45e",
+          "edges": 475,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "02a297d81d6ff41caa676abc9ffa79ae5cb9a9a69747ec8d893afe2b352f6f7a",
+          "new": "a02af42401e2d022a813a9a9c13236f5923e9389f8156c1bacbefe7c24e6a0f6",
+          "edges": 582,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/249-01.json",
+      "sha256": "7f5b1e04c4c1f452a21ea566eb5f80e80bfe171e30ac4eb3ff863a1ddcedac10",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "d9bb713836e2180e7309a4e27095e7dc4e014aca02e4e872d88d13317facaf61",
+          "new": "590a7fb0215fc141f062487270a41935f75b5c04322a6735cab2057b30d5362f",
+          "edges": 480,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanjia:yuexi:maoniu",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "99651e7273612fee27a47f36c34c2ec890ea5190b17282550867cc3a0fadd585",
+          "new": "142e948b9b3f27d39c99a34037b0d75463a045d69e564042bca20c1a06e2f293",
+          "edges": 587,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanjia:yuexi:maoniu",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "campaigns/263-05.json",
+      "sha256": "aad2e71843f78ac5eb788df2d80d94cdaf75699d8235ca204649ecd6ec20e484",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "d43dc719dbfd790a1ff7c11607872c1820be45cc53de318ac8711847b8266233",
+          "new": "3ee15672806eb5cfa2823ad1f73f1257f61192bda7b9b8a5de7d9b6b208ac489",
+          "edges": 474,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanjia:yuexi:maoniu",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "9096fb2b67199bb3c6ab362a08c28a51a1749b858fc89121814b04859b353bba",
+          "new": "c8aacf3d889d1ec25274db17cc3b03437153b26fbc2a147a6450a9cba98446c7",
+          "edges": 581,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanjia:yuexi:maoniu",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "supplements/279-11.json",
+      "sha256": "8de4ac1cedf8e8b3ba4250acaf5869c190cb11d40c47f5d79f0b91e85c41328e",
+      "comparisons": [
+        {
+          "full": false,
+          "base": "aea08d48c6755cb5cb32ecdaa20eda0af1f001ec05174a511b9027d1463ab6c2",
+          "new": "09c051a88b08324f9f68b00ce489fa1722b14c2a48b3124ad9d00c082a41fa4a",
+          "edges": 503,
+          "added": [
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanjia:yuexi:maoniu",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        },
+        {
+          "full": true,
+          "base": "0e66b35b0a1cc0669aee75e451cbcdc20e6712163789776d8e8150de5ab5e825",
+          "new": "2b320f71415a19d689226702f40b381aade7382f3de5fc6351c202274020a3ed",
+          "edges": 610,
+          "added": [
+            "dunhuang:cheshi:xindao",
+            "dunhuang:shanshan:nandao",
+            "fanyang:dai:puyin",
+            "guiyang:nanhai:qitian",
+            "hanjia:yuexi:maoniu",
+            "hanzhong:jingzhao:tangluo",
+            "hefei:danyang:ruxu:river",
+            "henei:shangdang:baixing",
+            "jingzhao:nanyang:wuguan",
+            "kuaiji:jianan:minyue",
+            "qianwei:yuexi:anshang"
+          ]
+        }
+      ]
+    }
+  ]
+}

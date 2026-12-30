@@ -1,0 +1,25 @@
+test_fixed_ids_family_and_age_boundaries (test_remake_han_autonomy.LocalCivilianTests.test_fixed_ids_family_and_age_boundaries) ... ok
+test_flood_arrival_and_closed_road_conserve_people (test_remake_han_autonomy.LocalCivilianTests.test_flood_arrival_and_closed_road_conserve_people) ... ok
+test_no_command_pool_and_same_month_reentry (test_remake_han_autonomy.LocalCivilianTests.test_no_command_pool_and_same_month_reentry) ... ok
+test_relief_debits_and_hunger (test_remake_han_autonomy.LocalCivilianTests.test_relief_debits_and_hunger) ... ok
+test_two_month_reserve_damage_war_and_bidirectional_intake (test_remake_han_autonomy.LocalCivilianTests.test_two_month_reserve_damage_war_and_bidirectional_intake) ... ok
+test_actual_convoy (test_remake_historic_roads.HistoricalNetwork.test_actual_convoy) ... ok
+test_guards_tolls_repairs_and_conservation (test_remake_historic_roads.HistoricalNetwork.test_guards_tolls_repairs_and_conservation) ... ok
+test_named_works_and_old_save (test_remake_historic_roads.HistoricalNetwork.test_named_works_and_old_save) ... ok
+test_once_only_and_opening (test_remake_historic_roads.HistoricalNetwork.test_once_only_and_opening) ... ok
+test_parallel_departure_and_saving (test_remake_historic_roads.HistoricalNetwork.test_parallel_departure_and_saving) ... ok
+test_route_order_and_passage (test_remake_historic_roads.HistoricalNetwork.test_route_order_and_passage) ... ok
+test_compatibility_and_invalid_option_rollback (test_remake_seasonal_pay.SeasonalPay.test_compatibility_and_invalid_option_rollback) ... ok
+test_guards_and_reserves (test_remake_seasonal_pay.SeasonalPay.test_guards_and_reserves) ... ok
+test_one_extension_after_regular_relief_and_no_overpayment (test_remake_seasonal_pay.SeasonalPay.test_one_extension_after_regular_relief_and_no_overpayment) ... ok
+test_one_income_view_and_fresh_next_read (test_remake_seasonal_pay.SeasonalPay.test_one_income_view_and_fresh_next_read) ... ok
+test_public_granary_schedule_reuses_only_production (test_remake_seasonal_pay.SeasonalPay.test_public_granary_schedule_reuses_only_production) ... ok
+test_reverse_legs_omitted_only_from_single_origin_search (test_remake_seasonal_pay.SeasonalPay.test_reverse_legs_omitted_only_from_single_origin_search) ... ok
+test_settlement_guard_and_hardship (test_remake_seasonal_pay.SeasonalPay.test_settlement_guard_and_hardship) ... ok
+test_single_call_per_dated_leg_and_correct_reverse_denial (test_remake_seasonal_pay.SeasonalPay.test_single_call_per_dated_leg_and_correct_reverse_denial) ... ok
+test_unavailable_match_does_not_draw_or_charge (test_remake_seasonal_pay.SeasonalPay.test_unavailable_match_does_not_draw_or_charge) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 16.786s
+
+OK

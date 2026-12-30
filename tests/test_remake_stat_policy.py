@@ -235,7 +235,10 @@ class CampaignStatPolicyTests(unittest.TestCase):
                 faction = next(iter(catalog.factions))
                 session.command('new', dict(scenario=catalog.data['id'], faction=faction, seed=2026), session.revision)
                 game = session.game
-                starts = {catalog.ids[row['person_id']]: row for row in catalog.data['initial_officers']}
+                from campaign_fixtures import deferred_posts
+                deferred = deferred_posts(catalog)
+                starts = {catalog.ids[row['person_id']]: row for row in catalog.data['initial_officers']
+                          if row['person_id'] not in deferred}
                 for ident, officer in game.state.officers.items():
                     person = catalog.by_id[ident]
                     policy = person['initialization']

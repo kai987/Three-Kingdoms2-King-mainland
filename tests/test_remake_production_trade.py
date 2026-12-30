@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'source'))
 from remake import (agriculture as ag, battle_command, cattle_freight as cf,
                     cattle_market as cm, cattle_routes as cr, command_books,
-                    domestic as d, dynamic_diplomacy, specialists as jobs)
+                    domestic as d, dynamic_diplomacy, market_borders, specialists as jobs)
 from remake.errors import GameError
 from remake.session import CampaignSession
 
@@ -30,6 +30,15 @@ class ProductionTrade(unittest.TestCase):
     def order(self,action,city='jiangxia',**params):
         self.g.command('strategy',dict(action=action,city=city,**params),self.g.revision)
         return self.g.state
+
+    def test_valley_market_frontiers(self):
+        for date in market_borders.EDITIONS:
+            self.assertTrue(market_borders.adjacent(date,'donglai','beihai'))
+            self.assertEqual(market_borders.adjacent(date,'jiujiang','guangling'),date<22107)
+            self.assertFalse(market_borders.adjacent(date,'mokji','gaya'))
+        state = self.enable()
+        graph = cr.network(self.g, state, state.cities['beihai'].owner)
+        self.assertTrue(cr.shared(self.g, graph.edges['beihai','beihai:donglai:land']))
 
     def enable(self):
         return self.order('enable_freight')

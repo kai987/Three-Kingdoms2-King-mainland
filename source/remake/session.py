@@ -2,7 +2,8 @@
 from copy import deepcopy
 from threading import RLock
 from .view_transport import encoding
-from . import agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from . import women_debut, agriculture, southern_xiongnu, survey_march, world_campaign, city_development, domestic, economy_rules, grain_units, military_budget, payroll
+from . import historic_roads
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import administrative_name,city_names,map_names,campaign_presentation,faction_colors
 from .city_economy import (absent_troops, frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -68,7 +69,8 @@ def faction_resources(catalog, state=None):
         for row in data['initial_officers']:
             owner = data['initial_owners'][row['city']]
             if owner in totals:
-                totals[owner]['troops'] += troops[row['person_id']]
+                field = 'reserves' if women_debut.early(catalog, catalog.ids[row['person_id']], data['start_year']) else 'troops'
+                totals[owner][field] += troops[row['person_id']]
     return totals
 
 
@@ -87,7 +89,8 @@ def faction_officer_counts(catalog, state=None):
     else:
         for row in catalog.data['initial_officers']:
             owner=catalog.data['initial_owners'][row['city']]
-            if owner in members:members[owner].add(row['person_id'])
+            if owner in members and not women_debut.early(catalog, catalog.ids[row['person_id']], catalog.data['start_year']):
+                members[owner].add(row['person_id'])
     return {key:len(people) for key,people in members.items()}
 
 
@@ -97,7 +100,7 @@ def preview_city_history(catalog):
     for city, history in catalog.data.get('city_history', {}).items():
         hints = {key: history[key] for key in ('neutral_label', 'summary_i18n', 'detail_ja', 'chronology', 'authority_184')
                  if key in history}
-        if city == 'yan' and 'administrative_names' in history:
+        if city in ('yan', 'piling', 'xiangcheng') and 'administrative_names' in history:
             hints['administrative_names'] = history['administrative_names']
         basis = history.get('opening', {}).get('basis')
         if basis:
@@ -190,7 +193,7 @@ class CampaignSession:
         month=date.month if self.game.state else date['start_month']
         names=city_names(self.game.catalog,year,month)
         result['catalog']['cities']=[dict(c,name=names[c['id']],administrative_name=administrative_name(self.game.catalog.data,c,year,month)
-                                          if c['id']=='yan' else c['name'])
+                                          if c['id'] in ('yan', 'piling', 'xiangcheng') else c['name'])
                                      for c in result['catalog']['cities']]
         result['catalog']['map_presentation']=campaign_presentation()
         profiles=profiles_at(self.game.catalog.data,year,month)
@@ -243,6 +246,10 @@ class CampaignSession:
             if 'taxation' in state.extension:
                 from . import taxation
                 tax_index = taxation.batch(self.game,state)
+            from . import han_autonomy
+            if han_autonomy.FIELD in state.extension:
+                result['catalog']['local_budgets']={k:deepcopy(r) for k,r in state.extension[han_autonomy.FIELD]['cities'].items()
+                                                     if han_autonomy.local(state,k)}
             balances, details = {}, {}
             for key, city in state.cities.items():
                 town = town_level(self.game, state, key)
@@ -250,7 +257,7 @@ class CampaignSession:
                 factors = city_development.agriculture_details(self.game, state, key, town)
                 withheld = 0
                 movement = 0
-                if menu and tax_index:
+                if menu and tax_index and city.owner!='neutral':
                     q = taxation.preview(self.game,state,city,tax_index,development[key],menu,factors,
                                          upkeep[key],result['catalog']['city_labor'].get(key,{}))
                     withheld = q['rebate']+q.get('outside',0)
@@ -259,7 +266,8 @@ class CampaignSession:
                 bonus = domestic.earned_grain(state, key, harvest) if city.owner != 'neutral' else 0
                 population = development[key]['population']
                 production = sum(menu['output'])-menu['retained'] if menu else income[key]['grain']
-                balance = grain_balance(production + bonus - withheld, upkeep[key], city.owner,
+                owner='prefecture' if han_autonomy.local(state,key) else city.owner
+                balance = grain_balance(production + bonus - withheld, upkeep[key], owner,
                                         population, town=town, state=state)
                 balance['net'] += movement
                 balances[key] = balance
@@ -376,8 +384,7 @@ class CampaignSession:
                                            'year':c.data['start_year'],'month':c.data['start_month'],
                                            'configured':c.data.get('coverage',{}).get('configured_profiles',8),
                                            'capacity':c.rules.city_officer_capacity,
-                                           'serving':len(c.data['initial_officers']),
-                                           'free':len(c.data.get('initial_free_officers',[])),
+                                           'free':women_debut.opening_free_count(c),
                                            'main_scenario':c.data.get('main_scenario'),
                                            'initial_owners':dict(c.data['initial_owners']),
                                            'active_cities':list(c.data['active_cities']),
@@ -400,6 +407,10 @@ class CampaignSession:
                                            'factions':[dict(f, ruler_person_id=c.by_id[c.data['faction_rulers'][f['id']]]['person_id'])
                                                        for f in visible_factions(c)]} for c in self.catalogs.values()]
             for row in self._opening_previews:
+                counts = row['faction_officers']
+                row['serving'] = sum(counts.values())
+                for faction in row['factions']:
+                    faction['initial_officers'] = counts[faction['id']]
                 data=self.catalogs[row['id']].data
                 if self._world_pack:
                     row['steppe']=southern_xiongnu.opening(data)
@@ -433,6 +444,15 @@ class CampaignSession:
                     raise GameError('操作参数无效。')
                 base=self.catalogs[scenario]
                 catalog=self.surveyed_catalog(self.world_catalog(base) if full else base)
+                if 'historic_roads' in payload:
+                    if payload['historic_roads'] is not True or not catalog.data.get('chencang_road'):
+                        raise GameError('歷史道路選項無效。')
+                    catalog=historic_roads.apply(catalog)
+                if 'historical_women' in payload:
+                    from . import historical_women
+                    if payload['historical_women'] is not True:
+                        raise GameError('史實女性人物選項無效。')
+                    catalog=historical_women.apply(catalog)
                 candidate=Campaign(catalog, record_journal=self.record_journal)
                 candidate.revision=self.revision
                 result=candidate.command(kind,payload,revision)
@@ -456,6 +476,7 @@ class CampaignSession:
                 raise GameError('请选择本剧本开放的城池。')
             officers=[]
             stocks,troops=c.opening_garrisons
+            stock=grain_units.stocks(stocks[city])
             from .equipment import initial_view
             from .city_development import opening_view
             from .facilities import opening_view as opening_facilities
@@ -463,6 +484,9 @@ class CampaignSession:
             for row in d['initial_officers']:
                 if row['city']!=city:continue
                 ident=c.ids[row['person_id']];profile=c.profiles[ident]
+                if women_debut.early(c,ident,d['start_year']):
+                    stock['reserves']+=troops[row['person_id']]
+                    continue
                 person=c.by_id[ident]
                 officers.append(dict(id=ident,person_id=row['person_id'],name=c.name(ident),martial_strength=profile.martial_strength,
                                      leadership=profile.leadership,intellect=profile.intellect,politics=profile.politics,virtue=profile.virtue,troops=troops[row['person_id']],
@@ -483,7 +507,7 @@ class CampaignSession:
             frontier=frontier_outposts_view(d).get(city)
             active = sum(o['troops'] for o in officers)
             upkeep = garrison_grain_cost(d, city, d['start_year'], d['start_month'], active,
-                                        grain_units.stocks(stocks[city])['reserves'])
+                                        stock['reserves'])
             balance = grain_balance(income['grain'], upkeep, owner, development['population'], town=facilities['town'])
             factors = city_development.agriculture_details(preview_game, None, city, facilities['town'], opening=development)
             agriculture = None
@@ -501,7 +525,7 @@ class CampaignSession:
                     terrain=c.map_cities[city].get('terrain'),officers=officers,agriculture=agriculture,
                     profile=profile_at(d,city,d['start_year'],d['start_month']),income=income, grain_balance=balance,
                     history=d.get('city_history',{}).get(city),frontier_outpost=frontier,
-                    **grain_units.stocks(stocks[city])))
+                    **stock))
 
     def _check_map_revision(self, revision):
         if (not isinstance(revision, str) or not 1 <= len(revision) <= 16
@@ -519,6 +543,14 @@ class CampaignSession:
             if good in ('dried_meat','dried_fish','livestock'):
                 from .food_trade import offers as inquiry
             return dict(revision=self.revision,offers=inquiry(self.game,self.game.state,city,good,int(count),direction))
+
+    def lineage(self, revision):
+        from .households import pending_cards
+        with self.lock:
+            self._check_map_revision(revision)
+            if self.game.state is None:
+                raise GameError('查询参数无效。')
+            return dict(revision=self.revision, people=pending_cards(self.game, self.game.state))
 
     def military_map(self, revision):
         """Read a single committed campaign revision only on the military tab."""
@@ -654,6 +686,22 @@ class CampaignSession:
 
     def _save_catalog(self, base, digest):
         """Match immutable opening and route IDs before rebuilding any earlier roster."""
+        from . import historical_women
+        for full in (False,True):
+            parent = world_campaign.identity(base.sha256) if full else base.sha256
+            regular = survey_march.identity(parent,punjab=full)
+            for roads in (False,True):
+                if roads and not base.data.get('chencang_road'):
+                    continue
+                key = historic_roads.identity(regular) if roads else regular
+                if digest==historical_women.identity(key):
+                    current=self.surveyed_catalog(self.world_catalog(base) if full else base)
+                    return historical_women.apply(historic_roads.apply(current) if roads else current)
+        if base.data.get('chencang_road'):
+            for full in (False,True):
+                parent = world_campaign.identity(base.sha256) if full else base.sha256
+                if digest == historic_roads.identity(survey_march.identity(parent,punjab=full)):
+                    return historic_roads.apply(self.surveyed_catalog(self.world_catalog(base) if full else base))
         def routes(key, full=False):
             if digest == key:
                 return 'plain'
@@ -672,6 +720,14 @@ class CampaignSession:
             return routes(world_campaign.identity(key), full=True), True
 
         variant, full = match(base.sha256)
+        if not variant and base.data.get('chencang_road'):
+            variant, full = match(base.pre_roads_sha256)
+            if variant:
+                base = Catalog(base.path, playable=True, previous_roads=True)
+        if not variant and base.data.get('diannong_seats'):
+            variant, full = match(base.pre_seats_sha256)
+            if variant:
+                base = Catalog(base.path, playable=True, previous_seats=True)
         if not variant and base.data.get('han_authorities'):
             variant, full = match(base.pre_authorities_sha256)
             if variant:
@@ -690,15 +746,24 @@ class CampaignSession:
         if variant:
             catalog = self.world_catalog(base) if full else base
         elif self._world_pack:
-            for legacy in (12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, True):
-                original = world_campaign.identity(base.sha256, legacy)
+            for legacy in (13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, True):
+                key = getattr(base, 'pre_roads_sha256' if legacy == 13 else 'pre_seats_sha256', base.sha256)
+                original = world_campaign.identity(key, legacy)
                 if legacy < 7 and digest != original:
                     continue  # No surveyed routes in these worlds.
                 variant = routes(original, full=True)
+                # World 13 also shipped before the two mainland farming seats.
+                if not variant and legacy == 13 and base.data.get('diannong_seats'):
+                    variant = routes(world_campaign.identity(base.pre_seats_sha256, legacy), full=True)
+                    if variant:
+                        base = Catalog(base.path, playable=True, previous_seats=True)
                 if variant:
                     catalog = world_campaign.expand(base, self._world_pack, legacy=legacy)
                     break
             else:
+                # Pre-survey file hashes refer to the original graph.
+                if base.data.get('diannong_seats'):
+                    return Catalog(base.path, playable=True, previous_seats=True)
                 return base  # Campaign.load_save checks historical file hashes.
         else:
             return base

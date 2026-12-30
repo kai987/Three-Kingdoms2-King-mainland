@@ -9,7 +9,7 @@ from .errors import GameError
 from . import grain_units, historical_campaigns, history_arc, observer, southern_mission, three_visits
 from . import ability_review, battle_command, battle_experience, field_ambush, scholarship
 from . import presentation, equipment, command_books, battle_grid, siege, battle_allegiance, battle_services, officer_relations, battle_supply, battle_conditions, battle_placement, battle_auto_deployment
-from . import battle_reinforcements, route_hazards
+from . import battle_reinforcements, route_hazards, women_debut
 from .officers import (YearState, experience_tier, initialize_officer, integer,
                        recruitment_loyalty, select_deployment, year_state,
                        parse_officer_ref, deserialize_officer_ref, ref_sort_key, is_generated_ref, appearance_values)
@@ -35,7 +35,7 @@ TACTICS = (
 
 class ExpandedCampaign:
     def _initialize_expansion(self, state):
-        state.extension = {'free_locations': {}, 'officer_actions': {},
+        state.extension = {women_debut.FIELD: {}, 'free_locations': {}, 'officer_actions': {},
                            'leaders': dict(self.catalog.data['faction_rulers']),
                            'ended_factions': [], 'ai_queue': [], 'ai_cursor': 0,
                            'ai_attacks': 0, 'ai_reports': [], 'outcome': None, 'pending_succession': {}}
@@ -43,6 +43,8 @@ class ExpandedCampaign:
         # at scenario start. Later entry still uses the normal annual rules.
         for row in self.catalog.data.get('initial_free_officers', []):
             pid = row['person_id']; ident = self.catalog.ids[pid]
+            if women_debut.early(self.catalog, ident, state.year):
+                continue
             if ident in state.officers or row['city'] not in state.cities:
                 raise ValueError('duplicate or unlocated initial free officer')
             state.officers[ident] = initialize_officer(
@@ -79,7 +81,11 @@ class ExpandedCampaign:
                 rulers[officer.person_id] = (owner, city.id if city and city.owner == owner else None)
 
         children = {}
-        for parent, child in succession.parent_child_pairs():
+        pairs=succession.parent_child_pairs()
+        if self.catalog.data.get('historical_women'):
+            from . import historical_women
+            pairs.extend((a,b) for kind,a,b in historical_women.family() if kind=='parent_child')
+        for parent, child in pairs:
             if parent in rulers:
                 children.setdefault(child, []).append(rulers[parent])
         return children
@@ -89,11 +95,15 @@ class ExpandedCampaign:
         from . import dated_events
 
         ruler_children = self._ruler_child_appearance_cities(state)
+        if women_debut.FIELD in state.extension:
+            women_debut.advance(self, state, ruler_children)
         foundings = state.extension.get('dated_events', {}).get('foundings', {})
         founding_members = {person_id for rule in dated_events.foundings(self.catalog)
                             if rule['id'] not in foundings for person_id in rule['members']}
         for ident, row in self.catalog.by_id.items():
             if ident in state.officers or self.catalog.profiles[ident].missing:
+                continue
+            if women_debut.FIELD in state.extension and women_debut.early(self.catalog, ident, state.year):
                 continue
             person = self.catalog.definitions[row['person_id']]
             city = self.catalog.data['appearance_locations'].get(person.person_id)
@@ -159,6 +169,9 @@ class ExpandedCampaign:
                         and person.death_year is not None
                         and person.death_year >= self.catalog.data['start_year'])
         person = three_visits.runtime_definition(state, person)
+        if women_debut.FIELD in state.extension and self.catalog.ids.get(person.person_id) in self.catalog.women:
+            person = replace(person, service_year=person.birth_year + women_debut.SERVICE)
+            return year_state(person, state.year, ignore_death=ignore_death)
         correction = self.catalog.appearance_year_corrections.get(person.person_id)
         if correction and correction[0] <= state.year < correction[1]:
             ident = self.catalog.ids[person.person_id]
@@ -334,7 +347,7 @@ class ExpandedCampaign:
                           supply_detour=supply_detour)
 
     def _start_expanded_battle(self,state,source,target,ids,*,paid=False,march_supply=None,arrival_city=None,
-                               manual_deployment=False,coalition=None,empty_capture_actor=None):
+                               manual_deployment=False,coalition=None,empty_capture_actor=None,arrival_road=None):
         if not paid: command_books.require(state, source.owner, 'depart')
         if coalition is None:
             selected=select_deployment(source.roster,ids,state.officers)
@@ -353,12 +366,19 @@ class ExpandedCampaign:
         def units(ids): return [{'id':i,'troops':state.officers[i].troops,'start':state.officers[i].troops,'martial':state.officers[i].profile.martial_strength} for i in ids]
         support={str(i):{'health':state.officers[i].health,'energy':18,'stunned':0,'guard':0} for i in [*selected,*defenders]}
         from .domestic import unit_morale
-        from . import seismic_damage, epidemic_effects
+        from . import seismic_damage, epidemic_effects, public_works
+        wall_bonus = public_works.benefit(state, target.id, 'fort')
+        if arrival_road and self.catalog.data.get('historic_roads'):
+            from . import road_stations
+            wall_bonus += road_stations.defence(state,target.id,arrival_road)
+        road_bonus = (public_works.road_bonus(state, source.id, target.id, route=arrival_road)
+                      if source.id == 'hanzhong' else 0)
         penalty = seismic_damage.spirit_penalty(seismic_damage.wall_loss(state, target.id))
         attacking = epidemic_effects.battle_penalty(state,source.id,target.id,source.owner)
         defending = epidemic_effects.spirit_penalty(state,target.id,target.owner)
         for ident in [*selected,*defenders]:
-            support[str(ident)]['morale']=unit_morale(self,state,ident)
+            bonus = road_bonus // 2 if ident in selected else wall_bonus
+            support[str(ident)]['morale'] = min(100, unit_morale(self, state, ident) + bonus)
             if ident in selected and paid:
                 spirit = state.extension.get('domestic', {}).get('march_spirit', {}).get(str(ident), 100)
             else:
@@ -1181,7 +1201,7 @@ class ExpandedCampaign:
             owner_city=next(city for city in state.cities.values() if ident in city.roster.officer_ids)
             owner_city.reserves+=amount;owner_city.roster.officer_ids.remove(ident)
             o=state.officers[ident];o.faction_id=None;o.loyalty=0;o.troops=0
-            state.extension['free_locations'][key]=owner_city.id
+            diplomacy.displace(state, key, owner_city.id, owner_city.owner)
         withdrawing = None
         if b['outcome']=='victory':
             selected=[u['id'] for u in b['attackers'] if str(u['id']) not in x['surrenders']]
@@ -1206,7 +1226,7 @@ class ExpandedCampaign:
                           captor=captor,origin=b['defender']))
                     target.reserves+=o.troops;o.troops=0;o.faction_id=None;o.loyalty=0
                     if not held:
-                        state.extension['free_locations'][str(ident)]=target.id
+                        diplomacy.displace(state, str(ident), target.id, b['defender'])
             recalled = x.get('runan_columns', {})
             occupiers=[ident for ident in selected if state.officers[ident].faction_id==captor
                        and not (str(ident) in recalled and runan_campaign.displaced(state, captor, recalled[str(ident)]))]
@@ -1480,6 +1500,13 @@ class ExpandedCampaign:
                         next_year=next((yr for yr, _ in track if yr > date), None))
                     if officer is None:
                         entry['intellect'] = stage
+            if ident in self.catalog.women:
+                entry.update(debut=person.birth_year + women_debut.DEBUT, service=person.birth_year + women_debut.SERVICE)
+                waiting = state and state.extension.get(women_debut.FIELD, {}).get(str(ident))
+                if waiting and date < entry['debut']:
+                    entry.update(year_state='not_appeared', alive=None, location=None)
+                elif waiting:
+                    entry.update(year_state='uncommissioned', location=waiting['city'])
             if runan_refuge and person.person_id == runan_campaign.GONG_DU:
                 entry['retirement_reason'] = 'whereabouts_unknown'
             if str(ident) in prisoners:
@@ -1495,6 +1522,13 @@ class ExpandedCampaign:
         x=state.extension
         fields={'free_locations','officer_actions','leaders','ended_factions','ai_queue','ai_cursor','ai_attacks','ai_reports','outcome','travel','difficulty','ai_strategy','events','civil_staff','pending_succession','domestic','logistics','treasury','facilities','equipment','command_books'}
         from . import road_disasters, public_granary
+        if 'han_autonomy' in x:
+            from . import han_autonomy
+            fields.add(han_autonomy.FIELD)
+            han_autonomy.validate(self,state)
+        if women_debut.FIELD in x:
+            fields.add(women_debut.FIELD)
+            women_debut.validate(self, state)
         if 'households' in x:
             from . import households
             fields.add(households.FIELD)
@@ -1520,6 +1554,10 @@ class ExpandedCampaign:
             from . import operations
             fields.add(operations.FIELD)
             operations.validate(self, state)
+        if 'civic_affairs' in x:
+            from . import civic_affairs
+            fields.add(civic_affairs.FIELD)
+            civic_affairs.validate(self, state)
         if 'grain_delivery' in x:
             from . import grain_delivery
             fields.add(grain_delivery.FIELD)
@@ -1612,7 +1650,10 @@ class ExpandedCampaign:
             ident=deserialize_officer_ref(key,self.catalog.rules)
             if str(ident)!=key or ident not in state.officers or city not in state.cities or state.officers[ident].faction_id is not None:raise ValueError('free officer location')
         prisoners=x.get('diplomacy',{}).get('prisoners',{})
+        waiting=x.get(women_debut.FIELD,{})
         for ident,o in state.officers.items():
+            if o.faction_id is None and str(ident) in waiting:
+                continue
             if (o.alive and o.faction_id is None and str(ident) not in x['free_locations']
                     and str(ident) not in prisoners):raise ValueError('unlocated free officer')
             if o.alive and self._runtime_year_state(state, self.person_definition(state, ident)) not in {YearState.AVAILABLE,YearState.DEATH_YEAR_REVIEW}:raise ValueError('unborn or retired free officer')

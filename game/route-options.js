@@ -6,7 +6,7 @@
  else root.GameRouteOptions=api;
 })(typeof window==='object'?window:globalThis,function(){
  'use strict';
- const knownModes=Object.freeze(['fastest','land','special','sea','river']);
+ const knownModes=Object.freeze(['fastest','land','special','sea','river','tangluo','baixing','taihang','puyin']);
  const valid=quote=>quote!==null&&typeof quote==='object';
  const number=value=>typeof value==='number'&&Number.isFinite(value)?value:Infinity;
  const stable=value=>Array.isArray(value)?value.map(stable):value!==null&&typeof value==='object'?
@@ -45,7 +45,13 @@
   for(const mode of knownModes){
    const quote=quotes[mode];if(!valid(quote))continue;
    const key=identity(quote),existing=byRoute.get(key);
-   if(existing){existing.aliases.push(mode);continue;}
+   if(existing){
+    existing.aliases.push(mode);
+    // Preserve an explicitly named physical road when an empty-column
+    // preview happens to match it. Loading a train can change the fastest leg.
+    if(['tangluo','taihang','baixing','puyin'].includes(mode))existing.mode=mode;
+    continue;
+   }
    const group={mode,aliases:[mode],quote};groups.push(group);byRoute.set(key,group);
   }
   groups.sort((a,b)=>number(a.quote.days)-number(b.quote.days)||

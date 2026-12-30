@@ -1,5 +1,6 @@
 """Optional wharf custody and escorted grain services along authored edges."""
 
+from . import grain_rotation
 from collections import Counter
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -428,6 +429,8 @@ def _dispatch(game, state, owner, offer, batches):
     for kind, account, quantity in [('dispatch_cargo','cargo',n) for n in batches]+[
             ('dispatch_meal','rations',offer['rations'])]:
         before = city.grain
+        grain_rotation.load(state, 'chain:'+str(ident), city, quantity,
+                            'expedition' if account == 'rations' else 'fifo')
         city.grain -= quantity
         _post(state,row,tick,kind,'input',account,quantity,city_delta=[city.id,before,city.grain])
     if is_observed():
@@ -525,12 +528,14 @@ def _finish(game,state,row,tick,city=None,reason='returned'):
         for account in ('cargo','rations'):
             amount=balances[account]
             before=city.grain
+            grain_rotation.unload(state, 'chain:'+str(row['id']), city, amount)
             city.grain+=amount
             _post(state,row,tick,'return',account,'returned',amount,city_delta=[city.id,before,city.grain])
     else:
         for i,site in enumerate(row['banks']):
             account=f'bank{i}'
             stored=row['balances'][account]
+            grain_rotation.warehouse(state, row, site, stored)
             _post(state,row,tick,'release_stock',account,'warehoused',stored)
             ledger['nodes'][site]['unclaimed']+=stored
         for account in ('cargo','rations'):
@@ -643,6 +648,7 @@ def _deliver(state,row,tick,*,game=None):
     city=state.cities[row['target']]
     amount=min(row['balances']['cargo'],public_granary.room(game,state,city))
     before=city.grain
+    grain_rotation.unload(state, 'chain:'+str(row['id']), city, amount)
     city.grain+=amount
     _post(state,row,tick,'delivery','cargo','delivery',amount,city_delta=[city.id,before,city.grain])
     row['arrival']=tick
@@ -752,6 +758,7 @@ def synchronize(game,state):
                 row=ledger['jobs'][key]
                 account=f"bank{row['banks'].index(site)}"
                 seized=row['balances'][account]
+                grain_rotation.warehouse(state, row, site, seized)
                 _post(state,row,tick,'seizure',account,'captured',seized)
                 node['seized']+=seized
                 row.update(cancel=True,blocked='permission')

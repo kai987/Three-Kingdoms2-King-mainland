@@ -1,0 +1,7 @@
+{
+  "revision": "Cover the complete residual gap only if no greater than one clerk's monthly pay. Require the city's current grain production quote to cover the month's obligations plus incremental grain. Do not spend planned income.",
+  "reason": "In the first 36 observer pairs, 210-11 seed 20810 had 6.580519 additional unpaid percentage points. A partial cash offset can consume scarce grain without making the payroll whole.",
+  "baseline": "same as plan.json",
+  "gates": "unchanged from plan.json",
+  "design": "The second condition only vetoes previously executable orders. Start with all openings where the initial trial intervened. All other runs are unchanged by construction and are identified separately."
+}
