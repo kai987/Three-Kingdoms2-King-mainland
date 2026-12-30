@@ -18,7 +18,7 @@ INTERVAL = 8
 MULTIPLE_DENOMINATOR = 89
 STATS = ('leadership', 'martial_strength', 'intellect', 'politics', 'virtue')
 # Stable portrait IDs including the three additional women in the 5.20 review.
-from . import historical_women, marriage_register
+from . import historical_women, marriage_lineage, marriage_register
 WOMEN = historical_women.IDS | frozenset(f'san14-candidate-{n:04d}' for n in (
     41,50,101,120,128,129,143,157,163,164,234,249,252,292,318,321,322,383,411,444,457,
     459,471,502,509,520,558,565,580,582,584,622,624,630,636,640,741,750,757,778,779,
@@ -173,11 +173,12 @@ def kin_index(state):
     return _kin(historical_women.present(state))
 
 
-@lru_cache(maxsize=2)
-def _kin(expanded=False):
+@lru_cache(maxsize=4)
+def _kin(expanded=False, proposals=False):
     ancestors, siblings, grandparents = defaultdict(set), defaultdict(set), defaultdict(set)
     from itertools import chain
-    for kind, a, b in chain(succession._family_rows(),historical_women.family() if expanded else ()):
+    for kind, a, b in chain(succession._family_rows(), historical_women.family() if expanded else (),
+                            marriage_lineage.BLOOD if proposals else ()):
         if kind == 'grandparent':
             grandparents[b].add(a)
         elif kind == 'parent_child':
@@ -185,6 +186,9 @@ def _kin(expanded=False):
         elif kind == 'sibling':
             siblings[a].add(b)
             siblings[b].add(a)
+    if proposals:
+        for parent, child in marriage_lineage.ADOPTIONS:
+            ancestors[child].add(parent)
     for row in officer_relations.policy()['records']:
         if row['kind'] == 'adopted':
             ancestors[row['person_id']].add(row['ruler_id'])
@@ -198,10 +202,12 @@ def _identity(state, key):
     return state.officers[key].person_id if key in state.officers else key
 
 
-def _line(state, key):
+def _line(state, key, *, recorded=False):
     """Only compare direct lines and siblings. Shared distant ancestors are allowed."""
     pool = state.extension[FIELD]
-    ancestors, siblings, grandparents = kin_index(state)
+    # A newly documented tie bars a new proposal, but must not invalidate a
+    # marriage in an older save or rewrite its original social ledger.
+    ancestors, siblings, grandparents = _kin(historical_women.present(state), not recorded)
     ident = _identity(state, key)
     def parents(person):
         if person in pool['children']:
@@ -231,11 +237,11 @@ def _compatible(a, b):
                  or 50 + a.get('bonds', {}).get(str(b['key']), 0) >= MARRIAGE_BOND))
 
 
-def _candidate(game, state, key, city, age, woman, *, wife=False, used=0, limit=0, pending=None):
+def _candidate(game, state, key, city, age, woman, *, wife=False, used=0, limit=0, pending=None, recorded=False):
     name = pending['name'] if pending else game.person_name(state, key)
     entry = dict(key=key, city=city.id, owner=city.owner, age=age, female=woman,
                  name=name, surname=historical_women.SURNAMES.get(_identity(state,key),_surname(name)).translate(_VARIANTS), wife=wife,
-                 used=used, limit=limit, **_line(state, key))
+                 used=used, limit=limit, **_line(state, key, recorded=recorded))
     if pending:
         entry.update(portrait=pending['portrait'], profile=dict(pending['profile']))
     return entry
@@ -1198,7 +1204,7 @@ def validate(game, state):
                   and _age_at(game,state,b,row['due']) <= LAST_BIRTH)
             expecting.add(b)
         if 'secondary' in row:
-            pair = [_candidate(game,state,k,state.cities[row['home']],0,bool(sex),
+            pair = [_candidate(game,state,k,state.cities[row['home']],0,bool(sex),recorded=True,
                                pending=None if k in state.officers else _pending(game,state,k))
                     for sex,k in enumerate((a,b))]
             valid(_compatible(*pair))

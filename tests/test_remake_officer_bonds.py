@@ -305,8 +305,31 @@ class Bonds(TestCase):
         self.assertNotIn(765, {p['key'] for p in h._candidates(self.g, self.state, away={765})})
         people = {p['key']:p for p in h._candidates(self.g, self.state)}
         self.assertEqual(people[765]['role'], 'kin')
+        for key in (759, 769):  # Ma Xiu and Ma Tie
+            self.assertEqual(people[key]['role'], 'close')
         self.assertNotIn('dynasty', people[758])  # Ma Wan
         self.assertEqual(self.g.export_save(compact=True), before)
+
+    def test_marriage_supplement_distinguishes_half_siblings_kin_and_social_ties(self):
+        self.start()
+        s = self.state
+        homes, places, _ = h._household_index(s)
+        from remake import marriage_negotiation as treaty
+        before = self.g.export_save(compact=True)
+        roles = treaty.dynasties(self.g, s, set(homes), places)
+        self.assertEqual(roles[557], ('kin', 2))  # Sun Quan's niece
+        self.assertEqual(roles[504], ('kin', 2))  # Cao Xiu
+        self.assertEqual(roles[522], ('close', 6))  # Cao Chong
+        self.assertNotIn(182, roles)  # Guan Ping cannot inherit Guan Yu's oath.
+        self.assertEqual(self.g.export_save(compact=True), before)
+        # The fixed register is not injected into succession or the social graph.
+        self.assertNotIn(522, succession.family_priorities(s, 520, [522]))
+        father = s.officers[520].person_id
+        self.assertIn(father, h._line(s, 522)['parents'])
+        self.assertNotIn(father, h._line(s, 522, recorded=True)['parents'])
+        brother = dict(h._line(s, 522), female=False, surname='曹')
+        sister = dict(h._line(s, 'historical-lady-qinghe'), female=True, surname='清河')
+        self.assertFalse(h._compatible(brother, sister))  # Shared parent, even with different surnames.
 
     def test_sun_shangxiang_is_family_under_either_brother_before_service(self):
         self.g = campaign.Campaign(campaign.Catalog(ROOT / 'game/data/campaigns/200-01.json'))

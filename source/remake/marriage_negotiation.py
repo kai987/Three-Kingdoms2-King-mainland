@@ -1,5 +1,5 @@
 """One live quote per family view or order. No save-side prices or random rolls."""
-from . import grain_rotation
+from . import grain_rotation, marriage_lineage
 from collections import defaultdict
 
 from . import (battle_command, diplomacy, diplomatic_terms as prices, equipment, grain_units, officer_bonds, officer_relations,
@@ -41,19 +41,23 @@ def dynasties(game, state, owners, locations):
         if owner in owners:
             rosters[owner].add(key)
     adopted = defaultdict(set)
+    for parent, child in marriage_lineage.ADOPTIONS:
+        adopted[parent].add(child)
     policy = officer_relations.policy()
     for row in (*policy['records'], *policy['exceptions']):
         if row['kind'] == 'adopted' and row.get('start_year', 1) <= state.year <= row.get('end_year', 400):
             adopted[row['ruler_id']].add(row['person_id'])
     index = succession.family_index(state)
-    # The reviewed genealogy (tools/kin37/relations.txt, W p 551) lists
-    # Sun Jian as Sun Shangxiang's father. The succession records only link
-    # her to Sun Quan. Supply the missing link in this quote's private index
-    # so that Sun Ce also recognizes his sister, even before she takes office.
-    parents, descendants, _ = index
-    father, daughter = 'san14-candidate-0551', 'san14-candidate-0565'
-    parents[daughter].add(father)
-    descendants[father].add(daughter)
+    # Extend this proposal's index once. Reference-only ancestors may connect
+    # two officers, but only current residents can appear in the candidate list.
+    parents, descendants, ties = index
+    for kind, first, second in marriage_lineage.BLOOD:
+        if kind == 'parent_child':
+            parents[second].add(first)
+            descendants[first].add(second)
+        else:
+            ties[kind][first].add(second)
+            ties[kind][second].add(first)
     social = officer_bonds.graph(state)
     result = {}
     for owner, ids in rosters.items():

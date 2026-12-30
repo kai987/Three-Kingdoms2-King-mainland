@@ -12,6 +12,12 @@ from remake.browser_runtime import BrowserRuntime
 from remake.errors import GameError
 
 
+class MarriageLineage(unittest.TestCase):
+    def test_marriage_rules_match_the_reviewed_genealogy(self):
+        compiler = runpy.run_path(str(ROOT / 'tools/kin45/generate.py'))
+        self.assertEqual(compiler['render'](), compiler['OUTPUT'].read_text(encoding='utf-8'))
+
+
 class Lineage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
