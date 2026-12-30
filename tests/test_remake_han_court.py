@@ -49,7 +49,11 @@ class HanCourt(unittest.TestCase):
             self.assertNotIn(catalog.ids[court.XIAN], game.state.officers)
             self.assertNotIn(catalog.ids[court.SHAO], game.state.officers)
         late = EARLY[0].with_name('190-01.json')
-        self.assertEqual(Catalog(late).sha256, Catalog(late, playable=True).sha256)
+        # Compare just the Han opening, before the later seats and roads overlays.
+        current = Catalog(late, playable=True)
+        self.assertEqual(Catalog(late).sha256, current.pre_han_sha256)
+        self.assertEqual(current.pre_han_sha256, current.pre_seats_sha256)
+        self.assertNotIn('han_court', current.data)
 
     def test_184_civil_jurisdiction_and_foreign_successors(self):
         game = launch(EARLY[0]).game

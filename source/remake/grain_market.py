@@ -47,7 +47,8 @@ def restock(game, state, regular_incomes=None):
         if previous is not None and previous['last_restock_month'] >= month:
             continue
         grain = 0
-        if city.owner != 'neutral':
+        from . import han_autonomy
+        if han_autonomy.inhabited(state,key):
             income = monthly_income(game, key, state) if regular_incomes is None else regular_incomes[key]
             grain = income['grain']
         monthly = supply(town_level(game, state, key), grain)

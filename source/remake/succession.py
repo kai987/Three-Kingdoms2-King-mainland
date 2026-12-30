@@ -267,7 +267,10 @@ def family_index(state):
     """Build once for all houses in a proposal. Never retain across commands."""
     parents, children = defaultdict(set), defaultdict(set)
     ties = {kind: defaultdict(set) for kind in _BLOOD_KINDS - {'parent_child'}}
-    for kind, first, second in _family_rows():
+    from . import historical_women
+    from itertools import chain
+    extra=historical_women.family() if historical_women.present(state) else ()
+    for kind, first, second in chain(_family_rows(),extra):
         if kind == 'parent_child':
             parents[second].add(first)
             children[first].add(second)

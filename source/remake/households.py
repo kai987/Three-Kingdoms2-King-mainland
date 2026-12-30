@@ -18,7 +18,8 @@ INTERVAL = 8
 MULTIPLE_DENOMINATOR = 89
 STATS = ('leadership', 'martial_strength', 'intellect', 'politics', 'virtue')
 # Stable portrait IDs including the three additional women in the 5.20 review.
-WOMEN = frozenset(f'san14-candidate-{n:04d}' for n in (
+from . import historical_women
+WOMEN = historical_women.IDS | frozenset(f'san14-candidate-{n:04d}' for n in (
     41,50,101,120,128,129,143,157,163,164,234,249,252,292,318,321,322,383,411,444,457,
     459,471,502,509,520,558,565,580,582,584,622,624,630,636,640,741,750,757,778,779,
     792,800,816,819,825,841,858,864,898,906,936,989)) | {'historical-goguryeo-queen-u', 'world-yamatai-chief'}
@@ -142,10 +143,16 @@ def _surname(name):
     return next((p for p in COMPOUND if name.startswith(p)), name[0])
 
 
-@lru_cache(maxsize=1)
-def _kin():
+def kin_index(state):
+    # Fixed identifiers only. A generated child must never turn on a historical register.
+    return _kin(historical_women.present(state))
+
+
+@lru_cache(maxsize=2)
+def _kin(expanded=False):
     ancestors, siblings, grandparents = defaultdict(set), defaultdict(set), defaultdict(set)
-    for kind, a, b in succession._family_rows():
+    from itertools import chain
+    for kind, a, b in chain(succession._family_rows(),historical_women.family() if expanded else ()):
         if kind == 'grandparent':
             grandparents[b].add(a)
         elif kind == 'parent_child':
@@ -169,7 +176,7 @@ def _identity(state, key):
 def _line(state, key):
     """Only compare direct lines and siblings. Shared distant ancestors are allowed."""
     pool = state.extension[FIELD]
-    ancestors, siblings, grandparents = _kin()
+    ancestors, siblings, grandparents = kin_index(state)
     ident = _identity(state, key)
     def parents(person):
         if person in pool['children']:
@@ -202,7 +209,7 @@ def _compatible(a, b):
 def _candidate(game, state, key, city, age, woman, *, wife=False, used=0, limit=0, pending=None):
     name = pending['name'] if pending else game.person_name(state, key)
     entry = dict(key=key, city=city.id, owner=city.owner, age=age, female=woman,
-                 name=name, surname=_surname(name).translate(_VARIANTS), wife=wife,
+                 name=name, surname=historical_women.SURNAMES.get(_identity(state,key),_surname(name)).translate(_VARIANTS), wife=wife,
                  used=used, limit=limit, **_line(state, key))
     if pending:
         entry.update(portrait=pending['portrait'], profile=dict(pending['profile']))

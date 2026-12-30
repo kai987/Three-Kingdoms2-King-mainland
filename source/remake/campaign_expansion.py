@@ -81,7 +81,11 @@ class ExpandedCampaign:
                 rulers[officer.person_id] = (owner, city.id if city and city.owner == owner else None)
 
         children = {}
-        for parent, child in succession.parent_child_pairs():
+        pairs=succession.parent_child_pairs()
+        if self.catalog.data.get('historical_women'):
+            from . import historical_women
+            pairs.extend((a,b) for kind,a,b in historical_women.family() if kind=='parent_child')
+        for parent, child in pairs:
             if parent in rulers:
                 children.setdefault(child, []).append(rulers[parent])
         return children
@@ -1518,6 +1522,10 @@ class ExpandedCampaign:
         x=state.extension
         fields={'free_locations','officer_actions','leaders','ended_factions','ai_queue','ai_cursor','ai_attacks','ai_reports','outcome','travel','difficulty','ai_strategy','events','civil_staff','pending_succession','domestic','logistics','treasury','facilities','equipment','command_books'}
         from . import road_disasters, public_granary
+        if 'han_autonomy' in x:
+            from . import han_autonomy
+            fields.add(han_autonomy.FIELD)
+            han_autonomy.validate(self,state)
         if women_debut.FIELD in x:
             fields.add(women_debut.FIELD)
             women_debut.validate(self, state)

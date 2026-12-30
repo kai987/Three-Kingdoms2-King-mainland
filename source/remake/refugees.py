@@ -89,8 +89,11 @@ def _advance_home(state, key, site):
     quiet = state.turn-max(site['turn'], flight['last'])
     if quiet >= recovery.INTERVAL and site['waiting'] and not site['damage']:
         # Local recovery is gradual. A grainless town cannot repatriate a camp.
-        room = min(site['waiting'], recovery.batch(state,key), recovery._home_room(state, key),
-                   recovery.capacity(state, recovery._free_grain(state, state.cities[key])))
+        from . import han_autonomy
+        food = (han_autonomy.ready(state,key) if han_autonomy.FIELD in state.extension
+                else recovery._free_grain(state, state.cities[key]))
+        room = min(site['waiting'],recovery.batch(state,key),recovery._home_room(state,key),
+                   recovery.capacity(state,food))
         if room:
             recovery.house(state, key, room, assisted=False)
     return quiet > 0 and site['waiting'] > 0
@@ -131,8 +134,11 @@ def _migrate(game, state, ledger, origins):
             else:
                 edges[key].difference_update(closed)
     targets = set().union(*edges.values())
-    slots = {key: recovery._host_room(state, key) for key in targets
-             if state.cities[key].owner != 'neutral'}
+    from . import han_autonomy
+    attacked = han_autonomy.threatened(state) if han_autonomy.FIELD in state.extension else set()
+    room = (lambda k: han_autonomy.host_room(game,state,k,attacked)) if han_autonomy.FIELD in state.extension else (
+        lambda k: recovery._host_room(state,k))
+    slots = {key: room(key) for key in targets if han_autonomy.inhabited(state,key)}
     for source in origins:
         edges[source].intersection_update(slots)
         _arrive(state, source, ledger[source], edges, slots)
@@ -140,7 +146,7 @@ def _migrate(game, state, ledger, origins):
     # turn's intake. Newly stranded people can close a previously safe camp.
     dirty = {m['target'] for m in state.extension['road_disasters']['field']['moves']}
     for key in dirty:
-        slots[key] = recovery._host_room(state, key)
+        slots[key] = room(key)
     for key in origins.keys() & slots.keys():
         if ledger[key]['waiting']:
             slots[key] = 0

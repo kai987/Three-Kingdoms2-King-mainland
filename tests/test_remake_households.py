@@ -240,7 +240,8 @@ class Households(unittest.TestCase):
     def test_new_faces_gender_and_stats(self):
         state = self.start()
         self.assertEqual(70,h.female_rate(state))
-        self.assertEqual(len(h.WOMEN),55)
+        self.assertEqual(len(h.WOMEN - h.historical_women.IDS),55)
+        self.assertEqual(len(h.WOMEN),79)
         self.assertTrue({'san14-candidate-0318','historical-goguryeo-queen-u','world-yamatai-chief'} <= h.WOMEN)
         state.turn = 37
         self.assertEqual(75,h.female_rate(state))

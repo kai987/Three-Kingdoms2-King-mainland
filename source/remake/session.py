@@ -246,6 +246,10 @@ class CampaignSession:
             if 'taxation' in state.extension:
                 from . import taxation
                 tax_index = taxation.batch(self.game,state)
+            from . import han_autonomy
+            if han_autonomy.FIELD in state.extension:
+                result['catalog']['local_budgets']={k:deepcopy(r) for k,r in state.extension[han_autonomy.FIELD]['cities'].items()
+                                                     if han_autonomy.local(state,k)}
             balances, details = {}, {}
             for key, city in state.cities.items():
                 town = town_level(self.game, state, key)
@@ -253,7 +257,7 @@ class CampaignSession:
                 factors = city_development.agriculture_details(self.game, state, key, town)
                 withheld = 0
                 movement = 0
-                if menu and tax_index:
+                if menu and tax_index and city.owner!='neutral':
                     q = taxation.preview(self.game,state,city,tax_index,development[key],menu,factors,
                                          upkeep[key],result['catalog']['city_labor'].get(key,{}))
                     withheld = q['rebate']+q.get('outside',0)
@@ -262,7 +266,8 @@ class CampaignSession:
                 bonus = domestic.earned_grain(state, key, harvest) if city.owner != 'neutral' else 0
                 population = development[key]['population']
                 production = sum(menu['output'])-menu['retained'] if menu else income[key]['grain']
-                balance = grain_balance(production + bonus - withheld, upkeep[key], city.owner,
+                owner='prefecture' if han_autonomy.local(state,key) else city.owner
+                balance = grain_balance(production + bonus - withheld, upkeep[key], owner,
                                         population, town=town, state=state)
                 balance['net'] += movement
                 balances[key] = balance
@@ -443,6 +448,11 @@ class CampaignSession:
                     if payload['historic_roads'] is not True or not catalog.data.get('chencang_road'):
                         raise GameError('歷史道路選項無效。')
                     catalog=historic_roads.apply(catalog)
+                if 'historical_women' in payload:
+                    from . import historical_women
+                    if payload['historical_women'] is not True:
+                        raise GameError('史實女性人物選項無效。')
+                    catalog=historical_women.apply(catalog)
                 candidate=Campaign(catalog, record_journal=self.record_journal)
                 candidate.revision=self.revision
                 result=candidate.command(kind,payload,revision)
@@ -668,6 +678,17 @@ class CampaignSession:
 
     def _save_catalog(self, base, digest):
         """Match immutable opening and route IDs before rebuilding any earlier roster."""
+        from . import historical_women
+        for full in (False,True):
+            parent = world_campaign.identity(base.sha256) if full else base.sha256
+            regular = survey_march.identity(parent,punjab=full)
+            for roads in (False,True):
+                if roads and not base.data.get('chencang_road'):
+                    continue
+                key = historic_roads.identity(regular) if roads else regular
+                if digest==historical_women.identity(key):
+                    current=self.surveyed_catalog(self.world_catalog(base) if full else base)
+                    return historical_women.apply(historic_roads.apply(current) if roads else current)
         if base.data.get('chencang_road'):
             for full in (False,True):
                 parent = world_campaign.identity(base.sha256) if full else base.sha256

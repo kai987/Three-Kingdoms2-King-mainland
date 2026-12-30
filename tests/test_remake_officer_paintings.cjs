@@ -11,7 +11,11 @@ const index=require('../game/assets/portraits/index.json');
 const faces=create({courtDress:false,fetch:async()=>({ok:true,json:async()=>index})});
 const roster=Object.keys(OfficerPaintings),rulers=Object.keys(CourtRulers);
 const ids=new Set([...roster,...rulers]);
-assert.deepEqual([roster.length,rulers.length,ids.size],[1121,122,1243]);
+const ladies=require('../docs/verification/han-autonomy/art.json');
+const poses=require('../docs/verification/han-autonomy/angles.json');
+assert.equal(ladies.length,24);
+assert.deepEqual(roster.filter(k=>k.startsWith('historical-lady-')).sort(),ladies.map(r=>r.id).sort());
+assert.deepEqual([roster.length-ladies.length,rulers.length,ids.size-ladies.length],[1121,122,1243]);
 for(const name of ['ling','shao','xian']){
  const id='historical-han-'+name;
  assert.equal(OfficerPaintings[id],officers.installed['/assets/officers/'+id+'.webp']?.side??622);
@@ -74,11 +78,24 @@ for(const [file,t] of oils){
  assert.equal(family.get(file),t.old,file);
  family.set(file,t.sha);
 }
+const extra={};
+for(const row of ladies){
+ const {id,left,top,sheet,size,webp}=row, pose=poses[id];
+ const source=fs.readFileSync(path.resolve(__dirname,'../docs/verification/han-autonomy/originals/'+sheet+'.png'));
+ assert.equal(crypto.createHash('sha256').update(source).digest('hex'),row.original);
+ assert.equal(size,274);
+ assert(left>=0&&top>=0&&left+size<=source.readUInt32BE(16)&&top+size<=source.readUInt32BE(20));
+ assert(accepted(pose.yaw,pose.pitch)&&(Math.abs(pose.yaw)>=10||pose.pitch<=0),id);
+ assert.equal(pose.sha256,webp);
+ const file='game/assets/officers/'+id+'.webp';
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',file))).digest('hex'),webp);
+ extra[file]=true;
+}
 assert.equal(Object.keys(original).length,2609);
 assert.deepEqual(Object.keys(measured).sort(),Object.keys(original).sort());
 for(const folder of new Set(Object.keys(measured).map(file=>path.posix.dirname(file)))){
  for(const name of fs.readdirSync(path.resolve(__dirname,'..',folder))){
-  if(name.endsWith('.webp'))assert(measured[folder+'/'+name],name+' missing from portrait audit');
+  if(name.endsWith('.webp'))assert(measured[folder+'/'+name]||extra[folder+'/'+name],name+' missing from portrait audit');
  }
 }
 for(const [file,[group,yaw,pitch,hash,side,flip]] of Object.entries(measured)){

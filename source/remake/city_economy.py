@@ -344,9 +344,10 @@ def absent_troops(game, state, *, marching=None):
 def stationed_troops(game, state, absent=None, *, cities=None):
     if absent is None:
         absent = absent_troops(game, state)
+    from . import han_autonomy
     return {key: sum(state.officers[i].troops for i in city.roster.officer_ids
                      if i not in absent and state.officers[i].alive)
-            for key, city in (state.cities if cities is None else cities).items() if city.owner != 'neutral'}
+            for key, city in (state.cities if cities is None else cities).items() if city.owner != 'neutral' or han_autonomy.local(state,key)}
 
 
 def garrison_grain(game, state, absent=None, *, stationed=None):
@@ -379,8 +380,9 @@ def settle_turn_grain(game, state):
     if circulating:
         from . import grain_flow
     installment = {11: 1, 21: 2, 1: 3}[state.day]
+    from . import han_autonomy
     for key, city in state.cities.items():
-        if city.owner == 'neutral':
+        if not han_autonomy.inhabited(state,key):
             continue
         development = cities.get(key)
         population = development['population'] if development else 0
@@ -388,11 +390,11 @@ def settle_turn_grain(game, state):
         required = turn_rations(garrisons[key] + residents, installment)
         due = food.serve(state,city,required,installment,batch) if feeding else required
         paid = min(due, city.grain)
-        if strategic:
+        if strategic and city.owner!='neutral':
             strategic_granary.spending(state,city,paid,'civilian_and_garrison')
         city.grain -= paid
         missing = due - paid
-        if missing and 'taxation' in state.extension:
+        if missing and city.owner!='neutral' and 'taxation' in state.extension:
             from . import taxation
             aid = taxation.help_residents(state,city,missing,turn_rations(residents,installment),required-missing)
             missing -= aid

@@ -69,7 +69,8 @@ def delivered(state, order, cash, freight):
 
 def assessment(state, key, base):
     account = state.extension[FIELD]['cities'].get(key)
-    if not account or account['owner'] != state.cities[key].owner or account['owner']=='neutral':
+    from . import han_autonomy
+    if not account or account['owner'] != state.cities[key].owner or not han_autonomy.inhabited(state,key):
         return 0
     return min(base//4, sum(account['current'][k] for k in SERVICES))
 
@@ -177,7 +178,8 @@ def details(state, key, base, tax):
     # The household quote has already passed through city and weather damage.
     city = state.cities[key]
     row = state.extension[FIELD]['cities'][key]
-    return dict(households=base if city.owner!='neutral' else 0, tax=tax, ceiling=base//4,
+    from . import han_autonomy
+    return dict(households=base if han_autonomy.inhabited(state,key) else 0, tax=tax, ceiling=base//4,
                 demand=capacity(state,key), used=row['used'],
                 offers=choices(state,city) if city.owner==state.player else {})
 

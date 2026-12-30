@@ -895,6 +895,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         if payload['civic_affairs'] is not True:
                             raise GameError('民政試行需啟用冬運保俸及家族人際關係。')
                         civic_affairs.configure(candidate)
+                    if 'han_autonomy' in payload:
+                        from . import han_autonomy
+                        if payload['han_autonomy'] is not True:
+                            raise GameError('地方自治選項無效。')
+                        han_autonomy.enable(self,candidate)
                     if self.catalog.data.get('historic_roads'):
                         candidate.extension.setdefault(strategy.KEY, strategy.new_pool())['road_posts'] = {}
                     if campaign_id is not None:
@@ -1306,8 +1311,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         if 'taxation' in state.extension:
             from . import taxation
             assessment = taxation.batch(self,state,seats,posting=True)
+        from . import han_autonomy
         for city in state.cities.values():
-            if city.owner != 'neutral':
+            if han_autonomy.inhabited(state,city.id):
                 reports = dict(split={},revenue={}) if assessment else {}
                 if trace_production:
                     income, production = city_economy.climate_production(self, city.id, state, **reports)
@@ -1317,6 +1323,12 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     income = city_economy.monthly_income(self, city.id, state, **reports)
                 if food_batch:
                     income = food.credit(self,state,city,income,food_batch)
+                if city.owner=='neutral':
+                    income['reserves']=0
+                    regular_incomes[city.id]=income
+                    city.gold=min(100_000_000,city.gold+income['gold'])
+                    public_granary.credit_crop(self,state,city,income['grain'],seats)
+                    continue
                 if assessment:
                     income = taxation.post(self,state,city,assessment,income,reports['revenue'],
                                            reports['split'],income.pop('weavers',0))
@@ -1336,6 +1348,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             from . import city_revenue
             city_revenue.close(state,regular_incomes)
         grain_market.restock(self, state, regular_incomes)
+        han_autonomy.settle(self,state)
         frontier_maintenance(self, state)
         existing = set(state.officers)
         self._spawn_eligible(state)
