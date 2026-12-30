@@ -1,0 +1,38 @@
+test_annual_rates_and_no_expiry (test_remake_grain_rotation.GrainRotation.test_annual_rates_and_no_expiry) ... ok
+test_city_pay_never_uses_old_grain (test_remake_grain_rotation.GrainRotation.test_city_pay_never_uses_old_grain) ... ok
+test_climate_maintenance_and_processing (test_remake_grain_rotation.GrainRotation.test_climate_maintenance_and_processing) ... ok
+test_development_protects_new_arrivals_after_planning (test_remake_grain_rotation.GrainRotation.test_development_protects_new_arrivals_after_planning) ... ok
+test_dispatch_and_low_cash_donor (test_remake_grain_rotation.GrainRotation.test_dispatch_and_low_cash_donor) ... ok
+test_lean_sale_and_fresh_purchase_are_finite (test_remake_grain_rotation.GrainRotation.test_lean_sale_and_fresh_purchase_are_finite) ... ok
+test_local_floor_and_priority (test_remake_grain_rotation.GrainRotation.test_local_floor_and_priority) ... ok
+test_merchant_age_and_claim (test_remake_grain_rotation.GrainRotation.test_merchant_age_and_claim) ... ok
+test_post_and_captured_stock (test_remake_grain_rotation.GrainRotation.test_post_and_captured_stock) ... ok
+test_quality_fifo_and_same_turn_crop (test_remake_grain_rotation.GrainRotation.test_quality_fifo_and_same_turn_crop) ... ok
+test_road_suppliers_share_permissions_but_refresh_after_diplomacy (test_remake_grain_rotation.GrainRotation.test_road_suppliers_share_permissions_but_refresh_after_diplomacy) ... ok
+test_salvage_preserves_lots_and_new_month_once (test_remake_grain_rotation.GrainRotation.test_salvage_preserves_lots_and_new_month_once) ... ok
+test_save_policy_and_views (test_remake_grain_rotation.GrainRotation.test_save_policy_and_views) ... ok
+test_stale_or_malformed_stock_rejected (test_remake_grain_rotation.GrainRotation.test_stale_or_malformed_stock_rejected) ... ok
+test_transport_conquest_and_repeated_market_sale (test_remake_grain_rotation.GrainRotation.test_transport_conquest_and_repeated_market_sale) ... ok
+test_twelve_year_closed_store_matches_rolling_forecast (test_remake_grain_rotation.GrainRotation.test_twelve_year_closed_store_matches_rolling_forecast)
+Beyond the five-year wars, cross the seventh year without any resets. ... ok
+test_grades_order_remaining_loss_and_cap (test_remake_rain36.RainRelief.test_grades_order_remaining_loss_and_cap) ... ok
+test_real_hepu_cross_month_and_flood_once_in_both_modes (test_remake_rain36.RainRelief.test_real_hepu_cross_month_and_flood_once_in_both_modes) ... ok
+test_no_sale_for_old_lots_or_overpaid_stipend (test_remake_relief35.IslandTest.test_no_sale_for_old_lots_or_overpaid_stipend) ... ok
+test_no_spending_under_siege_or_against_food_market_reserve (test_remake_relief35.IslandTest.test_no_spending_under_siege_or_against_food_market_reserve) ... ok
+test_partial_purchase_respects_an_existing_wage_claim_and_transport (test_remake_relief35.IslandTest.test_partial_purchase_respects_an_existing_wage_claim_and_transport) ... ok
+test_native_physical_leg_prices_are_private_and_content_addressed (test_remake_relief35.PhysicalLegTests.test_native_physical_leg_prices_are_private_and_content_addressed) ... ok
+test_worker_context_replacement_invalidates_even_same_numeric_handle (test_remake_relief35.PhysicalLegTests.test_worker_context_replacement_invalidates_even_same_numeric_handle) ... ok
+test_district_sales_pay_households_only_once (test_remake_relief35.ReliefTests.test_district_sales_pay_households_only_once) ... ok
+test_empty_allied_front_does_not_project_a_factions_food (test_remake_relief35.ReliefTests.test_empty_allied_front_does_not_project_a_factions_food) ... ok
+test_garrison_keeps_real_troops_and_rechecks_rival (test_remake_relief35.ReliefTests.test_garrison_keeps_real_troops_and_rechecks_rival) ... ok
+test_household_collection_requires_safe_uncommitted_young_grain (test_remake_relief35.ReliefTests.test_household_collection_requires_safe_uncommitted_young_grain) ... ok
+test_merchant_grain_is_paid_once_with_real_stock_and_age (test_remake_relief35.ReliefTests.test_merchant_grain_is_paid_once_with_real_stock_and_age) ... ok
+test_payroll_guard_and_legacy_opt_out (test_remake_relief35.ReliefTests.test_payroll_guard_and_legacy_opt_out) ... ok
+test_reinforcement_paths_are_dated_and_independent (test_remake_relief35.ReliefTests.test_reinforcement_paths_are_dated_and_independent) ... ok
+test_staffing_pressure_is_monthly_and_uses_current_roster (test_remake_relief35.ReliefTests.test_staffing_pressure_is_monthly_and_uses_current_roster) ... ok
+test_yield_reuse_does_not_hide_seasons_or_changes_in_population (test_remake_relief35.ReliefTests.test_yield_reuse_does_not_hide_seasons_or_changes_in_population) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 12.681s
+
+OK

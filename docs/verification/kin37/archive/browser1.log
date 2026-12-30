@@ -1,0 +1,13 @@
+Failed to load resource: the server responded with a status of 400 (Bad Request)
+locator.waitFor: Timeout 55000ms exceeded.
+Call log:
+[2m  - waiting for locator('#save-file') to be hidden[22m
+[2m    113 × locator resolved to visible <input type="file" id="save-file" accept=".json,application/json"/>[22m
+
+    at ./tools/kin37/ui.cjs:36:28 {
+  log: [
+    "  - waiting for locator('#save-file') to be hidden",
+    '    113 × locator resolved to visible <input type="file" id="save-file" accept=".json,application/json"/>'
+  ],
+  name: 'TimeoutError'
+}

@@ -1,0 +1,81 @@
+test_calibration_inventory_changes_require_explicit_opt_in (test_remake_ci_shards.CampaignCiShardTests.test_calibration_inventory_changes_require_explicit_opt_in) ... ok
+test_checkout_inputs_follow_web_and_http_tests_when_weights_change (test_remake_ci_shards.CampaignCiShardTests.test_checkout_inputs_follow_web_and_http_tests_when_weights_change) ... 
+  test_checkout_inputs_follow_web_and_http_tests_when_weights_change (test_remake_ci_shards.CampaignCiShardTests.test_checkout_inputs_follow_web_and_http_tests_when_weights_change) (promote=False) ... ERROR
+  test_checkout_inputs_follow_web_and_http_tests_when_weights_change (test_remake_ci_shards.CampaignCiShardTests.test_checkout_inputs_follow_web_and_http_tests_when_weights_change) (promote=True) ... ERROR
+test_cli_and_workflow_enforce_the_same_six_shard_contract (test_remake_ci_shards.CampaignCiShardTests.test_cli_and_workflow_enforce_the_same_six_shard_contract) ... FAIL
+test_explicit_scope_registry_covers_every_current_module (test_remake_ci_shards.CampaignCiShardTests.test_explicit_scope_registry_covers_every_current_module) ... ERROR
+test_full_shard_assigns_whole_modules_and_tracks_actual_workers (test_remake_ci_shards.CampaignCiShardTests.test_full_shard_assigns_whole_modules_and_tracks_actual_workers) ... ok
+test_list_only_cli_has_no_unlisted_or_duplicate_files (test_remake_ci_shards.CampaignCiShardTests.test_list_only_cli_has_no_unlisted_or_duplicate_files) ... ERROR
+test_loader_retains_standard_module_hooks_and_source_imports (test_remake_ci_shards.CampaignCiShardTests.test_loader_retains_standard_module_hooks_and_source_imports) ... ok
+test_partition_contract_rejects_changed_count_duplicates_and_empty_shards (test_remake_ci_shards.CampaignCiShardTests.test_partition_contract_rejects_changed_count_duplicates_and_empty_shards) ... ok
+test_rule_checkout_patterns_only_exclude_bulk_media (test_remake_ci_shards.CampaignCiShardTests.test_rule_checkout_patterns_only_exclude_bulk_media) ... ok
+test_six_shards_cover_every_file_exactly_once (test_remake_ci_shards.CampaignCiShardTests.test_six_shards_cover_every_file_exactly_once) ... ok
+test_two_worker_cli_preserves_module_hooks_and_surfaces_failure (test_remake_ci_shards.CampaignCiShardTests.test_two_worker_cli_preserves_module_hooks_and_surfaces_failure) ... ok
+test_weighted_partitions_cover_all_files_and_balance_two_waves (test_remake_ci_shards.CampaignCiShardTests.test_weighted_partitions_cover_all_files_and_balance_two_waves) ... ok
+test_birth_cards_and_revision (test_remake_lineage.Lineage.test_birth_cards_and_revision) ... ok
+test_routes_and_family_changes (test_remake_lineage.Lineage.test_routes_and_family_changes) ... ok
+
+======================================================================
+ERROR: test_checkout_inputs_follow_web_and_http_tests_when_weights_change (test_remake_ci_shards.CampaignCiShardTests.test_checkout_inputs_follow_web_and_http_tests_when_weights_change) (promote=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_ci_shards.py", line 91, in test_checkout_inputs_follow_web_and_http_tests_when_weights_change
+    lean = runner.lean_rule_shards()
+  File "./tools/ci/run_campaign_tests.py", line 129, in lean_rule_shards
+    registry, _ = load_registry()
+                  ~~~~~~~~~~~~~^^
+  File "./tools/ci/run_campaign_tests.py", line 71, in load_registry
+    raise ValueError(f'Python test inventory differs: unregistered={unregistered}; missing={missing}')
+ValueError: Python test inventory differs: unregistered=['tests/test_remake_grain_rotation.py', 'tests/test_remake_rain36.py', 'tests/test_remake_relief35.py']; missing=[]
+
+======================================================================
+ERROR: test_checkout_inputs_follow_web_and_http_tests_when_weights_change (test_remake_ci_shards.CampaignCiShardTests.test_checkout_inputs_follow_web_and_http_tests_when_weights_change) (promote=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_ci_shards.py", line 91, in test_checkout_inputs_follow_web_and_http_tests_when_weights_change
+    lean = runner.lean_rule_shards()
+  File "./tools/ci/run_campaign_tests.py", line 129, in lean_rule_shards
+    registry, _ = load_registry()
+                  ~~~~~~~~~~~~~^^
+  File "./tools/ci/run_campaign_tests.py", line 71, in load_registry
+    raise ValueError(f'Python test inventory differs: unregistered={unregistered}; missing={missing}')
+ValueError: Python test inventory differs: unregistered=['tests/test_remake_grain_rotation.py', 'tests/test_remake_rain36.py', 'tests/test_remake_relief35.py']; missing=[]
+
+======================================================================
+ERROR: test_explicit_scope_registry_covers_every_current_module (test_remake_ci_shards.CampaignCiShardTests.test_explicit_scope_registry_covers_every_current_module)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_ci_shards.py", line 23, in test_explicit_scope_registry_covers_every_current_module
+    registry, checksum = runner.load_registry()
+                         ~~~~~~~~~~~~~~~~~~~~^^
+  File "./tools/ci/run_campaign_tests.py", line 71, in load_registry
+    raise ValueError(f'Python test inventory differs: unregistered={unregistered}; missing={missing}')
+ValueError: Python test inventory differs: unregistered=['tests/test_remake_grain_rotation.py', 'tests/test_remake_rain36.py', 'tests/test_remake_relief35.py']; missing=[]
+
+======================================================================
+ERROR: test_list_only_cli_has_no_unlisted_or_duplicate_files (test_remake_ci_shards.CampaignCiShardTests.test_list_only_cli_has_no_unlisted_or_duplicate_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_ci_shards.py", line 127, in test_list_only_cli_has_no_unlisted_or_duplicate_files
+    result = subprocess.run([sys.executable, '-B', str(RUNNER), '--shard', str(index),
+                             '--shards', '6', '--list-only'],
+                            cwd=ROOT, text=True, capture_output=True, check=True,
+                            env={**os.environ, 'MARCH_CORE_BACKEND': backend})
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Library/Frameworks/Python.framework/Versions/3.13/bin/python3', '-B', './tools/ci/run_campaign_tests.py', '--shard', '1', '--shards', '6', '--list-only']' returned non-zero exit status 2.
+
+======================================================================
+FAIL: test_cli_and_workflow_enforce_the_same_six_shard_contract (test_remake_ci_shards.CampaignCiShardTests.test_cli_and_workflow_enforce_the_same_six_shard_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_ci_shards.py", line 143, in test_cli_and_workflow_enforce_the_same_six_shard_contract
+    self.assertIn('exactly 6', result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'exactly 6' not found in "usage: run_campaign_tests.py [-h] --shard SHARD --shards SHARDS [--list-only]\n                             [--registry REGISTRY] [--timings TIMINGS]\n                             [--workers {1,2}]\nrun_campaign_tests.py: error: Python test inventory differs: unregistered=['tests/test_remake_grain_rotation.py', 'tests/test_remake_rain36.py', 'tests/test_remake_relief35.py']; missing=[]\n"
+
+----------------------------------------------------------------------
+Ran 14 tests in 36.327s
+
+FAILED (failures=1, errors=4)

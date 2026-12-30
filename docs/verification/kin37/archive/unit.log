@@ -1,0 +1,19 @@
+test_calibration_inventory_changes_require_explicit_opt_in (test_remake_ci_shards.CampaignCiShardTests.test_calibration_inventory_changes_require_explicit_opt_in) ... ok
+test_checkout_inputs_follow_web_and_http_tests_when_weights_change (test_remake_ci_shards.CampaignCiShardTests.test_checkout_inputs_follow_web_and_http_tests_when_weights_change) ... ok
+test_cli_and_workflow_enforce_the_same_six_shard_contract (test_remake_ci_shards.CampaignCiShardTests.test_cli_and_workflow_enforce_the_same_six_shard_contract) ... ok
+test_explicit_scope_registry_covers_every_current_module (test_remake_ci_shards.CampaignCiShardTests.test_explicit_scope_registry_covers_every_current_module) ... ok
+test_full_shard_assigns_whole_modules_and_tracks_actual_workers (test_remake_ci_shards.CampaignCiShardTests.test_full_shard_assigns_whole_modules_and_tracks_actual_workers) ... ok
+test_list_only_cli_has_no_unlisted_or_duplicate_files (test_remake_ci_shards.CampaignCiShardTests.test_list_only_cli_has_no_unlisted_or_duplicate_files) ... ok
+test_loader_retains_standard_module_hooks_and_source_imports (test_remake_ci_shards.CampaignCiShardTests.test_loader_retains_standard_module_hooks_and_source_imports) ... ok
+test_partition_contract_rejects_changed_count_duplicates_and_empty_shards (test_remake_ci_shards.CampaignCiShardTests.test_partition_contract_rejects_changed_count_duplicates_and_empty_shards) ... ok
+test_rule_checkout_patterns_only_exclude_bulk_media (test_remake_ci_shards.CampaignCiShardTests.test_rule_checkout_patterns_only_exclude_bulk_media) ... ok
+test_six_shards_cover_every_file_exactly_once (test_remake_ci_shards.CampaignCiShardTests.test_six_shards_cover_every_file_exactly_once) ... ok
+test_two_worker_cli_preserves_module_hooks_and_surfaces_failure (test_remake_ci_shards.CampaignCiShardTests.test_two_worker_cli_preserves_module_hooks_and_surfaces_failure) ... ok
+test_weighted_partitions_cover_all_files_and_balance_two_waves (test_remake_ci_shards.CampaignCiShardTests.test_weighted_partitions_cover_all_files_and_balance_two_waves) ... ok
+test_birth_cards_and_revision (test_remake_lineage.Lineage.test_birth_cards_and_revision) ... ok
+test_routes_and_family_changes (test_remake_lineage.Lineage.test_routes_and_family_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 36.243s
+
+OK
