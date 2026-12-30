@@ -43,3 +43,5 @@ python3 -m unittest -v test_remake_lineage test_remake_households test_remake_of
 ## 語系重建
 
 第一次遠端檢查在繁中詞表重建後發現未同步的差異。新增的家譜識別碼包含「周氏」，觸發詞表收錄原字保留規則。執行 `python3 game/build_message_locales.py` 與 `python3 game/build_locales.py` 後，只有此詞條新增，再次產生的檔案完全相同。已重跑[八組 JavaScript 檢查](javascript.txt)和兩份官渡存檔的瀏覽器驗收。
+
+詞表更新也會改變君主歸屬報告中的語系檔摘要。第二次遠端重建指出摘要過期，已執行 `python3 tools/scenario-history/ruler_audit.py --write`。報告僅變更 locale_sha256。其餘欄位逐一比對無異，audit、ruler_audit、retainer_audit 三項 --check 均通過。
