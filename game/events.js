@@ -471,6 +471,13 @@
   'canal-north':['河北工役開渠築岸','河北で堤を築く人々'],
   'canal-grain':['修渠後運送軍糧的船隊','改修された水路を進む兵糧船'],
   'canal-south':['江東山間的渠堰與作士','江東の丘陵で堰を築く作士'],
+  tsunami:['海嘯巨浪湧入漁港，居民向高處撤離','漁港に押し寄せる津波から高台に逃れる人々'],
+  fire:['震後街坊傳水救火','震災後の街で水を運び消火する人々'],
+  landslide:['山崩落石，行旅避險','山崩れから逃れる旅人'],
+  'debris-flow':['泥石流裹挾樹石衝入山谷','流木と岩を巻き込んで谷を下る土石流'],
+  liquefaction:['河港地面液化，倉屋傾斜','河岸の液状化で傾く倉庫'],
+  'quake-lake':['崩石堵江形成堰塞湖','山崩れで川がせき止められてできた湖'],
+  epidemic:['震後醫者為災民診治','震災後に避難者を診る医師'],
   earthquake:['地震時市集瓦片落下，行人相互攙扶','揺れで市場の瓦が落ち、人々が支え合う光景'],
   'road-interrupted':['地震震斷山谷間的木橋','地震で崩れ落ちた谷間の木橋'],
   'road-restored':['行旅牽馬走過修復的木橋','修復された木橋を馬を引いて渡る旅人'],
@@ -499,80 +506,20 @@
   drought:['乾旱開裂的田地','干ばつでひび割れた農地'],
   'city-harvest':['農人收割金黃稻穀並用牛車運往糧倉','農民が黄金色の稲を刈り、牛車で倉へ運ぶ様子']
  });
- // The replay, history archive and opening gallery share one painting per event.
- const sceneCovers=new Map([
-  ['historical-arc-zhoumu','record-004'],
-  ['historical-arc-zhangjue','record-101'],
-  ['historical-youzhou-pacification','record-103'],
-  ['historical-arc-eunuchs','record-104'],
-  ['historical-arc-capital','record-105'],
-  ['historical-dong-zhuo-relocation','record-107'],
-  ['historical-arc-lubu','record-012'],
-  ['historical-arc-changan','record-111'],
-  ['historical-yanzhou-counteroffensive','record-113'],
-  ['chronicle-famine','record-114'],
-  ['historical-xiapi-expedition','record-118'],
-  ['historical-arc-xuyou','record-121'],
-  ['guandu','record-122'],
-  ['historical-arc-sunce','record-123'],
-  ['historical-runan-first-mission','record-124'],
-  ['historical-runan-second-mission','record-125'],
-  ['historical-liyang-campaign','record-127'],
-  ['historical-wuhuan-expedition','record-129'],
-  ['longzhong-study','207-09'],
-  ['historical-arc-longzhong','longzhong'],
-  ['historical-sun-liu-alliance','record-137'],
-  ['historical-arc-fire','208-10'],
-  ['historical-tongguan','211-07-tongguan'],
-  ['historical-arc-huang','record-138'],
-  ['historical-yizhou-campaign','record-140'],
-  ['chronicle-jianan','record-147'],
-  ['historical-hanzhong','record-148'],
-  ['historical-xiangfan','record-151'],
-  ['historical-arc-wei','record-062'],
-  ['historical-arc-han','record-154'],
-  ['historical-arc-xiyu','record-201'],
-  ['historical-arc-baidi','record-064'],
-  ['historical-arc-regent','record-155'],
-  ['historical-nanzhong','225-07'],
-  ['historical-memorial','227-02'],
-  ['historical-longyou-response','record-158'],
-  ['historical-arc-jieting','record-159'],
-  ['historical-arc-masu','record-160'],
-  ['historical-arc-wuyin','record-161'],
-  ['historical-arc-qishan','record-162'],
-  ['historical-arc-wu','record-163'],
-  ['historical-arc-wuzhang','record-164'],
-  ['historical-arc-weiyan','record-165'],
-  ['historical-arc-kebineng','record-166'],
-  ['historical-liaodong','record-167'],
-  ['historical-arc-himiko','record-168'],
-  ['historical-arc-jlongxi','record-169'],
-  ['historical-arc-jtao','record-170'],
-  ['historical-gaopingling','249-01'],
-  ['historical-arc-sima','record-172'],
-  ['historical-arc-wangling','record-173'],
-  ['historical-arc-guanqiu','record-174'],
-  ['historical-arc-dan','record-175'],
-  ['historical-arc-ganlu','ganlu'],
-  ['historical-arc-jniutou','record-176'],
-  ['historical-arc-jxiping','record-177'],
-  ['historical-arc-jnanan','record-178'],
-  ['historical-arc-jdidao','record-179'],
-  ['historical-arc-jtaoxi','record-180'],
-  ['historical-arc-jduan','record-181'],
-  ['historical-arc-jluo','record-182'],
-  ['historical-wei-invades-shu','record-185'],
-  ['historical-arc-chengdu','record-186'],
-  ['historical-arc-jin','record-188'],
-  ['historical-arc-jiahq','record-191'],
-  ['historical-arc-jianye','record-193']
- ]);
  function sceneAsset(id){
-  // Legacy key for the march into Jingzhou, before the battle at Red Cliffs.
-  if(id==='red-cliffs')return '/assets/loading/refined/river-dusk.webp';
-  const key=sceneCovers.get(id);
-  return key?'/assets/loading/history/'+key+'.webp':'/assets/event-scenes/'+id+'.webp';
+  return '/assets/event-scenes/'+id+'.webp';
+ }
+ // A bulletin can include several cities or simultaneous losses. Pick the
+ // most specific scene independently of city order and keep all text rows.
+ const shockScenes=[
+  ['tsunami','tsunami'],['fire','fire','spread'],['epidemic','illness'],
+  ['debris-flow','debris','debris_flow'],['flood','breach','outburst','flood'],
+  ['quake-lake','lake','backwater','drained'],['landslide','slide','landslide'],
+  ['liquefaction','liquefaction']
+ ];
+ function shockScene(causes=[]){
+  const active=new Set(causes);
+  return shockScenes.find(([, ...keys])=>keys.some(key=>active.has(key)))?.[0]||'earthquake';
  }
  function sceneForEvent(row){
   if(!Object.hasOwn(KINDS,row?.kind))return undefined;
@@ -581,7 +528,8 @@
   if(Object.hasOwn(embassy,row.kind))return 'wu-southern-mission';
   if(row.kind==='regional_disaster')return Object.hasOwn(HAZARDS,row.details?.hazard)?'weather-'+row.details.hazard:undefined;
   if(row.kind==='disaster_chronicle')return CHRONICLE[row.details?.episode]?.scene||'drought';
-  if(row.kind==='quake_damage')return row.details?.causes?.some?.(c=>['outburst','backwater','tsunami'].includes(c))?'flood':'earthquake';
+  if(row.kind==='earthquake')return shockScene(row.details?.losses?.map(loss=>loss.secondary));
+  if(row.kind==='quake_damage')return shockScene(row.details?.causes);
   if(row.kind==='city_disaster')return row.details?.disaster==='flood'?'flood':'drought';
   return CHAPTER_TEXT[row.kind]?.scene??ESTABLISHED_SCENES[row.kind]??row.kind.replaceAll('_','-');
  }
@@ -1082,7 +1030,14 @@
  function groupRows(rows){
   const groups=[],staffGroups=new Map();
   for(const row of rows){
-   if(STAFF.has(row.kind)||OPERATIONS.has(row.kind)||SUPPLY.has(row.kind)||TREASURY.has(row.kind)||FACILITIES.has(row.kind)||CITY_OPERATIONS.has(row.kind)||EQUIPMENT.has(row.kind)){const key=row.turn+':'+row.kind;if(staffGroups.has(key))staffGroups.get(key).push(row);else{const group=[row];groups.push(group);staffGroups.set(key,group);}continue;}
+   if(STAFF.has(row.kind)||OPERATIONS.has(row.kind)||SUPPLY.has(row.kind)||TREASURY.has(row.kind)||FACILITIES.has(row.kind)||CITY_OPERATIONS.has(row.kind)||EQUIPMENT.has(row.kind)){
+    const key=row.turn+':'+row.kind+(row.kind==='city_disaster'?':'+sceneForEvent(row):'');
+    if(!staffGroups.has(key)){
+     const group=[];groups.push(group);staffGroups.set(key,group);
+    }
+    staffGroups.get(key).push(row);
+    continue;
+   }
    const last=groups.at(-1);if(last&&BATCH.has(row.kind)&&last[0].kind===row.kind&&last[0].turn===row.turn)last.push(row);else groups.push([row]);
   }
   return groups;
@@ -1624,7 +1579,7 @@
    const [titleTc,titleJa]=row.kind==='regional_disaster'?HAZARDS[row.details.hazard]:row.kind==='disaster_chronicle'?CHRONICLE[row.details.episode].title:KINDS[row.kind];
    const [backdropTc,backdropJa]=SCENE_ALT[backdropId]||[titleTc+'場景',titleJa+'の場面'];
    const path=sceneAsset(backdropId);
-   const backdrop=`<img class="event-scene" data-event-scene="${escape(backdropId)}" src="${escape(root.GamePaths?.asset(path)||path)}" alt="${escape(text(backdropTc,backdropJa))}" decoding="async" draggable="false">`;
+   const backdrop=`<img class="event-scene" width="2172" height="724" data-event-scene="${escape(backdropId)}" src="${escape(root.GamePaths?.asset(path)||path)}" alt="${escape(text(backdropTc,backdropJa))}" decoding="async" draggable="false">`;
    if(estimate||row.kind==='work_completed')return {backdrop,people:'',archive:'',caption:'',estimate};
    const originalUI=options.originalUI||root.GameOriginalUI,sceneId={equipment_bought:'armory',grain_traded:'market',transport_departed:'sortie'}[row.kind];
    const scene=sceneId&&typeof originalUI?.scene==='function'?originalUI.scene(sceneId,{locale:locale(),className:'event-original-scene'}):'';
@@ -1887,5 +1842,5 @@
  const proposals=Object.freeze(Object.fromEntries(Object.entries(CHAPTER_TEXT).filter(([,entry])=>entry.works)));
  const choices=Object.freeze(Object.fromEntries(Object.entries(CHAPTER_TEXT).filter(([,entry])=>entry.alternative)));
  if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent,sceneAsset,choices,proposals,WORK_SCENES};
- else root.GameEvents={create,choices,proposals,sceneAsset,story:kind=>CHAPTER_TEXT[kind],chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
+ else root.GameEvents={create,choices,proposals,sceneForEvent,sceneAsset,story:kind=>CHAPTER_TEXT[kind],chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
 })(typeof window==='object'?window:globalThis);

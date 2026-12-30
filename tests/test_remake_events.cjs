@@ -103,7 +103,17 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert.equal(historyRows(view([foreign])).length,1);
  }
  assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['shaking']}})),'earthquake');
- assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['tsunami']}})),'flood');
+ assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['tsunami']}})),'tsunami');
+ for(const [causes,scene] of [
+  [['shaking','fire'],'fire'],[['spread'],'fire'],[['breach'],'flood'],[['outburst'],'flood'],
+  [['shaking','tsunami','fire'],'tsunami'],[['slide','debris'],'debris-flow'],
+  [['lake','slide'],'quake-lake'],[['backwater'],'quake-lake'],[['drained'],'quake-lake']
+ ]){
+  for(const keys of [causes,[...causes].reverse()])assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:keys}})),scene);
+ }
+ for(const [secondary,scene] of [['fire','fire'],['flood','flood'],['landslide','landslide'],['debris_flow','debris-flow'],['none','earthquake']]){
+  assert.equal(sceneForEvent(row(1,'earthquake',{details:{losses:[{secondary:'none'},{secondary}]}})),scene);
+ }
  const chronicled=row(1,'disaster_chronicle',{year:208,month:12,day:1,person_ids:[],city_ids:['nanjun'],factions:[],audience:'world',
   details:{episode:'chibi',people:0,recruits:0,troops:11,crop:0,premium:0}});
  assert(validEvent(chronicled));
@@ -293,7 +303,11 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,252,'Each event kind and disaster variant owns a different scene');
+ for(const cause of ['tsunami','fire','slide','debris','lake','liquefaction','illness']){
+  sceneIds.push(sceneForEvent(row(1,'quake_damage',{details:{causes:[cause]}})));
+ }
+ for(const scene of sceneIds)assert.equal(sceneAsset(scene),'/assets/event-scenes/'+scene+'.webp');
+ assert.equal(new Set(sceneIds).size,259,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');
@@ -336,7 +350,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  for(const [locale,pattern] of [['zh-Hant',/震後災情.*海嘯.*新增待安置 100.*封港 2 旬/s],['ja',/震災続報.*津波.*新たな避難者 100.*港閉鎖 2 旬/s]]){
   const ui=fixture();ui.i18n.locale=locale;
   ui.events.observe(view([wave]),{newGame:true});ui.drain();
-  assertScene(ui.modal.innerHTML,'flood');
+  assertScene(ui.modal.innerHTML,'tsunami');
   assert.match(ui.modal.innerHTML,pattern);
   ui.events.dispose();
  }
@@ -974,6 +988,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert(!sites.events.snapshot().pending.length);assert.equal(JSON.stringify(sitesView),sitesBytes);sites.events.dispose();
  const drought=facilityRows[6],flood={...drought,details:{...drought.details,disaster:'flood',gold:40,reserves:0}},floodModal=fixture([flood]);
  assert(validEvent(flood));
+ assert.deepEqual(groupRows([drought,flood,{...drought,id:9}]).map(g=>g.map(sceneForEvent)),[['drought','drought'],['flood']]);
  floodModal.events.observe(view([flood]),{newGame:true});floodModal.drain();
  assertScene(floodModal.modal.innerHTML,'flood');
  floodModal.events.dispose();

@@ -222,7 +222,12 @@ class EventSceneStaticBoundaries(unittest.TestCase):
         self.assertEqual(static, {'/' + name: (name, 'image/webp') for name in expected})
         self.assertEqual({str(file.relative_to(ROOT / 'game'))
                           for file in (ROOT / 'game' / prefix).glob('*.webp')}, expected)
-        self.assertEqual(len(expected), 252)
+        self.assertEqual(len(expected), 259)
+        manifest = json.loads((ROOT / 'docs/verification/event-oils/manifest.json').read_text())
+        self.assertEqual(manifest['size'], [2172, 724])
+        scenes = manifest['scenes']
+        self.assertEqual(set(scenes), {Path(name).stem for name in expected})
+        self.assertEqual(len({item['source'] for item in scenes.values()}), len(expected))
         for scene in ('first-mission', 'cao-ren', 'second-mission'):
             self.assertIn(f'{prefix}historical-runan-{scene}.webp', expected)
         hashes = {}
@@ -232,6 +237,12 @@ class EventSceneStaticBoundaries(unittest.TestCase):
                 self.assertEqual((raw[:4], raw[8:12]), (b'RIFF', b'WEBP'))
                 self.assertEqual(self.backdrop_size(raw), (2172, 724))
                 digest = hashlib.sha256(raw).hexdigest()
+                record = scenes[Path(name).stem]
+                self.assertEqual(digest, record['output'])
+                self.assertRegex(record['source'], r'^[0-9a-f]{64}$')
+                if 'cover' in record:
+                    self.assertEqual(hashlib.sha256((ROOT / record['cover']).read_bytes()).hexdigest(),
+                                     record['coverSHA256'])
                 self.assertNotIn(digest, hashes, f'{name} duplicates {hashes.get(digest)}')
                 hashes[digest] = name
 

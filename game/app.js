@@ -652,12 +652,12 @@ function showHistoryChoices(){
  if(!rows.length||busy)return;
  const cards=rows.map(({kind,city,cost,can_record,reprieve},index)=>{
   const story=GameEvents.story(kind);
-  const path=GameEvents.sceneAsset(story?.scene||kind.replaceAll('_','-'));
+  const path=GameEvents.sceneAsset(GameEvents.sceneForEvent({kind}));
   const town=view.catalog.cities.find(c=>c.id===city);
   const place=escapeHtml(town?.name||city);
   const hint=can_record?'':battleText('人物不在任、壽命設定、運輸或戰線條件不符。','人物・寿命設定・輸送・戦線の条件を満たしていません。');
   return `<article class="history-choice">
-   <img src="${escapeHtml(globalThis.GamePaths?.asset(path)||path)}" alt="">
+   <img src="${escapeHtml(globalThis.GamePaths?.asset(path)||path)}" width="2172" height="724" alt="">
    <div><small>${view.game.year} · ${view.game.month}　${place}</small>
     <h3>${battleText(...story.title)}</h3><p>${battleText(...(story.intro??story.text))}</p>
     ${reprieve?'<p>'+battleText('若改寫，該武將壽命延長三年，仍可能戰死。','分岐を選ぶと当人の寿命が三年延びます。戦死は防げません。')+'</p>':''}

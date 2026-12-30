@@ -1,9 +1,11 @@
-// Export the four independent paintings per original. Keep three guard pixels at the seams.
-import {readFileSync,writeFileSync} from 'node:fs';
+// Inspect legacy sheets at native resolution only. Production uses tools/event-oils/encode.cjs.
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const root='docs/verification/works2/';
+const output='build/works2-legacy/';
+mkdirSync(output,{recursive:true});
 const {panels}=JSON.parse(readFileSync(root+'prompts.json'));
 const digest=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 const receipt=[];
@@ -25,12 +27,12 @@ for(let i=0;i<panels.length;i+=4){
   }
   bounds.push(h);
   for(let j=0;j<4;j++){
-    const [key]=panels[i+j], out='game/assets/event-scenes/works-'+key+'.webp';
+    const [key]=panels[i+j], out=output+'works-'+key+'.webp';
     const height=2*Math.floor(Math.min(w/3,bounds[j+1]-bounds[j]-8)/2);
     const crop=[2*Math.floor((w-height*3)/4),2*Math.ceil((bounds[j]+3)/2),height*3,height];
-    execFileSync('cwebp',['-quiet','-q','91','-crop',...crop,'-resize',2172,724,file,'-o',out]);
+    execFileSync('cwebp',['-quiet','-q','91','-crop',...crop,file,'-o',out]);
     receipt.push({key,file,original:digest(file),w,h,crop,out,sha256:digest(out)});
   }
 }
 assert.equal(new Set(receipt.map(r=>r.sha256)).size,40);
-writeFileSync(root+'banners.json',JSON.stringify(receipt,null,2)+'\n');
+writeFileSync(output+'banners.json',JSON.stringify(receipt,null,2)+'\n');

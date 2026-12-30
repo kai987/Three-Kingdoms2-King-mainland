@@ -32,6 +32,7 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'chronicle-swarm', 'chronicle-famine', 'chronicle-chibi', 'chronicle-jianan',
                    'chronicle-luoyang',
                    'ai-campaign', 'battle-result', 'battle-started', 'battle-supply-exhausted',
+                   'tsunami', 'fire', 'landslide', 'debris-flow', 'liquefaction', 'quake-lake', 'epidemic',
                    'earthquake', 'road-interrupted', 'road-restored',
                    'campaign-defeat', 'campaign-start', 'campaign-victory', 'city-captured',
                    'city-developed', 'city-founded', 'city-harvest', 'city-renamed', 'city-upgraded', 'civil-unrest',

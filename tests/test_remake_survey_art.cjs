@@ -4,10 +4,16 @@ const {sceneAsset,sceneForEvent}=require('../game/events.js');
 const hash=p=>require('node:crypto').createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const root=path.resolve(__dirname,'..');
 const audit=k=>fs.readFileSync(path.join(root,'docs/verification',k,'art.tsv'),'utf8').trim().split('\n').slice(1).map(line=>line.split('\t'));
+const covers=require('../docs/verification/event-oils/covers.json');
+function checkBanner(id,cover){
+ assert.equal(covers[id],cover,id);
+ assert.equal(sceneAsset(id),'/assets/event-scenes/'+id+'.webp',id);
+ assert.ok(fs.existsSync(path.join(root,'game',sceneAsset(id))),id);
+}
 const expected=new Set(['baima']);
 for(const [id,original] of audit('map-510')){
  if(!original.startsWith('game/assets/event-scenes/'))continue;
- assert.equal(sceneAsset(path.basename(original,'.webp')),'/assets/loading/history/'+id+'.webp');
+ checkBanner(path.basename(original,'.webp'),id);
  expected.add(id);
 }
 assert.equal(expected.size,54);
@@ -165,14 +171,14 @@ assert.deepEqual(rows.filter(r=>r.hero).map(r=>r.id),['baima','changban']);
 assert.equal(repaint.size,110);
 assert.equal(rows.filter(r=>r.special).length,15);
 assert(!repaint.has('record-183'));
-assert.equal(sceneAsset('red-cliffs'),'/assets/loading/refined/river-dusk.webp');
+checkBanner('red-cliffs','../refined/river-dusk');
 for(const [kind,key] of Object.entries({
  historical_arc_wei:'record-062',historical_arc_ganlu:'ganlu',historical_arc_zhoumu:'record-004',
  historical_arc_lubu:'record-012',historical_gaopingling:'249-01',historical_tongguan:'211-07-tongguan',
  historical_arc_longzhong:'longzhong',historical_arc_baidi:'record-064',historical_memorial:'227-02',
  historical_nanzhong:'225-07',historical_arc_fire:'208-10',historical_longzhong:'207-09'
 })){
- assert.equal(sceneAsset(sceneForEvent({kind})),'/assets/loading/history/'+key+'.webp',kind);
+ checkBanner(sceneForEvent({kind}),key);
 }
 const ceremonial=require('../docs/verification/art53/edition.json').assets;
 const checks=new Set();
@@ -195,7 +201,7 @@ for(const [key,w,h,input,display,large] of audit('map-544')){
 }
 assert.equal(expected.size,0);
 assert.equal(checks.size,54);
-assert.equal(sceneAsset('historical-arc-xiyu'),'/assets/loading/history/record-201.webp');
+checkBanner('historical-arc-xiyu','record-201');
 // Carry the original court paintings through both revisions. The old
 // geometry above remains the baseline. Check the final paths separately.
 for(const line of crowns){

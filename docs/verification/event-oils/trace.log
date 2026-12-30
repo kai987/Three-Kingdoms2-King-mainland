@@ -1,0 +1,7 @@
+{
+  native: 109,
+  'repaint-cover': 93,
+  new: 7,
+  'repaint-event': 10,
+  'repaint-works': 40
+} max retained MAE 5.622

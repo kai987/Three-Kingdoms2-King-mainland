@@ -84,12 +84,10 @@ async function assertEventScene(page,modal,id){
  const scene=modal.locator(`img.event-scene[data-event-scene="${id}"]`);
  await expect(scene).toBeVisible();await expect(modal.locator('.event-map')).toHaveCount(0);
  await expect(modal.locator('.event-facility,.event-treasure,.event-original-icon')).toHaveCount(0);
- const cover={'chronicle-famine':'record-114','chronicle-jianan':'record-147','historical-dong-zhuo-relocation':'record-107',
-  'longzhong-study':'207-09','historical-arc-longzhong':'longzhong'}[id];
- const size=cover?[1672,941]:[2172,724];
+ const size=[2172,724];
  await expect.poll(()=>scene.evaluate(node=>node.complete?[node.naturalWidth,node.naturalHeight]:[])).toEqual(size);
  const actual=new URL(await scene.getAttribute('src'),page.url());
- const expected=new URL(cover?`assets/loading/history/${cover}.webp`:`assets/event-scenes/${id}.webp`,page.url());
+ const expected=new URL(`assets/event-scenes/${id}.webp`,page.url());
  expect(actual.origin).toBe(expected.origin);expect(actual.pathname).toBe(expected.pathname);
  return actual.pathname;
 }
@@ -5177,7 +5175,7 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?210:updates.length);
+ expect(result).toHaveLength(fullInventory?259:updates.length);
  if(fullInventory){
   expect(result.filter(([path])=>path.includes('/historical-arc-'))).toHaveLength(67);
   const scenes=['historical-arc-xiyu','historical-arc-pallava','historical-arc-southcourt',
@@ -5194,7 +5192,9 @@ test('published event backdrops decode from the verified web build',async({page}
 test('Dong Zhuo relocation opens in February 190 with its own bilingual historical scene',async({page},testInfo)=>{
  await opening(page);
  await page.locator('#scenario').selectOption('mainland191-10');
- for(const [city,reserves,active] of [['henan',300,28576],['jingzhao',1800,31936]]){
+ await expect(page.locator('#chapter-loading')).toHaveCount(0);
+ // Dong Bai appears before service age. Her 2,085 troops stay in the reserve pool.
+ for(const [city,reserves,active] of [['henan',300+2085,28576-2085],['jingzhao',1800,31936]]){
   await page.locator('#city-jump').selectOption(city);
   const detail=page.locator(`[data-inspected-city="${city}"]`);
   await expect(detail.locator('.resources dd').nth(2)).toHaveText(String(reserves));
@@ -5278,8 +5278,8 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
  });
  const beforeTreasury=beforeRelocation.state.extension.treasury,treasury=saved.state.extension.treasury;
  const previousTreasure=beforeTreasury.cities.jingzhao.treasure;
- // The graded granary accepts loot first, leaving no room for a second grain transfer.
- expect(effects.loot).toEqual({gold:50000,grain:97_595,treasure:100-previousTreasure});
+ // The pre-art campaign settles this flood before filling the remaining granary space with loot.
+ expect(effects.loot).toEqual({gold:50000,grain:97_416,treasure:100-previousTreasure});
  expect(treasury.cities.jingzhao.treasure).toBe(100);
  expect(treasury.cities.henan.treasure).toBe(beforeTreasury.cities.henan.treasure);
  expect(treasury.ledger.found).toBeGreaterThanOrEqual(beforeTreasury.ledger.found+effects.loot.treasure);
@@ -5565,14 +5565,12 @@ test('dialogue exchanges and dated family loyalty remain bilingual without repla
  // The new caption slides into place after advancing from the weather report.
  await copy.evaluate(node=>Promise.all(node.getAnimations().map(animation=>animation.finished)));
  const imageBounds=await art.boundingBox(),reading=await copy.boundingBox();
- expect(imageBounds.width).toBeGreaterThan(page.viewportSize().width*.9);
- expect(reading.y).toBeGreaterThan(imageBounds.y);
- // On portrait screens the image fades into the lower caption. Its centre stays visible.
+ if(page.viewportSize().height>520)expect(imageBounds.width).toBeGreaterThan(page.viewportSize().width*.9);
+ // Stacked on tall displays and side-by-side on landscape phones.
  const stage=await event.locator('.event-art').boundingBox();
  expect(reading.y+reading.height).toBeLessThanOrEqual(stage.y+stage.height+1);
- expect(imageBounds.y+imageBounds.height-reading.y).toBeGreaterThan(40);
- expect(reading.y-imageBounds.y).toBeGreaterThan(imageBounds.height*.45);
- if(page.viewportSize().width>=1100)expect(reading.height).toBeLessThan(imageBounds.height*.5);
+ expect(reading.x+1>=imageBounds.x+imageBounds.width||reading.y+1>=imageBounds.y+imageBounds.height).toBeTruthy();
+ expect(await art.evaluate(n=>getComputedStyle(n).objectFit)).toBe('contain');
  await expect(bar).toBeInViewport({ratio:1});
  await art.evaluate(image=>image.decode());
  await historyScreenshot(page,testInfo,'dialogue-opening-tc',{fullPage:false});
