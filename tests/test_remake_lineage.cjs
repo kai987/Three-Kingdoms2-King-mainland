@@ -94,6 +94,25 @@ for(const key of index.people.keys()){
  }
  assert.equal(layout(g,pid(816)).groups[0].head.id,father.key);
  assert.equal(g.people.get('clerk-000004').mother,undefined);
+ // A child's campaign marriage can be followed in either direction once both
+ // spouses are present. The parent's view need not expand the spouse's clan.
+ const extended=structuredClone(game);
+ const book=extended.extension.households;
+ book.couples[3].parents[1]='clerk-000005';
+ book.matches['clerk-000005']={};
+ const live=graph(data,catalog,extended,{
+  'clerk-000004':{name:'丁'},'clerk-000005':{name:'戊',gender:'female'}
+ });
+ const group=(focus,key)=>layout(live,focus).nodes.find(n=>n.id===key)?.group;
+ assert.equal(group(father.key,son.key),'down');
+ assert.equal(group(son.key,father.key),'up');
+ assert.equal(group(son.key,pid(816)),'up');
+ assert.equal(group(son.key,'clerk-000005'),'mates');
+ assert.equal(group('clerk-000005',son.key),'mates');
+ assert.equal(group('clerk-000005','clerk-000004'),'down');
+ assert.equal(group('clerk-000004',son.key),'up');
+ assert.equal(group('clerk-000004','clerk-000005'),'up');
+ assert.equal(group(father.key,'clerk-000005'),undefined);
  const updated=structuredClone(game);
  const rows=updated.extension.households.couples;
  rows[1].ended={reason:'separate',month:2200};

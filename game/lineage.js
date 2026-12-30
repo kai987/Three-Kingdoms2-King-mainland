@@ -259,10 +259,10 @@
   if(n.group==='center')return t('本人','本人');
   const tie=n.ties.findLast(x=>x.row)||n.ties[0];
   if(n.parentBranch){
-   if(!tie)return parentTitle(center);
+   if(!tie)return '';
    const spouse=tie.row?marriage(tie.row,p,center):t('配偶','配偶者');
    const wife=center.gender!=='female'&&spouse===t('正婚','婚姻');
-   return parentTitle(center)+' · '+(wife?t('正妻','正室'):spouse);
+   return wife?t('正妻','正室'):spouse;
   }
   if(n.group==='mates')return tie.row?marriage(tie.row,p,center):t('配偶','配偶者');
   if(n.group==='siblings'){
@@ -310,10 +310,13 @@
    tree.groups.map((g,i)=>'<button type="button" data-kin-branch="'+i+'">'+branchLabel(g,center)+
     ' <b>'+g.children.length+'</b></button>').join('')+'</div></div>';
  }
- function birthLabel(index,center,n,p){
+ // The branch already identifies the other parent visually. Keep that
+ // information available when a card is read without the surrounding tree.
+ function parentDescription(index,center,n,p){
+  if(n.parentBranch)return parentTitle(center);
   if(n.group!=='down'||n.row!==1)return '';
   const other=index.people.get(center.gender==='female'?p.father:p.mother);
-  return '<small class="kin-birth">'+parentTitle(center)+(other?' · '+label(other):t('未載','不詳'))+'</small>';
+  return parentTitle(center)+(other?' · '+label(other):t('未載','不詳'));
  }
  function info(p,index,opt,tree){
   const {people}=index;
@@ -391,7 +394,7 @@
   const bands=tree.groups.map((g,i)=>{
    const x=tree.origin.x+g.x;
    return '<rect class="kin-band kin-band-'+(i%2)+'" x="'+(x-g.width/2-7)+'" y="'+(tree.origin.y+95)+
-    '" width="'+(g.width+14)+'" height="307" rx="10"/>';
+    '" width="'+(g.width+14)+'" height="296" rx="10"/>';
   });
   const captions=tree.groups.filter(g=>g.head.caption);
   canvas.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+bands.join('')+strokes.join('')+'</svg>'+
@@ -399,10 +402,12 @@
    positions.map(n=>{
     const p=index.people.get(n.id);
     const tags=opt.mode==='campaign'||n.parentBranch?[]:[...new Set(n.ties.map(e=>source(e.source)))];
+    const relation=(tags.length?tags.join('·')+' ':'')+role(n,p,center);
+    const description=parentDescription(index,center,n,p);
     return '<button type="button" data-person-key="'+escape(n.id)+'" data-kin-group="'+n.group+'"'+
-     (n.id===focus?' aria-current="true"':'')+'>'+portrait(p,opt)+'<strong>'+label(p)+'</strong><small>'+
-     (tags.length?tags.join('·')+' ':'')+role(n,p,center)+'</small>'+
-     birthLabel(index,center,n,p)+'</button>';
+     (description?' aria-description="'+description+'"':'')+
+     (n.id===focus?' aria-current="true"':'')+'>'+portrait(p,opt)+'<strong>'+label(p)+'</strong>'+
+     (relation?'<small>'+relation+'</small>':'')+'</button>';
    }).join('')+
    (positions.length===1?'<p class="kin-empty">'+t('尚無可考的直系、手足或婚姻紀錄。','直系・兄弟姉妹・婚姻の記録はありません。')+'</p>':'');
   canvas.querySelectorAll('.kin-caption').forEach((el,i)=>{
@@ -433,7 +438,10 @@
    sheet.style.width=Math.ceil(w*scale.value)+'px';sheet.style.height=Math.ceil(h*scale.value)+'px';
    host.querySelector('[data-kin=minus]').disabled=scale.value<=.4;
    host.querySelector('[data-kin=plus]').disabled=scale.value>=1.6;
-   jump(tree.origin,tree.groups.length?Math.round(scale.value*160):!minY&&maxY?64:minY&&!maxY?-64:0);
+   // Include both direct parents and children when the viewport fits three generations.
+   const fitParents=center.up.size&&paper.clientHeight>=(154+320+132)*scale.value;
+   const offset=fitParents?(320-154)/2:160;
+   jump(tree.origin,tree.groups.length?Math.round(scale.value*offset):!minY&&maxY?64:minY&&!maxY?-64:0);
   };
   resize();
   let drag=null,ignore=false;

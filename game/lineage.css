@@ -110,9 +110,6 @@ body #dialog:has(>#kin-tree)>.dialog-actions{position:static;display:flex;flex:n
  #kin-tree .kin-controls button{font-size:13px;padding-inline:2px}
  #kin-tree .kin-zoom button{min-width:25px}
 }
-#kin-tree button[data-kin-group=down]:has(.kin-birth){height:142px}
-#kin-tree .kin-birth{color:#753920;font-weight:600;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
-
 .kin-canvas .kin-band{fill:#ac7542;stroke:#875523;fill-opacity:.09;stroke-opacity:.48;stroke-width:1.2}
 .kin-canvas .kin-band-1{fill:#297866;stroke:#255c53}
 .kin-caption{position:absolute;transform:translate(-50%,-50%);background:#f9eac9;border:1px dashed #86633e;color:#624931;padding:7px 9px;white-space:nowrap;font-size:15px}
